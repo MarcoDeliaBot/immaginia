@@ -10,6 +10,62 @@
 
 ---
 
+## 4 agosto 2026 — Voce 9: il workflow n8n, e il codice che nessuno avrebbe provato
+
+Marco: «procedi con il punto 4». Era la voce **9** — SDK plugin e workflow n8n —
+quella che sblocca la 33.
+
+### Che cosa mancava davvero
+
+`POST /api/templates/ingest` è la porta per n8n **dal 22 luglio**. In dodici
+giorni non ci è passato niente: nel repository n8n era «solo una parola in due
+file», e la voce dava per mancante tutto il pezzo. Guardando, mancava **una cosa
+sola**: quello che si infila nella porta.
+
+### Il pezzo che fa la differenza: il codice è generato, non scritto
+
+La strada comoda era scrivere il JavaScript dentro un nodo «Code» del workflow.
+Sarebbe stato **codice che nessuno può provare**: vive dentro un JSON, su una
+macchina in casa, e si scopre rotto quando il modello esce storto. E sarebbe
+stato una **copia** della logica — la stessa cosa in due posti, cioè il difetto
+già pagato coi due cataloghi di icone il 3/8.
+
+Invece: `features/templates/n8n-payload.ts` è un modulo **puro** con 14 prove, e
+`scripts/build-n8n-workflow.mjs` **genera** il workflow estraendo quelle funzioni
+e togliendo i tipi. `npm run test:n8n-workflow` — dentro `npm run check` — si fa
+rosso se i due divergono. **Collaudato** cambiando una parola nel JSON.
+
+⚠️ **E c'è una prova che vale più delle altre**: esegue il codice **dentro il
+workflow** come lo esegue n8n (`new Function` con un `$input` finto). Se la
+trasformazione producesse JavaScript rotto, tutti gli unitari resterebbero verdi
+e la fabbrica non sfornerebbe niente — in silenzio, su una macchina che nessuno
+guarda.
+
+### Due scelte che si vedono all'uso
+
+**`upsertByName` sempre acceso**: n8n riprova da solo quando una chiamata non
+risponde, e senza ogni ritentativo lascerebbe un doppione. I doppioni non li
+vede chi guarda i log, li vede chi cerca un modello.
+
+**Una riga storta non ferma le altre**: viene marcata con il motivo scritto
+(«larghezza fuori dai limiti (50-8000): 5») e le altre proseguono. Il motivo è
+per chi guarda n8n: un workflow che fallisce senza dire perché manda a cercare
+l'errore nei log di Immaginia, che è il posto sbagliato.
+
+### Il confine, detto invece che taciuto
+
+È una **giuntura**, non una fabbrica di grafica bella: fondo colorato e due
+scritte. Dimostra che il giro funziona da capo a fondo e niente di più. La
+qualità dei modelli è la **voce 15**.
+
+E la voce 9 resta **mezza aperta**: l'**SDK plugin** — permessi e sandbox — non
+è stato toccato. Segnata 🔶, non ✅.
+
+**Verifiche**: `npm run check` verde per intero, 1962 unitarie (14 nuove), gate
+del workflow collaudato in rosso e in verde.
+
+---
+
 ## 4 agosto 2026 — Voce 32, terza misura: la strada esiste, e la causa era un import
 
 Marco: «procedi con la voce 32». Non l'ho chiusa, ma il giro non è stato a

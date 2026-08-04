@@ -1,0 +1,115 @@
+{
+  "name": "Immaginia · fabbrica template",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "avvio-manuale",
+      "name": "Avvio a mano",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { nome: \"Saldi estivi\", larghezza: 1080, altezza: 1080, titolo: \"SALDI\", sottotitolo: \"fino al 50%\", sfondo: \"#0f1115\", testo: \"#ffffff\" } },\n  { json: { nome: \"Aperti oggi\", larghezza: 1080, altezza: 1350, titolo: \"APERTI OGGI\", sottotitolo: \"9:00 - 19:00\", sfondo: \"#1d4ed8\", testo: \"#ffffff\" } },\n];"
+      },
+      "id": "semi",
+      "name": "I semi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const MISURA_MIN = 50;\nconst MISURA_MAX = 8000;\n\n\nconst COLORE = /^#[0-9a-fA-F]{6}$/;\n\n/**\n * Il seme è utilizzabile? Restituisce il motivo, non un booleano.\n *\n * ⚠️ Il motivo serve **a n8n**: un workflow che fallisce senza dire perché\n * manda a guardare i log di Immaginia per un errore che sta nel foglio di\n * calcolo da cui arrivano i dati.\n */\nconst controllaSeme = (s) => {\n  if (!s.nome?.trim()) return \"manca il nome\";\n  if (!s.titolo?.trim()) return \"manca il titolo\";\n  for (const [campo, v] of [\n    [\"larghezza\", s.larghezza],\n    [\"altezza\", s.altezza],\n  ]) {\n    if (!Number.isInteger(v) || v < MISURA_MIN || v > MISURA_MAX) {\n      return `${campo} fuori dai limiti (${MISURA_MIN}-${MISURA_MAX}): ${v}`;\n    }\n  }\n  if (!COLORE.test(s.sfondo)) return `sfondo non è un colore #rrggbb: ${s.sfondo}`;\n  if (!COLORE.test(s.testo)) return `testo non è un colore #rrggbb: ${s.testo}`;\n  return null;\n};\n\n/**\n * Il JSON Fabric del foglio.\n *\n * ⚠️ `styles: {}` sui Textbox non è decorativo: senza, Fabric non li rilegge —\n * è un gotcha già pagato e scritto in `CLAUDE.md`. Un template che si crea e\n * non si apre è peggio di un template che manca.\n */\nconst fabricDelSeme = (s) => {\n  const margine = Math.round(s.larghezza * 0.08);\n  const larghezzaTesto = s.larghezza - margine * 2;\n  const oggetti = [\n    {\n      type: \"textbox\",\n      version: \"5.3.0\",\n      left: margine,\n      top: Math.round(s.altezza * 0.34),\n      width: larghezzaTesto,\n      fontSize: Math.max(18, Math.round(s.altezza * 0.09)),\n      fontWeight: \"bold\",\n      fill: s.testo,\n      textAlign: \"center\",\n      text: s.titolo,\n      styles: {},\n    },\n  ];\n  if (s.sottotitolo?.trim()) {\n    oggetti.push({\n      type: \"textbox\",\n      version: \"5.3.0\",\n      left: margine,\n      top: Math.round(s.altezza * 0.52),\n      width: larghezzaTesto,\n      fontSize: Math.max(14, Math.round(s.altezza * 0.045)),\n      fill: s.testo,\n      textAlign: \"center\",\n      text: s.sottotitolo.trim(),\n      styles: {},\n    });\n  }\n  return JSON.stringify({\n    version: \"5.3.0\",\n    background: s.sfondo,\n    objects: oggetti,\n  });\n};\n\n/**\n * Il corpo completo da mandare a `POST /api/templates/ingest`.\n *\n * ⚠️ `upsertByName: true` **sempre**, e non è una preferenza: n8n riprova da\n * solo quando una chiamata non risponde. Senza, ogni ritentativo lascerebbe un\n * doppione in galleria — e i doppioni non li vede chi guarda i log, li vede chi\n * cerca un modello.\n */\nconst corpoIngest = (s) => {\n  const motivo = controllaSeme(s);\n  if (motivo) throw new Error(`seme non valido: ${motivo}`);\n  return {\n    name: s.nome.trim(),\n    width: s.larghezza,\n    height: s.altezza,\n    json: fabricDelSeme(s),\n    upsertByName: true,\n  };\n};\n\n\n// ── Il pezzo che n8n esegue davvero ─────────────────────────────────────────\n// Ogni riga in ingresso è un seme; ogni riga in uscita è un corpo pronto per\n// POST /api/templates/ingest. Un seme sbagliato NON ferma gli altri: si segna\n// e si prosegue, perché una riga storta in un foglio di calcolo non deve\n// buttare via il lavoro delle altre venti.\nconst fuori = [];\nfor (const item of $input.all()) {\n  const seme = item.json;\n  const motivo = controllaSeme(seme);\n  if (motivo) {\n    fuori.push({ json: { scartato: true, nome: seme?.nome ?? \"(senza nome)\", motivo } });\n    continue;\n  }\n  fuori.push({ json: corpoIngest(seme) });\n}\nreturn fuori;"
+      },
+      "id": "corpo",
+      "name": "Costruisci il corpo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "notes": "GENERATO da scripts/build-n8n-workflow.mjs a partire da src/features/templates/n8n-payload.ts — non modificare a mano: si rigenera."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.IMMAGINIA_URL || 'https://www.immaginia.com' }}/api/templates/ingest",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameter": [
+            {
+              "name": "x-admin-key",
+              "value": "={{ $env.IMMAGINIA_ADMIN_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        }
+      },
+      "id": "ingest",
+      "name": "Manda a Immaginia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "alwaysOutputData": false
+    }
+  ],
+  "connections": {
+    "Avvio a mano": {
+      "main": [
+        [
+          {
+            "node": "I semi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "I semi": {
+      "main": [
+        [
+          {
+            "node": "Costruisci il corpo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Costruisci il corpo": {
+      "main": [
+        [
+          {
+            "node": "Manda a Immaginia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
