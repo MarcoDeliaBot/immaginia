@@ -93,6 +93,43 @@ export const ConsensoEPixel = ({
     document.head.appendChild(init);
   }, [misura, ga]);
 
+  // ─────────────────────────────────────────────────────────────────────────
+  // QUANTO SOLLEVARE IL BANNER (4/8) — si MISURA la barra, non si indovina.
+  //
+  // Le due barre mobili sono alte `72px + env(safe-area-inset-bottom)`, e quel
+  // secondo pezzo cambia da telefono a telefono: scriverlo a mano qui vorrebbe
+  // dire azzeccarlo su un modello e sbagliarlo sugli altri. Si legge l'altezza
+  // vera dell'elemento che c'è davvero.
+  //
+  // ⚠️ Si guarda anche se è VISIBILE: le stesse barre esistono nel DOM anche da
+  // desktop, dove però stanno di lato (`lg:`) e non coprono niente. Sollevare
+  // il banner lì lascerebbe una striscia vuota in fondo senza motivo.
+  useEffect(() => {
+    if (!mostra) return;
+    const calcola = () => {
+      const barra =
+        document.querySelector('[data-testid="dashboard-mobile-nav"]') ??
+        document.querySelector('[data-testid="editor-sidebar"]');
+      let sollevo = 0;
+      if (barra) {
+        const r = barra.getBoundingClientRect();
+        // In basso e larga quanto lo schermo = è la barra mobile.
+        const inBasso = r.bottom >= window.innerHeight - 2 && r.width >= window.innerWidth - 2;
+        if (inBasso && r.height > 0) sollevo = Math.round(r.height);
+      }
+      document.documentElement.style.setProperty("--consenso-sollevato", `${sollevo}px`);
+    };
+    calcola();
+    // Ruotare il telefono cambia sia l'altezza sia il fatto che la barra ci sia.
+    window.addEventListener("resize", calcola);
+    window.addEventListener("orientationchange", calcola);
+    return () => {
+      window.removeEventListener("resize", calcola);
+      window.removeEventListener("orientationchange", calcola);
+      document.documentElement.style.removeProperty("--consenso-sollevato");
+    };
+  }, [mostra]);
+
   return (
     <>
       {/* IL PIXEL NON SI CARICA finché non c'è un sì. Non «parte e si spegne»:
@@ -117,7 +154,24 @@ fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
           data-testid="consenso-banner"
           role="dialog"
           aria-label="Consenso ai cookie di misurazione"
-          className="fixed inset-x-0 bottom-0 z-[60] border-t bg-white p-4 shadow-[0_-4px_24px_rgba(0,0,0,.08)]"
+          // ─────────────────────────────────────────────────────────────────
+          // ⚠️ z-[80] E NON z-[60] (4/8, segnalato da Marco: «da mobile, una
+          // volta loggati, l'OK non si può premere»).
+          //
+          // Il banner stava a **60**. Le due barre di navigazione mobile — la
+          // Dashboard (`dashboard-mobile-nav`) e l'editor (`editor-sidebar`) —
+          // stanno a **70**, sono `fixed bottom-0` e alte 72px: coprivano
+          // esattamente la riga dei pulsanti. Da sloggato non si vedeva,
+          // perché quelle barre non ci sono: il difetto compariva **solo dopo
+          // il login**, che è il caso in cui nessuno lo prova.
+          //
+          // Non basta salire sopra: il banner deve anche **sollevarsi**, o
+          // coprirebbe lui la navigazione. `--nav-mobile` misura la barra vera
+          // quando c'è (vedi l'effetto qui sopra) e vale 0 quando non c'è —
+          // così da sloggato il banner resta attaccato in fondo com'era.
+          // ─────────────────────────────────────────────────────────────────
+          style={{ bottom: "var(--consenso-sollevato, 0px)" }}
+          className="fixed inset-x-0 z-[80] border-t bg-white p-4 shadow-[0_-4px_24px_rgba(0,0,0,.08)]"
         >
           <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-4">
             <p className="min-w-[16rem] flex-1 text-[14.5px] leading-6 text-slate-700">
