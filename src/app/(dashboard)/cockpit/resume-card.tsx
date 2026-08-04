@@ -254,7 +254,7 @@ export const ResumeCard = ({
           <a
             href={`/d/${project.id}`}
             data-testid="cockpit-resume-preview"
-            className="flex h-[41px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20"
           >
             <Eye className="size-4" />
             {t("cockpit.resume.preview")}
@@ -268,7 +268,7 @@ export const ResumeCard = ({
             // aveva dato lo stile quadrato pensato per «Pubblica», e il testo
             // «Duplica» usciva dal riquadro senza sfondo. Visibile a occhio
             // nello screenshot, invisibile a `tsc` e a eslint.
-            className="flex h-[41px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
           >
             {duplicating ? (
               <Loader2 className="size-4 animate-spin" />
