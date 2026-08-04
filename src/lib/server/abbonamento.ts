@@ -1,7 +1,15 @@
-import { and, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { projects, subscriptions, users } from "@/db/schema";
+import { pianiAssegnati, projects, subscriptions, users } from "@/db/schema";
+import {
+  ePiano,
+  pianoDelPrezzo,
+  risolviPiano,
+  type AssegnazioneLetta,
+  type Piano,
+  type PianoRisolto,
+} from "@/features/subscriptions/piani";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // «QUESTA PERSONA PUÒ USARE IL PRO?» — UNA definizione sola (2/8)
@@ -121,4 +129,76 @@ export const modelloRiservato = async (templateId: string): Promise<boolean> => 
   } catch {
     return false;
   }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL PIANO DI UNA PERSONA (3/8) — «gratis, Pro o Ultra», in un posto solo
+//
+// Sta qui e non in un modulo nuovo per la ragione per cui questo file esiste:
+// il 2/8 «ha il Pro» aveva DUE definizioni divergenti, e il guasto che ne
+// sarebbe uscito era invisibile — pannello che mostra sbloccato, server che
+// risponde «paga», niente nei log. Aggiungere un secondo risolutore per i tre
+// livelli avrebbe ricreato lo stesso difetto moltiplicato per tre.
+//
+// Le REGOLE (chi vince fra le fonti, come scadono i regali) non sono qui: sono
+// in `features/subscriptions/piani.ts`, che è puro e ha i suoi unitari con
+// `adesso` iniettato. Qui si LEGGE il database e si passa tutto a quelle.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Che piano ha questa persona adesso, e **perché**.
+ *
+ * La `fonte` non è un lusso: è ciò che rende la struttura verificabile OGGI,
+ * a beta aperta, senza cambiare l'accesso di nessuno. Il pannello la mostra —
+ * «ultra · beta aperta» contro «ultra · assegnato da Marco, scade il 3/11» —
+ * e se il risolutore sbagliasse si vedrebbe subito, invece che il giorno in
+ * cui la beta si chiude, che è il giorno in cui non deve essere rotto.
+ */
+export const pianoDi = async (
+  userId: string,
+  email?: string | null,
+  adesso: number = Date.now(),
+): Promise<PianoRisolto> => {
+  const scorciatoia = proSenzaDatabase(email);
+
+  // L'assegnazione è l'ULTIMA riga del registro per questa persona: le
+  // precedenti restano scritte, con chi e perché.
+  let assegnato: AssegnazioneLetta | null = null;
+  let stripe: Piano | null = null;
+  try {
+    const [riga] = await db
+      .select({ piano: pianiAssegnati.piano, scadeIl: pianiAssegnati.scadeIl })
+      .from(pianiAssegnati)
+      .where(eq(pianiAssegnati.userId, userId))
+      .orderBy(desc(pianiAssegnati.createdAt))
+      .limit(1);
+    if (riga && ePiano(riga.piano)) {
+      assegnato = { piano: riga.piano, scadeIl: riga.scadeIl ?? null };
+    }
+
+    const [ab] = await db
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.userId, userId));
+    if (ab) {
+      const { statoAbbonamento } = await import("@/features/subscriptions/lib");
+      if (statoAbbonamento(ab, adesso) === "attivo") stripe = pianoDelPrezzo(ab.priceId);
+    }
+  } catch {
+    // ⚠️ Nel dubbio si APRE, come sopra: un guasto del database non deve
+    // trasformare la libreria in un muro per chi ha pagato. Ma si dichiara la
+    // fonte «beta», non «assegnato»: dire «gliel'ha dato Marco» quando non lo
+    // sappiamo sarebbe inventare una decisione che nessuno ha preso.
+    return { piano: "ultra", fonte: "beta", scadeIl: null };
+  }
+
+  return risolviPiano(
+    {
+      assegnato,
+      stripe,
+      beta: scorciatoia === "beta",
+      allowlist: scorciatoia === "owner",
+    },
+    adesso,
+  );
 };

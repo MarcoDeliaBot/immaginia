@@ -723,3 +723,30 @@ export const brandKit = pgTable("brand_kit", {
   contactSite: text("contactSite"),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL REGISTRO DEI PIANI ASSEGNATI A MANO (3/8, v38)
+//
+// Tabella NUOVA, quindi sicura secondo la regola di CLAUDE.md: sono le colonne
+// su tabelle esistenti (`user`) a dover restare fuori da qui, perché il login
+// non deve mai dipendere da una colonna appena aggiunta.
+//
+// ⚠️ Nessuna chiave primaria su `userId`: è un REGISTRO che si aggiunge, non
+// una riga che si sovrascrive. Lo stato corrente è l'ultima riga per persona.
+// Con una riga mutabile, il «motivo obbligatorio» del pannello sarebbe una
+// falsa garanzia: obbligatorio da scrivere e distrutto al cambio successivo.
+// Stesso pattern di `moderation_action` e `proposta`, e per la stessa ragione
+// posta da Marco per la moderazione: reversibile, e resta scritto chi ha deciso.
+// ─────────────────────────────────────────────────────────────────────────────
+export const pianiAssegnati = pgTable("piano_assegnato", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  /** "gratis" | "pro" | "ultra" — validato da `ePiano`, non dal database. */
+  piano: text("piano").notNull(),
+  motivo: text("motivo"),
+  assegnatoDa: text("assegnatoDa"),
+  scadeIl: timestamp("scadeIl", { mode: "date" }),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});

@@ -188,6 +188,14 @@ export const AMBIENTE: VoceAmbiente[] = [
   // ── Pagamenti ───────────────────────────────────────────────────────────
   { nome: "STRIPE_SECRET_KEY", classe: "funzione", area: "pagamenti", senza: "nessuno può abbonarsi: il checkout non parte", schema: testo },
   { nome: "STRIPE_PRICE_ID", classe: "funzione", area: "pagamenti", senza: "il checkout parte e non sa cosa far pagare", schema: testo },
+  // ⚠️ NON IMPOSTATA, ED È GIUSTO COSÌ (4/8). Il price id dell'Ultra su Stripe
+  // non esiste ancora: senza, `pianoDelPrezzo` risponde `pro` a qualunque
+  // pagamento, che è il comportamento corretto finché l'Ultra non si vende.
+  // Sta in questo elenco perché `piani.ts` la LEGGE — e il gate `test:env`
+  // pretende che ogni variabile letta da `src/` sia dichiarata qui. Non è
+  // burocrazia: una variabile letta e non dichiarata è una funzione che dipende
+  // da qualcosa che nessuno sa di dover impostare.
+  { nome: "STRIPE_PRICE_ID_ULTRA", classe: "funzione", area: "pagamenti", senza: "un pagamento Ultra viene letto come Pro, che oggi e' corretto perche' l'Ultra non si vende", schema: testo },
   {
     nome: "STRIPE_WEBHOOK_SECRET",
     classe: "funzione",

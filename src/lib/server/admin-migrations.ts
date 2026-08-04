@@ -70,6 +70,7 @@ export const MIGRATED_TABLES = [
   "moderation_action",
   "proposta",
   "roadmap_vote",
+  "piano_assegnato",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -750,6 +751,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v35();
   await v36();
   await v37();
+  await v38();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1161,5 +1163,49 @@ const v37 = async () => {
   `);
   await db.execute(sql`
     ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapTitolo" text
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v38 — I TRE PIANI ASSEGNABILI DAL PANNELLO (3/8, richiesta di Marco: «dal
+// pannello admin posso modificare quando l'utente è normale, Pro o Ultra»)
+//
+// ── ⚠️ PERCHÉ UNA TABELLA NUOVA E NON UNA COLONNA SU `subscription` ──
+// Un piano REGALATO da Marco e uno COMPRATO su Stripe non sono la stessa cosa,
+// e metterli nella stessa riga produce due guasti concreti:
+//   · il giorno che i webhook Stripe si accendono, il webhook riscriverebbe la
+//     riga e cancellerebbe la decisione presa a mano, in silenzio;
+//   · e `lib/server/promo.ts` conta `SELECT COUNT(*) FROM "subscription"` per
+//     sapere quanti posti restano del prezzo di lancio. Un regalo scritto lì
+//     **ruberebbe un posto dei 500 a 5,90 €** a qualcuno che avrebbe pagato.
+//
+// ── ⚠️ ED È UN REGISTRO CHE SI AGGIUNGE, NON UNA RIGA CHE SI SOVRASCRIVE ──
+// Nessuna chiave primaria su `userId`. Lo stato corrente è **l'ultima riga**
+// per persona, e le precedenti restano. È lo stesso pattern di
+// `moderation_action` (v35) e `proposta` (v36), e per la stessa ragione che
+// Marco aveva già posto per la moderazione: **reversibile, e resta scritto chi
+// l'ha deciso**. Con una riga mutabile il «motivo obbligatorio» sarebbe una
+// falsa garanzia — obbligatorio da scrivere, distrutto al cambio successivo.
+//
+// `scadeIl` nullable: un regalo può avere una fine (tre mesi al beta tester)
+// oppure no (un collaboratore). Chi lo legge lo confronta con `adesso` passato
+// da fuori — vedi `features/subscriptions/piani.ts`, non in una `WHERE > now()`,
+// così il caso «esattamente il giorno della scadenza» si può provare.
+// ─────────────────────────────────────────────────────────────────────────────
+const v38 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "piano_assegnato" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "piano" text NOT NULL,
+      "motivo" text,
+      "assegnatoDa" text,
+      "scadeIl" timestamp,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "piano_assegnato_user_idx"
+    ON "piano_assegnato" ("userId", "createdAt" DESC)
   `);
 };

@@ -1,0 +1,177 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// I TRE PIANI (3/8 — richiesta di Marco: «la struttura sia fatta totalmente»)
+//
+// ── COSA C'ERA PRIMA ──
+// Niente. `permessiAbbonamento` conosceva tre STATI del pagamento — attivo,
+// in ritardo, scaduto — e nessun LIVELLO. «Ultra» esisteva solo come numero in
+// `prezzi.ts` e come elenco di vantaggi su una pagina: nel codice non c'era
+// niente capace di dire «questa persona è Ultra».
+//
+// ── PERCHÉ UN MODULO PURO, E PERCHÉ SEPARATO ──
+// Qui dentro non si legge il database e non si chiede l'ora al sistema.
+// `adesso` si passa da fuori, esattamente come in `statoAbbonamento`: una
+// funzione che guarda l'orologio non si può provare, e il caso «esattamente il
+// giorno della scadenza» diventerebbe irriproducibile. È la stessa regola già
+// scritta per `filtraPerVista` (29/7) e `interpretaAzione` (31/7).
+//
+// ── ⚠️ PIANO E STATO SONO DUE ASSI, NON UNO ──
+// La prima versione di questa struttura appendeva un `piano` accanto ai
+// booleani esistenti. Una revisione l'ha bocciata con un caso concreto: così
+// diventano rappresentabili stati privi di senso — `{active: true, piano:
+// "gratis"}` — e nessuno dice al client cosa farne. I permessi si derivano
+// dalla COPPIA (piano, stato), non da uno con l'altro appeso.
+//
+// LIVELLO  = quanto ti spetta ....... gratis | pro | ultra
+// STATO    = se hai pagato ........... attivo | in-ritardo | scaduto
+//
+// Un Ultra che non paga da un mese ha livello `ultra` e stato `scaduto`: non
+// può usare niente, ma **il livello non si perde** — se rientra torna Ultra,
+// non Pro. Tenerli separati è ciò che rende quella frase vera.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** I tre livelli, in ordine crescente. L'ordine dell'array È la gerarchia. */
+export const PIANI = ["gratis", "pro", "ultra"] as const;
+
+export type Piano = (typeof PIANI)[number];
+
+export const ePiano = (v: unknown): v is Piano =>
+  typeof v === "string" && (PIANI as readonly string[]).includes(v);
+
+/** Quanto vale un piano, per confrontarli. `gratis` = 0. */
+export const livelloDi = (piano: Piano): number => PIANI.indexOf(piano);
+
+/**
+ * Il più alto fra due piani.
+ *
+ * ⚠️ Serve per sommare i REGALI, non per applicare le decisioni dell'admin.
+ * Una decisione presa a mano vince e basta — anche verso il basso — altrimenti
+ * la tendina del pannello mentirebbe: scegliere «gratis» per qualcuno che ha un
+ * abbonamento attivo non farebbe niente, in silenzio, e l'unica via d'uscita
+ * sarebbe cancellare l'abbonamento su Stripe. Vedi `risolviPiano`.
+ */
+export const pianoPiuAlto = (a: Piano, b: Piano): Piano =>
+  livelloDi(a) >= livelloDi(b) ? a : b;
+
+/** Da dove viene il piano che una persona ha adesso. Serve a poterlo spiegare. */
+export type FontePiano =
+  | "beta" // la beta aperta: tutti al massimo finché dura
+  | "allowlist" // l'elenco di email del proprietario
+  | "assegnato" // una decisione presa nel pannello, che resta scritta
+  | "stripe" // un abbonamento comprato
+  | "nessuna"; // gratis, e non perché qualcuno l'abbia deciso
+
+export interface PianoRisolto {
+  piano: Piano;
+  fonte: FontePiano;
+  /** Quando scade la ragione, se scade. `null` = non scade. */
+  scadeIl: Date | null;
+}
+
+/** Una riga del registro delle assegnazioni, letta dal database. */
+export interface AssegnazioneLetta {
+  piano: Piano;
+  scadeIl: Date | null;
+}
+
+/**
+ * Chi vince, fra tutte le ragioni per cui una persona potrebbe avere un piano.
+ *
+ * ── ⚠️ L'ORDINE NON È «IL PIÙ ALTO VINCE» ──
+ * È la correzione più importante che questa struttura ha ricevuto. La prima
+ * versione prendeva il massimo fra tutte le fonti, e con quella regola
+ * **declassare qualcuno era impossibile**: l'admin sceglieva «gratis», il
+ * risolutore calcolava `max(gratis, ultra) = ultra`, e la persona restava
+ * Ultra senza che comparisse un errore da nessuna parte. Una tendina che a
+ * volte non fa niente è peggio di una tendina che non c'è.
+ *
+ * Quindi: **una decisione presa a mano nel pannello vince su tutto**, in su e
+ * in giù. Le altre fonti si sommano fra loro col massimo, perché sono regali
+ * (la beta, l'allowlist) o fatti (l'abbonamento comprato), e fra due regali
+ * vale il più generoso.
+ *
+ * ── E L'ABBONAMENTO COMPRATO NON SPARISCE ──
+ * Anche quando un'assegnazione lo scavalca, chi guarda deve poter vedere che
+ * sotto c'è gente che paga: il pannello mostra la fonte, e `risolviPiano`
+ * restituisce quale ha vinto. Un declassamento silenzioso di un abbonato
+ * sarebbe un modo per perdere soldi senza accorgersene.
+ */
+export const risolviPiano = (
+  fonti: {
+    /** L'ultima riga del registro, se c'è e se non è scaduta. */
+    assegnato?: AssegnazioneLetta | null;
+    /** Il piano che l'abbonamento Stripe dà, se è attivo. */
+    stripe?: Piano | null;
+    /** `true` se la beta aperta è accesa. */
+    beta?: boolean;
+    /** `true` se l'email è nell'allowlist del proprietario. */
+    allowlist?: boolean;
+  },
+  adesso: number = Date.now(),
+): PianoRisolto => {
+  // 1. La decisione umana, se è ancora valida. Vince su tutto, anche in giù.
+  const a = fonti.assegnato;
+  if (a && (a.scadeIl === null || a.scadeIl.getTime() > adesso)) {
+    return { piano: a.piano, fonte: "assegnato", scadeIl: a.scadeIl };
+  }
+
+  // 2. Le altre ragioni, col più generoso che vince.
+  let piano: Piano = "gratis";
+  let fonte: FontePiano = "nessuna";
+  const considera = (p: Piano, f: FontePiano) => {
+    if (livelloDi(p) > livelloDi(piano)) {
+      piano = p;
+      fonte = f;
+    }
+  };
+  if (fonti.stripe) considera(fonti.stripe, "stripe");
+  // La beta e l'allowlist danno il MASSIMO, non «pro»: durante la beta aperta
+  // il prodotto è tutto gratuito, e dare metà delle funzioni sarebbe una
+  // promessa a metà. Il giorno che la beta si chiude, questa riga sparisce da
+  // sola perché `beta` diventa falso.
+  if (fonti.beta) considera("ultra", "beta");
+  if (fonti.allowlist) considera("ultra", "allowlist");
+
+  return { piano, fonte, scadeIl: null };
+};
+
+/**
+ * Quale piano dà un `priceId` di Stripe.
+ *
+ * ⚠️ Oggi risponde sempre `pro`, e non è una svista: esiste **un solo**
+ * `STRIPE_PRICE_ID` fra le variabili d'ambiente, e i pagamenti sono spenti
+ * (`PIANI_A_PAGAMENTO_ATTIVI = false`). Il giorno che nasce il price id
+ * dell'Ultra, si aggiunge qui — in un posto solo, e chi legge sa dove
+ * guardare. Fingere adesso una mappa completa vorrebbe dire scrivere un elenco
+ * di identificativi inventati che nessuno potrebbe verificare.
+ */
+export const pianoDelPrezzo = (priceId: string | null | undefined): Piano | null => {
+  if (!priceId) return null;
+  const ultra = process.env.STRIPE_PRICE_ID_ULTRA?.trim();
+  if (ultra && priceId === ultra) return "ultra";
+  return "pro";
+};
+
+/** Come si chiama un piano davanti a una persona. */
+export const NOME_PIANO: Record<Piano, string> = {
+  gratis: "Gratis",
+  pro: "Pro",
+  ultra: "Ultra",
+};
+
+/** Perché ha quel piano, detto in una riga. Il pannello lo mostra così com'è. */
+export const spiegaFonte = (r: PianoRisolto): string => {
+  switch (r.fonte) {
+    case "beta":
+      return "beta aperta: tutti al massimo";
+    case "allowlist":
+      return "email nell'elenco del proprietario";
+    case "assegnato":
+      return r.scadeIl
+        ? `assegnato dal pannello, scade il ${r.scadeIl.toLocaleDateString("it-IT")}`
+        : "assegnato dal pannello, senza scadenza";
+    case "stripe":
+      return "abbonamento pagato";
+    case "nessuna":
+      return "nessun abbonamento";
+  }
+};

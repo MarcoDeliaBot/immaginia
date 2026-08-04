@@ -10,6 +10,46 @@
 
 ---
 
+## 4 agosto 2026 — Chiuso il lavoro sui tre livelli di abbonamento
+
+Marco: «chiudi tu il lavoro sui piani abbonamento». Era fermo **non committato**
+sul clone dal 3/8 alle 16:56, di un'altra sessione, ed è la sua richiesta «la
+struttura sia fatta totalmente».
+
+### Che cosa ho trovato, e perché l'ho committato quasi intatto
+
+Il lavoro era **completo e fatto bene**, non una bozza. `features/subscriptions/
+piani.ts` è un modulo **puro** — non legge il database e non chiede l'ora, che è
+la regola già scritta per `statoAbbonamento` e `filtraPerVista` — con 16 prove.
+`lib/server/abbonamento.ts` legge il database e gli passa tutto, invece di
+aggiungere un secondo risolutore: sarebbe stato il difetto del 2/8 («ha il Pro»
+con due definizioni divergenti) moltiplicato per tre.
+
+⚠️ **La scelta che regge l'insieme**: piano e stato del pagamento sono **due
+assi separati**, non uno appeso all'altro. Un Ultra che non paga da un mese ha
+livello `ultra` e stato `scaduto`: non può usare niente, ma **il livello non si
+perde** — se rientra torna Ultra, non Pro. Con un solo asse diventerebbero
+rappresentabili stati privi di senso.
+
+### Il difetto era una riga, e teneva rossa tutta la catena
+
+`piani.ts` legge `STRIPE_PRICE_ID_ULTRA`, che non era dichiarata: `test:env`
+diventava rosso e — siccome `npm run check` incatena con `&&` — **fermava i
+dodici gate successivi**. Dichiarata in `src/lib/ambiente.ts` e in
+`.env.example`, con scritto perché va lasciata **vuota**: senza, un pagamento
+viene letto come Pro, che oggi è il comportamento giusto perché l'Ultra non si
+vende.
+
+⚠️ **Non ho toccato la logica.** Il codice spiega da sé perché `pianoDelPrezzo`
+risponde sempre `pro` oggi, e fingere una mappa completa di price id inventati
+sarebbe stato peggio del silenzio.
+
+**Verifiche**: `npm run check` **verde per intero** — 21 gate su 21, per la
+prima volta da quando quel lavoro era sul clone. tsc pulito, 1944 unitarie di
+cui 16 dei piani.
+
+---
+
 ## 4 agosto 2026 — I lavori 1, 2 e 3: due chiusi, il terzo misurato e riaperto
 
 Marco: «procedi con i lavori 1, 2 e 3 fino al completamento». **Senza numero di
