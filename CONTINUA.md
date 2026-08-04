@@ -10,6 +10,48 @@
 
 ---
 
+## 4 agosto 2026 — Voce 32, terza misura: la strada esiste, e la causa era un import
+
+Marco: «procedi con la voce 32». Non l'ho chiusa, ma il giro non è stato a
+vuoto: ho trovato **perché** le due strade precedenti fallivano, e il numero che
+dice quanto vale il lavoro.
+
+### La causa, che non avevo indagato
+
+Le due strade di stamattina spostavano le chiavi in un modulo e misuravano
+**+185 byte invece di −7.000**. Avevo attribuito la colpa alla strategia di
+webpack. Sbagliato: la causa era che **`en.ts` importava il modulo estratto**,
+sia pure con `import type` — e finché il file che sta nel pacchetto iniziale lo
+tocca, webpack li tiene insieme.
+
+### L'esperimento decisivo, e il numero
+
+138 chiavi `video.*` estratte in un modulo che **nessuno importa, nemmeno come
+tipo**:
+
+| | |
+|---|---|
+| prima | 428.709 byte |
+| dopo | **422.317 byte** |
+| | **−6.392**, e le stringhe spariscono da tutti e 23 i chunk dell'editor |
+
+⚠️ Quella build **non compila** — i 31 dizionari tradotti hanno chiavi che
+`TranslationKey` non conosce più. È un esperimento, non una consegna, ed è stato
+**ripristinato subito**: `tsc` pulito, budget verdi, tetto non alzato.
+
+### Che cosa lascia a chi riprende
+
+**(1)** Il risparmio è reale: ~6,4 KB per il solo gruppo `video`, su **26 gruppi
+estranei all'editor**. L'ordine di grandezza del lavoro intero è **decine di
+KB** — contro i 765 byte che il 3/8 avevano fatto alzare il tetto.
+
+**(2)** Il problema da risolvere non è «come divido il dizionario»: è **come
+comporre `TranslationKey` senza che `en.ts` tocchi il modulo estratto**. Serve
+un tipo che includa le chiavi estratte senza importarle da lì, più un controllo
+che impedisca ai due di divergere. È lì che va speso il prossimo giro.
+
+---
+
 ## 4 agosto 2026 — I due dubbi, sciolti misurando
 
 Marco: «indaga i due dubbi». Erano le uniche due voci che avevo lasciato senza
