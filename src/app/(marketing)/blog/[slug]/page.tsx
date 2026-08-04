@@ -7,6 +7,7 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { ARTICOLI } from "@/lib/blog";
 import { articoloPubblico } from "@/lib/server/blog-store";
 import { BloccoArticolo } from "../blog-blocks";
+import { BlogCopertina } from "../blog-copertina";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UN ARTICOLO.
@@ -47,7 +48,17 @@ export const generateMetadata = async ({
       url: `/blog/${a.slug}`,
       type: "article",
       publishedTime: a.data,
-      images: ["/og.png"],
+      // ⚠️ La rotta, non la foto grezza (4/8, voce 24): garantisce 1200×630 —
+      // vedi il perché in `og-image/route.tsx`. Senza copertina quella rotta
+      // rimanda all'immagine generica, quindi qui non serve un ramo.
+      images: [
+        {
+          url: `/blog/${a.slug}/og-image`,
+          width: 1200,
+          height: 630,
+          alt: a.copertina?.alt ?? a.titolo,
+        },
+      ],
     },
   };
 };
@@ -90,6 +101,10 @@ export default async function ArticoloPage({
             {a.titolo}
           </h1>
           <p className="mt-5 text-[19px] leading-8 text-slate-600">{a.descrizione}</p>
+
+          {/* Il perché delle scelte (spazio riservato, `alt`, `eager`) sta nel
+              componente: è condiviso con l'indice e con la pagina di anteprima. */}
+          <BlogCopertina copertina={a.copertina} variante="articolo" />
 
           <div className="mt-8">
             {a.corpo.map((blocco, i) => (

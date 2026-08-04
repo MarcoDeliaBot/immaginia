@@ -272,6 +272,61 @@ export const AdminBlogEditor = () => {
             </span>
           </label>
 
+          {/* ── LA COPERTINA (4/8, voce 24) ─────────────────────────────────
+              ⚠️ I due campi stanno INSIEME e non sono separabili: senza testo
+              alternativo la copertina viene scartata dalla sanificazione, quindi
+              un indirizzo scritto da solo si perderebbe al salvataggio **senza
+              un messaggio**. Il riquadro lo dice prima, non dopo. */}
+          <div className="rounded-xl border border-slate-200 p-3">
+            <span className="mb-2 block text-[13.5px] font-medium text-slate-600">
+              Copertina — l&apos;immagine in cima all&apos;articolo, nell&apos;elenco e
+              nell&apos;anteprima social
+            </span>
+            <label className="block">
+              <span className="mb-1 block text-[13px] text-muted-foreground">
+                Indirizzo (dai caricamenti di Immaginia, oppure un percorso che inizia con /)
+              </span>
+              <input
+                data-testid="admin-blog-copertina-src"
+                value={bozza.copertina?.src ?? ""}
+                onChange={(e) =>
+                  aggiorna({
+                    copertina: e.target.value
+                      ? { src: e.target.value, alt: bozza.copertina?.alt ?? "" }
+                      : undefined,
+                  })
+                }
+                className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
+              />
+            </label>
+            <label className="mt-2 block">
+              <span className="mb-1 block text-[13px] text-muted-foreground">
+                Che cosa si vede nell&apos;immagine — obbligatorio, lo legge chi non la vede
+              </span>
+              <input
+                data-testid="admin-blog-copertina-alt"
+                value={bozza.copertina?.alt ?? ""}
+                onChange={(e) =>
+                  aggiorna({
+                    copertina: bozza.copertina
+                      ? { src: bozza.copertina.src, alt: e.target.value }
+                      : undefined,
+                  })
+                }
+                disabled={!bozza.copertina?.src}
+                className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50 disabled:bg-slate-50"
+              />
+            </label>
+            {bozza.copertina?.src && !bozza.copertina.alt.trim() ? (
+              <span
+                data-testid="admin-blog-copertina-avviso"
+                className="mt-1.5 block text-[13px] font-medium text-amber-700"
+              >
+                Senza questa descrizione la copertina non viene salvata.
+              </span>
+            ) : null}
+          </div>
+
           <div className="space-y-2">
             {bozza.corpo.map((b, i) => (
               <div key={i} className="rounded-xl border p-3">

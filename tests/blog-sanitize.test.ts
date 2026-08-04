@@ -221,3 +221,63 @@ test("una lapide NON e' un articolo valido", () => {
   // non mostrare niente: e' la differenza fra «tolto» e «rotto».
   assert.equal(sanificaArticolo(MARCATORE_ARCHIVIATO), null);
 });
+
+// ═══ COPERTINA (4/8, voce 24) ════════════════════════════════════════════════
+//
+// ⚠️ QUESTE PROVE ESISTONO PER UNA TRAPPOLA SCRITTA IN ROADMAP.md PRIMA DI
+// CADERCI. `sanificaArticolo` **ricostruisce il literal campo per campo** e non
+// fa spread: un campo aggiunto all'interfaccia e dimenticato lì **compila** — è
+// opzionale — e viene buttato via due volte, in scrittura e in rilettura. Il
+// guasto peggiore possibile per una prova a mano: l'articolo del *seme*
+// mostrerebbe la copertina (non passa dalla sanificazione) e quello scritto dal
+// pannello no. Quindi la prima prova qui sotto non guarda un caso limite:
+// guarda che il campo **sopravviva al giro**.
+
+test("la copertina sopravvive alla sanificazione (la trappola del literal)", () => {
+  const a = sanificaArticolo({
+    ...buono,
+    copertina: { src: "https://utfs.io/f/foto.jpg", alt: "Un collage di foto" },
+  });
+  assert.ok(a);
+  assert.deepEqual(a.copertina, {
+    src: "https://utfs.io/f/foto.jpg",
+    alt: "Un collage di foto",
+  });
+});
+
+test("un articolo senza copertina resta valido, e il campo non compare", () => {
+  const a = sanificaArticolo(buono);
+  assert.ok(a);
+  assert.equal("copertina" in a, false);
+});
+
+test("senza testo alternativo la copertina non passa: sarebbe muta per chi non vede", () => {
+  for (const alt of ["", "   ", undefined, null, 42]) {
+    const a = sanificaArticolo({ ...buono, copertina: { src: "https://utfs.io/f/x.jpg", alt } });
+    assert.ok(a, String(alt));
+    assert.equal(a.copertina, undefined, String(alt));
+  }
+});
+
+test("solo i nostri host, e i percorsi interni", () => {
+  const passa = (src: string) =>
+    sanificaArticolo({ ...buono, copertina: { src, alt: "descritta" } })?.copertina?.src;
+
+  // I nostri caricamenti e un percorso interno.
+  assert.equal(passa("https://utfs.io/f/a.jpg"), "https://utfs.io/f/a.jpg");
+  assert.ok(passa("https://abc.ufs.sh/f/b.png"));
+  assert.equal(passa("/images/copertina.png"), "/images/copertina.png");
+
+  // ⚠️ `//host` NON è un percorso interno: in un browser è un indirizzo
+  // assoluto verso un altro dominio, scritto per sembrare interno. È la forma
+  // con cui questo controllo si aggira se lo si scrive guardando la prima barra.
+  assert.equal(passa("//male.example/x.jpg"), undefined);
+  // Un dominio che CONTIENE il nostro host non è il nostro host.
+  assert.equal(passa("https://utfs.io.male.example/x.jpg"), undefined);
+  // Niente http in chiaro, niente `data:`, niente `javascript:`.
+  assert.equal(passa("http://utfs.io/f/a.jpg"), undefined);
+  assert.equal(passa("data:image/png;base64,AAAA"), undefined);
+  assert.equal(passa("javascript:alert(1)"), undefined);
+  // Un host estraneo qualunque.
+  assert.equal(passa("https://tracker.example/pixel.gif"), undefined);
+});

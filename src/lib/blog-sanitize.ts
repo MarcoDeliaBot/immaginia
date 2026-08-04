@@ -35,6 +35,10 @@ export const LIMITI = {
   descrizione: 300,
   domanda: 300,
   lang: 12,
+  /** Indirizzo della copertina. Generoso: gli URL dei caricamenti sono lunghi. */
+  copertinaSrc: 500,
+  /** Testo alternativo della copertina: una frase, non un paragrafo. */
+  copertinaAlt: 250,
   testo: 4_000,
   voci: 30,
   righe: 60,
@@ -46,6 +50,58 @@ const stringa = (v: unknown, max: number): string =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
 /** Minuscolo, lettere numeri e trattini. Lo stesso formato degli slug esistenti. */
+// ─────────────────────────────────────────────────────────────────────────────
+// LA COPERTINA (4/8, voce 24)
+//
+// ── ⚠️ GLI HOST SONO UN ELENCO CHIUSO, E NON È PIGNOLERIA ──
+// Questo indirizzo finisce in un `<img>` di una **pagina pubblica**, e ci
+// arriva dal pannello, cioè dal database. Un indirizzo esterno libero è:
+// · un contenuto che **cambia sotto di noi** — chi lo ospita può sostituire la
+//   foto con qualunque cosa, il giorno dopo, sulla nostra pagina;
+// · nel caso peggiore un **pixel che traccia i lettori** dal nostro dominio,
+//   cioè esattamente quello che `/privacy` dichiara di non fare.
+// Quindi: o è un percorso interno, o è uno degli host dei nostri caricamenti —
+// gli stessi che `next.config.mjs` già autorizza per `next/image`. Fuori da lì
+// la copertina **non esiste**, e l'articolo esce senza: meglio senza immagine
+// che con un'immagine di cui non rispondiamo.
+const HOST_COPERTINA = ["utfs.io", "ufs.sh"] as const;
+
+const srcCopertinaValido = (grezzo: string): string | null => {
+  const s = grezzo.trim();
+  if (!s) return null;
+  // Percorso interno: `/qualcosa`. ⚠️ `//host` NO — in un browser è un
+  // indirizzo assoluto verso un altro dominio, scritto in modo da sembrare
+  // interno. È la forma con cui questo controllo si aggira, se lo si scrive
+  // guardando solo la prima barra.
+  if (s.startsWith("/") && !s.startsWith("//")) return s;
+  let url: URL;
+  try {
+    url = new URL(s);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:") return null;
+  const host = url.hostname.toLowerCase();
+  const permesso = HOST_COPERTINA.some((h) => host === h || host.endsWith(`.${h}`));
+  return permesso ? url.toString() : null;
+};
+
+/**
+ * La copertina sanificata, oppure `null`.
+ *
+ * ⚠️ Senza `alt` non c'è copertina: il tipo lo pretende, e qui si pretende
+ * anche dai dati che arrivano dal database — dove il tipo non è mai passato.
+ */
+export const copertinaValida = (v: unknown): { src: string; alt: string } | null => {
+  if (!v || typeof v !== "object") return null;
+  const c = v as Record<string, unknown>;
+  const src = srcCopertinaValido(stringa(c.src, LIMITI.copertinaSrc));
+  if (!src) return null;
+  const alt = stringa(c.alt, LIMITI.copertinaAlt);
+  if (!alt) return null;
+  return { src, alt };
+};
+
 export const slugValido = (v: unknown): string | null => {
   const s = stringa(v, LIMITI.slug).toLowerCase();
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) ? s : null;
@@ -133,10 +189,22 @@ export const sanificaArticolo = (grezzo: unknown): Articolo | null => {
     .filter((b): b is BlocoArticolo => !!b);
   if (!corpo.length) return null;
 
+  // ⚠️ QUESTO `return` RICOSTRUISCE IL LITERAL CAMPO PER CAMPO, e non fa spread.
+  // È voluto — così un campo sconosciuto che arriva dal database non entra in
+  // una pagina pubblica — ma ha un prezzo che va detto a chi aggiunge un campo
+  // all'interfaccia: **se non lo aggiungi anche qui, compila e sparisce**, due
+  // volte, in scrittura e in lettura. Il guasto peggiore possibile per una prova
+  // a mano: l'articolo del **seme** mostrerebbe la copertina (non passa di qui)
+  // e quello scritto dal pannello no. La copertina è il primo campo aggiunto
+  // dopo che questa trappola è stata scritta in ROADMAP.md, e ci sono prove
+  // unitarie che la seguono in tutte e due le direzioni — scrittura e rilettura.
+  const copertina = copertinaValida(a.copertina);
+
   return {
     slug,
     titolo,
     descrizione,
+    ...(copertina ? { copertina } : {}),
     corpo,
     // La lingua non è limitata alle 32 dell'interfaccia: vedi la testa di
     // `blog.ts` — il giorno che si scrive in swahili non si tocca niente.

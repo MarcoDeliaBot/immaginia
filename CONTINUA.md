@@ -10,6 +10,64 @@
 
 ---
 
+## 4 agosto 2026 — I lavori 1, 2 e 3: due chiusi, il terzo misurato e riaperto
+
+Marco: «procedi con i lavori 1, 2 e 3 fino al completamento». **Senza numero di
+release.**
+
+### 1 · Il changelog ospita le consegne senza numero (voce 34) — CHIUSA
+
+`version` è diventato **facoltativo**: una consegna senza numero si presenta
+come «Consegna del <data>» invece di ricevere un numero inventato — che sarebbe
+un dato falso, inesistente in ROADMAP.md e su `/roadmap`, messo lì per far
+tornare un'impaginazione.
+
+⚠️ **La causa, non l'istanza.** Il vecchio controllo guardava
+`changelog.includes(version)`: una consegna senza numero non cambia la versione,
+quindi era invisibile **per costruzione**. Adesso quattro controlli derivano le
+consegne dalle **sezioni datate di ROADMAP.md** — che si scrivono per forza — e
+pretendono un marcatore: `<!-- changelog: si · data -->` o `no` col motivo. Un
+«sì» senza voce corrispondente è rosso, e me l'ha preso mentre scrivevo questa
+consegna.
+
+### 2 · La copertina dell'articolo (voce 24) — CHIUSA
+
+Campo con `alt` obbligatorio, tre superfici da un dato solo, host ristretti,
+`og-image` a 1200×630. 5 unitarie + 11 in browser.
+
+⚠️ **Due difetti che il tipo non poteva vedere.** La rotta compilava, passava
+lint, e in browser rispondeva **niente**: stato 000, zero byte. Satori pretende
+un URL **assoluto**; e `new ImageResponse()` non disegna dentro il `try` —
+prepara uno stream, quindi l'errore cadeva **fuori** dal `catch` e la
+connessione moriva a metà. I byte ora si materializzano dentro il try.
+
+⚠️ **Il budget ESLint ha fermato la consegna**: 49 su 46. Non l'ho alzato —
+`next/image` e `backgroundImage` lo riportano a **46/46**, e la rotta produce lo
+stesso identico file (592.409 byte).
+
+### 3 · Spezzare `en.ts` (voce 32) — ⛔ NON FUNZIONA COSÌ, e ora c'è il numero
+
+La premessa era vera: il chunk con `en.ts` è **101 KB** ed è fra i 23
+dell'editor. Ma spostare le 138 chiavi di `video.*` in un modulo importato dalla
+sua superficie dà **+185 byte invece di −7.000**. Seconda strada (modulo dati
+puro, registrazione dalla pagina): **stesso identico numero**. La causa,
+misurata cercando le stringhe nei file costruiti: **webpack rimette il modulo
+nello stesso chunk condiviso** di `en.ts`. È lo stesso fenomeno già scritto per
+GA il 3/8.
+
+Resta `import()` dinamico, che però reintroduce ciò per cui `en` è sincrono: un
+istante di **chiavi grezze** sullo schermo. Chi riprende parta da lì. Tutto
+ripristinato, budget verde, **tetto non alzato**.
+
+### E una decisione di Marco sulla voce 33
+
+«Quando attiveremo n8n saranno decine al giorno, non modifichiamo quella
+frase.» Quindi la 33 cambia natura: non è più «correggi il testo», è «fai quello
+che il testo promette», ed è diventata un pezzo della **voce 9**, che per questo
+è salita al quarto posto dell'ordine.
+
+---
+
 ## 4 agosto 2026 — L'ordine di priorità era la quarta coda, e l'unica non sorvegliata
 
 Marco: «rileggi attentamente tutto, fai un'analisi approfondita; se non capisci

@@ -37,6 +37,38 @@ export type BlocoArticolo =
   /** Una tabella semplice: intestazioni e righe. Serve alle misure dei social. */
   | { tipo: "tabella"; intestazioni: string[]; righe: string[][] };
 
+/**
+ * L'immagine in cima all'articolo (4/8, voce 24 — Marco vuole pubblicarne uno
+ * con l'immagine in cima).
+ *
+ * ── ⚠️ PERCHÉ UN CAMPO E NON UN BLOCCO DI `corpo` ──
+ * Sono due cose che si somigliano e rispondono a domande diverse. Un blocco sta
+ * **dentro** il corpo, quindi sotto titolo e descrizione: non è una copertina,
+ * ed è invisibile a chi non apre l'articolo. La copertina invece deve fare
+ * **tre** mestieri con un dato solo: l'immagine in cima, la **miniatura
+ * nell'indice** e l'**anteprima social**. Un blocco può fare solo il primo.
+ *
+ * ── E PERCHÉ `alt` NON È FACOLTATIVO ──
+ * Un'immagine senza testo alternativo è un buco per chi usa un lettore di
+ * schermo e per chi ha la rete lenta. Renderlo opzionale significa che il primo
+ * articolo scritto di fretta ne farà a meno, e sarà pubblico. Il tipo lo
+ * pretende, così l'articolo senza `alt` **non compila**.
+ */
+export interface Copertina {
+  /**
+   * Indirizzo dell'immagine.
+   *
+   * ⚠️ Non un URL qualunque: la sanificazione accetta solo un **percorso
+   * interno** (`/qualcosa`) o gli host dei nostri caricamenti. Un indirizzo
+   * esterno libero in una pagina pubblica è un contenuto che cambia sotto di
+   * noi — e nel caso peggiore un pixel che traccia i lettori dal nostro
+   * dominio, cioè esattamente ciò che la pagina privacy dichiara di non fare.
+   */
+  src: string;
+  /** Testo alternativo. Obbligatorio: vedi sopra. */
+  alt: string;
+}
+
 export interface Articolo {
   /** Parte finale dell'indirizzo: `/blog/<slug>`. Minuscolo, trattini. */
   slug: string;
@@ -53,6 +85,8 @@ export interface Articolo {
    * dell'audit SEO la misura, quindi non è un consiglio: è un limite.
    */
   descrizione: string;
+  /** L'immagine in cima, la miniatura dell'indice e l'anteprima social. */
+  copertina?: Copertina;
   corpo: BlocoArticolo[];
   /**
    * L'articolo risponde a questa domanda di ricerca.

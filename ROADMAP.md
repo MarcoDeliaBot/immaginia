@@ -144,7 +144,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **16 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **14 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -232,8 +232,8 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché qui |
 |---|---|---|
-| **1** | 🔴 **33** — «e ne nascono ogni giorno», e non ne nasce nessuno *(trovata il 4/8)* | **La più piccola di tutta la coda, e la prima.** Tre righe di `/immaginia-vs-canva` dicono «Decine, e ne **nascono ogni giorno**» e «ne **aggiungiamo ogni giorno**». I modelli incorporati sono **10**, e l'ultimo è entrato il **17 luglio**: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la **quantità** e ha lasciato in piedi il **ritmo**, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR **#8** ne ha uno pronto |
-| **2** | **30** — il listino promette due cose che il codice non fa | Innocua oggi (nessuno può pagare), **pubblicità ingannevole dal minuto dopo** che accendi Stripe. Verificata di nuovo il 4/8, ed è ancora esatta: **(a)** il Pro vende «esportazione senza filigrana» e sugli export gratuiti **non c'è nessuna filigrana** — l'unica nel codice è `watermark-panel.tsx`, cioè lo **strumento** per metterne una tu, non una punizione da togliere; **(b)** promette «senza limite giornaliero» e il tetto giornaliero **non esiste**: `IMAGE_LIMITS` dichiara 8 al minuto e basta. Si chiude riscrivendo due righe, o costruendo le due funzioni: è una scelta di prodotto, e la fai tu |
+| **1** | **30** — il listino promette due cose che il codice non fa | Innocua oggi (nessuno può pagare), **pubblicità ingannevole dal minuto dopo** che accendi Stripe. Verificata di nuovo il 4/8, ed è ancora esatta: **(a)** il Pro vende «esportazione senza filigrana» e sugli export gratuiti **non c'è nessuna filigrana** — l'unica nel codice è `watermark-panel.tsx`, cioè lo **strumento** per metterne una tu, non una punizione da togliere; **(b)** promette «senza limite giornaliero» e il tetto giornaliero **non esiste**: `IMAGE_LIMITS` dichiara 8 al minuto e basta. Si chiude riscrivendo due righe, o costruendo le due funzioni: è una scelta di prodotto, e la fai tu |
+| **2** | 🔶 **33** — «e ne nascono ogni giorno» *(la frase resta: decisione di Marco)* | **La più piccola di tutta la coda, e la prima.** Tre righe di `/immaginia-vs-canva` dicono «Decine, e ne **nascono ogni giorno**» e «ne **aggiungiamo ogni giorno**». I modelli incorporati sono **10**, e l'ultimo è entrato il **17 luglio**: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la **quantità** e ha lasciato in piedi il **ritmo**, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR **#8** ne ha uno pronto |
 | ✅ | ~~**29a** — la frase del PSD «modificabile»~~ | **Chiusa dall'altra sessione il 3/8** (`b4991ff`): il menu prometteva testi modificabili e non lo sono |
 | ✅ | ~~**25a** — le sezioni `gratis` e `how` in italiano sulle home straniere~~ | **Chiusa dalla release 100**: le home inglese, portoghese e russa hanno contenuti editoriali propri. E i locale sono passati da 4 a **9** (arabo con RTL, cinese semplificato e tradizionale, giapponese, coreano) |
 
@@ -241,7 +241,7 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché qui |
 |---|---|---|
-| **3** | **24** — copertina dell'articolo del blog | La vuoi per pubblicare, e il blog è il motore SEO che alimenta la sitemap. Attenzione alla trappola già scritta: `sanificaArticolo` ricostruisce il literal campo per campo |
+| ✅ | ~~**24** — copertina dell'articolo del blog~~ | **Chiusa il 4/8.** Campo dell'articolo, miniatura nell'indice, e una rotta `og-image` che garantisce 1200×630. 5 prove unitarie e 11 in browser |
 | ✅ | ~~**31** — Google Analytics~~ | **Chiusa il 3/8 sera** (`c50bc87`, più il `614f002` che ha corretto un tag che si caricava senza misurare). Dietro il consenso, solo sul dominio vero, CSP aperta a `googletagmanager.com`, privacy riscritta — **e non serve che tu faccia niente**: l'identificativo è nel sorgente, non è una variabile da impostare su Vercel. ⚠️ Questa riga ieri diceva 🔴 **aperta**, ed è il difetto che ha fatto riscrivere l'ordine |
 | ✅ | ~~**23** — Analytics sotto l'avatar~~ | **Chiusa il 3/8.** Uscita da `sidebar-routes.tsx`, entrata in `user-button.tsx`. È un **link vero** (`asChild` + `<Link>`) e non una voce che naviga con `window.location.href`: si apre in una scheda nuova, il tasto centrale funziona, e un lettore di schermo la annuncia come collegamento. Compare anche nella testata dell'editor, ed è una **scelta** — lì il menu mostra già profilo, attività e abbonamento, cioè le cose tue |
 | ✅ | ~~**28** — come si aggiunge un elemento~~ | **Chiusa il 3/8.** `docs/COME-AGGIUNGERE-ELEMENTI.md`, e con essa il **controllo di parità** fra i due cataloghi di icone — quello del pannello e quello dell'MCP — che nessuno teneva allineati. Oggi combaciano (48 e 48); da oggi non possono divergere in silenzio |
@@ -253,30 +253,30 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **4** | 🔴 **32** — spezzare `src/lib/i18n/en.ts` | **È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte.** Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè **156 byte**. Il tetto è già stato alzato **tre volte in tre giorni** e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la **quarta** volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non è «compila»: è che il numero del budget **scenda**, e che il tetto scenda con lui |
-| **5** | 🔴 **34** — il changelog non aggancia le funzioni senza numero di release *(trovata il 4/8)* | ⚠️ **La voce 0d è stata dichiarata chiusa ieri, e il difetto è tornato lo stesso giorno.** Il changelog pubblico si ferma alla release 103 e **non nomina né Google Analytics né «Analytics sotto l'avatar»**, uscite dopo. Non è una dimenticanza: è **strutturale**, e la causa è precisa. Dal 2/8 le consegne si fanno spesso **senza numero di release** — scelta giusta, perché con due sessioni sullo stesso clone prendere un numero lega nove superfici a una versione. Ma il controllo che sorveglia il changelog verifica **una cosa sola**: che arrivi alla versione corrente della roadmap. Una funzione senza release non cambia la versione, quindi è **invisibile per costruzione** — il gate resta verde mentre il changelog perde pezzi. La 0d ha rimediato all'istanza (rimettendo dentro barcode e transizioni), non alla causa. Si chiude dando alle consegne senza numero un posto dove essere annunciate, e un controllo che se ne accorga |
+| **3** | 🔴 **32** — spezzare `src/lib/i18n/en.ts` | **È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte.** Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè **156 byte**. Il tetto è già stato alzato **tre volte in tre giorni** e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la **quarta** volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non è «compila»: è che il numero del budget **scenda**, e che il tetto scenda con lui |
+| ✅ | ~~**34** — il changelog non aggancia le consegne senza numero~~ | **Chiusa il 4/8.** Il campo `version` è facoltativo, e quattro controlli derivano le consegne dalle sezioni datate: ognuna dichiara se viene annunciata |
+| **4** | **9** — SDK plugin e workflow n8n | ⬆️ **Salita il 4/8**: è ciò che rende vera la promessa sui modelli (voce 33), che Marco ha deciso di non correggere. Da lavoro isolato a sblocco |
 
 #### 4 · I lavori grossi, in ordine di ritorno
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **6** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
-| **7** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
-| **8** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
-| **9** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
-| **10** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
-| **11** | **9** — SDK plugin e workflow n8n | n8n è vivo e nostro; nel repository è ancora **solo una parola** |
-| **12** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
-| **13** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
-| **14** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
+| **5** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
+| **6** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
+| **7** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
+| **8** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
+| **9** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
+| **10** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
+| **11** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
+| **12** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
 | ✅ | ~~**7** — editoriale completo, RTL e CJK~~ | **Chiusa dall'altra sessione il 3/8** (`a95965f`, `228eafd`): nove home, arabo da destra a sinistra al primo caricamento, descrizioni CJK complete |
 
 #### 5 · Le costruisco spente — l'interruttore è tuo
 
 | | Voce | Che cosa aspetta da te |
 |---|---|---|
-| **15** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
-| **16** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
+| **13** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
+| **14** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
 
 ---
 
@@ -294,15 +294,28 @@ blocco»), con la **release 103**.
 | 12 | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo **non si cuociono nell'immagine**. Se escono rasterizzati la funzione è da buttare, non da correggere |
 | 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
 | 22 | **Anima una foto: da immagine ferma a video** — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)* | ⚠️ **Il modello NON si ospita: si compra a secondi.** LongCat-Video è MIT e fa esattamente questo, ma sono **13,6 miliardi di parametri**: il paper dichiara 116,5 s per 93 fotogrammi 720p **su una singola H800**, e la VRAM non la dichiara nessuno — né il paper né la scheda su Hugging Face. Nel browser non entra per un ordine di grandezza, non per una mancata ottimizzazione (BiRefNet Lite, che gira davvero da noi, pesa 98 MB). Quindi si passa da **Replicate**, che è già collegato per FLUX. Sei confini: **(1)** il modello si sceglie sul **prezzo per secondo di video** e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; **(2)** un video richiede **minuti**, quindi serve una **coda**, non un'attesa: chiudere la scheda non deve perdere il lavoro; **(3)** il costo si vede **prima**, e c'è un tetto per persona — senza, una persona sola brucia il budget di tutti; **(4)** se il fornitore fallisce a metà **non si consuma la quota**: un video che non arriva non si paga; **(5)** solo **Pro**, perché a differenza della rimozione sfondo qui ogni clic costa soldi veri a Marco; **(6)** **nessuna anteprima che poi esce diversa** — o si mostra il risultato vero o non si mostra niente. ⛔ **Accenderla è di Marco**: scegliere il modello e aprire la spesa non sono decisioni mie. Il resto lo scrivo io, spento.
-| 24 | **Copertina dell'articolo** del blog — *Marco vuole pubblicarne uno con l'immagine in cima* | ⚠️ **Oggi non esiste**: cercando `immagine|copertina|image` nei sei file del blog si trovano **zero occorrenze**. Non manca il disegno: mancano il campo, la sanificazione, il renderer e il campo nell'editor. Il confine è **campo dell'articolo, non tipo di blocco**: sono due cose che si somigliano e rispondono a domande diverse — un blocco sta *sotto* titolo e descrizione, quindi non è una hero, e soprattutto non può diventare la miniatura dell'indice né l'`og:image`. Un campo `copertina` risponde a tutte e tre con un dato solo. ⚠️ **La trappola**: `sanificaArticolo` **non fa spread, ricostruisce il literal campo per campo**. Un campo aggiunto all'interfaccia e non aggiunto lì **compila** (è opzionale) e viene buttato via due volte, in scrittura e in lettura. Il guasto peggiore possibile per una prova a mano: l'articolo del **seme** mostrerebbe l'immagine — non passa dal database — e quello scritto dal pannello no. Terzo confine: l'`alt` non è opzionale, e l'anteprima social va servita da una rotta `/blog/[slug]/og-image` che garantisce 1200×630, non puntando la foto grezza. |
 | 25 | **Home davvero per lingua** — *Marco: «lo facciamo già?»* · **riscritta il 3/8** | ⚠️ **Questa voce descriveva un mondo che non esiste più, ed è il difetto che ha motivato la 0a.** Diceva «Ci sono **quattro** URL» e «le sezioni `gratis` e `how` **restano in italiano**»: dalla release 100 le home sono **nove** (arabo con RTL al primo caricamento, cinese semplificato e tradizionale, giapponese, coreano) e quel difetto **è corretto** — benefici, strumenti e footer hanno contenuti editoriali propri. Il gate non poteva accorgersene: sorveglia che la voce **esista** nelle tre code, non che il suo **testo** sia ancora vero. **Che cosa resta aperto, verificato il 3/8**: `page_content` **non ha una dimensione lingua** (zero occorrenze di `locale` in `lib/server/page-content-store.ts`), quindi i testi modificabili dal pannello sono **condivisi fra tutte e nove** le home — cambiarli in italiano li cambia anche in arabo. La voce è cresciuta con loro: prima erano quattro superfici a divergere, adesso nove. Il confine **non è tecnico, è editoriale** e resta di Marco: una lingua senza redazione propria **eredita** l'italiano o **non mostra niente**? La mia proposta: ereditare i **blocchi** (una promozione deve raggiungere tutti) e **non** gli **override di sezione** — riscrivere l'`h1` in italiano dentro una pagina dichiarata `lang="ar"` con hreflang è una bugia ai motori e ai lettori di schermo. |
 | 26 | **Prezzi per mercato** — *Marco: «in America 9,99 invece di 7,99»* | ⚠️ **Prima va chiuso un difetto che esiste già oggi, in una valuta sola.** C'è **un solo** `STRIPE_PRICE_ID`, e la pagina prezzi ne promette **quattro**: 7,90 al mese, 5,90 promo per i primi 500 («lo tieni per sempre»), 79 all'anno, e l'Ultra. Gli unici coupon che il checkout crea sono quelli di **invito** e **premi** — della promo di lancio non esiste nessun coupon. Aggiungere i mercati prima di chiudere questo vuol dire moltiplicare per N un problema che c'è già. Il confine vero: **chi decide il paese, e quando.** Le due risposte ovvie sono entrambe sbagliate da sole — se lo decide la **pagina**, il valore attraversa il client ed è manipolabile (chiunque chiede il mercato più economico); se lo decide il **checkout**, il prezzo è sicuro ma la pagina in cache può averne mostrato un altro, e stavolta la colpa è nostra. La sola forma che regge: **il paese è una decisione del server, presa una volta, e la cache è segmentata su quella decisione.** ⛔ **Accenderla è di Marco**: i price id per valuta si creano su Stripe. |
 | 29 | **PSD: i testi restano testo**, e **DXF invece di DWG** — *verifica chiesta da Marco il 2/8* | **Il PSD funziona già, e bene**: livelli separati, nome col percorso del gruppo, ordine, visibilità, opacità cumulata gruppo×livello, fusioni mappate, tutto **nel browser** senza upload, con un solo Undo per l'intero import e una prova e2e che **scrive un PSD vero** con ag-psd e lo rilegge. Quindi la voce non è «importare i PSD»: è **cosa si perde**. ⚠️ **Le scritte diventano immagini**: `psd-import.ts` non legge mai il testo del livello e non crea nessun `Textbox` — zero occorrenze, verificato. Si spostano e si scalano, non si riscrivono. E la stringa che l'utente legge oggi («ogni livello diventa un oggetto separato e **modificabile**») è ottimistica: vale come oggetto, non come testo — **quella frase va corretta subito**, indipendentemente dal resto. Si perdono anche maschere, effetti e smart object, questi ultimi scartati di proposito. **DWG e DXF non esistono**: zero righe nel codice, zero dipendenze — la parola «CAD» che si trova in giro è soltanto il verso di trascinamento del rettangolo di selezione (rel. 74), niente a che vedere. Il confine: **il DWG è fuori portata per licenza, non per tempo.** È un binario proprietario e l'unico lettore libero maturo è GPL-3, che la regola 7 vieta anche in WASM; le alternative sono un SDK commerciale o una conversione in cloud, che contraddice il «il file resta nel browser» scritto nell'editor. La strada onesta è il **DXF**, che ha parser MIT e può passare da SVG riusando `importSvgAsLayers`, dicendo all'utente di esportare in DXF da AutoCAD. Un import DXF «leggibile» è medio; uno **fedele** (blocchi, quote, tratteggi, spline, unità) è un progetto a sé, e prometterlo intero sarebbe una bugia. |
 
 | 30 | **Il listino promette due cose che il codice non fa** — *trovate il 2/8 riscrivendo «Immaginia o Canva?»* | Due righe di `src/features/prezzi/prezzi.ts`, entrambe nella scheda Pro di `/prezzi`. **(a)** «Esportazione senza filigrana, in PNG, JPG, PDF, SVG e video»: nel menu Scarica **non c'è nessun paywall** — PDF, PDF da stampa, PPTX e WebP sono già liberi per tutti, quindi il Pro vende come suo qualcosa che è gratis. **(b)** «Generazione di immagini con l'AI, senza limite giornaliero»: **il tetto giornaliero non esiste**, l'unico limite vero è *8 al minuto* (`IMAGE_LIMITS`) — si promette di togliere un vincolo mai costruito. Nessuna delle due fa danno **oggi**, perché senza le chiavi Stripe nessuno può pagare: è proprio per questo che è una voce di coda e non un incendio. ⛔ **La decisione è di Marco**: sono scelte di prodotto (cosa entra nel Pro), non difetti da correggere a testa bassa. Il confine: si chiude **costruendo** il limite e il paywall, oppure **riscrivendo** le due righe — mai lasciandole com'è dopo aver acceso i pagamenti, perché da quel momento diventano pubblicità ingannevole. Chi ci mette mano guardi anche `/immaginia-vs-canva`, che dichiara «Fino a 8 al minuto» e legge le stesse costanti. |
 | 32 | **🔴 Spezzare `src/lib/i18n/en.ts`** — *aperta il 3/8, e ha gia' bloccato una consegna* | Il dizionario pesa **98 KB nel pacchetto iniziale dell'editor**, e la gran parte sono stringhe di superfici che l'editor non mostra mai. Non e' un'ottimizzazione: e' **il tappo**. Il 3/8 la misurazione del sito — 765 byte, misurati su undici build — non entrava, e per farlo entrare il tetto e' stato alzato per la **terza** volta in tre giorni. Il commento del budget lo scrive da se': «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». **Il confine**: `TranslationKey = keyof typeof en` lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o `tsc` si rompe — quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non e' «compila»: e' che il numero del budget **scenda**, e che il tetto scenda con lui. ⚠️ **Rimisurato il 4/8**: il margine è di **91 byte** sul JavaScript iniziale (428.709 su 428.800) e **156** sul peso totale (1.693.844 su 1.694.000). Non è più «prima o poi»: è la prossima consegna che tocca l'editor.
-| 33 | **«E ne nascono ogni giorno», e non ne nasce nessuno** — *trovata il 4/8 rileggendo le pagine pubbliche* | Tre righe di `src/app/(marketing)/immaginia-vs-canva/page.tsx` (179, 314, 382) dicono «Decine, e ne **nascono ogni giorno**» e «Decine, e ne **aggiungiamo ogni giorno**». **Misura**: `BUILTIN_TEMPLATES` ne contiene **10**, e l'ultimo commit che ha toccato quel file è del **17 luglio** — diciotto giorni senza che ne nasca uno. La riga ammette lealmente la sconfitta contro Canva («esito: loro»), e proprio per questo la coda della frase fa danno: chi legge una pagina che sta dichiarando una sconfitta si fida del resto. ⚠️ **È la stessa famiglia della correzione della release 103**, che su questa identica riga ha cambiato «Centinaia» in «Decine» scrivendo che «un numero gonfiato si verifica in un clic e porta giù anche le righe vere»: ha corretto la **quantità** e ha lasciato il **ritmo**. Due strade, e sono alternative: **(a)** riscrivere la coda delle tre frasi — due minuti; **(b)** far nascere davvero un modello, e la PR **#8** ne ha uno pronto e mai unito. Il confine: «decine» con dieci modelli è già tirato, quindi la strada (b) da sola non basta se non se ne aggiungono parecchi.
-| 34 | **Il changelog non aggancia le consegne senza numero di release** — *trovata il 4/8* | Il changelog pubblico si ferma alla **103** e non nomina né **Google Analytics** né **«Analytics sotto l'avatar»**, uscite dopo. ⚠️ **Non è una dimenticanza, è la forma del controllo**: `check-roadmap-consistency.mjs` verifica che il changelog `includes(version)`, cioè che arrivi alla versione corrente della roadmap — e una consegna senza numero di release **non cambia la versione**, quindi non c'è niente da cui il gate possa accorgersi. La prassi «senza numero» è nata il 2/8 per una buona ragione (con due sessioni sullo stesso clone un numero lega nove superfici e fa collidere), ma ha lasciato quelle consegne **senza un posto dove essere annunciate**. La voce 0d ha rimesso a mano le due funzioni che mancavano; la causa è rimasta, e il difetto è ricomparso lo stesso giorno. Il confine: **non** si risolve rinunciando alle consegne senza numero — si risolve dando loro una riga nel changelog e un controllo che pretenda che ogni consegna visibile all'utente ne abbia una. ⚠️ E riguarda solo ciò che l'utente **vede**: GA in sé è invisibile, ma la voce nuova sotto l'avatar e la privacy riscritta no.
+
+⛔ **PROVATA IL 4/8, E NON HA FUNZIONATO. Due strade misurate, tutte e due negative — chi riprende non le rifaccia.** La premessa della voce è vera: il chunk che contiene `en.ts` è **101 KB** ed è fra i 23 dell'editor, verificato leggendo il suo manifesto. Ma la cura scritta qui — «dividere il caricamento per superficie» — **non produce il risparmio**, e il motivo è che i chunk non li decidiamo noi. Che cosa ho fatto: misurato quali gruppi di chiavi l'editor non usa **mai** (26 su 92, ≈667 chiavi), estratto le 138 di `video.*` — una superficie isolata, 7,0 KB — in un modulo suo, con il tipo composto via `import type` (che sparisce in compilazione, quindi il vincolo dei 32 dizionari resta intatto) e un registro che il modulo popola all'import. **Esito: 428.894 byte, cioè +185 invece di −7.000.** Seconda strada, per escludere che il legame fosse il registro: modulo dati puro, registrazione fatta dalla pagina. **Stesso identico numero.** La causa, misurata: webpack rimette `en-video` **nello stesso chunk condiviso** di `en.ts` — l'ho verificato cercando le stringhe nei file costruiti. È lo stesso fenomeno già scritto nella sezione di GA («un layout nuovo ribilancia i chunk condivisi senza che una riga entri nell'editor»). **Che cosa resta da provare, e il suo prezzo**: l'unica strada che sposta davvero un modulo fuori da un chunk è `import()` **dinamico** — che però reintroduce ciò per cui `en` è sincrono: fra il montaggio della superficie e l'arrivo del pezzo si vedrebbero le **chiavi grezze**. Chi ci mette mano deve partire da lì: non «come divido il dizionario», ma «come tollero un istante senza testo, o come lo evito». Tutto ripristinato: il budget è tornato verde, e non è stato alzato.
+| 33 | **«E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** — *trovata il 4/8 · **decisa da Marco lo stesso giorno*** | ⚠️ **La frase NON si tocca, ed è una decisione di Marco**: «quando attiveremo n8n saranno decine al giorno». Cambia quindi la natura della voce: non è più «correggi un testo», è **«fai quello che il testo promette»** — e diventa un pezzo della **voce 9** (workflow n8n), non un lavoro suo. Fino ad allora resta un debito dichiarato: la misura del 4/8 è che i modelli incorporati sono **10** e l'ultimo è del **17 luglio**. ⚠️ Chi riprende non riapra la discussione sul testo: è già stata fatta. Il lavoro è la fabbrica dei modelli, e la PR **#8** ne ha uno pronto e mai unito. *(Il testo che segue è la descrizione originale del difetto, tenuta perché la misura serve.)* |
+
+
+*(La voce 24 — la copertina dell'articolo — è stata **chiusa il 4/8**. Campo
+dell'articolo e non blocco del corpo, perché deve fare tre mestieri con un dato
+solo: immagine in cima, miniatura nell'indice, anteprima social. L'`alt` è
+obbligatorio, gli indirizzi sono un elenco chiuso, e `og-image` garantisce
+1200×630 invece di sperarlo. 5 prove unitarie, 11 in browser.)*
+
+*(La voce 34 — il changelog che saltava le consegne senza numero di release — è
+stata **chiusa il 4/8**, il giorno dopo essere stata aperta. Il campo `version`
+è diventato facoltativo, e quattro controlli derivano le consegne dalle sezioni
+datate di questo file: ognuna deve dichiarare se viene annunciata, e un «sì»
+senza la voce corrispondente è rosso.)*
 
 *(Le voci 5, 13, 14 e 16 sono state **chiuse il 2/8**, dopo l'audit: i
 diagrammi dal testo e le tre voci hero — zone sicure e punto focale, anteprima
@@ -477,7 +490,66 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
+## ✅ 4 AGOSTO — i lavori 1, 2 e 3: due chiusi, il terzo misurato e riaperto
+
+<!-- changelog: si · 2026-08-04 -->
+
+Marco: «procedi con i lavori 1, 2 e 3 fino al completamento». Erano il
+changelog (voce **34**), la copertina dell'articolo (voce **24**) e spezzare il
+dizionario (voce **32**). I primi due sono chiusi; il terzo **no**, e la cosa
+utile è il numero che dice perché.
+
+### 1 · Il changelog ospita le consegne senza numero — CHIUSA
+
+Il campo `version` è diventato **facoltativo**: una consegna senza numero si
+presenta come «Consegna del <data>» invece di ricevere un numero inventato, che
+sarebbe stato un dato falso messo lì per far tornare un'impaginazione. Le due
+che mancavano sono state scritte.
+
+⚠️ **La causa, non l'istanza.** Il vecchio controllo guardava `changelog
+.includes(version)`: una consegna senza numero non cambia la versione, quindi era
+invisibile **per costruzione**. Adesso quattro controlli derivano le consegne
+dalle **sezioni datate di questo file** — che si scrivono per forza, perché è lì
+che si racconta il lavoro — e pretendono che ognuna porti un marcatore:
+`<!-- changelog: si · data -->` oppure `no` col motivo. Un «sì» senza la voce
+corrispondente è rosso. Collaudati uno per uno facendoli fallire.
+
+### 2 · La copertina dell'articolo — CHIUSA
+
+Campo `copertina` con `alt` **obbligatorio**; tre superfici da un dato solo;
+indirizzi ristretti ai nostri host; `og-image` che compone **1200×630**.
+5 prove unitarie e 11 in browser, su una pagina di anteprima che rende **lo
+stesso componente** delle pagine vere.
+
+⚠️ **Due difetti trovati dalla prova in browser, non dal tipo.** La prima
+versione della rotta compilava, passava lint, e rispondeva **niente** — stato
+000, zero byte. Satori pretende un URL **assoluto** (un percorso interno faceva
+fallire il disegno), e `new ImageResponse()` non disegna dentro il `try`:
+prepara uno stream, quindi l'errore cadeva **fuori** dal `catch` e la
+connessione moriva a metà. Per un crawler è peggio di un'immagine brutta.
+
+⚠️ **E il budget delle disabilitazioni ESLint ha fermato la consegna**: 49 su 46.
+Non è stato alzato — `next/image` al posto di `<img>` e `backgroundImage` al
+posto dell'`<img>` di Satori lo riportano a **46/46 esatti**, e la rotta produce
+lo stesso identico file (592.409 byte, verificato).
+
+### 3 · Spezzare `en.ts` — ⛔ PROVATA, NON FUNZIONA COSÌ
+
+Due strade misurate, tutte e due negative, e il dettaglio è nella voce 32. In
+breve: la premessa è vera (il chunk con `en.ts` è **101 KB** ed è fra i 23
+dell'editor), ma spostare 138 chiavi in un modulo importato dalla sua superficie
+dà **+185 byte invece di −7.000**, perché **webpack rimette il modulo nello
+stesso chunk condiviso** — verificato cercando le stringhe nei file costruiti.
+L'unica strada che resta è `import()` dinamico, che però reintroduce ciò per cui
+`en` è sincrono: un istante di **chiavi grezze** sullo schermo. Chi riprende
+parta da quel problema, non dalla divisione. Tutto ripristinato, budget verde,
+tetto non alzato.
+
+---
+
 ## ✅ 4 AGOSTO — audit integrale: l'ordine scritto ieri mentiva in quattro punti
+
+<!-- changelog: no · rilettura e riordino: nessuna funzione che si veda -->
 
 Marco: «rileggi attentamente tutto, fai un'analisi approfondita; poi verifica
 che tutto funzioni; poi ordina tutto e aggiorna tutte le roadmap». Nessuna
@@ -595,6 +667,8 @@ mio. Ma va detto che com'è renderebbe `main` rosso per una riga sola
 
 ## 🔴 3 AGOSTO — i 2.000 minuti di CI finiti in tre giorni
 
+<!-- changelog: no · spesa e organizzazione interna, niente che l'utente possa usare -->
+
 Marco ha ricevuto da GitHub: **2.028 minuti usati su 2.000 inclusi**. Da adesso
 ogni corsa **si paga**, a meno di un budget a 0 $ che però spegne la CI.
 
@@ -692,6 +766,8 @@ a dieci corse al giorno il conto passa da 76 a 29 dollari al mese.
 
 ## ✅ 3 AGOSTO — Google Analytics, dietro il consenso e con un interruttore
 
+<!-- changelog: si · 2026-08-03 -->
+
 Chiesto da Marco tre volte, e alla terza me l'ha fatto notare: **non era
 installato.** L'avevo costruito e lasciato fermo sul clone spiegando un budget.
 La risposta alla domanda «l'hai installato?» era **no**, e andava detta in una
@@ -757,6 +833,8 @@ un intoppo.
 ---
 
 ## ✅ 3 AGOSTO — Analytics sotto l'avatar, e i due cataloghi che nessuno allineava
+
+<!-- changelog: si · 2026-08-03 -->
 
 Punti **3** e **4** dell'ordine di priorità, chiusi. Senza numero di release:
 l'altra sessione sta lavorando e prendere un numero lega dieci superfici.
@@ -923,6 +1001,8 @@ voce è **cresciuta**: prima quattro superfici a divergere, adesso nove.
 
 ## ✅ 3 AGOSTO — l'elenco che sorvegliava tutti, e che non sorvegliava nessuno
 
+<!-- changelog: no · controlli interni sulle code -->
+
 Voce **0a**, chiesta da Marco. È la più importante delle sei del suo scaglione
 perché chiude una **categoria** di difetti, non un caso.
 
@@ -1017,6 +1097,8 @@ senza rompere il controllo apposta.**
 
 ## ✅ 3 AGOSTO — il ramo era rosso, e la pagina rotta era ONLINE
 
+<!-- changelog: no · correzione di contrasto rientrata in giornata -->
+
 Audit integrale chiesto da Marco. La verifica ha trovato quello che nessun
 documento diceva: **`main` era rosso da dodici ore**, e la violazione era
 **pubblica su www.immaginia.com**.
@@ -1057,6 +1139,8 @@ sezione promette compensi in denaro. Vedi la voce nella tabella «Non miei».
 
 ## ✅ 3 AGOSTO — la distanza dal codice, e l'intensità che andava al contrario
 
+<!-- changelog: no · gia raccontata dalla release 103, voce del codice a barre -->
+
 Marco: «devo poter gestire la distanza del barcode dall'immagine (dove il valore
 0 si toccano)». Chiesta una cosa, uscite due.
 
@@ -1078,6 +1162,8 @@ un gatto sparivano appena si toccava il cursore.
 **0**, alzando il cursore diventa 120.
 
 ## ✅ 3 AGOSTO — «l'immagine si deve vedere»: quattro difetti in fila
+
+<!-- changelog: no · gia raccontata dalla release 103, voce del codice a barre -->
 
 Marco, con una schermata di come lo vuole. Aveva ragione, e il difetto non era
 uno solo — e **le 75 prove unitarie erano verdi per tutto il tempo**: dicevano
@@ -1107,6 +1193,8 @@ sarebbero passate per il motivo sbagliato, e adesso aprono la sezione prima di
 contare.
 
 ## ✅ 3 AGOSTO — il barcode artistico: la sagoma decide quali barre si vedono
+
+<!-- changelog: no · gia raccontata dalla release 103, voce del codice a barre -->
 
 Richiesta di Marco, con capitolato lungo. Consegnata.
 
@@ -1190,6 +1278,8 @@ canvas, lo carica, mette il barcode sul foglio e chiama la stessa `toSVG` di
 raggiungibile da tastiera e sul telefono non esiste.
 
 ## ✅ 2 AGOSTO — quattro voci della coda: i diagrammi dal testo e tre hero
+
+<!-- changelog: no · gia raccontata: diagrammi dal testo e hero sono nel changelog -->
 
 Marco, dopo l'audit: *«procedi fino al completamento con i punti da 1 a 5»*.
 Sono i primi cinque della lista «cosa posso fare da solo»: il gate SEO, i
@@ -1291,6 +1381,8 @@ Il difetto era nella prova, non nel codice; corretta muovendo l'angolo, che è
 fuori per qualunque forma di foglio.
 
 ## ✅ 2 AGOSTO — audit integrale: cinque incoerenze, e una promessa già consegnata che era LIVE
+
+<!-- changelog: no · rilettura: nessuna funzione nuova -->
 
 *Non è una release numerata e non aggiunge funzioni: Marco ha chiesto di
 rileggere tutto, verificare che funzioni e riallineare le roadmap. La versione
@@ -1442,6 +1534,8 @@ in cui questo audit se l'è cavata è quello previsto — non toccare mai l'area
 lavoro dell'altra, `git add` **con i percorsi espliciti**, mai `-A`.
 
 ## ✅ 1 AGOSTO — le variabili d'ambiente hanno un elenco solo (punto 4 dell'audit)
+
+<!-- changelog: no · elenco interno delle variabili d'ambiente -->
 
 *Non è una release numerata: è il commit `b51a53b`, consegnato mentre la 92 era
 in scrittura. Il numero appartiene alle briciole di pane; questo lavoro non ne

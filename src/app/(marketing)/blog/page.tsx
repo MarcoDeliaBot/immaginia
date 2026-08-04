@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 import { tuttiGliArticoli } from "@/lib/server/blog-store";
+import { BlogCopertina } from "./blog-copertina";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // L'INDICE DEL BLOG (29/7 — richiesta di Marco).
@@ -100,6 +101,7 @@ export default async function BlogIndexPage() {
                   data-testid="blog-card"
                   className="block rounded-2xl border border-slate-200 p-6 transition hover:border-violet-300 hover:shadow-[0_8px_24px_rgba(33,37,52,0.06)]"
                 >
+                  <BlogCopertina copertina={a.copertina} variante="indice" />
                   <p className="text-[13.5px] font-semibold uppercase tracking-wide text-slate-500">
                     {dataItaliana(a.data)}
                   </p>

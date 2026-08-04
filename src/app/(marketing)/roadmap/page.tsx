@@ -458,7 +458,6 @@ const autonomous = [
   "Animare una foto: da una foto ferma a un breve video. Il modello non si puo' tenere in casa — servirebbe una scheda grafica da datacenter per due minuti a video — quindi passera' da un fornitore esterno, sara' riservato al piano Pro e il costo si vedra' prima di partire",
   // ── Chieste da Marco il 2/8. Verificate sul codice prima di scriverle qui:
   // ognuna dice cosa c’è già e cosa manca, non solo cosa vorremmo.
-  "Un’immagine di copertina agli articoli del blog: si vede in cima all’articolo, nell’indice e nell’anteprima quando lo condividi",
   // ⚠️ RISCRITTA IL 3/8. Diceva «le quattro home... due sezioni restano in
   // italiano anche in inglese»: le home sono nove e quel difetto e' chiuso dalla
   // release 100. Restava scritto perche' il gate sorveglia che la voce ESISTA
@@ -484,7 +483,6 @@ const autonomous = [
   "Sui modelli pronti scriviamo che ne nascono ogni giorno, e oggi non e' vero: sono dieci, e l'ultimo e' di meta' luglio. O ne aggiungiamo davvero, o cambiamo la frase — su una pagina che confronta noi e Canva ammettendo dove perdiamo, una riga gonfiata porta giu' anche quelle vere",
   // La seconda riguarda il registro delle novita': una funzione uscita senza
   // numero di versione oggi non ci finisce, e chi legge non ha modo di saperlo.
-  "Il registro delle novita' non elenca proprio tutto: quando una funzione esce senza un numero di versione — capita, ed e' voluto — il changelog la salta. Sono gia' due (la misurazione del sito e la voce Analytics sotto l'avatar): le rimettiamo, e facciamo in modo che non possa piu' succedere in silenzio",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici

@@ -20,8 +20,21 @@ export interface ChangeEntry {
 }
 
 export interface Release {
-  /** Versione della roadmap: la stessa che compare su /roadmap. */
-  version: string;
+  /**
+   * Versione della roadmap: la stessa che compare su /roadmap.
+   *
+   * ⚠️ **Facoltativa dal 4/8 (voce 34), e il motivo non è comodità.** Dal 2/8
+   * molte consegne escono **senza numero di release** — scelta giusta, perché
+   * con due sessioni sullo stesso clone prendere un numero lega nove superfici
+   * e fa collidere. Ma finché questo campo era obbligatorio, quelle consegne
+   * **non avevano un posto qui**: e una funzione che si vede, uscita e mai
+   * raccontata, per chi legge non esiste. È successo due volte in due giorni.
+   *
+   * Una voce senza `version` si identifica con la sua data e si mostra come
+   * «Consegna del <data>». Non è una versione minore: è una consegna che il
+   * numero non ce l'ha, e dirlo è più onesto che inventarne uno.
+   */
+  version?: string;
   /** `YYYY-MM-DD`: si formatta al momento, senza dipendere dalla lingua. */
   date: string;
   title: string;
@@ -36,6 +49,45 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
+  {
+    date: "2026-08-04",
+    title: "Gli articoli del blog hanno un'immagine",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un articolo può avere un'immagine di copertina: si vede in cima all'articolo, fa da anteprima nell'elenco del blog ed è quella che compare quando qualcuno condivide il link su WhatsApp o sui social. L'anteprima social viene composta alla misura giusta, così non esce tagliata a caso.",
+      },
+      {
+        kind: "migliorato",
+        text: "Ogni copertina deve avere una descrizione scritta: la legge chi usa un lettore di schermo e chi ha la rete lenta. Senza, l'immagine non viene salvata — e il pannello lo dice prima, invece di perderla in silenzio.",
+      },
+    ],
+  },
+  // ⚠️ LA PRIMA VOCE SENZA NUMERO DI RELEASE (4/8, voce 34).
+  // Recupera le due consegne del 3 agosto sera che non erano da nessuna parte:
+  // la misurazione del sito e la voce nel menu dell'avatar. La 0d aveva rimesso
+  // a mano le due che mancavano il giorno prima, ma la CAUSA era che una
+  // consegna senza numero non aveva un posto dove stare — `version` era
+  // obbligatoria. Adesso non lo è, e un controllo derivato dalle sezioni datate
+  // di ROADMAP.md pretende che ogni consegna dichiari se viene annunciata o no.
+  {
+    date: "2026-08-03",
+    title: "Sappiamo quante persone usano Immaginia — e tu sai quando",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Nel menu del tuo avatar c'è «Analytics»: apre le statistiche dei tuoi lavori in una scheda nuova. È un collegamento vero, quindi puoi aprirlo col tasto centrale o tenerlo da parte, e chi usa un lettore di schermo lo sente annunciare come collegamento.",
+      },
+      {
+        kind: "nuovo",
+        text: "Abbiamo acceso la misurazione delle visite al sito. Parte solo se hai detto sì ai cookie: senza il tuo consenso lo script non viene nemmeno richiesto, quindi Google non riceve niente. E misura soltanto sul sito vero — le versioni di prova non finiscono nei numeri.",
+      },
+      {
+        kind: "corretto",
+        text: "La pagina della privacy diceva che non usiamo cookie di profilazione di terze parti. Con la misurazione accesa non sarebbe più stato vero, quindi l'abbiamo riscritta prima di accenderla, in italiano e in inglese.",
+      },
+    ],
+  },
   // ⚠️ QUESTA VOCE RECUPERA DUE FUNZIONI MAI ANNUNCIATE (3/8, coda 0d).
   // Il barcode artistico e le transizioni video sono state consegnate il 3
   // agosto **senza numero di release** — scelta giusta sul momento (due sessioni
@@ -1765,6 +1817,20 @@ export const RELEASES: Release[] = [
 
 /** L'ultima versione pubblicata: serve a /roadmap e ai controlli di coerenza. */
 export const latestRelease = (): Release => RELEASES[0];
+
+/**
+ * L'ultima voce che **ha** un numero di versione.
+ *
+ * ⚠️ Serve perché `RELEASES[0]` può essere una consegna senza numero (dal 4/8),
+ * e la pagina espone `data-latest-version` per il controllo che lega changelog e
+ * roadmap: se lì finisse `undefined`, quel controllo diventerebbe rosso per una
+ * ragione che non c'entra niente con ciò che sorveglia.
+ */
+export const latestNumbered = (): Release =>
+  RELEASES.find((r) => Boolean(r.version)) ?? RELEASES[0];
+
+/** L'etichetta con cui una voce si presenta: il numero, o la data se non ce l'ha. */
+export const releaseKey = (release: Release): string => release.version ?? release.date;
 
 /** Quante voci in totale: un numero onesto da mostrare in cima alla pagina. */
 export const countChanges = (): number =>

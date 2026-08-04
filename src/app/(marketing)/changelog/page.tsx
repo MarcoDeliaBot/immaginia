@@ -7,7 +7,8 @@ import {
   KIND_LABELS,
   RELEASES,
   countChanges,
-  latestRelease,
+  latestNumbered,
+  releaseKey,
   type ChangeKind,
 } from "@/lib/changelog";
 
@@ -53,7 +54,11 @@ const formatDate = (iso: string): string => {
 };
 
 export default function ChangelogPage() {
-  const latest = latestRelease();
+  // ⚠️ L'ultima **numerata**, non l'ultima in assoluto (4/8, voce 34): da qui
+  // esce `data-latest-version`, che il controllo di coerenza confronta con la
+  // versione di ROADMAP.md. Una consegna senza numero in cima non deve
+  // cancellare quel dato — e la data che si mostra accanto resta la sua.
+  const latest = latestNumbered();
 
   return (
     <main
@@ -101,13 +106,18 @@ export default function ChangelogPage() {
         <div className="flex flex-col gap-10 pb-20">
           {RELEASES.map((release) => (
             <section
-              key={release.version}
-              data-testid={`release-${release.version}`}
+              key={releaseKey(release)}
+              data-testid={`release-${releaseKey(release)}`}
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
             >
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                {/* ⚠️ Una consegna senza numero si presenta per quello che è
+                    (4/8, voce 34). L'alternativa era inventarle un numero:
+                    sarebbe stata una versione che non esiste in nessun altro
+                    posto — né in ROADMAP.md né su /roadmap — cioè un dato falso
+                    messo lì per far tornare un'impaginazione. */}
                 <h2 className="text-2xl font-bold text-white">
-                  {release.version}
+                  {release.version ?? "Consegna"}
                 </h2>
                 <time
                   dateTime={release.date}

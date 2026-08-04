@@ -2438,7 +2438,6 @@ const CODA_CANONICA = [
   // ospita: 13,6 miliardi di parametri e una H800 per due minuti di video.
   { voce: 22, nome: "anima una foto", stato: "Anima una foto: da immagine ferma a video", pubblica: "nimare una foto: da una foto ferma" },
   // ── Le sei voci chieste da Marco il 2/8, dopo la release 96 ──────────────
-  { voce: 24, nome: "copertina nel blog", stato: "Copertina dell&apos;articolo", pubblica: "immagine di copertina agli articoli" },
   { voce: 25, nome: "home per lingua", stato: "Home davvero per lingua", pubblica: "ome diverse per lingua, non solo tradotte" },
   { voce: 26, nome: "prezzi per mercato", stato: "Prezzi per mercato", pubblica: "rezzi per mercato" },
   // 2/8, corretta: Marco intendeva i PROGETTI/MODELLI, non i prompt. E la
@@ -2470,7 +2469,6 @@ const CODA_CANONICA = [
   // La 34 e' il difetto che ha fatto ricomparire la 0d il giorno dopo averla
   // chiusa: le consegne senza numero di release non hanno un posto nel
   // changelog, e il controllo che lo sorveglia guarda solo la VERSIONE.
-  { voce: 34, nome: "changelog senza le consegne senza release", stato: "Il changelog non aggancia le consegne senza numero di release", pubblica: "esce senza un numero di versione" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
@@ -2658,6 +2656,77 @@ check(
   `l'indice dichiara il numero vero di voci aperte (dice: ${dichiarate ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
 );
 
+// ═══════════════════════════════════════════════════════════════════════════
+// LE CONSEGNE SENZA NUMERO DI RELEASE DEVONO DICHIARARSI (4/8, voce 34)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// Il changelog pubblico e' sorvegliato da UN controllo: che arrivi alla versione
+// corrente della roadmap (`changelog.includes(version)`, piu' sopra). Dal 2/8
+// molte consegne escono **senza numero di release** — scelta giusta, perche' con
+// due sessioni sullo stesso clone un numero lega nove superfici e fa collidere.
+// Ma una consegna senza numero **non cambia la versione**: era quindi invisibile
+// per costruzione, e il gate restava verde mentre il changelog perdeva pezzi.
+// E' successo il 3/8 (voce 0d, rimediata a mano) e di nuovo la sera stessa con
+// la misurazione del sito e la voce sotto l'avatar: la 0d aveva rimesso le due
+// che mancavano, non chiuso la ragione per cui mancavano.
+//
+// ── PERCHE' SI DERIVA DALLE SEZIONI E NON DA UN ELENCO ──
+// La tentazione era un array `SENZA_NUMERO` scritto a mano. Sarebbe stato il
+// difetto della voce 0a per la terza volta: un elenco che non sa cio' che non
+// contiene. Le sezioni datate di ROADMAP.md invece si scrivono **per forza**,
+// perche' e' li' che si racconta il lavoro appena fatto. Ogni sezione datata
+// deve portare un marcatore che dice se la consegna viene annunciata:
+//
+//   <!-- changelog: si · AAAA-MM-GG -->   → il changelog deve avere quella data
+//   <!-- changelog: no · <motivo> -->     → e il motivo si legge
+//
+// Il gate NON giudica se la scelta sia giusta: giudica che sia stata **presa**.
+// Il silenzio non e' piu' un'opzione, ed e' tutto quello che serviva.
+// ⚠️ NIENTE `$` NEL LOOKAHEAD, ed è un difetto preso scrivendo questo controllo
+// (4/8). La prima versione finiva con `(?=\n## |$)`: con la flag `m` il `$`
+// significa **fine riga**, non fine file, quindi era soddisfatto subito e il
+// gruppo catturato restava **vuoto** — tutte e dodici le sezioni risultavano
+// «mute» mentre i marcatori erano al loro posto. Un rosso che accusa il file
+// sbagliato manda a correggere quello che è già giusto. Qui si prendono i primi
+// 200 caratteri dopo il titolo: il marcatore sta due righe sotto, e 200 non
+// bastano per sconfinare nella sezione seguente.
+const SEZIONI_DATATE = [
+  ...roadmap.matchAll(/^## (?:✅|🔴|🟡|🔶) (\d+ (?:AGOSTO|LUGLIO|SETTEMBRE)[^\n]*)\n([\s\S]{0,200})/gm),
+];
+check(
+  SEZIONI_DATATE.length > 0,
+  `ROADMAP.md espone le sue sezioni datate (${SEZIONI_DATATE.length} trovate)`,
+);
+const senzaMarcatore = SEZIONI_DATATE.filter(
+  (m) => !/<!-- changelog: (si|no) · /.test(m[2]),
+).map((m) => m[1].slice(0, 45));
+check(
+  senzaMarcatore.length === 0,
+  `ogni sezione datata dichiara se va nel changelog (mute: ${senzaMarcatore.join(" | ") || "nessuna"})`,
+);
+// ── E un «si» deve corrispondere a una voce vera del changelog ──────────────
+// Senza questo, il marcatore sarebbe una promessa che nessuno mantiene: si
+// scriverebbe «si» e il changelog resterebbe com'era. E' esattamente il modo in
+// cui la 0d e' stata dichiarata chiusa mentre il difetto tornava.
+const promesse = SEZIONI_DATATE.map((m) => ({
+  titolo: m[1].slice(0, 45),
+  data: m[2].match(/<!-- changelog: si · (\d{4}-\d{2}-\d{2})/)?.[1],
+})).filter((s) => s.data);
+const nonMantenute = promesse.filter((s) => !changelog.includes(`date: "${s.data}"`));
+check(
+  nonMantenute.length === 0,
+  `ogni consegna dichiarata «si» ha la sua voce nel changelog (mancanti: ${nonMantenute.map((s) => `${s.titolo} → ${s.data}`).join(" | ") || "nessuna"})`,
+);
+// ── E il changelog deve poter OSPITARE una consegna senza numero ────────────
+// Il campo `version` e' stato reso facoltativo il 4/8. Se qualcuno lo rendesse
+// di nuovo obbligatorio, le consegne senza numero tornerebbero senza posto e
+// questo intero meccanismo diventerebbe una decorazione.
+check(
+  /version\?: string/.test(changelog) && changelog.includes("latestNumbered"),
+  "il changelog ospita le consegne senza numero, e la pagina sa qual è l'ultima numerata",
+);
+
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
 // CHIUSA — cioe' il gate leggerebbe una chiusura e la scriverebbe come apertura.
@@ -2719,6 +2788,14 @@ const CHIUSE = [
   { nome: "analytics sotto l'avatar (3/8)", frase: "Analytics nel menu del tuo avatar" },
   { nome: "come si aggiungono gli elementi (3/8)", frase: "ocumentare come si aggiunge un elemento" },
   { nome: "Google Analytics (3/8)", frase: "Google Analytics" },
+  // ── 4/8, le due voci consegnate oggi ────────────────────────────────────
+  // La copertina esiste: campo dell'articolo, miniatura nell'indice e rotta
+  // `og-image` che garantisce 1200×630. Se questa frase ricompare in una coda,
+  // quella coda promette una cosa che c'è dal 4 agosto.
+  { nome: "copertina dell'articolo (4/8)", frase: "immagine di copertina agli articoli" },
+  // Il changelog ospita le consegne senza numero, e un controllo derivato dalle
+  // sezioni datate pretende che ognuna dichiari se viene annunciata.
+  { nome: "changelog senza numero (4/8)", frase: "esce senza un numero di versione" },
 ];
 for (const voce of CHIUSE) {
   check(
