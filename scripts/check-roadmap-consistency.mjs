@@ -2473,6 +2473,31 @@ const CODA_CANONICA = [
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
+  // ═════════════════════════════════════════════════════════════════════════
+  // LE DODICI VOCI ENTRATE IL 4/8 — lavori che esistevano e non erano in coda
+  // ═════════════════════════════════════════════════════════════════════════
+  // Marco: «manca qualcosa». Mancava, e per una ragione di forma: il controllo
+  // fra questo elenco e la roadmap pubblica era **unidirezionale** — verificava
+  // che ogni voce di qui comparisse la', non che la' non ce ne fossero altre.
+  // Cosi' sei promesse VIVE su www.immaginia.com non erano in nessuna coda, e
+  // altri sei lavori stavano solo dentro sezioni vecchie di ROADMAP.md.
+  { voce: 35, nome: "premio concreto per gli XP", stato: "Ricompense che si sentono", pubblica: "Ricompense che si sentono" },
+  { voce: 36, nome: "contatti fra chi crea e chi cerca", stato: "Contatti fra chi crea e chi cerca", pubblica: "Contatti fra chi crea e chi cerca" },
+  { voce: 37, nome: "font gratuiti in crescita", stato: "Font gratuiti in crescita", pubblica: "Font gratuiti in crescita" },
+  { voce: 38, nome: "feed per qualita e diversita", stato: "Feed con qualit&agrave; e diversit&agrave;", pubblica: "feed che non premi solo la popolarit" },
+  { voce: 39, nome: "upscale V2 Real-ESRGAN", stato: "Upscale V2", pubblica: "ngrandire una foto senza sgranarla" },
+  { voce: 40, nome: "lingue fuori dall UE", stato: "Lingue fuori dall&apos;Unione europea", pubblica: "ingue oltre le 32 di oggi" },
+  { voce: 41, nome: "confronto fra due versioni", stato: "Confronto visuale fra versioni", pubblica: "onfrontare due versioni di un progetto" },
+  // ⚠️ `pubblica: null` = VOLUTAMENTE fuori dalla pagina pubblica, non
+  // dimenticata. La roadmap pubblica parla a chi USA Immaginia: «sesto split dei
+  // moduli» non gli dice niente, e riempirla di lavoro interno la rende
+  // illeggibile proprio a chi la legge. `null` lo DICHIARA; una stringa vuota
+  // sarebbe passata lo stesso (`includes("")` è sempre vero) senza dire perché.
+  { voce: 42, nome: "sesto split e as any", stato: "Sesto split", pubblica: null },
+  { voce: 43, nome: "rifiniture dei diagrammi", stato: "Diagrammi: il testo dentro la forma", pubblica: "testo che si adatta dentro le caselle" },
+  { voce: 44, nome: "sezioni storiche della homepage", stato: "Le sezioni storiche della homepage", pubblica: null },
+  { voce: 45, nome: "chiedo una critica in pubblico", stato: "&laquo;Chiedo una critica&raquo; sulla pagina pubblica", pubblica: "hiedere una critica dalla pagina pubblica" },
+  { voce: 46, nome: "WebCodecs al posto di ffmpeg.wasm", stato: "Valutare WebCodecs", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
@@ -2734,10 +2759,25 @@ const codaStato = stato.slice(
   stato.indexOf("Cosa posso fare autonomamente"),
   stato.indexOf("Aperto, ma non mio"),
 );
-const codaPubblica = publicPage.slice(
-  publicPage.indexOf("const autonomous = ["),
-  publicPage.indexOf("const active = ["),
-);
+// ⚠️ DUE SEZIONI, NON UNA (4/8) — ed è il buco da cui sono passate sei promesse.
+// Questo controllo isolava solo `autonomous`. Ma la pagina pubblica ha ANCHE un
+// elenco `planned`, ed è lì che vivevano «app negli store», «modifica in tempo
+// reale», «ricompense che si sentono» e altre tre: promesse **vive su
+// www.immaginia.com** che nessuna coda conosceva, perché il gate non guardava
+// dove stavano. Marco l'ha detto in una riga — «manca qualcosa» — e mancava.
+//
+// Il difetto non era il contenuto ma la MIRA: un gate vede solo dove lo si
+// punta, ed è la stessa lezione già scritta in CLAUDE.md per l'audit SEO, che
+// leggeva la sitemap e quindi non guardava `/video`.
+const sezionePubblica = (da, a) => {
+  const i = publicPage.indexOf(da);
+  if (i < 0) return "";
+  const j = publicPage.indexOf(a, i);
+  return publicPage.slice(i, j < 0 ? publicPage.length : j);
+};
+const codaPubblica =
+  sezionePubblica("const autonomous = [", "const active = [") +
+  sezionePubblica("const planned = [", "\nconst ");
 check(
   codaStato.length > 200 && codaPubblica.length > 200,
   "le due code si trovano ancora al loro posto (sezione isolata, non file intero)",
@@ -2747,10 +2787,20 @@ for (const voce of CODA_CANONICA) {
     codaStato.includes(voce.stato),
     `coda: «${voce.nome}» e' in docs/STATO.html`,
   );
-  check(
-    codaPubblica.includes(voce.pubblica),
-    `coda: «${voce.nome}» e' sulla roadmap pubblica`,
-  );
+  // `pubblica: null` = voce interna, dichiarata fuori dalla pagina pubblica.
+  // Si controlla lo stesso, ma al contrario: che NON ci sia finita per sbaglio
+  // con la sua frase di STATO.html.
+  if (voce.pubblica === null) {
+    check(
+      !codaPubblica.includes(voce.stato),
+      `coda: «${voce.nome}» resta fuori dalla pagina pubblica, come dichiarato`,
+    );
+  } else {
+    check(
+      codaPubblica.includes(voce.pubblica),
+      `coda: «${voce.nome}» e' sulla roadmap pubblica`,
+    );
+  }
 }
 // AL CONTRARIO. Ogni riga qui e' un lavoro CONSEGNATO: se ricompare in una coda,
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria

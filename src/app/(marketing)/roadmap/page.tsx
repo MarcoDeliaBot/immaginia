@@ -525,6 +525,33 @@ const active = [
 // controllava NIENTE. Dal 29/7 ci sono quattro controlli al contrario in
 // `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
+  // ── 4/8: sei lavori che erano promessi qui e non erano in nessuna coda, piu'
+  // tre che stavano solo dentro sezioni vecchie di ROADMAP.md. Detti a chi usa
+  // Immaginia, non a chi la sviluppa.
+  {
+    title: "Un feed che non premi solo la popolarita'",
+    text: "Oggi chi e' gia' visto viene visto ancora. Vogliamo che conti anche la qualita' del lavoro, e che ci sia spazio per chi comincia.",
+  },
+  {
+    title: "Ingrandire una foto senza sgranarla",
+    text: "Un modello che ricostruisce il dettaglio invece di inventarlo sfocato. Gira nel browser, come la rimozione dello sfondo.",
+  },
+  {
+    title: "Lingue oltre le 32 di oggi",
+    text: "Sono tutte europee. Prima pero' va alleggerito il dizionario: aggiungerne una adesso rallenta tutti.",
+  },
+  {
+    title: "Confrontare due versioni di un progetto",
+    text: "Fianco a fianco, e con un nome sui salvataggi che vuoi ritrovare. La cronologia c'e' gia': manca il modo di leggerla.",
+  },
+  {
+    title: "Il testo che si adatta dentro le caselle",
+    text: "Nei diagrammi, invece di uscire dalla forma. E le etichette sulle frecce.",
+  },
+  {
+    title: "Chiedere una critica dalla pagina pubblica",
+    text: "Con avviso a chi risponde. Oggi si puo' fare solo da dentro l'editor.",
+  },
 
   {
     title: "App negli store (iOS/Android)",
