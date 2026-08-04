@@ -1,7 +1,7 @@
 // ── Immaginia i18n — БЪЛГАРСКИ ─────────────────────────────────────────────
 // Трябва да отразява ВСИЧКИ ключове от en.ts (типът го гарантира).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const bg: Record<TranslationKey, string> = {
   // ── Странична лента на редактора ──

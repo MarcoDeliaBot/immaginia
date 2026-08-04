@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Icelandic (Íslenska) ────────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Icelandic.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const is: Record<TranslationKey, string> = {
   // ── Hliðarstika ritils ──

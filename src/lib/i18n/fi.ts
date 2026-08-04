@@ -1,7 +1,7 @@
 // ── Immaginia i18n — SUOMI ───────────────────────────────────────────────
 // Heijastaa KAIKKI en.ts:n avaimet (tyyppi takaa sen).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const fi: Record<TranslationKey, string> = {
   // ── Editorin sivupalkki ──

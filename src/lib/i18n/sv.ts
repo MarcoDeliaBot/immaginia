@@ -1,7 +1,7 @@
 // ── Immaginia i18n — SVENSKA ─────────────────────────────────────────────
 // Måste spegla ALLA nycklar i en.ts (typen garanterar det).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const sv: Record<TranslationKey, string> = {
   // ── Redigerarens sidofält ──

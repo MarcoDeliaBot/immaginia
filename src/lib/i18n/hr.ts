@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Croatian (Hrvatski) ─────────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Croatian.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const hr: Record<TranslationKey, string> = {
   // ── Bočna traka uređivača ──

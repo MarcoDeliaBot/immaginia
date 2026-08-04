@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Slovak (Slovenčina) ─────────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Slovak.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const sk: Record<TranslationKey, string> = {
   // ── Bočný panel editora ──

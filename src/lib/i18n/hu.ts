@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 // ── Immaginia i18n — MAGYAR ──────────────────────────────────────────────
 // Tükröznie kell az en.ts ÖSSZES kulcsát (a típus ezt garantálja).

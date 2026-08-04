@@ -1,7 +1,7 @@
 // ── Immaginia i18n — EUSKARA ─────────────────────────────────────────────
 // en.ts-eko gako GUZTIAK islatu behar ditu (motak bermatzen du).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const eu: Record<TranslationKey, string> = {
   // ── Editorearen alboko barra ──

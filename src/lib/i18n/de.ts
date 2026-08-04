@@ -1,7 +1,7 @@
 // ── Immaginia i18n — DEUTSCH ─────────────────────────────────────────────
 // Muss ALLE Schlüssel aus en.ts widerspiegeln (der Typ garantiert es).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const de: Record<TranslationKey, string> = {
   // ── Editor-Seitenleiste ──

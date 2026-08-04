@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Lithuanian (Lietuvių) ───────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Lithuanian.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const lt: Record<TranslationKey, string> = {
   // ── Redaktoriaus šoninė juosta ──

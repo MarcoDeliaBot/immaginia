@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Estonian (Eesti) ───────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Estonian.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const et: Record<TranslationKey, string> = {
   // ── Editor rail (sidebar) ──

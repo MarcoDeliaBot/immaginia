@@ -1,7 +1,7 @@
 // ── Immaginia i18n — ΕΛΛΗΝΙΚΑ ─────────────────────────────────────────────
 // Πρέπει να αντικατοπτρίζει ΟΛΑ τα κλειδιά του en.ts (ο τύπος το εγγυάται).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const el: Record<TranslationKey, string> = {
   // ── Πλαϊνή μπάρα επεξεργαστή ──

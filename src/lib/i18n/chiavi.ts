@@ -1,0 +1,23 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LE CHIAVI DEL DIZIONARIO, IN UN FILE DI SOLI TIPI (4/8, voce 32).
+//
+// ── PERCHE' ESISTE ──
+// `en.ts` non contiene piu' tutte le chiavi: quelle di una superficie che
+// l'editor non mostra mai sono state estratte, per togliere 6.392 byte dal
+// pacchetto iniziale. Ma i 31 dizionari tradotti devono continuare ad averle
+// TUTTE, o si perde l'unica garanzia che regge le traduzioni.
+//
+// ── ⚠️ E PERCHE' UN FILE A PARTE ──
+// Il tipo non puo' stare in `en.ts`: quel file sta nel pacchetto iniziale, e
+// finche' TOCCA `en-video.ts` — anche solo con `import type` — webpack li tiene
+// insieme e il risparmio sparisce. Misurato due volte il 4/8, con due strade
+// diverse, prima di capirlo.
+//
+// Qui dentro non c'e' nessun valore: solo `import type`, che sparisce in
+// compilazione. Questo file non esiste a runtime.
+// ─────────────────────────────────────────────────────────────────────────────
+import type { en } from "./en";
+import type { enVideo } from "./en-video";
+
+/** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
+export type TranslationKey = keyof typeof en | keyof typeof enVideo;

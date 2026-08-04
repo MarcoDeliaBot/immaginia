@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Latvian (Latviešu) ──────────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Latvian.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const lv: Record<TranslationKey, string> = {
   // ── Redaktora sānjosla ──

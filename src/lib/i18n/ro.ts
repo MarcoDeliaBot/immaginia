@@ -1,7 +1,7 @@
 // ── Immaginia i18n — ROMÂNĂ ──────────────────────────────────────────────
 // Trebuie să reflecte TOATE cheile din en.ts (tipul o garantează).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const ro: Record<TranslationKey, string> = {
   // ── Bara laterală a editorului ──

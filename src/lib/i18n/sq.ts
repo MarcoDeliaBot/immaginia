@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const sq: Record<TranslationKey, string> = {
   // ── Shiriti anësor i redaktuesit ──

@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Irish (Gaeilge) ─────────────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Irish.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const ga: Record<TranslationKey, string> = {
   // ── Editor rail (sidebar) ──

@@ -1,7 +1,7 @@
 // ── Immaginia i18n — NEDERLANDS ──────────────────────────────────────────
 // Moet ALLE sleutels van en.ts weerspiegelen (het type garandeert dit).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const nl: Record<TranslationKey, string> = {
   // ── Editorbalk (zijbalk) ──

@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const fr: Record<TranslationKey, string> = {
   // ── Barre latérale de l'éditeur ──

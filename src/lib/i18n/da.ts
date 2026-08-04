@@ -1,7 +1,7 @@
 // ── Immaginia i18n — DANSK ───────────────────────────────────────────────
 // Skal afspejle ALLE nøgler fra en.ts (typen garanterer det).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const da: Record<TranslationKey, string> = {
   // ── Editorens sidebjælke ──

@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 // ── Immaginia i18n — ČEŠTINA ─────────────────────────────────────────────
 // Musí zrcadlit VŠECHNY klíče z en.ts (typ to zaručuje).

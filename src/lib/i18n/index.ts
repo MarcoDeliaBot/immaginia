@@ -15,7 +15,16 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
-import { en, type TranslationKey } from "./en";
+import { en } from "./en";
+// ⚠️ `import type` E SOLO QUI (4/8, voce 32). Sparisce in compilazione, quindi
+// `en-video.ts` NON entra nel pacchetto iniziale — e non deve entrarci: e' il
+// modulo che ci abbiamo tolto per recuperare 6.392 byte. Il tipo pero' resta
+// UNO, quindi i 31 dizionari tradotti continuano a dover avere tutte le chiavi
+// e `tsc` si rompe se una manca: era il vincolo da non perdere.
+import type { TranslationKey } from "./chiavi";
+import { testoExtra } from "./extra";
+
+export type { TranslationKey };
 
 type Dict = Record<TranslationKey, string>;
 
@@ -27,7 +36,7 @@ export type Lang =
   | "ro" | "el" | "sv" | "cs" | "sq" | "fi" | "ru" | "be"
   | "uk" | "hu" | "bg" | "ca" | "eu" | "da"
   | "hr" | "et" | "ga" | "lv" | "lt" | "mt" | "sk" | "sl" | "no" | "is";
-export type { TranslationKey };
+
 
 const STORAGE_KEY = "immaginia.lang";
 
@@ -132,7 +141,11 @@ const detectInitial = (): Lang => {
 };
 
 // Cache dei dizionari CARICATI: parte con il solo `en` (sempre disponibile).
-const loaded: Partial<Record<Lang, Dict>> = { en };
+// ⚠️ `en` NON e' piu' un `Dict` completo (voce 32): le chiavi delle superfici
+// estratte non ci sono. Il cast e' voluto e sicuro perche' `translate` cerca in
+// TRE posti — dizionario attivo, `en`, pezzi registrati — e solo l'ultimo
+// conosce quelle chiavi.
+const loaded: Partial<Record<Lang, Dict>> = { en: en as unknown as Dict };
 const loadingNow = new Set<Lang>();
 let currentLang: Lang = "en"; // vero valore assegnato al primo giro client
 const listeners = new Set<() => void>();
@@ -193,7 +206,14 @@ const translate = (
   params?: Record<string, string | number>,
 ): string => {
   const dict = loaded[lang] ?? en; // fallback sincrono finché non è caricato
-  let out: string = dict[key] ?? en[key] ?? key;
+  // Tre gradini: il dizionario attivo, `en`, e i pezzi registrati dalle
+  // superfici (voce 32). Senza il terzo, una chiave estratta cadrebbe sul suo
+  // nome grezzo — il difetto peggiore possibile per un risparmio di byte.
+  let out: string =
+    (dict as Record<string, string>)[key] ??
+    (en as Record<string, string>)[key] ??
+    testoExtra(key) ??
+    key;
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       out = out.replaceAll(`{${k}}`, String(v));

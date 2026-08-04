@@ -1,7 +1,7 @@
 // ── Immaginia i18n — БЕЛАРУСКАЯ ──────────────────────────────────────────
 // Мусіць адлюстроўваць УСЕ ключы з en.ts (тып гэта гарантуе).
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const be: Record<TranslationKey, string> = {
   // ── Бакавая панэль рэдактара ──

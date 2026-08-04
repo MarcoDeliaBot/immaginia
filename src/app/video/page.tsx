@@ -15,6 +15,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Briciole } from "@/components/briciole";
+// ⚠️ IMPORT PER EFFETTO (4/8, voce 32): registra le stringhe dello Studio Video,
+// che non stanno in `en.ts` per non pesare sul pacchetto di ogni pagina.
+import { enVideo } from "@/lib/i18n/en-video";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+registraDizionarioExtra(enVideo);
 import Link from "next/link";
 import {
   ArrowLeft,

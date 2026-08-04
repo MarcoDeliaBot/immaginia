@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Norwegian Bokmål (Norsk) ────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Norwegian.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const no: Record<TranslationKey, string> = {
   // ── Editor-sidepanel ──

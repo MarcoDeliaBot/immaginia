@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 // ── Immaginia i18n — CATALÀ ──────────────────────────────────────────────
 // Ha de reflectir TOTES les claus d'en.ts (el tipus ho garanteix).

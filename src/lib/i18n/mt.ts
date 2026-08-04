@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Maltese (Malti) ─────────────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Maltese.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const mt: Record<TranslationKey, string> = {
   // ── Bar tal-editur (ġenb) ──

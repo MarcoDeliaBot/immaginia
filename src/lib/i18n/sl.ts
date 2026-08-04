@@ -1,7 +1,7 @@
 // ── Immaginia i18n — Slovenian (Slovenščina) ─────────────────────────────
 // Mirror of en.ts (source of truth). Every key translated to Slovenian.
 
-import type { TranslationKey } from "./en";
+import type { TranslationKey } from "./chiavi";
 
 export const sl: Record<TranslationKey, string> = {
   // ── Editor rail (sidebar) ──
