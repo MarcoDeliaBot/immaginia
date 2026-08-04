@@ -100,12 +100,25 @@ check(
     roadmap.includes("✅ **🕘 Log modifiche / cronologia versioni V1**"),
   "Stili, Sfondi e versioni hanno lo stato reale",
 );
+// ⚠️ «PIPELINE STILE TRELLO» E' USCITA DA QUI IL 4/8, e la storia merita una riga.
+// Questo controllo pretendeva `Pipeline stile Trello | ⬜`: cioe' **obbligava**
+// quella voce a restare aperta, e un gate che impone uno stato non lo verifica.
+// Indagando su richiesta di Marco si e' scoperto che il lavoro era **gia' fatto
+// dal 25 luglio** — `lib/project-workflow.ts`, cinque giorni PRIMA della
+// Bacheca: stati che non si saltano, ruoli separati (`approve` non e' concesso
+// a `editor`, perche' un flusso in cui l'autore approva se stesso e' un
+// pulsante), e le notifiche a chi deve guardare. Restava ⬜ perche' nessuno
+// l'aveva ricollegata, e perche' questa riga lo imponeva.
 check(
   roadmap.includes("Terzo split") &&
     roadmap.includes("MUSA V2") &&
-    roadmap.includes("Quest V2") &&
-    roadmap.includes("Pipeline stile Trello | ⬜"),
+    roadmap.includes("Quest V2"),
   "i residui realmente aperti restano preservati",
+);
+// E al contrario: la pipeline non deve tornare a dirsi da fare.
+check(
+  !roadmap.includes("Pipeline stile Trello | ⬜"),
+  "la pipeline kanban non risulta piu' da costruire (lo e' dal 25/7)",
 );
 check(
   roadmap.includes("RELEASE 2026.07.24-13 — notifica ticket") &&

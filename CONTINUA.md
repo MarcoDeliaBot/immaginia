@@ -10,6 +10,45 @@
 
 ---
 
+## 4 agosto 2026 — I due dubbi, sciolti misurando
+
+Marco: «indaga i due dubbi». Erano le uniche due voci che avevo lasciato senza
+risposta invece di indovinare, ed entrambe si sono sciolte **guardando**, non
+ragionando.
+
+### (a) Lo storage esterno è ACCESO
+
+Due documenti si contraddicevano: una riga di ROADMAP.md lo dava spento
+(`configured:false`, manca `STORAGE_SECRET_KEY`), `docs/CUTOVER-SERVERPLAN.md`
+diceva che miniature, avatar e `/api/upload` sono su **Cloudflare R2 dal 27/7**.
+
+Sciolto in un colpo: esiste `/api/storage-status`, **pubblica**, e distingue due
+cose diverse — se le variabili ci sono, e se **funzionano**. In produzione:
+`configured: true`, sei variabili su sei, e con `?check=1` la prova vera —
+«scritto, riletto identico e cancellato» in **456 ms**.
+
+⚠️ **Chi aveva ragione**: il documento del cutover. La riga di ROADMAP.md era
+una misura del **24 luglio** rimasta ferma mentre il fatto cambiava — la stessa
+famiglia della voce 0f, un testo che nessun controllo può sapere se è ancora
+vero.
+
+### (b) La pipeline kanban è COSTRUITA, e lo era dal 25 luglio
+
+`lib/project-workflow.ts`, **cinque giorni prima della Bacheca**: stati
+`bozza → lavorazione → revisione → approvato → pubblicato`, ruoli separati, e il
+principio scritto nel file — «chi approva non è chi esegue», quindi `approve`
+non è concesso a `editor`, perché un flusso in cui l'autore approva se stesso è
+un pulsante. Manca **solo** «controllo testi», che non esiste da nessuna parte;
+in più c'è «pubblicato», che Marco ha chiesto il 30/7.
+
+⚠️ **Perché restava ⬜, ed è il pezzo interessante.** Un controllo di coerenza
+pretendeva la stringa `"Pipeline stile Trello | ⬜"`: **imponeva** quello stato
+invece di verificarlo. Un gate che esige una parola non misura niente — tiene in
+vita ciò che dovrebbe sorvegliare. Sostituito con il suo contrario: adesso è
+rosso se la voce torna a dirsi da fare.
+
+---
+
 ## 4 agosto 2026 — Chiuso il lavoro sui tre livelli di abbonamento
 
 Marco: «chiudi tu il lavoro sui piani abbonamento». Era fermo **non committato**

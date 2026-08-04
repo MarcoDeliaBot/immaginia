@@ -415,7 +415,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 🔑 **Controllo privacy e minori** — *aperto dal 24/7, mai in coda* | Nessun campo età, nessun trattamento differenziato. È una scelta **legale** prima che tecnica: sotto una certa età cambiano consensi, visibilità del profilo e trattamento dei dati |
 | 🔑 **Generatore video e generatore suoni** — *«da valutare» dal 26/7* | Restano da valutare, e la valutazione è tua perché è una **decisione di spesa**: senza provider gratuiti seri, ogni generazione costa. Il confine è lo stesso della voce 22 |
 | ⚠️ **Calendario editoriale e social** — *dal blocco D, approvato il 26/7* | Calendario ed esportazione sono lavoro mio; la **pubblicazione automatica no**: richiede approvazioni delle piattaforme e, in alcuni casi, una società verificata. Prometterla intera sarebbe una bugia |
-| ❓ **Due dubbi che non ho sciolto** — *4/8* | **(a) Lo storage**: una riga di questo file (misurata il **24/7**) dice che R2 è spento perché manca `STORAGE_SECRET_KEY`, ma `docs/CUTOVER-SERVERPLAN.md` dice che miniature, avatar e upload sono su **Cloudflare R2 dal 27/7**. I due documenti si contraddicono e da fuori non si legge: `/api/health` non espone lo storage. **(b) La pipeline kanban** è ⬜ e un controllo la tiene aperta, ma la Bacheca delle release 60-64 sembra averla costruita. Non l'ho dichiarata chiusa senza esserne certo |
+| ✅ ~~**Due dubbi**~~ — *sciolti il 4/8 su richiesta di Marco* | **(a) Lo storage E' ACCESO.** `/api/storage-status` in produzione: `configured: true`, sei variabili su sei, e la prova reale scrive-rilegge-cancella in 456 ms. La riga di questo file che lo dava spento era una misura del **24/7** rimasta indietro; `docs/CUTOVER-SERVERPLAN.md` aveva ragione. **(b) La pipeline kanban E' COSTRUITA, dal 25 luglio** — `lib/project-workflow.ts`, cinque giorni prima della Bacheca: bozza → lavorazione → revisione → approvato → pubblicato, con ruoli separati perche' chi approva non sia chi esegue. Manca **solo** «controllo testi», che non esiste da nessuna parte. Restava ⬜ perche' un controllo **imponeva** quello stato invece di verificarlo: un gate che pretende una parola non misura niente |
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
 ---
@@ -10878,7 +10878,7 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Arabo, cinese, giapponese, coreano | ⬜ **Non presenti** | Aggiungere `ar`, cinese semplificato/tradizionale, `ja`, `ko`; `dir=rtl` per arabo, segmentazione/font CJK e QA tipografica |
 | **Campo ricerca tra i font** (Marco 23/7) | ✅ **Fatto (23/7)** | Filtro live accent-insensitive in cima a `font-sidebar.tsx` + stato "nessun risultato"; stringhe in 32 lingue. Verificato in browser: 90→3 su "garam"→0. `commit 920275f` |
 | Altri Google Fonts gratuiti (Marco 23/7) | ✅ **Fatto (23/7)** + crescita | **156 famiglie** dopo le ondate #F3–#F5; **ricerca + preferiti + recenti** in `font-sidebar.tsx`. **Caricamento pigro fatto**: i font di design escono da `fonts.css` globale → `fonts-design.css`, caricato solo in editor+dashboard (landing −149 KB CSS). Restano: altre famiglie a ondate, famiglie Arabic/CJK. |
-| Pipeline stile Trello | ⬜ **Già in roadmap, non costruita** | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
+| Pipeline stile Trello | ✅ **Costruita dal 25/7** — verificato il 4/8 | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
 | Copia/incolla elementi tra progetti | ✅ **Fatto (23/7), gate aggiunto 24/7** | `use-clipboard.ts`: oltre al ref in memoria, serializza in `localStorage` versionato (con `JSON_KEYS`: immagini/gruppi/gradienti/fx/metadati), reidratazione al paste via `enlivenObjects`. Commit `920275f`; regressione automatica cross-project/cross-tab **6/6**. |
 | **Roadmap pubblica dai ticket utenti** (Marco 23/7) | 🟡 **Prototipo completo (23/7)** | Colonne `roadmapPublic`/`roadmapStatus`, PATCH admin, sezione pubblica e **pulsante di promozione nel pannello admin** sono fatti. Restano da decidere con Marco: **voto** e **regole di moderazione**. |
 | Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
@@ -11154,7 +11154,7 @@ decisione legale o una nuova credenziale esterna:
   AVATAR base64 delle liste (Explore, classifica, feed, gallery, raccolte,
   singolo design) in URL a `/u/<handle>/og-image`, route cacheabile all'edge.
   Niente più decine di KB di base64 ripetuti per card. `commit 3f04d3f`.
-- **🟡 Storage esterno non attivo; egress Dashboard ✅ chiuso:** la lista progetti
+- **✅ Storage esterno ATTIVO (verificato il 4/8, in produzione); egress Dashboard ✅ chiuso:** ⚠️ **Questa riga diceva il falso da una settimana.** Il testo qui sotto e' una misura del **24 luglio** («il live segnala `configured:false` perche' manca `STORAGE_SECRET_KEY`»), e nessuno l'ha piu' toccata mentre il fatto cambiava: `docs/CUTOVER-SERVERPLAN.md` dice che miniature, avatar e `/api/upload` sono su **Cloudflare R2 dal 27/7**, e i due documenti si contraddicevano. Sciolto interrogando la produzione, non leggendo: `/api/storage-status` risponde `configured: true` con **tutte e sei** le variabili presenti, e la prova vera (`?check=1`) dice «scritto, riletto identico e cancellato: lo storage funziona davvero» in **456 ms**. Il vecchio testo resta qui sotto perche' spiega come ci si e' arrivati: la lista progetti
   usa una selezione metadata esplicita, calcola `pageCount` nel DB e non legge
   più JSON Fabric né byte/base64 delle miniature.
   (✅ già chiusi 22-23/7: la lista template non legge più `json`/base64
@@ -12124,7 +12124,7 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
 - 🟡 **Condivisione progetti** `PRO`: il nucleo asincrono C1–C3 è completo
   (link privati, ruoli, commenti, approvazione, versioni/restore); restano
   membri di team, inviti nominativi via email e ruolo editor.
-- ⬜ **📋 Pipeline stile Trello (kanban)** `PRO` — **il clone di Trello di cui
+- ✅ **📋 Pipeline stile Trello (kanban)** `PRO` — **CHIUSA, e lo era dal 25 luglio** (verificato il 4/8: `lib/project-workflow.ts`, cinque giorni prima della Bacheca). Gli stati sono **bozza → lavorazione → revisione → approvato → pubblicato**; l'unica differenza con la richiesta e' che **«controllo testi» non esiste** — le altre quattro ci sono tutte, piu' «pubblicato» che Marco ha chiesto il 30/7. Il pezzo che conta c'e': **chi approva non e' chi esegue** (`approve` non e' concesso a `editor`). Restava ⬜ perche' un controllo di coerenza **imponeva** quello stato invece di verificarlo. Testo originale: **il clone di Trello di cui
   parlavamo**: colonne **Bozza → Lavorazione → Revisione → Controllo testi →
   Approvato**, card = progetti che si trascinano tra le colonne. È il flusso di
   approvazione per agenzie/team. Da rubare: pattern kanban da un progetto MIT
