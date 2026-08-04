@@ -1460,6 +1460,7 @@ export const it: Record<TranslationKey, string> = {
   "board.stageBozza": "Bozza",
   "board.stageLavorazione": "In lavorazione",
   "board.stageRevisione": "In revisione",
+  "board.stageControlloTesti": "Controllo testi",
   "board.stageApprovato": "Approvato",
   "video.subs": "Sottotitoli",
   "video.subsAdd": "Aggiungi al punto attuale",

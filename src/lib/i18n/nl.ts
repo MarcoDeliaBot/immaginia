@@ -1460,6 +1460,7 @@ export const nl: Record<TranslationKey, string> = {
   "board.stageBozza": "Concept",
   "board.stageLavorazione": "In uitvoering",
   "board.stageRevisione": "In review",
+  "board.stageControlloTesti": "Tekstcontrole",
   "board.stageApprovato": "Goedgekeurd",
   "video.subs": "Ondertiteling",
   "video.subsAdd": "Toevoegen op huidige positie",

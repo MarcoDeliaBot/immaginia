@@ -96,6 +96,7 @@ export const BoardClient = () => {
       bozza: t("board.stageBozza"),
       lavorazione: t("board.stageLavorazione"),
       revisione: t("board.stageRevisione"),
+      controlloTesti: t("board.stageControlloTesti"),
       approvato: t("board.stageApprovato"),
       pubblicato: t("board.stagePubblicato"),
     })[stage];

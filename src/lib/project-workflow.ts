@@ -14,6 +14,22 @@ export const PROJECT_STAGES = [
   "bozza",
   "lavorazione",
   "revisione",
+  // ── «CONTROLLO TESTI» (4/8, richiesta di Marco) ──
+  // Era l'unica delle cinque colonne chieste il 26/7 che non fosse mai stata
+  // costruita: le altre quattro c'erano dal 25/7, e la voce risultava aperta
+  // per intero perché nessuno era andato a guardare.
+  //
+  // ⚠️ PERCHÉ È UNA COLONNA E NON UNA SPUNTA SULLA REVISIONE. Sono due
+  // controlli con due domande diverse, e quasi sempre due persone diverse: la
+  // revisione chiede «questo lavoro va bene?», il controllo testi chiede «le
+  // parole sono giuste?» — refusi, nomi, prezzi, numeri di telefono. Metterli
+  // insieme significa che il secondo si fa «già che ci sono», cioè non si fa.
+  //
+  // ⚠️ E NON SI SALTA, come la revisione. Dopo una revisione si passa DI QUI:
+  // se si potesse andare dritti in `approvato`, il controllo testi sarebbe
+  // facoltativo e quindi inutile — è lo stesso ragionamento già scritto qui
+  // sotto per la revisione, applicato alla colonna nuova.
+  "controlloTesti",
   "approvato",
   // ── «PUBBLICATO» (30/7, richiesta di Marco) ──
   // «Approvato» dice che il lavoro va bene; NON dice che e' uscito. Fra le due
@@ -29,6 +45,7 @@ export const STAGE_LABELS: Record<ProjectStage, string> = {
   bozza: "Bozza",
   lavorazione: "In lavorazione",
   revisione: "In revisione",
+  controlloTesti: "Controllo testi",
   approvato: "Approvato",
   pubblicato: "Pubblicato",
 };
@@ -92,7 +109,11 @@ export const can = (role: ProjectRole | null, action: ProjectAction): boolean =>
 const TRANSITIONS: Record<ProjectStage, ProjectStage[]> = {
   bozza: ["lavorazione"],
   lavorazione: ["bozza", "revisione"],
-  revisione: ["lavorazione", "approvato"],
+  revisione: ["lavorazione", "controlloTesti"],
+  // Da qui si va avanti (approvato) o si rimanda a chi scrive (lavorazione).
+  // NON si torna in `revisione`: rifare la stessa revisione sullo stesso testo
+  // e' un giro a vuoto — se il testo cambia, cambia in `lavorazione`.
+  controlloTesti: ["lavorazione", "approvato"],
   approvato: ["lavorazione", "pubblicato"],
   pubblicato: ["lavorazione"],
 };

@@ -13,16 +13,29 @@ const fail = (m) => { ko.push(m); console.log("  ❌", m); };
 const check = (cond, m) => (cond ? pass(m) : fail(m));
 
 // Stato del finto server: la bacheca lo rilegge dopo ogni spostamento.
-let stage = { p1: "lavorazione", p2: "revisione", p3: "revisione" };
+// ⚠️ `p3` PARTE DA «CONTROLLO TESTI» dal 4/8, e non e' un dettaglio del finto
+// server: e' il flusso vero. Da `revisione` un approvatore non approva piu' —
+// il testo non e' ancora passato dal controllo. Questa riga diceva `revisione`,
+// e la prova «l'approvatore vede il passaggio ad Approvato» e' diventata rossa
+// per il motivo giusto: descriveva il flusso di ieri.
+let stage = { p1: "lavorazione", p2: "revisione", p3: "controlloTesti" };
 const ROLES = { p1: "owner", p2: "editor", p3: "approver" };
+// ⚠️ QUESTA E' UNA COPIA A MANO DELLE REGOLE VERE, e va tenuta allineata a
+// `src/lib/project-workflow.ts`. Il 4/8, aggiungendo la colonna «Controllo
+// testi», questo blocco diceva ancora che da `revisione` si va dritti in
+// `approvato`: una suite che finge regole diverse da quelle del prodotto passa
+// e non prova niente. Se cambi le transizioni la', cambiale anche qui.
 const NEXT = {
-  owner: { bozza: ["lavorazione"], lavorazione: ["bozza", "revisione"], revisione: ["lavorazione", "approvato"], approvato: ["lavorazione"] },
-  editor: { bozza: ["lavorazione"], lavorazione: ["bozza", "revisione"], revisione: ["lavorazione"], approvato: [] },
-  approver: { bozza: [], lavorazione: [], revisione: ["approvato"], approvato: ["lavorazione"] },
-  commenter: { bozza: [], lavorazione: [], revisione: [], approvato: [] },
+  owner: { bozza: ["lavorazione"], lavorazione: ["bozza", "revisione"], revisione: ["lavorazione", "controlloTesti"], controlloTesti: ["lavorazione", "approvato"], approvato: ["lavorazione"] },
+  editor: { bozza: ["lavorazione"], lavorazione: ["bozza", "revisione"], revisione: ["lavorazione", "controlloTesti"], controlloTesti: ["lavorazione"], approvato: [] },
+  approver: { bozza: [], lavorazione: [], revisione: [], controlloTesti: ["approvato"], approvato: ["lavorazione"] },
+  commenter: { bozza: [], lavorazione: [], revisione: [], controlloTesti: [], approvato: [] },
 };
-const LABELS = { bozza: "Bozza", lavorazione: "In lavorazione", revisione: "In revisione", approvato: "Approvato" };
-const STAGES = ["bozza", "lavorazione", "revisione", "approvato"];
+const LABELS = { bozza: "Bozza", lavorazione: "In lavorazione", revisione: "In revisione", controlloTesti: "Controllo testi", approvato: "Approvato" };
+// ⚠️ Le colonne che il finto server SERVE. Senza «controlloTesti» qui, un
+// progetto che sta in quella colonna non compare da nessuna parte — e la prova
+// dell'approvatore falliva cercando un pulsante su una scheda invisibile.
+const STAGES = ["bozza", "lavorazione", "revisione", "controlloTesti", "approvato"];
 
 let moved = [];
 let members = [{ userId: "u9", role: "editor", name: "Giulia", email: "giulia@esempio.it", handle: null }];

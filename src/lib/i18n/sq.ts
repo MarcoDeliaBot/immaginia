@@ -1457,6 +1457,7 @@ export const sq: Record<TranslationKey, string> = {
   "board.stageBozza": "Draft",
   "board.stageLavorazione": "In progress",
   "board.stageRevisione": "In review",
+  "board.stageControlloTesti": "Proofreading",
   "board.stageApprovato": "Approved",
   "video.subs": "Subtitles",
   "video.subsAdd": "Add at playhead",

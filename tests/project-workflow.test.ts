@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   PROJECT_ROLES,
   PROJECT_STAGES,
+  STAGE_LABELS,
   actionForTransition,
   can,
   canChangeRole,
@@ -96,7 +97,10 @@ describe("passaggi di stato", () => {
   it("il percorso normale funziona per chi ha i ruoli giusti", () => {
     assert.equal(canMoveStage({ from: "bozza", to: "lavorazione", role: "editor" }).allowed, true);
     assert.equal(canMoveStage({ from: "lavorazione", to: "revisione", role: "editor" }).allowed, true);
-    assert.equal(canMoveStage({ from: "revisione", to: "approvato", role: "approver" }).allowed, true);
+    // ⚠️ Dal 4/8 il percorso passa dal CONTROLLO TESTI: questa prova diceva
+    // «revisione → approvato», ed e' stata aggiornata insieme alla regola.
+    assert.equal(canMoveStage({ from: "revisione", to: "controlloTesti", role: "editor" }).allowed, true);
+    assert.equal(canMoveStage({ from: "controlloTesti", to: "approvato", role: "approver" }).allowed, true);
   });
 
   it("il redattore manda in revisione ma non oltre", () => {
@@ -134,9 +138,12 @@ describe("passaggi di stato", () => {
   });
 
   it("nextStages mostra solo ciò che quel ruolo può davvero fare", () => {
-    assert.deepEqual(nextStages("revisione", "editor"), ["lavorazione"]);
-    assert.deepEqual(nextStages("revisione", "approver"), ["approvato"]);
-    assert.deepEqual(nextStages("revisione", "owner").sort(), ["approvato", "lavorazione"]);
+    assert.deepEqual(nextStages("revisione", "editor").sort(), ["controlloTesti", "lavorazione"]);
+    // Un approvatore non muove il lavoro dentro la lavorazione: approva, e da
+    // `revisione` non c'e' ancora niente da approvare — il testo non e' passato.
+    assert.deepEqual(nextStages("revisione", "approver"), []);
+    assert.deepEqual(nextStages("controlloTesti", "approver"), ["approvato"]);
+    assert.deepEqual(nextStages("revisione", "owner").sort(), ["controlloTesti", "lavorazione"]);
     assert.deepEqual(nextStages("bozza", "commenter"), []);
   });
 });
@@ -175,7 +182,8 @@ describe("board", () => {
     ]);
     assert.deepEqual(groups.map((g) => g.stage), [...PROJECT_STAGES]);
     assert.equal(groups[0].projects.length, 2); // bozza
-    assert.equal(groups[3].projects.length, 1); // approvato
+    // ⚠️ Indice 4, non 3: «controllo testi» si e' inserita prima di «approvato».
+    assert.equal(groups[4].projects.length, 1); // approvato
     assert.equal(groups[1].projects.length, 0); // colonna vuota, ma presente
   });
 
@@ -183,5 +191,61 @@ describe("board", () => {
     const groups = groupByStage([]);
     assert.equal(groups.length, PROJECT_STAGES.length);
     assert.ok(groups.every((group) => group.label.length > 0));
+  });
+});
+
+// ═══ CONTROLLO TESTI (4/8, richiesta di Marco) ═══════════════════════════════
+//
+// Era l'unica delle cinque colonne chieste il 26/7 mai costruita. Queste prove
+// guardano la cosa che la rende utile: che NON SI SALTI. Una colonna che si può
+// scavalcare è una decorazione, ed è lo stesso ragionamento già applicato alla
+// revisione — se da `bozza` si potesse andare in `approvato`, la revisione
+// sarebbe facoltativa e quindi inutile.
+describe("controllo testi", () => {
+  it("dopo la revisione si passa DI QUI, non dritti in approvato", () => {
+    assert.equal(
+      canMoveStage({ from: "revisione", to: "approvato", role: "owner" }).allowed,
+      false,
+      "saltare il controllo testi lo renderebbe facoltativo",
+    );
+    assert.equal(
+      canMoveStage({ from: "revisione", to: "controlloTesti", role: "owner" }).allowed,
+      true,
+    );
+  });
+
+  it("da qui si approva, e approvare resta un atto da approvatore", () => {
+    assert.equal(
+      canMoveStage({ from: "controlloTesti", to: "approvato", role: "approver" }).allowed,
+      true,
+    );
+    // ⚠️ Il principio del file: chi esegue non approva. Un redattore porta il
+    // lavoro fin qui e si ferma.
+    assert.equal(
+      canMoveStage({ from: "controlloTesti", to: "approvato", role: "editor" }).allowed,
+      false,
+    );
+  });
+
+  it("si rimanda a chi scrive, non alla revisione appena fatta", () => {
+    assert.equal(
+      canMoveStage({ from: "controlloTesti", to: "lavorazione", role: "editor" }).allowed,
+      true,
+    );
+    assert.equal(
+      canMoveStage({ from: "controlloTesti", to: "revisione", role: "owner" }).allowed,
+      false,
+      "rifare la stessa revisione sullo stesso testo è un giro a vuoto",
+    );
+  });
+
+  it("la colonna sta fra revisione e approvato, e ha un'etichetta", () => {
+    // ⚠️ Si confrontano le POSIZIONI e non l'array: `PROJECT_STAGES` è un tuple
+    // `as const`, e in modalità strict un readonly non è deep-equal a un array
+    // normale. La prova vuole dire «sta in mezzo», e così lo dice davvero.
+    const i = (s: string) => (PROJECT_STAGES as readonly string[]).indexOf(s);
+    assert.equal(i("controlloTesti"), i("revisione") + 1);
+    assert.equal(i("approvato"), i("controlloTesti") + 1);
+    assert.equal(STAGE_LABELS.controlloTesti, "Controllo testi");
   });
 });
