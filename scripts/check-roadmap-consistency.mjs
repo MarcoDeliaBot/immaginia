@@ -2480,7 +2480,7 @@ const CODA_CANONICA = [
   // ROADMAP.md, nelle due direzioni. Adesso una riga aggiunta alla tabella e
   // dimenticata qui e' ROSSA, e una riga rimasta qui dopo essere sparita dalla
   // tabella pure. Il gesto minimo torna a essere UNO SOLO.
-  { voce: 30, nome: "listino Pro che promette il gia' gratis", stato: "Il listino promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
+  { voce: 30, nome: "pagina prezzi: il Pro promette cio' che e' gia' gratis", stato: "La pagina dei prezzi promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
   // ⚠️ IL COMMENTO CHE STAVA QUI PARLAVA DELLA VOCE 31 (Google Analytics), che
   // e' stata CHIUSA il 3/8 sera: la riga e' uscita e il commento e' rimasto
   // sopra la 32, dove sembrava descrivere lei. Tolto il 4/8. Un commento orfano
@@ -2523,23 +2523,38 @@ const CODA_CANONICA = [
   { voce: 44, nome: "sezioni storiche della homepage", stato: "Le sezioni storiche della homepage", pubblica: null },
   { voce: 45, nome: "chiedo una critica in pubblico", stato: "&laquo;Chiedo una critica&raquo; sulla pagina pubblica", pubblica: "hiedere una critica dalla pagina pubblica" },
   { voce: 46, nome: "WebCodecs al posto di ffmpeg.wasm", stato: "Valutare WebCodecs", pubblica: null },
-  // ── QUATTRO RICHIESTE DI MARCO, 5 AGOSTO ──
-  // ⚠️ NUMERATE DA 51 E NON DA 47 di proposito: mentre scrivo, un'altra
-  // sessione ha 47, 48, 49 e 50 nel proprio lavoro non ancora committato.
-  // I numeri non devono essere consecutivi (il gate pretende consecutive le
-  // POSIZIONI dell'ordine, non i numeri di voce); riusarli avrebbe prodotto due
-  // voci diverse con lo stesso identificativo in due rami, che e' il tipo di
-  // collisione che nessun controllo vede finche' non e' troppo tardi.
+  // ═════════════════════════════════════════════════════════════════════════
+  // LE RICHIESTE DI MARCO DEL 5 AGOSTO — 51, 52, 53, 54 e 55
+  // ═════════════════════════════════════════════════════════════════════════
+  // ⚠️ PERCHE' NON ESISTONO LE VOCI 47-50, ed e' una riconciliazione, non una
+  // perdita. Un lavoro locale non committato aveva codificato le STESSE
+  // richieste con i numeri 47, 48, 49 e 50, mentre 51-54 erano gia' pubblicate
+  // in produzione. Tenere entrambe avrebbe messo quattro requisiti in coda DUE
+  // VOLTE — 47≡51, 48≡52, 50≡53, 49≡55 — che e' esattamente la deriva contro
+  // cui esiste questo file. I numeri pubblicati non si rinumerano, quindi il
+  // CONTENUTO di 47-50 e' stato travasato dentro 51-54 e 55: nessuna riga di
+  // quel lavoro e' andata persa, e nessun requisito compare due volte.
+  //
+  // ⚠️ 51 e 52 restano DUE REQUISITI ma UN SOLO INTERVENTO: stessa lista
+  // `DEST`, stesso gruppo, stesse prove da aggiornare. Farle in due commit
+  // paga due volte il budget e due volte l'aggiornamento delle prove, e un
+  // rilascio parziale lascia la barra del telefono con un posto vuoto in una
+  // griglia a cinque colonne. Il vincolo e' scritto per esteso in ROADMAP.md.
   { voce: 51, nome: "impostazioni sotto l'avatar", stato: "Impostazioni nel menu dell'avatar", pubblica: "Impostazioni nel menu dell'avatar" },
   { voce: 52, nome: "premi sotto l'avatar", stato: "Premi nel menu dell'avatar", pubblica: "Premi nel menu dell'avatar" },
-  // ⚠️ QUESTE DUE STANNO FUORI DALLA PAGINA PUBBLICA, e non e' pigrizia.
+  // ⚠️ 53 E 54 STANNO FUORI DALLA PAGINA PUBBLICA, e non e' pigrizia.
   // La 53 e' una deliberazione legale in corso: annunciare «stiamo valutando se
-  // registrare il marchio» dice a chiunque legga che oggi **non** e' registrato.
-  // La 54 e' peggio: scrivere il dominio che vorremmo comprare su una pagina
+  // registrare il marchio» dice a chiunque legga che oggi **non** e' registrato,
+  // e in UE vale il primo che deposita.
+  // La 54 non nomina il dominio nemmeno qui: scriverlo su una pagina
   // indicizzata e' il modo piu' rapido per trovarlo gia' preso, a un prezzo
-  // deciso da chi l'ha letto qui. Restano tracciate, e non pubblicate.
+  // deciso da chi l'ha letto. Restano tracciate, e non pubblicate.
   { voce: 53, nome: "registrazione del marchio", stato: "Ricerca legale sul marchio Immaginia", pubblica: null },
   { voce: 54, nome: "dominio breve alternativo", stato: "Dominio breve alternativo", pubblica: null },
+  // ⚠️ LA 55 E' PUBBLICA, al contrario di 51 e 52 che sono riorganizzazioni di
+  // menu: e' l'unica delle cinque che cambia cio' che una persona VEDE mentre
+  // lavora, quindi e' l'unica che sia una notizia per chi usa Immaginia.
+  { voce: 55, nome: "stato di elaborazione sulle immagini", stato: "Stato di elaborazione sulle immagini", pubblica: "si veda che Immaginia sta lavorando" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

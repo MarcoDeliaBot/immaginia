@@ -10,6 +10,72 @@
 
 ---
 
+## 5 agosto 2026 (quinto blocco) — La coda riconciliata, e una richiesta che non si può soddisfare
+
+Sul clone erano rimasti **sette** file modificati e mai committati, non i cinque
+che ci si aspettava: oltre a `ROADMAP.md`, `CONTINUA.md`, `docs/STATO.html`, il
+gate e la pagina pubblica, anche `src/lib/changelog.ts` e
+`docs/immaginia-roadmap.html`. Seguire l'elenco atteso alla lettera avrebbe
+lasciato indietro lavoro vero.
+
+### La scoperta che ha cambiato il lavoro
+
+Quel lavoro locale aveva codificato **le stesse richieste** con numeri diversi:
+
+| locale | già pubblicato |
+|---|---|
+| 47 Impostazioni sotto l'avatar | **51** |
+| 48 Premi sotto l'avatar | **52** |
+| 49 stato di elaborazione | **55** (chiesta oggi) |
+| 50 dossier sul marchio | **53** |
+
+⚠️ **Tenere entrambe avrebbe messo quattro requisiti in coda DUE VOLTE** — che
+è esattamente la deriva contro cui esiste `check-roadmap-consistency`. I numeri
+pubblicati non si rinumerano, quindi il **contenuto** di 47-50 è stato travasato
+dentro 51-54 e 55. Nessuna riga di quel lavoro è persa, nessun requisito compare
+due volte. Le voci pubblicate erano abbozzi; adesso portano le misure vere.
+
+### Che cosa è stato conservato, e vale più dei numeri
+
+- **La 51 dice dove NON mettere l'icona**: `user-button.tsx` è montato anche
+  nella testata dell'**editor**, e il 3/8 metterci `BarChart3` ha sforato il
+  tetto di **191 byte**. Il margine è 148.
+- **La 52 dice la conseguenza**: `/premi` passa a due clic di distanza mentre la
+  voce 35 («ricompense che si sentono») è aperta. Non è un veto, è un fatto che
+  deve stare accanto alla decisione.
+- **La 55 parte da un censimento**: l'effetto non c'è su **nessuna** operazione.
+  Undici pannelli hanno lo stesso `Loader` dentro un pulsante, `filter-sidebar`
+  non ha nessuno stato. Cioè lo spinner generico che Marco esclude è oggi
+  l'**unico** meccanismo del prodotto.
+- **La 53 dichiara il proprio limite**: una banca dati dice se un marchio
+  *esiste*, non se il nostro *confliggerebbe*. Quel giudizio è di un consulente.
+
+### La richiesta che non si può soddisfare
+
+⚠️ Il dominio chiesto da Marco **non è registrabile, e non per prezzo**: il TLD
+non esiste nella radice DNS. Misurato in prima persona, non ereditato: una
+richiesta NS per quel TLD a `8.8.8.8` torna **NXDOMAIN**, mentre la stessa per
+`ai.` risponde con i server di `nic.ai`. Non c'è nessun registro a cui chiedere.
+
+Chiederlo a un rivenditore avrebbe dato «non disponibile» — la risposta giusta
+per il motivo sbagliato, e nessuno se ne sarebbe accorto. Resta la decisione su
+`.ai`, che costa molto più di un `.com`, non ha valore SEO e servirebbe come
+redirect e difesa del nome. ⚠️ E l'assenza di DNS **non prova** che un dominio
+sia libero: uno registrato e mai configurato si presenta identico.
+
+### Il vincolo su 51 e 52
+
+Restano **due requisiti** — Marco può volerne uno e non l'altro — ma se si fanno
+si fanno **insieme**: stessa PR, stessa verifica, stesso rilascio. Il motivo è
+misurabile: toccano la stessa lista `DEST`, lo stesso gruppo e le stesse prove, e
+la barra del telefono è una griglia a **cinque colonne** con cinque figli
+diretti. Spostarne una sola lascia **un buco visibile**, e
+`test-mobile-recovery` diventa rossa a 320, 360, 375 e 414 px — com'è giusto.
+
+`roadmap-consistency` **559/559**.
+
+---
+
 ## 5 agosto 2026 (quarto blocco) — Quattro richieste di Marco entrano in coda
 
 Solo documentazione: nessuna riga di prodotto. Marco ha chiesto quattro cose, e
