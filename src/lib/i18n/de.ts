@@ -2216,4 +2216,11 @@ export const de: Record<TranslationKey, string> = {
   "bc.artHeightNote": "Die Zeichnung wächst über dem Code: je höher, desto erkennbarer die Silhouette. Bei null bleibt sie in den Balken.",
   "bc.artGap": "Abstand zum Code",
   "bc.artGapZero": "berührend",
+  "auth.error.oauthNotLinked": "Diese E-Mail gehört bereits zu einem Immaginia-Konto. Melde dich mit E-Mail und Passwort an und verknüpfe dann Google oder GitHub in den Einstellungen.",
+  "auth.error.oauth": "Die Anmeldung hat nicht geklappt. Versuche es erneut oder nutze E-Mail und Passwort.",
+  "account.linked.title": "Anmeldemöglichkeiten",
+  "account.linked.desc": "Verknüpfe Google oder GitHub, um dich auch mit einem Klick anzumelden. E-Mail und Passwort funktionieren weiterhin.",
+  "account.linked.connect": "{p} verknüpfen",
+  "account.linked.done": "{p} verknüpft",
+  "account.linked.ok": "{p} ist jetzt mit deinem Konto verknüpft.",
 };

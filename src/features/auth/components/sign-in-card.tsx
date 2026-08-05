@@ -11,6 +11,7 @@ import { useSearchParams } from "next/navigation";
 import { useI18n } from "@/lib/i18n";
 
 import { AuthError } from "./auth-error";
+import { chiaveErroreAuth } from "@/features/auth/error-key";
 import { useOAuthProviders } from "@/features/auth/hooks/use-oauth-providers";
 
 import { Input } from "@/components/ui/input";
@@ -58,8 +59,13 @@ export const SignInCard = () => {
         <CardTitle>{t("auth.signin.title")}</CardTitle>
         <CardDescription>{t("auth.signin.desc")}</CardDescription>
       </CardHeader>
+      {/* ⚠️ NON PIÙ UN MESSAGGIO SOLO PER TUTTI GLI ERRORI (5/8, Marco).
+          Qui c'era `t("auth.error.invalid")` fisso: chi tornava da Google con
+          `OAuthAccountNotLinked` leggeva «Email o password non validi» e
+          riprovava la password — che era giusta. La mappa sta in
+          `features/auth/error-key.ts`, col perché di ogni caso. */}
       {!!error && (
-        <AuthError className="mb-6">{t("auth.error.invalid")}</AuthError>
+        <AuthError className="mb-6">{t(chiaveErroreAuth(error))}</AuthError>
       )}
       <CardContent className="space-y-5 px-0 pb-0">
         <form onSubmit={onCredentialSignIn} className="space-y-2.5">

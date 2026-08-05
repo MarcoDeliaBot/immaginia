@@ -2216,4 +2216,11 @@ export const es: Record<TranslationKey, string> = {
   "bc.artHeightNote": "El dibujo crece sobre el código: cuanto más alto, más se reconoce la silueta. En cero se queda dentro de las barras.",
   "bc.artGap": "Distancia del código",
   "bc.artGapZero": "se tocan",
+  "auth.error.oauthNotLinked": "Este correo ya pertenece a una cuenta de Immaginia. Inicia sesión con tu correo y contraseña y luego conecta Google o GitHub desde los ajustes.",
+  "auth.error.oauth": "El acceso no se ha completado. Inténtalo de nuevo o usa tu correo y contraseña.",
+  "account.linked.title": "Formas de acceder",
+  "account.linked.desc": "Conecta Google o GitHub para entrar también con un clic. Tu correo y contraseña siguen funcionando.",
+  "account.linked.connect": "Conectar {p}",
+  "account.linked.done": "{p} conectado",
+  "account.linked.ok": "{p} ya está conectado a tu cuenta.",
 };

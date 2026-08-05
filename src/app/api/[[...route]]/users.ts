@@ -6,7 +6,7 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
-import { users } from "@/db/schema";
+import { accounts, users } from "@/db/schema";
 import { sendResetEmail, sendVerifyEmail } from "@/lib/send-email";
 import {
   createResetToken,
@@ -311,7 +311,30 @@ const meApp = new Hono()
       try {
         links = extra.links ? JSON.parse(extra.links as string) : [];
       } catch {}
-      return c.json({ data: { ...rows[0], ...extra, links } });
+      // ── I PROVIDER GIÀ COLLEGATI (5/8, voci «Collega Google/GitHub») ──
+      // ⚠️ SI SELEZIONA **SOLO** `provider`, E NON È PIGRIZIA: la riga di
+      // `account` contiene `access_token`, `refresh_token`, `id_token`,
+      // `scope` e `providerAccountId`. Un `.select()` senza argomenti li
+      // porterebbe TUTTI dentro una risposta JSON che la Dashboard legge in
+      // chiaro — cioè i token di Google in pasto a qualunque estensione del
+      // browser. Alla UI serve un nome, e un nome soltanto esce di qui.
+      // `tests/api-users-me-shape.test.ts` lo sorveglia.
+      // Vengono da qui e non da una rotta nuova perché `/account` chiama già
+      // questa: una seconda chiamata per tre stringhe sarebbe latenza in più
+      // sulla stessa schermata. È una SELECT sola, e in caso di errore si
+      // restituisce un elenco vuoto — l'unica conseguenza è che i pulsanti si
+      // mostrano come «non collegato», che è il ripiego innocuo: il tentativo
+      // di collegare un account già collegato non crea un doppione (la chiave
+      // primaria è composta), lo rifiuta il database.
+      let linkedProviders: string[] = [];
+      try {
+        const collegati = await db
+          .select({ provider: accounts.provider })
+          .from(accounts)
+          .where(eq(accounts.userId, id));
+        linkedProviders = [...new Set(collegati.map((r) => r.provider))];
+      } catch {}
+      return c.json({ data: { ...rows[0], ...extra, links, linkedProviders } });
     } catch {
       return c.json({ error: "unavailable" }, 503);
     }
