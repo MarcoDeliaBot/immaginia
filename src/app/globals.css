@@ -222,3 +222,72 @@ html {
   }
 }
 
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NAVIGAZIONE DEL TELEFONO (5/8): barra e pannello sono DUE elementi.
+
+   Le classi stanno qui e non nel JSX per una ragione misurata, non di gusto: le
+   stringhe Tailwind finiscono nel bundle JavaScript, e spostarle ha recuperato
+   459 byte su un margine di poche centinaia. Sono regole coerenti e riusate da
+   più elementi, non peso nascosto altrove.
+   ───────────────────────────────────────────────────────────────────────────── */
+.nav-box { display: contents; }
+.nav-punti { font-size: 18px; line-height: 1; }
+.nav-barra {
+  display: grid;
+  height: 72px;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+}
+.nav-altro-summary {
+  order: 2;
+  grid-column-start: 5;
+  grid-row-start: 1;
+  display: flex;
+  height: 72px;
+  min-width: 0;
+  cursor: pointer;
+  list-style: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+.nav-altro-summary::-webkit-details-marker { display: none; }
+.nav-altro-testo {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0 2px;
+}
+/* ⚠️ `absolute` SOPRA la barra: l'`aside` resta di 72px qualunque cosa accada
+   qui dentro — era il difetto che faceva saltare il layout della pagina. */
+.nav-pannello {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  z-index: 71;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  max-height: 60dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--muted) / 0.97);
+  padding: 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+}
+.nav-desktop { display: none; }
+@media (min-width: 1024px) {
+  .nav-box, .nav-barra { display: none; }
+  .nav-desktop { display: flex; min-width: 0; flex: 1 1 0%; min-height: 0; flex-direction: column; }
+}

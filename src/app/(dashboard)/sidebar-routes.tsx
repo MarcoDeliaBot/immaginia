@@ -36,10 +36,47 @@ import { SidebarItem } from "./sidebar-item";
 // - Billing TOLTO (resta nel menu avatar e nella pagina /account)
 // - "Impostazioni account" AGGIUNTO in alto
 // - Feedback + Support spinti IN BASSO (mt-auto)
+// ── LE DESTINAZIONI, IN UN ELENCO SOLO (5/8) ────────────────────────────────
+// Su telefono servono DUE superfici — la barra da cinque posti e il pannello
+// «Altro» — e scrivere le voci due volte significa che alla prima aggiunta una
+// resta indietro. Qui sono un elenco compatto: `p` = principale sul telefono,
+// `m` = come si riconosce la pagina attiva (`=` uguale, `^` inizia per).
+//
+// ⚠️ Ci stanno solo le DESTINAZIONI. Feedback apre un dialogo, «Passa a Pro»
+// avvia un pagamento, il controllo di espansione muove la barra: non sono link
+// e restano scritti a mano più sotto.
+//
+// ⚠️ «Progetti» NON è principale: punta a `/dashboard` come Home e non ha uno
+// stato attivo reale — due dei cinque posti del telefono per lo stesso
+// collegamento. Resta nel pannello finché non ha una pagina sua.
+const attiva = (m: string, x: string) =>
+  m[0] === "=" ? x === m.slice(1) : m[0] === "^" ? x.startsWith(m.slice(1)) : false;
+
+const DEST = [
+  { id: "home", href: "/dashboard", icon: Home, k: "dash.home", p: true, m: "=/dashboard" },
+  { id: "template", href: "/modelli", icon: LayoutTemplate, k: "dash.nav.templates", p: true, m: "^/modelli" },
+  { id: "ai", href: "/genera-immagini", icon: Wand2, k: "dash.nav.aiStudio", p: true, badge: "dash.nav.new", m: "=/genera-immagini" },
+  { id: "brand", href: "/brand-kit", icon: Palette, k: "dash.nav.brandKit", p: true, m: "^/brand-kit" },
+  { id: "progetti", href: "/dashboard", icon: FolderKanban, k: "dash.nav.projects", m: "" },
+  { id: "pubblica", href: "/gallery", icon: Send, k: "dash.nav.publish", m: "^/gallery" },
+  { id: "comunita", href: "/reputazione", icon: Users, k: "dash.nav.community", m: "=/reputazione" },
+  { id: "video", href: "/video", icon: Clapperboard, k: "dash.video", m: "^/video" },
+  { id: "board", href: "/board", icon: KanbanSquare, k: "board.title", m: "^/board" },
+  { id: "premi", href: "/premi", icon: Gift, k: "premi.title", m: "^/premi" },
+  { id: "account", href: "/account", icon: Settings, k: "dash.nav.settings", m: "^/account" },
+  { id: "cestino", href: "/dashboard?cestino=1", icon: Trash2, k: "dash.nav.trash", m: "" },
+];
+
 export const SidebarRoutes = ({
   expanded,
   onToggle,
-}: { expanded?: boolean; onToggle?: () => void } = {}) => {
+  /** Quale fetta rendere sul telefono. Senza, rende tutto: è il desktop. */
+  soloMobile,
+}: {
+  expanded?: boolean;
+  onToggle?: () => void;
+  soloMobile?: "principali" | "secondarie";
+} = {}) => {
   const { t } = useI18n();
   const checkout = useCheckout();
   const { shouldBlock, isLoading, triggerPaywall } = usePaywall();
@@ -88,66 +125,19 @@ export const SidebarRoutes = ({
           quelle due voci vengono chieste, quindi mostrare la struttura senza
           fingere la funzione è la lettura più fedele della richiesta.
           Appena le pagine esistono si toglie `disabled` e basta. */}
-      <SidebarItem
-        expanded={expanded}
-        href="/dashboard"
-        icon={Home}
-        label={t("dash.home")}
-        isActive={pathname === "/dashboard"}
-      />
-      <SidebarItem
-        expanded={expanded}
-        href="/dashboard"
-        icon={FolderKanban}
-        label={t("dash.nav.projects")}
-        isActive={false}
-      />
-      <SidebarItem
-        expanded={expanded}
-        href="/modelli"
-        icon={LayoutTemplate}
-        label={t("dash.nav.templates")}
-        isActive={pathname.startsWith("/modelli")}
-      />
-      <SidebarItem
-        expanded={expanded}
-        href="/genera-immagini"
-        icon={Wand2}
-        label={t("dash.nav.aiStudio")}
-        badgeText={t("dash.nav.new")}
-        isActive={pathname === "/genera-immagini"}
-      />
-      {/* ACCESA il 28/7 (blocco 1c). Era spenta con «PRESTO» perche' dietro
-          non c'era niente, e Marco l'aveva chiesta tre volte: una voce che
-          porta a una pagina vuota insegna a diffidare di tutto il menu.
-          Adesso la pagina c'e', quindi la voce e' un collegamento vero. */}
-      <SidebarItem
-        expanded={expanded}
-        href="/brand-kit"
-        icon={Palette}
-        label={t("dash.nav.brandKit")}
-        isActive={pathname.startsWith("/brand-kit")}
-      />
-      <SidebarItem
-        expanded={expanded}
-        href="/gallery"
-        icon={Send}
-        label={t("dash.nav.publish")}
-        isActive={pathname.startsWith("/gallery")}
-      />
-      {/* ── ⚠️ ANALYTICS SE N'È ANDATA DA QUI (3/8, richiesta di Marco) ─────
-          Accesa il 28/7 (blocco 1d), spostata oggi **sotto l'avatar**. La
-          ragione è la stessa che il 26/7 aveva portato lì «La tua attività»:
-          questa barra è per **creare**, il menu dell'avatar è per le cose
-          **tue**. I numeri dei tuoi lavori sono le seconde, non le prime.
-          Vive ora in `features/auth/components/user-button.tsx`. */}
-      <SidebarItem
-        expanded={expanded}
-        href="/reputazione"
-        icon={Users}
-        label={t("dash.nav.community")}
-        isActive={pathname === "/reputazione"}
-      />
+      {DEST.filter((d) =>
+        soloMobile === "principali" ? d.p : soloMobile === "secondarie" ? !d.p : true,
+      ).map((d) => (
+        <SidebarItem
+          key={d.id}
+          expanded={soloMobile ? false : expanded}
+          href={d.href}
+          icon={d.icon}
+          label={t(d.k as never)}
+          badgeText={d.badge ? t(d.badge as never) : undefined}
+          isActive={attiva(d.m, pathname)}
+        />
+      ))}
       {/* ── IL CESTINO ADESSO CI PORTA DAVVERO (29/7, segnalato da Marco) ──
           Era `href="/dashboard"`: se sei gia' sulla Dashboard — e ci sei
           sempre, perche' e' da li' che si preme — il collegamento porta dove
