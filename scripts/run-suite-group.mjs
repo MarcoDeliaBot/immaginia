@@ -32,7 +32,19 @@ const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const esegui = (nome) =>
   new Promise((risolvi) => {
     console.log(`\n──────── ${nome} ────────`);
-    const figlio = spawn(npm, ["run", nome], { stdio: "inherit", shell: false });
+    // ⚠️ `shell: true` SU WINDOWS, e non è una preferenza di stile (5/8).
+    // Da Node 20.12 `spawn` rifiuta i `.cmd` senza shell (la correzione di
+    // CVE-2024-27980), quindi qui usciva `Error: spawn EINVAL` e il gruppo
+    // moriva PRIMA di lanciare una sola suite — con codice 1 e nessuna riga
+    // rossa, cioè un rosso che sembra un difetto del prodotto e non lo è.
+    // Effetto pratico: sul computer di Marco non si poteva riprodurre in
+    // locale un gruppo della CI. `scripts/staging.mjs` conosceva già la
+    // risposta (riga 78) e questo file non l'aveva ricevuta. Su Linux il
+    // valore resta `false`: la CI non cambia.
+    const figlio = spawn(npm, ["run", nome], {
+      stdio: "inherit",
+      shell: process.platform === "win32",
+    });
     figlio.on("close", (codice) => risolvi(codice === 0));
   });
 
