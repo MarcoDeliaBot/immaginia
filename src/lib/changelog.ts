@@ -98,7 +98,7 @@ export const RELEASES: Release[] = [
   {
     version: "2026.08.03-103",
     date: "2026-08-03",
-    title: "Il listino dice che non si può ancora comprare",
+    title: "La pagina dei prezzi dice che non si può ancora comprare",
     changes: [
       {
         kind: "corretto",
