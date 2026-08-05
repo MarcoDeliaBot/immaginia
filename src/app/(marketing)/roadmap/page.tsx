@@ -429,6 +429,11 @@ const delivered = [
 // questa lista ha promesso per nove release la casella «per il tuo brand», che
 // si ricorda dalla release 63.
 const autonomous = [
+  // ── 5/8, segnalata da Marco: incompetech.com/graphpaper ──────────────────
+  // Detta a chi la userebbe. Il pezzo che riguarda chi legge non e' la display
+  // list: e' che la carta entra nel progetto come un livello vero, quindi ci si
+  // disegna sopra invece di stamparla e basta.
+  "Carta da stampare: quadretti, puntinata, isometrica, esagonale, polare, pentagrammi, Cornell, storyboard, prospettiva. Settantasette tipi, ognuno con le sue misure — e non solo da scaricare: la carta entra nel progetto come un livello vero, quindi ci disegni sopra, ci metti il tuo logo e la esporti come qualsiasi altra cosa. Il generatore da cui partiamo e' di pubblico dominio, e lo diremo",
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.
   "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",

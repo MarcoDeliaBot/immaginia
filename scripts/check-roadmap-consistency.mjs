@@ -2555,6 +2555,11 @@ const CODA_CANONICA = [
   // menu: e' l'unica delle cinque che cambia cio' che una persona VEDE mentre
   // lavora, quindi e' l'unica che sia una notizia per chi usa Immaginia.
   { voce: 55, nome: "stato di elaborazione sulle immagini", stato: "Stato di elaborazione sulle immagini", pubblica: "si veda che Immaginia sta lavorando" },
+  // 5/8, seconda segnalazione di Marco: incompetech.com/graphpaper. Verificato
+  // in browser: 77 generatori, licenza CC0 (pubblico dominio), un file HTML solo,
+  // zero risorse esterne. Sta sulla pagina pubblica perche' e' l'unica richiesta
+  // del giorno che diventa una superficie che le persone cercano da sole.
+  { voce: 56, nome: "carta e griglie stampabili", stato: "Carta e griglie stampabili", pubblica: "arta da stampare: quadretti, puntinata, isometrica" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

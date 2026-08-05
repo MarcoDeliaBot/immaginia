@@ -10,6 +10,59 @@
 
 ---
 
+## 5 agosto 2026 (sesto blocco) — La carta stampabile, e due residui della riconciliazione
+
+Marco ha segnalato [incompetech.com/graphpaper](https://incompetech.com/graphpaper/):
+77 generatori di carta stampabile. **Verificato in browser, non dedotto** — e le
+tre misure che decidono la voce sono queste.
+
+1. **Licenza CC0 1.0, pubblico dominio**, letterale sulla pagina: «This file and
+   the PDFs it produces are released under CC0 1.0 (public domain). Based on the
+   original Perl graph paper generators by Kevin MacLeod.» È **sopra** la soglia
+   della regola 7, che pretende MIT/Apache/BSD: CC0 non chiede nemmeno
+   l'attribuzione. La metteremo lo stesso.
+2. **I generatori non scrivono un PDF.** Ognuno è un oggetto
+   `{id, name, blurb, spacing, weight, extras[], draw(p)}`, e `draw` restituisce
+   una **display list** di sole **sette primitive** — `L` linea, `P` polilinea,
+   `D` disco, `C` cerchio, `T` testo, `R` rettangolo, `S` stile. Il PDF nasce
+   **dopo**, in `dlToPdfOps(p, dl)`: **3.180 caratteri, l'unico punto del file
+   che conosce il formato d'uscita**. Il lavoro non è portare 77 generatori — è
+   scrivere **una funzione gemella** verso Fabric, e arrivano tutti insieme.
+   Anche gli `extras` sono dichiarativi (undici tipi di controllo), quindi il
+   pannello dei parametri si genera invece di scriverne 77.
+3. **Un file HTML solo, 447 KB, zero risorse esterne** — misurate con
+   `performance.getEntriesByType('resource')`: nessuna richiesta oltre al
+   documento. **Non è su GitHub** (cercato: l'unico repository col nome giusto è
+   un altro progetto) e non serve — l'applicazione **è** il sorgente, e il sito
+   la offre sotto il titolo «Copy, Remix, Reuse».
+
+⛔ **Il confine sul peso**: ~238 KB di JavaScript **non** entrano nel pacchetto
+iniziale dell'editor, che ha **140 byte** liberi. Si caricano con `import()` alla
+prima apertura dello strumento — la strada già presa per la penna Bézier, e qui
+più giusta ancora: nessuno apre l'editor per caso volendo carta millimetrata.
+
+⚠️ **Da non confondere con `grid-guides.ts`**, che disegna su `contextTop` ed è
+**esclusa da export e salvataggio per costruzione**: quello è un aiuto al
+disegno, questa è il contenuto. Verificato: nessuna sovrapposizione.
+
+### E due cose che la riconciliazione aveva lasciato indietro
+
+La PR #16 ha unito il lavoro pendente mentre giravano queste verifiche, e due
+pezzi non erano passati. Nessuno dei due era invisibile — bastava rileggere.
+
+- **Tre residui di «listino»**, la parola che Marco ha chiesto di sostituire
+  ovunque con «la pagina dei prezzi»: uno nell'indice di priorità di ROADMAP.md,
+  due in questo file. La tabella era stata aggiornata, l'indice no.
+- **L'ordine di priorità era tornato quello di prima**, con le quattro richieste
+  del 5/8 appese in fondo (posizioni 27-31) e la voce **39** — chiesta da Marco
+  il **18 luglio** — di nuovo in posizione 19, sotto undici lavori che nessuno
+  aveva chiesto. Rifatto: adesso la 39 è in 9 e la carta in 10.
+
+**Gate**: `test:roadmap-consistency` **561 OK, zero FAIL, uscita 0**; `tsc`
+pulito. **32 voci aperte**, 32 posizioni consecutive.
+
+---
+
 ## 5 agosto 2026 (quinto blocco) — La coda riconciliata, e una richiesta che non si può soddisfare
 
 Sul clone erano rimasti **sette** file modificati e mai committati, non i cinque
@@ -1240,7 +1293,7 @@ server dell'altra sessione lo sta servendo.
 
 ---
 
-## 3 agosto 2026 — RELEASE 2026.08.03-103: il listino dice che non si può ancora comprare
+## 3 agosto 2026 — RELEASE 2026.08.03-103: la pagina dei prezzi dice che non si può ancora comprare
 
 Marco: «prendile in blocco». Le cinque voci rimaste dello scaglione 0, chiuse
 insieme. Non sono funzioni: sono i motivi per cui i difetti degli ultimi giorni
@@ -1389,7 +1442,7 @@ motivi per cui gli ultimi tre difetti sono passati.
 
 ### ⚠️ Il gate era verde mentre la coda perdeva una voce, e non per un difetto
 
-La **voce 30** («il listino promette due cose che il codice non fa») era stata
+La **voce 30** («la pagina dei prezzi promette due cose che il codice non fa») era stata
 scritta il 3/8 in ROADMAP.md e in CONTINUA.md, e **in nessun'altra superficie**:
 non in `CODA_CANONICA`, non in `docs/STATO.html`, non sulla roadmap pubblica.
 Il controllo era **483/483 verde** mentre succedeva.
