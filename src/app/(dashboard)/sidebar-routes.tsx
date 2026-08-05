@@ -146,20 +146,6 @@ export const SidebarRoutes = ({
           Il cestino ESISTE ed e' pieno: e' il filtro `tab: "trash"`, che pero'
           si raggiungeva solo aprendo il menu «Filtra». La voce di menu ci va
           adesso con `?cestino=1`, letto da `projects-section`. */}
-      <SidebarItem
-        expanded={expanded}
-        href="/dashboard?cestino=1"
-        icon={Trash2}
-        label={t("dash.nav.trash")}
-        // La prova cerca QUESTO, non la parola «Cestino» (29/7, rel. 53). La
-        // prima versione cercava un `<a>` col testo /cestino/i: verde qui,
-        // rossa in CI, perche' il dizionario si carica DOPO il mount e li' la
-        // voce diceva ancora «Trash». E' la stessa trappola gia' pagata il
-        // 27/7 col menu delle schede: il testo e' fatto per cambiare, un
-        // `data-testid` no.
-        testId="sidebar-trash"
-        isActive={pathname === "/dashboard" && cestinoAperto}
-      />
 
       {/* Feedback + Support IN BASSO */}
       <div className="flex gap-0.5 lg:mt-auto lg:flex-col lg:gap-1">
@@ -167,36 +153,8 @@ export const SidebarRoutes = ({
             sono nel riferimento, ma esistono e servono. Scendono qui invece di
             sparire — «non alterare l'impianto visivo principale» non voleva
             dire «cancellare due sezioni del prodotto». */}
-        <SidebarItem
-          expanded={expanded}
-          href="/video"
-          icon={Clapperboard}
-          label={t("dash.video")}
-          isActive={pathname === "/video"}
-        />
-        <SidebarItem
-          expanded={expanded}
-          href="/board"
-          icon={KanbanSquare}
-          label={t("board.title")}
-          isActive={pathname === "/board"}
-        />
         {/* I premi stanno accanto alla Bacheca e non dentro l'account: sono
             una cosa che si GUADAGNA, non un'impostazione da cambiare. */}
-        <SidebarItem
-          expanded={expanded}
-          href="/premi"
-          icon={Gift}
-          label={t("premi.title")}
-          isActive={pathname === "/premi"}
-        />
-        <SidebarItem
-          expanded={expanded}
-          href="/account"
-          icon={Settings}
-          label={t("dash.nav.settings")}
-          isActive={pathname === "/account"}
-        />
         {/* Box promozionale (riferimento approvato). Compare SOLO a barra
             aperta: da chiusa sarebbe un rettangolo colorato senza parole, cioè
             un elemento che occupa spazio e non dice niente. E resta piccolo di
