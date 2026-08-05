@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Clapperboard,
   Crown,
@@ -82,6 +82,8 @@ export const SidebarRoutes = ({
   const checkout = useCheckout();
   const { shouldBlock, isLoading } = usePaywall();
   const [altroAperto, setAltroAperto] = useState(false);
+  const altroRef = useRef<HTMLButtonElement>(null);
+  const pannelloRef = useRef<HTMLDivElement>(null);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const pathname = usePathname();
@@ -111,7 +113,14 @@ export const SidebarRoutes = ({
         badgeText={d.id === "ai" ? t("dash.nav.new") : undefined}
         isActive={attiva(d.m, pathname, cestinoAperto)}
         testId={d.id === "cestino" ? "sidebar-trash" : undefined}
-        onClick={chiudi}
+        onClick={() => {
+          // ⚠️ Lo stato del Cestino si decide QUI, non aspettando un evento che
+          // non arriva: `/dashboard` → `/dashboard?cestino=1` cambia solo la
+          // query, `usePathname()` non se ne accorge e `pushState` non emette
+          // `popstate`. Il listener resta per avanti/indietro del browser.
+          setCestinoAperto(d.id === "cestino");
+          chiudi?.();
+        }}
       />
     ));
 
@@ -120,11 +129,29 @@ export const SidebarRoutes = ({
   // Quello in fondo (`mt-auto`) esiste dal 19/7: Studio Video, Bacheca, Premi e
   // Account non sono nel riferimento visivo ma servono, e scendono invece di
   // sparire. Si derivano da `DEST` per id, senza un secondo elenco.
-  const IN_FONDO = ["video", "board", "premi", "account", "support"];
-  const deskSopra = DEST.filter((d) => !IN_FONDO.includes(d.id));
+  const IN_FONDO = ["video", "board", "premi", "account"];
+  const deskSopra = DEST.filter((d) => !IN_FONDO.includes(d.id) && d.id !== "support");
   const deskSotto = DEST.filter((d) => IN_FONDO.includes(d.id));
+  // Assistenza sta in `DEST` ma va resa DOPO Feedback: l'ordine del gruppo in
+  // fondo è video → bacheca → premi → account → promo → feedback → assistenza.
+  const assistenza = DEST.filter((d) => d.id === "support");
   const secondarie = DEST.filter((d) => !d.p);
   const chiudiAltro = () => setAltroAperto(false);
+
+  // ⚠️ Un solo effetto e un solo listener: `Escape` chiude e RIDA' il focus al
+  // pulsante. Dopo un clic su una destinazione invece il focus NON torna
+  // indietro — sarebbe strapparlo al contenuto appena aperto.
+  useEffect(() => {
+    if (!altroAperto) return;
+    pannelloRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    const suTasto = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setAltroAperto(false);
+      altroRef.current?.focus();
+    };
+    window.addEventListener("keydown", suTasto);
+    return () => window.removeEventListener("keydown", suTasto);
+  }, [altroAperto]);
 
   // ⚠️ «Passa a Pro» e Feedback NON sono destinazioni: erano resi con
   // `href={pathname}`, cioè collegamenti alla pagina corrente. Adesso sono
@@ -144,9 +171,10 @@ export const SidebarRoutes = ({
     <>
       <div className="nav-mobile">
         <div data-testid="nav-barra" className="nav-barra">
-          {rendi(primarie)}
+          {rendi(primarie, chiudiAltro)}
           <button
             type="button"
+            ref={altroRef}
             data-testid="nav-altro"
             aria-expanded={altroAperto}
             aria-controls="nav-pannello"
@@ -158,7 +186,7 @@ export const SidebarRoutes = ({
           </button>
         </div>
         {altroAperto && (
-          <div id="nav-pannello" data-testid="nav-pannello" className="nav-pannello">
+          <div ref={pannelloRef} id="nav-pannello" data-testid="nav-pannello" className="nav-pannello">
             {rendi(secondarie, chiudiAltro)}
             {azioniMobili}
           </div>
@@ -168,7 +196,7 @@ export const SidebarRoutes = ({
       <div className="nav-desktop">
         <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
           {shouldBlock && !isLoading && (
-            <SidebarItem expanded={expanded} icon={Crown} label={t("dash.upgrade")} onClick={() => checkout.mutate()} accent />
+            <SidebarItem expanded={expanded} icon={Crown} label={t("dash.upgrade")} testId="sidebar-upgrade" onClick={() => checkout.mutate()} accent />
           )}
           {rendi(deskSopra)}
           <div className="mt-auto flex flex-col gap-1">
@@ -184,7 +212,8 @@ export const SidebarRoutes = ({
                 </div>
               </div>
             )}
-            <SidebarItem expanded={expanded} icon={MessageSquareHeart} label={t("feedback.title")} onClick={() => setFeedbackOpen(true)} />
+            <SidebarItem expanded={expanded} icon={MessageSquareHeart} label={t("feedback.title")} testId="sidebar-feedback" onClick={() => setFeedbackOpen(true)} />
+            {rendi(assistenza)}
             {onToggle && (
               <button type="button" onClick={onToggle} data-testid="sidebar-toggle" className="flex h-10 items-center gap-2 rounded-lg px-2 text-[13px] text-muted-foreground transition hover:bg-white/60">
                 {expanded ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}
