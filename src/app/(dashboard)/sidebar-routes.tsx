@@ -80,7 +80,7 @@ export const SidebarRoutes = ({
 }: { expanded?: boolean; onToggle?: () => void } = {}) => {
   const { t } = useI18n();
   const checkout = useCheckout();
-  const { shouldBlock, isLoading, triggerPaywall } = usePaywall();
+  const { shouldBlock, isLoading } = usePaywall();
   const [altroAperto, setAltroAperto] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
@@ -116,24 +116,27 @@ export const SidebarRoutes = ({
     ));
 
   const primarie = DEST.filter((d) => d.p);
+  // ⚠️ IL DESKTOP HA DUE GRUPPI, e il refactoring li aveva appiattiti in uno.
+  // Quello in fondo (`mt-auto`) esiste dal 19/7: Studio Video, Bacheca, Premi e
+  // Account non sono nel riferimento visivo ma servono, e scendono invece di
+  // sparire. Si derivano da `DEST` per id, senza un secondo elenco.
+  const IN_FONDO = ["video", "board", "premi", "account", "support"];
+  const deskSopra = DEST.filter((d) => !IN_FONDO.includes(d.id));
+  const deskSotto = DEST.filter((d) => IN_FONDO.includes(d.id));
   const secondarie = DEST.filter((d) => !d.p);
   const chiudiAltro = () => setAltroAperto(false);
 
   // ⚠️ «Passa a Pro» e Feedback NON sono destinazioni: erano resi con
   // `href={pathname}`, cioè collegamenti alla pagina corrente. Adesso sono
   // pulsanti veri, come devono essere.
+  // ⚠️ Le stesse azioni del desktop, stesso componente: due rappresentazioni
+  // della stessa voce si separano alla prima modifica.
   const azioniMobili = (
     <>
       {shouldBlock && !isLoading && (
-        <button type="button" data-testid="nav-upgrade" onClick={() => { chiudiAltro(); triggerPaywall(); }} className="nav-azione">
-          <Crown className="size-5" aria-hidden />
-          <span className="nav-altro-testo">{t("dash.upgrade")}</span>
-        </button>
+        <SidebarItem expanded={false} icon={Crown} label={t("dash.upgrade")} testId="nav-upgrade" onClick={() => { chiudiAltro(); checkout.mutate(); }} />
       )}
-      <button type="button" data-testid="nav-feedback" onClick={() => { chiudiAltro(); setFeedbackOpen(true); }} className="nav-azione">
-        <MessageSquareHeart className="size-5" aria-hidden />
-        <span className="nav-altro-testo">{t("feedback.title")}</span>
-      </button>
+      <SidebarItem expanded={false} icon={MessageSquareHeart} label={t("feedback.title")} testId="nav-feedback" onClick={() => { chiudiAltro(); setFeedbackOpen(true); }} />
     </>
   );
 
@@ -165,10 +168,11 @@ export const SidebarRoutes = ({
       <div className="nav-desktop">
         <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
           {shouldBlock && !isLoading && (
-            <SidebarItem expanded={expanded} href={pathname} icon={Crown} label={t("dash.upgrade")} onClick={() => triggerPaywall()} accent />
+            <SidebarItem expanded={expanded} icon={Crown} label={t("dash.upgrade")} onClick={() => checkout.mutate()} accent />
           )}
-          {rendi(DEST)}
+          {rendi(deskSopra)}
           <div className="mt-auto flex flex-col gap-1">
+            {rendi(deskSotto)}
             {expanded && (
               <div className="hidden lg:block">
                 <div className="rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-3 text-white">
@@ -180,7 +184,7 @@ export const SidebarRoutes = ({
                 </div>
               </div>
             )}
-            <SidebarItem expanded={expanded} href={pathname} icon={MessageSquareHeart} label={t("feedback.title")} onClick={() => setFeedbackOpen(true)} />
+            <SidebarItem expanded={expanded} icon={MessageSquareHeart} label={t("feedback.title")} onClick={() => setFeedbackOpen(true)} />
             {onToggle && (
               <button type="button" onClick={onToggle} data-testid="sidebar-toggle" className="flex h-10 items-center gap-2 rounded-lg px-2 text-[13px] text-muted-foreground transition hover:bg-white/60">
                 {expanded ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}

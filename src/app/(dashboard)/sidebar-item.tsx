@@ -6,7 +6,13 @@ import { cn } from "@/lib/utils";
 interface SidebarItemProps {
   icon: LucideIcon;
   label: string;
-  href: string;
+  /**
+   * Dove porta. **Assente = è un'azione, non una destinazione** (5/8): rende un
+   * `<button>` invece di un `Link`. Prima «Passa a Pro» e Feedback usavano
+   * `href={pathname}` — collegamenti alla pagina corrente travestiti da azioni,
+   * che un lettore di schermo annuncia come «vai a questa pagina».
+   */
+  href?: string;
   isActive?: boolean;
   onClick?: () => void;
   /** accento (es. Passa a Pro): icona/corona gialla */
@@ -46,12 +52,17 @@ export const SidebarItem = ({
   badgeText,
   disabled,
 }: SidebarItemProps) => {
-  const Tag: any = disabled ? "span" : Link;
+  // ⚠️ Tre forme, non due (5/8): `span` se disabilitata, `Link` se porta da
+  // qualche parte, `<button>` se è un'AZIONE. Prima le azioni erano `Link` con
+  // `href={pathname}`, cioè «vai alla pagina in cui sei già».
+  const Tag: any = disabled ? "span" : href ? Link : "button";
   return (
     <Tag
       {...(disabled
         ? { "aria-disabled": true, role: "link" }
-        : { href, onClick })}
+        : href
+          ? { href, onClick }
+          : { type: "button", onClick })}
       data-testid={testId}
       title={label}
       aria-label={label}

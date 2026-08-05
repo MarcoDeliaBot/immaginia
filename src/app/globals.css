@@ -242,7 +242,7 @@ html {
 }
 /* Il pulsante «Altro»: quinto figlio DIRETTO della griglia, non un fratello
    esterno — con `<details>` non poteva esserlo, ed era il difetto. */
-.nav-altro, .nav-azione {
+.nav-altro {
   display: flex;
   min-height: 56px;
   min-width: 0;
