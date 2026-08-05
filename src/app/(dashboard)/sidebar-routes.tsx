@@ -55,7 +55,7 @@ const attiva = (m: string, x: string) =>
 const DEST = [
   { id: "home", href: "/dashboard", icon: Home, k: "dash.home", p: true, m: "=/dashboard" },
   { id: "template", href: "/modelli", icon: LayoutTemplate, k: "dash.nav.templates", p: true, m: "^/modelli" },
-  { id: "ai", href: "/genera-immagini", icon: Wand2, k: "dash.nav.aiStudio", p: true, badge: "dash.nav.new", m: "=/genera-immagini" },
+  { id: "ai", href: "/genera-immagini", icon: Wand2, k: "dash.nav.aiStudio", p: true, m: "=/genera-immagini" },
   { id: "brand", href: "/brand-kit", icon: Palette, k: "dash.nav.brandKit", p: true, m: "^/brand-kit" },
   { id: "progetti", href: "/dashboard", icon: FolderKanban, k: "dash.nav.projects", m: "" },
   { id: "pubblica", href: "/gallery", icon: Send, k: "dash.nav.publish", m: "^/gallery" },
@@ -130,11 +130,11 @@ export const SidebarRoutes = ({
       ).map((d) => (
         <SidebarItem
           key={d.id}
-          expanded={soloMobile ? false : expanded}
+          expanded={expanded}
           href={d.href}
           icon={d.icon}
           label={t(d.k as never)}
-          badgeText={d.badge ? t(d.badge as never) : undefined}
+          badgeText={d.id === "ai" ? t("dash.nav.new") : undefined}
           isActive={attiva(d.m, pathname)}
         />
       ))}
