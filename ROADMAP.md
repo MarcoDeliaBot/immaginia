@@ -553,6 +553,43 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
+## ✅ 5 AGOSTO — la prova della barra rapida misurava l'animazione, non l'esito
+
+<!-- changelog: no · correzione di una prova instabile: niente che l'utente possa vedere -->
+
+Il job `browser (smoke)` della **PR #11** è caduto su `e2e/test-card-actions.mjs`
+**senza nessun difetto del prodotto**. La barra delle azioni rapide si stava
+mostrando correttamente; la CI, su un runner carico, ha misurato
+`opacity 0.966996` e ha scritto rosso.
+
+La barra ha `transition-opacity duration-150`. Il test dava il focus col Tab e
+leggeva `getComputedStyle(...).opacity` **nell'istante successivo**, pretendendo
+esattamente `"1"`. Ma `.focus()` fa PARTIRE l'animazione, non la conclude:
+quella lettura misura un fotogramma, e sotto carico il fotogramma è quello
+sbagliato. Non era una soglia da allentare — era una misura presa nel momento
+sbagliato.
+
+- L'opacità ora si **attende** (`page.waitForFunction`). L'invariante resta
+  **stretta**: esattamente `"0"` o `"1"`, mai una soglia. A transizione finita
+  `getComputedStyle` non restituisce nient'altro, e un `> 0.9` direbbe soltanto
+  «abbastanza visibile» — che non è la domanda a cui la prova deve rispondere.
+- Quando il valore non arriva si legge quello **davvero misurato**: un rosso
+  vero dice quanto è mancato, invece di un `TimeoutError` nudo.
+- **Un controllo in più (22 invece di 21)**, ed è il punto meno ovvio: prima di
+  provare la tastiera si aspetta che la barra sia tornata **a 0**. Senza,
+  l'attesa poteva vedere un `"1"` ancora merito del mouse che stava uscendo —
+  cioè restare verde anche cancellando `group-focus-within` dal componente. È
+  la «verifica che passa per il motivo sbagliato», ancora una volta.
+
+**Verifica.** `tsc` pulito · build con `NEXT_PUBLIC_E2E=true` ok ·
+**card-actions 22/22** su server di produzione · **tre esecuzioni concorrenti**
+(la macchina in contesa, che è la condizione che ha rotto la CI) tutte 22/22 ·
+controprova in laboratorio: rallentando la transizione a 3s la lettura vecchia
+misura `0` e sarebbe fallita, la nuova legge `1`; disattivando `focus-within`
+il controllo torna rosso. La prova fallisce quando deve.
+
+---
+
 ## ✅ 4 AGOSTO — i lavori 1, 2 e 3: due chiusi, il terzo misurato e riaperto
 
 <!-- changelog: si · 2026-08-04 -->
