@@ -183,6 +183,25 @@ Environment Variables**, non su GitHub.
   lo stesso, la prima cosa da chiedersi è chi altro ha scritto in `.next`:
   ricostruisci prima di indagare. Per i messaggi di React in chiaro, spegni la
   produzione, usa lo sviluppo, poi **ricostruisci**.
+- **`npm run check` DISTRUGGE la build E2E** (5/8, e mi ha fatto diagnosticare
+  male): dentro `check` c'è `test:warnings`, che fa **un build suo, senza
+  `NEXT_PUBLIC_E2E`**. Da quel momento `.next` non contiene più le pagine
+  `/dev/*`, che rendono solo con quella variabile — e **otto suite del gruppo
+  `core` cadono insieme in `TimeoutError`**, comprese quelle che non hai
+  toccato. Il sintomo è identico a un difetto vero, e la tentazione è cercarlo
+  nel codice: sono andato a cercare l'AUTH_URL prima di ricordarmene. È la
+  stessa famiglia di «`next dev` cancella la build di `next start`»: chiunque
+  scriva in `.next` invalida la build precedente. **Regola: dopo `npm run
+  check`, se devi lanciare suite del browser, RICOSTRUISCI con
+  `NEXT_PUBLIC_E2E=true`** — oppure usa `npm run staging`, che lo fa da sé.
+- **Una modifica alla navigazione si prova col GRUPPO, non con le suite che
+  sospetti** (5/8, `main` rosso): spostando «Impostazioni» e «Premi» sotto
+  l'avatar avevo cercato le prove toccate, ne avevo corrette due e avevo
+  lanciato **solo quelle due**. `test-sidebar.mjs` sta nel gruppo `core`, non
+  l'avevo eseguito, e conteneva **la stessa classe di asserzione** già corretta
+  altrove — un elenco di `href` attesi scritto a mano. Cercare i file giusti non
+  basta: una prova che descrive ieri la trovi solo eseguendola. Dopo un cambio
+  di navigazione: `npm run test:e2e:core`, che è l'unità che gira in CI.
 - **Due sessioni non possono fare staging insieme** (28/7, quinta collisione):
   `npm run staging` **uccide chi occupa la porta 3000 prima di partire** — regola
   scritta per un solo lavoratore. Con due sessioni sulla stessa macchina ognuna

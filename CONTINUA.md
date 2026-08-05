@@ -52,6 +52,30 @@ registrazione da `report-dialog.tsx`: rosso, col nome del file; rimessa: verde.
 `tsc` · `lint` · budget · `test-analytics-mie` **22/22** ·
 `test-mobile-recovery` **205/205** · `test-support-collaboration` **11/11**.
 
+### ⚠️ E `main` è diventato rosso lo stesso — l'errore vale più delle prove
+
+La corsa su `d6b03e0` è caduta: `test-sidebar.mjs`, **20 ok e 1 fallito**, «voce
+Impostazioni account → /account». Il prodotto non c'entrava — la produzione
+serviva `d6b03e0` con `status: ok` e il menu funzionava. Quella riga pretendeva
+`/account` **dentro la barra laterale**, cioè il mondo di ieri.
+
+**Perché mi è sfuggita, e non è distrazione.** Prima di spingere avevo cercato
+le prove toccate e ne avevo corrette **due** — `test-analytics-mie` e l'ordine
+scritto a mano in `test-mobile-recovery` — e avevo lanciato **solo quelle due**.
+`test-sidebar` sta nel gruppo `core`, che non avevo eseguito, e conteneva
+**esattamente la stessa classe di asserzione** che avevo già corretto altrove:
+un elenco di `href` attesi scritto a mano.
+
+**La regola che ne esce**: cercare i file giusti non basta, perché una prova
+sbagliata la trovi solo se la esegui. Dopo una modifica alla navigazione si
+lancia il **gruppo** (`npm run test:e2e:core`), che è l'unità che gira in CI —
+non le singole suite che si sospettano.
+
+Corretta invertendo l'asserzione, nella forma già usata per Billing dal 19/7 e
+per Analytics dal 3/8, e **aggiungendo la riga su `/premi`** che prima non
+esisteva: era possibile rimettere quella voce nella barra senza che niente
+diventasse rosso.
+
 ---
 
 ## 5 agosto 2026 (sesto blocco) — La carta stampabile, e due residui della riconciliazione

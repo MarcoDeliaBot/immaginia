@@ -113,7 +113,21 @@ const perHref = (h) => hrefs.find((i) => i.href === h);
 // su una scelta grafica voluta.
 const voci = hrefs.filter((i) => i.href !== "/genera-immagini" || i.hasIcon);
 check(voci.length > 0 && voci.every((i) => i.hasIcon), "ogni voce di navigazione ha un'icona");
-check(!!perHref("/account"), "voce Impostazioni account → /account");
+// ⚠️ INVERTITA IL 5/8, e non per far passare il ramo: perché il mondo è
+// cambiato. Marco ha chiesto «Impostazioni» e «Premi» nel menu sotto l'avatar
+// (voci 51 e 52), quindi `/account` e `/premi` NON sono più voci della barra —
+// esattamente come Billing dal 19/7 e come Analytics dal 3/8. Questa riga
+// pretendeva il contrario e ha reso rosso `main`: una prova che descrive ieri
+// non protegge niente, difende il passato.
+//
+// ⚠️ E l'invariante vera NON è «non ci sono»: è che siano **raggiungibili
+// altrove**. Quella metà non si può misurare da qui — la barra non sa niente
+// del menu dell'avatar — e la misura `test-analytics-mie` nelle DUE direzioni:
+// a menu chiuso non compaiono da nessuna parte, a menu aperto sono `<a href>`
+// veri verso `/premi` e `/account`. Se qualcuno cancellasse le voci dal menu,
+// quel test diventa rosso; se le rimettesse anche qui, diventa rosso lui pure.
+check(!perHref("/account"), "Impostazioni NON è più nella barra: è nel menu dell'avatar");
+check(!perHref("/premi"), "Premi NON è più nella barra: è nel menu dell'avatar");
 check(!!perHref("/video") && !!perHref("/gallery") && !!perHref("/modelli"), "Video Studio, Community e Template presenti");
 check(!perHref("/billing"), "Billing NON è nella sidebar");
 // La regola non è mai stata «queste due voci non ci sono»: è **una voce di
