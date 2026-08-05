@@ -15,6 +15,14 @@ import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
 import { TranslationKey, useI18n } from "@/lib/i18n";
+import { enSupport } from "@/lib/i18n/en-support";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe dell'assistenza vivono fuori dal pacchetto iniziale (voce 32): la
+// superficie che le mostra le registra all'import. Sincrono di proposito — un
+// `import()` pigro farebbe comparire le chiavi grezze per un istante, che è il
+// difetto peggiore possibile in cambio di qualche byte.
+registraDizionarioExtra(enSupport);
 
 type Ticket = {
   id: string;

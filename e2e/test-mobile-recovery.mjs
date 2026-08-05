@@ -793,9 +793,18 @@ console.log("\n— Navigazione della Dashboard —");
   // selettore qui è qualificato con `.nav-mobile` o `.nav-desktop`.
   check(desk.cestino, "Desktop 1440px: il Cestino resta nella barra laterale");
   // ⚠️ Il gruppo in fondo esiste dal 19/7 e il refactoring del 5/8 l'aveva
-  // appiattito: Studio Video, Bacheca, Premi e Account devono SCENDERE, non
-  // sparire. L'ordine visivo è parte del contratto.
-  const ATTESO = ["/video", "/board", "/premi", "/account", "promo", "sidebar-feedback", "/support", "sidebar-toggle"];
+  // appiattito: le voci devono SCENDERE, non sparire. L'ordine visivo è parte
+  // del contratto.
+  //
+  // ⚠️ SCESO DA QUATTRO VOCI A DUE IL 5/8, e non per una regressione: Marco ha
+  // chiesto «Premi» e «Impostazioni» nel menu sotto l'avatar (voci 51 e 52).
+  // Questa riga descriveva il mondo di ieri, e un elenco atteso scritto a mano
+  // è esattamente il punto in cui una prova comincia a difendere il passato
+  // invece del contratto. Che le due voci siano davvero **uscite di qui** e
+  // **arrivate là** lo misura `test-analytics-mie` sul DOM, nelle due
+  // direzioni: a menu chiuso non devono comparire da nessuna parte, a menu
+  // aperto devono essere collegamenti veri.
+  const ATTESO = ["/video", "/board", "promo", "sidebar-feedback", "/support", "sidebar-toggle"];
   const letto = desk.ordine.map((v) => (v === "sidebar-promo" ? "promo" : v));
   check(
     JSON.stringify(letto) === JSON.stringify(ATTESO),

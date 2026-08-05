@@ -6,7 +6,6 @@ import {
   Crown,
   FolderKanban,
   Home,
-  Gift,
   KanbanSquare,
   LayoutTemplate,
   MessageCircleQuestion,
@@ -15,7 +14,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Send,
-  Settings,
   Trash2,
   Users,
   Wand2,
@@ -68,8 +66,13 @@ const DEST = [
   { id: "comunita", href: "/reputazione", icon: Users, k: "dash.nav.community", m: "=/reputazione" },
   { id: "video", href: "/video", icon: Clapperboard, k: "dash.video", m: "^/video" },
   { id: "board", href: "/board", icon: KanbanSquare, k: "board.title", m: "^/board" },
-  { id: "premi", href: "/premi", icon: Gift, k: "premi.title", m: "^/premi" },
-  { id: "account", href: "/account", icon: Settings, k: "dash.nav.settings", m: "^/account" },
+  // ⚠️ «Premi» e «Impostazioni» NON sono più qui (5/8, chiesto da Marco):
+  // vivono nel menu sotto l'avatar, in `user-menu-account.tsx`. Il criterio è
+  // quello già applicato ad Analytics il 3/8 — **la barra è per CREARE, il menu
+  // dell'avatar è per le cose TUE** — e riguardano te, non il lavoro aperto.
+  // Non si rimettono qui: due strade per la stessa pagina non sono una
+  // comodità, sono due posti da tenere allineati. `test-analytics-mie` lo
+  // verifica sul DOM in tutte e due le direzioni.
   { id: "cestino", href: "/dashboard?cestino=1", icon: Trash2, k: "dash.nav.trash", m: "?cestino" },
   { id: "support", href: "/support", icon: MessageCircleQuestion, k: "dash.support", m: "=/support" },
 ];
@@ -126,7 +129,11 @@ export const SidebarRoutes = ({
       />
     ));
 
-  const IN_FONDO = ["video", "board", "premi", "account"];
+  // Sceso da quattro a due il 5/8: «Premi» e «Impostazioni» sono passate al menu
+  // dell'avatar. Il gruppo in fondo esiste dal 19/7 e resta — Studio Video e
+  // Bacheca non sono nel riferimento visivo ma servono, e scendono invece di
+  // sparire.
+  const IN_FONDO = ["video", "board"];
   // Un passaggio solo invece di cinque `.filter()` sullo stesso elenco.
   const primarie: typeof DEST = [];
   const secondarie: typeof DEST = [];

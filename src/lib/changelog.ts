@@ -50,6 +50,20 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    date: "2026-08-05",
+    title: "Premi e Impostazioni sono passate sotto il tuo avatar",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "«Premi» e «Impostazioni» non stanno più nella barra laterale: le trovi nel menu che si apre sotto il tuo avatar, accanto ad Analytics. La barra serve a creare, quel menu serve alle cose tue — il tuo profilo, la tua attività, i tuoi premi, le tue impostazioni. Come Analytics sono collegamenti veri, quindi puoi aprirli in una scheda nuova o col tasto centrale.",
+      },
+      {
+        kind: "migliorato",
+        text: "L'editor si apre con un po' meno da scaricare: le parole della pagina Assistenza non viaggiano più insieme a tutto il resto del sito. Non si vede, ma è tempo tolto all'attesa di chi apre un progetto.",
+      },
+    ],
+  },
+  {
     date: "2026-08-04",
     title: "Gli articoli del blog hanno un'immagine",
     changes: [

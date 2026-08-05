@@ -160,7 +160,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **32 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **30 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -255,17 +255,17 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **3** | **51** — Impostazioni sotto l'avatar | È una voce di account, non di lavoro. ⚠️ **Vincolata alla 52**: stessa PR, stessa verifica, stesso rilascio |
-| **4** | **52** — Premi sotto l'avatar | ⚠️ **Vincolata alla 51**, stesso rilascio. E se si fa, la **35** sale: `/premi` passa a due clic di distanza |
-| **5** | **53** — dossier sul marchio | ⚠️ È una **ricerca**, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita |
-| **6** | **54** — dominio breve alternativo | ⚠️ **Già misurata: il TLD chiesto non esiste** (NXDOMAIN alla radice). Resta la decisione su `.ai`, che è tua |
+| **3** | **53** — dossier sul marchio | ⚠️ È una **ricerca**, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita |
+| **4** | **54** — dominio breve alternativo | ⚠️ **Già misurata: il TLD chiesto non esiste** (NXDOMAIN alla radice). Resta la decisione su `.ai`, che è tua |
+| ✅ | ~~**51** — «Impostazioni» nel menu sotto l'avatar~~ | **Chiusa il 5/8.** Fuori da `DEST` in `sidebar-routes.tsx`, dentro `user-menu-analytics.tsx` come **collegamento vero** (`asChild` + `<Link>`). ⚠️ **Ha sfondato il budget e il tetto NON è stato alzato**: l'icona `Gift` è costata 335 byte in un chunk condiviso che l'editor scarica (423.695 su 423.500). Pagata estraendo le 29 chiavi di `support.*` — un pezzo della voce 32 — e il margine è **salito da 140 a 1.042 byte**. Prova nelle due direzioni: a menu chiuso non compaiono da nessuna parte, a menu aperto sono `<a href>` |
+| ✅ | ~~**52** — «Premi» nel menu sotto l'avatar~~ | **Chiusa il 5/8.** Fuori da `DEST` in `sidebar-routes.tsx`, dentro `user-menu-analytics.tsx` come **collegamento vero** (`asChild` + `<Link>`). ⚠️ **Ha sfondato il budget e il tetto NON è stato alzato**: l'icona `Gift` è costata 335 byte in un chunk condiviso che l'editor scarica (423.695 su 423.500). Pagata estraendo le 29 chiavi di `support.*` — un pezzo della voce 32 — e il margine è **salito da 140 a 1.042 byte**. Prova nelle due direzioni: a menu chiuso non compaiono da nessuna parte, a menu aperto sono `<a href>` |
 
 #### 3 · Il tappo, e la richiesta che ci sta dietro
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **7** | 🔴 **32** — spezzare `src/lib/i18n/en.ts` | **È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte.** Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè **156 byte**. Il tetto è già stato alzato **tre volte in tre giorni** e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la **quarta** volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non è «compila»: è che il numero del budget **scenda**, e che il tetto scenda con lui |
-| **8** | **55** — stato di elaborazione sulle immagini | L'unica delle cinque che cambia ciò che si vede **mentre si lavora**, quindi l'unica pubblica. ⛔ Non ci sta nei 148 byte liberi senza pagarsi il posto |
+| **5** | 🔴 **32** — spezzare `src/lib/i18n/en.ts` | **È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte.** Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè **156 byte**. Il tetto è già stato alzato **tre volte in tre giorni** e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la **quarta** volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non è «compila»: è che il numero del budget **scenda**, e che il tetto scenda con lui |
+| **6** | **55** — stato di elaborazione sulle immagini | L'unica delle cinque che cambia ciò che si vede **mentre si lavora**, quindi l'unica pubblica. ⛔ Non ci sta nei 148 byte liberi senza pagarsi il posto |
 
 #### 4 · I lavori grossi — prima quelli che hai chiesto tu
 
@@ -279,35 +279,35 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **9** | **39** — upscale V2 (Real-ESRGAN) | ⚠️ **Chiesta da Marco il 18/7**, mai entrata in coda: è la più vecchia di tutte |
-| **10** | **56** — carta e griglie stampabili *(Marco, 5/8)* | ⚡ **Il rapporto fra ciò che costa e ciò che rende è il migliore della coda, e non è un'impressione: è la forma del sorgente.** I 77 generatori non producono un PDF — producono una **display list** di sole sette primitive (`L` linea, `P` polilinea, `D` disco, `C` cerchio, `T` testo, `R` rettangolo, `S` stile), e **una sola funzione** (`dlToPdfOps`, 3.180 caratteri) la trasforma in PDF. Scritta la funzione gemella verso Fabric arrivano **tutti e 77 insieme**. Licenza **CC0**, pubblico dominio: sopra la soglia della regola 7. ⛔ **Non tocca il budget dell'editor**: i ~238 KB si caricano con `import()` alla prima apertura, come il motore della penna Bézier |
-| **11** | **9** — SDK plugin e workflow n8n | ⬆️ **Salita il 4/8**: è ciò che rende vera la promessa sui modelli (voce 33), che Marco ha deciso di non correggere. Da lavoro isolato a sblocco |
-| **12** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
-| **13** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
-| **14** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
-| **15** | **35** — ricompense che si sentono | Promessa pubblica. Gli XP ci sono, il premio no: è la più visibile delle sei |
-| **16** | **36** — contatti fra chi crea e chi cerca | Promessa pubblica, ed è il motivo per cui uno costruisce un portfolio |
-| **17** | **41** — confronto fra due versioni | La cronologia c'è dal 24/7 e nessuno la può leggere |
-| **18** | **43** — rifiniture dei diagrammi | Due cose che si vedono subito, e sono piccole |
-| **19** | **45** — «chiedo una critica» in pubblico | La critica esiste, si può chiedere solo da dentro |
-| **20** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
-| **21** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
-| **22** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
-| **23** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
-| **24** | **38** — feed per qualità e diversità | Confina con MUSA: le regole vanno versionate |
-| **25** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
-| **26** | **37** — font gratuiti in crescita | Lavoro continuo, non un traguardo |
-| **27** | **44** — sezioni storiche della homepage | Dal pannello si aggiunge, non si modifica |
-| **28** | **46** — valutare WebCodecs | ⚠️ È una **valutazione**, e può finire con «restiamo dove siamo» |
-| **29** | **42** — sesto split e i 260 `as any` | Igiene. Ultima non per importanza: non la vede nessuno finché non rompe |
-| **30** | **40** — lingue fuori dall'UE | ⛔ **Dopo la 32**: ogni lingua nuova è un file da 110 KB |
+| **7** | **39** — upscale V2 (Real-ESRGAN) | ⚠️ **Chiesta da Marco il 18/7**, mai entrata in coda: è la più vecchia di tutte |
+| **8** | **56** — carta e griglie stampabili *(Marco, 5/8)* | ⚡ **Il rapporto fra ciò che costa e ciò che rende è il migliore della coda, e non è un'impressione: è la forma del sorgente.** I 77 generatori non producono un PDF — producono una **display list** di sole sette primitive (`L` linea, `P` polilinea, `D` disco, `C` cerchio, `T` testo, `R` rettangolo, `S` stile), e **una sola funzione** (`dlToPdfOps`, 3.180 caratteri) la trasforma in PDF. Scritta la funzione gemella verso Fabric arrivano **tutti e 77 insieme**. Licenza **CC0**, pubblico dominio: sopra la soglia della regola 7. ⛔ **Non tocca il budget dell'editor**: i ~238 KB si caricano con `import()` alla prima apertura, come il motore della penna Bézier |
+| **9** | **9** — SDK plugin e workflow n8n | ⬆️ **Salita il 4/8**: è ciò che rende vera la promessa sui modelli (voce 33), che Marco ha deciso di non correggere. Da lavoro isolato a sblocco |
+| **10** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
+| **11** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
+| **12** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
+| **13** | **35** — ricompense che si sentono | Promessa pubblica. Gli XP ci sono, il premio no: è la più visibile delle sei |
+| **14** | **36** — contatti fra chi crea e chi cerca | Promessa pubblica, ed è il motivo per cui uno costruisce un portfolio |
+| **15** | **41** — confronto fra due versioni | La cronologia c'è dal 24/7 e nessuno la può leggere |
+| **16** | **43** — rifiniture dei diagrammi | Due cose che si vedono subito, e sono piccole |
+| **17** | **45** — «chiedo una critica» in pubblico | La critica esiste, si può chiedere solo da dentro |
+| **18** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
+| **19** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
+| **20** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
+| **21** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
+| **22** | **38** — feed per qualità e diversità | Confina con MUSA: le regole vanno versionate |
+| **23** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
+| **24** | **37** — font gratuiti in crescita | Lavoro continuo, non un traguardo |
+| **25** | **44** — sezioni storiche della homepage | Dal pannello si aggiunge, non si modifica |
+| **26** | **46** — valutare WebCodecs | ⚠️ È una **valutazione**, e può finire con «restiamo dove siamo» |
+| **27** | **42** — sesto split e i 260 `as any` | Igiene. Ultima non per importanza: non la vede nessuno finché non rompe |
+| **28** | **40** — lingue fuori dall'UE | ⛔ **Dopo la 32**: ogni lingua nuova è un file da 110 KB |
 
 #### 5 · Le costruisco spente — l'interruttore è tuo
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **31** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
-| **32** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
+| **29** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
+| **30** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
 
 ---
 
@@ -365,8 +365,6 @@ iniziale le importi, e un controllo che impedisca ai due di divergere.
 | 43 | **Diagrammi: il testo dentro la forma** — *entrata in coda il 4/8* | Lo strumento diagrammi ha connettori e disposizione automatica, e dal 2/8 nasce anche **dal testo**. Restano due rifiniture che si vedono subito: il testo che **si adatta** dentro la casella invece di uscirne, e le **etichette sui connettori**. |
 | 44 | **Le sezioni storiche della homepage** — *entrata in coda il 4/8* | Dal pannello si **aggiungono** blocchi nuovi alla home, ma le sezioni storiche non si **modificano**: sono nel codice. Il confine è quello di sempre — niente markup libero dal database. **Fuori dalla pagina pubblica per scelta**: è una funzione del pannello, non del prodotto. |
 | 45 | **&laquo;Chiedo una critica&raquo; sulla pagina pubblica** — *entrata in coda il 4/8* | La critica strutturata a cinque assi esiste e funziona; si può chiedere solo da dentro. Portarla sulla **pagina pubblica del lavoro**, con notifica a chi risponde, è ciò che la rende un motivo per pubblicare. |
-| 51 | **«Impostazioni» nel menu sotto l'avatar** — *chiesta da Marco il 5/8* · ⚠️ **si implementa e si rilascia insieme alla 52** | Oggi `/account` è la voce `account` dell'elenco `DEST` in `sidebar-routes.tsx`, nel gruppo in fondo del desktop (`IN_FONDO`) e fra le **secondarie** del pannello «Altro» sul telefono. Il gesto è quello già fatto il 3/8 con Analytics: la riga esce da `DEST` e nasce un componente sotto `(dashboard)`, passato a `UserButton` con `extra`. ⚠️ **NON si aggiunge l'icona dentro `user-button.tsx`**, ed è misurato, non prudenza: quel file è montato anche nella testata dell'**editor**, e il 3/8 metterci `BarChart3` ha sforato il tetto di **191 byte**. Il margine di oggi è **148** (423.352 su 423.500). Due controlli da aggiornare nello stesso commit, o il ramo diventa rosso: `check-roadmap-consistency` ha una coppia di gate su Analytics (la voce punta a una pagina che esiste **e** non è rimasta anche nella barra), e la stessa forma va scritta per questa; `test-mobile-recovery` conta i figli del pannello «Altro». Il confine da non fingere completato: **si prova che la voce c'è nel menu E non c'è più nella barra**, sul DOM — un lato solo lascia un doppione o un buco. |
-| 52 | **«Premi» nel menu sotto l'avatar** — *chiesta da Marco il 5/8* · ⚠️ **si implementa e si rilascia insieme alla 51** | Stessa meccanica della 51 (voce `premi` in `DEST`, gruppo `IN_FONDO`, secondarie sul telefono). ⚠️ **La conseguenza però è diversa, e va detta prima**: `/premi` è una superficie di gioco, e passa da sempre visibile a due clic di distanza. La **voce 35** («ricompense che si sentono») è in coda proprio perché «senza una ricompensa che si senta, gli XP restano decorativi»: nasconderne l'ingresso mentre quella voce è aperta spinge nella direzione contraria. Non è un motivo per non farlo — è un fatto che deve stare accanto alla decisione. Se la 52 si fa, la **35** sale di importanza. |
 | 53 | **Dossier sul marchio «Immaginia»** — *chiesta da Marco il 5/8* | ⚠️ **Questa voce è la RICERCA, non il deposito**: depositare è una spesa e una firma, e sta nella lista «serve Marco». Che cosa consegno: **(a)** l'elenco dei marchi identici e simili — la sonda giusta è il nome **e** la radice «immagin-», perché la somiglianza si valuta anche foneticamente e in italiano «immagine» è una parola comune, il che è **il rischio principale**: un marchio troppo descrittivo del prodotto è debole o rifiutato proprio nelle classi che servono; **(b)** le **classi di Nizza** con il perché di ognuna — la 9 (software), la 42 (SaaS), la 35 (pubblicità e servizi commerciali) e la 41 se conta la parte formativa; **(c)** i **territori** — UE (EUIPO, un deposito per ventisette paesi) contro il solo IT, con costo indicativo e differenza pratica; **(d)** le date che contano, cioè il **periodo di opposizione** e i cinque anni entro cui il marchio va usato o decade. ⛔ **Quello che NON faccio, e non è una formalità**: una ricerca di anteriorità fatta da me non è un parere di libertà d'uso. Una banca dati dice se un marchio *esiste*, non se il nostro *confliggerebbe* — quel giudizio è di un consulente in proprietà industriale. Il dossier serve a farlo costare poco e a farlo bene, non a sostituirlo. **Fuori dalla pagina pubblica**: dire che si sta valutando equivale a dire che oggi non è registrato, e in UE vale il primo che deposita. |
 | 54 | **Dominio breve alternativo** — *chiesta da Marco il 5/8* · ⚠️ **misurato: la richiesta letterale è impossibile** | ⛔ **Il dominio di primo livello chiesto da Marco NON ESISTE.** Misurato e non dedotto: una richiesta NS per quel TLD ai server radice (via `8.8.8.8`) torna **NXDOMAIN**, mentre la stessa richiesta per `ai.` restituisce i server di `nic.ai`. Non è un codice di paese ISO 3166-1 assegnato e non è delegato nella radice, quindi **non esiste nessun registro a cui chiederlo**: non c'è niente da verificare né da comprare. Chiederlo a un rivenditore darebbe «non disponibile», che è la risposta giusta per il motivo sbagliato. **Che cosa resta da decidere, e questo è tuo**: se prendere l'unica cosa vicina che esiste davvero, cioè lo stesso nome sotto `.ai` (Anguilla), il TLD che il settore usa come gioco di parole. ⚠️ Due cose prima di spendere: il `.ai` costa **molto** più di un `.com` (decine di euro l'anno, registrazione minima biennale) e **non** ha valore SEO — servirebbe come **redirect** verso `www.immaginia.com` e come difesa del nome, non come casa del prodotto. ⚠️ **L'assenza di DNS non è la prova che un dominio sia libero**: uno registrato e mai configurato si presenta identico. La verifica vera è un whois sul registro. **Fuori dalla pagina pubblica, e il nome non si scrive in nessun file**: sta nella richiesta di Marco del 5/8. |
 | 55 | **Stato di elaborazione sulle immagini** — *chiesta da Marco il 5/8* | ⚠️ **Il punto di partenza, misurato: l'effetto non c'è su NESSUNA operazione, e dove c'è qualcosa è nel posto sbagliato.** «Rimuovi sfondo» attenua la **miniatura nella barra laterale** (`opacity-50`) e mette un `Loader` che gira dentro il pulsante: sull'immagine vera, sul foglio, **non succede niente**. Lo stesso schema — un `Loader` che gira dentro un pulsante — si ripete identico in `ai-sidebar`, `magic-eraser-sidebar`, `magic-layers-sidebar`, `background-sidebar`, `image-sidebar`, `mockup-sidebar`, `animate-sidebar`, `bulk-sidebar`, `barcode-artistico` e nell'upscale di `properties-panel`; `filter-sidebar` non ha **nessuno** stato. Cioè: lo spinner generico che Marco esclude è oggi l'**unico** meccanismo del prodotto. **I confini, e sono cinque.** **(1)** L'effetto sta **sull'oggetto del canvas**, non nel pannello — è l'unico modo perché «l'effetto appartiene all'immagine in elaborazione» sia vero, e obbliga a un livello di servizio `selectable: false, evented: false`: un livello sopra la foto **ruba i clic**, ed è già costato una consegna il 26/7. **(2)** Lo stato non vive dentro `buildEditor`: l'oggetto `editor` viene ricostruito a ogni `save()`, quindi una variabile dichiarata lì si azzera — il timbro clone è costato tre consegne per questo, e la forma giusta è una `WeakMap` legata al **canvas**. **(3)** La soglia sotto cui non si lampeggia è **un numero**, e va scritto in un posto solo: se ogni chiamante lo ridichiara, divergono al secondo strumento. **(4)** Il comando che ha avviato l'operazione si disabilita, e **il pulsante non è l'unica porta**: gli stessi strumenti partono anche dalla barra flottante, dal menu contestuale e dai deep-link `?strumento=` — disabilitare solo il pulsante del pannello lascia tre strade aperte al doppio clic. **(5)** L'errore **sostituisce** l'animazione con un messaggio e un «Riprova» sull'immagine: oggi l'errore è un `toast.error` che scompare da solo. Stati obbligatori: `idle`, `processing`, `success`, `error`. Rispettare `prefers-reduced-motion`, e **niente percentuali inventate** quando il backend non dà un progresso vero. Quindi la prova non è «l'effetto compare», è **l'elenco delle operazioni**: un controllo che deriva gli strumenti asincroni dal manifesto dei plugin e pretende i quattro stati per ognuno, altrimenti il decimo strumento nasce senza e non se ne accorge nessuno. ⛔ **Costo dichiarato**: l'editor ha **148 byte** liberi e questa voce non ci sta senza pagarsi il posto — ma la CSS della scansione **non** paga, perché le classi Tailwind stanno nel pacchetto JS e il foglio no (161 byte recuperati così il 5/8). |
@@ -563,6 +561,86 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ 5 AGOSTO — Premi e Impostazioni sotto l'avatar, e il budget che ha detto di no
+
+<!-- changelog: si · 2026-08-05 -->
+
+Marco: «ora fai la voce 51 e 52». Fatte, ma **non come le avevo scritte in
+roadmap**: il budget ha bocciato la prima versione, e la correzione vale più
+delle due voci.
+
+### Che cosa è cambiato per chi usa Immaginia
+
+«Premi» e «Impostazioni» escono dalla barra laterale ed entrano nel menu sotto
+l'avatar, accanto ad Analytics. Il criterio è quello già applicato il 3/8:
+**la barra serve a CREARE, quel menu serve alle cose TUE.** Sono
+**collegamenti veri** (`asChild` + `<Link>`), non voci che navigano con
+`window.location.href`: si aprono in una scheda nuova, il tasto centrale
+funziona, un lettore di schermo le annuncia come collegamenti.
+
+Nessuna chiave di traduzione nuova: `dash.nav.settings` e `premi.title`
+esistevano già. Spostare una voce non deve costare trentadue dizionari.
+
+### ⚠️ Il budget ha detto di no, e il tetto NON è stato alzato
+
+La prima versione metteva le due voci in un file nuovo. Misura:
+**423.695 su 423.500** — **195 byte oltre**, build rossa.
+
+Due ipotesi, una sbagliata e una giusta, **tutte e due misurate invece che
+discusse**:
+
+- **Sbagliata**: «il costo è il confine di modulo del file nuovo». Unendo tutto
+  al modulo che già esisteva il numero è rimasto **identico al byte**: 423.695.
+- **Giusta**: il costo è **l'icona `Gift`**, 335 byte, che entra in un chunk
+  condiviso che l'editor scarica pur non mostrando mai la Dashboard. `Settings`
+  no: era già nel grafo (155 icone lucide lo sono).
+
+La strada facile era alzare il tetto per la quarta volta in quattro giorni.
+Marco l'aveva vietata il 4/8 — «non aumentare nuovamente il budget, recupera
+prima un margine sostenibile» — e la regola della release 40 dice che
+**una funzione paga il suo posto**. Quindi è stato pagato: estratte le **29
+chiavi di `support.*`** da `en.ts` (`en-support.ts`, sul modello di `en-video.ts`
+del 4/8, cioè un pezzo della **voce 32**).
+
+**Il margine è SALITO da 140 a 1.042 byte**: 422.458 su 423.500. Il tetto resta
+dov'è — non alzato, e non abbassato subito, perché «recupera prima un margine
+sostenibile» vuol dire tenerlo, non ribruciarlo il minuto dopo.
+
+### ⚠️ E un controllo nuovo, perché questa estrazione si farà altre 25 volte
+
+L'estrazione ha **un solo modo di rompersi, ed è silenzioso**: se una superficie
+usa una chiave estratta senza importarne il modulo, `t()` non la trova e mostra
+**la chiave grezza** — `support.title` invece di «Assistenza». Nessun errore,
+nessun rosso: testo sbagliato sullo schermo di qualcuno.
+
+Non c'era nessun controllo. Adesso sì, in `check-quality-budgets.mjs`: per ogni
+`src/lib/i18n/en-*.ts`, chi usa le sue chiavi deve registrarne il modulo.
+
+⚠️ **La prima stesura del controllo era sbagliata, e l'ha detto lei stessa.**
+Pretendeva che *ogni* file registrasse, e accusava quattro file dello Studio
+Video importati **solo** da `app/video/page.tsx`, cioè da chi registra già: un
+rosso che manda a correggere codice giusto è il difetto peggiore di un gate —
+non protegge niente e intanto insegna a ignorarlo. La regola vera è che **la
+registrazione è transitiva**, e adesso si calcola a punto fisso sul grafo degli
+import. **Collaudato**: togliendo la registrazione da `report-dialog.tsx` il
+controllo diventa rosso e **nomina quel file**; rimettendola torna verde.
+
+### Prove
+
+`tsc` pulito · `lint` pulito · **budget verde senza alzare il tetto** ·
+`test-analytics-mie` **22/22** (con le quattro verifiche nuove: a menu chiuso le
+due voci non compaiono da nessuna parte, a menu aperto sono `<a href>` verso
+`/premi` e `/account`) · `test-mobile-recovery` **205/205** ·
+`test-support-collaboration` **11/11**.
+
+⚠️ **Una riga di `test-mobile-recovery` è stata cambiata, e va detto perché**:
+l'ordine atteso del gruppo in fondo alla barra desktop era scritto a mano e
+conteneva `/premi` e `/account`. Descriveva ieri. Che le due voci siano davvero
+**uscite di lì** e **arrivate nel menu** non lo misura più quell'elenco: lo
+misura `test-analytics-mie` sul DOM, nelle due direzioni.
 
 ---
 

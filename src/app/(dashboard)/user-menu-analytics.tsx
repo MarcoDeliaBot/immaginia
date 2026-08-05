@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3 } from "lucide-react";
+import { BarChart3, Gift, Settings } from "lucide-react";
 import Link from "next/link";
 
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -36,5 +36,58 @@ export const VoceMenuAnalytics = () => {
         {t("dash.nav.analytics")}
       </Link>
     </DropdownMenuItem>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// «PREMI» E «IMPOSTAZIONI» (5/8, chieste da Marco) — E PERCHÉ STANNO IN QUESTO
+// FILE E NON IN UNO LORO.
+//
+// Stesso criterio della voce qui sopra: **la barra laterale serve a CREARE,
+// questo menu serve alle cose TUE.** Un premio vinto e le proprie impostazioni
+// sono le seconde, quindi escono da `sidebar-routes.tsx` ed entrano qui.
+//
+// ⚠️ LA PRIMA STESURA LE AVEVA MESSE IN UN FILE NUOVO, ED È COSTATA 335 BYTE.
+// Misurato, non temuto: `user-menu-account.tsx` faceva salire il pacchetto
+// iniziale dell'editor da 423.360 a **423.695 su 423.500** — 195 byte oltre il
+// tetto, con la build rossa. Il motivo non è il codice (poche righe): è che
+// **ogni file con `"use client"` è un confine di modulo**, e i confini si pagano
+// nei chunk condivisi che l'editor scarica pur non mostrando mai la Dashboard.
+// È lo stesso fenomeno già scritto per la voce 32 e per il «+» della testata:
+// il costo non passa da dove lo si scrive, passa da come webpack raggruppa.
+//
+// Unendole al modulo che già esisteva il confine sparisce. **La regola resta
+// quella della release 40: una funzione paga il suo posto, non fa alzare il
+// tetto.** Il tetto non è stato toccato.
+//
+// ⚠️ Nessuna chiave di traduzione nuova: `dash.nav.settings` e `premi.title`
+// esistono già — le usava la barra laterale. Spostare una voce non deve costare
+// trentadue dizionari.
+//
+// ── PERCHÉ UN COMPONENTE SOLO E NON TRE PROP ──
+// `UserButton` accetta UN nodo (`extra`). Passare un frammento da entrambe le
+// testate vorrebbe dire scrivere lo stesso elenco in due posti — il difetto che
+// il 5/8 ha fatto rifare la navigazione mobile, dove cinque destinazioni erano
+// duplicate e una era rimasta indietro. L'elenco vive qui; le testate ne
+// nominano uno solo.
+// ─────────────────────────────────────────────────────────────────────────────
+export const VociMenuDashboard = () => {
+  const { t } = useI18n();
+  return (
+    <>
+      <VoceMenuAnalytics />
+      <DropdownMenuItem className="h-10" data-testid="menu-premi" asChild>
+        <Link href="/premi">
+          <Gift className="size-4 mr-2 text-primary" />
+          {t("premi.title")}
+        </Link>
+      </DropdownMenuItem>
+      <DropdownMenuItem className="h-10" data-testid="menu-impostazioni" asChild>
+        <Link href="/account">
+          <Settings className="size-4 mr-2 text-primary" />
+          {t("dash.nav.settings")}
+        </Link>
+      </DropdownMenuItem>
+    </>
   );
 };

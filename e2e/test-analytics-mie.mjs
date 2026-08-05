@@ -233,6 +233,26 @@ try {
     "a menu chiuso Analytics non compare da nessuna parte: non e' rimasta anche nella barra laterale",
   );
 
+  // ── «PREMI» E «IMPOSTAZIONI» (5/8, chieste da Marco) ─────────────────────
+  // Stesso mestiere, stesso rischio, stessa misura in DUE direzioni. Uno
+  // spostamento verificato da un lato solo non e' uno spostamento: se si
+  // controlla solo che la voce sia nel menu, la copia rimasta nella barra passa
+  // inosservata e la pagina ha due porte da tenere allineate; se si controlla
+  // solo che sia sparita dalla barra, si e' consegnato un buco.
+  //
+  // ⚠️ SI CONTA A MENU CHIUSO, e non e' un dettaglio: Radix monta il contenuto
+  // del menu solo dopo l'apertura, quindi adesso qualunque `a[href="/premi"]`
+  // o `a[href="/account"]` presente **viene per forza da un'altra superficie** —
+  // cioe' dalla barra. E' lo stesso ragionamento gia' scritto sopra per
+  // Analytics, ed e' l'unica ragione per cui questo conteggio significa
+  // qualcosa.
+  for (const [percorso, nome] of [["/premi", "Premi"], ["/account", "Impostazioni"]]) {
+    check(
+      (await menu.locator(`a[href="${percorso}"]`).count()) === 0,
+      `a menu chiuso ${nome} non compare da nessuna parte: non e' rimasta anche nella barra laterale`,
+    );
+  }
+
   // Il menu si apre dal grilletto dell'avatar. Radix monta il contenuto solo
   // dopo l'apertura, quindi prima del clic la voce non esiste — ed è giusto
   // così: si sta verificando che sia RAGGIUNGIBILE, non che sia nel DOM.
@@ -254,6 +274,30 @@ try {
     (await menu.locator('[data-testid="menu-analytics"] a[href="/analytics"], a[data-testid="menu-analytics"][href="/analytics"]').count()) > 0,
     "«Analytics» e' un collegamento vero, non una scritta con «PRESTO»",
   );
+
+  // ── L'ALTRA META' DELLO SPOSTAMENTO: adesso ci devono ESSERE ─────────────
+  // Il menu e' aperto, quindi qui si misura la raggiungibilita' vera. E si
+  // pretende che siano `<a href>`: le altre voci di questo menu navigano con
+  // `window.location.href`, quindi non si aprono in una scheda nuova, il tasto
+  // centrale non fa niente e un lettore di schermo le annuncia come pulsanti.
+  // Contare il `<a>` e' l'unico modo di accorgersi se un domani qualcuno le
+  // riscrivesse come le altre.
+  for (const [testId, percorso, nome] of [
+    ["menu-premi", "/premi", "Premi"],
+    ["menu-impostazioni", "/account", "Impostazioni"],
+  ]) {
+    const v = menu.locator(`[data-testid="${testId}"]`);
+    await v.waitFor({ state: "visible", timeout: 20_000 });
+    check(true, `il menu dell'avatar contiene la voce ${nome}`);
+    check(
+      (await menu
+        .locator(
+          `[data-testid="${testId}"] a[href="${percorso}"], a[data-testid="${testId}"][href="${percorso}"]`,
+        )
+        .count()) > 0,
+      `«${nome}» e' un collegamento vero verso ${percorso}, non una voce che naviga a mano`,
+    );
+  }
   await menu.close();
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);

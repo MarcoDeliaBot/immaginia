@@ -5,6 +5,14 @@ import { Flag, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/lib/i18n";
+import { enSupport } from "@/lib/i18n/en-support";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Vedi `support-client.tsx`: le stringhe dell'assistenza stanno fuori dal
+// pacchetto iniziale, e ogni superficie che le mostra le registra all'import.
+// Registrarle in un posto solo lascerebbe questo modulo con le chiavi grezze
+// quando lo si apre senza essere passati dalla pagina Assistenza.
+registraDizionarioExtra(enSupport);
 
 export const ReportDialog = ({
   open,

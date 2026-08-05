@@ -10,6 +10,50 @@
 
 ---
 
+## 5 agosto 2026 (settimo blocco) — Premi e Impostazioni sotto l'avatar
+
+Marco: «ora fai la voce 51 e 52». Fatte. Il pezzo che vale la pena rileggere non
+sono le due voci: è che **il budget ha bocciato la prima versione** e la
+correzione ha lasciato il progetto meglio di come l'ha trovato.
+
+### Le due voci
+
+Fuori da `DEST` in `sidebar-routes.tsx` (il gruppo `IN_FONDO` scende da quattro
+voci a due), dentro `user-menu-analytics.tsx` come **collegamenti veri**
+(`asChild` + `<Link>`). Le montano le due testate della Dashboard passando
+`VociMenuDashboard` a `extra`: **mai dentro `user-button.tsx`**, che è montato
+anche nella testata dell'editor. Zero chiavi di traduzione nuove.
+
+### ⚠️ Il budget, e le due ipotesi misurate
+
+Prima versione: **423.695 / 423.500**, 195 byte oltre.
+
+- Ipotesi 1 (**sbagliata**): il costo è il confine di modulo del file nuovo.
+  Unendo tutto al modulo esistente: **423.695, identico al byte**.
+- Ipotesi 2 (**giusta**): è l'icona `Gift`, **335 byte**, in un chunk condiviso
+  che l'editor scarica. `Settings` no — era già nel grafo.
+
+Nessuna delle due l'ho dedotta: due build, due misure.
+
+**Pagato invece che alzato il tetto** (regola della release 40, e divieto
+esplicito di Marco del 4/8): estratte le 29 chiavi di `support.*` in
+`en-support.ts`, un pezzo della voce 32. **Margine da 140 a 1.042 byte.**
+
+### Il controllo nuovo, e il suo collaudo
+
+`check-quality-budgets.mjs` adesso pretende che chi usa le chiavi di un
+`en-*.ts` ne registri il modulo. ⚠️ **La prima stesura accusava quattro file
+giusti** (importati solo da chi registra): la registrazione è **transitiva**, e
+ora si calcola a punto fisso sul grafo degli import. Collaudato togliendo la
+registrazione da `report-dialog.tsx`: rosso, col nome del file; rimessa: verde.
+
+### Prove
+
+`tsc` · `lint` · budget · `test-analytics-mie` **22/22** ·
+`test-mobile-recovery` **205/205** · `test-support-collaboration` **11/11**.
+
+---
+
 ## 5 agosto 2026 (sesto blocco) — La carta stampabile, e due residui della riconciliazione
 
 Marco ha segnalato [incompetech.com/graphpaper](https://incompetech.com/graphpaper/):

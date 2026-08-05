@@ -2540,8 +2540,6 @@ const CODA_CANONICA = [
   // paga due volte il budget e due volte l'aggiornamento delle prove, e un
   // rilascio parziale lascia la barra del telefono con un posto vuoto in una
   // griglia a cinque colonne. Il vincolo e' scritto per esteso in ROADMAP.md.
-  { voce: 51, nome: "impostazioni sotto l'avatar", stato: "Impostazioni nel menu dell'avatar", pubblica: "Impostazioni nel menu dell'avatar" },
-  { voce: 52, nome: "premi sotto l'avatar", stato: "Premi nel menu dell'avatar", pubblica: "Premi nel menu dell'avatar" },
   // ⚠️ 53 E 54 STANNO FUORI DALLA PAGINA PUBBLICA, e non e' pigrizia.
   // La 53 e' una deliberazione legale in corso: annunciare «stiamo valutando se
   // registrare il marchio» dice a chiunque legga che oggi **non** e' registrato,
@@ -2908,6 +2906,13 @@ const CHIUSE = [
   // Il changelog ospita le consegne senza numero, e un controllo derivato dalle
   // sezioni datate pretende che ognuna dichiari se viene annunciata.
   { nome: "changelog senza numero (4/8)", frase: "esce senza un numero di versione" },
+  // ── 5/8: le due voci di menu spostate sotto l'avatar (51 e 52) ───────────
+  // Se una di queste frasi ricompare in una coda, quella coda promette un
+  // lavoro fatto il 5 agosto. Le voci erano `pubblica: null` — spostare una
+  // voce di menu non e' una notizia per chi usa Immaginia — quindi qui basta
+  // sorvegliare `docs/STATO.html`.
+  { nome: "«Impostazioni» sotto l'avatar (5/8)", frase: "Impostazioni nel menu dell'avatar" },
+  { nome: "«Premi» sotto l'avatar (5/8)", frase: "Premi nel menu dell'avatar" },
 ];
 for (const voce of CHIUSE) {
   check(

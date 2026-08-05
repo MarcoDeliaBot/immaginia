@@ -27,6 +27,94 @@ const count = (pattern) => source.match(pattern)?.length ?? 0;
 const lines = (relativePath) =>
   readFileSync(path.join(root, relativePath), "utf8").split(/\r?\n/).length;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// OGNI PEZZO DI DIZIONARIO ESTRATTO È REGISTRATO DA CHI LO USA (5/8, voce 32)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── PERCHÉ ESISTE ──
+// La voce 32 toglie da `en.ts` le chiavi delle superfici che l'editor non
+// mostra mai: `en-video.ts` il 4/8, `en-support.ts` il 5/8, e restano 25 gruppi
+// dello stesso ordine. Il meccanismo è semplice e ha un solo modo di rompersi,
+// **silenzioso**: se una superficie usa una chiave estratta senza importare il
+// suo modulo, `t()` non la trova e mostra **la chiave grezza** — cioè
+// `support.title` al posto di «Assistenza». Non è un errore, non è un rosso:
+// è testo sbagliato sullo schermo di qualcuno.
+//
+// Nessun controllo lo impediva. Il 5/8 l'ho verificato **a mano** dopo aver
+// estratto `support.*`, ed è andata bene — ma «a mano» vale per una volta, e
+// questo lavoro va ripetuto venticinque volte. Un invariante che dipende dal
+// fatto che qualcuno si ricordi non è un invariante.
+//
+// ── COSA CONTROLLA ──
+// Per ogni `src/lib/i18n/en-*.ts`: chiunque usi una delle sue chiavi deve anche
+// registrarne il modulo. Si guardano i file di prodotto, non i dizionari
+// tradotti (quelli le chiavi DEVONO averle tutte: è il vincolo che regge le
+// traduzioni, e non c'entra col caricamento).
+//
+// ⚠️ E dichiara anche le chiavi costruite a runtime (`` `support.${x}` ``):
+// quelle sfuggono a qualunque analisi statica, quindi il controllo non può
+// promettere di vederle. Dirlo è meglio che lasciar credere il contrario.
+{
+  const dirI18n = path.join(root, "src", "lib", "i18n");
+  const pezzi = readdirSync(dirI18n).filter((f) => /^en-.+\.ts$/.test(f));
+  const prodotto = sourceFiles.filter((f) => !f.includes(path.join("src", "lib", "i18n")));
+  for (const file of pezzi) {
+    const modulo = file.replace(/\.ts$/, "");
+    const testo = readFileSync(path.join(dirI18n, file), "utf8");
+    const prefissi = [
+      ...new Set([...testo.matchAll(/^\s*"([a-zA-Z0-9]+)\./gm)].map((m) => m[1])),
+    ];
+    // ⚠️ LA REGISTRAZIONE È TRANSITIVA, e la prima stesura di questo controllo
+    // non lo sapeva: pretendeva che OGNI file registrasse, e accusava quattro
+    // file dello Studio Video che sono importati **solo** da `app/video/page.tsx`
+    // — cioè da chi registra. Sarebbe stato un rosso che manda a «correggere»
+    // codice giusto, che è il difetto peggiore di un gate: non protegge niente e
+    // intanto insegna a ignorarlo.
+    //
+    // La regola vera: un file è **coperto** se registra lui, oppure se ogni file
+    // che lo importa è coperto. Si calcola a punto fisso sul grafo degli import.
+    // Chi usa le chiavi senza essere coperto — tipicamente una superficie nuova
+    // che nessuno ha collegato — resta rosso, ed è il caso per cui esiste.
+    const registra = (s) => s.includes(`i18n/${modulo}`);
+    const testi = new Map(prodotto.map((f) => [f, readFileSync(f, "utf8")]));
+    const nome = (f) => path.basename(f).replace(/\.(ts|tsx)$/, "");
+    const importatori = new Map(prodotto.map((f) => [f, []]));
+    for (const [f, s] of testi) {
+      for (const g of prodotto) {
+        if (g !== f && new RegExp(`from\\s+"[^"]*/${nome(g)}"`).test(s)) importatori.get(g).push(f);
+      }
+    }
+    const coperto = new Set(prodotto.filter((f) => registra(testi.get(f))));
+    for (let giro = 0; giro < 12; giro += 1) {
+      const prima = coperto.size;
+      for (const f of prodotto) {
+        const imp = importatori.get(f);
+        if (!coperto.has(f) && imp.length > 0 && imp.every((i) => coperto.has(i))) coperto.add(f);
+      }
+      if (coperto.size === prima) break;
+    }
+    const usaSenzaRegistrare = prodotto.filter(
+      (f) =>
+        prefissi.some((p) => new RegExp(`["\`]${p}\\.`).test(testi.get(f))) && !coperto.has(f),
+    );
+    check(
+      `pezzi di dizionario: chi usa «${prefissi.join(", ")}» registra ${modulo}`,
+      usaSenzaRegistrare.length,
+      0,
+      usaSenzaRegistrare.length ? ` (${usaSenzaRegistrare.map((f) => path.relative(root, f)).join(", ")})` : "",
+    );
+  }
+  // Un pezzo che nessuno registra è peso morto **e** chiavi grezze garantite.
+  for (const file of pezzi) {
+    const modulo = file.replace(/\.ts$/, "");
+    const registrano = prodotto.filter((f) =>
+      readFileSync(f, "utf8").includes(`registraDizionarioExtra`) &&
+      readFileSync(f, "utf8").includes(`i18n/${modulo}`),
+    ).length;
+    check(`pezzi di dizionario: ${modulo} è registrato da almeno una superficie`, registrano >= 1 ? 0 : 1, 0);
+  }
+}
+
 // 238 dal 26/7 (settimo split): la scomposizione in livelli è uscita
 // **tipizzata** in `editor-decompose.ts`, non solo spostata. Il tetto scende
 // insieme al debito, come per le dimensioni dei file: un numero che si alza e

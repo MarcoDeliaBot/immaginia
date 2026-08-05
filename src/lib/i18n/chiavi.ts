@@ -18,6 +18,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import type { en } from "./en";
 import type { enVideo } from "./en-video";
+import type { enSupport } from "./en-support";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
-export type TranslationKey = keyof typeof en | keyof typeof enVideo;
+export type TranslationKey =
+  | keyof typeof en
+  | keyof typeof enVideo
+  | keyof typeof enSupport;

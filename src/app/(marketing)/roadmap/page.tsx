@@ -20,6 +20,10 @@ const UPDATED_AT = "3 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // ── 5 agosto: le due voci di menu chieste da Marco, consegnate lo stesso
+  // giorno. Sono uscite da `planned` nello stesso commit: una pagina che
+  // promette in fondo ciò che dichiara disponibile in cima si smentisce da sola.
+  "«Premi» e «Impostazioni» sono passate dalla barra laterale al menu sotto il tuo avatar, accanto ad Analytics: la barra serve a creare, quel menu serve alle cose tue. Sono collegamenti veri, quindi puoi aprirli in una scheda nuova",
   "Google Analytics: adesso sappiamo quali pagine servono davvero. Come per la pubblicita', non viene caricato finche' non dici di si', e se non scegli la risposta e' no — e si spegne da un campo nel pannello",
   // ── 3 agosto: le due voci chiuse in blocco, chieste da Marco il 2/8.
   "Analytics adesso sta nel menu del tuo avatar, dove cerchi le cose tue, invece che nella barra laterale: e' un collegamento vero, quindi puoi anche aprirlo in una scheda nuova",
@@ -557,14 +561,12 @@ const planned = [
     title: "Chiedere una critica dalla pagina pubblica",
     text: "Con avviso a chi risponde. Oggi si puo' fare solo da dentro l'editor.",
   },
-  {
-    title: "Impostazioni nel menu dell'avatar",
-    text: "Oggi stanno nella barra laterale, insieme alle destinazioni di lavoro. Il loro posto e' il menu sotto l'avatar, dove si cercano le proprie cose.",
-  },
-  {
-    title: "Premi nel menu dell'avatar",
-    text: "Stessa ragione delle Impostazioni: i premi sono un fatto del tuo account, non una destinazione di lavoro.",
-  },
+  // ⚠️ «Impostazioni» e «Premi» nel menu dell'avatar erano QUI, fra le cose
+  // pianificate, e il 5/8 sono state **consegnate**: sono uscite di qui ed
+  // entrate fra le cose disponibili, in cima a questa pagina. Lasciarle qui
+  // avrebbe fatto promettere alla pagina, in produzione, una cosa che si può
+  // già usare — il difetto che la release 73 esiste per aver chiuso, e che il
+  // 2/8 è stato vivo per due release sul voto della roadmap.
   {
     title: "Che si veda che Immaginia sta lavorando",
     text: "Quando togli lo sfondo o migliori una foto ci vogliono alcuni secondi, e oggi non si capisce se il comando e' arrivato. L'immagine su cui stiamo lavorando si attenuera' e una luce morbida la attraversera', con scritto che cosa sta succedendo. Il resto dell'editor resta tuo.",
