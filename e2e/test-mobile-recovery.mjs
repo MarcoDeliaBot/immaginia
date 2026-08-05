@@ -231,10 +231,15 @@ await context.route("**/api/collaboration/projects/mobile-project**", (route) =>
   }),
 );
 
+// 375 e 414 sono i due formati su cui Marco ha fotografato il difetto della
+// barra (5/8). Gli altri restano: 390 e 430 proteggono gli overflow globali del
+// 23/7, landscape e tablet i due punti di rottura del layout a colonne.
 const viewports = [
   { width: 320, height: 700, label: "320px" },
   { width: 360, height: 740, label: "360px" },
+  { width: 375, height: 667, label: "375px" },
   { width: 390, height: 844, label: "390px" },
+  { width: 414, height: 896, label: "414px" },
   { width: 430, height: 860, label: "430px" },
   { width: 667, height: 375, label: "landscape" },
   { width: 768, height: 1024, label: "tablet" },
@@ -438,6 +443,284 @@ console.log("\n— Messaggi —");
     .then(() => true)
     .catch(() => false);
   check(listBack, "Messaggi 320px: ritorno all'elenco funzionante");
+  await page.close();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA NAVIGAZIONE DELLA DASHBOARD (5/8) — la prova che mancava.
+//
+// Il difetto l'ha visto Marco dal telefono, non un gate: tredici voci da 52 px
+// schiacciate in uno schermo da 320, l'ultima fuori dal bordo. Le prove qui
+// sopra guardavano il **rettangolo dell'aside** e restavano verdi mentre le
+// voci dentro erano tagliate. Questa misura OGNI FIGLIO, non il contenitore.
+//
+// ⚠️ E gira su `/dev/dashboard-vera`, non su `/dev/dashboard-preview`: il
+// secondo non eredita il layout `(dashboard)`, quindi non ha né testata né
+// barra — cioè proprio le due superfici che davano problemi. La sessione la dà
+// un `SessionProvider` annidato dentro l'anteprima, perché intercettare
+// `**/api/auth/session**` non fa niente (CLAUDE.md, misurato il 3/8: il layout
+// radice risolve la sessione sul server e il client non la chiede a nessuno).
+// ─────────────────────────────────────────────────────────────────────────────
+console.log("\n— Navigazione della Dashboard —");
+{
+  const NAV = [
+    { width: 320, height: 568, label: "320px" },
+    { width: 360, height: 640, label: "360px" },
+    { width: 375, height: 667, label: "375px" },
+    { width: 414, height: 896, label: "414px" },
+  ];
+  const PRIMARIE = ["/dashboard", "/modelli", "/genera-immagini", "/brand-kit"];
+  const PREVIEW = `${BASE_URL}/dev/dashboard-vera`;
+
+  const page = await context.newPage();
+  await page.goto(PREVIEW, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  // Il marcatore dell'anteprima autenticata: se mancasse saremmo finiti sul
+  // login, e ogni misura successiva direbbe «nessun difetto» perché non c'è
+  // niente da misurare. Qui la prova fallisce invece di mentire.
+  await page.waitForSelector('[data-testid="dashboard-autenticata"]', { timeout: 45_000 });
+
+  const apriAltro = async () => {
+    await page.getByTestId("nav-altro").click();
+    await page.waitForSelector('[data-testid="nav-pannello"]', { timeout: 10_000 });
+  };
+
+  for (const vp of NAV) {
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(180);
+
+    const chiusa = await page.evaluate(() => {
+      const barra = document.querySelector('[data-testid="nav-barra"]');
+      const aside = document.querySelector('[data-testid="dashboard-mobile-nav"]');
+      const figli = [...barra.children];
+      const vw = window.innerWidth;
+      return {
+        figli: figli.length,
+        href: figli.map((e) => (e.tagName === "A" ? e.getAttribute("href") : null)),
+        ultimo: figli.at(-1)?.getAttribute("data-testid"),
+        ultimoTag: figli.at(-1)?.tagName,
+        // ⚠️ ogni figlio, non il rettangolo che li contiene
+        fuori: figli.filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.left < -1 || r.right > vw + 1;
+        }).length,
+        piccoli: figli
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.height < 44 || r.width < 44).length,
+        aside: Math.round(aside.getBoundingClientRect().height),
+      };
+    });
+    check(chiusa.figli === 5, `Nav ${vp.label}: la barra ha cinque figli diretti (${chiusa.figli})`);
+    check(
+      JSON.stringify(chiusa.href.slice(0, 4)) === JSON.stringify(PRIMARIE),
+      `Nav ${vp.label}: le quattro destinazioni principali sono quelle attese (${chiusa.href.slice(0, 4).join(" ")})`,
+    );
+    check(
+      chiusa.ultimoTag === "BUTTON" && chiusa.ultimo === "nav-altro",
+      `Nav ${vp.label}: il quinto figlio è il pulsante «Altro» (${chiusa.ultimoTag})`,
+    );
+    check(chiusa.fuori === 0, `Nav ${vp.label}: nessuna voce esce dal viewport (${chiusa.fuori})`);
+    check(chiusa.piccoli === 0, `Nav ${vp.label}: ogni comando della barra è almeno 44×44 (sotto: ${chiusa.piccoli})`);
+
+    await apriAltro();
+    const aperto = await page.evaluate(() => {
+      const pan = document.querySelector('[data-testid="nav-pannello"]');
+      const aside = document.querySelector('[data-testid="dashboard-mobile-nav"]');
+      const vw = window.innerWidth;
+      const href = [...pan.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"));
+      const comandi = [...pan.querySelectorAll("a[href],button")];
+      return {
+        doppi: href.filter((h, i) => href.indexOf(h) !== i),
+        support: href.includes("/support"),
+        fuori: comandi.filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.left < -1 || r.right > vw + 1;
+        }).length,
+        piccoli: comandi
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.height < 44 || r.width < 44).length,
+        scorre: pan.scrollWidth > pan.clientWidth + 1,
+        feedback: document.querySelector('[data-testid="nav-feedback"]')?.tagName,
+        upgrade: document.querySelector('[data-testid="nav-upgrade"]')?.tagName,
+        aside: Math.round(aside.getBoundingClientRect().height),
+      };
+    });
+    check(
+      aperto.doppi.length === 0,
+      `Nav ${vp.label}: nessuna destinazione doppia nel pannello (${aperto.doppi.join(", ") || "nessuna"})`,
+    );
+    check(aperto.support, `Nav ${vp.label}: la voce Assistenza è raggiungibile dal pannello`);
+    check(aperto.fuori === 0, `Nav ${vp.label}: nessuna voce del pannello esce dal viewport`);
+    check(aperto.piccoli === 0, `Nav ${vp.label}: ogni comando del pannello è almeno 44×44 (sotto: ${aperto.piccoli})`);
+    check(!aperto.scorre, `Nav ${vp.label}: il pannello non scorre in orizzontale`);
+    // ⚠️ Feedback e «Passa a Pro» sono AZIONI: erano resi con `href={pathname}`,
+    // cioè collegamenti alla pagina in cui sei già — che un lettore di schermo
+    // annuncia come tali. Upgrade compare solo col paywall attivo.
+    check(aperto.feedback === "BUTTON", `Nav ${vp.label}: Feedback è un pulsante, non un link (${aperto.feedback})`);
+    check(
+      aperto.upgrade === undefined || aperto.upgrade === "BUTTON",
+      `Nav ${vp.label}: «Passa a Pro», quando c'è, è un pulsante (${aperto.upgrade ?? "assente"})`,
+    );
+    // ⚠️ Il pannello sta SOPRA la barra (`bottom: 100%`), non dentro: se
+    // l'altezza dell'aside cambiasse, il banner dei cookie tornerebbe coperto —
+    // la formula `72px + safe-area` in `globals.css` dipende da questo numero.
+    check(
+      chiusa.aside === aperto.aside && aperto.aside === 72,
+      `Nav ${vp.label}: l'aside resta 72 px con il pannello aperto (${chiusa.aside} → ${aperto.aside})`,
+    );
+
+    await page.keyboard.press("Escape");
+    await page.waitForSelector('[data-testid="nav-pannello"]', { state: "detached", timeout: 5_000 });
+    check(true, `Nav ${vp.label}: Escape chiude il pannello`);
+  }
+
+  // ── APERTURA, FOCUS, RITORNO DEL FOCUS ────────────────────────────────────
+  await page.setViewportSize({ width: 375, height: 667 });
+  await apriAltro();
+  const focusDentro = await page.evaluate(() => {
+    const pan = document.querySelector('[data-testid="nav-pannello"]');
+    return pan.contains(document.activeElement) && document.activeElement === pan.querySelector("a,button");
+  });
+  check(focusDentro, "Nav: all'apertura il focus entra sulla prima voce del pannello");
+  await page.keyboard.press("Escape");
+  await page.waitForSelector('[data-testid="nav-pannello"]', { state: "detached" });
+  const focusTornato = await page.evaluate(
+    () => document.activeElement?.getAttribute("data-testid") === "nav-altro",
+  );
+  check(focusTornato, "Nav: dopo Escape il focus torna su «Altro»");
+
+  // ── CHIUSURA DOPO UN CLIC, E STATO DEL CESTINO ────────────────────────────
+  // ⚠️ PERCHÉ LA NAVIGAZIONE VA BLOCCATA.
+  // Le voci puntano alle rotte VERE (`/dashboard`, `/support`): da qui il clic
+  // porterebbe fuori dall'anteprima e, senza sessione lato server, al login. Il
+  // pannello sparirebbe insieme a tutta la barra e «il pannello si è chiuso»
+  // diventerebbe verde per il motivo sbagliato — il difetto che CLAUDE.md
+  // descrive come peggiore di una prova mancante.
+  // Un ascoltatore in fase di cattura annulla la navigazione: `Link` di Next
+  // controlla `defaultPrevented` DOPO aver chiamato l'`onClick` del componente,
+  // quindi il gestore del prodotto gira per davvero e la pagina resta qui.
+  await page.evaluate(() =>
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a[href]")) e.preventDefault();
+    }, true),
+  );
+  // ⚠️ IL CESTINO SI MISURA A PANNELLO APERTO, ed è il motivo per cui questa
+  // funzione lo apre e lo richiude ogni volta: il Cestino è una voce
+  // SECONDARIA, quindi nel DOM esiste solo mentre il pannello è aperto —
+  // misurato, non dedotto. Leggerlo a pannello chiuso non dà «non attivo», dà
+  // «elemento assente»: una prova costruita così sarebbe rossa per il motivo
+  // sbagliato oggi, e verde per il motivo sbagliato il giorno che l'attivo si
+  // rompe davvero.
+  const cestinoAttivo = async () => {
+    await apriAltro();
+    const stato = await page.evaluate(() => {
+      const el = document.querySelector('.nav-mobile [data-testid="sidebar-trash"]');
+      return el ? /violet-700|violet-100/.test(el.innerHTML + el.className) : null;
+    });
+    await page.keyboard.press("Escape");
+    await page.waitForSelector('[data-testid="nav-pannello"]', { state: "detached", timeout: 5_000 });
+    return stato;
+  };
+
+  await apriAltro();
+  await page.click('.nav-mobile [data-testid="sidebar-trash"]');
+  await page.waitForSelector('[data-testid="nav-pannello"]', { state: "detached", timeout: 5_000 });
+  check(true, "Nav: una destinazione secondaria chiude il pannello");
+  check(await cestinoAttivo(), "Nav: il Cestino diventa attivo al clic");
+
+  await apriAltro();
+  await page.click('[data-testid="nav-barra"] a[href="/dashboard"]');
+  await page.waitForSelector('[data-testid="nav-pannello"]', { state: "detached", timeout: 5_000 });
+  check(true, "Nav: una destinazione primaria chiude il pannello");
+  check((await cestinoAttivo()) === false, "Nav: tornando alla Home il Cestino si disattiva");
+
+  // ── AVANTI E INDIETRO DEL BROWSER ─────────────────────────────────────────
+  // ⚠️ `usePathname()` NON cambia quando cambia solo la query, e `pushState`
+  // non emette `popstate`. Lo stato al clic lo decide il gestore (sopra); qui
+  // si prova l'altra metà: l'ascoltatore di `popstate`, che è l'unica cosa che
+  // rimette a posto il Cestino quando si usa il pulsante indietro.
+  await page.evaluate(() => history.pushState({}, "", "?cestino=1"));
+  await page.goBack();
+  await page.waitForFunction(() => !location.search.includes("cestino"), undefined, { timeout: 5_000 });
+  check((await cestinoAttivo()) === false, "Nav: «indietro» del browser ripristina lo stato senza Cestino");
+  await page.goForward();
+  await page.waitForFunction(() => location.search.includes("cestino"), undefined, { timeout: 5_000 });
+  check(await cestinoAttivo(), "Nav: «avanti» del browser rimette il Cestino attivo");
+
+  // ── IL BANNER DEI COOKIE CONVIVE CON IL PANNELLO ──────────────────────────
+  // ⚠️ In locale il banner vero NON compare quando non è configurato alcun
+  // pixel, ed è giusto così: la logica del consenso la protegge già
+  // `smoke-consenso-landing.mjs`. Qui serve solo la GEOMETRIA — che il CSS di
+  // convivenza (`body:has(...) .consenso-banner { bottom: 72px + safe-area }`)
+  // sollevi il banner sopra la barra. Un elemento sintetico con la stessa
+  // classe misura esattamente quello, e viene tolto subito dopo.
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.evaluate(() => {
+    const b = document.createElement("div");
+    b.id = "banner-sintetico";
+    b.className = "consenso-banner fixed inset-x-0 bottom-0 z-[80] bg-white p-4";
+    b.innerHTML = '<button id="b-rifiuta">Rifiuta</button> <button id="b-accetta">Accetta</button>';
+    document.body.appendChild(b);
+  });
+  await apriAltro();
+  const banner = await page.evaluate(() => {
+    const b = document.getElementById("banner-sintetico");
+    const barra = document.querySelector('[data-testid="nav-barra"]');
+    const cliccabile = (id) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      const sopra = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return sopra?.id === id;
+    };
+    return {
+      sollevato: Math.round(barra.getBoundingClientRect().top - b.getBoundingClientRect().bottom),
+      rifiuta: cliccabile("b-rifiuta"),
+      accetta: cliccabile("b-accetta"),
+    };
+  });
+  check(banner.sollevato >= 0, `Nav: il banner del consenso sta sopra la barra (${banner.sollevato} px di distacco)`);
+  check(banner.rifiuta && banner.accetta, "Nav: col pannello aperto «Rifiuta» e «Accetta» restano cliccabili");
+  await page.evaluate(() => document.getElementById("banner-sintetico")?.remove());
+
+  // ── DESKTOP ───────────────────────────────────────────────────────────────
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(250);
+  const desk = await page.evaluate(() => {
+    const vedi = (el) => Boolean(el && el.getBoundingClientRect().width > 2);
+    const ordine = [...document.querySelectorAll(".nav-desktop-bottom > *")]
+      .map((e) => {
+        const a = e.querySelector("a[href]") || (e.tagName === "A" ? e : null);
+        const id = e.getAttribute("data-testid") || e.querySelector("[data-testid]")?.getAttribute("data-testid");
+        return id || a?.getAttribute("href") || e.tagName.toLowerCase();
+      });
+    return {
+      mobileVisibile: vedi(document.querySelector(".nav-mobile")),
+      altro: vedi(document.querySelector('[data-testid="nav-altro"]')),
+      feedback: document.querySelector('.nav-desktop [data-testid="sidebar-feedback"]')?.tagName,
+      upgrade: document.querySelector('.nav-desktop [data-testid="sidebar-upgrade"]')?.tagName,
+      cestino: Boolean(document.querySelector('.nav-desktop [data-testid="sidebar-trash"]')),
+      ordine,
+    };
+  });
+  check(!desk.mobileVisibile, "Desktop 1440px: la navigazione mobile non è visibile");
+  check(!desk.altro, "Desktop 1440px: il pulsante «Altro» non compare");
+  check(desk.feedback === "BUTTON", `Desktop 1440px: Feedback è un pulsante (${desk.feedback})`);
+  check(
+    desk.upgrade === undefined || desk.upgrade === "BUTTON",
+    `Desktop 1440px: «Passa a Pro», quando c'è, è un pulsante (${desk.upgrade ?? "assente"})`,
+  );
+  // ⚠️ `sidebar-trash` esiste in DUE punti del DOM, e non è un duplicato: mobile
+  // e desktop sono superfici alternative, mai visibili insieme. Per questo ogni
+  // selettore qui è qualificato con `.nav-mobile` o `.nav-desktop`.
+  check(desk.cestino, "Desktop 1440px: il Cestino resta nella barra laterale");
+  // ⚠️ Il gruppo in fondo esiste dal 19/7 e il refactoring del 5/8 l'aveva
+  // appiattito: Studio Video, Bacheca, Premi e Account devono SCENDERE, non
+  // sparire. L'ordine visivo è parte del contratto.
+  const ATTESO = ["/video", "/board", "/premi", "/account", "promo", "sidebar-feedback", "/support", "sidebar-toggle"];
+  const letto = desk.ordine.map((v) => (v === "sidebar-promo" ? "promo" : v));
+  check(
+    JSON.stringify(letto) === JSON.stringify(ATTESO),
+    `Desktop 1440px: ordine del gruppo inferiore (${letto.join(" → ")})`,
+  );
+
   await page.close();
 }
 

@@ -1,13 +1,22 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TUTTE LE SCHERMATE DELLA DASHBOARD, AUTENTICATE E PROVABILI (4/8).
+// IL LAYOUT CONDIVISO DELLA DASHBOARD, AUTENTICATO E PROVABILE (4/8).
+//
+// ── CHE COSA È DAVVERO, DETTO SENZA GONFIARLO ──
+// Anteprima autenticata del **layout condiviso** attraverso undici varianti.
+// Solo il contenuto esplicitamente montato è reale; le altre varianti
+// verificano sessione, testata, barra laterale e area del contenuto.
+//
+// ⚠️ La prima versione di questo commento diceva «tutte le schermate,
+// provabili» e «si monta il componente vero della schermata chiesta»: falso
+// per dieci varianti su undici. Una descrizione gonfiata di uno strumento di
+// verifica è un difetto suo: fa credere coperto ciò che non lo è, e chi
+// riprende il lavoro smette di cercare la prova che manca.
 //
 // ── PERCHÉ UNA ROTTA SOLA CON UN PARAMETRO ──
-// Le schermate sono undici. Undici pagine di anteprima sarebbero undici copie
-// da tenere allineate, cioè il difetto dei due cataloghi di icone moltiplicato
-// per undici. Qui c'è **un** involucro — layout vero, sessione finta — e dentro
-// si monta il **componente vero** della schermata chiesta.
+// Undici pagine di anteprima sarebbero undici copie da tenere allineate, cioè
+// il difetto dei due cataloghi di icone moltiplicato per undici.
 //
 // ⚠️ NIENTE INTERFACCE RIDISEGNATE. Se una schermata comparisse qui con del
 // markup scritto apposta, la prova guarderebbe una copia e resterebbe verde
@@ -45,13 +54,14 @@ const PROGETTO = {
 };
 
 /**
- * Le schermate montabili.
+ * Le undici varianti richiamabili.
  *
- * ⚠️ Alcune non sono qui, e va detto invece di far finta: i loro componenti
- * pretendono dati che arrivano dal server (elenchi, conteggi, permessi) e
- * inventarli qui vorrebbe dire provare un caso che non succede. Per quelle la
- * verifica resta l'involucro — testata, barra, spazio del contenuto — che è
- * esattamente ciò che dava problemi su telefono.
+ * ⚠️ **Una sola monta contenuto reale** (`home`, con `ResumeCard`). Le altre
+ * dieci provano l'involucro: sessione, testata, barra laterale, area del
+ * contenuto. Va detto invece di far finta — i loro componenti pretendono dati
+ * che arrivano dal server (elenchi, conteggi, permessi) e inventarli qui
+ * vorrebbe dire provare un caso che non succede. L'involucro, però, è
+ * esattamente ciò che dava problemi su telefono: è la parte che serviva.
  */
 const SCHERMATE = ["home", "progetti", "template", "ai-studio", "brand-kit",
   "pubblica", "comunita", "account", "bacheca", "analytics", "attivita"] as const;
