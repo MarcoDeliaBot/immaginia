@@ -231,7 +231,7 @@ html {
    459 byte su un margine di poche centinaia. Sono regole coerenti e riusate da
    più elementi, non peso nascosto altrove.
    ───────────────────────────────────────────────────────────────────────────── */
-.nav-box { display: contents; }
+.nav-mobile { display: contents; }
 .nav-punti { font-size: 18px; line-height: 1; }
 .nav-barra {
   display: grid;
@@ -240,24 +240,23 @@ html {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
 }
-.nav-altro-summary {
-  order: 2;
-  grid-column-start: 5;
-  grid-row-start: 1;
+/* Il pulsante «Altro»: quinto figlio DIRETTO della griglia, non un fratello
+   esterno — con `<details>` non poteva esserlo, ed era il difetto. */
+.nav-altro, .nav-azione {
   display: flex;
-  height: 72px;
+  min-height: 56px;
   min-width: 0;
   cursor: pointer;
-  list-style: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
+  overflow: hidden;
+  border-radius: 8px;
   font-size: 10px;
   font-weight: 500;
   color: hsl(var(--muted-foreground));
 }
-.nav-altro-summary::-webkit-details-marker { display: none; }
 .nav-altro-testo {
   width: 100%;
   overflow: hidden;
@@ -266,8 +265,8 @@ html {
   text-align: center;
   padding: 0 2px;
 }
-/* ⚠️ `absolute` SOPRA la barra: l'`aside` resta di 72px qualunque cosa accada
-   qui dentro — era il difetto che faceva saltare il layout della pagina. */
+/* ⚠️ `absolute` sopra la barra: l'`aside` è `fixed`, quindi è già un riferimento
+   valido — non serve `relative`, che con `fixed` era in conflitto. */
 .nav-pannello {
   position: absolute;
   inset-inline: 0;
@@ -288,6 +287,6 @@ html {
 }
 .nav-desktop { display: none; }
 @media (min-width: 1024px) {
-  .nav-box, .nav-barra { display: none; }
+  .nav-mobile { display: none; }
   .nav-desktop { display: flex; min-width: 0; flex: 1 1 0%; min-height: 0; flex-direction: column; }
 }

@@ -69,7 +69,7 @@ export const Sidebar = () => {
       data-testid="dashboard-mobile-nav"
       data-expanded={expanded ? "1" : "0"}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] relative min-w-0 border-t bg-muted/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:fixed lg:left-0 lg:top-[72px] lg:h-[calc(100dvh-72px)] lg:flex-col lg:border-r lg:border-t-0 lg:bg-muted lg:pb-0",
+        "fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] min-w-0 border-t bg-muted/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:fixed lg:left-0 lg:top-[72px] lg:h-[calc(100dvh-72px)] lg:flex-col lg:border-r lg:border-t-0 lg:bg-muted lg:pb-0",
         expanded ? "lg:w-[196px]" : "lg:w-[76px]",
       )}
     >
@@ -80,32 +80,7 @@ export const Sidebar = () => {
           direttamente da «Home».
           L'interruttore non e' sparito: e' sceso in fondo, sotto Impostazioni,
           dove non compete con l'identita' del prodotto. */}
-      {/* ── TELEFONO: DUE CONTENITORI, NON UNO (5/8) ──────────────────────
-          Per tre giri ho provato a far convivere la fila che scorre e la
-          griglia che va a capo nello stesso `div`: ogni volta una vinceva
-          sull'altra — barra a 802px, l'ultima voce a 382px su 320 di schermo.
-          Non era un selettore da aggiustare: erano due impaginazioni
-          incompatibili chieste allo stesso elemento.
-
-          `<details>` invece di stato React: apertura e chiusura le fa il
-          browser. Le classi stanno in `globals.css` perché le stringhe Tailwind
-          pesano nel bundle JavaScript, e qui il margine è di poche centinaia
-          di byte. */}
-      <details className="nav-box">
-        <summary data-testid="nav-altro" className="nav-altro-summary">
-          <span className="nav-punti" aria-hidden>•••</span>
-          <span className="nav-altro-testo">{t("dash.nav.more")}</span>
-        </summary>
-        <div data-testid="nav-pannello" className="nav-pannello">
-          <SidebarRoutes expanded={expanded} onToggle={cambia} soloMobile="secondarie" />
-        </div>
-      </details>
-      <div data-testid="nav-barra" className="nav-barra">
-        <SidebarRoutes expanded={expanded} onToggle={cambia} soloMobile="principali" />
-      </div>
-      <div className="nav-desktop">
-        <SidebarRoutes expanded={expanded} onToggle={cambia} />
-      </div>
+      <SidebarRoutes expanded={expanded} onToggle={cambia} />
     </aside>
   );
 };

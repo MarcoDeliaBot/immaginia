@@ -49,8 +49,14 @@ import { SidebarItem } from "./sidebar-item";
 // ⚠️ «Progetti» NON è principale: punta a `/dashboard` come Home e non ha uno
 // stato attivo reale — due dei cinque posti del telefono per lo stesso
 // collegamento. Resta nel pannello finché non ha una pagina sua.
-const attiva = (m: string, x: string) =>
-  m[0] === "=" ? x === m.slice(1) : m[0] === "^" ? x.startsWith(m.slice(1)) : false;
+const attiva = (m: string, x: string, cestino: boolean) =>
+  m === "?cestino"
+    ? cestino
+    : m[0] === "="
+      ? x === m.slice(1) && !cestino
+      : m[0] === "^"
+        ? x.startsWith(m.slice(1))
+        : false;
 
 const DEST = [
   { id: "home", href: "/dashboard", icon: Home, k: "dash.home", p: true, m: "=/dashboard" },
@@ -64,22 +70,18 @@ const DEST = [
   { id: "board", href: "/board", icon: KanbanSquare, k: "board.title", m: "^/board" },
   { id: "premi", href: "/premi", icon: Gift, k: "premi.title", m: "^/premi" },
   { id: "account", href: "/account", icon: Settings, k: "dash.nav.settings", m: "^/account" },
-  { id: "cestino", href: "/dashboard?cestino=1", icon: Trash2, k: "dash.nav.trash", m: "" },
+  { id: "cestino", href: "/dashboard?cestino=1", icon: Trash2, k: "dash.nav.trash", m: "?cestino" },
+  { id: "support", href: "/support", icon: MessageCircleQuestion, k: "dash.support", m: "=/support" },
 ];
 
 export const SidebarRoutes = ({
   expanded,
   onToggle,
-  /** Quale fetta rendere sul telefono. Senza, rende tutto: è il desktop. */
-  soloMobile,
-}: {
-  expanded?: boolean;
-  onToggle?: () => void;
-  soloMobile?: "principali" | "secondarie";
-} = {}) => {
+}: { expanded?: boolean; onToggle?: () => void } = {}) => {
   const { t } = useI18n();
   const checkout = useCheckout();
   const { shouldBlock, isLoading, triggerPaywall } = usePaywall();
+  const [altroAperto, setAltroAperto] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const pathname = usePathname();
@@ -94,124 +96,102 @@ export const SidebarRoutes = ({
     return () => window.removeEventListener("popstate", leggi);
   }, [pathname]);
 
-  return (
-    // ── LA BARRA SCORRE, INVECE DI SPINGERE FUORI L'ULTIMA VOCE (30/7) ──
-    // Aggiungendo «Premi» il pulsante «Riduci» in fondo e' finito sotto il
-    // bordo dello schermo su finestre basse: visibile per il DOM, irraggiungibile
-    // per chi lo usa. Una prova l'ha trovato subito («element is outside of the
-    // viewport»), ed e' un difetto vero — non un test da allargare. In verticale
-    // l'elenco scorre da solo; la barra orizzontale del telefono resta com'era.
-    <div className="flex min-w-0 flex-1 items-stretch gap-0.5 overflow-x-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-1 lg:overflow-y-auto lg:px-3 lg:py-4">
-      {/* Passa a Pro: in icon-only diventa una corona (solo se free) */}
+
+  // ── UNA FUNZIONE, NESSUN WRAPPER (5/8) ──
+  // Restituisce gli elementi diretti: se qui ci fosse un `<div>`, la griglia a
+  // cinque colonne avrebbe un figlio solo — il difetto misurato ieri.
+  const rendi = (lista: typeof DEST, chiudi?: () => void) =>
+    lista.map((d) => (
+      <SidebarItem
+        key={d.id}
+        expanded={expanded}
+        href={d.href}
+        icon={d.icon}
+        label={t(d.k as never)}
+        badgeText={d.id === "ai" ? t("dash.nav.new") : undefined}
+        isActive={attiva(d.m, pathname, cestinoAperto)}
+        testId={d.id === "cestino" ? "sidebar-trash" : undefined}
+        onClick={chiudi}
+      />
+    ));
+
+  const primarie = DEST.filter((d) => d.p);
+  const secondarie = DEST.filter((d) => !d.p);
+  const chiudiAltro = () => setAltroAperto(false);
+
+  // ⚠️ «Passa a Pro» e Feedback NON sono destinazioni: erano resi con
+  // `href={pathname}`, cioè collegamenti alla pagina corrente. Adesso sono
+  // pulsanti veri, come devono essere.
+  const azioniMobili = (
+    <>
       {shouldBlock && !isLoading && (
-        <SidebarItem
-          expanded={expanded}
-          href={pathname}
-          icon={Crown}
-          label={t("dash.upgrade")}
-          accent
-          onClick={() => checkout.mutate()}
-        />
+        <button type="button" data-testid="nav-upgrade" onClick={() => { chiudiAltro(); triggerPaywall(); }} className="nav-azione">
+          <Crown className="size-5" aria-hidden />
+          <span className="nav-altro-testo">{t("dash.upgrade")}</span>
+        </button>
       )}
+      <button type="button" data-testid="nav-feedback" onClick={() => { chiudiAltro(); setFeedbackOpen(true); }} className="nav-azione">
+        <MessageSquareHeart className="size-5" aria-hidden />
+        <span className="nav-altro-testo">{t("feedback.title")}</span>
+      </button>
+    </>
+  );
 
-      {/* ── VOCI DEL RIFERIMENTO APPROVATO (27/7) ──────────────────────────
-          Marco le ha elencate tre volte, quindi ci sono tutte. Due però —
-          **Brand Kit** e **Analytics** — non hanno una pagina dietro: nessun
-          codice, nessuna rotta.
-          Sono mostrate **disattivate, con l'etichetta «PRESTO»**. La struttura
-          del menu è quella del riferimento; il clic non porta a un 404. Un
-          collegamento morto la prima volta sembra un guasto e la seconda
-          insegna a diffidare del menu intero — e questa è la terza volta che
-          quelle due voci vengono chieste, quindi mostrare la struttura senza
-          fingere la funzione è la lettura più fedele della richiesta.
-          Appena le pagine esistono si toglie `disabled` e basta. */}
-      {DEST.filter((d) =>
-        soloMobile === "principali" ? d.p : soloMobile === "secondarie" ? !d.p : true,
-      ).map((d) => (
-        <SidebarItem
-          key={d.id}
-          expanded={expanded}
-          href={d.href}
-          icon={d.icon}
-          label={t(d.k as never)}
-          badgeText={d.id === "ai" ? t("dash.nav.new") : undefined}
-          isActive={attiva(d.m, pathname)}
-        />
-      ))}
-      {/* ── IL CESTINO ADESSO CI PORTA DAVVERO (29/7, segnalato da Marco) ──
-          Era `href="/dashboard"`: se sei gia' sulla Dashboard — e ci sei
-          sempre, perche' e' da li' che si preme — il collegamento porta dove
-          sei, cioe' **non succede niente**. Identico al «+» della testata
-          (voce 2b, 28/7): un `<Link>` alla pagina su cui si e' gia'.
-          Il cestino ESISTE ed e' pieno: e' il filtro `tab: "trash"`, che pero'
-          si raggiungeva solo aprendo il menu «Filtra». La voce di menu ci va
-          adesso con `?cestino=1`, letto da `projects-section`. */}
-
-      {/* Feedback + Support IN BASSO */}
-      <div className="flex gap-0.5 lg:mt-auto lg:flex-col lg:gap-1">
-        {/* GRUPPO SECONDARIO (27/7, correttivo): Studio Video e Bacheca non
-            sono nel riferimento, ma esistono e servono. Scendono qui invece di
-            sparire — «non alterare l'impianto visivo principale» non voleva
-            dire «cancellare due sezioni del prodotto». */}
-        {/* I premi stanno accanto alla Bacheca e non dentro l'account: sono
-            una cosa che si GUADAGNA, non un'impostazione da cambiare. */}
-        {/* Box promozionale (riferimento approvato). Compare SOLO a barra
-            aperta: da chiusa sarebbe un rettangolo colorato senza parole, cioè
-            un elemento che occupa spazio e non dice niente. E resta piccolo di
-            proposito — la richiesta era esplicita: «non deve sembrare un banner
-            pubblicitario invadente». */}
-        {expanded && (
-          <div className="hidden lg:block">
-            <div className="rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-3 text-white">
-              <p className="text-[13px] font-bold">✨ {t("dash.promo.title")}</p>
-              <p className="mt-1 text-[12.5px] leading-4 text-violet-100">
-                {t("dash.promo.body")}
-              </p>
-              <Link
-                href="/genera-immagini"
-                data-testid="sidebar-promo"
-                className="mt-2.5 inline-flex h-8 items-center rounded-lg bg-white/20 px-3 text-[12.5px] font-semibold transition hover:bg-white/30"
-              >
-                {t("dash.promo.cta")}
-              </Link>
-            </div>
-          </div>
-        )}
-        <SidebarItem
-          expanded={expanded}
-          href={pathname}
-          icon={MessageSquareHeart}
-          label={t("feedback.title")}
-          onClick={() => setFeedbackOpen(true)}
-        />
-        <SidebarItem
-          expanded={expanded}
-          href="/support"
-          icon={MessageCircleQuestion}
-          label={t("dash.support")}
-          isActive={pathname === "/support"}
-        />
-
-        {onToggle && (
+  return (
+    <>
+      <div className="nav-mobile">
+        <div data-testid="nav-barra" className="nav-barra">
+          {rendi(primarie)}
           <button
             type="button"
-            data-testid="sidebar-toggle"
-            onClick={onToggle}
-            aria-expanded={expanded}
-            aria-label={t("dash.home")}
-            className="hidden h-9 items-center gap-2.5 rounded-[11px] px-3 text-[13px] font-medium text-slate-400 transition hover:bg-white hover:text-slate-600 lg:flex"
+            data-testid="nav-altro"
+            aria-expanded={altroAperto}
+            aria-controls="nav-pannello"
+            onClick={() => setAltroAperto((v) => !v)}
+            className="nav-altro"
           >
-            {expanded ? (
-              <PanelLeftClose className="size-[18px]" />
-            ) : (
-              <PanelLeftOpen className="size-[18px]" />
-            )}
-            {expanded && <span>{t("dash.nav.collapse")}</span>}
+            <span className="nav-punti" aria-hidden>•••</span>
+            <span className="nav-altro-testo">{t("dash.nav.more")}</span>
           </button>
+        </div>
+        {altroAperto && (
+          <div id="nav-pannello" data-testid="nav-pannello" className="nav-pannello">
+            {rendi(secondarie, chiudiAltro)}
+            {azioniMobili}
+          </div>
         )}
       </div>
 
+      <div className="nav-desktop">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+          {shouldBlock && !isLoading && (
+            <SidebarItem expanded={expanded} href={pathname} icon={Crown} label={t("dash.upgrade")} onClick={() => triggerPaywall()} accent />
+          )}
+          {rendi(DEST)}
+          <div className="mt-auto flex flex-col gap-1">
+            {expanded && (
+              <div className="hidden lg:block">
+                <div className="rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-3 text-white">
+                  <p className="text-[13px] font-bold">✨ {t("dash.promo.title")}</p>
+                  <p className="mt-1 text-[12.5px] leading-4 text-violet-100">{t("dash.promo.body")}</p>
+                  <Link href="/genera-immagini" data-testid="sidebar-promo" className="mt-2.5 inline-flex h-8 items-center rounded-lg bg-white/20 px-3 text-[12.5px] font-semibold transition hover:bg-white/30">
+                    {t("dash.promo.cta")}
+                  </Link>
+                </div>
+              </div>
+            )}
+            <SidebarItem expanded={expanded} href={pathname} icon={MessageSquareHeart} label={t("feedback.title")} onClick={() => setFeedbackOpen(true)} />
+            {onToggle && (
+              <button type="button" onClick={onToggle} data-testid="sidebar-toggle" className="flex h-10 items-center gap-2 rounded-lg px-2 text-[13px] text-muted-foreground transition hover:bg-white/60">
+                {expanded ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}
+                {expanded && <span>{t("dash.nav.collapse")}</span>}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
       <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
-    </div>
+    </>
   );
 };
