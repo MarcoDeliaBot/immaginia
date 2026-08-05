@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   Clapperboard,
   Crown,
@@ -83,7 +83,9 @@ export const SidebarRoutes = ({
   const { shouldBlock, isLoading } = usePaywall();
   const [altroAperto, setAltroAperto] = useState(false);
   const altroRef = useRef<HTMLButtonElement>(null);
-  const pannelloRef = useRef<HTMLDivElement>(null);
+  // Callback ref invece di un effetto: il focus entra quando il nodo nasce.
+  const pannelloRef = (n: HTMLDivElement | null) =>
+    n?.querySelector<HTMLElement>("a,button")?.focus();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const pathname = usePathname();
@@ -138,20 +140,15 @@ export const SidebarRoutes = ({
   const secondarie = DEST.filter((d) => !d.p);
   const chiudiAltro = () => setAltroAperto(false);
 
-  // ⚠️ Un solo effetto e un solo listener: `Escape` chiude e RIDA' il focus al
-  // pulsante. Dopo un clic su una destinazione invece il focus NON torna
-  // indietro — sarebbe strapparlo al contenuto appena aperto.
-  useEffect(() => {
-    if (!altroAperto) return;
-    pannelloRef.current?.querySelector<HTMLElement>("a,button")?.focus();
-    const suTasto = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setAltroAperto(false);
-      altroRef.current?.focus();
-    };
-    window.addEventListener("keydown", suTasto);
-    return () => window.removeEventListener("keydown", suTasto);
-  }, [altroAperto]);
+  // ⚠️ `Escape` sul PANNELLO, non su `window` (5/8): il pannello ha già il
+  // focus dentro, quindi l'evento risale fin qui da solo. Un listener globale
+  // costava un effetto, un cleanup e una closure — 332 byte che il budget non
+  // aveva. Il focus iniziale resta, ed è ciò che fa funzionare il bubbling.
+  const suTasto = (e: ReactKeyboardEvent) => {
+    if (e.key !== "Escape") return;
+    setAltroAperto(false);
+    altroRef.current?.focus();
+  };
 
   // ⚠️ «Passa a Pro» e Feedback NON sono destinazioni: erano resi con
   // `href={pathname}`, cioè collegamenti alla pagina corrente. Adesso sono
@@ -186,7 +183,7 @@ export const SidebarRoutes = ({
           </button>
         </div>
         {altroAperto && (
-          <div ref={pannelloRef} id="nav-pannello" data-testid="nav-pannello" className="nav-pannello">
+          <div ref={pannelloRef} id="nav-pannello" data-testid="nav-pannello" className="nav-pannello" onKeyDown={suTasto}>
             {rendi(secondarie, chiudiAltro)}
             {azioniMobili}
           </div>
