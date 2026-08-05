@@ -1,5 +1,21 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
+> **La voce attiva della navigazione si SENTE, non solo si vede — 5 agosto
+> 2026.** Senza numero di release. La sezione corrente era marcata unicamente da
+> `text-violet-700` / `bg-violet-100`: chi usa un lettore di schermo non aveva
+> **nessun** modo di sapere dove si trovava. Ora `sidebar-item.tsx` rende
+> `aria-current` (`page` sulle destinazioni, `true` sulle altre due forme), e
+> `test-mobile-recovery` legge l'attributo invece della classe di colore.
+> **Costo misurato su due build pulite: 35 byte** — da 423.325 a **423.360 su
+> 423.500**, margine residuo **140**. Il tetto non è stato toccato. Che il
+> legame vecchio fosse pericoloso non è un'opinione: misurato in browser,
+> `/genera-immagini` è **viola senza essere attivo** (il badge «NOVITÀ» usa
+> quelle stesse classi), quindi la prova era a un badge di distanza dal
+> diventare verde per il motivo sbagliato. ⚠️ Questa nota arriva **dopo** il
+> commit che descrive: quando è stata scritta, `ROADMAP.md` era occupato dal
+> lavoro non committato di un'altra sessione, e prendere quel file avrebbe
+> spinto a metà il lavoro di qualcun altro.
+>
 > **Barcode artistico — 3 agosto 2026.** Richiesta di Marco, consegnata: dentro
 > «Codice a barre» c'è il selettore **Standard / Artistico**, ventinove sagome
 > originali in sei categorie, e il **caricamento di un logo** SVG o PNG che
@@ -144,7 +160,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **26 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **30 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -302,6 +318,23 @@ blocco»), con la **release 103**.
 | **25** | **40** — lingue fuori dall'UE | ⛔ **Dopo la 32**: ogni lingua nuova è un file da 110 KB |
 | **26** | **42** — sesto split e i 260 `as any` | Igiene. Ultima non per importanza: non la vede nessuno finché non rompe |
 
+#### 7 · Entrate in coda il 5 agosto — quattro richieste di Marco
+
+> **Perché in fondo, e perché insieme.** Come per il gruppo del 4 agosto: sono
+> entrate lo stesso giorno e nessuna è stata ancora pesata contro le altre.
+> Le prime due sono **una sola decisione di prodotto** — che cosa sta nella
+> barra e che cosa sta sotto l'avatar — e conviene farle nello stesso commit,
+> perché la barra del telefono ha cinque posti e liberarne uno senza
+> riassegnarlo è un buco. Le altre due non sono lavoro di prodotto: sono
+> **ricerche**, e possono finire con «no».
+
+| | Voce | Perché qui |
+|---|---|---|
+| **27** | **51** — Impostazioni sotto l'avatar | È una voce di account, non di lavoro. Da fare insieme alla 52 |
+| **28** | **52** — Premi sotto l'avatar | Stessa decisione della 51: si spostano insieme o non si spostano |
+| **29** | **53** — ricerca legale sul marchio | ⚠️ È una **ricerca**, non un lavoro: l'esito può essere «non adesso». Fuori dalla pagina pubblica |
+| **30** | **54** — dominio breve alternativo | ⚠️ Verifica di disponibilità e costo. Fuori dalla pagina pubblica, **e il nome non si scrive nel file** |
+
 ---
 
 ### Miei — li posso fare da solo, non aspettano nessuno
@@ -358,6 +391,10 @@ iniziale le importi, e un controllo che impedisca ai due di divergere.
 | 43 | **Diagrammi: il testo dentro la forma** — *entrata in coda il 4/8* | Lo strumento diagrammi ha connettori e disposizione automatica, e dal 2/8 nasce anche **dal testo**. Restano due rifiniture che si vedono subito: il testo che **si adatta** dentro la casella invece di uscirne, e le **etichette sui connettori**. |
 | 44 | **Le sezioni storiche della homepage** — *entrata in coda il 4/8* | Dal pannello si **aggiungono** blocchi nuovi alla home, ma le sezioni storiche non si **modificano**: sono nel codice. Il confine è quello di sempre — niente markup libero dal database. **Fuori dalla pagina pubblica per scelta**: è una funzione del pannello, non del prodotto. |
 | 45 | **&laquo;Chiedo una critica&raquo; sulla pagina pubblica** — *entrata in coda il 4/8* | La critica strutturata a cinque assi esiste e funziona; si può chiedere solo da dentro. Portarla sulla **pagina pubblica del lavoro**, con notifica a chi risponde, è ciò che la rende un motivo per pubblicare. |
+| 51 | **Impostazioni nel menu dell'avatar** — *entrata in coda il 5/8, chiesta da Marco* | Oggi Impostazioni sta nella barra laterale, insieme alle destinazioni di lavoro. È una voce di **account**, non di lavoro: il suo posto è il menu sotto l'avatar, dove chi cerca «le mie cose» va per primo. ⚠️ Da fare insieme alla 52, e insieme alla barra del telefono: la barra ha cinque posti e quello liberato va assegnato, non lasciato vuoto. |
+| 52 | **Premi nel menu dell'avatar** — *entrata in coda il 5/8, chiesta da Marco* | Stessa ragione della 51: i premi sono un fatto dell'account, non una destinazione di lavoro. Oggi occupano un posto nel gruppo inferiore del desktop e una riga nel pannello «Altro» del telefono. |
+| 53 | **Ricerca legale e strategica sul marchio Immaginia** — *entrata in coda il 5/8, chiesta da Marco* | Verificare se il marchio vada registrato: classi di Nizza pertinenti, anteriorità in UE e in Italia, costi e tempi, e se convenga il deposito nazionale o quello UE. ⚠️ È una **ricerca**, non un lavoro di prodotto: l'esito può essere «non conviene adesso». **Fuori dalla pagina pubblica per scelta**: dire in pubblico che si sta valutando equivale a dire che oggi non è registrato. |
+| 54 | **Dominio breve alternativo** — *entrata in coda il 5/8, chiesta da Marco* | Verificare disponibilità, condizioni e costo di registrazione del dominio breve indicato da Marco. ⚠️ **Fuori dalla pagina pubblica, e il nome non si scrive qui**: un dominio desiderato scritto su una pagina indicizzata è il modo più rapido per trovarlo già preso, a un prezzo deciso da chi l'ha letto. Il nome sta nella richiesta di Marco del 5/8. |
 | 46 | **Valutare WebCodecs** — *entrata in coda il 4/8* | *Dal blocco B dell'analisi concorrenza, approvata da Marco il 26/7: «da decidere INSIEME alle animazioni, non dopo».* L'export video passa da `ffmpeg.wasm`; WebCodecs usa l'accelerazione hardware. ⚠️ È una **valutazione**, non un lavoro: il risultato può benissimo essere «restiamo dove siamo». **Fuori dalla pagina pubblica**: è una scelta di motore. |
 
 *(La voce 24 — la copertina dell'articolo — è stata **chiusa il 4/8**. Campo

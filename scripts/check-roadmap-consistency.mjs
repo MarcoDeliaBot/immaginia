@@ -2523,6 +2523,23 @@ const CODA_CANONICA = [
   { voce: 44, nome: "sezioni storiche della homepage", stato: "Le sezioni storiche della homepage", pubblica: null },
   { voce: 45, nome: "chiedo una critica in pubblico", stato: "&laquo;Chiedo una critica&raquo; sulla pagina pubblica", pubblica: "hiedere una critica dalla pagina pubblica" },
   { voce: 46, nome: "WebCodecs al posto di ffmpeg.wasm", stato: "Valutare WebCodecs", pubblica: null },
+  // ── QUATTRO RICHIESTE DI MARCO, 5 AGOSTO ──
+  // ⚠️ NUMERATE DA 51 E NON DA 47 di proposito: mentre scrivo, un'altra
+  // sessione ha 47, 48, 49 e 50 nel proprio lavoro non ancora committato.
+  // I numeri non devono essere consecutivi (il gate pretende consecutive le
+  // POSIZIONI dell'ordine, non i numeri di voce); riusarli avrebbe prodotto due
+  // voci diverse con lo stesso identificativo in due rami, che e' il tipo di
+  // collisione che nessun controllo vede finche' non e' troppo tardi.
+  { voce: 51, nome: "impostazioni sotto l'avatar", stato: "Impostazioni nel menu dell'avatar", pubblica: "Impostazioni nel menu dell'avatar" },
+  { voce: 52, nome: "premi sotto l'avatar", stato: "Premi nel menu dell'avatar", pubblica: "Premi nel menu dell'avatar" },
+  // ⚠️ QUESTE DUE STANNO FUORI DALLA PAGINA PUBBLICA, e non e' pigrizia.
+  // La 53 e' una deliberazione legale in corso: annunciare «stiamo valutando se
+  // registrare il marchio» dice a chiunque legga che oggi **non** e' registrato.
+  // La 54 e' peggio: scrivere il dominio che vorremmo comprare su una pagina
+  // indicizzata e' il modo piu' rapido per trovarlo gia' preso, a un prezzo
+  // deciso da chi l'ha letto qui. Restano tracciate, e non pubblicate.
+  { voce: 53, nome: "registrazione del marchio", stato: "Ricerca legale sul marchio Immaginia", pubblica: null },
+  { voce: 54, nome: "dominio breve alternativo", stato: "Dominio breve alternativo", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
