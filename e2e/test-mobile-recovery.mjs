@@ -383,6 +383,77 @@ console.log("\n— Editor —");
       propertiesRect.bottom <= 701,
     "Editor 320px: proprietà aperte e interamente nel viewport",
   );
+
+  // ── IL BANNER DEL CONSENSO CONVIVE COI COMANDI FLOTTANTI DELL'EDITOR ──────
+  //
+  // ⚠️ QUESTA PROVA NASCE DA UN DIFETTO TROVATO IN PRODUZIONE, E DA UN MIO
+  // ERRORE. Sollevare il banner sopra la barra (`bottom: 72px`) ha chiuso il
+  // difetto che Marco aveva fotografato e ne ha aperto un altro: a quella
+  // quota il banner incontra il pulsante di aiuto dell'editor (`bottom:
+  // 5.5rem`), che aveva **lo stesso** `z-[80]`. A parità di livello vince chi
+  // viene dopo nel DOM. Su www.immaginia.com «Accetta» si premeva e
+  // **«Rifiuta» no**: rifiutare i cookie costava più che accettarli.
+  //
+  // ⚠️ E LA PROVA CHE AVEVO SCRITTO NON POTEVA VEDERLO, per due motivi che
+  // valgono più del difetto:
+  //  1. chiedeva «il banner sta sopra la barra?» — cioè la correzione che
+  //     avevo fatto — invece di «i suoi comandi si possono premere?», che è la
+  //     proprietà che conta;
+  //  2. guardava il PUNTO CENTRALE. Fra locale e produzione il centro di
+  //     «Rifiuta» balla di due pixel e cadeva dentro o fuori il pulsante di
+  //     aiuto: verde di qua, rosso di là, con la sovrapposizione identica.
+  //     Qui si misura la SOVRAPPOSIZIONE, che non dipende da un arrotondamento.
+  //
+  // ⚠️ Il banner vero non compare in locale senza un pixel configurato — ed è
+  // giusto così, `smoke-consenso-landing.mjs` protegge quella logica. Qui
+  // serve solo la geometria, quindi si ricostruisce un elemento sintetico
+  // **fedele**: la prima versione senza il paragrafo lasciava i pulsanti 70px
+  // più in basso, dove non incontravano niente, e non riproduceva il difetto.
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.waitForTimeout(400);
+  const consenso = await page.evaluate(() => {
+    const d = document.createElement("div");
+    d.className = "consenso-banner fixed inset-x-0 bottom-0 border-t bg-white p-4";
+    d.innerHTML =
+      '<div class="mx-auto flex max-w-4xl flex-wrap items-center gap-4">' +
+      '<p class="min-w-[16rem] flex-1 text-[14.5px] leading-6">Usiamo un cookie di misurazione per capire quali annunci funzionano. Non serve a farti funzionare il sito, e senza non cambia niente di quello che puoi fare.</p>' +
+      '<div class="flex gap-2">' +
+      '<button class="rounded-xl border px-4 py-2.5 text-[14.5px] font-semibold">Rifiuta</button>' +
+      '<button class="rounded-xl border border-violet-600 bg-violet-600 px-4 py-2.5 text-[14.5px] font-semibold text-white">Accetta</button>' +
+      "</div></div>";
+    document.body.appendChild(d);
+    const z = Number(getComputedStyle(d).zIndex);
+    const rail = document.querySelector('[data-testid="editor-sidebar"]');
+    const fissi = [...document.querySelectorAll("button,a")].filter(
+      (e) => !d.contains(e) && getComputedStyle(e).position === "fixed" && e.getBoundingClientRect().width > 0,
+    );
+    const coperti = [...d.querySelectorAll("button")]
+      .map((el) => {
+        const q = el.getBoundingClientRect();
+        const sopra = fissi.filter((f) => {
+          const r = f.getBoundingClientRect();
+          return (
+            r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top &&
+            Number(getComputedStyle(f).zIndex) >= z
+          );
+        });
+        return sopra.length ? `${el.textContent} (coperto da z=${getComputedStyle(sopra[0]).zIndex})` : null;
+      })
+      .filter(Boolean);
+    const stacco = Math.round(rail.getBoundingClientRect().top - d.getBoundingClientRect().bottom);
+    d.remove();
+    return { z, coperti, stacco, quantiFissi: fissi.length };
+  });
+  check(
+    consenso.quantiFissi > 0,
+    `Editor 375px: ci sono comandi flottanti con cui il banner può scontrarsi (${consenso.quantiFissi})`,
+  );
+  check(consenso.stacco >= 0, `Editor 375px: il banner del consenso sta sopra il rail (${consenso.stacco} px)`);
+  check(
+    consenso.coperti.length === 0,
+    `Editor 375px: nessun comando del consenso è coperto — ${consenso.coperti.join(", ") || "nessuno"} (z banner ${consenso.z})`,
+  );
+
   await page.close();
 }
 
@@ -679,6 +750,7 @@ console.log("\n— Navigazione della Dashboard —");
   check(banner.sollevato >= 0, `Nav: il banner del consenso sta sopra la barra (${banner.sollevato} px di distacco)`);
   check(banner.rifiuta && banner.accetta, "Nav: col pannello aperto «Rifiuta» e «Accetta» restano cliccabili");
   await page.evaluate(() => document.getElementById("banner-sintetico")?.remove());
+  await page.keyboard.press("Escape");
 
   // ── DESKTOP ───────────────────────────────────────────────────────────────
   await page.setViewportSize({ width: 1440, height: 900 });

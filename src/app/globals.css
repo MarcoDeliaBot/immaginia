@@ -198,6 +198,27 @@ html {
    volta sola qui: se un giorno la barra cambia altezza, questo va cambiato con
    lei — ed è il motivo per cui il numero sta accanto al suo perché.
    ───────────────────────────────────────────────────────────────────────────── */
+/* ⚠️ 85, E NON 80 — difetto trovato IN PRODUZIONE il 5/8, causato dal
+   sollevamento qui sotto. A `bottom: 0` il banner stava sotto i comandi
+   flottanti dell'editor e non li incontrava. Sollevandolo di 72px è finito
+   dentro il pulsante di aiuto (`bottom: 5.5rem`), che aveva **lo stesso**
+   `z-[80]`: a parità di livello vince chi viene dopo nel DOM, e il risultato
+   misurato su www.immaginia.com era che «Accetta» si premeva e **«Rifiuta»
+   no**. Rifiutare deve costare quanto accettare, quindi non è un dettaglio.
+
+   85 sta sopra gli aiuti passivi dell'editor (80) e sotto i dialoghi veri
+   (90/95/100/120), che devono poter coprire il banner.
+
+   ⚠️ E sta QUI invece che in una classe Tailwind per una ragione di prova: il
+   banner vero non compare in locale senza un pixel configurato, quindi la
+   suite lo ricostruisce con un elemento sintetico che porta questa classe. Se
+   lo z-index vivesse nel JSX, l'elemento sintetico non l'avrebbe e la prova
+   misurerebbe un impilamento che non esiste. (In più esce dal pacchetto
+   iniziale: `consenso.tsx` vive nel layout radice.) */
+.consenso-banner {
+  z-index: 85;
+}
+
 @media (max-width: 1023px) {
   body:has([data-testid="dashboard-mobile-nav"]) .consenso-banner,
   body:has([data-testid="editor-sidebar"]) .consenso-banner {
