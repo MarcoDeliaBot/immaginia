@@ -2048,6 +2048,13 @@ export const en = {
   "bc.artHeightNote": "The artwork grows above the code: the taller it is, the more the shape reads. At zero it stays inside the bars.",
   "bc.artGap": "Distance from the code",
   "bc.artGapZero": "touching",
+  "auth.error.oauthNotLinked": "This email already belongs to an Immaginia account. Sign in with your email and password, then connect Google or GitHub from your settings.",
+  "auth.error.oauth": "That sign-in did not go through. Try again, or use your email and password.",
+  "account.linked.title": "Linked sign-in methods",
+  "account.linked.desc": "Connect Google or GitHub so you can also sign in with one click. Your email and password keep working.",
+  "account.linked.connect": "Connect {p}",
+  "account.linked.done": "{p} connected",
+  "account.linked.ok": "{p} is now connected to your account.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -10,6 +10,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { SpazioCard } from "./spazio-card";
+import { MetodiAccesso } from "./metodi-accesso";
+import { chiaveErroreAuth } from "@/features/auth/error-key";
 import { useEffect, useRef, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { toast } from "sonner";
@@ -163,6 +165,49 @@ const AccountPage = () => {
   // lingua: menu a tendina (Marco 19/7) invece della griglia
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  // I provider gia' collegati arrivano dalla stessa GET /api/users/me che
+  // riempie il resto della schermata: nessuna chiamata in piu' per tre stringhe.
+  const [providers, setProviders] = useState<string[]>([]);
+
+  // ── IL RITORNO DA GOOGLE/GITHUB (5/8) ──
+  // `callbackUrl` riporta a `/account?collegato=<provider>`: qui si conferma
+  // che e' andata bene, e si ripulisce l'indirizzo — altrimenti un ricarico
+  // della pagina rimostrerebbe il messaggio per un collegamento fatto ieri.
+  //
+  // ⚠️ Si legge da `window.location`, non da `useSearchParams`: quello obbliga
+  // a un confine Suspense su tutto il ramo, ed e' la stessa scelta gia' fatta
+  // in `sidebar-routes.tsx` per una sola informazione da leggere una volta.
+  //
+  // ⚠️ `t` PASSA DA UNA `useRef`, E NON E' PIGRIZIA. Il messaggio va mostrato
+  // UNA volta, al ritorno: mettere `t` fra le dipendenze lo rifarebbe comparire
+  // a ogni cambio lingua, perche' `t` cambia identita'. La via comoda era
+  // zittire la regola con una direttiva in riga, e il budget l'ha bocciata --
+  // giustamente: 47 su un tetto di 46. Una `ref` e' stabile, quindi la
+  // dipendenza non manca affatto e non c'e' niente da zittire.
+  //
+  // (E il budget conta la STRINGA: la prima stesura di questo commento la
+  //  nominava per dire di non averla usata, e sforava lo stesso. E' la
+  //  trappola gia' scritta in CLAUDE.md -- un gate che cerca un testo pesca
+  //  anche il commento che spiega perche' quel testo non c'e'.)
+  const tRef = useRef(t);
+  tRef.current = t;
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const p = q.get("collegato");
+    const errore = q.get("erroreCollegamento");
+    if (!p && !errore) return;
+    if (errore) {
+      // ⚠️ STESSA MAPPA DELLA PAGINA DI ACCESSO. Un errore ha un solo testo,
+      // ovunque lo si incontri: due tabelle di messaggi per gli stessi codici
+      // divergono alla prima aggiunta, e chi legge non capisce perche' lo
+      // stesso intoppo si racconta in due modi.
+      toast.error(tRef.current(chiaveErroreAuth(errore)));
+    } else if (p) {
+      const nome = p === "google" ? "Google" : p === "github" ? "GitHub" : p;
+      toast.success(tRef.current("account.linked.ok", { p: nome }));
+    }
+    window.history.replaceState(null, "", "/account");
+  }, []);
 
   // prefill dal server (tutti i campi veri dal DB, non dal token)
   useEffect(() => {
@@ -180,6 +225,7 @@ const AccountPage = () => {
           setBirthdate(data?.birthdate ?? "");
           setGender(data?.gender ?? "");
           setHandle(data?.handle ?? "");
+          setProviders(Array.isArray(data?.linkedProviders) ? data.linkedProviders : []);
           initialHandle.current = data?.handle ?? "";
           setBio(data?.bio ?? "");
           setPublicEmail(data?.publicEmail ?? "");
@@ -322,6 +368,8 @@ const AccountPage = () => {
         <UserCog className="size-7 text-primary" />
         <h1 className="text-[23px] font-bold text-slate-900 sm:text-[26px]">{t("dash.account")}</h1>
       </header>
+
+      <MetodiAccesso collegati={providers} />
 
       {/* ── Profilo (Marco 19/7: nome+cognome, uso, avatar) ── */}
       <section className="rounded-2xl border bg-white p-4 sm:p-6">

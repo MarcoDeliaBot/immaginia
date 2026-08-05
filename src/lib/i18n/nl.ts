@@ -2216,4 +2216,11 @@ export const nl: Record<TranslationKey, string> = {
   "bc.artHeightNote": "De tekening groeit boven de code: hoe hoger, hoe beter het silhouet leesbaar is. Op nul blijft die binnen de balken.",
   "bc.artGap": "Afstand tot de code",
   "bc.artGapZero": "rakend",
+  "auth.error.oauthNotLinked": "Dit e-mailadres hoort al bij een Immaginia-account. Log in met e-mail en wachtwoord en koppel daarna Google of GitHub via je instellingen.",
+  "auth.error.oauth": "Het inloggen is niet gelukt. Probeer het opnieuw of gebruik e-mail en wachtwoord.",
+  "account.linked.title": "Manieren om in te loggen",
+  "account.linked.desc": "Koppel Google of GitHub om ook met één klik in te loggen. Je e-mail en wachtwoord blijven werken.",
+  "account.linked.connect": "{p} koppelen",
+  "account.linked.done": "{p} gekoppeld",
+  "account.linked.ok": "{p} is nu gekoppeld aan je account.",
 };
