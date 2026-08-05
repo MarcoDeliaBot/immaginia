@@ -126,18 +126,25 @@ export const SidebarRoutes = ({
       />
     ));
 
-  const primarie = DEST.filter((d) => d.p);
+  const IN_FONDO = ["video", "board", "premi", "account"];
+  // Un passaggio solo invece di cinque `.filter()` sullo stesso elenco.
+  const primarie: typeof DEST = [];
+  const secondarie: typeof DEST = [];
+  const deskSopra: typeof DEST = [];
+  const deskSotto: typeof DEST = [];
+  const assistenza: typeof DEST = [];
+  for (const d of DEST) {
+    (d.p ? primarie : secondarie).push(d);
+    if (d.id === "support") assistenza.push(d);
+    else if (IN_FONDO.includes(d.id)) deskSotto.push(d);
+    else deskSopra.push(d);
+  }
   // ⚠️ IL DESKTOP HA DUE GRUPPI, e il refactoring li aveva appiattiti in uno.
   // Quello in fondo (`mt-auto`) esiste dal 19/7: Studio Video, Bacheca, Premi e
   // Account non sono nel riferimento visivo ma servono, e scendono invece di
   // sparire. Si derivano da `DEST` per id, senza un secondo elenco.
-  const IN_FONDO = ["video", "board", "premi", "account"];
-  const deskSopra = DEST.filter((d) => !IN_FONDO.includes(d.id) && d.id !== "support");
-  const deskSotto = DEST.filter((d) => IN_FONDO.includes(d.id));
   // Assistenza sta in `DEST` ma va resa DOPO Feedback: l'ordine del gruppo in
   // fondo è video → bacheca → premi → account → promo → feedback → assistenza.
-  const assistenza = DEST.filter((d) => d.id === "support");
-  const secondarie = DEST.filter((d) => !d.p);
   const chiudiAltro = () => setAltroAperto(false);
 
   // ⚠️ `Escape` sul PANNELLO, non su `window` (5/8): il pannello ha già il
