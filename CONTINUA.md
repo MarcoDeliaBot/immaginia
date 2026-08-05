@@ -10,6 +10,55 @@
 
 ---
 
+## 5 agosto 2026 — Il rosso della PR #11 era la prova, non il prodotto
+
+Il job `browser (smoke)` è caduto su `e2e/test-card-actions.mjs` riga 124. La
+barra delle azioni rapide funzionava: si stava mostrando col focus, e la CI ha
+misurato `opacity 0.966996` mentre saliva.
+
+### Perché
+
+`transition-opacity duration-150` sulla barra. Il test toglieva il mouse, dava
+il focus e leggeva `getComputedStyle(...).opacity` **subito**, pretendendo
+esattamente `"1"`: cioè misurava un fotogramma dell'animazione e lo scambiava
+per l'esito. In locale la macchina è veloce e la lettura cadeva quasi sempre
+dopo la fine; su un runner carico no. La lettura di partenza (a riposo, "0") è
+rimasta istantanea — lì nessuno stato è ancora cambiato, quindi non c'è nessuna
+transizione da confondere con l'esito.
+
+### Che cosa è stato fatto
+
+- L'opacità si **aspetta** invece di coglierla al volo, e l'invariante resta
+  **stretta**: `"0"` o `"1"`, mai una soglia. Una soglia direbbe «abbastanza
+  visibile», che non è la domanda; a transizione finita `getComputedStyle` non
+  restituisce nient'altro. Se il valore non arriva si legge quello vero, così
+  un rosso legittimo dice **quanto** è mancato invece di un `TimeoutError` nudo.
+- **Un controllo in più (22, prima 21)**, ed è il pezzo che conta: prima di
+  provare la tastiera si aspetta che la barra sia tornata **a 0**. Senza,
+  l'attesa poteva accontentarsi di un `"1"` ancora merito del mouse in uscita —
+  e la prova sarebbe rimasta verde anche togliendo `group-focus-within` dal
+  componente. La «verifica che passa per il motivo sbagliato», stesso angolo
+  del proxy immagini del 27/7.
+
+### Verifica
+
+`tsc` pulito · build `NEXT_PUBLIC_E2E=true` ok · **card-actions 22/22** su
+server di produzione · **tre giri concorrenti** (macchina in contesa, la
+condizione che ha rotto la CI) tutti 22/22 · controprova: al rallentatore (3s)
+la lettura vecchia misura `0` e sarebbe fallita mentre la nuova legge `1`, e
+disattivando `focus-within` il controllo torna rosso. Fallisce quando deve.
+
+### Nota per chi lavora in un worktree
+
+`next.config.mjs` costruisce gli alias di `onnxruntime-web` e `transformers`
+con percorsi **assoluti** dentro `projectDir/node_modules`. In un worktree
+senza `node_modules` proprio il build muore su `Can't resolve 'onnxruntime-web'`
+anche se il pacchetto c'è nel clone padre: Node risale la gerarchia, un alias
+scritto come percorso no. Si risolve con una junction —
+`New-Item -ItemType Junction -Path <worktree>\node_modules -Target C:\immaginia\node_modules`.
+
+---
+
 ## 5 agosto 2026 — La navigazione del telefono, e la prova che mancava
 
 Marco, dal telefono: «le schermate di Immaginia non sono ottimizzate», con la

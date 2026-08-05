@@ -65,24 +65,55 @@ try {
   console.log("\n── la barra compare quando serve");
   const bar = first.locator('[data-testid="card-quick-actions"]');
   check((await bar.count()) === 1, "ogni card ha la sua barra rapida");
-  const restingOpacity = await bar.evaluate((node) => getComputedStyle(node).opacity);
+
+  // ── COME SI LEGGE UN'OPACITÀ CHE STA ANIMANDO ────────────────────────────
+  // La barra ha `transition-opacity duration-150` (card-quick-actions.tsx):
+  // ogni cambio di stato — mouse dentro, mouse fuori, focus — FA PARTIRE
+  // un'animazione, non la conclude. Leggere `opacity` nell'istante successivo
+  // misura un fotogramma dell'animazione, non l'esito: nella corsa della PR
+  // #11 la CI, su un runner carico, ha letto **0.966996** e ha dichiarato
+  // rossa una barra che si stava mostrando correttamente.
+  //
+  // Quindi il valore si ASPETTA, non si coglie al volo. L'invariante resta
+  // stretta — esattamente "0" o "1", non una soglia: a transizione finita
+  // `getComputedStyle` non restituisce nient'altro, e un `> 0.9` direbbe
+  // soltanto «abbastanza visibile», che non è la domanda a cui questo test
+  // deve rispondere. Se invece il valore non arriva mai, si torna quello
+  // davvero misurato: un rosso vero deve dire QUANTO è mancato, non un
+  // `TimeoutError` nudo raccolto dal `catch` in fondo al file.
+  const barOpacity = () => bar.evaluate((node) => getComputedStyle(node).opacity);
+  const waitBarOpacity = async (expected) => {
+    try {
+      await page.waitForFunction(
+        (want) => {
+          const node = document.querySelector(
+            '[data-testid="project-card"] [data-testid="card-quick-actions"]',
+          );
+          return !!node && getComputedStyle(node).opacity === want;
+        },
+        expected,
+        { timeout: 5_000 },
+      );
+      return expected;
+    } catch {
+      return await barOpacity();
+    }
+  };
+
+  // A riposo si legge diretto: nessuno stato è ancora cambiato, quindi qui non
+  // c'è nessuna transizione in corso da confondere con l'esito.
+  const restingOpacity = await barOpacity();
   check(
     restingOpacity === "0",
     `a riposo la barra è invisibile (opacity ${restingOpacity})`,
   );
 
   await first.hover();
-  await page.waitForFunction(
-    () =>
-      getComputedStyle(
-        document.querySelector(
-          '[data-testid="project-card"] [data-testid="card-quick-actions"]',
-        ),
-      ).opacity === "1",
-    undefined,
-    { timeout: 5_000 },
+  const hoverOpacity = await waitBarOpacity("1");
+  check(
+    hoverOpacity === "1",
+    `al passaggio del mouse diventa visibile (opacity ${hoverOpacity})`,
   );
-  check(true, "al passaggio del mouse diventa visibile");
 
   // DOVE compare, non solo se compare. Alla prima scrittura la barra era
   // `absolute` dentro la card intera invece che dentro l'anteprima: compariva
@@ -120,8 +151,21 @@ try {
   // ── 3. Raggiungibile da tastiera ─────────────────────────────────────────
   console.log("\n── tastiera");
   await page.mouse.move(0, 0);
+  await page.evaluate(() => document.activeElement?.blur?.());
+  // Il mouse è appena uscito: la barra sta SCENDENDO da 1 verso 0. Se il
+  // controllo del focus partisse adesso, potrebbe leggere un "1" che è ancora
+  // merito del puntatore — cioè passerebbe esattamente per il motivo che qui
+  // si vuole escludere, e resterebbe verde anche cancellando
+  // `group-focus-within` dal componente. Si aspetta prima il fondo: da lì in
+  // poi l'unica cosa che può rialzare la barra è la tastiera.
+  const withoutMouse = await waitBarOpacity("0");
+  check(
+    withoutMouse === "0",
+    `senza mouse e senza focus la barra si richiude, quindi il prossimo "1" non è suo (opacity ${withoutMouse})`,
+  );
+
   await first.locator('[data-testid="quick-edit"]').focus();
-  const focusedOpacity = await bar.evaluate((node) => getComputedStyle(node).opacity);
+  const focusedOpacity = await waitBarOpacity("1");
   check(
     focusedOpacity === "1",
     `col Tab la barra si mostra senza mouse (opacity ${focusedOpacity})`,
