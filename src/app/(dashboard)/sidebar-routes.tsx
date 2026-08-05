@@ -198,19 +198,19 @@ export const SidebarRoutes = ({
       </div>
 
       <div className="nav-desktop">
-        <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+        <div className="nav-desktop-list">
           {shouldBlock && !isLoading && (
             <SidebarItem expanded={expanded} icon={Crown} label={t("dash.upgrade")} testId="sidebar-upgrade" onClick={() => checkout.mutate()} accent />
           )}
           {rendi(deskSopra)}
-          <div className="mt-auto flex flex-col gap-1">
+          <div className="nav-desktop-bottom">
             {rendi(deskSotto)}
             {expanded && (
               <div className="hidden lg:block">
-                <div className="rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-3 text-white">
+                <div className="nav-promo">
                   <p className="text-[13px] font-bold">✨ {t("dash.promo.title")}</p>
                   <p className="mt-1 text-[12.5px] leading-4 text-violet-100">{t("dash.promo.body")}</p>
-                  <Link href="/genera-immagini" data-testid="sidebar-promo" className="mt-2.5 inline-flex h-8 items-center rounded-lg bg-white/20 px-3 text-[12.5px] font-semibold transition hover:bg-white/30">
+                  <Link href="/genera-immagini" data-testid="sidebar-promo" className="nav-promo-cta">
                     {t("dash.promo.cta")}
                   </Link>
                 </div>
@@ -219,7 +219,7 @@ export const SidebarRoutes = ({
             <SidebarItem expanded={expanded} icon={MessageSquareHeart} label={t("feedback.title")} testId="sidebar-feedback" onClick={() => setFeedbackOpen(true)} />
             {rendi(assistenza)}
             {onToggle && (
-              <button type="button" onClick={onToggle} data-testid="sidebar-toggle" className="flex h-10 items-center gap-2 rounded-lg px-2 text-[13px] text-muted-foreground transition hover:bg-white/60">
+              <button type="button" onClick={onToggle} data-testid="sidebar-toggle" className="sidebar-toggle">
                 {expanded ? <PanelLeftClose className="size-5" /> : <PanelLeftOpen className="size-5" />}
                 {expanded && <span>{t("dash.nav.collapse")}</span>}
               </button>
