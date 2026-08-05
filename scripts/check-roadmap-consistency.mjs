@@ -769,8 +769,14 @@ check(
 // Brand Kit ha la sua pagina, quindi per lui la regola si verifica al
 // contrario — il collegamento c'e' E la pagina dietro c'e'. Analytics resta
 // fuori finche' non esiste.
+// ⚠️ LA SONDA È CAMBIATA, L'INVARIANTE NO (5/8). Le destinazioni non sono piu'
+// scritte a mano nel JSX: stanno in `DEST`, e il collegamento si chiama
+// `href: "/brand-kit"` invece di `href="/brand-kit"`. Cercare ancora la forma
+// vecchia non e' «severo», e' cieco — il gate sarebbe rosso mentre la voce
+// funziona, e la tentazione successiva sarebbe cancellarlo. Aggiornare dove
+// guarda, non cosa protegge: la pagina dietro deve esistere.
 check(
-  read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/brand-kit"') &&
+  read("src/app/(dashboard)/sidebar-routes.tsx").includes('href: "/brand-kit"') &&
     existsSync(resolve(root, "src/app/(dashboard)/brand-kit/page.tsx")),
   "la voce Brand Kit punta a una pagina che esiste davvero",
 );
@@ -1374,9 +1380,15 @@ check(
 // dizionario si carica dopo il mount e li' la voce diceva ancora «Trash».
 // Secondo caso identico dopo quello del menu delle schede (27/7): questa volta
 // il controllo entra insieme alla correzione, non dopo il prossimo ramo rosso.
+// ⚠️ Stessa storia della voce qui sopra: dal 5/8 il testId e' assegnato in
+// `DEST` (`? "sidebar-trash" :`) invece che come attributo scritto a mano, e la
+// prova lo qualifica con `.nav-desktop` perche' adesso l'id esiste in DUE punti
+// del DOM — mobile e desktop, superfici alternative mai visibili insieme.
+// Pretendere il selettore NUDO avrebbe spinto a rendere globale l'id nel
+// prodotto per far contento un gate: si aggiorna la sonda, non il prodotto.
 check(
-  read("src/app/(dashboard)/sidebar-routes.tsx").includes('testId="sidebar-trash"') &&
-    read("e2e/smoke-project-views.mjs").includes('[data-testid="sidebar-trash"]') &&
+  read("src/app/(dashboard)/sidebar-routes.tsx").includes('"sidebar-trash"') &&
+    read("e2e/smoke-project-views.mjs").includes('.nav-desktop [data-testid="sidebar-trash"]') &&
     !read("e2e/smoke-project-views.mjs").includes("/cestino/i.test"),
   "la prova del Cestino si aggancia a un id stabile, non alla parola tradotta",
 );

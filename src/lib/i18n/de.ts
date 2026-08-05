@@ -1842,6 +1842,7 @@ export const de: Record<TranslationKey, string> = {
   "dash.nav.publish": "Veröffentlichen",
   "dash.nav.trash": "Papierkorb",
   "dash.nav.settings": "Einstellungen",
+  "dash.nav.more": "Mehr",
   "dash.nav.soon": "BALD",
   "dash.tab.all": "Alle",
   "dash.tab.recent": "Neueste",

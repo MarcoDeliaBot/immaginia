@@ -10,6 +10,75 @@
 
 ---
 
+## 5 agosto 2026 — La navigazione del telefono, e la prova che mancava
+
+Marco, dal telefono: «le schermate di Immaginia non sono ottimizzate», con la
+fotografia. Nella barra in fondo alla Dashboard c'erano **tredici voci** su uno
+schermo da 320 px: l'ultima usciva dal bordo e non si poteva toccare.
+
+### Perché nessun gate l'aveva visto
+
+`test-mobile-recovery` misurava il **rettangolo dell'`aside`** — che stava dentro
+il viewport — e restava verde mentre le voci dentro erano tagliate. Il
+contenitore rispettava il contratto, il contenuto no. È la stessa forma della
+«verifica che passa per il motivo sbagliato» già pagata il 27/7 col proxy
+immagini: la prova esisteva e non guardava dove faceva male.
+
+Il secondo motivo è che non si poteva guardare: `/dev/dashboard-preview` **non
+eredita il layout `(dashboard)`**, quindi non ha né testata né barra, e tutto il
+resto senza sessione reindirizza al login. Da lì «zero difetti» voleva dire
+«niente da misurare».
+
+### Che cosa è stato fatto
+
+- **Quattro destinazioni principali più «Altro»**: `.nav-barra` è una griglia a
+  cinque colonne; le nove secondarie stanno in un pannello che si apre **sopra**
+  la barra (`bottom: 100%`), non dentro — l'`aside` resta 72 px in entrambi gli
+  stati, ed è il numero da cui dipende il sollevamento del banner dei cookie.
+- **Un'istanza sola** di stato, hook e `FeedbackDialog`: prima erano tre, con
+  cinque destinazioni duplicate e `.nav-barra` che aveva **un solo figlio
+  diretto** invece di cinque.
+- **Feedback e «Passa a Pro» sono pulsanti**, non più link con `href={pathname}`
+  — cioè collegamenti alla pagina in cui sei già.
+- **Il banner dei cookie non è più coperto**: `body:has(...) .consenso-banner`
+  lo solleva di `72px + safe-area`. In CSS e non in JavaScript, perché
+  `consenso.tsx` vive nel layout radice e la prima versione con `useEffect` è
+  costata **1.392 byte** a tutte le pagine, editor compreso.
+- **Anteprima autenticata** (`/dev/dashboard-vera`, undici varianti): anteprima
+  del **layout condiviso**; solo il contenuto esplicitamente montato è reale, le
+  altre varianti verificano sessione, testata, barra e area del contenuto. In
+  produzione fa `notFound()`.
+
+### Il budget, e come è tornato verde senza alzare il tetto
+
+La navigazione nuova sforava. Recuperati **161 byte di margine** spostando
+quattro stringhe di classi statiche da `sidebar-routes.tsx` a `globals.css`
+(`.nav-desktop-list`, `.nav-desktop-bottom`, `.sidebar-toggle`, il box promo):
+le classi Tailwind stanno nel pacchetto JS, il CSS no. E `Escape` è passato da
+un listener globale a `onKeyDown` sul pannello, sfruttando il fatto che il focus
+è già dentro: −332 byte fra effetto, cleanup e closure.
+**423.339 / 423.500.** Il tetto non è stato toccato.
+
+### La prova
+
+`test-mobile-recovery` sale da 100 a **202 controlli** e adesso misura **ogni
+figlio**, non il contenitore: 320/360/375/414 px × cinque figli diretti, quattro
+href attesi, niente fuori dal viewport, 44×44, nessun doppione nel pannello,
+`aside` 72 px aperto e chiuso, Escape con ritorno del focus, Cestino attivo al
+clic e dopo avanti/indietro del browser, ordine del gruppo inferiore sul
+desktop, banner del consenso cliccabile col pannello aperto.
+
+⚠️ **Il Cestino si misura a pannello aperto**: è una voce secondaria, quindi nel
+DOM esiste solo mentre il pannello è aperto. La prima versione lo leggeva dopo
+la chiusura e trovava «elemento assente», non «non attivo».
+
+⚠️ **Controllo negativo fatto**: sesto figlio iniettato → rilevato; comando
+rimpicciolito con `!important` → rilevato (senza `!important` il CSS lo difende
+davvero, `min-height: 44px`); banner senza il sollevamento → −71 px invece di
++1. Una prova che non sa diventare rossa non protegge niente.
+
+---
+
 ## 4 agosto 2026 — Voce 9: il workflow n8n, e il codice che nessuno avrebbe provato
 
 Marco: «procedi con il punto 4». Era la voce **9** — SDK plugin e workflow n8n —

@@ -124,9 +124,16 @@ try {
   // href `null`, e un fallimento che sembrava un difetto del prodotto.
   // Stessa trappola del 27/7 col menu delle schede: il testo e' fatto per
   // cambiare, un `data-testid` no.
-  await pg.waitForSelector('[data-testid="sidebar-trash"]', { timeout: 15_000 });
+  //
+  // ⚠️ QUALIFICATO CON `.nav-desktop` (5/8). Dalla riorganizzazione della barra
+  // il Cestino esiste in DUE punti del DOM — mobile e desktop — e non e' un
+  // duplicato: sono superfici alternative, mai visibili insieme. Qui il
+  // viewport e' 1500px, quindi quella vera e' la desktop; senza qualificare,
+  // `querySelector` prenderebbe la prima in ordine di documento, cioe' la
+  // mobile, e la prova misurerebbe la superficie sbagliata.
+  await pg.waitForSelector('.nav-desktop [data-testid="sidebar-trash"]', { timeout: 15_000 });
   const cestino = await pg.evaluate(
-    () => document.querySelector('[data-testid="sidebar-trash"]')?.getAttribute("href") ?? null,
+    () => document.querySelector('.nav-desktop [data-testid="sidebar-trash"]')?.getAttribute("href") ?? null,
   );
   check(
     Boolean(cestino && cestino !== "/dashboard"),
