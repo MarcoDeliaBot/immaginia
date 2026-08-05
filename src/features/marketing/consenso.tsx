@@ -134,7 +134,10 @@ fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
           // quando c'è (vedi l'effetto qui sopra) e vale 0 quando non c'è —
           // così da sloggato il banner resta attaccato in fondo com'era.
           // ─────────────────────────────────────────────────────────────────
-          className="consenso-banner fixed inset-x-0 bottom-0 z-[80] border-t bg-white p-4 shadow-[0_-4px_24px_rgba(0,0,0,.08)]"
+          // ⚠️ Lo z-index NON è qui: sta in `.consenso-banner` dentro
+          // `globals.css`, col perché accanto. Rimetterlo qui riporterebbe il
+          // difetto del 5/8 e renderebbe di nuovo cieca la prova.
+          className="consenso-banner fixed inset-x-0 bottom-0 border-t bg-white p-4 shadow-[0_-4px_24px_rgba(0,0,0,.08)]"
         >
           <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-4">
             <p className="min-w-[16rem] flex-1 text-[14.5px] leading-6 text-slate-700">
