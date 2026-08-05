@@ -681,11 +681,20 @@ console.log("\n— Navigazione della Dashboard —");
   // «elemento assente»: una prova costruita così sarebbe rossa per il motivo
   // sbagliato oggi, e verde per il motivo sbagliato il giorno che l'attivo si
   // rompe davvero.
+  // ⚠️ SI LEGGE L'ATTRIBUTO, NON IL COLORE (5/8). Fino a ieri questa riga
+  // cercava `/violet-700|violet-100/` nell'HTML della voce: funzionava, ma
+  // legava la prova a una CLASSE DI STILE — cioè alla cosa che per mestiere
+  // cambia. Bastava passare il viola a un'altra tonalità e questa suite sarebbe
+  // diventata rossa senza che nulla si fosse rotto; peggio, bastava che una
+  // classe viola comparisse per un altro motivo (un badge, un bordo) perché
+  // diventasse VERDE senza che lo stato attivo funzionasse. È la stessa trappola
+  // delle parole tradotte del 27/7. `aria-current` è l'informazione vera: è ciò
+  // che sente chi non vede il viola, quindi è ciò che va protetto.
   const cestinoAttivo = async () => {
     await apriAltro();
     const stato = await page.evaluate(() => {
       const el = document.querySelector('.nav-mobile [data-testid="sidebar-trash"]');
-      return el ? /violet-700|violet-100/.test(el.innerHTML + el.className) : null;
+      return el ? el.getAttribute("aria-current") === "page" : null;
     });
     await page.keyboard.press("Escape");
     await page.waitForSelector('[data-testid="nav-pannello"]', { state: "detached", timeout: 5_000 });

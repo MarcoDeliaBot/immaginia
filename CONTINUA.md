@@ -10,6 +10,79 @@
 
 ---
 
+## 5 agosto 2026 (terzo blocco) — La voce attiva si sente, non solo si vede
+
+La navigazione della Dashboard marcava la sezione corrente **solo con due classi
+di colore** (`text-violet-700`, `bg-violet-100`) in `sidebar-item.tsx`. Due
+conseguenze, e la seconda è quella che si ripete.
+
+**Chi non vede il viola non sa dov'è.** L'informazione «sei in questa sezione»
+esisteva unicamente come colore: nessun `aria-current`, quindi per un lettore di
+schermo la voce corrente era una voce come le altre.
+
+**E la prova era costretta a leggere uno stile.** `cestinoAttivo`, in
+`test-mobile-recovery.mjs`, cercava `/violet-700|violet-100/` nell'`innerHTML`
+della voce, perché non c'era altro a cui aggrapparsi. Stessa forma del guaio del
+27/7 con le parole tradotte: una classe di stile è fatta per cambiare, un
+attributo semantico no.
+
+### Non era un rischio teorico — misurato, non dedotto
+
+Elencando in browser le voci delle due barre con `?cestino=1` attivo: **una
+sola** porta `aria-current="page"` (il Cestino, giusto), ma **due** sono viola —
+l'altra è `/genera-immagini`, che ha il badge «NOVITÀ» con quelle stesse classi
+e non è affatto la sezione corrente. Il vecchio controllo era a **un badge di
+distanza** dal diventare verde per il motivo sbagliato: se un giorno il Cestino
+avesse guadagnato un'etichetta, la prova avrebbe detto «attivo» di una voce
+spenta.
+
+### Che cosa è stato fatto
+
+- `sidebar-item.tsx` rende `aria-current` quando `isActive` è vero: **`page`**
+  sulle destinazioni (`Link`), **`true`** sulle altre due forme — l'azione
+  (`<button>`) e la voce non ancora navigabile (`<span role="link">`), che non
+  sono pagine.
+- `test-mobile-recovery.mjs` legge `getAttribute("aria-current") === "page"`.
+
+⚠️ **La discriminazione è dentro la corsa verde**: i quattro controlli del
+Cestino *alternano* — vero al clic, falso tornando alla Home, falso con
+«indietro», vero con «avanti». Una lettura che non vedesse davvero l'attributo
+non potrebbe produrre quell'alternanza.
+
+### Il budget: 35 byte, tetto non toccato
+
+Misurato su **due build pulite** della stessa macchina, con e senza la modifica:
+**423.325 → 423.360 su 423.500**. Costo esatto **35 byte**. Margine residuo
+**140**.
+
+⚠️ La nota preparatoria parlava di `423.371 → 423.406` e 94 byte di margine:
+quei numeri erano corretti sulla base di ieri, ma l'hotfix del consenso ha tolto
+`z-[80]` dal JSX e liberato 14 byte. Un numero di budget vale solo insieme al
+commit su cui è stato misurato — riportarlo senza rimisurare avrebbe scritto in
+CONTINUA.md una cifra falsa.
+
+### Verifica
+
+`npx tsc --noEmit` pulito · `npm run lint` pulito · build di produzione con
+`NEXT_PUBLIC_E2E=true` · `npm run test:budgets` verde ·
+**`npm run test:e2e:mobile` 205/205**.
+
+⚠️ **Il server non si verifica col codice HTTP.** La 3000 e la 3001 erano
+occupate da altri processi; una porta che risponde `200` può essere
+l'applicazione di qualcun altro, e la suite girerebbe contro il bersaglio
+sbagliato senza accorgersene. Il controllo giusto è **«il log del MIO processo
+dice `Ready`»**. Scelta la 3401 dopo aver elencato le porte in ascolto, e
+atteso `Ready` nel log del processo avviato da me.
+
+⚠️ **E i file non si copiano da un worktree più vecchio di `main`.** Il worktree
+di questo lavoro stava a `0a1567a`: copiare `test-mobile-recovery.mjs`,
+`CONTINUA.md` e `ROADMAP.md` per intero avrebbe cancellato **73 righe** del
+blocco sul banner del consenso (PR #11) e l'intera voce della PR #13, senza
+alcun conflitto e senza alcun errore. Si riparte dalla versione di `main` e si
+riapplica **solo** la modifica voluta.
+
+---
+
 ## 5 agosto 2026 — Il rosso della PR #11 era la prova, non il prodotto
 
 Il job `browser (smoke)` è caduto su `e2e/test-card-actions.mjs` riga 124. La

@@ -13,6 +13,11 @@ interface SidebarItemProps {
    * che un lettore di schermo annuncia come «vai a questa pagina».
    */
   href?: string;
+  /**
+   * La sezione in cui l'utente si trova adesso. Si vede (viola) **e si sente**:
+   * rende `aria-current`, altrimenti l'informazione esiste solo per chi
+   * distingue il colore. Vedi la nota accanto all'attributo, più sotto.
+   */
   isActive?: boolean;
   onClick?: () => void;
   /** accento (es. Passa a Pro): icona/corona gialla */
@@ -63,6 +68,17 @@ export const SidebarItem = ({
         : href
           ? { href, onClick }
           : { type: "button", onClick })}
+      // ⚠️ LO STATO ATTIVO NON PUÒ ESSERE SOLO COLORE (5/8). Fino a oggi la
+      // voce corrente si riconosceva unicamente da `text-violet-700` /
+      // `bg-violet-100`: chi usa un lettore di schermo non aveva **nessun**
+      // modo di sapere in quale sezione si trovava. E le prove, non avendo
+      // altro a cui aggrapparsi, leggevano quelle classi — lo stesso legame
+      // fragile già pagato il 27/7 con le parole tradotte, perché una classe
+      // di stile è fatta per cambiare e un attributo semantico no.
+      // `page` sulle destinazioni; `true` sulle altre due forme (l'azione e la
+      // voce non ancora navigabile), che non sono pagine: dire «page» di un
+      // pulsante sarebbe preciso quanto la classe che ha sostituito.
+      aria-current={isActive ? (href ? "page" : true) : undefined}
       data-testid={testId}
       title={label}
       aria-label={label}
