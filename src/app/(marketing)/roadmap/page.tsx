@@ -433,6 +433,10 @@ const delivered = [
 // questa lista ha promesso per nove release la casella «per il tuo brand», che
 // si ricorda dalla release 63.
 const autonomous = [
+  // ── 5/8, aperta dal lavoro sul collegamento degli account ────────────────
+  // Detta a chi la userebbe: oggi si collega e non si scollega, e il motivo
+  // del rinvio riguarda la sicurezza di chi resta senza altri modi di entrare.
+  "Da oggi puoi collegare Google e GitHub al tuo account dalle impostazioni. Manca il contrario: scollegare Google o GitHub non si può ancora fare, e non per dimenticanza — prima va costruito il divieto di togliere l'ultimo modo che hai per entrare, altrimenti basta un giorno storto del provider per restare chiusi fuori dal proprio account",
   // ── 5/8, segnalata da Marco: incompetech.com/graphpaper ──────────────────
   // Detta a chi la userebbe. Il pezzo che riguarda chi legge non e' la display
   // list: e' che la carta entra nel progetto come un livello vero, quindi ci si

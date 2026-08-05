@@ -160,7 +160,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **30 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **31 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -285,29 +285,30 @@ blocco»), con la **release 103**.
 | **10** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
 | **11** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
 | **12** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
-| **13** | **35** — ricompense che si sentono | Promessa pubblica. Gli XP ci sono, il premio no: è la più visibile delle sei |
-| **14** | **36** — contatti fra chi crea e chi cerca | Promessa pubblica, ed è il motivo per cui uno costruisce un portfolio |
-| **15** | **41** — confronto fra due versioni | La cronologia c'è dal 24/7 e nessuno la può leggere |
-| **16** | **43** — rifiniture dei diagrammi | Due cose che si vedono subito, e sono piccole |
-| **17** | **45** — «chiedo una critica» in pubblico | La critica esiste, si può chiedere solo da dentro |
-| **18** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
-| **19** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
-| **20** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
-| **21** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
-| **22** | **38** — feed per qualità e diversità | Confina con MUSA: le regole vanno versionate |
-| **23** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
-| **24** | **37** — font gratuiti in crescita | Lavoro continuo, non un traguardo |
-| **25** | **44** — sezioni storiche della homepage | Dal pannello si aggiunge, non si modifica |
-| **26** | **46** — valutare WebCodecs | ⚠️ È una **valutazione**, e può finire con «restiamo dove siamo» |
-| **27** | **42** — sesto split e i 260 `as any` | Igiene. Ultima non per importanza: non la vede nessuno finché non rompe |
-| **28** | **40** — lingue fuori dall'UE | ⛔ **Dopo la 32**: ogni lingua nuova è un file da 110 KB |
+| **13** | **57** — «Scollega» un provider, col divieto sull'ultimo *(aperta oggi)* | ⚠️ **Sta qui perché oggi il collegamento è una porta a senso unico.** Dal 5/8 si collega e non si scollega: chi sbaglia account resta com'è. Non è un'emergenza — nessuno perde dati — ma è un vincolo che cresce col numero di persone, ed è più caro da togliere dopo. Il lavoro non è il pulsante: è il **divieto di togliere l'ultimo metodo**, calcolato sul server |
+| **14** | **35** — ricompense che si sentono | Promessa pubblica. Gli XP ci sono, il premio no: è la più visibile delle sei |
+| **15** | **36** — contatti fra chi crea e chi cerca | Promessa pubblica, ed è il motivo per cui uno costruisce un portfolio |
+| **16** | **41** — confronto fra due versioni | La cronologia c'è dal 24/7 e nessuno la può leggere |
+| **17** | **43** — rifiniture dei diagrammi | Due cose che si vedono subito, e sono piccole |
+| **18** | **45** — «chiedo una critica» in pubblico | La critica esiste, si può chiedere solo da dentro |
+| **19** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
+| **20** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
+| **21** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
+| **22** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
+| **23** | **38** — feed per qualità e diversità | Confina con MUSA: le regole vanno versionate |
+| **24** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
+| **25** | **37** — font gratuiti in crescita | Lavoro continuo, non un traguardo |
+| **26** | **44** — sezioni storiche della homepage | Dal pannello si aggiunge, non si modifica |
+| **27** | **46** — valutare WebCodecs | ⚠️ È una **valutazione**, e può finire con «restiamo dove siamo» |
+| **28** | **42** — sesto split e i 260 `as any` | Igiene. Ultima non per importanza: non la vede nessuno finché non rompe |
+| **29** | **40** — lingue fuori dall'UE | ⛔ **Dopo la 32**: ogni lingua nuova è un file da 110 KB |
 
 #### 5 · Le costruisco spente — l'interruttore è tuo
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **29** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
-| **30** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
+| **30** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
+| **31** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
 
 ---
 
@@ -369,6 +370,7 @@ iniziale le importi, e un controllo che impedisca ai due di divergere.
 | 54 | **Dominio breve alternativo** — *chiesta da Marco il 5/8* · ⚠️ **misurato: la richiesta letterale è impossibile** | ⛔ **Il dominio di primo livello chiesto da Marco NON ESISTE.** Misurato e non dedotto: una richiesta NS per quel TLD ai server radice (via `8.8.8.8`) torna **NXDOMAIN**, mentre la stessa richiesta per `ai.` restituisce i server di `nic.ai`. Non è un codice di paese ISO 3166-1 assegnato e non è delegato nella radice, quindi **non esiste nessun registro a cui chiederlo**: non c'è niente da verificare né da comprare. Chiederlo a un rivenditore darebbe «non disponibile», che è la risposta giusta per il motivo sbagliato. **Che cosa resta da decidere, e questo è tuo**: se prendere l'unica cosa vicina che esiste davvero, cioè lo stesso nome sotto `.ai` (Anguilla), il TLD che il settore usa come gioco di parole. ⚠️ Due cose prima di spendere: il `.ai` costa **molto** più di un `.com` (decine di euro l'anno, registrazione minima biennale) e **non** ha valore SEO — servirebbe come **redirect** verso `www.immaginia.com` e come difesa del nome, non come casa del prodotto. ⚠️ **L'assenza di DNS non è la prova che un dominio sia libero**: uno registrato e mai configurato si presenta identico. La verifica vera è un whois sul registro. **Fuori dalla pagina pubblica, e il nome non si scrive in nessun file**: sta nella richiesta di Marco del 5/8. |
 | 55 | **Stato di elaborazione sulle immagini** — *chiesta da Marco il 5/8* | ⚠️ **Il punto di partenza, misurato: l'effetto non c'è su NESSUNA operazione, e dove c'è qualcosa è nel posto sbagliato.** «Rimuovi sfondo» attenua la **miniatura nella barra laterale** (`opacity-50`) e mette un `Loader` che gira dentro il pulsante: sull'immagine vera, sul foglio, **non succede niente**. Lo stesso schema — un `Loader` che gira dentro un pulsante — si ripete identico in `ai-sidebar`, `magic-eraser-sidebar`, `magic-layers-sidebar`, `background-sidebar`, `image-sidebar`, `mockup-sidebar`, `animate-sidebar`, `bulk-sidebar`, `barcode-artistico` e nell'upscale di `properties-panel`; `filter-sidebar` non ha **nessuno** stato. Cioè: lo spinner generico che Marco esclude è oggi l'**unico** meccanismo del prodotto. **I confini, e sono cinque.** **(1)** L'effetto sta **sull'oggetto del canvas**, non nel pannello — è l'unico modo perché «l'effetto appartiene all'immagine in elaborazione» sia vero, e obbliga a un livello di servizio `selectable: false, evented: false`: un livello sopra la foto **ruba i clic**, ed è già costato una consegna il 26/7. **(2)** Lo stato non vive dentro `buildEditor`: l'oggetto `editor` viene ricostruito a ogni `save()`, quindi una variabile dichiarata lì si azzera — il timbro clone è costato tre consegne per questo, e la forma giusta è una `WeakMap` legata al **canvas**. **(3)** La soglia sotto cui non si lampeggia è **un numero**, e va scritto in un posto solo: se ogni chiamante lo ridichiara, divergono al secondo strumento. **(4)** Il comando che ha avviato l'operazione si disabilita, e **il pulsante non è l'unica porta**: gli stessi strumenti partono anche dalla barra flottante, dal menu contestuale e dai deep-link `?strumento=` — disabilitare solo il pulsante del pannello lascia tre strade aperte al doppio clic. **(5)** L'errore **sostituisce** l'animazione con un messaggio e un «Riprova» sull'immagine: oggi l'errore è un `toast.error` che scompare da solo. Stati obbligatori: `idle`, `processing`, `success`, `error`. Rispettare `prefers-reduced-motion`, e **niente percentuali inventate** quando il backend non dà un progresso vero. Quindi la prova non è «l'effetto compare», è **l'elenco delle operazioni**: un controllo che deriva gli strumenti asincroni dal manifesto dei plugin e pretende i quattro stati per ognuno, altrimenti il decimo strumento nasce senza e non se ne accorge nessuno. ⛔ **Costo dichiarato**: l'editor ha **148 byte** liberi e questa voce non ci sta senza pagarsi il posto — ma la CSS della scansione **non** paga, perché le classi Tailwind stanno nel pacchetto JS e il foglio no (161 byte recuperati così il 5/8). |
 | 56 | **Carta e griglie stampabili** — *segnalata da Marco il 5/8 con [incompetech.com/graphpaper](https://incompetech.com/graphpaper/)* | **Che cos'è**: 77 generatori di carta stampabile in sette famiglie — quadretti, puntinata, isometrica, esagonale, triangolare, polare, logaritmica, pentagrammi musicali, Cornell, storyboard, prospettiva a uno e due punti, goban, mappe esagonali numerate, ternaria, punto croce, spirali, calligrafia. ⚡ **La ragione per cui è poco lavoro non è ottimismo: è la forma del sorgente, misurata il 5/8 leggendo la pagina in browser.** I generatori **non scrivono un PDF**: ognuno è un oggetto `{id, name, blurb, spacing, weight, extras[], draw(p)}` e `draw` restituisce una **display list** di sole sette primitive — `L` linea, `P` polilinea (con flag «chiusa»), `D` disco pieno, `C` cerchio, `T` testo, `R` rettangolo, `S` stile. Il PDF nasce **dopo**, in `dlToPdfOps(p, dl)`, **3.180 caratteri, l'unico punto dell'intero file che conosce il formato d'uscita**. Quindi il lavoro non è «portare 77 generatori»: è **scrivere la funzione gemella** — `dlToFabric(dl)` o `dlToSvg(dl)` — e i 77 arrivano insieme. Gli `extras` sono a loro volta dichiarativi (undici tipi: `chk`, `num`, `sel`, `col`, `txt`, `pct`, `wt`, `gridleft/right/top/bottom`), quindi **anche il pannello dei parametri si genera**, invece di scriverne 77. **Licenza: CC0 1.0, pubblico dominio** — letterale sulla pagina: «This file and the PDFs it produces are released under CC0 1.0 (public domain). Based on the original Perl graph paper generators by Kevin MacLeod.» È **sopra** la soglia della regola 7 (MIT/Apache/BSD): CC0 non chiede nemmeno l'attribuzione. ⚠️ **La citeremo lo stesso**, in `THIRD-PARTY-NOTICES.md` e nella pagina: non è un obbligo, è il motivo per cui esistono cose come questa. **Le due superfici, e sono lavori diversi.** **(a)** *Strumento nell'editor*: la carta diventa un **livello vero** del progetto, quindi ci disegni sopra, ci metti il logo e la esporti in PNG/PDF come qualsiasi altra cosa. ⛔ **Non va confusa con `grid-guides.ts`**, che disegna su `contextTop` ed è **esclusa da export e salvataggio** per costruzione: quella è un aiuto al disegno, questa è il contenuto. **(b)** *Pagina pubblica* costruita con `features/marketing/tool-landing.tsx` (che pretende `limits`), sul modello di `/collage` e `/rimuovi-sfondo`, col pulsante verso `/demo?strumento=…` e la riga in `src/app/sitemap.ts` **nello stesso commit** — un gate vede solo dove lo si punta, e l'audit SEO legge la sitemap. «Carta quadrettata da stampare» è una ricerca costante, e la concorrenza è fatta di siti pieni di pubblicità. **I confini da non fingere completati.** **(1)** ⛔ **Il peso non entra nell'editor**: ~238 KB di JavaScript contro **140 byte** liberi nel pacchetto iniziale. Si carica con `import()` alla prima apertura dello strumento — la strada già presa per la penna Bézier (`editor-pen-bridge.ts`), e qui più giusta ancora: nessuno apre l'editor *per caso* volendo carta millimetrata. **(2)** **Il PDF si esporta dal nostro motore, non dal loro**: `editor-exporters.ts` fa già PDF e PDF da stampa, e due generatori di PDF vuol dire due comportamenti sullo stesso pulsante Scarica. Del loro si prende la **geometria**, non l'uscita. **(3)** **Le misure in millimetri devono restare vere sulla carta**: un quadretto da 5 mm che esce da 4,7 rende lo strumento inutile proprio a chi lo cerca — la prova è **misurare il PDF esportato**, non guardare l'anteprima. **(4)** **I 77 non entrano in un pannello solo**: servono le sette famiglie come gruppi, con **anteprima vera** di ognuna — «il contenuto È l'interfaccia, mai icone generiche», e qui l'anteprima si genera dalla display list a costo quasi zero. **(5)** ⚠️ **Non è su GitHub, e non serve che lo sia**: cercato il 5/8, l'unico repository col nome giusto (`epswartz/graphpaper`) è un altro progetto. L'applicazione **è** il sorgente — un file HTML solo, **447 KB, zero risorse esterne** (misurate: nessuna richiesta di rete oltre al documento) — e il sito la offre sotto il titolo «Copy, Remix, Reuse». |
+| 57 | **«Scollega» un provider, col divieto di togliere l'ultimo** — *aperta il 5/8 dal lavoro sul collegamento* | ⚠️ **Non è una voce che ho trovato: è quella che ho lasciato aperta di proposito, e Marco l'ha decisa sapendolo.** Dal 5/8 si può **collegare** Google e GitHub da `/account`; **scollegare** no, e questo rende il collegamento una **porta a senso unico**: chi collega l'account Google sbagliato non ha modo di tornare indietro dall'interfaccia, e quel `providerAccountId` non è riusabile altrove perché è chiave primaria. **Il motivo del rinvio, che resta valido**: scollegare può **chiudere fuori di casa**. Chi collega Google e poi toglie la password — o chi arriva da un invito e non ne ha mai avuta una — il giorno in cui Google gli nega l'accesso non ha più nessuna porta. Quindi il lavoro **non è il pulsante**: è il **divieto di togliere l'ultimo metodo rimasto**, che va calcolato sul server (password presente + provider collegati) e non nell'interfaccia, dove chiunque può aggirarlo. `unlinkAccount` esiste già nell'adapter Drizzle: la parte facile è quella. Il confine da non fingere completato: **una prova che tenta di togliere l'ultimo metodo e riceve un rifiuto**, non una prova che il pulsante compare. |
 | 46 | **Valutare WebCodecs** — *entrata in coda il 4/8* | *Dal blocco B dell'analisi concorrenza, approvata da Marco il 26/7: «da decidere INSIEME alle animazioni, non dopo».* L'export video passa da `ffmpeg.wasm`; WebCodecs usa l'accelerazione hardware. ⚠️ È una **valutazione**, non un lavoro: il risultato può benissimo essere «restiamo dove siamo». **Fuori dalla pagina pubblica**: è una scelta di motore. |
 
 *(La voce 24 — la copertina dell'articolo — è stata **chiusa il 4/8**. Campo
@@ -428,6 +430,8 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 
 | Voce | Che cosa manca, esattamente |
 |---|---|
+| 🔑 **Il giro vero con Google e GitHub, dopo il deploy** — *aperta il 5/8* | ⛔ **È l'unica prova che manca, e non la posso fare io**: richiede una sessione reale sul tuo account. Trenta secondi: entra con email e password, `/account` → **Collega Google** → devi tornare su `/account` con la conferma; poi esci e rientra **con Google**, e devi ritrovare i tuoi progetti. ⚠️ **In Preview non funziona e non è un difetto**: le callback OAuth puntano solo a `www.immaginia.com`, quindi un `redirect_uri_mismatch` lì è la risposta giusta. Rollback pronto: `git revert 3a25180` rimette tutto com'era, il blocco è in un commit solo |
+| 🔑 **La collisione concorrente sul collegamento** — *limite dichiarato il 5/8, non un difetto trovato* | ⛔ **L'integrità è garantita, l'esperienza no.** `linkAccount` dell'adapter Drizzle è un `INSERT` nudo, e la chiave primaria composta `(provider, providerAccountId)` — letta nella DDL — impedisce due righe per lo stesso account: questo è **verificato**. Quello che **non** è verificato è che cosa vede una persona quando quella violazione risale: l'errore attraversa Auth.js e diventa una redirezione, con un codice che nessuno ha ancora misurato. Per misurarlo servono **due `linkAccount` in corsa contro un Postgres vero**, e qui non c'è un database di prova isolato: niente docker-compose, nessuna `TEST_DATABASE_URL`, 5432 chiusa. ⛔ **Serve un ramo di database su Neon**, che è sul tuo account. Finché non c'è, questo resta scritto come limite invece che spacciato per verificato |
 | ~~🔴 Search Console: premere «Richiedi esame»~~ | ✅ **CHIUSA il 31/7, verificata sullo schermo di Marco.** Search Console → *Problemi di sicurezza* dice **«Nessun problema rilevato»**: è il pannello dove quel contrassegno vive, quindi la segnalazione «pagine ingannevoli» **non c'è più**. La causa tecnica era chiusa dal 29/7 (niente SVG fra i caricamenti, file serviti con `default-src 'none'; sandbox`); adesso è chiusa anche la conseguenza. **Non va più ripetuta a ogni consegna** |
 | **1g · diff pixel col mockup** | Il PNG del mockup **su disco**. Esiste come immagine in conversazione, non come file |
 | **2f · musica con l'AI** | Le repository che Marco aveva indicato |
@@ -561,6 +565,92 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ 5 AGOSTO — Google e GitHub entrano, e collegano l'account che hai già
+
+<!-- changelog: si · 2026-08-05 -->
+
+Marco ha acceso le chiavi OAuth su Vercel. Misurato subito dopo:
+`/api/auth/providers` in produzione espone `credentials`, **`github`** e
+**`google`**. Da quel momento il login sociale c'è.
+
+E da quel momento c'era anche un difetto, che Marco ha trovato in un minuto.
+
+### Il difetto: la password giusta dichiarata sbagliata
+
+Entrando con Google su un'email già registrata con password si finiva su
+`/sign-in?error=OAuthAccountNotLinked` con scritto **«Email o password non
+validi»**. La riga era `{!!error && <AuthError>{t("auth.error.invalid")}</…>}`:
+**qualunque** codice diventava quel messaggio. Chi lo leggeva riprovava la
+password, che era giusta, all'infinito.
+
+### La domanda che decideva tutto, e Marco ha chiesto di non darla per buona
+
+**Auth.js collega da solo l'account OAuth all'utente della sessione?** Se sì, il
+lavoro era due pulsanti; se no, serviva un callback scritto a mano su un percorso
+di autenticazione — cioè la cosa che si sbaglia.
+
+Misurato eseguendo `handleLoginOrRegister`, **la funzione vera di `@auth/core`**,
+con un adapter in memoria e un JWT vero: nessun database toccato, nessun segreto
+OAuth, nessuna fixture da ripulire.
+
+| Scenario | `accounts` prima | `accounts` dopo |
+|---|---|---|
+| Sessione attiva, provider mai collegato | (vuota) | `google/…` → **stesso utente**, nessun secondo utente |
+| Dopo il logout, accesso Google | — | stesso `userId` |
+| **Senza** sessione, email già nota | (vuota) | **(vuota)** — `OAuthAccountNotLinked` |
+| Account già di **un altro** utente | `→ utente-B` | `→ utente-B`, **invariato** |
+| Cookie con firma sbagliata | (vuota) | **(vuota)** |
+
+**14 affermazioni su 14.** Il cookie arriva davvero al callback: `sameSite:
+"lax"`, non sovrascritto.
+
+⚠️ **Conseguenza: NIENTE callback `signIn` scritto a mano, NIENTE transazioni.**
+I requisiti di sicurezza che Marco aveva elencato — collegare solo con sessione
+autenticata, rifiutare un account di un altro, reggere la concorrenza, rifiutare
+un cookie non valido — sono già soddisfatti dalla libreria e dalla chiave
+primaria composta dello schema. Scriverli avrebbe duplicato una garanzia
+esistente sul percorso dove ogni riga in più è una riga che può sbagliare.
+`allowDangerousEmailAccountLinking` resta **spento**.
+
+### E un secondo difetto, trovato misurando invece che ragionando
+
+Marco: «misura dove finisce l'utente». Con una **sessione attiva**:
+
+| | prima | dopo |
+|---|---|---|
+| `?error=OAuthAccountNotLinked` | **307 → `/`** | 307 → `/account?erroreCollegamento=…` |
+| `?error=OAuthCallbackError` | **307 → `/`** | 307 → `/account?erroreCollegamento=…` |
+| `?error=AccessDenied` | **307 → `/`** | 307 → `/account?erroreCollegamento=…` |
+
+Chi premeva «Collega» e incontrava un intoppo **atterrava sulla homepage senza
+una parola**. La causa: `sign-in/page.tsx` faceva `if (session) redirect("/")`
+senza guardare l'errore. Corretta **una condizione**, non `pages.error` — che
+vale per tutta l'autenticazione: senza sessione il login normale resta identico
+(200 col riquadro), verificato prima e dopo.
+
+### ⚠️ Tre limiti dichiarati, perché non li scopra qualcun altro
+
+- **La concorrenza è verificata a metà.** La chiave primaria garantisce
+  l'**integrità** — letta nella DDL. L'**esperienza** della collisione no:
+  servirebbero due `linkAccount` in corsa contro un Postgres vero, e non esiste
+  un database di prova isolato. È nella lista «serve Marco».
+- **Il test sulla forma della risposta legge il SORGENTE**, non una risposta HTTP
+  viva: è una rete contro la regressione di scrittura, non una misura sulla
+  produzione.
+- **Il giro vero con Google non è stato eseguito**: richiede una sessione reale.
+
+### E la metà che manca, per scelta
+
+Si **collega** e non si **scollega**. Non è una dimenticanza: scollegare può
+chiudere fuori di casa chi resta senza altri metodi, e il lavoro vero è il
+**divieto di togliere l'ultimo**. È la **voce 57**, aperta oggi.
+
+**Verifica**: `npm run check` uscita 0, zero FAIL su 22 script · da 1962 a
+**1972 test** · disabilitazioni ESLint **46/46**, tetto mai alzato · CI verde su
+tutti e cinque i job · PR #17 unita.
 
 ---
 

@@ -10,6 +10,55 @@
 
 ---
 
+## 5 agosto 2026 (ottavo blocco) — OAuth acceso, e il collegamento degli account
+
+Marco ha messo le chiavi Google e GitHub su Vercel. Misurato subito:
+`/api/auth/providers` in produzione espone `credentials`, `github`, `google`.
+
+### Il difetto trovato da Marco in un minuto
+
+Entrando con Google su un'email già registrata: «Email o password non validi».
+La riga era `t("auth.error.invalid")` **fissa per qualunque codice**.
+
+### La misura che ha deciso il disegno
+
+Marco: «non assumere che `signIn(provider)` con una sessione JWT colleghi da
+solo». Eseguito `handleLoginOrRegister` (la funzione vera di `@auth/core
+0.41.3`) con adapter in memoria e JWT vero: **14/14**. Con sessione attiva
+Auth.js chiama `linkAccount` da sé; senza, rifiuta; su un account di un altro
+utente, rifiuta; con cookie non verificabile, rifiuta. `sameSite: "lax"`, quindi
+il cookie arriva davvero al callback.
+
+**Conseguenza**: nessun callback `signIn` a mano, nessuna transazione.
+
+### Il secondo difetto, e l'errore che avrei fatto senza misurare
+
+Con sessione attiva, `/sign-in?error=…` rimbalzava a `/` per tutti e tre i
+codici: il messaggio spariva. Corretta **una** condizione in `sign-in/page.tsx`,
+non `pages.error` che vale per tutta l'autenticazione.
+
+### ⚠️ Tre inciampi miei, tutti della stessa famiglia
+
+1. Due `eslint-disable` per una regola che questo ESLint non registra → lint rosso.
+2. Tolta la direttiva, il budget restava a 47: a contare era **il mio commento**
+   che nominava la stringa per dire di non averla usata.
+3. Il test sulla forma della risposta falliva perché **il mio commento** elencava
+   i campi vietati.
+
+Tre volte lo stesso schema: **un gate che cerca un testo non distingue il codice
+dalla prosa che ne parla.** Rimediato scartando i commenti prima di cercare, come
+già fa `check-roadmap-consistency` per `PIANI_A_PAGAMENTO_ATTIVI`.
+
+### Che cosa resta
+
+**Voce 57**: «Scollega», col divieto di togliere l'ultimo metodo. Rinviata da
+Marco sapendo il motivo. E due cose sue: il giro vero con Google dopo il deploy,
+e la collisione concorrente — che richiede un ramo Neon.
+
+**Verifica**: `npm run check` 0, 1972 test, CI verde su 5 job, PR #17 unita.
+
+---
+
 ## 5 agosto 2026 (settimo blocco) — Premi e Impostazioni sotto l'avatar
 
 Marco: «ora fai la voce 51 e 52». Fatte. Il pezzo che vale la pena rileggere non

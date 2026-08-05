@@ -2558,6 +2558,11 @@ const CODA_CANONICA = [
   // zero risorse esterne. Sta sulla pagina pubblica perche' e' l'unica richiesta
   // del giorno che diventa una superficie che le persone cercano da sole.
   { voce: 56, nome: "carta e griglie stampabili", stato: "Carta e griglie stampabili", pubblica: "arta da stampare: quadretti, puntinata, isometrica" },
+  // 5/8, aperta dal lavoro sul collegamento OAuth: si collega e non si
+  // scollega, e quella meta' non e' una dimenticanza — e' stata rinviata da
+  // Marco sapendo che scollegare puo' chiudere fuori di casa chi resta senza
+  // altri metodi. Il lavoro e' il DIVIETO, non il pulsante.
+  { voce: 57, nome: "scollega un provider, col divieto sull'ultimo", stato: "Scollega&raquo; un provider", pubblica: "scollegare Google o GitHub" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

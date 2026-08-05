@@ -54,6 +54,14 @@ export const RELEASES: Release[] = [
     title: "Premi e Impostazioni sono passate sotto il tuo avatar",
     changes: [
       {
+        kind: "nuovo",
+        text: "Puoi entrare in Immaginia con Google o con GitHub: i due pulsanti sono sulla pagina di accesso. E se avevi già un account con email e password, quello resta il tuo — dalle impostazioni colleghi Google o GitHub e poi entri come preferisci, ritrovando gli stessi progetti.",
+      },
+      {
+        kind: "corretto",
+        text: "Chi provava a entrare con Google usando un'email già registrata leggeva «Email o password non validi», e riprovava una password che era giusta. Adesso il messaggio dice che cosa è successo davvero e che cosa fare. Ogni tipo di intoppo ha il suo messaggio, invece di essere raccontato come una password sbagliata.",
+      },
+      {
         kind: "migliorato",
         text: "«Premi» e «Impostazioni» non stanno più nella barra laterale: le trovi nel menu che si apre sotto il tuo avatar, accanto ad Analytics. La barra serve a creare, quel menu serve alle cose tue — il tuo profilo, la tua attività, i tuoi premi, le tue impostazioni. Come Analytics sono collegamenti veri, quindi puoi aprirli in una scheda nuova o col tasto centrale.",
       },
