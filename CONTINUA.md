@@ -10,6 +10,53 @@
 
 ---
 
+## 5 agosto 2026 (quarto blocco) — Quattro richieste di Marco entrano in coda
+
+Solo documentazione: nessuna riga di prodotto. Marco ha chiesto quattro cose, e
+adesso hanno un numero, un posto nell'ordine e una riga in ogni superficie che
+il gate sorveglia.
+
+- **51 — Impostazioni sotto l'avatar** · **52 — Premi sotto l'avatar**. Sono una
+  decisione sola: entrambe sono voci di **account**, non destinazioni di lavoro.
+  ⚠️ Vanno fatte insieme alla barra del telefono: quella ha **cinque posti**, e
+  liberarne uno senza riassegnarlo lascia un buco — la griglia è a cinque
+  colonne, non a «quante ne restano».
+- **53 — ricerca legale sul marchio** · **54 — dominio breve alternativo**.
+  Sono **ricerche**, non lavori: possono finire con «non adesso».
+
+### Due scelte da spiegare
+
+**Perché 51-54 e non 47-50.** Mentre scrivevo, un'altra sessione aveva 47, 48,
+49 e 50 nel proprio lavoro non ancora committato. I numeri di voce non devono
+essere consecutivi (il gate pretende consecutive le **posizioni dell'ordine**,
+non i numeri): riusarli avrebbe prodotto due voci diverse con lo stesso
+identificativo in due rami, e nessun controllo se ne accorge finché non è tardi.
+
+**Perché 53 e 54 hanno `pubblica: null`.** Non è pigrizia, ed è il motivo per
+cui il campo esiste (lo usano già 42, 44, 46). Annunciare «stiamo valutando se
+registrare il marchio» dice a chiunque legga che oggi **non** è registrato. E
+scrivere su una pagina indicizzata il dominio che vorremmo comprare è il modo
+più rapido per trovarlo già preso, a un prezzo deciso da chi l'ha letto lì. Per
+la stessa ragione **il nome del dominio non è scritto in nessuno dei file**:
+sta nella richiesta di Marco del 5/8.
+
+### Il file conteso
+
+⚠️ `ROADMAP.md`, `docs/STATO.html`, `check-roadmap-consistency.mjs` e la pagina
+pubblica erano **tutti e quattro occupati** da modifiche non committate di
+un'altra sessione sul clone principale. Questo blocco è stato scritto in un
+**worktree separato su `origin/main`**, senza toccare quel lavoro. Quando l'altra
+sessione committerà ci sarà un conflitto su questi file: è normale, è visibile, e
+si risolve. Committare il clone com'era avrebbe invece spinto a metà il lavoro di
+qualcun altro — il guaio del 27/7, che CLAUDE.md descrive per esteso.
+
+Qui dentro c'è anche la **nota di roadmap su `aria-current`**, che era rimasta
+fuori dalla PR #14 per la stessa ragione.
+
+`roadmap-consistency` **557/557** · `tsc` pulito · `lint` pulito.
+
+---
+
 ## 5 agosto 2026 (terzo blocco) — La voce attiva si sente, non solo si vede
 
 La navigazione della Dashboard marcava la sezione corrente **solo con due classi

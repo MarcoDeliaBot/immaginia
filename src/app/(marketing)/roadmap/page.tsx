@@ -552,6 +552,14 @@ const planned = [
     title: "Chiedere una critica dalla pagina pubblica",
     text: "Con avviso a chi risponde. Oggi si puo' fare solo da dentro l'editor.",
   },
+  {
+    title: "Impostazioni nel menu dell'avatar",
+    text: "Oggi stanno nella barra laterale, insieme alle destinazioni di lavoro. Il loro posto e' il menu sotto l'avatar, dove si cercano le proprie cose.",
+  },
+  {
+    title: "Premi nel menu dell'avatar",
+    text: "Stessa ragione delle Impostazioni: i premi sono un fatto del tuo account, non una destinazione di lavoro.",
+  },
 
   {
     title: "App negli store (iOS/Android)",
