@@ -461,10 +461,8 @@ export const es: Record<TranslationKey, string> = {
   // ── Suscripciones / paywall ──
   "pro.title": "Pasa a Immaginia Pro",
   "pro.desc": "Desbloquea todas las herramientas mágicas",
-  "pro.feature.ai": "Generación de imágenes con IA",
-  "pro.feature.bg": "Eliminación de fondo en un clic",
-  "pro.feature.templates": "Plantillas premium",
-  "pro.feature.export": "Exportaciones sin marca de agua",
+  "pro.feature.ai": "Próximamente: tableros compartidos, Estudio de vídeo completo, imágenes generadas que se quedan contigo",
+  "pro.feature.templates": "Plantillas solo para suscriptores",
   "pro.cta": "Pasar a Pro ahora",
   "pro.manage": "Gestionar suscripción",
   "pro.success": "¡Bienvenido a Pro! 🎉",
@@ -727,7 +725,7 @@ export const es: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Proyecto {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Proyectos ilimitados",
+  "pro.feature.projects": "Hasta 5 Brand Kits en vez de uno",
   "pro.canceled.desc": "No pudimos procesar tu pago",
   "pro.success.desc": "Tu suscripción Pro está activa",
 

@@ -461,10 +461,8 @@ export const ga: Record<TranslationKey, string> = {
   // ── Subscriptions / paywall ──
   "pro.title": "Uasghrádaigh go Immaginia Pro",
   "pro.desc": "Díghlasáil na huirlisí draíochta go léir",
-  "pro.feature.ai": "Giniúint íomhánna AI",
-  "pro.feature.bg": "Baint chúlra le cliceáil amháin",
-  "pro.feature.templates": "Teimpléid phréimhe",
-  "pro.feature.export": "Easpórtálacha gan chomhartha uisce",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Uasghrádaigh anois",
   "pro.manage": "Bainistigh an síntiús",
   "pro.success": "Fáilte go Pro! 🎉",
@@ -727,7 +725,7 @@ export const ga: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Tionscadal {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Tionscadail gan teorainn",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Níorbh fhéidir linn d'íocaíocht a phróiseáil",
   "pro.success.desc": "Tá do shíntiús Pro gníomhach",
 

@@ -461,10 +461,8 @@ export const nl: Record<TranslationKey, string> = {
   // ── Abonnementen / paywall ──
   "pro.title": "Upgraden naar Immaginia Pro",
   "pro.desc": "Ontgrendel alle magische tools",
-  "pro.feature.ai": "AI-afbeeldingen genereren",
-  "pro.feature.bg": "Achtergrond verwijderen met één klik",
-  "pro.feature.templates": "Premium sjablonen",
-  "pro.feature.export": "Exports zonder watermerk",
+  "pro.feature.ai": "Binnenkort: gedeelde borden, volledige Video Studio, gegenereerde beelden die van jou blijven",
+  "pro.feature.templates": "Sjablonen alleen voor abonnees",
   "pro.cta": "Nu upgraden",
   "pro.manage": "Abonnement beheren",
   "pro.success": "Welkom bij Pro! 🎉",
@@ -727,7 +725,7 @@ export const nl: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Project {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Onbeperkt aantal projecten",
+  "pro.feature.projects": "Tot 5 Brand Kits in plaats van één",
   "pro.canceled.desc": "We konden je betaling niet verwerken",
   "pro.success.desc": "Je Pro-abonnement is actief",
 

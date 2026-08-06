@@ -68,37 +68,37 @@ export const SubscriptionModal = () => {
           </p>
         </div>
         <Separator />
+        {/* ─────────────────────────────────────────────────────────────────
+            ⚠️ RISCRITTA IL 5/8, E QUESTA È LA SUPERFICIE PEGGIORE IN CUI
+            AVERE UNA BUGIA.
+
+            Qui c'erano CINQUE voci, e quattro erano false: «progetti
+            illimitati» (il gratis li ha già illimitati), «generazione di
+            immagini con l'AI» (gratis, 8 al minuto), «rimozione sfondo in un
+            clic» (gratis) ed «esportazioni senza filigrana» (nessuna filigrana
+            esiste — l'unica nel codice è lo strumento con cui l'utente ne mette
+            una sua). Le stesse frasi tolte da `/prezzi` lo stesso giorno.
+
+            ⚠️ **Ed erano peggio qui che sul listino**: `/prezzi` la si sfoglia,
+            questa finestra compare **nel momento esatto in cui uno decide se
+            pagare** — cioè quando una frase falsa vale di più.
+
+            Le due frasi false non sono rimaste come chiavi morte: sono state
+            CANCELLATE da tutti e 32 i dizionari. Una frase falsa che resta nel
+            codice torna in superficie alla prima ricerca di «cosa offre il Pro».
+
+            Restano tre righe: due VERE oggi — i modelli riservati (l'unica cosa
+            che il codice riserva davvero, `projects.ts` risponde 402) e i Brand
+            Kit — e una che dichiara ciò che è in lavorazione invece di
+            spacciarlo per presente.
+            ───────────────────────────────────────────────────────────────── */}
         <ul className="space-y-2">
-          <li className="flex items-center">
-            <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
-            <p className="text-sm text-muted-foreground">
-              {t("pro.feature.projects")}
-            </p>
-          </li>
-          <li className="flex items-center">
-            <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
-            <p className="text-sm text-muted-foreground">
-              {t("pro.feature.templates")}
-            </p>
-          </li>
-          <li className="flex items-center">
-            <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
-            <p className="text-sm text-muted-foreground">
-              {t("pro.feature.ai")}
-            </p>
-          </li>
-          <li className="flex items-center">
-            <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
-            <p className="text-sm text-muted-foreground">
-              {t("pro.feature.bg")}
-            </p>
-          </li>
-          <li className="flex items-center">
-            <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
-            <p className="text-sm text-muted-foreground">
-              {t("pro.feature.export")}
-            </p>
-          </li>
+          {["pro.feature.templates", "pro.feature.projects", "pro.feature.ai"].map((chiave) => (
+            <li key={chiave} className="flex items-center">
+              <CheckCircle2 className="size-5 mr-2 shrink-0 fill-[#7C3AED] text-white" />
+              <p className="text-sm text-muted-foreground">{t(chiave as never)}</p>
+            </li>
+          ))}
         </ul>
         <DialogFooter className="pt-2 mt-4 gap-y-2">
           <Button

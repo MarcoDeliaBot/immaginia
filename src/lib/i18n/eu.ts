@@ -461,10 +461,8 @@ export const eu: Record<TranslationKey, string> = {
   // ── Harpidetzak / paywall ──
   "pro.title": "Hobetu Immaginia Prora",
   "pro.desc": "Desblokeatu tresna magiko guztiak",
-  "pro.feature.ai": "AA bidezko irudi-sorkuntza",
-  "pro.feature.bg": "Atzeko planoa klik batean kentzea",
-  "pro.feature.templates": "Premium txantiloiak",
-  "pro.feature.export": "Ur-markarik gabeko esportazioak",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Hobetu orain",
   "pro.manage": "Kudeatu harpidetza",
   "pro.success": "Ongi etorri Prora! 🎉",
@@ -727,7 +725,7 @@ export const eu: Record<TranslationKey, string> = {
   "dash.templateProjectName": "{name} proiektua",
 
   // ── Pro (gehigarria) ──
-  "pro.feature.projects": "Proiektu mugagabeak",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Ezin izan dugu zure ordainketa prozesatu",
   "pro.success.desc": "Zure Pro harpidetza aktibo dago",
 

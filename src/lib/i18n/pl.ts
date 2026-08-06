@@ -461,10 +461,8 @@ export const pl: Record<TranslationKey, string> = {
   // ── Subskrypcje / paywall ──
   "pro.title": "Przejdź na Immaginia Pro",
   "pro.desc": "Odblokuj wszystkie magiczne narzędzia",
-  "pro.feature.ai": "Generowanie obrazów AI",
-  "pro.feature.bg": "Usuwanie tła jednym kliknięciem",
-  "pro.feature.templates": "Szablony premium",
-  "pro.feature.export": "Eksporty bez znaku wodnego",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Przejdź na Pro teraz",
   "pro.manage": "Zarządzaj subskrypcją",
   "pro.success": "Witaj w Pro! 🎉",
@@ -727,7 +725,7 @@ export const pl: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Projekt {name}",
 
   // ── Pro (dodatkowe) ──
-  "pro.feature.projects": "Nieograniczona liczba projektów",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Nie udało się przetworzyć Twojej płatności",
   "pro.success.desc": "Twoja subskrypcja Pro jest aktywna",
 

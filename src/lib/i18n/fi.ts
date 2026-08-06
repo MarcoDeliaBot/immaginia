@@ -461,10 +461,8 @@ export const fi: Record<TranslationKey, string> = {
   // ── Tilaukset / maksumuuri ──
   "pro.title": "Päivitä Immaginia Proon",
   "pro.desc": "Avaa kaikki taikatyökalut",
-  "pro.feature.ai": "Tekoälyn kuvien luonti",
-  "pro.feature.bg": "Taustan poisto yhdellä napsautuksella",
-  "pro.feature.templates": "Premium-mallit",
-  "pro.feature.export": "Vesileimattomat viennit",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Päivitä nyt",
   "pro.manage": "Hallitse tilausta",
   "pro.success": "Tervetuloa Proon! 🎉",
@@ -727,7 +725,7 @@ export const fi: Record<TranslationKey, string> = {
   "dash.templateProjectName": "{name}-projekti",
 
   // ── Pro (lisä) ──
-  "pro.feature.projects": "Rajattomasti projekteja",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Maksuasi ei voitu käsitellä",
   "pro.success.desc": "Pro-tilauksesi on aktiivinen",
 

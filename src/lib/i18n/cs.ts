@@ -461,10 +461,8 @@ export const cs: Record<TranslationKey, string> = {
   // ── Předplatné / paywall ──
   "pro.title": "Přejděte na Immaginia Pro",
   "pro.desc": "Odemkněte všechny kouzelné nástroje",
-  "pro.feature.ai": "Generování obrázků s AI",
-  "pro.feature.bg": "Odstranění pozadí jedním kliknutím",
-  "pro.feature.templates": "Prémiové šablony",
-  "pro.feature.export": "Exporty bez vodoznaku",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Přejít na Pro teď",
   "pro.manage": "Spravovat předplatné",
   "pro.success": "Vítejte v Pro! 🎉",
@@ -727,7 +725,7 @@ export const cs: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Projekt {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Neomezené projekty",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Vaši platbu se nepodařilo zpracovat",
   "pro.success.desc": "Vaše předplatné Pro je aktivní",
 

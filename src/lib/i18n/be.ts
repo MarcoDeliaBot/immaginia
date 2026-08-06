@@ -461,10 +461,8 @@ export const be: Record<TranslationKey, string> = {
   // ── Падпіскі / платны доступ ──
   "pro.title": "Перайдзіце на Immaginia Pro",
   "pro.desc": "Разблакуйце ўсе чарадзейныя інструменты",
-  "pro.feature.ai": "Генерацыя выяў праз ШІ",
-  "pro.feature.bg": "Выдаленне фону ў адзін клік",
-  "pro.feature.templates": "Прэміум-шаблоны",
-  "pro.feature.export": "Экспарт без вадзянога знака",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Перайсці на Pro зараз",
   "pro.manage": "Кіраваць падпіскай",
   "pro.success": "Сардэчна запрашаем у Pro! 🎉",
@@ -727,7 +725,7 @@ export const be: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Праект {name}",
 
   // ── Pro (дадаткова) ──
-  "pro.feature.projects": "Неабмежаваныя праекты",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Мы не змаглі апрацаваць вашу аплату",
   "pro.success.desc": "Ваша падпіска Pro актыўная",
 

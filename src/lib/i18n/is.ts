@@ -461,10 +461,8 @@ export const is: Record<TranslationKey, string> = {
   // ── Áskriftir / greiðsluveggur ──
   "pro.title": "Uppfærðu í Immaginia Pro",
   "pro.desc": "Opnaðu fyrir öll töfratólin",
-  "pro.feature.ai": "AI-myndsköpun",
-  "pro.feature.bg": "Bakgrunnsfjarlæging með einum smelli",
-  "pro.feature.templates": "Úrvalssniðmát",
-  "pro.feature.export": "Útflutningur án vatnsmerkis",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Uppfæra núna",
   "pro.manage": "Stjórna áskrift",
   "pro.success": "Velkomin(n) í Pro! 🎉",
@@ -727,7 +725,7 @@ export const is: Record<TranslationKey, string> = {
   "dash.templateProjectName": "{name}-verkefni",
 
   // ── Pro (auka) ──
-  "pro.feature.projects": "Ótakmörkuð verkefni",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Við gátum ekki unnið úr greiðslunni þinni",
   "pro.success.desc": "Pro-áskriftin þín er virk",
 

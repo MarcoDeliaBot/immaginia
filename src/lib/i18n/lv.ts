@@ -461,10 +461,8 @@ export const lv: Record<TranslationKey, string> = {
   // ── Abonementi / maksas siena ──
   "pro.title": "Jauniniet uz Immaginia Pro",
   "pro.desc": "Atbloķējiet visus burvju rīkus",
-  "pro.feature.ai": "AI attēlu ģenerēšana",
-  "pro.feature.bg": "Fona noņemšana ar vienu klikšķi",
-  "pro.feature.templates": "Premium veidnes",
-  "pro.feature.export": "Eksporti bez ūdenszīmes",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Jaunināt tagad",
   "pro.manage": "Pārvaldīt abonementu",
   "pro.success": "Laipni lūgti Pro! 🎉",
@@ -727,7 +725,7 @@ export const lv: Record<TranslationKey, string> = {
   "dash.templateProjectName": "{name} projekts",
 
   // ── Pro (papildu) ──
-  "pro.feature.projects": "Neierobežoti projekti",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Neizdevās apstrādāt jūsu maksājumu",
   "pro.success.desc": "Jūsu Pro abonements ir aktīvs",
 

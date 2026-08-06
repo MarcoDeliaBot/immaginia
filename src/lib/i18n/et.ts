@@ -461,10 +461,8 @@ export const et: Record<TranslationKey, string> = {
   // ── Subscriptions / paywall ──
   "pro.title": "Uuenda Immaginia Pro-le",
   "pro.desc": "Ava kõik võlutööriistad",
-  "pro.feature.ai": "AI-piltide genereerimine",
-  "pro.feature.bg": "Tausta eemaldamine ühe klõpsuga",
-  "pro.feature.templates": "Premium-mallid",
-  "pro.feature.export": "Vesimärgita eksport",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Uuenda kohe",
   "pro.manage": "Halda tellimust",
   "pro.success": "Tere tulemast Pro-sse! 🎉",
@@ -727,7 +725,7 @@ export const et: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Projekt {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Piiramatud projektid",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Me ei saanud sinu makset töödelda",
   "pro.success.desc": "Sinu Pro-tellimus on aktiivne",
 

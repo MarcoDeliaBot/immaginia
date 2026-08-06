@@ -2480,7 +2480,6 @@ const CODA_CANONICA = [
   // ROADMAP.md, nelle due direzioni. Adesso una riga aggiunta alla tabella e
   // dimenticata qui e' ROSSA, e una riga rimasta qui dopo essere sparita dalla
   // tabella pure. Il gesto minimo torna a essere UNO SOLO.
-  { voce: 30, nome: "pagina prezzi: il Pro promette cio' che e' gia' gratis", stato: "La pagina dei prezzi promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
   // ⚠️ IL COMMENTO CHE STAVA QUI PARLAVA DELLA VOCE 31 (Google Analytics), che
   // e' stata CHIUSA il 3/8 sera: la riga e' uscita e il commento e' rimasto
   // sopra la 32, dove sembrava descrivere lei. Tolto il 4/8. Un commento orfano
@@ -2491,6 +2490,11 @@ const CODA_CANONICA = [
   // La 33 e' la piu' piccola della coda ed e' la PRIMA dell'ordine: una frase
   // falsa su una pagina pubblica costa piu' di una funzione che manca.
   { voce: 33, nome: "modelli che non nascono ogni giorno", stato: "E ne nascono ogni giorno", pubblica: "modelli pronti scriviamo che ne nascono ogni giorno" },
+  // 5/8: promessa fatta OGGI su /prezzi e nella finestra del pagamento,
+  // col contrassegno «in arrivo». Entra in coda lo stesso giorno in cui
+  // viene promessa — e' la regola che il 4/8 ha fatto entrare sei voci
+  // dimenticate: una promessa pubblica e' un debito, non un'intenzione.
+  { voce: 58, nome: "le immagini generate restano tue", stato: "Le immagini generate restano tue", pubblica: "immagini che generi non si perdano" },
   // La 34 e' il difetto che ha fatto ricomparire la 0d il giorno dopo averla
   // chiusa: le consegne senza numero di release non hanno un posto nel
   // changelog, e il controllo che lo sorveglia guarda solo la VERSIONE.
@@ -2911,6 +2915,9 @@ const CHIUSE = [
   // Il changelog ospita le consegne senza numero, e un controllo derivato dalle
   // sezioni datate pretende che ognuna dichiari se viene annunciata.
   { nome: "changelog senza numero (4/8)", frase: "esce senza un numero di versione" },
+  // 5/8: il listino non vende piu' cio' che e' gia' gratis. Se questa frase
+  // ricompare in una coda, quella coda promette un lavoro fatto il 5 agosto.
+  { nome: "il listino non vende piu' il gia' gratis (5/8)", frase: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
   // ── 5/8: le due voci di menu spostate sotto l'avatar (51 e 52) ───────────
   // Se una di queste frasi ricompare in una coda, quella coda promette un
   // lavoro fatto il 5 agosto. Le voci erano `pubblica: null` — spostare una

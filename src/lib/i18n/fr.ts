@@ -458,10 +458,8 @@ export const fr: Record<TranslationKey, string> = {
   // ── Abonnements / paywall ──
   "pro.title": "Passez à Immaginia Pro",
   "pro.desc": "Débloquez tous les outils magiques",
-  "pro.feature.ai": "Génération d'images par IA",
-  "pro.feature.bg": "Suppression de l'arrière-plan en un clic",
-  "pro.feature.templates": "Modèles premium",
-  "pro.feature.export": "Exports sans filigrane",
+  "pro.feature.ai": "Bientôt : tableaux partagés, Studio vidéo complet, images générées qui restent les vôtres",
+  "pro.feature.templates": "Modèles réservés aux abonnés",
   "pro.cta": "Passer à Pro",
   "pro.manage": "Gérer l'abonnement",
   "pro.success": "Bienvenue dans Pro ! 🎉",
@@ -724,7 +722,7 @@ export const fr: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Projet {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Projets illimités",
+  "pro.feature.projects": "Jusqu'à 5 Brand Kits au lieu d'un",
   "pro.canceled.desc": "Nous n'avons pas pu traiter votre paiement",
   "pro.success.desc": "Votre abonnement Pro est actif",
 

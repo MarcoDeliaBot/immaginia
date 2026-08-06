@@ -461,10 +461,8 @@ export const da: Record<TranslationKey, string> = {
   // ── Abonnementer / betalingsmur ──
   "pro.title": "Opgradér til Immaginia Pro",
   "pro.desc": "Lås op for alle de magiske værktøjer",
-  "pro.feature.ai": "AI-billedgenerering",
-  "pro.feature.bg": "Fjernelse af baggrund med ét klik",
-  "pro.feature.templates": "Premium-skabeloner",
-  "pro.feature.export": "Eksporter uden vandmærke",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Opgradér nu",
   "pro.manage": "Administrér abonnement",
   "pro.success": "Velkommen til Pro! 🎉",
@@ -727,7 +725,7 @@ export const da: Record<TranslationKey, string> = {
   "dash.templateProjectName": "{name}-projekt",
 
   // ── Pro (ekstra) ──
-  "pro.feature.projects": "Ubegrænsede projekter",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Vi kunne ikke behandle din betaling",
   "pro.success.desc": "Dit Pro-abonnement er aktivt",
 

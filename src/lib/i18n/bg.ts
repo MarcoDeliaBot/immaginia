@@ -461,10 +461,8 @@ export const bg: Record<TranslationKey, string> = {
   // ── Абонаменти / платен достъп ──
   "pro.title": "Надградете до Immaginia Pro",
   "pro.desc": "Отключете всички магически инструменти",
-  "pro.feature.ai": "Генериране на изображения с ИИ",
-  "pro.feature.bg": "Премахване на фон с едно щракване",
-  "pro.feature.templates": "Премиум шаблони",
-  "pro.feature.export": "Експорти без воден знак",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Надградете сега",
   "pro.manage": "Управление на абонамента",
   "pro.success": "Добре дошли в Pro! 🎉",
@@ -727,7 +725,7 @@ export const bg: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Проект {name}",
 
   // ── Pro (допълнителни) ──
-  "pro.feature.projects": "Неограничен брой проекти",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Не успяхме да обработим плащането ви",
   "pro.success.desc": "Вашият Pro абонамент е активен",
 

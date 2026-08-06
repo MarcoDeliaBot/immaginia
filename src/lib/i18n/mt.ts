@@ -461,10 +461,8 @@ export const mt: Record<TranslationKey, string> = {
   // ── Abbonamenti / paywall ──
   "pro.title": "Aġġorna għal Immaginia Pro",
   "pro.desc": "Iftaħ l-għodda maġika kollha",
-  "pro.feature.ai": "Ġenerazzjoni ta' immaġni bl-AI",
-  "pro.feature.bg": "Tneħħija tal-isfond bi klikk waħda",
-  "pro.feature.templates": "Mudelli premium",
-  "pro.feature.export": "Esportazzjonijiet mingħajr watermark",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Aġġorna issa",
   "pro.manage": "Immaniġġja l-abbonament",
   "pro.success": "Merħba fi Pro! 🎉",
@@ -727,7 +725,7 @@ export const mt: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Proġett {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Proġetti bla limitu",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Ma stajniex nipproċessaw il-ħlas tiegħek",
   "pro.success.desc": "L-abbonament Pro tiegħek huwa attiv",
 

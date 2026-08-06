@@ -461,10 +461,8 @@ export const el: Record<TranslationKey, string> = {
   // ── Συνδρομές / paywall ──
   "pro.title": "Αναβάθμιση σε Immaginia Pro",
   "pro.desc": "Ξεκλειδώστε όλα τα μαγικά εργαλεία",
-  "pro.feature.ai": "Δημιουργία εικόνων με AI",
-  "pro.feature.bg": "Αφαίρεση φόντου με ένα κλικ",
-  "pro.feature.templates": "Premium πρότυπα",
-  "pro.feature.export": "Εξαγωγές χωρίς υδατογράφημα",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Αναβάθμιση τώρα",
   "pro.manage": "Διαχείριση συνδρομής",
   "pro.success": "Καλώς ήρθατε στο Pro! 🎉",
@@ -727,7 +725,7 @@ export const el: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Έργο {name}",
 
   // ── Pro (επιπλέον) ──
-  "pro.feature.projects": "Απεριόριστα έργα",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Δεν ήταν δυνατή η επεξεργασία της πληρωμής σας",
   "pro.success.desc": "Η συνδρομή σας Pro είναι ενεργή",
 

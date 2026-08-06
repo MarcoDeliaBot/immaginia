@@ -460,10 +460,8 @@ export const en = {
   // ── Subscriptions / paywall ──
   "pro.title": "Upgrade to Immaginia Pro",
   "pro.desc": "Unlock all the magic tools",
-  "pro.feature.ai": "AI image generation",
-  "pro.feature.bg": "One-click background removal",
-  "pro.feature.templates": "Premium templates",
-  "pro.feature.export": "Watermark-free exports",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Upgrade now",
   "pro.manage": "Manage subscription",
   "pro.success": "Welcome to Pro! 🎉",
@@ -726,7 +724,7 @@ export const en = {
   "dash.templateProjectName": "{name} project",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Unlimited projects",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "We could not process your payment",
   "pro.success.desc": "Your Pro subscription is active",
 

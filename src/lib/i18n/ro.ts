@@ -461,10 +461,8 @@ export const ro: Record<TranslationKey, string> = {
   // ── Abonamente / paywall ──
   "pro.title": "Treci la Immaginia Pro",
   "pro.desc": "Deblochează toate instrumentele magice",
-  "pro.feature.ai": "Generare de imagini cu AI",
-  "pro.feature.bg": "Eliminarea fundalului cu un clic",
-  "pro.feature.templates": "Șabloane premium",
-  "pro.feature.export": "Exporturi fără filigran",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Treci la Pro acum",
   "pro.manage": "Gestionează abonamentul",
   "pro.success": "Bine ai venit la Pro! 🎉",
@@ -727,7 +725,7 @@ export const ro: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Proiect {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Proiecte nelimitate",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Nu am putut procesa plata ta",
   "pro.success.desc": "Abonamentul tău Pro este activ",
 

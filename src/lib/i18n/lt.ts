@@ -461,10 +461,8 @@ export const lt: Record<TranslationKey, string> = {
   // ── Prenumeratos / mokama versija ──
   "pro.title": "Pereiti prie Immaginia Pro",
   "pro.desc": "Atrakinkite visus stebuklingus įrankius",
-  "pro.feature.ai": "AI vaizdų kūrimas",
-  "pro.feature.bg": "Fono šalinimas vienu spustelėjimu",
-  "pro.feature.templates": "Aukščiausios kokybės šablonai",
-  "pro.feature.export": "Eksportai be vandenženklio",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Pereiti dabar",
   "pro.manage": "Tvarkyti prenumeratą",
   "pro.success": "Sveiki atvykę į Pro! 🎉",
@@ -727,7 +725,7 @@ export const lt: Record<TranslationKey, string> = {
   "dash.templateProjectName": "{name} projektas",
 
   // ── Pro (papildomai) ──
-  "pro.feature.projects": "Neriboti projektai",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Nepavyko apdoroti jūsų mokėjimo",
   "pro.success.desc": "Jūsų Pro prenumerata aktyvi",
 

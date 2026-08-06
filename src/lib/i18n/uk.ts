@@ -461,10 +461,8 @@ export const uk: Record<TranslationKey, string> = {
   // ── Підписки / пейвол ──
   "pro.title": "Перейдіть на Immaginia Pro",
   "pro.desc": "Розблокуйте всі магічні інструменти",
-  "pro.feature.ai": "Генерація зображень зі ШІ",
-  "pro.feature.bg": "Видалення фону одним кліком",
-  "pro.feature.templates": "Преміум-шаблони",
-  "pro.feature.export": "Експорт без водяного знака",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Перейти на Pro зараз",
   "pro.manage": "Керувати підпискою",
   "pro.success": "Вітаємо у Pro! 🎉",
@@ -727,7 +725,7 @@ export const uk: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Проєкт {name}",
 
   // ── Pro (додатково) ──
-  "pro.feature.projects": "Необмежені проєкти",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Ми не змогли обробити ваш платіж",
   "pro.success.desc": "Ваша підписка Pro активна",
 

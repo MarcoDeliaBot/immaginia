@@ -461,10 +461,8 @@ export const sk: Record<TranslationKey, string> = {
   // ── Predplatné / paywall ──
   "pro.title": "Prejdite na Immaginia Pro",
   "pro.desc": "Odomknite všetky kúzelné nástroje",
-  "pro.feature.ai": "Generovanie obrázkov pomocou AI",
-  "pro.feature.bg": "Odstránenie pozadia jedným kliknutím",
-  "pro.feature.templates": "Prémiové šablóny",
-  "pro.feature.export": "Exporty bez vodoznaku",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Prejsť na Pro",
   "pro.manage": "Spravovať predplatné",
   "pro.success": "Vitajte v Pro! 🎉",
@@ -727,7 +725,7 @@ export const sk: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Projekt {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Neobmedzené projekty",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Vašu platbu sa nepodarilo spracovať",
   "pro.success.desc": "Vaše predplatné Pro je aktívne",
 

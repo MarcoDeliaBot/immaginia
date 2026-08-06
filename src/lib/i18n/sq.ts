@@ -458,10 +458,8 @@ export const sq: Record<TranslationKey, string> = {
   // ── Abonime / paywall ──
   "pro.title": "Kalo në Immaginia Pro",
   "pro.desc": "Shkyç të gjitha mjetet magjike",
-  "pro.feature.ai": "Gjenerim imazhesh me IA",
-  "pro.feature.bg": "Heqje sfondi me një klik",
-  "pro.feature.templates": "Shabllone premium",
-  "pro.feature.export": "Eksportime pa filigran",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Kalo në Pro tani",
   "pro.manage": "Menaxho abonimin",
   "pro.success": "Mirë se erdhe në Pro! 🎉",
@@ -724,7 +722,7 @@ export const sq: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Projekti {name}",
 
   // ── Pro (ekstra) ──
-  "pro.feature.projects": "Projekte të pakufizuara",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Nuk mundëm ta përpunojmë pagesën tënde",
   "pro.success.desc": "Abonimi yt Pro është aktiv",
 

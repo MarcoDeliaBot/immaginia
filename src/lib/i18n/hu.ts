@@ -461,10 +461,8 @@ export const hu: Record<TranslationKey, string> = {
   // ── Előfizetések / fizetőfal ──
   "pro.title": "Válts az Immaginia Pro csomagra",
   "pro.desc": "Oldd fel az összes varázslatos eszközt",
-  "pro.feature.ai": "MI-képgenerálás",
-  "pro.feature.bg": "Háttér eltávolítása egy kattintással",
-  "pro.feature.templates": "Prémium sablonok",
-  "pro.feature.export": "Vízjel nélküli exportok",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Válts most",
   "pro.manage": "Előfizetés kezelése",
   "pro.success": "Üdvözlünk a Próban! 🎉",
@@ -727,7 +725,7 @@ export const hu: Record<TranslationKey, string> = {
   "dash.templateProjectName": "{name} projekt",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Korlátlan projektek",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Nem sikerült feldolgozni a fizetésedet",
   "pro.success.desc": "A Pro előfizetésed aktív",
 

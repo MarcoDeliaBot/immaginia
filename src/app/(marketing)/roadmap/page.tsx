@@ -433,6 +433,10 @@ const delivered = [
 // questa lista ha promesso per nove release la casella «per il tuo brand», che
 // si ricorda dalla release 63.
 const autonomous = [
+  // ── 5/8: promessa fatta oggi su /prezzi e nella finestra del pagamento ───
+  // Entra qui lo stesso giorno in cui viene promessa: una promessa pubblica e'
+  // un debito, non un'intenzione. Detta a chi la usa.
+  "Fare in modo che le immagini che generi non si perdano chiudendo la pagina: oggi, se non le scarichi subito, non le ritrovi piu'. Le terremo per chi ha il Pro, senza togliere niente a chi non paga — chi usa Immaginia gratis continuera' a generarne quante ne genera oggi",
   // ── 5/8, aperta dal lavoro sul collegamento degli account ────────────────
   // Detta a chi la userebbe: oggi si collega e non si scollega, e il motivo
   // del rinvio riguarda la sicurezza di chi resta senza altri modi di entrare.
@@ -484,7 +488,6 @@ const autonomous = [
   // per un giorno e' esistita in ROADMAP.md e in nessuna coda che qualcuno
   // legga. Detta a chi usa il prodotto, non a chi lo sviluppa — il pezzo che
   // lo riguarda e' che quelle due cose oggi ce le ha gia', gratis.
-  "Il piano Pro elenca due cose che oggi hanno gia' tutti senza pagare: esportazione senza filigrana e la generazione di immagini senza tetto giornaliero (il limite vero e' 8 al minuto, e vale per chiunque). Prima di accendere i pagamenti o le costruiamo davvero, o le togliamo dall'elenco: venderle come esclusive del Pro sarebbe falso",
   // ⚠️ IL COMMENTO CHE STAVA QUI PARLAVA DI GOOGLE ANALYTICS, consegnato il 3/8
   // sera: la voce e' uscita e il commento e' rimasto sopra quella del
   // dizionario, dove sembrava descrivere lei. Tolto il 4/8.

@@ -461,10 +461,8 @@ export const sl: Record<TranslationKey, string> = {
   // ── Subscriptions / paywall ──
   "pro.title": "Nadgradi na Immaginia Pro",
   "pro.desc": "Odkleni vsa čarobna orodja",
-  "pro.feature.ai": "Ustvarjanje slik z AI",
-  "pro.feature.bg": "Odstranjevanje ozadja z enim klikom",
-  "pro.feature.templates": "Vrhunske predloge",
-  "pro.feature.export": "Izvozi brez vodnega žiga",
+  "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
+  "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Nadgradi zdaj",
   "pro.manage": "Upravljaj naročnino",
   "pro.success": "Dobrodošli v Pro! 🎉",
@@ -727,7 +725,7 @@ export const sl: Record<TranslationKey, string> = {
   "dash.templateProjectName": "Projekt {name}",
 
   // ── Pro (extra) ──
-  "pro.feature.projects": "Neomejeni projekti",
+  "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "Tvojega plačila nismo mogli obdelati",
   "pro.success.desc": "Tvoja naročnina Pro je aktivna",
 
