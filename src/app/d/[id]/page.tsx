@@ -54,6 +54,19 @@ export async function generateMetadata({
     return {
       title,
       description,
+      // ⚠️ IL CANONICAL PROPRIO, E NON È UN DETTAGLIO (7/8, misurato in
+      // produzione). Senza questa riga la pagina eredita
+      // `alternates: { canonical: "/" }` dal layout radice — cioè **dichiara a
+      // Google di essere una copia della home**, che è uno degli errori che
+      // Google elenca per nome, e il cui esito è: non viene indicizzata affatto.
+      // Erano le UNICHE due rotte del sito senza canonical proprio, e sono
+      // esattamente le due del livello social: il design pubblicato e il
+      // profilo. Cioè i due anelli del ciclo che Marco ha deciso il 20/7 —
+      // «CREA → PUBBLICA → CONDIVIDI → **un altro utente scopre** → USA COME
+      // MODELLO» — erano spenti da una riga scritta altrove.
+      // Il gate SEO non poteva vederlo: legge la sitemap, e queste due rotte
+      // nella sitemap non ci sono (voce aperta).
+      alternates: { canonical: `/d/${id}` },
       openGraph: {
         title,
         description,

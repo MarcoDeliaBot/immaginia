@@ -10,6 +10,115 @@
 
 ---
 
+## 7 agosto 2026 - il canonical che spegneva la crescita, e la 59 chiusa
+
+### La 59 e' chiusa, e l'ha chiusa Marco
+
+Ha aperto un ticket e **la mail e' arrivata**. Era il confine scritto nella voce:
+«una mail davvero recapitata per un ticket vero, non una funzione che la
+comporrebbe». Ha anche risposto al ticket di `federico@` e l'ha chiuso.
+
+### Il difetto trovato indagando il collocamento, e vale piu' della ricerca
+
+`src/app/layout.tsx:35` dice `alternates: { canonical: "/" }`. Ogni pagina che
+non lo sovrascrive **dichiara a Google di essere una copia della home**.
+Misurato in produzione il 7/8:
+
+    /d/<id>       -> canonical https://www.immaginia.com
+    /u/marcodelia -> canonical https://www.immaginia.com
+    /prezzi       -> canonical https://www.immaginia.com/prezzi   (giusto)
+
+⚠️ **Erano le UNICHE due rotte del sito senza canonical proprio, e sono
+esattamente le due del livello social**: il design pubblicato e il profilo
+pubblico. Cioe' i due anelli del ciclo che Marco aveva deciso il 20 luglio —
+«CREA → PUBBLICA → CONDIVIDI → **un altro utente scopre** → USA COME MODELLO» —
+erano spenti da una riga scritta altrove. Diciotto giorni.
+
+Il gate SEO non poteva vederlo: **legge la sitemap**, e quelle due rotte nella
+sitemap non ci sono. E' la stessa trappola gia' scritta in CLAUDE.md per `/video`
+il 27/7: un gate vede solo dove lo si punta.
+
+Corretto: canonical proprio su `/d/[id]` e `/u/[handle]`.
+
+### Il collocamento e' la voce 78
+
+I numeri, misurati il 7/8: **77 pagine pubbliche nostre contro 103.797 di Canva**
+(3.926 solo in italiano) e 683 di Kittl. Le nostre sei pagine-strumento hanno
+**223-444 parole e nessuna FAQ**; quella equivalente di Kittl ne ha 1.313 con FAQ.
+
+⚠️ **La lezione che ribalta l'istinto, verificata alla fonte: nessun concorrente
+e' partito dalla SEO.** `canva.com/create/*` non esiste su Wayback prima del
+**marzo 2015**, due anni dopo il lancio; Canva parti' da *blogger outreach* su un
+pubblico identificato. Kittl converti' i clienti di un negozio di font. Photopea
+scrisse commenti a mano sotto ogni articolo sulle alternative a Photoshop, per
+anni. Excalidraw uso' il pubblico Twitter di vjeux. E Show HN funziona per
+pubblico tecnico (remove.bg 640 punti) e non per il design: Kittl fece **1 punto**.
+
+### E la 66 passava per il motivo sbagliato
+
+Chiudendo la 59 e' venuto fuori che il controllo delle CHIUSE per la voce 66 era
+verde per un accidente: la frase sorvegliata usava `&#187;` mentre la pagina
+scrive `»`, quindi non poteva fallire. Corretta. E le voci chiuse sono uscite
+dall'elenco «cosa posso fare autonomamente»: una cosa fatta non sta in una lista
+di cose da fare, ed e' anche cio' che rende vero quel controllo.
+
+---
+
+## 6 agosto 2026 (quinto blocco) - la voce 66, e la porta che era murata
+
+**Fatta.** Dal pannello si assegna Pro o Ultra a una persona.
+
+### Che cosa mancava davvero
+
+La tabella `piano_assegnato` c'era dal 3/8, la migrazione v38 la creava e
+`abbonamento.ts` la **leggeva** per decidere il piano. Ma **nessuna riga del
+progetto ci scriveva dentro**: meta' struttura, con la porta murata. Non si
+vedeva perche' `BETA_OPEN_ACCESS` rende tutti Ultra — si sarebbe scoperto il
+giorno del lancio, cioe' il giorno in cui non deve essere rotto.
+
+⚠️ Un controllo sui tipi non poteva accorgersene: **mancava del codice, non ce
+n'era di sbagliato**. E' una famiglia di difetti che nessun cancello attuale
+vede, ed e' il motivo per cui `tests/assegna-piano.test.ts` finisce con una
+prova che legge i sorgenti e pretende che la scrittura esista.
+
+### Come e' fatta
+
+- `lib/server/assegna-piano.ts` fa il lavoro. La rotta e' un modulo suo,
+  `/api/admin/piani`, e **non una rotta dentro `admin.ts`**: quel file e'
+  esattamente al suo tetto di 1108 righe e la regola 18 dice che il tetto non
+  si alza. Stessa strada gia' battuta da `blog-admin.ts`.
+- **E' un registro, non un interruttore**: assegnare AGGIUNGE una riga, lo stato
+  corrente e' l'ultima. Cosi' resta scritto chi ha deciso, quando e perche', e
+  ogni decisione e' reversibile senza cancellare la precedente.
+- Il **motivo e' obbligatorio**. Fra sei mesi «perche' questa persona ha
+  l'Ultra?» e' una domanda che si fa davvero, e la risposta o e' scritta li' o
+  non esiste. Con una riga mutabile sarebbe stata una falsa garanzia — lo dice
+  gia' il commento dello schema, scritto il 3/8.
+- **`gratis` e' un'assegnazione, non una cancellazione**: togliere un regalo
+  lascia la traccia del regalo. E chi paga con Stripe non perde niente, perche'
+  `risolviPiano` prende il piano piu' alto fra le fonti.
+- Le assegnazioni si leggono in **una query sola** (`DISTINCT ON`), non una per
+  riga della tabella: il 26/7 una lettura per scheda ha esaurito la quota.
+
+### Verifica
+
+`npx tsc --noEmit` pulito · 5 prove unitarie · **prova in browser: 10 controlli
+su 10** — la colonna legge l'assegnazione esistente, dice «nessuna assegnazione»
+quando non c'e', **rifiuta senza motivo** e lo scrive, manda la richiesta giusta
+e aggiorna la riga in loco.
+
+### E una voce nuova, la 77
+
+Marco ha chiesto di rifare `/sign-in`, portando un riferimento visivo:
+`Nazia-99/Premium-Sign-Up-Login-UI`. ⛔ **Verificato: quella repository non ha
+nessun file di licenza**, quindi per difetto sono tutti i diritti riservati — la
+regola 7 dice MIT/Apache/BSD per il codice riusabile, tutto il resto solo
+ispirazione. Sono comunque due file, HTML e CSS, zero stelle e un commit: non
+c'e' niente di tecnico da prendere. Vale come **riferimento visivo**, e il lavoro
+e' guardare e rifare col nostro sistema.
+
+---
+
 ## 6 agosto 2026 (quarto blocco) - due mesi di chat riletti, 29 cose ritrovate
 
 Marco: «*hai gia' saltato almeno 10 funzionalita' da inserire nella road map,

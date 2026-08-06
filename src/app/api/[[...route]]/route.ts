@@ -15,6 +15,7 @@ import feedbackRoute from "./feedback";
 import activity from "./activity";
 import admin from "./admin";
 import blogAdmin from "./blog-admin";
+import adminPiani from "./admin-piani";
 import boards from "./boards";
 import premi from "./premi";
 import spazio from "./spazio";
@@ -74,6 +75,9 @@ const routes = app
   // Il blog scrivibile dal pannello (30/7): modulo a parte perche' `admin.ts`
   // e' al suo tetto di righe, e perche' parla di articoli, non di sistema.
   .route("/admin/blog", blogAdmin)
+  // voce 66: assegnare Pro o Ultra a mano. Modulo a parte perche' `admin.ts`
+  // e' esattamente al suo tetto di righe, e il tetto non si alza (regola 18).
+  .route("/admin/piani", adminPiani)
   // Le bacheche personali (30/7). Modulo a parte da `team.ts`: quello parla del
   // flusso di revisione, questo di bacheche che crei tu.
   .route("/boards", boards)

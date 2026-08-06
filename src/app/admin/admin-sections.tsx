@@ -7,7 +7,7 @@
 // `AdminAnalyticsSections` in fondo fa da dispatcher: la pagina passa la sezione
 // aperta e questo modulo decide che cosa disegnare.
 // ─────────────────────────────────────────────────────────────────────────────
-import { Fragment } from "react";
+import { Fragment, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { DayBars, HBars } from "./admin-charts";
@@ -29,6 +29,9 @@ import {
 type AnalyticsDetail = Partial<Record<Section, unknown>>;
 
 /** Stato vuoto condiviso: la sezione è aperta ma la risposta non è arrivata. */
+import { AdminPianoCell } from "./admin-piano-cell";
+import { usePiani } from "./use-piani";
+
 const NoData = () => (
   <p className="text-[15px] text-muted-foreground">Nessun dato.</p>
 );
@@ -50,7 +53,17 @@ export const AdminUsersSection = ({
   changeRole: (userId: string, role: "user" | "admin") => unknown;
   setPreviewProject: (project: AdminProject) => void;
 }) => {
+  // ── VOCE 66 (3/8, ritrovata il 6/8) ──
+  // La sezione che mostra la colonna si prende anche i dati: cosi' `page.tsx`
+  // non cambia di una riga, ed e' esattamente al suo tetto (regola 18: il tetto
+  // non si alza, si paga il posto). Il gancio sta PRIMA del `return` anticipato
+  // perche' React vieta di chiamarlo in modo condizionato.
+  const { piani, caricaPiani, assegnaPiano } = usePiani(adminKey);
   const d = detail.users as UsersDetail | undefined;
+  const ids = (d?.list ?? []).map((u) => u.id).join(",");
+  useEffect(() => {
+    if (ids) void caricaPiani(ids.split(","));
+  }, [ids, caricaPiani]);
   if (!d) return <NoData />;
   return (
     <>
@@ -73,6 +86,9 @@ export const AdminUsersSection = ({
                 <th className="py-2 pr-4 font-medium">Nome</th>
                 <th className="py-2 pr-4 font-medium">Email</th>
                 <th className="py-2 pr-4 font-medium">Ruolo</th>
+                {/* voce 66 (3/8, ritrovata il 6/8): fino a oggi il piano di una
+                    persona non si poteva vedere ne' cambiare da qui. */}
+                <th className="py-2 pr-4 font-medium">Piano</th>
                 <th className="py-2 pr-4 font-medium">Uso</th>
                 <th className="py-2 pr-4 font-medium">Progetti</th>
                 <th className="py-2 pr-4 font-medium">Iscritto il</th>
@@ -113,6 +129,19 @@ export const AdminUsersSection = ({
                           </select>
                         ) : (
                           <span className="text-[13px] text-muted-foreground">{u.role}</span>
+                        )}
+                      </td>
+                      <td className="py-2 pr-4">
+                        {canEditRoles ? (
+                          <AdminPianoCell
+                            userId={u.id}
+                            corrente={piani[u.id] ?? null}
+                            onAssegna={assegnaPiano}
+                          />
+                        ) : (
+                          <span className="text-[13px] text-muted-foreground">
+                            {piani[u.id] ? piani[u.id].piano : "—"}
+                          </span>
                         )}
                       </td>
                       <td className="py-2 pr-4 text-[13px] text-muted-foreground">
@@ -171,7 +200,7 @@ export const AdminUsersSection = ({
                         {/* Sette colonne dal 29/7 («Ultimo accesso»): con sei
                             la riga espansa dei progetti si fermava prima della
                             fine della tabella e la griglia si vedeva storta. */}
-                        <td colSpan={7} className="p-4">
+                        <td colSpan={8} className="p-4">
                           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                             <h4 className="font-semibold text-slate-900">
                               Progetti di {u.name ?? u.email}

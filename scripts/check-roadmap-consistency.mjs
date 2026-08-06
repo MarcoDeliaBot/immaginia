@@ -2584,7 +2584,7 @@ const CODA_CANONICA = [
   // 6/8: nata dalla segnalazione di un cliente che il supporto non ha saputo
   // raccogliere. `pubblica: null` perche' non e' una funzione per chi usa
   // Immaginia: e' il modo in cui i guasti arrivano a noi.
-  { voce: 59, nome: "un ticket avvisa per mail", stato: "Un ticket avvisa per mail", pubblica: null },
+  { voce: 78, nome: "collocamento sul mercato", stato: "Collocamento sul mercato: come ci facciamo conoscere", pubblica: null },
   // ── 6/8: le tre lacune trovate confrontandoci con Kittl ────────────────
   // ⚠️ Entrate in coda LO STESSO GIORNO in cui sono state trovate, e non e'
   // zelo: e' la regola che il 4/8 ha fatto rientrare sei voci dimenticate.
@@ -2604,7 +2604,7 @@ const CODA_CANONICA = [
   // disco. Queste sono le sue richieste che non erano scritte DA NESSUNA PARTE
   // — alcune vivevano solo in un commento nel codice, che per lui non esiste.
   // ⚠️ Nessuna e' nuova: le aveva gia' chieste, e nessuno le aveva registrate.
-  { voce: 66, nome: "l'admin assegna Pro o Ultra", stato: "admin assegna Pro o Ultra a un utente", pubblica: null },
+  { voce: 77, nome: "la pagina d'ingresso e' spoglia", stato: "pagina d&apos;ingresso non &egrave; pi&ugrave; spoglia", pubblica: null },
   { voce: 65, nome: "il motore musicale si sceglie", stato: "Il motore musicale si sceglie fra le repository", pubblica: null },
   { voce: 67, nome: "le dieci schermate da telefono", stato: "Le dieci schermate autenticate si verificano da telefono", pubblica: null },
   { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
@@ -2925,6 +2925,8 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "un ticket avvisa per mail (7/8)", frase: "Un ticket avvisa per mail" },
+  { nome: "assegnare Pro o Ultra dal pannello (6/8)", frase: "admin assegna Pro o Ultra a un utente" },
   { nome: "editoriale completo e RTL/CJK (rel. 100)", frase: "Editoriale completo</b> en/it/pt/ru" },
   { nome: "casella «per il tuo brand» (rel. 63)", frase: "non si ricorda" },
   { nome: "blog scrivibile dal pannello (rel. 57)", frase: "blog scrivibile dal pannello" },
