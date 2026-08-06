@@ -41,6 +41,7 @@ import { EditorContextMenu } from "@/features/editor/components/editor-context-m
 import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 import { CommandPaletteHost } from "@/features/editor/components/command-palette-host";
 import { useI18n } from "@/lib/i18n";
+import { StatoElaborazione } from "@/features/editor/components/stato-elaborazione";
 
 interface EditorProps {
   initialData: ResponseType["data"];
@@ -714,6 +715,12 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
             }}
           >
             <canvas ref={canvasRef} />
+            {/* ── LO STATO DI ELABORAZIONE (5/8, voce 55) ──
+                Sta QUI, dentro il riquadro posizionato del canvas, perché si
+                posiziona in assoluto sul rettangolo a schermo dell'oggetto —
+                lo stesso ancoraggio della barra flottante. Fuori da questo
+                contenitore le coordinate non tornerebbero. */}
+            <StatoElaborazione canvas={editor?.canvas} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
             {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +

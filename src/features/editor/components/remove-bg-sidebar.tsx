@@ -13,6 +13,11 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
+import {
+  avviaElaborazione,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -41,15 +46,34 @@ export const RemoveBgSidebar = ({
     onChangeActiveTool("select");
   };
 
+  // ── I TRE STATI SULL'IMMAGINE (5/8, voce 55 — chiesta da Marco) ──
+  // Prima: `opacity-50` sulla MINIATURA della barra laterale e uno spinner
+  // dentro il pulsante. Sul foglio, dove la persona sta guardando, non
+  // succedeva niente — e l'errore era un `toast` che spariva da solo, cioè il
+  // terzo stato non esisteva.
+  //
+  // ⚠️ `avviaElaborazione` torna `false` se un'altra e' gia' in corso: quella e'
+  // la difesa vera contro il doppio clic, perche' questo strumento parte anche
+  // dalla barra flottante, dal menu contestuale e dal deep-link `?strumento=`,
+  // e disabilitare il solo pulsante qui sotto ne lascerebbe aperte tre.
   const onClick = async () => {
     if (!imageSrc) return;
+    const canvas = editor?.canvas;
+    const oggetto = selectedObject;
+    if (!avviaElaborazione(canvas, oggetto, "elab.sfondo")) return;
     setLoading(true);
     try {
       const result = await removeBackground(imageSrc, originalEl);
       editor?.addImage(result);
+      fineElaborazione(canvas);
     } catch (err) {
       console.error("[rimuovi-sfondo]", err);
-      toast.error(t("removeBg.error") + aiErrorDetail(err));
+      // Il messaggio resta SULL'IMMAGINE con «Riprova», invece di scivolare via
+      // in un angolo: chi ha aspettato dieci secondi deve trovare lì la
+      // spiegazione e il modo di rifare, non doverlo ricordare.
+      erroreElaborazione(canvas, t("removeBg.error") + aiErrorDetail(err), () => {
+        void onClick();
+      });
     } finally {
       setLoading(false);
     }

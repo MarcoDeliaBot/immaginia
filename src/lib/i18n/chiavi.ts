@@ -19,9 +19,15 @@
 import type { en } from "./en";
 import type { enVideo } from "./en-video";
 import type { enSupport } from "./en-support";
+import type { enCockpit } from "./en-cockpit";
+import type { enReputazione } from "./en-reputazione";
+import type { enAnalytics } from "./en-analytics";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
   | keyof typeof en
   | keyof typeof enVideo
-  | keyof typeof enSupport;
+  | keyof typeof enSupport
+  | keyof typeof enCockpit
+  | keyof typeof enReputazione
+  | keyof typeof enAnalytics;

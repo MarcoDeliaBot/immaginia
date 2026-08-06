@@ -362,3 +362,127 @@ html {
   transition: background-color .15s;
 }
 .nav-promo-cta:hover { background: rgb(255 255 255 / 0.3); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LO STATO DI ELABORAZIONE SULL'IMMAGINE (5/8, voce 55 — chiesta da Marco)
+
+   ⚠️ STA IN CSS E NON IN JAVASCRIPT, E NON È UNA PREFERENZA: il pacchetto
+   iniziale dell'editor ha un tetto bloccante che il 5/8 mi ha fermato tre volte
+   in un giorno. Le classi Tailwind finiscono nel JS, un foglio no — lezione
+   misurata con la navigazione del telefono, dove spostare quattro stringhe di
+   classi in CSS ha recuperato 161 byte. Qui l'animazione è interamente
+   dichiarativa: costa zero al pacchetto.
+
+   ⚠️ E `pointer-events: none` OVUNQUE. Il livello sta SOPRA la foto, e un
+   livello sopra la foto **ruba i clic**: è costato una consegna il 26/7 col
+   timbro clone. Essendo DOM e non un oggetto Fabric non può nemmeno finire in
+   un export o essere selezionato per sbaglio — che è il motivo per cui è stato
+   scelto il DOM invece di disegnare sul canvas.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.elab-strato {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 6px;
+  overflow: hidden;
+  /* L'immagine resta VISIBILE: si attenua, non si copre. Chi sta lavorando
+     deve continuare a vedere su cosa sta lavorando. */
+  background: rgb(255 255 255 / 0.28);
+  backdrop-filter: saturate(0.75);
+  animation: elab-respiro 2.4s ease-in-out infinite;
+}
+
+/* La pulsazione «molto delicata» chiesta da Marco: 4% di opacità, non un
+   lampeggio. Se si vede come un battito è troppo forte. */
+@keyframes elab-respiro {
+  0%, 100% { opacity: 0.86; }
+  50%      { opacity: 1; }
+}
+
+/* La scansione: una banda morbida che attraversa e TORNA (`alternate`), come
+   una lettura, non come una barra di caricamento che riparte da capo. È la
+   differenza fra «sta guardando l'immagine» e «sta contando i secondi». */
+.elab-scansione {
+  position: absolute;
+  inset-block: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(139 92 246 / 0) 0%,
+    rgb(167 139 250 / 0.30) 45%,
+    rgb(221 214 254 / 0.55) 50%,
+    rgb(167 139 250 / 0.30) 55%,
+    rgb(139 92 246 / 0) 100%
+  );
+  animation: elab-scorri 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes elab-scorri {
+  from { transform: translateX(-110%); }
+  to   { transform: translateX(292%); }
+}
+
+/* Il messaggio: sopra l'immagine, leggibile su qualunque foto grazie allo
+   sfondo scuro. ≥13px come pretende la regola 4 del progetto — «se la vedi, la
+   legge»: questo testo lo si legge proprio quando si è in attesa. */
+.elab-messaggio {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: calc(100% - 16px);
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.82);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* L'ERRORE: l'animazione se ne va e resta questo. Un effetto che si spegne in
+   silenzio si legge come «fatto» — ed era il terzo dei tre stati chiesti da
+   Marco, quello che prima non esisteva da nessuna parte. */
+.elab-errore {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  background: rgb(15 23 42 / 0.72);
+  text-align: center;
+}
+.elab-errore-testo {
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 100%;
+}
+/* ⚠️ QUI i clic servono: è l'unica parte cliccabile di tutto il livello. */
+.elab-riprova {
+  pointer-events: auto;
+  border-radius: 9px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 15px;
+  min-height: 34px;
+}
+.elab-riprova:hover { background: #ede9fe; }
+
+/* Chi ha chiesto meno animazioni non deve vedere una banda che corre e una
+   cosa che respira: resta l'attenuazione, che comunica lo stesso. */
+@media (prefers-reduced-motion: reduce) {
+  .elab-strato { animation: none; }
+  .elab-scansione { animation: none; opacity: 0.35; transform: none; width: 100%; }
+}

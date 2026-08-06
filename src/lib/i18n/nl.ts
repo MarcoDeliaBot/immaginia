@@ -2221,4 +2221,9 @@ export const nl: Record<TranslationKey, string> = {
   "account.linked.connect": "{p} koppelen",
   "account.linked.done": "{p} gekoppeld",
   "account.linked.ok": "{p} is nu gekoppeld aan je account.",
+  "elab.sfondo": "Achtergrond verwijderen…",
+  "elab.migliora": "Afbeelding verbeteren…",
+  "elab.generico": "Bezig…",
+  "elab.quasi": "Bijna klaar…",
+  "elab.riprova": "Opnieuw proberen",
 };

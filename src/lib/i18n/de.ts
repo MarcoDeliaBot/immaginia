@@ -2221,4 +2221,9 @@ export const de: Record<TranslationKey, string> = {
   "account.linked.connect": "{p} verknüpfen",
   "account.linked.done": "{p} verknüpft",
   "account.linked.ok": "{p} ist jetzt mit deinem Konto verknüpft.",
+  "elab.sfondo": "Hintergrund wird entfernt…",
+  "elab.migliora": "Bild wird verbessert…",
+  "elab.generico": "Wird verarbeitet…",
+  "elab.quasi": "Fast fertig…",
+  "elab.riprova": "Erneut versuchen",
 };

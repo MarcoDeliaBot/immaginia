@@ -39,6 +39,14 @@ import {
   type Periodo,
 } from "@/features/analytics/creator-analytics";
 import { ThumbImg } from "../thumb-img";
+import { enAnalytics } from "@/lib/i18n/en-analytics";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enAnalytics);
+
 
 const useAnalisi = (periodo: Periodo) =>
   useQuery<AnalisiCreatore>({

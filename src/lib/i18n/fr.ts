@@ -2218,4 +2218,9 @@ export const fr: Record<TranslationKey, string> = {
   "account.linked.connect": "Associer {p}",
   "account.linked.done": "{p} associé",
   "account.linked.ok": "{p} est maintenant associé à votre compte.",
+  "elab.sfondo": "Suppression de l'arrière-plan…",
+  "elab.migliora": "Amélioration de l'image…",
+  "elab.generico": "Traitement en cours…",
+  "elab.quasi": "Presque terminé…",
+  "elab.riprova": "Réessayer",
 };

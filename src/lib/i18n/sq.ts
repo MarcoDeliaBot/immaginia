@@ -2218,4 +2218,9 @@ export const sq: Record<TranslationKey, string> = {
   "account.linked.connect": "Connect {p}",
   "account.linked.done": "{p} connected",
   "account.linked.ok": "{p} is now connected to your account.",
+  "elab.sfondo": "Removing the background…",
+  "elab.migliora": "Improving the image…",
+  "elab.generico": "Working on it…",
+  "elab.quasi": "Almost there…",
+  "elab.riprova": "Try again",
 };
