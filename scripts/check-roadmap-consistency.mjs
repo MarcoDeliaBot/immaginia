@@ -2585,6 +2585,15 @@ const CODA_CANONICA = [
   // raccogliere. `pubblica: null` perche' non e' una funzione per chi usa
   // Immaginia: e' il modo in cui i guasti arrivano a noi.
   { voce: 59, nome: "un ticket avvisa per mail", stato: "Un ticket avvisa per mail", pubblica: null },
+  // ── 6/8: le tre lacune trovate confrontandoci con Kittl ────────────────
+  // ⚠️ Entrate in coda LO STESSO GIORNO in cui sono state trovate, e non e'
+  // zelo: e' la regola che il 4/8 ha fatto rientrare sei voci dimenticate.
+  // Una lacuna che vive in una conversazione e non qui **non esiste** — ed e'
+  // esattamente il difetto che questo elenco e' nato per chiudere.
+  // `pubblica: null` per tutte e tre: sono lavori, non promesse gia' fatte.
+  { voce: 60, nome: "vettoriale AI e vectorizer", stato: "Vettoriale AI, e da immagine a vettoriale", pubblica: null },
+  { voce: 61, nome: "un ingresso solo per l'AI", stato: "Un ingresso solo per l&apos;AI", pubblica: null },
+  { voce: 62, nome: "effetti veri sul testo", stato: "Effetti veri sul testo", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

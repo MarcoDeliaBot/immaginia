@@ -10,6 +10,60 @@
 
 ---
 
+## 6 agosto 2026 (terzo blocco) — il confronto con Kittl, e tre voci nuove
+
+Marco ha segnalato **kittl.com** («fa piu' o meno quello che volevamo fare noi»)
+e ha chiesto un'analisi non superficiale. Sei sonde previste, due arrivate
+(funzioni e font); template e nomi brevi restano da fare.
+
+⚠️ **Metodo, e una lezione**: le prime due volte la ricerca girava come workflow
+in background ed e' morta con il processo, **due volte, senza lasciare nulla in
+cache** (journal a zero risultati). Le attese lunghe in background non
+sopravvivono all'uscita del processo: se un lavoro deve arrivare, va fatto
+girare DENTRO il turno.
+
+### I tre buchi, e perche' sono voci e non appunti
+
+⚠️ **Li avevo scritti in chat e non in roadmap**, e Marco me l'ha chiesto: e'
+esattamente il difetto del 4/8, quello per cui esiste `CODA_CANONICA`. Una
+lacuna che vive in una conversazione **non esiste**. Corretto lo stesso giorno.
+
+- **62 — effetti veri sul testo** (pos. 8). Oggi c'e' solo `props.curve`. Loro
+  hanno arch, wave, flag, mesh, ombre a blocco e 3D, texture nelle lettere.
+  Miglior rapporto resa/costo: tutta canvas, zero modelli, zero GPU.
+- **60 — vettoriale AI e vectorizer** (pos. 11). L'unica differenza che si vede
+  in tre secondi. Due lavori distinti: il vectorizer raster→SVG si fa in casa,
+  la generazione vettoriale pretende un modello da scegliere e misurare.
+- **61 — un ingresso solo per l'AI** (pos. 12). Il motore difficile **c'e' gia'**
+  in `api/mcp.ts` — schema comandi, coda, proposte che una persona conferma — ma
+  parla solo agli assistenti esterni. Manca la superficie dentro l'editor.
+
+### I font: la premessa era sbagliata, in nostro favore
+
+Kittl **non** ha migliaia di font: dichiara **1.400 stili** = 200-350 famiglie,
+contro le nostre 155. Divario 2×, non 20×. E **non li mette dietro il piano a
+pagamento**: fanno pagare l'uso commerciale dell'export.
+
+Il tetto per noi e' **2.096 famiglie**, l'intero catalogo `@fontsource` che gia'
+usiamo: **zero euro di licenze**. Il costo vero e' il manifesto CSS (oggi 231
+`@import` statici, 389 KB grezzi; a 2.096 famiglie ~450 KB gzip che bloccano il
+primo disegno) e la **curatela**. Un catalogo con font a pagamento va scartato,
+non prezzato: Adobe Fonts vieta per nome il nostro caso, MyFonts esclude il
+SaaS-come-prodotto. Tutto questo e' finito nella **voce 37**.
+
+🔴 **Una non conformita' trovata, mezza giornata**: la OFL vuole che copyright e
+licenza accompagnino la distribuzione, e non abbiamo una pagina di attribuzioni
+dei font. Anche questa e' nella voce 37.
+
+### E tre voci del «non inseguire» vanno rimesse in discussione
+
+La roadmap elenca nove lavori da non rincorrere. Kittl ne ha spediti **tre in
+quattro mesi**: CMYK, video AI 4K, stampa e spedizione. La decisione fu presa
+quando erano rari. Non e' un motivo per copiarli in blocco: e' un motivo per
+riguardarli.
+
+---
+
 ## 6 agosto 2026 (secondo blocco) — voce 59: un ticket adesso sveglia qualcuno
 
 La meta' che e' codice e' fatta. Ogni richiesta aperta dal Centro assistenza
