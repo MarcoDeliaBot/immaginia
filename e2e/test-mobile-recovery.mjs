@@ -705,7 +705,21 @@ console.log("\n— Navigazione della Dashboard —");
   await page.click('.nav-mobile [data-testid="sidebar-trash"]');
   await page.waitForSelector('[data-testid="nav-pannello"]', { state: "detached", timeout: 5_000 });
   check(true, "Nav: una destinazione secondaria chiude il pannello");
-  check(await cestinoAttivo(), "Nav: il Cestino diventa attivo al clic");
+  // ⚠️ RIBALTATA IL 6/8, e non è un adattamento della prova al codice: è la
+  // prova che cambia perché il comportamento che verificava ERA IL DIFETTO.
+  // Diceva «il Cestino diventa attivo al clic», e lo era davvero — la barra si
+  // accendeva da sola, con un `setState` dentro l'`onClick`, PRIMA e
+  // INDIPENDENTEMENTE dalla navigazione. Due danni: l'interfaccia poteva dire
+  // «sei nel cestino» mostrando i progetti attivi (è il difetto segnalato da un
+  // cliente), e quell'aggiornamento sincrono **interrompeva la transizione con
+  // cui Next cambia pagina** — misurato, la navigazione si perdeva 1 volta su 3.
+  // Qui la navigazione è bloccata apposta (vedi sopra): quindi se l'indirizzo
+  // non cambia, il Cestino NON deve accendersi. Che si accenda quando
+  // l'indirizzo lo dice è provato dal blocco «avanti e indietro» qui sotto.
+  check(
+    (await cestinoAttivo()) === false,
+    "Nav: il clic da solo NON accende il Cestino — lo decide l'indirizzo",
+  );
 
   await apriAltro();
   await page.click('[data-testid="nav-barra"] a[href="/dashboard"]');
@@ -714,10 +728,12 @@ console.log("\n— Navigazione della Dashboard —");
   check((await cestinoAttivo()) === false, "Nav: tornando alla Home il Cestino si disattiva");
 
   // ── AVANTI E INDIETRO DEL BROWSER ─────────────────────────────────────────
-  // ⚠️ `usePathname()` NON cambia quando cambia solo la query, e `pushState`
-  // non emette `popstate`. Lo stato al clic lo decide il gestore (sopra); qui
-  // si prova l'altra metà: l'ascoltatore di `popstate`, che è l'unica cosa che
-  // rimette a posto il Cestino quando si usa il pulsante indietro.
+  // ⚠️ È LA METÀ POSITIVA della prova qui sopra, e dal 6/8 è l'UNICA cosa che
+  // accende il Cestino: l'indirizzo. Prima c'erano due sorgenti — un `setState`
+  // nell'`onClick` e un ascoltatore di `popstate` — e tenerle allineate a mano
+  // è esattamente ciò che è andato storto. Adesso la barra legge
+  // `useSearchParams()`, che si aggiorna sia sul cambio di pagina sia sui
+  // pulsanti avanti/indietro, e non c'è più niente da sincronizzare.
   await page.evaluate(() => history.pushState({}, "", "?cestino=1"));
   await page.goBack();
   await page.waitForFunction(() => !location.search.includes("cestino"), undefined, { timeout: 5_000 });

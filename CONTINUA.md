@@ -98,6 +98,13 @@ motivo sbagliato.
   Riscritto su forme che in un commento non compaiono. E' la quinta volta che
   questo progetto paga «un gate che cerca una stringa non distingue il codice
   dalla prosa che lo descrive».
+- ⚠️ **Ho lanciato solo il gruppo `core` e main e' andato rosso**: la stessa
+  lezione del 5/8, un gruppo piu' in la'. In `social`,
+  `test-mobile-recovery.mjs` verificava «il Cestino diventa attivo al clic» —
+  cioe' **esattamente il meccanismo tolto**, che era la causa di entrambi i
+  difetti. La prova e' stata RIBALTATA, non adattata: a indirizzo fermo il
+  Cestino non deve accendersi. Dopo un cambio di navigazione si lancia
+  `npm run staging`, che gira tutti i gruppi della CI, non quelli che sospetti.
 
 ---
 
