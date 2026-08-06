@@ -2594,6 +2594,10 @@ const CODA_CANONICA = [
   { voce: 60, nome: "vettoriale AI e vectorizer", stato: "Vettoriale AI, e da immagine a vettoriale", pubblica: null },
   { voce: 61, nome: "un ingresso solo per l'AI", stato: "Un ingresso solo per l&apos;AI", pubblica: null },
   { voce: 62, nome: "effetti veri sul testo", stato: "Effetti veri sul testo", pubblica: null },
+  // 6/8: RITROVATA rileggendo due mesi di conversazioni. Chiesta il 25/7
+  // insieme all'audit SEO e mai entrata in coda: delle cinque cose chieste
+  // quel giorno, quattro consegnate e questa sparita.
+  { voce: 63, nome: "Core Web Vitals veri", stato: "Core Web Vitals veri del sito vivo", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

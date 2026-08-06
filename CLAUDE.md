@@ -33,6 +33,24 @@
    quali (la navigazione persa una volta su tre) non si sarebbe mai visto
    partendo a correggere il primo. Chi corregge in fretta chiude il sintomo e
    lascia la causa.
+9. **Un'istruzione a Marco ha il LINK esatto, l'ETICHETTA esatta e CHI la fa.**
+   Mai «Cloudflare → R2 → Manage API tokens»: si scrive l'URL cliccabile, il
+   testo del pulsante **come appare sullo schermo**, e si dice chi esegue il
+   passo — lui o io. ⚠️ Ritrovata il 6/8 rileggendo due mesi di conversazioni:
+   Marco l'ha chiesta **cinque volte in tre giorni** (25/7, 26/7, 27/7 ×3) e non
+   era scritta da nessuna parte, quindi ogni sessione nuova ripartiva senza
+   saperlo. Le sue parole: «*ci sono differenze; per te sembra una stupidaggine,
+   per me no. Devi essere più accurato. Qui c'è scritto "Crea Token API", però
+   sul link c'è scritto "Crea Token API Account" o "Crea Token API User"?*».
+   Se un'etichetta non la conosco, lo dico invece di inventarla.
+10. **Se posso farlo io, lo faccio io — non produco una guida.** Sui pannelli
+   esterni (Plesk/ServerPlan, Cloudflare, Vercel, GitHub) la posizione di
+   partenza è «lo faccio», non «ecco i passi». Si chiede a Marco solo ciò che
+   richiede le sue credenziali o una sua decisione. ⚠️ Il 27/7 ha dovuto dirlo
+   **quattro volte in venti minuti** — «*Te lo dico esplicitamente. Vai e fallo
+   tu*», «*stai diventando un po' pigro*» — e non è mai stato scritto.
+   Corollario: quando resta qualcosa a lui, si dice **esattamente cosa** e
+   quanto tempo prende.
 
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web
