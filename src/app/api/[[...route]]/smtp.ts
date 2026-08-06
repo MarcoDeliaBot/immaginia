@@ -30,6 +30,7 @@ import {
   validateSmtp,
 } from "@/lib/smtp-config";
 import { loadSmtp, saveSmtpConfig } from "@/lib/server/smtp-store";
+import { destinatarioAvviso } from "@/lib/server/ticket-avviso";
 import {
   DKIM_SELECTORS,
   checkMailDns,
@@ -148,6 +149,15 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ error: "Unauthorized" }, 401);
     }
     const loaded = await loadSmtp();
+    // ── C'È QUALCUNO CHE RICEVE GLI AVVISI DEI TICKET? (voce 59, 6/8) ──
+    // ⚠️ Nasce da un giro di diagnosi perso: Marco ha aperto un ticket, la mail
+    // non è arrivata, e per sapere PERCHÉ bisognava andare nei log di Vercel.
+    // Le cause possibili sono due — «nessun destinatario» e «la posta non
+    // parte» — e sono in due posti diversi: qui si vede la prima, il pulsante
+    // di prova qui sotto risponde alla seconda. **Esce solo un booleano e il
+    // nome della variabile**: l'indirizzo non serve a chi guarda il pannello, e
+    // un'email in una risposta HTTP è un'email in più in giro.
+    const avvisoA = destinatarioAvviso(process.env);
     return c.json({
       ok: true,
       settings: describeSmtp(loaded.config),
@@ -156,6 +166,14 @@ const app = new Hono<{ Variables: AdminVariables }>()
       lettura: loaded.lettura,
       dettaglio: loaded.dettaglio,
       ports: SMTP_PORTS,
+      avvisoTicket: {
+        configurato: avvisoA !== null,
+        origine: process.env.SUPPORT_ALERT_TO?.trim()
+          ? "SUPPORT_ALERT_TO"
+          : process.env.SUPERUSER_EMAIL?.trim()
+            ? "SUPERUSER_EMAIL"
+            : null,
+      },
     });
   })
   .post(

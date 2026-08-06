@@ -236,6 +236,41 @@ test("il testo del cliente non diventa HTML nella casella di Marco", async () =>
   }
 });
 
+test("fuori da una richiesta `programmaAvviso` non lancia, e la mail parte lo stesso", async () => {
+  // ⚠️ È IL DIFETTO DEL 6/8 SERA, e nasce da un `void` che in locale
+  // funzionava: su Vercel la funzione viene **congelata appena risponde**, e
+  // una promessa lasciata andare può non finire mai. Ora c'è `after()`, che
+  // tiene viva la funzione — ma `after()` **lancia** fuori da una richiesta.
+  // Se lanciasse dentro la rotta, il `catch` risponderebbe 503 per un ticket
+  // già scritto: un avviso perso diventerebbe un ticket che sembra fallito.
+  // Qui si è fuori da ogni richiesta, quindi si prova esattamente quel ramo.
+  const posta = await smtpFinto();
+  try {
+    await conPosta(posta.porta, async () => {
+      const { programmaAvviso } = await import("../src/lib/server/ticket-avviso");
+      assert.doesNotThrow(() =>
+        programmaAvviso({
+          id: "t-5",
+          oggetto: "Fuori richiesta",
+          categoria: "altro",
+          priorita: "media",
+          daEmail: null,
+          messaggio: "deve partire lo stesso",
+        }),
+      );
+      // La ricaduta è asincrona: si aspetta che il server finto riceva.
+      const scadenza = Date.now() + 5_000;
+      while (posta.messaggi.length === 0 && Date.now() < scadenza) {
+        await new Promise((ok) => setTimeout(ok, 50));
+      }
+      assert.equal(posta.messaggi.length, 1, "la ricaduta non ha spedito niente");
+      assert.ok(daQuotedPrintable(posta.messaggi[0]).includes("deve partire lo stesso"));
+    });
+  } finally {
+    await posta.chiudi();
+  }
+});
+
 test("senza destinatario non parte niente, e non esplode", async () => {
   const salva = { ...process.env };
   try {

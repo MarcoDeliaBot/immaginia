@@ -79,13 +79,24 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
   const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [dns, setDns] = useState<DnsReport | null>(null);
   const [dnsBusy, setDnsBusy] = useState(false);
+  // ⚠️ Le cause di «ho aperto un ticket e la mail non è arrivata» sono DUE, e
+  // stanno in due posti diversi: manca il destinatario, oppure la posta non
+  // parte. Il 6/8 la differenza si poteva scoprire solo nei log di Vercel, e
+  // il giro è costato un ciclo intero. Adesso la prima si legge qui, la
+  // seconda la dice il pulsante di prova più in basso.
+  const [avviso, setAvviso] = useState<{
+    configurato: boolean;
+    origine: string | null;
+  } | null>(null);
 
   const apply = useCallback((data: {
     settings?: SmtpView;
     warnings?: string[];
     source?: string;
     lettura?: Lettura;
+    avvisoTicket?: { configurato: boolean; origine: string | null };
   }) => {
+    if (data?.avvisoTicket) setAvviso(data.avvisoTicket);
     const settings = data?.settings;
     if (settings) {
       setHost(settings.host ?? "");
@@ -222,6 +233,26 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
           conferma indirizzo, avvisi. Configurazione attualmente{" "}
           <b data-testid="smtp-source">{sourceLabel}</b>.
         </p>
+        {avviso && (
+          <p
+            className="mt-2 text-[15px] leading-7 text-slate-600"
+            data-testid="smtp-avviso-ticket"
+          >
+            Avvisi dei ticket:{" "}
+            {avviso.configurato ? (
+              <b className="text-emerald-700">
+                attivi, l&apos;indirizzo arriva da {avviso.origine}
+              </b>
+            ) : (
+              <b className="text-red-700">
+                nessun destinatario. Imposta <code>SUPPORT_ALERT_TO</code> (o{" "}
+                <code>SUPERUSER_EMAIL</code>) su Vercel, altrimenti quando un
+                cliente apre una richiesta non lo sa nessuno
+              </b>
+            )}
+            .
+          </p>
+        )}
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">

@@ -56,9 +56,36 @@ correzione proposta per iscritto con file e riga — e poi ci si ferma. Il motiv
 l'ha dato la giornata stessa: sotto «il cestino e' vuoto» c'erano DUE difetti, e
 il secondo non si sarebbe mai visto partendo a correggere il primo.
 
+### E infatti non e' arrivata — un `void` non basta su Vercel
+
+Marco ha aperto un ticket: **nessuna mail**. Codice online (`/api/health`
+riporta la revisione `55cd2427dc38`, che e' il commit), database sano.
+
+La causa e' un errore mio, e di quelli che in locale non si vedono: avevo
+scritto `void avvisaDelTicket(...)` **di proposito**, per non far aspettare al
+cliente un server di posta. Il ragionamento e' giusto su un server sempre
+acceso; su Vercel **la funzione viene congelata appena ha risposto**, e una
+promessa lasciata andare puo' non arrivare mai in fondo. E' la stessa famiglia
+del `.next` condiviso fra due server: **l'ambiente in cui gira cambia il
+significato del codice**, e una prova locale non lo dice.
+
+La correzione e' `after()` di `next/server` (stabile in 15.5.21, e nessuno lo
+usava ancora nel repo): la risposta parte subito e la funzione resta viva finche'
+il lavoro non e' finito. Il `try` attorno non e' pignoleria: fuori da una
+richiesta `after()` **lancia**, e se lanciasse dentro la rotta il `catch`
+risponderebbe 503 per un ticket gia' scritto — un avviso perso diventerebbe un
+ticket che sembra fallito. La ricaduta e' provata.
+
+⚠️ **E la diagnosi non deve costare un altro giro.** Le cause di «ho aperto un
+ticket e la mail non e' arrivata» sono due — manca il destinatario, oppure la
+posta non parte — e stavano in due posti, nessuno dei quali visibile senza i log
+di Vercel. Adesso il pannello SMTP dice in chiaro se un destinatario c'e' e da
+quale variabile arriva (solo il booleano e il nome: l'indirizzo non serve a
+nessuno li'). Il pulsante di prova risponde all'altra meta'.
+
 ⛔ **Cosa manca per chiudere la voce**: una mail recapitata per un ticket VERO in
 produzione. Non posso farlo io — servirebbe aprire una richiesta da un account
-reale. Basta che Marco ne apra una.
+reale.
 
 ---
 

@@ -1,3 +1,5 @@
+import { after } from "next/server";
+
 import { sendTicketAlertEmail } from "@/lib/send-email";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -90,5 +92,36 @@ export const avvisaDelTicket = async (
   } catch (errore) {
     console.error("[tickets] avviso non riuscito", errore);
     return false;
+  }
+};
+
+/**
+ * Manda l'avviso **dopo** la risposta, ma davvero.
+ *
+ * ⚠️ QUI C'ERA UN `void`, E SU VERCEL NON BASTA (6/8, misurato da Marco: ha
+ * aperto un ticket e la mail non è arrivata, col codice online e il database
+ * sano). Il ragionamento era giusto per metà — la risposta al cliente non deve
+ * aspettare un server di posta — ma sbagliato per l'ambiente: **una funzione
+ * serverless viene congelata appena ha risposto**, e una promessa lasciata
+ * andare può non arrivare mai in fondo. Su un server sempre acceso avrebbe
+ * funzionato, e in locale infatti funzionava: è la stessa famiglia di errore
+ * del `.next` condiviso — l'ambiente in cui gira cambia il significato del
+ * codice.
+ *
+ * `after()` di Next è fatto esattamente per questo: la risposta parte subito,
+ * il lavoro viene eseguito dopo e la funzione **resta viva** finché non è
+ * finito.
+ *
+ * Il `try` non è pignoleria: fuori da una richiesta (un test, uno script)
+ * `after()` lancia. Se lanciasse qui dentro, il `catch` della rotta
+ * risponderebbe 503 per un ticket che è **già stato scritto** — cioè
+ * trasformerebbe un avviso perso in un ticket che sembra fallito. Nel dubbio si
+ * ricade sull'attesa diretta, che è lenta ma non perde niente.
+ */
+export const programmaAvviso = (t: TicketDaAvvisare): void => {
+  try {
+    after(() => avvisaDelTicket(t));
+  } catch {
+    void avvisaDelTicket(t);
   }
 };

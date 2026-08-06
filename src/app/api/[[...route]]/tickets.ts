@@ -9,7 +9,7 @@ import { ticketMessages, tickets } from "@/db/schema";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
 import { rowsOf } from "@/lib/server/sql-rows";
-import { avvisaDelTicket } from "@/lib/server/ticket-avviso";
+import { programmaAvviso } from "@/lib/server/ticket-avviso";
 
 const category = z.enum([
   "bug",
@@ -109,9 +109,12 @@ const app = new Hono()
         // decide la risposta: se la posta è giù, il ticket resta e il cliente
         // vede «inviato», che è la verità. Un ticket rifiutato perché l'SMTP
         // non risponde sarebbe un difetto peggiore di un avviso perso.
-        // Non si aspetta: `void` di proposito. La risposta al cliente non deve
-        // dipendere da quanto ci mette un server di posta a rispondere.
-        void avvisaDelTicket({
+        // ⚠️ `programmaAvviso` e NON un `void` (corretto il 6/8, dopo che
+        // Marco ha aperto un ticket e la mail non e' arrivata): su Vercel la
+        // funzione si congela appena risponde, e una promessa lasciata andare
+        // puo' non finire mai. Dentro c'e' `after()`, che manda la risposta
+        // subito e tiene viva la funzione finche' la mail non e' partita.
+        programmaAvviso({
           id: ticketId,
           oggetto: input.subject,
           categoria: input.category,
