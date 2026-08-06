@@ -2598,6 +2598,25 @@ const CODA_CANONICA = [
   // insieme all'audit SEO e mai entrata in coda: delle cinque cose chieste
   // quel giorno, quattro consegnate e questa sparita.
   { voce: 63, nome: "Core Web Vitals veri", stato: "Core Web Vitals veri del sito vivo", pubblica: null },
+  // ── 6/8: LE TREDICI RITROVATE rileggendo 557 messaggi dal 18 giugno ─────
+  // Marco: «hai gia' saltato almeno 10 funzionalita' da inserire nella roadmap,
+  // e tu hai accesso solo a questa ultima chat». Le chat vecchie pero' sono su
+  // disco. Queste sono le sue richieste che non erano scritte DA NESSUNA PARTE
+  // — alcune vivevano solo in un commento nel codice, che per lui non esiste.
+  // ⚠️ Nessuna e' nuova: le aveva gia' chieste, e nessuno le aveva registrate.
+  { voce: 66, nome: "l'admin assegna Pro o Ultra", stato: "admin assegna Pro o Ultra a un utente", pubblica: null },
+  { voce: 65, nome: "il motore musicale si sceglie", stato: "Il motore musicale si sceglie fra le repository", pubblica: null },
+  { voce: 67, nome: "le dieci schermate da telefono", stato: "Le dieci schermate autenticate si verificano da telefono", pubblica: null },
+  { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
+  { voce: 64, nome: "l'OCR riconosce il font", stato: "OCR riconosce anche il font originale", pubblica: null },
+  { voce: 69, nome: "il bilancio previsionale", stato: "Il bilancio previsionale copre i primi dodici mesi", pubblica: null },
+  { voce: 70, nome: "la visibilita' sugli LLM", stato: "sugli LLM ha una voce propria", pubblica: null },
+  { voce: 71, nome: "il video si pubblica sulle reti", stato: "Il video si pubblica direttamente sulle reti", pubblica: null },
+  { voce: 72, nome: "la fustella 3D", stato: "La fustella 3D si progetta e si stampa", pubblica: null },
+  { voce: 73, nome: "il prefisso di lingua sui modelli", stato: "Le pagine modello prendono il prefisso di lingua", pubblica: null },
+  { voce: 74, nome: "il primo articolo con la copertina", stato: "Il primo articolo con la copertina va pubblicato", pubblica: null },
+  { voce: 75, nome: "Progetti non duplica Home", stato: "Progetti smette di duplicare il link di Home", pubblica: null },
+  { voce: 76, nome: "i prezzi vecchi in _landing.html", stato: "I prezzi vecchi escono da", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

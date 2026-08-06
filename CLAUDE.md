@@ -52,6 +52,58 @@
    Corollario: quando resta qualcosa a lui, si dice **esattamente cosa** e
    quanto tempo prende.
 
+> ⚠️ **Le regole 11-18 sono state RITROVATE il 6/8** rileggendo 557 messaggi di
+> Marco dal 18 giugno. Non sono nuove: le aveva già chieste, a volte sette volte
+> in un pomeriggio, e nessuno le aveva scritte. Una preferenza che non sta in
+> questo file **non sopravvive alla sessione**, quindi lui la deve ripetere da
+> capo ogni volta — ed è la ragione di gran parte dell'attrito fra noi.
+
+11. **Niente sigle, niente gergo.** Il 28/7: «*cosa è la CI o Cl non si capisce
+    "I" e "l"… non so cosa significa "CI"*». E il 2/8: «*spiegamelo come lo
+    spiegheresti a un bambino di otto anni*». Si scrive «l'insieme di controlli
+    automatici su GitHub», non «la CI». Se una parola tecnica serve davvero, la
+    si spiega la prima volta. ⚠️ Oggi «CI» compare decine di volte proprio nei
+    documenti che legge lui.
+12. **La risposta si apre con FATTO o NON FATTO**, poi il resto, e resta corta.
+    5/8: «*dimmi se hai fatto o non hai fatto il lavoro richiesto*». 31/7:
+    «*devi essere neandertaliano nelle risposte*». Il verdetto non va in fondo.
+13. **Il lavoro verificato si spinge, e si consegna finito.** Verifica pulita →
+    commit e push **senza chiederlo**; e non si restituisce una parte intermedia
+    per farsi dare il permesso di continuare: si arriva a `main` pubblicato e
+    controlli verdi. Marco l'ha chiesto **sette volte in quattordici ore** il
+    4-5/8. Si chiede conferma **solo** prima di: operazioni distruttive, cambi
+    radicali di architettura, costi ricorrenti, servizi esterni a pagamento,
+    codice AGPL.
+14. **Guarda due passi avanti, e porta il contesto.** 30/7: «*metti un occhio
+    due passi avanti, non fermarti solo sulla mia richiesta… ti prego di non
+    essere pigro*». Ogni consegna dice cosa manca a valle. E ogni scelta che gli
+    si propone dice **quattro cose**: cosa cambia, in quale parte del prodotto,
+    che cosa influenza, quale obiettivo serve — 2/8: «*mi vuoi dare un po' di
+    contesto? mi sono perso*».
+15. **Una diagnosi di Marco si verifica prima di applicarla.** 2/8: «*non
+    applicarla automaticamente solo perché l'ho suggerita: verifica prima se
+    risolve la causa reale… se scopri che non è corretta, fermati e spiegalo*».
+    Vale anche per una proposta già approvata. È la regola 8 estesa a lui.
+16. **Prima di dire «non me l'hai mai chiesto», si cerca.** Le conversazioni
+    passate sono su disco in `~/.claude/projects/C--*/`: si leggono. 2/8: «*ne
+    parlavamo prima. Non te lo ricordi? Fai una ricerca*».
+17. **Si sceglie per l'utente, non per comodità mia.** 3/8: «*metti quella che a
+    livello utente sia la scelta più giusta (non la più semplice per te)*». È il
+    criterio di arbitrato quando la decisione è mia e nessuno guarda.
+18. **Il lavoro non si butta, e il tetto non si alza.** Una versione che
+    funziona si salva **subito** su un ramo con un commit, prima di provare
+    altro: mai `git restore`/`reset --hard` dell'intero lavoro (cancellato due
+    volte il 4-5/8 per 194 byte di budget). E quando una consegna sfora un
+    budget di qualità, **si paga il posto** — estrazione, CSS, caricamento
+    pigro — il tetto resta dov'è.
+19. **Un lavoro lungo dice a che punto è, e i lavori indipendenti partono
+    insieme.** 2/8: «*sono 25 minuti che il task è in esecuzione, cosa sta
+    facendo?*» e «*fagli fare più cose contemporaneamente*». Un'attesa muta di
+    mezz'ora costa il doppio: il tempo e la fiducia che stia andando avanti.
+20. **Le pagine pubbliche vendono.** 2/8: «*devi essere persuasivo, devi
+    evidenziare, tu devi essere un venditore vero*». Vale per prezzi, confronti
+    e pagine-strumento: il registro neutro è il difetto, non la prudenza.
+
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web
 facile + strumenti pro + AI integrata, con un layer **social** (profili pubblici,

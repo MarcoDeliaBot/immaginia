@@ -10,6 +10,69 @@
 
 ---
 
+## 6 agosto 2026 (quarto blocco) - due mesi di chat riletti, 29 cose ritrovate
+
+Marco: «*hai gia' saltato almeno 10 funzionalita' da inserire nella road map,
+forse anche di piu'. Tu hai accesso solo a questa ultima chat e io ti assicuro
+che ce ne sono tante di chat tra di noi.*»
+
+⚠️ **Aveva ragione sul fatto e torto sulla premessa: le chat vecchie SONO su
+disco**, in `~/.claude/projects/C--*/`. 64 trascrizioni, **557 suoi messaggi dal
+18 giugno**, 1,79 milioni di caratteri. Estratti, spezzati in sei e setacciati
+uno per uno confrontandoli con ROADMAP.md, CONTINUA.md, CLAUDE.md e il codice.
+Ne stimava dieci: **sono ventinove**.
+
+### La forma della perdita
+
+Quindici su ventinove non erano funzioni: erano **regole di lavoro**. Marco
+diceva come voleva che si lavorasse, nessuno lo scriveva, e la sessione dopo
+ripartiva senza saperlo — quindi lui lo ridiceva. Il conto:
+· «consegna finito, non a pezzi»: **sette volte in quattordici ore**
+· «dammi link ed etichetta esatti»: **cinque volte in tre giorni**
+· «non alzare il tetto del budget»: **sei volte**
+· «fallo tu invece di darmi una guida»: **quattro volte in venti minuti**
+Sono diventate le **regole 11-20 di CLAUDE.md**, con la citazione che le motiva.
+`CLAUDE.md` e' l'unico file riletto a ogni avvio: e' l'unico posto dove una
+preferenza sopravvive.
+
+### Tre modi di sparire
+
+1. **Mai scritta.** Detta a voce, risposta a voce, finita. Il caso peggiore e' il
+   **motore musicale** (voce 65): il 31/7 Marco ha CONSEGNATO la classifica delle
+   repository con le licenze verificate, e la voce 2f dice ancora oggi «serve che
+   Marco riporti le repository». Il suo lavoro e' andato perso, e intanto il
+   piano Ultra vende «30 canzoni al mese».
+2. **Scritta solo in un commento nel codice.** Per la roadmap non esiste: la
+   pubblicazione del video sulle reti (71), le dieci schermate da telefono (67),
+   il primo articolo con la copertina (74), «Progetti» che duplica «Home» (75).
+3. **Scritta al contrario.** La voce del sito gemello (68) DICHIARA
+   INSORMONTABILE un ostacolo che era gia' stato risolto e confermato gratuito
+   il 2/8: il *Protection Bypass for Automation*.
+
+### La piu' grave e' la 66
+
+Dal pannello admin **non si puo' assegnare Pro o Ultra a nessuno**. La tabella
+`piano_assegnato` esiste, la migrazione la crea, `abbonamento.ts` la legge — e
+**nessuna riga del repository ci scrive dentro**. Oggi non si nota perche'
+`BETA_OPEN_ACCESS` rende tutti Ultra: si scoprirebbe il giorno del lancio, che e'
+il momento peggiore possibile.
+
+### Una mina, non un difetto vivo
+
+`_landing.html` — il file che serve tutte e nove le home — contiene ancora
+«Primi 500: 4,90 € a vita», «9,90 € / mese» e «200 GB»: i prezzi sostituiti il
+30 luglio. **Misurato oggi: quei numeri non arrivano al pubblico** (`/` e `/it`
+non li contengono, `/prezzi` dice 5,90 e 7,90). Ma chiunque riabiliti quel blocco
+pubblica un prezzo sbagliato in nove lingue. E' la voce 76.
+
+### Da chiedere a Marco
+
+Il 6/8: «*non vedo il collocamento*». La parola non esiste in nessun file del
+repo e non ho una lettura sicura — collocamento sul mercato? negli store? una
+parola trasformata dalla dettatura? Meglio chiedere che aprire una voce sbagliata.
+
+---
+
 ## 6 agosto 2026 (terzo blocco) — il confronto con Kittl, e tre voci nuove
 
 Marco ha segnalato **kittl.com** («fa piu' o meno quello che volevamo fare noi»)
