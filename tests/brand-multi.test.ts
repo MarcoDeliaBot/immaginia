@@ -61,7 +61,18 @@ test("un elenco vuoto risponde «non lo so», non un kit inventato", () => {
 test("il tetto sui kit e' dichiarato e si puo' chiedere PRIMA di riempire", () => {
   // Far compilare un kit e rifiutarlo al salvataggio e' il modo piu' fastidioso
   // di comunicare un limite.
-  assert.equal(MAX_KIT, 12);
+  //
+  // ⚠️ IL NUMERO E' FISSATO APPOSTA, e non e' una copia da tenere allineata: e'
+  // uno spillo perche' cambiarlo sia una DECISIONE e non un effetto collaterale.
+  // Il tetto tecnico e' anche l'allocazione del piano Ultra (`KIT_PER_PIANO`),
+  // quindi muoverlo muove il listino — e il listino scrive il numero a mano,
+  // perche' importarlo costerebbe 1.245 byte al pacchetto dell'editor (misurato
+  // il 5/8). Chi alza questa riga deve alzare anche quella, e a pretenderlo e'
+  // `tests/prezzi-verita.test.ts`, che importa entrambi e li confronta.
+  //
+  // 12 -> 15 il 5/8, su domanda di Marco. Verificato prima che dodici non fosse
+  // un vincolo: le uniche dipendenze sono quattro `.limit(MAX_KIT)`.
+  assert.equal(MAX_KIT, 15);
   assert.equal(puoAggiungere(0), true);
   assert.equal(puoAggiungere(MAX_KIT - 1), true);
   assert.equal(puoAggiungere(MAX_KIT), false);

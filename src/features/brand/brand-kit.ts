@@ -150,13 +150,57 @@ export const daRiga = (riga: Record<string, unknown> | null | undefined): BrandK
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Quanti kit può avere una persona.
+ * Il tetto TECNICO, uguale per tutti: nessuno può superarlo, nemmeno pagando.
  *
  * Un tetto serve, e questo è alto abbastanza da non dare fastidio a nessuno:
  * chi lavora su marchi diversi ne ha tre o quattro, non venti. Senza limite,
  * l'elenco diventa un modo per riempire la tabella.
+ *
+ * ⚠️ **Non è il limite commerciale**: quello sta in `KIT_PER_PIANO` qui sotto.
+ * Tenerli separati è ciò che permette di alzare il piano Ultra senza aprire la
+ * porta a chi vuole riempire il database.
  */
-export const MAX_KIT = 12;
+export const MAX_KIT = 15;
+
+/**
+ * Quanti Brand Kit dà ogni piano (Marco, 5/8).
+ *
+ * ── PERCHÉ ESISTE, E CHE COSA CAMBIA ──
+ * Fino al 5/8 il multi-brand era di tutti: la pagina prezzi lo vendeva come
+ * funzione del Pro mentre il codice non lo limitava a nessuno. Marco ha deciso
+ * la scala — **uno gratis, cinque col Pro, il massimo con l'Ultra** — e da qui
+ * discende sia il tetto vero sia la riga che si legge sul listino.
+ *
+ * ⚠️ **L'ULTRA È IL TETTO TECNICO, NON «ILLIMITATO», E LA DIFFERENZA VA DETTA.**
+ * Marco aveva detto «illimitato»; il tetto qui sopra esiste dal principio e vale
+ * per chiunque. Scrivere «illimitato» sul listino mentre un tetto c'è sarebbe
+ * esattamente la classe di frase che questo lavoro sta togliendo dalla pagina —
+ * quindi il listino dice il numero, che è la verità ed è più di quanti ne usi
+ * una persona vera.
+ *
+ * ⚠️ **Alzato da 12 a 15 il 5/8, su domanda di Marco («si può spostare a 15?»).**
+ * Verificato prima di rispondere che dodici non era un vincolo ma un numero
+ * scelto: le uniche dipendenze sono quattro `.limit(MAX_KIT)`, che leggono tre
+ * righe in più, e nessun tetto sul payload di `/api/brand`. Il listino NON
+ * importa questa costante — costerebbe 1.245 byte al pacchetto dell'editor,
+ * misurati — quindi scrive il numero a mano, e a tenerli allineati è
+ * `tests/prezzi-verita.test.ts`, che li importa entrambi.
+ *
+ * ⚠️ **Il limite NON cancella niente.** Chi ha più kit di quanti il suo piano
+ * ne dia — succederà a molti il giorno in cui la beta si chiude, perché oggi
+ * tutti risultano abbonati — se li tiene e continua a leggerli: quello che
+ * viene rifiutato è **il prossimo**. Distruggere il lavoro di qualcuno per una
+ * decisione di prezzo non è un limite, è una punizione.
+ */
+export const KIT_PER_PIANO = {
+  gratis: 1,
+  pro: 5,
+  ultra: MAX_KIT,
+} as const;
+
+/** Quanti kit spettano a un piano. Sconosciuto = il minimo, mai il massimo. */
+export const kitDelPiano = (piano: string | null | undefined): number =>
+  KIT_PER_PIANO[piano as keyof typeof KIT_PER_PIANO] ?? KIT_PER_PIANO.gratis;
 
 /**
  * Quale kit vince quando l'editor chiede «i colori del brand».
@@ -190,4 +234,5 @@ export const scegliAttivo = <T extends Record<string, unknown>>(
  * riempire un kit e poi rifiutarlo al salvataggio è il modo più fastidioso di
  * comunicare un limite.
  */
-export const puoAggiungere = (quanti: number): boolean => quanti < MAX_KIT;
+export const puoAggiungere = (quanti: number, max: number = MAX_KIT): boolean =>
+  quanti < max;

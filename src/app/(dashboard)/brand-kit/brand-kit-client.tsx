@@ -44,6 +44,7 @@ import {
   useSaveBrandKit,
 } from "@/features/brand/api/use-brand-kit";
 import { CHIAVE_BRAND_KIT } from "@/features/brand/api/brand-query";
+import { useMaxBrandKit } from "@/features/brand/api/use-brand-kit";
 import { cn } from "@/lib/utils";
 import { ThumbImg } from "../thumb-img";
 
@@ -61,6 +62,7 @@ export const BrandKitClient = () => {
   const { t } = useI18n();
   const { data, isLoading } = useBrandKit();
   const { data: elenco } = useBrandKitList();
+  const { data: maxKit } = useMaxBrandKit();
   const salva = useSaveBrandKit();
   const queryClient = useQueryClient();
   const [inCorso, setInCorso] = useState(false);
@@ -183,7 +185,7 @@ export const BrandKitClient = () => {
               {k.nome || t("brand.untitled")}
             </button>
           ))}
-        {puoAggiungere((elenco ?? []).length) && (
+        {puoAggiungere((elenco ?? []).length, maxKit ?? 1) && (
           <button
             type="button"
             data-testid="brand-new"

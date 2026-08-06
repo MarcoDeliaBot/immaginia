@@ -38,6 +38,23 @@ export const useBrandKitList = () =>
     select: (corpo) => corpo?.kit ?? [],
   });
 
+/**
+ * Quanti kit dà il piano di chi sta guardando (5/8).
+ *
+ * ⚠️ Serve SOLO a non offrire un pulsante che verrà rifiutato: il tetto vero è
+ * sul server, in `brand.ts`, e resta l'unico che conta. Se questa risposta
+ * mancasse — rete lenta, campo assente — si ripiega su `1`, cioè il piano più
+ * povero: offrire meno di quanto spetta è un fastidio, offrire più di quanto
+ * spetta è una promessa rotta.
+ */
+export const useMaxBrandKit = () =>
+  useQuery({
+    queryKey: CHIAVE_BRAND_KIT,
+    staleTime: 10 * 60 * 1000,
+    queryFn: leggiBrandKit,
+    select: (corpo) => (typeof corpo?.max === "number" ? corpo.max : 1),
+  });
+
 export const useSaveBrandKit = () => {
   const queryClient = useQueryClient();
   return useMutation<BrandKit, Error, BrandKit>({

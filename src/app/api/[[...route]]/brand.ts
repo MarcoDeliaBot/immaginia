@@ -26,6 +26,8 @@ import { z } from "zod";
 import { Hono } from "hono";
 import { and, eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
+
+import { pianoDi } from "@/lib/server/abbonamento";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -34,6 +36,7 @@ import {
   KIT_VUOTO,
   MAX_COLORI,
   MAX_KIT,
+  kitDelPiano,
   daRiga,
   normalizzaKit,
   puoAggiungere,
@@ -70,9 +73,17 @@ const app = new Hono()
       // `data` resta il kit ATTIVO: le pagine che c'erano prima leggono quello
       // e non sanno niente dei kit multipli. `kit` e' l'elenco, per chi lo sa.
       const attiva = scegliAttivo(elenco);
+      // ⚠️ IL TETTO VIAGGIA CON L'ELENCO (5/8). Senza, la pagina mostrerebbe
+      // «crea un altro kit» a chi non puo' — un pulsante che porta a un 409 e'
+      // peggio di un pulsante assente: promette e poi rifiuta. Il tetto vero
+      // resta quello del server; questo serve a NON offrire cio' che verra'
+      // negato.
+      const { piano } = await pianoDi(auth.token.id, auth.token.email);
       return c.json({
         data: daRiga(attiva ?? undefined),
         kit: elenco.map((r) => ({ ...daRiga(r), id: String(r.id ?? ""), attivo: !!r.attivo })),
+        max: kitDelPiano(piano),
+        piano,
       });
     } catch {
       // Tabella non ancora migrata (o senza le colonne della v26): il modulo
@@ -121,8 +132,16 @@ const app = new Hono()
       }
 
       const nuovo = !righe.some((r) => String(r.id) === id);
-      if (nuovo && !puoAggiungere(righe.length)) {
-        return c.json({ error: "troppi-kit", max: MAX_KIT }, 409);
+      if (nuovo) {
+        // ⚠️ IL TETTO E' PER PIANO, E SI LEGGE QUI (5/8, decisione di Marco).
+        // Nasconderlo nell'interfaccia non e' un limite: questa rotta e'
+        // raggiungibile da chiunque abbia una sessione. E' la stessa forma gia'
+        // usata per i modelli riservati, che rispondono 402 dalla rotta.
+        const { piano } = await pianoDi(auth.token.id, auth.token.email);
+        const max = kitDelPiano(piano);
+        if (!puoAggiungere(righe.length, max)) {
+          return c.json({ error: "troppi-kit", max, piano }, 409);
+        }
       }
 
       await db
@@ -150,8 +169,12 @@ const app = new Hono()
         .from(brandKit)
         .where(eq(brandKit.userId, auth.token.id))
         .limit(MAX_KIT);
-      if (!puoAggiungere(righe.length)) {
-        return c.json({ error: "troppi-kit", max: MAX_KIT }, 409);
+      // Stesso tetto della PUT, letto allo stesso modo: due rotte che creano
+      // un kit non possono avere due idee di quanti se ne possano avere.
+      const { piano } = await pianoDi(auth.token.id, auth.token.email);
+      const max = kitDelPiano(piano);
+      if (!puoAggiungere(righe.length, max)) {
+        return c.json({ error: "troppi-kit", max, piano }, 409);
       }
       const id = crypto.randomUUID();
       await db.insert(brandKit).values({

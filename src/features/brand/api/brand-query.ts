@@ -11,6 +11,15 @@ export const CHIAVE_BRAND_KIT = ["brand-kit"] as const;
 export interface RispostaBrand {
   data: unknown;
   kit?: { id: string; nome: string; attivo: boolean; colori: string[] }[];
+  /**
+   * Quanti kit dà il piano di chi ha chiesto (5/8). Facoltativo perché una
+   * risposta vecchia in cache non ce l'ha: chi legge ripiega su 1, cioè il
+   * piano più povero. Offrire meno del dovuto è un fastidio; offrire più del
+   * dovuto è un pulsante che il server poi rifiuta.
+   */
+  max?: number;
+  /** Il piano risolto, per i messaggi: «col Pro ne hai cinque». */
+  piano?: string;
 }
 
 /**
