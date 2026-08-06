@@ -10,6 +10,58 @@
 
 ---
 
+## 6 agosto 2026 (secondo blocco) — voce 59: un ticket adesso sveglia qualcuno
+
+La meta' che e' codice e' fatta. Ogni richiesta aperta dal Centro assistenza
+manda una mail a `SUPPORT_ALERT_TO` — o al superuser, che di norma e' gia'
+configurato. Dentro: oggetto nel soggetto (con `[urgente]` quando la categoria
+e' *account*), mittente, categoria, priorita' e **il testo per intero**. Una
+notifica che dice solo «hai un ticket» obbliga ad aprire il pannello per capire
+se e' urgente, e chi la legge al telefono la rimanda a dopo.
+
+**Tre regole la tengono innocua**, e stanno scritte in `lib/server/ticket-avviso.ts`:
+l'invio parte DOPO la scrittura e non viene atteso (`void`), quindi una posta
+giu' non puo' far fallire l'apertura di un ticket; nei log finisce solo l'ID, mai
+il corpo — nei ticket ci finiscono email, indirizzi e ogni tanto password scritte
+per sbaglio; e senza destinatario non spedisce a nessuno invece di inventarsi un
+indirizzo.
+
+### La prova apre un server SMTP vero
+
+La voce diceva: «una mail davvero recapitata, non una funzione che la
+comporrebbe». Quindi `tests/ticket-avviso.test.ts` **apre un server SMTP** su
+una porta libera, manda l'avviso e legge il messaggio arrivato sul socket.
+Collaudata togliendo lo scappamento: diventa rossa e dice «il tag e' passato
+intero».
+
+⚠️ **Le prime asserzioni erano sbagliate, e in un modo istruttivo**: sostituivo
+`=3D` con `=` «per leggere meglio», e cosi' trasformavo `onerror=3Dalert` in
+`onerror=alert` — la prova gridava a un XSS che si era inventata da sola,
+mentre la mail era corretta. Adesso il quoted-printable si decodifica per
+davvero. Stessa famiglia della «verifica che passa per il motivo sbagliato»,
+girata al contrario: una che FALLISCE per il motivo sbagliato manda a
+correggere codice sano.
+
+### E una cosa che si vedeva solo guardando la mail vera
+
+Il pie' di pagina di `shell()` dice «Ricevi questa email perche' fai parte di un
+progetto su Immaginia» — falso per un avviso che va al proprietario. Adesso e'
+un parametro. Una riga sbagliata in fondo a una mail che si legge tutti i giorni
+si smette di leggere, e con lei si smette di leggere la mail.
+
+### La seconda meta' non e' codice
+
+E' la **regola 8 di CLAUDE.md**: un ticket si INDAGA — causa misurata,
+correzione proposta per iscritto con file e riga — e poi ci si ferma. Il motivo
+l'ha dato la giornata stessa: sotto «il cestino e' vuoto» c'erano DUE difetti, e
+il secondo non si sarebbe mai visto partendo a correggere il primo.
+
+⛔ **Cosa manca per chiudere la voce**: una mail recapitata per un ticket VERO in
+produzione. Non posso farlo io — servirebbe aprire una richiesta da un account
+reale. Basta che Marco ne apra una.
+
+---
+
 ## 6 agosto 2026 — il Centro assistenza era spento da quattro giorni
 
 Un cliente (`federico@`) ha scritto a Marco a parte: «progetto in bozza, lo

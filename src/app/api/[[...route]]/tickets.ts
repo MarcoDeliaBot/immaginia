@@ -9,6 +9,7 @@ import { ticketMessages, tickets } from "@/db/schema";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { avvisaDelTicket } from "@/lib/server/ticket-avviso";
 
 const category = z.enum([
   "bug",
@@ -103,6 +104,21 @@ const app = new Hono()
                  ${input.message}, ${now}
           FROM new_ticket
         `);
+        // ── L'AVVISO (voce 59) ──
+        // ⚠️ DOPO che il ticket è nel database, e **fuori** dal `catch` che
+        // decide la risposta: se la posta è giù, il ticket resta e il cliente
+        // vede «inviato», che è la verità. Un ticket rifiutato perché l'SMTP
+        // non risponde sarebbe un difetto peggiore di un avviso perso.
+        // Non si aspetta: `void` di proposito. La risposta al cliente non deve
+        // dipendere da quanto ci mette un server di posta a rispondere.
+        void avvisaDelTicket({
+          id: ticketId,
+          oggetto: input.subject,
+          categoria: input.category,
+          priorita: input.category === "account" ? "alta" : "media",
+          daEmail: c.get("authUser").token?.email ?? null,
+          messaggio: input.message,
+        });
         return c.json({ data: { id: ticketId } }, 201);
       } catch (errore) {
         console.error("[tickets] creazione non riuscita", errore);

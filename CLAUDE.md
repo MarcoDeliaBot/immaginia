@@ -22,6 +22,17 @@
    dire «lo sistemo dopo», chiedersi che cosa sta vedendo la gente adesso.
 7. **Solo strumenti/AI gratuiti.** Licenze: MIT/Apache/BSD = codice riusabile;
    GPL/AGPL/CC-NC = solo ispirazione, mai copiare codice.
+8. **Un ticket si INDAGA, non si corregge di slancio** (voce 59, 6/8). Quando
+   arriva la segnalazione di un cliente: cerca la causa, misurala, e **scrivi**
+   — che cosa può produrre il difetto, quale sarebbe la correzione, con i
+   riferimenti a file e riga. Poi **fermati**: la correzione la autorizza Marco.
+   Se il cliente chiede una **funzione** invece di segnalare un guasto, si
+   riporta e basta: cosa si costruisce non si decide di corsa dentro un ticket.
+   ⚠️ Il motivo è concreto e l'ha pagato il 6/8: un cliente ha segnalato «il
+   cestino è vuoto» e sotto c'erano **due** difetti diversi, il secondo dei
+   quali (la navigazione persa una volta su tre) non si sarebbe mai visto
+   partendo a correggere il primo. Chi corregge in fretta chiude il sintomo e
+   lascia la causa.
 
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web

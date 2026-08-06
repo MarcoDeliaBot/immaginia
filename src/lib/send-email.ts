@@ -164,7 +164,17 @@ export async function sendVerifyEmail(
 // registrato nel database e la persona lo vedrà comunque entrando. L'email è
 // un avviso, non il meccanismo.
 
-const shell = (title: string, body: string, action?: { label: string; href: string }) => `
+const shell = (
+  title: string,
+  body: string,
+  action?: { label: string; href: string },
+  // ⚠️ Il piè di pagina è un PARAMETRO dal 6/8 (voce 59): quello di default
+  // dice «fai parte di un progetto su Immaginia», che per l'avviso di un
+  // ticket è semplicemente falso — lo riceve il proprietario, e non c'entra
+  // nessun progetto. Una riga sbagliata in fondo a una mail che si legge tutti
+  // i giorni si smette di leggere, e con lei si smette di leggere la mail.
+  piede = "Ricevi questa email perché fai parte di un progetto su Immaginia.",
+) => `
   <div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:28px;color:#1A1533">
     <div style="font-size:22px;font-weight:800;margin-bottom:6px">
       <span style="color:#7C3AED">imm</span>aginia
@@ -181,9 +191,7 @@ const shell = (title: string, body: string, action?: { label: string; href: stri
            </p>`
         : ""
     }
-    <p style="font-size:12px;color:#6B6580;line-height:1.6">
-      Ricevi questa email perché fai parte di un progetto su Immaginia.
-    </p>
+    <p style="font-size:12px;color:#6B6580;line-height:1.6">${piede}</p>
   </div>`;
 
 const ROLE_WORDS: Record<string, string> = {
@@ -305,6 +313,60 @@ export async function sendPaymentFailedEmail(opts: {
 // La scadenza, se c'e', sta nel testo: e' l'unica informazione che cambia
 // l'ordine in cui si fanno le cose.
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// «È ARRIVATO UN TICKET» (voce 59, 6/8 — chiesta da Marco)
+//
+// Questa mail ha un solo destinatario e un solo mestiere: **far sapere che c'è
+// qualcuno che aspetta**. Il 6/8 due ticket sono rimasti in coda tre minuti
+// l'uno dall'altro senza svegliare nessuno.
+//
+// ── COSA CI STA DENTRO, E PERCHÉ ──
+// L'oggetto del ticket nel SOGGETTO della mail: una notifica che dice solo «hai
+// un ticket» obbliga ad aprire il pannello per capire se è urgente, e chi la
+// legge al telefono la rimanda a dopo. Il messaggio per intero nel corpo,
+// perché nove volte su dieci basta quello per capire di cosa si tratta — e
+// perché la voce 59 dice che l'indagine parte da lì.
+// La priorità si vede: `alta` è rossa, ed è l'unica cosa che cambia l'ordine
+// in cui si fanno le cose.
+//
+// ⚠️ IL TESTO DEL CLIENTE VA SEMPRE SCAPPATO. Ci arriva grezzo da un `textarea`
+// pubblico: un `<script>` o un `<img onerror>` nel corpo del ticket
+// diventerebbe HTML dentro la casella di posta di Marco. È lo stesso motivo per
+// cui `sendEmail` fa `replace(/</g, "&lt;")` — qui vale per due campi.
+// ─────────────────────────────────────────────────────────────────────────────
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+export async function sendTicketAlertEmail(opts: {
+  to: string;
+  oggetto: string;
+  categoria: string;
+  priorita: string;
+  daEmail: string | null;
+  messaggio: string;
+  link: string;
+}): Promise<boolean> {
+  const sender = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+  const urgente = opts.priorita === "alta";
+  const chi = opts.daEmail ? esc(opts.daEmail) : "account senza email in chiaro";
+  const html = shell(
+    `Nuova richiesta: «${esc(opts.oggetto)}»`,
+    `Da <b>${chi}</b> · categoria <b>${esc(opts.categoria)}</b> · priorità
+     <b style="color:${urgente ? "#DC2626" : "#453F5C"}">${esc(opts.priorita)}</b>
+     <br><br>
+     <span style="display:block;border-left:3px solid #7C3AED;padding-left:12px;white-space:pre-wrap">${esc(
+       opts.messaggio,
+     )}</span>`,
+    { label: "Apri il ticket", href: opts.link },
+    "Ricevi questa email perché sei il riferimento dell'assistenza di Immaginia.",
+  );
+  const subject = `${urgente ? "[urgente] " : ""}Ticket: ${opts.oggetto} — Immaginia`;
+  return (
+    (await sendViaSmtp(opts.to, sender, subject, html)) ||
+    (await sendViaResend(opts.to, sender, subject, html))
+  );
+}
+
 export async function sendCardEmail(opts: {
   to: string;
   bacheca: string;

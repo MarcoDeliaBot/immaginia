@@ -231,6 +231,9 @@ export const AMBIENTE: VoceAmbiente[] = [
   },
   { nome: "SUPERUSER_EMAIL", classe: "funzione", area: "pannello", senza: "nessun account viene promosso automaticamente al primo accesso", schema: z.string().trim().email() },
   { nome: "OWNER_EMAILS", classe: "funzione", area: "pannello", senza: "come sopra, per più di un indirizzo (separati da virgola)", schema: testo },
+  // voce 59 (6/8): a chi va l'avviso quando arriva un ticket. Senza, si
+  // ricade su SUPERUSER_EMAIL — che di norma è già configurato.
+  { nome: "SUPPORT_ALERT_TO", classe: "funzione", area: "pannello", senza: "l'avviso dei ticket va al superuser; senza nemmeno quello, non parte", schema: z.string().trim().email() },
 
   // ── App mobile (link universali) ────────────────────────────────────────
   { nome: "APPLE_TEAM_ID", classe: "funzione", area: "app mobile", senza: "i link non si aprono nell'app iOS", schema: testo },
