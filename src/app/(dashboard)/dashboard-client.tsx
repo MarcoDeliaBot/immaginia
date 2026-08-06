@@ -27,7 +27,7 @@ import { CockpitHeader } from "./cockpit/cockpit-header";
 import { ProjectsSection } from "./projects-section";
 import type { ProjectItem } from "./projects-view";
 
-export const DashboardClient = () => {
+export const DashboardClient = ({ cestino = false }: { cestino?: boolean }) => {
   // La ricerca ora vive in TESTATA (riferimento approvato): qui si legge, non
   // si possiede. Il provider sta nel layout, sopra entrambi.
   const { search, setSearch } = useDashboardSearch();
@@ -59,7 +59,7 @@ export const DashboardClient = () => {
         lastProject={lastProject}
         loadingProjects={status === "pending"}
       />
-      <ProjectsSection search={search} />
+      <ProjectsSection search={search} cestino={cestino} />
     </>
   );
 };

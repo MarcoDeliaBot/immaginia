@@ -10,6 +10,97 @@
 
 ---
 
+## 6 agosto 2026 — il Centro assistenza era spento da quattro giorni
+
+Un cliente (`federico@`) ha scritto a Marco a parte: «progetto in bozza, lo
+sposto nel cestino, nel cestino non c'e' nulla». Aveva provato ad aprire un
+ticket e il Centro assistenza gli aveva risposto **«Il supporto non e'
+disponibile in questo momento»**. Due difetti, non uno.
+
+### Il supporto: una colonna, quattro giorni, zero righe di log
+
+`db.select().from(tickets)` non chiede `SELECT *`: elenca in SQL **tutte** le
+colonne dichiarate nello schema drizzle. Il 2/8 (commit `1934568`, release 95)
+`roadmapTitolo` e' entrata in `schema.ts` e nella migrazione **manuale** v37 —
+ma **non** in `ensureSupportTables()`, che e' la rete di sicurezza nata apposta
+per non dipendere da un clic su `/admin/migrate`. Da quel momento ogni lettura
+dei ticket moriva con `42703`, con il database perfettamente sano.
+
+Non si e' visto per quattro giorni perche' **l'errore veniva cancellato**: tre
+`catch` nudi, nessun `console.error`, e la rotta rispondeva **200** con
+`{data: [], unavailable: true}`. Nei log di Vercel non c'era niente da leggere,
+e all'utente arrivava sempre la stessa frase — indistinguibile fra «riprova» e
+«e' rotto da giorni».
+
+**Il discriminante che ha chiuso la diagnosi** e' che due rotte accanto si
+comportavano in modo opposto sullo stesso guasto: l'ELENCO dei ticket nel
+pannello admin usa `SELECT t.*` e funzionava, mentre APRIRE un ticket usa
+`db.select().from(tickets)` e falliva. Marco l'ha verificato in trenta secondi:
+«6 ticket attivi su 6» nell'elenco, «Impossibile aprire il ticket» aprendone uno.
+
+E i due ticket del cliente **c'erano**: l'`INSERT` elenca le colonne
+esplicitamente, quindi la creazione riusciva. Il toast di errore arrivava dopo,
+rileggendo il thread appena creato. Lui credeva di non essere riuscito a
+scrivere, e intanto ne aveva aperti due.
+
+### Cosa e' stato fatto
+
+- `roadmapTitolo` aggiunta a `ensureSupportTables()`: la rete torna a bastare.
+- I quattro `catch` ciechi del supporto (tre in `tickets.ts`, uno in `admin.ts`)
+  adesso scrivono. Il messaggio all'utente non cambia; quello nei log si'.
+- **`tests/rete-di-sicurezza-schema.test.ts`**: confronta meccanicamente lo
+  schema drizzle con i bootstrap `ensure*Tables()` e diventa rosso se una
+  colonna dichiarata non e' creabile dalla sua rete. E' la classe intera, non
+  questo caso. Collaudato togliendo la correzione: nomina colonna e funzione.
+- Voce **59** in coda: un ticket deve **avvisare per mail**. Il 6/8 due ticket
+  identici sono rimasti nel database senza svegliare nessuno.
+
+### Il cestino: DUE difetti, non uno
+
+`projects-section.tsx:77` leggeva `?cestino` in un effetto con le **dipendenze
+vuote**: partiva solo al montaggio. Premere «Cestino» e' una navigazione
+morbida, non rimonta niente, quindi la scheda restava su «attivi». Misurato
+cinque giri su cinque: **zero** richieste al cestino. E l'evidenziazione si
+spostava lo stesso, perche' la barra correggeva a mano il proprio stato:
+l'interfaccia diceva «sei nel cestino» mostrando l'elenco dei progetti attivi.
+
+Correggendo il contenuto e' venuto fuori il **secondo** difetto, che dal codice
+non si sarebbe mai indovinato: da `/dashboard` a `/dashboard?cestino=1` —
+**stesso percorso, altra query** — la navigazione di Next **si perde circa una
+volta su tre**. Il clic arriva, `preventDefault` viene chiamato, e poi non
+succede niente. Ogni voce della barra che punta a un percorso DIVERSO arriva 5
+volte su 5. Non e' l'idratazione (fallisce anche aspettando che la rete si fermi
+e altri otto secondi) e non e' lo stato della barra (tolto, e restava).
+
+⚠️ **Ho creduto per un giro che la causa fosse lo stato della barra**, perche' la
+sola voce che lo cambiava era anche la sola verso lo stesso percorso: due cose
+confuse in una. La prova che sembrava confermare l'ipotesi la confermava per il
+motivo sbagliato.
+
+**Cosa e' stato fatto**
+
+- `dashboard/page.tsx` legge `searchParams` nel **server** e passa un booleano
+  fino a `ProjectsSection`. Niente `useSearchParams` sul ramo, niente lettura di
+  `window` durante il render, e la prop arriva aggiornata a ogni cambio di query.
+- La barra non tiene piu' una **copia** dello stato del cestino: legge
+  l'indirizzo. Il confine `Suspense` che `useSearchParams` pretende sta in
+  `sidebar.tsx` e avvolge solo la barra — non «tutto il ramo», che era il timore
+  scritto nei tre commenti precedenti.
+- **Il cestino ha un percorso suo**, `/cestino`. E' cio' che chiude il secondo
+  difetto: 8 giri su 8. `/dashboard?cestino=1` continua a funzionare.
+- `smoke-project-views.mjs` adesso **preme il pulsante** invece di guardare solo
+  l'`href`: e' il buco da cui e' passato tutto. Il commento dice anche cosa la
+  prova NON dimostra — la pagina di anteprima non ha sessione e ha una copia
+  propria dei filtri.
+- Il controllo in `check-roadmap-consistency.mjs` cercava `cestino=1` nel
+  sorgente della barra: quella stringa **c'e' ancora, nel commento** che spiega
+  perche' l'indirizzo e' cambiato. Sarebbe rimasto verde raccontando il passato.
+  Riscritto su forme che in un commento non compaiono. E' la quinta volta che
+  questo progetto paga «un gate che cerca una stringa non distingue il codice
+  dalla prosa che lo descrive».
+
+---
+
 ## 5 agosto 2026 (ottavo blocco) — OAuth acceso, e il collegamento degli account
 
 Marco ha messo le chiavi Google e GitHub su Vercel. Misurato subito:

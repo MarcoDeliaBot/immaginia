@@ -139,6 +139,37 @@ try {
     Boolean(cestino && cestino !== "/dashboard"),
     `la voce Cestino non punta alla pagina su cui si e' gia' (${cestino})`,
   );
+
+  // ── E PREMENDOLO, SI PARTE DAVVERO (6/8, segnalato da un cliente) ──
+  // ⚠️ CONTROLLARE L'`href` NON BASTA, ed e' il buco da cui e' passato il
+  // difetto: l'attributo era giusto e non succedeva niente lo stesso. Fino al
+  // 6/8 il Cestino era `/dashboard?cestino=1` — **stesso percorso, altra
+  // query** — e in quel caso la navigazione di Next si perde circa una volta su
+  // tre (misurato 6 giri su 10 con una sessione vera). Il clic arrivava, il
+  // default veniva tolto, e l'indirizzo restava dov'era. Adesso il Cestino ha
+  // un percorso suo e arriva 8 volte su 8.
+  //
+  // ⚠️ QUELLO CHE QUESTA PROVA NON DIMOSTRA, e va detto: si e' su
+  // `/dev/dashboard-preview`, che non ha una sessione, quindi `/cestino`
+  // rimbalza su `/sign-in`. Il rimbalzo e' esso stesso la prova che la
+  // navigazione E' PARTITA e ha raggiunto una rotta protetta — cioe' proprio il
+  // difetto corretto. Che poi il cestino mostri i progetti cestinati e' un'altra
+  // asserzione, e in questa suite non si puo' fare: la pagina di anteprima ha
+  // una copia propria della logica dei filtri.
+  const partenza = new URL(pg.url()).pathname;
+  await pg.click('.nav-desktop [data-testid="sidebar-trash"]');
+  await pg
+    .waitForURL((u) => u.pathname !== partenza, { timeout: 15_000 })
+    .catch(() => {});
+  const arrivo = new URL(pg.url()).pathname;
+  check(
+    arrivo !== partenza,
+    `premendo Cestino la navigazione parte davvero (da ${partenza} a ${arrivo})`,
+  );
+  check(
+    arrivo === "/cestino" || arrivo === "/sign-in",
+    `e punta al cestino, non altrove (${arrivo})`,
+  );
 } catch (e) {
   check(false, "eccezione: " + String(e).slice(0, 200));
 } finally {

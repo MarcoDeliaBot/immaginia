@@ -44,9 +44,16 @@ import { DataUnavailable } from "./data-unavailable";
 
 interface ProjectsSectionProps {
   search: string;
+  /**
+   * Se l'indirizzo chiede il cestino. **Arriva dal SERVER** (`page.tsx` legge
+   * `searchParams`), non si legge qui: vedi la nota accanto all'effetto.
+   * Facoltativa perché `/dev/data-outage-preview` monta questo componente da
+   * solo, senza una pagina che possa passargliela.
+   */
+  cestino?: boolean;
 }
 
-export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
+export const ProjectsSection = ({ search, cestino = false }: ProjectsSectionProps) => {
   const { t } = useI18n();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -63,25 +70,36 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   // Sta qui, con gli altri: piu' in basso finirebbe dopo un `return` anticipato
   // e React vieta di chiamare un hook in modo condizionato — il build si rompe.
   const [soloIds, setSoloIds] = useState<string[] | null>(null);
-  const [tab, setTab] = useState<TabMode>("active");
+  const [tab, setTab] = useState<TabMode>(cestino ? "trash" : "active");
   // ── ARRIVARCI DAL MENU (29/7, segnalato da Marco) ──
   // La voce «Cestino» della barra laterale portava a `/dashboard`, cioè dove si
   // era già: non succedeva niente. Il cestino esisteva — è questo `tab` — ma si
   // raggiungeva solo aprendo il menu «Filtra».
   //
-  // Si legge da `window.location` e non da `useSearchParams` perché quello
-  // obbliga a un confine Suspense su tutto il ramo per una sola informazione
-  // booleana. E in un EFFETTO, non durante il render: sul server `window` non
-  // esiste, e leggerlo lì darebbe due HTML diversi — idratazione rotta, la
-  // stessa famiglia del difetto pagato il 28/7 con la miniatura mancante.
+  // ── E IL 6/8 NON CI ARRIVAVA COMUNQUE (segnalato da un cliente) ──
+  // Qui c'era una lettura di `window.location` dentro un effetto **con le
+  // dipendenze vuote**: partiva solo al montaggio. Ma premere «Cestino» è una
+  // navigazione MORBIDA — cambia la query, non rimonta niente — quindi
+  // l'effetto non ripartiva mai e la scheda restava su «attivi». Il cliente
+  // aveva un solo progetto, l'aveva appena cestinato, e ha visto un elenco
+  // vuoto: ha concluso che il progetto fosse sparito. Misurato cinque giri su
+  // cinque: **zero** richieste al cestino dopo il clic.
+  // (`sidebar-routes.tsx` descriveva già il meccanismo nel suo commento: chi
+  // l'ha scritto ha corretto a mano l'EVIDENZIAZIONE e non il CONTENUTO. Due
+  // copie della stessa informazione, e si sono disallineate.)
+  //
+  // ── PERCHÉ DAL SERVER E NON DA `useSearchParams` ──
+  // `useSearchParams` obbligherebbe a un confine Suspense su tutto il ramo —
+  // il costo che il commento precedente citava, ed è reale: `/support` lo paga.
+  // Ma questa pagina è **già dinamica** (`protectServer()` legge i cookie),
+  // quindi `page.tsx` può leggere `searchParams` e passare un booleano. Next
+  // rende di nuovo il server component a ogni cambio di query — la richiesta
+  // RSC parte, l'ho misurata — quindi la prop arriva aggiornata anche sulla
+  // navigazione morbida. Zero JavaScript in più, e nessuna lettura di `window`
+  // durante il render: l'HTML del server e quello del client coincidono.
   useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      new URLSearchParams(window.location.search).has("cestino")
-    ) {
-      setTab("trash");
-    }
-  }, []);
+    setTab(cestino ? "trash" : "active");
+  }, [cestino]);
   const [view2, setView2] = useState<ViewTab>("all");
   const [view, setView] = useState<ViewMode>("grid");
   const [folder, setFolder] = useState<string | null>(null);

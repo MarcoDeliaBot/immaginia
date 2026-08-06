@@ -1370,10 +1370,24 @@ check(
 // Due difetti gia' visti in questo progetto, segnalati da Marco guardando la
 // Dashboard: un `<Link>` alla pagina su cui si e' gia' (identico al «+» della
 // voce 2b) e un logo dentro un logo (identico alla release 37).
+// ⚠️ RISCRITTO IL 6/8, e il motivo è la trappola già pagata quattro volte in
+// questo file: **una stringa cercata nel sorgente non distingue il codice dalla
+// prosa che lo descrive**. Questo controllo cercava `cestino=1` in
+// `sidebar-routes.tsx`; dopo la correzione quella stringa c'è ancora — dentro
+// il COMMENTO che spiega perché il vecchio indirizzo è stato abbandonato.
+// Sarebbe rimasto verde raccontando una cosa non più vera.
+// Adesso guarda forme che in un commento non compaiono: la voce di `DEST` col
+// suo `href`, e la lettura di `searchParams` nel server component.
+//
+// Perché `/cestino` e non più `/dashboard?cestino=1`: verso lo STESSO percorso
+// con un'altra query la navigazione di Next si perde ~1 volta su 3 (misurato
+// 6/8, dieci giri; ogni voce verso un percorso diverso arriva sempre). Il
+// vecchio indirizzo continua a funzionare, ed è il terzo controllo.
 check(
-  read("src/app/(dashboard)/sidebar-routes.tsx").includes("cestino=1") &&
-    read("src/app/(dashboard)/projects-section.tsx").includes('has("cestino")'),
-  "la voce Cestino porta al cestino, e la Dashboard legge quel parametro",
+  read("src/app/(dashboard)/sidebar-routes.tsx").includes('href: "/cestino"') &&
+    read("src/app/(dashboard)/cestino/page.tsx").includes("<DashboardClient cestino") &&
+    read("src/app/(dashboard)/dashboard/page.tsx").includes("await searchParams"),
+  "il Cestino ha un percorso suo, e il vecchio indirizzo lo legge il server",
 );
 // E la prova che lo verifica NON si aggancia alla parola tradotta. Cercava un
 // `<a>` col testo /cestino/i: verde in locale, rossa in CI, perche' il
@@ -2567,6 +2581,10 @@ const CODA_CANONICA = [
   // Marco sapendo che scollegare puo' chiudere fuori di casa chi resta senza
   // altri metodi. Il lavoro e' il DIVIETO, non il pulsante.
   { voce: 57, nome: "scollega un provider, col divieto sull'ultimo", stato: "Scollega&raquo; un provider", pubblica: "scollegare Google o GitHub" },
+  // 6/8: nata dalla segnalazione di un cliente che il supporto non ha saputo
+  // raccogliere. `pubblica: null` perche' non e' una funzione per chi usa
+  // Immaginia: e' il modo in cui i guasti arrivano a noi.
+  { voce: 59, nome: "un ticket avvisa per mail", stato: "Un ticket avvisa per mail", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

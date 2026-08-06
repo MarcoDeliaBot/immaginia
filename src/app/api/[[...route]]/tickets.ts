@@ -46,7 +46,16 @@ const app = new Hono()
         .orderBy(desc(tickets.updatedAt))
         .limit(100);
       return c.json({ data });
-    } catch {
+    } catch (errore) {
+      // ⚠️ QUESTO `catch` ERA NUDO, E IL 6/8 È COSTATO QUATTRO GIORNI DI
+      // SUPPORTO SPENTO. La colonna `roadmapTitolo` mancava nel database, ogni
+      // lettura moriva con 42703, e qui l'errore veniva **cancellato**: la
+      // risposta era 200, il corpo diceva «non disponibile» e nei log di Vercel
+      // non c'era niente da leggere. Non un difetto difficile: un difetto
+      // *invisibile*, che è peggio. Il messaggio all'utente resta lo stesso —
+      // non gli si mostra un errore di Postgres — ma adesso da qualche parte
+      // c'è scritto che cosa è successo.
+      console.error("[tickets] elenco non leggibile", errore);
       return c.json({ data: [], unavailable: true });
     }
   })
@@ -95,7 +104,8 @@ const app = new Hono()
           FROM new_ticket
         `);
         return c.json({ data: { id: ticketId } }, 201);
-      } catch {
+      } catch (errore) {
+        console.error("[tickets] creazione non riuscita", errore);
         return c.json({ error: "unavailable" }, 503);
       }
     },
@@ -136,7 +146,8 @@ const app = new Hono()
         `);
         const messages = rowsOf(righe);
         return c.json({ data: data[0], messages });
-      } catch {
+      } catch (errore) {
+        console.error("[tickets] thread non leggibile", errore);
         return c.json({ error: "unavailable" }, 503);
       }
     },
@@ -180,7 +191,8 @@ const app = new Hono()
           .set({ status: "aperto", updatedAt: now })
           .where(eq(tickets.id, id));
         return c.json({ data: data[0] }, 201);
-      } catch {
+      } catch (errore) {
+        console.error("[tickets] risposta non inviata", errore);
         return c.json({ error: "unavailable" }, 503);
       }
     },

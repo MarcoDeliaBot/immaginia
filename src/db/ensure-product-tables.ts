@@ -48,6 +48,21 @@ export const ensureSupportTables = async (): Promise<void> => {
     // live (nessuna migrazione manuale, nessun dato toccato).
     await db.execute(sql`ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapPublic" boolean NOT NULL DEFAULT false`);
     await db.execute(sql`ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapStatus" text`);
+    // ⚠️ QUESTA RIGA MANCAVA, E HA SPENTO IL CENTRO ASSISTENZA PER QUATTRO
+    // GIORNI (6/8, segnalato da un cliente). `roadmapTitolo` è entrata in
+    // `schema.ts` il 2/8 col commit 1934568 e nella migrazione MANUALE v37, ma
+    // non qui. `db.select().from(tickets)` elenca in SQL **tutte** le colonne
+    // dichiarate nello schema drizzle: bastava che una non esistesse nel
+    // database perché Postgres rispondesse 42703 e la query morisse — e le due
+    // rotte del supporto la catturano in un `catch` nudo, che la trasforma in
+    // «Il supporto non è disponibile in questo momento». Database sano, tabella
+    // sana, una colonna di troppo nell'elenco: nessun log, nessuno stato HTTP
+    // d'errore, quattro giorni.
+    // Il punto non è la colonna: è che questa funzione **promette di bastare**.
+    // Esiste per non dipendere da un clic su /admin/migrate; se resta indietro
+    // rispetto allo schema, quella promessa diventa una bugia silenziosa.
+    // `tests/rete-di-sicurezza-schema.test.ts` adesso lo impedisce.
+    await db.execute(sql`ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapTitolo" text`);
     supportReady = true;
   })();
   try {

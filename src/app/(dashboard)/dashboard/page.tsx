@@ -6,8 +6,20 @@ import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
 import { DashboardFooterRow } from "../dashboard-footer-row";
 
-export default async function Home() {
+// ⚠️ `searchParams` SI LEGGE QUI, e non nel client (6/8, difetto di un cliente).
+// La voce «Cestino» della barra porta a `/dashboard?cestino=1`: e' una
+// navigazione morbida, che cambia la query e non rimonta niente. Un effetto nel
+// client con le dipendenze vuote non ripartiva, e il cestino restava invisibile.
+// Il server invece viene reso di nuovo a ogni cambio di query, quindi questo
+// booleano arriva sempre aggiornato — senza il confine Suspense che
+// `useSearchParams` avrebbe imposto a tutto il ramo.
+export default async function Home({
+  searchParams,
+}: {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
   await protectServer();
+  const cestino = ((await searchParams) ?? {}).cestino !== undefined;
 
   return (
     // Larghezza 1440 (riferimento approvato): `max-w-screen-xl` fermava tutto a
@@ -24,7 +36,7 @@ export default async function Home() {
           cosa piu' urgente che possa esserci su questa pagina, e ha tre giorni
           di tempo. Sotto il Cockpit non lo vedrebbe nessuno. */}
       <LatePaymentBanner />
-      <DashboardClient />
+      <DashboardClient cestino={cestino} />
       <TemplatesSection />
       {/* Riga finale del riferimento: Quest e Controllo qualità affiancati. */}
       <DashboardFooterRow />

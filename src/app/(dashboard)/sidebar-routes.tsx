@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   Clapperboard,
   Crown,
@@ -19,7 +19,7 @@ import {
   Wand2,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 import { FeedbackDialog } from "@/components/feedback-dialog";
 
@@ -47,6 +47,9 @@ import { SidebarItem } from "./sidebar-item";
 // ⚠️ «Progetti» NON è principale: punta a `/dashboard` come Home e non ha uno
 // stato attivo reale — due dei cinque posti del telefono per lo stesso
 // collegamento. Resta nel pannello finché non ha una pagina sua.
+// `cestino` = ci si trova nel cestino, per il percorso nuovo o per la query
+// vecchia. Serve ancora a spegnere «Home» quando si arriva da un vecchio link
+// `/dashboard?cestino=1`: li' il percorso e' `/dashboard` per tutti e due.
 const attiva = (m: string, x: string, cestino: boolean) =>
   m === "?cestino"
     ? cestino
@@ -73,7 +76,10 @@ const DEST = [
   // Non si rimettono qui: due strade per la stessa pagina non sono una
   // comodità, sono due posti da tenere allineati. `test-analytics-mie` lo
   // verifica sul DOM in tutte e due le direzioni.
-  { id: "cestino", href: "/dashboard?cestino=1", icon: Trash2, k: "dash.nav.trash", m: "?cestino" },
+  // ⚠️ `/cestino` E NON `/dashboard?cestino=1` (6/8): verso lo STESSO percorso
+  // con un'altra query la navigazione di Next si perde una volta su tre —
+  // misurato. Il vecchio indirizzo continua a funzionare, vedi `cestino/page.tsx`.
+  { id: "cestino", href: "/cestino", icon: Trash2, k: "dash.nav.trash", m: "?cestino" },
   { id: "support", href: "/support", icon: MessageCircleQuestion, k: "dash.support", m: "=/support" },
 ];
 
@@ -92,16 +98,26 @@ export const SidebarRoutes = ({
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const pathname = usePathname();
-  // Il cestino e evidenziato solo quando ci si e davvero. Si legge da
-  // window.location invece che da useSearchParams: quello obbliga a un confine
-  // Suspense su tutto il ramo, e qui serve una sola informazione booleana.
-  const [cestinoAperto, setCestinoAperto] = useState(false);
-  useEffect(() => {
-    const leggi = () => setCestinoAperto(new URLSearchParams(window.location.search).has("cestino"));
-    leggi();
-    window.addEventListener("popstate", leggi);
-    return () => window.removeEventListener("popstate", leggi);
-  }, [pathname]);
+  // ── L'INDIRIZZO È LA FONTE, E NON SE NE TIENE UNA COPIA (6/8) ──
+  // Qui c'era uno `useState` aggiornato **a mano dentro l'`onClick`**, perché
+  // `usePathname()` non si accorge di un cambio di query e `pushState` non
+  // emette `popstate`. Faceva due danni:
+  //
+  //  1. era una SECONDA copia della stessa informazione, e si è disallineata:
+  //     l'evidenziazione si spostava sul Cestino mentre il contenuto restava
+  //     sui progetti attivi — cioè l'interfaccia diceva «sei nel cestino»
+  //     mostrando l'elenco sbagliato. È il difetto segnalato dal cliente;
+  //  2. **impediva la navigazione stessa**, ed è la parte che non si sarebbe
+  //     mai indovinata leggendo il codice. Next avvia il passaggio di pagina
+  //     dentro una transizione; un aggiornamento di stato sincrono nello stesso
+  //     gesto la interrompe. Misurato: la voce che cambia questo stato navigava
+  //     **3 volte su 5**, quella che non lo tocca **5 su 5**.
+  //
+  // `useSearchParams()` costa un confine `Suspense`, che sta in `sidebar.tsx` e
+  // avvolge SOLO questa barra — non «tutto il ramo», che era il timore scritto
+  // qui prima. In cambio non c'è più niente da tenere allineato a mano.
+  const search = useSearchParams();
+  const cestinoAperto = pathname === "/cestino" || search.get("cestino") !== null;
 
 
   // ── UNA FUNZIONE, NESSUN WRAPPER (5/8) ──
@@ -118,14 +134,12 @@ export const SidebarRoutes = ({
         badgeText={d.id === "ai" ? t("dash.nav.new") : undefined}
         isActive={attiva(d.m, pathname, cestinoAperto)}
         testId={d.id === "cestino" ? "sidebar-trash" : undefined}
-        onClick={() => {
-          // ⚠️ Lo stato del Cestino si decide QUI, non aspettando un evento che
-          // non arriva: `/dashboard` → `/dashboard?cestino=1` cambia solo la
-          // query, `usePathname()` non se ne accorge e `pushState` non emette
-          // `popstate`. Il listener resta per avanti/indietro del browser.
-          setCestinoAperto(d.id === "cestino");
-          chiudi?.();
-        }}
+        // ⚠️ NIENTE STATO QUI DENTRO (6/8): un aggiornamento sincrono in
+        // questo gesto interrompe la transizione con cui Next cambia pagina, e
+        // la navigazione si perde — misurato, 2 volte su 5. `chiudi` chiude il
+        // pannello «Altro» del telefono e c'è solo quando quel pannello è
+        // aperto; per le altre voci non viene passato affatto.
+        onClick={chiudi}
       />
     ));
 

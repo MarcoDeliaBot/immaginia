@@ -634,8 +634,8 @@ const app = new Hono<{ Variables: AdminVariables }>()
         // sarebbe una risposta preparata e persa.
         const messages = await messaggiConBozze(id);
         return c.json({ data: data[0], messages });
-      } catch {
-        return c.json({ error: "unavailable" }, 503);
+      } catch (e) {
+        return c.json({ error: "unavailable", dettaglio: String(e).slice(0, 200) }, 503);
       }
     },
   )

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -80,7 +80,15 @@ export const Sidebar = () => {
           direttamente da «Home».
           L'interruttore non e' sparito: e' sceso in fondo, sotto Impostazioni,
           dove non compete con l'identita' del prodotto. */}
-      <SidebarRoutes expanded={expanded} onToggle={cambia} />
+      {/* ⚠️ Il confine sta QUI, e avvolge solo la barra (6/8). `SidebarRoutes`
+          legge `useSearchParams()` per sapere se si e' nel cestino, e quel hook
+          pretende un `Suspense` sopra di se'. Metterlo attorno alla sola barra
+          e' il prezzo minimo: il timore scritto nel commento precedente era «un
+          confine su tutto il ramo», e non serve. Nessun `fallback` visibile —
+          la barra e' gia' resa dal server e non deve lampeggiare. */}
+      <Suspense fallback={null}>
+        <SidebarRoutes expanded={expanded} onToggle={cambia} />
+      </Suspense>
     </aside>
   );
 };
