@@ -32,6 +32,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { AVVISO_CESTINO_DAL, GIORNI_CESTINO } from "@/lib/cestino";
+import { progettiScadutiSql, scadenzaSql } from "@/lib/server/cestino-scadenza";
 import { rowsOf } from "@/lib/server/sql-rows";
 
 /** Le nove tabelle che puntano direttamente a un progetto. */
@@ -89,10 +90,11 @@ export const analizzaCestino = async (): Promise<AnalisiCestino> => {
     // cosa che fa `scadenzaCestino()` in `lib/cestino.ts`, e devono restare
     // d'accordo — se un giorno divergessero, la scheda direbbe a una persona
     // «ti restano 12 giorni» mentre il server cancella stanotte.
-    const avviso = AVVISO_CESTINO_DAL.toISOString();
-    const scadenza = sql`(GREATEST("deletedAt", ${avviso}::timestamp) + ${sql.raw(
-      `INTERVAL '${GIORNI_CESTINO} days'`,
-    )})`;
+    // ⚠️ La condizione arriva da `cestino-scadenza.ts` e NON e' scritta qui:
+    // la usa anche la cancellazione vera, e due copie prima o poi divergono.
+    // Il giorno in cui succedesse, questa anteprima direbbe «non sparirebbe
+    // niente» mentre la cancellazione porta via qualcosa.
+    const scadenza = scadenzaSql;
 
     const conteggio = await db.execute(sql`
       SELECT
@@ -108,10 +110,7 @@ export const analizzaCestino = async (): Promise<AnalisiCestino> => {
 
     if (base.scaduti === 0) return base;
 
-    const scadutiIds = sql`
-      SELECT "id" FROM "project"
-      WHERE "deletedAt" IS NOT NULL AND ${scadenza} <= now()
-    `;
+    const scadutiIds = progettiScadutiSql;
 
     // ── LIVELLO 2 ──
     for (const tabella of LIVELLO_2) {
@@ -160,10 +159,7 @@ export const analizzaCestino = async (): Promise<AnalisiCestino> => {
       FROM "user_file"
       WHERE EXISTS (
         SELECT 1 FROM "project" p
-        WHERE p."deletedAt" IS NOT NULL
-          AND (GREATEST(p."deletedAt", ${avviso}::timestamp) + ${sql.raw(
-            `INTERVAL '${GIORNI_CESTINO} days'`,
-          )}) <= now()
+        WHERE p."id" IN (${progettiScadutiSql})
           AND ("user_file"."chiave" LIKE 'thumbs/' || p."id" || '%'
             OR "user_file"."chiave" LIKE 'assets/' || p."id" || '/%')
       )

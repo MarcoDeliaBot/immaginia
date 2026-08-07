@@ -1,0 +1,274 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LA CANCELLAZIONE VERA DEL CESTINO (voce 79, 7/8) — questa distrugge.
+//
+// Marco: «procedi con la cancellazione vera del cestino (Elimina
+// definitivamente)». Dopo aver guardato il numero dell'anteprima: 21 progetti
+// nel cestino, **zero scaduti**, il primo il 6 ottobre 2026.
+//
+// ── LE QUATTRO SCELTE CHE RENDONO SICURO UN CODICE CHE DISTRUGGE ──
+//
+// 1. **La selezione non e' scritta qui.** Arriva da `cestino-scadenza.ts`, la
+//    stessa che usa l'anteprima. Due copie prima o poi divergono, e il giorno
+//    in cui succede l'anteprima dice «non sparirebbe niente» mentre questa
+//    porta via qualcosa. Una prova a vuoto che non descrive il vero e' peggio
+//    di non averla, perche' la si guarda e ci si fida.
+//
+// 2. **Le righe di un progetto se ne vanno INSIEME, o non se ne va nessuna.**
+//    Il driver `neon-http` non fa transazioni interattive, ma `db.batch()`
+//    manda le istruzioni in una transazione sola lato server. Senza, un
+//    guasto a meta' lascerebbe un progetto smembrato: le versioni cancellate e
+//    la riga ancora li', o peggio il contrario.
+//
+// 3. **Prima i FILE, poi il database.** Sembra il contrario di quello che si
+//    farebbe, ed e' voluto: se cancellassi le righe e poi lo spazio fallisse,
+//    quei file resterebbero nel bucket **senza che nessuno sappia piu' che
+//    esistono** — pagati per sempre e irraggiungibili. Al contrario, una riga
+//    che punta a un file gia' sparito la ritrova il giro dopo e la ripulisce.
+//    E' la stessa regola scritta in `immagini-generate.ts`.
+//
+// 4. **UN TETTO PER CORSA.** Venticinque progetti, non tutti. Se un giorno la
+//    condizione di scadenza diventasse sbagliata — un fuso storto, un
+//    `GREATEST` tolto per distrazione — il tetto trasforma «il database si
+//    svuota» in «venticinque progetti spariti, e ce ne accorgiamo». Il resto
+//    aspetta la corsa successiva, e nel frattempo qualcuno puo' fermarla.
+//    ⚠️ Quando il tetto morde lo si DICE nel risultato: un limite silenzioso
+//    farebbe leggere «fatto» a una corsa che ha fatto un quarto del lavoro.
+//
+// ── PERCHE' LA ROTTA E' IN POST, e non e' una formalita' ──
+// L'anteprima che conta sta in GET perche' legge. Questa distrugge, e una
+// rotta distruttiva in GET la esegue da sola un prefetch del browser,
+// l'anteprima di un link in una chat, un crawler. Il metodo e' la prima
+// difesa, prima ancora del permesso.
+//
+// ── L'ORDINE DENTRO IL LOTTO ──
+// Dal fondo della catena verso la radice: le segnalazioni dei commenti, poi i
+// commenti e le raccolte, poi le nove tabelle legate al progetto, poi le righe
+// dei file, e **per ultima** la riga del progetto. Al contrario, un guasto a
+// meta' lascerebbe orfani che nessuno sa piu' ritrovare, perche' il modo di
+// ritrovarli e' proprio la riga del progetto.
+// ─────────────────────────────────────────────────────────────────────────────
+import { sql } from "drizzle-orm";
+
+import { db } from "@/db/drizzle";
+import { progettiScadutiSql } from "@/lib/server/cestino-scadenza";
+import { rowsOf } from "@/lib/server/sql-rows";
+import { getStorage } from "@/lib/storage";
+
+/** Quanti progetti al massimo per corsa. Vedi la scelta 4 in cima. */
+export const TETTO_PER_CORSA = 25;
+
+/** Le nove tabelle che puntano direttamente a un progetto. */
+const LIVELLO_2 = [
+  "board_card",
+  "design_like",
+  "project_member",
+  "project_note",
+  "project_review_state",
+  "project_share_link",
+  "project_version",
+  "public_design",
+  "review_comment",
+] as const;
+
+export interface EsitoPotatura {
+  ok: boolean;
+  errore?: string;
+  /** Quanti progetti sono stati cancellati per davvero. */
+  cancellati: number;
+  /** Quanti file sono spariti dallo spazio, e quanti byte liberati. */
+  file: { quanti: number; byte: number };
+  /** `true` se il tetto ha fermato la corsa: ne restano altri. */
+  troncato: boolean;
+  /** Gli id che hanno dato problemi, cosi' si possono guardare. */
+  falliti: string[];
+}
+
+/** Toglie dallo spazio i file di un progetto. Torna quanti e quanto pesavano. */
+const cancellaFile = async (
+  progettoId: string,
+): Promise<{ quanti: number; byte: number; chiavi: string[] }> => {
+  const r = await db.execute(sql`
+    SELECT "chiave", "peso" FROM "user_file"
+    WHERE "chiave" LIKE ${`thumbs/${progettoId}%`}
+       OR "chiave" LIKE ${`assets/${progettoId}/%`}
+  `);
+  const righe = rowsOf(r).map((x) => ({
+    chiave: String(x.chiave),
+    peso: Number(x.peso ?? 0),
+  }));
+  if (!righe.length) return { quanti: 0, byte: 0, chiavi: [] };
+
+  const storage = getStorage();
+  const tolti: string[] = [];
+  let byte = 0;
+  for (const f of righe) {
+    try {
+      await storage.delete(f.chiave);
+      tolti.push(f.chiave);
+      byte += f.peso;
+    } catch {
+      // ⚠️ Un file che non si cancella NON blocca il resto, e la sua riga
+      // RESTA: cosi' il giro dopo riprova. Togliere la riga qui vorrebbe dire
+      // perdere l'unica traccia di un file che continuiamo a pagare.
+    }
+  }
+  return { quanti: tolti.length, byte, chiavi: tolti };
+};
+
+/**
+ * Scrive nel registro che cosa e' successo.
+ *
+ * ⚠️ SI REGISTRA ANCHE A ZERO. «Quel giorno non c'era niente da cancellare» e
+ * «quel giorno nessuno ha guardato» sono due fatti diversi, e senza traccia si
+ * somigliano. Su un'operazione che distrugge, sapere quando NON ha fatto
+ * niente vale quanto sapere quando ha fatto qualcosa.
+ */
+const registra = async (attore: string, esito: EsitoPotatura) => {
+  // ⚠️ Un guasto nello SCRIVERE la traccia non deve diventare un guasto della
+  // cancellazione. Senza questo `try`, un `import` fallito dopo aver cancellato
+  // venti progetti farebbe tornare `ok: false` — e chi legge il pannello
+  // concluderebbe che non e' successo niente, mentre i dati sono gia' spariti.
+  // Sbagliare il resoconto di un'operazione irreversibile e' peggio che
+  // perderne la traccia.
+  try {
+    const { logActivity } = await import("@/lib/activity");
+    await logActivity(
+      attore,
+      "cestino.pota",
+      undefined,
+      JSON.stringify({
+        cancellati: esito.cancellati,
+        file: esito.file.quanti,
+        falliti: esito.falliti.length,
+        troncato: esito.troncato,
+      }),
+    );
+  } catch (errore) {
+    console.error("[cestino] traccia non scritta", errore);
+  }
+};
+
+/**
+ * Cancella per davvero i progetti scaduti. **Non si annulla.**
+ *
+ * Torna sempre un esito, anche quando qualcosa va storto: chi la chiama deve
+ * poter dire che cosa e' successo, non solo che e' fallita.
+ */
+export const potaCestino = async (
+  attore: string,
+  /**
+   * Se presente, si guardano SOLO i progetti di questa persona.
+   *
+   * ⚠️ Serve all'automatismo: quando qualcuno butta qualcosa nel cestino, si
+   * ripuliscono i SUOI scaduti e nessun altro. Una pulizia globale innescata
+   * dal gesto di un utente farebbe sparire roba di estranei nel mezzo della
+   * sua richiesta — lenta per lui, e imprevedibile per loro.
+   */
+  soloUtente?: string,
+): Promise<EsitoPotatura> => {
+  const esito: EsitoPotatura = {
+    ok: true,
+    cancellati: 0,
+    file: { quanti: 0, byte: 0 },
+    troncato: false,
+    falliti: [],
+  };
+
+  try {
+    // Si chiede UNO IN PIU' del tetto: se torna, vuol dire che ne restavano.
+    const trovati = await db.execute(sql`
+      SELECT s."id" FROM (${progettiScadutiSql}) AS s
+      ${soloUtente ? sql`JOIN "project" p ON p."id" = s."id" AND p."userId" = ${soloUtente}` : sql``}
+      LIMIT ${TETTO_PER_CORSA + 1}
+    `);
+    const ids = rowsOf(trovati).map((x) => String(x.id));
+    esito.troncato = ids.length > TETTO_PER_CORSA;
+    const daFare = ids.slice(0, TETTO_PER_CORSA);
+    if (!daFare.length) {
+      await registra(attore, esito);
+      return esito;
+    }
+
+    for (const id of daFare) {
+      try {
+        // ── 1. PRIMA I FILE ── vedi la scelta 3 in cima.
+        const f = await cancellaFile(id);
+
+        // ── 2. POI IL DATABASE, TUTTO INSIEME ──
+        const design = sql`SELECT "id" FROM "public_design" WHERE "projectId" = ${id}`;
+        const istruzioni = [
+          // livello 4
+          db.execute(sql`
+            DELETE FROM "comment_report" WHERE "commentId" IN (
+              SELECT "id" FROM "design_comment" WHERE "designId" IN (${design})
+            )
+          `),
+          // livello 3 — puntano a `public_design.id`, non al progetto
+          db.execute(
+            sql`DELETE FROM "design_comment" WHERE "designId" IN (${design})`,
+          ),
+          db.execute(
+            sql`DELETE FROM "collection_item" WHERE "designId" IN (${design})`,
+          ),
+          // livello 2
+          ...LIVELLO_2.map((t) =>
+            db.execute(
+              sql`DELETE FROM ${sql.raw(`"${t}"`)} WHERE "projectId" = ${id}`,
+            ),
+          ),
+          // le righe dei file gia' tolti dallo spazio
+          // ⚠️ `sql.join` E NON UNA LISTA INTERPOLATA. Due motivi, e il secondo
+          // conta piu' del primo: un array interpolato lo Drizzle lo espande
+          // in `($1,$2)`, che per Postgres e' un costruttore di riga e non un
+          // array — la query fallirebbe sempre (regola scritta nei budget, gia'
+          // costata un pannello SMTP il 26/7). E costruire la lista con le
+          // virgolette a mano vorrebbe dire mettere dentro una query dei dati
+          // presi dal database: qui restano PARAMETRI, che e' l'unica forma che
+          // non si puo' far scappare.
+          ...(f.chiavi.length
+            ? [
+                db.execute(sql`
+                  DELETE FROM "user_file" WHERE "chiave" IN (${sql.join(
+                    f.chiavi.map((c) => sql`${c}`),
+                    sql`, `,
+                  )})
+                `),
+              ]
+            : []),
+          // ── E PER ULTIMA LA RIGA DEL PROGETTO ──
+          // ⚠️ Se stesse per prima e il lotto fallisse a meta', gli orfani
+          // resterebbero senza nessun modo di ritrovarli: il modo e' proprio
+          // questa riga.
+          db.execute(sql`DELETE FROM "project" WHERE "id" = ${id}`),
+        ] as const;
+
+        // ⚠️ `batch` manda le istruzioni in UNA transazione lato server: o se
+        // ne vanno tutte insieme, o non se ne va nessuna. Senza, un guasto a
+        // meta' lascerebbe un progetto smembrato.
+        await db.batch(istruzioni);
+
+        esito.cancellati += 1;
+        esito.file.quanti += f.quanti;
+        esito.file.byte += f.byte;
+      } catch (errore) {
+        // Un progetto che fallisce NON ferma gli altri, e il suo id si dice:
+        // «tre falliti» senza sapere quali non fa guardare da nessuna parte.
+        console.error("[cestino] progetto non cancellato", id, errore);
+        esito.falliti.push(id);
+      }
+    }
+
+    esito.ok = esito.falliti.length === 0;
+    await registra(attore, esito);
+    return esito;
+  } catch (errore) {
+    return {
+      ...esito,
+      ok: false,
+      errore:
+        errore instanceof Error
+          ? errore.message.slice(0, 200)
+          : "errore sconosciuto",
+    };
+  }
+};

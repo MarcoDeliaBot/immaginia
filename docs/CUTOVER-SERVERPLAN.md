@@ -77,7 +77,7 @@ scoprire durante il cutover: sono due strade con due costi diversi.
 
 ## 0a · Che cosa si rompe — **misurato nel codice, non stimato**
 
-In tutto il repository ci sono **6 riferimenti a Vercel, su 5 file**. È il dato
+In tutto il repository ci sono **7 riferimenti a Vercel, su 6 file** (il settimo e' arrivato il 7/8: `vercel.json`). È il dato
 più importante di questa pagina: l'applicazione è pochissimo legata alla
 piattaforma, e quasi tutto quello che facciamo oggi si sposta senza toccarlo.
 
@@ -86,6 +86,7 @@ piattaforma, e quasi tutto quello che facciamo oggi si sposta senza toccarlo.
 | La **revisione** mostrata | `api/health.ts:51`, `roadmap/page.tsx:644` (`VERCEL_GIT_COMMIT_SHA`) | `/api/health` e la roadmap pubblica dicono `null`: si perde il modo di sapere **quale codice sta girando** — che è come abbiamo verificato ogni consegna di oggi | Una variabile scritta dallo script di rilascio. Mezz'ora |
 | **Vercel Analytics** | `layout.tsx:7` | Smette di raccogliere. ⚠️ Perdita **parziale**: Google Analytics è attivo dal 3/8 e resta | Togliere il pacchetto, oppure niente |
 | Il **riconoscimento dell'ambiente** | `ambiente-esecuzione.ts:39`, `cartello-prova.tsx` (`VERCEL_ENV`) | Il cartello «sito di prova» non compare più: **il gemello smette di dichiararsi**, ed è la protezione contro il lavorare per sbaglio sul sito vero | Una variabile d'ambiente nostra. Un'ora |
+| La **corsa notturna che svuota il cestino** *(7/8)* | `vercel.json` → `/api/cron/cestino` | ⚠️ **Il pezzo che si rompe in silenzio.** Fuori da Vercel nessuno chiama più quella rotta: il cestino smette di svuotarsi e **non lo dice a nessuno** — nessun errore, nessuna pagina rotta, solo una regola promessa agli utenti nei termini che non viene più rispettata. È l'unico guasto di questo elenco che non si vede guardando il sito | Un `cron` di sistema sul VPS che chiama la stessa rotta con la stessa chiave (`curl -H "Authorization: Bearer $CRON_SECRET"`). Dieci minuti — ma va messo **nella stessa giornata del cutover**, non dopo |
 
 **Che cosa NON si rompe**, e vale la pena dirlo: il **database** (Neon resta,
 invariato), il **codice dello storage** (già S3-compatibile: cambia

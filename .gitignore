@@ -57,3 +57,7 @@ public/models/onnx-community/BiRefNet_lite/onnx/
 # Whisper tiny (sottotitoli, 26/7): ~41 MB di pesi ONNX.
 public/models/Xenova/whisper-tiny/onnx/
 .env*
+# Cartella di build alternativa (NEXT_DIST_DIR, 7/8): serve quando due sessioni
+# lavorano sullo stesso clone e una deve ricostruire senza sovrascrivere
+# `.next` sotto il server dell'altra. Il perche' sta in `next.config.mjs`.
+.next-verifica

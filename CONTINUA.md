@@ -10,6 +10,93 @@
 
 ---
 
+## 7 agosto 2026 (undicesimo blocco) - il cestino cancella per davvero
+
+Marco: «1 procedi con la cancellazione vera del cestino (Elimina
+definitivamente)». Dopo aver guardato il numero dell'anteprima in produzione:
+**21 progetti nel cestino, zero scaduti, il primo il 6 ottobre 2026**.
+
+### Che cosa c'e' adesso
+
+`src/lib/server/cestino-scadenza.ts` — la condizione di scadenza, **in un posto
+solo**. La usano in due: l'anteprima che conta e la cancellazione che distrugge.
+Due copie prima o poi divergono, e il giorno in cui succede l'anteprima dice
+«non sparirebbe niente» mentre la cancellazione porta via qualcosa. Una prova a
+vuoto che non descrive il vero e' peggio di non averla, perche' la si guarda e
+ci si fida.
+
+`src/lib/server/cestino-pota.ts` — la cancellazione. Quattro scelte, e nessuna
+e' di stile: i **file prima del database** (al contrario, una riga cancellata e
+uno spazio che fallisce lasciano file pagati per sempre e irraggiungibili); un
+`db.batch()` per riga di progetto, che su `neon-http` e' l'unico modo di avere
+una transazione; la riga del progetto **per ultima**, perche' e' l'unico modo di
+ritrovare i suoi orfani; e un **tetto di 25 per corsa**, che trasforma «il
+database si svuota» in «venticinque progetti spariti, e ce ne accorgiamo».
+
+`/api/cron/cestino` + `vercel.json` — la corsa notturna. ⚠️ **Senza questa, il
+cestino non si svuota "dopo 60 giorni": si svuota se qualcuno passa di li'.**
+Marco aveva chiesto di automatizzare tutto, e il pulsante nel pannello piu' la
+pulizia opportunistica quando qualcuno butta qualcosa non sono un automatismo.
+
+### La scelta che vale piu' del resto: fallire chiusi
+
+La rotta della corsa notturna e' raggiungibile da Internet **e distrugge dati**.
+Vercel la chiama con `Authorization: Bearer $CRON_SECRET`, ma **solo se quella
+variabile esiste**: senza, la chiamata arriva nuda — e la stessa chiamata nuda
+la puo' fare chiunque conosca l'indirizzo. Quindi senza `CRON_SECRET` la rotta
+**rifiuta**, e lo dice. Il costo di sbagliarsi nelle due direzioni non e'
+paragonabile: rifiutando a torto il cestino si svuota dal pannello e qualcuno se
+ne accorge; accettando a torto un estraneo cancella i progetti degli altri con
+una `curl`.
+
+### ⚠️ Quello che questo blocco NON ha dimostrato
+
+**Il codice non ha mai cancellato una riga vera.** Non per pigrizia: *per
+costruzione*. La condizione parte dal piu' tardi fra la data di cancellazione e
+il giorno dell'avviso, quindi **non esiste oggi un progetto scaduto** e non
+puo' esistere prima del 6 ottobre 2026. La prova a fuoco non e' rimandata da me,
+e' rimandata dalla regola stessa. Serve il ramo di prova del database su Neon,
+oppure si aspetta quella data.
+
+Le 13 unitarie di `tests/cestino-pota.test.ts` guardano il **testo del
+sorgente** — ordine delle `DELETE`, le due liste di tabelle che devono
+coincidere, il tetto, il metodo della rotta, il confronto a tempo costante. E'
+una scelta, non un ripiego: il difetto che temo qui non e' un'eccezione, e' una
+`DELETE` spostata di tre righe durante un riordino, che non fa fallire niente e
+lascia orfani che si scoprono mesi dopo. Un tipo non la prende; un test
+d'integrazione nemmeno, perche' passerebbe lo stesso.
+
+Tutte e 13 **collaudate rompendo il codice**: spostando la `DELETE` del progetto
+in cima, togliendo una tabella dalla lista, togliendo il rifiuto senza chiave e
+sostituendo `timingSafeEqual` con `===`. Ogni rottura ha fatto diventare rossa
+la prova che doveva prenderla.
+
+### Due trappole gia' scritte, riprese tutte e due nello stesso pomeriggio
+
+**La prima.** La prova «la condizione non e' riscritta qui» bocciava il codice
+giusto: cercava `GREATEST` nel sorgente e lo trovava **dentro il commento che
+spiega perche' li' dentro non ci deve stare**. E' la trappola di CLAUDE.md del
+27/7 (il `data-testid` cercato nel componente). Le prove di assenza adesso
+passano da `senzaCommenti()`.
+
+**La seconda, ed e' peggiore.** Ho scritto due controlli nel browser passando da
+un heredoc Python, e i `` delle espressioni regolari sono diventati
+**caratteri BACKSPACE (0x08)**: `/<BS>2<BS>/` non combacia con niente, e nei
+registri `grep` non li mostra — la riga si legge `/2/`, che sembra giusta. I due
+controlli sono diventati rossi su un pannello che funzionava, e ho perso un giro
+a cercare il difetto nel codice.
+
+⚠️ **Era gia' successo il 2/8**, e sta scritto dentro `scripts/check-env.mjs`
+riga 100: stesso heredoc, stesso ``, stesso 0x08. Li' pero' era finito in una
+condizione che doveva *trovare* qualcosa, quindi il gate **restava verde senza
+guardare** — molto piu' pericoloso di due rossi. Oggi ho scandito tutti i file
+toccati cercando caratteri di controllo: quattro, in un file solo.
+
+### Resta a Marco
+
+**`CRON_SECRET` su Vercel.** Finche' non c'e', la corsa notturna risponde 503 e
+non cancella niente — il resto funziona.
+
 ## 7 agosto 2026 (decimo blocco) - voci 80 e 81 chiuse, issue #3 completata
 
 Marco: «procedi con la voce 80, voce 81 e Issue #3 fino al completamento. Non

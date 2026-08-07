@@ -446,7 +446,7 @@ const autonomous = [
   // fra un po' le sue cose spariranno. Dice quanto tempo ha, dove lo vedra' e
   // da quando parte il conto — perche' una regola che cancella si annuncia
   // prima di accenderla, non dopo.
-  "Il cestino si svuota da solo dopo 60 giorni: oggi quello che butti resta li' per sempre, e da qui in avanti non sara' piu' cosi'. Prima di accendere la regola metteremo sulla scheda il conto alla rovescia — «si cancella fra 43 giorni» — cosi' la scadenza si vede finche' c'e' ancora tempo per recuperare, e il conto partira' da quando l'avviso sara' online, non da quando avevi buttato il progetto",
+  "Il cestino si svuota da solo dopo 60 giorni: quello che butti non restera' li' per sempre. Sulla scheda dentro il cestino trovi gia' il conto alla rovescia — «si cancella fra 43 giorni» — cosi' la scadenza si vede finche' c'e' ancora tempo per recuperare. Il conto parte da quando questo avviso e' andato online, non da quando avevi buttato il progetto: vuol dire che nessun progetto puo' sparire prima del 6 ottobre 2026, nemmeno quelli che hai buttato mesi fa",
   // ── 5/8, aperta dal lavoro sul collegamento degli account ────────────────
   // Detta a chi la userebbe: oggi si collega e non si scollega, e il motivo
   // del rinvio riguarda la sicurezza di chi resta senza altri modi di entrare.

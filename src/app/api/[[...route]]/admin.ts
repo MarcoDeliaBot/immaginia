@@ -143,19 +143,19 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
   })
-  // ── LA PROVA A VUOTO DEL CESTINO (voce 79, 7/8) ──────────────────────────
-  // ⚠️ SOLA LETTURA, ED E' IL PUNTO. Il nome dice «anteprima» e la funzione
-  // che chiama non contiene nessuna `DELETE`: si vede che cosa sparirebbe
-  // PRIMA che sparisca, e la cancellazione si accende solo dopo che Marco ha
-  // guardato il numero. Chi un giorno aggiungera' la cancellazione la metta
-  // in una rotta SUA, in POST: se questa diventasse distruttiva, un giro di
-  // browser o un prefetch la eseguirebbe senza che nessuno l'abbia chiesto.
+  // Voce 79: la prima LEGGE e sta in GET, la seconda DISTRUGGE e sta in POST.
+  // Il perche' di quella scelta e' in `lib/server/cestino-pota.ts`.
   .get("/cestino-anteprima", async (c) => {
     if (!(await allowSuper(c))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     const { analizzaCestino } = await import("@/lib/server/cestino-analisi");
     return c.json(await analizzaCestino());
+  })
+  .post("/cestino-pota", async (c) => {
+    if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+    const { potaCestino } = await import("@/lib/server/cestino-pota");
+    return c.json(await potaCestino(authUserId(await authOf(c)) ?? "admin"));
   })
   // ── SEED GALLERIA (20/7): semina /esplora coi nostri template built-in così
   // non è mai vuota (piano Social S1). Attribuiti a un account UFFICIALE

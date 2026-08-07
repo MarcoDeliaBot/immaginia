@@ -395,6 +395,22 @@ const app = new Hono()
         .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
         .returning({ id: projects.id });
       if (!data.length) return c.json({ error: "Not found" }, 404);
+      // ── L'AUTOMATISMO DELLA VOCE 79 (7/8) ────────────────────────────────
+      // Marco: «automatizzi tutto con questa regola». Il momento giusto e'
+      // questo — qualcuno sta usando il cestino — e il perimetro e' il SUO:
+      // si ripuliscono solo i suoi progetti scaduti, mai quelli di estranei.
+      //
+      // ⚠️ NON SI ASPETTA, e non e' pigrizia: la risposta a chi ha appena
+      // premuto «elimina» non deve dipendere da una pulizia che riguarda altre
+      // righe. Se fallisce, il giro dopo riprova.
+      //
+      // ⚠️ E fino al 6 ottobre 2026 questa riga NON CANCELLA NIENTE per
+      // costruzione: il conto parte dal giorno in cui l'avviso e' andato
+      // online. Sta qui adesso perche' quando comincera' a mordere sia gia'
+      // stata provata, non aggiunta di corsa.
+      void import("@/lib/server/cestino-pota")
+        .then((m) => m.potaCestino(auth.token!.id!, auth.token!.id!))
+        .catch(() => {});
       return c.json({ data: { id } });
     },
   )

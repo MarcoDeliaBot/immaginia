@@ -45,6 +45,9 @@ await pg.route("**/api/subscriptions/**", json({ data: null }));
 // regole di precedenza di Playwright: qui c'e' un `if`, e si vede.
 /** Quale delle due risposte del cestino serve al blocco che sta girando. */
 let cestinoScaduti = false;
+/** Quante volte e' arrivata la richiesta che cancella, e come ha risposto. */
+let potaChiamate = 0;
+let potaTroncato = false;
 let articoloInviato = null;
 let slugArchiviato = null;
 await pg.route("**/api/admin/**", (r) => {
@@ -81,6 +84,16 @@ await pg.route("**/api/admin/**", (r) => {
   // Servono entrambe: un riquadro che sa dire soltanto «niente» non e' stato
   // provato, e uno che sa dire soltanto «tanto» nasconde il caso di tutti i
   // giorni.
+  // ── LA CANCELLAZIONE VERA (voce 79, 8/8) ──
+  // Si CONTANO le chiamate, non si guarda solo la risposta: il controllo che
+  // conta e' che rifiutando la conferma non ne parta nessuna.
+  if (url.includes("/api/admin/cestino-pota")) {
+    potaChiamate += 1;
+    return json({
+      ok: true, cancellati: 2, file: { quanti: 4, byte: 12_582_912 },
+      troncato: potaTroncato, falliti: [],
+    })(r);
+  }
   if (url.includes("/api/admin/cestino-anteprima")) {
     return json(
       cestinoScaduti
@@ -267,6 +280,91 @@ try {
     /12\.0 MB|12 MB/.test(pieno),
     `e quanto spazio tornerebbe libero (${(pieno.match(/[\d.]+ MB/) || ["assente"])[0]})`,
   );
+
+  // ── LA CANCELLAZIONE VERA (voce 79, 8/8) ────────────────────────────────
+  // ⚠️ L'ORDINE DI QUESTI CONTROLLI E' IL RAGIONAMENTO. Prima che il pulsante
+  // faccia qualcosa si verifica che NON lo faccia: spento a zero, e muto se la
+  // conferma viene rifiutata. Una conferma che non ferma niente e' peggio di
+  // non averla, perche' la si legge e ci si fida.
+
+  // (a) a zero scaduti dev'essere SPENTO.
+  cestinoScaduti = false;
+  await pg.click('[data-testid="cestino-anteprima"]');
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="cestino-scaduti"]')?.textContent === "0",
+    { timeout: 10_000 },
+  );
+  check(
+    await pg.isDisabled('[data-testid="cestino-pota"]'),
+    "con zero scaduti il pulsante che cancella e' spento",
+  );
+
+  // (b) col cestino pieno si accende e dice QUANTI.
+  cestinoScaduti = true;
+  await pg.click('[data-testid="cestino-anteprima"]');
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="cestino-scaduti"]')?.textContent === "2",
+    { timeout: 10_000 },
+  );
+  const etichetta = await pg.textContent('[data-testid="cestino-pota"]');
+  check(
+    /\(2\)/.test(etichetta || ""),
+    `col cestino pieno si accende e dice quanti (${(etichetta || "").trim()})`,
+  );
+
+  // (c) ⚠️ IL CONTROLLO PIU' IMPORTANTE DI TUTTA LA SUITE: si RIFIUTA la
+  // conferma e la richiesta non deve partire. Se questo passa per sbaglio, un
+  // clic distratto cancella dati di altre persone.
+  let domanda = "";
+  pg.once("dialog", (d) => {
+    domanda = d.message();
+    return d.dismiss();
+  });
+  await pg.click('[data-testid="cestino-pota"]');
+  await pg.waitForTimeout(1_000);
+  check(potaChiamate === 0, `rifiutando la conferma NON parte niente (chiamate: ${potaChiamate})`);
+  check(
+    /(^|\D)2(\D|$)/.test(domanda),
+    `e la domanda dice il NUMERO, non un «confermi?» generico (${domanda.slice(0, 70)})`,
+  );
+
+  // (d) accettando, parte e il riquadro dice che cosa e' successo.
+  pg.once("dialog", (d) => d.accept());
+  await pg.click('[data-testid="cestino-pota"]');
+  await pg.waitForSelector('[data-testid="cestino-potato"]', { timeout: 15_000 });
+  check(potaChiamate === 1, `accettando parte una volta sola (chiamate: ${potaChiamate})`);
+  const esito = await pg.textContent('[data-testid="cestino-potato"]');
+  check(
+    /Cancellati/.test(esito) && /(^|\D)2(\D|$)/.test(esito),
+    `e il riquadro dice quanti ne ha cancellati (${(esito || "").trim().slice(0, 70)})`,
+  );
+
+  // (e) ⚠️ IL TETTO SI DICE. Una corsa fermata dal limite che tace si legge
+  // come «finito», e i progetti rimasti non li cancella piu' nessuno.
+  potaTroncato = true;
+  pg.once("dialog", (d) => d.accept());
+  await pg.click('[data-testid="cestino-pota"]');
+  // ⚠️ L'attesa sta in un `try` e il verdetto lo da' `check`. Con
+  // `waitForFunction` nudo un difetto qui **fa schiantare la suite** con un
+  // `TimeoutError` invece di scrivere una riga rossa: chi legge il registro
+  // vede un errore di Playwright e va a cercare un guasto delle prove, non del
+  // pannello. Collaudato il 7/8 zittendo il messaggio: la suite moriva a riga
+  // 347 senza dire che cosa cercava.
+  let avvisoTetto = "";
+  try {
+    await pg.waitForFunction(
+      () => /restano altri/i.test(document.querySelector('[data-testid="cestino-potato"]')?.textContent || ""),
+      { timeout: 15_000 },
+    );
+    avvisoTetto = (await pg.textContent('[data-testid="cestino-potato"]')) || "";
+  } catch {
+    avvisoTetto = (await pg.textContent('[data-testid="cestino-potato"]').catch(() => "")) || "(nessun riquadro)";
+  }
+  check(
+    /restano altri/i.test(avvisoTetto),
+    `quando il limite ferma la corsa il riquadro lo DICE (${avvisoTetto.trim().slice(0, 80)})`,
+  );
+  potaTroncato = false;
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
 } finally {

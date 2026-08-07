@@ -1,19 +1,27 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CESTINO — LA PROVA A VUOTO (voce 79, 7/8).
+// CESTINO — LA PROVA A VUOTO E LA CANCELLAZIONE VERA (voce 79, 8/8).
 //
-// Marco: «procedi con la prova a vuoto del cestino».
+// Marco: «procedi con la prova a vuoto del cestino», poi «procedi con la
+// cancellazione vera del cestino (Elimina definitivamente)».
 //
-// ── CHE COSA FA, E CHE COSA NON FA ──
-// Chiede al server che cosa sparirebbe se la cancellazione a 60 giorni fosse
-// accesa ADESSO, e lo mostra riga per riga. **Non cancella niente**: la rotta
-// che interroga e' in sola lettura e non contiene nessuna `DELETE`.
+// ── DUE PULSANTI, E L'ORDINE NON E' DECORATIVO ──
+// «Guarda senza cancellare» chiede al server che cosa sparirebbe se la regola
+// dei 60 giorni fosse applicata adesso, e lo mostra riga per riga: e' in sola
+// lettura, la sua rotta non contiene nessuna `DELETE`.
+// «Elimina definitivamente» lo fa per davvero, **e non si annulla**.
 //
-// Esiste perche' quella cancellazione tocca quattro livelli di tabelle e sui
+// ⚠️ IL SECONDO PULSANTE NON ESISTE FINCHE' NON HAI GUARDATO. Non e' una
+// cortesia dell'interfaccia: cancellare senza aver visto il conto vuol dire
+// non sapere che cosa si sta cancellando, e questa e' l'unica azione del
+// pannello che distrugge dati di altre persone senza ritorno. Il numero prima,
+// il gesto dopo.
+//
+// Serve perche' quella cancellazione tocca quattro livelli di tabelle e sui
 // progetti non c'e' nessun vincolo a cascata: accenderla senza averla mai
 // vista girare vorrebbe dire scoprire gli errori quando i dati non ci sono
-// piu'. Qui il numero si guarda prima.
+// piu'.
 //
 // ⚠️ IL RIQUADRO DICE ANCHE QUANDO NON C'E' NIENTE DA FARE, e non e' una
 // cortesia: «zero» e «non lo so» si somigliano e vogliono dire cose opposte.
@@ -21,9 +29,18 @@
 // lettura e' fallita.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useState } from "react";
-import { Trash2, RefreshCw } from "lucide-react";
+import { Trash2, RefreshCw, AlertTriangle } from "lucide-react";
 
 import { adminHeaders } from "./admin-types";
+
+interface Potatura {
+  ok: boolean;
+  errore?: string;
+  cancellati: number;
+  file: { quanti: number; byte: number };
+  troncato: boolean;
+  falliti: string[];
+}
 
 interface Analisi {
   ok: boolean;
@@ -45,45 +62,99 @@ const peso = (byte: number) =>
       : `${byte} byte`;
 
 const giorno = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) : "—";
+  iso
+    ? new Date(iso).toLocaleDateString("it-IT", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : "—";
 
 export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
   const [dati, setDati] = useState<Analisi | null>(null);
   const [busy, setBusy] = useState(false);
+  const [potato, setPotato] = useState<Potatura | null>(null);
+  const [potando, setPotando] = useState(false);
 
-  const guarda = useCallback(async () => {
-    setBusy(true);
-    setDati(null);
+  const guarda = useCallback(
+    async (pulisci = true) => {
+      setBusy(true);
+      setDati(null);
+      // ⚠️ `pulisci` e' `false` solo quando a chiamare e' `pota()`: li' l'esito
+      // e' appena arrivato ed e' la cosa che si deve leggere. Premendo «Guarda»
+      // a mano, invece, un esito vecchio accanto a un conto nuovo si legge come
+      // se fossero la stessa corsa.
+      if (pulisci) setPotato(null);
+      try {
+        const r = await fetch("/api/admin/cestino-anteprima", {
+          headers: adminHeaders(adminKey),
+        });
+        setDati(await r.json());
+      } catch {
+        setDati({
+          ok: false,
+          errore: "il server non ha risposto",
+          avvisoDal: "",
+          giorni: 60,
+          nelCestino: 0,
+          scaduti: 0,
+          prossimaScadenza: null,
+          righe: [],
+          file: { quanti: 0, byte: 0 },
+        });
+      }
+      setBusy(false);
+    },
+    [adminKey],
+  );
+
+  // ⚠️ SI CHIEDE CONFERMA, ED E' L'UNICO POSTO DEL PANNELLO DOVE LO FACCIO.
+  // Non per abitudine: e' l'unica azione che distrugge dati di altre persone e
+  // non si annulla. La domanda dice il NUMERO, perche' «confermi?» non fa
+  // decidere niente — «cancello 3 progetti» si'.
+  const pota = useCallback(async () => {
+    const quanti = dati?.scaduti ?? 0;
+    const ok = window.confirm(
+      `Sto per cancellare DEFINITIVAMENTE ${quanti} progetti scaduti, con tutto quello che contengono: versioni, commenti, file. Non si annulla. Procedo?`,
+    );
+    if (!ok) return;
+    setPotando(true);
+    setPotato(null);
     try {
-      const r = await fetch("/api/admin/cestino-anteprima", { headers: adminHeaders(adminKey) });
-      setDati(await r.json());
+      const r = await fetch("/api/admin/cestino-pota", {
+        method: "POST",
+        headers: adminHeaders(adminKey),
+      });
+      setPotato(await r.json());
     } catch {
-      setDati({
+      setPotato({
         ok: false,
         errore: "il server non ha risposto",
-        avvisoDal: "",
-        giorni: 60,
-        nelCestino: 0,
-        scaduti: 0,
-        prossimaScadenza: null,
-        righe: [],
+        cancellati: 0,
         file: { quanti: 0, byte: 0 },
+        troncato: false,
+        falliti: [],
       });
     }
-    setBusy(false);
-  }, [adminKey]);
+    setPotando(false);
+    // ⚠️ Si rilegge SEMPRE, anche quando e' andata storta: dopo un guasto a
+    // meta' il conto di prima non descrive piu' niente, e lasciarlo sullo
+    // schermo farebbe cancellare due volte lo stesso numero.
+    await guarda(false);
+  }, [adminKey, dati, guarda]);
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5">
       <h3 className="flex items-center gap-2 text-[17px] font-bold text-slate-900">
         <Trash2 className="size-5 text-violet-600" aria-hidden="true" />
-        Cestino: che cosa verrebbe cancellato
+        Cestino: guarda che cosa sparirebbe, poi cancella
       </h3>
       <p className="mt-2 text-[14.5px] leading-6 text-slate-600">
         La regola dice che un progetto nel cestino sparisce dopo{" "}
-        <b>{dati?.giorni ?? 60} giorni</b>. Questo riquadro <b>non cancella niente</b>:
-        conta soltanto che cosa sparirebbe se la cancellazione fosse accesa adesso,
-        così il numero si guarda prima e non dopo.
+        <b>{dati?.giorni ?? 60} giorni</b>. Il primo pulsante{" "}
+        <b>non cancella niente</b>: conta soltanto che cosa sparirebbe se la
+        regola fosse applicata adesso. Il secondo lo fa per davvero, e compare
+        solo dopo che hai guardato — così il numero si vede prima del gesto.
       </p>
 
       <button
@@ -98,14 +169,20 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
         // lingua e col fatto che stia contando.
         className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-[15px] font-semibold text-white transition hover:bg-violet-700 disabled:opacity-60"
       >
-        <RefreshCw className={busy ? "size-4 animate-spin" : "size-4"} aria-hidden="true" />
+        <RefreshCw
+          className={busy ? "size-4 animate-spin" : "size-4"}
+          aria-hidden="true"
+        />
         {busy ? "Sto contando…" : "Guarda senza cancellare"}
       </button>
 
       {dati && !dati.ok && (
-        <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-[14.5px] text-red-800" data-testid="cestino-errore">
-          Non sono riuscito a leggere: {dati.errore}. ⚠️ Non vuol dire che non ci sia
-          niente da cancellare: vuol dire che non lo so.
+        <p
+          className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-[14.5px] text-red-800"
+          data-testid="cestino-errore"
+        >
+          Non sono riuscito a leggere: {dati.errore}. ⚠️ Non vuol dire che non
+          ci sia niente da cancellare: vuol dire che non lo so.
         </p>
       )}
 
@@ -113,7 +190,8 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
         <div className="mt-4 space-y-3" data-testid="cestino-risultato">
           <p className="text-[15px] text-slate-800">
             Nel cestino ci sono <b>{dati.nelCestino}</b> progetti. Di questi,{" "}
-            <b data-testid="cestino-scaduti">{dati.scaduti}</b> sono già scaduti.
+            <b data-testid="cestino-scaduti">{dati.scaduti}</b> sono già
+            scaduti.
           </p>
 
           {dati.scaduti === 0 ? (
@@ -121,9 +199,9 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
             // senza motivo si legge come un guasto.
             <p className="rounded-xl bg-emerald-50 px-4 py-3 text-[14.5px] leading-6 text-emerald-900">
               <b>Non sparirebbe niente.</b> Il conto parte dal{" "}
-              {giorno(dati.avvisoDal ? `${dati.avvisoDal}T00:00:00Z` : null)}, cioè da
-              quando l&apos;avviso è andato online — non da quando i progetti sono
-              stati buttati. Il primo potrà sparire il{" "}
+              {giorno(dati.avvisoDal ? `${dati.avvisoDal}T00:00:00Z` : null)},
+              cioè da quando l&apos;avviso è andato online — non da quando i
+              progetti sono stati buttati. Il primo potrà sparire il{" "}
               <b>{giorno(dati.prossimaScadenza)}</b>.
             </p>
           ) : (
@@ -133,7 +211,10 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
               </p>
               <ul className="divide-y rounded-xl border border-slate-200">
                 {dati.righe.map((r) => (
-                  <li key={r.tabella} className="flex items-center justify-between px-4 py-2 text-[14.5px]">
+                  <li
+                    key={r.tabella}
+                    className="flex items-center justify-between px-4 py-2 text-[14.5px]"
+                  >
                     <code className="text-slate-700">{r.tabella}</code>
                     <b className="text-slate-900">{r.quante}</b>
                   </li>
@@ -145,9 +226,94 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
                 )}
               </ul>
               <p className="text-[15px] text-slate-800">
-                E <b>{dati.file.quanti}</b> file, per <b>{peso(dati.file.byte)}</b> di
-                spazio che tornerebbe libero.
+                E <b>{dati.file.quanti}</b> file, per{" "}
+                <b>{peso(dati.file.byte)}</b> di spazio che tornerebbe libero.
               </p>
+            </>
+          )}
+
+          {/* ── LA CANCELLAZIONE VERA ──
+              ⚠️ Vive DENTRO `dati?.ok`, quindi non esiste finche' non hai
+              guardato: cancellare senza il conto vuol dire non sapere che cosa
+              si sta cancellando. E resta spento a zero scaduti, perche' un
+              pulsante che si puo' premere quando non fa niente insegna a
+              premerlo senza guardare. */}
+          <div className="border-t border-slate-200 pt-3">
+            <button
+              type="button"
+              onClick={() => void pota()}
+              disabled={potando || dati.scaduti === 0}
+              data-testid="cestino-pota"
+              // `min-h-[44px]`: sotto i 44 px il dito sbaglia bersaglio, e il
+              // controllo dei comandi da telefono lo boccia. Su un pulsante che
+              // distrugge, sbagliare bersaglio e' peggio che altrove.
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-[15px] font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+              <AlertTriangle
+                className={potando ? "size-4 animate-pulse" : "size-4"}
+                aria-hidden="true"
+              />
+              {potando
+                ? "Sto cancellando…"
+                : `Elimina definitivamente (${dati.scaduti})`}
+            </button>
+            <p className="mt-2 text-[13.5px] leading-5 text-slate-500">
+              {dati.scaduti === 0
+                ? "Spento perché non c'è niente di scaduto: non c'è nessun modo di cancellare in anticipo."
+                : "Non si annulla. Si cancellano al massimo 25 progetti per volta, così un errore nella regola non svuota tutto in un colpo."}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {potato && (
+        <div
+          className={`mt-4 rounded-xl px-4 py-3 text-[14.5px] leading-6 ${
+            potato.ok
+              ? "bg-emerald-50 text-emerald-900"
+              : "bg-red-50 text-red-800"
+          }`}
+          data-testid="cestino-potato"
+        >
+          {potato.errore ? (
+            <>
+              Non ha funzionato: {potato.errore}.{" "}
+              {/* ⚠️ NON si scrive «non è stato toccato niente». Se la corsa
+                  cade DOPO aver cancellato, quella frase rassicura su una
+                  cosa falsa. Si dice il numero, qualunque sia. */}
+              {potato.cancellati > 0
+                ? `⚠️ Attenzione: ${potato.cancellati} progetti erano già stati cancellati prima dell'errore.`
+                : "Nessun progetto è stato cancellato."}
+            </>
+          ) : (
+            <>
+              Cancellati{" "}
+              <b data-testid="cestino-cancellati">{potato.cancellati}</b>{" "}
+              progetti
+              {potato.file.quanti > 0 && (
+                <>
+                  {" "}
+                  e <b>{potato.file.quanti}</b> file, per{" "}
+                  <b>{peso(potato.file.byte)}</b> liberati
+                </>
+              )}
+              .
+              {/* ⚠️ Il tetto si DICE. Una corsa che ha fatto un quarto del
+                  lavoro senza dirlo si legge come «finito». */}
+              {potato.troncato && (
+                <>
+                  {" "}
+                  Ne restano altri: il limite di 25 per volta ha fermato la
+                  corsa, premi di nuovo.
+                </>
+              )}
+              {potato.falliti.length > 0 && (
+                <>
+                  {" "}
+                  ⚠️ <b>{potato.falliti.length}</b> non sono riusciti:{" "}
+                  {potato.falliti.join(", ")}.
+                </>
+              )}
             </>
           )}
         </div>

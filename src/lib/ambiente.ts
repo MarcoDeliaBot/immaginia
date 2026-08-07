@@ -234,6 +234,12 @@ export const AMBIENTE: VoceAmbiente[] = [
   // voce 59 (6/8): a chi va l'avviso quando arriva un ticket. Senza, si
   // ricade su SUPERUSER_EMAIL — che di norma è già configurato.
   { nome: "SUPPORT_ALERT_TO", classe: "funzione", area: "pannello", senza: "l'avviso dei ticket va al superuser; senza nemmeno quello, non parte", schema: z.string().trim().email() },
+  // voce 79 (7/8): la chiave con cui Vercel chiama la corsa notturna che
+  // svuota il cestino. ⚠️ Senza, quella rotta **rifiuta** invece di lavorare
+  // senza protezione: distrugge dati ed e' raggiungibile da Internet, quindi
+  // una chiamata nuda la potrebbe fare chiunque. Il cestino resta svuotabile a
+  // mano dal pannello.
+  { nome: "CRON_SECRET", classe: "funzione", area: "pannello", senza: "la corsa notturna che svuota il cestino resta spenta e risponde 503", schema: testo },
 
   // ── App mobile (link universali) ────────────────────────────────────────
   { nome: "APPLE_TEAM_ID", classe: "funzione", area: "app mobile", senza: "i link non si aprono nell'app iOS", schema: testo },

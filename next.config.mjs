@@ -66,6 +66,27 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // ── LA CARTELLA DI BUILD SI PUO' SPOSTARE (7/8) ──
+  // Vuota, questa variabile non cambia niente: resta `.next`, quindi su Vercel
+  // e per chiunque lavori da solo il comportamento e' identico.
+  //
+  // Serve quando sulla stessa macchina lavorano DUE sessioni. `.next` e' una
+  // sola, e chi ricostruisce la sovrascrive **sotto il server dell'altro**: il
+  // sintomo e' otto suite che cadono insieme in `TimeoutError` senza che
+  // nessuno abbia toccato il codice, ed e' scritto tre volte nei gotcha di
+  // CLAUDE.md («next dev cancella la build di next start», «npm run check
+  // DISTRUGGE la build E2E», «due sessioni non possono fare staging insieme»).
+  //
+  // `e2e-base.mjs` ha gia' risolto meta' del problema — l'indirizzo del server
+  // — con lo stesso gesto: una variabile d'ambiente e un valore predefinito
+  // che non cambia niente. Questa e' l'altra meta'. Insieme:
+  //   NEXT_DIST_DIR=.next-verifica npm run build
+  //   NEXT_DIST_DIR=.next-verifica npx next start -p 3300
+  //   BASE_URL=http://localhost:3300 node e2e/test-<nome>.mjs
+  // ⚠️ Va messa su TUTTI E TRE i comandi: `next start` legge da qui dove
+  // cercare la build, quindi partire senza la variabile fa servire `.next` —
+  // cioe' proprio la build dell'altra sessione che si voleva evitare.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // Evita che un lockfile estraneo nella home allarghi il tracing del build.
   outputFileTracingRoot: projectDir,
   // ── I DUE FILE DI FONT DELL'ATTESTATO (30/7) ──
