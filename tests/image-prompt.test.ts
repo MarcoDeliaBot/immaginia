@@ -12,6 +12,7 @@ import {
   promptAdvice,
   ratioSize,
 } from "../src/lib/image-prompt";
+import { TETTO_IMMAGINI_PRO } from "../src/lib/immagini-tenute";
 
 describe("proporzioni", () => {
   it("hanno lati multipli di 16, come pretende il modello", () => {
@@ -110,11 +111,36 @@ describe("soglia di generazione", () => {
 });
 
 describe("limiti dichiarati", () => {
-  it("sono presenti e parlano di quota, velocità e nessun salvataggio", () => {
+  it("sono presenti e parlano di quota e velocità", () => {
     const text = IMAGE_LIMITS.join(" ").toLowerCase();
     assert.ok(IMAGE_LIMITS.length >= 3);
     assert.ok(text.includes("gratuito"));
     assert.ok(text.includes("8 immagini al minuto"));
-    assert.ok(text.includes("non vengono salvate"));
+  });
+
+  // ── LA CONSERVAZIONE SI DICHIARA PER INTERO (voce 58, 7/8) ────────────────
+  // ⚠️ Questa prova pretendeva `non vengono salvate`, cioè la frase esatta di
+  // quando le immagini si perdevano per TUTTI. Dal momento in cui il Pro le
+  // conserva, quella frase è diventata falsa per metà delle persone — e la
+  // prova sarebbe caduta sulla PAROLA invece che sul fatto: rossa per una cosa
+  // giusta. È la stessa famiglia dell'`aria-label="menu"` del 27/7.
+  //
+  // Adesso pretende che siano dichiarati **entrambi** i casi. Il motivo non è
+  // simmetria: questa lista vive sotto il titolo «Che cosa aspettarsi,
+  // onestamente», e dichiararne uno solo è esattamente il difetto — chi paga
+  // leggerebbe che perde le sue immagini mentre il server gliele conserva.
+  it("dice che cosa succede SENZA abbonamento e che cosa succede CON", () => {
+    const text = IMAGE_LIMITS.join(" ").toLowerCase();
+    assert.ok(
+      text.includes("non restano sui nostri server"),
+      "manca il caso di chi non paga",
+    );
+    assert.ok(text.includes("con il pro le teniamo noi"), "manca il caso del Pro");
+    // Il numero non si scrive a mano in due posti: se il tetto cambia, questa
+    // riga deve cadere invece di lasciare una promessa vecchia in pagina.
+    assert.ok(
+      text.includes(`ultime ${TETTO_IMMAGINI_PRO}`),
+      `la frase deve nominare il tetto vero (${TETTO_IMMAGINI_PRO})`,
+    );
   });
 });

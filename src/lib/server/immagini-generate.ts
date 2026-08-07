@@ -1,0 +1,183 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LE IMMAGINI GENERATE RESTANO TUE (voce 58, 7/8) — la parte che tocca il mondo.
+//
+// La regola di QUALI si tengono sta in `lib/immagini-tenute.ts`, pura e provata
+// con un array. Qui c'e' solo cio' che non si puo' provare senza database e
+// senza spazio: scrivere, elencare, distruggere.
+//
+// ── I CONFINI, PRESI DALLA VOCE E NON INVENTATI ──
+// (1) Si salva **solo per chi ha il Pro**, e «Pro» qui e' `haPro()` di
+//     `spazio.ts` — quello che legge l'abbonamento vero — NON `puoUsareIlPro()`,
+//     che durante la beta aperta dice si' a chiunque. La differenza e' scritta
+//     nel commento di `abbonamento.ts` e vale soldi: «regalare i modelli a chi
+//     prova la beta e' marketing; regalare lo storage e' una bolletta».
+//     Conseguenza da sapere: finche' non c'e' un abbonato vero, questa funzione
+//     non salva niente a nessuno. E' voluto, ed e' la scelta di Marco del 7/8.
+// (2) Chi non paga continua a generare **esattamente come oggi**: questa voce
+//     nasce per non togliere niente a nessuno.
+// (3) ⚠️ Una generazione riuscita non deve MAI fallire per colpa del
+//     salvataggio. Se lo spazio e' pieno, se il bucket non risponde, se la
+//     tabella non c'e' ancora — l'immagine si consegna lo stesso. Per questo
+//     ogni cosa qui dentro e' avvolta, e la funzione non solleva mai.
+// (4) E non si lascia mai un file a meta': la riga si scrive **dopo** che
+//     l'oggetto e' nello spazio, e se la riga fallisce l'oggetto si ritira.
+// ─────────────────────────────────────────────────────────────────────────────
+import { sql } from "drizzle-orm";
+
+import { db } from "@/db/drizzle";
+import { TETTO_IMMAGINI_PRO, daPotare } from "@/lib/immagini-tenute";
+import { dimenticaFile, haPro, registraFile } from "@/lib/server/spazio";
+import { rowsOf } from "@/lib/server/sql-rows";
+import { getStorage } from "@/lib/storage";
+
+export type ImmagineGenerata = {
+  chiave: string;
+  url: string;
+  prompt: string;
+  width: number;
+  height: number;
+  createdAt: string;
+};
+
+const estensione = (contentType: string): string =>
+  contentType.includes("jpeg") || contentType.includes("jpg")
+    ? "jpg"
+    : contentType.includes("webp")
+      ? "webp"
+      : "png";
+
+/** L'indirizzo e' NOSTRO, non quello del bucket: vedi la rotta di caricamento. */
+const indirizzo = (chiave: string) => `/api/files/${chiave}`;
+
+/**
+ * Cancella davvero: prima l'oggetto, poi la riga, poi il conteggio.
+ *
+ * L'ordine non e' casuale. Se saltasse la cancellazione dell'oggetto ma
+ * sparisse la riga, il file resterebbe nel bucket **senza che nessuno sappia
+ * piu' che esiste**: pagato per sempre e irraggiungibile. Meglio il contrario —
+ * una riga che punta a un oggetto gia' sparito si vede subito e si ripulisce.
+ */
+const distruggi = async (chiave: string): Promise<void> => {
+  try {
+    await getStorage().delete(chiave);
+  } catch {
+    // Se l'oggetto non si cancella, la riga RESTA: cosi' il prossimo giro
+    // riprova. Perdere la riga qui vorrebbe dire perdere l'unica traccia.
+    return;
+  }
+  try {
+    await db.execute(sql`DELETE FROM "immagine_generata" WHERE "chiave" = ${chiave}`);
+  } catch {}
+  await dimenticaFile(chiave);
+};
+
+/**
+ * Salva un'immagine appena generata, se questa persona ha diritto a tenerla.
+ *
+ * Torna l'indirizzo con cui rileggerla, oppure `null` — che NON e' un errore:
+ * vuol dire «questa persona non ha il Pro», che e' il caso normale oggi.
+ */
+export const salvaImmagineGenerata = async (
+  userId: string,
+  dati: Buffer | Uint8Array,
+  contentType: string,
+  prompt: string,
+  width: number,
+  height: number,
+): Promise<string | null> => {
+  try {
+    if (!(await haPro(userId))) return null;
+
+    const chiave = `generate/${userId}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${estensione(contentType)}`;
+    await getStorage().put(chiave, dati, { contentType });
+
+    try {
+      await db.execute(sql`
+        INSERT INTO "immagine_generata"
+          ("chiave", "userId", "prompt", "width", "height")
+        VALUES (${chiave}, ${userId}, ${prompt.slice(0, 500)}, ${width}, ${height})
+      `);
+    } catch (errore) {
+      // La riga non c'e': l'oggetto non deve restare orfano nel bucket.
+      console.error("[immagini] riga non scritta, ritiro l'oggetto", errore);
+      try {
+        await getStorage().delete(chiave);
+      } catch {}
+      return null;
+    }
+
+    await registraFile(userId, chiave, dati.byteLength);
+    await potaImmagini(userId);
+    return indirizzo(chiave);
+  } catch (errore) {
+    // Non si propaga MAI: l'immagine e' gia' stata generata e va consegnata.
+    console.error("[immagini] salvataggio fallito", errore);
+    return null;
+  }
+};
+
+/** Applica il tetto. Separata perche' la regola e' provata a parte. */
+export const potaImmagini = async (
+  userId: string,
+  tetto: number = TETTO_IMMAGINI_PRO,
+): Promise<number> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT "chiave", "createdAt" FROM "immagine_generata" WHERE "userId" = ${userId}
+    `);
+    const tutte = rowsOf(r).map((x) => ({
+      chiave: String(x.chiave),
+      createdAt: String(x.createdAt),
+    }));
+    const daTogliere = daPotare(tutte, tetto);
+    for (const chiave of daTogliere) await distruggi(chiave);
+    return daTogliere.length;
+  } catch {
+    return 0;
+  }
+};
+
+/** Le immagini di questa persona, dalla piu' recente. Elenco vuoto se non ne ha. */
+export const elencaImmaginiGenerate = async (
+  userId: string,
+): Promise<ImmagineGenerata[]> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT "chiave", "prompt", "width", "height", "createdAt"
+      FROM "immagine_generata"
+      WHERE "userId" = ${userId}
+      ORDER BY "createdAt" DESC
+      LIMIT ${TETTO_IMMAGINI_PRO}
+    `);
+    return rowsOf(r).map((x) => ({
+      chiave: String(x.chiave),
+      url: indirizzo(String(x.chiave)),
+      prompt: String(x.prompt ?? ""),
+      width: Number(x.width ?? 0),
+      height: Number(x.height ?? 0),
+      createdAt: String(x.createdAt),
+    }));
+  } catch {
+    // Tabella non ancora migrata: elenco vuoto, non un errore in faccia a
+    // qualcuno che voleva solo generare un'immagine.
+    return [];
+  }
+};
+
+/** Cancellazione su richiesta di chi l'ha generata. `false` se non e' sua. */
+export const cancellaImmagineGenerata = async (
+  userId: string,
+  chiave: string,
+): Promise<boolean> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT "chiave" FROM "immagine_generata"
+      WHERE "chiave" = ${chiave} AND "userId" = ${userId} LIMIT 1
+    `);
+    if (!rowsOf(r)[0]) return false;
+    await distruggi(chiave);
+    return true;
+  } catch {
+    return false;
+  }
+};

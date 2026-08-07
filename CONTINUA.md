@@ -10,6 +10,58 @@
 
 ---
 
+## 7 agosto 2026 (quarto blocco) - voce 58: le immagini generate restano
+
+La promessa del 5/8 su `/prezzi` e' mantenuta. **Due decisioni erano di Marco**
+e le ha prese prima che scrivessi una riga: **le ultime 100, senza scadenza**, e
+**solo per gli abbonati veri**.
+
+### Il bivio che la voce non conteneva
+
+Nel codice «ha il Pro» ha DUE definizioni, separate apposta:
+`puoUsareIlPro()` dice si' a tutti durante la beta (e' quella dei modelli
+riservati), `haPro()` di `spazio.ts` legge solo l'abbonamento. Il commento in
+`abbonamento.ts` spiega perche': «regalare i modelli a chi prova la beta e'
+marketing; regalare lo storage e' una bolletta».
+
+Questa voce e' storage, quindi `haPro()`. ⚠️ **Conseguenza: oggi gli abbonati
+sono zero, quindi non conserva niente a nessuno.** E' la scelta di Marco, ed e'
+scritta perche' nessuno la scambi per un guasto. La promessa diventa vera il
+giorno in cui qualcuno paga, senza altro sviluppo.
+
+### Costruito
+
+Migrazione **v39** (`immagine_generata`), `lib/server/immagini-generate.ts`, e
+la regola del tetto in `lib/immagini-tenute.ts` — pura, provabile con un array.
+
+⚠️ **Agganciato a ENTRAMBE le strade di generazione.** La seconda e' il ripiego
+sullo Space quando i crediti sono esauriti, cioe' quando si genera di piu'.
+Coprirne una sola dava «a volte le ritrovo e a volte no».
+
+⚠️ **Scritta `dimenticaFile()`, che non esisteva.** Nessuno cancellava righe da
+`user_file`: il totale poteva solo crescere. La potatura e' la prima cosa nel
+progetto che distrugge file davvero, e senza quella funzione lo spazio si
+sarebbe riempito di immagini **che non esistono piu'**.
+
+### Prove
+
+9 unitarie sulla regola che cancella (**collaudate invertendo l'ordinamento**:
+4 rosse su 9) e 4 in browser nelle due direzioni — senza immagini la sezione
+non esiste, dopo un **ricaricamento** ci sono, con le miniature che si caricano
+davvero (`naturalWidth > 0`). **Collaudate cambiando la forma della risposta**
+del server: la striscia sparisce.
+
+⚠️ **NON provato**: il giro completo genera → S3 → database. Vuole un
+abbonamento attivo e non ne esiste nessuno; le prove usano un server finto. Si
+verifichera' col primo pagante, o con un ramo di sviluppo del database su Neon.
+
+### Aperto di proposito
+
+La striscia sta **solo** su `/genera-immagini`. Nell'editor no: li' ogni chiave
+viaggia in 32 dizionari e il margine del budget e' **4.616 byte**.
+
+---
+
 ## 7 agosto 2026 (terzo blocco) - il menu diceva due volte la stessa cosa
 
 Segnalato da Marco: «*nel menu c'e' scritto "beta gratuita" due volte*», con il

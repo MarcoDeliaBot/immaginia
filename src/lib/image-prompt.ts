@@ -113,5 +113,15 @@ export const IMAGE_LIMITS = [
   "Il servizio è gratuito e a quota condivisa: nelle ore di punta la generazione può richiedere qualche decina di secondi, o non riuscire e chiedere di riprovare.",
   "Massimo 8 immagini al minuto per account — un limite nostro, per non consumare la quota di tutti in pochi secondi.",
   "Il modello è FLUX.1-schnell: veloce, ma «schnell» significa pochi passi di calcolo. Mani, volti piccoli e scritte restano il suo punto debole.",
-  "Le immagini generate non vengono salvate sui nostri server: se chiudi la pagina senza scaricarle, sono perse.",
+  // ⚠️ RISCRITTA IL 7/8 (voce 58), e la vecchia diceva il falso a meta'.
+  // Era: «Le immagini generate non vengono salvate sui nostri server: se chiudi
+  // la pagina senza scaricarle, sono perse». Vero per tutti fino a ieri, e da
+  // oggi vero solo per chi non ha il Pro. Una riga che sta in una sezione
+  // intitolata «Che cosa aspettarsi, onestamente» e' l'ultimo posto dove
+  // lasciare una mezza verita': chi paga leggerebbe che perde le sue immagini
+  // proprio mentre il server gliele conserva, e smetterebbe di fidarsi anche
+  // delle altre tre righe. Dice ENTRAMBI i casi, e nell'ordine giusto — prima
+  // chi legge senza account, che e' la maggioranza.
+  "Se non hai un abbonamento, le immagini generate non restano sui nostri server: chiudendo la pagina senza scaricarle, sono perse.",
+  "Con il Pro le teniamo noi: ritrovi qui sotto le tue ultime 100 immagini, anche domani. Quando ne generi una nuova esce la più vecchia, e nessuna scade col tempo.",
 ] as const;

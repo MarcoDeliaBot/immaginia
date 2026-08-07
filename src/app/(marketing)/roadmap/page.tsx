@@ -20,6 +20,13 @@ const UPDATED_AT = "3 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // ── 7 agosto: la promessa del 5/8 mantenuta. Esce da `autonomous` nello
+  // stesso commit in cui entra qui: una pagina che promette in fondo cio' che
+  // dichiara disponibile in cima si smentisce da sola.
+  // ⚠️ Dice ANCHE che chi non paga non le tiene. La versione comoda sarebbe
+  // «adesso le tue immagini restano»: falsa per la maggioranza di chi legge,
+  // su una pagina che esiste per dire come stanno le cose.
+  "Le immagini che generi con l'AI adesso restano: con il Pro le conserviamo noi, e le ritrovi nella pagina «Genera immagini» anche il giorno dopo. Teniamo le ultime 100 — quando ne generi una nuova esce la piu' vecchia, e nessuna scade col tempo. Senza abbonamento non cambia niente rispetto a prima: si generano come sempre, ma vanno scaricate subito",
   // ── 5 agosto: le due voci di menu chieste da Marco, consegnate lo stesso
   // giorno. Sono uscite da `planned` nello stesso commit: una pagina che
   // promette in fondo ciò che dichiara disponibile in cima si smentisce da sola.
@@ -440,10 +447,6 @@ const autonomous = [
   // da quando parte il conto — perche' una regola che cancella si annuncia
   // prima di accenderla, non dopo.
   "Il cestino si svuota da solo dopo 60 giorni: oggi quello che butti resta li' per sempre, e da qui in avanti non sara' piu' cosi'. Prima di accendere la regola metteremo sulla scheda il conto alla rovescia — «si cancella fra 43 giorni» — cosi' la scadenza si vede finche' c'e' ancora tempo per recuperare, e il conto partira' da quando l'avviso sara' online, non da quando avevi buttato il progetto",
-  // ── 5/8: promessa fatta oggi su /prezzi e nella finestra del pagamento ───
-  // Entra qui lo stesso giorno in cui viene promessa: una promessa pubblica e'
-  // un debito, non un'intenzione. Detta a chi la usa.
-  "Fare in modo che le immagini che generi non si perdano chiudendo la pagina: oggi, se non le scarichi subito, non le ritrovi piu'. Le terremo per chi ha il Pro, senza togliere niente a chi non paga — chi usa Immaginia gratis continuera' a generarne quante ne genera oggi",
   // ── 5/8, aperta dal lavoro sul collegamento degli account ────────────────
   // Detta a chi la userebbe: oggi si collega e non si scollega, e il motivo
   // del rinvio riguarda la sicurezza di chi resta senza altri modi di entrare.

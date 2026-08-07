@@ -8,7 +8,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-07 · **49 voci aperte**
+> Aggiornato: 2026-08-07 · **48 voci aperte**
 
 ---
 
@@ -20,80 +20,79 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | # | Voce | Che cos'è |
 |---|---|---|
 | 1 | **33** | **«E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
-| 2 | **58** | **Le immagini generate restano tue** |
-| 3 | **53** | **Dossier sul marchio «Immaginia»** |
-| 4 | **54** | **Dominio breve alternativo** |
-| 5 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
-| 6 | **65** | **Il motore musicale si sceglie fra le repository gia' date** |
-| 7 | **32** | **🔴 Spezzare src/lib/i18n/en.ts** |
-| 8 | **62** | **Effetti veri sul testo** |
-| 9 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
-| 10 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
-| 11 | **63** | **Core Web Vitals veri del sito vivo** |
-| 12 | **39** | **Upscale V2** |
-| 13 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 14 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 15 | **64** | **L'OCR riconosce anche il font originale** |
-| 16 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 17 | **70** | **La visibilita' sugli LLM ha una voce propria** |
-| 18 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 19 | **56** | **Carta e griglie stampabili** |
-| 20 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 21 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 22 | **9** | **SDK plugin interno** |
-| 23 | **15** | **Hero: modelli professionali** |
-| 24 | **4** | **Reel automatici** |
-| 25 | **12** | **Hero: generazione AI con i livelli separati** |
-| 26 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 27 | **35** | **Ricompense che si sentono** |
-| 28 | **36** | **Contatti fra chi crea e chi cerca** |
-| 29 | **41** | **Confronto visuale fra versioni** |
-| 30 | **43** | **Diagrammi: il testo dentro la forma** |
-| 31 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 32 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 33 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 34 | **25b** | **page_content non ha una dimensione lingua** |
-| 35 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 36 | **38** | **Feed con qualità e diversità** |
-| 37 | **10** | **Adapter distribuito del rate-limit** |
-| 38 | **37** | **Font gratuiti in crescita** |
-| 39 | **44** | **Le sezioni storiche della homepage** |
-| 40 | **46** | **Valutare WebCodecs** |
-| 41 | **42** | **Sesto split** |
-| 42 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 43 | **26** | **Prezzi per mercato** |
-| 44 | **22** | **Anima una foto: da immagine ferma a video** |
-| 45 | **72** | **La fustella 3D si progetta e si stampa** |
-| 46 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 47 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 48 | **75** | **Progetti smette di duplicare il link di Home** |
-| 49 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 2 | **53** | **Dossier sul marchio «Immaginia»** |
+| 3 | **54** | **Dominio breve alternativo** |
+| 4 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
+| 5 | **65** | **Il motore musicale si sceglie fra le repository gia' date** |
+| 6 | **32** | **🔴 Spezzare src/lib/i18n/en.ts** |
+| 7 | **62** | **Effetti veri sul testo** |
+| 8 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
+| 9 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
+| 10 | **63** | **Core Web Vitals veri del sito vivo** |
+| 11 | **39** | **Upscale V2** |
+| 12 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 13 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 14 | **64** | **L'OCR riconosce anche il font originale** |
+| 15 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 16 | **70** | **La visibilita' sugli LLM ha una voce propria** |
+| 17 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 18 | **56** | **Carta e griglie stampabili** |
+| 19 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 20 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 21 | **9** | **SDK plugin interno** |
+| 22 | **15** | **Hero: modelli professionali** |
+| 23 | **4** | **Reel automatici** |
+| 24 | **12** | **Hero: generazione AI con i livelli separati** |
+| 25 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 26 | **35** | **Ricompense che si sentono** |
+| 27 | **36** | **Contatti fra chi crea e chi cerca** |
+| 28 | **41** | **Confronto visuale fra versioni** |
+| 29 | **43** | **Diagrammi: il testo dentro la forma** |
+| 30 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 31 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 32 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 33 | **25b** | **page_content non ha una dimensione lingua** |
+| 34 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 35 | **38** | **Feed con qualità e diversità** |
+| 36 | **10** | **Adapter distribuito del rate-limit** |
+| 37 | **37** | **Font gratuiti in crescita** |
+| 38 | **44** | **Le sezioni storiche della homepage** |
+| 39 | **46** | **Valutare WebCodecs** |
+| 40 | **42** | **Sesto split** |
+| 41 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 42 | **26** | **Prezzi per mercato** |
+| 43 | **22** | **Anima una foto: da immagine ferma a video** |
+| 44 | **72** | **La fustella 3D si progetta e si stampa** |
+| 45 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 46 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 47 | **75** | **Progetti smette di duplicare il link di Home** |
+| 48 | **76** | **I prezzi vecchi escono da _landing.html** |
 
 ### Perché stanno in quest'ordine
 
 **1. «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». I modelli incorporati sono 10, e l'ultimo è entrato il 17 luglio: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la quantità e ha lasciato in piedi il ritmo, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR #8 ne ha uno pronto
 
-**2. Le immagini generate restano tue** *(voce 58)* — ⚠️ Promessa pubblica viva su DUE superfici da oggi, e non ancora costruita. Porta il contrassegno «in arrivo», quindi non è una bugia — ma in questo progetto una promessa pubblica è un debito, ed è la regola che il 4/8 ha fatto entrare sei voci dimenticate. Sta in alto perché è la più economica: lo storage è già configurato e non c'è costo per generazione
+**2. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
 
-**3. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
+**3. Dominio breve alternativo** *(voce 54)* — ⚠️ Già misurata: il TLD chiesto non esiste (NXDOMAIN alla radice). Resta la decisione su .ai, che è tua
 
-**4. Dominio breve alternativo** *(voce 54)* — ⚠️ Già misurata: il TLD chiesto non esiste (NXDOMAIN alla radice). Resta la decisione su .ai, che è tua
+**4. Collocamento sul mercato: come ci facciamo conoscere** *(voce 78)* — ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
 
-**5. Collocamento sul mercato: come ci facciamo conoscere** *(voce 78)* — ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
+**5. Il motore musicale si sceglie fra le repository gia' date** *(voce 65)* — ⚠️ La voce 2f dice ancora «serve che Marco riporti le repository»: le ha date il 31/7, con licenze e verdetto (ACE-Step 1.5 MIT in testa, poi SongGeneration/LeVo, HeartMuLa, YuE, DiffRhythm, Stable Audio). Nel frattempo il piano Ultra promette «30 canzoni al mese piu' 10 di bonus»: vendiamo una funzione il cui motore non e' nemmeno scelto
 
-**6. Il motore musicale si sceglie fra le repository gia' date** *(voce 65)* — ⚠️ La voce 2f dice ancora «serve che Marco riporti le repository»: le ha date il 31/7, con licenze e verdetto (ACE-Step 1.5 MIT in testa, poi SongGeneration/LeVo, HeartMuLa, YuE, DiffRhythm, Stable Audio). Nel frattempo il piano Ultra promette «30 canzoni al mese piu' 10 di bonus»: vendiamo una funzione il cui motore non e' nemmeno scelto
+**6. 🔴 Spezzare src/lib/i18n/en.ts** *(voce 32)* — È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte. Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè 156 byte. Il tetto è già stato alzato tre volte in tre giorni e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la quarta volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si divide il caricamento per superficie. La prova non è «compila»: è che il numero del budget scenda, e che il tetto scenda con lui
 
-**7. 🔴 Spezzare src/lib/i18n/en.ts** *(voce 32)* — È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte. Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè 156 byte. Il tetto è già stato alzato tre volte in tre giorni e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la quarta volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si divide il caricamento per superficie. La prova non è «compila»: è che il numero del budget scenda, e che il tetto scenda con lui
+**7. Effetti veri sul testo** *(voce 62)* — ⚡ Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura. Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo solo il testo curvo (props.curve). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore
 
-**8. Effetti veri sul testo** *(voce 62)* — ⚡ Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura. Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo solo il testo curvo (props.curve). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore
+**8. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Oggi il cestino non si svuota mai: un progetto cancellato resta in banca dati per sempre, e lo spazio cresce con ogni ripensamento. Marco ha chiesto la regola e l'automatismo. ⛔ Il lavoro non è la cancellazione: è dirlo prima. Cancellare i dati di qualcuno a scadenza senza che lui lo sappia è una perdita a sorpresa, non una pulizia — quindi prima il conto alla rovescia visibile sulla scheda nel cestino e la riga nei termini, poi il lavoro che cancella. E il conto parte da quando l'avviso è online, non da quando il progetto è stato buttato
 
-**9. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Oggi il cestino non si svuota mai: un progetto cancellato resta in banca dati per sempre, e lo spazio cresce con ogni ripensamento. Marco ha chiesto la regola e l'automatismo. ⛔ Il lavoro non è la cancellazione: è dirlo prima. Cancellare i dati di qualcuno a scadenza senza che lui lo sappia è una perdita a sorpresa, non una pulizia — quindi prima il conto alla rovescia visibile sulla scheda nel cestino e la riga nei termini, poi il lavoro che cancella. E il conto parte da quando l'avviso è online, non da quando il progetto è stato buttato
+**9. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
 
-**10. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
+**10. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
 
-**11. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
+**11. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
 
-**12. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
+**12. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.

@@ -160,7 +160,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **49 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **48 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -255,9 +255,8 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **2** | **58** — le immagini generate restano tue *(promessa fatta oggi)* | ⚠️ **Promessa pubblica viva su DUE superfici da oggi, e non ancora costruita.** Porta il contrassegno «in arrivo», quindi non è una bugia — ma in questo progetto una promessa pubblica è un debito, ed è la regola che il 4/8 ha fatto entrare sei voci dimenticate. Sta in alto perché è **la più economica**: lo storage è già configurato e non c'è costo per generazione |
-| **3** | **53** — dossier sul marchio | ⚠️ È una **ricerca**, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita |
-| **4** | **54** — dominio breve alternativo | ⚠️ **Già misurata: il TLD chiesto non esiste** (NXDOMAIN alla radice). Resta la decisione su `.ai`, che è tua |
+| **2** | **53** — dossier sul marchio | ⚠️ È una **ricerca**, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita |
+| **3** | **54** — dominio breve alternativo | ⚠️ **Già misurata: il TLD chiesto non esiste** (NXDOMAIN alla radice). Resta la decisione su `.ai`, che è tua |
 | ✅ | ~~**51** — «Impostazioni» nel menu sotto l'avatar~~ | **Chiusa il 5/8.** Fuori da `DEST` in `sidebar-routes.tsx`, dentro `user-menu-analytics.tsx` come **collegamento vero** (`asChild` + `<Link>`). ⚠️ **Ha sfondato il budget e il tetto NON è stato alzato**: l'icona `Gift` è costata 335 byte in un chunk condiviso che l'editor scarica (423.695 su 423.500). Pagata estraendo le 29 chiavi di `support.*` — un pezzo della voce 32 — e il margine è **salito da 140 a 1.042 byte**. Prova nelle due direzioni: a menu chiuso non compaiono da nessuna parte, a menu aperto sono `<a href>` |
 | ✅ | ~~**52** — «Premi» nel menu sotto l'avatar~~ | **Chiusa il 5/8.** Fuori da `DEST` in `sidebar-routes.tsx`, dentro `user-menu-analytics.tsx` come **collegamento vero** (`asChild` + `<Link>`). ⚠️ **Ha sfondato il budget e il tetto NON è stato alzato**: l'icona `Gift` è costata 335 byte in un chunk condiviso che l'editor scarica (423.695 su 423.500). Pagata estraendo le 29 chiavi di `support.*` — un pezzo della voce 32 — e il margine è **salito da 140 a 1.042 byte**. Prova nelle due direzioni: a menu chiuso non compaiono da nessuna parte, a menu aperto sono `<a href>` |
 
@@ -265,9 +264,9 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **5** | **78** — collocamento sul mercato: come ci facciamo conoscere *(Marco, 6/8)* | ⚠️ **Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683.** Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' **chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento** |
-| **6** | **65** — il motore musicale si sceglie fra le repository gia' date *(ritrovata il 6/8)* | ⚠️ **La voce 2f dice ancora «serve che Marco riporti le repository»: le ha date il 31/7**, con licenze e verdetto (ACE-Step 1.5 MIT in testa, poi SongGeneration/LeVo, HeartMuLa, YuE, DiffRhythm, Stable Audio). Nel frattempo il piano Ultra promette **«30 canzoni al mese piu' 10 di bonus»**: vendiamo una funzione il cui motore non e' nemmeno scelto |
-| **7** | 🔴 **32** — spezzare `src/lib/i18n/en.ts` | **È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte.** Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè **156 byte**. Il tetto è già stato alzato **tre volte in tre giorni** e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la **quarta** volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non è «compila»: è che il numero del budget **scenda**, e che il tetto scenda con lui |
+| **4** | **78** — collocamento sul mercato: come ci facciamo conoscere *(Marco, 6/8)* | ⚠️ **Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683.** Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' **chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento** |
+| **5** | **65** — il motore musicale si sceglie fra le repository gia' date *(ritrovata il 6/8)* | ⚠️ **La voce 2f dice ancora «serve che Marco riporti le repository»: le ha date il 31/7**, con licenze e verdetto (ACE-Step 1.5 MIT in testa, poi SongGeneration/LeVo, HeartMuLa, YuE, DiffRhythm, Stable Audio). Nel frattempo il piano Ultra promette **«30 canzoni al mese piu' 10 di bonus»**: vendiamo una funzione il cui motore non e' nemmeno scelto |
+| **6** | 🔴 **32** — spezzare `src/lib/i18n/en.ts` | **È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte.** Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè **156 byte**. Il tetto è già stato alzato **tre volte in tre giorni** e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la **quarta** volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non è «compila»: è che il numero del budget **scenda**, e che il tetto scenda con lui |
 
 #### 4 · I lavori grossi — prima quelli che hai chiesto tu
 
@@ -281,53 +280,53 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **8** | **62** — effetti veri sul testo *(dal confronto con Kittl, 6/8)* | ⚡ **Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura.** Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo **solo il testo curvo** (`props.curve`). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore |
-| **9** | **79** — il cestino si svuota da solo dopo 60 giorni *(Marco, 7/8)* | ⚠️ **Oggi il cestino non si svuota mai**: un progetto cancellato resta in banca dati per sempre, e lo spazio cresce con ogni ripensamento. Marco ha chiesto la regola e l'automatismo. ⛔ **Il lavoro non è la cancellazione: è dirlo prima.** Cancellare i dati di qualcuno a scadenza senza che lui lo sappia è una perdita a sorpresa, non una pulizia — quindi prima il conto alla rovescia visibile sulla scheda nel cestino e la riga nei termini, poi il lavoro che cancella. E il conto parte da quando l'avviso è online, non da quando il progetto è stato buttato |
-| **10** | **77** — la pagina d'ingresso e' spoglia *(Marco, 6/8)* | ⚠️ **E' la prima schermata che vede chi non ci conosce**, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata **non ha licenza**, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina |
-| **11** | **63** — Core Web Vitals veri del sito vivo *(chiesta da Marco il 25/7, **ritrovata il 6/8***) | ⚠️ **Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni.** Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' **l'unica che nessun cancello attuale puo' vedere**: `test:budgets` misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi |
-| **12** | **39** — upscale V2 (Real-ESRGAN) | ⚠️ **Chiesta da Marco il 18/7**, mai entrata in coda: è la più vecchia di tutte |
-| **13** | **67** — le dieci schermate autenticate si verificano da telefono *(ritrovata il 6/8)* | ⚠️ **Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai** — un commento in `dev/dashboard-vera`. Delle undici schermate autenticate ne monta il contenuto vero **una sola** |
-| **14** | **68** — il gemello si verifica senza aprire il browser *(ritrovata il 6/8)* | ⚠️ **La voce del sito gemello dichiara insormontabile un ostacolo che era gia' stato risolto**: dice che il confronto delle impronte «lo puo' fare solo Marco, aprendo la pagina dal browser», mentre il 2/8 era stato confermato che *Protection Bypass for Automation* e' disponibile e gratuito sul piano Hobby |
-| **15** | **64** — l'ocr riconosce anche il font originale *(ritrovata il 6/8)* | ⚠️ **Chiesta il 29/7 con una domanda diretta — «dimmi se hai capito, puoi farlo?» — e mai risposta per iscritto.** Riguarda una funzione **gia' in produzione** che oggi consegna meta' del valore: un testo riestratto col carattere sbagliato va rifatto a mano |
-| **16** | **69** — il bilancio previsionale copre i primi dodici mesi *(ritrovata il 6/8)* | ⚠️ **Chiesto il 30/7 e mai scritto: il rimando nella roadmap punta a «*la pagina condivisa con Marco il 30/7*», che non esiste su disco.** E' la parte dei numeri che serve per decidere il lancio |
-| **17** | **70** — la visibilita' sugli llm ha una voce propria *(ritrovata il 6/8)* | Chiesta due volte (29/7 e 31/7) — «*non ricordo la risposta che mi avevi dato*», che e' il sintomo esatto di una risposta data a voce e mai scritta. Zero occorrenze di GEO, `llms.txt`, GPTBot, ClaudeBot o PerplexityBot in tutto il repository, e `robots.ts` non nomina nessun crawler di AI |
-| **18** | **71** — il video si pubblica direttamente sulle reti *(ritrovata il 6/8)* | ⚠️ **Esiste solo dentro un commento nel codice**, quindi per la roadmap e per Marco non esiste: l'elenco di cio' che manca allo Studio Video non la nomina. E regge il caso d'uso che Marco ha dichiarato («ragazzini che fanno piccoli video»); il ponte consegnato funziona **solo da telefono** |
-| **19** | **56** — carta e griglie stampabili *(Marco, 5/8)* | ⚡ **Il rapporto fra ciò che costa e ciò che rende è il migliore della coda, e non è un'impressione: è la forma del sorgente.** I 77 generatori non producono un PDF — producono una **display list** di sole sette primitive (`L` linea, `P` polilinea, `D` disco, `C` cerchio, `T` testo, `R` rettangolo, `S` stile), e **una sola funzione** (`dlToPdfOps`, 3.180 caratteri) la trasforma in PDF. Scritta la funzione gemella verso Fabric arrivano **tutti e 77 insieme**. Licenza **CC0**, pubblico dominio: sopra la soglia della regola 7. ⛔ **Non tocca il budget dell'editor**: i ~238 KB si caricano con `import()` alla prima apertura, come il motore della penna Bézier |
-| **20** | **60** — vettoriale AI, e da immagine a vettoriale *(dal confronto con Kittl, 6/8)* | ⚠️ **E' l'unica differenza che si vede in TRE SECONDI.** Da loro scrivi una frase ed esce un logo modificabile — tracciati, colori, testo; da noi esce un PNG. E chi arriva da Illustrator prova subito «trasformo questo PNG in vettoriale» e non trova il pulsante. Nessuna quantita' di modelli lo compensa: e' la differenza fra «strumento da designer» e «filtro per immagini». Due lavori distinti: la generazione vettoriale (serve un modello) e il **vectorizer** raster→SVG, che si fa in casa |
-| **21** | **61** — un ingresso solo per l'AI, dentro l'editor *(dal confronto con Kittl, 6/8)* | ⚠️ **Il pezzo difficile ce l'abbiamo gia', e non ce ne stiamo accorgendo.** Abbiamo otto rotte AI che pero' sono otto pulsanti da trovare e comporre; Kittl ha un ingresso solo — dici cosa vuoi, esce il lavoro. Ma il motore vero (schema dei comandi, coda, **proposte che una persona conferma**) esiste gia' in `api/mcp.ts`: oggi parla solo agli assistenti ESTERNI. Manca la superficie: un campo di testo nell'editor che parli a quel motore |
-| **22** | **9** — SDK plugin e workflow n8n | ⬆️ **Salita il 4/8**: è ciò che rende vera la promessa sui modelli (voce 33), che Marco ha deciso di non correggere. Da lavoro isolato a sblocco |
-| **23** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
-| **24** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
-| **25** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
-| **26** | **57** — «Scollega» un provider, col divieto sull'ultimo *(aperta oggi)* | ⚠️ **Sta qui perché oggi il collegamento è una porta a senso unico.** Dal 5/8 si collega e non si scollega: chi sbaglia account resta com'è. Non è un'emergenza — nessuno perde dati — ma è un vincolo che cresce col numero di persone, ed è più caro da togliere dopo. Il lavoro non è il pulsante: è il **divieto di togliere l'ultimo metodo**, calcolato sul server |
-| **27** | **35** — ricompense che si sentono | Promessa pubblica. Gli XP ci sono, il premio no: è la più visibile delle sei |
-| **28** | **36** — contatti fra chi crea e chi cerca | Promessa pubblica, ed è il motivo per cui uno costruisce un portfolio |
-| **29** | **41** — confronto fra due versioni | La cronologia c'è dal 24/7 e nessuno la può leggere |
-| **30** | **43** — rifiniture dei diagrammi | Due cose che si vedono subito, e sono piccole |
-| **31** | **45** — «chiedo una critica» in pubblico | La critica esiste, si può chiedere solo da dentro |
-| **32** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
-| **33** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
-| **34** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
-| **35** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
-| **36** | **38** — feed per qualità e diversità | Confina con MUSA: le regole vanno versionate |
-| **37** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
-| **38** | **37** — font gratuiti in crescita | Lavoro continuo, non un traguardo |
-| **39** | **44** — sezioni storiche della homepage | Dal pannello si aggiunge, non si modifica |
-| **40** | **46** — valutare WebCodecs | ⚠️ È una **valutazione**, e può finire con «restiamo dove siamo» |
-| **41** | **42** — sesto split e i 260 `as any` | Igiene. Ultima non per importanza: non la vede nessuno finché non rompe |
-| **42** | **40** — le lingue che la home promette e l'app non parla | ⚠️ **Non e' «mancano lingue»: e' che le promettiamo gia'.** Le home esistono in arabo, cinese, giapponese e coreano; i 32 dizionari dell'app sono **tutti europei**. ⛔ Dopo la 32: ogni lingua e' un file da 110 KB |
+| **7** | **62** — effetti veri sul testo *(dal confronto con Kittl, 6/8)* | ⚡ **Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura.** Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo **solo il testo curvo** (`props.curve`). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore |
+| **8** | **79** — il cestino si svuota da solo dopo 60 giorni *(Marco, 7/8)* | ⚠️ **Oggi il cestino non si svuota mai**: un progetto cancellato resta in banca dati per sempre, e lo spazio cresce con ogni ripensamento. Marco ha chiesto la regola e l'automatismo. ⛔ **Il lavoro non è la cancellazione: è dirlo prima.** Cancellare i dati di qualcuno a scadenza senza che lui lo sappia è una perdita a sorpresa, non una pulizia — quindi prima il conto alla rovescia visibile sulla scheda nel cestino e la riga nei termini, poi il lavoro che cancella. E il conto parte da quando l'avviso è online, non da quando il progetto è stato buttato |
+| **9** | **77** — la pagina d'ingresso e' spoglia *(Marco, 6/8)* | ⚠️ **E' la prima schermata che vede chi non ci conosce**, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata **non ha licenza**, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina |
+| **10** | **63** — Core Web Vitals veri del sito vivo *(chiesta da Marco il 25/7, **ritrovata il 6/8***) | ⚠️ **Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni.** Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' **l'unica che nessun cancello attuale puo' vedere**: `test:budgets` misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi |
+| **11** | **39** — upscale V2 (Real-ESRGAN) | ⚠️ **Chiesta da Marco il 18/7**, mai entrata in coda: è la più vecchia di tutte |
+| **12** | **67** — le dieci schermate autenticate si verificano da telefono *(ritrovata il 6/8)* | ⚠️ **Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai** — un commento in `dev/dashboard-vera`. Delle undici schermate autenticate ne monta il contenuto vero **una sola** |
+| **13** | **68** — il gemello si verifica senza aprire il browser *(ritrovata il 6/8)* | ⚠️ **La voce del sito gemello dichiara insormontabile un ostacolo che era gia' stato risolto**: dice che il confronto delle impronte «lo puo' fare solo Marco, aprendo la pagina dal browser», mentre il 2/8 era stato confermato che *Protection Bypass for Automation* e' disponibile e gratuito sul piano Hobby |
+| **14** | **64** — l'ocr riconosce anche il font originale *(ritrovata il 6/8)* | ⚠️ **Chiesta il 29/7 con una domanda diretta — «dimmi se hai capito, puoi farlo?» — e mai risposta per iscritto.** Riguarda una funzione **gia' in produzione** che oggi consegna meta' del valore: un testo riestratto col carattere sbagliato va rifatto a mano |
+| **15** | **69** — il bilancio previsionale copre i primi dodici mesi *(ritrovata il 6/8)* | ⚠️ **Chiesto il 30/7 e mai scritto: il rimando nella roadmap punta a «*la pagina condivisa con Marco il 30/7*», che non esiste su disco.** E' la parte dei numeri che serve per decidere il lancio |
+| **16** | **70** — la visibilita' sugli llm ha una voce propria *(ritrovata il 6/8)* | Chiesta due volte (29/7 e 31/7) — «*non ricordo la risposta che mi avevi dato*», che e' il sintomo esatto di una risposta data a voce e mai scritta. Zero occorrenze di GEO, `llms.txt`, GPTBot, ClaudeBot o PerplexityBot in tutto il repository, e `robots.ts` non nomina nessun crawler di AI |
+| **17** | **71** — il video si pubblica direttamente sulle reti *(ritrovata il 6/8)* | ⚠️ **Esiste solo dentro un commento nel codice**, quindi per la roadmap e per Marco non esiste: l'elenco di cio' che manca allo Studio Video non la nomina. E regge il caso d'uso che Marco ha dichiarato («ragazzini che fanno piccoli video»); il ponte consegnato funziona **solo da telefono** |
+| **18** | **56** — carta e griglie stampabili *(Marco, 5/8)* | ⚡ **Il rapporto fra ciò che costa e ciò che rende è il migliore della coda, e non è un'impressione: è la forma del sorgente.** I 77 generatori non producono un PDF — producono una **display list** di sole sette primitive (`L` linea, `P` polilinea, `D` disco, `C` cerchio, `T` testo, `R` rettangolo, `S` stile), e **una sola funzione** (`dlToPdfOps`, 3.180 caratteri) la trasforma in PDF. Scritta la funzione gemella verso Fabric arrivano **tutti e 77 insieme**. Licenza **CC0**, pubblico dominio: sopra la soglia della regola 7. ⛔ **Non tocca il budget dell'editor**: i ~238 KB si caricano con `import()` alla prima apertura, come il motore della penna Bézier |
+| **19** | **60** — vettoriale AI, e da immagine a vettoriale *(dal confronto con Kittl, 6/8)* | ⚠️ **E' l'unica differenza che si vede in TRE SECONDI.** Da loro scrivi una frase ed esce un logo modificabile — tracciati, colori, testo; da noi esce un PNG. E chi arriva da Illustrator prova subito «trasformo questo PNG in vettoriale» e non trova il pulsante. Nessuna quantita' di modelli lo compensa: e' la differenza fra «strumento da designer» e «filtro per immagini». Due lavori distinti: la generazione vettoriale (serve un modello) e il **vectorizer** raster→SVG, che si fa in casa |
+| **20** | **61** — un ingresso solo per l'AI, dentro l'editor *(dal confronto con Kittl, 6/8)* | ⚠️ **Il pezzo difficile ce l'abbiamo gia', e non ce ne stiamo accorgendo.** Abbiamo otto rotte AI che pero' sono otto pulsanti da trovare e comporre; Kittl ha un ingresso solo — dici cosa vuoi, esce il lavoro. Ma il motore vero (schema dei comandi, coda, **proposte che una persona conferma**) esiste gia' in `api/mcp.ts`: oggi parla solo agli assistenti ESTERNI. Manca la superficie: un campo di testo nell'editor che parli a quel motore |
+| **21** | **9** — SDK plugin e workflow n8n | ⬆️ **Salita il 4/8**: è ciò che rende vera la promessa sui modelli (voce 33), che Marco ha deciso di non correggere. Da lavoro isolato a sblocco |
+| **22** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
+| **23** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
+| **24** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
+| **25** | **57** — «Scollega» un provider, col divieto sull'ultimo *(aperta oggi)* | ⚠️ **Sta qui perché oggi il collegamento è una porta a senso unico.** Dal 5/8 si collega e non si scollega: chi sbaglia account resta com'è. Non è un'emergenza — nessuno perde dati — ma è un vincolo che cresce col numero di persone, ed è più caro da togliere dopo. Il lavoro non è il pulsante: è il **divieto di togliere l'ultimo metodo**, calcolato sul server |
+| **26** | **35** — ricompense che si sentono | Promessa pubblica. Gli XP ci sono, il premio no: è la più visibile delle sei |
+| **27** | **36** — contatti fra chi crea e chi cerca | Promessa pubblica, ed è il motivo per cui uno costruisce un portfolio |
+| **28** | **41** — confronto fra due versioni | La cronologia c'è dal 24/7 e nessuno la può leggere |
+| **29** | **43** — rifiniture dei diagrammi | Due cose che si vedono subito, e sono piccole |
+| **30** | **45** — «chiedo una critica» in pubblico | La critica esiste, si può chiedere solo da dentro |
+| **31** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
+| **32** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
+| **33** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
+| **34** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
+| **35** | **38** — feed per qualità e diversità | Confina con MUSA: le regole vanno versionate |
+| **36** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
+| **37** | **37** — font gratuiti in crescita | Lavoro continuo, non un traguardo |
+| **38** | **44** — sezioni storiche della homepage | Dal pannello si aggiunge, non si modifica |
+| **39** | **46** — valutare WebCodecs | ⚠️ È una **valutazione**, e può finire con «restiamo dove siamo» |
+| **40** | **42** — sesto split e i 260 `as any` | Igiene. Ultima non per importanza: non la vede nessuno finché non rompe |
+| **41** | **40** — le lingue che la home promette e l'app non parla | ⚠️ **Non e' «mancano lingue»: e' che le promettiamo gia'.** Le home esistono in arabo, cinese, giapponese e coreano; i 32 dizionari dell'app sono **tutti europei**. ⛔ Dopo la 32: ogni lingua e' un file da 110 KB |
 
 #### 5 · Le costruisco spente — l'interruttore è tuo
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **43** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
-| **44** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
-| **45** | **72** — la fustella 3d si progetta e si stampa *(ritrovata il 6/8)* | Chiesta il 31/7 con istruzione condizionale esplicita — «*se non l'abbiamo fatto aggiungiamolo alle cose da fare*» — e tutte le altre voci di quella stessa lista sono state raccolte, questa no |
-| **46** | **73** — le pagine modello prendono il prefisso di lingua *(ritrovata il 6/8)* | Domanda posta il 31/7 e rimasta senza risposta, ne' come decisione ne' come rifiuto. Oggi le nove home hanno il segmento di lingua e le pagine modello no, e non dichiarano `alternates.languages` |
-| **47** | **74** — il primo articolo con la copertina va pubblicato *(ritrovata il 6/8)* | ⚠️ **La voce 24 risulta chiusa, ma Marco non puo' ancora verificare niente**: il campo copertina e' stato costruito e non esiste **nessun articolo vivo che lo usi** |
-| **48** | **75** — progetti smette di duplicare il link di home *(ritrovata il 6/8)* | Il 4/8 Marco ha chiesto una destinazione vera **o** l'uscita dalle voci principali. E' stata fatta solo la seconda meta', e il «finche'» non ha nessun posto dove scadere: vive in un commento |
-| **49** | **76** — i prezzi vecchi escono da _landing.html *(ritrovata il 6/8)* | 🔴 **Una mina, non un difetto vivo**: `_landing.html` contiene ancora «Primi 500: 4,90 € a vita», «9,90 € / mese» e «200 GB», cioe' i prezzi **sostituiti il 30 luglio**. Misurato oggi: non arrivano al pubblico. Ma quel file serve tutte e nove le home |
+| **42** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
+| **43** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
+| **44** | **72** — la fustella 3d si progetta e si stampa *(ritrovata il 6/8)* | Chiesta il 31/7 con istruzione condizionale esplicita — «*se non l'abbiamo fatto aggiungiamolo alle cose da fare*» — e tutte le altre voci di quella stessa lista sono state raccolte, questa no |
+| **45** | **73** — le pagine modello prendono il prefisso di lingua *(ritrovata il 6/8)* | Domanda posta il 31/7 e rimasta senza risposta, ne' come decisione ne' come rifiuto. Oggi le nove home hanno il segmento di lingua e le pagine modello no, e non dichiarano `alternates.languages` |
+| **46** | **74** — il primo articolo con la copertina va pubblicato *(ritrovata il 6/8)* | ⚠️ **La voce 24 risulta chiusa, ma Marco non puo' ancora verificare niente**: il campo copertina e' stato costruito e non esiste **nessun articolo vivo che lo usi** |
+| **47** | **75** — progetti smette di duplicare il link di home *(ritrovata il 6/8)* | Il 4/8 Marco ha chiesto una destinazione vera **o** l'uscita dalle voci principali. E' stata fatta solo la seconda meta', e il «finche'» non ha nessun posto dove scadere: vive in un commento |
+| **48** | **76** — i prezzi vecchi escono da _landing.html *(ritrovata il 6/8)* | 🔴 **Una mina, non un difetto vivo**: `_landing.html` contiene ancora «Primi 500: 4,90 € a vita», «9,90 € / mese» e «200 GB», cioe' i prezzi **sostituiti il 30 luglio**. Misurato oggi: non arrivano al pubblico. Ma quel file serve tutte e nove le home |
 
 ---
 
@@ -370,7 +369,6 @@ tocchi il modulo»** — perché è quel tocco, e non la strategia di webpack, a
 rimettere tutto nello stesso chunk. Chi riprende parta da lì: serve che
 `TranslationKey` includa le chiavi estratte **senza** che il file nel pacchetto
 iniziale le importi, e un controllo che impedisca ai due di divergere.
-| 58 | **Le immagini generate restano tue** — *promessa pubblica dal 5/8* | ⚠️ **È una promessa fatta oggi, in DUE superfici, e non è ancora costruita.** La scheda Pro di `/prezzi` e la finestra che compare quando qualcuno sta per pagare la dichiarano «in arrivo»: finché il suffisso c'è non è una bugia, ma è un debito con una data d'inizio. **Che cosa manca**: oggi `image-prompt.ts` dichiara «Le immagini generate non vengono salvate sui nostri server: se chiudi la pagina senza scaricarle, sono perse», ed è vero. **Perché è la più economica delle promesse aperte**: lo storage S3 è già configurato e funzionante (sei variabili su sei, misurato in produzione con `/api/storage-status`), quindi non c'è infrastruttura da costruire e **nessun costo per generazione** — a differenza di un modello migliore, che sarebbe la vera alternativa ma aprirebbe una spesa. **I confini**: **(1)** si salva per chi ha il Pro, e chi non ce l'ha continua a generare come oggi — questa voce nasce per NON togliere niente a nessuno, ed è la ragione per cui è stata scelta al posto di un tetto giornaliero sul gratis; **(2)** lo spazio non è infinito: vanno decisi quante immagini si tengono e per quanto, **prima** di accendere, o la promessa diventa un costo che cresce da solo; **(3)** una generazione che fallisce non deve lasciare un file a metà; **(4)** il confine da non fingere completato è **riaprire la pagina il giorno dopo e ritrovarle** — non «il file viene scritto». |
 | 33 | **«E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** — *trovata il 4/8 · **decisa da Marco lo stesso giorno*** | ⚠️ **La frase NON si tocca, ed è una decisione di Marco**: «quando attiveremo n8n saranno decine al giorno». Cambia quindi la natura della voce: non è più «correggi un testo», è **«fai quello che il testo promette»** — e diventa un pezzo della **voce 9** (workflow n8n), non un lavoro suo. Fino ad allora resta un debito dichiarato: la misura del 4/8 è che i modelli incorporati sono **10** e l'ultimo è del **17 luglio**. ⚠️ Chi riprende non riapra la discussione sul testo: è già stata fatta. Il lavoro è la fabbrica dei modelli, e la PR **#8** ne ha uno pronto e mai unito. *(Il testo che segue è la descrizione originale del difetto, tenuta perché la misura serve.)* |
 
 
@@ -606,6 +604,103 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ 7 AGOSTO — voce 58 chiusa: le immagini generate restano tue
+
+<!-- changelog: si · 2026-08-07 -->
+
+La promessa fatta il 5/8 su `/prezzi` e nella finestra del pagamento, col
+contrassegno «in arrivo», è mantenuta. **Due decisioni erano di Marco e le ha
+prese oggi**, prima che si scrivesse una riga di codice.
+
+### Le due decisioni, e perché non le ho prese io
+
+**Quante e per quanto: le ultime 100, senza scadenza.** Un tetto sul *numero* si
+applica nell'istante in cui si scrive e non ha bisogno di nessun lavoro
+notturno che passi a cancellare; una scadenza a tempo sì — e un processo
+automatico che distrugge file di altri mentre nessuno guarda è l'ultima cosa da
+scrivere per prima. Lo spazio è calcolabile in anticipo: 100 × ~1,5 MB × 38
+abbonati (il pareggio) ≈ 6 GB.
+
+**Chi le tiene: solo gli abbonati veri.** Nel codice «ha il Pro» ha **due**
+definizioni, tenute separate apposta, e il motivo è scritto in
+`abbonamento.ts`: «*regalare i modelli a chi prova la beta è marketing;
+regalare lo storage è una bolletta*». Si usa `haPro()` di `spazio.ts`, che
+legge l'abbonamento e **non** passa dalla scorciatoia della beta aperta.
+⚠️ **Conseguenza, detta invece che scoperta dopo**: oggi gli abbonati sono
+zero, quindi questa funzione **non conserva niente a nessuno**. È voluto. La
+promessa diventa vera il giorno in cui qualcuno paga, senza altro sviluppo.
+
+### Che cosa è stato costruito
+
+Migrazione **v39** (`immagine_generata`), il modulo
+`lib/server/immagini-generate.ts` per scrivere/elencare/distruggere, e la
+regola del tetto in `lib/immagini-tenute.ts` — **pura**, così si prova con un
+array invece che con un database.
+
+⚠️ **Il salvataggio è agganciato a ENTRAMBE le strade di generazione**, non
+solo alla principale. La seconda è il ripiego sullo Space quando i crediti sono
+esauriti — cioè proprio quando si genera di più. Coprirne una sola avrebbe
+prodotto il difetto peggiore possibile per questa voce: «a volte le ritrovo e a
+volte no», senza che nessuno possa capire perché.
+
+⚠️ **Ed è stata scritta una funzione che mancava**: `dimenticaFile()`. Fino a
+oggi **nessuno cancellava righe da `user_file`**, quindi il totale dello spazio
+poteva solo crescere. La potatura è la prima cosa nel progetto che distrugge
+file per davvero: senza quella funzione, lo spazio di una persona si sarebbe
+riempito di immagini **che non esistono più**, con il conteggio a rifiutare un
+caricamento nuovo per fare posto a niente.
+
+### I quattro confini della voce, uno per uno
+
+1. **Chi non paga continua come oggi** — ✅ nessun limite nuovo, nessun cartello
+   in faccia mentre lavora: la sezione compare solo se ci sono immagini.
+2. **Quante e per quanto, decisi prima** — ✅ sopra.
+3. **Una generazione fallita non lascia un file a metà** — ✅ la riga si scrive
+   dopo l'oggetto, e se la riga fallisce l'oggetto si ritira. E nulla di tutto
+   questo può far fallire una generazione riuscita: le funzioni non sollevano
+   mai, l'immagine si consegna comunque.
+4. **Riaprire la pagina il giorno dopo e ritrovarle** — ✅ è la prova qui sotto,
+   e non «il file viene scritto».
+
+### Le prove, e il loro collaudo
+
+**9 unitarie** sulla regola che cancella (`tests/immagini-tenute.test.ts`),
+scritte col peso giusto: non «torna un array lungo N», ma «tiene le più
+recenti, e nei casi storti non ne butta nemmeno una in più» — data illeggibile,
+due immagini nello stesso millisecondo, tetto a zero. **Collaudate invertendo
+l'ordinamento**: 4 rosse su 9.
+
+**4 in browser** dentro `test-genera-immagini.mjs` (da 26 a 30), nelle due
+direzioni: senza immagini la sezione **non esiste**, e dopo un **ricaricamento**
+della pagina ci sono, con la descrizione e con le miniature che si caricano
+davvero (`naturalWidth > 0`, non solo un `src` presente). **Collaudate
+cambiando la forma della risposta** del server: la striscia sparisce e la prova
+cade.
+
+⚠️ **CHE COSA NON È PROVATO, e va detto.** Il giro completo
+*genera → salva su S3 → rileggi dal database* **non è stato eseguito**: vuole un
+abbonamento attivo, e non ne esiste nessuno. Le prove in browser usano un
+server finto. Quel pezzo si verificherà alla prima persona che paga, oppure con
+un ramo di sviluppo del database su Neon.
+
+### E una riga che diceva il falso a metà
+
+`IMAGE_LIMITS` conteneva «Le immagini generate non vengono salvate sui nostri
+server: se chiudi la pagina senza scaricarle, sono perse». Vera per tutti fino
+a ieri, da oggi vera solo per chi non ha il Pro — dentro una sezione intitolata
+«Che cosa aspettarsi, **onestamente**». Ora dichiara entrambi i casi, e prima
+quello di chi legge senza account, che è la maggioranza. La prova che cercava
+la vecchia frase è stata riscritta perché pretenda **tutti e due**: agganciata a
+una sola, sarebbe caduta sulla parola invece che sul fatto.
+
+### Quello che resta aperto di proposito
+
+La striscia sta **solo** su `/genera-immagini`. Nel pannello AI dell'editor non
+c'è, e non è una dimenticanza: lì ogni chiave viaggia in 32 dizionari e il
+margine del budget è **4.616 byte**. Si fa quando c'è il posto, o pagandolo.
 
 ---
 

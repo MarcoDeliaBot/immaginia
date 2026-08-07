@@ -44,6 +44,26 @@ export const registraFile = async (
 };
 
 /**
+ * Toglie un file dal conteggio, perche' e' stato cancellato davvero (7/8).
+ *
+ * ⚠️ NON ESISTEVA, e la mancanza non era innocua: fino a oggi nessuno
+ * cancellava righe da `user_file`, quindi il totale poteva solo crescere. La
+ * potatura delle immagini generate (voce 58) e' la prima cosa che distrugge
+ * file per davvero — e senza questa funzione lo spazio di una persona si
+ * riempirebbe di immagini **che non esistono piu'**, con il conteggio che
+ * rifiuta un caricamento nuovo per fare posto a niente.
+ *
+ * Si chiama DOPO che l'oggetto e' sparito dallo spazio, mai prima: contare
+ * come libero un file ancora presente e' l'errore opposto, e paga la bolletta
+ * senza che nessuno lo veda.
+ */
+export const dimenticaFile = async (chiave: string): Promise<void> => {
+  try {
+    await db.execute(sql`DELETE FROM "user_file" WHERE "chiave" = ${chiave}`);
+  } catch {}
+};
+
+/**
  * Ha il Pro?
  *
  * Sta qui e non nella rotta perché lo spazio è l'unico posto che ne ha

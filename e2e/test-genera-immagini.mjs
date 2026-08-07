@@ -53,9 +53,19 @@ try {
     "i limiti del servizio gratuito sono scritti in pagina",
   );
   const limits = await anon.textContent('[data-testid="genera-limits"]');
+  // ⚠️ RISCRITTA IL 7/8 (voce 58). Cercava «non vengono salvate», che era la
+  // frase esatta: dal momento in cui il Pro conserva le immagini quella frase
+  // e' diventata falsa per meta' delle persone, e la prova sarebbe caduta
+  // sulla PAROLA invece che sul fatto. Adesso pretende che siano dichiarati
+  // **entrambi** i casi — perche' e' quello che la sezione «onestamente»
+  // promette, e perche' dichiararne uno solo e' esattamente il difetto.
   check(
-    limits.includes("non vengono salvate"),
-    "dice che le immagini non vengono salvate, prima e non dopo",
+    limits.includes("non restano sui nostri server"),
+    "dice a chi non paga che le immagini non restano",
+  );
+  check(
+    limits.includes("Con il Pro le teniamo noi"),
+    "e dice anche l'altro caso, invece di lasciarlo indovinare",
   );
 
   await anon
@@ -250,6 +260,72 @@ try {
   );
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);
+}
+
+// ── 3) «LE IMMAGINI GENERATE RESTANO TUE» (voce 58, 7/8) ────────────────────
+//
+// ⚠️ CHE COSA PROVA E CHE COSA NO, detto invece di lasciato intendere.
+// Il salvataggio vero vuole un abbonamento attivo, uno spazio S3 e un
+// database: qui il server e' finto. Questo blocco prova il pezzo che il
+// browser puo' provare, ed e' il pezzo che vale — che **riaprendo la pagina**
+// le immagini conservate ci siano, con la loro descrizione, senza generare
+// niente. La regola di quali si tengono e' provata a parte, in unitarie
+// (`tests/immagini-tenute.test.ts`), perche' e' pura.
+const tenute = await context.newPage();
+let elenco = [];
+await tenute.route("**/api/ai/immagini", (r) =>
+  r.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ immagini: elenco }),
+  }),
+);
+
+try {
+  // (a) DIREZIONE NEGATIVA, e viene per prima apposta: senza immagini
+  // conservate la sezione NON deve esistere. Chi non ha il Pro non deve
+  // trovarsi un cartello sulla merce che non ha comprato mentre lavora.
+  elenco = [];
+  await tenute.goto(`${BASE_URL}/dev/genera-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await tenute.waitForSelector('[data-testid="genera-limits"]', { timeout: 30_000 });
+  check(
+    (await tenute.locator('[data-testid="genera-tenute"]').count()) === 0,
+    "senza immagini conservate non compare nessuna sezione",
+  );
+
+  // (b) DIREZIONE POSITIVA: si RICARICA la pagina — cioe' il gesto vero della
+  // promessa, «le ritrovi domani» — e le immagini ci sono.
+  elenco = [
+    { chiave: "generate/u1/2-b.png", url: PNG, prompt: "faro sulla scogliera al tramonto", width: 512, height: 512, createdAt: "2026-08-07T10:00:00Z" },
+    { chiave: "generate/u1/1-a.png", url: PNG, prompt: "volpe rossa nella neve", width: 512, height: 512, createdAt: "2026-08-06T10:00:00Z" },
+  ];
+  await tenute.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+  await tenute.waitForSelector('[data-testid="genera-tenute"]', { timeout: 30_000 });
+  check(
+    (await tenute.locator('[data-testid="genera-tenute"] li').count()) === 2,
+    "riaprendo la pagina le immagini conservate ci sono",
+  );
+
+  const testo = await tenute.textContent('[data-testid="genera-tenute"]');
+  // ⚠️ La descrizione non e' un vezzo: senza, cento miniature quadrate sono
+  // indistinguibili e «ritrovi le tue immagini» non serve a niente.
+  check(
+    testo.includes("faro sulla scogliera"),
+    "ogni immagine porta la descrizione con cui e' nata, altrimenti non si riconosce",
+  );
+  check(testo.includes("100"), "la pagina dice quante se ne tengono");
+
+  // E l'immagine si vede DAVVERO: un `src` presente non basta, un file rotto
+  // ha lo stesso `src` di uno buono.
+  const caricate = await tenute.$$eval('[data-testid="genera-tenute"] img', (n) =>
+    n.filter((i) => i.complete && i.naturalWidth > 0).length,
+  );
+  check(caricate === 2, `le miniature si caricano davvero (${caricate}/2)`);
+} catch (error) {
+  check(false, `eccezione (immagini conservate): ${error?.message || error}`);
 }
 
 await browser.close();

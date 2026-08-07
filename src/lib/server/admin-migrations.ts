@@ -71,6 +71,7 @@ export const MIGRATED_TABLES = [
   "proposta",
   "roadmap_vote",
   "piano_assegnato",
+  "immagine_generata",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -752,6 +753,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v36();
   await v37();
   await v38();
+  await v39();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1207,5 +1209,38 @@ const v38 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "piano_assegnato_user_idx"
     ON "piano_assegnato" ("userId", "createdAt" DESC)
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v39 - LE IMMAGINI GENERATE RESTANO TUE (voce 58, 7/8)
+//
+// Una riga per immagine tenuta. Il FILE sta nello spazio sotto
+// `generate/<userId>/…` e pesa dentro `user_file` come ogni altro caricamento:
+// qui c'e' solo cio' che serve per ritrovarla e per rimetterla nel foglio —
+// la chiave, la richiesta scritta, e le misure.
+//
+// ⚠️ `prompt` si conserva perche' e' l'unico modo di RICONOSCERE un'immagine in
+// una griglia di cento miniature. Non e' un dato in piu' per curiosita': senza,
+// la funzione promessa («ritrovi le tue immagini») consegna un mucchio di
+// quadratini indistinguibili.
+//
+// L'indice e' su `("userId", "createdAt" DESC)` perche' le due sole letture
+// sono «le ultime di questa persona» e la potatura, che ordina per data.
+// ─────────────────────────────────────────────────────────────────────────────
+const v39 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "immagine_generata" (
+      "chiave" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "prompt" text NOT NULL DEFAULT '',
+      "width" integer NOT NULL DEFAULT 0,
+      "height" integer NOT NULL DEFAULT 0,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "immagine_generata_user_idx"
+    ON "immagine_generata" ("userId", "createdAt" DESC)
   `);
 };

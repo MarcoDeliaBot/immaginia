@@ -34,6 +34,56 @@ const enforceAiRateLimit = (
   );
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// «LE IMMAGINI GENERATE RESTANO TUE» (voce 58, 7/8) — l'aggancio.
+//
+// Due funzioni corte perche' le strade di generazione sono DUE (provider
+// principale e ripiego su Space) e devono comportarsi allo stesso modo. La
+// regola, i limiti e la potatura stanno in `lib/server/immagini-generate.ts`.
+//
+// ⚠️ Tornano sempre `null` invece di sollevare. Chi chiama ha gia' in mano
+// un'immagine riuscita: qualunque cosa vada storta nel conservarla, quella
+// immagine si consegna comunque. Il campo `tenuta` nella risposta e'
+// FACOLTATIVO proprio per questo — c'e' se e' stata conservata, non c'e' se la
+// persona non ha il Pro o se il salvataggio non e' riuscito.
+// ─────────────────────────────────────────────────────────────────────────────
+const tieni = async (
+  c: Context,
+  dati: Buffer,
+  contentType: string,
+  prompt: string,
+  size: { width: number; height: number },
+): Promise<string | null> => {
+  try {
+    const userId = c.get("authUser")?.token?.id;
+    if (!userId) return null;
+    const { salvaImmagineGenerata } = await import("@/lib/server/immagini-generate");
+    return await salvaImmagineGenerata(
+      String(userId),
+      dati,
+      contentType,
+      prompt,
+      size.width,
+      size.height,
+    );
+  } catch {
+    return null;
+  }
+};
+
+const tieniDaDataUrl = async (
+  c: Context,
+  dataUrl: string,
+  prompt: string,
+  size: { width: number; height: number },
+): Promise<string | null> => {
+  // `[\s\S]` invece della flag `s`: il target TypeScript del progetto e' sotto
+  // es2018 e `tsc` la rifiuta. Stessa semantica, zero dipendenze dal target.
+  const m = /^data:([^;]+);base64,([\s\S]+)$/.exec(dataUrl);
+  if (!m) return null;
+  return tieni(c, Buffer.from(m[2], "base64"), m[1], prompt, size);
+};
+
 // Ripiego gratuito: Space ufficiale FLUX.1-schnell (API Gradio, ZeroGPU).
 // infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
 async function fluxViaSpace(
@@ -209,14 +259,27 @@ const app = new Hono()
         )) as Blob;
         const buf = Buffer.from(await blob.arrayBuffer());
         const type = blob.type || "image/png";
-        return c.json({ data: `data:${type};base64,${buf.toString("base64")}` });
+        const tenuta = await tieni(c, buf, type, prompt, size);
+        return c.json({
+          data: `data:${type};base64,${buf.toString("base64")}`,
+          ...(tenuta ? { tenuta } : {}),
+        });
       } catch (e) {
         // RIPIEGO GRATUITO (18/7, crediti Inference esauriti sul token):
         // Space ufficiale FLUX.1-schnell via API Gradio — quota ZeroGPU
         // gratuita dell'account, SEPARATA dai crediti Inference Providers.
         try {
           const data = await fluxViaSpace(prompt, token, size.width, size.height);
-          if (data) return c.json({ data });
+          if (data) {
+            // ⚠️ ANCHE QUI, e non e' una ripetizione da togliere: questo e' il
+            // ripiego, cioe' la strada che si percorre quando i crediti sono
+            // esauriti — che e' anche quando la gente genera di piu'. Salvare
+            // solo sulla strada principale avrebbe prodotto il difetto peggiore
+            // di questa voce: «a volte le ritrovo e a volte no», senza che
+            // nessuno possa capire perche'.
+            const tenuta = await tieniDaDataUrl(c, data, prompt, size);
+            return c.json({ data, ...(tenuta ? { tenuta } : {}) });
+          }
         } catch {
           /* si riporta l'errore originale sotto */
         }
@@ -225,6 +288,30 @@ const app = new Hono()
       }
     },
   )
+  // ── LE TUE IMMAGINI GENERATE (voce 58, 7/8) ──────────────────────────────
+  // ⚠️ Statement SINGOLI e non in catena: rotte scritte cosi' NON entrano nel
+  // tipo RPC del client Hono, quindi dal browser si chiamano con `fetch`
+  // grezzo. E' la regola scritta in CLAUDE.md; qui e' in catena perche' lo e'
+  // tutto il file, quindi il tipo c'e'. Detto perche' la prossima persona non
+  // debba chiederselo.
+  .get("/immagini", verifyAuth(), async (c) => {
+    const userId = c.get("authUser")?.token?.id;
+    if (!userId) return c.json({ immagini: [] });
+    const { elencaImmaginiGenerate } = await import("@/lib/server/immagini-generate");
+    return c.json({ immagini: await elencaImmaginiGenerate(String(userId)) });
+  })
+  .delete("/immagini/:chiave{.+}", verifyAuth(), async (c) => {
+    const userId = c.get("authUser")?.token?.id;
+    if (!userId) return c.json({ ok: false }, 401);
+    const { cancellaImmagineGenerata } = await import("@/lib/server/immagini-generate");
+    // La chiave arriva dall'indirizzo e contiene barre: il `{.+}` le prende
+    // tutte. La proprieta' NON si deduce dalla chiave — che pure comincia con
+    // l'id — ma si verifica sulla riga: una chiave e' un dato che arriva da
+    // fuori, e dedurre un permesso da una stringa dell'utente e' il modo
+    // classico di regalare la cancellazione delle cose altrui.
+    const fatto = await cancellaImmagineGenerata(String(userId), c.req.param("chiave"));
+    return c.json({ ok: fatto }, fatto ? 200 : 404);
+  })
   .post(
     "/write-text",
     verifyAuth(),

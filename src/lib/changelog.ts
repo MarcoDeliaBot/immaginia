@@ -51,6 +51,20 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 export const RELEASES: Release[] = [
   {
     date: "2026-08-07",
+    title: "Le immagini che generi con l'AI adesso restano",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Con il Pro conserviamo noi le immagini che generi: le ritrovi nella pagina «Genera immagini» anche il giorno dopo, con la descrizione che le ha create. Teniamo le ultime 100 — quando ne generi una nuova esce la più vecchia, e nessuna scade col tempo.",
+      },
+      {
+        kind: "migliorato",
+        text: "La pagina «Genera immagini» adesso dice come stanno le cose in tutti e due i casi: senza abbonamento le immagini non restano sui nostri server e vanno scaricate subito, esattamente come prima. Non cambia niente per chi usa Immaginia gratis.",
+      },
+    ],
+  },
+  {
+    date: "2026-08-07",
     title: "Il menu in alto: un doppione tolto, e due voci che restavano in italiano",
     changes: [
       {

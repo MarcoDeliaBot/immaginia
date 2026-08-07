@@ -2504,11 +2504,6 @@ const CODA_CANONICA = [
   // La 33 e' la piu' piccola della coda ed e' la PRIMA dell'ordine: una frase
   // falsa su una pagina pubblica costa piu' di una funzione che manca.
   { voce: 33, nome: "modelli che non nascono ogni giorno", stato: "E ne nascono ogni giorno", pubblica: "modelli pronti scriviamo che ne nascono ogni giorno" },
-  // 5/8: promessa fatta OGGI su /prezzi e nella finestra del pagamento,
-  // col contrassegno «in arrivo». Entra in coda lo stesso giorno in cui
-  // viene promessa — e' la regola che il 4/8 ha fatto entrare sei voci
-  // dimenticate: una promessa pubblica e' un debito, non un'intenzione.
-  { voce: 58, nome: "le immagini generate restano tue", stato: "Le immagini generate restano tue", pubblica: "immagini che generi non si perdano" },
   // La 34 e' il difetto che ha fatto ricomparire la 0d il giorno dopo averla
   // chiusa: le consegne senza numero di release non hanno un posto nel
   // changelog, e il controllo che lo sorveglia guarda solo la VERSIONE.
@@ -2931,6 +2926,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "le immagini generate restano tue (7/8)", frase: "Le immagini generate restano tue" },
   { nome: "stato di elaborazione sulle immagini (7/8)", frase: "Stato di elaborazione sulle immagini" },
   { nome: "un ticket avvisa per mail (7/8)", frase: "Un ticket avvisa per mail" },
   { nome: "assegnare Pro o Ultra dal pannello (6/8)", frase: "admin assegna Pro o Ultra a un utente" },

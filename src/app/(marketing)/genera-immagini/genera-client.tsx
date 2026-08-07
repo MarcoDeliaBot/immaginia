@@ -46,6 +46,10 @@ import {
   type GenerationEntry,
 } from "@/lib/generation-history";
 import { buildImageProject } from "@/lib/image-to-project";
+// Il tetto si legge da dove e' definito: scriverlo «100» qui sarebbe la
+// seconda copia di un numero, e la prima a diventare falsa.
+import { TETTO_IMMAGINI_PRO } from "@/lib/immagini-tenute";
+import { ThumbImg } from "@/app/(dashboard)/thumb-img";
 
 import {
   IMAGE_LIMITS,
@@ -65,6 +69,16 @@ interface Generated {
   ratio: string;
 }
 
+/** Un'immagine conservata sul server (voce 58). L'URL e' nostro, non del bucket. */
+interface Tenuta {
+  chiave: string;
+  url: string;
+  prompt: string;
+  width: number;
+  height: number;
+  createdAt: string;
+}
+
 const ESEMPI = [
   "un faro sulla scogliera al tramonto, mare mosso, luce dorata",
   "scrivania di legno vista dall'alto con caffè, quaderno e piante",
@@ -82,6 +96,11 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [images, setImages] = useState<Generated[]>([]);
+  // ── «Le immagini generate restano tue» (voce 58, 7/8) ────────────────────
+  // Sono quelle conservate sul server per chi ha il Pro, e sono cosa DIVERSA
+  // da `images`: quelle vivono nella pagina e muoiono con lei. Queste esistono
+  // ancora domani, ed e' tutto il punto della voce.
+  const [tenute, setTenute] = useState<Tenuta[]>([]);
 
   const advice = useMemo(() => promptAdvice(prompt), [prompt]);
   const size = ratioSize(ratio);
@@ -97,6 +116,27 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       setStorico([]);
     }
   }, []);
+
+  // Le immagini conservate si chiedono al server, una volta, all'apertura.
+  // ⚠️ E' QUESTA la riga che rende vera la promessa: senza, «restano tue»
+  // varrebbe finche' non chiudi la scheda — cioe' esattamente quello che
+  // succedeva prima. Chi non ha il Pro riceve un elenco vuoto e non vede
+  // niente: nessun cartello, nessuna offerta in faccia a chi sta lavorando.
+  const caricaTenute = useCallback(async () => {
+    if (!isLoggedIn) return;
+    try {
+      const r = await fetch("/api/ai/immagini");
+      if (!r.ok) return;
+      const b = (await r.json()) as { immagini?: Tenuta[] };
+      setTenute(Array.isArray(b.immagini) ? b.immagini : []);
+    } catch {
+      /* offline o rotta assente: la pagina resta usabile senza */
+    }
+  }, [isLoggedIn]);
+
+  useEffect(() => {
+    void caricaTenute();
+  }, [caricaTenute]);
 
   const ricorda = useCallback((entry: GenerationEntry) => {
     setStorico((current) => {
@@ -194,6 +234,11 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       // La ricetta si ricorda solo quando la generazione è riuscita: una
       // cronologia piena di tentativi falliti non aiuta a ritrovare un'idea.
       ricorda({ prompt, style, ratio, at: Date.now() });
+      // Se il server l'ha conservata, l'elenco si rilegge: cosi' la striscia
+      // qui sotto e' gia' aggiornata prima che qualcuno chiuda la pagina, e
+      // soprattutto e' aggiornata con quello che il SERVER dice di avere — non
+      // con quello che il browser crede di aver mandato.
+      if ((body as { tenuta?: string }).tenuta) void caricaTenute();
     } catch {
       setError("Non riuscita: rete non raggiungibile.");
     } finally {
@@ -462,6 +507,51 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   <RotateCcw className="size-4" aria-hidden="true" />
                   Rigenera
                 </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ── Le tue immagini conservate (voce 58, 7/8) ──
+          Compare SOLO se ce n'e' almeno una. Chi non ha il Pro riceve un
+          elenco vuoto e non vede nessuna sezione: niente cartello «questa
+          roba e' per chi paga» davanti a chi sta lavorando gratis. La
+          promessa la fa /prezzi; questa pagina la mantiene e basta. */}
+      {tenute.length > 0 && (
+        <section className="mt-12" data-testid="genera-tenute">
+          <h2 className="flex items-center gap-2 text-[20px] font-bold text-white">
+            <ImageIcon className="size-5 text-violet-300" aria-hidden="true" />
+            Le tue immagini
+          </h2>
+          <p className="mt-2 text-[15.5px] leading-7 text-slate-400">
+            Conservate per te: le ritrovi qui anche domani. Teniamo le ultime{" "}
+            {TETTO_IMMAGINI_PRO} — quando ne generi una nuova, esce la più vecchia.
+          </p>
+          <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {tenute.map((img) => (
+              <li
+                key={img.chiave}
+                className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]"
+              >
+                {/* `ThumbImg` e non un `<img>` qui: sono file nostri serviti
+                    da /api/files, di misure arbitrarie, quindi `next/image`
+                    non va — ma la disattivazione della regola sta in UN posto
+                    solo, che e' il motivo per cui quel componente esiste.
+                    ⚠️ Scritto prima con un `<img>` grezzo: il budget si e'
+                    fatto rosso a 47 su 46 e ha fatto bene. Una funzione nuova
+                    paga il suo posto, il tetto resta dov'e'. */}
+                <ThumbImg
+                  src={img.url}
+                  alt={img.prompt || "Immagine generata"}
+                  className="aspect-square w-full bg-black/30 object-cover"
+                />
+                <p
+                  className="px-3 py-2 text-[13.5px] leading-5 text-slate-400"
+                  title={img.prompt}
+                >
+                  {img.prompt.slice(0, 60) || "senza descrizione"}
+                </p>
               </li>
             ))}
           </ul>
