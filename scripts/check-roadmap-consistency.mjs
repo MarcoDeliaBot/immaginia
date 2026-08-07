@@ -2604,7 +2604,6 @@ const CODA_CANONICA = [
   { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
   { voce: 64, nome: "l'OCR riconosce il font", stato: "OCR riconosce anche il font originale", pubblica: null },
   { voce: 69, nome: "il bilancio previsionale", stato: "Il bilancio previsionale copre i primi dodici mesi", pubblica: null },
-  { voce: 70, nome: "la visibilita' sugli LLM", stato: "sugli LLM ha una voce propria", pubblica: null },
   { voce: 71, nome: "il video si pubblica sulle reti", stato: "Il video si pubblica direttamente sulle reti", pubblica: null },
   { voce: 72, nome: "la fustella 3D", stato: "La fustella 3D si progetta e si stampa", pubblica: null },
   { voce: 73, nome: "il prefisso di lingua sui modelli", stato: "Le pagine modello prendono il prefisso di lingua", pubblica: null },
@@ -2926,6 +2925,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "visibilita' sugli LLM (7/8)", frase: "sugli LLM ha una voce propria" },
   { nome: "le immagini generate restano tue (7/8)", frase: "Le immagini generate restano tue" },
   { nome: "stato di elaborazione sulle immagini (7/8)", frase: "Stato di elaborazione sulle immagini" },
   { nome: "un ticket avvisa per mail (7/8)", frase: "Un ticket avvisa per mail" },

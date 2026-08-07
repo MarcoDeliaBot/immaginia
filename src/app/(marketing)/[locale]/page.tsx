@@ -8,6 +8,9 @@ import {
   landingLocale,
 } from "@/lib/landing-locales";
 
+import { JsonLd } from "@/components/json-ld";
+import { datiStrutturatiHome } from "@/lib/dati-strutturati";
+
 import { LocalizedLandingPage } from "../localized-landing";
 
 export const dynamicParams = false;
@@ -48,5 +51,16 @@ export default async function LocaleLanding({
 }) {
   const { locale } = await params;
   if (!isLandingLocale(locale)) notFound();
-  return <LocalizedLandingPage locale={locale} />;
+  // ── I dati strutturati (7/8) ─────────────────────────────────────────────
+  // Fuori dal `div` della landing, non dentro: quel nodo e' HTML iniettato con
+  // `dangerouslySetInnerHTML` e non accetta figli React. Sta qui e non nel
+  // componente condiviso perche' e' la PAGINA a conoscere la lingua giusta —
+  // e uno schema con la lingua sbagliata dichiara alle macchine nove volte la
+  // stessa cosa, che e' peggio di non dichiararla.
+  return (
+    <>
+      <JsonLd data={datiStrutturatiHome(locale, landingLocale(locale).language)} />
+      <LocalizedLandingPage locale={locale} />
+    </>
+  );
 }

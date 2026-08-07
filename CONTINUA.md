@@ -10,6 +10,67 @@
 
 ---
 
+## 7 agosto 2026 (quinto blocco) - voce 70: la home dice chi siamo
+
+Marco: «procedi con i primi due punti verdi». Questo e' il primo.
+
+### Misurato prima di toccare: zero
+
+Zero occorrenze di `llms.txt`, GPTBot, ClaudeBot, PerplexityBot in tutto il
+repository. `robots.ts` non nominava nessun assistente. E **la home non aveva
+nessun blocco di dati strutturati**: nessuno schema `Organization`, `WebSite` o
+`SoftwareApplication` esisteva nel codice. Per una macchina, Immaginia era una
+pagina qualunque con un titolo.
+
+### Tre cose
+
+1. **`lib/dati-strutturati.ts`** — un grafo solo, tre entita' collegate da
+   `@id`. Una funzione, non nove copie nelle nove home.
+2. **`app/llms.txt/route.ts`** — una ROTTA, non un file: l'elenco si deriva
+   dalle stesse fonti della sitemap, quindi non puo' diventare falso al primo
+   modello nuovo. E non e' una sitemap: le pagine dei singoli modelli restano
+   fuori apposta.
+3. **`robots.ts`** — undici crawler nominati. ⚠️ Non cambia cio' che e'
+   permesso (`*` li ammetteva gia'): cambia che la scelta e' scritta.
+
+### La regola che ha guidato tutto
+
+Non si dichiara cio' che non si fa. Il `SearchAction` c'e' perche' `/gallery`
+legge davvero `?q=` (verificato nel codice). Il prezzo si **deriva** da
+`PIANI_A_PAGAMENTO_ATTIVI`: finche' e' `false` dichiara `0`, e il giorno che si
+accende cambia da solo. Un prezzo scritto a mano sarebbe stata la prossima
+bugia viva, su una superficie che resta nell'indice per settimane.
+
+### Il cancello era verde mentre il buco c'era
+
+`test:seo` diceva di controllare i dati strutturati e **avvisava soltanto se
+erano zero in tutto il sito**: bastavano le briciole di `/modelli`. Adesso la
+home e' guardata per nome e deve contenere le tre entita'; `llms.txt` deve
+rispondere E contenere le sezioni.
+
+**Collaudo a costo zero**: gli stessi controlli puntati sulla PRODUZIONE — che
+e' lo stato «prima» — danno 4 errori (le tre entita' e il 404 di `llms.txt`).
+Sul build nuovo, verdi. Piu' 5 unitarie sulla forma del grafo, collaudate
+scollegando le entita': 1 rossa su 5.
+
+### Il secondo punto verde: perche' non e' in questo commit
+
+La voce 79 (cestino a 60 giorni) e' piu' grande di come l'avevo stimata, e
+la misura e' questa: **non esiste nessun vincolo a cascata sui progetti** —
+solo su `users.id`. Cancellare la riga di un progetto lascerebbe orfani in
+`project_version`, `public_design`, `design_like`, `review_comment`,
+`project_share_link`, `project_note`. Serve una cancellazione multi-tabella
+esplicita, e **non c'e' un database di prova** per verificarla.
+
+⚠️ E il confine scritto nella voce dice l'ordine: **prima l'avviso, poi il
+lavoro che cancella**, col conto che parte da quando l'avviso e' online. Quindi
+la prossima consegna e' il conto alla rovescia sulla scheda piu' la riga nei
+termini — che fa partire l'orologio — e la cancellazione arriva dopo, con
+sessanta giorni di margine per costruzione. ⛔ Il tipo della scheda non porta
+`deletedAt`: va fatto arrivare dal server al client.
+
+---
+
 ## 7 agosto 2026 (quarto blocco) - voce 58: le immagini generate restano
 
 La promessa del 5/8 su `/prezzi` e' mantenuta. **Due decisioni erano di Marco**

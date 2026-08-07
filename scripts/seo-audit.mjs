@@ -288,6 +288,58 @@ if (withJsonLd === 0) {
   );
 }
 
+// ── 5b. LA HOME DICE CHI SIAMO (7/8, voce 70) ────────────────────────────────
+//
+// ⚠️ IL CONTROLLO QUI SOPRA E' PASSATO VERDE MENTRE LA HOME NON AVEVA NIENTE.
+// Guarda se ESISTE ALMENO UNA pagina con JSON-LD in tutto il sito: bastavano
+// le briciole di pane di `/modelli` a soddisfarlo. Misurato il 7/8, la home —
+// la pagina che riceve piu' visite di tutte — aveva **zero** blocchi, e questo
+// audit riportava «nessun problema». E' la famiglia del difetto del 27/7: un
+// cancello vede solo dove lo si punta, e questo era puntato sull'insieme
+// invece che sul posto che conta.
+//
+// Adesso la home e' guardata per nome, e non basta che il blocco ci sia: deve
+// contenere le entita' giuste. Un `<script type="application/ld+json">` vuoto
+// passerebbe il controllo di prima.
+const homeRow = rows.find((row) => /\/(it_it|en_us)$/.test(pathOf(row.url)));
+if (!homeRow) {
+  warn(BASE, "nessuna home fra le pagine analizzate: il controllo 5b non ha guardato niente");
+} else {
+  const { html } = await get(homeRow.url);
+  for (const tipo of ["Organization", "WebSite", "SoftwareApplication"]) {
+    if (!new RegExp(`"@type"\\s*:\\s*"${tipo}"`).test(html)) {
+      fail(homeRow.url, `la home non dichiara «${tipo}»: le macchine non sanno chi siamo`);
+    }
+  }
+}
+
+// ── 5c. `llms.txt` RISPONDE E DICE QUALCOSA (7/8, voce 70) ───────────────────
+//
+// Non e' in sitemap — e' giusto cosi', non e' una pagina per le persone —
+// quindi il giro qui sopra non lo guarderebbe mai. Senza queste righe potrebbe
+// sparire in un rinominamento di cartella e nessuno se ne accorgerebbe.
+// Si pretende che risponda E che contenga le sezioni: un file vuoto risponde
+// 200 esattamente come uno pieno.
+const llms = await fetch(`${BASE}/llms.txt`).catch(() => null);
+if (!llms || !llms.ok) {
+  fail(`${BASE}/llms.txt`, `non risponde 200 (${llms ? llms.status : "irraggiungibile"})`);
+} else {
+  const testo = await llms.text();
+  if (!testo.startsWith("# Immaginia")) {
+    fail(`${BASE}/llms.txt`, "non comincia col titolo: il formato llms.txt vuole `# Nome` in cima");
+  }
+  for (const sezione of ["## Da dove si comincia", "## Gli strumenti", "## Modelli pronti"]) {
+    if (!testo.includes(sezione)) {
+      fail(`${BASE}/llms.txt`, `manca la sezione «${sezione}»`);
+    }
+  }
+  // Derivato dai dati: se le categorie spariscono, il file resta valido ma
+  // diventa inutile — ed e' il modo silenzioso in cui una guida muore.
+  if (!/\/modelli\//.test(testo)) {
+    fail(`${BASE}/llms.txt`, "non elenca nessuna categoria di modelli: l'elenco derivato e' vuoto");
+  }
+}
+
 // ── Rapporto ─────────────────────────────────────────────────────────────────
 console.log(`\n· pagine analizzate: ${rows.length}`);
 console.log(`· titoli distinti:   ${new Set(rows.map((r) => r.title)).size}`);

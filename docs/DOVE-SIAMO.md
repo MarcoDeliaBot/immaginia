@@ -8,7 +8,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-07 · **48 voci aperte**
+> Aggiornato: 2026-08-07 · **47 voci aperte**
 
 ---
 
@@ -34,39 +34,38 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 13 | **68** | **Il gemello si verifica senza aprire il browser** |
 | 14 | **64** | **L'OCR riconosce anche il font originale** |
 | 15 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 16 | **70** | **La visibilita' sugli LLM ha una voce propria** |
-| 17 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 18 | **56** | **Carta e griglie stampabili** |
-| 19 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 20 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 21 | **9** | **SDK plugin interno** |
-| 22 | **15** | **Hero: modelli professionali** |
-| 23 | **4** | **Reel automatici** |
-| 24 | **12** | **Hero: generazione AI con i livelli separati** |
-| 25 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 26 | **35** | **Ricompense che si sentono** |
-| 27 | **36** | **Contatti fra chi crea e chi cerca** |
-| 28 | **41** | **Confronto visuale fra versioni** |
-| 29 | **43** | **Diagrammi: il testo dentro la forma** |
-| 30 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 31 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 32 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 33 | **25b** | **page_content non ha una dimensione lingua** |
-| 34 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 35 | **38** | **Feed con qualità e diversità** |
-| 36 | **10** | **Adapter distribuito del rate-limit** |
-| 37 | **37** | **Font gratuiti in crescita** |
-| 38 | **44** | **Le sezioni storiche della homepage** |
-| 39 | **46** | **Valutare WebCodecs** |
-| 40 | **42** | **Sesto split** |
-| 41 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 42 | **26** | **Prezzi per mercato** |
-| 43 | **22** | **Anima una foto: da immagine ferma a video** |
-| 44 | **72** | **La fustella 3D si progetta e si stampa** |
-| 45 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 46 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 47 | **75** | **Progetti smette di duplicare il link di Home** |
-| 48 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 16 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 17 | **56** | **Carta e griglie stampabili** |
+| 18 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 19 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 20 | **9** | **SDK plugin interno** |
+| 21 | **15** | **Hero: modelli professionali** |
+| 22 | **4** | **Reel automatici** |
+| 23 | **12** | **Hero: generazione AI con i livelli separati** |
+| 24 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 25 | **35** | **Ricompense che si sentono** |
+| 26 | **36** | **Contatti fra chi crea e chi cerca** |
+| 27 | **41** | **Confronto visuale fra versioni** |
+| 28 | **43** | **Diagrammi: il testo dentro la forma** |
+| 29 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 30 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 31 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 32 | **25b** | **page_content non ha una dimensione lingua** |
+| 33 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 34 | **38** | **Feed con qualità e diversità** |
+| 35 | **10** | **Adapter distribuito del rate-limit** |
+| 36 | **37** | **Font gratuiti in crescita** |
+| 37 | **44** | **Le sezioni storiche della homepage** |
+| 38 | **46** | **Valutare WebCodecs** |
+| 39 | **42** | **Sesto split** |
+| 40 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 41 | **26** | **Prezzi per mercato** |
+| 42 | **22** | **Anima una foto: da immagine ferma a video** |
+| 43 | **72** | **La fustella 3D si progetta e si stampa** |
+| 44 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 45 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 46 | **75** | **Progetti smette di duplicare il link di Home** |
+| 47 | **76** | **I prezzi vecchi escono da _landing.html** |
 
 ### Perché stanno in quest'ordine
 
