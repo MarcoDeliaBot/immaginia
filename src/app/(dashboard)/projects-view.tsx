@@ -6,6 +6,9 @@
 import React, { useEffect, useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { it as itLocale } from "date-fns/locale";
+// La regola sta in un posto solo, pura e provata con nove unitarie: qui si
+// mostra soltanto il numero che decide lei.
+import { giorniRimastiCestino } from "@/lib/cestino";
 import {
   Archive,
   ArchiveRestore,
@@ -82,6 +85,13 @@ export interface ProjectItem {
   /** Pubblicazione come template dinamico, gestibile soltanto dagli admin. */
   isTemplate?: boolean | null;
   updatedAt: string | Date;
+  /**
+   * Quando e' stato buttato nel cestino (voce 79, 7/8). `null` = non e' nel
+   * cestino. Il server lo manda **da sempre** nella lista; era questo tipo,
+   * scritto a mano, a non dichiararlo — quindi il conto alla rovescia non
+   * poteva esistere per un dato che c'era gia'.
+   */
+  deletedAt?: string | Date | null;
 }
 
 /** Tipo dedotto dal formato (badge sulla card) — meglio di Canva: automatico */
@@ -328,6 +338,42 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           ...(lang === "it" ? { locale: itLocale } : {}),
         })
       : "";
+
+  // ── IL CONTO ALLA ROVESCIA DEL CESTINO (voce 79, 7/8) ─────────────────────
+  //
+  // Marco: «i prodotti che sono nel cestino vengano cancellati dopo 60 giorni».
+  // Questa riga e' la META' CHE VIENE PRIMA: cancellare i dati di qualcuno a
+  // scadenza senza che lui lo sappia non e' pulizia, e' una perdita a sorpresa.
+  // La scadenza si deve vedere **finche' c'e' ancora tempo per recuperare**.
+  //
+  // ⚠️ USA `orologio` come la data qui sopra, e per lo stesso motivo: dipende
+  // da «adesso», quindi il server e il browser calcolerebbero numeri diversi e
+  // React segnalerebbe un disallineamento. Prima del montaggio non si scrive
+  // niente; subito dopo compare, quando un orologio solo — quello di chi
+  // guarda — puo' rispondere.
+  //
+  // ⛔ E DICE IL VERO ANCHE OGGI CHE NIENTE VIENE CANCELLATO: il conto parte
+  // dal giorno in cui questo avviso e' andato online, quindi il primo progetto
+  // che puo' sparire lo fara' il 6 ottobre 2026. Non e' una promessa in
+  // anticipo: e' l'orologio che parte adesso, ed e' il motivo per cui questa
+  // riga esce PRIMA del codice che cancella.
+  const ContoCestino = ({ deletedAt }: { deletedAt?: string | Date | null }) => {
+    if (!orologio || !deletedAt) return null;
+    const giorni = giorniRimastiCestino(deletedAt, new Date());
+    if (giorni === null) return null;
+    return (
+      <p
+        className="text-[12.5px] leading-[1.4] font-medium text-amber-700"
+        data-testid="conto-cestino"
+      >
+        {giorni === 0
+          ? t("dash.trash.oggi")
+          : giorni === 1
+            ? t("dash.trash.domani")
+            : t("dash.trash.fra", { n: String(giorni) })}
+      </p>
+    );
+  };
 
   const commitRename = (id: string) => {
     const name = draft.trim();
@@ -1036,6 +1082,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 <p className="text-[12.5px] leading-[1.4] text-muted-foreground">
                   {p.width} × {p.height} px · {when(p.updatedAt)}
                 </p>
+                <ContoCestino deletedAt={p.deletedAt} />
                 {/* dettagli alla Canva: stato, tipo, pagine, cartella */}
                 <div className="flex items-center gap-1.5 flex-wrap" data-testid="card-meta">
                   {/* STATO (27/7, Cockpit 3 — seguito). Marco chiedeva

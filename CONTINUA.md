@@ -10,6 +10,68 @@
 
 ---
 
+## 7 agosto 2026 (sesto blocco) - voce 79: l'avviso, prima della cancellazione
+
+Il secondo punto verde. **Meta' consegnata, e la meta' e' quella giusta.**
+
+### L'ordine non e' prudenza: e' l'unico conto onesto
+
+Il conto alla rovescia NON parte da quando hai buttato il progetto, parte da
+**quando l'avviso e' andato online**. Senza questa regola, il giorno
+dell'accensione sparirebbe di colpo tutto cio' che sta in cestino da oltre due
+mesi — la punizione piu' dura proprio per chi ha buttato le cose prima che la
+regola esistesse, e senza che nessuno abbia potuto leggere niente.
+
+Conseguenza, dichiarata ovunque: **nessun progetto puo' sparire prima del
+6 ottobre 2026.**
+
+### Consegnato
+
+`lib/cestino.ts` (regola pura, 9 unitarie), il **conto alla rovescia** sulla
+scheda dentro il cestino, e la riga nei **termini di servizio**.
+
+⚠️ Il conto usa `orologio` come la data accanto, e per lo stesso motivo:
+dipende da «adesso», quindi server e browser calcolerebbero numeri diversi.
+
+⚠️ `deletedAt` **arrivava gia' dal server** nella lista: era il tipo scritto a
+mano in `projects-view.tsx` a non dichiararlo. Il conto alla rovescia non
+poteva esistere per un dato che c'era gia'.
+
+### Le prove, e i due collaudi
+
+9 unitarie sulla regola — data illeggibile, mezza giornata, scadenza esatta al
+millisecondo, e il caso del progetto buttato un anno fa. **Collaudate** facendo
+partire il conto da `deletedAt`: 1 rossa su 8.
+
+3 in browser (`smoke-project-views`), nelle due direzioni: nel cestino il conto
+c'e' e dice un numero coerente, **fuori dal cestino non compare**.
+⚠️ Non si asserisce «60»: il conto dipende da oggi e domani sarebbe 59. Si
+pretende cio' che la regola garantisce — un progetto buttato **un anno fa** ha
+ancora del tempo. **Collaudata ricostruendo col difetto**: il conto dice
+«0 giorni» e la prova cade.
+
+### E una trappola chiusa in `scripts/i18n-add.mjs`
+
+Lo script infilava le chiavi anche in `extra.ts`, che **non e' un dizionario**:
+esporta una funzione, e la sua chiusura e' `};` come quella di un dizionario.
+Le tre chiavi sono finite **dentro il corpo, dopo il `return`** — file rotto,
+`tsc` in errore su quattro righe, e il guasto scoperto lontano dalla causa.
+Adesso lo script riconosce la forma (`export const <lingua> = {`) e salta il
+resto, dicendolo.
+
+### ⛔ Che cosa manca, con la misura che l'ha fermato
+
+La cancellazione vera. **Non esiste nessun vincolo a cascata sui progetti** —
+solo su `users.id`. Cancellare la riga lascerebbe orfani in `project_version`,
+`public_design`, `design_like`, `review_comment`, `project_share_link` e
+`project_note`, piu' i file nello spazio. Serve una cancellazione
+multi-tabella esplicita, e **non c'e' un database di prova** su cui
+verificarla: e' il ramo Neon che aspetta Marco.
+
+Il tempo pero' c'e' per costruzione: due mesi.
+
+---
+
 ## 7 agosto 2026 (quinto blocco) - voce 70: la home dice chi siamo
 
 Marco: «procedi con i primi due punti verdi». Questo e' il primo.

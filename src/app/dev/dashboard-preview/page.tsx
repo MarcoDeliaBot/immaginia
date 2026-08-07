@@ -130,6 +130,21 @@ const FAKE: ProjectItem[] = [
   // modifica, quindi nessun altro test cambia esito.
   mk("7", "Biglietto auguri", 1200, 628, 400, null),
   mk("8", "Vecchio volantino", 900, 1200, 200, svgThumb("#1E3A5F", "#93C5FD", "OLD"), true),
+  // ── UN PROGETTO GIA' NEL CESTINO (voce 79, 7/8) ───────────────────────────
+  // Prima qui non ce n'era nessuno: il cestino era vuoto finche' una prova non
+  // ci buttava dentro qualcosa, quindi il conto alla rovescia non poteva
+  // comparire — e una funzione che non compare non si puo' provare.
+  //
+  // ⚠️ BUTTATO UN ANNO FA, ED E' IL CASO CHE CONTA. Se il conto partisse dalla
+  // data di cancellazione questo progetto sarebbe scaduto da mesi e sparirebbe
+  // il giorno dell'accensione — la punizione piu' dura proprio per chi ha
+  // buttato le cose prima che la regola esistesse. Partendo dall'avviso, ha
+  // ancora i suoi sessanta giorni. La prova qui sotto verifica esattamente
+  // questo, ed e' l'unica differenza fra una pulizia e una perdita a sorpresa.
+  {
+    ...mk("9", "Bozza buttata un anno fa", 1080, 1080, 8_760, null),
+    deletedAt: new Date("2025-08-07T10:00:00.000Z"),
+  },
 ];
 
 export default function DashboardPreview() {

@@ -74,6 +74,13 @@ const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           h: "7. Per quanto tempo li conserviamo",
           p: [
             "Conserviamo i dati dell’account e i tuoi progetti finché l’account resta attivo. Puoi cancellare i singoli progetti o richiedere la cancellazione dell’account: i dati vengono rimossi, salvo eventuali obblighi di legge.",
+            // ── IL CESTINO (voce 79, 7/8) ──
+            // ⚠️ Questa riga e' l'AVVISO, e viene prima del codice che
+            // cancella: e' l'unico posto, insieme al conto alla rovescia sulla
+            // scheda, in cui una persona puo' leggere che fra due mesi le sue
+            // cose spariranno. Dice il numero di giorni, da quando parte il
+            // conto e che la scadenza si vede mentre c'e' ancora tempo.
+            "Un progetto che sposti nel cestino resta recuperabile per 60 giorni, poi viene cancellato definitivamente insieme ai file che contiene. Il conto alla rovescia è scritto sulla scheda del progetto, dentro il cestino, così puoi recuperarlo finché sei in tempo. Per i progetti già nel cestino il conto parte dal 7 agosto 2026, cioè da quando questa regola è stata pubblicata: nessun progetto viene cancellato prima del 6 ottobre 2026.",
           ],
         },
         {

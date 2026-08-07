@@ -220,8 +220,17 @@ check((await card("Post saldi estate").count()) === 1, "elimina sposta nel cesti
 await card("Post saldi estate").hover();
 await card("Post saldi estate").locator('[data-testid="card-menu"]').click();
 await page.locator('[data-testid="trash-restore"]').click();
+// ⚠️ SI GUARDA QUEL PROGETTO, NON IL CESTINO INTERO (7/8, voce 79).
+// Qui c'era `project-card').count() === 0`, cioe' «il cestino e' vuoto». Era
+// verde per una ragione che non ha niente a che vedere col ripristino: il
+// cestino dell'anteprima era vuoto in partenza, quindi l'asserzione parlava
+// del DATO D'ESEMPIO invece che del comportamento. Aggiungendo alla preview un
+// progetto stabilmente nel cestino — serve al conto alla rovescia della voce
+// 79 — e' diventata rossa senza che il ripristino avesse smesso di funzionare.
+// La versione qui sotto e' piu' STRETTA, non piu' larga: pretende che sia
+// sparito **quel** progetto, che e' la cosa che il pulsante promette.
 check(
-  (await page.locator('[data-testid="project-card"]').count()) === 0,
+  (await card("Post saldi estate").count()) === 0,
   "ripristina rimuove il progetto dal cestino",
 );
 await page.locator('[data-testid="filter-menu"]').click();

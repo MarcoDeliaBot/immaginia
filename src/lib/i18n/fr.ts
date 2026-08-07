@@ -2229,4 +2229,7 @@ export const fr: Record<TranslationKey, string> = {
   "elab.livelli": "Séparation des calques…",
   "elab.ingrandisci": "Agrandissement de l'image…",
   "elab.anima": "Création de l'animation…",
+  "dash.trash.fra": "Supprimé dans {n} jours",
+  "dash.trash.domani": "Supprimé demain",
+  "dash.trash.oggi": "Supprimé aujourd'hui",
 };

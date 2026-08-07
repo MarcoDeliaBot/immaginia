@@ -1994,6 +1994,9 @@ export const en = {
   "elab.livelli": "Separating the layers…",
   "elab.ingrandisci": "Enlarging the image…",
   "elab.anima": "Building the animation…",
+  "dash.trash.fra": "Deleted in {n} days",
+  "dash.trash.domani": "Deleted tomorrow",
+  "dash.trash.oggi": "Deleted today",
 } as const;
 
 export type TranslationKey = keyof typeof en;

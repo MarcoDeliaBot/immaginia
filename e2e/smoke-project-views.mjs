@@ -170,6 +170,54 @@ try {
     arrivo === "/cestino" || arrivo === "/sign-in",
     `e punta al cestino, non altrove (${arrivo})`,
   );
+
+  // ── IL CONTO ALLA ROVESCIA DEL CESTINO (voce 79, 7/8) ────────────────────
+  //
+  // Si torna sull'anteprima perche' `/cestino` vero pretende una sessione (qui
+  // rimanda a `/sign-in`, ed e' giusto). L'anteprima monta lo STESSO
+  // componente, e adesso ha un progetto gia' nel cestino.
+  //
+  // ⚠️ CHE COSA SI PRETENDE, E PERCHE' NON UN NUMERO FISSO. Il conto dipende da
+  // «oggi», quindi domani sarebbe un altro: asserire «60» renderebbe questa
+  // prova rossa fra ventiquattr'ore senza nessun difetto. Si pretende invece
+  // la cosa che la REGOLA garantisce e che un numero fisso non direbbe: quel
+  // progetto e' stato buttato **un anno fa**, e deve avere ancora del tempo.
+  // Se il conto partisse dalla data di cancellazione sarebbe scaduto da mesi e
+  // qui si leggerebbe «si cancella oggi».
+  await pg.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="filter-menu"]', { timeout: 15_000 });
+  await pg.click('[data-testid="filter-menu"]');
+  await pg.waitForSelector('[data-testid="tab-trash"]', { timeout: 10_000 });
+  await pg.click('[data-testid="tab-trash"]');
+  await pg.waitForSelector('[data-testid="conto-cestino"]', { timeout: 10_000 });
+
+  const conto = (await pg.textContent('[data-testid="conto-cestino"]'))?.trim() ?? "";
+  check(
+    /si cancella (fra \d+ giorni|domani|oggi)/i.test(conto),
+    `la scheda nel cestino dice quando sparisce («${conto}»)`,
+  );
+  const giorni = Number(conto.match(/fra (\d+) giorni/i)?.[1] ?? 0);
+  check(
+    giorni > 0 && giorni <= 60,
+    `un progetto buttato un ANNO fa ha ancora tempo: il conto parte dall'avviso, non dalla cancellazione (${giorni} giorni)`,
+  );
+
+  // E nella vista normale NON compare: e' un'informazione del cestino, non un
+  // orologio appiccicato a ogni progetto. Senza questa riga la prova sarebbe
+  // verde anche mettendo il conto su tutte le schede.
+  //
+  // ⚠️ Si RICARICA invece di tornare indietro dal pannello: `tab-active` e
+  // `tab-all` sono due famiglie diverse di linguette che condividono il
+  // prefisso `tab-` — le viste in alto e lo stato dentro i filtri — e passare
+  // dall'una all'altra a colpi di selettore e' il modo di scrivere una prova
+  // che un giorno clicca la cosa sbagliata. Ricaricare riporta alla vista
+  // predefinita senza ambiguita'.
+  await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="project-card"]', { timeout: 30_000 });
+  check(
+    (await pg.locator('[data-testid="conto-cestino"]').count()) === 0,
+    "fuori dal cestino il conto alla rovescia non compare",
+  );
 } catch (e) {
   check(false, "eccezione: " + String(e).slice(0, 200));
 } finally {

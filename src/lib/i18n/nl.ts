@@ -2232,4 +2232,7 @@ export const nl: Record<TranslationKey, string> = {
   "elab.livelli": "Lagen worden gescheiden…",
   "elab.ingrandisci": "Afbeelding wordt vergroot…",
   "elab.anima": "Animatie wordt gemaakt…",
+  "dash.trash.fra": "Wordt over {n} dagen verwijderd",
+  "dash.trash.domani": "Wordt morgen verwijderd",
+  "dash.trash.oggi": "Wordt vandaag verwijderd",
 };
