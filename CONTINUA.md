@@ -7,6 +7,123 @@
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+> ⚠️ **AGGIORNATA IL 7/8 (voce 32).** `en.ts` non contiene più tutte le chiavi:
+> sei gruppi sono usciti in `en-<gruppo>.ts` (accesso, account, social,
+> dashboard, collaborazione, bacheche). Gli altri 31 dizionari le devono avere
+> **tutte** lo stesso — quello non cambia, ed è quel che regge le traduzioni —
+> ma se la chiave nuova appartiene a una superficie già estratta va nel SUO
+> file, non in `en.ts`, e la superficie deve chiamare
+> `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
+> pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
+> estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+---
+
+## 7 agosto 2026 (dodicesimo blocco) - voce 32: il dizionario si spezza, e il tetto scende
+
+Marco: «fai la 32». Poi, a lavoro finito: «aspetta che l'altra sessione
+committi, poi aggiorna le roadmap».
+
+### Che cos'era la voce 32, e qual era il criterio
+
+`src/lib/i18n/en.ts` è l'unico dei 32 dizionari che sta nel pacchetto iniziale:
+è il fallback **sincrono** di `t()`, quindi non si può caricare pigramente come
+gli altri 31. Ogni chiave che vive lì la paga **ogni pagina** — la home, i
+prezzi, il blog, le nove pagine di marketing — non solo l'editor. Il file era
+arrivato a 99.608 byte, e per tre giorni di fila era stato lui a far alzare il
+tetto del budget dell'editor.
+
+Il criterio non l'ho scelto io: era già scritto nella voce. «La prova non è
+"compila": è che il numero del budget **scenda**, e che il tetto scenda con lui.»
+
+### I numeri, misurati
+
+| | prima | dopo |
+|---|---|---|
+| `en.ts` | 99.608 B (1880 chiavi) | **79.342 B** (1506) |
+| pacchetto iniziale editor | 418.996 B | **408.163 B** |
+| **tetto** del budget | 423.500 B | **410.500 B** |
+| peso totale per aprire l'editor | 1.680.859 B | **1.670.144 B** |
+| tetto sul peso totale | 1.694.000 B | **1.673.000 B** |
+
+Sei gruppi fuori, 295 chiavi: `auth`, `account`, `social`, `dash`, `collab`,
+`board`. Il tetto è sceso **due volte** e non è mai stato alzato.
+
+### Le cose che non erano nel piano
+
+**`src/app/error.tsx` bloccava tutto.** È il confine d'errore di *tutte* le
+rotte, editor compreso, e come sottotitolo scriveva `t("auth.error.generic")`:
+la stringa della schermata di accesso, prestata a una pagina che con l'accesso
+non c'entra. Finché stava lì il prefisso `auth.` viaggiava nel pacchetto di ogni
+pagina, e far uscire il gruppo non serviva a niente. Ora ha la sua
+(`toast.errorRetry`), che è la cosa giusta a prescindere dai byte.
+
+**Il cancello leggeva i commenti — settima volta che quella trappola costa.**
+Estraendo `auth.*` sono usciti rossi tre file che non usano **nessuna** chiave:
+due nominano un file (`auth.config.ts`, `auth.ts`) e il terzo è il commento che
+spiega perché la chiave è stata tolta. Rossi che si potevano chiudere solo
+censurando i commenti. Ora si tolgono i blocchi `/* */` e le righe che
+*iniziano* con `//` — solo quelle, perché tagliare da un `//` a metà riga
+mangerebbe le URL e con loro il codice che segue.
+
+**E ragionava per prefisso, cosa che rendeva impossibile il pezzo grosso.** I
+gruppi rimasti sono grossi proprio perché l'editor ne usa qualche chiave: di
+`social` ne usa **2 su 93**, di `dash` **3 su 139**. Farli uscire interi e
+registrarli nell'editor avrebbe rimesso dentro tutto. La cosa giusta è lasciare
+in `en.ts` le poche chiavi dell'editor e far uscire le altre — ma un controllo
+per prefisso accusava l'editor di non registrare un pezzo di cui non usa niente.
+Ora confronta le **chiavi esatte**, e tiene la regola del prefisso solo per le
+chiavi costruite a runtime (`` `dash.preset.${id}` ``), dove nessuna analisi
+statica può sapere quale finisce in `t()`.
+
+**La mia prima sonda era rotta, e l'avevo già riportata come misura.** Per
+verificare che le chiavi fossero uscite dal pacchetto leggevo
+`app-build-manifest.json` (17 chunk); il budget somma
+`page_client-reference-manifest.js` (46). Rispondeva «✔ fuori» a tutto — anche
+a una chiave **mai uscita** da `en.ts`. Col set giusto: `auth`, `account`,
+`social` e `collab` sono fuori, `dash` e `board` **sono ancora dentro** quel
+conteggio, perché le loro superfici compaiono nel manifesto della rotta editor.
+Sono rimaste fuori da `en.ts` lo stesso, ed è per quello che non le ho rimesse.
+⚠️ **Una sonda che risponde "assente" a tutto non è una buona notizia: è il
+sintomo di una misura rotta.** Si valida sempre con un caso atteso positivo.
+
+### Cosa è nato per non ripetere il lavoro a mano
+
+`e2e/smoke-i18n-estratti.mjs`. Apre in browser ogni superficie estratta e cerca
+le chiavi grezze — il difetto peggiore di questo lavoro, e l'unico che il
+cancello non può vedere, perché dipende dall'ordine di esecuzione. **L'elenco
+dei gruppi si deriva da `src/lib/i18n/en-*.ts`**: un'estrazione futura senza una
+pagina dove guardarla diventa rossa e chiede dove guardare.
+
+Ha già trovato due buchi suoi. `/account` era l'unico gruppo estratto senza una
+pagina apribile da una prova (sta dietro `useSession()`) — da lì
+`src/app/dev/account-preview/page.tsx`. E `/dev/collaboration-preview` ha un
+segmento dinamico: da solo è 404. In tutti e due i casi il controllo sulle
+chiavi grezze **passava**, perché su una pagina vuota non c'è niente da
+leggere — ed è la ragione per cui accanto c'è sempre la misura dei caratteri.
+
+### Cosa resta della voce 32
+
+**37.891 byte** in gruppi che l'editor non usa, ma è una coda lunga: il più
+grosso è `quest` (3.921 B), intrecciato con `lib/quest.ts` che costruisce le
+chiavi a runtime ed è importato da tre moduli server, compresi gli attestati
+pubblici. Poi ~70 gruppi piccoli. Tutto il resto (`bc` 4.508, `props` 4.415,
+`hero` 3.561, `navbar` 3.529, `ai`, `diagram`, `stamp`, `settings`) è **roba
+dell'editor**: non si sposta, si può solo caricare pigramente.
+
+⚠️ **E c'è una pista che vale più di tutta la coda rimasta**: il manifesto della
+rotta editor contiene `dashboard-client`, `dashboard-header`,
+`templates-section` e `projects-section`, e **nessun file dell'editor le
+importa** — verificato risalendo gli import e il layout radice. Se l'editor
+scarica davvero mezza dashboard, lì c'è più peso che in tutte le estrazioni che
+restano. Non l'ho inseguita perché non è questa voce; è scritta nel budget.
+
+### Verifiche
+
+`tsc` pulito · `npm run check` (solo `CRON_SECRET` rosso, ed è lavoro dell'altra
+sessione) · budget verdi coi tetti nuovi, su build senza `NEXT_PUBLIC_E2E` come
+fa la CI · gruppi e2e `core` (21 verdi) e `smoke` (62) · controlli GitHub verdi
+su tutti e cinque i job del commit `6d8bd06`.
 
 ---
 

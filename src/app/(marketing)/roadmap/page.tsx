@@ -501,7 +501,15 @@ const autonomous = [
   // ⚠️ IL COMMENTO CHE STAVA QUI PARLAVA DI GOOGLE ANALYTICS, consegnato il 3/8
   // sera: la voce e' uscita e il commento e' rimasto sopra quella del
   // dizionario, dove sembrava descrivere lei. Tolto il 4/8.
-  "Alleggerire il dizionario delle lingue: oggi ogni pagina scarica tutte le traduzioni del sito, anche quelle che non le servono. E' il dizionario che rallenta l'apertura dell'editor, ed e' il primo lavoro in coda",
+  // ⚠️ 7/8: riscritta perche' diceva «e' il primo lavoro in coda» e un quinto
+  // del lavoro e' stato fatto. Detta a chi USA il prodotto: non gli interessa
+  // quale file abbiamo spezzato.
+  // ⚠️ E SENZA BYTE. Questa pagina non ha mai citato il peso del NOSTRO codice:
+  // le uniche grandezze che compaiono in 876 righe sono quattro, e riguardano
+  // tutte i file di chi legge (12 MB → 800 kB, 500 MB, 16 MB, «circa il 30% in
+  // meno»). Un numero sul nostro dizionario qui dentro sarebbe la prima
+  // eccezione, e parlerebbe a noi invece che a lui.
+  "Alleggerire il dizionario delle lingue: ogni pagina scarica tutte le traduzioni del sito, anche quelle che non le servono, ed e' il dizionario che rallenta l'apertura dell'editor. Ci stiamo lavorando adesso: circa un quinto e' gia' uscito — sei sezioni che l'editor non mostra mai — e l'editor si apre piu' in fretta di prima. Restano i pezzi piccoli",
   // ── 4/8: le due voci trovate rileggendo tutto ────────────────────────────
   // Detta a chi legge, non a chi sviluppa: la prima e' una frase nostra che
   // oggi non e' vera, e dirlo qui prima che la scopra qualcun altro e' l'unico
