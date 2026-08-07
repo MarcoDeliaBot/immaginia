@@ -365,6 +365,16 @@ export const ProjectsView = (props: ProjectsViewProps) => {
       <p
         className="text-[12.5px] leading-[1.4] font-medium text-amber-700"
         data-testid="conto-cestino"
+        // ⚠️ IL NUMERO ANCHE COME ATTRIBUTO, e non e' ridondanza (7/8).
+        // La prima versione della prova leggeva il TESTO e cercava «si cancella
+        // fra N giorni»: verde qui, ROSSA IN CI — sul runner il browser e'
+        // inglese, il dizionario carica «Deleted in 60 days», e l'asserzione
+        // non trovava niente. La funzione era giusta; la prova era agganciata a
+        // una parola tradotta. E' esattamente la trappola del 27/7 con
+        // `aria-label="menu"`, scritta in CLAUDE.md e ripetuta lo stesso.
+        // Il testo resta per le persone; il numero, che e' la cosa che una
+        // prova deve misurare, vive qui e non cambia con la lingua.
+        data-giorni={giorni}
       >
         {giorni === 0
           ? t("dash.trash.oggi")

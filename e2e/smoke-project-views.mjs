@@ -191,12 +191,19 @@ try {
   await pg.click('[data-testid="tab-trash"]');
   await pg.waitForSelector('[data-testid="conto-cestino"]', { timeout: 10_000 });
 
+  // ⚠️ SI LEGGE L'ATTRIBUTO, NON IL TESTO (corretto il 7/8, main era rosso).
+  // La prima versione cercava «si cancella fra N giorni» nel testo: verde in
+  // locale e ROSSA IN CI, perche' sul runner il browser e' inglese e la scheda
+  // diceva «Deleted in 60 days». La funzione era giusta, la prova no — la
+  // stessa trappola del 27/7, scritta in CLAUDE.md e ripetuta lo stesso.
   const conto = (await pg.textContent('[data-testid="conto-cestino"]'))?.trim() ?? "";
-  check(
-    /si cancella (fra \d+ giorni|domani|oggi)/i.test(conto),
-    `la scheda nel cestino dice quando sparisce («${conto}»)`,
+  const giorni = Number(
+    await pg.getAttribute('[data-testid="conto-cestino"]', "data-giorni"),
   );
-  const giorni = Number(conto.match(/fra (\d+) giorni/i)?.[1] ?? 0);
+  check(
+    Number.isInteger(giorni),
+    `la scheda nel cestino dichiara quanti giorni mancano («${conto}» → ${giorni})`,
+  );
   check(
     giorni > 0 && giorni <= 60,
     `un progetto buttato un ANNO fa ha ancora tempo: il conto parte dall'avviso, non dalla cancellazione (${giorni} giorni)`,
