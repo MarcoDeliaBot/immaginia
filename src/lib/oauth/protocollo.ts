@@ -36,7 +36,16 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
  * Se un giorno servisse di più, si allarga QUI e in nessun altro posto: chi
  * concede legge questo elenco, chi verifica legge questo elenco.
  */
-export const AMBITI_OAUTH = ["projects:read", "projects:write"] as const;
+// ⚠️ `assets:write` E' ENTRATO IL 7/8, E NON E' UN ALLARGAMENTO DISTRATTO.
+// Senza, il giro OAuth si sarebbe ROTTO nello stesso commit che lo ha creato:
+// `immaginia_create_complete_project` — lo strumento predefinito di ChatGPT —
+// carica immagini, e da oggi quella parte pretende `assets:write`. Un client
+// OAuth ha `projects:write` e puo' gia' creare progetti: caricare le immagini
+// che ci vanno dentro e' lo stesso gesto, non un potere nuovo. Resta un ambito
+// A PARTE perche' un token PAT possa essere fatto senza — creare un foglio non
+// costa niente, caricare file occupa spazio che si paga — e perche' il cliente
+// debba comunque CHIEDERLO, e la persona lo veda scritto nel consenso.
+export const AMBITI_OAUTH = ["projects:read", "projects:write", "assets:write"] as const;
 export type AmbitoOauth = (typeof AMBITI_OAUTH)[number];
 
 /** L'ambito concesso quando il client non ne chiede nessuno in particolare. */

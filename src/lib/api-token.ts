@@ -26,6 +26,14 @@ export const API_TOKEN_SCOPES = [
   "projects:read",
   "projects:write",
   "commands:write",
+  // ── GLI ASSET (issue #3, 7/8) ──
+  // Serve solo alle chiamate che caricano DAVVERO delle immagini
+  // (`/projects/completo` con `asset`). Separato da `projects:write`
+  // perche' sono due poteri diversi: creare un foglio non costa niente,
+  // caricare file occupa spazio che si paga. ⚠️ I token creati prima di
+  // oggi NON ce l'hanno — gli scope si congelano alla creazione — e per
+  // questo la rotta lo pretende soltanto quando gli asset ci sono.
+  "assets:write",
   // ── I TICKET (31/7, voce 19) ──
   // Due ambiti distinti, e la distinzione e' il punto: `tickets:read` fa
   // leggere le conversazioni, `tickets:draft` fa scrivere BOZZE. Non esiste un

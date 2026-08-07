@@ -2622,8 +2622,6 @@ const CODA_CANONICA = [
   // 7/8: trovata rimisurando i criteri della issue #3 prima di chiuderla su
   // richiesta di Marco. La issue resta aperta con altri tre pezzi; questo
   // e' il solo che possa gia' fare danno, perche' il MCP remoto e' vivo.
-  { voce: 81, nome: "i retry dell'assistente non duplicano", stato: "retry di un assistente non devono creare progetti doppi", pubblica: null },
-  { voce: 80, nome: "prove agganciate a parole tradotte", stato: "si agganciano a parole tradotte", pubblica: null },
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
@@ -2934,6 +2932,8 @@ for (const voce of CODA_CANONICA) {
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
   { nome: "visibilita' sugli LLM (7/8)", frase: "sugli LLM ha una voce propria" },
+  { nome: "prove agganciate a parole tradotte (7/8)", frase: "si agganciano a parole tradotte" },
+  { nome: "retry non duplicano (7/8)", frase: "retry di un assistente non devono creare progetti doppi" },
   { nome: "le immagini generate restano tue (7/8)", frase: "Le immagini generate restano tue" },
   { nome: "stato di elaborazione sulle immagini (7/8)", frase: "Stato di elaborazione sulle immagini" },
   { nome: "un ticket avvisa per mail (7/8)", frase: "Un ticket avvisa per mail" },

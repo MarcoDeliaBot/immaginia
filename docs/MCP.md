@@ -78,7 +78,28 @@ token deve avere: senza, la rotta risponde `403 insufficient_scope`.
 | `immaginia_list_projects` | `projects:read` | elenca i progetti posseduti dall’account |
 | `immaginia_create_project` | `projects:write` | crea un progetto vuoto (nome e misure) |
 | `immaginia_create_complete_project` | `projects:write` | **strumento predefinito per una richiesta creativa, anche quando è soltanto una frase nominale**. Accetta il solo campo `brief`; il server deriva nome, formato 1080×1350, palette, testi e composizione e salva elementi separati e modificabili. **20 chiamate all’ora.** Il proprietario è sempre chi possiede il token |
+| `immaginia_duplicate_project` | `projects:write` | **copia un progetto tuo** in uno nuovo, con contenuto, misure e livelli. La copia nasce sempre come progetto normale, **mai come modello pubblicato**: ereditare la pubblicazione metterebbe in vetrina una copia che nessuno ha ancora guardato. **50 all'ora.** Un id che non è tuo risponde `404` e non `403`, perché dire «non è tuo» confermerebbe che quell'id esiste |
 | `immaginia_inspect_project` | `projects:read` | restituisce pagine e oggetti in forma limitata |
+
+### `idempotencyKey`: ritentare senza creare doppioni (7/8)
+
+I tre strumenti che **creano** — `create_project`, `create_complete_project` e
+`duplicate_project` — accettano un campo facoltativo `idempotencyKey`: un id
+scelto da chi chiama.
+
+**A che serve.** Se una risposta si perde — rete lenta, timeout, processo
+riavviato — la libreria del client **rifà la chiamata**: è il comportamento
+normale, non l'eccezione. Senza chiave nasce un secondo progetto identico.
+Con la chiave, la seconda chiamata **non crea niente** e restituisce la
+risposta della prima, con l'intestazione `X-Idempotent-Replay: true`.
+
+Se due chiamate con la stessa chiave partono insieme, la seconda riceve
+**`409 idempotency-in-progress`** con `Retry-After`: vuol dire «la sto
+servendo adesso», e basta riprovare fra un attimo.
+
+⚠️ **Vale la pena soprattutto su `create_complete_project`**, che carica gli
+asset *prima* di scrivere il progetto: lì un ritentativo senza chiave non
+duplica solo una riga, ricarica anche tutte le immagini — e lo spazio si paga.
 
 ⚠️ **`create_complete_project` restituisce `saltati`: va sempre letto.** Se un
 livello non è stato disegnato compare lì. Tacere e consegnare un progetto con
@@ -174,15 +195,25 @@ Se un comando fallisce, l’intero lotto viene ripristinato.
 
 ## Ambiti dei token
 
-Otto, definiti in `src/lib/api-token.ts`. Si assegnano al momento della
-creazione e non si possono allargare dopo.
+**Nove**, definiti in `src/lib/api-token.ts`. Si assegnano al momento della
+creazione e **non si possono allargare dopo**: un token porta per sempre gli
+ambiti che aveva il giorno in cui è nato.
 
-`projects:read` · `projects:write` · `commands:write` · `tickets:read` ·
-`tickets:draft` · `users:read` · `users:propose` · `moderation:propose`
+`projects:read` · `projects:write` · `assets:write` · `commands:write` ·
+`tickets:read` · `tickets:draft` · `users:read` · `users:propose` ·
+`moderation:propose`
 
 ⚠️ **I token emessi prima del 31 luglio 2026 non hanno `projects:write`**: se
 `immaginia_create_project` o `immaginia_create_complete_project` rispondono
 `insufficient_scope`, il token va rifatto — non è un difetto del server.
+
+⚠️ **`assets:write` è nato il 7 agosto 2026, e si pretende SOLO quando ci sono
+davvero delle immagini da caricare.** Non è una mezza misura: è l'unico modo di
+introdurre un permesso nuovo senza spegnere i token già emessi. Chi crea
+progetti *senza* immagini continua a lavorare con un token vecchio; chi ne
+carica riceve `403 scope-mancante` con scritto che va rigenerato. Separato da
+`projects:write` perché sono due poteri diversi — creare un foglio non costa
+niente, caricare file occupa spazio che si paga.
 
 Tre cose che **nessun ambito permette**, e non è una dimenticanza:
 

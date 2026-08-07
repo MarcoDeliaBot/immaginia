@@ -74,6 +74,8 @@ export const LATO_MAX = 8_000;
 /** Richiesta minima dell'app: il server decide tutto il resto. */
 export const progettoDaBriefSchema = z.object({
   brief: z.string().trim().min(1).max(500),
+  /** Vedi `progettoCompletoSchema`: la stessa protezione sulle due strade. */
+  idempotencyKey: z.string().trim().min(1).max(200).optional(),
 }).strict();
 
 /** `#rgb`, `#rrggbb`, `#rrggbbaa` o `transparent`. Niente `red`, niente `rgb()`. */
@@ -292,6 +294,9 @@ export const progettoCompletoSchema = z
     larghezza: z.number().int().min(LATO_MIN).max(LATO_MAX),
     altezza: z.number().int().min(LATO_MIN).max(LATO_MAX),
     template: z.boolean().optional(),
+    /** Il tuo id per questa richiesta: mandarla due volte non crea due
+     *  progetti, restituisce il primo. Vedi la voce 81 (7/8). */
+    idempotencyKey: z.string().trim().min(1).max(200).optional(),
     sfondo: colore.optional(),
     asset: z.array(assetSchema).max(MAX_ASSET).optional(),
     /** I livelli della prima pagina. Resta il modo più semplice di dire

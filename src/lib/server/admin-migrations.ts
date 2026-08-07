@@ -72,6 +72,7 @@ export const MIGRATED_TABLES = [
   "roadmap_vote",
   "piano_assegnato",
   "immagine_generata",
+  "mcp_idempotenza",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -754,6 +755,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v37();
   await v38();
   await v39();
+  await v40();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1242,5 +1244,41 @@ const v39 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "immagine_generata_user_idx"
     ON "immagine_generata" ("userId", "createdAt" DESC)
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v40 - I RETRY DI UN ASSISTENTE NON CREANO DOPPIONI (voce 81, 7/8)
+//
+// Un client che non riceve risposta in tempo **rifa' la chiamata**: e' il
+// comportamento normale di ogni libreria HTTP, non l'eccezione. Senza una
+// memoria delle richieste gia' servite, ogni ritentativo su
+// `immaginia_create_project` crea un progetto in piu' — e chi guarda la
+// dashboard vede tre copie dello stesso lavoro senza sapere perche'.
+//
+// La chiave e' scelta da CHI CHIAMA (`idempotencyKey`), non da noi: solo il
+// client sa che due richieste sono lo stesso gesto. La chiave e' unica **per
+// utente**, non globale: due persone possono usare "abc" senza scontrarsi.
+//
+// `risultato` resta NULL finche' il lavoro e' in corso, e questo e' il pezzo
+// che conta: distingue «gia' fatto, ecco la risposta» da «lo sto facendo
+// adesso, riprova fra un attimo». Senza quella distinzione due chiamate
+// simultanee finirebbero per crearne due lo stesso.
+// ─────────────────────────────────────────────────────────────────────────────
+const v40 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "mcp_idempotenza" (
+      "userId" text NOT NULL,
+      "chiave" text NOT NULL,
+      "operazione" text NOT NULL,
+      "risultato" text,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("userId", "chiave")
+    )
+  `);
+  // Serve a ripulire le prenotazioni vecchie senza scandire tutta la tabella.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "mcp_idempotenza_eta_idx"
+    ON "mcp_idempotenza" ("createdAt")
   `);
 };

@@ -67,7 +67,11 @@ test("remote MCP exposes the complete Immaginia tool catalogue", async () => {
   assert.equal(response.status, 200);
   const payload = await response.json();
   const names = payload.result.tools.map((tool: { name: string }) => tool.name);
-  assert.equal(names.length, 13);
+  // 14 dal 7/8: e' entrato `immaginia_duplicate_project` (issue #3). Il numero
+  // e' scritto a mano apposta — se un giorno ne comparisse uno che nessuno ha
+  // aggiunto di proposito, questa riga lo direbbe.
+  assert.equal(names.length, 14);
   assert.ok(names.includes("immaginia_create_complete_project"));
+  assert.ok(names.includes("immaginia_duplicate_project"));
   assert.ok(names.includes("immaginia_inspect_project"));
 });

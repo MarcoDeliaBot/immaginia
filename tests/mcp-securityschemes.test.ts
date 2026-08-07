@@ -31,8 +31,9 @@ const mappa = AMBITO_DEI_TOOL as Record<string, string | null>;
 const nomi = Object.keys(mappa);
 
 describe("la mappa degli ambiti copre gli strumenti veri", () => {
-  it("ci sono tutti e tredici", () => {
-    assert.equal(nomi.length, 13);
+  it("ci sono tutti e quattordici", () => {
+    // 14 dal 7/8: `immaginia_duplicate_project` (issue #3).
+    assert.equal(nomi.length, 14);
   });
 
   it("⚠️ ogni ambito nominato esiste davvero fra quelli dell'API", () => {
@@ -163,7 +164,14 @@ describe("⚠️ e la catena intera, misurata sulla rotta vera", () => {
       result?: { tools?: { name: string; _meta?: { securitySchemes?: unknown } }[] };
     };
     const tools = corpo.result?.tools ?? [];
-    assert.equal(tools.length, 13);
+    // 14 dal 7/8: `immaginia_duplicate_project` (issue #3). Il numero resta
+    // scritto a mano perche' e' il suo mestiere — uno strumento comparso senza
+    // che nessuno l'abbia aggiunto di proposito lo dice questa riga.
+    assert.equal(tools.length, 14);
+    const duplicare = tools.find((t) => t.name === "immaginia_duplicate_project");
+    assert.deepEqual(duplicare?._meta?.securitySchemes, [
+      { type: "oauth2", scopes: ["projects:write"] },
+    ]);
     const creare = tools.find((t) => t.name === "immaginia_create_complete_project");
     assert.deepEqual(creare?._meta?.securitySchemes, [
       { type: "oauth2", scopes: ["projects:write"] },

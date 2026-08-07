@@ -129,6 +129,7 @@ try {
     "immaginia_create_complete_project",
     "immaginia_create_project",
     "immaginia_draft_ticket_reply",
+    "immaginia_duplicate_project",
     "immaginia_inspect_project",
     "immaginia_list_projects",
     "immaginia_list_tickets",
@@ -139,12 +140,34 @@ try {
   ];
   check(
     JSON.stringify([...names].sort()) === JSON.stringify(ATTESI),
-    `il server espone esattamente i tredici strumenti previsti (${[...names].sort().join(", ")})`,
+    `il server espone esattamente i quattordici strumenti previsti (${[...names].sort().join(", ")})`,
   );
   check(names.includes("immaginia_apply_commands"), "lo strumento per i comandi è disponibile");
   check(
     listed.tools.every((tool) => tool.inputSchema?.additionalProperties === false),
     "gli input MCP rifiutano proprietà non dichiarate",
+  );
+
+  // ── OGNI STRUMENTO CHE CREA OFFRE DI RITENTARE SENZA DOPPIONI (voce 81) ──
+  // ⚠️ L'elenco si DERIVA dai nomi, non si scrive a mano: uno strumento nuovo
+  // che crea qualcosa entra da solo in questo controllo, e se si dimentica la
+  // chiave lo dice. Scritto a mano, il prossimo `immaginia_create_qualcosa`
+  // nascerebbe senza protezione e nessuno se ne accorgerebbe.
+  const creano = listed.tools.filter((t) => /_create_|_duplicate_/.test(t.name));
+  const senzaChiave = creano
+    .filter((t) => !("idempotencyKey" in (t.inputSchema?.properties ?? {})))
+    .map((t) => t.name);
+  check(
+    creano.length >= 3 && senzaChiave.length === 0,
+    `ogni strumento che crea accetta idempotencyKey (${creano.length} controllati${senzaChiave.length ? ", senza: " + senzaChiave.join(", ") : ""})`,
+  );
+  // E la descrizione deve dire A COSA SERVE: un assistente non sa cosa sia
+  // un'«idempotency key», sa cosa sia «ritentare senza creare due progetti».
+  check(
+    creano.every((t) =>
+      /retry|retries/i.test(t.inputSchema?.properties?.idempotencyKey?.description ?? ""),
+    ),
+    "e la spiega in termini di ritentativo, non col nome tecnico",
   );
 
   const toolCompleto = listed.tools.find((tool) => tool.name === "immaginia_create_complete_project");

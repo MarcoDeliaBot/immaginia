@@ -21,6 +21,9 @@ describe("gli ambiti di un token", () => {
     // nessuno lo fa distrattamente. Il 31/7 questa prova e' diventata rossa
     // aggiungendo i due dei ticket — ed e' esattamente il suo mestiere.
     assert.deepEqual([...API_TOKEN_SCOPES].sort(), [
+      // `assets:write` dal 7/8 (issue #3): serve solo alle chiamate che
+      // caricano davvero delle immagini.
+      "assets:write",
       "commands:write",
       "moderation:propose",
       "projects:read",

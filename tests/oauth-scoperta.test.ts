@@ -115,7 +115,7 @@ describe("il challenge sul 401 e sul 403", () => {
   });
 
   it("porta lo `scope`, che è come ChatGPT spiega alla persona cosa concede", () => {
-    assert.match(sfidaAutenticazione(), /scope="projects:read projects:write"/);
+    assert.match(sfidaAutenticazione(), /scope="projects:read projects:write assets:write"/);
   });
 
   it("⚠️ `offline_access` non entra MAI nel challenge", () => {

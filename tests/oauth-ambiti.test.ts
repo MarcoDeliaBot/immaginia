@@ -35,8 +35,14 @@ describe("gli ambiti OAuth non possono superare quelli dell'API", () => {
     }
   });
 
-  it("sono esattamente i due chiesti, e nessun altro", () => {
-    assert.deepEqual([...AMBITI_OAUTH], ["projects:read", "projects:write"]);
+  it("sono esattamente i tre chiesti, e nessun altro", () => {
+    // `assets:write` dal 7/8: senza, lo strumento predefinito di ChatGPT non
+    // avrebbe piu' potuto caricare le immagini di un progetto completo — cioe'
+    // il giro OAuth si sarebbe rotto nello stesso commit che lo completava.
+    assert.deepEqual(
+      [...AMBITI_OAUTH],
+      ["projects:read", "projects:write", "assets:write"],
+    );
   });
 
   it("⚠️ niente ticket, utenti, moderazione o comandi: quelli restano ai PAT", () => {

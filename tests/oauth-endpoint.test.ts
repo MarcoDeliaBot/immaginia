@@ -171,7 +171,7 @@ test("⚠️ /mcp senza credenziali dice DOVE trovare l'authorization server", a
   assert.equal(r.status, 401);
   const sfida = r.headers.get("www-authenticate") ?? "";
   assert.match(sfida, /resource_metadata="https:\/\/www\.immaginia\.com\/\.well-known\/oauth-protected-resource\/mcp"/);
-  assert.match(sfida, /scope="projects:read projects:write"/);
+  assert.match(sfida, /scope="projects:read projects:write assets:write"/);
   await senzaSegreti(r, "mcp/401");
 });
 

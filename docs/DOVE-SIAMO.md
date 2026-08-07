@@ -8,7 +8,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-07 · **49 voci aperte**
+> Aggiornato: 2026-08-07 · **47 voci aperte**
 
 ---
 
@@ -27,47 +27,45 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 6 | **32** | **🔴 Spezzare src/lib/i18n/en.ts** |
 | 7 | **62** | **Effetti veri sul testo** |
 | 8 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
-| 9 | **80** | **Dieci prove si agganciano a parole tradotte** |
-| 10 | **81** | **I retry di un assistente non devono creare progetti doppi** |
-| 11 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
-| 12 | **63** | **Core Web Vitals veri del sito vivo** |
-| 13 | **39** | **Upscale V2** |
-| 14 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 15 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 16 | **64** | **L'OCR riconosce anche il font originale** |
-| 17 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 18 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 19 | **56** | **Carta e griglie stampabili** |
-| 20 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 21 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 22 | **9** | **SDK plugin interno** |
-| 23 | **15** | **Hero: modelli professionali** |
-| 24 | **4** | **Reel automatici** |
-| 25 | **12** | **Hero: generazione AI con i livelli separati** |
-| 26 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 27 | **35** | **Ricompense che si sentono** |
-| 28 | **36** | **Contatti fra chi crea e chi cerca** |
-| 29 | **41** | **Confronto visuale fra versioni** |
-| 30 | **43** | **Diagrammi: il testo dentro la forma** |
-| 31 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 32 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 33 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 34 | **25b** | **page_content non ha una dimensione lingua** |
-| 35 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 36 | **38** | **Feed con qualità e diversità** |
-| 37 | **10** | **Adapter distribuito del rate-limit** |
-| 38 | **37** | **Font gratuiti in crescita** |
-| 39 | **44** | **Le sezioni storiche della homepage** |
-| 40 | **46** | **Valutare WebCodecs** |
-| 41 | **42** | **Sesto split** |
-| 42 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 43 | **26** | **Prezzi per mercato** |
-| 44 | **22** | **Anima una foto: da immagine ferma a video** |
-| 45 | **72** | **La fustella 3D si progetta e si stampa** |
-| 46 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 47 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 48 | **75** | **Progetti smette di duplicare il link di Home** |
-| 49 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 9 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
+| 10 | **63** | **Core Web Vitals veri del sito vivo** |
+| 11 | **39** | **Upscale V2** |
+| 12 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 13 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 14 | **64** | **L'OCR riconosce anche il font originale** |
+| 15 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 16 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 17 | **56** | **Carta e griglie stampabili** |
+| 18 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 19 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 20 | **9** | **SDK plugin interno** |
+| 21 | **15** | **Hero: modelli professionali** |
+| 22 | **4** | **Reel automatici** |
+| 23 | **12** | **Hero: generazione AI con i livelli separati** |
+| 24 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 25 | **35** | **Ricompense che si sentono** |
+| 26 | **36** | **Contatti fra chi crea e chi cerca** |
+| 27 | **41** | **Confronto visuale fra versioni** |
+| 28 | **43** | **Diagrammi: il testo dentro la forma** |
+| 29 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 30 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 31 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 32 | **25b** | **page_content non ha una dimensione lingua** |
+| 33 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 34 | **38** | **Feed con qualità e diversità** |
+| 35 | **10** | **Adapter distribuito del rate-limit** |
+| 36 | **37** | **Font gratuiti in crescita** |
+| 37 | **44** | **Le sezioni storiche della homepage** |
+| 38 | **46** | **Valutare WebCodecs** |
+| 39 | **42** | **Sesto split** |
+| 40 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 41 | **26** | **Prezzi per mercato** |
+| 42 | **22** | **Anima una foto: da immagine ferma a video** |
+| 43 | **72** | **La fustella 3D si progetta e si stampa** |
+| 44 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 45 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 46 | **75** | **Progetti smette di duplicare il link di Home** |
+| 47 | **76** | **I prezzi vecchi escono da _landing.html** |
 
 ### Perché stanno in quest'ordine
 
@@ -87,13 +85,13 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 **8. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Oggi il cestino non si svuota mai: un progetto cancellato resta in banca dati per sempre, e lo spazio cresce con ogni ripensamento. Marco ha chiesto la regola e l'automatismo. ⛔ Il lavoro non è la cancellazione: è dirlo prima. Cancellare i dati di qualcuno a scadenza senza che lui lo sappia è una perdita a sorpresa, non una pulizia — quindi prima il conto alla rovescia visibile sulla scheda nel cestino e la riga nei termini, poi il lavoro che cancella. E il conto parte da quando l'avviso è online, non da quando il progetto è stato buttato
 
-**9. Dieci prove si agganciano a parole tradotte** *(voce 80)* — ⚠️ Verdi per fortuna, non per progetto: 10 file, 15 occorrenze. Uno di loro ha reso rosso main il 7/8. Prima si sganciano, poi nasce il controllo che rende impossibile ricascarci — l'ordine non si inverte, perche' il controllo nascerebbe rosso
+**9. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
 
-**10. I retry di un assistente non devono creare progetti doppi** *(voce 81)* — ⚠️ Il MCP remoto e' VIVO e idempotencyKey ha zero occorrenze: un assistente che ritenta — cosa che i client fanno di mestiere — crea due o tre progetti identici. Piccola e ben delimitata; sta qui e non piu' in alto perche' oggi gli assistenti collegati sono pochissimi
+**10. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
 
-**11. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
+**11. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
 
-**12. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
+**12. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.

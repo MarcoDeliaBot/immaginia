@@ -223,6 +223,7 @@ export const AMBITO_DEI_TOOL = {
   immaginia_list_projects: "projects:read",
   immaginia_create_project: "projects:write",
   immaginia_create_complete_project: "projects:write",
+  immaginia_duplicate_project: "projects:write",
   immaginia_inspect_project: "projects:read",
   immaginia_command_status: "projects:read",
   immaginia_apply_commands: "commands:write",
@@ -294,6 +295,19 @@ registra(server,
         .boolean()
         .optional()
         .describe("Create it as a reusable template instead of a normal project"),
+      // ── IDEMPOTENZA (voce 81, 7/8) ──
+      // Facoltativa, e la descrizione dice A COSA SERVE invece di nominarla:
+      // un assistente non sa cosa sia una «chiave di idempotenza», sa cosa sia
+      // «ritentare senza creare due progetti».
+      idempotencyKey: z
+        .string()
+        .trim()
+        .min(1)
+        .max(200)
+        .optional()
+        .describe(
+          "Your own id for this request. Sending it twice returns the first project instead of creating a second one — use it whenever you might retry.",
+        ),
     }).strict(),
     // Il `json` del documento NON e' un parametro: un assistente che scrive a
     // mano il JSON di Fabric produce fogli storti senza nessun errore. Si crea
@@ -302,6 +316,49 @@ registra(server,
   safeTool(async (input) =>
     toolResult(
       await apiRequest("/projects", { method: "POST", body: JSON.stringify(input) }),
+    )),
+);
+
+// ── DUPLICARE UN PROGETTO (issue #3, 7/8) ───────────────────────────────────
+// La dashboard sa duplicare dal 24 luglio, l'assistente no: era uno dei criteri
+// di accettazione della issue #3 e mancava. E' il gesto piu' naturale di una
+// fabbrica di modelli — si parte da uno che funziona e si cambia il testo —
+// quindi senza, ogni variante andava ricostruita da capo.
+registra(server,
+  "immaginia_duplicate_project",
+  {
+    title: "Duplicate an Immaginia project",
+    description:
+      "Copy an existing project you own into a new one, keeping its content, size and layers. " +
+      "The copy is always a normal project, never a published template. " +
+      "Pass idempotencyKey to make retries safe: the same key always returns the same copy instead of creating another. " +
+      "Requires the projects:write scope. Rate limited to 50 duplications per hour per token.",
+    inputSchema: z.object({
+      projectId: z.string().min(1).max(64).describe("Id of the project to copy"),
+      name: z
+        .string()
+        .trim()
+        .min(1)
+        .max(200)
+        .optional()
+        .describe("Name for the copy. Defaults to «Copia di <original>»"),
+      idempotencyKey: z
+        .string()
+        .trim()
+        .min(1)
+        .max(200)
+        .optional()
+        .describe(
+          "Your own id for this request. Sending it twice returns the first copy instead of making a second one — use it whenever you might retry.",
+        ),
+    }).strict(),
+  },
+  safeTool(async ({ projectId, ...resto }) =>
+    toolResult(
+      await apiRequest(`/projects/${encodeURIComponent(projectId)}/duplica`, {
+        method: "POST",
+        body: JSON.stringify(resto),
+      }),
     )),
 );
 
@@ -324,6 +381,19 @@ registra(server,
     inputSchema: z.object({
       brief: z.string().trim().min(1).max(500).describe("The user's complete creative brief. A short topic or noun phrase is sufficient."),
       nome: z.string().trim().min(1).max(200).optional().describe("Optional project name override"),
+      // ── IDEMPOTENZA (voce 81, 7/8) ──
+      // Qui vale piu' che sulle altre: questa chiamata carica gli asset PRIMA
+      // di scrivere il progetto, quindi un ritentativo senza chiave non
+      // duplica solo una riga — ricarica anche le immagini, e lo spazio si paga.
+      idempotencyKey: z
+        .string()
+        .trim()
+        .min(1)
+        .max(200)
+        .optional()
+        .describe(
+          "Your own id for this request. Sending it twice returns the first project instead of creating a second one — use it whenever you might retry, especially with images attached.",
+        ),
       larghezza: z.number().int().min(50).max(8000).optional().describe("Optional canvas width in px"),
       altezza: z.number().int().min(50).max(8000).optional().describe("Optional canvas height in px"),
       template: z.boolean().optional().describe("Create as a reusable template"),

@@ -10,6 +10,74 @@
 
 ---
 
+## 7 agosto 2026 (decimo blocco) - voci 80 e 81 chiuse, issue #3 completata
+
+Marco: «procedi con la voce 80, voce 81 e Issue #3 fino al completamento. Non
+essere pigro. Finisci il lavoro».
+
+### ⚠️ IL NUMERO DELLA VOCE 80 ERA GONFIATO
+
+Diceva «dieci file, 15 occorrenze». Rimisurato riga per riga: **zero difetti
+veri**. Il rilevatore contava (a) le stringhe dentro il MESSAGGIO del `check` —
+che nessun browser legge — e (b) le frasi su superfici italiane scritte a mano,
+dove la stessa stringa esiste per caso anche nel dizionario: `/roadmap` non
+chiama mai `t()`, e il pannello Admin ha la sua mappa in `admin-types.ts:225`.
+
+Conseguenza: l'ordine «prima si sganciano, poi il controllo» che avevo scritto
+nella voce **era sbagliato**, ed era una conseguenza del numero sbagliato. Il
+cancello si poteva fare subito, e nasce verde.
+
+### 1 · `check-prove-tradotte.mjs`
+
+Cerca i **prefissi** delle stringhe italiane nei file di `e2e/` — prefissi
+perche' il difetto del 7/8 stava dentro un'espressione regolare, che la stringa
+intera non avrebbe trovato.
+
+Due soglie: 14 caratteri **e tre parole**. Con la sola lunghezza pescava
+«dimensione», «pubblicato», «ripristina»: diciassette segnalazioni, nessuna
+vera.
+
+Tre esclusioni dichiarate: il messaggio del `check` (virgolette **e apici
+inversi** — la prima versione scordava i secondi), le suite che forzano la
+lingua, e `AMMESSE` con il motivo obbligatorio.
+
+**Collaudato rimettendo il difetto vero di stamattina**: lo trova e lo nomina.
+
+### 2 · Idempotenza (voce 81)
+
+La decisione in `lib/idempotenza.ts`, con i **tre** casi — e il terzo e' quello
+che conta: «prenotata ma senza risultato» risponde `409 in-corso`, NON
+«procedi». Due chiamate simultanee altrimenti creerebbero due progetti.
+9 unitarie, collaudate invertendo proprio quel caso.
+
+Migrazione v40, `ON CONFLICT DO NOTHING` (una sola istruzione: fra un SELECT e
+un INSERT ci sta un'altra richiesta), prenotazione liberata se il lavoro
+fallisce.
+
+⚠️ Se il database non risponde **si procede lo stesso**: fra un doppione raro e
+un assistente che non crea piu' niente, il primo e' il danno minore.
+
+La prova **deriva** gli strumenti dai nomi invece di elencarli — e ha subito
+trovato che `create_complete_project` la chiave non ce l'aveva.
+
+### 3 · Issue #3
+
+`immaginia_duplicate_project` (404 e non 403 su un id altrui: dire «non e' tuo»
+confermerebbe che esiste), e `assets:write` preteso **solo quando ci sono
+davvero immagini**, perche' gli ambiti si congelano alla creazione del token.
+
+⚠️ **E il registro delle scritture C'ERA GIA'**: nove rotte su dodici chiamano
+`logActivity`. Il mio controllo cercava altri tre nomi e non quello. Sesta
+ricerca incompleta raccontata come misura, in un giorno solo.
+
+### Non provato
+
+Il giro *due chiamate vere → un progetto solo*: la suite remota usa un token
+finto e non tocca il database. Provato il ragionamento e la superficie. Stesso
+blocco della cancellazione del cestino — serve il ramo Neon.
+
+---
+
 ## 7 agosto 2026 (nono blocco) - voce 81: i retry non devono duplicare
 
 Marco, dopo la misura sulla issue #3: «mettila in coda come voce».

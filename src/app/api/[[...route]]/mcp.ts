@@ -306,6 +306,11 @@ const app = new Hono()
         // l'assistente crea il foglio e poi ci lavora con i comandi.
         json: z.string().min(2).max(3_000_000).optional(),
         template: z.boolean().optional(),
+        // ── IDEMPOTENZA (voce 81, 7/8) ──
+        // Facoltativa: chi non la manda si comporta come prima. Chi la manda
+        // ottiene la garanzia che due chiamate con la stessa chiave creino UN
+        // progetto solo — che e' cio' che serve a un client che ritenta.
+        idempotencyKey: z.string().trim().min(1).max(200).optional(),
       }),
     ),
     async (c) => {
@@ -319,6 +324,32 @@ const app = new Hono()
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
       }
       const corpo = c.req.valid("json");
+
+      // ── LA PRENOTAZIONE, PRIMA DI SCRIVERE (voce 81) ──
+      // Se la chiave e' gia' stata servita si RIPETE la risposta di allora,
+      // senza creare niente. Se qualcuno la sta servendo adesso si risponde
+      // 409: il client riprova fra un attimo e trova il risultato. La regola
+      // sta in `lib/idempotenza.ts`, provata con sei unitarie.
+      const { normalizzaChiave } = await import("@/lib/idempotenza");
+      const chiave = normalizzaChiave(corpo.idempotencyKey);
+      const idem = chiave
+        ? await import("@/lib/server/mcp-idempotenza")
+        : null;
+      if (chiave && idem) {
+        const esito = await idem.prenota(identity.userId, chiave, "project.create");
+        if (esito.decisione === "ripeti") {
+          // ⚠️ Stessa risposta di prima, e un'intestazione che lo DICE: senza,
+          // chi legge i log vede due creazioni riuscite e non capisce perche'
+          // il progetto e' uno solo.
+          c.header("X-Idempotent-Replay", "true");
+          return c.json(esito.risultato as Record<string, unknown>);
+        }
+        if (esito.decisione === "in-corso") {
+          c.header("Retry-After", "2");
+          return c.json({ error: "idempotency-in-progress", retryAfter: 2 }, 409);
+        }
+      }
+
       const adesso = new Date();
       const [creato] = await db
         .insert(projects)
@@ -336,9 +367,15 @@ const app = new Hono()
           updatedAt: adesso,
         })
         .returning({ id: projects.id });
-      if (!creato) return c.json({ error: "not-created" }, 500);
+      if (!creato) {
+        // Il lavoro e' fallito: la prenotazione si LIBERA, altrimenti quella
+        // chiave resterebbe bloccata per sempre su un lavoro che non sta
+        // facendo piu' nessuno.
+        if (chiave && idem) await idem.liberaPrenotazione(identity.userId, chiave);
+        return c.json({ error: "not-created" }, 500);
+      }
       logActivity(identity.userId, "mcp.project.create", creato.id);
-      return c.json({
+      const risposta = {
         data: {
           id: creato.id,
           name: corpo.name,
@@ -347,7 +384,128 @@ const app = new Hono()
           template: Boolean(corpo.template),
           url: `/editor/${creato.id}`,
         },
-      });
+      };
+      if (chiave && idem) {
+        await idem.registraRisultato(identity.userId, chiave, risposta);
+      }
+      return c.json(risposta);
+    },
+  )
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // DUPLICARE UN PROGETTO (issue #3, 7/8)
+  // ═══════════════════════════════════════════════════════════════════════════
+  //
+  // Era uno dei criteri di accettazione della issue #3, e mancava: la dashboard
+  // sa duplicare dal 24 luglio, l'assistente no. E' il gesto piu' naturale di
+  // una fabbrica di modelli — si parte da uno che funziona e si cambia il
+  // testo — quindi la sua assenza costringeva a ricostruire tutto da capo a
+  // ogni variante.
+  //
+  // ⚠️ SI COPIA SOLO CIO' CHE E' TUO. Il `WHERE` porta sempre l'`userId` del
+  // token: senza, chiunque abbia un token potrebbe duplicare il progetto di
+  // chiunque altro conoscendone l'id — e ritrovarselo in dashboard come suo.
+  //
+  // ⚠️ NON SI COPIA `isTemplate`. Un duplicato nasce come progetto normale:
+  // ereditare la pubblicazione come modello vorrebbe dire mettere in vetrina
+  // una copia che nessuno ha ancora guardato.
+  .post(
+    "/projects/:id/duplica",
+    zValidator("param", z.object({ id: z.string().min(1).max(64) })),
+    zValidator(
+      "json",
+      z
+        .object({
+          name: z.string().trim().min(1).max(200).optional(),
+          idempotencyKey: z.string().trim().min(1).max(200).optional(),
+        })
+        .optional(),
+    ),
+    async (c) => {
+      const identity = await bearerError(c, "projects:write");
+      if (identity instanceof Response) return identity;
+      // Stesso tetto della creazione: duplicare e' creare, e un ciclo andato
+      // storto riempie la dashboard alla stessa velocita'.
+      const limite = consumeRateLimit(`mcp:duplica:${identity.tokenId}`, 50, 3_600_000);
+      if (!limite.allowed) {
+        c.header("Retry-After", String(limite.retryAfter));
+        return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
+      }
+      const { id } = c.req.valid("param");
+      const corpo = c.req.valid("json") ?? {};
+
+      const { normalizzaChiave } = await import("@/lib/idempotenza");
+      const chiave = normalizzaChiave(corpo.idempotencyKey);
+      const idem = chiave ? await import("@/lib/server/mcp-idempotenza") : null;
+      if (chiave && idem) {
+        const esito = await idem.prenota(identity.userId, chiave, "project.duplicate");
+        if (esito.decisione === "ripeti") {
+          c.header("X-Idempotent-Replay", "true");
+          return c.json(esito.risultato as Record<string, unknown>);
+        }
+        if (esito.decisione === "in-corso") {
+          c.header("Retry-After", "2");
+          return c.json({ error: "idempotency-in-progress", retryAfter: 2 }, 409);
+        }
+      }
+
+      // Solo le colonne che servono a copiare: la miniatura e il resto
+      // peserebbero sul trasferimento senza servire a niente.
+      const [originale] = await db
+        .select({
+          name: projects.name,
+          json: projects.json,
+          width: projects.width,
+          height: projects.height,
+        })
+        .from(projects)
+        .where(
+          and(
+            eq(projects.id, id),
+            eq(projects.userId, identity.userId),
+            isNull(projects.deletedAt),
+          ),
+        )
+        .limit(1);
+
+      if (!originale) {
+        if (chiave && idem) await idem.liberaPrenotazione(identity.userId, chiave);
+        // 404 anche quando il progetto esiste ma e' di un altro: dire «non e'
+        // tuo» confermerebbe che quell'id esiste.
+        return c.json({ error: "not-found" }, 404);
+      }
+
+      const adesso = new Date();
+      const [copia] = await db
+        .insert(projects)
+        .values({
+          userId: identity.userId,
+          name: corpo.name ?? `Copia di ${originale.name}`,
+          json: originale.json,
+          width: originale.width,
+          height: originale.height,
+          createdAt: adesso,
+          updatedAt: adesso,
+        })
+        .returning({ id: projects.id });
+
+      if (!copia) {
+        if (chiave && idem) await idem.liberaPrenotazione(identity.userId, chiave);
+        return c.json({ error: "not-created" }, 500);
+      }
+      logActivity(identity.userId, "mcp.project.duplicate", copia.id, id);
+      const risposta = {
+        data: {
+          id: copia.id,
+          name: corpo.name ?? `Copia di ${originale.name}`,
+          width: originale.width,
+          height: originale.height,
+          copiaDi: id,
+          url: `/editor/${copia.id}`,
+        },
+      };
+      if (chiave && idem) await idem.registraRisultato(identity.userId, chiave, risposta);
+      return c.json(risposta);
     },
   )
 
@@ -385,6 +543,27 @@ const app = new Hono()
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
       }
       const richiesta = c.req.valid("json");
+
+      // ── IDEMPOTENZA (voce 81, 7/8) ──
+      // Qui vale piu' che altrove: questa rotta carica gli asset PRIMA di
+      // scrivere il progetto, quindi un ritentativo senza protezione non
+      // duplica solo una riga — ricarica anche tutte le immagini, e lo spazio
+      // si paga.
+      const { normalizzaChiave } = await import("@/lib/idempotenza");
+      const chiave = normalizzaChiave(richiesta.idempotencyKey);
+      const idem = chiave ? await import("@/lib/server/mcp-idempotenza") : null;
+      if (chiave && idem) {
+        const esito = await idem.prenota(identity.userId, chiave, "project.complete");
+        if (esito.decisione === "ripeti") {
+          c.header("X-Idempotent-Replay", "true");
+          return c.json(esito.risultato as Record<string, unknown>);
+        }
+        if (esito.decisione === "in-corso") {
+          c.header("Retry-After", "5");
+          return c.json({ error: "idempotency-in-progress", retryAfter: 5 }, 409);
+        }
+      }
+
       const spec = "brief" in richiesta ? creaProgettoDaBrief(richiesta.brief) : richiesta;
 
       const decodifica = decodificaAsset(spec.asset);
@@ -396,6 +575,26 @@ const app = new Hono()
 
       let caricati: { id: string; url: string }[] = [];
       if (decodifica.file.length) {
+        // ── `assets:write` (issue #3, 7/8) ────────────────────────────────
+        // ⚠️ SI PRETENDE SOLO QUANDO CI SONO DAVVERO DEGLI ASSET, e non e' una
+        // mezza misura: e' l'unico modo di introdurre un permesso nuovo senza
+        // spegnere i token gia' emessi. Gli scope di un token vengono congelati
+        // alla creazione, quindi chi ne ha uno di ieri non ha `assets:write` —
+        // e pretenderlo sempre avrebbe rotto la creazione di progetti anche
+        // quando di asset non ce n'e' nemmeno uno.
+        // Cosi': chi crea progetti senza immagini continua a lavorare, chi ne
+        // carica riceve un errore che dice esattamente cosa fare.
+        if (!identity.scopes.includes("assets:write")) {
+          return c.json(
+            {
+              error: "scope-mancante",
+              scope: "assets:write",
+              dettaglio:
+                "Questo token e' stato creato prima che esistesse il permesso di caricare immagini. Rigeneralo da Impostazioni per ottenerlo: i progetti senza immagini continuano a funzionare anche con quello vecchio.",
+            },
+            403,
+          );
+        }
         try {
           caricati = await caricaAssetProgetto(decodifica.file);
         } catch (e) {
@@ -436,10 +635,15 @@ const app = new Hono()
           updatedAt: adesso,
         })
         .returning({ id: projects.id });
-      if (!creato) return c.json({ error: "not-created" }, 500);
+      if (!creato) {
+        // Il lavoro e' fallito: la prenotazione si libera, o quella chiave
+        // resterebbe bloccata per sempre su un lavoro che nessuno sta facendo.
+        if (chiave && idem) await idem.liberaPrenotazione(identity.userId, chiave);
+        return c.json({ error: "not-created" }, 500);
+      }
       logActivity(identity.userId, "mcp.project.create-complete", creato.id);
 
-      return c.json({
+      const rispostaCompleta = {
         data: {
           id: creato.id,
           name: spec.nome,
@@ -457,7 +661,11 @@ const app = new Hono()
           // Si dice, invece di lasciar credere che manchi per un difetto.
           miniatura: "assente: si genera alla prima apertura del progetto",
         },
-      });
+      };
+      if (chiave && idem) {
+        await idem.registraRisultato(identity.userId, chiave, rispostaCompleta);
+      }
+      return c.json(rispostaCompleta);
     },
   )
 
