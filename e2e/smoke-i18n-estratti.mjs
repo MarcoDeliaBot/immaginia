@@ -1,0 +1,121 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LE CHIAVI ESTRATTE NON DEVONO COMPARIRE GREZZE SULLO SCHERMO (7/8, voce 32)
+//
+// ── PERCHÉ ESISTE ──
+// `src/lib/i18n/en.ts` è l'unico dizionario dentro il pacchetto iniziale, ed è
+// il tappo che impedisce all'editor di crescere. Lo si sta svuotando un gruppo
+// alla volta: le chiavi di una superficie che l'editor non mostra mai escono in
+// un `en-<gruppo>.ts` che quella superficie **registra all'import**.
+//
+// Se una superficie usa le sue chiavi ma nessuno registra il pezzo, `t()` non
+// trova niente e mostra **la chiave**: «account.usage.small» al posto di «Piccola
+// impresa». Non è un errore, non è un rosso: è testo sbagliato sullo schermo di
+// qualcuno, e lo vedrebbe Marco in produzione.
+//
+// ── PERCHÉ NON BASTA IL CONTROLLO CHE C'È GIÀ ──
+// `check-quality-budgets.mjs` verifica la stessa cosa **leggendo il codice**: chi
+// usa il prefisso deve registrare il modulo. È utile e trova il caso comune, ma
+// legge il sorgente — e il sorgente non dice se l'ordine di esecuzione a runtime
+// mette la registrazione prima del primo `t()`, né vede le chiavi costruite a
+// runtime (`` `quest.${x}` ``), che quel controllo stesso dichiara di non poter
+// vedere. Questa prova guarda i pixel: è la stessa distinzione di
+// `smoke-elaborazione` — un controllo verifica che il cablaggio ESISTA, l'altro
+// che PRODUCA qualcosa.
+//
+// ── ⚠️ L'ELENCO SI DERIVA DAI FILE, NON È SCRITTO A MANO ──
+// I gruppi da estrarre erano 88 e ne restano 25: un elenco di pagine scritto a
+// mano resterebbe indietro al primo gruppo nuovo, e la prova continuerebbe a
+// dire verde su una copertura che si è ristretta. Qui i gruppi si LEGGONO da
+// `src/lib/i18n/en-*.ts`: se ne compare uno senza una pagina che lo mostri,
+// questa prova diventa **rossa** e chiede dove guardare. È la stessa forma del
+// controllo del manifesto degli strumenti lenti.
+// ─────────────────────────────────────────────────────────────────────────────
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+import { chromium } from "playwright";
+
+import { BASE_URL } from "./e2e-base.mjs";
+
+const fallite = [];
+const check = (c, m) => {
+  console.log(c ? "  OK" : "  FAIL", m);
+  if (!c) fallite.push(m);
+};
+
+// ── Dove si vede ogni gruppo ────────────────────────────────────────────────
+// Una pagina per gruppo, quella che mostra davvero quelle stringhe. Le pagine
+// della dashboard stanno dietro `useSession()`, quindi si usa la loro anteprima
+// `/dev/*` — che rende solo con `NEXT_PUBLIC_E2E=true` e in produzione fa 404.
+const PAGINE = {
+  auth: [
+    "/sign-in",
+    "/sign-up",
+    "/forgot-password",
+    "/reset-password?token=prova",
+    "/verify-email?token=prova",
+  ],
+  account: ["/dev/account-preview"],
+  an: ["/dev/analytics-preview"],
+  support: ["/dev/support-preview"],
+  rep: ["/dev/reputazione-preview"],
+  video: ["/video"],
+  cockpit: ["/dev/dashboard-preview"],
+};
+
+const dirI18n = path.join(process.cwd(), "src", "lib", "i18n");
+const gruppi = readdirSync(dirI18n)
+  .filter((f) => /^en-.+\.ts$/.test(f))
+  .flatMap((f) => [
+    ...new Set(
+      [...readFileSync(path.join(dirI18n, f), "utf8").matchAll(/^\s*"([a-zA-Z0-9]+)\./gm)].map(
+        (m) => m[1],
+      ),
+    ),
+  ]);
+
+console.log(`\n── gruppi estratti da en.ts: ${gruppi.join(", ")} ──\n`);
+
+// ⚠️ Prima di aprire il browser: ogni gruppo estratto ha una pagina? Un gruppo
+// senza pagina non è un buco piccolo — è l'unico gruppo di cui nessuno vedrebbe
+// le chiavi grezze prima dell'utente.
+for (const g of gruppi) {
+  check(Array.isArray(PAGINE[g]) && PAGINE[g].length > 0, `il gruppo «${g}» ha una pagina dove si vede`);
+}
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ locale: "en-US" });
+
+// Una chiave grezza si riconosce da sola: prefisso noto, punto, e nessuno
+// spazio. Il confronto è ristretto ai prefissi ESTRATTI, così una frase inglese
+// che contiene un punto non produce falsi rossi.
+const SPIA = new RegExp(`\\b(${gruppi.join("|")})\\.[a-zA-Z0-9_]+(\\.[a-zA-Z0-9_]+)*`, "g");
+
+for (const [gruppo, pagine] of Object.entries(PAGINE)) {
+  if (!gruppi.includes(gruppo)) continue; // gruppo non ancora estratto: niente da provare
+  for (const url of pagine) {
+    const page = await ctx.newPage();
+    let testo = "";
+    try {
+      await page.goto(BASE_URL + url, { waitUntil: "domcontentloaded", timeout: 30_000 });
+      // Il dizionario si carica dopo il mount: senza attesa si legge la pagina
+      // prima che `t()` abbia qualcosa da dire, e ogni chiave sembra grezza.
+      await page.waitForTimeout(1200);
+      testo = await page.evaluate(() => document.body.innerText);
+    } catch (e) {
+      check(false, `${url} si apre (${String(e).split("\n")[0]})`);
+      await page.close();
+      continue;
+    }
+    const grezze = [...new Set(testo.match(SPIA) || [])];
+    check(testo.trim().length > 60, `${url} rende del testo (${testo.trim().length} caratteri)`);
+    check(grezze.length === 0, `${url} [${gruppo}] senza chiavi grezze${grezze.length ? `: ${grezze.slice(0, 6).join(", ")}` : ""}`);
+    await page.close();
+  }
+}
+
+await ctx.close();
+await browser.close();
+
+console.log(`\n${fallite.length ? `${fallite.length} controlli falliti` : "tutti i controlli passati"}`);
+if (fallite.length) process.exit(1);

@@ -2235,4 +2235,5 @@ export const nl: Record<TranslationKey, string> = {
   "dash.trash.fra": "Wordt over {n} dagen verwijderd",
   "dash.trash.domani": "Wordt morgen verwijderd",
   "dash.trash.oggi": "Wordt vandaag verwijderd",
+  "toast.errorRetry": "Er is iets misgegaan. Probeer het opnieuw.",
 };

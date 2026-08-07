@@ -2235,4 +2235,5 @@ export const es: Record<TranslationKey, string> = {
   "dash.trash.fra": "Se borra en {n} días",
   "dash.trash.domani": "Se borra mañana",
   "dash.trash.oggi": "Se borra hoy",
+  "toast.errorRetry": "Algo ha salido mal. Inténtalo de nuevo.",
 };

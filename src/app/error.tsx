@@ -88,7 +88,13 @@ export default function AppError({
           </span>
           <h1 className="text-2xl font-bold">{t("toast.genericError")}</h1>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">
-            {t("auth.error.generic")}
+            {/* ⚠️ Fino al 7/8 qui c'era `auth.error.generic`, la stringa della
+                schermata di accesso, presa in prestito da una pagina d'errore
+                che con l'accesso non c'entra. Oltre a essere sbagliato di suo,
+                teneva il prefisso `auth.` dentro il confine d'errore di TUTTE
+                le rotte — editor compreso — e quindi impediva di far uscire le
+                47 chiavi dell'accesso dal pacchetto iniziale (voce 32). */}
+            {t("toast.errorRetry")}
           </p>
         </div>
 

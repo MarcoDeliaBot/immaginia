@@ -15,6 +15,13 @@ import {
   CardContent,
   CardDescription,
 } from "@/components/ui/card";
+import { enAuth } from "@/lib/i18n/en-auth";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enAuth);
 
 // Verifica email ([A14]): la pagina aperta dal link conferma da sola il token
 // (POST /api/users/verify-email) e mostra esito. Funziona loggati o meno.

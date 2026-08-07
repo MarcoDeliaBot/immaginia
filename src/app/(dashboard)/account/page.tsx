@@ -35,6 +35,15 @@ import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
 import { EmailVerifyPrompt } from "@/features/auth/components/email-verify-prompt";
 import { McpAccessPanel } from "./mcp-access-panel";
+import { enAccount } from "@/lib/i18n/en-account";
+import { enAuth } from "@/lib/i18n/en-auth";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enAccount);
+registraDizionarioExtra(enAuth);
 
 // "Per cosa usi Immaginia?" — le 6 opzioni stile Canva (screenshot Marco)
 const USAGE_OPTIONS: { value: string; labelKey: TranslationKey }[] = [

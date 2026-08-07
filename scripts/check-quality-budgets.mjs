@@ -76,7 +76,23 @@ const lines = (relativePath) =>
     // Chi usa le chiavi senza essere coperto — tipicamente una superficie nuova
     // che nessuno ha collegato — resta rosso, ed è il caso per cui esiste.
     const registra = (s) => s.includes(`i18n/${modulo}`);
-    const testi = new Map(prodotto.map((f) => [f, readFileSync(f, "utf8")]));
+    // ⚠️ **SENZA COMMENTI, ED È LA SETTIMA VOLTA CHE COSTA** (7/8). Un cancello
+    // che cerca una stringa nel sorgente non distingue il codice dalla prosa che
+    // lo descrive — è scritto nei gotcha di `CLAUDE.md` e l'ho ripagato qui:
+    // estraendo `auth.*` sono usciti rossi tre file che non usano NESSUNA
+    // chiave. Due nominano un file (`` `auth.config.ts` ``, `` `auth.ts` ``) e
+    // il terzo è il commento che spiega perché la chiave è stata tolta — cioè
+    // esattamente il caso citato nei gotcha. Quei tre rossi non si sarebbero mai
+    // potuti chiudere modificando il codice, solo censurando i commenti: un
+    // cancello che chiede di non spiegare le cose insegna a ignorarlo.
+    //
+    // Si tolgono i blocchi `/* */` (che comprendono i commenti JSX `{/* */}`) e
+    // le righe che **iniziano** con `//`. Solo quelle: tagliare da un `//` in
+    // mezzo alla riga mangerebbe le URL (`https://…`) e con loro il codice che
+    // segue, e un cancello che smette di vedere è peggio di uno che grida.
+    const senzaCommenti = (s) =>
+      s.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, "");
+    const testi = new Map(prodotto.map((f) => [f, senzaCommenti(readFileSync(f, "utf8"))]));
     const nome = (f) => path.basename(f).replace(/\.(ts|tsx)$/, "");
     const importatori = new Map(prodotto.map((f) => [f, []]));
     for (const [f, s] of testi) {
@@ -107,10 +123,15 @@ const lines = (relativePath) =>
   // Un pezzo che nessuno registra è peso morto **e** chiavi grezze garantite.
   for (const file of pezzi) {
     const modulo = file.replace(/\.ts$/, "");
-    const registrano = prodotto.filter((f) =>
-      readFileSync(f, "utf8").includes(`registraDizionarioExtra`) &&
-      readFileSync(f, "utf8").includes(`i18n/${modulo}`),
-    ).length;
+    // Anche qui senza commenti: una registrazione commentata via non registra
+    // niente, e questo controllo esiste proprio per accorgersi di un pezzo che
+    // nessuno carica. Vale la stessa ragione scritta sopra.
+    const registrano = prodotto.filter((f) => {
+      const s = readFileSync(f, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, " ")
+        .replace(/^\s*\/\/.*$/gm, "");
+      return s.includes(`registraDizionarioExtra`) && s.includes(`i18n/${modulo}`);
+    }).length;
     check(`pezzi di dizionario: ${modulo} è registrato da almeno una superficie`, registrano >= 1 ? 0 : 1, 0);
   }
 }
@@ -844,8 +865,25 @@ if (!existsSync(manifestPath)) {
     // E la strada per il prossimo: restano **25 gruppi** di chiavi estranee
     // all'editor, dello stesso ordine di grandezza. Il procedimento e' scritto
     // in `chiavi.ts` e in `extra.ts`.
-    check("JavaScript iniziale editor (raw)", rawBytes, 423_500, " B");
-    check("JavaScript iniziale editor (gzip)", gzipBytes, 150_000, " B");
+    // ── 7/8 — IL TETTO SCENDE, ED È LA PRIMA VOLTA CHE SCENDE DAVVERO ────────
+    // La voce 32 non chiedeva «compila»: chiedeva che **il numero scenda, e che
+    // il tetto scenda con lui**. Estratte `auth.*` (46 chiavi) e `account.*`
+    // (70), il pacchetto iniziale è passato da **418 996 a 413 013 B**.
+    //
+    // Il tetto scende da 423 500 a **415 500**, non a 413 100: un tetto
+    // appiccicato alla misura dà rossi al primo ritocco, perché il numero
+    // oscilla di qualche byte da build a build (misurato il 29/7). 2 487 B di
+    // margine è lo stesso guinzaglio delle volte precedenti (2 148 il 29/7,
+    // 2 293 il 2/8) — ma stavolta è arrivato **togliendo peso**, non spostando
+    // il limite.
+    //
+    // ⚠️ Restano 25 gruppi in `en.ts`, e i più grossi (`dash` 5 672 B, `social`
+    // 4 474, `bc` 4 290, `props` 4 204) sono più difficili di questi: l'editor
+    // ne usa qualcuno, quindi non basta spostarli. Chi arriva dopo non prenda
+    // questo margine come spazio libero: è il costo della prossima funzione che
+    // tocca l'editor, e quando finisce si paga estraendo, non alzando.
+    check("JavaScript iniziale editor (raw)", rawBytes, 415_500, " B");
+    check("JavaScript iniziale editor (gzip)", gzipBytes, 145_000, " B");
   }
 }
 
@@ -961,8 +999,10 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // ⚠️ RESTA IN PIEDI L'IMPEGNO: spezzare `en.ts` perché le chiavi di un
       // pannello viaggino col pannello. Finché non è fatto, il prossimo scatto
       // causato dal dizionario non si concede.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_694_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 512_000, " B");
+      // 7/8: scendono anche questi due, per la stessa estrazione della voce 32
+      // (1 680 859 e 507 256 misurati). Da 1 694 000 e 512 000.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_684_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_500, " B");
     }
   }
 }
