@@ -92,6 +92,54 @@ condizione che doveva *trovare* qualcosa, quindi il gate **restava verde senza
 guardare** — molto piu' pericoloso di due rossi. Oggi ho scandito tutti i file
 toccati cercando caratteri di controllo: quattro, in un file solo.
 
+### Poi `main` e' diventato rosso, e NON era questo lavoro
+
+`npm audit` interroga il registro **dal vivo**: fra il controllo completo verde
+in locale e la corsa su GitHub, quaranta minuti dopo, sono usciti avvisi nuovi
+su `image-size`, `nanoid`, `dompurify`, `hono` e `postcss`. Il commit non
+c'entrava; il cancello si': `npm audit --omit=dev --audit-level=high` e' uscito
+1 e ha fermato tutto.
+
+⚠️ **La misura prima della diagnosi.** Ho rifatto girare il cancello in locale
+e usciva 1 anche li' — quindi non era «la CI ha qualcosa di diverso», erano
+avvisi nuovi. Il primo tentativo di leggerlo diceva `USCITA=0` perche' avevo
+messo `| tail`: e' l'exit code di `tail`. Stessa trappola gia' scritta nei
+gotcha, ripresa oggi.
+
+`nanoid` e `dompurify` avevano un rimedio: applicato con `npm audit fix`, tre
+aggiornamenti di livello minimo, nessun cambio in `package.json`.
+
+**`image-size` no**, e qui la cosa si fa interessante: l'intervallo vulnerabile
+e' `*` — **ogni versione pubblicata**, la 2.0.2 compresa. Non c'e' niente a cui
+aggiornare, e il «rimedio» che npm propone e' retrocedere `pptxgenjs` da 4.0.1
+a 1.1.5, tre versioni maggiori indietro.
+
+### Il cancello nuovo: `scripts/check-audit.mjs`
+
+Le strade erano tre e due erano sbagliate. Abbassare la soglia a `critical`
+vorrebbe dire smettere di guardare **tutti** gli avvisi gravi futuri per non
+guardarne uno. Togliere il cancello e' peggio. La terza: dire **quale** avviso
+si accetta, **perche'**, e farlo scadere da solo.
+
+I difetti stanno nei lettori **ICNS, JXL e HEIF**. A noi `image-size` arriva
+solo dentro `pptxgenjs`, che gira **nel browser** e riceve esclusivamente
+immagini che produciamo noi — `sc.toDataURL()` in `pptx-export.ts:116` da' PNG
+o JPEG. Nessuno di quei tre formati entra in quel percorso, e non c'e' modo per
+un utente di farcene entrare uno.
+
+⚠️ **Le due regole che rendono onesto un elenco di eccezioni**, entrambe
+collaudate rompendole:
+1. **Scade da sola.** Appena `npm audit` dichiara un rimedio vero (non una
+   retrocessione di versione maggiore), il controllo torna rosso *nonostante*
+   l'eccezione — perche' la ragione per cui l'avevamo accettata non c'e' piu'.
+2. **Un'eccezione che non serve piu' viene segnalata.** Se `image-size` uscisse
+   dalle dipendenze, la riga resterebbe li' a perdonare in anticipo un rischio
+   che nessuno ha piu' deciso di correre.
+
+E il motivo deve essere lungo almeno 80 caratteri: senza una soglia si finisce
+per scrivere «falso positivo» e chiamarlo motivo. Stessa regola dell'elenco in
+`check-prove-tradotte.mjs`.
+
 ### Resta a Marco
 
 **`CRON_SECRET` su Vercel.** Finche' non c'e', la corsa notturna risponde 503 e

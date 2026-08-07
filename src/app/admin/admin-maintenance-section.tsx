@@ -48,13 +48,18 @@ export const AdminMaintenanceSection = ({ adminKey }: { adminKey: string }) => (
     >
       <AdminOffloadPanel adminKey={adminKey} />
     </AdminBlocco>
-    {/* La prova a vuoto della voce 79. Sta fra le cose di manutenzione perche'
-        e' lo stesso mestiere della migrazione: si guarda prima di agire, e
-        non si tocca tutti i giorni. Il sottotitolo dice «non cancella» perche'
-        e' la prima cosa da sapere aprendo un riquadro che parla di cestino. */}
+    {/* La voce 79. Sta fra le cose di manutenzione perche' e' lo stesso
+        mestiere della migrazione: si guarda prima di agire, e non si tocca
+        tutti i giorni.
+        ⚠️ IL SOTTOTITOLO E' CAMBIATO L'8/8, e va tenuto vero. Diceva «conta e
+        basta, non cancella niente» — giusto finche' il riquadro faceva solo la
+        prova a vuoto, **falso** dal momento in cui dentro c'e' «Elimina
+        definitivamente». Un'etichetta rassicurante sopra un pulsante che
+        distrugge e' peggio di nessuna etichetta: e' quella che fa aprire il
+        riquadro senza guardare. */}
     <AdminBlocco
-      titolo="Cestino: che cosa verrebbe cancellato"
-      sottotitolo="Prova a vuoto: conta e basta, non cancella niente."
+      titolo="Cestino: guarda, poi cancella"
+      sottotitolo="Prima conta che cosa sparirebbe. Poi, se vuoi, cancella davvero."
     >
       <AdminCestinoPanel adminKey={adminKey} />
     </AdminBlocco>
