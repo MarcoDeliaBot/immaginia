@@ -2619,6 +2619,10 @@ const CODA_CANONICA = [
   // 7/8: trovata dopo aver reso rosso `main` con una prova che cercava
   // l'italiano su un runner inglese. Misurato lo stesso giorno: 26 file di
   // prova si difendono forzando la lingua, DIECI no.
+  // 7/8: trovata rimisurando i criteri della issue #3 prima di chiuderla su
+  // richiesta di Marco. La issue resta aperta con altri tre pezzi; questo
+  // e' il solo che possa gia' fare danno, perche' il MCP remoto e' vivo.
+  { voce: 81, nome: "i retry dell'assistente non duplicano", stato: "retry di un assistente non devono creare progetti doppi", pubblica: null },
   { voce: 80, nome: "prove agganciate a parole tradotte", stato: "si agganciano a parole tradotte", pubblica: null },
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
 ];

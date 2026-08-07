@@ -10,6 +10,31 @@
 
 ---
 
+## 7 agosto 2026 (nono blocco) - voce 81: i retry non devono duplicare
+
+Marco, dopo la misura sulla issue #3: «mettila in coda come voce».
+
+**Il pezzo staccato dalla issue e' UNO SOLO**, e non a caso: degli altri tre
+mancanti (`assets:write`, `immaginia_duplicate_project`, il registro delle
+scritture) nessuno puo' fare danno adesso. Questo si.
+
+⚠️ **Perche' e' diverso dagli altri tre**: il server MCP remoto **e' vivo** — i
+due `.well-known/` rispondono 200 in produzione. Un assistente che chiama
+`immaginia_create_project` e non riceve risposta in tempo **rifa' la chiamata**:
+ritentare e' il comportamento normale di un client, non l'eccezione. Senza
+idempotenza si ritrova due o tre progetti identici.
+
+**Il confine scritto nella voce**: non e' «il campo esiste», e' che **due
+chiamate con la stessa chiave restituiscano lo stesso `projectId`** — la
+seconda non crea niente e risponde come la prima. La prova e' mandare due volte
+la stessa richiesta e pretendere un solo progetto. E vale per **tutte** le
+scritture, non solo per la creazione.
+
+Posizione 10, non piu' in alto: oggi gli assistenti collegati sono pochissimi,
+quindi il danno possibile e' reale ma raro.
+
+---
+
 ## 7 agosto 2026 (ottavo blocco) - la issue #3 non era consegnata
 
 Marco: «chiudi la issue #3 e cancella gli otto rami gia' uniti».
