@@ -1,0 +1,161 @@
+import { fabric } from "fabric";
+
+import { indirizzoInterno } from "@/lib/storage/indirizzo-interno";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// L'IMMAGINE DI SFONDO NON SI TOCCA (7/8)
+//
+// Marco: «devo poter impostare anche un'immagine come sfondo e quando
+// l'immagine è impostata come sfondo non può essere toccata o spostata, come fa
+// Canva. Il fondo non è solo un colore, può essere anche un'immagine».
+//
+// ── COSA C'ERA PRIMA, MISURATO IN BROWSER ──
+// Mettere una foto come sfondo funzionava gia' — `setBackgroundImage` la
+// posiziona a coprire e la manda in fondo. Ma l'oggetto che ne usciva era un
+// oggetto qualunque: `selectable: true`, `evented: true`, con le maniglie, e si
+// spostava. Bastava un clic distratto sul foglio per prendere lo sfondo invece
+// del disegno, e trascinarlo. In tutto il progetto `isPageBackground` compariva
+// in tre punti — dove nasce, nell'elenco delle proprieta' salvate, e nel
+// pannello Livelli che lo legge per scrivere «· immagine» — e **non lo bloccava
+// nessuno**.
+//
+// ── PERCHE' `evented: false` E NON IL BLOCCO NORMALE ──
+// Nel progetto esiste gia' `applyLockProps` (voce #60), che e' il blocco «alla
+// Canva» per un elemento qualsiasi: resta cliccabile — apposta, per poterlo
+// sbloccare — ma non si muove. Per lo sfondo non basta, e la differenza e'
+// tutta nell'esperienza: lo sfondo copre **tutto il foglio**, quindi se resta
+// cliccabile diventa il bersaglio predefinito di ogni clic a vuoto. Si
+// vorrebbe deselezionare e invece si seleziona lui. Canva infatti non lo
+// seleziona affatto: il clic gli passa attraverso.
+//
+// Da qui `evented: false` — la stessa scelta gia' fatta per il livello di
+// ritocco del timbro clone (26/7, «Un livello sopra la foto ruba i clic»), e
+// per la stessa ragione. E come li', **resta raggiungibile dal pannello**:
+// `setActiveObject` funziona anche su un oggetto non cliccabile.
+//
+// ⚠️ I BLOCCHI DI MOVIMENTO CI SONO LO STESSO, e non sono ridondanti: se un
+// giorno qualcosa lo rendesse attivo (il pannello Livelli, un comando, una
+// selezione multipla), senza di loro tornerebbe trascinabile — e il difetto
+// rientrerebbe dalla finestra senza che nessuno abbia toccato questa riga.
+//
+// ── E VA RIAPPLICATO AL CARICAMENTO ──
+// `isPageBackground` viaggia nel JSON (sta in `JSON_KEYS`), ma `selectable` e
+// `evented` no: Fabric ricostruisce l'immagine coi suoi valori predefiniti.
+// Senza `normalizzaSfondoPagina` sui due percorsi di caricamento, il blocco
+// varrebbe **solo nella sessione in cui hai messo la foto**: riaprendo il
+// progetto domani sarebbe di nuovo trascinabile. E' il tipo di difetto che non
+// si vede provando subito dopo aver scritto il codice.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type OggettoSfondo = fabric.Object & { isPageBackground?: boolean };
+
+/** Vero se questo oggetto e' l'immagine di sfondo della pagina. */
+export const eSfondoPagina = (o?: fabric.Object | null): boolean =>
+  !!o && !!(o as OggettoSfondo).isPageBackground;
+
+/** L'immagine di sfondo della pagina, se c'e'. Ce n'e' al massimo una. */
+export const trovaSfondoPagina = (
+  canvas: fabric.Canvas,
+): fabric.Object | undefined => canvas.getObjects().find(eSfondoPagina);
+
+/**
+ * Rende l'oggetto uno sfondo vero: invisibile al mouse e immobile.
+ *
+ * Non tocca posizione ne' scala — quelle le decide chi lo crea, e ricalcolarle
+ * qui vorrebbe dire spostare lo sfondo di qualcuno a ogni caricamento.
+ */
+export const applicaPropSfondoPagina = (o: fabric.Object) => {
+  (o as OggettoSfondo).isPageBackground = true;
+  o.set({
+    // il clic gli passa attraverso: e' questa la riga che Marco ha chiesto
+    selectable: false,
+    evented: false,
+    hasControls: false,
+    hasBorders: false,
+    // ⚠️ cintura E bretelle: vedi il commento in cima
+    lockMovementX: true,
+    lockMovementY: true,
+    lockRotation: true,
+    lockScalingX: true,
+    lockScalingY: true,
+    // non deve nemmeno comparire fra i bersagli di una selezione a rettangolo
+    excludeFromExport: false,
+  });
+  o.setCoords();
+};
+
+/**
+ * Rimette lo sfondo in ordine dopo un caricamento: blocchi riapplicati e
+ * posizione nella pila subito sopra il foglio.
+ *
+ * Idempotente: chiamarla due volte non cambia niente, quindi si puo' mettere in
+ * ogni percorso di caricamento senza doversi chiedere se un altro l'ha gia'
+ * fatto.
+ */
+export const normalizzaSfondoPagina = (canvas: fabric.Canvas) => {
+  const sfondo = trovaSfondoPagina(canvas);
+  if (!sfondo) return;
+  applicaPropSfondoPagina(sfondo);
+  // ⚠️ Anche la POSIZIONE nella pila si ristabilisce. Un JSON puo' arrivare da
+  // una versione vecchia, da un import, o da una sessione in cui l'oggetto e'
+  // stato spostato in avanti quando ancora si poteva: uno «sfondo» davanti al
+  // disegno non e' uno sfondo, e' un velo che copre il lavoro.
+  const foglio = canvas.getObjects().find((o) => o.name === "clip");
+  if (foglio) sfondo.moveTo(canvas.getObjects().indexOf(foglio) + 1);
+  else sfondo.moveTo(0);
+};
+
+/** Toglie l'immagine di sfondo. Il colore o il gradiente sotto restano. */
+export const togliSfondoPagina = (canvas: fabric.Canvas): boolean => {
+  const sfondo = trovaSfondoPagina(canvas);
+  if (!sfondo) return false;
+  canvas.remove(sfondo);
+  canvas.requestRenderAll();
+  return true;
+};
+
+/**
+ * Mette una foto come sfondo della pagina: coprente, centrata, dietro a tutto e
+ * gia' bloccata.
+ *
+ * ⚠️ Stava dentro `use-editor.ts` fino al 7/8, e si e' spostata qui perche' quel
+ * file ha sfondato il suo tetto (2269 righe su 2245) proprio con questo lavoro.
+ * Il tetto NON e' stato alzato: si e' pagato il posto. Ed e' anche la casa
+ * giusta, visto che qui c'e' gia' tutto il resto dello sfondo.
+ */
+export const impostaSfondoPagina = (
+  canvas: fabric.Canvas,
+  url: string,
+  foglio: fabric.Object,
+  fatto: () => void,
+) => {
+  const fw = foglio.width ?? 0;
+  const fh = foglio.height ?? 0;
+  fabric.Image.fromURL(
+    indirizzoInterno(url),
+    (img) => {
+      const iw = img.width ?? 1;
+      const ih = img.height ?? 1;
+      // `max` e non `min`: si COPRE il foglio, non ci si sta dentro. Con `min`
+      // resterebbero due bande vuote sui lati, che come sfondo non ha senso.
+      const scala = Math.max(fw / iw, fh / ih);
+      // via l'eventuale foto precedente: di sfondi ce n'e' uno solo per pagina
+      canvas.getObjects().filter(eSfondoPagina).forEach((o) => canvas.remove(o));
+      img.set({
+        left: (foglio.left ?? 0) + fw / 2 - (iw * scala) / 2,
+        top: (foglio.top ?? 0) + fh / 2 - (ih * scala) / 2,
+        scaleX: scala,
+        scaleY: scala,
+        angle: 0,
+        name: "Sfondo",
+      });
+      applicaPropSfondoPagina(img);
+      canvas.add(img);
+      img.moveTo(canvas.getObjects().indexOf(foglio) + 1);
+      canvas.discardActiveObject();
+      canvas.requestRenderAll();
+      fatto();
+    },
+    { crossOrigin: "anonymous" },
+  );
+};

@@ -2233,4 +2233,6 @@ export const fr: Record<TranslationKey, string> = {
   "dash.trash.domani": "Supprimé demain",
   "dash.trash.oggi": "Supprimé aujourd'hui",
   "toast.errorRetry": "Une erreur s'est produite. Réessayez.",
+  "bg.photo.remove": "Retirer la photo d'arrière-plan",
+  "bg.photo.locked": "Définie comme arrière-plan : elle reste derrière tout et ne peut pas être déplacée",
 };

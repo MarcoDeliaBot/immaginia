@@ -433,6 +433,10 @@ export interface Editor {
   getThumbnail: () => Promise<string>;
   setImageAsBackground: () => boolean;
   setBackgroundImage: (url: string) => void;
+  /** C'e' gia' una foto come sfondo? Serve al pannello per offrire di toglierla. */
+  hasBackgroundImage: () => boolean;
+  /** Toglie la foto di sfondo. Il colore o il gradiente sotto restano. */
+  removeBackgroundImage: () => void;
   setBackgroundGradient: (colors: string[], angleDeg: number) => void;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
   importSvgAsLayers: (svgText: string) => Promise<SvgImportResult>;

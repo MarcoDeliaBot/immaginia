@@ -2236,4 +2236,6 @@ export const de: Record<TranslationKey, string> = {
   "dash.trash.domani": "Wird morgen gelöscht",
   "dash.trash.oggi": "Wird heute gelöscht",
   "toast.errorRetry": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+  "bg.photo.remove": "Hintergrundfoto entfernen",
+  "bg.photo.locked": "Als Hintergrund gesetzt: bleibt hinter allem und lässt sich nicht verschieben",
 };

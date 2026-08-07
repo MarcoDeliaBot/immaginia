@@ -2236,4 +2236,6 @@ export const nl: Record<TranslationKey, string> = {
   "dash.trash.domani": "Wordt morgen verwijderd",
   "dash.trash.oggi": "Wordt vandaag verwijderd",
   "toast.errorRetry": "Er is iets misgegaan. Probeer het opnieuw.",
+  "bg.photo.remove": "Achtergrondfoto verwijderen",
+  "bg.photo.locked": "Ingesteld als achtergrond: blijft achter alles en kan niet worden verplaatst",
 };

@@ -2233,4 +2233,6 @@ export const sq: Record<TranslationKey, string> = {
   "dash.trash.domani": "Deleted tomorrow",
   "dash.trash.oggi": "Deleted today",
   "toast.errorRetry": "Something went wrong. Try again.",
+  "bg.photo.remove": "Remove background photo",
+  "bg.photo.locked": "Set as background: it stays behind everything and can't be moved",
 };

@@ -24,6 +24,7 @@ import {
   layerPreviewText,
 } from "@/features/editor/utils/layer-preview";
 
+import { eSfondoPagina } from "@/features/editor/utils/page-background";
 import { cn } from "@/lib/utils";
 import { t, useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -152,9 +153,18 @@ export const LayersSidebar = ({
     refresh();
   };
 
-  // top-level, dall'alto verso il basso (l'ultimo aggiunto in cima), no foglio/guide
+  // top-level, dall'alto verso il basso (l'ultimo aggiunto in cima), no
+  // foglio/guide — e **niente foto di sfondo** (7/8).
+  // ⚠️ Lo sfondo esce dall'elenco perche' e' gia' rappresentato dalla riga
+  // «Sfondo» in fondo, che apre il pannello dove si cambia e si toglie. Prima
+  // compariva in tutti e due i posti, e dalla riga normale lo si poteva
+  // trascinare **davanti al disegno**: uno sfondo davanti al disegno non e'
+  // uno sfondo, e' un velo che copre il lavoro. E' la stessa scelta di Canva.
   const objects = canvas
-    ? canvas.getObjects().filter((o) => o.name !== "clip" && o.name !== "guide").reverse()
+    ? canvas
+        .getObjects()
+        .filter((o) => o.name !== "clip" && o.name !== "guide" && !eSfondoPagina(o))
+        .reverse()
     : [];
   const active = canvas?.getActiveObject();
 
@@ -272,7 +282,7 @@ export const LayersSidebar = ({
         backgroundPosition: "0 0,0 6px,6px -6px,-6px 0",
       };
     }
-    const hasImage = !!canvas?.getObjects().some((o) => (o as any).isPageBackground);
+    const hasImage = !!canvas?.getObjects().some(eSfondoPagina);
     return { style, hasImage };
   };
 
@@ -556,7 +566,13 @@ export const LayersSidebar = ({
             return (
               <div
                 data-testid="layer-background"
-                onClick={() => onChangeActiveTool("settings")}
+                // ⚠️ LA DESTINAZIONE DIPENDE DA COSA C'E' SOTTO (7/8). Se lo
+                // sfondo e' una FOTO si va al pannello «Sfondo», che e' l'unico
+                // posto dove la si cambia e la si toglie — da quando il clic le
+                // passa attraverso, mandare qui a «Impostazioni» (dove c'e' il
+                // colore) lascerebbe la persona senza nessuna via per levarla.
+                // Se invece e' una tinta, «Impostazioni» e' il posto giusto.
+                onClick={() => onChangeActiveTool(hasImage ? "background" : "settings")}
                 title={t("layers.backgroundHint")}
                 className={cn(
                   "group relative flex cursor-pointer items-center gap-1 rounded-xl py-1.5 pl-1 pr-1.5 transition",

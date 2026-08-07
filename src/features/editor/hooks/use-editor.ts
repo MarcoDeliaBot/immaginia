@@ -31,6 +31,12 @@ import {
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import {
+  impostaSfondoPagina,
+  normalizzaSfondoPagina,
+  togliSfondoPagina,
+  trovaSfondoPagina,
+} from "@/features/editor/utils/page-background";
 // I grafici (charts.ts, ~270 righe) servono solo all'azione "aggiungi grafico":
 // import dinamico, così escono dal bundle iniziale dell'editor. I tipi restano
 // import-only (costo zero a runtime). Marco 23/7.
@@ -117,7 +123,6 @@ setupRotationControl();
 // ── Marcatori nostri sugli oggetti Fabric (26/7, sesto split) ──
 // Erano letti con `as any` sparsi: tre tipi qui valgono più di venti
 // asserzioni là, perché dicono anche *che cosa* significano quei campi.
-type PageBackgroundMark = fabric.Object & { isPageBackground?: boolean };
 type FilterMark = fabric.Object & { filterName?: string };
 
 /**
@@ -260,40 +265,8 @@ const buildEditor = ({
   // tutto — ed è marcata `isPageBackground` così una nuova scelta SOSTITUISCE
   // la precedente (una sola foto-sfondo per pagina, stile Canva).
   const setBackgroundImage = (url: string) => {
-    const ws = getWorkspace() as fabric.Rect | undefined;
-    if (!ws) return;
-    fabric.Image.fromURL(indirizzoInterno(url),
-      (image) => {
-        const wsW = ws.width ?? 0;
-        const wsH = ws.height ?? 0;
-        const iw = image.width ?? 1;
-        const ih = image.height ?? 1;
-        const scale = Math.max(wsW / iw, wsH / ih);
-        // via l'eventuale foto-sfondo precedente (una sola per pagina)
-        canvas
-          .getObjects()
-          .filter((o) => (o as PageBackgroundMark).isPageBackground)
-          .forEach((o) => canvas.remove(o));
-        image.set({
-          left: (ws.left ?? 0) + wsW / 2 - (iw * scale) / 2,
-          top: (ws.top ?? 0) + wsH / 2 - (ih * scale) / 2,
-          scaleX: scale,
-          scaleY: scale,
-          angle: 0,
-          name: "Sfondo",
-        });
-        (image as PageBackgroundMark).isPageBackground = true;
-        image.setCoords();
-        canvas.add(image);
-        // subito sopra il workspace, sotto tutto il resto
-        const wsIndex = canvas.getObjects().indexOf(ws);
-        image.moveTo(wsIndex + 1);
-        canvas.discardActiveObject();
-        canvas.requestRenderAll();
-        save();
-      },
-      { crossOrigin: "anonymous" },
-    );
+    const foglio = getWorkspace();
+    if (foglio) impostaSfondoPagina(canvas, url, foglio, save);
   };
 
   // Dashboard V2: anteprima del progetto (SEMPRE pagina 1, come Canva) da
@@ -357,6 +330,10 @@ const buildEditor = ({
       ensureWorkspace(canvas); // paracadute json senza foglio (18/7)
       ensureCanvasObjectIds(canvas);
       normalizeWatermarkStack(canvas);
+      // ⚠️ `selectable`/`evented` NON viaggiano nel JSON: senza questa riga il
+      // blocco dello sfondo varrebbe solo nella sessione in cui l'hai messo, e
+      // riaprendo il progetto tornerebbe trascinabile.
+      normalizzaSfondoPagina(canvas);
       skipSave.current = previousSkip;
       save(); // import JSON = un solo passo di history/autosave
       autoZoom();
@@ -506,6 +483,7 @@ const buildEditor = ({
     if (target.json) {
       canvas.loadFromJSON(JSON.parse(target.json), () => {
         ensureWorkspace(canvas, w, h); // paracadute pagina avvelenata (18/7)
+        normalizzaSfondoPagina(canvas); // vedi loadJson: i blocchi non sono nel JSON
         finish();
       });
     } else {
@@ -792,6 +770,16 @@ const buildEditor = ({
       save();
     },
     setBackgroundImage,
+    // ⚠️ ESISTE PERCHE' L'IMMAGINE ADESSO NON SI CLICCA. Finche' era un oggetto
+    // qualunque la si toglieva selezionandola e premendo Canc; da quando il
+    // clic le passa attraverso, senza questo comando chi mette una foto per
+    // sbaglio non ha piu' nessun modo di levarla. Un blocco senza la sua via
+    // d'uscita non e' una protezione, e' una trappola.
+    hasBackgroundImage: () => !!trovaSfondoPagina(canvas),
+    removeBackgroundImage: () => {
+      if (!togliSfondoPagina(canvas)) return;
+      save();
+    },
     // Pannello SFONDI ([A5]): riempie la pagina con un gradiente lineare
     // (stessa matematica di `applyGradientFill`, ma sul workspace).
     setBackgroundGradient: (colors: string[], angleDeg: number) => {

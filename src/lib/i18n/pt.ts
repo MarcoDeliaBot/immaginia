@@ -2236,4 +2236,6 @@ export const pt: Record<TranslationKey, string> = {
   "dash.trash.domani": "Apagado amanhã",
   "dash.trash.oggi": "Apagado hoje",
   "toast.errorRetry": "Algo correu mal. Tente novamente.",
+  "bg.photo.remove": "Remover a foto de fundo",
+  "bg.photo.locked": "Definida como fundo: fica atrás de tudo e não pode ser movida",
 };

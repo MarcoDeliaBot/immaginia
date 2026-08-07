@@ -264,6 +264,23 @@ blocco»), con la **release 103**.
 | ✅ | ~~**51** — «Impostazioni» nel menu sotto l'avatar~~ | **Chiusa il 5/8.** Fuori da `DEST` in `sidebar-routes.tsx`, dentro `user-menu-analytics.tsx` come **collegamento vero** (`asChild` + `<Link>`). ⚠️ **Ha sfondato il budget e il tetto NON è stato alzato**: l'icona `Gift` è costata 335 byte in un chunk condiviso che l'editor scarica (423.695 su 423.500). Pagata estraendo le 29 chiavi di `support.*` — un pezzo della voce 32 — e il margine è **salito da 140 a 1.042 byte**. *(Quei due numeri sono del 5/8: il 7/8 la voce 32 ha portato il pacchetto a 408.163 e il tetto a 410.500, quindi il margine è 2.337. Restano scritti perché misurano quella consegna.)* Prova nelle due direzioni: a menu chiuso non compaiono da nessuna parte, a menu aperto sono `<a href>` |
 | ✅ | ~~**52** — «Premi» nel menu sotto l'avatar~~ | **Chiusa il 5/8.** Fuori da `DEST` in `sidebar-routes.tsx`, dentro `user-menu-analytics.tsx` come **collegamento vero** (`asChild` + `<Link>`). ⚠️ **Ha sfondato il budget e il tetto NON è stato alzato**: l'icona `Gift` è costata 335 byte in un chunk condiviso che l'editor scarica (423.695 su 423.500). Pagata estraendo le 29 chiavi di `support.*` — un pezzo della voce 32 — e il margine è **salito da 140 a 1.042 byte**. *(Quei due numeri sono del 5/8: il 7/8 la voce 32 ha portato il pacchetto a 408.163 e il tetto a 410.500, quindi il margine è 2.337. Restano scritti perché misurano quella consegna.)* Prova nelle due direzioni: a menu chiuso non compaiono da nessuna parte, a menu aperto sono `<a href>` |
 
+#### 2b · Le tue richieste del 7 agosto
+
+> ⚠️ **Questa sezione nasce da un rimprovero, e va letto prima delle righe.**
+> Marco, 7/8: «*è una cosa di cui abbiamo parlato in passato e avevi detto che
+> l'avresti sistemata, e non l'hai fatto. Ecco un'altra dimostrazione di cose
+> che dovevano essere inserite nella roadmap e anche dopo vari tentativi, vari
+> controlli, non è stata più ritrovata: quindi una richiesta andata persa*».
+> Ho cercato in tutte le conversazioni su disco — 64 file dal 18 giugno, i suoi
+> messaggi e i miei — e **la richiesta non c'è**: le chat di Cowork, dove il
+> progetto è nato, su questa macchina non ci sono. Quello che invece è certo e
+> misurabile è l'altra metà: **in questo file non c'era**. «Sfondo» compariva 57
+> volte, sempre per *togliere* lo sfondo o per il colore. Aveva ragione lui.
+
+| | Voce | Perché in questa posizione |
+|---|---|---|
+| ✅ | ~~**84** — l'immagine di sfondo non si può spostare~~ | **Chiusa il 7/8, ed era fatta a metà, non mancante.** Mettere una foto come sfondo funzionava già (pannello «Sfondo» → Foto); quello che ne usciva però era un oggetto qualunque. Misurato in browser **prima** di correggere: `selectable: true`, `evented: true`, `hasControls: true`, e un `set({left})` la spostava. In tutto il progetto `isPageBackground` compariva in **tre punti** e non lo bloccava nessuno. ⚠️ **La scelta meno ovvia**: non è stato usato `applyLockProps` (il blocco «alla Canva» della voce #60), che lascia l'oggetto **cliccabile** apposta per poterlo sbloccare. Su un oggetto che copre tutto il foglio quello sarebbe il difetto: diventerebbe il bersaglio di ogni clic a vuoto. Serve `evented: false` — la stessa scelta del livello di ritocco del timbro clone (26/7). ⚠️ **E va riapplicato al caricamento**: `selectable`/`evented` non viaggiano nel JSON, quindi senza normalizzazione il blocco varrebbe *solo nella sessione in cui hai messo la foto* — difetto invisibile a chi lo prova subito. ⚠️ **Conseguenza obbligatoria**: siccome il clic ora le passa attraverso, il pannello ha «**Togli la foto di sfondo**». Un blocco senza via d'uscita è una trappola. ⚠️ **Ha sfondato un budget e il tetto NON è stato alzato**: `use-editor.ts` è arrivato a **2269 righe su 2245**. Pagato spostando `setBackgroundImage` in `utils/page-background.ts`, che è anche la sua casa giusta — il file scende a **2233**, cioè **12 righe più corto di prima** di questo lavoro. 9 unitarie + 14 controlli in browser, collaudati **due volte** — e la prima volta ha rivelato che due di loro passavano per il motivo sbagliato: misuravano il clic al centro del foglio, dove c'e' il rettangolo di prova |
+
 #### 3 · Il tappo — tolto per un quinto il 7/8 — e la richiesta che ci sta dietro
 
 | | Voce | Perché in questa posizione |

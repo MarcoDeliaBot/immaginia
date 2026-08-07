@@ -127,6 +127,111 @@ su tutti e cinque i job del commit `6d8bd06`.
 
 ---
 
+## 7 agosto 2026 (dodicesimo blocco) - l'immagine di sfondo non si tocca
+
+Marco: «devo poter impostare anche un'immagine come sfondo e quando l'immagine
+è impostata come sfondo non può essere toccata o spostata, come fa Canva». E
+poi la parte che pesa di più: «*è una cosa di cui abbiamo parlato in passato e
+avevi detto che l'avresti sistemata, e non l'hai fatto. Ecco un'altra
+dimostrazione di cose che dovevano essere inserite nella roadmap e non è stata
+più ritrovata: una richiesta andata persa*».
+
+### Prima di rispondere: ho cercato
+
+Regola 16 di CLAUDE.md. Ho letto tutte le conversazioni su disco — 64 file dal
+18 giugno, i suoi messaggi e i miei. «Sfondo» + «immagine» da' 13 risultati e
+nessuno e' questo; «come sfondo / immagine di sfondo / sfondo bloccato» ne da' 5
+e sono tutti altro. **Non la trovo.** Ma non concludo che non l'abbia chiesta:
+il progetto e' nato in Cowork, e quelle conversazioni qui non ci sono.
+
+Quello che invece e' certo: **in `ROADMAP.md` non c'era**. «Sfondo» compariva 57
+volte, sempre per *togliere* lo sfondo o per il colore. Su questo aveva ragione,
+e adesso c'e' la sezione «2b · Le tue richieste del 7 agosto».
+
+### Non mancava: era fatta a meta'
+
+Mettere una foto come sfondo funzionava gia'. Misurato in browser **prima** di
+toccare niente:
+
+```
+selectable: true · evented: true · hasControls: true
+```
+
+`isPageBackground` esisteva in tre punti — dove nasce, nell'elenco delle
+proprieta' salvate, e nel pannello Livelli che lo legge per scrivere
+«· immagine» — e **non lo bloccava nessuno**.
+
+### Le tre scelte
+
+**1. `evented: false`, non `applyLockProps`.** Nel progetto c'e' gia' il blocco
+«alla Canva» della voce #60: lascia l'oggetto **cliccabile**, apposta, per
+poterlo sbloccare. Sullo sfondo sarebbe il difetto: copre tutto il foglio,
+quindi resterebbe il bersaglio di ogni clic a vuoto — si vorrebbe deselezionare
+e invece si prende lui. E' la stessa scelta gia' fatta il 26/7 per il livello di
+ritocco del timbro clone, per la stessa ragione.
+
+**2. Riapplicato al CARICAMENTO.** `selectable` ed `evented` non viaggiano nel
+JSON: Fabric ricostruisce l'immagine coi valori predefiniti. Senza
+`normalizzaSfondoPagina` sui due percorsi di caricamento, il blocco varrebbe
+**solo nella sessione in cui hai messo la foto** — e riaprendo il progetto
+domani sarebbe di nuovo trascinabile. E' il difetto che non si vede provando
+subito dopo aver scritto il codice.
+
+**3. Si puo' togliere.** ⚠️ Conseguenza obbligatoria, non un extra: da quando il
+clic le passa attraverso, senza un comando di rimozione chi mette una foto per
+sbaglio non ha piu' nessun modo di levarla. Un blocco senza via d'uscita e' una
+trappola. Il pannello «Sfondo» adesso dice che e' bloccata **e perche'**, e
+offre «Togli la foto di sfondo».
+
+E la riga «Sfondo» del pannello Livelli adesso porta al pannello giusto: alle
+foto se lo sfondo e' una foto, alle impostazioni se e' una tinta. Prima portava
+sempre alle impostazioni — dove il colore c'e' e la foto no.
+
+### Il budget, pagato invece che alzato
+
+`use-editor.ts` e' arrivato a **2269 righe su 2245**. Regola 18: il tetto non si
+alza, si paga il posto. `setBackgroundImage` si e' spostata in
+`utils/page-background.ts` — dove sta gia' tutto il resto dello sfondo, quindi
+non e' un trasloco di comodo — e il file e' sceso a **2233**: dodici righe piu'
+corto di **prima** di questo lavoro.
+
+⚠️ Una prova unitaria e' diventata rossa per lo spostamento, e ha fatto bene:
+sorvegliava che il blocco passasse dalla funzione condivisa, e guardava
+l'indirizzo vecchio. Adesso guarda tutti e due i file.
+
+### Tre prove sbagliate mie, prese dal collaudo
+
+**La prima.** Avevo scritto un controllo che spostava la foto con
+`bg.set({ left: ... })` e pretendeva che non si muovesse. E' rosso su un codice
+giusto: in Fabric `set` **scrive sempre** la proprieta', i `lock*` valgono per
+l'interazione. Sostituito con un **trascinamento vero col mouse**, che e' quello
+che Marco ha chiesto.
+
+⚠️ E la stessa svista era anche nella misura *iniziale*: avevo annotato «un
+`set({left})` la spostava davvero» come se fosse una prova del difetto. Non lo
+era. Le prove erano gli altri tre flag. Sta scritto nel file, perche' e' il tipo
+di dato che sembra confermare una diagnosi giusta senza confermarla.
+
+**La seconda, ed e' la piu' istruttiva: due controlli passavano per il motivo
+sbagliato.** Misuravo il clic e il trascinamento **al centro del foglio** — dove
+questa suite mette un rettangolo rosso all'inizio. Quindi il mouse prendeva il
+rettangolo, e «il clic non ha preso lo sfondo» risultava vero **anche con lo
+sfondo sbloccato**. L'ho scoperto solo perche' il collaudo, rompendo il blocco
+apposta, li ha lasciati verdi: senza quel passaggio avrei spedito due controlli
+che non controllano. E' esattamente la famiglia del 27/7 («una verifica che
+passa per il motivo sbagliato e' peggio di una che manca»).
+
+La cura ha due pezzi: si misura in un punto **dentro il foglio e lontano dal
+rettangolo**, e prima c'e' un **controllo positivo** — «il punto scelto e'
+davvero sopra la foto» — perche' altrimenti «il clic non prende lo sfondo»
+sarebbe vero anche puntando fuori dal foglio. Rifatto il collaudo: adesso
+rompendo `evented` diventano rossi **cinque** controlli invece di tre.
+
+**La terza.** L'elenco delle lingue nella prova unitaria l'avevo scritto a
+mano e conteneva `tr`, `ar`, `ja` — lingue che questo progetto non ha. Adesso si
+deriva dalla cartella: cosi' non e' rossa per colpa propria, e non resta verde
+ignorando una lingua nuova.
+
 ## 7 agosto 2026 (undicesimo blocco) - il cestino cancella per davvero
 
 Marco: «1 procedi con la cancellazione vera del cestino (Elimina

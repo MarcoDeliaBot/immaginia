@@ -10,7 +10,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ImageIcon, Loader, Palette, Search, X } from "lucide-react";
+import { AlertTriangle, ImageIcon, Loader, Lock, Palette, Search, Trash2, X } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -132,6 +132,14 @@ export const BackgroundSidebar = ({
     });
   }, [data]);
 
+  // ⚠️ UN CONTATORE, NON UN BOOLEANO. La presenza della foto la sa il canvas,
+  // non React: tenerne una copia in stato vorrebbe dire due verita' che
+  // divergono appena qualcuno toglie lo sfondo da un'altra parte (annulla,
+  // cambio pagina, comando). Qui si conta solo «e' successo qualcosa», e la
+  // risposta si richiede ogni volta a chi la sa davvero.
+  const [giri, setGiri] = useState(0);
+  const conFoto = giri >= 0 && !!editor?.hasBackgroundImage();
+
   const applyColor = (value: string) => {
     editor?.changeBackground(value);
     pushRecent({ kind: "color", value });
@@ -142,6 +150,7 @@ export const BackgroundSidebar = ({
   };
   const applyImage = (image: StockImage) => {
     editor?.setBackgroundImage(image.urls.regular);
+    setGiri((n) => n + 1);
     pushRecent({
       kind: "image",
       url: image.urls.regular,
@@ -155,6 +164,7 @@ export const BackgroundSidebar = ({
     if (r.kind === "color") editor?.changeBackground(r.value);
     else if (r.kind === "gradient") editor?.setBackgroundGradient(r.colors, r.angle);
     else editor?.setBackgroundImage(r.url);
+    setGiri((n) => n + 1);
   };
 
   const onSearch = (e: React.FormEvent) => {
@@ -206,6 +216,38 @@ export const BackgroundSidebar = ({
           </button>
         </div>
       </div>
+
+      {/* ── LA FOTO DI SFONDO C'E', ED E' BLOCCATA ──────────────────────────
+          ⚠️ Questo riquadro non e' decorativo: e' la CONSEGUENZA del blocco.
+          Da quando il clic passa attraverso l'immagine, chi ne mette una per
+          sbaglio non ha piu' nessun modo di levarla dal foglio — e un blocco
+          senza la sua via d'uscita e' una trappola, non una protezione.
+          Dice anche PERCHE' non si riesce a selezionarla: senza, sembra un
+          guasto. */}
+      {conFoto && (
+        <div className="px-4 pt-3" data-testid="bg-photo-set">
+          <div className="rounded-xl bg-slate-100 px-3 py-2.5">
+            <p className="flex items-start gap-2 text-[13.5px] leading-5 text-slate-700">
+              <Lock className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden="true" />
+              {t("bg.photo.locked")}
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              data-testid="bg-photo-remove"
+              onClick={() => {
+                editor?.removeBackgroundImage();
+                setGiri((n) => n + 1);
+              }}
+              className="mt-2 h-auto min-h-[44px] w-full gap-2 bg-white text-[14px]"
+            >
+              <Trash2 className="size-4" aria-hidden="true" />
+              {t("bg.photo.remove")}
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* Recenti (condivisi tra le schede) */}
       {recents.length > 0 && (

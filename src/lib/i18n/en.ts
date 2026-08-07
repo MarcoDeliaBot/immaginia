@@ -1623,6 +1623,8 @@ export const en = {
   "social.publish.failed": "Publishing failed.",
   "social.unpublish.done": "Removed from publication.",
   "social.limited": "Your account is limited: you can't publish or comment right now. Write to us from Support if you think this is a mistake.",
+  "bg.photo.remove": "Remove background photo",
+  "bg.photo.locked": "Set as background: it stays behind everything and can't be moved",
 } as const;
 
 export type TranslationKey = keyof typeof en;
