@@ -64,6 +64,39 @@ const lines = (relativePath) =>
     const prefissi = [
       ...new Set([...testo.matchAll(/^\s*"([a-zA-Z0-9]+)\./gm)].map((m) => m[1])),
     ];
+    // ── ⚠️ SI GUARDANO LE CHIAVI ESATTE, NON IL PREFISSO (7/8) ───────────────
+    // La prima stesura cercava il prefisso: chiunque scrivesse `"social.` doveva
+    // registrare `en-social`. Semplice, e **impedisce l'unica estrazione che
+    // resta possibile**. I gruppi ancora dentro `en.ts` sono grossi proprio
+    // perché l'editor ne usa qualche chiave: di `social.*` ne usa **2 su 93**,
+    // di `dash.*` **3 su 139**. Portarli fuori interi rimetterebbe tutto nel
+    // pacchetto iniziale via la registrazione dell'editor — cioè zero guadagno.
+    // La cosa giusta è lasciare in `en.ts` le poche chiavi che l'editor mostra
+    // e far uscire le altre novanta; ma un controllo per prefisso accuserebbe
+    // l'editor per chiavi che non sono mai uscite.
+    //
+    // Quindi: si estraggono le chiavi ESATTE del pezzo, e un file lo «usa» se
+    // ne nomina una. Più preciso e più severo insieme — prima un file che
+    // scriveva `"social.qualcosa"` di una chiave rimasta in `en.ts` era rosso
+    // per niente, e un file che ne usa una uscita restava rosso comunque.
+    //
+    // ⚠️ RESTA la regola del prefisso per le chiavi COSTRUITE a runtime
+    // (`` `dash.preset.${x}` ``): lì il nome non esiste nel sorgente e nessuna
+    // analisi statica può sapere quale chiave finisce in `t()`. Chi costruisce
+    // un nome con un prefisso del pezzo viene trattato come se le usasse tutte,
+    // che è l'unica ipotesi prudente.
+    const chiaviPezzo = [...testo.matchAll(/^\s*"([^"]+)":/gm)].map((m) => m[1]);
+    const usaUnaChiave = (s) =>
+      chiaviPezzo.some((k) => s.includes(`"${k}"`) || s.includes(`\`${k}\``)) ||
+      // ⚠️ Il backtick deve stare ATTACCATO al prefisso, e in mezzo può esserci
+      // solo un pezzo di nome. La prima stesura accettava qualunque cosa fra i
+      // due (`` `[^`]*video\.[^`]*\$\{ ``) e ha subito accusato `llms.txt`, che
+      // non usa nessuna chiave: dentro un template c'era la frase «grafiche da
+      // stampa e video. Strumenti professionali… ${costo}». È la stessa trappola
+      // dei commenti, trovata due volte nella stessa ora — un controllo che
+      // cerca testo non sa distinguere il codice dall'italiano. Una chiave
+      // costruita non ha spazi e comincia dove comincia il template.
+      prefissi.some((p) => new RegExp("`" + p + "\\.[a-zA-Z0-9_.]*\\$\\{").test(s));
     // ⚠️ LA REGISTRAZIONE È TRANSITIVA, e la prima stesura di questo controllo
     // non lo sapeva: pretendeva che OGNI file registrasse, e accusava quattro
     // file dello Studio Video che sono importati **solo** da `app/video/page.tsx`
@@ -110,8 +143,7 @@ const lines = (relativePath) =>
       if (coperto.size === prima) break;
     }
     const usaSenzaRegistrare = prodotto.filter(
-      (f) =>
-        prefissi.some((p) => new RegExp(`["\`]${p}\\.`).test(testi.get(f))) && !coperto.has(f),
+      (f) => usaUnaChiave(testi.get(f)) && !coperto.has(f),
     );
     check(
       `pezzi di dizionario: chi usa «${prefissi.join(", ")}» registra ${modulo}`,
@@ -882,8 +914,33 @@ if (!existsSync(manifestPath)) {
     // ne usa qualcuno, quindi non basta spostarli. Chi arriva dopo non prenda
     // questo margine come spazio libero: è il costo della prossima funzione che
     // tocca l'editor, e quando finisce si paga estraendo, non alzando.
-    check("JavaScript iniziale editor (raw)", rawBytes, 415_500, " B");
-    check("JavaScript iniziale editor (gzip)", gzipBytes, 145_000, " B");
+    // ── 7/8, SECONDO GIRO: fuori `social`, `dash`, `collab`, `board` ────────
+    // Da 413 013 a **408 163 B**. Il tetto scende a **410 500** (2 337 B di
+    // margine, la stessa misura delle volte precedenti).
+    //
+    // ⚠️ QUATTRO GRUPPI, MA SOLO DUE SI VEDONO QUI, e vale la pena scriverlo
+    // perché il prossimo che estrae non si aspetti un guadagno che non arriva.
+    // Cercando le chiavi dentro i 46 chunk che questa misura somma: `social` e
+    // `collab` sono **fuori**, `dash` e `board` sono **dentro lo stesso** — le
+    // loro superfici (`dashboard-header`, `templates-section`,
+    // `projects-section`, `board-client`) compaiono nel manifesto della rotta
+    // editor, quindi le stringhe si sono spostate in un chunk che questo
+    // conteggio comprende comunque.
+    //
+    // Sono rimaste fuori da `en.ts` lo stesso, ed è il motivo per cui non sono
+    // state rimesse: `en.ts` è il fallback SINCRONO, cioè l'unico dizionario
+    // che **ogni** pagina scarica — la home, i prezzi, il blog, le nove pagine
+    // di marketing. 6,5 KB in meno li incassano tutte, anche se questo
+    // particolare numero non li mostra.
+    //
+    // ⚠️ E resta una domanda aperta più grossa di questa voce: **perché la
+    // rotta dell'editor porta con sé `dashboard-client` e la testata della
+    // dashboard?** Nessun file dell'editor le importa — verificato risalendo
+    // gli import e il layout radice. Non è stata inseguita qui perché non è la
+    // voce 32, ma se davvero l'editor scarica mezza dashboard vale più di tutta
+    // questa estrazione messa insieme.
+    check("JavaScript iniziale editor (raw)", rawBytes, 410_500, " B");
+    check("JavaScript iniziale editor (gzip)", gzipBytes, 144_000, " B");
   }
 }
 
@@ -1001,8 +1058,9 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // causato dal dizionario non si concede.
       // 7/8: scendono anche questi due, per la stessa estrazione della voce 32
       // (1 680 859 e 507 256 misurati). Da 1 694 000 e 512 000.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_684_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_500, " B");
+      // 7/8, secondo giro: 1 670 144 e 504 306 misurati. Da 1 684 000 e 509 500.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_673_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 506_500, " B");
     }
   }
 }

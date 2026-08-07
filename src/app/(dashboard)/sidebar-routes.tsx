@@ -29,6 +29,15 @@ import { useCheckout } from "@/features/subscriptions/api/use-checkout";
 import { useI18n } from "@/lib/i18n";
 
 import { SidebarItem } from "./sidebar-item";
+import { enDash } from "@/lib/i18n/en-dash";
+import { enBoard } from "@/lib/i18n/en-board";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enDash);
+registraDizionarioExtra(enBoard);
 
 // Sidebar dashboard SOLO ICONE (Marco 19/7):
 // - Billing TOLTO (resta nel menu avatar e nella pagina /account)

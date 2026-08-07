@@ -42,6 +42,13 @@ import {
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n";
+import { enDash } from "@/lib/i18n/en-dash";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enDash);
 
 const FORMATI: TranslationKey[] = [
   "dash.preset.post",

@@ -29,6 +29,13 @@ import {
 } from "@/features/social/collections";
 import { cleanTag, saveTags } from "@/features/social/tags";
 import { ReportDialog } from "@/features/social/report-dialog";
+import { enSocial } from "@/lib/i18n/en-social";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enSocial);
 
 export function DesignDetailClient({
   params,

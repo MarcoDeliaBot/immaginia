@@ -38,6 +38,9 @@ import { McpAccessPanel } from "./mcp-access-panel";
 import { enAccount } from "@/lib/i18n/en-account";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enDash } from "@/lib/i18n/en-dash";
+
+registraDizionarioExtra(enDash);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —

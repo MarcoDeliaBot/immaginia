@@ -44,6 +44,13 @@ import { MessagesIcon } from "@/features/social/messages-icon";
 import { useI18n } from "@/lib/i18n";
 
 import { useDashboardSearch } from "./dashboard-search";
+import { enDash } from "@/lib/i18n/en-dash";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enDash);
 
 export const DashboardHeader = () => {
   const { t } = useI18n();

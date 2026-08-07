@@ -61,6 +61,13 @@ const PAGINE = {
   rep: ["/dev/reputazione-preview"],
   video: ["/video"],
   cockpit: ["/dev/dashboard-preview"],
+  dash: ["/dev/dashboard-preview"],
+  social: ["/gallery", "/dev/dashboard-preview"],
+  // ⚠️ Ha un segmento dinamico: `/dev/collaboration-preview` da solo è 404, e
+  // il controllo sulle chiavi grezze passava perché non c'era niente da
+  // leggere. È il motivo per cui accanto c'è sempre la misura dei caratteri.
+  collab: ["/dev/collaboration-preview/anteprima"],
+  board: ["/dev/board-preview"],
 };
 
 const dirI18n = path.join(process.cwd(), "src", "lib", "i18n");

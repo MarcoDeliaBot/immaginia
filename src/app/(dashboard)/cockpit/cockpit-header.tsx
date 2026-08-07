@@ -41,6 +41,13 @@ import type { ProjectItem } from "../projects-view";
 import { CreateCard, type Preset } from "./create-card";
 import { SocialPicker } from "../social-picker";
 import { ResumeCard, greetingKey } from "./resume-card";
+import { enDash } from "@/lib/i18n/en-dash";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enDash);
 
 interface CockpitHeaderProps {
   search: string;

@@ -24,6 +24,10 @@ import type { enReputazione } from "./en-reputazione";
 import type { enAnalytics } from "./en-analytics";
 import type { enAuth } from "./en-auth";
 import type { enAccount } from "./en-account";
+import type { enSocial } from "./en-social";
+import type { enDash } from "./en-dash";
+import type { enCollab } from "./en-collab";
+import type { enBoard } from "./en-board";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
@@ -34,4 +38,8 @@ export type TranslationKey =
   | keyof typeof enReputazione
   | keyof typeof enAnalytics
   | keyof typeof enAuth
-  | keyof typeof enAccount;
+  | keyof typeof enAccount
+  | keyof typeof enSocial
+  | keyof typeof enDash
+  | keyof typeof enCollab
+  | keyof typeof enBoard;

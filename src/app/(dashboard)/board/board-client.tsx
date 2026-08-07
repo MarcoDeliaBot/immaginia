@@ -25,6 +25,13 @@ import {
   type ProjectRole,
   type ProjectStage,
 } from "@/lib/project-workflow";
+import { enBoard } from "@/lib/i18n/en-board";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enBoard);
 
 interface BoardProjectView {
   id: string;

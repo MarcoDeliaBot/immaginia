@@ -22,6 +22,13 @@ import {
   deleteComment,
   reportComment,
 } from "@/features/social/comments";
+import { enSocial } from "@/lib/i18n/en-social";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enSocial);
 
 // tempo relativo compatto e localizzato ("adesso", "2 h", "3 g"). Robusto:
 // se la data non si parserizza, torna stringa vuota (nessun crash).

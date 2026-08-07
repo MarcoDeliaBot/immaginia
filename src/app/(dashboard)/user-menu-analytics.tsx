@@ -5,6 +5,13 @@ import Link from "next/link";
 
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useI18n } from "@/lib/i18n";
+import { enDash } from "@/lib/i18n/en-dash";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enDash);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA VOCE «ANALYTICS» DEL MENU AVATAR (3/8, chiesta da Marco).

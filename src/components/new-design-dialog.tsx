@@ -17,6 +17,13 @@ import { FORMATI_SOCIAL } from "@/lib/social-formats";
 import { FORMATI_HERO } from "@/features/hero/formati-hero";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { enSocial } from "@/lib/i18n/en-social";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enSocial);
 
 type Cat = "hero" | "social" | "print" | "web" | "business";
 

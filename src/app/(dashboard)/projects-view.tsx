@@ -58,6 +58,13 @@ import {
 import { ProjectPagePreview } from "./project-page-preview";
 import { ThumbImg } from "./thumb-img";
 import { CardQuickActions } from "./card-quick-actions";
+import { enDash } from "@/lib/i18n/en-dash";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enDash);
 
 export interface ProjectItem {
   id: string;

@@ -36,6 +36,9 @@ import { projectKind, type ProjectItem } from "../projects-view";
 import { ThumbImg } from "../thumb-img";
 import { enCockpit } from "@/lib/i18n/en-cockpit";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enDash } from "@/lib/i18n/en-dash";
+
+registraDizionarioExtra(enDash);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —

@@ -21,6 +21,13 @@ import {
   deleteCollection,
   fetchCollectionItems,
 } from "@/features/social/collections";
+import { enSocial } from "@/lib/i18n/en-social";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enSocial);
 
 export const SavedView = () => {
   const { t } = useI18n();

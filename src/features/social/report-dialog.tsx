@@ -7,6 +7,12 @@ import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
 import { enSupport } from "@/lib/i18n/en-support";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enSocial } from "@/lib/i18n/en-social";
+
+// Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
+// (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
+// un caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enSocial);
 
 // Vedi `support-client.tsx`: le stringhe dell'assistenza stanno fuori dal
 // pacchetto iniziale, e ogni superficie che le mostra le registra all'import.
