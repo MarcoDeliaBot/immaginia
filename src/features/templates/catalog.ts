@@ -48,6 +48,19 @@ export type CatalogTemplate = {
   metaName: string;
   /** true se il nome è duplicato: utile a segnalarlo in Admin. */
   duplicateName?: boolean;
+  /**
+   * Quando è stato toccato l'ultima volta, in ISO. `null` per i built-in, che
+   * non hanno una data: nascono col codice.
+   *
+   * ⚠️ SERVE A DUE COSE, ed è nata perché mancavano entrambe (7/8, voce 33).
+   * (1) La **sitemap**: fino a oggi scriveva `lastModified: now` su ogni
+   * pagina, cioè dichiarava a Google che tutte e settantasette cambiano ogni
+   * giorno — una data che non porta informazione è una data che si smette di
+   * leggere. (2) La **promessa pubblica**: `/immaginia-vs-canva` dice «Decine,
+   * e ne nascono ogni giorno», e senza una data quella frase non è né vera né falsa: è
+   * invisibile. Con la data si può misurare, e quindi difendere.
+   */
+  aggiornatoIl?: string | null;
 };
 
 // ── FAQ comuni riusabili ──────────────────────────────────────────────
@@ -164,6 +177,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
         width: projects.width,
         height: projects.height,
         isPro: projects.isPro,
+        updatedAt: projects.updatedAt,
       })
       .from(projects)
       .where(
@@ -186,6 +200,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
       slug: slugify(t.name),
       source: "db" as const,
       metaName: t.name,
+      aggiornatoIl: t.updatedAt ? new Date(t.updatedAt).toISOString() : null,
     }));
   } catch {
     // Neon irraggiungibile (es. build con URL fittizia): solo i built-in.

@@ -30,6 +30,10 @@ import { Crown, LayoutTemplate, Pencil, RefreshCw, Save, Trash2, X } from "lucid
 
 import { AdminBlocco } from "./admin-blocco";
 import { adminHeaders, type TemplateRow, type UserLite } from "./admin-types";
+import {
+  freschezzaModelli,
+  spiegaFreschezza,
+} from "@/features/templates/freschezza";
 
 export const AdminTemplatesSection = ({
   adminKey,
@@ -153,6 +157,14 @@ export const AdminTemplatesSection = ({
     if (authed) void loadTemplates();
   }, [authed, loadTemplates]);
 
+  // ── LA PROMESSA «NE NASCONO OGNI GIORNO», MISURATA (voce 33, 7/8) ──
+  // ⚠️ Nessuna chiamata in più: le date sono gia' nelle righe che questa
+  // sezione carica. Marco ha deciso il 4/8 che la frase su
+  // `/immaginia-vs-canva` RESTA — e' un impegno legato al flusso n8n, non una
+  // bugia. Ma un impegno che nessuno misura e' indistinguibile da una bugia:
+  // fino a oggi non c'era nessun modo di sapere se fosse mantenuto.
+  const fresco = freschezzaModelli(tpls.map((t) => t.updatedAt));
+
   return (
     <AdminBlocco
       testId="admin-templates"
@@ -160,6 +172,21 @@ export const AdminTemplatesSection = ({
       sottotitolo="Rinomina, riassegna o togli i progetti pubblicati come template."
       conteggio={tpls.length}
     >
+      {tpls.length > 0 && (
+        <p
+          data-testid="modelli-freschezza"
+          data-stato={fresco.stato}
+          className={`mb-3 rounded-xl px-3 py-2 text-[15px] leading-6 ${
+            fresco.stato === "mantenuta"
+              ? "bg-emerald-50 text-emerald-900"
+              : fresco.stato === "in-ritardo"
+                ? "bg-amber-50 text-amber-900"
+                : "bg-red-50 text-red-900"
+          }`}
+        >
+          {spiegaFreschezza(fresco)}
+        </p>
+      )}
       {/* «Aggiorna» sta QUI e non nel titolo: un pulsante dentro un `<summary>`
           richiude il blocco mentre lo premi — il click risale al `<details>`. */}
       <div className="flex items-center justify-end pb-2">

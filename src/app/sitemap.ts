@@ -90,9 +90,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let templatePages: MetadataRoute.Sitemap = [];
   try {
     const all = await getAllTemplates();
+    // ⚠️ LA DATA VERA, NON `now` (7/8, misurato). Fino a oggi ogni pagina di
+    // questa sitemap dichiarava `lastModified: now`: settantasette indirizzi
+    // che affermano di essere cambiati **ogni giorno**, comprese le pagine
+    // legali ferme da settimane. Una data che vale sempre non porta
+    // informazione, e un motore che se ne accorge smette di leggerla — quindi
+    // il giorno in cui un modello cambia DAVVERO non lo distingue da ieri.
+    // I built-in restano su `now` perché non hanno una data propria: nascono
+    // col codice, e mentire su di loro non aggiungerebbe niente.
     templatePages = all.map((t) => ({
       url: `${SITE}/modelli/${t.categorySlug}/${t.slug}`,
-      lastModified: now,
+      lastModified: t.aggiornatoIl ? new Date(t.aggiornatoIl) : now,
       changeFrequency: "weekly",
       priority: 0.7,
     }));
