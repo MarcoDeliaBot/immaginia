@@ -1,8 +1,12 @@
 # Cutover su ServerPlan — guida operativa
 
-> Scritto il 25 luglio 2026, **riallineato il 2 agosto**. Preparato in anticipo,
-> da eseguire quando avrò accesso al VPS.
+> Scritto il 25 luglio 2026, riallineato il 2 agosto, **e il 7 agosto** con la
+> parte che mancava: *che cosa si rompe, quanto costa, che cosa deve decidere
+> Marco*. Preparato in anticipo, da eseguire quando avrò accesso al VPS.
 > Decisione di riferimento: `docs/PIANO-INFRASTRUTTURA-ZERO-COSTI.md`.
+>
+> **Se hai poco tempo, leggi solo la parte 0**: è quella per decidere. Le
+> sezioni 1-5 sono il «come», e servono il giorno in cui si esegue.
 
 > ### ⚠️ Che cosa è cambiato dal 25 luglio, e perché sta scritto qui
 >
@@ -57,6 +61,106 @@ opzioni sono due: lasciare UploadThing dov'è — funziona, è su piano gratuito
 non dà fastidio — oppure portare anche quel percorso su SeaweedFS, che vuol
 dire riscrivere `carica-asset.ts` e il route handler. Non è un dettaglio da
 scoprire durante il cutover: sono due strade con due costi diversi.
+
+---
+
+# 0 · Il piano sulla carta (7 agosto) — per decidere, non per eseguire
+
+> Marco, 7/8: «*prepara il cutover sulla carta*», dopo aver chiesto se le cose
+> in corso andassero rifatte dopo lo spostamento. Questa parte risponde a
+> quattro domande: **che cosa si rompe, quanto costa, che cosa devi decidere
+> tu, e che cosa ci guadagniamo.** Il «come» tecnico è nelle sezioni 1-5.
+>
+> ⚠️ Distinzione tenuta per tutta la sezione: quello che ho **misurato** e
+> quello che ho **stimato**. Non sono la stessa cosa e mescolarle è il modo di
+> far prendere una decisione su un numero inventato.
+
+## 0a · Che cosa si rompe — **misurato nel codice, non stimato**
+
+In tutto il repository ci sono **6 riferimenti a Vercel, su 5 file**. È il dato
+più importante di questa pagina: l'applicazione è pochissimo legata alla
+piattaforma, e quasi tutto quello che facciamo oggi si sposta senza toccarlo.
+
+| Che cosa | Dove | Effetto se non si fa niente | Rimedio |
+|---|---|---|---|
+| La **revisione** mostrata | `api/health.ts:51`, `roadmap/page.tsx:644` (`VERCEL_GIT_COMMIT_SHA`) | `/api/health` e la roadmap pubblica dicono `null`: si perde il modo di sapere **quale codice sta girando** — che è come abbiamo verificato ogni consegna di oggi | Una variabile scritta dallo script di rilascio. Mezz'ora |
+| **Vercel Analytics** | `layout.tsx:7` | Smette di raccogliere. ⚠️ Perdita **parziale**: Google Analytics è attivo dal 3/8 e resta | Togliere il pacchetto, oppure niente |
+| Il **riconoscimento dell'ambiente** | `ambiente-esecuzione.ts:39`, `cartello-prova.tsx` (`VERCEL_ENV`) | Il cartello «sito di prova» non compare più: **il gemello smette di dichiararsi**, ed è la protezione contro il lavorare per sbaglio sul sito vero | Una variabile d'ambiente nostra. Un'ora |
+
+**Che cosa NON si rompe**, e vale la pena dirlo: il **database** (Neon resta,
+invariato), il **codice dello storage** (già S3-compatibile: cambia
+`STORAGE_ENDPOINT`), la **posta** (ServerPlan, invariata), e le **173 suite di
+prove**, che girano contro un indirizzo qualunque.
+
+## 0b · Che cosa cambia comportamento **senza rompersi** — la parte insidiosa
+
+Queste non danno errore: cambiano prestazioni o consumi, e si scoprono dopo.
+
+| | Misurato | Che cosa succede sul VPS |
+|---|---|---|
+| **Ottimizzatore immagini di Next** | **23 usi** di `next/image` | Su Vercel è un servizio esterno; sul VPS gira **in casa** con `sharp` e consuma CPU **della stessa macchina** che serve le pagine. È la voce che può sorprendere: una galleria molto visitata rallenta il sito |
+| **ISR e cache** | **10 file** con `revalidate`/`unstable_cache` | Self-hosted usa il **disco**. Su una macchina sola funziona; con due istanze servirebbe una cache condivisa |
+| **`after()`** | 1 uso (`ticket-avviso.ts:123`) | Su Vercel la piattaforma tiene vivo il lavoro dopo la risposta; self-hosted gira nel processo. Funziona, ma va verificato che un riavvio non lo tronchi |
+| **Limite di frequenza** | in memoria, per istanza | Su una macchina sola va bene. È la **voce 10** della coda, e resta com'è |
+
+## 0c · I rischi, in ordine di quanto fanno male
+
+| | Rischio | Quanto è probabile | Che cosa lo contiene |
+|---|---|---|---|
+| 🔴 | **Il VPS non regge** l'applicazione più SeaweedFS più l'ottimizzatore immagini | ⚠️ **Non lo so: non conosco le specifiche del VPS.** È la prima cosa da sapere | Lo staging sul VPS (passo 1) lo dice **prima** di spostare il dominio |
+| 🔴 | **Fermo del servizio** durante il cambio DNS | Bassa se il TTL è già a 300 | Ritorno indietro in 5 minuti rimettendo A e CNAME su Vercel |
+| 🟡 | **I file su R2 non arrivano tutti** su SeaweedFS | Media: è una copia di molti oggetti | Copia **prima** del cutover, con conteggio a monte e a valle |
+| 🟡 | **UploadThing dimenticato** | Alta se non si decide prima | È la decisione 1 qui sotto |
+| 🟢 | Perdita di dati | Molto bassa: **il database non si tocca** | — |
+
+## 0d · I tempi — ⚠️ **stime, non misure**
+
+Non ho mai fatto questo cutover e non conosco la macchina: questi numeri
+servono a dare un ordine di grandezza, non a prendere un impegno.
+
+| Fase | Stima | Chi |
+|---|---|---|
+| Preparare il VPS (Node 22, SeaweedFS, Tunnel) | mezza giornata | io, con l'accesso |
+| Staging sul VPS e le 173 prove verdi | mezza giornata | io |
+| Copia dei file da R2 | ⚠️ dipende da quanti sono: **non l'ho misurato** | io |
+| Le tre correzioni della sezione 0a | ~2 ore | io |
+| Il cambio DNS e le verifiche | ~1 ora, di cui **pochi minuti** di rischio vero | io, tu guardi |
+| Sorveglianza | 24-48 ore con Vercel ancora acceso | io |
+
+## 0e · Che cosa devi decidere **prima**, non durante
+
+1. **UploadThing resta o si sposta?** Lasciarlo dov'è costa zero e funziona
+   (piano gratuito). Spostarlo vuol dire riscrivere `carica-asset.ts`.
+   ⚠️ Se non si decide, il cutover copre metà dei caricamenti e l'altra metà
+   continua a passare da un servizio esterno **senza che nessuno lo sappia**.
+2. **Quanto fermo accetti?** Con il TTL a 300 e il ritorno indietro pronto,
+   parliamo di minuti. Ma «minuti» va detto prima, non scoperto.
+3. **Per quanto tempo Vercel resta acceso** come rete di sicurezza. Finché c'è,
+   si torna indietro in cinque minuti.
+
+## 0f · Che cosa non so, e che serve sapere prima di cominciare
+
+- ⛔ **Le specifiche del VPS**: processori, memoria, disco. Determinano se
+  applicazione, storage e ottimizzatore immagini stanno insieme. **È il primo
+  numero da avere.**
+- ⛔ **Quanto occupa oggi R2**: decide quanto dura la copia.
+- ⛔ Se sul VPS c'è già **Node 22** (la versione che CI e produzione usano).
+
+## 0g · Che cosa ci guadagniamo — tre voci aperte, una causa sola
+
+Questo è il motivo per cui il cutover vale più di quanto sembri: **oggi tre
+voci della lista stanno ferme in tre punti diversi e hanno la stessa causa.**
+
+| | Voce | Perché il VPS la chiude |
+|---|---|---|
+| 💰 | **I minuti dei controlli** (~29-76 $/mese) | Il runner può stare **sulla stessa macchina**: zero minuti fatturati, per sempre |
+| 🔬 | **Il gemello** | Un ambiente di prova vero, invece di un'anteprima Vercel protetta che dall'esterno **non si riesce nemmeno a leggere** |
+| 📣 | **La modifica in tempo reale** | È una **promessa pubblica viva** e su Vercel Hobby non si può mantenere: un websocket lì non regge. A cascata anche la lavagna collaborativa |
+
+⚠️ **E il rovescio, detto:** il gemello su Vercel Preview, se lo costruiamo
+adesso, **si butta via** dopo il cutover. È l'unico lavoro in corso che
+rischia di essere fatto due volte — tutto il resto (cestino, voce 58, le voci
+verdi della coda) è codice dell'applicazione e si sposta com'è.
 
 ---
 
@@ -186,11 +290,34 @@ subito significherebbe restare senza rete di sicurezza.
 ## 5 · Dopo il cutover (tocca a me)
 
 - `NEXTAUTH_URL` e `AUTH_URL` sul dominio definitivo;
-- URL di redirect OAuth quando attiverai Google/GitHub;
+- ⚠️ **Gli indirizzi di ritorno di Google e GitHub — che sono ACCESI dal 5
+  agosto.** Questa riga diceva «quando attiverai»: non è più vero, e la
+  differenza non è di forma. Se il dominio cambia e quegli indirizzi restano
+  quelli vecchi, **chi entra con Google o GitHub non entra più**. Vanno
+  aggiornati su Google Cloud Console e su GitHub *lo stesso giorno*, e sono
+  due pannelli tuoi — quindi è il quarto punto della lista «cosa serve da
+  Marco» qui sotto, non una mia riga di rifinitura;
 - `EMAIL_FROM` su `info@immaginia.com` con lo SMTP ServerPlan già incluso;
+- le tre correzioni della sezione **0a** (revisione, analytics, ambiente);
 - monitoraggio: `/api/health` interrogato dall'esterno con avviso se cade.
 
 ## Che cosa serve da Marco
 
-Soltanto **accesso SSH al VPS e autorizzazione Cloudflare**. Tutto il resto —
-configurazione, migrazione, verifiche — è già scritto qui e nei due script.
+⚠️ Questa sezione diceva «**soltanto** accesso SSH e autorizzazione
+Cloudflare». Era incompleta, e l'incompletezza faceva sembrare il cutover una
+faccenda tecnica quando metà è decisione. L'elenco vero:
+
+**Accessi**
+1. **SSH al VPS**, e le sue specifiche (processori, memoria, disco) — è il
+   primo numero da avere, vedi **0f**;
+2. **Autorizzazione Cloudflare** per il Tunnel e per i DNS.
+
+**Decisioni** (vedi **0e**, con i costi di ciascuna)
+3. UploadThing resta o si sposta; quanto fermo accetti; per quanto tempo
+   Vercel resta acceso come rete di sicurezza.
+
+**Un gesto tuo, il giorno stesso**
+4. Aggiornare gli indirizzi di ritorno di **Google** e **GitHub** sul dominio
+   nuovo. Sono i tuoi pannelli, e senza quello l'entrata sociale si spegne.
+
+Tutto il resto — configurazione, migrazione, verifiche — è mio.
