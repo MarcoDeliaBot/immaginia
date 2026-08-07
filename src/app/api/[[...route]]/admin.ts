@@ -143,6 +143,20 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
   })
+  // ── LA PROVA A VUOTO DEL CESTINO (voce 79, 7/8) ──────────────────────────
+  // ⚠️ SOLA LETTURA, ED E' IL PUNTO. Il nome dice «anteprima» e la funzione
+  // che chiama non contiene nessuna `DELETE`: si vede che cosa sparirebbe
+  // PRIMA che sparisca, e la cancellazione si accende solo dopo che Marco ha
+  // guardato il numero. Chi un giorno aggiungera' la cancellazione la metta
+  // in una rotta SUA, in POST: se questa diventasse distruttiva, un giro di
+  // browser o un prefetch la eseguirebbe senza che nessuno l'abbia chiesto.
+  .get("/cestino-anteprima", async (c) => {
+    if (!(await allowSuper(c))) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+    const { analizzaCestino } = await import("@/lib/server/cestino-analisi");
+    return c.json(await analizzaCestino());
+  })
   // ── SEED GALLERIA (20/7): semina /esplora coi nostri template built-in così
   // non è mai vuota (piano Social S1). Attribuiti a un account UFFICIALE
   // @immaginia (creato qui; "immaginia" è riservato via API). Idempotente:
@@ -217,100 +231,13 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // (admin/chiave). NON espone chiavi: solo host dell'endpoint (già pubblico in
   // ogni URL R2) e nome bucket. È qui che l'errore R2 — altrimenti ingoiato dal
   // fallback silenzioso dell'autosave — diventa finalmente visibile.
+  // La diagnostica vera vive in `lib/server/storage-health.ts` (estratta il
+  // 7/8): qui resta il controllo d'accesso, che e' l'unica cosa che una rotta
+  // deve sapere. Il tetto di questo file era a una riga dal limite.
   .get("/storage-health", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-    const { getStorage, readStorageEnv, isStorageConfigured } = await import(
-      "@/lib/storage"
-    );
-    const env = readStorageEnv();
-    const present = {
-      endpoint: Boolean(env.endpoint?.trim()),
-      region: Boolean(env.region?.trim()),
-      bucket: Boolean(env.bucket?.trim()),
-      accessKey: Boolean(env.accessKeyId?.trim()),
-      secret: Boolean(env.secretAccessKey?.trim()),
-      publicUrl: Boolean(env.publicUrl?.trim()),
-    };
-    let endpointHost: string | null = null;
-    try {
-      endpointHost = env.endpoint ? new URL(env.endpoint).host : null;
-    } catch {}
-    // Quali env sono davvero indispensabili (isStorageConfigured) e quali no.
-    // Senza questa distinzione il pannello mostrava STORAGE_PUBLIC_URL con la
-    // croce accanto a "chiavi indispensabili", facendo sembrare bloccante una
-    // variabile facoltativa (segnalato da Marco il 24/7).
-    const REQUIRED = ["endpoint", "bucket", "accessKey", "secret", "publicUrl"] as const;
-    const missingRequired = REQUIRED.filter((name) => !present[name]);
-    const base = {
-      present,
-      required: REQUIRED,
-      optional: ["region"], // `publicUrl` obbligatoria dal 28/7 (link 401)
-      missingRequired,
-      endpointHost,
-      bucket: env.bucket ?? null,
-      region: env.region ?? null,
-    };
-    if (!isStorageConfigured(env)) {
-      const names = missingRequired
-        .map((name) =>
-          name === "accessKey"
-            ? "STORAGE_ACCESS_KEY"
-            : name === "secret"
-            ? "STORAGE_SECRET_KEY"
-            : `STORAGE_${name.toUpperCase()}`,
-        )
-        .join(", ");
-      // `pending`: previsto, non guasto — un rosso su uno stato normale
-      // insegna a ignorare i rossi (26/7).
-      return c.json({
-        ok: false,
-        configured: false,
-        pending: true,
-        step: "config",
-        error: `Storage non ancora configurato: manca ${names}. È previsto — le miniature restano nel database. Questa variabile conterrà il segreto di SeaweedFS al cutover sul VPS.`,
-        ...base,
-      });
-    }
-    const storage = getStorage();
-    const key = `_diagnostica/health-${Date.now()}.txt`;
-    const payload = `immaginia storage health ${new Date().toISOString()}`;
-    const steps: Record<string, string> = {};
-    try {
-      const t0 = Date.now();
-      await storage.put(key, payload, { contentType: "text/plain" });
-      steps.put = `ok (${Date.now() - t0}ms)`;
-      const got = await storage.get(key);
-      const text = got ? Buffer.from(got).toString("utf8") : null;
-      steps.get = !got
-        ? "null — scritto ma non rileggo l'oggetto"
-        : text === payload
-          ? "ok (contenuto combacia)"
-          : "letto ma contenuto DIVERSO";
-      await storage.delete(key);
-      steps.delete = "ok";
-      const roundTrip = got != null && text === payload;
-      return c.json({
-        ok: roundTrip,
-        configured: true,
-        provider: storage.name,
-        keyTested: key,
-        steps,
-        message: roundTrip
-          ? "Round-trip R2 riuscito: scrittura, rilettura e cancellazione OK. Lo storage funziona."
-          : "Storage configurato ma il round-trip NON combacia: controlla permessi del token e nome bucket.",
-        ...base,
-      });
-    } catch (e) {
-      return c.json({
-        ok: false,
-        configured: true,
-        provider: storage.name,
-        keyTested: key,
-        steps,
-        error: e instanceof Error ? `${e.name}: ${e.message}` : String(e),
-        ...base,
-      });
-    }
+    const { diagnosticaStorage } = await import("@/lib/server/storage-health");
+    return c.json(await diagnosticaStorage());
   })
   // AUTO-PROMOZIONE a superuser — SICURA, senza email nel codice:
   //   • va già essere admin (allow): un utente qualunque non può tentare;

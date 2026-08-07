@@ -15,6 +15,7 @@
 // di far crescere il file un'altra volta.
 // ─────────────────────────────────────────────────────────────────────────────
 import { AdminBlocco } from "./admin-blocco";
+import { AdminCestinoPanel } from "./admin-cestino-panel";
 import { AdminMigratePanel } from "./admin-migrate-panel";
 import { AdminOffloadPanel } from "./admin-offload-panel";
 import { AdminRecoveryPanel } from "./admin-recovery-panel";
@@ -46,6 +47,16 @@ export const AdminMaintenanceSection = ({ adminKey }: { adminKey: string }) => (
       sottotitolo="Bonifica una-tantum: sposta su storage le immagini dei progetti vecchi."
     >
       <AdminOffloadPanel adminKey={adminKey} />
+    </AdminBlocco>
+    {/* La prova a vuoto della voce 79. Sta fra le cose di manutenzione perche'
+        e' lo stesso mestiere della migrazione: si guarda prima di agire, e
+        non si tocca tutti i giorni. Il sottotitolo dice «non cancella» perche'
+        e' la prima cosa da sapere aprendo un riquadro che parla di cestino. */}
+    <AdminBlocco
+      titolo="Cestino: che cosa verrebbe cancellato"
+      sottotitolo="Prova a vuoto: conta e basta, non cancella niente."
+    >
+      <AdminCestinoPanel adminKey={adminKey} />
     </AdminBlocco>
   </div>
 );

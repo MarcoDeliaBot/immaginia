@@ -239,10 +239,21 @@ check(
 // Le tre rotte `manage-templates` hanno lasciato il lavoro sui DATI in
 // `lib/server/admin-templates.ts` e si sono tenute il controllo d'accesso,
 // che è l'unica cosa che una rotta deve sapere.
+// ── 7/8: 1.108 → 1.040, E IL TETTO SCENDE CON LA MISURA ─────────────────────
+// Il file stava a **1.107 su 1.108**: una riga sotto il limite. La rotta della
+// prova a vuoto del cestino — sette righe — lo sfondava, ed e' esattamente lo
+// scambio che questo tetto esiste per provocare. Sono uscite le **103 righe**
+// di `/storage-health` verso `lib/server/storage-health.ts`: diagnostica pura,
+// che con il mestiere di una rotta non c'entra niente. La rotta si e' tenuta
+// il controllo d'accesso — l'unica cosa che deve sapere.
+//
+// Risultato: 1.034 righe. Il tetto scende a 1.040 invece di restare a 1.108,
+// perche' un limite che non segue la misura regala 74 righe di crescita a chi
+// passa domani: e' cosi' che un budget smette di essere un budget.
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_108,
+  1_040,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande

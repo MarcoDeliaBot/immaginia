@@ -43,6 +43,8 @@ await pg.route("**/api/subscriptions/**", json({ data: null }));
 // si sovrappongono la precedenza non e' quella che sembra, e `/api/admin/me`
 // finiva nella risposta vuota. Chi legge una prova non deve tenere a mente le
 // regole di precedenza di Playwright: qui c'e' un `if`, e si vede.
+/** Quale delle due risposte del cestino serve al blocco che sta girando. */
+let cestinoScaduti = false;
 let articoloInviato = null;
 let slugArchiviato = null;
 await pg.route("**/api/admin/**", (r) => {
@@ -73,9 +75,37 @@ await pg.route("**/api/admin/**", (r) => {
     articoloInviato = r.request().postDataJSON()?.articolo ?? null;
     return json({ ok: true, data: { ...(articoloInviato ?? {}), corpo: articoloInviato?.corpo ?? [] } })(r);
   }
+  // ── LA PROVA A VUOTO DEL CESTINO (voce 79, 7/8) ──
+  // Due risposte diverse, scelte da `cestinoScaduti`: il caso normale dei
+  // primi due mesi (zero scaduti) e quello con dei progetti da cancellare.
+  // Servono entrambe: un riquadro che sa dire soltanto «niente» non e' stato
+  // provato, e uno che sa dire soltanto «tanto» nasconde il caso di tutti i
+  // giorni.
+  if (url.includes("/api/admin/cestino-anteprima")) {
+    return json(
+      cestinoScaduti
+        ? {
+            ok: true, avvisoDal: "2026-08-07", giorni: 60,
+            nelCestino: 4, scaduti: 2, prossimaScadenza: null,
+            righe: [
+              { tabella: "project_version", quante: 7 },
+              { tabella: "public_design", quante: 1 },
+              { tabella: "design_like", quante: 11 },
+            ],
+            file: { quanti: 4, byte: 12_582_912 },
+          }
+        : {
+            ok: true, avvisoDal: "2026-08-07", giorni: 60,
+            nelCestino: 4, scaduti: 0,
+            prossimaScadenza: "2026-10-06T00:00:00.000Z",
+            righe: [], file: { quanti: 0, byte: 0 },
+          },
+    )(r);
+  }
   // Tutto il resto del pannello: vuoto ma valido, cosi' le sezioni si disegnano.
   return json({ ok: true, data: [], list: [], perDay: [] })(r);
 });
+
 
 /** Quante sezioni del pannello si vedono davvero (non solo esistono). */
 const visibili = () =>
@@ -193,6 +223,50 @@ try {
       );
     }
   }
+
+  // ── LA PROVA A VUOTO DEL CESTINO (voce 79, 7/8) ──────────────────────────
+  // ⚠️ SI PROVANO ENTRAMBI I CASI, e quello che conta di piu' e' il PRIMO.
+  // Per i primi due mesi la risposta vera sara' sempre «zero scaduti», e uno
+  // zero senza motivo si legge come un guasto: il riquadro deve dire ANCHE
+  // perche' e da quando. Se provassimo solo il caso pieno, la schermata che
+  // Marco vedra' davvero — quella con zero — non sarebbe provata da nessuno.
+  await pg.click('[data-testid="admin-area-sistema"]');
+  await apriBlocco(pg, "cestino-anteprima");
+
+  cestinoScaduti = false;
+  await pg.click('[data-testid="cestino-anteprima"]');
+  await pg.waitForSelector('[data-testid="cestino-risultato"]', { timeout: 15_000 });
+  const vuoto = await pg.textContent('[data-testid="cestino-risultato"]');
+  check(
+    /non sparirebbe niente/i.test(vuoto),
+    "con zero scaduti dice che non sparirebbe niente, invece di mostrare un riquadro vuoto",
+  );
+  check(
+    /6 ottobre 2026/.test(vuoto),
+    `e dice DA QUANDO potra' sparire qualcosa (${(vuoto || "").slice(0, 90)})`,
+  );
+
+  cestinoScaduti = true;
+  await pg.click('[data-testid="cestino-anteprima"]');
+  await pg.waitForSelector('[data-testid="cestino-risultato"]', { timeout: 15_000 });
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="cestino-scaduti"]')?.textContent === "2",
+    { timeout: 10_000 },
+  );
+  const pieno = await pg.textContent('[data-testid="cestino-risultato"]');
+  check(true, "col cestino pieno il riquadro dice quanti progetti sparirebbero (2)");
+  // ⚠️ Le righe collegate sono la ragione per cui questa prova a vuoto esiste:
+  // il pericolo non e' cancellare un progetto, e' lasciare indietro cio' che
+  // gli sta attaccato. Se sparissero da questo elenco, nessuno se ne
+  // accorgerebbe finche' i dati non fossero gia' andati.
+  check(
+    /project_version/.test(pieno) && /design_like/.test(pieno),
+    "e ELENCA le righe collegate che sparirebbero con lui",
+  );
+  check(
+    /12\.0 MB|12 MB/.test(pieno),
+    `e quanto spazio tornerebbe libero (${(pieno.match(/[\d.]+ MB/) || ["assente"])[0]})`,
+  );
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
 } finally {

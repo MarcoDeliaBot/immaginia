@@ -1,0 +1,124 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LA DIAGNOSTICA DELLO STORAGE (estratta il 7/8 da `api/admin.ts`).
+//
+// ── PERCHE' E' USCITA ──
+// `admin.ts` ha un tetto bloccante di 1.108 righe e stava a **1.107**: una
+// riga sotto. Aggiungere la rotta della prova a vuoto del cestino — sette
+// righe — lo sfondava. La regola del progetto e' che una funzione nuova **paga
+// il suo posto** invece di alzare il tetto, e questo blocco era il candidato
+// giusto: 103 righe che non hanno niente a che vedere col mestiere di una
+// rotta. Sono diagnostica, e adesso stanno dove si possono anche provare.
+//
+// La rotta si tiene l'unica cosa che una rotta deve sapere: **chi puo'
+// entrare**. E' lo stesso taglio gia' fatto per le migrazioni
+// (`admin-migrations.ts`), le query degli utenti (`admin-users.ts`) e le bozze
+// dei ticket (`ticket-bozze.ts`).
+//
+// ⚠️ IL COMPORTAMENTO NON CAMBIA DI UNA VIRGOLA. Questa e' un'estrazione, non
+// una riscrittura: stesse risposte, stessi campi, stessi messaggi. Se un
+// giorno serve cambiare qualcosa, si cambia qui — ma non e' successo oggi, e
+// mischiare un'estrazione con una modifica e' il modo di non sapere piu' quale
+// delle due ha rotto cosa.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Quali env sono davvero indispensabili, e quali no. */
+const REQUIRED = ["endpoint", "bucket", "accessKey", "secret", "publicUrl"] as const;
+
+/**
+ * Prova lo storage per davvero: scrive, rilegge, cancella.
+ *
+ * Torna l'oggetto che la rotta consegna tale e quale. Non solleva mai: un
+ * guasto dello storage e' **un dato**, non un errore del pannello.
+ */
+export const diagnosticaStorage = async (): Promise<Record<string, unknown>> => {
+  const { getStorage, readStorageEnv, isStorageConfigured } = await import("@/lib/storage");
+  const env = readStorageEnv();
+  const present = {
+    endpoint: Boolean(env.endpoint?.trim()),
+    region: Boolean(env.region?.trim()),
+    bucket: Boolean(env.bucket?.trim()),
+    accessKey: Boolean(env.accessKeyId?.trim()),
+    secret: Boolean(env.secretAccessKey?.trim()),
+    publicUrl: Boolean(env.publicUrl?.trim()),
+  };
+  let endpointHost: string | null = null;
+  try {
+    endpointHost = env.endpoint ? new URL(env.endpoint).host : null;
+  } catch {}
+  // Senza questa distinzione il pannello mostrava STORAGE_PUBLIC_URL con la
+  // croce accanto a «chiavi indispensabili», facendo sembrare bloccante una
+  // variabile facoltativa (segnalato da Marco il 24/7).
+  const missingRequired = REQUIRED.filter((name) => !present[name]);
+  const base = {
+    present,
+    required: REQUIRED,
+    optional: ["region"], // `publicUrl` obbligatoria dal 28/7 (link 401)
+    missingRequired,
+    endpointHost,
+    bucket: env.bucket ?? null,
+    region: env.region ?? null,
+  };
+
+  if (!isStorageConfigured(env)) {
+    const names = missingRequired
+      .map((name) =>
+        name === "accessKey"
+          ? "STORAGE_ACCESS_KEY"
+          : name === "secret"
+            ? "STORAGE_SECRET_KEY"
+            : `STORAGE_${name.toUpperCase()}`,
+      )
+      .join(", ");
+    // `pending`: previsto, non guasto — un rosso su uno stato normale insegna
+    // a ignorare i rossi (26/7).
+    return {
+      ok: false,
+      configured: false,
+      pending: true,
+      step: "config",
+      error: `Storage non ancora configurato: manca ${names}. È previsto — le miniature restano nel database. Questa variabile conterrà il segreto di SeaweedFS al cutover sul VPS.`,
+      ...base,
+    };
+  }
+
+  const storage = getStorage();
+  const key = `_diagnostica/health-${Date.now()}.txt`;
+  const payload = `immaginia storage health ${new Date().toISOString()}`;
+  const steps: Record<string, string> = {};
+  try {
+    const t0 = Date.now();
+    await storage.put(key, payload, { contentType: "text/plain" });
+    steps.put = `ok (${Date.now() - t0}ms)`;
+    const got = await storage.get(key);
+    const text = got ? Buffer.from(got).toString("utf8") : null;
+    steps.get = !got
+      ? "null — scritto ma non rileggo l'oggetto"
+      : text === payload
+        ? "ok (contenuto combacia)"
+        : "letto ma contenuto DIVERSO";
+    await storage.delete(key);
+    steps.delete = "ok";
+    const roundTrip = got != null && text === payload;
+    return {
+      ok: roundTrip,
+      configured: true,
+      provider: storage.name,
+      keyTested: key,
+      steps,
+      message: roundTrip
+        ? "Round-trip R2 riuscito: scrittura, rilettura e cancellazione OK. Lo storage funziona."
+        : "Storage configurato ma il round-trip NON combacia: controlla permessi del token e nome bucket.",
+      ...base,
+    };
+  } catch (e) {
+    return {
+      ok: false,
+      configured: true,
+      provider: storage.name,
+      keyTested: key,
+      steps,
+      error: e instanceof Error ? `${e.name}: ${e.message}` : String(e),
+      ...base,
+    };
+  }
+};

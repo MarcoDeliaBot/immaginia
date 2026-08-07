@@ -2616,6 +2616,10 @@ const CODA_CANONICA = [
   // costruendo una funzione, stiamo per **cancellare cose di altri a scadenza**.
   // Una regola che distrugge dati e' l'ultimo posto dove tenere il silenzio: chi
   // usa Immaginia deve poterla leggere PRIMA che il primo progetto sparisca.
+  // 7/8: trovata dopo aver reso rosso `main` con una prova che cercava
+  // l'italiano su un runner inglese. Misurato lo stesso giorno: 26 file di
+  // prova si difendono forzando la lingua, DIECI no.
+  { voce: 80, nome: "prove agganciate a parole tradotte", stato: "si agganciano a parole tradotte", pubblica: null },
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════

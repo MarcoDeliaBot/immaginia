@@ -10,6 +10,68 @@
 
 ---
 
+## 7 agosto 2026 (settimo blocco) - la prova a vuoto del cestino
+
+Marco: «procedi con la prova a vuoto del cestino». Serve a guardare il numero
+PRIMA di accendere una cancellazione che non si annulla.
+
+### La misura che ha motivato tutto: quattro livelli, non uno
+
+Enumerati dalle migrazioni, non a memoria:
+
+  livello 1  `project` — i progetti scaduti
+  livello 2  **nove** tabelle con `projectId` (board_card, design_like,
+             project_member, project_note, project_review_state,
+             project_share_link, project_version, public_design, review_comment)
+  livello 3  cio' che punta a `public_design.id`: `design_comment`,
+             `collection_item` — portano `designId`, NON `projectId`
+  livello 4  `comment_report`, che punta ai commenti del livello 3
+  piu'       `user_file`: i file, che pesano nello spazio di una persona
+
+⚠️ Il livello 3 e' quello che si dimentica: cancellando `public_design` senza
+seguirlo restano commenti e raccolte che puntano al vuoto. Non da' errore — si
+scopre mesi dopo come conteggi sbagliati o pagine che non si aprono.
+
+### Che cosa e' stato fatto
+
+`lib/server/cestino-analisi.ts` fa il giro completo e **restituisce i numeri
+senza toccare niente**. La rotta e' `GET /api/admin/cestino-anteprima`, in sola
+lettura; il riquadro sta in /admin sotto Manutenzione.
+
+⚠️ **La regola che rende utile quel file**: le query sono le STESSE che usera'
+la cancellazione, cambiando `SELECT count(*)` in `DELETE`. Se la prova a vuoto
+usasse una selezione diversa non proverebbe niente — direbbe solo che *un'altra*
+query trova *altri* dati.
+
+⚠️ E la condizione SQL e' la regola tradotta: `GREATEST("deletedAt", avviso) +
+60 giorni`. Deve restare d'accordo con `scadenzaCestino()`, altrimenti la
+scheda direbbe «ti restano 12 giorni» mentre il server cancella stanotte.
+
+### Le prove, e i due difetti che hanno preso
+
+5 in browser dentro `smoke-admin-aree`, in **entrambi i casi**. ⚠️ Quello che
+conta di piu' e' il caso VUOTO: per i primi due mesi la risposta vera sara'
+sempre «zero scaduti», e uno zero senza motivo si legge come un guasto — il
+riquadro deve dire anche perche' e da quando. Provando solo il caso pieno, la
+schermata che Marco vedra' davvero non sarebbe provata da nessuno.
+
+**Collaudata** togliendo l'elenco delle righe collegate — che e' il pericolo
+vero, non il progetto in se': la prova cade.
+
+**E due difetti presi dai cancelli che esistevano gia':**
+1. Il pulsante misurava 43,x px e `smoke-admin-mobile` l'ha bocciato: sotto i
+   44 il dito sbaglia bersaglio. Ora ha un minimo dichiarato che non dipende
+   dal testo — che cambia con la lingua e col fatto che stia contando.
+2. (nel blocco precedente) la prova del ripristino pretendeva un cestino vuoto.
+
+### ⛔ Che cosa NON e' stato fatto, di proposito
+
+La cancellazione. Questa e' la lente, non il bisturi. Si accende quando il
+numero avra' senso — e comunque non ha niente da cancellare prima del
+6 ottobre.
+
+---
+
 ## 7 agosto 2026 (sesto blocco) - voce 79: l'avviso, prima della cancellazione
 
 Il secondo punto verde. **Meta' consegnata, e la meta' e' quella giusta.**
