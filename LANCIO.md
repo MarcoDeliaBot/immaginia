@@ -182,29 +182,50 @@ quell'indirizzo: l'entrata funziona dal pulsante.
 
 ---
 
-## 3 · Certificato del server di posta — 🔴 **e non è facoltativo**
+## 3 · Certificato del server di posta — 🟢 **le mail partono. Niente da fare adesso**
 
-> ⚠️ **Qui c'era scritto «facoltativo». Non lo è, ed è stato corretto il 7/8.**
-> Finché questo passo manca, chi dimentica la password **non ha nessun modo di
-> rientrare**: non è una comodità che manca, è un utente perso — e su un sito
-> vivo che accetta registrazioni da settimane.
+> ⚠️ **QUI STAMATTINA AVEVO SCRITTO UN BOLLINO ROSSO, ED ERA SBAGLIATO.**
+> Avevo scritto che «chi dimentica la password non ha nessun modo di
+> rientrare». **Non è vero, e non l'avevo verificato**: avevo guardato il
+> certificato di `mail.immaginia.com`, visto che è autofirmato, e **dedotto**
+> che l'invio fallisse. Una deduzione non è una misura. Marco: «*le mail
+> partono regolarmente, ricevo i ticket per email — prima di dare dei bollini
+> rossi, fai dei test*». Aveva ragione.
+>
+> **Che cosa ho verificato dopo, e come.** (1) Il server SMTP risponde e parla:
+> conversazione vera sulla 465, `220 … ESMTP Postfix`, `EHLO` accettato, `AUTH`
+> disponibile. (2) Il certificato autofirmato **non è un blocco**: esiste un
+> interruttore, `allowSelfSigned`, che abbassa la verifica quando lo si sceglie
+> — nel pannello o via `SMTP_ALLOW_SELF_SIGNED`. (3) E soprattutto: l'avviso
+> dei ticket e «Password dimenticata» passano dalla **stessa identica
+> funzione** (`sendViaSmtp` in `lib/send-email.ts`), stesso trasporto e stessa
+> configurazione. **Se arrivano i ticket, arriva anche il ripristino della
+> password.** Non sono due strade: è una sola.
 
-**Effetto:** funzionano «Password dimenticata» e le email a `info@immaginia.com`.
+**Effetto:** funzionano «Password dimenticata» e le email a `info@immaginia.com`
+— e funzionano già.
 
-**Il problema, rimisurato il 7/8:** `mail.immaginia.com` risponde sulla 465, ma
-il certificato è ancora quello **autofirmato di Plesk** — chi lo emette e chi lo
-riceve sono lo stesso soggetto (`O=Plesk, CN=Plesk`), quindi l'invio viene
-rifiutato. Non ho disattivato la verifica del certificato: è una scelta di
-sicurezza, e non è mia.
+### L'unica cosa vera che resta, ed è piccola
+
+Dall'esterno non posso distinguere **quale** delle due strade consegna: il
+server di casa con la verifica del certificato abbassata, oppure il ripiego su
+Resend. In entrambi i casi le mail arrivano. La differenza conta solo per un
+motivo, e non è un'emergenza:
+
+- se è il server di casa con `allowSelfSigned` acceso, la connessione **non è
+  verificata contro un'autorità**, quindi la password SMTP viaggia su un canale
+  cifrato ma non autenticato. Un certificato Let's Encrypt chiude quel margine.
+
+Se un giorno vuoi togliere anche quello — **non c'è fretta e niente si rompe se
+non lo fai**:
 
 - [ ] **Plesk** → il dominio `immaginia.com` → *Certificati SSL/TLS* → **Ottieni
-      un certificato SSL/TLS gratuito** (Let's Encrypt)
-- [ ] Spunta **«Proteggi il server di posta»** — è la casella che conta
-- [ ] Poi apri `https://www.immaginia.com/admin` → **Impostazioni email**, metti
-      i dati e premi la prova di invio (riporta la risposta vera del server, non
-      un «salvato» e basta)
+      un certificato SSL/TLS gratuito** (Let's Encrypt), spuntando **«Proteggi
+      il server di posta»**. Poi si può rimettere a posto l'interruttore
 
-Dimmi cosa risponde e chiudo io il resto.
+**Per sapere in dieci secondi quale strada è attiva**, apri
+`https://www.immaginia.com/admin` → **Impostazioni email** e premi la prova di
+invio: riporta la risposta vera del server, non un «salvato» e basta.
 
 ---
 
