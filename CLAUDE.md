@@ -338,3 +338,15 @@ verifiche (migrate, OG con dati veri) giravano **solo in produzione**. **Sul tuo
 computer, con un `.env` vero, queste limitazioni NON valgono**: raggiungi Neon e
 Internet normalmente. Consiglio: per non toccare i dati di produzione, crea un
 **branch di sviluppo del database su Neon** e usa quella `DATABASE_URL` in locale.
+
+> ⚠️ **MISURATO il 7/8: su questo clone quel «.env vero» NON C'E'.** Esistono
+> `.env.example` e `.env.local`, e in `.env.local` **`DATABASE_URL` non punta a
+> Neon** (contiene un segnaposto: qualunque query esce con «Error connecting to
+> database … api.0.0.1»). Quindi **nessuna verifica contro dati veri gira da
+> qui**: quelle si fanno in produzione, dal pannello. È la ragione concreta per
+> cui la prova a fuoco della cancellazione del cestino (voce 79) resta aperta, e
+> il motivo per cui il ramo di prova su Neon serve davvero invece di essere una
+> comodità. ⚠️ Chi lo scopre lo scopra con un **controllo positivo**: la prima
+> volta ho letto il fallimento come «la query è sbagliata», e solo un `SELECT 1`
+> nella stessa corsa — fallito anche lui — ha detto che il guasto era la
+> connessione, non il codice.
