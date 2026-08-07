@@ -2570,7 +2570,6 @@ const CODA_CANONICA = [
   // ⚠️ LA 55 E' PUBBLICA, al contrario di 51 e 52 che sono riorganizzazioni di
   // menu: e' l'unica delle cinque che cambia cio' che una persona VEDE mentre
   // lavora, quindi e' l'unica che sia una notizia per chi usa Immaginia.
-  { voce: 55, nome: "stato di elaborazione sulle immagini", stato: "Stato di elaborazione sulle immagini", pubblica: "si veda che Immaginia sta lavorando" },
   // 5/8, seconda segnalazione di Marco: incompetech.com/graphpaper. Verificato
   // in browser: 77 generatori, licenza CC0 (pubblico dominio), un file HTML solo,
   // zero risorse esterne. Sta sulla pagina pubblica perche' e' l'unica richiesta
@@ -2925,6 +2924,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "stato di elaborazione sulle immagini (7/8)", frase: "Stato di elaborazione sulle immagini" },
   { nome: "un ticket avvisa per mail (7/8)", frase: "Un ticket avvisa per mail" },
   { nome: "assegnare Pro o Ultra dal pannello (6/8)", frase: "admin assegna Pro o Ultra a un utente" },
   { nome: "editoriale completo e RTL/CJK (rel. 100)", frase: "Editoriale completo</b> en/it/pt/ru" },

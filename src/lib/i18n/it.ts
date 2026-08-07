@@ -2226,4 +2226,10 @@ export const it: Record<TranslationKey, string> = {
   "elab.generico": "Elaborazione in corso…",
   "elab.quasi": "Ci siamo quasi…",
   "elab.riprova": "Riprova",
+  "magicEraser.error": "La ricostruzione non è riuscita. Riprova.",
+  "elab.gomma": "Sto ricostruendo quello che hai coperto…",
+  "elab.estrai": "Sto staccando il ritaglio in un livello suo…",
+  "elab.livelli": "Sto separando i livelli…",
+  "elab.ingrandisci": "Sto ingrandendo l'immagine…",
+  "elab.anima": "Sto costruendo l'animazione…",
 };

@@ -2226,4 +2226,10 @@ export const lt: Record<TranslationKey, string> = {
   "elab.generico": "Working on it…",
   "elab.quasi": "Almost there…",
   "elab.riprova": "Try again",
+  "magicEraser.error": "The rebuild didn't work. Try again.",
+  "elab.gomma": "Rebuilding what you painted over…",
+  "elab.estrai": "Lifting it into its own layer…",
+  "elab.livelli": "Separating the layers…",
+  "elab.ingrandisci": "Enlarging the image…",
+  "elab.anima": "Building the animation…",
 };

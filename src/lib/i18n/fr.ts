@@ -2223,4 +2223,10 @@ export const fr: Record<TranslationKey, string> = {
   "elab.generico": "Traitement en cours…",
   "elab.quasi": "Presque terminé…",
   "elab.riprova": "Réessayer",
+  "magicEraser.error": "La reconstruction a échoué. Réessayez.",
+  "elab.gomma": "Reconstruction de la zone peinte…",
+  "elab.estrai": "Extraction dans son propre calque…",
+  "elab.livelli": "Séparation des calques…",
+  "elab.ingrandisci": "Agrandissement de l'image…",
+  "elab.anima": "Création de l'animation…",
 };

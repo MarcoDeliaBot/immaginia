@@ -2226,4 +2226,10 @@ export const nl: Record<TranslationKey, string> = {
   "elab.generico": "Bezig…",
   "elab.quasi": "Bijna klaar…",
   "elab.riprova": "Opnieuw proberen",
+  "magicEraser.error": "De reconstructie is mislukt. Probeer opnieuw.",
+  "elab.gomma": "Bezig met herstellen van het overgeschilderde…",
+  "elab.estrai": "Wordt losgemaakt als eigen laag…",
+  "elab.livelli": "Lagen worden gescheiden…",
+  "elab.ingrandisci": "Afbeelding wordt vergroot…",
+  "elab.anima": "Animatie wordt gemaakt…",
 };

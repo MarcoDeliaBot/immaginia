@@ -1,0 +1,91 @@
+"use client";
+
+import { useCallback, useState } from "react";
+
+import { aiErrorDetail } from "@/lib/transformers-runtime";
+import {
+  avviaElaborazione,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
+import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
+import type { TranslationKey } from "@/lib/i18n";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// L'INGRANDIMENTO, FUORI DAL PANNELLO DELLE PROPRIETÀ (7/8, voce 55)
+//
+// ⚠️ STA QUI PERCHÉ IL TETTO NON SI ALZA (regola 18). Cablare i tre stati
+// dell'attesa portava `properties-panel.tsx` da 1108 righe a 1122, e la regola
+// dice che quando una consegna sfora **si paga il posto**: si estrae. È la
+// quarta volta che questo file paga così — `use-report-actions`,
+// `use-feedback-actions`, `use-piani` sono nate uguali.
+//
+// ── PERCHÉ L'INGRANDIMENTO È IL CASO PIÙ SCOMODO DELLA VOCE ──
+// È l'unica operazione lenta che **non ha un pannello suo**: parte da un
+// pulsante dentro le proprietà, quindi non ha un `id` nel manifesto dei plugin
+// e il controllo che deriva gli strumenti lenti non può vederla. Per questo in
+// `tests/elaborazione-manifesto.test.ts` c'è una prova che la nomina a mano —
+// l'unica eccezione, dichiarata invece che dimenticata.
+// ─────────────────────────────────────────────────────────────────────────────
+
+interface Opzioni {
+  /** Il canvas dell'editor, per posare l'attesa sull'immagine giusta. */
+  canvas: fabric.Canvas | null | undefined;
+  /** Si chiama a lavoro finito: registra il passo nella cronologia. */
+  commit: () => void;
+  t: (k: TranslationKey, p?: Record<string, string | number>) => string;
+}
+
+export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
+  const [upscaling, setUpscaling] = useState(false);
+  const [upMsg, setUpMsg] = useState<string | null>(null);
+
+  const onUpscale = useCallback(async () => {
+    const obj = canvas?.getActiveObject();
+    if (!obj || obj.type !== "image" || upscaling) return;
+    const img = obj as unknown as {
+      _originalElement?: HTMLImageElement;
+      _element?: HTMLImageElement;
+      getSrc: () => string;
+      setSrc: (s: string, cb: () => void, o?: object) => void;
+      set: (o: object) => void;
+      setCoords: () => void;
+      scaleX?: number;
+      scaleY?: number;
+    };
+    const el = img._originalElement || img._element;
+    const side = Math.max(el?.naturalWidth ?? 0, el?.naturalHeight ?? 0);
+    if (side > MAX_SIDE) {
+      setUpMsg(t("props.upscale.tooLarge", { max: MAX_SIDE }));
+      return;
+    }
+    // ⚠️ Prima del 7/8 questa era l'unica operazione lenta senza NESSUN segnale
+    // sul foglio: lo spinner stava nel pulsante, e chi guardava l'immagine non
+    // vedeva succedere niente per dieci secondi.
+    if (!avviaElaborazione(canvas, obj, "elab.ingrandisci")) return;
+    setUpscaling(true);
+    try {
+      // passa anche l'elemento GIÀ decodificato («se la vedi, ce l'hai»)
+      const dataUrl = await upscaleImage(img.getSrc(), setUpMsg, el);
+      await new Promise<void>((resolve) => {
+        img.setSrc(dataUrl, () => resolve(), { crossOrigin: "anonymous" });
+      });
+      img.set({ scaleX: (img.scaleX ?? 1) / 2, scaleY: (img.scaleY ?? 1) / 2 });
+      img.setCoords();
+      canvas?.requestRenderAll();
+      commit();
+      setUpMsg(t("props.upscale.done"));
+      fineElaborazione(canvas);
+    } catch (err) {
+      console.error("[upscale]", err);
+      const testo = t("props.ai.failedRetryLater") + aiErrorDetail(err);
+      setUpMsg(testo);
+      // Il messaggio resta sull'immagine col «Riprova»: chi ha aspettato deve
+      // trovare lì la spiegazione, non in un angolo del pannello.
+      erroreElaborazione(canvas, testo, () => void onUpscale());
+    }
+    setUpscaling(false);
+  }, [canvas, commit, t, upscaling]);
+
+  return { upscaling, upMsg, setUpMsg, onUpscale };
+};

@@ -574,10 +574,6 @@ const planned = [
   // avrebbe fatto promettere alla pagina, in produzione, una cosa che si può
   // già usare — il difetto che la release 73 esiste per aver chiuso, e che il
   // 2/8 è stato vivo per due release sul voto della roadmap.
-  {
-    title: "Che si veda che Immaginia sta lavorando",
-    text: "Quando togli lo sfondo o migliori una foto ci vogliono alcuni secondi, e oggi non si capisce se il comando e' arrivato. L'immagine su cui stiamo lavorando si attenuera' e una luce morbida la attraversera', con scritto che cosa sta succedendo. Il resto dell'editor resta tuo.",
-  },
 
   {
     title: "App negli store (iOS/Android)",

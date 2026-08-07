@@ -6,6 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, Crosshair, Layers, Loader } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import {
+  avviaElaborazione,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -255,6 +260,12 @@ export const MagicLayersSidebar = ({
     // dura secondi e nel frattempo l'utente potrebbe selezionare altro.
     const target = editor?.selectedObjects[0] as fabric.Image | undefined;
     if (!imageSrc || !originalEl || !editor || !target) return;
+    // ── I TRE STATI SULL'IMMAGINE (7/8, voce 55) ──
+    // ⚠️ Il bersaglio e' quello catturato SOPRA, non `selectedObject`: qui si
+    // aspetta per secondi, e nel frattempo la selezione puo' cambiare. Se
+    // l'effetto seguisse la selezione, comparirebbe sull'immagine sbagliata.
+    const tela = editor.canvas;
+    if (!avviaElaborazione(tela, target, "elab.livelli")) return;
     setLoading(true);
     try {
       // 1) SCRITTE → caselle di testo (motore self-hostato, gira offline)
@@ -339,12 +350,17 @@ export const MagicLayersSidebar = ({
       if (!nTexts && !cutoutUrl) {
         // nessuna scritta e nessun soggetto: onestà, niente finto successo
         toast.error(t("magicLayers.error") + " — " + t("magicLayers.nothing"));
+        // ⚠️ Uscita anticipata: senza questo l'immagine resterebbe attenuata
+        // per sempre, con la banda che scorre su un lavoro gia' finito.
+        erroreElaborazione(tela, t("magicLayers.nothing"), () => void onSplit());
         return;
       }
 
       // Se nel frattempo il bersaglio è stato eliminato, niente falso "Fatto".
       if (!editor.canvas.getObjects().includes(target)) {
         toast.error(t("magicLayers.error"));
+        // L'immagine non c'e' piu': non si posa niente su un oggetto sparito.
+        fineElaborazione(tela);
         return;
       }
 
@@ -363,11 +379,15 @@ export const MagicLayersSidebar = ({
       const layerCount = 1 + (cutoutUrl ? 1 : 0) + nTexts;
       toast.success(t("magicLayers.doneN", { n: layerCount }));
       onChangeActiveTool("select");
+      fineElaborazione(tela);
     } catch (err) {
       // l'errore VERO in chiaro (lezione del generatore immagini): dal live
       // "non funziona" non basta per capire; il motivo sì.
       console.error("[livelli-magici]", err);
       toast.error(t("magicLayers.error") + aiErrorDetail(err));
+      erroreElaborazione(tela, t("magicLayers.error") + aiErrorDetail(err), () =>
+        void onSplit(),
+      );
     } finally {
       setLoading(false);
       setStep(null);

@@ -8,7 +8,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-07 · **49 voci aperte**
+> Aggiornato: 2026-08-07 · **48 voci aperte**
 
 ---
 
@@ -26,48 +26,47 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 5 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
 | 6 | **65** | **Il motore musicale si sceglie fra le repository gia' date** |
 | 7 | **32** | **🔴 Spezzare src/lib/i18n/en.ts** |
-| 8 | **55** | **Stato di elaborazione sulle immagini** |
-| 9 | **62** | **Effetti veri sul testo** |
-| 10 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
-| 11 | **63** | **Core Web Vitals veri del sito vivo** |
-| 12 | **39** | **Upscale V2** |
-| 13 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 14 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 15 | **64** | **L'OCR riconosce anche il font originale** |
-| 16 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 17 | **70** | **La visibilita' sugli LLM ha una voce propria** |
-| 18 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 19 | **56** | **Carta e griglie stampabili** |
-| 20 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 21 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 22 | **9** | **SDK plugin interno** |
-| 23 | **15** | **Hero: modelli professionali** |
-| 24 | **4** | **Reel automatici** |
-| 25 | **12** | **Hero: generazione AI con i livelli separati** |
-| 26 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 27 | **35** | **Ricompense che si sentono** |
-| 28 | **36** | **Contatti fra chi crea e chi cerca** |
-| 29 | **41** | **Confronto visuale fra versioni** |
-| 30 | **43** | **Diagrammi: il testo dentro la forma** |
-| 31 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 32 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 33 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 34 | **25b** | **page_content non ha una dimensione lingua** |
-| 35 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 36 | **38** | **Feed con qualità e diversità** |
-| 37 | **10** | **Adapter distribuito del rate-limit** |
-| 38 | **37** | **Font gratuiti in crescita** |
-| 39 | **44** | **Le sezioni storiche della homepage** |
-| 40 | **46** | **Valutare WebCodecs** |
-| 41 | **42** | **Sesto split** |
-| 42 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 43 | **26** | **Prezzi per mercato** |
-| 44 | **22** | **Anima una foto: da immagine ferma a video** |
-| 45 | **72** | **La fustella 3D si progetta e si stampa** |
-| 46 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 47 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 48 | **75** | **Progetti smette di duplicare il link di Home** |
-| 49 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 8 | **62** | **Effetti veri sul testo** |
+| 9 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
+| 10 | **63** | **Core Web Vitals veri del sito vivo** |
+| 11 | **39** | **Upscale V2** |
+| 12 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 13 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 14 | **64** | **L'OCR riconosce anche il font originale** |
+| 15 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 16 | **70** | **La visibilita' sugli LLM ha una voce propria** |
+| 17 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 18 | **56** | **Carta e griglie stampabili** |
+| 19 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 20 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 21 | **9** | **SDK plugin interno** |
+| 22 | **15** | **Hero: modelli professionali** |
+| 23 | **4** | **Reel automatici** |
+| 24 | **12** | **Hero: generazione AI con i livelli separati** |
+| 25 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 26 | **35** | **Ricompense che si sentono** |
+| 27 | **36** | **Contatti fra chi crea e chi cerca** |
+| 28 | **41** | **Confronto visuale fra versioni** |
+| 29 | **43** | **Diagrammi: il testo dentro la forma** |
+| 30 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 31 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 32 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 33 | **25b** | **page_content non ha una dimensione lingua** |
+| 34 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 35 | **38** | **Feed con qualità e diversità** |
+| 36 | **10** | **Adapter distribuito del rate-limit** |
+| 37 | **37** | **Font gratuiti in crescita** |
+| 38 | **44** | **Le sezioni storiche della homepage** |
+| 39 | **46** | **Valutare WebCodecs** |
+| 40 | **42** | **Sesto split** |
+| 41 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 42 | **26** | **Prezzi per mercato** |
+| 43 | **22** | **Anima una foto: da immagine ferma a video** |
+| 44 | **72** | **La fustella 3D si progetta e si stampa** |
+| 45 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 46 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 47 | **75** | **Progetti smette di duplicare il link di Home** |
+| 48 | **76** | **I prezzi vecchi escono da _landing.html** |
 
 ### Perché stanno in quest'ordine
 
@@ -85,15 +84,15 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 **7. 🔴 Spezzare src/lib/i18n/en.ts** *(voce 32)* — È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte. Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè 156 byte. Il tetto è già stato alzato tre volte in tre giorni e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la quarta volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si divide il caricamento per superficie. La prova non è «compila»: è che il numero del budget scenda, e che il tetto scenda con lui
 
-**8. Stato di elaborazione sulle immagini** *(voce 55)* — L'unica delle cinque che cambia ciò che si vede mentre si lavora, quindi l'unica pubblica. ⛔ Non ci sta nei 148 byte liberi senza pagarsi il posto
+**8. Effetti veri sul testo** *(voce 62)* — ⚡ Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura. Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo solo il testo curvo (props.curve). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore
 
-**9. Effetti veri sul testo** *(voce 62)* — ⚡ Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura. Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo solo il testo curvo (props.curve). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore
+**9. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
 
-**10. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
+**10. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
 
-**11. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
+**11. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
 
-**12. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
+**12. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.

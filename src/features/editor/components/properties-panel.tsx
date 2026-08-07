@@ -19,7 +19,7 @@ import {
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { straightPathPoints } from "@/features/editor/utils/round-corners";
 import { FRAMES, FrameName } from "@/features/editor/utils/frames";
-import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
+import { useUpscale } from "./properties/use-upscale";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { decomposeFlatImage } from "@/lib/magic-layers";
 import { useWriteText } from "@/features/ai/api/use-write-text";
@@ -93,8 +93,6 @@ export const PropertiesPanel = ({
   const [effect, setEffect] = useState<TextEffect>("none");
   const [curve, setCurve] = useState(0);
   // upscale AI (#64)
-  const [upscaling, setUpscaling] = useState(false);
-  const [upMsg, setUpMsg] = useState("");
   // tipografia (#58)
   const [charSpacing, setCharSpacing] = useState(0);
   const [lineHeight, setLineHeight] = useState(116);
@@ -244,38 +242,14 @@ export const PropertiesPanel = ({
     if (key === "bl") editor.changeImageAdjust({ blur: v / 200 });
   };
 
-  const onUpscale = async () => {
-    const obj = editor?.canvas.getActiveObject();
-    if (!obj || obj.type !== "image" || upscaling) return;
-    const img = obj as any;
-    const el = img._originalElement || img._element;
-    const side = Math.max(el?.naturalWidth ?? 0, el?.naturalHeight ?? 0);
-    if (side > MAX_SIDE) {
-      setUpMsg(t("props.upscale.tooLarge", { max: MAX_SIDE }));
-      return;
-    }
-    setUpscaling(true);
-    try {
-      // passa anche l'elemento GIÀ decodificato ("se la vedi, ce l'hai")
-      const dataUrl = await upscaleImage(img.getSrc(), setUpMsg, el);
-      await new Promise<void>((resolve) => {
-        img.setSrc(dataUrl, () => resolve(), { crossOrigin: "anonymous" });
-      });
-      img.set({
-        scaleX: (img.scaleX ?? 1) / 2,
-        scaleY: (img.scaleY ?? 1) / 2,
-      });
-      img.setCoords();
-      editor?.canvas.requestRenderAll();
-      commit();
-      setUpMsg(t("props.upscale.done"));
-    } catch (err) {
-      console.error("[upscale]", err);
-      setUpMsg(t("props.ai.failedRetryLater") + aiErrorDetail(err));
-    }
-    setUpscaling(false);
-  };
-
+  // ⚠️ L'ingrandimento vive in `properties/use-upscale`: cablare i tre stati
+  // dell'attesa portava questo file da 1108 a 1122 righe, e il tetto non si
+  // alza (regola 18) — si paga il posto. Quarta estrazione di questo file.
+  const { upscaling, upMsg, setUpMsg, onUpscale } = useUpscale({
+    canvas: editor?.canvas,
+    commit,
+    t,
+  });
   const selectedText = () => {
     const o = editor?.canvas.getActiveObject() as any;
     return o && isText(o.type) ? (o.text as string) ?? "" : "";

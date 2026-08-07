@@ -10,6 +10,85 @@
 
 ---
 
+## 7 agosto 2026 (secondo blocco) - la voce 55 e' chiusa: l'attesa si vede
+
+Marco: «*cabla tutte le operazioni, procedi fino al completamento*».
+
+### Che cosa e' stato cablato, e che cosa NON andava cablato
+
+Misurato prima di scrivere codice, invece di fidarsi dell'elenco nella voce:
+`filter-sidebar` e `magic-wand-sidebar` hanno **zero `await`** — sono sincroni,
+e non hanno niente da far aspettare. La voce diceva «`filter-sidebar` non ha
+nessuno stato»: era vero e **non era un difetto**.
+
+Le operazioni vere sono cinque, e adesso hanno tutte i tre stati sull'immagine:
+rimuovi sfondo (gia' fatta il 5/8), **gomma magica** (cancella e «estrai come
+livello»), **livelli magici**, **animazione** e **ingrandimento**.
+
+⚠️ Nei livelli magici c'erano **due uscite anticipate** — «nessuna scritta e
+nessun soggetto» e «l'immagine e' sparita nel frattempo» — che con un `return`
+nudo avrebbero lasciato la foto attenuata **per sempre**, con la banda che
+scorre su un lavoro gia' finito. E l'animazione non aveva **nessun `catch`**: un
+guasto della registrazione faceva lo stesso danno.
+
+### Il manifesto adesso dichiara chi fa aspettare
+
+E' il pezzo che Marco aveva chiesto per nome: «*la prova non e' "l'effetto
+compare", e' un controllo che **deriva gli strumenti asincroni dal manifesto dei
+plugin**, altrimenti il decimo strumento nasce senza e non se ne accorge
+nessuno*».
+
+`EditorPluginDefinition` ha un campo `lento`, e **non e' un booleano**:
+· `"oggetto"` = il lavoro avviene su qualcosa gia' sul foglio → l'effetto deve
+  stare **sull'immagine**;
+· `"pannello"` = il lavoro PRODUCE qualcosa che ancora non esiste (genera
+  un'immagine, impacchetta uno zip, carica un file) → non c'e' nessun oggetto su
+  cui posare l'effetto, e pretenderlo sarebbe pretendere l'impossibile.
+
+`tests/elaborazione-manifesto.test.ts` legge il manifesto e pretende gli stati.
+Uno strumento nuovo o dichiara `lento`, e allora deve essere cablato, o non lo
+dichiara — ma la dichiarazione la fa chi lo scrive.
+
+### ⚠️ E il controllo passava per il motivo sbagliato — SESTA VOLTA
+
+Collaudandolo (togliendo il cablaggio da un pannello per vederlo diventare
+rosso) e' rimasto **verde**: avevo commentato la riga, e la prova cercava
+`erroreElaborazione(` **anche dentro i commenti**. E' la stessa trappola di
+`CODA_CANONICA` che pescava il commento invece del codice, e del gate che
+leggeva `cestino=1` nella riga che spiegava perche' quell'indirizzo era stato
+abbandonato. Adesso i commenti si tolgono prima di cercare, e il collaudo
+diventa rosso davvero.
+
+### La prova in browser, perche' il codice giusto non basta
+
+`/dev/elaborazione-preview` monta un canvas vero e i tre stati a comando;
+`e2e/smoke-elaborazione.mjs` guarda **12 cose**: che sotto la soglia non compaia
+niente, che lo strato abbia **pixel veri** (301x201 misurati, non «esiste nel
+DOM»), che stia **dentro la tela e non nel pannello**, che ci siano la banda e
+il messaggio, che lo annunci anche un lettore di schermo, che l'errore
+**sostituisca** l'animazione e porti il «Riprova», e che a lavoro finito
+l'immagine torni limpida.
+
+### E il tetto non si e' alzato
+
+Cablare l'ingrandimento portava `properties-panel.tsx` da 1108 a 1122 righe.
+Regola 18: si paga il posto. E' nato `properties/use-upscale.ts` — quarta
+estrazione di quel file, dopo `use-report-actions`, `use-feedback-actions` e
+`use-piani`. Il pacchetto iniziale dell'editor regge: 418.599 su 423.500 byte.
+
+⚠️ E la prova del manifesto **ha preso lo spostamento**: era rossa finche'
+puntava al vecchio file. E' la dimostrazione che guarda il codice e non un
+elenco scritto a mano.
+
+### La promessa pubblica e' uscita dalla pagina
+
+La voce 55 era `pubblica`: «*Che si veda che Immaginia sta lavorando*» stava
+sulla roadmap pubblica. Adesso e' fatta, quindi la riga e' stata tolta —
+promettere una cosa gia' consegnata e' il difetto che la release 73 esiste per
+aver chiuso.
+
+---
+
 ## 7 agosto 2026 - il canonical che spegneva la crescita, e la 59 chiusa
 
 ### La 59 e' chiusa, e l'ha chiusa Marco

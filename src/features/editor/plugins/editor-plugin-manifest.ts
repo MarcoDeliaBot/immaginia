@@ -37,6 +37,23 @@ export interface EditorPluginDefinition {
   requiresSelection?: boolean;
   canvasMode?: "draw";
   rail?: EditorRailPlugin;
+  /**
+   * Lo strumento fa aspettare (voce 55, chiesta da Marco il 5/8).
+   *
+   * ⚠️ NON E' UN BOOLEANO, e la differenza e' tutta la voce.
+   * `"oggetto"` = il lavoro lento avviene **su un oggetto gia' sul foglio**: li'
+   * l'effetto deve stare sull'immagine, con la banda che scorre, il messaggio e
+   * il «Riprova» — e' il confine 1 di Marco.
+   * `"pannello"` = il lavoro lento **produce** qualcosa che ancora non esiste
+   * (genera un'immagine, impacchetta uno zip, carica un file): non c'e' nessun
+   * oggetto su cui posare l'effetto, e il segnale corretto resta nel pannello.
+   *
+   * Dichiararlo QUI, e non nel componente, e' cio' che rende possibile il
+   * controllo che Marco ha chiesto: si **derivano** gli strumenti lenti dal
+   * manifesto e si pretendono gli stati per ognuno. Senza, «il decimo
+   * strumento nasce senza e non se ne accorge nessuno».
+   */
+  lento?: "oggetto" | "pannello";
 }
 
 // Manifesto interno, dichiarativo e senza codice eseguibile di terze parti.
@@ -58,6 +75,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   {
     id: "images",
     panel: true,
+    lento: "pannello",
     rail: {
       key: "images",
       labelKey: "rail.images",
@@ -171,6 +189,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   {
     id: "ai",
     panel: true,
+    lento: "pannello",
     rail: {
       key: "ai",
       labelKey: "rail.ai",
@@ -234,9 +253,9 @@ export const EDITOR_PLUGIN_MANIFEST = [
   { id: "font", panel: true, requiresSelection: true },
   { id: "opacity", panel: true, requiresSelection: true },
   { id: "filter", panel: true, requiresSelection: true },
-  { id: "remove-bg", panel: true, requiresSelection: true },
-  { id: "magic-layers", panel: true },
-  { id: "magic-eraser", panel: true, requiresSelection: true },
+  { id: "remove-bg", panel: true, requiresSelection: true, lento: "oggetto" },
+  { id: "magic-layers", panel: true, lento: "oggetto" },
+  { id: "magic-eraser", panel: true, requiresSelection: true, lento: "oggetto" },
   // Bacchetta magica (26/7): serve un'immagine selezionata, come la gomma.
   { id: "magic-wand", panel: true, requiresSelection: true },
   // Timbro clone (26/7): come la bacchetta, lavora sui pixel di un'immagine,
@@ -267,6 +286,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   {
     id: "mockup",
     panel: true,
+    lento: "pannello",
     rail: {
       key: "mockup",
       labelKey: "rail.mockup",
@@ -285,6 +305,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   {
     id: "animate",
     panel: true,
+    lento: "oggetto",
     rail: {
       key: "animate",
       labelKey: "rail.animate",
@@ -299,6 +320,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   {
     id: "bulk",
     panel: true,
+    lento: "pannello",
     rail: {
       key: "bulk",
       labelKey: "rail.bulk",

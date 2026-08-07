@@ -2226,4 +2226,10 @@ export const de: Record<TranslationKey, string> = {
   "elab.generico": "Wird verarbeitet…",
   "elab.quasi": "Fast fertig…",
   "elab.riprova": "Erneut versuchen",
+  "magicEraser.error": "Die Rekonstruktion hat nicht geklappt. Erneut versuchen.",
+  "elab.gomma": "Übermalter Bereich wird rekonstruiert…",
+  "elab.estrai": "Wird in eine eigene Ebene gelöst…",
+  "elab.livelli": "Ebenen werden getrennt…",
+  "elab.ingrandisci": "Bild wird vergrößert…",
+  "elab.anima": "Animation wird erstellt…",
 };

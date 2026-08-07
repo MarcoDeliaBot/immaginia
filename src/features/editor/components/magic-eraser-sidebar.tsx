@@ -14,6 +14,11 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import {
+  avviaElaborazione,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { SliderField } from "@/features/editor/components/slider-field";
@@ -139,6 +144,13 @@ export const MagicEraserSidebar = ({
   const onErase = async () => {
     const obj: any = selectedObject;
     if (!obj || !hasMask || working || !canvasRef.current) return;
+    // ── I TRE STATI SULL'IMMAGINE (7/8, voce 55) ──
+    // ⚠️ `avviaElaborazione` torna `false` se un'altra e' gia' in corso: e' la
+    // difesa vera contro il doppio clic (confine 4 di Marco), perche' questo
+    // strumento parte anche dalla barra flottante e dal menu contestuale, e
+    // disabilitare il solo pulsante qui sotto lascerebbe due strade aperte.
+    const tela = editor?.canvas;
+    if (!avviaElaborazione(tela, obj, "elab.gomma")) return;
     setWorking(true);
     setNotice(null);
     try {
@@ -162,8 +174,12 @@ export const MagicEraserSidebar = ({
       editor?.canvas.requestRenderAll();
       editor?.canvas.fire("object:modified", { target: obj });
       clearMask();
+      fineElaborazione(tela);
     } catch {
       setNotice("error");
+      // Il messaggio resta SULL'IMMAGINE con «Riprova», invece di un avviso in
+      // un angolo del pannello che chi guarda il foglio non vede (confine 5).
+      erroreElaborazione(tela, t("magicEraser.error"), () => void onErase());
     }
     setWorking(false);
   };
@@ -174,6 +190,8 @@ export const MagicEraserSidebar = ({
   const onGrab = async () => {
     const obj: any = selectedObject;
     if (!obj || !hasMask || working || !canvasRef.current || !editor) return;
+    const tela = editor.canvas;
+    if (!avviaElaborazione(tela, obj, "elab.estrai")) return;
     setWorking(true);
     setNotice(null);
     try {
@@ -225,8 +243,10 @@ export const MagicEraserSidebar = ({
       );
       clearMask();
       onChangeActiveTool("select");
+      fineElaborazione(tela);
     } catch {
       setNotice("error");
+      erroreElaborazione(tela, t("magicEraser.error"), () => void onGrab());
     }
     setWorking(false);
   };

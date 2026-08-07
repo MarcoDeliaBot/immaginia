@@ -19,6 +19,11 @@ import { Clapperboard, Download, LoaderCircle, Play, Square } from "lucide-react
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import {
+  avviaElaborazione,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
+import {
   DEFAULT_PAGE_SECONDS,
   DURATA_MAX,
   DURATA_MIN,
@@ -83,6 +88,12 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
 
   const scarica = async () => {
     if (!editor || inCorso) return;
+    // ── I TRE STATI SULL'OGGETTO ANIMATO (7/8, voce 55) ──
+    // La registrazione dura quanto il filmato: e' l'attesa piu' lunga
+    // dell'editor, e finora si vedeva solo uno spinner dentro il pulsante.
+    const tela = editor.canvas;
+    const bersaglio = tela.getActiveObject();
+    if (bersaglio && !avviaElaborazione(tela, bersaglio, "elab.anima")) return;
     setInCorso(true);
     setNota(null);
     try {
@@ -94,6 +105,8 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
         // Il rifiuto ha una causa sola e va detta: alcuni browser non sanno
         // filmare un canvas, e «non riuscito» non aiuterebbe nessuno a capire.
         setNota(t("animate.err.norecord"));
+        // Uscita anticipata: senza questo l'oggetto resterebbe attenuato.
+        erroreElaborazione(tela, t("animate.err.norecord"), () => void scarica());
         return;
       }
       const a = document.createElement("a");
@@ -101,6 +114,12 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
       a.download = `immaginia-animazione.${esito.ext}`;
       a.click();
       URL.revokeObjectURL(esito.url);
+      fineElaborazione(tela);
+    } catch (err) {
+      // ⚠️ Non c'era nessun `catch`: un guasto della registrazione lasciava
+      // l'oggetto attenuato per sempre, con la banda che scorre a vuoto.
+      console.error("[anima]", err);
+      erroreElaborazione(tela, t("animate.err.norecord"), () => void scarica());
     } finally {
       setInCorso(false);
     }
