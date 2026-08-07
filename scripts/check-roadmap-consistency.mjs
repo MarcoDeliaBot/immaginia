@@ -2529,7 +2529,7 @@ const CODA_CANONICA = [
   { voce: 37, nome: "font gratuiti in crescita", stato: "Font gratuiti in crescita", pubblica: "Font gratuiti in crescita" },
   { voce: 38, nome: "feed per qualita e diversita", stato: "Feed con qualit&agrave; e diversit&agrave;", pubblica: "feed che non premi solo la popolarit" },
   { voce: 39, nome: "upscale V2 Real-ESRGAN", stato: "Upscale V2", pubblica: "ngrandire una foto senza sgranarla" },
-  { voce: 40, nome: "lingue fuori dall UE", stato: "Lingue fuori dall&apos;Unione europea", pubblica: "ingue oltre le 32 di oggi" },
+  { voce: 40, nome: "le lingue che la home promette", stato: "lingue che la home promette e l&apos;applicazione non parla", pubblica: "ingue oltre le 32 di oggi" },
   { voce: 41, nome: "confronto fra due versioni", stato: "Confronto visuale fra versioni", pubblica: "onfrontare due versioni di un progetto" },
   // ⚠️ `pubblica: null` = VOLUTAMENTE fuori dalla pagina pubblica, non
   // dimenticata. La roadmap pubblica parla a chi USA Immaginia: «sesto split dei
