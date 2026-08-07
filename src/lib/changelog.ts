@@ -50,6 +50,20 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    date: "2026-08-07",
+    title: "Il menu in alto: un doppione tolto, e due voci che restavano in italiano",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Nel menu in alto la voce che porta ai prezzi compariva due volte di fila. Era così dal 30 luglio, su tutte e nove le home.",
+      },
+      {
+        kind: "corretto",
+        text: "Se navighi in inglese, portoghese, russo, arabo, cinese, giapponese o coreano, il menu non ti propone più due voci scritte in italiano che portavano a pagine disponibili soltanto in italiano. Torneranno nella tua lingua quando anche quelle pagine ci saranno.",
+      },
+    ],
+  },
+  {
     date: "2026-08-05",
     title: "Premi e Impostazioni sono passate sotto il tuo avatar",
     changes: [

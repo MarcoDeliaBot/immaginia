@@ -301,6 +301,20 @@ export const localizeLandingHtml = (
   navOriginal.forEach((value, index) => {
     html = html.replaceAll(value, copy.nav[index]);
   });
+  // ── I DUE LINK CHE ESISTONO SOLO IN ITALIANO (7/8, segnalato da Marco) ────
+  // `/immaginia-vs-canva` e `/beta` hanno un `page.tsx` solo, in italiano, e
+  // nessuna variante per lingua: verificato: i loro titoli sono «Immaginia o
+  // Canva? Il confronto onesto» e «Diventa beta tester» su tutte e nove le
+  // home. Fino a oggi comparivano **in italiano** anche in arabo, giapponese e
+  // cinese, perche' `navOriginal` elenca sei etichette e la barra ne ha sette.
+  // Si TOLGONO invece di tradurle: un'etichetta tradotta su una pagina che
+  // resta italiana promette una cosa che il clic non mantiene. Quando quelle
+  // due pagine avranno una versione per lingua, questa riga sparisce e
+  // l'attributo torna a non voler dire niente.
+  html =
+    code === "it_it"
+      ? html.replaceAll(" data-solo-it", "")
+      : html.replaceAll(/<a href="[^"]*" data-solo-it>[^<]*<\/a>\s*/g, "");
   html = html
     .replace(
       "Editor grafico italiano • AI inclusa",

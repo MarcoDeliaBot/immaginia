@@ -10,6 +10,77 @@
 
 ---
 
+## 7 agosto 2026 (terzo blocco) - il menu diceva due volte la stessa cosa
+
+Segnalato da Marco: «*nel menu c'e' scritto "beta gratuita" due volte*», con il
+link a `/it_it#template`. Verificato prima di correggere (regola 15): vero, e
+**vivo dal 30 luglio su tutte e nove le home**.
+
+### La causa, e il difetto piu' grande che nascondeva
+
+Due link identici a `/prezzi` nella barra di `_landing.html`. Nascono in
+`95d95f6` (rel. 67, «il prezzo esiste»): il commit che ha messo «Prezzi» nel
+menu ce l'ha messo due volte. In italiano la traduzione rende «Prezzi» come
+«Beta gratuita», quindi si leggeva due volte di fila.
+
+⚠️ **Sotto ce n'era un secondo che dall'italiano non si poteva vedere.** La
+traduzione delle etichette e' posizionale e `navOriginal` ne elenca **sei**;
+la barra nel frattempo era arrivata a **sette**. «Immaginia o Canva?» e
+«Diventa beta tester», aggiunte il 30/7, non erano nell'elenco e restavano **in
+italiano** su inglese, portoghese, russo, arabo, cinese, giapponese e coreano.
+
+### Perche' si tolgono invece di tradurle
+
+`/immaginia-vs-canva` e `/beta` hanno **un solo `page.tsx`**, in italiano.
+Tradurre l'etichetta avrebbe mantenuto meta' promessa: una voce in giapponese
+che apre una pagina italiana e' peggio della voce che manca (regola 17). Il
+riconoscimento passa da un **attributo** (`data-solo-it`), non dal testo — ed e'
+proprio l'aggancio al testo ad aver prodotto il difetto.
+
+### Due cose imparate scrivendo la prova
+
+1. **`_landing.html` serve i suoi commenti al pubblico.** La prima asserzione
+   cercava `data-solo-it` in `page.content()` ed e' diventata rossa per il
+   commento che spiegava l'attributo. Identica alla trappola del 27/7. Ora
+   legge l'attributo sul nodo, e il commento e' di una riga: quello lungo lo
+   scaricavano nove home a ogni visita.
+2. **Le asserzioni erano tutte negative.** «Non ci sono etichette ripetute» e
+   «non ci sono link solo italiani» restano verdi anche cancellando il menu.
+   Aggiunto il blocco sull'italiano che pretende che i due link **ci siano**.
+
+`smoke-editoriale-lingue.mjs`: da 50 a **70 verifiche**, collaudata rimettendo
+il difetto — rossa su tutte e nove le lingue, col messaggio che stampa
+`Beta gratuita | Beta gratuita`, cioe' le parole di Marco.
+
+### Non toccato, e detto
+
+`replaceAll` agisce su tutto il documento: la riga 241 dice «Prezzi onesti», che
+diventerebbe «Beta gratuita onesti». **Non e' vivo** — quella sezione in
+produzione e' sostituita dai blocchi del pannello. Mina come la voce 76, non
+difetto di oggi.
+
+### E una voce nuova in coda: la 79
+
+Marco: «*i prodotti che sono nel cestino vengano cancellati dopo 60 giorni e
+automatizzi tutto con questa regola*». Il cestino oggi non si svuota **mai**.
+⛔ Il confine scritto nella voce: il lavoro difficile non e' cancellare, e'
+**avvisare prima** — conto alla rovescia sulla scheda, riga nei termini, e il
+conto che parte da quando l'avviso e' online. Altrimenti il giorno
+dell'accensione sparisce di colpo tutto cio' che e' in cestino da oltre due
+mesi, senza che nessuno abbia potuto leggere niente. E' l'unica voce del suo
+gruppo con `pubblica` non nullo: una regola che distrugge dati si annuncia.
+
+### E `LANCIO.md` chiedeva a Marco lavoro gia' fatto
+
+Le sezioni «Login con Google», «Login con GitHub» e «Riavvia e controlla»
+erano ancora aperte: le chiavi le ha accese lui il **5 agosto**. Verificato in
+tre modi (elenco provider, reindirizzamento vero con gli ID client, pulsanti
+visti sulla pagina). Ed era marcato «*facoltativo*» il certificato del server
+di posta, che e' invece **l'unico modo che ha di rientrare chi perde la
+password**: rimisurato il 7/8, ancora autofirmato Plesk.
+
+---
+
 ## 7 agosto 2026 (secondo blocco) - la voce 55 e' chiusa: l'attesa si vede
 
 Marco: «*cabla tutte le operazioni, procedi fino al completamento*».

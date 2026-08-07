@@ -433,6 +433,13 @@ const delivered = [
 // questa lista ha promesso per nove release la casella «per il tuo brand», che
 // si ricorda dalla release 63.
 const autonomous = [
+  // ── 7/8, chiesta da Marco ────────────────────────────────────────────────
+  // ⚠️ Scritta come un AVVISO, non come una funzione, e la differenza non e'
+  // di stile: questa riga e' l'unico posto in cui una persona puo' leggere che
+  // fra un po' le sue cose spariranno. Dice quanto tempo ha, dove lo vedra' e
+  // da quando parte il conto — perche' una regola che cancella si annuncia
+  // prima di accenderla, non dopo.
+  "Il cestino si svuota da solo dopo 60 giorni: oggi quello che butti resta li' per sempre, e da qui in avanti non sara' piu' cosi'. Prima di accendere la regola metteremo sulla scheda il conto alla rovescia — «si cancella fra 43 giorni» — cosi' la scadenza si vede finche' c'e' ancora tempo per recuperare, e il conto partira' da quando l'avviso sara' online, non da quando avevi buttato il progetto",
   // ── 5/8: promessa fatta oggi su /prezzi e nella finestra del pagamento ───
   // Entra qui lo stesso giorno in cui viene promessa: una promessa pubblica e'
   // un debito, non un'intenzione. Detta a chi la usa.

@@ -3,8 +3,8 @@
 > Qui dentro ci sono **soltanto azioni tue**: se una cosa non è in questa
 > pagina, è già fatta o la faccio io.
 >
-> Stato al **4/8/2026** · Il sito è **live** e le persone possono già
-> registrarsi con email e password.
+> Stato al **7/8/2026** · Il sito è **live**, e le persone possono già
+> registrarsi con email e password **oppure entrare con Google o GitHub**.
 
 > ⚠️ **Corretto il 4 agosto, e vale la pena dire perché.** Qui c'era scritto
 > «non serve leggere altro» — e non era vero: **tre decisioni tue non erano su
@@ -53,6 +53,15 @@ restano tue**, e le ripeto in due righe:
 > sono mie.** Accorpare i commit vale più di ogni ottimizzazione: a dieci corse
 > al giorno il conto passa da ~76 a ~29 $ al mese.
 
+> ✅ **E sta funzionando, misurato il 7/8.** Le corse per giorno: **31 il 3
+> agosto** (il picco), 16 il 4, 20 il 5, **7 il 6**, **1 il 7**. L'accorpamento
+> dei commit ha fatto più di tutte le ottimizzazioni al flusso messe insieme —
+> il che non toglie niente alla decisione qui sopra, ma cambia quanto è urgente:
+> a questo ritmo il budget di 30 $ regge. ⛔ **Il contatore vero non lo so
+> leggere**: GitHub risponde `404` alla richiesta del consumo con i permessi che
+> ho. Il numero che conta lo vedi solo tu, su
+> `https://github.com/settings/billing`.
+
 ### 0b · Il programma «Immaginia Creators» — una decisione di spesa
 
 Il documento `docs/IMMAGINIA-CREATORS.md` quantifica **14.000–18.000 €** (250 €
@@ -69,10 +78,11 @@ abbonati annuali**.
 
 - [ ] Il programma s'ha da fare? E con che budget?
 
-### 0c · Quattro rami, due pull request e cinque issue
+### 0c · Quattro rami vivi, otto già uniti, due pull request e cinque issue
 
 Sono sul tuo profilo: chiuderli è un gesto pubblico, non un riordino. Il 4/8 li
-ho aperti e misurati uno per uno, così la decisione non parte da zero.
+ho aperti e misurati uno per uno, così la decisione non parte da zero — e il
+**7/8 ho rimisurato le distanze**, che nel frattempo erano cresciute.
 
 - [ ] **Issue #3 — si chiude e basta, non è una decisione.** Chiede MCP remoto
       con OAuth e gli scopes `projects:read`/`projects:write`: **le release
@@ -82,8 +92,17 @@ ho aperti e misurati uno per uno, così la decisione non parte da zero.
       rosso dodici ore **e i 2.000 minuti non sarebbero finiti in silenzio**
 - [ ] **Issue #4** (Template Factory) e **#6** (otto template pilota) — aperte
       davvero: `immaginia_create_template` non esiste, e i modelli sono dieci
-- [ ] **PR #8** (template Pomerania) — la più recuperabile: 88 commit indietro
-      ma tocca solo file di template, e sarebbe l'**undicesimo** modello
+- [ ] **PR #8** (template Pomerania) — la più recuperabile: **145** commit
+      indietro (erano 88 il 4/8) ma tocca solo file di template, e sarebbe
+      l'**undicesimo** modello
+- [ ] **Otto rami già uniti a `main` e mai cancellati** *(misurato il 7/8)*:
+      `docs/roadmap-quattro-voci`, `fix/card-actions-focus-transition`,
+      `fix/dashboard-navigation-aria-current`, `fix/mobile-navigation-more`,
+      `fix/oauth-account-linking`, `fix/suite-group-windows`,
+      `hotfix/consenso-rifiuta-cliccabile`, `reconcile/roadmap-pending`. Non
+      fanno danno, ma nascondono i quattro `agent/*` che invece una decisione
+      la vogliono. Cancellarli è un gesto sul tuo profilo: dimmi di sì e lo
+      faccio in un minuto
 - [ ] **PR #7** (un documento da 462 righe, nessun codice) — unirla non rischia
       niente; decidere se il documento vale, sì
 - [ ] **Rami `agent/fix-styled-line-color` e `agent/stabilize-beta-security`** —
@@ -127,8 +146,9 @@ Dimmi il risultato e chiudo io il resto.
 
 ### E una cosa da sapere comunque
 
-Il gemello è **fermo al 2 agosto**, e il divario cresce da solo: erano
-quarantatré commit il 3/8, sono **cinquantasei** il 4/8 — tredici in un giorno.
+Il gemello è **fermo al 2 agosto**, e il divario cresce da solo: quarantatré
+commit il 3/8, cinquantasei il 4/8, **centotredici il 7/8**. In tre giorni è
+raddoppiato.
 Nessuno spinge `main` su `staging` e non c'è nessun automatismo che lo faccia.
 Un gemello che non si aggiorna è una fotografia. Posso aggiungerlo io alla CI
 quando vuoi — è una manciata di righe, ma tocca il deploy e preferisco che sia
@@ -136,86 +156,59 @@ una tua decisione.
 
 ---
 
-## 2 · Login con Google
+## 2 · Login con Google e GitHub — ✅ **FATTO, niente da fare**
 
-**Effetto:** sulla pagina di accesso compare «Continua con Google». **Da solo,
-senza deploy**: il codice c'è già e il pulsante appare appena le chiavi ci sono.
+> ⚠️ **Qui c'erano tre sezioni che ti chiedevano lavoro che avevi già fatto.**
+> Le hai accese il 5 agosto; questa pagina ha continuato a chiedertele per due
+> giorni. È il difetto peggiore che possa avere proprio questo documento: se la
+> pagina che esiste per dirti «fai solo queste cose» ti fa rifare il fatto,
+> smetti di fidarti anche delle righe vere che le stanno accanto — e le righe
+> vere qui sotto costano soldi e utenti.
 
-### a. Schermata di consenso
-**Google Cloud Console** → *API e servizi* → *Schermata consenso OAuth*
+Verificato il 7 agosto sulla produzione, in tre modi indipendenti:
 
-- [ ] Tipo utente: **Esterno**
-- [ ] Nome app: `Immaginia` · Email di supporto: la tua
-- [ ] Domini autorizzati: `immaginia.com`
-- [ ] Privacy Policy URL: `https://www.immaginia.com/privacy`
-- [ ] Termini di servizio URL: `https://www.immaginia.com/termini`
-- [ ] Premi **Pubblica app**
+- l'elenco dei provider (`/api/auth/providers`) espone `credentials`, `github` e
+  `google`;
+- l'entrata vera reindirizza davvero ad `accounts.google.com` e a
+  `github.com/login/oauth/authorize`, con gli ID client dentro;
+- sulla pagina `/sign-in` **si vedono** «Continua con Google» e «Continua con
+  GitHub».
 
-> Le due pagine **esistono già e sono online**. Copia e incolla gli indirizzi.
-
-### b. Credenziali
-**Google Cloud Console** → *Credenziali* → *Crea credenziali* → *ID client OAuth*
-→ tipo **Applicazione web**
-
-- [ ] Origini JavaScript autorizzate: `https://www.immaginia.com`
-- [ ] URI di reindirizzamento autorizzati — **esatto, senza barra finale**:
-      `https://www.immaginia.com/api/auth/callback/google`
-- [ ] Copia **ID client** e **Client secret**
-
-### c. Su Vercel
-Settings → Environment Variables → ambiente **Production**
-
-- [ ] `AUTH_GOOGLE_ID` = ID client
-- [ ] `AUTH_GOOGLE_SECRET` = Client secret
+⚠️ Una cosa da sapere, se ti capita di provarlo a mano: aprire
+`.../api/auth/signin/google` nella barra del browser risponde
+**`?error=Configuration`** e sembra un guasto. Non lo è — lo stesso errore esce
+anche per un provider inventato. È solo il modo sbagliato di chiamare
+quell'indirizzo: l'entrata funziona dal pulsante.
 
 ---
 
-## 3 · Login con GitHub
+## 3 · Certificato del server di posta — 🔴 **e non è facoltativo**
 
-Più veloce di Google: nessuna schermata di consenso da far approvare.
-
-**GitHub** → Settings → Developer settings → OAuth Apps → **New OAuth App**
-
-- [ ] Application name: `Immaginia`
-- [ ] Homepage URL: `https://www.immaginia.com`
-- [ ] Authorization callback URL — **esatto**:
-      `https://www.immaginia.com/api/auth/callback/github`
-- [ ] Genera un **Client secret**, copia anche il **Client ID**
-
-**Su Vercel** (Production):
-
-- [ ] `AUTH_GITHUB_ID` = Client ID
-- [ ] `AUTH_GITHUB_SECRET` = Client secret
-
-> Puoi accenderne **uno solo**: i due pulsanti compaiono in modo indipendente.
-
----
-
-## 4 · Riavvia e controlla
-
-- [ ] **Vercel** → Deployments → sull'ultimo, menu `⋯` → **Redeploy**
-      (le variabili si applicano al riavvio: nessun codice da cambiare)
-- [ ] Apri `https://www.immaginia.com/sign-in` → devono comparire i due pulsanti
-- [ ] Prova un accesso con Google e uno con GitHub → devono portarti in Dashboard
-
----
-
-## 5 · Certificato del server di posta *(facoltativo)*
+> ⚠️ **Qui c'era scritto «facoltativo». Non lo è, ed è stato corretto il 7/8.**
+> Finché questo passo manca, chi dimentica la password **non ha nessun modo di
+> rientrare**: non è una comodità che manca, è un utente perso — e su un sito
+> vivo che accetta registrazioni da settimane.
 
 **Effetto:** funzionano «Password dimenticata» e le email a `info@immaginia.com`.
 
-**Il problema:** `mail.immaginia.com` risponde sulla 465, ma il certificato TLS
-è quello **autofirmato di Plesk**, quindi l'invio viene rifiutato. Non ho
-disattivato la verifica del certificato: è una scelta di sicurezza, e non è mia.
+**Il problema, rimisurato il 7/8:** `mail.immaginia.com` risponde sulla 465, ma
+il certificato è ancora quello **autofirmato di Plesk** — chi lo emette e chi lo
+riceve sono lo stesso soggetto (`O=Plesk, CN=Plesk`), quindi l'invio viene
+rifiutato. Non ho disattivato la verifica del certificato: è una scelta di
+sicurezza, e non è mia.
 
-- [ ] **Plesk** → il dominio → *Certificati SSL/TLS* → emetti un **Let's Encrypt**
-- [ ] Spunta **«Proteggi il server di posta»**
-- [ ] Poi apri `/admin` → **Impostazioni email**, metti i dati e premi la prova
-      di invio (riporta la risposta vera del server, non un «salvato» e basta)
+- [ ] **Plesk** → il dominio `immaginia.com` → *Certificati SSL/TLS* → **Ottieni
+      un certificato SSL/TLS gratuito** (Let's Encrypt)
+- [ ] Spunta **«Proteggi il server di posta»** — è la casella che conta
+- [ ] Poi apri `https://www.immaginia.com/admin` → **Impostazioni email**, metti
+      i dati e premi la prova di invio (riporta la risposta vera del server, non
+      un «salvato» e basta)
+
+Dimmi cosa risponde e chiudo io il resto.
 
 ---
 
-## 6 · Prima di far pagare qualcuno *(non ora)*
+## 4 · Prima di far pagare qualcuno *(non ora)*
 
 Oggi la beta è **aperta**: tutti hanno il Pro gratis. Quando vorrai chiuderla:
 

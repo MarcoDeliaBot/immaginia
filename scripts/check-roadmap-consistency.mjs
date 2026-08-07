@@ -2616,6 +2616,13 @@ const CODA_CANONICA = [
   { voce: 74, nome: "il primo articolo con la copertina", stato: "Il primo articolo con la copertina va pubblicato", pubblica: null },
   { voce: 75, nome: "Progetti non duplica Home", stato: "Progetti smette di duplicare il link di Home", pubblica: null },
   { voce: 76, nome: "i prezzi vecchi in _landing.html", stato: "I prezzi vecchi escono da", pubblica: null },
+  // 7/8, chiesta da Marco: «i prodotti che sono nel cestino vengano cancellati
+  // dopo 60 giorni e automatizzi tutto con questa regola».
+  // ⚠️ `pubblica` NON e' null, ed e' l'unica di questo gruppo: qui non stiamo
+  // costruendo una funzione, stiamo per **cancellare cose di altri a scadenza**.
+  // Una regola che distrugge dati e' l'ultimo posto dove tenere il silenzio: chi
+  // usa Immaginia deve poterla leggere PRIMA che il primo progetto sparisca.
+  { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
