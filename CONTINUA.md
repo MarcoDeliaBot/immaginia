@@ -10,6 +10,60 @@
 
 ---
 
+## 7 agosto 2026 (ottavo blocco) - la issue #3 non era consegnata
+
+Marco: «chiudi la issue #3 e cancella gli otto rami gia' uniti».
+
+### I rami: fatti, dopo aver verificato
+
+Otto cancellati dal remoto. ⚠️ Prima ho verificato con `git branch -r --merged
+origin/main` che fossero **davvero uniti**: i cinque non uniti — i quattro
+`agent/*` e `staging` — non sono stati toccati. Cancellare un ramo non unito e'
+lavoro perso, e la lista degli otto veniva da un documento, non da una misura.
+
+### La issue: NON chiusa, ed e' il punto
+
+La roadmap e `LANCIO.md` dicevano da giorni «gia' consegnata, si chiude e
+basta, non e' una decisione». Prima di eseguire ho rimisurato i nove criteri di
+accettazione uno per uno. **Quattro non sono soddisfatti:**
+
+  · scope `assets:write` — zero occorrenze in tutto il repository;
+  · `immaginia_duplicate_project` — non esiste, con nessun nome;
+  · `idempotencyKey` — zero. E' l'unica difesa contro un assistente che
+    riprova e crea tre progetti identici;
+  · il registro delle scritture — nessuna traccia in `mcp.ts`.
+
+Vero invece: i due `.well-known/` rispondono 200 in produzione, gli scope
+`projects:read`/`projects:write` ci sono, `immaginia_create_project` esiste, i
+token hanno `revokedAt`.
+
+Marco, messo davanti alla misura: **lasciarla aperta e correggere le righe.**
+
+### Come nasce un errore cosi', e perche' lo scrivo
+
+Chi scrisse quella frase controllo' **le due cose piu' visibili** — gli
+endpoint OAuth e gli scope, che ci sono davvero — e concluse per il resto. Una
+verifica parziale raccontata come completa. Poi la frase e' stata **copiata in
+`LANCIO.md`**, dove e' diventata un compito per Marco, e da li' e' tornata
+indietro come istruzione: lui me l'ha girata in buona fede.
+
+⚠️ E' la quinta volta oggi che trovo la stessa cosa — qualcosa letto invece che
+misurato — ma la prima in cui stava per farmi **agire**: chiudere quella issue
+avrebbe fatto sparire quattro pezzi di lavoro vero, fra cui l'idempotenza.
+
+### Corretti QUATTRO posti, non due
+
+Marco ne aveva contati due; erano quattro: `LANCIO.md` (riga 87), e in
+`ROADMAP.md` la tabella delle issue (211), la voce «Non miei» (481) e il punto
+5 dell'audit del 4/8 (1174). `docs/DOVE-SIAMO.md` si e' rigenerato da solo.
+
+⚠️ Il punto 5 dell'audit **non e' stato riscritto**: sotto c'e' un riquadro che
+dice che era sbagliato e perche'. Cancellare la traccia di un errore lo fa
+ripetere — e questo si e' propagato proprio perche' nessuno vedeva da dove
+veniva.
+
+---
+
 ## 7 agosto 2026 (settimo blocco) - la prova a vuoto del cestino
 
 Marco: «procedi con la prova a vuoto del cestino». Serve a guardare il numero

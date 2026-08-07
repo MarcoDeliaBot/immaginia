@@ -84,9 +84,23 @@ Sono sul tuo profilo: chiuderli è un gesto pubblico, non un riordino. Il 4/8 li
 ho aperti e misurati uno per uno, così la decisione non parte da zero — e il
 **7/8 ho rimisurato le distanze**, che nel frattempo erano cresciute.
 
-- [ ] **Issue #3 — si chiude e basta, non è una decisione.** Chiede MCP remoto
-      con OAuth e gli scopes `projects:read`/`projects:write`: **le release
-      97-98 hanno consegnato esattamente quello**, verificato nel codice
+- [ ] **Issue #3 — ⚠️ NON si chiude: qui c'era scritto il contrario, ed era
+      sbagliato.** Fino al 7/8 questa riga diceva «si chiude e basta, non è una
+      decisione», sulla base di una verifica **parziale**: chi la scrisse
+      controllò OAuth e gli scope — che ci sono davvero — e diede per fatto il
+      resto. Rimisurati i nove criteri di accettazione uno per uno il 7/8,
+      **quattro non sono soddisfatti**:
+      · lo scope **`assets:write`**: zero occorrenze in tutto il repository;
+      · **`immaginia_duplicate_project`**: non esiste, con nessun nome;
+      · **`idempotencyKey`** — «i retry non generano duplicati»: zero
+        occorrenze. È l'unica difesa contro un assistente che riprova e crea
+        tre progetti identici;
+      · **il registro delle scritture** — «tutte le scritture sono
+        registrate»: nessuna traccia in `mcp.ts`.
+      Quello che c'è per davvero: i due endpoint `.well-known/` rispondono
+      **200 in produzione**, gli scope `projects:read`/`projects:write` sono
+      nel codice, `immaginia_create_project` esiste e i token hanno `revokedAt`.
+      **Resta aperta**, e chiuderla farebbe sparire del lavoro vero
 - [ ] **Issue #5** (sorveglianza giornaliera di CI e roadmap) — è la più utile
       delle quattro rimaste: se fosse stata viva, `main` non sarebbe rimasto
       rosso dodici ore **e i 2.000 minuti non sarebbero finiti in silenzio**
