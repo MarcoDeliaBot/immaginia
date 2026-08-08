@@ -2622,6 +2622,7 @@ const CODA_CANONICA = [
   // 7/8: trovata rimisurando i criteri della issue #3 prima di chiuderla su
   // richiesta di Marco. La issue resta aperta con altri tre pezzi; questo
   // e' il solo che possa gia' fare danno, perche' il MCP remoto e' vivo.
+  { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════

@@ -645,22 +645,55 @@ if (!existsSync(manifestPath)) {
     const manifest = JSON.parse(
       manifestText.slice(markerIndex + marker.length),
     );
+    // ── ⚠️ IL 7/8 QUESTO CONTO SALTAVA IL FILE PIÙ EDITOR DI TUTTA LA BUILD ──
+    //
+    // `module.chunks` non è un elenco di percorsi: è un array **a coppie**,
+    // `[id, percorso, id, percorso, …]` — gli elementi pari sono identificatori
+    // di pacchetto («4909»), i dispari sono i file. La prima stesura li
+    // mescolava tutti e poi faceva `if (!existsSync(…)) continue`, cioè buttava
+    // via gli identificatori — giusto — **e con loro qualunque file davvero
+    // mancante, in silenzio**.
+    //
+    // Dentro quel silenzio ci stava un difetto: il manifesto scrive il chunk
+    // della pagina editor **percent-encoded**
+    // (`static/chunks/app/editor/%5BprojectId%5D/page-….js`), su disco il file
+    // ha le parentesi quadre vere, `existsSync` diceva false e i suoi **12.476
+    // byte contavano zero**. Il file che *è* la pagina dell'editor pesava nulla
+    // dentro il budget chiamato «JavaScript iniziale editor», e nessuna riga
+    // scritta in `src/app/editor/[projectId]/page.tsx` poteva muovere quel
+    // numero. Misurato il 7/8 e verificato in due modi.
+    //
+    // La correzione ha due metà, e la seconda conta più della prima: si leggono
+    // **solo le posizioni dispari** e si **decodifica**, ma soprattutto un
+    // percorso dichiarato e non trovato adesso **è un rosso**, non un `continue`.
+    // Un metro che salta in silenzio quello che non trova non è un metro
+    // ottimista: è un metro che smette di misurare senza dirlo.
     const chunks = [
       ...new Set(
-        Object.values(manifest.clientModules).flatMap(
-          (module) => module.chunks ?? [],
+        Object.values(manifest.clientModules).flatMap((module) =>
+          (module.chunks ?? []).filter((_, i) => i % 2 === 1).map(decodeURIComponent),
         ),
       ),
     ];
     let rawBytes = 0;
     let gzipBytes = 0;
+    const chunkMancanti = [];
     for (const chunk of chunks) {
       const chunkPath = path.join(root, ".next", chunk);
-      if (!existsSync(chunkPath)) continue;
+      if (!existsSync(chunkPath)) {
+        chunkMancanti.push(chunk);
+        continue;
+      }
       const bytes = readFileSync(chunkPath);
       rawBytes += bytes.length;
       gzipBytes += gzipSync(bytes).length;
     }
+    check(
+      "chunk dichiarati dal manifesto e trovati su disco",
+      chunkMancanti.length,
+      0,
+      chunkMancanti.length ? ` (mancano: ${chunkMancanti.slice(0, 4).join(", ")})` : "",
+    );
     // Sceso da 1 400 000 il 27/7. Aggiungendo la penna Bézier questo budget è
     // stato superato, e la risposta NON è stata alzare il tetto: il motore
     // della penna è passato a caricamento differito
@@ -933,14 +966,55 @@ if (!existsSync(manifestPath)) {
     // di marketing. 6,5 KB in meno li incassano tutte, anche se questo
     // particolare numero non li mostra.
     //
-    // ⚠️ E resta una domanda aperta più grossa di questa voce: **perché la
-    // rotta dell'editor porta con sé `dashboard-client` e la testata della
-    // dashboard?** Nessun file dell'editor le importa — verificato risalendo
-    // gli import e il layout radice. Non è stata inseguita qui perché non è la
-    // voce 32, ma se davvero l'editor scarica mezza dashboard vale più di tutta
-    // questa estrazione messa insieme.
-    check("JavaScript iniziale editor (raw)", rawBytes, 410_500, " B");
-    check("JavaScript iniziale editor (gzip)", gzipBytes, 144_000, " B");
+    // ⚠️ **QUESTA RIGA CONTENEVA UN'AFFERMAZIONE FALSA, ED È STATA RITIRATA IL
+    // 7/8 SERA.** Diceva: «la rotta dell'editor porta con sé `dashboard-client`
+    // e la testata della dashboard». **Non è vero**, e smentirlo è costato tre
+    // misure indipendenti: (a) nessun percorso di import, diretto o differito,
+    // va dall'editor a quelle superfici — 499 file raggiungibili dall'albero
+    // completo della rotta, zero sotto `app/(dashboard)/`; (b) cercando 50
+    // stringhe che esistono SOLO in quelle superfici dentro i 17 chunk iniziali
+    // della rotta editor: zero occorrenze; (c) `dashboard-client.tsx` compare
+    // sì nel manifesto dell'editor, ma con `chunks: []` — pesa **zero byte**.
+    //
+    // L'errore di lettura era questo: `clientModules` elenca **tutte** le
+    // frontiere `"use client"` dell'app, identiche su tutte e 77 le rotte
+    // (stessa firma, 104 chiavi). Vederci dentro un nome non dice niente; quel
+    // che conta è il campo `.chunks`, che invece è specifico della rotta.
+    //
+    // Il fondo di verità c'era, ma è un'altra cosa e più piccola: cinque moduli
+    // del guscio dashboard (`dashboard-header`, `dashboard-search`, `sidebar`,
+    // `fonts-design.css`, `premi/ricorda-invito`) hanno i pacchetti dichiarati
+    // su OGNI rotta — anche sulla 404 — e trascinano il chunk del layout
+    // `(dashboard)` dentro QUESTO conto. Non dentro ciò che il browser scarica.
+    // ── ⚠️ 7/8 SERA — IL NOME CAMBIA, PERCHÉ QUELLO VECCHIO PROMETTEVA IL FALSO
+    //
+    // Si chiamava «JavaScript iniziale editor». Non lo è, ed è stato misurato:
+    // copre il **42,6%** del JavaScript che la rotta editor carica davvero, e
+    // dentro ci sono **135.693 byte che l'editor non scarica mai** (fra cui il
+    // chunk del layout `(dashboard)`, che finisce qui perché `dashboard-header`,
+    // `sidebar` e `dashboard-search` hanno i loro pacchetti dichiarati su OGNI
+    // rotta — anche sulla 404 e su `/sign-in`). Lo stesso identico calcolo dà
+    // 396.395 byte alla pagina 404: il 97% del numero dell'editor è un pavimento
+    // comune a tutte e 77 le rotte.
+    //
+    // ⚠️ **NON viene buttato via, e il motivo è che è un buon CRICCHETTO anche
+    // se è un cattivo METRO.** I 297 KB che ha in comune col caricamento vero
+    // sono codice davvero scaricato: il numero si muove quando si muove il
+    // codice client dell'editor, e la sua storia — cinque rialzi e due discese,
+    // ognuno con la sua misura e il nome di chi ha deciso — è l'unica catena
+    // arbitrata che il progetto ha. Cancellarla per rifare tutto da capo
+    // significherebbe ricominciare a zero il giorno in cui serve di più.
+    // Quindi: il numero resta, cambia il nome, e accanto nasce quello vero
+    // (più sotto, «JavaScript iniziale VERO» e «CSS iniziale»).
+    //
+    // ⚠️ **IL TETTO SALE DA 410.500 A 423.000, E NON È UN RIALZO.** È la
+    // correzione dello strumento: 12.476 byte che l'editor scaricava già e che
+    // il conto saltava per il difetto di codifica scritto sopra. Nessun byte
+    // nuovo è entrato nel prodotto — il metro ha smesso di essere cieco. Chi
+    // legge lo può verificare: 408.163 (cieco) + 12.476 (il chunk della pagina
+    // editor) = 420.639 (misurato), più i 2.361 di margine di sempre.
+    check("moduli client dichiarati dalla rotta editor (raw)", rawBytes, 423_000, " B");
+    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 148_500, " B");
   }
 }
 
@@ -1061,6 +1135,54 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // 7/8, secondo giro: 1 670 144 e 504 306 misurati. Da 1 684 000 e 509 500.
       check("Peso totale per aprire l'editor (raw)", rawTot, 1_673_000, " B");
       check("Peso totale per aprire l'editor (gzip)", gzipTot, 506_500, " B");
+
+      // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
+      //
+      // Nati dall'indagine sulla pista «l'editor si porta dietro la dashboard»,
+      // che si è rivelata **falsa** — nessun file dell'editor importa quelle
+      // superfici, verificato su 499 file raggiungibili e cercando 50 stringhe
+      // uniche dentro i chunk costruiti. Ma cercandola sono venute fuori tre
+      // cose vere, e tutte e tre erano fuori da ogni controllo.
+      //
+      // (1) IL CSS. La riga qui sopra filtra `f.endsWith(".js")`, e la stringa
+      // «.css» non compariva **nemmeno una volta** in tutto questo file: i
+      // 365.628 byte di fogli di stile che la rotta editor dichiara — 852
+      // regole `@font-face` dei font self-hosted — erano invisibili per
+      // costruzione. ⚠️ Il tetto sta sul **gzip**, ed è voluto: quel CSS si
+      // comprime quasi 10:1 (365.628 → 27.999), quindi sulla rete costa 28 KB,
+      // non 365, e mettere il tetto sul numero grande sarebbe stato allarmismo.
+      // Il raw resta accanto come spia della fatica di analizzarlo.
+      //
+      // (2) LA ROTTA VERA DELL'EDITOR. `app-build-manifest.json` dice cosa Next
+      // carica per una rotta. Per l'editor sono 433.814 byte di JavaScript —
+      // e nessun tetto li guardava direttamente.
+      //
+      // (3) ⚠️ **LA DASHBOARD È PIÙ PESANTE DELL'EDITOR, E DI MOLTO.** 798.770
+      // byte contro 433.814: **365 KB in più**. La rotta editor è **50ª su
+      // 109** per JavaScript iniziale. Per settimane si è combattuto per 35
+      // byte su un budget che porta il nome dell'editor, mentre la pagina che
+      // tutti aprono per prima ne spendeva il doppio senza che nessuno la
+      // guardasse. Questo tetto esiste perché non succeda ancora.
+      const pesoDi = (rotta, ext) => {
+        const lista = (appManifest.pages?.[rotta] ?? []).filter((f) => f.endsWith(ext));
+        let raw = 0;
+        let gz = 0;
+        for (const f of lista) {
+          const p = path.join(root, ".next", f);
+          if (!existsSync(p)) continue;
+          const b = readFileSync(p);
+          raw += b.length;
+          gz += gzipSync(b).length;
+        }
+        return { raw, gz };
+      };
+      const jsEditor = pesoDi("/editor/[projectId]/page", ".js");
+      const cssEditor = pesoDi("/editor/[projectId]/page", ".css");
+      const jsDashboard = pesoDi("/(dashboard)/dashboard/page", ".js");
+      check("JavaScript iniziale VERO della rotta editor (raw)", jsEditor.raw, 436_000, " B");
+      check("CSS iniziale della rotta editor (gzip)", cssEditor.gz, 30_000, " B");
+      check("CSS iniziale della rotta editor (raw)", cssEditor.raw, 368_000, " B");
+      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 801_000, " B");
     }
   }
 }

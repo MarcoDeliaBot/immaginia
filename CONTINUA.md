@@ -79,6 +79,112 @@ chiede di rimandare un segreto in chat** (una conversazione resta scritta), e
 ogni prompt porta **il modo di verificare da soli** che sia servito a qualcosa —
 per `CRON_SECRET` e' il codice della rotta che passa da 503 a 401.
 
+## 7 agosto 2026 (tredicesimo blocco) - la pista era falsa, e sotto c'era un metro rotto
+
+Marco: «fai quella pista, l'editor che si porta dietro la dashboard». La pista
+l'avevo scritta io sei ore prima, nel blocco dodicesimo. **Era falsa.**
+
+### Che cosa era falso, e perché ci ero cascato
+
+Avevo letto `page_client-reference-manifest.js`, ci avevo trovato dentro
+`dashboard-client` e `dashboard-header`, e avevo concluso che l'editor se le
+portasse dietro. Tre misure indipendenti dicono di no:
+
+- **nessun percorso di import**, diretto o differito, dall'editor a quelle
+  superfici: 499 file raggiungibili dall'albero completo della rotta (layout
+  radice, error, global-error, page, loading), **zero** sotto `app/(dashboard)/`
+- **zero occorrenze** cercando 50 stringhe uniche di quelle superfici dentro i
+  17 chunk iniziali della rotta editor
+- `dashboard-client` **sì** compare nel manifesto dell'editor — con
+  `chunks: []`, cioè **zero byte**
+
+⚠️ **L'errore di lettura**: `clientModules` non è il grafo della rotta, è
+l'elenco di **tutte** le frontiere `"use client"` dell'app — identico su tutte e
+77 le rotte costruite (stessa firma, 104 chiavi). Vederci dentro un nome non
+dice niente. Quello che è specifico della rotta è il campo `.chunks`.
+
+⚠️ **E una seconda cosa che avevo detto e che era sbagliata**: «manca
+`use-editor.ts`, quindi il manifesto non è dell'editor». Falso ragionamento:
+`use-editor.ts` non ha la direttiva `"use client"` — comincia con
+`import { fabric } from "fabric"` — quindi non è una frontiera client e **non
+potrebbe comparirci mai**, in nessun progetto Next. Un'assenza attesa non è un
+sintomo.
+
+### Le tre cose vere che la pista falsa ha fatto trovare
+
+**(1) Il budget saltava in silenzio il file più editor di tutta la build.**
+`module.chunks` è un array **a coppie** `[id, percorso, id, percorso…]`. Lo
+script mescolava tutto e faceva `if (!existsSync(…)) continue`, buttando via gli
+identificatori — giusto — **e con loro qualunque file davvero mancante**. Dentro
+quel silenzio: il manifesto scrive il chunk della pagina editor
+percent-encoded (`static/chunks/app/editor/%5BprojectId%5D/page-….js`), su disco
+il file ha le parentesi vere, `existsSync` diceva no, e i suoi **12.476 byte
+contavano zero**. Cioè: **nessuna riga scritta in
+`src/app/editor/[projectId]/page.tsx` poteva muovere il numero che porta il nome
+dell'editor.** Corretto leggendo solo le posizioni dispari, decodificando, e
+soprattutto facendo diventare **rosso** un percorso dichiarato e non trovato.
+
+**(2) Il CSS non lo guardava nessuno.** La stringa «.css» non compariva
+**nemmeno una volta** in `scripts/check-quality-budgets.mjs`, e una riga
+`f.endsWith(".js")` scartava 365.628 byte di fogli di stile — 852 regole
+`@font-face` dei font self-hosted. ⚠️ Ridimensionamento onesto, arrivato da un
+verificatore e non da me: quel CSS si comprime quasi **10:1** (365.628 →
+27.999), quindi sulla rete costa 28 KB, non 365. Per questo il tetto sta sul
+compresso e il numero grande resta accanto come spia.
+
+**(3) La dashboard pesa il doppio dell'editor.** 798.770 byte di JavaScript
+iniziale contro 433.814, e la rotta editor è **50ª su 109**. Per settimane si è
+combattuto per 35 byte su un budget che porta il nome dell'editor, mentre la
+pagina che ogni persona apre per prima ne spendeva il doppio senza nessun tetto
+sopra. È la **voce 82**.
+
+### Che cosa è cambiato nei controlli
+
+Il budget vecchio **non è stato buttato**, ed è una scelta: è un cattivo *metro*
+(copre il 42,6% del JavaScript che l'editor scarica davvero) ma un buon
+*cricchetto* — si muove quando si muove il codice client dell'editor, e ha una
+storia arbitrata di cinque rialzi e due discese, ognuno con la sua misura e il
+nome di chi ha deciso. Cancellarla per rifare tutto da capo vuol dire
+ricominciare da zero il giorno in cui serve di più. Quindi: **cambia nome**
+(«moduli client dichiarati dalla rotta editor»), perché quello vecchio
+prometteva il falso, e accanto nascono quelli veri.
+
+⚠️ **Il tetto passa da 410.500 a 423.000, e NON è un rialzo.** È la correzione
+dello strumento: 12.476 byte che l'editor scaricava già e che il conto saltava.
+Verificabile: 408.163 (cieco) + 12.476 = 420.639 (misurato), più il margine di
+sempre. Nessun byte nuovo è entrato nel prodotto.
+
+Tetti nuovi: JavaScript iniziale **vero** della rotta editor (433.814 / 436.000)
+· CSS iniziale compresso (28.019 / 30.000) e in chiaro (365.628 / 368.000) ·
+JavaScript iniziale della **dashboard** (798.770 / 801.000).
+
+### Un metro nuovo, e perché non è una prova
+
+`e2e/misura-rete-editor.mjs`, che si lancia con **`npm run misura:editor`**. Non
+asserisce niente: apre le pagine con un browser vero e stampa i byte presi dalla
+rete, divisi per tipo e fra iniziale e differito. Serve perché tutti i numeri di
+sopra vengono da file di manifesto, e un manifesto è un'opinione della build.
+Quello che ha detto il browser:
+
+| rotta | JS iniziale | JS totale | CSS |
+|---|---|---|---|
+| `/demo` (l'editor) | 1.806,6 kB | 1.885,0 kB | 494,5 kB |
+| `/dashboard` | 837,1 kB | 889,1 kB | 494,5 kB |
+| `/` | 708,9 kB | 708,9 kB | 162,9 kB |
+| `/gallery` | 743,9 kB | 872,2 kB | 137,4 kB |
+
+### La lezione, che è la stessa di stamattina
+
+Ho annunciato una scoperta partendo da un file letto male, per la **seconda
+volta nella stessa giornata** (la prima era la sonda sui chunk). Stavolta non
+l'ho pubblicata come verità: ho fatto attaccare la tesi da quattro verificatori
+indipendenti, ognuno con l'istruzione di cercare la spiegazione alternativa più
+forte. **Mi hanno smentito sul meccanismo e confermato la conclusione, per una
+via che non avevo visto** — ed è così che è saltato fuori il difetto di codifica,
+che vale più di tutto quello che stavo cercando.
+
+---
+
 ## 7 agosto 2026 (dodicesimo blocco) - voce 32: il dizionario si spezza, e il tetto scende
 
 Marco: «fai la 32». Poi, a lavoro finito: «aspetta che l'altra sessione
@@ -171,12 +277,10 @@ pubblici. Poi ~70 gruppi piccoli. Tutto il resto (`bc` 4.508, `props` 4.415,
 `hero` 3.561, `navbar` 3.529, `ai`, `diagram`, `stamp`, `settings`) è **roba
 dell'editor**: non si sposta, si può solo caricare pigramente.
 
-⚠️ **E c'è una pista che vale più di tutta la coda rimasta**: il manifesto della
-rotta editor contiene `dashboard-client`, `dashboard-header`,
-`templates-section` e `projects-section`, e **nessun file dell'editor le
-importa** — verificato risalendo gli import e il layout radice. Se l'editor
-scarica davvero mezza dashboard, lì c'è più peso che in tutte le estrazioni che
-restano. Non l'ho inseguita perché non è questa voce; è scritta nel budget.
+⚠️ **QUI AVEVO SCRITTO UNA PISTA FALSA, e sei ore dopo l'ho ritirata.** Diceva
+che la rotta editor si porta dietro `dashboard-client` e la testata della
+dashboard. Non è vero. Il seguito — e quello che la pista falsa ha fatto trovare
+per davvero — sta nel blocco successivo e nella **voce 82**.
 
 ### Verifiche
 
