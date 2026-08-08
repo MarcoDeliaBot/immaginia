@@ -1,5 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
+// ⚠️ IMPORTARLO NON SCRIVE NIENTE: `genera-lista.mjs` scrive solo se eseguito.
+// Se scrivesse all'import, il controllo piu' in basso riscriverebbe il file che
+// sta per confrontare e sarebbe verde per costruzione (8/8).
+import { costruisciLista, PERCORSO_LISTA } from "./genera-lista.mjs";
 
 const root = process.cwd();
 const read = (path) => readFileSync(resolve(root, path), "utf8");
@@ -3306,6 +3310,63 @@ const dichiarate = bloccoOrdine.match(/Con \*\*(\d+) voci aperte\*\*/)?.[1];
 check(
   Number(dichiarate) === VOCI_VALIDE.length,
   `l'indice dichiara il numero vero di voci aperte (dice: ${dichiarate ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
+);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LA QUINTA CODA: «DOVE SIAMO» ERA DERIVATO E NON LO SORVEGLIAVA NESSUNO (8/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// `docs/DOVE-SIAMO.md` e' nato il 7/8 generato da ROADMAP.md, e lo dichiara
+// nella sua prima riga: «se dice una cosa diversa dalla roadmap, ha ragione la
+// roadmap». Era una buona intenzione senza esecutore. Misurato l'8/8: il file
+// dichiarava **62 voci aperte** quando erano 61, e dava alla voce 99 la
+// posizione 62 invece della 61 — perche' era stato RITOCCATO A MANO invece che
+// rigenerato. Non e' un sospetto: il ciclo di `genera-lista.mjs` stampa SEMPRE
+// un numero nella prima colonna, quindi la riga `| ✅ | 98 |` che si trovava
+// nel file non poteva venire da li'.
+//
+// ⚠️ E NON ERA IL GESTO DI UNO DISTRATTO: nello stesso momento l'altra sessione
+// chiudeva la voce 88 con la stessa mossa, lasciando indietro undici posizioni.
+// Quando due persone diverse sbagliano nello stesso modo, il difetto non e'
+// loro: e' che la mossa a mano era possibile e non la vedeva nessuno.
+// «DOVE-SIAMO» compariva in ZERO script di verifica — la quinta coda, e
+// l'unica non sorvegliata, esattamente come l'indice di priorita' era la
+// quarta il 4/8.
+//
+// ── PERCHE' SI CONFRONTA IL FILE INTERO, NON IL CONTEGGIO ──
+// Un gate sul solo numero avrebbe preso il caso di oggi e lasciato passare un
+// titolo riscritto a mano, che e' la deriva piu' probabile e la piu' difficile
+// da vedere. Qui si RIGENERA in memoria e si confronta tutto: qualunque
+// scostamento e' rosso, e la riparazione e' sempre la stessa riga.
+// ⚠️ La data e' l'unica cosa esclusa: cambia a ogni rigenerazione e non dice
+// niente sul contenuto.
+// ⚠️ E i fine riga si normalizzano PRIMA di confrontare. Su questa macchina git
+// riscrive i file in CRLF mentre il generatore produce LF: senza quella riga il
+// controllo sarebbe rosso qui e verde nei controlli automatici di GitHub, cioe'
+// peggio che assente — un gate che dipende dalla macchina insegna a ignorarlo.
+const listaSuDisco = read(PERCORSO_LISTA);
+const listaAttesa = costruisciLista(roadmap, "").testo;
+const senzaDataNeFineRiga = (t) =>
+  t.replace(/\r\n/g, "\n").replace(/^> Aggiornato: .*? · /m, "> Aggiornato: · ");
+check(
+  senzaDataNeFineRiga(listaSuDisco) === senzaDataNeFineRiga(listaAttesa),
+  `${PERCORSO_LISTA} e' ancora quello che la roadmap produce (se rosso: npm run lista)`,
+);
+// ── E il conteggio a parte, per un motivo di diagnosi. Il confronto qui sopra
+// dice «diverso» e non «dove»: questo secondo controllo nomina il caso piu'
+// frequente, che e' quello gia' successo.
+const aperteScritte = listaSuDisco.match(/\*\*(\d+) voci aperte\*\*/)?.[1];
+check(
+  Number(aperteScritte) === VOCI_VALIDE.length,
+  `${PERCORSO_LISTA} dichiara il numero vero di voci aperte (dice: ${aperteScritte ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
+);
+// ── E il comando che ripara esiste davvero. Senza, il messaggio del rosso
+// manderebbe a eseguire una cosa che non c'e': un'istruzione sbagliata dentro
+// un errore costa piu' dell'errore.
+check(
+  read("package.json").includes('"lista":'),
+  "il comando che ripara la lista esiste (npm run lista)",
 );
 
 // ═══════════════════════════════════════════════════════════════════════════

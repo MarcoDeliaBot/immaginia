@@ -17,6 +17,91 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (ventunesimo blocco) - la lista che nessuno sorvegliava, e due righe che chiedevano a Marco una cosa fatta
+
+*(Chiuso poco dopo la mezzanotte del 9. Marco aveva chiesto una rilettura
+integrale della repository; da quella sono usciti tre difetti, e lui: «procedi
+con i punti 1 e 2 che puoi fare tu».)*
+
+### Il difetto: `docs/DOVE-SIAMO.md` non era piu' derivato
+
+Quel file e' nato il 7/8 **generato** da `ROADMAP.md`, e lo dichiara nella sua
+prima riga: «*se dice una cosa diversa dalla roadmap, ha ragione la roadmap*».
+Era una buona intenzione senza esecutore. Misurato:
+
+· diceva **62 voci aperte** quando erano **61**;
+· dava alla voce 99 (gli otto prezzi su Stripe) la posizione **62** invece della 61.
+
+⚠️ **Che fosse una mano e non il generatore non e' un sospetto, e' una prova**:
+il ciclo di `genera-lista.mjs` stampa **sempre un numero** nella prima colonna,
+quindi la riga `| ✅ | 98 |` che stava nel file **non poteva** averla scritta
+lui. Era stata aggiunta a mano chiudendo la voce 98.
+
+⚠️ **E non era il gesto di uno distratto.** Mentre scrivevo questa correzione,
+l'altra sessione stava chiudendo la voce 88 **con la stessa identica mossa** —
+riga ritoccata a mano, undici posizioni rimaste indietro. Quando due persone
+diverse sbagliano allo stesso modo il difetto non e' loro: e' che la mossa era
+possibile e non la vedeva **nessuno**. Cercato: «DOVE-SIAMO» compariva in
+**zero** script di verifica. Era la **quinta coda, e l'unica non sorvegliata** —
+la stessa forma del difetto che il 4/8 aveva colpito l'indice di priorita', che
+era la quarta.
+
+### La cura non e' rigenerare il file
+
+Rigenerarlo sarebbe durato fino alla prossima voce chiusa. `genera-lista.mjs`
+adesso **espone** `costruisciLista(roadmap, oggi)` — pura — e **scrive solo se
+lo si esegue**; `check-roadmap-consistency.mjs` la richiama, **rigenera in
+memoria** e confronta con il file su disco.
+
+Quindi non e' sorvegliato il conteggio: e' sorvegliato **il file intero**. Un
+gate sul solo numero avrebbe preso il caso di oggi e lasciato passare un titolo
+riscritto a mano, che e' la deriva piu' probabile e la meno visibile.
+
+⚠️ **La guardia «mi hanno eseguito?» e' la parte che conta**: se il modulo
+scrivesse all'import, il controllo **riscriverebbe il file che sta per
+confrontare** e sarebbe verde per costruzione — la forma peggiore di verifica,
+quella che passa sempre. Su Windows serve `pathToFileURL`, perche'
+`process.argv[1]` e' `C:\…` e non coincide mai con `import.meta.url`.
+
+⚠️ **I fine riga si normalizzano prima di confrontare**: qui git riscrive i file
+in CRLF e il generatore produce LF. Senza, il controllo sarebbe **rosso su
+questa macchina e verde su GitHub** — peggio che assente, perche' un gate che
+dipende dalla macchina insegna a ignorarlo. Verificato con un **controllo
+positivo**: convertito il file in CRLF, il gate resta verde.
+
+**Collaudato rompendolo in tre modi**: conteggio cambiato a mano → rosso due
+volte (identita' + numero, con la diagnosi «dice 61, sono 60»); un titolo
+riscritto → rosso solo l'identita', ed e' esattamente il caso che il conteggio
+non vede; una riga tolta → rosso. Ripristinato → verde, file identico byte a
+byte. ⚠️ E il primo collaudo era **finto**: `[IO.File]` non segue
+`Push-Location`, quindi scriveva in `C:\docs\` e il file non veniva mai toccato
+— tre verdi che dicevano solo «non ho misurato niente». Se n'e' accorto l'errore
+stampato, non il codice di uscita.
+
+### Due righe chiedevano a Marco una cosa gia' fatta
+
+`ROADMAP.md` (voce 79) e `docs/STATO.html` dicevano ancora «serve `CRON_SECRET`
+su Vercel, senza cui la corsa notturna rifiuta di partire». **E' stato messo
+l'8/8**, e `docs/COSE-DI-MARCO.md` lo dava per fatto. Rimisurato invece che
+dedotto: `/api/cron/cestino` risponde **401** — chiave presente, chiamata senza
+chiave rifiutata — dove il 7/8 rispondeva **503**. Corretto in tutti e due i
+posti, e sostituito con quello che manca **davvero**: la riga `DATABASE_URL` del
+ramo `prova-cestino`, che **scade il 15 agosto**. E' il difetto che `LANCIO.md`
+dichiara il peggiore possibile — far rifare a Marco una cosa gia' fatta.
+
+### Una cosa tolta, detta invece che nascosta
+
+Rigenerando, dal file sparisce la riga «✅ 88» che l'altra sessione aveva
+aggiunto a mano: il documento elenca **cio' che resta**, e le voci chiuse
+vivono in `ROADMAP.md` e qui. Non e' informazione persa, e' informazione che
+sta nel posto suo.
+
+**Verifiche**: `roadmap consistency` **682/682** (tre cancelli nuovi, tutti
+collaudati) · lint pulito sui due script · `/api/cron/cestino` misurato in
+produzione (401) · nessun file TypeScript toccato.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 8 agosto 2026 (ventesimo blocco) - «potrei aver gia' fatto questo lavoro», e aveva ragione
 
 Marco: «vai con la L7-L9». Poi, mentre leggevo: «**attenzione potrei aver gia'
