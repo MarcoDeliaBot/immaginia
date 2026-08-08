@@ -19,6 +19,66 @@
 
 ---
 
+## 8 agosto 2026 - il ramo di prova c'era gia', e il pericolo era un altro
+
+Marco: «fai il ramo di prova su Neon. Per le cose mie prepara i prompt operativi
+che le faccio fare a chatgpt cowork».
+
+### Il ramo c'era gia'
+
+Aperta la console: il progetto ha **`staging`**, figlio di `production`, creato
+**da Marco il 6/8**. La roadmap intanto ripeteva da giorni «serve il ramo di
+prova su Neon — aiuto esterno: Marco». Non era vero, ed e' la stessa famiglia
+dell'errore di ieri sul certificato di posta: un blocco **dedotto** e mai
+guardato.
+
+Non l'ho riusato — non so cosa ci giri sopra, e una prova che cancella non si
+fa sul ramo di qualcun altro. Ne ho creato uno dedicato: **`prova-cestino`**,
+copia di `production` coi dati, **autodistruzione il 15/8**. Cosi' non resta
+niente da ricordarsi di spegnere.
+
+### ⚠️ Il pericolo vero, e non e' il ramo
+
+**Il database si ramifica. Il magazzino dei file no.** Il bucket e' UNO,
+condiviso con la produzione, e `potaCestino` cancella anche i file. Quindi una
+prova a fuoco fatta col database finto **e** lo storage vero **cancellerebbe
+file veri di persone vere, in modo definitivo** — e il database di prova
+darebbe la sensazione opposta, cioe' di essere al sicuro. E' esattamente il tipo
+di trappola che una precauzione a meta' costruisce da sola.
+
+La cura e' semplice e va scritta dove qualcuno la legge: la prova si fa **senza
+nessuna variabile `STORAGE_*`**. Senza, `getStorage()` torna un
+`NullStorageProvider` il cui `delete()` non fa niente — verificato nel codice,
+non supposto.
+
+⚠️ Conseguenza dichiarata invece che scoperta dopo: con lo storage finto
+`f.chiavi` resta vuoto, quindi la `DELETE FROM "user_file"` **non viene
+eseguita**. La prova a fuoco cosi' copre i quattro livelli di tabelle ma NON le
+righe dei file. Quel pezzo resta da provare a parte, e dirlo adesso vale piu'
+che scoprirlo leggendo un verde che copriva meno di quanto sembrava.
+
+### Perche' da questa macchina non gira niente
+
+`.env.local` ha **tre righe**: `AUTH_SECRET`, `AUTH_TRUST_HOST`, `NEXTAUTH_URL`.
+Nessun `DATABASE_URL`, nessuna `STORAGE_*`. Non e' un ambiente monco per caso:
+e' la ragione per cui ieri ogni interrogazione usciva con «api.0.0.1». La nota
+in CLAUDE.md e' gia' stata corretta.
+
+Quindi il pezzo che manca non e' un ramo: e' **una riga**. Ed e' una password,
+quindi la mette lui.
+
+### `docs/COSE-DI-MARCO.md`
+
+Su sua richiesta. Tre voci — `CRON_SECRET` su Vercel, la stringa di connessione
+del ramo, e il controllo del consumo Neon del 30/8 — ognuna con **perche'
+serve**, **cosa succede se non si fa**, quanto tempo prende, e un prompt
+autosufficiente.
+
+⚠️ Due regole dentro quel file, e valgono anche per i prossimi: **nessun prompt
+chiede di rimandare un segreto in chat** (una conversazione resta scritta), e
+ogni prompt porta **il modo di verificare da soli** che sia servito a qualcosa —
+per `CRON_SECRET` e' il codice della rotta che passa da 503 a 401.
+
 ## 7 agosto 2026 (dodicesimo blocco) - voce 32: il dizionario si spezza, e il tetto scende
 
 Marco: «fai la 32». Poi, a lavoro finito: «aspetta che l'altra sessione
