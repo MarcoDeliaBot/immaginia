@@ -21,6 +21,8 @@ import {
   statoSpazio,
   vaCompressa,
 } from "../src/features/storage/quota";
+import { QUOTE } from "../src/features/prezzi/listino";
+import { PIANI } from "../src/features/subscriptions/piani";
 
 const MB = 1024 * 1024;
 
@@ -177,4 +179,29 @@ test("il risparmio si dice solo quando c'e' stato", () => {
   assert.equal(risparmio(12 * MB, 800 * 1024), 93);
   assert.equal(risparmio(100, 120), 0, "se e' peggiorato non si vanta");
   assert.equal(risparmio(0, 0), 0);
+});
+
+test("⚠️ il codice e il listino canonico dicono lo stesso numero", () => {
+  // L'anello che mancava, e serviva subito: l'8/8 due sessioni hanno chiuso
+  // la voce 84 insieme, una portando il Pro a 25 GB in `quota.ts` e in
+  // `prezzi.ts`, l'altra lasciando `listino.ts` — la sorgente canonica del
+  // blocco 1 — fermo a 5.000 MB. Il prodotto si e' ritrovato con due verita'
+  // sullo spazio del Pro, che e' esattamente la forma del difetto che la
+  // voce 84 era.
+  //
+  // ⚠️ Si pretende l'UGUAGLIANZA, non «almeno tanto». Una prima stesura
+  // chiedeva solo di consegnare non meno del promesso: sarebbe stata verde
+  // con 25 GB nel codice e 5 GB nel listino, cioe' cieca proprio al caso che
+  // l'ha resa necessaria. Le unita' si allineano qui: il listino conta in
+  // MB decimali, il codice in MiB, e la conversione e' esplicita.
+  for (const piano of PIANI) {
+    const promessiMB = QUOTE[piano].spazioMB;
+    const datiMB = Math.round(spazioDelPiano(piano) / (1024 * 1024));
+    const attesiMB = promessiMB < 1_000 ? promessiMB : Math.round(promessiMB / 1_000) * 1_024;
+    assert.equal(
+      datiMB,
+      attesiMB,
+      `${piano}: il listino promette ${promessiMB} MB (= ${attesiMB} MiB), il codice ne da' ${datiMB}`,
+    );
+  }
 });

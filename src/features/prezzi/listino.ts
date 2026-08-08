@@ -83,7 +83,7 @@ export const POSTI_PROMO = 500;
  */
 export const QUOTE = {
   gratis: { spazioMB: 500, brandKit: 1, canzoniMese: 0, canzoniBonus: 0 },
-  pro: { spazioMB: 5_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0 },
+  pro: { spazioMB: 25_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0 },
   ultra: { spazioMB: 100_000, brandKit: 15, canzoniMese: 30, canzoniBonus: 10 },
 } as const;
 

@@ -25,7 +25,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { ciSta, spazioDelPiano } from "@/features/storage/quota";
 import { registraFile, spazioUsato } from "@/lib/server/spazio";
-import { pianoDi } from "@/lib/server/abbonamento";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
@@ -94,10 +94,16 @@ export async function POST(request: Request) {
   // per dirlo prima di far aspettare, ma un controllo che vive solo nel
   // browser non e' un limite -- e' un suggerimento.
   const usato = await spazioUsato(session.user.id);
-  // ⚠️ Il PIANO, non un sì/no: con un booleano l'Ultra riceveva 5 GB mentre la
-  // pagina dei prezzi gliene prometteva 100 (voce 84, misurato l'8/8).
-  const { piano } = await pianoDi(session.user.id, session.user.email);
-  const totale = spazioDelPiano(piano);
+  // ⚠️ IL PIANO, non un sì/no: con un booleano l'Ultra riceveva 5 GB mentre la
+  // pagina gliene prometteva 100 (voce 84, misurata l'8/8).
+  // ⚠️ E il piano che vale QUI è `pianoPerLeQuote`, non `pianoDi`: il secondo
+  // risponde «ultra» a chiunque finché la beta è aperta, e darebbe 100 GB a
+  // ogni iscritto. Un modello regalato è marketing, cento gigabyte regalati
+  // sono una bolletta — e questa riga è l'unico posto dove la differenza si
+  // paga per davvero.
+  const totale = spazioDelPiano(
+    await pianoPerLeQuote(session.user.id, session.user.email),
+  );
   if (!ciSta(usato, totale, file.size)) {
     // Si dice QUANTO: «spazio esaurito» senza numeri non fa capire se serve
     // cancellare una foto o cinquanta.

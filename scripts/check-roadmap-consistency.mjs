@@ -2419,16 +2419,32 @@ check(
     /status: 507/.test(rottaUpload),
   "il limite di spazio si applica sul server, prima di scrivere il file",
 );
-// OGNI PIANO HA IL SUO SPAZIO. La prima versione dava 500 MB anche a chi paga;
-// la seconda distingueva solo `pro: boolean`, e con un booleano **l'Ultra non
-// poteva esistere** — chi lo avesse comprato avrebbe ricevuto 5 GB mentre la
-// pagina dei prezzi gliene prometteva 100 (voce 84, misurato l'8/8).
-// Adesso si pretende il PIANO risolto, che e' l'unica forma in cui i tre
-// livelli decisi da Marco (500 MB · 25 GB · 100 GB) possono essere veri.
+// OGNI PIANO HA IL SUO SPAZIO, E IL LIMITE NON PASSA DALLA BETA.
+// Storia in tre righe, perche' ogni versione ha sbagliato in modo diverso:
+//  (1) la prima dava 500 MB anche a chi paga;
+//  (2) la seconda distingueva solo `pro: boolean`, e con un booleano l'Ultra
+//      **non poteva esistere** — chi lo avesse comprato avrebbe ricevuto 5 GB
+//      mentre la pagina gliene prometteva 100 (voce 84, misurata l'8/8);
+//  (3) la terza ha risolto il piano con `pianoDi`, che e' il risolutore
+//      giusto per «cosa puo' aprire» e quello **sbagliato** per «quanti
+//      gigabyte gli spettano»: a beta aperta risponde «ultra» a chiunque, e
+//      quindi dava 100 GB a ogni iscritto. Un modello regalato e' marketing,
+//      cento gigabyte regalati sono una bolletta.
+// Qui si pretende `pianoPerLeQuote`, che parte dallo stesso risolutore unico
+// e ne toglie **solo** la beta — non i piani assegnati a mano, non
+// l'allowlist del proprietario.
 check(
-  /pianoDi\(session\.user\.id/.test(rottaUpload) &&
-    /spazioDelPiano\(piano\)/.test(rottaUpload),
-  "il limite di spazio viene dal PIANO risolto, non da un si/no",
+  /spazioDelPiano\(\s*await pianoPerLeQuote\(/.test(rottaUpload),
+  "il limite di chi carica viene dal piano che PAGA, non dalla beta",
+);
+// ⚠️ `soloCodice`, non il sorgente grezzo: in `spazio.ts` c'e' un commento che
+// SPIEGA perche' `haPro` e' stata tolta, e cercarla nel testo intero pescava
+// quello — la prova sarebbe stata rossa per la ragione opposta a quella per
+// cui e' scritta. E' l'errore gia' pagato il 27/7 col `data-testid` del menu,
+// e ci sono ricascato qui: la prima stesura di questa riga e' fallita subito.
+check(
+  !/\bhaPro\b/.test(soloCodice(read("src/lib/server/spazio.ts"))),
+  "e la quarta definizione di «chi ha diritto a cosa» non e' tornata in spazio.ts",
 );
 // LE GIF NON SI COMPRIMONO: si perderebbe l'animazione, e una perdita
 // silenziosa di contenuto e' peggio di un file grande.

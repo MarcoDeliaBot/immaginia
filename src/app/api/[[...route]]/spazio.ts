@@ -9,18 +9,25 @@ import { verifyAuth } from "@hono/auth-js";
 
 import { spazioDelPiano, statoSpazio } from "@/features/storage/quota";
 import { spazioUsato } from "@/lib/server/spazio";
-import { pianoDi } from "@/lib/server/abbonamento";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
 const app = new Hono().get("/", verifyAuth(), async (c) => {
   const me = c.get("authUser").token?.id;
   if (!me) return c.json({ error: "Unauthorized" }, 401);
-  // ⚠️ Il PIANO, non un sì/no (voce 84). `pro` resta nella risposta perché il
-  // riquadro dell'account lo legge già; accanto arriva `piano`, che è quello
-  // che distingue davvero i tre livelli.
-  const { piano } = await pianoDi(me, c.get("authUser").token?.email as string | undefined);
-  const pro = piano === "pro" || piano === "ultra";
+  // ⚠️ Il PIANO, non un sì/no (voce 84) — e il piano che conta per lo spazio è
+  // quello che PAGA: `pianoPerLeQuote` parte dal risolutore unico e ne toglie
+  // solo la beta, che altrimenti mostrerebbe 100 GB di quota a ogni iscritto.
+  // Il riquadro dell'account legge questo numero: dirgli 100 GB e poi
+  // rifiutare il caricamento a 500 MB sarebbe la peggiore delle due bugie.
+  const piano = await pianoPerLeQuote(me, c.get("authUser").token?.email);
+  // `pro` resta nella risposta perché il riquadro dell'account lo legge già;
+  // adesso però è **derivato** dal piano invece di essere una seconda verità.
   return c.json({
-    data: { ...statoSpazio(await spazioUsato(me), spazioDelPiano(piano)), pro, piano },
+    data: {
+      ...statoSpazio(await spazioUsato(me), spazioDelPiano(piano)),
+      pro: piano !== "gratis",
+      piano,
+    },
   });
 });
 

@@ -4,6 +4,7 @@ import { db } from "@/db/drizzle";
 import { pianiAssegnati, projects, subscriptions, users } from "@/db/schema";
 import {
   ePiano,
+  pianoPagante,
   pianoDelPrezzo,
   risolviPiano,
   type AssegnazioneLetta,
@@ -37,11 +38,23 @@ import {
 // stessa lezione di `canMoveTo` sulla Bacheca (25/7): due regole nello stesso
 // prodotto prima o poi dicono cose diverse.
 //
-// ── ⚠️ LA DIFFERENZA CON LO SPAZIO È VOLUTA ──
-// `haPro()` in `spazio.ts` NON passa da qui, e non è una dimenticanza: lo
-// spazio su disco **costa soldi veri a ogni megabyte**, un modello no. Regalare
-// i modelli a chi prova la beta è marketing; regalare lo storage è una bolletta.
-// Sono due domande diverse che si somigliano, e vanno tenute separate apposta.
+// ── ⚠️ LA DIFFERENZA CON LO SPAZIO È VOLUTA — MA NON È PIÙ UN'ALTRA FUNZIONE ──
+// Lo spazio su disco **costa soldi veri a ogni megabyte**, un modello no.
+// Regalare i modelli a chi prova la beta è marketing; regalare lo storage è una
+// bolletta. Sono due domande diverse che si somigliano, e restano separate.
+//
+// ⚠️ **COME ERANO SEPARATE FINO ALL'8/8, E PERCHÉ ERA SBAGLIATO.** La
+// distinzione viveva in `haPro()` dentro `spazio.ts`: una funzione a sé che
+// leggeva solo la riga `subscription`. Escludeva correttamente la beta, ma
+// escludeva anche due cose che non doveva — un piano **assegnato dal pannello**
+// (una decisione umana, scritta nel registro) e l'**allowlist del
+// proprietario**, cioè Marco con 500 MB sul suo prodotto. Era la **quarta**
+// definizione di «chi ha diritto a cosa», e le quattro potevano divergere.
+//
+// Adesso la fonte è una sola — `pianoDi` — e la differenza è una **regola
+// dichiarata**: `pianoPagante()` in `piani.ts`, che toglie solo la beta. Il
+// verso della distinzione non è cambiato; è cambiato che sia scritta in un
+// posto solo, pura, e con i suoi unitari.
 //
 // ── COSA SUCCEDE OGGI, DETTO CHIARO ──
 // Con la beta aperta (`BETA_OPEN_ACCESS` diverso da `"false"`) questa funzione
@@ -87,12 +100,14 @@ export const puoUsareIlPro = async (
     }
     if (proSenzaDatabase(mia)) return true;
 
-    const { statoAbbonamento } = await import("@/features/subscriptions/lib");
-    const [riga] = await db
-      .select()
-      .from(subscriptions)
-      .where(eq(subscriptions.userId, userId));
-    return statoAbbonamento(riga) === "attivo";
+    // ⚠️ DALL'8/8 QUESTA RISPOSTA SI DERIVA DAL RISOLUTORE UNICO (blocco 3).
+    // Prima leggeva da sola la riga `subscription`, e cosi' facendo **ignorava
+    // i piani assegnati dal pannello**: una persona a cui Marco avesse dato il
+    // Pro a mano si vedeva rifiutare i modelli riservati, senza un errore da
+    // nessuna parte. Era lo stesso difetto di `haPro` — un lettore per conto
+    // suo che conosce solo una delle fonti — e si e' chiuso allo stesso modo.
+    const { piano } = await pianoDi(userId, mia);
+    return piano !== "gratis";
   } catch {
     // ⚠️ NEL DUBBIO SI APRE, non si chiude — ed è il contrario di quello che
     // farebbe l'istinto. Un guasto del database qui riguarda un MODELLO, non
@@ -202,3 +217,39 @@ export const pianoDi = async (
     adesso,
   );
 };
+
+/**
+ * Il piano da usare per le quote **che costano soldi veri**: lo spazio, e
+ * domani le canzoni.
+ *
+ * ── PERCHÉ NON BASTA `pianoDi` ──
+ * Le due domande sembrano una sola e non lo sono. «Questa persona può aprire un
+ * modello riservato?» e «quanti gigabyte le spettano?» hanno la stessa risposta
+ * per chi paga, e risposte **opposte** durante la beta aperta: una funzione
+ * regalata non costa niente, cento gigabyte regalati arrivano in fattura. È il
+ * ragionamento già scritto in `puoUsareIlPro` — «le due sbagliate non hanno lo
+ * stesso prezzo» — applicato nel verso opposto.
+ *
+ * ── COSA SOSTITUISCE, E COSA CORREGGE ──
+ * Prima questa domanda aveva un lettore tutto suo, `haPro()` in `spazio.ts`:
+ * una **quarta** definizione di «chi ha diritto a cosa», accanto a
+ * `puoUsareIlPro`, `pianoDi` e `usePaywall`. Leggeva solo l'abbonamento Stripe,
+ * il che escludeva correttamente la beta ma **anche due cose che non doveva
+ * escludere**:
+ *
+ *   · un piano **assegnato da Marco** dal pannello — una decisione umana,
+ *     scritta nel registro, che dava le funzioni ma non lo spazio;
+ *   · l'**allowlist del proprietario** — cioè Marco stesso, che sul suo
+ *     prodotto aveva 500 MB.
+ *
+ * Adesso la fonte è una sola, `pianoDi`, e qui si toglie **solo la beta**:
+ * l'unica generosità che nessuno ha deciso caso per caso. Il comportamento di
+ * oggi non cambia per nessun utente normale — a beta aperta e senza
+ * abbonamento la risposta resta «gratis», identica a quella di `haPro` — e
+ * cambia per i due casi che erano sbagliati.
+ */
+export const pianoPerLeQuote = async (
+  userId: string,
+  email?: string | null,
+  adesso: number = Date.now(),
+): Promise<Piano> => pianoPagante(await pianoDi(userId, email, adesso));

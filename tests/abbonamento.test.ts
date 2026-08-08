@@ -9,8 +9,14 @@
 //
 // Il client chiede `/api/subscriptions/current`, che PRIMA di guardare il
 // database applica due scorciatoie — la beta aperta e un'allowlist di email —
-// mentre l'unico lettore lato server (`haPro` in `spazio.ts`) non conosce né
-// l'una né l'altra e legge solo la riga `subscription`.
+// mentre l'unico lettore lato server (`haPro` in `spazio.ts`) non conosceva né
+// l'una né l'altra e leggeva solo la riga `subscription`.
+//
+// ⚠️ **AGGIORNAMENTO 8/8 (blocco 3):** `haPro` non esiste più. Al suo posto c'è
+// `pianoPerLeQuote()`, che parte dall'unico risolutore `pianoDi` e ne toglie
+// **solo la beta** — l'unica generosità che nessuno ha deciso caso per caso, e
+// l'unica che arriverebbe in fattura. Le due definizioni divergenti descritte
+// qui sopra sono diventate una, con un asse dichiarato invece che implicito.
 //
 // Il guasto che ne sarebbe uscito è il peggiore possibile da diagnosticare:
 // durante la beta il pannello mostra il modello SBLOCCATO — il client crede

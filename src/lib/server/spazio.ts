@@ -63,35 +63,14 @@ export const dimenticaFile = async (chiave: string): Promise<void> => {
   } catch {}
 };
 
-/**
- * Ha il Pro?
- *
- * Sta qui e non nella rotta perché lo spazio è l'unico posto che ne ha
- * bisogno, e perché la regola di «cosa vuol dire abbonato» deve restare quella
- * di `features/subscriptions/lib` — una seconda definizione sarebbe un secondo
- * posto dove sbagliarsi su chi ha pagato.
- */
-export const haPro = async (userId: string): Promise<boolean> => {
-  try {
-    const { statoAbbonamento } = await import("@/features/subscriptions/lib");
-    const r = await db.execute(sql`
-      SELECT "priceId", "currentPeriodEnd", "status", "updatedAt"
-      FROM "subscription" WHERE "userId" = ${userId} LIMIT 1
-    `);
-    const x = rowsOf(r)[0];
-    if (!x) return false;
-    return (
-      statoAbbonamento({
-        priceId: x.priceId ? String(x.priceId) : null,
-        currentPeriodEnd: x.currentPeriodEnd ? new Date(String(x.currentPeriodEnd)) : null,
-        status: x.status ? String(x.status) : null,
-        updatedAt: x.updatedAt ? new Date(String(x.updatedAt)) : null,
-      }) === "attivo"
-    );
-  } catch {
-    // Nel dubbio si applica il limite del GRATIS: sbagliare al ribasso fa
-    // vedere un messaggio a chi paga — si corregge ricaricando; sbagliare al
-    // rialzo regala spazio a tutti e non se ne accorge nessuno.
-    return false;
-  }
-};
+// ── `haPro()` E' STATA TOLTA L'8/8 (blocco 3 del lancio) ────────────────────
+// Leggeva l'abbonamento Stripe per rispondere a «quanto spazio spetta a questa
+// persona». Era la QUARTA definizione di «chi ha diritto a cosa», accanto a
+// `puoUsareIlPro`, `pianoDi` e `usePaywall` — e sbagliava in due casi:
+// ignorava un piano **assegnato da Marco** dal pannello (una decisione umana,
+// scritta nel registro) e ignorava l'**allowlist del proprietario**, cioe' dava
+// 500 MB a Marco sul suo prodotto.
+//
+// Al suo posto c'e' `pianoPerLeQuote()` in `lib/server/abbonamento.ts`, che
+// parte dall'unico risolutore e ne toglie **solo la beta**: l'unica generosita'
+// che nessuno ha deciso caso per caso, e l'unica che arriverebbe in fattura.

@@ -7,6 +7,9 @@ import {
   COSA_RESTA_GRATIS,
 } from "../src/features/prezzi/prezzi";
 import { KIT_PER_PIANO, MAX_KIT } from "../src/features/brand/brand-kit";
+import { QUOTE } from "../src/features/prezzi/listino";
+import { PIANI } from "../src/features/subscriptions/piani";
+import { spazioDelPiano } from "../src/features/storage/quota";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL LISTINO NON PUÒ TORNARE A VENDERE CIÒ CHE È GIÀ GRATIS (5/8).
@@ -84,6 +87,28 @@ test("i Brand Kit del listino sono i numeri veri, non un desiderio", () => {
   // che questo file esiste per impedire.
   assert.equal(KIT_PER_PIANO.ultra, MAX_KIT);
   assert.doesNotMatch(COSA_C_E_NELL_ULTRA.join(" | "), /illimitat/i);
+});
+
+test("⚠️ e le quote del listino canonico coincidono col codice che le applica", () => {
+  // L'anello che mancava. Dall'8/8 la sorgente canonica delle quote e'
+  // `listino.ts`, ma `KIT_PER_PIANO` vive in `features/brand` e `SPAZIO_*` in
+  // `features/storage`: i numeri sono in tre posti, e nessuno dei due moduli
+  // puo' importare il listino senza portarselo dentro un pacchetto del
+  // browser (misurato: 1.245 byte). Un test invece puo' importarli tutti, e
+  // questa e' la sola cosa che impedisce ai tre di divergere in silenzio —
+  // che e' esattamente come e' nata la voce 84: «100 GB» sul listino e due
+  // soli livelli nel codice, per giorni, senza che niente diventasse rosso.
+  for (const piano of PIANI) {
+    assert.equal(
+      KIT_PER_PIANO[piano],
+      QUOTE[piano].brandKit,
+      `${piano}: il listino promette ${QUOTE[piano].brandKit} Brand Kit, il codice ne da' ${KIT_PER_PIANO[piano]}`,
+    );
+    assert.ok(
+      spazioDelPiano(piano) >= QUOTE[piano].spazioMB * 1_000_000,
+      `${piano}: il listino promette ${QUOTE[piano].spazioMB} MB, il codice ne da' ${Math.round(spazioDelPiano(piano) / 1_000_000)}`,
+    );
+  }
 });
 
 test("ciò che è in lavorazione è dichiarato tale, non spacciato per presente", () => {
