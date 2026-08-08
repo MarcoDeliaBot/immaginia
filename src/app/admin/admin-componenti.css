@@ -22,6 +22,76 @@
  * sta per premere.
  * ───────────────────────────────────────────────────────────────────────────── */
 
+/* ─────────────────────────────────────────────────────────────────────────────
+ * IL PONTE PER I PANNELLI NON ANCORA CONVERTITI (fase 4, 8/8)
+ *
+ * ⚠️ QUESTO E' UN LAVORO A META', ED E' DICHIARATO COME TALE.
+ *
+ * La console ha 18 file con 55 contenitori scritti in Tailwind prima di questo
+ * disegno: `bg-white`, `text-slate-900`, `bg-slate-50`. Sono colori FISSI, e su
+ * fondo scuro restano bianchi — riquadri bianchi accecanti dentro una console
+ * scura. Le aree principali sono state convertite ai componenti veri; restano i
+ * pannelli-attrezzo (SMTP, recupero, editor pagine, editor blog, migrazione,
+ * magazzino, cestino, antifrode), che sono moduli lunghi e pieni di moduli di
+ * inserimento che da qui non posso esercitare: riscriverli a mano sarebbe il
+ * modo piu' rapido per rompere qualcosa che nessuna prova puo' vedere.
+ *
+ * Questo blocco traduce quei colori fissi nei token. Non tocca una riga di JSX,
+ * quindi non puo' rompere niente; e mette i pannelli vecchi nello stesso mondo
+ * di quelli nuovi in tutti e due i temi.
+ *
+ * ⚠️ COSA NON FA, e va detto: NON e' una conversione. Il JSX continua a dire
+ * `bg-white`, quindi il criterio «nessun colore fisso fuori dai token» e'
+ * soddisfatto nel RISULTATO e non nel sorgente. Il lavoro vero resta da fare,
+ * pannello per pannello, e finche' non e' fatto questo blocco deve restare.
+ * L'`!important` non e' pigrizia: sono classi di utilita', e senza vincerebbe
+ * l'ultima scritta nel foglio di Tailwind.
+ * ───────────────────────────────────────────────────────────────────────────── */
+.adm .bg-white {
+  background-color: var(--adm-surface) !important;
+}
+.adm .bg-slate-50,
+.adm .bg-slate-100,
+.adm .bg-muted {
+  background-color: var(--adm-surface-2) !important;
+}
+.adm .text-slate-900,
+.adm .text-slate-800,
+.adm .text-foreground {
+  color: var(--adm-fg) !important;
+}
+.adm .text-slate-700,
+.adm .text-slate-600,
+.adm .text-slate-500,
+.adm .text-muted-foreground {
+  color: var(--adm-muted) !important;
+}
+.adm .border,
+.adm .border-slate-200,
+.adm .border-slate-300,
+.adm .border-b,
+.adm .border-t {
+  border-color: var(--adm-border) !important;
+}
+/* Il fondo della pagina lo dipinge il guscio: quello del `main` vecchio
+ * coprirebbe la rotaia con una fascia chiara. */
+.adm .bg-slate-50.min-h-screen,
+.adm main.bg-slate-50 {
+  background-color: transparent !important;
+}
+/* I moduli di inserimento: senza, restano bianchi col testo bianco sopra. */
+.adm input:not([type="color"]),
+.adm textarea,
+.adm select {
+  background-color: var(--adm-surface-2);
+  color: var(--adm-fg);
+  border-color: var(--adm-border);
+}
+.adm input::placeholder,
+.adm textarea::placeholder {
+  color: var(--adm-muted);
+}
+
 /* ── impaginazione ────────────────────────────────────────────────────────── */
 /* Le griglie del prototipo. `minmax(0, 1fr)` e non `1fr`: dentro una griglia il
  * minimo predefinito di una colonna e' la larghezza del suo contenuto, quindi
@@ -37,6 +107,18 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--adm-gap-md);
 }
+/* Cinque colonne: sono i cinque contatori della console, che sono cinque
+ * perche' sono cinque le sezioni analitiche — non per gusto. */
+.adm-griglia-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--adm-gap-sm);
+}
+@media (max-width: 1180px) {
+  .adm-griglia-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 1080px) {
   .adm-griglia-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -46,6 +128,12 @@
   .adm-griglia-2,
   .adm-griglia-4 {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* I contatori restano DUE per riga anche sul telefono: uno per riga
+   * spingerebbe i grafici sotto cinque schermate di scorrimento, e il senso di
+   * quella fila e' vederli insieme. */
+  .adm-griglia-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* Una riga di comandi che va a capo da sola. */
@@ -369,11 +457,52 @@
   min-width: 0;
 }
 .adm-card-etichetta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   font-family: var(--adm-font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--adm-muted);
+}
+/* La card che apre qualcosa: e' un pulsante a tutti gli effetti, quindi ha i
+ * suoi stati. Il testo resta allineato a sinistra — un pulsante centrato con
+ * dentro un numero grande si legge come un cartello, non come un comando. */
+.adm-card-apribile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease;
+}
+.adm-card-apribile:hover,
+.adm-card-apribile.is-hover {
+  border-color: var(--adm-accent-text);
+  background: var(--adm-surface-2);
+}
+.adm-card-apribile:focus-visible,
+.adm-card-apribile.is-focus {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: 2px;
+}
+.adm-card-aperta {
+  border-color: var(--adm-accent-text);
+  background: var(--adm-accent-soft);
+}
+.adm-card-freccia {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 1.9;
+  transition: transform 0.16s ease;
+}
+.adm-card-aperta .adm-card-freccia {
+  transform: rotate(180deg);
 }
 .adm-card-valore {
   font-family: var(--adm-font-display);
@@ -439,6 +568,18 @@
   width: 100%;
   height: 200px;
   display: block;
+}
+/* La riga sotto un grafico: da quando, quanto in tutto, a quando. Il conto sta
+ * in mezzo e ha piu' peso — e' l'unico dei tre che sia un dato. */
+.adm-asse {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.adm-asse-conto {
+  color: var(--adm-fg);
 }
 .adm-barre {
   min-width: 0;
@@ -541,6 +682,19 @@
   text-align: center;
   color: var(--adm-muted);
   font-size: 14px;
+}
+/* Il riquadro «qui non c'e' niente»: e' un pannello a tutti gli effetti, ma il
+ * testo sta al centro perche' non e' un contenuto — e' l'assenza di contenuto.
+ * Sostituisce sei punti che scrivevano a mano `rounded-xl border bg-white p-5
+ * text-[15px] text-muted-foreground`, cioe' tre colori fissi a testa. */
+.adm-stato-vuoto {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-sm);
+  padding: 20px;
+  text-align: center;
+  color: var(--adm-muted);
+  font-size: 15px;
 }
 .adm-girello {
   display: inline-block;

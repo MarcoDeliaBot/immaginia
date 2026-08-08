@@ -88,7 +88,7 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
   return (
     <section
       data-testid="admin-misura"
-      className="rounded-2xl border bg-white p-5 shadow-sm"
+      className="adm-pannello"
     >
       <h2 className="flex items-center gap-2 text-[18px] font-bold text-slate-900">
         <BarChart3 className="size-5 text-violet-600" aria-hidden="true" />

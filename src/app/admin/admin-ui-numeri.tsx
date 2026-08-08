@@ -48,7 +48,12 @@ export const Scintilla = ({ dati }: { dati: number[] }) => {
 };
 
 /** Card di un numero: etichetta, valore grande, variazione, scintilla.
- *  `valore={null}` = il server non lo espone ancora. */
+ *  `valore={null}` = il server non lo espone ancora.
+ *
+ *  Con `onApri` diventa un COMANDO — nella console i contatori aprono la loro
+ *  analitica — e allora porta `aria-expanded`, perche' chi ascolta deve sapere
+ *  che quel numero apre qualcosa e se e' gia' aperto. Senza `onApri` resta un
+ *  riquadro e basta: niente `tabIndex` su cose che non fanno niente. */
 export const CardNumero = ({
   etichetta,
   valore,
@@ -56,6 +61,9 @@ export const CardNumero = ({
   variazione,
   andamento,
   nota,
+  onApri,
+  aperta,
+  testId,
 }: {
   etichetta: string;
   valore: string | number | null;
@@ -63,9 +71,39 @@ export const CardNumero = ({
   variazione?: { testo: string; verso: "su" | "giu" };
   andamento?: number[];
   nota?: string;
-}) => (
-  <div className="adm-card" data-vuota={valore === null ? "1" : "0"}>
-    <div className="adm-card-etichetta">{etichetta}</div>
+  onApri?: () => void;
+  aperta?: boolean;
+  /** ⚠️ Serve a conservare gli identificativi che le prove gia' usano
+   *  (`stat-users`, `stat-projects`…): sono in `test-analytics` e in
+   *  `smoke-admin-piani` da prima di questo lavoro, e cambiarli renderebbe
+   *  rosse due suite per una ragione di grafica. */
+  testId?: string;
+}) => {
+  const Contenitore = onApri ? "button" : "div";
+  const propsComando = onApri
+    ? ({
+        type: "button" as const,
+        onClick: onApri,
+        "aria-expanded": !!aperta,
+        className: `adm-card adm-card-apribile${aperta ? " adm-card-aperta" : ""}`,
+      } as const)
+    : ({ className: "adm-card" } as const);
+  return (
+  <Contenitore {...propsComando} data-testid={testId} data-vuota={valore === null ? "1" : "0"}>
+    <div className="adm-card-etichetta">
+      {etichetta}
+      {onApri && (
+        <svg
+          className="adm-card-freccia"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      )}
+    </div>
     {valore === null ? (
       <>
         <div className="adm-card-valore adm-card-assente" aria-hidden="true">
@@ -94,8 +132,9 @@ export const CardNumero = ({
         </div>
       </>
     )}
-  </div>
-);
+  </Contenitore>
+  );
+};
 
 /** Barra di consumo. Il gradiente viola→fucsia è riservato ai momenti AI: qui
  *  serve perché la barra che conta davvero è quella del budget dei modelli.

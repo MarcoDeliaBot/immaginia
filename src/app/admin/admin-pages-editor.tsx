@@ -213,7 +213,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
         <LayoutPanelTop className="size-5 text-primary" aria-hidden="true" />
         Pagine del sito
       </h2>
-      <div className="rounded-2xl border bg-white p-6 shadow-sm">
+      <div className="adm-pannello">
         <p className="text-[15px] leading-7 text-slate-600">
           Cambia testi, immagini, ordine delle sezioni e tema delle pagine
           pubbliche, senza aspettare un rilascio. Si salvano <b>contenuti</b>,

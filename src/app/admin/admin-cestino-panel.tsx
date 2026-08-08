@@ -144,7 +144,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
   }, [adminKey, dati, guarda]);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
+    <div className="adm-pannello">
       <h3 className="flex items-center gap-2 text-[17px] font-bold text-slate-900">
         <Trash2 className="size-5 text-violet-600" aria-hidden="true" />
         Cestino: guarda che cosa sparirebbe, poi cancella

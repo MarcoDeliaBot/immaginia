@@ -70,7 +70,7 @@ export const AdminOffloadPanel = ({ adminKey }: { adminKey: string }) => {
   return (
     <section
       data-testid="admin-offload-panel"
-      className="rounded-2xl border border-slate-200 bg-white p-5"
+      className="adm-pannello"
     >
       <h2 className="flex items-center gap-2 text-[17px] font-semibold text-slate-900">
         <HardDriveDownload className="size-5 text-primary" aria-hidden="true" />

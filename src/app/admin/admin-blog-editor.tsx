@@ -164,7 +164,7 @@ export const AdminBlogEditor = () => {
       <div className="space-y-3">
 
       {caricando ? (
-        <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+        <p className="adm-stato-vuoto">
           <Loader2 className="mr-2 inline size-4 animate-spin" />
           Carico gli articoli…
         </p>
@@ -217,7 +217,7 @@ export const AdminBlogEditor = () => {
       )}
 
       {bozza && (
-        <div className="space-y-3 rounded-2xl border bg-white p-5" data-testid="admin-blog-form">
+        <div className="adm-pannello space-y-3" data-testid="admin-blog-form">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-[13.5px] font-medium text-slate-600">

@@ -50,7 +50,7 @@ export const AdminReportsSection = ({
           tono="attesa"
         >
           {reports.length === 0 ? (
-            <p data-testid="admin-no-reports" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+            <p data-testid="admin-no-reports" className="adm-stato-vuoto">
               Nessun commento segnalato. Quando qualcuno segnala un commento
               nella galleria, lo trovi qui per decidere se rimuoverlo.
             </p>
@@ -131,7 +131,7 @@ export const AdminFeedbackList = ({
           testIdConteggio="feedback-unread-badge"
         >
           {rows.length === 0 ? (
-            <p data-testid="admin-no-feedback" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+            <p data-testid="admin-no-feedback" className="adm-stato-vuoto">
               Ancora nessun feedback. Quando qualcuno scrive dal sito
               (File → Invia un suggerimento), lo trovi qui.
             </p>
@@ -145,7 +145,7 @@ export const AdminFeedbackList = ({
                   data-accettato={r.accettato ? "1" : "0"}
                   className={
                     r.readAt
-                      ? "rounded-xl border bg-white p-4 opacity-70"
+                      ? "adm-pannello opacity-70"
                       : "rounded-xl border border-primary/40 bg-violet-50/40 p-4"
                   }
                 >
@@ -230,7 +230,7 @@ export const AdminActivityList = ({ acts }: { acts: ActivityRow[] }) => (
           conteggio={acts.length}
         >
           {acts.length === 0 ? (
-            <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+            <p className="adm-stato-vuoto">
               Nessuna azione registrata per ora.
             </p>
           ) : (

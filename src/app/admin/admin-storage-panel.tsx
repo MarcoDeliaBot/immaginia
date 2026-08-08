@@ -57,7 +57,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
         <Database className="size-5 text-primary" />
         Diagnostica storage (S3)
       </h2>
-      <div className="rounded-2xl border bg-white p-6 shadow-sm">
+      <div className="adm-pannello">
         <p className="text-[15px] text-slate-600">
           Prova <b>reale</b> sullo storage configurato: scrive un oggetto di
           test, lo rilegge e lo cancella. Vale per qualunque provider S3 —

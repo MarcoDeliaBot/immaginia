@@ -468,7 +468,7 @@ export const AdminProductSection = ({ detail }: { detail: AnalyticsDetail }) => 
         <h3 className="mb-3 text-[17px] font-semibold text-slate-900">
           Utenti attivi per giorno
         </h3>
-        <DayBars data={d.daily} color="bg-violet-500" />
+        <DayBars data={d.daily} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
@@ -522,7 +522,7 @@ export const AdminProductSection = ({ detail }: { detail: AnalyticsDetail }) => 
           tasso e non le impression perche' i tre bracci non ricevono lo stesso
           traffico, quindi i conteggi grezzi non si confrontano fra loro. */}
       {d.storico && d.storico.length > 0 && (
-        <div data-testid="ranking-storico" className="rounded-2xl border bg-white p-5">
+        <div data-testid="ranking-storico" className="adm-pannello">
           <h3 className="text-[17px] font-semibold text-slate-900">
             Storico per braccio — tasso di apertura, per settimana
           </h3>
@@ -596,7 +596,7 @@ export const AdminProductSection = ({ detail }: { detail: AnalyticsDetail }) => 
             ["musa-v1.0", d.replay.musaTop],
             ["musa-v2.0", d.replay.musaV2Top ?? []],
           ].map(([label, rows]) => (
-            <div key={label as string} className="rounded-xl border bg-white p-4">
+            <div key={label as string} className="adm-pannello">
               <h4 className="mb-2 text-[15px] font-semibold text-slate-900">
                 {label as string}
               </h4>

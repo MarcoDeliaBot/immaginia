@@ -13,19 +13,14 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Activity,
-  BarChart3,
-  ChevronDown,
-  FolderKanban,
   KeyRound,
   LifeBuoy,
   LogOut,
-  MessageSquareText,
   RefreshCw,
   UserPlus,
-  Users,
 } from "lucide-react";
 
+import { CardNumero } from "./admin-ui-numeri";
 import { AdminBlocco } from "./admin-blocco";
 import { AdminBlogEditor } from "./admin-blog-editor";
 import { useFeedbackActions } from "./use-feedback-actions";
@@ -376,12 +371,12 @@ const AdminPage = () => {
     );
   }
 
-  const CARDS: { id: Section; label: string; value: number | null; icon: any }[] = [
-    { id: "users", label: "Utenti registrati", value: stats?.users ?? null, icon: Users },
-    { id: "projects", label: "Progetti", value: stats?.projects ?? null, icon: FolderKanban },
-    { id: "feedback", label: "Feedback", value: stats?.feedback ?? null, icon: MessageSquareText },
-    { id: "activity", label: "Azioni loggate", value: stats?.activity ?? null, icon: BarChart3 },
-    { id: "product", label: "Attivi negli ultimi 7 giorni", value: stats?.product ?? null, icon: Activity },
+  const CARDS: { id: Section; label: string; value: number | null }[] = [
+    { id: "users", label: "Utenti registrati", value: stats?.users ?? null },
+    { id: "projects", label: "Progetti", value: stats?.projects ?? null },
+    { id: "feedback", label: "Feedback", value: stats?.feedback ?? null },
+    { id: "activity", label: "Azioni loggate", value: stats?.activity ?? null },
+    { id: "product", label: "Attivi negli ultimi 7 giorni", value: stats?.product ?? null },
   ];
 
   return (
@@ -445,31 +440,16 @@ const AdminPage = () => {
 
 
         {mostra("numeri") && (
-        <section
-          data-testid="admin-stats"
-          className="grid grid-cols-2 md:grid-cols-5 gap-3"
-        >
-          {CARDS.map(({ id, label, value, icon: Icon }) => (
-            <button
+        <section data-testid="admin-stats" className="adm-griglia-5">
+          {CARDS.map(({ id, label, value }) => (
+            <CardNumero
               key={id}
-              type="button"
-              data-testid={`stat-${id}`}
-              onClick={() => void toggleSection(id, key)}
-              className={`rounded-2xl border bg-white p-5 text-left transition hover:border-primary/60 hover:shadow-sm ${
-                openSection === id ? "border-primary ring-2 ring-primary/30" : ""
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <Icon className="size-6 text-primary" />
-                <ChevronDown
-                  className={`size-4 text-muted-foreground transition ${openSection === id ? "rotate-180" : ""}`}
-                />
-              </div>
-              <p className="mt-3 text-[30px] font-bold tabular-nums text-slate-900">
-                {value === null ? "—" : value}
-              </p>
-              <p className="text-[14px] text-muted-foreground">{label}</p>
-            </button>
+              testId={`stat-${id}`}
+              etichetta={label}
+              valore={value}
+              onApri={() => void toggleSection(id, key)}
+              aperta={openSection === id}
+            />
           ))}
         </section>
         )}
@@ -478,7 +458,7 @@ const AdminPage = () => {
         {openSection && (
           <section
             data-testid={`detail-${openSection}`}
-            className="rounded-2xl border bg-white p-6 space-y-6"
+            className="adm-pannello space-y-6"
           >
             {detailLoading && !detail[openSection] ? (
               <p className="text-[15px] text-muted-foreground">Carico i dati…</p>
@@ -570,7 +550,7 @@ const AdminPage = () => {
             titolo="Crea utente"
             sottotitolo="Un account nuovo con password provvisoria: si fa una volta ogni tanto."
           >
-            <div className="rounded-2xl border bg-white p-4 shadow-sm sm:p-6">
+            <div className="adm-pannello">
               <div className="grid gap-3 md:grid-cols-2">
                 <input
                   value={nu.name}

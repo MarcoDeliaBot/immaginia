@@ -227,7 +227,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
         <Mail className="size-5 text-primary" aria-hidden="true" />
         Email in uscita (SMTP)
       </h2>
-      <div className="rounded-2xl border bg-white p-6 shadow-sm">
+      <div className="adm-pannello">
         <p className="text-[15px] leading-7 text-slate-600">
           Il server che spedisce le email di Immaginia: recupero password,
           conferma indirizzo, avvisi. Configurazione attualmente{" "}

@@ -101,7 +101,7 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
         <Database className="size-5 text-primary" aria-hidden="true" />
         Migrazione database
       </h2>
-      <div className="rounded-2xl border bg-white p-6 shadow-sm">
+      <div className="adm-pannello">
         <p className="text-[15px] leading-7 text-slate-600">
           Crea le tabelle e le colonne nuove dopo un rilascio. È{" "}
           <b>sicura e ripetibile</b>: se sono già presenti non fa nulla. Nessun

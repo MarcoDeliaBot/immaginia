@@ -201,9 +201,9 @@ export const AdminTemplatesSection = ({
         </button>
       </div>
       {tplLoading && tpls.length === 0 ? (
-        <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">Carico i template…</p>
+        <p className="adm-stato-vuoto">Carico i template…</p>
       ) : tpls.length === 0 ? (
-        <p data-testid="admin-no-templates" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+        <p data-testid="admin-no-templates" className="adm-stato-vuoto">
           Nessun template pubblicato. Rendi &laquo;template&raquo; un progetto
           dalla dashboard e comparirà qui per gestirlo.
         </p>
@@ -213,7 +213,7 @@ export const AdminTemplatesSection = ({
             <li
               key={t.id}
               data-testid="tpl-item"
-              className="flex flex-wrap items-center gap-3 rounded-xl border bg-white p-4 sm:gap-4"
+              className="flex flex-wrap items-center gap-3 adm-pannello sm:gap-4"
             >
               <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-slate-100">
                 {t.thumbnailUrl ? (

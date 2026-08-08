@@ -117,7 +117,7 @@ export const AdminProposte = ({ adminKey }: { adminKey: string }) => {
   return (
     <section
       data-testid="admin-proposte"
-      className="rounded-2xl border bg-white p-6 space-y-4"
+      className="adm-pannello space-y-4"
     >
       <div>
         <h2 className="flex items-center gap-2 text-[19px] font-semibold text-slate-900">

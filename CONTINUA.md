@@ -17,6 +17,84 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (quindicesimo blocco) - la console admin prende la grafica nuova
+
+Quattro fasi, quattro commit, un push solo (deciso da Marco: le corse dei
+controlli si stavano annullando a vicenda fra le due sessioni). Sorgente di
+verita': `design/immaginia-admin.html`, il prototipo approvato, entrato nel repo.
+
+**Fase 1 - i token.** oklch nei due temi, i tre caratteri (gia' ospitati da noi:
+nessun collegamento a Google), interruttore chiaro/scuro con la scelta ricordata
+e applicata **prima del primo disegno**. E `/admin` ha finalmente un layout, che
+prima non aveva: ereditava titolo e canonical della home.
+
+**Fase 2 - il guscio.** Rotaia da 264px con le voci raggruppate, testata
+appiccicata, cassetto sotto i 920px. L'area passa da `page.tsx` a un contesto
+fornito dal guscio, cosi' la rotaia nel layout puo' cambiarla. `page.tsx` scende
+da 674 righe a 652, con 22 di margine sul tetto invece di una.
+
+**Fase 3 - i componenti.** Dieci mattoni riusabili piu' `/dev/admin-ui`, che li
+rende in tutti i loro stati, e `smoke-admin-ui` (29 controlli) che li misura.
+
+**Fase 4 - le schermate.** I contatori diventano `CardNumero`, i due grafici
+passano ai componenti nuovi - un file solo, sei schermate convertite - e quindici
+contenitori piu' sei riquadri «qui non c'e' niente» passano ai token.
+
+### Le tre differenze consapevoli dal prototipo
+
+1. **I token si chiamano `--adm-*`.** `--border`, `--muted` e `--accent`
+   esistono gia' in `globals.css` come terne HSL senza funzione: ridefinirli in
+   oklch produrrebbe `hsl(oklch(...))` per ogni classe Tailwind che li usa.
+2. **L'ambra del tema chiaro scende da L 0,68 a 0,56.** Su pannello bianco quel
+   colore dava **2,99:1**, sotto il minimo di 4,5 e sotto perfino il 3:1 delle
+   icone - ed e' il colore dei contrassegni di allerta. Adesso da' 4,84:1.
+3. **Il nome dell'area nella testata**, solo sotto i 920px. Con la rotaia chiusa
+   nel cassetto, `?area=sistema` da telefono non direbbe dove sei.
+
+### Il ponte, che e' un lavoro a meta' e va detto
+
+Restano **33 punti** che scrivono colori fissi (`bg-white`, `text-slate-*`) nei
+pannelli-attrezzo: SMTP, recupero, editor pagine, antifrode. Sono moduli lunghi
+e pieni di campi che da qui non posso esercitare, e riscriverli a mano sarebbe
+il modo piu' rapido per rompere qualcosa che nessuna prova puo' vedere. Un blocco
+di CSS traduce quei colori nei token: **non tocca una riga di JSX**, quindi non
+puo' rompere niente, e mette i pannelli vecchi nello stesso mondo dei nuovi in
+tutti e due i temi. Il criterio «nessun colore fisso fuori dai token» e' quindi
+soddisfatto **nel risultato e non nel sorgente**. Il lavoro vero resta da fare.
+
+### Quattro difetti trovati misurando, non ragionando
+
+- **La prima sonda del contrasto dava numeri inventati** (1,00 fra testo e
+  fondo, impossibile): `getComputedStyle` restituisce `oklch(...)` come stringa
+  e la sonda la leggeva come RGB. Rifatta dipingendo su una tela e leggendo i
+  pixel, **con controllo positivo** - bianco su nero 21,00, #767676 su bianco
+  4,54. Adesso il controllo positivo e' dentro `smoke-admin-ui`: se la sonda si
+  scalibra, la suite se ne accorge.
+- **Il corpo a 15px ha fatto scendere tre campi colore a 15px**, sotto i 16 sotto
+  i quali iPhone ingrandisce la pagina. Lo pretendeva una prova gia' esistente.
+- **L'hamburger si vedeva a 1265px**: `.adm-hamburger` e `.adm-icon-btn` hanno la
+  stessa specificita' e la seconda sta piu' in basso nel file.
+- **Quattro interruttori erano alti 32px.** Ricostruiti con la pista disegnata
+  DENTRO il pulsante: bersaglio 52x44, disegno invariato.
+
+### E una prova rinforzata invece che adattata
+
+`smoke-admin-mobile` confrontava la voce attiva col riquadro **della barra**, non
+con lo schermo: con la rotaia diventata un cassetto fuori campo sarebbe rimasta
+**verde mentre la navigazione era invisibile**. Adesso pretende che a cassetto
+chiuso la testata dica in che area sei, e che aprendolo la voce si veda dentro
+lo schermo.
+
+**E una trappola dell'ambiente, costata quattro misure sbagliate**: il pannello
+del browser non compone fotogrammi quando non e' visibile, quindi una transizione
+da 0,14s resta **congelata a meta'** e restituisce colori che non sono ne' quelli
+di partenza ne' quelli di arrivo. Mi ha mostrato la voce attiva con lo stile di
+quella a riposo, e per poco correggevo un CSS che era giusto. Le misure di colore
+si fanno spegnendo prima le transizioni; quelle di larghezza dando alla finestra
+una dimensione vera, perche' a viewport zero **tutto** risulta sbordare.
+
+---
+
 ---
 
 ## 8 agosto 2026 (quattordicesimo blocco) - blocco 4 chiuso: il rincaro dopo dodici mesi
