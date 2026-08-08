@@ -12,6 +12,10 @@ import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { createHash } from "node:crypto";
 
 import { getStorage } from "@/lib/storage";
+import { scriviConTetto, sha256Di } from "@/lib/server/storage-guard";
+import { chiaveAsset, chiaveMiniatura } from "@/features/storage/prenotazione-logica";
+import { spazioDelPiano } from "@/features/storage/quota";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import {
   descriviConflitto,
   riferimentoInMillisecondi,
@@ -32,6 +36,8 @@ import { recordProductEvent } from "@/lib/server/product-events";
 const offloadThumbnail = async (
   id: string,
   thumbnailUrl: string,
+  userId: string,
+  quotaUtente: number,
 ): Promise<string> => {
   if (!thumbnailUrl.startsWith("data:")) return thumbnailUrl;
   const storage = getStorage();
@@ -44,14 +50,15 @@ const offloadThumbnail = async (
   const contentType = ext === "jpg" ? "image/jpeg" : `image/${ext}`;
   try {
     const bytes = Buffer.from(m[2], "base64");
-    const key = `thumbs/${id}.${ext}`;
-    await storage.put(key, bytes, {
-      contentType,
-      cacheControl: "public, max-age=31536000, immutable",
-    });
-    // URL breve alla route cacheabile; `v` (timestamp) fa da cache-busting
-    // quando la miniatura cambia (la chiave viene sovrascritta a ogni salvataggio).
-    return `/api/img/thumb/${id}.${ext}?v=${Date.now()}`;
+    // ⚠️ CHIAVE IMMUTABILE (8/8): la miniatura non si sovrascrive piu'. Il nome
+    // contiene il checksum, quindi una miniatura IDENTICA ha la stessa chiave e
+    // `scriviConTetto` salta il PUT — zero operazioni su un salvataggio che non
+    // cambia niente. Prima ogni autosave era un PUT, e la chiave stabile
+    // costringeva a `?v=${Date.now()}` per aggirare la cache: adesso un
+    // contenuto nuovo produce da se' un indirizzo nuovo.
+    const chiave = chiaveMiniatura(id, sha256Di(bytes), ext);
+    await scriviConTetto({ chiave, userId, dati: bytes, contentType, quotaUtente });
+    return `/api/files/${chiave}`;
   } catch (e) {
     // R2 non disponibile → resta il base64, nessun blocco. MA lasciamo una
     // traccia nei log funzione (Vercel): senza questo, un errore di scrittura
@@ -83,7 +90,12 @@ const offloadThumbnail = async (
 // tiene il JSON com'era. Un progetto pesante e' un problema di costi; un
 // progetto con un buco al posto della foto e' un lavoro perso.
 // ─────────────────────────────────────────────────────────────────────────────
-const offloadInlineImages = async (id: string, json: string): Promise<string> => {
+const offloadInlineImages = async (
+  id: string,
+  json: string,
+  userId: string,
+  quotaUtente: number,
+): Promise<string> => {
   const storage = getStorage();
   if (!storage.isConfigured() || !json.includes("data:image/")) return json;
 
@@ -108,13 +120,14 @@ const offloadInlineImages = async (id: string, json: string): Promise<string> =>
       // Il nome deriva dal CONTENUTO: la stessa foto usata in duecento pagine
       // create in blocco diventa un file solo, e riaprire lo stesso progetto non
       // ne crea un altro a ogni salvataggio.
-      const impronta = createHash("sha256").update(bytes).digest("hex").slice(0, 32);
-      const key = `assets/${id}/${impronta}.${ext}`;
-      const stored = await storage.put(key, bytes, {
-        contentType: mime,
-        cacheControl: "public, max-age=31536000, immutable",
+      // ⚠️ Il checksum INTERO, non i primi 32 caratteri: e' la stessa impronta
+      // che la prenotazione confronta, e troncarla renderebbe due contenuti
+      // diversi indistinguibili per il raccoglitore.
+      const chiave = chiaveAsset(id, sha256Di(bytes), ext);
+      const esito = await scriviConTetto({
+        chiave, userId, dati: bytes, contentType: mime, quotaUtente,
       });
-      mappa[dataUrl] = stored.url;
+      mappa[dataUrl] = `/api/files/${esito.chiave}`;
     } catch (e) {
       // Una che fallisce non ferma le altre, e resta in linea: meglio pesante
       // che mancante.
@@ -671,14 +684,23 @@ const app = new Hono()
         delete (values as any).height;
       }
 
+      // ⚠️ La quota si risolve UNA volta per salvataggio, e vale per entrambe
+      // le scritture. `pianoPerLeQuote` e non `pianoDi`: il secondo risponde
+      // «ultra» a chiunque finche' la beta e' aperta, e regalerebbe 100 GB.
+      const quotaStorage = spazioDelPiano(
+        await pianoPerLeQuote(auth.token.id, auth.token.email as string | undefined),
+      );
+
       // Miniatura fuori da Postgres → su R2 (se configurato). Fallback totale.
       if (typeof values.thumbnailUrl === "string" && values.thumbnailUrl) {
-        values.thumbnailUrl = await offloadThumbnail(id, values.thumbnailUrl);
+        values.thumbnailUrl = await offloadThumbnail(
+          id, values.thumbnailUrl, auth.token.id, quotaStorage,
+        );
       }
 
       // Immagini del disegno fuori da Postgres → su storage. Fallback totale.
       if (typeof values.json === "string" && values.json) {
-        values.json = await offloadInlineImages(id, values.json);
+        values.json = await offloadInlineImages(id, values.json, auth.token.id, quotaStorage);
       }
 
       // EGRESS NEON (22/7): l'autosave è debounced ma frequente. Con

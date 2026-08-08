@@ -83,7 +83,13 @@ export const intestazioniFile = (chiave: string): IntestazioniFile => {
     "x-content-type-options": "nosniff",
     // La chiave contiene gia' un identificativo irripetibile: il contenuto di
     // un indirizzo non cambia mai, quindi si puo' tenere per sempre.
+    // ⚠️ 8/8: c'era solo `max-age`, cioe' la cache del BROWSER. Ogni utente
+    // nuovo, ogni finestra anonima e ogni cache svuotata tornavano a bussare
+    // alla funzione. `s-maxage` e `CDN-Cache-Control` parlano alla cache
+    // condivisa: un colpo a vuoto in meno e' un'invocazione in meno e una
+    // Class B in meno. Le chiavi sono immutabili, quindi un anno e' sicuro.
     "cache-control": "public, max-age=31536000, immutable",
+    "cdn-cache-control": "public, max-age=31536000, immutable",
     // Utile a chi incorpora un disegno pubblico da un altro sito.
     "access-control-allow-origin": "*",
     // Solo per cio' che non sappiamo mostrare: li' «scarica» e' il

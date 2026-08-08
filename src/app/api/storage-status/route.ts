@@ -23,6 +23,18 @@ export const dynamic = "force-dynamic";
  */
 let ultimaProva = { quando: 0, esito: null as Awaited<ReturnType<typeof runStorageSelfTest>> | null };
 
+/** Solo chi ha il ruolo puo' far scrivere su R2: la prova costa operazioni. */
+const eAmministratore = async (): Promise<boolean> => {
+  try {
+    const { auth } = await import("@/auth");
+    const s = await auth();
+    const ruolo = (s?.user as { role?: string } | undefined)?.role;
+    return ruolo === "admin" || ruolo === "superuser";
+  } catch {
+    return false; // ⚠️ nel dubbio si chiude
+  }
+};
+
 export async function GET(request: Request) {
   const env = readStorageEnv();
   const vuoleProva = new URL(request.url).searchParams.get("check") === "1";
@@ -31,7 +43,19 @@ export async function GET(request: Request) {
   // La prova vera si chiede con `?check=1`. Non e' accesa di default perche'
   // scrive, e perche' un controllo di salute che tocca un servizio esterno a
   // ogni chiamata diventa lui stesso una fonte di traffico.
+  // ⚠️ LA PROVA SCRIVE SU R2, QUINDI ORA VUOLE UN AMMINISTRATORE (8/8).
+  // Fino a oggi `?check=1` era aperta a chiunque, senza account: due
+  // operazioni R2 a chiamata, con l'unico freno di una variabile in memoria —
+  // che su piu' istanze non e' un freno. La diagnostica SENZA scrittura
+  // (`readStorageEnv`) resta pubblica: non costa niente e serve a capire se lo
+  // storage e' configurato.
   let check: Awaited<ReturnType<typeof runStorageSelfTest>> | null = null;
+  if (vuoleProva && !(await eAmministratore())) {
+    return Response.json(
+      { error: "non-autorizzato", messaggio: "La prova di scrittura richiede un amministratore." },
+      { status: 401 },
+    );
+  }
   if (vuoleProva) {
     const adesso = Date.now();
     if (ultimaProva.esito && adesso - ultimaProva.quando < 30_000) {

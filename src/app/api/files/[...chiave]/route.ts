@@ -33,6 +33,7 @@
 import { NextResponse } from "next/server";
 
 import { intestazioniFile } from "@/lib/server/file-headers";
+import { prenotaLettura } from "@/lib/server/storage-guard";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -56,6 +57,25 @@ export async function GET(
   // lettura dei pixel). Il bucket contiene solo file nostri, gia' pubblici.
   if (!chiave || chiave.includes("..") || chiave.startsWith("/")) {
     return NextResponse.json({ error: "chiave-non-valida" }, { status: 400 });
+  }
+
+  // ⚠️ IL TETTO SULLE LETTURE (Class B), 8/8. Ogni `GetObject` verso R2 e'
+  // un'operazione fatturata: senza un tetto, «zero addebiti» non e'
+  // dimostrabile nel caso peggiore. La riserva operativa resta al raccoglitore.
+  //
+  // ⚠️ CHE COSA VEDE L'UTENTE quando il tetto e' raggiunto, e va detto perche'
+  // e' la conseguenza necessaria della scelta «nessun addebito»: i file **non
+  // presenti in cache** diventano temporaneamente non disponibili. Si risponde
+  // 503 con `retry-after`, non 404: «torna piu' tardi» e' vero, «non esiste»
+  // sarebbe una bugia che fa cancellare un progetto sano.
+  try {
+    await prenotaLettura("utente");
+  } catch {
+    return NextResponse.json(
+      { error: "letture-sospese",
+        messaggio: "Le immagini tornano disponibili a breve: il tetto di lettura e' stato raggiunto." },
+      { status: 503, headers: { "retry-after": "600" } },
+    );
   }
 
   const dati = await getStorage()

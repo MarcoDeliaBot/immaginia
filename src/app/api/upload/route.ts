@@ -24,7 +24,8 @@ import { NextResponse } from "next/server";
 
 import { auth } from "@/auth";
 import { ciSta, spazioDelPiano } from "@/features/storage/quota";
-import { registraFile, spazioUsato } from "@/lib/server/spazio";
+import { scriviConTetto, sha256Di, StorageBloccato } from "@/lib/server/storage-guard";
+import { chiaveCaricamento } from "@/features/storage/prenotazione-logica";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
@@ -93,45 +94,41 @@ export async function POST(request: Request) {
   // Il controllo sta QUI e non nel browser: il browser lo fa per gentilezza,
   // per dirlo prima di far aspettare, ma un controllo che vive solo nel
   // browser non e' un limite -- e' un suggerimento.
-  const usato = await spazioUsato(session.user.id);
-  // ⚠️ IL PIANO, non un sì/no: con un booleano l'Ultra riceveva 5 GB mentre la
-  // pagina gliene prometteva 100 (voce 84, misurata l'8/8).
-  // ⚠️ E il piano che vale QUI è `pianoPerLeQuote`, non `pianoDi`: il secondo
-  // risponde «ultra» a chiunque finché la beta è aperta, e darebbe 100 GB a
-  // ogni iscritto. Un modello regalato è marketing, cento gigabyte regalati
-  // sono una bolletta — e questa riga è l'unico posto dove la differenza si
-  // paga per davvero.
-  const totale = spazioDelPiano(
+  // ⚠️ DALL'8/8 IL LIMITE NON STA PIU' QUI. Sta in `scriviConTetto`, che e'
+  // l'unica porta che scrive su R2: prenota globale e utente, prenota la
+  // Class A, marca l'invio, e decide cosa fare se il PUT non risponde.
+  // Il controllo qui davanti serviva a una porta sola su sette.
+  const quota = spazioDelPiano(
     await pianoPerLeQuote(session.user.id, session.user.email),
   );
-  if (!ciSta(usato, totale, file.size)) {
-    // Si dice QUANTO: «spazio esaurito» senza numeri non fa capire se serve
-    // cancellare una foto o cinquanta.
-    return NextResponse.json(
-      { error: "spazio-esaurito", usato, totale, serve: file.size },
-      { status: 507 },
-    );
-  }
-
-  const chiave = `uploads/${session.user.id}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${estensione}`;
 
   try {
-    const dati = new Uint8Array(await file.arrayBuffer());
-    await getStorage().put(chiave, dati, { contentType: file.type });
-    // Si registra DOPO la scrittura riuscita: contare un file che non c'e'
-    // toglierebbe spazio a qualcuno per niente.
-    await registraFile(session.user.id, chiave, file.size);
+    const dati = Buffer.from(await file.arrayBuffer());
+    // ⚠️ CHIAVE IMMUTABILE, derivata dal contenuto: due salvataggi dello stesso
+    // file non producono due oggetti, e un PUT tardivo non puo' toccare un
+    // oggetto gia' confermato. Il `userId` nel prefisso tiene la deduplica
+    // dentro un utente: senza, due persone con la stessa foto si
+    // contenderebbero la proprieta' della chiave.
+    const chiave = chiaveCaricamento(session.user.id, sha256Di(dati), estensione);
+    const esito = await scriviConTetto({
+      chiave,
+      userId: session.user.id,
+      dati,
+      contentType: file.type,
+      quotaUtente: quota,
+    });
     // SI TORNA UN INDIRIZZO NOSTRO, non quello del bucket (29/7): l'editor
-    // carica con `crossOrigin: "anonymous"` e un dominio esterno senza
-    // intestazione CORS fa fallire l'immagine IN SILENZIO — niente sul foglio,
-    // niente nei livelli, nessun errore. Dalla stessa origine il problema non
-    // esiste, e l'indirizzo scritto dentro i progetti resta nostro: cambiare
-    // fornitore domani sara' una modifica di codice, non una migrazione di
-    // tutti i disegni (gia' pagata il 28/7).
-    return NextResponse.json({ url: `/api/files/${chiave}`, key: chiave });
+    // carica con `crossOrigin: "anonymous"` e l'indirizzo scritto dentro i
+    // progetti resta nostro.
+    return NextResponse.json({ url: `/api/files/${esito.chiave}`, key: esito.chiave });
   } catch (errore) {
-    // Il dettaglio resta nei log del server: all'utente non serve, e a un
-    // eventuale curioso non va dato.
+    if (errore instanceof StorageBloccato) {
+      return NextResponse.json(
+        { error: errore.motivo === "utente" ? "spazio-esaurito" : "storage-bloccato",
+          messaggio: errore.message },
+        { status: 507 },
+      );
+    }
     console.error("[upload] scrittura fallita", errore);
     return NextResponse.json({ error: "scrittura-fallita" }, { status: 502 });
   }

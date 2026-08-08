@@ -18,6 +18,10 @@ import { db } from "@/db/drizzle";
 // Nomi esposti da GET /api/admin/migrate: servono a verificare dopo il deploy
 // che la migrazione appena aggiunta sia davvero passata in produzione.
 export const MIGRATED_TABLES = [
+  "storage_budget",
+  "storage_utente",
+  "storage_reservation",
+  "user_file.sha256",
   "feedback",
   "ticket",
   "ticket_message",
@@ -760,6 +764,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v40();
   await v41();
   await v42();
+  await v43();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1369,6 +1374,98 @@ const v41 = async () => {
 // l'assegnazione ripetibile senza doppioni, che serve perche' il webhook puo'
 // essere consegnato piu' volte.
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// v43 — IL TETTO DELLO STORAGE (8/8, ordine esecutivo di Marco)
+//
+// ── PERCHE' ──
+// Fino a oggi il limite di spazio esisteva su UNA porta sola (`/api/upload`) e
+// il contatore si apriva da solo quando il database cadeva. Sette percorsi
+// scrivevano su R2 senza controllo e senza registrazione, e la potatura del
+// cestino non poteva cancellarli perche' cercava righe che nessuno scriveva.
+// R2 fattura per ACCOUNT: un limite per utente non e' un tetto.
+//
+// ── ⚠️ NASCE CHIUSO, E NON E' PRUDENZA ECCESSIVA ──
+// `scritture_bloccate` parte a `true` e `riconciliato_il` a NULL. Il bucket
+// contiene gia' oggetti che non stanno in `user_file`: un contatore a zero con
+// le scritture aperte direbbe «vuoto» di un bucket pieno, e il primo tetto
+// verrebbe calcolato su un totale falso. Si apre A MANO dopo la scansione
+// completa e il confronto con le metriche Cloudflare.
+//
+// ── LE PRENOTAZIONI SONO UNA TABELLA A PARTE ──
+// `user_file` resta il registro dei soli oggetti CONFERMATI. Se una
+// prenotazione vivesse dentro `user_file`, il rollback di una sovrascrittura
+// cancellerebbe la riga del vecchio oggetto lasciandolo su R2: un file pagato e
+// invisibile, cioe' il difetto che stiamo chiudendo.
+// ─────────────────────────────────────────────────────────────────────────────
+const v43 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "storage_budget" (
+      "id" text PRIMARY KEY DEFAULT 'globale',
+      "byte_confermati" bigint NOT NULL DEFAULT 0,
+      "byte_prenotati" bigint NOT NULL DEFAULT 0,
+      "class_a_periodo" bigint NOT NULL DEFAULT 0,
+      "class_b_periodo" bigint NOT NULL DEFAULT 0,
+      "periodo" text NOT NULL DEFAULT '',
+      "scritture_bloccate" boolean NOT NULL DEFAULT true,
+      "riconciliato_il" timestamp,
+      CONSTRAINT "storage_budget_solo_globale" CHECK ("id" = 'globale'),
+      CONSTRAINT "storage_budget_byte_conf_non_neg" CHECK ("byte_confermati" >= 0),
+      CONSTRAINT "storage_budget_byte_pren_non_neg" CHECK ("byte_prenotati" >= 0),
+      CONSTRAINT "storage_budget_class_a_non_neg" CHECK ("class_a_periodo" >= 0),
+      CONSTRAINT "storage_budget_class_b_non_neg" CHECK ("class_b_periodo" >= 0)
+    )
+  `);
+  // La riga unica. `DO NOTHING`: rieseguire la migrazione non deve azzerare i
+  // contatori ne' riaprire le scritture.
+  await db.execute(sql`
+    INSERT INTO "storage_budget" ("id", "periodo") VALUES ('globale', '')
+    ON CONFLICT ("id") DO NOTHING
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "storage_utente" (
+      "user_id" text PRIMARY KEY,
+      "byte_confermati" bigint NOT NULL DEFAULT 0,
+      "byte_prenotati" bigint NOT NULL DEFAULT 0,
+      CONSTRAINT "storage_utente_conf_non_neg" CHECK ("byte_confermati" >= 0),
+      CONSTRAINT "storage_utente_pren_non_neg" CHECK ("byte_prenotati" >= 0)
+    )
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "storage_reservation" (
+      "id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      "chiave" text NOT NULL,
+      "user_id" text NOT NULL,
+      "peso_atteso" bigint NOT NULL,
+      "peso_precedente" bigint NOT NULL DEFAULT 0,
+      "delta_prenotato" bigint NOT NULL,
+      "sha256_atteso" text NOT NULL,
+      "stato" text NOT NULL,
+      "chiave_sostituita" text,
+      "inviata_il" timestamp,
+      "scade_il" timestamp NOT NULL,
+      "created_at" timestamp NOT NULL DEFAULT now(),
+      CONSTRAINT "storage_reservation_stato" CHECK
+        ("stato" IN ('prenotato','ambiguo','confermato','annullato')),
+      CONSTRAINT "storage_reservation_delta_non_neg" CHECK ("delta_prenotato" >= 0)
+    )
+  `);
+  // UNA sola prenotazione viva per chiave. L'indice parziale e' cio' che fa
+  // fallire la seconda di due richieste simultanee sulla stessa chiave.
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "una_prenotazione_viva_per_chiave"
+      ON "storage_reservation" ("chiave")
+      WHERE "stato" IN ('prenotato','ambiguo')
+  `);
+
+  // `user_file` guadagna il checksum VERO e l'ETag. Il primo e' la prova che il
+  // raccoglitore usa per decidere; il secondo resta un indizio debole, perche'
+  // su caricamento multiparte l'ETag non e' il checksum del contenuto.
+  await db.execute(sql`ALTER TABLE "user_file" ADD COLUMN IF NOT EXISTS "etag" text`);
+  await db.execute(sql`ALTER TABLE "user_file" ADD COLUMN IF NOT EXISTS "sha256" text`);
+};
+
 const v42 = async () => {
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS "posto_promo" (

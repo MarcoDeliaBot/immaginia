@@ -23,8 +23,15 @@ export const spazioUsato = async (userId: string): Promise<number> => {
       FROM "user_file" WHERE "userId" = ${userId}
     `);
     return Number(rowsOf(r)[0]?.tot ?? 0);
-  } catch {
-    return 0;
+  } catch (e) {
+    // ⚠️ MAI PIU' `return 0` (8/8). Tornare zero quando il contatore non
+    // risponde significa dire «spazio libero: infinito» proprio nel momento in
+    // cui non sappiamo niente — e ogni byte scritto in quella finestra e' un
+    // addebito vero su Cloudflare. Un contatore muto non e' un permesso.
+    throw new Error(
+      "Impossibile leggere lo spazio usato: il conteggio non e' disponibile.",
+      { cause: e },
+    );
   }
 };
 
@@ -40,7 +47,13 @@ export const registraFile = async (
       VALUES (${chiave}, ${userId}, ${Math.max(0, Math.floor(peso))})
       ON CONFLICT ("chiave") DO UPDATE SET "peso" = EXCLUDED."peso"
     `);
-  } catch {}
+  } catch (e) {
+    // ⚠️ MAI PIU' INGOIATO (8/8). Se l'oggetto e' su R2 e la riga non si
+    // scrive, quel file esiste, si paga, e non conta per nessuno: invisibile
+    // per sempre. Chi chiama deve sapere che la registrazione e' fallita, per
+    // poter cancellare l'oggetto o metterlo in coda di riconciliazione.
+    throw new Error("Registrazione del file fallita: l'oggetto non e' contato.", { cause: e });
+  }
 };
 
 /**
@@ -60,7 +73,12 @@ export const registraFile = async (
 export const dimenticaFile = async (chiave: string): Promise<void> => {
   try {
     await db.execute(sql`DELETE FROM "user_file" WHERE "chiave" = ${chiave}`);
-  } catch {}
+  } catch {
+    // ⚠️ QUESTO resta silenzioso, ed e' l'unico che puo' restarlo: fallire qui
+    // vuol dire che il file continua a CONTARE. L'errore va verso il chiuso —
+    // spazio occupato invece che regalato — e non deve interrompere una
+    // pulizia che sta cancellando altri file. La riconciliazione lo correggera'.
+  }
 };
 
 // ── `haPro()` E' STATA TOLTA L'8/8 (blocco 3 del lancio) ────────────────────

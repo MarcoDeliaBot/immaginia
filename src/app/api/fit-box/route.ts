@@ -19,12 +19,18 @@
 //   permetterebbe di far bussare il nostro server dove vuole chi lo chiede
 //   (SSRF). La lista è la stessa che protegge il proxy dal 27/7.
 // ─────────────────────────────────────────────────────────────────────────────
+import { randomUUID } from "node:crypto";
+
 import { NextResponse } from "next/server";
 import sharp from "sharp";
 
 import { auth } from "@/auth";
 import { PROXY_ALLOWED_HOSTS } from "@/features/images/providers";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
+import { scriviConTetto } from "@/lib/server/storage-guard";
+import { chiaveFitBox } from "@/features/storage/prenotazione-logica";
+import { spazioDelPiano } from "@/features/storage/quota";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -122,10 +128,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, motivo: "niente-da-stringere" });
     }
 
-    const chiave = `uploads/${session.user.id}/${Date.now()}-${crypto
-      .randomUUID()
-      .slice(0, 8)}-adattata.png`;
-    await getStorage().put(chiave, ritagliata.data, { contentType: "image/png" });
+    // ⚠️ Passa dal tetto come tutte le altre porte (8/8). Prima scriveva
+    // direttamente, senza quota e senza registrazione, e con una chiave che
+    // conteneva un timestamp: nessuna sovrascrittura, quindi crescita
+    // illimitata. La chiave ora e' derivata dalla PRENOTAZIONE — il contenuto
+    // ritagliato e' sempre diverso, quindi un hash non deduplicherebbe niente.
+    const dati = Buffer.from(ritagliata.data);
+    const rid = randomUUID();
+    const chiave = chiaveFitBox(session.user.id, rid);
+    await scriviConTetto({
+      chiave,
+      userId: session.user.id,
+      dati,
+      contentType: "image/png",
+      quotaUtente: spazioDelPiano(
+        await pianoPerLeQuote(session.user.id, session.user.email),
+      ),
+    });
 
     return NextResponse.json({
       ok: true,

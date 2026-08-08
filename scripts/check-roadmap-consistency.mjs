@@ -2530,10 +2530,16 @@ check(
 // limite: e' un suggerimento, e chiunque sappia aprire gli strumenti per
 // sviluppatori lo aggira.
 const rottaUpload = read("src/app/api/upload/route.ts");
+// ⚠️ 8/8: l'invariante e' cambiata, ed e' piu' forte. Il limite non sta piu'
+// DENTRO questa rotta: sta in `scriviConTetto`, l'unica porta che scrive su R2.
+// Cercare qui `ciSta` proteggerebbe una porta su cinque — ed e' esattamente il
+// difetto che questo lavoro chiude. Adesso si pretende che la rotta NON scriva
+// da sola e che passi dal tetto.
 check(
-  /if \(!ciSta\(usato, totale, file\.size\)\)/.test(rottaUpload) &&
+  /scriviConTetto\(/.test(rottaUpload) &&
+    !/getStorage\(\)\.put\(/.test(rottaUpload) &&
     /status: 507/.test(rottaUpload),
-  "il limite di spazio si applica sul server, prima di scrivere il file",
+  "il caricamento passa dal tetto e non scrive mai da solo",
 );
 // OGNI PIANO HA IL SUO SPAZIO, E IL LIMITE NON PASSA DALLA BETA.
 // Storia in tre righe, perche' ogni versione ha sbagliato in modo diverso:

@@ -33,6 +33,9 @@ import { dimenticaFile, registraFile } from "@/lib/server/spazio";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage } from "@/lib/storage";
+import { scriviConTetto } from "@/lib/server/storage-guard";
+import { chiaveGenerata } from "@/features/storage/prenotazione-logica";
+import { spazioDelPiano } from "@/features/storage/quota";
 
 export type ImmagineGenerata = {
   chiave: string;
@@ -92,8 +95,17 @@ export const salvaImmagineGenerata = async (
   try {
     if ((await pianoPerLeQuote(userId)) === "gratis") return null;
 
-    const chiave = `generate/${userId}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${estensione(contentType)}`;
-    await getStorage().put(chiave, dati, { contentType });
+    // ⚠️ Dal tetto (8/8): prima controllava il PIANO ma non lo SPAZIO, quindi
+    // un utente pagante poteva generare oltre la propria quota.
+    const rid = crypto.randomUUID();
+    const chiave = chiaveGenerata(userId, rid, estensione(contentType));
+    await scriviConTetto({
+      chiave,
+      userId,
+      dati: Buffer.from(dati),
+      contentType,
+      quotaUtente: spazioDelPiano(await pianoPerLeQuote(userId)),
+    });
 
     try {
       await db.execute(sql`
@@ -110,7 +122,6 @@ export const salvaImmagineGenerata = async (
       return null;
     }
 
-    await registraFile(userId, chiave, dati.byteLength);
     await potaImmagini(userId);
     return indirizzo(chiave);
   } catch (errore) {
