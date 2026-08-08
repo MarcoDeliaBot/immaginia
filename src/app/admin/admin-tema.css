@@ -535,6 +535,13 @@
     height: 100dvh;
     transform: translateX(-102%);
     transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    /* ⚠️ SOPRA LA TENDINA, NON SOTTO. Con lo z-index di riposo (40) il cassetto
+     * finiva DIETRO il velo che apre lui stesso (50): risultato, un cassetto
+     * sfocato e scurito dalla sua stessa tendina. Non si vede leggendo il CSS —
+     * i due numeri stanno in due blocchi lontani — e nessuna prova lo misura,
+     * perche' e' un fatto di come appare. L'ho visto guardando una fotografia.
+     * 60 sta fra la tendina (50) e la palette (70), che deve restare sopra. */
+    z-index: 60;
   }
   .adm-rail-aperta {
     transform: none;

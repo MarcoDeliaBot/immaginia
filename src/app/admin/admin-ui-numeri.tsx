@@ -119,17 +119,23 @@ export const CardNumero = ({
           {valore}
           {unita && <span className="adm-card-unita">{unita}</span>}
         </div>
-        <div className="adm-card-piede">
-          {variazione ? (
-            <span className={`adm-var adm-var-${variazione.verso}`}>
-              <span aria-hidden="true">{variazione.verso === "su" ? "▲" : "▼"}</span>
-              {variazione.testo}
-            </span>
-          ) : (
-            <span className="adm-meta">{nota || ""}</span>
-          )}
-          {andamento && <Scintilla dati={andamento} />}
-        </div>
+        {/* Il piede compare solo se ha qualcosa da dire. Senza questa guardia
+          * una card con il solo numero teneva 26px di vuoto sotto, e in una fila
+          * di cinque il vuoto si somma e si vede: e' quello che mi ha fatto
+          * notare la fotografia della console. */}
+        {(variazione || nota || andamento) && (
+          <div className="adm-card-piede">
+            {variazione ? (
+              <span className={`adm-var adm-var-${variazione.verso}`}>
+                <span aria-hidden="true">{variazione.verso === "su" ? "▲" : "▼"}</span>
+                {variazione.testo}
+              </span>
+            ) : (
+              <span className="adm-meta">{nota || ""}</span>
+            )}
+            {andamento && <Scintilla dati={andamento} />}
+          </div>
+        )}
       </>
     )}
   </Contenitore>

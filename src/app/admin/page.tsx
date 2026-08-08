@@ -319,7 +319,7 @@ const AdminPage = () => {
 
   if (checking) {
     return (
-      <main className="min-h-screen bg-adm-surface-2 flex items-center justify-center p-6">
+      <main className="min-h-[70vh] flex items-center justify-center p-6">
         <p className="text-[16px] text-adm-muted">Un attimo…</p>
       </main>
     );
@@ -327,7 +327,7 @@ const AdminPage = () => {
 
   if (!authed) {
     return (
-      <main className="min-h-screen bg-adm-surface-2 flex items-center justify-center p-6">
+      <main className="min-h-[70vh] flex items-center justify-center p-6">
         <form
           data-testid="admin-login"
           className="w-full max-w-md rounded-2xl border bg-adm-surface p-8 shadow-sm space-y-4"
@@ -380,7 +380,7 @@ const AdminPage = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-adm-surface-2 p-4 sm:p-6 md:p-10">
+    <main className="p-4 sm:p-6 md:p-10">
       {previewProject && (
         <AdminProjectPreview
           target={previewProject}
