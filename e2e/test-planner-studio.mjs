@@ -14,7 +14,7 @@ page.on("pageerror", (error) => errors.push(String(error)));
 
 try {
   await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
-  await page.getByTestId("navbar-planner-studio").click();
+  await page.getByRole("button", { name: "Planner", exact: true }).click();
   await page.getByTestId("planner-studio").waitFor({ state: "visible" });
   check(await page.getByTestId("planner-preview").isVisible(), "anteprima estetica visibile");
   await page.getByTestId("planner-profile-kdp").click();

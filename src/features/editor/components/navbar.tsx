@@ -723,7 +723,6 @@ export const Navbar = ({
           <Button
             size="sm"
             variant="outline"
-            data-testid="navbar-planner-studio"
             onClick={() => setPlannerOpen(true)}
             className="hidden border-primary/25 bg-primary/[0.04] text-primary hover:bg-primary/[0.09] xl:inline-flex"
           >
