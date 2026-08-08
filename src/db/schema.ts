@@ -217,6 +217,13 @@ export const ticketMessages = pgTable("ticket_message", {
   fromAdmin: boolean("fromAdmin").notNull().default(false),
   text: text("text").notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  // Dichiarate l'8/8: non perche' una query drizzle le legga — su questa
+  // tabella non ce n'e' nessuna, si usa SQL grezzo — ma perche' e' l'unico modo
+  // di renderle visibili al controllo `rete-di-sicurezza-schema`, che confronta
+  // proprio questo file con `ensure-product-tables.ts`. Una colonna fuori da
+  // qui non la sorveglia nessuno.
+  bozza: boolean("bozza").notNull().default(false),
+  bozzaDi: text("bozzaDi"),
 }, (table) => [
   index("ticket_message_idx").on(table.ticketId, table.createdAt),
 ]);

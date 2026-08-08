@@ -127,11 +127,23 @@ test("le due chiavi nuove esistono in tutte le lingue", () => {
   // prova rossa per colpa propria. E un elenco scritto a mano invecchia al
   // contrario appena si aggiunge una lingua — resterebbe verde ignorandola.
   const dir = new URL("../src/lib/i18n/", import.meta.url);
-  const lingue = readdirSync(dir).filter((f) => /^[a-z]{2}\.ts$/.test(f));
+  const tutti = readdirSync(dir);
+  const lingue = tutti.filter((f) => /^[a-z]{2}\.ts$/.test(f));
   assert.ok(lingue.length >= 30, `mi aspettavo almeno 30 dizionari, trovati ${lingue.length}`);
+
+  // ⚠️ PER L'INGLESE SI GUARDA ANCHE NEI PEZZI STACCATI, e non e' una comodita':
+  // la voce 32 sta spostando i gruppi di `en.ts` in `en-<gruppo>.ts`, e l'8/8
+  // le due chiavi sono finite in `en-editor.ts` mentre questa prova cercava
+  // solo in `en.ts`. Un rosso su un codice giusto. Cercare in tutti e due i
+  // posti la rende indifferente a dove il gruppo vive oggi — che e' l'unica
+  // cosa che questa prova non deve sapere.
+  const inglese = ["en.ts", ...tutti.filter((f) => /^en-[a-z]+\.ts$/.test(f))]
+    .map((f) => leggi(`src/lib/i18n/${f}`))
+    .join("\n");
+
   const mancanti: string[] = [];
   for (const f of lingue) {
-    const d = leggi(`src/lib/i18n/${f}`);
+    const d = f === "en.ts" ? inglese : leggi(`src/lib/i18n/${f}`);
     if (!/"bg\.photo\.remove":/.test(d)) mancanti.push(`${f}:remove`);
     if (!/"bg\.photo\.locked":/.test(d)) mancanti.push(`${f}:locked`);
   }

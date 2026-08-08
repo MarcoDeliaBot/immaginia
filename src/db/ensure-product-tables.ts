@@ -63,6 +63,20 @@ export const ensureSupportTables = async (): Promise<void> => {
     // rispetto allo schema, quella promessa diventa una bugia silenziosa.
     // `tests/rete-di-sicurezza-schema.test.ts` adesso lo impedisce.
     await db.execute(sql`ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapTitolo" text`);
+    // ⚠️ STESSA CLASSE DELLA RIGA QUI SOPRA, trovata l'8/8 mentre si costruiva
+    // l'assistente che scrive le bozze. `ticket_message.bozza` la creava SOLO
+    // la migrazione manuale, e non era nemmeno dichiarata in `schema.ts` —
+    // quindi il controllo nato il 6/8 per non far ripetere il guasto **non
+    // poteva vederla**: confronta drizzle con questa funzione, e una colonna
+    // che non sta in drizzle e' invisibile a tutti e due.
+    // Non mordeva perche' in produzione la migrazione era passata. Su un
+    // database nuovo, invece, `messaggiConBozze` nomina `"bozza"` in SQL
+    // grezzo: Postgres avrebbe risposto 42703, il `catch` l'avrebbe
+    // trasformato in «Il supporto non e' disponibile», e sarebbero stati di
+    // nuovo quattro giorni. Adesso le colonne stanno in tutti e due i posti, e
+    // il controllo le sorveglia da solo.
+    await db.execute(sql`ALTER TABLE "ticket_message" ADD COLUMN IF NOT EXISTS "bozza" boolean NOT NULL DEFAULT false`);
+    await db.execute(sql`ALTER TABLE "ticket_message" ADD COLUMN IF NOT EXISTS "bozzaDi" text`);
     supportReady = true;
   })();
   try {

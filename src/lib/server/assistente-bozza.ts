@@ -144,6 +144,37 @@ const leggiTicket = async (ticketId: string) => {
   };
 };
 
+/**
+ * Scrive nel registro che cosa si e' deciso, **anche quando non si scrive
+ * niente**.
+ *
+ * ⚠️ E' la stessa regola della potatura del cestino, e per lo stesso motivo:
+ * qui la risposta normale e' «nessuna bozza» (sei ticket su otto), quindi senza
+ * traccia «l'assistente ha guardato e ha deciso di tacere» e «l'assistente non
+ * e' mai partito» sono indistinguibili — e il secondo e' un guasto. In piu' il
+ * motivo registrato e' l'unico modo per capire, fra un mese, se le regole sono
+ * troppo strette.
+ */
+const registra = async (
+  ticketId: string,
+  scritta: boolean,
+  motivo: string,
+  modello?: string,
+) => {
+  try {
+    const { logActivity } = await import("@/lib/activity");
+    await logActivity(
+      "assistente",
+      scritta ? "assistente.bozza.scritta" : "assistente.bozza.no",
+      ticketId,
+      JSON.stringify({ motivo, modello: modello ?? null }),
+    );
+  } catch (errore) {
+    // Una traccia mancata non deve diventare una bozza mancata.
+    console.error("[assistente] traccia non scritta", errore);
+  }
+};
+
 export interface EsitoProposta {
   scritta: boolean;
   motivo: string;
@@ -163,7 +194,10 @@ export const proponiBozza = async (ticketId: string): Promise<EsitoProposta> => 
     if (!t) return { scritta: false, motivo: "ticket inesistente" };
 
     const verdetto = decidiSeProporre(t);
-    if (!verdetto.proponi) return { scritta: false, motivo: verdetto.motivo };
+    if (!verdetto.proponi) {
+      await registra(ticketId, false, verdetto.motivo);
+      return { scritta: false, motivo: verdetto.motivo };
+    }
 
     const risposta = await chiediAlModello(
       REGOLE_ASSISTENTE,
@@ -175,13 +209,18 @@ export const proponiBozza = async (ticketId: string): Promise<EsitoProposta> => 
           .map((m) => ({ daAssistenza: m.daAssistenza, testo: ripulisci(m.testo) })),
       ),
     );
-    if (!risposta) return { scritta: false, motivo: "il modello non ha risposto" };
+    if (!risposta) {
+      await registra(ticketId, false, "il modello non ha risposto");
+      return { scritta: false, motivo: "il modello non ha risposto" };
+    }
 
     // ⚠️ Il rifiuto si riconosce anche se il modello lo circonda di parole:
     // certi modelli aggiungono «Ecco la mia risposta:» a qualunque cosa. Una
     // bozza che contiene la parola di rifiuto NON e' una bozza.
-    if (risposta.testo.includes(NESSUNA_BOZZA))
+    if (risposta.testo.includes(NESSUNA_BOZZA)) {
+      await registra(ticketId, false, "il modello si e' astenuto", risposta.modello);
       return { scritta: false, motivo: "il modello si e' astenuto", modello: risposta.modello };
+    }
 
     const { randomUUID } = await import("node:crypto");
     await db.execute(sql`
@@ -190,6 +229,7 @@ export const proponiBozza = async (ticketId: string): Promise<EsitoProposta> => 
       VALUES (${randomUUID()}, ${ticketId}, NULL, true, ${risposta.testo},
               now(), true, ${`llm:${risposta.modello}`})
     `);
+    await registra(ticketId, true, "bozza depositata", risposta.modello);
     return { scritta: true, motivo: "bozza depositata", modello: risposta.modello };
   } catch (errore) {
     console.error("[assistente] bozza non proposta", ticketId, errore);

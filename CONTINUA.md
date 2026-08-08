@@ -92,6 +92,35 @@ E' esattamente il difetto che il 6/8 ha tenuto spento il Centro assistenza per
 quattro giorni: tre `catch` nudi e nessuno che scrivesse niente. Adesso il log
 dice lo stato e, se e' 402, lo traduce in «credito esaurito».
 
+### Tre code, chiuse subito dopo
+
+**1. Registra anche quando tace.** Mancava, ed e' la stessa regola della
+potatura del cestino: qui la risposta normale e' «nessuna bozza» (sei ticket su
+otto), quindi senza traccia «ha guardato e ha deciso di tacere» e «non e' mai
+partito» sono indistinguibili — e il secondo e' un guasto. Adesso ogni decisione
+finisce nel registro **col motivo**, che e' anche l'unico modo per capire fra un
+mese se le regole sono troppo strette.
+
+**2. Il buco della colonna `bozza`, tappato.** L'avevo trovato leggendo il
+codice per rispondere a «dove sta scritto?»: `ticket_message.bozza` la creava
+solo la migrazione manuale, non stava in `schema.ts`, e quindi il controllo nato
+il 6/8 **per non far ripetere i quattro giorni di supporto spento** non poteva
+vederla — confronta drizzle con la rete, e cio' che non e' in drizzle e'
+invisibile a tutti e due. Non mordeva perche' in produzione la migrazione era
+passata; su un database nuovo sarebbero stati di nuovo 42703 → `catch` → «Il
+supporto non e' disponibile». Adesso la colonna sta in tutti e due i posti e il
+controllo la sorveglia: collaudato togliendo la riga, diventa rosso e la nomina.
+
+⚠️ Il codice nuovo di oggi ci si appoggia, quindi non era piu' un difetto
+teorico.
+
+**3. Una prova mia sapeva troppo.** `page-background.test.ts` cercava le due
+chiavi dello sfondo in `en.ts`, e l'altra sessione le ha spostate in
+`en-editor.ts` mentre estraeva il gruppo dell'editor: rosso su un codice giusto.
+Adesso guarda in `en.ts` **e** in tutti i pezzi staccati, quindi e' indifferente
+a dove il gruppo vive oggi — che e' l'unica cosa che quella prova non deve
+sapere.
+
 ### E una correzione a me stesso, sul ticket di Federico
 
 Avevo detto a Marco: «la sua segnalazione era stata risolta il 6 agosto ma non
