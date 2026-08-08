@@ -76,6 +76,7 @@ export const MIGRATED_TABLES = [
   "stripe_evento",
   "posto_promo",
   "premio_evento",
+  "consumo_ai",
   "consenso_ordine",
   "ticket.roadmapTitolo",
 ] as const;
@@ -764,6 +765,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v42();
   await v43();
   await v44();
+  await v45();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1503,5 +1505,51 @@ const v43 = async () => {
     WHERE u."pagato" AND NOT EXISTS (
       SELECT 1 FROM "premio_evento" e WHERE e."usoId" = u."id" AND e."tipo" = 'pagato'
     )
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v45 — IL CONTATORE DEI CONSUMI AI (voce 88, 8/8)
+//
+// ── PERCHE' UN CONTATORE E NON UNA RIGA PER CHIAMATA ──
+// La v43, poche ore prima, fa il contrario: una riga per fatto, mai
+// modificata. La scelta opposta qui non e' un ripensamento, e' la stessa
+// domanda con un'altra risposta. Un premio e' UN IMPEGNO VERSO QUALCUNO:
+// quando lo si contesta bisogna poter mostrare la storia. Una chiamata all'AI
+// non e' un impegno verso nessuno, e' un consumo — e una riga per chiamata
+// vorrebbe dire centinaia di migliaia di righe al mese su un database a
+// consumo, che il 26/7 abbiamo gia' esaurito una volta.
+//
+// ── LA CHIAVE E' (persona, mese, operazione) ──
+// Il tipo si tiene perche' «da dove viene la spesa?» e' la prima domanda di
+// chi paga la bolletta, e senza il tipo la risposta e' «dall'AI», che non
+// serve a niente. Tre colonne nella chiave, un incremento atomico:
+// `ON CONFLICT DO UPDATE SET n = n + 1` e' UNA istruzione, quindi due
+// richieste in parallelo non possono leggere lo stesso numero e scriverne uno
+// solo. Stesso ragionamento della deduplica del webhook di Stripe (v41).
+//
+// ── E IL MESE E' UNA STRINGA `2026-08`, NON UNA DATA ──
+// Perche' il confine del mese lo decide il SERVER in UTC (vedi
+// `features/ai/quota.ts`): salvando una data, un giorno qualcuno la
+// convertirebbe nel fuso di chi guarda e il primo del mese ci sarebbe un'ora
+// in cui la barra e il blocco non sono d'accordo. Una stringa non si converte
+// per sbaglio. Con lo zero davanti, cosi' «2026-01» e «2026-10» si ordinano
+// giusti.
+// ─────────────────────────────────────────────────────────────────────────────
+const v45 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "consumo_ai" (
+      "userId" text NOT NULL,
+      "mese" text NOT NULL,
+      "operazione" text NOT NULL,
+      "n" integer NOT NULL DEFAULT 0,
+      "aggiornatoIl" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("userId", "mese", "operazione")
+    )
+  `);
+  // Per il pannello: «chi ha consumato di piu' questo mese» e' una scansione
+  // per mese, non per persona.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "consumo_ai_mese_idx" ON "consumo_ai" ("mese")
   `);
 };

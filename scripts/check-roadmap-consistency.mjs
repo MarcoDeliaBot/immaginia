@@ -2647,6 +2647,68 @@ check(
   "un rimborso o una contestazione scrivono l'annullamento del premio",
 );
 
+// ══ VOCE 88 (8/8) — la quota AI cambia col piano, e si vede ════════════════
+const rotteAi = read("src/app/api/[[...route]]/ai.ts");
+const quotaPura = read("src/features/ai/quota.ts");
+// ⚠️ IL BLOCCO E LA BARRA LEGGONO LA STESSA FUNZIONE.
+// Se facessero due conti diversi, il giorno in cui divergono la barra dice «te
+// ne restano tre» e il pulsante risponde «hai finito»: chi guarda non pensa a
+// un difetto, pensa che gli sia stato tolto qualcosa.
+check(
+  /statoQuota/.test(rotteAi) &&
+    read("src/app/api/[[...route]]/quota-ai.ts").includes("statoQuota") &&
+    read("src/app/(dashboard)/account/quota-ai-card.tsx").includes("/api/quota-ai"),
+  "il blocco e la barra della quota AI leggono lo stesso conto",
+);
+// SI CONTA DOPO IL SUCCESSO, MAI PRIMA: far pagare una quota per una cosa non
+// ricevuta e' il difetto peggiore che questa voce possa produrre. Le strade
+// della generazione sono DUE (fornitore principale e ripiego) e vanno contate
+// tutte e due, altrimenti la quota vale il doppio proprio quando i crediti del
+// fornitore sono finiti — cioe' quando la gente genera di piu'.
+check(
+  (rotteAi.match(/await segnaOperazione\(c, /g) || []).length >= 4 &&
+    /const fuoriQuota = await quotaEsaurita\(c, "generate-image"\)/.test(rotteAi) &&
+    /const fuoriQuota = await quotaEsaurita\(c, "remove-bg"\)/.test(rotteAi) &&
+    /const fuoriQuota = await quotaEsaurita\(c, "magic-eraser"\)/.test(rotteAi),
+  "le tre operazioni care controllano la quota, e la contano solo se riescono",
+);
+// IL LIMITE A RAFFICA RESTA: risponde a «quanto in fretta», la quota a «quanto
+// in tutto». Toglierne uno per aggiungere l'altro sarebbe uno scambio.
+check(
+  /enforceAiRateLimit/.test(rotteAi) && /consumeRateLimit/.test(rotteAi),
+  "il limite a raffica non e' stato sostituito dalla quota: convivono",
+);
+// E IL TESTO NON CONSUMA NIENTE: e' una scelta, non una dimenticanza.
+check(
+  /OPERAZIONI_CARE = \["generate-image", "remove-bg", "magic-eraser"\]/.test(quotaPura) &&
+    read("tests/quota-ai.test.ts").includes("consumano quota solo le operazioni care"),
+  "solo le operazioni care consumano quota, e una prova lo difende",
+);
+// LA MIGRAZIONE ESISTE, GIRA ED E' DICHIARATA.
+check(
+  /const v45 = async/.test(migrazioni) &&
+    /await v45\(\);/.test(migrazioni) &&
+    migrazioni.includes('"consumo_ai"'),
+  "la v45 crea il contatore dei consumi AI, gira, ed e' dichiarata",
+);
+// ⚠️ E LA PAGINA DEI PREZZI NON PROMETTE PIU' QUELLO CHE NON DA'.
+// Diceva «fino a 8 al minuto» e il codice ne dava 8 ogni QUINDICI minuti; e
+// «rimuovere lo sfondo quante volte vuoi» sarebbe diventato falso l'8/8, perche'
+// da quel giorno lo sfondo consuma la stessa quota. Le due frasi sono state
+// sostituite da una che dice il numero vero.
+// ⚠️ Si guarda `soloCodice`, non il sorgente grezzo: sopra quelle righe c'e' un
+// commento che CITA le due frasi vecchie per spiegare perche' sono state tolte,
+// e cercandole nel testo intero si pescherebbe quello. E' l'errore gia' pagato
+// il 27/7 col `data-testid`, e questo cancello ci e' cascato mentre lo scrivevo.
+const testoPrezzi = soloCodice(read("src/features/prezzi/prezzi.ts"));
+check(
+  !/8 al minuto/.test(testoPrezzi) &&
+    !/quante volte vuoi/.test(testoPrezzi) &&
+    /operazioni al mese/.test(testoPrezzi) &&
+    read("tests/prezzi-verita.test.ts").includes("quotaMensile"),
+  "il piano gratis non promette piu' un'AI senza limiti che non ha mai avuto",
+);
+
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
 // su ogni riga non la crede nessuno.
 check(
@@ -3051,7 +3113,6 @@ const CODA_CANONICA = [
   { voce: 85, nome: "i prezzi salgono dal secondo anno", stato: "I prezzi salgono dal secondo anno", pubblica: null },
   { voce: 86, nome: "i primi 500 valgono anche in annuale", stato: "I primi 500 valgono anche in annuale", pubblica: null },
   { voce: 87, nome: "avviso 30 giorni prima di ogni aumento", stato: "Avviso 30 giorni prima di ogni aumento", pubblica: null },
-  { voce: 88, nome: "la quota AI cambia col piano", stato: "La quota AI cambia col piano", pubblica: null },
   { voce: 89, nome: "misurare la pubblicita prima di pagarla", stato: "Misurare la pubblicita prima di pagarla", pubblica: null },
   { voce: 90, nome: "l editor delle pagine funziona solo per la home", stato: "L editor delle pagine funziona solo per la home", pubblica: null },
   { voce: 91, nome: "la timeline video a piu tracce", stato: "La timeline video a piu tracce", pubblica: null },

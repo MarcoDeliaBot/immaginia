@@ -160,6 +160,10 @@ export const COSA_C_E_NEL_PRO = [
   "I modelli riservati agli abbonati: i più elaborati, quelli che non trovi nel catalogo libero",
   "Fino a 5 Brand Kit: un'identità per ogni marchio su cui lavori (con l'account gratuito ne hai uno)",
   "25 GB di spazio, cinquanta volte il piano gratuito",
+  // La riga che la voce 88 esisteva per aggiungere: fino all'8/8 il Pro NON
+  // offriva piu' AI del gratis — stesso limite per tutti — quindi la pagina
+  // gli attribuiva un vantaggio che il codice non dava.
+  "400 operazioni AI al mese invece di 40: dieci volte tanto",
   "Le immagini che generi restano tue, invece di perdersi chiudendo la pagina — in arrivo",
   "Bacheche condivise con il tuo team, con ruoli e avvisi — in arrivo",
   "Studio Video completo: sottotitoli automatici, velocità, musica — in arrivo",
@@ -169,6 +173,7 @@ export const COSA_C_E_NEL_PRO = [
 export const COSA_C_E_NELL_ULTRA = [
   "Tutto quello che c'è nel Pro, senza eccezioni",
   "Fino a 15 Brand Kit: il massimo che il sistema consente, a chiunque",
+  "1.500 operazioni AI al mese: quasi quattro volte il Pro",
   "Canzoni con voce: 30 al mese, più 10 di bonus se finisci le prime — in arrivo",
   "100 GB di spazio: circa centomila foto compresse",
   "Le novità in prova per primo, prima che escano per tutti",
@@ -182,11 +187,21 @@ export const COSA_C_E_NELL_ULTRA = [
  */
 export const COSA_RESTA_GRATIS = [
   "L'editor completo, senza limiti di progetti",
-  "Rimuovere lo sfondo dalle foto, quante volte vuoi",
   "Ridimensionare un disegno in tutti i formati",
   "Un Brand Kit: colori, font e logo sempre pronti",
   "500 MB di spazio per i tuoi progetti",
-  "Generare immagini con l'AI, fino a 8 al minuto",
+  // ⚠️ QUESTA RIGA NE SOSTITUISCE DUE, ED ERANO TUTTE E DUE FALSE (voce 88, 8/8).
+  // «Generare immagini con l'AI, fino a 8 al minuto»: il codice ne dava 8 ogni
+  // QUINDICI minuti — quindici volte meno di quanto promesso, su una pagina che
+  // vende. E «rimuovere lo sfondo, quante volte vuoi» lo sarebbe diventata
+  // l'8/8, perche' da quel giorno lo sfondo consuma la stessa quota.
+  // ⚠️ Il numero e' SCRITTO A MANO come gli altri di questo file, e non e' una
+  // svista: `QUOTE` qui e' **ri-esportato, non importato**, quindi non esiste
+  // nello scope — e importarlo davvero costa byte sul pacchetto dell'editor
+  // (misurato: +1.245 con `KIT_PER_PIANO`). A legare i due posti c'e'
+  // `tests/prezzi-verita.test.ts`, che importa entrambi e diventa rosso se
+  // divergono: e' la stessa rete gia' usata per lo spazio e i Brand Kit.
+  "Rimuovere lo sfondo, generare immagini e usare la gomma magica: 40 operazioni al mese",
   "Sottotitoli automatici ai video, con l'audio che non lascia il tuo computer",
   "Il Controllo qualità, che ti avvisa prima che tu stampi male",
   "Tutti i modelli e tutti i font, senza filigrana sull'esportazione",

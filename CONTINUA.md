@@ -17,6 +17,98 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (ventesimo blocco) - «potrei aver gia' fatto questo lavoro», e aveva ragione
+
+Marco: «vai con la L7-L9». Poi, mentre leggevo: «**attenzione potrei aver gia'
+fatto questo lavoro, almeno in parte**».
+
+Mi sono fermato prima di scrivere una riga, e ho guardato il DISCO invece della
+roadmap. Le cartelle di lavoro sullo stesso repo sono **tre**, non due:
+
+| Cartella | Ramo | Cosa |
+|---|---|---|
+| `C:\immaginia` | `main` | io |
+| `C:\immaginia-lancio` | `lancio-commerciale` | L1-L4, consenso Stripe, console admin |
+| `C:\immaginia-storage` | **`storage-tetto`** | **L7 e il tetto dello storage** |
+
+Il terzo ramo ha **6 commit e 3.657 righe**: `storage-guard.ts` (632),
+`prenotazione-logica.ts` (328), `storage-raccoglitore.ts` (329), transazioni
+vere con neon-serverless, migrazioni, quattro file di prove. L'ultimo commit
+era di venti minuti prima. Il suo commento dice «il tetto dello storage,
+**ordine esecutivo di Marco**».
+
+Se avessi proseguito avrei scritto una seconda versione delle stesse cose.
+
+⛔ **E quel ramo non e' su GitHub**: `git ls-remote` non lo trova. Tremilaseicento
+righe di lavoro esistono su un computer solo.
+
+### Cosa ho fatto invece: la voce 88
+
+E' l'unica parte di L8 che quel ramo **non tocca**, perche' il tetto dello
+STORAGE e il tetto dell'**AI** sono due cose diverse.
+
+**Cos'era.** Un limite a raffica per indirizzo di rete, in memoria. Serve
+contro le raffiche e non serve a niente contro il costo: una famiglia dietro lo
+stesso router se lo divide, chi ha l'indirizzo che cambia non lo incontra mai,
+su Vercel ogni processo ha il suo contatore — e soprattutto **non distingueva
+chi paga da chi non paga**. E' la frase della voce: «il Pro non offre la cosa
+che la pagina dei prezzi gli attribuisce».
+
+**Cos'e' adesso.** `aiMese` nel listino canonico — **gratis 40 · Pro 400 ·
+Ultra 1.500** — un contatore per (persona, mese, operazione), il blocco sulle
+tre operazioni care, e un riquadro nell'account che lo mostra **prima** che
+qualcuno lo incontri.
+
+⚠️ **I tre numeri hanno una derivazione, e sta scritta.** `features/premi/
+premi.ts` dichiara che un mese di abbonamento costa a noi **~2,20 EUR di AI**:
+e' la cifra su cui Marco ha deciso di premiare in mesi invece che in denaro,
+quindi e' la cifra di riferimento del progetto. A mezzo centesimo l'una, 400
+operazioni fanno esattamente 2 EUR. Il numero e' mio: cambiarlo e' una riga.
+
+⚠️ **Solo le operazioni CARE** (generare immagini, togliere lo sfondo, gomma
+magica): il testo costa una frazione e restringerlo darebbe fastidio senza far
+risparmiare niente. E il limite a raffica **resta**: rispondono a due domande
+diverse, «quanto in fretta» e «quanto in tutto».
+
+⚠️ **Si conta DOPO il successo, mai prima**, e su tutte e due le strade della
+generazione (fornitore principale e ripiego): contarne una sola vorrebbe dire
+che la quota vale il doppio quando i crediti del fornitore sono finiti, cioe'
+proprio quando la gente genera di piu'.
+
+⚠️ **E se il conto non si puo' fare, si passa.** Tabella assente, database
+irraggiungibile: bloccare una funzione perche' non siamo riusciti a CONTARE
+vorrebbe dire far pagare all'utente un problema nostro. E' il verso opposto a
+quello del pagamento, dove il dubbio si risolve rifiutando.
+
+### La pagina dei prezzi diceva due cose false
+
+Trovate misurando la finestra del limite, non leggendo la pagina:
+
+· «Generare immagini con l'AI, **fino a 8 al minuto**» — il codice ne dava 8
+  ogni **QUINDICI** minuti. Quindici volte meno di quanto promesso, su una
+  pagina che vende.
+· «Rimuovere lo sfondo dalle foto, **quante volte vuoi**» — vera fino a
+  stasera, e **la mia stessa modifica la rendeva falsa**. Correggerla nello
+  stesso commit non e' zelo: e' la differenza fra chiudere una voce e aprirne
+  un'altra senza dirlo.
+
+Le due frasi sono diventate una che dice il numero vero. E il Pro ha finalmente
+la sua riga: «400 operazioni AI al mese invece di 40».
+
+### Due cancelli hanno fatto il loro lavoro contro di me
+
+`tests/listino.test.ts` inchioda la FORMA delle quote con un `deepEqual`: e'
+diventato rosso appena ho aggiunto `aiMese`, che e' esattamente cio' per cui e'
+scritto cosi'. E il cancello nuovo sulla pagina dei prezzi ha pescato **il mio
+stesso commento** che citava le frasi vecchie — la trappola gia' pagata il 27/7
+col `data-testid`: si guarda `soloCodice`, non il sorgente grezzo.
+
+**Verifiche**: typecheck pulito · lint pulito · **2213 unitarie** (7 nuove) ·
+`smoke-quota-ai` **12 controlli in browser verdi** · sei cancelli nuovi ·
+roadmap consistency 679/679.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 8 agosto 2026 (diciannovesimo blocco) - il campo che mancava alla cassa, e il registro che si scrive in coda (L5-L6)
 
 Marco: «vai con la L5-L6».

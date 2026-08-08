@@ -19,6 +19,7 @@ import adminPiani from "./admin-piani";
 import boards from "./boards";
 import premi from "./premi";
 import spazio from "./spazio";
+import quotaAi from "./quota-ai";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
@@ -83,6 +84,7 @@ const routes = app
   .route("/boards", boards)
   .route("/premi", premi)
   .route("/spazio", spazio)
+  .route("/quota-ai", quotaAi)
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/brand", brand)

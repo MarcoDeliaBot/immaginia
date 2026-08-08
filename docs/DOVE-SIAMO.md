@@ -69,7 +69,7 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 48 | **85** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
 | 49 | **86** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
 | 50 | **87** | **Nessuno può essere aumentato senza preavviso** |
-| 51 | **88** | **La quota AI deve cambiare col piano, e vedersi** |
+| ✅ | **88** | ~~**La quota AI deve cambiare col piano, e vedersi**~~ — chiusa l'8/8 sera: gratis 40, Pro 400, Ultra 1.500 operazioni al mese, col riquadro che le mostra |
 | 52 | **89** | **Misurare la pubblicità prima di spenderci** |
 | 53 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
 | 54 | **91** | **La timeline dello Studio Video a più tracce** |

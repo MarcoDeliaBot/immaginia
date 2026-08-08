@@ -80,11 +80,43 @@ export const POSTI_PROMO = 500;
  * ⚠️ Lo spazio è in **megabyte** e i conti si fanno interi: `100_000` e non
  * «100 GB», perché appena si scrive `100 * 1024` da qualche parte qualcun
  * altro scriverà `100 * 1000` e i due numeri divergeranno in silenzio.
+ *
+ * ── `aiMese`: QUANTE OPERAZIONI AI CARE AL MESE (voce 88, 8/8) ──────────────
+ * Fino all'8/8 **non esisteva nessun tetto per piano**: chi paga e chi non paga
+ * avevano lo stesso trattamento, quindi il Pro non offriva la cosa che la
+ * pagina dei prezzi gli attribuisce. C'era solo un limite a raffica per
+ * indirizzo di rete, che serve contro le raffiche e non contro il costo.
+ *
+ * ⚠️ **DA DOVE VENGONO QUESTI TRE NUMERI**, perché un numero senza una
+ * derivazione è un numero che nessuno può contestare. `features/premi/premi.ts`
+ * dichiara che **un mese di abbonamento costa a noi ~2,20 € di AI**: è la cifra
+ * su cui Marco ha deciso di premiare in mesi invece che in denaro, quindi è la
+ * cifra di riferimento del progetto. Una generazione costa intorno a mezzo
+ * centesimo. Quindi:
+ *   · **pro 400** ≈ 2 € al mese, cioè esattamente il costo dichiarato;
+ *   · **ultra 1.500** ≈ 7,50 €, metà del suo prezzo;
+ *   · **gratis 40** ≈ 0,20 € a testa, che regge anche con molte iscrizioni.
+ *
+ * ⚠️ **E il gratis non perde niente di quello che usa davvero.** Il limite a
+ * raffica di oggi è 8 immagini ogni quindici minuti: chi lo usasse a tappo per
+ * un mese intero farebbe migliaia di generazioni, ma quaranta al mese sono più
+ * di una al giorno — sopra l'uso reale di chi prova il prodotto, sotto la
+ * soglia in cui un account gratuito diventa una bolletta.
+ *
+ * Contano solo le operazioni **care** (generazione immagini, scontorno,
+ * gomma magica): il testo costa una frazione e restringerlo darebbe fastidio
+ * senza far risparmiare niente.
  */
 export const QUOTE = {
-  gratis: { spazioMB: 500, brandKit: 1, canzoniMese: 0, canzoniBonus: 0 },
-  pro: { spazioMB: 25_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0 },
-  ultra: { spazioMB: 100_000, brandKit: 15, canzoniMese: 30, canzoniBonus: 10 },
+  gratis: { spazioMB: 500, brandKit: 1, canzoniMese: 0, canzoniBonus: 0, aiMese: 40 },
+  pro: { spazioMB: 25_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0, aiMese: 400 },
+  ultra: {
+    spazioMB: 100_000,
+    brandKit: 15,
+    canzoniMese: 30,
+    canzoniBonus: 10,
+    aiMese: 1_500,
+  },
 } as const;
 
 /**
