@@ -152,6 +152,29 @@ export const pianoDelPrezzo = (priceId: string | null | undefined): Piano | null
 };
 
 /** Come si chiama un piano davanti a una persona. */
+/**
+ * Il piano da applicare alle quote **che costano soldi veri** — lo spazio, e
+ * domani le canzoni.
+ *
+ * ── PERCHÉ È UNA REGOLA E NON UN `if` SPARSO (8/8, blocco 3) ──
+ * «Cosa può aprire questa persona?» e «quanti gigabyte le spettano?» sembrano
+ * la stessa domanda e non lo sono: per chi paga la risposta coincide, durante
+ * la beta aperta è **opposta**. Una funzione regalata non costa niente; cento
+ * gigabyte regalati arrivano in fattura.
+ *
+ * Si toglie **solo** la beta, e il resto resta: un piano assegnato dal pannello
+ * è una decisione che una persona ha preso e scritto, e l'allowlist è il
+ * proprietario sul suo prodotto. Prima questa distinzione non era una regola —
+ * era un lettore separato in `spazio.ts` che leggeva solo Stripe, e che quindi
+ * negava lo spazio anche a chi il piano l'aveva ricevuto a mano.
+ *
+ * Sta qui, dove le regole sono pure e provabili senza database, e non nel
+ * modulo che interroga Postgres: è la stessa divisione per cui esiste
+ * `risolviPiano`.
+ */
+export const pianoPagante = (r: PianoRisolto): Piano =>
+  r.fonte === "beta" ? "gratis" : r.piano;
+
 export const NOME_PIANO: Record<Piano, string> = {
   gratis: "Gratis",
   pro: "Pro",

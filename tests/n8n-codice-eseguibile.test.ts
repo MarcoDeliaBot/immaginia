@@ -76,6 +76,25 @@ test("il generatore normalizza i fine-riga prima di ritagliare", () => {
   assert.match(gen, /readFileSync\(SORGENTE, "utf8"\)\.replace\(\/\\r\\n\/g, "\\n"\)/);
 });
 
+test("⚠️ e anche il CONFRONTO normalizza, o grida al lupo su Windows", () => {
+  // L'altra metà dello stesso problema, trovata l'8/8 sera. Normalizzare solo
+  // la sorgente non basta: `--check` confronta il file su disco col testo
+  // generato, git consegna il JSON coi fine-riga della piattaforma e il
+  // generatore scrive sempre LF. Su un checkout Windows i due testi
+  // differiscono **senza che una sola parola sia diversa**, e il cancello dice
+  // «disallineato» a chi non ha toccato niente.
+  //
+  // ⚠️ Non è un fastidio estetico: la reazione ovvia a quel messaggio è
+  // rigenerare il file, ed è esattamente la mossa che la mattina dell'8/8 ha
+  // quasi fatto finire del TypeScript dentro un campo che n8n esegue come
+  // JavaScript. Un cancello che grida al lupo insegna a non ascoltarlo.
+  const gen = readFileSync(
+    new URL("../scripts/build-n8n-workflow.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(gen, /readFileSync\(USCITA, "utf8"\)\.replace\(\/\\r\\n\/g, "\\n"\)/);
+});
+
 test("il codice si legge come JavaScript valido", () => {
   // La prova più diretta: se non è JavaScript, `new Function` lancia. Non lo
   // ESEGUE — lo compila e basta, quindi non tocca niente.

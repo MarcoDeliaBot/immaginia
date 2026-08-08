@@ -150,7 +150,17 @@ if (process.argv.includes("--check")) {
     console.error("FAIL · n8n/template-factory.json non esiste: rigeneralo");
     process.exit(1);
   }
-  const suDisco = readFileSync(USCITA, "utf8");
+  // ⚠️ SI CONFRONTA IL CONTENUTO, NON I FINE-RIGA (8/8, seconda puntata).
+  // Il 8/8 mattina si era normalizzato il file SORGENTE, perche' con i CRLF le
+  // sostituzioni che tolgono i tipi non combaciavano. Restava pero' questo
+  // confronto, che e' l'altra meta' dello stesso problema: git consegna il JSON
+  // con i fine-riga della piattaforma, il generatore lo scrive sempre con LF, e
+  // su un checkout Windows i due testi differiscono **senza che una sola parola
+  // sia diversa**. Il gate diceva «disallineato» a chi non aveva toccato
+  // niente — e la reazione ovvia, rigenerare, e' esattamente quella che la
+  // mattina aveva quasi fatto finire del TypeScript dentro un campo JavaScript.
+  // Un cancello che grida al lupo insegna a non ascoltarlo.
+  const suDisco = readFileSync(USCITA, "utf8").replace(/\r\n/g, "\n");
   if (suDisco !== testo) {
     console.error(
       "FAIL · n8n/template-factory.json è disallineato dal modulo.\n" +

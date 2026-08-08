@@ -23,6 +23,7 @@ import {
   ePiano,
   livelloDi,
   pianoDelPrezzo,
+  pianoPagante,
   pianoPiuAlto,
   risolviPiano,
   spiegaFonte,
@@ -164,5 +165,29 @@ describe("spiegare perché", () => {
     assert.match(conScadenza, /scade il/);
     const senza = spiegaFonte({ piano: "ultra", fonte: "assegnato", scadeIl: null });
     assert.match(senza, /senza scadenza/);
+  });
+});
+
+describe("le quote che costano soldi", () => {
+  it("⚠️ la beta NON regala i gigabyte, tutto il resto sì", () => {
+    // È la regola che l'8/8 ha sostituito `haPro()` in `spazio.ts`, e il verso
+    // conta: una funzione regalata non costa niente, cento gigabyte regalati
+    // arrivano in fattura. Ma un piano ASSEGNATO da una persona, e
+    // l'allowlist del proprietario, sono decisioni prese — e prima venivano
+    // negate insieme alla beta, che era il difetto.
+    assert.equal(pianoPagante({ piano: "ultra", fonte: "beta", scadeIl: null }), "gratis");
+    assert.equal(pianoPagante({ piano: "ultra", fonte: "allowlist", scadeIl: null }), "ultra");
+    assert.equal(pianoPagante({ piano: "pro", fonte: "assegnato", scadeIl: null }), "pro");
+    assert.equal(pianoPagante({ piano: "ultra", fonte: "stripe", scadeIl: null }), "ultra");
+    assert.equal(pianoPagante({ piano: "gratis", fonte: "nessuna", scadeIl: null }), "gratis");
+  });
+
+  it("chi paga non perde niente passando da qui", () => {
+    // Controllo positivo: se `pianoPagante` restituisse sempre «gratis» il
+    // test sopra sarebbe verde su tre righe su cinque. Qui si pretende che
+    // per ogni piano comprato la risposta sia il piano stesso.
+    for (const piano of PIANI) {
+      assert.equal(pianoPagante({ piano, fonte: "stripe", scadeIl: null }), piano);
+    }
   });
 });

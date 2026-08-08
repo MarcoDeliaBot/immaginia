@@ -6,8 +6,11 @@
 // senza spazio: scrivere, elencare, distruggere.
 //
 // ── I CONFINI, PRESI DALLA VOCE E NON INVENTATI ──
-// (1) Si salva **solo per chi ha il Pro**, e «Pro» qui e' `haPro()` di
-//     `spazio.ts` — quello che legge l'abbonamento vero — NON `puoUsareIlPro()`,
+// (1) Si salva **solo per chi ha il Pro**, e «Pro» qui e' `pianoPerLeQuote()`
+//     di `abbonamento.ts` — il risolutore unico senza la generosita' della
+//     beta; fino all'8/8 era `haPro()` di `spazio.ts`, che era una quarta
+//     definizione a se' e ignorava anche i piani assegnati a mano — NON
+//     `puoUsareIlPro()`,
 //     che durante la beta aperta dice si' a chiunque. La differenza e' scritta
 //     nel commento di `abbonamento.ts` e vale soldi: «regalare i modelli a chi
 //     prova la beta e' marketing; regalare lo storage e' una bolletta».
@@ -26,7 +29,8 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { TETTO_IMMAGINI_PRO, daPotare } from "@/lib/immagini-tenute";
-import { dimenticaFile, haPro, registraFile } from "@/lib/server/spazio";
+import { dimenticaFile, registraFile } from "@/lib/server/spazio";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage } from "@/lib/storage";
 
@@ -86,7 +90,7 @@ export const salvaImmagineGenerata = async (
   height: number,
 ): Promise<string | null> => {
   try {
-    if (!(await haPro(userId))) return null;
+    if ((await pianoPerLeQuote(userId)) === "gratis") return null;
 
     const chiave = `generate/${userId}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${estensione(contentType)}`;
     await getStorage().put(chiave, dati, { contentType });
