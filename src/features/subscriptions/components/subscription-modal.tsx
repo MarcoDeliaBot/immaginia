@@ -115,7 +115,11 @@ export const SubscriptionModal = () => {
               // «Ha cominciato il pagamento»: qui, non dopo — dopo si e' gia'
               // su Stripe, che e' un altro dominio e il pixel non lo vede.
               eventoPixel(EVENTI.cassa);
-              mutation.mutate();
+              // ⚠️ Mensile, perche' e' il numero grande che questa finestra
+              // mostra. L'annuale e' citato nel testo ma non e' comprabile da
+              // qui: un pulsante solo non puo' vendere due cose, e la scelta
+              // vuole nuove chiavi in 32 dizionari — e' una voce a se'.
+              mutation.mutate({ piano: "pro", periodicita: "mensile" });
             }}
             disabled={mutation.isPending}
           >

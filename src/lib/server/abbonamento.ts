@@ -2,10 +2,18 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { pianiAssegnati, projects, subscriptions, users } from "@/db/schema";
+// ⚠️ Dal modulo PURO, non da `listino-server`: quest'ultimo comincia con
+// `import "server-only"`, che fuori da Next non si risolve — e due prove
+// esistenti (`abbonamento.test.ts`, `oauth-endpoint.test.ts`) sono cadute con
+// «Cannot find module 'server-only'» appena l'ho collegato. Qui il marchio non
+// serve: questo file importa già il database, quindi nel browser non ci finisce
+// per costruzione. E il modulo puro non può nemmeno far trapelare un
+// identificativo, perché legge l'ambiente con una chiave calcolata a runtime:
+// non c'è niente che un impacchettatore possa sostituire nel codice.
+import { pianoDaPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import {
   ePiano,
   pianoPagante,
-  pianoDelPrezzo,
   risolviPiano,
   type AssegnazioneLetta,
   type Piano,
@@ -197,7 +205,13 @@ export const pianoDi = async (
       .where(eq(subscriptions.userId, userId));
     if (ab) {
       const { statoAbbonamento } = await import("@/features/subscriptions/lib");
-      if (statoAbbonamento(ab, adesso) === "attivo") stripe = pianoDelPrezzo(ab.priceId);
+      // ⚠️ `pianoDaPrezzo`, non `pianoDelPrezzo` (8/8, blocco 4). Il secondo
+      // vive in `piani.ts`, che il pannello importa **dal browser**, quindi non
+      // può leggere il listino lato server: conosceva una sola variabile
+      // dell'Ultra e rispondeva «pro» a tutto il resto. Il primo riconosce
+      // tutte e otto le fasce, e tiene il vecchio comportamento come ripiego
+      // per le righe scritte prima della correzione.
+      if (statoAbbonamento(ab, adesso) === "attivo") stripe = pianoDaPrezzoIn(process.env, ab.priceId);
     }
   } catch {
     // ⚠️ Nel dubbio si APRE, come sopra: un guasto del database non deve

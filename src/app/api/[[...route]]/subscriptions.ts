@@ -1,7 +1,12 @@
 import Stripe from "stripe";
 import { Hono } from "hono";
+import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
+import { zValidator } from "@hono/zod-validator";
+
+import { risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
+import { postiPromo } from "@/lib/server/promo";
 
 import {
   DAY_IN_MS,
@@ -94,12 +99,34 @@ const app = new Hono()
       },
     });
   })
-  .post("/checkout", verifyAuth(), async (c) => {
+  .post(
+    "/checkout",
+    verifyAuth(),
+    // ── ⚠️ IL BROWSER MANDA UNA SCELTA, NON UN PREZZO (8/8, blocco 4) ────────
+    // Fino a oggi questa era una POST **vuota**: nessun corpo, nessun
+    // parametro, e il prezzo veniva da un'unica variabile scritta a mano dentro
+    // `line_items`. Con tre piani e due periodicita' non bastava piu'.
+    //
+    // Quello che il browser puo' dire e' **solo** «quale piano» e «mensile o
+    // annuale». Non un identificativo di prezzo, non una cifra, non una fascia:
+    // se la fascia arrivasse da qui, chiunque sappia scrivere una parola in una
+    // richiesta si regalerebbe la tariffa dei primi 500. La fascia la conta il
+    // server, sotto.
+    zValidator(
+      "json",
+      z.object({
+        piano: z.enum(["pro", "ultra"]),
+        periodicita: z.enum(["mensile", "annuale"]),
+      }),
+    ),
+    async (c) => {
     const auth = c.get("authUser");
 
     if (!auth.token?.id) {
       return c.json({ error: "Unauthorized" }, 401);
     }
+
+    const { piano, periodicita } = c.req.valid("json");
 
     // ── I MESI GUADAGNATI DIVENTANO SCONTO (30/7, punto 1) ────────────────
     // Chi ha portato amici o mandato segnalazioni accettate ha maturato dei
@@ -117,43 +144,39 @@ const app = new Hono()
     // rinnovo dopo.
     let sconto: { coupon: string }[] | undefined;
 
-    // ── 1 EURO IL PRIMO MESE PER CHI E' ENTRATO CON UN CODICE ──
-    // Confermato da Marco il 30/7. Vale UNA volta e solo per chi non ha ancora
-    // pagato: e' il suo primo mese, non uno sconto ricorrente.
+    // ── ⚠️ IL «PRIMO MESE A 1 €» È STATO TOLTO L'8/8, PER ORDINE DI MARCO ────
+    // La correzione vincolante al mandato di lancio elimina tre cose dal
+    // listino — 4,90 · 9,90 · «primo mese a 1 €» — e sostituisce l'ultima con
+    // la promozione dei primi 500, che è **un prezzo**, non uno sconto.
     //
-    // Viene PRIMA dei mesi guadagnati e li esclude a vicenda — Stripe applica
-    // un coupon solo per sessione, e sommarli non avrebbe senso: chi ha mesi
-    // guadagnati li usa interi, chi entra su invito paga un euro. Dare la
-    // precedenza al primo mese sarebbe peggio: brucerebbe un premio da dodici
-    // mesi per risparmiarne sei euro.
-    try {
-      const { statoPremi } = await import("@/lib/server/premi");
-      const { mesiTotali } = await import("@/features/premi/premi");
-      const { PREZZO_MESE } = await import("@/features/prezzi/prezzi");
-      const stato = await statoPremi(auth.token.id);
-      const conMesi = mesiTotali(stato.invitatiPaganti, stato.segnalazioniAccettate) > 0;
-      if (stato.haUsatoUnCodice && !conMesi) {
-        const coupon = await stripe.coupons.create({
-          // In centesimi, e mai negativo: se un giorno il prezzo scendesse
-          // sotto l'euro, uno sconto piu' grande del prezzo e' un errore di
-          // Stripe — meglio nessuno sconto che una sessione che non si apre.
-          amount_off: Math.max(1, Math.round((PREZZO_MESE - 1) * 100)),
-          currency: "eur",
-          duration: "once",
-          max_redemptions: 1,
-          name: "Primo mese a 1 € — invito",
-          metadata: { userId: auth.token.id, motivo: "invito" },
-        });
-        sconto = [{ coupon: coupon.id }];
-      }
-    } catch {}
+    // Non era solo una decisione commerciale: quel coupon era già rotto per
+    // costruzione e sarebbe esploso il giorno del lancio. Calcolava lo sconto
+    // come `PREZZO_MESE - 1`, cioè sulla fascia del primo anno, e con tre
+    // fasce e due periodicità sbagliava in tre modi diversi. Sulla promozione
+    // dei primi 500 lo sconto sarebbe stato **più grande del prezzo** e Stripe
+    // avrebbe rifiutato la sessione: un pagamento che non si apre. Sull'annuale
+    // avrebbe tolto 6,90 su 79 — che non è «il primo mese a 1 €».
+    // Il commento diceva di aver previsto il caso, ma `Math.max(1, …)` protegge
+    // solo dal negativo, non dallo sconto più grande del prezzo.
 
     try {
       const { statoPremi } = await import("@/lib/server/premi");
       const { mesiTotali } = await import("@/features/premi/premi");
       const stato = await statoPremi(auth.token.id);
       const mesi = mesiTotali(stato.invitatiPaganti, stato.segnalazioniAccettate);
-      if (mesi > 0 && !sconto) {
+      // ── ⚠️ I MESI PREMIO NON SI APPLICANO ALL'ANNUALE ────────────────────
+      // Un coupon `percent_off: 100` con `duration_in_months: 1` copre **la
+      // prima fattura**. Su un piano mensile è un mese, com'è giusto; su un
+      // piano annuale è **un anno intero regalato per un invito**, e il tetto
+      // dichiarato nei premi (12 mesi) diventerebbe fino a dodici anni di Pro.
+      // Finché non esisteva l'annuale il caso non poteva capitare: esiste
+      // dall'8/8, e questa riga arriva insieme.
+      //
+      // I mesi NON si bruciano: restano contati e si applicheranno al primo
+      // rinnovo mensile o a un cambio di piano. Fra «regalare un anno» e
+      // «rimandare il premio», la seconda è l'unica che non danneggia nessuno
+      // dei due.
+      if (mesi > 0 && !sconto && periodicita === "mensile") {
         const coupon = await stripe.coupons.create({
           percent_off: 100,
           duration: "repeating",
@@ -166,23 +189,70 @@ const app = new Hono()
       }
     } catch {}
 
+    // ── ⚠️ LA FASCIA LA DECIDE IL SERVER, CONTANDO I POSTI ───────────────────
+    // `postiPromo()` legge quanti dei 500 sono presi. È una **previsione**, non
+    // una prenotazione: fra qui e il pagamento l'utente può abbandonare il
+    // carrello, e assegnare il posto adesso vorrebbe dire bruciarlo per un
+    // carrello mai concluso. Il posto definitivo si assegna nel webhook, quando
+    // il pagamento è avvenuto davvero — è la stessa scelta già fatta per il
+    // premio referral, e c'è un cancello che la difende.
+    const promo = piano === "pro" ? await postiPromo() : null;
+    const fase = promo?.attiva ? "primi500" : "primoAnno";
+
+    const prezzo = risolviPrezzoIn(process.env, piano, periodicita, fase);
+    // ⚠️ SI RIFIUTA, NON SI RIPIEGA. Se il prezzo di quella fascia non è
+    // configurato, ripiegare su un altro vorrebbe dire far pagare a qualcuno
+    // una cifra diversa da quella che ha appena letto sulla pagina. Un errore
+    // chiaro è meglio di un addebito sbagliato.
+    if (!prezzo) {
+      return c.json(
+        { error: "Prezzo non configurato", piano, periodicita, fase },
+        400,
+      );
+    }
+
+    // ── RIUSARE IL CLIENTE STRIPE CHE ESISTE GIÀ ─────────────────────────────
+    // Passando solo `customer_email`, Stripe crea un cliente NUOVO a ogni
+    // sessione: al secondo acquisto nascono due clienti con la stessa email, e
+    // il portale — che apre quello salvato in tabella — potrebbe finire su
+    // quello sbagliato. Cioè «cambia piano» e «aggiorna la carta» lavorerebbero
+    // su un cliente diverso da quello che paga.
+    const [esistente] = await db
+      .select({ customerId: subscriptions.customerId })
+      .from(subscriptions)
+      .where(eq(subscriptions.userId, auth.token.id));
+
+    // Quello che deve sopravvivere al giro su Stripe e tornare indietro nel
+    // webhook. ⚠️ La **fascia** è la parte che conta: due clienti possono pagare
+    // 5,90 per motivi diversi, e al rinnovo devono succedere due cose diverse.
+    const nostriDati = {
+      userId: auth.token.id,
+      piano,
+      periodicita,
+      fase,
+    };
+
     const session = await stripe.checkout.sessions.create({
       success_url: `${process.env.NEXT_PUBLIC_APP_URL}?success=1`,
       cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}?canceled=1`,
       payment_method_types: ["card", "paypal"],
       mode: "subscription",
       billing_address_collection: "auto",
-      customer_email: auth.token.email || "",
+      ...(esistente?.customerId
+        ? { customer: esistente.customerId }
+        : { customer_email: auth.token.email || "" }),
       line_items: [
         {
-          price: process.env.STRIPE_PRICE_ID,
+          price: prezzo.priceId,
           quantity: 1,
         },
       ],
       ...(sconto ? { discounts: sconto } : {}),
-      metadata: {
-        userId: auth.token.id,
-      },
+      metadata: nostriDati,
+      // Anche sull'abbonamento, non solo sulla sessione: gli eventi di rinnovo
+      // e di cambio piano non vedono i metadata della sessione, e senza questi
+      // il webhook non saprebbe più da quale fascia viene chi rinnova.
+      subscription_data: { metadata: nostriDati },
     });
 
     const url = session.url;
@@ -229,7 +299,17 @@ const app = new Hono()
             userId: session.metadata.userId,
             subscriptionId: subscription.id,
             customerId: subscription.customer as string,
-            priceId: subscription.items.data[0].price.product as string,
+            // ── ⚠️ QUI C'ERA IL PRODOTTO, NON IL PREZZO (corretto l'8/8) ────
+            // La colonna si chiama `priceId` e conteneva
+            // `price.product` — cioè `prod_...` invece di `price_...`. Nessuno
+            // se n'era accorto perché finora serviva solo come «campo non
+            // vuoto» in una guardia. Ma tutto il blocco 4 poggia sul
+            // riconoscere la **fascia** da quel valore: con il prodotto dentro,
+            // `fasciaDaPriceId` non avrebbe trovato corrispondenza **mai**, e
+            // `pianoDelPrezzo` avrebbe risposto «pro» a chiunque comprasse
+            // l'Ultra. Un guasto perfettamente silenzioso: nessun errore, solo
+            // il livello sbagliato.
+            priceId: subscription.items.data[0].price.id,
             currentPeriodEnd: new Date(
               subscription.current_period_end * 1000
             ),
@@ -361,9 +441,12 @@ const app = new Hono()
           .update(subscriptions)
           .set({
             status: subscription.status,
-            priceId:
-              (subscription.items.data[0]?.price.product as string) ??
-              undefined,
+            // ⚠️ Il PREZZO, non il prodotto — vedi il commento lungo nel ramo
+            // `checkout.session.completed`. Questa è la seconda delle due
+            // scritture, ed è quella che conta di più: è il ramo che vede i
+            // **cambi di piano**, cioè il momento in cui il livello cambia
+            // davvero e va riletto giusto.
+            priceId: subscription.items.data[0]?.price.id ?? undefined,
             currentPeriodEnd: new Date(
               subscription.current_period_end * 1000,
             ),
