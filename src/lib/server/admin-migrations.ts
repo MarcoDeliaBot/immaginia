@@ -73,6 +73,7 @@ export const MIGRATED_TABLES = [
   "piano_assegnato",
   "immagine_generata",
   "mcp_idempotenza",
+  "stripe_evento",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -756,6 +757,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v38();
   await v39();
   await v40();
+  await v41();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1280,5 +1282,54 @@ const v40 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "mcp_idempotenza_eta_idx"
     ON "mcp_idempotenza" ("createdAt")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v41 — IL REGISTRO DEGLI EVENTI DI STRIPE (8/8, blocco 4)
+//
+// ── PERCHE' SERVE ──
+// Stripe **ritenta**: se il nostro webhook risponde male, o lentamente, o se la
+// consegna si perde per strada, lo stesso evento arriva di nuovo — e puo'
+// arrivare anche in parallelo alla prima consegna. Fino a oggi il webhook non
+// aveva nessuna protezione: un `checkout.session.completed` riconsegnato faceva
+// un secondo `INSERT` nella tabella `subscription`, cioe' una seconda riga per
+// lo stesso abbonamento. E quella tabella e' quella CONTATA per sapere quanti
+// dei 500 posti promozionali restano: una riga doppia ruba un posto a 5,90 a
+// qualcuno che avrebbe pagato.
+//
+// ── PERCHE' UNA CHIAVE PRIMARIA E NON UN «SELECT POI INSERT» ──
+// Fra un `SELECT` e un `INSERT` ci sta un'altra consegna dello stesso evento:
+// tutte e due leggono «non c'e'» e proseguono. La serializzazione deve venire
+// dal database, non dal nostro codice — e' lo stesso ragionamento scritto in
+// `mcp-idempotenza.ts`, e qui vale identico.
+//
+// ── I DUE CAMPI CHE SEMBRANO DI TROPPO ──
+// `soggetto` (l'abbonamento a cui l'evento si riferisce) e `creatoIl` (quando
+// Stripe l'ha generato) non servono alla deduplica: servono a un problema
+// diverso e piu' insidioso, l'ordine di consegna. `customer.subscription.deleted`
+// porta la fine del periodo un giorno nel passato per togliere l'accesso; se un
+// `invoice.payment_succeeded` per lo stesso abbonamento arriva DOPO — evento
+// diverso, quindi la deduplica lo lascia passare, giustamente — riscrive quella
+// data nel futuro e **resuscita l'accesso di un abbonamento cancellato**.
+// Con questi due campi si puo' guardare se per quell'abbonamento c'e' gia' una
+// cancellazione piu' recente, e non risorgere.
+// ─────────────────────────────────────────────────────────────────────────────
+const v41 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "stripe_evento" (
+      "id" text PRIMARY KEY,
+      "tipo" text NOT NULL,
+      "soggetto" text,
+      "creatoIl" timestamp NOT NULL,
+      "vistoIl" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  // Per la guardia sull'ordine: «per questo abbonamento, qual e' l'evento piu'
+  // recente che ho gia' elaborato?». Senza indice sarebbe una scansione a ogni
+  // webhook.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "stripe_evento_soggetto_idx"
+    ON "stripe_evento" ("soggetto", "creatoIl")
   `);
 };

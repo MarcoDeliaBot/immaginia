@@ -20,6 +20,14 @@ import { sendPaymentFailedEmail } from "@/lib/send-email";
 import { stripe } from "@/lib/stripe";
 import { db } from "@/db/drizzle";
 import { subscriptions, users } from "@/db/schema";
+import {
+  cancellazionePiuRecente,
+  soggettoDi,
+  liberaEvento,
+  prenotaEvento,
+} from "@/lib/server/stripe-idempotenza";
+
+
 
 const app = new Hono()
   .post("/billing", verifyAuth(), async (c) => {
@@ -281,11 +289,52 @@ const app = new Hono()
         return c.json({ error: "Invalid signature" }, 400);
       }
 
+      // ── ⚠️ LO STESSO EVENTO NON SI ELABORA DUE VOLTE (8/8, blocco 4) ───────
+      // Stripe **ritenta**, e può consegnare anche in parallelo alla prima
+      // volta. Fino a oggi qui non c'era nessuna protezione: un
+      // `checkout.session.completed` riconsegnato faceva un secondo `INSERT`
+      // nella tabella `subscription` — una seconda riga per lo stesso
+      // abbonamento. E quella tabella è quella **contata** per i 500 posti
+      // promozionali, quindi una riga doppia ruba un posto a 5,90 a qualcuno.
+      //
+      // La prenotazione è **una istruzione sola** con la chiave primaria a fare
+      // da serratura: fra un `SELECT` e un `INSERT` ci starebbe un'altra
+      // consegna, e leggerebbero entrambe «non c'è».
+      const soggettoEvento = soggettoDi(event);
+      const presa = await prenotaEvento({
+        id: event.id,
+        type: event.type,
+        created: event.created,
+        soggetto: soggettoEvento,
+      });
+      // Riconsegna: si risponde bene e non si fa niente. Rispondere male
+      // farebbe ritentare Stripe all'infinito su un evento già elaborato.
+      if (presa === "gia-visto") return c.json({ ok: true, gia: true }, 200);
+      // ⚠️ Database irraggiungibile: si RIFIUTA. È il verso opposto a quello di
+      // `mcp-idempotenza.ts`, e va detto perché copiare quella scelta
+      // sembrerebbe naturale: lì un doppione raro è meglio di un servizio
+      // bloccato, qui il lavoro fallirebbe comunque e proseguire vorrebbe dire
+      // eseguirlo con la protezione spenta nel momento peggiore. Il 503 fa
+      // ritentare Stripe, che è esattamente quello che serve.
+      if (presa === "database-giu") {
+        return c.json({ error: "Registro eventi non raggiungibile" }, 503);
+      }
+
+      // ⚠️ Da qui in poi ogni uscita che NON è «lavoro concluso» deve liberare
+      // la prenotazione, altrimenti il ritentativo di Stripe verrebbe scartato
+      // e il pagamento non sarebbe registrato **mai più**. Si passerebbe da un
+      // doppione a un abbonamento pagato che non esiste nel database.
+      const arrenditi = async (messaggio: string, stato: 400 | 503) => {
+        await liberaEvento(event.id);
+        return c.json({ error: messaggio }, stato);
+      };
+
+      try {
       if (event.type === "checkout.session.completed") {
         const session = event.data.object as Stripe.Checkout.Session;
 
         if (!session?.metadata?.userId) {
-          return c.json({ error: "Invalid session" }, 400);
+          return arrenditi("Invalid session", 400);
         }
 
         const subscription = await stripe.subscriptions.retrieve(
@@ -345,6 +394,19 @@ const app = new Hono()
         if (!invoice.subscription) {
           // fattura non legata a un abbonamento (es. addebito una tantum): niente da sincronizzare
           return c.json(null, 200);
+        }
+
+        // ── ⚠️ NON SI RESUSCITA UN ABBONAMENTO CANCELLATO ────────────────────
+        // La deduplica protegge dalla RICONSEGNA dello stesso evento; questa è
+        // un'altra cosa, e la deduplica non la vede perché sono eventi diversi
+        // con identificativi diversi. `customer.subscription.deleted` porta la
+        // fine del periodo un giorno nel passato, ed è così che si toglie
+        // l'accesso. Se questa fattura viene consegnata **dopo** — Stripe non
+        // garantisce l'ordine, e i ritentativi si sovrappongono alle consegne
+        // originali — la riga sotto riscrive quella data nel futuro e chi ha
+        // disdetto torna dentro. Nessun errore, nessun log.
+        if (await cancellazionePiuRecente(soggettoEvento, event.created)) {
+          return c.json({ ok: true, ignorato: "cancellazione piu recente" }, 200);
         }
 
         const subscription = await stripe.subscriptions.retrieve(
@@ -425,6 +487,14 @@ const app = new Hono()
       if (event.type === "customer.subscription.updated") {
         const subscription = event.data.object as Stripe.Subscription;
 
+        // ⚠️ Stessa guardia del ramo della fattura, e serve per lo stesso
+        // motivo: anche questo ramo riscrive `currentPeriodEnd`, quindi
+        // consegnato dopo una cancellazione riporterebbe dentro chi ha
+        // disdetto. Sono eventi diversi: la deduplica non li vede.
+        if (await cancellazionePiuRecente(subscription.id, event.created)) {
+          return c.json({ ok: true, ignorato: "cancellazione piu recente" }, 200);
+        }
+
         const [prima] = await db
           .select()
           .from(subscriptions)
@@ -483,6 +553,14 @@ const app = new Hono()
       }
 
       return c.json(null, 200);
+      } catch (errore) {
+        // ⚠️ Il lavoro è fallito a metà: si restituisce l'evento al mittente e
+        // si chiede a Stripe di riprovare. Senza il `liberaEvento` la
+        // prenotazione resterebbe lì e il ritentativo verrebbe scartato in
+        // silenzio — cioè un pagamento incassato che da noi non esiste.
+        console.error("[stripe:webhook] evento fallito", event.id, event.type, errore);
+        return arrenditi("Elaborazione fallita, riprova", 503);
+      }
     },
   );
 

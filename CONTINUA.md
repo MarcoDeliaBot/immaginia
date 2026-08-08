@@ -19,6 +19,81 @@
 
 ---
 
+## 8 agosto 2026 (dodicesimo blocco) - blocco 4, seconda parte: il webhook non si ripete
+
+Stripe **ritenta**, e può consegnare anche in parallelo alla prima volta. Fino a
+oggi il nostro webhook non aveva **nessuna** protezione: un
+`checkout.session.completed` riconsegnato faceva un secondo `INSERT` nella
+tabella `subscription` — una seconda riga per lo stesso abbonamento. E quella è
+la tabella **contata** per sapere quanti dei 500 posti promozionali restano:
+una riga doppia ruba un posto a 5,90 a qualcuno che avrebbe pagato.
+
+Adesso c'è un registro (`stripe_evento`, migrazione v41) e la deduplica è **una
+istruzione sola**, con la chiave primaria a fare da serratura. Fra un `SELECT` e
+un `INSERT` ci starebbe un'altra consegna dello stesso evento, e leggerebbero
+entrambe «non c'è»: la serializzazione deve venire dal database, non dal nostro
+codice.
+
+### ⚠️ L'ordine delle operazioni è tutto
+
+La tentazione è segnare l'evento come «fatto» appena arriva. Sarebbe la cosa
+peggiore possibile: oggi, se il lavoro fallisce, rispondiamo con un errore e
+Stripe ritenta — e il ritentativo ripara. Con la marcatura scritta a monte e mai
+liberata, il ritentativo verrebbe **scartato dalla deduplica** e il pagamento non
+sarebbe registrato mai più. Si passerebbe da «una riga doppia» a «un abbonamento
+pagato che da noi non esiste», che è incomparabilmente peggio.
+
+Quindi: si **prenota**, si lavora, e se il lavoro fallisce si **libera** la
+prenotazione prima di restituire l'errore.
+
+E in caso di guasto del database si **rifiuta** con un 503, che fa ritentare
+Stripe. È il verso **opposto** a quello di `mcp-idempotenza.ts`, e va detto
+perché copiare quella scelta sembrerebbe naturale: lì un doppione raro è meglio
+di un servizio bloccato; qui il lavoro fallirebbe comunque, e proseguire vorrebbe
+dire eseguirlo con la protezione spenta proprio nel momento peggiore.
+
+### ⚠️ E la deduplica NON basta: c'è un secondo problema, l'ordine
+
+Questa l'ha trovata la mappatura, e non l'avrei cercata. `customer.subscription.deleted`
+porta la fine del periodo **un giorno nel passato**: è così che si toglie
+l'accesso a chi disdice. Ma se un `invoice.payment_succeeded` per lo stesso
+abbonamento viene consegnato **dopo** — Stripe non garantisce l'ordine, e i
+ritentativi si sovrappongono alle consegne originali — quella data viene
+riscritta nel futuro e **chi ha disdetto torna dentro**.
+
+Sono eventi **diversi**, con identificativi diversi: la deduplica li lascia
+passare tutti e due, e fa bene. Serve una guardia separata, che è la ragione per
+cui il registro salva anche il soggetto e la data di creazione dell'evento. I due
+rami che spostano la scadenza in avanti adesso guardano se per quell'abbonamento
+è già arrivata una cancellazione più recente.
+
+### Quello che si può provare, e quello che no
+
+`soggettoDi` è pura, e ha le sue prove: i cinque eventi portano l'abbonamento in
+**tre posti diversi**, e prendere il campo sbagliato non darebbe un errore —
+darebbe `null`, cioè la guardia spenta in silenzio. C'è anche il caso
+dell'abbonamento **espanso**, che Stripe a volte restituisce come oggetto invece
+che come identificativo: senza il controllo sul tipo finirebbe
+«[object Object]» nel registro.
+
+Il resto parla col database, che da questo computer non c'è. Per la **forma** del
+webhook — l'ordine prenota → lavora → libera, che è il punto dove si sbaglia —
+ci sono prove che leggono il sorgente, ed è dichiarato nel file che sono prove
+sulla forma e non sul comportamento.
+
+### 🔑 Una cosa che deve fare Marco dopo il deploy
+
+La tabella nuova non nasce da sola. Dopo che Vercel ha pubblicato:
+**www.immaginia.com/admin** → pulsante **«Esegui la migrazione»**. Sono dieci
+secondi. Nella risposta deve comparire `stripe_evento` nell'elenco `tables`.
+
+Finché non la esegui, il webhook risponde **503** a ogni evento — perché il
+registro non è raggiungibile, e la scelta è rifiutare invece di lavorare senza
+protezione. Oggi non arriva nessun evento vero, quindi non fa danno; ma va fatta
+prima di accendere i pagamenti.
+
+---
+
 ## 8 agosto 2026 (undicesimo blocco) - blocco 4, prima parte: il checkout sceglie
 
 Il blocco 4 è «Stripe: otto prezzi, passaggio di fascia, webhook idempotenti».
