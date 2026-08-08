@@ -24,7 +24,8 @@ import { NextResponse } from "next/server";
 
 import { auth } from "@/auth";
 import { ciSta, spazioDelPiano } from "@/features/storage/quota";
-import { haPro, registraFile, spazioUsato } from "@/lib/server/spazio";
+import { registraFile, spazioUsato } from "@/lib/server/spazio";
+import { pianoDi } from "@/lib/server/abbonamento";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
@@ -93,7 +94,10 @@ export async function POST(request: Request) {
   // per dirlo prima di far aspettare, ma un controllo che vive solo nel
   // browser non e' un limite -- e' un suggerimento.
   const usato = await spazioUsato(session.user.id);
-  const totale = spazioDelPiano(await haPro(session.user.id));
+  // ⚠️ Il PIANO, non un sì/no: con un booleano l'Ultra riceveva 5 GB mentre la
+  // pagina dei prezzi gliene prometteva 100 (voce 84, misurato l'8/8).
+  const { piano } = await pianoDi(session.user.id, session.user.email);
+  const totale = spazioDelPiano(piano);
   if (!ciSta(usato, totale, file.size)) {
     // Si dice QUANTO: «spazio esaurito» senza numeri non fa capire se serve
     // cancellare una foto o cinquanta.

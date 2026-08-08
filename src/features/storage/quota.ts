@@ -27,11 +27,52 @@
 
 const MB = 1024 * 1024;
 
-/** Quanto spazio ha ciascun piano. Numeri decisi, non tecnici: si cambiano. */
+// ── ⚠️ I TRE NUMERI, E DA DOVE VENGONO DAVVERO (8/8, decisi da Marco) ────────
+//
+// Fino all'8/8 qui c'era «500 MB gratis, 5 GB Pro» con scritto accanto «numeri
+// decisi, non tecnici». Era vero in un modo che non faceva onore a nessuno: il
+// 31/7 li avevo **proposti io** senza che Marco avesse nominato lo spazio, erano
+// in produzione trentanove minuti dopo, e **il primo prezzo dello storage l'ho
+// cercato cinquantatré minuti più tardi**. Marco l'ha chiesto l'8/8 — «me li hai
+// suggeriti tu, io mi ero fidato» — e aveva ragione.
+//
+// Rifatti partendo dal costo, e questa volta col conto scritto qui accanto.
+// Cloudflare R2: **0,015 $ per GB al mese, traffico in uscita gratis** (fonte
+// verificata due volte, il 31/7 e l'8/8) ≈ **0,014 €/GB**.
+//
+//   piano   quota    costa se pieno   ricavo netto   quota / ricavo
+//   gratis  500 MB   0,007 €          0 €            —
+//   pro      25 GB   0,35 €           6,48 €         5%
+//   ultra   100 GB   1,40 €           12,29 €        11%
+//
+// ⚠️ **Il vincolo non è lo spazio: è l'AI.** Un utente Pro «generoso» costa
+// 1,50-4 € al mese di sole generazioni (`docs/COSTI-MODELLI-AI-PRO.md`), cioè
+// dieci volte lo spazio. Ecco perché il Pro sta a 25 e non a 100: quel margine
+// serve altrove.
+//
+// ⚠️ **E il gratis resta a 500 MB apposta.** Canva ne regala 5 GB perché ha 4
+// miliardi di dollari di abbonamenti che li pagano; Immaginia oggi incassa
+// **zero** — Stripe non è configurato, nessuno può pagare nemmeno volendo.
+// Finché è così ogni gigabyte regalato esce e non rientra: con 5 GB gratis e
+// diecimila iscritti sarebbero ~105 € al mese prima del primo euro incassato.
+// Il giorno in cui i pagamenti sono accesi, alzarlo è **una riga qui sotto** —
+// e a quel punto si fa coi numeri veri invece che con un'ipotesi.
 export const SPAZIO_FREE = 500 * MB;
-export const SPAZIO_PRO = 5 * 1024 * MB;
+export const SPAZIO_PRO = 25 * 1024 * MB;
+export const SPAZIO_ULTRA = 100 * 1024 * MB;
 
-export const spazioDelPiano = (pro: boolean): number => (pro ? SPAZIO_PRO : SPAZIO_FREE);
+/**
+ * Quanto spazio ha questo piano.
+ *
+ * ⚠️ Prende il **piano**, non un `pro: boolean`. Con un booleano l'Ultra non
+ * poteva esistere: chi lo avesse comprato avrebbe ricevuto 5 GB mentre la
+ * pagina dei prezzi gliene prometteva 100 — misurato l'8/8, ed è la voce 84.
+ * Il tipo è largo apposta (`string`): chi chiama passa il piano risolto da
+ * `abbonamento.ts`, e un piano sconosciuto ricade sul gratis invece di
+ * regalare spazio per errore.
+ */
+export const spazioDelPiano = (piano: string): number =>
+  piano === "ultra" ? SPAZIO_ULTRA : piano === "pro" ? SPAZIO_PRO : SPAZIO_FREE;
 
 /** Il lato lungo massimo dopo la riduzione, e la qualità del WebP. */
 export const LATO_MASSIMO = 2500;

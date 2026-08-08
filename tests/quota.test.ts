@@ -12,6 +12,7 @@ import {
   LATO_MASSIMO,
   SPAZIO_FREE,
   SPAZIO_PRO,
+  SPAZIO_ULTRA,
   ciSta,
   misureRidotte,
   pesoLeggibile,
@@ -23,10 +24,42 @@ import {
 
 const MB = 1024 * 1024;
 
-test("il Pro ha molto piu' spazio del gratis", () => {
-  assert.equal(spazioDelPiano(false), SPAZIO_FREE);
-  assert.equal(spazioDelPiano(true), SPAZIO_PRO);
-  assert.ok(SPAZIO_PRO > SPAZIO_FREE * 5);
+test("i tre piani hanno tre spazi diversi, e crescono", () => {
+  assert.equal(spazioDelPiano("gratis"), SPAZIO_FREE);
+  assert.equal(spazioDelPiano("pro"), SPAZIO_PRO);
+  assert.equal(spazioDelPiano("ultra"), SPAZIO_ULTRA);
+  assert.ok(SPAZIO_FREE < SPAZIO_PRO && SPAZIO_PRO < SPAZIO_ULTRA);
+});
+
+test("un piano sconosciuto ricade sul gratis, non sul piu' generoso", () => {
+  // ⚠️ Il verso dell'errore conta. Se un piano nuovo o un valore sporco
+  // ricadesse sull'Ultra, un guasto regalerebbe 100 GB a chiunque; ricadendo
+  // sul gratis, al massimo qualcuno si lamenta e lo si vede subito.
+  assert.equal(spazioDelPiano("premium"), SPAZIO_FREE);
+  assert.equal(spazioDelPiano(""), SPAZIO_FREE);
+});
+
+test("i numeri sono quelli decisi da Marco l'8/8", () => {
+  // ⚠️ Non e' un doppione dell'implementazione: e' il punto in cui una
+  // modifica silenziosa alla quota diventa un rosso. I 5 GB del Pro erano
+  // stati proposti senza nessun conto sotto, e nessuno se n'e' accorto per
+  // otto giorni — un numero che vale soldi si ancora.
+  assert.equal(SPAZIO_FREE, 500 * MB, "gratis: 500 MB");
+  assert.equal(SPAZIO_PRO, 25 * 1024 * MB, "Pro: 25 GB");
+  assert.equal(SPAZIO_ULTRA, 100 * 1024 * MB, "Ultra: 100 GB");
+});
+
+test("l'Ultra costa in spazio meno del 12% del suo ricavo netto", () => {
+  // Il conto che regge la decisione, scritto come prova invece che come
+  // commento: 0,014 EUR per GB al mese, Ultra 14,99 EUR IVA inclusa.
+  const COSTO_GB = 0.014;
+  const nettoUltra = 14.99 / 1.22;
+  const costoPieno = (SPAZIO_ULTRA / (1024 * MB)) * COSTO_GB;
+  assert.ok(costoPieno / nettoUltra < 0.12, `${costoPieno.toFixed(2)} EUR su ${nettoUltra.toFixed(2)}`);
+
+  const nettoPro = 7.9 / 1.22;
+  const costoPro = (SPAZIO_PRO / (1024 * MB)) * COSTO_GB;
+  assert.ok(costoPro / nettoPro < 0.06, `${costoPro.toFixed(2)} EUR su ${nettoPro.toFixed(2)}`);
 });
 
 test("la percentuale e' intera e non sfora il cento", () => {

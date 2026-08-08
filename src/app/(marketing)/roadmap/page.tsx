@@ -109,7 +109,7 @@ const delivered = [
   "Questa pagina prometteva ancora, dopo nove versioni, una cosa già fatta: la casella «per il tuo brand» accanto ai modelli, che si ricorda dal 30 luglio. Adesso l'elenco dei lavori in corso vive in un posto solo, e un controllo automatico impedisce che torni a raccontare il passato",
   // Release 2026.07.31-72
   "Le foto che carichi vengono alleggerite prima di partire: da circa 12 MB a 800 kB, e in un volantino non si vede la differenza \u2014 il caricamento \u00e8 anche molto pi\u00f9 veloce",
-  "Nelle impostazioni trovi quanto spazio stai usando: 500 MB con il piano gratuito, 5 GB con il Pro (che pu\u00f2 anche spegnere l'alleggerimento e caricare gli originali)",
+  "Nelle impostazioni trovi quanto spazio stai usando: 500 MB con il piano gratuito, 25 GB con il Pro e 100 GB con l'Ultra (che pu\u00f2 anche spegnere l'alleggerimento e caricare gli originali)",
   // Release 2026.07.31-71
   "Il riquadro «Flusso di revisione» si vede solo se lavori con qualcuno: chi lavora da solo trova la pagina delle bacheche pulita, e la funzione ricompare da sola quando invita qualcuno",
   // Release 2026.07.31-70

@@ -2419,10 +2419,16 @@ check(
     /status: 507/.test(rottaUpload),
   "il limite di spazio si applica sul server, prima di scrivere il file",
 );
-// IL PRO HA IL SUO SPAZIO: la prima versione dava 500 MB anche a chi paga.
+// OGNI PIANO HA IL SUO SPAZIO. La prima versione dava 500 MB anche a chi paga;
+// la seconda distingueva solo `pro: boolean`, e con un booleano **l'Ultra non
+// poteva esistere** — chi lo avesse comprato avrebbe ricevuto 5 GB mentre la
+// pagina dei prezzi gliene prometteva 100 (voce 84, misurato l'8/8).
+// Adesso si pretende il PIANO risolto, che e' l'unica forma in cui i tre
+// livelli decisi da Marco (500 MB · 25 GB · 100 GB) possono essere veri.
 check(
-  /spazioDelPiano\(await haPro\(session\.user\.id\)\)/.test(rottaUpload),
-  "chi paga ha il limite del Pro, non quello del gratis",
+  /pianoDi\(session\.user\.id/.test(rottaUpload) &&
+    /spazioDelPiano\(piano\)/.test(rottaUpload),
+  "il limite di spazio viene dal PIANO risolto, non da un si/no",
 );
 // LE GIF NON SI COMPRIMONO: si perderebbe l'animazione, e una perdita
 // silenziosa di contenuto e' peggio di un file grande.
