@@ -8,7 +8,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-08 · **48 voci aperte**
+> Aggiornato: 2026-08-08 · **65 voci aperte**
 
 ---
 
@@ -19,80 +19,97 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 | # | Voce | Che cos'è |
 |---|---|---|
-| 1 | **33** | **«E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
-| 2 | **53** | **Dossier sul marchio «Immaginia»** |
-| 3 | **54** | **Dominio breve alternativo** |
-| 4 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
-| 5 | **65** | **Il motore musicale si sceglie fra le repository gia' date** |
-| 6 | **32** | **🟡 Spezzare src/lib/i18n/en.ts** |
-| 7 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
-| 8 | **62** | **Effetti veri sul testo** |
-| 9 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
-| 10 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
-| 11 | **63** | **Core Web Vitals veri del sito vivo** |
-| 12 | **39** | **Upscale V2** |
-| 13 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 14 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 15 | **64** | **L'OCR riconosce anche il font originale** |
-| 16 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 17 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 18 | **56** | **Carta e griglie stampabili** |
-| 19 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 20 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 21 | **9** | **SDK plugin interno** |
-| 22 | **15** | **Hero: modelli professionali** |
-| 23 | **4** | **Reel automatici** |
-| 24 | **12** | **Hero: generazione AI con i livelli separati** |
-| 25 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 26 | **35** | **Ricompense che si sentono** |
-| 27 | **36** | **Contatti fra chi crea e chi cerca** |
-| 28 | **41** | **Confronto visuale fra versioni** |
-| 29 | **43** | **Diagrammi: il testo dentro la forma** |
-| 30 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 31 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 32 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 33 | **25b** | **page_content non ha una dimensione lingua** |
-| 34 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 35 | **38** | **Feed con qualità e diversità** |
-| 36 | **10** | **Adapter distribuito del rate-limit** |
-| 37 | **37** | **Font gratuiti in crescita** |
-| 38 | **44** | **Le sezioni storiche della homepage** |
-| 39 | **46** | **Valutare WebCodecs** |
-| 40 | **42** | **Sesto split** |
-| 41 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 42 | **26** | **Prezzi per mercato** |
-| 43 | **22** | **Anima una foto: da immagine ferma a video** |
-| 44 | **72** | **La fustella 3D si progetta e si stampa** |
-| 45 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 46 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 47 | **75** | **Progetti smette di duplicare il link di Home** |
-| 48 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 1 | **83** | **🔴 Il testo bianco torna nero da solo** |
+| 2 | **84** | **🔴 Chi comprasse Ultra oggi riceverebbe 5 GB invece di 100** |
+| 3 | **33** | **«E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
+| 4 | **53** | **Dossier sul marchio «Immaginia»** |
+| 5 | **54** | **Dominio breve alternativo** |
+| 6 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
+| 7 | **65** | **Il motore musicale si sceglie fra le repository gia' date** |
+| 8 | **32** | **🟡 Spezzare src/lib/i18n/en.ts** |
+| 9 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
+| 10 | **62** | **🟡 Effetti veri sul testo** |
+| 11 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
+| 12 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
+| 13 | **63** | **Core Web Vitals veri del sito vivo** |
+| 14 | **39** | **Upscale V2** |
+| 15 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 16 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 17 | **64** | **L'OCR riconosce anche il font originale** |
+| 18 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 19 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 20 | **56** | **Carta e griglie stampabili** |
+| 21 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 22 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 23 | **9** | **SDK plugin interno** |
+| 24 | **15** | **Hero: modelli professionali** |
+| 25 | **4** | **Reel automatici** |
+| 26 | **12** | **Hero: generazione AI con i livelli separati** |
+| 27 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 28 | **35** | **Ricompense che si sentono** |
+| 29 | **36** | **Contatti fra chi crea e chi cerca** |
+| 30 | **41** | **Confronto visuale fra versioni** |
+| 31 | **43** | **Diagrammi: il testo dentro la forma** |
+| 32 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 33 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 34 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 35 | **25b** | **page_content non ha una dimensione lingua** |
+| 36 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 37 | **38** | **Feed con qualità e diversità** |
+| 38 | **10** | **Adapter distribuito del rate-limit** |
+| 39 | **37** | **Font gratuiti in crescita** |
+| 40 | **44** | **Le sezioni storiche della homepage** |
+| 41 | **46** | **Valutare WebCodecs** |
+| 42 | **42** | **Sesto split** |
+| 43 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 44 | **26** | **Prezzi per mercato** |
+| 45 | **22** | **Anima una foto: da immagine ferma a video** |
+| 46 | **72** | **La fustella 3D si progetta e si stampa** |
+| 47 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 48 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 49 | **75** | **Progetti smette di duplicare il link di Home** |
+| 50 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 51 | **85** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
+| 52 | **86** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
+| 53 | **87** | **Nessuno può essere aumentato senza preavviso** |
+| 54 | **88** | **La quota AI deve cambiare col piano, e vedersi** |
+| 55 | **89** | **Misurare la pubblicità prima di spenderci** |
+| 56 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
+| 57 | **91** | **La timeline dello Studio Video a più tracce** |
+| 58 | **92** | **Chi c'è durante la beta resta gratis dopo** |
+| 59 | **93** | **I modelli AI commerciali dentro il Pro** |
+| 60 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
+| 61 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
+| 62 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
+| 63 | **97** | **La collezione «poster che dicono qualcosa»** |
+| 64 | **98** | **Ogni consegna si chiude con l'elenco di cosa posso fare da solo** |
+| 65 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
 
 ### Perché stanno in quest'ordine
 
-**1. «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». I modelli incorporati sono 10, e l'ultimo è entrato il 17 luglio: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la quantità e ha lasciato in piedi il ritmo, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR #8 ne ha uno pronto
+**1. 🔴 Il testo bianco torna nero da solo** *(voce 83)* — ⚠️ Difetto vivo su un progetto vero, rimasto fuori da ogni lista per cinque giorni. In CONTINUA.md c'è scritto «non è spiegato» e lì è rimasto. Si riproduce solo aspettando: prima si strumenta il salvataggio, poi si corregge
 
-**2. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
+**2. 🔴 Chi comprasse Ultra oggi riceverebbe 5 GB invece di 100** *(voce 84)* — ⚠️ Promessa pubblica che il codice non può mantenere: prezzi.ts scrive «100 GB», quota.ts conosce due soli livelli (500 MB e 5 GB) perché spazioDelPiano prende un booleano. Verificato leggendo i due file
 
-**3. Dominio breve alternativo** *(voce 54)* — ⚠️ Già misurata: il TLD chiesto non esiste (NXDOMAIN alla radice). Resta la decisione su .ai, che è tua
+**3. «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». I modelli incorporati sono 10, e l'ultimo è entrato il 17 luglio: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la quantità e ha lasciato in piedi il ritmo, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR #8 ne ha uno pronto
 
-**4. Collocamento sul mercato: come ci facciamo conoscere** *(voce 78)* — ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
+**4. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
 
-**5. Il motore musicale si sceglie fra le repository gia' date** *(voce 65)* — ⚠️ La voce 2f dice ancora «serve che Marco riporti le repository»: le ha date il 31/7, con licenze e verdetto (ACE-Step 1.5 MIT in testa, poi SongGeneration/LeVo, HeartMuLa, YuE, DiffRhythm, Stable Audio). Nel frattempo il piano Ultra promette «30 canzoni al mese piu' 10 di bonus»: vendiamo una funzione il cui motore non e' nemmeno scelto
+**5. Dominio breve alternativo** *(voce 54)* — ⚠️ Già misurata: il TLD chiesto non esiste (NXDOMAIN alla radice). Resta la decisione su .ai, che è tua
 
-**6. 🟡 Spezzare src/lib/i18n/en.ts** *(voce 32)* — Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
+**6. Collocamento sul mercato: come ci facciamo conoscere** *(voce 78)* — ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
 
-**7. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ⚠️ Resta aperta: la dashboard è ancora la rotta più pesante (749.978 byte contro i 434.025 dell'editor). Il peso residuo è per 355 kB un pavimento che paga anche una pagina d'errore (React, motore di Next, librerie) e per ~395 kB l'interfaccia sua — cockpit, griglia progetti, modelli, filtri, dialoghi: diffuso, non un pezzo grosso da spostare. Provato e scartato con misura: next/dynamic sulla riga finale (+1.745 byte, l'involucro costa più di quel che sposta) e le icone (zero byte nel pacchetto iniziale)
+**7. Il motore musicale si sceglie fra le repository gia' date** *(voce 65)* — ⚠️ La voce 2f dice ancora «serve che Marco riporti le repository»: le ha date il 31/7, con licenze e verdetto (ACE-Step 1.5 MIT in testa, poi SongGeneration/LeVo, HeartMuLa, YuE, DiffRhythm, Stable Audio). Nel frattempo il piano Ultra promette «30 canzoni al mese piu' 10 di bonus»: vendiamo una funzione il cui motore non e' nemmeno scelto
 
-**8. Effetti veri sul testo** *(voce 62)* — ⚡ Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura. Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo solo il testo curvo (props.curve). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore
+**8. 🟡 Spezzare src/lib/i18n/en.ts** *(voce 32)* — Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
 
-**9. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si apre il ramo di prova del database su Neon (Marco), o si aspetta quella data. ⛔ E un gesto: CRON_SECRET su Vercel, senza cui la corsa notturna rifiuta di partire
+**9. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ⚠️ Resta aperta: la dashboard è ancora la rotta più pesante (749.978 byte contro i 434.025 dell'editor). Il peso residuo è per 355 kB un pavimento che paga anche una pagina d'errore (React, motore di Next, librerie) e per ~395 kB l'interfaccia sua — cockpit, griglia progetti, modelli, filtri, dialoghi: diffuso, non un pezzo grosso da spostare. Provato e scartato con misura: next/dynamic sulla riga finale (+1.745 byte, l'involucro costa più di quel che sposta) e le icone (zero byte nel pacchetto iniziale)
 
-**10. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
+**10. 🟡 Effetti veri sul testo** *(voce 62)* — ⚡ Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura. Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo solo il testo curvo (props.curve). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore
 
-**11. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
+**11. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si apre il ramo di prova del database su Neon (Marco), o si aspetta quella data. ⛔ E un gesto: CRON_SECRET su Vercel, senza cui la corsa notturna rifiuta di partire
 
-**12. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
+**12. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.
@@ -106,6 +123,7 @@ suo account o da un suo pagamento**. Per ognuna è scritto cosa manca, esattamen
 
 | Che cosa | Che cosa manca |
 |---|---|
+| **🔑 Gli otto Price ID su Stripe** | ⛔ Servono otto prezzi distinti sul cruscotto Stripe: sei per il Pro (promo, primo anno e rinnovo, per mensile e annuale) e due per l'Ultra. Sono le credenziali di Marco, quindi li crea lui. ⚠️ E una regola tecnica che vale la pena scrivere qui: nessun Price ID deve arrivare dal browser — la mappa sta sul server, altrimenti chiunque può chiedere il prezzo che preferisce. Da questa dipendono le voci 85, 86 e 87 |
 | **🔑 Il giro vero con Google e GitHub, dopo il deploy** | ⛔ È l'unica prova che manca, e non la posso fare io: richiede una sessione reale sul tuo account. Trenta secondi: entra con email e password, /account → Collega Google → devi tornare su /account con la conferma; poi esci e rientra con Google, e devi ritrovare i tuoi progetti. ⚠️ In Preview non funziona e non è un difetto: le callback OAuth puntano solo a www.immaginia.com, quindi un redirect_uri_mismatch lì è la risposta giusta. Rollback pronto: git revert 3a25180 rimette tutto com'era, il blocco è in un commit solo |
 | **🔑 La collisione concorrente sul collegamento** | ⛔ L'integrità è garantita, l'esperienza no. linkAccount dell'adapter Drizzle è un INSERT nudo, e la chiave primaria composta (provider, providerAccountId) — letta nella DDL — impedisce due righe per lo stesso account: questo è verificato. Quello che non è verificato è che cosa vede una persona quando quella violazione risale: l'errore attraversa Auth.js e diventa una redirezione, con un codice che nessuno ha ancora misurato. Per misurarlo servono due linkAccount in corsa contro un Postgres vero, e qui non c'è un database di prova isolato: niente docker-compose, nessuna TEST_DATABASE_URL, 5432 chiusa. ⛔ Serve un ramo di database su Neon, che è sul tuo account. Finché non c'è, questo resta scritto come limite invece che spacciato per verificato |
 | **1g · diff pixel col mockup** | Il PNG del mockup su disco. Esiste come immagine in conversazione, non come file |
@@ -114,7 +132,7 @@ suo account o da un suo pagamento**. Per ognuna è scritto cosa manca, esattamen
 | **Sito di prova gemello** | ⚠️ Non era «da fare»: era già in piedi, e me l'ha fatto notare Marco. Verificato interrogando Vercel: l'anteprima del ramo staging esiste e risponde 200, e il commit 14856fa (2/8) è stato scritto per darle uno SHA proprio. Anche il codice del gemello è consegnato dal 2/8: cartello «sito di prova» (components/cartello-prova.tsx, e una prova che verifica che non compaia in produzione), riconoscimento dell'ambiente da VERCEL_ENV, e /api/health che dichiara ambiente più un'impronta del database — otto caratteri di SHA-256 del solo host, fatti per rispondere a «è lo stesso database della produzione?» confrontando invece di leggere. Che cosa resta, per davvero, in tre righe: (a) il gemello è fermo al 2 agosto, e il divario cresce da solo: erano 43 commit il 3/8, sono 56 il 4/8 — tredici in un giorno. Un gemello che non si aggiorna è una fotografia, e nessuno spinge main su staging; (b) l'anteprima è protetta da Vercel Authentication, quindi da fuori non si legge /api/health: il confronto delle due impronte — cioè l'unica prova che il database sia separato — oggi lo può fare solo Marco, aprendo …vercel.app/api/health dal browser dov'è collegato e confrontando l'impronta con quella di www.immaginia.com/api/health (produzione: f00e0e51). Se coincidono, l'anteprima sta scrivendo sui dati veri; (c) se sono diverse, la voce è chiusa e va tolta da qui |
 | **--destructive dal 45% al 40%** | È un colore del marchio: misurato e pronto da una riga (contrasto 4,32 → 5,22), non è mio da decidere |
 | **🔴🔴 I minuti di GitHub Actions sono finiti, e da adesso si pagano *rimisurato il 4/8, e il quadro è peggiore di come era scritto*** | ⚠️ I numeri veri, presi il 4/8 dai job di GitHub e non stimati. Il 3 agosto ha avuto 29 corse, non 23: il giorno in cui il problema è stato scoperto è anche il picco assoluto del progetto. Il costo per corsa misurato sulle ultime tre corse di codice è 25, 26 e 28 minuti (somma dei cinque job, che si sommano e non si sovrappongono) — quindi il 3 agosto da solo vale circa 725 minuti, più di un terzo del piano mensile in ventiquattro ore. ⚠️ E lo skip delle corse su documentazione, consegnato ieri sera, non è mai stato esercitato: in tutte le corse successive al commit che l'ha introdotto i job saltati sono zero, perché ogni commit dopo di lui toccava codice, e i commit di sola documentazione avevano [skip ci], che salta la corsa intera. I «112 minuti risparmiati» sono una stima retroattiva su commit passati, non una misura su una corsa vera: la prima prova sarà l'aggiornamento delle roadmap del 4/8, che tocca solo testo e non porta [skip ci] — perché roadmap-consistency legge proprio quei file e deve girare. ⛔ Detto questo, nessuna delle vie d'uscita è mia. 2.028 minuti su 2.000 in tre giorni: il repository è privato, quindi i minuti si fatturano, e una corsa ne costa 31. Ho portato il costo a ~22 facendo il build una volta sola (−30%), ma al nostro ritmo — venti push al giorno — i 2.000 minuti bastano per tre. Il divario è di un ordine di grandezza e non si chiude riscrivendo il workflow. Le quattro strade, con il loro prezzo vero: (a) repository pubblico → i minuti diventano gratis e illimitati, subito e per sempre; il codice diventa visibile, i segreti non sono nel repo (stanno su Vercel) e la licenza è già Apache/MIT — è la via più veloce e la più impegnativa da decidere; (b) un runner self-hosted sulla macchina Linux di casa, quella che fa già girare n8n.primisugoogle.com: costa zero minuti, resta tutto privato, ed è nello spirito della regola 7 «solo strumenti gratuiti» — richiede di tenere accesa quella macchina e di installarci un servizio; (c) comprare minuti: a questo ritmo servono ~11.000 minuti al mese oltre gli inclusi, cioè dell'ordine di 80-90 $ al mese; (d) budget a 0 $: ferma la spesa e spegne la CI — non è una soluzione, è un freno d'emergenza. ⚠️ Finché non decidi, ogni push è a pagamento. La mia raccomandazione: (b), e (a) solo se ti sta bene che il codice sia pubblico |
-| **🔴 Quattro rami, due pull request e cinque issue lasciati aperti *guardati uno per uno il 4/8, così la decisione non parte da zero*** | ⛔ Sono sul profilo di Marco: chiuderli è un gesto pubblico, non un riordino. Il 4/8 li ho aperti tutti e misurati, perché «decidi tu» senza dati è un compito, non una domanda. La più importante: la issue #3 È CONSEGNATA, rimisurata l'8/8 — ⚠️ e questa riga ha detto il contrario per un giorno, perché è rimasta indietro di 73 minuti. Alle 21:05 del 7/8 fu scritto «quattro criteri non soddisfatti», ed era vero allora; alle 22:18 il commit 47af58b fece il lavoro, e nessuno tornò a riscrivere qui. Rimisurati l'8/8 i sei criteri di accettazione (sei, non nove): assets:write c'è, la rotta /projects/:id/duplica c'è, l'idempotenza c'è (lib/idempotenza.ts + migrazione v40), le scritture sono registrate (11 logActivity), gli accessi senza ambito prendono insufficient_scope e nessun token finisce nei log. Un solo scarto, dichiarato: il criterio chiede projectId ed editorUrl, la risposta porta id e url — sostanza sì, lettera no. Chiuderla su GitHub resta un gesto di Marco. Quello che è vero: Chiede MCP remoto, autorizzazione OAuth e gli scopes projects:read/projects:write: le release 97 e 98 hanno consegnato esattamente quello, e il codice lo conferma — .well-known/oauth-authorization-server, .well-known/oauth-protected-resource e i due scopes in mcp.ts. Si chiude, non si decide. Le altre quattro sono aperte davvero: la #4 (Template Factory) chiede immaginia_create_template e gli stati bozza→pubblicato, che non esistono; la #5 (sorveglianza giornaliera) non ha nessun automatismo dietro — l'unico workflow è quality.yml, ed è la issue che avrebbe evitato due danni in un giorno solo (il ramo rosso online per dodici ore e i 2.000 minuti finiti in silenzio); la #6 (otto template pilota) tocca la voce 33, perché i modelli sono dieci e fermi al 17 luglio; la #9 (Creators) è la decisione di spesa qui sopra. I rami: fix-styled-line-color (7 file, 224 righe) e stabilize-beta-security (21 file, 2.451 righe) sono del 20 luglio e stanno 444 e 445 commit indietro — non si uniscono più; il secondo è di sicurezza, ed è quasi certamente superato dalle correzioni del 29/7 e del 3/8, ma prima di buttarlo vale un'occhiata. Le PR #7 (un solo documento, 462 righe, nessun codice: unirla non rischia niente, decidere se il documento vale sì) e #8 (un template + 117 righe, 88 commit indietro ma tocca solo file di template: è la più recuperabile, e sarebbe l'undicesimo modello). Marco decide, per ognuna: tenere, rifare o chiudere — tranne la #3, che si chiude e basta |
+| **🔴 Quattro rami, due pull request e cinque issue lasciati aperti *guardati uno per uno il 4/8, così la decisione non parte da zero*** | ⛔ Sono sul profilo di Marco: chiuderli è un gesto pubblico, non un riordino. Il 4/8 li ho aperti tutti e misurati, perché «decidi tu» senza dati è un compito, non una domanda. La più importante: la issue #3 È CONSEGNATA, rimisurata l'8/8. ⚠️ E questa riga si contraddiceva da sola: diceva «NON è consegnata» e nove righe più in là «si chiude, non si decide» — due letture opposte nella stessa casella di tabella, tenute insieme da nessuno. Chi la leggeva sceglieva quella che incontrava per prima. Il perché è cronologico, e vale più della correzione: alle 21:05 del 7/8 fu scritto qui «quattro criteri non soddisfatti», ed era vero allora; alle 22:18, settantatré minuti dopo, il commit 47af58b fece il lavoro e chiuse anche le voci 80 e 81. Nessuno tornò indietro a riscrivere questa riga, e da quel momento il documento descriveva un'ora prima. Rimisurati l'8/8 i sei criteri di accettazione (sei, non nove): assets:write c'è, /projects/:id/duplica c'è, l'idempotenza c'è (lib/idempotenza.ts + migrazione v40), il registro delle scritture c'è (11 logActivity), gli accessi senza ambito prendono insufficient_scope, i token non finiscono nei log. ⚠️ Un solo scarto, dichiarato: il criterio chiede «projectId ed editorUrl», la risposta porta id e url: /editor/<id> — soddisfatto nella sostanza, non alla lettera. ⛔ Chiuderla su GitHub resta un gesto di Marco, come per tutte le altre: qui si dice che il lavoro c'è, non si preme il pulsante. Le altre quattro sono aperte davvero: la #4 (Template Factory) chiede immaginia_create_template e gli stati bozza→pubblicato, che non esistono; la #5 (sorveglianza giornaliera) non ha nessun automatismo dietro — l'unico workflow è quality.yml, ed è la issue che avrebbe evitato due danni in un giorno solo (il ramo rosso online per dodici ore e i 2.000 minuti finiti in silenzio); la #6 (otto template pilota) tocca la voce 33, perché i modelli sono dieci e fermi al 17 luglio; la #9 (Creators) è la decisione di spesa qui sopra. I rami: fix-styled-line-color (7 file, 224 righe) e stabilize-beta-security (21 file, 2.451 righe) sono del 20 luglio e stanno 444 e 445 commit indietro — non si uniscono più; il secondo è di sicurezza, ed è quasi certamente superato dalle correzioni del 29/7 e del 3/8, ma prima di buttarlo vale un'occhiata. Le PR #7 (un solo documento, 462 righe, nessun codice: unirla non rischia niente, decidere se il documento vale sì) e #8 (un template + 117 righe, 88 commit indietro ma tocca solo file di template: è la più recuperabile, e sarebbe l'undicesimo modello). Marco decide, per ognuna: tenere, rifare o chiudere — tranne la #3, che si chiude e basta |
 | **🔶 Il programma «Immaginia Creators» *l'urgenza è rientrata il 3/8, la decisione no*** | ⛔ Una decisione di spesa, non un lavoro. ⚠️ Questa voce è stata riscritta il 4/8 perché descriveva un pericolo già disinnescato — e lo era dallo stesso commit (b89cc68) che ha scritto l'ordine di priorità: mano destra e mano sinistra, nello stesso gesto. Che cosa è cambiato: la sezione live su /roadmap prometteva «brief pagati» e «compensi reali, non royalty virtuali»; oggi si intitola «prima la reputazione», porta il cartello «una direzione, non un programma aperto» e dice a chiare lettere «nessun compenso oggi, e questa pagina non ne promette nessuno». Verificato il 4/8 sulla pagina vera, non nel sorgente: curl su www.immaginia.com/roadmap. Quindi la domanda «la sezione resta online nel frattempo?» non è più urgente: quello che è online adesso non è un'offerta. Che cosa resta, e resta intero: docs/IMMAGINIA-CREATORS.md quantifica 250 €/mese × 12 creator × 3 mesi = 9.000 €, più 1.200 € di bonus, 1.800–2.500 € di revisione editoriale e 2.000–5.000 € di impostazione legale e fiscale — 14.000–18.000 € indicativi, escluso lo sviluppo, contro un incasso che oggi è zero (Stripe non configurato, beta aperta, Pro gratis per tutti). Per riferimento, il pareggio dichiarato in questo file è a 38 abbonati annuali. Marco decide due cose, non più tre: se il programma s'ha da fare, e con che budget |
 | **🔴 Il cutover dell'app su VPS ServerPlan** | ⛔ La decisione più grossa fra quelle aperte. L'app sta su Vercel piano Hobby; il piano è portarla sul VPS ServerPlan con Cloudflare Tunnel davanti. ⚠️ Il database resta su Neon: quella migrazione è stata scartata il 27/7 perché il Plesk del VPS ha solo MySQL. Da questo dipende la modifica in tempo reale, che è una promessa pubblica viva e su Hobby non si può fare — un websocket lì non si tiene — e a cascata la lavagna collaborativa. Finché non decidi, quelle due restano promesse che non possiamo mantenere |
 | **🔑 App negli store (iOS/Android)** | Capacitor è preparato; gli store no, e la pagina lo dice. Servono account sviluppatore e i loro costi annuali: è una spesa e un'identità, non codice |

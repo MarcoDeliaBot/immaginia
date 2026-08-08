@@ -2622,6 +2622,23 @@ const CODA_CANONICA = [
   // 7/8: trovata rimisurando i criteri della issue #3 prima di chiuderla su
   // richiesta di Marco. La issue resta aperta con altri tre pezzi; questo
   // e' il solo che possa gia' fare danno, perche' il MCP remoto e' vivo.
+  { voce: 83, nome: "il testo bianco torna nero da solo", stato: "Il testo bianco torna nero da solo", pubblica: null },
+  { voce: 84, nome: "chi compra Ultra riceve 5 GB invece di 100", stato: "Chi compra Ultra riceve 5 GB invece di 100", pubblica: null },
+  { voce: 85, nome: "i prezzi salgono dal secondo anno", stato: "I prezzi salgono dal secondo anno", pubblica: null },
+  { voce: 86, nome: "i primi 500 valgono anche in annuale", stato: "I primi 500 valgono anche in annuale", pubblica: null },
+  { voce: 87, nome: "avviso 30 giorni prima di ogni aumento", stato: "Avviso 30 giorni prima di ogni aumento", pubblica: null },
+  { voce: 88, nome: "la quota AI cambia col piano", stato: "La quota AI cambia col piano", pubblica: null },
+  { voce: 89, nome: "misurare la pubblicita prima di pagarla", stato: "Misurare la pubblicita prima di pagarla", pubblica: null },
+  { voce: 90, nome: "l editor delle pagine funziona solo per la home", stato: "L editor delle pagine funziona solo per la home", pubblica: null },
+  { voce: 91, nome: "la timeline video a piu tracce", stato: "La timeline video a piu tracce", pubblica: null },
+  { voce: 92, nome: "chi c e durante la beta resta gratis", stato: "Chi c e durante la beta resta gratis", pubblica: null },
+  { voce: 93, nome: "l AI a pagamento dentro il Pro", stato: "L AI a pagamento dentro il Pro", pubblica: null },
+  { voce: 94, nome: "un agente che pubblica sui social ogni giorno", stato: "Un agente che pubblica sui social ogni giorno", pubblica: null },
+  { voce: 95, nome: "lo stato di elaborazione su tutte le operazioni", stato: "Lo stato di elaborazione su tutte le operazioni", pubblica: null },
+  { voce: 96, nome: "i limiti veri sulla pagina di confronto", stato: "I limiti veri sulla pagina di confronto", pubblica: null },
+  { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
+  { voce: 98, nome: "ogni consegna dice cosa posso fare da solo", stato: "Ogni consegna dice cosa posso fare da solo", pubblica: null },
+  { voce: 99, nome: "gli otto Price ID su Stripe", stato: "Gli otto Price ID su Stripe", pubblica: null },
   { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
 ];
