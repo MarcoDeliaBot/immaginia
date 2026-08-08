@@ -307,6 +307,114 @@ una dimensione vera, perche' a viewport zero **tutto** risulta sbordare.
 
 ---
 
+## 8 agosto 2026 (quindicesimo blocco) - i termini di servizio, riscritti
+
+Marco: «aggiorna i termini di servizio». Erano il blocco vero prima di
+incassare: il testo online diceva «durante la beta il servizio e' gratuito», e
+le parole **recesso, rimborso, rinnovo, disdetta** comparivano **zero volte**.
+
+Adesso sono **23 sezioni** in italiano e in inglese. Coprono i piani e la loro
+durata, il rinnovo automatico e la disdetta, il recesso di 14 giorni col
+calcolo del pro-rata, i rimborsi, gli aumenti di prezzo, le modifiche al
+servizio, la conformita' del servizio digitale e i rimedi, il prezzo bloccato
+dei primi 500 caso per caso, la fine della beta, sospensione e chiusura, i
+reclami, il foro del consumatore.
+
+**Il contratto non contiene nemmeno una cifra.** Si aggancia al listino
+pubblicato e alla conferma d'ordine: scrivere 7,90 li' dentro avrebbe creato la
+ventesima copia di un numero che cambia, ed e' il difetto che `listino.ts`
+esiste per chiudere.
+
+### ⚠️ La revisione ha trovato tre errori gravi nella mia prima stesura
+
+Cinque revisori indipendenti — diritto del consumo, coerenza col codice,
+leggibilita', traduzione, piu' un critico finale. Trentasei errori e trentasei
+lacune. I tre che contano:
+
+**1. La limitazione di responsabilita' era NULLA.** Avevo scritto «fuori da
+questi casi, e verso chi acquista come professionista...»: quella congiunzione
+estendeva il tetto anche al consumatore per la colpa lieve, e l'art. 36 comma 2
+lettera b) del Codice del Consumo la dichiara nulla **anche se fosse stata
+negoziata**. In piu' il tetto «quanto ci hai pagato nei dodici mesi» vale
+**zero** per chi sta sul piano gratuito: un'esclusione totale travestita da
+limite. Riscritta: verso il consumatore non limitiamo niente.
+
+**2. Il recesso si autodistruggeva.** Avevo scritto «quando ti abboni ci chiedi
+espressamente di attivare subito il servizio» — dandolo per presupposto dentro
+una condizione generale. L'art. 51 comma 8 pretende che quella richiesta sia un
+**atto separato**, una spunta non prespuntata. Senza, l'art. 57 comma 3 dice che
+il consumatore **non deve nulla**: la mia clausola prometteva di trattenere un
+pro-rata che sarebbe stato interamente da restituire, proprio nel momento in cui
+serviva. Adesso il testo dice la verita': se la spunta c'era paghi i giorni
+usati, se non c'era ti rimborsiamo tutto.
+
+**3. La gerarchia dei rimedi era invertita.** Avevo subordinato alla gravita' del
+difetto sia la riduzione del prezzo sia la risoluzione. La legge non lo fa: la
+risoluzione e' preclusa solo se il difetto e' «di lieve entita'», e provarlo
+tocca a **noi**, non al cliente. Mancavano tre delle cinque condizioni e
+l'inversione dell'onere della prova.
+
+### La correzione che ne ha chiuse molte altre insieme
+
+La sezione 1 adesso dice, in prima pagina e in tutte e due le lingue: **oggi i
+piani a pagamento non sono attivi, non si puo' comprare nulla**. Senza quella
+riga, ventitre' sezioni descrivevano acquisti che nessuno puo' fare — ed era la
+lacuna piu' ripetuta fra i revisori.
+
+### ⚠️ Cosa NON ho applicato, e perche'
+
+Il critico ha dato l'avvertimento piu' importante di tutta la revisione:
+**diverse correzioni proposte dal giurista promettono cose che non esistono.**
+Un'esportazione di tutti i progetti in un archivio, un indirizzo `abuse@`, il
+modulo di recesso allegato alla mail. Incollarle avrebbe aggiunto l'ottava
+promessa non mantenuta — scritta da chi ci stava mettendo in regola.
+
+Quindi: applicate solo le correzioni **vere oggi**. Il modulo di recesso, per
+esempio, invece di essere «allegato» e' scritto **dentro** la sezione, cosi' chi
+legge lo puo' copiare davvero.
+
+### Due difetti miei, di forma, trovati prima dei revisori
+
+Avevo scritto il testo con le scorciatoie senza accento — «e'», «puo'»,
+«perche'» — che nei commenti del codice sono un'abitudine di questo progetto e
+su un contratto pubblico sono un difetto visibile. Cinquantotto sostituzioni, e
+un refuso vero: «se receti».
+
+E avevo usato `**grassetto**` in quattro punti: la pagina legale rende **testo
+semplice**, quindi si sarebbero visti gli asterischi sulla pagina piu' formale
+del sito. Adesso c'e' un cancello che lo impedisce.
+
+### I cancelli, e il controllo positivo migliore che potessi avere
+
+Cinque nuovi: le quattro parole devono esserci, nessun rinvio alla piattaforma
+ODR (dismessa il 20 luglio 2025), nessun marcatore di grassetto, la data dei
+Termini e' **loro** e non trascina quella della Privacy, e il contratto dichiara
+che oggi non si compra.
+
+⚠️ Il collaudo l'ho fatto puntandoli sul contratto **vecchio**: li' diventano
+rossi elencando tutte e sette le parole mancanti. Non e' un difetto inventato
+per far fallire una prova — e' lo stato che era online fino a stamattina.
+
+### 🔑 Tre cose restano prima del primo incasso, e non sono di testo
+
+1. **La spunta dell'attivazione immediata deve stare su una NOSTRA schermata**,
+   prima di mandare la persona su Stripe, con il consenso salvato a database e
+   ripetuto nella conferma d'ordine. Sulla pagina di Stripe quel testo e'
+   decorativo: non registra niente. E' da questa spunta che dipende il diritto
+   di trattenere il pro-rata.
+2. **I dati societari sono incompleti**: l'art. 2250 del codice civile vuole
+   anche il numero del Registro delle Imprese e il capitale sociale. Stanno
+   sulla visura, e su una pagina legale non si inventano.
+3. **Il contratto non nomina** messaggi diretti, team, attestati e il programma
+   premi. Quest'ultimo paga mesi gratis, quindi ha un valore economico e vuole
+   delle regole scritte: chi ne ha diritto, quando scadono, cosa succede se
+   l'invitato chiede il rimborso.
+
+E resta la lettura di un avvocato vero. I cancelli difendono il testo dalle
+regressioni; non lo rendono legale.
+
+---
+
 ## 8 agosto 2026 (quattordicesimo blocco) - blocco 4 chiuso: il rincaro dopo dodici mesi
 
 Dal cliente 501 in poi il Pro costa 7,90 al mese (o 79 all'anno) **per i primi

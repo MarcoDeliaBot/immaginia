@@ -2431,6 +2431,47 @@ check(
   /periodicita === "mensile" \? 12 : 1/.test(soloCodice(passaggioSrv)),
   "la durata della prima fascia si conta in giri di fatturazione, non in mesi",
 );
+
+// ── I TERMINI DI SERVIZIO (8/8) ─────────────────────────────────────────────
+// Riscritti perche' quelli vecchi dicevano «durante la beta il servizio e'
+// gratuito» e le parole recesso, rimborso, rinnovo e disdetta comparivano ZERO
+// volte. Prima di incassare un euro serviva un contratto che le contenesse.
+const legale = read("src/features/legal/legal-content.tsx");
+{
+  const mancanti = ["recesso", "rimborso", "rinnovo", "disdet", "14 giorni", "withdrawal", "refund"]
+    .filter((w) => !legale.toLowerCase().includes(w));
+  check(
+    mancanti.length === 0,
+    `i Termini nominano recesso, rimborsi, rinnovo e disdetta (mancano: ${mancanti.join(", ") || "nessuno"})`,
+  );
+}
+// ⚠️ LA PIATTAFORMA ODR EUROPEA NON ESISTE PIU': chiusa il 20 luglio 2025, il
+// Reg. UE 524/2013 e' stato abrogato. Metterne il link vorrebbe dire indicare
+// al cliente un rimedio inesistente — un'informazione essa stessa ingannevole,
+// e il primo indizio che il contratto e' copiato da un modello vecchio.
+check(
+  !/ec\.europa\.eu\/consumers\/odr|524\/2013/.test(legale),
+  "nessun rinvio alla piattaforma ODR europea, che e' stata dismessa",
+);
+// ⚠️ LA PAGINA RENDE TESTO SEMPLICE: `{paragraph}` dentro un <p>. Un `**` nel
+// testo si vede come due asterischi, su quella che e' la pagina piu' formale
+// del sito. Sbagliato una volta, l'8/8, scrivendo i Termini nuovi.
+check(
+  !/\*\*/.test(legale),
+  "nessun marcatore di grassetto nel testo legale: la pagina lo mostrerebbe cosi' com'e'",
+);
+// ⚠️ I TERMINI HANNO LA LORO DATA. Era condivisa con la Privacy: riscrivere il
+// contratto faceva dichiarare all'informativa una revisione mai avvenuta.
+check(
+  /const TERMS_UPDATED_IT/.test(legale) && /updated: TERMS_UPDATED_IT/.test(legale),
+  "la data dei Termini e' loro, e non trascina quella della Privacy",
+);
+// Il contratto dichiara che oggi non si compra: senza, ventitre' sezioni
+// descrivono acquisti che nessuno puo' fare.
+check(
+  /non sono ancora attivi/.test(legale) && /not switched on yet/.test(legale),
+  "i Termini dicono, in tutte e due le lingue, che oggi non si puo' comprare",
+);
 // IL PAYWALL DICE IL PREZZO, e lo LEGGE invece di ricopiarlo.
 const modale = read("src/features/subscriptions/components/subscription-modal.tsx");
 check(
