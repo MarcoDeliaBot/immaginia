@@ -605,7 +605,11 @@ const RIGHE_CONFRONTO: { cosa: string; gratis: Valore; pro: Valore; ultra: Valor
   { cosa: "Modelli del catalogo libero", gratis: true, pro: true, ultra: true },
   { cosa: "Modelli riservati agli abbonati", gratis: false, pro: true, ultra: true },
   { cosa: "Brand Kit", gratis: "1", pro: "5", ultra: "15" },
-  { cosa: "Spazio per i progetti", gratis: "500 MB", pro: "5 GB", ultra: "100 GB" },
+  // ⚠️ 8/8: questa riga diceva ancora «5 GB» mentre l'elenco due blocchi sopra
+  // diceva già 25, e la pagina si è contraddetta IN PRODUZIONE per un'ora.
+  // Le quote stanno in `features/storage/quota.ts`: se cambiano lì e non qui,
+  // il confronto mente. Non è un doppione da tollerare — è un difetto in attesa.
+  { cosa: "Spazio per i progetti", gratis: "500 MB", pro: "25 GB", ultra: "100 GB" },
   { cosa: "Immagini AI che restano salvate", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
   { cosa: "Bacheche condivise col team", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
   { cosa: "Canzoni con voce, ogni mese", gratis: false, pro: false, ultra: "in arrivo" },
