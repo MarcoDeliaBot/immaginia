@@ -228,31 +228,53 @@ try {
     // l'interfaccia in tedesco. Stessa famiglia delle date della voce 82, ma
     // sulla superficie che decide un pagamento.
     //
-    // ⚠️ QUESTA PROVA E' NATA SBAGLIATA, e vale la pena che resti scritto: la
-    // prima stesura diceva «questo browser e' in inglese» e leggeva la nota
-    // una volta sola. Non era vero — Playwright eredita la lingua della
-    // macchina, che qui e' italiana — quindi misurava l'italiano credendo di
-    // misurare l'inglese. Adesso si legge la stessa nota in DUE lingue e si
-    // pretende che siano diverse: un confronto non ha bisogno di sapere quale
-    // lingua stia usando la macchina.
-    // ⚠️ Si torna sull'ANNUALE prima di leggere: poco sopra la prova ha
-    // premuto «mensile», e dopo il ricaricamento il periodo riparte da
-    // annuale. Confrontare la nota del mese con quella dell'anno le farebbe
-    // risultare diverse **anche senza traduzione**: sarebbe un verde preso per
-    // il motivo sbagliato, esattamente cio' che questa suite dichiara di
-    // evitare nella sua intestazione.
-    await page.click('[data-testid="paywall-periodo-annuale"]');
-    await page.waitForTimeout(250);
-    const notaIt = (await page.textContent('[data-testid="paywall-nota"]')).trim();
-    await page.evaluate(() => localStorage.setItem("immaginia.lang", "en"));
-    await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.waitForSelector('[data-testid="pro-preview-griglia"]', { timeout: 30_000 });
-    await page.locator('[data-testid="template-card"]').nth(0).click();
-    await page.waitForSelector('[data-testid="paywall-nota"]', { timeout: 10_000 });
-    // La nota di partenza e' quella dell'ANNUALE: dopo il ricaricamento il
-    // periodo torna al suo valore iniziale, quindi si confrontano due frasi
-    // che descrivono la stessa cosa.
-    const notaEn = (await page.textContent('[data-testid="paywall-nota"]')).trim();
+    // ⚠️ QUESTA PROVA E' NATA SBAGLIATA DUE VOLTE, e resta scritto perché la
+    // stessa trappola è già costata a questo progetto:
+    //
+    //   1ª stesura — «questo browser è in inglese», e leggeva la nota **una
+    //      volta sola**. Non era vero: Playwright eredita la lingua della
+    //      MACCHINA, e la mia è italiana. Misurava l'italiano credendo di
+    //      misurare l'inglese.
+    //   2ª stesura — leggeva due volte e pretendeva che fossero diverse, senza
+    //      dire **quali** due lingue. Verde qui, **rossa su GitHub**: i runner
+    //      sono in inglese, quindi le due letture erano tutte e due inglesi e
+    //      identiche. Avevo tolto un'assunzione sulla macchina e ne avevo messa
+    //      un'altra.
+    //
+    // La cura è non dipendere dalla macchina per niente: **si dichiarano
+    // entrambe le lingue**. Così la prova dice la stessa cosa sul portatile di
+    // Marco, su un runner americano e su qualunque altro.
+    //
+    // ⚠️ E si legge sempre con il periodo su ANNUALE: poco sopra la prova ha
+    // premuto «mensile», e la nota del mese è diversa da quella dell'anno
+    // **anche senza traduzione**. Confrontarle sarebbe un verde preso per il
+    // motivo sbagliato — esattamente ciò che l'intestazione di questa suite
+    // dichiara di voler evitare.
+    const notaIn = async (lingua) => {
+      await page.evaluate((l) => localStorage.setItem("immaginia.lang", l), lingua);
+      await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+      await page.waitForSelector('[data-testid="pro-preview-griglia"]', { timeout: 30_000 });
+      await page.locator('[data-testid="template-card"]').nth(0).click();
+      await page.waitForSelector('[data-testid="paywall-nota"]', { timeout: 10_000 });
+      // Il dizionario arriva dopo il montaggio: senza questa attesa si legge la
+      // pagina prima che `t()` abbia qualcosa da dire.
+      await page.waitForFunction(
+        () =>
+          (document.querySelector('[data-testid="paywall-nota"]')?.textContent || "").trim()
+            .length > 20,
+        { timeout: 15_000 },
+      );
+      return (await page.textContent('[data-testid="paywall-nota"]')).trim();
+    };
+    const notaIt = await notaIn("it");
+    const notaEn = await notaIn("en");
+    // CONTROLLO POSITIVO: se l'italiano non dice «in regalo», la prova non sta
+    // misurando la traduzione — sta misurando un dizionario che non si carica,
+    // e il confronto qui sotto non vorrebbe dire niente.
+    check(
+      /in regalo/i.test(notaIt),
+      `controllo positivo: in italiano il riquadro dice «in regalo» (${notaIt.slice(0, 46)}…)`,
+    );
     check(
       notaEn !== notaIt && notaEn.length > 20,
       `cambiando lingua il riquadro del prezzo cambia (${notaEn.slice(0, 46)}…)`,
