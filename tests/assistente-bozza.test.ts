@@ -193,6 +193,30 @@ test("le regole non promettono tempi ne' nominano l'AI", () => {
   assert.match(REGOLE_ASSISTENTE, /Non nominare mai intelligenza artificiale/);
 });
 
+test("⚠️ c'e' spazio per il ragionamento, o la risposta esce vuota", () => {
+  // Misurato l'8/8 contro Ollama, non stimato: i modelli che ragionano scrivono
+  // il pensiero in un campo a parte ma lo pagano con lo STESSO budget. Su
+  // gemma4 il ragionamento era 2.434 caratteri, e con `max_tokens: 600` il
+  // conto finiva prima della risposta — HTTP 200, `finish_reason: "length"`,
+  // contenuto VUOTO. Tredici secondi e nessuna bozza, senza niente da leggere.
+  // Con spazio a sufficienza la stessa domanda produce una risposta corretta in
+  // 733 token.
+  const llm = readFileSync(
+    new URL("../src/lib/server/assistente-llm.ts", import.meta.url),
+    "utf8",
+  );
+  const m = llm.match(/max_tokens:\s*(\d+)/);
+  assert.ok(m, "manca `max_tokens`");
+  assert.ok(
+    Number(m[1]) >= 1500,
+    `max_tokens e' ${m[1]}: sotto i 1500 un modello che ragiona non arriva alla risposta`,
+  );
+  // E la risposta vuota con stato 200 deve lasciare una traccia, altrimenti e'
+  // indistinguibile da un'astensione voluta.
+  assert.match(llm, /risposta vuota/);
+  assert.match(llm, /finish_reason/);
+});
+
 test("⚠️ `after` si importa STATICAMENTE, o su Vercel la bozza non nasce", () => {
   // Il difetto che questa prova tiene fermo l'ho scritto io l'8/8 e trovato
   // rileggendo: `await import("next/server")` fa slittare la chiamata di un

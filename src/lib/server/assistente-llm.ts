@@ -142,7 +142,15 @@ export const chiediAlModello = async (
           // prevedibile e ripetibile: la fantasia qui dentro si chiama
           // «inventarsi una funzione che non esiste».
           temperature: 0.2,
-          max_tokens: 600,
+          // ⚠️ NON 600, ed e' misurato l'8/8 contro Ollama, non stimato.
+          // I modelli che ragionano scrivono il ragionamento in un campo a
+          // parte (`reasoning`) ma lo pagano con lo STESSO budget: su gemma4
+          // il pensiero era 2.434 caratteri, e con 600 il conto finiva prima
+          // di arrivare alla risposta — `finish_reason: "length"`, HTTP 200,
+          // e **contenuto vuoto**. Cioe' tredici secondi e nessuna bozza,
+          // senza niente da leggere. Con spazio a sufficienza la stessa
+          // domanda produce una risposta giusta in 733 token.
+          max_tokens: 2000,
         }),
       });
       if (!risposta.ok) {
@@ -161,6 +169,18 @@ export const chiediAlModello = async (
       const dati = await risposta.json();
       const testo: string | undefined = dati?.choices?.[0]?.message?.content;
       if (testo && testo.trim()) return { testo: testo.trim(), modello };
+      // ⚠️ QUI CI SI CASCA: `200` con contenuto VUOTO. Il controllo qui sopra
+      // guarda `risposta.ok`, che in questo caso e' vero — quindi senza questa
+      // riga il giro finisce in silenzio e chi guarda vede solo «nessuna
+      // bozza», indistinguibile da «il modello si e' astenuto». Succede
+      // davvero: l'8/8 con `max_tokens` basso il motivo era `length`, cioe' lo
+      // spazio finito nel ragionamento. Il motivo si scrive, sempre.
+      console.error(
+        "[assistente] risposta vuota",
+        modello,
+        "motivo:",
+        dati?.choices?.[0]?.finish_reason ?? "sconosciuto",
+      );
     } catch {
       // Il modello successivo. Se erano tutti, si torna `null` piu' sotto.
     }

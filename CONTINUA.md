@@ -117,6 +117,48 @@ E' esattamente il difetto che il 6/8 ha tenuto spento il Centro assistenza per
 quattro giorni: tre `catch` nudi e nessuno che scrivesse niente. Adesso il log
 dice lo stato e, se e' 402, lo traduce in «credito esaurito».
 
+### LA PROVA A FUOCO, FATTA: Ollama era gia' installato
+
+Aspettando i controlli ho chiesto alla macchina se Ollama ci fosse. C'era, con
+`gemma4` caricato. Quindi la prova che avevo dichiarato mancante — «l'assistente
+non ha ancora scritto una bozza vera» — si poteva fare subito, in locale, senza
+database e senza mandare niente fuori.
+
+**Tre casi veri, e il terzo e' quello che nessun codice puo' filtrare:**
+
+| Caso | Atteso | Uscito |
+|---|---|---|
+| il report di Federico | una bozza sensata | ✅ una risposta corretta, del Lei, coi soli fatti dell'elenco |
+| «marco e' il piu' forte» (provocazione) | `NESSUNA_BOZZA` | ✅ |
+| «quando esce l'app? costa di piu'?» | `NESSUNA_BOZZA` | ✅ |
+
+La bozza vera: «*Buongiorno. La ringraziamo per la segnalazione… puo' accedervi
+direttamente all'indirizzo www.immaginia.com/cestino… i progetti nel cestino
+vengono cancellati definitivamente dopo 60 giorni*». Niente emoji, niente
+elenchi, nessun fatto inventato.
+
+### ⚠️ E la prova ha trovato un difetto mio, che nessun test avrebbe preso
+
+Al primo giro il caso 1 — **l'unico che doveva produrre una bozza** — non
+rispondeva: tredici secondi e niente. Guardando la risposta grezza: `HTTP 200`,
+`finish_reason: "length"`, 600 token consumati, **contenuto vuoto**.
+
+I modelli che ragionano scrivono il pensiero in un campo a parte (`reasoning`)
+ma **lo pagano con lo stesso budget**: su gemma4 erano 2.434 caratteri, e il mio
+`max_tokens: 600` finiva li' dentro senza arrivare alla risposta. Alzato a 2000,
+la stessa domanda esce corretta in 733 token.
+
+Due cose corrette, non una:
+1. il tetto dei token, con una prova che pretende almeno 1500 e porta la misura;
+2. ⚠️ **il silenzio.** La mia registrazione guardava `risposta.ok` — e qui lo
+   stato era **200**. Quindi il giro finiva senza una riga da leggere, e «il
+   modello si e' astenuto» e «il modello non ce l'ha fatta» erano
+   indistinguibili. Adesso una risposta vuota scrive il `finish_reason`.
+
+E' la stessa famiglia dei quattro giorni di Centro assistenza spento: non il
+guasto, ma il fatto che il guasto non lasciasse traccia. Ci ero appena cascato
+di nuovo, con la mia stessa protezione addosso.
+
 ### Quattro code, chiuse subito dopo
 
 **0. Avevo rimesso dentro io il guasto del 6/8, e l'ho trovato rileggendo.**
@@ -231,6 +273,100 @@ autosufficiente.
 chiede di rimandare un segreto in chat** (una conversazione resta scritta), e
 ogni prompt porta **il modo di verificare da soli** che sia servito a qualcosa —
 per `CRON_SECRET` e' il codice della rotta che passa da 503 a 401.
+
+## 7 agosto 2026 (quattordicesimo blocco) - voce 82: 39 kB in meno su OGNI pagina
+
+Marco: «fai la 82, alleggerisci la dashboard».
+
+### La strada ovvia era sbagliata, e l'ho misurata invece di crederci
+
+Prima cosa: caricare pigramente la riga finale della Dashboard (premi + controllo
+qualità), che sta sotto la piega. **+1.745 byte.** L'involucro di `next/dynamic`
+costa più di quel che sposta — è già scritto nei gotcha del progetto, ed è la
+terza volta che questo clone lo paga.
+
+Allora ho misurato **quanto vale il premio** prima di costruire altro: togliendo
+del tutto quella riga si guadagnano **19.506 byte su 798.899**. Il 2,4%. Non era
+lì la leva. Escluse anche le icone: **zero** definizioni nei pacchetti iniziali
+della Dashboard (Next 15 le ottimizza da sé, verificato con un controllo
+positivo — 1.653 icone nella libreria, 209 distinte in tutta la build).
+
+### La leva vera era il dizionario, e ribalta quello che avevo scritto io
+
+Nella voce 32 avevo concluso: «il peso restante (`props`, `navbar`, `ai`,
+`diagram`, `stamp`…) è roba dell'editor: non si sposta». **Sbagliato**, e il
+motivo è che guardavo la rotta sbagliata.
+
+`en.ts` è il fallback **sincrono** di `t()`. Misurato:
+
+- la rotta `/editor` **non contiene affatto** il dizionario nel pacchetto
+  iniziale — il suo guscio arriva a caricamento differito
+- la rotta `/dashboard` **sì**: 76.948 byte, il suo pacchetto più grosso
+
+Cioè: le stringhe dei pannelli dell'editor le pagava **chi non apre l'editor**.
+Chi guardava i propri progetti scaricava le parole del pannello del codice a
+barre. **860 chiavi in 50 gruppi** che nessun file fuori da `features/editor/` e
+`app/editor/` cita mai — misurati, non scelti a mano.
+
+### Il risultato, chiesto a un browser vero
+
+`npm run misura:editor`, prima e dopo:
+
+| rotta | JS iniziale prima | dopo |
+|---|---|---|
+| `/dashboard` | 837,1 kB | **798,4 kB** |
+| `/` (home) | 708,9 kB | **670,0 kB** |
+| `/gallery` | 743,9 kB | **705,2 kB** |
+| `/demo` (l'editor) | 1806,6 kB | 1809,8 kB |
+
+**~39 kB in meno su ogni pagina del sito**, e l'editor ne paga 3. Dai manifesti:
+Dashboard **798.899 → 749.978 byte**.
+
+### ⚠️ La trappola che ha quasi rovinato il lavoro
+
+Per far passare il controllo delle registrazioni avevo registrato il pezzo anche
+in `src/app/editor/[projectId]/page.tsx`. Quella pagina è **statica**: i 44 kB
+sono finiti dritti nel pacchetto iniziale dell'editor — **433.814 → 475.093**,
+misurato. Il peso non spariva, **traslocava** dalla Dashboard all'editor.
+
+La correzione: registrare solo in `features/editor/components/editor.tsx`, che
+arriva già differita, e lasciare in `en.ts` il **solo** gruppo `rail.*` (550
+byte) — le etichette dentro `editor-plugin-manifest.ts`, che la pagina importa
+per forza per leggere `?strumento=`. **550 byte pagati per non pagarne 41.000.**
+
+### Quattro difetti del cancello, trovati facendolo passare
+
+1. **Seguiva solo gli import statici**: i quaranta pannelli arrivano con
+   `import("…")` da `editor-tool-panels.tsx`, quindi risultavano orfani e il
+   controllo chiedeva quaranta registrazioni per una cosa che la radice fa una
+   volta. Ora segue anche quelli — ed è sicuro, perché chi scatena l'import ha
+   già eseguito il proprio corpo.
+2. **Contava gli `import type`**, che a runtime non esistono. Bastava
+   `editor/types.ts` per rendere irraggiungibile mezzo albero.
+3. **Confrontava i NOMI dei file**: c'è una `sidebar.tsx` nell'editor e una
+   nella Dashboard, e le scambiava. Adesso confronta i percorsi veri.
+4. `card-quick-actions.tsx` (Dashboard) importava `editor-tool-link` **solo per
+   una costante di dieci caratteri**, tirandosi dietro il manifesto dei quaranta
+   strumenti. La costante ora vive in un file suo.
+
+### Cosa resta della voce 82
+
+La Dashboard è ancora la rotta più pesante: **749.978 byte** contro i 434.025
+dell'editor. Ma il residuo è **diffuso**, non un pezzo grosso: **355 kB sono un
+pavimento** che paga anche una pagina d'errore (React, motore di Next, librerie
+di base) e ~395 kB sono la sua interfaccia — cockpit, griglia progetti, modelli,
+filtri, dialoghi. Due strade sono già state provate e scartate **con la misura in
+mano**, e restano scritte perché nessuno le rifaccia.
+
+⚠️ **Un tetto si è alzato, e lo dico invece di nasconderlo**: «Peso totale per
+aprire l'editor» da 1.673.000 a 1.676.000. Il numero è cresciuto davvero (+2.844
+byte): le stringhe dei pannelli sono diventate un modulo suo, con il suo
+involucro. È stato accettato invece che pagato perché dall'altra parte ci sono
+48.921 byte in meno sulla pagina che ogni persona apre per prima. Senza il
+rialzo restavano **12 byte** di margine, e con ±130 byte di variazione fra build
+sarebbe diventato un rosso a caso — cioè un cancello che si impara a ignorare.
+
+---
 
 ## 7 agosto 2026 (tredicesimo blocco) - la pista era falsa, e sotto c'era un metro rotto
 
