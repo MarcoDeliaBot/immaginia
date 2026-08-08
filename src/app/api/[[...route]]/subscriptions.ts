@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
-import { risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
+import { fasciaDaPriceIdIn, risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import { postiPromo } from "@/lib/server/promo";
 
 import {
@@ -365,6 +365,40 @@ const app = new Hono()
             createdAt: new Date(),
             updatedAt: new Date(),
           });
+
+        // ── ⚠️ IL POSTO FRA I PRIMI 500 SI ASSEGNA QUI, E NON PRIMA ──────────
+        // Qui, perché è l'unico momento in cui il pagamento è avvenuto
+        // davvero: al checkout si sa solo che qualcuno ha aperto una pagina di
+        // Stripe, e assegnare lì vorrebbe dire bruciare i posti a 5,90 con dei
+        // carrelli abbandonati.
+        //
+        // ⚠️ E la fascia si legge dal **prezzo davvero pagato**, non dai
+        // metadati che abbiamo scritto noi al checkout. I metadati dicono cosa
+        // *volevamo* far pagare; il prezzo dice cosa la carta ha pagato, e
+        // fra i due l'unico che conta è il secondo.
+        //
+        // In un `try` suo, come il premio: se la tabella non esiste ancora
+        // (migrazione v42 non eseguita), il pagamento deve registrarsi lo
+        // stesso. Perdere un abbonamento incassato per un posto in una
+        // classifica è il baratto sbagliato — e il posto si recupera a mano,
+        // l'abbonamento no.
+        try {
+          const fascia = fasciaDaPriceIdIn(
+            process.env,
+            subscription.items.data[0].price.id,
+          );
+          if (fascia?.fase === "primi500") {
+            const { assegnaPosto } = await import("@/lib/server/posti-promo");
+            const posto = await assegnaPosto(session.metadata.userId, subscription.id);
+            if (posto) {
+              console.log(
+                `[promo] posto ${posto.numero} ${posto.nuovo ? "assegnato" : "gia' suo"}`,
+              );
+            }
+          }
+        } catch (e) {
+          console.error("[promo] posto non assegnato", e);
+        }
 
         // ── IL PREMIO MATURA QUI (30/7, punto 1) ──
         // E' l'unico momento che non si puo' simulare creando account: chi ha

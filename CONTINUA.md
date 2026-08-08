@@ -19,6 +19,85 @@
 
 ---
 
+## 8 agosto 2026 (tredicesimo blocco) - blocco 4, terza parte: i 500 posti, uno per uno
+
+La correzione al mandato dice: «il posto va assegnato **in modo atomico** alla
+prima attivazione pagata; il contatore non diminuisce mai; un posto per cliente
+pagante a prescindere dalla periodicità; la disponibilità la decide il server,
+mai il browser». Oggi non esisteva niente di tutto questo: c'era un **conteggio
+in cache**, cioè una previsione.
+
+### ⚠️ E il conteggio era anche sbagliato, in un modo che nessuno aveva notato
+
+`SELECT COUNT(*) FROM "subscription"`. Con **un** prezzo era esatto. Con otto
+non lo è più:
+
+- **chi compra l'Ultra brucia un posto della promozione del Pro** — e così chi
+  entra a prezzo pieno. La promessa è «i primi 500 clienti **Pro a 5,90**», non
+  «i primi 500 clienti»;
+- quella tabella non ha un vincolo di unicità, quindi una riga doppia rubava un
+  posto a qualcuno che avrebbe pagato.
+
+Adesso i posti hanno una tabella loro (`posto_promo`, migrazione v42), e il
+numero **lo dà Postgres** con una sequenza. Calcolarlo noi con un `MAX + 1`
+sarebbe una corsa: due pagamenti nello stesso istante leggerebbero lo stesso
+massimo e scriverebbero lo stesso numero. La serializzazione può stare in un
+posto solo, ed è il database.
+
+L'unicità è sull'**utente**, non sull'abbonamento: un posto per cliente pagante,
+qualunque periodicità scelga. E `ON CONFLICT DO NOTHING` rende l'assegnazione
+ripetibile, che serve perché il webhook può essere consegnato più volte.
+
+⚠️ **Il contatore legge il MASSIMO, non il conteggio.** Sono uguali finché
+nessuno cancella niente — e nessuno deve cancellare niente — ma se un giorno
+succedesse, il conteggio farebbe **risalire** il numero e permetterebbe a
+qualcuno di rientrare a 5,90 dopo essere uscito. Il massimo di una sequenza non
+torna indietro nemmeno allora.
+
+### Dove si assegna, e la conseguenza che va detta
+
+Nel **webhook**, cioè quando il pagamento è avvenuto davvero. Al checkout si sa
+solo che qualcuno ha aperto una pagina di Stripe: può abbandonare il carrello, la
+carta può essere rifiutata, e l'indirizzo di ritorno lo può aprire chiunque
+scrivendolo a mano. Assegnare lì vorrebbe dire bruciare i posti a 5,90 con
+carrelli mai conclusi.
+
+E la fascia si legge dal **prezzo davvero pagato**, non dai metadati che
+abbiamo scritto noi al checkout: i metadati dicono cosa *volevamo* far pagare, il
+prezzo dice cosa la carta ha pagato.
+
+⚠️ **Conseguenza: si può sforare, di poco.** Fra il checkout e il pagamento passa
+del tempo, e il prezzo è già fissato. Se due persone arrivano alla cassa quando
+resta un posto, pagano entrambe 5,90 e prendono il 500° e il 501°. **È voluto**:
+l'alternativa sarebbe negare il prezzo a qualcuno che l'ha già pagato, e non si
+può — la carta è stata addebitata. Fra «regalare qualche posto in più» e
+«incassare a un prezzo e poi dire di no», la prima non danneggia nessuno. Da 501
+in poi il contatore dice zero e la vetrina passa al prezzo pieno da sola.
+
+### ⚠️ Un cancello che passava per il motivo sbagliato, trovato collaudando
+
+Quattro controlli nuovi, e al collaudo **uno è rimasto verde** col difetto
+rimesso. Non era il controllo: era la mia sostituzione, che aveva colpito il
+**commento** — il file spiega a parole perché serve `ON CONFLICT`, e quella
+frase viene prima del codice.
+
+Ma la stessa cosa valeva per il cancello: cercando nel sorgente grezzo si
+accontentava della spiegazione. Corretto con `soloCodice`, e ricollaudato. È la
+terza volta in questa sessione che lo stesso errore si presenta con una faccia
+diversa — cercare una stringa in un file che *parla* di quella stringa.
+
+### 🔑 Sempre la stessa cosa per Marco, dopo il deploy
+
+**/admin** → **«Esegui la migrazione»**. Nell'elenco `tables` devono comparire
+`stripe_evento` **e** `posto_promo`.
+
+⚠️ **E una nota sulla transizione**: il contatore riparte da zero, perché i posti
+non erano registrati da nessuna parte prima d'ora. È corretto — finora nessuno
+ha potuto comprare alla tariffa promozionale, dato che la vetrina la nasconde
+finché i pagamenti sono spenti — ma va saputo prima e non scoperto dopo.
+
+---
+
 ## 8 agosto 2026 (dodicesimo blocco) - blocco 4, seconda parte: il webhook non si ripete
 
 Stripe **ritenta**, e può consegnare anche in parallelo alla prima volta. Fino a

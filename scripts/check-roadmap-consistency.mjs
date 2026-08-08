@@ -2343,9 +2343,46 @@ check(
 // IL CONTATORE DEI POSTI E' VERO E IN CACHE: un numero inventato e' una bugia a
 // scoppio ritardato, e una lettura per visitatore e' la quota Neon del 26/7.
 const promoSrv = read("src/lib/server/promo.ts");
+// ⚠️ RISCRITTO L'8/8 (blocco 4). Prima pretendeva la query letterale
+// `COUNT(*) FROM "subscription"`: descriveva una stesura, e quella stesura era
+// diventata SBAGLIATA. Con otto prezzi, contare gli abbonamenti vuol dire che
+// chi compra l'Ultra brucia un posto della promozione del Pro — e cosi' chi
+// entra a prezzo pieno. La promessa e' «i primi 500 clienti Pro a 5,90».
+const postiSrv = read("src/lib/server/posti-promo.ts");
 check(
-  /cachedPublicRead\(/.test(promoSrv) && /COUNT\(\*\)::int AS "tot" FROM "subscription"/.test(promoSrv),
-  "i posti in promozione si contano davvero, e in cache",
+  /cachedPublicRead\(/.test(promoSrv) && /postiOccupati\(\)/.test(promoSrv),
+  "i posti in promozione si contano dalla loro tabella, e in cache",
+);
+check(
+  !/FROM "subscription"/.test(soloCodice(promoSrv)),
+  "e non si contano piu' gli abbonamenti, che includono Ultra e prezzo pieno",
+);
+// ⚠️ IL NUMERO LO DA' POSTGRES. Calcolarlo con un `MAX + 1` nel nostro codice
+// sarebbe una corsa: due pagamenti nello stesso istante leggerebbero lo stesso
+// massimo. La serializzazione deve stare nel database.
+// ⚠️ `soloCodice`, e non e' pignoleria: il file SPIEGA in un commento perche'
+// serve `ON CONFLICT`, quindi cercarlo nel sorgente grezzo pesca la spiegazione
+// e resta verde anche se la riga vera sparisce. Trovato collaudando: il terzo
+// dei quattro controlli passava per il motivo sbagliato.
+check(
+  /"numero" serial PRIMARY KEY/.test(soloCodice(read("src/lib/server/admin-migrations.ts"))) &&
+    /ON CONFLICT \("userId"\) DO NOTHING/.test(soloCodice(postiSrv)),
+  "il posto lo numera il database, e assegnarlo due volte non ne consuma due",
+);
+// ⚠️ IL CONTATORE NON TORNA MAI INDIETRO. Col conteggio delle righe, cancellarne
+// una farebbe risalire il numero e permetterebbe di rientrare a 5,90 dopo
+// essere usciti. Il massimo di una sequenza non torna indietro nemmeno allora.
+check(
+  /MAX\("numero"\)/.test(postiSrv) && !/COUNT\(\*\)/.test(soloCodice(postiSrv)),
+  "il contatore dei posti usa il massimo, non il conteggio: non risale mai",
+);
+// ⚠️ IL POSTO SI ASSEGNA AL PAGAMENTO, NON AL CHECKOUT: al checkout si sa solo
+// che qualcuno ha aperto una pagina di Stripe, e i carrelli abbandonati
+// brucerebbero i posti a 5,90.
+check(
+  /assegnaPosto\(session\.metadata\.userId/.test(abbonamenti) &&
+    !/assegnaPosto/.test(soloCodice(abbonamenti).split("/webhook")[0]),
+  "il posto si assegna nel webhook, non al checkout",
 );
 // IL PAYWALL DICE IL PREZZO, e lo LEGGE invece di ricopiarlo.
 const modale = read("src/features/subscriptions/components/subscription-modal.tsx");

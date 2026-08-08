@@ -74,6 +74,7 @@ export const MIGRATED_TABLES = [
   "immagine_generata",
   "mcp_idempotenza",
   "stripe_evento",
+  "posto_promo",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -758,6 +759,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v39();
   await v40();
   await v41();
+  await v42();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1331,5 +1333,49 @@ const v41 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "stripe_evento_soggetto_idx"
     ON "stripe_evento" ("soggetto", "creatoIl")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v42 — I 500 POSTI IN PROMOZIONE, UNO PER UNO (8/8, blocco 4)
+//
+// ── PERCHE' NON BASTAVA CONTARE GLI ABBONAMENTI ──
+// Fino a oggi «quanti dei 500 posti restano» si rispondeva con
+// `SELECT COUNT(*) FROM "subscription"`. Con un prezzo solo era esatto. Con otto
+// prezzi non lo e' piu': **chi compra l'Ultra brucerebbe un posto della
+// promozione del Pro**, e cosi' chi entra a prezzo pieno. La promessa e' «i
+// primi 500 clienti Pro a 5,90», non «i primi 500 clienti».
+//
+// E c'era un secondo difetto sotto: quella tabella non ha un vincolo di
+// unicita', quindi una riga doppia — un ritentativo di Stripe, un riabbonamento
+// — rubava un posto a qualcuno che avrebbe pagato.
+//
+// ── PERCHE' `serial` E NON UN CONTEGGIO ──
+// Il numero del posto lo assegna Postgres. Calcolarlo noi con un
+// `MAX(numero) + 1` sarebbe una corsa: due pagamenti nello stesso istante
+// leggerebbero lo stesso massimo. Con una sequenza la serializzazione e' del
+// database, che e' l'unico posto dove puo' stare.
+//
+// ── ⚠️ E IL CONTATORE NON TORNA MAI INDIETRO ──
+// Le righe non si cancellano MAI, nemmeno quando qualcuno disdice: e' una
+// richiesta esplicita di Marco. Chi ha preso il prezzo di lancio ha occupato un
+// posto, e se disdicendo lo liberasse il numero risalirebbe — cosa che nessuno
+// capirebbe, e che permetterebbe di rientrare a 5,90 dopo essere usciti. La
+// disdetta fa perdere il prezzo, non restituisce il posto.
+//
+// ── L'UNICITA' E' SULL'UTENTE ──
+// Un posto per cliente pagante, qualunque periodicita' scelga: e' scritto nella
+// correzione al mandato. `ON CONFLICT ("userId") DO NOTHING` rende
+// l'assegnazione ripetibile senza doppioni, che serve perche' il webhook puo'
+// essere consegnato piu' volte.
+// ─────────────────────────────────────────────────────────────────────────────
+const v42 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "posto_promo" (
+      "numero" serial PRIMARY KEY,
+      "userId" text NOT NULL UNIQUE,
+      "subscriptionId" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
   `);
 };
