@@ -154,6 +154,50 @@ try {
   const spento = await leggi();
   check(!spento.haPath, "intensità a zero: il testo torna dritto");
 
+  // ── 5 · LE OMBRE A BLOCCO E 3D (voce 62, 8/8) ────────────────────────────
+  // ⚠️ Un'ombra si prova CONTANDO L'INCHIOSTRO, non leggendo una proprietà.
+  // Queste due non passano da `fabric.Shadow`: sono copie della scritta
+  // disegnate sotto, quindi «l'oggetto ha un'ombra» sarebbe falso e verde
+  // insieme. Si misurano i pixel scuri sul canvas: con l'ombra devono essere
+  // di più, e col 3D più che col blocco — sedici copie contro una.
+  await p.evaluate(() => {
+    const ed = window.__ed;
+    const c = ed.canvas;
+    c.getObjects().filter((o) => o.type === "textbox").forEach((o) => c.remove(o));
+    ed.addText("BLOCCO", { fontSize: 72 });
+    const t = c.getObjects().filter((o) => o.type === "textbox").pop();
+    c.setActiveObject(t);
+    c.requestRenderAll();
+  });
+  await p.waitForTimeout(500);
+
+  const inchiostro = async (effetto) => {
+    await p.evaluate((e) => window.__ed.setTextEffect(e), effetto);
+    await p.waitForTimeout(700);
+    return p.evaluate(() => {
+      const el = document.querySelector("canvas");
+      const ctx = el.getContext("2d");
+      const d = ctx.getImageData(0, 0, el.width, el.height).data;
+      let scuri = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] > 200 && d[i] < 200 && d[i + 1] < 200 && d[i + 2] < 200) scuri++;
+      }
+      return scuri;
+    });
+  };
+
+  const senza = await inchiostro("none");
+  const blocco = await inchiostro("blocco");
+  const rilievo = await inchiostro("rilievo");
+  check(blocco > senza, `«Block» aggiunge inchiostro sullo schermo (${senza} → ${blocco})`);
+  check(rilievo > blocco, `«3D» estrude più del blocco (${blocco} → ${rilievo})`);
+  // e si tolgono: un effetto che non si leva è una trappola
+  const tolto = await inchiostro("none");
+  check(
+    Math.abs(tolto - senza) < senza * 0.05,
+    `tornando a «Nessuno» l'inchiostro torna com'era (${senza} → ${tolto})`,
+  );
+
   await p.screenshot({ path: "e2e/_forme-testo.png" });
   console.log("screenshot: e2e/_forme-testo.png");
 } catch (e) {

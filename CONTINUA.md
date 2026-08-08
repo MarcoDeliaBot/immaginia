@@ -19,6 +19,60 @@
 
 ---
 
+## 8 agosto 2026 (settimo blocco) - voce 62: le ombre a blocco e 3D
+
+Marco: «procedi con le ombre a blocco e 3D».
+
+**Perché erano economiche, come avevo scritto**: il meccanismo esisteva già per
+«eco» e «glitch» — `_render` è sovrascritto una volta sola sul prototipo di
+`Textbox`, e disegna copie sfalsate prima dell'originale. Le due ombre nuove
+sono la stessa idea con altri numeri: **una** copia per il blocco, **sedici**
+molto ravvicinate per il 3D — ed è la vicinanza che rende la parete continua
+invece di una scaletta.
+
+⚠️ **`fabric.Shadow` non serviva e non poteva bastare**: sfoca o non sfoca, ma
+resta **una copia sola**. Un'estrusione ne vuole molte, e questa è la ragione
+per cui l'effetto non passa dalla proprietà `shadow` dell'oggetto.
+
+⚠️ **Il riempimento si cambia e si rimette dentro un `finally`.** `_render`
+legge `this.fill` mentre disegna: è l'unico punto in cui si può colorare
+l'ombra senza toccare l'oggetto per davvero. Se qualcosa lanciasse a metà, il
+testo resterebbe del colore dell'ombra — quindi il ripristino non sta in fondo
+alla funzione, sta in un `finally`.
+
+⚠️ **Etichette non tradotte: «Block» e «3D».** Come Lift, Neon, Splice e
+Glitch, che erano già così: sono nomi propri di effetti tipografici. Due chiavi
+nuove sarebbero costate trentadue dizionari per due parole che nessuno
+tradurrebbe.
+
+### La prova conta l'INCHIOSTRO, non una proprietà
+
+Un'ombra fatta di copie disegnate non compare da nessuna parte
+nell'oggetto: chiedere «ha un'ombra?» darebbe **falso** mentre lo schermo la
+mostra, e viceversa un giorno potrebbe dare vero senza che si veda niente. La
+prova conta i pixel scuri sul canvas:
+
+| | pixel scuri |
+|---|---|
+| senza effetto | 1206 |
+| **Block** | **1929** |
+| **3D** | **2876** |
+| tornati a «Nessuno» | 1175 |
+
+Il terzo controllo è quello che chiude il giro: un effetto che non si toglie è
+una trappola, come lo sfondo bloccato senza «togli la foto» (voce 84).
+
+⚠️ E i due effetti sono entrati in `needsUncachedRender`, insieme a eco e
+glitch: disegnano **fuori** dal riquadro che Fabric ritaglia per la cache.
+Dimenticarli lì non darebbe un errore — darebbe un'ombra tagliata a metà, che
+si nota solo guardando.
+
+**Guardato anche con gli occhi**, non solo contato: «POSTER» in arancione con
+l'estrusione scura in basso a destra, parete piena e continua.
+
+**Verifiche**: typecheck e lint puliti · unitari 2111/2111 · prova in browser
+**26 controlli** · budget verdi, tetto non toccato.
+
 ## 8 agosto 2026 (sesto blocco) - voce 62: le forme del testo, e due difetti vecchi che stavano sotto
 
 Marco: «vai, parti dalla voce 62».

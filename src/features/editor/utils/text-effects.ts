@@ -18,7 +18,9 @@ export type TextEffect =
   | "sfondo"
   | "gradiente"
   | "eco"
-  | "glitch";
+  | "glitch"
+  | "blocco"
+  | "rilievo";
 
 export const TEXT_EFFECTS: { value: TextEffect; label: string }[] = [
   { value: "none", label: "Nessuno" },
@@ -31,6 +33,12 @@ export const TEXT_EFFECTS: { value: TextEffect; label: string }[] = [
   { value: "gradiente", label: "Gradiente" },
   { value: "eco", label: "Eco" },
   { value: "glitch", label: "Glitch" },
+  // ⚠️ Etichette NON tradotte, come Lift/Neon/Splice/Glitch qui sopra: sono
+  // nomi propri di effetti tipografici, si dicono così in ogni lingua. Una
+  // chiave nuova costerebbe trentadue dizionari per due parole che nessuno
+  // tradurrebbe comunque.
+  { value: "blocco", label: "Block" },
+  { value: "rilievo", label: "3D" },
 ];
 
 // ── Eco / Glitch (#67): Fabric ha UNA sola shadow per oggetto, non basta per
@@ -41,6 +49,9 @@ export const TEXT_EFFECTS: { value: TextEffect; label: string }[] = [
 // l'originale nitido sopra. Attivo per QUALSIASI Textbox, anche dopo un
 // caricamento da JSON, perché legge `textEffect` (già serializzato) invece
 // di dipendere da un hook per-istanza che si perderebbe al reload.
+/** Il colore delle copie che formano blocco ed estrusione. */
+const OMBRA_PIENA = "#1A1533";
+
 let __textFxReady = false;
 function setupTextFxRender() {
   if (__textFxReady || typeof window === "undefined") return;
@@ -65,6 +76,42 @@ function setupTextFxRender() {
         ctx.translate(dx * i, dy * i);
         orig.call(this, ctx);
         ctx.restore();
+      }
+      orig.call(this, ctx);
+      return;
+    }
+
+    // ── OMBRA A BLOCCO E 3D (voce 62, 8/8) ──
+    // Kittl le ha, noi avevamo solo ombre sfocate. La differenza non è
+    // estetica: un'ombra a blocco è **piena e netta**, ed è ciò che dà a un
+    // poster l'aria stampata. `fabric.Shadow` non serve — sfoca o non sfoca,
+    // ma resta UNA copia sola, e un'estrusione ne vuole molte.
+    //
+    // Si disegna la stessa scritta più volte, spostandola di poco, con il
+    // colore dell'ombra; poi l'originale sopra. Il numero di copie è ciò che
+    // separa le due: **una** per il blocco, **molte e vicine** per il 3D, che
+    // è quello che rende la parete continua invece di una scaletta.
+    //
+    // ⚠️ Si cambia `this.fill` per il tempo delle copie e lo si rimette:
+    // `_render` legge il riempimento mentre disegna, quindi è il solo punto in
+    // cui si può colorare l'ombra senza toccare l'oggetto per davvero. Se
+    // qualcosa lanciasse in mezzo, il testo resterebbe del colore dell'ombra:
+    // per questo il ripristino sta in un `finally`.
+    if (effect === "blocco" || effect === "rilievo") {
+      const copie = effect === "blocco" ? 1 : 16;
+      const passo = fontSize * (effect === "blocco" ? 0.085 : 0.011);
+      const fillVero = this.fill;
+      try {
+        this.fill = OMBRA_PIENA;
+        for (let i = copie; i >= 1; i--) {
+          ctx.save();
+          ctx.globalAlpha = baseAlpha;
+          ctx.translate(passo * i, passo * i);
+          orig.call(this, ctx);
+          ctx.restore();
+        }
+      } finally {
+        this.fill = fillVero;
       }
       orig.call(this, ctx);
       return;
@@ -112,7 +159,17 @@ setupTextFxRender();
 const needsUncachedRender = (o: fabric.Object): boolean => {
   const effect = (o as any).textEffect as TextEffect | undefined;
   const curve = (o as any).curve as number | undefined;
-  return effect === "eco" || effect === "glitch" || !!curve;
+  // ⚠️ Blocco e rilievo entrano in questo elenco per la stessa ragione di
+  // eco e glitch: disegnano copie FUORI dal riquadro che Fabric ritaglia per
+  // la cache. Dimenticarli qui non darebbe un errore — darebbe un'ombra
+  // tagliata a metà, che si nota solo guardando.
+  return (
+    effect === "eco" ||
+    effect === "glitch" ||
+    effect === "blocco" ||
+    effect === "rilievo" ||
+    !!curve
+  );
 };
 
 const baseFill = (o: fabric.Object): string => {
@@ -212,6 +269,8 @@ export const applyTextEffect = (o: fabric.Object, effect: TextEffect) => {
       break;
     case "eco":
     case "glitch":
+    case "blocco":
+    case "rilievo":
       // il disegno vero e proprio (copie sfalsate) lo fa _render, patchato
       // una volta sola sul prototipo in setupTextFxRender(); qui basta aver
       // salvato textEffect e aver azzerato shadow/stroke/fill sopra.

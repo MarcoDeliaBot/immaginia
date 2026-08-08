@@ -891,7 +891,7 @@ export const PropertiesPanel = ({
                         : "hover:border-primary/50",
                     )}
                   >
-                    {["lift","neon","splice","glitch"].includes(e.value) ? e.label : t(`effects.${e.value}` as Parameters<typeof t>[0])}
+                    {["lift","neon","splice","glitch","blocco","rilievo"].includes(e.value) ? e.label : t(`effects.${e.value}` as Parameters<typeof t>[0])}
                   </button>
                 ))}
               </div>
