@@ -108,7 +108,7 @@ export const AdminProjectThumbnail = ({
     <div
       ref={containerRef}
       data-testid={`admin-project-thumbnail-${id}`}
-      className="relative flex h-36 w-full items-center justify-center overflow-hidden bg-slate-100"
+      className="relative flex h-36 w-full items-center justify-center overflow-hidden bg-adm-surface-2"
       style={{ aspectRatio: `${width} / ${height}` }}
     >
       {image ? (
@@ -121,13 +121,13 @@ export const AdminProjectThumbnail = ({
           className="object-contain"
         />
       ) : failed ? (
-        <div className="flex flex-col items-center gap-1 text-slate-400">
+        <div className="flex flex-col items-center gap-1 text-adm-muted">
           <ImageIcon className="size-7" />
           <span className="text-[13px]">Anteprima non disponibile</span>
         </div>
       ) : (
         <LoaderCircle
-          className="size-6 animate-spin text-violet-500"
+          className="size-6 animate-spin text-adm-accento-testo"
           aria-label="Caricamento anteprima"
         />
       )}

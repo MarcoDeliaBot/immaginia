@@ -49,9 +49,9 @@ interface AbuseResponse {
 }
 
 const LEVEL_STYLE: Record<AbuseLevel, string> = {
-  suspect: "border-red-300 bg-red-50 text-red-800",
-  watch: "border-amber-300 bg-amber-50 text-amber-900",
-  ok: "border-slate-200 bg-slate-50 text-slate-700",
+  suspect: "border-adm-guasto-bordo bg-adm-guasto-soft text-adm-guasto",
+  watch: "border-adm-allerta-bordo bg-adm-allerta-soft text-adm-allerta",
+  ok: "border-adm-bordo bg-adm-surface-2 text-adm-muted",
 };
 
 const LEVEL_LABEL: Record<AbuseLevel, string> = {
@@ -187,7 +187,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
     >
       <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-1">
-        <p className="max-w-prose text-[14px] text-muted-foreground">
+        <p className="max-w-prose text-[14px] text-adm-muted">
           Dal 31/7 si può limitare davvero un account: ogni azione si annulla e
           resta scritto chi l&apos;ha presa.
         </p>
@@ -195,7 +195,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
           type="button"
           data-testid="abuse-refresh"
           onClick={() => void load()}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-[14px] font-medium transition hover:bg-slate-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 text-[14px] font-medium transition hover:bg-adm-surface-2"
         >
           <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
           Aggiorna
@@ -205,39 +205,39 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
       {data?.rateLimit && (
         <p
           data-testid="abuse-rate-limit"
-          className="flex flex-wrap items-center gap-2 rounded-xl border bg-slate-50 px-4 py-3 text-[14px] text-slate-700"
+          className="flex flex-wrap items-center gap-2 rounded-xl border bg-adm-surface-2 px-4 py-3 text-[14px] text-adm-muted"
         >
-          <Gauge className="size-4 text-slate-500" aria-hidden="true" />
+          <Gauge className="size-4 text-adm-muted" aria-hidden="true" />
           <span>
             Limitatore: <b>{data.rateLimit.store}</b>
             {data.rateLimit.distributed ? " (condiviso)" : " (per istanza)"}
           </span>
-          <span className="text-muted-foreground">{data.rateLimit.note}</span>
+          <span className="text-adm-muted">{data.rateLimit.note}</span>
         </p>
       )}
 
       {message && (
-        <p data-testid="abuse-message" className="text-[14px] font-medium text-slate-800">
+        <p data-testid="abuse-message" className="text-[14px] font-medium text-adm-fg">
           {message}
         </p>
       )}
 
       {!data?.available ? (
-        <p className="rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
+        <p className="rounded-xl border border-dashed bg-adm-surface-2 px-4 py-3 text-[14px] text-adm-muted">
           Coda non disponibile: esegui la migrazione (<code>abuse_review</code>)
           e riprova.
         </p>
       ) : data.entries.length === 0 ? (
         <p
           data-testid="abuse-empty"
-          className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-800"
+          className="flex items-center gap-2 rounded-xl border border-adm-ok-bordo bg-adm-ok-soft px-4 py-3 text-[14px] text-adm-ok"
         >
           <ShieldCheck className="size-4" aria-hidden="true" />
           Nessun segnale anomalo negli ultimi 7 giorni.
         </p>
       ) : (
         <>
-          <p className="text-[14px] text-muted-foreground">
+          <p className="text-[14px] text-adm-muted">
             {data.counts.suspect} sospetti · {data.counts.watch} da guardare ·{" "}
             {data.counts.reviewed} già revisionati
           </p>
@@ -271,7 +271,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
                       data-testid={`abuse-confirm-${entry.userId}`}
                       disabled={busyUser === entry.userId}
                       onClick={() => void review(entry.userId, "confirmed")}
-                      className="min-h-11 rounded-xl border border-red-300 bg-white px-3 text-[14px] font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-50"
+                      className="min-h-11 rounded-xl border border-adm-guasto-bordo bg-adm-surface px-3 text-[14px] font-semibold text-adm-guasto transition hover:bg-adm-guasto-soft disabled:opacity-50"
                     >
                       Confermo
                     </button>
@@ -280,7 +280,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
                       data-testid={`abuse-dismiss-${entry.userId}`}
                       disabled={busyUser === entry.userId}
                       onClick={() => void review(entry.userId, "false-positive")}
-                      className="min-h-11 rounded-xl border border-emerald-300 bg-white px-3 text-[14px] font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-50"
+                      className="min-h-11 rounded-xl border border-adm-ok-bordo bg-adm-surface px-3 text-[14px] font-semibold text-adm-ok transition hover:bg-adm-ok-soft disabled:opacity-50"
                     >
                       Falso positivo
                     </button>
@@ -294,7 +294,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
                   return stato?.bloccato ? (
                     <div
                       data-testid={`abuse-stato-${entry.userId}`}
-                      className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-[14px] text-red-900"
+                      className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-adm-guasto-bordo bg-adm-guasto-soft px-3 py-2 text-[14px] text-adm-guasto"
                     >
                       <span className="font-semibold">
                         {stato.azione === "sospendi" ? "Sospeso" : "Limitato"}
@@ -308,7 +308,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
                         data-testid={`abuse-riabilita-${entry.userId}`}
                         disabled={busyUser === entry.userId}
                         onClick={() => void modera(entry.userId, "riabilita")}
-                        className="ml-auto min-h-11 rounded-xl border border-emerald-300 bg-white px-3 text-[14px] font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-50"
+                        className="ml-auto min-h-11 rounded-xl border border-adm-ok-bordo bg-adm-surface px-3 text-[14px] font-semibold text-adm-ok transition hover:bg-adm-ok-soft disabled:opacity-50"
                       >
                         Riabilita
                       </button>
@@ -320,7 +320,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
                         data-testid={`abuse-limita-${entry.userId}`}
                         disabled={busyUser === entry.userId}
                         onClick={() => void modera(entry.userId, "limita")}
-                        className="min-h-11 rounded-xl border border-red-300 bg-white px-3 text-[14px] font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-50"
+                        className="min-h-11 rounded-xl border border-adm-guasto-bordo bg-adm-surface px-3 text-[14px] font-semibold text-adm-guasto transition hover:bg-adm-guasto-soft disabled:opacity-50"
                       >
                         Limita
                       </button>
@@ -329,7 +329,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
                         data-testid={`abuse-sospendi-${entry.userId}`}
                         disabled={busyUser === entry.userId}
                         onClick={() => void modera(entry.userId, "sospendi", 7)}
-                        className="min-h-11 rounded-xl border border-amber-300 bg-white px-3 text-[14px] font-semibold text-amber-800 transition hover:bg-amber-50 disabled:opacity-50"
+                        className="min-h-11 rounded-xl border border-adm-allerta-bordo bg-adm-surface px-3 text-[14px] font-semibold text-adm-allerta transition hover:bg-adm-allerta-soft disabled:opacity-50"
                       >
                         Sospendi 7 giorni
                       </button>

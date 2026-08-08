@@ -72,11 +72,11 @@ export const AdminOffloadPanel = ({ adminKey }: { adminKey: string }) => {
       data-testid="admin-offload-panel"
       className="adm-pannello"
     >
-      <h2 className="flex items-center gap-2 text-[17px] font-semibold text-slate-900">
-        <HardDriveDownload className="size-5 text-primary" aria-hidden="true" />
+      <h2 className="flex items-center gap-2 text-[17px] font-semibold text-adm-fg">
+        <HardDriveDownload className="size-5 text-adm-accento-testo" aria-hidden="true" />
         Immagini ancora dentro il database
       </h2>
-      <p className="mt-2 text-[14px] leading-6 text-slate-600">
+      <p className="mt-2 text-[14px] leading-6 text-adm-muted">
         Dal 26 luglio le immagini di un disegno vanno su storage e nel progetto
         resta solo il collegamento. Ma i progetti salvati <b>prima</b> di quella
         data le hanno ancora dentro: ogni volta che li apri, il database te le
@@ -89,7 +89,7 @@ export const AdminOffloadPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="offload-count"
           disabled={busy !== null}
           onClick={() => void lancia(false)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-[14px] font-medium transition enabled:hover:bg-slate-50 disabled:opacity-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-adm-bordo px-4 py-2.5 text-[14px] font-medium transition enabled:hover:bg-adm-surface-2 disabled:opacity-50"
         >
           {busy === "conta" ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -103,7 +103,7 @@ export const AdminOffloadPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="offload-run"
           disabled={busy !== null}
           onClick={() => void lancia(true)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/50 bg-primary/5 px-4 py-2.5 text-[14px] font-medium text-primary transition enabled:hover:bg-primary/10 disabled:opacity-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-adm-accento-testo bg-adm-accento-soft px-4 py-2.5 text-[14px] font-medium text-adm-accento-testo transition enabled:hover:bg-adm-accento-soft disabled:opacity-50"
         >
           {busy === "scrivi" ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -118,7 +118,7 @@ export const AdminOffloadPanel = ({ adminKey }: { adminKey: string }) => {
         <div
           data-testid="offload-result"
           className={`mt-4 rounded-xl p-4 text-[14px] leading-6 ${
-            result.ok ? "bg-slate-50 text-slate-700" : "bg-amber-50 text-amber-900"
+            result.ok ? "bg-adm-surface-2 text-adm-muted" : "bg-adm-allerta-soft text-adm-allerta"
           }`}
         >
           {!result.ok ? (

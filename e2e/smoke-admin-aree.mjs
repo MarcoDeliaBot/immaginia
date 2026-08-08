@@ -157,6 +157,94 @@ try {
     const tutte = await visibili();
     check(tutte.length >= 3, `in «Tutto» si vedono le sezioni (${tutte.join(", ")})`);
 
+    // ── IL CONTRASTO DI TUTTA LA CONSOLE, NEI DUE TEMI (8/8) ──
+    // In «Tutto» il pannello mostra tutte le sezioni insieme: e' l'unico momento
+    // in cui si puo' misurare l'intera console in un colpo solo. Serve perche'
+    // la conversione ai token ha toccato 594 punti in 22 file, e un grigio
+    // tradotto male non si vede finche' qualcuno non apre quel pannello in
+    // quel tema. Qui si misura ogni testo contro il suo fondo VERO (composito).
+    // ⚠️ Le transizioni si spengono prima: una transizione a meta' restituisce
+    // un colore che non e' ne' quello di partenza ne' quello di arrivo.
+    // ⚠️ E c'e' un CONTROLLO POSITIVO: se la sonda si scalibra, i suoi numeri
+    // sono inventati e questo blocco direbbe «tutto a posto» per sempre.
+    const contrasti = await pg.evaluate(() => {
+      const doc = document.documentElement;
+      const s = document.createElement("style");
+      s.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}";
+      document.head.appendChild(s);
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 8;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      const px = (c, b) => {
+        ctx.clearRect(0, 0, 8, 8);
+        if (b) { ctx.fillStyle = b; ctx.fillRect(0, 0, 8, 8); }
+        ctx.fillStyle = c; ctx.fillRect(0, 0, 8, 8);
+        const d = ctx.getImageData(4, 4, 1, 1).data;
+        return [d[0], d[1], d[2]];
+      };
+      const hex = (p) => "#" + p.map((x) => x.toString(16).padStart(2, "0")).join("");
+      const lum = ([r, g, b]) => {
+        const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const rat = (a, b) => {
+        const l1 = lum(a), l2 = lum(b);
+        const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1];
+        return +((hi + 0.05) / (lo + 0.05)).toFixed(2);
+      };
+      // il fondo vero: si impilano gli sfondi semitrasparenti fino al primo opaco
+      const sfondo = (e) => {
+        const pila = [];
+        let p = e;
+        while (p) {
+          const b = getComputedStyle(p).backgroundColor;
+          if (b && b !== "rgba(0, 0, 0, 0)") pila.unshift(b);
+          if (b && b !== "rgba(0, 0, 0, 0)" && !/0?\.\d+\)$/.test(b)) break;
+          p = p.parentElement;
+        }
+        let base = "#ffffff";
+        for (const c of pila) base = hex(px(c, base));
+        return base;
+      };
+      const misura = (tema) => {
+        if (tema === "chiaro") doc.dataset.admTema = "chiaro";
+        else delete doc.dataset.admTema;
+        void document.body.offsetHeight;
+        const bassi = [];
+        for (const e of document.querySelectorAll(".adm *")) {
+          const t = e.textContent?.trim();
+          if (!t || e.children.length) continue;
+          const r = e.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) continue;
+          const cs = getComputedStyle(e);
+          const dim = parseFloat(cs.fontSize);
+          const soglia = dim >= 24 || (dim >= 18.66 && +cs.fontWeight >= 700) ? 3 : 4.5;
+          const bg = sfondo(e);
+          const c = rat(px(cs.color, bg), px(bg));
+          if (c < soglia) bassi.push(`${t.slice(0, 18)} ${c}<${soglia}`);
+        }
+        return bassi;
+      };
+      const scuro = misura("scuro");
+      const chiaro = misura("chiaro");
+      delete doc.dataset.admTema;
+      return {
+        controllo: { bianco: rat(px("#fff"), px("#000")), grigio: rat(px("#767676"), px("#fff")) },
+        scuro, chiaro,
+      };
+    });
+    check(
+      contrasti.controllo.bianco === 21 && contrasti.controllo.grigio === 4.54,
+      `la sonda del contrasto e' tarata (${contrasti.controllo.bianco} / ${contrasti.controllo.grigio})`,
+    );
+    for (const tema of ["scuro", "chiaro"]) {
+      const b = contrasti[tema];
+      check(
+        b.length === 0,
+        `tema ${tema}: ogni testo della console sta sopra la soglia${b.length ? " -> " + b.slice(0, 5).join(", ") : ""}`,
+      );
+    }
+
     // ── IL CONTROLLO CHE LA RELEASE 50 AVEVA MANCATO ──
     // Non «la voce si accende»: «le altre sezioni SPARISCONO».
     await pg.click('[data-testid="admin-area-contenuti"]');

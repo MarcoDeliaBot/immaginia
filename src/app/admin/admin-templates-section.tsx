@@ -178,10 +178,10 @@ export const AdminTemplatesSection = ({
           data-stato={fresco.stato}
           className={`mb-3 rounded-xl px-3 py-2 text-[15px] leading-6 ${
             fresco.stato === "mantenuta"
-              ? "bg-emerald-50 text-emerald-900"
+              ? "bg-adm-ok-soft text-adm-ok"
               : fresco.stato === "in-ritardo"
-                ? "bg-amber-50 text-amber-900"
-                : "bg-red-50 text-red-900"
+                ? "bg-adm-allerta-soft text-adm-allerta"
+                : "bg-adm-guasto-soft text-adm-guasto"
           }`}
         >
           {spiegaFreschezza(fresco)}
@@ -195,7 +195,7 @@ export const AdminTemplatesSection = ({
           onClick={() => void loadTemplates()}
           data-testid="tpl-refresh"
           title="Aggiorna elenco"
-          className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+          className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
         >
           <RefreshCw className={tplLoading ? "size-4 animate-spin" : "size-4"} /> Aggiorna
         </button>
@@ -215,12 +215,12 @@ export const AdminTemplatesSection = ({
               data-testid="tpl-item"
               className="flex flex-wrap items-center gap-3 adm-pannello sm:gap-4"
             >
-              <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-slate-100">
+              <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-adm-surface-2">
                 {t.thumbnailUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={t.thumbnailUrl} alt="" className="max-h-full max-w-full object-contain" />
                 ) : (
-                  <LayoutTemplate className="size-6 text-slate-300" />
+                  <LayoutTemplate className="size-6 text-adm-muted" />
                 )}
               </div>
               <div className="min-w-0 flex-1 basis-40">
@@ -230,7 +230,7 @@ export const AdminTemplatesSection = ({
                       value={tplEditName}
                       onChange={(e) => setTplEditName(e.target.value)}
                       data-testid="tpl-rename-input"
-                      className="h-11 min-w-0 flex-1 rounded-lg border px-3 text-[16px] outline-none focus:border-primary/60"
+                      className="h-11 min-w-0 flex-1 rounded-lg border px-3 text-[16px] outline-none focus:border-adm-accento-testo"
                     />
                     <button
                       type="button"
@@ -239,7 +239,7 @@ export const AdminTemplatesSection = ({
                         if (await renameTemplate(t.id, tplEditName)) setTplEditId(null);
                       }}
                       title="Salva"
-                      className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary text-white transition hover:opacity-90"
+                      className="grid size-11 shrink-0 place-items-center rounded-lg bg-adm-accento text-adm-su-accento transition hover:opacity-90"
                     >
                       <Save className="size-4" />
                     </button>
@@ -247,15 +247,15 @@ export const AdminTemplatesSection = ({
                       type="button"
                       onClick={() => setTplEditId(null)}
                       title="Annulla"
-                      className="grid size-11 shrink-0 place-items-center rounded-lg border bg-white text-slate-600 transition hover:border-slate-300"
+                      className="grid size-11 shrink-0 place-items-center rounded-lg border bg-adm-surface text-adm-muted transition hover:border-adm-bordo"
                     >
                       <X className="size-4" />
                     </button>
                   </div>
                 ) : (
                   <>
-                    <p className="truncate text-[16px] font-medium text-slate-900">{t.name}</p>
-                    <p className="truncate text-[13px] text-muted-foreground">
+                    <p className="truncate text-[16px] font-medium text-adm-fg">{t.name}</p>
+                    <p className="truncate text-[13px] text-adm-muted">
                       {t.width}×{t.height}
                       {t.isPro ? " · PRO" : ""} · di {t.ownerEmail ?? "sconosciuto"}
                     </p>
@@ -263,13 +263,13 @@ export const AdminTemplatesSection = ({
                 )}
               </div>
               {canEditRoles && tplEditId !== t.id && tplUsers.length > 0 && (
-                <label className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
+                <label className="flex min-w-0 items-center gap-1.5 text-[13px] text-adm-muted">
                   Assegna a
                   <select
                     value={t.userId}
                     onChange={(e) => void reassignTemplate(t.id, e.target.value)}
                     data-testid="tpl-assign"
-                    className="h-11 min-w-0 max-w-[170px] rounded-lg border px-2 text-[16px] outline-none focus:border-primary/50"
+                    className="h-11 min-w-0 max-w-[170px] rounded-lg border px-2 text-[16px] outline-none focus:border-adm-accento-testo"
                   >
                     {tplUsers.map((u) => (
                       <option key={u.id} value={u.id}>
@@ -301,8 +301,8 @@ export const AdminTemplatesSection = ({
                     }
                     className={
                       t.isPro
-                        ? "inline-flex h-11 items-center gap-1.5 rounded-lg border border-amber-400 bg-amber-50 px-3.5 text-[14px] font-semibold text-amber-800 transition"
-                        : "inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-600 transition hover:border-amber-400"
+                        ? "inline-flex h-11 items-center gap-1.5 rounded-lg border border-adm-allerta-bordo bg-adm-allerta-soft px-3.5 text-[14px] font-semibold text-adm-allerta transition"
+                        : "inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-allerta-bordo"
                     }
                   >
                     <Crown className="size-4" />
@@ -316,7 +316,7 @@ export const AdminTemplatesSection = ({
                       setTplEditName(t.name);
                     }}
                     title="Rinomina"
-                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
                   >
                     <Pencil className="size-4" /> Rinomina
                   </button>
@@ -325,7 +325,7 @@ export const AdminTemplatesSection = ({
                     data-testid="tpl-unpublish"
                     onClick={() => void deleteTemplate(t.id, "unpublish")}
                     title="Togli dai template (il progetto resta al proprietario)"
-                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-700 transition hover:border-slate-300"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-bordo"
                   >
                     Togli
                   </button>
@@ -339,7 +339,7 @@ export const AdminTemplatesSection = ({
                         }
                       }}
                       title="Elimina definitivamente"
-                      className="grid size-11 place-items-center rounded-lg bg-red-600 text-white transition hover:bg-red-700"
+                      className="grid size-11 place-items-center rounded-lg bg-adm-guasto-pieno text-adm-su-accento transition hover:bg-adm-guasto-pieno"
                     >
                       <Trash2 className="size-4" />
                     </button>

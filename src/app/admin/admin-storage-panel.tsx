@@ -53,17 +53,17 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
 
   return (
     <section className="space-y-3" data-testid="admin-storage">
-      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-        <Database className="size-5 text-primary" />
+      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-adm-fg">
+        <Database className="size-5 text-adm-accento-testo" />
         Diagnostica storage (S3)
       </h2>
       <div className="adm-pannello">
-        <p className="text-[15px] text-slate-600">
+        <p className="text-[15px] text-adm-muted">
           Prova <b>reale</b> sullo storage configurato: scrive un oggetto di
           test, lo rilegge e lo cancella. Vale per qualunque provider S3 —
           oggi nessuno, domani <b>SeaweedFS sul VPS</b>.
         </p>
-        <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14.5px] leading-6 text-amber-900">
+        <p className="mt-3 rounded-xl border border-adm-allerta-bordo bg-adm-allerta-soft px-4 py-3 text-[14.5px] leading-6 text-adm-allerta">
           <b>Oggi non devi configurare niente.</b> Senza storage le miniature
           restano nel database e il sito funziona. La{" "}
           <code>STORAGE_SECRET_KEY</code> mancante conterrà il segreto di{" "}
@@ -75,7 +75,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
             onClick={() => void checkStorage()}
             disabled={shBusy}
             data-testid="sh-run"
-            className="h-12 px-5 rounded-xl bg-primary text-white text-[16px] font-semibold disabled:opacity-50 inline-flex items-center gap-2"
+            className="h-12 px-5 rounded-xl bg-adm-accento text-adm-su-accento text-[16px] font-semibold disabled:opacity-50 inline-flex items-center gap-2"
           >
             <RefreshCw className={shBusy ? "size-4 animate-spin" : "size-4"} />
             {shBusy ? "Controllo in corso…" : "Esegui diagnosi storage"}
@@ -93,20 +93,20 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
             className={
               "mt-5 rounded-xl border p-5 " +
               (sh.ok
-                ? "border-emerald-300 bg-emerald-50"
+                ? "border-adm-ok-bordo bg-adm-ok-soft"
                 : sh.pending
-                  ? "border-slate-300 bg-slate-50"
-                  : "border-red-300 bg-red-50")
+                  ? "border-adm-bordo bg-adm-surface-2"
+                  : "border-adm-guasto-bordo bg-adm-guasto-soft")
             }
           >
             <p
               className={
                 "text-[18px] font-bold " +
                 (sh.ok
-                  ? "text-emerald-800"
+                  ? "text-adm-ok"
                   : sh.pending
-                    ? "text-slate-700"
-                    : "text-red-800")
+                    ? "text-adm-muted"
+                    : "text-adm-guasto")
               }
             >
               {sh.ok
@@ -116,7 +116,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
                   : "❌ Storage configurato ma la prova è fallita."}
             </p>
             {(sh.message || sh.error) && (
-              <p className="mt-2 text-[15px] text-slate-700">
+              <p className="mt-2 text-[15px] text-adm-muted">
                 {sh.error ? String(sh.error) : String(sh.message)}
               </p>
             )}
@@ -134,10 +134,10 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
                       className={
                         "rounded-lg px-2.5 py-1 text-[13px] font-medium " +
                         (v
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-adm-ok-soft text-adm-ok"
                           : optional
-                          ? "bg-slate-100 text-slate-600"
-                          : "bg-red-100 text-red-800")
+                          ? "bg-adm-surface-2 text-adm-muted"
+                          : "bg-adm-guasto-soft text-adm-guasto")
                       }
                     >
                       {v ? "✓" : optional ? "–" : "✕"} {k2}
@@ -152,27 +152,27 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
               </div>
             )}
 
-            <div className="mt-4 grid gap-1.5 text-[14px] text-slate-600">
+            <div className="mt-4 grid gap-1.5 text-[14px] text-adm-muted">
               {sh.endpointHost && (
                 <p>
-                  Endpoint: <b className="text-slate-800">{sh.endpointHost}</b>
+                  Endpoint: <b className="text-adm-fg">{sh.endpointHost}</b>
                 </p>
               )}
               {sh.bucket && (
                 <p>
-                  Bucket: <b className="text-slate-800">{sh.bucket}</b>
+                  Bucket: <b className="text-adm-fg">{sh.bucket}</b>
                 </p>
               )}
               {sh.region && (
                 <p>
-                  Regione: <b className="text-slate-800">{sh.region}</b>
+                  Regione: <b className="text-adm-fg">{sh.region}</b>
                 </p>
               )}
               {sh.steps && Object.keys(sh.steps).length > 0 && (
                 <div className="mt-1">
                   {Object.entries(sh.steps).map(([k3, v]) => (
                     <p key={k3}>
-                      {k3}: <b className="text-slate-800">{String(v)}</b>
+                      {k3}: <b className="text-adm-fg">{String(v)}</b>
                     </p>
                   ))}
                 </div>

@@ -145,11 +145,11 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
 
   return (
     <div className="adm-pannello">
-      <h3 className="flex items-center gap-2 text-[17px] font-bold text-slate-900">
-        <Trash2 className="size-5 text-violet-600" aria-hidden="true" />
+      <h3 className="flex items-center gap-2 text-[17px] font-bold text-adm-fg">
+        <Trash2 className="size-5 text-adm-accento-testo" aria-hidden="true" />
         Cestino: guarda che cosa sparirebbe, poi cancella
       </h3>
-      <p className="mt-2 text-[14.5px] leading-6 text-slate-600">
+      <p className="mt-2 text-[14.5px] leading-6 text-adm-muted">
         La regola dice che un progetto nel cestino sparisce dopo{" "}
         <b>{dati?.giorni ?? 60} giorni</b>. Il primo pulsante{" "}
         <b>non cancella niente</b>: conta soltanto che cosa sparirebbe se la
@@ -167,7 +167,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
         // (`smoke-admin-mobile`, soglia 44 — sotto, il dito sbaglia bersaglio).
         // Il minimo dichiarato non dipende dal testo, che invece cambia con la
         // lingua e col fatto che stia contando.
-        className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-[15px] font-semibold text-white transition hover:bg-violet-700 disabled:opacity-60"
+        className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-adm-accento px-4 py-3 text-[15px] font-semibold text-adm-su-accento transition hover:bg-adm-accento disabled:opacity-60"
       >
         <RefreshCw
           className={busy ? "size-4 animate-spin" : "size-4"}
@@ -178,7 +178,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
 
       {dati && !dati.ok && (
         <p
-          className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-[14.5px] text-red-800"
+          className="mt-4 rounded-xl bg-adm-guasto-soft px-4 py-3 text-[14.5px] text-adm-guasto"
           data-testid="cestino-errore"
         >
           Non sono riuscito a leggere: {dati.errore}. ⚠️ Non vuol dire che non
@@ -188,7 +188,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
 
       {dati?.ok && (
         <div className="mt-4 space-y-3" data-testid="cestino-risultato">
-          <p className="text-[15px] text-slate-800">
+          <p className="text-[15px] text-adm-fg">
             Nel cestino ci sono <b>{dati.nelCestino}</b> progetti. Di questi,{" "}
             <b data-testid="cestino-scaduti">{dati.scaduti}</b> sono già
             scaduti.
@@ -197,7 +197,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
           {dati.scaduti === 0 ? (
             // Il caso normale per i primi due mesi, e va spiegato: uno «zero»
             // senza motivo si legge come un guasto.
-            <p className="rounded-xl bg-emerald-50 px-4 py-3 text-[14.5px] leading-6 text-emerald-900">
+            <p className="rounded-xl bg-adm-ok-soft px-4 py-3 text-[14.5px] leading-6 text-adm-ok">
               <b>Non sparirebbe niente.</b> Il conto parte dal{" "}
               {giorno(dati.avvisoDal ? `${dati.avvisoDal}T00:00:00Z` : null)},
               cioè da quando l&apos;avviso è andato online — non da quando i
@@ -206,26 +206,26 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
             </p>
           ) : (
             <>
-              <p className="text-[14.5px] text-slate-600">
+              <p className="text-[14.5px] text-adm-muted">
                 Insieme ai progetti sparirebbero anche queste righe collegate:
               </p>
-              <ul className="divide-y rounded-xl border border-slate-200">
+              <ul className="divide-y rounded-xl border border-adm-bordo">
                 {dati.righe.map((r) => (
                   <li
                     key={r.tabella}
                     className="flex items-center justify-between px-4 py-2 text-[14.5px]"
                   >
-                    <code className="text-slate-700">{r.tabella}</code>
-                    <b className="text-slate-900">{r.quante}</b>
+                    <code className="text-adm-muted">{r.tabella}</code>
+                    <b className="text-adm-fg">{r.quante}</b>
                   </li>
                 ))}
                 {dati.righe.length === 0 && (
-                  <li className="px-4 py-2 text-[14.5px] text-slate-500">
+                  <li className="px-4 py-2 text-[14.5px] text-adm-muted">
                     nessuna riga collegata
                   </li>
                 )}
               </ul>
-              <p className="text-[15px] text-slate-800">
+              <p className="text-[15px] text-adm-fg">
                 E <b>{dati.file.quanti}</b> file, per{" "}
                 <b>{peso(dati.file.byte)}</b> di spazio che tornerebbe libero.
               </p>
@@ -238,7 +238,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
               si sta cancellando. E resta spento a zero scaduti, perche' un
               pulsante che si puo' premere quando non fa niente insegna a
               premerlo senza guardare. */}
-          <div className="border-t border-slate-200 pt-3">
+          <div className="border-t border-adm-bordo pt-3">
             <button
               type="button"
               onClick={() => void pota()}
@@ -247,7 +247,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
               // `min-h-[44px]`: sotto i 44 px il dito sbaglia bersaglio, e il
               // controllo dei comandi da telefono lo boccia. Su un pulsante che
               // distrugge, sbagliare bersaglio e' peggio che altrove.
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-[15px] font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-adm-guasto-pieno px-4 py-3 text-[15px] font-semibold text-adm-su-accento transition hover:bg-adm-guasto-pieno disabled:cursor-not-allowed disabled:bg-adm-bordo"
             >
               <AlertTriangle
                 className={potando ? "size-4 animate-pulse" : "size-4"}
@@ -257,7 +257,7 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
                 ? "Sto cancellando…"
                 : `Elimina definitivamente (${dati.scaduti})`}
             </button>
-            <p className="mt-2 text-[13.5px] leading-5 text-slate-500">
+            <p className="mt-2 text-[13.5px] leading-5 text-adm-muted">
               {dati.scaduti === 0
                 ? "Spento perché non c'è niente di scaduto: non c'è nessun modo di cancellare in anticipo."
                 : "Non si annulla. Si cancellano al massimo 25 progetti per volta, così un errore nella regola non svuota tutto in un colpo."}
@@ -270,8 +270,8 @@ export const AdminCestinoPanel = ({ adminKey }: { adminKey: string }) => {
         <div
           className={`mt-4 rounded-xl px-4 py-3 text-[14.5px] leading-6 ${
             potato.ok
-              ? "bg-emerald-50 text-emerald-900"
-              : "bg-red-50 text-red-800"
+              ? "bg-adm-ok-soft text-adm-ok"
+              : "bg-adm-guasto-soft text-adm-guasto"
           }`}
           data-testid="cestino-potato"
         >

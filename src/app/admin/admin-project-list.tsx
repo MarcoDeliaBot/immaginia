@@ -26,7 +26,7 @@ export const AdminProjectList = ({
 }) => {
   if (!projects.length) {
     return (
-      <p className="rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
+      <p className="rounded-xl border border-dashed bg-adm-surface-2 px-4 py-3 text-[14px] text-adm-muted">
         Nessun progetto per questo utente.
       </p>
     );
@@ -37,7 +37,7 @@ export const AdminProjectList = ({
       {projects.map((project) => (
         <li
           key={project.id}
-          className="min-w-0 overflow-hidden rounded-xl border bg-white"
+          className="min-w-0 overflow-hidden rounded-xl border bg-adm-surface"
           data-testid={`admin-project-${project.id}`}
         >
           <button
@@ -48,7 +48,7 @@ export const AdminProjectList = ({
               document.documentElement.requestFullscreen?.().catch(() => {});
               onPreview(project);
             }}
-            className="group/project w-full text-left transition hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+            className="group/project w-full text-left transition hover:bg-adm-accento-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-adm-accento-testo"
           >
             <AdminProjectThumbnail
               id={project.id}
@@ -60,15 +60,15 @@ export const AdminProjectList = ({
             />
             <div className="px-4 py-3">
               <div className="flex items-start justify-between gap-3">
-                <span className="min-w-0 truncate font-medium text-slate-900" title={project.name}>
+                <span className="min-w-0 truncate font-medium text-adm-fg" title={project.name}>
                   {project.name}
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-muted-foreground group-hover/project:text-primary">
+                <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-adm-muted group-hover/project:text-adm-accento-testo">
                   <Maximize2 className="size-3.5" />
                   {formatName(project.width, project.height)}
                 </span>
               </div>
-              <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
+              <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-adm-muted">
                 <span>Aggiornato {fmtDate(project.updatedAt)}</span>
                 <span className="font-mono" title={project.id}>
                   ID {project.id.slice(0, 8)}

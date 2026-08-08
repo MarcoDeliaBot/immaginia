@@ -194,11 +194,11 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
       titolo="Immagini di un progetto"
       sottotitolo="Ritrova nel bucket le foto di un livello rimasto vuoto."
     >
-      <p className="mt-1.5 max-w-3xl text-[14px] leading-6 text-slate-600">
+      <p className="mt-1.5 max-w-3xl text-[14px] leading-6 text-adm-muted">
         Se in un progetto è rimasto un livello vuoto dove c&apos;era una foto, il
         file <b>non è perso</b>: è nel bucket. Incolla l&apos;indirizzo del
         progetto — è la parte finale del link dell&apos;editor, dopo{" "}
-        <code className="rounded bg-slate-100 px-1">/editor/</code> — e qui sotto
+        <code className="rounded bg-adm-surface-2 px-1">/editor/</code> — e qui sotto
         compaiono tutte le sue immagini, da scaricare e rimettere nel disegno.
       </p>
 
@@ -219,14 +219,14 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           // pagina appena tocchi il campo, e con la pagina ingrandita torna lo
           // scorrimento laterale che questa release ha appena tolto. Un campo
           // di testo piccolo si paga sull'intera schermata, non solo sul campo.
-          className="h-11 w-full max-w-[420px] rounded-lg border border-slate-200 px-3 font-mono text-[16px] outline-none focus:border-violet-400"
+          className="h-11 w-full max-w-[420px] rounded-lg border border-adm-bordo px-3 font-mono text-[16px] outline-none focus:border-adm-accento-testo"
         />
         <button
           type="button"
           data-testid="admin-recovery-search"
           onClick={() => void cerca()}
           disabled={caricando || !progetto.trim()}
-          className="flex h-11 items-center gap-1.5 rounded-lg bg-violet-600 px-4 text-[14px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
+          className="flex h-11 items-center gap-1.5 rounded-lg bg-adm-accento px-4 text-[14px] font-semibold text-adm-su-accento transition hover:bg-adm-accento disabled:opacity-50"
         >
           {caricando ? (
             <Loader2 className="size-4 animate-spin" />
@@ -240,7 +240,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="admin-relink-run"
           onClick={() => void rimettiTutto(true)}
           disabled={rimettendo || !progetto.trim()}
-          className="flex h-11 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-[14px] font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+          className="flex h-11 items-center gap-1.5 rounded-lg bg-adm-ok-pieno px-4 text-[14px] font-semibold text-adm-su-accento transition hover:bg-adm-ok-pieno disabled:opacity-50"
         >
           {rimettendo ? <Loader2 className="size-4 animate-spin" /> : null}
           Rimetti le immagini da solo
@@ -250,7 +250,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="admin-diagnose"
           onClick={() => void diagnostica()}
           disabled={!progetto.trim()}
-          className="flex h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+          className="flex h-11 items-center gap-1.5 rounded-lg border border-adm-bordo bg-adm-surface px-3 text-[13.5px] font-semibold text-adm-muted transition hover:bg-adm-surface-2 disabled:opacity-50"
         >
           Che forma hanno i suoi indirizzi
         </button>
@@ -261,12 +261,12 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           all'endpoint API, che al browser risponde 401. Qui si correggono.
           «Conta soltanto» prima, sempre: una riscrittura che parte senza che
           nessuno l'abbia guardata e' esattamente il guasto del 28/7. */}
-      <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-        <p className="flex items-center gap-2 text-[14.5px] font-semibold text-slate-800">
-          <Link2 className="size-4 text-violet-600" />
+      <div className="mt-5 rounded-xl border border-adm-bordo bg-adm-surface-2 p-4">
+        <p className="flex items-center gap-2 text-[14.5px] font-semibold text-adm-fg">
+          <Link2 className="size-4 text-adm-accento-testo" />
           Link vecchi delle immagini
         </p>
-        <p className="mt-1 max-w-3xl text-[13.5px] leading-6 text-slate-600">
+        <p className="mt-1 max-w-3xl text-[13.5px] leading-6 text-adm-muted">
           Le immagini spostate nel bucket <b>prima</b> che l&apos;indirizzo
           pubblico fosse impostato puntano a un indirizzo che il browser non può
           aprire. Qui si sostituisce con quello giusto. Guarda sempre prima con
@@ -278,7 +278,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
             data-testid="admin-fix-urls-count"
             onClick={() => void ripara(false)}
             disabled={riparando}
-            className="flex h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+            className="flex h-11 items-center gap-1.5 rounded-lg border border-adm-bordo bg-adm-surface px-3 text-[13.5px] font-semibold text-adm-muted transition hover:bg-adm-surface-2 disabled:opacity-50"
           >
             {riparando ? <Loader2 className="size-4 animate-spin" /> : null}
             Conta soltanto
@@ -288,7 +288,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
             data-testid="admin-fix-urls-run"
             onClick={() => void ripara(true)}
             disabled={riparando}
-            className="flex h-11 items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 text-[13.5px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
+            className="flex h-11 items-center gap-1.5 rounded-lg bg-adm-accento px-3.5 text-[13.5px] font-semibold text-adm-su-accento transition hover:bg-adm-accento disabled:opacity-50"
           >
             <Play className="size-4" />
             Ripara i link
@@ -297,7 +297,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
         {riparo && (
           <p
             data-testid="admin-fix-urls-result"
-            className="mt-3 rounded-lg bg-white px-3 py-2 text-[13.5px] text-slate-800 ring-1 ring-slate-200"
+            className="mt-3 rounded-lg bg-adm-surface px-3 py-2 text-[13.5px] text-adm-fg ring-1 ring-adm-bordo"
           >
             {riparo}
           </p>
@@ -305,11 +305,11 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
       </div>
 
       {/* ── LE IMMAGINI GIA' PERSE ──────────────────────────────────────── */}
-      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-        <p className="text-[14.5px] font-semibold text-slate-800">
+      <div className="mt-4 rounded-xl border border-adm-bordo bg-adm-surface-2 p-4">
+        <p className="text-[14.5px] font-semibold text-adm-fg">
           Immagini azzerate
         </p>
-        <p className="mt-1 max-w-3xl text-[13.5px] leading-6 text-slate-600">
+        <p className="mt-1 max-w-3xl text-[13.5px] leading-6 text-adm-muted">
           Quelle che la riparazione dei link <b>non</b> può recuperare: nel
           progetto non è rimasto nessun indirizzo da correggere. Il file è nel
           bucket, ma va rimesso a mano nel disegno.
@@ -319,30 +319,30 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="admin-empty-images"
           onClick={() => void contaVuote()}
           disabled={contando}
-          className="mt-3 flex h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+          className="mt-3 flex h-11 items-center gap-1.5 rounded-lg border border-adm-bordo bg-adm-surface px-3 text-[13.5px] font-semibold text-adm-muted transition hover:bg-adm-surface-2 disabled:opacity-50"
         >
           {contando ? <Loader2 className="size-4 animate-spin" /> : null}
           Conta le immagini azzerate
         </button>
         {vuote && (
           <div data-testid="admin-empty-result" className="mt-3">
-            <p className="text-[13.5px] font-semibold text-slate-800">
+            <p className="text-[13.5px] font-semibold text-adm-fg">
               {vuote.immagini} immagini da rimettere, in {vuote.progetti} progetti
             </p>
             <ul className="mt-2 space-y-1">
               {vuote.elenco.map((p) => (
                 <li
                   key={p.id}
-                  className="flex flex-wrap items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-[13px] ring-1 ring-slate-200"
+                  className="flex flex-wrap items-center gap-2 rounded-lg bg-adm-surface px-3 py-1.5 text-[13px] ring-1 ring-adm-bordo"
                 >
-                  <span className="font-medium text-slate-800">{p.nome}</span>
-                  <span className="text-slate-500">
+                  <span className="font-medium text-adm-fg">{p.nome}</span>
+                  <span className="text-adm-muted">
                     {p.quante} {p.quante === 1 ? "immagine" : "immagini"}
                   </span>
                   <button
                     type="button"
                     onClick={() => setProgetto(p.id)}
-                    className="ml-auto rounded-md px-2 py-0.5 text-[12.5px] font-semibold text-violet-700 transition hover:bg-violet-50"
+                    className="ml-auto rounded-md px-2 py-0.5 text-[12.5px] font-semibold text-adm-accento-testo transition hover:bg-adm-accento-soft"
                   >
                     Cerca le sue immagini
                   </button>
@@ -356,7 +356,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
       {rimesse && (
         <p
           data-testid="admin-relink-result"
-          className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-[13.5px] text-emerald-900"
+          className="mt-3 rounded-lg bg-adm-ok-soft px-3 py-2 text-[13.5px] text-adm-ok"
         >
           {rimesse}
         </p>
@@ -365,16 +365,16 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
       {forme && (
         <div
           data-testid="admin-diagnose-result"
-          className="mt-3 rounded-lg bg-white px-3 py-2 text-[13px] ring-1 ring-slate-200"
+          className="mt-3 rounded-lg bg-adm-surface px-3 py-2 text-[13px] ring-1 ring-adm-bordo"
         >
           {Object.keys(forme).length === 0 ? (
-            <span className="text-slate-600">Nessuna forma riconosciuta.</span>
+            <span className="text-adm-muted">Nessuna forma riconosciuta.</span>
           ) : (
             <ul className="space-y-0.5">
               {Object.entries(forme).map(([nome, quante]) => (
                 <li key={nome} className="flex justify-between gap-4">
-                  <span className="text-slate-700">{nome}</span>
-                  <span className="font-semibold tabular-nums text-slate-900">
+                  <span className="text-adm-muted">{nome}</span>
+                  <span className="font-semibold tabular-nums text-adm-fg">
                     {quante}
                   </span>
                 </li>
@@ -387,7 +387,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
       {errore && (
         <p
           data-testid="admin-recovery-error"
-          className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-[13.5px] text-amber-900"
+          className="mt-3 rounded-lg bg-adm-allerta-soft px-3 py-2 text-[13.5px] text-adm-allerta"
         >
           {errore}
         </p>
@@ -396,7 +396,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
       {file && file.length === 0 && (
         <p
           data-testid="admin-recovery-empty"
-          className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-[13.5px] text-slate-700"
+          className="mt-3 rounded-lg bg-adm-surface-2 px-3 py-2 text-[13.5px] text-adm-muted"
         >
           Nessuna immagine nel bucket per questo progetto. Vuol dire che le sue
           foto non erano mai state spostate fuori dal database: in quel caso il
@@ -406,7 +406,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
 
       {file && file.length > 0 && (
         <>
-          <p className="mt-4 text-[13.5px] font-semibold text-slate-700">
+          <p className="mt-4 text-[13.5px] font-semibold text-adm-muted">
             {file.length} immagini trovate
           </p>
           <div
@@ -421,7 +421,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
                 rel="noopener noreferrer"
                 download
                 data-testid="admin-recovery-file"
-                className="group flex flex-col gap-1.5 rounded-xl border border-slate-200 p-1.5 transition hover:border-violet-300 hover:shadow-sm"
+                className="group flex flex-col gap-1.5 rounded-xl border border-adm-bordo p-1.5 transition hover:border-adm-accento-testo hover:shadow-sm"
               >
                 <span className="flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-[#f5f6fa]">
                   {/* `ThumbImg` e non un `<img>` nuovo: la soppressione della
@@ -434,7 +434,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
                     className="max-h-full max-w-full object-contain"
                   />
                 </span>
-                <span className="flex items-center gap-1 truncate text-[12.5px] text-slate-600">
+                <span className="flex items-center gap-1 truncate text-[12.5px] text-adm-muted">
                   <Download className="size-3.5 shrink-0" />
                   Scarica
                 </span>

@@ -60,26 +60,26 @@ export const AdminReportsSection = ({
                 <li
                   key={r.id}
                   data-testid="admin-report-item"
-                  className="rounded-xl border border-amber-200 bg-amber-50/40 p-4"
+                  className="rounded-xl border border-adm-allerta-bordo bg-adm-allerta-soft p-4"
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
-                    <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-adm-muted">
+                    <span className="inline-flex items-center gap-1 font-semibold text-adm-allerta">
                       <ShieldAlert className="size-3.5" />
                       {r.reportCount} {r.reportCount === 1 ? "segnalazione" : "segnalazioni"}
                     </span>
                     <span className="tabular-nums">{fmtDate(r.createdAt)}</span>
                     {r.authorHandle ? (
-                      <a href={`/u/${r.authorHandle}`} target="_blank" rel="noreferrer" className="font-medium text-slate-700 hover:text-primary">
+                      <a href={`/u/${r.authorHandle}`} target="_blank" rel="noreferrer" className="font-medium text-adm-muted hover:text-adm-accento-testo">
                         {r.authorName ?? `@${r.authorHandle}`}
                       </a>
                     ) : (
                       <span>utente {r.userId.slice(0, 8)}…</span>
                     )}
-                    <a href={`/d/${r.designId}`} target="_blank" rel="noreferrer" className="hover:text-primary">
+                    <a href={`/d/${r.designId}`} target="_blank" rel="noreferrer" className="hover:text-adm-accento-testo">
                       su &laquo;{r.designTitle ?? "design"}&raquo;
                     </a>
                   </div>
-                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
+                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-adm-fg">
                     {r.text}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -87,7 +87,7 @@ export const AdminReportsSection = ({
                       type="button"
                       data-testid="report-delete"
                       onClick={() => resolveReport(r.id, "delete")}
-                      className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-red-600 px-3.5 text-[14px] font-medium text-white transition hover:bg-red-700"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-adm-guasto-pieno px-3.5 text-[14px] font-medium text-adm-su-accento transition hover:bg-adm-guasto-pieno"
                     >
                       <Trash2 className="size-4" /> Rimuovi commento
                     </button>
@@ -95,7 +95,7 @@ export const AdminReportsSection = ({
                       type="button"
                       data-testid="report-dismiss"
                       onClick={() => resolveReport(r.id, "dismiss")}
-                      className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-700 transition hover:border-slate-300"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-bordo"
                     >
                       <Check className="size-4" /> Ignora (falso allarme)
                     </button>
@@ -146,7 +146,7 @@ export const AdminFeedbackList = ({
                   className={
                     r.readAt
                       ? "adm-pannello opacity-70"
-                      : "rounded-xl border border-primary/40 bg-violet-50/40 p-4"
+                      : "rounded-xl border border-adm-accento-testo bg-adm-accento-soft p-4"
                   }
                 >
                   {/* Le informazioni e i due pulsanti stanno su RIGHE diverse
@@ -155,18 +155,18 @@ export const AdminFeedbackList = ({
                       spinto in fondo a una riga a caso, lontano dal feedback a
                       cui appartiene. Un comando si mette dove si capisce su
                       cosa agisce. */}
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-adm-muted">
                     {!r.readAt && (
-                      <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[13px] font-bold uppercase tracking-wide text-primary">
+                      <span className="inline-flex items-center rounded-full bg-adm-accento-soft px-2 py-0.5 text-[13px] font-bold uppercase tracking-wide text-adm-accento-testo">
                         Nuovo
                       </span>
                     )}
                     <span className="tabular-nums">{fmtDate(r.createdAt)}</span>
-                    {r.email && <span className="font-medium text-slate-700">{r.email}</span>}
+                    {r.email && <span className="font-medium text-adm-muted">{r.email}</span>}
                     {r.userId && <span>utente {r.userId.slice(0, 8)}…</span>}
                     {r.page && <span>da {r.page}</span>}
                   </div>
-                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
+                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-adm-fg">
                     {r.message}
                   </p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -180,8 +180,8 @@ export const AdminFeedbackList = ({
                       onClick={() => void toggleFeedbackAccetta(r.id, !r.accettato)}
                       className={
                         r.accettato
-                          ? "inline-flex h-11 items-center gap-1.5 rounded-lg border border-emerald-500 bg-emerald-50 px-3.5 text-[14px] font-semibold text-emerald-700 transition"
-                          : "inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-600 transition hover:border-emerald-500"
+                          ? "inline-flex h-11 items-center gap-1.5 rounded-lg border border-adm-ok-bordo bg-adm-ok-soft px-3.5 text-[14px] font-semibold text-adm-ok transition"
+                          : "inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-ok-bordo"
                       }
                       title="Vale per la scala dei beta tester: 2 accettate = 3 mesi, 5 = 12 mesi"
                     >
@@ -192,7 +192,7 @@ export const AdminFeedbackList = ({
                       type="button"
                       data-testid="feedback-toggle-read"
                       onClick={() => void toggleFeedbackRead(r.id, !r.readAt)}
-                      className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-600 transition hover:border-primary/50"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
                     >
                       {r.readAt ? (
                         <>
@@ -238,14 +238,14 @@ export const AdminActivityList = ({ acts }: { acts: ActivityRow[] }) => (
               {acts.map((a) => (
                 <li
                   key={a.id}
-                  className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-lg border bg-white px-3 py-2 text-[14px]"
+                  className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-lg border bg-adm-surface px-3 py-2 text-[14px]"
                 >
-                  <span className="tabular-nums text-[13px] text-muted-foreground">
+                  <span className="tabular-nums text-[13px] text-adm-muted">
                     {fmtDate(a.createdAt)}
                   </span>
-                  <span className="font-medium text-slate-800">{a.action}</span>
-                  {a.meta && <span className="text-muted-foreground">{a.meta}</span>}
-                  <span className="text-[13px] text-muted-foreground">
+                  <span className="font-medium text-adm-fg">{a.action}</span>
+                  {a.meta && <span className="text-adm-muted">{a.meta}</span>}
+                  <span className="text-[13px] text-adm-muted">
                     utente {a.userId.slice(0, 8)}…
                   </span>
                 </li>

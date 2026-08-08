@@ -223,28 +223,28 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
 
   return (
     <section className="space-y-3" data-testid="admin-smtp">
-      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-        <Mail className="size-5 text-primary" aria-hidden="true" />
+      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-adm-fg">
+        <Mail className="size-5 text-adm-accento-testo" aria-hidden="true" />
         Email in uscita (SMTP)
       </h2>
       <div className="adm-pannello">
-        <p className="text-[15px] leading-7 text-slate-600">
+        <p className="text-[15px] leading-7 text-adm-muted">
           Il server che spedisce le email di Immaginia: recupero password,
           conferma indirizzo, avvisi. Configurazione attualmente{" "}
           <b data-testid="smtp-source">{sourceLabel}</b>.
         </p>
         {avviso && (
           <p
-            className="mt-2 text-[15px] leading-7 text-slate-600"
+            className="mt-2 text-[15px] leading-7 text-adm-muted"
             data-testid="smtp-avviso-ticket"
           >
             Avvisi dei ticket:{" "}
             {avviso.configurato ? (
-              <b className="text-emerald-700">
+              <b className="text-adm-ok">
                 attivi, l&apos;indirizzo arriva da {avviso.origine}
               </b>
             ) : (
-              <b className="text-red-700">
+              <b className="text-adm-guasto">
                 nessun destinatario. Imposta <code>SUPPORT_ALERT_TO</code> (o{" "}
                 <code>SUPERUSER_EMAIL</code>) su Vercel, altrimenti quando un
                 cliente apre una richiesta non lo sa nessuno
@@ -256,7 +256,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="text-[14px] font-medium text-slate-700">
+            <span className="text-[14px] font-medium text-adm-muted">
               Server di posta in uscita
             </span>
             <input
@@ -270,7 +270,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
           </label>
 
           <label className="block">
-            <span className="text-[14px] font-medium text-slate-700">Porta</span>
+            <span className="text-[14px] font-medium text-adm-muted">Porta</span>
             <select
               value={port}
               data-testid="smtp-port"
@@ -286,8 +286,8 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
           </label>
 
           <label className="block">
-            <span className="text-[14px] font-medium text-slate-700">
-              Utente <span className="font-normal text-slate-500">(se richiesto)</span>
+            <span className="text-[14px] font-medium text-adm-muted">
+              Utente <span className="font-normal text-adm-muted">(se richiesto)</span>
             </span>
             <input
               type="text"
@@ -300,9 +300,9 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
           </label>
 
           <label className="block">
-            <span className="text-[14px] font-medium text-slate-700">
+            <span className="text-[14px] font-medium text-adm-muted">
               Password{" "}
-              <span className="font-normal text-slate-500">
+              <span className="font-normal text-adm-muted">
                 {hasPassword ? "(già impostata: lascia vuoto per non cambiarla)" : ""}
               </span>
             </span>
@@ -317,7 +317,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
           </label>
 
           <label className="block sm:col-span-2">
-            <span className="text-[14px] font-medium text-slate-700">
+            <span className="text-[14px] font-medium text-adm-muted">
               Mittente — è l&apos;indirizzo che vedrà chi riceve
             </span>
             <input
@@ -331,7 +331,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
           </label>
         </div>
 
-        <p className="mt-3 text-[14px] leading-6 text-slate-500">
+        <p className="mt-3 text-[14px] leading-6 text-adm-muted">
           La password viene salvata <b>cifrata</b> e non viene mai rimandata
           indietro: qui vedi solo se c&apos;è.
         </p>
@@ -341,7 +341,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
             pannello di controllo (Plesk, cPanel): senza questa spunta le
             email non partono affatto. Ma è una deroga, e l'etichetta lo dice
             prima che venga scelta — non dopo, in un aiuto che nessuno apre. */}
-        <label className="mt-4 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+        <label className="mt-4 flex items-start gap-3 rounded-xl border border-adm-allerta-bordo bg-adm-allerta-soft p-4">
           <input
             type="checkbox"
             checked={allowSelfSigned}
@@ -349,7 +349,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
             onChange={(event) => setAllowSelfSigned(event.target.checked)}
             className="mt-1 size-5 shrink-0 accent-amber-600"
           />
-          <span className="text-[14.5px] leading-6 text-amber-900">
+          <span className="text-[14.5px] leading-6 text-adm-allerta">
             <b>Accetta il certificato di questo server anche se non è verificabile.</b>
             <br />
             Serve quando il server di posta presenta il certificato predefinito
@@ -369,7 +369,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
             onClick={() => void save()}
             disabled={busy}
             data-testid="smtp-save"
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-[16px] font-semibold text-white disabled:opacity-50"
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-adm-accento px-5 text-[16px] font-semibold text-adm-su-accento disabled:opacity-50"
           >
             <RefreshCw
               aria-hidden="true"
@@ -384,7 +384,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
             {errors.map((error) => (
               <li
                 key={error}
-                className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-[14.5px] leading-6 text-rose-800"
+                className="rounded-lg border border-adm-guasto-bordo bg-adm-guasto-soft px-4 py-2 text-[14.5px] leading-6 text-adm-guasto"
               >
                 {error}
               </li>
@@ -395,7 +395,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
         {message && (
           <p
             data-testid="smtp-message"
-            className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-[14.5px] leading-6 text-emerald-800"
+            className="mt-4 rounded-lg border border-adm-ok-bordo bg-adm-ok-soft px-4 py-2 text-[14.5px] leading-6 text-adm-ok"
           >
             {message}
           </p>
@@ -406,7 +406,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
             {warnings.map((warning) => (
               <li
                 key={warning}
-                className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-[14.5px] leading-6 text-amber-900"
+                className="rounded-lg border border-adm-allerta-bordo bg-adm-allerta-soft px-4 py-2 text-[14.5px] leading-6 text-adm-allerta"
               >
                 {warning}
               </li>
@@ -416,10 +416,10 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
 
         {/* ── Prova vera ── */}
         <div className="mt-6 border-t pt-5">
-          <h3 className="text-[16px] font-semibold text-slate-800">
+          <h3 className="text-[16px] font-semibold text-adm-fg">
             Prova di invio
           </h3>
-          <p className="mt-1 text-[14px] leading-6 text-slate-500">
+          <p className="mt-1 text-[14px] leading-6 text-adm-muted">
             «Salvato» e «funziona» sono due cose diverse: manda un&apos;email
             vera e guarda che cosa risponde il server.
           </p>
@@ -437,7 +437,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               onClick={() => void sendTest()}
               disabled={testBusy || !testTo.includes("@")}
               data-testid="smtp-test-send"
-              className="inline-flex h-12 items-center gap-2 rounded-xl border px-5 text-[15px] font-semibold text-slate-700 disabled:opacity-50"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border px-5 text-[15px] font-semibold text-adm-muted disabled:opacity-50"
             >
               <Send
                 aria-hidden="true"
@@ -452,8 +452,8 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               className={
                 "mt-3 rounded-lg border px-4 py-3 text-[14.5px] leading-6 " +
                 (testResult.ok
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                  : "border-rose-300 bg-rose-50 text-rose-800")
+                  ? "border-adm-ok-bordo bg-adm-ok-soft text-adm-ok"
+                  : "border-adm-guasto-bordo bg-adm-guasto-soft text-adm-guasto")
               }
             >
               {testResult.ok ? "✅ " : "❌ "}
@@ -468,10 +468,10 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
             unauthenticated». Nessuna schermata lo diceva, e il rimbalzo
             finiva in una casella che nessuno guarda. Ora si chiede al DNS. */}
         <div className="mt-6 border-t pt-5">
-          <h3 className="text-[16px] font-semibold text-slate-800">
+          <h3 className="text-[16px] font-semibold text-adm-fg">
             Perché un&apos;email accettata può non arrivare
           </h3>
-          <p className="mt-1 text-[14px] leading-6 text-slate-500">
+          <p className="mt-1 text-[14px] leading-6 text-adm-muted">
             Gmail e Outlook rifiutano la posta dei domini che non si
             autenticano: non la mettono nello spam, la scartano. Qui si
             controlla che cosa dice il DNS del tuo dominio.
@@ -481,7 +481,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
             onClick={() => void loadDns()}
             disabled={dnsBusy}
             data-testid="smtp-dns-check"
-            className="mt-3 inline-flex h-12 items-center gap-2 rounded-xl border px-5 text-[15px] font-semibold text-slate-700 disabled:opacity-50"
+            className="mt-3 inline-flex h-12 items-center gap-2 rounded-xl border px-5 text-[15px] font-semibold text-adm-muted disabled:opacity-50"
           >
             <ShieldCheck
               aria-hidden="true"
@@ -496,8 +496,8 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               className={
                 "mt-4 rounded-lg border px-4 py-3 text-[15px] leading-7 " +
                 (dns.verdetto.grave
-                  ? "border-rose-300 bg-rose-50 text-rose-800"
-                  : "border-emerald-300 bg-emerald-50 text-emerald-800")
+                  ? "border-adm-guasto-bordo bg-adm-guasto-soft text-adm-guasto"
+                  : "border-adm-ok-bordo bg-adm-ok-soft text-adm-ok")
               }
             >
               {dns.verdetto.grave ? "❌ " : "✅ "}
@@ -512,27 +512,27 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
                   key={entry.id}
                   data-testid={`smtp-dns-${entry.id}`}
                   data-stato={entry.stato}
-                  className="rounded-xl border border-slate-200 p-4"
+                  className="rounded-xl border border-adm-bordo p-4"
                 >
-                  <p className="text-[15px] font-semibold text-slate-800">
+                  <p className="text-[15px] font-semibold text-adm-fg">
                     {entry.stato === "ok" ? "✅" : entry.stato === "sospetto" ? "⚠️" : "❌"}{" "}
                     {entry.label}
                   </p>
-                  <p className="mt-1 text-[14.5px] leading-6 text-slate-600">
+                  <p className="mt-1 text-[14.5px] leading-6 text-adm-muted">
                     {entry.spiegazione}
                   </p>
                   {entry.trovato && (
-                    <p className="mt-2 break-all rounded bg-slate-50 px-3 py-2 font-mono text-[13.5px] text-slate-700">
+                    <p className="mt-2 break-all rounded bg-adm-surface-2 px-3 py-2 font-mono text-[13.5px] text-adm-muted">
                       {entry.trovato}
                     </p>
                   )}
                   {entry.daScrivere && (
                     <>
-                      <p className="mt-2 text-[14px] text-slate-500">
+                      <p className="mt-2 text-[14px] text-adm-muted">
                         Da aggiungere come record <b>TXT</b> nel «Pannello DNS»
                         di ServerPlan (è quella la zona che conta, non Plesk):
                       </p>
-                      <p className="mt-1 break-all rounded bg-violet-50 px-3 py-2 font-mono text-[13.5px] text-violet-900">
+                      <p className="mt-1 break-all rounded bg-adm-accento-soft px-3 py-2 font-mono text-[13.5px] text-adm-accento-testo">
                         {entry.daScrivere}
                       </p>
                     </>

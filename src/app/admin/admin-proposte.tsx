@@ -120,29 +120,29 @@ export const AdminProposte = ({ adminKey }: { adminKey: string }) => {
       className="adm-pannello space-y-4"
     >
       <div>
-        <h2 className="flex items-center gap-2 text-[19px] font-semibold text-slate-900">
-          <ShieldQuestion className="size-5 text-amber-600" aria-hidden="true" />
+        <h2 className="flex items-center gap-2 text-[19px] font-semibold text-adm-fg">
+          <ShieldQuestion className="size-5 text-adm-allerta" aria-hidden="true" />
           Proposte dell&apos;assistente
         </h2>
-        <p className="mt-1 text-[14px] text-muted-foreground">
+        <p className="mt-1 text-[14px] text-adm-muted">
           Nessuna di queste è stata applicata: l&apos;assistente le ha solo
           preparate, e partono quando le confermi tu.
         </p>
       </div>
 
       {messaggio && (
-        <p data-testid="proposte-messaggio" className="text-[14px] font-medium text-slate-800">
+        <p data-testid="proposte-messaggio" className="text-[14px] font-medium text-adm-fg">
           {messaggio}
         </p>
       )}
 
       {proposte === null ? (
-        <p className="flex items-center gap-2 text-[14px] text-muted-foreground">
+        <p className="flex items-center gap-2 text-[14px] text-adm-muted">
           <Loader className="size-4 animate-spin" aria-hidden="true" />
           Carico…
         </p>
       ) : proposte.length === 0 ? (
-        <p data-testid="proposte-vuote" className="text-[14px] text-muted-foreground">
+        <p data-testid="proposte-vuote" className="text-[14px] text-adm-muted">
           Nessuna proposta in attesa.
         </p>
       ) : (
@@ -153,32 +153,32 @@ export const AdminProposte = ({ adminKey }: { adminKey: string }) => {
               <li
                 key={p.id}
                 data-testid={`proposta-${p.id}`}
-                className="rounded-xl border border-dashed border-amber-400 bg-amber-50 p-4"
+                className="rounded-xl border border-dashed border-adm-allerta-bordo bg-adm-allerta-soft p-4"
               >
-                <p className="flex flex-wrap items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-amber-800">
+                <p className="flex flex-wrap items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-adm-allerta">
                   <Icona className="size-4" aria-hidden="true" />
                   In attesa · non applicata
                 </p>
-                <p className="mt-2 text-[15px] font-semibold text-slate-900">
+                <p className="mt-2 text-[15px] font-semibold text-adm-fg">
                   {TITOLO[p.tipo]?.(p) ?? p.azione}
                 </p>
-                <p className="text-[14px] text-slate-700">
+                <p className="text-[14px] text-adm-muted">
                   {p.nome ?? p.bersaglioId}
                   {p.handle && <span className="ml-1 opacity-70">@{p.handle}</span>}
                 </p>
                 {p.motivo && (
-                  <p className="mt-1 text-[14px] text-slate-700">
+                  <p className="mt-1 text-[14px] text-adm-muted">
                     <b>Perché:</b> {p.motivo}
                   </p>
                 )}
                 {p.tipo === "avviso" && (
                   // Il testo si legge PRIMA di approvare: e' una mail a una
                   // persona vera, e non si richiama.
-                  <p className="mt-2 whitespace-pre-wrap rounded-lg border bg-white p-3 text-[14px] text-slate-800">
+                  <p className="mt-2 whitespace-pre-wrap rounded-lg border bg-adm-surface p-3 text-[14px] text-adm-fg">
                     {String(p.dati?.testo ?? "")}
                   </p>
                 )}
-                <p className="mt-2 text-[13px] text-muted-foreground">
+                <p className="mt-2 text-[13px] text-adm-muted">
                   Proposta da {p.propostaDa}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -187,7 +187,7 @@ export const AdminProposte = ({ adminKey }: { adminKey: string }) => {
                     data-testid={`proposta-approva-${p.id}`}
                     disabled={occupata === p.id}
                     onClick={() => void decidi(p.id, "approva")}
-                    className="min-h-11 rounded-xl bg-slate-900 px-4 text-[14px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+                    className="min-h-11 rounded-xl bg-adm-bg px-4 text-[14px] font-semibold text-adm-su-accento transition hover:bg-adm-bg disabled:opacity-50"
                   >
                     Approva ed esegui
                   </button>
@@ -196,7 +196,7 @@ export const AdminProposte = ({ adminKey }: { adminKey: string }) => {
                     data-testid={`proposta-scarta-${p.id}`}
                     disabled={occupata === p.id}
                     onClick={() => void decidi(p.id, "scarta")}
-                    className="min-h-11 rounded-xl border px-4 text-[14px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                    className="min-h-11 rounded-xl border px-4 text-[14px] font-semibold text-adm-muted transition hover:bg-adm-surface-2 disabled:opacity-50"
                   >
                     Scarta
                   </button>

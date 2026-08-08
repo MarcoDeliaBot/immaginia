@@ -88,7 +88,7 @@ export const AdminBlocco = ({
     open={apertoDiDefault}
     data-testid={testId ?? "admin-blocco"}
     data-blocco="1"
-    className="group rounded-2xl border border-slate-200 bg-white [&[open]]:pb-4"
+    className="group rounded-2xl border border-adm-bordo bg-adm-surface [&[open]]:pb-4"
   >
     {/* ── UNA GRIGLIA, E IL TITOLO È UN <h2> (2/8, secondo giro) ──
         La prima versione impilava titolo e sottotitolo dentro uno `<span>`, e
@@ -103,9 +103,9 @@ export const AdminBlocco = ({
         `<span>`, che sarebbe annidamento non valido.
         Freccia e numero restano allineati alla PRIMA riga: centrarli li
         porterebbe accanto alla spiegazione, cioè alla riga sbagliata. */}
-    <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[auto_1fr_auto] items-start gap-x-3 rounded-2xl px-4 py-3.5 transition hover:bg-slate-50 sm:px-5">
-      <ChevronRight className="mt-0.5 size-4 shrink-0 text-slate-400 transition group-open:rotate-90" />
-      <h2 className="min-w-0 text-[16px] font-bold text-slate-900">{titolo}</h2>
+    <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[auto_1fr_auto] items-start gap-x-3 rounded-2xl px-4 py-3.5 transition hover:bg-adm-surface-2 sm:px-5">
+      <ChevronRight className="mt-0.5 size-4 shrink-0 text-adm-muted transition group-open:rotate-90" />
+      <h2 className="min-w-0 text-[16px] font-bold text-adm-fg">{titolo}</h2>
       {/* Il pallino non si allinea in cima come la freccia: è alto 28px contro
           i 21 della riga del titolo, e lo farebbe sporgere. Gli basta stare
           sulla PRIMA riga, ed è dove sta. */}
@@ -114,8 +114,8 @@ export const AdminBlocco = ({
           data-testid={testIdConteggio}
           className={
             tono === "attesa"
-              ? "inline-flex h-7 shrink-0 items-center rounded-full bg-amber-100 px-2.5 text-[13px] font-semibold tabular-nums text-amber-800"
-              : "inline-flex h-7 shrink-0 items-center rounded-full bg-primary/10 px-2.5 text-[13px] font-semibold tabular-nums text-primary"
+              ? "inline-flex h-7 shrink-0 items-center rounded-full bg-adm-allerta-soft px-2.5 text-[13px] font-semibold tabular-nums text-adm-allerta"
+              : "inline-flex h-7 shrink-0 items-center rounded-full bg-adm-accento-soft px-2.5 text-[13px] font-semibold tabular-nums text-adm-accento-testo"
           }
         >
           {conteggio}
@@ -123,7 +123,7 @@ export const AdminBlocco = ({
         </span>
       )}
       {sottotitolo && (
-        <span className="col-start-2 mt-0.5 block text-[13px] text-slate-500">
+        <span className="col-start-2 mt-0.5 block text-[13px] text-adm-muted">
           {sottotitolo}
         </span>
       )}

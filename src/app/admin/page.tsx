@@ -319,30 +319,30 @@ const AdminPage = () => {
 
   if (checking) {
     return (
-      <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <p className="text-[16px] text-muted-foreground">Un attimo…</p>
+      <main className="min-h-screen bg-adm-surface-2 flex items-center justify-center p-6">
+        <p className="text-[16px] text-adm-muted">Un attimo…</p>
       </main>
     );
   }
 
   if (!authed) {
     return (
-      <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+      <main className="min-h-screen bg-adm-surface-2 flex items-center justify-center p-6">
         <form
           data-testid="admin-login"
-          className="w-full max-w-md rounded-2xl border bg-white p-8 shadow-sm space-y-4"
+          className="w-full max-w-md rounded-2xl border bg-adm-surface p-8 shadow-sm space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
             if (input.trim()) void load(input.trim());
           }}
         >
           <div className="flex items-center gap-3">
-            <KeyRound className="size-7 text-primary" />
-            <h1 className="text-[22px] font-bold text-slate-900">
+            <KeyRound className="size-7 text-adm-accento-testo" />
+            <h1 className="text-[22px] font-bold text-adm-fg">
               Pannello di controllo
             </h1>
           </div>
-          <p className="text-[15px] text-muted-foreground">
+          <p className="text-[15px] text-adm-muted">
             Stanza privata di Immaginia. Serve la chiave di amministrazione.
           </p>
           <input
@@ -351,10 +351,10 @@ const AdminPage = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Chiave admin"
-            className="w-full rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+            className="w-full rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-adm-accento-testo"
           />
           {error && (
-            <p data-testid="admin-error" className="text-[16px] text-red-600">
+            <p data-testid="admin-error" className="text-[16px] text-adm-guasto">
               {error}
             </p>
           )}
@@ -362,7 +362,7 @@ const AdminPage = () => {
             type="submit"
             disabled={loading || !input.trim()}
             data-testid="admin-enter"
-            className="w-full h-12 rounded-xl bg-primary text-white text-[16px] font-semibold disabled:opacity-50"
+            className="w-full h-12 rounded-xl bg-adm-accento text-adm-su-accento text-[16px] font-semibold disabled:opacity-50"
           >
             {loading ? "Verifico…" : "Entra"}
           </button>
@@ -380,7 +380,7 @@ const AdminPage = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 p-4 sm:p-6 md:p-10">
+    <main className="min-h-screen bg-adm-surface-2 p-4 sm:p-6 md:p-10">
       {previewProject && (
         <AdminProjectPreview
           target={previewProject}
@@ -400,14 +400,14 @@ const AdminPage = () => {
             (`flex-1`) invece di pretendere la loro: da 640px in su tornano
             larghi quanto il testo (`sm:flex-none`). */}
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-[22px] font-bold text-slate-900 sm:text-[26px]">
+          <h1 className="text-[22px] font-bold text-adm-fg sm:text-[26px]">
             Immaginia — pannello di controllo
           </h1>
           <div className="flex w-full items-center gap-2 sm:w-auto">
             <Link
               href="/admin/tickets"
               data-testid="admin-tickets-link"
-              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-2.5 text-[15px] font-medium hover:border-primary/50 sm:h-11 sm:flex-none sm:px-4"
+              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-adm-surface px-2.5 text-[15px] font-medium hover:border-adm-accento-testo sm:h-11 sm:flex-none sm:px-4"
             >
               <LifeBuoy className="size-4 shrink-0" aria-hidden="true" /> <span className="truncate">Ticket</span>
               {/* Notifica (Marco 24/7): quanti aspettano risposta, adesso. */}
@@ -418,7 +418,7 @@ const AdminPage = () => {
               onClick={() => void load(key)}
               disabled={loading}
               data-testid="admin-refresh"
-              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-2.5 text-[15px] font-medium hover:border-primary/50 disabled:opacity-50 sm:h-11 sm:flex-none sm:px-4"
+              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-adm-surface px-2.5 text-[15px] font-medium hover:border-adm-accento-testo disabled:opacity-50 sm:h-11 sm:flex-none sm:px-4"
             >
               <RefreshCw className={loading ? "size-4 shrink-0 animate-spin" : "size-4 shrink-0"} /> <span className="truncate">Aggiorna</span>
             </button>
@@ -431,7 +431,7 @@ const AdminPage = () => {
                   localStorage.removeItem(KEY_STORAGE);
                 } catch {}
               }}
-              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-2.5 text-[15px] font-medium hover:border-red-300 sm:h-11 sm:flex-none sm:px-4"
+              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-adm-surface px-2.5 text-[15px] font-medium hover:border-adm-guasto-bordo sm:h-11 sm:flex-none sm:px-4"
             >
               <LogOut className="size-4 shrink-0" /> <span className="truncate">Esci</span>
             </button>
@@ -461,7 +461,7 @@ const AdminPage = () => {
             className="adm-pannello space-y-6"
           >
             {detailLoading && !detail[openSection] ? (
-              <p className="text-[15px] text-muted-foreground">Carico i dati…</p>
+              <p className="text-[15px] text-adm-muted">Carico i dati…</p>
             ) : (
               <AdminAnalyticsSections
                 section={openSection}
@@ -482,15 +482,15 @@ const AdminPage = () => {
         {/* ── DIAGNOSI/ATTIVA superuser (Marco 22/7): se il ruolo non è
             ancora superuser, il proprietario si riattiva da qui ── */}
         {who && (!who.loggedIn || who.role !== "superuser") && (
-          <section data-testid="claim-super-banner" className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+          <section data-testid="claim-super-banner" className="rounded-2xl border border-adm-allerta-bordo bg-adm-allerta-soft p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 {!who.loggedIn ? (
                   <>
-                    <p className="text-[16px] font-semibold text-amber-900">
+                    <p className="text-[16px] font-semibold text-adm-allerta">
                       Non risulti loggato con un account
                     </p>
-                    <p className="text-[14px] text-amber-800">
+                    <p className="text-[14px] text-adm-allerta">
                       Sei nel pannello tramite la chiave, ma per creare utenti e
                       assegnare i ruoli serve una <b>sessione</b>: fai login con il
                       tuo account (stesso indirizzo — con o senza «www» — che usi
@@ -499,17 +499,17 @@ const AdminPage = () => {
                   </>
                 ) : (
                   <>
-                    <p className="text-[16px] font-semibold text-amber-900">
+                    <p className="text-[16px] font-semibold text-adm-allerta">
                       Il tuo ruolo non è ancora «superuser»
                     </p>
-                    <p className="text-[14px] text-amber-800">
+                    <p className="text-[14px] text-adm-allerta">
                       Sei <b>{who.email ?? "sconosciuto"}</b> · ruolo attuale:{" "}
                       <b>{who.role ?? "nessuno"}</b>. Per creare utenti e
                       riassegnare/eliminare i template serve il ruolo superuser.
                     </p>
                   </>
                 )}
-                <p className="mt-1.5 text-[12px] text-amber-700" data-testid="claim-diagnostics">
+                <p className="mt-1.5 text-[12px] text-adm-allerta" data-testid="claim-diagnostics">
                   Diagnostica · sessione:{" "}
                   <b>{who.loggedIn ? (who.email ?? "attiva") : "assente"}</b> · ruolo:{" "}
                   <b>{who.role ?? "—"}</b> · chiave:{" "}
@@ -522,12 +522,12 @@ const AdminPage = () => {
                   data-testid="claim-super"
                   onClick={() => void claimSuperuser()}
                   disabled={!who.loggedIn}
-                  className="h-11 px-5 rounded-xl bg-amber-600 text-white text-[15px] font-semibold hover:bg-amber-700 transition disabled:opacity-50"
+                  className="h-11 px-5 rounded-xl bg-adm-allerta-pieno text-adm-su-accento text-[15px] font-semibold hover:bg-adm-allerta-pieno transition disabled:opacity-50"
                 >
                   Attiva il mio ruolo superuser
                 </button>
                 {claimMsg && (
-                  <span data-testid="claim-msg" className="text-[14px] font-medium text-amber-900">
+                  <span data-testid="claim-msg" className="text-[14px] font-medium text-adm-allerta">
                     {claimMsg}
                   </span>
                 )}
@@ -557,7 +557,7 @@ const AdminPage = () => {
                   onChange={(e) => setNu({ ...nu, name: e.target.value })}
                   placeholder="Nome e cognome"
                   data-testid="nu-name"
-                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-adm-accento-testo"
                 />
                 <input
                   value={nu.email}
@@ -565,7 +565,7 @@ const AdminPage = () => {
                   placeholder="Email"
                   type="email"
                   data-testid="nu-email"
-                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-adm-accento-testo"
                 />
                 <input
                   value={nu.password}
@@ -573,13 +573,13 @@ const AdminPage = () => {
                   placeholder="Password provvisoria (min 8)"
                   type="text"
                   data-testid="nu-password"
-                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-adm-accento-testo"
                 />
                 <select
                   value={nu.role}
                   onChange={(e) => setNu({ ...nu, role: e.target.value as "user" | "admin" })}
                   data-testid="nu-role"
-                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-adm-accento-testo"
                 >
                   <option value="user">Ruolo: utente</option>
                   <option value="admin">Ruolo: admin</option>
@@ -591,20 +591,21 @@ const AdminPage = () => {
                   disabled={nuBusy || !nu.name.trim() || !nu.email.trim() || nu.password.length < 8}
                   onClick={() => void createUser()}
                   data-testid="nu-submit"
-                  className="h-12 px-5 rounded-xl bg-primary text-white text-[16px] font-semibold disabled:opacity-50 inline-flex items-center gap-2"
+                  className="h-12 px-5 rounded-xl bg-adm-accento text-adm-su-accento text-[16px] font-semibold disabled:opacity-50 inline-flex items-center gap-2"
                 >
                   <UserPlus className="size-4" /> Crea utente
                 </button>
                 {nuMsg && (
                   <span
                     data-testid="nu-msg"
-                    className={nuMsg.ok ? "text-[14px] font-medium text-emerald-600" : "text-[14px] font-medium text-red-600"}
+                    data-esito={nuMsg.ok ? "ok" : "errore"}
+                    className={nuMsg.ok ? "text-[14px] font-medium text-adm-ok" : "text-[14px] font-medium text-adm-guasto"}
                   >
                     {nuMsg.text}
                   </span>
                 )}
               </div>
-              <p className="mt-3 text-[13px] text-muted-foreground">
+              <p className="mt-3 text-[13px] text-adm-muted">
                 La password è provvisoria: comunicala all&apos;utente, che potrà
                 cambiarla. L&apos;email dev&apos;essere nuova (non già registrata).
               </p>
