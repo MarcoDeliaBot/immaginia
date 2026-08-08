@@ -19,6 +19,72 @@
 
 ---
 
+## 8 agosto 2026 (ottavo blocco) - voce 62: la texture dentro le lettere
+
+Marco: «procedi con la texture dentro le lettere».
+
+**Il motivo si GENERA, non si carica.** Kittl mette immagini dentro i glifi;
+un'immagine però va scaricata, pesa nel progetto e va servita da qualche parte.
+Qui il motivo si disegna da codice su un quadratino che poi si ripete: quattro
+motivi — righe, punti, quadri, grana — a **zero byte** nel pacchetto e zero
+rete. E si adatta al colore del testo invece di combatterlo, perché il colore
+del tratto è quello della scritta scurito.
+
+⚠️ **La grana è REGOLARE, non casuale**: `Math.random()` darebbe un disturbo
+diverso a ogni ridisegno, cioè un testo che «formicola» mentre lo si sposta.
+Il motivo dipende solo dalla posizione.
+
+### Due difetti trovati dalla prova, non dal ragionamento
+
+**1. Togliendo la texture si perdeva il colore.** Appena il riempimento diventa
+un motivo, `fill` non è più una stringa: alla chiamata dopo, la funzione che
+legge il colore vero non sapeva più leggerlo e ripiegava sul predefinito. Il
+testo arancione tornava **viola scuro**. Adesso il colore si ricorda *prima* di
+sostituire il riempimento.
+
+**2. L'immagine del motivo finiva dentro OGNI salvataggio.** Un `Pattern` di
+Fabric si serializza come immagine in chiaro: dieci scritte sarebbero state
+decine di kilobyte in ogni progetto, che viaggiano a ogni apertura **e a ogni
+salvataggio automatico**. Adesso `toObject` rimette il colore al posto del
+motivo, e all'apertura il motivo si ridisegna da `textTexture` — che è una
+parola. Stessa scelta del tracciato delle forme: ciò che si sa ricalcolare non
+si conserva. La prova lo pretende: `data:image/png` non deve comparire nel
+progetto salvato.
+
+### ⚠️ E una diagnosi mia che era viziata dalla misura
+
+Guardando gli screenshot la texture sembrava «rumore», e ho cambiato i
+parametri per farla scalare col corpo del testo. Poi ho controllato: **il
+canvas dell'editor era a zoom 0.41**, quindi lo screenshot mostrava il motivo
+due volte e mezzo più fitto del vero. Esportando l'oggetto alla sua risoluzione
+naturale — come esce in stampa — le righe erano pulite **già prima**.
+
+La scala **resta** perché è giusta lo stesso (su un testo piccolo un motivo
+grande sarebbe illeggibile), ma la ragione per cui l'ho scritta era sbagliata,
+e resta scritto: uno screenshot del foglio non è la resa del lavoro. Per
+guardare un effetto si esporta l'oggetto, non si fotografa lo schermo.
+
+### ⚠️ Un tetto è stato alzato, ed è una decisione di Marco
+
+«Peso totale per aprire l'editor (raw)» da **1.676.000 a 1.681.000**: la
+texture pesa **2.196 byte** misurati.
+
+**Che cosa è stato provato prima**, perché la regola 18 dice di pagare il posto
+invece di alzare il tetto: il disegno dei motivi è uscito in
+`text-texture-motivi.ts` e arriva con `import()` (chi non usa la texture non lo
+scarica), e il codice è stato compattato. **Il gzip è rientrato** — 507.958 su
+508.000 — **il raw no**, e la ragione sta nella natura del numero: `rawTot`
+somma **tutti** i chunk, compresi quelli differiti. Su quel budget il
+caricamento pigro non toglie un byte, sposta solo **quando** lo si paga.
+
+Portati i numeri a Marco, che ha scelto il rialzo dichiarato. L'argomento: in
+rete viaggia il **gzip**, e lì la texture costa ~700 byte e rientra nel tetto
+di sempre. Il rialzo è scritto per esteso accanto alla riga del gate — un
+numero cambiato in silenzio è proprio ciò che quel commento vieta.
+
+**Verifiche**: typecheck e lint puliti · unitari **2118/2118** · prova in
+browser **31 controlli** · budget verdi.
+
 ## 8 agosto 2026 (settimo blocco) - voce 62: le ombre a blocco e 3D
 
 Marco: «procedi con le ombre a blocco e 3D».

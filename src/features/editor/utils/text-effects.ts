@@ -1,4 +1,4 @@
-import { fabric } from "fabric";
+﻿import { fabric } from "fabric";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Effetti testo (#57) — come il pannello "Effetti" di Canva.
@@ -60,6 +60,27 @@ function setupTextFxRender() {
   const proto = fabric.Textbox.prototype as any;
   const orig = proto._render as (ctx: CanvasRenderingContext2D) => void;
   if (typeof orig !== "function") return;
+
+  // ── ⚠️ IL MOTIVO NON ENTRA NEL PROGETTO SALVATO (8/8) ──
+  // Misurato dalla prova, non temuto: `toJSON` portava dentro il motivo come
+  // immagine in chiaro (`data:image/png;base64,…`) per OGNI testo con texture.
+  // Dieci scritte sarebbero state decine di kilobyte dentro ogni salvataggio,
+  // e quel peso viaggia a ogni apertura E a ogni salvataggio automatico.
+  //
+  // Qui il riempimento salvato torna a essere il COLORE: il motivo si ridisegna
+  // all'apertura da `textTexture`, che è una parola. Stessa scelta del
+  // tracciato delle forme — ciò che si sa ricalcolare non si conserva.
+  const origToObject = proto.toObject as (chiavi?: string[]) => Record<string, unknown>;
+  if (typeof origToObject === "function") {
+    proto.toObject = function (this: TextboxInterno, chiavi?: string[]) {
+      const out = origToObject.call(this, chiavi);
+      if (this.textTexture) {
+        out.fill =
+          (this as unknown as { effectBaseFill?: string }).effectBaseFill ?? "#1A1533";
+      }
+      return out;
+    };
+  }
 
   proto._render = function (this: fabric.Textbox, ctx: CanvasRenderingContext2D) {
     const effect = (this as any).textEffect as TextEffect | undefined;
@@ -372,8 +393,127 @@ type TextboxInterno = Omit<fabric.Textbox, "path"> & {
   path?: fabric.Path;
   curve?: number;
   textShape?: TextShape;
+  textTexture?: TextTexture;
   calcTextWidth?: () => number;
   initDimensions?: () => void;
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TEXTURE DENTRO LE LETTERE (voce 62, 8/8)
+//
+// ── PERCHÉ SI GENERA INVECE DI CARICARLA ──
+// Kittl mette immagini dentro i glifi. Un'immagine però va scaricata, pesa nel
+// progetto e va servita da qualche parte. Qui il motivo si **disegna da
+// codice** su un quadratino di 12-24 pixel che poi si ripete: zero file, zero
+// rete, zero byte nel pacchetto — e si adatta al colore del testo invece di
+// combatterlo.
+//
+// ⚠️ IL MOTIVO NON VIENE SALVATO NEL PROGETTO, e non è un dettaglio: un
+// `Pattern` di Fabric si serializza come immagine in chiaro dentro il JSON, e
+// dieci scritte diventerebbero decine di kilobyte dentro ogni salvataggio. Si
+// salva **il nome** (`textTexture`) e si ridisegna all'apertura — la stessa
+// scelta fatta per il tracciato delle forme poche ore fa, e per la stessa
+// ragione: ciò che si può ricalcolare non si conserva.
+// ─────────────────────────────────────────────────────────────────────────────
+export type TextTexture = "righe" | "puntini" | "quadretti" | "grana";
+
+export const TEXT_TEXTURES: { value: TextTexture; label: string }[] = [
+  { value: "righe", label: "Righe" },
+  { value: "puntini", label: "Punti" },
+  { value: "quadretti", label: "Quadri" },
+  { value: "grana", label: "Grana" },
+];
+
+/**
+ * Misure del quadratino che si ripete. Pura: si prova senza un canvas.
+ *
+ * ⚠️ `scala` non è una rifinitura: senza, il motivo si vede solo sui testi
+ * piccoli. Misurato guardando lo schermo — a corpo 96 un quadratino da 12
+ * pixel è così fitto che i tratti si fondono, e la scritta esce semplicemente
+ * «di un arancione più scuro». La prova che conta i colori diceva di sì (101 →
+ * 242) mentre l'occhio diceva di no: il motivo c'era, non si distingueva.
+ * Il quadratino cresce col corpo del testo, con un tetto perché su un titolo
+ * enorme non diventi una bandiera a due righe.
+ */
+export const parametriMotivo = (t: TextTexture, scala = 1) => {
+  const k = Math.max(1, Math.min(4, scala));
+  const m = (x: number) => Math.round(x * k * 10) / 10;
+  switch (t) {
+    case "puntini":
+      return { lato: m(14), passo: m(7), spessore: m(2.2) };
+    case "quadretti":
+      return { lato: m(18), passo: m(9), spessore: m(1.8) };
+    case "grana":
+      return { lato: m(24), passo: m(6), spessore: m(2.4) };
+    case "righe":
+    default:
+      return { lato: m(14), passo: m(7), spessore: m(2.6) };
+  }
+};
+
+/** Quanto ingrandire il motivo per un dato corpo del testo. */
+export const scalaMotivo = (fontSize: number): number =>
+  Math.max(1, Math.min(4, (fontSize || 32) / 34));
+
+/**
+ * Scurisce un colore `#rrggbb` della frazione data. Pura, e provata: è il
+ * pezzo che decide se la texture si VEDE — un motivo troppo vicino al colore
+ * di fondo produce lettere che sembrano piatte, cioè un effetto che non c'è.
+ *
+ * Un colore che non si sa leggere torna scuro invece di lanciare: qui dentro
+ * arrivano anche gradienti e motivi, e un'eccezione fermerebbe il disegno.
+ */
+export const scurisci = (colore: string, quanto = 0.45): string => {
+  const m = /^#([0-9a-f]{6})$/i.exec(colore.trim());
+  if (!m) return "#1A1533";
+  const n = parseInt(m[1], 16);
+  const canale = (spostamento: number) =>
+    Math.max(0, Math.round(((n >> spostamento) & 255) * (1 - quanto)));
+  const hex = (v: number) => v.toString(16).padStart(2, "0");
+  return `#${hex(canale(16))}${hex(canale(8))}${hex(canale(0))}`;
+};
+
+export const getTextTexture = (o?: fabric.Object | null): TextTexture | null =>
+  ((o as TextboxInterno | null | undefined)?.textTexture as TextTexture) ?? null;
+
+/** Mette (o toglie, con `null`) il motivo dentro le lettere. */
+export const applyTextTexture = async (
+  o: fabric.Object,
+  tipo: TextTexture | null,
+) => {
+  const t = o as TextboxInterno;
+  const base = baseFill(t);
+  // ⚠️ IL COLORE VERO SI RICORDA PRIMA, e la prova ha mostrato perché: appena
+  // il riempimento diventa un motivo, `fill` non è più una stringa — quindi
+  // alla seconda chiamata `baseFill` non saprebbe più leggerlo e ripiegherebbe
+  // sul colore predefinito. Togliendo la texture il testo diventava viola
+  // scuro invece di tornare arancione: il colore scelto, perso in silenzio.
+  (t as unknown as { effectBaseFill?: string }).effectBaseFill = base;
+  t.textTexture = tipo ?? undefined;
+  if (!tipo) {
+    t.set({ fill: base });
+    t.dirty = true;
+    return;
+  }
+  // ⚠️ IL DISEGNO ARRIVA DIFFERITO, e non è eleganza: tenendolo qui dentro il
+  // «Peso totale per aprire l'editor» sforava di 2.813 byte (1.678.813 su
+  // 1.676.000). Il tetto non si alza — e questo codice serve solo a chi una
+  // texture la applica davvero, quindi chi non la usa non lo scarica.
+  // Nessuno aspetta questa promessa: su un progetto che si riapre con una
+  // texture il testo compare a tinta unita per un lampo e poi si riempie.
+  const { creaMotivo } = await import(
+    "@/features/editor/utils/text-texture-motivi"
+  );
+  const tela = creaMotivo(tipo, base, scurisci(base), scalaMotivo(t.fontSize ?? 32));
+  if (!tela) return;
+  t.set({
+    fill: new fabric.Pattern({
+      source: tela as unknown as string,
+      repeat: "repeat",
+    }) as unknown as string,
+  });
+  t.canvas?.requestRenderAll();
+  t.dirty = true;
 };
 
 export const getTextShape = (o?: fabric.Object | null): TextShape =>
@@ -490,9 +630,16 @@ export const senzaTracciatiDelTesto = <T,>(data: T): T => {
   const oggetti = (data as { objects?: unknown[] } | null)?.objects;
   if (!Array.isArray(oggetti)) return data;
   for (const o of oggetti) {
-    const obj = o as { type?: string; path?: unknown };
-    if (obj && typeof obj === "object" && obj.type === "textbox" && obj.path) {
-      delete obj.path;
+    const obj = o as { type?: string; path?: unknown; fill?: unknown; textTexture?: unknown };
+    if (!obj || typeof obj !== "object" || obj.type !== "textbox") continue;
+    if (obj.path) delete obj.path;
+    // ⚠️ E lo stesso vale per il MOTIVO dentro le lettere: un `Pattern`
+    // serializzato porta con sé l'immagine in chiaro, e al ricaricamento
+    // arriverebbe come oggetto nudo esattamente come il tracciato. Si toglie
+    // il riempimento **solo se** c'è il nome per rifarlo — altrimenti si
+    // cancellerebbe il colore di chi la texture non la usa.
+    if (obj.textTexture && obj.fill && typeof obj.fill === "object") {
+      delete obj.fill;
     }
   }
   return data;
@@ -506,9 +653,14 @@ export const senzaTracciatiDelTesto = <T,>(data: T): T => {
 export const normalizzaFormeTesto = (canvas: fabric.Canvas) => {
   for (const o of canvas.getObjects()) {
     if (o.type !== "textbox") continue;
+    // il motivo prima della forma: rifà il riempimento, che la forma non tocca.
+    // ⚠️ Non si aspetta: il disegno del motivo arriva differito, e mettere in
+    // attesa il caricamento di un progetto per un riempimento sarebbe pagare
+    // con l'apertura di tutti una cosa che riguarda un testo solo.
+    const texture = getTextTexture(o);
+    if (texture) void applyTextTexture(o, texture);
     const amount = getCurve(o);
-    if (!amount) continue;
-    applyTextShape(o, getTextShape(o), amount);
+    if (amount) applyTextShape(o, getTextShape(o), amount);
   }
 };
 

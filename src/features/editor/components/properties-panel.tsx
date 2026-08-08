@@ -16,6 +16,7 @@ import {
   Editor,
   TextEffect,
   TextShape,
+  TextTexture,
 } from "@/features/editor/types";
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { straightPathPoints } from "@/features/editor/utils/round-corners";
@@ -54,6 +55,7 @@ import {
   NumericField as Field,
   PropertySection as Section,
   TextShapePicker,
+  TextTexturePicker,
 } from "@/features/editor/components/properties/property-sections";
 import { PageLinkField } from "@/features/editor/components/properties/page-link-field";
 
@@ -96,6 +98,7 @@ export const PropertiesPanel = ({
   const [effect, setEffect] = useState<TextEffect>("none");
   const [curve, setCurve] = useState(0);
   const [shape, setShape] = useState<TextShape>("arco");
+  const [texture, setTexture] = useState<TextTexture | null>(null);
   // upscale AI (#64)
   // tipografia (#58)
   const [charSpacing, setCharSpacing] = useState(0);
@@ -158,6 +161,7 @@ export const PropertiesPanel = ({
       setEffect(editor.getTextEffect());
       setCurve(editor.getTextCurve());
       setShape(editor.getTextShape());
+      setTexture(editor.getTextTexture());
       setCharSpacing(Math.round(editor.getActiveCharSpacing() / 10));
       setLineHeight(Math.round(editor.getActiveLineHeight() * 100));
       setAiMsg("");
@@ -906,6 +910,7 @@ export const PropertiesPanel = ({
                   setCurve(c);
                 }}
               />
+              <TextTexturePicker editor={editor} texture={texture} onChange={setTexture} />
               <SliderField
                 label={t("props.curve")}
                 value={curve}

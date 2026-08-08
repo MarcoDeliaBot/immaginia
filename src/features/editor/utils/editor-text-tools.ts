@@ -4,11 +4,14 @@ import {
   applyCurve,
   applyTextEffect,
   applyTextShape,
+  applyTextTexture,
   getCurve,
   getTextEffect,
   getTextShape,
+  getTextTexture,
   type TextEffect,
   type TextShape,
+  type TextTexture,
 } from "@/features/editor/utils/text-effects";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -67,5 +70,11 @@ export const createTextTools = ({
       save();
     },
     getTextShape: () => getTextShape(selectedObjects[0]),
+    // Il motivo dentro le lettere. `null` lo toglie e rimette il colore.
+    setTextTexture: (texture: TextTexture | null) => {
+      suiTestiAttivi((o) => applyTextTexture(o, texture));
+      save();
+    },
+    getTextTexture: () => getTextTexture(selectedObjects[0]),
   };
 };

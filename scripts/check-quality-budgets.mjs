@@ -1228,7 +1228,30 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // che è quello di sempre; senza il rialzo ne restavano **12**, e con una
       // variazione di ±130 byte fra una build e l'altra sarebbe diventato un
       // rosso a caso, cioè un cancello che si impara a ignorare.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_676_000, " B");
+      // ── ⚠️ 8/8 — QUESTO TETTO SALE ANCORA, E ANCHE STAVOLTA È UN VERO RIALZO
+      // Da 1.676.000 a 1.681.000. Li ha aggiunti la **texture dentro le
+      // lettere** (voce 62): quattro motivi disegnati da codice, +2.196 byte
+      // misurati. Decisione di Marco, presa sui numeri e non di slancio.
+      //
+      // **Che cosa è stato provato prima, perché la regola 18 chiede di pagare
+      // il posto invece di alzare il tetto:**
+      //  · il disegno dei motivi è uscito in `text-texture-motivi.ts` e arriva
+      //    con `import()` — chi non usa la texture non lo scarica;
+      //  · il codice è stato compattato (puntini e grana sulla stessa griglia).
+      // Il **gzip è rientrato** grazie a questo — 507.958 su 508.000 — ma il
+      // raw no, e la ragione è nella natura del numero: `rawTot` somma **tutti
+      // i chunk**, compresi quelli differiti. Su questo budget il caricamento
+      // pigro non toglie un byte; sposta soltanto **quando** lo si paga.
+      //
+      // **Perché è stato accettato.** Quello che viaggia davvero in rete è il
+      // gzip, e lì la texture costa **~700 byte** e rientra nel tetto di
+      // sempre. Il raw è una misura di appoggio, utile per vedere gli scatti —
+      // e questo scatto è dichiarato qui invece di essere nascosto.
+      //
+      // Il margine torna a ~2.800 byte, che è quello di sempre: senza il
+      // rialzo sarebbe stato **negativo**, cioè un cancello rosso in
+      // permanenza, che è il modo più rapido per insegnare a ignorarlo.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_681_000, " B");
       check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────

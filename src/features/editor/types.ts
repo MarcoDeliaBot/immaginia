@@ -11,10 +11,18 @@ import type {
   EditorCommandResult,
   EditorCommandSource,
 } from "@/features/editor/utils/editor-commands";
-import type { TextEffect, TextShape } from "@/features/editor/utils/text-effects";
+import type {
+  TextEffect,
+  TextShape,
+  TextTexture,
+} from "@/features/editor/utils/text-effects";
 
 export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
-export type { TextEffect, TextShape } from "@/features/editor/utils/text-effects";
+export type {
+  TextEffect,
+  TextShape,
+  TextTexture,
+} from "@/features/editor/utils/text-effects";
 
 // Regolazioni foto live (#59) — pannello "Ritocco"
 export interface ImageAdjust {
@@ -58,6 +66,10 @@ export const JSON_KEYS = [
   // un arco, cioè il lavoro cambiato senza un errore che lo dica. Assente
   // vale «arco», che è come si comportava il #57.
   "textShape",
+  // Il motivo dentro le lettere (voce 62, 8/8). Si salva il NOME, non
+  // l'immagine: un `Pattern` serializzato porterebbe la texture in chiaro
+  // dentro ogni progetto. Si ridisegna all'apertura.
+  "textTexture",
   "label",
   "frameName",
   // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
@@ -495,6 +507,8 @@ export interface Editor {
   getTextCurve: () => number;
   setTextShape: (shape: TextShape) => void;
   getTextShape: () => TextShape;
+  setTextTexture: (texture: TextTexture | null) => void;
+  getTextTexture: () => TextTexture | null;
   // Export extra (#65)
   savePngTransparent: (filename?: string) => void;
   // Grafici (#62) + Cornici (#61)

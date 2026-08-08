@@ -19,9 +19,12 @@ import { strict as assert } from "node:assert";
 import { test, describe } from "node:test";
 
 import {
+  parametriMotivo,
   pathDellaForma,
+  scurisci,
   senzaTracciatiDelTesto,
   TEXT_SHAPES,
+  TEXT_TEXTURES,
 } from "../src/features/editor/utils/text-effects";
 
 /** I numeri veri dentro una stringa di path, in ordine. */
@@ -155,6 +158,52 @@ describe("i tracciati escono dal progetto prima di riaprirlo", () => {
       assert.doesNotThrow(() => senzaTracciatiDelTesto(strano as never));
     }
   });
+});
+
+// ── La TEXTURE dentro le lettere (voce 62, 8/8) ─────────────────────────────
+// Il motivo si disegna su un canvas, quindi il disegno si prova in browser.
+// Qui si prova la parte che decide se la texture SI VEDE: il colore. Un motivo
+// troppo vicino al colore di fondo produce lettere che sembrano piatte — cioè
+// un effetto acceso che non si distingue da uno spento, il difetto peggiore
+// perché nessuno lo chiama guasto.
+describe("il colore del motivo si stacca dal fondo", () => {
+  test("scurisce davvero, e resta un colore leggibile", () => {
+    for (const c of ["#ffffff", "#FFB13D", "#7C3AED", "#123456"]) {
+      const s = scurisci(c);
+      assert.match(s, /^#[0-9a-f]{6}$/i, `${c} → «${s}» non è un colore`);
+      assert.notEqual(s.toLowerCase(), c.toLowerCase(), `${c} non è cambiato`);
+      const val = (x: string) => parseInt(x.slice(1), 16);
+      assert.ok(val(s) < val(c), `${c} → ${s}: non si è scurito`);
+    }
+  });
+
+  test("il nero non diventa un colore impossibile", () => {
+    // ⚠️ Scurire il nero deve restare nero, non produrre canali negativi che
+    // uscirebbero dalla stringa come «#-1-1-1».
+    assert.equal(scurisci("#000000"), "#000000");
+  });
+
+  test("un riempimento che non è un colore non fa esplodere il disegno", () => {
+    // Qui arrivano anche gradienti e motivi: `fill` non è sempre una stringa
+    // esadecimale. Un'eccezione fermerebbe il rendering dell'intero canvas.
+    for (const strano of ["", "rgb(1,2,3)", "url(#x)", "trasparente", "#fff"]) {
+      assert.doesNotThrow(() => scurisci(strano));
+      assert.match(scurisci(strano), /^#[0-9a-f]{6}$/i);
+    }
+  });
+});
+
+describe("le misure del motivo sono sensate", () => {
+  for (const { value } of TEXT_TEXTURES) {
+    test(`«${value}»: il passo sta dentro il quadratino`, () => {
+      const { lato, passo, spessore } = parametriMotivo(value);
+      assert.ok(lato > 0 && passo > 0 && spessore > 0, `${value}: misure a zero`);
+      // un passo più grande del lato disegnerebbe un solo segno, o nessuno:
+      // il motivo sembrerebbe assente.
+      assert.ok(passo <= lato, `${value}: passo ${passo} oltre il lato ${lato}`);
+      assert.ok(spessore < passo, `${value}: spessore ${spessore} riempie il passo ${passo}`);
+    });
+  }
 });
 
 describe("il cerchio si chiude", () => {

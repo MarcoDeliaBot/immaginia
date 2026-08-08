@@ -17,8 +17,13 @@ import { useEffect, useState } from "react";
 import { Hint } from "@/components/hint";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 import { SliderField } from "@/features/editor/components/slider-field";
-import type { AlignDirection, Editor, TextShape } from "@/features/editor/types";
-import { TEXT_SHAPES } from "@/features/editor/utils/text-effects";
+import type {
+  AlignDirection,
+  Editor,
+  TextShape,
+  TextTexture,
+} from "@/features/editor/types";
+import { TEXT_SHAPES, TEXT_TEXTURES } from "@/features/editor/utils/text-effects";
 import { FX_APPLY, type FxType } from "@/features/editor/utils/fx-core";
 import { BLEND_MODES } from "@/features/editor/utils/blend-modes";
 import {
@@ -399,6 +404,45 @@ export const TextShapePicker = ({
           )}
         >
           {s.label}
+        </button>
+      );
+    })}
+  </div>
+);
+
+// La texture dentro le lettere (voce 62, 8/8). Stessa forma del selettore
+// delle forme, e sta qui per lo stesso motivo: il pannello è al suo tetto.
+// Il motivo si toglie ripremendolo — senza, l'unico modo per tornare al
+// colore pieno sarebbe ricolorare il testo a mano.
+export const TextTexturePicker = ({
+  editor,
+  texture,
+  onChange,
+}: {
+  editor: Editor | undefined;
+  texture: TextTexture | null;
+  onChange: (t: TextTexture | null) => void;
+}) => (
+  <div className="mt-2 grid grid-cols-4 gap-1">
+    {TEXT_TEXTURES.map((x) => {
+      const attiva = texture === x.value;
+      return (
+        <button
+          key={x.value}
+          type="button"
+          data-testid={`texture-${x.value}`}
+          aria-pressed={attiva}
+          onClick={() => {
+            const nuova = attiva ? null : x.value;
+            editor?.setTextTexture(nuova);
+            onChange(nuova);
+          }}
+          className={cn(
+            "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
+            attiva ? "border-primary bg-primary text-white" : "hover:border-primary/50",
+          )}
+        >
+          {x.label}
         </button>
       );
     })}

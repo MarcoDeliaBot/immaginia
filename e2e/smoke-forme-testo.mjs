@@ -198,6 +198,68 @@ try {
     `tornando a «Nessuno» l'inchiostro torna com'era (${senza} → ${tolto})`,
   );
 
+  // ── 6 · LA TEXTURE DENTRO LE LETTERE (voce 62, 8/8) ──────────────────────
+  // ⚠️ Si misura la VARIETÀ dei colori, non la presenza di un riempimento.
+  // Un testo a tinta unita ha pochissimi colori distinti (il colore e i bordi
+  // sfumati); con un motivo dentro, i colori distinti crescono. Chiedere
+  // «il fill è un Pattern?» sarebbe verde anche con un motivo invisibile —
+  // per esempio se il colore del motivo finisse identico al fondo.
+  await p.evaluate(() => {
+    const ed = window.__ed;
+    const c = ed.canvas;
+    c.getObjects().filter((o) => o.type === "textbox").forEach((o) => c.remove(o));
+    ed.setTextEffect("none");
+    ed.addText("TEXTURE", { fontSize: 88 });
+    const t = c.getObjects().filter((o) => o.type === "textbox").pop();
+    t.set({ fill: "#FFB13D" });
+    c.setActiveObject(t);
+    c.requestRenderAll();
+  });
+  await p.waitForTimeout(500);
+
+  const coloriDistinti = () =>
+    p.evaluate(() => {
+      const el = document.querySelector("canvas");
+      const ctx = el.getContext("2d");
+      const d = ctx.getImageData(0, 0, el.width, el.height).data;
+      const visti = new Set();
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 200) continue;
+        visti.add(`${d[i] >> 3},${d[i + 1] >> 3},${d[i + 2] >> 3}`);
+      }
+      return visti.size;
+    });
+
+  const tintaUnita = await coloriDistinti();
+  await p.evaluate(() => window.__ed.setTextTexture("righe"));
+  await p.waitForTimeout(700);
+  const conMotivo = await coloriDistinti();
+  check(conMotivo > tintaUnita, `il motivo varia il riempimento (${tintaUnita} → ${conMotivo} colori)`);
+  check(
+    (await leggi()) && (await p.evaluate(() => window.__ed.getTextTexture())) === "righe",
+    "la texture è registrata sull'oggetto",
+  );
+
+  // si toglie ripremendola: il pulsante è un interruttore, non una via a senso unico
+  await p.evaluate(() => window.__ed.setTextTexture(null));
+  await p.waitForTimeout(600);
+  const tolta = await coloriDistinti();
+  check(tolta <= tintaUnita + 2, `togliendola si torna alla tinta unita (${conMotivo} → ${tolta})`);
+
+  // e sopravvive al salvataggio SENZA portarsi dietro l'immagine
+  const salvatoConMotivo = await p.evaluate(() => {
+    const ed = window.__ed;
+    ed.setTextTexture("puntini");
+    return JSON.stringify(ed.canvas.toJSON(["curve", "textShape", "textTexture"]));
+  });
+  check(/"textTexture":"puntini"/.test(salvatoConMotivo), "il NOME del motivo entra nel progetto");
+  // ⚠️ il controllo che protegge il peso: un `Pattern` serializzato porterebbe
+  // l'immagine in chiaro dentro OGNI salvataggio.
+  check(
+    !/data:image\/png;base64/.test(salvatoConMotivo),
+    "e l'immagine del motivo NON ci entra",
+  );
+
   await p.screenshot({ path: "e2e/_forme-testo.png" });
   console.log("screenshot: e2e/_forme-testo.png");
 } catch (e) {
