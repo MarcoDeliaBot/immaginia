@@ -238,11 +238,38 @@ const needsUncachedRender = (o: fabric.Object): boolean => {
   );
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ VOCE 83 — «SCRIVO IL TITOLO IN BIANCO E POI TORNA NERO DA SOLO»
+//
+// Segnalato da Marco il 3/8, rimasto senza spiegazione per cinque giorni.
+// Riprodotto in browser l'8/8, e la sequenza è questa:
+//
+//   1. testo nero, si applica un'ombra   → `effectBaseFill` = #000000
+//   2. si cambia il colore in BIANCO     → schermo #ffffff, ricordato #000000
+//   3. si cambia (o si riapplica) l'effetto → **il testo torna #000000**
+//
+// La causa era in questa funzione: leggeva `effectBaseFill` **prima** del
+// colore attuale. Quel campo nasce per ricordare il colore quando il
+// riempimento smette di essere un colore — con «contorno» diventa
+// `transparent`, con una texture diventa un motivo — ma una volta scritto
+// vinceva **per sempre**, anche dopo che l'utente aveva scelto un altro colore.
+//
+// ⚠️ «Senza che nessuno lo tocchi» si spiega così: non serve toccare il testo,
+// basta una qualunque azione che riapplichi l'effetto. Il ritardo di mezz'ora
+// resta non spiegato da questo meccanismo — nel codice non esiste nessun
+// lavoro programmato — ma il sintomo che si vede è esattamente questo.
+//
+// Adesso il colore ATTUALE vince, e il ricordo serve solo quando il
+// riempimento non è leggibile come colore. È l'ordine giusto: quello che
+// l'utente vede sullo schermo è quello che ha scelto.
+// ─────────────────────────────────────────────────────────────────────────────
+const NON_COLORI = new Set(["", "transparent", "none", "rgba(0,0,0,0)"]);
+
 const baseFill = (o: fabric.Object): string => {
-  const saved = (o as any).effectBaseFill;
-  if (saved) return saved;
   const f = o.fill;
-  return typeof f === "string" ? f : "#1A1533";
+  if (typeof f === "string" && !NON_COLORI.has(f.trim().toLowerCase())) return f;
+  const saved = (o as any).effectBaseFill;
+  return typeof saved === "string" && saved ? saved : "#1A1533";
 };
 
 export const applyTextEffect = (o: fabric.Object, effect: TextEffect) => {

@@ -321,6 +321,44 @@ try {
   check(conSalita.shape === "salita", `«Rise» si applica (${conSalita.shape})`);
   check(conSalita.haPath, "e produce un tracciato");
 
+  // ── 9 · VOCE 83: il colore scelto non deve tornare quello di prima ───────
+  // ⚠️ Difetto segnalato da Marco il 3/8 («scrivo il titolo in bianco e poi
+  // torna nero da solo») e riprodotto l'8/8. Non serviva aspettare: bastava
+  // cambiare effetto dopo aver cambiato colore. `effectBaseFill` ricordava il
+  // colore di PRIMA e vinceva sul colore attuale.
+  //
+  // Questa prova rifà esattamente quei quattro gesti. Col difetto dentro
+  // diventa rossa — collaudata prima della correzione.
+  const colore = await p.evaluate(() => {
+    const ed = window.__ed;
+    const c = ed.canvas;
+    c.getObjects().filter((o) => o.type === "textbox").forEach((o) => c.remove(o));
+    ed.setTextMesh(null);
+    ed.setTextTexture(null);
+    ed.addText("TITOLO", { fontSize: 72 });
+    const t = c.getObjects().filter((o) => o.type === "textbox").pop();
+    t.set({ fill: "#000000" });
+    c.setActiveObject(t);
+    ed.setTextEffect("ombra");        // 1. un effetto qualsiasi
+    ed.changeFillColor("#ffffff");    // 2. e POI si sceglie il bianco
+    const dopoIlBianco = t.fill;
+    ed.setTextEffect("lift");         // 3. una qualunque azione sull'effetto
+    return {
+      dopoIlBianco: String(dopoIlBianco).toLowerCase(),
+      adesso: String(t.fill).toLowerCase(),
+      salvato: String(t.toObject(["effectBaseFill"]).fill).toLowerCase(),
+    };
+  });
+  check(colore.dopoIlBianco === "#ffffff", `il bianco si applica (${colore.dopoIlBianco})`);
+  check(
+    colore.adesso === "#ffffff",
+    `⚠️ voce 83 — il bianco RESTA dopo aver cambiato effetto (${colore.adesso})`,
+  );
+  check(
+    colore.salvato === "#ffffff",
+    `e finisce bianco anche nel progetto salvato (${colore.salvato})`,
+  );
+
   await p.screenshot({ path: "e2e/_forme-testo.png" });
   console.log("screenshot: e2e/_forme-testo.png");
 } catch (e) {

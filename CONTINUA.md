@@ -210,6 +210,50 @@ problema. `npm run check` a 0.
 
 ---
 
+## 8 agosto 2026 (decimo blocco) - voce 83: il bianco che tornava nero, spiegato
+
+Marco: «*mi stai riproponendo questa voce, anche se io sono sicuro che è già
+sistemata! Sistemala*».
+
+⚠️ **La sua diagnosi andava verificata, non applicata** (regola 15) — e la
+verifica dice che **non era sistemata**: il difetto si riproduce ancora, e in
+quattro gesti.
+
+### Riprodotto PRIMA di correggere
+
+| passo | sullo schermo | ricordato |
+|---|---|---|
+| testo nero + ombra | `#000000` | `#000000` |
+| **si sceglie il bianco** | `#ffffff` | `#000000` ← resta il vecchio |
+| **si cambia effetto** | **`#000000`** | `#000000` |
+
+Il bianco torna nero. Ed è il sintomo del 3/8, alla lettera.
+
+### La causa: una riga che leggeva nell'ordine sbagliato
+
+`baseFill()` leggeva `effectBaseFill` **prima** del colore attuale. Quel campo
+nasce per ricordare il colore quando il riempimento smette di essere un colore
+— con «contorno» diventa `transparent`, con una texture un motivo — ma **una
+volta scritto vinceva per sempre**, anche dopo che l'utente aveva scelto un
+altro colore. Adesso vince il colore **attuale**, e il ricordo serve solo
+quando il riempimento non è leggibile come colore.
+
+⚠️ **«Senza che nessuno lo tocchi» si spiega**: non serve toccare il testo,
+basta una qualunque azione che riapplichi l'effetto. E il valore **salvato**
+era già quello vecchio — quindi anche riaprendo il progetto.
+
+### ⚠️ Quello che NON è spiegato, e resta scritto
+
+**Il ritardo di mezz'ora.** Nel codice non esiste nessun lavoro programmato:
+questo meccanismo non produce un'attesa, produce il sintomo. Se il difetto
+dovesse ripresentarsi **con** questa correzione dentro, il colpevole è un altro
+e si cerca in `/admin` → attività, azione `project.save.conflitto`.
+
+Prova permanente nella suite, **collaudata**: col difetto dentro è rossa.
+
+**Verifiche**: typecheck e lint puliti · unitari 2150/2150 · prova in browser
+38 controlli · gruppo editor 32 su 32.
+
 ## 8 agosto 2026 (nono blocco) - voce 62 CHIUSA: mesh e rise
 
 Marco: «procedi con mesh e rise». Sono gli ultimi due pezzi, e **la voce 62 si
