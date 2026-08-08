@@ -159,7 +159,7 @@ export const statoPromo = (presi: number, posti = POSTI): StatoPromo => {
 export const COSA_C_E_NEL_PRO = [
   "I modelli riservati agli abbonati: i più elaborati, quelli che non trovi nel catalogo libero",
   "Fino a 5 Brand Kit: un'identità per ogni marchio su cui lavori (con l'account gratuito ne hai uno)",
-  "5 GB di spazio, dieci volte il piano gratuito",
+  "25 GB di spazio, cinquanta volte il piano gratuito",
   "Le immagini che generi restano tue, invece di perdersi chiudendo la pagina — in arrivo",
   "Bacheche condivise con il tuo team, con ruoli e avvisi — in arrivo",
   "Studio Video completo: sottotitoli automatici, velocità, musica — in arrivo",
