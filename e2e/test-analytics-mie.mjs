@@ -283,6 +283,11 @@ try {
   // Contare il `<a>` e' l'unico modo di accorgersi se un domani qualcuno le
   // riscrivesse come le altre.
   for (const [testId, percorso, nome] of [
+    // 8/8: «Community» entra in questo elenco lo stesso giorno in cui esce
+    // dalla barra laterale. Le due meta' si scrivono INSIEME o lo spostamento
+    // ha una finestra in cui la voce non e' da nessuna parte e nessun test se
+    // ne accorge — la barra non sa niente di questo menu, e viceversa.
+    ["menu-comunita", "/reputazione", "Community"],
     ["menu-premi", "/premi", "Premi"],
     ["menu-impostazioni", "/account", "Impostazioni"],
   ]) {

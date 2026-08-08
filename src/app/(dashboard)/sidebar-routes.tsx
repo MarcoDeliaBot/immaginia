@@ -15,7 +15,6 @@ import {
   PanelLeftOpen,
   Send,
   Trash2,
-  Users,
   Wand2,
 } from "lucide-react";
 import Link from "next/link";
@@ -75,16 +74,22 @@ const DEST = [
   { id: "brand", href: "/brand-kit", icon: Palette, k: "dash.nav.brandKit", p: true, m: "^/brand-kit" },
   { id: "progetti", href: "/dashboard", icon: FolderKanban, k: "dash.nav.projects", m: "" },
   { id: "pubblica", href: "/gallery", icon: Send, k: "dash.nav.publish", m: "^/gallery" },
-  { id: "comunita", href: "/reputazione", icon: Users, k: "dash.nav.community", m: "=/reputazione" },
   { id: "video", href: "/video", icon: Clapperboard, k: "dash.video", m: "^/video" },
   { id: "board", href: "/board", icon: KanbanSquare, k: "board.title", m: "^/board" },
-  // ⚠️ «Premi» e «Impostazioni» NON sono più qui (5/8, chiesto da Marco):
-  // vivono nel menu sotto l'avatar, in `user-menu-account.tsx`. Il criterio è
-  // quello già applicato ad Analytics il 3/8 — **la barra è per CREARE, il menu
-  // dell'avatar è per le cose TUE** — e riguardano te, non il lavoro aperto.
+  // ⚠️ «Premi», «Impostazioni» e «Community» NON sono più qui (5/8 e 8/8,
+  // chiesto da Marco): vivono nel menu sotto l'avatar, in
+  // `user-menu-analytics.tsx`. Il criterio è quello già applicato ad Analytics
+  // il 3/8 — **la barra è per CREARE, il menu dell'avatar è per le cose TUE** —
+  // e riguardano te, non il lavoro aperto. `/reputazione` è il caso più chiaro
+  // di tutti: portfolio, critiche ricevute, disponibilità e richieste sono la
+  // tua reputazione, non uno strumento con cui si fa una grafica.
   // Non si rimettono qui: due strade per la stessa pagina non sono una
   // comodità, sono due posti da tenere allineati. `test-analytics-mie` lo
   // verifica sul DOM in tutte e due le direzioni.
+  // ⚠️ E da telefono NON si perde: `navbar.tsx` — la testata mobile — monta lo
+  // stesso `UserButton extra={<VociMenuDashboard />}` della testata desktop.
+  // Verificato prima di spostarla, perché uscendo da `DEST` la voce esce anche
+  // dal pannello «Altro», che era la sua unica casa sul telefono.
   // ⚠️ `/cestino` E NON `/dashboard?cestino=1` (6/8): verso lo STESSO percorso
   // con un'altra query la navigazione di Next si perde una volta su tre —
   // misurato. Il vecchio indirizzo continua a funzionare, vedi `cestino/page.tsx`.

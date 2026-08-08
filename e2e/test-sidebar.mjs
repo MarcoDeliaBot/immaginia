@@ -128,7 +128,18 @@ check(voci.length > 0 && voci.every((i) => i.hasIcon), "ogni voce di navigazione
 // quel test diventa rosso; se le rimettesse anche qui, diventa rosso lui pure.
 check(!perHref("/account"), "Impostazioni NON è più nella barra: è nel menu dell'avatar");
 check(!perHref("/premi"), "Premi NON è più nella barra: è nel menu dell'avatar");
-check(!!perHref("/video") && !!perHref("/gallery") && !!perHref("/modelli"), "Video Studio, Community e Template presenti");
+// ⚠️ 8/8, richiesta di Marco: anche «Community» (`/reputazione`) è passata nel
+// menu sotto l'avatar. Stessa forma delle due righe qui sopra, e per lo stesso
+// motivo: qui si misura solo METÀ dello spostamento — che non ci sia più. Che
+// sia raggiungibile altrove lo misura `test-analytics-mie` aprendo il menu, e
+// se qualcuno la cancellasse di là quel test diventa rosso.
+check(!perHref("/reputazione"), "Community NON è più nella barra: è nel menu dell'avatar");
+// ⚠️ IL MESSAGGIO DI QUESTA RIGA DICEVA «Community» E CONTROLLAVA `/gallery`,
+// che è «Pubblica»: era impreciso già prima dello spostamento di oggi, e con
+// Community fuori dalla barra sarebbe diventato una bugia scritta — chi legge
+// il registro verde ne dedurrebbe che la voce è ancora qui. Il controllo non
+// cambia (i tre indirizzi sono gli stessi), cambia il nome che gli si dà.
+check(!!perHref("/video") && !!perHref("/gallery") && !!perHref("/modelli"), "Video Studio, Pubblica e Template presenti");
 check(!perHref("/billing"), "Billing NON è nella sidebar");
 // La regola non è mai stata «queste due voci non ci sono»: è **una voce di
 // menu porta a una pagina che esiste**. Fino al 27/7 significava tenerle

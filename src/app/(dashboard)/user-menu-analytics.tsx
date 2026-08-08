@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Gift, Settings } from "lucide-react";
+import { BarChart3, Gift, Settings, Users } from "lucide-react";
 import Link from "next/link";
 
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -78,11 +78,26 @@ export const VoceMenuAnalytics = () => {
 // duplicate e una era rimasta indietro. L'elenco vive qui; le testate ne
 // nominano uno solo.
 // ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ «COMMUNITY» SI È AGGIUNTA L'8/8, chiesta da Marco, e il criterio non
+// cambia: `/reputazione` è il TUO profilo professionale — portfolio, critiche
+// ricevute, disponibilità, richieste aperte — non uno strumento con cui si crea
+// qualcosa. Sta accanto ad Analytics perché rispondono alla stessa domanda:
+// «come sto andando io».
+//
+// ⚠️ Nessuna chiave nuova: `dash.nav.community` esiste già in `en-dash.ts` (la
+// usava la barra laterale) e questo file registra già quel dizionario. Spostare
+// una voce non deve costare trentadue traduzioni.
 export const VociMenuDashboard = () => {
   const { t } = useI18n();
   return (
     <>
       <VoceMenuAnalytics />
+      <DropdownMenuItem className="h-10" data-testid="menu-comunita" asChild>
+        <Link href="/reputazione">
+          <Users className="size-4 mr-2 text-primary" />
+          {t("dash.nav.community")}
+        </Link>
+      </DropdownMenuItem>
       <DropdownMenuItem className="h-10" data-testid="menu-premi" asChild>
         <Link href="/premi">
           <Gift className="size-4 mr-2 text-primary" />

@@ -19,6 +19,46 @@
 
 ---
 
+## 8 agosto 2026 (terzo blocco) - «Community» passa sotto l'avatar
+
+Marco, guardando `/reputazione`: «Community devi spostarlo sotto avatar».
+Consegnata subito: senza numero di release, come le altre riorganizzazioni di
+menu.
+
+È la **terza** applicazione dello stesso criterio — Analytics il 3/8, Premi e
+Impostazioni il 5/8 — e stavolta il criterio si legge da solo guardando la
+pagina: portfolio, critiche ricevute, disponibilità e richieste aperte sono la
+**tua reputazione**, non uno strumento con cui si crea qualcosa. La barra
+laterale serve a CREARE, il menu dell'avatar alle cose TUE.
+
+- fuori da `DEST` in `sidebar-routes.tsx` (con l'icona `Users`, che lì non
+  serviva più), dentro `user-menu-analytics.tsx` come **collegamento vero**
+  (`asChild` + `<Link>`), accanto ad Analytics: rispondono alla stessa domanda,
+  «come sto andando io».
+
+⚠️ **La cosa da verificare PRIMA di spostarla era il telefono**, e non è
+scontata: uscendo da `DEST` la voce esce anche dal pannello «Altro», che era la
+sua unica casa sul telefono. Regge perché `navbar.tsx` — la testata mobile —
+monta lo stesso `UserButton extra={<VociMenuDashboard />}` di quella desktop.
+Controllato nel codice prima di togliere la riga, non dopo.
+
+⚠️ **Nessuna chiave nuova**: `dash.nav.community` esisteva già in `en-dash.ts`,
+e quel file lo registra già. Spostare una voce non deve costare trentadue
+dizionari.
+
+⚠️ **E per strada è saltata fuori una bugia che c'era già.** In
+`test-sidebar.mjs` un controllo diceva «Video Studio, **Community** e Template
+presenti» mentre guardava `/video`, `/gallery` e `/modelli` — ma `/gallery` è
+«Pubblica». Era impreciso da prima; con Community fuori dalla barra sarebbe
+diventato un verde che afferma il contrario del vero. Rinominato **senza
+toccare il controllo**: i tre indirizzi sono gli stessi, cambia il nome che si
+dà a ciò che si misura.
+
+Prove nelle **due direzioni**, scritte nello stesso momento perché lo
+spostamento non abbia una finestra in cui la voce non è da nessuna parte:
+`test-sidebar` pretende che `/reputazione` NON sia più nella barra,
+`test-analytics-mie` apre il menu e pretende che sia un `<a href>` vero.
+
 ## 8 agosto 2026 - Planner Studio e PDF multipagina
 
 Marco: «procedi, non trascurare nulla» dopo lo studio su Planify Pro. È stata
