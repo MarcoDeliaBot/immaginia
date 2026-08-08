@@ -75,6 +75,13 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import { enEditor } from "@/lib/i18n/en-editor";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe dei pannelli dell'editor vivono fuori dal dizionario base
+// (voce 82): chi le mostra le registra all'import, in modo sincrono — un
+// caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enEditor);
 
 interface NavbarProps {
   id: string;

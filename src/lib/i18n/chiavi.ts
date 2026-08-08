@@ -28,6 +28,7 @@ import type { enSocial } from "./en-social";
 import type { enDash } from "./en-dash";
 import type { enCollab } from "./en-collab";
 import type { enBoard } from "./en-board";
+import type { enEditor } from "./en-editor";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
@@ -42,4 +43,5 @@ export type TranslationKey =
   | keyof typeof enSocial
   | keyof typeof enDash
   | keyof typeof enCollab
-  | keyof typeof enBoard;
+  | keyof typeof enBoard
+  | keyof typeof enEditor;

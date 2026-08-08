@@ -43,7 +43,7 @@ import { Copy, Eye, Move, Pencil, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/lib/i18n";
-import { TOOL_PARAM } from "@/features/editor/plugins/editor-tool-link";
+import { TOOL_PARAM } from "@/features/editor/plugins/editor-tool-param";
 import { enDash } from "@/lib/i18n/en-dash";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 

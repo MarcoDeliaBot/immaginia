@@ -30,8 +30,12 @@ import {
 } from "@/features/editor/plugins/editor-plugin-manifest";
 import type { ActiveTool } from "@/features/editor/types";
 
-/** Nome del parametro nella query string. Pubblico: lo leggono le persone. */
-export const TOOL_PARAM = "strumento";
+// Vive in un file suo (`editor-tool-param.ts`) e qui si ri-esporta: la
+// Dashboard la importava da qui, e per una costante di dieci caratteri si
+// tirava dietro il manifesto dei quaranta strumenti dell'editor.
+import { TOOL_PARAM } from "@/features/editor/plugins/editor-tool-param";
+
+export { TOOL_PARAM };
 
 /**
  * Gli strumenti che si possono aprire da un link: hanno un pannello e non

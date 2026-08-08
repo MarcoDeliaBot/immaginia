@@ -8,6 +8,13 @@ import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
 
 // Font di design (caricamento pigro, Marco 23/7): la demo monta l'editor.
 import "../fonts-design.css";
+import { enEditor } from "@/lib/i18n/en-editor";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe dei pannelli dell'editor vivono fuori dal dizionario base
+// (voce 82): chi le mostra le registra all'import, in modo sincrono — un
+// caricamento pigro farebbe comparire le chiavi grezze per un istante.
+registraDizionarioExtra(enEditor);
 
 // Fabric.js usa `document`: l'editor va montato solo lato client (ssr:false).
 const Editor = dynamic(

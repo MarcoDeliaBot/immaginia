@@ -68,6 +68,63 @@ const PAGINE = {
   // leggere. È il motivo per cui accanto c'è sempre la misura dei caratteri.
   collab: ["/dev/collaboration-preview/anteprima"],
   board: ["/dev/board-preview"],
+  // ── I 50 gruppi dei pannelli dell'editor (voce 82) ──────────────────────
+  // Si vedono tutti su `/demo`, l'unica superficie dell'editor senza account.
+  // ⚠️ Qui si prova che la superficie NON mostra chiavi grezze appena aperta;
+  // la prova profonda — che dentro OGNI pannello ci sia il testo — la fanno le
+  // suite dei pannelli (smoke-mask-shapes, smoke-clone-stamp, smoke-animate,
+  // smoke-barcode-artistico, smoke-diagramma-testo…), che aprono il pannello e
+  // leggono quello che c'e' scritto dentro.
+  ai: ["/demo"],
+  animate: ["/demo"],
+  barcode: ["/demo"],
+  bg: ["/demo"],
+  blocks: ["/demo"],
+  bulk: ["/demo"],
+  buttons: ["/demo"],
+  collage: ["/demo"],
+  color: ["/demo"],
+  ctx: ["/demo"],
+  decor: ["/demo"],
+  diagram: ["/demo"],
+  dock: ["/demo"],
+  draw: ["/demo"],
+  editor: ["/demo"],
+  effects: ["/demo"],
+  elements: ["/demo"],
+  fill: ["/demo"],
+  filters: ["/demo"],
+  font: ["/demo"],
+  frames: ["/demo"],
+  fx: ["/demo"],
+  help: ["/demo"],
+  layers: ["/demo"],
+  magicEraser: ["/demo"],
+  magicLayers: ["/demo"],
+  mask: ["/demo"],
+  mockup: ["/demo"],
+  navbar: ["/demo"],
+  note: ["/demo"],
+  opacity: ["/demo"],
+  palette: ["/demo"],
+  pen: ["/demo"],
+  presenter: ["/demo"],
+  props: ["/demo"],
+  qr: ["/demo"],
+  removeBg: ["/demo"],
+  sc: ["/demo"],
+  shapes: ["/demo"],
+  share: ["/demo"],
+  stamp: ["/demo"],
+  stats: ["/demo"],
+  stickers: ["/demo"],
+  strokeColor: ["/demo"],
+  strokeWidth: ["/demo"],
+  styles: ["/demo"],
+  text: ["/demo"],
+  toolbar: ["/demo"],
+  wand: ["/demo"],
+  watermark: ["/demo"],
 };
 
 const dirI18n = path.join(process.cwd(), "src", "lib", "i18n");
@@ -98,9 +155,21 @@ const ctx = await browser.newContext({ locale: "en-US" });
 // che contiene un punto non produce falsi rossi.
 const SPIA = new RegExp(`\\b(${gruppi.join("|")})\\.[a-zA-Z0-9_]+(\\.[a-zA-Z0-9_]+)*`, "g");
 
+// ⚠️ Una pagina si apre UNA volta sola, anche se la dichiarano cinquanta gruppi
+// (i pannelli dell'editor stanno tutti su `/demo`). Aprirla cinquanta volte non
+// aggiungeva un controllo: aggiungeva cinquanta minuti.
+const perPagina = new Map();
 for (const [gruppo, pagine] of Object.entries(PAGINE)) {
   if (!gruppi.includes(gruppo)) continue; // gruppo non ancora estratto: niente da provare
   for (const url of pagine) {
+    if (!perPagina.has(url)) perPagina.set(url, []);
+    perPagina.get(url).push(gruppo);
+  }
+}
+
+{
+  for (const [url, suoi] of perPagina) {
+    const gruppo = suoi.length > 3 ? `${suoi.length} gruppi` : suoi.join(", ");
     const page = await ctx.newPage();
     let testo = "";
     try {
