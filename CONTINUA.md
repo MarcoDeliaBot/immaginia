@@ -19,6 +19,84 @@
 
 ---
 
+## 8 agosto 2026 (sesto blocco) - voce 62: le forme del testo, e due difetti vecchi che stavano sotto
+
+Marco: «vai, parti dalla voce 62».
+
+**La voce NON si chiude, e va detto subito.** Kittl ha arch, wave, rise, flag,
+cerchio, distorsione e mesh; ombre drop, line, **block** e **3D**; texture
+dentro le lettere. Qui sono arrivate le **forme** — arco (che c'era), onda,
+bandiera, cerchio. Ombre a blocco, 3D, texture e mesh restano.
+
+### Le forme: quattro al prezzo di una
+
+Fabric sa già disporre il testo lungo un tracciato, ed è il meccanismo che
+l'arco usava dal #57. Cambiare forma vuol dire cambiare **una stringa di
+path**, non scrivere un motore di deformazione. `pathDellaForma()` è una
+funzione **pura** — larghezza e intensità in, stringa fuori — quindi il pezzo
+dove i conti sbagliano si prova senza browser.
+
+⚠️ **Quello che NON fa, invece di lasciarlo scoprire**: i glifi restano nella
+loro forma e si dispongono lungo la linea, ruotando. Kittl deforma anche il
+disegno della lettera (mesh). Non è stato finto.
+
+### ⚠️ E SOTTO C'ERANO DUE DIFETTI VIVI DAL #57, tutti e due in produzione
+
+Sono usciti perché la voce 62 pretende che «un effetto applicato si riapra e si
+modifichi», quindi le prove sono andate a guardare proprio lì.
+
+**1. Un progetto con un testo curvo NON SI RIAPRIVA.** Misurato col controllo
+positivo accanto: `loadJson` con testo curvo → `e.isNotVisible is not a
+function`, stesso testo senza deformazione → si riapre benissimo. Causa:
+Fabric salva `path` come oggetto semplice e al ricaricamento lo rimette sul
+Textbox **così com'è**, senza ricostruirlo come `fabric.Path`; alla prima
+passata di disegno chiama un metodo che quell'oggetto nudo non ha, e
+l'eccezione parte **dentro** `loadFromJSON`. Rimedio: il tracciato è un
+**derivato**, quindi si toglie dal JSON prima di caricare e si **ricalcola**
+da `textShape` + `curve`. Stessa forma della normalizzazione dello sfondo
+(voce 84): ciò che non viaggia nel salvataggio si riapplica all'apertura.
+
+**2. Il testo su tracciato era ILLEGGIBILE se andava a capo.** Trovato
+guardando lo **schermo**, non le asserzioni: «ONDA VERA» a corpo 56 usciva come
+un groviglio. Il tracciato non c'entrava — misurato lungo **179** contro
+**162** di testo, lo spazio c'era. Il colpevole era il ritorno a capo: un
+`Textbox` largo quanto la sua riga più lunga spezzava la scritta in **due
+righe** («ONDA» / «VERA»), e su un tracciato ogni riga riparte dallo stesso
+punto. Le due righe finivano una sopra l'altra. Rimedio uguale a Canva:
+curvando, la scritta diventa **una riga sola** (162 → 330 di larghezza,
+misurato). ⚠️ **Questo riparava anche l'arco**, che era così da luglio.
+
+### Il collaudo ha trovato un difetto NELLA PROVA
+
+La prova su «intensità 0 non genera un raggio infinito» era **verde con il
+difetto dentro**: cercava numeri non finiti con un'espressione che raccoglie
+**cifre**, e la stringa `"Infinity"` non ne contiene una. Passava per il motivo
+sbagliato. Trovato togliendo il clamp apposta e vedendo che restava verde. Ora
+cerca la **parola**, e col difetto dentro fallisce: `M 0 0 A Infinity Infinity`.
+
+Stessa storia in browser: le prime asserzioni dicevano «ha un tracciato» ed
+erano tutte verdi mentre lo schermo era illeggibile. Adesso c'è la riga che
+conta — **la scritta sta su UNA riga** — ed è quella che avrebbe fermato il
+lavoro.
+
+### Il budget ha detto di no tre volte, e il tetto NON è stato alzato
+
+`as any` 239/238 · `use-editor.ts` 2263/2245 · `properties-panel.tsx`
+1115/1108. Pagati con due estrazioni e un tipo:
+
+- gli strumenti del testo escono in **`utils/editor-text-tools.ts`**:
+  `use-editor.ts` **2263 → 2232**;
+- il selettore delle forme entra in **`property-sections.tsx`**, che un tetto
+  non ce l'ha: il pannello **1115 → 1099**;
+- `TextboxInterno` sostituisce le asserzioni sparse: `as any` **239 → 233**.
+
+⚠️ **Il peso non si è mosso**: JavaScript iniziale dell'editor **434.025 B**
+prima e dopo, su un tetto di 436.000.
+
+**Verifiche**: typecheck e lint puliti · unitari **2111/2111** (17 nuovi) ·
+prova in browser **23 controlli** · budget verdi · conteggio prove allineato
+(172).
+
 ## 8 agosto 2026 (quinto blocco) - la issue #3 diceva due cose opposte in quattro documenti
 
 Marco: «sistema anche le contraddizioni sulla issue #3 nei documenti».

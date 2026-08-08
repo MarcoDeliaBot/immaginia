@@ -1,0 +1,169 @@
+// Prove delle FORME del testo (voce 62, 8/8).
+//
+// ── PERCHÉ ESISTE QUESTO FILE ──
+// Fino a oggi la deformazione del testo era una sola — l'arco — e il conto che
+// la produce viveva dentro `applyCurve`, cioè in una funzione che per essere
+// provata pretende un canvas Fabric e un browser. Il risultato è che quel
+// conto non era provato affatto: si vedeva solo guardando lo schermo.
+//
+// Aggiungendo tre forme il rischio si moltiplica, e non è astratto: una
+// stringa di path sbagliata NON dà errore. Fabric prova a leggerla, non ci
+// riesce e disegna il testo dritto — cioè il difetto si presenta come «la
+// forma non fa niente», che è indistinguibile da un pulsante scollegato.
+//
+// Per questo `pathDellaForma` è stata estratta come funzione PURA: prende
+// larghezza e intensità, torna una stringa. Qui si prova lei, senza browser.
+// La parte che ha bisogno del canvas — che il path venga applicato
+// all'oggetto — la prova `e2e/smoke-forme-testo.mjs` in un browser vero.
+import { strict as assert } from "node:assert";
+import { test, describe } from "node:test";
+
+import {
+  pathDellaForma,
+  senzaTracciatiDelTesto,
+  TEXT_SHAPES,
+} from "../src/features/editor/utils/text-effects";
+
+/** I numeri veri dentro una stringa di path, in ordine. */
+const numeri = (d: string): number[] =>
+  (d.match(/-?\d+(\.\d+)?(e-?\d+)?/g) ?? []).map(Number);
+
+describe("le forme del testo producono un tracciato leggibile", () => {
+  for (const { value: forma } of TEXT_SHAPES) {
+    test(`«${forma}» produce un path con soli numeri finiti`, () => {
+      const d = pathDellaForma(forma, 300, 60);
+      assert.ok(d.startsWith("M "), `${forma}: un path comincia con M — «${d}»`);
+      const n = numeri(d);
+      assert.ok(n.length > 0, `${forma}: nessun numero nel path`);
+      // ⚠️ IL CONTROLLO CHE CONTA. `Infinity` e `NaN` finiscono nella stringa
+      // come "Infinity"/"NaN", che Fabric non sa leggere: smette di disegnare
+      // SENZA dare errore, e il testo resta dritto. È il modo esatto in cui
+      // questa famiglia di difetti si nasconde.
+      for (const v of n) {
+        assert.ok(Number.isFinite(v), `${forma}: numero non finito nel path — «${d}»`);
+      }
+      assert.ok(!/(NaN|Infinity)/.test(d), `${forma}: path con NaN/Infinity — «${d}»`);
+    });
+  }
+});
+
+describe("l'intensità cambia davvero il tracciato", () => {
+  for (const { value: forma } of TEXT_SHAPES) {
+    test(`«${forma}»: intensità diverse danno tracciati diversi`, () => {
+      // Se una forma ignorasse `amount`, il cursore non farebbe niente e il
+      // difetto sarebbe invisibile a un controllo che guarda solo la sintassi.
+      assert.notEqual(
+        pathDellaForma(forma, 300, 20),
+        pathDellaForma(forma, 300, 90),
+        `${forma}: il tracciato non cambia con l'intensità`,
+      );
+    });
+  }
+
+  test("il verso negativo non produce lo stesso tracciato del positivo", () => {
+    for (const { value: forma } of TEXT_SHAPES) {
+      assert.notEqual(
+        pathDellaForma(forma, 300, 60),
+        pathDellaForma(forma, 300, -60),
+        `${forma}: il segno dell'intensità non cambia niente`,
+      );
+    }
+  });
+});
+
+describe("i casi che rompono i conti", () => {
+  test("intensità 0 sull'arco non genera un raggio infinito", () => {
+    // `sin(0)` è 0 e il raggio diverrebbe Infinity. Chi chiama non ci arriva
+    // — a zero la forma si toglie — ma la funzione è pubblica e si difende.
+    //
+    // ⚠️ QUESTO CONTROLLO ERA VERDE CON IL DIFETTO DENTRO, e vale la pena
+    // scrivere perché: `numeri()` cerca CIFRE, e la stringa "Infinity" non ne
+    // contiene una. Quindi il ciclo su `numeri(d)` non trovava niente da
+    // guardare e la prova passava — verde per il motivo sbagliato, cioè il
+    // difetto peggiore. Trovato collaudandola: tolto il clamp, restava verde.
+    // Il rimedio è cercare la PAROLA, non il numero.
+    const d = pathDellaForma("arco", 300, 0);
+    assert.ok(!/(NaN|Infinity)/.test(d), `raggio non finito: «${d}»`);
+    for (const v of numeri(d)) assert.ok(Number.isFinite(v), `raggio non finito: «${d}»`);
+  });
+
+  test("un'intensità oltre il massimo viene tenuta a bada", () => {
+    for (const { value: forma } of TEXT_SHAPES) {
+      const d = pathDellaForma(forma, 300, 999);
+      for (const v of numeri(d)) {
+        assert.ok(Number.isFinite(v), `${forma}: 999 rompe il conto — «${d}»`);
+      }
+      assert.equal(
+        d,
+        pathDellaForma(forma, 300, 100),
+        `${forma}: oltre 100 deve comportarsi come 100`,
+      );
+    }
+  });
+
+  test("una larghezza minima non produce numeri non finiti", () => {
+    for (const { value: forma } of TEXT_SHAPES) {
+      const d = pathDellaForma(forma, 1, 50);
+      for (const v of numeri(d)) {
+        assert.ok(Number.isFinite(v), `${forma}: larghezza 1 rompe il conto — «${d}»`);
+      }
+    }
+  });
+});
+
+// ── Il difetto trovato l'8/8: un testo deformato non si riapriva ────────────
+// Misurato in browser: `loadJson` su un progetto con testo curvo falliva con
+// «e.isNotVisible is not a function», e lo stesso testo senza deformazione si
+// riapriva benissimo. Vivo dal #57 (luglio): le forme di oggi l'hanno fatto
+// vedere, non l'hanno introdotto. Il tracciato è un derivato e si toglie prima
+// del caricamento; qui si prova che si toglie davvero, e solo dove serve.
+describe("i tracciati escono dal progetto prima di riaprirlo", () => {
+  const progetto = () => ({
+    version: "5.3.0",
+    objects: [
+      { type: "textbox", text: "A", curve: 60, textShape: "onda", path: { type: "path", path: [["M", 0, 0]] } },
+      { type: "textbox", text: "B", curve: 0 },
+      { type: "rect", name: "clip", path: { non: "toccare" } },
+    ],
+  });
+
+  test("il tracciato di un testo deformato viene tolto", () => {
+    const d = senzaTracciatiDelTesto(progetto());
+    assert.equal((d.objects[0] as { path?: unknown }).path, undefined);
+  });
+
+  test("ma i dati che lo RICOSTRUISCONO restano", () => {
+    // Se sparissero anche questi, il testo si riaprirebbe dritto: il difetto
+    // cambierebbe faccia invece di chiudersi.
+    const d = senzaTracciatiDelTesto(progetto());
+    const t = d.objects[0] as { curve?: number; textShape?: string };
+    assert.equal(t.curve, 60);
+    assert.equal(t.textShape, "onda");
+  });
+
+  test("non tocca gli oggetti che non sono testo", () => {
+    // Un `path` su un rettangolo è un'altra cosa: toglierlo romperebbe forme
+    // vere. Il filtro sul tipo è la riga che lo impedisce.
+    const d = senzaTracciatiDelTesto(progetto());
+    assert.deepEqual((d.objects[2] as { path?: unknown }).path, { non: "toccare" });
+  });
+
+  test("un JSON di forma inattesa non fa esplodere niente", () => {
+    // Viene chiamata sul percorso di apertura di OGNI progetto: se lanciasse,
+    // un file storto non si aprirebbe più affatto.
+    for (const strano of [null, undefined, {}, { objects: null }, { objects: [null, 7, "x"] }]) {
+      assert.doesNotThrow(() => senzaTracciatiDelTesto(strano as never));
+    }
+  });
+});
+
+describe("il cerchio si chiude", () => {
+  test("il tracciato del cerchio torna al punto di partenza", () => {
+    // Un cerchio che non si chiude lascia un salto visibile fra l'ultima
+    // lettera e la prima: è il difetto che si nota per primo guardando.
+    const d = pathDellaForma("cerchio", 300, 50);
+    assert.ok(d.endsWith("0 0"), `il cerchio non torna all'origine — «${d}»`);
+    // due archi: uno solo non può chiudere un giro completo
+    assert.equal((d.match(/A /g) ?? []).length, 2, `il cerchio non usa due archi — «${d}»`);
+  });
+});

@@ -62,12 +62,10 @@ import { startCrop as beginCrop, CropController } from "@/features/editor/utils/
 import type { MagicLayersResult } from "@/lib/magic-layers";
 import { t } from "@/lib/i18n";
 import {
-  applyTextEffect,
-  applyCurve,
-  getTextEffect as readTextEffect,
-  getCurve as readCurve,
-  TextEffect,
+  normalizzaFormeTesto,
+  senzaTracciatiDelTesto,
 } from "@/features/editor/utils/text-effects";
+import { createTextTools } from "@/features/editor/utils/editor-text-tools";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
@@ -322,7 +320,13 @@ const buildEditor = ({
 
   const loadJson = (json: string) => {
     // Indirizzi del bucket -> nostri (vedi lib/storage/indirizzo-interno.ts).
-    const data = JSON.parse(jsonConIndirizziInterni(json));
+    // ⚠️ E via i tracciati dei testi PRIMA di dare i dati a Fabric: rientrano
+    // come oggetti nudi e fanno fallire il caricamento — un progetto con un
+    // testo curvo non si riapriva affatto (misurato l'8/8, difetto vivo dal
+    // #57). Si rifanno subito sotto da `textShape` + `curve`, che sono salvati.
+    const data = senzaTracciatiDelTesto(
+      JSON.parse(jsonConIndirizziInterni(json)),
+    );
     const previousSkip = skipSave.current;
     skipSave.current = true;
 
@@ -334,6 +338,7 @@ const buildEditor = ({
       // blocco dello sfondo varrebbe solo nella sessione in cui l'hai messo, e
       // riaprendo il progetto tornerebbe trascinabile.
       normalizzaSfondoPagina(canvas);
+      normalizzaFormeTesto(canvas); // stessa ragione, per le deformazioni
       skipSave.current = previousSkip;
       save(); // import JSON = un solo passo di history/autosave
       autoZoom();
@@ -481,9 +486,14 @@ const buildEditor = ({
     canvas.discardActiveObject();
     canvas.clear();
     if (target.json) {
-      canvas.loadFromJSON(JSON.parse(target.json), () => {
+      // ⚠️ Stesso trattamento di `loadJson`, e non è una ripetizione per
+      // simmetria: questo è il percorso del CAMBIO PAGINA, quindi senza queste
+      // due righe un testo deformato sulla pagina 2 farebbe fallire il
+      // passaggio — con la pagina 1 che si è già svuotata.
+      canvas.loadFromJSON(senzaTracciatiDelTesto(JSON.parse(target.json)), () => {
         ensureWorkspace(canvas, w, h); // paracadute pagina avvelenata (18/7)
         normalizzaSfondoPagina(canvas); // vedi loadJson: i blocchi non sono nel JSON
+        normalizzaFormeTesto(canvas);
         finish();
       });
     } else {
@@ -952,21 +962,10 @@ const buildEditor = ({
     applyCrop: () => cropRef.current?.apply(),
     cancelCrop: () => cropRef.current?.cancel(),
     isCropping: () => !!cropRef.current,
-    setTextEffect: (effect: TextEffect) => {
-      canvas.getActiveObjects().forEach((o) => {
-        if (isTextType(o.type) && !isLocked(o)) applyTextEffect(o, effect);
-      });
-      canvas.requestRenderAll();
-      save();
-    },
-    getTextEffect: () => readTextEffect(selectedObjects[0]),
-    setTextCurve: (amount: number) => {
-      canvas.getActiveObjects().forEach((o) => {
-        if (isTextType(o.type) && !isLocked(o)) applyCurve(o, amount);
-      });
-      canvas.requestRenderAll();
-    },
-    getTextCurve: () => readCurve(selectedObjects[0]),
+    // Effetti, curva e forme del testo: sono usciti da qui l'8/8 perché le
+    // forme (voce 62) hanno sfondato il tetto di righe di questo file, e un
+    // tetto non si alza — si paga il posto. Vedi `editor-text-tools.ts`.
+    ...createTextTools({ canvas, save, selectedObjects, isTextType, isLocked }),
     // ── Grafici (#62): gruppo di forme vere, separabile e colorabile ──
     addChart: async (type: ChartType, data: ChartData) => {
       const { buildChart } = await import("@/features/editor/utils/charts");

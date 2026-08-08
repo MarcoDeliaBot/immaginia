@@ -228,44 +228,230 @@ export const applyTextEffect = (o: fabric.Object, effect: TextEffect) => {
 export const getTextEffect = (o?: fabric.Object | null): TextEffect =>
   ((o as any)?.textEffect as TextEffect) ?? "none";
 
-// ── Curva (text-on-path) ────────────────────────────────────────────────────
-// amount: -100..100 · 0 = dritto · positivo = arco verso l'alto
+// ── FORME DEL TESTO (voce 62, 8/8) ──────────────────────────────────────────
+// Fino a oggi c'era UNA sola deformazione: l'arco. Kittl ne ha sei, ed è la
+// differenza che si vede mettendo due lavori accanto — poster, magliette e
+// copertine sono tipografia con effetti, non impaginazione.
+//
+// ── PERCHÉ SI RIUSA IL TRACCIATO INVECE DI DEFORMARE I GLIFI ──
+// Fabric sa già disporre il testo lungo un `path`, ed è il meccanismo che
+// l'arco usava dal #57. Cambiare FORMA vuol dire quindi cambiare **una
+// stringa di path**, non scrivere un motore di deformazione: quattro forme
+// costano quanto ne costava una. È anche il motivo per cui l'effetto resta
+// **vivo e modificabile** invece di diventare un'immagine appiattita — che è
+// il confine scritto nella voce 62.
+//
+// ⚠️ Quello che questo NON fa, detto invece di lasciarlo scoprire: i glifi
+// restano nella loro forma e si dispongono lungo la linea, ruotando. Kittl
+// deforma anche il disegno della lettera (mesh). Quella è un'altra cosa e
+// costa un motore intero: qui non viene finta.
+export type TextShape = "arco" | "onda" | "bandiera" | "cerchio";
 
-export const applyCurve = (o: fabric.Object, amount: number) => {
-  const t = o as fabric.Textbox;
-  (t as any).curve = amount;
+export const TEXT_SHAPES: { value: TextShape; label: string }[] = [
+  { value: "arco", label: "Arco" },
+  { value: "onda", label: "Onda" },
+  { value: "bandiera", label: "Bandiera" },
+  { value: "cerchio", label: "Cerchio" },
+];
+
+/**
+ * La riga di comando SVG della forma, per una larghezza `w` e un'intensità
+ * `amount` (-100..100). Funzione **pura**: si prova senza un canvas, ed è il
+ * pezzo dove i conti possono sbagliare.
+ */
+export const pathDellaForma = (
+  shape: TextShape,
+  w: number,
+  amount: number,
+): string => {
+  const k = Math.min(100, Math.abs(amount)) / 100; // 0..1
+  const verso = amount >= 0 ? 1 : -1;
+  switch (shape) {
+    case "cerchio": {
+      // circonferenza = larghezza del testo, così il giro si chiude esatto.
+      // `k` stringe o allarga il cerchio invece di non fare niente.
+      const r = (w / (2 * Math.PI)) * (1 + k);
+      // due semicerchi: uno solo non può tornare al punto di partenza.
+      return `M 0 0 A ${r} ${r} 0 1 ${verso > 0 ? 1 : 0} ${2 * r} 0 A ${r} ${r} 0 1 ${verso > 0 ? 1 : 0} 0 0`;
+    }
+    case "onda": {
+      // due gobbe: `T` riflette la curva precedente, quindi la seconda è
+      // speculare senza doverne ricalcolare i punti.
+      const a = k * w * 0.22 * verso;
+      return `M 0 0 Q ${w / 4} ${-a} ${w / 2} 0 T ${w} 0`;
+    }
+    case "bandiera": {
+      // una S: sale da una parte e scende dall'altra, come un drappo teso.
+      const a = k * w * 0.2 * verso;
+      return `M 0 0 C ${w * 0.3} ${-a} ${w * 0.7} ${a} ${w} 0`;
+    }
+    case "arco":
+    default: {
+      // ⚠️ `theta` non può arrivare a 0: `sin(0)` è 0 e il raggio diventerebbe
+      // infinito (`Infinity` dentro una stringa di path la rende illeggibile a
+      // Fabric, che smette di disegnare senza dare errore). Chi chiama non
+      // arriva qui con 0 — la forma si toglie prima — ma questa funzione è
+      // pubblica e provata da sola, quindi si difende.
+      const theta = Math.max(0.01, k * Math.PI);
+      const r = w / (2 * Math.sin(theta / 2));
+      return `M 0 0 A ${r} ${r} 0 0 ${amount >= 0 ? 1 : 0} ${w} 0`;
+    }
+  }
+};
+
+/**
+ * Il Textbox con le proprietà nostre e i due metodi interni di Fabric che
+ * servono qui. ⚠️ Dichiararlo invece di spargere `as any` non è stile: il
+ * budget `test:budgets` conta le asserzioni `as any` e le tiene sotto una
+ * soglia, quindi ogni scorciatoia qui la pagherebbe qualcun altro dopo.
+ */
+// ⚠️ `path` è dichiarato `string` nei tipi di Fabric 5, ma a runtime vuole un
+// oggetto `Path` — è così che funziona il testo su tracciato, ed è anche come
+// lo usava già la curva del #57. Si dichiara qui una volta invece di forzare
+// il tipo a ogni chiamata.
+type TextboxInterno = Omit<fabric.Textbox, "path"> & {
+  path?: fabric.Path;
+  curve?: number;
+  textShape?: TextShape;
+  calcTextWidth?: () => number;
+  initDimensions?: () => void;
+};
+
+export const getTextShape = (o?: fabric.Object | null): TextShape =>
+  (o as TextboxInterno | null | undefined)?.textShape ?? "arco";
+
+/**
+ * Applica forma + intensità. `amount` 0 toglie la deformazione.
+ *
+ * ⚠️ `curve` resta la chiave dell'INTENSITÀ, con lo stesso significato di
+ * prima: i progetti salvati quando esisteva solo l'arco si riaprono identici,
+ * perché senza `textShape` la forma predefinita è «arco».
+ */
+export const applyTextShape = (
+  o: fabric.Object,
+  shape: TextShape,
+  amount: number,
+) => {
+  const t = o as TextboxInterno;
+  t.curve = amount;
+  t.textShape = shape;
 
   if (!amount) {
-    t.set({ path: undefined } as any);
+    t.set({ path: undefined } as Partial<fabric.Textbox>);
     t.set({ objectCaching: !needsUncachedRender(t) });
     t.dirty = true;
     return;
   }
 
-  // larghezza "naturale" del testo (senza path attivo)
-  const calc = (t as any).calcTextWidth;
-  const w = Math.max(
-    40,
-    typeof calc === "function" ? calc.call(t) : t.width ?? 200,
-  );
-  const theta = (Math.abs(amount) / 100) * Math.PI; // fino a mezzo giro
-  const r = w / (2 * Math.sin(theta / 2));
-  const sweep = amount > 0 ? 1 : 0;
+  // ── ⚠️ SU UN TRACCIATO IL TESTO STA SU UNA RIGA SOLA (8/8) ──
+  // Difetto trovato guardando lo SCHERMO, non le asserzioni: «ONDA VERA» a
+  // corpo 56 usciva come un groviglio illeggibile. La causa non era il
+  // tracciato — misurato lungo 179 contro 162 di testo, quindi lo spazio
+  // c'era — ma il ritorno a capo: un `Textbox` largo quanto la sua riga più
+  // lunga spezzava il testo in DUE righe («ONDA» / «VERA»), e su un tracciato
+  // ogni riga riparte dallo stesso punto. Le due righe finivano una sopra
+  // l'altra.
+  //
+  // ⚠️ Vale anche per l'ARCO, che esiste dal #57: il testo curvo è stato
+  // illeggibile in produzione da luglio per ogni scritta che andasse a capo.
+  // Le forme di oggi non l'hanno causato, l'hanno reso evidente.
+  //
+  // Il rimedio è quello che fa Canva: curvando, la scritta diventa una riga.
+  // Si allarga il riquadro fino a togliere il ritorno a capo — e ci si allarga
+  // PRIMA di misurare, o si misurerebbe la larghezza vecchia.
+  const misura = () =>
+    t.calcTextWidth ? Number(t.calcTextWidth()) : Number(t.width ?? 200);
+  if ((t.textLines?.length ?? 1) > 1) {
+    t.set({ width: 1e5 });
+    t.initDimensions?.();
+    t.set({ width: Math.max(40, misura()) });
+    t.initDimensions?.();
+  }
+  const w = Math.max(40, misura());
 
-  const path = new fabric.Path(
-    `M 0 0 A ${r} ${r} 0 0 ${sweep} ${w} 0`,
-    { visible: false },
-  );
+  const path = new fabric.Path(pathDellaForma(shape, w, amount), {
+    visible: false,
+  });
 
-  t.set({
+  // ⚠️ `set` passa da `unknown` e non da `any`: i tipi di Fabric 5 dichiarano
+  // `path` come stringa mentre a runtime vuole l'oggetto, e le asserzioni
+  // `as any` hanno un tetto contato da `test:budgets` — una scorciatoia qui la
+  // pagherebbe la prossima persona che ne ha davvero bisogno.
+  (t as unknown as fabric.Object).set({
     path,
     pathAlign: "center",
     pathSide: "left",
     pathStartOffset: 0,
     objectCaching: false,
-  } as any);
+  } as unknown as Partial<fabric.Object>);
   t.dirty = true;
 };
 
+/** L'intensità sola, sulla forma già scelta (retrocompatibile con il #57). */
+export const applyCurve = (o: fabric.Object, amount: number) =>
+  applyTextShape(o, getTextShape(o), amount);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ UN TESTO DEFORMATO NON SI RIAPRIVA — difetto TROVATO l'8/8, VIVO DAL #57
+//
+// Misurato in browser, con il controllo positivo accanto:
+//   · testo con `curve` → `ed.loadJson(...)` fallisce: «e.isNotVisible is not
+//     a function», e sul foglio non arriva niente;
+//   · stesso testo SENZA deformazione → si riapre benissimo.
+// Quindi non era il caricamento in generale: era il testo su tracciato. Il
+// difetto non l'hanno introdotto le forme di oggi — le forme l'hanno solo
+// FATTO VEDERE, perché la voce 62 pretende che un effetto «si riapra e si
+// modifichi» e quindi la prova andava a guardare proprio lì.
+//
+// ── LA CAUSA ──
+// Fabric serializza `path` come oggetto semplice, ma al ricaricamento lo
+// rimette sul Textbox COSÌ COM'È, senza ricostruirlo come `fabric.Path`. Alla
+// prima passata di disegno chiama `isNotVisible()` su quell'oggetto nudo, che
+// non ha metodi. L'eccezione parte dentro `loadFromJSON`, cioè prima che
+// qualunque codice nostro possa accorgersene.
+//
+// ── PERCHÉ SI RICALCOLA INVECE DI RIPARARE ──
+// Il tracciato è un DERIVATO: da `textShape` e `curve` — che sono salvati e
+// bastano — si rifà identico. Tentare di reidratare l'oggetto serializzato
+// significherebbe fidarsi di una forma che Fabric può cambiare fra due
+// versioni; ricalcolarlo dipende solo da codice nostro. Per lo stesso motivo
+// il `path` viene TOLTO dal JSON prima del caricamento: se entra, esplode.
+// È la stessa forma della normalizzazione dello sfondo (voce 84): ciò che non
+// viaggia nel salvataggio si riapplica all'apertura.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Toglie i tracciati dai testi PRIMA del caricamento: sono derivati e
+ * verrebbero rimessi come oggetti nudi, facendo fallire il disegno.
+ *
+ * Riceve e restituisce i dati già interpretati (non una stringa), e non lancia
+ * mai: un JSON di forma inattesa deve poter essere caricato lo stesso.
+ */
+export const senzaTracciatiDelTesto = <T,>(data: T): T => {
+  const oggetti = (data as { objects?: unknown[] } | null)?.objects;
+  if (!Array.isArray(oggetti)) return data;
+  for (const o of oggetti) {
+    const obj = o as { type?: string; path?: unknown };
+    if (obj && typeof obj === "object" && obj.type === "textbox" && obj.path) {
+      delete obj.path;
+    }
+  }
+  return data;
+};
+
+/**
+ * Rimette la deformazione DOPO il caricamento, ricalcolandola da `textShape` e
+ * `curve`. Idempotente: si può chiamare su ogni percorso di apertura senza
+ * chiedersi se un altro l'ha già fatto.
+ */
+export const normalizzaFormeTesto = (canvas: fabric.Canvas) => {
+  for (const o of canvas.getObjects()) {
+    if (o.type !== "textbox") continue;
+    const amount = getCurve(o);
+    if (!amount) continue;
+    applyTextShape(o, getTextShape(o), amount);
+  }
+};
+
 export const getCurve = (o?: fabric.Object | null): number =>
-  Number((o as any)?.curve ?? 0);
+  Number((o as TextboxInterno | null | undefined)?.curve ?? 0);

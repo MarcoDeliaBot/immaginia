@@ -15,6 +15,7 @@ import {
   ActiveTool,
   Editor,
   TextEffect,
+  TextShape,
 } from "@/features/editor/types";
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { straightPathPoints } from "@/features/editor/utils/round-corners";
@@ -52,6 +53,7 @@ import {
   FxSection,
   NumericField as Field,
   PropertySection as Section,
+  TextShapePicker,
 } from "@/features/editor/components/properties/property-sections";
 import { PageLinkField } from "@/features/editor/components/properties/page-link-field";
 
@@ -93,6 +95,7 @@ export const PropertiesPanel = ({
   // effetti testo (#57)
   const [effect, setEffect] = useState<TextEffect>("none");
   const [curve, setCurve] = useState(0);
+  const [shape, setShape] = useState<TextShape>("arco");
   // upscale AI (#64)
   // tipografia (#58)
   const [charSpacing, setCharSpacing] = useState(0);
@@ -154,6 +157,7 @@ export const PropertiesPanel = ({
     if (isText(selected.type) && editor) {
       setEffect(editor.getTextEffect());
       setCurve(editor.getTextCurve());
+      setShape(editor.getTextShape());
       setCharSpacing(Math.round(editor.getActiveCharSpacing() / 10));
       setLineHeight(Math.round(editor.getActiveLineHeight() * 100));
       setAiMsg("");
@@ -891,6 +895,17 @@ export const PropertiesPanel = ({
                   </button>
                 ))}
               </div>
+              {/* Le forme del testo (voce 62): vivono in property-sections
+                  perché questo file è al suo tetto di righe. */}
+              <TextShapePicker
+                editor={editor}
+                shape={shape}
+                curve={curve}
+                onChange={(s, c) => {
+                  setShape(s);
+                  setCurve(c);
+                }}
+              />
               <SliderField
                 label={t("props.curve")}
                 value={curve}

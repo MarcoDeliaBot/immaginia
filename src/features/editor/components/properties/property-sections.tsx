@@ -17,7 +17,8 @@ import { useEffect, useState } from "react";
 import { Hint } from "@/components/hint";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 import { SliderField } from "@/features/editor/components/slider-field";
-import type { AlignDirection, Editor } from "@/features/editor/types";
+import type { AlignDirection, Editor, TextShape } from "@/features/editor/types";
+import { TEXT_SHAPES } from "@/features/editor/utils/text-effects";
 import { FX_APPLY, type FxType } from "@/features/editor/utils/fx-core";
 import { BLEND_MODES } from "@/features/editor/utils/blend-modes";
 import {
@@ -356,6 +357,53 @@ const ALIGN_ACTIONS: {
   { dir: "middleV", labelKey: "props.centerV", icon: AlignCenterHorizontal },
   { dir: "bottom", labelKey: "props.alignBottom", icon: AlignEndHorizontal },
 ];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LE FORME DEL TESTO (voce 62, 8/8) — arco, onda, bandiera, cerchio.
+//
+// Sta qui e non dentro `properties-panel.tsx` per il budget: quel file ha un
+// tetto di righe e le forme l'hanno sfondato (1115 su 1108). Il tetto non si
+// alza, si paga il posto — e questo file raccoglie già le sezioni del pannello.
+//
+// Il cursore accanto dice QUANTO; questi pulsanti dicono COME. Premere una
+// forma accende l'intensità a metà corsa: a zero il pulsante sembrerebbe non
+// fare niente, ed è il difetto che si nota per primo provando.
+// ─────────────────────────────────────────────────────────────────────────────
+export const TextShapePicker = ({
+  editor,
+  shape,
+  curve,
+  onChange,
+}: {
+  editor: Editor | undefined;
+  shape: TextShape;
+  curve: number;
+  onChange: (shape: TextShape, curve: number) => void;
+}) => (
+  <div className="mt-2 grid grid-cols-4 gap-1">
+    {TEXT_SHAPES.map((s) => {
+      const attiva = shape === s.value && curve !== 0;
+      return (
+        <button
+          key={s.value}
+          type="button"
+          data-testid={`shape-${s.value}`}
+          aria-pressed={attiva}
+          onClick={() => {
+            editor?.setTextShape(s.value);
+            onChange(s.value, editor?.getTextCurve() ?? 50);
+          }}
+          className={cn(
+            "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
+            attiva ? "border-primary bg-primary text-white" : "hover:border-primary/50",
+          )}
+        >
+          {s.label}
+        </button>
+      );
+    })}
+  </div>
+);
 
 export const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
   const { t } = useI18n();

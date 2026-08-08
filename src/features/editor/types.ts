@@ -11,10 +11,10 @@ import type {
   EditorCommandResult,
   EditorCommandSource,
 } from "@/features/editor/utils/editor-commands";
-import type { TextEffect } from "@/features/editor/utils/text-effects";
+import type { TextEffect, TextShape } from "@/features/editor/utils/text-effects";
 
 export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
-export type { TextEffect } from "@/features/editor/utils/text-effects";
+export type { TextEffect, TextShape } from "@/features/editor/utils/text-effects";
 
 // Regolazioni foto live (#59) — pannello "Ritocco"
 export interface ImageAdjust {
@@ -53,6 +53,11 @@ export const JSON_KEYS = [
   "textEffect",
   "effectBaseFill",
   "curve",
+  // La FORMA della deformazione (voce 62, 8/8). `curve` da sola dice solo
+  // «quanto»: senza questa chiave un testo a onda riaperto domani tornerebbe
+  // un arco, cioè il lavoro cambiato senza un errore che lo dica. Assente
+  // vale «arco», che è come si comportava il #57.
+  "textShape",
   "label",
   "frameName",
   // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
@@ -488,6 +493,8 @@ export interface Editor {
   getTextEffect: () => TextEffect;
   setTextCurve: (amount: number) => void;
   getTextCurve: () => number;
+  setTextShape: (shape: TextShape) => void;
+  getTextShape: () => TextShape;
   // Export extra (#65)
   savePngTransparent: (filename?: string) => void;
   // Grafici (#62) + Cornici (#61)
