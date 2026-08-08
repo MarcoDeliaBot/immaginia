@@ -1344,7 +1344,24 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // completare», galleria) tolgono 2.409 byte anche qui — 750.002 →
       // 747.593 — perché la Dashboard è fra le pagine che quel dizionario lo
       // scaricavano per intero. Il tetto scende con il numero: da 752.500.
-      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 750_000, " B");
+      //
+      // ⚠️ 8/8 SERA, voce 82: il tetto SCENDE ANCORA, da 750.000 a 710.000.
+      // Misurato **707.520**, da 747.545: 40.025 byte. Tre mosse, ognuna
+      // pesata da sola su una build sua:
+      //   · `date-fns` fuori, `Intl.RelativeTimeFormat` dentro  −16.135
+      //   · Quest + Controllo qualità caricati dopo (`ssr:false`) −15.773
+      //   · il menu dei formati social caricato al clic          −8.168
+      // (i tre deltà fanno 40.076; i 51 byte di differenza sono il marcatore
+      // della data e l'aggancio dell'anteprima — il costo della prova.)
+      // Adesso il codice PROPRIO della Dashboard (351.944) è più leggero del
+      // pavimento che paga anche la pagina d'errore (355.576): la voce non è
+      // più «la dashboard pesa il doppio dell'editor».
+      //
+      // ⚠️ E IL COSTO, perché esiste: gli import differiti allargano il
+      // runtime di webpack di **~122 byte su OGNI rotta**, editor compreso
+      // (434.105 → 434.227). Non è gratis, è conveniente — e il tetto
+      // dell'editor qui sopra NON è stato alzato per farcelo stare.
+      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 710_000, " B");
     }
   }
 }

@@ -17,6 +17,108 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (sedicesimo blocco) - la Dashboard perde 40.076 byte, e trentuno lingue riprendono le loro date
+
+Voce 82. Marco: «procedi con la 82».
+
+Tre mosse, e ognuna pesata **da sola** su una build sua (`.next-peso`, terza
+cartella di build: la sessione accanto non doveva trovarsi il pavimento
+sfilato). Da **747.545** a **707.520** byte di JavaScript iniziale sulla pagina
+che ogni persona apre per prima: **40.025 byte**. (I tre deltà qui sotto fanno
+40.076; i 51 di differenza sono il marcatore della data e l'aggancio
+dell'anteprima, cioe' **il costo della prova**, e stanno scritti perche' un
+totale che non torna e' il modo piu' veloce per non essere creduti.)
+
+### (1) `date-fns` fuori, `Intl` dentro — meno 16.135 byte
+
+E qui il peso era la cosa meno grave. La riga era:
+
+```
+formatDistanceToNow(data, { addSuffix: true, ...(lang === "it" ? { locale: itLocale } : {}) })
+```
+
+Una lingua sola. Il sito ne ha **trentadue**: chi aveva l'interfaccia in
+tedesco, in polacco o in greco leggeva **«about 2 hours ago» in inglese** in
+mezzo a una pagina tradotta. Non l'ha mai segnalato nessuno, e il motivo e'
+semplice: **chi lo vede non sa che dovrebbe essere diverso**.
+
+`Intl.RelativeTimeFormat` sta gia' nel browser — costa zero byte — e le conosce
+tutte, comprese le forme irregolari che una libreria dovrebbe scaricare:
+«ieri», «l'altro ieri», «gestern», «vorgestern». Il modulo e'
+`src/lib/tempo-relativo.ts`.
+
+Due regole dentro, e la seconda e' quella che nessuno scrive:
+· si prende il gradino piu' grande **che ci sta dentro** — 44 minuti restano
+  «44 minuti», non diventano «1 ora» perche' 0,73 arrotonda a 1;
+· ma se l'arrotondamento *dentro* quel gradino arriva al gradino di sopra, si
+  sale: e' l'unica riga che evita **«60 minuti fa»** a 59'40" e **«24 ore fa»**
+  a 23h50'.
+
+14 unitarie, di cui una e' il **controllo positivo**: se l'inglese non dice
+«yesterday», le prove sulle lingue non stanno misurando il codice, stanno
+misurando un ambiente senza vocabolari — e devono dirlo invece di fallire per
+il motivo sbagliato.
+
+### (2) Quest e Controllo qualita' caricati dopo — meno 15.773 byte
+
+Sono l'ultima riga della pagina, ed e' Marco ad averceli messi («la
+gamification per ultima e compressa»): differirli **segue** la sua gerarchia.
+
+⚠️ **La nota di ieri diceva che questa strada costava +1.745 byte** —
+«l'involucro costa piu' del contenuto» — e per quella riga era chiusa.
+Rimisurata oggi con `ssr: false` sui due pannelli: **meno 15.773**. Non so
+quale forma avesse la prova di ieri; so che la build di oggi e' ripetibile e
+che adesso il tetto lo ricontrolla a ogni corsa.
+
+### (3) Il menu dei formati social caricato al clic — meno 8.168 byte
+
+La sua prima riga e' `if (!open) return null`: stava nel primo caricamento di
+ogni visita **per non mostrarsi**.
+
+### Il costo, detto perche' esiste
+
+Gli import differiti allargano il runtime di webpack di **~122 byte su OGNI
+rotta**, editor compreso (434.105 → 434.227). Non e' gratis, e' conveniente. Il
+tetto dell'editor **non** e' stato alzato per farcelo stare.
+
+### Due cose trovate per strada, che non erano nella richiesta
+
+**`/dev/dashboard-preview` ricostruiva la riga finale a mano.** Montava i due
+pannelli per conto suo invece di usare `DashboardFooterRow`, quindi il
+componente che la Dashboard usa davvero **non era provato da nessuna parte**.
+Finche' i pannelli arrivavano nell'HTML del server non si vedeva; nel momento in
+cui sono passati al caricamento differito, l'unica cosa capace di accorgersi di
+un pezzo che non arriva sarebbe stato un utente davanti a due rettangoli grigi.
+Con `?riga=1` l'anteprima monta quello vero — le nove suite che passano di li'
+non passano quel parametro e non sono cambiate di una virgola.
+
+**Il metro di rete mentiva.** `npm run misura:editor` su `/dashboard`
+**finisce sull'accesso**: senza sessione la rotta rimanda a `/sign-in`, e i
+byte contati erano di due pagine diverse. E' la ragione per cui i «837→798 kB»
+scritti ieri in tre documenti non dicevano quello che sembravano dire. Adesso
+lo script stampa **dove si e' fermato**, quindi quel numero non si puo' piu'
+leggere per sbaglio.
+
+### Cosa resta, e cosa non e' misurabile da qui
+
+707.520 byte: **355.576 sono il pavimento** che paga anche la pagina d'errore
+(React, motore di Next, librerie) e **351.944 l'interfaccia sua**. Il codice
+proprio della Dashboard e' per la prima volta **piu' leggero del pavimento**.
+
+⚠️ **La voce NON si chiude.** Il confine scritto non e' «il numero scende», e'
+che **la pagina si apra prima** — e quello da qui non si misura: senza una
+sessione vera il browser non arriva mai sulla Dashboard. Serve il ramo di prova
+del database su Neon, la stessa cosa che aspetta la voce 79.
+
+**Verifiche**: typecheck pulito · 14 unitarie nuove verdi ·
+`e2e/smoke-peso-dashboard.mjs` 20 controlli verdi (le date in tre lingue danno
+tre risposte diverse, i pannelli non sono nell'HTML del server e arrivano
+comunque) · sette suite della Dashboard verdi (cockpit, formati social, pagine,
+viste, azioni, modelli di marca, organizzazione) · tetto sceso da 750.000 a
+710.000.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 8 agosto 2026 (quindicesimo blocco) - la console admin prende la grafica nuova
 
 Quattro fasi, quattro commit, un push solo (deciso da Marco: le corse dei

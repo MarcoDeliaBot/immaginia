@@ -15,6 +15,7 @@ import {
 import { LatePaymentBanner } from "@/features/subscriptions/components/late-payment-banner";
 import { QuestPanel } from "@/app/(dashboard)/quest-panel";
 import { QualityPanel } from "@/app/(dashboard)/quality-panel";
+import { DashboardFooterRow } from "@/app/(dashboard)/dashboard-footer-row";
 import { TemplatesSection } from "@/app/(dashboard)/templates-section";
 import { TodoSection } from "@/app/(dashboard)/todo-section";
 import { Sidebar } from "@/app/(dashboard)/sidebar";
@@ -183,6 +184,15 @@ function PreviewBody() {
 
   useEffect(() => setHydrated(true), []);
 
+  // Si legge DOPO il montaggio, non durante il render: `useSearchParams`
+  // imporrebbe un confine Suspense a tutto il ramo, e leggere `window` mentre
+  // si rende produce un HTML del server diverso da quello del browser — cioè
+  // l'errore #418 che questa stessa pagina esiste per stanare.
+  const [rigaVera, setRigaVera] = useState(false);
+  useEffect(() => {
+    setRigaVera(new URLSearchParams(window.location.search).has("riga"));
+  }, []);
+
   const q = search.trim().toLowerCase();
   const folderNames = new Map(folders.map((folder) => [folder.id, folder.name]));
   const shown = items
@@ -349,12 +359,35 @@ function PreviewBody() {
                 vera: con un database raggiungibile mostra i template veri, e
                 nelle prove si intercetta con `page.route` come le altre. */}
             <TemplatesSection />
-            {/* Stesso ordine e stessa riga finale della Dashboard vera:
-                Quest e Controllo qualita' affiancati. */}
-            <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-              <QuestPanel />
-              <QualityPanel progetti={items} />
-            </div>
+            {/* ── LA RIGA FINALE, IN DUE FORME ─────────────────────────────
+                Di suo questa pagina RICOSTRUISCE la riga con i due pannelli
+                montati a mano, perché il Controllo qualità qui deve ricevere i
+                progetti FINTI: `DashboardFooterRow` se li prende da solo con
+                una query, e senza database sarebbero zero. Nove suite
+                dipendono da quei dati.
+
+                ⚠️ Il costo di quella scelta (visto l'8/8, voce 82): la riga
+                vera — il componente che la Dashboard monta davvero — non era
+                provata da nessuna parte. Quando i due pannelli sono passati al
+                caricamento differito (`ssr:false`), l'unica cosa che poteva
+                accorgersi di un pezzo che non arriva era un utente. Con
+                `?riga=1` questa pagina monta il componente VERO: le prove di
+                prima non passano quel parametro e non cambiano di una virgola.
+                Vedi `e2e/smoke-peso-dashboard.mjs`.
+
+                ⚠️ Due copie della stessa riga possono divergere, e questo
+                progetto l'ha già pagato: se un giorno la Dashboard cambia la
+                riga finale e qui non cambia niente, le prove restano verdi su
+                una pagina che non esiste più. Chi tocca `dashboard/page.tsx`
+                guardi anche qui. */}
+            {rigaVera ? (
+              <DashboardFooterRow />
+            ) : (
+              <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+                <QuestPanel />
+                <QualityPanel progetti={items} />
+              </div>
+            )}
           </div>
         </main>
         </div>

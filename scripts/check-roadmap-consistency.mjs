@@ -1731,8 +1731,12 @@ check(
 // La data relativa non si calcola sul server: e' l'errore #418 che la prova
 // nuova ha trovato, e la cura e' che il primo giro del browser disegni quello
 // che ha disegnato il server.
+// ⚠️ 8/8, voce 82: la funzione ora si chiama `tempoRelativo` — `date-fns` è
+// uscito dalle dipendenze e le date le fa `Intl`, che sta nel browser e conosce
+// tutte e trentadue le lingue invece di una. **Quello che questo controllo
+// protegge non è cambiato**: la data aspetta `orologio`, cioè il montaggio.
 check(
-  /orologio\s*\?\s*formatDistanceToNow/.test(read("src/app/(dashboard)/projects-view.tsx")),
+  /orologio\s*\?\s*tempoRelativo/.test(read("src/app/(dashboard)/projects-view.tsx")),
   "«2 ore fa» si calcola nel browser, non a cavallo dei due orologi",
 );
 check(
@@ -1770,7 +1774,9 @@ check(
 // NIENTE DATE CALCOLATE A CAVALLO DI DUE OROLOGI. Sono i due punti che hanno
 // prodotto i #418 delle release 57 e 58: uno relativo, uno assoluto.
 const dateNelRender = [
-  ["src/app/(dashboard)/projects-view.tsx", /orologio\s*\?\s*formatDistanceToNow/],
+  // `tempoRelativo` dall'8/8 (voce 82), prima `formatDistanceToNow`: cambia chi
+  // scrive la frase, non la regola — si aspetta il montaggio.
+  ["src/app/(dashboard)/projects-view.tsx", /orologio\s*\?\s*tempoRelativo/],
   ["src/app/(dashboard)/cockpit/resume-card.tsx", /const edited = orologio/],
 ];
 const senzaOrologio = dateNelRender.filter(([f, re]) => !re.test(read(f)));

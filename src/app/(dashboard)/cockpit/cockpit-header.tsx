@@ -26,6 +26,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Loader2, Plus, Search } from "lucide-react";
@@ -39,10 +40,20 @@ import { Input } from "@/components/ui/input";
 
 import type { ProjectItem } from "../projects-view";
 import { CreateCard, type Preset } from "./create-card";
-import { SocialPicker } from "../social-picker";
 import { ResumeCard, greetingKey } from "./resume-card";
 import { enDash } from "@/lib/i18n/en-dash";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// ── CARICATO AL CLIC (8/8, voce 82) ─────────────────────────────────────────
+// La prima riga di `SocialPicker` è `if (!open) return null`: viaggiava nel
+// primo caricamento di **ogni** visita alla Dashboard per non disegnare niente.
+// Adesso arriva quando lo si apre — **8.168 byte** in meno. Che si apra ancora
+// lo verificano `smoke-social-picker` e `smoke-peso-dashboard`, che prima del
+// clic controllano anche che nella pagina non ci sia: è quello il risparmio.
+const SocialPicker = dynamic(
+  () => import("../social-picker").then((m) => m.SocialPicker),
+  { ssr: false },
+);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —

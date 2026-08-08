@@ -69,9 +69,16 @@ for (const rotta of ROTTE) {
   await page.waitForTimeout(1500);
 
   const tot = conti.js + conti.css + conti.img + conti.font + conti.altro;
+  // ⚠️ DOVE SI E' FERMATA (8/8, voce 82). Una rotta protetta puo' rimandare
+  // all'accesso e questo metro conterebbe i byte della pagina SBAGLIATA senza
+  // dirlo: un numero che cala perche' e' cambiata la pagina misurata sembra un
+  // miglioramento. Se l'indirizzo finale non e' quello chiesto, si vede.
+  const arrivo = new URL(page.url()).pathname;
+  const rinvio = arrivo !== rotta && arrivo !== rotta.replace(/\/$/, "");
   console.log(
     "  " + rotta.padEnd(14) + kb(tot) + kb(conti.js) + kb(jsIniziale) + kb(conti.css) +
-    kb(conti.img) + kb(conti.font) + String(visti.size).padStart(9),
+    kb(conti.img) + kb(conti.font) + String(visti.size).padStart(9) +
+    (rinvio ? `   ⚠️ finita su ${arrivo}` : ""),
   );
   await ctx.close();
 }
