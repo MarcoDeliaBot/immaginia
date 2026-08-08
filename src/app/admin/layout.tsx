@@ -16,8 +16,11 @@
 
 import type { Metadata } from "next";
 
+import { quadroEsecuzione } from "@/lib/ambiente-esecuzione";
+
 import "./admin-tema.css";
-import { InterruttoreTema, SCRIPT_TEMA } from "./admin-tema";
+import { SCRIPT_TEMA } from "./admin-tema";
+import { AdminShell } from "./admin-shell";
 
 export const metadata: Metadata = {
   title: "Console admin · Immaginia",
@@ -37,18 +40,10 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => (
       * costante nostra, non arriva da nessun dato: vedi `admin-tema.tsx`. */}
     <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
     <div className="adm">
-      {/* La testata nasce qui, minima, con dentro l'unica cosa che la fase 1
-        * consegna. Non è un ponteggio da buttare: la fase 2 le aggiunge la
-        * lente, il contrassegno dell'ambiente e le notifiche, e diventa la
-        * `.topbar` del prototipo. Metterla nel layout invece che dentro
-        * `page.tsx` non è una comodità: quel file è a UNA riga dal suo tetto
-        * (673 su 674 in `check-quality-budgets.mjs`), e il tetto non si alza. */}
-      <header className="adm-topbar" data-testid="admin-topbar">
-        <span className="adm-eyebrow">Console interna · accesso riservato</span>
-        <span style={{ flex: 1 }} />
-        <InterruttoreTema />
-      </header>
-      {children}
+      {/* ⚠️ L'ambiente si legge QUI, sul server, e scende come proprietà: è un
+        * dato vero (`VERCEL_ENV`), non un'ipotesi del browser. Il guscio è un
+        * componente client e non potrebbe leggerlo da sé. */}
+      <AdminShell ambiente={quadroEsecuzione().ambiente}>{children}</AdminShell>
     </div>
   </>
 );

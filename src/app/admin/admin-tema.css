@@ -209,21 +209,376 @@
   background: color-mix(in oklch, var(--adm-bg) 88%, transparent);
   backdrop-filter: blur(14px);
 }
-/* Su schermo stretto la scritta si accorcia con i puntini invece di andare a
- * capo: una testata appiccicata che cresce in altezza si mangia lo schermo
- * proprio dove ce n'è meno. Il `min-width:0` serve perché dentro un contenitore
- * flessibile il minimo predefinito è la larghezza del contenuto — senza, il
- * troncamento non parte mai. */
-.adm-topbar .adm-eyebrow {
+@media (max-width: 920px) {
+  .adm-topbar {
+    padding: 10px 16px;
+  }
+}
+
+/* ── il guscio: rotaia + contenuto (fase 2) ───────────────────────────────── */
+.adm-app {
+  display: grid;
+  grid-template-columns: var(--adm-rail) 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.adm-main {
+  display: flex;
+  flex-direction: column;
+  /* Senza questo il contenuto largo (una tabella) allarga la colonna della
+   * griglia invece di scorrere dentro di sé, e sborda la pagina intera. */
+  min-width: 0;
+}
+.adm-scorrevole {
+  flex: 1;
+}
+.adm-vista {
+  max-width: var(--adm-shell);
+  margin-inline: auto;
+  padding: 28px 24px 72px;
+}
+
+/* ── la rotaia ────────────────────────────────────────────────────────────── */
+.adm-rail {
+  background: var(--adm-surface);
+  border-right: 1px solid var(--adm-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 40;
+}
+.adm-rail-testa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 20px 16px;
+}
+.adm-marchio {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--adm-accent);
+  color: var(--adm-on-accent);
+  font-family: var(--adm-font-display);
+  font-weight: 700;
+  font-size: 15px;
+}
+.adm-brand {
+  font-family: var(--adm-font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  min-width: 0;
+}
+.adm-brand small {
+  display: block;
+  font-family: var(--adm-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.adm-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 12px 20px;
+}
+.adm-nav-gruppo {
+  font-family: var(--adm-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+  padding: 16px 10px 8px;
+}
+.adm-nav-voce {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  background: none;
+  border-radius: var(--adm-radius-sm);
+  color: var(--adm-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  position: relative;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+.adm-nav-voce svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke-width: 1.7;
+}
+/* Lo sfondo si scurisce, il testo si schiarisce: il contrasto SALE al passaggio
+ * del mouse, mai il contrario. È la regola non negoziabile scritta nel prompt. */
+.adm-nav-voce:hover {
+  background: var(--adm-fg-soft);
+  color: var(--adm-fg);
+}
+.adm-nav-attiva {
+  background: var(--adm-accent-soft);
+  color: var(--adm-fg);
+}
+/* La barretta a sinistra: la voce attiva si SENTE anche senza distinguere i
+ * colori. Insieme ad `aria-current` sul pulsante, che è la metà che legge un
+ * lettore di schermo — la lezione della roadmap del 5/8. */
+.adm-nav-attiva::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--adm-accent-text);
+}
+
+/* ── la testata: lente, contrassegno, spinta ──────────────────────────────── */
+.adm-cerca {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  max-width: 400px;
+  padding: 9px 13px;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-sm);
+  background: var(--adm-surface);
+  color: var(--adm-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+.adm-cerca:hover {
+  border-color: var(--adm-accent-text);
+  color: var(--adm-fg);
+}
+.adm-cerca svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke-width: 1.7;
+}
+.adm-cerca span {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.adm-cerca kbd {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--adm-font-mono);
+  font-size: 11px;
+  color: var(--adm-muted);
+  border: 1px solid var(--adm-border);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.adm-spinta {
+  flex: 1;
+}
+.adm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--adm-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--adm-border);
+  color: var(--adm-muted);
+  white-space: nowrap;
+  flex: none;
+}
+.adm-pill-ambiente {
+  border-color: color-mix(in oklch, var(--adm-amber) 45%, transparent);
+  color: var(--adm-amber);
+}
+/* ⚠️ DUE CLASSI, NON UNA, ed è una correzione misurata. L'hamburger porta anche
+ * `.adm-icon-btn`, che dichiara `display: grid`: a parità di specificità vince
+ * l'ultima scritta, e `.adm-icon-btn` sta più in basso in questo file. Con un
+ * solo `.adm-hamburger` il pulsante restava visibile a 1265px, cioè accanto a
+ * una rotaia già aperta. Misurato in browser, non dedotto: `display` valeva
+ * `grid` dove doveva valere `none`. */
+.adm-icon-btn.adm-hamburger {
+  display: none;
+}
+/* Il nome dell'area si vede solo quando la rotaia NON si vede: su schermo largo
+ * sarebbe la stessa informazione detta due volte a due centimetri di distanza. */
+.adm-area-attiva {
+  display: none;
+  font-family: var(--adm-font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--adm-fg);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── la tendina e il cassetto ─────────────────────────────────────────────── */
+.adm-tendina {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in oklch, var(--adm-bg) 72%, transparent);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.adm-tendina-aperta {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 @media (max-width: 920px) {
-  .adm-topbar {
-    padding: 10px 16px;
+  .adm-app {
+    grid-template-columns: 1fr;
   }
+  .adm-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(276px, 84%);
+    height: 100dvh;
+    transform: translateX(-102%);
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .adm-rail-aperta {
+    transform: none;
+  }
+  .adm-icon-btn.adm-hamburger {
+    display: grid;
+  }
+  .adm-area-attiva {
+    display: block;
+  }
+  /* La lente si stringe a icona: a 320px la testata porta hamburger, lente,
+   * nome dell'area, contrassegno, tema e ticket — e la scritta lunga dentro la
+   * lente è l'unica di quelle sei che si può togliere senza perdere niente,
+   * perché il simbolo la spiega da solo. Misurato: senza questo, a 320px la
+   * riga sborda. */
+  .adm-cerca {
+    flex: none;
+    width: 44px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  .adm-cerca span,
+  .adm-cerca kbd {
+    display: none;
+  }
+  .adm-vista {
+    padding: 20px 16px 88px;
+  }
+}
+
+/* ⚠️ 44px DOVE SI TOCCA, e vale anche per il cassetto CHIUSO. Un pannello fuori
+ * campo conserva le sue misure: `smoke-admin-mobile` misura ogni comando della
+ * pagina, non solo quelli visibili, e le voci del prototipo (9px di spaziatura,
+ * 14px di testo) stanno a ~37px. Stessa cosa per la lente, che sta a ~38. */
+@media (max-width: 920px), (pointer: coarse) {
+  .adm-nav-voce,
+  .adm-cerca {
+    min-height: 44px;
+  }
+}
+
+/* ── la palette dei comandi ───────────────────────────────────────────────── */
+.adm-palette {
+  position: fixed;
+  top: 14vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  width: min(560px, calc(100% - 32px));
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  overflow: hidden;
+}
+.adm-palette-campo {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--adm-border);
+  background: none;
+  color: var(--adm-fg);
+  font: inherit;
+  /* 16px anche qui, o iPhone ingrandisce la pagina appena si tocca. */
+  font-size: 16px;
+  padding: 17px 20px;
+  outline: none;
+}
+.adm-palette-campo::placeholder {
+  color: var(--adm-muted);
+}
+.adm-palette-lista {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.adm-palette-voce {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 0;
+  background: none;
+  border-radius: var(--adm-radius-sm);
+  color: var(--adm-fg);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.adm-palette-voce svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke-width: 1.7;
+  color: var(--adm-muted);
+}
+.adm-palette-scelta,
+.adm-palette-voce:hover {
+  background: var(--adm-accent-soft);
+}
+.adm-palette-vuoto {
+  padding: 22px 12px;
+  text-align: center;
+  color: var(--adm-muted);
+  font-size: 14px;
 }
 
 /* ── il pulsante-icona ────────────────────────────────────────────────────────

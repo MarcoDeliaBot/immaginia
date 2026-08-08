@@ -144,7 +144,15 @@ try {
       await page.close();
     }
 
-    // ── 2) arrivando da un link, l'area scelta si vede nella barra ──
+    // -- 2) arrivando da un link si sa DOVE SI E', e la voce si raggiunge --
+    // RISCRITTO L'8/8, col guscio nuovo. La versione di prima confrontava la
+    // voce attiva col riquadro DELLA BARRA, non con lo schermo: con la rotaia
+    // diventata un cassetto fuori campo sarebbe rimasta VERDE mentre la
+    // navigazione era invisibile. Una prova che passa per il motivo sbagliato
+    // e' peggio di una che manca.
+    // Adesso pretende le due meta' della stessa garanzia:
+    //   (a) a cassetto CHIUSO la testata dice in che area sei;
+    //   (b) aprendo il cassetto la voce attiva si vede DENTRO LO SCHERMO.
     for (const area of AREE) {
       const page = await context.newPage();
       await finte(page);
@@ -152,19 +160,33 @@ try {
       await page.waitForSelector('[data-testid="admin-sidebar"]', { timeout: 30_000 });
       await page.evaluate(() => document.fonts?.ready);
       await page.waitForTimeout(400);
+
+      const etichetta = await page.evaluate(() => {
+        const e = document.querySelector('[data-testid="admin-area-attiva"]');
+        if (!e) return { testo: "ASSENTE", visibile: false };
+        const r = e.getBoundingClientRect();
+        return {
+          testo: e.textContent.trim(),
+          visibile:
+            getComputedStyle(e).display !== "none" && r.width > 0 && r.right <= innerWidth + 1,
+        };
+      });
+      check(etichetta.visibile, `?area=${area} -> la testata dice «${etichetta.testo}»`);
+
+      await page.click('[data-testid="admin-hamburger"]');
+      await page.waitForTimeout(320); // la transizione del cassetto e' 220ms
       const esito = await page.evaluate(() => {
-        const barra = document.querySelector('[data-testid="admin-sidebar"]');
-        const voce = barra.querySelector('[data-attiva="1"]');
+        const voce = document.querySelector('[data-attiva="1"]');
         if (!voce) return { voce: "NESSUNA", dentro: false };
-        const b = barra.getBoundingClientRect();
         const v = voce.getBoundingClientRect();
         return {
           voce: voce.textContent.trim(),
-          // 1px di tolleranza: le larghezze sono frazionarie.
-          dentro: v.left >= b.left - 1 && v.right <= b.right + 1,
+          // dentro lo SCHERMO, non dentro la barra: 1px di tolleranza perche'
+          // le misure sono frazionarie.
+          dentro: v.left >= -1 && v.right <= innerWidth + 1 && v.top >= -1 && v.bottom <= innerHeight + 1,
         };
       });
-      check(esito.dentro, `?area=${area} → «${esito.voce}» si vede nella barra`);
+      check(esito.dentro, `?area=${area} -> col cassetto aperto «${esito.voce}» si vede sullo schermo`);
       await page.close();
     }
 

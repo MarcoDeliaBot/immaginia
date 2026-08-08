@@ -29,7 +29,7 @@ import {
 import { AdminBlocco } from "./admin-blocco";
 import { AdminBlogEditor } from "./admin-blog-editor";
 import { useFeedbackActions } from "./use-feedback-actions";
-import { AdminSidebar, useAreaAdmin } from "./admin-sidebar";
+import { useAreaAdmin } from "./admin-sidebar";
 import {
   AdminActivityList,
   AdminFeedbackList,
@@ -76,7 +76,7 @@ const AdminPage = () => {
   // Le aree: una per volta, e l'indirizzo la ricorda (`?area=`). Vedi
   // `admin-sidebar.tsx` — la ragione principale e' poter mandare una sezione
   // per link, non l'ordine.
-  const { area, cambia: cambiaArea, mostra } = useAreaAdmin();
+  const { mostra } = useAreaAdmin();
   const [detail, setDetail] = useState<Partial<Record<Section, unknown>>>({});
   const [detailLoading, setDetailLoading] = useState(false);
   const [expandedUserId, setExpandedUserId] = useState<string | null>(null);
@@ -443,8 +443,6 @@ const AdminPage = () => {
           </div>
         </header>
 
-        {/* contatori — CLICCABILI: aprono l'analitica (19/7) */}
-        <AdminSidebar area={area} onChange={cambiaArea} />
 
         {mostra("numeri") && (
         <section

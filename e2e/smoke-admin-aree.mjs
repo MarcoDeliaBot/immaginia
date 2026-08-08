@@ -145,6 +145,15 @@ try {
   check(barra, "il pannello ha una barra delle aree");
 
   if (barra) {
+    // ⚠️ ASPETTARE LA BARRA NON BASTA PIU', DALL'8/8. La rotaia delle aree e'
+    // passata dentro `page.tsx` al LAYOUT: adesso compare col guscio, cioe'
+    // prima che il pannello sia montato e prima che le sue sezioni esistano.
+    // Misurare qui dava zero sezioni in «Tutto» e due dopo un clic — cioe' un
+    // rosso che descriveva l'attesa, non il codice. E' la trappola gia' scritta
+    // in CLAUDE.md: un selettore che c'e' gia' torna subito e le asserzioni
+    // guardano la pagina di prima. Si aspetta una sezione VERA, come fa
+    // `smoke-admin-mobile`.
+    await pg.waitForSelector('[data-testid="admin-templates"]', { timeout: 30_000 });
     const tutte = await visibili();
     check(tutte.length >= 3, `in «Tutto» si vedono le sezioni (${tutte.join(", ")})`);
 
