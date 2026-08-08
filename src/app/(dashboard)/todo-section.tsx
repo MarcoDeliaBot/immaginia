@@ -40,6 +40,13 @@ import {
 } from "@/features/dashboard/project-health";
 import { useI18n } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n";
+import { enTodo } from "@/lib/i18n/en-todo";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di «Da completare» sono uscite da `en.ts` l'8/8 (voce 32): le
+// mostra solo la Dashboard, e `en.ts` lo scarica ogni pagina. Chi le usa le
+// registra, o al posto del testo comparirebbe la chiave grezza.
+registraDizionarioExtra(enTodo);
 
 /** Titolo breve della scheda: dice DI COSA si tratta prima del dettaglio. */
 const TODO_HEAD_KEY: Record<string, string> = {

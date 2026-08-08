@@ -210,6 +210,66 @@ problema. `npm run check` a 0.
 
 ---
 
+## 8 agosto 2026 (undicesimo blocco) - voce 32: altri tre gruppi fuori da `en.ts`
+
+Marco: «poi procedi con la 32 se nessuno la sta portando avanti». **Verificato
+prima di partire**: l'ultimo commit su `src/lib/i18n/` era di stamattina (voce
+82, già chiusa), nessuna modifica in sospeso, e l'altra sessione era su prezzi
+e quote. Nessuno ci stava lavorando.
+
+### Misurato prima di toccare
+
+`en.ts` era a **36.670 byte**, 668 chiavi, 36 gruppi. Di questi, **23 gruppi
+per 17.691 byte l'editor non li mostra mai** — e `en.ts` è il dizionario di
+riserva **sincrono**, quindi lo scarica *ogni* pagina.
+
+⚠️ La voce diceva «restano 37.891 byte»: il numero vero oggi è **17.691**. La
+differenza l'ha già tolta la voce 82, e la riga non era stata aggiornata.
+
+### Tre gruppi scelti, e perché proprio quei tre
+
+Fuori **brand** (33 chiavi), **todo** (22) e **gallery** (18): **4.558 byte**.
+Sono i tre che hanno una superficie sola e **una pagina dove guardarli** —
+`/dev/brand-kit-preview`, `/dev/dashboard-preview`, `/gallery`.
+
+**Scartati, con la ragione scritta**: `quest` è il più grosso (3.841 B) ma
+costruisce le chiavi **a runtime** in `lib/quest.ts`, quindi una ricerca
+letterale non le troverebbe e l'estrazione lascerebbe chiavi grezze in giro;
+`np` perché il dialogo che lo usa potrebbe viaggiare con l'editor; `review`
+perché **la navbar dell'editor ne usa due**.
+
+### Il gate ha trovato quello che avevo mancato
+
+`gallery` non era registrato da `design-grid.tsx` e da `messages/page.tsx` —
+due superfici che mostrano quelle stringhe **fuori** da `/gallery`. Il
+controllo «chi usa un gruppo lo registra» è diventato rosso e le ha nominate.
+Senza, lì sarebbero comparse le chiavi grezze.
+
+E la prova in browser ha trovato l'altro mezzo passo falso: il gruppo si chiama
+**`brand`**, dal prefisso delle chiavi, non `brandkit` dal nome del file.
+
+### I numeri, e i tetti che scendono con loro
+
+| | prima | dopo |
+|---|---|---|
+| `en.ts` | 36.670 | **32.112** |
+| peso totale (raw) | 1.679.518 | **1.676.136** |
+| peso totale (gzip) | 508.323 | **507.261** |
+| dashboard | 750.002 | **747.593** |
+
+I tre tetti sono stati **abbassati** con i numeri — è il criterio scritto nella
+voce: «la prova non è che compila, è che il numero scenda e che il tetto scenda
+con lui».
+
+⚠️ **E il gzip torna a 508.000**, cioè dove stava prima del rialzo di stamattina
+per la mesh: quel rialzo, deciso da Marco, è **ripagato nella stessa giornata**.
+
+**Verifiche**: typecheck e lint puliti · unitari 2150/2150 · `smoke-i18n-estratti`
+tutti i controlli passati · gruppo social **30 su 30** · budget verdi.
+
+**La voce 32 resta aperta**: restano ~13.000 byte in venti gruppi piccoli, più
+`quest` che vuole un lavoro suo.
+
 ## 8 agosto 2026 (decimo blocco) - voce 83: il bianco che tornava nero, spiegato
 
 Marco: «*mi stai riproponendo questa voce, anche se io sono sicuro che è già

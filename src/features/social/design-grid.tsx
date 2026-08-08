@@ -18,12 +18,17 @@ import {
   trackProductEvent,
 } from "@/lib/product-analytics";
 import { enSocial } from "@/lib/i18n/en-social";
+import { enGallery } from "@/lib/i18n/en-gallery";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
 // un caricamento pigro farebbe comparire le chiavi grezze per un istante.
 registraDizionarioExtra(enSocial);
+// La griglia usa anche due stringhe della galleria, uscite da `en.ts` l'8/8:
+// la registra perché compare anche fuori da `/gallery` — il gate lo pretende
+// proprio per questo, e infatti l'ha trovato.
+registraDizionarioExtra(enGallery);
 
 export interface PublicDesign {
   id: string;

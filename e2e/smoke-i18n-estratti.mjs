@@ -68,6 +68,16 @@ const PAGINE = {
   // leggere. È il motivo per cui accanto c'è sempre la misura dei caratteri.
   collab: ["/dev/collaboration-preview/anteprima"],
   board: ["/dev/board-preview"],
+  // ── I tre gruppi usciti l'8/8 (voce 32) ────────────────────────────────
+  // Ognuno ha la superficie che lo mostra davvero: senza una pagina dove
+  // guardarlo, l'estrazione sarebbe verde e le chiavi grezze le vedrebbe solo
+  // un utente.
+  // ⚠️ La chiave è «brand», non «brandkit»: il gruppo si deriva dal PREFISSO
+  // delle chiavi (`brand.*`), non dal nome del file che le contiene. Scritto
+  // col nome del file, questo controllo era rosso.
+  brand: ["/dev/brand-kit-preview"],
+  todo: ["/dev/dashboard-preview"],
+  gallery: ["/gallery"],
   // ── I 50 gruppi dei pannelli dell'editor (voce 82) ──────────────────────
   // Si vedono tutti su `/demo`, l'unica superficie dell'editor senza account.
   // ⚠️ Qui si prova che la superficie NON mostra chiavi grezze appena aperta;

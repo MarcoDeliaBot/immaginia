@@ -47,6 +47,15 @@ import { CHIAVE_BRAND_KIT } from "@/features/brand/api/brand-query";
 import { useMaxBrandKit } from "@/features/brand/api/use-brand-kit";
 import { cn } from "@/lib/utils";
 import { ThumbImg } from "../thumb-img";
+import { enBrandKit } from "@/lib/i18n/en-brandkit";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le 33 stringhe del Brand Kit sono uscite da `en.ts` l'8/8 (voce 32): quel
+// dizionario lo scarica OGNI pagina, e questa superficie l'editor non la mostra
+// mai. Chi le usa le registra — senza, al posto del testo comparirebbe la
+// chiave grezza. Sincrono di proposito: un caricamento pigro le farebbe
+// lampeggiare.
+registraDizionarioExtra(enBrandKit);
 
 // ── PIÙ DI UN BRAND (30/7) ──
 // Chi lavora su marchi diversi ne vuole uno per cliente. Il selettore sta in

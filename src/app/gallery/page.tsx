@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SOCIAL S1+S2 — /gallery: galleria pubblica a TAB.
@@ -25,12 +25,16 @@ import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
 import { SavedView } from "@/features/social/saved-view";
 import { enSocial } from "@/lib/i18n/en-social";
+import { enGallery } from "@/lib/i18n/en-gallery";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
 // un caricamento pigro farebbe comparire le chiavi grezze per un istante.
 registraDizionarioExtra(enSocial);
+// Le stringhe della galleria sono uscite da `en.ts` l'8/8 (voce 32): chi le
+// mostra le registra, o al posto del testo comparirebbe la chiave grezza.
+registraDizionarioExtra(enGallery);
 
 type Tab = "esplora" | "seguiti" | "scopri" | "classifica" | "salvati";
 
@@ -376,3 +380,4 @@ export default function GalleryPage() {
     </div>
   );
 }
+

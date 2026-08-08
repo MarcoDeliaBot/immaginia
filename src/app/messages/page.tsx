@@ -27,12 +27,15 @@ import {
   sendMessageRequest,
 } from "@/features/social/messages";
 import { enSocial } from "@/lib/i18n/en-social";
+import { enGallery } from "@/lib/i18n/en-gallery";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
 // un caricamento pigro farebbe comparire le chiavi grezze per un istante.
 registraDizionarioExtra(enSocial);
+// Anche i messaggi usano una stringa della galleria, uscita da `en.ts` l'8/8.
+registraDizionarioExtra(enGallery);
 
 function MessagesInner() {
   const { t, lang } = useI18n();

@@ -1270,8 +1270,22 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       //
       // Il raw resta dentro il tetto di stamattina (1.679.518 su 1.681.000):
       // qui non si alza niente.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_681_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_000, " B");
+      // ── ✅ 8/8, TERZO MOVIMENTO: I DUE TETTI SCENDONO ────────────────────
+      // La voce 32 ha portato fuori da `en.ts` altri tre gruppi — Brand Kit,
+      // «Da completare», galleria: 4.558 byte di dizionario che **ogni** pagina
+      // scaricava e che l'editor non mostra mai. Misurato dopo:
+      //   raw  1.679.518 → 1.676.136   ·   gzip 508.323 → 507.261
+      //
+      // Il criterio della voce è scritto lì e si applica qui: «la prova non è
+      // che compila, è che il numero scenda **e che il tetto scenda con lui**».
+      // Un tetto che si alza e non torna più giù diventa un permesso.
+      //
+      // ⚠️ E il gzip torna a **508.000**, cioè esattamente dove stava prima del
+      // rialzo di stamattina: quel rialzo — deciso da Marco per la mesh — è
+      // **ripagato** nella stessa giornata. Resta scritto qui sopra perché
+      // successe davvero, ma il margine non se lo tiene nessuno.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_679_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //
@@ -1326,7 +1340,11 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // stringhe che solo l'editor cita: barcode, maschere, timbro, diagrammi,
       // filigrana, penna, livelli. Chi guarda i propri progetti non li vedrà
       // mai. 2.512 byte di margine, la misura di sempre.
-      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 752_500, " B");
+      // 8/8, voce 32: i tre gruppi usciti da `en.ts` (Brand Kit, «Da
+      // completare», galleria) tolgono 2.409 byte anche qui — 750.002 →
+      // 747.593 — perché la Dashboard è fra le pagine che quel dizionario lo
+      // scaricavano per intero. Il tetto scende con il numero: da 752.500.
+      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 750_000, " B");
     }
   }
 }
