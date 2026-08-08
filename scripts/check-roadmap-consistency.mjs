@@ -2853,7 +2853,6 @@ const CODA_CANONICA = [
   { voce: 95, nome: "lo stato di elaborazione su tutte le operazioni", stato: "Lo stato di elaborazione su tutte le operazioni", pubblica: null },
   { voce: 96, nome: "i limiti veri sulla pagina di confronto", stato: "I limiti veri sulla pagina di confronto", pubblica: null },
   { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
-  { voce: 98, nome: "ogni consegna dice cosa posso fare da solo", stato: "Ogni consegna dice cosa posso fare da solo", pubblica: null },
   { voce: 99, nome: "gli otto Price ID su Stripe", stato: "Gli otto Price ID su Stripe", pubblica: null },
   { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },

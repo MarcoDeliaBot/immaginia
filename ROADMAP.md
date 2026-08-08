@@ -164,7 +164,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **62 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **61 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -398,8 +398,8 @@ blocco»), con la **release 103**.
 | **58** | **95** — lo stato di elaborazione su tutte le operazioni *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
 | **59** | **96** — i limiti veri sulla pagina di confronto *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
 | **60** | **97** — i poster che dicono qualcosa *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
-| **61** | **98** — ogni consegna dice cosa posso fare da solo *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
-| **62** | **99** — gli otto Price ID su Stripe *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
+| ✅ | ~~**98** — ogni consegna dice cosa posso fare da solo~~ | **Chiusa l'8/8 sera, ed è stata Marco a chiuderla chiedendola per la sesta volta.** Era «una riga in `CLAUDE.md`, non un lavoro» — e non essendo scritta veniva rispettata a intermittenza. Adesso è la **regola 21**, e pretende tre cose che prima si perdevano: due elenchi separati in ordine di priorità, ogni riga «serve Marco» con **URL, etichetta esatta del pulsante e tempo**, e l'**origine** di ogni voce che propongo io — perché molte voci di coda le hanno scritte sessioni Claude, non lui, e spacciarle per lavoro dovuto gli fa scegliere su premesse false |
+| **61** | **99** — gli otto Price ID su Stripe *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
 
 ---
 
@@ -558,7 +558,6 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 95 | **Lo stato di elaborazione su TUTTE le operazioni lente** — *criterio dettato da Marco il 5/8* | Il suo criterio di completamento, testuale: «*ogni operazione asincrona sull'immagine deve avere tre stati visibili e coerenti: elaborazione in corso, operazione completata, errore*», e aveva nominato le operazioni: «*Rimuovi sfondo, generazione AI, miglioramento qualità, filtri complessi o ritaglio intelligente*». La voce 55 ha consegnato il meccanismo e l'ha collegato a otto strumenti; **restano fuori i pannelli che lui aveva nominato per nome**. Il meccanismo c'è: va collegato, non riscritto. |
 | 96 | **I limiti scritti sulla pagina di confronto non sono quelli veri** — *chiesta il 2/8* | Marco: «*generare immagini: scrivi gratis, lascia perdere. Scrivi i limiti **giornalieri**, alta risoluzione in arrivo*». ⚠️ Due cose, tutte e due in casa: (a) un limite **giornaliero** non esiste nel codice, quindi o si costruisce o si smette di scriverlo; (b) il numero che sta sulla pagina **non è quello che il codice applica** — cioè una riga falsa su una pagina che vive di onestà, la stessa famiglia della voce 33. |
 | 97 | **La collezione «poster che dicono qualcosa»** — *idea di Marco del 29/7* | Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano **modelli veri** dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con **il modello scaricabile** di cui parla. ⚠️ Si intreccia con la voce 33 e con la issue #6: i modelli incorporati sono dieci e fermi al 17 luglio, quindi questa è anche un modo di far nascere quelli che la pagina di confronto promette. |
-| 98 | **Ogni consegna si chiude con l'elenco di cosa posso fare da solo** — *chiesta il 26/7 come regola permanente* | Marco: «*dimmi **sempre** cosa puoi fare autonomamente*». È una riga in `CLAUDE.md`, non un lavoro — ma non essendo scritta è stata rispettata a intermittenza, e ogni sessione nuova ripartiva senza saperlo. ⚠️ È la stessa famiglia delle regole 11-18, ritrovate il 6/8 rileggendo due mesi di conversazioni. |
 
 | 99 | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** — *dettata l'8/8, mai registrata* | ⛔ **La metà che aspetta Marco** sta anche nella tabella qui sotto: creare gli otto prezzi sul cruscotto Stripe (sei Pro — promo, primo anno e rinnovo, per mensile e annuale — più due Ultra) richiede le sue credenziali. **La metà mia**: la mappa piano→Price ID vive **sul server**, e il browser non deve poter nominare un prezzo. ⚠️ È la regola che impedisce a chiunque di chiedere il prezzo che preferisce, e va scritta prima che i prezzi esistano, non dopo. Da questa dipendono le voci 85, 86 e 87. |
 

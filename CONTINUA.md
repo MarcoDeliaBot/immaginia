@@ -17,6 +17,30 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (diciassettesimo blocco) - la voce 98 chiusa da Marco che la chiedeva per la sesta volta
+
+«Aggiorna la road map, evidenziando cosa puoi fare da solo.»
+
+E' la **sesta volta** dal 26 luglio. La voce 98 diceva da sola perche': «e' una
+riga in `CLAUDE.md`, non un lavoro — ma non essendo scritta e' stata rispettata
+a intermittenza, e ogni sessione nuova ripartiva senza saperlo». Alla sesta
+richiesta la voce smette di essere un promemoria e diventa la prova che il
+posto giusto era quel file e non una lista.
+
+Adesso e' la **regola 21**, e non dice solo «fallo». Pretende le tre cose che
+si perdevano ogni volta:
+· **due elenchi separati**, in ordine di priorita';
+· su ogni riga che aspetta Marco, **l'indirizzo cliccabile, l'etichetta esatta
+  del pulsante e quanto tempo prende** (e' la regola 9 applicata qui), piu'
+  **che cosa si sblocca** quando l'avra' fatto;
+· su ogni riga «posso io», **da chi viene la voce** — molte voci di coda le
+  hanno proposte sessioni Claude, non lui, e presentarle come lavoro dovuto gli
+  fa scegliere su premesse false.
+
+Coda: da 62 a **61 voci aperte**. `roadmap consistency` 657/657.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 8 agosto 2026 (sedicesimo blocco) - la Dashboard perde 40.076 byte, e trentuno lingue riprendono le loro date
 
 Voce 82. Marco: «procedi con la 82».

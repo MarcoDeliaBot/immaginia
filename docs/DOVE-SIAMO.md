@@ -79,7 +79,7 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 58 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
 | 59 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
 | 60 | **97** | **La collezione «poster che dicono qualcosa»** |
-| 61 | **98** | **Ogni consegna si chiude con l'elenco di cosa posso fare da solo** |
+| ✅ | **98** | ~~**Ogni consegna si chiude con l'elenco di cosa posso fare da solo**~~ — chiusa l'8/8 sera: è la regola 21 di `CLAUDE.md` |
 | 62 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
 
 ### Perché stanno in quest'ordine
