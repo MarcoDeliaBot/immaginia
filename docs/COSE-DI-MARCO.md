@@ -1,151 +1,121 @@
 # Le cose che deve fare Marco — prompt pronti da dare a ChatGPT Cowork
 
-> Scritto l'**8 agosto 2026**, su sua richiesta: «*per le cose mie prepara i
+> Scritto l'**8 agosto 2026** su sua richiesta: «*per le cose mie prepara i
 > prompt operativi che le faccio fare a chatgpt cowork*».
+> **Riletto e riordinato l'8/8 in serata**, dopo che la prima voce è stata fatta.
 >
-> ⚠️ **Regola di questo file.** Ogni voce dice **perché** serve, **cosa succede
-> se non si fa**, e porta un prompt **autosufficiente**: chi lo esegue non ha
-> visto questa conversazione, quindi dentro ci sono gli indirizzi esatti, i nomi
-> esatti e il criterio per capire se è andata bene. Un prompt che presuppone il
-> contesto è un prompt che fa sbagliare qualcun altro.
+> ⚠️ **Le tre regole di questo file.**
+> 1. Ogni voce dice **perché** serve, **cosa succede se non si fa**, quanto
+>    tempo prende, e porta un prompt **autosufficiente**: chi lo esegue non ha
+>    visto la conversazione, quindi dentro ci sono indirizzi e nomi esatti.
+> 2. Ogni prompt porta **il modo di verificare da soli** che sia servito a
+>    qualcosa. Un'istruzione senza verifica produce un «fatto» che nessuno ha
+>    misurato.
+> 3. **Nessun prompt chiede di rimandare un segreto in chat.** Password e
+>    stringhe di connessione si spostano da dove stanno a dove servono, senza
+>    passare da una conversazione — che resta scritta.
 >
-> ⚠️ **E nessun prompt chiede mai di rimandare indietro un segreto in chat.**
-> Password e stringhe di connessione si spostano dal posto dove stanno al posto
-> dove servono, senza passare da una conversazione — che resta scritta.
+> ⚠️ E una regola per chi aggiorna questo file: **quando una voce è fatta, si
+> sposta in fondo con la data e la misura**. Un documento che continua a
+> chiedere una cosa già fatta smette di essere letto.
 
 ---
 
-## 1 · `CRON_SECRET` su Vercel — **la corsa notturna del cestino è spenta finché manca**
+## 1 · Il credito OpenRouter — **la cosa più urgente: la funzione è viva e muta**
 
-**Perché.** Il cestino si svuota da solo dopo 60 giorni grazie a una corsa
-notturna (`/api/cron/cestino`, ogni giorno alle 4). Quella rotta **distrugge
-dati ed è raggiungibile da Internet**, quindi rifiuta di lavorare se non c'è una
-chiave: senza `CRON_SECRET` risponde `503` e non cancella niente.
+**Perché.** Dall'8/8 un modello legge i ticket e propone una **bozza** di
+risposta, che compare in `/admin` e parte solo se premi «Invia al cliente». La
+modalità predefinita è **a pagamento**, scelta apposta: i modelli gratuiti sono
+gratis *perché* il fornitore può conservare quello che gli mandi, e nei ticket
+finiscono email, indirizzi e ogni tanto password scritte per sbaglio.
 
-**Cosa succede se non si fa.** Niente si rompe e niente si perde: il cestino
-resta svuotabile a mano dal pannello `/admin`. Ma l'automatismo — la parte
-chiesta — non parte. E il primo progetto scadrà il **6 ottobre 2026**, quindi il
-momento in cui la mancanza si vedrà è quello.
+`OPENROUTER_API_KEY` **c'è già** su Vercel (Production e Preview, dal 15 luglio).
+⚠️ Ma finora serviva solo i modelli **gratuiti**: il credito potrebbe essere
+**zero**, e allora il modello a pagamento risponde `402` e **nessuna bozza viene
+mai scritta**.
 
-**Quanto ci vuole.** Due minuti.
+**Cosa succede se non si fa.** Niente si rompe: i ticket si rispondono a mano
+come sempre. Ma le bozze non compaiono, e il silenzio somiglia a «non funziona».
+
+**Che la funzione funzioni è già stato misurato**, l'8/8 contro Ollama in locale:
+sul report vero di un cliente ha prodotto una risposta corretta; sul ticket
+provocatorio e sulla domanda «quando esce l'app e quanto costa» si è astenuta,
+che era la cosa giusta. Manca solo il credito per farla girare in produzione.
+
+**Quanto ci vuole.** Cinque minuti. La spesa è irrisoria: 8 ticket in tutto.
 
 ```
-Devi aggiungere una variabile d'ambiente al progetto Vercel "immaginia"
-(account marcodeliabot, team marcodeliabots-projects).
+Verifica se l'account OpenRouter collegato al progetto Immaginia ha credito.
 
-1. Genera un valore casuale lungo, ad esempio con:
-      node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
-   Non serve che sia leggibile: è una chiave, non una password da ricordare.
+1. Entra su https://openrouter.ai/settings/credits con l'account usato per
+   generare la chiave del progetto.
+2. Riporta il credito residuo. NON riportare la chiave.
+3. Se è a zero, carica un importo minimo: 5-10 dollari bastano per mesi. Il
+   modello in uso è anthropic/claude-3.5-haiku e i ticket sono pochissimi.
 
-2. Aggiungila SOLO all'ambiente Production, con nome esatto:  CRON_SECRET
-   Da riga di comando:
-      npx vercel env add CRON_SECRET production
-   e incolla il valore quando lo chiede.
-   Oppure dal sito: https://vercel.com/marcodeliabots-projects/immaginia/settings/environment-variables
-   → il pulsante in alto a destra della sezione, poi spunta solo "Production".
+COME SI VERIFICA CHE SIA SERVITO, invece di fidarsi: al prossimo ticket aperto
+da un cliente deve comparire in /admin un riquadro tratteggiato arancione
+«Bozza · NON inviata». Se non compare, nei log di Vercel c'è scritto il perché:
+   [assistente] nessun modello ha risposto (ultimo stato 402, cioe' credito
+   OpenRouter esaurito)
+oppure
+   [assistente] risposta vuota <modello> motivo: <motivo>
 
-3. Fai un nuovo deploy (basta un push, oppure "Redeploy" sull'ultimo):
-   le variabili nuove NON entrano nei deploy già fatti.
-
-4. VERIFICA che sia servita a qualcosa, invece di fidarti:
-      curl -s -o /dev/null -w "%{http_code}" https://www.immaginia.com/api/cron/cestino
-   - prima:  503  (nessuna chiave configurata)
-   - dopo:   401  (chiave configurata, e la mia chiamata senza chiave viene
-                   giustamente rifiutata)
-   Se resta 503, il deploy non ha ancora preso la variabile.
-
-⚠️ NON incollare il valore della chiave nella chat, da nessuna parte. Serve solo
-a Vercel, che la passa da sé alla corsa notturna.
+SE NON VUOI SPENDERE NULLA ci sono due alternative, ma sappi cosa comportano.
+Su Vercel puoi mettere:
+   ASSISTENTE_MODALITA=gratuito
+⚠️ I modelli gratuiti sono gratis PERCHE' il fornitore puo' conservare e riusare
+i testi che gli mandi, e in quei testi ci sono i ticket dei clienti.
+Oppure:
+   ASSISTENTE_MODALITA=locale
+che usa Ollama sulla macchina di Marco e non manda niente fuori — ma funziona
+solo se quella macchina e' accesa e raggiungibile dal sito, cosa che oggi NON e'.
 ```
 
 ---
 
-## 2 · La stringa di connessione del ramo `prova-cestino` — **serve per la prova a fuoco**
+## 2 · La stringa di connessione del ramo `prova-cestino` — **scade il 15 agosto**
 
-**Perché.** Il codice che cancella i progetti scaduti **non ha mai cancellato una
-riga vera**, e non può farlo prima del 6 ottobre 2026: la regola stessa lo
-impedisce. Per vederlo funzionare prima serve un database di prova, e l'ho
-creato l'8/8 su Neon — si chiama **`prova-cestino`**, è una copia di
-`production`, e **si autodistrugge il 15 agosto 2026**.
+**Perché.** Il codice che cancella i progetti scaduti **non ha mai cancellato
+una riga vera**, e non può farlo prima del 6 ottobre 2026: la regola stessa lo
+impedisce. Per vederlo funzionare prima serve un database di prova, creato l'8/8
+su Neon: si chiama **`prova-cestino`**, è una copia di `production`, e **si
+autodistrugge il 15 agosto 2026**.
 
-Quello che manca è solo la stringa di connessione dentro `C:\immaginia\.env.local`.
-È una password, quindi non la tocco io.
+Manca solo la stringa di connessione dentro `C:\immaginia\.env.local`. È una
+password, quindi non la tocco io.
 
-**Cosa succede se non si fa.** La voce 79 resta aperta e la prima prova vera
-diventa il 6 ottobre, in produzione, sui progetti di persone vere.
+**Cosa succede se non si fa.** Il ramo scade il 15/8 e la prima prova vera
+diventa il **6 ottobre**, in produzione, sui progetti di persone vere. Non è
+drammatico — il codice è provato in ogni altro modo possibile — ma è la
+differenza fra «l'ho visto funzionare» e «dovrebbe funzionare».
 
-**Quanto ci vuole.** Un minuto — e si può fare a mano, senza Cowork.
-
-### A mano (consigliato: il segreto non passa da nessuna parte)
+**Quanto ci vuole.** Un minuto, e conviene farlo **a mano**: così il segreto non
+passa da nessuna conversazione.
 
 1. Vai su
    https://console.neon.tech/app/projects/rough-wind-63630070/branches/br-gentle-hall-as6nazxv/
 2. Nel riquadro della connessione premi **Copy snippet** (l'icona accanto a
    «Show password»).
-3. Apri `C:\immaginia\.env.local` e aggiungi una riga:
-   `DATABASE_URL=` seguito da quello che hai copiato.
+3. Apri `C:\immaginia\.env.local` e aggiungi una riga: `DATABASE_URL=` seguito
+   da quello che hai copiato.
 
-### ⚠️ E NON aggiungere le variabili `STORAGE_*`, ed è la cosa più importante di tutta la pagina
+### ⚠️ E NON aggiungere le variabili `STORAGE_*` — è la cosa più importante di questa pagina
 
-Il **database** è ramificato, il **magazzino dei file no**: quel bucket è uno
+Il **database** si ramifica, il **magazzino dei file no**: quel bucket è uno
 solo, condiviso con la produzione. La cancellazione del cestino toglie anche i
-file — quindi una prova col database finto **e** lo storage vero
-**cancellerebbe file veri di persone vere**, per sempre.
+file, quindi una prova col database finto **e** lo storage vero
+**cancellerebbe file veri di persone vere, per sempre**.
 
-Senza `STORAGE_*`, il codice usa da sé un magazzino finto (`NullStorageProvider`)
-il cui `delete()` non fa niente. Oggi `.env.local` contiene solo `AUTH_SECRET`,
-`AUTH_TRUST_HOST` e `NEXTAUTH_URL`: va bene così, **non aggiungere altro** oltre
-a `DATABASE_URL`.
+Senza `STORAGE_*` il codice usa da sé un magazzino finto il cui `delete()` non
+fa niente — verificato nel codice, non supposto. Oggi `.env.local` contiene solo
+`AUTH_SECRET`, `AUTH_TRUST_HOST` e `NEXTAUTH_URL`: va bene così, **non
+aggiungere altro** oltre a `DATABASE_URL`.
 
-Conseguenza da sapere: con lo storage finto la prova **non** verifica la
-cancellazione delle righe di `user_file` (il codice le tocca solo per i file
-davvero rimossi). Quel pezzo resta da provare a parte.
+Conseguenza dichiarata: con lo storage finto la prova **non** verifica la
+cancellazione delle righe di `user_file`. Quel pezzo resta da provare a parte.
 
 ---
-
-## 2b · Il credito OpenRouter — **serve alle bozze automatiche, e potrebbe essere a zero**
-
-**Perché.** Dall'8/8 un modello legge i ticket e propone una bozza di risposta,
-che compare in `/admin` e parte **solo** se qualcuno preme «Invia al cliente».
-La modalità predefinita è **a pagamento**, scelta apposta: i modelli gratuiti
-sono gratis perché il fornitore può conservare quello che gli mandi, e nei
-ticket finiscono email, indirizzi e ogni tanto password scritte per sbaglio.
-
-`OPENROUTER_API_KEY` **c'è già** su Vercel (Production e Preview, da 24 giorni).
-⚠️ Ma finora serviva solo i modelli **gratuiti**: il credito dell'account
-potrebbe essere **zero**, e in quel caso il modello a pagamento risponde `402` e
-**nessuna bozza viene scritta**.
-
-**Cosa succede se non si fa.** Niente si rompe: i ticket si rispondono a mano
-come sempre. Semplicemente le bozze non compaiono mai, ed è un silenzio che
-sembra «non funziona» invece di «manca il credito».
-
-**Come si capisce quale dei due è.** Nei log di Vercel compare la riga
-`[assistente] nessun modello ha risposto (ultimo stato 402, cioe' credito
-OpenRouter esaurito)`. È scritta apposta: un fallimento muto qui sarebbe lo
-stesso difetto che il 6/8 ha tenuto spento il Centro assistenza per quattro
-giorni.
-
-**Quanto ci vuole.** Cinque minuti, e la spesa è irrisoria: con 8 ticket in
-tutto, il modello scelto costa centesimi.
-
-```
-Verifica se l'account OpenRouter collegato a Immaginia ha credito residuo.
-
-1. Entra su https://openrouter.ai/settings/credits con l'account usato per
-   generare la chiave del progetto Immaginia.
-2. Riporta il credito residuo. NON riportare la chiave.
-3. Se è a zero, carica un importo minimo (5-10 dollari bastano per mesi: il
-   modello usato è anthropic/claude-3.5-haiku e i ticket sono pochi).
-
-Se preferisci non spendere nulla, l'alternativa è cambiare una variabile su
-Vercel invece di caricare credito:
-   ASSISTENTE_MODALITA=gratuito
-⚠️ Ma sappi cosa comporta: i modelli gratuiti sono gratis PERCHE' il fornitore
-puo' conservare e riusare i testi che gli mandi, e in quei testi ci sono i
-ticket dei clienti. La terza strada e' ASSISTENTE_MODALITA=locale con Ollama
-sulla macchina di Marco, che non manda niente fuori.
-```
 
 ## 3 · Il consumo di Neon e la carta — **dal 30 agosto 2026, non prima**
 
@@ -175,3 +145,48 @@ Domanda a cui rispondere: il consumo sta dentro i limiti del piano gratuito di
 Neon? Se sì, riporta il progetto al piano gratuito e togli la carta.
 Se no, di' di quanto si sfora e su quale voce — e NON toccare niente.
 ```
+
+---
+
+## 4 · Rami, pull request e issue — **una decisione, non un lavoro**
+
+**Perché.** Sono sul profilo GitHub di Marco, e chiuderli è un gesto pubblico:
+non lo faccio io. Misurati uno per uno il 4/8, così la decisione parte dai dati.
+
+| Cosa | Stato misurato | Cosa direi io |
+|---|---|---|
+| ramo `fix-styled-line-color` | 7 file, 224 righe, del **20 luglio**, **444 commit indietro** | non si unisce più: chiudere |
+| ramo `stabilize-beta-security` | 21 file, 2.451 righe, **445 commit indietro** | è di sicurezza, quasi certamente superato dalle correzioni del 29/7 e 3/8 — ma prima di buttarlo vale un'occhiata |
+| altri due rami `agent/*` | un commit ciascuno, mai uniti | chiudere |
+| PR **#7** | un solo documento, 462 righe, **nessun codice** | unirla non rischia niente: decidere se il documento vale |
+| PR **#8** | un template + 117 righe, 88 commit indietro ma tocca **solo file di template** | la più recuperabile: sarebbe l'undicesimo modello |
+| issue **#3** (MCP remoto) | **completata il 7/8** | si chiude e basta |
+| issue **#4, #5, #6, #9** | aperte davvero | restano |
+
+**Cosa succede se non si fa.** Niente, tecnicamente. Ma sono nove cose aperte
+sul profilo pubblico del progetto, e chi ci arriva le legge come lavoro
+abbandonato.
+
+---
+
+## ✅ Fatto — resta scritto perché il confronto serva
+
+### `CRON_SECRET` su Vercel — **fatto l'8 agosto 2026**
+
+Serviva ad accendere la corsa notturna che svuota il cestino
+(`/api/cron/cestino`, ogni giorno alle 4). La rotta distrugge dati ed è
+raggiungibile da Internet, quindi rifiuta di lavorare senza chiave.
+
+**Verificato con la misura scritta nel prompt**, e rimisurato da me l'8/8 in
+serata:
+
+```
+curl -s -o /dev/null -w "%{http_code}" https://www.immaginia.com/api/cron/cestino
+prima: 503   (nessuna chiave configurata)
+adesso: 401  (chiave presente, e la chiamata senza chiave rifiutata)
+```
+
+La chiave è stata generata senza esporne il valore, messa come *Sensitive* solo
+in Production, e il deploy l'ha presa. ⚠️ Da sapere: fino al **6 ottobre 2026**
+quella corsa troverà **zero** progetti scaduti — per costruzione, non per
+guasto — e lo registrerà comunque ogni notte.
