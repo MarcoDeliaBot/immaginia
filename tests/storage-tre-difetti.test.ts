@@ -60,12 +60,17 @@ test("esiste UNA sola funzione che fa scendere byte_confermati", () => {
     GUARDIA.indexOf("export const dimenticaConTetto"),
     GUARDIA.indexOf("// ── LA PORTA"),
   );
-  assert.match(corpo, /"byte_confermati" = GREATEST\(0, "byte_confermati" - \$\{peso\}\)/);
+  // ⚠️ Aggiornata l'8/8 sera: il clamp `GREATEST` e' stato tolto (poteva
+  // sottrarre i byte di un file storico mai entrato nel conto) e sostituito
+  // dalla provenienza. Vedi `tests/storage-provenienza.test.ts`.
   assert.equal(
-    (corpo.match(/GREATEST\(0, "byte_confermati"/g) ?? []).length,
+    (corpo.match(/"byte_confermati" = "byte_confermati" - \$\{giu\}/g) ?? []).length,
     2,
     "devono scendere ENTRAMBI i contatori: il globale e quello dell'utente",
   );
+  // ⚠️ Senza i commenti: questo file SPIEGA perche' il GREATEST e' stato
+  // tolto, e la spiegazione contiene la parola.
+  assert.doesNotMatch(senzaCommenti(corpo), /GREATEST/, "il clamp non deve tornare");
 });
 
 test("la riga di user_file e' il PERMESSO di sottrarre", () => {
@@ -74,7 +79,7 @@ test("la riga di user_file e' il PERMESSO di sottrarre", () => {
   const corpo = senzaCommenti(GUARDIA);
   const i = corpo.indexOf("dimenticaConTetto");
   const pezzo = corpo.slice(i, i + 2000);
-  assert.match(pezzo, /DELETE FROM "user_file"[\s\S]{0,80}RETURNING "chiave"/);
+  assert.match(pezzo, /DELETE FROM "user_file"[\s\S]{0,80}RETURNING "peso","conteggiato_nel_budget"/);
   assert.match(pezzo, /if \(!tolte\.length\) return false;/);
 });
 
@@ -92,9 +97,9 @@ test("la potatura del cestino scala i byte NELLA STESSA istruzione della DELETE"
   // contatore no» — che nessuno correggerebbe piu'.
   const i = POTA.indexOf('WITH "tolte" AS (');
   assert.ok(i > 0, "la potatura non usa la forma con la CTE");
-  const pezzo = POTA.slice(i, i + 1400);
+  const pezzo = POTA.slice(i, i + 2200);
   assert.match(pezzo, /DELETE FROM "user_file"/);
-  assert.match(pezzo, /RETURNING "userId", "peso"/);
+  assert.match(pezzo, /RETURNING "userId", "peso", "conteggiato_nel_budget"/);
   assert.match(pezzo, /UPDATE "storage_utente"/);
   assert.match(pezzo, /UPDATE "storage_budget"/);
 });

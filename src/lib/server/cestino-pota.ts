@@ -257,22 +257,29 @@ export const potaCestino = async (
                       f.chiavi.map((c) => sql`${c}`),
                       sql`, `,
                     )})
-                    RETURNING "userId", "peso"
+                    RETURNING "userId", "peso", "conteggiato_nel_budget"
                   ), "per_utente" AS (
+                    -- ⚠️ SOLO LE RIGHE CHE ERANO NEL CONTO.
+                    -- Una riga storica (conteggiato_nel_budget = false) i suoi
+                    -- byte nel contatore non li ha mai messi: toglierli
+                    -- ruberebbe quelli di qualcun altro. E' il difetto trovato
+                    -- da Marco l'8/8, ed e' il motivo per cui questa colonna
+                    -- esiste.
                     SELECT "userId", SUM("peso")::bigint AS "quanto"
-                      FROM "tolte" GROUP BY "userId"
+                      FROM "tolte" WHERE "conteggiato_nel_budget" GROUP BY "userId"
                   ), "giu_utente" AS (
                     UPDATE "storage_utente" u
-                       SET "byte_confermati" = GREATEST(0, u."byte_confermati" - p."quanto")
+                       SET "byte_confermati" = u."byte_confermati" - p."quanto"
                       FROM "per_utente" p
                      WHERE u."user_id" = p."userId"
                     RETURNING 1
                   )
+                  -- ⚠️ Niente GREATEST: se il totale andasse sotto zero il
+                  -- vincolo di non negativita' annulla il lotto e l'errore si
+                  -- vede. Un totale smussato sembrerebbe corretto e non lo e'.
                   UPDATE "storage_budget"
-                     SET "byte_confermati" = GREATEST(
-                           0,
+                     SET "byte_confermati" =
                            "byte_confermati" - COALESCE((SELECT SUM("quanto") FROM "per_utente"), 0)
-                         )
                    WHERE "id" = 'globale'
                 `),
               ]

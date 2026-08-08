@@ -45,7 +45,9 @@ import { getDbTx } from "@/db/drizzle-tx";
 import { getStorage } from "@/lib/storage";
 import { rowsOf } from "@/lib/server/sql-rows";
 import {
+  ContabilitaRotta,
   TETTI,
+  bytesDaScalare,
   controllaTetti,
   deltaDaPrenotare,
   esitoDalFallimento,
@@ -257,11 +259,17 @@ export const conferma = async (reservationId: string, etag: string | null) => {
     await t.execute(sql`
       UPDATE "storage_reservation" SET "stato" = 'confermato' WHERE "id" = ${reservationId}::uuid
     `);
+    // ⚠️ `conteggiato_nel_budget = true`: questa riga i suoi byte li mette nel
+    // contatore poche righe piu' sotto. E' cio' che autorizzera' la
+    // cancellazione a toglierli — e che impedisce a una riga STORICA, nata
+    // `false`, di togliere byte che non ha mai messo.
     await t.execute(sql`
-      INSERT INTO "user_file" ("chiave","userId","peso","etag","sha256")
-      VALUES (${chiave}, ${userId}, ${peso}, ${etag}, ${String(r.sha256_atteso)})
+      INSERT INTO "user_file"
+        ("chiave","userId","peso","etag","sha256","conteggiato_nel_budget")
+      VALUES (${chiave}, ${userId}, ${peso}, ${etag}, ${String(r.sha256_atteso)}, true)
       ON CONFLICT ("chiave") DO UPDATE
-         SET "peso" = EXCLUDED."peso", "etag" = EXCLUDED."etag", "sha256" = EXCLUDED."sha256"
+         SET "peso" = EXCLUDED."peso", "etag" = EXCLUDED."etag",
+             "sha256" = EXCLUDED."sha256", "conteggiato_nel_budget" = true
        WHERE "user_file"."userId" = EXCLUDED."userId"
     `);
     await t.execute(sql`
@@ -357,42 +365,56 @@ export const dimenticaConTetto = async (chiave: string): Promise<boolean> => {
 
     const f = rowsOf(
       await t.execute(sql`
-        SELECT "userId","peso" FROM "user_file" WHERE "chiave" = ${chiave} FOR UPDATE
+        SELECT "userId","peso","conteggiato_nel_budget" FROM "user_file"
+         WHERE "chiave" = ${chiave} FOR UPDATE
       `),
     )[0];
     if (!f) return false;
 
     const userId = String(f.userId);
-    const peso = Math.max(0, Number(f.peso ?? 0));
     await t.execute(sql`SELECT 1 FROM "storage_utente" WHERE "user_id" = ${userId} FOR UPDATE`);
 
+    // ⚠️ La DELETE con `RETURNING` e' il PERMESSO di sottrarre, e la
+    // provenienza viaggia con lei: si legge dalla riga TOLTA, non da quella
+    // vista prima, cosi' fra la lettura e la cancellazione non puo' infilarsi
+    // niente. Una seconda cancellazione tocca zero righe e sottrae zero.
     const tolte = rowsOf(
       await t.execute(sql`
-        DELETE FROM "user_file" WHERE "chiave" = ${chiave} RETURNING "chiave"
+        DELETE FROM "user_file" WHERE "chiave" = ${chiave}
+        RETURNING "peso","conteggiato_nel_budget"
       `),
     );
-    // Se non ha tolto niente, un'altra transazione e' arrivata prima: si esce
-    // senza sottrarre. E' la stessa guardia della conferma, dalla parte opposta.
     if (!tolte.length) return false;
 
-    // ⚠️ `GREATEST(0, …)` e non un CHECK che esplode, e il motivo e' concreto:
-    // `user_file` conteneva righe **da prima** che il contatore esistesse, e
-    // quelle non hanno mai contribuito a `byte_confermati`. Cancellarne una
-    // proverebbe a sottrarre da un totale che non l'ha mai contata, il vincolo
-    // di non negativita' annullerebbe la transazione, e la potatura notturna si
-    // fermerebbe sul primo file vecchio. Il totale resta comunque provvisorio
-    // finche' `riconciliato_il` e' NULL: e' la riconciliazione a stabilire il
-    // vero, non questa sottrazione.
-    await t.execute(sql`
-      UPDATE "storage_budget"
-         SET "byte_confermati" = GREATEST(0, "byte_confermati" - ${peso})
-       WHERE "id" = 'globale'
-    `);
-    await t.execute(sql`
-      UPDATE "storage_utente"
-         SET "byte_confermati" = GREATEST(0, "byte_confermati" - ${peso})
-       WHERE "user_id" = ${userId}
-    `);
+    const giu = bytesDaScalare(
+      tolte.map((r) => ({
+        peso: Number(r.peso ?? 0),
+        conteggiato: Boolean(r.conteggiato_nel_budget),
+      })),
+    );
+    // Una riga storica non era nel conto: sparisce senza muovere niente.
+    if (giu === 0) return true;
+
+    // ⚠️ NIENTE `GREATEST`. Se il totale andasse sotto zero la contabilita' e'
+    // rotta, e deve **vedersi**: il vincolo `byte_confermati >= 0` annulla la
+    // transazione e l'errore risale. Un totale smussato a zero sembrerebbe
+    // corretto e nessuno andrebbe mai a cercarlo.
+    try {
+      await t.execute(sql`
+        UPDATE "storage_budget" SET "byte_confermati" = "byte_confermati" - ${giu}
+         WHERE "id" = 'globale'
+      `);
+      await t.execute(sql`
+        UPDATE "storage_utente" SET "byte_confermati" = "byte_confermati" - ${giu}
+         WHERE "user_id" = ${userId}
+      `);
+    } catch (e) {
+      throw new ContabilitaRotta(
+        `Cancellando ${chiave} il contatore andrebbe sotto zero (-${giu}): ` +
+          "la contabilita' e' rotta e serve una riconciliazione.",
+        { cause: e },
+      );
+    }
     return true;
   });
 };

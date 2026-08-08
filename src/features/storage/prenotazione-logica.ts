@@ -251,6 +251,58 @@ export const quanteNeGuardo = (opts: {
 /** Quante ne guarda al massimo una corsa, per stare dentro il tempo concesso. */
 export const MASSIME_PER_CORSA = 200;
 
+// ── QUANTO TOGLIERE DAL CONTATORE QUANDO SI CANCELLA ───────────────────────
+//
+// ⚠️ IL DIFETTO CHE HA RICHIESTO QUESTA FUNZIONE (trovato da Marco l'8/8).
+// Prima si sottraeva `GREATEST(0, byte_confermati - peso)` da ogni riga
+// cancellata. Con `byte_confermati = 100` appartenenti a un file NUOVO, e una
+// riga STORICA da 100 mai entrata nel conto, cancellare la storica portava il
+// contatore a zero: i byte del file nuovo sparivano, e il file c'era ancora.
+// Il `GREATEST` non impediva l'errore, **nascondeva il sintomo**.
+//
+// La provenienza risolve il caso alla radice: si sottrae solo cio' che era
+// stato aggiunto. E senza rete di sicurezza — se il conto va sotto zero e' un
+// errore di contabilita' e deve **vedersi**, non essere smussato.
+
+export interface RigaDaScalare {
+  peso: number;
+  /** `user_file.conteggiato_nel_budget`: se e' `false`, non era mai nel conto. */
+  conteggiato: boolean;
+}
+
+export class ContabilitaRotta extends Error {
+  constructor(messaggio: string, opzioni?: ErrorOptions) {
+    super(messaggio, opzioni);
+    this.name = "ContabilitaRotta";
+  }
+}
+
+/** Quanti byte togliere: solo quelli che erano stati aggiunti. */
+export const bytesDaScalare = (righe: RigaDaScalare[]): number =>
+  righe.reduce((somma, r) => (r.conteggiato ? somma + Math.max(0, r.peso) : somma), 0);
+
+/**
+ * Il nuovo totale dopo una cancellazione.
+ *
+ * ⚠️ **Niente `GREATEST`, niente clamp.** Se il risultato e' negativo la
+ * contabilita' e' rotta e la transazione deve fallire con un errore visibile:
+ * un totale smussato a zero sembra corretto e non lo e', e nessuno andrebbe
+ * mai a cercarlo.
+ */
+export const totaleDopoCancellazione = (
+  totale: number,
+  righe: RigaDaScalare[],
+): number => {
+  const giu = bytesDaScalare(righe);
+  const nuovo = totale - giu;
+  if (nuovo < 0) {
+    throw new ContabilitaRotta(
+      `Il contatore andrebbe sotto zero (${totale} - ${giu}): la contabilita' e' rotta.`,
+    );
+  }
+  return nuovo;
+};
+
 // ── LE CHIAVI, IMMUTABILI ──────────────────────────────────────────────────
 
 /**

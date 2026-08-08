@@ -767,6 +767,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v42();
   await v43();
   await v44();
+  await v45();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1547,6 +1548,38 @@ const v44 = async () => {
     CREATE UNIQUE INDEX IF NOT EXISTS "una_sola_raccolta_viva"
       ON "storage_raccolta" (("finita_il" IS NULL))
       WHERE "finita_il" IS NULL
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v45 — LA PROVENIENZA DI OGNI RIGA (8/8, difetto trovato da Marco)
+//
+// ── IL DIFETTO ──
+// La prima stesura dell'uscita sottraeva `GREATEST(0, byte_confermati - peso)`.
+// Sembrava prudente. Non lo era:
+//
+//   `byte_confermati` = 100, che sono i byte di UN FILE NUOVO contabilizzato.
+//   In `user_file` c'e' anche una riga STORICA da 100, che nel contatore non e'
+//   mai entrata (esisteva prima che il contatore esistesse).
+//   Si cancella la riga storica → 100 - 100 = 0.
+//   I byte del file nuovo sono spariti dal contatore, e il file c'e' ancora.
+//
+// Il `GREATEST` non impediva l'errore: **nascondeva** l'unico sintomo che
+// l'avrebbe rivelato. Un contatore che sbaglia in silenzio e' il difetto che
+// tutto questo lavoro esiste per chiudere.
+//
+// ── LA CORREZIONE ──
+// Ogni riga dichiara se e' dentro al conto. Le storiche nascono `false` e non
+// muovono niente quando spariscono; quelle confermate dal tetto nascono `true`.
+// La riconciliazione, quando verra' eseguita, stabilira' il totale vero e
+// marchera' le righe che ci ha messo dentro.
+// ─────────────────────────────────────────────────────────────────────────────
+const v45 = async () => {
+  // ⚠️ `DEFAULT false` E' LA META' DEL LAVORO: le righe che esistono gia'
+  // vengono riempite con `false`, che e' esattamente la verita' su di loro.
+  await db.execute(sql`
+    ALTER TABLE "user_file"
+      ADD COLUMN IF NOT EXISTS "conteggiato_nel_budget" boolean NOT NULL DEFAULT false
   `);
 };
 

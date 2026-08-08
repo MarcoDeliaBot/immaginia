@@ -31,6 +31,7 @@ import { scriviConTetto } from "@/lib/server/storage-guard";
 import { chiaveFitBox } from "@/features/storage/prenotazione-logica";
 import { spazioDelPiano } from "@/features/storage/quota";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
+import { prenotaLettura } from "@/lib/server/storage-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -92,8 +93,12 @@ export async function POST(request: Request) {
   let originale: Buffer | null = null;
   if (assoluto.pathname.startsWith("/api/files/")) {
     const chiave = decodeURIComponent(assoluto.pathname.replace("/api/files/", ""));
-    const dati = await getStorage()
-      .get(chiave)
+    // ⚠️ Anche questa lettura si conta (8/8): la trovata dalla scansione
+    // automatica delle letture. Se il tetto Class B e' pieno non si legge —
+    // l'immagine originale resta irraggiungibile e la richiesta fallisce,
+    // che e' il comportamento gia' previsto quando l'oggetto non c'e'.
+    const dati = await prenotaLettura("utente")
+      .then(() => getStorage().get(chiave))
       .catch(() => null);
     originale = dati ? Buffer.from(dati) : null;
   } else if (hostNostro(assoluto.hostname) || PROXY_ALLOWED_HOSTS.has(assoluto.hostname)) {
