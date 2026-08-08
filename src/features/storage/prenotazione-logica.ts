@@ -130,7 +130,12 @@ export const esitoDalFallimento = (opts: {
   const certamentePrima =
     messaggio.includes("credential") ||
     messaggio.includes("not configured") ||
-    messaggio.includes("storage non configurato") ||
+    // ⚠️ «non configurato», NON «storage non configurato»: il messaggio vero del
+    // provider nullo e' «Storage **oggetti** non configurato», con una parola in
+    // mezzo. Il confronto piu' lungo non combaciava con niente, e nessuno se ne
+    // accorgeva perche' il ramo non era raggiungibile per un altro motivo
+    // ancora. Due difetti sovrapposti che si nascondevano a vicenda.
+    messaggio.includes("non configurato") ||
     messaggio.includes("enotfound") ||
     messaggio.includes("validation");
   return certamentePrima ? "annullato" : "ambiguo";
@@ -196,6 +201,55 @@ export const ORE_PRIMA_DELL_ALLARME = 24;
 
 export const ambiguaDaSegnalare = (creataIl: number, adesso: number): boolean =>
   adesso - creataIl >= ORE_PRIMA_DELL_ALLARME * 3600_000;
+
+// ── IL RACCOGLITORE: OGNI QUANTO RIGUARDARE, E QUANTO PUO' SPENDERE ────────
+//
+// ⚠️ Il caso che decide questo disegno: una prenotazione ambigua di un oggetto
+// caricato PRIMA dell'8/8 non ha lo sha256 nei metadati, quindi
+// `verdettoRaccoglitore` risponde «non decidibile» — e rispondera' cosi' per
+// sempre. Senza un freno, il raccoglitore rifarebbe la stessa HEAD su R2 a ogni
+// corsa fino alla fine dei tempi, pagando operazioni per riottenere una risposta
+// che sa gia'. Con il freno rallenta, poi smette e chiama una persona.
+
+/** Dopo tanti controlli senza esito, decide una persona. */
+export const CONTROLLI_PRIMA_DI_ARRENDERSI = 8;
+
+/** Il primo riguardo: un quarto d'ora. Poi raddoppia. */
+const ATTESA_INIZIALE_MINUTI = 15;
+/** Non si aspetta piu' di un giorno: oltre, non e' piu' un'attesa, e' un oblio. */
+const ATTESA_MASSIMA_MINUTI = 24 * 60;
+
+/**
+ * Quando riguardare una prenotazione che non si e' potuta decidere.
+ * `null` = **mai piu' in automatico**: tocca a una persona.
+ */
+export const quandoRiguardare = (controlli: number, adesso: Date): Date | null => {
+  if (controlli >= CONTROLLI_PRIMA_DI_ARRENDERSI) return null;
+  const minuti = Math.min(ATTESA_MASSIMA_MINUTI, ATTESA_INIZIALE_MINUTI * 2 ** controlli);
+  return new Date(adesso.getTime() + minuti * 60_000);
+};
+
+/**
+ * Quante prenotazioni puo' guardare questa corsa.
+ *
+ * ⚠️ Ogni sguardo e' **una HEAD su R2, cioe' una operazione Class B**, e il
+ * raccoglitore spende dalla riserva di sistema. Due limiti, e serve il piu'
+ * stretto dei due: quanto resta nella riserva, e quanto sta in una invocazione
+ * (su Vercel una funzione ha un tempo massimo, e una corsa che va in timeout a
+ * meta' non e' una corsa che ha fatto meta' lavoro — e' una corsa che non ha
+ * scritto il proprio diario).
+ */
+export const quanteNeGuardo = (opts: {
+  classBUsate: number;
+  massimoPerCorsa: number;
+  candidate: number;
+}): number => {
+  const rimaste = tettoClassB("sistema") - opts.classBUsate;
+  return Math.max(0, Math.min(opts.candidate, opts.massimoPerCorsa, rimaste));
+};
+
+/** Quante ne guarda al massimo una corsa, per stare dentro il tempo concesso. */
+export const MASSIME_PER_CORSA = 200;
 
 // ── LE CHIAVI, IMMUTABILI ──────────────────────────────────────────────────
 

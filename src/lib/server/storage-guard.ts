@@ -349,6 +349,19 @@ export const scriviConTetto = async (opts: {
   const sha = sha256Di(opts.dati);
   const chi = opts.chi ?? "utente";
 
+  // ⚠️ LO STORAGE ASSENTE SI SCOPRE **PRIMA** DI PRENOTARE (8/8, secondo giro).
+  // Prima non era cosi', e il difetto era serio: `inviata` diventa `true` una
+  // riga prima della chiamata a `put()`, quindi ANCHE un guasto dimostrabilmente
+  // precedente all'invio — storage non configurato, credenziali assenti —
+  // finiva a `esitoDalFallimento({inviata: true})`, che risponde «ambiguo» senza
+  // guardare l'errore. Risultato: `annulla()` non veniva raggiunta MAI dal
+  // prodotto, e ogni guasto lasciava byte prenotati che nessuno avrebbe piu'
+  // liberato. Rifiutare qui, prima che esista una prenotazione, chiude il caso
+  // alla radice invece di rincorrerlo con un riconoscitore di messaggi.
+  if (!getStorage().isConfigured()) {
+    throw new StorageBloccato("contatore", "Lo spazio non e' configurato: nessuna scrittura.");
+  }
+
   // ── Il contenuto c'e' gia' ed e' nostro? Nessun PUT, nessuna operazione.
   //    La riga confermata E' la prova: non serve un HEAD su R2.
   const gia = rowsOf(
@@ -383,8 +396,14 @@ export const scriviConTetto = async (opts: {
     const stored = await getStorage().put(opts.chiave, opts.dati, {
       contentType: opts.contentType,
       cacheControl: "public, max-age=31536000, immutable",
+      // ⚠️ LO SHA256 VA SCRITTO SULL'OGGETTO, non solo nella riga.
+      // Senza, il raccoglitore che trova un oggetto non ha modo di sapere se e'
+      // QUELLO prenotato: `verdettoRaccoglitore` risponderebbe «non decidibile»
+      // a ogni prenotazione ambigua, per sempre. L'ETag non basta — su R2 e'
+      // l'MD5, e per un caricamento in piu' parti non e' nemmeno quello.
+      metadata: { sha256: sha },
     });
-    await conferma(p.id, (stored as { etag?: string } | undefined)?.etag ?? null);
+    await conferma(p.id, stored.etag ?? null);
     return { url: stored.url, chiave: opts.chiave, saltato: false };
   } catch (e) {
     const esito = esitoDalFallimento({ inviata, errore: e });

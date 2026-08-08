@@ -6,6 +6,9 @@
 //
 // Codice SOLO server (API routes / server actions): non va importato nei client.
 import type {
+  MetadatiOggetto,
+  OggettoElencato,
+  PaginaOggetti,
   PutOptions,
   StorageEnv,
   StorageProvider,
@@ -81,16 +84,49 @@ export class S3StorageProvider implements StorageProvider {
   ): Promise<StoredObject> {
     const { PutObjectCommand } = await loadS3Sdk();
     const client = await this.client();
-    await client.send(
+    const res = await client.send(
       new PutObjectCommand({
         Bucket: this.env.bucket,
         Key: key,
         Body: toBody(data),
         ContentType: opts?.contentType,
         CacheControl: opts?.cacheControl ?? "public, max-age=31536000, immutable",
+        Metadata: opts?.metadata,
       }),
     );
-    return { key, url: this.publicUrl(key) };
+    // ⚠️ L'ETag torna fra virgolette (`"abc123"`): e' cosi' nel protocollo S3.
+    // Toglierle qui evita che meta' del codice confronti la forma con le
+    // virgolette e meta' quella senza.
+    const etag = (res as { ETag?: string } | undefined)?.ETag?.replace(/^"|"$/g, "");
+    return { key, url: this.publicUrl(key), etag };
+  }
+
+  /**
+   * Cosa sa R2 di un oggetto, senza scaricarlo (8/8). **Una operazione Class B.**
+   *
+   * ⚠️ Distingue «non c'e'» da «non lo so»: se l'oggetto manca torna `null`,
+   * ma se R2 non risponde **lancia**. Sono due fatti diversi e il raccoglitore
+   * deve poterli distinguere — trattare un guasto di rete come «non c'e'»
+   * porterebbe a decidere sul vuoto.
+   */
+  async head(key: string): Promise<MetadatiOggetto | null> {
+    const { HeadObjectCommand } = await loadS3Sdk();
+    const client = await this.client();
+    try {
+      const res = (await client.send(
+        new HeadObjectCommand({ Bucket: this.env.bucket, Key: key }),
+      )) as { ContentLength?: number; ETag?: string; Metadata?: Record<string, string> };
+      return {
+        peso: Number(res?.ContentLength ?? 0),
+        etag: res?.ETag?.replace(/^"|"$/g, "") ?? null,
+        // S3 restituisce i nomi dei metadati in minuscolo.
+        sha256: res?.Metadata?.sha256 ?? null,
+      };
+    } catch (e: unknown) {
+      const err = e as { name?: string; $metadata?: { httpStatusCode?: number } };
+      if (err?.name === "NotFound" || err?.$metadata?.httpStatusCode === 404) return null;
+      throw e;
+    }
   }
 
   async get(key: string): Promise<Uint8Array | null> {
@@ -132,27 +168,100 @@ export class S3StorageProvider implements StorageProvider {
     );
   }
 
-  /** Le chiavi sotto un prefisso. Torna elenco vuoto se il bucket non risponde. */
+  /**
+   * Una pagina di elenco, con peso ed ETag. **Una operazione Class A a chiamata.**
+   *
+   * ⚠️ LANCIA se R2 non risponde, di proposito: chi riconcilia deve poter
+   * distinguere «il bucket e' vuoto» da «non ho potuto guardare».
+   */
+  async elenca(opts: {
+    prefisso?: string;
+    max?: number;
+    proseguiDa?: string | null;
+  }): Promise<PaginaOggetti> {
+    const { ListObjectsV2Command } = await loadS3Sdk();
+    const client = await this.client();
+    const res = (await client.send(
+      new ListObjectsV2Command({
+        Bucket: this.env.bucket,
+        Prefix: opts.prefisso || undefined,
+        MaxKeys: Math.min(1000, Math.max(1, opts.max ?? 1000)),
+        ContinuationToken: opts.proseguiDa || undefined,
+      }),
+    )) as {
+      Contents?: { Key?: string; Size?: number; ETag?: string; LastModified?: Date }[];
+      IsTruncated?: boolean;
+      NextContinuationToken?: string;
+    };
+
+    const oggetti = (res?.Contents ?? [])
+      .map((o) => ({
+        chiave: String(o.Key ?? ""),
+        peso: Number(o.Size ?? 0),
+        etag: o.ETag?.replace(/^"|"$/g, "") ?? null,
+        modificatoIl: o.LastModified ?? null,
+      }))
+      // Le "cartelle" sono chiavi finte che finiscono con `/`: non sono oggetti
+      // e non occupano spazio.
+      .filter((o) => o.chiave && !o.chiave.endsWith("/"));
+
+    // ⚠️ Il segnalibro si prende SOLO se R2 dice che l'elenco e' troncato.
+    // Fidarsi del solo token porterebbe a un giro infinito sull'ultima pagina.
+    const proseguiDa = res?.IsTruncated ? (res.NextContinuationToken ?? null) : null;
+    return { oggetti, proseguiDa };
+  }
+
+  /**
+   * Le chiavi sotto un prefisso. Torna elenco vuoto se il bucket non risponde.
+   *
+   * ⚠️ Contratto INDULGENTE, e resta tale apposta: i due chiamanti sono il
+   * recupero delle immagini di un progetto, dove esplodere in faccia a chi sta
+   * gia' cercando di rimettere insieme un lavoro non aiuta nessuno e niente
+   * viene cancellato in base a questo elenco.
+   * ⚠️ **Tronca a `max` senza dirlo.** Per contare, riconciliare o decidere si
+   * usa `elenca()`, che pagina e lancia. Questa serve a mostrare, non a contare.
+   */
   async list(prefisso: string, max = 100): Promise<string[]> {
     try {
-      const { ListObjectsV2Command } = await loadS3Sdk();
-      const client = await this.client();
-      const res = await client.send(
-        new ListObjectsV2Command({
-          Bucket: this.env.bucket,
-          Prefix: prefisso,
-          MaxKeys: Math.min(1000, Math.max(1, max)),
-        }),
-      );
-      const contenuti = (res?.Contents ?? []) as { Key?: string }[];
-      return contenuti
-        .map((o) => String(o.Key ?? ""))
-        .filter((k) => k && !k.endsWith("/"));
+      const pagina = await this.elenca({ prefisso, max });
+      return pagina.oggetti.map((o) => o.chiave);
     } catch {
-      // Un recupero che fallisce deve dire «non trovo niente», non esplodere
-      // in faccia a chi sta gia' cercando di rimettere insieme un lavoro.
       return [];
     }
+  }
+
+  /**
+   * Scorre TUTTE le pagine sotto un prefisso, fermandosi al tetto di operazioni.
+   *
+   * ⚠️ Torna anche `completo`: se le pagine finiscono prima del tetto e' `true`,
+   * se il tetto arriva prima e' `false`. Chi riconcilia **deve** guardarlo — un
+   * elenco parziale scambiato per completo dichiara orfani migliaia di oggetti
+   * veri. `suPagina` viene chiamata prima di chiedere la pagina dopo, cosi' chi
+   * chiama puo' contare le operazioni Class A e fermare.
+   */
+  async elencaTutto(opts: {
+    prefisso?: string;
+    massimePagine: number;
+    suPagina?: (pagina: PaginaOggetti, numero: number) => Promise<void> | void;
+  }): Promise<{ oggetti: OggettoElencato[]; completo: boolean; pagine: number }> {
+    const oggetti: OggettoElencato[] = [];
+    let proseguiDa: string | null = null;
+    let pagine = 0;
+    do {
+      const pagina: PaginaOggetti = await this.elenca({
+        prefisso: opts.prefisso,
+        max: 1000,
+        proseguiDa,
+      });
+      pagine += 1;
+      oggetti.push(...pagina.oggetti);
+      await opts.suPagina?.(pagina, pagine);
+      proseguiDa = pagina.proseguiDa;
+      if (pagine >= opts.massimePagine) {
+        return { oggetti, completo: proseguiDa === null, pagine };
+      }
+    } while (proseguiDa);
+    return { oggetti, completo: true, pagine };
   }
 
   publicUrl(key: string): string {

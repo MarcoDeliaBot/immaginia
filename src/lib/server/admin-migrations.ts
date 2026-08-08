@@ -21,6 +21,7 @@ export const MIGRATED_TABLES = [
   "storage_budget",
   "storage_utente",
   "storage_reservation",
+  "storage_raccolta",
   "user_file.sha256",
   "feedback",
   "ticket",
@@ -765,6 +766,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v41();
   await v42();
   await v43();
+  await v44();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1464,6 +1466,88 @@ const v43 = async () => {
   // su caricamento multiparte l'ETag non e' il checksum del contenuto.
   await db.execute(sql`ALTER TABLE "user_file" ADD COLUMN IF NOT EXISTS "etag" text`);
   await db.execute(sql`ALTER TABLE "user_file" ADD COLUMN IF NOT EXISTS "sha256" text`);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v44 — IL RACCOGLITORE (8/8)
+//
+// Quello che serve al processo periodico che guarda le prenotazioni rimaste
+// indietro. Tre cose, e nessuna e' un dettaglio:
+//
+// 1. UN INDICE per trovarle. Senza, ogni corsa leggerebbe l'intera tabella:
+//    all'inizio costa niente, dopo un anno costa una corsa che va in timeout
+//    proprio quando ci sono piu' cose da sistemare.
+//
+// 2. QUANDO L'HA GUARDATA E QUANTE VOLTE. Una prenotazione ambigua di un
+//    oggetto caricato prima dell'8/8 non ha lo sha256 nei metadati, quindi e'
+//    **indecidibile per sempre**: senza questi campi il raccoglitore rifarebbe
+//    la stessa HEAD su R2 a ogni corsa, in eterno, pagando operazioni per
+//    riottenere la stessa risposta. Con questi, rallenta e poi smette.
+//
+// 3. COSA HA VISTO. Le ambigue le risolve una persona, e una persona che apre
+//    la tabella deve trovare scritto perche' quella riga e' li'.
+// ─────────────────────────────────────────────────────────────────────────────
+const v44 = async () => {
+  // L'indice serve alla domanda vera del raccoglitore: «quali prenotazioni sono
+  // ancora vive e gia' scadute?». E' parziale sullo stato, cosi' non cresce con
+  // le milioni di righe confermate, che al raccoglitore non interessano.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "storage_reservation_da_guardare"
+      ON "storage_reservation" ("scade_il")
+      WHERE "stato" IN ('prenotato','ambiguo')
+  `);
+
+  await db.execute(
+    sql`ALTER TABLE "storage_reservation" ADD COLUMN IF NOT EXISTS "controllato_il" timestamp`,
+  );
+  await db.execute(sql`
+    ALTER TABLE "storage_reservation"
+      ADD COLUMN IF NOT EXISTS "controlli" integer NOT NULL DEFAULT 0
+  `);
+  await db.execute(
+    sql`ALTER TABLE "storage_reservation" ADD COLUMN IF NOT EXISTS "nota" text`,
+  );
+
+  // Quando riguardarla. ⚠️ NULL vuol dire «appena puoi»: e' il valore con cui
+  // nascono le righe esistenti, ed e' quello giusto — una prenotazione mai
+  // guardata va guardata.
+  await db.execute(
+    sql`ALTER TABLE "storage_reservation" ADD COLUMN IF NOT EXISTS "riguarda_dopo" timestamp`,
+  );
+
+  // Il diario delle corse. Serve a distinguere «non c'era niente da fare» da
+  // «non ha girato»: e' la stessa distinzione che il cestino ha gia' imparato.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "storage_raccolta" (
+      "id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      "iniziata_il" timestamp NOT NULL DEFAULT now(),
+      "finita_il" timestamp,
+      "innescata_da" text NOT NULL,
+      "guardate" integer NOT NULL DEFAULT 0,
+      "confermate" integer NOT NULL DEFAULT 0,
+      "lasciate_ambigue" integer NOT NULL DEFAULT 0,
+      "allarmi" integer NOT NULL DEFAULT 0,
+      "class_b_spese" integer NOT NULL DEFAULT 0,
+      "esito" text,
+      CONSTRAINT "storage_raccolta_innesco" CHECK
+        ("innescata_da" IN ('cron','pannello','prova'))
+    )
+  `);
+
+  // ⚠️ UNA SOLA CORSA VIVA ALLA VOLTA, E LO DECIDE L'INDICE.
+  // Su Vercel due invocazioni possono sovrapporsi (il cron riparte mentre la
+  // precedente e' ancora in piedi, oppure qualcuno preme il pulsante nel
+  // pannello). La tentazione e' `INSERT … WHERE NOT EXISTS (…)`, che **non e'
+  // atomico** sotto l'isolamento normale di PostgreSQL: due transazioni
+  // guardano entrambe prima che l'altra abbia scritto e passano tutte e due.
+  // E' lo stesso difetto che aveva gia' fatto respingere un disegno delle
+  // prenotazioni. Un indice unico parziale invece e' una promessa del
+  // database: la seconda INSERT fallisce, e il fallimento e' il segnale.
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "una_sola_raccolta_viva"
+      ON "storage_raccolta" (("finita_il" IS NULL))
+      WHERE "finita_il" IS NULL
+  `);
 };
 
 const v42 = async () => {

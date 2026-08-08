@@ -21,7 +21,11 @@
 import { sql } from "drizzle-orm";
 
 import { chiudiDbTx, getDbTx } from "@/db/drizzle-tx";
-import { TETTI } from "@/features/storage/prenotazione-logica";
+import {
+  CONTROLLI_PRIMA_DI_ARRENDERSI,
+  TETTI,
+} from "@/features/storage/prenotazione-logica";
+import { inQuarantena } from "@/lib/server/storage-raccoglitore";
 import { runAdminMigrations } from "@/lib/server/admin-migrations";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { StorageBloccato, annulla, conferma, prenota } from "@/lib/server/storage-guard";
@@ -352,6 +356,70 @@ const eseguiProve = async () => {
   });
 };
 
+// ── IL RACCOGLITORE: DUE CORSE INSIEME ─────────────────────────────────────
+
+const proveRaccoglitore = async () => {
+  // (9) SU VERCEL DUE INVOCAZIONI POSSONO SOVRAPPORSI.
+  //     Si prova la garanzia del DATABASE — l'indice unico parziale — perche' e'
+  //     li' che sta la promessa. Il codice che ci si appoggia sopra puo'
+  //     cambiare; l'indice o tiene o non tiene.
+  await prova("dieci corse insieme: ne parte UNA SOLA", async () => {
+    await db.execute(sql`DELETE FROM "storage_raccolta"`);
+    const esiti = await insieme(10, () =>
+      db.execute(sql`
+        INSERT INTO "storage_raccolta" ("innescata_da") VALUES ('prova') RETURNING "id"
+      `),
+    );
+    uguale(esiti.riuscite.length, 1, "corse partite");
+    const vive = rowsOf(
+      await db.execute(sql`SELECT "id" FROM "storage_raccolta" WHERE "finita_il" IS NULL`),
+    );
+    uguale(vive.length, 1, "corse vive nella tabella");
+  });
+
+  // (10) UNA CORSA CHIUSA LIBERA IL POSTO.
+  await prova("chiusa la corsa, la successiva parte", async () => {
+    await db.execute(sql`
+      UPDATE "storage_raccolta" SET "finita_il" = now(), "esito" = 'ok' WHERE "finita_il" IS NULL
+    `);
+    const r = rowsOf(
+      await db.execute(sql`
+        INSERT INTO "storage_raccolta" ("innescata_da") VALUES ('prova') RETURNING "id"
+      `),
+    );
+    uguale(r.length, 1, "la corsa dopo non e' partita");
+    await db.execute(sql`UPDATE "storage_raccolta" SET "finita_il" = now() WHERE "finita_il" IS NULL`);
+  });
+
+  // (11) LA CODA NON SI AFFAMA: una riga con i tentativi esauriti esce.
+  await prova("una prenotazione con i tentativi esauriti esce dalla coda", async () => {
+    await preparaBanco(TETTI.BYTE_GLOBALE);
+    const p = await prenota({
+      chiave: `${MARCA}/i/1`, userId: utente(6), peso: MB,
+      sha256: "sha-i", quotaUtente: 500 * MB, chi: "utente",
+    });
+    // La si porta a scadenza con i tentativi finiti, come farebbe il tempo.
+    await db.execute(sql`
+      UPDATE "storage_reservation"
+         SET "stato" = 'ambiguo', "scade_il" = now() - interval '1 hour',
+             "controlli" = ${CONTROLLI_PRIMA_DI_ARRENDERSI}
+       WHERE "id" = ${p.id}::uuid
+    `);
+    const coda = rowsOf(
+      await db.execute(sql`
+        SELECT "id" FROM "storage_reservation"
+         WHERE "stato" IN ('prenotato','ambiguo') AND "scade_il" < now()
+           AND ("riguarda_dopo" IS NULL OR "riguarda_dopo" <= now())
+           AND "controlli" < ${CONTROLLI_PRIMA_DI_ARRENDERSI}
+      `),
+    );
+    uguale(coda.length, 0, "la riga esaurita e' ancora in coda");
+    // …ma resta visibile a chi la deve risolvere a mano.
+    const quarantena = await inQuarantena(10);
+    uguale(quarantena.length, 1, "la riga esaurita non e' in quarantena");
+  });
+};
+
 // ── LA PULIZIA, CHE DEVE AVVENIRE SEMPRE ───────────────────────────────────
 
 const pulisci = async () => {
@@ -360,6 +428,7 @@ const pulisci = async () => {
     await db.execute(sql`DELETE FROM "user_file" WHERE "chiave" LIKE ${`${MARCA}%`}`);
     await db.execute(sql`DELETE FROM "storage_utente" WHERE "user_id" LIKE ${`${MARCA}%`}`);
     await db.execute(sql`DELETE FROM "user" WHERE "id" LIKE ${`${MARCA}%`}`);
+    await db.execute(sql`DELETE FROM "storage_raccolta"`);
     // ⚠️ LA RIGA PIU' IMPORTANTE DEL FILE. La prova apre le scritture; se
     // uscisse lasciandole aperte, un banco puntato per sbaglio a un database
     // vero resterebbe senza tetto. Si richiude sempre, e si azzerano i conti
@@ -389,6 +458,7 @@ const main = async () => {
   console.log("\nProve di concorrenza sul tetto dello storage\n");
   try {
     await eseguiProve();
+    await proveRaccoglitore();
   } finally {
     await pulisci();
     await chiudiDbTx();

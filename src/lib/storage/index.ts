@@ -21,6 +21,14 @@ import { S3StorageProvider } from "@/lib/storage/s3-provider";
 export interface PutOptions {
   contentType?: string;
   cacheControl?: string;
+  /**
+   * Metadati utente scritti sull'oggetto (8/8). Serve a `scriviConTetto` per
+   * marcare l'oggetto con il suo sha256: senza, il raccoglitore non ha modo di
+   * riconoscere «e' arrivato proprio quello che avevo prenotato» e dovrebbe
+   * lasciare ambigua ogni prenotazione, per sempre.
+   * ⚠️ Le chiavi diventano intestazioni `x-amz-meta-*`: solo ASCII, minuscole.
+   */
+  metadata?: Record<string, string>;
 }
 
 export interface StoredObject {
@@ -28,6 +36,49 @@ export interface StoredObject {
   key: string;
   /** URL pubblica per servire l'oggetto (CDN se STORAGE_PUBLIC_URL è impostata) */
   url: string;
+  /**
+   * L'ETag restituito da R2 (8/8). ⚠️ Prima non c'era, e `storage-guard.ts`
+   * lo leggeva lo stesso con un cast: `user_file.etag` finiva **sempre a NULL**
+   * senza che niente lo segnalasse. Una colonna che non si riempie mai e' peggio
+   * di una colonna che manca — sembra un dato, e non lo e'.
+   */
+  etag?: string;
+}
+
+/** Un oggetto come lo descrive un elenco: chiave, peso, ETag. */
+export interface OggettoElencato {
+  chiave: string;
+  peso: number;
+  etag: string | null;
+  modificatoIl: Date | null;
+}
+
+/**
+ * Una pagina di elenco (8/8).
+ *
+ * ⚠️ `proseguiDa` esiste perche' il vecchio `list()` **troncava in silenzio**:
+ * chiedeva al massimo 1000 chiavi e restituiva un elenco che sembrava completo.
+ * Su un bucket con 40.000 oggetti una riconciliazione avrebbe concluso «ci sono
+ * 1000 file» e dichiarato orfano tutto il resto. Un elenco parziale che non
+ * dichiara di esserlo e' peggio di un errore.
+ */
+export interface PaginaOggetti {
+  oggetti: OggettoElencato[];
+  /** Il segnalibro per la pagina dopo. `null` = l'elenco e' finito davvero. */
+  proseguiDa: string | null;
+}
+
+/** Cosa sa R2 di un oggetto, senza scaricarlo. Una operazione Class B. */
+export interface MetadatiOggetto {
+  peso: number;
+  etag: string | null;
+  /**
+   * Lo sha256 che abbiamo scritto NOI nei metadati al momento del PUT.
+   * ⚠️ `null` per ogni oggetto caricato prima dell'8/8: quelli restano
+   * indecidibili, ed e' giusto che il raccoglitore li lasci ambigui invece di
+   * inventarsi una conferma.
+   */
+  sha256: string | null;
 }
 
 export interface StorageProvider {
@@ -53,6 +104,24 @@ export interface StorageProvider {
    * qualcuno a cui è appena sparita una foto.
    */
   list?(prefisso: string, max?: number): Promise<string[]>;
+  /**
+   * Una pagina di elenco, con peso ed ETag (8/8). **Una operazione Class A.**
+   *
+   * ⚠️ Al contrario di `list()`, questa **LANCIA** se R2 non risponde. E' la
+   * differenza che conta per una riconciliazione: `list()` risponde «elenco
+   * vuoto» sia quando il bucket e' vuoto sia quando e' irraggiungibile, e chi
+   * conta gli orfani leggerebbe un guasto di rete come «non c'e' niente».
+   */
+  elenca?(opts: {
+    prefisso?: string;
+    max?: number;
+    proseguiDa?: string | null;
+  }): Promise<PaginaOggetti>;
+  /**
+   * I metadati di un oggetto senza scaricarlo (8/8). Una operazione Class B.
+   * `null` = non c'e'. Un guasto di R2 **lancia**: «non lo so» non e' «non c'e'».
+   */
+  head?(chiave: string): Promise<MetadatiOggetto | null>;
 }
 
 // Provider "non configurato": nessun bucket. Consente ai chiamanti di rilevare
