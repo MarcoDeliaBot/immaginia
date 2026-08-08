@@ -19,6 +19,99 @@
 
 ---
 
+## 8 agosto 2026 (nono blocco) - il lancio commerciale, blocco 2: `/prezzi` rifatta
+
+Marco aveva segnalato tre cose: «*manca sia il footer che il header. Attenzione:
+manca anche l'Ultra*». Ce n'era una quarta che nessuno aveva chiesto e che vale
+più delle altre tre: **non c'era modo di scegliere fra mese e anno**. L'annuale
+era una riga di testo sotto il prezzo mensile, cioè la si leggeva dopo aver già
+deciso.
+
+**Il selettore non ha JavaScript, ed è la decisione centrale.** Sono due
+`<Link>` a `?periodo=mensile|annuale`, il server legge il parametro e rende la
+pagina già col prezzo giusto. Cosa si compra con questa scelta:
+
+- la scelta **sopravvive alla registrazione**, perché sta nell'indirizzo e non
+  in uno stato React che il giro di autenticazione azzera — è la richiesta
+  esplicita del mandato;
+- un link si può **mandare a qualcuno** già sul periodo di cui si parla;
+- tastiera e lettori di schermo funzionano senza scrivere una riga di `role` o
+  di gestione delle frecce: sono link, e i link il browser li sa già annunciare;
+- **nessun listino passa dal browser** — un selettore in JavaScript avrebbe
+  dovuto spedire al client entrambe le fasce per poterle alternare.
+
+Il costo è una navigazione al clic, morbida grazie a `scroll={false}`: nessuna
+ricarica e nessun salto in cima, che è il vincolo scritto nel mandato.
+
+**Zero cifre nel JSX.** Ogni numero viene da `listino.ts` (blocco 1). Il
+contrassegno «in arrivo» e l'avviso «oggi non si può comprare nulla» si derivano
+ancora da `PIANI_A_PAGAMENTO_ATTIVI`. Durante la beta la vetrina mostra il
+**listino pieno**, non quello promozionale: «restano 500 posti» su una porta
+chiusa è un conto alla rovescia su niente.
+
+### ⚠️ Tre difetti trovati misurando, non ragionando
+
+**1. La pagina sporgeva di 9px a 320.** Non l'avrei indovinato: il colpevole è
+il `white-space: nowrap` di `.btn` nel sistema condiviso, che sull'etichetta
+«Entra nella beta — è gratis» chiede **257px** non spezzabili. E dentro una
+griglia **il minimo di UN elemento detta la colonna di TUTTI**: la scheda
+gratuita, che si stringerebbe a 214px, veniva trascinata a 289. Corretto
+lasciando andare a capo i pulsanti a tutta larghezza dentro le schede — **non**
+accorciando l'etichetta, perché «è gratis» è la parte che dice che il clic non
+apre un pagamento.
+
+**2. `/prezzi` non era nell'elenco del controllo di accessibilità.** Il
+controllo con axe esiste da tempo e guarda dieci rotte: la pagina su cui si
+decide di pagare non era fra quelle, né prima né dopo la riscrittura. È di nuovo
+«**un gate vede solo dove lo si punta**», come `/video` fuori dalla sitemap il
+27/7. Appena aggiunta, ha bocciato subito: il link del periodo non scelto usava
+`var(--muted)`, calibrato sul bianco della pagina, mentre il fondo lì è la pista
+della pillola — **4,06:1**, sotto il minimo di 4,5. Rossa su desktop e su
+telefono, verde dopo aver scurito il colore.
+
+**3. La prova esistente conteneva la mina che il suo stesso commento
+descriveva.** `smoke-prezzi-invito.mjs` pretendeva «7,90» e «79» scritti a mano,
+mentre venti righe più sotto un commento spiegava — per il contrassegno — che
+un test che nomina un solo stato «diventa rosso il giorno in cui si gira
+`PIANI_A_PAGAMENTO_ATTIVI`, cioè nel momento peggiore». Le due righe dei prezzi
+avevano esattamente quel difetto. Adesso verificano l'**invariante**: la coppia
+mostrata è una fascia del listino, ed è quella coerente con lo stato della
+pagina. Collaudata su sei casi, fra cui **il difetto vero del paywall** (5,90 al
+mese e 79 all'anno insieme) e il controllo positivo con due stringhe vuote.
+
+### Cosa c'è nella pagina
+
+Intestazione e piè di pagina condivisi · briciole di pane (visibili e
+`BreadcrumbList`) · selettore con l'**annuale preselezionato** e il badge «2 mesi
+gratis» · **tre** schede · tre garanzie (disdetta, progetti tuoi, IVA inclusa) ·
+tabella di confronto a undici righe che **su telefono smette di essere una
+tabella** e diventa schede impilate, ognuna con il nome della sua colonna ·
+confronto con Canva · codici sconto e passaparola · sette domande in
+`<details>` nativi · invito finale. Le domande sono anche `FAQPage`, e
+`mainEntity` legge **lo stesso array** che rende i `<details>`: non possono
+divergere.
+
+### Misurato in browser
+
+320 · 375 · 414 · 768 · 1280: nessuno scorrimento orizzontale, telaio presente,
+tre schede visibili, comandi tutti ≥44px, tabella impilata sotto i 780px e
+tabella vera sopra. Il selettore cambia davvero il numero grande (79 € → 7,90 €)
+e un `?periodo=` scritto a caso torna all'annuale invece di rompere.
+Accessibilità: 0 violazioni serie o critiche su desktop e telefono. SEO: nessun
+problema. `npm run check` a 0.
+
+### Due cose che restano, e non sono mie da chiudere qui
+
+- **Il pulsante «Inizia gratis» dell'intestazione è alto 40px**, sotto i 44
+  raccomandati. Sta nel telaio condiviso, quindi è su **ogni** pagina di
+  marketing: cambiarlo è un intervento sul sistema, non su questa pagina, e va
+  fatto guardando tutte le pagine insieme.
+- **La tabella promette 100 GB all'Ultra** e `quota.ts` conosce due soli livelli
+  (voce 84). La promessa era già nel listino e l'Ultra non è acquistabile, quindi
+  oggi non danneggia nessuno — ma **è un blocco del blocco 3**, non un dettaglio.
+
+---
+
 ## 8 agosto 2026 (ottavo blocco) - voce 62: la texture dentro le lettere
 
 Marco: «procedi con la texture dentro le lettere».
