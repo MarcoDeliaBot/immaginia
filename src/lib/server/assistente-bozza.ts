@@ -1,4 +1,12 @@
 import { sql } from "drizzle-orm";
+// ⚠️ IMPORT STATICO, e non e' uno stile: `after()` va chiamato **durante** la
+// richiesta. Con `await import("next/server")` la chiamata slitta di un giro
+// della coda, e su Vercel la funzione puo' essere gia' congelata — `after()`
+// lancia, si finisce nel `catch`, e li' c'e' un `void` che e' esattamente il
+// difetto che il 6/8 ha fatto sparire le mail di avviso dei ticket. L'avevo
+// riscritto io l'8/8 in forma asincrona: in locale non si vede, perche' il
+// modulo e' gia' in cache e l'import risolve subito.
+import { after } from "next/server";
 
 import { db } from "@/db/drizzle";
 import {
@@ -246,12 +254,9 @@ export const proponiBozza = async (ticketId: string): Promise<EsitoProposta> => 
  * `try` attorno serve perche' fuori da una richiesta `after()` **lancia**.
  */
 export const programmaBozza = (ticketId: string): void => {
-  void (async () => {
-    try {
-      const { after } = await import("next/server");
-      after(() => proponiBozza(ticketId));
-    } catch {
-      void proponiBozza(ticketId);
-    }
-  })();
+  try {
+    after(() => proponiBozza(ticketId));
+  } catch {
+    void proponiBozza(ticketId);
+  }
 };

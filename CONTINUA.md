@@ -92,7 +92,22 @@ E' esattamente il difetto che il 6/8 ha tenuto spento il Centro assistenza per
 quattro giorni: tre `catch` nudi e nessuno che scrivesse niente. Adesso il log
 dice lo stato e, se e' 402, lo traduce in «credito esaurito».
 
-### Tre code, chiuse subito dopo
+### Quattro code, chiuse subito dopo
+
+**0. Avevo rimesso dentro io il guasto del 6/8, e l'ho trovato rileggendo.**
+`programmaBozza` faceva `await import("next/server")` e poi chiamava `after()`.
+Ma `after()` va chiamato **durante** la richiesta: l'attesa dell'import fa
+slittare la chiamata di un giro della coda, e su Vercel a quel punto la funzione
+puo' essere gia' congelata — `after()` lancia, si cade nel ramo di riserva col
+`void`, e quella promessa puo' non finire mai. E' **identico** al difetto che il
+6/8 ha fatto sparire le mail di avviso dei ticket, di cui avevo perfino scritto
+il commento due righe sopra.
+
+⚠️ In locale non si vede: il modulo e' gia' in cache e l'import risolve subito.
+Quindi nessuna prova a runtime poteva prenderlo. `ticket-avviso.ts` lo importa
+staticamente dalla riga 1, ed e' il motivo per cui il suo funziona: ho copiato
+il ragionamento e non la forma. Adesso l'import e' statico e c'e' una prova che
+guarda **la forma dell'import**, collaudata.
 
 **1. Registra anche quando tace.** Mancava, ed e' la stessa regola della
 potatura del cestino: qui la risposta normale e' «nessuna bozza» (sei ticket su

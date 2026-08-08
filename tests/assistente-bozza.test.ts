@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -190,4 +191,27 @@ test("le regole insegnano a tacere, e dicono come", () => {
 test("le regole non promettono tempi ne' nominano l'AI", () => {
   assert.match(REGOLE_ASSISTENTE, /Non promettere di ricontattare/);
   assert.match(REGOLE_ASSISTENTE, /Non nominare mai intelligenza artificiale/);
+});
+
+test("⚠️ `after` si importa STATICAMENTE, o su Vercel la bozza non nasce", () => {
+  // Il difetto che questa prova tiene fermo l'ho scritto io l'8/8 e trovato
+  // rileggendo: `await import("next/server")` fa slittare la chiamata di un
+  // giro della coda, e su Vercel la funzione puo' essere gia' congelata —
+  // `after()` lancia, si cade nel ramo di riserva col `void`, e quella promessa
+  // puo' non finire mai. E' identico al guasto del 6/8 che fece sparire le mail
+  // di avviso dei ticket.
+  // ⚠️ In locale non si vede: il modulo e' in cache e l'import risolve subito.
+  // Quindi non c'e' nessuna prova a runtime che possa prenderlo — solo questa,
+  // che guarda la forma dell'import.
+  const sorgente = readFileSync(
+    new URL("../src/lib/server/assistente-bozza.ts", import.meta.url),
+    "utf8",
+  );
+  const nudo = sorgente.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  assert.match(nudo, /^import \{ after \} from "next\/server";$/m);
+  assert.doesNotMatch(
+    nudo,
+    /await import\(\s*["']next\/server["']/,
+    "`after` torna a essere importato in modo asincrono",
+  );
 });
