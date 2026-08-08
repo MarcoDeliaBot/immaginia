@@ -239,6 +239,29 @@ Environment Variables**, non su GitHub.
   aggiornati, cinque fermi — e il gate di coerenza ha bocciato giustamente.
   Finché c'è più di una sessione: `git add` con i **percorsi espliciti** di ciò
   che hai toccato tu, mai `-A`.
+- **⛔ NON SI ASPETTA L'ALTRA SESSIONE PER SPINGERE. MAI.** (8/8, e Marco ha
+  aspettato **un'ora e mezza** prima di fermarmi.) Il caso: il mio commit era
+  pronto e verificato, il remoto era avanti di un commit dell'altra sessione, e
+  `git pull --rebase` si rifiutava di partire perché c'erano due file **loro**
+  non committati. Avevo messo una guardia che aspettava il loro commit. È
+  **sbagliato**: blocca il lavoro finito per una condizione che non dipende da
+  me e che può non arrivare mai.
+  **La via giusta non tocca la cartella di lavoro**, quindi il loro lavoro a
+  metà non c'entra niente:
+  ```bash
+  git fetch origin
+  TREE=$(git merge-tree --write-tree origin/main <mio-commit>)   # fusione in memoria
+  NEW=$(git commit-tree "$TREE" -p origin/main -p <mio-commit> -m "…")
+  git push origin "$NEW:main"
+  ```
+  `merge-tree` fonde **in memoria** e stampa l'albero; se ci fossero conflitti
+  esce diverso da zero e allora — e solo allora — si parla con Marco. `git
+  commit-tree` scrive il commit senza passare dal disco. Nessun `stash`, nessun
+  `checkout`, nessun `reset`: i file aperti dall'altra sessione restano dove
+  sono, verificato subito dopo il push.
+  ⚠️ Il proprio `HEAD` locale resta indietro, ed è normale: si riallinea da sé
+  al primo `git pull --rebase` fatto a cartella pulita. Non «sistemarlo» con un
+  `reset --hard`, che cancellerebbe il lavoro dell'altra sessione.
 - **Una verifica che passa per il motivo sbagliato è peggio di una che manca**
   (27/7): quella che manca si vede, quella che mente no. Il test del proxy
   immagini controllava `status === 403` sull'anti-SSRF, ma il proxy risponde 403
