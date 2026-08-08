@@ -87,6 +87,50 @@ function setupTextFxRender() {
     const fontSize = this.fontSize ?? 32;
     const baseAlpha = ctx.globalAlpha;
 
+    // ── MESH: la lettera cambia FORMA, non posizione (voce 62, 8/8) ────────
+    // È l'ultima differenza con Kittl, ed è di natura diversa dalle altre: le
+    // forme su tracciato spostano e ruotano i glifi, ma il loro disegno resta
+    // quello del carattere. Qui il disegno stesso si deforma.
+    //
+    // ── PERCHÉ NON SI LEGGONO I CONTORNI DEL FONT ──
+    // La strada «giusta» sarebbe estrarre i tracciati dei glifi e piegarne i
+    // punti: vuole una libreria che sappia leggere i font (opentype e simili),
+    // cioè **centinaia di kilobyte** su un editor che ha appena alzato un
+    // tetto di 5.000 byte. Qui invece si deforma il RENDERING: la scritta si
+    // disegna una volta su una tela di servizio e si ricopia a strisce
+    // verticali, ognuna con la sua altezza. Il risultato è la stessa
+    // deformazione, a costo quasi zero.
+    //
+    // ⚠️ Il limite, detto invece di lasciarlo scoprire: essendo una
+    // deformazione del disegno e non dei contorni, ai forti ingrandimenti i
+    // bordi sono quelli della tela di servizio. Sullo schermo e in stampa a
+    // dimensioni normali non si distingue; su un poster ingrandito dieci volte
+    // sì. La mesh «vera» resta un motore a sé, e non viene finta.
+    const mesh = (this as TextboxInterno).textMesh;
+    if (mesh && typeof document !== "undefined") {
+      const w = Math.max(2, Math.ceil(this.width ?? 0));
+      const h = Math.max(2, Math.ceil(this.height ?? 0));
+      const tela = document.createElement("canvas");
+      tela.width = w;
+      tela.height = h;
+      const tc = tela.getContext("2d");
+      if (tc) {
+        tc.translate(w / 2, h / 2);
+        orig.call(this, tc);
+        // strisce da 2 pixel: a 1 il disegno raddoppia di costo e la
+        // differenza non si vede; a 4 comincia a comparire la scalettatura.
+        const passo = 2;
+        for (let x = 0; x < w; x += passo) {
+          const u = x / w;
+          // bombata: alta al centro · prospettiva: alta a sinistra
+          const k = mesh === "bombata" ? Math.sin(u * Math.PI) : 1 - u;
+          const alt = h * (1 + 0.5 * k);
+          ctx.drawImage(tela, x, 0, passo, h, x - w / 2, -alt / 2, passo, alt);
+        }
+        return;
+      }
+    }
+
     if (effect === "eco") {
       const steps = 4;
       const dx = fontSize * 0.085;
@@ -189,6 +233,7 @@ const needsUncachedRender = (o: fabric.Object): boolean => {
     effect === "glitch" ||
     effect === "blocco" ||
     effect === "rilievo" ||
+    !!(o as TextboxInterno).textMesh ||
     !!curve
   );
 };
@@ -325,13 +370,14 @@ export const getTextEffect = (o?: fabric.Object | null): TextEffect =>
 // restano nella loro forma e si dispongono lungo la linea, ruotando. Kittl
 // deforma anche il disegno della lettera (mesh). Quella è un'altra cosa e
 // costa un motore intero: qui non viene finta.
-export type TextShape = "arco" | "onda" | "bandiera" | "cerchio";
+export type TextShape = "arco" | "onda" | "bandiera" | "cerchio" | "salita";
 
 export const TEXT_SHAPES: { value: TextShape; label: string }[] = [
   { value: "arco", label: "Arco" },
   { value: "onda", label: "Onda" },
   { value: "bandiera", label: "Bandiera" },
   { value: "cerchio", label: "Cerchio" },
+  { value: "salita", label: "Rise" },
 ];
 
 /**
@@ -359,6 +405,13 @@ export const pathDellaForma = (
       // speculare senza doverne ricalcolare i punti.
       const a = k * w * 0.22 * verso;
       return `M 0 0 Q ${w / 4} ${-a} ${w / 2} 0 T ${w} 0`;
+    }
+    case "salita": {
+      // «Rise»: la scritta sale da sinistra a destra, e sale **accelerando** —
+      // una retta inclinata darebbe solo un testo storto, che è un'altra cosa.
+      // La curva parte piatta e si alza verso la fine.
+      const a = k * w * 0.42 * verso;
+      return `M 0 0 Q ${w * 0.62} ${-a * 0.18} ${w} ${-a}`;
     }
     case "bandiera": {
       // una S: sale da una parte e scende dall'altra, come un drappo teso.
@@ -389,11 +442,19 @@ export const pathDellaForma = (
 // oggetto `Path` — è così che funziona il testo su tracciato, ed è anche come
 // lo usava già la curva del #57. Si dichiara qui una volta invece di forzare
 // il tipo a ogni chiamata.
+export type TextMesh = "bombata" | "prospettiva";
+
+export const TEXT_MESHES: { value: TextMesh; label: string }[] = [
+  { value: "bombata", label: "Bombata" },
+  { value: "prospettiva", label: "Prospett." },
+];
+
 type TextboxInterno = Omit<fabric.Textbox, "path"> & {
   path?: fabric.Path;
   curve?: number;
   textShape?: TextShape;
   textTexture?: TextTexture;
+  textMesh?: TextMesh;
   calcTextWidth?: () => number;
   initDimensions?: () => void;
 };
@@ -475,6 +536,20 @@ export const scurisci = (colore: string, quanto = 0.45): string => {
 
 export const getTextTexture = (o?: fabric.Object | null): TextTexture | null =>
   ((o as TextboxInterno | null | undefined)?.textTexture as TextTexture) ?? null;
+
+export const getTextMesh = (o?: fabric.Object | null): TextMesh | null =>
+  ((o as TextboxInterno | null | undefined)?.textMesh as TextMesh) ?? null;
+
+/** Mette (o toglie, con `null`) la deformazione del disegno. */
+export const applyTextMesh = (o: fabric.Object, mesh: TextMesh | null) => {
+  const t = o as TextboxInterno;
+  t.textMesh = mesh ?? undefined;
+  // ⚠️ Senza questo la deformazione viene TAGLIATA: cresce oltre il riquadro
+  // che Fabric ritaglia per la cache, esattamente come le ombre a blocco.
+  t.set({ objectCaching: !needsUncachedRender(t) });
+  t.dirty = true;
+  t.canvas?.requestRenderAll();
+};
 
 /** Mette (o toglie, con `null`) il motivo dentro le lettere. */
 export const applyTextTexture = async (

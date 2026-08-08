@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import {
   ChevronDown,
   Crop,
@@ -15,6 +15,7 @@ import {
   ActiveTool,
   Editor,
   TextEffect,
+  TextMesh,
   TextShape,
   TextTexture,
 } from "@/features/editor/types";
@@ -56,6 +57,7 @@ import {
   PropertySection as Section,
   TextShapePicker,
   TextTexturePicker,
+  TextMeshPicker,
 } from "@/features/editor/components/properties/property-sections";
 import { PageLinkField } from "@/features/editor/components/properties/page-link-field";
 
@@ -99,6 +101,7 @@ export const PropertiesPanel = ({
   const [curve, setCurve] = useState(0);
   const [shape, setShape] = useState<TextShape>("arco");
   const [texture, setTexture] = useState<TextTexture | null>(null);
+  const [mesh, setMesh] = useState<TextMesh | null>(null);
   // upscale AI (#64)
   // tipografia (#58)
   const [charSpacing, setCharSpacing] = useState(0);
@@ -162,6 +165,7 @@ export const PropertiesPanel = ({
       setCurve(editor.getTextCurve());
       setShape(editor.getTextShape());
       setTexture(editor.getTextTexture());
+      setMesh(editor.getTextMesh());
       setCharSpacing(Math.round(editor.getActiveCharSpacing() / 10));
       setLineHeight(Math.round(editor.getActiveLineHeight() * 100));
       setAiMsg("");
@@ -910,7 +914,7 @@ export const PropertiesPanel = ({
                   setCurve(c);
                 }}
               />
-              <TextTexturePicker editor={editor} texture={texture} onChange={setTexture} />
+              <TextTexturePicker editor={editor} texture={texture} onChange={setTexture} /><TextMeshPicker editor={editor} mesh={mesh} onChange={setMesh} />
               <SliderField
                 label={t("props.curve")}
                 value={curve}

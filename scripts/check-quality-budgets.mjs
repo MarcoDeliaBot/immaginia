@@ -1251,8 +1251,27 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // Il margine torna a ~2.800 byte, che è quello di sempre: senza il
       // rialzo sarebbe stato **negativo**, cioè un cancello rosso in
       // permanenza, che è il modo più rapido per insegnare a ignorarlo.
+      // ── ⚠️ 8/8, SECONDO RIALZO DELLA GIORNATA: TOCCA AL GZIP ─────────────
+      // Da 508.000 a 509.000. Li ha aggiunti la **mesh** (voce 62), l'unico
+      // effetto che deforma il disegno della lettera invece della posizione:
+      // +323 byte compressi. Decisione di Marco, presa sui numeri.
+      //
+      // **Che cosa è stato pagato prima**: il selettore della mesh sforava
+      // anche il tetto di righe del pannello, ed è rientrato **unificando i
+      // due selettori** (texture e mesh erano due componenti identici riga per
+      // riga). Il pannello è tornato a 1.108 su 1.108.
+      //
+      // ⚠️ E una cosa imparata, che vale più del numero: **unificare due
+      // blocchi identici NON riduce il gzip** — anzi qui l'ha alzato di 38
+      // byte. Il compressore quella duplicazione la eliminava già da sé, e la
+      // funzione generica che l'ha sostituita è codice nuovo. Deduplicare
+      // serve a chi legge il sorgente e ai budget di RIGHE; per i byte
+      // compressi bisogna togliere funzioni, non ripetizioni.
+      //
+      // Il raw resta dentro il tetto di stamattina (1.679.518 su 1.681.000):
+      // qui non si alza niente.
       check("Peso totale per aprire l'editor (raw)", rawTot, 1_681_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

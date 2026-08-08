@@ -13,6 +13,7 @@ import type {
 } from "@/features/editor/utils/editor-commands";
 import type {
   TextEffect,
+  TextMesh,
   TextShape,
   TextTexture,
 } from "@/features/editor/utils/text-effects";
@@ -20,6 +21,7 @@ import type {
 export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
 export type {
   TextEffect,
+  TextMesh,
   TextShape,
   TextTexture,
 } from "@/features/editor/utils/text-effects";
@@ -70,6 +72,9 @@ export const JSON_KEYS = [
   // l'immagine: un `Pattern` serializzato porterebbe la texture in chiaro
   // dentro ogni progetto. Si ridisegna all'apertura.
   "textTexture",
+  // La deformazione del disegno (mesh, voce 62). Come le altre due: si salva
+  // il NOME, e la deformazione si rifà al rendering.
+  "textMesh",
   "label",
   "frameName",
   // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
@@ -509,6 +514,8 @@ export interface Editor {
   getTextShape: () => TextShape;
   setTextTexture: (texture: TextTexture | null) => void;
   getTextTexture: () => TextTexture | null;
+  setTextMesh: (mesh: TextMesh | null) => void;
+  getTextMesh: () => TextMesh | null;
   // Export extra (#65)
   savePngTransparent: (filename?: string) => void;
   // Grafici (#62) + Cornici (#61)

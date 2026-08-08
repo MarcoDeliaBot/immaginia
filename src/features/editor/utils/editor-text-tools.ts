@@ -4,12 +4,15 @@ import {
   applyCurve,
   applyTextEffect,
   applyTextShape,
+  applyTextMesh,
   applyTextTexture,
   getCurve,
   getTextEffect,
+  getTextMesh,
   getTextShape,
   getTextTexture,
   type TextEffect,
+  type TextMesh,
   type TextShape,
   type TextTexture,
 } from "@/features/editor/utils/text-effects";
@@ -76,5 +79,11 @@ export const createTextTools = ({
       save();
     },
     getTextTexture: () => getTextTexture(selectedObjects[0]),
+    // La deformazione del disegno. `null` la toglie.
+    setTextMesh: (mesh: TextMesh | null) => {
+      suiTestiAttivi((o) => applyTextMesh(o, mesh));
+      save();
+    },
+    getTextMesh: () => getTextMesh(selectedObjects[0]),
   };
 };

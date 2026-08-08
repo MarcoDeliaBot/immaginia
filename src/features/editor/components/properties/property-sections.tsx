@@ -20,10 +20,15 @@ import { SliderField } from "@/features/editor/components/slider-field";
 import type {
   AlignDirection,
   Editor,
+  TextMesh,
   TextShape,
   TextTexture,
 } from "@/features/editor/types";
-import { TEXT_SHAPES, TEXT_TEXTURES } from "@/features/editor/utils/text-effects";
+import {
+  TEXT_MESHES,
+  TEXT_SHAPES,
+  TEXT_TEXTURES,
+} from "@/features/editor/utils/text-effects";
 import { FX_APPLY, type FxType } from "@/features/editor/utils/fx-core";
 import { BLEND_MODES } from "@/features/editor/utils/blend-modes";
 import {
@@ -410,10 +415,52 @@ export const TextShapePicker = ({
   </div>
 );
 
-// La texture dentro le lettere (voce 62, 8/8). Stessa forma del selettore
-// delle forme, e sta qui per lo stesso motivo: il pannello è al suo tetto.
-// Il motivo si toglie ripremendolo — senza, l'unico modo per tornare al
-// colore pieno sarebbe ricolorare il testo a mano.
+// ─────────────────────────────────────────────────────────────────────────────
+// UNA FILA DI PULSANTI-INTERRUTTORE (voce 62, 8/8) — texture e mesh.
+//
+// ⚠️ I due selettori erano DUE componenti identici riga per riga: cambiavano
+// solo l'elenco, il prefisso del `data-testid` e la funzione da chiamare.
+// Quella copia è costata **285 byte gzip** e ha sforato il tetto; unita, il
+// budget rientra senza alzare niente. È lo stesso difetto dei due cataloghi di
+// icone, in piccolo: due cose identiche che si tengono allineate a mano.
+//
+// «A interruttore» è la parte che conta per chi usa l'editor: ripremere la
+// voce attiva la **toglie**. Senza, l'unico modo per tornare indietro sarebbe
+// ricolorare il testo a mano.
+// ─────────────────────────────────────────────────────────────────────────────
+export const FilaInterruttori = <T extends string>({
+  voci,
+  attiva,
+  prefisso,
+  onScegli,
+}: {
+  voci: readonly { value: T; label: string }[];
+  attiva: T | null;
+  prefisso: string;
+  onScegli: (v: T | null) => void;
+}) => (
+  <div className="mt-2 grid grid-cols-4 gap-1">
+    {voci.map((x) => {
+      const accesa = attiva === x.value;
+      return (
+        <button
+          key={x.value}
+          type="button"
+          data-testid={`${prefisso}-${x.value}`}
+          aria-pressed={accesa}
+          onClick={() => onScegli(accesa ? null : x.value)}
+          className={cn(
+            "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
+            accesa ? "border-primary bg-primary text-white" : "hover:border-primary/50",
+          )}
+        >
+          {x.label}
+        </button>
+      );
+    })}
+  </div>
+);
+
 export const TextTexturePicker = ({
   editor,
   texture,
@@ -423,30 +470,36 @@ export const TextTexturePicker = ({
   texture: TextTexture | null;
   onChange: (t: TextTexture | null) => void;
 }) => (
-  <div className="mt-2 grid grid-cols-4 gap-1">
-    {TEXT_TEXTURES.map((x) => {
-      const attiva = texture === x.value;
-      return (
-        <button
-          key={x.value}
-          type="button"
-          data-testid={`texture-${x.value}`}
-          aria-pressed={attiva}
-          onClick={() => {
-            const nuova = attiva ? null : x.value;
-            editor?.setTextTexture(nuova);
-            onChange(nuova);
-          }}
-          className={cn(
-            "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
-            attiva ? "border-primary bg-primary text-white" : "hover:border-primary/50",
-          )}
-        >
-          {x.label}
-        </button>
-      );
-    })}
-  </div>
+  <FilaInterruttori
+    voci={TEXT_TEXTURES}
+    attiva={texture}
+    prefisso="texture"
+    onScegli={(v) => {
+      editor?.setTextTexture(v);
+      onChange(v);
+    }}
+  />
+);
+
+// La MESH è l'unica che cambia il disegno della lettera invece della posizione.
+export const TextMeshPicker = ({
+  editor,
+  mesh,
+  onChange,
+}: {
+  editor: Editor | undefined;
+  mesh: TextMesh | null;
+  onChange: (m: TextMesh | null) => void;
+}) => (
+  <FilaInterruttori
+    voci={TEXT_MESHES}
+    attiva={mesh}
+    prefisso="mesh"
+    onScegli={(v) => {
+      editor?.setTextMesh(v);
+      onChange(v);
+    }}
+  />
 );
 
 export const AlignSection = ({ editor }: { editor: Editor | undefined }) => {

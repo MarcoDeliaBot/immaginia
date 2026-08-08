@@ -260,6 +260,67 @@ try {
     "e l'immagine del motivo NON ci entra",
   );
 
+  // ── 7 · LA MESH: la lettera cambia FORMA (voce 62, 8/8) ──────────────────
+  // ⚠️ Si misura l'ALTEZZA dell'inchiostro, non una proprietà: la mesh deforma
+  // il disegno, quindi l'effetto è che la scritta occupa più righe di pixel di
+  // prima. Un controllo su «l'oggetto ha una mesh?» sarebbe verde anche se il
+  // disegno non cambiasse di un pixel — che è il difetto già visto oggi.
+  await p.evaluate(() => {
+    const ed = window.__ed;
+    const c = ed.canvas;
+    c.getObjects().filter((o) => o.type === "textbox").forEach((o) => c.remove(o));
+    ed.setTextTexture(null);
+    ed.addText("MESH", { fontSize: 90 });
+    const t = c.getObjects().filter((o) => o.type === "textbox").pop();
+    c.setActiveObject(t);
+    c.requestRenderAll();
+  });
+  await p.waitForTimeout(500);
+
+  const altezzaInchiostro = () =>
+    p.evaluate(() => {
+      const el = document.querySelector("canvas");
+      const ctx = el.getContext("2d");
+      const d = ctx.getImageData(0, 0, el.width, el.height).data;
+      let alto = -1;
+      let basso = -1;
+      for (let y = 0; y < el.height; y++) {
+        for (let x = 0; x < el.width; x++) {
+          const i = (y * el.width + x) * 4;
+          if (d[i + 3] > 200 && d[i] < 200 && d[i + 1] < 200 && d[i + 2] < 200) {
+            if (alto < 0) alto = y;
+            basso = y;
+            break;
+          }
+        }
+      }
+      return basso - alto;
+    });
+
+  const piatta = await altezzaInchiostro();
+  await p.evaluate(() => window.__ed.setTextMesh("bombata"));
+  await p.waitForTimeout(700);
+  const bombata = await altezzaInchiostro();
+  check(bombata > piatta, `«Bombata» deforma davvero il disegno (${piatta} → ${bombata} px di altezza)`);
+  check(
+    (await p.evaluate(() => window.__ed.getTextMesh())) === "bombata",
+    "la mesh è registrata sull'oggetto",
+  );
+  await p.evaluate(() => window.__ed.setTextMesh(null));
+  await p.waitForTimeout(600);
+  const tornata = await altezzaInchiostro();
+  check(
+    Math.abs(tornata - piatta) <= 3,
+    `togliendola la scritta torna piatta (${bombata} → ${tornata}, era ${piatta})`,
+  );
+
+  // ── 8 · «Rise»: la quinta forma ──────────────────────────────────────────
+  await p.evaluate(() => window.__ed.setTextShape("salita"));
+  await p.waitForTimeout(500);
+  const conSalita = await leggi();
+  check(conSalita.shape === "salita", `«Rise» si applica (${conSalita.shape})`);
+  check(conSalita.haPath, "e produce un tracciato");
+
   await p.screenshot({ path: "e2e/_forme-testo.png" });
   console.log("screenshot: e2e/_forme-testo.png");
 } catch (e) {

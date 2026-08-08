@@ -112,6 +112,54 @@ problema. `npm run check` a 0.
 
 ---
 
+## 8 agosto 2026 (nono blocco) - voce 62 CHIUSA: mesh e rise
+
+Marco: «procedi con mesh e rise». Sono gli ultimi due pezzi, e **la voce 62 si
+chiude**.
+
+### Rise: la quinta forma
+
+La scritta sale da sinistra a destra, e sale **accelerando** — una retta
+inclinata darebbe solo un testo storto, che è un'altra cosa. Il tracciato parte
+piatto e si alza verso la fine. Costo: una riga nella funzione che già
+costruisce le altre quattro forme.
+
+### Mesh: l'unica che cambia il DISEGNO della lettera
+
+È di natura diversa da tutto il resto della voce. Le forme su tracciato
+spostano e ruotano i glifi, ma il loro disegno resta quello del carattere; qui
+il disegno stesso si deforma — «Bombata» alza le lettere al centro,
+«Prospettiva» le degrada da sinistra a destra.
+
+⚠️ **Perché NON si leggono i contorni del font.** La strada da manuale sarebbe
+estrarre i tracciati dei glifi e piegarne i punti: vuole una libreria che sappia
+leggere i font, cioè **centinaia di kilobyte** su un editor che aveva appena
+alzato un tetto di 5.000 byte. Qui si deforma il **rendering**: la scritta si
+disegna una volta su una tela di servizio e si ricopia a **strisce verticali**,
+ognuna con la sua altezza. Stessa deformazione, costo quasi nullo.
+
+⚠️ **Il limite, scritto invece di lasciarlo scoprire**: essendo una
+deformazione del disegno e non dei contorni, ai forti ingrandimenti i bordi
+sono quelli della tela di servizio. A dimensioni normali, su schermo e in
+stampa, non si distingue; su un poster ingrandito dieci volte sì. La mesh «da
+manuale» resta un motore a sé, e non viene spacciata per fatta.
+
+⚠️ La mesh è entrata in `needsUncachedRender` con le ombre: la deformazione
+cresce **oltre** il riquadro che Fabric ritaglia per la cache, e senza sarebbe
+uscita tagliata.
+
+### La prova misura l'ALTEZZA dell'inchiostro
+
+Una mesh deforma, quindi la scritta occupa più righe di pixel: **30 → 45** con
+«Bombata», e **45 → 30** togliendola. Un controllo su «l'oggetto ha una mesh?»
+sarebbe stato verde anche se il disegno non fosse cambiato di un pixel — ed è
+il difetto già visto due volte oggi.
+
+**Verifiche**: typecheck e lint puliti · unitari verdi · prova in browser **35
+controlli** · gruppo editor **32 su 32**, zero flaky · budget verdi ·
+guardate con gli occhi alla risoluzione vera (non dallo screenshot del foglio,
+che è a zoom ridotto — la lezione del blocco precedente).
+
 ## 8 agosto 2026 (ottavo blocco) - voce 62: la texture dentro le lettere
 
 Marco: «procedi con la texture dentro le lettere».

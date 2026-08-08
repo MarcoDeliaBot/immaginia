@@ -8,7 +8,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-08 · **65 voci aperte**
+> Aggiornato: 2026-08-08 · **64 voci aperte**
 
 ---
 
@@ -28,62 +28,61 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 7 | **65** | **Il motore musicale si sceglie fra le repository gia' date** |
 | 8 | **32** | **🟡 Spezzare src/lib/i18n/en.ts** |
 | 9 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
-| 10 | **62** | **🟡 Effetti veri sul testo** |
-| 11 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
-| 12 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
-| 13 | **63** | **Core Web Vitals veri del sito vivo** |
-| 14 | **39** | **Upscale V2** |
-| 15 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 16 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 17 | **64** | **L'OCR riconosce anche il font originale** |
-| 18 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 19 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 20 | **56** | **Carta e griglie stampabili** |
-| 21 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 22 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 23 | **9** | **SDK plugin interno** |
-| 24 | **15** | **Hero: modelli professionali** |
-| 25 | **4** | **Reel automatici** |
-| 26 | **12** | **Hero: generazione AI con i livelli separati** |
-| 27 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 28 | **35** | **Ricompense che si sentono** |
-| 29 | **36** | **Contatti fra chi crea e chi cerca** |
-| 30 | **41** | **Confronto visuale fra versioni** |
-| 31 | **43** | **Diagrammi: il testo dentro la forma** |
-| 32 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 33 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 34 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 35 | **25b** | **page_content non ha una dimensione lingua** |
-| 36 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 37 | **38** | **Feed con qualità e diversità** |
-| 38 | **10** | **Adapter distribuito del rate-limit** |
-| 39 | **37** | **Font gratuiti in crescita** |
-| 40 | **44** | **Le sezioni storiche della homepage** |
-| 41 | **46** | **Valutare WebCodecs** |
-| 42 | **42** | **Sesto split** |
-| 43 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 44 | **26** | **Prezzi per mercato** |
-| 45 | **22** | **Anima una foto: da immagine ferma a video** |
-| 46 | **72** | **La fustella 3D si progetta e si stampa** |
-| 47 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 48 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 49 | **75** | **Progetti smette di duplicare il link di Home** |
-| 50 | **76** | **I prezzi vecchi escono da _landing.html** |
-| 51 | **85** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
-| 52 | **86** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
-| 53 | **87** | **Nessuno può essere aumentato senza preavviso** |
-| 54 | **88** | **La quota AI deve cambiare col piano, e vedersi** |
-| 55 | **89** | **Misurare la pubblicità prima di spenderci** |
-| 56 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
-| 57 | **91** | **La timeline dello Studio Video a più tracce** |
-| 58 | **92** | **Chi c'è durante la beta resta gratis dopo** |
-| 59 | **93** | **I modelli AI commerciali dentro il Pro** |
-| 60 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
-| 61 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
-| 62 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
-| 63 | **97** | **La collezione «poster che dicono qualcosa»** |
-| 64 | **98** | **Ogni consegna si chiude con l'elenco di cosa posso fare da solo** |
-| 65 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
+| 10 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
+| 11 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
+| 12 | **63** | **Core Web Vitals veri del sito vivo** |
+| 13 | **39** | **Upscale V2** |
+| 14 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 15 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 16 | **64** | **L'OCR riconosce anche il font originale** |
+| 17 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 18 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 19 | **56** | **Carta e griglie stampabili** |
+| 20 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 21 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 22 | **9** | **SDK plugin interno** |
+| 23 | **15** | **Hero: modelli professionali** |
+| 24 | **4** | **Reel automatici** |
+| 25 | **12** | **Hero: generazione AI con i livelli separati** |
+| 26 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 27 | **35** | **Ricompense che si sentono** |
+| 28 | **36** | **Contatti fra chi crea e chi cerca** |
+| 29 | **41** | **Confronto visuale fra versioni** |
+| 30 | **43** | **Diagrammi: il testo dentro la forma** |
+| 31 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 32 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 33 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 34 | **25b** | **page_content non ha una dimensione lingua** |
+| 35 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 36 | **38** | **Feed con qualità e diversità** |
+| 37 | **10** | **Adapter distribuito del rate-limit** |
+| 38 | **37** | **Font gratuiti in crescita** |
+| 39 | **44** | **Le sezioni storiche della homepage** |
+| 40 | **46** | **Valutare WebCodecs** |
+| 41 | **42** | **Sesto split** |
+| 42 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 43 | **26** | **Prezzi per mercato** |
+| 44 | **22** | **Anima una foto: da immagine ferma a video** |
+| 45 | **72** | **La fustella 3D si progetta e si stampa** |
+| 46 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 47 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 48 | **75** | **Progetti smette di duplicare il link di Home** |
+| 49 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 50 | **85** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
+| 51 | **86** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
+| 52 | **87** | **Nessuno può essere aumentato senza preavviso** |
+| 53 | **88** | **La quota AI deve cambiare col piano, e vedersi** |
+| 54 | **89** | **Misurare la pubblicità prima di spenderci** |
+| 55 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
+| 56 | **91** | **La timeline dello Studio Video a più tracce** |
+| 57 | **92** | **Chi c'è durante la beta resta gratis dopo** |
+| 58 | **93** | **I modelli AI commerciali dentro il Pro** |
+| 59 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
+| 60 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
+| 61 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
+| 62 | **97** | **La collezione «poster che dicono qualcosa»** |
+| 63 | **98** | **Ogni consegna si chiude con l'elenco di cosa posso fare da solo** |
+| 64 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
 
 ### Perché stanno in quest'ordine
 
@@ -105,11 +104,11 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 **9. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ⚠️ Resta aperta: la dashboard è ancora la rotta più pesante (749.978 byte contro i 434.025 dell'editor). Il peso residuo è per 355 kB un pavimento che paga anche una pagina d'errore (React, motore di Next, librerie) e per ~395 kB l'interfaccia sua — cockpit, griglia progetti, modelli, filtri, dialoghi: diffuso, non un pezzo grosso da spostare. Provato e scartato con misura: next/dynamic sulla riga finale (+1.745 byte, l'involucro costa più di quel che sposta) e le icone (zero byte nel pacchetto iniziale)
 
-**10. 🟡 Effetti veri sul testo** *(voce 62)* — ⚡ Il miglior rapporto fra costo e resa delle tre trovate oggi, e l'unica tutta in casa: zero modelli, zero GPU, zero infrastruttura. Kittl ha arch, wave, flag, distorsione e mesh, ombre a blocco e 3D, texture dentro le lettere; noi abbiamo solo il testo curvo (props.curve). Poster, magliette e copertine sono tipografia con effetti, non impaginazione: e' il motivo per cui un loro lavoro e uno nostro, messi accanto, si distinguono a colpo d'occhio — e non a nostro favore
+**10. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si apre il ramo di prova del database su Neon (Marco), o si aspetta quella data. ⛔ E un gesto: CRON_SECRET su Vercel, senza cui la corsa notturna rifiuta di partire
 
-**11. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si apre il ramo di prova del database su Neon (Marco), o si aspetta quella data. ⛔ E un gesto: CRON_SECRET su Vercel, senza cui la corsa notturna rifiuta di partire
+**11. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
 
-**12. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
+**12. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.

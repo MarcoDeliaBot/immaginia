@@ -2627,7 +2627,6 @@ const CODA_CANONICA = [
   // `pubblica: null` per tutte e tre: sono lavori, non promesse gia' fatte.
   { voce: 60, nome: "vettoriale AI e vectorizer", stato: "Vettoriale AI, e da immagine a vettoriale", pubblica: null },
   { voce: 61, nome: "un ingresso solo per l'AI", stato: "Un ingresso solo per l&apos;AI", pubblica: null },
-  { voce: 62, nome: "effetti veri sul testo", stato: "Effetti veri sul testo", pubblica: null },
   // 6/8: RITROVATA rileggendo due mesi di conversazioni. Chiesta il 25/7
   // insieme all'audit SEO e mai entrata in coda: delle cinque cose chieste
   // quel giorno, quattro consegnate e questa sparita.
