@@ -136,7 +136,7 @@ export default async function PrezziPage() {
           </p>
           <p className="mt-2 text-[15px] text-slate-600">
             Oppure <strong data-testid="prezzi-anno">{PREZZO_ANNO} € all&apos;anno</strong>:{" "}
-            {mesiRegalati()} mesi in regalo.
+            {mesiRegalati(PREZZO_MESE, PREZZO_ANNO)} mesi in regalo.
           </p>
           {/* La promozione ha una FINE dichiarata: senza, il prezzo di lancio
               diventa il prezzo, e alzarlo dopo sembra un rincaro. */}

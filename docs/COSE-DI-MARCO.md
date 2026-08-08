@@ -21,60 +21,8 @@
 
 ---
 
-## 1 · Il credito OpenRouter — **la cosa più urgente: la funzione è viva e muta**
+## 1 · La stringa di connessione del ramo `prova-cestino` — **scade il 15 agosto**
 
-**Perché.** Dall'8/8 un modello legge i ticket e propone una **bozza** di
-risposta, che compare in `/admin` e parte solo se premi «Invia al cliente». La
-modalità predefinita è **a pagamento**, scelta apposta: i modelli gratuiti sono
-gratis *perché* il fornitore può conservare quello che gli mandi, e nei ticket
-finiscono email, indirizzi e ogni tanto password scritte per sbaglio.
-
-`OPENROUTER_API_KEY` **c'è già** su Vercel (Production e Preview, dal 15 luglio).
-⚠️ Ma finora serviva solo i modelli **gratuiti**: il credito potrebbe essere
-**zero**, e allora il modello a pagamento risponde `402` e **nessuna bozza viene
-mai scritta**.
-
-**Cosa succede se non si fa.** Niente si rompe: i ticket si rispondono a mano
-come sempre. Ma le bozze non compaiono, e il silenzio somiglia a «non funziona».
-
-**Che la funzione funzioni è già stato misurato**, l'8/8 contro Ollama in locale:
-sul report vero di un cliente ha prodotto una risposta corretta; sul ticket
-provocatorio e sulla domanda «quando esce l'app e quanto costa» si è astenuta,
-che era la cosa giusta. Manca solo il credito per farla girare in produzione.
-
-**Quanto ci vuole.** Cinque minuti. La spesa è irrisoria: 8 ticket in tutto.
-
-```
-Verifica se l'account OpenRouter collegato al progetto Immaginia ha credito.
-
-1. Entra su https://openrouter.ai/settings/credits con l'account usato per
-   generare la chiave del progetto.
-2. Riporta il credito residuo. NON riportare la chiave.
-3. Se è a zero, carica un importo minimo: 5-10 dollari bastano per mesi. Il
-   modello in uso è anthropic/claude-3.5-haiku e i ticket sono pochissimi.
-
-COME SI VERIFICA CHE SIA SERVITO, invece di fidarsi: al prossimo ticket aperto
-da un cliente deve comparire in /admin un riquadro tratteggiato arancione
-«Bozza · NON inviata». Se non compare, nei log di Vercel c'è scritto il perché:
-   [assistente] nessun modello ha risposto (ultimo stato 402, cioe' credito
-   OpenRouter esaurito)
-oppure
-   [assistente] risposta vuota <modello> motivo: <motivo>
-
-SE NON VUOI SPENDERE NULLA ci sono due alternative, ma sappi cosa comportano.
-Su Vercel puoi mettere:
-   ASSISTENTE_MODALITA=gratuito
-⚠️ I modelli gratuiti sono gratis PERCHE' il fornitore puo' conservare e riusare
-i testi che gli mandi, e in quei testi ci sono i ticket dei clienti.
-Oppure:
-   ASSISTENTE_MODALITA=locale
-che usa Ollama sulla macchina di Marco e non manda niente fuori — ma funziona
-solo se quella macchina e' accesa e raggiungibile dal sito, cosa che oggi NON e'.
-```
-
----
-
-## 2 · La stringa di connessione del ramo `prova-cestino` — **scade il 15 agosto**
 
 **Perché.** Il codice che cancella i progetti scaduti **non ha mai cancellato
 una riga vera**, e non può farlo prima del 6 ottobre 2026: la regola stessa lo
@@ -117,7 +65,7 @@ cancellazione delle righe di `user_file`. Quel pezzo resta da provare a parte.
 
 ---
 
-## 3 · Il consumo di Neon e la carta — **dal 30 agosto 2026, non prima**
+## 2 · Il consumo di Neon e la carta — **dal 30 agosto 2026, non prima**
 
 **Perché.** C'è una carta collegata a Neon. Marco ha chiesto di ricontrollare il
 consumo e, se è crollato, tornare al piano gratuito e togliere la carta. La
@@ -148,7 +96,7 @@ Se no, di' di quanto si sfora e su quale voce — e NON toccare niente.
 
 ---
 
-## 4 · Rami, pull request e issue — **una decisione, non un lavoro**
+## 3 · Rami, pull request e issue — **una decisione, non un lavoro**
 
 **Perché.** Sono sul profilo GitHub di Marco, e chiuderli è un gesto pubblico:
 non lo faccio io. Misurati uno per uno il 4/8, così la decisione parte dai dati.
@@ -170,6 +118,23 @@ abbandonato.
 ---
 
 ## ✅ Fatto — resta scritto perché il confronto serva
+
+### Il credito OpenRouter — **c'era gia', misurato l'8 agosto 2026**
+
+Serviva alle bozze automatiche: senza credito il modello a pagamento risponde
+`402` e nessuna bozza viene scritta. Marco ha aperto la pagina: **10,58 dollari
+disponibili**, quindi la modalità predefinita funziona senza toccare niente.
+
+⚠️ **E controllando ho trovato un difetto che il credito nascondeva.** L'elenco
+dei modelli **gratuiti** — quelli che servono se un giorno si vuole spegnere la
+spesa — era stato verificato il 15 luglio, e **due dei cinque erano gia'
+spariti** dal listino di OpenRouter. Uno slug morto non da' errore: il codice li
+prova tutti, fallisce tutti, e non esce nessuna bozza. Elenco rifatto l'8/8 sui
+quattordici gratuiti vivi, con il comando per ricontrollarlo scritto accanto.
+
+**Come si passa ai gratuiti**, se un domani serve: su Vercel basta la variabile
+`ASSISTENTE_MODALITA=gratuito`. La terza posizione è `locale` (Ollama), che non
+manda niente fuori ma vuole una macchina accesa e raggiungibile dal sito.
 
 ### `CRON_SECRET` su Vercel — **fatto l'8 agosto 2026**
 

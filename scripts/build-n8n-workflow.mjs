@@ -25,7 +25,25 @@ const USCITA = resolve(root, "n8n/template-factory.json");
 // ── Il codice del nodo «Code», estratto dal modulo ──────────────────────────
 // Si prendono le tre funzioni e si tolgono le parole di TypeScript, perché n8n
 // esegue JavaScript puro. Non è una riscrittura: è lo stesso testo, senza tipi.
-const modulo = readFileSync(SORGENTE, "utf8");
+// ⚠️ I FINE-RIGA SI NORMALIZZANO SUBITO, e non è pignoleria da Windows.
+// Le sostituzioni qui sotto cercano `\n}\n` (riga 33): su un checkout con
+// CRLF il testo vero è `\r\n}\r\n`, quindi **non combaciano** — e la
+// `interface SemeTemplate` sopravvive dentro un campo che n8n esegue come
+// JavaScript. `interface` non è JavaScript valido: il nodo Code si romperebbe
+// alla prima esecuzione, e il difetto non lo vedrebbe nessuno qui.
+//
+// Il sintomo era peggiore della causa: su Windows il cancello diceva sempre
+// «disallineato», e chi lo prendeva sul serio rigenerava il file —
+// **peggiorandolo**, perché il gate confronta il generato col committato e
+// diventa verde su qualunque schifezza il generatore produca. Un cancello che
+// si accontenta di «coincide con quello che genero adesso» è verde anche
+// quando genero spazzatura: l'8/8 ci sono cascato e ho annullato la modifica
+// solo dopo aver letto il diff.
+//
+// La prova che la correzione è giusta è che dopo di essa `git diff n8n/`
+// resta **vuoto**: l'uscita torna identica a quella prodotta su una macchina
+// con LF.
+const modulo = readFileSync(SORGENTE, "utf8").replace(/\r\n/g, "\n");
 const corpoFunzioni = modulo
   // via i commenti di testa (restano quelli dentro le funzioni)
   .replace(/^[\s\S]*?export const MISURA_MIN/, "const MISURA_MIN")

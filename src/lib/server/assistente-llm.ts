@@ -36,13 +36,32 @@
 /** Le tre posizioni dell'interruttore. */
 export type ModalitaAssistente = "pagamento" | "gratuito" | "locale";
 
-/** I modelli gratuiti, gli stessi gia' verificati per l'editor il 15/07/2026. */
+/**
+ * I modelli gratuiti — **verificati vivi l'8/8/2026** sul listino di OpenRouter.
+ *
+ * ⚠️ E LA VERIFICA NON E' PIGNOLERIA: l'elenco precedente era stato controllato
+ * il 15/07, tre settimane prima, e **due dei cinque erano gia' spariti**
+ * (`qwen3-next-80b` e `llama-3.3-70b`). Gli slug gratuiti muoiono senza
+ * preavviso, e un elenco di modelli morti non da' errore: il ciclo li prova
+ * tutti, fallisce tutti, e non esce nessuna bozza. Questo e' anche il motivo
+ * per cui la modalita' predefinita e' quella a pagamento.
+ *
+ * Si ricontrolla cosi', in cinque secondi e senza chiave — il listino e'
+ * pubblico:
+ *   curl -s https://openrouter.ai/api/v1/models | grep -o '"id":"[^"]*:free"'
+ *
+ * Scelti fra i quattordici gratuiti in listino: esclusi quelli da codice
+ * (`north-mini-code`, `laguna-*`), il classificatore di sicurezza
+ * (`content-safety`), i modelli con la vista e i piu' piccoli. Il primo e'
+ * gemma perche' e' **la famiglia che ho misurato davvero** l'8/8 (gemma4 in
+ * locale, su Ollama): produce prosa italiana corretta e sa astenersi.
+ */
 const GRATUITI = [
   "google/gemma-4-31b-it:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
   "nvidia/nemotron-3-super-120b-a12b:free",
-  "qwen/qwen3-next-80b-a3b-instruct:free",
+  "google/gemma-4-26b-a4b-it:free",
   "openai/gpt-oss-20b:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
 ];
 
 /**

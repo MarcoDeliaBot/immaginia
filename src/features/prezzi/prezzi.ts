@@ -1,101 +1,137 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// I PREZZI, IN UN POSTO SOLO (30/7 — punto 7, decisione di Marco).
+// I PREZZI — ORA SOLO UNA RESA DEL LISTINO (30/7, riscritto l'8/8)
 //
-// ── PERCHÉ ESISTE QUESTO FILE ──
-// Fino a oggi il prezzo di Immaginia **non era scritto da nessuna parte**: viveva
-// solo dentro il checkout di Stripe. Chi arrivava sul sito non poteva sapere
-// quanto costa senza cominciare a pagare — che è il modo più efficace di non
-// vendere niente.
+// ── COSA È CAMBIATO L'8/8, E PERCHÉ ──
+// Fino a ieri questo file ERA la verità: una manciata di numeri sciolti, uno
+// per prezzo. Non regge più l'offerta definitiva, e per una ragione di forma
+// prima ancora che di valori — il Pro non ha un prezzo, ne ha **tre fasi**:
 //
-// E un prezzo scritto in tre posti diventa tre prezzi diversi al primo cambio.
-// Qui c'è una volta sola; pagina, paywall e confronti lo leggono da qui.
+//   primi 500   5,90/mese · 59/anno, e restano ai rinnovi
+//   dal 501°    7,90/mese · 79/anno per dodici mesi
+//   poi         8,90/mese · 89/anno
 //
-// ── LA PROMOZIONE HA UNA FINE, E LA FINE È UN NUMERO ──
-// «5,90 per i primi 500, poi 7,90». Senza una fine dichiarata, il prezzo di
-// lancio *diventa* il prezzo, e alzarlo dopo sembra un rincaro. Con una fine
-// scritta, chi entra a 5,90 sa di aver preso qualcosa — e lo **tiene per
-// sempre**, che è ciò che rende sensato entrare subito invece che «più avanti».
+// Un `PREZZO_MESE = 7.9` chiamato «il prezzo pieno» non può descriverlo: 7,90
+// non è più il prezzo pieno, è lo scalino di mezzo. E il prezzo pieno vero —
+// 8,90 — nel codice **non esisteva da nessuna parte**.
 //
-// ── IL CONFRONTO CON CANVA USA I PREZZI ITALIANI ──
-// Il listino in dollari (15 $/mese) porta a conclusioni sbagliate: il 30/7
-// avevo scritto che 9,90 € era «metà di Canva», mentre in Italia Canva Pro
-// costa **110 € l'anno** e 9,90 al mese ci avrebbe messi *sopra*. I numeri qui
-// sono quelli che vede un cliente italiano.
+// La verità è salita in `listino.ts`, in centesimi interi e senza import. Qui
+// restano i nomi storici, DERIVATI da lì, perché cinque file li importano e
+// cambiarli tutti in un commit solo sarebbe un modo di rompere il sito per
+// ordine estetico. Si migrano uno alla volta.
+//
+// ⚠️ **DUE FIRME SONO CAMBIATE DI PROPOSITO** — `mesiRegalati` e `statoPromo`.
+// Non è una svista: le loro forme vecchie producevano numeri sbagliati in
+// silenzio, e cambiarle trasforma un difetto invisibile in un errore di
+// compilazione che indica il punto esatto. Il perché è scritto accanto a
+// ognuna.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Il prezzo pieno, IVA inclusa. */
-export const PREZZO_MESE = 7.9;
-export const PREZZO_ANNO = 79;
+import {
+  CANVA,
+  LISTINO,
+  POSTI_PROMO as POSTI,
+  euroDaCentesimi,
+  mesiRegalati as mesiRegalatiCent,
+  scontoSuCanva as scontoCent,
+} from "@/features/prezzi/listino";
+
+export {
+  CANVA,
+  LISTINO,
+  NOMI_VARIABILI_PREZZO,
+  PIANI_A_PAGAMENTO_ATTIVI,
+  POSTI_PROMO,
+  QUOTE,
+  VARIABILI_PREZZO,
+  euroDaCentesimi,
+  prezzoCentesimi,
+} from "@/features/prezzi/listino";
+export type { FasePro, Periodicita, Piano } from "@/features/prezzi/listino";
+
+// ── I NOMI STORICI, in euro, derivati dal listino ────────────────────────────
+// ⚠️ Nessuno di questi è più una decisione: sono viste. Chi deve scegliere un
+// prezzo legge `LISTINO`, che sa anche di quale fase sta parlando.
+
+/** Pro mensile del PRIMO ANNO ordinario (non è «il prezzo pieno»: quello è 8,90). */
+export const PREZZO_MESE = LISTINO.pro.primoAnno.mensile / 100;
+/** Pro annuale del primo anno ordinario. */
+export const PREZZO_ANNO = LISTINO.pro.primoAnno.annuale / 100;
+/** Pro dal secondo anno — il prezzo pieno vero, che prima non esisteva. */
+export const PREZZO_MESE_RINNOVO = LISTINO.pro.rinnovo.mensile / 100;
+export const PREZZO_ANNO_RINNOVO = LISTINO.pro.rinnovo.annuale / 100;
+
+export const PREZZO_ULTRA_MESE = LISTINO.ultra.mensile / 100;
+export const PREZZO_ULTRA_ANNO = LISTINO.ultra.annuale / 100;
 
 /**
- * Ultra: il terzo piano (deciso con Marco il 2/8, numeri della sessione del
- * 31/7 — 100 GB e le canzoni con voce, 4,22 € di margine nel caso peggiore).
+ * Il prezzo di lancio.
  *
- * L'annuale segue la stessa regola del Pro: dieci mesi pagati, due in regalo.
+ * ⚠️ `PREZZO_PROMO_ANNO` è NUOVO e mancava: la promozione era mensile e basta,
+ * quindi i 59 €/anno dei primi 500 non avevano nessun posto dove stare. Il
+ * paywall, di conseguenza, prometteva 5,90 e poi offriva l'annuale a 79.
  */
-export const PREZZO_ULTRA_MESE = 14.99;
-export const PREZZO_ULTRA_ANNO = 149;
+export const PREZZO_PROMO = LISTINO.pro.primi500.mensile / 100;
+export const PREZZO_PROMO_ANNO = LISTINO.pro.primi500.annuale / 100;
 
-/**
- * ⚠️ **Né Pro né Ultra sono aperti.** Le chiavi Stripe non sono nelle variabili
- * di Vercel: oggi nessuno può pagare, quindi tutto il prodotto è gratuito.
- *
- * Questa costante NON è una decorazione: è ciò che impedisce alle pagine
- * pubbliche di vendere un abbonamento che non si può comprare. Chi mostra un
- * prezzo deve mostrare anche che è in arrivo — e quando i pagamenti si
- * accendono si cambia **questa riga**, non sei pagine.
- */
-export const PIANI_A_PAGAMENTO_ATTIVI = false;
-
-/** Il prezzo di lancio, e quanti posti ha. */
-export const PREZZO_PROMO = 5.9;
-export const POSTI_PROMO = 500;
-
-/** Canva, listino **italiano** (verificato il 30/7 da Marco). */
-export const CANVA_PRO_ANNO = 110;
-export const CANVA_BUSINESS_ANNO = 170;
+/** Canva, listino italiano. */
+export const CANVA_PRO_ANNO = CANVA.proAnno / 100;
+export const CANVA_BUSINESS_ANNO = CANVA.businessAnno / 100;
 
 /** `7,90` — mai `7.9`: in italiano il separatore decimale è la virgola. */
-export const euro = (v: number): string =>
-  Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", ",").replace(/,00$/, "");
+export const euro = (v: number): string => euroDaCentesimi(Math.round(v * 100));
 
 /**
- * Quanto si risparmia prendendo l'anno invece di dodici mesi.
+ * Quanti mesi si risparmiano prendendo l'anno.
  *
- * Si arrotonda **per difetto**: promettere due mesi e darne uno e mezzo è il
- * modo di trasformare uno sconto vero in una piccola bugia.
+ * ⚠️ **NON HA PIÙ VALORI PREDEFINITI, ED È IL PUNTO.** Prima erano
+ * `(PREZZO_MESE, PREZZO_ANNO)`, e il paywall la chiamava **senza argomenti**
+ * mentre mostrava il prezzo promozionale: confrontava 5,90 con 79 e scriveva
+ * «2 mesi in regalo» su una coppia che non esiste in nessun listino. Con tre
+ * fasi quel difetto si moltiplicherebbe per tre. Adesso chi chiama deve dire
+ * DI QUALE COPPIA sta parlando, e se se ne dimentica non compila.
  */
-export const mesiRegalati = (mese = PREZZO_MESE, anno = PREZZO_ANNO): number =>
-  Math.floor((mese * 12 - anno) / mese);
+export const mesiRegalati = (meseEuro: number, annoEuro: number): number =>
+  mesiRegalatiCent(Math.round(meseEuro * 100), Math.round(annoEuro * 100));
 
-/** Di quanto siamo sotto Canva, in percentuale intera. */
-export const scontoSuCanva = (nostro = PREZZO_ANNO, loro = CANVA_PRO_ANNO): number =>
-  loro > 0 ? Math.round(((loro - nostro) / loro) * 100) : 0;
+/** Di quanto siamo sotto Canva. Il perché del numero scelto sta in `listino.ts`. */
+export const scontoSuCanva = (
+  nostroEuro = PREZZO_ANNO,
+  loroEuro = CANVA_PRO_ANNO,
+): number => scontoCent(Math.round(nostroEuro * 100), Math.round(loroEuro * 100));
 
 /**
- * Lo stato della promozione.
+ * Lo stato della promozione dei primi 500.
+ *
+ * ⚠️ **LA FORMA È CAMBIATA**, e la vecchia era sbagliata: `prezzo: number`, uno
+ * scalare mensile. Non poteva esprimere «5,90 al mese **oppure** 59 all'anno»,
+ * cioè metà dell'offerta di lancio, e infatti i 59 non li mostrava nessuno.
+ * Adesso porta tutti e due i prezzi, in centesimi, già scelti fra promozione e
+ * listino ordinario.
  *
  * `presi` arriva da fuori — è un conto vero sul database, non un numero
- * inventato che scende da solo. Un contatore finto è la cosa che, scoperta,
- * costa più di quanto la fretta faccia guadagnare.
+ * inventato che scende da solo.
  */
 export interface StatoPromo {
   attiva: boolean;
   rimasti: number;
-  prezzo: number;
+  /** Quanto paga chi si iscrive ADESSO, in centesimi. */
+  mensileCent: number;
+  annualeCent: number;
 }
 
-export const statoPromo = (presi: number, posti = POSTI_PROMO): StatoPromo => {
+export const statoPromo = (presi: number, posti = POSTI): StatoPromo => {
   const usati = Number.isFinite(presi) ? Math.max(0, Math.floor(presi)) : posti;
   const rimasti = Math.max(0, posti - usati);
+  const fascia = rimasti > 0 ? LISTINO.pro.primi500 : LISTINO.pro.primoAnno;
   return {
     attiva: rimasti > 0,
     rimasti,
-    // Finita la promozione il prezzo è quello pieno: la pagina non può
-    // continuare a mostrare 5,90 a chi pagherebbe 7,90.
-    prezzo: rimasti > 0 ? PREZZO_PROMO : PREZZO_MESE,
+    mensileCent: fascia.mensile,
+    annualeCent: fascia.annuale,
   };
 };
+
+// ── COSA C'È DENTRO OGNI PIANO ───────────────────────────────────────────────
 
 /**
  * Cosa c'è nel Pro. Una riga per cosa, e nessuna che non sia vera.
@@ -103,40 +139,27 @@ export const statoPromo = (presi: number, posti = POSTI_PROMO): StatoPromo => {
  * ── RISCRITTA IL 5/8, E IL MOTIVO VALE PIÙ DELL'ELENCO ──
  * Marco ha chiesto «cosa promettiamo?». Cercando nel codice DOVE qualcosa è
  * davvero riservato agli abbonati si trova **un punto solo** — i modelli
- * `isPro`, controllati in `projects.ts` con un 402 e in `templates-section.tsx`
- * — e quel punto **non era in questa lista**. Le sei righe che c'erano
- * vendevano cose che avevano già tutti, e due erano proprio false:
- *
- *  · «senza limite giornaliero» → un tetto giornaliero non è mai esistito.
- *    L'unico limite è 8 al minuto, e vale per chiunque: si prometteva di
- *    togliere un vincolo mai costruito.
- *  · «esportazione senza filigrana» → nessun paywall sul menu Scarica, e
- *    l'unica filigrana nel codice è `watermark-panel.tsx`, cioè lo STRUMENTO
- *    con cui l'utente ne mette una sua. Si vendeva la rimozione di una
- *    punizione che non abbiamo mai inflitto — e si smaschera in un clic.
- *  · «rimozione dello sfondo e Livelli Magici» → gratis, e `COSA_RESTA_GRATIS`
- *    lo dichiara trenta righe più sotto. Il listino si smentiva da solo.
+ * `isPro` — e quel punto non era in questa lista. Le sei righe che c'erano
+ * vendevano cose che avevano già tutti: «senza limite giornaliero» (un tetto
+ * giornaliero non è mai esistito), «esportazione senza filigrana» (nessun
+ * paywall sul menu Scarica), «rimozione dello sfondo» (gratis, e la lista dei
+ * gratis lo dichiara trenta righe più sotto).
  *
  * ⚠️ **«— in arrivo» NON È UN ORPELLO**: distingue ciò che il Pro dà OGGI da
  * ciò che è in lavorazione. Senza quel suffisso una promessa futura si legge
- * come una funzione presente, che è esattamente il difetto appena tolto.
- * Quando una di queste arriva, si toglie il suffisso — non si aggiunge una riga.
+ * come una funzione presente. Quando una arriva, si toglie il suffisso.
  *
- * ⚠️ **I NUMERI DEI BRAND KIT SONO SCRITTI A MANO, E NON È UNA SVISTA.** La
- * prima stesura importava `KIT_PER_PIANO` da `features/brand/brand-kit`, che è
- * la fonte vera. Misurato: **+1.245 byte** sul pacchetto iniziale dell'editor
- * (424.745 su 423.500, build rossa), perché quell'import trascina il listino
- * dentro un chunk condiviso che l'editor scarica pur non mostrando mai i
- * prezzi. È lo stesso fenomeno già pagato con l'icona del menu.
- *
- * I due posti restano quindi separati, e a legarli è
- * `tests/prezzi-verita.test.ts`: importa **entrambi** — cosa che un test può
- * fare, perché non finisce nel pacchetto — e diventa rosso se divergono. È la
- * stessa forma del controllo di parità fra i due cataloghi di icone.
+ * ⚠️ **I NUMERI DELLE QUOTE SONO SCRITTI A MANO, E NON È UNA SVISTA.** La prima
+ * stesura importava `KIT_PER_PIANO` da `features/brand`: misurato **+1.245
+ * byte** sul pacchetto iniziale dell'editor, build rossa, perché quell'import
+ * trascina il listino in un chunk condiviso. A legare i due posti è
+ * `tests/prezzi-verita.test.ts`, che importa entrambi — cosa che un test può
+ * fare — e diventa rosso se divergono.
  */
 export const COSA_C_E_NEL_PRO = [
   "I modelli riservati agli abbonati: i più elaborati, quelli che non trovi nel catalogo libero",
   "Fino a 5 Brand Kit: un'identità per ogni marchio su cui lavori (con l'account gratuito ne hai uno)",
+  "5 GB di spazio, dieci volte il piano gratuito",
   "Le immagini che generi restano tue, invece di perdersi chiudendo la pagina — in arrivo",
   "Bacheche condivise con il tuo team, con ruoli e avvisi — in arrivo",
   "Studio Video completo: sottotitoli automatici, velocità, musica — in arrivo",
@@ -146,19 +169,13 @@ export const COSA_C_E_NEL_PRO = [
 export const COSA_C_E_NELL_ULTRA = [
   "Tutto quello che c'è nel Pro, senza eccezioni",
   "Fino a 15 Brand Kit: il massimo che il sistema consente, a chiunque",
-  "Canzoni con voce: 30 al mese, più 10 di bonus se finisci le prime",
+  "Canzoni con voce: 30 al mese, più 10 di bonus se finisci le prime — in arrivo",
   "100 GB di spazio: circa centomila foto compresse",
   "Le novità in prova per primo, prima che escano per tutti",
 ] as const;
 
 /**
  * Cosa resta gratis. Dirlo è la cosa che ci distingue davvero.
- *
- * ⚠️ Allungata il 2/8, e non per marketing: elencava quattro voci generiche
- * («l'editor», «i font») mentre **taceva le tre funzioni per cui la gente
- * compra Canva Pro** — togliere lo sfondo, ridimensionare, il Brand Kit — che
- * da noi sono gratis. La pagina di confronto le rivendicava riga per riga e
- * questa lista, due sezioni più sotto, sembrava smentirla.
  *
  * Ogni voce qui dentro corrisponde a una riga della tabella in
  * `/immaginia-vs-canva`: se una delle due cambia, l'altra va guardata.
@@ -168,6 +185,7 @@ export const COSA_RESTA_GRATIS = [
   "Rimuovere lo sfondo dalle foto, quante volte vuoi",
   "Ridimensionare un disegno in tutti i formati",
   "Un Brand Kit: colori, font e logo sempre pronti",
+  "500 MB di spazio per i tuoi progetti",
   "Generare immagini con l'AI, fino a 8 al minuto",
   "Sottotitoli automatici ai video, con l'audio che non lascia il tuo computer",
   "Il Controllo qualità, che ti avvisa prima che tu stampi male",

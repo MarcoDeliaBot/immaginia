@@ -2159,19 +2159,53 @@ check(
 // ── Release 67 (30/7) — premi chiusi, e il prezzo ──────────────────────────
 // IL PREZZO STA IN UN POSTO SOLO. Scritto in tre punti diventa tre prezzi
 // diversi al primo cambio, e il terzo lo si scopre da un cliente arrabbiato.
+/**
+ * Il sorgente **senza commenti** — righe `//`, blocchi e commenti JSX.
+ *
+ * ⚠️ Esiste perche' l'8/8 questo cancello e' diventato rosso su un codice
+ * giusto: pescava «5,90» dentro il commento che SPIEGA il difetto appena
+ * corretto nel paywall. La vecchia ripulitura toglieva solo le righe `//`.
+ * E' la quinta volta che questo progetto paga «un cancello che cerca una
+ * stringa non distingue il codice dalla prosa che lo descrive» — qui la
+ * distinzione si fa in un posto solo, invece che in ogni singolo controllo.
+ */
+const soloCodice = (src) =>
+  src
+    .replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, "")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "");
+
 const prezzi = read("src/features/prezzi/prezzi.ts");
+const listino = read("src/features/prezzi/listino.ts");
 const paginaPrezzi = read("src/app/(marketing)/prezzi/page.tsx");
+// ⚠️ RISCRITTI L'8/8, E SONO PIU' STRETTI DI PRIMA, non piu' larghi.
+// Pretendevano il testo letterale `export const PREZZO_MESE = 7.9;`, cioe'
+// descrivevano una FORMA che l'offerta definitiva non puo' avere: il Pro non
+// ha un prezzo, ne ha tre fasce (primi 500 / primo anno / rinnovo). Un
+// cancello che impone la forma vecchia impedisce di correggere il prodotto.
+// Adesso guardano l'invariante vera: la verita' sta in `listino.ts`, in
+// centesimi interi, e `prezzi.ts` la DERIVA invece di riscriverla.
 check(
-  /export const PREZZO_MESE = 7\.9;/.test(prezzi) &&
-    /export const PREZZO_ANNO = 79;/.test(prezzi) &&
-    !/7,90|5,90/.test(paginaPrezzi.replace(/^\s*\/\/.*$/gm, "")),
+  /LISTINO = \{/.test(listino) &&
+    /primi500: \{ mensile: 590, annuale: 5_900 \}/.test(listino) &&
+    /rinnovo: \{ mensile: 890, annuale: 8_900 \}/.test(listino) &&
+    // `prezzi.ts` non contiene piu' nessun numero di prezzo suo: li divide per
+    // cento a partire dal listino. Se qualcuno ne riscrivesse uno a mano,
+    // questa riga lo prende.
+    /PREZZO_MESE = LISTINO\.pro\.primoAnno\.mensile \/ 100/.test(prezzi) &&
+    !/7,90|5,90/.test(soloCodice(paginaPrezzi)),
   "il prezzo si scrive una volta sola: la pagina lo legge, non lo ricopia",
 );
 // LA PROMOZIONE HA UNA FINE. Senza, il prezzo di lancio diventa il prezzo.
+// ⚠️ E dall'8/8 ha anche un prezzo ANNUALE: prima era mensile e basta, quindi
+// i 59 EUR dei primi 500 non avevano nessun posto dove stare e il paywall
+// offriva l'anno a 79 a chi aveva appena letto 5,90.
 check(
-  /export const POSTI_PROMO = 500;/.test(prezzi) &&
-    /rimasti > 0 \? PREZZO_PROMO : PREZZO_MESE/.test(prezzi) &&
-    read("tests/prezzi-invito.test.ts").includes("LA PROMOZIONE FINISCE DAVVERO"),
+  /export const POSTI_PROMO = 500;/.test(listino) &&
+    /rimasti > 0 \? LISTINO\.pro\.primi500 : LISTINO\.pro\.primoAnno/.test(prezzi) &&
+    /annualeCent: number/.test(prezzi) &&
+    read("tests/prezzi-invito.test.ts").includes("LA PROMOZIONE FINISCE DAVVERO") &&
+    read("tests/listino.test.ts").includes("le tre fasi del Pro sono in ordine crescente"),
   "la promozione ha un numero di posti e finisce davvero",
 );
 // La pagina pubblica NUOVA sta nella sitemap: il 27/7 lo Studio Video e'
@@ -2239,7 +2273,7 @@ const modale = read("src/features/subscriptions/components/subscription-modal.ts
 check(
   /data-testid="paywall-prezzo"/.test(modale) &&
     /from "@\/features\/prezzi\/prezzi"/.test(modale) &&
-    !/7,90|5,90/.test(modale.replace(/^\s*\/\/.*$/gm, "")),
+    !/7,90|5,90/.test(soloCodice(modale)),
   "il paywall dice il prezzo, e lo legge dall'unico posto dove e' scritto",
 );
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
