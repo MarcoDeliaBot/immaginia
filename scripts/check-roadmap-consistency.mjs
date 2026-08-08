@@ -2384,6 +2384,47 @@ check(
     !/assegnaPosto/.test(soloCodice(abbonamenti).split("/webhook")[0]),
   "il posto si assegna nel webhook, non al checkout",
 );
+
+// ── IL RINCARO DOPO DODICI MESI (8/8, blocco 4) ─────────────────────────────
+// Stripe NON passa dal prezzo del primo anno a quello di rinnovo da solo: senza
+// qualcuno che glielo dica, i due prezzi di rinnovo non li userebbe mai nessuno
+// e il rincaro scritto sulla pagina dei prezzi non avverrebbe.
+const programmaSrv = read("src/lib/server/programma-prezzo.ts");
+check(
+  /programmaIlRincaro\(subscription\.id/.test(abbonamenti),
+  "il rincaro dopo dodici mesi si programma quando il pagamento arriva",
+);
+// ⚠️ `end_behavior: "release"` NON e' un dettaglio: il valore predefinito di
+// Stripe alla fine di un programma e' **cancellare l'abbonamento**. Sarebbe il
+// guasto peggiore immaginabile — un cliente che paga regolarmente e a cui
+// l'abbonamento sparisce da solo.
+check(
+  /end_behavior: "release"/.test(soloCodice(programmaSrv)),
+  "alla fine del programma l'abbonamento continua, invece di essere cancellato",
+);
+// ⚠️ LE REGOLE STANNO IN UN POSTO SOLO. Chi cambia prezzo lo decide la funzione
+// pura, che ha le sue prove; se il webhook ricominciasse a controllare le fasce
+// da solo, le due copie prima o poi direbbero cose diverse — ed e' il difetto
+// che il blocco 3 ha appena finito di chiudere.
+check(
+  !/fase === "primoAnno"/.test(soloCodice(abbonamenti)),
+  "la decisione su chi cambia prezzo non e' duplicata dentro il webhook",
+);
+// I primi 500 non cambiano prezzo MAI: e' una promessa contrattuale, e la
+// regola pura la difende. Qui si verifica che quella regola esista scritta.
+const passaggioSrv = read("src/features/prezzi/passaggio-fascia.ts");
+check(
+  /if \(fascia\.fase !== "primoAnno"\) return null;/.test(soloCodice(passaggioSrv)) &&
+    /if \(fascia\.piano !== "pro"\) return null;/.test(soloCodice(passaggioSrv)),
+  "i primi 500 e l'Ultra sono esclusi dal rincaro alla radice",
+);
+// ⚠️ DODICI GIRI SUL MENSILE, UNO SULL'ANNUALE. Contarli in mesi su entrambi
+// darebbe a chi paga l'annuale dodici ANNI al prezzo scontato: e' lo stesso
+// errore del premio in mesi applicato a una fattura annuale.
+check(
+  /periodicita === "mensile" \? 12 : 1/.test(soloCodice(passaggioSrv)),
+  "la durata della prima fascia si conta in giri di fatturazione, non in mesi",
+);
 // IL PAYWALL DICE IL PREZZO, e lo LEGGE invece di ricopiarlo.
 const modale = read("src/features/subscriptions/components/subscription-modal.tsx");
 check(

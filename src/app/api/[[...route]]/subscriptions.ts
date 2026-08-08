@@ -382,12 +382,13 @@ const app = new Hono()
         // stesso. Perdere un abbonamento incassato per un posto in una
         // classifica è il baratto sbagliato — e il posto si recupera a mano,
         // l'abbonamento no.
+        const fasciaComprata = fasciaDaPriceIdIn(
+          process.env,
+          subscription.items.data[0].price.id,
+        );
+
         try {
-          const fascia = fasciaDaPriceIdIn(
-            process.env,
-            subscription.items.data[0].price.id,
-          );
-          if (fascia?.fase === "primi500") {
+          if (fasciaComprata?.fase === "primi500") {
             const { assegnaPosto } = await import("@/lib/server/posti-promo");
             const posto = await assegnaPosto(session.metadata.userId, subscription.id);
             if (posto) {
@@ -398,6 +399,35 @@ const app = new Hono()
           }
         } catch (e) {
           console.error("[promo] posto non assegnato", e);
+        }
+
+        // ── ⚠️ IL RINCARO DOPO DODICI MESI SI PROGRAMMA ADESSO ───────────────
+        // Stripe **non** passa dal prezzo del primo anno a quello di rinnovo da
+        // solo: senza questa chiamata i due prezzi di rinnovo non li userebbe
+        // mai nessuno, e il rincaro scritto sulla pagina dei prezzi non
+        // avverrebbe. Non è configurazione: è metà della decisione commerciale.
+        //
+        // Chi non deve cambiare — i primi 500, l'Ultra, chi è già al rinnovo —
+        // lo decide la funzione pura, che torna «non serve». Qui non c'è nessun
+        // `if` sulle fasce, apposta: le regole stanno in un posto solo e hanno
+        // le loro prove.
+        //
+        // In un `try` suo, come il posto e come il premio: un pagamento già
+        // incassato non si perde per una programmazione. Chi resta senza
+        // programma paga il prezzo scontato più a lungo del dovuto — costa
+        // qualche euro a noi; perdere l'abbonamento costerebbe il cliente.
+        try {
+          if (fasciaComprata) {
+            const { programmaIlRincaro } = await import("@/lib/server/programma-prezzo");
+            const r = await programmaIlRincaro(subscription.id, fasciaComprata);
+            if (r.esito === "fallito") {
+              console.error("[prezzo] rincaro NON programmato", subscription.id, r.motivo);
+            } else if (r.esito === "programmato") {
+              console.log(`[prezzo] rincaro programmato dopo ${r.giri} giri`, subscription.id);
+            }
+          }
+        } catch (e) {
+          console.error("[prezzo] rincaro non programmato", e);
         }
 
         // ── IL PREMIO MATURA QUI (30/7, punto 1) ──

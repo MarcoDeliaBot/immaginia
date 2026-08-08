@@ -19,6 +19,84 @@
 
 ---
 
+## 8 agosto 2026 (quattordicesimo blocco) - blocco 4 chiuso: il rincaro dopo dodici mesi
+
+Dal cliente 501 in poi il Pro costa 7,90 al mese (o 79 all'anno) **per i primi
+dodici mesi**, poi 8,90 (o 89). Sono due prezzi diversi su Stripe, e **Stripe non
+passa dall'uno all'altro da solo**: senza qualcuno che glielo dica, i due prezzi
+di rinnovo non li userebbe mai nessuno e il rincaro scritto sulla pagina dei
+prezzi semplicemente non avverrebbe. Non è configurazione: è metà di una
+decisione commerciale.
+
+### La decisione sta in un file puro, la telefonata a Stripe è a parte
+
+La chiamata a Stripe è dieci righe; la parte in cui si sbaglia è **quali** fasi
+programmare e **per chi**. Quella sta in `passaggio-fascia.ts`, che non parla con
+nessuno: riceve l'ambiente e la fascia comprata, e torna il programma — oppure
+`null`, che vuol dire «questo abbonamento non cambia prezzo mai».
+
+Le tre regole sono tutte «non fare niente», ed è il tipo di regola che si rompe
+senza accorgersene: rompendola non arriva un errore, arriva un rincaro a qualcuno
+che non doveva riceverlo.
+
+1. **I primi 500 non cambiano mai.** «Chi entra a 5,90 lo tiene per sempre» è una
+   promessa contrattuale: programmargli un rincaro sarebbe l'inadempimento che
+   quella frase esclude.
+2. **L'Ultra non cambia mai**, e la pagina lo dice.
+3. **Chi è già al rinnovo è arrivato.**
+
+### ⚠️ Due trappole, e una avrebbe cancellato abbonamenti
+
+**La durata si conta in giri di fatturazione, non in mesi.** Dodici mesi su un
+piano mensile sono dodici fatture; su un annuale sono **una**. Scrivere `12` su
+entrambi darebbe a chi paga l'annuale **dodici anni** al prezzo scontato. È lo
+stesso errore del premio in mesi applicato a una fattura annuale, con un altro
+vestito — due volte nello stesso blocco.
+
+**`end_behavior: "release"` non è un dettaglio.** Il valore predefinito di Stripe,
+quando un programma finisce, è **cancellare l'abbonamento**. Sarebbe il guasto
+peggiore immaginabile: un cliente che paga regolarmente e a cui l'abbonamento
+sparisce da solo. C'è un cancello apposta.
+
+### ⚠️ Questa parte NON è provata contro Stripe vero, ed è scritto nel codice
+
+Su questo computer non ci sono chiavi di Stripe e i prezzi veri non esistono
+ancora. Quello che è scritto segue la forma documentata delle «Subscription
+Schedules», **non** una risposta osservata. Nel file c'è la procedura per
+verificarlo quando i prezzi esisteranno, e va fatta **prima** di accendere i
+pagamenti:
+
+1. In modalità test, comprare un Pro mensile a prezzo pieno.
+2. Verificare che l'abbonamento abbia un programma a due fasi, la prima da
+   dodici giri.
+3. Con un **test clock** spostare l'orologio di tredici mesi e controllare che la
+   tredicesima fattura sia di 8,90 e non di 7,90.
+
+Senza il punto 3 il rincaro resta un'intenzione. È chiesto anche nel prompt per
+CoWork.
+
+### Quello che si può provare, ed è provato
+
+Otto prove sulla funzione pura, tutte collaudate: i primi 500 esclusi, l'Ultra
+escluso, chi è già al rinnovo escluso, dodici giri contro uno, le due fasi nel
+verso giusto, l'ultima fase **senza** durata (una durata lì vorrebbe dire un
+abbonamento che scade da solo), il rifiuto quando il prezzo di rinnovo non è
+configurato, e il controllo positivo — perché senza, tutte le altre passerebbero
+su una funzione che torna sempre `null`, cioè su un rincaro che non avviene mai.
+
+Cinque cancelli nuovi, anche loro collaudati uno per uno.
+
+### Il blocco 4 è chiuso
+
+Il checkout sceglie fra gli otto prezzi · il webhook non elabora due volte lo
+stesso evento · i 500 posti si assegnano uno per uno dal database · il rincaro
+dopo dodici mesi è programmato.
+
+Quello che resta non è codice: sono **i prezzi veri su Stripe**, che vanno creati
+col pannello di Marco, e la prova col test clock che nessuno può fare prima.
+
+---
+
 ## 8 agosto 2026 (tredicesimo blocco) - blocco 4, terza parte: i 500 posti, uno per uno
 
 La correzione al mandato dice: «il posto va assegnato **in modo atomico** alla
