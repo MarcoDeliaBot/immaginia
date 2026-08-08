@@ -2238,4 +2238,13 @@ export const nl: Record<TranslationKey, string> = {
   "toast.errorRetry": "Er is iets misgegaan. Probeer het opnieuw.",
   "bg.photo.remove": "Achtergrondfoto verwijderen",
   "bg.photo.locked": "Ingesteld als achtergrond: blijft achter alles en kan niet worden verplaatst",
+  "pro.periodo.annuale": "Jaarlijks",
+  "pro.periodo.mensile": "Maandelijks",
+  "pro.periodo.regalo": "{mesi} maanden gratis",
+  "pro.prezzo.alMese": "per maand",
+  "pro.prezzo.notaAnnuale": "{totale} € één keer per jaar: {mesi} maanden gratis ten opzichte van maandelijks.",
+  "pro.prezzo.notaMensile": "Elke maand betalen. Met het jaarplan zijn {mesi} maanden gratis.",
+  "pro.beta.pill": "Binnenkort — nog niet te koop",
+  "pro.beta.avviso": "De betaalde abonnementen staan nog niet aan: vandaag kun je niets kopen. Deze prijzen zeggen wat Pro gaat kosten, niet wat het nu kost.",
+  "pro.beta.cta": "Bekijk alle abonnementen",
 };

@@ -2238,4 +2238,13 @@ export const de: Record<TranslationKey, string> = {
   "toast.errorRetry": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
   "bg.photo.remove": "Hintergrundfoto entfernen",
   "bg.photo.locked": "Als Hintergrund gesetzt: bleibt hinter allem und lässt sich nicht verschieben",
+  "pro.periodo.annuale": "Jährlich",
+  "pro.periodo.mensile": "Monatlich",
+  "pro.periodo.regalo": "{mesi} Monate geschenkt",
+  "pro.prezzo.alMese": "pro Monat",
+  "pro.prezzo.notaAnnuale": "{totale} € einmal im Jahr: {mesi} Monate geschenkt gegenüber der monatlichen Zahlung.",
+  "pro.prezzo.notaMensile": "Monatliche Zahlung. Mit dem Jahresplan sind {mesi} Monate geschenkt.",
+  "pro.beta.pill": "Demnächst — noch nicht kaufbar",
+  "pro.beta.avviso": "Die kostenpflichtigen Pläne sind noch nicht aktiv: Heute kann nichts gekauft werden. Diese Preise sagen, was Pro kosten wird, nicht was es jetzt kostet.",
+  "pro.beta.cta": "Alle Pläne ansehen",
 };

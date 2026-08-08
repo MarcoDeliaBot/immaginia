@@ -2238,4 +2238,13 @@ export const uk: Record<TranslationKey, string> = {
   "toast.errorRetry": "Something went wrong. Try again.",
   "bg.photo.remove": "Remove background photo",
   "bg.photo.locked": "Set as background: it stays behind everything and can't be moved",
+  "pro.periodo.annuale": "Yearly",
+  "pro.periodo.mensile": "Monthly",
+  "pro.periodo.regalo": "{mesi} months free",
+  "pro.prezzo.alMese": "per month",
+  "pro.prezzo.notaAnnuale": "Billed {totale} € per year — {mesi} months free compared with monthly.",
+  "pro.prezzo.notaMensile": "Billed every month. With the yearly plan {mesi} months are free.",
+  "pro.beta.pill": "Coming soon — not on sale yet",
+  "pro.beta.avviso": "Paid plans are not switched on yet, so nothing can be bought today. These prices say what Pro will cost, not what it costs now.",
+  "pro.beta.cta": "See all the plans",
 };

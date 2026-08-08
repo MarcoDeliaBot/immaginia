@@ -2238,4 +2238,13 @@ export const pt: Record<TranslationKey, string> = {
   "toast.errorRetry": "Algo correu mal. Tente novamente.",
   "bg.photo.remove": "Remover a foto de fundo",
   "bg.photo.locked": "Definida como fundo: fica atrás de tudo e não pode ser movida",
+  "pro.periodo.annuale": "Anual",
+  "pro.periodo.mensile": "Mensal",
+  "pro.periodo.regalo": "{mesi} meses grátis",
+  "pro.prezzo.alMese": "por mês",
+  "pro.prezzo.notaAnnuale": "Paga-se {totale} € uma vez por ano: {mesi} meses grátis em relação ao mensal.",
+  "pro.prezzo.notaMensile": "Paga-se todos os meses. Com o anual, {mesi} meses são grátis.",
+  "pro.beta.pill": "Em breve — ainda não à venda",
+  "pro.beta.avviso": "Os planos pagos ainda não estão ativos: hoje não se pode comprar nada. Estes preços dizem quanto o Pro vai custar, não quanto custa agora.",
+  "pro.beta.cta": "Ver todos os planos",
 };

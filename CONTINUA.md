@@ -17,6 +17,73 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (diciottesimo blocco) - il paywall vende quello che nomina (blocco L4b)
+
+Marco: «vai con la L4b».
+
+**Cos'era.** La finestra aveva **un pulsante solo**, cablato su
+`periodicita: "mensile"`, sotto un testo che diceva «con l'annuale 2 mesi sono
+in regalo». Nominava un'offerta e poi non la vendeva: chi la voleva doveva
+uscire di li', trovare `/prezzi` e ricominciare. Il commento di allora lo
+sapeva e lo dichiarava — «un pulsante solo non puo' vendere due cose».
+
+**Cos'e' adesso.** La scelta sta dentro la finestra, due linguette vere, con
+l'**annuale preselezionato**: stessa decisione gia' presa su `/prezzi`, e per
+la stessa ragione scritta li' — l'annuale e' il prezzo piu' basso al mese, e
+aprire sul mensile vuol dire mostrare per primo il numero piu' alto. Due
+superfici che vendono la stessa cosa non possono partire da due punti diversi.
+Nove chiavi nuove in **tutti e 32 i dizionari**.
+
+### Due difetti trovati costruendolo, e nessuno dei due era nella richiesta
+
+**(1) Il pulsante portava a un vicolo cieco.** Con
+`PIANI_A_PAGAMENTO_ATTIVI = false` gli otto prezzi su Stripe non esistono
+ancora, quindi il checkout risponde **400 «Prezzo non configurato»** e chi
+premeva «Passa a Pro» riceveva un avviso rosso generico. `/prezzi` questa
+distinzione la faceva gia' da giorni («In arrivo — non ancora acquistabile»):
+la decisione era di Marco, ed era applicata a **una superficie sola**. Adesso,
+a piani spenti, la finestra dice che oggi non si compra e porta ai prezzi.
+
+**(2) Il riquadro del prezzo era scritto a mano in italiano.** «Prezzo di
+lancio invece di… e chi entra adesso lo tiene per sempre» dentro un prodotto in
+trentadue lingue: lo leggeva anche chi ha l'interfaccia in tedesco. Stessa
+famiglia delle date della voce 82, ma sulla superficie che decide un pagamento.
+
+### E la promozione dei primi 500 qui NON si annuncia, di proposito
+
+E' un **conto alla rovescia**, e quanti posti restano lo sa solo il server —
+`/prezzi` lo legge con `postiPromo()`. Una finestra del browser che lo
+indovinasse mostrerebbe un contatore fermo: il modo piu' rapido di perdere chi
+torna dopo un mese. Il prezzo mostrato e' quello del **primo anno**, vero
+sempre; chi e' fra i primi 500 paga **meno** di quanto ha letto, mai di piu'.
+
+### Le asserzioni erano verdi e il pulsante era sbagliato
+
+Diciotto controlli passati, e nello **scatto** la linguetta «Annuale» aveva
+«2 mesi in regalo» che andava a capo dentro la pillola e la sfondava — in
+italiano; in tedesco sarebbe stato peggio. Il vantaggio e' stato incolonnato
+sotto l'etichetta, con una riga vuota anche sul mensile perche' le due
+linguette restino alte uguali. **Nessuna asserzione poteva vederlo**: e' la
+ragione per cui lo scatto va guardato.
+
+### E una prova nata sbagliata, che resta scritta
+
+La prima stesura del controllo sulle lingue diceva «questo browser e' in
+inglese» e leggeva la nota **una volta sola**. Non era vero — Playwright
+eredita la lingua della macchina, che qui e' italiana — quindi misurava
+l'italiano credendo di misurare l'inglese. Adesso legge la stessa nota in due
+lingue e pretende che siano diverse: un confronto non ha bisogno di sapere che
+lingua stia usando la macchina. ⚠️ E confronta **due volte lo stesso periodo**:
+la versione intermedia leggeva la nota del mese e quella dell'anno, che sono
+diverse anche senza traduzione — un verde preso per il motivo sbagliato.
+
+**Verifiche**: typecheck pulito · lint pulito · 51 unitarie dei prezzi verdi ·
+`smoke-modelli-pro` **18 controlli verdi** · tre cancelli nuovi in
+`check-roadmap-consistency` (il periodo si manda, non si cabla; non si vende a
+piani spenti; il riquadro e' tradotto) · roadmap consistency 660/660.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 8 agosto 2026 (diciassettesimo blocco) - la voce 98 chiusa da Marco che la chiedeva per la sesta volta
 
 «Aggiorna la road map, evidenziando cosa puoi fare da solo.»
@@ -177,16 +244,33 @@ contenitori piu' sei riquadri «qui non c'e' niente» passano ai token.
 3. **Il nome dell'area nella testata**, solo sotto i 920px. Con la rotaia chiusa
    nel cassetto, `?area=sistema` da telefono non direbbe dove sei.
 
-### Il ponte, che e' un lavoro a meta' e va detto
+### Il ponte c'e' stato per un'ora, poi Marco ha chiesto di finire
 
-Restano **33 punti** che scrivono colori fissi (`bg-white`, `text-slate-*`) nei
-pannelli-attrezzo: SMTP, recupero, editor pagine, antifrode. Sono moduli lunghi
-e pieni di campi che da qui non posso esercitare, e riscriverli a mano sarebbe
-il modo piu' rapido per rompere qualcosa che nessuna prova puo' vedere. Un blocco
-di CSS traduce quei colori nei token: **non tocca una riga di JSX**, quindi non
-puo' rompere niente, e mette i pannelli vecchi nello stesso mondo dei nuovi in
-tutti e due i temi. Il criterio «nessun colore fisso fuori dai token» e' quindi
-soddisfatto **nel risultato e non nel sorgente**. Il lavoro vero resta da fare.
+La prima stesura di questa fase lasciava **33 punti** con colori fissi nei
+pannelli-attrezzo e un blocco di CSS che li traduceva nei token senza toccare il
+JSX. Marco: «converti anche i 33 punti rimasti». Fatto, e il numero vero era piu'
+grande: **33 erano solo i `bg-white`**; l'inventario completo dava **594
+occorrenze di 90 classi diverse** in 22 file.
+
+Come, e perche' cosi': i token sono stati esposti a Tailwind (`bg-adm-surface`,
+`text-adm-muted`, `border-adm-ok-bordo`), quindi il sorgente adesso nomina il
+RUOLO e non il colore. La corrispondenza non e' letterale ma **semantica**:
+`text-slate-700` e `text-slate-500` erano due grigi per la stessa cosa, e nel
+disegno nuovo la cosa e' una sola. Ridurre i sinonimi e' meta' del lavoro.
+
+⚠️ **Il ponte e' stato tolto**, ed e' la prova che la conversione e' completa: se
+ne fosse rimasto anche un pezzo, il tema scuro avrebbe rimesso fuori i riquadri
+bianchi. Al suo posto restano due regole di base scritte con `:where()`, che pesa
+**zero**: il colore predefinito dei bordi (Tailwind lo prende dal token globale
+del sito, che dentro una console scura sarebbe una riga chiara) e il fondo dei
+campi. Con specificita' zero qualunque classe scritta nel JSX le scavalca senza
+un solo `!important`.
+
+⚠️ **Restano scritti a mano 17 valori, e apposta**: i veli bianchi e neri
+dell'anteprima di un progetto. Sopra una foto il bianco e il nero non dipendono
+dal tema della console, dipendono dalla foto: tradurli in token li farebbe
+sparire proprio dove servono.
+
 
 ### Quattro difetti trovati misurando, non ragionando
 
@@ -571,9 +655,12 @@ addebita la cifra di un'altra fascia. Adesso `prezziDuplicatiIn` se ne accorge.
   abbonamento, che fra l'altro consuma un secondo posto dei 500.
 - **L'assegnazione atomica del posto** fra i primi 500. Oggi il contatore è una
   previsione in cache, non una prenotazione.
-- **Il paywall vende solo il mensile.** Nomina l'annuale nel testo ma ha un
-  pulsante solo. La scelta lì dentro vuole nuove chiavi in 32 dizionari: è una
-  voce a sé, non un dettaglio da infilare qui.
+- ~~**Il paywall vende solo il mensile.**~~ ✅ **Chiuso l'8/8 sera (blocco
+  L4b)**: la scelta è dentro la finestra, con l'annuale preselezionato, e nove
+  chiavi nuove in tutti e 32 i dizionari. Costruendolo sono usciti due difetti
+  vivi che non erano nella richiesta — il pulsante portava a un errore rosso
+  (i piani sono spenti, il checkout risponde 400) e il riquadro del prezzo era
+  scritto a mano in italiano dentro un prodotto in trentadue lingue.
 
 ---
 

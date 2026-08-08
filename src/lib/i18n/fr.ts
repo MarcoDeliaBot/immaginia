@@ -2235,4 +2235,13 @@ export const fr: Record<TranslationKey, string> = {
   "toast.errorRetry": "Une erreur s'est produite. Réessayez.",
   "bg.photo.remove": "Retirer la photo d'arrière-plan",
   "bg.photo.locked": "Définie comme arrière-plan : elle reste derrière tout et ne peut pas être déplacée",
+  "pro.periodo.annuale": "Annuel",
+  "pro.periodo.mensile": "Mensuel",
+  "pro.periodo.regalo": "{mesi} mois offerts",
+  "pro.prezzo.alMese": "par mois",
+  "pro.prezzo.notaAnnuale": "Facturé {totale} € une fois par an : {mesi} mois offerts par rapport au mensuel.",
+  "pro.prezzo.notaMensile": "Facturé chaque mois. Avec l'annuel, {mesi} mois sont offerts.",
+  "pro.beta.pill": "Bientôt — pas encore achetable",
+  "pro.beta.avviso": "Les offres payantes ne sont pas encore actives : aujourd'hui on ne peut rien acheter. Ces prix disent ce que Pro coûtera, pas ce qu'il coûte maintenant.",
+  "pro.beta.cta": "Voir toutes les offres",
 };

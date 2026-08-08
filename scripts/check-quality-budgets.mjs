@@ -1361,6 +1361,13 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // runtime di webpack di **~122 byte su OGNI rotta**, editor compreso
       // (434.105 → 434.227). Non è gratis, è conveniente — e il tetto
       // dell'editor qui sopra NON è stato alzato per farcelo stare.
+      //
+      // ⚠️ 8/8, blocco L4b: **+564 byte** (707.520 → 708.084), e li paga ogni
+      // pagina. Sono le nove chiavi nuove del paywall in `en.ts`, che è il
+      // dizionario sincrono di partenza. Il tetto resta 710.000: **il margine
+      // scende a 1.916 byte**, ed è scritto qui perché la prossima consegna
+      // che tocca `en.ts` lo sappia prima e non dopo. Il posto dove pagarlo
+      // esiste già ed è la voce 32 — restano gruppi da estrarre.
       check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 710_000, " B");
     }
   }

@@ -2439,6 +2439,40 @@ check(
     !/7,90|5,90/.test(soloCodice(modale)),
   "il paywall dice il prezzo, e lo legge dall'unico posto dove e' scritto",
 );
+// ── BLOCCO L4b (8/8): LA FINESTRA VENDE QUELLO CHE NOMINA ──────────────────
+// Aveva UN pulsante solo, cablato su `periodicita: "mensile"`, sotto un testo
+// che diceva «con l'annuale N mesi sono in regalo»: nominava un'offerta e poi
+// non la vendeva. Il periodo cablato e' la forma esatta del difetto, quindi e'
+// la forma esatta che questo controllo vieta.
+check(
+  /periodicita: periodo/.test(soloCodice(modale)) &&
+    !/periodicita: "mensile"/.test(soloCodice(modale)) &&
+    /data-testid="paywall-periodo"/.test(modale),
+  "il paywall manda il periodo SCELTO, non uno cablato",
+);
+// ⚠️ E NON OFFRE DI COMPRARE QUANDO I PIANI SONO SPENTI.
+// Trovato costruendo L4b, non era nella richiesta: con
+// `PIANI_A_PAGAMENTO_ATTIVI = false` gli otto prezzi su Stripe non esistono,
+// il checkout risponde **400 «Prezzo non configurato»** e chi premeva riceveva
+// un avviso rosso generico — un vicolo cieco che non diceva di esserlo.
+// `/prezzi` la distinzione la faceva gia': era applicata a una superficie sola.
+check(
+  modale.includes("PIANI_A_PAGAMENTO_ATTIVI") &&
+    /data-testid="paywall-avviso-beta"/.test(modale) &&
+    /data-testid="paywall-compra"/.test(modale) &&
+    read("e2e/smoke-modelli-pro.mjs").includes("PIANI_A_PAGAMENTO_ATTIVI = true"),
+  "il paywall non vende quando i piani sono spenti, e la prova lo DERIVA dall'interruttore",
+);
+// ⚠️ E NON PARLA ITALIANO A CHI HA SCELTO UN'ALTRA LINGUA.
+// Il riquadro del prezzo era scritto a mano in italiano dentro un prodotto in
+// trentadue lingue: «Prezzo di lancio invece di … — e chi entra adesso lo tiene
+// per sempre» lo leggeva **anche chi ha l'interfaccia in tedesco**. E' la stessa
+// famiglia delle date della voce 82, sulla superficie che decide un pagamento.
+check(
+  !/al mese|in regalo|Prezzo di lancio/.test(soloCodice(modale).replace(/"pro\.[^"]*"/g, "")) &&
+    /t\("pro\.prezzo\.alMese"\)/.test(modale),
+  "il riquadro del prezzo nel paywall e' tradotto, non scritto a mano in italiano",
+);
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
 // su ogni riga non la crede nessuno.
 check(
