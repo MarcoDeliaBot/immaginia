@@ -270,3 +270,58 @@ test("il periodo si calcola in UTC, non nel fuso del server", () => {
   assert.equal(periodoDi(new Date("2026-08-08T23:30:00Z")), "2026-08");
   assert.equal(periodoDi(new Date("2026-01-01T00:00:00Z")), "2026-01");
 });
+
+// ── LE TRANSAZIONI VERE (8/8 sera, richiesta di Marco) ─────────────────────
+
+test("la prenotazione gira dentro una transazione, non a istruzioni sciolte", () => {
+  const g = readFileSync(new URL("../src/lib/server/storage-guard.ts", import.meta.url), "utf8");
+  assert.match(g, /tx\.transaction\(async \(t\)/, "prenota() non apre una transazione");
+  assert.ok(
+    !/compensaGlobale|compensaUtente/.test(g),
+    "le compensazioni non servono piu': se la transazione fallisce, Postgres annulla tutto",
+  );
+});
+
+test("l'ordine dei lock e' globale -> utente, in OGNI transazione", () => {
+  // ⚠️ Due transazioni che prendessero gli stessi lock in ordine diverso si
+  // aspetterebbero a vicenda per sempre. Qui si prova che in ogni blocco che
+  // blocca entrambe le righe, il globale viene per primo.
+  const g = readFileSync(new URL("../src/lib/server/storage-guard.ts", import.meta.url), "utf8");
+  const blocchi = g.split("tx.transaction(");
+  for (const b of blocchi.slice(1)) {
+    const iGlob = b.indexOf("storage_budget");
+    const iUt = b.indexOf("storage_utente");
+    if (iGlob >= 0 && iUt >= 0) {
+      assert.ok(iGlob < iUt, "il lock utente viene prima del globale: abbraccio mortale");
+    }
+  }
+});
+
+test("ogni lock e' un FOR UPDATE, non una lettura qualsiasi", () => {
+  const g = readFileSync(new URL("../src/lib/server/storage-guard.ts", import.meta.url), "utf8");
+  const forUpdate = (g.match(/FOR UPDATE/g) ?? []).length;
+  assert.ok(forUpdate >= 5, `solo ${forUpdate} FOR UPDATE: qualche percorso non prende il lock`);
+});
+
+test("la connessione transazionale e' SEPARATA da quella del resto del prodotto", () => {
+  // Sostituire `db` avrebbe fatto passare ogni query dell'applicazione da un
+  // WebSocket con pool: una modifica al modo in cui il prodotto parla col
+  // database, non una modifica allo storage.
+  const tx = readFileSync(new URL("../src/db/drizzle-tx.ts", import.meta.url), "utf8");
+  assert.match(tx, /drizzle-orm\/neon-serverless/);
+  assert.match(tx, /new Pool\(/);
+  const http = readFileSync(new URL("../src/db/drizzle.ts", import.meta.url), "utf8");
+  assert.match(http, /drizzle-orm\/neon-http/, "la connessione storica e' cambiata");
+});
+
+test("il pool nasce pigro: aprirlo all'import romperebbe il build", () => {
+  const tx = readFileSync(new URL("../src/db/drizzle-tx.ts", import.meta.url), "utf8");
+  const primaDiGetDbTx = tx.slice(0, tx.indexOf("export const getDbTx"));
+  assert.ok(!/new Pool\(/.test(primaDiGetDbTx), "il pool si apre al caricamento del modulo");
+});
+
+test("una prenotazione senza riga di budget CHIUDE, non apre", () => {
+  const g = readFileSync(new URL("../src/lib/server/storage-guard.ts", import.meta.url), "utf8");
+  assert.match(g, /if \(!g\) throw new StorageBloccato/,
+    "senza la riga del tetto la scrittura passerebbe");
+});

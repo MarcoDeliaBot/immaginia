@@ -6,38 +6,42 @@
 // contatore si apriva da solo quando il database cadeva. Da qui in avanti
 // nessuno chiama `storage.put` direttamente: si passa da `scriviConTetto`.
 //
-// ── ⚠️ IL VINCOLO CHE HA DECISO L'ARCHITETTURA ──
-// Il progetto usa il driver **HTTP** di Neon (`drizzle-orm/neon-http`), che
-// **non ha transazioni interattive**: non si puo' fare
-// `BEGIN … SELECT FOR UPDATE … COMMIT` su piu' andate e ritorni. Il disegno
-// approvato le presupponeva.
+// ── ⚠️ TRANSAZIONI VERE, DALL'8/8 SERA ──
+// La prima stesura usava check-and-increment in una istruzione, perche' il
+// driver HTTP di Neon non ha transazioni interattive. Funzionava sul singolo
+// contatore, ma due contatori erano due istruzioni: se il processo moriva in
+// mezzo, il globale restava alto. Marco ha chiesto le transazioni vere.
 //
-// La sostituzione, e perche' e' corretta lo stesso:
+// Adesso c'e' `dbTx` (`db/drizzle-tx.ts`), una connessione WebSocket con pool
+// che le supporta, **accanto** a `db` e non al posto suo: il resto del prodotto
+// continua a parlare in HTTP.
 //
-//   **check-and-increment in UNA sola istruzione.**
+// ── ⚠️ L'ORDINE DEI LOCK E' FISSO, E NON SI DISCUTE ──
 //
-//     UPDATE storage_budget SET byte_prenotati = byte_prenotati + :delta
-//      WHERE id='globale' AND byte_confermati + byte_prenotati + :delta <= :tetto
+//     storage_budget → storage_utente → storage_reservation → user_file
 //
-//   Una `UPDATE` prende il lock di riga e — sotto `READ COMMITTED` — **rivaluta
-//   la condizione dopo averlo ottenuto**. Due richieste simultanee: la seconda
-//   aspetta, poi ricontrolla sul valore NUOVO. Se non ci sta piu', tocca zero
-//   righe. E' la stessa garanzia del `FOR UPDATE`, ottenuta senza transazione.
+// **Ogni** transazione lo segue: prenotazione, conferma, annullamento,
+// raccoglitore. Due transazioni che prendessero gli stessi lock in ordine
+// diverso si aspetterebbero a vicenda per sempre. Il globale per primo non e'
+// una preferenza: e' l'unica riga che tutti toccano, quindi e' il punto di
+// serializzazione — e serializzare li' e' cio' che rende impossibile a due
+// utenti diversi di sfondare insieme il tetto.
 //
-// ── ⚠️ COSA NON E' GARANTITO, E VA DETTO ──
-// I contatori sono due righe in due tabelle, quindi due istruzioni. Se il
-// processo muore fra la prima e la seconda, il contatore globale resta
-// incrementato di troppo. **E' voluto che l'errore vada in quella direzione**:
-// un contatore alto chiude le scritture, uno basso le apre. La riconciliazione
-// lo corregge; nel frattempo si sbaglia verso il chiuso.
-// Il rimedio definitivo e' passare a `drizzle-orm/neon-serverless` con `Pool`,
-// che le transazioni le ha. E' un compito successivo, non questo commit.
+// ── PERCHE' `FOR UPDATE` BASTA, SENZA `SERIALIZABLE` ──
+// Sotto `READ COMMITTED`, quando un `SELECT … FOR UPDATE` si mette in coda e
+// poi ottiene il lock, Postgres **rilegge la versione appena confermata** della
+// riga. La seconda transazione vede quindi la prenotazione della prima e
+// decide sul totale vero. `SERIALIZABLE` eviterebbe la coda ma imporrebbe un
+// ciclo di ripetizione su ogni percorso di scrittura: basta uno che lo sbaglia
+// e il difetto torna, silenzioso.
+//
 // ─────────────────────────────────────────────────────────────────────────────
 import { createHash } from "node:crypto";
 
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { getDbTx } from "@/db/drizzle-tx";
 import { getStorage } from "@/lib/storage";
 import { rowsOf } from "@/lib/server/sql-rows";
 import {
@@ -102,178 +106,218 @@ const prenota = async (opts: {
   quotaUtente: number;
   chi: Richiedente;
 }): Promise<Prenotazione> => {
-  await allineaPeriodo();
   const delta = deltaDaPrenotare(opts.peso);
+  const tx = await getDbTx();
 
-  // (1) GLOBALE — sempre per primo. Byte e Class A insieme, una sola istruzione.
-  const g = await db.execute(sql`
-    UPDATE "storage_budget"
-       SET "byte_prenotati"  = "byte_prenotati" + ${delta},
-           "class_a_periodo" = "class_a_periodo" + 1
-     WHERE "id" = 'globale'
-       AND "scritture_bloccate" = false
-       AND "byte_confermati" + "byte_prenotati" + ${delta} <= ${TETTI.BYTE_GLOBALE}
-       AND "class_a_periodo" + 1 <= ${tettoClassA(opts.chi)}
-    RETURNING "id"
-  `);
-  if (rowsOf(g).length === 0) {
-    // Si chiede PERCHE' ha rifiutato, per poterlo dire a chi scrive.
-    const stato = rowsOf(
-      await db.execute(sql`
-        SELECT "scritture_bloccate", "byte_confermati", "byte_prenotati", "class_a_periodo"
+  return tx.transaction(async (t) => {
+    // (1) LOCK GLOBALE, SEMPRE PER PRIMO. Qui la seconda transazione si ferma.
+    const g = rowsOf(
+      await t.execute(sql`
+        SELECT "byte_confermati","byte_prenotati","class_a_periodo","periodo","scritture_bloccate"
           FROM "storage_budget" WHERE "id" = 'globale'
+          FOR UPDATE
       `),
     )[0];
+    // ⚠️ Nessuna riga = migrazione non eseguita. Si CHIUDE: un tetto che non
+    // esiste non e' un tetto aperto, e' un tetto rotto.
+    if (!g) throw new StorageBloccato("bloccato", "Il tetto dello storage non e' inizializzato.");
+
+    // Il periodo si allinea DENTRO la transazione, sul lock gia' preso: se lo
+    // facesse fuori, due richieste a cavallo del cambio potrebbero azzerare
+    // due volte e regalare un milione di operazioni.
+    let classA = Number(g.class_a_periodo ?? 0);
+    if (String(g.periodo ?? "") !== periodo()) {
+      await t.execute(sql`
+        UPDATE "storage_budget"
+           SET "class_a_periodo" = 0, "class_b_periodo" = 0, "periodo" = ${periodo()}
+         WHERE "id" = 'globale'
+      `);
+      classA = 0;
+    }
+
+    // (2) LOCK UTENTE, dopo il globale. La riga si crea se manca.
+    await t.execute(sql`
+      INSERT INTO "storage_utente" ("user_id") VALUES (${opts.userId})
+      ON CONFLICT ("user_id") DO NOTHING
+    `);
+    const u = rowsOf(
+      await t.execute(sql`
+        SELECT "byte_confermati","byte_prenotati" FROM "storage_utente"
+         WHERE "user_id" = ${opts.userId} FOR UPDATE
+      `),
+    )[0];
+
+    // (3) I CONTROLLI, sui valori appena bloccati.
     const esito = controllaTetti({
-      scrittureBloccate: Boolean(stato?.scritture_bloccate ?? true),
+      scrittureBloccate: Boolean(g.scritture_bloccate ?? true),
       globale: {
-        byteConfermati: Number(stato?.byte_confermati ?? 0),
-        bytePrenotati: Number(stato?.byte_prenotati ?? 0),
+        byteConfermati: Number(g.byte_confermati ?? 0),
+        bytePrenotati: Number(g.byte_prenotati ?? 0),
       },
-      utente: { byteConfermati: 0, bytePrenotati: 0 },
-      quotaUtente: Number.MAX_SAFE_INTEGER,
+      utente: {
+        byteConfermati: Number(u?.byte_confermati ?? 0),
+        bytePrenotati: Number(u?.byte_prenotati ?? 0),
+      },
+      quotaUtente: opts.quotaUtente,
       delta,
-      classAUsate: Number(stato?.class_a_periodo ?? 0),
+      classAUsate: classA,
       chi: opts.chi,
     });
-    throw new StorageBloccato(
-      esito.ok ? "bloccato" : esito.motivo,
-      "Lo spazio non e' disponibile in questo momento.",
-    );
-  }
+    if (!esito.ok) {
+      throw new StorageBloccato(
+        esito.motivo,
+        esito.motivo === "utente"
+          ? "Hai finito lo spazio del tuo piano."
+          : "Lo spazio non e' disponibile in questo momento.",
+      );
+    }
 
-  // (2) UTENTE — la riga si crea se manca, poi lo stesso schema.
-  await db.execute(sql`
-    INSERT INTO "storage_utente" ("user_id") VALUES (${opts.userId})
-    ON CONFLICT ("user_id") DO NOTHING
-  `);
-  const u = await db.execute(sql`
-    UPDATE "storage_utente"
-       SET "byte_prenotati" = "byte_prenotati" + ${delta}
-     WHERE "user_id" = ${opts.userId}
-       AND "byte_confermati" + "byte_prenotati" + ${delta} <= ${opts.quotaUtente}
-    RETURNING "user_id"
-  `);
-  if (rowsOf(u).length === 0) {
-    await compensaGlobale(delta);
-    throw new StorageBloccato("utente", "Hai finito lo spazio del tuo piano.");
-  }
-
-  // (3) LA RIGA. L'indice unico parziale fa fallire la seconda di due
-  //     richieste simultanee sulla stessa chiave: e' voluto.
-  try {
-    const r = await db.execute(sql`
-      INSERT INTO "storage_reservation"
-        ("chiave","user_id","peso_atteso","peso_precedente","delta_prenotato",
-         "sha256_atteso","stato","scade_il")
-      VALUES (${opts.chiave}, ${opts.userId}, ${opts.peso}, 0, ${delta},
-              ${opts.sha256}, 'prenotato', now() + interval '15 minutes')
-      RETURNING "id"
+    // (4) PRENOTA: byte, operazione e riga, tutto dentro la stessa transazione.
+    //     O ci sono tutti e tre, o non c'e' nessuno.
+    await t.execute(sql`
+      UPDATE "storage_budget"
+         SET "byte_prenotati" = "byte_prenotati" + ${delta},
+             "class_a_periodo" = "class_a_periodo" + 1
+       WHERE "id" = 'globale'
     `);
-    const id = String(rowsOf(r)[0]?.id ?? "");
+    await t.execute(sql`
+      UPDATE "storage_utente" SET "byte_prenotati" = "byte_prenotati" + ${delta}
+       WHERE "user_id" = ${opts.userId}
+    `);
+    const r = rowsOf(
+      await t.execute(sql`
+        INSERT INTO "storage_reservation"
+          ("chiave","user_id","peso_atteso","peso_precedente","delta_prenotato",
+           "sha256_atteso","stato","scade_il")
+        VALUES (${opts.chiave}, ${opts.userId}, ${opts.peso}, 0, ${delta},
+                ${opts.sha256}, 'prenotato', now() + interval '15 minutes')
+        RETURNING "id"
+      `),
+    )[0];
+    const id = String(r?.id ?? "");
+    // ⚠️ Se l'indice unico parziale ha fatto fallire l'INSERT (due richieste
+    // simultanee sulla stessa chiave), l'eccezione risale e la transazione si
+    // annulla INTERA: contatori compresi. Nessuna compensazione da scrivere.
     if (!id) throw new Error("prenotazione senza id");
-    return { id, chiave: opts.chiave, userId: opts.userId, pesoAtteso: opts.peso, delta, sha256: opts.sha256 };
-  } catch (e) {
-    await compensaUtente(opts.userId, delta);
-    await compensaGlobale(delta);
-    throw e;
-  }
+
+    return {
+      id, chiave: opts.chiave, userId: opts.userId,
+      pesoAtteso: opts.peso, delta, sha256: opts.sha256,
+    };
+  });
 };
-
-/** ⚠️ Si restituiscono i BYTE, mai la Class A: quella e' gia' partita. */
-const compensaGlobale = (delta: number) =>
-  db.execute(sql`
-    UPDATE "storage_budget" SET "byte_prenotati" = "byte_prenotati" - ${delta}
-     WHERE "id" = 'globale' AND "byte_prenotati" >= ${delta}
-  `);
-
-const compensaUtente = (userId: string, delta: number) =>
-  db.execute(sql`
-    UPDATE "storage_utente" SET "byte_prenotati" = "byte_prenotati" - ${delta}
-     WHERE "user_id" = ${userId} AND "byte_prenotati" >= ${delta}
-  `);
 
 // ── CONFERMA / ANNULLAMENTO ────────────────────────────────────────────────
+//
+// ⚠️ Stesso ordine di lock della prenotazione: globale → utente → prenotazione
+// → user_file. E tutto si legge dalla RIGA, mai dal chiamante: un `delta`
+// passato da fuori e sbagliato corromperebbe il totale in silenzio.
 
-/**
- * ⚠️ Legge TUTTO dalla riga di prenotazione. Nessun valore del chiamante entra
- * nei contatori: un `delta` sbagliato passato da fuori corromperebbe il totale
- * in silenzio.
- */
 const conferma = async (reservationId: string, etag: string | null) => {
-  const r = rowsOf(
-    await db.execute(sql`
-      SELECT "chiave","user_id","peso_atteso","delta_prenotato","sha256_atteso","stato"
-        FROM "storage_reservation" WHERE "id" = ${reservationId}::uuid
-    `),
-  )[0];
-  if (!r || (r.stato !== "prenotato" && r.stato !== "ambiguo")) return;
+  const tx = await getDbTx();
+  await tx.transaction(async (t) => {
+    await t.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`);
 
-  const chiave = String(r.chiave);
-  const userId = String(r.user_id);
-  const peso = Number(r.peso_atteso);
-  const delta = Number(r.delta_prenotato);
+    const r = rowsOf(
+      await t.execute(sql`
+        SELECT "chiave","user_id","peso_atteso","delta_prenotato","sha256_atteso","stato"
+          FROM "storage_reservation" WHERE "id" = ${reservationId}::uuid FOR UPDATE
+      `),
+    )[0];
+    // ⚠️ La guardia sull'ID: una conferma tardiva non deve poter toccare una
+    // prenotazione SUCCESSIVA sulla stessa chiave. Se lo stato non e' piu'
+    // quello atteso, qualcun altro l'ha gia' risolta: si esce senza toccare
+    // nessun contatore.
+    if (!r || (r.stato !== "prenotato" && r.stato !== "ambiguo")) return;
 
-  // ⚠️ LA PROPRIETA' NON CAMBIA MAI. Una chiave gia' confermata di un altro
-  // utente non si sovrascrive: si rifiuta e si urla.
-  const esistente = rowsOf(
-    await db.execute(sql`SELECT "userId" FROM "user_file" WHERE "chiave" = ${chiave}`),
-  )[0];
-  if (esistente && String(esistente.userId) !== userId) {
-    await db.execute(sql`
-      UPDATE "storage_reservation" SET "stato" = 'ambiguo' WHERE "id" = ${reservationId}::uuid
+    const chiave = String(r.chiave);
+    const userId = String(r.user_id);
+    const peso = Number(r.peso_atteso);
+    const delta = Number(r.delta_prenotato);
+
+    await t.execute(sql`SELECT 1 FROM "storage_utente" WHERE "user_id" = ${userId} FOR UPDATE`);
+
+    // ⚠️ LA PROPRIETA' NON CAMBIA MAI: una chiave confermata di un altro utente
+    // non si sovrascrive. Si annulla la transazione e si urla.
+    const esistente = rowsOf(
+      await t.execute(sql`SELECT "userId" FROM "user_file" WHERE "chiave" = ${chiave} FOR UPDATE`),
+    )[0];
+    if (esistente && String(esistente.userId) !== userId) {
+      throw new StorageBloccato(
+        "contatore",
+        `Conflitto di proprieta' sulla chiave ${chiave}: appartiene a un altro utente.`,
+      );
+    }
+
+    await t.execute(sql`
+      UPDATE "storage_reservation" SET "stato" = 'confermato' WHERE "id" = ${reservationId}::uuid
     `);
-    throw new StorageBloccato(
-      "contatore",
-      `Conflitto di proprieta' sulla chiave ${chiave}: appartiene a un altro utente.`,
-    );
-  }
-
-  await db.execute(sql`
-    UPDATE "storage_reservation" SET "stato" = 'confermato'
-     WHERE "id" = ${reservationId}::uuid AND "stato" IN ('prenotato','ambiguo')
-  `);
-  await db.execute(sql`
-    INSERT INTO "user_file" ("chiave","userId","peso","etag","sha256")
-    VALUES (${chiave}, ${userId}, ${peso}, ${etag}, ${String(r.sha256_atteso)})
-    ON CONFLICT ("chiave") DO UPDATE
-       SET "peso" = EXCLUDED."peso", "etag" = EXCLUDED."etag", "sha256" = EXCLUDED."sha256"
-     WHERE "user_file"."userId" = EXCLUDED."userId"
-  `);
-  await db.execute(sql`
-    UPDATE "storage_budget"
-       SET "byte_prenotati" = "byte_prenotati" - ${delta},
-           "byte_confermati" = "byte_confermati" + ${peso}
-     WHERE "id" = 'globale' AND "byte_prenotati" >= ${delta}
-  `);
-  await db.execute(sql`
-    UPDATE "storage_utente"
-       SET "byte_prenotati" = "byte_prenotati" - ${delta},
-           "byte_confermati" = "byte_confermati" + ${peso}
-     WHERE "user_id" = ${userId} AND "byte_prenotati" >= ${delta}
-  `);
+    await t.execute(sql`
+      INSERT INTO "user_file" ("chiave","userId","peso","etag","sha256")
+      VALUES (${chiave}, ${userId}, ${peso}, ${etag}, ${String(r.sha256_atteso)})
+      ON CONFLICT ("chiave") DO UPDATE
+         SET "peso" = EXCLUDED."peso", "etag" = EXCLUDED."etag", "sha256" = EXCLUDED."sha256"
+       WHERE "user_file"."userId" = EXCLUDED."userId"
+    `);
+    await t.execute(sql`
+      UPDATE "storage_budget"
+         SET "byte_prenotati" = "byte_prenotati" - ${delta},
+             "byte_confermati" = "byte_confermati" + ${peso}
+       WHERE "id" = 'globale'
+    `);
+    // ⚠️ `class_a_periodo` NON si tocca: l'operazione e' gia' partita verso R2
+    // e Cloudflare puo' averla contata comunque. Byte e operazioni hanno cicli
+    // di vita distinti.
+    await t.execute(sql`
+      UPDATE "storage_utente"
+         SET "byte_prenotati" = "byte_prenotati" - ${delta},
+             "byte_confermati" = "byte_confermati" + ${peso}
+       WHERE "user_id" = ${userId}
+    `);
+  });
 };
 
-/** Solo per il fallimento CERTO: la richiesta non e' mai partita. */
+/**
+ * Solo per il fallimento CERTO: la richiesta non e' mai partita.
+ * ⚠️ `inviata_il IS NULL` e' la condizione che lo garantisce, ed e' nella
+ * `WHERE`: se la riga e' cambiata sotto, l'UPDATE tocca zero righe ed esce.
+ */
 const annulla = async (reservationId: string) => {
-  const r = rowsOf(
-    await db.execute(sql`
-      UPDATE "storage_reservation" SET "stato" = 'annullato'
-       WHERE "id" = ${reservationId}::uuid AND "stato" = 'prenotato' AND "inviata_il" IS NULL
-      RETURNING "user_id","delta_prenotato"
-    `),
-  )[0];
-  if (!r) return; // gia' risolta da qualcun altro: non si tocca niente
-  await compensaUtente(String(r.user_id), Number(r.delta_prenotato));
-  await compensaGlobale(Number(r.delta_prenotato));
+  const tx = await getDbTx();
+  await tx.transaction(async (t) => {
+    await t.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`);
+    const r = rowsOf(
+      await t.execute(sql`
+        SELECT "user_id","delta_prenotato" FROM "storage_reservation"
+         WHERE "id" = ${reservationId}::uuid AND "stato" = 'prenotato' AND "inviata_il" IS NULL
+         FOR UPDATE
+      `),
+    )[0];
+    if (!r) return;
+    const userId = String(r.user_id);
+    const delta = Number(r.delta_prenotato);
+    await t.execute(sql`SELECT 1 FROM "storage_utente" WHERE "user_id" = ${userId} FOR UPDATE`);
+    await t.execute(sql`
+      UPDATE "storage_reservation" SET "stato" = 'annullato' WHERE "id" = ${reservationId}::uuid
+    `);
+    await t.execute(sql`
+      UPDATE "storage_budget" SET "byte_prenotati" = "byte_prenotati" - ${delta} WHERE "id" = 'globale'
+    `);
+    await t.execute(sql`
+      UPDATE "storage_utente" SET "byte_prenotati" = "byte_prenotati" - ${delta}
+       WHERE "user_id" = ${userId}
+    `);
+  });
 };
 
 /** Esito dubbio: i byte RESTANO prenotati. Nessun automatismo li libera. */
-const marcaAmbigua = (reservationId: string) =>
-  db.execute(sql`
+const marcaAmbigua = async (reservationId: string) => {
+  const tx = await getDbTx();
+  await tx.execute(sql`
     UPDATE "storage_reservation" SET "stato" = 'ambiguo'
      WHERE "id" = ${reservationId}::uuid AND "stato" = 'prenotato'
   `);
+};
 
 // ── LA PORTA ───────────────────────────────────────────────────────────────
 
