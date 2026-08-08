@@ -8,6 +8,7 @@
 // Il nome file include l'estensione (es. <id>.jpg) → così la route conosce il
 // content-type senza doverlo dedurre. La chiave su R2 è `thumbs/<file>`.
 // ─────────────────────────────────────────────────────────────────────────────
+import { prenotaLettura } from "@/lib/server/storage-guard";
 import { getStorage } from "@/lib/storage";
 
 const CACHE =
@@ -37,6 +38,27 @@ export async function GET(
     // fallback base64 nel DB per i progetti vecchi).
     return new Response("not-configured", { status: 404 });
   }
+  // ⚠️ ANCHE QUESTA LETTURA SI CONTA (8/8). Prima no, ed era il buco piu' grosso
+  // del contatore Class B: le miniature sono il percorso piu' battuto del
+  // prodotto, quindi il tetto sorvegliava una frazione delle letture vere e
+  // dichiarava di sorvegliarle tutte. Un metro che misura il pezzo sbagliato e'
+  // peggio di nessun metro, perche' ci si crede.
+  //
+  // ⚠️ Il costo di contarle e' vicino a zero: `prenotaLettura` prende un BLOCCO
+  // di operazioni per volta, quindi tocca Postgres una volta ogni cento letture
+  // e non una per lettura. E la cache dell'edge (trenta giorni) fa si' che qui
+  // arrivino solo i buchi di cache, non tutte le visite.
+  try {
+    await prenotaLettura("utente");
+  } catch {
+    // Tetto pieno: si dice «torna piu' tardi», non «non esiste». Un 404
+    // insegnerebbe alla cache e ai client che la miniatura non c'e'.
+    return new Response("read-budget", {
+      status: 503,
+      headers: { "retry-after": "600", "cache-control": "no-store" },
+    });
+  }
+
   try {
     const bytes = await storage.get(`thumbs/${file}`);
     if (!bytes) return new Response("not-found", { status: 404 });

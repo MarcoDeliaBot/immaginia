@@ -164,7 +164,9 @@ export const runStorageSelfTest = async (): Promise<{
   // invece dell'oggetto vero, un testo fisso non lo farebbe notare.
   const atteso = `immaginia selftest ${Date.now()}`;
   try {
-    await storage.put(CHIAVE_PROVA, atteso, { contentType: "text/plain", cacheControl: "no-store" });
+    // ⚠️ Dalla porticina: rispetta le scritture bloccate e conta l'operazione.
+    const { scriviSonda } = await import("@/lib/server/storage-guard");
+    await scriviSonda(CHIAVE_PROVA, atteso);
   } catch (errore) {
     return esito(classifyStorageError(errore), errore);
   }

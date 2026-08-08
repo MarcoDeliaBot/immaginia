@@ -32,6 +32,10 @@ import { db } from "@/db/drizzle";
 import { getStorage } from "@/lib/storage";
 import { findInlineImages, inlineMime, replaceInlineImages } from "@/lib/inline-assets";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { spazioDelPiano } from "@/features/storage/quota";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
+import { chiaveAsset } from "@/features/storage/prenotazione-logica";
+import { scriviConTetto } from "@/lib/server/storage-guard";
 
 export interface SweepReport {
   /** Quanti progetti contengono ancora immagini in linea. */
@@ -53,9 +57,27 @@ export interface SweepReport {
 interface Riga {
   id: string;
   name: string;
+  /** Il proprietario. ⚠️ Serve dall'8/8: i byte spostati contano sulla SUA quota. */
+  userId: string;
   peso: number;
   json: string;
 }
+
+/**
+ * La quota di una persona, chiesta una volta sola per corsa.
+ *
+ * ⚠️ Senza la memoria, una bonifica su mille progetti risolverebbe il piano
+ * (che legge l'abbonamento) per **ogni singola immagine**: centinaia di query
+ * identiche per una risposta che non cambia dentro la stessa corsa.
+ */
+const quoteViste = new Map<string, number>();
+const quotaDi = async (userId: string): Promise<number> => {
+  const gia = quoteViste.get(userId);
+  if (gia !== undefined) return gia;
+  const q = spazioDelPiano(await pianoPerLeQuote(userId));
+  quoteViste.set(userId, q);
+  return q;
+};
 
 /**
  * Passa i progetti e sposta le immagini in linea su storage.
@@ -80,12 +102,17 @@ export const runOffloadSweep = async ({
   };
   if (!report.storagePronto) return report;
 
+  // ⚠️ La memoria delle quote vale DENTRO una corsa, non fra una corsa e
+  // l'altra: il processo su Vercel resta caldo, e senza questa riga un
+  // passaggio a Pro non verrebbe visto fino al riavvio.
+  quoteViste.clear();
+
   // Solo i progetti che HANNO del base64: chiedere gli altri sarebbe traffico
   // speso per ridurre il traffico. E i più pesanti per primi, così una passata
   // corta prende comunque il grosso.
   const righe = rowsOf<Riga>(
     await db.execute(sql`
-      select id, name, length(json) as peso, json
+      select id, name, "userId", length(json) as peso, json
         from project
        where json like '%data:image/%'
        order by length(json) desc
@@ -117,16 +144,33 @@ export const runOffloadSweep = async ({
       // venti pagine diventa un file solo, e rilanciare la bonifica non duplica
       // niente — è ripetibile senza danni.
       const impronta = createHash("sha256").update(bytes).digest("hex").slice(0, 32);
-      const key = `assets/${riga.id}/${impronta}.${ext}`;
+      const key = chiaveAsset(riga.id, impronta, ext);
       if (!scrivi) {
         // A vuoto si simula il link, per misurare il peso finale senza caricare.
         mappa[dataUrl] = `${storage.publicUrl(key)}`;
         continue;
       }
       try {
-        const stored = await storage.put(key, bytes, {
+        // ⚠️ DALL'8/8 SERA PASSA DAL TETTO, e prima no.
+        // Questa era la falla piu' grossa rimasta: una POST che un
+        // amministratore lancia dal pannello con `?limite=` fino a mille
+        // progetti, che scriveva byte veri su R2 **saltando ogni controllo** —
+        // non contava le operazioni, non contava i byte, e soprattutto non
+        // guardava `scritture_bloccate`. Cioe' poteva riempire il bucket
+        // proprio mentre il tetto dichiarava le scritture chiuse, e la
+        // riconciliazione avrebbe poi certificato come «misurato» un totale
+        // preso mentre qualcuno scriveva.
+        //
+        // I byte sono del proprietario del progetto e contano sulla SUA quota:
+        // se ha finito lo spazio l'immagine resta in linea, che e' esattamente
+        // il comportamento gia' previsto per un caricamento fallito.
+        const stored = await scriviConTetto({
+          chiave: key,
+          userId: riga.userId,
+          dati: bytes,
           contentType: mime,
-          cacheControl: "public, max-age=31536000, immutable",
+          quotaUtente: await quotaDi(riga.userId),
+          chi: "sistema",
         });
         mappa[dataUrl] = stored.url;
       } catch (e) {

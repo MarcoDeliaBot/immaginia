@@ -197,6 +197,16 @@ export const potaCestino = async (
         // ── 2. POI IL DATABASE, TUTTO INSIEME ──
         const design = sql`SELECT "id" FROM "public_design" WHERE "projectId" = ${id}`;
         const istruzioni = [
+          // ── LO ZERO: IL LOCK GLOBALE, PRIMA DI TUTTO (8/8) ──
+          // ⚠️ Non serve a questa potatura, serve a NON far litigare questa
+          // transazione con quelle del tetto. La regola di tutto il sistema e'
+          // che la riga globale si blocca per prima; il decremento piu' sotto
+          // tocca `user_file` e `storage_utente` in un ordine suo, e senza
+          // questo lock due transazioni potrebbero aspettarsi a vicenda per
+          // sempre. Bloccando qui, nessun'altra puo' essere dentro questa
+          // regione insieme a noi: la riga globale e' il punto in cui tutto si
+          // mette in fila.
+          db.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`),
           // livello 4
           db.execute(sql`
             DELETE FROM "comment_report" WHERE "commentId" IN (
@@ -225,13 +235,45 @@ export const potaCestino = async (
           // virgolette a mano vorrebbe dire mettere dentro una query dei dati
           // presi dal database: qui restano PARAMETRI, che e' l'unica forma che
           // non si puo' far scappare.
+          // ⚠️ E IL CONTATORE SCENDE NELLA STESSA ISTRUZIONE (8/8).
+          // Prima qui c'era la sola DELETE, e `byte_confermati` non scendeva
+          // mai: dopo qualche mese il tetto si sarebbe chiuso su un bucket
+          // mezzo vuoto, rifiutando ogni scrittura senza un solo byte vero
+          // dietro. Le due cose devono stare insieme, o esiste lo stato «riga
+          // tolta, contatore no» — che nessuno correggerebbe piu'.
+          //
+          // La DELETE e' il PERMESSO di sottrarre: se le righe sono gia'
+          // sparite, `tolte` e' vuoto e le somme valgono zero. Rilanciare la
+          // potatura non scala due volte.
+          //
+          // ⚠️ `giu_utente` non e' referenziata dalla query finale e va bene:
+          // in PostgreSQL una CTE che modifica dati viene eseguita **una volta
+          // e per intero**, che il risultato venga letto o no.
           ...(f.chiavi.length
             ? [
                 db.execute(sql`
-                  DELETE FROM "user_file" WHERE "chiave" IN (${sql.join(
-                    f.chiavi.map((c) => sql`${c}`),
-                    sql`, `,
-                  )})
+                  WITH "tolte" AS (
+                    DELETE FROM "user_file" WHERE "chiave" IN (${sql.join(
+                      f.chiavi.map((c) => sql`${c}`),
+                      sql`, `,
+                    )})
+                    RETURNING "userId", "peso"
+                  ), "per_utente" AS (
+                    SELECT "userId", SUM("peso")::bigint AS "quanto"
+                      FROM "tolte" GROUP BY "userId"
+                  ), "giu_utente" AS (
+                    UPDATE "storage_utente" u
+                       SET "byte_confermati" = GREATEST(0, u."byte_confermati" - p."quanto")
+                      FROM "per_utente" p
+                     WHERE u."user_id" = p."userId"
+                    RETURNING 1
+                  )
+                  UPDATE "storage_budget"
+                     SET "byte_confermati" = GREATEST(
+                           0,
+                           "byte_confermati" - COALESCE((SELECT SUM("quanto") FROM "per_utente"), 0)
+                         )
+                   WHERE "id" = 'globale'
                 `),
               ]
             : []),

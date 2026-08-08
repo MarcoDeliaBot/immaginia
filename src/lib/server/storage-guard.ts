@@ -324,6 +324,79 @@ const marcaAmbigua = async (reservationId: string) => {
   `);
 };
 
+// ── L'USCITA ───────────────────────────────────────────────────────────────
+//
+// ⚠️ QUESTA E' L'UNICA FUNZIONE CHE FA SCENDERE `byte_confermati`, e prima
+// dell'8/8 sera non esisteva: si cancellavano gli oggetti da R2 e le righe da
+// `user_file`, ma il contatore saliva soltanto. Il difetto non produce addebiti
+// — va verso il chiuso — ma **spegne il prodotto in silenzio**: dopo qualche
+// mese il tetto si chiude su un bucket mezzo vuoto e ogni scrittura viene
+// rifiutata con motivo «globale» senza che dietro ci sia un solo byte vero.
+//
+// ── L'ORDINE, CHE NON E' UN DETTAGLIO ──
+// Chi chiama deve aver GIA' cancellato l'oggetto da R2 **prima** di chiamare
+// qui. Se si liberassero i byte e poi la cancellazione fallisse, avremmo
+// dichiarato libero uno spazio che continuiamo a pagare. Al contrario — oggetto
+// sparito e riga ancora viva — si spreca un po' di quota e si vede subito.
+// ⚠️ Su R2 `DeleteObject` **non e' fatturato** (verificato sulla
+// documentazione Cloudflare l'8/8): cancellare non consuma nessun budget.
+
+/**
+ * Toglie la riga e fa scendere i contatori, in una transazione sola.
+ * Torna `true` se c'era davvero qualcosa da togliere.
+ *
+ * ⚠️ **Idempotente**: la riga di `user_file` E' il permesso di decrementare. Se
+ * la DELETE non tocca niente — perche' qualcuno e' passato prima — non si
+ * sottrae niente. Chiamarla due volte sulla stessa chiave non scala due volte.
+ */
+export const dimenticaConTetto = async (chiave: string): Promise<boolean> => {
+  const tx = await getDbTx();
+  return tx.transaction(async (t) => {
+    // Stesso ordine dei lock di tutto il resto: globale → utente → user_file.
+    await t.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`);
+
+    const f = rowsOf(
+      await t.execute(sql`
+        SELECT "userId","peso" FROM "user_file" WHERE "chiave" = ${chiave} FOR UPDATE
+      `),
+    )[0];
+    if (!f) return false;
+
+    const userId = String(f.userId);
+    const peso = Math.max(0, Number(f.peso ?? 0));
+    await t.execute(sql`SELECT 1 FROM "storage_utente" WHERE "user_id" = ${userId} FOR UPDATE`);
+
+    const tolte = rowsOf(
+      await t.execute(sql`
+        DELETE FROM "user_file" WHERE "chiave" = ${chiave} RETURNING "chiave"
+      `),
+    );
+    // Se non ha tolto niente, un'altra transazione e' arrivata prima: si esce
+    // senza sottrarre. E' la stessa guardia della conferma, dalla parte opposta.
+    if (!tolte.length) return false;
+
+    // ⚠️ `GREATEST(0, …)` e non un CHECK che esplode, e il motivo e' concreto:
+    // `user_file` conteneva righe **da prima** che il contatore esistesse, e
+    // quelle non hanno mai contribuito a `byte_confermati`. Cancellarne una
+    // proverebbe a sottrarre da un totale che non l'ha mai contata, il vincolo
+    // di non negativita' annullerebbe la transazione, e la potatura notturna si
+    // fermerebbe sul primo file vecchio. Il totale resta comunque provvisorio
+    // finche' `riconciliato_il` e' NULL: e' la riconciliazione a stabilire il
+    // vero, non questa sottrazione.
+    await t.execute(sql`
+      UPDATE "storage_budget"
+         SET "byte_confermati" = GREATEST(0, "byte_confermati" - ${peso})
+       WHERE "id" = 'globale'
+    `);
+    await t.execute(sql`
+      UPDATE "storage_utente"
+         SET "byte_confermati" = GREATEST(0, "byte_confermati" - ${peso})
+       WHERE "user_id" = ${userId}
+    `);
+    return true;
+  });
+};
+
 // ── LA PORTA ───────────────────────────────────────────────────────────────
 
 export interface EsitoScrittura {
@@ -413,21 +486,125 @@ export const scriviConTetto = async (opts: {
   }
 };
 
+// ── LA PORTICINA DELLE SONDE ───────────────────────────────────────────────
+
+/**
+ * L'unico modo di scrivere una sonda diagnostica (8/8).
+ *
+ * Le due sonde — `storage-health` e `selftest` — scrivono una cinquantina di
+ * byte, li rileggono e li cancellano subito: servono a rispondere «R2
+ * funziona?». Non hanno un utente e non hanno una quota, quindi non possono
+ * passare da `scriviConTetto`. Ma **non possono nemmeno scrivere di nascosto**:
+ *
+ * - se le scritture sono bloccate si rifiuta, e lo dice con parole sue. E'
+ *   importante piu' di quanto sembri: una sonda che scrivesse mentre il tetto
+ *   dichiara le scritture chiuse falsificherebbe la riconciliazione, e una che
+ *   fallisse senza spiegare direbbe «storage guasto» quando lo storage e' solo
+ *   chiuso apposta. Sono due bugie diverse e questa riga le evita entrambe.
+ * - l'operazione Class A si conta, sul tetto di **sistema**.
+ *
+ * ⚠️ I byte NON si contano, ed e' una scelta: l'oggetto vive pochi secondi e
+ * viene cancellato. Contarlo e poi doverlo scontare aggiungerebbe due scritture
+ * sul contatore per cinquanta byte che spariscono da soli. Detto qui perche'
+ * sia una scelta e non una dimenticanza.
+ */
+export const scriviSonda = async (
+  chiave: string,
+  testo: string,
+  contentType = "text/plain",
+): Promise<void> => {
+  const r = await db.execute(sql`
+    UPDATE "storage_budget"
+       SET "class_a_periodo" = "class_a_periodo" + 1
+     WHERE "id" = 'globale'
+       AND "scritture_bloccate" = false
+       AND "class_a_periodo" + 1 <= ${tettoClassA("sistema")}
+    RETURNING "scritture_bloccate"
+  `);
+  if (rowsOf(r).length === 0) {
+    throw new StorageBloccato(
+      "bloccato",
+      "Le scritture sono chiuse (o il budget e' esaurito): la sonda non ha scritto.",
+    );
+  }
+  await getStorage().put(chiave, testo, { contentType, cacheControl: "no-store" });
+};
+
 // ── CLASS B: le letture ────────────────────────────────────────────────────
+
+/**
+ * ⚠️ LE LETTURE SI PRENOTANO A BLOCCHI, E NON E' UN'OTTIMIZZAZIONE PREMATURA.
+ *
+ * La prima stesura faceva **due andate e ritorni su Postgres per ogni lettura**
+ * (`allineaPeriodo` piu' l'UPDATE del contatore), tutte sulla stessa unica riga
+ * `storage_budget`. Due conseguenze, e nessuna delle due accettabile su un
+ * percorso caldo come le miniature:
+ *
+ * 1. **Tutte le letture si mettono in fila su una riga sola.** Il lock di quella
+ *    riga diventa il collo di bottiglia dell'intero prodotto.
+ * 2. **Si paga Neon per contare Cloudflare.** Neon fattura il tempo di calcolo,
+ *    ed e' il servizio con la carta attaccata: spendere li' per sorvegliare un
+ *    budget gratuito e' esattamente il contrario dell'obiettivo.
+ *
+ * Quindi si prende un BLOCCO di operazioni in un colpo solo e lo si consuma in
+ * memoria: una scrittura su Postgres ogni `LOTTO_LETTURE` letture.
+ *
+ * ⚠️ Il blocco si prenota **prima** di spenderlo. Se l'istanza muore con delle
+ * operazioni non usate, le abbiamo contate senza averle fatte: sbagliamo verso
+ * il **chiuso**, che e' la direzione giusta. Il contrario — contarle dopo —
+ * perderebbe il conto delle letture gia' fatte, e quelle sono soldi veri.
+ */
+const LOTTO_LETTURE = 100;
+let lettureDisponibili = 0;
+let periodoDelLotto = "";
+/** Quando il tetto e' pieno, non si martella il database a ogni richiesta. */
+let inutileRiprovarePrimaDi = 0;
+const PAUSA_QUANDO_PIENO = 60_000;
+
+/** Solo per le prove: azzera il blocco tenuto in memoria. */
+export const scordaIlLotto = () => {
+  lettureDisponibili = 0;
+  periodoDelLotto = "";
+  inutileRiprovarePrimaDi = 0;
+};
 
 /**
  * Prenota una lettura. ⚠️ Se il contatore non risponde si **rifiuta**: un
  * contatore muto non e' un permesso.
  */
 export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void> => {
+  // ⚠️ Il blocco vale dentro un periodo di fatturazione. Al cambio del mese il
+  // contatore si azzera nel database, e un blocco vecchio darebbe il diritto di
+  // spendere operazioni che appartengono a un conto che non esiste piu'.
+  const ora = periodo();
+  if (periodoDelLotto !== ora) {
+    lettureDisponibili = 0;
+    periodoDelLotto = ora;
+  }
+
+  if (lettureDisponibili > 0) {
+    lettureDisponibili -= 1;
+    return;
+  }
+
+  if (Date.now() < inutileRiprovarePrimaDi) {
+    throw new StorageBloccato("classB", "Le letture sono temporaneamente sospese.");
+  }
+
   await allineaPeriodo();
   const r = await db.execute(sql`
     UPDATE "storage_budget"
-       SET "class_b_periodo" = "class_b_periodo" + 1
-     WHERE "id" = 'globale' AND "class_b_periodo" + 1 <= ${tettoClassB(chi)}
+       SET "class_b_periodo" = "class_b_periodo" + ${LOTTO_LETTURE}
+     WHERE "id" = 'globale'
+       AND "class_b_periodo" + ${LOTTO_LETTURE} <= ${tettoClassB(chi)}
     RETURNING "id"
   `);
   if (rowsOf(r).length === 0) {
+    // ⚠️ Nessuna riga vuol dire due cose insieme — tetto pieno **oppure** riga
+    // del budget assente — e in tutte e due si rifiuta. Un contatore che non
+    // c'e' non e' un contatore a zero.
+    inutileRiprovarePrimaDi = Date.now() + PAUSA_QUANDO_PIENO;
     throw new StorageBloccato("classB", "Le letture sono temporaneamente sospese.");
   }
+  lettureDisponibili = LOTTO_LETTURE - 1;
 };

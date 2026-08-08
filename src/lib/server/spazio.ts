@@ -15,6 +15,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { dimenticaConTetto } from "@/lib/server/storage-guard";
 
 export const spazioUsato = async (userId: string): Promise<number> => {
   try {
@@ -72,7 +73,11 @@ export const registraFile = async (
  */
 export const dimenticaFile = async (chiave: string): Promise<void> => {
   try {
-    await db.execute(sql`DELETE FROM "user_file" WHERE "chiave" = ${chiave}`);
+    // ⚠️ Dall'8/8 sera NON basta togliere la riga: bisogna anche far scendere
+    // `byte_confermati`, o il tetto si chiude da solo su un bucket mezzo vuoto.
+    // `dimenticaConTetto` fa le due cose nella stessa transazione, cosi' non
+    // puo' esistere lo stato «riga tolta, contatore no».
+    await dimenticaConTetto(chiave);
   } catch {
     // ⚠️ QUESTO resta silenzioso, ed e' l'unico che puo' restarlo: fallire qui
     // vuol dire che il file continua a CONTARE. L'errore va verso il chiuso —

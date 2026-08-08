@@ -97,10 +97,24 @@ test("la condizione di scadenza sta in un posto solo", () => {
   // dicono cose diverse, e quel giorno l'anteprima mente.
   assert.match(pota, /from "@\/lib\/server\/cestino-scadenza"/);
   assert.match(analisi, /from "@\/lib\/server\/cestino-scadenza"/);
+  // ⚠️ Si cerca `GREATEST("deletedAt"`, NON un `GREATEST` qualsiasi (8/8).
+  // La guardia nasceva giusta ma era approssimata: vietava la parola, mentre
+  // cio' che deve vietare e' **la regola di scadenza riscritta qui**. Dall'8/8
+  // la potatura contiene anche `GREATEST(0, byte_confermati - …)`, che non ha
+  // niente a che vedere con le date — serve a non far scendere un contatore
+  // sotto zero. Un divieto piu' largo del suo motivo prima o poi ferma il
+  // lavoro giusto, e chi lo incontra e' tentato di cancellarlo invece di
+  // stringerlo. La riga sotto continua a provare che la regola vera sta in
+  // `cestino-scadenza`.
   assert.doesNotMatch(
     senzaCommenti(pota),
-    /GREATEST/,
+    /GREATEST\s*\(\s*"deletedAt"/,
     "la condizione e' stata riscritta dentro chi cancella",
+  );
+  assert.doesNotMatch(
+    senzaCommenti(pota),
+    /"deletedAt"\s*[<>]/,
+    "chi cancella confronta le date di cancellazione per conto suo",
   );
   assert.match(scadenza, /GREATEST\("deletedAt"/);
 });

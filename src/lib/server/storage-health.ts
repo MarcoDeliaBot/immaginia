@@ -82,12 +82,20 @@ export const diagnosticaStorage = async (): Promise<Record<string, unknown>> => 
   }
 
   const storage = getStorage();
-  const key = `_diagnostica/health-${Date.now()}.txt`;
+  // ⚠️ CHIAVE FISSA, non piu' con il timestamp (8/8). Con una chiave nuova a
+  // ogni corsa, ogni cancellazione fallita lasciava un orfano nel bucket **per
+  // sempre**: byte pagati che nessun registro conosce, prodotti proprio dallo
+  // strumento che serve a controllare la salute. Con la chiave fissa la corsa
+  // dopo riscrive sopra, e gli orfani sono al massimo uno.
+  const key = "_diagnostica/health.txt";
   const payload = `immaginia storage health ${new Date().toISOString()}`;
   const steps: Record<string, string> = {};
   try {
     const t0 = Date.now();
-    await storage.put(key, payload, { contentType: "text/plain" });
+    // ⚠️ Dalla porticina, non da `storage.put`: cosi' la sonda rispetta le
+    // scritture bloccate e conta la sua operazione (vedi `scriviSonda`).
+    const { scriviSonda } = await import("@/lib/server/storage-guard");
+    await scriviSonda(key, payload);
     steps.put = `ok (${Date.now() - t0}ms)`;
     const got = await storage.get(key);
     const text = got ? Buffer.from(got).toString("utf8") : null;

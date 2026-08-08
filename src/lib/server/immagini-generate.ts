@@ -118,6 +118,12 @@ export const salvaImmagineGenerata = async (
       console.error("[immagini] riga non scritta, ritiro l'oggetto", errore);
       try {
         await getStorage().delete(chiave);
+        // ⚠️ E ANCHE LA RIGA DI `user_file`, CHE PRIMA RESTAVA (8/8).
+        // `scriviConTetto` l'ha gia' scritta poco sopra: ritirare solo
+        // l'oggetto lasciava una riga che punta al nulla e che mangiava la
+        // quota di quella persona **per sempre**, senza nessun file dietro.
+        // Si chiama dopo la cancellazione, mai prima.
+        await dimenticaFile(chiave);
       } catch {}
       return null;
     }
