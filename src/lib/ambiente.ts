@@ -196,6 +196,24 @@ export const AMBIENTE: VoceAmbiente[] = [
   // burocrazia: una variabile letta e non dichiarata è una funzione che dipende
   // da qualcosa che nessuno sa di dover impostare.
   { nome: "STRIPE_PRICE_ID_ULTRA", classe: "funzione", area: "pagamenti", senza: "un pagamento Ultra viene letto come Pro, che oggi e' corretto perche' l'Ultra non si vende", schema: testo },
+
+  // ── GLI OTTO PREZZI DELL'OFFERTA DEFINITIVA (8/8) ────────────────────────
+  // ⚠️ OTTO, non sei: la promozione dei primi 500 RESTA ai rinnovi, quindi ha
+  // bisogno dei suoi due prezzi ricorrenti e non si puo' ottenere con uno
+  // sconto applicato una volta sola. I due `STRIPE_PRICE_ID*` qui sopra sono i
+  // vecchi, di quando il Pro aveva un prezzo solo: restano finche' il checkout
+  // non e' migrato, poi si tolgono.
+  // ⚠️ Senza uno di questi il checkout di quella fascia **rifiuta**, non
+  // ripiega su un altro prezzo: far pagare una cifra diversa da quella letta
+  // e' peggio di non far pagare.
+  { nome: "STRIPE_PRICE_PRO_MESE_PROMO", classe: "funzione", area: "pagamenti", senza: "i primi 500 non possono comprare il mensile a 5,90", schema: testo },
+  { nome: "STRIPE_PRICE_PRO_ANNO_PROMO", classe: "funzione", area: "pagamenti", senza: "i primi 500 non possono comprare l'annuale a 59", schema: testo },
+  { nome: "STRIPE_PRICE_PRO_MESE_ANNO1", classe: "funzione", area: "pagamenti", senza: "nessuno puo' comprare il Pro mensile a 7,90 del primo anno", schema: testo },
+  { nome: "STRIPE_PRICE_PRO_ANNO_ANNO1", classe: "funzione", area: "pagamenti", senza: "nessuno puo' comprare il Pro annuale a 79 del primo anno", schema: testo },
+  { nome: "STRIPE_PRICE_PRO_MESE", classe: "funzione", area: "pagamenti", senza: "il Pro mensile non sa a quanto rinnovare dal secondo anno (8,90)", schema: testo },
+  { nome: "STRIPE_PRICE_PRO_ANNO", classe: "funzione", area: "pagamenti", senza: "il Pro annuale non sa a quanto rinnovare dal secondo anno (89)", schema: testo },
+  { nome: "STRIPE_PRICE_ULTRA_MESE", classe: "funzione", area: "pagamenti", senza: "l'Ultra mensile a 14,99 non si puo' comprare", schema: testo },
+  { nome: "STRIPE_PRICE_ULTRA_ANNO", classe: "funzione", area: "pagamenti", senza: "l'Ultra annuale a 149 non si puo' comprare", schema: testo },
   {
     nome: "STRIPE_WEBHOOK_SECRET",
     classe: "funzione",

@@ -306,6 +306,111 @@ Confine: non è stato aggiunto `svg2pdf.js`. La prima versione disegna testo e
 forme PDF native (già vettoriali); il master Fabric completamente libero resta
 un'evoluzione, non un prerequisito nascosto.
 
+## 8 agosto 2026 (terzo blocco) - il lancio commerciale, blocco 1: il listino
+
+Marco ha dato un mandato lungo: portare Immaginia online come prodotto a
+pagamento per Gratis, Pro e Ultra. Poi l'ha **corretto**: la promozione dei
+primi 500 non andava eliminata, resta — 5,90/mese o 59/anno, bloccati ai
+rinnovi finche' l'abbonamento non si interrompe. Quindi i Price ID non sono
+sei ma **otto**.
+
+### Prima di scrivere: una mappa fatta da otto letture parallele
+
+Il repository ha 1.672 file e un prezzo dimenticato in un angolo diventa un
+sito che dice un numero e un checkout che ne addebita un altro. Ho fatto
+mappare in parallelo sette dimensioni — la sorgente attuale, i numeri cablati
+sparsi, le quote e chi le fa rispettare, le divergenze fra i controlli di
+piano, lo stato di Stripe, sconti e referral, e **quali prove diventeranno
+rosse** — piu' un ottavo agente con una domanda sola: *cosa manca*.
+
+⚠️ **Ed e' l'ottavo ad aver trovato le due cose peggiori**, che nessuna delle
+sette cercava:
+
+**(a) I termini di servizio non permettono di incassare.** `legal-content.tsx`
+dice «durante la beta il servizio e' gratuito», e le parole recesso, rimborso,
+rinnovo, disdetta compaiono **zero volte**. Verificato da me: `grep -ci` → 0.
+In Italia il recesso di 14 giorni e' di legge. Non e' un difetto di codice: e'
+la porta d'ingresso, e va scritta prima del primo euro.
+
+**(b) `/rimuovi-sfondo` e' una finta.** Pagina pubblica, nella sitemap, «100%
+gratis». Il pulsante di caricamento chiama `toResult()`, che fa un `setTimeout`
+di 1700 ms e scopre un risultato disegnato in CSS; quello di download cambia
+etichetta in «Scaricato» e non scarica niente. Dichiara 40 MB dove il limite
+vero e' 16, e promette che «le immagini vengono cancellate dopo un'ora» — di
+file che non vengono mai caricati. Nessuno l'aveva vista perche' tutti davamo
+per scontato che l'unico HTML statico fosse quello della home: **sono due**.
+
+### Il listino: centesimi interi e zero import
+
+`listino.ts` e' la verita'. Due scelte, e nessuna e' di stile:
+
+**Soldi in centesimi interi.** In virgola mobile `7.9 * 12` fa
+`94.80000000000001`. Su un listino non si vede; su una fattura, su un credito
+referral o su un proraggio diventa un centesimo di differenza fra quello che il
+sito dice e quello che Stripe addebita — cioe' un cliente che ha ragione.
+
+**Zero import**, con una prova che lo impone. Non e' pignoleria: il commento in
+`prezzi.ts` documenta che importare `KIT_PER_PIANO` costo' **+1.245 byte** sul
+pacchetto iniziale dell'editor e una build rossa, perche' trascina il listino
+in un chunk condiviso che l'editor scarica pur non mostrando mai un prezzo.
+
+### ⚠️ Due firme cambiate di proposito, e il compilatore ha fatto il resto
+
+Le forme vecchie producevano numeri sbagliati **in silenzio**. Cambiarle
+trasforma un difetto invisibile in un errore che indica il punto esatto: `tsc`
+ne ha trovati tre.
+
+**Il peggiore e' il paywall.** Mostrava «5,90 al mese» e nella riga sotto
+offriva l'annuale a **79** — il prezzo ordinario a chi aveva appena letto la
+promozione. Chi entrava fra i primi 500 pagava **venti euro di troppo**
+sull'anno. Causa: `mesiRegalati()` aveva valori predefiniti e veniva chiamata
+senza argomenti, confrontando il mensile promozionale con l'annuale ordinario.
+Adesso non ne ha piu': chi la chiama dice di quale coppia parla, o non compila.
+
+**E `statoPromo` aveva un solo `prezzo` mensile.** Non poteva esprimere «5,90 al
+mese oppure 59 all'anno», cioe' meta' dell'offerta di lancio — e infatti i 59
+non li mostrava nessuno. Un tipo troppo stretto non e' un dettaglio: e' una
+parte di prodotto che non si puo' dire.
+
+### Il lato server: il browser non sceglie il prezzo
+
+`listino-server.ts` ha `server-only` in cima, che e' un errore di compilazione
+se qualcuno lo importa dal browser. Il difetto che chiude e' concreto: con un
+identificativo di prezzo accettato dal client, chiunque potrebbe aprire gli
+strumenti di sviluppo, sostituire quello dell'Ultra annuale con quello del Pro
+promozionale mensile e comprare **149 EUR di prodotto per 5,90**.
+
+⚠️ E la fase del Pro non arriva **mai** dal client: `primi500` la assegna il
+server dopo aver contato i posti occupati. Chiederla al browser vorrebbe dire
+regalare la tariffa di lancio a chiunque sappia scrivere una parola.
+
+### I cancelli riscritti, non fatti tacere
+
+Tre controlli di coerenza sono diventati rossi, e avevano ragione: pretendevano
+il testo letterale `export const PREZZO_MESE = 7.9;`, cioe' descrivevano una
+**forma** che l'offerta definitiva non puo' avere. Riscritti sull'invariante
+vera — la verita' sta nel listino, `prezzi.ts` la deriva — e **collaudati in
+tutte e due le direzioni**: diventano rossi sia se qualcuno ricopia un prezzo
+nella pagina, sia se qualcuno tocca il listino.
+
+⚠️ Il terzo era rosso per un motivo diverso e istruttivo: pescava «5,90» dentro
+**il commento che spiega il difetto appena corretto**. La sua ripulitura
+toglieva le righe `//` ma non i blocchi. E' la quinta volta che questo progetto
+paga «un cancello che cerca una stringa non distingue il codice dalla prosa che
+lo descrive»: adesso c'e' una `soloCodice()` in un posto solo, invece della
+stessa espressione ripetuta in ogni controllo.
+
+### Il lavoro e' isolato
+
+Marco: «non scegliere fra fermare te o fermare l'altra sessione, isola il
+lavoro». Worktree su `C:/immaginia-lancio`, ramo `lancio-commerciale`, da
+`origin/main` verificato al momento della creazione. Il loro commit `8d84bf3`
+non e' stato toccato e ha un ramo di salvataggio.
+
+⚠️ **Niente junction per `node_modules`**, `npm ci` separato: rimuovere un
+worktree cancella *attraverso* il collegamento e porta via i pacchetti del
+clone principale. E' quasi certamente quello che li ha distrutti stamattina.
+
 ## 8 agosto 2026 (secondo blocco) - chi scrive le bozze
 
 Marco, dopo che gli avevo chiesto «chi la scrive»: «mettiamo una llm (forse

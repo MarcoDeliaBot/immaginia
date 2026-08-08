@@ -24,6 +24,7 @@ import {
   PREZZO_ANNO,
   PREZZO_MESE,
   PREZZO_PROMO,
+  PREZZO_PROMO_ANNO,
   euro,
   mesiRegalati,
 } from "@/features/prezzi/prezzi";
@@ -61,10 +62,17 @@ export const SubscriptionModal = () => {
             <span data-testid="paywall-prezzo">{euro(PREZZO_PROMO)} €</span>
             <span className="text-[15px] font-medium text-slate-500"> al mese</span>
           </p>
+          {/* ⚠️ LE DUE CIFRE DEVONO VENIRE DALLA STESSA FASCIA (corretto l'8/8).
+              Qui c'era `mesiRegalati()` senza argomenti, che confrontava il
+              mensile PROMOZIONALE (5,90) con l'annuale ORDINARIO (79): a chi
+              aveva appena letto «prezzo di lancio» veniva offerto l'anno al
+              prezzo pieno — venti euro di troppo, su una promessa appena
+              fatta. Adesso la coppia è esplicita, e la funzione non ha più
+              valori predefiniti proprio perché questo non ricapiti. */}
           <p className="mt-1 text-[13.5px] text-slate-600">
             Prezzo di lancio invece di {euro(PREZZO_MESE)} € — e chi entra adesso
-            lo tiene per sempre. Con l&apos;annuale ({PREZZO_ANNO} €){" "}
-            {mesiRegalati()} mesi sono in regalo.
+            lo tiene per sempre. Con l&apos;annuale ({euro(PREZZO_PROMO_ANNO)} €){" "}
+            {mesiRegalati(PREZZO_PROMO, PREZZO_PROMO_ANNO)} mesi sono in regalo.
           </p>
         </div>
         <Separator />

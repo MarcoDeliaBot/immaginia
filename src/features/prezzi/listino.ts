@@ -1,0 +1,219 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// IL LISTINO — LA SORGENTE CANONICA DI PREZZI, PIANI E QUOTE (8/8)
+//
+// Marco: «crea una sola sorgente dati canonica per prezzi, piani, quote e
+// caratteristiche. Pagina prezzi, checkout, paywall, account, confronto Canva,
+// email e dati strutturati devono derivare dalla stessa verità».
+//
+// ── ZERO IMPORT, E NON È PIGRIZIA ──
+// Questo file non importa NIENTE, di proposito. Il commento in `prezzi.ts` lo
+// documenta con una misura: importare `KIT_PER_PIANO` da `features/brand`
+// costò **+1.245 byte** sul pacchetto iniziale dell'editor (build rossa),
+// perché trascina il listino dentro un chunk condiviso che l'editor scarica pur
+// non mostrando mai un prezzo. Una sorgente canonica che pesa è una sorgente
+// che qualcuno smetterà di usare.
+//
+// ── I SOLDI SONO NUMERI INTERI, IN CENTESIMI ──
+// ⚠️ E questa è la scelta che previene una classe intera di difetti. In virgola
+// mobile `7.9 * 12` fa **94.80000000000001**, e `0.1 + 0.2` non fa `0.3`. Su un
+// listino si nota poco; su una fattura, su un credito referral o su un
+// proraggio diventa un centesimo di differenza fra quello che il sito dice e
+// quello che Stripe addebita — cioè un cliente che ha ragione a lamentarsi.
+// Stripe stessa ragiona in centesimi. Qui la verità è intera; gli euro sono
+// solo una **resa**, e si calcolano al momento di scrivere.
+//
+// ── LE TRE FASI DEL PRO, CHE SONO LA PARTE DIFFICILE ──
+// Il Pro non ha un prezzo: ne ha tre, e quale si applica dipende da QUANDO sei
+// entrato e da COSA è successo dopo.
+//
+//   `primi500`   5,90/mese · 59/anno — i primi 500 clienti paganti. ⚠️ Questo
+//                prezzo **non scade**: resta ai rinnovi finché l'abbonamento
+//                non viene interrotto. Chi disdice e riattiva lo perde.
+//   `primoAnno`  7,90/mese · 79/anno — dal cliente 501, per dodici mesi.
+//   `rinnovo`    8,90/mese · 89/anno — dal secondo anno in poi.
+//
+// L'Ultra non ha fasi: 14,99 e 149, invariati ai rinnovi.
+//
+// ⚠️ **La fase NON si deduce dal prezzo pagato.** Va scritta accanto
+// all'abbonamento quando nasce, perché due clienti possono pagare 5,90 per
+// motivi diversi (uno è fra i primi 500, l'altro ha un codice sconto del 25%
+// su 7,90) e al rinnovo devono succedere due cose diverse.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** I tre piani. `gratis` non è l'assenza di un piano: è un piano con le sue quote. */
+export type Piano = "gratis" | "pro" | "ultra";
+
+/** Come si paga. Il mandato dice «mensile o annuale», niente altro. */
+export type Periodicita = "mensile" | "annuale";
+
+/**
+ * A che punto del suo percorso è un abbonamento Pro.
+ *
+ * ⚠️ Si scrive alla nascita e si conserva: vedi il commento in cima al file.
+ */
+export type FasePro = "primi500" | "primoAnno" | "rinnovo";
+
+/** Prezzi in **centesimi di euro**, IVA inclusa. Mai in virgola mobile. */
+export const LISTINO = {
+  gratis: { mensile: 0, annuale: 0 },
+  pro: {
+    primi500: { mensile: 590, annuale: 5_900 },
+    primoAnno: { mensile: 790, annuale: 7_900 },
+    rinnovo: { mensile: 890, annuale: 8_900 },
+  },
+  ultra: { mensile: 1_499, annuale: 14_900 },
+} as const;
+
+/**
+ * Quanti posti ha la promozione di lancio.
+ *
+ * ⚠️ Il numero di posti **occupati** non sta qui: è un conto vero sul database
+ * (`lib/server/promo.ts`). Un contatore scritto a mano che scende da solo è la
+ * cosa che, scoperta, costa più di quanto la fretta faccia guadagnare — e la
+ * disponibilità residua la deve decidere il server, mai il browser.
+ */
+export const POSTI_PROMO = 500;
+
+/**
+ * Le quote di ogni piano.
+ *
+ * ⚠️ Lo spazio è in **megabyte** e i conti si fanno interi: `100_000` e non
+ * «100 GB», perché appena si scrive `100 * 1024` da qualche parte qualcun
+ * altro scriverà `100 * 1000` e i due numeri divergeranno in silenzio.
+ */
+export const QUOTE = {
+  gratis: { spazioMB: 500, brandKit: 1, canzoniMese: 0, canzoniBonus: 0 },
+  pro: { spazioMB: 5_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0 },
+  ultra: { spazioMB: 100_000, brandKit: 15, canzoniMese: 30, canzoniBonus: 10 },
+} as const;
+
+/**
+ * Gli **otto** Price ID di Stripe, per NOME della variabile d'ambiente.
+ *
+ * ⚠️ Qui ci sono i nomi, non i valori: questo file lo importa anche il browser,
+ * e un identificativo di prezzo letto dal client è un identificativo che il
+ * client può cambiare. I valori si leggono solo lato server, da
+ * `listino-server.ts`, che costruisce l'elenco dei permessi.
+ *
+ * Erano sei fino all'8/8. Sono otto da quando Marco ha ripristinato la
+ * promozione dei primi 500: quella fascia ha bisogno dei suoi due prezzi
+ * ricorrenti, perche' **resta** ai rinnovi e non si puo' ottenere con uno
+ * sconto applicato una volta sola.
+ */
+export const VARIABILI_PREZZO = {
+  pro: {
+    primi500: {
+      mensile: "STRIPE_PRICE_PRO_MESE_PROMO",
+      annuale: "STRIPE_PRICE_PRO_ANNO_PROMO",
+    },
+    primoAnno: {
+      mensile: "STRIPE_PRICE_PRO_MESE_ANNO1",
+      annuale: "STRIPE_PRICE_PRO_ANNO_ANNO1",
+    },
+    rinnovo: {
+      mensile: "STRIPE_PRICE_PRO_MESE",
+      annuale: "STRIPE_PRICE_PRO_ANNO",
+    },
+  },
+  ultra: {
+    mensile: "STRIPE_PRICE_ULTRA_MESE",
+    annuale: "STRIPE_PRICE_ULTRA_ANNO",
+  },
+} as const;
+
+/** Tutti e otto i nomi, in fila. Serve ai controlli e alla procedura di CoWork. */
+export const NOMI_VARIABILI_PREZZO: readonly string[] = [
+  VARIABILI_PREZZO.pro.primi500.mensile,
+  VARIABILI_PREZZO.pro.primi500.annuale,
+  VARIABILI_PREZZO.pro.primoAnno.mensile,
+  VARIABILI_PREZZO.pro.primoAnno.annuale,
+  VARIABILI_PREZZO.pro.rinnovo.mensile,
+  VARIABILI_PREZZO.pro.rinnovo.annuale,
+  VARIABILI_PREZZO.ultra.mensile,
+  VARIABILI_PREZZO.ultra.annuale,
+];
+
+// ── RESA ──────────────────────────────────────────────────────────────────────
+
+/**
+ * Da centesimi a testo italiano: `590` → `«5,90»`, `5900` → `«59»`.
+ *
+ * La virgola e non il punto, e niente `,00` di coda: `59,00 €` in una scheda
+ * prezzi si legge come un modulo fiscale. Regola gia' in uso, qui riportata
+ * sui centesimi.
+ */
+export const euroDaCentesimi = (centesimi: number): string => {
+  const c = Math.round(centesimi);
+  const intero = Math.trunc(c / 100);
+  const resto = Math.abs(c % 100);
+  return resto === 0 ? String(intero) : `${intero},${String(resto).padStart(2, "0")}`;
+};
+
+/** Il prezzo di un piano, in centesimi. Il Pro pretende la fase: non ha un prezzo solo. */
+export const prezzoCentesimi = (
+  piano: Piano,
+  periodicita: Periodicita,
+  fase: FasePro = "primoAnno",
+): number => {
+  if (piano === "gratis") return 0;
+  if (piano === "ultra") return LISTINO.ultra[periodicita];
+  return LISTINO.pro[fase][periodicita];
+};
+
+/**
+ * Quanti mesi si risparmiano prendendo l'anno invece di dodici mesi.
+ *
+ * Arrotondato **per difetto**: promettere due mesi e darne uno e mezzo e' il
+ * modo di trasformare uno sconto vero in una piccola bugia.
+ *
+ * ⚠️ Pretende i due prezzi ESPLICITI, e non ha valori predefiniti. La versione
+ * precedente li aveva, e il paywall la chiamava senza argomenti: confrontava
+ * 5,90 promozionale con 79 annuale ordinario e scriveva «2 mesi in regalo» su
+ * una coppia di prezzi **che non esiste in nessun listino**. Con la promozione
+ * ripristinata e tre fasi, quel difetto si moltiplicherebbe per tre.
+ */
+export const mesiRegalati = (mensileCent: number, annualeCent: number): number =>
+  mensileCent > 0 ? Math.floor((mensileCent * 12 - annualeCent) / mensileCent) : 0;
+
+// ── CONCORRENZA ───────────────────────────────────────────────────────────────
+
+/** Canva, listino **italiano** in centesimi (verificato il 30/7 da Marco). */
+export const CANVA = { proAnno: 11_000, businessAnno: 17_000 } as const;
+
+/**
+ * Di quanto siamo sotto Canva Pro, in percentuale intera.
+ *
+ * ⚠️ **QUALE DEI TRE PREZZI ALIMENTA QUESTO CLAIM È UNA DECISIONE, non un
+ * dettaglio.** Con le tre fasi il numero cambia da solo: 59 → 46%, 79 → 28%,
+ * 89 → 19%. E il claim non vive solo in una scheda: sta in **due descrizioni
+ * indicizzate da Google** e in tre pagine.
+ *
+ * La scelta è il **primo anno ordinario (79 → 28%)**, e il motivo è che deve
+ * restare vero il più a lungo possibile per il maggior numero di persone:
+ *  · con 59 prometteremmo il 46% a tutti, mentre vale solo per i primi 500 —
+ *    e diventerebbe falso il giorno del 501esimo cliente, dentro una pagina
+ *    già indicizzata;
+ *  · con 89 diremmo 19%, che è meno di quanto un cliente nuovo paga davvero
+ *    il primo anno: sottovenderemmo il prodotto.
+ * Il 28% resta vero per chiunque si iscriva oggi, promozione o no — chi entra
+ * fra i primi 500 risparmia semplicemente di più.
+ */
+export const scontoSuCanva = (
+  nostroCent: number = LISTINO.pro.primoAnno.annuale,
+  loroCent: number = CANVA.proAnno,
+): number => (loroCent > 0 ? Math.round(((loroCent - nostroCent) / loroCent) * 100) : 0);
+
+// ── L'INTERRUTTORE DEL LANCIO ─────────────────────────────────────────────────
+
+/**
+ * ⚠️ **Né Pro né Ultra sono aperti.** Finché è `false` nessuno può pagare, e le
+ * pagine pubbliche devono dirlo invece di vendere un abbonamento che non si
+ * può comprare.
+ *
+ * Questa riga non accende solo due schede: la leggono anche `llms.txt` e il
+ * campo `price` dei dati strutturati che finiscono su Google
+ * (`lib/dati-strutturati.ts`). Girarla senza i prezzi giusti vuol dire far
+ * indicizzare «0 €» mentre il checkout ne chiede 5,90 — quindi si gira **nello
+ * stesso commit** in cui il listino è completo, mai prima.
+ */
+export const PIANI_A_PAGAMENTO_ATTIVI = false;
