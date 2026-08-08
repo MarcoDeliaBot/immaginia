@@ -99,9 +99,10 @@
     "test:e2e:card-actions": "node e2e/test-card-actions.mjs",
     "test:e2e:brand-kit": "node e2e/test-brand-kit.mjs",
     "test:e2e:analytics-mie": "node e2e/test-analytics-mie.mjs",
-  "migrate:thumbnails": "node scripts/migrate-thumbnails.mjs",
-  "test:e2e:editoriale": "node e2e/smoke-editoriale-lingue.mjs",
-    "test:suite-groups": "node scripts/check-suite-groups.mjs"
+    "migrate:thumbnails": "node scripts/migrate-thumbnails.mjs",
+    "test:e2e:editoriale": "node e2e/smoke-editoriale-lingue.mjs",
+    "test:suite-groups": "node scripts/check-suite-groups.mjs",
+    "prova:concorrenza": "tsx scripts/prova-concorrenza.ts"
   },
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^2.0.1",

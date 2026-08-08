@@ -98,7 +98,12 @@ interface Prenotazione {
  * Prenota globale, poi utente, poi la riga. Ogni passo e' un check-and-increment
  * atomico; se un passo successivo fallisce si compensano i precedenti.
  */
-const prenota = async (opts: {
+/**
+ * ⚠️ Esportata SOLO per la prova di concorrenza (`scripts/prova-concorrenza.mjs`).
+ * Il percorso normale passa da `scriviConTetto`: chiamare `prenota` da solo
+ * lascerebbe una prenotazione che nessuno conferma.
+ */
+export const prenota = async (opts: {
   chiave: string;
   userId: string;
   peso: number;
@@ -213,7 +218,7 @@ const prenota = async (opts: {
 // → user_file. E tutto si legge dalla RIGA, mai dal chiamante: un `delta`
 // passato da fuori e sbagliato corromperebbe il totale in silenzio.
 
-const conferma = async (reservationId: string, etag: string | null) => {
+export const conferma = async (reservationId: string, etag: string | null) => {
   const tx = await getDbTx();
   await tx.transaction(async (t) => {
     await t.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`);
@@ -282,7 +287,7 @@ const conferma = async (reservationId: string, etag: string | null) => {
  * ⚠️ `inviata_il IS NULL` e' la condizione che lo garantisce, ed e' nella
  * `WHERE`: se la riga e' cambiata sotto, l'UPDATE tocca zero righe ed esce.
  */
-const annulla = async (reservationId: string) => {
+export const annulla = async (reservationId: string) => {
   const tx = await getDbTx();
   await tx.transaction(async (t) => {
     await t.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`);
