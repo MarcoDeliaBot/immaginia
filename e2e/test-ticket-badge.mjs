@@ -85,8 +85,33 @@ try {
     await page.waitForSelector('[data-testid="admin-ticket-badge"]', { timeout: 10_000 });
     const badge = page.locator('[data-testid="admin-ticket-badge"]');
     check((await badge.getAttribute("data-urgent")) === "true", "la priorità alta è segnalata");
-    const classes = await badge.getAttribute("class");
-    check(classes.includes("bg-red-600"), "e si vede: il pallino diventa rosso");
+    // ⚠️ RISCRITTA L'8/8, con la conversione della console ai token.
+    // Cercava «bg-red-600» dentro l'attributo class, cioe' il NOME di un
+    // colore: quel nome non esiste piu' e la prova e' diventata rossa senza che
+    // il pallino avesse smesso di essere rosso. Adesso guarda il colore
+    // DIPINTO e lo confronta col token del tema. E' piu' forte della versione
+    // di prima per due motivi: sopravvive a una rinominazione, e si accorge del
+    // caso in cui la classe c'e' ma non arriva a dipingere niente.
+    const dipinto = await badge.evaluate((e) => {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 4;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      const px = (c) => {
+        ctx.clearRect(0, 0, 4, 4);
+        ctx.fillStyle = c;
+        ctx.fillRect(0, 0, 4, 4);
+        const d = ctx.getImageData(2, 2, 1, 1).data;
+        return [d[0], d[1], d[2]].join(",");
+      };
+      const token = getComputedStyle(document.documentElement)
+        .getPropertyValue("--adm-danger-pieno")
+        .trim();
+      return { sfondo: px(getComputedStyle(e).backgroundColor), atteso: px(token) };
+    });
+    check(
+      dipinto.sfondo === dipinto.atteso,
+      `e si vede: il pallino e' dipinto col rosso del tema (${dipinto.sfondo})`,
+    );
     check(
       (await badge.textContent()).includes("4"),
       "il numero resta quello degli aperti, non si somma",
