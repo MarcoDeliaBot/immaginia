@@ -262,6 +262,23 @@ Environment Variables**, non su GitHub.
   ⚠️ Il proprio `HEAD` locale resta indietro, ed è normale: si riallinea da sé
   al primo `git pull --rebase` fatto a cartella pulita. Non «sistemarlo» con un
   `reset --hard`, che cancellerebbe il lavoro dell'altra sessione.
+- **Due push ravvicinati su `main` costano il doppio e verificano la metà**
+  (8/8, misurato). `quality.yml` ha `concurrency: cancel-in-progress: true` su
+  `github.ref`: il secondo push **annulla** la corsa del primo. Su un ramo va
+  benissimo; su `main` produce il peggio delle due cose — i minuti del primo
+  sono già stati bruciati, e il **codice resta senza verifica**. È successo
+  proprio l'8/8: il commit della voce 82 (codice) è stato annullato dal commit
+  successivo (solo `CLAUDE.md`), che a sua volta **salta le prove del browser**
+  perché tocca solo testo. Risultato: zero prove sul codice, minuti spesi lo
+  stesso. Sui sette giorni: **17 corse annullate su 130, 245 minuti**, il 7%
+  della spesa.
+  **Regola: si accorpa.** Codice e documenti che nascono dallo stesso lavoro
+  vanno in **un commit solo**, o almeno in un solo push. Se proprio servono due
+  commit, si spingono insieme (`git push` una volta sola con entrambi).
+  ⚠️ **Non si "corregge" alzando `cancel-in-progress: false` su main**: è stato
+  calcolato, farebbe salire la spesa di ~990 minuti al mese — e i minuti sono
+  finiti, con una decisione di Marco ancora aperta. Il difetto è nel come si
+  spinge, non nel workflow.
 - **Una verifica che passa per il motivo sbagliato è peggio di una che manca**
   (27/7): quella che manca si vede, quella che mente no. Il test del proxy
   immagini controllava `status === 403` sull'anti-SSRF, ma il proxy risponde 403
