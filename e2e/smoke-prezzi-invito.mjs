@@ -35,14 +35,95 @@ try {
   await pg.goto(`${BASE_URL}/prezzi`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForSelector('[data-testid="pagina-prezzi"]', { timeout: 30_000 });
 
+  // ── ⚠️ IL PREZZO SI VERIFICA CONTRO LO STATO, NON CONTRO UNA CIFRA (8/8) ──
+  // Fino all'8/8 queste due righe pretendevano «7,90» e «79», punto. È
+  // esattamente il difetto che il commento venti righe più sotto descrive per
+  // il contrassegno — e che qui era rimasto: il giorno in cui si girano i
+  // pagamenti la vetrina passa alla fascia promozionale, e queste due righe
+  // sarebbero diventate rosse **nel momento peggiore**, cioè mentre si accende
+  // la cassa, facendo sembrare un guasto una cosa voluta.
+  //
+  // Si verifica quindi l'invariante: la coppia mostrata è UNA delle fasce
+  // decise in `features/prezzi/listino.ts`, ed è quella che corrisponde allo
+  // stato della pagina. Le cifre sono ricopiate qui perché un file `.mjs` non
+  // può importare il listino in TypeScript; se il listino cambia, questa lista
+  // va cambiata — ed è il solo posto in tutto il progetto dove un prezzo è
+  // ancora scritto a mano.
+  const acquistabile =
+    (await pg.locator('[data-testid="prezzi-non-acquistabile"]').count()) === 0;
+  const FASCE = acquistabile
+    ? [
+        ["5,90", "59"], // primi 500
+        ["7,90", "79"], // primo anno
+        ["8,90", "89"], // rinnovo
+      ]
+    : [["7,90", "79"]]; // in beta la promozione non si annuncia: listino pieno
+  const mese = (await pg.locator('[data-testid="prezzi-mese"]').textContent()) ?? "";
+  const anno = (await pg.locator('[data-testid="prezzi-anno"]').textContent()) ?? "";
   check(
-    (await pg.locator('[data-testid="prezzi-mese"]').textContent())?.includes("7,90"),
-    `il prezzo al mese è quello deciso (${await pg.locator('[data-testid="prezzi-mese"]').textContent()})`,
+    FASCE.some(([m, a]) => mese.includes(m) && anno.includes(a)),
+    `mensile e annuale sono una coppia del listino, coerente con lo stato (${mese.trim()} · ${anno.trim()})`,
   );
+
+  // ── I TRE PIANI CI SONO TUTTI ─────────────────────────────────────────────
+  // L'Ultra mancava del tutto fino all'8/8, e non se n'era accorto nessun
+  // cancello: le prove nominavano il gratuito e il Pro, quindi una pagina
+  // «prezzi» senza uno dei tre piani in vendita restava verde. È la regola
+  // «un gate vede solo dove lo si punta», applicata a un piano intero.
   check(
-    (await pg.locator('[data-testid="prezzi-anno"]').textContent())?.includes("79"),
-    "e l'annuale è 79 €",
+    (await pg.locator('[data-testid="piano-ultra"]').count()) === 1,
+    "c'è anche l'Ultra: fino all'8/8 la pagina ne mostrava due su tre",
   );
+
+  // ── IL SELETTORE MENSILE / ANNUALE ────────────────────────────────────────
+  // Non basta che i due link esistano. La cosa che conta è che la scelta
+  // finisca NELL'INDIRIZZO: è quello che la fa sopravvivere al giro di
+  // registrazione e che permette di mandare a qualcuno la pagina già sul
+  // periodo di cui si sta parlando.
+  check(
+    (await pg.getAttribute('[data-testid="periodo-annuale"]', "aria-current")) === "true",
+    "si apre sull'annuale, che è il prezzo più basso al mese",
+  );
+  await pg.click('[data-testid="periodo-mensile"]');
+  await pg.waitForURL(/periodo=mensile/, { timeout: 15_000 });
+  // ⚠️ Si aspetta l'attributo, non il link: `[data-testid="periodo-mensile"]`
+  // esiste già sulla pagina di partenza, quindi attenderlo tornerebbe subito e
+  // le asserzioni guarderebbero la pagina vecchia. `aria-current="true"` su
+  // quel link invece **non** c'è prima del clic.
+  await pg.waitForSelector('[data-testid="periodo-mensile"][aria-current="true"]', {
+    timeout: 15_000,
+  });
+  check(true, "e scegliendo il mensile la scelta finisce nell'indirizzo");
+  await pg.goto(`${BASE_URL}/prezzi`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="pagina-prezzi"]', { timeout: 30_000 });
+
+  // ── ⚠️ NIENTE SCORRIMENTO ORIZZONTALE SU UN TELEFONO ──────────────────────
+  // Questa suite gira a 1400×1000, dove il difetto non esiste. L'8/8 la pagina
+  // sporgeva di 9px a 320: il colpevole era il `white-space: nowrap` di `.btn`
+  // sull'etichetta più lunga, e dentro una griglia **il minimo di un elemento
+  // detta la colonna di tutti** — quindi sporgevano tutte e tre le schede.
+  // Non l'avrebbe trovato nessun ragionamento: l'ha trovato una misura.
+  // Restringere la finestra costa un decimo di secondo e impedisce che tutta
+  // la classe di difetti torni in silenzio; una suite nuova costerebbe minuti
+  // di CI, che sono contati.
+  for (const larghezza of [320, 375]) {
+    await pg.setViewportSize({ width: larghezza, height: 800 });
+    const sporge = await pg.evaluate(() => {
+      const d = document.documentElement;
+      const chi = [...document.querySelectorAll("main *")]
+        .filter((e) => e.getBoundingClientRect().right > d.clientWidth + 1)
+        .slice(0, 3)
+        .map((e) => `${e.tagName}.${String(e.className).slice(0, 30)}`);
+      return { doc: d.scrollWidth, vis: d.clientWidth, chi };
+    });
+    check(
+      sporge.doc <= sporge.vis + 1,
+      `a ${larghezza}px la pagina sta nello schermo (${sporge.doc} ≤ ${sporge.vis})${
+        sporge.chi.length ? ` — sporgono ${sporge.chi.join(", ")}` : ""
+      }`,
+    );
+  }
+  await pg.setViewportSize({ width: 1400, height: 1000 });
   // ── ⚠️ RISCRITTO IL 3/8, E VALE IN TUTTI E DUE GLI STATI ──────────────────
   // Prima pretendeva il contrassegno della promozione, punto. Ma finché i piani
   // non si possono comprare quel contrassegno non c'è — «restano 500 posti» su
@@ -53,8 +134,6 @@ try {
   //
   // Quindi si verifica l'INVARIANTE, non lo stato di oggi: **esattamente uno
   // dei due contrassegni**, e quello presente deve dire una cosa vera.
-  const acquistabile =
-    (await pg.locator('[data-testid="prezzi-non-acquistabile"]').count()) === 0;
   const promo = await pg.locator('[data-testid="prezzi-promo"]').count();
   check(
     acquistabile ? promo === 1 : promo === 0,

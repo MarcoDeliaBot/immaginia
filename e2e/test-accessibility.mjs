@@ -37,6 +37,14 @@ const routes = [
   "/sign-up",
   "/roadmap",
   "/modelli",
+  // ⚠️ AGGIUNTA L'8/8, ED È UN BUCO CHE C'ERA DA SEMPRE. `/prezzi` è la pagina
+  // su cui si decide di pagare — la più importante del sito dopo la home — e
+  // non è mai passata sotto axe: né prima né dopo la riscrittura. Il controllo
+  // esisteva, ma non era puntato lì. È la stessa lezione del 27/7 con `/video`
+  // fuori dalla sitemap: averne uno non basta, va guardato l'elenco a cui è
+  // puntato. Qui sotto ci sono un selettore, una tabella e sette `<details>`:
+  // roba che senza contrasto e senza nomi accessibili non si usa.
+  "/prezzi",
   "/termini",
   "/privacy",
   "/attestato/token-non-valido",
