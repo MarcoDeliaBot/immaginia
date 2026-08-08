@@ -2321,12 +2321,58 @@ check(
 // ⚠️ LA FASCIA NON ARRIVA DAL BROWSER. Il corpo accettato contiene solo `piano`
 // e `periodicita`: se contenesse la fascia, chiunque sappia scrivere una parola
 // in una richiesta si regalerebbe la tariffa dei primi 500.
+// ⚠️ Aggiornato l'8/8 con la schermata d'ordine: il corpo accettato adesso
+// porta anche le DUE SPUNTE. Quello che NON deve mai portare resta lo stesso —
+// un identificativo di prezzo, una cifra o la fascia. La fascia in particolare:
+// chiederla al browser vorrebbe dire regalare la tariffa dei primi 500 a
+// chiunque sappia scrivere una parola in una richiesta.
 check(
-  /z\.object\(\{\s*piano: z\.enum\(\["pro", "ultra"\]\),\s*periodicita: z\.enum\(\["mensile", "annuale"\]\),\s*\}\)/.test(
-    abbonamenti,
-  ) && !/fase: z\./.test(abbonamenti),
-  "il browser manda solo piano e periodicita', mai la fascia ne' un prezzo",
+  /piano: z\.enum\(\["pro", "ultra"\]\)/.test(abbonamenti) &&
+    /periodicita: z\.enum\(\["mensile", "annuale"\]\)/.test(abbonamenti) &&
+    !/fase: z\./.test(abbonamenti) &&
+    !/priceId: z\./.test(abbonamenti) &&
+    !/centesimi: z\./.test(abbonamenti) &&
+    !/prezzo: z\./.test(abbonamenti),
+  "il browser manda una scelta e due spunte, mai la fascia ne' un prezzo",
 );
+// ── LE DUE SPUNTE DELL'ORDINE (8/8) ─────────────────────────────────────────
+// ⚠️ `obbligoDiPagare` e' `literal(true)`, non `boolean`: una richiesta che non
+// lo porta viene rifiutata dal validatore prima di arrivare al codice. Senza
+// quel riconoscimento (art. 51 c.2 Cod. Cons.) **il consumatore non e'
+// vincolato dal contratto** — la sanzione piu' dura del Codice, e non si ripara
+// dopo aver incassato.
+check(
+  /obbligoDiPagare: z\.literal\(true\)/.test(abbonamenti),
+  "senza il riconoscimento dell'obbligo di pagare il checkout non parte nemmeno",
+);
+// ⚠️ E il consenso si SCRIVE prima di aprire Stripe, senza un `try` che lascia
+// passare: aprire una cassa senza aver registrato il consenso vuol dire
+// incassare da un contratto a cui il consumatore non e' vincolato.
+check(
+  /const consensoId = await scriviConsenso\(\{/.test(abbonamenti) &&
+    abbonamenti.indexOf("scriviConsenso") <
+      abbonamenti.indexOf("stripe.checkout.sessions.create"),
+  "il consenso si scrive PRIMA di creare la sessione di pagamento",
+);
+// La schermata esiste, e il pulsante dice che si paga: e' una formula di legge,
+// non una scelta di copywriting.
+{
+  const ordineSrc = read("src/lib/i18n/en-ordine.ts");
+  const paginaOrdine = read("src/app/acquista/acquista-client.tsx");
+  check(
+    /"ordine\.pulsante": "Order with obligation to pay"/.test(ordineSrc),
+    "il pulsante dell'ordine dice, letto da solo, che si paga",
+  );
+  // ⚠️ Non prespuntate: una casella gia' segnata non e' un consenso. Si
+  // verifica che lo stato parta da `false`, che e' l'unica forma in cui il
+  // browser non la mostra segnata.
+  check(
+    /useState\(false\);\s*\n\s*const \[subito, setSubito\] = useState\(false\)/.test(
+      paginaOrdine,
+    ),
+    "le due caselle dell'ordine non sono prespuntate",
+  );
+}
 check(
   /const fase = promo\?\.attiva \? "primi500" : "primoAnno"/.test(abbonamenti),
   "la fascia la conta il server dai posti rimasti",

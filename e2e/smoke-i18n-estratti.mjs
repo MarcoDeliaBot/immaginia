@@ -78,6 +78,13 @@ const PAGINE = {
   brand: ["/dev/brand-kit-preview"],
   todo: ["/dev/dashboard-preview"],
   gallery: ["/gallery"],
+  // ── Il gruppo uscito l'8/8 con la schermata d'ordine ───────────────────
+  // ⚠️ `/acquista` si apre SENZA account e mostra «i piani a pagamento non
+  // sono ancora attivi»: e' vero per chiunque, oggi, ed e' il motivo per cui
+  // dentro la pagina il controllo sui piani spenti sta PRIMA di quello
+  // sull'accesso. Dietro l'accesso questa riga sarebbe verde su una pagina che
+  // la prova non ha mai potuto guardare.
+  ordine: ["/acquista"],
   // ── I 50 gruppi dei pannelli dell'editor (voce 82) ──────────────────────
   // Si vedono tutti su `/demo`, l'unica superficie dell'editor senza account.
   // ⚠️ Qui si prova che la superficie NON mostra chiavi grezze appena aperta;

@@ -406,6 +406,115 @@ una dimensione vera, perche' a viewport zero **tutto** risulta sbordare.
 
 ---
 
+## 8 agosto 2026 (sedicesimo blocco) - la schermata di consenso prima di Stripe
+
+Marco: «procedi con la schermata di consenso prima di Stripe». Era il primo dei
+tre blocchi rimasti prima del primo incasso, e l'unico che non si chiudeva in
+mezz'ora.
+
+### Perche' non poteva stare su Stripe
+
+L'art. 51 **comma 2** del Codice del Consumo pretende che, direttamente prima
+del pulsante, il cliente veda quattro cose — caratteristiche, prezzo totale IVA
+inclusa **per periodo di fatturazione**, durata con le condizioni per disdire, e
+l'eventuale durata minima — e riconosca espressamente che l'ordine comporta
+l'obbligo di pagare. La sanzione e' la piu' dura del Codice: se manca, **il
+consumatore non e' vincolato dal contratto**.
+
+L'art. 51 comma 8 aggiunge la seconda spunta, separata e mai prespuntata, per
+far partire il servizio dentro i 14 giorni di recesso — e dal 2023 quella
+spunta deve contenere **due** cose: la richiesta e il riconoscimento che a
+prestazione completata il recesso si perde.
+
+Sulla pagina ospitata di Stripe niente di tutto questo e' possibile: il testo
+che si puo' aggiungere e' decorativo, non registra un consenso e non torna
+indietro. Per questo adesso fra il clic e Stripe c'e' `/acquista`.
+
+⚠️ **Una correzione al mio stesso documento**: nel prompt per CoWork e nei
+Termini avevo scritto «art. 51 comma 3». E' il **comma 2**. Il comma 3 parla
+d'altro, e la differenza non e' formale: nel comma 2 c'e' la sanzione.
+
+### Il punto d'innesto, che non era quello ovvio
+
+I pulsanti che portano all'acquisto sono **quattro**, in tre file: il paywall,
+la pagina Account e le due barre laterali. Passano tutti da un imbuto solo,
+`use-checkout.ts`.
+
+Cambiando **li'** — «non aprire Stripe, porta alla schermata d'ordine» — il
+consenso copre tutte e quattro le porte con una modifica sola, e
+`subscription-modal.tsx`, che un'altra sessione ha appena riscritto per intero,
+**non si tocca**: zero righe, zero conflitti. ⚠️ E c'era una ragione tecnica in
+piu': un loro cancello pretende la stringa letterale `periodicita: periodo`
+dentro il modale, quindi riscrivere li' la chiamata lo avrebbe fatto diventare
+rosso pur migliorando il codice.
+
+### Cosa si conserva, e perche' proprio quello
+
+Non un `true`. La riga (migrazione v43) porta il piano, la periodicita', la
+fascia, il **prezzo in centesimi congelato in quell'istante** e la versione dei
+Termini mostrata. Fra un anno la domanda sara' «quanto costava allora e quale
+contratto aveva accettato», e il listino nel frattempo e' cambiato.
+
+⚠️ E si scrive **prima** di aprire Stripe, senza un `try` che lascia passare.
+Tutto il resto di quel file e' pieno di `try/catch` che proseguono — ed e'
+giusto li', perche' il baratto e' «perdere un premio» contro «perdere un
+pagamento». Qui e' opposto: aprire una cassa senza aver registrato il consenso
+vuol dire incassare da un contratto a cui il consumatore non e' vincolato.
+
+### Le stringhe: tradotte, ma fuori dal pacchetto iniziale
+
+Il criterio del progetto non e' «pubblica o privata»: e' che lingua parla il
+guscio intorno. `/prezzi` e `/termini` montano il telaio del sito e sono in
+italiano fisso; questa schermata e' la coda del flusso che parte dal paywall,
+che e' gia' tradotto — scriverla in italiano fisso vorrebbe dire far cambiare
+lingua a meta' pagamento a chi ha l'interfaccia in polacco.
+
+21 chiavi nuove in tutti e 32 i dizionari, con sette lingue scritte a mano. Ma
+in un **gruppo estratto** (`en-ordine.ts`), non in `en.ts`: quest'ultimo e' il
+fallback sincrono, sta nel pacchetto iniziale, e ogni chiave li' dentro la
+pagano tutte le pagine — le nove del paywall sono costate +564 byte a ognuna.
+
+### Tre difetti miei, trovati provando
+
+**1. Le asserzioni erano in inglese, la pagina rende in italiano.** La prima
+stesura delle prove cercava «minimum term» su una schermata che dice «Nessun
+vincolo di durata minima». E' la regola gia' scritta nel progetto — «una prova
+non si aggancia a una parola tradotta» — e c'e' pure un cancello che vieta i
+valori del dizionario italiano dentro le prove. Riscritte sui contrassegni.
+
+**2. Il blocco di prove stava in mezzo alla suite** e lasciava il browser sulla
+pagina di anteprima: tutte le asserzioni successive su `/prezzi` cadevano in
+timeout. Spostato in fondo.
+
+**3. Ho eseguito la suite contro una build vecchia** e ho letto un rosso che
+non esisteva piu': i contrassegni li avevo aggiunti **dopo** aver costruito. E'
+la stessa famiglia di «chiunque scriva in `.next` invalida la build
+precedente», vista dal lato opposto.
+
+### Come si prova una schermata che oggi non si puo' aprire
+
+`/acquista` mostra sempre «i piani non sono ancora attivi»: i prezzi su Stripe
+non esistono. Giusto cosi' — ma vorrebbe dire che il modulo vero, con le due
+caselle e il pulsante, non lo guarda nessuno. C'e' `/dev/acquista-preview`, che
+lo monta nello stato «pronto» con valori finti e risponde 404 in produzione: e'
+il pattern che il progetto usa gia' per le superfici che dipendono da uno stato
+che in prova non c'e'.
+
+Misurato: 13 asserzioni nuove nella suite dei prezzi (le quattro informazioni
+presenti e non vuote, le due caselle non spuntate, il pulsante spento finche' la
+prima non si spunta, la seconda che resta indipendente), zero violazioni di
+accessibilita' su `/acquista` a desktop e telefono, nessuna chiave grezza.
+Cinque cancelli nuovi, tutti collaudati.
+
+### 🔑 Dopo il deploy serve la migrazione
+
+`/admin` -> «Esegui la migrazione». In `tables` deve comparire
+`consenso_ordine`. Finche' non gira, il checkout **fallisce** invece di aprire
+Stripe — di proposito: e' il verso giusto quando la cosa che manca e' la prova
+del consenso.
+
+---
+
 ## 8 agosto 2026 (quindicesimo blocco) - i termini di servizio, riscritti
 
 Marco: «aggiorna i termini di servizio». Erano il blocco vero prima di

@@ -76,6 +76,7 @@ export const MIGRATED_TABLES = [
   "stripe_evento",
   "posto_promo",
   "premio_evento",
+  "consenso_ordine",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -762,6 +763,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v41();
   await v42();
   await v43();
+  await v44();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1371,6 +1373,63 @@ const v41 = async () => {
 // l'assegnazione ripetibile senza doppioni, che serve perche' il webhook puo'
 // essere consegnato piu' volte.
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// v43 — IL CONSENSO ALL'ORDINE, SCRITTO PRIMA DI STRIPE (8/8)
+//
+// ── PERCHE' UNA TABELLA E NON UN CAMPO ──
+// L'art. 51 comma 2 del Codice del Consumo pretende che, direttamente prima del
+// pulsante, il cliente veda quattro cose e riconosca espressamente che l'ordine
+// comporta l'obbligo di pagare. E l'art. 51 comma 8 pretende una richiesta
+// ESPLICITA e separata per far partire subito il servizio dentro i 14 giorni di
+// recesso. Senza quella richiesta, l'art. 57 comma 3 dice che chi recede non
+// paga NULLA per quello che ha usato.
+//
+// ⚠️ Quelle spunte non possono stare sulla pagina di Stripe: li' il testo che si
+// puo' aggiungere e' decorativo e non registra un consenso. Devono stare su una
+// NOSTRA schermata, e il consenso va SCRITTO — perche' fra un anno, se qualcuno
+// contesta, la domanda sara' «cosa ha visto e cosa ha spuntato», e la risposta
+// non puo' essere «ci fidiamo».
+//
+// ── COSA SI CONSERVA, E PERCHE' PROPRIO QUESTO ──
+// Non basta un `true`: si conserva **cosa aveva davanti**. Il piano, la
+// periodicita', la fascia e il prezzo in centesimi congelati in quel momento —
+// perche' il listino cambia e la prova deve dire quanto costava allora — piu' la
+// versione dei Termini mostrata. E le due spunte separate, che sono due fatti
+// giuridici diversi.
+//
+// La riga si scrive PRIMA di aprire Stripe, non dopo il pagamento: il consenso
+// si da' all'ordine. Se poi il carrello viene abbandonato resta una riga senza
+// sessione, ed e' corretto cosi' — non consuma niente e racconta cos'e'
+// successo.
+// ─────────────────────────────────────────────────────────────────────────────
+const v44 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "consenso_ordine" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "piano" text NOT NULL,
+      "periodicita" text NOT NULL,
+      "fase" text NOT NULL,
+      "prezzoCentesimi" integer NOT NULL,
+      "terminiVersione" text NOT NULL,
+      "obbligoDiPagare" boolean NOT NULL DEFAULT false,
+      "attivazioneImmediata" boolean NOT NULL DEFAULT false,
+      "sessionId" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  // Per ritrovare l'ultimo consenso di una persona senza scandire la tabella:
+  // serve al webhook, che deve legare il consenso all'abbonamento nato.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "consenso_ordine_utente_idx"
+    ON "consenso_ordine" ("userId", "createdAt")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "consenso_ordine_sessione_idx"
+    ON "consenso_ordine" ("sessionId")
+  `);
+};
+
 const v42 = async () => {
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS "posto_promo" (

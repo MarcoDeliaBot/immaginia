@@ -7,6 +7,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { fasciaDaPriceIdIn, risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import { postiPromo } from "@/lib/server/promo";
+import { legaConsensoAllaSessione, scriviConsenso } from "@/lib/server/consenso-ordine";
 
 import {
   DAY_IN_MS,
@@ -125,6 +126,18 @@ const app = new Hono()
       z.object({
         piano: z.enum(["pro", "ultra"]),
         periodicita: z.enum(["mensile", "annuale"]),
+        // ── ⚠️ LE DUE SPUNTE, E SONO DUE FATTI DIVERSI (8/8) ────────────────
+        // `obbligoDiPagare` è il riconoscimento dell'art. 51 comma 2: senza,
+        // **il consumatore non è vincolato dal contratto**. È la sanzione più
+        // dura del Codice del Consumo, e per questo qui è `literal(true)`: una
+        // richiesta che non la porta non è un ordine valido, e viene rifiutata
+        // dal validatore prima ancora di arrivare al codice.
+        //
+        // `attivazioneImmediata` è l'art. 51 comma 8, ed è **facoltativa**:
+        // cambia solo che cosa si rimborsa in caso di recesso. Chi non la
+        // spunta viene rimborsato per intero.
+        obbligoDiPagare: z.literal(true),
+        attivazioneImmediata: z.boolean(),
       }),
     ),
     async (c) => {
@@ -134,7 +147,7 @@ const app = new Hono()
       return c.json({ error: "Unauthorized" }, 401);
     }
 
-    const { piano, periodicita } = c.req.valid("json");
+    const { piano, periodicita, attivazioneImmediata } = c.req.valid("json");
 
     // ── I MESI GUADAGNATI DIVENTANO SCONTO (30/7, punto 1) ────────────────
     // Chi ha portato amici o mandato segnalazioni accettate ha maturato dei
@@ -230,11 +243,29 @@ const app = new Hono()
     // Quello che deve sopravvivere al giro su Stripe e tornare indietro nel
     // webhook. ⚠️ La **fascia** è la parte che conta: due clienti possono pagare
     // 5,90 per motivi diversi, e al rinnovo devono succedere due cose diverse.
+    // ── ⚠️ IL CONSENSO SI SCRIVE PRIMA DI APRIRE LA CASSA ────────────────────
+    // Non dopo, e non «se riesce». Aprire una sessione di pagamento senza aver
+    // registrato il riconoscimento dell'obbligo di pagare vuol dire incassare
+    // da un contratto a cui il consumatore **non e' vincolato** (art. 51 c.2).
+    // Quindi qui NON c'e' un `try` che lascia passare: se la scrittura fallisce,
+    // il checkout fallisce con lei. E' il verso opposto a quello dei premi, e la
+    // ragione e' che il baratto e' opposto.
+    const consensoId = await scriviConsenso({
+      userId: auth.token.id,
+      piano,
+      periodicita,
+      fase,
+      prezzoCentesimi: prezzo.centesimi,
+      obbligoDiPagare: true,
+      attivazioneImmediata,
+    });
+
     const nostriDati = {
       userId: auth.token.id,
       piano,
       periodicita,
       fase,
+      consensoId,
     };
 
     const session = await stripe.checkout.sessions.create({
@@ -270,6 +301,8 @@ const app = new Hono()
       // il webhook non saprebbe più da quale fascia viene chi rinnova.
       subscription_data: { metadata: nostriDati },
     });
+
+    await legaConsensoAllaSessione(consensoId, session.id);
 
     const url = session.url;
     

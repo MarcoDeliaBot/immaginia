@@ -124,6 +124,8 @@ try {
     );
   }
   await pg.setViewportSize({ width: 1400, height: 1000 });
+
+
   // ── ⚠️ RISCRITTO IL 3/8, E VALE IN TUTTI E DUE GLI STATI ──────────────────
   // Prima pretendeva il contrassegno della promozione, punto. Ma finché i piani
   // non si possono comprare quel contrassegno non c'è — «restano 500 posti» su
@@ -223,6 +225,65 @@ try {
   check(
     (await pg.evaluate(() => localStorage.getItem("immaginia.invito"))) === null,
     "un codice che non ha la forma giusta non si ricorda",
+  );
+
+
+  // ═══ LA SCHERMATA D'ORDINE (8/8) ═════════════════════════════════════════
+  // ⚠️ Perche' `/dev/acquista-preview` e non `/acquista`: quest'ultima oggi
+  // mostra sempre «i piani non sono ancora attivi», perche' i prezzi su Stripe
+  // non esistono. Giusto cosi', ma vorrebbe dire che il modulo vero non lo
+  // guarda nessuno — e su una schermata da cui dipende se un contratto e'
+  // vincolante non basta averlo scritto.
+  //
+  // ⚠️ E si guardano i CONTRASSEGNI, non le parole: la pagina e' tradotta in 32
+  // lingue, e la prima stesura di questo blocco cercava frasi inglesi su una
+  // schermata che rende in italiano. E' la regola gia' scritta nel progetto —
+  // «una prova non si aggancia a una parola tradotta» — e c'e' pure un
+  // cancello che vieta i valori del dizionario italiano dentro le prove.
+  await pg.goto(`${BASE_URL}/dev/acquista-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="pagina-acquista"]', { timeout: 30_000 });
+
+  // Le quattro cose dell'art. 51 comma 2 devono stare LI', sopra il pulsante,
+  // e non dentro un pannello da aprire: si verifica che ognuna sia presente e
+  // non vuota.
+  for (const [id, cosa] of [
+    ["acquista-piano", "che cosa si compra"],
+    ["acquista-totale", "il totale per periodo"],
+    ["acquista-durata", "la durata e il rinnovo"],
+    ["acquista-disdetta", "come si disdice"],
+    ["acquista-vincolo", "che non c'e' durata minima"],
+  ]) {
+    const testo = (await pg.locator(`[data-testid="${id}"]`).innerText()).trim();
+    check(testo.length > 5, `l'ordine dichiara ${cosa} (${testo.slice(0, 40)})`);
+  }
+  // Il totale porta la cifra vera, non un segnaposto: e' l'unica cosa che si
+  // puo' cercare per contenuto senza agganciarsi a una traduzione.
+  check(
+    /79/.test(await pg.locator('[data-testid="acquista-totale"]').innerText()),
+    "e il totale mostra la cifra, non un segnaposto",
+  );
+
+  // ⚠️ MAI PRESPUNTATE. Una casella gia' segnata non e' un consenso: e' un
+  // consenso che non e' mai stato dato.
+  for (const q of ["pagare", "attivazione"]) {
+    check(
+      !(await pg.locator(`[data-testid="acquista-spunta-${q}"]`).isChecked()),
+      `la casella «${q}» nasce NON spuntata`,
+    );
+  }
+
+  const bottone = pg.locator('[data-testid="acquista-ordina"]');
+  check(await bottone.isDisabled(), "senza la prima spunta il pulsante d'ordine e' spento");
+  await pg.locator('[data-testid="acquista-spunta-pagare"]').check();
+  check(await bottone.isEnabled(), "spuntando la prima casella il pulsante si accende");
+  // ⚠️ La seconda resta un'altra cosa: sono due fatti giuridici diversi, e
+  // spuntare la prima non deve trascinarla.
+  check(
+    !(await pg.locator('[data-testid="acquista-spunta-attivazione"]').isChecked()),
+    "e la seconda casella resta indipendente dalla prima",
   );
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
