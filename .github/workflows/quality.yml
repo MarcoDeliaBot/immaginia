@@ -109,9 +109,11 @@ jobs:
       #
       # ── ⚠️ DUE OPZIONI CHE NON SONO DETTAGLI (3/8, primo tentativo rosso) ──
       # **`include-hidden-files: true`**: senza, questo passo carica ZERO byte.
-      # `actions/upload-artifact@v4` scarta i file nascosti, e nascosto vuol
-      # dire «il nome comincia con un punto» — cioe' **`.next` stesso**. Il log
-      # diceva «No files were found with the provided path».
+      # L'azione scarta i file nascosti (`include-hidden-files` predefinito a
+      # `false`), e nascosto vuol dire «il nome comincia con un punto» — cioe'
+      # **`.next` stesso**. Il log diceva «No files were found with the provided
+      # path». Il predefinito non e' cambiato salendo a v7: verificato
+      # nell'`action.yml` del tag, non dedotto.
       #
       # **`if-no-files-found: error`**: e' il valore che rende quel difetto
       # visibile. Con il predefinito (`warn`) il passo ha solo avvisato,
@@ -119,8 +121,24 @@ jobs:
       # e' arrivato quattro job piu' in la' sotto forma di «Artifact not found»
       # — cioe' nel posto sbagliato, con la causa a un altro job di distanza.
       # Un passo che non fa il suo lavoro deve fallire dove sta.
+      #
+      # ── ⚠️ DA v4 A v7 (8/8): NON e' un aggiornamento di cortesia ────────────
+      # GitHub sta ritirando Node 20 dai runner. Le corse di oggi sono ancora
+      # verdi ma portano un avviso — «forced to run on Node.js 24» — e quando
+      # smetteranno di forzarlo il passo si ferma, cioe' si ferma TUTTA la
+      # catena: i quattro job del browser prendono il build da qui.
+      #
+      # Scelto il major piu' recente dopo aver letto l'`action.yml` del tag,
+      # perche' fra v4 e v7 ci sono tre major e le note dei rilasci non elencano
+      # gli input. Verificato uno per uno che i quattro che usiamo esistano
+      # ancora con lo stesso significato: `include-hidden-files`,
+      # `if-no-files-found`, `retention-days`, `compression-level`.
+      # ⚠️ E il parametro NUOVO che conta e' `archive`, predefinito a `true`:
+      # l'artefatto continua a essere uno zip, che e' cio' che il passo di
+      # scaricamento si aspetta. Se un domani lo si mettesse a `false`, si puo'
+      # caricare un solo file e il nome dell'artefatto verrebbe ignorato.
       - name: "Passa il build ai job del browser"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: next-build
           path: |
@@ -205,8 +223,22 @@ jobs:
       # Il build arriva da `static-checks`, non si rifa'. `next start` legge
       # `.next` e basta: `node_modules` lo mette `npm ci` qui sopra, `public/`
       # viene dal checkout.
+      # ── ⚠️ DA v4 A v8 (8/8), stesso motivo del passo che carica ────────────
+      # Node 20 esce dai runner. Qui i major saltati sono QUATTRO, e le due
+      # novita' che potevano mordere sono state guardate nell'`action.yml`:
+      #   · `skip-decompress` (predefinito `false`) — l'artefatto arriva zippato
+      #     da `upload-artifact@v7`, che archivia di suo, e qui viene aperto
+      #     come prima. Le due versioni sono diverse ma la coppia regge, ed e'
+      #     la ragione per cui si guardano INSIEME;
+      #   · `digest-mismatch` (predefinito `error`) — un artefatto che arriva
+      #     corrotto adesso ferma il job invece di proseguire. E' un guadagno:
+      #     prima il danno si sarebbe visto piu' avanti, come una suite rossa
+      #     senza motivo apparente.
+      # Gli input che usiamo, `name` e `path`, sono immutati. ⚠️ La rottura di
+      # `path` introdotta in v5 riguarda i download **per id** (`artifact-ids`),
+      # che qui non si usano.
       - name: "Prendi il build gia' fatto"
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: next-build
           path: .next

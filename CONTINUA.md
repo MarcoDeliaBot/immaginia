@@ -19,6 +19,42 @@
 
 ---
 
+## 8 agosto 2026 (quarto blocco) - le azioni di GitHub escono da Node 20
+
+Le corse erano verdi ma portavano un avviso: `upload-artifact@v4` e
+`download-artifact@v4` girano su Node 20, che GitHub sta ritirando dai runner,
+e oggi vengono **forzate** su Node 24. Finche' e' un avviso non rompe niente;
+quando smetteranno di forzarlo si ferma il passo che passa il build — cioe' si
+ferma tutta la catena, perche' i quattro job del browser prendono il build da
+li'.
+
+Aggiornate al major piu' recente: **upload `v4 → v7`**, **download `v4 → v8`**.
+`checkout@v5` e `setup-node@v6` erano gia' a posto.
+
+⚠️ **Sono tre e quattro major saltati, e le note dei rilasci NON elencano gli
+input**: dicono «BREAKING: supporta Node 24» e poco altro. Quindi la verifica e'
+stata fatta sull'`action.yml` **del tag**, che e' la fonte vera — uno per uno,
+i quattro parametri che usiamo esistono ancora con lo stesso significato
+(`include-hidden-files`, `if-no-files-found`, `retention-days`,
+`compression-level`), e `runs.using` dichiara `node24` su entrambe.
+
+Le due novita' che potevano mordere, guardate prima e non dopo:
+
+- **`archive`** (upload v7), predefinito `true`: l'artefatto resta uno zip,
+  che e' cio' che lo scaricamento si aspetta. A `false` si potrebbe caricare un
+  solo file e il nome dell'artefatto verrebbe ignorato;
+- **`digest-mismatch`** (download v8), predefinito `error`: un artefatto
+  corrotto adesso ferma il job invece di proseguire. E' un guadagno — prima il
+  danno sarebbe emerso piu' avanti, come una suite rossa senza motivo apparente.
+
+Le due versioni sono disallineate (v7 e v8) perche' le due azioni hanno storie
+di rilascio diverse: vanno guardate **come coppia**, ed e' il motivo per cui
+`skip-decompress` e `archive` sono stati letti insieme.
+
+Il file e' stato validato con un parser YAML prima di spingerlo — un file dei
+controlli rotto non fa nemmeno partire la corsa, quindi non darebbe un rosso:
+darebbe silenzio.
+
 ## 8 agosto 2026 (terzo blocco) - «Community» passa sotto l'avatar
 
 Marco, guardando `/reputazione`: «Community devi spostarlo sotto avatar».
