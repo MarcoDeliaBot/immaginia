@@ -19,6 +19,7 @@ import type { Metadata } from "next";
 import { quadroEsecuzione } from "@/lib/ambiente-esecuzione";
 
 import "./admin-tema.css";
+import "./admin-componenti.css";
 import { SCRIPT_TEMA } from "./admin-tema";
 import { AdminShell } from "./admin-shell";
 

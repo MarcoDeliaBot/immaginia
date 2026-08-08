@@ -27,6 +27,7 @@ import { GRUPPI_NAV } from "./admin-nav";
 import { InterruttoreTema } from "./admin-tema";
 import { PaletteComandi } from "./admin-comandi";
 import { AREE_ADMIN, ContestoArea, type AreaAdmin } from "./admin-sidebar";
+import { FornitoreAvvisi } from "./admin-ui-livelli";
 
 import type { Ambiente } from "@/lib/ambiente-esecuzione";
 
@@ -119,6 +120,10 @@ export const AdminShell = ({
 
   return (
     <ContestoArea.Provider value={{ area, cambia }}>
+      {/* Il fornitore degli avvisi avvolge tutta la console: una conferma la
+        * puo' chiedere qualunque sezione, e non ha senso che ognuna si porti
+        * dietro il proprio angolo in basso a destra. */}
+      <FornitoreAvvisi>
       <div className="adm-app">
         <aside
           className={cassetto ? "adm-rail adm-rail-aperta" : "adm-rail"}
@@ -264,6 +269,7 @@ export const AdminShell = ({
           }}
         />
       </div>
+      </FornitoreAvvisi>
     </ContestoArea.Provider>
   );
 };
