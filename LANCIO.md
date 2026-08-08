@@ -84,23 +84,30 @@ Sono sul tuo profilo: chiuderli è un gesto pubblico, non un riordino. Il 4/8 li
 ho aperti e misurati uno per uno, così la decisione non parte da zero — e il
 **7/8 ho rimisurato le distanze**, che nel frattempo erano cresciute.
 
-- [ ] **Issue #3 — ⚠️ NON si chiude: qui c'era scritto il contrario, ed era
-      sbagliato.** Fino al 7/8 questa riga diceva «si chiude e basta, non è una
-      decisione», sulla base di una verifica **parziale**: chi la scrisse
-      controllò OAuth e gli scope — che ci sono davvero — e diede per fatto il
-      resto. Rimisurati i nove criteri di accettazione uno per uno il 7/8,
-      **quattro non sono soddisfatti**:
-      · lo scope **`assets:write`**: zero occorrenze in tutto il repository;
-      · **`immaginia_duplicate_project`**: non esiste, con nessun nome;
-      · **`idempotencyKey`** — «i retry non generano duplicati»: zero
-        occorrenze. È l'unica difesa contro un assistente che riprova e crea
-        tre progetti identici;
-      · **il registro delle scritture** — «tutte le scritture sono
-        registrate»: nessuna traccia in `mcp.ts`.
-      Quello che c'è per davvero: i due endpoint `.well-known/` rispondono
-      **200 in produzione**, gli scope `projects:read`/`projects:write` sono
-      nel codice, `immaginia_create_project` esiste e i token hanno `revokedAt`.
-      **Resta aperta**, e chiuderla farebbe sparire del lavoro vero
+- [ ] **Issue #3 — ✅ il lavoro C'È: puoi chiuderla.** ⚠️ **Questa riga ti ha
+      detto il contrario per un giorno, e il motivo è un orologio.** Il 7/8
+      alle **21:05** qui è stato scritto «quattro criteri non sono
+      soddisfatti», ed **era vero in quel momento**. Alle **22:18** — settanta-
+      tré minuti dopo — il lavoro è stato fatto (commit `47af58b`, «voci 80 e
+      81 chiuse, e la issue #3 completata»), e nessuno è tornato indietro a
+      riscrivere questa pagina. Rimisurato l'8/8, criterio per criterio:
+      · lo scope **`assets:write`**: c'è (in `mcp.ts`, `oauth/protocollo.ts`,
+        `api-token.ts`);
+      · **duplicare un progetto**: c'è, è la rotta `/projects/:id/duplica`;
+      · **i retry non generano duplicati**: c'è, `lib/idempotenza.ts` con la
+        migrazione `v40`;
+      · **tutte le scritture sono registrate**: ci sono, **11** registrazioni;
+      · **accessi senza permesso rifiutati** e **nessun token nei log**: ci
+        sono, e le 38 prove del server MCP li verificano.
+      Una sola differenza, e te la dico invece di nasconderla: la issue chiede
+      che la risposta contenga `projectId` ed `editorUrl`, mentre contiene `id`
+      e `url`. **La sostanza c'è** — l'assistente riceve l'identificativo e
+      l'indirizzo per aprire l'editor — **il nome dei due campi no**.
+      ⚠️ E c'è un'ultima cosa che nessun documento può misurare al posto tuo:
+      il giro completo *due chiamate vere → un progetto solo* **non è mai stato
+      eseguito** contro un database vero. È provato il ragionamento e la
+      superficie. È lo stesso blocco della prova del cestino: serve il ramo
+      Neon del punto 1
 - [ ] **Issue #5** (sorveglianza giornaliera di CI e roadmap) — è la più utile
       delle quattro rimaste: se fosse stata viva, `main` non sarebbe rimasto
       rosso dodici ore **e i 2.000 minuti non sarebbero finiti in silenzio**

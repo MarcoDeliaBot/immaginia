@@ -19,6 +19,60 @@
 
 ---
 
+## 8 agosto 2026 (quinto blocco) - la issue #3 diceva due cose opposte in quattro documenti
+
+Marco: «sistema anche le contraddizioni sulla issue #3 nei documenti».
+
+**Chi aveva ragione: il codice.** Rimisurati uno per uno i criteri di
+accettazione — e sono **sei**, non nove: anche quel numero era sbagliato, e
+girava identico in tre posti.
+
+| Criterio | Misura dell'8/8 |
+|---|---|
+| `assets:write` | c'è: `mcp.ts`, `oauth/protocollo.ts`, `api-token.ts` |
+| duplicare un progetto | c'è: rotta `/projects/:id/duplica` |
+| i retry non duplicano | c'è: `lib/idempotenza.ts`, migrazione `v40` |
+| tutte le scritture registrate | ci sono: **11** `logActivity` |
+| accessi senza ambito rifiutati | `insufficient_scope`, col challenge che dice quale manca |
+| nessun token nei log | verificato dalle 38 prove di `test-mcp-server` |
+
+⚠️ **Un solo scarto, e resta scritto invece di essere nascosto**: la issue
+chiede che la risposta porti `projectId` ed `editorUrl`; porta `id` e
+`url: /editor/<id>`. Sostanza sì, lettera no — ed è proprio questo genere di
+differenza che ha prodotto due letture opposte della stessa issue.
+
+### La causa non è stata una svista di giudizio: è un orologio
+
+- **7/8, 21:05** — `f98155c` scrive «quattro criteri non sono soddisfatti».
+  **Era vero in quel momento.**
+- **7/8, 22:18** — `47af58b` fa il lavoro: «voci 80 e 81 chiuse, e la issue #3
+  completata».
+- Nessuno torna indietro a riscrivere le righe delle 21:05.
+
+Settantatré minuti, e da lì in poi **quattro documenti** hanno raccontato uno
+stato che non esisteva più: `LANCIO.md` (dove Marco decide), la tabella dei
+lavori in corso di `ROADMAP.md`, la tabella «Non miei» della stessa roadmap, e
+`docs/DOVE-SIAMO.md`. La riga della tabella «Non miei» era **contraddittoria da
+sola**: diceva «NON è consegnata» e nove righe dopo «si chiude, non si decide».
+Chi leggeva sceglieva la versione che incontrava per prima.
+
+### Che cosa NON è stato toccato, e perché
+
+- **Il diario**: le voci del 7/8 restano come sono. Un diario è cronologico —
+  «l'ottavo blocco» racconta le 21:05 e «il decimo» le 22:18, ed è giusto che si
+  leggano in quell'ordine. Riscrivere il passato per farlo somigliare al
+  presente è il modo migliore per non accorgersi mai di questi scarti.
+- **La sezione storica del 4/8** in `ROADMAP.md`: stessa ragione, ed è la regola
+  già scritta in testa al file.
+- **La issue su GitHub**: chiuderla è un gesto pubblico sul profilo di Marco.
+  Qui si scrive che il lavoro c'è; il pulsante lo preme lui.
+
+⚠️ **E una cosa che nessun documento può misurare**, ripetuta perché non si
+perda di nuovo: il giro completo *due chiamate vere → un progetto solo* non è
+mai stato eseguito contro un database vero. Sono provati il ragionamento (9
+unitarie) e la superficie. Serve il ramo Neon di prova — lo stesso blocco della
+cancellazione del cestino.
+
 ## 8 agosto 2026 (quarto blocco) - le azioni di GitHub escono da Node 20
 
 Le corse erano verdi ma portavano un avviso: `upload-artifact@v4` e
