@@ -19,6 +19,128 @@
 
 ---
 
+## 8 agosto 2026 (undicesimo blocco) - blocco 4, prima parte: il checkout sceglie
+
+Il blocco 4 è «Stripe: otto prezzi, passaggio di fascia, webhook idempotenti».
+Questa è la prima parte: **il checkout smette di conoscere un prezzo solo**.
+
+### La cosa che rendeva inutile tutto il resto
+
+Prima di scrivere una riga ho fatto mappare il sottosistema da cinque lettori
+indipendenti, e due hanno trovato la stessa cosa per strade diverse:
+
+⚠️ **La colonna si chiama `priceId` e conteneva l'identificativo del PRODOTTO.**
+Il webhook scriveva `price.product` — `prod_…` invece di `price_…` — in tutti e
+due i punti in cui la scrive. Nessuno se n'era accorto perché finora quel valore
+serviva solo come «campo non vuoto» dentro una guardia.
+
+Ma tutto il blocco 4 poggia sul riconoscere la **fascia** da quel valore.
+Collegando gli otto prezzi senza correggerla, `fasciaDaPriceId` non avrebbe
+trovato corrispondenza **mai**, e chi comprava l'Ultra sarebbe risultato Pro.
+Zero errori, zero righe nei log: solo il livello sbagliato. È il tipo di difetto
+che si scopre da un cliente arrabbiato tre settimane dopo.
+
+### Cosa c'era, e cosa c'è adesso
+
+Il pulsante «Passa a Pro» mandava una **POST vuota**: nessun parametro, nessun
+corpo. Il prezzo veniva da una sola variabile scritta a mano dentro
+`line_items`. E l'impianto per fare la cosa giusta — otto prezzi per nome,
+`risolviPrezzo`, `fasciaDaPriceId` — esisteva dal blocco 1 e **non era importato
+da nessun file dell'applicazione**: zero chiamanti, zero prove.
+
+Adesso il browser manda **una scelta**: `piano` e `periodicita`. Nient'altro.
+Non un identificativo di prezzo, non una cifra, e soprattutto **non la fascia**:
+quella la conta il server dai posti rimasti. Chiederla al browser vorrebbe dire
+regalare la tariffa dei primi 500 a chiunque sappia scrivere una parola in una
+richiesta.
+
+Se il prezzo di quella fascia non è configurato, il checkout **rifiuta**. Non
+ripiega su un altro: ripiegare vuol dire far pagare a qualcuno una cifra diversa
+da quella che ha appena letto.
+
+E la sessione riusa il **cliente Stripe che esiste già** invece di crearne uno
+nuovo a ogni acquisto: senza, al secondo acquisto nascevano due clienti con la
+stessa email, e il portale — che apre quello salvato in tabella — poteva finire
+su quello sbagliato. Cioè «cambia piano» e «aggiorna la carta» avrebbero
+lavorato su un cliente diverso da quello che paga.
+
+### Due cose tolte, e una era un ordine
+
+**Il «primo mese a 1 €» non c'è più.** Lo elimina la correzione vincolante al
+mandato, insieme a 4,90 e 9,90, sostituito dalla promozione dei primi 500 — che
+è **un prezzo**, non uno sconto, perché deve restare uguale a ogni rinnovo.
+
+⚠️ E non era solo una decisione commerciale: quel coupon era **già rotto per
+costruzione** e sarebbe esploso il giorno del lancio. Calcolava lo sconto come
+`PREZZO_MESE - 1`, cioè su una sola delle tre fasce. Sulla promozione dei primi
+500 lo sconto sarebbe stato **più grande del prezzo**, e Stripe avrebbe
+rifiutato la sessione: un pagamento che non si apre. Sull'annuale avrebbe tolto
+6,90 su 79. Il commento diceva di aver previsto il caso, ma `Math.max(1, …)`
+protegge solo dal negativo.
+
+**Un premio in mesi non si applica più all'annuale.** Un coupon al 100% con
+`duration_in_months: 1` copre **la prima fattura**: su un piano mensile è un
+mese, su un annuale è **un anno intero regalato per un invito**, e il tetto di
+dodici mesi sarebbe diventato fino a dodici anni di Pro. Finché esisteva un solo
+prezzo mensile il caso non poteva capitare; esiste da oggi. I mesi non si
+bruciano: restano contati per il primo rinnovo mensile.
+
+### Le regole dei prezzi adesso si possono provare
+
+⚠️ **Avevano zero prove, e non per pigrizia.** Vivevano in `listino-server.ts`,
+che comincia con `import "server-only"` — una riga giusta, che impedisce a un
+identificativo di finire nel JavaScript che chiunque può leggere. Ma
+`server-only` **fuori da Next non si risolve**: qualunque test che provasse a
+importarle moriva con «Cannot find module». Le funzioni che decidono quanto paga
+un cliente erano coperte solo da un controllo che confronta il **testo** del
+sorgente — e un controllo sul testo dice che la riga è scritta, non che è
+giusta.
+
+La logica è uscita in `listino-prezzi.ts`, che non legge `process.env` ma lo
+**riceve come argomento** — la stessa idea per cui `risolviPiano` prende
+`adesso` invece di chiamare l'orologio. Dodici prove nuove.
+
+⚠️ **E `listino-server.ts` è stato cancellato, dopo un tentativo fallito.** Per
+un'ora è rimasto come guscio: teneva il marchio e passava `process.env`. Non ha
+funzionato, e la ragione è misurata — **qualunque** file del server che lo
+importasse trascinava `server-only` nel grafo delle prove, e due suite esistenti
+cadevano. Non erano suite mal scritte: `oauth-endpoint.test.ts` monta l'API
+vera, ed è giusto che lo faccia. Tenerlo voleva dire scegliere fra la protezione
+e le prove, e con zero chiamanti sarebbe stato anche codice morto — il difetto
+che questo progetto ha già pagato con `PIANI_A_PAGAMENTO_ATTIVI`.
+
+La protezione non è sparita: è diventata **strutturale invece che dichiarata**.
+Il marchio serviva contro un modulo che legge l'ambiente con chiavi **scritte
+nel codice**, perché quelle un impacchettatore le sostituisce e finiscono nel
+JavaScript che chiunque può leggere. Qui la chiave è **calcolata a runtime**:
+non c'è niente da sostituire, e nel browser `process.env` è vuoto. Al posto del
+marchio c'è un cancello che cammina in tutto `src/` e verifica che nessun
+componente del browser importi quel file — con un controllo positivo sopra, che
+pretende di aver trovato più di cento componenti, perché un cammino rotto
+sarebbe verde su un elenco vuoto.
+
+⚠️ **E scrivendole è venuto fuori un rischio che non avevo considerato**: gli
+otto valori li incolla una persona, a mano, in otto righe che si somigliano
+tutte. Sbagliarne una copia-incolla è la cosa più probabile dell'intera
+procedura — e sarebbe **muta**: il checkout aprirebbe una sessione valida che
+addebita la cifra di un'altra fascia. Adesso `prezziDuplicatiIn` se ne accorge.
+
+### Cosa NON è chiuso del blocco 4
+
+- **Il passaggio dopo dodici mesi** dal prezzo del primo anno a quello di
+  rinnovo. Stripe non lo fa da solo: senza, i due prezzi di rinnovo non li userà
+  mai nessuno e il rincaro annunciato non avverrà.
+- **L'idempotenza del webhook.** Oggi non c'è per niente, e Stripe ritenta: un
+  `checkout.session.completed` riconsegnato crea una **seconda riga** di
+  abbonamento, che fra l'altro consuma un secondo posto dei 500.
+- **L'assegnazione atomica del posto** fra i primi 500. Oggi il contatore è una
+  previsione in cache, non una prenotazione.
+- **Il paywall vende solo il mensile.** Nomina l'annuale nel testo ma ha un
+  pulsante solo. La scelta lì dentro vuole nuove chiavi in 32 dizionari: è una
+  voce a sé, non un dettaglio da infilare qui.
+
+---
+
 ## 8 agosto 2026 (decimo blocco) - il lancio commerciale, blocco 3: un risolutore solo
 
 «Chi ha diritto a cosa» aveva **quattro** risposte, non tre come diceva la

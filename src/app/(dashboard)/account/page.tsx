@@ -751,7 +751,7 @@ const AccountPage = () => {
               type="button"
               data-testid="account-upgrade"
               disabled={checkout.isPending}
-              onClick={() => checkout.mutate()}
+              onClick={() => checkout.mutate({ piano: "pro", periodicita: "mensile" })}
               className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-white disabled:opacity-50"
             >
               {checkout.isPending ? <Loader2 className="size-4 animate-spin" /> : <Crown className="size-4" />}

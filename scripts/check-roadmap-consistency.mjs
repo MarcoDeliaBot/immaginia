@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -2244,9 +2244,8 @@ check(
 // codice che gira non e' piu' un premio: e' uno sconto per chiunque lo trovi.
 const abbonamenti = read("src/app/api/[[...route]]/subscriptions.ts");
 check(
-  (abbonamenti.match(/max_redemptions: 1/g) ?? []).length >= 2 &&
-    /duration_in_months: mesi/.test(abbonamenti),
-  "i coupon dei premi valgono una volta sola e per i mesi guadagnati",
+  /max_redemptions: 1/.test(abbonamenti) && /duration_in_months: mesi/.test(abbonamenti),
+  "il coupon dei premi vale una volta sola e per i mesi guadagnati",
 );
 // SE IL COUPON NON NASCE, SI PAGA LO STESSO. Bloccare un pagamento per non
 // essere riusciti a fare un regalo e' il baratto sbagliato.
@@ -2254,12 +2253,92 @@ check(
   /\.\.\.\(sconto \? \{ discounts: sconto \} : \{\}\)/.test(abbonamenti),
   "senza sconto il checkout parte comunque",
 );
-// I due sconti si ESCLUDONO, con precedenza ai mesi guadagnati: il contrario
-// brucerebbe un premio da dodici mesi per risparmiarne sei euro.
+// ── ⚠️ IL «PRIMO MESE A 1 €» NON DEVE TORNARE (8/8, ordine di Marco) ────────
+// La correzione vincolante al mandato di lancio lo elimina, insieme a 4,90 e
+// 9,90, e lo sostituisce con la promozione dei primi 500 — che è **un prezzo**,
+// non uno sconto, perché deve restare uguale a ogni rinnovo.
+// Non era solo una scelta commerciale: quel coupon calcolava lo sconto su
+// `PREZZO_MESE - 1`, cioè su una sola delle tre fasce. Sulla promozione lo
+// sconto sarebbe stato più grande del prezzo e Stripe avrebbe rifiutato la
+// sessione; sull'annuale avrebbe tolto 6,90 su 79.
+// Questo controllo guarda il CODICE, non i commenti: nel file c'è un commento
+// lungo che spiega perché è stato tolto, e cercare la stringa nel sorgente
+// grezzo pescherebbe quello — l'errore già pagato il 27/7 col `data-testid`.
 check(
-  /if \(mesi > 0 && !sconto\)/.test(abbonamenti) &&
-    abbonamenti.indexOf('motivo: "invito"') < abbonamenti.indexOf("duration_in_months: mesi"),
-  "primo mese a 1 € e mesi guadagnati non si sommano",
+  !/motivo: "invito"/.test(soloCodice(abbonamenti)) &&
+    !/amount_off/.test(soloCodice(abbonamenti)),
+  "il «primo mese a 1 €» resta eliminato: nessuno sconto in cifra fissa nel checkout",
+);
+// ── I MESI PREMIO NON SI APPLICANO ALL'ANNUALE ─────────────────────────────
+// Un coupon al 100% con `duration_in_months: 1` copre la prima fattura: su un
+// piano mensile è un mese, su un annuale è **un anno intero regalato per un
+// invito**, e il tetto di 12 mesi diventerebbe fino a dodici anni di Pro.
+// Finché esisteva un solo prezzo mensile il caso non poteva capitare.
+check(
+  /if \(mesi > 0 && !sconto && periodicita === "mensile"\)/.test(abbonamenti),
+  "un premio in mesi non regala un anno intero su un piano annuale",
+);
+
+// ── Blocco 4 del lancio (8/8) — il checkout sceglie fra gli otto prezzi ─────
+// Prima leggeva UNA variabile scritta a mano dentro `line_items`. Con tre piani
+// e due periodicita' non basta piu', e la scelta deve passare per il listino.
+check(
+  /price: prezzo\.priceId/.test(abbonamenti) &&
+    !/price: process\.env\.STRIPE_PRICE_ID/.test(soloCodice(abbonamenti)),
+  "il checkout prende il prezzo dal listino, non da una variabile scritta a mano",
+);
+// ⚠️ E SI RIFIUTA INVECE DI RIPIEGARE. Ripiegare su un altro prezzo vuol dire
+// far pagare a qualcuno una cifra diversa da quella che ha appena letto.
+check(
+  /if \(!prezzo\) \{/.test(abbonamenti) && /Prezzo non configurato/.test(abbonamenti),
+  "e se quel prezzo non e' configurato rifiuta, invece di far pagare altro",
+);
+// ⚠️ LA FASCIA NON ARRIVA DAL BROWSER. Il corpo accettato contiene solo `piano`
+// e `periodicita`: se contenesse la fascia, chiunque sappia scrivere una parola
+// in una richiesta si regalerebbe la tariffa dei primi 500.
+check(
+  /z\.object\(\{\s*piano: z\.enum\(\["pro", "ultra"\]\),\s*periodicita: z\.enum\(\["mensile", "annuale"\]\),\s*\}\)/.test(
+    abbonamenti,
+  ) && !/fase: z\./.test(abbonamenti),
+  "il browser manda solo piano e periodicita', mai la fascia ne' un prezzo",
+);
+check(
+  /const fase = promo\?\.attiva \? "primi500" : "primoAnno"/.test(abbonamenti),
+  "la fascia la conta il server dai posti rimasti",
+);
+// ⚠️ NESSUN COMPONENTE DEL BROWSER IMPORTA LA MAPPA DEI PREZZI.
+// Sostituisce il marchio `server-only` che stava in `listino-server.ts`: quel
+// file trascinava un modulo irrisolvibile fuori da Next dentro il grafo dei
+// test, e due suite esistenti cadevano. La protezione vera e' che le chiavi
+// dell'ambiente si leggono a runtime (`env[nome]`), quindi non c'e' niente che
+// un impacchettatore possa sostituire; questo controllo copre il resto, cioe'
+// che nessuno importi comunque quel modulo da un componente client.
+{
+  const sotto = readdirSync(resolve(root, "src"), { recursive: true, encoding: "utf8" });
+  const client = sotto
+    .filter((f) => /\.tsx?$/.test(f))
+    .map((f) => ({ f, testo: read("src/" + String(f).split("\\").join("/")) }))
+    .filter(({ testo }) => /^\s*["']use client["']/m.test(testo));
+  // ⚠️ Controllo positivo: se il cammino delle cartelle non trovasse niente,
+  // la riga sotto sarebbe verde su un elenco vuoto — il classico verde per il
+  // motivo sbagliato. Nel progetto i componenti del browser sono centinaia.
+  check(client.length > 100, `il cammino trova i componenti del browser (${client.length})`);
+  const conPrezzi = client
+    .filter(({ testo }) => /features\/prezzi\/listino-prezzi/.test(testo))
+    .map(({ f }) => f);
+  check(
+    conPrezzi.length === 0,
+    `la mappa dei prezzi non finisce in un componente del browser (${conPrezzi.join(", ") || "nessuno"})`,
+  );
+}
+// ⚠️ LA COLONNA `priceId` DEVE CONTENERE UN PREZZO. Fino all'8/8 ci finiva
+// `price.product`, cioe' `prod_...`: `fasciaDaPriceId` non avrebbe trovato
+// corrispondenza MAI, e chi comprava l'Ultra risultava «pro». Guasto muto.
+check(
+  !/price\.product/.test(soloCodice(abbonamenti)) &&
+    (soloCodice(abbonamenti).match(/priceId: subscription\.items\.data\[0\]\??\.price\.id/g) ?? [])
+      .length === 2,
+  "il webhook salva il PREZZO in `priceId`, in tutti e due i punti che lo scrivono",
 );
 // IL CONTATORE DEI POSTI E' VERO E IN CACHE: un numero inventato e' una bugia a
 // scoppio ritardato, e una lettura per visitatore e' la quota Neon del 26/7.

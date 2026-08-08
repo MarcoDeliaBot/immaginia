@@ -200,7 +200,7 @@ export const SidebarRoutes = ({
   const azioniMobili = (
     <>
       {shouldBlock && !isLoading && (
-        <SidebarItem expanded={false} icon={Crown} label={t("dash.upgrade")} testId="nav-upgrade" onClick={() => { chiudiAltro(); checkout.mutate(); }} />
+        <SidebarItem expanded={false} icon={Crown} label={t("dash.upgrade")} testId="nav-upgrade" onClick={() => { chiudiAltro(); checkout.mutate({ piano: "pro", periodicita: "mensile" }); }} />
       )}
       <SidebarItem expanded={false} icon={MessageSquareHeart} label={t("feedback.title")} testId="nav-feedback" onClick={() => { chiudiAltro(); setFeedbackOpen(true); }} />
     </>
@@ -235,7 +235,7 @@ export const SidebarRoutes = ({
       <div className="nav-desktop">
         <div className="nav-desktop-list">
           {shouldBlock && !isLoading && (
-            <SidebarItem expanded={expanded} icon={Crown} label={t("dash.upgrade")} testId="sidebar-upgrade" onClick={() => checkout.mutate()} accent />
+            <SidebarItem expanded={expanded} icon={Crown} label={t("dash.upgrade")} testId="sidebar-upgrade" onClick={() => checkout.mutate({ piano: "pro", periodicita: "mensile" })} accent />
           )}
           {rendi(deskSopra)}
           <div className="nav-desktop-bottom">
