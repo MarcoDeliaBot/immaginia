@@ -232,22 +232,20 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     variant: "standard" | "stampa" = "standard",
   ) => {
     const multiplier = variant === "stampa" ? 3 : 1;
-    const options = generateSaveOptions(multiplier);
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
-
-    const w = Number(options.width);
-    const h = Number(options.height);
     // jsPDF pesa parecchio (~350KB minificati) e serve SOLO all'export PDF:
     // import dinamico, così non gonfia il bundle iniziale dell'editor.
-    const { jsPDF } = await import("jspdf");
-    const pdf = new jsPDF({
-      orientation: w >= h ? "landscape" : "portrait",
-      unit: "px",
-      format: [w, h],
+    const { buildEditorPagesPdf } = await import(
+      "@/features/editor/utils/editor-pdf-export"
+    );
+    const pdf = await buildEditorPagesPdf({
+      canvas,
+      workspace: getWorkspace() as fabric.Object,
+      pages: pagesRef.current,
+      activePageId: activePageIdRef.current,
+      multiplier,
     });
-    pdf.addImage(dataUrl, "PNG", 0, 0, w, h);
 
     const base = sanitizeFilename(filename);
     pdf.save(`${variant === "stampa" ? `${base}-stampa` : base}.pdf`);

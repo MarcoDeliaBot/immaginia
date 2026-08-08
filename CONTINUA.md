@@ -19,6 +19,31 @@
 
 ---
 
+## 8 agosto 2026 - Planner Studio e PDF multipagina
+
+Marco: «procedi, non trascurare nulla» dopo lo studio su Planify Pro. È stata
+costruita la prima versione utilizzabile, senza infilare 400 pagine nel limite
+di 30 canvas dell'editor.
+
+- `src/features/planner/`: specifica compatta, mappa destinazioni, 7 formati,
+  profili digitale/stampa/KDP, 4 sistemi e 4 temi; anno, mesi, settimane,
+  giornate opzionali, tracker e note.
+- PDF vettoriale in worker con progresso/annullamento; tab dei mesi, link dalle
+  date, segnalibri e Google Calendar nel digitale. KDP rimuove annotazioni e
+  calcola gutter/abbondanza senza crop marks.
+- Nuovo ingresso «Planner» nella navbar e nel menu Esporta, con percorso in tre
+  passi, anteprima e avvisi prima della generazione.
+- L'export PDF storico ora include tutte le pagine, usa `px_scaling` (A4 fisico
+  corretto), `compress: true` e conserva URL e destinazioni interne. Il pannello
+  proprietà permette di scegliere la pagina destinazione di un elemento.
+- Verifica: 4 test planner, unitari complessivi 2092/2092, typecheck, build,
+  budget, prova E2E con download reale dal worker. Render Poppler ispezionati:
+  cover, anno, mese, modulo, settimana e giornata.
+
+Confine: non è stato aggiunto `svg2pdf.js`. La prima versione disegna testo e
+forme PDF native (già vettoriali); il master Fabric completamente libero resta
+un'evoluzione, non un prerequisito nascosto.
+
 ## 8 agosto 2026 (secondo blocco) - chi scrive le bozze
 
 Marco, dopo che gli avevo chiesto «chi la scrive»: «mettiamo una llm (forse

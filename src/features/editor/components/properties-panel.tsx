@@ -53,6 +53,7 @@ import {
   NumericField as Field,
   PropertySection as Section,
 } from "@/features/editor/components/properties/property-sections";
+import { PageLinkField } from "@/features/editor/components/properties/page-link-field";
 
 interface PropertiesPanelProps {
   editor: Editor | undefined;
@@ -594,6 +595,7 @@ export const PropertiesPanel = ({
                 data-testid="prop-link"
               />
             </div>
+            <PageLinkField editor={editor} selected={selected} label={t("pages.page")} />
             <div className="space-y-1.5">
               <label className="text-[13px] font-medium text-slate-600">{t("props.altText")}</label>
               <Input

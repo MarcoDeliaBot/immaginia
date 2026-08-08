@@ -3,7 +3,7 @@ import { BASE_URL } from "./e2e-base.mjs";
 
 // LINK + TESTO ALTERNATIVO su elemento (recupero ROADMAP: linkData c'era nel
 // formato, mancava la UI). Verifichiamo che i due campi del pannello proprietà
-// scrivano linkData/altText sull'oggetto e che sopravvivano alla
+// scrivano linkData/linkPageId/altText sull'oggetto e che sopravvivano alla
 // serializzazione (toJSON con le chiavi custom).
 
 const failures = [];
@@ -46,18 +46,21 @@ try {
   await pg.locator('[data-testid="prop-link"]').press("Enter");
   await pg.fill('[data-testid="prop-alt"]', "Riquadro viola di prova");
   await pg.locator('[data-testid="prop-alt"]').press("Enter");
+  await pg.selectOption('[data-testid="prop-page-link"]', { index: 1 });
   await pg.waitForTimeout(300);
 
   const data = await pg.evaluate(() => {
     const o = window.__o;
-    const json = window.__ed.canvas.toJSON(["linkData", "altText", "objectId"]);
+    const json = window.__ed.canvas.toJSON(["linkData", "linkPageId", "altText", "objectId"]);
     const withData = (json.objects || []).find((x) => x.linkData || x.altText) || {};
-    return { link: o.linkData, alt: o.altText, jLink: withData.linkData, jAlt: withData.altText };
+    return { link: o.linkData, pageLink: o.linkPageId, alt: o.altText, jLink: withData.linkData, jPageLink: withData.linkPageId, jAlt: withData.altText };
   });
 
   check(data.link === "https://immaginia.com", `il link è salvato sull'oggetto (${data.link})`);
   check(data.alt === "Riquadro viola di prova", `il testo alternativo è salvato sull'oggetto (${data.alt})`);
   check(data.jLink === "https://immaginia.com", "il link sopravvive alla serializzazione (toJSON)");
+  check(Boolean(data.pageLink), "la destinazione a una pagina interna è salvata sull'oggetto");
+  check(data.jPageLink === data.pageLink, "la destinazione interna sopravvive alla serializzazione");
   check(data.jAlt === "Riquadro viola di prova", "il testo alternativo sopravvive alla serializzazione (toJSON)");
 
   // svuotando il campo, la proprietà si azzera (undefined, JSON pulito)
