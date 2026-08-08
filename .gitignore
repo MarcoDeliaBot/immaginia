@@ -61,3 +61,7 @@ public/models/Xenova/whisper-tiny/onnx/
 # lavorano sullo stesso clone e una deve ricostruire senza sovrascrivere
 # `.next` sotto il server dell'altra. Il perche' sta in `next.config.mjs`.
 .next-verifica
+# Stessa ragione, seconda cartella (8/8): il lavoro sulla grafica della console
+# admin gira su `.next-admin` mentre l'altra sessione tiene `.next` e `check`
+# tiene `.next-verifica`. Tre cartelle, tre lavori che non si toccano.
+.next-admin

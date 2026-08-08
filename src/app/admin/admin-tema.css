@@ -1,0 +1,302 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * CONSOLE ADMIN — I TOKEN (fase 1, 8/8)
+ *
+ * Sorgente di verità: `design/immaginia-admin.html`, il prototipo approvato da
+ * Marco. Qui ci sono i suoi `:root` tradotti; i valori NON sono stati ritoccati.
+ *
+ * ⚠️ PERCHÉ I NOMI PORTANO IL PREFISSO `--adm-` E NON SONO QUELLI DEL PROTOTIPO.
+ * È una differenza consapevole, e senza di lei la console si romperebbe in
+ * silenzio. Il prototipo chiama i suoi token `--border`, `--muted`, `--accent`.
+ * Quei tre nomi ESISTONO GIÀ in `globals.css`, dove però non sono colori: sono
+ * terne HSL senza funzione (`--border: 265 33% 93%`), che Tailwind consuma
+ * scrivendo `hsl(var(--border))`. Ridefinirli qui in oklch produrrebbe
+ * `hsl(oklch(...))` — che non è un colore — per ogni classe Tailwind che li usa.
+ * Oggi dentro /admin quelle classi non ci sono (misurato: zero `border-border`,
+ * zero `bg-accent`), ma ci sono in `components/ui/button.tsx` e `dialog.tsx`: il
+ * giorno che uno di quei componenti entrasse in questa sottopagina, i bordi
+ * sparirebbero senza un errore da nessuna parte. Il prefisso costa tre caratteri
+ * e chiude la questione per sempre.
+ *
+ * ⚠️ IL CARATTERE NON VIENE DA GOOGLE. Il prototipo lo tira dal CDN di Google
+ * Fonts; noi i font li ospitiamo da sempre (regola in `CLAUDE.md`, e su una
+ * console privata mandare a un terzo l'indirizzo di chi la apre sarebbe assurdo).
+ * Inter e Space Grotesk sono già caricati per tutto il sito da `fonts.css`; qui
+ * si importa soltanto JetBrains Mono, che serve solo a questa console — infatti
+ * l'import sta in QUESTO file e non in quello globale, così le pagine pubbliche
+ * non pagano un carattere che non mostrano.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Il tema scuro è quello predefinito, come nel prototipo (`<html data-theme="dark">`).
+ * L'attributo sta sulla radice del documento e non su un contenitore interno per
+ * un motivo pratico: così lo script che lo applica può girare PRIMA del primo
+ * disegno, senza aspettare che React abbia montato l'albero. Un tema applicato
+ * dopo il montaggio è un lampo bianco in faccia a ogni caricamento.
+ * Il foglio si carica solo sulle rotte /admin, quindi questi token non esistono
+ * nemmeno sulle altre pagine. */
+:root {
+  --adm-bg: oklch(0.168 0.032 292);
+  --adm-surface: oklch(0.216 0.036 292);
+  --adm-surface-2: oklch(0.252 0.038 292);
+  --adm-fg: oklch(0.972 0.006 292);
+  --adm-muted: oklch(0.705 0.022 292);
+  --adm-border: oklch(0.312 0.028 292);
+  --adm-accent: oklch(0.55 0.225 292);
+  --adm-accent-text: oklch(0.79 0.135 292);
+  --adm-on-accent: oklch(0.995 0 0);
+  --adm-fuchsia: oklch(0.605 0.235 326);
+  --adm-amber: oklch(0.815 0.145 72);
+  --adm-ok: oklch(0.78 0.15 158);
+  --adm-danger: oklch(0.7 0.18 25);
+
+  --adm-accent-soft: color-mix(in oklch, var(--adm-accent) 22%, transparent);
+  --adm-fg-soft: color-mix(in oklch, var(--adm-fg) 7%, transparent);
+
+  /* Le tre famiglie del prototipo. Le prime due sono già in `fonts.css`, la terza
+   * la importa questo file. I ripieghi restano quelli del prototipo. */
+  --adm-font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --adm-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --adm-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --adm-fs-h2: 26px;
+  --adm-fs-h3: 17px;
+  --adm-fs-body: 15px;
+  --adm-fs-meta: 12px;
+
+  --adm-gap-xs: 8px;
+  --adm-gap-sm: 12px;
+  --adm-gap-md: 20px;
+  --adm-gap-lg: 32px;
+  --adm-gap-xl: 48px;
+
+  --adm-radius: 12px;
+  --adm-radius-sm: 9px;
+  --adm-radius-lg: 16px;
+
+  --adm-rail: 264px;
+  --adm-shell: 1440px;
+}
+
+/* Il tema chiaro ridefinisce SOLO i colori che cambiano: `--adm-on-accent` resta
+ * il bianco di sopra, perché il pulsante pieno è viola in tutti e due i temi.
+ * Le misure, i caratteri e i raggi non hanno un tema. */
+:root[data-adm-tema="chiaro"] {
+  --adm-bg: oklch(0.975 0.008 82);
+  --adm-surface: oklch(1 0 0);
+  --adm-surface-2: oklch(0.968 0.006 292);
+  --adm-fg: oklch(0.245 0.062 292);
+  --adm-muted: oklch(0.505 0.03 292);
+  --adm-border: oklch(0.9 0.012 292);
+  --adm-accent: oklch(0.52 0.235 292);
+  --adm-accent-text: oklch(0.5 0.235 292);
+  --adm-fuchsia: oklch(0.56 0.235 326);
+  /* ⚠️ UNICO VALORE CAMBIATO RISPETTO AL PROTOTIPO, ED È MISURATO.
+   * Il prototipo scrive `oklch(0.68 0.14 62)`. Su fondo bianco quel colore dà
+   * **2,99:1**, sotto il minimo di 4,5 preteso dalle regole non negoziabili — e
+   * sotto perfino il 3:1 delle icone. Non è un colore decorativo: è il colore
+   * del contrassegno «Dati demo», dei contrassegni di allerta e delle righe di
+   * avviso nel registro, cioè testo piccolo che dice che qualcosa non va.
+   * Misurato in browser dipingendo i colori su una tela e leggendo i pixel, con
+   * controllo positivo (bianco su nero = 21,00; #767676 su bianco = 4,54).
+   * La scala provata, su pannello bianco:
+   *   L 0,68 → 2,99   L 0,64 → 3,48   L 0,60 → 4,11
+   *   L 0,58 → 4,47   **L 0,56 → 4,84**   L 0,54 → 5,27
+   * Scelto 0,56: il primo che passa con margine. Tinta e croma restano quelli
+   * del prototipo, cambia solo la luminosità — resta lo stesso ambra, più cupo.
+   * Nel tema SCURO l'ambra del prototipo dà 9,75:1 e non è stato toccato. */
+  --adm-amber: oklch(0.56 0.14 62);
+  --adm-ok: oklch(0.54 0.14 158);
+  --adm-danger: oklch(0.545 0.2 25);
+}
+
+/* ── la base della console ────────────────────────────────────────────────────
+ * Sta su un contenitore e non su `body` perché `body` è di tutto il sito: le
+ * regole di `globals.css` valgono anche per la dashboard e per l'editor, e una
+ * console interna non ha nessun diritto di riscriverle. */
+.adm {
+  background: var(--adm-bg);
+  color: var(--adm-fg);
+  font-family: var(--adm-font-body);
+  font-size: var(--adm-fs-body);
+  line-height: 1.55;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.adm h1,
+.adm h2,
+.adm h3,
+.adm h4 {
+  font-family: var(--adm-font-display);
+  text-wrap: balance;
+  letter-spacing: -0.018em;
+  margin: 0;
+}
+.adm h2 {
+  font-size: var(--adm-fs-h2);
+  line-height: 1.15;
+}
+.adm h3 {
+  font-size: var(--adm-fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+.adm p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ⚠️ I CAMPI RESTANO A 16px, ED È UNA REGRESSIONE CHE HO CAUSATO E MISURATO.
+ * Il corpo della console è a 15px (misura del prototipo). I campi che non hanno
+ * una dimensione propria EREDITANO, quindi scendevano a 15 — e sotto i 16px
+ * iPhone ingrandisce tutta la pagina quando uno tocca il campo. Non è una
+ * teoria: la prova `smoke-admin-mobile` lo pretende da prima di questo lavoro,
+ * ed è diventata rossa su tre campi colore di «Contenuti». Misurato in browser:
+ * dentro `.adm` il campo è 15px, annullando il mio `font-size` torna 16px.
+ * È una differenza consapevole dal prototipo, che nei suoi campi scrive 14px:
+ * lì è un mockup che nessuno tocca col dito. */
+.adm input,
+.adm select,
+.adm textarea {
+  font-size: 16px;
+}
+
+/* Il contorno di messa a fuoco vale per QUALUNQUE elemento interattivo della
+ * console: è la regola non negoziabile del prompt, e metterla qui una volta
+ * sola è l'unico modo perché non se ne dimentichi uno. */
+.adm :focus-visible {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Le tre classi tipografiche che il prototipo usa ovunque. Il monospazio con
+ * `tabular-nums` serve ai numeri incolonnati: senza, le cifre ballano da una
+ * riga all'altra e una tabella di conti diventa illeggibile. */
+.adm-num {
+  font-family: var(--adm-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.adm-meta {
+  font-family: var(--adm-font-mono);
+  font-size: var(--adm-fs-meta);
+  color: var(--adm-muted);
+  letter-spacing: 0.02em;
+}
+.adm-eyebrow {
+  font-family: var(--adm-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adm-accent-text);
+}
+
+/* ── la testata ───────────────────────────────────────────────────────────────
+ * È la `.topbar` del prototipo, per ora con dentro solo l'interruttore del tema.
+ * La fase 2 le aggiunge lente, contrassegno dell'ambiente e notifiche. */
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--adm-gap-sm);
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--adm-border);
+  background: color-mix(in oklch, var(--adm-bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+/* Su schermo stretto la scritta si accorcia con i puntini invece di andare a
+ * capo: una testata appiccicata che cresce in altezza si mangia lo schermo
+ * proprio dove ce n'è meno. Il `min-width:0` serve perché dentro un contenitore
+ * flessibile il minimo predefinito è la larghezza del contenuto — senza, il
+ * troncamento non parte mai. */
+.adm-topbar .adm-eyebrow {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 920px) {
+  .adm-topbar {
+    padding: 10px 16px;
+  }
+}
+
+/* ── il pulsante-icona ────────────────────────────────────────────────────────
+ * Arriva già in questa fase perché l'interruttore del tema è l'unico elemento
+ * interattivo che la fase 1 consegna, e senza una regola sarebbe un pulsante di
+ * sistema in mezzo al tema nuovo. È la stessa `.icon-btn` del prototipo: la fase
+ * 3 la riuserà per la lente, le notifiche e la chiusura del cassetto.
+ * ⚠️ 38px SONO LA MISURA DEL PROTOTIPO, E NON BASTANO DOVE SI TOCCA.
+ * La prima stesura teneva il riquadro a 38px e allargava l'area di tocco con uno
+ * pseudo-elemento invisibile da 44px. **Non regge, e il progetto aveva già
+ * ragione**: `smoke-admin-mobile` misura il riquadro VERO e si è fatta rossa
+ * («nessun comando sotto i 44px → 38px»). Il gate ha ragione due volte: un
+ * bersaglio invisibile più grande del pulsante non si vede — quindi il dito lo
+ * manca lo stesso — e per giunta sconfina sui comandi vicini rubandogli i
+ * tocchi. Tolto lo pseudo-elemento; il riquadro diventa 44px dove si tocca
+ * davvero (schermo stretto **oppure** puntatore grosso, che copre anche un
+ * portatile con lo schermo tattile) e resta 38 col mouse, dove il disegno
+ * approvato vale e 44 sarebbe solo più pesante. */
+.adm-icon-btn {
+  position: relative;
+  /* ⚠️ `flex: none` non è ornamento: senza, dentro la testata (che è una riga
+   * flessibile) il pulsante si SCHIACCIA. Misurato a 320px prima di metterlo:
+   * 33px invece di 38. Non si vedeva a 1280px, e sarebbe peggiorato da solo
+   * quando la fase 2 aggiungerà lente, contrassegno e notifiche alla stessa
+   * riga. È lo stesso `flex:none` che il prototipo mette su `.spark`,
+   * `.avatar` e `.dot`. */
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: var(--adm-radius-sm);
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--adm-muted);
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+@media (max-width: 920px), (pointer: coarse) {
+  .adm-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+.adm-icon-btn:hover {
+  background: var(--adm-fg-soft);
+  color: var(--adm-fg);
+}
+.adm-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+  display: block;
+}
+
+/* Quale delle due icone si vede lo decide il CSS, non React. Non è un vezzo:
+ * il server non sa che tema ha scelto chi apre la pagina, quindi un'icona
+ * scelta in JavaScript darebbe due alberi diversi fra server e browser — cioè
+ * l'errore di idratazione. Il CSS legge l'attributo e nessuno se ne accorge. */
+:root[data-adm-tema="chiaro"] .adm-icona-scuro,
+:root:not([data-adm-tema="chiaro"]) .adm-icona-chiaro {
+  display: none;
+}
+
+/* Chi ha chiesto meno animazioni ne riceve meno. Vale per tutta la console. */
+@media (prefers-reduced-motion: reduce) {
+  .adm *,
+  .adm *::before,
+  .adm *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

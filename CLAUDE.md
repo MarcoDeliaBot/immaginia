@@ -187,6 +187,21 @@ Environment Variables**, non su GitHub.
 - **Un client component non può esportare `metadata`**: serve un `layout.tsx`
   server accanto (vedi `/demo`, `/gallery`, `/video`). Senza, la pagina eredita
   titolo e canonical della **home** — cioè chiede di non essere indicizzata.
+- **La grafica della console `/admin`** (8/8): la sorgente di verità è
+  **`design/immaginia-admin.html`**, il prototipo approvato da Marco — si
+  traduce nei componenti veri, non si copia. I colori passano **tutti** dai
+  token in oklch di `src/app/admin/admin-tema.css`: mai un esadecimale dentro un
+  componente. I token portano il prefisso **`--adm-`** e non i nomi del
+  prototipo, perché `--border`, `--muted` e `--accent` esistono già in
+  `globals.css` come terne HSL senza funzione: ridefinirli in oklch produrrebbe
+  `hsl(oklch(...))`, cioè bordi che spariscono senza un errore. **Un solo
+  pulsante pieno per schermata**; contrasto minimo **4,5:1** sul testo e 3:1 su
+  icone, **anche negli stati hover** — e negli hover si scurisce lo sfondo, non
+  si schiarisce il testo. ⚠️ Il contrasto si **misura** dipingendo i colori su
+  una tela e leggendo i pixel: `getComputedStyle` restituisce `oklch(...)` come
+  stringa, e una sonda che la legge come RGB dà numeri inventati (successo l'8/8:
+  diceva 1,00 fra testo e fondo). Ogni sonda del contrasto porta un **controllo
+  positivo** — bianco su nero deve dare 21,00 e `#767676` su bianco 4,54.
 
 ## Gotcha (dal diario — già pagati una volta)
 - **ESLint rules-of-hooks**: una funzione chiamata `useX` è trattata come hook;
