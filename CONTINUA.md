@@ -19,6 +19,90 @@
 
 ---
 
+## 8 agosto 2026 (secondo blocco) - chi scrive le bozze
+
+Marco, dopo che gli avevo chiesto «chi la scrive»: «mettiamo una llm (forse
+gratuita o forse no, dopo dammi la possibilita' di scegliere) che legge tutto il
+ticket e con delle regole che dare propone una risposta, una cosa simile a
+quello che abbiamo fatto con OpenWA AI Bridge». Poi: «a pagamento per iniziare,
+e le regole scrivile tu leggendo gli 8 ticket, ma aggiungi l'opzione che posso
+scegliere quelle free, perche' magari metto anche ollama».
+
+### Tre quarti c'erano gia', in due pezzi che non si parlavano
+
+Il meccanismo delle bozze e' del 31/7 (voce 19). `openrouterChat()` in `ai.ts`
+prova sei modelli in fila, che e' lo stesso schema del bridge. Mancava il pezzo
+in mezzo.
+
+E il pattern non l'ho inventato: sono andato a leggere `C:\Users\Marco\OpenWA-AI-Bridge`.
+Modello a pagamento predefinito (`anthropic/claude-3.5-haiku`), catena di
+gratuiti come ripiego, regole in un file per azienda
+(`istruzioni-domostaff.md`). Fra un impianto nuovo e uno che vive gia' nelle
+sue mani, vince il secondo.
+
+### ⚠️ Le regole le ha scritte la misura, non io
+
+Ho letto gli otto ticket veri in produzione. Il conto:
+
+| | |
+|---|---|
+| Progetto scomparso ×2 | l'unico report completo |
+| Password | «ho perso la password» — credenziali |
+| marco e' il piu' forte | provocazione, nomina la morte di una persona |
+| la grafica delle icone | solo il titolo |
+| non funziona | il testo e' «non funziona» |
+| mi arrivera' la mail | il testo e' «qwerty» |
+| test | «Test 123456» |
+
+**Sei su otto non contengono niente a cui rispondere.** Questo ha capovolto
+l'impostazione: non «scrivi una bozza e stai attento», ma **di norma non
+scrivere niente**. Un assistente su quegli otto avrebbe dovuto tacere sette
+volte. E la soglia dei 60 caratteri non e' scelta a occhio: sta fra «la grafica
+delle icone» (21) e il report di Federico (383).
+
+### Tre strati, e ognuno fa solo quello che sa fare
+
+1. `decidiSeProporre` — **pura**: stato, categoria, credenziali, ultimo
+   messaggio, lunghezza. Si prova senza modello e senza database.
+2. Le regole date al modello — il giudizio: provocazioni, fatti che non
+   sappiamo, domande sui tempi.
+3. Marco, che approva.
+
+⚠️ Il primo strato **non pretende** di riconoscere una provocazione. Un elenco
+di parole proibite contro il sarcasmo e' una battaglia persa, e scriverlo
+darebbe l'impressione sbagliata di essere coperti.
+
+### La scelta che conta piu' di tutte: niente ripiego di nascosto
+
+A pagamento, se il fornitore tace, **non si ripiega sui gratuiti**. Sembra un
+servizio in meno ed e' il motivo per cui la scelta esiste: si paga per NON
+mandare i ticket a chi puo' conservarli. Un ripiego silenzioso li manderebbe li'
+proprio nelle giornate storte, e nessuno lo saprebbe. Si accende a mano.
+
+E una modalita' scritta male in una variabile d'ambiente ricade su `pagamento`,
+non su `gratuito`: un refuso non deve spedire i ticket al fornitore piu'
+permissivo. C'e' una prova apposta.
+
+### Il silenzio che non deve restare silenzio
+
+`OPENROUTER_API_KEY` c'e' su Vercel da 24 giorni, ma finora serviva **solo i
+modelli gratuiti**: il credito potrebbe essere zero. In quel caso il modello a
+pagamento risponde `402` e non esce nessuna bozza — identico a «non funziona».
+E' esattamente il difetto che il 6/8 ha tenuto spento il Centro assistenza per
+quattro giorni: tre `catch` nudi e nessuno che scrivesse niente. Adesso il log
+dice lo stato e, se e' 402, lo traduce in «credito esaurito».
+
+### E una correzione a me stesso, sul ticket di Federico
+
+Avevo detto a Marco: «la sua segnalazione era stata risolta il 6 agosto ma non
+gliel'abbiamo detto». **Falso.** Leggendo i ticket veri: Federico ne ha aperti
+**due identici a tre minuti di distanza** (07:50:27 e 07:53:13), perche' il
+Centro assistenza sembrava rotto — e su quello delle 07:50 la risposta l'ha
+ricevuta, alle 19:45, con tanto di «risolto». Quando la mattina dopo scrive
+«questo e' rimasto appeso» intende letteralmente **questa copia qui**. La
+risposta giusta e' molto piu' corta di quella che avevo preparato, e soprattutto
+non deve scusarsi per un silenzio che non c'e' stato.
+
 ## 8 agosto 2026 - il ramo di prova c'era gia', e il pericolo era un altro
 
 Marco: «fai il ramo di prova su Neon. Per le cose mie prepara i prompt operativi

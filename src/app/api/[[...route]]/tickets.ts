@@ -10,6 +10,7 @@ import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { programmaAvviso } from "@/lib/server/ticket-avviso";
+import { programmaBozza } from "@/lib/server/assistente-bozza";
 
 const category = z.enum([
   "bug",
@@ -122,6 +123,13 @@ const app = new Hono()
           daEmail: c.get("authUser").token?.email ?? null,
           messaggio: input.message,
         });
+        // ── LA BOZZA (8/8) ──
+        // Stesso posto e stesso motivo dell'avviso qui sopra: DOPO che il
+        // ticket e' nel database, e con `after()` invece di un `void`. Chi
+        // scrive resta prudente per conto suo — su sei degli otto ticket veri
+        // la cosa giusta e' non scrivere niente — e in ogni caso quello che
+        // esce e' una BOZZA: al cliente non arriva finche' Marco non preme.
+        programmaBozza(ticketId);
         return c.json({ data: { id: ticketId } }, 201);
       } catch (errore) {
         console.error("[tickets] creazione non riuscita", errore);
@@ -209,6 +217,10 @@ const app = new Hono()
           .update(tickets)
           .set({ status: "aperto", updatedAt: now })
           .where(eq(tickets.id, id));
+        // Anche qui, e non solo alla nascita: un cliente che aggiunge un
+        // dettaglio dopo giorni riapre la domanda, ed e' spesso il messaggio in
+        // cui finalmente si capisce cosa gli succede.
+        programmaBozza(id);
         return c.json({ data: data[0] }, 201);
       } catch (errore) {
         console.error("[tickets] risposta non inviata", errore);

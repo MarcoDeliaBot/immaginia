@@ -214,6 +214,18 @@ export const AMBIENTE: VoceAmbiente[] = [
   // ── AI e immagini di repertorio ─────────────────────────────────────────
   { nome: "REPLICATE_API_TOKEN", classe: "funzione", area: "AI", senza: "generazione immagini e rimozione sfondo con i modelli a pagamento", schema: testo },
   { nome: "OPENROUTER_API_KEY", classe: "funzione", area: "AI", senza: "i testi scritti dall'assistente", schema: testo },
+  // ── L'assistente che propone le bozze di risposta ai ticket (8/8) ──
+  // ⚠️ `ASSISTENTE_MODALITA` decide **a chi si mandano i ticket**, che
+  // contengono email, indirizzi e ogni tanto password scritte per sbaglio.
+  // `pagamento` (predefinita) usa un fornitore che si puo' obbligare a non
+  // conservarli; `gratuito` no — e' gratis proprio perche' puo' tenerli;
+  // `locale` non li fa uscire di casa.
+  { nome: "ASSISTENTE_MODALITA", classe: "funzione", area: "AI", senza: "si usa il modello a pagamento, che e' la scelta predefinita", schema: testo },
+  { nome: "ASSISTENTE_MODELLO", classe: "funzione", area: "AI", senza: "si usa il modello predefinito della modalita' scelta", schema: testo },
+  // ⚠️ Acceso a mano, e solo a mano: senza, un fornitore a pagamento che non
+  // risponde NON fa ripiegare i ticket sui modelli gratuiti di nascosto.
+  { nome: "ASSISTENTE_RIPIEGO_GRATUITO", classe: "funzione", area: "AI", senza: "nessun ripiego silenzioso: se il modello a pagamento tace, non esce nessuna bozza", schema: testo },
+  { nome: "OLLAMA_URL", classe: "funzione", area: "AI", senza: "in modalita' locale si usa http://127.0.0.1:11434/v1", schema: testo },
   { nome: "HUGGINGFACE_API_KEY", classe: "funzione", area: "AI", senza: "i modelli ospitati da Hugging Face", schema: testo },
   { nome: "HF_TOKEN", classe: "funzione", area: "AI", senza: "lo scaricamento dei modelli con quota più alta", schema: testo },
   { nome: "HF_INPAINT_URL", classe: "funzione", area: "AI", senza: "il riempimento generativo usa il ripiego locale", schema: url },

@@ -103,6 +103,50 @@ davvero rimossi). Quel pezzo resta da provare a parte.
 
 ---
 
+## 2b · Il credito OpenRouter — **serve alle bozze automatiche, e potrebbe essere a zero**
+
+**Perché.** Dall'8/8 un modello legge i ticket e propone una bozza di risposta,
+che compare in `/admin` e parte **solo** se qualcuno preme «Invia al cliente».
+La modalità predefinita è **a pagamento**, scelta apposta: i modelli gratuiti
+sono gratis perché il fornitore può conservare quello che gli mandi, e nei
+ticket finiscono email, indirizzi e ogni tanto password scritte per sbaglio.
+
+`OPENROUTER_API_KEY` **c'è già** su Vercel (Production e Preview, da 24 giorni).
+⚠️ Ma finora serviva solo i modelli **gratuiti**: il credito dell'account
+potrebbe essere **zero**, e in quel caso il modello a pagamento risponde `402` e
+**nessuna bozza viene scritta**.
+
+**Cosa succede se non si fa.** Niente si rompe: i ticket si rispondono a mano
+come sempre. Semplicemente le bozze non compaiono mai, ed è un silenzio che
+sembra «non funziona» invece di «manca il credito».
+
+**Come si capisce quale dei due è.** Nei log di Vercel compare la riga
+`[assistente] nessun modello ha risposto (ultimo stato 402, cioe' credito
+OpenRouter esaurito)`. È scritta apposta: un fallimento muto qui sarebbe lo
+stesso difetto che il 6/8 ha tenuto spento il Centro assistenza per quattro
+giorni.
+
+**Quanto ci vuole.** Cinque minuti, e la spesa è irrisoria: con 8 ticket in
+tutto, il modello scelto costa centesimi.
+
+```
+Verifica se l'account OpenRouter collegato a Immaginia ha credito residuo.
+
+1. Entra su https://openrouter.ai/settings/credits con l'account usato per
+   generare la chiave del progetto Immaginia.
+2. Riporta il credito residuo. NON riportare la chiave.
+3. Se è a zero, carica un importo minimo (5-10 dollari bastano per mesi: il
+   modello usato è anthropic/claude-3.5-haiku e i ticket sono pochi).
+
+Se preferisci non spendere nulla, l'alternativa è cambiare una variabile su
+Vercel invece di caricare credito:
+   ASSISTENTE_MODALITA=gratuito
+⚠️ Ma sappi cosa comporta: i modelli gratuiti sono gratis PERCHE' il fornitore
+puo' conservare e riusare i testi che gli mandi, e in quei testi ci sono i
+ticket dei clienti. La terza strada e' ASSISTENTE_MODALITA=locale con Ollama
+sulla macchina di Marco, che non manda niente fuori.
+```
+
 ## 3 · Il consumo di Neon e la carta — **dal 30 agosto 2026, non prima**
 
 **Perché.** C'è una carta collegata a Neon. Marco ha chiesto di ricontrollare il
