@@ -2250,13 +2250,22 @@ check(
 // codice che gira non e' piu' un premio: e' uno sconto per chiunque lo trovi.
 const abbonamenti = read("src/app/api/[[...route]]/subscriptions.ts");
 check(
-  /max_redemptions: 1/.test(abbonamenti) && /duration_in_months: mesi/.test(abbonamenti),
+  // ⚠️ `duration_in_months: mesi` fino all'8/8; dal blocco L5 il numero arriva
+  // dalla decisione pura (`decisione.mesi`), che e' la stessa cosa detta da un
+  // posto che si puo' provare. Il controllo segue il valore, non il nome.
+  /max_redemptions: 1/.test(abbonamenti) &&
+    /duration_in_months: (mesi|decisione\.mesi)/.test(abbonamenti),
   "il coupon dei premi vale una volta sola e per i mesi guadagnati",
 );
 // SE IL COUPON NON NASCE, SI PAGA LO STESSO. Bloccare un pagamento per non
 // essere riusciti a fare un regalo e' il baratto sbagliato.
+// ⚠️ Dall'8/8 (blocco L5) il ramo «niente buono» non e' piu' vuoto: porta il
+// CAMPO dove digitare un codice, che `/prezzi` prometteva da giorni. La cosa
+// che questo controllo difende non cambia — senza buono il pagamento parte.
 check(
-  /\.\.\.\(sconto \? \{ discounts: sconto \} : \{\}\)/.test(abbonamenti),
+  /\.\.\.\(sconto \? \{ discounts: sconto \} : \{ allow_promotion_codes: true \}\)/.test(
+    abbonamenti,
+  ),
   "senza sconto il checkout parte comunque",
 );
 // ── ⚠️ IL «PRIMO MESE A 1 €» NON DEVE TORNARE (8/8, ordine di Marco) ────────
@@ -2280,8 +2289,18 @@ check(
 // piano mensile è un mese, su un annuale è **un anno intero regalato per un
 // invito**, e il tetto di 12 mesi diventerebbe fino a dodici anni di Pro.
 // Finché esisteva un solo prezzo mensile il caso non poteva capitare.
+// ⚠️ 8/8, blocco L5: LA REGOLA E' USCITA DALLA ROTTA. Stava scritta qui dentro
+// come una `if`, e `server-only` impediva a qualunque prova di importarla —
+// cioe' la cosa che decide se qualcuno riceve un anno di Pro gratis non era
+// coperta da nessuna unitaria. Adesso e' `scontoAllaCassa`, e questo controllo
+// guarda **il posto nuovo** piu' la prova che ci sta sopra: cercare ancora la
+// vecchia `if` significherebbe difendere una riga che non esiste piu'.
 check(
-  /if \(mesi > 0 && !sconto && periodicita === "mensile"\)/.test(abbonamenti),
+  /periodicita === "mensile"/.test(soloCodice(read("src/features/premi/sconti.ts"))) &&
+    read("tests/sconti-cassa.test.ts").includes(
+      "sull'ANNUALE il premio in mesi non si applica",
+    ) &&
+    /const decisione = scontoAllaCassa/.test(soloCodice(abbonamenti)),
   "un premio in mesi non regala un anno intero su un piano annuale",
 );
 
@@ -2514,6 +2533,74 @@ check(
     /t\("pro\.prezzo\.alMese"\)/.test(modale),
   "il riquadro del prezzo nel paywall e' tradotto, non scritto a mano in italiano",
 );
+
+// ══ BLOCCHI L5-L6 (8/8) — sconti alla cassa e registro degli inviti ═════════
+const cassaSrv = read("src/app/api/[[...route]]/subscriptions.ts");
+const premiSrv = read("src/lib/server/premi.ts");
+const migrazioni = read("src/lib/server/admin-migrations.ts");
+
+// ⚠️ O IL BUONO O IL CAMPO, MAI TUTTI E DUE.
+// Stripe RIFIUTA una sessione che porta insieme `discounts` e
+// `allow_promotion_codes`: sarebbe un pagamento che non si apre, e lo
+// scopriremmo dal primo cliente. Qui si pretende la forma che rende
+// l'esclusione strutturale — un `if/else` su una cosa sola — invece di due
+// campi che qualcuno puo' aggiungere in due punti diversi senza accorgersene.
+check(
+  /\.\.\.\(sconto \? \{ discounts: sconto \} : \{ allow_promotion_codes: true \}\)/.test(
+    soloCodice(cassaSrv),
+  ),
+  "alla cassa arriva o il buono o il campo del codice, mai tutti e due",
+);
+// E LA REGOLA STA IN UN MODULO PURO, non dentro la rotta: `server-only`
+// impediva a qualunque prova di importarla, e li' dentro ci sono due cose che
+// sbagliate costano soldi (il premio che non deve toccare l'annuale, e
+// l'esclusione qui sopra).
+check(
+  cassaSrv.includes('import("@/features/premi/sconti")') &&
+    /periodicita === "mensile"/.test(soloCodice(read("src/features/premi/sconti.ts"))) &&
+    !/mesi > 0 && !sconto && periodicita/.test(soloCodice(cassaSrv)) &&
+    read("tests/sconti-cassa.test.ts").includes("sull'ANNUALE il premio in mesi non si applica"),
+  "la regola dello sconto alla cassa e' pura, provata, e non piu' dentro la rotta",
+);
+// ⚠️ IL REGISTRO SI SCRIVE IN CODA: NIENTE PIU' `UPDATE ... pagato`.
+// Con un booleano riscritto in posto, togliere un premio rimborsato vuol dire
+// **cancellare il fatto che c'era stato**, e nessuno puo' piu' dire quando una
+// segnalazione e' diventata pagante.
+check(
+  !/UPDATE "premio_uso" SET "pagato"/.test(premiSrv) &&
+    /INSERT INTO "premio_evento"/.test(premiSrv) &&
+    premiSrv.includes("annullaPremio"),
+  "i premi si scrivono in coda: nessun aggiornamento in posto della colonna «pagato»",
+);
+// ⚠️ E L'ORDINE LO DA' LA SEQUENZA, NON LA DATA.
+// Due fatti nello stesso millisecondo esistono — il webhook di Stripe consegna
+// in parallelo — e con `ORDER BY at` due righe pari escono a caso: lo stesso
+// invito conterebbe come pagante un giorno si' e uno no.
+check(
+  /ORDER BY e\."usoId", e\."seq" DESC/.test(premiSrv) &&
+    /ORDER BY "seq" DESC/.test(premiSrv) &&
+    !/ORDER BY "at"/.test(premiSrv),
+  "lo stato di un invito si legge per SEQUENZA, non per data",
+);
+// La migrazione esiste, gira, ed e' dichiarata: senza il nome in
+// MIGRATED_TABLES il pulsante di /admin non direbbe se e' passata.
+check(
+  /const v43 = async/.test(migrazioni) &&
+    /await v43\(\);/.test(migrazioni) &&
+    migrazioni.includes('"premio_evento"') &&
+    /bigserial PRIMARY KEY/.test(migrazioni),
+  "la v43 crea il registro dei premi, gira, ed e' dichiarata fra le tabelle",
+);
+// UN PAGAMENTO CHE TORNA INDIETRO TOGLIE IL PREMIO. Senza questo ramo il
+// premio maturato con una carta rubata resta maturato per sempre — ed e'
+// esattamente la meta' che con la vecchia colonna non si poteva scrivere.
+check(
+  /charge\.refunded/.test(cassaSrv) &&
+    /charge\.dispute\.created/.test(cassaSrv) &&
+    cassaSrv.includes("annullaPremio"),
+  "un rimborso o una contestazione scrivono l'annullamento del premio",
+);
+
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
 // su ogni riga non la crede nessuno.
 check(

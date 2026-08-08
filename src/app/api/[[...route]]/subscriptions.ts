@@ -167,31 +167,28 @@ const app = new Hono()
     // Il commento diceva di aver previsto il caso, ma `Math.max(1, …)` protegge
     // solo dal negativo, non dallo sconto più grande del prezzo.
 
+    // ── ⚠️ LA REGOLA NON STA PIÙ QUI DENTRO (8/8, blocco L5) ────────────────
+    // La decisione «premio automatico oppure campo per il codice» è una riga
+    // sola e vive in `features/premi/sconti.ts`, dove si può importare e
+    // provare: questa rotta è `server-only`, quindi finché la condizione stava
+    // scritta qui **nessuna prova poteva vederla**. Ci sono dentro due cose che
+    // sbagliate costano soldi veri — il premio in mesi che non deve toccare
+    // l'annuale, e il fatto che Stripe non accetta buono e campo insieme.
     try {
       const { statoPremi } = await import("@/lib/server/premi");
       const { mesiTotali } = await import("@/features/premi/premi");
+      const { scontoAllaCassa } = await import("@/features/premi/sconti");
       const stato = await statoPremi(auth.token.id);
       const mesi = mesiTotali(stato.invitatiPaganti, stato.segnalazioniAccettate);
-      // ── ⚠️ I MESI PREMIO NON SI APPLICANO ALL'ANNUALE ────────────────────
-      // Un coupon `percent_off: 100` con `duration_in_months: 1` copre **la
-      // prima fattura**. Su un piano mensile è un mese, com'è giusto; su un
-      // piano annuale è **un anno intero regalato per un invito**, e il tetto
-      // dichiarato nei premi (12 mesi) diventerebbe fino a dodici anni di Pro.
-      // Finché non esisteva l'annuale il caso non poteva capitare: esiste
-      // dall'8/8, e questa riga arriva insieme.
-      //
-      // I mesi NON si bruciano: restano contati e si applicheranno al primo
-      // rinnovo mensile o a un cambio di piano. Fra «regalare un anno» e
-      // «rimandare il premio», la seconda è l'unica che non danneggia nessuno
-      // dei due.
-      if (mesi > 0 && !sconto && periodicita === "mensile") {
+      const decisione = scontoAllaCassa({ mesiMaturati: mesi, periodicita });
+      if (decisione.tipo === "premio") {
         const coupon = await stripe.coupons.create({
           percent_off: 100,
           duration: "repeating",
-          duration_in_months: mesi,
+          duration_in_months: decisione.mesi,
           max_redemptions: 1,
-          name: `Premi Immaginia — ${mesi} mesi`,
-          metadata: { userId: auth.token.id, mesi: String(mesi) },
+          name: `Premi Immaginia — ${decisione.mesi} mesi`,
+          metadata: { userId: auth.token.id, mesi: String(decisione.mesi) },
         });
         sconto = [{ coupon: coupon.id }];
       }
@@ -255,7 +252,18 @@ const app = new Hono()
           quantity: 1,
         },
       ],
-      ...(sconto ? { discounts: sconto } : {}),
+      // ── ⚠️ O IL BUONO O IL CAMPO, MAI TUTTI E DUE (8/8, blocco L5) ────────
+      // Stripe rifiuta una sessione che porta insieme `discounts` e
+      // `allow_promotion_codes`: sarebbe **un pagamento che non si apre**. Qui
+      // l'esclusione è scritta come un `if/else` su una cosa sola, quindi non
+      // si può sbagliare per distrazione aggiungendo un campo più in basso.
+      //
+      // E il campo è la metà che mancava: `/prezzi` promette da giorni «hai un
+      // codice sconto? si inserisce alla cassa», e alla cassa non c'era **dove
+      // scriverlo**. Chi ha già dei mesi maturati non lo vede, ed è giusto: un
+      // mese di Pro vale 7,90 €, più di qualunque codice promozionale — il
+      // campo gli chiederebbe di rinunciare al di più per il di meno.
+      ...(sconto ? { discounts: sconto } : { allow_promotion_codes: true }),
       metadata: nostriDati,
       // Anche sull'abbonamento, non solo sulla sessione: gli eventi di rinnovo
       // e di cambio piano non vedono i metadata della sessione, e senza questi
@@ -614,6 +622,35 @@ const app = new Hono()
             updatedAt: new Date(),
           })
           .where(eq(subscriptions.subscriptionId, subscription.id));
+      }
+
+      // ── UN PAGAMENTO CHE TORNA INDIETRO TOGLIE IL PREMIO (8/8, blocco L6) ──
+      //
+      // ⚠️ È la metà che con la vecchia colonna `pagato` non si poteva scrivere:
+      // per toglierlo bisognava riscriverla, cioè cancellare il fatto che quel
+      // mese era stato riconosciuto. Adesso si scrive un `annullato` **accanto**
+      // al `pagato`, e resta leggibile che cosa è successo e quando.
+      //
+      // Perché conta: il premio matura al primo incasso proprio per rendere
+      // costoso l'imbroglio. Un rimborso, o una contestazione della carta,
+      // riporta a zero quel costo — e senza questo ramo il premio resterebbe
+      // maturato per sempre. Con carte rubate è il giro più semplice che ci sia.
+      //
+      // 🔑 **Serve un gesto di Marco perché questo ramo si accenda**: nel
+      // cruscotto Stripe, l'endpoint del webhook deve essere iscritto anche a
+      // `charge.refunded` e `charge.dispute.created`. Finché non lo è, Stripe
+      // quegli eventi non ce li manda e questo codice non gira mai: non è
+      // rotto, è muto — ed è la ragione per cui sta scritto qui e nella
+      // roadmap invece che solo nel commit.
+      if (event.type === "charge.refunded" || event.type === "charge.dispute.created") {
+        const oggetto = event.data.object as { metadata?: Record<string, string> };
+        const userId = oggetto.metadata?.userId;
+        if (userId) {
+          try {
+            const { annullaPremio } = await import("@/lib/server/premi");
+            await annullaPremio(userId);
+          } catch {}
+        }
       }
 
       return c.json(null, 200);

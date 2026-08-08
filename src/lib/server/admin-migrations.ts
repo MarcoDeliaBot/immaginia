@@ -75,6 +75,7 @@ export const MIGRATED_TABLES = [
   "mcp_idempotenza",
   "stripe_evento",
   "posto_promo",
+  "premio_evento",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -760,6 +761,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v40();
   await v41();
   await v42();
+  await v43();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1376,6 +1378,71 @@ const v42 = async () => {
       "userId" text NOT NULL UNIQUE,
       "subscriptionId" text,
       "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v43 — IL REGISTRO DEGLI INVITI SI SCRIVE IN CODA (8/8, blocco L6)
+//
+// ── COS'ERA ──
+// `premio_uso` aveva una colonna `pagato`, e il webhook faceva
+// `UPDATE ... SET "pagato" = true`. Funziona finche' la storia va in un verso
+// solo. Non ci va: un pagamento **rimborsato** o contestato deve togliere il
+// premio, e con un booleano l'unico modo e' riscriverlo — cioe' cancellare il
+// fatto che quel mese era stato riconosciuto. E nessuno puo' piu' dire QUANDO
+// una segnalazione e' diventata pagante: `createdAt` e' la data dell'uso del
+// codice, non del pagamento.
+//
+// ── PERCHE' LA CHIAVE PRIMARIA E' UNA SEQUENZA E NON UNA DATA ──
+// Due fatti nello stesso millisecondo sono possibili: il webhook di Stripe
+// consegna in parallelo. Con `ORDER BY at` due righe pari si ordinerebbero a
+// caso, e lo stato di un premio diventerebbe **non deterministico** — cioe' un
+// utente potrebbe vedere sei mesi oggi e cinque domani senza che sia successo
+// niente. `bigserial` e' crescente per costruzione: e' l'ordine, non un
+// dettaglio di implementazione.
+//
+// ── ⚠️ LA COLONNA `pagato` RESTA, MA DA QUI IN POI NON SI LEGGE PIU' ──
+// Non si cancella: contiene la storia fino a oggi, ed e' proprio quella che
+// questa migrazione **ricopia** negli eventi. Toglierla sarebbe l'unica
+// operazione distruttiva di tutto il blocco, e non serve a niente. Da adesso lo
+// stato lo da' `premio_evento`, e un cancello in `check-roadmap-consistency`
+// verifica che nessuna query torni a leggerla: due sorgenti di verita' sullo
+// stesso fatto sono il modo in cui i conti dei premi cominciano a divergere.
+//
+// ── IL RICOPIATURA E' RIPETIBILE ──
+// `WHERE NOT EXISTS` invece di un flag: rilanciare la migrazione — che questo
+// progetto fa premendo un pulsante — non deve produrre due `usato` per lo
+// stesso invito, altrimenti il registro comincia con un doppione.
+// ─────────────────────────────────────────────────────────────────────────────
+const v43 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "premio_evento" (
+      "seq" bigserial PRIMARY KEY,
+      "usoId" text NOT NULL,
+      "tipo" text NOT NULL,
+      "at" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "premio_evento_uso_idx"
+    ON "premio_evento" ("usoId", "seq" DESC)
+  `);
+  // La storia che c'e' gia': prima l'uso, poi il pagamento se c'era. L'ordine
+  // fra i due lo da' la sequenza, quindi le due istruzioni non si possono
+  // invertire.
+  await db.execute(sql`
+    INSERT INTO "premio_evento" ("usoId", "tipo", "at")
+    SELECT u."id", 'usato', u."createdAt" FROM "premio_uso" u
+    WHERE NOT EXISTS (
+      SELECT 1 FROM "premio_evento" e WHERE e."usoId" = u."id" AND e."tipo" = 'usato'
+    )
+  `);
+  await db.execute(sql`
+    INSERT INTO "premio_evento" ("usoId", "tipo", "at")
+    SELECT u."id", 'pagato', u."createdAt" FROM "premio_uso" u
+    WHERE u."pagato" AND NOT EXISTS (
+      SELECT 1 FROM "premio_evento" e WHERE e."usoId" = u."id" AND e."tipo" = 'pagato'
     )
   `);
 };

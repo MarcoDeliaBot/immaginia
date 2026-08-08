@@ -17,6 +17,105 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (diciannovesimo blocco) - il campo che mancava alla cassa, e il registro che si scrive in coda (L5-L6)
+
+Marco: «vai con la L5-L6».
+
+### L5 — il campo per il codice sconto
+
+`/prezzi` promette da giorni: «**Hai un codice sconto?** Si inserisce alla
+cassa, prima di pagare». Alla cassa **non c'era dove scriverlo**: la sessione di
+pagamento non lo chiedeva. Chi arrivava con un codice in mano non aveva un
+posto dove metterlo, e la pagina che gliel'aveva promesso e' una pagina che
+vende.
+
+⚠️ **E Stripe non permette tutte e due le cose insieme.** Su una sessione,
+`allow_promotion_codes` e `discounts` si escludono: o si offre il campo, o si
+applica un buono. Metterli insieme fa **rifiutare la sessione**, cioe' un
+pagamento che non si apre — e lo scopriremmo dal primo cliente. L'esclusione
+adesso e' scritta come un `if/else` su una cosa sola, quindi non si puo'
+sbagliare per distrazione aggiungendo un campo piu' in basso.
+
+La regola di chi vince: il **premio gia' maturato**, quando c'e'. Un mese di
+Pro vale 7,90 €, piu' di qualunque codice promozionale: offrire il campo a chi
+ha dei mesi in cassa vorrebbe dire chiedergli di rinunciare al di piu' per il
+di meno, e per giunta senza dirglielo. Corollario che la rende generosa invece
+che punitiva: siccome sull'annuale il premio in mesi **non si applica mai** (un
+buono al 100% copre la prima fattura, e sull'anno sarebbe un anno intero), chi
+sceglie l'annuale **il campo ce l'ha**.
+
+⚠️ **LA REGOLA E' USCITA DALLA ROTTA, ed e' la parte che conta.** Stava scritta
+dentro `subscriptions.ts`, che e' `server-only`: nessuna prova poteva
+importarla, quindi **la cosa che decide se qualcuno riceve un anno di Pro
+gratis non era coperta da nessuna unitaria**. Adesso e' `features/premi/
+sconti.ts`, sette prove.
+
+### L6 — il registro degli inviti si scrive in coda (migrazione v43)
+
+`premio_uso` aveva una colonna `pagato`, e il webhook faceva
+`UPDATE ... SET "pagato" = true`. Funziona finche' la storia va in un verso
+solo, e non ci va:
+
+· un pagamento **rimborsato o contestato** deve togliere il premio, e con un
+  booleano l'unico modo e' riscriverlo — cioe' cancellare il fatto che quel
+  mese era stato riconosciuto;
+· nessuno poteva piu' dire **quando** una segnalazione era diventata pagante:
+  `createdAt` e' la data dell'uso del codice, non del pagamento;
+· e se un conto non torna — «io ho sei mesi, il sistema ne conta quattro» —
+  non c'e' niente da leggere. Un premio e' un impegno verso qualcuno: quando lo
+  si contesta, «fidati del numero» non e' una risposta.
+
+Adesso una riga per fatto avvenuto, mai modificata e mai cancellata:
+`usato · pagato · annullato`. Lo stato di un invito e' il suo ultimo fatto.
+
+⚠️ **L'ORDINE LO DA' UNA SEQUENZA, NON L'OROLOGIO.** Due fatti nello stesso
+millisecondo esistono — il webhook di Stripe consegna in parallelo — e con un
+`ORDER BY at` due righe pari si ordinerebbero a caso: lo stesso invito
+conterebbe come pagante un giorno si' e uno no. La chiave primaria e' un
+`bigserial`, crescente per costruzione.
+
+⚠️ **La colonna `pagato` resta ma non si legge piu'**, tranne in un punto
+dichiarato: fra il deploy e il momento in cui Marco preme «Esegui la
+migrazione» la tabella nuova non esiste, e rispondere zero vorrebbe dire
+azzerare i mesi maturati di tutti. E' una rampa, non una seconda verita': la
+v43 ricopia la storia, e dopo quel ramo non si percorre mai piu'.
+
+### Una cosa trovata scrivendo una prova
+
+L'asserzione «il tetto dei premi e' dodici mesi» e' caduta: `mesiTotali(999,
+999)` torna **24**. Non e' un difetto — `mesiTotali` dichiara che «i due
+programmi si sommano fra loro», quindi 12 di inviti + 12 di segnalazioni. Ma i
+due tetti stanno scritti ognuno accanto al suo programma e **la somma non sta
+scritta da nessuna parte**, mentre l'intestazione del modulo dice «dodici mesi
+e' generoso e resta un costo che si conosce in anticipo». Sono ~190 € a
+persona. Non l'ho cambiato: e' una decisione, non un errore. Ma adesso quel 24
+sta in una prova, quindi se un giorno diventa 36 senza che nessuno l'abbia
+deciso si vede subito.
+
+### Cosa NON e' provato, detto chiaro
+
+Come il blocco 4 e per lo stesso motivo: **niente di tutto questo e' provato
+contro Stripe vero**. Qui non ci sono chiavi e i prezzi non esistono. Quello
+che e' provato sono le due regole pure (15 unitarie) e la forma del codice
+(undici cancelli nuovi).
+
+### E due cose restano a Marco
+
+1. 🔑 **Iscrivere il webhook a `charge.refunded` e `charge.dispute.created`** sul
+   cruscotto Stripe. Il codice che toglie il premio c'e', ma senza
+   quell'iscrizione Stripe non manda l'evento: il ramo non e' rotto, e' muto.
+2. 🔑 **Decidere quanto sconto riceve chi USA un codice invito.** `/prezzi` dice
+   «chi lo usa parte con uno sconto» e oggi non riceve niente: funziona solo la
+   meta' che premia chi invita. La cifra non e' mai stata decisa — cercata in
+   tutti i documenti, non c'e'. Il meccanismo esiste gia': appena c'e' il
+   numero e' mezz'ora.
+
+**Verifiche**: typecheck pulito · lint pulito · **2206 unitarie verdi** (15
+nuove) · cinque suite in browser verdi (invito, prezzi-invito, filtri-premi,
+quest, modelli-pro) · roadmap consistency **671/671** (undici cancelli nuovi).
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 8 agosto 2026 (diciottesimo blocco) - il paywall vende quello che nomina (blocco L4b)
 
 Marco: «vai con la L4b».
