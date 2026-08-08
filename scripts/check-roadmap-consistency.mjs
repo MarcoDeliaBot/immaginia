@@ -2679,7 +2679,6 @@ const CODA_CANONICA = [
   // richiesta di Marco. La issue resta aperta con altri tre pezzi; questo
   // e' il solo che possa gia' fare danno, perche' il MCP remoto e' vivo.
   { voce: 83, nome: "il testo bianco torna nero da solo", stato: "Il testo bianco torna nero da solo", pubblica: null },
-  { voce: 84, nome: "chi compra Ultra riceve 5 GB invece di 100", stato: "Chi compra Ultra riceve 5 GB invece di 100", pubblica: null },
   { voce: 85, nome: "i prezzi salgono dal secondo anno", stato: "I prezzi salgono dal secondo anno", pubblica: null },
   { voce: 86, nome: "i primi 500 valgono anche in annuale", stato: "I primi 500 valgono anche in annuale", pubblica: null },
   { voce: 87, nome: "avviso 30 giorni prima di ogni aumento", stato: "Avviso 30 giorni prima di ogni aumento", pubblica: null },

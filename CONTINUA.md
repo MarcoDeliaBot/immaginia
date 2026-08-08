@@ -19,6 +19,104 @@
 
 ---
 
+## 8 agosto 2026 (decimo blocco) - il lancio commerciale, blocco 3: un risolutore solo
+
+«Chi ha diritto a cosa» aveva **quattro** risposte, non tre come diceva la
+voce L3: `puoUsareIlPro`, `pianoDi`, `haPro` in `spazio.ts` e `usePaywall`.
+`usePaywall` è a posto — legge i permessi dal server e non li ricalcola, con
+tanto di commento che spiega perché. Le altre due divergevano, e **nello stesso
+modo**: leggevano da sole la riga `subscription`, quindi ignoravano
+
+- un piano **assegnato dal pannello**, cioè una decisione che una persona ha
+  preso e scritto nel registro;
+- l'**allowlist del proprietario** — Marco con 500 MB sul suo prodotto.
+
+Conseguenza concreta: chi avesse ricevuto il Pro a mano si vedeva rifiutare i
+modelli riservati, **senza un errore da nessuna parte**.
+
+Adesso la fonte è una sola, `pianoDi`. E la differenza fra «cosa può aprire» e
+«quanti gigabyte gli spettano» non è più una funzione separata: è una **regola
+dichiarata**, `pianoPagante()` in `piani.ts`, che toglie **solo** la beta. Il
+verso non è cambiato — un modello regalato è marketing, cento gigabyte regalati
+sono una bolletta — è cambiato che sia scritta in un posto solo, pura, con i
+suoi unitari e senza database. `haPro` non esiste più, e un cancello impedisce
+che torni.
+
+### ⚠️ Due sessioni hanno chiuso la voce 84 nella stessa ora
+
+È il fatto più importante di questo blocco, e non è tecnico. Mentre lavoravo,
+l'altra sessione ha spinto «voce 84 chiusa: 500 MB gratis, 25 GB Pro, 100 GB
+Ultra — cablati». Stessa voce, stesso file, decisioni diverse. Cosa ho tenuto e
+cosa ho corretto, e perché:
+
+**Tenuto: i 25 GB del Pro.** La loro motivazione ha i numeri sotto — R2 a
+0,015 $/GB, il 5% del ricavo netto, e il vincolo vero che è l'AI (dieci volte lo
+spazio). È una decisione commerciale con un conto, non un'opinione: ribaltarla
+sarebbe stato arroganza. Ho fatto l'opposto — l'ho **propagata** in
+`listino.ts`, che era rimasto a 5.000 MB.
+
+**Tenuta: la loro firma `spazioDelPiano(piano: string)`.** La mia era tipizzata
+`Piano`, che il compilatore controlla meglio; la loro è larga apposta, con un
+commento che lo argomenta, e tutti i chiamanti passano un piano già risolto. Il
+guadagno della mia era piccolo e il costo di scavalcare una scelta motivata è
+alto.
+
+**Corretto, perché era un difetto: lo spazio passava da `pianoDi`.** Quel
+risolutore, a beta aperta, risponde «ultra» a **chiunque**: significa 100 GB di
+quota per ogni iscritto, cioè esattamente la bolletta che il commento di quel
+file vieta di regalare. Era vivo su `main` e quindi online, perché Vercel
+pubblica anche quando i controlli sono in corso. Corretto con
+`pianoPerLeQuote`.
+
+**Corretto: il listino canonico e la pagina si contraddicevano.** `prezzi.ts`
+diceva 25 GB, `listino.ts` — la sorgente unica creata col blocco 1 — diceva
+5.000 MB. Due verità sullo stesso numero: è la **forma esatta** del difetto che
+la voce 84 era, ricreata mentre la si chiudeva.
+
+**Corretto: l'indice e il dettaglio della roadmap si contraddicevano.** Il
+dettaglio dava la 84 per chiusa, l'indice la teneva rossa in posizione 2. È la
+divergenza fra le due tabelle già vista il 7/8. Chiusa in tutte e due, con la
+numerazione rimessa consecutiva (75 posizioni su 76 si sono spostate di uno).
+
+### ⚠️ E un cancello che passava per il motivo sbagliato — mio
+
+Il controllo nuovo «`haPro` non è tornata» diceva verde, e **non poteva dire
+altro**: la regex conteneva due caratteri **backspace** (0x08) al posto di
+`\b`. `/⌫haPro⌫/` non combacia con niente, quindi il controllo era morto e
+verde insieme. La causa è l'heredoc di Python nella shell, che mangia gli
+escape — è una trappola già scritta in memoria, e ci sono ricascato dentro lo
+stesso commit in cui stavo scrivendo un cancello contro le regressioni.
+
+Trovato guardando i caratteri col `cat -A`, non rileggendo il codice: sullo
+schermo `\b` e un backspace si somigliano abbastanza. Poi ho passato **tutti e
+21 i file toccati stasera** al setaccio dei caratteri di controllo: gli altri
+sono puliti. Due backspace restano in `CONTINUA.md`, in una voce vecchia che
+racconta questa identica trappola — non li ho toccati, sono parte del racconto.
+
+Dopo la correzione il cancello è stato **collaudato**: rimesso `haPro` come
+codice → rosso; tolto → verde. Prima non lo era, ed è per questo che è passato.
+
+### Il legame che mancava, e che si è dimostrato subito utile
+
+`quota.ts` finisce in un pacchetto del browser, quindi non può importare
+`listino.ts` (un import simile è già costato 1.245 byte misurati). A tenere
+insieme i tre posti — listino, brand kit, spazio — c'è una prova che li importa
+tutti.
+
+⚠️ **E la prima stesura era troppo debole**: chiedeva di consegnare *almeno*
+quanto promesso. Con 25 GB nel codice e 5 GB nel listino sarebbe stata **verde**
+— cieca proprio al caso che l'ha resa necessaria. Adesso pretende
+l'uguaglianza, con la conversione fra MB decimali del listino e MiB del codice
+scritta esplicitamente.
+
+### Cosa NON è chiuso
+
+Il client non sa ancora **quale** dei tre piani ha: `usePaywall` conosce solo
+«attivo / non attivo». Serve al blocco 4 per la schermata di passaggio a un
+piano superiore, e va aggiunto lì, non qui.
+
+---
+
 ## 8 agosto 2026 (nono blocco) - il lancio commerciale, blocco 2: `/prezzi` rifatta
 
 Marco aveva segnalato tre cose: «*manca sia il footer che il header. Attenzione:
