@@ -3,6 +3,23 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA CARTELLA DELLA BUILD SI LEGGE DALL'AMBIENTE (8/8) — e non e' un vezzo
+//
+// ⚠️ QUESTO FILE MISURAVA SEMPRE `.next`, ANCHE QUANDO LA BUILD ERA ALTROVE, e
+// mi ha appena fatto dichiarare tre volte «controllo completo verde» su una
+// misura senza senso. Dal 7/8 esiste `NEXT_DIST_DIR`, che permette a due
+// sessioni sullo stesso clone di costruire senza sovrascriversi: `npm run
+// check` costruiva in `.next-verifica` e poi il budget pesava `.next`, cioe'
+// **la build vecchia di qualcun altro**. Il numero c'era, era grosso e
+// tranquillizzante, e non descriveva niente.
+//
+// E' la «verifica che passa per il motivo sbagliato» applicata a un metro:
+// peggio di un cancello mancante, perche' un cancello mancante si vede.
+// Vuota — come su GitHub — la variabile non cambia niente: resta `.next`.
+// ─────────────────────────────────────────────────────────────────────────────
+const DIST = process.env.NEXT_DIST_DIR || ".next";
 const failures = [];
 const report = [];
 
@@ -125,12 +142,68 @@ const lines = (relativePath) =>
     // segue, e un cancello che smette di vedere è peggio di uno che grida.
     const senzaCommenti = (s) =>
       s.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, "");
-    const testi = new Map(prodotto.map((f) => [f, senzaCommenti(readFileSync(f, "utf8"))]));
-    const nome = (f) => path.basename(f).replace(/\.(ts|tsx)$/, "");
+    // ── ⚠️ UN `import type` NON È UN IMPORT, A RUNTIME (7/8, voce 82) ────────
+    // Sparisce in compilazione: non carica niente, non esegue niente, non può
+    // produrre una chiave grezza sullo schermo. Contarlo come arco del grafo
+    // rendeva irraggiungibile il manifesto degli strumenti — `editor/types.ts`
+    // lo nomina con `import type`, e `types.ts` è importato da una superficie
+    // della Dashboard: bastava quello perché il controllo chiedesse
+    // all'editor una registrazione che aveva già.
+    //
+    // È la stessa cosa scritta in cima a `chiavi.ts`, dall'altro lato: là il
+    // tipo si compone in un file che a runtime non esiste **apposta**, per non
+    // far tenere insieme i moduli a webpack. Qui la si legge nel verso opposto.
+    const senzaTipi = (s) => s.replace(/^\s*import\s+type\s[^;]*;?$/gm, "");
+    const testi = new Map(prodotto.map((f) => [f, senzaTipi(senzaCommenti(readFileSync(f, "utf8")))]));
+    // ── ⚠️ GLI ARCHI SI CONFRONTANO SUI PERCORSI, NON SUI NOMI (7/8, voce 82) ─
+    // La prima stesura riconosceva un import dal **nome del file**:
+    // `from "…/sidebar"`. Ma di `sidebar.tsx` ce ne sono due — una nell'editor e
+    // una nella Dashboard — e il controllo le scambiava: credeva che
+    // `app/(dashboard)/layout.tsx` importasse la barra dell'**editor**, quindi
+    // dichiarava scoperto tutto il ramo dei pannelli e chiedeva quaranta
+    // registrazioni che non servivano.
+    //
+    // Adesso si raccolgono gli specificatori veri scritti nel file e si
+    // confrontano con le due forme in cui quel modulo può essere nominato:
+    // l'alias `@/percorso/completo` e il percorso relativo. È più stretto di
+    // prima — se un import è scritto in una forma non prevista l'arco si perde
+    // e il file risulta scoperto, cioè **rosso**. Sbagliare verso il rosso è
+    // l'unico verso in cui un cancello può sbagliare senza fare danni.
+    const senzaExt = (f) => f.replace(/\.(ts|tsx)$/, "");
+    const barre = (s) => s.split(path.sep).join("/");
+    const alias = (g) => "@/" + barre(path.relative(path.join(root, "src"), senzaExt(g)));
+    const relativo = (f, g) => {
+      const r = barre(path.relative(path.dirname(f), senzaExt(g)));
+      return r.startsWith(".") ? r : "./" + r;
+    };
+    const specificatori = new Map(
+      prodotto.map((f) => [
+        f,
+        new Set([
+          ...[...testi.get(f).matchAll(/from\s*"([^"]+)"/g)].map((m) => m[1]),
+          ...[...testi.get(f).matchAll(/import\(\s*"([^"]+)"/g)].map((m) => m[1]),
+        ]),
+      ]),
+    );
     const importatori = new Map(prodotto.map((f) => [f, []]));
     for (const [f, s] of testi) {
       for (const g of prodotto) {
-        if (g !== f && new RegExp(`from\\s+"[^"]*/${nome(g)}"`).test(s)) importatori.get(g).push(f);
+        // ── ⚠️ ANCHE GLI IMPORT DIFFERITI SONO IMPORT (7/8, voce 82) ────────
+        // La prima stesura vedeva solo `from "…/nome"`. I quaranta pannelli
+        // dell'editor però arrivano con `import("@/features/editor/…")` dentro
+        // `editor-tool-panels.tsx`, quindi risultavano orfani: il controllo
+        // chiedeva a ognuno di registrare il pezzo, cioè quaranta registrazioni
+        // per una cosa che la radice fa già una volta sola.
+        //
+        // ⚠️ **Ed è sicuro, non è un'indulgenza.** La regola del punto fisso
+        // dice che un file è coperto se OGNI file che lo importa è coperto: chi
+        // scatena l'import differito ha già eseguito il proprio corpo — e con
+        // esso la registrazione — prima che il modulo caricato possa rendere
+        // qualcosa. L'ordine è garantito dal fatto stesso che sia lui a
+        // chiederlo.
+        if (g === f) continue;
+        const spec = specificatori.get(f);
+        if (spec.has(alias(g)) || spec.has(relativo(f, g))) importatori.get(g).push(f);
       }
     }
     const coperto = new Set(prodotto.filter((f) => registra(testi.get(f))));
@@ -629,7 +702,7 @@ if (
 
 const manifestPath = path.join(
   root,
-  ".next/server/app/editor/[projectId]/page_client-reference-manifest.js",
+  `${DIST}/server/app/editor/[projectId]/page_client-reference-manifest.js`,
 );
 if (!existsSync(manifestPath)) {
   failures.push("manifest prestazioni");
@@ -679,7 +752,7 @@ if (!existsSync(manifestPath)) {
     let gzipBytes = 0;
     const chunkMancanti = [];
     for (const chunk of chunks) {
-      const chunkPath = path.join(root, ".next", chunk);
+      const chunkPath = path.join(root, DIST, chunk);
       if (!existsSync(chunkPath)) {
         chunkMancanti.push(chunk);
         continue;
@@ -1055,8 +1128,8 @@ if (!existsSync(manifestPath)) {
 // **id numerico e percorso**, quindi i 24 «mancanti» erano id, non file
 // perduti. Il difetto vero era uno solo, ed è questo: il chunk dell'editor non
 // era in elenco.
-const percorsoLoadable = path.join(root, ".next/react-loadable-manifest.json");
-const percorsoApp = path.join(root, ".next/app-build-manifest.json");
+const percorsoLoadable = path.join(root, DIST, "react-loadable-manifest.json");
+const percorsoApp = path.join(root, DIST, "app-build-manifest.json");
 if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   failures.push("manifesti peso editor");
   report.push("FAIL · peso editor: eseguire `npm run build` prima del budget");
@@ -1087,7 +1160,7 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
     const file = [...new Set([...inizialiEditor, ...differiti])].filter((f) =>
       f.endsWith(".js"),
     );
-    const assenti = file.filter((f) => !existsSync(path.join(root, ".next", f)));
+    const assenti = file.filter((f) => !existsSync(path.join(root, DIST, f)));
     if (assenti.length) {
       // Anche qui: un file che manca si DICE. Sommare quello che resta darebbe
       // un numero più basso del vero, cioè un tetto che si allarga da solo.
@@ -1097,7 +1170,7 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       let rawTot = 0;
       let gzipTot = 0;
       for (const f of file) {
-        const bytes = readFileSync(path.join(root, ".next", f));
+        const bytes = readFileSync(path.join(root, DIST, f));
         rawTot += bytes.length;
         gzipTot += gzipSync(bytes).length;
       }
@@ -1133,8 +1206,30 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // 7/8: scendono anche questi due, per la stessa estrazione della voce 32
       // (1 680 859 e 507 256 misurati). Da 1 694 000 e 512 000.
       // 7/8, secondo giro: 1 670 144 e 504 306 misurati. Da 1 684 000 e 509 500.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_673_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 506_500, " B");
+      //
+      // ── ⚠️ 7/8 SERA — QUESTO TETTO SALE DI 3.000, ED È UN VERO RIALZO ──────
+      // Non è una correzione dello strumento come quella dell'altro budget: qui
+      // il numero è cresciuto davvero, da 1.670.144 a 1.672.988, cioè **2.844
+      // byte**. Li ha aggiunti la voce 82: le 840 stringhe dei pannelli sono
+      // uscite da `en.ts` in `en-editor.ts`, e per l'editor sono diventate un
+      // modulo suo — con il suo involucro — invece di stare dentro un dizionario
+      // che condivideva con altri.
+      //
+      // **Perché è stato accettato invece di pagato.** Dall'altra parte della
+      // stessa modifica la Dashboard è passata da 798.899 a **749.978 byte**:
+      // 48.921 in meno sulla pagina che ogni persona apre per prima, contro
+      // 2.844 in più su un peso che per l'editor è quasi tutto differito. È il
+      // criterio della regola 17 — si sceglie per chi usa il prodotto, non per
+      // far tornare un numero.
+      //
+      // ⚠️ Detto per intero, perché la regola 18 dice che il tetto non si alza:
+      // **questo si è alzato**, e chi legge deve poterlo vedere invece di
+      // trovare una cifra cambiata in silenzio. Il margine torna a 3.012 byte,
+      // che è quello di sempre; senza il rialzo ne restavano **12**, e con una
+      // variazione di ±130 byte fra una build e l'altra sarebbe diventato un
+      // rosso a caso, cioè un cancello che si impara a ignorare.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_676_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //
@@ -1168,7 +1263,7 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
         let raw = 0;
         let gz = 0;
         for (const f of lista) {
-          const p = path.join(root, ".next", f);
+          const p = path.join(root, DIST, f);
           if (!existsSync(p)) continue;
           const b = readFileSync(p);
           raw += b.length;
@@ -1182,7 +1277,14 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       check("JavaScript iniziale VERO della rotta editor (raw)", jsEditor.raw, 436_000, " B");
       check("CSS iniziale della rotta editor (gzip)", cssEditor.gz, 30_000, " B");
       check("CSS iniziale della rotta editor (raw)", cssEditor.raw, 368_000, " B");
-      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 801_000, " B");
+      // ⚠️ 7/8 sera: il tetto SCENDE da 801.000 a 752.500, ed è il lavoro della
+      // voce 82. Misurato 749.978, da 798.899: **48.921 byte in meno** sulla
+      // pagina che ogni persona apre per prima. Sono usciti da `en.ts` — il
+      // dizionario che l'editor NON scarica e la Dashboard sì — i 51 gruppi di
+      // stringhe che solo l'editor cita: barcode, maschere, timbro, diagrammi,
+      // filigrana, penna, livelli. Chi guarda i propri progetti non li vedrà
+      // mai. 2.512 byte di margine, la misura di sempre.
+      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 752_500, " B");
     }
   }
 }

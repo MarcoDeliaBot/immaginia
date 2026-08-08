@@ -42,6 +42,23 @@ import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 import { CommandPaletteHost } from "@/features/editor/components/command-palette-host";
 import { useI18n } from "@/lib/i18n";
 import { StatoElaborazione } from "@/features/editor/components/stato-elaborazione";
+import { enEditor } from "@/lib/i18n/en-editor";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// ── ⚠️ LE STRINGHE DEI PANNELLI VIVONO FUORI DAL DIZIONARIO BASE (voce 82) ───
+// Le 860 chiavi dei pannelli — barcode, maschere, timbro, diagrammi, filigrana,
+// penna, livelli, barra in alto… — stavano in `en.ts`, che è il fallback
+// SINCRONO di `t()`. E `en.ts` **non lo scarica l'editor**: lo scaricano le
+// altre pagine. Misurato il 7/8: la rotta /editor non contiene affatto il
+// dizionario nel suo pacchetto iniziale, la Dashboard sì — 76.948 byte, il suo
+// pacchetto più grosso. Cioè chi apriva la Dashboard per guardare i propri
+// progetti scaricava le parole del pannello del codice a barre.
+//
+// Qui è il posto giusto per registrarle: `Editor` è la radice sempre montata, e
+// arriva già per caricamento differito. Registrazione **sincrona** all'import,
+// quindi quando un pannello si apre le sue parole ci sono già — nessun istante
+// con le chiavi grezze sullo schermo, che sarebbe il difetto peggiore.
+registraDizionarioExtra(enEditor);
 
 interface EditorProps {
   initialData: ResponseType["data"];
