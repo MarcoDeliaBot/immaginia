@@ -19,6 +19,22 @@ import dvCarSale from "./templates/davronov-car-sale.json";
 import dvComingSoon from "./templates/davronov-coming-soon.json";
 import dvFlashSale from "./templates/davronov-flash-sale.json";
 import dvTravel from "./templates/davronov-travel.json";
+// ── I QUATTRO NATI L'8/8 (voce 33) ──────────────────────────────────────────
+// La frase pubblica «e ne nascono ogni giorno» è una decisione di Marco e non
+// si tocca: il lavoro è farla diventare vera. Questi quattro sono i primi da
+// **ventidue giorni** — l'ultimo modello era del 17 luglio.
+//
+// ⚠️ Costruiti DENTRO l'editor vero, come i dieci di prima, non scrivendo il
+// JSON a mano: un JSON scritto a mano ha coordinate che nessuno ha mai visto
+// rendere, e il primo che lo apre trova il testo fuori dal foglio.
+//
+// Usano gli effetti costruiti oggi — ombra a blocco, testo ad arco, texture
+// dentro le lettere, estrusione 3D — quindi mostrano anche che cosa sa fare
+// l'editor invece di limitarsi a riempire il catalogo.
+import saldiBlocco from "./templates/saldi-blocco.json";
+import festivalArco from "./templates/festival-arco.json";
+import citazioneOnda from "./templates/citazione-onda.json";
+import menuRilievo from "./templates/menu-rilievo.json";
 
 export type BuiltinTemplate = {
   id: string;
@@ -122,5 +138,41 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     height: 1200,
     isPro: false,
     thumbnailUrl: "/templates/davronov-coming-soon.png",
+  },
+  {
+    id: "builtin-saldi-blocco",
+    name: "Saldi — poster",
+    json: asJson(saldiBlocco),
+    width: 1080,
+    height: 1350,
+    isPro: false,
+    thumbnailUrl: "/templates/saldi-blocco.png",
+  },
+  {
+    id: "builtin-festival-arco",
+    name: "Festival — poster",
+    json: asJson(festivalArco),
+    width: 1080,
+    height: 1350,
+    isPro: false,
+    thumbnailUrl: "/templates/festival-arco.png",
+  },
+  {
+    id: "builtin-citazione-onda",
+    name: "Citazione — post",
+    json: asJson(citazioneOnda),
+    width: 1080,
+    height: 1080,
+    isPro: false,
+    thumbnailUrl: "/templates/citazione-onda.png",
+  },
+  {
+    id: "builtin-menu-rilievo",
+    name: "Menu ristorante — poster",
+    json: asJson(menuRilievo),
+    width: 1080,
+    height: 1350,
+    isPro: false,
+    thumbnailUrl: "/templates/menu-rilievo.png",
   },
 ];

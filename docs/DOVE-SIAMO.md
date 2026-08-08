@@ -19,7 +19,7 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 | # | Voce | Che cos'è |
 |---|---|---|
-| 1 | **33** | **«E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
+| 1 | **33** | **🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
 | 2 | **53** | **Dossier sul marchio «Immaginia»** |
 | 3 | **54** | **Dominio breve alternativo** |
 | 4 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
@@ -84,7 +84,7 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 ### Perché stanno in quest'ordine
 
-**1. «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». I modelli incorporati sono 10, e l'ultimo è entrato il 17 luglio: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la quantità e ha lasciato in piedi il ritmo, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR #8 ne ha uno pronto
+**1. 🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». I modelli incorporati sono 10, e l'ultimo è entrato il 17 luglio: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la quantità e ha lasciato in piedi il ritmo, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR #8 ne ha uno pronto
 
 **2. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
 

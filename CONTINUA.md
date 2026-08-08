@@ -564,6 +564,48 @@ problema. `npm run check` a 0.
 
 ---
 
+## 8 agosto 2026 (dodicesimo blocco) - voce 33: quattro modelli nati davvero
+
+Marco: «procedi con la 33». ⚠️ **La frase pubblica non si tocca — è una sua
+decisione del 4/8** («quando attiveremo n8n saranno decine al giorno»). Quindi
+il lavoro non è correggere un testo: è **fare quello che il testo promette**.
+
+**Da 10 a 14 modelli**, e l'ultimo non è più del 17 luglio: erano ventidue
+giorni che non ne nasceva nessuno.
+
+### Costruiti dentro l'editor, non scritti a mano
+
+I dieci esistenti dicono «costruiti nell'editor reale», ed è la strada giusta:
+un JSON Fabric scritto a mano ha coordinate che **nessuno ha mai visto
+rendere**, e il primo che lo apre trova il testo fuori dal foglio. La fabbrica
+guida l'editor con le sue API, esporta il JSON che lui produce e scatta la
+miniatura dal canvas.
+
+I quattro usano gli effetti della voce 62 — **Saldi** (ombra a blocco),
+**Festival** (testo ad arco + texture), **Citazione** (onda), **Menu
+ristorante** (estrusione 3D): il catalogo mostra anche che cosa sa fare
+l'editor, invece di limitarsi a riempirsi.
+
+### Due cose trovate guardando, non ragionando
+
+**La miniatura usciva con mezzo foglio e tanto bianco.** `toDataURL` con un
+ritaglio lavora in coordinate del **canvas**, non del mondo: col foglio a zoom
+0,41 il ritaglio cadeva altrove. Si azzera lo zoom prima dello scatto.
+
+**E la verifica che conta**: tutti e quattro caricati col percorso vero
+(`loadJson`), effetti conservati, zero errori di pagina. Un modello che non si
+apre è peggio di un modello che non c'è — la scheda promette e il clic rompe.
+
+### ⚠️ La voce NON si chiude
+
+Quattro modelli in un giorno non sono «ogni giorno». Ciò che la chiude resta la
+**fabbrica n8n** (voce 9), che gira sulla macchina di Marco.
+
+⚠️ **E una nota sul lavoro condiviso**: questo blocco è rimasto fermo una volta
+perché `admin-sidebar.tsx` — non committato, di un'altra sessione — usava
+`useRef` senza importarlo e **impediva la build a me**. Non l'ho toccato: è
+loro. È ripartito appena l'hanno committato.
+
 ## 8 agosto 2026 (undicesimo blocco) - voce 32: altri tre gruppi fuori da `en.ts`
 
 Marco: «poi procedi con la 32 se nessuno la sta portando avanti». **Verificato
