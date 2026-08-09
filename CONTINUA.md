@@ -24,6 +24,88 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantatreesimo blocco) - le foto si vedono anche senza account, e un difetto che avevo riferito non esisteva
+
+Marco: «*vai con il 401 della ricerca foto. Prima di procedere, fa una verifica
+se non è stata fatta già da qualcun altro*».
+
+**Verifica fatta**: nessun commit tocca `/api/images` o `src/features/images/`,
+non è registrato né qui né in `ROADMAP.md`, e rimisurato sulla produzione era
+ancora **401** su tutte e due le rotte.
+
+### La causa non era una nostra decisione
+
+`verifyAuth()` stava sulle due rotte di lettura. Ho cercato **quando** è
+arrivato: commit `8d35886`, «*Nascita di Immaginia: fondazione dal fork
+canva-clone*». **È un pezzo del progetto da cui siamo partiti, che nessuno ha
+mai rivisto.**
+
+Quello che costava: `/demo` è l'unica superficie dell'editor senza account, ed è
+dove mandano tutte le pagine-strumento e la pagina degli annunci `/prova`. La
+prima cosa che uno prova — mettere una foto — sembrava rotta. Valeva anche per
+la scheda Foto del pannello «Sfondi», che usa la stessa API. ⚠️ E la beffa: nella
+rotta c'è già una **galleria di riserva libera** per quando nessun fornitore
+risponde, e col lucchetto davanti non si vedeva mai.
+
+### ⚠️ Aprire e basta sarebbe stato peggio
+
+Quelle rotte spendono la nostra quota di Unsplash/Pexels/Pixabay, e su
+`images.ts` **non c'era nessun limitatore** — ce l'hanno `ai.ts`, `feedback.ts`,
+`collaboration.ts`, `mcp.ts`. Quindi al posto del lucchetto è arrivato un limite
+per indirizzo: **60 richieste ogni 5 minuti** sulle due letture (scorrendo il
+pannello se ne consumano una decina) e **120** su `/track`.
+
+⚠️ **Anche `/track` perde il lucchetto**, e non è una svista: le linee guida di
+Unsplash pretendono che l'uso di una foto sia segnalato **sempre**, e con
+`verifyAuth()` la segnalazione di chi usa la demo falliva in silenzio — cioè
+segnalavamo meno usi di quelli veri proprio sulla superficie che ne fa di più.
+Il freno lì è più largo apposta: meglio segnalare troppo che rischiare l'accesso
+in produzione.
+
+⚠️ **Il freno torna i secondi di attesa, non la risposta**: se costruisse lui il
+`c.json`, il tipo della rotta diventerebbe un'unione e il client tipizzato non
+saprebbe più che `data` esiste.
+
+### ⚠️ E la cosa che conta di più: avevo riferito un difetto che non c'era
+
+Avevo scritto a Marco che «il pannello dà la colpa alla parola cercata invece di
+dire che non riesce a caricare», e gliel'avevo proposto come terzo punto da
+correggere. Lui ha detto di andare con tutti e tre.
+
+**Il terzo non esisteva.** Il ramo d'errore c'è, e si accende: misurato
+intercettando la chiamata con un 500, dopo ~8 secondi (i tre tentativi di React
+Query) il pannello mostra «Immagini non disponibili», e continua a mostrarlo a
+20 secondi.
+
+**Come ci ero cascato**: avevo letto la pagina in produzione con
+`document.body.innerText` e cercato la frase. Ma `images.none` e `bg.photos.none`
+in italiano sono **la stessa identica frase** — «Nessuna foto per «{query}».
+Prova con un'altra parola.» — e i due pannelli sono montati insieme. Ho letto la
+frase del pannello **Sfondi** e l'ho attribuita al pannello **Immagini**.
+
+⚠️ **Non è un dettaglio di misura, è la regola**: leggere il testo di una pagina
+non dice **chi** l'ha scritto. Adesso i due stati del pannello Immagini hanno
+un'etichetta (`images-error`, `images-empty`) e le foto pure (`image-item`):
+sono nate per distinguerli, e restano — sono la ragione per cui adesso lo so.
+
+La prova che c'era da fare l'ho fatta lo stesso, come **guardia di
+regressione**: quel messaggio deve continuare ad accendersi, perché è quello che
+la gente legge ogni volta che un fornitore tace.
+
+### Verifiche
+
+`smoke-foto-senza-account` **8/8** (nuova) · `smoke` 70/70 · `editor-color`
+32/32 · `core` 21/21 · `social` 30/30 · **2.366 unitarie** · budget e coerenza
+roadmap verdi.
+
+**Collaudo in due tempi**: tolto il freno → cade la sua asserzione da sola
+(«arrivato a 200»); rimesso il lucchetto → cadono **tre** asserzioni, fra cui
+«il pannello mostra le foto a chi non ha un account (0 foto)», che è
+esattamente quello che vedeva chi arrivava dalla pubblicità.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 (quarantaduesimo blocco) - «0 MB usati su 500» e il caricamento rifiutato
 
 Marco: «fai la 1, i due spazio usato divergenti».
