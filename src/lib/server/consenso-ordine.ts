@@ -4,6 +4,7 @@ import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { VERSIONE_TERMINI } from "@/features/legal/versione";
 import type { FasePro, Periodicita, Piano } from "@/features/prezzi/listino";
+import { eLingua, type Lang } from "@/lib/i18n/lingue";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL CONSENSO A UN ORDINE, SCRITTO PRIMA DI APRIRE STRIPE (8/8)
@@ -47,6 +48,14 @@ export interface ConsensoDaScrivere {
   obbligoDiPagare: boolean;
   /** La spunta dell'art. 51 c.8. Facoltativa: cambia solo cosa si rimborsa. */
   attivazioneImmediata: boolean;
+  /**
+   * In che lingua gli abbiamo presentato l'ordine.
+   *
+   * ⚠️ Non è un dato di comodo: è parte del consenso. La conferma d'ordine è un
+   * documento contrattuale e deve uscire nella lingua in cui il cliente ha
+   * letto le due caselle e le ha spuntate, non nella nostra.
+   */
+  lingua: Lang;
 }
 
 /**
@@ -64,11 +73,11 @@ export const scriviConsenso = async (c: ConsensoDaScrivere): Promise<string> => 
   await db.execute(sql`
     INSERT INTO "consenso_ordine"
       ("id", "userId", "piano", "periodicita", "fase", "prezzoCentesimi",
-       "terminiVersione", "obbligoDiPagare", "attivazioneImmediata")
+       "terminiVersione", "obbligoDiPagare", "attivazioneImmediata", "lingua")
     VALUES
       (${id}, ${c.userId}, ${c.piano}, ${c.periodicita}, ${c.fase},
        ${c.prezzoCentesimi}, ${VERSIONE_TERMINI}, ${c.obbligoDiPagare},
-       ${c.attivazioneImmediata})
+       ${c.attivazioneImmediata}, ${c.lingua})
   `);
   return id;
 };
@@ -100,6 +109,8 @@ export interface ConsensoLetto {
   createdAt: Date;
   /** Quando è partita la conferma d'ordine. `null` se non è mai partita. */
   confermaInviata: Date | null;
+  /** La lingua in cui l'ordine è stato presentato, e in cui va confermato. */
+  lingua: Lang;
 }
 
 /**
@@ -115,7 +126,7 @@ export const consensoDellaSessione = async (
   try {
     const r = await db.execute(sql`
       SELECT "id", "attivazioneImmediata", "prezzoCentesimi", "terminiVersione",
-             "createdAt", "confermaInviata"
+             "createdAt", "confermaInviata", "lingua"
       FROM "consenso_ordine" WHERE "sessionId" = ${sessionId} LIMIT 1
     `);
     const riga = rowsOf(r)[0];
@@ -129,6 +140,10 @@ export const consensoDellaSessione = async (
       confermaInviata: riga.confermaInviata
         ? new Date(String(riga.confermaInviata))
         : null,
+      // ⚠️ Validata, non fidata: la colonna è `text`, e una riga scritta prima
+      // del 9/8 potrebbe non averla. Il ripiego è l'inglese, come nel
+      // caricatore dei testi, e per lo stesso motivo.
+      lingua: eLingua(riga.lingua) ? riga.lingua : "en",
     };
   } catch {
     return null;

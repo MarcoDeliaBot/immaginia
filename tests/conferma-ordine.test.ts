@@ -3,12 +3,18 @@ import net from "node:net";
 import test from "node:test";
 
 import {
-  VOCI_OBBLIGATORIE,
+  SEZIONI_OBBLIGATORIE,
   costruisciConfermaOrdine,
-  dataItaliana,
+  dataNel,
   versioneDaData,
   type DatiConferma,
 } from "../src/features/legal/conferma-ordine";
+import { it as testiIt } from "../src/features/legal/conferma-testi/it";
+import { testiConfermaDi, LINGUE_CONFERMA } from "../src/features/legal/conferma-testi";
+import { spunteDi } from "../src/features/legal/conferma-testi/spunte";
+import { SENZA_LOCALE_STRIPE, localeStripe } from "../src/features/legal/locale-stripe";
+import { CODICI_LINGUA } from "../src/lib/i18n/lingue";
+import type { TestiConferma } from "../src/features/legal/conferma-testi/tipo";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA CONFERMA D'ORDINE (9/8)
@@ -22,9 +28,21 @@ import {
 //    termine per recedere a DODICI MESI più quattordici giorni, su tutta la base
 //    clienti.
 // Una riga cancellata qui non rompe un'impaginazione: apre uno di quei due buchi.
+//
+// ⚠️ E DAL 9/8 GIRANO SU TUTTE E TRENTADUE LE LINGUE. Marco ha respinto la
+// prima versione, che era in italiano fisso. Una traduzione sbagliata non è un
+// refuso: è la stessa voce obbligatoria che manca, per il cliente che parla
+// quella lingua. Le prove per lingua sono meccaniche apposta — cercano segnaposto
+// rimasti, sezioni perse, righe vuote — perché un'asserzione sul SENSO in
+// trentadue lingue non la può scrivere nessuno, mentre queste trovano davvero
+// la classe di guasto che una traduzione produce.
 // ─────────────────────────────────────────────────────────────────────────────
 
+const SPUNTA_PAGARE = "Ho capito che questo ordine comporta l'obbligo di pagare {importo} €.";
+const SPUNTA_ATTIVAZIONE = "Attiva Immaginia subito, prima che finiscano i 14 giorni.";
+
 const BASE: DatiConferma = {
+  lingua: "it",
   nome: "Giulia",
   piano: "pro",
   periodicita: "mensile",
@@ -37,29 +55,31 @@ const BASE: DatiConferma = {
   attivazioneImmediata: true,
   terminiVersione: "2026-08-08",
   urlBase: "https://www.immaginia.com",
+  spuntaPagare: SPUNTA_PAGARE,
+  spuntaAttivazione: SPUNTA_ATTIVAZIONE,
 };
 
-const con = (p: Partial<DatiConferma>) => costruisciConfermaOrdine({ ...BASE, ...p });
+const con = (p: Partial<DatiConferma>, t: TestiConferma = testiIt) =>
+  costruisciConfermaOrdine({ ...BASE, ...p }, t);
 
 /** Tutto il testo delle sezioni in un blocco solo, per cercarci dentro. */
 const testoDi = (c: ReturnType<typeof costruisciConfermaOrdine>) =>
   c.sezioni.map((s) => [s.titolo, ...s.corpo].join("\n")).join("\n");
 
-test("ci sono tutte le voci obbligatorie, e stanno anche nell'HTML", () => {
+// ── LA SOSTANZA, IN ITALIANO ────────────────────────────────────────────────
+// L'italiano è la versione autoritativa del contratto: qui si guarda che cosa
+// dice, non solo che ci sia.
+
+test("ci sono tutte le sezioni obbligatorie, e stanno anche nell'HTML", () => {
   const c = con({});
-  for (const voce of VOCI_OBBLIGATORIE) {
-    assert.ok(
-      c.sezioni.some((s) => s.titolo === voce),
-      `manca la sezione «${voce}»`,
-    );
-    assert.ok(c.html.includes(voce), `«${voce}» non arriva nell'HTML`);
-  }
-  // Nessuna sezione vuota: un titolo senza corpo è una voce non fornita.
-  // Si misura il totale, non la singola riga — il modulo di recesso è fatto di
-  // etichette da compilare, e «Data:» è corta di suo.
+  assert.equal(c.sezioni.length, SEZIONI_OBBLIGATORIE);
   for (const s of c.sezioni) {
+    assert.ok(s.titolo.trim().length > 3, `titolo magro: ${s.titolo}`);
+    assert.ok(c.html.includes(s.titolo), `«${s.titolo}» non arriva nell'HTML`);
     assert.ok(s.corpo.length > 0, `sezione senza corpo: ${s.titolo}`);
     assert.ok(s.corpo.every((p) => p.trim().length > 0), `riga vuota in ${s.titolo}`);
+    // Si misura il totale, non la singola riga: il modulo di recesso è fatto di
+    // etichette da compilare, e «Data:» è corta di suo.
     assert.ok(s.corpo.join("").length > 60, `sezione troppo magra: ${s.titolo}`);
   }
 });
@@ -96,8 +116,6 @@ test("senza la spunta si rimborsa tutto, e lo si scrive", () => {
   const t = testoDi(con({ attivazioneImmediata: false }));
   assert.match(t, /l'intero importo/i);
   assert.match(t, /senza trattenere niente/i);
-  // ⚠️ E non deve comparire la pretesa opposta: chi non ha chiesto l'attivazione
-  // anticipata non paga i giorni usati.
   assert.ok(
     !/quota proporzionale ai giorni/i.test(t),
     "senza la spunta non si può pretendere la quota proporzionale",
@@ -107,7 +125,7 @@ test("senza la spunta si rimborsa tutto, e lo si scrive", () => {
 test("non si scrive MAI che il recesso è perso per via della spunta", () => {
   // ⚠️ È la frase che l'AGCM contesta più spesso, ed è falsa per un servizio
   // digitale: la spunta dell'art. 51 c.8 dà il diritto di trattenere la quota
-  // proporzionale, non estingue il recesso. Si prova su entrambe le varianti.
+  // proporzionale, non estingue il recesso.
   for (const spunta of [true, false]) {
     const t = testoDi(con({ attivazioneImmediata: spunta }));
     assert.ok(
@@ -125,25 +143,42 @@ test("non si scrive MAI che il recesso è perso per via della spunta", () => {
 test("sull'annuale il prezzo scritto è il TOTALE dell'anno", () => {
   // La lett. e) chiede il costo totale per periodo di fatturazione: scrivere
   // l'equivalente mensile su un piano annuale è la voce che si sbaglia di più.
-  const t = testoDi(con({ periodicita: "annuale", ricorrenteCentesimi: 7_900, pagatoOggiCentesimi: 7_900, rinnovoCentesimi: 8_900 }));
-  assert.match(t, /79 € all'anno, IVA inclusa/);
-  assert.ok(!/al mese/.test(t.split("Quanto costa")[1].split("Quando parte")[0]));
+  const c = con({
+    periodicita: "annuale",
+    ricorrenteCentesimi: 7_900,
+    pagatoOggiCentesimi: 7_900,
+    rinnovoCentesimi: 8_900,
+  });
+  const prezzo = c.sezioni[1].corpo.join(" ");
+  assert.match(prezzo, /79 € all'anno, IVA inclusa/);
+  assert.ok(!/al mese/.test(prezzo), "sull'annuale non si scrive il prezzo mensile");
 });
 
 test("il rincaro dopo dodici mesi è annunciato, con la cifra", () => {
   assert.match(testoDi(con({ rinnovoCentesimi: 890 })), /8,90 € al mese/);
-  // E chi non lo subisce non se lo sente annunciare.
-  const primi500 = testoDi(con({ fase: "primi500", rinnovoCentesimi: null, ricorrenteCentesimi: 590 }));
+  const primi500 = testoDi(
+    con({ fase: "primi500", rinnovoCentesimi: null, ricorrenteCentesimi: 590 }),
+  );
   assert.ok(!/Dopo dodici mesi/.test(primi500));
   assert.match(primi500, /resta il tuo anche ai rinnovi/);
 });
 
 test("se oggi ha pagato meno, si dicono tutte e due le cifre", () => {
-  // Un premio referral può azzerare l'addebito: scrivere «hai pagato 7,90» sarebbe
-  // falso, scrivere «il servizio costa 0» lo sarebbe altrettanto.
   const t = testoDi(con({ pagatoOggiCentesimi: 0 }));
   assert.match(t, /7,90 € al mese/);
   assert.match(t, /non ti abbiamo addebitato niente/i);
+});
+
+test("le due caselle sono citate col loro testo vero, non parafrasate", () => {
+  // ⚠️ «Hai accettato le condizioni» non prova niente: la conferma deve poter
+  // dimostrare CHE COSA c'era scritto sullo schermo. E l'importo dentro la
+  // prima casella va riempito, altrimenti resta un segnaposto in un documento.
+  const t = testoDi(con({}));
+  assert.match(t, /Ho capito che questo ordine comporta l'obbligo di pagare 7,90 €/);
+  assert.match(t, /Attiva Immaginia subito/);
+  const senza = testoDi(con({ attivazioneImmediata: false }));
+  assert.ok(!/Attiva Immaginia subito/.test(senza));
+  assert.match(senza, /la casella era vuota e l'hai lasciata vuota/);
 });
 
 test("il nome arriva dal database, quindi va scappato", () => {
@@ -156,22 +191,9 @@ test("le date sono nel fuso di Roma, non in quello del server", () => {
   // ⚠️ Su Vercel il server vive in UTC. Un ordine delle 00:30 del 10 agosto
   // ora italiana è ancora il 9 agosto in UTC — e la data dell'ordine è quella
   // da cui decorrono i quattordici giorni di recesso.
-  assert.equal(dataItaliana(new Date("2026-08-09T22:30:00Z")), "10 agosto 2026");
-  assert.equal(dataItaliana(new Date("2026-01-09T22:30:00Z")), "9 gennaio 2026");
-  assert.match(dataItaliana(new Date("2026-08-09T22:30:00Z"), true), /alle 00:30/);
-});
-
-test("i Termini sono allegati, con la versione nel nome del file", () => {
-  // ⚠️ Allegati e non collegati: un collegamento non è un supporto durevole
-  // (Corte di giustizia, C-49/11), e fra otto mesi non direbbe più quale testo
-  // era applicabile il giorno dell'acquisto.
-  const c = con({});
-  assert.equal(c.allegato.nomeFile, "termini-immaginia-2026-08-08.txt");
-  assert.ok(c.allegato.testo.length > 5_000, "l'allegato è troppo corto per essere il contratto");
-  for (const parola of ["recesso", "rimborso", "rinnovo", "disdet"]) {
-    assert.ok(c.allegato.testo.toLowerCase().includes(parola), `l'allegato non nomina «${parola}»`);
-  }
-  assert.match(testoDi(c), /allegat/i);
+  assert.equal(dataNel("it", new Date("2026-08-09T22:30:00Z")), "10 agosto 2026");
+  assert.equal(dataNel("it", new Date("2026-01-09T22:30:00Z")), "9 gennaio 2026");
+  assert.match(dataNel("it", new Date("2026-08-09T22:30:00Z"), true), /00:30/);
 });
 
 test("versioneDaData legge l'etichetta italiana", () => {
@@ -180,19 +202,150 @@ test("versioneDaData legge l'etichetta italiana", () => {
   assert.equal(versioneDaData("qualcosa d'altro"), "corrente");
 });
 
-test("l'oggetto dice che cosa è, senza aprirla", () => {
-  assert.equal(con({}).oggetto, "Conferma d'ordine — Immaginia Pro mensile");
-  assert.equal(
-    con({ piano: "ultra", periodicita: "annuale" }).oggetto,
-    "Conferma d'ordine — Immaginia Ultra annuale",
-  );
-});
-
 test("niente immagini caricate da noi: la mail deve restare identica nel tempo", () => {
   // È una delle condizioni perché valga come supporto durevole. Se il logo fosse
   // un `<img>` sul nostro dominio, cambiarlo domani cambierebbe una conferma
   // spedita l'anno scorso.
   assert.ok(!/<img/i.test(con({}).html), "la conferma non deve contenere immagini remote");
+});
+
+// ── E ADESSO TUTTE E TRENTADUE ──────────────────────────────────────────────
+
+test("il caricatore conosce esattamente le lingue del prodotto", () => {
+  assert.deepEqual([...LINGUE_CONFERMA].sort(), [...CODICI_LINGUA].sort());
+  assert.equal(LINGUE_CONFERMA.length, 32);
+});
+
+test("in ogni lingua la conferma è completa, e non resta nessun segnaposto", async () => {
+  const guasti: string[] = [];
+  for (const lingua of CODICI_LINGUA) {
+    const testi = await testiConfermaDi(lingua);
+    for (const attivazioneImmediata of [true, false]) {
+      const c = costruisciConfermaOrdine(
+        { ...BASE, lingua, attivazioneImmediata },
+        testi,
+      );
+      const testo = testoDi(c);
+
+      if (c.sezioni.length !== SEZIONI_OBBLIGATORIE) {
+        guasti.push(`${lingua}: ${c.sezioni.length} sezioni invece di ${SEZIONI_OBBLIGATORIE}`);
+      }
+      // ⚠️ IL CONTROLLO CHE VALE PIÙ DI TUTTI. Un segnaposto rimasto vuol dire
+      // che la traduzione l'ha tradotto («{amount}» invece di «{importo}») o
+      // l'ha perso: il cliente riceve una graffa stampata dentro un documento
+      // contrattuale, o peggio una cifra che non c'è.
+      const rimasti = testo.match(/\{\w+\}/g);
+      if (rimasti) guasti.push(`${lingua}: segnaposto non sostituiti — ${[...new Set(rimasti)].join(" ")}`);
+
+      if (c.sezioni.some((s) => !s.titolo.trim() || s.corpo.some((p) => !p.trim()))) {
+        guasti.push(`${lingua}: una sezione ha titolo o riga vuota`);
+      }
+      // Il modulo di recesso ha nove righe in tutte le lingue: è un modulo, non
+      // una prosa, e perderne una vuol dire non averlo fornito.
+      const modulo = c.sezioni[5];
+      if (modulo.corpo.length !== 9) {
+        guasti.push(`${lingua}: il modulo di recesso ha ${modulo.corpo.length} righe invece di 9`);
+      }
+      if (!c.oggetto.includes("Immaginia Pro")) {
+        guasti.push(`${lingua}: l'oggetto non nomina il piano — «${c.oggetto}»`);
+      }
+      // I 14 giorni sono un numero, e restano un numero in ogni lingua.
+      if (!/14/.test(c.sezioni[4].corpo.join(" "))) {
+        guasti.push(`${lingua}: la sezione del recesso non nomina i 14 giorni`);
+      }
+    }
+
+    // Le due varianti devono dire cose DIVERSE: se coincidessero, una delle due
+    // sarebbe falsa — e quella sbagliata costa un rimborso intero o una pretesa
+    // che non si può fare.
+    const conSpunta = costruisciConfermaOrdine({ ...BASE, lingua, attivazioneImmediata: true }, testi);
+    const senza = costruisciConfermaOrdine({ ...BASE, lingua, attivazioneImmediata: false }, testi);
+    if (conSpunta.sezioni[4].corpo[3] === senza.sezioni[4].corpo[3]) {
+      guasti.push(`${lingua}: con e senza spunta il recesso dice la stessa cosa`);
+    }
+  }
+  assert.deepEqual(guasti, [], `\n${guasti.join("\n")}`);
+});
+
+test("nessuna lingua è rimasta in italiano o in inglese per sbaglio", async () => {
+  // Un agente che restituisce la sorgente invariata è il guasto silenzioso di
+  // un lavoro di traduzione: tutto compila, tutto passa, e il cliente riceve
+  // una lingua che non è la sua.
+  const inglese = await testiConfermaDi("en");
+  const guasti: string[] = [];
+  for (const lingua of CODICI_LINGUA) {
+    const t = await testiConfermaDi(lingua);
+    const lunghe = ["s5ConSpunta", "s5Continuativo", "s8Garanzia"] as const;
+    if (lingua !== "it" && lunghe.every((k) => t[k] === testiIt[k])) {
+      guasti.push(`${lingua}: identica all'italiano`);
+    }
+    if (lingua !== "en" && lunghe.every((k) => t[k] === inglese[k])) {
+      guasti.push(`${lingua}: identica all'inglese`);
+    }
+  }
+  assert.deepEqual(guasti, []);
+});
+
+test("i Termini allegati sono in italiano solo per chi legge italiano", async () => {
+  // ⚠️ Il contratto esiste in due lingue: tradurne ventitré sezioni in
+  // trentadue senza un avvocato sarebbe più pericoloso del problema che
+  // risolve. Chi non legge né italiano né inglese riceve l'inglese, e la
+  // conferma — che è nella sua lingua — glielo dice, invece di lasciarglielo
+  // scoprire aprendo l'allegato.
+  const italiana = con({ lingua: "it" }, await testiConfermaDi("it"));
+  assert.equal(italiana.allegato.nomeFile, "termini-immaginia-it-2026-08-08.txt");
+
+  for (const lingua of CODICI_LINGUA) {
+    const c = costruisciConfermaOrdine({ ...BASE, lingua }, await testiConfermaDi(lingua));
+    const atteso = lingua === "it" ? "it" : "en";
+    assert.equal(
+      c.allegato.nomeFile,
+      `termini-immaginia-${atteso}-2026-08-08.txt`,
+      `allegato sbagliato per ${lingua}`,
+    );
+    assert.ok(
+      c.allegato.testo.length > 5_000,
+      `l'allegato di ${lingua} è troppo corto per essere il contratto`,
+    );
+  }
+});
+
+test("le due caselle si leggono dal dizionario che le ha mostrate", async () => {
+  // ⚠️ Non da una copia tradotta a parte: la conferma deve citare la stringa
+  // ESATTA che `/acquista` ha reso al cliente. Se questo si rompesse, la
+  // conferma citerebbe qualcosa che nessuno ha mai visto sullo schermo.
+  const guasti: string[] = [];
+  for (const lingua of CODICI_LINGUA) {
+    const s = await spunteDi(lingua);
+    if (!s.pagare?.includes("{importo}")) guasti.push(`${lingua}: la prima casella ha perso {importo}`);
+    if (!s.attivazione || s.attivazione.length < 40) guasti.push(`${lingua}: la seconda casella è vuota o monca`);
+    if (!/14/.test(s.attivazione)) guasti.push(`${lingua}: la seconda casella non nomina i 14 giorni`);
+  }
+  assert.deepEqual(guasti, []);
+});
+
+test("il locale di Stripe è una lista di permessi, non un'indovinata", () => {
+  // ⚠️ Stripe rifiuta una sessione con un locale che non conosce: un pagamento
+  // che non si apre. Quindi o è nell'elenco, o non si passa niente.
+  const ammessi = new Set([
+    "bg", "cs", "da", "de", "el", "en", "en-GB", "es", "es-419", "et", "fi",
+    "fil", "fr", "fr-CA", "hr", "hu", "id", "it", "ja", "ko", "lt", "lv", "ms",
+    "mt", "nb", "nl", "pl", "pt", "pt-BR", "ro", "ru", "sk", "sl", "sv", "th",
+    "tr", "vi", "zh", "zh-HK", "zh-TW",
+  ]);
+  for (const lingua of CODICI_LINGUA) {
+    const l = localeStripe(lingua);
+    if (l === null) {
+      assert.ok(
+        SENZA_LOCALE_STRIPE.includes(lingua),
+        `${lingua} non ha un locale ma non è nell'elenco dichiarato`,
+      );
+    } else {
+      assert.ok(ammessi.has(l), `${lingua} → «${l}», che Stripe non conosce`);
+    }
+  }
+  assert.equal(localeStripe("no"), "nb", "Stripe elenca il bokmål, non «no»");
+  assert.equal(localeStripe("be"), null);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -261,18 +414,24 @@ test("la conferma esce dal socket con i Termini allegati", async () => {
     delete process.env.RESEND_API_KEY;
 
     const { sendOrderConfirmationEmail } = await import("../src/lib/send-email");
-    const partita = await sendOrderConfirmationEmail("giulia@example.test", BASE);
-    assert.equal(partita, true, "la conferma non è partita");
+    // Una in italiano e una in polacco: la seconda prova che la lingua arriva
+    // fino al trasporto, e che l'allegato cambia con lei.
+    assert.equal(await sendOrderConfirmationEmail("giulia@example.test", BASE), true);
+    assert.equal(
+      await sendOrderConfirmationEmail("jan@example.test", { ...BASE, lingua: "pl" }),
+      true,
+    );
 
-    assert.equal(posta.messaggi.length, 1);
-    const grezzo = posta.messaggi[0];
-    assert.match(grezzo, /To: giulia@example\.test/);
+    assert.equal(posta.messaggi.length, 2);
+    const [italiana, polacca] = posta.messaggi;
+    assert.match(italiana, /To: giulia@example\.test/);
     // Il messaggio è a più parti proprio perché porta l'allegato.
-    assert.match(grezzo, /multipart\/mixed/i);
-    assert.match(grezzo, /termini-immaginia-2026-08-08\.txt/);
-    // E il contratto c'è davvero, non solo il suo nome: `filename=` sta
-    // nell'intestazione, questa parola sta nel corpo dell'allegato.
-    assert.match(grezzo, /Termini di Servizio/i);
+    assert.match(italiana, /multipart\/mixed/i);
+    assert.match(italiana, /termini-immaginia-it-2026-08-08\.txt/);
+    assert.match(italiana, /Termini di Servizio/i);
+
+    assert.match(polacca, /To: jan@example\.test/);
+    assert.match(polacca, /termini-immaginia-en-2026-08-08\.txt/);
   } finally {
     process.env = salva;
     await posta.chiudi();

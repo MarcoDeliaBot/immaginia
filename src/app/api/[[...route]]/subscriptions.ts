@@ -8,6 +8,8 @@ import { zValidator } from "@hono/zod-validator";
 import { fasciaDaPriceIdIn, risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import { postiPromo } from "@/lib/server/promo";
 import { legaConsensoAllaSessione, scriviConsenso } from "@/lib/server/consenso-ordine";
+import { CODICI_LINGUA } from "@/lib/i18n/lingue";
+import { localeStripe } from "@/features/legal/locale-stripe";
 
 import {
   DAY_IN_MS,
@@ -138,6 +140,17 @@ const app = new Hono()
         // spunta viene rimborsato per intero.
         obbligoDiPagare: z.literal(true),
         attivazioneImmediata: z.boolean(),
+        // ── ⚠️ IN CHE LINGUA HA LETTO L'ORDINE (9/8) ────────────────────────
+        // Questa il browser la può dire, e deve: è l'unico che sa in che lingua
+        // era la pagina su cui il cliente ha spuntato le due caselle. Il server
+        // non ha modo di ricavarla — non c'è nessuna colonna «lingua» su
+        // `user`, e l'intestazione del browser dice le preferenze del
+        // dispositivo, non la scelta fatta col selettore in alto.
+        //
+        // Non è un dato di comodo: la conferma d'ordine è un documento
+        // contrattuale, e mandarla in una lingua che il cliente non ha mai
+        // scelto vuol dire adempiere l'art. 51 comma 7 solo sulla carta.
+        lingua: z.enum(CODICI_LINGUA),
       }),
     ),
     async (c) => {
@@ -147,7 +160,7 @@ const app = new Hono()
       return c.json({ error: "Unauthorized" }, 401);
     }
 
-    const { piano, periodicita, attivazioneImmediata } = c.req.valid("json");
+    const { piano, periodicita, attivazioneImmediata, lingua } = c.req.valid("json");
 
     // ── I MESI GUADAGNATI DIVENTANO SCONTO (30/7, punto 1) ────────────────
     // Chi ha portato amici o mandato segnalazioni accettate ha maturato dei
@@ -258,6 +271,7 @@ const app = new Hono()
       prezzoCentesimi: prezzo.centesimi,
       obbligoDiPagare: true,
       attivazioneImmediata,
+      lingua,
     });
 
     const nostriDati = {
@@ -273,6 +287,17 @@ const app = new Hono()
       cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}?canceled=1`,
       payment_method_types: ["card", "paypal"],
       mode: "subscription",
+      // ── ⚠️ ANCHE LA PAGINA DI STRIPE PARLA LA SUA LINGUA (9/8) ────────────
+      // Senza, il cliente passa da una schermata d'ordine nella sua lingua a
+      // una cassa in inglese e torna a una conferma nella sua lingua: il
+      // momento in cui si tira fuori la carta è l'unico in inglese, ed è il
+      // peggiore in cui far dubitare qualcuno.
+      //
+      // ⚠️ `localeStripe` è una LISTA DI PERMESSI, non una conversione. Stripe
+      // rifiuta una sessione con un locale che non conosce — cioè un pagamento
+      // che non si apre — e sette delle nostre trentadue lingue non sono nel
+      // suo elenco. Quando non c'è, non si passa niente e Stripe sceglie da sé.
+      ...(localeStripe(lingua) ? { locale: localeStripe(lingua)! } : {}),
       billing_address_collection: "auto",
       ...(esistente?.customerId
         ? { customer: esistente.customerId }
@@ -548,7 +573,20 @@ const app = new Hono()
                 consenso?.prezzoCentesimi ??
                 prezzoCentesimi(piano, periodicita, fase ?? "primoAnno");
 
+              // ── ⚠️ NELLA SUA LINGUA, NON NELLA NOSTRA (9/8) ──────────────
+              // La lingua sta nel consenso perché è la lingua in cui gli
+              // abbiamo presentato l'ordine. Se il consenso non c'è (riga
+              // scritta prima del 9/8, o migrazione non eseguita) si ripiega
+              // sull'inglese: chi arriva qui senza consenso è quasi certamente
+              // un caso di prova, e l'inglese lo capisce più gente.
+              const lingua = consenso?.lingua ?? "en";
+              const { spunteDi } = await import(
+                "@/features/legal/conferma-testi/spunte"
+              );
+              const spunte = await spunteDi(lingua);
+
               const spedita = await sendOrderConfirmationEmail(utente.email, {
+                lingua,
                 nome: utente.name,
                 piano,
                 periodicita,
@@ -565,6 +603,11 @@ const app = new Hono()
                 attivazioneImmediata: consenso?.attivazioneImmediata ?? false,
                 terminiVersione: consenso?.terminiVersione ?? VERSIONE_TERMINI,
                 urlBase: process.env.NEXT_PUBLIC_APP_URL ?? "https://www.immaginia.com",
+                // ⚠️ Il testo VERO delle caselle, letto dal dizionario che le
+                // ha mostrate. Non una parafrasi: la conferma deve poter
+                // dimostrare che cosa c'era scritto sullo schermo.
+                spuntaPagare: spunte.pagare,
+                spuntaAttivazione: spunte.attivazione,
               });
 
               if (spedita && consenso) await segnaConfermaInviata(consenso.id);

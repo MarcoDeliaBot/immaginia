@@ -322,8 +322,8 @@ try {
   );
   check(
     (await pg.locator('[data-testid="conferma-ordine-preview"]').getAttribute("data-allegato")) ===
-      "termini-immaginia-2026-08-08.txt",
-    "e i Termini viaggiano come allegato, con la versione nel nome",
+      "termini-immaginia-it-2026-08-08.txt",
+    "e i Termini viaggiano come allegato, con la lingua e la versione nel nome",
   );
 
   // ⚠️ OGNI INDIRIZZO CHE LA MAIL NOMINA DEVE ESISTERE. La prima stesura
@@ -347,6 +347,47 @@ try {
     () => document.documentElement.scrollWidth <= window.innerWidth + 1,
   );
   check(largo, "a 360px la conferma non sborda in orizzontale");
+  await pg.setViewportSize({ width: 1280, height: 900 });
+
+  // ⚠️ E IN TUTTE LE ALTRE LINGUE NON DEVE COMPARIRE UNA GRAFFA. Le prove
+  // unitarie lo verificano su tutte e trentadue, ma solo sul testo composto:
+  // qui si guarda quello che il browser RENDE davvero, che è la cosa che il
+  // cliente riceve. Tre lingue con tre alfabeti e tre lunghezze di parola —
+  // tedesco (parole lunghe, colonna stretta), polacco, greco (alfabeto diverso).
+  // ⚠️ A 360px, cioè nel caso peggiore: è lì che una parola tedesca che non si
+  // spezza sfonda la colonna, e su un telefono la mail la si legge davvero.
+  await pg.setViewportSize({ width: 360, height: 780 });
+  for (const [lingua, allegato] of [
+    ["de", "en"],
+    ["pl", "en"],
+    ["el", "en"],
+    ["it", "it"],
+  ]) {
+    await pg.goto(`${BASE_URL}/dev/conferma-ordine-preview?lingua=${lingua}`, {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
+    await pg.waitForSelector('[data-testid="conferma-ordine-preview"]', { timeout: 30_000 });
+    const testo = await pg.locator('[data-testid="conferma-ordine-preview"]').innerText();
+    const graffe = testo.match(/\{\w+\}/g);
+    check(!graffe, `${lingua}: nessun segnaposto rimasto a vista${graffe ? " (" + [...new Set(graffe)].join(" ") + ")" : ""}`);
+    check(
+      (await pg.locator("[data-sezione]").count()) === 11,
+      `${lingua}: undici sezioni anche qui`,
+    );
+    check(
+      (await pg.locator('[data-testid="conferma-ordine-preview"]').getAttribute("data-allegato")) ===
+        `termini-immaginia-${allegato}-2026-08-08.txt`,
+      `${lingua}: allega i Termini in ${allegato}`,
+    );
+    // ⚠️ La colonna della mail è larga 600px fissi: il tedesco ha parole che
+    // non si spezzano, e una parola più larga della colonna sfonda l'impaginazione
+    // in ogni programma di posta. Si misura, invece di sperare.
+    const sborda = await pg.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    check(!sborda, `${lingua}: a 360px non sborda in orizzontale`);
+  }
   await pg.setViewportSize({ width: 1280, height: 900 });
 
   // ⚠️ E LA VARIANTE SENZA SPUNTA DICE IL CONTRARIO, non la stessa cosa. Con la

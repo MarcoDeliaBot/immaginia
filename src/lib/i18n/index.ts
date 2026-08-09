@@ -31,11 +31,13 @@ type Dict = Record<TranslationKey, string>;
 // Lingue UI (18-19/7, richiesta Marco: copertura europea). 32 lingue:
 // TUTTE le 24 lingue ufficiali dell'UE + EEA (Norvegese, Islandese) +
 // vicini europei (Russo, Bielorusso, Ucraino, Albanese, Basco, Catalano).
-export type Lang =
-  | "en" | "it" | "es" | "fr" | "de" | "pt" | "nl" | "pl"
-  | "ro" | "el" | "sv" | "cs" | "sq" | "fi" | "ru" | "be"
-  | "uk" | "hu" | "bg" | "ca" | "eu" | "da"
-  | "hr" | "et" | "ga" | "lv" | "lt" | "mt" | "sk" | "sl" | "no" | "is";
+//
+// ⚠️ L'ELENCO NON STA PIÙ QUI (9/8). Sta in `./lingue`, che non importa niente,
+// perché dal 9/8 lo leggono anche il checkout e il webhook della conferma
+// d'ordine — cioè codice di server, che non può tirarsi dentro questo file (ha
+// uno stato React e i caricatori del browser). Qui resta il motore.
+export type { Lang } from "./lingue";
+import type { Lang } from "./lingue";
 
 
 const STORAGE_KEY = "immaginia.lang";
