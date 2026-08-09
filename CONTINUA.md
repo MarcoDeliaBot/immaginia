@@ -24,7 +24,7 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 9 agosto 2026 (trentaquattresimo blocco) - la voce 99 chiedeva una cosa consegnata lo stesso giorno in cui era stata scritta
+## 9 agosto 2026 (trentacinquesimo blocco) - la voce 99 chiedeva una cosa consegnata lo stesso giorno in cui era stata scritta
 
 Marco: «*correggi la voce 99*».
 
@@ -105,6 +105,32 @@ applicato li' le due sostituzioni — ognuna con il suo assert, e lo script si
 ferma se un'ancora non c'e' piu' invece di indovinare — e verificato li' il
 cancello. `docs/DOVE-SIAMO.md` e' **rigenerato**, non scritto a mano.
 
+### ⛔ E cosi' facendo ho cancellato un commit dell'altra sessione
+
+Il primo push ha **sovrascritto `2ba15e7`** — «ogni salvataggio lasciava
+indietro una miniatura», 184 righe fra `storage-guard.ts`, `projects.ts` e le
+sue prove. Ripristinato con il commit successivo, che e' `2ba15e7` piu' questa
+correzione e niente altro. Fuori otto minuti.
+
+⚠️ **La causa non e' la tecnica, e' l'appiglio.** Il modo giusto di spingere
+senza toccare la cartella di lavoro dice di partire da `origin/main` — e io ho
+scritto `refs/remotes/origin/main` **due volte in momenti diversi**: una per
+estrarre la copia isolata, una per `git read-tree`. In mezzo l'altra sessione
+ha fatto `git fetch`, quel riferimento si e' spostato, e le due letture hanno
+dato **due alberi diversi**. Il risultato e' stato un albero nuovo costruito su
+una base nuova con i file di una base vecchia: git l'ha accettato come
+avanzamento pulito, perche' formalmente lo era.
+
+⚠️ **E il push l'aveva detto.** La riga di risposta era `2ba15e7..b55cca4`
+mentre io mi aspettavo `5ea4356..`. Quel numero era li' da leggere, e se non
+l'avessi guardato la cancellazione sarebbe rimasta.
+
+**La regola, in una riga:** un'operazione che dura piu' di un comando si
+**inchioda a uno SHA fisso** letto una volta sola. Con due sessioni sullo stesso
+clone, `refs/remotes/origin/main` non e' una costante: e' una variabile che
+muove qualcun altro. E dopo il push si confronta il commit con il suo genitore
+vero, non con quello che si credeva di avere.
+
 ### Verifiche
 
 Controllo positivo **prima** di toccare niente: il cancello sulla copia intatta,
@@ -113,6 +139,53 @@ Controllo positivo **prima** di toccare niente: il cancello sulla copia intatta,
 al file.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 9 agosto 2026 (trentaquattresimo blocco) - ogni salvataggio lasciava indietro una miniatura
+
+Marco: «fai la 5, le miniature vecchie». Quinto dei rilievi.
+
+### Il difetto
+
+Dall'8/8 la chiave della miniatura e' derivata dal contenuto: contenuto nuovo,
+chiave nuova. E' la cosa giusta per la cache — ma **nessuno toglieva la
+precedente**.
+
+L'editor salva con mezzo secondo di ritardo e rigenera la miniatura ogni volta.
+Cento salvataggi in un'ora sono cento miniature da ~30 kB: **~3 MB l'ora, per
+progetto, per sempre**.
+
+⚠️ E non produceva **nessun allarme di divergenza**, che e' la parte che lo
+rendeva insidioso: sono byte veri, scritti da noi e contati da noi, quindi R2 e
+il contatore restavano perfettamente allineati. La scansione avrebbe detto
+«registro e bucket coincidono». Il primo segnale sarebbe stato il tetto che
+rifiuta ogni caricamento con motivo «globale» — cioe' a spazio finito.
+
+### La correzione, e perche' non costa niente
+
+Alla conferma di una miniatura nuova, `tieniSoloUltima` toglie le altre sotto
+`thumbs/<progetto>/`.
+
+⚠️ **L'elenco delle vecchie lo da' Postgres, non R2.** Elencarle su R2
+costerebbe **una operazione Class A per salvataggio** — e Class A e' la classe
+scarsa, un milione al mese contro dieci. Da Postgres costa zero, e su R2 la
+cancellazione **non e' fatturata**: quindi ripulire e' gratis.
+
+⚠️ **Prima l'oggetto, poi la riga.** Al contrario, un oggetto che non si
+cancella resterebbe su R2 senza piu' nessuna riga che lo nomina: pagato per
+sempre e irraggiungibile.
+
+⚠️ **E non puo' far fallire il salvataggio.** `tieniSoloUltima` non lancia mai:
+un progetto non salvato e' un lavoro perso, una miniatura vecchia rimasta
+indietro e' qualche kilobyte che la scansione ritrova. La pulizia tocca solo le
+chiavi di chi sta salvando, e mai quella appena scritta.
+
+**Verifiche**: typecheck pulito · 2.395 unitari verdi (5 nuovi) · build 0 ·
+cancello roadmap verde. Tre mutazioni — pulizia tolta, filtro sul proprietario
+tolto, ordine invertito — e ognuna accende la sua prova.
+
+⚠️ **Non eseguito**: nessun salvataggio vero e' passato di qui. Le miniature
+gia' accumulate finora **restano**: le toglie la scansione, o la prossima
+cancellazione del progetto.
 
 ## 9 agosto 2026 (trentatreesimo blocco) - i contatori adesso si possono far scendere
 
