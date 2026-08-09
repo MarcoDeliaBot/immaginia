@@ -3025,6 +3025,57 @@ check(
   "i consumi li legge un admin, l'interruttore lo gira solo un superuser",
 );
 
+// ══ BLOCCO L10 / VOCE 65 (9/8) — il motore musicale, scelto e costruito ════
+const motoreMusica = read("src/features/musica/motore.ts");
+const rottaMusica = read("src/app/api/[[...route]]/musica.ts");
+// ⚠️ LA LICENZA E' LA PRIMA COSA, ed e' la regola 7 del progetto: MIT/Apache/BSD
+// si possono usare, GPL/AGPL/CC-NC no. Qui sta scritta accanto al modello,
+// perche' un motore scelto senza licenza verificata e' un problema legale che
+// si scopre tardi.
+check(
+  /licenzaCodice: "(MIT|Apache-2\.0|BSD)"/.test(motoreMusica) &&
+    /licenzaPesi: "(MIT|Apache-2\.0|BSD)"/.test(motoreMusica) &&
+    read("tests/musica-motore.test.ts").includes("la licenza permette l'uso commerciale"),
+  "il motore musicale ha una licenza permissiva, dichiarata e provata",
+);
+// E IL COSTO PER CANZONE E' MISURATO, non stimato: e' meta' del confine scritto
+// nella voce 65 («un modello scelto, con licenza verificata e costo per canzone
+// misurato — o la riga sparisce dal listino»).
+check(
+  /costoCentesimiUsd: [0-9.]+/.test(motoreMusica) &&
+    read("tests/musica-motore.test.ts").includes("la promessa dell'Ultra sta dentro il suo prezzo"),
+  "il costo per canzone e' scritto, e una prova verifica che stia dentro il prezzo dell'Ultra",
+);
+// ⚠️ IL BONUS E' UN TRAGUARDO, NON DIECI IN PIU' A TUTTI. Il listino dice «30 al
+// mese, PIU' 10 DI BONUS SE FINISCI LE PRIME»: con «40 e basta» la frase
+// resterebbe vera nel totale e falsa nel modo.
+check(
+  /bonusSbloccato = fatte >= base/.test(motoreMusica) &&
+    read("tests/musica-motore.test.ts").includes("il bonus è un TRAGUARDO"),
+  "il bonus delle canzoni scatta solo dopo aver finito le prime",
+);
+// SI CONTA DOPO IL SUCCESSO, e la canzone non ricevuta non si paga. Qui pesa
+// piu' che sulle immagini: di canzoni ce ne sono trenta al mese, non 400.
+check(
+  /await segnaCanzone\(me\);/.test(rottaMusica) &&
+    rottaMusica.indexOf("await segnaCanzone") > rottaMusica.indexOf("const esito = await generaCanzone"),
+  "una canzone si conta solo dopo che e' stata prodotta davvero",
+);
+// L'INTERRUTTORE GLOBALE VALE ANCHE QUI: una canzone costa dieci volte
+// un'immagine, quindi il tetto di spesa la ferma come ferma il resto.
+check(
+  /statoAiOra/.test(rottaMusica) && /error: "ai-spenta"/.test(rottaMusica),
+  "il tetto di spesa spegne anche la musica, non solo le immagini",
+);
+// E LA CANZONE ENTRA NELLO STUDIO VIDEO COME UN FILE CARICATO: se restasse un
+// file scaricato avremmo costruito un giocattolo accanto allo Studio.
+check(
+  read("src/app/video/page.tsx").includes("<GeneraMusica onCanzone={(file) => addMusic([file])} />") &&
+    read("e2e/smoke-musica-ai.mjs").includes("music-name") &&
+    read("package.json").includes("e2e/smoke-musica-ai.mjs"),
+  "la canzone generata diventa la traccia audio, e una prova in browser lo verifica",
+);
+
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
 // su ogni riga non la crede nessuno.
 check(
@@ -3409,7 +3460,6 @@ const CODA_CANONICA = [
   // — alcune vivevano solo in un commento nel codice, che per lui non esiste.
   // ⚠️ Nessuna e' nuova: le aveva gia' chieste, e nessuno le aveva registrate.
   { voce: 77, nome: "la pagina d'ingresso e' spoglia", stato: "pagina d&apos;ingresso non &egrave; pi&ugrave; spoglia", pubblica: null },
-  { voce: 65, nome: "il motore musicale si sceglie", stato: "Il motore musicale si sceglie fra le repository", pubblica: null },
   { voce: 67, nome: "le dieci schermate da telefono", stato: "Le dieci schermate autenticate si verificano da telefono", pubblica: null },
   { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
   { voce: 64, nome: "l'OCR riconosce il font", stato: "OCR riconosce anche il font originale", pubblica: null },

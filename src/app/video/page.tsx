@@ -73,6 +73,7 @@ import {
   type TipoTransizione,
 } from "@/features/video/transizioni";
 import { bakeOverlaysPng, drawOverlays, measureWith } from "@/features/video/renderer";
+import { GeneraMusica } from "@/features/musica/genera-musica";
 import { segmentiOverlay } from "@/features/video/overlay-segments";
 import { hitTest, layoutText, overlayVisibleAt } from "@/features/video/text-layout";
 import {
@@ -2093,6 +2094,13 @@ export default function VideoStudioPage() {
                   />
                 </label>
               )}
+              {/* ── «GENERALA CON L'AI» (voce 65 / L10, 9/8) ──────────────────
+                  Accanto al caricamento, non al posto suo: la canzone generata
+                  diventa lo STESSO oggetto di una caricata, quindi la traccia,
+                  il volume e la mescolata in esportazione funzionano senza
+                  sapere da dove arriva. Il piano Ultra la vendeva da settimane
+                  con il motore nemmeno scelto. */}
+              <GeneraMusica onCanzone={(file) => addMusic([file])} />
             </div>
 
             {/* ── TESTO SELEZIONATO (28/7) ──

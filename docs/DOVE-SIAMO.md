@@ -13,7 +13,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-09 · **60 voci aperte**
+> Aggiornato: 2026-08-09 · **59 voci aperte**
 
 ---
 
@@ -28,62 +28,61 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 2 | **53** | **Dossier sul marchio «Immaginia»** |
 | 3 | **54** | **Dominio breve alternativo** |
 | 4 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
-| 5 | **65** | **Il motore musicale si sceglie fra le repository gia' date** |
-| 6 | **32** | **🟡 Spezzare src/lib/i18n/en.ts** |
-| 7 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
-| 8 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
-| 9 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
-| 10 | **63** | **Core Web Vitals veri del sito vivo** |
-| 11 | **39** | **Upscale V2** |
-| 12 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 13 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 14 | **64** | **L'OCR riconosce anche il font originale** |
-| 15 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 16 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 17 | **56** | **Carta e griglie stampabili** |
-| 18 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 19 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 20 | **9** | **SDK plugin interno** |
-| 21 | **15** | **Hero: modelli professionali** |
-| 22 | **4** | **Reel automatici** |
-| 23 | **12** | **Hero: generazione AI con i livelli separati** |
-| 24 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 25 | **35** | **Ricompense che si sentono** |
-| 26 | **36** | **Contatti fra chi crea e chi cerca** |
-| 27 | **41** | **Confronto visuale fra versioni** |
-| 28 | **43** | **Diagrammi: il testo dentro la forma** |
-| 29 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 30 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 31 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 32 | **25b** | **page_content non ha una dimensione lingua** |
-| 33 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 34 | **38** | **Feed con qualità e diversità** |
-| 35 | **10** | **Adapter distribuito del rate-limit** |
-| 36 | **37** | **Font gratuiti in crescita** |
-| 37 | **44** | **Le sezioni storiche della homepage** |
-| 38 | **46** | **Valutare WebCodecs** |
-| 39 | **42** | **Sesto split** |
-| 40 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 41 | **26** | **Prezzi per mercato** |
-| 42 | **22** | **Anima una foto: da immagine ferma a video** |
-| 43 | **72** | **La fustella 3D si progetta e si stampa** |
-| 44 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 45 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 46 | **75** | **Progetti smette di duplicare il link di Home** |
-| 47 | **76** | **I prezzi vecchi escono da _landing.html** |
-| 48 | **85** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
-| 49 | **86** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
-| 50 | **87** | **Nessuno può essere aumentato senza preavviso** |
-| 51 | **89** | **Misurare la pubblicità prima di spenderci** |
-| 52 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
-| 53 | **91** | **La timeline dello Studio Video a più tracce** |
-| 54 | **92** | **Chi c'è durante la beta resta gratis dopo** |
-| 55 | **93** | **I modelli AI commerciali dentro il Pro** |
-| 56 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
-| 57 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
-| 58 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
-| 59 | **97** | **La collezione «poster che dicono qualcosa»** |
-| 60 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
+| 5 | **32** | **🟡 Spezzare src/lib/i18n/en.ts** |
+| 6 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
+| 7 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
+| 8 | **77** | **La pagina d'ingresso non e' piu' spoglia** |
+| 9 | **63** | **Core Web Vitals veri del sito vivo** |
+| 10 | **39** | **Upscale V2** |
+| 11 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 12 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 13 | **64** | **L'OCR riconosce anche il font originale** |
+| 14 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 15 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 16 | **56** | **Carta e griglie stampabili** |
+| 17 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 18 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 19 | **9** | **SDK plugin interno** |
+| 20 | **15** | **Hero: modelli professionali** |
+| 21 | **4** | **Reel automatici** |
+| 22 | **12** | **Hero: generazione AI con i livelli separati** |
+| 23 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 24 | **35** | **Ricompense che si sentono** |
+| 25 | **36** | **Contatti fra chi crea e chi cerca** |
+| 26 | **41** | **Confronto visuale fra versioni** |
+| 27 | **43** | **Diagrammi: il testo dentro la forma** |
+| 28 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 29 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 30 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 31 | **25b** | **page_content non ha una dimensione lingua** |
+| 32 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 33 | **38** | **Feed con qualità e diversità** |
+| 34 | **10** | **Adapter distribuito del rate-limit** |
+| 35 | **37** | **Font gratuiti in crescita** |
+| 36 | **44** | **Le sezioni storiche della homepage** |
+| 37 | **46** | **Valutare WebCodecs** |
+| 38 | **42** | **Sesto split** |
+| 39 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 40 | **26** | **Prezzi per mercato** |
+| 41 | **22** | **Anima una foto: da immagine ferma a video** |
+| 42 | **72** | **La fustella 3D si progetta e si stampa** |
+| 43 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 44 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 45 | **75** | **Progetti smette di duplicare il link di Home** |
+| 46 | **76** | **I prezzi vecchi escono da _landing.html** |
+| 47 | **85** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
+| 48 | **86** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
+| 49 | **87** | **Nessuno può essere aumentato senza preavviso** |
+| 50 | **89** | **Misurare la pubblicità prima di spenderci** |
+| 51 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
+| 52 | **91** | **La timeline dello Studio Video a più tracce** |
+| 53 | **92** | **Chi c'è durante la beta resta gratis dopo** |
+| 54 | **93** | **I modelli AI commerciali dentro il Pro** |
+| 55 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
+| 56 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
+| 57 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
+| 58 | **97** | **La collezione «poster che dicono qualcosa»** |
+| 59 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
 
 ### Perché stanno in quest'ordine
 
@@ -95,21 +94,21 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 **4. Collocamento sul mercato: come ci facciamo conoscere** *(voce 78)* — ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
 
-**5. Il motore musicale si sceglie fra le repository gia' date** *(voce 65)* — ⚠️ La voce 2f dice ancora «serve che Marco riporti le repository»: le ha date il 31/7, con licenze e verdetto (ACE-Step 1.5 MIT in testa, poi SongGeneration/LeVo, HeartMuLa, YuE, DiffRhythm, Stable Audio). Nel frattempo il piano Ultra promette «30 canzoni al mese piu' 10 di bonus»: vendiamo una funzione il cui motore non e' nemmeno scelto
+**5. 🟡 Spezzare src/lib/i18n/en.ts** *(voce 32)* — Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
 
-**6. 🟡 Spezzare src/lib/i18n/en.ts** *(voce 32)* — Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
+**6. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ✅ 8/8 sera — altri 40.025 byte, e un difetto vero trovato per strada. 747.545 → 707.520, tre mosse pesate una per una: (1) date-fns fuori (−16.135) — e portava con sé un difetto che nessuno aveva segnalato: caricava una lingua sola, quindi trentuno lingue su trentadue leggevano le date in inglese in mezzo a un'interfaccia tradotta. Adesso lo fa Intl.RelativeTimeFormat, che sta già nel browser e le conosce tutte; (2) Quest e Controllo qualità caricati dopo (−15.773) — sono l'ultima riga della pagina, dove Marco stesso li ha messi. ⚠️ La nota di ieri qui sotto era sbagliata: diceva +1.745 byte. Rimisurata con ssr:false: −15.773; (3) il menu dei formati social caricato al clic (−8.168) — la sua prima riga è if (!open) return null. Costo dichiarato: gli import differiti allargano il runtime di webpack di ~122 byte su ogni rotta, editor compreso, e il tetto dell'editor non è stato alzato. Il codice proprio della Dashboard (351.944) è ora più leggero del pavimento condiviso (355.576)
 
-**7. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ✅ 8/8 sera — altri 40.025 byte, e un difetto vero trovato per strada. 747.545 → 707.520, tre mosse pesate una per una: (1) date-fns fuori (−16.135) — e portava con sé un difetto che nessuno aveva segnalato: caricava una lingua sola, quindi trentuno lingue su trentadue leggevano le date in inglese in mezzo a un'interfaccia tradotta. Adesso lo fa Intl.RelativeTimeFormat, che sta già nel browser e le conosce tutte; (2) Quest e Controllo qualità caricati dopo (−15.773) — sono l'ultima riga della pagina, dove Marco stesso li ha messi. ⚠️ La nota di ieri qui sotto era sbagliata: diceva +1.745 byte. Rimisurata con ssr:false: −15.773; (3) il menu dei formati social caricato al clic (−8.168) — la sua prima riga è if (!open) return null. Costo dichiarato: gli import differiti allargano il runtime di webpack di ~122 byte su ogni rotta, editor compreso, e il tetto dell'editor non è stato alzato. Il codice proprio della Dashboard (351.944) è ora più leggero del pavimento condiviso (355.576)
+**7. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si usa il ramo di prova del database — c'e' dall'8/8, si chiama prova-cestino e scade il 15 agosto: manca solo la riga DATABASE_URL in .env.local, ed e' una password, quindi la mette Marco — o si aspetta quella data. ✅ CRON_SECRET su Vercel c'e' dall'8/8, e questa riga ha continuato a chiederlo: misurato l'8/8 alle 23:48, /api/cron/cestino risponde 401 (chiave presente, chiamata senza chiave rifiutata) dove prima rispondeva 503
 
-**8. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si usa il ramo di prova del database — c'e' dall'8/8, si chiama prova-cestino e scade il 15 agosto: manca solo la riga DATABASE_URL in .env.local, ed e' una password, quindi la mette Marco — o si aspetta quella data. ✅ CRON_SECRET su Vercel c'e' dall'8/8, e questa riga ha continuato a chiederlo: misurato l'8/8 alle 23:48, /api/cron/cestino risponde 401 (chiave presente, chiamata senza chiave rifiutata) dove prima rispondeva 503
+**8. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
 
-**9. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
+**9. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
 
-**10. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
+**10. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
 
-**11. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
+**11. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
 
-**12. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
+**12. Il gemello si verifica senza aprire il browser** *(voce 68)* — ⚠️ La voce del sito gemello dichiara insormontabile un ostacolo che era gia' stato risolto: dice che il confronto delle impronte «lo puo' fare solo Marco, aprendo la pagina dal browser», mentre il 2/8 era stato confermato che *Protection Bypass for Automation* e' disponibile e gratuito sul piano Hobby
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.

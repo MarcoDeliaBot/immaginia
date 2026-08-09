@@ -24,6 +24,82 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 - il motore musicale esiste, e l'Ultra smette di vendere il vuoto (L10)
+
+Marco: «vai con la L10». Con questa il **mandato del lancio commerciale e'
+completo lato codice**: dieci blocchi su dieci.
+
+**Il problema.** Il piano Ultra vende «30 canzoni con voce al mese, piu' 10 di
+bonus» dal giorno in cui il listino e' nato, e il motore **non era nemmeno
+scelto**. Si vendeva una cosa che non esiste.
+
+**E il lavoro era gia' stato fatto da Marco.** Il 31/7 aveva consegnato la
+classifica delle repository con le licenze verificate. Quel lavoro era andato
+perso — non compariva in ROADMAP.md, non in CONTINUA.md, non nel codice — e la
+voce era rimasta ferma aspettando lui per una cosa che aveva gia' fatto.
+
+### La scelta, e i tre numeri che la reggono
+
+**ACE-Step**, primo della sua classifica. Verificato alla fonte il 9/8:
+
+· **licenza**: codice **MIT** (`github.com/ace-step/ACE-Step-1.5`), pesi
+  **Apache-2.0** (`huggingface.co/ACE-Step/ACE-Step-v1-3.5B`, campo `license`).
+  Tutte e due permissive, uso commerciale consentito: e' la regola 7, non una
+  preferenza;
+· **costo misurato**: su Replicate (`lucataco/ace-step`) **0,021 $ a canzone**,
+  hardware L40S, ~22 secondi;
+· **quanto costa la promessa**: 40 canzoni x 0,021 = **0,84 $ al mese**, cioe'
+  circa 0,78 EUR. Su un Ultra da 14,99 EUR e' il **5%**.
+
+Il confine scritto nella voce 65 era: «un modello scelto, con licenza
+verificata e costo per canzone misurato — **o la riga sparisce dal listino**».
+I tre numeri sopra sono esattamente cio' che autorizza la prima strada.
+
+### Dove vive, e perche' li'
+
+Nello **Studio Video**, accanto a «carica un file». Lo Studio ha gia' la
+traccia audio, il cursore del volume e l'esportazione che mischia: la canzone
+generata diventa **lo stesso oggetto** di una caricata, quindi tutto cio' che
+sta a valle funziona senza sapere da dove arriva. Una pagina nuova avrebbe
+voluto dire ricostruire quelle tre cose e poi spiegare a qualcuno come portare
+un file da una parte all'altra.
+
+⚠️ **Il bonus e' un TRAGUARDO**, non dieci in piu' a tutti: il listino dice «30
+al mese, piu' 10 di bonus **se finisci le prime**». Con «40 e basta» la frase
+resterebbe vera nel totale e falsa nel modo, e l'interfaccia non potrebbe dire
+«te ne restano 4, e finendole ne arrivano altre 10».
+
+### Due difetti trovati costruendolo
+
+· **La CSP del sito rifiuta `fetch()` su un `data:` URL.** La prima stesura
+  scaricava cosi' la canzone dal fornitore: «Fetch API cannot load
+  data:audio/mpeg…». **Non era un difetto della prova** — sarebbe successo
+  identico a una persona vera, con un «Failed to fetch» che non spiega niente.
+  Adesso i byte si decodificano senza rete, che e' anche la cosa giusta a
+  prescindere: erano gia' li'.
+· **Il finto della prova era base64 non valido**: 226 caratteri, non multiplo
+  di quattro. La prova cadeva per colpa sua mentre il codice era giusto — e per
+  un attimo ho creduto che il difetto fosse nel decodificatore. Adesso i byte
+  partono da un buffer vero e la codifica la fa Node.
+
+### Cosa e' provato e cosa no, detto chiaro
+
+Provate: le regole pure (12 unitarie: licenza, costo dentro il prezzo, bonus
+come traguardo, decodifica, nomi dei file), il percorso in browser (17
+controlli: fuori piano, quota mostrata prima, la canzone che **diventa la
+traccia audio**, i quattro rifiuti con quattro frasi diverse), e sei cancelli
+nuovi.
+
+⚠️ **Non provata**: la generazione vera. Serve `REPLICATE_API_TOKEN`, che qui
+non c'e'. Senza, la rotta risponde **«non configurato»** — che e' una cosa
+diversa da «non ha funzionato», e l'interfaccia lo dice a chi guarda.
+
+🔑 **Resta a Marco una riga**: `REPLICATE_API_TOKEN` fra le variabili
+d'ambiente su Vercel. Da quel momento funziona senza toccare codice.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 (venticinquesimo blocco) - «Elimina definitivamente» non eliminava niente
 
 Marco: «fai la 1, la cancellazione definitiva». Era il primo dei diciassette
