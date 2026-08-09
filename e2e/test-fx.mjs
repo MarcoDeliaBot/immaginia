@@ -325,6 +325,55 @@ check(combo.types.some((t) => t.toLowerCase().includes("brightness")) && combo.t
   `brightness + fx nella stessa catena (${combo.types.join(", ")})`);
 check(combo.fx === "posterize", "fx sopravvive alla regolazione");
 
+console.log("— 12) LE ANTEPRIME DEGLI EFFETTI NON RITAGLIANO (9/8 — Marco) —");
+// L'anteprima nasce QUI con le proporzioni vere (property-sections, riga 248) e
+// poi `object-cover` le buttava via riempiendo la cella. Con una foto verticale
+// restava una fascia centrale. Si guardano i PIXEL DIPINTI, non la classe: si
+// fotografa la miniatura, la si ridecodifica nel browser e si leggono due
+// punti. L'angolo dev'essere fondo e il centro foto — col ritaglio l'angolo
+// sarebbe foto anche lui, ed e' il controllo negativo di questa sezione.
+await page.evaluate(async () => {
+  const c = (window).__ed.canvas;
+  const cv = document.createElement("canvas");
+  cv.width = 300; cv.height = 900;
+  const x = cv.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, 900);
+  g.addColorStop(0, "#ff0000"); g.addColorStop(0.5, "#c800c8"); g.addColorStop(1, "#0000ff");
+  x.fillStyle = g; x.fillRect(0, 0, 300, 900);
+  await new Promise((res) => {
+    (window).fabric.Image.fromURL(cv.toDataURL("image/png"), (img) => {
+      img.set({ left: 420, top: 60, scaleX: 0.35, scaleY: 0.35 });
+      c.add(img); img.bringToFront?.();
+      c.setActiveObject(img);
+      c.fire("selection:created", { selected: [img] });
+      c.requestRenderAll();
+      (window).__altaImg = img;
+      res();
+    }, { crossOrigin: "anonymous" });
+  });
+});
+await page.waitForTimeout(1200);
+const scattoFx = await page.locator('[data-testid="fx-section"] button[data-fx] img').first().screenshot();
+const pxFx = await page.evaluate(async (b64) => {
+  const im = new Image();
+  im.src = `data:image/png;base64,${b64}`;
+  await im.decode();
+  const cv = document.createElement("canvas");
+  cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+  const x = cv.getContext("2d");
+  x.drawImage(im, 0, 0);
+  const at = (px, py) => [...x.getImageData(px, py, 1, 1).data].slice(0, 3);
+  // ⚠️ NON l'angolo: `rounded-lg` lo ritaglia e sotto si vede l'anello viola
+  // della card selezionata — misura giusta, punto sbagliato (sbagliato una
+  // volta, 9/8). Il bordo sinistro a meta' altezza e' fascia vuota e basta.
+  return { l: cv.width, h: cv.height, bordo: at(5, cv.height >> 1), centro: at(cv.width >> 1, cv.height >> 1) };
+}, scattoFx.toString("base64"));
+const neutro = (c) => Math.max(...c) - Math.min(...c) <= 14 && Math.min(...c) >= 225;
+const acceso = (c) => Math.max(...c) - Math.min(...c) > 40;
+check(neutro(pxFx.bordo),
+  `il bordo della miniatura e' FONDO, non foto (${pxFx.bordo}) — col ritaglio ci sarebbe la foto`);
+check(acceso(pxFx.centro), `e al centro c'e' la foto (${pxFx.centro})`);
+
 // Screenshot opzionale per ispezione manuale, mai scritto durante la CI.
 await page.locator('button[data-fx="glitch"]').click();
 await page.waitForTimeout(800);

@@ -298,11 +298,16 @@ export const FxSection = ({
             )}
           >
             {thumbs?.[item.id] ? (
+              // ⚠️ `object-contain`, non `cover` (9/8 — Marco): l'anteprima
+              // viene generata QUI SOPRA con le proporzioni vere (riga 248), e
+              // poi `cover` le buttava via ritagliando. Con `contain` la cella
+              // resta della stessa altezza — la griglia non si scompone — e la
+              // foto ci sta intera. Stesso difetto di «Rimozione sfondo».
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={thumbs[item.id]}
                 alt=""
-                className="h-14 w-full object-cover"
+                className="h-14 w-full bg-slate-100 object-contain"
               />
             ) : (
               <div className="h-14 w-full bg-slate-100" />
@@ -576,15 +581,21 @@ export const NumericField = ({
   value,
   onChange,
   onCommit,
+  testid,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   onCommit: () => void;
+  /** ⚠️ Serve perché l'etichetta («L», «A») è TRADOTTA: una prova agganciata a
+   *  quella diventa rossa il giorno che si cambia lingua, senza nessun difetto
+   *  sotto. È l'errore già pagato il 27/7 con l'`aria-label` del menu schede. */
+  testid?: string;
 }) => (
   <div className="flex items-center gap-1.5 rounded-md border px-2.5 py-1.5">
     <span className="font-mono text-[13px] text-muted-foreground">{label}</span>
     <input
+      data-testid={testid}
       value={value}
       onChange={(event) => onChange(event.target.value)}
       onBlur={onCommit}
