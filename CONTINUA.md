@@ -24,6 +24,50 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarto blocco) - la schermata che decide dove finiscono i dati di tutti, finalmente guardata
+
+Marco: «fai la prova in browser per la schermata di Analytics».
+
+**Perché mancava è la parte che conta.** Cercato stamattina: `misura-ga-id` non
+compariva in **nessun** file di `e2e/`. Da quella schermata si sceglie la
+proprietà che riceve i dati di navigazione di chiunque visiti il sito, e non la
+guardava nessuna prova. Il difetto trovato poche ore prima è esattamente quello
+che una prova avrebbe preso: il pannello mostrava **solo il valore salvato**,
+quindi campo vuoto sia con la misurazione spenta sia con la misurazione accesa
+sul predefinito — e in produzione era il secondo caso.
+
+`e2e/smoke-misura-ga.mjs`, 13 controlli. Il pannello non calcola niente: legge
+una risposta e la disegna, quindi la prova cambia la risposta e guarda che cosa
+scrive nei **tre casi che esistono davvero**:
+
+· campo vuoto e misurazione accesa sul predefinito → deve dire quale
+  identificativo è in uso e da dove viene;
+· scelto nel pannello → riga e campo dicono la stessa cosa;
+· `""` già salvato → «Nessuna misurazione», e **non deve nominare nessun `G-`**.
+
+⚠️ **Il terzo caso non è simmetria, è il controllo negativo**: senza, una riga
+che dicesse «in uso» sempre passerebbe le prime due e sarebbe verde.
+
+E l'ultima prova non guarda un testo: **salva**, conta le letture e pretende che
+il pannello **rilegga dal server** invece di fidarsi di sé — è la lezione
+dell'SMTP del 26/7, dove «salvato» e «configurato» erano due cose diverse.
+
+**Collaudata rimettendo davanti alla prova il pannello di ieri**, ripreso da git
+e ricostruito: rossa, exit 1. ⚠️ E il collaudo ha fatto trovare un difetto della
+prova stessa: usciva un `TimeoutError` grezzo e il riepilogo finale non veniva
+nemmeno stampato. Adesso l'attesa è avvolta e il rosso dice **che cosa** manca,
+non solo quale selettore non è comparso.
+
+⚠️ **E `.next` è stato ricostruito prima di chiudere**: dopo il collaudo la
+cartella conteneva il pannello vecchio, e l'altra sessione che avesse lanciato
+una suite avrebbe provato un codice che non esiste più. È la stessa famiglia di
+«`npm run dev` cancella la build di `npm run start`», stavolta causata da me.
+
+**Verifiche**: `smoke-misura-ga` **13 controlli verdi** · `prove e2e` 179/179 ·
+`roadmap consistency` **708/708**.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 9 agosto 2026 (ventiseiesimo blocco) - l'immagine del foglio va nello sfondo, e la mia prima prova mentiva
 
 Marco, con lo scatto del pannello Livelli: «*qui c'è un problema. Io voglio che
