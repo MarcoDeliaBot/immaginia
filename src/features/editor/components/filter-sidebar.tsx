@@ -101,12 +101,18 @@ export const FilterSidebar = ({
                   soprattutto funziona anche sulle immagini che il browser non
                   ci lascia leggere — le stesse che avevano fatto sparire le
                   anteprime dei livelli. Il risultato vero lo dà il clic. */}
+              {/* ⚠️ `object-contain`, non `cover` (9/8 — Marco): il riquadro
+                  resta 48x48 perche' la fila di nomi deve restare allineata, ma
+                  la foto ci sta DENTRO INTERA invece di essere ritagliata al
+                  centro. Su una foto verticale il ritaglio mostrava una fascia,
+                  e un effetto si giudica su quello che si vede. E' lo stesso
+                  difetto trovato in «Rimozione sfondo». */}
               {sorgente ? (
                 <ImgSemplice
                   src={sorgente}
                   testid="filter-preview"
                   style={{ filter: CSS_EFFETTI[filter] ?? "none" }}
-                  className="size-12 shrink-0 rounded-md object-cover"
+                  className="size-12 shrink-0 rounded-md bg-muted object-contain"
                 />
               ) : null}
               <span className="truncate">{filter}</span>
