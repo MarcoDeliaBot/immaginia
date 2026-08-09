@@ -117,10 +117,24 @@ const cancellaFile = async (
   // Costa due operazioni di elenco per progetto; su R2 la cancellazione e'
   // gratis, quindi il resto non aggiunge niente.
   const storage = getStorage();
-  // ⚠️ Senza spazio configurato non esiste nessun bucket da cui restare
-  // orfani: il lavoro e' completo per costruzione. E' il caso delle prove e
-  // dello sviluppo, e va tenuto distinto da «configurato ma non risponde».
-  let completo = true;
+  // ⚠️ SENZA SPAZIO CONFIGURATO IL LAVORO NON E' COMPLETO, ED E' IL CONTRARIO
+  // DI QUELLO CHE AVEVO SCRITTO UN'ORA FA (10/8, secondo giro).
+  //
+  // Il magazzino finto che si usa quando manca la configurazione ha un
+  // `delete()` che **non fa niente e riesce**. Quindi ogni chiave finiva fra
+  // quelle «tolte», il lavoro si dichiarava completo, e il lotto piu' sotto
+  // cancellava le righe di `user_file`, faceva scendere i contatori e portava
+  // via la riga del progetto — mentre gli oggetti erano ancora su R2.
+  //
+  // ⚠️ E non serve un errore nostro: basta che UNA delle cinque variabili
+  // `STORAGE_*` si svuoti su Vercel (rotazione delle chiavi, un refuso), ed e'
+  // gia' successo il 28/7 con `STORAGE_PUBLIC_URL`. Da quel momento il bucket
+  // e' pieno di oggetti veri e il codice crede di non averne nessuno.
+  //
+  // Un magazzino che non risponde deve FERMARE le operazioni distruttive, non
+  // farle passare in silenzio. Il progetto resta scaduto e la corsa dopo
+  // riprova; se la configurazione e' rotta, la si ripara.
+  let completo = storage.isConfigured();
   if (storage.isConfigured()) {
     if (!storage.elenca) {
       // Configurato ma senza elenco: non c'e' modo di sapere cosa c'e' davvero

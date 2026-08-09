@@ -185,6 +185,58 @@ test("la coda GRATUITA non passa dal cancello del budget", () => {
     "il rifiuto per tetto pieno sta PRIMA del lavoro gratis: torna il difetto del 10/8");
 });
 
+test("una corsa ha una scadenza, e le due code la rispettano", () => {
+  // ⚠️ IL RISCHIO CHE LA CORREZIONE DEL 10/8 HA INTRODOTTO. Prima il tetto per
+  // corsa era `MASSIME_PER_CORSA` operazioni **in tutto**; separando le due
+  // code possono diventare fino a duecento annullamenti PIU' duecento HEAD. E
+  // ogni annullamento e' una transazione a se', con un `SELECT ... FOR UPDATE`
+  // sulla riga globale: quattro o cinque viaggi verso il database. La rotta del
+  // cron ha `maxDuration = 60`, e il commento accanto dice gia' che duecento
+  // HEAD non stanno in dieci secondi. Senza scadenza la corsa verrebbe uccisa a
+  // meta': il lavoro fatto resta, ma il ciclo a pagamento non parte mai.
+  const corpo = corpoDi("export const raccogli");
+  assert.match(corpo, /const finePrevista = Date\.now\(\) \+ MILLISECONDI_PER_CORSA;/,
+    "la corsa non ha una scadenza");
+  // ⚠️ La scadenza si fissa UNA volta: leggerla dentro i cicli misurerebbe il
+  // tempo dall'inizio del giro, non della corsa.
+  assert.equal([...corpo.matchAll(/const finePrevista =/g)].length, 1);
+  // E la guardia sta in TUTTE E DUE le code.
+  assert.equal([...corpo.matchAll(/if \(scaduto\(\)\)/g)].length, 2,
+    "una delle due code puo' correre oltre la scadenza");
+  const gratis = corpo.indexOf("daLiberareGratis(");
+  const pagante = corpo.indexOf("candidate.slice(0, quante)");
+  const primaGuardia = corpo.indexOf("if (scaduto())");
+  const secondaGuardia = corpo.indexOf("if (scaduto())", primaGuardia + 1);
+  assert.ok(primaGuardia > gratis && primaGuardia < pagante,
+    "la coda gratuita non guarda l'orologio");
+  assert.ok(secondaGuardia > pagante, "la coda a pagamento non guarda l'orologio");
+});
+
+test("la scadenza sta BEN SOTTO il tempo massimo della rotta", () => {
+  // ⚠️ Un margine serve: dentro i 60 secondi ci stanno anche l'avvio della
+  // funzione, l'ultima operazione gia' partita e la chiusura del posto — che
+  // deve riuscire in ogni caso, o la corsa dopo resta bloccata per un quarto
+  // d'ora. Il numero non si copia a mano: si legge dalla rotta.
+  const millisecondi = Number(
+    CODICE_RACCOGLITORE.match(/const MILLISECONDI_PER_CORSA = ([\d_]+);/)?.[1].replace(/_/g, ""),
+  );
+  const secondiRotta = Number(CRON.match(/export const maxDuration = (\d+);/)?.[1]);
+  assert.ok(Number.isFinite(millisecondi), "non trovo la scadenza della corsa");
+  assert.ok(Number.isFinite(secondiRotta), "non trovo maxDuration della rotta");
+  assert.ok(millisecondi < secondiRotta * 1000,
+    `la scadenza (${millisecondi} ms) non sta dentro il tempo della rotta (${secondiRotta} s)`);
+  assert.ok(millisecondi <= secondiRotta * 1000 - 15_000,
+    "il margine e' troppo stretto: serve spazio per chiudere il posto della corsa");
+});
+
+test("un troncamento per tempo si DICE, non resta muto", () => {
+  // Un limite silenzioso fa leggere «fatto» a una corsa che ha fatto meta' del
+  // lavoro, e la coda cresce senza che nessuno se ne accorga.
+  const corpo = corpoDi("export const raccogli");
+  assert.match(corpo, /esito\.motivo = "tempo-scaduto";/);
+  assert.match(CODICE_RACCOGLITORE, /"tempo-scaduto"/);
+});
+
 test("nessun verdetto su R2 puo' produrre un annullamento", () => {
   // Il verdetto arriva da `verdettoRaccoglitore`, che non ha una via verso
   // l'annullamento (provato in storage-tetto.test.ts). Qui si controlla che il

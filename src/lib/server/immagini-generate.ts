@@ -65,8 +65,17 @@ const indirizzo = (chiave: string) => `/api/files/${chiave}`;
  * una riga che punta a un oggetto gia' sparito si vede subito e si ripulisce.
  */
 const distruggi = async (chiave: string): Promise<void> => {
+  const storage = getStorage();
+  // ⚠️ E «NON CONFIGURATO» NON VUOL DIRE «CANCELLATO» (10/8).
+  // Il magazzino finto che si usa quando manca la configurazione ha un
+  // `delete()` che non fa niente **e riesce**: il `catch` qui sotto non
+  // scattava, la riga spariva e i contatori scendevano mentre l'oggetto era
+  // ancora su R2, pagato e senza piu' nessuna traccia. Basta che UNA delle
+  // cinque variabili `STORAGE_*` si svuoti su Vercel — successo il 28/7 — e
+  // questa rotta comincia a produrre orfani a ogni cancellazione.
+  if (!storage.isConfigured()) return;
   try {
-    await getStorage().delete(chiave);
+    await storage.delete(chiave);
   } catch {
     // Se l'oggetto non si cancella, la riga RESTA: cosi' il prossimo giro
     // riprova. Perdere la riga qui vorrebbe dire perdere l'unica traccia.

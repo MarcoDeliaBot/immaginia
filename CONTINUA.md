@@ -24,7 +24,7 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 10 agosto 2026 (secondo blocco) - i quattro rilievi rimasti, e tre erano peggio di come li avevo scritti
+## 10 agosto 2026 (quarto blocco) - i quattro rilievi rimasti, e tre erano peggio di come li avevo scritti
 
 Marco: «fai i 4 rilievi rimasti». **Verificati tutti e quattro leggendo il
 codice prima di scrivere una riga**, come chiede da due giorni: nessuno era
@@ -122,7 +122,43 @@ operazioni spese e zero contate.
 vede tutte le uscite. Scrivere un numero che supera il tetto è la direzione
 **sicura**: il tetto morde di più, non di meno.
 
-**Verifiche**: typecheck pulito · **2.446 unitari verdi (15 nuovi)** · lint 0 ·
+### 5. E poi ho mandato dodici agenti a cercare di smontare le mie correzioni
+
+Non un audit nuovo: gli stessi quattro rilievi, dati a due analisti indipendenti
+per ognuno — il secondo con l'ordine esplicito di **refutare** il primo — più un
+arbitro che va a riaprire i file citati. Sui quattro rilievi hanno confermato la
+mia diagnosi. Ma hanno trovato **tre difetti che erano dentro le correzioni
+appena scritte**, e due li avevo fatti io un'ora prima:
+
+- ⚠️ **Separare le due code poteva far uccidere la corsa notturna.** Prima il
+  tetto per corsa era 200 operazioni *in tutto*; adesso possono essere 200
+  annullamenti **più** 200 letture, e ogni annullamento è una transazione con
+  quattro o cinque viaggi verso il database. La rotta ha un tempo massimo di 60
+  secondi, e il commento lì accanto diceva già che 200 letture non stanno in
+  dieci. **Aggiunta una scadenza** (40 secondi) che vale per tutte e due le
+  code, e quando morde **lo dice**.
+- ⚠️ **La pausa anti-martellamento raccontava sempre la stessa bugia.** Distinguere
+  «tetto pieno» da «database muto» funzionava per la **prima** richiesta: quelle
+  dopo cadevano nel freno, che rilanciava sempre «tetto pieno». Con Neon in
+  manutenzione mezzo minuto e una pagina da ventiquattro miniature, quasi tutte
+  avrebbero mentito. Adesso la pausa **si ricorda perché** è in pausa.
+- ⚠️ **Il magazzino finto diceva «cancellato» senza cancellare.** Quando manca la
+  configurazione dello spazio, il codice usa un magazzino di riserva il cui
+  `delete()` **non fa niente e riesce**. Quindi la potatura concludeva che il
+  file era stato tolto: cancellava la riga, faceva scendere i contatori, portava
+  via il progetto — e l'oggetto restava su R2, pagato e senza più traccia. Non
+  serve un errore nostro: basta che **una** delle cinque variabili `STORAGE_*` si
+  svuoti su Vercel, ed è già successo il 28/7. Stessa cosa dalla porta accanto,
+  la cancellazione di un'immagine generata. **Adesso un magazzino non
+  configurato ferma le operazioni distruttive** invece di lasciarle passare.
+
+⛔ **E questo invalida un piano scritto nella roadmap**: la prova a fuoco del
+cestino (voce 79) prevedeva di girare *senza* variabili `STORAGE_*` «perché
+tanto il `delete()` non fa niente». Sfruttava esattamente il difetto qui sopra,
+e avrebbe toccato `user_file` sul serio. Va ripensata: serve un bucket di prova
+vero, non l'assenza di configurazione. **Non l'ho fatta**: è lavoro nuovo.
+
+**Verifiche**: typecheck pulito · **2.460 unitari verdi (23 nuovi)** · lint 0 ·
 build 0 · prove storage verdi · cancello roadmap 722/722 · **e le 11 prove di
 concorrenza rifatte contro il ramo Neon vero dopo le correzioni: 11 su 11**.
 Ogni prova nuova porta il suo controllo positivo: la mutazione che la fa
@@ -131,6 +167,271 @@ diventare rossa.
 ⚠️ **Resta vero il limite di sempre**: quelle prove girano contro il **database**
 vero, non contro il **bucket** vero. Il comportamento di Cloudflare non l'ha
 ancora osservato nessuno.
+## 10 agosto 2026 (terzo blocco) - una cifra vera senza padrone, e un contratto che il codice non applicava
+
+> ⚠️ **Tre blocchi del 10 agosto, scritti da due sessioni in parallelo.**
+> Questo è stato spinto alle 22:50, fra il «primo» (22:33) e il «secondo»
+> (22:56) dell'altra sessione: sta in cima perché il file va dal più recente
+> al più vecchio, ma nell'ordine dei fatti è il secondo dei tre. Portava il
+> numero della vecchia numerazione continua e **collideva** con un altro
+> blocco dello stesso giorno — le due sessioni hanno rinumerato in modo
+> diverso senza sapere l'una dell'altra.
+
+*(Marco: «fai anche le altre due voci». Erano le due rimaste del mio elenco:
+«Altrove 12 EUR/mese» sulla landing, e le condizioni delle segnalazioni beta.)*
+
+Prima di toccare qualsiasi cosa ho mandato **quattro indagini in parallelo** — la
+mappa di ogni affermazione sui prezzi dei concorrenti, il programma beta dal
+pulsante al numero, i cancelli e le prove che sorvegliano le due superfici, e il
+listino vero di Canva — piu' una **critica di completezza** sui quattro rapporti.
+La critica ha smontato due misure dei rapporti stessi e ha trovato due difetti
+che nessuno dei quattro aveva visto. Senza quel giro avrei tolto una cifra che e'
+vera.
+
+### 1. «Altrove 12 EUR/mese» era VERA. Il difetto erano altre due cose
+
+Canva Pro mensile in Italia costa **esattamente 12,00 EUR**: verificato sulla
+pagina italiana di Canva, che si autodichiara mercato IT (`"u":"IT"`,
+`"currency":"EUR"`) — quindi euro all'origine, non una conversione da dollari.
+Gli annuali (110 e 170) letti a schermo, i mensili dal listino incorporato nella
+stessa pagina, e tornano con l'aritmetica che Canva stessa pubblica.
+
+Quello che non andava era altro, e sono due cose distinte.
+
+**(a) Era una cifra orfana.** Scritta a mano nell'HTML dal 14 luglio, e la
+costante `CANVA` nel codice conosceva **solo i prezzi annuali**: nel repository
+non esisteva una riga da cui quel 12 potesse venire. Nessun cancello la
+guardava — quello che vieta le cifre morte sulla landing filtra **solo i prezzi
+nostri**. Adesso `CANVA` porta anche i mensili, con fonte, data e metodo scritti
+accanto, e un cancello **deriva** dalla costante la stringa che l'HTML deve
+contenere: se il listino cambia e la pagina no, diventa rosso.
+
+**(b) Non diceva di chi fosse.** «Altrove», su una scheda dello scontorno, si
+legge come «lo scontorno altrove costa 12 al mese» — mentre 12 EUR e' l'intero
+Canva Pro. Adesso: «**Su Canva serve il Pro: 12 EUR/mese**», con la cifra
+barrata.
+
+La stessa frase viveva in **tre file**: la landing e i due prototipi in `design/`
+da cui e' stata copiata. Correggerne uno solo la fa rientrare alla copia dopo. Il
+cancello li guarda tutti e tre — e questo l'ha trovato la critica, non i
+rapporti: uno di loro aveva ristretto la ricerca e ne aveva contate due.
+
+**Due incoerenze di unita', trovate di conseguenza.** `/prova` diceva «7,90 EUR
+al mese contro i 110 EUR l'anno di Canva Pro» e appiccicava il «28% in meno» —
+che nasce dalla coppia **annuale** 79/110 — a un prezzo **mensile**. Adesso e'
+mese contro mese: 7,90 contro 12,00, cioe' **34%**, piu' alto e vero.
+
+**Un difetto dormiente su `/prezzi`, trovato dalla critica.** La riga della
+tabella mostra `proAnno`, che con la promozione accesa diventa 59; la frase sotto
+chiamava `scontoSuCanva()` **senza argomenti**, cioe' fissa su 79/110 = 28%.
+Sarebbero usciti «59 EUR» e «28% in meno» a un centimetro di distanza, quando il
+vero e' 46. Dormiva solo perche' i pagamenti sono spenti: **si sarebbe acceso il
+giorno dei prezzi Stripe**. Le due descrizioni indicizzate restano invece sul 28%
+fisso, ed e' voluto — il perche' e' gia' scritto in `listino.ts`.
+
+**Resta aperto, ed e' di Marco: l'IVA.** Il nostro listino e' dichiarato IVA
+inclusa e `/prezzi` lo scrive; la pagina di Canva non nomina l'IVA da nessuna
+parte. Se il loro fosse IVA esclusa, 110 diventerebbe 134,20 e il nostro «28% in
+meno» sarebbe **41%** — staremmo sottovendendo, non esagerando. Ma un confronto
+pubblicitario si fa su basi omogenee (D.Lgs 145/2007). Sta scritto nel codice
+accanto alla costante.
+
+### 2. Il contratto diceva una cosa, le pagine un'altra, il codice nessuna delle due
+
+Questa e' la voce piu' seria della giornata, e non l'avevo capita fino in fondo
+quando l'ho proposta.
+
+- I **Termini** (sez. 23, scritti l'8/8) dicono che una segnalazione e' accolta
+  quando e' **riproducibile** coi passi indicati, **non gia' nota**, su una
+  **funzione pubblicata** — «sono condizioni verificabili, non un giudizio» — e
+  promettono: «se non accogliamo una segnalazione **ti diciamo quale delle tre
+  condizioni manca**».
+- `/beta` e `/premi` dicevano «ha prodotto una correzione o e' entrata nella
+  roadmap»: due cose che decidiamo **noi**, dopo.
+- Il codice faceva `UPDATE feedback SET accettato = true`. Un clic. Senza motivo,
+  senza traccia, senza dirlo a nessuno.
+
+I due criteri **si escludevano su un caso scritto**: `/beta` metteva fra le cose
+che *contano* «manca una cosa che uso ogni giorno», cioe' una richiesta di
+funzione — che la terza condizione esclude. Chi leggeva la pagina e chi leggeva
+il contratto riceveva risposte **opposte** sullo stesso messaggio.
+
+**Vince il contratto**, e non e' una preferenza: e' il documento vincolante, ed
+e' anche l'unica formulazione che regge dal lato di chi legge — «entrata nella
+roadmap» e' una porta di cui la chiave ce l'abbiamo noi. Ed e' il punto del DPR
+430/2001: un beneficio assegnato a nostra discrezione somiglia a un concorso a
+premi (comunicazione al Ministero, regolamento, cauzione).
+
+**Che cosa c'e' adesso.** Un file solo, `features/premi/segnalazioni.ts`, con le
+tre condizioni e i tre motivi di rifiuto: lo leggono `/beta`, `/premi` **e** il
+pannello. Una migrazione (**v51**) che aggiunge `esito`, `condizioneMancante` e
+`decisoIl`. Nel pannello, accanto ad «Accetta», una scelta della condizione e un
+pulsante «Non accolgo» — e **la rotta rifiuta con un 400 un rifiuto in bianco**,
+che e' la riga che rende la promessa vera invece che scritta. Su `/premi`, ognuno
+vede le proprie segnalazioni una per una, con l'esito e, se non accolta, **quale
+delle tre condizioni manca**.
+
+**`in-attesa` non e' un dettaglio.** Prima c'era solo `accettato = false`, che era
+**anche** lo stato di tutto quello che nessuno aveva ancora guardato: due stati
+schiacciati in un valore, quindi dire a una persona che la sua segnalazione era
+stata valutata era impossibile — non per pigrizia dell'interfaccia, per **assenza
+del dato**.
+
+**E le due colonne si scrivono insieme, in una UPDATE sola.** `accettato` conta i
+mesi, `esito` e' quello che la persona legge: due scritture separate prima o poi
+divergono, e il giorno in cui divergono qualcuno legge «accolta» e non vede i
+mesi. C'e' un cancello che conta le UPDATE.
+
+**Le richieste di funzione non spariscono**: cambiano posto. Restano benvenute e
+si dice chiaramente che non contano per i mesi, con il rimando al voto sulla
+roadmap. Tacerlo sarebbe stato peggio — chi ne manda cinque aspetterebbe dodici
+mesi che non arrivano.
+
+### 3. Due promesse morte ancora vive su `/roadmap`
+
+Le ha trovate l'indagine, e sono le **stesse** che ieri avevo corretto altrove:
+«un euro il primo mese per chi entra con un codice invito» (promozione tolta
+l'8/8) e «fino a dodici l'anno» (il tetto e' sul totale di sempre). Erano su una
+pagina pubblica indicizzata, al presente. E' un **diario di rilasci**, quindi le
+righe non si cancellano: si coniugano al passato e si dice quando sono finite.
+Cancellarle farebbe mentire la storia.
+
+Un difetto minore ma reale sulla stessa voce: `/beta` chiamava il formattatore di
+**valuta** su un numero di **mesi** (`euro(12)`). Rendeva «12» per combinazione.
+Il giorno in cui `euro()` imparasse il simbolo, la pagina avrebbe scritto «se ne
+guadagni 12 EUR».
+
+### 4. Il budget ha imposto un'estrazione, e un cancello si e' fatto rosso
+
+La rotta della decisione portava `admin.ts` a **1077 righe contro un tetto di
+1040**. Il tetto non si alza: le quattro rotte dei feedback sono uscite in
+`admin-feedback-rotte.ts` (982 righe restanti). Il controllo d'accesso resta su
+ogni rotta, non una guardia sola davanti al gruppo — una guardia unica sembra
+piu' pulita finche' qualcuno aggiunge una rotta fuori dal suo raggio.
+
+Il cancello che pretende la rotta e' diventato **rosso subito**, ed e' la sua
+ragione di esistere: adesso guarda tutte e due le meta', il modulo che dichiara
+la rotta **e** il montaggio che le da' il suo indirizzo. Controllare solo la
+prima lascerebbe passare un modulo scritto e mai montato — un pulsante che
+risponde 404.
+
+### 5. Le prove
+
+**Unitarie**: 9 nuove in `tests/segnalazioni.test.ts`, e la piu' importante
+guarda un **altro file** — che i Termini dicano ancora le stesse tre cose. Il
+modulo puo' restare coerente con se' stesso e aver perso il contatto col
+contratto.
+
+**Cancelli**: 7 nuovi (729 in totale), tutti **collaudati** rimettendo il difetto
+e verificando il rosso. Uno e' rimasto **verde** al primo collaudo: cercava il
+nome della costante, che sopravvive nell'import anche quando il JSX ha smesso di
+usarla. Adesso pretende la scorsa dell'elenco.
+
+**Browser**: quattro sonde nuove, tutte **collaudate** — difetto rimesso,
+ricostruito, rosso confermato, ripristinato, verde. La piu' importante e' su
+`test-db-round.mjs`: **`feedback-toggle-accetta` esiste dal 30 luglio e nessuna
+suite lo aveva mai premuto**. Il gesto che decide se una persona riceve tre o
+dodici mesi di Pro non era coperto da niente.
+
+### Serve Marco
+
+Il pulsante **«Esegui la migrazione»** in `/admin` deve mostrare **71 voci
+applicate** (erano 67 stamattina): la v50 dei premi spesi e la v51 degli esiti.
+
+## 10 agosto 2026 (secondo blocco) - due voci di Marco, e svgrepo non è la strada
+
+Marco ha portato tre cose da mettere in coda — font, prezzi per nazione, icone da
+[svgrepo.com](https://www.svgrepo.com/) — e poi ha cambiato la richiesta: «*anzi,
+fai un'analisi e dimmi se queste cose le hai trovate nella ROADMAP*».
+
+**Due su tre c'erano già. Una no.** E cercando prima di scrivere si è evitato di
+aprire due doppioni.
+
+| Cosa | Esito della ricerca |
+|---|---|
+| **Font** | ✅ **Voce 37**, aperta, già misurata il 6/8 col confronto su Kittl. Niente da aggiungere |
+| **Prezzi per nazione** | ✅ **Voce 26**, aperta, con dentro la sua frase esatta «in America 9,99 invece di 7,99». ❌ Ma **la ricerca sui prezzi di Canva non c'era** |
+| **Icone / svgrepo** | ❌ **Niente.** `svgrepo` non compariva in **nessun file**, e fra le 56 voci aperte non ce n'era **nessuna** sulle icone |
+
+### ⚠️ Il buco delle icone era già dichiarato al pubblico
+
+Il pezzo che rende la terza voce urgente non è che manchi: è che **la pagina
+`/diagrammi` lo scrive già ai visitatori**, fra i suoi limiti — «*non c'è una
+libreria di icone tecniche (server, database, nuvole) per gli schemi di rete*».
+Oggi il pannello ha **48 icone**, contate in `shape-sidebar.tsx:138`.
+
+### ⛔ E svgrepo, misurato, NON è la strada
+
+Marco aveva segnalato svgrepo. Verificato il 10/8 aprendo il sito, e la risposta
+è no — per tre motivi, in ordine di gravità:
+
+1. **La licenza predefinita ci nomina quasi.** «*You can't redistribute material
+   in a similar way to SVG Repo website as it is*». Un selettore di icone
+   cercabile dentro un editor **è** un catalogo di icone consultabile: quella
+   riga punta dritta a noi.
+2. **La licenza è per singola icona, non per collezione.** Aperta la pagina di
+   una collezione da 1.717 icone: la licenza **non compare affatto**. Compare
+   solo sulla pagina della singola icona («LICENSE: CC0 License»). Prendere una
+   collezione in blocco vorrebbe dire fidarsi.
+3. **Nel catalogo convivono licenze che la regola 7 vieta**: accanto a CC0, MIT
+   e Apache ci sono CC BY (attribuzione obbligatoria), CC BY-SA, **CC BY-NC** e
+   **GNU GPL**.
+
+### ✅ La strada pulita sono le fonti originali
+
+Licenze lette dall'**API di GitHub**, non dai siti che le raccontano:
+
+| Fonte | Licenza | Quanto |
+|---|---|---|
+| **Tabler Icons** | **MIT** | **6.410 file SVG** (5.130 outline + 1.054 pieni), di cui **375 tecniche** — server, database, cloud, router, network, firewall, cpu, device |
+| Simple Icons | **CC0-1.0** | i marchi |
+| Material Symbols | **Apache-2.0** | catalogo Google |
+| Phosphor | **MIT** | alternativa |
+
+Le 375 tecniche di Tabler sono **esattamente** il buco dichiarato su
+`/diagrammi`. È una voce piccola su una pagina che vende: sta in **posizione 9**.
+
+⚠️ **Due vincoli scritti nella voce**, perché chi la prende non li scopra dopo:
+le icone vivono in **due elenchi** (`shape-sidebar.tsx` e `mcp/icone-mcp.ts`) con
+un controllo che li tiene allineati — aggiungerne da una parte sola lo fa
+diventare rosso (voce 28); e migliaia di tracciati **non devono entrare nel
+pacchetto iniziale**, che è il tetto della voce 82.
+
+### I prezzi di Canva: misurato quel che si poteva, e detto il resto
+
+**Misurato da qui, dall'Italia**: `canva.com/it_it/prezzi/` → **Pro 110 €/anno**,
+Business 170 €/anno.
+
+⚠️ **Poi la scoperta che vale più dei numeri**: ho aperto
+`canva.com/en_us/pricing/` e ha risposto **ancora 110 €, con lingua `it-IT`**.
+Canva **decide il paese dall'indirizzo di rete, non dall'indirizzo web**, e non
+espone nessun selettore di paese. È la conferma sul campo del vincolo che questa
+voce già scriveva: *il paese è una decisione del server*. Conseguenza onesta:
+**dall'Italia posso misurare solo l'Italia.**
+
+📖 **Letto e non misurato** (`geopriced.com`, 46 paesi, luglio 2026): il mensile
+va da **1,90 $ in Turchia** a **18,68 $ in Norvegia** — novanta per cento di
+scarto. India 5,19 $, Brasile 8,83 $, Italia 11,99 €, **Stati Uniti 15,00 $**,
+Regno Unito 17,33 $.
+
+⚠️ **Quella fonte va presa con le pinze, e lo scrivo invece di nasconderlo**:
+campa di affiliazioni VPN, quindi ha interesse a gonfiare lo scarto, e mi ha
+geolocalizzato in Germania mentre Canva mi vedeva in Italia. **Il controllo che
+regge**: il suo prezzo italiano 11,99 €/mese × 12 = 143,88 € contro i **110 €
+annuali misurati da me** fa uno sconto annuale del 24%, coerente con il «16% di
+risparmio minimo» che Canva dichiara sulla propria pagina.
+
+👉 **E la premessa di Marco è verificata**: gli Stati Uniti pagano **più**
+dell'Italia (15,00 $ contro ~13,66 $), non meno. Il suo «in America 9,99 invece
+di 7,99» aveva il verso giusto.
+
+### La coda
+
+Da **56** a **57** voci aperte. Le posizioni sono state **rinumerate tutte**, e
+un assert pretende la sequenza 1..57 senza salti né doppioni — perché il 9/8 una
+rinumerazione «furba» aveva prodotto 1,2,3,4,6,7,8,8 saltando le righe la cui
+seconda cella comincia con un'emoji.
+
 
 ## 10 agosto 2026 (primo blocco) - le prove hanno girato davvero, e il pulsante per guardare non c'era
 
@@ -196,6 +497,119 @@ cancello roadmap verde · 11/11 prove di concorrenza sul ramo Neon.
 **Resta a Marco**, adesso che il pulsante c'è: premere «Conta quello che c'è
 davvero su R2» — **senza chiudere le scritture**. È l'unica misura del
 comportamento vero di R2 che manchi.
+
+## 9 agosto 2026 (cinquantatreesimo blocco) - main rosso per un'etichetta tradotta dentro il cancello nuovo
+
+Il cancello sulle rotte pubbliche, spinto un'ora prima, ha fatto diventare
+**rosso `main`** — e il difetto era in una riga che non fa nemmeno una verifica.
+
+### Che cosa è successo
+
+`check-prove-tradotte` ha bocciato `smoke-demo-senza-account.mjs:65`:
+«**galleria della community**» è `social.gallery.title`, cioè una stringa
+**tradotta**. La usavo solo come *etichetta* nel resoconto delle superfici, non
+come asserzione — ma il cancello ha ragione lo stesso: una prova che nomina un
+testo tradotto diventa rossa il giorno che qualcuno cambia la traduzione, e quel
+rosso non c'entra niente col difetto. È la regola scritta il 27/7 col menu delle
+schede, applicata a un posto a cui non avevo pensato.
+
+Corretto: i tre nomi adesso descrivono la **rotta**, che non si traduce.
+
+### ⚠️ Perché non l'ho preso io, ed è la parte che conta
+
+**Ho eseguito i cancelli a uno a uno invece di `npm run check` intero.** Avevo
+lanciato coerenza roadmap, prove orfane, gruppi delle suite, budget e le quattro
+famiglie del browser — e `test:prove-tradotte` no, perché *l'avevo già lanciato
+prima*, quando quel file non esisteva ancora.
+
+È la stessa forma dell'errore del 5/8 sulla navigazione — «una modifica si prova
+col GRUPPO, non con le suite che sospetti» — spostata dai gruppi del browser ai
+cancelli statici: **si esegue `check`, non i pezzi che sembrano pertinenti**. Un
+cancello scelto da me misura quello che mi aspettavo, e i difetti stanno per
+definizione dove non guardo.
+
+⚠️ E una trappola nel controllo di questo rosso, che vale la pena scrivere:
+`npm run check` da qui dà anche *«3 prove non citate in package.json»* e
+*«STATO.html dice 179, sono 182»*. **Non sono veri su `main`**: questa cartella
+di lavoro è quarantotto commit indietro, e quei due file lì dentro sono vecchi.
+Le suite su `origin` sono registrate — verificato nella copia isolata. Chi legge
+un rosso da un albero vecchio sta leggendo un altro programma.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
+## 9 agosto 2026 (cinquantaduesimo blocco) - il cancello che avrebbe preso il difetto delle foto undici mesi fa
+
+Marco: «*vai con il cancello sulle rotte pubbliche*».
+
+### Perché mancava, ed è la parte istruttiva
+
+Il difetto delle foto — `/api/images` che rispondeva **401** a chi non ha un
+account — è vissuto **dal commit di fondazione fino a ieri**. Non perché
+nessuno guardasse: perché **nessun cancello poteva vederlo**.
+
+⚠️ **Tutte le prove del browser mockano le API** con `page.route`. È la scelta
+giusta per provare un'interfaccia — la rende deterministica — ma ha un prezzo
+che non era mai stato scritto: **una prova che finge la risposta non può
+accorgersi che quella vera è un rifiuto**. Le nostre 182 prove giravano tutte
+sopra un server finto, e sotto c'era una porta chiusa.
+
+### Cosa fa
+
+`smoke-demo-senza-account.mjs` fa l'opposto di tutte le altre: **non mocka
+niente e non finge nessuna sessione**. Apre `/demo`, `/gallery` e `/roadmap`
+come le apre un visitatore, sulla demo passa in rassegna i quindici pannelli uno
+per uno — perché le loro chiamate partono al primo montaggio, e senza quel giro
+si vedrebbe meno della metà del traffico — e registra il codice di ogni chiamata
+alle nostre API.
+
+Diventa rossa se **una rotta rifiuta chi non ha l'account** e non è nell'elenco
+dei rifiuti previsti. Quell'elenco è la parte che conta: oggi ha tre voci —
+modelli per abbonati (decisione di Marco del 2/8), abbonamento, Brand Kit —
+**ognuna col suo perché scritto accanto**. È il posto dove quelle decisioni
+stanno, invece che nella memoria di chi c'era.
+
+### Le tre difese, e sono tutte e tre collaudate
+
+· **Prende il difetto storico.** Rimesso `verifyAuth()` su `/api/images` e
+  ricostruito: rossa, con il messaggio «*una rotta rifiuta chi non ha l'account
+  su una pagina pubblica: /api/images → 401 — o è un difetto, o va scritta in
+  RIFIUTI_PREVISTI col suo perché*». È esattamente quello che sarebbe servito
+  undici mesi fa.
+· **L'elenco delle eccezioni non può marcire.** Ogni voce dev'essere *ancora
+  esercitata*: se una rotta smette di rifiutare, la sua riga diventa rossa e va
+  tolta. Collaudato aggiungendo un'eccezione finta: rossa. Senza questa metà,
+  l'elenco diventerebbe una lista di permessi che nessuno rilegge.
+· **Il controllo positivo.** Se le pagine non chiamassero nessuna API — una
+  rotta cambiata, un caricamento fallito — «nessun rifiuto» sarebbe vero e non
+  direbbe niente. Quindi si pretende che le chiamate ci siano davvero e che
+  almeno due siano riuscite: è il difetto che questa prova esiste per prendere,
+  ricreato dentro la prova stessa.
+
+### E due cose sul database di prova che Marco ha collegato
+
+✅ **Verificato che NON è la produzione**, prima di qualunque altra cosa e senza
+toccare niente: l'impronta del database in `.env.local` è **`12d676bd`**, quella
+di produzione è **`f00e0e51`**. Sono diverse. È lo strumento che il progetto si
+era costruito apposta (`improntaDatabase`, otto caratteri dell'host), e serviva
+proprio a rispondere a questa domanda senza fidarsi.
+
+⚠️ **E una conseguenza da sapere**: `.env.local` adesso contiene *soltanto*
+`DATABASE_URL`, quindi **`AUTH_SECRET` non c'è più** — e `test-invito` diventa
+rosso in locale, perché il token dell'invito si firma con quello. **Non è una
+regressione**: in CI il segreto c'è (un valore dedicato, non di produzione), e
+riavviando il server con quello stesso valore la suite torna **13/13**,
+misurato. Per rimetterla verde da qui basta una riga in `.env.local`; non l'ho
+aggiunta io perché quel file è di Marco.
+
+### Verifiche
+
+`smoke-demo-senza-account` **9/9** (nuova) · `smoke` 70/70 · `core` 21/21 ·
+`editor-color` 32/32 · `social` 30/30 (col segreto) · **2.374 unitarie** ·
+budget rispettati.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 
 ## 9 agosto 2026 (cinquantesimo blocco) - la quota gratuita finisce davvero, e il token di Marco non era un vezzo
 

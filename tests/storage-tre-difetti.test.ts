@@ -311,6 +311,52 @@ test("la scorta si azzera al cambio di periodo, come il blocco", () => {
     "la scorta sopravvive al cambio di periodo");
 });
 
+test("la pausa si ricorda PERCHE' e' in pausa", () => {
+  // ⚠️ IL DIFETTO DENTRO LA CORREZIONE (10/8, secondo giro). Il ritorno
+  // anticipato della pausa lanciava sempre `classB`, cioe' «il tetto e' pieno»
+  // — anche quando la pausa l'aveva armata il ramo del database muto. Quindi
+  // distinguere i due motivi funzionava per la PRIMA richiesta e tutte quelle
+  // dopo tornavano a raccontare la bugia: con Neon in manutenzione mezzo minuto
+  // e una pagina da ventiquattro miniature, quasi tutte avrebbero detto «tetto
+  // raggiunto».
+  const corpo = senzaCommenti(corpoPrenotaLettura());
+  const pausa = corpo.indexOf("Date.now() < inutileRiprovarePrimaDi");
+  assert.ok(pausa > 0, "il freno anti-martellamento e' sparito");
+  const ramo = corpo.slice(pausa, pausa + 400);
+  assert.match(ramo, /motivoDellaPausa/,
+    "la pausa rilancia sempre lo stesso motivo, qualunque sia la causa");
+  assert.doesNotMatch(ramo, /StorageBloccato\(\s*"classB"/,
+    "il motivo e' di nuovo scritto a mano dentro la pausa");
+  // I due rami che armano la pausa devono scrivere motivi DIVERSI.
+  assert.match(corpo, /PAUSA_QUANDO_MUTO;\s*\n\s*motivoDellaPausa = "contatore-irraggiungibile";/);
+  assert.match(corpo, /PAUSA_QUANDO_PIENO;\s*\n\s*motivoDellaPausa = "classB";/);
+});
+
+test("un magazzino NON CONFIGURATO non dichiara cancellato niente", () => {
+  // ⚠️ Il magazzino finto ha un `delete()` che non fa niente **e riesce**.
+  // Quindi ogni chiave finiva fra quelle «tolte», il lavoro si dichiarava
+  // completo, e sparivano le righe di `user_file` e i byte dai contatori
+  // mentre gli oggetti erano ancora su R2. Basta che UNA delle cinque
+  // variabili `STORAGE_*` si svuoti su Vercel — successo il 28/7 — perche' la
+  // potatura cominci a produrre orfani.
+  const NULLO = leggi("../src/lib/storage/index.ts");
+  assert.match(NULLO, /async delete\(\): Promise<void> \{\s*\n?\s*\/\* no-op \*\//,
+    "il magazzino finto e' cambiato: rileggere questa prova");
+
+  const codice = senzaCommenti(POTA);
+  assert.match(codice, /let completo = storage\.isConfigured\(\);/,
+    "senza magazzino la potatura si dichiara di nuovo completa");
+
+  const GEN = senzaCommenti(leggi("../src/lib/server/immagini-generate.ts"));
+  const d = GEN.indexOf("const distruggi");
+  assert.ok(d > 0, "non trovo distruggi");
+  const corpoDistruggi = GEN.slice(d, GEN.indexOf("\n};", d));
+  const guardia = corpoDistruggi.indexOf("if (!storage.isConfigured()) return;");
+  const cancella = corpoDistruggi.indexOf("DELETE FROM \"immagine_generata\"");
+  assert.ok(guardia > 0, "l'immagine generata cancella la riga anche senza magazzino");
+  assert.ok(cancella > guardia, "la guardia arriva dopo la cancellazione della riga");
+});
+
 test("il contatore muto NON diventa un bollino verde nella sonda", () => {
   // ⚠️ La sonda trasforma ogni rifiuto del tetto in un verde con la dicitura
   // «sospesa», ed e' giusto per le scritture chiuse e per un tetto pieno: sono

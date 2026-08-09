@@ -805,6 +805,17 @@ let lettureDisponibili = 0;
 let periodoDelLotto = "";
 /** Quando il tetto e' pieno, non si martella il database a ogni richiesta. */
 let inutileRiprovarePrimaDi = 0;
+/**
+ * ⚠️ E SI RICORDA ANCHE PERCHE' SI E' IN PAUSA (10/8, secondo giro).
+ *
+ * Il ritorno anticipato della pausa lanciava sempre `classB`, cioe' «il tetto
+ * e' pieno» — anche quando la pausa l'aveva armata il ramo del **database
+ * muto**. Risultato: distinguere i due motivi funzionava solo per la PRIMA
+ * richiesta, e tutte quelle dopo tornavano a raccontare la bugia. Con Neon in
+ * manutenzione per mezzo minuto e una pagina da ventiquattro miniature, quasi
+ * tutte avrebbero detto «tetto raggiunto». Il motivo si porta dietro la pausa.
+ */
+let motivoDellaPausa: "classB" | "contatore-irraggiungibile" = "classB";
 const PAUSA_QUANDO_PIENO = 60_000;
 /**
  * ⚠️ Quando invece il database non RISPONDE, la pausa e' corta.
@@ -847,6 +858,7 @@ export const scordaIlLotto = () => {
   lettureDisponibili = 0;
   periodoDelLotto = "";
   inutileRiprovarePrimaDi = 0;
+  motivoDellaPausa = "classB";
   scalinoLotto = 0;
   scortaEmergenza = 0;
 };
@@ -880,7 +892,13 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
   }
 
   if (Date.now() < inutileRiprovarePrimaDi) {
-    throw new StorageBloccato("classB", "Le letture sono temporaneamente sospese.");
+    // ⚠️ Si rilancia il motivo VERO, non sempre «tetto pieno»: vedi sopra.
+    throw new StorageBloccato(
+      motivoDellaPausa,
+      motivoDellaPausa === "classB"
+        ? "Le letture sono temporaneamente sospese."
+        : "Il contatore delle letture non risponde: riprova fra pochi secondi.",
+    );
   }
 
   // ── Il blocco nuovo. Piccolo al primo giro, piu' grande se questa istanza ha
@@ -908,6 +926,7 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
       return; // gia' contata su Postgres quando il blocco e' stato preso
     }
     inutileRiprovarePrimaDi = Date.now() + PAUSA_QUANDO_MUTO;
+    motivoDellaPausa = "contatore-irraggiungibile";
     throw new StorageBloccato(
       "contatore-irraggiungibile",
       `Il contatore delle letture non risponde: ${
@@ -921,6 +940,7 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
     // del budget assente — e in tutte e due si rifiuta. Un contatore che non
     // c'e' non e' un contatore a zero.
     inutileRiprovarePrimaDi = Date.now() + PAUSA_QUANDO_PIENO;
+    motivoDellaPausa = "classB";
     throw new StorageBloccato("classB", "Le letture sono temporaneamente sospese.");
   }
 

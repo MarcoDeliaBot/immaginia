@@ -92,6 +92,8 @@ export const MIGRATED_TABLES = [
   "consenso_ordine.lingua",
   "preferenza_utente",
   "premio_speso",
+  "feedback.esito",
+  "feedback.condizioneMancante",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -786,6 +788,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v48();
   await v49();
   await v50();
+  await v51();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1866,6 +1869,42 @@ const v50 = async () => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "premio_speso_utente" ON "premio_speso" ("userId")
+  `);
+};
+
+// ──────────────────────────────────────────────────────────────────────────────
+// v51 (9/8) — L'ESITO DI UNA SEGNALAZIONE, E QUALE CONDIZIONE E' MANCATA.
+//
+// I Termini (sez. 23) promettono: «se non accogliamo una segnalazione ti diciamo
+// quale delle tre condizioni manca». Fino a oggi non c'era **niente** con cui
+// mantenerla: una colonna `accettato boolean`, e basta.
+//
+// ⚠️ E `false` voleva dire due cose diverse: «valutata e non accolta» e «nessuno
+// l'ha ancora guardata». Con un valore solo per due stati, dire a una persona
+// che la sua segnalazione e' stata valutata era **impossibile** — non per
+// pigrizia dell'interfaccia, per assenza del dato.
+//
+// `accettato` resta, ed e' ancora la colonna che conta i mesi: non si tocca la
+// logica che vale soldi per rifarle il vestito. `esito` la accompagna e le due
+// si scrivono **sempre insieme**, in una sola UPDATE (`decidiSegnalazione`).
+// ──────────────────────────────────────────────────────────────────────────────
+const v51 = async () => {
+  await db.execute(sql`
+    ALTER TABLE "feedback"
+      ADD COLUMN IF NOT EXISTS "esito" text NOT NULL DEFAULT 'in-attesa'
+  `);
+  await db.execute(sql`
+    ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "condizioneMancante" text
+  `);
+  await db.execute(sql`ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "decisoIl" timestamp`);
+  // ⚠️ LE RIGHE CHE ESISTONO GIA' NON SONO TUTTE «IN ATTESA». Quelle gia'
+  // accettate a mano prima di oggi hanno `accettato = true`: lasciarle in
+  // attesa direbbe a quelle persone che la loro segnalazione non e' ancora
+  // stata guardata, mentre i loro mesi sono gia' contati. Si allinea l'esito a
+  // quello che la colonna dei soldi dice gia'.
+  await db.execute(sql`
+    UPDATE "feedback" SET "esito" = 'accolta'
+    WHERE "accettato" = true AND "esito" <> 'accolta'
   `);
 };
 

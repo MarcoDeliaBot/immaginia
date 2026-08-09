@@ -3410,6 +3410,148 @@ check(
   "la canzone generata diventa la traccia audio, e una prova in browser lo verifica",
 );
 
+// ══ LA CIFRA DEL CONCORRENTE HA UNA FONTE, E DICE DI CHI E' (9/8) ══════════
+// «Altrove 12€/mese» stava sulla landing dal 14 luglio, scritta a mano, e la
+// costante `CANVA` conosceva solo i prezzi ANNUALI: nel repository non c'era
+// una riga da cui quel 12 potesse venire. Riverificata il 9/8 sulla pagina
+// italiana di Canva, la cifra e' **vera** — quindi il difetto non era il
+// numero, erano due cose diverse: non aveva una FONTE, e non diceva la sua
+// UNITA' ne' di CHI fosse («Altrove» accanto a una scheda sullo scontorno si
+// legge come «lo scontorno altrove costa 12 al mese»).
+//
+// ⚠️ La stessa frase viveva in TRE file: la landing e i due prototipi in
+// `design/` da cui e' stata copiata. Correggerne uno solo la fa rientrare alla
+// copia dopo — ed e' il motivo per cui questo cancello li guarda tutti e tre.
+//
+// ⚠️ E la cifra attesa si DERIVA dalla costante, non si riscrive qui: un
+// cancello che ripete il numero a mano e' un secondo posto da tenere allineato,
+// cioe' lo stesso difetto che sta chiudendo.
+{
+  const listinoSrc = read("src/features/prezzi/listino.ts");
+  const trovata = listinoSrc.match(/proMese:\s*([\d_]+)/);
+  const cent = trovata ? Number(trovata[1].replace(/_/g, "")) : Number.NaN;
+  const cifra =
+    cent % 100 === 0 ? String(cent / 100) : (cent / 100).toFixed(2).replace(".", ",");
+  const atteso = `Su Canva serve il Pro: <span class="price-strike">${cifra} €/mese</span>`;
+  const conCifra = [
+    "src/app/(marketing)/_landing.html",
+    "design/v1-opendesign/index.html",
+    "design/v2-fusione/index-canonico.html",
+  ];
+  const senzaFonte = conCifra.filter((f) => !read(f).includes(atteso));
+  check(
+    Number.isFinite(cent) &&
+      senzaFonte.length === 0 &&
+      /canva\.com\/it_it\/prezzi/.test(listinoSrc) &&
+      /riverificat[oe] il 9 agosto 2026/.test(listinoSrc) &&
+      /L'IVA NON E' VERIFICATA/.test(listinoSrc),
+    `la cifra mensile di Canva viene dalla costante e dice di chi e' (${senzaFonte.join(" ") || "tutti e tre allineati"})`,
+  );
+}
+// ⚠️ E LA PERCENTUALE SEGUE IL PREZZO CHE LA TABELLA MOSTRA DAVVERO.
+// `scontoSuCanva()` senza argomenti e' fissa su 79/110 = 28%, ma la riga della
+// tabella mostra `proAnno`, che con la promozione accesa diventa 59: sarebbero
+// usciti «59 €» e «28% in meno» a un centimetro di distanza, quando il vero e'
+// 46. Dormiva solo perche' i pagamenti sono spenti.
+check(
+  /scontoSuCanva\(proAnno \/ 100\)/.test(
+    soloCodice(read("src/app/(marketing)/prezzi/page.tsx")),
+  ),
+  "la percentuale su /prezzi si calcola sul prezzo che la tabella sta mostrando",
+);
+// E su /prova il confronto e' mese contro mese: «7,90 al mese contro 110
+// all'anno» erano due unita' diverse nella stessa frase.
+{
+  const prova = soloCodice(read("src/app/(marketing)/prova/page.tsx"));
+  check(
+    /CANVA_PRO_MESE/.test(prova) &&
+      !/CANVA_PRO_ANNO/.test(prova) &&
+      /scontoSuCanva\(PREZZO_MESE, CANVA_PRO_MESE\)/.test(prova),
+    "/prova confronta mese con mese, e la percentuale parla della stessa unita'",
+  );
+}
+
+// ══ IL CRITERIO DELLE SEGNALAZIONI E' UNO SOLO, E LO APPLICA IL CODICE (9/8) ══
+// Il prodotto ne dichiarava DUE, incompatibili: i Termini (sez. 23) chiedevano
+// tre condizioni verificabili — riproducibile, non gia' nota, su funzione
+// pubblicata — mentre /beta e /premi dicevano «ha prodotto una correzione o e'
+// entrata nella roadmap», che e' una decisione nostra presa dopo. Si
+// escludevano su un caso scritto: /beta metteva fra le cose che CONTANO una
+// richiesta di funzione, che la terza condizione esclude. Chi leggeva la pagina
+// e chi leggeva il contratto riceveva risposte opposte.
+{
+  const segn = read("src/features/premi/segnalazioni.ts");
+  const beta = read("src/app/(marketing)/beta/page.tsx");
+  const premiPag = read("src/app/(dashboard)/premi/premi-client.tsx");
+  const termini = read("src/features/legal/legal-testi.ts");
+  // ⚠️ Non basta che il NOME compaia: un import rimasto in cima sopravvive a
+  // un JSX che ha smesso di usarlo, e il cancello resterebbe verde su una
+  // pagina tornata alle frasi scritte a mano (misurato in collaudo, 9/8).
+  // Si pretende la scorsa dell'elenco, che è il gesto che rende la pagina
+  // davvero derivata dalla fonte.
+  const dallaFonte = (t) => /CONDIZIONI_SEGNALAZIONE\.map\(/.test(soloCodice(t));
+  check(
+    dallaFonte(beta) &&
+      dallaFonte(premiPag) &&
+      dallaFonte(read("src/app/admin/admin-lists.tsx")) &&
+      !/entrata nella roadmap/.test(soloCodice(beta)) &&
+      !/entrata nella roadmap/.test(soloCodice(premiPag)),
+    "le tre condizioni vengono da un file solo, e il criterio vecchio non e' piu' reso",
+  );
+  // ⚠️ E le tre condizioni del CODICE devono restare quelle del CONTRATTO. Se
+  // qualcuno riscrive le une senza le altre torna il disallineamento, che e'
+  // esattamente il difetto chiuso oggi — e stavolta con l'aggravante che le
+  // pagine sembrerebbero derivate da una fonte unica.
+  check(
+    /riusciamo a riprodurre seguendo i passi/.test(termini) &&
+      /non è già stata segnalata da altri né già nota/.test(termini) &&
+      /riguarda una funzione pubblicata del servizio/.test(termini) &&
+      /riproducibile/.test(segn) &&
+      /nuova/.test(segn) &&
+      /pubblicata/.test(segn),
+    "le tre condizioni del codice sono ancora quelle scritte nei Termini",
+  );
+}
+// ⚠️ LA PROMESSA «TI DICIAMO QUALE DELLE TRE MANCA» HA UN'IMPLEMENTAZIONE.
+// Era scritta nei Termini dall'8/8 e non esisteva niente con cui mantenerla:
+// una colonna booleana, dove `false` voleva dire tanto «valutata e non accolta»
+// quanto «nessuno l'ha ancora guardata». Pubblicare condizioni oggettive senza
+// il meccanismo sarebbe stato peggio del criterio discrezionale di prima: una
+// promessa esplicita non mantenuta.
+{
+  const dati = read("src/lib/server/admin-feedback.ts");
+  // ⚠️ La rotta è uscita da `admin.ts` il 9/8 — il budget di qualità l'ha
+  // imposto — e questo cancello è diventato rosso subito, che è la sua ragione
+  // di esistere. Adesso guarda tutte e due le metà: il sotto-applicativo che
+  // dichiara la rotta E il montaggio che le dà il suo indirizzo. Controllare
+  // solo la prima lascerebbe passare un modulo scritto e mai montato, cioè un
+  // pulsante che risponde 404.
+  const rotta = read("src/app/api/[[...route]]/admin-feedback-rotte.ts");
+  const montaggio = read("src/app/api/[[...route]]/admin.ts");
+  check(
+    /const v51 = async/.test(migrazioni) &&
+      /await v51\(\);/.test(migrazioni) &&
+      /"feedback\.esito",/.test(migrazioni) &&
+      /export const decidiSegnalazione/.test(dati) &&
+      /"\/:id\/decidi"/.test(soloCodice(rotta)) &&
+      /\.route\("\/feedback", feedbackRoutes\)/.test(soloCodice(montaggio)) &&
+      /esito === "non-accolta" && !condizione/.test(soloCodice(rotta)) &&
+      read("src/app/admin/admin-lists.tsx").includes('data-testid="feedback-non-accolgo"') &&
+      read("src/app/(dashboard)/premi/premi-client.tsx").includes(
+        'data-testid="premi-mie-segnalazioni"',
+      ),
+    "un rifiuto porta il motivo, la rotta lo pretende, e chi ha scritto lo vede",
+  );
+  // ⚠️ E LE DUE COLONNE SI SCRIVONO INSIEME. `accettato` conta i mesi, `esito`
+  // e' quello che la persona legge: due UPDATE separate prima o poi divergono,
+  // e il giorno in cui divergono qualcuno legge «accolta» e non vede i mesi.
+  check(
+    (soloCodice(dati).match(/UPDATE "feedback"\s+SET "accettato"/g) ?? []).length === 1 &&
+      /segnaAccettata = async[\s\S]{0,200}decidiSegnalazione\(/.test(soloCodice(dati)),
+    "nessuno scrive `accettato` senza scrivere anche l'esito",
+  );
+}
+
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
 // su ogni riga non la crede nessuno.
 check(
@@ -3843,6 +3985,11 @@ const CODA_CANONICA = [
   // «Miei» a ospitare per sempre una voce su cui non posso muovere un dito.
   { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
+  // 10/8, chiesta da Marco: le icone tecniche. `pubblica: null` a ragion veduta —
+  // la roadmap pubblica racconta cio' che e' USCITO, e questa non e' uscita: metterla
+  // la' sarebbe promettere una cosa che non c'e', che e' il difetto che questo
+  // progetto si e' dato da correggere.
+  { voce: 104, nome: "le icone tecniche per i diagrammi", stato: "Le icone tecniche per i diagrammi", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

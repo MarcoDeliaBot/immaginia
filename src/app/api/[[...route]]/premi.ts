@@ -86,6 +86,29 @@ const app = new Hono()
       },
     });
   })
+  // ── LE MIE SEGNALAZIONI, COL LORO ESITO (9/8) ─────────────────────────────
+  // I Termini (sez. 23) promettono che se non accogliamo una segnalazione
+  // diciamo **quale delle tre condizioni manca**. Fino a oggi non c'era nessuna
+  // superficie dove dirlo: la pagina Premi mostrava soltanto un numero
+  // («2 segnalazioni accettate»), e chi ne aveva mandate cinque non poteva
+  // sapere quali fossero le due contate ne' perche' le altre no.
+  //
+  // ⚠️ Il filtro e' su `userId`, non sull'email: nel modulo l'email e'
+  // facoltativa e chiunque puo' scriverne una qualunque. Legarla all'account e'
+  // l'unica forma in cui nessuno legge le segnalazioni di un altro.
+  .get("/segnalazioni", verifyAuth(), async (c) => {
+    const me = chi(c);
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      const { segnalazioniDi } = await import("@/lib/server/admin-feedback");
+      return c.json({ data: await segnalazioniDi(me) });
+    } catch {
+      // La tabella o le colonne non ci sono ancora (v51 non eseguita): un
+      // elenco vuoto e' meglio di una pagina che non si apre, e la pagina dice
+      // gia' cosa fare quando non c'e' niente.
+      return c.json({ data: [] });
+    }
+  })
   .post(
     "/usa",
     verifyAuth(),

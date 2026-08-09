@@ -92,6 +92,19 @@ check(
   "it_it: l'attributo di servizio non resta sui link",
 );
 
+// ── ⚠️ LA CIFRA DEL CONCORRENTE DICE DI CHI E' (9/8) ────────────────────────
+// «Altrove 12€/mese» era vera — Canva Pro mensile in Italia costa esattamente
+// 12 € — ma era scritta a mano, senza fonte nel codice, e «Altrove» accanto a
+// una scheda sullo scontorno si legge come «lo scontorno altrove costa 12 al
+// mese». Adesso nomina Canva e il suo piano. Si misura sul testo RESO: nel
+// sorgente la stessa frase vive anche nei due prototipi in `design/`.
+const testoIt = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+check(
+  /Su Canva serve il Pro: ?12 ?€\/mese/.test(testoIt),
+  "it_it: la cifra di Canva dice di quale piano parla e in quale unita'",
+);
+check(!/Altrove 12/.test(testoIt), "it_it: e non c'e' piu' la versione senza padrone");
+
 await browser.close();
 if (failures.length) {
   console.error(`Editoriale lingue: ${failures.length} rosse\n- ${failures.join("\n- ")}`);

@@ -18,6 +18,8 @@ console.log("— A) pannello /admin —");
 {
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
   const GOOD = "imm-setup-2026";
+  /** Il corpo dell'ultima decisione mandata dal pannello, per poterlo leggere. */
+  let decisione = null;
   await page.route("**/api/admin/**", (route) => {
     const url = new URL(route.request().url());
     // La chiave viaggia nell'INTESTAZIONE, non nella URL. Questo mock leggeva
@@ -39,6 +41,20 @@ console.log("— A) pannello /admin —");
         { id: "a1", userId: "u123456789", action: "export.png", targetId: null, meta: null, createdAt: "2026-07-19T10:05:00Z" },
         { id: "a2", userId: "u987654321", action: "project.create", targetId: "p1", meta: "Nuovo design", createdAt: "2026-07-19T09:00:00Z" },
       ] }) });
+    // ── ⚠️ LA DECISIONE SU UNA SEGNALAZIONE (9/8) ────────────────────────────
+    // Si registra il CORPO, perche' e' li' che vive la promessa dei Termini:
+    // «se non accogliamo una segnalazione ti diciamo quale delle tre condizioni
+    // manca». Una prova che controllasse solo lo stato 200 sarebbe verde anche
+    // con un rifiuto in bianco — che e' esattamente cio' che il contratto
+    // esclude.
+    if (url.pathname.endsWith("/decidi")) {
+      decisione = route.request().postDataJSON();
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ ok: true }),
+      });
+    }
     return route.continue();
   });
 
@@ -71,6 +87,41 @@ console.log("— A) pannello /admin —");
     await page.locator('[data-testid="admin-feedback-list"]').isVisible(),
     "e la lista feedback si VEDE davvero, non è solo nel DOM",
   );
+  // ── ⚠️ IL GESTO CHE VALE I MESI, PROVATO PER LA PRIMA VOLTA (9/8) ─────────
+  // `feedback-toggle-accetta` esiste dal 30 luglio e **nessuna suite lo aveva
+  // mai premuto**: il gesto che decide se una persona riceve tre o dodici mesi
+  // di Pro non era coperto da niente. E il rifiuto col motivo, nato oggi, e' la
+  // meta' che i Termini promettono da due giorni senza che il codice potesse
+  // mantenerla.
+  const primo = page.locator('[data-testid="feedback-item"]').first();
+  await primo.locator('[data-testid="feedback-condizione"]').selectOption("pubblicata");
+  await primo.locator('[data-testid="feedback-non-accolgo"]').click();
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="feedback-item"]')
+        ?.getAttribute("data-esito") === "non-accolta",
+    { timeout: 8000 },
+  );
+  check(
+    decisione?.esito === "non-accolta" && decisione?.condizione === "pubblicata",
+    `il rifiuto parte col motivo dentro (${JSON.stringify(decisione)})`,
+  );
+  check(
+    (await primo.locator('[data-testid="feedback-esito"]').innerText()).includes(
+      "Non accolta",
+    ),
+    "e la riga lo dice a chi amministra, invece di tornare com'era",
+  );
+  // ⚠️ Senza una condizione scelta NON deve partire niente: la rotta risponde
+  // 400, ma un pulsante che manda una richiesta destinata a fallire fa credere
+  // di aver risposto a qualcuno. Si riparte da una riga pulita.
+  decisione = null;
+  const secondo = page.locator('[data-testid="feedback-item"]').nth(1);
+  await secondo.locator('[data-testid="feedback-non-accolgo"]').click();
+  await page.waitForTimeout(400);
+  check(decisione === null, `senza motivo non parte nessun rifiuto (${JSON.stringify(decisione)})`);
+
   await apriBlocco(page, "admin-activity", 8000);
   const actTxt = await page.textContent('[data-testid="admin-activity-list"]');
   check(actTxt.includes("export.png") && actTxt.includes("project.create"), "attività globale con azioni");

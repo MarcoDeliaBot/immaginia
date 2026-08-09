@@ -4,7 +4,7 @@ import { EventoPagina } from "@/features/marketing/evento-pagina";
 import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
 
-import { CANVA_PRO_ANNO, PREZZO_MESE, euro, scontoSuCanva } from "@/features/prezzi/prezzi";
+import { CANVA_PRO_MESE, PREZZO_MESE, euro, scontoSuCanva } from "@/features/prezzi/prezzi";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA PAGINA DOVE ATTERRANO GLI ANNUNCI (30/7 — punto 2).
@@ -28,7 +28,12 @@ import { CANVA_PRO_ANNO, PREZZO_MESE, euro, scontoSuCanva } from "@/features/pre
 // ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
   title: "L'editor grafico che non ti fa pagare per togliere uno sfondo",
-  description: `Immaginia è gratis: editor completo, template, font, rimozione sfondo e Brand Kit. Il Pro costa ${euro(PREZZO_MESE)} € al mese, il ${scontoSuCanva()}% meno di Canva.`,
+  // ⚠️ LA PERCENTUALE DEVE PARLARE DELLA STESSA UNITÀ DEL PREZZO ACCANTO (9/8).
+  // Diceva «costa 7,90 € al mese, il 28% meno di Canva»: quel 28 nasce dalla
+  // coppia ANNUALE 79/110, e appiccicato a un prezzo mensile era un confronto
+  // fra due unità diverse dentro la stessa frase. Mese contro mese fa 34% —
+  // più alto, e vero.
+  description: `Immaginia è gratis: editor completo, template, font, rimozione sfondo e Brand Kit. Il Pro costa ${euro(PREZZO_MESE)} € al mese, il ${scontoSuCanva(PREZZO_MESE, CANVA_PRO_MESE)}% meno di Canva.`,
   alternates: { canonical: "https://www.immaginia.com/prova" },
   // Una landing pubblicitaria non deve competere nei risultati di ricerca con
   // la home e con /prezzi: sono la stessa offerta detta in tre modi, e Google
@@ -71,8 +76,8 @@ export default function ProvaPage() {
         </Link>
         <p className="mt-3 text-[14.5px] text-slate-500">
           Nessuna carta, nessuna prova a tempo. Se poi ti serve il Pro costa{" "}
-          {euro(PREZZO_MESE)} € al mese — contro i {CANVA_PRO_ANNO} € l&apos;anno
-          di Canva Pro.
+          {euro(PREZZO_MESE)} € al mese — contro i {CANVA_PRO_MESE} € al mese di
+          Canva Pro.
         </p>
       </div>
 

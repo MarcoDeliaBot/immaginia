@@ -60,8 +60,15 @@ export type InnescoRaccolta = "cron" | "pannello" | "prova";
 
 export interface EsitoRaccolta {
   ok: boolean;
-  /** Perche' non ha girato, quando non ha girato. */
-  motivo?: "gia-in-corso" | "storage-assente" | "budget-finito";
+  /**
+   * Perche' non ha girato — oppure perche' si e' fermata a meta'.
+   *
+   * ⚠️ `tempo-scaduto` non vuol dire «fallita»: vuol dire che il lavoro fatto
+   * e' scritto e il resto aspetta la corsa dopo. Un troncamento silenzioso si
+   * legge come «ho finito», ed e' il modo in cui una coda cresce senza che
+   * nessuno se ne accorga.
+   */
+  motivo?: "gia-in-corso" | "storage-assente" | "budget-finito" | "tempo-scaduto";
   guardate: number;
   confermate: number;
   annullate: number;
@@ -84,6 +91,29 @@ const VUOTO = {
  * seconda partirebbe accanto.
  */
 const MINUTI_PRIMA_DI_DARLA_PER_MORTA = 15;
+
+/**
+ * ⚠️ IL TEMPO DELLA CORSA, E PERCHE' E' NATO INSIEME ALLE DUE CODE (10/8).
+ *
+ * Separare il lavoro gratis da quello a pagamento ha tolto uno stallo e ne ha
+ * creato un altro, piu' banale: prima il tetto per corsa era `MASSIME_PER_CORSA`
+ * operazioni **in tutto**, adesso possono essere fino a duecento annullamenti
+ * **piu'** duecento HEAD. E ogni annullamento e' una transazione a se', con un
+ * `SELECT ... FOR UPDATE` sulla riga globale: quattro o cinque viaggi verso
+ * Neon. La rotta del cron ha `maxDuration = 60`, e il commento che ci sta
+ * accanto dice gia' che «duecento prenotazioni con una HEAD ciascuna non stanno
+ * in dieci secondi».
+ *
+ * Senza una scadenza la corsa verrebbe **uccisa a meta'**: il lavoro gia' fatto
+ * resta (ogni annullamento chiude la sua transazione da se'), ma il ciclo a
+ * pagamento non partirebbe mai e il record della corsa resterebbe aperto fino
+ * allo sblocco dei quindici minuti.
+ *
+ * ⚠️ Il margine e' largo di proposito: dentro i 60 secondi ci stanno anche
+ * l'avvio della funzione, l'ultima operazione gia' partita e la chiusura del
+ * posto, che deve riuscire in ogni caso.
+ */
+const MILLISECONDI_PER_CORSA = 40_000;
 
 // ── LA CLAUSOLA DELLA CORSA ────────────────────────────────────────────────
 
@@ -254,6 +284,10 @@ export const raccogli = async (innesco: InnescoRaccolta): Promise<EsitoRaccolta>
   if (!idCorsa) return { ok: false, motivo: "gia-in-corso", ...VUOTO };
 
   const esito: EsitoRaccolta = { ok: true, ...VUOTO };
+  // ⚠️ La scadenza si fissa QUI, non dentro i cicli: un `Date.now()` letto a
+  // ogni giro misurerebbe il tempo dall'inizio del giro, non della corsa.
+  const finePrevista = Date.now() + MILLISECONDI_PER_CORSA;
+  const scaduto = () => Date.now() >= finePrevista;
   try {
     const tx = await getDbTx();
     const b = rowsOf(
@@ -275,6 +309,10 @@ export const raccogli = async (innesco: InnescoRaccolta): Promise<EsitoRaccolta>
     //    nessuna ragione perche' un contatore pieno lo impedisca — ed e'
     //    l'unico lavoro che libera byte in automatico.
     for (const c of await daLiberareGratis(MASSIME_PER_CORSA)) {
+      if (scaduto()) {
+        esito.motivo = "tempo-scaduto";
+        return esito;
+      }
       await annulla(c.id);
       esito.annullate += 1;
       esito.guardate += 1;
@@ -298,6 +336,10 @@ export const raccogli = async (innesco: InnescoRaccolta): Promise<EsitoRaccolta>
     }
 
     for (const c of candidate.slice(0, quante)) {
+      if (scaduto()) {
+        esito.motivo = "tempo-scaduto";
+        return esito;
+      }
       let trovato: { peso: number; sha256: string | null } | null = null;
       let raggiungibile = true;
       try {

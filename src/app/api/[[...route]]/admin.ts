@@ -22,11 +22,7 @@ import { zValidator } from "@hono/zod-validator";
 import bcrypt from "bcryptjs";
 
 import { db } from "@/db/drizzle";
-import {
-  leggiFeedback,
-  segnaAccettata,
-  segnaLetto,
-} from "@/lib/server/admin-feedback";
+import feedbackRoutes from "./admin-feedback-rotte";
 import {
   activityLog,
   feedback,
@@ -362,65 +358,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     return c.json({ ok: true, ...(await conteggiAdmin()) });
   })
-  .get("/feedback", async (c) => {
-    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-    try {
-      return c.json({ ok: true, data: await leggiFeedback() });
-    } catch {
-      // fallback pre-migrazione: stessa risposta di prima, senza le colonne
-      try {
-        const data = await db
-          .select()
-          .from(feedback)
-          .orderBy(desc(feedback.createdAt))
-          .limit(200);
-        return c.json({ ok: true, data });
-      } catch (e) {
-        return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
-      }
-    }
-  })
-  // segna un feedback come LETTO (?on=0 per riportarlo «da leggere»).
-  // Volutamente senza body JSON: immune per costruzione al bug
-  // «getAuthUser dopo zValidator(json)» bonificato il 22/7.
-  .post(
-    "/feedback/:id/read",
-    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
-    async (c) => {
-      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-      const { id } = c.req.valid("param");
-      const on = c.req.query("on") !== "0";
-      try {
-        if (!(await segnaLetto(id, on))) return c.json({ error: "not-found" }, 404);
-        return c.json({ ok: true, id, read: on });
-      } catch (e) {
-        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
-      }
-    },
-  )
-  // ── ACCETTARE UNA SEGNALAZIONE (30/7, punto 2) ────────────────────────────
-  // La scala dei beta tester (2 accettate → 3 mesi, 5 → 12) conta le
-  // segnalazioni ACCETTATE, non quelle mandate. Senza un posto dove accettarle,
-  // quel numero resta zero per tutti e la scala e' una promessa che non paga
-  // mai — cioe' peggio che non averla.
-  //
-  // «Accettata» non e' «letta»: leggere e' un gesto di archiviazione, accettare
-  // e' un giudizio che vale dei soldi. Due pulsanti diversi, apposta.
-  .post(
-    "/feedback/:id/accetta",
-    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
-    async (c) => {
-      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-      const { id } = c.req.valid("param");
-      const on = c.req.query("on") !== "0";
-      try {
-        if (!(await segnaAccettata(id, on))) return c.json({ error: "not-found" }, 404);
-        return c.json({ ok: true, id, accettato: on });
-      } catch (e) {
-        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
-      }
-    },
-  )
+  .route("/feedback", feedbackRoutes)
   .get("/activity", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {

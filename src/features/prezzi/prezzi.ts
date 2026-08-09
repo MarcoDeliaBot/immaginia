@@ -75,7 +75,9 @@ export const PREZZO_PROMO_ANNO = LISTINO.pro.primi500.annuale / 100;
 
 /** Canva, listino italiano. */
 export const CANVA_PRO_ANNO = CANVA.proAnno / 100;
+export const CANVA_PRO_MESE = CANVA.proMese / 100;
 export const CANVA_BUSINESS_ANNO = CANVA.businessAnno / 100;
+export const CANVA_BUSINESS_MESE = CANVA.businessMese / 100;
 
 /** `7,90` — mai `7.9`: in italiano il separatore decimale è la virgola. */
 export const euro = (v: number): string => euroDaCentesimi(Math.round(v * 100));

@@ -239,7 +239,8 @@ const AdminPage = () => {
   // del progetto e' che una funzione nuova non alza il limite — paga il suo
   // posto. Estratti insieme perche' condividono lo stesso ripristino
   // ottimistico: uno solo avrebbe lasciato meta' logica di qua.
-  const { toggleFeedbackRead, toggleFeedbackAccetta } = useFeedbackActions(key, setRows);
+  const { toggleFeedbackRead, toggleFeedbackAccetta, decidiFeedback } =
+    useFeedbackActions(key, setRows);
 
   // ── CREA UTENTE: replica il sign-up ma lato admin (bcrypt lato server) ──
   const createUser = useCallback(async () => {
@@ -640,6 +641,7 @@ const AdminPage = () => {
             rows={rows}
             toggleFeedbackRead={toggleFeedbackRead}
             toggleFeedbackAccetta={toggleFeedbackAccetta}
+            decidiFeedback={decidiFeedback}
           />
         )}
 

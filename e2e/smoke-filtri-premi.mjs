@@ -226,6 +226,50 @@ try {
   check(!/mesi l.anno/.test(testo), "il tetto non è più dichiarato annuale");
   check(/12 mesi in tutto/.test(testo), "e si dice che sono 12 in tutto");
 
+  // ── ⚠️ IL CRITERIO E' QUELLO DEL CONTRATTO (9/8) ──────────────────────────
+  // La pagina diceva «ha prodotto una correzione o e' entrata nella roadmap»:
+  // due cose che decidiamo noi, dopo. I Termini (sez. 23) dichiarano tre
+  // condizioni verificabili — ed e' il documento che il cliente accetta.
+  const condizioni = (await pg.locator('[data-testid="premi-condizioni"]').innerText())
+    .replace(/\s+/g, " ");
+  check(
+    (condizioni.match(/—/g) ?? []).length === 3,
+    `le tre condizioni sono elencate una per una (${(condizioni.match(/—/g) ?? []).length})`,
+  );
+  check(
+    !/entrata nella roadmap/i.test(condizioni),
+    "e il criterio vecchio, quello che decidevamo noi, non c'e' piu'",
+  );
+
+  // ── ⚠️ E OGNUNO VEDE L'ESITO DELLE SUE (9/8) ─────────────────────────────
+  // E' la promessa dei Termini messa in pratica: «se non accogliamo una
+  // segnalazione ti diciamo quale delle tre condizioni manca». Prima c'era solo
+  // un numero, e chi ne aveva mandate cinque non sapeva quali due contassero.
+  await pg.route("**/api/premi/segnalazioni", json({
+    data: [
+      { id: "f1", estratto: "Il pulsante Salva non fa niente", quando: "2026-08-01",
+        esito: "accolta", condizioneMancante: null },
+      { id: "f2", estratto: "Vorrei un tema scuro", quando: "2026-08-02",
+        esito: "non-accolta", condizioneMancante: "pubblicata" },
+      { id: "f3", estratto: "Su telefono il testo esce", quando: "2026-08-03",
+        esito: "in-attesa", condizioneMancante: null },
+    ],
+  }));
+  await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="premi-mie-segnalazioni"]', { timeout: 30_000 });
+  const righe = pg.locator('[data-testid="premi-mia-segnalazione"]');
+  check((await righe.count()) === 3, `si vedono tutte e tre le segnalazioni (${await righe.count()})`);
+  const rifiutata = (await righe.nth(1).innerText()).replace(/\s+/g, " ");
+  check(
+    /Non accolta/.test(rifiutata) && /non abbiamo ancora pubblicato/.test(rifiutata),
+    `il rifiuto dice QUALE condizione manca: «${rifiutata.slice(-70)}»`,
+  );
+  check(
+    (await righe.nth(0).getAttribute("data-esito")) === "accolta" &&
+      (await righe.nth(2).getAttribute("data-esito")) === "in-attesa",
+    "e «in attesa» è distinto da «non accolta», che prima era lo stesso valore",
+  );
+
   check(errori.length === 0, `nessun errore JS sui premi (${errori.length})`);
 } finally {
   await browser.close();
