@@ -16,6 +16,7 @@
 import { Hono, type Context } from "hono";
 
 import { allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
+import { prenotaElenco } from "@/lib/server/storage-guard";
 import { runOffloadSweep } from "@/lib/server/offload-sweep";
 import { sql } from "drizzle-orm";
 
@@ -39,6 +40,10 @@ const rimetti = async (c: Ctx, scrivi: boolean) => {
   if (!storage.isConfigured() || !storage.list) {
     return c.json({ ok: false, motivo: "storage-assente" });
   }
+  // ⚠️ Un elenco su R2 e' una operazione Class A, la classe scarsa (9/8).
+  // Fino a stasera non la contava nessuno, e questa rotta ha `no-store`: ogni
+  // ricarica del pannello ne spendeva un'altra, invisibile al tetto.
+  await prenotaElenco("sistema");
   const chiavi = await storage.list(`assets/${projectId}/`, 200);
   return c.json(
     await rimettiImmagini(projectId, chiavi, (k) => storage.publicUrl(k), scrivi),
@@ -281,6 +286,8 @@ const app = new Hono<{ Variables: AdminVariables }>()
         file: [],
       });
     }
+    // ⚠️ Anche questo e' Class A, e fino a stasera non lo contava nessuno.
+    await prenotaElenco("sistema");
     const chiavi = await storage.list(`assets/${projectId}/`, 200);
     return c.json({
       ok: true,

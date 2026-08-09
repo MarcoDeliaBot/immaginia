@@ -466,3 +466,50 @@ test("i due percorsi usano la STESSA funzione per il checksum", () => {
   assert.doesNotMatch(senzaCommenti(sweep), /createHash/,
     "la bonifica calcola il checksum per conto suo invece di usare la funzione comune");
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LE QUATTRO CHIAMATE CHE NON CONTAVA NESSUNO (9/8)
+//
+// Due elenchi della manutenzione — su R2 sono Class A, la classe scarsa: un
+// milione al mese contro dieci — e le due riletture delle sonde. La scrittura
+// delle sonde passava gia' da `scriviSonda`, la rilettura no: meta' operazione
+// contata e meta' no.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("ogni elenco su R2 passa dal contatore Class A", () => {
+  const rotte = leggi("../src/app/api/[[...route]]/maintenance.ts");
+  const elenchi = (rotte.match(/storage\.list\(/g) ?? []).length;
+  const prenotazioni = (rotte.match(/prenotaElenco\("sistema"\)/g) ?? []).length;
+  assert.ok(elenchi > 0, "gli elenchi non ci sono piu'");
+  assert.equal(prenotazioni, elenchi,
+    "ci sono piu' elenchi che prenotazioni: qualcuno non e' contato");
+});
+
+test("la prenotazione dell'elenco viene PRIMA della chiamata", () => {
+  const rotte = leggi("../src/app/api/[[...route]]/maintenance.ts");
+  for (const m of rotte.matchAll(/storage\.list\(/g)) {
+    const prima = rotte.slice(Math.max(0, (m.index ?? 0) - 300), m.index);
+    assert.match(prima, /prenotaElenco\("sistema"\)/,
+      "un elenco parte senza essere stato prenotato");
+  }
+});
+
+test("il rifiuto dell'elenco e' della classe giusta", () => {
+  // ⚠️ Class A, non Class B: sono due budget diversi e confonderli renderebbe
+  // il messaggio inutile per chi lo legge nel pannello.
+  const i = GUARDIA.indexOf("export const prenotaElenco");
+  const corpo = GUARDIA.slice(i, GUARDIA.indexOf("\n};", i));
+  assert.match(corpo, /"class_a_periodo" \+ 1 <= \$\{tettoClassA\(chi\)\}/);
+  assert.match(corpo, /new StorageBloccato\("classA"/);
+});
+
+test("anche le RILETTURE delle sonde si contano", () => {
+  // La scrittura passava gia' da `scriviSonda`: meta' operazione contata e
+  // meta' no e' peggio di niente, perche' il numero sembra completo.
+  for (const f of ["../src/lib/server/storage-health.ts", "../src/lib/storage/selftest.ts"]) {
+    const testo = leggi(f);
+    const i = testo.indexOf("storage.get(");
+    const prima = testo.slice(Math.max(0, i - 400), i);
+    assert.match(prima, /prenotaLettura\("sistema"\)/, `${f}: rilettura non contata`);
+  }
+});

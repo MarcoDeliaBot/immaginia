@@ -97,6 +97,11 @@ export const diagnosticaStorage = async (): Promise<Record<string, unknown>> => 
     const { scriviSonda } = await import("@/lib/server/storage-guard");
     await scriviSonda(key, payload);
     steps.put = `ok (${Date.now() - t0}ms)`;
+    // ⚠️ La rilettura e' una Class B, e fino a stasera non la contava
+    // nessuno: la scrittura passava da `scriviSonda` e questa no — meta'
+    // operazione contata e meta' no.
+    const { prenotaLettura } = await import("@/lib/server/storage-guard");
+    await prenotaLettura("sistema");
     const got = await storage.get(key);
     const text = got ? Buffer.from(got).toString("utf8") : null;
     steps.get = !got

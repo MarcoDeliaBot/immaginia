@@ -172,6 +172,10 @@ export const runStorageSelfTest = async (): Promise<{
   }
 
   try {
+    // ⚠️ Anche questa rilettura e' una Class B e va contata: la scrittura
+    // accanto passa gia' da `scriviSonda`.
+    const { prenotaLettura } = await import("@/lib/server/storage-guard");
+    await prenotaLettura("sistema");
     const letto = await storage.get(CHIAVE_PROVA);
     const testo = letto ? new TextDecoder().decode(letto) : null;
     if (testo !== atteso) return esito("riletto-diverso");

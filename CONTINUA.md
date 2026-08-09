@@ -24,6 +24,31 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantunesimo blocco) - quattro chiamate a R2 che non contava nessuno
+
+Marco: «fai la 8». Ottavo dei rilievi.
+
+**Due elenchi della manutenzione** — su R2 sono **Class A**, la classe scarsa:
+un milione al mese contro dieci — e **due riletture delle sonde**, che sono
+Class B.
+
+⚠️ Le rotte degli elenchi hanno `Cache-Control: no-store`, quindi **ogni
+ricarica del pannello ne spendeva un'altra**, invisibile. Il tetto dichiarava
+di sorvegliare la Class A e ne vedeva solo le scritture.
+
+⚠️ E le sonde erano contate **a meta'**: la scrittura passava gia' da
+`scriviSonda`, la rilettura no. Meta' operazione contata e meta' no e' peggio
+di zero, perche' il numero **sembra completo**.
+
+Adesso c'e' `prenotaElenco`, accanto a `prenotaLettura`: stessa forma, stesso
+rifiuto quando il tetto e' pieno — un contatore muto non e' un permesso. E le
+due riletture passano da `prenotaLettura("sistema")`.
+
+**Verifiche**: typecheck pulito · 2.401 unitari verdi (4 nuovi) · build 0 ·
+cancello roadmap verde. Una prova **conta** gli elenchi e le prenotazioni e
+pretende che siano lo stesso numero: togliendone una, due prove diventano
+rosse.
+
 ## 9 agosto 2026 (quarantesimo blocco) - lo stesso file salvato due volte con due nomi
 
 Marco: «se non e' stata fatta fai la 7… prima di procedere, fai una verifica se

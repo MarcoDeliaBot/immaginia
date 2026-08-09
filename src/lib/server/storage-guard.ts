@@ -712,6 +712,36 @@ export const scriviSonda = async (
   await getStorage().put(chiave, testo, { contentType, cacheControl: "no-store" });
 };
 
+/**
+ * Prenota una operazione **Class A** che non e' una scrittura: un ELENCO.
+ *
+ * ⚠️ ESISTE PERCHE' QUATTRO CHIAMATE NON TOCCAVANO NESSUN CONTATORE (9/8).
+ * Due elenchi della manutenzione — che su R2 sono **Class A**, la classe
+ * scarsa: un milione al mese contro dieci — e le due letture delle sonde. La
+ * scrittura delle sonde passava gia' da `scriviSonda`, la rilettura no: meta'
+ * di un'operazione contata e meta' no.
+ *
+ * ⚠️ Non e' una svista da poco: un pannello ricaricato venti volte sono venti
+ * elenchi, e la rotta ha `Cache-Control: no-store` — quindi ogni ricarica ne
+ * spende un altro. Il tetto dichiarava di sorvegliare la Class A e ne vedeva
+ * solo le scritture.
+ *
+ * ⚠️ Se il tetto e' pieno **rifiuta**, come per le letture: un contatore muto
+ * non e' un permesso.
+ */
+export const prenotaElenco = async (chi: Richiedente = "sistema"): Promise<void> => {
+  await allineaPeriodo();
+  const r = await db.execute(sql`
+    UPDATE "storage_budget"
+       SET "class_a_periodo" = "class_a_periodo" + 1
+     WHERE "id" = 'globale' AND "class_a_periodo" + 1 <= ${tettoClassA(chi)}
+    RETURNING "id"
+  `);
+  if (rowsOf(r).length === 0) {
+    throw new StorageBloccato("classA", "Gli elenchi sono temporaneamente sospesi.");
+  }
+};
+
 // ── CLASS B: le letture ────────────────────────────────────────────────────
 
 /**
