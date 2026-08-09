@@ -24,6 +24,60 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventinovesimo blocco) - la visura chiude l'art. 2250, e porta un dato che nessuno aveva chiesto
+
+*(Marco ha confermato la migrazione — «67 voci applicate», con
+`consenso_ordine.lingua` fra le pastiglie — e ha allegato cinque documenti
+della societa'. Fra questi la visura camerale, che gli avevo chiesto tre volte.)*
+
+### I due dati che mancavano, e il terzo
+
+Dal documento n. **T 424459126** del Registro Imprese di Roma (12/02/2021):
+
+· **numero REA: RM-1629213** — art. 2250 comma 1;
+· **capitale sociale: 1.000,00 €**, deliberato, sottoscritto e **interamente
+  versato** — art. 2250 comma 2.
+
+⚠️ **E un terzo che non avevo chiesto perche' non sapevo che ci fosse**: la
+societa' e' **unipersonale**, ha un **socio unico**. L'art. 2250 **comma 4**
+pretende che lo si dica «negli atti e nella corrispondenza», e non lo diceva
+nessuna delle nostre superfici. E' la ragione per cui una visura si legge invece
+di chiedere due campi: il dato che manca e' quello che non sai di cercare.
+
+Tutti e tre stanno adesso in `features/legal/societa.ts`, nella riga unica che
+firma i Termini e la conferma d'ordine, in italiano e in inglese.
+
+### Il collaudo ha trovato un buco nel mio cancello
+
+Il primo cancello cercava «REA», «socio unico» e «interamente versato» dentro
+`legal-testi.ts`. Reintroducendo il difetto — REA tolto dalla frase **italiana**
+— e' rimasto **verde**: il file contiene tutte e due le lingue, e la parola la
+trovava nella frase inglese. Un controllo che concatena due lingue non sa dire
+quale delle due ha perso un pezzo. Adesso ritaglia le due frasi «chi siamo» e le
+guarda separatamente: quattro difetti reintrodotti, quattro rossi.
+
+### Quello che NON ho fatto, e va deciso
+
+⚠️ **Il numero di partita IVA non e' nel pie' di pagina del sito.** Misurato:
+compare solo in `legal-testi.ts` (cioe' su `/termini` e `/privacy`) e nel
+vecchio `_landing.html`. Su ogni altra pagina pubblica ci si arriva col
+collegamento ai Termini, e per l'art. 7 del decreto sul commercio elettronico
+«facilmente e permanentemente accessibile» un collegamento nel pie' di pagina
+di solito basta. Ma la prassi italiana e' scriverlo in chiaro nel pie' di
+pagina, e toccare il telaio di tutte le pagine pubbliche e' una decisione di
+Marco, non mia.
+
+⚠️ **Il capitale viene da un documento del 2021.** Per una S.r.l.s. cambiarlo
+richiede un atto e comparirebbe in una visura nuova, ma «quasi certamente» su
+una cifra pubblicata in un contratto si scrive invece di nasconderlo — sta nel
+commento sopra il dato. Il verbale di bilancio 2023 e' una **scansione senza
+testo**, quindi da qui non si legge.
+
+⚠️ **`Web_Agency_avv_irreg_nuovo.pdf` non l'ho aperto**: e' un avviso di
+irregolarita' fiscale, non un documento di identificazione della societa'. Non
+serviva a questo lavoro e non e' roba su cui mettere il naso senza che qualcuno
+lo chieda.
+
 ## 9 agosto 2026 (ventottesimo blocco) - il riquadro verde era rosa, e diceva «verificate» senza verificare niente
 
 *(Marco ha mandato una schermata: «ho eseguito la migrazione». Nessuna domanda,
