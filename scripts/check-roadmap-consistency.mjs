@@ -2839,6 +2839,7 @@ check(
 
 // ══ VOCE 88 (8/8) — la quota AI cambia col piano, e si vede ════════════════
 const rotteAi = read("src/app/api/[[...route]]/ai.ts");
+const rotteAdmin = read("src/app/api/[[...route]]/admin.ts");
 const quotaPura = read("src/features/ai/quota.ts");
 // ⚠️ IL BLOCCO E LA BARRA LEGGONO LA STESSA FUNZIONE.
 // Se facessero due conti diversi, il giorno in cui divergono la barra dice «te
@@ -2897,6 +2898,65 @@ check(
     /operazioni al mese/.test(testoPrezzi) &&
     read("tests/prezzi-verita.test.ts").includes("quotaMensile"),
   "il piano gratis non promette piu' un'AI senza limiti che non ha mai avuto",
+);
+
+// ══ BLOCCO L9 (9/8) — i consumi si vedono, e ci sono due leve ══════════════
+const pannelloAi = read("src/app/admin/admin-ai-panel.tsx");
+const interruttorePuro = read("src/features/ai/interruttore.ts");
+// ⚠️ L'INTERRUTTORE VIENE PRIMA DEL TETTO, e l'ordine non e' estetico: se il
+// conto del consumo smettesse di funzionare e tornasse zero, il tetto direbbe
+// «acceso» — e l'unica cosa che deve continuare a valere in quel caso e' la
+// decisione presa da una persona.
+check(
+  /if \(\(spenta \?\? ""\)\.trim\(\) === "1"\) return \{ acceso: false, motivo: "spenta-a-mano" \}/.test(
+    interruttorePuro,
+  ) &&
+    read("tests/interruttore-ai.test.ts").includes("l'interruttore viene PRIMA del tetto"),
+  "l'interruttore a mano vince sul tetto, e una prova lo difende",
+);
+// ⚠️ UNA CONFIGURAZIONE STORTA NON APRE. Un tetto vuoto o scritto male non deve
+// valere «infinito»: varrebbe dire che chi sbaglia a scrivere una casella
+// spegne la protezione senza accorgersene.
+check(
+  /return Number\.isFinite\(n\) && n > 0 \? Math\.floor\(n\) : TETTO_AI_PREDEFINITO/.test(
+    interruttorePuro,
+  ),
+  "un tetto scritto storto torna al predefinito, non a «nessun limite»",
+);
+// LE TRE ROTTE CARE CHIEDONO L'INTERRUTTORE, e rispondono con un MOTIVO: un
+// errore generico manda la gente a riprovare e a pensare che sia guasto.
+check(
+  /error: "ai-spenta", motivo: stato\.motivo/.test(rotteAi) &&
+    /statoAiOra/.test(rotteAi),
+  "quando l'AI e' spenta le rotte lo dicono, invece di sembrare rotte",
+);
+// IL PANNELLO NON SCRIVE COLORI A MANO: sul tema scuro un `bg-red-500`
+// resterebbe identico mentre tutto il resto cambia. E' il debito che la console
+// ha appena finito di pagare, e questo controllo impedisce di riaprirlo.
+check(
+  !/bg-(red|amber|emerald|slate)-[0-9]|text-(red|amber|emerald|slate)-[0-9]/.test(
+    soloCodice(pannelloAi),
+  ) && /adm-tono-(ok|allerta|guasto)/.test(pannelloAi),
+  "il pannello dei consumi usa i token del tema, non colori scritti a mano",
+);
+// E LA PROVA GUARDA COSA VIENE MANDATO, non solo cosa compare: un bottone che
+// cambia etichetta senza dire niente al server e' peggio di un bottone assente.
+check(
+  read("e2e/smoke-consumi-ai.mjs").includes("il server ha ricevuto") &&
+    read("package.json").includes("e2e/smoke-consumi-ai.mjs"),
+  "la prova dell'interruttore legge il corpo della richiesta, ed e' nella corsa",
+);
+// LEGGERE PUO' UN ADMIN, SCRIVERE SOLO UN SUPERUSER: spegnere l'AI a tutti o
+// alzare il tetto sono decisioni che costano soldi.
+// ⚠️ Le due rotte vivono in un FILE LORO, e non e' una preferenza: `admin.ts`
+// ha un tetto di righe e questa consegna l'aveva superato (1.087 su 1.040).
+// La regola del progetto e' che si paga il posto, non si alza il tetto.
+const rotteConsumi = read("src/app/api/[[...route]]/admin-consumi.ts");
+check(
+  /\.get\("\/", async \(c\) => \{\s*if \(!\(await allow\(c\)\)\)/.test(rotteConsumi) &&
+    /if \(!\(await allowSuper\(c\)\)\)/.test(rotteConsumi) &&
+    read("src/app/api/[[...route]]/route.ts").includes('.route("/admin/consumi-ai", adminConsumi)'),
+  "i consumi li legge un admin, l'interruttore lo gira solo un superuser",
 );
 
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo

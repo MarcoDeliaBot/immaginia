@@ -18,6 +18,7 @@ import { AdminMisuraPanel } from "./admin-misura-panel";
 import { AdminPagesEditor } from "./admin-pages-editor";
 import { AdminSmtpPanel } from "./admin-smtp-panel";
 import { AdminStoragePanel } from "./admin-storage-panel";
+import { AdminAiPanel } from "./admin-ai-panel";
 
 export const AdminSystemSection = ({ adminKey }: { adminKey: string }) => (
   <div className="space-y-3">
@@ -44,6 +45,14 @@ export const AdminSystemSection = ({ adminKey }: { adminKey: string }) => (
       sottotitolo="Quali variabili ci sono e se il bucket risponde."
     >
       <AdminStoragePanel adminKey={adminKey} />
+    </AdminBlocco>
+    {/* Blocco L9 (9/8): «quanto stiamo spendendo» era una domanda senza
+        risposta, e un numero che nessuno vede si scopre dalla fattura. */}
+    <AdminBlocco
+      titolo="Consumi AI e interruttore"
+      sottotitolo="Quanto abbiamo consumato questo mese, da dove viene, e le due leve per fermarlo."
+    >
+      <AdminAiPanel adminKey={adminKey} />
     </AdminBlocco>
   </div>
 );

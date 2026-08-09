@@ -57,6 +57,25 @@ const enforceAiRateLimit = (
 // quello del pagamento, dove il dubbio si risolve rifiutando — lì il dubbio
 // costa a noi, qui costerebbe a lui.
 const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
+  // ── PRIMA L'INTERRUTTORE, POI LA QUOTA (blocco L9, 9/8) ──────────────────
+  // La quota per piano protegge da UNA persona che consuma troppo. Non
+  // protegge da noi: un difetto che rilancia in ciclo, una campagna che porta
+  // mille iscritti in un'ora, un modello che cambia prezzo. In quei casi ogni
+  // singola quota è rispettata e il conto totale è comunque fuori controllo.
+  //
+  // ⚠️ **Spento non vuol dire rotto**: si risponde con un motivo, non con un
+  // errore generico. Un errore manda la gente a riprovare, a scrivere
+  // all'assistenza e a pensare che il prodotto sia guasto; una frase chiara la
+  // manda a fare altro. Stessa scelta del paywall a piani spenti.
+  try {
+    const { statoAiOra } = await import("@/lib/server/interruttore-ai");
+    const stato = await statoAiOra();
+    if (!stato.acceso) {
+      return c.json({ data: null, error: "ai-spenta", motivo: stato.motivo }, 503);
+    }
+  } catch {
+    /* se non si riesce a leggere l'interruttore, l'AI resta accesa */
+  }
   const userId = c.get("authUser")?.token?.id;
   if (!userId) return null;
   try {

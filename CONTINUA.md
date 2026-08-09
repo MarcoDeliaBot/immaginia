@@ -24,6 +24,89 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventunesimo blocco) - i consumi si vedono, e ci sono due leve (L9)
+
+Marco: «vai con la L9». Prima ho guardato le altre due cartelle di lavoro: la
+sessione «lancio» sta facendo la conferma d'ordine, quella «storage» ha finito
+e ha fuso. Nessuno stava sul pannello.
+
+**Il problema, detto in una riga.** «Quanto stiamo spendendo» era una domanda
+**senza risposta**. Il consumo dell'AI si conta dall'8/8 (voce 88) e non lo
+guardava nessuno: un numero che nessuno vede e' un numero che si scopre dalla
+fattura.
+
+**E la quota per piano non basta.** Protegge da UNA persona che consuma troppo,
+non da noi: un difetto che rilancia una generazione in ciclo, una campagna che
+porta mille iscritti in un'ora, un modello che cambia prezzo. In tutti e tre i
+casi ogni singola quota e' rispettata e il conto totale e' comunque fuori
+controllo, perche' il limite e' per testa e le teste non sono limitate.
+
+### Cosa mostra, in quest'ordine
+
+1. **Quanto**, contro il tetto, con la barra che cambia tono all'80%.
+2. **Da dove viene** — per tipo di operazione e per persona. Perche' la domanda
+   subito dopo «quanto» e' «e' una persona sola?».
+3. **Le due leve**: il tetto del mese, e l'interruttore che spegne l'AI a tutti.
+
+### Le tre decisioni che contano
+
+⚠️ **L'interruttore a mano viene PRIMA del tetto.** Se un giorno il conto del
+consumo smettesse di funzionare e tornasse zero, il tetto direbbe «acceso» — e
+l'unica cosa che deve continuare a valere in quel caso e' la decisione presa da
+una persona.
+
+⚠️ **Una configurazione storta non apre.** Un tetto vuoto, negativo o scritto
+male torna al predefinito, non a «nessun limite»: varrebbe dire che chi sbaglia
+a scrivere una casella spegne la protezione senza accorgersene. Il verso
+opposto vale per il conto del consumo: se non si riesce a leggerlo, l'AI resta
+accesa — spegnere il prodotto a tutti per un dato che non sappiamo leggere
+sarebbe far pagare a loro un problema nostro.
+
+⚠️ **Spento non vuol dire rotto.** Le rotte rispondono con un motivo, non con
+un errore generico: un errore manda la gente a riprovare, a scrivere
+all'assistenza e a pensare che il prodotto sia guasto. Stessa scelta gia' fatta
+per il paywall a piani spenti.
+
+Il tetto predefinito e' **20.000 operazioni al mese** — a mezzo centesimo l'una,
+circa 100 EUR. Non e' un numero sacro: si cambia dal pannello, che e'
+esattamente perche' il pannello esiste.
+
+### Due cose viste guardando, non ragionando
+
+· **Avevo scritto colori Tailwind fissi** (`bg-red-500`, `text-emerald-700`):
+  su tema scuro sarebbero rimasti identici mentre tutto il resto cambia. E' il
+  debito che la console ha appena finito di pagare, e stavo per riaprirlo.
+  Adesso il tono e' una variabile del tema e c'e' un cancello che lo vieta.
+· **Nello scatto il titolo compariva DUE VOLTE**, uno sotto l'altro: `AdminBlocco`
+  ne mette gia' uno e io ne avevo aggiunto un altro. Nessuna asserzione poteva
+  vederlo, e a schermo sembrava un difetto del pannello.
+
+### E una prova che guarda la cosa giusta
+
+`smoke-consumi-ai` non si accontenta di vedere il bottone cambiare etichetta —
+quello e' lo stato di React — ma **intercetta la richiesta e legge il corpo**:
+una leva che sembra funzionare e non manda niente al server e' peggio di una
+leva che non c'e'.
+
+**Verifiche**: lint pulito · **2306 unitarie** (8 nuove) · `smoke-consumi-ai`
+11 controlli in browser verdi · sei cancelli nuovi · roadmap consistency
+695/695. ⚠️ Il typecheck globale segnala solo file `.next/types` mancanti,
+ripuliti da un'altra build: zero errori dal codice, e la build passa.
+
+### E un tetto sforato, pagato invece che alzato
+
+Le due rotte nuove hanno portato `admin.ts` a **1.087 righe su 1.040**. La
+regola del progetto e' scritta e non si negozia: «quando una consegna sfora un
+budget, si paga il posto — il tetto resta dov'e'». Sono uscite in
+`api/admin-consumi.ts`, ed e' anche la divisione giusta: leggere quanto si
+spende e girare un interruttore non c'entrano niente con i ruoli, il blog o le
+pagine. `admin.ts` torna a **1.035**, cinque righe sotto il tetto.
+
+🔑 **Niente migrazione**: `consumo_ai` c'e' gia' (v45) e le impostazioni stanno
+in `app_setting`. Non serve premere niente.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 9 agosto 2026 (secondo blocco) - la conferma d'ordine, cioe' l'unica mail la cui assenza costa soldi
 
 *(Marco: «procedi con la mail di conferma d'ordine». E' il pezzo gemello della
@@ -222,9 +305,45 @@ che è l'unica cosa che si muove per forza a ogni consegna.
 a ogni inserimento, e due sessioni si romperebbero il cancello a vicenda.
 L'unicità regge il parallelismo.
 
+### 3 · Poi `main` è diventato rosso, e la causa era mia
+
+`docs/STATO.html` dichiara quante prove in browser esistono — «**175** prove
+e2e» — e quel numero lo **deriva** `check-e2e-orphans.mjs`. Aggiungendone una
+sono diventate 176 e il cancello si è fatto rosso. Il job `static-checks` è
+caduto lì, quindi il job `browser` è stato **saltato**: la suite nuova in CI non
+è nemmeno girata.
+
+⚠️ **Il difetto non è il numero, è come ho verificato.** Avevo fatto girare solo
+i cancelli che avevo toccato — roadmap, typecheck, lint — invece di `npm run
+check` intero, per non distruggere la build E2E che mi serviva per le prove in
+browser. È la stessa famiglia del «gate vede solo dove lo si punta», applicata a
+me: ho puntato la verifica su ciò che avevo in mente, non su ciò che il ramo
+pretende.
+
+Facendo girare il check intero è uscito un **secondo sforo, anche quello mio**:
+disabilitazioni ESLint **48 su 46**, perché avevo messo due `<img>` con la riga
+che zittisce il controllo. **Il tetto non è stato alzato**: le due immagini del
+confronto passano a `next/image` con `unoptimized` — le sorgenti sono un object
+URL e un data URL nati nel browser, non c'è niente da ottimizzare sul server — e
+il conto è tornato a **46/46**.
+
+⚠️ **E quel cambio ha rivelato un difetto vero che stavo per spedire**: in quel
+file `Image` adesso è il componente di Next, quindi `new Image()` — l'elemento
+del DOM che serve a decodificare la foto prima di darla al modello —
+**costruiva il componente**. L'ha preso `tsc`; a runtime sarebbe stato un
+guasto dentro il ramo che fa il lavoro, cioè invisibile fino al primo uso vero.
+
+⚠️ **Un numero che NON è mio, detto per non farlo cercare a qualcun altro**:
+`admin.ts` risulta a 1087 righe su un tetto di 1040. Non è su `main`: è lavoro
+non committato dell'altra sessione, che il check locale misura insieme al mio.
+
 **Verifiche**: typecheck pulito · lint pulito · `roadmap consistency`
 **689/689** con otto cancelli nuovi · `smoke-rimuovi-sfondo` **15 controlli
-verdi** in browser · prova a fuoco con il modello vero (misure qui sopra).
+verdi** in browser · prova a fuoco con il modello vero, rifatta **dopo** il
+passaggio a `next/image` perché tocca proprio il pezzo che la suite non guarda:
+stessi numeri (72,9% / 26,6% contro il 27,0% geometrico) e le due immagini del
+confronto misurate come **disegnate** — 512×512 ciascuna, una da `blob:` e una
+da `data:` — non solo montate.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 

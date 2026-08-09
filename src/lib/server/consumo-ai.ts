@@ -101,3 +101,35 @@ export const consumiDelMese = async (
     return [];
   }
 };
+
+/** Quante operazioni care ha consumato **tutto il prodotto** questo mese. */
+export const consumoGlobaleDelMese = async (adesso: Date = new Date()): Promise<number> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT COALESCE(SUM("n"), 0)::int AS "tot"
+      FROM "consumo_ai" WHERE "mese" = ${meseDi(adesso)}
+    `);
+    return Number(rowsOf(r)[0]?.tot ?? 0);
+  } catch {
+    return 0;
+  }
+};
+
+/** Il consumo del mese diviso per tipo di operazione: «da dove viene la spesa». */
+export const consumoPerOperazione = async (
+  adesso: Date = new Date(),
+): Promise<{ operazione: string; totale: number }[]> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT "operazione", SUM("n")::int AS "totale"
+      FROM "consumo_ai" WHERE "mese" = ${meseDi(adesso)}
+      GROUP BY "operazione" ORDER BY "totale" DESC
+    `);
+    return rowsOf(r).map((x) => ({
+      operazione: String(x.operazione),
+      totale: Number(x.totale ?? 0),
+    }));
+  } catch {
+    return [];
+  }
+};
