@@ -24,6 +24,101 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (secondo blocco) - due voci di Marco, e svgrepo non è la strada
+
+Marco ha portato tre cose da mettere in coda — font, prezzi per nazione, icone da
+[svgrepo.com](https://www.svgrepo.com/) — e poi ha cambiato la richiesta: «*anzi,
+fai un'analisi e dimmi se queste cose le hai trovate nella ROADMAP*».
+
+**Due su tre c'erano già. Una no.** E cercando prima di scrivere si è evitato di
+aprire due doppioni.
+
+| Cosa | Esito della ricerca |
+|---|---|
+| **Font** | ✅ **Voce 37**, aperta, già misurata il 6/8 col confronto su Kittl. Niente da aggiungere |
+| **Prezzi per nazione** | ✅ **Voce 26**, aperta, con dentro la sua frase esatta «in America 9,99 invece di 7,99». ❌ Ma **la ricerca sui prezzi di Canva non c'era** |
+| **Icone / svgrepo** | ❌ **Niente.** `svgrepo` non compariva in **nessun file**, e fra le 56 voci aperte non ce n'era **nessuna** sulle icone |
+
+### ⚠️ Il buco delle icone era già dichiarato al pubblico
+
+Il pezzo che rende la terza voce urgente non è che manchi: è che **la pagina
+`/diagrammi` lo scrive già ai visitatori**, fra i suoi limiti — «*non c'è una
+libreria di icone tecniche (server, database, nuvole) per gli schemi di rete*».
+Oggi il pannello ha **48 icone**, contate in `shape-sidebar.tsx:138`.
+
+### ⛔ E svgrepo, misurato, NON è la strada
+
+Marco aveva segnalato svgrepo. Verificato il 10/8 aprendo il sito, e la risposta
+è no — per tre motivi, in ordine di gravità:
+
+1. **La licenza predefinita ci nomina quasi.** «*You can't redistribute material
+   in a similar way to SVG Repo website as it is*». Un selettore di icone
+   cercabile dentro un editor **è** un catalogo di icone consultabile: quella
+   riga punta dritta a noi.
+2. **La licenza è per singola icona, non per collezione.** Aperta la pagina di
+   una collezione da 1.717 icone: la licenza **non compare affatto**. Compare
+   solo sulla pagina della singola icona («LICENSE: CC0 License»). Prendere una
+   collezione in blocco vorrebbe dire fidarsi.
+3. **Nel catalogo convivono licenze che la regola 7 vieta**: accanto a CC0, MIT
+   e Apache ci sono CC BY (attribuzione obbligatoria), CC BY-SA, **CC BY-NC** e
+   **GNU GPL**.
+
+### ✅ La strada pulita sono le fonti originali
+
+Licenze lette dall'**API di GitHub**, non dai siti che le raccontano:
+
+| Fonte | Licenza | Quanto |
+|---|---|---|
+| **Tabler Icons** | **MIT** | **6.410 file SVG** (5.130 outline + 1.054 pieni), di cui **375 tecniche** — server, database, cloud, router, network, firewall, cpu, device |
+| Simple Icons | **CC0-1.0** | i marchi |
+| Material Symbols | **Apache-2.0** | catalogo Google |
+| Phosphor | **MIT** | alternativa |
+
+Le 375 tecniche di Tabler sono **esattamente** il buco dichiarato su
+`/diagrammi`. È una voce piccola su una pagina che vende: sta in **posizione 9**.
+
+⚠️ **Due vincoli scritti nella voce**, perché chi la prende non li scopra dopo:
+le icone vivono in **due elenchi** (`shape-sidebar.tsx` e `mcp/icone-mcp.ts`) con
+un controllo che li tiene allineati — aggiungerne da una parte sola lo fa
+diventare rosso (voce 28); e migliaia di tracciati **non devono entrare nel
+pacchetto iniziale**, che è il tetto della voce 82.
+
+### I prezzi di Canva: misurato quel che si poteva, e detto il resto
+
+**Misurato da qui, dall'Italia**: `canva.com/it_it/prezzi/` → **Pro 110 €/anno**,
+Business 170 €/anno.
+
+⚠️ **Poi la scoperta che vale più dei numeri**: ho aperto
+`canva.com/en_us/pricing/` e ha risposto **ancora 110 €, con lingua `it-IT`**.
+Canva **decide il paese dall'indirizzo di rete, non dall'indirizzo web**, e non
+espone nessun selettore di paese. È la conferma sul campo del vincolo che questa
+voce già scriveva: *il paese è una decisione del server*. Conseguenza onesta:
+**dall'Italia posso misurare solo l'Italia.**
+
+📖 **Letto e non misurato** (`geopriced.com`, 46 paesi, luglio 2026): il mensile
+va da **1,90 $ in Turchia** a **18,68 $ in Norvegia** — novanta per cento di
+scarto. India 5,19 $, Brasile 8,83 $, Italia 11,99 €, **Stati Uniti 15,00 $**,
+Regno Unito 17,33 $.
+
+⚠️ **Quella fonte va presa con le pinze, e lo scrivo invece di nasconderlo**:
+campa di affiliazioni VPN, quindi ha interesse a gonfiare lo scarto, e mi ha
+geolocalizzato in Germania mentre Canva mi vedeva in Italia. **Il controllo che
+regge**: il suo prezzo italiano 11,99 €/mese × 12 = 143,88 € contro i **110 €
+annuali misurati da me** fa uno sconto annuale del 24%, coerente con il «16% di
+risparmio minimo» che Canva dichiara sulla propria pagina.
+
+👉 **E la premessa di Marco è verificata**: gli Stati Uniti pagano **più**
+dell'Italia (15,00 $ contro ~13,66 $), non meno. Il suo «in America 9,99 invece
+di 7,99» aveva il verso giusto.
+
+### La coda
+
+Da **56** a **57** voci aperte. Le posizioni sono state **rinumerate tutte**, e
+un assert pretende la sequenza 1..57 senza salti né doppioni — perché il 9/8 una
+rinumerazione «furba» aveva prodotto 1,2,3,4,6,7,8,8 saltando le righe la cui
+seconda cella comincia con un'emoji.
+
+
 ## 10 agosto 2026 (primo blocco) - le prove hanno girato davvero, e il pulsante per guardare non c'era
 
 Due cose, e la prima è la più importante di tutto il lavoro sullo storage.
