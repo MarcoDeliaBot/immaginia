@@ -24,6 +24,177 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (terzo blocco) - una cifra vera senza padrone, e un contratto che il codice non applicava
+
+> ⚠️ **Tre blocchi del 10 agosto, scritti da due sessioni in parallelo.**
+> Questo è stato spinto alle 22:50, fra il «primo» (22:33) e il «secondo»
+> (22:56) dell'altra sessione: sta in cima perché il file va dal più recente
+> al più vecchio, ma nell'ordine dei fatti è il secondo dei tre. Portava il
+> numero della vecchia numerazione continua e **collideva** con un altro
+> blocco dello stesso giorno — le due sessioni hanno rinumerato in modo
+> diverso senza sapere l'una dell'altra.
+
+*(Marco: «fai anche le altre due voci». Erano le due rimaste del mio elenco:
+«Altrove 12 EUR/mese» sulla landing, e le condizioni delle segnalazioni beta.)*
+
+Prima di toccare qualsiasi cosa ho mandato **quattro indagini in parallelo** — la
+mappa di ogni affermazione sui prezzi dei concorrenti, il programma beta dal
+pulsante al numero, i cancelli e le prove che sorvegliano le due superfici, e il
+listino vero di Canva — piu' una **critica di completezza** sui quattro rapporti.
+La critica ha smontato due misure dei rapporti stessi e ha trovato due difetti
+che nessuno dei quattro aveva visto. Senza quel giro avrei tolto una cifra che e'
+vera.
+
+### 1. «Altrove 12 EUR/mese» era VERA. Il difetto erano altre due cose
+
+Canva Pro mensile in Italia costa **esattamente 12,00 EUR**: verificato sulla
+pagina italiana di Canva, che si autodichiara mercato IT (`"u":"IT"`,
+`"currency":"EUR"`) — quindi euro all'origine, non una conversione da dollari.
+Gli annuali (110 e 170) letti a schermo, i mensili dal listino incorporato nella
+stessa pagina, e tornano con l'aritmetica che Canva stessa pubblica.
+
+Quello che non andava era altro, e sono due cose distinte.
+
+**(a) Era una cifra orfana.** Scritta a mano nell'HTML dal 14 luglio, e la
+costante `CANVA` nel codice conosceva **solo i prezzi annuali**: nel repository
+non esisteva una riga da cui quel 12 potesse venire. Nessun cancello la
+guardava — quello che vieta le cifre morte sulla landing filtra **solo i prezzi
+nostri**. Adesso `CANVA` porta anche i mensili, con fonte, data e metodo scritti
+accanto, e un cancello **deriva** dalla costante la stringa che l'HTML deve
+contenere: se il listino cambia e la pagina no, diventa rosso.
+
+**(b) Non diceva di chi fosse.** «Altrove», su una scheda dello scontorno, si
+legge come «lo scontorno altrove costa 12 al mese» — mentre 12 EUR e' l'intero
+Canva Pro. Adesso: «**Su Canva serve il Pro: 12 EUR/mese**», con la cifra
+barrata.
+
+La stessa frase viveva in **tre file**: la landing e i due prototipi in `design/`
+da cui e' stata copiata. Correggerne uno solo la fa rientrare alla copia dopo. Il
+cancello li guarda tutti e tre — e questo l'ha trovato la critica, non i
+rapporti: uno di loro aveva ristretto la ricerca e ne aveva contate due.
+
+**Due incoerenze di unita', trovate di conseguenza.** `/prova` diceva «7,90 EUR
+al mese contro i 110 EUR l'anno di Canva Pro» e appiccicava il «28% in meno» —
+che nasce dalla coppia **annuale** 79/110 — a un prezzo **mensile**. Adesso e'
+mese contro mese: 7,90 contro 12,00, cioe' **34%**, piu' alto e vero.
+
+**Un difetto dormiente su `/prezzi`, trovato dalla critica.** La riga della
+tabella mostra `proAnno`, che con la promozione accesa diventa 59; la frase sotto
+chiamava `scontoSuCanva()` **senza argomenti**, cioe' fissa su 79/110 = 28%.
+Sarebbero usciti «59 EUR» e «28% in meno» a un centimetro di distanza, quando il
+vero e' 46. Dormiva solo perche' i pagamenti sono spenti: **si sarebbe acceso il
+giorno dei prezzi Stripe**. Le due descrizioni indicizzate restano invece sul 28%
+fisso, ed e' voluto — il perche' e' gia' scritto in `listino.ts`.
+
+**Resta aperto, ed e' di Marco: l'IVA.** Il nostro listino e' dichiarato IVA
+inclusa e `/prezzi` lo scrive; la pagina di Canva non nomina l'IVA da nessuna
+parte. Se il loro fosse IVA esclusa, 110 diventerebbe 134,20 e il nostro «28% in
+meno» sarebbe **41%** — staremmo sottovendendo, non esagerando. Ma un confronto
+pubblicitario si fa su basi omogenee (D.Lgs 145/2007). Sta scritto nel codice
+accanto alla costante.
+
+### 2. Il contratto diceva una cosa, le pagine un'altra, il codice nessuna delle due
+
+Questa e' la voce piu' seria della giornata, e non l'avevo capita fino in fondo
+quando l'ho proposta.
+
+- I **Termini** (sez. 23, scritti l'8/8) dicono che una segnalazione e' accolta
+  quando e' **riproducibile** coi passi indicati, **non gia' nota**, su una
+  **funzione pubblicata** — «sono condizioni verificabili, non un giudizio» — e
+  promettono: «se non accogliamo una segnalazione **ti diciamo quale delle tre
+  condizioni manca**».
+- `/beta` e `/premi` dicevano «ha prodotto una correzione o e' entrata nella
+  roadmap»: due cose che decidiamo **noi**, dopo.
+- Il codice faceva `UPDATE feedback SET accettato = true`. Un clic. Senza motivo,
+  senza traccia, senza dirlo a nessuno.
+
+I due criteri **si escludevano su un caso scritto**: `/beta` metteva fra le cose
+che *contano* «manca una cosa che uso ogni giorno», cioe' una richiesta di
+funzione — che la terza condizione esclude. Chi leggeva la pagina e chi leggeva
+il contratto riceveva risposte **opposte** sullo stesso messaggio.
+
+**Vince il contratto**, e non e' una preferenza: e' il documento vincolante, ed
+e' anche l'unica formulazione che regge dal lato di chi legge — «entrata nella
+roadmap» e' una porta di cui la chiave ce l'abbiamo noi. Ed e' il punto del DPR
+430/2001: un beneficio assegnato a nostra discrezione somiglia a un concorso a
+premi (comunicazione al Ministero, regolamento, cauzione).
+
+**Che cosa c'e' adesso.** Un file solo, `features/premi/segnalazioni.ts`, con le
+tre condizioni e i tre motivi di rifiuto: lo leggono `/beta`, `/premi` **e** il
+pannello. Una migrazione (**v51**) che aggiunge `esito`, `condizioneMancante` e
+`decisoIl`. Nel pannello, accanto ad «Accetta», una scelta della condizione e un
+pulsante «Non accolgo» — e **la rotta rifiuta con un 400 un rifiuto in bianco**,
+che e' la riga che rende la promessa vera invece che scritta. Su `/premi`, ognuno
+vede le proprie segnalazioni una per una, con l'esito e, se non accolta, **quale
+delle tre condizioni manca**.
+
+**`in-attesa` non e' un dettaglio.** Prima c'era solo `accettato = false`, che era
+**anche** lo stato di tutto quello che nessuno aveva ancora guardato: due stati
+schiacciati in un valore, quindi dire a una persona che la sua segnalazione era
+stata valutata era impossibile — non per pigrizia dell'interfaccia, per **assenza
+del dato**.
+
+**E le due colonne si scrivono insieme, in una UPDATE sola.** `accettato` conta i
+mesi, `esito` e' quello che la persona legge: due scritture separate prima o poi
+divergono, e il giorno in cui divergono qualcuno legge «accolta» e non vede i
+mesi. C'e' un cancello che conta le UPDATE.
+
+**Le richieste di funzione non spariscono**: cambiano posto. Restano benvenute e
+si dice chiaramente che non contano per i mesi, con il rimando al voto sulla
+roadmap. Tacerlo sarebbe stato peggio — chi ne manda cinque aspetterebbe dodici
+mesi che non arrivano.
+
+### 3. Due promesse morte ancora vive su `/roadmap`
+
+Le ha trovate l'indagine, e sono le **stesse** che ieri avevo corretto altrove:
+«un euro il primo mese per chi entra con un codice invito» (promozione tolta
+l'8/8) e «fino a dodici l'anno» (il tetto e' sul totale di sempre). Erano su una
+pagina pubblica indicizzata, al presente. E' un **diario di rilasci**, quindi le
+righe non si cancellano: si coniugano al passato e si dice quando sono finite.
+Cancellarle farebbe mentire la storia.
+
+Un difetto minore ma reale sulla stessa voce: `/beta` chiamava il formattatore di
+**valuta** su un numero di **mesi** (`euro(12)`). Rendeva «12» per combinazione.
+Il giorno in cui `euro()` imparasse il simbolo, la pagina avrebbe scritto «se ne
+guadagni 12 EUR».
+
+### 4. Il budget ha imposto un'estrazione, e un cancello si e' fatto rosso
+
+La rotta della decisione portava `admin.ts` a **1077 righe contro un tetto di
+1040**. Il tetto non si alza: le quattro rotte dei feedback sono uscite in
+`admin-feedback-rotte.ts` (982 righe restanti). Il controllo d'accesso resta su
+ogni rotta, non una guardia sola davanti al gruppo — una guardia unica sembra
+piu' pulita finche' qualcuno aggiunge una rotta fuori dal suo raggio.
+
+Il cancello che pretende la rotta e' diventato **rosso subito**, ed e' la sua
+ragione di esistere: adesso guarda tutte e due le meta', il modulo che dichiara
+la rotta **e** il montaggio che le da' il suo indirizzo. Controllare solo la
+prima lascerebbe passare un modulo scritto e mai montato — un pulsante che
+risponde 404.
+
+### 5. Le prove
+
+**Unitarie**: 9 nuove in `tests/segnalazioni.test.ts`, e la piu' importante
+guarda un **altro file** — che i Termini dicano ancora le stesse tre cose. Il
+modulo puo' restare coerente con se' stesso e aver perso il contatto col
+contratto.
+
+**Cancelli**: 7 nuovi (729 in totale), tutti **collaudati** rimettendo il difetto
+e verificando il rosso. Uno e' rimasto **verde** al primo collaudo: cercava il
+nome della costante, che sopravvive nell'import anche quando il JSX ha smesso di
+usarla. Adesso pretende la scorsa dell'elenco.
+
+**Browser**: quattro sonde nuove, tutte **collaudate** — difetto rimesso,
+ricostruito, rosso confermato, ripristinato, verde. La piu' importante e' su
+`test-db-round.mjs`: **`feedback-toggle-accetta` esiste dal 30 luglio e nessuna
+suite lo aveva mai premuto**. Il gesto che decide se una persona riceve tre o
+dodici mesi di Pro non era coperto da niente.
+
+### Serve Marco
+
+Il pulsante **«Esegui la migrazione»** in `/admin` deve mostrare **71 voci
+applicate** (erano 67 stamattina): la v50 dei premi spesi e la v51 degli esiti.
+
 ## 10 agosto 2026 (secondo blocco) - due voci di Marco, e svgrepo non è la strada
 
 Marco ha portato tre cose da mettere in coda — font, prezzi per nazione, icone da
@@ -337,169 +508,6 @@ il fatto che la strada gratuita **ha generato canzoni vere** stamattina.
 sonda dal vivo **rossa per quota esaurita, e lo dice invece di accusare il
 modello**.
 
-
-## 10 agosto 2026 (cinquantaduesimo blocco) - una cifra vera senza padrone, e un contratto che il codice non applicava
-
-*(Marco: «fai anche le altre due voci». Erano le due rimaste del mio elenco:
-«Altrove 12 EUR/mese» sulla landing, e le condizioni delle segnalazioni beta.)*
-
-Prima di toccare qualsiasi cosa ho mandato **quattro indagini in parallelo** — la
-mappa di ogni affermazione sui prezzi dei concorrenti, il programma beta dal
-pulsante al numero, i cancelli e le prove che sorvegliano le due superfici, e il
-listino vero di Canva — piu' una **critica di completezza** sui quattro rapporti.
-La critica ha smontato due misure dei rapporti stessi e ha trovato due difetti
-che nessuno dei quattro aveva visto. Senza quel giro avrei tolto una cifra che e'
-vera.
-
-### 1. «Altrove 12 EUR/mese» era VERA. Il difetto erano altre due cose
-
-Canva Pro mensile in Italia costa **esattamente 12,00 EUR**: verificato sulla
-pagina italiana di Canva, che si autodichiara mercato IT (`"u":"IT"`,
-`"currency":"EUR"`) — quindi euro all'origine, non una conversione da dollari.
-Gli annuali (110 e 170) letti a schermo, i mensili dal listino incorporato nella
-stessa pagina, e tornano con l'aritmetica che Canva stessa pubblica.
-
-Quello che non andava era altro, e sono due cose distinte.
-
-**(a) Era una cifra orfana.** Scritta a mano nell'HTML dal 14 luglio, e la
-costante `CANVA` nel codice conosceva **solo i prezzi annuali**: nel repository
-non esisteva una riga da cui quel 12 potesse venire. Nessun cancello la
-guardava — quello che vieta le cifre morte sulla landing filtra **solo i prezzi
-nostri**. Adesso `CANVA` porta anche i mensili, con fonte, data e metodo scritti
-accanto, e un cancello **deriva** dalla costante la stringa che l'HTML deve
-contenere: se il listino cambia e la pagina no, diventa rosso.
-
-**(b) Non diceva di chi fosse.** «Altrove», su una scheda dello scontorno, si
-legge come «lo scontorno altrove costa 12 al mese» — mentre 12 EUR e' l'intero
-Canva Pro. Adesso: «**Su Canva serve il Pro: 12 EUR/mese**», con la cifra
-barrata.
-
-La stessa frase viveva in **tre file**: la landing e i due prototipi in `design/`
-da cui e' stata copiata. Correggerne uno solo la fa rientrare alla copia dopo. Il
-cancello li guarda tutti e tre — e questo l'ha trovato la critica, non i
-rapporti: uno di loro aveva ristretto la ricerca e ne aveva contate due.
-
-**Due incoerenze di unita', trovate di conseguenza.** `/prova` diceva «7,90 EUR
-al mese contro i 110 EUR l'anno di Canva Pro» e appiccicava il «28% in meno» —
-che nasce dalla coppia **annuale** 79/110 — a un prezzo **mensile**. Adesso e'
-mese contro mese: 7,90 contro 12,00, cioe' **34%**, piu' alto e vero.
-
-**Un difetto dormiente su `/prezzi`, trovato dalla critica.** La riga della
-tabella mostra `proAnno`, che con la promozione accesa diventa 59; la frase sotto
-chiamava `scontoSuCanva()` **senza argomenti**, cioe' fissa su 79/110 = 28%.
-Sarebbero usciti «59 EUR» e «28% in meno» a un centimetro di distanza, quando il
-vero e' 46. Dormiva solo perche' i pagamenti sono spenti: **si sarebbe acceso il
-giorno dei prezzi Stripe**. Le due descrizioni indicizzate restano invece sul 28%
-fisso, ed e' voluto — il perche' e' gia' scritto in `listino.ts`.
-
-**Resta aperto, ed e' di Marco: l'IVA.** Il nostro listino e' dichiarato IVA
-inclusa e `/prezzi` lo scrive; la pagina di Canva non nomina l'IVA da nessuna
-parte. Se il loro fosse IVA esclusa, 110 diventerebbe 134,20 e il nostro «28% in
-meno» sarebbe **41%** — staremmo sottovendendo, non esagerando. Ma un confronto
-pubblicitario si fa su basi omogenee (D.Lgs 145/2007). Sta scritto nel codice
-accanto alla costante.
-
-### 2. Il contratto diceva una cosa, le pagine un'altra, il codice nessuna delle due
-
-Questa e' la voce piu' seria della giornata, e non l'avevo capita fino in fondo
-quando l'ho proposta.
-
-- I **Termini** (sez. 23, scritti l'8/8) dicono che una segnalazione e' accolta
-  quando e' **riproducibile** coi passi indicati, **non gia' nota**, su una
-  **funzione pubblicata** — «sono condizioni verificabili, non un giudizio» — e
-  promettono: «se non accogliamo una segnalazione **ti diciamo quale delle tre
-  condizioni manca**».
-- `/beta` e `/premi` dicevano «ha prodotto una correzione o e' entrata nella
-  roadmap»: due cose che decidiamo **noi**, dopo.
-- Il codice faceva `UPDATE feedback SET accettato = true`. Un clic. Senza motivo,
-  senza traccia, senza dirlo a nessuno.
-
-I due criteri **si escludevano su un caso scritto**: `/beta` metteva fra le cose
-che *contano* «manca una cosa che uso ogni giorno», cioe' una richiesta di
-funzione — che la terza condizione esclude. Chi leggeva la pagina e chi leggeva
-il contratto riceveva risposte **opposte** sullo stesso messaggio.
-
-**Vince il contratto**, e non e' una preferenza: e' il documento vincolante, ed
-e' anche l'unica formulazione che regge dal lato di chi legge — «entrata nella
-roadmap» e' una porta di cui la chiave ce l'abbiamo noi. Ed e' il punto del DPR
-430/2001: un beneficio assegnato a nostra discrezione somiglia a un concorso a
-premi (comunicazione al Ministero, regolamento, cauzione).
-
-**Che cosa c'e' adesso.** Un file solo, `features/premi/segnalazioni.ts`, con le
-tre condizioni e i tre motivi di rifiuto: lo leggono `/beta`, `/premi` **e** il
-pannello. Una migrazione (**v51**) che aggiunge `esito`, `condizioneMancante` e
-`decisoIl`. Nel pannello, accanto ad «Accetta», una scelta della condizione e un
-pulsante «Non accolgo» — e **la rotta rifiuta con un 400 un rifiuto in bianco**,
-che e' la riga che rende la promessa vera invece che scritta. Su `/premi`, ognuno
-vede le proprie segnalazioni una per una, con l'esito e, se non accolta, **quale
-delle tre condizioni manca**.
-
-**`in-attesa` non e' un dettaglio.** Prima c'era solo `accettato = false`, che era
-**anche** lo stato di tutto quello che nessuno aveva ancora guardato: due stati
-schiacciati in un valore, quindi dire a una persona che la sua segnalazione era
-stata valutata era impossibile — non per pigrizia dell'interfaccia, per **assenza
-del dato**.
-
-**E le due colonne si scrivono insieme, in una UPDATE sola.** `accettato` conta i
-mesi, `esito` e' quello che la persona legge: due scritture separate prima o poi
-divergono, e il giorno in cui divergono qualcuno legge «accolta» e non vede i
-mesi. C'e' un cancello che conta le UPDATE.
-
-**Le richieste di funzione non spariscono**: cambiano posto. Restano benvenute e
-si dice chiaramente che non contano per i mesi, con il rimando al voto sulla
-roadmap. Tacerlo sarebbe stato peggio — chi ne manda cinque aspetterebbe dodici
-mesi che non arrivano.
-
-### 3. Due promesse morte ancora vive su `/roadmap`
-
-Le ha trovate l'indagine, e sono le **stesse** che ieri avevo corretto altrove:
-«un euro il primo mese per chi entra con un codice invito» (promozione tolta
-l'8/8) e «fino a dodici l'anno» (il tetto e' sul totale di sempre). Erano su una
-pagina pubblica indicizzata, al presente. E' un **diario di rilasci**, quindi le
-righe non si cancellano: si coniugano al passato e si dice quando sono finite.
-Cancellarle farebbe mentire la storia.
-
-Un difetto minore ma reale sulla stessa voce: `/beta` chiamava il formattatore di
-**valuta** su un numero di **mesi** (`euro(12)`). Rendeva «12» per combinazione.
-Il giorno in cui `euro()` imparasse il simbolo, la pagina avrebbe scritto «se ne
-guadagni 12 EUR».
-
-### 4. Il budget ha imposto un'estrazione, e un cancello si e' fatto rosso
-
-La rotta della decisione portava `admin.ts` a **1077 righe contro un tetto di
-1040**. Il tetto non si alza: le quattro rotte dei feedback sono uscite in
-`admin-feedback-rotte.ts` (982 righe restanti). Il controllo d'accesso resta su
-ogni rotta, non una guardia sola davanti al gruppo — una guardia unica sembra
-piu' pulita finche' qualcuno aggiunge una rotta fuori dal suo raggio.
-
-Il cancello che pretende la rotta e' diventato **rosso subito**, ed e' la sua
-ragione di esistere: adesso guarda tutte e due le meta', il modulo che dichiara
-la rotta **e** il montaggio che le da' il suo indirizzo. Controllare solo la
-prima lascerebbe passare un modulo scritto e mai montato — un pulsante che
-risponde 404.
-
-### 5. Le prove
-
-**Unitarie**: 9 nuove in `tests/segnalazioni.test.ts`, e la piu' importante
-guarda un **altro file** — che i Termini dicano ancora le stesse tre cose. Il
-modulo puo' restare coerente con se' stesso e aver perso il contatto col
-contratto.
-
-**Cancelli**: 7 nuovi (729 in totale), tutti **collaudati** rimettendo il difetto
-e verificando il rosso. Uno e' rimasto **verde** al primo collaudo: cercava il
-nome della costante, che sopravvive nell'import anche quando il JSX ha smesso di
-usarla. Adesso pretende la scorsa dell'elenco.
-
-**Browser**: quattro sonde nuove, tutte **collaudate** — difetto rimesso,
-ricostruito, rosso confermato, ripristinato, verde. La piu' importante e' su
-`test-db-round.mjs`: **`feedback-toggle-accetta` esiste dal 30 luglio e nessuna
-suite lo aveva mai premuto**. Il gesto che decide se una persona riceve tre o
-dodici mesi di Pro non era coperto da niente.
-
-### Serve Marco
-
-Il pulsante **«Esegui la migrazione»** in `/admin` deve mostrare **71 voci
-applicate** (erano 67 stamattina): la v50 dei premi spesi e la v51 degli esiti.
 
 ## 9 agosto 2026 (cinquantunesimo blocco) - lo stesso premio si incassava a ogni cassa aperta
 

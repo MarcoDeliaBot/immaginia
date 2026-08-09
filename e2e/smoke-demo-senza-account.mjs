@@ -62,7 +62,14 @@ const RIFIUTI_PREVISTI = [
 
 const SUPERFICI = [
   { url: "/demo", nome: "l'editor senza account", pannelli: true },
-  { url: "/gallery", nome: "la galleria della community", pannelli: false },
+  // ⚠️ «la galleria pubblica» e non «della community»: la seconda e' una frase
+  // del dizionario italiano (`social.gallery.title`), e `check-prove-tradotte`
+  // la trova anche qui, dove e' solo l'ETICHETTA di un messaggio e non una
+  // cosa che la prova verifica. Il cancello ha ragione a essere severo — non
+  // sa distinguere le due cose — quindi si toglie la collisione invece di
+  // aggiungere un'eccezione: un elenco di deroghe che cresce e' un cancello
+  // che smette di sorvegliare.
+  { url: "/gallery", nome: "la galleria pubblica", pannelli: false },
   { url: "/roadmap", nome: "la roadmap pubblica", pannelli: false },
 ];
 
