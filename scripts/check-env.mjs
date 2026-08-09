@@ -204,6 +204,101 @@ check(
   `i documenti non promettono variabili inesistenti (${uniche.join(" · ") || "nessuna"})`,
 );
 
+// ── 5) UNA VARIABILE DICHIARATA «SERVE A UNA FUNZIONE» DEV'ESSERE LETTA (9/8) ─
+//
+// ── IL DIFETTO CHE CHIUDE, e c'era davvero ──
+// `STRIPE_PRICE_ID` era dichiarata `classe: "funzione"` con scritto «senza, il
+// checkout parte e non sa cosa far pagare». Dall'8/8 il checkout sceglie fra
+// otto prezzi e **nessuno la legge piu'**: ne' `process.env`, ne' il listino.
+// Il pannello dell'ambiente la segnalava mancante, cioe' mandava a cercare un
+// guasto che non esiste — e il testo del «senza» era falso, che e' peggio,
+// perche' descrive una conseguenza che non puo' avvenire.
+//
+// ── PERCHE' NON E' SEMPLICEMENTE IL VERSO OPPOSTO DEL CONTROLLO 1 ──
+// In cima a questo file c'e' scritto che il confronto e' in UNA direzione sola
+// e che «l'elenco puo' contenere di piu'». Resta vero, e questo controllo non
+// lo contraddice: guarda **solo** le classi che promettono una conseguenza —
+// `funzione` e `obbligatoria` — e lascia stare `storica`, che esiste apposta
+// per dire «c'e', non si legge piu'». La riparazione di un rosso qui non e'
+// «togli la variabile»: quasi sempre e' «spostala in `storica` e scrivi il
+// perche'», che e' esattamente quello che si e' fatto il 9/8.
+//
+// ── DOVE GUARDA, e perche' anche fuori da `src/` ──
+// `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID`, `ANDROID_PACKAGE` e `ANDROID_SHA256` le
+// legge `scripts/gen-app-links.ts`, che genera i file dei link delle app: sono
+// configurazione vera del prodotto anche se il server non le apre mai.
+// Guardare il solo `src/` le avrebbe dichiarate morte tutte e quattro.
+//
+// ── E TRE FORME DI LETTURA, NON UNA ──
+// Oltre a `process.env.X` e al ripiego `env.X` del controllo 1, si conta anche
+// il **nome fra virgolette**: meta' dei prezzi si legge con `leggi(env, "X")` e
+// la mappa `VARIABILI_PREZZO` contiene i nomi come stringhe. Senza questa terza
+// forma il controllo sarebbe diventato rosso su `STRIPE_PRICE_ID_ULTRA`, che
+// invece si legge eccome — un falso rosso al primo colpo insegna a spegnere il
+// controllo, ed e' il modo piu' rapido di renderlo inutile.
+//
+// ⚠️ I COMMENTI NON CONTANO, ed e' il cuore della faccenda. `STRIPE_PRICE_ID`
+// compariva in `piani.ts` dentro un commento: un controllo che cerca il nome
+// nel testo grezzo l'avrebbe trovato e sarebbe stato **verde sul difetto**.
+const senzaCommenti = (t) =>
+  t.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ");
+
+// ⚠️ `file` CONTIENE GIA' TUTTO `src/`: qui NON si richiama `cammina` su `src`,
+// che raddoppierebbe l'elenco. Si esclude `ambiente.ts`, altrimenti l'elenco
+// dimostrerebbe se stesso — ogni nome e' li' dentro come stringa.
+const fileSrc = file.filter((p) => !p.endsWith(join("lib", "ambiente.ts")));
+const primaDegliScript = file.length;
+cammina(resolve(root, "scripts"));
+const fileScript = file.slice(primaDegliScript);
+
+const usate = new Set();
+const leggiForme = (p, conVirgolette) => {
+  const testo = senzaCommenti(readFileSync(p, "utf8"));
+  for (const m of testo.matchAll(/process\.env\.([A-Z0-9_]+)/g)) usate.add(m[1]);
+  if (/=\s*process\.env/.test(testo)) {
+    for (const m of testo.matchAll(/\benv\.([A-Z][A-Z0-9_]+)/g)) usate.add(m[1]);
+  }
+  if (conVirgolette) {
+    for (const m of testo.matchAll(/["']([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)["']/g)) usate.add(m[1]);
+  }
+};
+// ⚠️ IL NOME FRA VIRGOLETTE VALE SOLO DENTRO `src/`, e la differenza e' voluta.
+// Negli script vivono i cancelli, che nominano le variabili per sorvegliarle:
+// contare quelle menzioni vorrebbe dire che **questo file stesso** tiene in
+// vita una variabile morta scrivendone il nome nell'elenco delle eccezioni.
+// Un controllo che si autoconferma e' la forma peggiore di verifica.
+for (const p of fileSrc) leggiForme(p, true);
+for (const p of fileScript) leggiForme(p, false);
+
+// ⚠️ L'ELENCO DELLE ECCEZIONI E' CORTO E OGNUNA PORTA IL SUO MOTIVO.
+// Allungarlo con leggerezza e' il modo in cui questo controllo smetterebbe di
+// servire: se una variabile finisce qui senza una ragione scritta, il prossimo
+// che legge non sa se e' un'eccezione vera o un rosso zittito.
+const LETTE_ALTROVE = new Map([
+  ["AUTH_GOOGLE_SECRET", "la legge NextAuth per convenzione sul nome, non il nostro codice"],
+  ["AUTH_GITHUB_SECRET", "la legge NextAuth per convenzione sul nome, non il nostro codice"],
+]);
+
+// Le classi si leggono accanto al nome: l'elenco e' scritto su piu' forme
+// (riga sola o oggetto su piu' righe), quindi si prende la `classe:` piu'
+// vicina DOPO il `nome:`. Se un giorno il formato cambia, il primo controllo
+// di questo file — che conta le voci — se ne accorge prima di qui.
+const PROMETTONO = new Set(["funzione", "obbligatoria"]);
+const conClasse = [...sorgente.matchAll(/nome:\s*"([A-Z0-9_]+)",?\s*(?:\n\s*)?classe:\s*"([a-z]+)"/g)];
+check(
+  conClasse.length >= 30,
+  `si legge la classe di ogni variabile (${conClasse.length} lette su ${dichiarate.length} dichiarate)`,
+);
+const morteMaPromesse = conClasse
+  .filter(([, nome, classe]) => PROMETTONO.has(classe))
+  .filter(([, nome]) => !usate.has(nome) && !LETTE_ALTROVE.has(nome))
+  .map(([, nome]) => nome)
+  .sort();
+check(
+  morteMaPromesse.length === 0,
+  `ogni variabile dichiarata necessaria e' letta da qualche parte (morte: ${morteMaPromesse.join(", ") || "nessuna"})`,
+);
+
 console.log(
   `\n${fallite.length ? "✗" : "✓"} variabili d'ambiente: ${totale - fallite.length}/${totale}`,
 );

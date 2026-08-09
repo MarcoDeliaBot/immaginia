@@ -281,10 +281,24 @@ Environment Variables**, non su GitHub.
   metà non c'entra niente:
   ```bash
   git fetch origin
-  TREE=$(git merge-tree --write-tree origin/main <mio-commit>)   # fusione in memoria
-  NEW=$(git commit-tree "$TREE" -p origin/main -p <mio-commit> -m "…")
+  BASE=$(git rev-parse origin/main)        # ⚠️ UNA volta sola: poi si usa $BASE
+  TREE=$(git merge-tree --write-tree "$BASE" <mio-commit>)   # fusione in memoria
+  NEW=$(git commit-tree "$TREE" -p "$BASE" -p <mio-commit> -m "…")
   git push origin "$NEW:main"
   ```
+  ⛔ **`origin/main` non si nomina due volte, e il 9/8 questa riga mi ha fatto
+  cancellare un commit dell'altra sessione.** L'avevo scritto una volta per
+  estrarre una copia isolata e una per costruire l'albero: in mezzo loro hanno
+  fatto `fetch`, quel riferimento si è spostato, e le due letture hanno dato
+  **due alberi diversi** — albero nuovo su base nuova con i file di una base
+  vecchia. Git l'ha accettato come avanzamento pulito perché formalmente lo era,
+  e sono sparite 184 righe. Con due sessioni sullo stesso clone quel riferimento
+  non è una costante: è una variabile che muove qualcun altro.
+  ⚠️ **E dopo il push si legge la riga di risposta**: diceva
+  `2ba15e7..b55cca4` mentre io aspettavo `5ea4356..`. La cancellazione era
+  scritta lì. Poi `git diff --stat <base-attesa> <mio-commit>` deve mostrare
+  **solo** i file che volevi toccare: se ne compaiono altri, hai sovrascritto
+  qualcuno.
   `merge-tree` fonde **in memoria** e stampa l'albero; se ci fossero conflitti
   esce diverso da zero e allora — e solo allora — si parla con Marco. `git
   commit-tree` scrive il commit senza passare dal disco. Nessun `stash`, nessun

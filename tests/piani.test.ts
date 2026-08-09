@@ -22,7 +22,6 @@ import {
   PIANI,
   ePiano,
   livelloDi,
-  pianoDelPrezzo,
   pianoPagante,
   pianoPiuAlto,
   risolviPiano,
@@ -126,28 +125,13 @@ describe("chi vince, fra le ragioni per avere un piano", () => {
   });
 });
 
-describe("il prezzo Stripe e il piano", () => {
-  it("senza priceId non c'è piano", () => {
-    assert.equal(pianoDelPrezzo(null), null);
-    assert.equal(pianoDelPrezzo(""), null);
-  });
-
-  it("un priceId qualsiasi vale Pro, finché l'Ultra non ha il suo", () => {
-    const prima = process.env.STRIPE_PRICE_ID_ULTRA;
-    delete process.env.STRIPE_PRICE_ID_ULTRA;
-    assert.equal(pianoDelPrezzo("price_qualunque"), "pro");
-    if (prima !== undefined) process.env.STRIPE_PRICE_ID_ULTRA = prima;
-  });
-
-  it("e diventa Ultra il giorno che quella variabile esiste", () => {
-    const prima = process.env.STRIPE_PRICE_ID_ULTRA;
-    process.env.STRIPE_PRICE_ID_ULTRA = "price_ultra_1";
-    assert.equal(pianoDelPrezzo("price_ultra_1"), "ultra");
-    assert.equal(pianoDelPrezzo("price_altro"), "pro");
-    if (prima === undefined) delete process.env.STRIPE_PRICE_ID_ULTRA;
-    else process.env.STRIPE_PRICE_ID_ULTRA = prima;
-  });
-});
+// ⚠️ IL BLOCCO «il prezzo Stripe e il piano» È USCITO IL 9/8 con la funzione
+// che provava, `pianoDelPrezzo`. Le sue tre asserzioni descrivevano il mondo a
+// un prezzo solo — «un priceId qualsiasi vale Pro, finché l'Ultra non ha il
+// suo» — e dall'8/8 i prezzi sono otto. Quel comportamento è provato dove vive
+// adesso: `tests/listino-prezzi.test.ts`, che riconosce fascia e piano da
+// ciascuno degli otto. Toglierle non lascia scoperto niente: le stesse
+// domande hanno risposte migliori là.
 
 describe("spiegare perché", () => {
   it("ogni fonte ha una frase, e la scadenza compare quando c'è", () => {

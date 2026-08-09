@@ -24,6 +24,89 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (trentasettesimo blocco) - le due variabili vecchie di Stripe, e il cancello che le avrebbe trovate
+
+Marco: «*vai con la riconciliazione delle due variabili vecchie*».
+
+E' il residuo della voce 99, promesso in `docs/COSE-DI-MARCO.md` l'8/8 — «*le
+riconcilio io con un commit*» — e mai fatto.
+
+### Che cos'erano, misurate una per una
+
+· **`STRIPE_PRICE_ID` non aveva nessun lettore in `src/`.** Nessun
+  `process.env`, nessuna stringa: solo un commento in `piani.ts` e la sua
+  dichiarazione. Ed era marcata `classe: "funzione"` con scritto «*senza, il
+  checkout parte e non sa cosa far pagare*» — **falso dall'8/8**, perche' il
+  checkout sceglie fra gli otto prezzi e senza quello giusto **rifiuta** con
+  «Prezzo non configurato». Conseguenza concreta: il pannello dell'ambiente la
+  segnalava mancante, cioe' mandava Marco a cercare un guasto che non esiste, e
+  chi l'avesse impostata non avrebbe ottenuto niente.
+  Adesso e' `classe: "storica"`, come gli altri nomi che esistono e non si
+  leggono piu'. **Non e' stata cancellata**: sta sulle installazioni vecchie, e
+  toglierla va fatto sapendo dove.
+· **`pianoDelPrezzo` in `piani.ts` era senza chiamanti di produzione.** La
+  citavano tre commenti e le sue tre prove; il lavoro vero lo fa
+  `pianoDaPrezzoIn`. E portava scritto «*esiste un solo `STRIPE_PRICE_ID`*»,
+  vero fino all'8/8 e oggi no: sono otto. **Tolta.** Una funzione morta che
+  spiega un mondo che non c'e' piu' e' peggio di una funzione morta e basta:
+  chi la legge crede di aver capito come funzionano i prezzi.
+
+⚠️ **`STRIPE_PRICE_ID_ULTRA` invece non si tocca**, e va detto perche' sembra
+la gemella dell'altra. `listino-prezzi.ts` la legge come **ripiego dichiarato**
+per le righe vecchie di `subscription`, quelle in cui il webhook scriveva il
+prodotto (`prod_…`) al posto del prezzo. Si toglie quando quelle righe saranno
+migrate: cancellare l'abbonamento di chi paga per far tornare i conti a una
+funzione nuova sarebbe il baratto sbagliato.
+
+### Il cancello, che e' la parte che dura
+
+Una variabile dichiarata `funzione` o `obbligatoria` e **non letta da nessuna
+parte** adesso e' rossa. La riparazione prevista non e' «cancellala»: e'
+«spostala in `storica` e scrivi il perche'», che e' esattamente quello che si e'
+fatto qui.
+
+⚠️ **Non e' il verso opposto del controllo che c'era.** In cima a
+`check-env.mjs` e' scritto che il confronto e' in una direzione sola e che
+«l'elenco puo' contenere di piu'» — resta vero: `AUTH_GOOGLE_SECRET` e
+`AUTH_GITHUB_SECRET` le legge NextAuth per convenzione sul nome, e stanno in un
+elenco di eccezioni **corto, con il motivo scritto accanto a ognuna**. Il
+controllo nuovo guarda **solo** le classi che promettono una conseguenza, e
+lascia stare `storica`, che esiste apposta per dire «c'e', non si legge».
+
+Tre cose imparate scrivendolo, tutte misurando:
+
+· **I commenti non contano, ed e' il cuore della faccenda.**
+  `STRIPE_PRICE_ID` compariva in `piani.ts` dentro un commento: un controllo
+  che cerca il nome nel testo grezzo l'avrebbe trovato e sarebbe stato **verde
+  sul difetto**.
+· **Guarda anche fuori da `src/`.** `APPLE_TEAM_ID`, `APPLE_BUNDLE_ID`,
+  `ANDROID_PACKAGE` e `ANDROID_SHA256` le legge `scripts/gen-app-links.ts`:
+  guardando il solo `src/` sarebbero risultate morte tutte e quattro — quattro
+  falsi rossi al primo colpo, che e' il modo piu' rapido per far spegnere un
+  controllo.
+· **Il nome fra virgolette vale solo dentro `src/`.** Meta' dei prezzi si legge
+  con `leggi(env, "X")`, quindi la forma serve; ma contarla anche negli script
+  vorrebbe dire che **il cancello stesso** tiene in vita una variabile morta
+  scrivendone il nome nell'elenco delle eccezioni. Un controllo che si
+  autoconferma e' la forma peggiore di verifica.
+
+**Collaudato rimettendo dentro il difetto**: `STRIPE_PRICE_ID` riportata a
+`funzione` → rosso, con scritto il nome; rimessa a `storica` → verde.
+
+### Verifiche
+
+`tsc --noEmit` pulito · lint pulito · unitari verdi · `test:env` **7 su 7**
+(due controlli nuovi) · cancello roadmap verde. Le prove di `pianoDelPrezzo`
+sono uscite con lei, e non lasciano scoperto niente: le stesse domande hanno
+risposte migliori in `tests/listino-prezzi.test.ts`, che riconosce fascia e
+piano da ciascuno degli otto prezzi.
+
+⚠️ **Cosa NON e' provato**: che il checkout vero funzioni, perche' i prezzi su
+Stripe non esistono ancora. E' la meta' di Marco, ed e' l'unica cosa che resta
+della voce 99.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 9 agosto 2026 (trentaseiesimo blocco) - «adatta il riquadro» duplicava a ogni clic, e il commento diceva che non poteva
 
 Marco: «fai la 6, gli oggetti fit-box». Sesto dei rilievi.

@@ -134,22 +134,17 @@ export const risolviPiano = (
   return { piano, fonte, scadeIl: null };
 };
 
-/**
- * Quale piano dà un `priceId` di Stripe.
- *
- * ⚠️ Oggi risponde sempre `pro`, e non è una svista: esiste **un solo**
- * `STRIPE_PRICE_ID` fra le variabili d'ambiente, e i pagamenti sono spenti
- * (`PIANI_A_PAGAMENTO_ATTIVI = false`). Il giorno che nasce il price id
- * dell'Ultra, si aggiunge qui — in un posto solo, e chi legge sa dove
- * guardare. Fingere adesso una mappa completa vorrebbe dire scrivere un elenco
- * di identificativi inventati che nessuno potrebbe verificare.
- */
-export const pianoDelPrezzo = (priceId: string | null | undefined): Piano | null => {
-  if (!priceId) return null;
-  const ultra = process.env.STRIPE_PRICE_ID_ULTRA?.trim();
-  if (ultra && priceId === ultra) return "ultra";
-  return "pro";
-};
+// ── `pianoDelPrezzo` È STATA TOLTA IL 9/8, e resta scritto perché ────────────
+// Diceva quale piano desse un `priceId` di Stripe leggendo `STRIPE_PRICE_ID` e
+// `STRIPE_PRICE_ID_ULTRA`, cioè il mondo in cui il Pro aveva **un prezzo solo**.
+// Dall'8/8 i prezzi sono otto e la risposta la dà `pianoDaPrezzoIn` in
+// `features/prezzi/listino-prezzi.ts`, che li riconosce tutti e porta con sé il
+// ripiego dichiarato per le righe vecchie.
+// ⚠️ Non è stata sostituita: era già **senza chiamanti di produzione** — la
+// citavano tre commenti e le sue prove — e il suo commento continuava a dire
+// «esiste un solo STRIPE_PRICE_ID», che dall'8/8 è falso. Una funzione morta
+// che spiega un mondo che non c'è più è peggio di una funzione morta e basta:
+// chi la legge crede di aver capito come funzionano i prezzi.
 
 /** Come si chiama un piano davanti a una persona. */
 /**

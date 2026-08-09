@@ -82,7 +82,7 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 56 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
 | 57 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
 | 58 | **97** | **La collezione «poster che dicono qualcosa»** |
-| 59 | **99** | **🔑 Gli otto Price ID su Stripe — la mappa sul server c'è, restano due variabili vecchie** |
+| 59 | **99** | **🔑 Gli otto Price ID su Stripe — resta solo crearli, ed è di Marco** |
 
 ### Perché stanno in quest'ordine
 

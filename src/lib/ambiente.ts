@@ -187,22 +187,33 @@ export const AMBIENTE: VoceAmbiente[] = [
 
   // ── Pagamenti ───────────────────────────────────────────────────────────
   { nome: "STRIPE_SECRET_KEY", classe: "funzione", area: "pagamenti", senza: "nessuno può abbonarsi: il checkout non parte", schema: testo },
-  { nome: "STRIPE_PRICE_ID", classe: "funzione", area: "pagamenti", senza: "il checkout parte e non sa cosa far pagare", schema: testo },
-  // ⚠️ NON IMPOSTATA, ED È GIUSTO COSÌ (4/8). Il price id dell'Ultra su Stripe
-  // non esiste ancora: senza, `pianoDelPrezzo` risponde `pro` a qualunque
-  // pagamento, che è il comportamento corretto finché l'Ultra non si vende.
-  // Sta in questo elenco perché `piani.ts` la LEGGE — e il gate `test:env`
-  // pretende che ogni variabile letta da `src/` sia dichiarata qui. Non è
-  // burocrazia: una variabile letta e non dichiarata è una funzione che dipende
-  // da qualcosa che nessuno sa di dover impostare.
-  { nome: "STRIPE_PRICE_ID_ULTRA", classe: "funzione", area: "pagamenti", senza: "un pagamento Ultra viene letto come Pro, che oggi e' corretto perche' l'Ultra non si vende", schema: testo },
+  // ⚠️ STORICA DAL 9/8, e prima diceva una cosa falsa. Era marcata «funzione»
+  // con scritto «senza, il checkout parte e non sa cosa far pagare»: dall'8/8 il
+  // checkout sceglie fra gli otto prezzi qui sotto e **nessuno la legge più** —
+  // verificato, non c'è un solo `process.env.STRIPE_PRICE_ID` in `src/`. Una
+  // variabile dichiarata necessaria e mai letta manda a cercare un guasto che
+  // non esiste: il pannello dell'ambiente la segnalava mancante, e chi la
+  // impostava non otteneva niente. Resta qui, come le altre storiche, perché
+  // esiste sulle installazioni vecchie e toglierla va fatto sapendo dove.
+  { nome: "STRIPE_PRICE_ID", classe: "storica", area: "pagamenti", senza: "niente: dall'8/8 il checkout sceglie fra gli otto prezzi e questa non viene piu' letta", schema: testo },
+  // ⚠️ QUESTA INVECE SI LEGGE ANCORA, e non è la gemella di quella qui sopra.
+  // `listino-prezzi.ts` la usa come **ripiego dichiarato** per le righe vecchie
+  // di `subscription`, quelle in cui il webhook scriveva il prodotto (`prod_…`)
+  // al posto del prezzo. Si toglie quando quelle righe saranno migrate, non
+  // adesso: cancellare l'abbonamento di chi paga per far tornare i conti a una
+  // funzione nuova sarebbe il baratto sbagliato.
+  // ⚠️ Fino al 9/8 questo commento nominava `pianoDelPrezzo`, che nel frattempo
+  // è stata tolta: la legge `pianoDaPrezzoIn`.
+  { nome: "STRIPE_PRICE_ID_ULTRA", classe: "funzione", area: "pagamenti", senza: "un pagamento Ultra registrato con una riga vecchia viene letto come Pro", schema: testo },
 
   // ── GLI OTTO PREZZI DELL'OFFERTA DEFINITIVA (8/8) ────────────────────────
   // ⚠️ OTTO, non sei: la promozione dei primi 500 RESTA ai rinnovi, quindi ha
   // bisogno dei suoi due prezzi ricorrenti e non si puo' ottenere con uno
   // sconto applicato una volta sola. I due `STRIPE_PRICE_ID*` qui sopra sono i
-  // vecchi, di quando il Pro aveva un prezzo solo: restano finche' il checkout
-  // non e' migrato, poi si tolgono.
+  // vecchi, di quando il Pro aveva un prezzo solo. ⚠️ Questa riga diceva
+  // «restano finche' il checkout non e' migrato, poi si tolgono», e il checkout
+  // e' migrato l'8/8: il 9/8 la prima e' passata a «storica» e la seconda e'
+  // rimasta perche' serve alle righe vecchie, con scritto sopra il perche'.
   // ⚠️ Senza uno di questi il checkout di quella fascia **rifiuta**, non
   // ripiega su un altro prezzo: far pagare una cifra diversa da quella letta
   // e' peggio di non far pagare.
