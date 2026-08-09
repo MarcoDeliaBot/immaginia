@@ -28,6 +28,21 @@ import {
   SCALA_BETA,
   TETTO_MESI_INVITI,
 } from "@/features/premi/premi";
+import {
+  CONDIZIONI_SEGNALAZIONE,
+  eCondizione,
+  eEsito,
+  frasePerEsito,
+} from "@/features/premi/segnalazioni";
+
+/** Una segnalazione mia, come la manda `/api/premi/segnalazioni`. */
+interface MiaSegnalazione {
+  id: string;
+  estratto: string;
+  quando: string;
+  esito: string | null;
+  condizioneMancante: string | null;
+}
 
 interface Stato {
   codice: string | null;
@@ -45,6 +60,11 @@ interface Stato {
 
 export const PremiClient = () => {
   const [dati, setDati] = useState<Stato | null>(null);
+  // ⚠️ Caricato a parte, e non dentro `/api/premi`: quella risposta la legge
+  // ogni apertura della pagina, mentre questa e' una lista che puo' avere
+  // cinquanta righe. Tenerle separate vuol dire che un elenco lungo non
+  // rallenta il saldo, che e' la cosa per cui la gente apre questa pagina.
+  const [segnalazioni, setSegnalazioni] = useState<MiaSegnalazione[]>([]);
   const [caricando, setCaricando] = useState(true);
   const [copiato, setCopiato] = useState(false);
   const [codiceScritto, setCodiceScritto] = useState("");
@@ -61,6 +81,13 @@ export const PremiClient = () => {
       setDati(corpo?.data ?? null);
     } catch {
       setDati(null);
+    }
+    try {
+      const r = await fetch("/api/premi/segnalazioni");
+      const corpo = r.ok ? await r.json() : null;
+      setSegnalazioni(Array.isArray(corpo?.data) ? corpo.data : []);
+    } catch {
+      setSegnalazioni([]);
     }
     setCaricando(false);
   }, []);
@@ -233,11 +260,27 @@ export const PremiClient = () => {
         <h2 className="flex items-center gap-2 text-[19px] font-bold text-slate-900">
           <MessageSquareHeart className="size-5 text-violet-600" /> Segnalazioni
         </h2>
+        {/* ⚠️ QUI C'ERA UN CRITERIO DIVERSO DA QUELLO DEL CONTRATTO (corretto il
+            9/8). Diceva «quando ha prodotto una correzione o è entrata nella
+            roadmap»: due cose che decidiamo noi, dopo. I Termini invece
+            elencano tre condizioni verificabili, e i Termini sono il documento
+            che il cliente accetta — se una pagina promette un criterio diverso,
+            è la pagina la bugia. Le tre frasi arrivano adesso da un file solo,
+            che leggono anche /beta e il pannello. */}
         <p className="mt-1 text-[15px] leading-6 text-slate-600">
-          Una segnalazione conta come <strong>accettata</strong> quando ha
-          prodotto una correzione o è entrata nella roadmap. Non basta dire
-          «bello»: serve dire cosa non funziona, e come.
+          Una segnalazione è <strong>accolta</strong> quando soddisfa tutte e tre
+          queste condizioni. Sono verificabili: non è un giudizio nostro.
         </p>
+        <ul
+          data-testid="premi-condizioni"
+          className="mt-3 space-y-2 text-[15px] leading-6 text-slate-700"
+        >
+          {CONDIZIONI_SEGNALAZIONE.map((c) => (
+            <li key={c.id}>
+              <strong>{c.titolo}</strong> — {c.spiega}
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-4 flex flex-wrap gap-3">
           {SCALA_BETA.map((s) => {
@@ -273,6 +316,45 @@ export const PremiClient = () => {
             </>
           )}
         </p>
+
+        {/* ── LE TUE, UNA PER UNA (9/8) ──
+            È la promessa dei Termini messa in pratica: «se non accogliamo una
+            segnalazione ti diciamo quale delle tre condizioni manca». Prima
+            c'era solo il numero qui sopra, e chi ne aveva mandate cinque non
+            poteva sapere quali due fossero state contate né perché le altre no
+            — cioè la promessa esisteva solo sulla carta del contratto. */}
+        {segnalazioni.length > 0 && (
+          <ul
+            data-testid="premi-mie-segnalazioni"
+            className="mt-4 space-y-2 border-t pt-4"
+          >
+            {segnalazioni.map((s) => {
+              const esito = eEsito(s.esito) ? s.esito : "in-attesa";
+              const cond = eCondizione(s.condizioneMancante) ? s.condizioneMancante : null;
+              return (
+                <li
+                  key={s.id}
+                  data-testid="premi-mia-segnalazione"
+                  data-esito={esito}
+                  className="text-[14.5px] leading-6"
+                >
+                  <span className="text-slate-500 tabular-nums">{s.quando}</span>{" "}
+                  <span className="text-slate-700">«{s.estratto}»</span>
+                  <br />
+                  <span
+                    className={
+                      esito === "accolta"
+                        ? "font-semibold text-emerald-700"
+                        : "text-slate-600"
+                    }
+                  >
+                    {frasePerEsito(esito, cond)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
     </div>
   );

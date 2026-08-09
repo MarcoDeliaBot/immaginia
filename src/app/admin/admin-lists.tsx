@@ -31,6 +31,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { Check, RotateCcw, ShieldAlert, Trash2 } from "lucide-react";
 
+import {
+  CONDIZIONI_SEGNALAZIONE,
+  condizioneDi,
+  eCondizione,
+} from "@/features/premi/segnalazioni";
+
 import { AdminBlocco } from "./admin-blocco";
 import { fmtDate, type ActivityRow, type FeedbackRow, type ReportRow } from "./admin-types";
 
@@ -112,10 +118,12 @@ export const AdminFeedbackList = ({
   rows,
   toggleFeedbackRead,
   toggleFeedbackAccetta,
+  decidiFeedback,
 }: {
   rows: FeedbackRow[];
   toggleFeedbackRead: (id: string, letto: boolean) => void | Promise<void>;
   toggleFeedbackAccetta: (id: string, accettata: boolean) => void | Promise<void>;
+  decidiFeedback: (id: string, condizione: string) => void | Promise<void>;
 }) => (
   <>
 
@@ -143,6 +151,7 @@ export const AdminFeedbackList = ({
                   data-testid="feedback-item"
                   data-read={r.readAt ? "true" : "false"}
                   data-accettato={r.accettato ? "1" : "0"}
+                  data-esito={r.esito ?? "in-attesa"}
                   className={
                     r.readAt
                       ? "adm-pannello opacity-70"
@@ -188,6 +197,57 @@ export const AdminFeedbackList = ({
                       <Check className="size-4" />
                       {r.accettato ? "Accettata" : "Accetta"}
                     </button>
+                    {/* ── NON ACCOLGO, E DICO PERCHE' (9/8) ──
+                        I Termini (sez. 23) promettono: «se non accogliamo una
+                        segnalazione ti diciamo quale delle tre condizioni
+                        manca». Con il solo pulsante qui accanto la promessa era
+                        impossibile da mantenere — il suo «off» rimette la riga
+                        nello stesso stato di quelle **non ancora guardate**,
+                        quindi non esisteva nemmeno il concetto di rifiuto.
+                        ⚠️ La condizione si sceglie PRIMA di rifiutare: la rotta
+                        respinge un rifiuto in bianco con un 400, e qui il
+                        pulsante resta spento finche' non c'e' una scelta. Le
+                        tre voci arrivano da `features/premi/segnalazioni.ts`,
+                        la stessa fonte che leggono /beta e /premi. */}
+                    <select
+                      data-testid="feedback-condizione"
+                      defaultValue=""
+                      id={`cond-${r.id}`}
+                      aria-label="Quale condizione manca"
+                      className="h-11 rounded-lg border bg-adm-surface px-2.5 text-[14px] text-adm-fg"
+                    >
+                      <option value="">Quale condizione manca…</option>
+                      {CONDIZIONI_SEGNALAZIONE.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.titolo}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      data-testid="feedback-non-accolgo"
+                      onClick={() => {
+                        const sel = document.getElementById(
+                          `cond-${r.id}`,
+                        ) as HTMLSelectElement | null;
+                        if (sel?.value) void decidiFeedback(r.id, sel.value);
+                      }}
+                      className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-danger-bordo"
+                      title="Registra il rifiuto con il motivo, e lo fa vedere a chi ha scritto"
+                    >
+                      Non accolgo
+                    </button>
+                    {r.esito === "non-accolta" && (
+                      <span
+                        data-testid="feedback-esito"
+                        className="text-[13.5px] text-adm-muted"
+                      >
+                        Non accolta
+                        {r.condizioneMancante && eCondizione(r.condizioneMancante)
+                          ? ` — ${condizioneDi(r.condizioneMancante).titolo}`
+                          : ""}
+                      </span>
+                    )}
                     <button
                       type="button"
                       data-testid="feedback-toggle-read"

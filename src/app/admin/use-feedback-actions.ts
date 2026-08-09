@@ -56,11 +56,46 @@ export const useFeedbackActions = (
       scrivi(
         id,
         `accetta?on=${on ? 1 : 0}`,
-        (r) => ({ ...r, accettato: on }),
-        (r) => ({ ...r, accettato: !on }),
+        (r) => ({ ...r, accettato: on, esito: on ? "accolta" : "in-attesa" }),
+        (r) => ({ ...r, accettato: !on, esito: on ? "in-attesa" : "accolta" }),
       ),
     [scrivi],
   );
 
-  return { toggleFeedbackRead, toggleFeedbackAccetta };
+  /**
+   * NON ACCOLGO, e dico quale delle tre condizioni manca (9/8).
+   *
+   * ⚠️ Ha un corpo JSON, quindi non passa da `scrivi`: quella manda solo la
+   * coda dell'indirizzo. Il ripristino resta, e qui pesa il doppio — una riga
+   * che si dipinge di rosso su una scrittura mai avvenuta fa credere a chi
+   * amministra di aver gia' risposto a qualcuno.
+   */
+  const decidiFeedback = useCallback(
+    async (id: string, condizione: string) => {
+      let prima: FeedbackRow | undefined;
+      setRows((rs) =>
+        rs.map((r) => {
+          if (r.id !== id) return r;
+          prima = r;
+          return { ...r, accettato: false, esito: "non-accolta", condizioneMancante: condizione };
+        }),
+      );
+      try {
+        const risposta = await fetch(
+          `/api/admin/feedback/${encodeURIComponent(id)}/decidi`,
+          {
+            method: "POST",
+            headers: { ...adminHeaders(key), "Content-Type": "application/json" },
+            body: JSON.stringify({ esito: "non-accolta", condizione }),
+          },
+        );
+        if (!risposta.ok) throw new Error("failed");
+      } catch {
+        setRows((rs) => rs.map((r) => (r.id === id && prima ? prima : r)));
+      }
+    },
+    [key, setRows],
+  );
+
+  return { toggleFeedbackRead, toggleFeedbackAccetta, decidiFeedback };
 };

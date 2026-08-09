@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SCALA_BETA } from "@/features/premi/premi";
-import { PREZZO_ANNO, euro } from "@/features/prezzi/prezzi";
+import { CONDIZIONI_SEGNALAZIONE } from "@/features/premi/segnalazioni";
+import { PREZZO_ANNO } from "@/features/prezzi/prezzi";
 import { Briciole } from "@/components/briciole";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -11,11 +12,21 @@ import { Briciole } from "@/components/briciole";
 // ── LA COSA PIÙ IMPORTANTE DI QUESTA PAGINA È IL CRITERIO ──
 // «Feedback veri» senza una definizione è una promessa che qualcuno si sentirà
 // tradire: manda tre messaggi, non riceve niente, e ha ragione lui a
-// arrabbiarsi. Qui **accettata** ha un significato verificabile — ha prodotto
-// una correzione o è entrata nella roadmap — e la scala è scritta col numero:
-// due accettate valgono tre mesi, cinque ne valgono dodici.
+// arrabbiarsi. La scala è scritta col numero — due accolte valgono tre mesi,
+// cinque ne valgono dodici — e le condizioni sono tre, verificabili.
 //
-// Il criterio si conta da solo, e chi legge sa esattamente cosa deve fare.
+// ⚠️ **IL CRITERIO È CAMBIATO IL 9/8, E NON PER GUSTO.** Questa pagina diceva
+// «ha prodotto una correzione o è entrata nella roadmap»: due cose che
+// decidiamo noi, dopo. I Termini di servizio (sez. 23), scritti l'8/8, dicono
+// un'altra cosa — riproducibile coi passi indicati, non già nota, su una
+// funzione pubblicata — e aggiungono «sono condizioni verificabili, non un
+// giudizio». Erano **due criteri diversi sullo stesso programma**, e si
+// escludevano su un caso che stava scritto proprio qui: fra le cose che
+// «contano» c'era «manca una cosa che uso ogni giorno», cioè una richiesta di
+// funzione, che la terza condizione esclude. Chi leggeva la pagina e chi
+// leggeva il contratto riceveva risposte opposte sullo stesso messaggio.
+// Vince il contratto: è il documento vincolante. Le tre frasi vengono adesso da
+// `features/premi/segnalazioni.ts`, che leggono anche /premi e il pannello.
 //
 // ── E DICE ANCHE COSA NON VALE ──
 // «Bello» non è una segnalazione. Dirlo prima costa una riga e risparmia una
@@ -76,10 +87,20 @@ export default function BetaPage() {
           Cosa vuol dire «accettata»
         </h2>
         <p className="mt-2 text-[16px] leading-7 text-slate-700">
-          Una segnalazione è accettata quando ha prodotto <strong>una
-          correzione</strong> o è <strong>entrata nella roadmap</strong>. Non è
-          un giudizio a sentimento: o è cambiato qualcosa nel prodotto, o no.
+          Una segnalazione è accolta quando soddisfa <strong>tutte e tre</strong>
+          queste condizioni. Sono verificabili: non è un giudizio nostro, e se
+          non la accogliamo ti diciamo <strong>quale delle tre manca</strong>.
         </p>
+        <ul className="mt-4 space-y-2.5 text-[16px] leading-7 text-slate-700">
+          {CONDIZIONI_SEGNALAZIONE.map((c, i) => (
+            <li key={c.id}>
+              <strong>
+                {i + 1}. {c.titolo}
+              </strong>{" "}
+              — {c.spiega}
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <div>
@@ -88,7 +109,7 @@ export default function BetaPage() {
               <li>«Il pulsante X non fa niente se prima faccio Y»</li>
               <li>«Su telefono questo testo esce dallo schermo»</li>
               <li>«Mi aspettavo che salvasse, e invece ho perso il lavoro»</li>
-              <li>«Manca una cosa che uso ogni giorno: ecco quale e perché»</li>
+              <li>«Questo numero è sbagliato: dovrebbe dire X, dice Y»</li>
             </ul>
           </div>
           <div>
@@ -98,11 +119,27 @@ export default function BetaPage() {
               <li>«Non mi piace il viola»</li>
               <li>La stessa cosa segnalata due volte</li>
               <li>Cose che dipendono dal tuo computer o dalla tua rete</li>
+              <li>«Manca una funzione che vorrei»</li>
             </ul>
           </div>
         </div>
 
+        {/* ⚠️ Le richieste di funzione NON spariscono dalla pagina: cambiano
+            posto. Sono utili e le vogliamo — ma la terza condizione chiede una
+            funzione già pubblicata, quindi contarle per i mesi vorrebbe dire
+            promettere una cosa che il contratto esclude. Tacerlo sarebbe
+            peggio: chi ne manda cinque aspetterebbe dodici mesi che non
+            arrivano. */}
         <p className="mt-5 text-[15.5px] leading-7 text-slate-700">
+          <strong>E le idee?</strong> Le vogliamo, e le leggiamo tutte — ma non
+          contano per i mesi: la terza condizione chiede una funzione che esista
+          già. Per quelle c&apos;è la{" "}
+          <Link href="/roadmap" className="underline">
+            roadmap pubblica
+          </Link>
+          , dove si vota cosa costruiamo prima.
+        </p>
+        <p className="mt-3 text-[15.5px] leading-7 text-slate-700">
           Lo diciamo prima perché è giusto: senza un criterio scritto, «feedback
           vero» diventa una promessa che qualcuno si sente tradire — e avrebbe
           ragione.
@@ -146,9 +183,15 @@ export default function BetaPage() {
       </div>
 
       <p className="mt-8 text-[14.5px] leading-6 text-slate-500">
+        {/* ⚠️ Qui c'era `euro(SCALA_BETA[1].mesi)`: il formattatore di VALUTA
+            applicato a un numero di MESI. Rendeva «12» per combinazione —
+            `euro(12)` passa da `euroDaCentesimi(1200)` — quindi la pagina era
+            giusta per caso. Il giorno in cui la scala prendesse un valore non
+            intero, o `euro()` imparasse il simbolo, questa riga avrebbe scritto
+            «se ne guadagni 12 €» su una pagina pubblica. */}
         I mesi guadagnati si applicano da soli quando ti abboni: li trovi già
-        scontati alla cassa. Se ne guadagni {euro(SCALA_BETA[1].mesi)} usi
-        Immaginia Pro per un anno senza pagare niente.
+        scontati alla cassa. Se ne guadagni {SCALA_BETA[1].mesi} usi Immaginia
+        Pro per un anno senza pagare niente.
       </p>
     </main>
   );

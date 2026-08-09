@@ -445,7 +445,10 @@ export default async function PrezziPage({
 
             <div className="sec-head" style={{ marginTop: 46 }}>
               <h2>E rispetto a Canva</h2>
-              <p className="lead">Prezzi di listino italiani, all&apos;anno.</p>
+              <p className="lead">
+                Prezzi di listino italiani, all&apos;anno. Listino Canva verificato il
+                9 agosto 2026.
+              </p>
             </div>
 
             <div className="pz-tabella-wrap">
@@ -472,8 +475,19 @@ export default async function PrezziPage({
               </table>
             </div>
 
+            {/* ⚠️ LA PERCENTUALE LEGGE LA STESSA CIFRA DELLA TABELLA (9/8).
+                Chiamava `scontoSuCanva()` senza argomenti, cioè fissa su 79/110 =
+                28%, mentre la riga qui sopra mostra `proAnno`, che con la
+                promozione accesa diventa 59. Sarebbe uscita una tabella con
+                «59 €» e la riga sotto con «28% in meno», quando il vero è 46:
+                due numeri incoerenti a un centimetro di distanza, su una pagina
+                che vende. Dormiva solo perché i pagamenti sono spenti.
+                ⚠️ Le due descrizioni indicizzate restano invece sul 28% fisso, ed
+                è voluto: il motivo sta in `listino.ts` — una pagina in cache non
+                può promettere il 46% a chi arriva dopo il cinquecentesimo. */}
             <p className="lead" style={{ marginTop: 18 }}>
-              Siamo il <strong>{scontoSuCanva()}% in meno</strong> di Canva Pro. Ma la
+              Siamo il <strong>{scontoSuCanva(proAnno / 100)}% in meno</strong> di Canva
+              Pro. Ma la
               differenza vera non è il prezzo: rimuovere lo sfondo, ridimensionare un
               disegno e tenere un Brand Kit da loro sono funzioni a pagamento — da noi
               l&apos;editor completo è gratis.{" "}

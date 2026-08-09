@@ -35,6 +35,17 @@ export interface FeedbackRow {
   readAt?: string | null;
   /** «Accettata» vale dei soldi: e' la scala dei beta tester (v31). */
   accettato?: boolean;
+  /**
+   * A che punto e' la decisione (v51, 9/8).
+   *
+   * ⚠️ Non e' un doppione di `accettato`: quello e' un booleano, e `false`
+   * voleva dire tanto «valutata e non accolta» quanto «nessuno l'ha ancora
+   * guardata». Con due stati schiacciati in uno era impossibile dire a una
+   * persona **quale delle tre condizioni** mancava — che e' una promessa dei
+   * Termini, sez. 23.
+   */
+  esito?: string | null;
+  condizioneMancante?: string | null;
 }
 
 export interface ActivityRow {

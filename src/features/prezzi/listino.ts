@@ -209,8 +209,39 @@ export const mesiRegalati = (mensileCent: number, annualeCent: number): number =
 
 // ── CONCORRENZA ───────────────────────────────────────────────────────────────
 
-/** Canva, listino **italiano** in centesimi (verificato il 30/7 da Marco). */
-export const CANVA = { proAnno: 11_000, businessAnno: 17_000 } as const;
+/**
+ * Canva, listino **italiano** in centesimi.
+ *
+ * ── DOVE VENGONO QUESTE CIFRE ────────────────────────────────────────────────
+ * Fonte: `https://www.canva.com/it_it/prezzi/`.
+ * Cifre **riverificate il 9 agosto 2026**. ⚠️ Quella data la cerca un cancello:
+ * va tenuta su UNA riga sola, e va cambiata quando qualcuno riverifica davvero.
+ * La pagina si autodichiara mercato italiano nel proprio payload
+ * (`"u":"IT"`, `"currency":"EUR"`), quindi le cifre sono in euro all'origine e
+ * non sono una conversione da dollari — che e' l'errore che questa costante
+ * esiste per impedire. Gli **annuali** (110 e 170) sono stati letti a schermo;
+ * i **mensili** (12 e 17) dal listino incorporato nella stessa pagina, e
+ * tornano con l'aritmetica che Canva stessa pubblica («16% di risparmio
+ * minimo»: 170/204 = 16,7%, che e' il minore dei due risparmi).
+ *
+ * ⚠️ **CANVA TEAMS NON ESISTE PIU'** per chi si abbona oggi: la sua FAQ lo
+ * dichiara. Le cifre che girano nei blog (11,99 €, 9 € a persona) sono
+ * **storiche e non acquistabili** — non vanno usate in un confronto.
+ *
+ * ⚠️ **L'IVA NON E' VERIFICATA, ed e' l'unico buco che resta.** Il nostro
+ * listino e' dichiarato IVA inclusa e `/prezzi` lo scrive; la pagina di Canva
+ * non contiene ne' «IVA» ne' «imposte». Se il loro fosse IVA esclusa, 110
+ * diventerebbe 134,20 e il nostro «28% in meno» diventerebbe 41% — cioe'
+ * staremmo **sottovendendo**, non esagerando. Ma un confronto pubblicitario
+ * si fa su basi omogenee (D.Lgs 145/2007), quindi va chiuso: si compra un mese
+ * e si legge la fattura, ed e' una cosa che tocca a Marco.
+ */
+export const CANVA = {
+  proAnno: 11_000,
+  proMese: 1_200,
+  businessAnno: 17_000,
+  businessMese: 1_700,
+} as const;
 
 /**
  * Di quanto siamo sotto Canva Pro, in percentuale intera.

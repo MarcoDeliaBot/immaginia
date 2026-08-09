@@ -122,7 +122,12 @@ const delivered = [
   "C'\u00e8 una pagina per i beta tester che spiega esattamente cosa vuol dire «segnalazione accettata»: due valgono 3 mesi di Pro, cinque ne valgono 12",
   // Release 2026.07.30-68
   "I mesi di Pro guadagnati portando amici o mandando segnalazioni accettate si applicano da soli alla cassa, gi\u00e0 scontati",
-  "Chi entra con un codice invito paga 1 \u20ac il primo mese",
+  // ⚠️ QUESTO E' UN DIARIO DI RILASCI, quindi la riga non si cancella: si
+  // coniuga al passato e si dice quando è finita. Cancellarla farebbe mentire
+  // la storia; lasciarla al presente faceva promettere al pubblico una
+  // promozione chiusa l'8 agosto — ed è rimasta viva su una pagina indicizzata
+  // per due giorni dopo che il checkout aveva smesso di applicarla.
+  "Chi entrava con un codice invito pagava un euro il primo mese \u2014 promozione chiusa l'8 agosto 2026: oggi chi usa un codice invito paga il prezzo di listino",
   "La finestra «Passa a Pro» dice quanto costa invece di elencare solo cosa ottieni, e sulla pagina dei prezzi il numero di posti rimasti \u00e8 quello vero",
   "C'\u00e8 una pagina «Immaginia o Canva?» col confronto onesto \u2014 comprese le tre cose che Canva fa meglio di noi",
   // Release 2026.07.30-67
@@ -133,7 +138,10 @@ const delivered = [
   "Le scadenze delle schede si scaricano come file di calendario: lo apri con Google Calendar, Apple Calendar o Outlook \u2014 le schede gi\u00e0 fatte non entrano",
   "La bacheca si filtra per testo, etichetta, persona, «in scadenza» o «nascondi fatte»: le colonne restano tutte al loro posto e c'\u00e8 sempre scritto quante schede stai nascondendo",
   "Nel flusso di revisione c'\u00e8 «Pubblicato» dopo «Approvato»: approvato vuol dire che il lavoro va bene, pubblicato che \u00e8 uscito davvero",
-  "C'\u00e8 la pagina Premi: un tuo codice invito, un mese di Pro gratis per ogni amico che si abbona (fino a dodici l'anno), e 1 \u20ac il primo mese per chi entra col tuo codice. Chi ci segnala problemi veri guadagna 3 mesi con 2 segnalazioni accettate, 12 con 5",
+  // ⚠️ Due correzioni sulla stessa riga (9/8): il tetto non è annuale — nel
+  // codice è sul totale di sempre, e «l'anno» prometteva il doppio — e lo
+  // sconto a chi usa il codice non esiste più dall'8 agosto.
+  "C'\u00e8 la pagina Premi: un tuo codice invito e un mese di Pro gratis per ogni amico che si abbona, fino a dodici in tutto. Chi ci segnala problemi veri guadagna 3 mesi con 2 segnalazioni accolte, 12 con 5",
   // Release 2026.07.30-65
   "Su una scheda della bacheca scegli chi se ne occupa: i cerchietti con le iniziali si vedono anche dall'esterno, senza aprirla",
   "Il pulsante «Avvisa per email» manda a chi \u00e8 assegnato una mail con la bacheca, la scadenza e il link per aprire \u2014 e se premi due volte non parte due volte",
