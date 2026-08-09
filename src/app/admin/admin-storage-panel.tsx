@@ -1,186 +1,247 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DIAGNOSTICA STORAGE — pannello Admin (23/7; estratto qui il 26/7).
+// IL TETTO DELLO STORAGE — GUARDARE, APRIRE, CHIUDERE (8/8 sera)
 //
-// Due correzioni nate dalle segnalazioni di Marco:
+// ── PERCHE' ESISTE ──
+// Il tetto e' stato spinto in produzione chiuso, ed era giusto. Ma senza
+// nessun modo di aprirlo: l'unica via era una riga di SQL a mano sul database.
+// Una porta che si chiude e non si riapre non e' prudenza, e' un guasto.
 //
-// 1. Si chiamava «Diagnostica storage R2» e faceva credere che servisse
-//    configurare Cloudflare R2. Non serve: lo storage di produzione sarà
-//    SeaweedFS sul VPS, e le STORAGE_* sono lo standard S3, non qualcosa di
-//    specifico di R2.
-// 2. Mostrava un ❌ ROSSO per uno stato **previsto** (nessuno storage
-//    configurato), contraddicendo il testo che diceva «oggi non devi
-//    configurare niente». Un rosso su una cosa normale insegna a ignorare i
-//    rossi. Ora gli esiti sono tre: verde funziona · grigio non ancora
-//    configurato (previsto) · rosso configurato ma non risponde.
+// ── ⚠️ APRIRE PRETENDE UN NUMERO, CHIUDERE NO ──
+// Per aprire bisogna scrivere quanti byte ci sono GIA' su R2. Non c'e' un
+// «apri e vediamo»: il contatore parte da li', e se parte da zero su un bucket
+// pieno il tetto dira' «hai ancora otto giga» quando magari ne restano due.
+// Chiudere invece si puo' sempre, subito, senza scrivere niente — perche' nel
+// momento in cui qualcosa va storto il gesto giusto dev'essere anche il piu'
+// facile.
 //
-// Estratto da `page.tsx` per restituire subito le righe che gli avevo fatto
-// crescere: il tetto del file torna sotto il valore di partenza.
+// ⚠️ IL NUMERO E' DELL'ACCOUNT, NON DEL BUCKET. I 10 GB gratuiti di R2 si
+// contano per account, e in questo account i bucket sono piu' di uno: va
+// sommato quello che occupano tutti. Sta scritto nel riquadro perche' e'
+// esattamente il genere di dettaglio che si dimentica leggendo una schermata.
+//
+// ── IL RIQUADRO DICE ANCHE QUANDO NON SA ──
+// Se la lettura fallisce non mostra zeri: mostra il motivo. «Zero» e «non lo
+// so» si somigliano su uno schermo e vogliono dire cose opposte.
 // ─────────────────────────────────────────────────────────────────────────────
-import { useCallback, useState } from "react";
-import { Database, RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { AlertTriangle, Lock, RefreshCw, Unlock } from "lucide-react";
 
 import { adminHeaders } from "./admin-types";
 
-export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
-  // La forma della risposta cambia col percorso (config assente, prova
-  // fallita, prova riuscita): si legge quello che c'è, senza pretendere una
-  // struttura fissa da un endpoint diagnostico.
-  const [sh, setSh] = useState<any>(null);
-  const [shBusy, setShBusy] = useState(false);
+interface Stato {
+  ok: boolean;
+  errore?: string;
+  scrittureBloccate: boolean;
+  byteConfermati: number;
+  bytePrenotati: number;
+  byteLiberi: number;
+  byteTetto: number;
+  classAPeriodo: number;
+  classBPeriodo: number;
+  periodo: string;
+  riconciliatoIl: string | null;
+  prenotazioniVive: number;
+  inQuarantena: number;
+}
 
-  const checkStorage = useCallback(async () => {
-    setShBusy(true);
-    setSh(null);
+const GB = 1024 * 1024 * 1024;
+
+const peso = (byte: number) =>
+  byte >= GB
+    ? `${(byte / GB).toFixed(2)} GB`
+    : byte >= 1_048_576
+      ? `${(byte / 1_048_576).toFixed(1)} MB`
+      : `${(byte / 1024).toFixed(0)} kB`;
+
+export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
+  const [stato, setStato] = useState<Stato | null>(null);
+  const [inCorso, setInCorso] = useState(false);
+  const [gb, setGb] = useState("");
+  const [errore, setErrore] = useState<string | null>(null);
+
+  const leggi = useCallback(async () => {
+    setInCorso(true);
+    setErrore(null);
     try {
-      const response = await fetch("/api/admin/storage-health", {
-        headers: adminHeaders(adminKey),
-      });
-      const body = await response
-        .json()
-        .catch(() => ({ ok: false, error: "risposta non leggibile" }));
-      setSh(body);
-    } catch (error) {
-      setSh({
-        ok: false,
-        error: error instanceof Error ? error.message : String(error),
-      });
+      const r = await fetch("/api/admin/storage-tetto", { headers: adminHeaders(adminKey) });
+      setStato((await r.json()) as Stato);
+    } catch (e) {
+      setErrore(e instanceof Error ? e.message : "lettura fallita");
     } finally {
-      setShBusy(false);
+      setInCorso(false);
     }
   }, [adminKey]);
 
+  useEffect(() => {
+    void leggi();
+  }, [leggi]);
+
+  const comanda = useCallback(
+    async (apri: boolean) => {
+      setInCorso(true);
+      setErrore(null);
+      try {
+        // ⚠️ Si manda in BYTE, non in gigabyte: la conversione avviene qui, una
+        // volta sola, e il server riceve l'unita' con cui ragiona il tetto.
+        const byteGiaOccupati = apri
+          ? Math.round(Number(gb.replace(",", ".")) * GB)
+          : undefined;
+        const r = await fetch("/api/admin/storage-tetto", {
+          method: "POST",
+          headers: { ...adminHeaders(adminKey), "Content-Type": "application/json" },
+          body: JSON.stringify({ apri, byteGiaOccupati }),
+        });
+        const esito = (await r.json()) as { ok: boolean; errore?: string; stato?: Stato };
+        if (!esito.ok) setErrore(esito.errore ?? "comando rifiutato");
+        if (esito.stato) setStato(esito.stato);
+        else await leggi();
+      } catch (e) {
+        setErrore(e instanceof Error ? e.message : "comando fallito");
+      } finally {
+        setInCorso(false);
+      }
+    },
+    [adminKey, gb, leggi],
+  );
+
+  const numeroValido =
+    gb.trim() !== "" && Number.isFinite(Number(gb.replace(",", "."))) &&
+    Number(gb.replace(",", ".")) >= 0;
+
   return (
-    <section className="space-y-3" data-testid="admin-storage">
-      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-adm-fg">
-        <Database className="size-5 text-adm-accento-testo" />
-        Diagnostica storage (S3)
-      </h2>
-      <div className="adm-pannello">
-        <p className="text-[15px] text-adm-muted">
-          Prova <b>reale</b> sullo storage configurato: scrive un oggetto di
-          test, lo rilegge e lo cancella. Vale per qualunque provider S3 —
-          oggi nessuno, domani <b>SeaweedFS sul VPS</b>.
+    <div className="space-y-4">
+      {/* ── LO STATO, PRIMA DI QUALSIASI PULSANTE ── */}
+      {stato && !stato.ok && (
+        <p className="flex items-start gap-2 rounded-xl bg-adm-guasto-soft px-4 py-3 text-[14.5px] leading-6 text-adm-guasto">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>{stato.errore ?? "Non riesco a leggere lo stato del tetto."}</span>
         </p>
-        <p className="mt-3 rounded-xl border border-adm-allerta-bordo bg-adm-allerta-soft px-4 py-3 text-[14.5px] leading-6 text-adm-allerta">
-          <b>Oggi non devi configurare niente.</b> Senza storage le miniature
-          restano nel database e il sito funziona. La{" "}
-          <code>STORAGE_SECRET_KEY</code> mancante conterrà il segreto di{" "}
-          <b>SeaweedFS</b> al cutover, non una chiave Cloudflare R2.
+      )}
+
+      {stato?.ok && (
+        <div className="space-y-3">
+          <p className="text-[15px] leading-7">
+            {stato.scrittureBloccate ? (
+              <>
+                <b>Le scritture sono CHIUSE.</b> Nessun file può essere caricato su
+                R2: il caricamento risponde «lo spazio non è disponibile».
+                Salvare un progetto funziona lo stesso — le immagini restano dentro
+                il database.
+              </>
+            ) : (
+              <>
+                <b>Le scritture sono APERTE.</b> Il tetto conta, e ferma tutto quando
+                lo spazio finisce.
+              </>
+            )}
+          </p>
+
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-[14px] leading-6 sm:grid-cols-3">
+            <div>
+              <dt className="text-adm-muted">Occupati</dt>
+              <dd className="font-semibold">{peso(stato.byteConfermati)}</dd>
+            </div>
+            <div>
+              <dt className="text-adm-muted">Impegnati</dt>
+              <dd className="font-semibold">{peso(stato.bytePrenotati)}</dd>
+            </div>
+            <div>
+              <dt className="text-adm-muted">Liberi (su {peso(stato.byteTetto)})</dt>
+              <dd className="font-semibold">{peso(stato.byteLiberi)}</dd>
+            </div>
+            <div>
+              <dt className="text-adm-muted">Operazioni scrittura</dt>
+              <dd className="font-semibold">{stato.classAPeriodo.toLocaleString("it")}</dd>
+            </div>
+            <div>
+              <dt className="text-adm-muted">Operazioni lettura</dt>
+              <dd className="font-semibold">{stato.classBPeriodo.toLocaleString("it")}</dd>
+            </div>
+            <div>
+              <dt className="text-adm-muted">Prenotazioni vive</dt>
+              <dd className="font-semibold">
+                {stato.prenotazioniVive}
+                {stato.inQuarantena > 0 && (
+                  <span className="text-adm-guasto">
+                    {" "}· {stato.inQuarantena} da guardare
+                  </span>
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          <p className="text-[13px] leading-6 text-adm-muted">
+            {stato.riconciliatoIl
+              ? `Occupazione dichiarata il ${new Date(stato.riconciliatoIl).toLocaleString("it")}.`
+              : "⚠️ Nessuno ha ancora dichiarato quanto c'era già su R2: il conteggio parte da una supposizione."}
+          </p>
+        </div>
+      )}
+
+      {errore && (
+        <p className="flex items-start gap-2 rounded-xl bg-adm-guasto-soft px-4 py-3 text-[14.5px] leading-6 text-adm-guasto">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>{errore}</span>
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+      )}
+
+      {/* ── I COMANDI ── */}
+      {stato?.ok && stato.scrittureBloccate && (
+        <div className="space-y-3 rounded-xl border border-adm-bordo p-4">
+          <label className="block text-[14px] leading-6" htmlFor="gb-occupati">
+            <b>Quanto spazio è già occupato su R2?</b> In gigabyte.
+            <span className="mt-1 block text-[13px] text-adm-muted">
+              ⚠️ Il totale dell&apos;<b>account</b>, non del singolo bucket: i 10 GB
+              gratuiti si contano per account e qui i bucket sono più di uno.
+              Lo leggi su Cloudflare, alla voce R2.
+            </span>
+          </label>
+          <input
+            id="gb-occupati"
+            inputMode="decimal"
+            value={gb}
+            onChange={(e) => setGb(e.target.value)}
+            placeholder="per esempio 1,4"
+            /* ⚠️ 16px: sotto questa misura Safari su iPhone ingrandisce la
+               pagina da solo quando il campo prende il fuoco. */
+            className="w-full border border-adm-bordo bg-adm-surface px-3 py-2 text-[16px] leading-6"
+          />
           <button
             type="button"
-            onClick={() => void checkStorage()}
-            disabled={shBusy}
-            data-testid="sh-run"
-            className="h-12 px-5 rounded-xl bg-adm-accento text-adm-su-accento text-[16px] font-semibold disabled:opacity-50 inline-flex items-center gap-2"
+            disabled={inCorso || !numeroValido}
+            onClick={() => void comanda(true)}
+            className="inline-flex items-center gap-2 adm-btn adm-btn-primario disabled:opacity-50"
           >
-            <RefreshCw className={shBusy ? "size-4 animate-spin" : "size-4"} />
-            {shBusy ? "Controllo in corso…" : "Esegui diagnosi storage"}
+            <Unlock className="size-4" aria-hidden />
+            Apri le scritture
           </button>
         </div>
+      )}
 
-        {sh && (
-          // Tre esiti, non due: verde funziona, ROSSO è un guasto vero
-          // (storage configurato che non risponde), GRIGIO è lo stato
-          // previsto di oggi — nessuno storage, miniature nel database.
-          // Un rosso su uno stato normale insegna a ignorare i rossi.
-          <div
-            data-testid="sh-result"
-            data-state={sh.ok ? "ok" : sh.pending ? "pending" : "error"}
-            className={
-              "mt-5 rounded-xl border p-5 " +
-              (sh.ok
-                ? "border-adm-ok-bordo bg-adm-ok-soft"
-                : sh.pending
-                  ? "border-adm-bordo bg-adm-surface-2"
-                  : "border-adm-guasto-bordo bg-adm-guasto-soft")
-            }
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          disabled={inCorso}
+          onClick={() => void leggi()}
+          className="inline-flex items-center gap-2 adm-btn adm-btn-secondario disabled:opacity-50"
+        >
+          <RefreshCw className={`size-4 ${inCorso ? "animate-spin" : ""}`} aria-hidden />
+          Rileggi
+        </button>
+        {stato?.ok && !stato.scrittureBloccate && (
+          <button
+            type="button"
+            disabled={inCorso}
+            onClick={() => void comanda(false)}
+            className="inline-flex items-center gap-2 adm-btn adm-btn-guasto disabled:opacity-50"
           >
-            <p
-              className={
-                "text-[18px] font-bold " +
-                (sh.ok
-                  ? "text-adm-ok"
-                  : sh.pending
-                    ? "text-adm-muted"
-                    : "text-adm-guasto")
-              }
-            >
-              {sh.ok
-                ? "✅ Storage funziona: scrittura, rilettura e cancellazione OK."
-                : sh.pending
-                  ? "⏳ Storage non ancora configurato — previsto, non è un guasto."
-                  : "❌ Storage configurato ma la prova è fallita."}
-            </p>
-            {(sh.message || sh.error) && (
-              <p className="mt-2 text-[15px] text-adm-muted">
-                {sh.error ? String(sh.error) : String(sh.message)}
-              </p>
-            )}
-
-            {/* Una variabile FACOLTATIVA assente non è un errore: in
-                rosso accanto a "chiavi indispensabili" faceva sembrare
-                bloccante STORAGE_PUBLIC_URL (segnalato da Marco 24/7). */}
-            {sh.present && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {Object.entries(sh.present).map(([k2, v]) => {
-                  const optional = (sh.optional ?? ["region", "publicUrl"]).includes(k2);
-                  return (
-                    <span
-                      key={k2}
-                      className={
-                        "rounded-lg px-2.5 py-1 text-[13px] font-medium " +
-                        (v
-                          ? "bg-adm-ok-soft text-adm-ok"
-                          : optional
-                          ? "bg-adm-surface-2 text-adm-muted"
-                          : "bg-adm-guasto-soft text-adm-guasto")
-                      }
-                    >
-                      {v ? "✓" : optional ? "–" : "✕"} {k2}
-                      {!v && optional && (
-                        <span className="ml-1 text-[12px] font-normal">
-                          (facoltativa)
-                        </span>
-                      )}
-                    </span>
-                  );
-                })}
-              </div>
-            )}
-
-            <div className="mt-4 grid gap-1.5 text-[14px] text-adm-muted">
-              {sh.endpointHost && (
-                <p>
-                  Endpoint: <b className="text-adm-fg">{sh.endpointHost}</b>
-                </p>
-              )}
-              {sh.bucket && (
-                <p>
-                  Bucket: <b className="text-adm-fg">{sh.bucket}</b>
-                </p>
-              )}
-              {sh.region && (
-                <p>
-                  Regione: <b className="text-adm-fg">{sh.region}</b>
-                </p>
-              )}
-              {sh.steps && Object.keys(sh.steps).length > 0 && (
-                <div className="mt-1">
-                  {Object.entries(sh.steps).map(([k3, v]) => (
-                    <p key={k3}>
-                      {k3}: <b className="text-adm-fg">{String(v)}</b>
-                    </p>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+            <Lock className="size-4" aria-hidden />
+            Chiudi le scritture
+          </button>
         )}
       </div>
-    </section>
+    </div>
   );
 };

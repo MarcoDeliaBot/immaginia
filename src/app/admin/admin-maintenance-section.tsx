@@ -19,6 +19,7 @@ import { AdminCestinoPanel } from "./admin-cestino-panel";
 import { AdminMigratePanel } from "./admin-migrate-panel";
 import { AdminOffloadPanel } from "./admin-offload-panel";
 import { AdminRecoveryPanel } from "./admin-recovery-panel";
+import { AdminStoragePanel } from "./admin-storage-panel";
 
 // L'ORDINE E' CAMBIATO (28/7): il recupero delle immagini sta in cima ed e'
 // l'unico aperto. E' quello che serve adesso — un guasto che ha toccato tredici
@@ -57,6 +58,15 @@ export const AdminMaintenanceSection = ({ adminKey }: { adminKey: string }) => (
         definitivamente». Un'etichetta rassicurante sopra un pulsante che
         distrugge e' peggio di nessuna etichetta: e' quella che fa aprire il
         riquadro senza guardare. */}
+    {/* ⚠️ SUBITO DOPO LA MIGRAZIONE, e non e' un caso: le tabelle del tetto
+        nascono con le scritture CHIUSE, quindi chi ha appena migrato deve
+        trovare qui il modo di aprirle senza cercarlo. */}
+    <AdminBlocco
+      titolo="Spazio su R2: apri o chiudi le scritture"
+      sottotitolo="Il tetto che impedisce gli addebiti. Nasce chiuso: si apre dichiarando quanto spazio e' gia' occupato."
+    >
+      <AdminStoragePanel adminKey={adminKey} />
+    </AdminBlocco>
     <AdminBlocco
       titolo="Cestino: guarda, poi cancella"
       sottotitolo="Prima conta che cosa sparirebbe. Poi, se vuoi, cancella davvero."
