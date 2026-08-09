@@ -457,22 +457,32 @@ const app = new Hono()
         return c.json({ error: "Unauthorized" }, 401);
       }
 
-      const data = await db
-        .delete(projects)
-        .where(
-          and(
-            eq(projects.id, id),
-            eq(projects.userId, auth.token.id),
-          ),
-        )
-        .returning({ id: projects.id, name: projects.name });
+      // ⚠️ SI CONTROLLA LA PROPRIETA' PRIMA, POI SI DISTRUGGE (9/8).
+      // Fino a oggi qui c'era una sola `DELETE FROM project`: la proprieta'
+      // stava nella `WHERE`, il che andava bene, ma **spariva solo quella
+      // riga**. Gli oggetti restavano su R2 pagati per sempre, le righe di
+      // `user_file` continuavano a togliere quota a quella persona, e la corsa
+      // notturna non li avrebbe mai raggiunti — parte da `project`, e quella
+      // riga era appena stata distrutta.
+      //
+      // Adesso la lettura e la distruzione sono due passi: prima si accerta
+      // **di chi e'**, poi si chiama la stessa funzione che usa la corsa
+      // notturna. Una porta sola per una cosa sola.
+      const suo = await db
+        .select({ id: projects.id, name: projects.name })
+        .from(projects)
+        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+        .limit(1);
 
-      if (data.length === 0) {
+      if (suo.length === 0) {
         return c.json({ error: "Not found" }, 404);
       }
 
-      logActivity(auth.token.id, "project.delete", id, data[0]?.name ?? undefined);
-      return c.json({ data: { id } });
+      const { distruggiProgetto } = await import("@/lib/server/cestino-pota");
+      const f = await distruggiProgetto(id);
+
+      logActivity(auth.token.id, "project.delete", id, suo[0]?.name ?? undefined);
+      return c.json({ data: { id, file: f.quanti, byte: f.byte } });
     },
   )
   .post(

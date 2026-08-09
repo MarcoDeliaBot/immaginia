@@ -24,6 +24,59 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventiquattresimo blocco) - «Elimina definitivamente» non eliminava niente
+
+Marco: «fai la 1, la cancellazione definitiva». Era il primo dei diciassette
+rilievi usciti dalla revisione avversariale fatta appena il tetto e' stato
+aperto in produzione.
+
+### Il difetto, verificato prima di toccarlo
+
+`DELETE /api/projects/:id` — l'unico pulsante di cancellazione definitiva che
+un utente puo' premere — faceva `db.delete(projects)` e `logActivity`. **Basta.**
+
+Cosa restava dietro: gli oggetti `thumbs/<id>` e `assets/<id>/` su R2, **pagati
+per sempre**; le righe di `user_file`, che continuavano a togliere quota a
+quella persona; le righe delle nove tabelle collegate. E la corsa notturna non
+li avrebbe mai raggiunti, perche' parte da `SELECT id FROM project WHERE
+deletedAt IS NOT NULL` — e quella riga era appena stata distrutta.
+
+⚠️ Era esattamente lo stato che il commento in cima a `cestino-pota.ts`
+dichiara di voler evitare, prodotto dalla porta accanto. Il modo in cui e' nato
+e' che la corsa notturna e' stata scritta **dopo** senza guardare il pulsante.
+
+### La correzione: una porta sola
+
+Il corpo distruttivo e' uscito in `distruggiProgetto(id)`, e adesso lo usano
+**tutte e due** — la corsa notturna e il pulsante. ⚠️ La funzione **non
+controlla i permessi**, di proposito: i due chiamanti hanno regole diverse (la
+corsa sceglie per scadenza, la rotta per proprieta'), e mescolarle avrebbe
+prodotto la terza definizione di «chi puo' cancellare cosa».
+
+Nella rotta la proprieta' si accerta **prima**, con una lettura, e solo dopo si
+distrugge. Una prova verifica l'ordine: distruggere prima di sapere di chi e'
+il progetto sarebbe il difetto peggiore di tutti.
+
+### E il secondo pezzo, che da solo avrebbe reso inutile il primo
+
+`cancellaFile` cercava i file **nel registro**. Il 9/8 il registro conteneva
+**zero righe** mentre nel bucket c'erano **82 oggetti**: la correzione sopra,
+da sola, avrebbe cancellato la riga del progetto e lasciato i file esattamente
+dov'erano. Adesso si guarda **anche il bucket**, sui due prefissi del progetto.
+
+Costa due operazioni di elenco per progetto, e su R2 la cancellazione non e'
+fatturata — quindi il resto non aggiunge niente. Se il bucket non risponde si
+cancella comunque quello che il registro conosce, **e si lascia traccia**: un
+bucket irraggiungibile non deve diventare «non c'era niente da togliere».
+
+**Verifiche**: typecheck pulito · 2.359 unitari verdi (10 nuovi) · build 0 ·
+cancello roadmap verde. Le prove validate con due mutazioni — rimettere la
+vecchia `DELETE` nella rotta ne accende tre, rimettere l'uscita anticipata col
+registro vuoto ne accende una.
+
+⚠️ **Non eseguito**: niente di tutto questo ha cancellato un progetto vero. La
+prima volta che si preme quel pulsante e' la prova.
+
 ## 9 agosto 2026 (ventitreesimo blocco) - la riconciliazione guarda e basta, e il periodo non era il mese
 
 Marco: «fai la riconciliazione in sola osservazione. non ho capito cosa devo

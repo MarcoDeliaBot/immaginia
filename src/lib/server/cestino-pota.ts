@@ -96,9 +96,43 @@ const cancellaFile = async (
     chiave: String(x.chiave),
     peso: Number(x.peso ?? 0),
   }));
+  // ⚠️ NIENTE USCITA ANTICIPATA QUI (9/8). Prima, con zero righe nel registro,
+  // si usciva subito - e con un registro vuoto voleva dire non cancellare
+  // niente da R2. Il registro non e' piu' l'unica fonte: si guarda anche il
+  // bucket, appena sotto.
+
+  // ⚠️ E ANCHE QUELLO CHE STA SU R2 SENZA UNA RIGA (9/8).
+  // Il registro `user_file` e' nato ieri: il 9/8 conteneva ZERO righe mentre nel
+  // bucket c'erano 82 oggetti. Cercare i file solo nel registro voleva dire
+  // cancellare la riga del progetto e lasciare i suoi file pagati per sempre,
+  // senza piu' nessun modo di ritrovarli — il modo era proprio quella riga.
+  // Quindi si guarda anche il bucket, sui due prefissi del progetto.
+  // Costa due operazioni di elenco per progetto; su R2 la cancellazione e'
+  // gratis, quindi il resto non aggiunge niente.
+  const storage = getStorage();
+  if (storage.elenca) {
+    for (const prefisso of [`thumbs/${progettoId}`, `assets/${progettoId}/`]) {
+      try {
+        let proseguiDa: string | null = null;
+        do {
+          const pagina = await storage.elenca({ prefisso, max: 1000, proseguiDa });
+          for (const o of pagina.oggetti) {
+            if (!righe.some((r) => r.chiave === o.chiave)) {
+              righe.push({ chiave: o.chiave, peso: o.peso });
+            }
+          }
+          proseguiDa = pagina.proseguiDa;
+        } while (proseguiDa);
+      } catch (errore) {
+        // ⚠️ Non blocca: si cancella comunque quello che il registro conosce.
+        // Ma si LASCIA TRACCIA, o un bucket irraggiungibile diventerebbe
+        // «non c'era niente da togliere».
+        console.error("[cestino] elenco R2 fallito, cancello solo il registro:", prefisso, errore);
+      }
+    }
+  }
   if (!righe.length) return { quanti: 0, byte: 0, chiavi: [] };
 
-  const storage = getStorage();
   const tolti: string[] = [];
   let byte = 0;
   for (const f of righe) {
@@ -149,6 +183,131 @@ const registra = async (attore: string, esito: EsitoPotatura) => {
 };
 
 /**
+ * DISTRUGGE UN PROGETTO: i file su R2, le righe collegate, i contatori, la riga.
+ *
+ * ⚠️ NON CONTROLLA I PERMESSI: lo fa chi chiama. Qui dentro non c'e' nessuna
+ * condizione su chi sia il proprietario ne' su dove stia il progetto, perche'
+ * i due chiamanti hanno regole diverse — la corsa notturna sceglie per
+ * scadenza, la rotta sceglie per proprieta'.
+ *
+ * ⚠️ ESISTE PERCHE' LA ROTTA NON LA USAVA (9/8). «Elimina definitivamente» nel
+ * cestino faceva `DELETE FROM project` e basta: gli oggetti restavano su R2
+ * pagati per sempre, le righe di `user_file` continuavano a togliere quota a
+ * quella persona, e la riga che permetteva di ritrovare i file spariva nello
+ * stesso istante. Era lo stato che il commento in cima dichiara di voler
+ * evitare, prodotto dalla porta accanto.
+ */
+export const distruggiProgetto = async (
+  id: string,
+): Promise<{ quanti: number; byte: number }> => {
+  // ── 1. PRIMA I FILE ── vedi la scelta 3 in cima.
+  const f = await cancellaFile(id);
+
+  // ── 2. POI IL DATABASE, TUTTO INSIEME ──
+  const design = sql`SELECT "id" FROM "public_design" WHERE "projectId" = ${id}`;
+  const istruzioni = [
+    // ── LO ZERO: IL LOCK GLOBALE, PRIMA DI TUTTO (8/8) ──
+    // ⚠️ Non serve a questa potatura, serve a NON far litigare questa
+    // transazione con quelle del tetto. La regola di tutto il sistema e'
+    // che la riga globale si blocca per prima; il decremento piu' sotto
+    // tocca `user_file` e `storage_utente` in un ordine suo, e senza
+    // questo lock due transazioni potrebbero aspettarsi a vicenda per
+    // sempre. Bloccando qui, nessun'altra puo' essere dentro questa
+    // regione insieme a noi: la riga globale e' il punto in cui tutto si
+    // mette in fila.
+    db.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`),
+    // livello 4
+    db.execute(sql`
+      DELETE FROM "comment_report" WHERE "commentId" IN (
+        SELECT "id" FROM "design_comment" WHERE "designId" IN (${design})
+      )
+    `),
+    // livello 3 — puntano a `public_design.id`, non al progetto
+    db.execute(
+      sql`DELETE FROM "design_comment" WHERE "designId" IN (${design})`,
+    ),
+    db.execute(
+      sql`DELETE FROM "collection_item" WHERE "designId" IN (${design})`,
+    ),
+    // livello 2
+    ...LIVELLO_2.map((t) =>
+      db.execute(
+        sql`DELETE FROM ${sql.raw(`"${t}"`)} WHERE "projectId" = ${id}`,
+      ),
+    ),
+    // le righe dei file gia' tolti dallo spazio
+    // ⚠️ `sql.join` E NON UNA LISTA INTERPOLATA. Due motivi, e il secondo
+    // conta piu' del primo: un array interpolato lo Drizzle lo espande
+    // in `($1,$2)`, che per Postgres e' un costruttore di riga e non un
+    // array — la query fallirebbe sempre (regola scritta nei budget, gia'
+    // costata un pannello SMTP il 26/7). E costruire la lista con le
+    // virgolette a mano vorrebbe dire mettere dentro una query dei dati
+    // presi dal database: qui restano PARAMETRI, che e' l'unica forma che
+    // non si puo' far scappare.
+    // ⚠️ E IL CONTATORE SCENDE NELLA STESSA ISTRUZIONE (8/8).
+    // Prima qui c'era la sola DELETE, e `byte_confermati` non scendeva
+    // mai: dopo qualche mese il tetto si sarebbe chiuso su un bucket
+    // mezzo vuoto, rifiutando ogni scrittura senza un solo byte vero
+    // dietro. Le due cose devono stare insieme, o esiste lo stato «riga
+    // tolta, contatore no» — che nessuno correggerebbe piu'.
+    //
+    // La DELETE e' il PERMESSO di sottrarre: se le righe sono gia'
+    // sparite, `tolte` e' vuoto e le somme valgono zero. Rilanciare la
+    // potatura non scala due volte.
+    //
+    // ⚠️ `giu_utente` non e' referenziata dalla query finale e va bene:
+    // in PostgreSQL una CTE che modifica dati viene eseguita **una volta
+    // e per intero**, che il risultato venga letto o no.
+    ...(f.chiavi.length
+      ? [
+          db.execute(sql`
+            WITH "tolte" AS (
+              DELETE FROM "user_file" WHERE "chiave" IN (${sql.join(
+                f.chiavi.map((c) => sql`${c}`),
+                sql`, `,
+              )})
+              RETURNING "userId", "peso", "conteggiato_nel_budget"
+            ), "per_utente" AS (
+              -- ⚠️ SOLO LE RIGHE CHE ERANO NEL CONTO.
+              -- Una riga storica (conteggiato_nel_budget = false) i suoi
+              -- byte nel contatore non li ha mai messi: toglierli
+              -- ruberebbe quelli di qualcun altro. E' il difetto trovato
+              -- da Marco l'8/8, ed e' il motivo per cui questa colonna
+              -- esiste.
+              SELECT "userId", SUM("peso")::bigint AS "quanto"
+                FROM "tolte" WHERE "conteggiato_nel_budget" GROUP BY "userId"
+            ), "giu_utente" AS (
+              UPDATE "storage_utente" u
+                 SET "byte_confermati" = u."byte_confermati" - p."quanto"
+                FROM "per_utente" p
+               WHERE u."user_id" = p."userId"
+              RETURNING 1
+            )
+            -- ⚠️ Niente GREATEST: se il totale andasse sotto zero il
+            -- vincolo di non negativita' annulla il lotto e l'errore si
+            -- vede. Un totale smussato sembrerebbe corretto e non lo e'.
+            UPDATE "storage_budget"
+               SET "byte_confermati" =
+                     "byte_confermati" - COALESCE((SELECT SUM("quanto") FROM "per_utente"), 0)
+             WHERE "id" = 'globale'
+          `),
+        ]
+      : []),
+    // ── E PER ULTIMA LA RIGA DEL PROGETTO ──
+    // ⚠️ Se stesse per prima e il lotto fallisse a meta', gli orfani
+    // resterebbero senza nessun modo di ritrovarli: il modo e' proprio
+    // questa riga.
+    db.execute(sql`DELETE FROM "project" WHERE "id" = ${id}`),
+  ] as const;
+
+  // ⚠️ `batch` manda le istruzioni in UNA transazione lato server: o se
+  // ne vanno tutte insieme, o non se ne va nessuna. Senza, un guasto a
+  // meta' lascerebbe un progetto smembrato.
+  await db.batch(istruzioni);
+  return { quanti: f.quanti, byte: f.byte };
+};
+
+/**
  * Cancella per davvero i progetti scaduti. **Non si annulla.**
  *
  * Torna sempre un esito, anche quando qualcosa va storto: chi la chiama deve
@@ -191,110 +350,7 @@ export const potaCestino = async (
 
     for (const id of daFare) {
       try {
-        // ── 1. PRIMA I FILE ── vedi la scelta 3 in cima.
-        const f = await cancellaFile(id);
-
-        // ── 2. POI IL DATABASE, TUTTO INSIEME ──
-        const design = sql`SELECT "id" FROM "public_design" WHERE "projectId" = ${id}`;
-        const istruzioni = [
-          // ── LO ZERO: IL LOCK GLOBALE, PRIMA DI TUTTO (8/8) ──
-          // ⚠️ Non serve a questa potatura, serve a NON far litigare questa
-          // transazione con quelle del tetto. La regola di tutto il sistema e'
-          // che la riga globale si blocca per prima; il decremento piu' sotto
-          // tocca `user_file` e `storage_utente` in un ordine suo, e senza
-          // questo lock due transazioni potrebbero aspettarsi a vicenda per
-          // sempre. Bloccando qui, nessun'altra puo' essere dentro questa
-          // regione insieme a noi: la riga globale e' il punto in cui tutto si
-          // mette in fila.
-          db.execute(sql`SELECT 1 FROM "storage_budget" WHERE "id" = 'globale' FOR UPDATE`),
-          // livello 4
-          db.execute(sql`
-            DELETE FROM "comment_report" WHERE "commentId" IN (
-              SELECT "id" FROM "design_comment" WHERE "designId" IN (${design})
-            )
-          `),
-          // livello 3 — puntano a `public_design.id`, non al progetto
-          db.execute(
-            sql`DELETE FROM "design_comment" WHERE "designId" IN (${design})`,
-          ),
-          db.execute(
-            sql`DELETE FROM "collection_item" WHERE "designId" IN (${design})`,
-          ),
-          // livello 2
-          ...LIVELLO_2.map((t) =>
-            db.execute(
-              sql`DELETE FROM ${sql.raw(`"${t}"`)} WHERE "projectId" = ${id}`,
-            ),
-          ),
-          // le righe dei file gia' tolti dallo spazio
-          // ⚠️ `sql.join` E NON UNA LISTA INTERPOLATA. Due motivi, e il secondo
-          // conta piu' del primo: un array interpolato lo Drizzle lo espande
-          // in `($1,$2)`, che per Postgres e' un costruttore di riga e non un
-          // array — la query fallirebbe sempre (regola scritta nei budget, gia'
-          // costata un pannello SMTP il 26/7). E costruire la lista con le
-          // virgolette a mano vorrebbe dire mettere dentro una query dei dati
-          // presi dal database: qui restano PARAMETRI, che e' l'unica forma che
-          // non si puo' far scappare.
-          // ⚠️ E IL CONTATORE SCENDE NELLA STESSA ISTRUZIONE (8/8).
-          // Prima qui c'era la sola DELETE, e `byte_confermati` non scendeva
-          // mai: dopo qualche mese il tetto si sarebbe chiuso su un bucket
-          // mezzo vuoto, rifiutando ogni scrittura senza un solo byte vero
-          // dietro. Le due cose devono stare insieme, o esiste lo stato «riga
-          // tolta, contatore no» — che nessuno correggerebbe piu'.
-          //
-          // La DELETE e' il PERMESSO di sottrarre: se le righe sono gia'
-          // sparite, `tolte` e' vuoto e le somme valgono zero. Rilanciare la
-          // potatura non scala due volte.
-          //
-          // ⚠️ `giu_utente` non e' referenziata dalla query finale e va bene:
-          // in PostgreSQL una CTE che modifica dati viene eseguita **una volta
-          // e per intero**, che il risultato venga letto o no.
-          ...(f.chiavi.length
-            ? [
-                db.execute(sql`
-                  WITH "tolte" AS (
-                    DELETE FROM "user_file" WHERE "chiave" IN (${sql.join(
-                      f.chiavi.map((c) => sql`${c}`),
-                      sql`, `,
-                    )})
-                    RETURNING "userId", "peso", "conteggiato_nel_budget"
-                  ), "per_utente" AS (
-                    -- ⚠️ SOLO LE RIGHE CHE ERANO NEL CONTO.
-                    -- Una riga storica (conteggiato_nel_budget = false) i suoi
-                    -- byte nel contatore non li ha mai messi: toglierli
-                    -- ruberebbe quelli di qualcun altro. E' il difetto trovato
-                    -- da Marco l'8/8, ed e' il motivo per cui questa colonna
-                    -- esiste.
-                    SELECT "userId", SUM("peso")::bigint AS "quanto"
-                      FROM "tolte" WHERE "conteggiato_nel_budget" GROUP BY "userId"
-                  ), "giu_utente" AS (
-                    UPDATE "storage_utente" u
-                       SET "byte_confermati" = u."byte_confermati" - p."quanto"
-                      FROM "per_utente" p
-                     WHERE u."user_id" = p."userId"
-                    RETURNING 1
-                  )
-                  -- ⚠️ Niente GREATEST: se il totale andasse sotto zero il
-                  -- vincolo di non negativita' annulla il lotto e l'errore si
-                  -- vede. Un totale smussato sembrerebbe corretto e non lo e'.
-                  UPDATE "storage_budget"
-                     SET "byte_confermati" =
-                           "byte_confermati" - COALESCE((SELECT SUM("quanto") FROM "per_utente"), 0)
-                   WHERE "id" = 'globale'
-                `),
-              ]
-            : []),
-          // ── E PER ULTIMA LA RIGA DEL PROGETTO ──
-          // ⚠️ Se stesse per prima e il lotto fallisse a meta', gli orfani
-          // resterebbero senza nessun modo di ritrovarli: il modo e' proprio
-          // questa riga.
-          db.execute(sql`DELETE FROM "project" WHERE "id" = ${id}`),
-        ] as const;
-
-        // ⚠️ `batch` manda le istruzioni in UNA transazione lato server: o se
-        // ne vanno tutte insieme, o non se ne va nessuna. Senza, un guasto a
-        // meta' lascerebbe un progetto smembrato.
-        await db.batch(istruzioni);
+        const f = await distruggiProgetto(id);
 
         esito.cancellati += 1;
         esito.file.quanti += f.quanti;
