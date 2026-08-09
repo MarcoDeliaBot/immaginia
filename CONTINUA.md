@@ -355,6 +355,46 @@ cancello roadmap verde · 11/11 prove di concorrenza sul ramo Neon.
 davvero su R2» — **senza chiudere le scritture**. È l'unica misura del
 comportamento vero di R2 che manchi.
 
+## 9 agosto 2026 (cinquantatreesimo blocco) - main rosso per un'etichetta tradotta dentro il cancello nuovo
+
+Il cancello sulle rotte pubbliche, spinto un'ora prima, ha fatto diventare
+**rosso `main`** — e il difetto era in una riga che non fa nemmeno una verifica.
+
+### Che cosa è successo
+
+`check-prove-tradotte` ha bocciato `smoke-demo-senza-account.mjs:65`:
+«**galleria della community**» è `social.gallery.title`, cioè una stringa
+**tradotta**. La usavo solo come *etichetta* nel resoconto delle superfici, non
+come asserzione — ma il cancello ha ragione lo stesso: una prova che nomina un
+testo tradotto diventa rossa il giorno che qualcuno cambia la traduzione, e quel
+rosso non c'entra niente col difetto. È la regola scritta il 27/7 col menu delle
+schede, applicata a un posto a cui non avevo pensato.
+
+Corretto: i tre nomi adesso descrivono la **rotta**, che non si traduce.
+
+### ⚠️ Perché non l'ho preso io, ed è la parte che conta
+
+**Ho eseguito i cancelli a uno a uno invece di `npm run check` intero.** Avevo
+lanciato coerenza roadmap, prove orfane, gruppi delle suite, budget e le quattro
+famiglie del browser — e `test:prove-tradotte` no, perché *l'avevo già lanciato
+prima*, quando quel file non esisteva ancora.
+
+È la stessa forma dell'errore del 5/8 sulla navigazione — «una modifica si prova
+col GRUPPO, non con le suite che sospetti» — spostata dai gruppi del browser ai
+cancelli statici: **si esegue `check`, non i pezzi che sembrano pertinenti**. Un
+cancello scelto da me misura quello che mi aspettavo, e i difetti stanno per
+definizione dove non guardo.
+
+⚠️ E una trappola nel controllo di questo rosso, che vale la pena scrivere:
+`npm run check` da qui dà anche *«3 prove non citate in package.json»* e
+*«STATO.html dice 179, sono 182»*. **Non sono veri su `main`**: questa cartella
+di lavoro è quarantotto commit indietro, e quei due file lì dentro sono vecchi.
+Le suite su `origin` sono registrate — verificato nella copia isolata. Chi legge
+un rosso da un albero vecchio sta leggendo un altro programma.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 (cinquantaduesimo blocco) - il cancello che avrebbe preso il difetto delle foto undici mesi fa
 
 Marco: «*vai con il cancello sulle rotte pubbliche*».

@@ -60,17 +60,18 @@ const RIFIUTI_PREVISTI = [
   },
 ];
 
+// ⚠️ I nomi qui sotto NON ricalcano il titolo delle pagine, e non e' pignoleria:
+// «la galleria della community» e' `social.gallery.title`, cioe' una stringa
+// TRADOTTA, e `check-prove-tradotte` l'ha giustamente bocciata. Serviva anche
+// solo come etichetta nel resoconto: una prova che nomina un testo tradotto
+// diventa rossa il giorno che qualcuno cambia la traduzione, e il rosso non
+// c'entra niente col difetto. Qui i nomi descrivono la ROTTA, che non si
+// traduce. ⚠️ E l'ho scoperto da un rosso su `main`: avevo eseguito i cancelli
+// a uno a uno invece di `npm run check` intero, e quello e' dentro `check`.
 const SUPERFICI = [
-  { url: "/demo", nome: "l'editor senza account", pannelli: true },
-  // ⚠️ «la galleria pubblica» e non «della community»: la seconda e' una frase
-  // del dizionario italiano (`social.gallery.title`), e `check-prove-tradotte`
-  // la trova anche qui, dove e' solo l'ETICHETTA di un messaggio e non una
-  // cosa che la prova verifica. Il cancello ha ragione a essere severo — non
-  // sa distinguere le due cose — quindi si toglie la collisione invece di
-  // aggiungere un'eccezione: un elenco di deroghe che cresce e' un cancello
-  // che smette di sorvegliare.
-  { url: "/gallery", nome: "la galleria pubblica", pannelli: false },
-  { url: "/roadmap", nome: "la roadmap pubblica", pannelli: false },
+  { url: "/demo", nome: "l'editor aperto senza sessione", pannelli: true },
+  { url: "/gallery", nome: "l'elenco pubblico dei progetti", pannelli: false },
+  { url: "/roadmap", nome: "l'elenco pubblico dei lavori", pannelli: false },
 ];
 
 const b = await chromium.launch({
