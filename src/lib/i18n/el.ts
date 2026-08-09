@@ -2272,4 +2272,8 @@ export const el: Record<TranslationKey, string> = {
   "ordine.errore": "Δεν καταφέραμε να ανοίξουμε τη σελίδα πληρωμής. Δεν σου χρεώσαμε τίποτα.",
   "ordine.nonAttivo": "Τα επί πληρωμή πλάνα δεν είναι ακόμη ενεργά: σήμερα δεν μπορείς να αγοράσεις τίποτα. Κατά τη διάρκεια της ανοιχτής beta όλα είναι δωρεάν.",
   "ordine.senzaScelta": "Διάλεξε πρώτα ένα πλάνο από τη σελίδα των τιμών.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

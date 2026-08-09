@@ -2272,4 +2272,8 @@ export const ga: Record<TranslationKey, string> = {
   "ordine.errore": "Níorbh fhéidir linn leathanach na híocaíochta a oscailt. Níor ghearramar aon rud ort.",
   "ordine.nonAttivo": "Níl na pleananna íoctha gníomhach fós: níl aon rud le ceannach inniu. Le linn na tréimhse beta oscailte tá gach rud saor in aisce.",
   "ordine.senzaScelta": "Roghnaigh plean ar dtús ó leathanach na bpraghsanna.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

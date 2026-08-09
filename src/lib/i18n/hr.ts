@@ -2272,4 +2272,8 @@ export const hr: Record<TranslationKey, string> = {
   "ordine.errore": "Nismo uspjeli otvoriti stranicu za plaćanje. Ništa vam nismo naplatili.",
   "ordine.nonAttivo": "Plaćeni paketi još nisu aktivni: danas se ništa ne može kupiti. Tijekom otvorene bete sve je besplatno.",
   "ordine.senzaScelta": "Najprije odaberite paket na stranici s cijenama.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

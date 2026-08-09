@@ -2272,4 +2272,8 @@ export const ro: Record<TranslationKey, string> = {
   "ordine.errore": "Nu am reușit să deschidem pagina de plată. Nu ai plătit nimic.",
   "ordine.nonAttivo": "Planurile cu plată nu sunt încă active: astăzi nu se poate cumpăra nimic. În timpul beta-ului deschis totul este gratuit.",
   "ordine.senzaScelta": "Alege mai întâi un plan din pagina de prețuri.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

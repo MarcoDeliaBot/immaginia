@@ -2269,4 +2269,8 @@ export const fr: Record<TranslationKey, string> = {
   "ordine.errore": "Nous n'avons pas pu ouvrir la page de paiement. Rien ne t'a été débité.",
   "ordine.nonAttivo": "Les offres payantes ne sont pas encore actives : rien ne peut être acheté aujourd'hui. Pendant la bêta ouverte tout est gratuit.",
   "ordine.senzaScelta": "Choisis d'abord une offre sur la page des tarifs.",
+  "auth.valore.titolo": "Tout ce que Canva vous fait payer, gratuitement",
+  "auth.valore.uno": "L'éditeur complet, sans limite de projets",
+  "auth.valore.due": "500 Mo d'espace pour vos projets",
+  "auth.valore.tre": "Tous les modèles et polices, sans filigrane à l'export",
 };

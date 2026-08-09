@@ -3528,7 +3528,6 @@ const CODA_CANONICA = [
   // disco. Queste sono le sue richieste che non erano scritte DA NESSUNA PARTE
   // — alcune vivevano solo in un commento nel codice, che per lui non esiste.
   // ⚠️ Nessuna e' nuova: le aveva gia' chieste, e nessuno le aveva registrate.
-  { voce: 77, nome: "la pagina d'ingresso e' spoglia", stato: "pagina d&apos;ingresso non &egrave; pi&ugrave; spoglia", pubblica: null },
   { voce: 67, nome: "le dieci schermate da telefono", stato: "Le dieci schermate autenticate si verificano da telefono", pubblica: null },
   { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
   { voce: 64, nome: "l'OCR riconosce il font", stato: "OCR riconosce anche il font originale", pubblica: null },
