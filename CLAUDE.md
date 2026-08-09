@@ -1,8 +1,10 @@
 # Immaginia — memoria di progetto (CLAUDE.md)
 
 > Questo file lo legge Claude Code a ogni avvio. È il "bigliettino" del progetto.
-> Per la storia COMPLETA e aggiornata leggi sempre **`CONTINUA.md`** (diario) e
-> **`ROADMAP.md`** (fatto / da fare) PRIMA di toccare qualsiasi cosa.
+> Per la visione, i costi, il NAS, la scala, l'automazione e le decisioni di Marco
+> leggi **`docs/IMMAGINIA-MASTER-PLAN.md`**. Per la storia operativa aggiornata
+> leggi sempre **`CONTINUA.md`** (diario) e **`ROADMAP.md`** (fatto / da fare)
+> PRIMA di toccare qualsiasi cosa.
 
 ## Regole di lavoro (permanenti, non negoziabili)
 1. **Rispondi in italiano.**

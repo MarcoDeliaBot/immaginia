@@ -1,5 +1,10 @@
 # Canva Clone - Documentation Hub
 
+> **Immaginia — documento principale:** [IMMAGINIA-MASTER-PLAN.md](./IMMAGINIA-MASTER-PLAN.md)
+> Contiene la visione condivisa con Marco, verifica delle funzioni, roadmap, costi,
+> NAS e cloud, modello economico fino a 10 milioni di utenti, stampa/3D e piano di
+> automazione. È il primo documento da leggere in una nuova sessione.
+
 Welcome to the Canva Clone documentation. This folder contains everything you need to set up, configure, and deploy the project.
 
 ---
