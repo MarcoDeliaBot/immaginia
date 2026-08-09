@@ -140,10 +140,28 @@ indicizzare a Google «0 €» mentre il checkout ne chiede 5,90.
 ### Il prompt, da dare così com'è
 
 ```
-Sei davanti al cruscotto Stripe dell'account di Immaginia (immaginia.com), in
-modalità LIVE (non Test). Devi creare due prodotti e otto prezzi ricorrenti in
-EURO, poi copiare i loro identificativi su Vercel e registrare un webhook.
-Non toccare nient'altro. Non cancellare prodotti o prezzi esistenti.
+Devi creare, dentro Stripe, due prodotti e otto prezzi ricorrenti in EURO per
+immaginia.com; poi copiare i loro identificativi su Vercel e registrare un
+webhook. Non toccare nient'altro. Non cancellare prodotti o prezzi esistenti.
+
+── 0. ENTRARE, E CONTROLLARE DOVE SEI ──
+Apri il browser e vai su https://dashboard.stripe.com
+
+⚠️ L'ACCESSO NON LO FAI TU. Se compare una richiesta di email, password, codice
+a due fattori o un'app di autenticazione: FERMATI e chiedi a Marco di entrare
+lui. Non inserire credenziali, non chiederle, non salvarle da nessuna parte.
+
+Prima di creare qualunque cosa, verifica due cose e scrivile nel resoconto:
+  a) di essere nell'account di **Immaginia / immaginia.com** — il nome
+     dell'account si legge in alto a sinistra. Se ce n'è più di uno, scegli
+     quello di Immaginia; se non è chiaro quale sia, FERMATI e chiedi.
+  b) di essere in modalità **LIVE, non Test**. Stripe tiene due mondi separati:
+     un prezzo creato in Test non esiste per il sito vero, sembra fatto e non
+     funziona. C'è un interruttore Test/Live in alto a destra (in italiano di
+     solito «Modalità test»): deve risultare SPENTO.
+⚠️ Se non riesci a stabilire con certezza in quale delle due modalità ti trovi,
+fermati e chiedi: creare gli otto prezzi nel mondo sbagliato costa mezz'ora e
+non dà nessun errore.
 
 ── 1. I DUE PRODOTTI ──
 https://dashboard.stripe.com/products
@@ -179,7 +197,9 @@ dai rinnovi in poi. È scritto sulla pagina dei prezzi.
 Di ognuno copia l'identificativo, che comincia per `price_`.
 
 ── 3. LE VARIABILI SU VERCEL ──
-https://vercel.com → progetto immaginia → Settings → Environment Variables.
+Apri https://vercel.com/dashboard e vai al progetto **immaginia** → Settings →
+Environment Variables. Vale la stessa regola del passo 0: se chiede l'accesso,
+FERMATI e chiedi a Marco — non inserire credenziali.
 Ambiente: Production. Crea queste dieci variabili:
 
   STRIPE_PRICE_PRO_MESE_PROMO   = price_… (il prezzo n.1, 5,90 mensile)
@@ -230,6 +250,7 @@ https://vercel.com → progetto immaginia → Deployments → l'ultimo → «Red
 3. L'endpoint del webhook deve risultare «attivo» con sette eventi iscritti.
 
 ── COSA RIPORTARE ──
+· In quale account eri e che la modalità era Live (passo 0).
 · Se l'opzione «prezzo IVA inclusa» c'era e come l'hai impostata.
 · Se qualche etichetta dello schermo era diversa da quelle scritte qui.
 · NON riportare in chat né la chiave segreta né il signing secret: si copiano da
