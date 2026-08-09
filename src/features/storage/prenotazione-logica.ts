@@ -324,5 +324,36 @@ export const chiaveGenerata = (userId: string, reservationId: string, ext: strin
   `generate/${userId}/${reservationId}.${ext}`;
 
 /** Il periodo di fatturazione, come stringa confrontabile. */
-export const periodoDi = (adesso: Date): string =>
-  `${adesso.getUTCFullYear()}-${String(adesso.getUTCMonth() + 1).padStart(2, "0")}`;
+/**
+ * ⚠️ IL PERIODO NON E' IL MESE DI CALENDARIO, ED E' MISURATO (9/8).
+ *
+ * Il pannello Cloudflare, alla voce «Utilizzo fatturabile (periodo corrente)»,
+ * dichiara **«July 16 – August 16»**: il ciclo si rinnova il **16**, non il
+ * primo. Fino a oggi qui c'era il mese di calendario, e la differenza non era
+ * estetica — era un modo di sforare senza accorgersene:
+ *
+ *   il nostro contatore si azzera il 1º agosto, Cloudflare no.
+ *   Dal 16 luglio al 1º agosto si spendono 900.000 operazioni,
+ *   dal 1º al 16 agosto se ne spendono altre 900.000,
+ *   e per Cloudflare sono **1,8 milioni dentro un solo ciclo** da un milione.
+ *
+ * Cioe' il tetto poteva permettere quasi il doppio di quello che dichiarava,
+ * e sarebbe finito in fattura.
+ *
+ * ⚠️ Il giorno e' una costante e non un valore letto: il pannello Cloudflare
+ * non lo espone da nessuna interfaccia programmabile. Se un giorno cambia,
+ * cambia qui — ed e' scritto perche' si sappia dove.
+ */
+export const GIORNO_RINNOVO = 16;
+
+/**
+ * Il periodo di fatturazione, come stringa confrontabile.
+ * Prima del giorno di rinnovo si appartiene ancora al ciclo del mese prima.
+ */
+export const periodoDi = (adesso: Date): string => {
+  const anno = adesso.getUTCFullYear();
+  const mese = adesso.getUTCMonth();
+  const primaDelRinnovo = adesso.getUTCDate() < GIORNO_RINNOVO;
+  const d = new Date(Date.UTC(anno, primaDelRinnovo ? mese - 1 : mese, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+};

@@ -26,7 +26,7 @@
 // so» si somigliano su uno schermo e vogliono dire cose opposte.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, Lock, RefreshCw, Unlock } from "lucide-react";
+import { AlertTriangle, Lock, RefreshCw, Search, Unlock } from "lucide-react";
 
 import { adminHeaders } from "./admin-types";
 
@@ -46,6 +46,24 @@ interface Stato {
   inQuarantena: number;
 }
 
+interface Scansione {
+  ok: boolean;
+  errore?: string;
+  completa: boolean;
+  pagine: number;
+  oggetti: number;
+  byte: number;
+  registrati: number;
+  byteRegistrati: number;
+  orfani: number;
+  byteOrfani: number;
+  fantasmi: number;
+  byteFantasmi: number;
+  esempiOrfani: string[];
+  esempiFantasmi: string[];
+  byteDaDichiarare: number;
+}
+
 const GB = 1024 * 1024 * 1024;
 
 const peso = (byte: number) =>
@@ -60,6 +78,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
   const [inCorso, setInCorso] = useState(false);
   const [gb, setGb] = useState("");
   const [errore, setErrore] = useState<string | null>(null);
+  const [scansione, setScansione] = useState<Scansione | null>(null);
 
   const leggi = useCallback(async () => {
     setInCorso(true);
@@ -105,6 +124,29 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
     },
     [adminKey, gb, leggi],
   );
+
+  // ── LA SCANSIONE: conta il bucket invece di far scrivere un numero a mano ──
+  const scansiona = useCallback(async () => {
+    setInCorso(true);
+    setErrore(null);
+    try {
+      const r = await fetch("/api/maintenance/storage-scansione", {
+        method: "POST",
+        headers: adminHeaders(adminKey),
+      });
+      const s = (await r.json()) as Scansione;
+      setScansione(s);
+      if (!s.ok) setErrore(s.errore ?? "scansione fallita");
+      // ⚠️ Il campo si riempie DA SOLO col numero misurato: era l'unico passo
+      // che chiedeva a una persona di leggere un pannello esterno e trascrivere
+      // una cifra — cioe' il punto in cui si sbaglia.
+      else setGb((s.byteDaDichiarare / GB).toFixed(3).replace(".", ","));
+    } catch (e) {
+      setErrore(e instanceof Error ? e.message : "scansione fallita");
+    } finally {
+      setInCorso(false);
+    }
+  }, [adminKey]);
 
   const numeroValido =
     gb.trim() !== "" && Number.isFinite(Number(gb.replace(",", "."))) &&
@@ -190,6 +232,57 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
       {/* ── I COMANDI ── */}
       {stato?.ok && stato.scrittureBloccate && (
         <div className="space-y-3 rounded-xl border border-adm-bordo p-4">
+          <button
+            type="button"
+            disabled={inCorso}
+            onClick={() => void scansiona()}
+            className="adm-btn adm-btn-secondario disabled:opacity-50"
+          >
+            <Search className="size-4" aria-hidden />
+            Conta quello che c&apos;è davvero su R2
+          </button>
+
+          {scansione?.ok && (
+            <div className="space-y-2 rounded-xl bg-adm-surface-2 p-3 text-[14px] leading-6">
+              <p>
+                <b>{scansione.oggetti.toLocaleString("it")} oggetti</b> per{" "}
+                <b>{peso(scansione.byte)}</b>, contati in{" "}
+                {scansione.pagine === 1 ? "un elenco" : `${scansione.pagine} elenchi`}.
+              </p>
+              {!scansione.completa && (
+                <p className="text-adm-guasto">
+                  ⚠️ <b>Conteggio PARZIALE</b>: il bucket è più grande di quanto una
+                  corsa possa leggere. Il numero qui sopra è un minimo, non il totale.
+                </p>
+              )}
+              <p className="text-adm-muted">
+                Nel registro: {scansione.registrati.toLocaleString("it")} righe per{" "}
+                {peso(scansione.byteRegistrati)}.
+              </p>
+              {scansione.orfani > 0 && (
+                <p>
+                  <b>{scansione.orfani.toLocaleString("it")} oggetti</b> ({peso(scansione.byteOrfani)}) sono
+                  su R2 e <b>non</b> nel registro: si pagano e nessuno li conta. Per
+                  esempio <code className="text-[13px]">{scansione.esempiOrfani[0]}</code>.
+                </p>
+              )}
+              {scansione.completa && scansione.fantasmi > 0 && (
+                <p>
+                  <b>{scansione.fantasmi.toLocaleString("it")} righe</b> ({peso(scansione.byteFantasmi)}) sono
+                  nel registro e <b>non</b> su R2: occupano quota senza esistere. Per
+                  esempio <code className="text-[13px]">{scansione.esempiFantasmi[0]}</code>.
+                </p>
+              )}
+              {scansione.orfani === 0 && scansione.fantasmi === 0 && scansione.completa && (
+                <p>Registro e bucket coincidono.</p>
+              )}
+              <p className="text-adm-muted">
+                ⚠️ Questa scansione <b>non ha scritto niente</b>: né su R2, né sul
+                registro, né sui contatori. Ha solo guardato.
+              </p>
+            </div>
+          )}
+
           <label className="block text-[14px] leading-6" htmlFor="gb-occupati">
             <b>Quanto spazio è già occupato su R2?</b> In gigabyte.
             <span className="mt-1 block text-[13px] text-adm-muted">

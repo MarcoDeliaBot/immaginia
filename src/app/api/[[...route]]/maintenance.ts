@@ -99,6 +99,18 @@ const statoStorage = async (c: Ctx) => {
  * un servizio che si paga. Una rotta cosi' in GET la esegue da sola
  * l'anteprima di un link in una chat.
  */
+/**
+ * Conta quello che c'e' DAVVERO nel bucket. **Non scrive niente** su R2 ne' sul
+ * registro: guarda e riferisce. In POST perche' spende operazioni Class A, e
+ * una GET la esegue da sola l'anteprima di un link.
+ */
+const scansionaStorage = async (c: Ctx) => {
+  if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+  const { scansionaR2 } = await import("@/lib/server/storage-riconciliazione");
+  c.header("Cache-Control", "no-store");
+  return c.json(await scansionaR2());
+};
+
 const comandaStorage = async (c: Ctx) => {
   if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
 
@@ -246,6 +258,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
   .get("/offload-sweep", (c) => esegui(c, false))
   .post("/offload-sweep", (c) => esegui(c, true))
   .get("/storage-tetto", statoStorage)
-  .post("/storage-tetto", comandaStorage);
+  .post("/storage-tetto", comandaStorage)
+  .post("/storage-scansione", scansionaStorage);
 
 export default app;

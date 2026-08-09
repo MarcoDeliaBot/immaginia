@@ -24,6 +24,75 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventitreesimo blocco) - la riconciliazione guarda e basta, e il periodo non era il mese
+
+Marco: «fai la riconciliazione in sola osservazione. non ho capito cosa devo
+fare e dove devo guardare. **Pensaci tu.**» — e tre schermate del pannello
+Cloudflare.
+
+### I numeri, letti dalle sue schermate
+
+| | oggetti | spazio |
+|---|---|---|
+| `immaginia` | 82 | 21,59 MB |
+| `knowledge-os-raw-dev` | 6.450 | 216,65 MB |
+| **totale account** | | **238,24 MB** |
+
+Su 10 GB gratuiti è il **2,4%**, e l'utilizzo fatturabile dice **$0.00**. Il
+bucket `immaginia` ha speso 120 operazioni di classe A e 300 di classe B.
+
+### ⚠️ Il periodo di fatturazione NON è il mese di calendario
+
+Nella schermata, sotto «Utilizzo fatturabile (periodo corrente)», c'è scritto
+**«July 16 – August 16»**. Il ciclo si rinnova il **16**. Nessuno l'aveva mai
+letto, e `periodoDi()` usava il mese di calendario — una differenza che non è
+estetica, è **un modo di sforare senza accorgersene**:
+
+> il nostro contatore si azzera il 1º agosto, Cloudflare no. Dal 16 luglio al
+> 1º agosto si spendono 900.000 operazioni, dal 1º al 16 altre 900.000, e per
+> Cloudflare sono **1,8 milioni dentro un ciclo da un milione**.
+
+Cioè il tetto poteva permettere quasi il doppio di quello che dichiarava, e
+quella differenza sarebbe finita in fattura. Corretto: `GIORNO_RINNOVO = 16`,
+e il periodo prima del 16 appartiene ancora al ciclo del mese prima. ⚠️ Il
+giorno è una costante e non un valore letto — quel dato Cloudflare non lo
+espone da nessuna interfaccia programmabile, e se un giorno cambia si cambia lì.
+
+### La scansione: guarda e riferisce, non tocca niente
+
+`scansionaR2()` elenca il bucket pagina per pagina, lo confronta con
+`user_file` e dice quattro cose: quanti oggetti e quanti byte ci sono davvero,
+quanti sono **orfani** (su R2 e non nel registro: si pagano e nessuno li conta),
+quanti sono **fantasmi** (nel registro e non su R2: occupano quota senza
+esistere), e quanto resta.
+
+⚠️ **Non scrive niente**: né su R2, né su `user_file`, né sui contatori dei
+byte. L'unica scrittura è il conteggio delle operazioni di elenco già spese, e
+avviene **dopo**, senza rifiutare — sono già partite e Cloudflare le ha già
+contate. Una prova lo verifica, ed è stata **collaudata rompendola**:
+infilando una `DELETE` di nascosto diventa rossa.
+
+⚠️ **Un conteggio parziale si dichiara.** Se il bucket è più grande di quanto
+una corsa possa leggere, il riquadro dice «PARZIALE» e **non cerca i
+fantasmi**: con un elenco troncato ogni chiave non ancora vista sembrerebbe
+sparita, e il pannello annuncerebbe una catastrofe che non esiste.
+
+⚠️ **E se il registro non si legge, non si risponde.** Un confronto con un
+registro vuoto direbbe «sono tutti orfani»: la bugia più allarmante possibile.
+
+**Costo: una operazione di classe A ogni mille oggetti.** Con 82 oggetti, una.
+
+### La risposta a «non ho capito cosa devo fare»
+
+Il campo dove scrivere lo spazio occupato **si riempie da solo** col numero
+misurato. Era l'unico passo che chiedeva a una persona di leggere un pannello
+esterno e trascrivere una cifra — cioè il punto esatto in cui si sbaglia. Ora
+la sequenza è: *Conta quello che c'è davvero su R2* → guarda il resoconto →
+*Apri le scritture*. Nessun numero da cercare altrove.
+
+**Verifiche**: 2.347 unitari verdi (12 nuovi), typecheck pulito, build a 0,
+cancello roadmap verde.
+
 ## 9 agosto 2026 (ventiduesimo blocco) - il tetto dello storage si apre dal pannello, e i quattro difetti che aveva sotto
 
 Marco, in fila: «fai partire le prove di concorrenza sul ramo Neon», «fai il

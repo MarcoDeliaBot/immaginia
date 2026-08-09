@@ -267,8 +267,19 @@ test("/api/files ha la cache CDN e mantiene CORS", () => {
 });
 
 test("il periodo si calcola in UTC, non nel fuso del server", () => {
-  assert.equal(periodoDi(new Date("2026-08-08T23:30:00Z")), "2026-08");
-  assert.equal(periodoDi(new Date("2026-01-01T00:00:00Z")), "2026-01");
+  // ⚠️ Aggiornata il 9/8: il periodo NON e' piu' il mese di calendario. Il
+  // pannello Cloudflare dichiara «July 16 – August 16», quindi il ciclo si
+  // rinnova il 16 — vedi `tests/storage-riconciliazione.test.ts`. Quello che
+  // questa prova difende resta l'altra cosa: che il confine si legga in UTC e
+  // non nel fuso di chi esegue, altrimenti due istanze in continenti diversi
+  // azzererebbero i contatori in momenti diversi.
+  const seraTardi = periodoDi(new Date("2026-08-20T23:30:00Z"));
+  const mattinaPresto = periodoDi(new Date("2026-08-20T00:30:00Z"));
+  assert.equal(seraTardi, mattinaPresto, "lo stesso giorno UTC deve dare lo stesso periodo");
+  assert.equal(seraTardi, "2026-08");
+  // Un istante appena prima del confine, in UTC, appartiene ancora al ciclo
+  // precedente: se venisse letto nel fuso locale cadrebbe dall'altra parte.
+  assert.equal(periodoDi(new Date("2026-08-15T23:59:59Z")), "2026-07");
 });
 
 // ── LE TRANSAZIONI VERE (8/8 sera, richiesta di Marco) ─────────────────────
