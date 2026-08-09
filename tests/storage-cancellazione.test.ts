@@ -588,3 +588,43 @@ test("il motivo del rifiuto arriva a chi legge", () => {
   assert.match(SALUTE2, /Le scritture sono chiuse dal pannello/);
   assert.match(SALUTE2, /Il tetto ha sospeso l'operazione/);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RIAPRIRE CON PRENOTAZIONI VIVE (9/8)
+//
+// La misura del bucket comprende gli oggetti che ci sono ADESSO, compresi
+// quelli di una prenotazione gia' atterrata. Ma quella prenotazione occupa
+// anche `byte_prenotati`, che il comando non tocca: gli stessi byte contati
+// DUE VOLTE. E quando il raccoglitore conferma la riga, il doppione si
+// SEDIMENTA dentro `byte_confermati`, dove solo un'altra dichiarazione puo'
+// toglierlo. Un errore che si consolida e' peggio di uno che si vede.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const COMANDO2 = leggi("../src/lib/server/storage-tetto-comando.ts");
+
+test("non si apre con prenotazioni vive", () => {
+  const i = COMANDO2.indexOf("export const apriLeScritture");
+  const corpo = COMANDO2.slice(i, COMANDO2.indexOf("\n};", i));
+  assert.match(corpo, /"stato" IN \('prenotato','ambiguo'\)/);
+  assert.match(corpo, /if \(quante > 0\)/);
+  // ⚠️ Il controllo deve venire PRIMA della scrittura, o non serve a niente.
+  assert.ok(
+    corpo.indexOf("if (quante > 0)") < corpo.indexOf('"byte_confermati" = ${occupati}'),
+    "conta le prenotazioni dopo aver gia' riscritto il contatore",
+  );
+});
+
+test("il rifiuto dice quante sono e come uscirne", () => {
+  const i = COMANDO2.indexOf("export const apriLeScritture");
+  const corpo = COMANDO2.slice(i, COMANDO2.indexOf("\n};", i));
+  assert.match(corpo, /prenotazioni ancora vive/);
+  assert.match(corpo, /Libera prima le prenotazioni mai partite/);
+});
+
+test("se non si riesce a contarle, NON si apre", () => {
+  // Aprire senza sapere e' esattamente cio' che questo comando esiste per
+  // impedire: un catch che lasciasse passare sarebbe peggio del difetto.
+  const i = COMANDO2.indexOf("export const apriLeScritture");
+  const corpo = COMANDO2.slice(i, COMANDO2.indexOf("\n};", i));
+  assert.match(corpo, /Non riesco a contare le prenotazioni vive/);
+});

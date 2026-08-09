@@ -188,6 +188,49 @@ export const apriLeScritture = async (
     };
   }
 
+  // ⚠️ NON SI APRE CON PRENOTAZIONI VIVE (9/8), e il motivo e' un doppio
+  // conteggio che poi non si toglie piu'.
+  //
+  // La misura del bucket comprende gli oggetti che ci sono ADESSO — compresi
+  // quelli di una prenotazione il cui caricamento e' gia' atterrato. Ma quella
+  // prenotazione occupa anche `byte_prenotati`, che questo comando non tocca:
+  // gli stessi byte finirebbero contati **due volte**.
+  //
+  // ⚠️ E non resterebbe un errore passeggero: quando il raccoglitore conferma
+  // quella riga, `conferma` sposta i byte da prenotati a confermati — e il
+  // doppione **si sedimenta dentro `byte_confermati`**, dove solo un'altra
+  // dichiarazione puo' toglierlo. Un errore che si consolida e' peggio di uno
+  // che si vede.
+  //
+  // La via d'uscita esiste gia' ed e' scritta nel messaggio: liberare le
+  // prenotazioni mai partite, o aspettare che il raccoglitore risolva le altre.
+  try {
+    const vive = rowsOf(
+      await db.execute(sql`
+        SELECT count(*)::int AS n, COALESCE(SUM("delta_prenotato"), 0)::bigint AS byte
+          FROM "storage_reservation" WHERE "stato" IN ('prenotato','ambiguo')
+      `),
+    )[0];
+    const quante = Number(vive?.n ?? 0);
+    if (quante > 0) {
+      return {
+        ok: false,
+        errore:
+          `Ci sono ${quante} prenotazioni ancora vive (${Number(vive?.byte ?? 0)} byte impegnati). ` +
+          "Aprire adesso conterebbe due volte gli stessi byte, e il doppione si " +
+          "sedimenterebbe. Libera prima le prenotazioni mai partite, oppure aspetta " +
+          "che il raccoglitore risolva le altre.",
+      };
+    }
+  } catch (e) {
+    // ⚠️ Se non si riesce nemmeno a CONTARLE, non si apre: aprire senza sapere
+    // e' esattamente cio' che questo comando esiste per impedire.
+    return {
+      ok: false,
+      errore: `Non riesco a contare le prenotazioni vive: ${e instanceof Error ? e.message.slice(0, 120) : "errore"}`,
+    };
+  }
+
   try {
     // ⚠️ Il contatore si riscrive con il valore DICHIARATO, e si marca
     // `riconciliato_il`: da quel momento il totale non e' piu' una supposizione

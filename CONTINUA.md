@@ -24,6 +24,53 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantaseiesimo blocco) - riaprire con prenotazioni vive contava due volte gli stessi byte
+
+Marco: «fai la 1… attenzione, fai una verifica che nessuno abbia fatto questa
+task prima di scrivere anche una riga di codice». **Verificato prima**:
+`apriLeScritture` scriveva ancora il contatore in assoluto e non toccava ne' i
+byte impegnati ne' i contatori per utente. Entrambi i commit su quel file erano
+miei.
+
+**Il difetto.** La misura del bucket comprende gli oggetti che ci sono
+**adesso** — compresi quelli di una prenotazione il cui caricamento e' gia'
+atterrato. Ma quella prenotazione occupa anche `byte_prenotati`, che il comando
+non tocca: **gli stessi byte contati due volte**.
+
+⚠️ E non sarebbe un errore passeggero: quando il raccoglitore conferma quella
+riga, `conferma` sposta i byte da prenotati a confermati — e il doppione **si
+sedimenta dentro `byte_confermati`**, dove solo un'altra dichiarazione puo'
+toglierlo. **Un errore che si consolida e' peggio di uno che si vede.**
+
+**La correzione.** Non si apre con prenotazioni vive, e il rifiuto dice quante
+sono e **come uscirne**: liberare quelle mai partite (il comando c'e' gia'), o
+aspettare il raccoglitore. ⚠️ E se non si riesce nemmeno a contarle, **non si
+apre**: aprire senza sapere e' esattamente cio' che questo comando esiste per
+impedire.
+
+### ⛔ E LA COSA CHE MARCO MI HA CHIESTO DI SCRIVERE
+
+Undici rilievi chiusi oggi sul tetto dello storage, **tutti provati a secco**.
+2.411 prove verdi, build a 0, mutazioni che accendono le prove giuste — e
+**nessuna riga di questo lavoro ha mai girato contro un database o un bucket
+veri**.
+
+⚠️ Dieci prove verdi su un comportamento **mai osservato** danno la stessa
+sensazione di dieci prove verdi su un comportamento **misurato**, e non valgono
+lo stesso. Finche' i tre controlli qui sotto non sono fatti, ogni consegna sullo
+storage deve dirlo **a voce alta**, anche alla dodicesima volta:
+
+1. **ramo di prova su Neon** → sblocca le otto prove di concorrenza, scritte
+   stamattina e mai eseguite mentre il codice sotto cambiava undici volte;
+2. **«Conta quello che c'è davvero su R2»** nel pannello → l'unica misura del
+   comportamento vero;
+3. **«Operazioni lettura»** → dopo il blocco a scalini deve crescere molto piu'
+   piano.
+
+**Verifiche**: typecheck pulito · 2.411 unitari verdi (3 nuovi) · build 0 ·
+cancello roadmap verde. Controllo positivo: togliendo il rifiuto, una prova
+diventa rossa.
+
 ## 9 agosto 2026 (quarantacinquesimo blocco) - chiudere le scritture accendeva un rosso
 
 Marco: «fai la 2… attenzione, fai una verifica che nessuno abbia fatto questa
