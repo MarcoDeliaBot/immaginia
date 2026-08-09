@@ -11,6 +11,7 @@ import {
   erroreElaborazione,
   fineElaborazione,
 } from "@/features/editor/utils/editor-elaborazione";
+import { AnteprimaImmagine } from "@/features/editor/components/anteprima-immagine";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -416,20 +417,11 @@ export const MagicLayersSidebar = ({
       {imageSrc && (
         <ScrollArea>
           <div className="p-4 space-y-4">
-            <div
-              className={cn(
-                "relative aspect-square rounded-md overflow-hidden transition bg-muted",
-                loading && "opacity-50",
-              )}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={imageSrc}
-                alt={t("common.image")}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+            {/* Stesso ritaglio sbagliato di «Rimozione sfondo», stessa
+                correzione: vedi `anteprima-immagine.tsx`. */}
+            <AnteprimaImmagine src={imageSrc} attenua={loading}>
               {loading && (
-                <div className="absolute inset-0 grid place-items-center">
+                <div className="pointer-events-none absolute inset-0 grid place-items-center">
                   <div className="flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-medium shadow-sm">
                     <Loader className="size-4 animate-spin" />
                     {step === "background"
@@ -440,7 +432,7 @@ export const MagicLayersSidebar = ({
                   </div>
                 </div>
               )}
-            </div>
+            </AnteprimaImmagine>
             <Button
               data-testid="magic-layers-run"
               disabled={loading}
