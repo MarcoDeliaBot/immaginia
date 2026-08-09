@@ -308,3 +308,67 @@ test("il pannello offre i due comandi accanto ai numeri che riguardano", () => {
   const campi = PANNELLO2.match(/text-\[16px\]/g) ?? [];
   assert.ok(campi.length >= 4, "un campo e' sotto i 16px");
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LE MINIATURE VECCHIE (9/8)
+//
+// Dall'8/8 la chiave della miniatura e' derivata dal contenuto: contenuto
+// nuovo, chiave nuova. Ottimo per la cache, pessimo per lo spazio — perche'
+// nessuno toglieva la precedente. L'editor salva con mezzo secondo di ritardo e
+// la rigenera ogni volta: cento salvataggi in un'ora sono ~3 MB per progetto,
+// per sempre. E non produceva nessun allarme: sono byte veri, scritti da noi e
+// contati da noi, quindi R2 e il contatore restavano allineati.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const soloUltima = () => {
+  const i = GUARDIA.indexOf("export const tieniSoloUltima");
+  assert.ok(i > 0, "la pulizia delle vecchie non esiste");
+  return GUARDIA.slice(i, GUARDIA.indexOf("\n};", i));
+};
+
+test("salvare una miniatura toglie le precedenti dello stesso progetto", () => {
+  const p = leggi("../src/app/api/[[...route]]/projects.ts");
+  const i = p.indexOf("const chiave = chiaveMiniatura(");
+  const corpo = p.slice(i, i + 1400);
+  assert.match(corpo, /tieniSoloUltima\(\{ prefisso: `thumbs\/\$\{id\}\/`/);
+  assert.ok(
+    corpo.indexOf("scriviConTetto(") < corpo.indexOf("tieniSoloUltima("),
+    "pulisce PRIMA di aver scritto la nuova: si resterebbe senza nessuna miniatura",
+  );
+});
+
+test("l'elenco delle vecchie viene da Postgres, NON da R2", () => {
+  // ⚠️ E' cio' che rende la pulizia gratuita: un elenco su R2 costerebbe una
+  // operazione Class A per salvataggio, e Class A e' la classe scarsa.
+  const corpo = soloUltima();
+  assert.match(corpo, /FROM "user_file"/);
+  assert.doesNotMatch(senzaCommenti(corpo), /\.elenca\(|\.list\(/,
+    "elenca su R2: un'operazione Class A a ogni salvataggio");
+});
+
+test("la pulizia tocca solo le chiavi di CHI sta salvando", () => {
+  // Senza, un prefisso costruito male toccherebbe i file di un altro.
+  const corpo = soloUltima();
+  assert.match(corpo, /"userId" = \$\{opts\.userId\}/);
+  assert.match(corpo, /"chiave" <> \$\{opts\.chiaveDaTenere\}/,
+    "puo' cancellare anche quella appena scritta");
+});
+
+test("prima l'oggetto su R2, poi la riga", () => {
+  // Al contrario, un oggetto che non si cancella resterebbe senza piu' nessuna
+  // riga che lo nomina: pagato per sempre e irraggiungibile.
+  const corpo = soloUltima();
+  assert.ok(
+    corpo.indexOf("storage.delete(chiave)") < corpo.indexOf("dimenticaConTetto(chiave)"),
+    "toglie la riga prima dell'oggetto",
+  );
+});
+
+test("la pulizia NON puo' far fallire il salvataggio", () => {
+  // Un progetto non salvato e' un lavoro perso; una miniatura vecchia rimasta
+  // indietro e' qualche kilobyte che la scansione ritrova.
+  const corpo = soloUltima();
+  assert.match(corpo, /catch \(e\) \{[\s\S]{0,200}return 0;/,
+    "la pulizia puo' lanciare e portarsi dietro il salvataggio");
+  assert.match(corpo, /return tolte;/);
+});

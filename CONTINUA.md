@@ -24,6 +24,53 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (trentaquattresimo blocco) - ogni salvataggio lasciava indietro una miniatura
+
+Marco: «fai la 5, le miniature vecchie». Quinto dei rilievi.
+
+### Il difetto
+
+Dall'8/8 la chiave della miniatura e' derivata dal contenuto: contenuto nuovo,
+chiave nuova. E' la cosa giusta per la cache — ma **nessuno toglieva la
+precedente**.
+
+L'editor salva con mezzo secondo di ritardo e rigenera la miniatura ogni volta.
+Cento salvataggi in un'ora sono cento miniature da ~30 kB: **~3 MB l'ora, per
+progetto, per sempre**.
+
+⚠️ E non produceva **nessun allarme di divergenza**, che e' la parte che lo
+rendeva insidioso: sono byte veri, scritti da noi e contati da noi, quindi R2 e
+il contatore restavano perfettamente allineati. La scansione avrebbe detto
+«registro e bucket coincidono». Il primo segnale sarebbe stato il tetto che
+rifiuta ogni caricamento con motivo «globale» — cioe' a spazio finito.
+
+### La correzione, e perche' non costa niente
+
+Alla conferma di una miniatura nuova, `tieniSoloUltima` toglie le altre sotto
+`thumbs/<progetto>/`.
+
+⚠️ **L'elenco delle vecchie lo da' Postgres, non R2.** Elencarle su R2
+costerebbe **una operazione Class A per salvataggio** — e Class A e' la classe
+scarsa, un milione al mese contro dieci. Da Postgres costa zero, e su R2 la
+cancellazione **non e' fatturata**: quindi ripulire e' gratis.
+
+⚠️ **Prima l'oggetto, poi la riga.** Al contrario, un oggetto che non si
+cancella resterebbe su R2 senza piu' nessuna riga che lo nomina: pagato per
+sempre e irraggiungibile.
+
+⚠️ **E non puo' far fallire il salvataggio.** `tieniSoloUltima` non lancia mai:
+un progetto non salvato e' un lavoro perso, una miniatura vecchia rimasta
+indietro e' qualche kilobyte che la scansione ritrova. La pulizia tocca solo le
+chiavi di chi sta salvando, e mai quella appena scritta.
+
+**Verifiche**: typecheck pulito · 2.395 unitari verdi (5 nuovi) · build 0 ·
+cancello roadmap verde. Tre mutazioni — pulizia tolta, filtro sul proprietario
+tolto, ordine invertito — e ognuna accende la sua prova.
+
+⚠️ **Non eseguito**: nessun salvataggio vero e' passato di qui. Le miniature
+gia' accumulate finora **restano**: le toglie la scansione, o la prossima
+cancellazione del progetto.
+
 ## 9 agosto 2026 (trentatreesimo blocco) - i contatori adesso si possono far scendere
 
 Marco: «fai la 4, i comandi per far scendere i contatori». Quarto dei rilievi.
