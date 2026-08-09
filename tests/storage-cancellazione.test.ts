@@ -217,3 +217,94 @@ test("la rotta delle letture dice che il tetto dipende da quella riga", () => {
   assert.match(files, /maxAttempts: 1/);
   assert.match(files, /s3-provider/);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// I COMANDI CHE FANNO SCENDERE I CONTATORI (9/8)
+//
+// ⚠️ Prima non c'erano: se i byte impegnati o i contatori delle operazioni si
+// gonfiavano, l'unica uscita era una riga di SQL a mano sul database di
+// produzione. Il pannello mostrava il numero e non offriva niente accanto.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const COMANDO = leggi("../src/lib/server/storage-tetto-comando.ts");
+const PANNELLO2 = leggi("../src/app/admin/admin-storage-panel.tsx");
+
+test("liberare tocca SOLO le prenotazioni mai partite", () => {
+  // ⚠️ Il permesso non e' l'eta': e' `inviata_il IS NULL`, la prova scritta nel
+  // nostro database che nessuna richiesta e' mai uscita verso R2.
+  const i = COMANDO.indexOf("export const liberaMaiPartite");
+  const corpo = COMANDO.slice(i, COMANDO.indexOf("\n};", i));
+  // ⚠️ Le query qui dentro sono DUE — quella che sceglie le candidate e quella
+  // che ricontа quante ne restano — e il filtro deve stare in TUTTE E DUE.
+  // La prima stesura di questa prova cercava una occorrenza sola: togliendo il
+  // filtro dalla selezione restava verde, perche' lo trovava nell'altra. Una
+  // verifica che passa per il motivo sbagliato e' peggio di una che manca.
+  assert.equal(
+    (corpo.match(/"inviata_il" IS NULL/g) ?? []).length,
+    2,
+    "il filtro «mai partita» manca in una delle due query",
+  );
+  assert.equal(
+    (corpo.match(/"created_at" < now\(\)/g) ?? []).length,
+    2,
+    "il filtro sull'eta' manca in una delle due query",
+  );
+  assert.match(corpo, /await annulla\(/, "non passa da annulla, che ricontrolla sotto lock");
+});
+
+test("annulla accetta anche «ambiguo», purche' mai inviata", () => {
+  // ⚠️ Prima accettava solo 'prenotato': se l'istruzione che scrive inviata_il
+  // falliva, la riga finiva 'ambiguo' con inviata_il vuoto ed era
+  // IRRAGGIUNGIBILE per sempre. Cio' che autorizza l'annullamento non e'
+  // l'etichetta dello stato, e' la prova che nessuna richiesta e' uscita.
+  const i = GUARDIA.indexOf("export const annulla = async");
+  const corpo = GUARDIA.slice(i, GUARDIA.indexOf("if (!r) return;", i));
+  assert.match(corpo, /"stato" IN \('prenotato','ambiguo'\)/);
+  assert.match(corpo, /"inviata_il" IS NULL/);
+});
+
+test("liberare non tocca prenotazioni appena nate", () => {
+  // Sotto un'ora una scrittura puo' essere ancora in volo.
+  assert.match(COMANDO, /const ORE_MINIME = 1;/);
+  const i = COMANDO.indexOf("export const liberaMaiPartite");
+  assert.match(COMANDO.slice(i, i + 600), /ore < ORE_MINIME \|\| ore > ORE_MASSIME/);
+});
+
+test("liberare RILEGGE quante ne restano, non le deduce", () => {
+  // `annulla` esce in silenzio se la riga e' cambiata sotto: contare i successi
+  // non basta a sapere quante ne restano.
+  const i = COMANDO.indexOf("export const liberaMaiPartite");
+  const corpo = COMANDO.slice(i, COMANDO.indexOf("\n};", i));
+  assert.match(corpo, /SELECT count\(\*\)::int AS n FROM "storage_reservation"/);
+});
+
+test("riscrivere i contatori si rifiuta oltre le soglie ufficiali di R2", () => {
+  // Un numero piu' grande della franchigia intera non e' un consumo: e' un
+  // dito storto sulla tastiera.
+  assert.match(COMANDO, /const CLASS_A_UFFICIALE = 1_000_000;/);
+  assert.match(COMANDO, /const CLASS_B_UFFICIALE = 10_000_000;/);
+  const i = COMANDO.indexOf("export const ridichiaraOperazioni");
+  const corpo = COMANDO.slice(i, COMANDO.indexOf("\n};", i));
+  assert.match(corpo, /classA > CLASS_A_UFFICIALE \|\| classB > CLASS_B_UFFICIALE/);
+  assert.match(corpo, /classA < 0 \|\| classB < 0/);
+});
+
+test("i due comandi hanno una rotta sola, in POST e da superuser", () => {
+  const rotte = leggi("../src/app/api/[[...route]]/maintenance.ts");
+  assert.match(rotte, /\.post\("\/storage-contatori", contatoriStorage\)/);
+  const i = rotte.indexOf("const contatoriStorage = async (c: Ctx)");
+  const corpo = rotte.slice(i, rotte.indexOf("\n};", i));
+  assert.match(corpo, /allowAdminSuper\(c\)/);
+  // ⚠️ Ognuno pretende la sua affermazione, non un clic.
+  assert.match(corpo, /typeof corpo\.ore !== "number"/);
+  assert.match(corpo, /typeof corpo\.classA !== "number"/);
+});
+
+test("il pannello offre i due comandi accanto ai numeri che riguardano", () => {
+  assert.match(PANNELLO2, /I contatori si sono gonfiati\?/);
+  assert.match(PANNELLO2, /Libera le prenotazioni mai partite/);
+  assert.match(PANNELLO2, /Riscrivi i contatori delle operazioni/);
+  // I campi restano a 16px: sotto, Safari su iPhone ingrandisce la pagina.
+  const campi = PANNELLO2.match(/text-\[16px\]/g) ?? [];
+  assert.ok(campi.length >= 4, "un campo e' sotto i 16px");
+});

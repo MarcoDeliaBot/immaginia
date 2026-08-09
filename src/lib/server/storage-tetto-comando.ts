@@ -211,3 +211,153 @@ export const apriLeScritture = async (
     return { ok: false, errore: e instanceof Error ? e.message.slice(0, 200) : "errore" };
   }
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// I DUE COMANDI CHE FANNO SCENDERE I CONTATORI (9/8)
+//
+// ⚠️ PERCHE' MANCAVANO, E PERCHE' LA MANCANZA ERA GRAVE.
+// Fino a stasera c'erano solo `apriLeScritture` e `chiudiLeScritture`: nessun
+// modo di far scendere i byte impegnati ne' i contatori delle operazioni. Se
+// quei numeri si gonfiavano — per un guasto, per una corsa sbagliata, per il
+// blocco delle letture che prenotava cento operazioni a istanza — l'unica
+// uscita era **una riga di SQL a mano sul database di produzione**. Il pannello
+// mostrava il numero e non offriva niente accanto.
+//
+// ── LA FORMA E' QUELLA DI `apriLeScritture` ──
+// Tutti e due PRETENDONO UN'AFFERMAZIONE, non un clic: uno chiede da quante
+// ore, l'altro chiede i numeri letti sul pannello Cloudflare. Un pulsante che
+// «sistema» senza chiedere niente e' un pulsante che si preme senza guardare.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface EsitoLiberazione {
+  ok: boolean;
+  errore?: string;
+  /** Quante prenotazioni sono state annullate. */
+  liberate: number;
+  /** Quante erano candidate ma non si sono lasciate annullare. */
+  resistenti: number;
+  stato?: StatoTetto;
+}
+
+/** Non si liberano prenotazioni appena nate: potrebbero essere ancora in volo. */
+const ORE_MINIME = 1;
+const ORE_MASSIME = 24 * 30;
+
+/**
+ * Annulla le prenotazioni **mai partite** piu' vecchie di N ore.
+ *
+ * ⚠️ Il permesso non e' l'eta': e' `inviata_il IS NULL`, cioe' la prova scritta
+ * nel nostro database che nessuna richiesta e' mai uscita verso R2. L'eta'
+ * serve solo a non toccare quelle ancora in volo. E la condizione la ricontrolla
+ * `annulla()` **sotto lock**, riga per riga: se una e' cambiata nel frattempo,
+ * quella riga non si muove e le altre proseguono.
+ */
+export const liberaMaiPartite = async (ore: number): Promise<EsitoLiberazione> => {
+  if (!Number.isFinite(ore) || ore < ORE_MINIME || ore > ORE_MASSIME) {
+    return {
+      ok: false,
+      errore: `Le ore devono stare fra ${ORE_MINIME} e ${ORE_MASSIME}: sotto un'ora una scrittura puo' essere ancora in volo.`,
+      liberate: 0,
+      resistenti: 0,
+    };
+  }
+
+  try {
+    const candidate = rowsOf(
+      await db.execute(sql`
+        SELECT "id" FROM "storage_reservation"
+         WHERE "stato" IN ('prenotato','ambiguo')
+           AND "inviata_il" IS NULL
+           AND "created_at" < now() - (${Math.floor(ore)} * interval '1 hour')
+         LIMIT 500
+      `),
+    );
+
+    const { annulla } = await import("@/lib/server/storage-guard");
+    let liberate = 0;
+    for (const r of candidate) {
+      try {
+        await annulla(String(r.id));
+        liberate += 1;
+      } catch {
+        // ⚠️ Una che resiste non ferma le altre: il conto lo si dice, cosi'
+        // «ne ho liberate tre su dieci» non si legge come «fatto».
+      }
+    }
+    // ⚠️ Il numero di righe rimaste si RILEGGE, non si deduce: `annulla` esce
+    // in silenzio se la riga e' cambiata sotto, quindi contare i successi non
+    // basta a sapere quante ne restano.
+    const rimaste = rowsOf(
+      await db.execute(sql`
+        SELECT count(*)::int AS n FROM "storage_reservation"
+         WHERE "stato" IN ('prenotato','ambiguo')
+           AND "inviata_il" IS NULL
+           AND "created_at" < now() - (${Math.floor(ore)} * interval '1 hour')
+      `),
+    )[0];
+
+    return {
+      ok: true,
+      liberate,
+      resistenti: Number(rimaste?.n ?? 0),
+      stato: await statoTetto(),
+    };
+  } catch (e) {
+    return {
+      ok: false,
+      errore: e instanceof Error ? e.message.slice(0, 200) : "errore",
+      liberate: 0,
+      resistenti: 0,
+    };
+  }
+};
+
+/** Le soglie ufficiali di R2, per mese. Oltre queste un numero e' un errore. */
+const CLASS_A_UFFICIALE = 1_000_000;
+const CLASS_B_UFFICIALE = 10_000_000;
+
+/**
+ * Riscrive i contatori delle operazioni con i numeri letti su Cloudflare.
+ *
+ * ⚠️ E' un'AFFERMAZIONE, come aprire le scritture: Cloudflare e' la fonte
+ * autorevole e il nostro contatore e' una previsione. Quando le due divergono —
+ * e divergono, perche' il nostro blocca le letture a lotti e non vede tutto —
+ * vince quella vera.
+ *
+ * ⚠️ Si rifiuta oltre le soglie ufficiali: un numero piu' grande della
+ * franchigia intera non e' un consumo, e' un dito storto. E si rifiuta un
+ * numero negativo per lo stesso motivo.
+ */
+export const ridichiaraOperazioni = async (opts: {
+  classA: number;
+  classB: number;
+}): Promise<EsitoComando> => {
+  const { classA, classB } = opts;
+  if (!Number.isFinite(classA) || !Number.isFinite(classB) || classA < 0 || classB < 0) {
+    return { ok: false, errore: "I due numeri devono essere interi non negativi." };
+  }
+  if (classA > CLASS_A_UFFICIALE || classB > CLASS_B_UFFICIALE) {
+    return {
+      ok: false,
+      errore:
+        `Oltre le soglie gratuite di R2 (${CLASS_A_UFFICIALE.toLocaleString("it")} scritture, ` +
+        `${CLASS_B_UFFICIALE.toLocaleString("it")} letture): controlla i numeri prima di scriverli.`,
+    };
+  }
+
+  try {
+    const r = await db.execute(sql`
+      UPDATE "storage_budget"
+         SET "class_a_periodo" = ${Math.floor(classA)},
+             "class_b_periodo" = ${Math.floor(classB)}
+       WHERE "id" = 'globale'
+      RETURNING "id"
+    `);
+    if (rowsOf(r).length === 0) {
+      return { ok: false, errore: "La riga del tetto non esiste: esegui prima la migrazione." };
+    }
+    return { ok: true, stato: await statoTetto() };
+  } catch (e) {
+    return { ok: false, errore: e instanceof Error ? e.message.slice(0, 200) : "errore" };
+  }
+};

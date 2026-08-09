@@ -104,6 +104,38 @@ const statoStorage = async (c: Ctx) => {
  * registro: guarda e riferisce. In POST perche' spende operazioni Class A, e
  * una GET la esegue da sola l'anteprima di un link.
  */
+/**
+ * I due comandi che fanno scendere i contatori (9/8).
+ *
+ * ⚠️ Uno solo per chiamata, e ognuno PRETENDE un'affermazione: da quante ore,
+ * oppure i numeri letti sul pannello Cloudflare. Un pulsante che «sistema»
+ * senza chiedere niente e' un pulsante che si preme senza guardare.
+ */
+const contatoriStorage = async (c: Ctx) => {
+  if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+  const corpo = (await c.req.json().catch(() => null)) as
+    | { azione?: unknown; ore?: unknown; classA?: unknown; classB?: unknown }
+    | null;
+  const modulo = await import("@/lib/server/storage-tetto-comando");
+
+  if (corpo?.azione === "libera") {
+    if (typeof corpo.ore !== "number") {
+      return c.json({ ok: false, errore: "Serve dire da quante ore." }, 400);
+    }
+    return c.json(await modulo.liberaMaiPartite(corpo.ore));
+  }
+  if (corpo?.azione === "ridichiara") {
+    if (typeof corpo.classA !== "number" || typeof corpo.classB !== "number") {
+      return c.json(
+        { ok: false, errore: "Servono i due numeri letti sul pannello Cloudflare." },
+        400,
+      );
+    }
+    return c.json(await modulo.ridichiaraOperazioni({ classA: corpo.classA, classB: corpo.classB }));
+  }
+  return c.json({ ok: false, errore: "Azione non riconosciuta." }, 400);
+};
+
 const scansionaStorage = async (c: Ctx) => {
   if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
   const { scansionaR2 } = await import("@/lib/server/storage-riconciliazione");
@@ -259,6 +291,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
   .post("/offload-sweep", (c) => esegui(c, true))
   .get("/storage-tetto", statoStorage)
   .post("/storage-tetto", comandaStorage)
-  .post("/storage-scansione", scansionaStorage);
+  .post("/storage-scansione", scansionaStorage)
+  .post("/storage-contatori", contatoriStorage);
 
 export default app;

@@ -84,6 +84,10 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
   const [errore, setErrore] = useState<string | null>(null);
   const [scansione, setScansione] = useState<Scansione | null>(null);
   const [byteMisurati, setByteMisurati] = useState<number | null>(null);
+  const [ore, setOre] = useState("24");
+  const [classA, setClassA] = useState("");
+  const [classB, setClassB] = useState("");
+  const [nota, setNota] = useState<string | null>(null);
 
   const leggi = useCallback(async () => {
     setInCorso(true);
@@ -169,6 +173,44 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
       setInCorso(false);
     }
   }, [adminKey]);
+
+  // ── I DUE COMANDI CHE FANNO SCENDERE I CONTATORI ──
+  // ⚠️ Ognuno pretende un'affermazione: da quante ore, oppure i numeri letti
+  // sul pannello Cloudflare. Un pulsante che «sistema» senza chiedere niente
+  // e' un pulsante che si preme senza guardare.
+  const contatori = useCallback(
+    async (corpo: Record<string, unknown>) => {
+      setInCorso(true);
+      setErrore(null);
+      setNota(null);
+      try {
+        const r = await fetch("/api/maintenance/storage-contatori", {
+          method: "POST",
+          headers: { ...adminHeaders(adminKey), "Content-Type": "application/json" },
+          body: JSON.stringify(corpo),
+        });
+        const e = (await r.json()) as {
+          ok: boolean; errore?: string; stato?: Stato; liberate?: number; resistenti?: number;
+        };
+        if (!e.ok) setErrore(e.errore ?? "comando rifiutato");
+        else if (typeof e.liberate === "number") {
+          setNota(
+            e.liberate === 0
+              ? "Non c'era niente da liberare."
+              : `Liberate ${e.liberate} prenotazioni mai partite` +
+                (e.resistenti ? `, ne restano ${e.resistenti} che non si sono lasciate annullare.` : "."),
+          );
+        } else setNota("Contatori riscritti coi numeri dichiarati.");
+        if (e.stato) setStato(e.stato);
+        else await leggi();
+      } catch (err) {
+        setErrore(err instanceof Error ? err.message : "comando fallito");
+      } finally {
+        setInCorso(false);
+      }
+    },
+    [adminKey, leggi],
+  );
 
   const numeroValido =
     gb.trim() !== "" && Number.isFinite(Number(gb.replace(",", "."))) &&
@@ -347,6 +389,98 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
             Apri le scritture
           </button>
         </div>
+      )}
+
+      {nota && (
+        <p className="rounded-xl bg-adm-ok-soft px-4 py-3 text-[14.5px] leading-6 text-adm-ok">
+          {nota}
+        </p>
+      )}
+
+      {/* ── QUANDO I CONTATORI SI GONFIANO ──
+          ⚠️ Prima non c'era niente qui, e l'unica uscita era una riga di SQL a
+          mano sul database di produzione. Il riquadro mostrava il numero e non
+          offriva nulla accanto. */}
+      {stato?.ok && (
+        <details className="rounded-xl border border-adm-bordo p-4">
+          <summary className="cursor-pointer text-[15px] font-semibold">
+            I contatori si sono gonfiati?
+          </summary>
+          <div className="mt-3 space-y-4 text-[14px] leading-6">
+            <div className="space-y-2">
+              <label htmlFor="ore-libera" className="block">
+                <b>Libera le prenotazioni mai partite</b> più vecchie di
+                <span className="text-adm-muted"> (ore)</span>
+              </label>
+              <p className="text-[13px] leading-6 text-adm-muted">
+                Tocca solo le righe che hanno la prova scritta di non essere mai
+                uscite verso R2. Le altre non le sfiora.
+              </p>
+              <input
+                id="ore-libera"
+                inputMode="numeric"
+                value={ore}
+                onChange={(e) => setOre(e.target.value)}
+                className="w-32 rounded-lg border border-adm-bordo bg-adm-surface px-3 py-2 text-[16px] leading-6"
+              />
+              <button
+                type="button"
+                disabled={inCorso || !Number.isFinite(Number(ore))}
+                onClick={() => void contatori({ azione: "libera", ore: Number(ore) })}
+                className="adm-btn adm-btn-secondario ml-2 disabled:opacity-50"
+              >
+                Libera
+              </button>
+            </div>
+
+            <div className="space-y-2 border-t border-adm-bordo pt-4">
+              <p>
+                <b>Riscrivi i contatori delle operazioni</b> coi numeri veri
+              </p>
+              <p className="text-[13px] leading-6 text-adm-muted">
+                Li leggi su Cloudflare, alla voce R2, nella scheda del bucket:
+                «Operazioni di classe A» e «Operazioni di classe B». Cloudflare è
+                la fonte autorevole — il nostro conteggio è una previsione.
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  aria-label="Operazioni di classe A"
+                  inputMode="numeric"
+                  placeholder="classe A"
+                  value={classA}
+                  onChange={(e) => setClassA(e.target.value)}
+                  className="w-36 rounded-lg border border-adm-bordo bg-adm-surface px-3 py-2 text-[16px] leading-6"
+                />
+                <input
+                  aria-label="Operazioni di classe B"
+                  inputMode="numeric"
+                  placeholder="classe B"
+                  value={classB}
+                  onChange={(e) => setClassB(e.target.value)}
+                  className="w-36 rounded-lg border border-adm-bordo bg-adm-surface px-3 py-2 text-[16px] leading-6"
+                />
+                <button
+                  type="button"
+                  disabled={
+                    inCorso ||
+                    !Number.isFinite(Number(classA)) || classA.trim() === "" ||
+                    !Number.isFinite(Number(classB)) || classB.trim() === ""
+                  }
+                  onClick={() =>
+                    void contatori({
+                      azione: "ridichiara",
+                      classA: Number(classA),
+                      classB: Number(classB),
+                    })
+                  }
+                  className="adm-btn adm-btn-secondario disabled:opacity-50"
+                >
+                  Riscrivi
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
       )}
 
       <div className="flex flex-wrap gap-2">

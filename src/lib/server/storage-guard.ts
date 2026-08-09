@@ -294,6 +294,19 @@ export const conferma = async (reservationId: string, etag: string | null) => {
  * Solo per il fallimento CERTO: la richiesta non e' mai partita.
  * ⚠️ `inviata_il IS NULL` e' la condizione che lo garantisce, ed e' nella
  * `WHERE`: se la riga e' cambiata sotto, l'UPDATE tocca zero righe ed esce.
+ *
+ * ⚠️ ANCHE «AMBIGUO», DAL 9/8, E NON E' UN ALLARGAMENTO DELLA LICENZA.
+ * Prima la `WHERE` accettava solo `prenotato`, e c'era un percorso — se
+ * l'istruzione che scrive `inviata_il` falliva, la riga finiva `ambiguo` con
+ * `inviata_il` ancora vuoto — che rendeva quella prenotazione **irraggiungibile
+ * per sempre**: il raccoglitore spendeva una lettura, non trovava niente, e
+ * dopo otto giri la metteva in quarantena. I byte restavano impegnati e la
+ * chiave bloccata.
+ *
+ * Cio' che autorizza l'annullamento non e' mai stata l'etichetta dello stato:
+ * e' `inviata_il IS NULL`, cioe' la prova scritta nel NOSTRO database che
+ * nessuna richiesta e' mai uscita. Quella condizione resta, ed e' l'unica che
+ * conta.
  */
 export const annulla = async (reservationId: string) => {
   const tx = await getDbTx();
@@ -302,7 +315,8 @@ export const annulla = async (reservationId: string) => {
     const r = rowsOf(
       await t.execute(sql`
         SELECT "user_id","delta_prenotato" FROM "storage_reservation"
-         WHERE "id" = ${reservationId}::uuid AND "stato" = 'prenotato' AND "inviata_il" IS NULL
+         WHERE "id" = ${reservationId}::uuid
+           AND "stato" IN ('prenotato','ambiguo') AND "inviata_il" IS NULL
          FOR UPDATE
       `),
     )[0];

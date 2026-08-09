@@ -24,6 +24,66 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (trentatreesimo blocco) - i contatori adesso si possono far scendere
+
+Marco: «fai la 4, i comandi per far scendere i contatori». Quarto dei rilievi.
+
+### Il difetto
+
+C'erano solo «apri» e «chiudi». **Nessun modo di far scendere i byte impegnati
+ne' i contatori delle operazioni.** Se quei numeri si gonfiavano — per un
+guasto, per una corsa sbagliata, per il blocco delle letture che prenotava
+cento operazioni a istanza — l'unica uscita era **una riga di SQL a mano sul
+database di produzione**. Il pannello mostrava il numero e non offriva niente
+accanto.
+
+### Prima ho dovuto allargare `annulla`
+
+⚠️ C'era un percorso che rendeva certe prenotazioni **irraggiungibili per
+sempre**: se l'istruzione che scrive `inviata_il` falliva, la riga finiva
+`ambiguo` con `inviata_il` ancora vuoto — e `annulla` accettava solo
+`prenotato`. Il raccoglitore spendeva una lettura, non trovava niente, e dopo
+otto giri la metteva in quarantena. I byte restavano impegnati e la chiave
+bloccata.
+
+Cio' che autorizza l'annullamento non e' mai stata l'etichetta dello stato: e'
+**`inviata_il IS NULL`**, cioe' la prova scritta nel nostro database che nessuna
+richiesta e' mai uscita. Quella condizione resta ed e' l'unica che conta;
+adesso vale anche per «ambiguo».
+
+### I due comandi
+
+**«Libera le prenotazioni mai partite»** piu' vecchie di N ore. L'eta' serve
+solo a non toccare quelle ancora in volo — il permesso e' `inviata_il IS NULL`,
+e lo ricontrolla `annulla()` **sotto lock, riga per riga**: se una e' cambiata
+nel frattempo non si muove e le altre proseguono. ⚠️ Quante ne restano si
+**rilegge**, non si deduce dai successi: `annulla` esce in silenzio quando la
+riga e' cambiata, quindi contare i successi non direbbe il vero.
+
+**«Riscrivi i contatori delle operazioni»** coi numeri letti su Cloudflare. E'
+un'affermazione, come aprire le scritture: Cloudflare e' la fonte autorevole e
+il nostro contatore e' una previsione, quindi quando divergono vince quella
+vera. Si rifiuta oltre le soglie ufficiali (1 milione e 10 milioni): un numero
+piu' grande della franchigia intera non e' un consumo, e' un dito storto.
+
+⚠️ Tutti e due **pretendono un'affermazione, non un clic**: uno chiede da quante
+ore, l'altro i due numeri. Un pulsante che «sistema» senza chiedere niente e'
+un pulsante che si preme senza guardare.
+
+### ⚠️ E una mia prova passava per il motivo sbagliato
+
+La mutazione di collaudo — togliere il filtro «mai partita» dalla selezione —
+**non l'ha accesa**: la prova cercava una occorrenza sola e la trovava
+nell'altra query della stessa funzione. Corretta contandole tutte e due.
+E' la trappola gia' scritta in CLAUDE.md, ed e' ricascata qui: una verifica che
+passa per il motivo sbagliato e' peggio di una che manca, perche' quella che
+manca si vede.
+
+**Verifiche**: typecheck pulito · 2.390 unitari verdi (7 nuovi) · build 0 ·
+cancello roadmap verde. Tre mutazioni, e dopo la correzione le accendono tutte.
+
+⚠️ **Non eseguito**: nessuno dei due comandi ha girato contro un database vero.
+
 ## 9 agosto 2026 (trentaduesimo blocco) - una chiamata a R2 poteva valerne tre in fattura
 
 Marco: «fai la 3, maxAttempts sul client S3». Terzo dei rilievi rimasti.
