@@ -2478,6 +2478,36 @@ una dimensione vera, perche' a viewport zero **tutto** risulta sbordare.
 
 ---
 
+
+### E tre difetti che si vedevano solo guardandola
+
+Marco: «*fammi vedere com'e' venuta la console*». Fotografata nei due temi e a
+tre larghezze, coi componenti veri e dati finti dichiarati — lo stesso
+meccanismo delle prove del browser. Le fotografie hanno trovato tre cose che
+nessuna prova poteva vedere, perche' sono fatti di come APPARE e non di come si
+comporta.
+
+1. **Il cassetto stava dietro la sua stessa tendina**, ed e' il peggiore. Aperto
+   sul telefono, il menu risultava sfocato e scurito dal velo che apre lui:
+   `z-index` 40 contro i 50 della tendina. Non si vede leggendo il CSS — i due
+   numeri stanno in blocchi lontani — e nessuna asserzione lo misura. Adesso e'
+   60, fra la tendina (50) e la palette (70), che deve restare sopra.
+   ⚠️ **Il prototipo ha gli stessi due numeri**: il difetto e' suo, ereditato.
+2. **Nel tema chiaro c'era una lastra grigia** sotto la testata. Il `<main>`
+   della pagina si dipingeva il fondo da solo dentro un guscio che il fondo ce
+   l'aveva gia': due fondi sovrapposti, e si vedeva il bordo. Nello scuro non si
+   notava — il grigio scuro sul viola scuro non stacca — ed e' il motivo per cui
+   era sopravvissuto a tutte le misure.
+3. **Le card dei contatori avevano 26px di vuoto** sotto il numero: il piede si
+   rendeva sempre, anche senza variazione ne' nota, e in una fila di cinque il
+   vuoto si somma.
+
+⚠️ **E la parte che vale e' il metodo, non le tre correzioni.** Le 17 suite erano
+verdi prima e dopo: nessuna poteva accorgersene. Una prova verifica che una cosa
+FUNZIONI; che sia guardabile lo dice solo un occhio su una fotografia. Le due
+verifiche non si sostituiscono, e questo lavoro e' la dimostrazione — quattro
+fasi di misure, e tre difetti visibili rimasti in piedi fino al primo sguardo.
+
 ---
 
 ## 8 agosto 2026 (ventisettesimo blocco) - la schermata di consenso prima di Stripe
