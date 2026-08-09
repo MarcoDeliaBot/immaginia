@@ -256,6 +256,29 @@ export const LayersSidebar = ({
   // swatch riflette il colore/gradiente reale; il click apre le impostazioni
   // sfondo. Non è trascinabile né eliminabile.
   const backgroundSwatch = (): { style: CSSProperties; hasImage: boolean } => {
+    // ⚠️ SE C'E' UNA FOTO, SI VEDE LA FOTO (9/8). Marco, con lo scatto del
+    // pannello: «nei livelli non si vede che l'immagine e' stata impostata come
+    // sfondo». La riga lo diceva a parole — «Sfondo · Immagine» — e il
+    // quadratino restava del colore di sotto. La regola d'oro del progetto e'
+    // che il contenuto E' l'interfaccia: anteprime vere ovunque, mai icone
+    // generiche. Un quadratino giallo al posto della foto ne e' la violazione
+    // esatta, e per giunta su una riga che deve dire «qui c'e' una foto».
+    // Si riusa `thumbFor`, che sa gia' cavarsela col foglio «sporco»: se
+    // `toDataURL` e' vietato ripiega sull'indirizzo dell'immagine.
+    const sfondo = canvas?.getObjects().find(eSfondoPagina);
+    if (sfondo) {
+      const url = thumbFor(sfondo);
+      if (url) {
+        return {
+          style: {
+            backgroundImage: `url("${url}")`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          },
+          hasImage: true,
+        };
+      }
+    }
     const ws = editor?.getWorkspace() as fabric.Rect | undefined;
     const fill = ws?.fill as unknown;
     let style: CSSProperties;
@@ -563,6 +586,7 @@ export const LayersSidebar = ({
           {/* SFONDO: riga speciale sempre in fondo (tab "Tutti"), come Canva. */}
           {tab === "all" && canvas && (() => {
             const { style, hasImage } = backgroundSwatch();
+            const inModifica = !!editor?.sfondoPaginaInModifica();
             return (
               <div
                 data-testid="layer-background"
@@ -591,15 +615,46 @@ export const LayersSidebar = ({
                     {hasImage ? ` · ${t("layers.type.image")}` : ""}
                   </span>
                 </div>
-                {/* icona tratteggiata a destra (come Canva) */}
-                <span
-                  className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-300"
-                  style={{
-                    backgroundImage:
-                      "repeating-linear-gradient(45deg,#94a3b8 0 1.5px,transparent 1.5px 5px)",
-                  }}
-                  aria-hidden
-                />
+                {/* ⚠️ LA PORTA D'INGRESSO (9/8, Marco: «voglio poterla
+                    aggiustare, spostare, modificare, allargare, e poi… non si
+                    puo' toccare come a un altro tipo di livello»). Il blocco
+                    del 7/8 aveva una via d'uscita («Togli la foto») e nessun
+                    modo di correggere l'inquadratura: una foto entrata storta
+                    si poteva solo buttare e rimettere. Sta al posto dell'icona
+                    tratteggiata, non accanto: un solo pulsante per riga, e la
+                    larghezza non cambia. Il `stopPropagation` serve perche' la
+                    riga intera e' gia' cliccabile e aprirebbe il pannello. */}
+                {hasImage ? (
+                  <button
+                    type="button"
+                    data-testid={inModifica ? "layer-bg-edit-done" : "layer-bg-edit"}
+                    aria-label={inModifica ? t("bg.photo.editDone") : t("bg.photo.edit")}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (inModifica) editor?.fineModificaSfondoPagina();
+                      else editor?.modificaSfondoPagina();
+                      refresh();
+                    }}
+                    className={cn(
+                      "grid size-9 shrink-0 place-items-center rounded-lg border transition",
+                      inModifica
+                        ? "border-violet-500 bg-violet-100 text-violet-700 hover:bg-violet-200"
+                        : "border-slate-300 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+                    )}
+                  >
+                    {inModifica ? <Lock className="size-4" /> : <Pencil className="size-4" />}
+                  </button>
+                ) : (
+                  /* icona tratteggiata a destra (come Canva) */
+                  <span
+                    className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-300"
+                    style={{
+                      backgroundImage:
+                        "repeating-linear-gradient(45deg,#94a3b8 0 1.5px,transparent 1.5px 5px)",
+                    }}
+                    aria-hidden
+                  />
+                )}
               </div>
             );
           })()}

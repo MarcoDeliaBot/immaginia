@@ -2674,12 +2674,46 @@ const testiLegali = read("src/features/legal/legal-testi.ts");
   // La conferma li legge da `societa.ts`, i Termini li portano scritti in
   // prosa: senza questo controllo la sede potrebbe cambiare in un posto solo,
   // e divergerebbero in silenzio su due documenti contrattuali.
-  const valori = [...societa.matchAll(/^\s*(?:ragioneSociale|via|citta|partitaIva|sdi|email):\s*"([^"]+)"/gm)]
-    .map((m) => m[1]);
+  const valori = [
+    ...societa.matchAll(
+      /^\s*(?:ragioneSociale|via|citta|partitaIva|registroImprese|rea|capitaleSociale|sdi|email):\s*"([^"]+)"/gm,
+    ),
+  ].map((m) => m[1]);
   const assenti = valori.filter((v) => !testiLegali.includes(v));
   check(
-    valori.length === 6 && assenti.length === 0,
-    `i dati della societa' combaciano fra la conferma d'ordine e i Termini (assenti: ${assenti.join(", ") || "nessuno"})`,
+    valori.length === 9 && assenti.length === 0,
+    `i dati della societa' combaciano fra la conferma d'ordine e i Termini (${valori.length}/9; assenti: ${assenti.join(", ") || "nessuno"})`,
+  );
+
+  // ⚠️ E L'ART. 2250 DEL CODICE CIVILE VUOLE QUATTRO COSE, in tutte e due le
+  // lingue del contratto: sede, ufficio del Registro delle Imprese col numero,
+  // capitale **come effettivamente versato**, e — se il socio e' uno solo — che
+  // lo si dica. L'ultima non l'aveva chiesta nessuno: e' saltata fuori il 9/8
+  // leggendo la visura, e mancava.
+  //
+  // ⚠️ E SI GUARDA DENTRO LE DUE FRASI, NON DENTRO IL FILE. La prima stesura
+  // cercava le parole nell'intero `legal-testi.ts`: togliendo il REA
+  // dall'italiano restava quello dell'inglese, e il cancello passava. Il
+  // collaudo l'ha trovato subito — un controllo che concatena due lingue non sa
+  // dire quale delle due ha perso un pezzo.
+  const frase = (inizio) => {
+    const i = testiLegali.indexOf(inizio);
+    return i < 0 ? "" : testiLegali.slice(i, testiLegali.indexOf('",', i));
+  };
+  const fraseIt = frase("Immaginia è un servizio di Web Agency");
+  const fraseEn = frase("Immaginia is a service of Web Agency");
+  const mancaIt = ["REA RM-1629213", "socio unico", "interamente versato", "1.000,00"].filter(
+    (f) => !fraseIt.includes(f),
+  );
+  const mancaEn = ["REA RM-1629213", "single shareholder", "fully paid up", "1,000.00"].filter(
+    (f) => !fraseEn.includes(f),
+  );
+  check(
+    fraseIt.length > 100 &&
+      fraseEn.length > 100 &&
+      mancaIt.length === 0 &&
+      mancaEn.length === 0,
+    `i Termini portano REA, capitale versato e socio unico in tutte e due le lingue (mancano: ${[...mancaIt.map((m) => "it:" + m), ...mancaEn.map((m) => "en:" + m)].join(" · ") || "niente"})`,
   );
 }
 {
@@ -2724,6 +2758,41 @@ const testiLegali = read("src/features/legal/legal-testi.ts");
     /allegatoTermini\(/.test(soloCodice(conferma)) &&
       /sendOrderConfirmationEmail/.test(posta),
     "la conferma d'ordine allega i Termini, non li collega soltanto",
+  );
+}
+
+// ── IL PULSANTE DELLA MIGRAZIONE DICE LA VERITA' (9/8) ──────────────────────
+// Il 9/8 Marco ha premuto «Esegui la migrazione» due volte e ha letto «65
+// tabelle verificate» tutte e due, senza nessun modo di sapere se la seconda
+// corsa girava sul codice nuovo. Due difetti in una schermata sola.
+{
+  const mig = read("src/lib/server/admin-migrations.ts");
+  const pannello = read("src/app/admin/admin-migrate-panel.tsx");
+
+  // 1. ⚠️ «VERIFICATE» ERA UNA PAROLA FALSA. L'elenco e' un array scritto a
+  // mano che la rotta restituisce tale e quale: nessuno lo confronta col
+  // database. Il verde dice una cosa vera e piu' modesta — le istruzioni sono
+  // state APPLICATE, perche' `runAdminMigrations()` non ha lanciato.
+  check(
+    !/tabelle verificate/.test(soloCodice(pannello)) &&
+      /voci applicate/.test(pannello),
+    "il pannello della migrazione non promette una verifica che non fa",
+  );
+
+  // 2. LE COLONNE AGGIUNTE A UNA TABELLA CHE ESISTE GIA' SI DICHIARANO.
+  // Senza, il numero non cambia e il pulsante non sa dire se il rilascio nuovo
+  // e' arrivato: la v44 rigira sempre, e aggiunge le colonne in silenzio.
+  const dichiarate = mig.slice(
+    mig.indexOf("export const MIGRATED_TABLES"),
+    mig.indexOf("] as const;", mig.indexOf("export const MIGRATED_TABLES")),
+  );
+  const colonne = [...dichiarate.matchAll(/"consenso_ordine\.(\w+)"/g)].map((m) => m[1]);
+  const senzaAlter = colonne.filter(
+    (c) => !new RegExp(`ADD COLUMN IF NOT EXISTS "${c}"`).test(mig),
+  );
+  check(
+    colonne.length === 2 && senzaAlter.length === 0,
+    `le colonne dichiarate di consenso_ordine hanno il loro ALTER (${colonne.join(" ")}; senza: ${senzaAlter.join(" ") || "nessuna"})`,
   );
 }
 

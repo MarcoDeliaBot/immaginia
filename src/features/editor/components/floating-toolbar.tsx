@@ -26,6 +26,7 @@ import { RxTransparencyGrid } from "react-icons/rx";
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { isTextType } from "@/features/editor/utils";
 import { removeBackground } from "@/lib/remove-bg";
+import { eSfondoPagina } from "@/features/editor/utils/page-background";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -240,6 +241,12 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   const selectedObject = canvas?.getActiveObject();
   const selectedType = selectedObject?.type;
   const isImage = selectedType === "image";
+  // ⚠️ SE QUESTA E' GIA' LO SFONDO, la si sta aggiustando (9/8): al posto di
+  // «Imposta come sfondo» — che sarebbe un comando gia' eseguito — ci va la sua
+  // uscita, «Fatto». Il pulsante sta dove la persona ha gli occhi, cioe' sopra
+  // l'immagine che sta spostando: mandarla a cercarlo nel pannello Livelli
+  // sarebbe farle attraversare lo schermo per chiudere quello che ha aperto.
+  const eLoSfondo = eSfondoPagina(selectedObject);
   // "Specchia" ha senso per immagini e forme, non per il testo — stessa
   // regola già applicata in properties-panel.tsx.
   const isText = isTextType(selectedType);
@@ -396,7 +403,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               soggetto): due comandi che si somigliano nel nome si distinguono
               stando vicini, non stando lontani. Nessuna chiave nuova in
               trentadue dizionari: `ctx.setAsBackground` esiste dal menu. */}
-          {isImage && (
+          {isImage && !eLoSfondo && (
             <Btn
               testid="ft-set-bg"
               label={t("ctx.setAsBackground")}
@@ -407,6 +414,15 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               }}
             >
               <ImageIcon className="size-3.5" />
+            </Btn>
+          )}
+          {eLoSfondo && (
+            <Btn
+              testid="ft-bg-done"
+              label={t("bg.photo.editDone")}
+              onClick={() => editor?.fineModificaSfondoPagina()}
+            >
+              <Lock className="size-3.5" />
             </Btn>
           )}
 

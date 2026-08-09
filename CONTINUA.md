@@ -24,7 +24,8 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 9 agosto 2026 (ventottesimo blocco) - una chiamata a R2 poteva valerne tre in fattura
+<<<<<<< HEAD
+## 9 agosto 2026 (trentunesimo blocco) - una chiamata a R2 poteva valerne tre in fattura
 
 Marco: «fai la 3, maxAttempts sul client S3». Terzo dei rilievi rimasti.
 
@@ -69,6 +70,250 @@ rosse.
 commento come stringa contigua, ma i commenti vanno a capo con `//` in mezzo,
 quindi quella frase nel file non esiste. Adesso il commento si srotola prima di
 confrontarlo. Una prova che descrive male fa correggere il codice sano.
+=======
+## 9 agosto 2026 (trentesimo blocco) - lo sfondo si aggiusta, e poi torna intoccabile
+
+Marco, dopo la consegna di stamattina: «*nei livelli non si vede che l'immagine
+è stata impostata come sfondo. Soprattutto quando è impostata come sfondo,
+voglio poterla aggiustare, spostare, modificare, allargare, e poi, dopo una
+volta impostata come sfondo, non si può toccare come a un altro tipo di
+livello*».
+
+### Aveva ragione due volte, e la seconda è la più grossa
+
+**(1) La riga lo diceva e non lo faceva vedere.** Dopo la consegna di stamattina
+il pannello Livelli scriveva «Sfondo · Immagine» — giusto — e il quadratino
+accanto restava **del colore di sotto**. Su un prodotto la cui regola d'oro è
+«il contenuto È l'interfaccia, anteprime vere ovunque, mai icone generiche», un
+quadratino giallo al posto della foto è la violazione esatta, e per giunta sulla
+riga che deve dire «qui c'è una foto». Adesso mostra la foto, riusando
+`thumbFor` — che sa già cavarsela col foglio «sporco», ripiegando sull'indirizzo
+dell'immagine quando il browser vieta di leggerne i pixel.
+
+**(2) Il blocco del 7/8 era senza porta d'ingresso.** Aveva una via d'uscita
+(«Togli la foto di sfondo») e **nessun modo di correggere l'inquadratura**: una
+foto entrata storta si poteva soltanto buttare e rimettere. Cioè rifare il
+lavoro invece di aggiustarlo.
+
+### Cosa c'è adesso
+
+Il blocco resta il comportamento normale — è quello che Marco aveva chiesto il
+7/8 e non si tocca. Ma si apre a richiesta: **«Modifica lo sfondo»**, dalla riga
+dei Livelli e dal pannello «Sfondo». Da lì la foto torna selezionabile, con le
+maniglie vere: si sposta, si allarga, si ritaglia con tutti gli strumenti che
+l'editor ha già. Si richiude con **«Fatto»**, che sta anche **sopra
+l'immagine** — dove la persona ha gli occhi mentre la sta spostando — e al suo
+posto «Imposta come sfondo» sparisce, perché sarebbe un comando già eseguito.
+
+⚠️ **E si richiude DA SOLA appena la selezione se ne va.** Se si chiudesse solo
+col pulsante, chi clicca altrove lascerebbe lo sfondo sbloccato — cioè di nuovo
+trascinabile per sbaglio, che è il difetto per cui il blocco esiste. Sta negli
+eventi del foglio insieme a connettori, timbro e selezione CAD, e per la stessa
+ragione: è il **gesto**, non un pulsante.
+
+⚠️ **Lo stato sta in una `WeakMap` legata al canvas**, non in una chiusura:
+`buildEditor` si ricostruisce a ogni salvataggio, quindi una variabile
+dichiarata lì si azzera al primo `save()` e la modalità si chiuderebbe da sola
+nel fotogramma dopo — senza errori e con gli unitari verdi. È la trappola già
+pagata dal timbro clone il 26/7.
+
+⚠️ **Chiudere NON rimette l'inquadratura «a posto»**: quello che la persona ha
+appena aggiustato è il punto di tutta la modalità, e raddrizzarlo nel momento in
+cui lo conferma sarebbe cancellarle il lavoro.
+
+### Due cose imparate misurando, non ragionando
+
+· **La prima stesura della prova sull'inquadratura passava senza provare
+  niente.** Confrontava «prima di Fatto» con «dopo Fatto» e stampava `16 → 16`:
+  se lo spostamento non fosse mai partito quei due numeri sarebbero stati
+  identici lo stesso. Adesso verifica **prima** che lo spostamento sia avvenuto
+  (`-121 → 16`) e poi che sia sopravvissuto. È lo stesso difetto trovato
+  stamattina nell'altra metà di questa stessa prova, e in un giorno solo è la
+  seconda volta.
+· **Stavo per pagare un pericolo che non avevo misurato.** Il margine del budget
+  gzip dell'editor è sceso a 64 byte, e `CLAUDE.md` dice che con «±130 byte di
+  variazione fra build» un margine così è un rosso a caso. Prima di estrarre
+  codice per far posto ho misurato: **due build pulite di fila danno 507.936 e
+  507.935 — un byte.** Quel ±130 era del budget **grezzo**, non del gzip. Non
+  c'era niente da pagare, e il posto guadagnato con un'estrazione affrettata
+  sarebbe costato più di quanto valeva.
+
+### Verifiche
+
+`tsc` pulito · lint pulito · **`test-background` 33/33** (erano 22 stamattina,
+16 ieri) · gruppo `editor-color` **32 suite su 32** · `smoke-bg-layer` verde
+(il blocco del 7/8 non si è rotto) · `smoke-i18n-estratti` verde · prove
+tradotte, prove orfane, gruppi delle suite, coerenza roadmap: verdi · budget
+rispettati, **nessun tetto alzato**.
+
+**Collaudo**: tre difetti rimessi dentro apposta — la miniatura che torna un
+colore, l'inquadratura azzerata alla chiusura, il blocco che non torna — e la
+prova è diventata rossa su **quattro** asserzioni, una per difetto più quella
+della chiusura automatica.
+
+Tre chiavi nuove (`bg.photo.edit`, `bg.photo.editDone`, `bg.photo.editing`) in
+**tutti e 32 i dizionari**, inserite da uno script con un assert per file.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
+## 9 agosto 2026 (ventinovesimo blocco) - la visura chiude l'art. 2250, e porta un dato che nessuno aveva chiesto
+
+*(Marco ha confermato la migrazione — «67 voci applicate», con
+`consenso_ordine.lingua` fra le pastiglie — e ha allegato cinque documenti
+della societa'. Fra questi la visura camerale, che gli avevo chiesto tre volte.)*
+
+### I due dati che mancavano, e il terzo
+
+Dal documento n. **T 424459126** del Registro Imprese di Roma (12/02/2021):
+
+· **numero REA: RM-1629213** — art. 2250 comma 1;
+· **capitale sociale: 1.000,00 €**, deliberato, sottoscritto e **interamente
+  versato** — art. 2250 comma 2.
+
+⚠️ **E un terzo che non avevo chiesto perche' non sapevo che ci fosse**: la
+societa' e' **unipersonale**, ha un **socio unico**. L'art. 2250 **comma 4**
+pretende che lo si dica «negli atti e nella corrispondenza», e non lo diceva
+nessuna delle nostre superfici. E' la ragione per cui una visura si legge invece
+di chiedere due campi: il dato che manca e' quello che non sai di cercare.
+
+Tutti e tre stanno adesso in `features/legal/societa.ts`, nella riga unica che
+firma i Termini e la conferma d'ordine, in italiano e in inglese.
+
+### Il collaudo ha trovato un buco nel mio cancello
+
+Il primo cancello cercava «REA», «socio unico» e «interamente versato» dentro
+`legal-testi.ts`. Reintroducendo il difetto — REA tolto dalla frase **italiana**
+— e' rimasto **verde**: il file contiene tutte e due le lingue, e la parola la
+trovava nella frase inglese. Un controllo che concatena due lingue non sa dire
+quale delle due ha perso un pezzo. Adesso ritaglia le due frasi «chi siamo» e le
+guarda separatamente: quattro difetti reintrodotti, quattro rossi.
+
+### Quello che NON ho fatto, e va deciso
+
+⚠️ **Il numero di partita IVA non e' nel pie' di pagina del sito.** Misurato:
+compare solo in `legal-testi.ts` (cioe' su `/termini` e `/privacy`) e nel
+vecchio `_landing.html`. Su ogni altra pagina pubblica ci si arriva col
+collegamento ai Termini, e per l'art. 7 del decreto sul commercio elettronico
+«facilmente e permanentemente accessibile» un collegamento nel pie' di pagina
+di solito basta. Ma la prassi italiana e' scriverlo in chiaro nel pie' di
+pagina, e toccare il telaio di tutte le pagine pubbliche e' una decisione di
+Marco, non mia.
+
+⚠️ **Il capitale viene da un documento del 2021.** Per una S.r.l.s. cambiarlo
+richiede un atto e comparirebbe in una visura nuova, ma «quasi certamente» su
+una cifra pubblicata in un contratto si scrive invece di nasconderlo — sta nel
+commento sopra il dato. Il verbale di bilancio 2023 e' una **scansione senza
+testo**, quindi da qui non si legge.
+
+⚠️ **`Web_Agency_avv_irreg_nuovo.pdf` non l'ho aperto**: e' un avviso di
+irregolarita' fiscale, non un documento di identificazione della societa'. Non
+serviva a questo lavoro e non e' roba su cui mettere il naso senza che qualcuno
+lo chieda.
+
+## 9 agosto 2026 (ventottesimo blocco) - il riquadro verde era rosa, e diceva «verificate» senza verificare niente
+
+*(Marco ha mandato una schermata: «ho eseguito la migrazione». Nessuna domanda,
+solo la foto. Guardandola per rispondere sono usciti tre difetti, e nessuno dei
+tre era quello che stava chiedendo.)*
+
+### 1. Il numero non poteva rispondergli
+
+Diceva **«65 tabelle verificate»**, uguale alla schermata di due ore prima. Le
+due colonne nuove (`confermaInviata` e `lingua`) le aggiunge la **v44**, che
+rigira sempre: entrano in silenzio, e il conto non cambia. Quindi la schermata
+non poteva dirgli se stava guardando il codice nuovo o quello di prima —
+che era esattamente la sua domanda implicita.
+
+Adesso le colonne sono **dichiarate** (`consenso_ordine.confermaInviata`,
+`consenso_ordine.lingua`, con la convenzione col punto che il file usava gia'
+per `user.createdAt` e `project.stage`): il conto passa a **67**, e sotto
+l'elenco c'e' una riga che spiega che quel numero viene dal **codice pubblicato
+adesso**. Se non cambia dopo un rilascio, stai guardando la versione di prima.
+
+### 2. ⚠️ «Verificate» era una parola falsa
+
+Nessuno confronta quell'elenco col database: e' un array scritto a mano che la
+rotta restituisce tale e quale (`admin.ts:141`). Il verde diceva una cosa che
+non succede. Quello che il verde dice **davvero** e' piu' modesto e vero: che
+`runAdminMigrations()` e' arrivata in fondo senza lanciare, cioe' che ogni
+istruzione e' stata **applicata**. Adesso c'e' scritto «voci applicate», e un
+cancello vieta il ritorno della parola vecchia.
+
+### 3. ⚠️ IL RIQUADRO VERDE ERA ROSA, in tutte e due le sue schermate
+
+E questo era vivo online da giorni. `--adm-ok-soft` mescolava il verde al 14%
+con la superficie **in `oklch`**, e `oklch` interpola la **tinta**: la superficie
+chiara e' `oklch(1 0 0)`, cioe' bianco, che una tinta non ce l'ha e vale 0.
+Verde (tinta 158) mescolato con tinta 0 da' **tinta 22 — rosa**. Misurato
+leggendo il colore reso: `oklch(0.9272 0.0196 22.12)`. Stessa cosa sui riquadri
+d'avviso e d'errore. Corretto con `in oklab`, che mescola in coordinate
+rettangolari e non ha nessuna tinta da interpolare: fondo `rgb(221 235 226)`,
+verde.
+
+⚠️ **Perche' non l'aveva visto nessuno**: il colore si legge come stringa, e la
+stringa sembrava giusta. E' la stessa trappola per cui in questo progetto il
+contrasto si misura dipingendo i pixel.
+
+### La sonda che mi ha smentito due volte
+
+Scrivendo la riga nuova avevo **calcolato a mano** che il grigio secondario, sul
+fondo del riquadro, finisse sotto il 4,5:1 — e avevo cambiato token scrivendolo
+pure in un commento. Misurato: **5,35** sul tema scuro e **4,73** sul chiaro. Il
+calcolo era sbagliato e il commento era falso: rimesso `adm-muted`, che per un
+testo di servizio e' anche la scelta giusta.
+
+⚠️ E la prima stesura della sonda **misurava un'altra cosa**: leggeva i token
+del tema da `/dev/admin-ui`, una pagina che il pannello **non conteneva**.
+Sarebbe rimasta verde con qualunque classe scritta nel componente. Adesso il
+pannello e' montato in quell'anteprima, la prova intercetta la chiamata, preme
+il pulsante e legge i colori dall'**elemento vero** — in tutti e due i temi, con
+i due controlli positivi (bianco su nero = 21,00, `#767676` su bianco = 4,54).
+
+## 9 agosto 2026 (quarto blocco) - la schermata che decide dove finiscono i dati di tutti, finalmente guardata
+
+Marco: «fai la prova in browser per la schermata di Analytics».
+
+**Perché mancava è la parte che conta.** Cercato stamattina: `misura-ga-id` non
+compariva in **nessun** file di `e2e/`. Da quella schermata si sceglie la
+proprietà che riceve i dati di navigazione di chiunque visiti il sito, e non la
+guardava nessuna prova. Il difetto trovato poche ore prima è esattamente quello
+che una prova avrebbe preso: il pannello mostrava **solo il valore salvato**,
+quindi campo vuoto sia con la misurazione spenta sia con la misurazione accesa
+sul predefinito — e in produzione era il secondo caso.
+
+`e2e/smoke-misura-ga.mjs`, 13 controlli. Il pannello non calcola niente: legge
+una risposta e la disegna, quindi la prova cambia la risposta e guarda che cosa
+scrive nei **tre casi che esistono davvero**:
+
+· campo vuoto e misurazione accesa sul predefinito → deve dire quale
+  identificativo è in uso e da dove viene;
+· scelto nel pannello → riga e campo dicono la stessa cosa;
+· `""` già salvato → «Nessuna misurazione», e **non deve nominare nessun `G-`**.
+
+⚠️ **Il terzo caso non è simmetria, è il controllo negativo**: senza, una riga
+che dicesse «in uso» sempre passerebbe le prime due e sarebbe verde.
+
+E l'ultima prova non guarda un testo: **salva**, conta le letture e pretende che
+il pannello **rilegga dal server** invece di fidarsi di sé — è la lezione
+dell'SMTP del 26/7, dove «salvato» e «configurato» erano due cose diverse.
+
+**Collaudata rimettendo davanti alla prova il pannello di ieri**, ripreso da git
+e ricostruito: rossa, exit 1. ⚠️ E il collaudo ha fatto trovare un difetto della
+prova stessa: usciva un `TimeoutError` grezzo e il riepilogo finale non veniva
+nemmeno stampato. Adesso l'attesa è avvolta e il rosso dice **che cosa** manca,
+non solo quale selettore non è comparso.
+
+⚠️ **E `.next` è stato ricostruito prima di chiudere**: dopo il collaudo la
+cartella conteneva il pannello vecchio, e l'altra sessione che avesse lanciato
+una suite avrebbe provato un codice che non esiste più. È la stessa famiglia di
+«`npm run dev` cancella la build di `npm run start`», stavolta causata da me.
+
+**Verifiche**: `smoke-misura-ga` **13 controlli verdi** · `prove e2e` 179/179 ·
+`roadmap consistency` **708/708**.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+>>>>>>> origin/main
 
 ## 9 agosto 2026 (ventiseiesimo blocco) - l'immagine del foglio va nello sfondo, e la mia prima prova mentiva
 

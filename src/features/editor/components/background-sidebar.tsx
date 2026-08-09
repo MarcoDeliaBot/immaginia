@@ -10,7 +10,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ImageIcon, Loader, Lock, Palette, Search, Trash2, X } from "lucide-react";
+import { AlertTriangle, ImageIcon, Loader, Lock, Palette, Pencil, Search, Trash2, X } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -139,6 +139,7 @@ export const BackgroundSidebar = ({
   // risposta si richiede ogni volta a chi la sa davvero.
   const [giri, setGiri] = useState(0);
   const conFoto = giri >= 0 && !!editor?.hasBackgroundImage();
+  const inModifica = giri >= 0 && !!editor?.sfondoPaginaInModifica();
 
   const applyColor = (value: string) => {
     editor?.changeBackground(value);
@@ -229,8 +230,33 @@ export const BackgroundSidebar = ({
           <div className="rounded-xl bg-slate-100 px-3 py-2.5">
             <p className="flex items-start gap-2 text-[13.5px] leading-5 text-slate-700">
               <Lock className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden="true" />
-              {t("bg.photo.locked")}
+              {inModifica ? t("bg.photo.editing") : t("bg.photo.locked")}
             </p>
+            {/* ⚠️ MODIFICA PRIMA DI TOGLI (9/8). Marco: «voglio poterla
+                aggiustare, spostare, modificare, allargare». Fino a oggi qui
+                c'era solo «Togli la foto»: una foto entrata storta si poteva
+                soltanto buttare e rimettere, cioe' rifare il lavoro invece di
+                correggerlo. Sta SOPRA perche' e' l'azione che si vuole quasi
+                sempre; togliere e' quella che si fa una volta. */}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              data-testid={inModifica ? "bg-photo-edit-done" : "bg-photo-edit"}
+              onClick={() => {
+                if (inModifica) editor?.fineModificaSfondoPagina();
+                else editor?.modificaSfondoPagina();
+                setGiri((n) => n + 1);
+              }}
+              className="mt-2 h-auto min-h-[44px] w-full gap-2 bg-white text-[14px]"
+            >
+              {inModifica ? (
+                <Lock className="size-4" aria-hidden="true" />
+              ) : (
+                <Pencil className="size-4" aria-hidden="true" />
+              )}
+              {inModifica ? t("bg.photo.editDone") : t("bg.photo.edit")}
+            </Button>
             <Button
               type="button"
               variant="outline"

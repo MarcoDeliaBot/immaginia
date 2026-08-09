@@ -37,6 +37,7 @@ import {
   Misuratore,
   Scintilla,
 } from "@/app/admin/admin-ui-numeri";
+import { AdminMigratePanel } from "@/app/admin/admin-migrate-panel";
 import { Tabella, type Colonna } from "@/app/admin/admin-ui-tabella";
 import {
   Cassetto,
@@ -89,6 +90,21 @@ const Corpo = () => {
         <p className="adm-meta" style={{ marginTop: 8 }} data-testid="avviso-finti">
           I dati di questa pagina sono finti e non escono da qui.
         </p>
+
+        {/* ── ⚠️ IL PANNELLO DELLA MIGRAZIONE, PER POTERNE MISURARE I COLORI ──
+            Non e' un componente di base come gli altri di questa pagina: sta
+            qui perche' il suo riquadro di esito e' l'unica cosa che Marco legge
+            dopo un rilascio, e fino al 9/8 **non c'era nessun posto dove
+            guardarlo**. La sonda del contrasto misurava i token del tema su una
+            pagina che il pannello non conteneva: sarebbe rimasta verde con
+            qualunque classe scritta nel componente — cioe' provava un'altra
+            cosa. Montandolo qui, la prova legge i colori dell'elemento VERO.
+            La chiave e' finta e la chiamata la intercetta la prova. */}
+        <Pannello titolo="Migrazione database" nota="Dopo un rilascio: crea tabelle e colonne nuove" style={{ marginTop: 24 }}>
+          <div data-testid="demo-migrazione">
+            <AdminMigratePanel adminKey="chiave-finta-di-anteprima" />
+          </div>
+        </Pannello>
 
         {/* ── segnali, in tutti i toni ── */}
         <Pannello titolo="Segnali" nota="Pastiglie e contrassegni" style={{ marginTop: 24 }}>

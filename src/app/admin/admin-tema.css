@@ -61,9 +61,22 @@
    * superficie invece di scriverne uno nuovo, cosi' seguono il tema da soli:
    * nel chiaro schiariscono, nello scuro scuriscono, e il testo del tono
    * sopra resta leggibile in tutti e due. */
-  --adm-ok-soft: color-mix(in oklch, var(--adm-ok) 14%, var(--adm-surface));
-  --adm-amber-soft: color-mix(in oklch, var(--adm-amber) 14%, var(--adm-surface));
-  --adm-danger-soft: color-mix(in oklch, var(--adm-danger) 14%, var(--adm-surface));
+  /* ⚠️ `in oklab`, NON `in oklch` (9/8, e il difetto era vivo e visibile).
+   * In `oklch` il mescolamento interpola la TINTA. La superficie chiara è
+   * `oklch(1 0 0)`, cioè bianco: una tinta non ce l'ha, e vale 0. Mescolare il
+   * verde (tinta 158) al 14% con una tinta 0 dà **tinta 22 — rosa**. Il
+   * riquadro «Migrazione eseguita» aveva quindi il fondo rosa con il testo
+   * verde, e così i riquadri d'avviso e d'errore.
+   * Misurato il 9/8 leggendo il colore reso dell'elemento:
+   * `oklch(0.9272 0.0196 22.12)`. Nessuno l'aveva visto perché il colore si
+   * legge come stringa e la stringa sembra giusta — è la stessa trappola per
+   * cui il contrasto in questo progetto si misura dipingendo i pixel.
+   * `oklab` mescola in coordinate rettangolari: non c'è nessuna tinta da
+   * interpolare, il verde resta verde e diventa solo più tenue.
+   * Lo sorveglia `e2e/smoke-migrate-contrasto.mjs`. */
+  --adm-ok-soft: color-mix(in oklab, var(--adm-ok) 14%, var(--adm-surface));
+  --adm-amber-soft: color-mix(in oklab, var(--adm-amber) 14%, var(--adm-surface));
+  --adm-danger-soft: color-mix(in oklab, var(--adm-danger) 14%, var(--adm-surface));
   /* I bordi degli stessi riquadri: piu' carichi del fondo, meno del testo. */
   --adm-ok-bordo: color-mix(in oklch, var(--adm-ok) 42%, transparent);
   --adm-amber-bordo: color-mix(in oklch, var(--adm-amber) 42%, transparent);

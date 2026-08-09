@@ -6,6 +6,7 @@ import { attachConnectorSync } from "@/features/editor/utils/connector-links";
 import { attachFramePan, bakeFrameResize } from "@/features/editor/utils/editor-frames";
 import { attachRetouchSync } from "@/features/editor/utils/editor-stamp";
 import { attachSelezioneCad } from "@/features/editor/utils/editor-selezione-cad";
+import { attachSfondoModifica } from "@/features/editor/utils/page-background";
 
 interface UseCanvasEventsProps {
   save: () => void;
@@ -125,11 +126,20 @@ export const useCanvasEvents = ({
       // una regola.
       const detachSelezioneCad = attachSelezioneCad(canvas);
 
+      // SFONDO IN MODIFICA (9/8): sbloccato per essere aggiustato, si richiude
+      // da solo appena la selezione se ne va. Sta qui come i quattro di sopra,
+      // e per la stessa ragione: e' il gesto. Se si chiudesse soltanto col
+      // pulsante «Fatto», chi clicca altrove lascerebbe lo sfondo sbloccato —
+      // cioe' di nuovo trascinabile per sbaglio, che e' il difetto da cui
+      // siamo partiti.
+      const detachSfondoModifica = attachSfondoModifica(canvas, save);
+
       return () => {
         detachConnectors();
         detachFramePan();
         detachRetouch();
         detachSelezioneCad();
+        detachSfondoModifica();
         canvas.off("object:added", onObjectAdded);
         canvas.off("object:removed", onObjectRemoved);
         canvas.off("object:modified", onObjectModified);

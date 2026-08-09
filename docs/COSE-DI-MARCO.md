@@ -117,6 +117,156 @@ abbandonato.
 
 ---
 
+## 4 · Gli otto prezzi su Stripe — **l'ultima cosa che manca per incassare**
+
+**Perché.** Il codice del checkout è finito e provato (blocco L4, 8/8): sceglie
+fra otto prezzi, riconosce la fascia dal prezzo davvero pagato, non elabora due
+volte lo stesso evento e assegna i 500 posti uno per uno. Quello che non esiste
+sono **i prezzi veri su Stripe**: senza, il checkout rifiuta con «Prezzo non
+configurato» invece di far pagare la cifra sbagliata — è la scelta giusta, ed è
+anche il motivo per cui oggi non incassa nessuno.
+
+**Cosa succede se non si fa.** Niente si rompe: Pro e Ultra restano marcati «in
+arrivo» e nessuno può comprare. È l'unico punto fra tutti quelli aperti che
+separa il prodotto dal primo euro.
+
+**Quanto ci vuole.** Mezz'ora, quasi tutta di copia-incolla.
+
+**Che cosa NON deve fare chi esegue:** non toccare il codice, non attivare i
+piani. La riga che li accende (`PIANI_A_PAGAMENTO_ATTIVI`) sta nel codice e la
+giro io **in un commit**, dopo che i prezzi esistono — girarla prima farebbe
+indicizzare a Google «0 €» mentre il checkout ne chiede 5,90.
+
+### Il prompt, da dare così com'è
+
+```
+Devi creare, dentro Stripe, due prodotti e otto prezzi ricorrenti in EURO per
+immaginia.com; poi copiare i loro identificativi su Vercel e registrare un
+webhook. Non toccare nient'altro. Non cancellare prodotti o prezzi esistenti.
+
+── 0. ENTRARE, E CONTROLLARE DOVE SEI ──
+Apri il browser e vai su https://dashboard.stripe.com
+
+⚠️ L'ACCESSO NON LO FAI TU. Se compare una richiesta di email, password, codice
+a due fattori o un'app di autenticazione: FERMATI e chiedi a Marco di entrare
+lui. Non inserire credenziali, non chiederle, non salvarle da nessuna parte.
+
+Prima di creare qualunque cosa, verifica due cose e scrivile nel resoconto:
+  a) di essere nell'account di **Immaginia / immaginia.com** — il nome
+     dell'account si legge in alto a sinistra. Se ce n'è più di uno, scegli
+     quello di Immaginia; se non è chiaro quale sia, FERMATI e chiedi.
+  b) di essere in modalità **LIVE, non Test**. Stripe tiene due mondi separati:
+     un prezzo creato in Test non esiste per il sito vero, sembra fatto e non
+     funziona. C'è un interruttore Test/Live in alto a destra (in italiano di
+     solito «Modalità test»): deve risultare SPENTO.
+⚠️ Se non riesci a stabilire con certezza in quale delle due modalità ti trovi,
+fermati e chiedi: creare gli otto prezzi nel mondo sbagliato costa mezz'ora e
+non dà nessun errore.
+
+── 1. I DUE PRODOTTI ──
+https://dashboard.stripe.com/products
+Crea, se non esistono già:
+  · «Immaginia Pro»
+  · «Immaginia Ultra»
+
+── 2. GLI OTTO PREZZI ──
+Tutti: valuta EURO, ricorrenti (subscription), IVA INCLUSA nell'importo.
+Se il modulo offre una scelta tipo «il prezzo include le tasse» / «tax
+behavior», scegli INCLUSIVA. Se quell'opzione non compare, lasciala com'è e
+scrivilo nel resoconto finale: è una cosa che va saputa, non indovinata.
+
+Sul prodotto «Immaginia Pro», SEI prezzi:
+  1. 5,90 €  · ogni mese  · descrizione interna: "Pro promo primi 500 mensile"
+  2. 59,00 € · ogni anno  · descrizione interna: "Pro promo primi 500 annuale"
+  3. 7,90 €  · ogni mese  · descrizione interna: "Pro primo anno mensile"
+  4. 79,00 € · ogni anno  · descrizione interna: "Pro primo anno annuale"
+  5. 8,90 €  · ogni mese  · descrizione interna: "Pro rinnovo mensile"
+  6. 89,00 € · ogni anno  · descrizione interna: "Pro rinnovo annuale"
+
+Sul prodotto «Immaginia Ultra», DUE prezzi:
+  7. 14,99 €  · ogni mese · descrizione interna: "Ultra mensile"
+  8. 149,00 € · ogni anno · descrizione interna: "Ultra annuale"
+
+⚠️ Gli importi sono esatti e non si arrotondano: 5,90 e non 5,99; 59,00 e non
+58,80. Sono la sorgente canonica del sito (features/prezzi/listino.ts) e la
+pagina pubblica /prezzi mostra già quelle cifre.
+⚠️ Tre prezzi mensili diversi per lo stesso piano NON sono un errore: il Pro
+costa 5,90 ai primi 500 iscritti, 7,90 il primo anno a tutti gli altri, e 8,90
+dai rinnovi in poi. È scritto sulla pagina dei prezzi.
+
+Di ognuno copia l'identificativo, che comincia per `price_`.
+
+── 3. LE VARIABILI SU VERCEL ──
+Apri https://vercel.com/dashboard e vai al progetto **immaginia** → Settings →
+Environment Variables. Vale la stessa regola del passo 0: se chiede l'accesso,
+FERMATI e chiedi a Marco — non inserire credenziali.
+Ambiente: Production. Crea queste dieci variabili:
+
+  STRIPE_PRICE_PRO_MESE_PROMO   = price_… (il prezzo n.1, 5,90 mensile)
+  STRIPE_PRICE_PRO_ANNO_PROMO   = price_… (n.2, 59 annuale)
+  STRIPE_PRICE_PRO_MESE_ANNO1   = price_… (n.3, 7,90 mensile)
+  STRIPE_PRICE_PRO_ANNO_ANNO1   = price_… (n.4, 79 annuale)
+  STRIPE_PRICE_PRO_MESE         = price_… (n.5, 8,90 mensile)
+  STRIPE_PRICE_PRO_ANNO         = price_… (n.6, 89 annuale)
+  STRIPE_PRICE_ULTRA_MESE       = price_… (n.7, 14,99 mensile)
+  STRIPE_PRICE_ULTRA_ANNO       = price_… (n.8, 149 annuale)
+  STRIPE_SECRET_KEY             = la chiave segreta LIVE (comincia per sk_live_)
+  STRIPE_WEBHOOK_SECRET         = si ottiene al passo 4, torna qui dopo
+
+⚠️ I nomi vanno copiati LETTERA PER LETTERA: il codice li cerca esattamente
+così, e uno sbagliato non dà nessun errore visibile — dà un checkout che
+rifiuta. Attenzione alla differenza fra `STRIPE_PRICE_PRO_MESE` (rinnovo) e
+`STRIPE_PRICE_PRO_MESE_ANNO1` (primo anno).
+⚠️ Marca «Sensitive» SOLO `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET`. Gli
+otto `price_…` NON sono segreti: marcarli sensibili li renderebbe illeggibili
+anche al proprietario, ed è già successo con un'altra chiave.
+
+── 4. IL WEBHOOK ──
+https://dashboard.stripe.com/webhooks → aggiungi un endpoint.
+  Indirizzo: https://www.immaginia.com/api/subscriptions/webhook
+  Eventi da iscrivere, questi SETTE e solo questi:
+    checkout.session.completed
+    invoice.payment_succeeded
+    invoice.payment_failed
+    customer.subscription.updated
+    customer.subscription.deleted
+    charge.refunded
+    charge.dispute.created
+Poi copia il «signing secret» dell'endpoint (comincia per whsec_) e mettilo su
+Vercel come STRIPE_WEBHOOK_SECRET.
+⚠️ `charge.refunded` e `charge.dispute.created` servono a togliere i mesi di Pro
+regalati a chi ha invitato qualcuno che poi si è fatto rimborsare. Il codice c'è
+già; senza l'iscrizione Stripe non manda l'evento e quel ramo resta muto.
+
+── 5. IL RIDISPIEGAMENTO ──
+Le variabili nuove valgono dal primo deploy successivo:
+https://vercel.com → progetto immaginia → Deployments → l'ultimo → «Redeploy».
+
+── COME VERIFICARE DA SOLI CHE SIA SERVITO ──
+1. https://dashboard.stripe.com/products deve mostrare due prodotti e OTTO
+   prezzi in tutto, con esattamente questi importi: 5,90 · 59 · 7,90 · 79 ·
+   8,90 · 89 · 14,99 · 149.
+2. Su Vercel le dieci variabili devono esserci tutte, in Production.
+3. L'endpoint del webhook deve risultare «attivo» con sette eventi iscritti.
+
+── COSA RIPORTARE ──
+· In quale account eri e che la modalità era Live (passo 0).
+· Se l'opzione «prezzo IVA inclusa» c'era e come l'hai impostata.
+· Se qualche etichetta dello schermo era diversa da quelle scritte qui.
+· NON riportare in chat né la chiave segreta né il signing secret: si copiano da
+  Stripe a Vercel e basta. Gli identificativi `price_…` invece si possono
+  scrivere: non sono segreti.
+```
+
+⚠️ **Due variabili vecchie** (`STRIPE_PRICE_ID` e `STRIPE_PRICE_ID_ULTRA`)
+esistono ancora nel codice e non compaiono nel prompt: le riconcilio io con un
+commit. Non aggiungerle a mano.
+
+⚠️ **Prima del primo incasso vero** restano tre cose scritte nella roadmap che
+non dipendono da Stripe: i dati societari completi nei Termini (Registro
+Imprese e capitale sociale), il contratto che non nomina ancora messaggi
+diretti, team, attestati e programma premi, e la lettura di un avvocato.
+
 ## ✅ Fatto — resta scritto perché il confronto serva
 
 ### Il credito OpenRouter — **c'era gia', misurato l'8 agosto 2026**

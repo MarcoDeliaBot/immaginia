@@ -417,7 +417,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           h: "23. Contatti e dati societari",
           p: [
             "Per qualsiasi domanda: info@immaginia.com.",
-            "Immaginia è un servizio di Web Agency S.r.l.s. (società a responsabilità limitata semplificata), con sede legale in Via Roberto Lepetit 19, 00155 Roma. Partita IVA e Codice Fiscale 16018121000. Codice Destinatario per la fatturazione elettronica (SDI): M5UXCR1.",
+            "Immaginia è un servizio di Web Agency S.r.l.s. (società a responsabilità limitata semplificata), società con socio unico, con sede legale in Via Roberto Lepetit 19, 00155 Roma. Partita IVA e Codice Fiscale 16018121000. Iscritta al Registro delle Imprese di Roma, REA RM-1629213. Capitale sociale 1.000,00 €, interamente versato. Codice Destinatario per la fatturazione elettronica (SDI): M5UXCR1.",
           ],
         },
       ],
@@ -615,7 +615,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           h: "23. Contact and company details",
           p: [
             "For any question: info@immaginia.com.",
-            "Immaginia is a service of Web Agency S.r.l.s. (a simplified Italian limited liability company), registered office at Via Roberto Lepetit 19, 00155 Rome, Italy. VAT and Tax Code 16018121000. Electronic invoicing recipient code (SDI): M5UXCR1.",
+            "Immaginia is a service of Web Agency S.r.l.s. (a simplified Italian limited liability company) with a single shareholder, registered office at Via Roberto Lepetit 19, 00155 Rome, Italy. VAT and Tax Code 16018121000. Registered with the Rome Companies Register, REA RM-1629213. Share capital 1,000.00 €, fully paid up. Electronic invoicing recipient code (SDI): M5UXCR1.",
           ],
         },
       ],
