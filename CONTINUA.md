@@ -24,6 +24,211 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventiduesimo blocco) - il tetto dello storage si apre dal pannello, e i quattro difetti che aveva sotto
+
+Marco, in fila: «fai partire le prove di concorrenza sul ramo Neon», «fai il
+raccoglitore e la list() paginata», «fai i tre ticket», poi il fermo — «STOP
+ALL'ALLARGAMENTO DEL TASK» — con un difetto bloccante da correggere, «fondi
+sopra main e spingi», e infine «fai il comando nel pannello».
+
+**Dove sta il lavoro.** Ramo `storage-tetto`, **fuso e spinto su `main`** in due
+giri (`00a171c` e `708ac1b`). Il primo era verde su tutti e cinque i lavori di
+GitHub; il rosso che si vede fra i due è dell'altra sessione, non di qui.
+
+### Le prove di concorrenza: il banco c'è, non è mai partito
+
+⚠️ **NON ESEGUITE, e non per dimenticanza**: su questa macchina non esiste
+nessuna `DATABASE_URL`, né in `.env.local` né nell'ambiente. `npm run
+prova:concorrenza -- --ramo-di-prova` prepara otto scenari con richieste
+davvero simultanee — stesso utente contro la propria quota, dodici utenti
+diversi contro il solo tetto globale, la stessa chiave otto volte, conferma e
+annullamento insieme, trenta richieste mescolate per cercare uno stallo.
+
+Lo scenario che vale il lavoro è il terzo: le sette respinte cadono
+sull'indice unico **dopo** aver già incrementato i contatori. Col disegno a
+compensazioni resterebbero 8 MB prenotati; se si legge 1 MB è Postgres ad aver
+annullato, e non c'è più nessun codice di compensazione che possa farlo al
+posto suo.
+
+⚠️ Se manca la connessione **si ferma con uscita 2**, non salta in silenzio: una
+prova saltata che stampa verde è esattamente il difetto contro cui esiste tutto
+questo lavoro. Tre cancelli, provati facendoli scattare tutti e tre — manca la
+stringa, manca `--ramo-di-prova` (stampa host e nome del database, mai la
+stringa, che contiene la password), ci sono più di 50 progetti e quindi sembra
+produzione. Il volo di sicurezza apre con un `SELECT 1` di controllo positivo e
+scarta l'involucro di drizzle: senza, il primo errore visibile è un dump di SQL
+e si cerca il difetto nello schema quando il guasto è la connessione — già
+successo il 7/8. La pulizia sta in un `finally` e **rimette sempre**
+`scritture_bloccate = true`.
+
+### Il raccoglitore e l'elenco paginato
+
+Il raccoglitore guarda le prenotazioni rimaste indietro e decide **con una
+prova, non con un'ipotesi**. Non cancella niente da R2 (rimandato), e non
+annulla una prenotazione perché non trova l'oggetto: «non lo vedo» non
+significa «non arriverà più».
+
+⚠️ **C'è una sola liberazione automatica**, ed è dimostrabile: riga scaduta,
+ancora `prenotato`, con `inviata_il` vuoto. Quella colonna si scrive e si
+conferma **prima** della chiamata di rete, quindi se è vuota la richiesta non è
+mai partita. Non è un'osservazione su R2 — è un fatto scritto nel nostro
+database, e `annulla()` lo ricontrolla sotto lock.
+
+**Costo: una operazione Class B per prenotazione, zero Class A.** Niente
+elenco, di proposito: Class A è la classe scarsa (un milione contro dieci). Con
+una corsa al giorno sono 6.000 operazioni al mese sulla riserva di sistema.
+
+⚠️ **Due corse insieme**: il posto lo assegna un **indice unico parziale**, non
+un `INSERT … WHERE NOT EXISTS` — quello non è atomico ed è lo stesso difetto
+che aveva già fatto respingere un disegno delle prenotazioni. Una corsa morta si
+sblocca dopo 15 minuti; il posto si chiude in un `finally`.
+
+⚠️ **La coda non si affama**: `riguarda_dopo` raddoppia a ogni controllo senza
+esito e dopo otto tentativi la riga **esce dalla coda** e passa a una persona.
+Senza, le indecidibili — gli oggetti caricati prima dell'8/8, che non hanno lo
+sha256 nei metadati — occuperebbero tutti i posti a ogni corsa e una
+prenotazione nuova non verrebbe guardata mai.
+
+⚠️ **La cadenza è giornaliera e non è una preferenza**: sul piano **Hobby** di
+Vercel un'espressione più fitta **fa fallire il deploy** (verificato sulla
+documentazione, non dedotto). Se il progetto è su Pro si passa a ogni dieci
+minuti cambiando una riga in `vercel.json`.
+
+**L'elenco paginato.** Il vecchio `list()` chiedeva al massimo 1000 chiavi e
+restituiva un elenco **che sembrava completo**: su un bucket da 40.000 oggetti
+una riconciliazione avrebbe dichiarato orfano tutto il resto. Adesso `elenca()`
+pagina col segnalibro, restituisce peso ed ETag, e **lancia** se R2 non
+risponde — chi riconcilia deve distinguere «vuoto» da «non ho potuto
+guardare». `list()` resta indulgente per i due chiamanti del recupero, ed è
+scritto perché.
+
+### I quattro difetti sotto, tre miei e uno di Marco
+
+Una contro-verifica avversariale ha prodotto 89 rilievi. Ne ho verificati uno
+per uno quelli consequenziali — e **uno era falso**: sosteneva che su R2 il
+`DELETE` fosse Class A, mentre **non è fatturato affatto** («Free operations
+include `DeleteObject`»). Confermati invece `HeadObject` = Class B e
+`ListObjects` = Class A, su cui poggiano i conti qui sopra.
+
+**1. `user_file.etag` era sempre vuoto e nessun oggetto portava lo sha256.**
+Il `put` non restituiva l'ETag e la guardia lo leggeva lo stesso con un cast:
+una colonna che non si riempie mai sembra un dato e non lo è. E senza lo sha256
+nei metadati `verdettoRaccoglitore` avrebbe risposto «non decidibile» a ogni
+prenotazione, per sempre — cioè il raccoglitore sarebbe nato inutile.
+
+**2. `annulla()` era irraggiungibile dal prodotto.** `inviata = true` sta una
+riga **prima** del `put()`, quindi anche un guasto certo prima dell'invio
+diventava «ambiguo». E il riconoscitore cercava `"storage non configurato"`
+mentre il messaggio vero è «Storage **oggetti** non configurato»: due difetti
+sovrapposti che si nascondevano a vicenda. Adesso lo storage assente si scopre
+**prima** di prenotare.
+
+**3. `byte_confermati` non scendeva mai.** Cancellare liberava lo spazio su R2
+ma non il contatore. Non produce addebiti — va verso il chiuso — ma dopo
+qualche mese il tetto si chiude su un bucket mezzo vuoto e **ogni scrittura
+viene rifiutata senza un solo byte vero dietro**: il prodotto si spegne in
+silenzio. Adesso c'è `dimenticaConTetto`, e la potatura del cestino scala i
+byte **nella stessa istruzione** della cancellazione (una CTE), col lock
+globale come **prima** istruzione del lotto — senza, prenderebbe i lock in
+ordine inverso rispetto al tetto.
+
+**4. Il difetto bloccante trovato da Marco.** La prima stesura smussava con
+`GREATEST(0, byte_confermati - peso)`. Il suo scenario:
+`byte_confermati = 100`, che sono i byte di un file **nuovo** contabilizzato;
+in `user_file` c'è anche una riga **storica** da 100 mai entrata nel conto; si
+cancella la storica → `100 - 100 = 0` e **i byte del file nuovo spariscono**
+mentre il file è ancora là. ⚠️ Il `GREATEST` non impediva l'errore:
+**nascondeva l'unico sintomo che l'avrebbe rivelato**. La cura è la
+**provenienza esplicita** — `user_file.conteggiato_nel_budget`, che nasce
+`false` sulle righe storiche e `true` su quelle confermate dal tetto — e
+**nessun clamp**: se il totale andrebbe sotto zero la transazione fallisce e
+l'errore si vede.
+
+**E tre percorsi scrivevano su R2 saltando la porta.** Avevo detto che non ne
+restava nessuno: **era falso**, il cancello che avevo scritto guardava una
+rotta sola. `offload-sweep` era il grave — una POST che un amministratore
+lancia con `?limite=` fino a mille progetti, che scriveva byte veri **senza
+guardare `scritture_bloccate`**, cioè poteva riempire il bucket proprio mentre
+il tetto dichiarava tutto chiuso. Adesso una prova **scandisce l'intero `src/`**
+e nomina il colpevole. Le due sonde diagnostiche hanno una porticina loro,
+`scriviSonda`, che rispetta le scritture chiuse **e lo dice** — così una sonda
+non riferisce «storage guasto» quando lo storage è chiuso apposta.
+
+**Le miniature leggevano senza contare.** `/api/img/thumb` è il percorso più
+battuto del prodotto e stava fuori dal contatore Class B. ⚠️ Contarle una per
+una sarebbe stato **peggio del difetto**: una scrittura su Postgres per ogni
+miniatura, tutte in fila sulla stessa riga, pagando **Neon — che ha la carta
+attaccata** — per sorvegliare un budget gratuito. Quindi le letture si
+prenotano a **blocchi di cento** e si consumano in memoria. Il blocco si
+prenota **prima** di spenderlo: un'istanza che muore ha contato di più invece
+che di meno.
+
+### La fusione: due sessioni avevano usato gli stessi numeri di migrazione
+
+⚠️ **Il conflitto vero.** `main` era avanti di 18 commit e **entrambe le
+sessioni avevano usato v43, v44 e v45** per migrazioni diverse: loro
+`premio_evento`, `consenso_ordine`, `consumo_ai`; io il tetto, il raccoglitore
+e la provenienza. Due blocchi con lo stesso nome **non danno nessun errore**:
+il secondo vince, il primo non viene mai eseguito, e una tabella manca in
+produzione senza che niente lo dica. Le mie sono state rinumerate a
+**v46/v47/v48** — sicuro, perché non erano mai state distribuite. Poi
+verificato che ogni blocco definito sia anche chiamato: **22 su 22, nessun
+orfano, nessun doppione**.
+
+### ⛔ L'errore peggiore della giornata: un tetto che non si poteva aprire
+
+Il tetto è stato spinto in produzione con le scritture **chiuse** — ed era
+giusto: un contatore a zero con le scritture aperte direbbe «vuoto» di un
+bucket che vuoto non è. Ma **non avevo scritto nessun modo di aprirlo**.
+Nessuna rotta, nessun pulsante, nessuno script: l'unica via era una riga di SQL
+a mano sul database di produzione. **Una porta che si chiude e non si riapre
+non è prudenza, è un guasto.**
+
+Adesso in `/admin → Manutenzione` c'è **«Spazio su R2: apri o chiudi le
+scritture»**, messo **subito dopo la migrazione e prima del cestino**: chi ha
+appena migrato deve trovare lì il modo di aprire senza cercarlo, perché le
+tabelle del tetto nascono chiuse.
+
+⚠️ **Aprire pretende un numero, chiudere no.** Per aprire bisogna dichiarare
+quanti byte ci sono **già** su R2: il contatore parte da lì, e se parte da zero
+su un bucket pieno il tetto dirà «hai ancora otto giga» quando magari ne
+restano due. Chiudere invece si può sempre, subito, senza argomenti — quando
+qualcosa va storto il gesto giusto dev'essere anche il più facile. Tre rifiuti,
+provati davvero perché scattano prima di toccare il database: numero non
+valido, più di 10 GB (non è un bucket pieno, è un dito storto), più del tetto.
+
+⚠️ **E il numero è quello dell'ACCOUNT, non del bucket**: i 10 GB gratuiti di
+R2 si contano per account, e in questo account i bucket sono **due** —
+`immaginia` e `knowledge-os-raw-dev`, verificato sul pannello Cloudflare. Il
+tetto di 8 GiB dava per scontato che la franchigia fosse tutta nostra.
+
+Due cose sistemate per strada: avevo **inventato tre nomi di colore**
+(`--adm-accent-ink`, `--adm-danger-ink`, `--adm-ink-soft`) che non esistono —
+un token inventato non dà errore, produce un bordo invisibile, e adesso una
+prova lo verifica; e le rotte sfondavano il budget di `admin.ts` (1087 righe su
+1040), quindi **si è pagato il posto** spostandole in `maintenance.ts` invece
+di alzare il tetto.
+
+### Dove siamo, e cosa manca
+
+**2.335 prove unitarie verdi**, build a 0, cancello roadmap verde. Le prove che
+leggono il sorgente sono state validate con **mutazioni** — un `put()` rimesso
+di nascosto, il decremento tolto, il permesso tolto dal gestore, la cadenza
+portata a dieci minuti: ognuna ha acceso esattamente la prova che doveva.
+
+⛔ **Le scritture sono ancora CHIUSE in produzione**, e finché lo sono il
+caricamento di un file risponde 507. Salvare un progetto funziona lo stesso: la
+miniatura e le immagini restano dentro il database, che è il ripiego previsto.
+
+**Restano tre cose, e due sono di Marco:**
+1. **Leggere lo spazio occupato** su Cloudflare → R2, **sommando i due
+   bucket**, e aprirlo dal pannello. È l'ultimo gesto prima che il prodotto
+   torni a caricare file.
+2. **Il ramo di prova su Neon**, senza cui le otto prove di concorrenza restano
+   un banco fermo — e sono le uniche che dimostrano la correttezza sotto carico.
+3. **La riconciliazione in sola osservazione** (mia), che userà `elenca()` per
+   contare il bucket davvero invece di fidarsi di un numero dichiarato a mano.
+
 ## 9 agosto 2026 (ventunesimo blocco) - i consumi si vedono, e ci sono due leve (L9)
 
 Marco: «vai con la L9». Prima ho guardato le altre due cartelle di lavoro: la
