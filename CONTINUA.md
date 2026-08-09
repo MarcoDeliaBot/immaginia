@@ -24,6 +24,35 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantaquattresimo blocco) - chiudere le scritture accendeva un rosso
+
+Marco: «fai la 2… attenzione, fai una verifica che nessuno abbia fatto questa
+task prima di scrivere anche una riga di codice». **Verificato prima**: il
+`catch` era ancora generico, e gli ultimi commit su quel file erano miei.
+
+**Il difetto.** La sonda di salute chiama `scriviSonda`, che con le scritture
+chiuse **lancia**. L'eccezione finiva nel catch generico e il bollino diceva
+**«storage guasto»** mentre lo storage stava benissimo ed era chiuso apposta.
+
+⚠️ Chiudere le scritture e' il gesto prudente che il pannello presenta come
+sempre permesso. Farlo diventare rosso **insegna a ignorare i rossi** — ed e'
+il modo in cui muore un controllo di salute.
+
+⚠️ **E c'era un secondo caso, mio, di stasera**: dall'aggiunta del conteggio
+sulle riletture, anche il tetto delle letture pieno faceva lanciare la sonda.
+Stesso rosso, altra causa.
+
+**La correzione.** Un rifiuto del tetto si riconosce **prima** del catch
+generico e torna `ok: true` con **`sospesa: true`** e il motivo. Il verde dice
+che niente e' rotto; `sospesa` impedisce di leggerlo come «round-trip
+riuscito» — la prova non e' passata, **non e' proprio partita**, e sono due
+cose diverse. I due motivi restano distinti: «chiuse dal pannello» e «tetto
+pieno» fanno cercare in posti diversi.
+
+**Verifiche**: typecheck pulito · 2.408 unitari verdi (3 nuovi) · build 0 ·
+cancello roadmap verde. Controllo positivo: togliendo il riconoscimento, due
+prove diventano rosse.
+
 ## 9 agosto 2026 (quarantatreesimo blocco) - le foto si vedono anche senza account, e un difetto che avevo riferito non esisteva
 
 Marco: «*vai con il 401 della ricerca foto. Prima di procedere, fa una verifica

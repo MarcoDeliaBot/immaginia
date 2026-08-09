@@ -556,3 +556,35 @@ test("la rotta e il riquadro espongono la parte impegnata", () => {
   assert.match(card, /non si possono\s*\n?\s*cancellare/,
     "non spiega che quei byte non si cancellano");
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CHIUDERE LE SCRITTURE ACCENDEVA UN ROSSO (9/8)
+//
+// La sonda di salute chiama `scriviSonda`, che con le scritture chiuse lancia.
+// L'eccezione finiva nel catch generico e il bollino diceva «storage guasto»
+// mentre lo storage stava benissimo ed era chiuso apposta.
+// ⚠️ Un rosso che compare quando fai la cosa giusta insegna a ignorare i rossi.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const SALUTE2 = leggi("../src/lib/server/storage-health.ts");
+
+test("un rifiuto del tetto NON diventa un guasto", () => {
+  assert.match(SALUTE2, /bloccato\?\.name === "StorageBloccato"/);
+  const i = SALUTE2.indexOf('bloccato?.name === "StorageBloccato"');
+  const rametto = SALUTE2.slice(i, i + 900);
+  assert.match(rametto, /ok: true/, "un rifiuto voluto resta rosso");
+  assert.match(rametto, /sospesa: true/, "un verde senza «sospesa» si legge come round-trip riuscito");
+});
+
+test("il rifiuto si riconosce PRIMA del catch generico", () => {
+  const i = SALUTE2.indexOf('bloccato?.name === "StorageBloccato"');
+  const generico = SALUTE2.indexOf("error: e instanceof Error");
+  assert.ok(i > 0 && generico > i, "il catch generico intercetta prima");
+});
+
+test("il motivo del rifiuto arriva a chi legge", () => {
+  // «Chiuse dal pannello» e «tetto delle letture pieno» sono due cose diverse:
+  // un messaggio unico farebbe cercare il difetto nel posto sbagliato.
+  assert.match(SALUTE2, /Le scritture sono chiuse dal pannello/);
+  assert.match(SALUTE2, /Il tetto ha sospeso l'operazione/);
+});

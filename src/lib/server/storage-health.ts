@@ -124,6 +124,39 @@ export const diagnosticaStorage = async (): Promise<Record<string, unknown>> => 
       ...base,
     };
   } catch (e) {
+    // ⚠️ UN RIFIUTO DEL TETTO NON E' UN GUASTO (9/8).
+    //
+    // Chiudere le scritture e' il gesto prudente che il pannello presenta come
+    // sempre permesso — e fino a stasera farlo **accendeva un rosso qui**: la
+    // sonda chiama `scriviSonda`, che con le scritture chiuse lancia, e
+    // l'eccezione finiva in questo catch generico. Quindi il bollino diceva
+    // «storage guasto» mentre lo storage stava benissimo ed era chiuso apposta.
+    //
+    // ⚠️ Un rosso che compare quando fai la cosa giusta insegna a ignorare i
+    // rossi, ed e' il modo in cui muore un controllo di salute.
+    //
+    // Stesso discorso per il tetto delle letture pieno, che dall'8/8 fa
+    // lanciare anche la rilettura: e' una sospensione voluta, non un difetto.
+    const bloccato = e as { name?: string; motivo?: string; message?: string };
+    if (bloccato?.name === "StorageBloccato") {
+      const perche =
+        bloccato.motivo === "bloccato"
+          ? "Le scritture sono chiuse dal pannello: la prova non e' stata eseguita."
+          : `Il tetto ha sospeso l'operazione (${bloccato.motivo}): la prova non e' stata eseguita.`;
+      return {
+        // ⚠️ `ok: true` perche' NIENTE E' ROTTO. Ma `sospesa` lo dice, cosi'
+        // nessuno legge questo verde come «round-trip riuscito»: la prova non
+        // e' passata, non e' proprio partita — e sono due cose diverse.
+        ok: true,
+        sospesa: true,
+        configured: true,
+        provider: storage.name,
+        keyTested: key,
+        steps,
+        message: perche,
+        ...base,
+      };
+    }
     return {
       ok: false,
       configured: true,
