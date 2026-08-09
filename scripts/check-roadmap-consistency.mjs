@@ -3179,6 +3179,64 @@ check(
   "un rimborso o una contestazione scrivono l'annullamento del premio",
 );
 
+// ══ IL PREMIO SI INCASSA UNA VOLTA SOLA (9/8) ══════════════════════════════
+// Il difetto che questi cancelli chiudono non dava nessun errore e valeva un
+// abbonamento gratis a tempo indeterminato: il saldo si ricalcolava dal
+// **maturato** a ogni cassa aperta, quindi disdici-e-riabbonati produceva un
+// secondo buono dello stesso valore, e cosi' a ogni giro. Il tetto di dodici
+// mesi non lo fermava — e' un tetto sul saldo, non sul totale incassato.
+const premiPuro = soloCodice(read("src/features/premi/premi.ts"));
+check(
+  /export const mesiDisponibili/.test(premiPuro) &&
+    /mesiDisponibili\(/.test(soloCodice(cassaSrv)) &&
+    /stato\.mesiSpesi/.test(soloCodice(cassaSrv)) &&
+    !/mesiTotali\(stato\.invitatiPaganti/.test(soloCodice(cassaSrv)),
+  "alla cassa arriva il SALDO, non il totale maturato",
+);
+// ⚠️ E LA SPESA SI SEGNA AL PAGAMENTO, NON ALLA CASSA. Fra la cassa e il
+// pagamento c'e' un carrello che si puo' abbandonare: segnarla li' brucerebbe
+// i mesi di chi ci ripensa. `subscription.id` esiste **solo** nel webhook —
+// la rotta di checkout non ha nessun abbonamento in mano — quindi questa e'
+// una prova di DOVE sta la chiamata, non solo che ci sia.
+check(
+  /segnaSpeso\(\s*session\.metadata\.userId,\s*mesiSpesi,\s*subscription\.id\s*\)/.test(
+    soloCodice(cassaSrv),
+  ) && /mesiPremio > 0 \? \{ mesiPremio: String\(mesiPremio\) \}/.test(soloCodice(cassaSrv)),
+  "i mesi spesi si segnano nel webhook, con l'id dell'abbonamento",
+);
+// ⚠️ L'INDICE UNICO NON E' UN DI PIU'. `ON CONFLICT ("riferimento")` senza un
+// indice unico sotto **alza**, e `segnaSpeso` inghiotte l'errore: la spesa non
+// verrebbe mai scritta e il difetto tornerebbe vivo, in silenzio. E il nome in
+// MIGRATED_TABLES e' l'unico modo che ha il pulsante di /admin di dire se la
+// tabella e' arrivata davvero.
+check(
+  /const v50 = async/.test(migrazioni) &&
+    /await v50\(\);/.test(migrazioni) &&
+    /CREATE UNIQUE INDEX IF NOT EXISTS "premio_speso_riferimento"/.test(migrazioni) &&
+    /"premio_speso",/.test(migrazioni) &&
+    /ON CONFLICT \("riferimento"\) DO NOTHING/.test(soloCodice(premiSrv)),
+  "la v50 crea `premio_speso` con l'indice unico che rende la spesa scrivibile una volta sola",
+);
+// ⚠️ E LA SPESA NON ENTRA NEL REGISTRO DEGLI INVITI. Ogni riga di
+// `premio_evento` appartiene a un `usoId` e lo stato di un invito e' il suo
+// ultimo fatto: uno `speso` li' dentro farebbe rispondere «no» a `ePagante`,
+// cioe' spendere un mese ne cancellerebbe un altro.
+check(
+  !/"speso"/.test(soloCodice(read("src/features/premi/registro.ts"))) &&
+    /INSERT INTO "premio_speso"/.test(soloCodice(premiSrv)),
+  "la spesa sta in una tabella sua, non fra i fatti di un invito",
+);
+// La pagina dei premi mostra il SALDO. Il totale maturato resta scritto, ma
+// sotto: chi legge «hai 3 mesi», va alla cassa e non vede nessuno sconto non
+// pensa «li avevo gia' usati», pensa che glieli abbiamo tolti.
+check(
+  /mesiDisponibili: mesiDisponibili\(/.test(read("src/app/api/[[...route]]/premi.ts")) &&
+    /\{dati\?\.mesiDisponibili \?\? 0\}/.test(
+      read("src/app/(dashboard)/premi/premi-client.tsx"),
+    ),
+  "la pagina dei premi mostra i mesi che restano, non quelli maturati",
+);
+
 // ══ VOCE 88 (8/8) — la quota AI cambia col piano, e si vede ════════════════
 const rotteAi = read("src/app/api/[[...route]]/ai.ts");
 const rotteAdmin = read("src/app/api/[[...route]]/admin.ts");

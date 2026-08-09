@@ -29,6 +29,18 @@
 // che è crescente per costruzione.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ── ⚠️ E LA SPESA NON STA QUI DENTRO (9/8) ───────────────────────────────────
+// Chi cerca il quarto fatto — «speso», i mesi incassati in un buono — lo trova
+// in `premio_speso` (migrazione v50), non fra questi. Non e' una svista.
+//
+// Questo e' il registro **degli inviti**: ogni riga appartiene a un `usoId`, e
+// lo stato di un invito e' il suo ultimo fatto. Una spesa non appartiene a
+// nessun invito — si spende un saldo, che viene anche dalle segnalazioni beta —
+// e infilarla qui avrebbe l'effetto **rovesciato**: l'ultimo fatto di
+// quell'invito diventerebbe `speso`, `ePagante` risponderebbe di no, e il mese
+// maturato sparirebbe. Spendere un mese ne cancellerebbe un altro.
+// ─────────────────────────────────────────────────────────────────────────────
+
 /** I fatti che si possono registrare su un invito. */
 export const TIPI_EVENTO = ["usato", "pagato", "annullato"] as const;
 export type TipoEvento = (typeof TIPI_EVENTO)[number];

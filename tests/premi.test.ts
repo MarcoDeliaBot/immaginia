@@ -16,6 +16,7 @@ import {
   codiceDaByte,
   codiceValido,
   mesiBeta,
+  mesiDisponibili,
   mesiInviti,
   mesiTotali,
   normalizzaCodice,
@@ -85,6 +86,54 @@ test("i due programmi si sommano fra loro", () => {
   assert.equal(mesiTotali(3, 5), 3 + 12);
   assert.equal(mesiTotali(0, 0), 0);
   assert.equal(mesiTotali(100, 5), TETTO_MESI_INVITI + 12);
+});
+
+// ═══ I MESI SPESI (9/8) ═══════════════════════════════════════════════════
+//
+// Il difetto che queste prove chiudono valeva un abbonamento gratis a tempo
+// indeterminato: il saldo si ricalcolava dal maturato a ogni cassa aperta,
+// quindi disdire e riabbonarsi produceva un secondo buono dello stesso valore.
+
+test("i mesi gia' incassati si sottraggono dal saldo", () => {
+  assert.equal(mesiDisponibili(3, 0, 0), 3);
+  assert.equal(mesiDisponibili(3, 0, 1), 2);
+  assert.equal(mesiDisponibili(3, 0, 3), 0);
+});
+
+test("⚠️ chi ha speso tutto NON riparte dal maturato", () => {
+  // La riga che chiude il difetto. `mesiTotali` risponde ancora 3 — e' la
+  // storia di quello che ha fatto, e non cala; ma alla cassa non deve arrivare
+  // nessun buono, o e' il secondo regalo per lo stesso merito.
+  assert.equal(mesiTotali(3, 0), 3);
+  assert.equal(mesiDisponibili(3, 0, 3), 0);
+});
+
+test("un rimborso dopo una spesa porta a zero, non sotto zero", () => {
+  // Tre maturati e tre spesi; poi un rimborso toglie un invito pagante. Il
+  // maturato scende a 2, lo speso resta 3 — il buono era stato usato davvero.
+  // Il saldo giusto e' zero: un numero negativo, moltiplicato per un prezzo,
+  // e' uno sconto al contrario.
+  assert.equal(mesiDisponibili(2, 0, 3), 0);
+});
+
+test("⚠️ su uno speso che non torna NON si da' il buono", () => {
+  // Al contrario di `mesiInviti(-5) === 0`, dove lo scarto e' a favore di chi
+  // legge. Qui «non so quanto hai speso» trattato come «non hai speso niente»
+  // e' il difetto stesso: saldo pieno, secondo buono, abbonamento gratis. Non
+  // darlo e' reversibile — il merito resta nel registro; darlo due volte no.
+  assert.equal(mesiDisponibili(3, 0, Number.NaN), 0);
+  assert.equal(mesiDisponibili(3, 0, Number.POSITIVE_INFINITY), 0);
+  assert.equal(mesiDisponibili(3, 0, -5), 0);
+  // Mezzo mese speso conta come zero: la frazione, quella si', si arrotonda a
+  // favore di chi ha il premio.
+  assert.equal(mesiDisponibili(3, 0, 0.9), 3);
+});
+
+test("il tetto resta sul maturato, e la spesa lavora dopo", () => {
+  // Cento inviti paganti valgono comunque dodici mesi; spesi due, ne restano
+  // dieci. Se la spesa si applicasse prima del tetto, spendere non costerebbe
+  // niente a chi e' oltre il tetto.
+  assert.equal(mesiDisponibili(100, 0, 2), TETTO_MESI_INVITI - 2);
 });
 
 // ═══ IL CODICE ════════════════════════════════════════════════════════════

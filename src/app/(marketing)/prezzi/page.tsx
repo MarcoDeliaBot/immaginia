@@ -499,10 +499,16 @@ export default async function PrezziPage({
               <div className="card">
                 <h3>Porta un amico</h3>
                 <p className="lead">
-                  Ogni account ha un codice personale. Chi lo usa parte con uno
-                  sconto, e tu ricevi un credito quando la sua prima mensilità
-                  viene incassata — non quando si registra, così nessuno può
-                  fabbricarsi crediti da solo.
+                  {/* ⚠️ «Chi lo usa parte con uno sconto» era MEZZA FALSA, e stava
+                      su una pagina che vende (corretta il 9/8). Nel codice chi usa un
+                      codice invito non riceve niente: funziona solo la meta' che
+                      premia chi invita. Quanto dare a chi lo usa e' una decisione di
+                      Marco, non un lavoro — finche' non c'e' quel numero, la pagina
+                      dice quello che succede davvero. */}
+                  Ogni account ha un codice personale: quando chi lo usa paga la sua
+                  prima mensilità, tu ricevi <strong>un mese di Pro gratis</strong>.
+                  Alla mensilità incassata e non alla registrazione, così nessuno può
+                  fabbricarsi mesi da solo.
                 </p>
               </div>
             </div>

@@ -105,6 +105,133 @@ sonda dal vivo **rossa per quota esaurita, e lo dice invece di accusare il
 modello**.
 
 
+## 9 agosto 2026 (cinquantunesimo blocco) - lo stesso premio si incassava a ogni cassa aperta
+
+*(Marco: «fai le prime tre voci». Erano le tre proposte rimaste: il doppio
+incasso dei premi, «chi lo usa parte con uno sconto» su `/prezzi`, e «fino a 12
+mesi l'anno» dove il tetto e' sul totale di sempre.)*
+
+### 1. Il difetto: disdici, riabbonati, e il premio arriva di nuovo
+
+Trovato ieri leggendo il programma sconti per scrivere i Termini, chiuso oggi.
+
+Chi porta tre amici paganti matura tre mesi di Pro. Alla prima cassa quei mesi
+diventavano un buono Stripe al 100% per tre mesi. **E il conto non calava.**
+`statoPremi` ricalcolava il saldo dal maturato a ogni lettura — che e' la scelta
+giusta, «il totale si ricalcola, non si accumula» — ma nessuno scriveva da
+nessuna parte che quei mesi erano gia' stati incassati. Disdetta, sei mesi dopo
+un nuovo abbonamento, la rotta di checkout ripassa di li' e Stripe riceve **un
+secondo buono da tre mesi**. E cosi' a ogni giro: un abbonamento gratis a tempo
+indeterminato, senza fare niente di irregolare — solo disdire e riabbonarsi.
+
+Il tetto dichiarato (12 inviti + 12 beta = 24 mesi) non lo fermava: e' un tetto
+sul **saldo**, non sul **totale incassato**.
+
+Non stava perdendo soldi solo perche' `PIANI_A_PAGAMENTO_ATTIVI = false`:
+nessuno puo' comprare. Diventava vivo il giorno in cui Marco crea gli otto
+prezzi su Stripe — cioe' il prossimo passo del lancio.
+
+### 2. La correzione: una tabella nuova, e append-only come l'altra
+
+`premio_speso` (migrazione **v50**): una riga per spesa avvenuta — chi, quanti
+mesi, su quale abbonamento, quando. Mai modificata, mai cancellata. Il saldo e'
+`mesiDisponibili(...)` = maturato meno speso, ed e' quello che arriva alla cassa.
+
+**Perche' non un quarto fatto in `premio_evento`.** Quel registro e' il registro
+**degli inviti**: ogni riga appartiene a un `usoId`, e lo stato di un invito e'
+il suo ultimo fatto. Una spesa non appartiene a nessun invito — si spende un
+saldo, che viene anche dalle segnalazioni beta — e infilarla li' avrebbe
+l'effetto rovesciato: l'ultimo fatto di quell'invito diventerebbe `speso`,
+`ePagante` risponderebbe di no, e il mese maturato sparirebbe. **Spendere un
+mese ne avrebbe cancellato un altro.** C'e' un cancello che tiene `"speso"`
+fuori da `TIPI_EVENTO`, e il collaudo lo ha confermato rosso.
+
+**Perche' la spesa si scrive nel webhook e non alla cassa.** La memoria che
+avevo scritto ieri diceva «quando il buono viene creato nel checkout»: e'
+sbagliato, e la ragione era gia' scritta dieci righe piu' sotto in quello stesso
+file, per il posto fra i primi 500 — «assegnare il posto adesso vorrebbe dire
+bruciarlo per un carrello mai concluso». Fra la cassa e il pagamento c'e' un
+carrello che si puo' abbandonare: segnare li' brucerebbe i mesi di chi ci
+ripensa. Il numero di mesi viaggia nei metadata della sessione e la spesa si
+scrive quando l'abbonamento nasce davvero.
+
+**L'indice unico su `riferimento` e' la parte che vale soldi.** Stripe
+riconsegna gli eventi. Senza indice, `ON CONFLICT ("riferimento")` **alza** — e
+`segnaSpeso` inghiotte l'errore, quindi la spesa non verrebbe mai scritta e il
+difetto tornerebbe vivo **in silenzio**. Il riferimento e' l'id
+dell'abbonamento: una riconsegna non raddoppia, un riabbonamento vero passa.
+
+### 3. Una prova mi ha contraddetto l'implementazione, e aveva ragione lei
+
+Avevo scritto `mesiDisponibili` con la stessa prudenza usata altrove in quel
+file — un valore assurdo si ignora, `mesiInviti(-5)` fa 0 — e poi una prova che
+si aspettava zero e' diventata rossa. Le due cose non potevano avere ragione
+tutte e due.
+
+Ha ragione la prova. Altrove ignorare lo scarto e' a favore di chi legge; qui
+`mesiSpesi` che arriva `NaN` vuol dire «non so quanto hai gia' incassato», e
+trattarlo come «non hai speso niente» rimette in piedi **esattamente** il
+difetto che la funzione chiude. Non dare il buono non brucia niente — il merito
+resta scritto nel registro e si applica alla cassa dopo; darlo due volte sono
+soldi che non tornano. Fra i due sbagli si sceglie quello reversibile.
+
+### 4. Due promesse morte, sulla stessa riga
+
+**«Lui paga 1 € il primo mese»** (pagina Premi): quella promozione e' stata
+tolta dal listino l'8/8 per ordine di Marco, e il checkout non la applica piu'.
+Chi entrava con un codice invito pagava il prezzo pieno dopo aver letto il
+contrario. Adesso la pagina lo dice: chi usa il codice non riceve uno sconto.
+
+**«Fino a 12 mesi l'anno»** (stessa riga): nel codice `mesiInviti = min(12,
+invitiPaganti)` non ha nessuna finestra temporale, nessun anno solare, nessun
+azzeramento. Il tetto e' sul **totale di sempre**. Prometteva il doppio di
+quello che da'. Una parola: «in tutto».
+
+**«Chi lo usa parte con uno sconto»** (`/prezzi`, pagina che vende): mezza
+falsa. Funziona solo la meta' che premia chi invita. Quanto dare a chi usa il
+codice e' una decisione di Marco, non un lavoro: finche' non c'e' quel numero,
+la pagina dice quello che succede davvero.
+
+### 5. La pagina dei premi mostrava mesi che non c'erano piu'
+
+Il numero grande era il totale **maturato**: chi aveva incassato i suoi tre mesi
+continuava a leggere «3» per sempre. Adesso e' il saldo, e sotto — solo se se
+n'e' speso qualcuno — resta scritta la storia: «3 guadagnati in tutto, 2 gia'
+usati come sconto». Chi legge «hai 3 mesi», va alla cassa e non vede nessuno
+sconto non pensa «li avevo gia' usati»: pensa che glieli abbiamo tolti.
+
+### 6. Le prove
+
+**Unitarie** (`tests/premi.test.ts`, +6): il saldo cala, chi ha speso tutto non
+riparte dal maturato, un rimborso dopo una spesa porta a zero e non sotto zero,
+un valore che non torna non da' il buono, il tetto resta sul maturato.
+
+**Cancelli** (5 nuovi, 722 in totale), tutti **collaudati** rimettendo il
+difetto e verificando il rosso: il saldo alla cassa, la spesa nel webhook con
+l'id dell'abbonamento, l'indice unico della v50, `"speso"` fuori dai fatti di un
+invito, il saldo sulla pagina.
+
+**Browser.** `smoke-filtri-premi.mjs` dichiarava nel titolo di guardare la
+pagina dei premi e **non la apriva mai**: promessa non mantenuta da quando la
+suite esiste. Adesso passa da `/dev/premi-preview` (rotta-arnese nuova: `/premi`
+ha `protectServer()`) e con un saldo speso a meta' verifica che il numero grande
+sia **1**, non 3. `smoke-prezzi-invito.mjs` legge il testo **reso** di `/prezzi`
+e pretende che non prometta sconti a chi usa il codice.
+
+⚠️ E il collaudo delle due sonde del browser e' stato **invalido al primo giro**:
+`pkill -f "next start"` non uccide il server su Windows, quello vecchio e'
+rimasto sulla 3100 e ha risposto lui — le suite giravano contro la build di
+prima. Si vede solo confrontando `BUILD_ID` con quello che il server serve. Al
+secondo giro, spento il processo dalla porta con PowerShell, tutte e due sono
+diventate rosse sul difetto e verdi sulla correzione.
+
+### ⚠️ Serve Marco: la migrazione
+
+Il pulsante **«Esegui la migrazione»** in `/admin` deve mostrare **69 voci
+applicate** (erano 67). Finche' non gira, `premio_speso` non esiste: `contaSpesi`
+risponde 0 — cioe' saldo pieno, che nella finestra prima del pulsante e' anche
+la verita', perche' e' questo stesso codice a scrivere le righe.
+
 ## 9 agosto 2026 (quarantanovesimo blocco) - quattro sezioni di contratto, e mezze clausole che sarebbero state false
 
 *(Marco: «fai anche le altre tre voci». Erano le tre proposte rimaste: i dati

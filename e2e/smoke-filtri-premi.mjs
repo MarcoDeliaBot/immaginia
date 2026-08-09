@@ -7,8 +7,13 @@
 // senza filtrare niente, e nessuna prova se n'era accorta. Qui si contano le
 // schede visibili prima e dopo ogni filtro.
 //
-// E che la pagina dei premi mostri il saldo, il codice e gli scalini — col
-// numero grande che è quello **guadagnato**, non quello promesso.
+// E che la pagina dei premi mostri il saldo — col numero grande che è quello
+// **che resta da usare**, non quello guadagnato in tutto.
+//
+// ⚠️ La seconda metà del titolo di questa suite era una promessa non
+// mantenuta: fino al 9/8 la pagina dei premi qui dentro non veniva aperta mai.
+// Il difetto che le righe nuove sorvegliano valeva un abbonamento gratis —
+// il saldo mostrato non calava dopo che i mesi erano stati incassati.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
@@ -158,6 +163,70 @@ try {
   );
 
   check(errori.length === 0, `nessun errore JS sulla bacheca (${errori.length})`);
+
+  // ═══ LA PAGINA DEI PREMI ═════════════════════════════════════════════════
+  // ⚠️ Si passa da `/dev/premi-preview`: `/premi` ha `protectServer()`, e
+  // fingere la sessione con `page.route` non serve a niente — il layout la
+  // risolve sul server e il client non la chiede mai (misurato il 3/8).
+  const PREMI = (extra) => ({
+    codice: "ABCDEFG",
+    invitati: 4,
+    invitatiPaganti: 3,
+    segnalazioniAccettate: 0,
+    haUsatoUnCodice: false,
+    mesiInviti: 3,
+    mesiBeta: 0,
+    mesiTotali: 3,
+    mesiSpesi: 0,
+    mesiDisponibili: 3,
+    prossimo: { mancano: 2, mesi: 3 },
+    ...extra,
+  });
+
+  // ── a saldo intero: il numero grande è quello, e non si parla di spesi ──
+  await pg.route("**/api/premi", json({ data: PREMI() }));
+  await pg.goto(`${BASE_URL}/dev/premi-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="premi-totale"]', { timeout: 30_000 });
+  check(
+    (await pg.locator('[data-testid="premi-totale"]').innerText()).trim() === "3",
+    "a saldo intero il numero grande è 3",
+  );
+  check(
+    (await pg.locator('[data-testid="premi-spesi"]').count()) === 0,
+    "e non compare nessuna riga «già usati» quando non se n'è speso nessuno",
+  );
+
+  // ── ⚠️ IL CUORE: due mesi già incassati, e ne restano uno ──
+  // Prima del 9/8 qui si leggeva ancora «3» — cioè la pagina prometteva mesi
+  // che alla cassa non sarebbero arrivati, e chi non li vedeva applicati
+  // pensava che glieli avessimo tolti.
+  await pg.route("**/api/premi", json({
+    data: PREMI({ mesiSpesi: 2, mesiDisponibili: 1 }),
+  }));
+  await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="premi-spesi"]', { timeout: 30_000 });
+  const grande = (await pg.locator('[data-testid="premi-totale"]').innerText()).trim();
+  check(grande === "1", `il numero grande è quello che RESTA, non il maturato (${grande})`);
+  const spesi = await pg.locator('[data-testid="premi-spesi"]').innerText();
+  check(
+    /3 guadagnati in tutto/.test(spesi) && /2 gi./.test(spesi),
+    `e sotto resta scritta la storia: «${spesi.replace(/\s+/g, " ").trim()}»`,
+  );
+
+  // ── le due promesse morte, misurate su quello che si LEGGE ──
+  // «1 € il primo mese» era stato tolto dal listino l'8/8 e la pagina lo
+  // prometteva ancora; «mesi l'anno» raddoppiava un tetto che è sul totale di
+  // sempre. Si guarda il testo reso, non il sorgente: è l'unico posto dove la
+  // differenza si vede.
+  const testo = (await pg.locator('[data-testid="premi"]').innerText()).replace(/\s+/g, " ");
+  check(!/1 . il primo mese/.test(testo), "nessuna promessa del primo mese a 1 €");
+  check(!/mesi l.anno/.test(testo), "il tetto non è più dichiarato annuale");
+  check(/12 mesi in tutto/.test(testo), "e si dice che sono 12 in tutto");
+
+  check(errori.length === 0, `nessun errore JS sui premi (${errori.length})`);
 } finally {
   await browser.close();
 }

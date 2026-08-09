@@ -8,10 +8,17 @@
 // vorrebbero dire due posti dove guardare per sapere «quanto ho», e la
 // domanda è una sola.
 //
-// ── IL NUMERO GRANDE È QUELLO CHE HAI GUADAGNATO ──
-// Non quello che potresti. Un programma premi che mette in cima la promessa
-// invece del saldo si legge come pubblicità; mettere il saldo lo rende un
-// conto, e un conto si controlla.
+// ── IL NUMERO GRANDE È IL SALDO ──
+// Non quello che potresti guadagnare: un programma premi che mette in cima la
+// promessa invece del saldo si legge come pubblicità, mettere il saldo lo rende
+// un conto, e un conto si controlla.
+//
+// ⚠️ E dal 9/8 è il saldo **che resta**, non il totale maturato. I mesi si
+// spendono — diventano un buono alla cassa — e fino a oggi la pagina continuava
+// a mostrarli anche dopo. Chi legge «hai 3 mesi», va alla cassa e non vede
+// nessuno sconto non pensa «li avevo già usati»: pensa che glieli abbiamo
+// tolti. Il totale maturato resta scritto, ma sotto, dove è una storia e non
+// una promessa.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useState } from "react";
 import { Check, Copy, Gift, MessageSquareHeart } from "lucide-react";
@@ -31,6 +38,8 @@ interface Stato {
   mesiInviti: number;
   mesiBeta: number;
   mesiTotali: number;
+  mesiSpesi: number;
+  mesiDisponibili: number;
   prossimo: { mancano: number; mesi: number } | null;
 }
 
@@ -109,13 +118,23 @@ export const PremiClient = () => {
 
       {/* ── IL SALDO, PRIMA DELLA PROMESSA ── */}
       <div className="rounded-2xl border bg-gradient-to-br from-violet-600 to-violet-800 p-6 text-white">
-        <p className="text-[15px] opacity-90">Mesi di Pro guadagnati</p>
+        <p className="text-[15px] opacity-90">Mesi di Pro da usare</p>
         <p data-testid="premi-totale" className="text-[44px] font-bold leading-none">
-          {dati?.mesiTotali ?? 0}
+          {dati?.mesiDisponibili ?? 0}
         </p>
         <p className="mt-2 text-[14px] opacity-90">
           {dati?.mesiInviti ?? 0} dagli inviti · {dati?.mesiBeta ?? 0} dalle segnalazioni
         </p>
+        {/* ⚠️ La riga dei mesi usati compare SOLO se ce ne sono. A saldo intero
+            direbbe «0 già usati» a tutti, cioè rumore su una schermata che deve
+            rispondere a una domanda sola; quando invece ce ne sono, tacerli
+            farebbe sembrare il saldo sbagliato. */}
+        {(dati?.mesiSpesi ?? 0) > 0 ? (
+          <p data-testid="premi-spesi" className="mt-1 text-[14px] opacity-90">
+            {dati?.mesiTotali ?? 0} guadagnati in tutto, {dati?.mesiSpesi ?? 0} già
+            usati come sconto
+          </p>
+        ) : null}
       </div>
 
       {/* ── PORTA UN AMICO ── */}
@@ -124,10 +143,20 @@ export const PremiClient = () => {
           <Gift className="size-5 text-violet-600" /> Porta un amico
         </h2>
         <p className="mt-1 text-[15px] leading-6 text-slate-600">
+          {/* ⚠️ DUE PROMESSE MORTE STAVANO QUI, sulla stessa riga (corrette il 9/8).
+              «Lui paga 1 € il primo mese»: quella promozione e' stata TOLTA l'8/8 per
+              ordine di Marco, e il checkout non la applica piu' — chi entra con un
+              codice invito paga il prezzo pieno di listino. E «mesi l'anno»: nel
+              codice il tetto e' sul TOTALE DI SEMPRE, non annuale — `mesiInviti =
+              min(12, invitiPaganti)` non ha nessuna finestra temporale, nessun
+              anno solare, nessun azzeramento. Prometteva il doppio di quello che
+              da'. ⚠️ E si dice che chi usa il codice NON riceve niente, invece di
+              tacerlo: un vantaggio taciuto lo si scopre alla cassa. */}
           Per ogni amico che si abbona con il tuo codice ricevi{" "}
           <strong>{MESI_PER_INVITO} mese di Pro gratis</strong>, fino a{" "}
-          {TETTO_MESI_INVITI} mesi l&apos;anno. Lui paga <strong>1 € il primo mese</strong>.
-          Il premio arriva quando il tuo amico <strong>paga</strong>, non quando si iscrive.
+          {TETTO_MESI_INVITI} mesi in tutto. Il mese arriva quando il tuo amico{" "}
+          <strong>paga</strong>, non quando si iscrive. Chi usa il tuo codice oggi non
+          riceve uno sconto: paga il prezzo di listino.
         </p>
 
         {dati?.codice ? (

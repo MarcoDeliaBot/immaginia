@@ -177,6 +177,9 @@ const app = new Hono()
     // sarebbe il baratto sbagliato — i mesi restano contati e si applicano al
     // rinnovo dopo.
     let sconto: { coupon: string }[] | undefined;
+    // Quanti mesi questo buono consuma. Viaggia fino al webhook nei metadata:
+    // e' li' che la spesa si scrive, e li' non c'e' piu' modo di ricavarla.
+    let mesiPremio = 0;
 
     // ── ⚠️ IL «PRIMO MESE A 1 €» È STATO TOLTO L'8/8, PER ORDINE DI MARCO ────
     // La correzione vincolante al mandato di lancio elimina tre cose dal
@@ -200,12 +203,24 @@ const app = new Hono()
     // scritta qui **nessuna prova poteva vederla**. Ci sono dentro due cose che
     // sbagliate costano soldi veri — il premio in mesi che non deve toccare
     // l'annuale, e il fatto che Stripe non accetta buono e campo insieme.
+    //
+    // ── ⚠️ E SI GUARDA IL SALDO, NON IL MATURATO (9/8) ──────────────────────
+    // `mesiTotali` conta i meriti, e un merito non si consuma: chi ha portato
+    // tre amici li ha portati per sempre. Fino al 9/8 era quello il numero che
+    // arrivava qui, quindi lo stesso saldo si incassava **a ogni cassa aperta**
+    // — disdici, riabbonati, e Stripe riceve un secondo buono da tre mesi. Il
+    // tetto di dodici non lo ferma: e' un tetto sul saldo, non sul totale
+    // incassato. `mesiDisponibili` sottrae quello che e' gia' stato speso.
     try {
       const { statoPremi } = await import("@/lib/server/premi");
-      const { mesiTotali } = await import("@/features/premi/premi");
+      const { mesiDisponibili } = await import("@/features/premi/premi");
       const { scontoAllaCassa } = await import("@/features/premi/sconti");
       const stato = await statoPremi(auth.token.id);
-      const mesi = mesiTotali(stato.invitatiPaganti, stato.segnalazioniAccettate);
+      const mesi = mesiDisponibili(
+        stato.invitatiPaganti,
+        stato.segnalazioniAccettate,
+        stato.mesiSpesi,
+      );
       const decisione = scontoAllaCassa({ mesiMaturati: mesi, periodicita });
       if (decisione.tipo === "premio") {
         const coupon = await stripe.coupons.create({
@@ -217,6 +232,7 @@ const app = new Hono()
           metadata: { userId: auth.token.id, mesi: String(decisione.mesi) },
         });
         sconto = [{ coupon: coupon.id }];
+        mesiPremio = decisione.mesi;
       }
     } catch {}
 
@@ -280,6 +296,10 @@ const app = new Hono()
       periodicita,
       fase,
       consensoId,
+      // ⚠️ Solo se c'e' davvero un buono: una chiave a «0» su ogni sessione
+      // farebbe leggere al webhook una spesa che non esiste. E i metadata di
+      // Stripe sono stringhe, sempre.
+      ...(mesiPremio > 0 ? { mesiPremio: String(mesiPremio) } : {}),
     };
 
     const session = await stripe.checkout.sessions.create({
@@ -508,6 +528,30 @@ const app = new Hono()
         try {
           const { segnaPagato } = await import("@/lib/server/premi");
           await segnaPagato(session.metadata.userId);
+        } catch {}
+
+        // ── ⚠️ E IL PREMIO SI SPENDE QUI, NON ALLA CASSA (9/8) ───────────────
+        // Il buono lo crea la rotta di checkout, ma «creato» non vuol dire
+        // «incassato»: fra la cassa e il pagamento c'e' un carrello che si puo'
+        // abbandonare, e segnare la spesa li' brucerebbe i mesi di chi ci
+        // ripensa. E' la stessa scelta gia' fatta due volte qui sopra — il
+        // posto fra i primi 500 e il premio per l'invito maturano al pagamento,
+        // non al carrello — e il commento del posto promo la chiama per nome.
+        //
+        // Senza questa riga il saldo non caleremmo mai: chi disdice e si
+        // riabbona riceve **un altro buono dello stesso valore**, e cosi' a
+        // ogni giro. Non e' una frode da parte sua, e' una porta lasciata
+        // aperta da noi.
+        //
+        // Il riferimento e' l'id dell'abbonamento, con un indice unico sotto:
+        // una riconsegna dell'evento non raddoppia la spesa, e un
+        // riabbonamento vero — che e' un altro id — passa.
+        try {
+          const { segnaSpeso } = await import("@/lib/server/premi");
+          const mesiSpesi = Number(session.metadata.mesiPremio ?? 0);
+          if (mesiSpesi > 0) {
+            await segnaSpeso(session.metadata.userId, mesiSpesi, subscription.id);
+          }
         } catch {}
 
         // ── LA CONFERMA D'ORDINE (9/8) ───────────────────────────────────────

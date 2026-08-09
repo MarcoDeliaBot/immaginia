@@ -91,6 +91,7 @@ export const MIGRATED_TABLES = [
   "consenso_ordine.confermaInviata",
   "consenso_ordine.lingua",
   "preferenza_utente",
+  "premio_speso",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -784,6 +785,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v47();
   await v48();
   await v49();
+  await v50();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1819,6 +1821,51 @@ const v49 = async () => {
       "updatedAt" timestamp NOT NULL DEFAULT now(),
       PRIMARY KEY ("userId", "chiave")
     )
+  `);
+};
+
+// ──────────────────────────────────────────────────────────────────────────────
+// v50 (9/8) — I MESI SPESI. Perche' un premio si incassa UNA VOLTA SOLA.
+//
+// ── PERCHE' UNA TABELLA NUOVA E NON UN QUARTO FATTO IN `premio_evento` ──
+// Perche' `premio_evento` e' il registro **degli inviti**: ogni riga appartiene
+// a un `usoId`, e lo stato di un invito e' il suo ultimo fatto
+// (`statoDiUnInvito`). Una spesa non appartiene a nessun invito — si spende un
+// saldo, che viene anche dalle segnalazioni beta — e scriverla li' dentro
+// avrebbe un effetto **rovesciato**: l'ultimo fatto di quell'invito diventerebbe
+// `speso`, quindi `ePagante` risponderebbe no, quindi il mese maturato
+// sparirebbe. Spendere un mese ne cancellerebbe uno.
+//
+// ── E' APPEND-ONLY COME L'ALTRO, PER LA STESSA RAGIONE ──
+// Nessuna colonna «saldo» da decrementare. Una riga per spesa avvenuta, mai
+// modificata: quando qualcuno contesta il proprio conteggio — «avevo tre mesi e
+// me ne trovo uno» — c'e' da leggere **quando** e **su quale abbonamento** sono
+// finiti gli altri due. «Fidati del numero» non e' una risposta.
+//
+// ⚠️ L'INDICE UNICO SU `riferimento` E' LA PARTE CHE VALE SOLDI. Stripe
+// riconsegna gli eventi, e una riconsegna che scrive una seconda riga
+// raddoppierebbe la spesa — cioe' toglierebbe a qualcuno dei mesi che ha.
+// L'`INSERT ... ON CONFLICT DO NOTHING` da solo non basterebbe: senza un indice
+// non c'e' nessun conflitto da rilevare. Il riferimento e' l'id
+// dell'abbonamento Stripe, che e' uno per abbonamento — quindi un
+// riabbonamento, che e' una spesa nuova e legittima, passa.
+// ──────────────────────────────────────────────────────────────────────────────
+const v50 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "premio_speso" (
+      "seq" bigserial PRIMARY KEY,
+      "userId" text NOT NULL,
+      "mesi" integer NOT NULL,
+      "riferimento" text NOT NULL,
+      "at" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "premio_speso_riferimento"
+      ON "premio_speso" ("riferimento")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "premio_speso_utente" ON "premio_speso" ("userId")
   `);
 };
 

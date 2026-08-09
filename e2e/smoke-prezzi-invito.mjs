@@ -172,6 +172,22 @@ try {
     "e si dice anche cosa resta gratis: è la differenza vera da Canva",
   );
 
+  // ── ⚠️ IL PASSAPAROLA NON PROMETTE UNO SCONTO CHE NON ESISTE (9/8) ──
+  // «Chi lo usa parte con uno sconto» era **mezza falsa**, su una pagina che
+  // vende: nel codice funziona solo la metà che premia chi invita: chi usa il
+  // codice non riceve niente. Quanto dargli è una decisione, non un lavoro —
+  // finché non c'è quel numero, la pagina dice quello che succede davvero.
+  // Si misura sul testo RESO, perché è quello che legge chi compra.
+  const pagina = (await pg.locator("main").innerText()).replace(/\s+/g, " ");
+  check(
+    !/parte con uno sconto/i.test(pagina),
+    "il passaparola non promette uno sconto a chi usa il codice",
+  );
+  check(
+    /un mese di Pro gratis/i.test(pagina) && /prima mensilit./i.test(pagina),
+    "e dice quello che succede davvero: un mese a chi invita, alla prima mensilità incassata",
+  );
+
   // ── la pagina è indicizzabile e sta nella sitemap ──
   const canonical = await pg.getAttribute('link[rel="canonical"]', "href");
   check(

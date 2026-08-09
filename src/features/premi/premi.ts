@@ -68,9 +68,52 @@ export const prossimoScalino = (
 export const mesiInviti = (invitiPaganti: number): number =>
   Math.min(TETTO_MESI_INVITI, Math.max(0, Math.floor(invitiPaganti)) * MESI_PER_INVITO);
 
-/** Il totale dovuto a una persona. I due programmi si sommano fra loro. */
+/** Il totale **maturato** da una persona. I due programmi si sommano fra loro. */
 export const mesiTotali = (invitiPaganti: number, segnalazioniAccettate: number): number =>
   mesiInviti(invitiPaganti) + mesiBeta(segnalazioniAccettate);
+
+/**
+ * ── ⚠️ QUELLO CHE HAI MATURATO NON E' QUELLO CHE PUOI SPENDERE (9/8) ────────
+ * `mesiTotali` conta i **meriti**, e un merito non si consuma: chi ha portato
+ * tre amici li ha portati per sempre. Ma i mesi si spendono, e fino al 9/8
+ * nessuno lo scriveva da nessuna parte — il conto ripartiva ogni volta dal
+ * totale maturato.
+ *
+ * **Che cosa succedeva.** Tre mesi maturati diventano un buono da tre mesi alla
+ * prima cassa. Chi disdice e riapre un abbonamento sei mesi dopo passa di
+ * nuovo da qui, `mesiTotali` risponde ancora tre, e Stripe riceve **un secondo
+ * buono da tre mesi**. E cosi' a ogni giro: un abbonamento gratis a tempo
+ * indeterminato, senza fare niente di irregolare — solo disdire e riabbonarsi.
+ * Il tetto di dodici mesi non lo ferma, perche' e' un tetto sul saldo, non sul
+ * totale incassato.
+ *
+ * ⚠️ **`Math.max(0, …)` non e' prudenza generica**: il saldo puo' diventare
+ * negativo per davvero. Un rimborso scrive `annullato` sull'invito e **toglie
+ * un mese gia' maturato**, ma il mese speso resta speso — il buono e' stato
+ * usato. Chi aveva 3 maturati e 3 spesi, dopo un rimborso ha 2 maturati e 3
+ * spesi: il saldo giusto e' zero, non meno uno.
+ *
+ * ⚠️ **E su un numero che non torna si risponde ZERO, non «tutto».** Questa
+ * riga e' scritta al contrario di come viene istintivo: altrove in questo file
+ * un valore assurdo viene ignorato — `mesiInviti(-5)` fa 0 — perche' li' lo
+ * scarto e' a favore di chi legge. Qui no. `mesiSpesi` che arriva `NaN`
+ * vorrebbe dire «non so quanto hai gia' incassato», e ignorarlo rimetterebbe in
+ * piedi esattamente il difetto che questa funzione chiude: saldo pieno, secondo
+ * buono, abbonamento gratis. Non dare il buono **non brucia niente** — il
+ * merito resta scritto nel registro e si applica alla cassa dopo; darlo due
+ * volte sono soldi che non tornano indietro. Fra i due sbagli si sceglie quello
+ * reversibile. (Oggi `contaSpesi` non puo' produrre un numero simile: risponde
+ * 0 anche quando la tabella non c'e'. Questa e' la rete sotto, per il giorno in
+ * cui qualcuno chiamera' la funzione da un altro posto.)
+ */
+export const mesiDisponibili = (
+  invitiPaganti: number,
+  segnalazioniAccettate: number,
+  mesiSpesi: number,
+): number => {
+  if (!Number.isFinite(mesiSpesi) || mesiSpesi < 0) return 0;
+  return Math.max(0, mesiTotali(invitiPaganti, segnalazioniAccettate) - Math.floor(mesiSpesi));
+};
 
 // ═══ IL CODICE ════════════════════════════════════════════════════════════
 

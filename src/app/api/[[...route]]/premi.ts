@@ -14,6 +14,7 @@ import { zValidator } from "@hono/zod-validator";
 import {
   MOTIVO_INVITO,
   mesiBeta,
+  mesiDisponibili,
   mesiInviti,
   mesiTotali,
   normalizzaCodice,
@@ -69,6 +70,18 @@ const app = new Hono()
         mesiInviti: mesiInviti(stato.invitatiPaganti),
         mesiBeta: mesiBeta(stato.segnalazioniAccettate),
         mesiTotali: mesiTotali(stato.invitatiPaganti, stato.segnalazioniAccettate),
+        // ── ⚠️ E SI MANDA ANCHE QUELLO CHE RESTA (9/8) ─────────────────────
+        // `mesiTotali` e' quanto hai **meritato**, e non cala mai: e' la storia
+        // di quello che hai fatto. Ma dopo che un buono e' stato incassato la
+        // pagina non deve piu' promettere quei mesi — chi legge «hai 3 mesi» e
+        // alla cassa non vede nessuno sconto pensa che glieli abbiamo tolti.
+        // Il saldo e' l'unico numero che risponde alla domanda vera: quanto
+        // posso spendere adesso.
+        mesiDisponibili: mesiDisponibili(
+          stato.invitatiPaganti,
+          stato.segnalazioniAccettate,
+          stato.mesiSpesi,
+        ),
         prossimo: prossimoScalino(stato.segnalazioniAccettate),
       },
     });

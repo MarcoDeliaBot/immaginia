@@ -133,12 +133,36 @@ const contaPaganti = async (codice: string): Promise<number> => {
   }
 };
 
+/**
+ * Quanti mesi questa persona ha **gia' incassato** in buoni.
+ *
+ * ⚠️ Zero anche quando la tabella non c'e' (v50 non ancora eseguita), e qui il
+ * ripiego e' dalla parte giusta: rispondere zero vuol dire «non risulta che tu
+ * abbia speso niente», cioe' il saldo pieno. Sbagliare al contrario —
+ * inventare una spesa — toglierebbe a delle persone dei mesi che hanno.
+ * Nella finestra fra il deploy e il pulsante «Esegui la migrazione» nessuno ha
+ * ancora speso niente, perche' e' questo stesso codice a scrivere le righe.
+ */
+const contaSpesi = async (userId: string): Promise<number> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT COALESCE(SUM("mesi"), 0)::int AS "n"
+      FROM "premio_speso" WHERE "userId" = ${userId}
+    `);
+    return Number(rowsOf(r)[0]?.n ?? 0);
+  } catch {
+    return 0;
+  }
+};
+
 export interface StatoPremi {
   codice: string | null;
   invitati: number;
   invitatiPaganti: number;
   segnalazioniAccettate: number;
   haUsatoUnCodice: boolean;
+  /** Mesi gia' trasformati in buoni. Si sottraggono dal maturato. */
+  mesiSpesi: number;
 }
 
 export const statoPremi = async (userId: string): Promise<StatoPremi> => {
@@ -148,6 +172,7 @@ export const statoPremi = async (userId: string): Promise<StatoPremi> => {
     invitatiPaganti: 0,
     segnalazioniAccettate: 0,
     haUsatoUnCodice: false,
+    mesiSpesi: 0,
   };
   try {
     const codice = await codicePersonale(userId);
@@ -181,6 +206,7 @@ export const statoPremi = async (userId: string): Promise<StatoPremi> => {
       invitatiPaganti: paganti,
       segnalazioniAccettate: accettate,
       haUsatoUnCodice: rowsOf(mio).length > 0,
+      mesiSpesi: await contaSpesi(userId),
     };
   } catch {
     return vuoto;
@@ -228,6 +254,41 @@ export const segnaPagato = async (userId: string): Promise<void> => {
   try {
     const usoId = await usoDi(userId);
     if (usoId) await scriviFatto(usoId, "pagato");
+  } catch {}
+};
+
+/**
+ * Segna che dei mesi maturati sono stati **incassati** (9/8).
+ *
+ * La chiama il webhook quando l'abbonamento nasce davvero, non la cassa quando
+ * il buono viene creato: e' la stessa scelta gia' fatta due volte in questo
+ * prodotto — il posto fra i primi 500 e il premio per l'invito si assegnano al
+ * pagamento, non al carrello. Un carrello abbandonato non deve bruciare i mesi
+ * di nessuno, e chi apre la cassa e ci ripensa deve ritrovare il suo saldo.
+ *
+ * ⚠️ **Non torna un esito, e non deve.** Chi la chiama sta gia' dentro un
+ * pagamento incassato: se la scrittura fallisce, la cosa giusta e' che
+ * l'abbonamento resti e che noi abbiamo regalato un mese in piu'. Il baratto
+ * opposto — far cadere il webhook, che Stripe ritenta, che rifa l'INSERT
+ * dell'abbonamento — costa una riga doppia in una tabella che conta i posti
+ * promozionali.
+ *
+ * `mesi` si scarta se non e' un intero positivo: un buono da zero mesi non
+ * esiste, e una riga da zero mesi confonderebbe soltanto chi legge il registro.
+ */
+export const segnaSpeso = async (
+  userId: string,
+  mesi: number,
+  riferimento: string,
+): Promise<void> => {
+  if (!Number.isFinite(mesi) || Math.floor(mesi) < 1) return;
+  if (!riferimento) return;
+  try {
+    await db.execute(sql`
+      INSERT INTO "premio_speso" ("userId", "mesi", "riferimento")
+      VALUES (${userId}, ${Math.floor(mesi)}, ${riferimento})
+      ON CONFLICT ("riferimento") DO NOTHING
+    `);
   } catch {}
 };
 
