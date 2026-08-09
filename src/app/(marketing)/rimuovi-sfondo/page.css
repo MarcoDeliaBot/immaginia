@@ -25,11 +25,9 @@
   .dropzone h2 { font-size: 26px; margin-bottom: 8px; }
   .dropzone p { color: var(--muted); margin: 0 0 22px; }
   .dz-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .dz-foot { margin-top: 20px; font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); letter-spacing: .02em; }
-  .samples { margin-top: 26px; display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
-  .samples span { font-size: 12.5px; color: var(--muted); }
-  .sample { width: 46px; height: 46px; border-radius: 10px; cursor: pointer; box-shadow: var(--shadow-1); border: 2px solid transparent; transition: border-color .14s, transform .14s; }
-  .sample:hover { border-color: var(--magia); transform: translateY(-2px); }
+  .dz-foot { margin-top: 20px; font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); letter-spacing: .02em; max-width: 56ch; margin-inline: auto; line-height: 1.6; }
+  /* Le tre «foto di esempio» erano tre quadrati di gradiente che aprivano il
+     risultato finto: sono uscite con la finta (9/8). */
 
   /* ── processing ── */
   .processing { display: none; text-align: center; padding: 60px 20px; }
@@ -50,17 +48,17 @@
     background: repeating-conic-gradient(#EDE9F4 0% 25%, #fff 0% 50%) 50%/26px 26px;
   }
   .cmp-layer { position: absolute; inset: 0; }
-  .scene { background: linear-gradient(135deg,#4C5C8A 0%, #8A6A9A 50%, #C08A6A 100%); }
-  .scene::after { content:''; position:absolute; inset:0; background:
-      radial-gradient(30% 40% at 20% 30%, rgba(255,255,255,.25), transparent 60%),
-      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 20px, transparent 20px 42px); }
-  /* soggetto: busto stilizzato */
-  .subject { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 42%; height: 92%; }
-  .subject .head { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #F0C9A0, #C98A5A 78%); }
-  .subject .body { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; height: 62%; border-radius: 46% 46% 0 0 / 62% 62% 0 0; background: linear-gradient(160deg,#7C3AED,#4C1D95); }
-  .subject .collar { position: absolute; left: 50%; bottom: 46%; transform: translateX(-50%); width: 30%; height: 10%; background: #FFB13D; border-radius: 0 0 40% 40%; }
+  /* Le due immagini VERE. `contain` perche' una foto ritagliata mentirebbe sul
+     risultato: chi confronta deve vedere lo stesso inquadramento nelle due
+     meta'. Il fondo bianco sta solo sotto il «prima»: la scacchiera dietro
+     serve a far vedere la trasparenza del «dopo», e sotto la foto originale
+     racconterebbe una trasparenza che non c'e'. */
+  .cmp-layer img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  /* Il soggetto DISEGNATO IN CSS — testa, busto e colletto — era il risultato
+     finto della pagina-prototipo: e' uscito insieme allo script che lo mostrava
+     (9/8). Adesso qui ci sono i pixel veri di chi usa la pagina. */
   .cmp-after { clip-path: inset(0 0 0 50%); }
-  .cmp-before { clip-path: inset(0 50% 0 0); }
+  .cmp-before { clip-path: inset(0 50% 0 0); background: #fff; }
   .cmp-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(26,21,51,.15); z-index: 5; cursor: ew-resize; }
   .cmp-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-2); display: grid; place-items: center; color: var(--magia); }
   .cmp-knob svg { width: 20px; height: 20px; }
@@ -87,4 +85,4 @@
   .faq .plus { flex: none; width: 22px; height: 22px; color: var(--magia); transition: transform .2s; }
   .faq p { color: var(--muted); margin: 12px 0 0; font-size: 15px; }
 
-  @media (max-width: 780px){ .steps { grid-template-columns: 1fr; } .subject { width: 60%; } }
+  @media (max-width: 780px){ .steps { grid-template-columns: 1fr; } }

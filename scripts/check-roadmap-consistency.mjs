@@ -1180,6 +1180,119 @@ check(
   Boolean(DATA_ROADMAP) && publicPage.includes(`const UPDATED_AT = "${DATA_ROADMAP}"`),
   `la roadmap pubblica dichiara la stessa data di ROADMAP.md (${DATA_ROADMAP})`,
 );
+
+// ═══════════════════════════════════════════════════════════════════════════
+// IL DIARIO: DUE NUMERI UGUALI NELLO STESSO GIORNO, E UNA DATA FERMA (9/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL PRIMO DIFETTO: OTTO COLLISIONI ──
+// L'8 agosto due sessioni hanno lavorato sullo stesso clone e hanno numerato i
+// blocchi **in parallelo**: sette coppie con lo stesso numero in un giorno solo,
+// piu' una il 7/8. «Il sedicesimo blocco» smetteva di indicare qualcosa.
+// ⚠️ E la riparazione ha rivelato una cosa che vale piu' della riparazione: la
+// posizione nel file NON e' l'ordine vero. Ogni sessione inserisce sopra il
+// PROPRIO blocco precedente, non in cima al file, quindi le due colonne si
+// intrecciano — misurato: «la schermata di consenso» (commit delle 23:15) sta
+// PIU' IN BASSO di un blocco delle 23:07. I numeri sono stati rifatti sull'ora
+// del commit letta da git, non sulla posizione: era l'unica misura disponibile.
+//
+// ── PERCHE' IL CONTROLLO E' SUL GIORNO E NON SULLA SEQUENZA ──
+// Pretendere «primo, secondo, terzo senza salti» obbligherebbe a rinumerare
+// tutto il giorno ogni volta che una sessione ne inserisce uno: due sessioni si
+// romperebbero a vicenda il gate. L'unicita' invece regge il parallelismo —
+// basta che chi scrive guardi che il numero non sia gia' preso.
+const BLOCCHI_DIARIO = [
+  ...continua.matchAll(/^## (\d{1,2} [a-zà-ù]+ \d{4})[^(\n]*\(([a-zà-ù]+) blocco/gm),
+];
+const CHIAVI_BLOCCHI = BLOCCHI_DIARIO.map((m) => `${m[1]} · ${m[2]}`);
+const blocchiDoppi = [
+  ...new Set(CHIAVI_BLOCCHI.filter((k, i) => CHIAVI_BLOCCHI.indexOf(k) !== i)),
+];
+check(
+  BLOCCHI_DIARIO.length > 0 && blocchiDoppi.length === 0,
+  `nessun giorno di CONTINUA.md ha due blocchi con lo stesso numero (doppi: ${blocchiDoppi.join(" | ") || "nessuno"})`,
+);
+
+// ── IL SECONDO DIFETTO: LA DATA IN CIMA ERA FERMA DI SEI GIORNI ──
+// `CONTINUA.md` diceva «Aggiornato: 3 agosto» sopra venti blocchi piu' recenti,
+// e la stessa data era stampata sulla **roadmap pubblica**. Il controllo che
+// c'era legava la data alla VERSIONE — ma dal 3/8 le consegne escono senza
+// numero di release, quindi la versione non si muove piu' e legarcisi non
+// misurava niente. La data ora si lega al **blocco piu' recente del diario**,
+// che e' l'unica cosa che si muove per forza a ogni consegna.
+// ⚠️ Si prende il massimo, non la prima riga: per il difetto qui sopra il
+// blocco in cima al file non e' sempre il piu' recente.
+const MESI_IT = [
+  "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+  "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
+];
+const DATE_DIARIO = [...continua.matchAll(/^## (\d{1,2}) ([a-zà-ù]+) (\d{4})/gm)]
+  .map((m) => ({
+    testo: `${Number(m[1])} ${m[2]} ${m[3]}`,
+    ordine: Number(m[3]) * 10000 + (MESI_IT.indexOf(m[2]) + 1) * 100 + Number(m[1]),
+    mese: MESI_IT.indexOf(m[2]),
+  }))
+  .filter((d) => d.mese >= 0);
+const BLOCCO_PIU_RECENTE = DATE_DIARIO.reduce(
+  (a, b) => (b.ordine > a.ordine ? b : a),
+  DATE_DIARIO[0] ?? { testo: "", ordine: 0 },
+);
+const DATA_CONTINUA = continua.match(/^> Aggiornato: \*\*([^*]+)\*\*/m)?.[1]?.trim();
+check(
+  Boolean(DATA_CONTINUA) && DATA_CONTINUA === BLOCCO_PIU_RECENTE.testo,
+  `CONTINUA.md dichiara la data del suo blocco piu' recente (dice: ${DATA_CONTINUA ?? "niente"}, il blocco piu' recente e' del ${BLOCCO_PIU_RECENTE.testo || "nessuno"})`,
+);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// /rimuovi-sfondo NON PUO' TORNARE A ESSERE UNA FINTA (9/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// La pagina era un PROTOTIPO spedito in produzione: `toResult()` aspettava 1,7
+// secondi e scopriva un risultato disegnato in CSS, il pulsante di download
+// cambiava etichetta senza scaricare niente, e la zona di rilascio dichiarava
+// «fino a 40 MB» contro un limite vero di 16. Pubblica, nella sitemap, e nessun
+// controllo la guardava: l'audit SEO legge la sitemap e verifica i METADATI —
+// vedeva una pagina perfetta perche' guardava le cose giuste sul piano
+// sbagliato.
+//
+// ── COSA GUARDANO QUESTI CONTROLLI ──
+// Non che la pagina «funzioni» (quello lo prova `smoke-rimuovi-sfondo` in
+// browser), ma che non possa tornare a MENTIRE: niente file HTML iniettato,
+// nessun numero scritto a mano, il download che e' un file vero, e il motore
+// caricato con `import()` — perche' uno statico rimetterebbe transformers.js
+// nel pacchetto di una pagina di marketing.
+const pagRs = read("src/app/(marketing)/rimuovi-sfondo/page.tsx");
+const strumentoRs = read("src/app/(marketing)/rimuovi-sfondo/strumento-sfondo.tsx");
+check(
+  !existsSync(resolve(root, "src/app/(marketing)/rimuovi-sfondo/_rs.html")) &&
+    !/toResult|dangerouslySetInnerHTML=\{\{ __html: html/.test(pagRs),
+  "/rimuovi-sfondo non ha piu' il prototipo iniettato ne' il risultato simulato",
+);
+check(
+  /import\("@\/lib\/remove-bg"\)/.test(strumentoRs) &&
+    !/^import .*from "@\/lib\/remove-bg"/m.test(strumentoRs),
+  "il motore di scontorno arriva con import() e non nel pacchetto della pagina",
+);
+// Il download e' un `<a download>`: un pulsante che cambia etichetta puo'
+// fingere, un file scritto dal browser no.
+check(
+  /href=\{dopo\}[\s\S]{0,80}download="/.test(strumentoRs),
+  "il download di /rimuovi-sfondo e' un file vero, non un'etichetta che cambia",
+);
+// I due numeri della pagina sono DERIVATI: il limite dalla costante degli
+// upload, il peso del modello dalla tabella che ne verifica l'impronta.
+check(
+  /MAX_UPLOAD_MB/.test(pagRs) && /VERIFIED_MODELS\[/.test(pagRs) && !/40 MB/.test(pagRs),
+  "il limite e il peso del modello si derivano dal codice, non sono scritti a mano",
+);
+// E la prova in browser esiste ed e' registrata: una suite che non gira non
+// fallisce (e' la ragione per cui `e2e/suite-groups.mjs` esiste).
+check(
+  existsSync(resolve(root, "e2e/smoke-rimuovi-sfondo.mjs")) &&
+    read("package.json").includes("e2e/smoke-rimuovi-sfondo.mjs"),
+  "la prova in browser di /rimuovi-sfondo esiste ed e' in package.json",
+);
 // ── LA PROVA DEL CARICAMENTO NON PUO' TORNARE AD ASPETTARE UNA PAROLA ───────
 // Il 29/7 il ramo principale era rosso per un'ora intera: la prova
 // cercava «riprova» per dieci secondi e «again» solo dopo. Su CI, che parla
