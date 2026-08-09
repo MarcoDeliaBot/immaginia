@@ -34,8 +34,8 @@ export const UPDATED_EN = "Last updated: 20 July 2026";
 // ⚠️ I Termini hanno la LORO data. Fino all’8/8 usavano quella della
 // Privacy, quindi riscrivere il contratto avrebbe fatto dichiarare
 // all’informativa una revisione che non c’e’ stata.
-export const TERMS_UPDATED_IT = "Ultimo aggiornamento: 8 agosto 2026";
-export const TERMS_UPDATED_EN = "Last updated: 8 August 2026";
+export const TERMS_UPDATED_IT = "Ultimo aggiornamento: 9 agosto 2026";
+export const TERMS_UPDATED_EN = "Last updated: 9 August 2026";
 
 export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
   privacy: {
@@ -390,15 +390,64 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "20. Reclami e controversie",
+          h: "20. I messaggi diretti",
+          p: [
+            "Puoi scrivere in privato solo alle persone con cui hai un'amicizia accettata da entrambe le parti: seguire qualcuno non basta. Un messaggio può essere lungo fino a 1.000 caratteri, e se ne possono inviare al massimo 20 al minuto.",
+            "Non leggiamo i tuoi messaggi. Non li controlliamo prima dell'invio, non li analizziamo e non usiamo filtri automatici sul loro contenuto. Accediamo al testo di una conversazione solo in tre casi: se ci arriva una segnalazione, e allora guardiamo soltanto la conversazione segnalata; se ce lo ordina un'autorità; e se veniamo a sapere di qualcosa che fa sospettare un reato che mette in pericolo la vita o la sicurezza di una persona, nel qual caso lo comunichiamo alle autorità.",
+            "Registriamo che un messaggio è stato mandato, a chi e quando, perché serve a far funzionare il servizio e a difenderci da chi ne abusa. Non registriamo il testo.",
+            "Nei messaggi diretti valgono le stesse regole di comportamento del resto del servizio, e in più queste: niente molestie, minacce, insistenza dopo un rifiuto, invio di contenuti sessuali non richiesti, pubblicità non richiesta e invii massivi. Se qualcuno le viola, i provvedimenti sono graduati — prima un avviso, poi la limitazione della funzione, poi la sospensione, e la chiusura dell'account solo nei casi gravi o ripetuti. Quando prendiamo un provvedimento ti diciamo che cosa è successo, su quale regola ci basiamo, se abbiamo usato strumenti automatici e come puoi rispondere.",
+            "Per segnalare un messaggio scrivi a info@immaginia.com indicando il nome utente della persona e che cosa è successo. Ti confermiamo di aver ricevuto la segnalazione e ti diciamo che cosa abbiamo deciso, senza ritardi ingiustificati. Se la segnalazione riguarda una conversazione, conserviamo quella conversazione per il tempo necessario a decidere anche se nel frattempo qualcuno la chiude.",
+            "Puoi difenderti da solo, e in molti casi è la via più rapida: bloccare una persona chiude la conversazione — l'amicizia e il collegamento si sciolgono nei due sensi — e silenziarla ti toglie le notifiche.",
+            "I messaggi non si cancellano: una volta inviato, un messaggio resta nella conversazione di entrambi. Lo diciamo perché è un limite vero del servizio e non una svista, e perché è la ragione per cui conviene pensarci prima di scrivere. Aprendo una conversazione i messaggi che hai ricevuto risultano letti, e non c'è modo di disattivare questa conferma.",
+          ],
+        },
+        {
+          h: "21. I progetti condivisi",
+          p: [
+            "Un progetto appartiene a chi l'ha creato. Invitare qualcuno non trasferisce la proprietà, e oggi non esiste un modo di trasferirla: se ti serve, scrivici.",
+            "I ruoli sono quattro. Il proprietario può tutto, compreso invitare, cambiare i ruoli e rimuovere. L'approvatore vede, commenta e approva. Il redattore vede, commenta e manda in revisione. Il commentatore vede e commenta. Solo il proprietario e l'approvatore possono far entrare o uscire un lavoro dagli stati «approvato» e «pubblicato».",
+            "⚠️ Oggi questi ruoli governano la bacheca e il flusso di revisione, non l'accesso al file: chi è stato invitato vede la scheda del progetto sulla bacheca condivisa e la può spostare di colonna, ma non apre, non modifica e non esporta il disegno. Lo scriviamo perché la parola «redattore» lascerebbe intendere il contrario.",
+            "Quello che carichi resta tuo: non ne acquisiamo la titolarità. Conferendo un contenuto in un progetto condiviso concedi agli altri membri, e a chi possiede il progetto, il diritto gratuito e non esclusivo di usarlo, modificarlo ed esportarlo nell'ambito di quel progetto. Per ciò che hai già conferito questo diritto resta anche dopo che sei uscito dal progetto: altrimenti bastarebbe andarsene per rendere inutilizzabile il lavoro fatto insieme. I diritti morali d'autore restano tuoi e non si possono cedere.",
+            "L'invito a chi ha già un account lo aggiunge subito, senza che debba accettare. L'invito a chi non ha un account è un link legato al suo indirizzo email, che vale 7 giorni: in quei giorni il link funziona anche se nel frattempo hai rimosso quella persona dal progetto, quindi trattalo come una chiave e non pubblicarlo.",
+            "Chi possiede il progetto risponde verso di noi dell'uso che ne fanno le persone a cui ha dato accesso. Le controversie fra i membri su chi ha fatto che cosa sono fra loro: non facciamo da arbitri e non decidiamo a chi spetta un lavoro.",
+            "Se acquisti per un'impresa o come professionista e nei progetti finiscono dati personali di altre persone — foto di clienti, elenchi, anagrafiche — quei dati li trattiamo per tuo conto: scrivici e sottoscriviamo l'accordo previsto dall'articolo 28 del Regolamento europeo sulla protezione dei dati. Chi acquista come consumatore non ne ha bisogno.",
+          ],
+        },
+        {
+          h: "22. Gli attestati",
+          p: [
+            "Quando raggiungi un traguardo sulla piattaforma puoi ottenere un attestato: una pagina con un indirizzo suo, che chiunque abbia il link può aprire e verificare senza entrare nel servizio.",
+            "Un attestato dice una cosa sola: che un fatto verificabile è avvenuto su Immaginia, e quando. Non è un titolo di studio, non è una qualifica professionale, non è un'abilitazione e non è una certificazione rilasciata da un organismo accreditato. Non vale come punteggio, non dà sconti e non sblocca funzioni.",
+            "Gli attestati compaiono sul tuo profilo pubblico se hai scelto un nome utente pubblico: è quella scelta a renderli visibili. Se non vuoi che siano pubblici, togli il nome utente pubblico dalle impostazioni oppure scrivici, e li togliamo.",
+            "La pagina di un attestato è pubblica: chi ha il link la vede, e può condividerla. Quando un attestato viene tolto, la pagina smette di comparire sul profilo — ma copie, cache e archivi di terzi possono restare per un certo tempo, e su quelli non abbiamo controllo.",
+            "Un attestato lo togliamo solo per un motivo preciso: se il dato su cui si basa non era vero, se il traguardo è stato raggiunto aggirando il meccanismo, se abbiamo sbagliato un conteggio, o se hai violato le regole d'uso. Te lo diciamo prima e puoi rispondere.",
+            "⚠️ Un attestato già emesso resta verificabile con il suo link anche se i numeri su cui si basava cambiano: i traguardi si contano su dati vivi, e un dato può scendere se cancelli progetti o smetti di pubblicare. Quello che l'attestato dice è che quel traguardo era stato raggiunto, non che lo sia ancora oggi.",
+          ],
+        },
+        {
+          h: "23. Sconti per inviti e segnalazioni",
+          p: [
+            "Chi porta altre persone su Immaginia, e chi ci aiuta a trovare i difetti durante la beta, riceve una riduzione del proprio canone: dei mesi di abbonamento Pro non fatturati. Non è un premio e non è un concorso a premi: non dipende dalla sorte e non lo decidiamo a nostra discrezione. È uno sconto sul prezzo che paghi tu, e queste sono le regole complete.",
+            "Inviti: ricevi 1 mese per ogni persona che si iscrive con il tuo codice e si abbona davvero, fino a un massimo di 12 mesi in tutto — non all'anno, in tutto. Il mese matura nel momento in cui quella persona effettua il primo pagamento riuscito, non quando si iscrive.",
+            "Segnalazioni della beta: 2 segnalazioni accolte danno 3 mesi, 5 segnalazioni accolte ne danno 12. È una scala a scalini e non si somma: chi arriva a cinque ha 12 mesi in tutto, non 15. Una segnalazione è accolta quando descrive un malfunzionamento che riusciamo a riprodurre seguendo i passi che ci hai indicato, non è già stata segnalata da altri né già nota, e riguarda una funzione pubblicata del servizio. Sono condizioni verificabili, non un giudizio: se non accogliamo una segnalazione ti diciamo quale delle tre condizioni manca.",
+            "I mesi si sommano fra i due programmi, fino a un massimo complessivo di 24. Non scadono. Non si convertono in denaro, non si cedono ad altri e non si usano più di una volta.",
+            "Come si usano: i mesi maturati si applicano da soli quando apri un abbonamento mensile, come sconto del 100% per quel numero di mesi. Sul piano annuale non si applicano, e al loro posto trovi il campo per un codice sconto: un abbonamento annuale è già un pagamento unico, e uno sconto in mesi lo renderebbe gratuito per un anno intero.",
+            "Quando lo sconto non spetta, o decade: se la persona che hai invitato esercita il diritto di recesso della sezione 11, ottiene un rimborso o disconosce l'addebito, il mese corrispondente non conta più. Non usiamo questa regola per altro.",
+            "Non vale come abuso una promozione fatta in buona fede; vale come abuso invitarsi da soli con un secondo account, creare account falsi o indirizzi email generati, mandare inviti non richiesti in massa, comprare iscrizioni, o portare persone che disdicono subito in modo sistematico. In quel caso i mesi non ancora utilizzati decadono: te lo diciamo per iscritto, con il motivo, e puoi rispondere.",
+            "Se cambiamo queste regole, le modifiche valgono solo per il futuro e con il preavviso della sezione 26: i mesi già maturati restano tuoi.",
+            "Se condividi il tuo codice in pubblico, dillo che è un invito da cui ricevi un vantaggio. E non leghiamo mai uno sconto alla pubblicazione di una recensione: le recensioni non si comprano.",
+          ],
+        },
+        {
+          h: "24. Reclami e controversie",
           p: [
             "Se qualcosa non va, i posti dove scrivere sono due: info@immaginia.com, oppure il centro assistenza dentro il prodotto, che tiene traccia della conversazione. Rispondiamo entro 5 giorni lavorativi e cerchiamo di risolvere direttamente.",
-            "Non aderiamo a un organismo di conciliazione: se vuoi rivolgerti a uno di quelli riconosciuti dal Ministero puoi farlo, ma noi non siamo obbligati a parteciparvi. Restano sempre aperte le vie ordinarie della sezione 21.",
+            "Non aderiamo a un organismo di conciliazione: se vuoi rivolgerti a uno di quelli riconosciuti dal Ministero puoi farlo, ma noi non siamo obbligati a parteciparvi. Restano sempre aperte le vie ordinarie della sezione 25.",
             "La piattaforma europea per la risoluzione delle controversie online non esiste più: è stata chiusa nel luglio 2025. Se trovi ancora quel collegamento su un altro sito, non porta da nessuna parte.",
           ],
         },
         {
-          h: "21. Legge applicabile e foro competente",
+          h: "25. Legge applicabile e foro competente",
           p: [
             "Questi Termini sono regolati dalla legge italiana.",
             "Se sei un consumatore residente in Italia, per le controversie decide il giudice del luogo dove abiti: è un tuo diritto e nessuna clausola può togliertelo. Vale anche al contrario — se dobbiamo agire noi contro di te, possiamo farlo solo lì.",
@@ -407,14 +456,14 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "22. Modifiche a questi Termini",
+          h: "26. Modifiche a questi Termini",
           p: [
             "Possiamo aggiornare questi Termini. Se la modifica ti riguarda in modo significativo te la comunichiamo per email almeno 30 giorni prima, e in quei 30 giorni puoi disdire senza costi se non la accetti.",
             "Per le correzioni che non cambiano i tuoi diritti — refusi, riferimenti, chiarimenti — aggiorniamo la data in alto e basta. La versione che vale per il tuo contratto è quella che ti abbiamo mandato con la conferma d’ordine, insieme agli aggiornamenti comunicati come sopra.",
           ],
         },
         {
-          h: "23. Contatti e dati societari",
+          h: "27. Contatti e dati societari",
           p: [
             "Per qualsiasi domanda: info@immaginia.com.",
             "Immaginia è un servizio di Web Agency S.r.l.s. (società a responsabilità limitata semplificata), società con socio unico, con sede legale in Via Roberto Lepetit 19, 00155 Roma. Partita IVA e Codice Fiscale 16018121000. Iscritta al Registro delle Imprese di Roma, REA RM-1629213. Capitale sociale 1.000,00 €, interamente versato. Codice Destinatario per la fatturazione elettronica (SDI): M5UXCR1.",
@@ -588,15 +637,64 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "20. Complaints and disputes",
+          h: "20. Direct messages",
+          p: [
+            "You can only send private messages to people with whom you have a friendship accepted by both sides: following someone is not enough. A message can be up to 1,000 characters long, and you can send at most 20 per minute.",
+            "We do not read your messages. We do not check them before they are sent, we do not analyse them and we do not run automated filters on their content. We access the text of a conversation in three cases only: if we receive a report, and then only the reported conversation; if an authority orders us to; and if we become aware of something suggesting an offence that threatens someone's life or safety, in which case we inform the authorities.",
+            "We record that a message was sent, to whom and when, because that is needed to run the service and to defend it from abuse. We do not record the text.",
+            "The same rules of conduct that apply elsewhere on the service apply to direct messages, and these as well: no harassment, no threats, no insisting after a refusal, no unsolicited sexual content, no unsolicited advertising and no bulk sending. Where someone breaks them, measures are graduated — first a warning, then limiting the feature, then suspension, and closing the account only in serious or repeated cases. When we take a measure we tell you what happened, which rule we are relying on, whether we used automated tools, and how you can reply.",
+            "To report a message, write to info@immaginia.com giving the person's username and what happened. We confirm that we received the report and tell you what we decided, without undue delay. Where a report concerns a conversation, we keep that conversation for as long as we need to decide, even if in the meantime someone closes it.",
+            "You can also protect yourself directly, and in many cases that is quicker: blocking someone closes the conversation — the friendship and the connection are undone both ways — and muting them stops the notifications.",
+            "Messages cannot be deleted: once sent, a message stays in the conversation for both of you. We say so because it is a real limit of the service and not an oversight, and because it is the reason it pays to think before writing. Opening a conversation marks the messages you received as read, and there is no way to turn that off.",
+          ],
+        },
+        {
+          h: "21. Shared projects",
+          p: [
+            "A project belongs to whoever created it. Inviting someone does not transfer ownership, and today there is no way to transfer it: if you need to, write to us.",
+            "There are four roles. The owner can do everything, including inviting, changing roles and removing people. The approver views, comments and approves. The editor views, comments and submits for review. The commenter views and comments. Only the owner and the approver can move work into or out of the «approved» and «published» states.",
+            "⚠️ Today these roles govern the board and the review flow, not access to the file: someone you invite sees the project card on the shared board and can move it between columns, but cannot open, edit or export the design. We say so because the word «editor» would suggest otherwise.",
+            "What you upload stays yours: we do not acquire ownership of it. By contributing content to a shared project you grant the other members, and the owner of the project, a free and non-exclusive right to use, modify and export it within that project. For what you have already contributed, that right remains even after you leave the project: otherwise leaving would be enough to make shared work unusable. Moral rights of authorship remain yours and cannot be transferred.",
+            "Inviting someone who already has an account adds them immediately, without their having to accept. Inviting someone who does not have an account creates a link tied to their email address that is valid for 7 days: during those days the link works even if you have removed that person from the project in the meantime, so treat it like a key and do not publish it.",
+            "Whoever owns the project is answerable to us for the use made by the people they gave access to. Disputes between members about who did what are between them: we do not arbitrate and we do not decide who a piece of work belongs to.",
+            "If you buy for a business or as a professional and personal data of other people ends up in your projects — client photos, lists, contact records — we process that data on your behalf: write to us and we will sign the agreement required by Article 28 of the European data protection Regulation. Consumers do not need one.",
+          ],
+        },
+        {
+          h: "22. Achievement records",
+          p: [
+            "When you reach a milestone on the platform you can obtain an achievement record: a page with its own address, which anyone holding the link can open and verify without signing in.",
+            "An achievement record says one thing only: that a verifiable fact happened on Immaginia, and when. It is not an educational qualification, not a professional qualification, not a licence, and not a certification issued by an accredited body. It carries no score, gives no discount and unlocks no features.",
+            "Achievement records appear on your public profile if you have chosen a public username: that choice is what makes them visible. If you do not want them public, remove the public username in your settings or write to us, and we will take them down.",
+            "The page of an achievement record is public: anyone with the link can see it and share it. When a record is withdrawn, the page stops appearing on the profile — but copies, caches and third-party archives may remain for some time, and those are outside our control.",
+            "We withdraw a record only for a specific reason: if the underlying data was not true, if the milestone was reached by circumventing the mechanism, if we made a counting error, or if you broke the rules of use. We tell you first and you can reply.",
+            "⚠️ A record already issued stays verifiable through its link even if the numbers behind it change: milestones are counted on live data, and a figure can go down if you delete projects or stop publishing. What the record says is that the milestone had been reached, not that it still is today.",
+          ],
+        },
+        {
+          h: "23. Discounts for invitations and reports",
+          p: [
+            "People who bring others to Immaginia, and people who help us find defects during the beta, receive a reduction of their own subscription fee: months of Pro that are not billed. It is not a prize and it is not a prize competition: it does not depend on chance and is not decided at our discretion. It is a discount on the price you pay, and these are the complete rules.",
+            "Invitations: you receive 1 month for each person who signs up with your code and actually subscribes, up to a maximum of 12 months in total — not per year, in total. The month accrues at the moment that person makes their first successful payment, not when they sign up.",
+            "Beta reports: 2 accepted reports give 3 months, 5 accepted reports give 12. It is a stepped scale and it does not add up: someone who reaches five has 12 months in total, not 15. A report is accepted when it describes a malfunction we can reproduce by following the steps you gave, has not already been reported by someone else nor is already known, and concerns a published feature of the service. These are verifiable conditions, not a judgement: if we do not accept a report we tell you which of the three conditions is missing.",
+            "Months from the two programmes add up, to a combined maximum of 24. They do not expire. They cannot be converted into money, cannot be transferred to anyone else, and cannot be used more than once.",
+            "How they are used: accrued months apply automatically when you open a monthly subscription, as a 100% discount for that number of months. They do not apply to the annual plan, where you will find the promotional-code field instead: an annual subscription is already a single payment, and a discount in months would make a whole year free.",
+            "When the discount is not due, or lapses: if the person you invited exercises the right of withdrawal in section 11, obtains a refund or disputes the charge, the corresponding month no longer counts. We do not use this rule for anything else.",
+            "Promoting the service in good faith is not abuse; what counts as abuse is inviting yourself with a second account, creating fake accounts or generated email addresses, sending unsolicited invitations in bulk, buying sign-ups, or bringing people who systematically cancel straight away. In that case months not yet used lapse: we tell you in writing, with the reason, and you can reply.",
+            "If we change these rules, the changes apply only for the future and with the notice period in section 26: months already accrued stay yours.",
+            "If you share your code publicly, say that it is an invitation you benefit from. And we never tie a discount to publishing a review: reviews are not bought.",
+          ],
+        },
+        {
+          h: "24. Complaints and disputes",
           p: [
             "If something is wrong, there are two places to write: info@immaginia.com, or the support centre inside the product, which keeps a record of the conversation. We reply within 5 working days and try to resolve it directly.",
-            "We do not subscribe to an alternative dispute resolution body: you are free to approach one of those recognised by the Italian Ministry, but we are not obliged to take part. The ordinary routes in section 21 always remain open.",
+            "We do not subscribe to an alternative dispute resolution body: you are free to approach one of those recognised by the Italian Ministry, but we are not obliged to take part. The ordinary routes in section 25 always remain open.",
             "The European online dispute resolution platform no longer exists: it was shut down in July 2025. If you still find that link on another site, it leads nowhere.",
           ],
         },
         {
-          h: "21. Governing law and jurisdiction",
+          h: "25. Governing law and jurisdiction",
           p: [
             "These Terms are governed by Italian law.",
             "If you are a consumer resident in Italy, disputes are decided by the court of the place where you live: that is your right and no clause can take it away. It works the other way round too — if we have to bring a claim against you, we can only do it there.",
@@ -605,14 +703,14 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "22. Changes to these Terms",
+          h: "26. Changes to these Terms",
           p: [
             "We may update these Terms. If a change affects you significantly we email you at least 30 days beforehand, and within those 30 days you may cancel at no cost if you do not accept it.",
             "For corrections that do not change your rights — typos, references, clarifications — we simply update the date at the top. The version that governs your contract is the one we sent you with the order confirmation, together with any updates notified as above.",
           ],
         },
         {
-          h: "23. Contact and company details",
+          h: "27. Contact and company details",
           p: [
             "For any question: info@immaginia.com.",
             "Immaginia is a service of Web Agency S.r.l.s. (a simplified Italian limited liability company) with a single shareholder, registered office at Via Roberto Lepetit 19, 00155 Rome, Italy. VAT and Tax Code 16018121000. Registered with the Rome Companies Register, REA RM-1629213. Share capital 1,000.00 €, fully paid up. Electronic invoicing recipient code (SDI): M5UXCR1.",

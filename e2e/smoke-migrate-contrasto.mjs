@@ -3,26 +3,34 @@ import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// IL RIQUADRO DELLA MIGRAZIONE SI LEGGE, IN TUTTI E DUE I TEMI (9/8)
+// I RIQUADRI COLORATI DELLA CONSOLE SI LEGGONO, E HANNO IL COLORE GIUSTO (9/8)
 //
 // ── PERCHE' ESISTE ──
-// Il 9/8 il riquadro ha guadagnato una riga di spiegazione — quella che dice
-// che il numero e' delle voci del codice PUBBLICATO, e che se non cambia dopo
-// un rilascio stai guardando la versione di prima. E' la riga che risponde alla
-// domanda «la migrazione ha funzionato?», quindi va letta davvero.
+// Il riquadro «Migrazione eseguita» aveva il fondo **ROSA** invece che verde, ed
+// era cosi' da giorni. `--adm-ok-soft` mescolava `in oklch`, che interpola la
+// TINTA: la superficie chiara e' bianca, e il bianco una tinta non ce l'ha —
+// vale 0. Verde (tinta 158) mescolato con 0 dava tinta 22. Misurato leggendo il
+// colore reso: `oklch(0.9272 0.0196 22.12)`. Corretto con `in oklab`, che
+// mescola in coordinate rettangolari e non ha nessuna tinta da interpolare.
 //
-// ⚠️ E il fondo del riquadro NON e' bianco: e' `--adm-ok-soft`, cioe' verde
-// tenue. Il grigio secondario (`--adm-muted`) ci finisce sotto il 4,5:1 in tutti
-// e due i temi — calcolato a mano prima di scrivere la riga, e misurato qui.
+// ⚠️ NESSUNO L'AVEVA VISTO perche' il colore si legge come stringa, e
+// `color-mix(in oklch, verde, bianco)` sembra giusto a chiunque lo rilegga.
+//
+// ── PERCHE' TUTTI E TRE, E NON SOLO IL VERDE ──
+// La correzione ha toccato tre token — esito, avviso, guasto — ma la prima
+// stesura di questa sonda ne guardava **uno**. Gli altri due erano corretti e
+// non sorvegliati: sarebbero tornati rosa in silenzio. Lo stesso pannello li
+// rende tutti e tre a seconda di come risponde il server, quindi non serve
+// inventare nessuno stato che nel prodotto non esiste: si cambia la risposta.
 //
 // ⚠️ IL CONTRASTO SI MISURA DIPINGENDO, NON LEGGENDO LA STRINGA. I token sono
-// in `oklch(...)`, e `getComputedStyle` li restituisce cosi': una sonda che li
-// interpreta come RGB da' numeri inventati (successo l'8/8: diceva 1,00 fra
-// testo e fondo). Qui i colori si dipingono su una tela e si leggono i pixel.
+// in `oklch(...)` e una sonda che li interpreta come RGB da' numeri inventati
+// (successo l'8/8: diceva 1,00 fra testo e fondo). E la sonda porta il suo
+// CONTROLLO POSITIVO: bianco su nero = 21,00, `#767676` su bianco = 4,54.
 //
-// ⚠️ E LA SONDA PORTA IL SUO CONTROLLO POSITIVO: bianco su nero deve dare
-// 21,00 e `#767676` su bianco 4,54. Senza, «tutto a posto» puo' voler dire
-// «la misura e' rotta» — ed e' successo.
+// ⚠️ E SI MISURA L'ELEMENTO RESO, non le variabili del tema. La prima stesura
+// leggeva i token da una pagina che il pannello **non conteneva**: sarebbe
+// rimasta verde con qualunque classe scritta nel componente.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const fallite = [];
@@ -32,66 +40,44 @@ const check = (ok, msg) => {
 };
 
 const browser = await chromium.launch();
-const pg = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const pg = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 
-try {
-  // ⚠️ SI INTERCETTA LA CHIAMATA E SI PREME IL PULSANTE PER DAVVERO. La prima
-  // stesura leggeva i token del tema (`--adm-muted`, `--adm-ok-soft`) da una
-  // pagina che il pannello **non conteneva**: sarebbe rimasta verde anche se il
-  // componente avesse scritto una classe qualunque. Misurava un'altra cosa.
-  // Adesso il riquadro di esito viene reso davvero, e i colori si leggono da
-  // `getComputedStyle` dell'elemento vero.
-  await pg.route("**/api/admin/migrate", (rotta) =>
-    rotta.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ ok: true, tables: ["consenso_ordine", "consenso_ordine.lingua"] }),
-    }),
-  );
+// I tre stati del pannello, e il colore che ognuno deve avere. La `tinta` dice
+// che cosa deve prevalere nei pixel del fondo: e' l'asserzione piu' stupida
+// possibile, ed e' esattamente quella che mancava mentre il verde usciva rosa.
+const STATI = [
+  {
+    nome: "riuscito",
+    risposta: { status: 200, body: { ok: true, tables: ["consenso_ordine", "preferenza_utente"] } },
+    accento: "--adm-ok",
+    descrizione: "verde",
+  },
+  {
+    nome: "serve la chiave",
+    risposta: { status: 401, body: { error: "Unauthorized" } },
+    accento: "--adm-amber",
+    descrizione: "ambra",
+  },
+  {
+    nome: "non riuscita",
+    risposta: { status: 500, body: { ok: false, error: "database non raggiungibile" } },
+    accento: "--adm-danger",
+    descrizione: "rosso",
+  },
+];
 
-  await pg.goto(`${BASE_URL}/dev/admin-ui`, {
-    waitUntil: "domcontentloaded",
-    timeout: 60_000,
-  });
-  await pg.waitForSelector('[data-testid="demo-migrazione"]', { timeout: 30_000 });
-  await pg.locator('[data-testid="demo-migrazione"] button').first().click();
-  await pg.waitForSelector('[data-testid="migrate-table-consenso_ordine.lingua"]', {
-    timeout: 20_000,
-  });
+let stato = STATI[0];
+await pg.route("**/api/admin/migrate", (rotta) =>
+  rotta.fulfill({
+    status: stato.risposta.status,
+    contentType: "application/json",
+    body: JSON.stringify(stato.risposta.body),
+  }),
+);
 
-  // La riga di spiegazione esiste e dice la cosa giusta: è quella che risponde
-  // a «la migrazione ha funzionato?» quando il numero non cambia.
-  const spiegazione = pg.locator('[data-testid="migrate-nota"]');
-  check((await spiegazione.count()) === 1, "il riquadro porta la riga che spiega il numero");
-  check(
-    /codice/i.test(await spiegazione.innerText()),
-    "e dice che il numero viene dal codice pubblicato",
-  );
-  const verdetto = await pg
-    .locator('[data-testid="demo-migrazione"]')
-    .innerText();
-  check(
-    /voci applicate/i.test(verdetto) && !/verificate/i.test(verdetto),
-    "il verdetto dice «applicate», non «verificate»",
-  );
-
-  // La sonda: due colori dipinti su una tela, letti come pixel, e la formula
-  // del contrasto WCAG sulla luminanza relativa.
-  //
-  // ⚠️ SI MISURANO TUTTI E DUE I TEMI. Il tema chiaro ridefinisce `--adm-fg` e
-  // `--adm-muted`, quindi un numero buono su uno non dice niente sull'altro —
-  // e nessuno guarda la console con tutti e due i temi nello stesso pomeriggio.
-  const misuraTema = () => pg.evaluate(() => {
-    const nota = document.querySelector('[data-testid="migrate-nota"]');
-    if (!nota) throw new Error("la riga di spiegazione non c'e': non c'e' niente da misurare");
-    const stile = getComputedStyle(nota);
-    // Il fondo colorato sta sul riquadro, non sul paragrafo: si risale finché
-    // non si trova qualcosa di dipinto, come fa l'occhio.
-    let dietro = nota.parentElement;
-    while (dietro && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(dietro).backgroundColor)) {
-      dietro = dietro.parentElement;
-    }
-    const sfondo = dietro ? getComputedStyle(dietro).backgroundColor : "#ffffff";
+/** Dipinge due colori su una tela e legge i pixel: niente stringhe. */
+const misura = () =>
+  pg.evaluate(() => {
     const tela = document.createElement("canvas");
     tela.width = tela.height = 1;
     const c = tela.getContext("2d", { willReadFrequently: true });
@@ -112,29 +98,70 @@ try {
       const [x, y] = [lum(pixel(a)), lum(pixel(b))].sort((p, q) => q - p);
       return (x + 0.05) / (y + 0.05);
     };
-    const verdetto = document.querySelector('[data-testid="migrate-verdetto"]');
+
+    // ⚠️ QUALE DEI TRE ACCENTI E' IL PIU' VICINO. La prima stesura guardava i
+    // canali a mano («il verde ha piu' verde che rosso»): funziona sul tema
+    // chiaro, dove la superficie e' bianca, e **fallisce sullo scuro**, dove la
+    // superficie e' viola e un 14% non basta a farla virare. La domanda giusta
+    // non e' «di che colore e'», e' «a quale dei tre assomiglia di piu'» — ed e'
+    // anche la domanda che avrebbe smascherato il fondo rosa, che assomigliava
+    // al rosso mentre diceva di essere verde.
+    // Si confronta la DIREZIONE della tinta rispetto alla superficie neutra:
+    // il fondo tenue meno la superficie deve puntare verso il suo accento.
+    const valore = (n) =>
+      getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const superficie = pixel(valore("--adm-surface"));
+    const direzione = (c) => {
+      const p = pixel(c);
+      const d = [p[0] - superficie[0], p[1] - superficie[1], p[2] - superficie[2]];
+      const n = Math.hypot(...d) || 1;
+      return d.map((x) => x / n);
+    };
+
+    const riquadro = document.querySelector('[data-testid="migrate-result"]');
+    if (!riquadro) throw new Error("il riquadro dell'esito non c'e': niente da misurare");
+    // Il fondo sta sul riquadro; se fosse trasparente si risale, come fa l'occhio.
+    let dietro = riquadro;
+    while (dietro && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(dietro).backgroundColor)) {
+      dietro = dietro.parentElement;
+    }
+    const sfondo = dietro ? getComputedStyle(dietro).backgroundColor : "#ffffff";
+
+    // Ogni testo dentro il riquadro, non solo il verdetto: la riga di
+    // spiegazione e il messaggio d'errore hanno colori loro.
+    const testi = [...riquadro.querySelectorAll("p, span, label, li")]
+      .filter((n) => (n.textContent ?? "").trim().length > 8)
+      .map((n) => ({
+        testo: (n.textContent ?? "").trim().slice(0, 30),
+        contrasto: rapporto(getComputedStyle(n).color, sfondo),
+      }));
 
     return {
-      // ⚠️ I DUE CONTROLLI POSITIVI. Se questi due numeri non tornano, tutto il
-      // resto di questa prova non vuol dire niente.
       biancoSuNero: rapporto("#ffffff", "#000000"),
       grigioSuBianco: rapporto("#767676", "#ffffff"),
-      // E le coppie VERE, lette dagli elementi resi.
-      notaSuRiquadro: rapporto(stile.color, sfondo),
-      verdettoSuRiquadro: verdetto
-        ? rapporto(getComputedStyle(verdetto).color, sfondo)
-        : 0,
-      sfondo,
-      coloreNota: stile.color,
-      // ⚠️ IL FONDO DI UN ESITO RIUSCITO DEVE ESSERE VERDE, e fino al 9/8 era
-      // ROSA. `color-mix(in oklch, verde 14%, bianco)` interpola la TINTA, e il
-      // bianco non ne ha una: il risultato usciva a tinta 22. Si legge nei
-      // pixel, non nella stringa — la stringa sembrava giusta a tutti.
       sfondoRgb: pixel(sfondo),
+      sfondo,
+      testi,
+      // A quale dei tre accenti punta il fondo, dal piu' vicino al piu'
+      // lontano. Il primo deve essere il suo.
+      vicini: ["--adm-ok", "--adm-amber", "--adm-danger"]
+        .map((n) => {
+          const a = direzione(valore(n));
+          const b = direzione(sfondo);
+          return { nome: n, coseno: a[0] * b[0] + a[1] * b[1] + a[2] * b[2] };
+        })
+        .sort((x, y) => y.coseno - x.coseno),
     };
   });
 
-  const r2 = (n) => Math.round(n * 100) / 100;
+const r2 = (n) => Math.round(n * 100) / 100;
+
+try {
+  await pg.goto(`${BASE_URL}/dev/admin-ui`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="demo-migrazione"]', { timeout: 30_000 });
 
   for (const tema of ["scuro", "chiaro"]) {
     await pg.evaluate((t) => {
@@ -142,47 +169,60 @@ try {
       else document.documentElement.removeAttribute("data-adm-tema");
     }, tema);
 
-    const m = await misuraTema();
+    for (const s of STATI) {
+      stato = s;
+      await pg.locator('[data-testid="demo-migrazione"] button').first().click();
+      await pg.waitForSelector('[data-testid="migrate-result"]', { timeout: 20_000 });
 
-    // ⚠️ I DUE CONTROLLI POSITIVI, RIFATTI A OGNI TEMA. Non dipendono dai token
-    // — proprio per questo dicono se la sonda sta ancora funzionando.
-    check(r2(m.biancoSuNero) === 21, `[${tema}] controllo positivo: bianco su nero = ${r2(m.biancoSuNero)} (atteso 21)`);
-    check(
-      Math.abs(m.grigioSuBianco - 4.54) < 0.02,
-      `[${tema}] controllo positivo: #767676 su bianco = ${r2(m.grigioSuBianco)} (atteso 4,54)`,
-    );
+      const m = await misura();
 
-    // ⚠️ E' la riga per cui esiste questa prova. La prima stesura del pannello
-    // usava `--adm-fg` perche' avevo CALCOLATO a mano che il grigio secondario
-    // finisse sotto soglia sul fondo verde, e l'avevo pure scritto in un
-    // commento. Misurato: 5,35 sul tema scuro, 4,73 sul chiaro — il calcolo era
-    // sbagliato e il commento era falso. Il numero adesso lo dice la macchina.
-    check(
-      m.notaSuRiquadro >= 4.5,
-      `[${tema}] la riga di spiegazione si legge (${r2(m.notaSuRiquadro)} ≥ 4,5) — ${m.coloreNota} su ${m.sfondo}`,
-    );
-    check(
-      m.verdettoSuRiquadro >= 4.5,
-      `[${tema}] e il verdetto sopra di lei (${r2(m.verdettoSuRiquadro)} ≥ 4,5)`,
-    );
+      // ⚠️ I due controlli positivi, rifatti a ogni giro: non dipendono dai
+      // token, e proprio per questo dicono se la sonda funziona ancora.
+      check(
+        r2(m.biancoSuNero) === 21 && Math.abs(m.grigioSuBianco - 4.54) < 0.02,
+        `[${tema}/${s.nome}] controlli positivi: 21,00 e ${r2(m.grigioSuBianco)}`,
+      );
 
-    // ⚠️ E IL RIQUADRO DI UN ESITO RIUSCITO E' VERDE, non rosa. Il verde ha piu'
-    // verde che rosso: e' l'asserzione piu' stupida possibile, ed e' esattamente
-    // quella che mancava mentre il fondo usciva a tinta 22.
-    const [r, g, b] = m.sfondoRgb;
-    check(
-      g > r,
-      `[${tema}] il fondo dell'esito riuscito tira al verde, non al rosa (rgb ${r} ${g} ${b})`,
-    );
+      const [r, g, b] = m.sfondoRgb;
+      check(
+        m.vicini[0].nome === s.accento,
+        `[${tema}/${s.nome}] il fondo assomiglia al ${s.descrizione} e non ad altro ` +
+          `(rgb ${r} ${g} ${b} → ${m.vicini.map((v) => v.nome.replace("--adm-", "") + " " + r2(v.coseno)).join(", ")})`,
+      );
+
+      check(m.testi.length > 0, `[${tema}/${s.nome}] c'e' del testo da misurare (${m.testi.length})`);
+      const illeggibili = m.testi.filter((t) => t.contrasto < 4.5);
+      check(
+        illeggibili.length === 0,
+        `[${tema}/${s.nome}] tutto il testo si legge (peggiore: ${r2(Math.min(...m.testi.map((t) => t.contrasto)))})${
+          illeggibili.length ? " — " + illeggibili.map((t) => `«${t.testo}» ${r2(t.contrasto)}`).join(", ") : ""
+        }`,
+      );
+    }
   }
+
+  // La riga che spiega il numero: e' quella che risponde a «la migrazione ha
+  // funzionato?» quando il conto non cambia, e si vede solo nello stato buono.
+  stato = STATI[0];
   await pg.evaluate(() => document.documentElement.removeAttribute("data-adm-tema"));
+  await pg.locator('[data-testid="demo-migrazione"] button').first().click();
+  await pg.waitForSelector('[data-testid="migrate-nota"]', { timeout: 20_000 });
+  const verdetto = await pg.locator('[data-testid="migrate-verdetto"]').innerText();
+  check(
+    /voci applicate/i.test(verdetto) && !/verificate/i.test(verdetto),
+    "il verdetto dice «applicate», non «verificate»",
+  );
+  check(
+    /codice/i.test(await pg.locator('[data-testid="migrate-nota"]').innerText()),
+    "e la riga sotto dice che il numero viene dal codice pubblicato",
+  );
 } finally {
   await browser.close();
 }
 
 console.log(
   fallite.length
-    ? `\nContrasto del riquadro migrazione: ${fallite.length} FALLITE → ${fallite.join(" | ")}`
-    : "\nContrasto del riquadro migrazione: tutte le verifiche superate",
+    ? `\nRiquadri colorati della console: ${fallite.length} FALLITE → ${fallite.join(" | ")}`
+    : "\nRiquadri colorati della console: tutte le verifiche superate",
 );
 process.exit(fallite.length ? 1 : 0);

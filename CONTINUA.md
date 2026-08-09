@@ -24,6 +24,105 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantanovesimo blocco) - quattro sezioni di contratto, e mezze clausole che sarebbero state false
+
+*(Marco: «fai anche le altre tre voci». Erano le tre proposte rimaste: i dati
+societari nel pie' di pagina, le quattro funzioni che il contratto non nominava,
+e la sonda del contrasto estesa agli altri riquadri.)*
+
+### 1. I dati societari su ogni pagina pubblica
+
+Misurato ieri: `/it_it` portava la partita IVA, `/en_us` — cioe' dove atterra
+chi apre www.immaginia.com — non portava niente. La causa non era una
+dimenticanza sparsa: `applicaEditorialeCompleto` **ricostruisce il pie' di
+pagina da zero** per tutte le lingue tranne l'italiano (che esce prima), e nel
+rifarlo perdeva la riga. Otto lingue su nove senza dati societari.
+
+Adesso la riga c'e' su tutte e nove, con i quattro dati che l'art. 2250 del
+Codice Civile pretende. ⚠️ E per le otto lingue arriva **importata** da
+`societa.ts`, non ricopiata: una copia scritta a mano in un nono posto e' una
+copia che un giorno divergera'. Per la landing italiana, che e' HTML statico e
+non puo' importare niente, c'e' un cancello che pretende che i valori combacino
+con l'originale.
+
+### 2. ⚠️ Le quattro sezioni, e le clausole che ho dovuto NON scrivere
+
+Messaggi diretti, progetti condivisi, attestati e sconti per inviti: quattro
+cose che il prodotto fa e che il contratto non nominava. Prima di scriverle ho
+fatto leggere il codice e la legge in parallelo, e la meta' delle clausole
+«ovvie» sarebbe stata **falsa**:
+
+· «il redattore puo' modificare il progetto» — **no**: oggi i ruoli governano
+  la bacheca e il flusso di revisione, non l'accesso al file. Chi e' invitato
+  vede la scheda e la sposta di colonna, ma non apre, non modifica, non esporta.
+· «l'invito si puo' revocare in qualsiasi momento» — **no**: il link e' un
+  gettone firmato senza stato, vale 7 giorni e funziona anche dopo che hai
+  rimosso quella persona. Scritto nel contratto come un avvertimento: trattalo
+  come una chiave.
+· «puoi segnalare un messaggio» — **oggi non c'e' nessun pulsante**: la
+  segnalazione passa da un'email, e il contratto dice quella.
+· «chi usa un codice invito parte con uno sconto» — e' su `/prezzi` da giorni,
+  ma il codice non lo applica: chi usa un codice **non riceve niente**. Nei
+  Termini non l'ho ripetuto, perche' ripeterlo lo renderebbe vincolante.
+· «i messaggi si cancellano» — no, non si cancellano, e il contratto lo dice
+  invece di lasciarlo scoprire.
+
+⚠️ **Il lessico non e' cosmetica.** Un beneficio chiamato «premio» assegnato «a
+insindacabile giudizio» somiglia a un **concorso a premi** (DPR 430/2001), che
+vuole comunicazione al Ministero, regolamento e cauzione. Qui il beneficio e'
+una **riduzione del canone**, e la sezione lo dice cosi'. E la parte piu'
+pericolosa erano le «segnalazioni accettate»: «accettata» descrive un giudizio
+discrezionale, cioe' esattamente il criterio che definisce un concorso. Adesso
+le tre condizioni sono **oggettive e verificabili** (riproducibile coi passi
+indicati · non gia' nota · su una funzione pubblicata), e se non accogliamo una
+segnalazione diciamo quale delle tre manca. ⚠️ **Questa e' una regola che Marco
+adotta**, non una descrizione del codice: da oggi la valutazione non e' piu'
+libera.
+
+⚠️ E la data dei Termini si e' spostata al **9 agosto**: un contratto con quattro
+sezioni nuove non e' lo stesso contratto. Un cancello nuovo pretende che la
+versione leggibile dalla macchina — quella che finisce nel nome del file
+allegato alla conferma d'ordine — combaci con la data scritta nel testo.
+
+### 3. La sonda del contrasto guarda tutti e tre i riquadri
+
+Ne guardava **uno**. Gli altri due erano corretti e non sorvegliati: sarebbero
+tornati rosa in silenzio. Lo stesso pannello li rende tutti e tre a seconda di
+come risponde il server, quindi non serve inventare nessuno stato finto.
+
+⚠️ **E la prima asserzione sulla tinta era sbagliata**: guardava i canali a mano
+(«il verde ha piu' verde che rosso»), che funziona sul tema chiaro e **fallisce
+sullo scuro**, dove la superficie e' viola e un 14% non basta a farla virare. La
+domanda giusta non e' «di che colore e'», e' **«a quale dei tre assomiglia di
+piu'»** — ed e' anche la domanda che avrebbe smascherato il fondo rosa, che
+assomigliava al rosso mentre diceva di essere verde.
+
+⚠️ **E ha trovato un difetto vero**: il testo «Non riuscita…» sul fondo rosso
+tenue, nel tema chiaro, dava **4,4950** — sotto il 4,5:1 che questo progetto
+impone. Cinque millesimi non si vedono a occhio e non si indovinano: si
+misurano. Il rosso del tema chiaro e' stato scurito (0,545 → 0,535), e adesso
+da' 4,70. Si scurisce il testo, non si schiarisce il fondo.
+
+### ⚠️ Un difetto che costa soldi, trovato leggendo il programma sconti
+
+**I mesi maturati non vengono mai segnati come spesi.** Il registro conosce tre
+fatti — usato, pagato, annullato — e non ne ha uno per «speso»; `statoPremi`
+ricalcola il totale dalle righe a ogni lettura. Chi incassa un buono da tre
+mesi, disdice e riapre un abbonamento piu' tardi **se ne vede creare un altro
+da tre mesi**, e cosi' via.
+
+Oggi non perde niente nessuno, perche' i pagamenti sono spenti. Ma e' un difetto
+che diventa vivo il giorno in cui si accendono, ed e' **da chiudere prima**.
+Nei Termini la regola c'e' («non si usano piu' di una volta»): e' una
+restrizione a favore nostro, quindi scriverla adesso non promette niente a
+nessuno — ma va fatta rispettare dal codice.
+
+### Misure
+
+7 cancelli nuovi, **tutti collaudati**; 24 verifiche di contrasto (3 stati × 2
+temi × 4 controlli); la pagina dei Termini riletta in browser, 27 sezioni in
+ordine e nessuna parola vietata.
+
 ## 9 agosto 2026 (quarantottesimo blocco) - le canzoni si fanno gratis, e la spesa non si può accendere da sola
 
 Marco: «*Trovami tutte le API gratuite o che costano pochissimo, meglio

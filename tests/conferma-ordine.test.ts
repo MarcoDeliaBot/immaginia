@@ -53,7 +53,7 @@ const BASE: DatiConferma = {
   dataOrdine: new Date("2026-08-09T12:30:00Z"),
   prossimoRinnovo: new Date("2026-09-09T12:30:00Z"),
   attivazioneImmediata: true,
-  terminiVersione: "2026-08-08",
+  terminiVersione: "2026-08-09",
   urlBase: "https://www.immaginia.com",
   spuntaPagare: SPUNTA_PAGARE,
   spuntaAttivazione: SPUNTA_ATTIVAZIONE,
@@ -197,7 +197,7 @@ test("le date sono nel fuso di Roma, non in quello del server", () => {
 });
 
 test("versioneDaData legge l'etichetta italiana", () => {
-  assert.equal(versioneDaData("Ultimo aggiornamento: 8 agosto 2026"), "2026-08-08");
+  assert.equal(versioneDaData("Ultimo aggiornamento: 9 agosto 2026"), "2026-08-09");
   assert.equal(versioneDaData("Ultimo aggiornamento: 20 luglio 2026"), "2026-07-20");
   assert.equal(versioneDaData("qualcosa d'altro"), "corrente");
 });
@@ -293,14 +293,14 @@ test("i Termini allegati sono in italiano solo per chi legge italiano", async ()
   // conferma — che è nella sua lingua — glielo dice, invece di lasciarglielo
   // scoprire aprendo l'allegato.
   const italiana = con({ lingua: "it" }, await testiConfermaDi("it"));
-  assert.equal(italiana.allegato.nomeFile, "termini-immaginia-it-2026-08-08.txt");
+  assert.equal(italiana.allegato.nomeFile, "termini-immaginia-it-2026-08-09.txt");
 
   for (const lingua of CODICI_LINGUA) {
     const c = costruisciConfermaOrdine({ ...BASE, lingua }, await testiConfermaDi(lingua));
     const atteso = lingua === "it" ? "it" : "en";
     assert.equal(
       c.allegato.nomeFile,
-      `termini-immaginia-${atteso}-2026-08-08.txt`,
+      `termini-immaginia-${atteso}-2026-08-09.txt`,
       `allegato sbagliato per ${lingua}`,
     );
     assert.ok(
@@ -427,11 +427,11 @@ test("la conferma esce dal socket con i Termini allegati", async () => {
     assert.match(italiana, /To: giulia@example\.test/);
     // Il messaggio è a più parti proprio perché porta l'allegato.
     assert.match(italiana, /multipart\/mixed/i);
-    assert.match(italiana, /termini-immaginia-it-2026-08-08\.txt/);
+    assert.match(italiana, /termini-immaginia-it-2026-08-09\.txt/);
     assert.match(italiana, /Termini di Servizio/i);
 
     assert.match(polacca, /To: jan@example\.test/);
-    assert.match(polacca, /termini-immaginia-en-2026-08-08\.txt/);
+    assert.match(polacca, /termini-immaginia-en-2026-08-09\.txt/);
   } finally {
     process.env = salva;
     await posta.chiudi();

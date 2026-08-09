@@ -1,3 +1,16 @@
+import { RIGA_SOCIETA_EN } from "@/features/legal/societa";
+
+// ──────────────────────────────────────────────────────────────────────────────
+// ⚠️ QUESTA FUNZIONE RICOSTRUISCE IL PIE' DI PAGINA DA ZERO, e fino al 9/8 nel
+// rifarlo **perdeva i dati della societa**: l'italiano li aveva (esce prima,
+// alla riga `if (locale === "it_it") return html`), le altre otto lingue no.
+// Misurato sul sito vivo: `/it_it` portava la partita IVA, `/en_us` — cioe'
+// dove atterra chi apre www.immaginia.com — non portava niente.
+//
+// L'art. 2250 del Codice Civile vuole quei dati «negli atti e nella
+// corrispondenza», e qui arrivano **importati**, non ricopiati: una copia
+// scritta a mano in un nono posto e' una copia che un giorno divergera'.
+// ──────────────────────────────────────────────────────────────────────────────
 import type { LandingLocale } from "@/lib/landing-locales";
 
 type Editoriale = {
@@ -79,6 +92,6 @@ export function applicaEditorialeCompleto(html: string, locale: LandingLocale): 
   const benefits = `<section class="benefits container" data-od-id="benefits">${c.value.map(([h, p]) => `<div class="benefit"><div><h4>${esc(h)}</h4><p>${esc(p)}</p></div></div>`).join("")}</section>`;
   const feature = `<section class="sec container" id="gratis" data-od-id="gratis"><div class="sec-head"><span class="eyebrow">${esc(c.eyebrow)}</span><h2>${esc(c.title)}</h2><p class="lead">${esc(c.lead)}</p></div><div class="free-grid">${c.tools.map(([h, p]) => `<article class="card free-card"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("")}</div></section>`;
   html = html.replace(/<section class="benefits container"[\s\S]*?<section class="sec container" id="template"/, `${benefits}${feature}<section class="sec container" id="template"`);
-  html = html.replace(/<footer class="pagefoot"[\s\S]*?<\/footer>/, `<footer class="pagefoot" data-od-id="footer"><div class="container foot-grid"><div><span class="wordmark wordmark--light">Immaginia</span><p>${esc(c.footer)}</p></div><div><h4>${esc(c.product)}</h4><a href="/demo">Editor</a><a href="/gallery">Community</a><a href="/prezzi">Pro</a></div><div><h4>${esc(c.company)}</h4><a href="/blog">Blog</a><a href="/roadmap">Roadmap</a><a href="mailto:info@immaginia.com">Contact</a></div><div><h4>${esc(c.legal)}</h4><a href="/privacy">Privacy</a><a href="/termini">Terms</a></div></div></footer>`);
+  html = html.replace(/<footer class="pagefoot"[\s\S]*?<\/footer>/, `<footer class="pagefoot" data-od-id="footer"><div class="container foot-grid"><div><span class="wordmark wordmark--light">Immaginia</span><p>${esc(c.footer)}</p></div><div><h4>${esc(c.product)}</h4><a href="/demo">Editor</a><a href="/gallery">Community</a><a href="/prezzi">Pro</a></div><div><h4>${esc(c.company)}</h4><a href="/blog">Blog</a><a href="/roadmap">Roadmap</a><a href="mailto:info@immaginia.com">Contact</a></div><div><h4>${esc(c.legal)}</h4><a href="/privacy">Privacy</a><a href="/termini">Terms</a></div></div><div class="container"><p class="foot-legal">${esc(RIGA_SOCIETA_EN)}</p></div></footer>`);
   return html;
 }

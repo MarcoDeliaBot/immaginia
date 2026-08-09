@@ -58,7 +58,7 @@ export default async function ConfermaOrdinePreview({
       dataOrdine: new Date("2026-08-09T12:30:00Z"),
       prossimoRinnovo: new Date("2026-09-09T12:30:00Z"),
       attivazioneImmediata: subito !== "no",
-      terminiVersione: "2026-08-08",
+      terminiVersione: "2026-08-09",
       urlBase: "https://www.immaginia.com",
       spuntaPagare: spunte.pagare,
       spuntaAttivazione: spunte.attivazione,

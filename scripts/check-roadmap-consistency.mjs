@@ -2796,6 +2796,99 @@ const testiLegali = read("src/features/legal/legal-testi.ts");
   );
 }
 
+// ── LE QUATTRO FUNZIONI CHE IL CONTRATTO NON NOMINAVA (9/8) ─────────────────
+// Messaggi diretti, progetti condivisi, attestati e sconti per inviti: quattro
+// cose che il prodotto fa e che i Termini non dicevano. La piu' delicata e'
+// l'ultima, perche' riduce un canone — cioe' ha un valore economico.
+{
+  const t = read("src/features/legal/legal-testi.ts");
+  const versione = read("src/features/legal/versione.ts");
+
+  // 1. LE QUATTRO SEZIONI CI SONO IN TUTTE E DUE LE LINGUE, e la coda e' stata
+  // rinumerata. Le sezioni di chiusura di un contratto restano in fondo.
+  const attese = [
+    "20. I messaggi diretti", "21. I progetti condivisi", "22. Gli attestati",
+    "23. Sconti per inviti e segnalazioni", "27. Contatti e dati societari",
+    "20. Direct messages", "21. Shared projects", "22. Achievement records",
+    "23. Discounts for invitations and reports", "27. Contact and company details",
+  ].filter((x) => !t.includes(`"${x}"`));
+  check(
+    attese.length === 0,
+    `i Termini coprono messaggi, team, attestati e sconti in tutte e due le lingue (mancano: ${attese.join(" · ") || "niente"})`,
+  );
+
+  // 2. ⚠️ IL LESSICO DEGLI SCONTI. Un beneficio chiamato «premio» assegnato «a
+  // insindacabile giudizio» somiglia a un concorso a premi (DPR 430/2001), che
+  // vuole comunicazione al Ministero, regolamento e cauzione — e la parola
+  // «insindacabile» verso un consumatore e' anche una clausola squilibrata
+  // (art. 33 Cod. Cons.). Qui il beneficio e' una **riduzione del canone**, e
+  // il lessico deve restare quello.
+  // ⚠️ Si vietano solo le parole che il testo non usa nemmeno per negarle: la
+  // sezione dice «non e' un premio e non e' un concorso a premi», quindi
+  // vietare «premio» boccerebbe la smentita. E' la stessa trappola per cui un
+  // cancello sui prezzi pescava il commento che li aveva tolti.
+  const tossiche = ["insindacabile", "montepremi", "sorteggio", "estrazione", "sole discretion"]
+    .filter((w) => t.toLowerCase().includes(w));
+  check(
+    tossiche.length === 0,
+    `il contratto non usa il lessico dei concorsi a premi (${tossiche.join(" ") || "nessuna"})`,
+  );
+
+  // 3. ⚠️ LA VERSIONE LEGGIBILE DALLA MACCHINA E QUELLA SCRITTA COINCIDONO.
+  // `VERSIONE_TERMINI` finisce nel nome del file allegato alla conferma
+  // d'ordine e nella riga che dice al cliente quale contratto ha accettato. Se
+  // resta indietro rispetto alla data dei Termini, la conferma dichiara una
+  // versione che non e' quella spedita — e l'onere di provare quale testo era
+  // applicabile e' nostro (art. 49 comma 5 e ultimo, Cod. Cons.).
+  const MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+    "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const scritta = /TERMS_UPDATED_IT = "Ultimo aggiornamento: (\d{1,2}) (\w+) (\d{4})"/.exec(t);
+  const macchina = /VERSIONE_TERMINI = "(\d{4})-(\d{2})-(\d{2})"/.exec(versione);
+  const combacia =
+    scritta && macchina &&
+    macchina[1] === scritta[3] &&
+    Number(macchina[2]) === MESI_IT.indexOf(scritta[2]) + 1 &&
+    Number(macchina[3]) === Number(scritta[1]);
+  check(
+    Boolean(combacia),
+    `la versione dei Termini combacia con la loro data (${macchina?.[0] ?? "?"} vs «${scritta?.[0] ?? "?"}»)`,
+  );
+}
+
+// ── I DATI DELLA SOCIETA' SU OGNI PAGINA PUBBLICA (9/8) ─────────────────────
+// L'art. 2250 del Codice Civile li vuole «negli atti e nella corrispondenza».
+// Misurato il 9/8 sul sito vivo: `/it_it` portava la partita IVA, `/en_us` —
+// cioe' dove atterra chi apre www.immaginia.com — non portava niente, perche'
+// `applicaEditorialeCompleto` ricostruisce il pie' di pagina da zero e nel
+// rifarlo perdeva la riga. Otto lingue su nove senza dati societari.
+{
+  const landing2 = read("src/app/(marketing)/_landing.html");
+  const editoriale = read("src/lib/landing-editorial.ts");
+  const soc = read("src/features/legal/societa.ts");
+
+  // 1. LA LANDING ITALIANA li porta tutti e quattro. E' HTML statico, quindi e'
+  // una COPIA: il controllo pretende che combaci con l'originale, valore per
+  // valore, invece di fidarsi che qualcuno li tenga allineati a mano.
+  const valoriSoc = [
+    ...soc.matchAll(/^\s*(?:ragioneSociale|via|citta|partitaIva|rea|capitaleSociale):\s*"([^"]+)"/gm),
+  ].map((m) => m[1]);
+  const fuori = valoriSoc.filter((v) => !landing2.includes(v));
+  check(
+    valoriSoc.length === 6 && fuori.length === 0 && /socio unico/.test(landing2),
+    `la landing italiana porta i dati della societa' e il socio unico (assenti: ${fuori.join(", ") || "nessuno"})`,
+  );
+
+  // 2. ⚠️ E LE ALTRE OTTO LINGUE LI IMPORTANO, non li ricopiano. Una copia
+  // scritta a mano in un nono posto e' una copia che un giorno divergera' — ed
+  // e' il motivo per cui qui si pretende l'import, non la stringa.
+  check(
+    /import \{ RIGA_SOCIETA_EN \} from "@\/features\/legal\/societa"/.test(editoriale) &&
+      /esc\(RIGA_SOCIETA_EN\)/.test(editoriale) &&
+      !/16018121000/.test(editoriale),
+    "il pie' di pagina delle altre lingue importa i dati della societa', non li ricopia",
+  );
+}
+
 // ── L'INDIRIZZO DEL SERVER STA IN UN POSTO SOLO (9/8) ───────────────────────
 // `e2e-base.mjs` esiste dal 29/7 proprio per questo, e la sua intestazione lo
 // dice: con due sessioni sulla stessa macchina una prova che si scrive

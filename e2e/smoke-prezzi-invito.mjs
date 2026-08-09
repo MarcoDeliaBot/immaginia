@@ -322,7 +322,7 @@ try {
   );
   check(
     (await pg.locator('[data-testid="conferma-ordine-preview"]').getAttribute("data-allegato")) ===
-      "termini-immaginia-it-2026-08-08.txt",
+      "termini-immaginia-it-2026-08-09.txt",
     "e i Termini viaggiano come allegato, con la lingua e la versione nel nome",
   );
 
@@ -377,7 +377,7 @@ try {
     );
     check(
       (await pg.locator('[data-testid="conferma-ordine-preview"]').getAttribute("data-allegato")) ===
-        `termini-immaginia-${allegato}-2026-08-08.txt`,
+        `termini-immaginia-${allegato}-2026-08-09.txt`,
       `${lingua}: allega i Termini in ${allegato}`,
     );
     // ⚠️ La colonna della mail è larga 600px fissi: il tedesco ha parole che

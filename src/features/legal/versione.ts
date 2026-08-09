@@ -18,10 +18,10 @@
  * Quando si modificano i Termini si cambia **questa** riga e la data dentro
  * `legal-content.tsx`, insieme.
  */
-export const VERSIONE_TERMINI = "2026-08-08";
+export const VERSIONE_TERMINI = "2026-08-09";
 
 /** Come la stessa data compare, per esteso, nella pagina italiana. */
-export const VERSIONE_TERMINI_IT = "8 agosto 2026";
+export const VERSIONE_TERMINI_IT = "9 agosto 2026";
 
 /** E in quella inglese. */
-export const VERSIONE_TERMINI_EN = "8 August 2026";
+export const VERSIONE_TERMINI_EN = "9 August 2026";

@@ -158,7 +158,14 @@
    * OGNI testo della console nei due temi — ed è la prova che li ha trovati. */
   --adm-amber: oklch(0.52 0.14 62);
   --adm-ok: oklch(0.48 0.14 158);
-  --adm-danger: oklch(0.545 0.2 25);
+  /* ⚠️ 0,545 → 0,535 il 9/8, e non e' un ritocco estetico: il testo
+   * «Non riuscita…» sul fondo rosso tenue dava **4,4950**, cioe' sotto il
+   * 4,5:1 che questo progetto impone. Misurato dipingendo i pixel, non
+   * calcolato: cinque millesimi non si vedono a occhio e non si indovinano.
+   * Si SCURISCE IL TESTO, non si schiarisce il fondo — e' la stessa regola
+   * gia' scritta per gli hover. Lo sorveglia `smoke-migrate-contrasto.mjs`,
+   * che misura tutti e tre i riquadri nei due temi. */
+  --adm-danger: oklch(0.535 0.2 25);
 }
 
 /* ── la base della console ────────────────────────────────────────────────────
