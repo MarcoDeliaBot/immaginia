@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { toast } from "sonner";
 import { useState } from "react";
 import { AlertTriangle, Loader } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { AnteprimaImmagine } from "@/features/editor/components/anteprima-immagine";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -101,19 +100,9 @@ export const RemoveBgSidebar = ({
       {imageSrc && (
         <ScrollArea>
           <div className="p-4 space-y-4">
-            <div
-              className={cn(
-                "relative aspect-square rounded-md overflow-hidden transition bg-muted",
-                loading && "opacity-50",
-              )}
-            >
-              <Image
-                src={imageSrc}
-                fill
-                alt={t("common.image")}
-                className="object-cover"
-              />
-            </div>
+            {/* Intera e nelle sue proporzioni, con la lente: vedi il commento
+                in testa a `anteprima-immagine.tsx`. */}
+            <AnteprimaImmagine src={imageSrc} attenua={loading} />
             <Button
               disabled={loading}
               onClick={onClick}

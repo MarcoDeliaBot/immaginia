@@ -145,6 +145,122 @@ try {
     (await pg.locator('[data-testid="palette-notice"]').count()) === 1,
     "e dice quanti cambi ha fatto, invece di lasciare il dubbio",
   );
+
+  // ── L'ANTEPRIMA DEGLI STRUMENTI NON RITAGLIA, E SI INGRANDISCE (9/8) ──────
+  // Segnalato da Marco: «Rimozione sfondo» disegnava l'anteprima in un riquadro
+  // `aspect-square` con `object-cover`, cioe' la RITAGLIAVA — «la vedo
+  // quadrata, ma l'immagine e' rettangolare… non va bene per chi ci lavora».
+  //
+  // La foto di prova e' 900x300 apposta: e' il **controllo negativo** di questa
+  // sezione. Col difetto dentro, il rapporto misurato sarebbe 1,00 (il
+  // quadrato) invece di 3,00, e la prima asserzione sarebbe rossa. Si misurano
+  // i PIXEL renderizzati, non le classi CSS: una classe giusta con un genitore
+  // sbagliato disegna comunque storto.
+  const LARGA = 900;
+  const ALTA = 300;
+  await pg.evaluate(
+    ([l, a]) => {
+      const c = document.createElement("canvas");
+      c.width = l;
+      c.height = a;
+      const x = c.getContext("2d");
+      x.fillStyle = "#EF4444";
+      x.fillRect(0, 0, l, a);
+      // Gli angoli scuri: sono la parte che un ritaglio quadrato butta via.
+      x.fillStyle = "#111827";
+      x.fillRect(0, 0, 40, 40);
+      x.fillRect(l - 40, a - 40, 40, 40);
+      window.__ed.canvas.discardActiveObject();
+      window.__ed.addImage(c.toDataURL("image/png"));
+    },
+    [LARGA, ALTA],
+  );
+  await pg.waitForSelector('[data-testid="toolbar-remove-bg"]', { timeout: 15_000 });
+  await pg.locator('[data-testid="toolbar-remove-bg"]').click();
+  await pg.waitForSelector('[data-testid="anteprima-foto"]', { timeout: 15_000 });
+
+  const anteprima = await pg.evaluate(() => {
+    const f = document.querySelector('[data-testid="anteprima-foto"]');
+    const r = f.getBoundingClientRect();
+    return {
+      larga: r.width,
+      alta: r.height,
+      naturale: f.naturalWidth / f.naturalHeight,
+      misure: document
+        .querySelector('[data-testid="anteprima-misure"]')
+        ?.textContent?.replace(/\s+/g, " ")
+        .trim(),
+    };
+  });
+  const rapporto = anteprima.larga / anteprima.alta;
+  check(
+    Math.abs(rapporto - LARGA / ALTA) < 0.05,
+    `l'anteprima ha le proporzioni VERE della foto (${rapporto.toFixed(2)} contro ${(LARGA / ALTA).toFixed(2)}; col riquadro quadrato di prima sarebbe 1,00)`,
+  );
+  check(
+    Math.abs(rapporto - anteprima.naturale) < 0.05,
+    "e le prende dall'immagine, non da una misura scritta a mano",
+  );
+  check(
+    anteprima.misure === `${LARGA} × ${ALTA} px`,
+    `l'anteprima dichiara le misure vere in pixel (${anteprima.misure})`,
+  );
+
+  // ── E ORA LA LENTE: «devo capire se sto facendo un buon lavoro» ───────────
+  const largaGrande = () =>
+    pg.evaluate(
+      () =>
+        document
+          .querySelector('[data-testid="anteprima-grande-foto"]')
+          ?.getBoundingClientRect().width ?? 0,
+    );
+
+  await pg.locator('[data-testid="anteprima-ingrandisci"]').click();
+  await pg.waitForSelector('[data-testid="anteprima-grande-foto"]', { timeout: 10_000 });
+  const adattata = await largaGrande();
+  check(
+    adattata > anteprima.larga * 1.5,
+    `aprendo la lente la foto e' molto piu' grande del pannello (${Math.round(adattata)} px contro ${Math.round(anteprima.larga)})`,
+  );
+
+  // La scacchiera non e' decorazione: un alone bianco lasciato da uno scontorno
+  // su fondo bianco e' INVISIBILE, e questo visore serve proprio a vederlo. La
+  // classe nasce da una costante condivisa, quindi si controlla che sia arrivata
+  // fino ai pixel — non che sia scritta nel sorgente.
+  const fondo = await pg.evaluate(
+    () =>
+      getComputedStyle(
+        document.querySelector('[data-testid="anteprima-grande-foto"]'),
+      ).backgroundImage,
+  );
+  check(
+    /conic-gradient/.test(fondo),
+    `dietro la foto c'e' la scacchiera che rende visibile la trasparenza (${fondo.slice(0, 34)}…)`,
+  );
+
+  await pg.locator('[data-testid="anteprima-zoom-piu"]').click();
+  const ingrandita = await largaGrande();
+  check(ingrandita > adattata + 10, `«+» ingrandisce davvero (${Math.round(ingrandita)} px)`);
+
+  // Il pixel vero e' la cosa che serve per giudicare un bordo: al 100% un
+  // pixel dell'immagine deve occupare un pixel dello schermo, non «circa».
+  await pg.locator('[data-testid="anteprima-reale"]').click();
+  const reale = await largaGrande();
+  check(
+    Math.abs(reale - LARGA) <= 1,
+    `«Dimensione reale» porta al pixel vero (${Math.round(reale)} px su ${LARGA})`,
+  );
+  check(
+    (await pg.locator('[data-testid="anteprima-percentuale"]').innerText()) === "100%",
+    "e lo dichiara: 100%",
+  );
+
+  await pg.keyboard.press("Escape");
+  await pg.waitForTimeout(250);
+  check(
+    (await pg.locator('[data-testid="anteprima-grande"]').count()) === 0,
+    "Esc chiude la lente e riporta al pannello",
+  );
 } catch (error) {
   check(false, `prova interrotta: ${error?.message ?? error}`);
 } finally {

@@ -12,17 +12,18 @@
 // tetto sul numero di disabilitazioni proprio per impedire che diventino
 // abitudine, e quel tetto l'ha già fermato una volta oggi.
 // ─────────────────────────────────────────────────────────────────────────────
-import type { CSSProperties } from "react";
+// ── 9/8: l'elenco chiuso di proprietà è diventato uno SPREAD ────────────────
+// Serviva `onLoad` (per leggere le misure vere di una foto) e `draggable`
+// nell'anteprima ingrandibile. Allungare l'elenco una proprietà alla volta
+// spinge il pannello successivo a rimettersi un `img` suo con la sua deroga —
+// ed è proprio la cosa che il tetto sulle disabilitazioni esiste per impedire.
+// Con lo spread questo componente accetta tutto ciò che accetta un `img`, e la
+// deroga resta una sola per tutto il progetto.
+import type { ComponentPropsWithoutRef } from "react";
 
-interface Props {
-  src: string;
-  alt?: string;
-  className?: string;
-  style?: CSSProperties;
-  testid?: string;
-}
+type Props = ComponentPropsWithoutRef<"img"> & { src: string; testid?: string };
 
-export const ImgSemplice = ({ src, alt = "", className, style, testid }: Props) => (
+export const ImgSemplice = ({ alt = "", testid, ...resto }: Props) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src={src} alt={alt} className={className} style={style} data-testid={testid} />
+  <img alt={alt} data-testid={testid} {...resto} />
 );
