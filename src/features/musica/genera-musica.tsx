@@ -51,6 +51,12 @@ const MOTIVI: Record<string, string> = {
   "quota-canzoni": "Hai finito le canzoni di questo mese: riprendono il primo del mese.",
   "ai-spenta": "La generazione è spenta in questo momento. Riprova più tardi.",
   "non-configurato": "Il generatore non è ancora acceso su questo sito.",
+  // ⚠️ Non è «non ha funzionato»: la GPU gratuita ha una quota giornaliera e si
+  // esaurisce (misurato il 9/8). Dirlo così evita che qualcuno riprema contro
+  // un muro e poi scriva all'assistenza. Le sue canzoni NON sono state
+  // consumate: si contano solo quando arrivano davvero.
+  "senza-capacita":
+    "Il generatore è al completo per oggi. Riprende domani, e questa canzone non ti è stata contata.",
   "descrizione-corta": "Scrivi qualche parola in più su che musica vuoi.",
   "generazione-fallita": "Il modello non è riuscito a produrre la canzone. Riprova.",
 };

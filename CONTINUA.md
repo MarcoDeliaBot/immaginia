@@ -24,6 +24,87 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (cinquantesimo blocco) - la quota gratuita finisce davvero, e il token di Marco non era un vezzo
+
+Marco: «*Ho verificato: è già tutto configurato. Su Hugging Face esiste il token
+`Immaginia` con permesso Read, mentre su Vercel la variabile `HF_TOKEN` è già
+presente per Production e Preview.*»
+
+Gli avevo scritto che quel token era **facoltativo**. Era sbagliato, e nel
+verificare la sua notizia sono usciti **due difetti miei**.
+
+### ⚠️ Primo: mettere una credenziale poteva SPEGNERE la musica
+
+La prima stesura mandava il token e, se lo Space lo avesse **rifiutato**,
+rispondeva «errore» — mentre la stessa chiamata **senza** token riesce, come
+misurato poche ore prima. Cioè: configurare `HF_TOKEN`, cosa giusta, poteva
+rompere una funzione che senza credenziali funzionava.
+
+Il difetto è peggiore di com'è scritto, perché **non si sarebbe visto**. Non
+esiste una pagina che chiami quel percorso: ci si arriva solo quando un cliente
+Ultra preme «Genera la canzone». Chiave errata, permesso errato, o scadenza fra
+sei mesi: tre strade diverse per lo stesso guasto silenzioso.
+
+Cura: su **401 e 403 si riprova in anonimo** (`vaRiprovatoSenzaToken`, pura e
+provata), e l'intestazione si toglie anche dai passi dopo — altrimenti sarebbe
+lo scaricamento a essere rifiutato dalla stessa credenziale. Si riprova **solo**
+per un rifiuto d'identità: su un 500 o un 429 il secondo tentativo darebbe lo
+stesso errore, più l'attesa, dentro una rotta che ha 60 secondi in tutto.
+
+### ⚠️ Secondo: «finita la capacità» veniva raccontato come un guasto
+
+Provando il ripiego, la sonda è diventata **rossa**: lo Space accettava la
+richiesta (HTTP 200, con tanto di identificativo dell'evento) e poi il flusso
+rispondeva **`event: error`** con `data: null`, senza una parola.
+
+La prima lettura è stata «lo Space è guasto». **Non lo era.** Il controllo che
+lo ha detto: nello stesso momento ho chiamato un **secondo** Space —
+`black-forest-labs-flux-1-schnell`, quello che il progetto usa per le immagini —
+e rispondeva identico. Due Space diversi che cadono insieme non sono due
+guasti: sono **una quota**.
+
+**Era finita la GPU gratuita del mio indirizzo di rete**, dopo cinque canzoni e
+circa 35 secondi di GPU in mezza giornata.
+
+Senza quel controllo avrei accusato il modello, e sarebbe finito nel diario.
+
+### Cosa cambia per chi usa Immaginia
+
+Il messaggio era «Il modello non è riuscito a produrre la canzone. Riprova» —
+che manda a ripremere contro un muro, e poi a scrivere all'assistenza quando il
+muro non si sposta. Adesso c'è uno stato suo, `senza-capacita`:
+
+> Il generatore è al completo per oggi. Riprende domani, e questa canzone non ti
+> è stata contata.
+
+La seconda metà della frase è la parte che toglie l'ansia: le canzoni si contano
+**solo quando arrivano davvero**, e chi legge non deve fidarsi — glielo diciamo.
+
+E fra due fallimenti si tiene quello che **spiega di più** (`piuUtile`): se il
+gratuito dice «capacità finita» e un secondo fornitore dà un errore generico,
+riportare il secondo cancellerebbe l'unica frase utilizzabile.
+
+### ⚠️ E quindi il token NON era facoltativo: correggo quello che avevo scritto
+
+Con la quota legata all'**indirizzo di rete** si divide con chiunque esca dallo
+stesso indirizzo, e finisce in mezza giornata di prove. Con un token è
+dell'**account**. Marco l'aveva già messo su Vercel, per Production e Preview:
+era la cosa giusta, e io l'avevo derubricata a «facoltativo, 30 secondi».
+
+⚠️ **Quello che questo blocco NON ha verificato, e va detto**: il token di Marco
+non l'ho provato. Non sta su questo computer, è una credenziale, e la mia quota
+anonima è esaurita fino a domani — quindi la sonda dal vivo, per oggi, **non
+può** tornare verde. Restano provati: le 20 unitarie, le 19 prove in browser, e
+il fatto che la strada gratuita **ha generato canzoni vere** stamattina.
+
+### Verifica
+
+`npx tsc --noEmit` pulito · `npm run lint` 0 · **2374/2374** unitarie (2 nuove)
+· `npm run build` ok · e2e musica **19/19** contro una build di produzione ·
+sonda dal vivo **rossa per quota esaurita, e lo dice invece di accusare il
+modello**.
+
+
 ## 9 agosto 2026 (quarantanovesimo blocco) - quattro sezioni di contratto, e mezze clausole che sarebbero state false
 
 *(Marco: «fai anche le altre tre voci». Erano le tre proposte rimaste: i dati

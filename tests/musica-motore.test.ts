@@ -11,9 +11,11 @@ import {
   corpoSpazio,
   descrizioneValida,
   durataValida,
+  flussoSenzaCapacita,
   ordineFornitori,
   statoCanzoni,
   urlDaSse,
+  vaRiprovatoSenzaToken,
   byteDaDataUrl,
   nomeCanzone,
 } from "../src/features/musica/motore";
@@ -226,6 +228,47 @@ test("una risposta storta dello Space torna `null`, non solleva", () => {
     'data: [{"url": ""}]\n', // url vuoto: vale come assente
   ]) {
     assert.equal(urlDaSse(brutta), null, JSON.stringify(brutta));
+  }
+});
+
+test("⚠️ «finita la capacità» si distingue da «non ha funzionato»", () => {
+  // MISURATO il 9/8: dopo cinque canzoni (~35 s di GPU) lo Space accetta la
+  // richiesta con un HTTP 200 e poi il flusso risponde `event: error` con
+  // `data: null`, senza una parola. Confermato con un controllo su un secondo
+  // Space — anche FLUX cadeva nello stesso momento: due Space che cadono
+  // insieme non sono due guasti, sono una quota.
+  assert.equal(flussoSenzaCapacita("event: error\ndata: null\n"), true);
+  assert.equal(flussoSenzaCapacita("event: generating\ndata: {}\n\nevent: error\ndata: null\n"), true);
+
+  // ⚠️ E NON deve scattare su una generazione riuscita, altrimenti direbbe
+  // «al completo» a chi ha appena ricevuto la canzone.
+  assert.equal(flussoSenzaCapacita(SSE_VERO), false);
+  assert.equal(flussoSenzaCapacita('event: complete\ndata: [{"url": "x"}]\n'), false);
+  // Né su un testo che contiene la parola per caso, dentro il risultato.
+  assert.equal(flussoSenzaCapacita('event: complete\ndata: [{"orig_name": "event: error"}]\n'), false);
+  for (const brutto of [null, 42, "", undefined]) {
+    assert.equal(flussoSenzaCapacita(brutto), false, String(brutto));
+  }
+});
+
+test("⚠️ un token rifiutato non vale MENO di nessun token", () => {
+  // Il 9/8 Marco ha configurato `HF_TOKEN` su Vercel. Cosa giusta — ma la
+  // prima stesura, davanti a un token rifiutato, rispondeva «errore» mentre la
+  // stessa chiamata **senza** token riusciva: aggiungere una credenziale
+  // poteva SPEGNERE una funzione che senza credenziali funziona. E il guasto
+  // si sarebbe visto solo quando un cliente Ultra preme il pulsante.
+  assert.equal(vaRiprovatoSenzaToken(401, true), true);
+  assert.equal(vaRiprovatoSenzaToken(403, true), true);
+
+  // Senza token il secondo tentativo sarebbe identico al primo: tempo regalato
+  // dentro una rotta che ne ha 60 secondi in tutto.
+  assert.equal(vaRiprovatoSenzaToken(401, false), false);
+  assert.equal(vaRiprovatoSenzaToken(403, false), false);
+
+  // E si riprova SOLO per un rifiuto d'identità: un 500 o un 429 col token
+  // toltogli darebbe lo stesso 500 o 429, più l'attesa.
+  for (const stato of [200, 429, 500, 502, 503, 404]) {
+    assert.equal(vaRiprovatoSenzaToken(stato, true), false, String(stato));
   }
 });
 

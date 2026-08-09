@@ -278,6 +278,51 @@ export const urlDaSse = (testo: unknown, base = SPAZIO_GRATUITO): string | null 
   return null;
 };
 
+/**
+ * ⚠️ «FINITA LA CAPACITÀ» NON È «NON HA FUNZIONATO» (9/8, sera — misurato).
+ *
+ * La GPU gratuita di Hugging Face ha una quota, e **si esaurisce in fretta**:
+ * il 9/8 è bastata mezza giornata di prove — cinque canzoni, circa 35 secondi
+ * di GPU — per finirla. Da lì in poi lo Space accetta la richiesta (HTTP 200,
+ * con tanto di identificativo dell'evento) e poi il flusso risponde
+ * **`event: error` con `data: null`**, senza una parola che spieghi.
+ *
+ * ⚠️ **Confermato con un controllo su un secondo Space**: nello stesso momento
+ * anche `black-forest-labs-flux-1-schnell` — quello che il progetto usa per le
+ * immagini — rispondeva identico. Due Space diversi che cadono insieme non
+ * sono due guasti: sono una quota. Senza quel controllo avrei accusato il
+ * modello.
+ *
+ * Perché la distinzione conta: «non ha funzionato, riprova» manda una persona
+ * a ripremere contro un muro, e a scrivere all'assistenza quando il muro non
+ * si sposta. «Riprende domani» è la stessa notizia detta in modo che si possa
+ * usare — ed è anche la ragione per cui un `HF_TOKEN` non è un vezzo: sposta
+ * la quota dall'indirizzo di rete, condiviso con chiunque, all'account.
+ */
+export const flussoSenzaCapacita = (testo: unknown): boolean =>
+  typeof testo === "string" && /^event:\s*error\s*$/m.test(testo);
+
+/**
+ * ⚠️ UN TOKEN RIFIUTATO NON DEVE VALERE MENO DI NESSUN TOKEN (9/8, sera).
+ *
+ * Il 9/8 Marco ha configurato `HF_TOKEN` su Vercel — cosa giusta, perché lega
+ * la quota di GPU all'account invece che all'indirizzo di rete. Ma la prima
+ * stesura di questa strada mandava il token e, se lo Space lo avesse
+ * **rifiutato**, rispondeva «errore» — mentre la stessa chiamata **senza**
+ * token sarebbe riuscita, come misurato quel giorno.
+ *
+ * Cioè: aggiungere una credenziale poteva **rompere** una cosa che funzionava.
+ * E il guasto si sarebbe visto solo quando un cliente Ultra preme il pulsante,
+ * perché è l'unico posto da cui si passa. La chiave sbagliata, il permesso
+ * sbagliato, un token scaduto fra sei mesi: tre modi diversi di arrivarci.
+ *
+ * Quindi su 401 e 403 **si riprova in anonimo**. Vale solo se un token c'era —
+ * altrimenti sarebbe la stessa chiamata due volte, cioè tempo regalato dentro
+ * una rotta che ha 60 secondi in tutto.
+ */
+export const vaRiprovatoSenzaToken = (stato: number, avevaToken: boolean): boolean =>
+  avevaToken && (stato === 401 || stato === 403);
+
 /** Chi prova a fare la canzone, e in che ordine. */
 export type Fornitore = "gratuito" | "replicate";
 

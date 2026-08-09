@@ -80,6 +80,13 @@ const app = new Hono()
         // poter distinguere, altrimenti va a cercare un difetto che non esiste.
         return c.json({ error: "non-configurato" }, 503);
       }
+      // ⚠️ Nemmeno questo è un guasto, ed è il caso più probabile dei tre: la
+      // GPU gratuita ha una quota, e il 9/8 è bastata mezza giornata di prove
+      // per finirla. Torna da sé, quindi la risposta lo deve dire — «riprova»
+      // e basta manderebbe a ripremere contro un muro.
+      if (esito.stato === "senza-capacita") {
+        return c.json({ error: "senza-capacita" }, 503);
+      }
       if (esito.stato === "errore") {
         return c.json({ error: "generazione-fallita", motivo: esito.motivo }, 502);
       }

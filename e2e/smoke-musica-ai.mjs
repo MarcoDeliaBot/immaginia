@@ -143,6 +143,11 @@ for (const [errore, atteso] of [
   ["quota-canzoni", /finito le canzoni/i],
   ["non-configurato", /non è ancora acceso/i],
   ["ai-spenta", /spenta in questo momento/i],
+  // ⚠️ Aggiunto il 9/8 sera, dopo averlo incontrato dal vivo: la GPU gratuita
+  // ha una quota giornaliera e finisce. Deve dire «riprende domani» e **che la
+  // canzone non è stata contata**, altrimenti chi legge ripreme contro un muro
+  // convinto di averne persa una.
+  ["senza-capacita", /al completo per oggi/i],
 ]) {
   const { ctx, pg } = await conQuota(QUOTA_PIENA, { stato: 429, corpo: { error: errore } });
   await pg.fill('[data-testid="musica-descrizione"]', "rock lento");

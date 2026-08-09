@@ -40,9 +40,11 @@ import {
   MOTORE,
   SPAZIO_GRATUITO,
   corpoSpazio,
+  flussoSenzaCapacita,
   durataValida,
   ordineFornitori,
   urlDaSse,
+  vaRiprovatoSenzaToken,
 } from "@/features/musica/motore";
 import { rowsOf } from "@/lib/server/sql-rows";
 
@@ -94,6 +96,8 @@ export const segnaCanzone = async (
 export type EsitoCanzone =
   | { stato: "ok"; dataUrl: string; secondi: number }
   | { stato: "non-configurato" }
+  /** La GPU gratuita è finita per oggi: torna da sé, e non è un guasto. */
+  | { stato: "senza-capacita" }
   | { stato: "errore"; motivo: string };
 
 /**
@@ -138,6 +142,11 @@ const scaricaComeDataUrl = async (
  * accetta anche le chiamate anonime (provato il 9/8), ma con un token gratuito
  * la quota è dell'account invece che dell'indirizzo di rete — cioè non la
  * consuma chiunque altro esca dallo stesso indirizzo.
+ *
+ * ⚠️ **E se il token viene rifiutato, si riprova in anonimo.** Il perché sta
+ * scritto per esteso accanto a `vaRiprovatoSenzaToken`, in `motore.ts`: senza
+ * quel ripiego, mettere una credenziale sbagliata **spegnerebbe** una funzione
+ * che senza credenziali funziona.
  */
 const viaSpazio = async (
   descrizione: string,
@@ -145,19 +154,31 @@ const viaSpazio = async (
   scadenza: number,
 ): Promise<EsitoCanzone> => {
   const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
-  const intestazioni: Record<string, string> = token
+  const corpo = JSON.stringify(corpoSpazio(descrizione, secondi));
+  const chiama = (intestazioni: Record<string, string>) =>
+    fetch(`${SPAZIO_GRATUITO}/gradio_api/call/__call__`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...intestazioni },
+      body: corpo,
+      signal: AbortSignal.timeout(restante(scadenza)),
+    });
+
+  let intestazioni: Record<string, string> = token
     ? { Authorization: `Bearer ${token}` }
     : {};
-  const avvio = await fetch(`${SPAZIO_GRATUITO}/gradio_api/call/__call__`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...intestazioni },
-    body: JSON.stringify(corpoSpazio(descrizione, secondi)),
-    signal: AbortSignal.timeout(restante(scadenza)),
-  });
-  // 401/403 senza token non è un guasto: è che ci chiedono di identificarci, e
-  // un token di Hugging Face è gratuito. Chi legge deve sapere che si risolve
-  // creando una chiave, non cercando un difetto nel codice.
-  if ((avvio.status === 401 || avvio.status === 403) && !token) {
+  let avvio = await chiama(intestazioni);
+  if (vaRiprovatoSenzaToken(avvio.status, Boolean(token))) {
+    // Il token non va bene, ma la canzone si può fare lo stesso: si riparte in
+    // anonimo e si toglie l'intestazione anche dai passi dopo, altrimenti lo
+    // scaricamento verrebbe rifiutato dalla stessa credenziale.
+    intestazioni = {};
+    avvio = await chiama(intestazioni);
+  }
+  // Qui un 401/403 vuol dire che ci hanno rifiutato **anche in anonimo**: non è
+  // un guasto, è che ci chiedono di identificarci e un token di Hugging Face è
+  // gratuito. Chi legge deve sapere che si risolve creando una chiave valida,
+  // non cercando un difetto nel codice.
+  if (avvio.status === 401 || avvio.status === 403) {
     return { stato: "non-configurato" };
   }
   if (!avvio.ok) return { stato: "errore", motivo: `spazio-${avvio.status}` };
@@ -169,7 +190,12 @@ const viaSpazio = async (
     signal: AbortSignal.timeout(restante(scadenza)),
   });
   if (!flusso.ok) return { stato: "errore", motivo: `spazio-attesa-${flusso.status}` };
-  const url = urlDaSse(await flusso.text());
+  const testo = await flusso.text();
+  // ⚠️ Prima di dire «non ha funzionato», si guarda SE è finita la capacità: è
+  // la differenza fra mandare qualcuno a ripremere contro un muro e dirgli
+  // quando il muro si sposta. Il perché, misurato, sta in `motore.ts`.
+  if (flussoSenzaCapacita(testo)) return { stato: "senza-capacita" };
+  const url = urlDaSse(testo);
   if (!url) return { stato: "errore", motivo: "spazio-senza-audio" };
 
   const esito = await scaricaComeDataUrl(url, scadenza, intestazioni);
@@ -228,16 +254,26 @@ export const generaCanzone = async (
           ? await viaSpazio(descrizione, secondi, scadenza)
           : await viaReplicate(descrizione, secondi, scadenza);
       if (esito.stato === "ok") return esito;
-      // «Non configurato» è un'informazione, non un fallimento da coprire: se
-      // arriva, resta anche se un fornitore dopo dà un errore generico.
-      ultimo = esito.stato === "non-configurato" ? esito : (ultimo.stato === "non-configurato" ? ultimo : esito);
+      ultimo = piuUtile(ultimo, esito);
     } catch (e) {
-      const motivo = String(e).slice(0, 120);
-      if (ultimo.stato !== "non-configurato") ultimo = { stato: "errore", motivo };
+      ultimo = piuUtile(ultimo, { stato: "errore", motivo: String(e).slice(0, 120) });
     }
   }
   return ultimo;
 };
+
+/**
+ * Fra due fallimenti si tiene quello che **dice di più**.
+ *
+ * ⚠️ Non è un dettaglio di stile: se il primo fornitore risponde «la GPU
+ * gratuita è finita per oggi» e il secondo dà un errore generico, riportare il
+ * secondo cancella l'unica frase che una persona può usare. Un rifiuto che
+ * spiega vale più di uno che arriva dopo.
+ */
+const QUANTO_SPIEGA = { "non-configurato": 3, "senza-capacita": 2, errore: 1, ok: 4 } as const;
+
+const piuUtile = (a: EsitoCanzone, b: EsitoCanzone): EsitoCanzone =>
+  QUANTO_SPIEGA[b.stato] > QUANTO_SPIEGA[a.stato] ? b : a;
 
 /** Le tre forme in cui un fornitore può consegnare un file. */
 export const estraiUrl = (uscita: unknown): string | null => {
