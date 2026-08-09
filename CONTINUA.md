@@ -89,6 +89,79 @@ cancello roadmap verde · 11/11 prove di concorrenza sul ramo Neon.
 davvero su R2» — **senza chiudere le scritture**. È l'unica misura del
 comportamento vero di R2 che manchi.
 
+## 9 agosto 2026 (cinquantaduesimo blocco) - il cancello che avrebbe preso il difetto delle foto undici mesi fa
+
+Marco: «*vai con il cancello sulle rotte pubbliche*».
+
+### Perché mancava, ed è la parte istruttiva
+
+Il difetto delle foto — `/api/images` che rispondeva **401** a chi non ha un
+account — è vissuto **dal commit di fondazione fino a ieri**. Non perché
+nessuno guardasse: perché **nessun cancello poteva vederlo**.
+
+⚠️ **Tutte le prove del browser mockano le API** con `page.route`. È la scelta
+giusta per provare un'interfaccia — la rende deterministica — ma ha un prezzo
+che non era mai stato scritto: **una prova che finge la risposta non può
+accorgersi che quella vera è un rifiuto**. Le nostre 182 prove giravano tutte
+sopra un server finto, e sotto c'era una porta chiusa.
+
+### Cosa fa
+
+`smoke-demo-senza-account.mjs` fa l'opposto di tutte le altre: **non mocka
+niente e non finge nessuna sessione**. Apre `/demo`, `/gallery` e `/roadmap`
+come le apre un visitatore, sulla demo passa in rassegna i quindici pannelli uno
+per uno — perché le loro chiamate partono al primo montaggio, e senza quel giro
+si vedrebbe meno della metà del traffico — e registra il codice di ogni chiamata
+alle nostre API.
+
+Diventa rossa se **una rotta rifiuta chi non ha l'account** e non è nell'elenco
+dei rifiuti previsti. Quell'elenco è la parte che conta: oggi ha tre voci —
+modelli per abbonati (decisione di Marco del 2/8), abbonamento, Brand Kit —
+**ognuna col suo perché scritto accanto**. È il posto dove quelle decisioni
+stanno, invece che nella memoria di chi c'era.
+
+### Le tre difese, e sono tutte e tre collaudate
+
+· **Prende il difetto storico.** Rimesso `verifyAuth()` su `/api/images` e
+  ricostruito: rossa, con il messaggio «*una rotta rifiuta chi non ha l'account
+  su una pagina pubblica: /api/images → 401 — o è un difetto, o va scritta in
+  RIFIUTI_PREVISTI col suo perché*». È esattamente quello che sarebbe servito
+  undici mesi fa.
+· **L'elenco delle eccezioni non può marcire.** Ogni voce dev'essere *ancora
+  esercitata*: se una rotta smette di rifiutare, la sua riga diventa rossa e va
+  tolta. Collaudato aggiungendo un'eccezione finta: rossa. Senza questa metà,
+  l'elenco diventerebbe una lista di permessi che nessuno rilegge.
+· **Il controllo positivo.** Se le pagine non chiamassero nessuna API — una
+  rotta cambiata, un caricamento fallito — «nessun rifiuto» sarebbe vero e non
+  direbbe niente. Quindi si pretende che le chiamate ci siano davvero e che
+  almeno due siano riuscite: è il difetto che questa prova esiste per prendere,
+  ricreato dentro la prova stessa.
+
+### E due cose sul database di prova che Marco ha collegato
+
+✅ **Verificato che NON è la produzione**, prima di qualunque altra cosa e senza
+toccare niente: l'impronta del database in `.env.local` è **`12d676bd`**, quella
+di produzione è **`f00e0e51`**. Sono diverse. È lo strumento che il progetto si
+era costruito apposta (`improntaDatabase`, otto caratteri dell'host), e serviva
+proprio a rispondere a questa domanda senza fidarsi.
+
+⚠️ **E una conseguenza da sapere**: `.env.local` adesso contiene *soltanto*
+`DATABASE_URL`, quindi **`AUTH_SECRET` non c'è più** — e `test-invito` diventa
+rosso in locale, perché il token dell'invito si firma con quello. **Non è una
+regressione**: in CI il segreto c'è (un valore dedicato, non di produzione), e
+riavviando il server con quello stesso valore la suite torna **13/13**,
+misurato. Per rimetterla verde da qui basta una riga in `.env.local`; non l'ho
+aggiunta io perché quel file è di Marco.
+
+### Verifiche
+
+`smoke-demo-senza-account` **9/9** (nuova) · `smoke` 70/70 · `core` 21/21 ·
+`editor-color` 32/32 · `social` 30/30 (col segreto) · **2.374 unitarie** ·
+budget rispettati.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 (cinquantesimo blocco) - la quota gratuita finisce davvero, e il token di Marco non era un vezzo
 
 Marco: «*Ho verificato: è già tutto configurato. Su Hugging Face esiste il token
