@@ -24,6 +24,83 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (trentottesimo blocco) - la voce 99 esce da «Miei», e non e' una chiusura
+
+Marco: «*sposta la voce 99 fuori dalla tabella Miei*».
+
+### Perche', in una riga
+
+Quella tabella si intitola «**li posso fare da solo, non aspettano nessuno**», e
+della voce 99 non e' piu' mio niente: la mappa piano→prezzo l'ha consegnata il
+blocco L4 l'**8/8**, la riconciliazione delle due variabili vecchie e' di
+**stamattina**. Quello che resta — creare gli otto prezzi sul cruscotto Stripe —
+sono le credenziali di Marco. Una voce su cui non posso muovere un dito, ferma
+in fondo alla coda del lavoro mio, e' un posto dove non la cerca nessuno.
+
+### ⚠️ Non e' andata in `CHIUSE`, ed e' la distinzione che conta
+
+`CHIUSE` dice «**consegnato**»: se una frase di quella lista ricompare in una
+coda, la coda sta promettendo il passato. Gli otto prezzi **non esistono
+ancora**, quindi metterla li' avrebbe scritto una bugia dentro il cancello che
+serve a impedirle. E' uscita da un elenco, non e' stata chiusa.
+
+Dove vive adesso: la tabella «**Non miei**» di `ROADMAP.md` e la sezione
+«**Aperto, ma non mio**» di `docs/STATO.html`, insieme alle altre ventitre'
+righe che aspettano lui. Quelle non passano dalla coda canonica, ed e' giusto:
+quell'elenco sorveglia la coda del lavoro **mio**.
+
+### Che cosa e' stato toccato, e perche' quattro file e non uno
+
+Il cancello pretende che la tabella «Miei» e la coda canonica contengano le
+**stesse** voci, nelle due direzioni — una voce nella tabella e non nell'elenco
+e' rossa, e viceversa. Quindi togliere una riga sola non si puo': si tolgono
+tutte e tre insieme, piu' il numero dichiarato.
+
+· `check-roadmap-consistency.mjs`: via la riga dalla coda canonica, con scritto
+  sopra **perche' non e' una chiusura** — cosi' il prossimo che la cerca non la
+  rimette dentro credendo a una dimenticanza.
+· `ROADMAP.md`: via la posizione 59 dall'indice (era l'ultima, quindi nessuna
+  rinumerazione), il conteggio da **59 a 58**, via la riga da «Miei», e la riga
+  di «Non miei» **riscritta** perche' raccolga quello che serve sapere: che il
+  codice e' finito, che il prompt pronto sta in `COSE-DI-MARCO.md`, e che
+  finche' i prezzi non esistono il checkout **rifiuta** invece di far pagare
+  altro.
+· `docs/STATO.html`: la riga rossa esce dall'elenco «Cosa posso fare
+  autonomamente» e diventa una **scheda** in «Aperto, ma non mio», con il tempo
+  che ci vuole scritto sul contrassegno.
+· `docs/DOVE-SIAMO.md`: **rigenerato**, come sempre. Adesso dichiara 58 voci
+  aperte e la riga compare nella seconda lista invece che nella prima.
+
+### ⚠️ E due schede vecchie trovate li' accanto, NON toccate
+
+Nella stessa sezione «Aperto, ma non mio» di `docs/STATO.html` ci sono due
+cose che non sono piu' vere, e le scrivo qui invece di correggerle di mia
+iniziativa:
+
+· «**2f · SERVE MARCO — Generare musica con l'AI**» dice «*servono le repository
+  che Marco aveva indicato*». Le ha date il **31 luglio**, e il lavoro e' stato
+  **consegnato il 9/8** col blocco L10 (motore ACE-Step). E' una scheda che
+  chiede a Marco una cosa fatta due volte: e' esattamente il difetto che questo
+  blocco esiste per togliere, un elenco piu' in la'.
+· la scheda del **sito gemello** dice «43 commit dietro»: era il 3 agosto, e il
+  divario e' cresciuto ogni giorno da allora.
+
+### Verifiche
+
+Cancello roadmap **710 su 710**, `test:env` 7/7, lint pulito. Controllo positivo
+sulla copia intatta prima di toccare niente (712/712), e la lista rigenerata
+invece che ritoccata a mano.
+
+⚠️ **Sono due controlli in meno, non uno, e avevo scritto il numero sbagliato
+prima di misurarlo.** La differenza si spiega: una voce con `pubblica: null`
+porta **due** controlli — quello che pretende che compaia in `docs/STATO.html`
+e quello al contrario, che verifica che non sia finita sulla pagina pubblica
+con la sua frase interna. Avevo scritto «711, uno in meno» ragionando invece di
+guardare. E' la stessa forma dell'errore che questo progetto continua a pagare:
+un numero dedotto ha l'aria di un numero misurato.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 9 agosto 2026 (trentasettesimo blocco) - le due variabili vecchie di Stripe, e il cancello che le avrebbe trovate
 
 Marco: «*vai con la riconciliazione delle due variabili vecchie*».

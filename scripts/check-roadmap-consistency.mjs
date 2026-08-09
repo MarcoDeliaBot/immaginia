@@ -3563,7 +3563,18 @@ const CODA_CANONICA = [
   { voce: 95, nome: "lo stato di elaborazione su tutte le operazioni", stato: "Lo stato di elaborazione su tutte le operazioni", pubblica: null },
   { voce: 96, nome: "i limiti veri sulla pagina di confronto", stato: "I limiti veri sulla pagina di confronto", pubblica: null },
   { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
-  { voce: 99, nome: "gli otto Price ID su Stripe", stato: "Gli otto Price ID su Stripe", pubblica: null },
+  // ⚠️ LA VOCE 99 E' USCITA DA QUESTO ELENCO IL 9/8, E NON E' UNA CHIUSURA.
+  // Non va in `CHIUSE`: quella lista dice «consegnato», e gli otto prezzi su
+  // Stripe non esistono ancora. E' uscita perche' questo elenco governa la
+  // tabella «Miei — li posso fare da solo», nelle due direzioni, e della voce 99
+  // non e' piu' mio niente: la mappa piano→prezzo l'ha consegnata il blocco L4
+  // l'8/8, la riconciliazione delle due variabili vecchie e' del 9/8. Quello che
+  // resta — creare gli otto prezzi sul cruscotto — sono le credenziali di Marco.
+  // ⚠️ Vive adesso nella tabella «Non miei» di ROADMAP.md e nella sezione
+  // «Aperto, ma non mio» di `docs/STATO.html`, come le altre ventitre' righe che
+  // aspettano lui: quelle non passano da qui, ed e' giusto cosi' — questo elenco
+  // sorveglia la coda del lavoro MIO. Tenercela avrebbe obbligato la tabella
+  // «Miei» a ospitare per sempre una voce su cui non posso muovere un dito.
   { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
 ];
