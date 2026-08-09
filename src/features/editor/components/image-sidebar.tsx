@@ -201,13 +201,13 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
         </div>
       )}
       {isError && (
-        <div className="flex flex-col gap-y-4 items-center justify-center flex-1">
+        <div data-testid="images-error" className="flex flex-col gap-y-4 items-center justify-center flex-1">
           <AlertTriangle className="size-4 text-muted-foreground" />
           <p className="text-muted-foreground text-xs">{t("images.unavailable")}</p>
         </div>
       )}
       {!isLoading && !isError && images.length === 0 && (
-        <div className="flex flex-col gap-y-2 items-center justify-center flex-1 px-6 text-center">
+        <div data-testid="images-empty" className="flex flex-col gap-y-2 items-center justify-center flex-1 px-6 text-center">
           <p className="text-muted-foreground text-xs">
             {t("images.none", { query })}
           </p>
@@ -232,6 +232,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
             {images.map((image) => {
               return (
                 <button
+                  data-testid="image-item"
                   onClick={() => {
                     placeImage(image.urls.regular);
                     // Linee guida Unsplash: registra l'uso della foto

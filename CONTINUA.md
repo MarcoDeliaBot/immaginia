@@ -80,6 +80,211 @@ decisione da prendere dentro una voce sulla pagina d'ingresso.
 
 ---
 
+## 9 agosto 2026 (quarantacinquesimo blocco) - chiudere le scritture accendeva un rosso
+
+Marco: «fai la 2… attenzione, fai una verifica che nessuno abbia fatto questa
+task prima di scrivere anche una riga di codice». **Verificato prima**: il
+`catch` era ancora generico, e gli ultimi commit su quel file erano miei.
+
+**Il difetto.** La sonda di salute chiama `scriviSonda`, che con le scritture
+chiuse **lancia**. L'eccezione finiva nel catch generico e il bollino diceva
+**«storage guasto»** mentre lo storage stava benissimo ed era chiuso apposta.
+
+⚠️ Chiudere le scritture e' il gesto prudente che il pannello presenta come
+sempre permesso. Farlo diventare rosso **insegna a ignorare i rossi** — ed e'
+il modo in cui muore un controllo di salute.
+
+⚠️ **E c'era un secondo caso, mio, di stasera**: dall'aggiunta del conteggio
+sulle riletture, anche il tetto delle letture pieno faceva lanciare la sonda.
+Stesso rosso, altra causa.
+
+**La correzione.** Un rifiuto del tetto si riconosce **prima** del catch
+generico e torna `ok: true` con **`sospesa: true`** e il motivo. Il verde dice
+che niente e' rotto; `sospesa` impedisce di leggerlo come «round-trip
+riuscito» — la prova non e' passata, **non e' proprio partita**, e sono due
+cose diverse. I due motivi restano distinti: «chiuse dal pannello» e «tetto
+pieno» fanno cercare in posti diversi.
+
+**Verifiche**: typecheck pulito · 2.408 unitari verdi (3 nuovi) · build 0 ·
+cancello roadmap verde. Controllo positivo: togliendo il riconoscimento, due
+prove diventano rosse.
+
+## 9 agosto 2026 (quarantaquattresimo blocco) - due schede che raccontavano un altro giorno
+
+Marco: «*se non e' stato fatto, sistema le due schede vecchie di STATO.html; mi
+raccomando, prima di toccare qualunque cosa, verifica che non e' stato gia' fatto
+da qualcun altro*».
+
+**Verificato prima, come chiesto**: tutt'e due i difetti erano ancora su `main`,
+e anche nella copia non committata dell'altra sessione — che su `STATO.html` sta
+lavorando. Nessuno le aveva sistemate.
+
+### 1 · La musica chiedeva a Marco una cosa fatta il 31 luglio
+
+La scheda diceva: «*Chiesto e mai entrato in roadmap. Esiste solo la musica di
+sottofondo nello Studio Video. Servono le repository che Marco aveva indicato*».
+
+Tre affermazioni, tre volte falsa. Le repository le ha date il **31 luglio**; il
+lavoro e' **entrato** in roadmap come voce 65; ed e' stato **consegnato oggi**
+col blocco L10 — ACE-Step, codice MIT e pesi Apache-2.0 verificati alla fonte,
+costo misurato 0,021 $ a canzone, cioe' lo 0,84 $ al mese delle quaranta canzoni
+dell'Ultra.
+
+⚠️ **E resta nella sezione «Aperto, ma non mio», ma per un motivo diverso**:
+adesso aspetta `REPLICATE_API_TOKEN` su Vercel, due minuti. Non e' un dettaglio
+di forma — una scheda che aspetta la cosa sbagliata manda a fare la cosa
+sbagliata.
+
+### 2 · Il gemello era indietro sei volte piu' di quanto dicesse
+
+Diceva «**43 commit dietro**»: era il numero del **3 agosto**. Contati oggi:
+**255**, con l'ultimo commit di `staging` fermo al 2 agosto (`14856fa`).
+
+⚠️ **Il numero adesso porta la data accanto**, e la riga dice anche quale numero
+c'era prima. Un dato senza la sua data sembra vero per sempre: e' il difetto
+esatto che questa scheda aveva.
+
+### Perche' due schede sole, e perche' non ho toccato il resto
+
+Marco ha chiesto queste due. Ne segnalo una terza **senza averla toccata**: nella
+tabella «Non miei» di `ROADMAP.md` la riga *2f · musica con l'AI* dice ancora
+«*il lavoro e' passato a me ed e' la voce 65, in posizione 6*» — la voce 65 e'
+**chiusa** dal 9/8, quindi la posizione non esiste piu'. Non chiede niente a
+nessuno, quindi non fa danno; ma e' la stessa famiglia.
+
+### ⚠️ Quello che questo blocco NON risolve
+
+Nessun cancello guarda la sezione «Aperto, ma non mio»: `codaStato` si ferma
+**esattamente** al suo titolo, e quel taglio e' scritto apposta perche' quella
+sezione non e' una coda derivata. Quindi queste schede sono restate false per
+giorni **senza che niente diventasse rosso**, e potrebbero tornare a esserlo.
+Verificato prima di scrivere: nessuna delle cinquantasei frasi che il cancello
+cerca in `STATO.html` cade dentro le due schede. E' la stessa cosa scritta in
+ROADMAP.md e ripetuta stamattina: contro «il testo non e' piu' vero» non c'e'
+automatismo, serve rileggere.
+
+### Verifiche
+
+Cancello roadmap **710/710**, con il controllo positivo sulla copia intatta
+prima di toccare niente. `docs/DOVE-SIAMO.md` non cambia, ed e' giusto: si
+genera da `ROADMAP.md`, che qui non e' stato toccato.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 9 agosto 2026 (quarantatreesimo blocco) - le foto si vedono anche senza account, e un difetto che avevo riferito non esisteva
+
+Marco: «*vai con il 401 della ricerca foto. Prima di procedere, fa una verifica
+se non è stata fatta già da qualcun altro*».
+
+**Verifica fatta**: nessun commit tocca `/api/images` o `src/features/images/`,
+non è registrato né qui né in `ROADMAP.md`, e rimisurato sulla produzione era
+ancora **401** su tutte e due le rotte.
+
+### La causa non era una nostra decisione
+
+`verifyAuth()` stava sulle due rotte di lettura. Ho cercato **quando** è
+arrivato: commit `8d35886`, «*Nascita di Immaginia: fondazione dal fork
+canva-clone*». **È un pezzo del progetto da cui siamo partiti, che nessuno ha
+mai rivisto.**
+
+Quello che costava: `/demo` è l'unica superficie dell'editor senza account, ed è
+dove mandano tutte le pagine-strumento e la pagina degli annunci `/prova`. La
+prima cosa che uno prova — mettere una foto — sembrava rotta. Valeva anche per
+la scheda Foto del pannello «Sfondi», che usa la stessa API. ⚠️ E la beffa: nella
+rotta c'è già una **galleria di riserva libera** per quando nessun fornitore
+risponde, e col lucchetto davanti non si vedeva mai.
+
+### ⚠️ Aprire e basta sarebbe stato peggio
+
+Quelle rotte spendono la nostra quota di Unsplash/Pexels/Pixabay, e su
+`images.ts` **non c'era nessun limitatore** — ce l'hanno `ai.ts`, `feedback.ts`,
+`collaboration.ts`, `mcp.ts`. Quindi al posto del lucchetto è arrivato un limite
+per indirizzo: **60 richieste ogni 5 minuti** sulle due letture (scorrendo il
+pannello se ne consumano una decina) e **120** su `/track`.
+
+⚠️ **Anche `/track` perde il lucchetto**, e non è una svista: le linee guida di
+Unsplash pretendono che l'uso di una foto sia segnalato **sempre**, e con
+`verifyAuth()` la segnalazione di chi usa la demo falliva in silenzio — cioè
+segnalavamo meno usi di quelli veri proprio sulla superficie che ne fa di più.
+Il freno lì è più largo apposta: meglio segnalare troppo che rischiare l'accesso
+in produzione.
+
+⚠️ **Il freno torna i secondi di attesa, non la risposta**: se costruisse lui il
+`c.json`, il tipo della rotta diventerebbe un'unione e il client tipizzato non
+saprebbe più che `data` esiste.
+
+### ⚠️ E la cosa che conta di più: avevo riferito un difetto che non c'era
+
+Avevo scritto a Marco che «il pannello dà la colpa alla parola cercata invece di
+dire che non riesce a caricare», e gliel'avevo proposto come terzo punto da
+correggere. Lui ha detto di andare con tutti e tre.
+
+**Il terzo non esisteva.** Il ramo d'errore c'è, e si accende: misurato
+intercettando la chiamata con un 500, dopo ~8 secondi (i tre tentativi di React
+Query) il pannello mostra «Immagini non disponibili», e continua a mostrarlo a
+20 secondi.
+
+**Come ci ero cascato**: avevo letto la pagina in produzione con
+`document.body.innerText` e cercato la frase. Ma `images.none` e `bg.photos.none`
+in italiano sono **la stessa identica frase** — «Nessuna foto per «{query}».
+Prova con un'altra parola.» — e i due pannelli sono montati insieme. Ho letto la
+frase del pannello **Sfondi** e l'ho attribuita al pannello **Immagini**.
+
+⚠️ **Non è un dettaglio di misura, è la regola**: leggere il testo di una pagina
+non dice **chi** l'ha scritto. Adesso i due stati del pannello Immagini hanno
+un'etichetta (`images-error`, `images-empty`) e le foto pure (`image-item`):
+sono nate per distinguerli, e restano — sono la ragione per cui adesso lo so.
+
+La prova che c'era da fare l'ho fatta lo stesso, come **guardia di
+regressione**: quel messaggio deve continuare ad accendersi, perché è quello che
+la gente legge ogni volta che un fornitore tace.
+
+### Verifiche
+
+`smoke-foto-senza-account` **8/8** (nuova) · `smoke` 70/70 · `editor-color`
+32/32 · `core` 21/21 · `social` 30/30 · **2.366 unitarie** · budget e coerenza
+roadmap verdi.
+
+**Collaudo in due tempi**: tolto il freno → cade la sua asserzione da sola
+(«arrivato a 200»); rimesso il lucchetto → cadono **tre** asserzioni, fra cui
+«il pannello mostra le foto a chi non ha un account (0 foto)», che è
+esattamente quello che vedeva chi arrivava dalla pubblicità.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
+## 9 agosto 2026 (quarantaduesimo blocco) - «0 MB usati su 500» e il caricamento rifiutato
+
+Marco: «fai la 1, i due spazio usato divergenti».
+
+**Il difetto.** La rotta dello spazio sommava **solo i file confermati**;
+`controllaTetti` decide su confermati **piu' impegnati**. Quindi si poteva
+leggere «**0 MB usati su 500**» nel riquadro dell'account e vedersi rifiutare
+il caricamento con «hai finito lo spazio del tuo piano» — **senza niente da
+cancellare per fare posto**, perche' cio' che occupava non era un file ma una
+prenotazione.
+
+⚠️ Due numeri diversi per la stessa domanda sono **peggio di un numero
+sbagliato**: quello sbagliato lo si corregge, questi due si danno ragione a
+vicenda e chi guarda non capisce a chi credere.
+
+**La correzione.** `spazioUsato` somma adesso confermati + impegnati, la stessa
+somma che fa il tetto. E la rotta espone la parte impegnata separatamente, cosi'
+il riquadro puo' **spiegarla**: «di questi, X sono caricamenti ancora in corso:
+si liberano da soli, e non si possono cancellare». Senza quella riga il numero e
+il rifiuto continuerebbero a contraddirsi, solo con numeri diversi.
+
+⚠️ Una riga di contatore assente vale **zero impegnati**, non un errore: e'
+normale per chi non ha mai scritto da quando c'e' il tetto.
+
+**Verifiche**: typecheck pulito · 2.405 unitari verdi (4 nuovi) · build 0 ·
+cancello roadmap verde. Controllo positivo: tornando a contare i soli
+confermati, una prova diventa rossa.
+
+⚠️ **E ci sono ricascato**: avevo rimesso in una prova la bandiera `s` delle
+espressioni regolari, che il typecheck rifiuta — le prove sarebbero girate
+verdi lo stesso. Stesso errore di stamattina, stesso file.
+
 ## 9 agosto 2026 (quarantunesimo blocco) - quattro chiamate a R2 che non contava nessuno
 
 Marco: «fai la 8». Ottavo dei rilievi.

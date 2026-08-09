@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { Hono } from "hono";
-import { verifyAuth } from "@hono/auth-js";
+import type { Context } from "hono";
 import { zValidator } from "@hono/zod-validator";
 
 import { unsplash } from "@/lib/unsplash";
+import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import {
   anyExtraProvider,
   extraCurated,
@@ -65,9 +66,48 @@ const unsplashRandom = async (): Promise<StockImage[]> => {
   }
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LE FOTO SI VEDONO ANCHE SENZA ACCOUNT (9/8)
+//
+// `/demo` e' l'UNICA superficie dell'editor senza account, ed e' dove mandano
+// tutte le pagine-strumento e la pagina degli annunci `/prova`. Fino a oggi le
+// due rotte di lettura avevano `verifyAuth()`, quindi chi arrivava li' apriva
+// il pannello «Immagini» e non vedeva niente: la prima cosa che uno prova —
+// mettere una foto — sembrava rotta.
+//
+// ⚠️ E NON ERA UNA NOSTRA DECISIONE. Cercato: quel `verifyAuth()` arriva dal
+// commit `8d35886`, «Nascita di Immaginia: fondazione dal fork canva-clone».
+// E' un pezzo del progetto da cui siamo partiti, che nessuno ha mai rivisto.
+// La beffa e' che qui sotto c'e' gia' una galleria di riserva libera per
+// quando nessun fornitore risponde, e con il lucchetto davanti non si vedeva
+// mai.
+//
+// ⚠️ APRIRE SENZA UN FRENO SAREBBE STATO PEGGIO. Queste rotte spendono la
+// nostra quota di Unsplash/Pexels/Pixabay, e su questo file non c'era nessun
+// limitatore — ce l'hanno `ai.ts`, `feedback.ts`, `collaboration.ts`, `mcp.ts`.
+// Quindi il lucchetto se ne va e al suo posto arriva un limite per indirizzo:
+// 60 richieste ogni 5 minuti bastano a chiunque stia scegliendo una foto
+// (scorrendo il pannello se ne consumano una decina) e fermano chi raccoglie.
+// ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ Torna i secondi di attesa, non la risposta: se costruisse lui il `c.json`
+// il tipo della rotta diventerebbe un'unione e il client tipizzato non saprebbe
+// piu' che `data` esiste. La risposta la scrive ogni rotta, com'e' scritto in
+// `feedback.ts`.
+const freno = (c: Context, quante: number): number | null => {
+  const ip = getClientIp(c.req.raw.headers);
+  const rate = consumeRateLimit(`images:${ip}`, quante, 5 * 60_000);
+  c.header("X-RateLimit-Remaining", String(rate.remaining));
+  if (rate.allowed) return null;
+  c.header("Retry-After", String(rate.retryAfter));
+  return rate.retryAfter;
+};
+
 const app = new Hono()
   // "batch" serve solo al client per chiedere un'altra infornata di foto casuali
-  .get("/", verifyAuth(), zValidator("query", z.object({ batch: z.string().optional() })), async (c) => {
+  .get("/", zValidator("query", z.object({ batch: z.string().optional() })), async (c) => {
+    const attesa = freno(c, 60);
+    if (attesa !== null)
+      return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
     const batch = Math.max(1, parseInt(c.req.valid("query").batch ?? "1", 10) || 1);
 
     // Unsplash + Pexels + Pixabay in parallelo, mescolate. Ogni sorgente attiva
@@ -90,7 +130,6 @@ const app = new Hono()
   // L'API Unsplash serve al massimo 30 foto per pagina (e 50 pagine).
   .get(
     "/search",
-    verifyAuth(),
     zValidator(
       "query",
       z.object({
@@ -99,6 +138,9 @@ const app = new Hono()
       }),
     ),
     async (c) => {
+      const attesa = freno(c, 60);
+      if (attesa !== null)
+        return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
       const { q, page: rawPage } = c.req.valid("query");
       const page = Math.max(1, Math.min(50, parseInt(rawPage ?? "1", 10) || 1));
 
@@ -151,9 +193,17 @@ const app = new Hono()
   // "download" all'API. Obbligatorio per l'upgrade a produzione (5000 req/h).
   .get(
     "/track",
-    verifyAuth(),
     zValidator("query", z.object({ url: z.string() })),
     async (c) => {
+      // ⚠️ Anche questa perde il lucchetto, e non e' una svista: le linee guida
+      // di Unsplash pretendono che l'uso di una foto venga segnalato SEMPRE, e
+      // con `verifyAuth()` la segnalazione di chi usa la demo falliva in
+      // silenzio — cioe' segnalavamo meno usi di quelli veri proprio sulla
+      // superficie che ne fa di piu'. Il freno qui e' piu' largo (120): meglio
+      // segnalare troppo che rischiare l'accesso in produzione.
+      const attesa = freno(c, 120);
+      if (attesa !== null)
+        return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
       const { url } = c.req.valid("query");
 
       // Solo verso l'API Unsplash: niente proxy aperti.

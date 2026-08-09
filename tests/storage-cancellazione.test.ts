@@ -513,3 +513,78 @@ test("anche le RILETTURE delle sonde si contano", () => {
     assert.match(prima, /prenotaLettura\("sistema"\)/, `${f}: rilettura non contata`);
   }
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// I DUE «SPAZIO USATO» DIVERGENTI (9/8)
+//
+// La rotta sommava SOLO i file confermati; `controllaTetti` decide su
+// confermati PIU' impegnati. Si poteva leggere «0 MB usati su 500» e vedersi
+// rifiutare il caricamento con «hai finito lo spazio» — senza niente da
+// cancellare per fare posto, perche' cio' che occupava non era un file ma una
+// prenotazione.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const SPAZIO_LIB = leggi("../src/lib/server/spazio.ts");
+
+test("lo spazio usato somma confermati E impegnati, come fa il tetto", () => {
+  assert.match(SPAZIO_LIB, /usato: confermati \+ impegnati/);
+  assert.match(SPAZIO_LIB, /FROM "user_file" WHERE "userId"/, "manca la fonte dei confermati");
+  assert.match(SPAZIO_LIB, /"byte_prenotati" FROM "storage_utente"/, "manca la fonte degli impegnati");
+});
+
+test("la stessa somma la fa il tetto quando decide", () => {
+  // ⚠️ Due numeri diversi per la stessa domanda sono peggio di un numero
+  // sbagliato: quello sbagliato lo si corregge, questi si danno ragione a
+  // vicenda e chi guarda non capisce chi credere.
+  const logica = leggi("../src/features/storage/prenotazione-logica.ts");
+  assert.match(logica, /opts\.utente\.byteConfermati \+ opts\.utente\.bytePrenotati/);
+});
+
+test("una riga di contatore assente vale ZERO impegnati, non un errore", () => {
+  // E' normale per chi non ha mai scritto da quando c'e' il tetto.
+  // ⚠️ Niente bandiera `s`: il typecheck la rifiuta con il bersaglio
+  // configurato qui, e le prove girerebbero verdi lo stesso. Ci sono ricascato.
+  assert.match(SPAZIO_LIB, /byte_prenotati \?\? 0\)/);
+});
+
+test("la rotta e il riquadro espongono la parte impegnata", () => {
+  const rotta = leggi("../src/app/api/[[...route]]/spazio.ts");
+  assert.match(rotta, /impegnati: d\.impegnati/);
+  assert.match(rotta, /statoSpazio\(d\.usato/, "la barra usa ancora il numero vecchio");
+  const card = leggi("../src/app/(dashboard)/account/spazio-card.tsx");
+  assert.match(card, /data-testid="spazio-impegnati"/);
+  assert.match(card, /non si possono\s*\n?\s*cancellare/,
+    "non spiega che quei byte non si cancellano");
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CHIUDERE LE SCRITTURE ACCENDEVA UN ROSSO (9/8)
+//
+// La sonda di salute chiama `scriviSonda`, che con le scritture chiuse lancia.
+// L'eccezione finiva nel catch generico e il bollino diceva «storage guasto»
+// mentre lo storage stava benissimo ed era chiuso apposta.
+// ⚠️ Un rosso che compare quando fai la cosa giusta insegna a ignorare i rossi.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const SALUTE2 = leggi("../src/lib/server/storage-health.ts");
+
+test("un rifiuto del tetto NON diventa un guasto", () => {
+  assert.match(SALUTE2, /bloccato\?\.name === "StorageBloccato"/);
+  const i = SALUTE2.indexOf('bloccato?.name === "StorageBloccato"');
+  const rametto = SALUTE2.slice(i, i + 900);
+  assert.match(rametto, /ok: true/, "un rifiuto voluto resta rosso");
+  assert.match(rametto, /sospesa: true/, "un verde senza «sospesa» si legge come round-trip riuscito");
+});
+
+test("il rifiuto si riconosce PRIMA del catch generico", () => {
+  const i = SALUTE2.indexOf('bloccato?.name === "StorageBloccato"');
+  const generico = SALUTE2.indexOf("error: e instanceof Error");
+  assert.ok(i > 0 && generico > i, "il catch generico intercetta prima");
+});
+
+test("il motivo del rifiuto arriva a chi legge", () => {
+  // «Chiuse dal pannello» e «tetto delle letture pieno» sono due cose diverse:
+  // un messaggio unico farebbe cercare il difetto nel posto sbagliato.
+  assert.match(SALUTE2, /Le scritture sono chiuse dal pannello/);
+  assert.match(SALUTE2, /Il tetto ha sospeso l'operazione/);
+});
