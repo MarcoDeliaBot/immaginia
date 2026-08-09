@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -105,7 +106,11 @@ export function StrumentoSfondo({
           // «Se la vedi, ce l'hai»: l'elemento gia' decodificato evita una
           // seconda decodifica, che sul live falliva ("The source image could
           // not be decoded", 21/7).
-          const img = new Image();
+          // ⚠️ `document.createElement` e non `new Image()`: in questo file
+          // `Image` e' il componente di Next, e il costruttore del DOM resta
+          // coperto. `tsc` l'ha preso, ma a runtime sarebbe stato un guasto
+          // dentro il ramo che fa il lavoro.
+          const img = document.createElement("img");
           img.src = url;
           await img.decode();
           const png = await removeBackground(url, img);
@@ -281,19 +286,34 @@ export function StrumentoSfondo({
           >
             <span className="cmp-tag l">Prima</span>
             <span className="cmp-tag r">Dopo</span>
+            {/* `unoptimized`: le due sorgenti sono un object URL e un data URL
+                nati nel browser — non c'e' niente da ottimizzare sul server, e
+                l'ottimizzatore su un `data:` non saprebbe nemmeno che farsene. */}
             <div
               className="cmp-layer cmp-before"
               style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={prima} alt="L'immagine di partenza, con lo sfondo" />
+              <Image
+                src={prima}
+                alt="L'immagine di partenza, con lo sfondo"
+                fill
+                unoptimized
+                sizes="900px"
+                style={{ objectFit: "contain" }}
+              />
             </div>
             <div
               className="cmp-layer cmp-after"
               style={{ clipPath: `inset(0 0 0 ${pct}%)` }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={dopo} alt="La stessa immagine senza sfondo" />
+              <Image
+                src={dopo}
+                alt="La stessa immagine senza sfondo"
+                fill
+                unoptimized
+                sizes="900px"
+                style={{ objectFit: "contain" }}
+              />
             </div>
             <div className="cmp-handle" style={{ left: `${pct}%` }}>
               <span className="cmp-knob">
