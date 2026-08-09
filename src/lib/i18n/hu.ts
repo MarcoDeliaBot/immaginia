@@ -638,6 +638,7 @@ export const hu: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} zárolva",
   "props.locked.desc": "Ez az elem zárolva van: nem mozgatható, méretezhető, forgatható vagy törölhető. A szerkesztéshez oldd fel.",
   "props.width.short": "Sz",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "M",
   "props.collage": "Kollázs létrehozása ({count} fotó)",
   "props.rotation.hint": "15°-os lépések · Shift = szabad forgatás",

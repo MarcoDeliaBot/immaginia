@@ -24,6 +24,97 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (trentanovesimo blocco) - una foto non si deforma più per sbaglio, e il tetto è sceso invece di salire
+
+Marco, con lo scatto dell'editor: «*se vado sui pallini bianchi centrali,
+l'immagine si deforma. Verifica come funziona Photoshop o Illustrator, cerchiamo
+di adattarci a questo standard*».
+
+### I due programmi non dicono la stessa cosa, e Adobe ha cambiato idea
+
+Verificato, non ricordato. **Illustrator** è rimasto alla convenzione vecchia:
+trascini e deformi, lo Shift vincola. **Photoshop dal 2019 fa l'opposto**: una
+foto resta in proporzione da **qualunque** maniglia e lo Shift la libera; forme
+e tracciati restano liberi. Adobe ha fatto quel cambio nel suo programma più
+usato dopo anni di segnalazioni sulle deformazioni involontarie, e ha dovuto
+aggiungere un'opzione «torna come prima» per chi non si adattava.
+
+Marco ha scelto quella direzione: «*il programma non lo conosce nessuno, siamo
+ancora liberi di fare tutte le modifiche che vogliamo*».
+
+### Cosa facevamo, misurato
+
+Nessuno aveva mai configurato niente: eravamo sui valori predefiniti di Fabric
+(`uniformScaling: true`, `uniScaleKey: 'shiftKey'`). Quindi gli **angoli** erano
+già come Photoshop 2019, e i **pallini centrali** usavano `scalingX`/`scalingY`,
+che scalano un asse solo **sempre** — e lì lo Shift non fa niente. Da lì la
+trappola.
+
+⚠️ **Non si poteva riusare la funzione degli angoli.** Il calcolo uniforme di
+Fabric parte dalla **diagonale**: su una maniglia laterale il mouse resta a metà
+altezza, la componente verticale vale circa zero e il rapporto verrebbe fuori
+sbagliato — l'immagine si rimpicciolirebbe invece di seguire il dito. Serve il
+calcolo a un asse, e l'altro ricavato dal rapporto **bloccato all'inizio del
+gesto**: ricavarlo a ogni fotogramma lo farebbe derivare.
+
+### E il lucchetto, che era la sua domanda di partenza
+
+«*C'è un modo, senza toccare i pallini, per ingrandire in proporzione?*» I campi
+**L** e **A** c'erano già e **non erano legati**: scrivere solo la larghezza
+schiacciava l'immagine esattamente come i pallini centrali. Adesso c'è la
+catenella — ce l'hanno tutti e due i programmi Adobe — e il suo predefinito
+segue la stessa regola delle maniglie, detta dalla **stessa funzione**: due
+risposte separate alla stessa domanda prima o poi divergono, ed è il difetto
+trovato stamattina sull'altra metà di questo stesso lavoro.
+
+### ⚠️ Il budget ha bloccato la consegna, e ha fatto bene
+
+Il pacchetto dell'editor era a **864 byte** dal tetto (e a **64** su quello
+compresso) **prima** che toccassi qualcosa: verificato rimettendo i miei file
+alla versione di `origin` e ricostruendo, per non attribuirmi byte delle altre
+due sessioni. La consegna costa **+2.201 grezzi e +423 compressi**: sforato.
+
+**Prima ho pagato tutto il pagabile**, e i due tetti di righe sono rientrati:
+campi dimensione estratti in `properties/size-fields.tsx` (il pannello era a
+1.108 su 1.108, margine zero); commento accorciato in `use-editor.ts`;
+**un'icona sola** e già presente nel pacchetto invece di due nuove; la regola in
+un modulo suo perché il pannello non si tirasse dietro il motore delle maniglie
+(**−156 byte compressi, misurati**). Non bastava: restavano 1.337 grezzi.
+
+⚠️ **Non ho alzato il tetto.** Il file dice che quella è una decisione di Marco,
+e gliel'ho portata coi numeri. Ha scelto di **pagare**: sono uscite da `en.ts`
+le **78 chiavi di `quest.*`** — 3.921 byte che *ogni* pagina scaricava e che
+l'editor non mostra mai (voce 32). Verificato **prima** di muoverle che nessun
+file dell'editor ne nominasse una: altrimenti la registrazione dell'editor le
+avrebbe rimesse nel pacchetto iniziale e il guadagno sarebbe stato zero.
+
+```
+raw  1.678.136 → 1.676.724     gzip 507.936 → 507.410
+tetti 1.679.000 → 1.677.500          508.000 → 507.500
+```
+
+**I tetti SCENDONO**, non salgono: un margine guadagnato e lasciato lì diventa
+un permesso.
+
+### Verifiche
+
+`smoke-scala-foto` **12/12** (nuova) · `core` 21/21 · `social` verde ·
+`editor-color` 32/32 · `smoke` 70/70 · **2.366 unitarie** · `smoke-i18n-estratti`
+verde, quest compreso · typecheck, lint, prove tradotte, coerenza roadmap:
+verdi · **tutti i budget rispettati, con due tetti abbassati**.
+
+**Collaudo**: rimessi dentro due difetti — la regola che dice «nessuna foto» e
+il lucchetto che scala un asse solo — e la prova è diventata rossa su **sei**
+asserzioni.
+
+⚠️ **Confine dichiarato**: sulle maniglie laterali di una foto sparisce il
+ribaltamento per trascinamento (tirare oltre il lato opposto non specchia più,
+fa ricrescere). È voluto — specchiare per sbaglio è un difetto, e per farlo
+apposta c'è il pulsante «Specchia». Sugli angoli il ribaltamento resta intatto.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 (trentottesimo blocco) - la voce 99 esce da «Miei», e non e' una chiusura
 
 Marco: «*sposta la voce 99 fuori dalla tabella Miei*».

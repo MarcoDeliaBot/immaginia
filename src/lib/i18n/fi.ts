@@ -638,6 +638,7 @@ export const fi: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} lukittu",
   "props.locked.desc": "Tämä elementti on lukittu: sitä ei voi siirtää, skaalata, kiertää eikä poistaa. Avaa lukitus muokataksesi sitä.",
   "props.width.short": "L",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "K",
   "props.collage": "Luo kollaasi ({count} valokuvaa)",
   "props.rotation.hint": "15° pykälät · Shift = vapaa kierto",

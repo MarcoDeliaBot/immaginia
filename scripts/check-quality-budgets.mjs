@@ -1284,8 +1284,36 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // rialzo di stamattina: quel rialzo — deciso da Marco per la mesh — è
       // **ripagato** nella stessa giornata. Resta scritto qui sopra perché
       // successe davvero, ma il margine non se lo tiene nessuno.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_679_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_000, " B");
+      // ── ✅ 9/8, I DUE TETTI SCENDONO ANCORA — E NON ERANO MAI SALITI ─────
+      // La scala proporzionale delle foto (Marco: «se vado sui pallini bianchi
+      // centrali, l'immagine si deforma») e il lucchetto fra larghezza e
+      // altezza costano **+2.201 byte grezzi e +423 compressi**, misurati
+      // rimettendo i file alla versione di `origin` e ricostruendo — cosi' il
+      // conto non comprende i byte delle altre due sessioni.
+      // Il margine era 864 e 64: sforato di 1.337 e 356.
+      //
+      // ⚠️ **Il tetto non e' stato alzato.** Prima si e' pagato tutto il
+      // pagabile — i campi dimensione estratti in `properties/size-fields.tsx`
+      // (il pannello era a 1.108 su 1.108: margine zero), un'icona sola e gia'
+      // nel pacchetto invece di due nuove, e la regola in un modulo suo perche'
+      // il pannello non si tirasse dietro il motore delle maniglie (−156 byte
+      // compressi, misurati). Non bastava.
+      // Il resto l'ha pagato la **voce 32**, su decisione di Marco: le 78
+      // chiavi di `quest.*` sono uscite da `en.ts` in `en-quest.ts` — 3.921
+      // byte che OGNI pagina scaricava e che l'editor non mostra mai.
+      // Verificato prima di muoverle che nessun file dell'editor ne nominasse
+      // una: altrimenti la registrazione dell'editor le avrebbe rimesse nel
+      // pacchetto iniziale, e il guadagno sarebbe stato zero.
+      //
+      //   raw  1.678.136 → 1.676.724   ·   gzip 507.936 → 507.410
+      //
+      // I tetti scendono con loro — 1.679.000 → 1.677.500 e 508.000 → 507.500 —
+      // perche' un margine guadagnato e lasciato li' diventa un permesso.
+      // ⚠️ I 90 byte di margine sul gzip non sono un rischio: **misurato**, due
+      // build pulite di fila danno 507.936 e 507.935, cioe' **un byte** di
+      // variazione. Il «±130» che sta scritto piu' su e' del budget GREZZO.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_677_500, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 507_500, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

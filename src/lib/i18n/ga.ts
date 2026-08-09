@@ -638,6 +638,7 @@ export const ga: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} glasáilte",
   "props.locked.desc": "Tá an eilimint seo glasáilte: ní féidir í a bhogadh, a scálú, a rothlú ná a scriosadh. Díghlasáil í chun í a chur in eagar.",
   "props.width.short": "L",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "A",
   "props.collage": "Cruthaigh colláis ({count} grianghraf)",
   "props.rotation.hint": "Léim 15° · Shift = rothlú saor",

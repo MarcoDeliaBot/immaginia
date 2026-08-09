@@ -638,6 +638,7 @@ export const be: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} заблакаваны",
   "props.locked.desc": "Гэты элемент заблакаваны: яго нельга перамясціць, маштабаваць, паварочваць ці выдаліць. Разблакуйце яго, каб рэдагаваць.",
   "props.width.short": "Ш",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "В",
   "props.collage": "Стварыць калаж ({count} фота)",
   "props.rotation.hint": "Крокі па 15° · Shift = вольны паварот",

@@ -638,6 +638,7 @@ export const is: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} læst",
   "props.locked.desc": "Þessi þáttur er læstur: ekki er hægt að færa hann, skala, snúa eða eyða. Aflæstu honum til að breyta.",
   "props.width.short": "B",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "H",
   "props.collage": "Búa til klippimynd ({count} myndir)",
   "props.rotation.hint": "15° grip · Shift = frjáls snúningur",

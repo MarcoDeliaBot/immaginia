@@ -638,6 +638,7 @@ export const bg: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} заключен",
   "props.locked.desc": "Този елемент е заключен: не може да бъде преместван, мащабиран, завъртан или изтриван. Отключете го, за да го редактирате.",
   "props.width.short": "Ш",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "В",
   "props.collage": "Създай колаж ({count} снимки)",
   "props.rotation.hint": "Стъпки от 15° · Shift = свободно завъртане",

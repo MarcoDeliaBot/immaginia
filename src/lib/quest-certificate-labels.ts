@@ -11,6 +11,13 @@
 // non cambia con la lingua di chi lo guarda — come un diploma non si traduce
 // perché lo legge uno straniero. La pagina intorno resta multilingua.
 // ─────────────────────────────────────────────────────────────────────────────
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enQuest } from "@/lib/i18n/en-quest";
+
+// Le stringhe di Quest stanno fuori dal pacchetto iniziale (voce 32): chi le
+// usa se le porta dietro, cosi' l'editor non le scarica mai.
+registraDizionarioExtra(enQuest);
+
 import type { CertificateKind } from "@/lib/quest-certificate";
 
 export const ETICHETTE_PERCORSO: Record<string, string> = {

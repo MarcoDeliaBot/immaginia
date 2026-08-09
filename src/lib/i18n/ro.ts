@@ -638,6 +638,7 @@ export const ro: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} blocat",
   "props.locked.desc": "Acest element este blocat: nu poate fi mutat, scalat, rotit sau șters. Deblochează-l pentru a-l edita.",
   "props.width.short": "L",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "Î",
   "props.collage": "Creează colaj ({count} fotografii)",
   "props.rotation.hint": "Fixare la 15° · Shift = rotație liberă",

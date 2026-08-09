@@ -635,6 +635,7 @@ export const sq: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} i kyçur",
   "props.locked.desc": "Ky element është i kyçur: nuk mund të zhvendoset, shkallëzohet, rrotullohet ose fshihet. Shkyçe për ta redaktuar.",
   "props.width.short": "Gj",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "L",
   "props.collage": "Krijo kolazh ({count} foto)",
   "props.rotation.hint": "Kapje çdo 15° · Shift = rrotullim i lirë",

@@ -638,6 +638,7 @@ export const sl: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} zaklenjeno",
   "props.locked.desc": "Ta element je zaklenjen: ni ga mogoče premakniti, povečati, zavrteti ali izbrisati. Odkleni ga za urejanje.",
   "props.width.short": "Š",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "V",
   "props.collage": "Ustvari kolaž ({count} fotografij)",
   "props.rotation.hint": "Koraki po 15° · Shift = prosto vrtenje",

@@ -638,6 +638,7 @@ export const cs: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} zamčeno",
   "props.locked.desc": "Tento prvek je zamčený: nelze ho přesouvat, škálovat, otáčet ani mazat. Odemkněte ho pro úpravu.",
   "props.width.short": "Š",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "V",
   "props.collage": "Vytvořit koláž ({count} fotek)",
   "props.rotation.hint": "Skoky po 15° · Shift = volné otáčení",

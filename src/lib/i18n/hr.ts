@@ -638,6 +638,7 @@ export const hr: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} zaključano",
   "props.locked.desc": "Ovaj je element zaključan: ne može se pomicati, skalirati, rotirati ni brisati. Otključaj ga da ga urediš.",
   "props.width.short": "Š",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "V",
   "props.collage": "Stvori kolaž ({count} fotografija)",
   "props.rotation.hint": "Skokovi od 15° · Shift = slobodna rotacija",

@@ -1,3 +1,10 @@
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enQuest } from "@/lib/i18n/en-quest";
+
+// Le stringhe di Quest stanno fuori dal pacchetto iniziale (voce 32): chi le
+// usa se le porta dietro, cosi' l'editor non le scarica mai.
+registraDizionarioExtra(enQuest);
+
 export type QuestPath = "create" | "explore" | "contribute" | "work";
 
 export interface QuestMetrics {

@@ -436,6 +436,7 @@ export const enEditor = {
   "props.locked.badge": "{label} locked",
   "props.locked.desc": "This element is locked: it can't be moved, scaled, rotated or deleted. Unlock it to edit it.",
   "props.width.short": "W",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "H",
   "props.collage": "Create collage ({count} photos)",
   "props.rotation.hint": "15° snaps · Shift = free rotation",

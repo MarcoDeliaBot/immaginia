@@ -638,6 +638,7 @@ export const el: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} κλειδωμένο",
   "props.locked.desc": "Αυτό το στοιχείο είναι κλειδωμένο: δεν μπορεί να μετακινηθεί, να κλιμακωθεί, να περιστραφεί ή να διαγραφεί. Ξεκλειδώστε το για να το επεξεργαστείτε.",
   "props.width.short": "Π",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "Υ",
   "props.collage": "Δημιουργία κολάζ ({count} φωτογραφίες)",
   "props.rotation.hint": "Βήματα 15° · Shift = ελεύθερη περιστροφή",

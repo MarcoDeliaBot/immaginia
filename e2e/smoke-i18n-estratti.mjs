@@ -85,6 +85,14 @@ const PAGINE = {
   // sull'accesso. Dietro l'accesso questa riga sarebbe verde su una pagina che
   // la prova non ha mai potuto guardare.
   ordine: ["/acquista"],
+  // ── Il gruppo uscito il 9/8 per pagare la scala proporzionale (voce 32) ──
+  // Le 78 chiavi di `quest.*` le mostra il pannello Quest della Dashboard, che
+  // l'anteprima di sviluppo monta col contenuto vero. ⚠️ Le altre due
+  // superfici che le usano — la pagina dell'attestato pubblico e la sua
+  // immagine social — vogliono un token vero, quindi qui non si aprono: e'
+  // scritto perche' resti chiaro che quel pezzo NON e' guardato da questa
+  // prova, invece di sembrarlo.
+  quest: ["/dev/dashboard-preview"],
   // ── I 50 gruppi dei pannelli dell'editor (voce 82) ──────────────────────
   // Si vedono tutti su `/demo`, l'unica superficie dell'editor senza account.
   // ⚠️ Qui si prova che la superficie NON mostra chiavi grezze appena aperta;

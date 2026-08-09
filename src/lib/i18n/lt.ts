@@ -638,6 +638,7 @@ export const lt: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} užrakinta",
   "props.locked.desc": "Šis elementas užrakintas: jo negalima perkelti, keisti dydžio, pasukti ar ištrinti. Atrakinkite, kad galėtumėte redaguoti.",
   "props.width.short": "P",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "A",
   "props.collage": "Sukurti koliažą ({count} nuotraukų)",
   "props.rotation.hint": "15° žingsniai · Shift = laisvas sukimas",

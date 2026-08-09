@@ -9,6 +9,13 @@
 // Cosa NON premiamo, per scelta: il tempo passato dentro l'app. Le sfide
 // contano cose fatte (progetti, export, commenti utili, remix), mai minuti.
 // ─────────────────────────────────────────────────────────────────────────────
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enQuest } from "@/lib/i18n/en-quest";
+
+// Le stringhe di Quest stanno fuori dal pacchetto iniziale (voce 32): chi le
+// usa se le porta dietro, cosi' l'editor non le scarica mai.
+registraDizionarioExtra(enQuest);
+
 import type { QuestMetrics } from "@/lib/quest";
 
 export interface ChallengeDefinition {

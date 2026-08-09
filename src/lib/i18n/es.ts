@@ -638,6 +638,7 @@ export const es: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} bloqueado",
   "props.locked.desc": "Este elemento está bloqueado: no se puede mover, escalar, rotar ni eliminar. Desbloquéalo para editarlo.",
   "props.width.short": "An",
+  "props.lockRatio": "Mantener las proporciones",
   "props.height.short": "Al",
   "props.collage": "Crear collage ({count} fotos)",
   "props.rotation.hint": "Saltos de 15° · Shift = rotación libre",

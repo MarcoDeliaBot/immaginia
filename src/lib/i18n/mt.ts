@@ -638,6 +638,7 @@ export const mt: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} maqful",
   "props.locked.desc": "Dan l-element huwa maqful: ma jistax jiġi mċaqlaq, skalat, imdawwar jew imħassar. Iftħu biex teditjah.",
   "props.width.short": "W",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "G",
   "props.collage": "Oħloq kollaġ ({count} ritratti)",
   "props.rotation.hint": "Skattijiet ta' 15° · Shift = rotazzjoni libera",

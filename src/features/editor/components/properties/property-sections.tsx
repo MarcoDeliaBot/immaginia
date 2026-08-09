@@ -576,15 +576,21 @@ export const NumericField = ({
   value,
   onChange,
   onCommit,
+  testid,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   onCommit: () => void;
+  /** ⚠️ Serve perché l'etichetta («L», «A») è TRADOTTA: una prova agganciata a
+   *  quella diventa rossa il giorno che si cambia lingua, senza nessun difetto
+   *  sotto. È l'errore già pagato il 27/7 con l'`aria-label` del menu schede. */
+  testid?: string;
 }) => (
   <div className="flex items-center gap-1.5 rounded-md border px-2.5 py-1.5">
     <span className="font-mono text-[13px] text-muted-foreground">{label}</span>
     <input
+      data-testid={testid}
       value={value}
       onChange={(event) => onChange(event.target.value)}
       onBlur={onCommit}

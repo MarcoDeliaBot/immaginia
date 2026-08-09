@@ -31,6 +31,7 @@ import {
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
   apriModificaSfondo,
   chiudiModificaSfondo,
@@ -2186,6 +2187,10 @@ export const useEditor = ({
         borderOpacityWhenMoving: 1,
         cornerStrokeColor: "#7C3AED",
       });
+
+      // Foto in proporzione da ogni maniglia, Shift libera (9/8, Marco): la
+      // regola sta in `utils/scala-proporzionale.ts`, qui si accende una volta.
+      attivaScalaProporzionaleSulleFoto();
 
       // Backend filtri in 2D (CPU): gli Effetti V2 hanno solo applyTo2d —
       // col backend WebGL un filtro senza shader diventa un NO-OP muto.

@@ -638,6 +638,7 @@ export const nl: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} vergrendeld",
   "props.locked.desc": "Dit element is vergrendeld: het kan niet worden verplaatst, geschaald, gedraaid of verwijderd. Ontgrendel het om te bewerken.",
   "props.width.short": "B",
+  "props.lockRatio": "Verhoudingen behouden",
   "props.height.short": "H",
   "props.collage": "Collage maken ({count} foto's)",
   "props.rotation.hint": "Stappen van 15° · Shift = vrij draaien",

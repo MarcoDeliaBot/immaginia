@@ -635,6 +635,7 @@ export const fr: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} verrouillé",
   "props.locked.desc": "Cet élément est verrouillé : il ne peut pas être déplacé, redimensionné, pivoté ni supprimé. Déverrouillez-le pour le modifier.",
   "props.width.short": "L",
+  "props.lockRatio": "Conserver les proportions",
   "props.height.short": "H",
   "props.collage": "Créer un collage ({count} photos)",
   "props.rotation.hint": "Paliers de 15° · Shift = rotation libre",

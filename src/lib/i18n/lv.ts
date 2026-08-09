@@ -638,6 +638,7 @@ export const lv: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} bloķēts",
   "props.locked.desc": "Šis elements ir bloķēts: to nevar pārvietot, mērogot, pagriezt vai dzēst. Atbloķējiet to, lai rediģētu.",
   "props.width.short": "P",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "A",
   "props.collage": "Izveidot kolāžu ({count} fotoattēli)",
   "props.rotation.hint": "15° soļi · Shift = brīva pagriešana",

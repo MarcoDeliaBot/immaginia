@@ -33,6 +33,7 @@ import type { enBrandKit } from "./en-brandkit";
 import type { enTodo } from "./en-todo";
 import type { enGallery } from "./en-gallery";
 import type { enEditor } from "./en-editor";
+import type { enQuest } from "./en-quest";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
@@ -52,5 +53,6 @@ export type TranslationKey =
   | keyof typeof enBrandKit
   | keyof typeof enTodo
   | keyof typeof enGallery
-  | keyof typeof enEditor;
+  | keyof typeof enEditor
+  | keyof typeof enQuest;
 

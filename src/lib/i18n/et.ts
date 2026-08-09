@@ -638,6 +638,7 @@ export const et: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} lukustatud",
   "props.locked.desc": "See element on lukustatud: seda ei saa liigutada, skaleerida, pöörata ega kustutada. Muutmiseks ava lukk.",
   "props.width.short": "L",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "K",
   "props.collage": "Loo kollaaž ({count} fotot)",
   "props.rotation.hint": "15° sammud · Shift = vaba pööramine",

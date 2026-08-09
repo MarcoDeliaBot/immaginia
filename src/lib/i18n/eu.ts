@@ -638,6 +638,7 @@ export const eu: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} blokeatuta",
   "props.locked.desc": "Elementu hau blokeatuta dago: ezin da mugitu, eskalatu, biratu edo ezabatu. Desblokeatu editatzeko.",
   "props.width.short": "Z",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "A",
   "props.collage": "Sortu collagea ({count} argazki)",
   "props.rotation.hint": "15°-ko saltoak · Shift = biraketa librea",

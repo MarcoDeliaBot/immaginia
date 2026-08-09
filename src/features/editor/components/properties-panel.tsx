@@ -34,6 +34,7 @@ import { t, useI18n, type TranslationKey } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SliderField } from "@/features/editor/components/slider-field";
+import { SizeFields } from "@/features/editor/components/properties/size-fields";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 import {
   FRAME_LABEL_KEYS,
@@ -210,15 +211,6 @@ export const PropertiesPanel = ({
   const applyPos = () => {
     if (!selected) return;
     selected.set({ left: Number(x) || 0, top: Number(y) || 0 });
-    render();
-  };
-
-  const applySize = () => {
-    if (!selected) return;
-    const nw = Number(w);
-    const nh = Number(h);
-    if (nw > 0 && selected.width) selected.set({ scaleX: nw / selected.width });
-    if (nh > 0 && selected.height) selected.set({ scaleY: nh / selected.height });
     render();
   };
 
@@ -475,8 +467,7 @@ export const PropertiesPanel = ({
             <div className="grid grid-cols-2 gap-2">
               <Field label="X" value={x} onChange={setX} onCommit={applyPos} />
               <Field label="Y" value={y} onChange={setY} onCommit={applyPos} />
-              <Field label={t("props.width.short")} value={w} onChange={setW} onCommit={applySize} />
-              <Field label={t("props.height.short")} value={h} onChange={setH} onCommit={applySize} />
+              <SizeFields selected={selected} w={w} h={h} setW={setW} setH={setH} onRender={render} />
             </div>
           </Section>
 

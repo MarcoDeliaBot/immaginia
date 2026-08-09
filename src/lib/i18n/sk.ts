@@ -638,6 +638,7 @@ export const sk: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} zamknuté",
   "props.locked.desc": "Tento prvok je zamknutý: nedá sa presunúť, zmeniť jeho veľkosť, otočiť ani odstrániť. Ak ho chcete upraviť, odomknite ho.",
   "props.width.short": "Š",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "V",
   "props.collage": "Vytvoriť koláž ({count} fotografií)",
   "props.rotation.hint": "Prichytávanie po 15° · Shift = voľné otáčanie",

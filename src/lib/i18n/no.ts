@@ -638,6 +638,7 @@ export const no: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} låst",
   "props.locked.desc": "Dette elementet er låst: det kan ikke flyttes, skaleres, roteres eller slettes. Lås det opp for å redigere det.",
   "props.width.short": "B",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "H",
   "props.collage": "Lag kollasj ({count} bilder)",
   "props.rotation.hint": "15°-hakk · Shift = fri rotasjon",

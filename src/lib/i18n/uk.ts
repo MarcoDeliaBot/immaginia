@@ -638,6 +638,7 @@ export const uk: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} заблоковано",
   "props.locked.desc": "Цей елемент заблоковано: його не можна перемістити, масштабувати, обертати чи видалити. Розблокуйте його, щоб редагувати.",
   "props.width.short": "Ш",
+  "props.lockRatio": "Keep proportions",
   "props.height.short": "В",
   "props.collage": "Створити колаж ({count} фото)",
   "props.rotation.hint": "Крок 15° · Shift = вільне обертання",

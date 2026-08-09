@@ -638,6 +638,7 @@ export const de: Record<TranslationKey, string> = {
   "props.locked.badge": "{label} gesperrt",
   "props.locked.desc": "Dieses Element ist gesperrt: Es kann nicht verschoben, skaliert, gedreht oder gelöscht werden. Entsperre es, um es zu bearbeiten.",
   "props.width.short": "B",
+  "props.lockRatio": "Proportionen beibehalten",
   "props.height.short": "H",
   "props.collage": "Collage erstellen ({count} Fotos)",
   "props.rotation.hint": "15°-Schritte · Shift = freie Drehung",
