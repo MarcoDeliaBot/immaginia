@@ -92,3 +92,25 @@ export const programmaDopoIlPrimoAnno = (
     giriPrimaFase: giri,
   };
 };
+
+/**
+ * Quanto costerà dal tredicesimo mese, in centesimi — o `null` se non cambia.
+ *
+ * ⚠️ Serve alla conferma d'ordine, e passa **dalla stessa funzione** che decide
+ * il programma su Stripe invece di ricontrollare le fasce per conto suo. Non è
+ * eleganza: è l'unico modo di garantire che le due cose non divergano mai. Le
+ * due bugie possibili sono simmetriche e costano entrambe —
+ *  · annunciare un rincaro che poi non viene programmato è una cifra scritta in
+ *    un documento contrattuale e mai applicata;
+ *  · programmarne uno senza averlo annunciato è un aumento di prezzo che il
+ *    cliente non ha accettato, e l'art. 49 comma 5 del Codice del Consumo dice
+ *    che le informazioni date formano parte integrante del contratto.
+ * Con questa derivazione, se una delle due condizioni cade cadono tutte e due.
+ */
+export const prezzoDopoUnAnno = (
+  env: Ambiente,
+  fascia: { piano: Piano; periodicita: Periodicita; fase: FasePro },
+): number | null => {
+  if (!programmaDopoIlPrimoAnno(env, fascia)) return null;
+  return risolviPrezzoIn(env, "pro", fascia.periodicita, "rinnovo")?.centesimi ?? null;
+};

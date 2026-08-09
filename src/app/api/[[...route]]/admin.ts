@@ -157,58 +157,6 @@ const app = new Hono<{ Variables: AdminVariables }>()
     const { potaCestino } = await import("@/lib/server/cestino-pota");
     return c.json(await potaCestino(authUserId(await authOf(c)) ?? "admin"));
   })
-  // ── IL TETTO DELLO STORAGE: GUARDARE E COMANDARE (8/8 sera) ──
-  // ⚠️ Esistono perche' il tetto era stato spinto SENZA un modo di aprirlo:
-  // l'unica via era una riga di SQL a mano sul database di produzione.
-  .get("/storage-tetto", async (c) => {
-    if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
-    const { statoTetto } = await import("@/lib/server/storage-tetto-comando");
-    c.header("Cache-Control", "no-store");
-    return c.json(await statoTetto());
-  })
-  // ⚠️ IN POST, e non e' una formalita': cambia se il prodotto puo' scrivere su
-  // un servizio che si paga. Una rotta cosi' in GET la esegue da sola
-  // l'anteprima di un link in una chat.
-  .post(
-    "/storage-tetto",
-    zValidator(
-      "json",
-      z.object({
-        // `apri: false` chiude e non vuole altro. `apri: true` PRETENDE il
-        // numero: aprire e' un'affermazione su quanto c'e' gia' su R2.
-        apri: z.boolean(),
-        byteGiaOccupati: z.number().int().min(0).optional(),
-      }),
-    ),
-    async (c) => {
-      if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
-      const { apri, byteGiaOccupati } = c.req.valid("json");
-      const modulo = await import("@/lib/server/storage-tetto-comando");
-      const userId = authUserId(await authOf(c)) ?? "admin";
-
-      if (!apri) {
-        const esito = await modulo.chiudiLeScritture();
-        if (esito.ok) await logActivity(userId, "storage.chiudi");
-        return c.json(esito);
-      }
-      if (byteGiaOccupati === undefined) {
-        return c.json(
-          {
-            ok: false,
-            errore:
-              "Per aprire serve dichiarare quanti byte ci sono gia' su R2: " +
-              "aprire a zero su un bucket pieno costruisce il tetto su un totale falso.",
-          },
-          400,
-        );
-      }
-      const esito = await modulo.apriLeScritture(byteGiaOccupati);
-      if (esito.ok) {
-        await logActivity(userId, "storage.apri", undefined, String(byteGiaOccupati));
-      }
-      return c.json(esito);
-    },
-  )
   // ── SEED GALLERIA (20/7): semina /esplora coi nostri template built-in così
   // non è mai vuota (piano Social S1). Attribuiti a un account UFFICIALE
   // @immaginia (creato qui; "immaginia" è riservato via API). Idempotente:

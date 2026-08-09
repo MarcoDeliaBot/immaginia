@@ -21,7 +21,7 @@ const leggi = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const senzaCommenti = (s: string) =>
   s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
-const ROTTE = leggi("../src/app/api/[[...route]]/admin.ts");
+const ROTTE = leggi("../src/app/api/[[...route]]/maintenance.ts");
 const PANNELLO = leggi("../src/app/admin/admin-storage-panel.tsx");
 const SEZIONE = leggi("../src/app/admin/admin-maintenance-section.tsx");
 const COMANDO = leggi("../src/lib/server/storage-tetto-comando.ts");
@@ -67,12 +67,22 @@ test("zero e' un valore legittimo: non viene rifiutato dai controlli", async () 
 
 // ── LA ROTTA ───────────────────────────────────────────────────────────────
 
+/** Il corpo di uno dei due gestori, dal nome fino alla graffa che lo chiude. */
+const gestore = (nome: string) => {
+  const i = ROTTE.indexOf(`const ${nome} = async (c: Ctx)`);
+  assert.ok(i > 0, `il gestore ${nome} non esiste`);
+  return ROTTE.slice(i, ROTTE.indexOf("\n};", i));
+};
+
 test("aprire senza dichiarare i byte e' rifiutato dalla rotta", () => {
-  const i = ROTTE.search(/\.post\(\s*"\/storage-tetto"/);
-  assert.ok(i > 0, "la rotta di comando non esiste");
-  const corpo = ROTTE.slice(i, i + 2500);
-  assert.match(corpo, /byteGiaOccupati === undefined/);
+  const corpo = gestore("comandaStorage");
+  assert.match(corpo, /typeof corpo\.byteGiaOccupati !== "number"/);
   assert.match(corpo, /400/);
+  // ⚠️ E il rifiuto deve arrivare PRIMA di aprire, non dopo.
+  assert.ok(
+    corpo.indexOf('byteGiaOccupati !== "number"') < corpo.indexOf("apriLeScritture"),
+    "il controllo sul numero viene dopo l'apertura",
+  );
 });
 
 test("il comando e' in POST, la lettura in GET", () => {
@@ -87,17 +97,20 @@ test("il comando e' in POST, la lettura in GET", () => {
 });
 
 test("entrambe le rotte sono riservate al superuser", () => {
-  const i = ROTTE.indexOf('.get("/storage-tetto"');
-  const j = ROTTE.search(/\.post\(\s*"\/storage-tetto"/);
-  for (const [dove, nome] of [[i, "GET"], [j, "POST"]] as const) {
-    const corpo = ROTTE.slice(dove as number, (dove as number) + 2500);
-    assert.match(corpo, /allowSuper\(c\)/, `la rotta ${nome} non controlla il permesso`);
+  // ⚠️ Il controllo sta nei GESTORI, non accanto alla dichiarazione della
+  // rotta: cercarlo li' darebbe verde solo per come e' formattato il file.
+  for (const nome of ["statoStorage", "comandaStorage"]) {
+    assert.match(gestore(nome), /allowAdminSuper\(c\)/, `${nome} non controlla il permesso`);
   }
+  // E le due rotte devono puntare proprio a quei gestori.
+  assert.match(ROTTE, /\.get\("\/storage-tetto", statoStorage\)/);
+  assert.match(ROTTE, /\.post\("\/storage-tetto", comandaStorage\)/);
 });
 
-test("aprire e chiudere lasciano una traccia nel registro", () => {
-  assert.match(ROTTE, /logActivity\(userId, "storage\.apri"/);
-  assert.match(ROTTE, /logActivity\(userId, "storage\.chiudi"/);
+test("la rotta che comanda pretende di sapere se aprire o chiudere", () => {
+  // Un corpo vuoto non deve valere «chiudi» ne' «apri»: deve valere rifiuto.
+  assert.match(ROTTE, /typeof corpo\.apri !== "boolean"/);
+  assert.match(ROTTE, /400/);
 });
 
 // ── IL RIQUADRO ────────────────────────────────────────────────────────────

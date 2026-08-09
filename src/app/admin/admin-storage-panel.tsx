@@ -65,7 +65,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
     setInCorso(true);
     setErrore(null);
     try {
-      const r = await fetch("/api/admin/storage-tetto", { headers: adminHeaders(adminKey) });
+      const r = await fetch("/api/maintenance/storage-tetto", { headers: adminHeaders(adminKey) });
       setStato((await r.json()) as Stato);
     } catch (e) {
       setErrore(e instanceof Error ? e.message : "lettura fallita");
@@ -88,7 +88,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
         const byteGiaOccupati = apri
           ? Math.round(Number(gb.replace(",", ".")) * GB)
           : undefined;
-        const r = await fetch("/api/admin/storage-tetto", {
+        const r = await fetch("/api/maintenance/storage-tetto", {
           method: "POST",
           headers: { ...adminHeaders(adminKey), "Content-Type": "application/json" },
           body: JSON.stringify({ apri, byteGiaOccupati }),

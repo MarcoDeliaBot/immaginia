@@ -75,6 +75,60 @@ const esegui = async (c: Ctx, scrivi: boolean) => {
   }
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// IL TETTO DELLO STORAGE: GUARDARE E COMANDARE (8/8 sera)
+//
+// ⚠️ Esistono perche' il tetto era stato spinto in produzione SENZA un modo di
+// aprirlo: l'unica via era una riga di SQL a mano sul database.
+//
+// ⚠️ Stanno qui e non in `admin.ts` perche' li' avrebbero sfondato il budget
+// che tiene quel file sotto le 1.040 righe. Il tetto non si alza: si paga il
+// posto — e la manutenzione e' comunque la loro casa naturale, accanto alla
+// bonifica delle immagini e al recupero.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const statoStorage = async (c: Ctx) => {
+  if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+  const { statoTetto } = await import("@/lib/server/storage-tetto-comando");
+  c.header("Cache-Control", "no-store");
+  return c.json(await statoTetto());
+};
+
+/**
+ * ⚠️ IN POST, e non e' una formalita': cambia se il prodotto puo' scrivere su
+ * un servizio che si paga. Una rotta cosi' in GET la esegue da sola
+ * l'anteprima di un link in una chat.
+ */
+const comandaStorage = async (c: Ctx) => {
+  if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+
+  const corpo = (await c.req.json().catch(() => null)) as
+    | { apri?: unknown; byteGiaOccupati?: unknown }
+    | null;
+  if (!corpo || typeof corpo.apri !== "boolean") {
+    return c.json({ ok: false, errore: "Serve dire se aprire o chiudere." }, 400);
+  }
+
+  const modulo = await import("@/lib/server/storage-tetto-comando");
+  if (!corpo.apri) return c.json(await modulo.chiudiLeScritture());
+
+  // ⚠️ Aprire PRETENDE il numero: aprire a zero su un bucket pieno costruisce
+  // il tetto su un totale falso, e quel tetto direbbe «hai ancora otto giga»
+  // quando magari ne restano due.
+  if (typeof corpo.byteGiaOccupati !== "number") {
+    return c.json(
+      {
+        ok: false,
+        errore:
+          "Per aprire serve dichiarare quanti byte ci sono gia' su R2: " +
+          "aprire a zero su un bucket pieno costruisce il tetto su un totale falso.",
+      },
+      400,
+    );
+  }
+  return c.json(await modulo.apriLeScritture(corpo.byteGiaOccupati));
+};
+
 const app = new Hono<{ Variables: AdminVariables }>()
   // ── LA PROVA A VUOTO E' UNA GET, LA SCRITTURA E' UNA POST (27/7) ──
   // La prima versione faceva scrivere anche la GET, con `?scrivi=1`. Sbagliato,
@@ -190,6 +244,8 @@ const app = new Hono<{ Variables: AdminVariables }>()
     });
   })
   .get("/offload-sweep", (c) => esegui(c, false))
-  .post("/offload-sweep", (c) => esegui(c, true));
+  .post("/offload-sweep", (c) => esegui(c, true))
+  .get("/storage-tetto", statoStorage)
+  .post("/storage-tetto", comandaStorage);
 
 export default app;

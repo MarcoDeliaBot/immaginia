@@ -50,6 +50,24 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    date: "2026-08-09",
+    title: "Rimuovi lo sfondo: adesso funziona davvero dalla pagina",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Su immaginia.com/rimuovi-sfondo togli lo sfondo a una foto e scarichi il PNG trasparente senza registrarti. Va detto com'era prima, perché è più onesto che far finta di niente: quella pagina mostrava un esempio finto: qualunque immagine sceglievi, il risultato era sempre lo stesso disegno, e il pulsante di download non scaricava niente. Adesso lavora sulla tua immagine.",
+      },
+      {
+        kind: "migliorato",
+        text: "La foto non parte da nessuna parte: lo scontorno avviene dentro il tuo browser, quindi l'immagine non arriva né a noi né a nessun altro. La prima volta il browser scarica il modello (circa 98 MB) e poi se lo tiene: dalla seconda foto in poi parte subito.",
+      },
+      {
+        kind: "corretto",
+        text: "La pagina diceva di accettare file fino a 40 MB: il limite vero è 16 MB, ed è quello che c'è scritto adesso. E diceva che le immagini venivano cancellate dopo un'ora dai nostri server — non succedeva, perché non ci arrivano mai.",
+      },
+    ],
+  },
+  {
     date: "2026-08-07",
     title: "Le immagini che generi con l'AI adesso restano",
     changes: [

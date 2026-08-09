@@ -13,7 +13,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-08 · **60 voci aperte**
+> Aggiornato: 2026-08-09 · **60 voci aperte**
 
 ---
 

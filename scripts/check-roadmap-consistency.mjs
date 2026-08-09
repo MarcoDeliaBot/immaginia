@@ -1180,6 +1180,119 @@ check(
   Boolean(DATA_ROADMAP) && publicPage.includes(`const UPDATED_AT = "${DATA_ROADMAP}"`),
   `la roadmap pubblica dichiara la stessa data di ROADMAP.md (${DATA_ROADMAP})`,
 );
+
+// ═══════════════════════════════════════════════════════════════════════════
+// IL DIARIO: DUE NUMERI UGUALI NELLO STESSO GIORNO, E UNA DATA FERMA (9/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL PRIMO DIFETTO: OTTO COLLISIONI ──
+// L'8 agosto due sessioni hanno lavorato sullo stesso clone e hanno numerato i
+// blocchi **in parallelo**: sette coppie con lo stesso numero in un giorno solo,
+// piu' una il 7/8. «Il sedicesimo blocco» smetteva di indicare qualcosa.
+// ⚠️ E la riparazione ha rivelato una cosa che vale piu' della riparazione: la
+// posizione nel file NON e' l'ordine vero. Ogni sessione inserisce sopra il
+// PROPRIO blocco precedente, non in cima al file, quindi le due colonne si
+// intrecciano — misurato: «la schermata di consenso» (commit delle 23:15) sta
+// PIU' IN BASSO di un blocco delle 23:07. I numeri sono stati rifatti sull'ora
+// del commit letta da git, non sulla posizione: era l'unica misura disponibile.
+//
+// ── PERCHE' IL CONTROLLO E' SUL GIORNO E NON SULLA SEQUENZA ──
+// Pretendere «primo, secondo, terzo senza salti» obbligherebbe a rinumerare
+// tutto il giorno ogni volta che una sessione ne inserisce uno: due sessioni si
+// romperebbero a vicenda il gate. L'unicita' invece regge il parallelismo —
+// basta che chi scrive guardi che il numero non sia gia' preso.
+const BLOCCHI_DIARIO = [
+  ...continua.matchAll(/^## (\d{1,2} [a-zà-ù]+ \d{4})[^(\n]*\(([a-zà-ù]+) blocco/gm),
+];
+const CHIAVI_BLOCCHI = BLOCCHI_DIARIO.map((m) => `${m[1]} · ${m[2]}`);
+const blocchiDoppi = [
+  ...new Set(CHIAVI_BLOCCHI.filter((k, i) => CHIAVI_BLOCCHI.indexOf(k) !== i)),
+];
+check(
+  BLOCCHI_DIARIO.length > 0 && blocchiDoppi.length === 0,
+  `nessun giorno di CONTINUA.md ha due blocchi con lo stesso numero (doppi: ${blocchiDoppi.join(" | ") || "nessuno"})`,
+);
+
+// ── IL SECONDO DIFETTO: LA DATA IN CIMA ERA FERMA DI SEI GIORNI ──
+// `CONTINUA.md` diceva «Aggiornato: 3 agosto» sopra venti blocchi piu' recenti,
+// e la stessa data era stampata sulla **roadmap pubblica**. Il controllo che
+// c'era legava la data alla VERSIONE — ma dal 3/8 le consegne escono senza
+// numero di release, quindi la versione non si muove piu' e legarcisi non
+// misurava niente. La data ora si lega al **blocco piu' recente del diario**,
+// che e' l'unica cosa che si muove per forza a ogni consegna.
+// ⚠️ Si prende il massimo, non la prima riga: per il difetto qui sopra il
+// blocco in cima al file non e' sempre il piu' recente.
+const MESI_IT = [
+  "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+  "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
+];
+const DATE_DIARIO = [...continua.matchAll(/^## (\d{1,2}) ([a-zà-ù]+) (\d{4})/gm)]
+  .map((m) => ({
+    testo: `${Number(m[1])} ${m[2]} ${m[3]}`,
+    ordine: Number(m[3]) * 10000 + (MESI_IT.indexOf(m[2]) + 1) * 100 + Number(m[1]),
+    mese: MESI_IT.indexOf(m[2]),
+  }))
+  .filter((d) => d.mese >= 0);
+const BLOCCO_PIU_RECENTE = DATE_DIARIO.reduce(
+  (a, b) => (b.ordine > a.ordine ? b : a),
+  DATE_DIARIO[0] ?? { testo: "", ordine: 0 },
+);
+const DATA_CONTINUA = continua.match(/^> Aggiornato: \*\*([^*]+)\*\*/m)?.[1]?.trim();
+check(
+  Boolean(DATA_CONTINUA) && DATA_CONTINUA === BLOCCO_PIU_RECENTE.testo,
+  `CONTINUA.md dichiara la data del suo blocco piu' recente (dice: ${DATA_CONTINUA ?? "niente"}, il blocco piu' recente e' del ${BLOCCO_PIU_RECENTE.testo || "nessuno"})`,
+);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// /rimuovi-sfondo NON PUO' TORNARE A ESSERE UNA FINTA (9/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// La pagina era un PROTOTIPO spedito in produzione: `toResult()` aspettava 1,7
+// secondi e scopriva un risultato disegnato in CSS, il pulsante di download
+// cambiava etichetta senza scaricare niente, e la zona di rilascio dichiarava
+// «fino a 40 MB» contro un limite vero di 16. Pubblica, nella sitemap, e nessun
+// controllo la guardava: l'audit SEO legge la sitemap e verifica i METADATI —
+// vedeva una pagina perfetta perche' guardava le cose giuste sul piano
+// sbagliato.
+//
+// ── COSA GUARDANO QUESTI CONTROLLI ──
+// Non che la pagina «funzioni» (quello lo prova `smoke-rimuovi-sfondo` in
+// browser), ma che non possa tornare a MENTIRE: niente file HTML iniettato,
+// nessun numero scritto a mano, il download che e' un file vero, e il motore
+// caricato con `import()` — perche' uno statico rimetterebbe transformers.js
+// nel pacchetto di una pagina di marketing.
+const pagRs = read("src/app/(marketing)/rimuovi-sfondo/page.tsx");
+const strumentoRs = read("src/app/(marketing)/rimuovi-sfondo/strumento-sfondo.tsx");
+check(
+  !existsSync(resolve(root, "src/app/(marketing)/rimuovi-sfondo/_rs.html")) &&
+    !/toResult|dangerouslySetInnerHTML=\{\{ __html: html/.test(pagRs),
+  "/rimuovi-sfondo non ha piu' il prototipo iniettato ne' il risultato simulato",
+);
+check(
+  /import\("@\/lib\/remove-bg"\)/.test(strumentoRs) &&
+    !/^import .*from "@\/lib\/remove-bg"/m.test(strumentoRs),
+  "il motore di scontorno arriva con import() e non nel pacchetto della pagina",
+);
+// Il download e' un `<a download>`: un pulsante che cambia etichetta puo'
+// fingere, un file scritto dal browser no.
+check(
+  /href=\{dopo\}[\s\S]{0,80}download="/.test(strumentoRs),
+  "il download di /rimuovi-sfondo e' un file vero, non un'etichetta che cambia",
+);
+// I due numeri della pagina sono DERIVATI: il limite dalla costante degli
+// upload, il peso del modello dalla tabella che ne verifica l'impronta.
+check(
+  /MAX_UPLOAD_MB/.test(pagRs) && /VERIFIED_MODELS\[/.test(pagRs) && !/40 MB/.test(pagRs),
+  "il limite e il peso del modello si derivano dal codice, non sono scritti a mano",
+);
+// E la prova in browser esiste ed e' registrata: una suite che non gira non
+// fallisce (e' la ragione per cui `e2e/suite-groups.mjs` esiste).
+check(
+  existsSync(resolve(root, "e2e/smoke-rimuovi-sfondo.mjs")) &&
+    read("package.json").includes("e2e/smoke-rimuovi-sfondo.mjs"),
+  "la prova in browser di /rimuovi-sfondo esiste ed e' in package.json",
+);
 // ── LA PROVA DEL CARICAMENTO NON PUO' TORNARE AD ASPETTARE UNA PAROLA ───────
 // Il 29/7 il ramo principale era rosso per un'ora intera: la prova
 // cercava «riprova» per dieci secondi e «again» solo dopo. Su CI, che parla
@@ -2505,7 +2618,14 @@ check(
 // Riscritti perche' quelli vecchi dicevano «durante la beta il servizio e'
 // gratuito» e le parole recesso, rimborso, rinnovo e disdetta comparivano ZERO
 // volte. Prima di incassare un euro serviva un contratto che le contenesse.
-const legale = read("src/features/legal/legal-content.tsx");
+// ⚠️ DUE FILE DAL 9/8, e i controlli sotto devono vederli tutti e due. Il testo
+// dei documenti e' stato spostato in `legal-testi.ts` perche' la conferma
+// d'ordine deve allegare i Termini, e il componente della pagina vive nel
+// browser. Chi legge solo il componente non troverebbe piu' nessuna delle
+// parole che questi cancelli pretendono — e passerebbe, trovando il vuoto.
+const legale =
+  read("src/features/legal/legal-content.tsx") +
+  read("src/features/legal/legal-testi.ts");
 {
   const mancanti = ["recesso", "rimborso", "rinnovo", "disdet", "14 giorni", "withdrawal", "refund"]
     .filter((w) => !legale.toLowerCase().includes(w));
@@ -2541,6 +2661,72 @@ check(
   /non sono ancora attivi/.test(legale) && /not switched on yet/.test(legale),
   "i Termini dicono, in tutte e due le lingue, che oggi non si puo' comprare",
 );
+// ── LA CONFERMA D'ORDINE (9/8) ──────────────────────────────────────────────
+// L'art. 51 comma 7 del Codice del Consumo pretende che dopo un acquisto a
+// distanza il cliente riceva la conferma del contratto su un mezzo durevole.
+// Fino al 9/8 Immaginia non la mandava. Questi controlli sorvegliano le tre
+// cose che, sbagliate, non fanno rumore da nessuna parte.
+const conferma = read("src/features/legal/conferma-ordine.ts");
+const societa = read("src/features/legal/societa.ts");
+const testiLegali = read("src/features/legal/legal-testi.ts");
+{
+  // 1. I DATI DELLA SOCIETA' SONO GLI STESSI NEL CONTRATTO E NELLA CONFERMA.
+  // La conferma li legge da `societa.ts`, i Termini li portano scritti in
+  // prosa: senza questo controllo la sede potrebbe cambiare in un posto solo,
+  // e divergerebbero in silenzio su due documenti contrattuali.
+  const valori = [...societa.matchAll(/^\s*(?:ragioneSociale|via|citta|partitaIva|sdi|email):\s*"([^"]+)"/gm)]
+    .map((m) => m[1]);
+  const assenti = valori.filter((v) => !testiLegali.includes(v));
+  check(
+    valori.length === 6 && assenti.length === 0,
+    `i dati della societa' combaciano fra la conferma d'ordine e i Termini (assenti: ${assenti.join(", ") || "nessuno"})`,
+  );
+}
+{
+  // 2. LA CONFERMA ESCE DAL WEBHOOK, E DENTRO UN `try` SUO.
+  // ⚠️ Se un errore di posta salisse al `catch` grande, il webhook
+  // risponderebbe 503 dopo aver liberato la prenotazione dell'evento: il
+  // ritentativo di Stripe rifarebbe l'INSERT in `subscription`, cioe' una riga
+  // doppia in una tabella che e' quella contata per i 500 posti promozionali.
+  // Un errore di posta diventerebbe un posto a 5,90 rubato a qualcun altro.
+  const hook = soloCodice(read("src/app/api/[[...route]]/subscriptions.ts"));
+  const ramo = hook.slice(hook.indexOf('event.type === "checkout.session.completed"'));
+  const invio = ramo.indexOf("sendOrderConfirmationEmail");
+  const tryPrima = ramo.lastIndexOf("try {", invio);
+  const catchDopo = ramo.indexOf("catch", invio);
+  // ⚠️ «C'e' un `try` prima» non basta: prima dell'invio ce ne sono tre (posto
+  // promo, rincaro, premio) e sono tutti gia' chiusi. Se il `try` dell'invio
+  // sparisse, il piu' vicino sarebbe quello del premio — e il controllo
+  // resterebbe verde su un difetto che duplica gli abbonamenti. La condizione
+  // vera e' che fra quel `try` e l'invio non ci sia gia' un `catch`: vorrebbe
+  // dire che il blocco si e' chiuso e l'invio e' rimasto fuori.
+  const dentro = tryPrima >= 0 && !ramo.slice(tryPrima, invio).includes("catch");
+  check(
+    invio > 0 && dentro && catchDopo > invio,
+    "la conferma d'ordine parte dal ramo del pagamento riuscito, dentro un try suo",
+  );
+}
+{
+  // 3. L'ALLEGATO PASSA DA TUTTE E DUE LE STRADE.
+  // ⚠️ SMTP e' la prima scelta, Resend la riserva. Se l'allegato arrivasse solo
+  // alla prima, il giorno in cui il server di casa non risponde la conferma
+  // partirebbe **senza i Termini**: formalmente spedita, sostanzialmente
+  // incompleta, e senza un errore da nessuna parte. E' il caso peggiore.
+  const posta = soloCodice(read("src/lib/send-email.ts"));
+  const conAllegati = posta.match(/allegati\?\.length/g)?.length ?? 0;
+  check(
+    conAllegati === 2 && /attachments/.test(posta) && /toString\("base64"\)/.test(posta),
+    "l'allegato dei Termini passa sia da SMTP sia dalla riserva",
+  );
+  // E la conferma li allega davvero, invece di limitarsi a collegarli: un
+  // collegamento non e' un supporto durevole (Corte di giustizia, C-49/11).
+  check(
+    /allegatoTermini\(\)/.test(soloCodice(conferma)) &&
+      /sendOrderConfirmationEmail/.test(posta),
+    "la conferma d'ordine allega i Termini, non li collega soltanto",
+  );
+}
+
 // IL PAYWALL DICE IL PREZZO, e lo LEGGE invece di ricopiarlo.
 const modale = read("src/features/subscriptions/components/subscription-modal.tsx");
 check(
@@ -2653,6 +2839,7 @@ check(
 
 // ══ VOCE 88 (8/8) — la quota AI cambia col piano, e si vede ════════════════
 const rotteAi = read("src/app/api/[[...route]]/ai.ts");
+const rotteAdmin = read("src/app/api/[[...route]]/admin.ts");
 const quotaPura = read("src/features/ai/quota.ts");
 // ⚠️ IL BLOCCO E LA BARRA LEGGONO LA STESSA FUNZIONE.
 // Se facessero due conti diversi, il giorno in cui divergono la barra dice «te
@@ -2711,6 +2898,65 @@ check(
     /operazioni al mese/.test(testoPrezzi) &&
     read("tests/prezzi-verita.test.ts").includes("quotaMensile"),
   "il piano gratis non promette piu' un'AI senza limiti che non ha mai avuto",
+);
+
+// ══ BLOCCO L9 (9/8) — i consumi si vedono, e ci sono due leve ══════════════
+const pannelloAi = read("src/app/admin/admin-ai-panel.tsx");
+const interruttorePuro = read("src/features/ai/interruttore.ts");
+// ⚠️ L'INTERRUTTORE VIENE PRIMA DEL TETTO, e l'ordine non e' estetico: se il
+// conto del consumo smettesse di funzionare e tornasse zero, il tetto direbbe
+// «acceso» — e l'unica cosa che deve continuare a valere in quel caso e' la
+// decisione presa da una persona.
+check(
+  /if \(\(spenta \?\? ""\)\.trim\(\) === "1"\) return \{ acceso: false, motivo: "spenta-a-mano" \}/.test(
+    interruttorePuro,
+  ) &&
+    read("tests/interruttore-ai.test.ts").includes("l'interruttore viene PRIMA del tetto"),
+  "l'interruttore a mano vince sul tetto, e una prova lo difende",
+);
+// ⚠️ UNA CONFIGURAZIONE STORTA NON APRE. Un tetto vuoto o scritto male non deve
+// valere «infinito»: varrebbe dire che chi sbaglia a scrivere una casella
+// spegne la protezione senza accorgersene.
+check(
+  /return Number\.isFinite\(n\) && n > 0 \? Math\.floor\(n\) : TETTO_AI_PREDEFINITO/.test(
+    interruttorePuro,
+  ),
+  "un tetto scritto storto torna al predefinito, non a «nessun limite»",
+);
+// LE TRE ROTTE CARE CHIEDONO L'INTERRUTTORE, e rispondono con un MOTIVO: un
+// errore generico manda la gente a riprovare e a pensare che sia guasto.
+check(
+  /error: "ai-spenta", motivo: stato\.motivo/.test(rotteAi) &&
+    /statoAiOra/.test(rotteAi),
+  "quando l'AI e' spenta le rotte lo dicono, invece di sembrare rotte",
+);
+// IL PANNELLO NON SCRIVE COLORI A MANO: sul tema scuro un `bg-red-500`
+// resterebbe identico mentre tutto il resto cambia. E' il debito che la console
+// ha appena finito di pagare, e questo controllo impedisce di riaprirlo.
+check(
+  !/bg-(red|amber|emerald|slate)-[0-9]|text-(red|amber|emerald|slate)-[0-9]/.test(
+    soloCodice(pannelloAi),
+  ) && /adm-tono-(ok|allerta|guasto)/.test(pannelloAi),
+  "il pannello dei consumi usa i token del tema, non colori scritti a mano",
+);
+// E LA PROVA GUARDA COSA VIENE MANDATO, non solo cosa compare: un bottone che
+// cambia etichetta senza dire niente al server e' peggio di un bottone assente.
+check(
+  read("e2e/smoke-consumi-ai.mjs").includes("il server ha ricevuto") &&
+    read("package.json").includes("e2e/smoke-consumi-ai.mjs"),
+  "la prova dell'interruttore legge il corpo della richiesta, ed e' nella corsa",
+);
+// LEGGERE PUO' UN ADMIN, SCRIVERE SOLO UN SUPERUSER: spegnere l'AI a tutti o
+// alzare il tetto sono decisioni che costano soldi.
+// ⚠️ Le due rotte vivono in un FILE LORO, e non e' una preferenza: `admin.ts`
+// ha un tetto di righe e questa consegna l'aveva superato (1.087 su 1.040).
+// La regola del progetto e' che si paga il posto, non si alza il tetto.
+const rotteConsumi = read("src/app/api/[[...route]]/admin-consumi.ts");
+check(
+  /\.get\("\/", async \(c\) => \{\s*if \(!\(await allow\(c\)\)\)/.test(rotteConsumi) &&
+    /if \(!\(await allowSuper\(c\)\)\)/.test(rotteConsumi) &&
+    read("src/app/api/[[...route]]/route.ts").includes('.route("/admin/consumi-ai", adminConsumi)'),
+  "i consumi li legge un admin, l'interruttore lo gira solo un superuser",
 );
 
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo

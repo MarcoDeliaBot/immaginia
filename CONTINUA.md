@@ -1,8 +1,15 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-103). Questo file È la memoria
-> del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
-> un controllo automatico che la lega alla versione di ROADMAP.md.)
+> Aggiornato: **9 agosto 2026** · ultima release numerata: roadmap
+> 2026.08.03-103. Questo file È la memoria del progetto.
+> ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
+> le consegne escono **senza numero di release**, quindi il numero non misura
+> più quanto è aggiornato questo file. Per sei giorni la riga qui sopra ha detto
+> «3 agosto» sopra venti blocchi nuovi, e la stessa data era stampata sulla
+> **roadmap pubblica**. (La riga era ferma alla `-83` per quattro release:
+> adesso c'è un controllo automatico che la lega alla versione di ROADMAP.md, e
+> dal 9/8 un secondo controllo pretende che la data qui sopra sia quella del
+> blocco più recente qui sotto — così non può più restare indietro in silenzio.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
@@ -17,7 +24,330 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 8 agosto 2026 (ventunesimo blocco) - la lista che nessuno sorvegliava, e due righe che chiedevano a Marco una cosa fatta
+## 9 agosto 2026 (ventunesimo blocco) - i consumi si vedono, e ci sono due leve (L9)
+
+Marco: «vai con la L9». Prima ho guardato le altre due cartelle di lavoro: la
+sessione «lancio» sta facendo la conferma d'ordine, quella «storage» ha finito
+e ha fuso. Nessuno stava sul pannello.
+
+**Il problema, detto in una riga.** «Quanto stiamo spendendo» era una domanda
+**senza risposta**. Il consumo dell'AI si conta dall'8/8 (voce 88) e non lo
+guardava nessuno: un numero che nessuno vede e' un numero che si scopre dalla
+fattura.
+
+**E la quota per piano non basta.** Protegge da UNA persona che consuma troppo,
+non da noi: un difetto che rilancia una generazione in ciclo, una campagna che
+porta mille iscritti in un'ora, un modello che cambia prezzo. In tutti e tre i
+casi ogni singola quota e' rispettata e il conto totale e' comunque fuori
+controllo, perche' il limite e' per testa e le teste non sono limitate.
+
+### Cosa mostra, in quest'ordine
+
+1. **Quanto**, contro il tetto, con la barra che cambia tono all'80%.
+2. **Da dove viene** — per tipo di operazione e per persona. Perche' la domanda
+   subito dopo «quanto» e' «e' una persona sola?».
+3. **Le due leve**: il tetto del mese, e l'interruttore che spegne l'AI a tutti.
+
+### Le tre decisioni che contano
+
+⚠️ **L'interruttore a mano viene PRIMA del tetto.** Se un giorno il conto del
+consumo smettesse di funzionare e tornasse zero, il tetto direbbe «acceso» — e
+l'unica cosa che deve continuare a valere in quel caso e' la decisione presa da
+una persona.
+
+⚠️ **Una configurazione storta non apre.** Un tetto vuoto, negativo o scritto
+male torna al predefinito, non a «nessun limite»: varrebbe dire che chi sbaglia
+a scrivere una casella spegne la protezione senza accorgersene. Il verso
+opposto vale per il conto del consumo: se non si riesce a leggerlo, l'AI resta
+accesa — spegnere il prodotto a tutti per un dato che non sappiamo leggere
+sarebbe far pagare a loro un problema nostro.
+
+⚠️ **Spento non vuol dire rotto.** Le rotte rispondono con un motivo, non con
+un errore generico: un errore manda la gente a riprovare, a scrivere
+all'assistenza e a pensare che il prodotto sia guasto. Stessa scelta gia' fatta
+per il paywall a piani spenti.
+
+Il tetto predefinito e' **20.000 operazioni al mese** — a mezzo centesimo l'una,
+circa 100 EUR. Non e' un numero sacro: si cambia dal pannello, che e'
+esattamente perche' il pannello esiste.
+
+### Due cose viste guardando, non ragionando
+
+· **Avevo scritto colori Tailwind fissi** (`bg-red-500`, `text-emerald-700`):
+  su tema scuro sarebbero rimasti identici mentre tutto il resto cambia. E' il
+  debito che la console ha appena finito di pagare, e stavo per riaprirlo.
+  Adesso il tono e' una variabile del tema e c'e' un cancello che lo vieta.
+· **Nello scatto il titolo compariva DUE VOLTE**, uno sotto l'altro: `AdminBlocco`
+  ne mette gia' uno e io ne avevo aggiunto un altro. Nessuna asserzione poteva
+  vederlo, e a schermo sembrava un difetto del pannello.
+
+### E una prova che guarda la cosa giusta
+
+`smoke-consumi-ai` non si accontenta di vedere il bottone cambiare etichetta —
+quello e' lo stato di React — ma **intercetta la richiesta e legge il corpo**:
+una leva che sembra funzionare e non manda niente al server e' peggio di una
+leva che non c'e'.
+
+**Verifiche**: lint pulito · **2306 unitarie** (8 nuove) · `smoke-consumi-ai`
+11 controlli in browser verdi · sei cancelli nuovi · roadmap consistency
+695/695. ⚠️ Il typecheck globale segnala solo file `.next/types` mancanti,
+ripuliti da un'altra build: zero errori dal codice, e la build passa.
+
+### E un tetto sforato, pagato invece che alzato
+
+Le due rotte nuove hanno portato `admin.ts` a **1.087 righe su 1.040**. La
+regola del progetto e' scritta e non si negozia: «quando una consegna sfora un
+budget, si paga il posto — il tetto resta dov'e'». Sono uscite in
+`api/admin-consumi.ts`, ed e' anche la divisione giusta: leggere quanto si
+spende e girare un interruttore non c'entrano niente con i ruoli, il blog o le
+pagine. `admin.ts` torna a **1.035**, cinque righe sotto il tetto.
+
+🔑 **Niente migrazione**: `consumo_ai` c'e' gia' (v45) e le impostazioni stanno
+in `app_setting`. Non serve premere niente.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 9 agosto 2026 (secondo blocco) - la conferma d'ordine, cioe' l'unica mail la cui assenza costa soldi
+
+*(Marco: «procedi con la mail di conferma d'ordine». E' il pezzo gemello della
+schermata di consenso costruita la sera prima: il consenso lo raccoglievamo, e
+non gliene mandavamo copia.)*
+
+### Che cosa mancava, e quanto costava
+
+L'art. 51 comma 7 del Codice del Consumo pretende che dopo un acquisto a
+distanza il cliente riceva la conferma del contratto **su un mezzo durevole**, e
+al piu' tardi **prima che l'esecuzione del servizio abbia inizio**. Immaginia
+non la mandava affatto: `src/lib/send-email.ts` aveva nove funzioni, nessuna
+delle quali parlava di un ordine.
+
+Non e' una formalita' — sono tre conseguenze che si sommano, e due toccano i
+soldi gia' incassati:
+
+· se manca l'informazione sul recesso (art. 49 c.1 lett. h) o quella sul
+  pagamento proporzionale (lett. l), l'**art. 57 comma 4** dice che il
+  consumatore «non sostiene alcun costo» per il servizio usato nei quattordici
+  giorni: si rimborsa tutto anche a chi ha lavorato nell'editor per tredici;
+· se le condizioni del recesso non sono state fornite validamente, l'**art. 53**
+  porta il termine per recedere a **dodici mesi piu' quattordici giorni**, e non
+  su un ordine: su tutta la base clienti venduta con quella mail;
+· l'AGCM accerta queste violazioni coi poteri dell'art. 27.
+
+### La decisione che ha cambiato la forma del lavoro
+
+⚠️ **Un collegamento non e' un supporto durevole.** La prima stesura prevedeva
+un link a `/termini`; e' sbagliato, e lo ha deciso la Corte di giustizia nel caso
+**Content Services (C-49/11)**: un'informazione raggiungibile solo aprendo una
+pagina del venditore non e' ne' «fornita» ne' «ricevuta» in modo durevole,
+perche' la pagina la controlla il venditore. Quindi ogni voce obbligatoria e'
+scritta **nel corpo** della mail, e i Termini viaggiano **allegati** come file di
+testo, col numero di versione nel nome.
+
+Per poterli allegare il testo dei documenti legali e' uscito da
+`legal-content.tsx` — che comincia con `"use client"` — ed e' finito in
+`src/features/legal/legal-testi.ts`, un modulo puro che leggono sia la pagina
+sia la posta. Lo spostamento e' meccanico: nessuna parola del contratto e'
+cambiata, e uno script con degli assert lo ha verificato carattere per
+carattere. ⚠️ **I cinque cancelli dei Termini leggevano il file vecchio**: senza
+ripuntarli sarebbero rimasti verdi guardando un file rimasto senza contratto —
+il caso peggiore, un controllo che passa perche' non trova piu' niente.
+
+### Che cosa contiene la mail, e perche' undici sezioni
+
+Le voci vengono dall'art. 49 comma 1, a cui l'art. 51 comma 7 rinvia in blocco.
+Quattro non erano nella mia lista iniziale e sono uscite dalla ricerca: la
+**garanzia legale di conformita'** dei servizi digitali (lett. n-ter) e il
+periodo degli aggiornamenti (n-quater), la **data entro cui ci impegniamo a
+prestare il servizio** e il trattamento dei reclami (lett. g), la
+**funzionalita' e le misure tecniche** (lett. t) e la **compatibilita'**
+(lett. u) — per un editor grafico queste ultime due sono sostanza, non
+burocrazia. Il **modulo tipo di recesso** dell'Allegato I parte B e'
+**riprodotto**, non descritto: descriverlo soltanto e' esattamente il caso in
+cui scatta l'art. 53.
+
+⚠️ **La frase che non si puo' scrivere**, e che una prova vieta su entrambe le
+varianti: «hai perso il diritto di recesso perche' hai chiesto l'attivazione
+immediata». E' falsa per un servizio digitale — la spunta dell'art. 51 c.8 da'
+il diritto di trattenere la quota proporzionale, non estingue il recesso — ed e'
+la frase che l'AGCM contesta piu' spesso.
+
+⚠️ **E le due varianti dicono cose opposte, apposta.** Con la spunta si
+addebita la quota dei giorni usati; senza, si rimborsa **tutto**. Il servizio lo
+accendiamo subito in entrambi i casi, perche' far aspettare due settimane chi ha
+appena pagato e' peggio — ma allora la conseguenza va scritta, ed e' a favore
+del cliente.
+
+### La trappola che ha cambiato dove sta il codice
+
+⚠️ **Senza un `try` suo, un errore di posta non perde il pagamento: lo
+DUPLICA.** Tutto il ramo del webhook sta dentro un `try` grande che in caso di
+eccezione risponde **503 dopo aver liberato la prenotazione dell'evento**: il
+ritentativo di Stripe, non trovando piu' la serratura, rifarebbe l'`INSERT` in
+`subscription` — cioe' una riga doppia nella tabella **contata per i 500 posti
+promozionali**. Un errore di posta sarebbe diventato un posto a 5,90 rubato a
+qualcun altro. Il cancello che lo sorveglia non si accontenta di trovare un
+`try` prima dell'invio (prima ce ne sono tre, gia' chiusi): pretende che fra
+quel `try` e l'invio non ci sia gia' un `catch`.
+
+### E adesso sappiamo a chi NON e' arrivata
+
+In tutto il progetto non esisteva **nessun registro degli invii**: se una mail
+non partiva, l'unica traccia era una riga nei log di Vercel. Per l'unica mail la
+cui assenza costa non bastava. `consenso_ordine` ha una colonna
+`confermaInviata` (dentro la v44, che e' idempotente e rigira): serve a non
+mandarla due volte se Stripe riconsegna a meta', e soprattutto rende «gli ordini
+senza conferma» una domanda che si puo' fare al database.
+
+### Misure
+
+15 prove unitarie nuove — fra cui **una che apre un server SMTP vero** e legge
+dal socket il messaggio a piu' parti con l'allegato dentro, perche' una prova
+che intercetta la propria chiamata direbbe solo «l'ho chiamata». Cinque cancelli
+nuovi, **tutti collaudati**: sei difetti reintrodotti, sei rossi, sei
+ripristini. Sette verifiche nuove in browser su `/dev/conferma-ordine-preview`,
+comprese le due varianti a confronto e la larghezza a 360px.
+
+⚠️ **Cosa NON e' provato**: che la mail arrivi davvero a un indirizzo vero
+partendo da un pagamento vero. Qui non ci sono chiavi Stripe e `DATABASE_URL`
+non punta a Neon; quella prova si fa in produzione, col primo acquisto di
+collaudo, e va fatta **prima** di accendere i pagamenti.
+
+## 9 agosto 2026 (primo blocco) - /rimuovi-sfondo smette di fingere, e il diario smette di contarsi male
+
+Marco, dopo la rilettura: «procedi anche con il punto 1 e 2 dei tuoi».
+
+### 1 · La pagina che fingeva di lavorare
+
+`/rimuovi-sfondo` era un **prototipo spedito in produzione**. Il pulsante
+«Carica un'immagine» chiamava `toResult()`: 1,7 secondi di barra animata e poi
+un risultato **disegnato in CSS** — un busto fatto di tre `div`, con testa,
+corpo e colletto scritti in `page.css`. Il pulsante «Scarica PNG trasparente»
+cambiava la propria etichetta in «✓ Scaricato · immagine.png» e non scaricava
+niente. La zona di rilascio prometteva «JPG, PNG, HEIC fino a **40 MB**» contro
+un limite vero di **16**.
+
+⚠️ **Il motore però esisteva già, e funziona.** `lib/remove-bg.ts` — BiRefNet
+Lite 512, licenza MIT — gira **dentro il browser** ed è lo stesso che usa
+l'editor da settimane. Non mancava la funzione: mancava il filo fra la pagina e
+la funzione. Detto altrimenti, la cosa difficile era fatta e quella facile no.
+
+Adesso la pagina è JSX (`page.tsx` + `strumento-sfondo.tsx`) e il file HTML
+iniettato è stato **tolto**: due sorgenti per la stessa pagina sono il difetto
+che questo progetto ha già pagato altrove.
+
+⚠️ **L'`import()` è dinamico, e non è un dettaglio**: `remove-bg` si porta
+dietro transformers.js e il runtime ONNX. Statico, finirebbero nel pacchetto di
+una pagina di **marketing**, che deve aprirsi in fretta su un telefono. Così
+arrivano al primo file scelto, cioè quando la persona ha già deciso di usarlo.
+
+⚠️ **Due frasi erano false al contrario, ed è la parte che mi ha sorpreso.**
+Dicevano «le tue immagini restano private e vengono cancellate dopo un'ora» e
+«non le usiamo per addestrare i nostri modelli»: promettevano una cancellazione
+da un server **dove non arriva niente**. La verità è più forte della promessa —
+la foto non lascia il browser — e adesso è quella scritta, insieme alla cosa
+che prima non si diceva: **la prima volta il browser scarica ~98 MB di
+modello**. Chi è sotto rete mobile deve saperlo *prima*, non dopo. Il numero
+non è scritto a mano: è la somma dei file dichiarati in `VERIFIED_MODELS`, la
+stessa tabella che ne verifica l'impronta SHA-256.
+
+**La prova in browser non scarica i 98 MB**, e non per pigrizia: una prova che
+dipende da 98 MB di rete diventa rossa un giorno per il motivo sbagliato.
+Verifica invece la cosa che distingue lo strumento vero dalla finta —
+**intercetta la richiesta a huggingface.co e la blocca**: se la pagina non
+andasse davvero a prendere il modello non ci sarebbe niente da bloccare, ed è
+esattamente ciò che faceva prima. Più il controllo negativo che descrive il
+difetto vecchio: aperta la pagina e non scelto nessun file, dopo tre secondi
+non deve comparire nessun risultato. Con la finta dentro, quell'asserzione è
+rossa.
+
+**E poi la prova a fuoco, a mano e una volta sola**, perché «la pagina chiama
+il motore» non è «la pagina toglie lo sfondo». Modello **non** bloccato, 98 MB
+scaricati davvero, cerchio rosso di raggio 150 su fondo blu, 512×512. Il
+risultato: **72,9% dei pixel completamente trasparenti, 26,6% completamente
+opachi**. Il cerchio disegnato occupa π·150²/512² = **27,0%** dell'immagine:
+lo scarto è **quattro decimi di punto**, cioè il modello ha tenuto il soggetto
+e buttato lo sfondo, e non «qualcosa è successo». Il PNG scaricato pesa 20 kB e
+conserva i 512×512 di partenza.
+
+⚠️ **Un 503 nel registro della console, misurato invece che spiegato**: è
+`/api/analytics/events`, che legge il database — e su questo clone
+`DATABASE_URL` non c'è. Compare su qualunque pagina aperta da qui, non ha
+niente a che vedere con lo strumento.
+
+⛔ **Confine dichiarato**: «Apri l'editor» **non porta con sé** l'immagine
+appena scontornata. Il PNG si scarica e si ricarica. Farla viaggiare è lavoro
+dell'editor e non è stato fatto: dirlo è meglio che lasciarlo scoprire.
+
+### 2 · Il diario si contava male, e la data era ferma da sei giorni
+
+Otto coppie di blocchi con lo stesso numero — sette l'8 agosto, una il 7 —
+perché due sessioni sullo stesso clone numeravano **in parallelo**. «Il
+sedicesimo blocco» aveva smesso di indicare qualcosa.
+
+⚠️ **Rinumerare ha rivelato una cosa che vale più della rinumerazione: la
+posizione nel file NON è l'ordine vero.** Ogni sessione inserisce sopra il
+**proprio** blocco precedente, non in cima al file, quindi le due colonne si
+intrecciano. Misurato: «la schermata di consenso», commit delle 23:15, sta più
+in basso di un blocco delle 23:07. Rinumerare per posizione avrebbe scritto una
+cronologia falsa con l'aria di essere precisa. I numeri sono stati rifatti
+sull'**ora del commit letta da git**, che è l'unica misura che c'era.
+
+E la riga «Aggiornato» in cima a questo file e a `ROADMAP.md` diceva **3
+agosto** sopra venti blocchi più recenti. La stessa data era stampata sulla
+**roadmap pubblica** (`UPDATED_AT`), dove la legge chiunque passi. Il controllo
+che esisteva legava la data alla **versione** — ma dal 3/8 le consegne escono
+senza numero di release, quindi la versione non si muove più e legarcisi non
+misurava niente. Adesso la data si lega al **blocco più recente del diario**,
+che è l'unica cosa che si muove per forza a ogni consegna.
+
+⚠️ Il controllo sull'unicità è **per giorno**, non sulla sequenza: pretendere
+«primo, secondo, terzo senza salti» obbligherebbe a rinumerare il giorno intero
+a ogni inserimento, e due sessioni si romperebbero il cancello a vicenda.
+L'unicità regge il parallelismo.
+
+### 3 · Poi `main` è diventato rosso, e la causa era mia
+
+`docs/STATO.html` dichiara quante prove in browser esistono — «**175** prove
+e2e» — e quel numero lo **deriva** `check-e2e-orphans.mjs`. Aggiungendone una
+sono diventate 176 e il cancello si è fatto rosso. Il job `static-checks` è
+caduto lì, quindi il job `browser` è stato **saltato**: la suite nuova in CI non
+è nemmeno girata.
+
+⚠️ **Il difetto non è il numero, è come ho verificato.** Avevo fatto girare solo
+i cancelli che avevo toccato — roadmap, typecheck, lint — invece di `npm run
+check` intero, per non distruggere la build E2E che mi serviva per le prove in
+browser. È la stessa famiglia del «gate vede solo dove lo si punta», applicata a
+me: ho puntato la verifica su ciò che avevo in mente, non su ciò che il ramo
+pretende.
+
+Facendo girare il check intero è uscito un **secondo sforo, anche quello mio**:
+disabilitazioni ESLint **48 su 46**, perché avevo messo due `<img>` con la riga
+che zittisce il controllo. **Il tetto non è stato alzato**: le due immagini del
+confronto passano a `next/image` con `unoptimized` — le sorgenti sono un object
+URL e un data URL nati nel browser, non c'è niente da ottimizzare sul server — e
+il conto è tornato a **46/46**.
+
+⚠️ **E quel cambio ha rivelato un difetto vero che stavo per spedire**: in quel
+file `Image` adesso è il componente di Next, quindi `new Image()` — l'elemento
+del DOM che serve a decodificare la foto prima di darla al modello —
+**costruiva il componente**. L'ha preso `tsc`; a runtime sarebbe stato un
+guasto dentro il ramo che fa il lavoro, cioè invisibile fino al primo uso vero.
+
+⚠️ **Un numero che NON è mio, detto per non farlo cercare a qualcun altro**:
+`admin.ts` risulta a 1087 righe su un tetto di 1040. Non è su `main`: è lavoro
+non committato dell'altra sessione, che il check locale misura insieme al mio.
+
+**Verifiche**: typecheck pulito · lint pulito · `roadmap consistency`
+**689/689** con otto cancelli nuovi · `smoke-rimuovi-sfondo` **15 controlli
+verdi** in browser · prova a fuoco con il modello vero, rifatta **dopo** il
+passaggio a `next/image` perché tocca proprio il pezzo che la suite non guarda:
+stessi numeri (72,9% / 26,6% contro il 27,0% geometrico) e le due immagini del
+confronto misurate come **disegnate** — 512×512 ciascuna, una da `blob:` e una
+da `data:` — non solo montate.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 8 agosto 2026 (ventinovesimo blocco) - la lista che nessuno sorvegliava, e due righe che chiedevano a Marco una cosa fatta
 
 *(Chiuso poco dopo la mezzanotte del 9. Marco aveva chiesto una rilettura
 integrale della repository; da quella sono usciti tre difetti, e lui: «procedi
@@ -102,7 +432,7 @@ produzione (401) · nessun file TypeScript toccato.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
-## 8 agosto 2026 (ventesimo blocco) - «potrei aver gia' fatto questo lavoro», e aveva ragione
+## 8 agosto 2026 (ventottesimo blocco) - «potrei aver gia' fatto questo lavoro», e aveva ragione
 
 Marco: «vai con la L7-L9». Poi, mentre leggevo: «**attenzione potrei aver gia'
 fatto questo lavoro, almeno in parte**».
@@ -194,7 +524,7 @@ roadmap consistency 679/679.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
-## 8 agosto 2026 (diciannovesimo blocco) - il campo che mancava alla cassa, e il registro che si scrive in coda (L5-L6)
+## 8 agosto 2026 (ventiseiesimo blocco) - il campo che mancava alla cassa, e il registro che si scrive in coda (L5-L6)
 
 Marco: «vai con la L5-L6».
 
@@ -293,7 +623,7 @@ quest, modelli-pro) · roadmap consistency **671/671** (undici cancelli nuovi).
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
-## 8 agosto 2026 (diciottesimo blocco) - il paywall vende quello che nomina (blocco L4b)
+## 8 agosto 2026 (ventiquattresimo blocco) - il paywall vende quello che nomina (blocco L4b)
 
 Marco: «vai con la L4b».
 
@@ -360,7 +690,7 @@ piani spenti; il riquadro e' tradotto) · roadmap consistency 660/660.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
-## 8 agosto 2026 (diciassettesimo blocco) - la voce 98 chiusa da Marco che la chiedeva per la sesta volta
+## 8 agosto 2026 (ventitreesimo blocco) - la voce 98 chiusa da Marco che la chiedeva per la sesta volta
 
 «Aggiorna la road map, evidenziando cosa puoi fare da solo.»
 
@@ -384,7 +714,7 @@ Coda: da 62 a **61 voci aperte**. `roadmap consistency` 657/657.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
-## 8 agosto 2026 (sedicesimo blocco) - la Dashboard perde 40.076 byte, e trentuno lingue riprendono le loro date
+## 8 agosto 2026 (ventiduesimo blocco) - la Dashboard perde 40.076 byte, e trentuno lingue riprendono le loro date
 
 Voce 82. Marco: «procedi con la 82».
 
@@ -486,7 +816,7 @@ viste, azioni, modelli di marca, organizzazione) · tetto sceso da 750.000 a
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
-## 8 agosto 2026 (quindicesimo blocco) - la console admin prende la grafica nuova
+## 8 agosto 2026 (ventunesimo blocco) - la console admin prende la grafica nuova
 
 Quattro fasi, quattro commit, un push solo (deciso da Marco: le corse dei
 controlli si stavano annullando a vicenda fra le due sessioni). Sorgente di
@@ -583,7 +913,7 @@ una dimensione vera, perche' a viewport zero **tutto** risulta sbordare.
 
 ---
 
-## 8 agosto 2026 (sedicesimo blocco) - la schermata di consenso prima di Stripe
+## 8 agosto 2026 (ventisettesimo blocco) - la schermata di consenso prima di Stripe
 
 Marco: «procedi con la schermata di consenso prima di Stripe». Era il primo dei
 tre blocchi rimasti prima del primo incasso, e l'unico che non si chiudeva in
@@ -692,7 +1022,7 @@ del consenso.
 
 ---
 
-## 8 agosto 2026 (quindicesimo blocco) - i termini di servizio, riscritti
+## 8 agosto 2026 (venticinquesimo blocco) - i termini di servizio, riscritti
 
 Marco: «aggiorna i termini di servizio». Erano il blocco vero prima di
 incassare: il testo online diceva «durante la beta il servizio e' gratuito», e
@@ -800,7 +1130,7 @@ regressioni; non lo rendono legale.
 
 ---
 
-## 8 agosto 2026 (quattordicesimo blocco) - blocco 4 chiuso: il rincaro dopo dodici mesi
+## 8 agosto 2026 (diciannovesimo blocco) - blocco 4 chiuso: il rincaro dopo dodici mesi
 
 Dal cliente 501 in poi il Pro costa 7,90 al mese (o 79 all'anno) **per i primi
 dodici mesi**, poi 8,90 (o 89). Sono due prezzi diversi su Stripe, e **Stripe non
@@ -878,7 +1208,7 @@ col pannello di Marco, e la prova col test clock che nessuno può fare prima.
 
 ---
 
-## 8 agosto 2026 (tredicesimo blocco) - blocco 4, terza parte: i 500 posti, uno per uno
+## 8 agosto 2026 (diciottesimo blocco) - blocco 4, terza parte: i 500 posti, uno per uno
 
 La correzione al mandato dice: «il posto va assegnato **in modo atomico** alla
 prima attivazione pagata; il contatore non diminuisce mai; un posto per cliente
@@ -957,7 +1287,7 @@ finché i pagamenti sono spenti — ma va saputo prima e non scoperto dopo.
 
 ---
 
-## 8 agosto 2026 (dodicesimo blocco) - blocco 4, seconda parte: il webhook non si ripete
+## 8 agosto 2026 (diciassettesimo blocco) - blocco 4, seconda parte: il webhook non si ripete
 
 Stripe **ritenta**, e può consegnare anche in parallelo alla prima volta. Fino a
 oggi il nostro webhook non aveva **nessuna** protezione: un
@@ -1032,7 +1362,7 @@ prima di accendere i pagamenti.
 
 ---
 
-## 8 agosto 2026 (undicesimo blocco) - blocco 4, prima parte: il checkout sceglie
+## 8 agosto 2026 (quindicesimo blocco) - blocco 4, prima parte: il checkout sceglie
 
 Il blocco 4 è «Stripe: otto prezzi, passaggio di fascia, webhook idempotenti».
 Questa è la prima parte: **il checkout smette di conoscere un prezzo solo**.
@@ -1157,7 +1487,7 @@ addebita la cifra di un'altra fascia. Adesso `prezziDuplicatiIn` se ne accorge.
 
 ---
 
-## 8 agosto 2026 (decimo blocco) - il lancio commerciale, blocco 3: un risolutore solo
+## 8 agosto 2026 (dodicesimo blocco) - il lancio commerciale, blocco 3: un risolutore solo
 
 «Chi ha diritto a cosa» aveva **quattro** risposte, non tre come diceva la
 voce L3: `puoUsareIlPro`, `pianoDi`, `haPro` in `spazio.ts` e `usePaywall`.
@@ -1255,7 +1585,7 @@ piano superiore, e va aggiunto lì, non qui.
 
 ---
 
-## 8 agosto 2026 (nono blocco) - il lancio commerciale, blocco 2: `/prezzi` rifatta
+## 8 agosto 2026 (undicesimo blocco) - il lancio commerciale, blocco 2: `/prezzi` rifatta
 
 Marco aveva segnalato tre cose: «*manca sia il footer che il header. Attenzione:
 manca anche l'Ultra*». Ce n'era una quarta che nessuno aveva chiesto e che vale
@@ -1348,7 +1678,7 @@ problema. `npm run check` a 0.
 
 ---
 
-## 8 agosto 2026 (dodicesimo blocco) - voce 33: quattro modelli nati davvero
+## 8 agosto 2026 (ventesimo blocco) - voce 33: quattro modelli nati davvero
 
 Marco: «procedi con la 33». ⚠️ **La frase pubblica non si tocca — è una sua
 decisione del 4/8** («quando attiveremo n8n saranno decine al giorno»). Quindi
@@ -1390,7 +1720,7 @@ perché `admin-sidebar.tsx` — non committato, di un'altra sessione — usava
 `useRef` senza importarlo e **impediva la build a me**. Non l'ho toccato: è
 loro. È ripartito appena l'hanno committato.
 
-## 8 agosto 2026 (undicesimo blocco) - voce 32: altri tre gruppi fuori da `en.ts`
+## 8 agosto 2026 (sedicesimo blocco) - voce 32: altri tre gruppi fuori da `en.ts`
 
 Marco: «poi procedi con la 32 se nessuno la sta portando avanti». **Verificato
 prima di partire**: l'ultimo commit su `src/lib/i18n/` era di stamattina (voce
@@ -1450,7 +1780,7 @@ tutti i controlli passati · gruppo social **30 su 30** · budget verdi.
 **La voce 32 resta aperta**: restano ~13.000 byte in venti gruppi piccoli, più
 `quest` che vuole un lavoro suo.
 
-## 8 agosto 2026 (decimo blocco) - voce 83: il bianco che tornava nero, spiegato
+## 8 agosto 2026 (quattordicesimo blocco) - voce 83: il bianco che tornava nero, spiegato
 
 Marco: «*mi stai riproponendo questa voce, anche se io sono sicuro che è già
 sistemata! Sistemala*».
@@ -1494,7 +1824,7 @@ Prova permanente nella suite, **collaudata**: col difetto dentro è rossa.
 **Verifiche**: typecheck e lint puliti · unitari 2150/2150 · prova in browser
 38 controlli · gruppo editor 32 su 32.
 
-## 8 agosto 2026 (nono blocco) - voce 62 CHIUSA: mesh e rise
+## 8 agosto 2026 (tredicesimo blocco) - voce 62 CHIUSA: mesh e rise
 
 Marco: «procedi con mesh e rise». Sono gli ultimi due pezzi, e **la voce 62 si
 chiude**.
@@ -1542,7 +1872,7 @@ controlli** · gruppo editor **32 su 32**, zero flaky · budget verdi ·
 guardate con gli occhi alla risoluzione vera (non dallo screenshot del foglio,
 che è a zoom ridotto — la lezione del blocco precedente).
 
-## 8 agosto 2026 (ottavo blocco) - voce 62: la texture dentro le lettere
+## 8 agosto 2026 (decimo blocco) - voce 62: la texture dentro le lettere
 
 Marco: «procedi con la texture dentro le lettere».
 
@@ -1608,7 +1938,7 @@ numero cambiato in silenzio è proprio ciò che quel commento vieta.
 **Verifiche**: typecheck e lint puliti · unitari **2118/2118** · prova in
 browser **31 controlli** · budget verdi.
 
-## 8 agosto 2026 (settimo blocco) - voce 62: le ombre a blocco e 3D
+## 8 agosto 2026 (ottavo blocco) - voce 62: le ombre a blocco e 3D
 
 Marco: «procedi con le ombre a blocco e 3D».
 
@@ -1662,7 +1992,7 @@ l'estrusione scura in basso a destra, parete piena e continua.
 **Verifiche**: typecheck e lint puliti · unitari 2111/2111 · prova in browser
 **26 controlli** · budget verdi, tetto non toccato.
 
-## 8 agosto 2026 (sesto blocco) - voce 62: le forme del testo, e due difetti vecchi che stavano sotto
+## 8 agosto 2026 (settimo blocco) - voce 62: le forme del testo, e due difetti vecchi che stavano sotto
 
 Marco: «vai, parti dalla voce 62».
 
@@ -1740,7 +2070,7 @@ prima e dopo, su un tetto di 436.000.
 prova in browser **23 controlli** · budget verdi · conteggio prove allineato
 (172).
 
-## 8 agosto 2026 (quinto blocco) - la issue #3 diceva due cose opposte in quattro documenti
+## 8 agosto 2026 (sesto blocco) - la issue #3 diceva due cose opposte in quattro documenti
 
 Marco: «sistema anche le contraddizioni sulla issue #3 nei documenti».
 
@@ -1794,7 +2124,7 @@ mai stato eseguito contro un database vero. Sono provati il ragionamento (9
 unitarie) e la superficie. Serve il ramo Neon di prova — lo stesso blocco della
 cancellazione del cestino.
 
-## 8 agosto 2026 (quarto blocco) - le azioni di GitHub escono da Node 20
+## 8 agosto 2026 (quinto blocco) - le azioni di GitHub escono da Node 20
 
 Le corse erano verdi ma portavano un avviso: `upload-artifact@v4` e
 `download-artifact@v4` girano su Node 20, che GitHub sta ritirando dai runner,
@@ -1830,7 +2160,7 @@ Il file e' stato validato con un parser YAML prima di spingerlo — un file dei
 controlli rotto non fa nemmeno partire la corsa, quindi non darebbe un rosso:
 darebbe silenzio.
 
-## 8 agosto 2026 (terzo blocco) - «Community» passa sotto l'avatar
+## 8 agosto 2026 (quarto blocco) - «Community» passa sotto l'avatar
 
 Marco, guardando `/reputazione`: «Community devi spostarlo sotto avatar».
 Consegnata subito: senza numero di release, come le altre riorganizzazioni di
@@ -1870,7 +2200,7 @@ spostamento non abbia una finestra in cui la voce non è da nessuna parte:
 `test-sidebar` pretende che `/reputazione` NON sia più nella barra,
 `test-analytics-mie` apre il menu e pretende che sia un `<a href>` vero.
 
-## 8 agosto 2026 - Planner Studio e PDF multipagina
+## 8 agosto 2026 (terzo blocco) - Planner Studio e PDF multipagina
 
 Marco: «procedi, non trascurare nulla» dopo lo studio su Planify Pro. È stata
 costruita la prima versione utilizzabile, senza infilare 400 pagine nel limite
@@ -1895,7 +2225,7 @@ Confine: non è stato aggiunto `svg2pdf.js`. La prima versione disegna testo e
 forme PDF native (già vettoriali); il master Fabric completamente libero resta
 un'evoluzione, non un prerequisito nascosto.
 
-## 8 agosto 2026 (terzo blocco) - il lancio commerciale, blocco 1: il listino
+## 8 agosto 2026 (nono blocco) - il lancio commerciale, blocco 1: il listino
 
 Marco ha dato un mandato lungo: portare Immaginia online come prodotto a
 pagamento per Gratis, Pro e Ultra. Poi l'ha **corretto**: la promozione dei
@@ -2170,7 +2500,7 @@ ricevuta, alle 19:45, con tanto di «risolto». Quando la mattina dopo scrive
 risposta giusta e' molto piu' corta di quella che avevo preparato, e soprattutto
 non deve scusarsi per un silenzio che non c'e' stato.
 
-## 8 agosto 2026 - il ramo di prova c'era gia', e il pericolo era un altro
+## 8 agosto 2026 (primo blocco) - il ramo di prova c'era gia', e il pericolo era un altro
 
 Marco: «fai il ramo di prova su Neon. Per le cose mie prepara i prompt operativi
 che le faccio fare a chatgpt cowork».
@@ -2230,7 +2560,7 @@ chiede di rimandare un segreto in chat** (una conversazione resta scritta), e
 ogni prompt porta **il modo di verificare da soli** che sia servito a qualcosa —
 per `CRON_SECRET` e' il codice della rotta che passa da 503 a 401.
 
-## 7 agosto 2026 (quattordicesimo blocco) - voce 82: 39 kB in meno su OGNI pagina
+## 7 agosto 2026 (quindicesimo blocco) - voce 82: 39 kB in meno su OGNI pagina
 
 Marco: «fai la 82, alleggerisci la dashboard».
 
@@ -2324,7 +2654,7 @@ sarebbe diventato un rosso a caso — cioè un cancello che si impara a ignorare
 
 ---
 
-## 7 agosto 2026 (tredicesimo blocco) - la pista era falsa, e sotto c'era un metro rotto
+## 7 agosto 2026 (quattordicesimo blocco) - la pista era falsa, e sotto c'era un metro rotto
 
 Marco: «fai quella pista, l'editor che si porta dietro la dashboard». La pista
 l'avevo scritta io sei ore prima, nel blocco dodicesimo. **Era falsa.**
@@ -2536,7 +2866,7 @@ su tutti e cinque i job del commit `6d8bd06`.
 
 ---
 
-## 7 agosto 2026 (dodicesimo blocco) - l'immagine di sfondo non si tocca
+## 7 agosto 2026 (tredicesimo blocco) - l'immagine di sfondo non si tocca
 
 Marco: «devo poter impostare anche un'immagine come sfondo e quando l'immagine
 è impostata come sfondo non può essere toccata o spostata, come fa Canva». E
@@ -3310,7 +3640,7 @@ aver chiuso.
 
 ---
 
-## 7 agosto 2026 - il canonical che spegneva la crescita, e la 59 chiusa
+## 7 agosto 2026 (primo blocco) - il canonical che spegneva la crescita, e la 59 chiusa
 
 ### La 59 e' chiusa, e l'ha chiusa Marco
 
