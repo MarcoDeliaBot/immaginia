@@ -11,6 +11,7 @@ import {
   Crop,
   FlipHorizontal2,
   FlipVertical2,
+  Image as ImageIcon,
   Layers,
   Loader,
   Lock,
@@ -384,6 +385,28 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               ) : (
                 <SquareSplitHorizontal className="size-3.5" />
               )}
+            </Btn>
+          )}
+          {/* MANDA L'IMMAGINE NELLO SFONDO (9/8). L'azione esisteva dal menu del
+              tasto destro e basta, e Marco non l'ha trovata: «voglio che
+              l'immagine vada nello sfondo… ho provato e questa cosa ancora non
+              e' stata fatta». Sta QUI, attaccata a «Rimuovi sfondo», perche' e'
+              esattamente dove si va a cercarla — e perche' li' accanto c'e'
+              l'azione che porta lo stesso nome e fa l'OPPOSTO (ritaglia il
+              soggetto): due comandi che si somigliano nel nome si distinguono
+              stando vicini, non stando lontani. Nessuna chiave nuova in
+              trentadue dizionari: `ctx.setAsBackground` esiste dal menu. */}
+          {isImage && (
+            <Btn
+              testid="ft-set-bg"
+              label={t("ctx.setAsBackground")}
+              onClick={() => {
+                // Ogni esito dice qualcosa: vedi la nota su «Adatta il riquadro».
+                if (editor?.setImageAsBackground()) toast.success(t("bg.photo.locked"));
+                else toast.error(t("toast.errorRetry"));
+              }}
+            >
+              <ImageIcon className="size-3.5" />
             </Btn>
           )}
 

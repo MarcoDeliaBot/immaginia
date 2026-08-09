@@ -24,6 +24,92 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventiseiesimo blocco) - l'immagine del foglio va nello sfondo, e la mia prima prova mentiva
+
+Marco, con lo scatto del pannello Livelli: «*qui c'è un problema. Io voglio che
+l'immagine vada nello sfondo. Ho provato e questa cosa ancora non è stata
+fatta… puoi vedere che l'immagine del gelato colorato non è andata nello
+sfondo*».
+
+### Prima cosa: gli avevo risposto di un'altra cosa
+
+Aveva chiesto se la sistemazione dello sfondo fosse nella roadmap. Gli avevo
+indicato la **voce 84** del 7/8 — «l'immagine di sfondo non si può spostare» —
+che riguarda le foto scelte dal **pannello «Sfondo»**. Lui parlava della strada
+opposta: un'immagine **già sul foglio** che deve *diventare* lo sfondo. Due cose
+diverse con lo stesso nome, e la mia risposta gli ha fatto credere che fosse
+chiusa una cosa che non era mai stata aperta.
+
+### Che cosa diceva lo scatto, misurato
+
+Tre segnali, tutti concordi:
+
+1. **«Gelato colorato» era ancora nell'elenco dei livelli.** Quel pannello
+   **nasconde** lo sfondo vero (`layers-sidebar.tsx`, il filtro `!eSfondoPagina(o)`):
+   se fosse stato sfondo, dall'elenco sarebbe sparito.
+2. **La riga «Sfondo» mostrava il colore e la scacchiera**, cioè `hasImage`
+   falso — il pannello sapeva che una foto di sfondo non c'era.
+3. **L'immagine era piccola e in alto a sinistra.** Se il comando fosse partito
+   l'avrebbe ingrandita fino a coprire il foglio. Quindi **non era mai partito**.
+
+### Due difetti, non uno
+
+**(1) Il comando c'era, e non si trovava.** «Imposta immagine come sfondo»
+esisteva in **un posto solo**: il menu del tasto destro. Non nel pannello
+Livelli, non nella barra che compare selezionando l'immagine, non nel pannello
+«Sfondo» — che sa cercare foto su Unsplash o caricarne una nuova, ma non sa
+usare quella che è già sul foglio. ⚠️ E nella barra dell'immagine c'è
+**«Rimuovi sfondo»**, che fa l'**opposto**: chi cerca la parola trova quello.
+
+**(2) E anche premendolo, non diventava uno sfondo.** `setImageAsBackground`
+ingrandiva e mandava in fondo — e si fermava lì. **Non marcava
+`isPageBackground`**, che è la cosa che rende uno sfondo tale. Quindi restava
+selezionabile e trascinabile (il blocco del 7/8 **non la toccava**), restava
+nell'elenco dei livelli, la riga «Sfondo» continuava a mostrare il colore, e
+mettendone due non si sostituivano. **Erano due strade per la stessa cosa, e
+divergevano.**
+
+### La correzione: una funzione sola, e due che la chiamano
+
+Il lavoro comune — geometria, marchio, blocchi, posizione nella pila, via lo
+sfondo precedente — è uscito in `sistemaComeSfondo` dentro
+`utils/page-background.ts`. Adesso lo chiamano **tutte e due** le strade:
+`impostaSfondoPagina` (pannello) e la nuova `promuoviASfondoPagina` (immagine
+già sul foglio). Due strade non possono più divergere se il lavoro lo fa una.
+
+E il comando è **anche nella barra dell'immagine**, attaccato a «Rimuovi
+sfondo»: due comandi che si somigliano nel nome si distinguono stando vicini,
+non stando lontani. ⚠️ **Nessuna chiave nuova in trentadue dizionari**:
+`ctx.setAsBackground` e `bg.photo.locked` esistevano già.
+
+### ⚠️ Il collaudo ha trovato che la MIA prova mentiva
+
+Scritte le sei asserzioni nuove, sono passate tutte. Poi ho rimesso dentro il
+codice vecchio, come vuole la regola — e sono diventate rosse **solo due**.
+
+La causa: leggevo `objs.find(o => o.isPageBackground)`, cioè «**lo sfondo che
+c'è**». E sul foglio uno sfondo c'era già, messo dal pannello venti righe più
+su, nella prima metà della stessa prova. Quattro asserzioni su sei misuravano
+**quell'altro oggetto** e restavano verdi mentre il difetto era dentro.
+
+Adesso la prova tiene un riferimento all'immagine che promuove
+(`window.__provaImg`) e misura **quella**. Ricollaudata: col difetto dentro
+cadono **quattro** asserzioni, e sono le quattro che descrivono il sintomo che
+Marco ha fotografato — non marcata, ancora toccabile, non è lei lo sfondo della
+pagina, ancora nell'elenco dei livelli.
+
+⚠️ Vale più della correzione: una verifica che passa per il motivo sbagliato è
+peggio di una che manca, e questa sarebbe rimasta verde per sempre. L'unica
+cosa che l'ha trovata è stato **rompere apposta il codice e guardare**.
+
+### Verifiche
+
+`tsc --noEmit` pulito · lint pulito · **`test-background` 22/22** (16 prima),
+collaudata due volte rompendola · nessun tetto di qualità sfondato.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 - il motore musicale esiste, e l'Ultra smette di vendere il vuoto (L10)
 
 Marco: «vai con la L10». Con questa il **mandato del lancio commerciale e'

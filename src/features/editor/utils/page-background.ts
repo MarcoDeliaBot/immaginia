@@ -105,6 +105,72 @@ export const normalizzaSfondoPagina = (canvas: fabric.Canvas) => {
   else sfondo.moveTo(0);
 };
 
+/**
+ * Il pezzo che le DUE strade hanno in comune: geometria, marchio, posizione
+ * nella pila. L'oggetto deve essere GIA' sul canvas.
+ *
+ * ⚠️ Esiste perche' fino al 9/8 le strade erano due e facevano cose diverse.
+ * Dal pannello «Sfondo» usciva uno sfondo vero; dal menu del tasto destro
+ * («Imposta immagine come sfondo») usciva un'immagine grande messa in fondo —
+ * senza `isPageBackground`, quindi ancora trascinabile, ancora nell'elenco dei
+ * livelli, e la riga «Sfondo» del pannello continuava a mostrare il colore.
+ * Segnalato da Marco con uno scatto: «l'immagine del gelato colorato non e'
+ * andata nello sfondo». Adesso c'e' una funzione sola, e due strade che la
+ * chiamano: due strade non possono piu' divergere se il lavoro lo fa una.
+ */
+const sistemaComeSfondo = (
+  canvas: fabric.Canvas,
+  img: fabric.Object,
+  foglio: fabric.Object,
+) => {
+  const fw = foglio.width ?? 0;
+  const fh = foglio.height ?? 0;
+  const iw = img.width ?? 1;
+  const ih = img.height ?? 1;
+  // `max` e non `min`: si COPRE il foglio, non ci si sta dentro. Con `min`
+  // resterebbero due bande vuote sui lati, che come sfondo non ha senso.
+  const scala = Math.max(fw / iw, fh / ih);
+  // ⚠️ Di sfondi ce n'e' UNO per pagina: l'eventuale precedente esce. Il
+  // confronto `o !== img` serve al caso in cui si promuova a sfondo una foto
+  // che sfondo lo e' gia' — senza, si cancellerebbe proprio quella.
+  canvas
+    .getObjects()
+    .filter((o) => eSfondoPagina(o) && o !== img)
+    .forEach((o) => canvas.remove(o));
+  img.set({
+    left: (foglio.left ?? 0) + fw / 2 - (iw * scala) / 2,
+    top: (foglio.top ?? 0) + fh / 2 - (ih * scala) / 2,
+    scaleX: scala,
+    scaleY: scala,
+    angle: 0,
+    name: "Sfondo",
+  });
+  applicaPropSfondoPagina(img);
+  img.moveTo(canvas.getObjects().indexOf(foglio) + 1);
+  // ⚠️ Va deselezionato per forza: da qui in poi `evented: false` lo rende
+  // invisibile al mouse, quindi una selezione lasciata attiva mostrerebbe le
+  // maniglie di un oggetto che non risponde piu' a nessun gesto.
+  canvas.discardActiveObject();
+  canvas.requestRenderAll();
+};
+
+/**
+ * Promuove a sfondo un'immagine **gia' sul foglio** — la strada del menu del
+ * tasto destro e del pulsante nella barra dell'immagine.
+ *
+ * Torna `false` (e non tocca niente) se non c'e' una selezione, se non e'
+ * un'immagine o se il foglio non c'e': chi chiama decide se e cosa dire.
+ */
+export const promuoviASfondoPagina = (
+  canvas: fabric.Canvas,
+  oggetto: fabric.Object | undefined | null,
+  foglio: fabric.Object | undefined | null,
+): boolean => {
+  if (!oggetto || oggetto.type !== "image" || !foglio) return false;
+  sistemaComeSfondo(canvas, oggetto, foglio);
+  return true;
+};
+
 /** Toglie l'immagine di sfondo. Il colore o il gradiente sotto restano. */
 export const togliSfondoPagina = (canvas: fabric.Canvas): boolean => {
   const sfondo = trovaSfondoPagina(canvas);
@@ -129,31 +195,13 @@ export const impostaSfondoPagina = (
   foglio: fabric.Object,
   fatto: () => void,
 ) => {
-  const fw = foglio.width ?? 0;
-  const fh = foglio.height ?? 0;
   fabric.Image.fromURL(
     indirizzoInterno(url),
     (img) => {
-      const iw = img.width ?? 1;
-      const ih = img.height ?? 1;
-      // `max` e non `min`: si COPRE il foglio, non ci si sta dentro. Con `min`
-      // resterebbero due bande vuote sui lati, che come sfondo non ha senso.
-      const scala = Math.max(fw / iw, fh / ih);
-      // via l'eventuale foto precedente: di sfondi ce n'e' uno solo per pagina
-      canvas.getObjects().filter(eSfondoPagina).forEach((o) => canvas.remove(o));
-      img.set({
-        left: (foglio.left ?? 0) + fw / 2 - (iw * scala) / 2,
-        top: (foglio.top ?? 0) + fh / 2 - (ih * scala) / 2,
-        scaleX: scala,
-        scaleY: scala,
-        angle: 0,
-        name: "Sfondo",
-      });
-      applicaPropSfondoPagina(img);
+      // ⚠️ Prima sul canvas, poi sistemata: `sistemaComeSfondo` la colloca
+      // nella pila con `moveTo`, e per farlo deve trovarcela gia' dentro.
       canvas.add(img);
-      img.moveTo(canvas.getObjects().indexOf(foglio) + 1);
-      canvas.discardActiveObject();
-      canvas.requestRenderAll();
+      sistemaComeSfondo(canvas, img, foglio);
       fatto();
     },
     { crossOrigin: "anonymous" },
