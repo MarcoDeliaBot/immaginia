@@ -225,6 +225,20 @@ azioni diverse.
 nuove) · `npm run build` ok · `test:env` 5/5 · `test:budgets` ok · sonda dal
 vivo: **tutti i controlli passati, canzone vera, zero centesimi**.
 
+### E una riga della roadmap ha smesso di aspettarlo, tre ore dopo essere nata
+
+Il blocco L10 aveva aperto in `ROADMAP.md`, nella sezione **«Non miei — aspettano
+qualcosa che non ho»**, la riga «🔑 `REPLICATE_API_TOKEN` su Vercel — sono le
+credenziali di Marco, quindi la mette lui». Quella riga adesso è **falsa**, ed è
+stata barrata: le canzoni si fanno senza.
+
+⚠️ Vale la pena dirlo perché è il difetto che `LANCIO.md` dichiara il peggiore
+possibile — **far fare a Marco una cosa che non serve**. Una riga che chiede una
+chiave inutile costa esattamente quanto una che chiede una cosa già fatta: lo
+manda a lavorare per niente, e intanto fa credere che la funzione sia ferma.
+Le righe che aspettano lui passano da **23 a 22**, e `docs/DOVE-SIAMO.md` è
+rigenerato con `costruisciLista`, non ritoccato a mano.
+
 ### Cosa resta
 
 Il token di Hugging Face è **facoltativo**: senza, la quota di GPU è legata
