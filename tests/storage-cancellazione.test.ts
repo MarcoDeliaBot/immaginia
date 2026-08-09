@@ -372,3 +372,36 @@ test("la pulizia NON puo' far fallire il salvataggio", () => {
     "la pulizia puo' lanciare e portarsi dietro il salvataggio");
   assert.match(corpo, /return tolte;/);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GLI OGGETTI «ADATTA IL RIQUADRO» (9/8)
+//
+// La chiave veniva da `randomUUID()`, con un commento che spiegava: «il
+// contenuto ritagliato e' sempre diverso, quindi un hash non deduplicherebbe
+// niente». ERA FALSO: il ritaglio e' deterministico — stessa immagine, stessa
+// cornice, stessi byte — e in quel percorso non c'era nessuna sorgente di
+// casualita' a parte l'UUID stesso. Due clic sullo stesso ritaglio producevano
+// due oggetti da mezzo megabyte, dentro la quota di quella persona, per sempre.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const FITBOX = leggi("../src/app/api/fit-box/route.ts");
+const LOGICA = leggi("../src/features/storage/prenotazione-logica.ts");
+
+test("la chiave del ritaglio viene dal CONTENUTO, non da un numero a caso", () => {
+  assert.match(FITBOX, /chiaveFitBox\(session\.user\.id, sha256Di\(dati\)\)/);
+  assert.doesNotMatch(senzaCommenti(FITBOX), /randomUUID/,
+    "torna a produrre una chiave nuova a ogni clic");
+});
+
+test("il ritaglio non ha altre sorgenti di casualita'", () => {
+  // ⚠️ E' cio' che rende la deduplica possibile: se ci fosse un timestamp o un
+  // numero a caso, byte identici darebbero chiavi diverse e il difetto
+  // tornerebbe senza che nessuno lo veda.
+  const corpo = senzaCommenti(FITBOX);
+  assert.doesNotMatch(corpo, /Date\.now\(\)/, "c'e' un orario dentro il percorso");
+  assert.doesNotMatch(corpo, /Math\.random/, "c'e' un numero a caso dentro il percorso");
+});
+
+test("la funzione della chiave dichiara che il secondo argomento e' un checksum", () => {
+  assert.match(LOGICA, /export const chiaveFitBox = \(userId: string, sha256: string\)/);
+});

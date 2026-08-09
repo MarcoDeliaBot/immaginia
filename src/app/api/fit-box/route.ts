@@ -19,7 +19,6 @@
 //   permetterebbe di far bussare il nostro server dove vuole chi lo chiede
 //   (SSRF). La lista è la stessa che protegge il proxy dal 27/7.
 // ─────────────────────────────────────────────────────────────────────────────
-import { randomUUID } from "node:crypto";
 
 import { NextResponse } from "next/server";
 import sharp from "sharp";
@@ -27,7 +26,7 @@ import sharp from "sharp";
 import { auth } from "@/auth";
 import { PROXY_ALLOWED_HOSTS } from "@/features/images/providers";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
-import { scriviConTetto } from "@/lib/server/storage-guard";
+import { scriviConTetto, sha256Di } from "@/lib/server/storage-guard";
 import { chiaveFitBox } from "@/features/storage/prenotazione-logica";
 import { spazioDelPiano } from "@/features/storage/quota";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
@@ -136,11 +135,21 @@ export async function POST(request: Request) {
     // ⚠️ Passa dal tetto come tutte le altre porte (8/8). Prima scriveva
     // direttamente, senza quota e senza registrazione, e con una chiave che
     // conteneva un timestamp: nessuna sovrascrittura, quindi crescita
-    // illimitata. La chiave ora e' derivata dalla PRENOTAZIONE — il contenuto
-    // ritagliato e' sempre diverso, quindi un hash non deduplicherebbe niente.
+    // illimitata.
+    //
+    // ⚠️ E DAL 9/8 LA CHIAVE VIENE DAL CONTENUTO, non piu' da un identificativo
+    // a caso. Il commento che stava qui diceva «il contenuto ritagliato e'
+    // sempre diverso, quindi un hash non deduplicherebbe niente»: **era
+    // falso**. Il ritaglio e' deterministico — stessa immagine, stessa cornice,
+    // stessi byte — e in tutto questo percorso non c'era nessuna sorgente di
+    // casualita' a parte l'UUID stesso. Quindi due clic sullo stesso ritaglio
+    // producevano DUE oggetti da mezzo megabyte, dentro la quota di quella
+    // persona, per sempre.
+    //
+    // Adesso il secondo clic trova la riga gia' confermata e `scriviConTetto`
+    // salta il PUT: zero byte e zero operazioni.
     const dati = Buffer.from(ritagliata.data);
-    const rid = randomUUID();
-    const chiave = chiaveFitBox(session.user.id, rid);
+    const chiave = chiaveFitBox(session.user.id, sha256Di(dati));
     await scriviConTetto({
       chiave,
       userId: session.user.id,

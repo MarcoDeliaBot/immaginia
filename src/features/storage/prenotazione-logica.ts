@@ -318,8 +318,24 @@ export const chiaveAsset = (projectId: string, sha256: string, ext: string) =>
   `assets/${projectId}/${sha256}.${ext}`;
 export const chiaveCaricamento = (userId: string, sha256: string, ext: string) =>
   `uploads/${userId}/${sha256}.${ext}`;
-export const chiaveFitBox = (userId: string, reservationId: string) =>
-  `fit-box/${userId}/${reservationId}.png`;
+/**
+ * ⚠️ DAL CONTENUTO, NON PIU' DA UN IDENTIFICATIVO A CASO (9/8).
+ *
+ * Prima era `randomUUID()`, con un commento che spiegava: «il contenuto
+ * ritagliato e' sempre diverso, quindi un hash non deduplicherebbe niente».
+ * **Era falso**, ed e' costato spazio: il ritaglio e' **deterministico** — la
+ * stessa immagine dentro la stessa cornice produce byte identici, e nel
+ * percorso non c'e' nessuna sorgente di casualita' a parte quell'UUID.
+ *
+ * Cioe' due clic sullo stesso ritaglio producevano **due oggetti**, e un
+ * pomeriggio di prove ne lasciava decine — mezzo megabyte l'uno, dentro la
+ * quota da 500 MB di quella persona, per sempre.
+ *
+ * Con la chiave derivata dal contenuto il secondo clic trova la riga gia'
+ * confermata e `scriviConTetto` **salta il PUT**: zero byte, zero operazioni.
+ */
+export const chiaveFitBox = (userId: string, sha256: string) =>
+  `fit-box/${userId}/${sha256}.png`;
 export const chiaveGenerata = (userId: string, reservationId: string, ext: string) =>
   `generate/${userId}/${reservationId}.${ext}`;
 

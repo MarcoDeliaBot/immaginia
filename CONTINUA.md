@@ -24,6 +24,51 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (trentaseiesimo blocco) - «adatta il riquadro» duplicava a ogni clic, e il commento diceva che non poteva
+
+Marco: «fai la 6, gli oggetti fit-box». Sesto dei rilievi.
+
+### Il difetto era protetto da una spiegazione sbagliata
+
+La chiave veniva da `randomUUID()`, e accanto c'era scritto: «*il contenuto
+ritagliato e' sempre diverso, quindi un hash non deduplicherebbe niente*».
+
+⚠️ **Era falso.** Il ritaglio e' **deterministico**: stessa immagine, stessa
+cornice, stessi byte. E in tutto quel percorso non c'era **nessuna sorgente di
+casualita' a parte l'UUID stesso** — nessun orario, nessun numero a caso,
+verificato cercandoli.
+
+Quindi due clic sullo stesso ritaglio producevano **due oggetti da mezzo
+megabyte**, dentro la quota da 500 MB di quella persona, per sempre. Un
+pomeriggio di prove ne lasciava decine.
+
+⚠️ La cosa che mi interessa piu' del difetto e' **come si e' difeso**: un
+commento che spiega perche' una cosa non si puo' fare e' esattamente cio' che
+impedisce a chi passa dopo di provarci. Quel commento l'avevo scritto io l'8/8.
+
+### La correzione
+
+Chiave derivata dallo sha256 del ritagliato. Il secondo clic trova la riga gia'
+confermata e `scriviConTetto` **salta il PUT**: zero byte e zero operazioni.
+
+### ⚠️ E quello che NON ho corretto, perche' non esiste
+
+Il rilievo diceva anche «aggiungere `fit-box/` ai prefissi cancellati quando
+sparisce un utente». L'ho cercata: **la cancellazione dell'account non esiste**
+nel prodotto — nessuna rotta, nessuna funzione, niente. Quindi non c'e' niente
+a cui agganciarsi, e inventarla adesso sarebbe stato allargare il compito.
+
+⚠️ E gli oggetti gia' accumulati **restano**: un ritaglio e' referenziato dal
+JSON del progetto, quindi cancellarlo romperebbe il disegno. Sapere quali sono
+ancora usati vuol dire leggere i progetti: e' lavoro della riconciliazione, non
+di questa correzione.
+
+**Verifiche**: typecheck pulito · 2.398 unitari verdi (3 nuovi) · build 0 ·
+cancello roadmap verde. Controllo positivo: rimettendo un orario nella chiave,
+due prove diventano rosse.
+
+⚠️ **Non eseguito**: nessun ritaglio vero e' passato di qui.
+
 ## 9 agosto 2026 (trentacinquesimo blocco) - la voce 99 chiedeva una cosa consegnata lo stesso giorno in cui era stata scritta
 
 Marco: «*correggi la voce 99*».
