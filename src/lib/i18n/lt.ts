@@ -2272,4 +2272,8 @@ export const lt: Record<TranslationKey, string> = {
   "ordine.errore": "Nepavyko atidaryti mokėjimo puslapio. Nieko iš Jūsų nenuskaičiavome.",
   "ordine.nonAttivo": "Mokami planai dar neveikia: šiandien nieko įsigyti negalima. Atvirosios beta versijos metu viskas nemokama.",
   "ordine.senzaScelta": "Pirmiausia pasirinkite planą kainų puslapyje.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

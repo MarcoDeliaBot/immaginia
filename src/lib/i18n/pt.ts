@@ -2272,4 +2272,8 @@ export const pt: Record<TranslationKey, string> = {
   "ordine.errore": "Não conseguimos abrir a página de pagamento. Não te foi cobrado nada.",
   "ordine.nonAttivo": "Os planos pagos ainda não estão ativos: hoje não se pode comprar nada. Durante a beta aberta é tudo grátis.",
   "ordine.senzaScelta": "Escolhe primeiro um plano na página de preços.",
+  "auth.valore.titolo": "Tudo o que o Canva cobra, de graça",
+  "auth.valore.uno": "O editor completo, sem limite de projetos",
+  "auth.valore.due": "500 MB de espaço para os teus projetos",
+  "auth.valore.tre": "Todos os modelos e fontes, sem marca de água na exportação",
 };

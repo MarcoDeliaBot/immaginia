@@ -2272,4 +2272,8 @@ export const mt: Record<TranslationKey, string> = {
   "ordine.errore": "Ma rnexxielniex niftħu l-paġna tal-ħlas. Ma ddebitajniek xejn.",
   "ordine.nonAttivo": "Il-pjanijiet bi ħlas għadhom mhux attivi: illum ma tista' tixtri xejn. Matul il-beta miftuħa kollox b'xejn.",
   "ordine.senzaScelta": "L-ewwel agħżel pjan mill-paġna tal-prezzijiet.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

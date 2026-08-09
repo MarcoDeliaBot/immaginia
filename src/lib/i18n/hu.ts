@@ -2272,4 +2272,8 @@ export const hu: Record<TranslationKey, string> = {
   "ordine.errore": "Nem sikerült megnyitnunk a fizetési oldalt. Semmit nem számítottunk fel.",
   "ordine.nonAttivo": "A fizetős csomagok még nem aktívak: ma nem lehet vásárolni. A nyílt béta alatt minden ingyenes.",
   "ordine.senzaScelta": "Először válasszon csomagot az árak oldalon.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

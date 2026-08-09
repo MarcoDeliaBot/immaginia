@@ -2272,4 +2272,8 @@ export const uk: Record<TranslationKey, string> = {
   "ordine.errore": "Нам не вдалося відкрити сторінку оплати. Ми нічого з Вас не списали.",
   "ordine.nonAttivo": "Платні тарифи ще не активні: сьогодні придбати нічого не можна. Під час відкритої бети все безкоштовно.",
   "ordine.senzaScelta": "Спочатку оберіть тариф на сторінці цін.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

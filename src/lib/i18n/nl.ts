@@ -2272,4 +2272,8 @@ export const nl: Record<TranslationKey, string> = {
   "ordine.errore": "We konden de betaalpagina niet openen. Er is niets afgeschreven.",
   "ordine.nonAttivo": "Betaalde plannen staan nog uit: er kan nu niets gekocht worden. Tijdens de open bèta is alles gratis.",
   "ordine.senzaScelta": "Kies eerst een plan op de prijzenpagina.",
+  "auth.valore.titolo": "Alles waar Canva geld voor vraagt, gratis",
+  "auth.valore.uno": "De volledige editor, zonder projectlimiet",
+  "auth.valore.due": "500 MB opslag voor je projecten",
+  "auth.valore.tre": "Alle sjablonen en lettertypen, zonder watermerk bij export",
 };

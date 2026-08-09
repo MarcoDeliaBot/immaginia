@@ -2272,4 +2272,8 @@ export const ca: Record<TranslationKey, string> = {
   "ordine.errore": "No hem pogut obrir la pàgina del pagament. No t'hem cobrat res.",
   "ordine.nonAttivo": "Els plans de pagament encara no estan actius: avui no es pot comprar res. Durant la beta oberta tot és gratis.",
   "ordine.senzaScelta": "Tria abans un pla des de la pàgina de preus.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

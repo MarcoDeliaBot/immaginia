@@ -71,6 +71,62 @@ storage deve dirlo **a voce alta**, anche alla dodicesima volta:
 cancello roadmap verde. Controllo positivo: togliendo il rifiuto, una prova
 diventa rossa.
 
+## 9 agosto 2026 - voce 77 chiusa: la pagina d'ingresso dice cosa e' Immaginia
+
+Marco, 6/8: `/sign-in` e' la prima schermata che vede chi arriva da un invito o da
+una ricerca, e non diceva niente. Adesso e' un pannello diviso: il valore
+accanto al modulo.
+
+⛔ **La repository che aveva indicato NON e' stata usata**, e non per pigrizia:
+`Nazia-99/Premium-Sign-Up-Login-UI` non ha nessun file di licenza, quindi per
+difetto sono tutti i diritti riservati — la regola 7 ammette MIT/Apache/BSD per
+il codice, il resto solo come ispirazione. Stessa idea, rifatta col nostro
+sistema visivo: zero righe prese da li'.
+
+### Le tre righe non sono scritte a mano
+
+Vengono da `COSA_RESTA_GRATIS`, l'elenco gia' approvato dei prezzi — quello che
+ha gia' pagato due correzioni sanguinose: la voce 88 ne ha tolte DUE FALSE
+(«8 immagini al minuto» quando il codice ne dava 8 ogni quindici, e uno sfondo
+«quante volte vuoi» che dal giorno dopo consumava quota). Copiarle a mano qui
+avrebbe voluto dire che il giorno di quella correzione la pagina d'ingresso
+continuava a promettere il vecchio.
+
+Passano dal dizionario perche' questa pagina e' tradotta in 32 lingue: quattro
+chiavi nuove in 33 file, testo proprio per it/en/es/fr/de/pt/nl. A tenere
+insieme le due cose c'e' `tests/ingresso-verita.test.ts`, **che ha trovato subito
+un mio errore**: avevo preso l'indice 8 invece del 7, cioe' «il profilo
+pubblico» invece di «senza filigrana sull'esportazione».
+
+### Il confine, rispettato
+
+`sign-in-card` NON e' stata toccata: i tre modi d'ingresso, il messaggio che
+distingue i casi d'errore e il rimbalzo su `/account?erroreCollegamento=` sono
+dove erano. Il telaio vale per tutte le pagine della cartella — ingresso,
+registrazione, password dimenticata, reimposta, verifica — quindi il pannello
+parla di Immaginia in generale: su «reimposta la password» un invito a
+iscriversi sarebbe fuori luogo.
+
+Su schermo stretto il valore sta SOPRA e resta corto (266px a 375): metterlo
+sotto lascerebbe il modulo nudo, che e' il difetto di partenza; alto come sullo
+schermo largo spingerebbe il modulo sotto la piega, cioe' farebbe scorrere chi
+voleva solo entrare.
+
+### Misurato
+
+375/768/1280: zero sbordo, il modulo comincia sempre dentro la prima schermata,
+affiancati da 1024 in su. Contrasto di ogni testo del pannello sopra 4,5 nel
+**caso peggiore** — testo bianco sul velo sopra una foto BIANCA — con controllo
+positivo sulla sonda. 7 suite dell'area verdi, `tsc` pulito, build verde.
+
+⚠️ **Due cose gia' presenti e NON corrette**, riportate come vuole la regola 8: i
+campi email e password sono alti **43px**, uno sotto i 44 del tocco, e «Password
+dimenticata?» sta a **26px**. Stanno in `components/ui/input.tsx`, che e' di tutta
+l'applicazione: cambiarlo qui vorrebbe dire cambiarlo ovunque, e non e' una
+decisione da prendere dentro una voce sulla pagina d'ingresso.
+
+---
+
 ## 9 agosto 2026 (quarantacinquesimo blocco) - chiudere le scritture accendeva un rosso
 
 Marco: «fai la 2… attenzione, fai una verifica che nessuno abbia fatto questa

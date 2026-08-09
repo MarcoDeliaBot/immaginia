@@ -2272,4 +2272,8 @@ export const fi: Record<TranslationKey, string> = {
   "ordine.errore": "Maksusivun avaaminen ei onnistunut. Emme veloittaneet sinulta mitään.",
   "ordine.nonAttivo": "Maksulliset tilaukset eivät ole vielä käytössä: tänään ei voi ostaa mitään. Avoimen beetan aikana kaikki on ilmaista.",
   "ordine.senzaScelta": "Valitse ensin tilaustaso hinnoittelusivulta.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };

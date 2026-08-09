@@ -2272,4 +2272,8 @@ export const is: Record<TranslationKey, string> = {
   "ordine.errore": "Okkur tókst ekki að opna greiðslusíðuna. Við skuldfærðum ekkert.",
   "ordine.nonAttivo": "Áskriftarleiðirnar eru ekki komnar í sölu: það er ekki hægt að kaupa neitt í dag. Á meðan opna betaútgáfan stendur er allt ókeypis.",
   "ordine.senzaScelta": "Veldu fyrst áskriftarleið á verðsíðunni.",
+  "auth.valore.titolo": "Everything Canva charges you for, free",
+  "auth.valore.uno": "The full editor, with no project limits",
+  "auth.valore.due": "500 MB of storage for your projects",
+  "auth.valore.tre": "Every template and every font, with no watermark on export",
 };
