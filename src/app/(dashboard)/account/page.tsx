@@ -10,6 +10,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { SpazioCard } from "./spazio-card";
+import { QuotaAiCard } from "./quota-ai-card";
 import { MetodiAccesso } from "./metodi-accesso";
 import { chiaveErroreAuth } from "@/features/auth/error-key";
 import { useEffect, useRef, useState } from "react";
@@ -718,6 +719,9 @@ const AccountPage = () => {
       </section>
 
       <SpazioCard />
+      {/* Accanto allo Spazio, perche' sono la stessa domanda: quanto me ne
+          resta. Voce 88, 8/8. */}
+      <QuotaAiCard />
 
 
       {/* ── Abbonamento (ex "Billing" della sidebar) ── */}

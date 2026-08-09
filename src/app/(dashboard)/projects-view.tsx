@@ -4,8 +4,7 @@
 // ANTEPRIMA vera, griglia/lista, ordinamento, tab Attivi/Archiviati,
 // rinomina inline, menu azioni al hover. Testabile in isolamento.
 import React, { useEffect, useState } from "react";
-import { formatDistanceToNow } from "date-fns";
-import { it as itLocale } from "date-fns/locale";
+import { tempoRelativo } from "@/lib/tempo-relativo";
 // La regola sta in un posto solo, pura e provata con nove unitarie: qui si
 // mostra soltanto il numero che decide lei.
 import { giorniRimastiCestino } from "@/lib/cestino";
@@ -338,13 +337,12 @@ export const ProjectsView = (props: ProjectsViewProps) => {
   const [orologio, setOrologio] = useState(false);
   useEffect(() => setOrologio(true), []);
 
-  const when = (d: string | Date) =>
-    orologio
-      ? formatDistanceToNow(new Date(d), {
-          addSuffix: true,
-          ...(lang === "it" ? { locale: itLocale } : {}),
-        })
-      : "";
+  // ⚠️ 8/8, voce 82: qui c'era `date-fns`. Due cose sbagliate in una riga —
+  // pesava nel pacchetto iniziale della pagina più pesante del sito, e
+  // caricava **una sola** lingua: chi aveva l'interfaccia in tedesco o in
+  // polacco leggeva «about 2 hours ago» in inglese. `Intl` sta già nel browser
+  // e le conosce tutte e trentadue. Il perché sta in `lib/tempo-relativo.ts`.
+  const when = (d: string | Date) => (orologio ? tempoRelativo(d, lang) : "");
 
   // ── IL CONTO ALLA ROVESCIA DEL CESTINO (voce 79, 7/8) ─────────────────────
   //
@@ -1097,7 +1095,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               <div className="space-y-1 p-[11px] pt-3">
                 <NameBlock p={p} />
                 <p className="text-[12.5px] leading-[1.4] text-muted-foreground">
-                  {p.width} × {p.height} px · {when(p.updatedAt)}
+                  {p.width} × {p.height} px ·{" "}
+                  {/* Marcata perché è l'UNICA stringa della scheda che deve
+                      cambiare lingua da sola: la prova la legge da qui invece
+                      di cercare una parola dentro tutto il riquadro. */}
+                  <span data-testid="card-quando">{when(p.updatedAt)}</span>
                 </p>
                 <ContoCestino deletedAt={p.deletedAt} />
                 {/* dettagli alla Canva: stato, tipo, pagine, cartella */}

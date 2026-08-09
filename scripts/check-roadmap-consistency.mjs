@@ -1,5 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
+// ⚠️ IMPORTARLO NON SCRIVE NIENTE: `genera-lista.mjs` scrive solo se eseguito.
+// Se scrivesse all'import, il controllo piu' in basso riscriverebbe il file che
+// sta per confrontare e sarebbe verde per costruzione (8/8).
+import { costruisciLista, PERCORSO_LISTA } from "./genera-lista.mjs";
 
 const root = process.cwd();
 const read = (path) => readFileSync(resolve(root, path), "utf8");
@@ -1731,8 +1735,12 @@ check(
 // La data relativa non si calcola sul server: e' l'errore #418 che la prova
 // nuova ha trovato, e la cura e' che il primo giro del browser disegni quello
 // che ha disegnato il server.
+// ⚠️ 8/8, voce 82: la funzione ora si chiama `tempoRelativo` — `date-fns` è
+// uscito dalle dipendenze e le date le fa `Intl`, che sta nel browser e conosce
+// tutte e trentadue le lingue invece di una. **Quello che questo controllo
+// protegge non è cambiato**: la data aspetta `orologio`, cioè il montaggio.
 check(
-  /orologio\s*\?\s*formatDistanceToNow/.test(read("src/app/(dashboard)/projects-view.tsx")),
+  /orologio\s*\?\s*tempoRelativo/.test(read("src/app/(dashboard)/projects-view.tsx")),
   "«2 ore fa» si calcola nel browser, non a cavallo dei due orologi",
 );
 check(
@@ -1770,7 +1778,9 @@ check(
 // NIENTE DATE CALCOLATE A CAVALLO DI DUE OROLOGI. Sono i due punti che hanno
 // prodotto i #418 delle release 57 e 58: uno relativo, uno assoluto.
 const dateNelRender = [
-  ["src/app/(dashboard)/projects-view.tsx", /orologio\s*\?\s*formatDistanceToNow/],
+  // `tempoRelativo` dall'8/8 (voce 82), prima `formatDistanceToNow`: cambia chi
+  // scrive la frase, non la regola — si aspetta il montaggio.
+  ["src/app/(dashboard)/projects-view.tsx", /orologio\s*\?\s*tempoRelativo/],
   ["src/app/(dashboard)/cockpit/resume-card.tsx", /const edited = orologio/],
 ];
 const senzaOrologio = dateNelRender.filter(([f, re]) => !re.test(read(f)));
@@ -2244,13 +2254,22 @@ check(
 // codice che gira non e' piu' un premio: e' uno sconto per chiunque lo trovi.
 const abbonamenti = read("src/app/api/[[...route]]/subscriptions.ts");
 check(
-  /max_redemptions: 1/.test(abbonamenti) && /duration_in_months: mesi/.test(abbonamenti),
+  // ⚠️ `duration_in_months: mesi` fino all'8/8; dal blocco L5 il numero arriva
+  // dalla decisione pura (`decisione.mesi`), che e' la stessa cosa detta da un
+  // posto che si puo' provare. Il controllo segue il valore, non il nome.
+  /max_redemptions: 1/.test(abbonamenti) &&
+    /duration_in_months: (mesi|decisione\.mesi)/.test(abbonamenti),
   "il coupon dei premi vale una volta sola e per i mesi guadagnati",
 );
 // SE IL COUPON NON NASCE, SI PAGA LO STESSO. Bloccare un pagamento per non
 // essere riusciti a fare un regalo e' il baratto sbagliato.
+// ⚠️ Dall'8/8 (blocco L5) il ramo «niente buono» non e' piu' vuoto: porta il
+// CAMPO dove digitare un codice, che `/prezzi` prometteva da giorni. La cosa
+// che questo controllo difende non cambia — senza buono il pagamento parte.
 check(
-  /\.\.\.\(sconto \? \{ discounts: sconto \} : \{\}\)/.test(abbonamenti),
+  /\.\.\.\(sconto \? \{ discounts: sconto \} : \{ allow_promotion_codes: true \}\)/.test(
+    abbonamenti,
+  ),
   "senza sconto il checkout parte comunque",
 );
 // ── ⚠️ IL «PRIMO MESE A 1 €» NON DEVE TORNARE (8/8, ordine di Marco) ────────
@@ -2274,8 +2293,18 @@ check(
 // piano mensile è un mese, su un annuale è **un anno intero regalato per un
 // invito**, e il tetto di 12 mesi diventerebbe fino a dodici anni di Pro.
 // Finché esisteva un solo prezzo mensile il caso non poteva capitare.
+// ⚠️ 8/8, blocco L5: LA REGOLA E' USCITA DALLA ROTTA. Stava scritta qui dentro
+// come una `if`, e `server-only` impediva a qualunque prova di importarla —
+// cioe' la cosa che decide se qualcuno riceve un anno di Pro gratis non era
+// coperta da nessuna unitaria. Adesso e' `scontoAllaCassa`, e questo controllo
+// guarda **il posto nuovo** piu' la prova che ci sta sopra: cercare ancora la
+// vecchia `if` significherebbe difendere una riga che non esiste piu'.
 check(
-  /if \(mesi > 0 && !sconto && periodicita === "mensile"\)/.test(abbonamenti),
+  /periodicita === "mensile"/.test(soloCodice(read("src/features/premi/sconti.ts"))) &&
+    read("tests/sconti-cassa.test.ts").includes(
+      "sull'ANNUALE il premio in mesi non si applica",
+    ) &&
+    /const decisione = scontoAllaCassa/.test(soloCodice(abbonamenti)),
   "un premio in mesi non regala un anno intero su un piano annuale",
 );
 
@@ -2296,12 +2325,58 @@ check(
 // ⚠️ LA FASCIA NON ARRIVA DAL BROWSER. Il corpo accettato contiene solo `piano`
 // e `periodicita`: se contenesse la fascia, chiunque sappia scrivere una parola
 // in una richiesta si regalerebbe la tariffa dei primi 500.
+// ⚠️ Aggiornato l'8/8 con la schermata d'ordine: il corpo accettato adesso
+// porta anche le DUE SPUNTE. Quello che NON deve mai portare resta lo stesso —
+// un identificativo di prezzo, una cifra o la fascia. La fascia in particolare:
+// chiederla al browser vorrebbe dire regalare la tariffa dei primi 500 a
+// chiunque sappia scrivere una parola in una richiesta.
 check(
-  /z\.object\(\{\s*piano: z\.enum\(\["pro", "ultra"\]\),\s*periodicita: z\.enum\(\["mensile", "annuale"\]\),\s*\}\)/.test(
-    abbonamenti,
-  ) && !/fase: z\./.test(abbonamenti),
-  "il browser manda solo piano e periodicita', mai la fascia ne' un prezzo",
+  /piano: z\.enum\(\["pro", "ultra"\]\)/.test(abbonamenti) &&
+    /periodicita: z\.enum\(\["mensile", "annuale"\]\)/.test(abbonamenti) &&
+    !/fase: z\./.test(abbonamenti) &&
+    !/priceId: z\./.test(abbonamenti) &&
+    !/centesimi: z\./.test(abbonamenti) &&
+    !/prezzo: z\./.test(abbonamenti),
+  "il browser manda una scelta e due spunte, mai la fascia ne' un prezzo",
 );
+// ── LE DUE SPUNTE DELL'ORDINE (8/8) ─────────────────────────────────────────
+// ⚠️ `obbligoDiPagare` e' `literal(true)`, non `boolean`: una richiesta che non
+// lo porta viene rifiutata dal validatore prima di arrivare al codice. Senza
+// quel riconoscimento (art. 51 c.2 Cod. Cons.) **il consumatore non e'
+// vincolato dal contratto** — la sanzione piu' dura del Codice, e non si ripara
+// dopo aver incassato.
+check(
+  /obbligoDiPagare: z\.literal\(true\)/.test(abbonamenti),
+  "senza il riconoscimento dell'obbligo di pagare il checkout non parte nemmeno",
+);
+// ⚠️ E il consenso si SCRIVE prima di aprire Stripe, senza un `try` che lascia
+// passare: aprire una cassa senza aver registrato il consenso vuol dire
+// incassare da un contratto a cui il consumatore non e' vincolato.
+check(
+  /const consensoId = await scriviConsenso\(\{/.test(abbonamenti) &&
+    abbonamenti.indexOf("scriviConsenso") <
+      abbonamenti.indexOf("stripe.checkout.sessions.create"),
+  "il consenso si scrive PRIMA di creare la sessione di pagamento",
+);
+// La schermata esiste, e il pulsante dice che si paga: e' una formula di legge,
+// non una scelta di copywriting.
+{
+  const ordineSrc = read("src/lib/i18n/en-ordine.ts");
+  const paginaOrdine = read("src/app/acquista/acquista-client.tsx");
+  check(
+    /"ordine\.pulsante": "Order with obligation to pay"/.test(ordineSrc),
+    "il pulsante dell'ordine dice, letto da solo, che si paga",
+  );
+  // ⚠️ Non prespuntate: una casella gia' segnata non e' un consenso. Si
+  // verifica che lo stato parta da `false`, che e' l'unica forma in cui il
+  // browser non la mostra segnata.
+  check(
+    /useState\(false\);\s*\n\s*const \[subito, setSubito\] = useState\(false\)/.test(
+      paginaOrdine,
+    ),
+    "le due caselle dell'ordine non sono prespuntate",
+  );
+}
 check(
   /const fase = promo\?\.attiva \? "primi500" : "primoAnno"/.test(abbonamenti),
   "la fascia la conta il server dai posti rimasti",
@@ -2384,6 +2459,88 @@ check(
     !/assegnaPosto/.test(soloCodice(abbonamenti).split("/webhook")[0]),
   "il posto si assegna nel webhook, non al checkout",
 );
+
+// ── IL RINCARO DOPO DODICI MESI (8/8, blocco 4) ─────────────────────────────
+// Stripe NON passa dal prezzo del primo anno a quello di rinnovo da solo: senza
+// qualcuno che glielo dica, i due prezzi di rinnovo non li userebbe mai nessuno
+// e il rincaro scritto sulla pagina dei prezzi non avverrebbe.
+const programmaSrv = read("src/lib/server/programma-prezzo.ts");
+check(
+  /programmaIlRincaro\(subscription\.id/.test(abbonamenti),
+  "il rincaro dopo dodici mesi si programma quando il pagamento arriva",
+);
+// ⚠️ `end_behavior: "release"` NON e' un dettaglio: il valore predefinito di
+// Stripe alla fine di un programma e' **cancellare l'abbonamento**. Sarebbe il
+// guasto peggiore immaginabile — un cliente che paga regolarmente e a cui
+// l'abbonamento sparisce da solo.
+check(
+  /end_behavior: "release"/.test(soloCodice(programmaSrv)),
+  "alla fine del programma l'abbonamento continua, invece di essere cancellato",
+);
+// ⚠️ LE REGOLE STANNO IN UN POSTO SOLO. Chi cambia prezzo lo decide la funzione
+// pura, che ha le sue prove; se il webhook ricominciasse a controllare le fasce
+// da solo, le due copie prima o poi direbbero cose diverse — ed e' il difetto
+// che il blocco 3 ha appena finito di chiudere.
+check(
+  !/fase === "primoAnno"/.test(soloCodice(abbonamenti)),
+  "la decisione su chi cambia prezzo non e' duplicata dentro il webhook",
+);
+// I primi 500 non cambiano prezzo MAI: e' una promessa contrattuale, e la
+// regola pura la difende. Qui si verifica che quella regola esista scritta.
+const passaggioSrv = read("src/features/prezzi/passaggio-fascia.ts");
+check(
+  /if \(fascia\.fase !== "primoAnno"\) return null;/.test(soloCodice(passaggioSrv)) &&
+    /if \(fascia\.piano !== "pro"\) return null;/.test(soloCodice(passaggioSrv)),
+  "i primi 500 e l'Ultra sono esclusi dal rincaro alla radice",
+);
+// ⚠️ DODICI GIRI SUL MENSILE, UNO SULL'ANNUALE. Contarli in mesi su entrambi
+// darebbe a chi paga l'annuale dodici ANNI al prezzo scontato: e' lo stesso
+// errore del premio in mesi applicato a una fattura annuale.
+check(
+  /periodicita === "mensile" \? 12 : 1/.test(soloCodice(passaggioSrv)),
+  "la durata della prima fascia si conta in giri di fatturazione, non in mesi",
+);
+
+// ── I TERMINI DI SERVIZIO (8/8) ─────────────────────────────────────────────
+// Riscritti perche' quelli vecchi dicevano «durante la beta il servizio e'
+// gratuito» e le parole recesso, rimborso, rinnovo e disdetta comparivano ZERO
+// volte. Prima di incassare un euro serviva un contratto che le contenesse.
+const legale = read("src/features/legal/legal-content.tsx");
+{
+  const mancanti = ["recesso", "rimborso", "rinnovo", "disdet", "14 giorni", "withdrawal", "refund"]
+    .filter((w) => !legale.toLowerCase().includes(w));
+  check(
+    mancanti.length === 0,
+    `i Termini nominano recesso, rimborsi, rinnovo e disdetta (mancano: ${mancanti.join(", ") || "nessuno"})`,
+  );
+}
+// ⚠️ LA PIATTAFORMA ODR EUROPEA NON ESISTE PIU': chiusa il 20 luglio 2025, il
+// Reg. UE 524/2013 e' stato abrogato. Metterne il link vorrebbe dire indicare
+// al cliente un rimedio inesistente — un'informazione essa stessa ingannevole,
+// e il primo indizio che il contratto e' copiato da un modello vecchio.
+check(
+  !/ec\.europa\.eu\/consumers\/odr|524\/2013/.test(legale),
+  "nessun rinvio alla piattaforma ODR europea, che e' stata dismessa",
+);
+// ⚠️ LA PAGINA RENDE TESTO SEMPLICE: `{paragraph}` dentro un <p>. Un `**` nel
+// testo si vede come due asterischi, su quella che e' la pagina piu' formale
+// del sito. Sbagliato una volta, l'8/8, scrivendo i Termini nuovi.
+check(
+  !/\*\*/.test(legale),
+  "nessun marcatore di grassetto nel testo legale: la pagina lo mostrerebbe cosi' com'e'",
+);
+// ⚠️ I TERMINI HANNO LA LORO DATA. Era condivisa con la Privacy: riscrivere il
+// contratto faceva dichiarare all'informativa una revisione mai avvenuta.
+check(
+  /const TERMS_UPDATED_IT/.test(legale) && /updated: TERMS_UPDATED_IT/.test(legale),
+  "la data dei Termini e' loro, e non trascina quella della Privacy",
+);
+// Il contratto dichiara che oggi non si compra: senza, ventitre' sezioni
+// descrivono acquisti che nessuno puo' fare.
+check(
+  /non sono ancora attivi/.test(legale) && /not switched on yet/.test(legale),
+  "i Termini dicono, in tutte e due le lingue, che oggi non si puo' comprare",
+);
 // IL PAYWALL DICE IL PREZZO, e lo LEGGE invece di ricopiarlo.
 const modale = read("src/features/subscriptions/components/subscription-modal.tsx");
 check(
@@ -2392,6 +2549,170 @@ check(
     !/7,90|5,90/.test(soloCodice(modale)),
   "il paywall dice il prezzo, e lo legge dall'unico posto dove e' scritto",
 );
+// ── BLOCCO L4b (8/8): LA FINESTRA VENDE QUELLO CHE NOMINA ──────────────────
+// Aveva UN pulsante solo, cablato su `periodicita: "mensile"`, sotto un testo
+// che diceva «con l'annuale N mesi sono in regalo»: nominava un'offerta e poi
+// non la vendeva. Il periodo cablato e' la forma esatta del difetto, quindi e'
+// la forma esatta che questo controllo vieta.
+check(
+  /periodicita: periodo/.test(soloCodice(modale)) &&
+    !/periodicita: "mensile"/.test(soloCodice(modale)) &&
+    /data-testid="paywall-periodo"/.test(modale),
+  "il paywall manda il periodo SCELTO, non uno cablato",
+);
+// ⚠️ E NON OFFRE DI COMPRARE QUANDO I PIANI SONO SPENTI.
+// Trovato costruendo L4b, non era nella richiesta: con
+// `PIANI_A_PAGAMENTO_ATTIVI = false` gli otto prezzi su Stripe non esistono,
+// il checkout risponde **400 «Prezzo non configurato»** e chi premeva riceveva
+// un avviso rosso generico — un vicolo cieco che non diceva di esserlo.
+// `/prezzi` la distinzione la faceva gia': era applicata a una superficie sola.
+check(
+  modale.includes("PIANI_A_PAGAMENTO_ATTIVI") &&
+    /data-testid="paywall-avviso-beta"/.test(modale) &&
+    /data-testid="paywall-compra"/.test(modale) &&
+    read("e2e/smoke-modelli-pro.mjs").includes("PIANI_A_PAGAMENTO_ATTIVI = true"),
+  "il paywall non vende quando i piani sono spenti, e la prova lo DERIVA dall'interruttore",
+);
+// ⚠️ E NON PARLA ITALIANO A CHI HA SCELTO UN'ALTRA LINGUA.
+// Il riquadro del prezzo era scritto a mano in italiano dentro un prodotto in
+// trentadue lingue: «Prezzo di lancio invece di … — e chi entra adesso lo tiene
+// per sempre» lo leggeva **anche chi ha l'interfaccia in tedesco**. E' la stessa
+// famiglia delle date della voce 82, sulla superficie che decide un pagamento.
+check(
+  !/al mese|in regalo|Prezzo di lancio/.test(soloCodice(modale).replace(/"pro\.[^"]*"/g, "")) &&
+    /t\("pro\.prezzo\.alMese"\)/.test(modale),
+  "il riquadro del prezzo nel paywall e' tradotto, non scritto a mano in italiano",
+);
+
+// ══ BLOCCHI L5-L6 (8/8) — sconti alla cassa e registro degli inviti ═════════
+const cassaSrv = read("src/app/api/[[...route]]/subscriptions.ts");
+const premiSrv = read("src/lib/server/premi.ts");
+const migrazioni = read("src/lib/server/admin-migrations.ts");
+
+// ⚠️ O IL BUONO O IL CAMPO, MAI TUTTI E DUE.
+// Stripe RIFIUTA una sessione che porta insieme `discounts` e
+// `allow_promotion_codes`: sarebbe un pagamento che non si apre, e lo
+// scopriremmo dal primo cliente. Qui si pretende la forma che rende
+// l'esclusione strutturale — un `if/else` su una cosa sola — invece di due
+// campi che qualcuno puo' aggiungere in due punti diversi senza accorgersene.
+check(
+  /\.\.\.\(sconto \? \{ discounts: sconto \} : \{ allow_promotion_codes: true \}\)/.test(
+    soloCodice(cassaSrv),
+  ),
+  "alla cassa arriva o il buono o il campo del codice, mai tutti e due",
+);
+// E LA REGOLA STA IN UN MODULO PURO, non dentro la rotta: `server-only`
+// impediva a qualunque prova di importarla, e li' dentro ci sono due cose che
+// sbagliate costano soldi (il premio che non deve toccare l'annuale, e
+// l'esclusione qui sopra).
+check(
+  cassaSrv.includes('import("@/features/premi/sconti")') &&
+    /periodicita === "mensile"/.test(soloCodice(read("src/features/premi/sconti.ts"))) &&
+    !/mesi > 0 && !sconto && periodicita/.test(soloCodice(cassaSrv)) &&
+    read("tests/sconti-cassa.test.ts").includes("sull'ANNUALE il premio in mesi non si applica"),
+  "la regola dello sconto alla cassa e' pura, provata, e non piu' dentro la rotta",
+);
+// ⚠️ IL REGISTRO SI SCRIVE IN CODA: NIENTE PIU' `UPDATE ... pagato`.
+// Con un booleano riscritto in posto, togliere un premio rimborsato vuol dire
+// **cancellare il fatto che c'era stato**, e nessuno puo' piu' dire quando una
+// segnalazione e' diventata pagante.
+check(
+  !/UPDATE "premio_uso" SET "pagato"/.test(premiSrv) &&
+    /INSERT INTO "premio_evento"/.test(premiSrv) &&
+    premiSrv.includes("annullaPremio"),
+  "i premi si scrivono in coda: nessun aggiornamento in posto della colonna «pagato»",
+);
+// ⚠️ E L'ORDINE LO DA' LA SEQUENZA, NON LA DATA.
+// Due fatti nello stesso millisecondo esistono — il webhook di Stripe consegna
+// in parallelo — e con `ORDER BY at` due righe pari escono a caso: lo stesso
+// invito conterebbe come pagante un giorno si' e uno no.
+check(
+  /ORDER BY e\."usoId", e\."seq" DESC/.test(premiSrv) &&
+    /ORDER BY "seq" DESC/.test(premiSrv) &&
+    !/ORDER BY "at"/.test(premiSrv),
+  "lo stato di un invito si legge per SEQUENZA, non per data",
+);
+// La migrazione esiste, gira, ed e' dichiarata: senza il nome in
+// MIGRATED_TABLES il pulsante di /admin non direbbe se e' passata.
+check(
+  /const v43 = async/.test(migrazioni) &&
+    /await v43\(\);/.test(migrazioni) &&
+    migrazioni.includes('"premio_evento"') &&
+    /bigserial PRIMARY KEY/.test(migrazioni),
+  "la v43 crea il registro dei premi, gira, ed e' dichiarata fra le tabelle",
+);
+// UN PAGAMENTO CHE TORNA INDIETRO TOGLIE IL PREMIO. Senza questo ramo il
+// premio maturato con una carta rubata resta maturato per sempre — ed e'
+// esattamente la meta' che con la vecchia colonna non si poteva scrivere.
+check(
+  /charge\.refunded/.test(cassaSrv) &&
+    /charge\.dispute\.created/.test(cassaSrv) &&
+    cassaSrv.includes("annullaPremio"),
+  "un rimborso o una contestazione scrivono l'annullamento del premio",
+);
+
+// ══ VOCE 88 (8/8) — la quota AI cambia col piano, e si vede ════════════════
+const rotteAi = read("src/app/api/[[...route]]/ai.ts");
+const quotaPura = read("src/features/ai/quota.ts");
+// ⚠️ IL BLOCCO E LA BARRA LEGGONO LA STESSA FUNZIONE.
+// Se facessero due conti diversi, il giorno in cui divergono la barra dice «te
+// ne restano tre» e il pulsante risponde «hai finito»: chi guarda non pensa a
+// un difetto, pensa che gli sia stato tolto qualcosa.
+check(
+  /statoQuota/.test(rotteAi) &&
+    read("src/app/api/[[...route]]/quota-ai.ts").includes("statoQuota") &&
+    read("src/app/(dashboard)/account/quota-ai-card.tsx").includes("/api/quota-ai"),
+  "il blocco e la barra della quota AI leggono lo stesso conto",
+);
+// SI CONTA DOPO IL SUCCESSO, MAI PRIMA: far pagare una quota per una cosa non
+// ricevuta e' il difetto peggiore che questa voce possa produrre. Le strade
+// della generazione sono DUE (fornitore principale e ripiego) e vanno contate
+// tutte e due, altrimenti la quota vale il doppio proprio quando i crediti del
+// fornitore sono finiti — cioe' quando la gente genera di piu'.
+check(
+  (rotteAi.match(/await segnaOperazione\(c, /g) || []).length >= 4 &&
+    /const fuoriQuota = await quotaEsaurita\(c, "generate-image"\)/.test(rotteAi) &&
+    /const fuoriQuota = await quotaEsaurita\(c, "remove-bg"\)/.test(rotteAi) &&
+    /const fuoriQuota = await quotaEsaurita\(c, "magic-eraser"\)/.test(rotteAi),
+  "le tre operazioni care controllano la quota, e la contano solo se riescono",
+);
+// IL LIMITE A RAFFICA RESTA: risponde a «quanto in fretta», la quota a «quanto
+// in tutto». Toglierne uno per aggiungere l'altro sarebbe uno scambio.
+check(
+  /enforceAiRateLimit/.test(rotteAi) && /consumeRateLimit/.test(rotteAi),
+  "il limite a raffica non e' stato sostituito dalla quota: convivono",
+);
+// E IL TESTO NON CONSUMA NIENTE: e' una scelta, non una dimenticanza.
+check(
+  /OPERAZIONI_CARE = \["generate-image", "remove-bg", "magic-eraser"\]/.test(quotaPura) &&
+    read("tests/quota-ai.test.ts").includes("consumano quota solo le operazioni care"),
+  "solo le operazioni care consumano quota, e una prova lo difende",
+);
+// LA MIGRAZIONE ESISTE, GIRA ED E' DICHIARATA.
+check(
+  /const v45 = async/.test(migrazioni) &&
+    /await v45\(\);/.test(migrazioni) &&
+    migrazioni.includes('"consumo_ai"'),
+  "la v45 crea il contatore dei consumi AI, gira, ed e' dichiarata",
+);
+// ⚠️ E LA PAGINA DEI PREZZI NON PROMETTE PIU' QUELLO CHE NON DA'.
+// Diceva «fino a 8 al minuto» e il codice ne dava 8 ogni QUINDICI minuti; e
+// «rimuovere lo sfondo quante volte vuoi» sarebbe diventato falso l'8/8, perche'
+// da quel giorno lo sfondo consuma la stessa quota. Le due frasi sono state
+// sostituite da una che dice il numero vero.
+// ⚠️ Si guarda `soloCodice`, non il sorgente grezzo: sopra quelle righe c'e' un
+// commento che CITA le due frasi vecchie per spiegare perche' sono state tolte,
+// e cercandole nel testo intero si pescherebbe quello. E' l'errore gia' pagato
+// il 27/7 col `data-testid`, e questo cancello ci e' cascato mentre lo scrivevo.
+const testoPrezzi = soloCodice(read("src/features/prezzi/prezzi.ts"));
+check(
+  !/8 al minuto/.test(testoPrezzi) &&
+    !/quante volte vuoi/.test(testoPrezzi) &&
+    /operazioni al mese/.test(testoPrezzi) &&
+    read("tests/prezzi-verita.test.ts").includes("quotaMensile"),
+  "il piano gratis non promette piu' un'AI senza limiti che non ha mai avuto",
+);
+
 // LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
 // su ogni riga non la crede nessuno.
 check(
@@ -2802,7 +3123,6 @@ const CODA_CANONICA = [
   { voce: 85, nome: "i prezzi salgono dal secondo anno", stato: "I prezzi salgono dal secondo anno", pubblica: null },
   { voce: 86, nome: "i primi 500 valgono anche in annuale", stato: "I primi 500 valgono anche in annuale", pubblica: null },
   { voce: 87, nome: "avviso 30 giorni prima di ogni aumento", stato: "Avviso 30 giorni prima di ogni aumento", pubblica: null },
-  { voce: 88, nome: "la quota AI cambia col piano", stato: "La quota AI cambia col piano", pubblica: null },
   { voce: 89, nome: "misurare la pubblicita prima di pagarla", stato: "Misurare la pubblicita prima di pagarla", pubblica: null },
   { voce: 90, nome: "l editor delle pagine funziona solo per la home", stato: "L editor delle pagine funziona solo per la home", pubblica: null },
   { voce: 91, nome: "la timeline video a piu tracce", stato: "La timeline video a piu tracce", pubblica: null },
@@ -2812,7 +3132,6 @@ const CODA_CANONICA = [
   { voce: 95, nome: "lo stato di elaborazione su tutte le operazioni", stato: "Lo stato di elaborazione su tutte le operazioni", pubblica: null },
   { voce: 96, nome: "i limiti veri sulla pagina di confronto", stato: "I limiti veri sulla pagina di confronto", pubblica: null },
   { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
-  { voce: 98, nome: "ogni consegna dice cosa posso fare da solo", stato: "Ogni consegna dice cosa posso fare da solo", pubblica: null },
   { voce: 99, nome: "gli otto Price ID su Stripe", stato: "Gli otto Price ID su Stripe", pubblica: null },
   { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
@@ -2997,6 +3316,63 @@ const dichiarate = bloccoOrdine.match(/Con \*\*(\d+) voci aperte\*\*/)?.[1];
 check(
   Number(dichiarate) === VOCI_VALIDE.length,
   `l'indice dichiara il numero vero di voci aperte (dice: ${dichiarate ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
+);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LA QUINTA CODA: «DOVE SIAMO» ERA DERIVATO E NON LO SORVEGLIAVA NESSUNO (8/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// `docs/DOVE-SIAMO.md` e' nato il 7/8 generato da ROADMAP.md, e lo dichiara
+// nella sua prima riga: «se dice una cosa diversa dalla roadmap, ha ragione la
+// roadmap». Era una buona intenzione senza esecutore. Misurato l'8/8: il file
+// dichiarava **62 voci aperte** quando erano 61, e dava alla voce 99 la
+// posizione 62 invece della 61 — perche' era stato RITOCCATO A MANO invece che
+// rigenerato. Non e' un sospetto: il ciclo di `genera-lista.mjs` stampa SEMPRE
+// un numero nella prima colonna, quindi la riga `| ✅ | 98 |` che si trovava
+// nel file non poteva venire da li'.
+//
+// ⚠️ E NON ERA IL GESTO DI UNO DISTRATTO: nello stesso momento l'altra sessione
+// chiudeva la voce 88 con la stessa mossa, lasciando indietro undici posizioni.
+// Quando due persone diverse sbagliano nello stesso modo, il difetto non e'
+// loro: e' che la mossa a mano era possibile e non la vedeva nessuno.
+// «DOVE-SIAMO» compariva in ZERO script di verifica — la quinta coda, e
+// l'unica non sorvegliata, esattamente come l'indice di priorita' era la
+// quarta il 4/8.
+//
+// ── PERCHE' SI CONFRONTA IL FILE INTERO, NON IL CONTEGGIO ──
+// Un gate sul solo numero avrebbe preso il caso di oggi e lasciato passare un
+// titolo riscritto a mano, che e' la deriva piu' probabile e la piu' difficile
+// da vedere. Qui si RIGENERA in memoria e si confronta tutto: qualunque
+// scostamento e' rosso, e la riparazione e' sempre la stessa riga.
+// ⚠️ La data e' l'unica cosa esclusa: cambia a ogni rigenerazione e non dice
+// niente sul contenuto.
+// ⚠️ E i fine riga si normalizzano PRIMA di confrontare. Su questa macchina git
+// riscrive i file in CRLF mentre il generatore produce LF: senza quella riga il
+// controllo sarebbe rosso qui e verde nei controlli automatici di GitHub, cioe'
+// peggio che assente — un gate che dipende dalla macchina insegna a ignorarlo.
+const listaSuDisco = read(PERCORSO_LISTA);
+const listaAttesa = costruisciLista(roadmap, "").testo;
+const senzaDataNeFineRiga = (t) =>
+  t.replace(/\r\n/g, "\n").replace(/^> Aggiornato: .*? · /m, "> Aggiornato: · ");
+check(
+  senzaDataNeFineRiga(listaSuDisco) === senzaDataNeFineRiga(listaAttesa),
+  `${PERCORSO_LISTA} e' ancora quello che la roadmap produce (se rosso: npm run lista)`,
+);
+// ── E il conteggio a parte, per un motivo di diagnosi. Il confronto qui sopra
+// dice «diverso» e non «dove»: questo secondo controllo nomina il caso piu'
+// frequente, che e' quello gia' successo.
+const aperteScritte = listaSuDisco.match(/\*\*(\d+) voci aperte\*\*/)?.[1];
+check(
+  Number(aperteScritte) === VOCI_VALIDE.length,
+  `${PERCORSO_LISTA} dichiara il numero vero di voci aperte (dice: ${aperteScritte ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
+);
+// ── E il comando che ripara esiste davvero. Senza, il messaggio del rosso
+// manderebbe a eseguire una cosa che non c'e': un'istruzione sbagliata dentro
+// un errore costa piu' dell'errore.
+check(
+  read("package.json").includes('"lista":'),
+  "il comando che ripara la lista esiste (npm run lista)",
 );
 
 // ═══════════════════════════════════════════════════════════════════════════

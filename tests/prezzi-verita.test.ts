@@ -8,6 +8,7 @@ import {
 } from "../src/features/prezzi/prezzi";
 import { KIT_PER_PIANO, MAX_KIT } from "../src/features/brand/brand-kit";
 import { QUOTE } from "../src/features/prezzi/listino";
+import { quotaMensile } from "../src/features/ai/quota";
 import { PIANI } from "../src/features/subscriptions/piani";
 import { spazioDelPiano } from "../src/features/storage/quota";
 
@@ -31,6 +32,9 @@ import { spazioDelPiano } from "../src/features/storage/quota";
 
 const pro = COSA_C_E_NEL_PRO.join(" | ");
 const gratis = COSA_RESTA_GRATIS.join(" | ");
+// Le frasi dei tre piani insieme: serve alla rete sulle quote AI, che deve
+// trovare il numero **dovunque** stia scritto, senza sapere in quale elenco.
+const testoDiTuttiIPiani = [pro, gratis, COSA_C_E_NELL_ULTRA.join(" | ")].join(" | ");
 
 test("il Pro non promette più di togliere vincoli che non esistono", () => {
   // Un tetto giornaliero sulle immagini non è mai stato costruito: l'unico
@@ -107,6 +111,21 @@ test("⚠️ e le quote del listino canonico coincidono col codice che le applic
     assert.ok(
       spazioDelPiano(piano) >= QUOTE[piano].spazioMB * 1_000_000,
       `${piano}: il listino promette ${QUOTE[piano].spazioMB} MB, il codice ne da' ${Math.round(spazioDelPiano(piano) / 1_000_000)}`,
+    );
+    // ⚠️ E LA QUOTA AI, dall'8/8 (voce 88). Stessa rete degli altri due: il
+    // numero e' scritto a mano dentro le frasi di `prezzi.ts` perche' li'
+    // `QUOTE` e' ri-esportato e non importato, quindi solo un test puo'
+    // guardare i due posti insieme. Senza questa riga, cambiare la quota nel
+    // listino lascerebbe la pagina a dire il numero di prima — cioe' il modo
+    // esatto in cui e' nata la voce 84.
+    assert.equal(
+      quotaMensile(piano),
+      QUOTE[piano].aiMese,
+      `${piano}: il listino promette ${QUOTE[piano].aiMese} operazioni AI, il codice ne da' ${quotaMensile(piano)}`,
+    );
+    assert.ok(
+      testoDiTuttiIPiani.includes(String(QUOTE[piano].aiMese).replace(/\B(?=(\d{3})+(?!\d))/g, ".")),
+      `${piano}: le ${QUOTE[piano].aiMese} operazioni AI non sono scritte da nessuna parte nelle frasi della pagina`,
     );
   }
 });

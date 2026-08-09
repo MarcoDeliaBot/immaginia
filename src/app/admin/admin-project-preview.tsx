@@ -162,10 +162,10 @@ export const AdminProjectPreview = ({
       aria-modal="true"
       aria-label={`Anteprima di ${target.name}`}
       data-testid="admin-project-preview"
-      className="fixed inset-0 z-[120] flex flex-col bg-slate-950 text-white"
+      className="fixed inset-0 z-[120] flex flex-col bg-adm-bg text-adm-su-accento"
     >
       <header className="flex min-h-16 items-center gap-4 border-b border-white/10 bg-black/30 px-4 py-3 sm:px-6">
-        <Maximize2 className="size-5 shrink-0 text-violet-300" />
+        <Maximize2 className="size-5 shrink-0 text-adm-accento-testo" />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-[17px] font-bold">{target.name}</h2>
           <p className="truncate text-[13px] text-white/55">
@@ -177,7 +177,7 @@ export const AdminProjectPreview = ({
           data-testid="admin-project-preview-close"
           aria-label="Chiudi anteprima"
           onClick={onClose}
-          className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/5 text-white/75 transition hover:bg-white/15 hover:text-white"
+          className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/5 text-white/75 transition hover:bg-white/15 hover:text-adm-su-accento"
         >
           <X className="size-5" />
         </button>
@@ -190,7 +190,7 @@ export const AdminProjectPreview = ({
             <span className="text-[15px]">Ricostruisco il progetto…</span>
           </div>
         ) : error || !currentImage ? (
-          <div className="max-w-lg rounded-2xl border border-red-400/30 bg-red-950/40 p-6 text-center">
+          <div className="max-w-lg rounded-2xl border border-adm-guasto-bordo bg-adm-guasto-soft p-6 text-center">
             <p className="text-[17px] font-semibold">
               {error || "Questa pagina non può essere visualizzata."}
             </p>
@@ -219,7 +219,7 @@ export const AdminProjectPreview = ({
               aria-label="Pagina precedente"
               disabled={index === 0}
               onClick={previous}
-              className="absolute left-3 grid size-12 place-items-center rounded-full border border-white/15 bg-black/55 text-white transition hover:bg-black/80 disabled:opacity-25 sm:left-6"
+              className="absolute left-3 grid size-12 place-items-center rounded-full border border-white/15 bg-black/55 text-adm-su-accento transition hover:bg-black/80 disabled:opacity-25 sm:left-6"
             >
               <ChevronLeft className="size-7" />
             </button>
@@ -229,7 +229,7 @@ export const AdminProjectPreview = ({
               aria-label="Pagina successiva"
               disabled={index === pages.length - 1}
               onClick={next}
-              className="absolute right-3 grid size-12 place-items-center rounded-full border border-white/15 bg-black/55 text-white transition hover:bg-black/80 disabled:opacity-25 sm:right-6"
+              className="absolute right-3 grid size-12 place-items-center rounded-full border border-white/15 bg-black/55 text-adm-su-accento transition hover:bg-black/80 disabled:opacity-25 sm:right-6"
             >
               <ChevronRight className="size-7" />
             </button>
@@ -238,7 +238,7 @@ export const AdminProjectPreview = ({
       </div>
 
       <footer className="flex min-h-14 items-center justify-center gap-4 border-t border-white/10 bg-black/30 px-4 text-[13px] text-white/55">
-        <span data-testid="admin-project-preview-counter" className="font-bold tabular-nums text-white">
+        <span data-testid="admin-project-preview-counter" className="font-bold tabular-nums text-adm-su-accento">
           {pages.length ? index + 1 : 0} / {pages.length}
         </span>
         <span>Frecce ← → per cambiare pagina · Esc per uscire</span>

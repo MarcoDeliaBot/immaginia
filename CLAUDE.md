@@ -103,6 +103,22 @@
 20. **Le pagine pubbliche vendono.** 2/8: «*devi essere persuasivo, devi
     evidenziare, tu devi essere un venditore vero*». Vale per prezzi, confronti
     e pagine-strumento: il registro neutro è il difetto, non la prudenza.
+21. **Ogni consegna si chiude dicendo COSA POSSO FARE DA SOLO e cosa no.**
+    26/7: «*dimmi **sempre** cosa puoi fare autonomamente*». Non è una domanda
+    a cui rispondere quando arriva: è **l'ultima riga di ogni risposta che
+    chiude un lavoro**, in due elenchi separati e in ordine di priorità.
+    - Nell'elenco «serve Marco» ogni riga porta **l'URL cliccabile, l'etichetta
+      esatta del pulsante e quanto tempo prende** (è la regola 9 applicata qui),
+      e dice **che cosa si sblocca** quando lui l'avrà fatto.
+    - Nell'elenco «posso io» si scrive anche **da chi viene la voce**: molte
+      voci di coda le hanno proposte sessioni Claude, non Marco, e presentarle
+      come «lavoro dovuto» gli fa scegliere su premesse false.
+    ⚠️ Questa regola era **la voce 98 della roadmap**, e la ragione per cui è
+    diventata una riga di questo file è che non essendo scritta veniva
+    rispettata a intermittenza: Marco l'ha chiesta **sei volte fra il 26/7 e
+    l'8/8**, e ogni sessione nuova ripartiva senza saperlo. Se ti accorgi di
+    stargliela per dare per la settima volta, il difetto non è la risposta: è
+    che qualcuno ha tolto queste righe.
 
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web

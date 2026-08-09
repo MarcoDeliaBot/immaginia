@@ -1,85 +1,71 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// GRAFICI DEL PANNELLO ADMIN — estratti da `src/app/admin/page.tsx` nel terzo
-// refactoring (24/7). Zero dipendenze grafiche: sono div dimensionati in
-// percentuale, così il pannello non trascina una libreria di charting nel
-// bundle. Ricevono già i dati pronti e non chiamano nulla.
+// GRAFICI DEL PANNELLO ADMIN
+//
+// Estratti da `page.tsx` nel terzo refactoring (24/7). Zero dipendenze
+// grafiche: il pannello non trascina una libreria di charting nel pacchetto.
+// Ricevono i dati gia' pronti e non chiamano niente.
+//
+// ⚠️ RIFATTI L'8/8 (fase 4 della grafica nuova), e questo file e' il posto con
+// piu' leva di tutta la console: `DayBars` e `HBars` sono usati in SEI punti di
+// `admin-sections.tsx`, quindi riscriverli qui converte sei schermate senza
+// toccare un solo punto di chiamata. Erano `div` dimensionati in percentuale con
+// colori Tailwind scritti a mano (`bg-primary`, `bg-slate-100`): su fondo scuro
+// restavano chiari, ed e' esattamente il difetto che i token esistono per
+// impedire. Adesso passano da `GraficoArea` e `GraficoBarre`, che leggono i
+// token e valgono nei due temi.
+//
+// ⚠️ LA PROPRIETA' `color` E' STATA TOLTA, non ignorata. Prendeva una classe
+// Tailwind (`bg-violet-500`) che nel disegno nuovo non ha piu' un posto: il
+// colore dell'andamento e' uno solo, quello dell'accento. Una proprieta' che
+// resta nella firma e non fa niente e' una bugia che il compilatore non vede;
+// toglierla ha fatto emergere l'unico punto che la passava.
 // ─────────────────────────────────────────────────────────────────────────────
+import { GraficoArea, GraficoBarre } from "./admin-ui-numeri";
 import type { DayPoint } from "./admin-types";
 
-/** Grafico a barre per giorno (ultimi 30), con i giorni vuoti riempiti. */
-export const DayBars = ({
-  data,
-  color = "bg-primary",
-}: {
-  data: DayPoint[];
-  color?: string;
-}) => {
-  // riempi i giorni mancanti degli ultimi 30 (i GROUP BY saltano i vuoti)
+/** Andamento per giorno sugli ultimi 30, coi giorni vuoti riempiti. */
+export const DayBars = ({ data }: { data: DayPoint[] }) => {
+  // I `GROUP BY` saltano i giorni senza righe: senza riempirli, trenta giorni
+  // con due eventi diventerebbero un grafico di due punti — cioe' una linea che
+  // sale, che e' il contrario di quello che e' successo.
   const map = new Map(data.map((d) => [d.day, d.n]));
-  const days: DayPoint[] = [];
-  const today = new Date();
+  const giorni: DayPoint[] = [];
+  const oggi = new Date();
   for (let i = 29; i >= 0; i--) {
-    const d = new Date(today);
+    const d = new Date(oggi);
     d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    days.push({ day: key, n: map.get(key) ?? 0 });
+    const chiave = d.toISOString().slice(0, 10);
+    giorni.push({ day: chiave, n: map.get(chiave) ?? 0 });
   }
-  const max = Math.max(1, ...days.map((d) => d.n));
-  const tot = days.reduce((s, d) => s + d.n, 0);
+  const massimo = Math.max(1, ...giorni.map((d) => d.n));
+  const totale = giorni.reduce((s, d) => s + d.n, 0);
   return (
-    <div>
-      <div className="flex items-end gap-[3px] h-24" data-testid="day-bars">
-        {days.map((d) => (
-          <div
-            key={d.day}
-            title={`${d.day.split("-").reverse().join("/")}: ${d.n}`}
-            className="flex-1 flex flex-col justify-end h-full"
-          >
-            <div
-              className={`${color} rounded-t-sm w-full transition-all`}
-              style={{
-                height: `${(d.n / max) * 100}%`,
-                minHeight: d.n > 0 ? "4px" : "1px",
-                opacity: d.n > 0 ? 1 : 0.15,
-              }}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="mt-1.5 flex justify-between text-[12px] text-muted-foreground">
-        <span>30 giorni fa</span>
-        <span className="font-medium text-slate-700">
-          {tot} negli ultimi 30 giorni · max {max}/giorno
+    // ⚠️ `day-bars` resta l'identificativo, anche se adesso non sono piu' barre:
+    // `test-analytics` lo cerca dal 24/7 per verificare che il grafico delle
+    // iscrizioni ci sia. Il grafico c'e' ancora, e' cambiato solo come e'
+    // disegnato — rinominarlo renderebbe rossa una prova per una ragione di
+    // grafica, che e' esattamente la deriva che i `data-testid` esistono per
+    // evitare.
+    <div data-testid="day-bars">
+      <GraficoArea
+        dati={giorni.map((d) => d.n)}
+        etichetta={`Andamento degli ultimi 30 giorni: ${totale} in tutto, al massimo ${massimo} al giorno`}
+        altezza={110}
+      />
+      <div className="adm-asse">
+        <span className="adm-meta">30 giorni fa</span>
+        <span className="adm-meta adm-asse-conto">
+          {totale} negli ultimi 30 giorni · max {massimo}/giorno
         </span>
-        <span>oggi</span>
+        <span className="adm-meta">oggi</span>
       </div>
     </div>
   );
 };
 
-/** Barre orizzontali per ripartizioni (azioni, formati, pagine…). */
-export const HBars = ({ items }: { items: { label: string; n: number }[] }) => {
-  const max = Math.max(1, ...items.map((i) => i.n));
-  return (
-    <ul className="space-y-1.5">
-      {items.map((i) => (
-        <li key={i.label} className="flex items-center gap-2">
-          <span className="w-44 shrink-0 truncate text-[14px] text-slate-700" title={i.label}>
-            {i.label}
-          </span>
-          <div className="flex-1 h-5 rounded bg-slate-100 overflow-hidden">
-            <div
-              className="h-full rounded bg-primary/70"
-              style={{ width: `${Math.max(2, (i.n / max) * 100)}%` }}
-            />
-          </div>
-          <span className="w-10 shrink-0 text-right tabular-nums text-[14px] font-medium text-slate-800">
-            {i.n}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-};
+/** Barre orizzontali per le ripartizioni (azioni, formati, pagine…). */
+export const HBars = ({ items }: { items: { label: string; n: number }[] }) => (
+  <GraficoBarre righe={items.map((i) => ({ etichetta: i.label, valore: i.n }))} />
+);

@@ -1,0 +1,871 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * I COMPONENTI DELLA CONSOLE (fase 3, 8/8)
+ *
+ * Sta in un file separato da `admin-tema.css` per una ragione di lettura: là ci
+ * sono i token e il guscio (le cose che valgono per tutta la console), qui i
+ * mattoni. Tutti e due si caricano solo sulle rotte /admin.
+ *
+ * ⚠️ OGNI COLORE PASSA DA UN TOKEN. Non c'è un esadecimale in questo file, ed è
+ * la regola che rende il tema chiaro possibile: un `#e5e7eb` scritto a mano
+ * resta grigio chiaro anche su fondo scuro, e non lo scopre nessuno finché non
+ * si prova l'altro tema.
+ *
+ * ⚠️ GLI STATI RISPONDONO ANCHE A UNA CLASSE. Accanto a `:hover` c'è sempre
+ * `.is-hover`, accanto a `:focus-visible` c'è `.is-focus`. Serve alla pagina
+ * `/dev/admin-ui`, che mostra tutti gli stati in colonna: senza, «premuto» e
+ * «sotto il dito» sarebbero gli unici due stati che nessuna prova automatica
+ * può guardare.
+ *
+ * ⚠️ NEGLI HOVER SI SCURISCE LO SFONDO, MAI SI SCHIARISCE IL TESTO. È una
+ * regola non negoziabile del prompt, e ha un motivo pratico: schiarire il testo
+ * su un fondo chiaro fa SCENDERE il contrasto proprio nel momento in cui uno
+ * sta per premere.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── impaginazione ────────────────────────────────────────────────────────── */
+/* Le griglie del prototipo. `minmax(0, 1fr)` e non `1fr`: dentro una griglia il
+ * minimo predefinito di una colonna e' la larghezza del suo contenuto, quindi
+ * una tabella larga o un numero lungo allargherebbero la colonna invece di
+ * scorrere o andare a capo — e la pagina intera sborderebbe di lato. */
+.adm-griglia-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--adm-gap-md);
+}
+.adm-griglia-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--adm-gap-md);
+}
+/* Cinque colonne: sono i cinque contatori della console, che sono cinque
+ * perche' sono cinque le sezioni analitiche — non per gusto. */
+.adm-griglia-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--adm-gap-sm);
+}
+@media (max-width: 1180px) {
+  .adm-griglia-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1080px) {
+  .adm-griglia-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 920px) {
+  .adm-griglia-2,
+  .adm-griglia-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* I contatori restano DUE per riga anche sul telefono: uno per riga
+   * spingerebbe i grafici sotto cinque schermate di scorrimento, e il senso di
+   * quella fila e' vederli insieme. */
+  .adm-griglia-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Una riga di comandi che va a capo da sola. */
+.adm-riga-demo {
+  display: flex;
+  align-items: center;
+  gap: var(--adm-gap-sm);
+  flex-wrap: wrap;
+}
+
+/* ── i toni, in un posto solo ─────────────────────────────────────────────── */
+.adm-tono-neutro {
+  --tono: var(--adm-muted);
+}
+.adm-tono-ok {
+  --tono: var(--adm-ok);
+}
+.adm-tono-allerta {
+  --tono: var(--adm-amber);
+}
+.adm-tono-guasto {
+  --tono: var(--adm-danger);
+}
+.adm-tono-accento {
+  --tono: var(--adm-accent-text);
+}
+
+/* ── pastiglia e contrassegno ─────────────────────────────────────────────── */
+.adm-pill.adm-tono-neutro,
+.adm-badge.adm-tono-neutro {
+  color: var(--adm-muted);
+  border-color: var(--adm-border);
+}
+.adm-pill:not(.adm-tono-neutro),
+.adm-badge:not(.adm-tono-neutro) {
+  color: var(--tono);
+  border-color: color-mix(in oklch, var(--tono) 45%, transparent);
+}
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--adm-border);
+  white-space: nowrap;
+}
+.adm-pallino {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* ── filtro (chip) ────────────────────────────────────────────────────────── */
+.adm-chip {
+  padding: 6px 13px;
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--adm-border);
+  background: var(--adm-surface);
+  color: var(--adm-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease;
+}
+.adm-chip:hover,
+.adm-chip.is-hover {
+  background: var(--adm-surface-2);
+  color: var(--adm-fg);
+  border-color: var(--adm-accent-text);
+}
+.adm-chip:focus-visible,
+.adm-chip.is-focus {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: 2px;
+}
+.adm-chip:active,
+.adm-chip.is-active {
+  transform: translateY(1px);
+}
+.adm-chip-acceso {
+  background: var(--adm-accent-soft);
+  border-color: color-mix(in oklch, var(--adm-accent-text) 50%, transparent);
+  color: var(--adm-fg);
+}
+.adm-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.adm-chip:disabled:hover {
+  background: var(--adm-surface);
+  color: var(--adm-muted);
+  border-color: var(--adm-border);
+}
+
+/* ── pulsanti ─────────────────────────────────────────────────────────────── */
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  min-height: 40px;
+  border-radius: var(--adm-radius-sm);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.05s ease;
+}
+.adm-btn:active,
+.adm-btn.is-active {
+  transform: translateY(1px);
+}
+.adm-btn:focus-visible,
+.adm-btn.is-focus {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: 2px;
+}
+.adm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.adm-btn-primario {
+  background: var(--adm-accent);
+  color: var(--adm-on-accent);
+  border-color: var(--adm-accent);
+}
+.adm-btn-primario:hover:not(:disabled),
+.adm-btn-primario.is-hover {
+  background: color-mix(in oklch, var(--adm-accent) 84%, black);
+  border-color: color-mix(in oklch, var(--adm-accent) 84%, black);
+}
+.adm-btn-secondario {
+  background: var(--adm-surface);
+  color: var(--adm-fg);
+  border-color: var(--adm-border);
+}
+.adm-btn-secondario:hover:not(:disabled),
+.adm-btn-secondario.is-hover {
+  background: var(--adm-surface-2);
+  border-color: var(--adm-accent-text);
+}
+.adm-btn-fantasma {
+  color: var(--adm-muted);
+  padding-inline: 10px;
+}
+.adm-btn-fantasma:hover:not(:disabled),
+.adm-btn-fantasma.is-hover {
+  color: var(--adm-fg);
+  background: var(--adm-fg-soft);
+}
+.adm-btn-guasto {
+  background: var(--adm-surface);
+  color: var(--adm-danger);
+  border-color: color-mix(in oklch, var(--adm-danger) 42%, transparent);
+}
+.adm-btn-guasto:hover:not(:disabled),
+.adm-btn-guasto.is-hover {
+  background: color-mix(in oklch, var(--adm-danger) 16%, var(--adm-surface));
+  border-color: var(--adm-danger);
+}
+.adm-btn-sm {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ── pannello ─────────────────────────────────────────────────────────────── */
+.adm-pannello {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  padding: 20px;
+  min-width: 0;
+}
+.adm-pannello-nudo {
+  padding: 20px 0 4px;
+}
+.adm-pannello-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--adm-gap-sm);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.adm-pannello-nudo .adm-pannello-testa {
+  padding-inline: 20px;
+}
+
+/* ── interruttore ─────────────────────────────────────────────────────────── */
+.adm-flag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--adm-border);
+}
+.adm-flag:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.adm-flag-testo {
+  min-width: 0;
+}
+.adm-flag-testo b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.adm-flag-testo p {
+  font-size: 13px;
+  color: var(--adm-muted);
+  margin-top: 3px;
+  max-width: 52ch;
+}
+.adm-flag-errore {
+  color: var(--adm-danger) !important;
+}
+/* ⚠️ LA PISTA E' DISEGNATA DENTRO IL PULSANTE, NON E' IL PULSANTE.
+ * Sembra un giro inutile e non lo e': sul telefono il bersaglio deve essere alto
+ * 44px, ma un interruttore alto 44px sembra un cuscino. Con la pista in un
+ * `::before` il riquadro cliccabile cresce e il disegno resta quello approvato.
+ * Misurato: prima erano quattro comandi a 32px, ed e' il difetto che la prova ha
+ * trovato. ⚠️ E NON e' il trucco bocciato nella fase 1: li' l'area invisibile
+ * SBORDAVA dal pulsante e rubava i tocchi ai comandi vicini; qui il pulsante
+ * cresce davvero e sta dentro la sua riga, che ha 20px di distanza dal testo. */
+.adm-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.adm-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--adm-fg-soft);
+  border: 1px solid var(--adm-border);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+.adm-switch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--adm-muted);
+  transform: translate(0, -50%);
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease;
+}
+.adm-switch[aria-checked="true"]::before {
+  background: var(--adm-accent);
+  border-color: var(--adm-accent);
+}
+/* La corsa e' calcolata, non a occhio: pista 46 − pallina 18 − 3 di margine per
+ * parte = 25 di posizione finale, meno i 3 di partenza = 22. Con 20 la pallina
+ * accesa restava a 5px dal bordo destro e a 3 da quello sinistro, e uno
+ * scarto di due pixel su un oggetto largo diciotto si vede. */
+.adm-switch[aria-checked="true"]::after {
+  transform: translate(22px, -50%);
+  background: var(--adm-on-accent);
+}
+.adm-switch:hover:not(:disabled)::before,
+.adm-switch.is-hover::before {
+  border-color: var(--adm-accent-text);
+}
+.adm-switch:focus-visible,
+.adm-switch.is-focus {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: 2px;
+}
+.adm-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* In salvataggio la pallina pulsa: dice «sta succedendo» senza aggiungere un
+ * secondo elemento accanto. Chi ha chiesto meno animazioni non la vede
+ * muoversi — la regola globale di `admin-tema.css` la ferma. */
+.adm-switch[aria-busy="true"]::after {
+  animation: adm-pulsa 1s ease-in-out infinite;
+}
+@keyframes adm-pulsa {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ── card del numero ──────────────────────────────────────────────────────── */
+.adm-card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  padding: 18px;
+  min-width: 0;
+}
+.adm-card-etichetta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--adm-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+}
+/* La card che apre qualcosa: e' un pulsante a tutti gli effetti, quindi ha i
+ * suoi stati. Il testo resta allineato a sinistra — un pulsante centrato con
+ * dentro un numero grande si legge come un cartello, non come un comando. */
+.adm-card-apribile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease;
+}
+.adm-card-apribile:hover,
+.adm-card-apribile.is-hover {
+  border-color: var(--adm-accent-text);
+  background: var(--adm-surface-2);
+}
+.adm-card-apribile:focus-visible,
+.adm-card-apribile.is-focus {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: 2px;
+}
+.adm-card-aperta {
+  border-color: var(--adm-accent-text);
+  background: var(--adm-accent-soft);
+}
+.adm-card-freccia {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 1.9;
+  transition: transform 0.16s ease;
+}
+.adm-card-aperta .adm-card-freccia {
+  transform: rotate(180deg);
+}
+.adm-card-valore {
+  font-family: var(--adm-font-display);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+  /* Un numero lungo non deve allargare la card dentro una griglia. */
+  overflow-wrap: anywhere;
+}
+.adm-card-assente {
+  color: var(--adm-muted);
+}
+.adm-card-unita {
+  font-size: 0.5em;
+  color: var(--adm-muted);
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+.adm-card-piede {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  min-height: 26px;
+}
+.adm-var {
+  font-family: var(--adm-font-mono);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.adm-var-su {
+  color: var(--adm-ok);
+}
+.adm-var-giu {
+  color: var(--adm-danger);
+}
+.adm-scintilla {
+  width: 76px;
+  height: 26px;
+  flex: none;
+  color: var(--adm-accent-text);
+}
+
+/* ── misuratore, area, barre ──────────────────────────────────────────────── */
+.adm-misuratore {
+  height: 16px;
+  border-radius: 999px;
+  background: var(--adm-fg-soft);
+  overflow: hidden;
+  border: 1px solid var(--adm-border);
+}
+.adm-misuratore-pieno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--adm-accent), var(--adm-fuchsia));
+}
+.adm-gr-area {
+  width: 100%;
+  height: 200px;
+  display: block;
+}
+/* La riga sotto un grafico: da quando, quanto in tutto, a quando. Il conto sta
+ * in mezzo e ha piu' peso — e' l'unico dei tre che sia un dato. */
+.adm-asse {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.adm-asse-conto {
+  color: var(--adm-fg);
+}
+.adm-barre {
+  min-width: 0;
+}
+.adm-barra {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) 1fr 46px;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+}
+.adm-barra-nome {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.adm-barra-pista {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--adm-fg-soft);
+  overflow: hidden;
+}
+.adm-barra-pieno {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--adm-accent);
+}
+.adm-barra-valore {
+  font-size: 12px;
+  color: var(--adm-muted);
+  text-align: right;
+}
+@media (max-width: 560px) {
+  .adm-barra {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .adm-barra-valore {
+    text-align: left;
+  }
+}
+
+/* ── tabella ──────────────────────────────────────────────────────────────── */
+.adm-tabella-giro {
+  overflow-x: auto;
+}
+.adm-tabella {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 620px;
+}
+.adm-tabella th,
+.adm-tabella td {
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--adm-border);
+  vertical-align: middle;
+}
+.adm-tabella th {
+  font-family: var(--adm-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.adm-tabella tbody tr:last-child td {
+  border-bottom: 0;
+}
+.adm-riga-apribile {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.adm-riga-apribile:hover,
+.adm-riga-apribile.is-hover {
+  background: var(--adm-fg-soft);
+}
+.adm-riga-apribile:focus-visible,
+.adm-riga-apribile.is-focus {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: -2px;
+}
+.adm-num-col {
+  font-family: var(--adm-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.adm-tabella-stato {
+  padding: 44px 20px;
+  text-align: center;
+  color: var(--adm-muted);
+  font-size: 14px;
+}
+.adm-vuoto {
+  padding: 28px 4px;
+  text-align: center;
+  color: var(--adm-muted);
+  font-size: 14px;
+}
+/* Il riquadro «qui non c'e' niente»: e' un pannello a tutti gli effetti, ma il
+ * testo sta al centro perche' non e' un contenuto — e' l'assenza di contenuto.
+ * Sostituisce sei punti che scrivevano a mano `rounded-xl border bg-white p-5
+ * text-[15px] text-muted-foreground`, cioe' tre colori fissi a testa. */
+.adm-stato-vuoto {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-sm);
+  padding: 20px;
+  text-align: center;
+  color: var(--adm-muted);
+  font-size: 15px;
+}
+.adm-girello {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 2px solid var(--adm-border);
+  border-top-color: var(--adm-accent-text);
+  border-radius: 50%;
+  animation: adm-gira 0.7s linear infinite;
+}
+@keyframes adm-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Solo per chi ascolta: il titolo della tabella. */
+.adm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ⚠️ SOTTO I 720px LA TABELLA SMETTE DI ESSERE UNA TABELLA. Ogni riga diventa
+ * una scheda e il nome della colonna torna accanto al valore, letto da
+ * `data-label`. La prima cella non lo porta: è il titolo della scheda. */
+@media (max-width: 720px) {
+  .adm-tabella {
+    min-width: 0;
+  }
+  .adm-tabella thead {
+    display: none;
+  }
+  .adm-tabella tbody tr {
+    display: block;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--adm-border);
+  }
+  .adm-tabella td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border: 0;
+    padding: 4px 0;
+    text-align: left;
+  }
+  .adm-tabella td::before {
+    content: attr(data-label);
+    font-family: var(--adm-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--adm-muted);
+    flex: none;
+  }
+  .adm-tabella td.adm-cella-prima {
+    padding-bottom: 10px;
+  }
+  .adm-tabella td.adm-cella-prima::before {
+    display: none;
+  }
+  .adm-num-col {
+    text-align: right;
+  }
+}
+
+/* ── cassetto ─────────────────────────────────────────────────────────────── */
+.adm-cassetto {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  background: var(--adm-surface);
+  border-left: 1px solid var(--adm-border);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+}
+.adm-cassetto-testa {
+  padding: 20px;
+  border-bottom: 1px solid var(--adm-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.adm-cassetto-titolo {
+  min-width: 0;
+}
+.adm-cassetto-titolo b {
+  font-size: 15px;
+  display: block;
+}
+.adm-cassetto-corpo {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.adm-cassetto-piede {
+  padding: 16px 20px;
+  border-top: 1px solid var(--adm-border);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.adm-coppie {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 9px 16px;
+  font-size: 14px;
+  margin: 0;
+}
+.adm-coppie > div {
+  display: contents;
+}
+.adm-coppie dt {
+  color: var(--adm-muted);
+  font-family: var(--adm-font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+.adm-coppie dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 400px) {
+  .adm-coppie {
+    grid-template-columns: 1fr;
+    gap: 2px 0;
+  }
+  .adm-coppie > div {
+    display: block;
+    margin-bottom: 10px;
+  }
+}
+
+/* ── dialogo ──────────────────────────────────────────────────────────────── */
+.adm-dialogo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 70;
+  width: min(420px, calc(100% - 32px));
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  padding: 24px;
+}
+.adm-dialogo p {
+  color: var(--adm-muted);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.adm-dialogo-comandi {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* ── avvisi ───────────────────────────────────────────────────────────────── */
+.adm-avvisi {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.adm-avviso {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-left: 3px solid var(--tono, var(--adm-accent-text));
+  border-radius: var(--adm-radius-sm);
+  padding: 12px 16px;
+  font-size: 14px;
+  max-width: 340px;
+  color: var(--adm-fg);
+  animation: adm-entra 0.22s ease both;
+}
+@keyframes adm-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (max-width: 920px) {
+  .adm-avvisi {
+    left: 16px;
+    right: 16px;
+    align-items: stretch;
+  }
+  .adm-avviso {
+    max-width: none;
+  }
+}
+
+/* ⚠️ 44px DOVE SI TOCCA, come per il guscio. Il chip sta a 34 e il pulsante
+ * piccolo pure: sono le misure del prototipo, giuste col mouse. */
+@media (max-width: 920px), (pointer: coarse) {
+  .adm-chip,
+  .adm-btn,
+  .adm-btn-sm {
+    min-height: 44px;
+  }
+  /* Il bersaglio diventa 52x44; la pista resta alta 32 e centrata dentro. */
+  .adm-switch {
+    width: 52px;
+    height: 44px;
+  }
+  .adm-switch::before {
+    inset: 6px 0;
+  }
+  .adm-switch::after {
+    width: 24px;
+    height: 24px;
+    left: 4px;
+  }
+  /* Stesso conto della versione col mouse: 52 − 24 − 4 = 24, meno 4 di
+   * partenza = 20. */
+  .adm-switch[aria-checked="true"]::after {
+    transform: translate(20px, -50%);
+  }
+}

@@ -164,7 +164,7 @@ export const AdminBlogEditor = () => {
       <div className="space-y-3">
 
       {caricando ? (
-        <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+        <p className="adm-stato-vuoto">
           <Loader2 className="mr-2 inline size-4 animate-spin" />
           Carico gli articoli…
         </p>
@@ -173,20 +173,20 @@ export const AdminBlogEditor = () => {
           {elenco.map((a) => (
             <span
               key={a.slug}
-              className="inline-flex items-center rounded-full border text-[14px] font-medium text-slate-700"
+              className="inline-flex items-center rounded-full border text-[14px] font-medium text-adm-muted"
             >
               <button
                 type="button"
                 data-testid={`admin-blog-open-${a.slug}`}
                 onClick={() => setBozza({ ...a })}
-                className="min-h-11 rounded-l-full px-4 transition hover:bg-slate-50"
+                className="min-h-11 rounded-l-full px-4 transition hover:bg-adm-surface-2"
               >
                 {a.titolo}
                 {/* Un articolo del SEME si può sovrascrivere, ma il modulo dati
                     resta: a database muto tornerebbe quello. Dirlo evita la
                     sorpresa. */}
                 {a.seme && (
-                  <span className="ml-2 text-[12px] text-muted-foreground">nel codice</span>
+                  <span className="ml-2 text-[12px] text-adm-muted">nel codice</span>
                 )}
               </button>
               {/* Il pulsante NON c'è sui semi: un'azione che il server
@@ -198,7 +198,7 @@ export const AdminBlogEditor = () => {
                   onClick={() => void archivia(a)}
                   title={`Togli «${a.titolo}» dal sito`}
                   aria-label={`Togli «${a.titolo}» dal sito`}
-                  className="min-h-11 rounded-r-full border-l px-3 text-slate-500 transition hover:bg-rose-50 hover:text-rose-700"
+                  className="min-h-11 rounded-r-full border-l px-3 text-adm-muted transition hover:bg-adm-guasto-soft hover:text-adm-guasto"
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -209,7 +209,7 @@ export const AdminBlogEditor = () => {
             type="button"
             data-testid="admin-blog-new"
             onClick={() => setBozza({ ...VUOTO, corpo: [{ tipo: "paragrafo", testo: "" }] })}
-            className="flex min-h-11 items-center gap-1.5 rounded-full border border-dashed px-4 text-[14px] font-medium text-slate-600 transition hover:bg-slate-50"
+            className="flex min-h-11 items-center gap-1.5 rounded-full border border-dashed px-4 text-[14px] font-medium text-adm-muted transition hover:bg-adm-surface-2"
           >
             <Plus className="size-4" /> Articolo nuovo
           </button>
@@ -217,10 +217,10 @@ export const AdminBlogEditor = () => {
       )}
 
       {bozza && (
-        <div className="space-y-3 rounded-2xl border bg-white p-5" data-testid="admin-blog-form">
+        <div className="adm-pannello space-y-3" data-testid="admin-blog-form">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              <span className="mb-1 block text-[13.5px] font-medium text-adm-muted">
                 Indirizzo (finisce in /blog/…)
               </span>
               <input
@@ -228,33 +228,33 @@ export const AdminBlogEditor = () => {
                 value={bozza.slug}
                 onChange={(e) => aggiorna({ slug: e.target.value })}
                 placeholder="misure-immagini-social-2026"
-                className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+                className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-adm-accento-testo"
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-[13.5px] font-medium text-slate-600">Data</span>
+              <span className="mb-1 block text-[13.5px] font-medium text-adm-muted">Data</span>
               <input
                 type="date"
                 data-testid="admin-blog-data"
                 value={bozza.data}
                 onChange={(e) => aggiorna({ data: e.target.value })}
-                className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+                className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-adm-accento-testo"
               />
             </label>
           </div>
 
           <label className="block">
-            <span className="mb-1 block text-[13.5px] font-medium text-slate-600">Titolo</span>
+            <span className="mb-1 block text-[13.5px] font-medium text-adm-muted">Titolo</span>
             <input
               data-testid="admin-blog-titolo"
               value={bozza.titolo}
               onChange={(e) => aggiorna({ titolo: e.target.value })}
-              className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+              className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-adm-accento-testo"
             />
           </label>
 
           <label className="block">
-            <span className="mb-1 block text-[13.5px] font-medium text-slate-600">
+            <span className="mb-1 block text-[13.5px] font-medium text-adm-muted">
               Descrizione — è la riga che compare su Google, sotto i 160 caratteri
             </span>
             <textarea
@@ -262,10 +262,10 @@ export const AdminBlogEditor = () => {
               value={bozza.descrizione}
               onChange={(e) => aggiorna({ descrizione: e.target.value })}
               rows={2}
-              className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
+              className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-adm-accento-testo"
             />
             <span
-              className={`mt-1 block text-[13px] ${bozza.descrizione.length > 160 ? "text-amber-700" : "text-muted-foreground"}`}
+              className={`mt-1 block text-[13px] ${bozza.descrizione.length > 160 ? "text-adm-allerta" : "text-adm-muted"}`}
             >
               {bozza.descrizione.length} caratteri
               {bozza.descrizione.length > 160 && " — oltre i 160 Google la tronca"}
@@ -277,13 +277,13 @@ export const AdminBlogEditor = () => {
               alternativo la copertina viene scartata dalla sanificazione, quindi
               un indirizzo scritto da solo si perderebbe al salvataggio **senza
               un messaggio**. Il riquadro lo dice prima, non dopo. */}
-          <div className="rounded-xl border border-slate-200 p-3">
-            <span className="mb-2 block text-[13.5px] font-medium text-slate-600">
+          <div className="rounded-xl border border-adm-bordo p-3">
+            <span className="mb-2 block text-[13.5px] font-medium text-adm-muted">
               Copertina — l&apos;immagine in cima all&apos;articolo, nell&apos;elenco e
               nell&apos;anteprima social
             </span>
             <label className="block">
-              <span className="mb-1 block text-[13px] text-muted-foreground">
+              <span className="mb-1 block text-[13px] text-adm-muted">
                 Indirizzo (dai caricamenti di Immaginia, oppure un percorso che inizia con /)
               </span>
               <input
@@ -296,11 +296,11 @@ export const AdminBlogEditor = () => {
                       : undefined,
                   })
                 }
-                className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
+                className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-adm-accento-testo"
               />
             </label>
             <label className="mt-2 block">
-              <span className="mb-1 block text-[13px] text-muted-foreground">
+              <span className="mb-1 block text-[13px] text-adm-muted">
                 Che cosa si vede nell&apos;immagine — obbligatorio, lo legge chi non la vede
               </span>
               <input
@@ -314,13 +314,13 @@ export const AdminBlogEditor = () => {
                   })
                 }
                 disabled={!bozza.copertina?.src}
-                className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50 disabled:bg-slate-50"
+                className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-adm-accento-testo disabled:bg-adm-surface-2"
               />
             </label>
             {bozza.copertina?.src && !bozza.copertina.alt.trim() ? (
               <span
                 data-testid="admin-blog-copertina-avviso"
-                className="mt-1.5 block text-[13px] font-medium text-amber-700"
+                className="mt-1.5 block text-[13px] font-medium text-adm-allerta"
               >
                 Senza questa descrizione la copertina non viene salvata.
               </span>
@@ -331,14 +331,14 @@ export const AdminBlogEditor = () => {
             {bozza.corpo.map((b, i) => (
               <div key={i} className="rounded-xl border p-3">
                 <div className="mb-1.5 flex items-center justify-between">
-                  <span className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <span className="text-[13px] font-semibold uppercase tracking-wide text-adm-muted">
                     {b.tipo}
                   </span>
                   <button
                     type="button"
                     data-testid={`admin-blog-del-${i}`}
                     onClick={() => togliBlocco(i)}
-                    className="text-slate-400 transition hover:text-red-600"
+                    className="text-adm-muted transition hover:text-adm-guasto"
                     title="Togli questo blocco"
                   >
                     <Trash2 className="size-4" />
@@ -353,13 +353,13 @@ export const AdminBlogEditor = () => {
                     }
                     rows={4}
                     placeholder="Una voce per riga"
-                    className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
+                    className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-adm-accento-testo"
                   />
                 ) : b.tipo === "tabella" ? (
                   // Si mostra, non si modifica: costruire una griglia a mano è
                   // un lavoro di interfaccia a sé, e farlo a metà darebbe
                   // tabelle storte su una pagina pubblica.
-                  <p className="text-[14px] text-muted-foreground">
+                  <p className="text-[14px] text-adm-muted">
                     Tabella con {b.righe.length} righe — si modifica nel codice.
                   </p>
                 ) : (
@@ -370,7 +370,7 @@ export const AdminBlogEditor = () => {
                       aggiornaBlocco(i, { ...b, testo: e.target.value } as BlocoArticolo)
                     }
                     rows={b.tipo === "titolo" ? 1 : 4}
-                    className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
+                    className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-adm-accento-testo"
                   />
                 )}
               </div>
@@ -386,7 +386,7 @@ export const AdminBlogEditor = () => {
                 onClick={() =>
                   setBozza((b) => (b ? { ...b, corpo: [...b.corpo, bloccoNuovo(t.tipo)] } : b))
                 }
-                className="rounded-lg border border-dashed px-3 py-1.5 text-[14px] text-slate-600 transition hover:bg-slate-50"
+                className="rounded-lg border border-dashed px-3 py-1.5 text-[14px] text-adm-muted transition hover:bg-adm-surface-2"
               >
                 + {t.etichetta}
               </button>
@@ -399,7 +399,7 @@ export const AdminBlogEditor = () => {
               data-testid="admin-blog-publish"
               disabled={salvando}
               onClick={() => void pubblica()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-adm-accento px-5 text-[15px] font-semibold text-adm-su-accento transition hover:brightness-110 disabled:opacity-50"
             >
               {salvando && <Loader2 className="size-4 animate-spin" />}
               Pubblica
@@ -408,7 +408,7 @@ export const AdminBlogEditor = () => {
               type="button"
               data-testid="admin-blog-close"
               onClick={() => setBozza(null)}
-              className="text-[15px] text-slate-600 underline"
+              className="text-[15px] text-adm-muted underline"
             >
               Chiudi
             </button>
@@ -417,7 +417,7 @@ export const AdminBlogEditor = () => {
                 href={`/blog/${bozza.slug}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-[15px] font-medium text-primary underline"
+                className="text-[15px] font-medium text-adm-accento-testo underline"
               >
                 Vedi la pagina
               </a>

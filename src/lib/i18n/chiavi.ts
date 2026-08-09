@@ -19,6 +19,7 @@
 import type { en } from "./en";
 import type { enVideo } from "./en-video";
 import type { enSupport } from "./en-support";
+import type { enOrdine } from "./en-ordine";
 import type { enCockpit } from "./en-cockpit";
 import type { enReputazione } from "./en-reputazione";
 import type { enAnalytics } from "./en-analytics";
@@ -38,6 +39,7 @@ export type TranslationKey =
   | keyof typeof en
   | keyof typeof enVideo
   | keyof typeof enSupport
+  | keyof typeof enOrdine
   | keyof typeof enCockpit
   | keyof typeof enReputazione
   | keyof typeof enAnalytics

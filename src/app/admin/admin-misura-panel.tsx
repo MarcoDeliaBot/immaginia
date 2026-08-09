@@ -88,13 +88,13 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
   return (
     <section
       data-testid="admin-misura"
-      className="rounded-2xl border bg-white p-5 shadow-sm"
+      className="adm-pannello"
     >
-      <h2 className="flex items-center gap-2 text-[18px] font-bold text-slate-900">
-        <BarChart3 className="size-5 text-violet-600" aria-hidden="true" />
+      <h2 className="flex items-center gap-2 text-[18px] font-bold text-adm-fg">
+        <BarChart3 className="size-5 text-adm-accento-testo" aria-hidden="true" />
         Google Analytics
       </h2>
-      <p className="mt-2 text-[15px] leading-6 text-slate-600">
+      <p className="mt-2 text-[15px] leading-6 text-adm-muted">
         L&apos;identificativo della proprietà su cui finiscono le visite.{" "}
         <strong>Lascia il campo vuoto per spegnere la misurazione</strong>: da
         quel momento nessuna pagina caricherà più Google Analytics.
@@ -102,7 +102,7 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
 
       <label
         htmlFor="misura-ga-id"
-        className="mt-4 block text-[14.5px] font-semibold text-slate-800"
+        className="mt-4 block text-[14.5px] font-semibold text-adm-fg"
       >
         Identificativo GA4
       </label>
@@ -114,10 +114,10 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
         placeholder="G-XXXXXXXXXX"
         spellCheck={false}
         // 16px: sotto, i telefoni ingrandiscono la pagina al primo tocco.
-        className="mt-1.5 w-full max-w-sm rounded-xl border px-3 py-2.5 text-[16px] text-slate-900 outline-none focus:border-violet-500"
+        className="mt-1.5 w-full max-w-sm rounded-xl border px-3 py-2.5 text-[16px] text-adm-fg outline-none focus:border-adm-accento-testo"
       />
       {!formaOk && (
-        <p data-testid="misura-forma" className="mt-1.5 text-[14px] text-amber-800">
+        <p data-testid="misura-forma" className="mt-1.5 text-[14px] text-adm-allerta">
           La forma non torna: un identificativo GA4 è <code>G-</code> seguito da
           lettere e cifre maiuscole. Salvandolo così i dati partirebbero verso il
           nulla, senza nessun errore visibile.
@@ -134,7 +134,7 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
           // comando piu' basso di 44px, perche' sotto quella soglia il dito
           // sbaglia bersaglio. Con `py-2.5` e testo da 15px il pulsante veniva
           // 43,x — misurato in CI, non a occhio — e la prova l'ha preso.
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-adm-accento px-4 py-2.5 text-[15px] font-semibold text-adm-su-accento transition hover:brightness-110 disabled:opacity-50"
         >
           {salvando && <RefreshCw className="size-4 animate-spin" aria-hidden="true" />}
           Salva
@@ -143,7 +143,7 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
           <span
             data-testid="misura-esito"
             role="status"
-            className={`text-[14.5px] ${esito.ok ? "text-emerald-700" : "text-red-700"}`}
+            className={`text-[14.5px] ${esito.ok ? "text-adm-ok" : "text-adm-guasto"}`}
           >
             {esito.testo}
           </span>
@@ -153,7 +153,7 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
       {/* Le due cose che questa schermata non mostra e che cambiano il senso di
           quello che si sta facendo. Senza, si crede di aver acceso il
           tracciamento per tutti. */}
-      <ul className="mt-5 space-y-2 border-t pt-4 text-[14.5px] leading-6 text-slate-600">
+      <ul className="mt-5 space-y-2 border-t pt-4 text-[14.5px] leading-6 text-adm-muted">
         <li>
           <strong>Il consenso viene prima.</strong> A chi non ha detto sì nel
           banner, lo script di Google non viene nemmeno richiesto — non «parte e

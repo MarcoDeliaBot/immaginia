@@ -20,6 +20,39 @@ const config = {
     },
     extend: {
       colors: {
+        // ── I COLORI DELLA CONSOLE ADMIN (8/8) ──
+        // Esposti a Tailwind perche' il sorgente di `/admin` possa scrivere
+        // `bg-adm-surface` invece di `bg-white`: e' la sola forma in cui il
+        // criterio «nessun colore fisso fuori dai token» vale nel SORGENTE e
+        // non solo nel risultato.
+        // ⚠️ Costano ZERO alle altre pagine: Tailwind emette una classe solo se
+        // la trova scritta da qualche parte, e queste stanno solo sotto
+        // `src/app/admin`. I valori sono `var(...)`, quindi seguono il tema
+        // chiaro/scuro senza una seconda tavolozza.
+        adm: {
+          bg: "var(--adm-bg)",
+          surface: "var(--adm-surface)",
+          "surface-2": "var(--adm-surface-2)",
+          fg: "var(--adm-fg)",
+          muted: "var(--adm-muted)",
+          bordo: "var(--adm-border)",
+          accento: "var(--adm-accent)",
+          "accento-testo": "var(--adm-accent-text)",
+          "accento-soft": "var(--adm-accent-soft)",
+          "su-accento": "var(--adm-on-accent)",
+          ok: "var(--adm-ok)",
+          "ok-soft": "var(--adm-ok-soft)",
+          "ok-bordo": "var(--adm-ok-bordo)",
+          "ok-pieno": "var(--adm-ok-pieno)",
+          allerta: "var(--adm-amber)",
+          "allerta-soft": "var(--adm-amber-soft)",
+          "allerta-bordo": "var(--adm-amber-bordo)",
+          "allerta-pieno": "var(--adm-amber-pieno)",
+          guasto: "var(--adm-danger)",
+          "guasto-soft": "var(--adm-danger-soft)",
+          "guasto-bordo": "var(--adm-danger-bordo)",
+          "guasto-pieno": "var(--adm-danger-pieno)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

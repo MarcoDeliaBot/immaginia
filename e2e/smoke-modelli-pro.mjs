@@ -159,11 +159,129 @@ try {
     const testo = (await page.locator('[role="dialog"]').first().innerText()).replace(/\s+/g, " ");
     check(/Pro/i.test(testo), `e la finestra propone l'abbonamento (${testo.slice(0, 44)}…)`);
 
+    // ── LA FINESTRA VENDE QUELLO CHE NOMINA (blocco L4b, 8/8) ───────────────
+    //
+    // Prima aveva **un pulsante solo**, cablato sul mensile, sotto un testo che
+    // diceva «con l'annuale N mesi sono in regalo»: nominava un'offerta e poi
+    // non la vendeva. Qui si prova che i due periodi ci siano tutti e due e che
+    // cambiare periodo cambi il numero — perché un selettore che non muove il
+    // prezzo è peggio di nessun selettore: sembra funzionare.
+    check(
+      (await page.locator('[data-testid="paywall-periodo"]').count()) === 1,
+      "la finestra ha la scelta fra anno e mese",
+    );
+    const nota = (await page.textContent('[data-testid="paywall-nota"]')).trim();
+    check(nota.length > 20, `il riquadro spiega cosa si paga (${nota.slice(0, 46)}…)`);
+    // L'annuale è quello preselezionato, stessa decisione già presa su
+    // `/prezzi`: è il prezzo più basso al mese, e aprire sul mensile vuol dire
+    // mostrare per primo il numero più alto.
+    check(
+      (await page.getAttribute('[data-testid="paywall-periodo-annuale"]', "aria-pressed")) ===
+        "true",
+      "si apre sull'annuale, non sul mensile",
+    );
+    const prezzoAnnuale = (await page.textContent('[data-testid="paywall-prezzo"]')).trim();
+    await page.click('[data-testid="paywall-periodo-mensile"]');
+    await page.waitForTimeout(250);
+    const prezzoMensile = (await page.textContent('[data-testid="paywall-prezzo"]')).trim();
+    check(
+      prezzoAnnuale !== prezzoMensile,
+      `cambiare periodo cambia il numero (${prezzoAnnuale} → ${prezzoMensile})`,
+    );
+    // E il verso: al mese l'annuale costa MENO. Se un giorno i due numeri si
+    // invertissero, il selettore starebbe vendendo l'offerta peggiore per prima.
+    const soloCifra = (s) => Number(s.replace(/[^\d,]/g, "").replace(",", "."));
+    check(
+      soloCifra(prezzoAnnuale) < soloCifra(prezzoMensile),
+      `l'annuale costa meno al mese, ed è per questo che sta per primo (${soloCifra(prezzoAnnuale)} < ${soloCifra(prezzoMensile)})`,
+    );
+
+    // ── ⚠️ E NE COMPARE ESATTAMENTE UNO DEI DUE ─────────────────────────────
+    // L'aspettativa si DERIVA dall'interruttore, non si scrive: scritta a mano
+    // diventerebbe rossa il giorno in cui Marco accende i pagamenti, cioè nel
+    // momento peggiore. Stessa forma del contrassegno su `/prezzi`.
+    const { readFileSync } = await import("node:fs");
+    const attivi = /export const PIANI_A_PAGAMENTO_ATTIVI = true;/.test(
+      readFileSync("src/features/prezzi/listino.ts", "utf8"),
+    );
+    const compra = await page.locator('[data-testid="paywall-compra"]').count();
+    const avviso = await page.locator('[data-testid="paywall-avviso-beta"]').count();
+    check(
+      attivi ? compra === 1 && avviso === 0 : compra === 0 && avviso === 1,
+      attivi
+        ? `piani accesi: c'è il pulsante che compra (compra ${compra}, avviso ${avviso})`
+        : `piani spenti: nessun pulsante che porta a un errore, c'è l'avviso (compra ${compra}, avviso ${avviso})`,
+    );
+
     // Il riquadro che dichiara i limiti dell'anteprima: se sparisse, la pagina
     // comincerebbe a sembrare una prova di sicurezza, e non lo è.
     check(
       (await page.locator('[data-testid="pro-preview-nota"]').count()) === 1,
       "la pagina dichiara che NON prova il rifiuto del server",
+    );
+
+    // ── ⚠️ E PARLA LA LINGUA DI CHI GUARDA (L4b, 8/8) ───────────────────────
+    //
+    // Fino all'8/8 il riquadro del prezzo era **scritto a mano in italiano**
+    // dentro un prodotto in trentadue lingue: «Prezzo di lancio invece di… e
+    // chi entra adesso lo tiene per sempre» lo leggeva anche chi ha
+    // l'interfaccia in tedesco. Stessa famiglia delle date della voce 82, ma
+    // sulla superficie che decide un pagamento.
+    //
+    // ⚠️ QUESTA PROVA E' NATA SBAGLIATA DUE VOLTE, e resta scritto perché la
+    // stessa trappola è già costata a questo progetto:
+    //
+    //   1ª stesura — «questo browser è in inglese», e leggeva la nota **una
+    //      volta sola**. Non era vero: Playwright eredita la lingua della
+    //      MACCHINA, e la mia è italiana. Misurava l'italiano credendo di
+    //      misurare l'inglese.
+    //   2ª stesura — leggeva due volte e pretendeva che fossero diverse, senza
+    //      dire **quali** due lingue. Verde qui, **rossa su GitHub**: i runner
+    //      sono in inglese, quindi le due letture erano tutte e due inglesi e
+    //      identiche. Avevo tolto un'assunzione sulla macchina e ne avevo messa
+    //      un'altra.
+    //
+    // La cura è non dipendere dalla macchina per niente: **si dichiarano
+    // entrambe le lingue**. Così la prova dice la stessa cosa sul portatile di
+    // Marco, su un runner americano e su qualunque altro.
+    //
+    // ⚠️ E si legge sempre con il periodo su ANNUALE: poco sopra la prova ha
+    // premuto «mensile», e la nota del mese è diversa da quella dell'anno
+    // **anche senza traduzione**. Confrontarle sarebbe un verde preso per il
+    // motivo sbagliato — esattamente ciò che l'intestazione di questa suite
+    // dichiara di voler evitare.
+    const notaIn = async (lingua) => {
+      await page.evaluate((l) => localStorage.setItem("immaginia.lang", l), lingua);
+      await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+      await page.waitForSelector('[data-testid="pro-preview-griglia"]', { timeout: 30_000 });
+      await page.locator('[data-testid="template-card"]').nth(0).click();
+      await page.waitForSelector('[data-testid="paywall-nota"]', { timeout: 10_000 });
+      // Il dizionario arriva dopo il montaggio: senza questa attesa si legge la
+      // pagina prima che `t()` abbia qualcosa da dire.
+      await page.waitForFunction(
+        () =>
+          (document.querySelector('[data-testid="paywall-nota"]')?.textContent || "").trim()
+            .length > 20,
+        { timeout: 15_000 },
+      );
+      return (await page.textContent('[data-testid="paywall-nota"]')).trim();
+    };
+    const notaIt = await notaIn("it");
+    const notaEn = await notaIn("en");
+    // CONTROLLO POSITIVO: se l'italiano non dice «in regalo», la prova non sta
+    // misurando la traduzione — sta misurando un dizionario che non si carica,
+    // e il confronto qui sotto non vorrebbe dire niente.
+    check(
+      /in regalo/i.test(notaIt),
+      `controllo positivo: in italiano il riquadro dice «in regalo» (${notaIt.slice(0, 46)}…)`,
+    );
+    check(
+      notaEn !== notaIt && notaEn.length > 20,
+      `cambiando lingua il riquadro del prezzo cambia (${notaEn.slice(0, 46)}…)`,
+    );
+    check(
+      !/in regalo|una volta l'anno/i.test(notaEn),
+      "in inglese non resta una parola italiana scritta a mano",
     );
     await page.close();
   } catch (e) {

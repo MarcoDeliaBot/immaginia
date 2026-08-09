@@ -4,11 +4,16 @@
 > rigenera con `npm run lista`. Se dice una cosa diversa dalla roadmap, ha
 > ragione la roadmap.
 >
+> ⚠️ **E dall'8/8 non è più una raccomandazione**: `test:roadmap-consistency`
+> rigenera questa lista in memoria e la confronta con il file. Un ritocco a mano
+> diventa rosso, perché è già successo — il file dichiarava 62 voci aperte
+> quando erano 61.
+>
 > Esiste perché la tabella delle priorità dà il **numero** della voce e non il
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-08 · **62 voci aperte**
+> Aggiornato: 2026-08-08 · **60 voci aperte**
 
 ---
 
@@ -19,7 +24,7 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 | # | Voce | Che cos'è |
 |---|---|---|
-| 1 | **33** | **«E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
+| 1 | **33** | **🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
 | 2 | **53** | **Dossier sul marchio «Immaginia»** |
 | 3 | **54** | **Dominio breve alternativo** |
 | 4 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
@@ -69,22 +74,20 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 48 | **85** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
 | 49 | **86** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
 | 50 | **87** | **Nessuno può essere aumentato senza preavviso** |
-| 51 | **88** | **La quota AI deve cambiare col piano, e vedersi** |
-| 52 | **89** | **Misurare la pubblicità prima di spenderci** |
-| 53 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
-| 54 | **91** | **La timeline dello Studio Video a più tracce** |
-| 55 | **92** | **Chi c'è durante la beta resta gratis dopo** |
-| 56 | **93** | **I modelli AI commerciali dentro il Pro** |
-| 57 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
-| 58 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
-| 59 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
-| 60 | **97** | **La collezione «poster che dicono qualcosa»** |
-| 61 | **98** | **Ogni consegna si chiude con l'elenco di cosa posso fare da solo** |
-| 62 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
+| 51 | **89** | **Misurare la pubblicità prima di spenderci** |
+| 52 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
+| 53 | **91** | **La timeline dello Studio Video a più tracce** |
+| 54 | **92** | **Chi c'è durante la beta resta gratis dopo** |
+| 55 | **93** | **I modelli AI commerciali dentro il Pro** |
+| 56 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
+| 57 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
+| 58 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
+| 59 | **97** | **La collezione «poster che dicono qualcosa»** |
+| 60 | **99** | **🔑 Gli otto Price ID su Stripe — e la mappa che li tiene sul server** |
 
 ### Perché stanno in quest'ordine
 
-**1. «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». I modelli incorporati sono 10, e l'ultimo è entrato il 17 luglio: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la quantità e ha lasciato in piedi il ritmo, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR #8 ne ha uno pronto
+**1. 🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». I modelli incorporati sono 10, e l'ultimo è entrato il 17 luglio: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la quantità e ha lasciato in piedi il ritmo, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR #8 ne ha uno pronto
 
 **2. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
 
@@ -96,9 +99,9 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 **6. 🟡 Spezzare src/lib/i18n/en.ts** *(voce 32)* — Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
 
-**7. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ⚠️ Resta aperta: la dashboard è ancora la rotta più pesante (749.978 byte contro i 434.025 dell'editor). Il peso residuo è per 355 kB un pavimento che paga anche una pagina d'errore (React, motore di Next, librerie) e per ~395 kB l'interfaccia sua — cockpit, griglia progetti, modelli, filtri, dialoghi: diffuso, non un pezzo grosso da spostare. Provato e scartato con misura: next/dynamic sulla riga finale (+1.745 byte, l'involucro costa più di quel che sposta) e le icone (zero byte nel pacchetto iniziale)
+**7. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ✅ 8/8 sera — altri 40.025 byte, e un difetto vero trovato per strada. 747.545 → 707.520, tre mosse pesate una per una: (1) date-fns fuori (−16.135) — e portava con sé un difetto che nessuno aveva segnalato: caricava una lingua sola, quindi trentuno lingue su trentadue leggevano le date in inglese in mezzo a un'interfaccia tradotta. Adesso lo fa Intl.RelativeTimeFormat, che sta già nel browser e le conosce tutte; (2) Quest e Controllo qualità caricati dopo (−15.773) — sono l'ultima riga della pagina, dove Marco stesso li ha messi. ⚠️ La nota di ieri qui sotto era sbagliata: diceva +1.745 byte. Rimisurata con ssr:false: −15.773; (3) il menu dei formati social caricato al clic (−8.168) — la sua prima riga è if (!open) return null. Costo dichiarato: gli import differiti allargano il runtime di webpack di ~122 byte su ogni rotta, editor compreso, e il tetto dell'editor non è stato alzato. Il codice proprio della Dashboard (351.944) è ora più leggero del pavimento condiviso (355.576)
 
-**8. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si apre il ramo di prova del database su Neon (Marco), o si aspetta quella data. ⛔ E un gesto: CRON_SECRET su Vercel, senza cui la corsa notturna rifiuta di partire
+**8. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026, quindi o si usa il ramo di prova del database — c'e' dall'8/8, si chiama prova-cestino e scade il 15 agosto: manca solo la riga DATABASE_URL in .env.local, ed e' una password, quindi la mette Marco — o si aspetta quella data. ✅ CRON_SECRET su Vercel c'e' dall'8/8, e questa riga ha continuato a chiederlo: misurato l'8/8 alle 23:48, /api/cron/cestino risponde 401 (chiave presente, chiamata senza chiave rifiutata) dove prima rispondeva 503
 
 **9. La pagina d'ingresso non e' piu' spoglia** *(voce 77)* — ⚠️ E' la prima schermata che vede chi non ci conosce, e oggi e' un modulo su fondo bianco. Marco ha portato un riferimento visivo: la repository indicata non ha licenza, quindi il codice non si tocca (regola 7) — si guarda e si rifa' col nostro sistema visivo. Il lavoro e' piccolo e sta tutto in una pagina
 
@@ -120,6 +123,8 @@ suo account o da un suo pagamento**. Per ognuna è scritto cosa manca, esattamen
 
 | Che cosa | Che cosa manca |
 |---|---|
+| **🔑 Il webhook deve sentire anche i rimborsi** | ⛔ Nel cruscotto Stripe, l'endpoint del nostro webhook va iscritto anche a charge.refunded e charge.dispute.created. Il codice che toglie il premio quando un pagamento torna indietro c'è ed è provato, ma Stripe quegli eventi non ce li manda finché nessuno glielo chiede: il ramo non è rotto, è muto. Perché conta: il premio matura al primo incasso proprio per rendere costoso l'imbroglio, e un rimborso azzera quel costo — con una carta rubata è il giro più semplice che ci sia. Sono le credenziali di Marco, quindi lo fa lui; due minuti |
+| **🔑 Quanto sconto riceve chi USA un codice invito** | ⛔ È una decisione di Marco, non un lavoro mio: /prezzi dice «chi lo usa parte con uno sconto», e oggi chi usa un codice non riceve niente alla cassa — funziona solo la metà che premia chi invita. La cifra non è mai stata decisa da nessuna parte: cercata l'8/8 in tutti i documenti, non c'è. Il meccanismo per applicarla esiste già (è lo stesso buono dei premi), quindi appena il numero c'è è mezz'ora di lavoro. ⚠️ Finché non c'è, quella frase su /prezzi è mezza falsa e sta su una pagina che vende |
 | **🔑 Gli otto Price ID su Stripe** | ⛔ Servono otto prezzi distinti sul cruscotto Stripe: sei per il Pro (promo, primo anno e rinnovo, per mensile e annuale) e due per l'Ultra. Sono le credenziali di Marco, quindi li crea lui. ⚠️ E una regola tecnica che vale la pena scrivere qui: nessun Price ID deve arrivare dal browser — la mappa sta sul server, altrimenti chiunque può chiedere il prezzo che preferisce. Da questa dipendono le voci 85, 86 e 87 |
 | **🔑 Il giro vero con Google e GitHub, dopo il deploy** | ⛔ È l'unica prova che manca, e non la posso fare io: richiede una sessione reale sul tuo account. Trenta secondi: entra con email e password, /account → Collega Google → devi tornare su /account con la conferma; poi esci e rientra con Google, e devi ritrovare i tuoi progetti. ⚠️ In Preview non funziona e non è un difetto: le callback OAuth puntano solo a www.immaginia.com, quindi un redirect_uri_mismatch lì è la risposta giusta. Rollback pronto: git revert 3a25180 rimette tutto com'era, il blocco è in un commit solo |
 | **🔑 La collisione concorrente sul collegamento** | ⛔ L'integrità è garantita, l'esperienza no. linkAccount dell'adapter Drizzle è un INSERT nudo, e la chiave primaria composta (provider, providerAccountId) — letta nella DDL — impedisce due righe per lo stesso account: questo è verificato. Quello che non è verificato è che cosa vede una persona quando quella violazione risale: l'errore attraversa Auth.js e diventa una redirezione, con un codice che nessuno ha ancora misurato. Per misurarlo servono due linkAccount in corsa contro un Postgres vero, e qui non c'è un database di prova isolato: niente docker-compose, nessuna TEST_DATABASE_URL, 5432 chiusa. ⛔ Serve un ramo di database su Neon, che è sul tuo account. Finché non c'è, questo resta scritto come limite invece che spacciato per verificato |

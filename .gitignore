@@ -65,3 +65,6 @@ public/models/Xenova/whisper-tiny/onnx/
 # admin gira su `.next-admin` mentre l'altra sessione tiene `.next` e `check`
 # tiene `.next-verifica`. Tre cartelle, tre lavori che non si toccano.
 .next-admin
+# Terza (8/8, voce 82): il peso della Dashboard si misura confrontando build
+# successive, quindi ne servono di proprie che nessun altro sovrascriva.
+.next-peso

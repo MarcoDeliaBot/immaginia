@@ -6,6 +6,7 @@ import { zValidator } from "@hono/zod-validator";
 import { replicate } from "@/lib/replicate";
 import { ratioSize } from "@/lib/image-prompt";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 // Le regole del formato intermedio dei diagrammi: le stesse che gira il
 // browser. Il modulo è puro (nessun fabric, nessun DOM), quindi importarlo
 // lato server non trascina dentro l'editor.
@@ -32,6 +33,69 @@ const enforceAiRateLimit = (
     { data: null, error: "rate-limit", retryAfter: result.retryAfter },
     429,
   );
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA QUOTA DEL MESE (voce 88, 8/8) — accanto al limite a raffica, non al posto.
+//
+// Le due cose rispondono a due domande diverse: `enforceAiRateLimit` chiede
+// **quanto in fretta**, questa chiede **quanto in tutto**. Il limite a raffica
+// è per indirizzo di rete e sta in memoria — serve contro le raffiche e non
+// serve a niente contro il costo, perché una famiglia dietro lo stesso router
+// se lo divide e una persona con l'indirizzo che cambia non lo incontra mai.
+// E soprattutto non distingueva chi paga da chi non paga: è la frase della
+// voce 88, «il Pro non offre la cosa che la pagina dei prezzi gli attribuisce».
+//
+// ⚠️ **Solo le operazioni care.** Il testo costa una frazione: restringerlo
+// darebbe fastidio a tutti senza far risparmiare niente. L'elenco sta in
+// `features/ai/quota.ts` e non qui, così il blocco e la barra leggono lo
+// stesso.
+//
+// ⚠️ **E se il conto non si può fare, si passa.** Tabella assente, database
+// irraggiungibile: bloccare una funzione perché non siamo riusciti a CONTARE
+// vorrebbe dire far pagare all'utente un problema nostro. È il verso opposto a
+// quello del pagamento, dove il dubbio si risolve rifiutando — lì il dubbio
+// costa a noi, qui costerebbe a lui.
+const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
+  const userId = c.get("authUser")?.token?.id;
+  if (!userId) return null;
+  try {
+    const { pianoPerLeQuote } = await import("@/lib/server/abbonamento");
+    const { consumoDelMese } = await import("@/lib/server/consumo-ai");
+    const [piano, usate] = await Promise.all([
+      pianoPerLeQuote(userId),
+      consumoDelMese(userId),
+    ]);
+    const stato = statoQuota(usate, piano);
+    c.header("X-Quota-AI-Restanti", String(stato.restanti));
+    if (!stato.esaurita) return null;
+    // Il motivo arriva dritto all'interfaccia con i due numeri dentro:
+    // «hai finito» senza dire quanto e di che periodo fa riprovare all'infinito.
+    return c.json(
+      {
+        data: null,
+        error: "quota-ai",
+        usate: stato.usate,
+        quota: stato.quota,
+        piano,
+      },
+      429,
+    );
+  } catch {
+    return null;
+  }
+};
+
+/** Segna il consumo **dopo** che l'operazione è riuscita. Mai prima. */
+const segnaOperazione = async (c: Context, operazione: OperazioneAi) => {
+  const userId = c.get("authUser")?.token?.id;
+  if (!userId) return;
+  try {
+    const { segnaConsumo } = await import("@/lib/server/consumo-ai");
+    await segnaConsumo(userId, operazione);
+  } catch {
+    /* contare non deve poter rompere una generazione riuscita */
+  }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -200,6 +264,8 @@ const app = new Hono()
     async (c) => {
       const blocked = enforceAiRateLimit(c, "remove-bg", 10);
       if (blocked) return blocked;
+      const fuoriQuota = await quotaEsaurita(c, "remove-bg");
+      if (fuoriQuota) return fuoriQuota;
       const { image } = c.req.valid("json");
 
       // TODO: migrare a Hugging Face (in corso). Per ora protetto da crash.
@@ -208,6 +274,11 @@ const app = new Hono()
           return c.json({ data: "" });
         }
         const output: unknown = await replicate.run("cjwbw/rembg:fb8af171cfa1616ddcf1242c093f9c46bcada5ad4cf6f2fbe8b81b330ec5c003", { input: { image } });
+        // Si conta DOPO, e solo qui: i due `return c.json({ data: "" })` di
+        // questo blocco sono un fallimento e una chiave assente, e far pagare
+        // una quota per una cosa non ricevuta e' il difetto peggiore che
+        // questa voce possa produrre.
+        await segnaOperazione(c, "remove-bg");
         return c.json({ data: output as string });
       } catch {
         return c.json({ data: "" });
@@ -229,6 +300,8 @@ const app = new Hono()
     async (c) => {
       const blocked = enforceAiRateLimit(c, "generate-image", 8);
       if (blocked) return blocked;
+      const fuoriQuota = await quotaEsaurita(c, "generate-image");
+      if (fuoriQuota) return fuoriQuota;
       const { prompt, ratio } = c.req.valid("json");
       const size = ratioSize(ratio ?? "quadrato");
 
@@ -260,6 +333,11 @@ const app = new Hono()
         const buf = Buffer.from(await blob.arrayBuffer());
         const type = blob.type || "image/png";
         const tenuta = await tieni(c, buf, type, prompt, size);
+        // ⚠️ SI CONTA SU TUTTE E DUE LE STRADE, principale e ripiego: sono la
+        // stessa immagine consegnata alla stessa persona, e contarne una sola
+        // vorrebbe dire che la quota vale il doppio quando i crediti del
+        // fornitore sono finiti — cioe' proprio quando la gente genera di piu'.
+        await segnaOperazione(c, "generate-image");
         return c.json({
           data: `data:${type};base64,${buf.toString("base64")}`,
           ...(tenuta ? { tenuta } : {}),
@@ -278,6 +356,7 @@ const app = new Hono()
             // di questa voce: «a volte le ritrovo e a volte no», senza che
             // nessuno possa capire perche'.
             const tenuta = await tieniDaDataUrl(c, data, prompt, size);
+            await segnaOperazione(c, "generate-image");
             return c.json({ data, ...(tenuta ? { tenuta } : {}) });
           }
         } catch {
@@ -522,6 +601,8 @@ const app = new Hono()
     async (c) => {
       const blocked = enforceAiRateLimit(c, "magic-eraser", 10);
       if (blocked) return blocked;
+      const fuoriQuota = await quotaEsaurita(c, "magic-eraser");
+      if (fuoriQuota) return fuoriQuota;
       const { image, mask } = c.req.valid("json");
 
       const token =
@@ -553,6 +634,7 @@ const app = new Hono()
           return c.json({ status: "error" as const });
         }
 
+        await segnaOperazione(c, "magic-eraser");
         return c.json({ data: result });
       } catch {
         return c.json({ status: "error" as const });

@@ -100,8 +100,8 @@ const Field = ({
   children: React.ReactNode;
 }) => (
   <label className="block">
-    <span className="text-[14px] font-semibold text-slate-800">{label}</span>
-    {hint && <span className="ml-2 text-[13px] text-muted-foreground">{hint}</span>}
+    <span className="text-[14px] font-semibold text-adm-fg">{label}</span>
+    {hint && <span className="ml-2 text-[13px] text-adm-muted">{hint}</span>}
     <div className="mt-1">{children}</div>
   </label>
 );
@@ -209,12 +209,12 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
 
   return (
     <section className="space-y-3" data-testid="admin-pages-editor">
-      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-        <LayoutPanelTop className="size-5 text-primary" aria-hidden="true" />
+      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-adm-fg">
+        <LayoutPanelTop className="size-5 text-adm-accento-testo" aria-hidden="true" />
         Pagine del sito
       </h2>
-      <div className="rounded-2xl border bg-white p-6 shadow-sm">
-        <p className="text-[15px] leading-7 text-slate-600">
+      <div className="adm-pannello">
+        <p className="text-[15px] leading-7 text-adm-muted">
           Cambia testi, immagini, ordine delle sezioni e tema delle pagine
           pubbliche, senza aspettare un rilascio. Si salvano <b>contenuti</b>,
           non codice: una pagina non può rompersi né diventare un rischio di
@@ -234,8 +234,8 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 }}
                 className={`h-11 rounded-xl border px-4 text-[15px] font-medium transition ${
                   page === option.key
-                    ? "border-primary bg-primary/5 text-primary"
-                    : "hover:border-primary/40"
+                    ? "border-adm-accento-testo bg-adm-accento-soft text-adm-accento-testo"
+                    : "hover:border-adm-accento-testo"
                 }`}
               >
                 {option.label}
@@ -246,7 +246,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
             type="button"
             data-testid="pages-reload"
             onClick={() => void load(page)}
-            className="ml-auto inline-flex h-11 items-center gap-2 rounded-xl border px-3.5 text-[14px] font-medium transition hover:bg-slate-50"
+            className="ml-auto inline-flex h-11 items-center gap-2 rounded-xl border px-3.5 text-[14px] font-medium transition hover:bg-adm-surface-2"
           >
             <RefreshCw
               aria-hidden="true"
@@ -257,7 +257,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
         </div>
 
         {!data ? (
-          <p className="mt-4 rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
+          <p className="mt-4 rounded-xl border border-dashed bg-adm-surface-2 px-4 py-3 text-[14px] text-adm-muted">
             Contenuti non disponibili: esegui la migrazione (
             <code>page_content</code>) e ricarica.
           </p>
@@ -266,7 +266,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
             {!data.content && (
               <p
                 data-testid="pages-using-defaults"
-                className="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-[14px] text-sky-900"
+                className="mt-4 rounded-xl border border-adm-accento-testo bg-adm-accento-soft px-4 py-3 text-[14px] text-adm-accento-testo"
               >
                 Questa pagina sta usando i <b>testi predefiniti</b> del sito.
                 Appena pubblichi, userà i tuoi — e potrai sempre tornare
@@ -279,8 +279,8 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 data-testid="pages-message"
                 className={`mt-4 rounded-xl border px-4 py-3 text-[14px] ${
                   message.ok
-                    ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                    : "border-red-300 bg-red-50 text-red-900"
+                    ? "border-adm-ok-bordo bg-adm-ok-soft text-adm-ok"
+                    : "border-adm-guasto-bordo bg-adm-guasto-soft text-adm-guasto"
                 }`}
               >
                 {message.text}
@@ -292,17 +292,17 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 e non vogliamo rigenerarla. Lasciare un campo vuoto significa
                 «tieni il testo originale», non «cancellalo». */}
             <fieldset className="mt-6 rounded-xl border p-4" data-testid="pages-sections">
-              <legend className="px-2 text-[15px] font-semibold text-slate-900">
+              <legend className="px-2 text-[15px] font-semibold text-adm-fg">
                 Sezioni già presenti nella pagina
               </legend>
-              <p className="text-[14px] leading-6 text-slate-600">
+              <p className="text-[14px] leading-6 text-adm-muted">
                 Riscrivi titolo e testo delle sezioni che ci sono già. Campo
                 vuoto = resta il testo originale.
               </p>
               <div className="mt-3 flex flex-col gap-4">
                 {LANDING_SECTIONS.map((section) => (
                   <div key={section.id} data-testid={`pages-section-${section.id}`}>
-                    <p className="text-[14.5px] font-medium text-slate-800">
+                    <p className="text-[14.5px] font-medium text-adm-fg">
                       {section.label}
                     </p>
                     <input
@@ -344,7 +344,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
 
             {/* ── Tema (variante A) ── */}
             <fieldset className="mt-6 rounded-xl border p-4">
-              <legend className="px-2 text-[15px] font-semibold text-slate-900">
+              <legend className="px-2 text-[15px] font-semibold text-adm-fg">
                 Tema
               </legend>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -414,11 +414,11 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                   key={`${block.id}-${index}`}
                   data-testid={`page-block-${index}`}
                   className={`rounded-xl border p-4 ${
-                    block.visible ? "bg-white" : "bg-slate-50 opacity-75"
+                    block.visible ? "bg-adm-surface" : "bg-adm-surface-2 opacity-75"
                   }`}
                 >
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[14px] font-semibold text-slate-700">
+                    <span className="text-[14px] font-semibold text-adm-muted">
                       Sezione {index + 1}
                       {!block.visible && " · nascosta"}
                     </span>
@@ -466,7 +466,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                           );
                           setDirty(true);
                         }}
-                        className="grid size-10 place-items-center rounded-lg border border-red-200 text-red-600"
+                        className="grid size-10 place-items-center rounded-lg border border-adm-guasto-bordo text-adm-guasto"
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
                       </button>
@@ -532,7 +532,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                   setBlocks((current) => [...current, emptyBlock(current.length)]);
                   setDirty(true);
                 }}
-                className="inline-flex h-11 items-center gap-2 rounded-xl border border-dashed px-4 text-[15px] font-medium text-slate-700 transition hover:border-primary/50"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-dashed px-4 text-[15px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
               >
                 <Plus className="size-4" aria-hidden="true" />
                 Aggiungi sezione
@@ -546,7 +546,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 data-testid="pages-publish"
                 onClick={() => void publish()}
                 disabled={saving || !blocks.length}
-                className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-[16px] font-semibold text-white disabled:opacity-50"
+                className="inline-flex h-12 items-center gap-2 rounded-xl bg-adm-accento px-5 text-[16px] font-semibold text-adm-su-accento disabled:opacity-50"
               >
                 <Save className="size-4" aria-hidden="true" />
                 {saving ? "Pubblico…" : "Pubblica"}
@@ -556,20 +556,20 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 target="_blank"
                 rel="noreferrer"
                 data-testid="pages-preview"
-                className="inline-flex h-12 items-center rounded-xl border px-4 text-[15px] font-medium transition hover:bg-slate-50"
+                className="inline-flex h-12 items-center rounded-xl border px-4 text-[15px] font-medium transition hover:bg-adm-surface-2"
               >
                 Vedi la pagina
               </a>
               {dirty && (
                 <span
                   data-testid="pages-dirty"
-                  className="text-[14px] font-medium text-amber-700"
+                  className="text-[14px] font-medium text-adm-allerta"
                 >
                   Modifiche non ancora pubblicate
                 </span>
               )}
               {data.history.length > 0 && (
-                <span className="ml-auto text-[13px] text-muted-foreground">
+                <span className="ml-auto text-[13px] text-adm-muted">
                   {data.history.length} versioni conservate
                 </span>
               )}

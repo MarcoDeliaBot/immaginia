@@ -45,6 +45,12 @@ const routes = [
   // puntato. Qui sotto ci sono un selettore, una tabella e sette `<details>`:
   // roba che senza contrasto e senza nomi accessibili non si usa.
   "/prezzi",
+  // ⚠️ La schermata d'ordine (8/8): due caselle di spunta e un pulsante, cioe'
+  // esattamente il tipo di pagina dove un'etichetta mancante rende impossibile
+  // comprare a chi usa un lettore di schermo — e dove un contrasto debole sulla
+  // riga del prezzo fa firmare al buio. Si apre senza account, perche' oggi
+  // mostra «i piani non sono ancora attivi», che e' vero per chiunque.
+  "/acquista?piano=pro&periodicita=mensile",
   "/termini",
   "/privacy",
   "/attestato/token-non-valido",

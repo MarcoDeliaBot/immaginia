@@ -97,7 +97,11 @@ try {
     check(body.email === "nuovo@immaginia.com" && body.name === "Mario Rossi" && body.password === "segreta123" && body.role === "admin",
       "il body contiene nome, email, password e ruolo scelti");
   }
-  check((await pg.getAttribute('[data-testid="nu-msg"]', "class"))?.includes("emerald"), "mostra conferma verde dopo la creazione");
+  // ⚠️ RISCRITTA L'8/8. Guardava se la classe conteneva «emerald», cioe' il NOME
+  // DI UN COLORE: con la conversione ai token quel nome non esiste piu', e la
+  // prova e' diventata rossa senza che niente fosse rotto. Un colore e' fatto per
+  // cambiare; l'esito no. Adesso l'elemento lo DICHIARA, e la prova legge quello.
+  check((await pg.getAttribute('[data-testid="nu-msg"]', "data-esito")) === "ok", "mostra la conferma dopo la creazione");
 
   // ── RINOMINA TEMPLATE ──
   calls.length = 0;

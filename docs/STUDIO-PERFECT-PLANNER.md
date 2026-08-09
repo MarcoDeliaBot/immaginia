@@ -209,8 +209,14 @@ esattamente il meccanismo che serve a un planner datato:
 **Un planner datato di 12 mesi è questo, con le date al posto dei prodotti.**
 Quello che manca non è il motore: è **chi genera le righe**. Oggi le righe
 arrivano da un file dell'utente; per un planner devono nascere da «*primo
-gennaio → trentuno dicembre*». È una funzione di poche decine di righe, e il
-progetto ha già `date-fns` fra le dipendenze.
+gennaio → trentuno dicembre*». È una funzione di poche decine di righe.
+⚠️ **Aggiornato l'8/8 (voce 82): `date-fns` NON è più fra le dipendenze.** Era
+rimasto in una riga sola — le date relative della Dashboard — e quella riga ora
+la fa `Intl`, che sta nel browser e conosce tutte e trentadue le lingue invece
+di una. Se il planner lo vuole davvero (le settimane ISO e il primo giorno
+della settimana per paese sono il caso in cui serve sul serio) si rimette con
+`npm i date-fns`: la decisione va presa **guardando il peso**, perché quel
+pacchetto viaggerebbe in una pagina di prodotto.
 
 ### 3.2 · Le pagine multiple: ci sono, con un tetto
 
@@ -346,8 +352,9 @@ restituisce una `CsvTable` con le colonne che i segnaposto già sanno leggere
 ⚡ **Qui possiamo essere subito migliori di loro, e non di poco.** Un planner
 datato è **il posto del prodotto dove si vede la lingua**. Loro sono un prodotto
 americano tradotto: settimana che comincia di domenica, feste americane. Noi
-abbiamo trentadue lingue e `date-fns`, che conosce già l'inizio della settimana
-di ogni paese e le settimane ISO. Un planner italiano con il 4 luglio segnato e
+abbiamo trentadue lingue, e l'inizio della settimana di ogni paese più le
+settimane ISO li sa una libreria di calendario (vedi la nota sopra: `date-fns`
+è stato tolto dalle dipendenze l'8/8, si rimette se serve). Un planner italiano con il 4 luglio segnato e
 la settimana che parte di domenica **non lo compra nessuno in Europa** — e oggi
 è l'unica cosa che si trova in giro.
 

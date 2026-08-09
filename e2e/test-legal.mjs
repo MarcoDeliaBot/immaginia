@@ -73,7 +73,34 @@ const browser = await chromium.launch({
   check(h1 === "Termini di Servizio", `titolo IT corretto (${h1})`);
   const body = await page.locator("main").innerText();
   check(/beta aperta/i.test(body), "testo IT: parla della beta aperta");
-  check(/così com'è|così com/i.test(body), "testo IT: clausola 'così com'è'");
+  // ── ⚠️ RISCRITTO L'8/8, E LA PROVA VECCHIA AVEVA RAGIONE DI CADERE ─────────
+  // Qui si pretendeva la clausola «così com'è… senza garanzie». È stata tolta
+  // di proposito: verso un consumatore, su un servizio a PAGAMENTO, un
+  // disclaimer di quel tipo è in gran parte nullo, e al suo posto c'è l'obbligo
+  // di conformità con i rimedi che la legge impone (sezione 17).
+  // Una prova che pretende una frase deliberatamente rimossa non protegge
+  // niente: descrive ieri. Adesso si verifica quello che il contratto DEVE
+  // dire prima che si possa incassare un euro — le quattro parole che fino a
+  // stamattina comparivano ZERO volte, più la dichiarazione che oggi non si
+  // compra nulla, che è la riga che tiene il documento aderente alla realtà.
+  for (const [re, cosa] of [
+    [/recesso/i, "recesso"],
+    [/rimbors/i, "rimborsi"],
+    [/rinnov/i, "rinnovo"],
+    [/disdet/i, "disdetta"],
+    [/14 giorni/i, "i 14 giorni"],
+    [/conform/i, "la conformità del servizio"],
+  ]) {
+    check(re.test(body), `testo IT: il contratto parla di ${cosa}`);
+  }
+  check(
+    /non sono ancora attivi/i.test(body),
+    "testo IT: dichiara che oggi i piani a pagamento non si possono comprare",
+  );
+  // ⚠️ La pagina rende TESTO SEMPLICE: un `**` scritto nel contenuto si
+  // vedrebbe come due asterischi sulla pagina più formale del sito. Sbagliato
+  // una volta, l'8/8, scrivendo il contratto nuovo.
+  check(!body.includes("**"), "testo IT: nessun asterisco di formattazione a vista");
   check(
     (await page.locator('a[href="/privacy"]').count()) >= 1,
     "link incrociato a /privacy presente",

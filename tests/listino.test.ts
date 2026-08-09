@@ -82,7 +82,13 @@ test("l'Ultra costa piu' del Pro, sempre", () => {
 });
 
 test("le quote sono quelle dell'offerta, e crescono col piano", () => {
-  assert.deepEqual(QUOTE.gratis, { spazioMB: 500, brandKit: 1, canzoniMese: 0, canzoniBonus: 0 });
+  // ⚠️ `aiMese` e' arrivato l'8/8 con la voce 88: fino ad allora NON esisteva
+  // nessun tetto per piano, quindi il Pro non offriva la cosa che la pagina dei
+  // prezzi gli attribuisce. I tre numeri hanno una derivazione, e sta scritta
+  // in `listino.ts`: un mese di abbonamento costa a noi ~2,20 EUR di AI (cifra
+  // gia' dichiarata in `features/premi/premi.ts`), e 400 operazioni a mezzo
+  // centesimo l'una fanno esattamente quello.
+  assert.deepEqual(QUOTE.gratis, { spazioMB: 500, brandKit: 1, canzoniMese: 0, canzoniBonus: 0, aiMese: 40 });
   // ⚠️ 25 GB, non piu' 5: alzato l'8/8 con un conto sotto — R2 a 0,015 $/GB
   // e' lo 0,35 € su 6,48 € di ricavo netto, cioe' il 5%, e il vincolo vero del
   // Pro non e' lo spazio ma l'AI, che costa dieci volte tanto. Il numero
@@ -90,13 +96,18 @@ test("le quote sono quelle dell'offerta, e crescono col piano", () => {
   // Questa riga e' rossa apposta se qualcuno lo cambia in un posto solo: e'
   // gia' successo lo stesso giorno, con `prezzi.ts` a 25 GB e il listino
   // canonico fermo a 5.
-  assert.deepEqual(QUOTE.pro, { spazioMB: 25_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0 });
+  assert.deepEqual(QUOTE.pro, { spazioMB: 25_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0, aiMese: 400 });
   assert.deepEqual(QUOTE.ultra, {
     spazioMB: 100_000,
     brandKit: 15,
     canzoniMese: 30,
     canzoniBonus: 10,
+    aiMese: 1_500,
   });
+  // E cresce col piano, come tutte le altre: se un giorno il gratis pareggiasse
+  // il Pro, la voce 88 sarebbe tornata al punto di partenza in silenzio.
+  assert.ok(QUOTE.gratis.aiMese < QUOTE.pro.aiMese);
+  assert.ok(QUOTE.pro.aiMese < QUOTE.ultra.aiMese);
   // La musica e' SOLO dell'Ultra: se un giorno comparisse nel Pro senza che
   // nessuno lo abbia deciso, questa riga lo direbbe.
   assert.equal(QUOTE.gratis.canzoniMese + QUOTE.pro.canzoniMese, 0);

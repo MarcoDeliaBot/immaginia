@@ -18,11 +18,6 @@ import { db } from "@/db/drizzle";
 // Nomi esposti da GET /api/admin/migrate: servono a verificare dopo il deploy
 // che la migrazione appena aggiunta sia davvero passata in produzione.
 export const MIGRATED_TABLES = [
-  "storage_budget",
-  "storage_utente",
-  "storage_reservation",
-  "storage_raccolta",
-  "user_file.sha256",
   "feedback",
   "ticket",
   "ticket_message",
@@ -80,6 +75,13 @@ export const MIGRATED_TABLES = [
   "mcp_idempotenza",
   "stripe_evento",
   "posto_promo",
+  "storage_budget",
+  "storage_utente",
+  "storage_reservation",
+  "storage_raccolta",
+  "premio_evento",
+  "consumo_ai",
+  "consenso_ordine",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -768,6 +770,10 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v43();
   await v44();
   await v45();
+  // Il tetto dello storage, il raccoglitore e la provenienza delle righe.
+  await v46();
+  await v47();
+  await v48();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1378,7 +1384,195 @@ const v41 = async () => {
 // essere consegnato piu' volte.
 // ─────────────────────────────────────────────────────────────────────────────
 // ─────────────────────────────────────────────────────────────────────────────
-// v43 — IL TETTO DELLO STORAGE (8/8, ordine esecutivo di Marco)
+// v43 — IL CONSENSO ALL'ORDINE, SCRITTO PRIMA DI STRIPE (8/8)
+//
+// ── PERCHE' UNA TABELLA E NON UN CAMPO ──
+// L'art. 51 comma 2 del Codice del Consumo pretende che, direttamente prima del
+// pulsante, il cliente veda quattro cose e riconosca espressamente che l'ordine
+// comporta l'obbligo di pagare. E l'art. 51 comma 8 pretende una richiesta
+// ESPLICITA e separata per far partire subito il servizio dentro i 14 giorni di
+// recesso. Senza quella richiesta, l'art. 57 comma 3 dice che chi recede non
+// paga NULLA per quello che ha usato.
+//
+// ⚠️ Quelle spunte non possono stare sulla pagina di Stripe: li' il testo che si
+// puo' aggiungere e' decorativo e non registra un consenso. Devono stare su una
+// NOSTRA schermata, e il consenso va SCRITTO — perche' fra un anno, se qualcuno
+// contesta, la domanda sara' «cosa ha visto e cosa ha spuntato», e la risposta
+// non puo' essere «ci fidiamo».
+//
+// ── COSA SI CONSERVA, E PERCHE' PROPRIO QUESTO ──
+// Non basta un `true`: si conserva **cosa aveva davanti**. Il piano, la
+// periodicita', la fascia e il prezzo in centesimi congelati in quel momento —
+// perche' il listino cambia e la prova deve dire quanto costava allora — piu' la
+// versione dei Termini mostrata. E le due spunte separate, che sono due fatti
+// giuridici diversi.
+//
+// La riga si scrive PRIMA di aprire Stripe, non dopo il pagamento: il consenso
+// si da' all'ordine. Se poi il carrello viene abbandonato resta una riga senza
+// sessione, ed e' corretto cosi' — non consuma niente e racconta cos'e'
+// successo.
+// ─────────────────────────────────────────────────────────────────────────────
+const v44 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "consenso_ordine" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "piano" text NOT NULL,
+      "periodicita" text NOT NULL,
+      "fase" text NOT NULL,
+      "prezzoCentesimi" integer NOT NULL,
+      "terminiVersione" text NOT NULL,
+      "obbligoDiPagare" boolean NOT NULL DEFAULT false,
+      "attivazioneImmediata" boolean NOT NULL DEFAULT false,
+      "sessionId" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  // Per ritrovare l'ultimo consenso di una persona senza scandire la tabella:
+  // serve al webhook, che deve legare il consenso all'abbonamento nato.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "consenso_ordine_utente_idx"
+    ON "consenso_ordine" ("userId", "createdAt")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "consenso_ordine_sessione_idx"
+    ON "consenso_ordine" ("sessionId")
+  `);
+};
+
+const v42 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "posto_promo" (
+      "numero" serial PRIMARY KEY,
+      "userId" text NOT NULL UNIQUE,
+      "subscriptionId" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v43 — IL REGISTRO DEGLI INVITI SI SCRIVE IN CODA (8/8, blocco L6)
+//
+// ── COS'ERA ──
+// `premio_uso` aveva una colonna `pagato`, e il webhook faceva
+// `UPDATE ... SET "pagato" = true`. Funziona finche' la storia va in un verso
+// solo. Non ci va: un pagamento **rimborsato** o contestato deve togliere il
+// premio, e con un booleano l'unico modo e' riscriverlo — cioe' cancellare il
+// fatto che quel mese era stato riconosciuto. E nessuno puo' piu' dire QUANDO
+// una segnalazione e' diventata pagante: `createdAt` e' la data dell'uso del
+// codice, non del pagamento.
+//
+// ── PERCHE' LA CHIAVE PRIMARIA E' UNA SEQUENZA E NON UNA DATA ──
+// Due fatti nello stesso millisecondo sono possibili: il webhook di Stripe
+// consegna in parallelo. Con `ORDER BY at` due righe pari si ordinerebbero a
+// caso, e lo stato di un premio diventerebbe **non deterministico** — cioe' un
+// utente potrebbe vedere sei mesi oggi e cinque domani senza che sia successo
+// niente. `bigserial` e' crescente per costruzione: e' l'ordine, non un
+// dettaglio di implementazione.
+//
+// ── ⚠️ LA COLONNA `pagato` RESTA, MA DA QUI IN POI NON SI LEGGE PIU' ──
+// Non si cancella: contiene la storia fino a oggi, ed e' proprio quella che
+// questa migrazione **ricopia** negli eventi. Toglierla sarebbe l'unica
+// operazione distruttiva di tutto il blocco, e non serve a niente. Da adesso lo
+// stato lo da' `premio_evento`, e un cancello in `check-roadmap-consistency`
+// verifica che nessuna query torni a leggerla: due sorgenti di verita' sullo
+// stesso fatto sono il modo in cui i conti dei premi cominciano a divergere.
+//
+// ── IL RICOPIATURA E' RIPETIBILE ──
+// `WHERE NOT EXISTS` invece di un flag: rilanciare la migrazione — che questo
+// progetto fa premendo un pulsante — non deve produrre due `usato` per lo
+// stesso invito, altrimenti il registro comincia con un doppione.
+// ─────────────────────────────────────────────────────────────────────────────
+const v43 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "premio_evento" (
+      "seq" bigserial PRIMARY KEY,
+      "usoId" text NOT NULL,
+      "tipo" text NOT NULL,
+      "at" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "premio_evento_uso_idx"
+    ON "premio_evento" ("usoId", "seq" DESC)
+  `);
+  // La storia che c'e' gia': prima l'uso, poi il pagamento se c'era. L'ordine
+  // fra i due lo da' la sequenza, quindi le due istruzioni non si possono
+  // invertire.
+  await db.execute(sql`
+    INSERT INTO "premio_evento" ("usoId", "tipo", "at")
+    SELECT u."id", 'usato', u."createdAt" FROM "premio_uso" u
+    WHERE NOT EXISTS (
+      SELECT 1 FROM "premio_evento" e WHERE e."usoId" = u."id" AND e."tipo" = 'usato'
+    )
+  `);
+  await db.execute(sql`
+    INSERT INTO "premio_evento" ("usoId", "tipo", "at")
+    SELECT u."id", 'pagato', u."createdAt" FROM "premio_uso" u
+    WHERE u."pagato" AND NOT EXISTS (
+      SELECT 1 FROM "premio_evento" e WHERE e."usoId" = u."id" AND e."tipo" = 'pagato'
+    )
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v45 — IL CONTATORE DEI CONSUMI AI (voce 88, 8/8)
+//
+// ── PERCHE' UN CONTATORE E NON UNA RIGA PER CHIAMATA ──
+// La v43, poche ore prima, fa il contrario: una riga per fatto, mai
+// modificata. La scelta opposta qui non e' un ripensamento, e' la stessa
+// domanda con un'altra risposta. Un premio e' UN IMPEGNO VERSO QUALCUNO:
+// quando lo si contesta bisogna poter mostrare la storia. Una chiamata all'AI
+// non e' un impegno verso nessuno, e' un consumo — e una riga per chiamata
+// vorrebbe dire centinaia di migliaia di righe al mese su un database a
+// consumo, che il 26/7 abbiamo gia' esaurito una volta.
+//
+// ── LA CHIAVE E' (persona, mese, operazione) ──
+// Il tipo si tiene perche' «da dove viene la spesa?» e' la prima domanda di
+// chi paga la bolletta, e senza il tipo la risposta e' «dall'AI», che non
+// serve a niente. Tre colonne nella chiave, un incremento atomico:
+// `ON CONFLICT DO UPDATE SET n = n + 1` e' UNA istruzione, quindi due
+// richieste in parallelo non possono leggere lo stesso numero e scriverne uno
+// solo. Stesso ragionamento della deduplica del webhook di Stripe (v41).
+//
+// ── E IL MESE E' UNA STRINGA `2026-08`, NON UNA DATA ──
+// Perche' il confine del mese lo decide il SERVER in UTC (vedi
+// `features/ai/quota.ts`): salvando una data, un giorno qualcuno la
+// convertirebbe nel fuso di chi guarda e il primo del mese ci sarebbe un'ora
+// in cui la barra e il blocco non sono d'accordo. Una stringa non si converte
+// per sbaglio. Con lo zero davanti, cosi' «2026-01» e «2026-10» si ordinano
+// giusti.
+// ─────────────────────────────────────────────────────────────────────────────
+const v45 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "consumo_ai" (
+      "userId" text NOT NULL,
+      "mese" text NOT NULL,
+      "operazione" text NOT NULL,
+      "n" integer NOT NULL DEFAULT 0,
+      "aggiornatoIl" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("userId", "mese", "operazione")
+    )
+  `);
+  // Per il pannello: «chi ha consumato di piu' questo mese» e' una scansione
+  // per mese, non per persona.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "consumo_ai_mese_idx" ON "consumo_ai" ("mese")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ RINUMERATE DA v43/v44/v45 A v46/v47/v48 l'8/8, fondendo su main.
+// L'altra sessione aveva gia' usato quei numeri per `premio_evento`,
+// `consenso_ordine` e `consumo_ai`. Due blocchi con lo stesso nome non
+// darebbero nessun errore visibile: il secondo vincerebbe e il primo non
+// verrebbe mai eseguito, quindi una tabella mancherebbe in produzione
+// senza che niente lo dica. Rinumerare era sicuro perche' queste
+// migrazioni non sono mai state distribuite: nessun database le ha viste.
+// ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// v46 — IL TETTO DELLO STORAGE (8/8, ordine esecutivo di Marco)
 //
 // ── PERCHE' ──
 // Fino a oggi il limite di spazio esisteva su UNA porta sola (`/api/upload`) e
@@ -1400,7 +1594,7 @@ const v41 = async () => {
 // cancellerebbe la riga del vecchio oggetto lasciandolo su R2: un file pagato e
 // invisibile, cioe' il difetto che stiamo chiudendo.
 // ─────────────────────────────────────────────────────────────────────────────
-const v43 = async () => {
+const v46 = async () => {
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS "storage_budget" (
       "id" text PRIMARY KEY DEFAULT 'globale',
@@ -1470,7 +1664,7 @@ const v43 = async () => {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// v44 — IL RACCOGLITORE (8/8)
+// v47 — IL RACCOGLITORE (8/8)
 //
 // Quello che serve al processo periodico che guarda le prenotazioni rimaste
 // indietro. Tre cose, e nessuna e' un dettaglio:
@@ -1488,7 +1682,7 @@ const v43 = async () => {
 // 3. COSA HA VISTO. Le ambigue le risolve una persona, e una persona che apre
 //    la tabella deve trovare scritto perche' quella riga e' li'.
 // ─────────────────────────────────────────────────────────────────────────────
-const v44 = async () => {
+const v47 = async () => {
   // L'indice serve alla domanda vera del raccoglitore: «quali prenotazioni sono
   // ancora vive e gia' scadute?». E' parziale sullo stato, cosi' non cresce con
   // le milioni di righe confermate, che al raccoglitore non interessano.
@@ -1552,7 +1746,7 @@ const v44 = async () => {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// v45 — LA PROVENIENZA DI OGNI RIGA (8/8, difetto trovato da Marco)
+// v48 — LA PROVENIENZA DI OGNI RIGA (8/8, difetto trovato da Marco)
 //
 // ── IL DIFETTO ──
 // La prima stesura dell'uscita sottraeva `GREATEST(0, byte_confermati - peso)`.
@@ -1574,22 +1768,11 @@ const v44 = async () => {
 // La riconciliazione, quando verra' eseguita, stabilira' il totale vero e
 // marchera' le righe che ci ha messo dentro.
 // ─────────────────────────────────────────────────────────────────────────────
-const v45 = async () => {
+const v48 = async () => {
   // ⚠️ `DEFAULT false` E' LA META' DEL LAVORO: le righe che esistono gia'
   // vengono riempite con `false`, che e' esattamente la verita' su di loro.
   await db.execute(sql`
     ALTER TABLE "user_file"
       ADD COLUMN IF NOT EXISTS "conteggiato_nel_budget" boolean NOT NULL DEFAULT false
-  `);
-};
-
-const v42 = async () => {
-  await db.execute(sql`
-    CREATE TABLE IF NOT EXISTS "posto_promo" (
-      "numero" serial PRIMARY KEY,
-      "userId" text NOT NULL UNIQUE,
-      "subscriptionId" text,
-      "createdAt" timestamp NOT NULL DEFAULT now()
-    )
   `);
 };

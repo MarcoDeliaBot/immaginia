@@ -17,6 +17,865 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 8 agosto 2026 (ventunesimo blocco) - la lista che nessuno sorvegliava, e due righe che chiedevano a Marco una cosa fatta
+
+*(Chiuso poco dopo la mezzanotte del 9. Marco aveva chiesto una rilettura
+integrale della repository; da quella sono usciti tre difetti, e lui: «procedi
+con i punti 1 e 2 che puoi fare tu».)*
+
+### Il difetto: `docs/DOVE-SIAMO.md` non era piu' derivato
+
+Quel file e' nato il 7/8 **generato** da `ROADMAP.md`, e lo dichiara nella sua
+prima riga: «*se dice una cosa diversa dalla roadmap, ha ragione la roadmap*».
+Era una buona intenzione senza esecutore. Misurato:
+
+· diceva **62 voci aperte** quando erano **61**;
+· dava alla voce 99 (gli otto prezzi su Stripe) la posizione **62** invece della 61.
+
+⚠️ **Che fosse una mano e non il generatore non e' un sospetto, e' una prova**:
+il ciclo di `genera-lista.mjs` stampa **sempre un numero** nella prima colonna,
+quindi la riga `| ✅ | 98 |` che stava nel file **non poteva** averla scritta
+lui. Era stata aggiunta a mano chiudendo la voce 98.
+
+⚠️ **E non era il gesto di uno distratto.** Mentre scrivevo questa correzione,
+l'altra sessione stava chiudendo la voce 88 **con la stessa identica mossa** —
+riga ritoccata a mano, undici posizioni rimaste indietro. Quando due persone
+diverse sbagliano allo stesso modo il difetto non e' loro: e' che la mossa era
+possibile e non la vedeva **nessuno**. Cercato: «DOVE-SIAMO» compariva in
+**zero** script di verifica. Era la **quinta coda, e l'unica non sorvegliata** —
+la stessa forma del difetto che il 4/8 aveva colpito l'indice di priorita', che
+era la quarta.
+
+### La cura non e' rigenerare il file
+
+Rigenerarlo sarebbe durato fino alla prossima voce chiusa. `genera-lista.mjs`
+adesso **espone** `costruisciLista(roadmap, oggi)` — pura — e **scrive solo se
+lo si esegue**; `check-roadmap-consistency.mjs` la richiama, **rigenera in
+memoria** e confronta con il file su disco.
+
+Quindi non e' sorvegliato il conteggio: e' sorvegliato **il file intero**. Un
+gate sul solo numero avrebbe preso il caso di oggi e lasciato passare un titolo
+riscritto a mano, che e' la deriva piu' probabile e la meno visibile.
+
+⚠️ **La guardia «mi hanno eseguito?» e' la parte che conta**: se il modulo
+scrivesse all'import, il controllo **riscriverebbe il file che sta per
+confrontare** e sarebbe verde per costruzione — la forma peggiore di verifica,
+quella che passa sempre. Su Windows serve `pathToFileURL`, perche'
+`process.argv[1]` e' `C:\…` e non coincide mai con `import.meta.url`.
+
+⚠️ **I fine riga si normalizzano prima di confrontare**: qui git riscrive i file
+in CRLF e il generatore produce LF. Senza, il controllo sarebbe **rosso su
+questa macchina e verde su GitHub** — peggio che assente, perche' un gate che
+dipende dalla macchina insegna a ignorarlo. Verificato con un **controllo
+positivo**: convertito il file in CRLF, il gate resta verde.
+
+**Collaudato rompendolo in tre modi**: conteggio cambiato a mano → rosso due
+volte (identita' + numero, con la diagnosi «dice 61, sono 60»); un titolo
+riscritto → rosso solo l'identita', ed e' esattamente il caso che il conteggio
+non vede; una riga tolta → rosso. Ripristinato → verde, file identico byte a
+byte. ⚠️ E il primo collaudo era **finto**: `[IO.File]` non segue
+`Push-Location`, quindi scriveva in `C:\docs\` e il file non veniva mai toccato
+— tre verdi che dicevano solo «non ho misurato niente». Se n'e' accorto l'errore
+stampato, non il codice di uscita.
+
+### Due righe chiedevano a Marco una cosa gia' fatta
+
+`ROADMAP.md` (voce 79) e `docs/STATO.html` dicevano ancora «serve `CRON_SECRET`
+su Vercel, senza cui la corsa notturna rifiuta di partire». **E' stato messo
+l'8/8**, e `docs/COSE-DI-MARCO.md` lo dava per fatto. Rimisurato invece che
+dedotto: `/api/cron/cestino` risponde **401** — chiave presente, chiamata senza
+chiave rifiutata — dove il 7/8 rispondeva **503**. Corretto in tutti e due i
+posti, e sostituito con quello che manca **davvero**: la riga `DATABASE_URL` del
+ramo `prova-cestino`, che **scade il 15 agosto**. E' il difetto che `LANCIO.md`
+dichiara il peggiore possibile — far rifare a Marco una cosa gia' fatta.
+
+### Una cosa tolta, detta invece che nascosta
+
+Rigenerando, dal file sparisce la riga «✅ 88» che l'altra sessione aveva
+aggiunto a mano: il documento elenca **cio' che resta**, e le voci chiuse
+vivono in `ROADMAP.md` e qui. Non e' informazione persa, e' informazione che
+sta nel posto suo.
+
+**Verifiche**: `roadmap consistency` **682/682** (tre cancelli nuovi, tutti
+collaudati) · lint pulito sui due script · `/api/cron/cestino` misurato in
+produzione (401) · nessun file TypeScript toccato.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 8 agosto 2026 (ventesimo blocco) - «potrei aver gia' fatto questo lavoro», e aveva ragione
+
+Marco: «vai con la L7-L9». Poi, mentre leggevo: «**attenzione potrei aver gia'
+fatto questo lavoro, almeno in parte**».
+
+Mi sono fermato prima di scrivere una riga, e ho guardato il DISCO invece della
+roadmap. Le cartelle di lavoro sullo stesso repo sono **tre**, non due:
+
+| Cartella | Ramo | Cosa |
+|---|---|---|
+| `C:\immaginia` | `main` | io |
+| `C:\immaginia-lancio` | `lancio-commerciale` | L1-L4, consenso Stripe, console admin |
+| `C:\immaginia-storage` | **`storage-tetto`** | **L7 e il tetto dello storage** |
+
+Il terzo ramo ha **6 commit e 3.657 righe**: `storage-guard.ts` (632),
+`prenotazione-logica.ts` (328), `storage-raccoglitore.ts` (329), transazioni
+vere con neon-serverless, migrazioni, quattro file di prove. L'ultimo commit
+era di venti minuti prima. Il suo commento dice «il tetto dello storage,
+**ordine esecutivo di Marco**».
+
+Se avessi proseguito avrei scritto una seconda versione delle stesse cose.
+
+⛔ **E quel ramo non e' su GitHub**: `git ls-remote` non lo trova. Tremilaseicento
+righe di lavoro esistono su un computer solo.
+
+### Cosa ho fatto invece: la voce 88
+
+E' l'unica parte di L8 che quel ramo **non tocca**, perche' il tetto dello
+STORAGE e il tetto dell'**AI** sono due cose diverse.
+
+**Cos'era.** Un limite a raffica per indirizzo di rete, in memoria. Serve
+contro le raffiche e non serve a niente contro il costo: una famiglia dietro lo
+stesso router se lo divide, chi ha l'indirizzo che cambia non lo incontra mai,
+su Vercel ogni processo ha il suo contatore — e soprattutto **non distingueva
+chi paga da chi non paga**. E' la frase della voce: «il Pro non offre la cosa
+che la pagina dei prezzi gli attribuisce».
+
+**Cos'e' adesso.** `aiMese` nel listino canonico — **gratis 40 · Pro 400 ·
+Ultra 1.500** — un contatore per (persona, mese, operazione), il blocco sulle
+tre operazioni care, e un riquadro nell'account che lo mostra **prima** che
+qualcuno lo incontri.
+
+⚠️ **I tre numeri hanno una derivazione, e sta scritta.** `features/premi/
+premi.ts` dichiara che un mese di abbonamento costa a noi **~2,20 EUR di AI**:
+e' la cifra su cui Marco ha deciso di premiare in mesi invece che in denaro,
+quindi e' la cifra di riferimento del progetto. A mezzo centesimo l'una, 400
+operazioni fanno esattamente 2 EUR. Il numero e' mio: cambiarlo e' una riga.
+
+⚠️ **Solo le operazioni CARE** (generare immagini, togliere lo sfondo, gomma
+magica): il testo costa una frazione e restringerlo darebbe fastidio senza far
+risparmiare niente. E il limite a raffica **resta**: rispondono a due domande
+diverse, «quanto in fretta» e «quanto in tutto».
+
+⚠️ **Si conta DOPO il successo, mai prima**, e su tutte e due le strade della
+generazione (fornitore principale e ripiego): contarne una sola vorrebbe dire
+che la quota vale il doppio quando i crediti del fornitore sono finiti, cioe'
+proprio quando la gente genera di piu'.
+
+⚠️ **E se il conto non si puo' fare, si passa.** Tabella assente, database
+irraggiungibile: bloccare una funzione perche' non siamo riusciti a CONTARE
+vorrebbe dire far pagare all'utente un problema nostro. E' il verso opposto a
+quello del pagamento, dove il dubbio si risolve rifiutando.
+
+### La pagina dei prezzi diceva due cose false
+
+Trovate misurando la finestra del limite, non leggendo la pagina:
+
+· «Generare immagini con l'AI, **fino a 8 al minuto**» — il codice ne dava 8
+  ogni **QUINDICI** minuti. Quindici volte meno di quanto promesso, su una
+  pagina che vende.
+· «Rimuovere lo sfondo dalle foto, **quante volte vuoi**» — vera fino a
+  stasera, e **la mia stessa modifica la rendeva falsa**. Correggerla nello
+  stesso commit non e' zelo: e' la differenza fra chiudere una voce e aprirne
+  un'altra senza dirlo.
+
+Le due frasi sono diventate una che dice il numero vero. E il Pro ha finalmente
+la sua riga: «400 operazioni AI al mese invece di 40».
+
+### Due cancelli hanno fatto il loro lavoro contro di me
+
+`tests/listino.test.ts` inchioda la FORMA delle quote con un `deepEqual`: e'
+diventato rosso appena ho aggiunto `aiMese`, che e' esattamente cio' per cui e'
+scritto cosi'. E il cancello nuovo sulla pagina dei prezzi ha pescato **il mio
+stesso commento** che citava le frasi vecchie — la trappola gia' pagata il 27/7
+col `data-testid`: si guarda `soloCodice`, non il sorgente grezzo.
+
+**Verifiche**: typecheck pulito · lint pulito · **2213 unitarie** (7 nuove) ·
+`smoke-quota-ai` **12 controlli in browser verdi** · sei cancelli nuovi ·
+roadmap consistency 679/679.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 8 agosto 2026 (diciannovesimo blocco) - il campo che mancava alla cassa, e il registro che si scrive in coda (L5-L6)
+
+Marco: «vai con la L5-L6».
+
+### L5 — il campo per il codice sconto
+
+`/prezzi` promette da giorni: «**Hai un codice sconto?** Si inserisce alla
+cassa, prima di pagare». Alla cassa **non c'era dove scriverlo**: la sessione di
+pagamento non lo chiedeva. Chi arrivava con un codice in mano non aveva un
+posto dove metterlo, e la pagina che gliel'aveva promesso e' una pagina che
+vende.
+
+⚠️ **E Stripe non permette tutte e due le cose insieme.** Su una sessione,
+`allow_promotion_codes` e `discounts` si escludono: o si offre il campo, o si
+applica un buono. Metterli insieme fa **rifiutare la sessione**, cioe' un
+pagamento che non si apre — e lo scopriremmo dal primo cliente. L'esclusione
+adesso e' scritta come un `if/else` su una cosa sola, quindi non si puo'
+sbagliare per distrazione aggiungendo un campo piu' in basso.
+
+La regola di chi vince: il **premio gia' maturato**, quando c'e'. Un mese di
+Pro vale 7,90 €, piu' di qualunque codice promozionale: offrire il campo a chi
+ha dei mesi in cassa vorrebbe dire chiedergli di rinunciare al di piu' per il
+di meno, e per giunta senza dirglielo. Corollario che la rende generosa invece
+che punitiva: siccome sull'annuale il premio in mesi **non si applica mai** (un
+buono al 100% copre la prima fattura, e sull'anno sarebbe un anno intero), chi
+sceglie l'annuale **il campo ce l'ha**.
+
+⚠️ **LA REGOLA E' USCITA DALLA ROTTA, ed e' la parte che conta.** Stava scritta
+dentro `subscriptions.ts`, che e' `server-only`: nessuna prova poteva
+importarla, quindi **la cosa che decide se qualcuno riceve un anno di Pro
+gratis non era coperta da nessuna unitaria**. Adesso e' `features/premi/
+sconti.ts`, sette prove.
+
+### L6 — il registro degli inviti si scrive in coda (migrazione v43)
+
+`premio_uso` aveva una colonna `pagato`, e il webhook faceva
+`UPDATE ... SET "pagato" = true`. Funziona finche' la storia va in un verso
+solo, e non ci va:
+
+· un pagamento **rimborsato o contestato** deve togliere il premio, e con un
+  booleano l'unico modo e' riscriverlo — cioe' cancellare il fatto che quel
+  mese era stato riconosciuto;
+· nessuno poteva piu' dire **quando** una segnalazione era diventata pagante:
+  `createdAt` e' la data dell'uso del codice, non del pagamento;
+· e se un conto non torna — «io ho sei mesi, il sistema ne conta quattro» —
+  non c'e' niente da leggere. Un premio e' un impegno verso qualcuno: quando lo
+  si contesta, «fidati del numero» non e' una risposta.
+
+Adesso una riga per fatto avvenuto, mai modificata e mai cancellata:
+`usato · pagato · annullato`. Lo stato di un invito e' il suo ultimo fatto.
+
+⚠️ **L'ORDINE LO DA' UNA SEQUENZA, NON L'OROLOGIO.** Due fatti nello stesso
+millisecondo esistono — il webhook di Stripe consegna in parallelo — e con un
+`ORDER BY at` due righe pari si ordinerebbero a caso: lo stesso invito
+conterebbe come pagante un giorno si' e uno no. La chiave primaria e' un
+`bigserial`, crescente per costruzione.
+
+⚠️ **La colonna `pagato` resta ma non si legge piu'**, tranne in un punto
+dichiarato: fra il deploy e il momento in cui Marco preme «Esegui la
+migrazione» la tabella nuova non esiste, e rispondere zero vorrebbe dire
+azzerare i mesi maturati di tutti. E' una rampa, non una seconda verita': la
+v43 ricopia la storia, e dopo quel ramo non si percorre mai piu'.
+
+### Una cosa trovata scrivendo una prova
+
+L'asserzione «il tetto dei premi e' dodici mesi» e' caduta: `mesiTotali(999,
+999)` torna **24**. Non e' un difetto — `mesiTotali` dichiara che «i due
+programmi si sommano fra loro», quindi 12 di inviti + 12 di segnalazioni. Ma i
+due tetti stanno scritti ognuno accanto al suo programma e **la somma non sta
+scritta da nessuna parte**, mentre l'intestazione del modulo dice «dodici mesi
+e' generoso e resta un costo che si conosce in anticipo». Sono ~190 € a
+persona. Non l'ho cambiato: e' una decisione, non un errore. Ma adesso quel 24
+sta in una prova, quindi se un giorno diventa 36 senza che nessuno l'abbia
+deciso si vede subito.
+
+### Cosa NON e' provato, detto chiaro
+
+Come il blocco 4 e per lo stesso motivo: **niente di tutto questo e' provato
+contro Stripe vero**. Qui non ci sono chiavi e i prezzi non esistono. Quello
+che e' provato sono le due regole pure (15 unitarie) e la forma del codice
+(undici cancelli nuovi).
+
+### E due cose restano a Marco
+
+1. 🔑 **Iscrivere il webhook a `charge.refunded` e `charge.dispute.created`** sul
+   cruscotto Stripe. Il codice che toglie il premio c'e', ma senza
+   quell'iscrizione Stripe non manda l'evento: il ramo non e' rotto, e' muto.
+2. 🔑 **Decidere quanto sconto riceve chi USA un codice invito.** `/prezzi` dice
+   «chi lo usa parte con uno sconto» e oggi non riceve niente: funziona solo la
+   meta' che premia chi invita. La cifra non e' mai stata decisa — cercata in
+   tutti i documenti, non c'e'. Il meccanismo esiste gia': appena c'e' il
+   numero e' mezz'ora.
+
+**Verifiche**: typecheck pulito · lint pulito · **2206 unitarie verdi** (15
+nuove) · cinque suite in browser verdi (invito, prezzi-invito, filtri-premi,
+quest, modelli-pro) · roadmap consistency **671/671** (undici cancelli nuovi).
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 8 agosto 2026 (diciottesimo blocco) - il paywall vende quello che nomina (blocco L4b)
+
+Marco: «vai con la L4b».
+
+**Cos'era.** La finestra aveva **un pulsante solo**, cablato su
+`periodicita: "mensile"`, sotto un testo che diceva «con l'annuale 2 mesi sono
+in regalo». Nominava un'offerta e poi non la vendeva: chi la voleva doveva
+uscire di li', trovare `/prezzi` e ricominciare. Il commento di allora lo
+sapeva e lo dichiarava — «un pulsante solo non puo' vendere due cose».
+
+**Cos'e' adesso.** La scelta sta dentro la finestra, due linguette vere, con
+l'**annuale preselezionato**: stessa decisione gia' presa su `/prezzi`, e per
+la stessa ragione scritta li' — l'annuale e' il prezzo piu' basso al mese, e
+aprire sul mensile vuol dire mostrare per primo il numero piu' alto. Due
+superfici che vendono la stessa cosa non possono partire da due punti diversi.
+Nove chiavi nuove in **tutti e 32 i dizionari**.
+
+### Due difetti trovati costruendolo, e nessuno dei due era nella richiesta
+
+**(1) Il pulsante portava a un vicolo cieco.** Con
+`PIANI_A_PAGAMENTO_ATTIVI = false` gli otto prezzi su Stripe non esistono
+ancora, quindi il checkout risponde **400 «Prezzo non configurato»** e chi
+premeva «Passa a Pro» riceveva un avviso rosso generico. `/prezzi` questa
+distinzione la faceva gia' da giorni («In arrivo — non ancora acquistabile»):
+la decisione era di Marco, ed era applicata a **una superficie sola**. Adesso,
+a piani spenti, la finestra dice che oggi non si compra e porta ai prezzi.
+
+**(2) Il riquadro del prezzo era scritto a mano in italiano.** «Prezzo di
+lancio invece di… e chi entra adesso lo tiene per sempre» dentro un prodotto in
+trentadue lingue: lo leggeva anche chi ha l'interfaccia in tedesco. Stessa
+famiglia delle date della voce 82, ma sulla superficie che decide un pagamento.
+
+### E la promozione dei primi 500 qui NON si annuncia, di proposito
+
+E' un **conto alla rovescia**, e quanti posti restano lo sa solo il server —
+`/prezzi` lo legge con `postiPromo()`. Una finestra del browser che lo
+indovinasse mostrerebbe un contatore fermo: il modo piu' rapido di perdere chi
+torna dopo un mese. Il prezzo mostrato e' quello del **primo anno**, vero
+sempre; chi e' fra i primi 500 paga **meno** di quanto ha letto, mai di piu'.
+
+### Le asserzioni erano verdi e il pulsante era sbagliato
+
+Diciotto controlli passati, e nello **scatto** la linguetta «Annuale» aveva
+«2 mesi in regalo» che andava a capo dentro la pillola e la sfondava — in
+italiano; in tedesco sarebbe stato peggio. Il vantaggio e' stato incolonnato
+sotto l'etichetta, con una riga vuota anche sul mensile perche' le due
+linguette restino alte uguali. **Nessuna asserzione poteva vederlo**: e' la
+ragione per cui lo scatto va guardato.
+
+### E una prova nata sbagliata, che resta scritta
+
+La prima stesura del controllo sulle lingue diceva «questo browser e' in
+inglese» e leggeva la nota **una volta sola**. Non era vero — Playwright
+eredita la lingua della macchina, che qui e' italiana — quindi misurava
+l'italiano credendo di misurare l'inglese. Adesso legge la stessa nota in due
+lingue e pretende che siano diverse: un confronto non ha bisogno di sapere che
+lingua stia usando la macchina. ⚠️ E confronta **due volte lo stesso periodo**:
+la versione intermedia leggeva la nota del mese e quella dell'anno, che sono
+diverse anche senza traduzione — un verde preso per il motivo sbagliato.
+
+**Verifiche**: typecheck pulito · lint pulito · 51 unitarie dei prezzi verdi ·
+`smoke-modelli-pro` **18 controlli verdi** · tre cancelli nuovi in
+`check-roadmap-consistency` (il periodo si manda, non si cabla; non si vende a
+piani spenti; il riquadro e' tradotto) · roadmap consistency 660/660.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 8 agosto 2026 (diciassettesimo blocco) - la voce 98 chiusa da Marco che la chiedeva per la sesta volta
+
+«Aggiorna la road map, evidenziando cosa puoi fare da solo.»
+
+E' la **sesta volta** dal 26 luglio. La voce 98 diceva da sola perche': «e' una
+riga in `CLAUDE.md`, non un lavoro — ma non essendo scritta e' stata rispettata
+a intermittenza, e ogni sessione nuova ripartiva senza saperlo». Alla sesta
+richiesta la voce smette di essere un promemoria e diventa la prova che il
+posto giusto era quel file e non una lista.
+
+Adesso e' la **regola 21**, e non dice solo «fallo». Pretende le tre cose che
+si perdevano ogni volta:
+· **due elenchi separati**, in ordine di priorita';
+· su ogni riga che aspetta Marco, **l'indirizzo cliccabile, l'etichetta esatta
+  del pulsante e quanto tempo prende** (e' la regola 9 applicata qui), piu'
+  **che cosa si sblocca** quando l'avra' fatto;
+· su ogni riga «posso io», **da chi viene la voce** — molte voci di coda le
+  hanno proposte sessioni Claude, non lui, e presentarle come lavoro dovuto gli
+  fa scegliere su premesse false.
+
+Coda: da 62 a **61 voci aperte**. `roadmap consistency` 657/657.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 8 agosto 2026 (sedicesimo blocco) - la Dashboard perde 40.076 byte, e trentuno lingue riprendono le loro date
+
+Voce 82. Marco: «procedi con la 82».
+
+Tre mosse, e ognuna pesata **da sola** su una build sua (`.next-peso`, terza
+cartella di build: la sessione accanto non doveva trovarsi il pavimento
+sfilato). Da **747.545** a **707.520** byte di JavaScript iniziale sulla pagina
+che ogni persona apre per prima: **40.025 byte**. (I tre deltà qui sotto fanno
+40.076; i 51 di differenza sono il marcatore della data e l'aggancio
+dell'anteprima, cioe' **il costo della prova**, e stanno scritti perche' un
+totale che non torna e' il modo piu' veloce per non essere creduti.)
+
+### (1) `date-fns` fuori, `Intl` dentro — meno 16.135 byte
+
+E qui il peso era la cosa meno grave. La riga era:
+
+```
+formatDistanceToNow(data, { addSuffix: true, ...(lang === "it" ? { locale: itLocale } : {}) })
+```
+
+Una lingua sola. Il sito ne ha **trentadue**: chi aveva l'interfaccia in
+tedesco, in polacco o in greco leggeva **«about 2 hours ago» in inglese** in
+mezzo a una pagina tradotta. Non l'ha mai segnalato nessuno, e il motivo e'
+semplice: **chi lo vede non sa che dovrebbe essere diverso**.
+
+`Intl.RelativeTimeFormat` sta gia' nel browser — costa zero byte — e le conosce
+tutte, comprese le forme irregolari che una libreria dovrebbe scaricare:
+«ieri», «l'altro ieri», «gestern», «vorgestern». Il modulo e'
+`src/lib/tempo-relativo.ts`.
+
+Due regole dentro, e la seconda e' quella che nessuno scrive:
+· si prende il gradino piu' grande **che ci sta dentro** — 44 minuti restano
+  «44 minuti», non diventano «1 ora» perche' 0,73 arrotonda a 1;
+· ma se l'arrotondamento *dentro* quel gradino arriva al gradino di sopra, si
+  sale: e' l'unica riga che evita **«60 minuti fa»** a 59'40" e **«24 ore fa»**
+  a 23h50'.
+
+14 unitarie, di cui una e' il **controllo positivo**: se l'inglese non dice
+«yesterday», le prove sulle lingue non stanno misurando il codice, stanno
+misurando un ambiente senza vocabolari — e devono dirlo invece di fallire per
+il motivo sbagliato.
+
+### (2) Quest e Controllo qualita' caricati dopo — meno 15.773 byte
+
+Sono l'ultima riga della pagina, ed e' Marco ad averceli messi («la
+gamification per ultima e compressa»): differirli **segue** la sua gerarchia.
+
+⚠️ **La nota di ieri diceva che questa strada costava +1.745 byte** —
+«l'involucro costa piu' del contenuto» — e per quella riga era chiusa.
+Rimisurata oggi con `ssr: false` sui due pannelli: **meno 15.773**. Non so
+quale forma avesse la prova di ieri; so che la build di oggi e' ripetibile e
+che adesso il tetto lo ricontrolla a ogni corsa.
+
+### (3) Il menu dei formati social caricato al clic — meno 8.168 byte
+
+La sua prima riga e' `if (!open) return null`: stava nel primo caricamento di
+ogni visita **per non mostrarsi**.
+
+### Il costo, detto perche' esiste
+
+Gli import differiti allargano il runtime di webpack di **~122 byte su OGNI
+rotta**, editor compreso (434.105 → 434.227). Non e' gratis, e' conveniente. Il
+tetto dell'editor **non** e' stato alzato per farcelo stare.
+
+### Due cose trovate per strada, che non erano nella richiesta
+
+**`/dev/dashboard-preview` ricostruiva la riga finale a mano.** Montava i due
+pannelli per conto suo invece di usare `DashboardFooterRow`, quindi il
+componente che la Dashboard usa davvero **non era provato da nessuna parte**.
+Finche' i pannelli arrivavano nell'HTML del server non si vedeva; nel momento in
+cui sono passati al caricamento differito, l'unica cosa capace di accorgersi di
+un pezzo che non arriva sarebbe stato un utente davanti a due rettangoli grigi.
+Con `?riga=1` l'anteprima monta quello vero — le nove suite che passano di li'
+non passano quel parametro e non sono cambiate di una virgola.
+
+**Il metro di rete mentiva.** `npm run misura:editor` su `/dashboard`
+**finisce sull'accesso**: senza sessione la rotta rimanda a `/sign-in`, e i
+byte contati erano di due pagine diverse. E' la ragione per cui i «837→798 kB»
+scritti ieri in tre documenti non dicevano quello che sembravano dire. Adesso
+lo script stampa **dove si e' fermato**, quindi quel numero non si puo' piu'
+leggere per sbaglio.
+
+### Cosa resta, e cosa non e' misurabile da qui
+
+707.520 byte: **355.576 sono il pavimento** che paga anche la pagina d'errore
+(React, motore di Next, librerie) e **351.944 l'interfaccia sua**. Il codice
+proprio della Dashboard e' per la prima volta **piu' leggero del pavimento**.
+
+⚠️ **La voce NON si chiude.** Il confine scritto non e' «il numero scende», e'
+che **la pagina si apra prima** — e quello da qui non si misura: senza una
+sessione vera il browser non arriva mai sulla Dashboard. Serve il ramo di prova
+del database su Neon, la stessa cosa che aspetta la voce 79.
+
+**Verifiche**: typecheck pulito · 14 unitarie nuove verdi ·
+`e2e/smoke-peso-dashboard.mjs` 20 controlli verdi (le date in tre lingue danno
+tre risposte diverse, i pannelli non sono nell'HTML del server e arrivano
+comunque) · sette suite della Dashboard verdi (cockpit, formati social, pagine,
+viste, azioni, modelli di marca, organizzazione) · tetto sceso da 750.000 a
+710.000.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+## 8 agosto 2026 (quindicesimo blocco) - la console admin prende la grafica nuova
+
+Quattro fasi, quattro commit, un push solo (deciso da Marco: le corse dei
+controlli si stavano annullando a vicenda fra le due sessioni). Sorgente di
+verita': `design/immaginia-admin.html`, il prototipo approvato, entrato nel repo.
+
+**Fase 1 - i token.** oklch nei due temi, i tre caratteri (gia' ospitati da noi:
+nessun collegamento a Google), interruttore chiaro/scuro con la scelta ricordata
+e applicata **prima del primo disegno**. E `/admin` ha finalmente un layout, che
+prima non aveva: ereditava titolo e canonical della home.
+
+**Fase 2 - il guscio.** Rotaia da 264px con le voci raggruppate, testata
+appiccicata, cassetto sotto i 920px. L'area passa da `page.tsx` a un contesto
+fornito dal guscio, cosi' la rotaia nel layout puo' cambiarla. `page.tsx` scende
+da 674 righe a 652, con 22 di margine sul tetto invece di una.
+
+**Fase 3 - i componenti.** Dieci mattoni riusabili piu' `/dev/admin-ui`, che li
+rende in tutti i loro stati, e `smoke-admin-ui` (29 controlli) che li misura.
+
+**Fase 4 - le schermate.** I contatori diventano `CardNumero`, i due grafici
+passano ai componenti nuovi - un file solo, sei schermate convertite - e quindici
+contenitori piu' sei riquadri «qui non c'e' niente» passano ai token.
+
+### Le tre differenze consapevoli dal prototipo
+
+1. **I token si chiamano `--adm-*`.** `--border`, `--muted` e `--accent`
+   esistono gia' in `globals.css` come terne HSL senza funzione: ridefinirli in
+   oklch produrrebbe `hsl(oklch(...))` per ogni classe Tailwind che li usa.
+2. **L'ambra del tema chiaro scende da L 0,68 a 0,56.** Su pannello bianco quel
+   colore dava **2,99:1**, sotto il minimo di 4,5 e sotto perfino il 3:1 delle
+   icone - ed e' il colore dei contrassegni di allerta. Adesso da' 4,84:1.
+3. **Il nome dell'area nella testata**, solo sotto i 920px. Con la rotaia chiusa
+   nel cassetto, `?area=sistema` da telefono non direbbe dove sei.
+
+### Il ponte c'e' stato per un'ora, poi Marco ha chiesto di finire
+
+La prima stesura di questa fase lasciava **33 punti** con colori fissi nei
+pannelli-attrezzo e un blocco di CSS che li traduceva nei token senza toccare il
+JSX. Marco: «converti anche i 33 punti rimasti». Fatto, e il numero vero era piu'
+grande: **33 erano solo i `bg-white`**; l'inventario completo dava **594
+occorrenze di 90 classi diverse** in 22 file.
+
+Come, e perche' cosi': i token sono stati esposti a Tailwind (`bg-adm-surface`,
+`text-adm-muted`, `border-adm-ok-bordo`), quindi il sorgente adesso nomina il
+RUOLO e non il colore. La corrispondenza non e' letterale ma **semantica**:
+`text-slate-700` e `text-slate-500` erano due grigi per la stessa cosa, e nel
+disegno nuovo la cosa e' una sola. Ridurre i sinonimi e' meta' del lavoro.
+
+⚠️ **Il ponte e' stato tolto**, ed e' la prova che la conversione e' completa: se
+ne fosse rimasto anche un pezzo, il tema scuro avrebbe rimesso fuori i riquadri
+bianchi. Al suo posto restano due regole di base scritte con `:where()`, che pesa
+**zero**: il colore predefinito dei bordi (Tailwind lo prende dal token globale
+del sito, che dentro una console scura sarebbe una riga chiara) e il fondo dei
+campi. Con specificita' zero qualunque classe scritta nel JSX le scavalca senza
+un solo `!important`.
+
+⚠️ **Restano scritti a mano 17 valori, e apposta**: i veli bianchi e neri
+dell'anteprima di un progetto. Sopra una foto il bianco e il nero non dipendono
+dal tema della console, dipendono dalla foto: tradurli in token li farebbe
+sparire proprio dove servono.
+
+
+### Quattro difetti trovati misurando, non ragionando
+
+- **La prima sonda del contrasto dava numeri inventati** (1,00 fra testo e
+  fondo, impossibile): `getComputedStyle` restituisce `oklch(...)` come stringa
+  e la sonda la leggeva come RGB. Rifatta dipingendo su una tela e leggendo i
+  pixel, **con controllo positivo** - bianco su nero 21,00, #767676 su bianco
+  4,54. Adesso il controllo positivo e' dentro `smoke-admin-ui`: se la sonda si
+  scalibra, la suite se ne accorge.
+- **Il corpo a 15px ha fatto scendere tre campi colore a 15px**, sotto i 16 sotto
+  i quali iPhone ingrandisce la pagina. Lo pretendeva una prova gia' esistente.
+- **L'hamburger si vedeva a 1265px**: `.adm-hamburger` e `.adm-icon-btn` hanno la
+  stessa specificita' e la seconda sta piu' in basso nel file.
+- **Quattro interruttori erano alti 32px.** Ricostruiti con la pista disegnata
+  DENTRO il pulsante: bersaglio 52x44, disegno invariato.
+
+### E una prova rinforzata invece che adattata
+
+`smoke-admin-mobile` confrontava la voce attiva col riquadro **della barra**, non
+con lo schermo: con la rotaia diventata un cassetto fuori campo sarebbe rimasta
+**verde mentre la navigazione era invisibile**. Adesso pretende che a cassetto
+chiuso la testata dica in che area sei, e che aprendolo la voce si veda dentro
+lo schermo.
+
+**E una trappola dell'ambiente, costata quattro misure sbagliate**: il pannello
+del browser non compone fotogrammi quando non e' visibile, quindi una transizione
+da 0,14s resta **congelata a meta'** e restituisce colori che non sono ne' quelli
+di partenza ne' quelli di arrivo. Mi ha mostrato la voce attiva con lo stile di
+quella a riposo, e per poco correggevo un CSS che era giusto. Le misure di colore
+si fanno spegnendo prima le transizioni; quelle di larghezza dando alla finestra
+una dimensione vera, perche' a viewport zero **tutto** risulta sbordare.
+
+---
+
+---
+
+## 8 agosto 2026 (sedicesimo blocco) - la schermata di consenso prima di Stripe
+
+Marco: «procedi con la schermata di consenso prima di Stripe». Era il primo dei
+tre blocchi rimasti prima del primo incasso, e l'unico che non si chiudeva in
+mezz'ora.
+
+### Perche' non poteva stare su Stripe
+
+L'art. 51 **comma 2** del Codice del Consumo pretende che, direttamente prima
+del pulsante, il cliente veda quattro cose — caratteristiche, prezzo totale IVA
+inclusa **per periodo di fatturazione**, durata con le condizioni per disdire, e
+l'eventuale durata minima — e riconosca espressamente che l'ordine comporta
+l'obbligo di pagare. La sanzione e' la piu' dura del Codice: se manca, **il
+consumatore non e' vincolato dal contratto**.
+
+L'art. 51 comma 8 aggiunge la seconda spunta, separata e mai prespuntata, per
+far partire il servizio dentro i 14 giorni di recesso — e dal 2023 quella
+spunta deve contenere **due** cose: la richiesta e il riconoscimento che a
+prestazione completata il recesso si perde.
+
+Sulla pagina ospitata di Stripe niente di tutto questo e' possibile: il testo
+che si puo' aggiungere e' decorativo, non registra un consenso e non torna
+indietro. Per questo adesso fra il clic e Stripe c'e' `/acquista`.
+
+⚠️ **Una correzione al mio stesso documento**: nel prompt per CoWork e nei
+Termini avevo scritto «art. 51 comma 3». E' il **comma 2**. Il comma 3 parla
+d'altro, e la differenza non e' formale: nel comma 2 c'e' la sanzione.
+
+### Il punto d'innesto, che non era quello ovvio
+
+I pulsanti che portano all'acquisto sono **quattro**, in tre file: il paywall,
+la pagina Account e le due barre laterali. Passano tutti da un imbuto solo,
+`use-checkout.ts`.
+
+Cambiando **li'** — «non aprire Stripe, porta alla schermata d'ordine» — il
+consenso copre tutte e quattro le porte con una modifica sola, e
+`subscription-modal.tsx`, che un'altra sessione ha appena riscritto per intero,
+**non si tocca**: zero righe, zero conflitti. ⚠️ E c'era una ragione tecnica in
+piu': un loro cancello pretende la stringa letterale `periodicita: periodo`
+dentro il modale, quindi riscrivere li' la chiamata lo avrebbe fatto diventare
+rosso pur migliorando il codice.
+
+### Cosa si conserva, e perche' proprio quello
+
+Non un `true`. La riga (migrazione v43) porta il piano, la periodicita', la
+fascia, il **prezzo in centesimi congelato in quell'istante** e la versione dei
+Termini mostrata. Fra un anno la domanda sara' «quanto costava allora e quale
+contratto aveva accettato», e il listino nel frattempo e' cambiato.
+
+⚠️ E si scrive **prima** di aprire Stripe, senza un `try` che lascia passare.
+Tutto il resto di quel file e' pieno di `try/catch` che proseguono — ed e'
+giusto li', perche' il baratto e' «perdere un premio» contro «perdere un
+pagamento». Qui e' opposto: aprire una cassa senza aver registrato il consenso
+vuol dire incassare da un contratto a cui il consumatore non e' vincolato.
+
+### Le stringhe: tradotte, ma fuori dal pacchetto iniziale
+
+Il criterio del progetto non e' «pubblica o privata»: e' che lingua parla il
+guscio intorno. `/prezzi` e `/termini` montano il telaio del sito e sono in
+italiano fisso; questa schermata e' la coda del flusso che parte dal paywall,
+che e' gia' tradotto — scriverla in italiano fisso vorrebbe dire far cambiare
+lingua a meta' pagamento a chi ha l'interfaccia in polacco.
+
+21 chiavi nuove in tutti e 32 i dizionari, con sette lingue scritte a mano. Ma
+in un **gruppo estratto** (`en-ordine.ts`), non in `en.ts`: quest'ultimo e' il
+fallback sincrono, sta nel pacchetto iniziale, e ogni chiave li' dentro la
+pagano tutte le pagine — le nove del paywall sono costate +564 byte a ognuna.
+
+### Tre difetti miei, trovati provando
+
+**1. Le asserzioni erano in inglese, la pagina rende in italiano.** La prima
+stesura delle prove cercava «minimum term» su una schermata che dice «Nessun
+vincolo di durata minima». E' la regola gia' scritta nel progetto — «una prova
+non si aggancia a una parola tradotta» — e c'e' pure un cancello che vieta i
+valori del dizionario italiano dentro le prove. Riscritte sui contrassegni.
+
+**2. Il blocco di prove stava in mezzo alla suite** e lasciava il browser sulla
+pagina di anteprima: tutte le asserzioni successive su `/prezzi` cadevano in
+timeout. Spostato in fondo.
+
+**3. Ho eseguito la suite contro una build vecchia** e ho letto un rosso che
+non esisteva piu': i contrassegni li avevo aggiunti **dopo** aver costruito. E'
+la stessa famiglia di «chiunque scriva in `.next` invalida la build
+precedente», vista dal lato opposto.
+
+### Come si prova una schermata che oggi non si puo' aprire
+
+`/acquista` mostra sempre «i piani non sono ancora attivi»: i prezzi su Stripe
+non esistono. Giusto cosi' — ma vorrebbe dire che il modulo vero, con le due
+caselle e il pulsante, non lo guarda nessuno. C'e' `/dev/acquista-preview`, che
+lo monta nello stato «pronto» con valori finti e risponde 404 in produzione: e'
+il pattern che il progetto usa gia' per le superfici che dipendono da uno stato
+che in prova non c'e'.
+
+Misurato: 13 asserzioni nuove nella suite dei prezzi (le quattro informazioni
+presenti e non vuote, le due caselle non spuntate, il pulsante spento finche' la
+prima non si spunta, la seconda che resta indipendente), zero violazioni di
+accessibilita' su `/acquista` a desktop e telefono, nessuna chiave grezza.
+Cinque cancelli nuovi, tutti collaudati.
+
+### 🔑 Dopo il deploy serve la migrazione
+
+`/admin` -> «Esegui la migrazione». In `tables` deve comparire
+`consenso_ordine`. Finche' non gira, il checkout **fallisce** invece di aprire
+Stripe — di proposito: e' il verso giusto quando la cosa che manca e' la prova
+del consenso.
+
+---
+
+## 8 agosto 2026 (quindicesimo blocco) - i termini di servizio, riscritti
+
+Marco: «aggiorna i termini di servizio». Erano il blocco vero prima di
+incassare: il testo online diceva «durante la beta il servizio e' gratuito», e
+le parole **recesso, rimborso, rinnovo, disdetta** comparivano **zero volte**.
+
+Adesso sono **23 sezioni** in italiano e in inglese. Coprono i piani e la loro
+durata, il rinnovo automatico e la disdetta, il recesso di 14 giorni col
+calcolo del pro-rata, i rimborsi, gli aumenti di prezzo, le modifiche al
+servizio, la conformita' del servizio digitale e i rimedi, il prezzo bloccato
+dei primi 500 caso per caso, la fine della beta, sospensione e chiusura, i
+reclami, il foro del consumatore.
+
+**Il contratto non contiene nemmeno una cifra.** Si aggancia al listino
+pubblicato e alla conferma d'ordine: scrivere 7,90 li' dentro avrebbe creato la
+ventesima copia di un numero che cambia, ed e' il difetto che `listino.ts`
+esiste per chiudere.
+
+### ⚠️ La revisione ha trovato tre errori gravi nella mia prima stesura
+
+Cinque revisori indipendenti — diritto del consumo, coerenza col codice,
+leggibilita', traduzione, piu' un critico finale. Trentasei errori e trentasei
+lacune. I tre che contano:
+
+**1. La limitazione di responsabilita' era NULLA.** Avevo scritto «fuori da
+questi casi, e verso chi acquista come professionista...»: quella congiunzione
+estendeva il tetto anche al consumatore per la colpa lieve, e l'art. 36 comma 2
+lettera b) del Codice del Consumo la dichiara nulla **anche se fosse stata
+negoziata**. In piu' il tetto «quanto ci hai pagato nei dodici mesi» vale
+**zero** per chi sta sul piano gratuito: un'esclusione totale travestita da
+limite. Riscritta: verso il consumatore non limitiamo niente.
+
+**2. Il recesso si autodistruggeva.** Avevo scritto «quando ti abboni ci chiedi
+espressamente di attivare subito il servizio» — dandolo per presupposto dentro
+una condizione generale. L'art. 51 comma 8 pretende che quella richiesta sia un
+**atto separato**, una spunta non prespuntata. Senza, l'art. 57 comma 3 dice che
+il consumatore **non deve nulla**: la mia clausola prometteva di trattenere un
+pro-rata che sarebbe stato interamente da restituire, proprio nel momento in cui
+serviva. Adesso il testo dice la verita': se la spunta c'era paghi i giorni
+usati, se non c'era ti rimborsiamo tutto.
+
+**3. La gerarchia dei rimedi era invertita.** Avevo subordinato alla gravita' del
+difetto sia la riduzione del prezzo sia la risoluzione. La legge non lo fa: la
+risoluzione e' preclusa solo se il difetto e' «di lieve entita'», e provarlo
+tocca a **noi**, non al cliente. Mancavano tre delle cinque condizioni e
+l'inversione dell'onere della prova.
+
+### La correzione che ne ha chiuse molte altre insieme
+
+La sezione 1 adesso dice, in prima pagina e in tutte e due le lingue: **oggi i
+piani a pagamento non sono attivi, non si puo' comprare nulla**. Senza quella
+riga, ventitre' sezioni descrivevano acquisti che nessuno puo' fare — ed era la
+lacuna piu' ripetuta fra i revisori.
+
+### ⚠️ Cosa NON ho applicato, e perche'
+
+Il critico ha dato l'avvertimento piu' importante di tutta la revisione:
+**diverse correzioni proposte dal giurista promettono cose che non esistono.**
+Un'esportazione di tutti i progetti in un archivio, un indirizzo `abuse@`, il
+modulo di recesso allegato alla mail. Incollarle avrebbe aggiunto l'ottava
+promessa non mantenuta — scritta da chi ci stava mettendo in regola.
+
+Quindi: applicate solo le correzioni **vere oggi**. Il modulo di recesso, per
+esempio, invece di essere «allegato» e' scritto **dentro** la sezione, cosi' chi
+legge lo puo' copiare davvero.
+
+### Due difetti miei, di forma, trovati prima dei revisori
+
+Avevo scritto il testo con le scorciatoie senza accento — «e'», «puo'»,
+«perche'» — che nei commenti del codice sono un'abitudine di questo progetto e
+su un contratto pubblico sono un difetto visibile. Cinquantotto sostituzioni, e
+un refuso vero: «se receti».
+
+E avevo usato `**grassetto**` in quattro punti: la pagina legale rende **testo
+semplice**, quindi si sarebbero visti gli asterischi sulla pagina piu' formale
+del sito. Adesso c'e' un cancello che lo impedisce.
+
+### I cancelli, e il controllo positivo migliore che potessi avere
+
+Cinque nuovi: le quattro parole devono esserci, nessun rinvio alla piattaforma
+ODR (dismessa il 20 luglio 2025), nessun marcatore di grassetto, la data dei
+Termini e' **loro** e non trascina quella della Privacy, e il contratto dichiara
+che oggi non si compra.
+
+⚠️ Il collaudo l'ho fatto puntandoli sul contratto **vecchio**: li' diventano
+rossi elencando tutte e sette le parole mancanti. Non e' un difetto inventato
+per far fallire una prova — e' lo stato che era online fino a stamattina.
+
+### 🔑 Tre cose restano prima del primo incasso, e non sono di testo
+
+1. **La spunta dell'attivazione immediata deve stare su una NOSTRA schermata**,
+   prima di mandare la persona su Stripe, con il consenso salvato a database e
+   ripetuto nella conferma d'ordine. Sulla pagina di Stripe quel testo e'
+   decorativo: non registra niente. E' da questa spunta che dipende il diritto
+   di trattenere il pro-rata.
+2. **I dati societari sono incompleti**: l'art. 2250 del codice civile vuole
+   anche il numero del Registro delle Imprese e il capitale sociale. Stanno
+   sulla visura, e su una pagina legale non si inventano.
+3. **Il contratto non nomina** messaggi diretti, team, attestati e il programma
+   premi. Quest'ultimo paga mesi gratis, quindi ha un valore economico e vuole
+   delle regole scritte: chi ne ha diritto, quando scadono, cosa succede se
+   l'invitato chiede il rimborso.
+
+E resta la lettura di un avvocato vero. I cancelli difendono il testo dalle
+regressioni; non lo rendono legale.
+
+---
+
+## 8 agosto 2026 (quattordicesimo blocco) - blocco 4 chiuso: il rincaro dopo dodici mesi
+
+Dal cliente 501 in poi il Pro costa 7,90 al mese (o 79 all'anno) **per i primi
+dodici mesi**, poi 8,90 (o 89). Sono due prezzi diversi su Stripe, e **Stripe non
+passa dall'uno all'altro da solo**: senza qualcuno che glielo dica, i due prezzi
+di rinnovo non li userebbe mai nessuno e il rincaro scritto sulla pagina dei
+prezzi semplicemente non avverrebbe. Non è configurazione: è metà di una
+decisione commerciale.
+
+### La decisione sta in un file puro, la telefonata a Stripe è a parte
+
+La chiamata a Stripe è dieci righe; la parte in cui si sbaglia è **quali** fasi
+programmare e **per chi**. Quella sta in `passaggio-fascia.ts`, che non parla con
+nessuno: riceve l'ambiente e la fascia comprata, e torna il programma — oppure
+`null`, che vuol dire «questo abbonamento non cambia prezzo mai».
+
+Le tre regole sono tutte «non fare niente», ed è il tipo di regola che si rompe
+senza accorgersene: rompendola non arriva un errore, arriva un rincaro a qualcuno
+che non doveva riceverlo.
+
+1. **I primi 500 non cambiano mai.** «Chi entra a 5,90 lo tiene per sempre» è una
+   promessa contrattuale: programmargli un rincaro sarebbe l'inadempimento che
+   quella frase esclude.
+2. **L'Ultra non cambia mai**, e la pagina lo dice.
+3. **Chi è già al rinnovo è arrivato.**
+
+### ⚠️ Due trappole, e una avrebbe cancellato abbonamenti
+
+**La durata si conta in giri di fatturazione, non in mesi.** Dodici mesi su un
+piano mensile sono dodici fatture; su un annuale sono **una**. Scrivere `12` su
+entrambi darebbe a chi paga l'annuale **dodici anni** al prezzo scontato. È lo
+stesso errore del premio in mesi applicato a una fattura annuale, con un altro
+vestito — due volte nello stesso blocco.
+
+**`end_behavior: "release"` non è un dettaglio.** Il valore predefinito di Stripe,
+quando un programma finisce, è **cancellare l'abbonamento**. Sarebbe il guasto
+peggiore immaginabile: un cliente che paga regolarmente e a cui l'abbonamento
+sparisce da solo. C'è un cancello apposta.
+
+### ⚠️ Questa parte NON è provata contro Stripe vero, ed è scritto nel codice
+
+Su questo computer non ci sono chiavi di Stripe e i prezzi veri non esistono
+ancora. Quello che è scritto segue la forma documentata delle «Subscription
+Schedules», **non** una risposta osservata. Nel file c'è la procedura per
+verificarlo quando i prezzi esisteranno, e va fatta **prima** di accendere i
+pagamenti:
+
+1. In modalità test, comprare un Pro mensile a prezzo pieno.
+2. Verificare che l'abbonamento abbia un programma a due fasi, la prima da
+   dodici giri.
+3. Con un **test clock** spostare l'orologio di tredici mesi e controllare che la
+   tredicesima fattura sia di 8,90 e non di 7,90.
+
+Senza il punto 3 il rincaro resta un'intenzione. È chiesto anche nel prompt per
+CoWork.
+
+### Quello che si può provare, ed è provato
+
+Otto prove sulla funzione pura, tutte collaudate: i primi 500 esclusi, l'Ultra
+escluso, chi è già al rinnovo escluso, dodici giri contro uno, le due fasi nel
+verso giusto, l'ultima fase **senza** durata (una durata lì vorrebbe dire un
+abbonamento che scade da solo), il rifiuto quando il prezzo di rinnovo non è
+configurato, e il controllo positivo — perché senza, tutte le altre passerebbero
+su una funzione che torna sempre `null`, cioè su un rincaro che non avviene mai.
+
+Cinque cancelli nuovi, anche loro collaudati uno per uno.
+
+### Il blocco 4 è chiuso
+
+Il checkout sceglie fra gli otto prezzi · il webhook non elabora due volte lo
+stesso evento · i 500 posti si assegnano uno per uno dal database · il rincaro
+dopo dodici mesi è programmato.
+
+Quello che resta non è codice: sono **i prezzi veri su Stripe**, che vanno creati
+col pannello di Marco, e la prova col test clock che nessuno può fare prima.
+
 ---
 
 ## 8 agosto 2026 (tredicesimo blocco) - blocco 4, terza parte: i 500 posti, uno per uno
@@ -289,9 +1148,12 @@ addebita la cifra di un'altra fascia. Adesso `prezziDuplicatiIn` se ne accorge.
   abbonamento, che fra l'altro consuma un secondo posto dei 500.
 - **L'assegnazione atomica del posto** fra i primi 500. Oggi il contatore è una
   previsione in cache, non una prenotazione.
-- **Il paywall vende solo il mensile.** Nomina l'annuale nel testo ma ha un
-  pulsante solo. La scelta lì dentro vuole nuove chiavi in 32 dizionari: è una
-  voce a sé, non un dettaglio da infilare qui.
+- ~~**Il paywall vende solo il mensile.**~~ ✅ **Chiuso l'8/8 sera (blocco
+  L4b)**: la scelta è dentro la finestra, con l'annuale preselezionato, e nove
+  chiavi nuove in tutti e 32 i dizionari. Costruendolo sono usciti due difetti
+  vivi che non erano nella richiesta — il pulsante portava a un errore rosso
+  (i piani sono spenti, il checkout risponde 400) e il riquadro del prezzo era
+  scritto a mano in italiano dentro un prodotto in trentadue lingue.
 
 ---
 
@@ -485,6 +1347,48 @@ problema. `npm run check` a 0.
   oggi non danneggia nessuno — ma **è un blocco del blocco 3**, non un dettaglio.
 
 ---
+
+## 8 agosto 2026 (dodicesimo blocco) - voce 33: quattro modelli nati davvero
+
+Marco: «procedi con la 33». ⚠️ **La frase pubblica non si tocca — è una sua
+decisione del 4/8** («quando attiveremo n8n saranno decine al giorno»). Quindi
+il lavoro non è correggere un testo: è **fare quello che il testo promette**.
+
+**Da 10 a 14 modelli**, e l'ultimo non è più del 17 luglio: erano ventidue
+giorni che non ne nasceva nessuno.
+
+### Costruiti dentro l'editor, non scritti a mano
+
+I dieci esistenti dicono «costruiti nell'editor reale», ed è la strada giusta:
+un JSON Fabric scritto a mano ha coordinate che **nessuno ha mai visto
+rendere**, e il primo che lo apre trova il testo fuori dal foglio. La fabbrica
+guida l'editor con le sue API, esporta il JSON che lui produce e scatta la
+miniatura dal canvas.
+
+I quattro usano gli effetti della voce 62 — **Saldi** (ombra a blocco),
+**Festival** (testo ad arco + texture), **Citazione** (onda), **Menu
+ristorante** (estrusione 3D): il catalogo mostra anche che cosa sa fare
+l'editor, invece di limitarsi a riempirsi.
+
+### Due cose trovate guardando, non ragionando
+
+**La miniatura usciva con mezzo foglio e tanto bianco.** `toDataURL` con un
+ritaglio lavora in coordinate del **canvas**, non del mondo: col foglio a zoom
+0,41 il ritaglio cadeva altrove. Si azzera lo zoom prima dello scatto.
+
+**E la verifica che conta**: tutti e quattro caricati col percorso vero
+(`loadJson`), effetti conservati, zero errori di pagina. Un modello che non si
+apre è peggio di un modello che non c'è — la scheda promette e il clic rompe.
+
+### ⚠️ La voce NON si chiude
+
+Quattro modelli in un giorno non sono «ogni giorno». Ciò che la chiude resta la
+**fabbrica n8n** (voce 9), che gira sulla macchina di Marco.
+
+⚠️ **E una nota sul lavoro condiviso**: questo blocco è rimasto fermo una volta
+perché `admin-sidebar.tsx` — non committato, di un'altra sessione — usava
+`useRef` senza importarlo e **impediva la build a me**. Non l'ho toccato: è
+loro. È ripartito appena l'hanno committato.
 
 ## 8 agosto 2026 (undicesimo blocco) - voce 32: altri tre gruppi fuori da `en.ts`
 

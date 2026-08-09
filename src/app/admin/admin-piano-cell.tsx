@@ -74,23 +74,23 @@ export const AdminPianoCell = ({ userId, corrente, onAssegna }: Props) => {
   if (!aperto) {
     return (
       <div className="flex items-center gap-2">
-        <span className="text-[13px] text-slate-800" data-testid={`piano-attuale-${userId}`}>
+        <span className="text-[13px] text-adm-fg" data-testid={`piano-attuale-${userId}`}>
           {corrente ? (
             <>
               <b>{NOME_PIANO[corrente.piano]}</b>
               {corrente.scadeIl ? (
-                <span className="text-muted-foreground"> · fino al {soloData(corrente.scadeIl)}</span>
+                <span className="text-adm-muted"> · fino al {soloData(corrente.scadeIl)}</span>
               ) : null}
             </>
           ) : (
-            <span className="text-muted-foreground">nessuna assegnazione</span>
+            <span className="text-adm-muted">nessuna assegnazione</span>
           )}
         </span>
         <button
           type="button"
           data-testid={`piano-cambia-${userId}`}
           onClick={() => setAperto(true)}
-          className="rounded-lg border px-2 py-1 text-[13px] font-medium text-slate-700 hover:bg-slate-50"
+          className="rounded-lg border px-2 py-1 text-[13px] font-medium text-adm-muted hover:bg-adm-surface-2"
         >
           Cambia
         </button>
@@ -99,12 +99,12 @@ export const AdminPianoCell = ({ userId, corrente, onAssegna }: Props) => {
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border bg-slate-50 p-2">
+    <div className="flex flex-col gap-2 rounded-xl border bg-adm-surface-2 p-2">
       <select
         value={piano}
         data-testid={`piano-select-${userId}`}
         onChange={(e) => setPiano(e.target.value as Piano)}
-        className="rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-primary/50"
+        className="rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-adm-accento-testo"
       >
         {PIANI.map((p) => (
           <option key={p} value={p}>
@@ -118,20 +118,20 @@ export const AdminPianoCell = ({ userId, corrente, onAssegna }: Props) => {
         data-testid={`piano-motivo-${userId}`}
         onChange={(e) => setMotivo(e.target.value)}
         placeholder="Perché? (obbligatorio)"
-        className="rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-primary/50"
+        className="rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-adm-accento-testo"
       />
-      <label className="text-[13px] text-slate-700">
+      <label className="text-[13px] text-adm-muted">
         Fino al (vuoto = per sempre)
         <input
           type="date"
           value={scade}
           data-testid={`piano-scade-${userId}`}
           onChange={(e) => setScade(e.target.value)}
-          className="mt-1 w-full rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-primary/50"
+          className="mt-1 w-full rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-adm-accento-testo"
         />
       </label>
       {errore && (
-        <p className="text-[13px] font-medium text-red-700" data-testid={`piano-errore-${userId}`}>
+        <p className="text-[13px] font-medium text-adm-guasto" data-testid={`piano-errore-${userId}`}>
           {errore}
         </p>
       )}
@@ -141,7 +141,7 @@ export const AdminPianoCell = ({ userId, corrente, onAssegna }: Props) => {
           disabled={inCorso}
           data-testid={`piano-conferma-${userId}`}
           onClick={() => void conferma()}
-          className="rounded-lg bg-primary px-3 py-1 text-[13px] font-semibold text-white disabled:opacity-60"
+          className="rounded-lg bg-adm-accento px-3 py-1 text-[13px] font-semibold text-adm-su-accento disabled:opacity-60"
         >
           {inCorso ? "Salvo…" : "Assegna"}
         </button>
@@ -151,7 +151,7 @@ export const AdminPianoCell = ({ userId, corrente, onAssegna }: Props) => {
             setAperto(false);
             setErrore(null);
           }}
-          className="rounded-lg border px-3 py-1 text-[13px] font-medium text-slate-700"
+          className="rounded-lg border px-3 py-1 text-[13px] font-medium text-adm-muted"
         >
           Annulla
         </button>

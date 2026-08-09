@@ -97,17 +97,17 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
 
   return (
     <section className="space-y-3" data-testid="admin-migrate">
-      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-        <Database className="size-5 text-primary" aria-hidden="true" />
+      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-adm-fg">
+        <Database className="size-5 text-adm-accento-testo" aria-hidden="true" />
         Migrazione database
       </h2>
-      <div className="rounded-2xl border bg-white p-6 shadow-sm">
-        <p className="text-[15px] leading-7 text-slate-600">
+      <div className="adm-pannello">
+        <p className="text-[15px] leading-7 text-adm-muted">
           Crea le tabelle e le colonne nuove dopo un rilascio. È{" "}
           <b>sicura e ripetibile</b>: se sono già presenti non fa nulla. Nessun
           dato viene modificato o cancellato.
         </p>
-        <p className="mt-2 text-[14.5px] leading-6 text-slate-500">
+        <p className="mt-2 text-[14.5px] leading-6 text-adm-muted">
           Da <b>superuser</b> basta premere il pulsante: nessuna chiave da
           cercare.
         </p>
@@ -117,7 +117,7 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
             onClick={() => void run(typedKey.trim() || adminKey)}
             disabled={busy}
             data-testid="migrate-run"
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-[16px] font-semibold text-white disabled:opacity-50"
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-adm-accento px-5 text-[16px] font-semibold text-adm-su-accento disabled:opacity-50"
           >
             <RefreshCw
               aria-hidden="true"
@@ -128,15 +128,15 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
         </div>
 
         {askKey && (
-          <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <div className="mt-4 rounded-xl border border-adm-allerta-bordo bg-adm-allerta-soft p-4">
             <label
               htmlFor="migrate-key"
-              className="flex items-center gap-2 text-[15px] font-semibold text-amber-900"
+              className="flex items-center gap-2 text-[15px] font-semibold text-adm-allerta"
             >
               <KeyRound className="size-4" aria-hidden="true" />
               Chiave di configurazione (ADMIN_SETUP_KEY)
             </label>
-            <p className="mt-1 text-[14px] leading-6 text-amber-900">
+            <p className="mt-1 text-[14px] leading-6 text-adm-allerta">
               Serve solo al <b>primo avvio</b>, quando nel database non esiste
               ancora nessun superuser: lì un ruolo non si può leggere, e la
               chiave è l&apos;unica porta. Su Vercel è marcata «Sensitive», cioè
@@ -156,14 +156,14 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
                 }}
                 data-testid="migrate-key-input"
                 placeholder="incolla qui la chiave"
-                className="h-12 min-w-0 flex-1 basis-64 rounded-xl border px-4 text-[16px] outline-none focus:border-primary"
+                className="h-12 min-w-0 flex-1 basis-64 rounded-xl border px-4 text-[16px] outline-none focus:border-adm-accento-testo"
               />
               <button
                 type="button"
                 onClick={() => void run(typedKey.trim())}
                 disabled={busy || !typedKey.trim()}
                 data-testid="migrate-with-key"
-                className="h-12 rounded-xl bg-amber-600 px-5 text-[16px] font-semibold text-white disabled:opacity-50"
+                className="h-12 rounded-xl bg-adm-allerta-pieno px-5 text-[16px] font-semibold text-adm-su-accento disabled:opacity-50"
               >
                 Esegui con questa chiave
               </button>
@@ -176,19 +176,19 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
             data-testid="migrate-result"
             className={`mt-5 rounded-xl border p-5 ${
               result.ok
-                ? "border-emerald-300 bg-emerald-50"
+                ? "border-adm-ok-bordo bg-adm-ok-soft"
                 : result.needsKey
-                ? "border-amber-300 bg-amber-50"
-                : "border-red-300 bg-red-50"
+                ? "border-adm-allerta-bordo bg-adm-allerta-soft"
+                : "border-adm-guasto-bordo bg-adm-guasto-soft"
             }`}
           >
             <p
               className={`text-[18px] font-bold ${
                 result.ok
-                  ? "text-emerald-800"
+                  ? "text-adm-ok"
                   : result.needsKey
-                  ? "text-amber-900"
-                  : "text-red-800"
+                  ? "text-adm-allerta"
+                  : "text-adm-guasto"
               }`}
             >
               {result.ok
@@ -198,7 +198,7 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
                 : `Non riuscita: ${result.error ?? "errore sconosciuto"}`}
             </p>
             {!result.ok && result.needsKey && result.error && (
-              <p className="mt-1 text-[15px] leading-6 text-amber-900">
+              <p className="mt-1 text-[15px] leading-6 text-adm-allerta">
                 {result.error}
               </p>
             )}
@@ -208,7 +208,7 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
                   <li
                     key={table}
                     data-testid={`migrate-table-${table}`}
-                    className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1 font-mono text-[13px] text-emerald-900"
+                    className="rounded-lg border border-adm-ok-bordo bg-adm-surface px-2.5 py-1 font-mono text-[13px] text-adm-ok"
                   >
                     {table}
                   </li>

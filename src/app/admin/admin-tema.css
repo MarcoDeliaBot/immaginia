@@ -54,6 +54,30 @@
   --adm-accent-soft: color-mix(in oklch, var(--adm-accent) 22%, transparent);
   --adm-fg-soft: color-mix(in oklch, var(--adm-fg) 7%, transparent);
 
+  /* ── I FONDI TENUI DEGLI STATI (8/8, conversione dei pannelli-attrezzo) ──
+   * Servono a tradurre `bg-emerald-50`, `bg-amber-50`, `bg-red-50`: erano fondi
+   * chiarissimi pensati per un tema chiaro soltanto, e su fondo scuro
+   * restavano lastre pallide. Si costruiscono MESCOLANDO il tono con la
+   * superficie invece di scriverne uno nuovo, cosi' seguono il tema da soli:
+   * nel chiaro schiariscono, nello scuro scuriscono, e il testo del tono
+   * sopra resta leggibile in tutti e due. */
+  --adm-ok-soft: color-mix(in oklch, var(--adm-ok) 14%, var(--adm-surface));
+  --adm-amber-soft: color-mix(in oklch, var(--adm-amber) 14%, var(--adm-surface));
+  --adm-danger-soft: color-mix(in oklch, var(--adm-danger) 14%, var(--adm-surface));
+  /* I bordi degli stessi riquadri: piu' carichi del fondo, meno del testo. */
+  --adm-ok-bordo: color-mix(in oklch, var(--adm-ok) 42%, transparent);
+  --adm-amber-bordo: color-mix(in oklch, var(--adm-amber) 42%, transparent);
+  --adm-danger-bordo: color-mix(in oklch, var(--adm-danger) 42%, transparent);
+
+  /* ── I PIENI ──
+   * `bg-red-600`, `bg-emerald-600`, `bg-amber-600` erano pulsanti pieni con
+   * scritta bianca. I toni qui sopra sono tarati per essere TESTO su superficie,
+   * quindi da fondo sotto una scritta bianca darebbero un contrasto basso: qui
+   * ci sono le versioni scurite apposta, misurate contro `--adm-on-accent`. */
+  --adm-ok-pieno: oklch(0.52 0.14 158);
+  --adm-danger-pieno: oklch(0.505 0.19 25);
+  --adm-amber-pieno: oklch(0.5 0.12 72);
+
   /* Le tre famiglie del prototipo. Le prime due sono già in `fonts.css`, la terza
    * la importa questo file. I ripieghi restano quelli del prototipo. */
   --adm-font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -106,8 +130,21 @@
    * Scelto 0,56: il primo che passa con margine. Tinta e croma restano quelli
    * del prototipo, cambia solo la luminosità — resta lo stesso ambra, più cupo.
    * Nel tema SCURO l'ambra del prototipo dà 9,75:1 e non è stato toccato. */
-  --adm-amber: oklch(0.56 0.14 62);
-  --adm-ok: oklch(0.54 0.14 158);
+  /* ⚠️ SECONDA CORREZIONE DELL'AMBRA, E LA PRIMA NON ERA SBAGLIATA.
+   * In fase 1 era scesa da L 0,68 a 0,56 perché su pannello BIANCO dava 2,99:1.
+   * Con la fase 4 sono nati i fondi tenui (`--adm-*-soft`), che sono tinti:
+   * sopra quelli lo stesso 0,56 torna a **4,02**, sotto il minimo. Non è che la
+   * prima misura fosse falsa — è che misurava le superfici che c'erano allora.
+   * Misurato adesso contro il fondo PEGGIORE dei cinque (il tenue rosso):
+   *   L 0,56 → 3,94   L 0,52 → **4,64**   L 0,50 → 5,03
+   * Scelto 0,52, il primo che passa ovunque. Stessa cosa per il verde, che
+   * sopra i tenui dava 3,82:
+   *   L 0,54 → 3,82   L 0,50 → 4,46 (ancora sotto)   L 0,48 → **4,84**
+   * Il rosso non è stato toccato: sopra i tenui passa già.
+   * ⚠️ Questi due numeri li tiene fermi `smoke-admin-aree`, che dall'8/8 misura
+   * OGNI testo della console nei due temi — ed è la prova che li ha trovati. */
+  --adm-amber: oklch(0.52 0.14 62);
+  --adm-ok: oklch(0.48 0.14 158);
   --adm-danger: oklch(0.545 0.2 25);
 }
 
@@ -147,6 +184,33 @@
 .adm p {
   margin: 0;
   text-wrap: pretty;
+}
+
+/* ── LA BASE, SCRITTA CON SPECIFICITÀ ZERO ────────────────────────────────────
+ * ⚠️ `:where()` NON È UN VEZZO, ed è la ragione per cui questo blocco può
+ * esistere. Un selettore dentro `:where()` pesa **zero**, quindi qualunque
+ * classe scritta nel JSX (`border-adm-ok-bordo`, `bg-adm-accento`) lo scavalca
+ * senza bisogno di `!important`. Scritto normalmente, `.adm *` peserebbe quanto
+ * una classe di utilità e — arrivando dopo nel foglio finale — vincerebbe su
+ * tutti i bordi colorati appena convertiti, cancellandoli in silenzio.
+ *
+ * Perché serve: Tailwind dà ai bordi un colore predefinito con la sua
+ * preflight, e quel colore viene dal token GLOBALE del sito (`--border`, la
+ * hairline chiara). Dentro una console che può essere scura sarebbe una riga
+ * chiara su fondo scuro. Qui si rimette col token della console: è la stessa
+ * cosa che fa la preflight, ma per questo sottoalbero.
+ *
+ * Idem per i campi: quelli che non hanno un fondo scritto lo prendono dal
+ * browser, cioè bianco — col testo chiaro sopra, nel tema scuro. */
+:where(.adm) :where(*, *::before, *::after) {
+  border-color: var(--adm-border);
+}
+:where(.adm) :where(input, textarea, select) {
+  background-color: var(--adm-surface-2);
+  color: var(--adm-fg);
+}
+:where(.adm) :where(input, textarea)::placeholder {
+  color: var(--adm-muted);
 }
 
 /* ⚠️ I CAMPI RESTANO A 16px, ED È UNA REGRESSIONE CHE HO CAUSATO E MISURATO.
@@ -471,6 +535,13 @@
     height: 100dvh;
     transform: translateX(-102%);
     transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    /* ⚠️ SOPRA LA TENDINA, NON SOTTO. Con lo z-index di riposo (40) il cassetto
+     * finiva DIETRO il velo che apre lui stesso (50): risultato, un cassetto
+     * sfocato e scurito dalla sua stessa tendina. Non si vede leggendo il CSS —
+     * i due numeri stanno in due blocchi lontani — e nessuna prova lo misura,
+     * perche' e' un fatto di come appare. L'ho visto guardando una fotografia.
+     * 60 sta fra la tendina (50) e la palette (70), che deve restare sopra. */
+    z-index: 60;
   }
   .adm-rail-aperta {
     transform: none;

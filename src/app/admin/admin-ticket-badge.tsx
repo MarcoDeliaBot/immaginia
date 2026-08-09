@@ -85,7 +85,7 @@ export const AdminTicketBadge = ({ adminKey }: { adminKey: string }) => {
       data-urgent={urgent ? "true" : "false"}
       title={label}
       className={`ml-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-[13px] font-bold tabular-nums ${
-        urgent ? "bg-red-600 text-white" : "bg-primary text-white"
+        urgent ? "bg-adm-guasto-pieno text-adm-su-accento" : "bg-adm-accento text-adm-su-accento"
       }`}
     >
       {count.open > 99 ? "99+" : count.open}
