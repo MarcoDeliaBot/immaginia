@@ -183,6 +183,7 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
             }`}
           >
             <p
+              data-testid="migrate-verdetto"
               className={`text-[18px] font-bold ${
                 result.ok
                   ? "text-adm-ok"
@@ -191,8 +192,17 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
                   : "text-adm-guasto"
               }`}
             >
+              {/* ⚠️ NON DICE PIÙ «verificate» (9/8). Diceva «N tabelle
+                  verificate» accanto a un elenco che nessuno confronta col
+                  database: è un array scritto a mano che la rotta restituisce
+                  tale e quale. La parola prometteva un controllo che non
+                  avviene — la stessa famiglia di «una verifica che passa per il
+                  motivo sbagliato è peggio di una che manca».
+                  Quello che il verde dice davvero, e che è già molto, è che
+                  `runAdminMigrations()` è arrivata in fondo senza lanciare:
+                  ogni istruzione è stata applicata. Quindi «applicate». */}
               {result.ok
-                ? `Migrazione eseguita · ${result.tables?.length ?? 0} tabelle verificate`
+                ? `Migrazione eseguita · ${result.tables?.length ?? 0} voci applicate`
                 : result.needsKey
                 ? "Serve la chiave"
                 : `Non riuscita: ${result.error ?? "errore sconosciuto"}`}
@@ -214,6 +224,30 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
                   </li>
                 ))}
               </ul>
+            )}
+            {result.ok && (
+              // ⚠️ Serve a leggere il numero. Il 9/8 il pulsante è stato premuto
+              // due volte leggendo «65» tutte e due, e non c'era modo di sapere
+              // se la seconda corsa girava sul codice nuovo: il conto cambia
+              // solo quando cambia l'elenco, e l'elenco vive nel codice
+              // pubblicato. Detto così, il numero diventa una misura di quale
+              // versione è online — che è la domanda vera dopo un rilascio.
+              // ⚠️ MISURATO, NON CALCOLATO. Avevo scritto `adm-fg` con la
+              // motivazione che il grigio secondario, sul fondo verde tenue,
+              // finisse sotto il 4,5:1 — l'avevo calcolato a mano dai valori
+              // oklch. La sonda di `smoke-migrate-contrasto.mjs` dice **5,35**
+              // sul tema scuro e **4,73** sul chiaro: il calcolo era sbagliato
+              // e il commento era falso. Quindi resta `adm-muted`, che per un
+              // testo di servizio sotto un verdetto è anche la scelta giusta,
+              // e i due numeri li sorveglia una prova in tutti e due i temi.
+              <p
+                data-testid="migrate-nota"
+                className="mt-3 text-[14px] leading-6 text-adm-muted"
+              >
+                Sono le voci dichiarate dal codice <b>pubblicato adesso</b>: se il
+                numero non è cambiato dopo un rilascio che aggiungeva qualcosa,
+                stai guardando la versione di prima — aspetta il deploy e ripremi.
+              </p>
             )}
           </div>
         )}

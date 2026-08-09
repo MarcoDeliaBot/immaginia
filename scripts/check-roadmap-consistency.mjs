@@ -2727,6 +2727,41 @@ const testiLegali = read("src/features/legal/legal-testi.ts");
   );
 }
 
+// ── IL PULSANTE DELLA MIGRAZIONE DICE LA VERITA' (9/8) ──────────────────────
+// Il 9/8 Marco ha premuto «Esegui la migrazione» due volte e ha letto «65
+// tabelle verificate» tutte e due, senza nessun modo di sapere se la seconda
+// corsa girava sul codice nuovo. Due difetti in una schermata sola.
+{
+  const mig = read("src/lib/server/admin-migrations.ts");
+  const pannello = read("src/app/admin/admin-migrate-panel.tsx");
+
+  // 1. ⚠️ «VERIFICATE» ERA UNA PAROLA FALSA. L'elenco e' un array scritto a
+  // mano che la rotta restituisce tale e quale: nessuno lo confronta col
+  // database. Il verde dice una cosa vera e piu' modesta — le istruzioni sono
+  // state APPLICATE, perche' `runAdminMigrations()` non ha lanciato.
+  check(
+    !/tabelle verificate/.test(soloCodice(pannello)) &&
+      /voci applicate/.test(pannello),
+    "il pannello della migrazione non promette una verifica che non fa",
+  );
+
+  // 2. LE COLONNE AGGIUNTE A UNA TABELLA CHE ESISTE GIA' SI DICHIARANO.
+  // Senza, il numero non cambia e il pulsante non sa dire se il rilascio nuovo
+  // e' arrivato: la v44 rigira sempre, e aggiunge le colonne in silenzio.
+  const dichiarate = mig.slice(
+    mig.indexOf("export const MIGRATED_TABLES"),
+    mig.indexOf("] as const;", mig.indexOf("export const MIGRATED_TABLES")),
+  );
+  const colonne = [...dichiarate.matchAll(/"consenso_ordine\.(\w+)"/g)].map((m) => m[1]);
+  const senzaAlter = colonne.filter(
+    (c) => !new RegExp(`ADD COLUMN IF NOT EXISTS "${c}"`).test(mig),
+  );
+  check(
+    colonne.length === 2 && senzaAlter.length === 0,
+    `le colonne dichiarate di consenso_ordine hanno il loro ALTER (${colonne.join(" ")}; senza: ${senzaAlter.join(" ") || "nessuna"})`,
+  );
+}
+
 // ── LA CONFERMA PARLA LA LINGUA DEL CLIENTE (9/8) ───────────────────────────
 // ⚠️ Marco ha respinto la prima versione, che era in italiano fisso: «la tua
 // scelta non mi piace». Aveva ragione, e la misura che ha fatto emergere e'

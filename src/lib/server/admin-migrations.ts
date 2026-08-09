@@ -82,6 +82,14 @@ export const MIGRATED_TABLES = [
   "premio_evento",
   "consumo_ai",
   "consenso_ordine",
+  // ⚠️ LE COLONNE SI DICHIARANO, O IL PULSANTE NON SA DIRE SE SONO ARRIVATE.
+  // Aggiunte dentro la v44, che rigira: il numero delle tabelle non cambia, e
+  // il 9/8 Marco ha premuto il pulsante due volte leggendo «65» tutte e due le
+  // volte — senza nessun modo di sapere se la seconda corsa aveva portato le
+  // colonne nuove o se stava guardando il codice di prima. Un elenco che non
+  // cambia quando cambia lo schema non e' un elenco, e' una decorazione.
+  "consenso_ordine.confermaInviata",
+  "consenso_ordine.lingua",
   "ticket.roadmapTitolo",
 ] as const;
 

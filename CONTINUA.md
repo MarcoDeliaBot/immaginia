@@ -24,6 +24,65 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventottesimo blocco) - il riquadro verde era rosa, e diceva «verificate» senza verificare niente
+
+*(Marco ha mandato una schermata: «ho eseguito la migrazione». Nessuna domanda,
+solo la foto. Guardandola per rispondere sono usciti tre difetti, e nessuno dei
+tre era quello che stava chiedendo.)*
+
+### 1. Il numero non poteva rispondergli
+
+Diceva **«65 tabelle verificate»**, uguale alla schermata di due ore prima. Le
+due colonne nuove (`confermaInviata` e `lingua`) le aggiunge la **v44**, che
+rigira sempre: entrano in silenzio, e il conto non cambia. Quindi la schermata
+non poteva dirgli se stava guardando il codice nuovo o quello di prima —
+che era esattamente la sua domanda implicita.
+
+Adesso le colonne sono **dichiarate** (`consenso_ordine.confermaInviata`,
+`consenso_ordine.lingua`, con la convenzione col punto che il file usava gia'
+per `user.createdAt` e `project.stage`): il conto passa a **67**, e sotto
+l'elenco c'e' una riga che spiega che quel numero viene dal **codice pubblicato
+adesso**. Se non cambia dopo un rilascio, stai guardando la versione di prima.
+
+### 2. ⚠️ «Verificate» era una parola falsa
+
+Nessuno confronta quell'elenco col database: e' un array scritto a mano che la
+rotta restituisce tale e quale (`admin.ts:141`). Il verde diceva una cosa che
+non succede. Quello che il verde dice **davvero** e' piu' modesto e vero: che
+`runAdminMigrations()` e' arrivata in fondo senza lanciare, cioe' che ogni
+istruzione e' stata **applicata**. Adesso c'e' scritto «voci applicate», e un
+cancello vieta il ritorno della parola vecchia.
+
+### 3. ⚠️ IL RIQUADRO VERDE ERA ROSA, in tutte e due le sue schermate
+
+E questo era vivo online da giorni. `--adm-ok-soft` mescolava il verde al 14%
+con la superficie **in `oklch`**, e `oklch` interpola la **tinta**: la superficie
+chiara e' `oklch(1 0 0)`, cioe' bianco, che una tinta non ce l'ha e vale 0.
+Verde (tinta 158) mescolato con tinta 0 da' **tinta 22 — rosa**. Misurato
+leggendo il colore reso: `oklch(0.9272 0.0196 22.12)`. Stessa cosa sui riquadri
+d'avviso e d'errore. Corretto con `in oklab`, che mescola in coordinate
+rettangolari e non ha nessuna tinta da interpolare: fondo `rgb(221 235 226)`,
+verde.
+
+⚠️ **Perche' non l'aveva visto nessuno**: il colore si legge come stringa, e la
+stringa sembrava giusta. E' la stessa trappola per cui in questo progetto il
+contrasto si misura dipingendo i pixel.
+
+### La sonda che mi ha smentito due volte
+
+Scrivendo la riga nuova avevo **calcolato a mano** che il grigio secondario, sul
+fondo del riquadro, finisse sotto il 4,5:1 — e avevo cambiato token scrivendolo
+pure in un commento. Misurato: **5,35** sul tema scuro e **4,73** sul chiaro. Il
+calcolo era sbagliato e il commento era falso: rimesso `adm-muted`, che per un
+testo di servizio e' anche la scelta giusta.
+
+⚠️ E la prima stesura della sonda **misurava un'altra cosa**: leggeva i token
+del tema da `/dev/admin-ui`, una pagina che il pannello **non conteneva**.
+Sarebbe rimasta verde con qualunque classe scritta nel componente. Adesso il
+pannello e' montato in quell'anteprima, la prova intercetta la chiamata, preme
+il pulsante e legge i colori dall'**elemento vero** — in tutti e due i temi, con
+i due controlli positivi (bianco su nero = 21,00, `#767676` su bianco = 4,54).
+
 ## 9 agosto 2026 (quarto blocco) - la schermata che decide dove finiscono i dati di tutti, finalmente guardata
 
 Marco: «fai la prova in browser per la schermata di Analytics».
