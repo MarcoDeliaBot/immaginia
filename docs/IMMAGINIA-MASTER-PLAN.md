@@ -1,6 +1,6 @@
 # Immaginia — Master Plan e memoria viva
 
-Aggiornato al 9 agosto 2026  
+Aggiornato al 10 agosto 2026
 Scopo: tenere in un solo posto ciò che è fatto, ciò che manca, i costi realistici e la strada verso un prodotto semplice come Canva ma capace di arrivare alla produzione professionale.
 
 ---
@@ -1462,3 +1462,93 @@ Nel calcolatore sono state aggiunte due schede:
 - **Automazione:** cosa può essere automatizzato, cosa richiede una persona, priorità e regole di sicurezza.
 
 Il “contributo” del foglio non è utile netto: esclude personale, infrastruttura applicativa e database, assistenza, sicurezza, frodi/rimborsi, marketing, consulenze, imposte sul reddito e altri costi di scala.
+
+---
+
+## 24. Aggiornamento 10 agosto 2026 — società estera, costi completi e marketing
+
+### Società estera: obiettivo legittimo, non automatismo
+
+Marco vuole valutare il passaggio a una società estera quando gli incassi di Immaginia saranno importanti. Ha nominato una **LP** o una forma dettata come “LPD”, probabilmente **LTD** o **LLP**. Queste sigle indicano strutture giuridiche differenti e non sono intercambiabili. La forma e il paese non vengono decisi adesso.
+
+Nel modello viene inserito un **segnale per aprire lo studio**, non per trasferire automaticamente l'azienda:
+
+- almeno €20.000 di fatturato lordo mensile;
+- per almeno tre mesi consecutivi;
+- margini e cassa sufficienti a pagare una consulenza fiscale internazionale scritta.
+
+La regola italiana è sostanziale: l'articolo 73 del TUIR considera residenti in Italia le società che, per la maggior parte del periodo d'imposta, hanno in Italia la sede legale, la sede di direzione effettiva oppure la gestione ordinaria principale. La direzione effettiva comprende l'assunzione continua e coordinata delle decisioni strategiche. Fonte ufficiale: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art73=
+
+Quindi costituire una società all'estero mentre Marco continua a dirigere realmente tutto dall'Italia **potrebbe non spostare la residenza fiscale** e potrebbe produrre doppia burocrazia, contestazioni o doppia residenza. Non useremo società fittizie e non costruiremo sistemi per nascondere redditi.
+
+Prima di qualsiasi trasferimento servono:
+
+1. parere scritto di un commercialista italiano esperto di fiscalità internazionale;
+2. parere scritto di un professionista del paese candidato;
+3. confronto fra SRL italiana, LTD/LLP/LP e altre forme realmente applicabili;
+4. calcolo a cinque anni di imposte, contributi, contabilità, banca, amministratori, ufficio, personale e costi di sostanza;
+5. analisi della residenza personale di Marco, della stabile organizzazione e dei trattati contro la doppia imposizione;
+6. analisi IVA per servizi digitali e futura vendita di prodotti fisici.
+
+Una società estera non elimina l'IVA europea. Per molte vendite B2C transfrontaliere l'OSS consente una registrazione, una dichiarazione e un pagamento tramite un unico portale, applicando l'IVA del paese del cliente. Fonte ufficiale UE: https://vat-one-stop-shop.ec.europa.eu/index_en
+
+### Costi iniziali ora inseriti
+
+| Costo una tantum | Budget |
+|---|---:|
+| QNAP TS-664-8G | €890 |
+| 2× HDD NAS da 24 TB | €1.900 |
+| UPS | €250 |
+| cavi e prima configurazione | €100 |
+| studio società estera e consulenza fiscale | €0, preventivo mancante |
+| marchio, privacy, contratti e pratiche | €0, preventivo mancante |
+| **cassa iniziale conosciuta** | **€3.140** |
+
+I due zeri non significano che quelle attività siano gratuite: sono segnaposto visibili. Il totale reale sarà superiore quando arriveranno i preventivi.
+
+### Costi mensili correnti
+
+| Costo mensile | Budget |
+|---|---:|
+| tecnologia base: database, upload e controlli | €85,00 |
+| Claude Max / Claude Code | €244,00 |
+| ChatGPT Pro / piano alto | €200,00 |
+| fibra dedicata Immaginia | €30,00 |
+| corrente NAS, router e UPS | circa €12,25 |
+| pubblicità social, fase beta | €300,00 |
+| influencer, fase beta | €0 |
+| **cassa ricorrente mensile** | **circa €871,25** |
+
+Per Claude viene usata l'indicazione di Marco di €200 più IVA al 22%. Anthropic pubblica un piano Max da 200 dollari al mese; l'importo in euro del foglio resta un budget prudente da sostituire con la fattura reale: https://support.anthropic.com/en/articles/11049762-choosing-a-claude-ai-plan
+
+OpenAI pubblica ChatGPT Pro a 200 dollari al mese. Il foglio usa €200 come budget indicato da Marco e segnala di verificare IVA e cambio sulla fattura: https://openai.com/index/introducing-chatgpt-pro/
+
+QNAP dichiara per il TS-664 circa 44,02 W in funzionamento tipico con i vani pieni. Il foglio usa 60 W medi per includere router, perdite UPS e margine. Con €0,2797/kWh la stima è circa €12,25 al mese. Fonti: https://www.qnap.com/en/product/ts-664/specs/hardware/TS-664-8G.pdf e https://www.arera.it/comunicati-stampa/dettaglio/elettricita-maggior-tutela-27-i-trimestre-2026-clienti-vulnerabili-calo-principali-voci-della-bolletta
+
+Il NAS e gli accessori costano inoltre circa **€87,22 al mese** se il costo iniziale di €3.140 viene distribuito su 36 mesi. Questo è un costo economico, non una nuova bolletta.
+
+Risultati:
+
+- cassa ricorrente in un anno: circa **€10.455**;
+- cassa del primo anno comprendendo l'hardware: circa **€13.595**;
+- costo economico mensile comprendendo l'ammortamento del NAS: circa **€958,47**.
+
+Non sono ancora inclusi stipendio di Marco, assistenza umana, commercialista ordinario, imposte sul reddito, assicurazioni, frodi/rimborsi, stampa e produzione, viaggi o spese di una struttura estera reale.
+
+### Marketing: benzina, ma a fasi
+
+La decisione non è più “niente pubblicità”. La decisione corretta è **pubblicità misurata e progressiva**.
+
+| Fase | Social | Influencer | Condizione |
+|---|---:|---:|---|
+| beta, 0–1.000 utenti | €300/mese | €0 | contenuti e video prodotti internamente |
+| validazione, 1.000–10.000 | €1.000/mese | €500/mese | solo con attivazione, ritorno e conversione dimostrati |
+| crescita, oltre 10.000 | 15–25% dei ricavi | dentro lo stesso budget | aumentare soltanto quando il margine generato supera la spesa |
+
+Studieremo hook, formati, offerte e montaggio dei competitor e li reinterpreteremo con idee nostre. Non copieremo video, marchi, testi o creatività protette.
+
+Con il budget beta attuale, il modello tecnico passa da negativo a positivo fra 5.000 e 10.000 utenti e a 10.000 mostra circa €146 al mese. Se si imposta il budget di validazione da €1.500 al mese, a 10.000 utenti il risultato tecnico diventa circa **−€1.054**, a 15.000 circa **−€502** e a 20.000 circa **+€276**. Il pareggio realistico si sposta quindi fra 15.000 e 20.000 utenti, prima di stipendio, imposte e assistenza.
+
+### Foglio Google
+
+È stata aggiunta la scheda **Costi reali**. Le celle modificabili permettono di cambiare prezzi di NAS, dischi, abbonamenti, fibra, potenza elettrica, pubblicità e influencer. La scheda **Incassi e costi** ora usa automaticamente questi valori.
