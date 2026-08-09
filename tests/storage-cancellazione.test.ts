@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -19,6 +21,26 @@ import test from "node:test";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const leggi = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+
+/** Ogni sorgente sotto `src/`: una scansione che non salta nessuna cartella. */
+const tuttiISorgentiDelRepo = (): { percorso: string; testo: string }[] => {
+  const radice = fileURLToPath(new URL("../src", import.meta.url));
+  const out: { percorso: string; testo: string }[] = [];
+  const scendi = (dir: string) => {
+    for (const voce of readdirSync(dir)) {
+      const pieno = join(dir, voce);
+      if (statSync(pieno).isDirectory()) scendi(pieno);
+      else if (/\.tsx?$/.test(voce)) {
+        out.push({
+          percorso: pieno.slice(radice.length + 1).split("\\").join("/"),
+          testo: readFileSync(pieno, "utf8"),
+        });
+      }
+    }
+  };
+  scendi(radice);
+  return out;
+};
 const senzaCommenti = (s: string) =>
   s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
@@ -404,4 +426,43 @@ test("il ritaglio non ha altre sorgenti di casualita'", () => {
 
 test("la funzione della chiave dichiara che il secondo argomento e' un checksum", () => {
   assert.match(LOGICA, /export const chiaveFitBox = \(userId: string, sha256: string\)/);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CHECKSUM TRONCATO (9/8)
+//
+// La bonifica calcolava lo sha256 e ne teneva i primi 32 caratteri; il
+// salvataggio ne usa 64. Stessa immagine, stessa funzione di chiave, DUE NOMI
+// DIVERSI — quindi un progetto bonificato e poi ritoccato teneva due copie di
+// ogni foto. ⚠️ E le due copie erano invisibili agli strumenti: stanno
+// entrambe in `user_file`, quindi la scansione non le chiama orfane e il
+// pannello scrive «registro e bucket coincidono».
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("nessuno tronca il checksum prima di costruire una chiave", () => {
+  // ⚠️ Scansione dell'albero intero, non del solo file colpevole: il difetto e'
+  // nato perche' la correzione era stata scritta in UNO dei due percorsi.
+  // ⚠️ SOLO nei file che costruiscono una CHIAVE. La prima stesura cercava
+  // qualunque checksum troncato e pescava `lib/ambiente-esecuzione.ts`, che
+  // riduce un nome host a otto caratteri per farne un identificativo: un
+  // troncamento legittimo, che non c'entra niente con lo spazio. Una prova che
+  // urla su codice sano insegna a ignorarla — ed e' il modo in cui muoiono i
+  // controlli.
+  const colpevoli = tuttiISorgentiDelRepo()
+    .filter((f) => /chiave(Asset|Miniatura|Caricamento|FitBox|Generata)\(/.test(f.testo))
+    .filter((f) => /digest\("hex"\)\s*\.?\s*\n?\s*\.slice\(/.test(senzaCommenti(f.testo)))
+    .map((f) => f.percorso);
+  assert.deepEqual(colpevoli, [],
+    `qui il checksum viene troncato: ${colpevoli.join(", ")}`);
+});
+
+test("i due percorsi usano la STESSA funzione per il checksum", () => {
+  // Non «lo stesso numero di caratteri»: la stessa funzione, cosi' non possono
+  // piu' divergere.
+  const sweep = leggi("../src/lib/server/offload-sweep.ts");
+  const progetti = leggi("../src/app/api/[[...route]]/projects.ts");
+  assert.match(sweep, /chiaveAsset\(riga\.id, sha256Di\(bytes\), ext\)/);
+  assert.match(progetti, /chiaveAsset\(id, sha256Di\(bytes\), ext\)/);
+  assert.doesNotMatch(senzaCommenti(sweep), /createHash/,
+    "la bonifica calcola il checksum per conto suo invece di usare la funzione comune");
 });

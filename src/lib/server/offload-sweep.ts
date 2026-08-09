@@ -25,7 +25,6 @@
 // `scrivi: false` legge, calcola e non tocca niente. Riscrivere il JSON dei
 // progetti di qualcuno si guarda prima di farlo.
 // ─────────────────────────────────────────────────────────────────────────────
-import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
@@ -35,7 +34,7 @@ import { rowsOf } from "@/lib/server/sql-rows";
 import { spazioDelPiano } from "@/features/storage/quota";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { chiaveAsset } from "@/features/storage/prenotazione-logica";
-import { scriviConTetto } from "@/lib/server/storage-guard";
+import { scriviConTetto, sha256Di } from "@/lib/server/storage-guard";
 
 export interface SweepReport {
   /** Quanti progetti contengono ancora immagini in linea. */
@@ -143,8 +142,22 @@ export const runOffloadSweep = async ({
       // Il nome deriva dal CONTENUTO, come al salvataggio: la stessa foto in
       // venti pagine diventa un file solo, e rilanciare la bonifica non duplica
       // niente — è ripetibile senza danni.
-      const impronta = createHash("sha256").update(bytes).digest("hex").slice(0, 32);
-      const key = chiaveAsset(riga.id, impronta, ext);
+      // ⚠️ IL CHECKSUM INTERO, E DALLA STESSA FUNZIONE DEL SALVATAGGIO (9/8).
+      //
+      // Qui c'era `createHash("sha256")…slice(0, 32)`: i primi 32 caratteri.
+      // Il salvataggio (`projects.ts`) usa `sha256Di(bytes)`, che sono 64.
+      // Stessa immagine, stessa funzione di chiave, **due nomi diversi** —
+      // quindi un progetto bonificato e poi ritoccato dall'utente teneva DUE
+      // COPIE di ogni foto.
+      //
+      // ⚠️ E le due copie erano **invisibili agli strumenti**: stanno tutte e
+      // due in `user_file`, quindi la scansione non le chiama orfane e il
+      // pannello scrive «registro e bucket coincidono». Un difetto che
+      // raddoppia lo spazio e supera il controllo che dovrebbe trovarlo.
+      //
+      // La correzione non e' «allungare la fetta»: e' **usare la stessa
+      // funzione**, cosi' i due percorsi non possono piu' divergere.
+      const key = chiaveAsset(riga.id, sha256Di(bytes), ext);
       if (!scrivi) {
         // A vuoto si simula il link, per misurare il peso finale senza caricare.
         mappa[dataUrl] = `${storage.publicUrl(key)}`;

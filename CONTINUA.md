@@ -24,6 +24,48 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantesimo blocco) - lo stesso file salvato due volte con due nomi
+
+Marco: «se non e' stata fatta fai la 7… prima di procedere, fai una verifica se
+non e' stata gia' fatta da qualcun altro». **Non era stata fatta**: verificato
+prima di toccare niente, e l'ultimo commit su quel file era **mio**.
+
+### Il difetto
+
+`offload-sweep.ts` calcolava lo sha256 e ne teneva i **primi 32 caratteri**.
+`projects.ts` usa il checksum **intero**, 64. Stessa immagine, stessa funzione
+di chiave, **due nomi diversi** — quindi un progetto bonificato e poi ritoccato
+dall'utente teneva **due copie di ogni foto**.
+
+⚠️ E le due copie erano **invisibili agli strumenti**: stanno entrambe in
+`user_file`, quindi la scansione non le chiama orfane e il pannello scrive
+«registro e bucket coincidono». Un difetto che raddoppia lo spazio **e supera
+il controllo che dovrebbe trovarlo**.
+
+⚠️ Il commit che l'ha lasciato li' e' quello con cui l'8/8 ho ricablato la
+bonifica sul tetto: ci sono passato sopra e non l'ho visto.
+
+### La correzione non e' «allungare la fetta»
+
+E' **usare la stessa funzione**. Adesso tutti e due i percorsi chiamano
+`sha256Di`, quindi non possono piu' divergere — e una scansione dell'albero
+intero verifica che nessuno tronchi un checksum prima di costruire una chiave.
+
+⚠️ **La prima stesura di quella scansione urlava su codice sano**: pescava
+`lib/ambiente-esecuzione.ts`, che riduce un nome host a otto caratteri per
+farne un identificativo. Un troncamento legittimo, che con lo spazio non
+c'entra niente. L'ho ristretta ai soli file che costruiscono una chiave: una
+prova che urla su codice sano insegna a ignorarla, ed e' cosi' che muoiono i
+controlli.
+
+⚠️ **Le copie gia' create restano.** La bonifica potrebbe non essere mai stata
+lanciata in scrittura — in quel caso non ce n'e' nessuna — ma non posso
+verificarlo da qui.
+
+**Verifiche**: typecheck pulito · 2.397 unitari verdi (2 nuovi) · build 0 ·
+cancello roadmap verde. Controllo positivo: rimettendo il troncamento, due
+prove diventano rosse.
+
 ## 9 agosto 2026 (trentanovesimo blocco) - una foto non si deforma più per sbaglio, e il tetto è sceso invece di salire
 
 Marco, con lo scatto dell'editor: «*se vado sui pallini bianchi centrali,
