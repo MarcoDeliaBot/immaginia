@@ -24,6 +24,116 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantottesimo blocco) - le canzoni si fanno gratis, e la spesa non si può accendere da sola
+
+Marco: «*Trovami tutte le API gratuite o che costano pochissimo, meglio
+gratuite, per fare la prova del fuoco o comunque per metterlo dentro immaginia.
+**Io non devo spendere un centesimo di più**.*»
+
+### Cosa c'era prima
+
+Il blocco L10 aveva scelto **ACE-Step** e costruito tutto il giro — quota,
+pulsante, traccia audio nello Studio Video — ma la generazione passava da
+**Replicate**, a 0,021 $ a canzone, e la chiave non è mai stata messa. Quindi:
+codice completo, e **nessuna canzone mai generata davvero**. Alla domanda «per
+la musica hai finito tutto?» la risposta era stata **NO**, esattamente per
+questo.
+
+### La cosa che non avevo guardato
+
+Lo stesso modello gira sullo **Space ufficiale di ACE-Step su Hugging Face**,
+che espone un'API Gradio pubblica. Ed è la stessa forma che questo progetto usa
+**da mesi** per le immagini: `fluxViaSpace` in `api/ai.ts` chiama uno Space con
+un token gratuito quando i crediti a pagamento finiscono. Il motore gratuito
+era già in casa, applicato a un'altra cosa.
+
+### Misurato, non letto
+
+`GET /gradio_api/info` sullo Space dice che l'endpoint di generazione è
+`/__call__` e vuole **ventidue argomenti posizionali**. Poi ho chiamato davvero,
+**senza nessuna chiave**:
+
+| | canzone da 20s | canzone da 120s |
+|---|---|---|
+| dall'inizio alla fine | **16,1 s** | 23 s |
+| GPU dichiarata dallo Space | **6,12 s** | 13,47 s |
+| file scaricato | **783 KB**, intestazione `ID3` | — |
+| costo | **0** | **0** |
+
+I 23 secondi della canzone più lunga stanno comodi dentro il `maxDuration = 60`
+della rotta — che era la cosa da verificare prima di promettere due minuti di
+musica, perché oltre quel limite Vercel taglia la funzione a metà e chi ha
+premuto vede cadere la connessione senza sapere se gliela abbiamo contata.
+
+### ⚠️ Il gratuito è primo, e il pagamento non si accende da sé
+
+`ordineFornitori` (in `features/musica/motore.ts`, pura e provata) mette
+**sempre** il gratuito davanti. Il punto meno ovvio è il secondo: avere
+`REPLICATE_API_TOKEN` fra le variabili **non basta** ad autorizzare la spesa.
+Se bastasse, il giorno in cui quella chiave viene messa per un'altra funzione —
+la rimozione dello sfondo la usa già — una giornata storta dello Space
+comincerebbe a produrre fatture senza che nessuno l'abbia deciso. Serve
+`MUSICA_PAGA` scritta apposta: è la differenza fra «può spendere» e «qualcuno
+ha deciso che spenda».
+
+È la stessa forma di `ASSISTENTE_RIPIEGO_GRATUITO`, con i versi scambiati: là si
+accende a mano il ripiego gratuito, qui quello a pagamento. In tutti e due i
+casi ciò che costa non parte di nascosto.
+
+### ⚠️ I ventidue argomenti sono il punto fragile, e hanno la loro prova
+
+Gradio non guarda i nomi: guarda le **posizioni**. Un valore infilato una
+casella più in là non produce un errore — produce una canzone che dura dieci
+secondi invece di sessanta, o che ignora la descrizione. È la famiglia di
+difetto che passa `tsc`, passa la revisione, e si scopre da un cliente. Per
+questo i ventidue valori stanno in `corpoSpazio` con l'indice scritto accanto, e
+una prova unitaria li inchioda uno per uno.
+
+Stessa cosa per la risposta: Gradio non torna un JSON, torna un flusso di righe
+`event:`/`data:`, e quella buona è **l'ultima**. Le righe prima sono
+l'avanzamento in coda, e leggerne una a caso significa scambiare «sto ancora
+lavorando» per una canzone. `urlDaSse` legge a ritroso, e la prova usa il flusso
+**vero** ripreso dalla chiamata riuscita.
+
+### ⚠️ Le unitarie non parlano con Hugging Face
+
+Le sedici prove pure passerebbero tutte con lo Space spento, con l'indirizzo
+cambiato, o con un modello che ha smesso di accettare quella firma. È la
+famiglia di verde-che-mente già pagata su questo progetto.
+
+Quindi c'è **`scripts/sonda-musica-gratis.ts`**, che chiama davvero, scarica
+davvero, e guarda i byte — importando le funzioni **dal file vero**, non da una
+copia che continuerebbe a funzionare mentre `motore.ts` cambia. Il suo controllo
+positivo è l'intestazione **`ID3`** nei primi tre byte: una pagina d'errore
+comincia con `<` e verrebbe scartata. Senza quel confronto, «ho scaricato 4 KB»
+sarebbe passato per una canzone.
+
+Non gira nei controlli automatici, ed è voluto: consuma la quota gratuita di GPU
+e dipende da un servizio di terzi, quindi un suo rosso direbbe «Hugging Face ha
+una brutta giornata», non «la consegna è difettosa». Fermare una consegna per
+quello sarebbe un cancello che mente.
+
+### E i due vicoli ciechi restano due
+
+Se lo Space chiedesse di identificarsi (401/403) e non ci fosse nessun token, la
+risposta è **«non configurato»**, non «errore»: si mette un `HF_TOKEN` gratuito,
+non si va a cercare un difetto nel codice. Sono due cose diverse e portano a due
+azioni diverse.
+
+### Verifica
+
+`npx tsc --noEmit` pulito · `npm run lint` 0 · **2372/2372** unitarie verdi (16
+nuove) · `npm run build` ok · `test:env` 5/5 · `test:budgets` ok · sonda dal
+vivo: **tutti i controlli passati, canzone vera, zero centesimi**.
+
+### Cosa resta
+
+Il token di Hugging Face è **facoltativo**: senza, la quota di GPU è legata
+all'indirizzo di rete invece che all'account, quindi la si divide con chiunque
+esca dallo stesso indirizzo. Su Vercel conviene metterlo — è gratuito e ci
+mette trenta secondi — ma niente aspetta lui.
+
+
 ## 9 agosto 2026 (quarantasettesimo blocco) - la barra segue la persona, e la landing smette di tenere prezzi in cantina
 
 *(Marco: «fai le prime due voci: account e sezione prezzi home». Erano due

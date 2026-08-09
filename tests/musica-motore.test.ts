@@ -6,10 +6,14 @@ import {
   DURATA_MIN,
   DURATA_PREDEFINITA,
   MOTORE,
+  SPAZIO_GRATUITO,
   canzoniDelPiano,
+  corpoSpazio,
   descrizioneValida,
   durataValida,
+  ordineFornitori,
   statoCanzoni,
+  urlDaSse,
   byteDaDataUrl,
   nomeCanzone,
 } from "../src/features/musica/motore";
@@ -133,6 +137,103 @@ test("una stringa storta non rompe la pagina che ha appena ricevuto una canzone"
 test("il tipo si legge dal data URL, e se manca si ripiega su un audio", () => {
   assert.equal(byteDaDataUrl("data:audio/wav;base64,SUQz")?.tipo, "audio/wav");
   assert.equal(byteDaDataUrl("data:;base64,SUQz")?.tipo, "audio/mpeg");
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA STRADA GRATUITA (9/8) — «io non devo spendere un centesimo di più»
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("⚠️ il gratuito è SEMPRE primo, e il pagamento non si accende da sé", () => {
+  // È la richiesta di Marco tradotta in codice. Le tre righe che contano:
+  // senza niente si va gratis; **avere la chiave a pagamento non basta**; e
+  // solo l'interruttore acceso a mano autorizza la spesa — come secondo.
+  assert.deepEqual(ordineFornitori({}), ["gratuito"]);
+  assert.deepEqual(ordineFornitori({ REPLICATE_API_TOKEN: "r8_x" }), ["gratuito"]);
+  assert.deepEqual(ordineFornitori({ REPLICATE_API_TOKEN: "r8_x", MUSICA_PAGA: "1" }), [
+    "gratuito",
+    "replicate",
+  ]);
+  // L'interruttore senza la chiave non inventa un fornitore che non c'è.
+  assert.deepEqual(ordineFornitori({ MUSICA_PAGA: "1" }), ["gratuito"]);
+  // E una parola qualsiasi non vale per «sì»: si accende con intenzione.
+  for (const forse of ["0", "no", "", "false", "boh"]) {
+    assert.deepEqual(
+      ordineFornitori({ REPLICATE_API_TOKEN: "r8_x", MUSICA_PAGA: forse }),
+      ["gratuito"],
+      forse,
+    );
+  }
+});
+
+test("⚠️ i ventidue argomenti dello Space stanno nell'ordine giusto", () => {
+  // GRADIO GUARDA LE POSIZIONI, NON I NOMI. Un valore infilato una casella più
+  // in là non produce un errore: produce una canzone che dura dieci secondi
+  // invece di sessanta, o che ignora la descrizione. Questa prova è l'unica
+  // cosa che sta fra quel difetto e un cliente. Nomi e valori letti il 9/8 da
+  // `GET /gradio_api/info` dello Space, non dedotti.
+  const { data } = corpoSpazio("chitarra acustica, calma", 45);
+  assert.equal(data.length, 22, "lo Space ne vuole esattamente ventidue");
+  assert.equal(data[0], 45, "0 = audio_duration");
+  assert.equal(data[1], "chitarra acustica, calma", "1 = prompt");
+  assert.equal(data[2], "[inst]", "2 = lyrics, strumentale");
+  assert.equal(data[3], 60, "3 = infer_step");
+  assert.equal(data[4], 15, "4 = guidance_scale");
+  assert.equal(data[5], "euler", "5 = scheduler_type");
+  assert.equal(data[6], "apg", "6 = cfg_type");
+  assert.equal(data[8], null, "8 = manual_seeds: a caso, mai fisso");
+  assert.equal(data[18], false, "18 = audio2audio_enable");
+  assert.equal(data[21], "none", "21 = lora_name_or_path");
+});
+
+// Il flusso vero dello Space, ripreso dalla chiamata riuscita del 9/8: prima
+// una riga di avanzamento, poi il risultato. Accorciato nei percorsi, non
+// nella forma.
+const SSE_VERO = `event: generating
+data: {"msg": "process_generating"}
+
+event: complete
+data: [{"path": "/tmp/gradio/8c29f5/output_0.mp3", "url": "${SPAZIO_GRATUITO}/gradio_api/file=/tmp/gradio/8c29f5/output_0.mp3", "orig_name": "output_0.mp3", "meta": {"_type": "gradio.FileData"}}, {"task": "text2music", "audio_duration": 20}]
+
+`;
+
+test("⚠️ dal flusso a eventi si legge l'ULTIMA riga, non la prima", () => {
+  // Le righe prima del risultato dicono «sto ancora lavorando». Leggerne una a
+  // caso vuol dire scambiare un avanzamento per una canzone.
+  assert.equal(
+    urlDaSse(SSE_VERO),
+    `${SPAZIO_GRATUITO}/gradio_api/file=/tmp/gradio/8c29f5/output_0.mp3`,
+  );
+});
+
+test("se lo Space dà solo il percorso interno, l'indirizzo si ricompone", () => {
+  const solo = `event: complete\ndata: [{"path": "/tmp/gradio/ab/x.mp3"}]\n`;
+  assert.equal(urlDaSse(solo), `${SPAZIO_GRATUITO}/gradio_api/file=/tmp/gradio/ab/x.mp3`);
+});
+
+test("una risposta storta dello Space torna `null`, non solleva", () => {
+  // Un fornitore che risponde male deve produrre un rifiuto che si spiega, non
+  // una rotta caduta: la quota è già stata controllata, e a valle c'è qualcuno
+  // che ha premuto un pulsante.
+  for (const brutta of [
+    "",
+    null,
+    42,
+    "event: heartbeat\n",
+    'data: {"msg": "process_starts"}\n', // solo avanzamento, nessun file
+    "data: [{}]\n", // oggetto senza url né path
+    "data: [[]]\n",
+    "data: non-json\n",
+    'data: [{"url": ""}]\n', // url vuoto: vale come assente
+  ]) {
+    assert.equal(urlDaSse(brutta), null, JSON.stringify(brutta));
+  }
+});
+
+test("lo Space gratuito è lo stesso modello, non un cugino", () => {
+  // Se un domani qualcuno cambiasse Space, cambierebbero anche licenza e
+  // qualità senza che nessuno se ne accorga: qui si dichiara chi è.
+  assert.ok(SPAZIO_GRATUITO.startsWith("https://"));
+  assert.ok(/ace-step/.test(SPAZIO_GRATUITO));
 });
 
 test("il nome del file esce da quello che la persona ha scritto", () => {

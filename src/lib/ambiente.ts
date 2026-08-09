@@ -258,6 +258,13 @@ export const AMBIENTE: VoceAmbiente[] = [
   { nome: "HUGGINGFACE_API_KEY", classe: "funzione", area: "AI", senza: "i modelli ospitati da Hugging Face", schema: testo },
   { nome: "HF_TOKEN", classe: "funzione", area: "AI", senza: "lo scaricamento dei modelli con quota più alta", schema: testo },
   { nome: "HF_INPAINT_URL", classe: "funzione", area: "AI", senza: "il riempimento generativo usa il ripiego locale", schema: url },
+  // ⚠️ Acceso a mano, e solo a mano (voce 65, 9/8). Le canzoni si fanno
+  // GRATIS sullo Space di ACE-Step; questa autorizza il fornitore a pagamento
+  // come secondo tentativo, a due centesimi a canzone. Avere
+  // `REPLICATE_API_TOKEN` non basta: quella chiave serve già ad altro, e una
+  // giornata storta dello Space non deve poter aprire una spesa che nessuno ha
+  // deciso. Marco, il 9/8: «io non devo spendere un centesimo di più».
+  { nome: "MUSICA_PAGA", classe: "funzione", area: "AI", senza: "le canzoni si fanno solo con lo Space gratuito: nessuna spesa possibile", schema: testo },
   { nome: "NEXT_PUBLIC_UNSPLASH_ACCESS_KEY", classe: "funzione", area: "foto di repertorio", senza: "la ricerca foto perde Unsplash", schema: testo },
   { nome: "PEXELS_API_KEY", classe: "funzione", area: "foto di repertorio", senza: "la ricerca foto perde Pexels", schema: testo },
   { nome: "PIXABAY_API_KEY", classe: "funzione", area: "foto di repertorio", senza: "la ricerca foto perde Pixabay", schema: testo },

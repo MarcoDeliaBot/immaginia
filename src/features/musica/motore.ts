@@ -31,6 +31,21 @@
 // scelto, con licenza verificata e costo per canzone misurato — **o la riga
 // sparisce dal listino**». Qui la scelta è la prima, e i tre numeri sopra sono
 // esattamente ciò che la autorizza.
+//
+// ── E POI LA STESSA COSA, GRATIS (9/8, misurato) ──
+// Marco: «*io non devo spendere un centesimo di più*». Lo stesso modello gira
+// sullo **Space ufficiale di ACE-Step** su Hugging Face, che espone un'API
+// Gradio pubblica — la stessa forma che questo progetto già usa per le immagini
+// (`fluxViaSpace` in `api/ai.ts`). Provato davvero il 9/8, **senza nessuna
+// chiave**: una canzone di 20 secondi consegnata in **8,8 secondi** totali,
+// **783 KB** di MP3 vero (intestazione `ID3`), e lo Space stesso ha dichiarato
+// **5,75 secondi di GPU** (0,26 preparazione + 4,46 diffusione + 1,04 audio).
+//
+// Quindi il fornitore a pagamento **non è più la strada principale: è il
+// ripiego**, e per giunta un ripiego che resta spento finché qualcuno non lo
+// accende a mano (vedi `ordineFornitori`). Non è prudenza: è che «gratis primo»
+// scritto nell'ordine dei tentativi è l'unico modo di far rispettare quella
+// frase dal codice invece che dalle intenzioni.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { QUOTE } from "@/features/prezzi/listino";
@@ -176,6 +191,122 @@ export const byteDaDataUrl = (
   } catch {
     return null;
   }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA STRADA GRATUITA — lo Space ufficiale di ACE-Step (9/8)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Lo Space ufficiale del modello. Stesso modello, stessa licenza, zero costo. */
+export const SPAZIO_GRATUITO = "https://ace-step-ace-step.hf.space";
+
+/**
+ * I ventidue argomenti di `/__call__`, **in ordine**.
+ *
+ * ⚠️ QUESTA È UNA LISTA POSIZIONALE, ED È IL PUNTO PIÙ FRAGILE DELL'INTERA
+ * VOCE. Gradio non guarda i nomi: guarda le posizioni. Infilare un valore in
+ * più al posto sbagliato non produce un errore — produce una canzone che dura
+ * dieci secondi invece di sessanta, o che ignora la descrizione. È esattamente
+ * la famiglia di difetto che passa `tsc`, passa la revisione, e si scopre da un
+ * cliente. Per questo i valori stanno qui, con l'indice scritto accanto, e una
+ * prova unitaria li inchioda uno per uno.
+ *
+ * I ventidue nomi e i loro valori predefiniti sono stati letti il 9/8 da
+ * `GET /gradio_api/info` dello Space, non dedotti.
+ */
+export const corpoSpazio = (
+  descrizione: string,
+  secondi: number,
+): { data: unknown[] } => ({
+  data: [
+    secondi, //  0 audio_duration
+    descrizione, //  1 prompt — i «tag»: strumenti, genere, ritmo
+    "[inst]", //  2 lyrics — strumentale: le parole non le vendiamo
+    60, //  3 infer_step — il valore dello Space stesso
+    15, //  4 guidance_scale
+    "euler", //  5 scheduler_type
+    "apg", //  6 cfg_type
+    10, //  7 omega_scale
+    null, //  8 manual_seeds — a caso: due richieste uguali non danno la stessa canzone
+    0.5, //  9 guidance_interval
+    0, // 10 guidance_interval_decay
+    3, // 11 min_guidance_scale
+    true, // 12 use_erg_tag
+    false, // 13 use_erg_lyric
+    true, // 14 use_erg_diffusion
+    null, // 15 oss_steps
+    0, // 16 guidance_scale_text
+    0, // 17 guidance_scale_lyric
+    false, // 18 audio2audio_enable
+    0.5, // 19 ref_audio_strength
+    null, // 20 ref_audio_input
+    "none", // 21 lora_name_or_path
+  ],
+});
+
+/**
+ * L'URL del file dentro la risposta a eventi dello Space.
+ *
+ * Gradio non risponde con un JSON: risponde con un flusso di righe `event:` e
+ * `data:`, e quella buona è **l'ultima**. Le righe prima sono l'avanzamento in
+ * coda, e leggerne una a caso significa leggere «sto ancora lavorando» come se
+ * fosse un risultato.
+ *
+ * Torna `null` invece di sollevare: un fornitore che risponde storto deve
+ * produrre un ripiego, non una rotta caduta.
+ */
+export const urlDaSse = (testo: unknown, base = SPAZIO_GRATUITO): string | null => {
+  if (typeof testo !== "string") return null;
+  const righe = testo
+    .split("\n")
+    .filter((r) => r.startsWith("data:"))
+    .map((r) => r.slice(5).trim());
+  for (let i = righe.length - 1; i >= 0; i--) {
+    try {
+      const p: unknown = JSON.parse(righe[i]);
+      const file = Array.isArray(p) ? (p[0] as { url?: unknown; path?: unknown }) : null;
+      if (!file) continue;
+      if (typeof file.url === "string" && file.url) return file.url;
+      // Gli Space più vecchi danno solo il percorso interno: si ricompone.
+      if (typeof file.path === "string" && file.path) {
+        return `${base}/gradio_api/file=${file.path}`;
+      }
+    } catch {
+      /* riga di avanzamento, non JSON: si continua a ritroso */
+    }
+  }
+  return null;
+};
+
+/** Chi prova a fare la canzone, e in che ordine. */
+export type Fornitore = "gratuito" | "replicate";
+
+/**
+ * ⚠️ **IL GRATUITO È SEMPRE PRIMO, E IL PAGAMENTO NON SI ACCENDE DA SÉ.**
+ *
+ * Marco, il 9/8: «*io non devo spendere un centesimo di più*». Una regola così
+ * non si rispetta con l'attenzione, si rispetta con l'ordine dei tentativi —
+ * e con un interruttore che deve essere acceso **a mano**.
+ *
+ * Il punto sottile è il secondo: avere `REPLICATE_API_TOKEN` fra le variabili
+ * **non basta** ad autorizzare la spesa. Se bastasse, il giorno in cui quella
+ * chiave viene messa per un'altra funzione (la rimozione dello sfondo la usa
+ * già) una giornata storta dello Space gratuito comincerebbe a produrre
+ * fatture senza che nessuno l'abbia deciso. Serve `MUSICA_PAGA` scritta
+ * apposta: è la differenza fra «può spendere» e «qualcuno ha deciso che spenda».
+ *
+ * È la stessa forma di `ASSISTENTE_RIPIEGO_GRATUITO`, con i versi scambiati:
+ * là si accende a mano il ripiego gratuito, qui si accende a mano quello a
+ * pagamento. In tutti e due i casi ciò che costa non parte di nascosto.
+ */
+export const ordineFornitori = (env: {
+  REPLICATE_API_TOKEN?: string;
+  MUSICA_PAGA?: string;
+}): Fornitore[] => {
+  const paga = ["1", "true", "si", "sì", "yes"].includes(
+    String(env.MUSICA_PAGA ?? "").trim().toLowerCase(),
+  );
+  return paga && env.REPLICATE_API_TOKEN ? ["gratuito", "replicate"] : ["gratuito"];
 };
 
 /** Il nome del file, ricavato da quello che la persona ha scritto. */
