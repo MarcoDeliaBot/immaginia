@@ -1,3 +1,5 @@
+import type { DatiConferma } from "@/features/legal/conferma-ordine";
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Invio email transazionali — SMTP DI CASA come prima scelta (Marco 18/7:
 // "il mail server lo abbiamo in casa" → RESEND non serve più).
@@ -12,11 +14,31 @@
 // la volontà più recente e deve vincere su ciò che è rimasto su Vercel.
 // L'ambiente resta la via di bootstrap, così il recupero password funziona
 // anche su un database appena creato.
+// ─────────────────────────────────────────────────────────────────────────────
+// GLI ALLEGATI (9/8) — servono a una mail sola, e per obbligo di legge
+//
+// Li usa solo la conferma d'ordine, che deve portarsi dietro i Termini invece di
+// collegarli: un collegamento non è un supporto durevole (Corte di giustizia,
+// caso Content Services C-49/11), e senza il testo allegato non si potrebbe
+// dimostrare quale contratto era applicabile il giorno dell'acquisto.
+//
+// ⚠️ Il parametro è FACOLTATIVO apposta. Passandolo, nodemailer costruisce un
+// messaggio a più parti con i suoi confini MIME; non passandolo, il messaggio
+// resta esattamente quello di prima. Le altre otto email non cambiano di un
+// byte — e `tests/ticket-avviso.test.ts`, che legge il corpo grezzo dal socket,
+// continua a leggere quello che leggeva.
+// ─────────────────────────────────────────────────────────────────────────────
+export interface Allegato {
+  nomeFile: string;
+  testo: string;
+}
+
 async function sendViaSmtp(
   to: string,
   fallbackFrom: string,
   subject: string,
   html: string,
+  allegati?: Allegato[],
 ): Promise<boolean> {
   try {
     const { loadSmtpConfig } = await import("@/lib/server/smtp-store");
@@ -40,6 +62,15 @@ async function sendViaSmtp(
       to,
       subject,
       html,
+      ...(allegati?.length
+        ? {
+            attachments: allegati.map((a) => ({
+              filename: a.nomeFile,
+              content: a.testo,
+              contentType: "text/plain; charset=utf-8",
+            })),
+          }
+        : {}),
     });
     return true;
   } catch {
@@ -52,6 +83,7 @@ async function sendViaResend(
   from: string,
   subject: string,
   html: string,
+  allegati?: Allegato[],
 ): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
@@ -62,7 +94,24 @@ async function sendViaResend(
         Authorization: `Bearer ${key}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ from, to, subject, html }),
+      body: JSON.stringify({
+        from,
+        to,
+        subject,
+        html,
+        // Resend vuole il contenuto in base64. Se la riserva partisse senza
+        // l'allegato, la conferma d'ordine arriverebbe SENZA i Termini: cioè
+        // formalmente spedita e sostanzialmente incompleta, che è il caso
+        // peggiore — nessun errore da nessuna parte.
+        ...(allegati?.length
+          ? {
+              attachments: allegati.map((a) => ({
+                filename: a.nomeFile,
+                content: Buffer.from(a.testo, "utf8").toString("base64"),
+              })),
+            }
+          : {}),
+      }),
     });
     return r.ok;
   } catch {
@@ -388,5 +437,56 @@ export async function sendCardEmail(opts: {
   return (
     (await sendViaSmtp(opts.to, sender, subject, html)) ||
     (await sendViaResend(opts.to, sender, subject, html))
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA CONFERMA D'ORDINE (9/8) — l'unica email di questo file che è un DOCUMENTO
+//
+// Le altre otto avvisano: se non arrivano si perde una notifica. Questa è la
+// prova di un contratto, e se non arriva l'art. 57 comma 4 del Codice del
+// Consumo azzera quello che possiamo trattenere in caso di recesso, mentre
+// l'art. 53 porta il termine per recedere a dodici mesi. Tutto quello che c'è
+// dentro sta in `features/legal/conferma-ordine.ts`, che è puro e ha le sue
+// prove voce per voce; qui resta solo il trasporto.
+//
+// ⚠️ Ed è l'unica che porta un ALLEGATO: i Termini nella versione accettata.
+// Il perché sta nel commento sopra `allegatoTermini`.
+//
+// ⚠️ **È SCRITTA IN ITALIANO, come le altre otto, ed è una scelta da rivedere il
+// giorno in cui si venderà davvero fuori Italia.** Non c'è nessun posto da cui
+// prendere la lingua del cliente — la tabella `user` non ha una colonna lingua e
+// nessuna funzione di posta accetta un locale — e i Termini stessi esistono solo
+// in italiano e inglese, con l'italiano autoritativo. Inventarne una traduzione
+// non riletta da nessuno, dentro l'unico documento contrattuale che mandiamo,
+// sarebbe peggio del problema che risolve. Ma va detto invece che lasciato
+// implicito: questa è la prima email da tradurre, non l'ultima.
+//
+// ── ⚠️ IL MOMENTO IN CUI PARTE ──
+// L'art. 51 comma 7 dice «al più tardi prima che l'esecuzione del servizio abbia
+// inizio». Chi la chiama la manda **subito dopo** aver registrato l'abbonamento,
+// non prima, e la ragione è concreta: mandarla prima vorrebbe dire che un guasto
+// del server di posta blocca l'attivazione di chi ha già pagato. Fra «il cliente
+// riceve la conferma qualche centesimo di secondo dopo che la riga esiste» e «il
+// cliente paga e non entra finché la posta non riparte», la prima è l'unica che
+// non danneggia nessuno — e in quel frattempo il cliente è ancora sulla pagina
+// di Stripe, quindi il servizio non ha davvero avuto inizio.
+// ─────────────────────────────────────────────────────────────────────────────
+export async function sendOrderConfirmationEmail(
+  to: string,
+  dati: DatiConferma,
+): Promise<boolean> {
+  const from = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+  // Caricato al bisogno: si porta dietro il testo integrale dei due documenti
+  // legali, e non c'è ragione che il recupero della password lo tenga in
+  // memoria. È lo stesso criterio con cui il webhook importa i suoi pezzi.
+  const { costruisciConfermaOrdine } = await import(
+    "@/features/legal/conferma-ordine"
+  );
+  const { oggetto, html, allegato } = costruisciConfermaOrdine(dati);
+  const allegati = [allegato];
+  return (
+    (await sendViaSmtp(to, from, oggetto, html, allegati)) ||
+    (await sendViaResend(to, from, oggetto, html, allegati))
   );
 }

@@ -484,6 +484,101 @@ const app = new Hono()
           const { segnaPagato } = await import("@/lib/server/premi");
           await segnaPagato(session.metadata.userId);
         } catch {}
+
+        // ── LA CONFERMA D'ORDINE (9/8) ───────────────────────────────────────
+        // È un obbligo dell'art. 51 comma 7 del Codice del Consumo, e va
+        // adempiuto **al più tardi prima che l'esecuzione del servizio abbia
+        // inizio**: siccome l'abbonamento si accende con l'INSERT qui sopra,
+        // questo è il momento.
+        //
+        // ⚠️ IN UN `try` SUO, E QUI LA RAGIONE È PIÙ FORTE CHE ALTROVE. Per il
+        // posto promo e per il premio il commento dice «un pagamento incassato
+        // non si perde per un premio». Per l'email il rischio non è perdere il
+        // pagamento: è **duplicarlo**. Un'eccezione qui salirebbe al `catch`
+        // grande in fondo, che risponde 503 dopo aver liberato la prenotazione
+        // dell'evento — e il ritentativo di Stripe, non trovando più la
+        // serratura, rifarebbe l'INSERT in `subscription`. Cioè due righe per
+        // lo stesso abbonamento, in una tabella che è quella contata per i 500
+        // posti promozionali. Un errore di posta diventerebbe un posto a 5,90
+        // rubato a qualcun altro.
+        //
+        // ⚠️ E si manda una volta sola. La deduplica degli eventi protegge dalla
+        // riconsegna, non da un fallimento a metà: se il ramo cadesse dopo
+        // l'invio, il ritentativo rispedirebbe la conferma. Il segno in
+        // `consenso_ordine` chiude quella finestra e, soprattutto, rende
+        // interrogabile «a chi non è arrivata».
+        try {
+          const { consensoDellaSessione, segnaConfermaInviata } = await import(
+            "@/lib/server/consenso-ordine"
+          );
+          const { sendOrderConfirmationEmail } = await import("@/lib/send-email");
+          const { prezzoDopoUnAnno } = await import("@/features/prezzi/passaggio-fascia");
+          const { VERSIONE_TERMINI } = await import("@/features/legal/versione");
+          const { prezzoCentesimi } = await import("@/features/prezzi/listino");
+
+          const consenso = await consensoDellaSessione(session.id);
+          if (consenso?.confermaInviata) {
+            console.log("[ordine] conferma gia' spedita", session.id);
+          } else {
+            const [utente] = await db
+              .select({ email: users.email, name: users.name })
+              .from(users)
+              .where(eq(users.id, session.metadata.userId));
+
+            // ⚠️ La fascia viene dal prezzo DAVVERO pagato; i metadati sono la
+            // riserva. È la stessa regola già scritta per il posto promo: i
+            // metadati dicono cosa volevamo far pagare, il prezzo dice cosa la
+            // carta ha pagato, e su un documento contrattuale conta il secondo.
+            const piano = fasciaComprata?.piano ?? session.metadata.piano;
+            const periodicita =
+              fasciaComprata?.periodicita ?? session.metadata.periodicita;
+
+            if (!utente?.email) {
+              console.error("[ordine] conferma non spedita: utente senza email");
+            } else if (piano !== "pro" && piano !== "ultra") {
+              console.error("[ordine] conferma non spedita: piano ignoto", piano);
+            } else if (periodicita !== "mensile" && periodicita !== "annuale") {
+              console.error("[ordine] conferma non spedita: periodicita ignota");
+            } else {
+              const fase = fasciaComprata?.fase ?? null;
+              // Il prezzo del contratto è quello congelato al consenso; se la
+              // riga non c'è si ricalcola dal listino, che è la stessa fonte da
+              // cui era stato scritto.
+              const ricorrente =
+                consenso?.prezzoCentesimi ??
+                prezzoCentesimi(piano, periodicita, fase ?? "primoAnno");
+
+              const spedita = await sendOrderConfirmationEmail(utente.email, {
+                nome: utente.name,
+                piano,
+                periodicita,
+                fase,
+                ricorrenteCentesimi: ricorrente,
+                // Quello che la carta ha pagato adesso: con un premio referral
+                // può essere zero, e scrivere il ricorrente sarebbe falso.
+                pagatoOggiCentesimi: session.amount_total ?? ricorrente,
+                rinnovoCentesimi: fasciaComprata
+                  ? prezzoDopoUnAnno(process.env, fasciaComprata)
+                  : null,
+                dataOrdine: consenso?.createdAt ?? new Date(session.created * 1000),
+                prossimoRinnovo: new Date(subscription.current_period_end * 1000),
+                attivazioneImmediata: consenso?.attivazioneImmediata ?? false,
+                terminiVersione: consenso?.terminiVersione ?? VERSIONE_TERMINI,
+                urlBase: process.env.NEXT_PUBLIC_APP_URL ?? "https://www.immaginia.com",
+              });
+
+              if (spedita && consenso) await segnaConfermaInviata(consenso.id);
+              if (!spedita) {
+                // ⚠️ Rumoroso apposta. È l'unica email di Immaginia la cui
+                // assenza costa: senza, l'art. 57 comma 4 azzera quello che si
+                // può trattenere in caso di recesso.
+                console.error("[ordine] CONFERMA NON SPEDITA", session.id, utente.email);
+              }
+            }
+          }
+        } catch (e) {
+          console.error("[ordine] conferma d'ordine non spedita", e);
+        }
       }
 
       // BUG CORRETTO (16/7): filtrava su subscriptions.id (chiave primaria

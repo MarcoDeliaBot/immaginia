@@ -96,6 +96,10 @@ export interface ConsensoLetto {
   attivazioneImmediata: boolean;
   prezzoCentesimi: number;
   terminiVersione: string;
+  /** Quando ha premuto il pulsante. È la data da cui decorrono i 14 giorni. */
+  createdAt: Date;
+  /** Quando è partita la conferma d'ordine. `null` se non è mai partita. */
+  confermaInviata: Date | null;
 }
 
 /**
@@ -110,7 +114,8 @@ export const consensoDellaSessione = async (
 ): Promise<ConsensoLetto | null> => {
   try {
     const r = await db.execute(sql`
-      SELECT "id", "attivazioneImmediata", "prezzoCentesimi", "terminiVersione"
+      SELECT "id", "attivazioneImmediata", "prezzoCentesimi", "terminiVersione",
+             "createdAt", "confermaInviata"
       FROM "consenso_ordine" WHERE "sessionId" = ${sessionId} LIMIT 1
     `);
     const riga = rowsOf(r)[0];
@@ -120,8 +125,40 @@ export const consensoDellaSessione = async (
       attivazioneImmediata: riga.attivazioneImmediata === true,
       prezzoCentesimi: Number(riga.prezzoCentesimi),
       terminiVersione: String(riga.terminiVersione),
+      createdAt: new Date(String(riga.createdAt)),
+      confermaInviata: riga.confermaInviata
+        ? new Date(String(riga.confermaInviata))
+        : null,
     };
   } catch {
     return null;
   }
+};
+
+/**
+ * Segna che la conferma d'ordine è partita.
+ *
+ * ── ⚠️ PERCHÉ SERVE UN SEGNO, E NON BASTA MANDARLA ──
+ * Due motivi, e nessuno dei due è la pignoleria.
+ *
+ * **Uno: senza, si manda due volte.** La deduplica degli eventi di Stripe
+ * protegge dalla riconsegna dello stesso evento, non da un fallimento a metà: se
+ * il webhook cade DOPO l'invio ma prima di rispondere, la prenotazione viene
+ * liberata, Stripe ritenta e il ramo rigira da capo — email compresa.
+ *
+ * **Due: senza, non sappiamo a chi NON è arrivata.** Oggi in tutto il progetto
+ * non esiste nessun registro degli invii: se una conferma non parte, l'unica
+ * traccia è una riga nei log di Vercel, che scade. E questa è l'email la cui
+ * assenza costa: fa decadere quello che possiamo trattenere in caso di recesso.
+ * Con questa colonna, «gli ordini senza conferma» è una domanda che si può fare
+ * al database — e a cui si può rimediare.
+ *
+ * Non lancia: il segno vale meno dell'email, e l'email è già partita.
+ */
+export const segnaConfermaInviata = async (id: string): Promise<void> => {
+  try {
+    await db.execute(
+      sql`UPDATE "consenso_ordine" SET "confermaInviata" = now() WHERE "id" = ${id}`,
+    );
+  } catch {}
 };

@@ -2618,7 +2618,14 @@ check(
 // Riscritti perche' quelli vecchi dicevano «durante la beta il servizio e'
 // gratuito» e le parole recesso, rimborso, rinnovo e disdetta comparivano ZERO
 // volte. Prima di incassare un euro serviva un contratto che le contenesse.
-const legale = read("src/features/legal/legal-content.tsx");
+// ⚠️ DUE FILE DAL 9/8, e i controlli sotto devono vederli tutti e due. Il testo
+// dei documenti e' stato spostato in `legal-testi.ts` perche' la conferma
+// d'ordine deve allegare i Termini, e il componente della pagina vive nel
+// browser. Chi legge solo il componente non troverebbe piu' nessuna delle
+// parole che questi cancelli pretendono — e passerebbe, trovando il vuoto.
+const legale =
+  read("src/features/legal/legal-content.tsx") +
+  read("src/features/legal/legal-testi.ts");
 {
   const mancanti = ["recesso", "rimborso", "rinnovo", "disdet", "14 giorni", "withdrawal", "refund"]
     .filter((w) => !legale.toLowerCase().includes(w));
@@ -2654,6 +2661,72 @@ check(
   /non sono ancora attivi/.test(legale) && /not switched on yet/.test(legale),
   "i Termini dicono, in tutte e due le lingue, che oggi non si puo' comprare",
 );
+// ── LA CONFERMA D'ORDINE (9/8) ──────────────────────────────────────────────
+// L'art. 51 comma 7 del Codice del Consumo pretende che dopo un acquisto a
+// distanza il cliente riceva la conferma del contratto su un mezzo durevole.
+// Fino al 9/8 Immaginia non la mandava. Questi controlli sorvegliano le tre
+// cose che, sbagliate, non fanno rumore da nessuna parte.
+const conferma = read("src/features/legal/conferma-ordine.ts");
+const societa = read("src/features/legal/societa.ts");
+const testiLegali = read("src/features/legal/legal-testi.ts");
+{
+  // 1. I DATI DELLA SOCIETA' SONO GLI STESSI NEL CONTRATTO E NELLA CONFERMA.
+  // La conferma li legge da `societa.ts`, i Termini li portano scritti in
+  // prosa: senza questo controllo la sede potrebbe cambiare in un posto solo,
+  // e divergerebbero in silenzio su due documenti contrattuali.
+  const valori = [...societa.matchAll(/^\s*(?:ragioneSociale|via|citta|partitaIva|sdi|email):\s*"([^"]+)"/gm)]
+    .map((m) => m[1]);
+  const assenti = valori.filter((v) => !testiLegali.includes(v));
+  check(
+    valori.length === 6 && assenti.length === 0,
+    `i dati della societa' combaciano fra la conferma d'ordine e i Termini (assenti: ${assenti.join(", ") || "nessuno"})`,
+  );
+}
+{
+  // 2. LA CONFERMA ESCE DAL WEBHOOK, E DENTRO UN `try` SUO.
+  // ⚠️ Se un errore di posta salisse al `catch` grande, il webhook
+  // risponderebbe 503 dopo aver liberato la prenotazione dell'evento: il
+  // ritentativo di Stripe rifarebbe l'INSERT in `subscription`, cioe' una riga
+  // doppia in una tabella che e' quella contata per i 500 posti promozionali.
+  // Un errore di posta diventerebbe un posto a 5,90 rubato a qualcun altro.
+  const hook = soloCodice(read("src/app/api/[[...route]]/subscriptions.ts"));
+  const ramo = hook.slice(hook.indexOf('event.type === "checkout.session.completed"'));
+  const invio = ramo.indexOf("sendOrderConfirmationEmail");
+  const tryPrima = ramo.lastIndexOf("try {", invio);
+  const catchDopo = ramo.indexOf("catch", invio);
+  // ⚠️ «C'e' un `try` prima» non basta: prima dell'invio ce ne sono tre (posto
+  // promo, rincaro, premio) e sono tutti gia' chiusi. Se il `try` dell'invio
+  // sparisse, il piu' vicino sarebbe quello del premio — e il controllo
+  // resterebbe verde su un difetto che duplica gli abbonamenti. La condizione
+  // vera e' che fra quel `try` e l'invio non ci sia gia' un `catch`: vorrebbe
+  // dire che il blocco si e' chiuso e l'invio e' rimasto fuori.
+  const dentro = tryPrima >= 0 && !ramo.slice(tryPrima, invio).includes("catch");
+  check(
+    invio > 0 && dentro && catchDopo > invio,
+    "la conferma d'ordine parte dal ramo del pagamento riuscito, dentro un try suo",
+  );
+}
+{
+  // 3. L'ALLEGATO PASSA DA TUTTE E DUE LE STRADE.
+  // ⚠️ SMTP e' la prima scelta, Resend la riserva. Se l'allegato arrivasse solo
+  // alla prima, il giorno in cui il server di casa non risponde la conferma
+  // partirebbe **senza i Termini**: formalmente spedita, sostanzialmente
+  // incompleta, e senza un errore da nessuna parte. E' il caso peggiore.
+  const posta = soloCodice(read("src/lib/send-email.ts"));
+  const conAllegati = posta.match(/allegati\?\.length/g)?.length ?? 0;
+  check(
+    conAllegati === 2 && /attachments/.test(posta) && /toString\("base64"\)/.test(posta),
+    "l'allegato dei Termini passa sia da SMTP sia dalla riserva",
+  );
+  // E la conferma li allega davvero, invece di limitarsi a collegarli: un
+  // collegamento non e' un supporto durevole (Corte di giustizia, C-49/11).
+  check(
+    /allegatoTermini\(\)/.test(soloCodice(conferma)) &&
+      /sendOrderConfirmationEmail/.test(posta),
+    "la conferma d'ordine allega i Termini, non li collega soltanto",
+  );
+}
+
 // IL PAYWALL DICE IL PREZZO, e lo LEGGE invece di ricopiarlo.
 const modale = read("src/features/subscriptions/components/subscription-modal.tsx");
 check(

@@ -1438,6 +1438,16 @@ const v44 = async () => {
     CREATE INDEX IF NOT EXISTS "consenso_ordine_sessione_idx"
     ON "consenso_ordine" ("sessionId")
   `);
+  // ⚠️ Aggiunta il 9/8, con la conferma d'ordine. Serve a due cose: non mandare
+  // la stessa conferma due volte se Stripe riconsegna l'evento a metà, e sapere
+  // a chi NON è arrivata — che è l'unica email di Immaginia la cui assenza
+  // costa soldi (art. 57 c.4 del Codice del Consumo azzera quello che si può
+  // trattenere in caso di recesso). Prima di oggi il progetto non aveva nessun
+  // registro degli invii: l'unica traccia era una riga nei log.
+  await db.execute(sql`
+    ALTER TABLE "consenso_ordine"
+    ADD COLUMN IF NOT EXISTS "confermaInviata" timestamp
+  `);
 };
 
 const v42 = async () => {

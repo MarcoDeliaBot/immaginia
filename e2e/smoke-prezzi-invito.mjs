@@ -286,6 +286,92 @@ try {
     "e la seconda casella resta indipendente dalla prima",
   );
 
+  // ═══ LA CONFERMA D'ORDINE (9/8) ═══════════════════════════════════════════
+  // ⚠️ Le prove unitarie verificano che ogni voce obbligatoria ci sia. Quello
+  // che non possono vedere e' se il documento si LEGGE: e' una mail lunga, con
+  // dieci sezioni e un modulo di recesso dentro, e un muro di testo su una
+  // ricevuta e' un documento che nessuno apre. Qui si guarda l'impaginazione
+  // vera, resa dal browser, e si controlla che le due varianti — con la spunta
+  // dell'attivazione immediata e senza — dicano davvero cose diverse.
+  await pg.goto(`${BASE_URL}/dev/conferma-ordine-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="conferma-ordine-preview"]', { timeout: 30_000 });
+
+  const conSpunta = await pg.locator('[data-testid="conferma-ordine-preview"]').innerText();
+  // Le sezioni si vedono come sezioni, e si contano da un contrassegno stabile:
+  // undici sono le voci obbligatorie dichiarate da `VOCI_OBBLIGATORIE`.
+  const titoli = await pg.locator("[data-sezione]").count();
+  check(titoli === 11, `la conferma mostra le sue undici sezioni separate (${titoli})`);
+  // ⚠️ SENZA MAIUSCOLE/MINUSCOLE, e non e' pigrizia: i titoli delle sezioni
+  // hanno `text-transform: uppercase`, e `innerText` restituisce il testo COME
+  // SI VEDE. La prima stesura cercava «Modulo di recesso tipo» e trovava
+  // «MODULO DI RECESSO TIPO» — rossa su una mail perfettamente corretta. E' la
+  // differenza fra leggere il sorgente e leggere lo schermo: le prove unitarie
+  // guardano il primo, questa guarda il secondo, e servono tutte e due.
+  check(/modulo di recesso tipo/i.test(conSpunta), "il modulo di recesso ha la sua sezione");
+  check(
+    /Cancellare la dicitura inutile/i.test(conSpunta) &&
+      /notifichiamo il recesso/i.test(conSpunta),
+    "ed e' riprodotto per intero nel corpo, non descritto",
+  );
+  check(
+    /quota proporzionale ai giorni/i.test(conSpunta),
+    "con l'attivazione immediata compare l'avviso del pagamento proporzionale",
+  );
+  check(
+    (await pg.locator('[data-testid="conferma-ordine-preview"]').getAttribute("data-allegato")) ===
+      "termini-immaginia-2026-08-08.txt",
+    "e i Termini viaggiano come allegato, con la versione nel nome",
+  );
+
+  // ⚠️ OGNI INDIRIZZO CHE LA MAIL NOMINA DEVE ESISTERE. La prima stesura
+  // prometteva `/supporto` — in italiano, come si scriverebbe — e la rotta si
+  // chiama `/support`: **404 dentro un documento contrattuale**, cioe' la
+  // sezione «Reclami e assistenza» mandava la gente in un vicolo cieco. Non si
+  // vede rileggendo il testo, si vede solo aprendo gli indirizzi.
+  const indirizzi = [...new Set(conSpunta.match(/https:\/\/www\.immaginia\.com\/[a-z0-9/-]+/gi) ?? [])];
+  check(indirizzi.length >= 2, `la conferma nomina degli indirizzi (${indirizzi.length})`);
+  for (const url of indirizzi) {
+    const locale = url.replace("https://www.immaginia.com", BASE_URL);
+    const stato = (await pg.request.get(locale, { maxRedirects: 0 })).status();
+    check(stato !== 404, `l'indirizzo ${url.replace("https://www.immaginia.com", "")} esiste (${stato})`);
+  }
+
+  // ⚠️ SU UN TELEFONO NON DEVE USCIRE DALLO SCHERMO. Il corpo della mail e'
+  // largo 600px fissi: un programma di posta su un telefono lo restringe, ma la
+  // pagina di anteprima no — quindi qui si misura, invece di fidarsi.
+  await pg.setViewportSize({ width: 360, height: 780 });
+  const largo = await pg.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth + 1,
+  );
+  check(largo, "a 360px la conferma non sborda in orizzontale");
+  await pg.setViewportSize({ width: 1280, height: 900 });
+
+  // ⚠️ E LA VARIANTE SENZA SPUNTA DICE IL CONTRARIO, non la stessa cosa. Con la
+  // spunta si puo' trattenere la quota dei giorni usati; senza, si rimborsa
+  // tutto. Se le due varianti dicessero lo stesso, una delle due sarebbe falsa.
+  await pg.goto(`${BASE_URL}/dev/conferma-ordine-preview?subito=no`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="conferma-ordine-preview"]', { timeout: 30_000 });
+  const senzaSpunta = await pg.locator('[data-testid="conferma-ordine-preview"]').innerText();
+  check(
+    /senza trattenere niente/i.test(senzaSpunta) &&
+      !/quota proporzionale ai giorni/i.test(senzaSpunta),
+    "senza la spunta la conferma promette il rimborso intero, e non la quota parziale",
+  );
+  // ⚠️ La frase che l'AGCM contesta piu' spesso non c'e' in nessuna delle due:
+  // la spunta dell'art. 51 c.8 non estingue il recesso, lo rende oneroso.
+  for (const [testo, quale] of [[conSpunta, "con la spunta"], [senzaSpunta, "senza la spunta"]]) {
+    check(
+      !/perd(i|e|uto|erai) il diritto di recesso perch/i.test(testo),
+      `${quale}, la conferma non nega il diritto di recesso`,
+    );
+  }
+
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
 } finally {
   await browser.close();

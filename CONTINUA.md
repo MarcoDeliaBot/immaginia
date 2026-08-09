@@ -24,6 +24,111 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (secondo blocco) - la conferma d'ordine, cioe' l'unica mail la cui assenza costa soldi
+
+*(Marco: «procedi con la mail di conferma d'ordine». E' il pezzo gemello della
+schermata di consenso costruita la sera prima: il consenso lo raccoglievamo, e
+non gliene mandavamo copia.)*
+
+### Che cosa mancava, e quanto costava
+
+L'art. 51 comma 7 del Codice del Consumo pretende che dopo un acquisto a
+distanza il cliente riceva la conferma del contratto **su un mezzo durevole**, e
+al piu' tardi **prima che l'esecuzione del servizio abbia inizio**. Immaginia
+non la mandava affatto: `src/lib/send-email.ts` aveva nove funzioni, nessuna
+delle quali parlava di un ordine.
+
+Non e' una formalita' — sono tre conseguenze che si sommano, e due toccano i
+soldi gia' incassati:
+
+· se manca l'informazione sul recesso (art. 49 c.1 lett. h) o quella sul
+  pagamento proporzionale (lett. l), l'**art. 57 comma 4** dice che il
+  consumatore «non sostiene alcun costo» per il servizio usato nei quattordici
+  giorni: si rimborsa tutto anche a chi ha lavorato nell'editor per tredici;
+· se le condizioni del recesso non sono state fornite validamente, l'**art. 53**
+  porta il termine per recedere a **dodici mesi piu' quattordici giorni**, e non
+  su un ordine: su tutta la base clienti venduta con quella mail;
+· l'AGCM accerta queste violazioni coi poteri dell'art. 27.
+
+### La decisione che ha cambiato la forma del lavoro
+
+⚠️ **Un collegamento non e' un supporto durevole.** La prima stesura prevedeva
+un link a `/termini`; e' sbagliato, e lo ha deciso la Corte di giustizia nel caso
+**Content Services (C-49/11)**: un'informazione raggiungibile solo aprendo una
+pagina del venditore non e' ne' «fornita» ne' «ricevuta» in modo durevole,
+perche' la pagina la controlla il venditore. Quindi ogni voce obbligatoria e'
+scritta **nel corpo** della mail, e i Termini viaggiano **allegati** come file di
+testo, col numero di versione nel nome.
+
+Per poterli allegare il testo dei documenti legali e' uscito da
+`legal-content.tsx` — che comincia con `"use client"` — ed e' finito in
+`src/features/legal/legal-testi.ts`, un modulo puro che leggono sia la pagina
+sia la posta. Lo spostamento e' meccanico: nessuna parola del contratto e'
+cambiata, e uno script con degli assert lo ha verificato carattere per
+carattere. ⚠️ **I cinque cancelli dei Termini leggevano il file vecchio**: senza
+ripuntarli sarebbero rimasti verdi guardando un file rimasto senza contratto —
+il caso peggiore, un controllo che passa perche' non trova piu' niente.
+
+### Che cosa contiene la mail, e perche' undici sezioni
+
+Le voci vengono dall'art. 49 comma 1, a cui l'art. 51 comma 7 rinvia in blocco.
+Quattro non erano nella mia lista iniziale e sono uscite dalla ricerca: la
+**garanzia legale di conformita'** dei servizi digitali (lett. n-ter) e il
+periodo degli aggiornamenti (n-quater), la **data entro cui ci impegniamo a
+prestare il servizio** e il trattamento dei reclami (lett. g), la
+**funzionalita' e le misure tecniche** (lett. t) e la **compatibilita'**
+(lett. u) — per un editor grafico queste ultime due sono sostanza, non
+burocrazia. Il **modulo tipo di recesso** dell'Allegato I parte B e'
+**riprodotto**, non descritto: descriverlo soltanto e' esattamente il caso in
+cui scatta l'art. 53.
+
+⚠️ **La frase che non si puo' scrivere**, e che una prova vieta su entrambe le
+varianti: «hai perso il diritto di recesso perche' hai chiesto l'attivazione
+immediata». E' falsa per un servizio digitale — la spunta dell'art. 51 c.8 da'
+il diritto di trattenere la quota proporzionale, non estingue il recesso — ed e'
+la frase che l'AGCM contesta piu' spesso.
+
+⚠️ **E le due varianti dicono cose opposte, apposta.** Con la spunta si
+addebita la quota dei giorni usati; senza, si rimborsa **tutto**. Il servizio lo
+accendiamo subito in entrambi i casi, perche' far aspettare due settimane chi ha
+appena pagato e' peggio — ma allora la conseguenza va scritta, ed e' a favore
+del cliente.
+
+### La trappola che ha cambiato dove sta il codice
+
+⚠️ **Senza un `try` suo, un errore di posta non perde il pagamento: lo
+DUPLICA.** Tutto il ramo del webhook sta dentro un `try` grande che in caso di
+eccezione risponde **503 dopo aver liberato la prenotazione dell'evento**: il
+ritentativo di Stripe, non trovando piu' la serratura, rifarebbe l'`INSERT` in
+`subscription` — cioe' una riga doppia nella tabella **contata per i 500 posti
+promozionali**. Un errore di posta sarebbe diventato un posto a 5,90 rubato a
+qualcun altro. Il cancello che lo sorveglia non si accontenta di trovare un
+`try` prima dell'invio (prima ce ne sono tre, gia' chiusi): pretende che fra
+quel `try` e l'invio non ci sia gia' un `catch`.
+
+### E adesso sappiamo a chi NON e' arrivata
+
+In tutto il progetto non esisteva **nessun registro degli invii**: se una mail
+non partiva, l'unica traccia era una riga nei log di Vercel. Per l'unica mail la
+cui assenza costa non bastava. `consenso_ordine` ha una colonna
+`confermaInviata` (dentro la v44, che e' idempotente e rigira): serve a non
+mandarla due volte se Stripe riconsegna a meta', e soprattutto rende «gli ordini
+senza conferma» una domanda che si puo' fare al database.
+
+### Misure
+
+15 prove unitarie nuove — fra cui **una che apre un server SMTP vero** e legge
+dal socket il messaggio a piu' parti con l'allegato dentro, perche' una prova
+che intercetta la propria chiamata direbbe solo «l'ho chiamata». Cinque cancelli
+nuovi, **tutti collaudati**: sei difetti reintrodotti, sei rossi, sei
+ripristini. Sette verifiche nuove in browser su `/dev/conferma-ordine-preview`,
+comprese le due varianti a confronto e la larghezza a 360px.
+
+⚠️ **Cosa NON e' provato**: che la mail arrivi davvero a un indirizzo vero
+partendo da un pagamento vero. Qui non ci sono chiavi Stripe e `DATABASE_URL`
+non punta a Neon; quella prova si fa in produzione, col primo acquisto di
+collaudo, e va fatta **prima** di accendere i pagamenti.
+
 ## 9 agosto 2026 (primo blocco) - /rimuovi-sfondo smette di fingere, e il diario smette di contarsi male
 
 Marco, dopo la rilettura: «procedi anche con il punto 1 e 2 dei tuoi».
