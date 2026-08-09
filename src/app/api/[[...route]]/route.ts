@@ -27,6 +27,7 @@ import analyticsCreator from "./analytics";
 import brand from "./brand";
 import quality from "./quality";
 import notes from "./notes";
+import preferenze from "./preferenze";
 import social from "./social";
 import tickets from "./tickets";
 import collaboration from "./collaboration";
@@ -93,6 +94,7 @@ const routes = app
   .route("/admin/consumi-ai", adminConsumi)
   .route("/templates", templates)
   .route("/notes", notes)
+  .route("/preferenze", preferenze)
   .route("/brand", brand)
   .route("/quality", quality)
   .route("/analytics/mine", analyticsCreator)

@@ -13,7 +13,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-09 · **57 voci aperte**
+> Aggiornato: 2026-08-09 · **56 voci aperte**
 
 ---
 
@@ -68,19 +68,18 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 42 | **73** | **Le pagine modello prendono il prefisso di lingua** |
 | 43 | **74** | **Il primo articolo con la copertina va pubblicato** |
 | 44 | **75** | **Progetti smette di duplicare il link di Home** |
-| 45 | **76** | **I prezzi vecchi escono da _landing.html** |
-| 46 | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
-| 47 | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
-| 48 | **102** | **Nessuno può essere aumentato senza preavviso** |
-| 49 | **89** | **Misurare la pubblicità prima di spenderci** |
-| 50 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
-| 51 | **91** | **La timeline dello Studio Video a più tracce** |
-| 52 | **92** | **Chi c'è durante la beta resta gratis dopo** |
-| 53 | **93** | **I modelli AI commerciali dentro il Pro** |
-| 54 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
-| 55 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
-| 56 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
-| 57 | **97** | **La collezione «poster che dicono qualcosa»** |
+| 45 | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
+| 46 | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
+| 47 | **102** | **Nessuno può essere aumentato senza preavviso** |
+| 48 | **89** | **Misurare la pubblicità prima di spenderci** |
+| 49 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
+| 50 | **91** | **La timeline dello Studio Video a più tracce** |
+| 51 | **92** | **Chi c'è durante la beta resta gratis dopo** |
+| 52 | **93** | **I modelli AI commerciali dentro il Pro** |
+| 53 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
+| 54 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
+| 55 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
+| 56 | **97** | **La collezione «poster che dicono qualcosa»** |
 
 ### Perché stanno in quest'ordine
 

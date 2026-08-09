@@ -23,8 +23,18 @@
 // qui non si finge di provarlo.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
-const BASE = process.env.E2E_BASE_URL || "http://localhost:3000";
+// ⚠️ L'INDIRIZZO ARRIVA DAL MODULO CONDIVISO (corretto il 9/8).
+// Qui c'era una copia locale che leggeva SOLO `E2E_BASE_URL`, mentre
+// `e2e-base.mjs` legge anche `BASE_URL` — cioe' la variabile che si usa
+// quando due sessioni lavorano sulla stessa macchina e ognuna ha la sua
+// porta. Risultato: questa prova andava a bussare sulla 3000 comunque, cioe'
+// **al server dell'altra sessione**. Qui e' finita in un rifiuto di
+// connessione, che almeno si vede; se sulla 3000 ci fosse stato un server
+// compatibile sarebbe passata verde contro il codice sbagliato — ed e'
+// esattamente il caso che `e2e-base.mjs` e' nato per impedire.
+const BASE = BASE_URL;
 const failures = [];
 let total = 0;
 const check = (ok, msg) => {

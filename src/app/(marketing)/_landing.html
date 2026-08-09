@@ -237,39 +237,35 @@
     </div>
   </section>
 
-  <!-- ══ PRICING ══ -->
+  <!-- ══ PREZZI ══ -->
+  <!-- ⚠️ QUESTA SEZIONE NON ARRIVA MAI A UN BROWSER, e va tenuta lo stesso.
+       `localizeLandingHtml` la sostituisce a ogni resa con l'invito alla beta,
+       cercandola per `id="prezzi"`: se la si cancella, la sostituzione non
+       aggancia piu' niente e l'invito sparisce da tutte le lingue.
+
+       Fino al 9/8 qui dentro c'erano due schede prezzi con le cifre di un
+       listino ABBANDONATO da giorni: prezzo mensile, prezzo promozionale e
+       spazio incluso, tutti e tre sbagliati. Non le vedeva nessuno, ed e'
+       proprio questo il problema: erano una bugia con la sicura tirata,
+       pronta a diventare pubblica il giorno in cui quella sostituzione
+       avesse smesso di agganciare per una virgola cambiata.
+
+       ⚠️ E qui non si scrivono le cifre vecchie nemmeno per dire quali
+       erano: un cancello che le cerca nel file pescherebbe questa
+       spiegazione e resterebbe verde. Trappola gia' pagata il 27/7.
+
+       ⚠️ E NON SI RIMETTONO NEMMENO I PREZZI GIUSTI. Questo e' un file HTML
+       statico: non puo' derivare niente da `features/prezzi/listino.ts`,
+       quindi qualunque cifra scritta qui e' una copia che un giorno
+       divergera'. I prezzi stanno su `/prezzi`, che li legge dal listino.
+       Qui ci va la sola cosa vera oggi: durante la beta non si compra
+       niente. Un cancello in `check-roadmap-consistency.mjs` lo pretende. -->
   <section class="sec container" id="prezzi" data-od-id="prezzi">
-    <div class="sec-head" style="text-align:center;max-width:44ch;margin-inline:auto;">
-      <span class="eyebrow" style="justify-content:center;">Prezzi onesti</span>
-      <h2 style="margin:14px 0 12px;">Gratis sul serio. Pro quando cresci.</h2>
-      <p class="lead" style="margin-inline:auto;">Il piano gratuito non è un assaggio: è un editor completo. Pro aggiunge marchio, brand kit e collaborazione.</p>
-    </div>
-    <div class="price-wrap">
-      <div class="card plan" data-od-id="plan-free">
-        <h3>Free</h3>
-        <div class="price"><span class="amt num">0€</span> <span class="per">/ per sempre</span></div>
-        <span class="yr">Nessuna carta di credito. Nessuna filigrana.</span>
-        <a href="/sign-up" class="btn btn-ghost btn-block">Crea gratis</a>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Rimozione sfondo &amp; PNG trasparente</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Resize multiformato illimitato</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Template reali e spazio di lavoro</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Export PNG/JPG senza limiti</li>
-        </ul>
-      </div>
-      <div class="card plan pro" data-od-id="plan-pro">
-        <span class="pill pill-scintilla pro-badge">Primi 500: 4,90&euro; a vita</span>
-        <h3>Pro</h3>
-        <div class="price"><span class="amt num" style="color:#fff;">9,90€</span> <span class="per">/ mese</span></div>
-        <span class="yr">oppure <strong class="num" style="color:#fff;">79€/anno</strong> — due mesi in regalo</span>
-        <a href="/sign-up" class="btn btn-magia btn-block">Prova Pro 14 giorni</a>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Tutto il piano Free, più:</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Brand kit: logo, font e colori tuoi</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> AI illimitata: espandi, genera, riscrivi</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Cartelle team &amp; 200 GB di spazio</li>
-        </ul>
-      </div>
+    <div class="close-cta">
+      <span class="eyebrow" style="color:#fff">Beta aperta</span>
+      <h2 style="margin-top:18px">Tutto disponibile, senza abbonamento.</h2>
+      <p class="lead">In questa fase vogliamo uso reale e segnalazioni: ogni utente può creare, pubblicare, collaborare e scoprire la community gratuitamente.</p>
+      <a href="/sign-up" class="btn btn-magia btn-lg">Entra nella beta</a>
     </div>
   </section>
 

@@ -1312,8 +1312,32 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // ⚠️ I 90 byte di margine sul gzip non sono un rischio: **misurato**, due
       // build pulite di fila danno 507.936 e 507.935, cioe' **un byte** di
       // variazione. Il «±130» che sta scritto piu' su e' del budget GREZZO.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_677_500, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 507_500, " B");
+      // ── 9/8: LA BARRA LEGATA ALL'ACCOUNT, E IL POSTO PAGATO ───────────
+      // La preferenza «quali pulsanti nella barra» e' passata da `localStorage`
+      // all'account: una lettura e una scrittura verso `/api/preferenze`.
+      // **Costata 183 byte compressi**, misurati rimettendo il solo
+      // `use-rail-prefs.ts` alla versione di `HEAD` e ricostruendo — cosi' il
+      // conto non comprende i byte delle altre sessioni. Il margine era 99:
+      // sforato di 84.
+      //
+      // ⚠️ **Il tetto non e' stato alzato.** Prima si e' pagato tutto il
+      // pagabile dentro la funzione — la fotografia del valore di partenza al
+      // posto di un flag e di due `addEventListener`, la pulizia scritta
+      // compatta, l'indirizzo senza template (−54 byte compressi in tutto).
+      // Non bastava. Il resto l'ha pagato la **voce 32**: le dodici chiavi di
+      // `critique.*` sono uscite da `en.ts` in `en-critique.ts` — 824 byte che
+      // OGNI pagina scaricava e che l'editor non mostra mai.
+      // ⚠️ Verificato prima di muoverle che nessun file dell'editor le nominasse,
+      // **iniziale o differito**: un pezzo differito che le registrasse le
+      // rimetterebbe in questo conteggio e il guadagno sarebbe zero. E' lo
+      // stesso controllo che l'8/8 ha salvato l'estrazione di `quest.*`.
+      //
+      //   raw  1.676.720 → 1.676.525   ·   gzip 507.401 → 507.307
+      //
+      // I tetti scendono con loro — 1.677.500 → 1.677.300 e 507.500 → 507.400 —
+      // perche' un margine guadagnato e lasciato li' diventa un permesso.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_677_300, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 507_400, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

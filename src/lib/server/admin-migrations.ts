@@ -90,6 +90,7 @@ export const MIGRATED_TABLES = [
   // cambia quando cambia lo schema non e' un elenco, e' una decorazione.
   "consenso_ordine.confermaInviata",
   "consenso_ordine.lingua",
+  "preferenza_utente",
   "ticket.roadmapTitolo",
 ] as const;
 
@@ -782,6 +783,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v46();
   await v47();
   await v48();
+  await v49();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1794,6 +1796,32 @@ const v47 = async () => {
 // La riconciliazione, quando verra' eseguita, stabilira' il totale vero e
 // marchera' le righe che ci ha messo dentro.
 // ─────────────────────────────────────────────────────────────────────────────
+// ──────────────────────────────────────────────────────────────────────────────
+// v49 — LE PREFERENZE SEGUONO LA PERSONA, NON IL BROWSER (9/8)
+//
+// La scelta di quali pulsanti mostrare nella barra dell'editor viveva in
+// `localStorage`: cambi computer e torna com'era. Marco l'aveva chiesta lui a
+// luglio e non la ritrovava.
+//
+// ⚠️ Generica di proposito: chiave primaria (utente, chiave), non una colonna
+// per preferenza. Cosi' la prossima non chiede un'altra migrazione, e non si
+// tocca la tabella `user` — il login non deve mai dipendere da una colonna
+// appena aggiunta. L'elenco delle chiavi ammesse e' chiuso e sta nel codice
+// (`lib/server/preferenze-utente.ts`), non qui: il database non e' il posto
+// dove si decide che cosa il browser puo' scrivere.
+// ──────────────────────────────────────────────────────────────────────────────
+const v49 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "preferenza_utente" (
+      "userId" text NOT NULL,
+      "chiave" text NOT NULL,
+      "valore" text NOT NULL,
+      "updatedAt" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("userId", "chiave")
+    )
+  `);
+};
+
 const v48 = async () => {
   // ⚠️ `DEFAULT false` E' LA META' DEL LAVORO: le righe che esistono gia'
   // vengono riempite con `false`, che e' esattamente la verita' su di loro.

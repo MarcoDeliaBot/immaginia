@@ -24,6 +24,127 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantasettesimo blocco) - la barra segue la persona, e la landing smette di tenere prezzi in cantina
+
+*(Marco: «fai le prime due voci: account e sezione prezzi home». Erano due
+proposte mie, nate dai due errori del giro prima.)*
+
+### 1. La barra dell'editor segue l'account
+
+La scelta di quali pulsanti mostrare viveva in `localStorage`: quel browser, su
+quel computer. Cambi macchina — o svuoti i dati del sito — e torna com'era. Una
+preferenza che non segue la persona non e' una preferenza, e' un'impostazione
+della finestra.
+
+Adesso c'e' una tabella `preferenza_utente` (migrazione **v49**), un modulo
+server e una rotta `/api/preferenze/<chiave>`.
+
+⚠️ **`localStorage` RESTA LA PRIMA RISPOSTA, e non e' pigrizia.** La lettura e'
+sincrona, quindi al primo disegno la barra e' gia' quella giusta. Renderla
+asincrona vorrebbe dire mostrare la barra predefinita per un istante **a ogni
+apertura, su ogni computer** — cioe' peggiorare la vita di tutti per risolvere
+il caso del primo accesso su una macchina nuova. L'account e' la copia durevole:
+arriva dopo, vince se c'e', e viene **riscritta in `localStorage`**, cosi' dalla
+seconda apertura su quella macchina non c'e' piu' niente da vedere.
+
+⚠️ **Le chiavi sono un elenco chiuso**, e non e' pedanteria: senza, la rotta
+diventa un archivio chiave-valore che chiunque abbia un account puo' riempire
+dal browser, e il database di produzione si riempie di roba che non abbiamo
+scritto noi. La guardia sta in due punti — la rotta e il modulo che tocca il
+database — perche' il modulo un giorno lo chiamera' anche qualcun altro.
+
+⚠️ **Quello che arriva dall'account si ripulisce**: l'ha scritto un altro
+browser, che puo' avere una versione diversa dell'applicazione. Si tengono solo
+le chiavi che esistono qui e solo i booleani.
+
+⚠️ **Ho scartato una strada piu' corta**, e va detto perche' era buona: una
+colonna su `user` letta dentro `/api/users/me`, che l'editor interroga gia' —
+**zero richieste in piu'**. L'ho lasciata perche' avrebbe legato la barra
+dell'editor alla query dell'avatar (chiave condivisa, `staleTime` di cinque
+minuti, `enabled` solo da autenticati) e aggiunto una quindicesima colonna
+grezza su `user`. Una richiesta in piu' su otto contro due funzioni che nessuno
+deve piu' toccare: ho scelto la seconda.
+
+### 2. La landing non tiene piu' prezzi in cantina
+
+`_landing.html` conteneva due schede prezzi con le cifre di un listino
+abbandonato. **Non le vedeva nessuno**: `localizeLandingHtml` sostituisce quella
+sezione con l'invito alla beta a ogni resa — misurato sul sito vivo, che di
+quelle cifre non ne serve una. Ed e' proprio per questo che erano pericolose:
+una bugia con la sicura tirata, pronta a diventare pubblica il giorno in cui la
+sostituzione avesse smesso di agganciare per una virgola cambiata.
+
+⚠️ **Non si potevano cancellare e basta**: il localizzatore cerca la sezione per
+`id="prezzi"`: togliendola, l'invito alla beta sarebbe sparito da tutte le
+lingue. Quindi la sezione resta e dentro ci va la cosa vera. Due cancelli: uno
+vieta le cifre del listino in quel file (che essendo HTML statico non puo'
+derivarle da nessuna parte), l'altro prende **l'espressione vera** dal
+localizzatore e le chiede di agganciare il file vero — se qualcuno cambia una
+virgola da una parte sola, se ne accorge.
+
+⚠️ **E una cifra viva l'ho lasciata**: «Altrove 12€/mese», nella sezione dello
+scontorno. E' una claim su un concorrente, scritta a mano e non derivata da
+niente — `CANVA` nel listino dice altro. Cambiarla e' una decisione
+commerciale, non una correzione: e' segnalata a Marco, non toccata.
+
+### 3. Un difetto trovato per caso, e il cancello che mancava
+
+Lanciando le prove su una porta mia (l'altra sessione occupava la 3000)
+`smoke-blog-copertina.mjs` e' caduta: aveva **l'indirizzo del server scritto
+dentro**, e leggeva solo `E2E_BASE_URL` ignorando `BASE_URL`. `e2e-base.mjs`
+esiste dal 29/7 esattamente per questo, e la sua intestazione lo dice: una prova
+che si scrive l'indirizzo va a bussare al server **dell'altra sessione**.
+
+Qui e' finita in un rifiuto di connessione, che almeno si vede. Se sulla 3000 ci
+fosse stato un server compatibile sarebbe passata **verde contro il codice
+sbagliato**. Due file corretti (`smoke-blog-copertina.mjs` e
+`test-images-providers.ts`) e il cancello che mancava, collaudato.
+
+### ⚠️ E ha sforato il tetto del peso: 183 byte contro 99 di margine
+
+La lettura e la scrittura verso l'account sono costate **183 byte compressi**
+sul pacchetto che si scarica per aprire l'editor. Misurati come si deve:
+rimettendo il solo `use-rail-prefs.ts` alla versione di `HEAD` e ricostruendo,
+cosi' il conto non comprende i byte delle altre sessioni. Il margine era 99.
+
+**Il tetto non si e' alzato.** Prima si e' pagato dentro la funzione — la
+fotografia del valore di partenza al posto di un flag e di due
+`addEventListener`, la pulizia scritta compatta, l'indirizzo senza template:
+**−54 byte**, e non bastavano. Il resto l'ha pagato la voce 32: le dodici
+chiavi di `critique.*` sono uscite da `en.ts` — 824 byte che **ogni pagina**
+scaricava e che l'editor non mostra mai.
+
+⚠️ **Verificato prima di muoverle** che nessun pezzo dell'editor le nominasse,
+**iniziale o differito**: il budget somma tutti e due, quindi un pannello
+differito che le registrasse le rimetterebbe nel conteggio e il guadagno
+sarebbe zero. E' lo stesso controllo che l'8/8 ha salvato l'estrazione di
+`quest.*`. ⚠️ E il gruppo estratto ha bisogno di una superficie dove
+guardarlo: quella vera e' `/d/<id>`, che vuole un disegno pubblicato — senza,
+la prova sulle chiavi grezze passerebbe **perche' non c'e' niente da leggere**.
+Per questo c'e' `/dev/critica-preview`.
+
+  raw 1.676.720 → 1.676.525  ·  gzip 507.401 → 507.307
+
+**I tetti sono scesi con loro** (1.677.300 e 507.400): un margine guadagnato e
+lasciato li' diventa un permesso.
+
+### Misure
+
+4 prove unitarie nuove, 7 verifiche in browser nuove (`smoke-barra-account`),
+7 cancelli nuovi, **tutti collaudati**. ⚠️ Il collaudo ha trovato tre buchi nei
+miei stessi cancelli: uno cercava il nome della tabella in tutto il file invece
+che nell'elenco (e il `CREATE TABLE` lo conteneva comunque), uno si accontentava
+che la guardia comparisse **una volta** mentre i punti d'ingresso sono due, e la
+prova in browser si preparava con `addInitScript` — che rigira a ogni
+navigazione, quindi riscriveva la preferenza e faceva fallire il punto che
+verificava se sopravviveva. Tre volte lo stesso schema: la verifica che sembra
+guardare, e guarda altro.
+
+⚠️ **Cosa NON e' provato**: che la preferenza si scriva davvero nel database.
+Da qui non si raggiunge Neon; la prova in browser verifica che la richiesta
+parta col corpo giusto, non che l'altro capo la salvi. Si vede al primo cambio
+di computer, dopo la migrazione.
+
 ## 9 agosto 2026 (quarantaseiesimo blocco) - riaprire con prenotazioni vive contava due volte gli stessi byte
 
 Marco: «fai la 1… attenzione, fai una verifica che nessuno abbia fatto questa

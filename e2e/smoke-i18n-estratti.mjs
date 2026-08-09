@@ -78,6 +78,11 @@ const PAGINE = {
   brand: ["/dev/brand-kit-preview"],
   todo: ["/dev/dashboard-preview"],
   gallery: ["/gallery"],
+  // ── Il gruppo uscito il 9/8 per pagare la barra legata all'account ──
+  // ⚠️ La superficie vera e' , che pero' vuole un disegno pubblicato:
+  // senza, la sezione non si monta e questo controllo passerebbe **perche' non
+  // c'e' niente da leggere**. Per questo c'e' un'anteprima che la monta sempre.
+  critique: ["/dev/critica-preview"],
   // ── Il gruppo uscito l'8/8 con la schermata d'ordine ───────────────────
   // ⚠️ `/acquista` si apre SENZA account e mostra «i piani a pagamento non
   // sono ancora attivi»: e' vero per chiunque, oggi, ed e' il motivo per cui

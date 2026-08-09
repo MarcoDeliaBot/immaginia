@@ -2796,6 +2796,120 @@ const testiLegali = read("src/features/legal/legal-testi.ts");
   );
 }
 
+// ── L'INDIRIZZO DEL SERVER STA IN UN POSTO SOLO (9/8) ───────────────────────
+// `e2e-base.mjs` esiste dal 29/7 proprio per questo, e la sua intestazione lo
+// dice: con due sessioni sulla stessa macchina una prova che si scrive
+// l'indirizzo per conto suo va a bussare al server DELL'ALTRA. Il 9/8
+// `smoke-blog-copertina.mjs` aveva una copia locale che leggeva solo
+// `E2E_BASE_URL` e ignorava `BASE_URL`: e' finita in un rifiuto di connessione,
+// che almeno si vede. Se sulla 3000 ci fosse stato un server compatibile
+// sarebbe passata VERDE contro il codice sbagliato. Mancava il cancello.
+{
+  const conIndirizzo = readdirSync(resolve(root, "e2e"))
+    .filter((f) => /\.(mjs|ts)$/.test(f) && f !== "e2e-base.mjs")
+    .filter((f) => read(`e2e/${f}`).includes("localhost:3000"));
+  check(
+    conIndirizzo.length === 0,
+    `nessuna prova si scrive l'indirizzo del server: viene da e2e-base.mjs (${conIndirizzo.join(" ") || "nessuna"})`,
+  );
+}
+
+// ── LE PREFERENZE SEGUONO LA PERSONA (9/8) ──────────────────────────────────
+// La scelta di quali pulsanti mostrare nella barra dell'editor viveva in
+// `localStorage`: cambi computer e torna com'era. Marco l'aveva chiesta lui a
+// luglio, e ritrovandola e' saltato fuori il limite.
+{
+  const pref = read("src/lib/server/preferenze-utente.ts");
+  const rotta = read("src/app/api/[[...route]]/preferenze.ts");
+  const gancio = read("src/features/editor/hooks/use-rail-prefs.ts");
+  const migrazioni2 = read("src/lib/server/admin-migrations.ts");
+
+  // 1. LA TABELLA ESISTE, GIRA, ED E' DICHIARATA. Senza il nome nell'elenco, il
+  // pulsante di /admin non direbbe se la migrazione e' passata.
+  // ⚠️ IL NOME SI CERCA NELL'ELENCO, NON NEL FILE. Prima stesura: cercava
+  // `"preferenza_utente"` in tutto `admin-migrations.ts` — ma quella stringa
+  // c'e' anche dentro il `CREATE TABLE`, quindi togliendola dall'elenco il
+  // controllo restava VERDE. Trovato col collaudo, ed e' la stessa famiglia del
+  // cancello che concatenava due lingue: un file lungo contiene sempre la
+  // parola che cerchi, da qualche parte.
+  const elenco = migrazioni2.slice(
+    migrazioni2.indexOf("export const MIGRATED_TABLES"),
+    migrazioni2.indexOf("] as const;", migrazioni2.indexOf("export const MIGRATED_TABLES")),
+  );
+  check(
+    /const v49 = async/.test(migrazioni2) &&
+      /await v49\(\);/.test(migrazioni2) &&
+      elenco.includes('"preferenza_utente"') &&
+      /PRIMARY KEY \("userId", "chiave"\)/.test(migrazioni2),
+    "la v49 crea le preferenze per utente, gira, ed e' dichiarata",
+  );
+
+  // 2. ⚠️ L'ELENCO DELLE CHIAVI E' CHIUSO, E LA ROTTA LO USA. Senza, la rotta
+  // diventa un archivio chiave-valore che chiunque abbia un account puo'
+  // riempire dal browser: nessun limite al numero di righe, e il database di
+  // produzione si riempie di roba che non abbiamo scritto noi. La guardia sta
+  // in DUE punti — nella rotta e nel modulo che tocca il database — perche' il
+  // modulo un giorno lo chiamera' anche qualcun altro.
+  // ⚠️ E LA GUARDIA VA CONTATA, non cercata. Prima stesura: bastava che la
+  // parola comparisse una volta — cosi' togliendola dalla lettura restava
+  // quella della scrittura e il controllo passava. I punti d'ingresso sono due
+  // e la guardia serve in tutti e due.
+  const guardie = (soloCodice(rotta).match(/eChiavePreferenza\(/g) ?? []).length;
+  check(
+    /CHIAVI_PREFERENZA = \[/.test(pref) &&
+      guardie >= 2 &&
+      /valore\.length > MAX_VALORE/.test(soloCodice(pref)),
+    `le chiavi delle preferenze sono un elenco chiuso in tutti i punti d'ingresso (guardie: ${guardie}) e il valore ha un tetto`,
+  );
+
+  // 3. ⚠️ LA LETTURA DAL BROWSER RESTA SINCRONA. E' la riga che evita di
+  // mostrare la barra predefinita per un istante a ogni apertura dell'editor,
+  // su ogni computer. L'account e' la copia durevole, non la prima risposta.
+  check(
+    /useState<Record<RailKey, boolean>>\(readRailPrefs\)/.test(gancio) &&
+      /salvaInLocale\(\{ \.\.\.readRailPrefs\(\), \.\.\.dallAccount \}\)/.test(gancio),
+    "la barra si disegna dal browser e l'account la raggiunge dopo",
+  );
+}
+
+// ── LA LANDING NON TIENE PREZZI IN CANTINA (9/8) ────────────────────────────
+// `_landing.html` conteneva due schede prezzi con le cifre di un listino
+// abbandonato da giorni. Non le vedeva nessuno — `localizeLandingHtml`
+// sostituisce quella sezione con l'invito alla beta a ogni resa — ed e' proprio
+// per questo che erano pericolose: una bugia con la sicura tirata, pronta a
+// diventare pubblica il giorno in cui la sostituzione avesse smesso di
+// agganciare.
+{
+  const landing = read("src/app/(marketing)/_landing.html");
+  const localizzatore = read("src/lib/landing-locales.ts");
+
+  // 1. NESSUNA CIFRA NOSTRA NEL FILE STATICO.
+  // ⚠️ Questo file non puo' derivare niente da `listino.ts`: e' HTML scritto a
+  // mano. Quindi qualunque prezzo scritto qui e' una copia, e una copia
+  // diverge. I prezzi stanno su `/prezzi`, che li legge dal listino.
+  const morte = ["4,90", "9,90", "5,90", "7,90", "8,90", "14,99", "200 GB"]
+    .filter((c) => landing.includes(c));
+  check(
+    morte.length === 0 && !/class="price"/.test(landing),
+    `la landing statica non tiene cifre del listino (${morte.join(" ") || "nessuna"})`,
+  );
+
+  // 2. ⚠️ E LA SEZIONE RESTA AGGANCIABILE. Cancellarla sembrerebbe la cosa
+  // pulita, e invece toglierebbe l'invito alla beta da TUTTE le lingue: il
+  // localizzatore la cerca per `id="prezzi"` e ci mette dentro il suo testo.
+  // Qui non si controlla che «esista una sezione»: si prende l'espressione VERA
+  // dal localizzatore e le si chiede di agganciare il file vero. Se qualcuno
+  // cambia una virgola da una parte sola, questo controllo se ne accorge.
+  const sorgente = /<section class="sec container" id="prezzi"\[\\s\\S\]\*\?<\\\/section>/.test(
+    localizzatore,
+  );
+  const aggancia = /<section class="sec container" id="prezzi"[\s\S]*?<\/section>/.exec(landing);
+  check(
+    sorgente && Boolean(aggancia) && /close-cta/.test(aggancia?.[0] ?? ""),
+    "il localizzatore aggancia ancora la sezione prezzi della landing",
+  );
+}
+
 // ── LA CONFERMA PARLA LA LINGUA DEL CLIENTE (9/8) ───────────────────────────
 // ⚠️ Marco ha respinto la prima versione, che era in italiano fisso: «la tua
 // scelta non mi piace». Aveva ragione, e la misura che ha fatto emergere e'
@@ -3537,7 +3651,9 @@ const CODA_CANONICA = [
   { voce: 73, nome: "il prefisso di lingua sui modelli", stato: "Le pagine modello prendono il prefisso di lingua", pubblica: null },
   { voce: 74, nome: "il primo articolo con la copertina", stato: "Il primo articolo con la copertina va pubblicato", pubblica: null },
   { voce: 75, nome: "Progetti non duplica Home", stato: "Progetti smette di duplicare il link di Home", pubblica: null },
-  { voce: 76, nome: "i prezzi vecchi in _landing.html", stato: "I prezzi vecchi escono da", pubblica: null },
+  // ✅ 76 chiusa il 9/8: le cifre morte sono uscite da `_landing.html`, e due
+  //    cancelli impediscono che tornino. Vedi il blocco «LA LANDING NON TIENE
+  //    PREZZI IN CANTINA» piu' su.
   // 7/8, chiesta da Marco: «i prodotti che sono nel cestino vengano cancellati
   // dopo 60 giorni e automatizzi tutto con questa regola».
   // ⚠️ `pubblica` NON e' null, ed e' l'unica di questo gruppo: qui non stiamo

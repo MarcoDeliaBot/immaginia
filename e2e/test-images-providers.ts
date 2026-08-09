@@ -1,3 +1,4 @@
+import { BASE_URL } from "./e2e-base.mjs";
 import { config } from "dotenv";
 import {
   interleave,
@@ -93,7 +94,10 @@ check(pb.user.name === "Lucia" && pb.links.html.includes("pixabay.com"), "Pixaba
 
 // ── PROXY dal vivo (server locale): sicurezza ──
 void (async () => {
-  const BASE = process.env.BASE_URL || "http://localhost:3000";
+  // ⚠️ Dal modulo condiviso (9/8): una copia locale legge le variabili che si
+  // ricorda chi l'ha scritta, e questa dimenticava `E2E_BASE_URL`. Con due
+  // sessioni sulla stessa macchina significa bussare al server dell'altra.
+  const BASE = BASE_URL;
   const get = async (path: string) => {
     try {
       const r = await fetch(BASE + path, { redirect: "manual" });

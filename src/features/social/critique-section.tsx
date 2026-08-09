@@ -18,6 +18,14 @@ import { useCallback, useEffect, useState } from "react";
 import { MessageSquareQuote } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
+import { enCritique } from "@/lib/i18n/en-critique";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe di questa superficie stanno fuori dal pacchetto iniziale (voce
+// 32): chi le mostra le registra all'import. Sincrono di proposito — un
+// caricamento pigro farebbe comparire per un istante il nome grezzo di una
+// chiave al posto del testo.
+registraDizionarioExtra(enCritique);
 import { cn } from "@/lib/utils";
 import { AXIS_LABELS, CRITIQUE_AXES, type CritiqueAxis } from "@/lib/critique";
 

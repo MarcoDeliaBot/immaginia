@@ -31,6 +31,7 @@ import type { enCollab } from "./en-collab";
 import type { enBoard } from "./en-board";
 import type { enBrandKit } from "./en-brandkit";
 import type { enTodo } from "./en-todo";
+import type { enCritique } from "./en-critique";
 import type { enGallery } from "./en-gallery";
 import type { enEditor } from "./en-editor";
 import type { enQuest } from "./en-quest";
@@ -52,6 +53,7 @@ export type TranslationKey =
   | keyof typeof enBoard
   | keyof typeof enBrandKit
   | keyof typeof enTodo
+  | keyof typeof enCritique
   | keyof typeof enGallery
   | keyof typeof enEditor
   | keyof typeof enQuest;
