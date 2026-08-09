@@ -3551,9 +3551,9 @@ const CODA_CANONICA = [
   // 7/8: trovata rimisurando i criteri della issue #3 prima di chiuderla su
   // richiesta di Marco. La issue resta aperta con altri tre pezzi; questo
   // e' il solo che possa gia' fare danno, perche' il MCP remoto e' vivo.
-  { voce: 85, nome: "i prezzi salgono dal secondo anno", stato: "I prezzi salgono dal secondo anno", pubblica: null },
-  { voce: 86, nome: "i primi 500 valgono anche in annuale", stato: "I primi 500 valgono anche in annuale", pubblica: null },
-  { voce: 87, nome: "avviso 30 giorni prima di ogni aumento", stato: "Avviso 30 giorni prima di ogni aumento", pubblica: null },
+  { voce: 100, nome: "i prezzi salgono dal secondo anno", stato: "I prezzi salgono dal secondo anno", pubblica: null },
+  { voce: 101, nome: "i primi 500 valgono anche in annuale", stato: "I primi 500 valgono anche in annuale", pubblica: null },
+  { voce: 102, nome: "avviso 30 giorni prima di ogni aumento", stato: "Avviso 30 giorni prima di ogni aumento", pubblica: null },
   { voce: 89, nome: "misurare la pubblicita prima di pagarla", stato: "Misurare la pubblicita prima di pagarla", pubblica: null },
   { voce: 90, nome: "l editor delle pagine funziona solo per la home", stato: "L editor delle pagine funziona solo per la home", pubblica: null },
   { voce: 91, nome: "la timeline video a piu tracce", stato: "La timeline video a piu tracce", pubblica: null },
@@ -3747,6 +3747,22 @@ const dichiarate = bloccoOrdine.match(/Con \*\*(\d+) voci aperte\*\*/)?.[1];
 check(
   Number(dichiarate) === VOCI_VALIDE.length,
   `l'indice dichiara il numero vero di voci aperte (dice: ${dichiarate ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
+);
+
+// ── E NESSUN NUMERO E' USATO DA DUE VOCI DIVERSE (9/8) ─────────────────────
+// Quattro numeri lo erano — 84, 85, 86 e 87 — perche' due sessioni numeravano
+// in parallelo nello stesso giorno. E' lo stesso difetto dei numeri dei
+// blocchi del diario, corretto poche ore prima; qui non lo guardava nessuno.
+// ⚠️ Tre di quei quattro avevano una voce APERTA nascosta dietro il numero di
+// una chiusa: chi cercava «la voce 85» trovava «le bozze ai ticket, chiusa
+// l'8/8» e concludeva che fosse fatta, mentre la 85 vera era un impegno sui
+// prezzi dettato da Marco e mai cominciato. Un numero che indica due cose non
+// e' un appiglio: e' una trappola per chi riprende il lavoro.
+const NUMERI_INDICE = [...bloccoOrdine.matchAll(/^\|[^|]*\|\s*(?:~~)?\**(\d+[a-z]?)\**\s*—/gm)].map((m) => m[1]);
+const NUMERI_DOPPI = NUMERI_INDICE.filter((n, i) => NUMERI_INDICE.indexOf(n) !== i);
+check(
+  NUMERI_DOPPI.length === 0,
+  `nessun numero di voce e' usato da due voci diverse nell'indice (doppi: ${[...new Set(NUMERI_DOPPI)].join(", ") || "nessuno"})`,
 );
 
 // ═══════════════════════════════════════════════════════════════════════════

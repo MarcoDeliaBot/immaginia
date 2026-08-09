@@ -24,8 +24,7 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-<<<<<<< HEAD
-## 9 agosto 2026 (trentunesimo blocco) - una chiamata a R2 poteva valerne tre in fattura
+## 9 agosto 2026 (trentaduesimo blocco) - una chiamata a R2 poteva valerne tre in fattura
 
 Marco: «fai la 3, maxAttempts sul client S3». Terzo dei rilievi rimasti.
 
@@ -70,7 +69,83 @@ rosse.
 commento come stringa contigua, ma i commenti vanno a capo con `//` in mezzo,
 quindi quella frase nel file non esiste. Adesso il commento si srotola prima di
 confrontarlo. Una prova che descrive male fa correggere il codice sano.
-=======
+
+## 9 agosto 2026 (trentunesimo blocco) - l'indice della roadmap diceva di fare la cosa vietata, e quattro numeri indicavano due voci
+
+Marco: «*vai con il punto 2, sistema l'indice della roadmap*».
+
+### Il difetto che avevo già raccontato
+
+La **posizione 1** dell'ordine di priorità — cioè la prima riga che legge
+chiunque riprenda il lavoro — diceva: «*si chiude in due minuti riscrivendo la
+coda della frase*». Il **dettaglio della stessa voce**, quattrocento righe più
+sotto, dice l'opposto: «*La frase NON si tocca, ed è una decisione di Marco…
+Chi riprende non riapra la discussione sul testo: è già stata fatta*».
+
+⚠️ **E l'indice è quello che vince**, perché è quello che si legge per primo.
+Aveva anche i numeri fermi al 4 agosto: «i modelli sono **10**, l'ultimo del
+**17 luglio**, sono diciotto giorni». Sono **14** dall'8/8, e l'ultimo è
+dell'**8 agosto**.
+
+### Il difetto che NON sapevo, e che era peggio
+
+Cercando con uno script invece che a occhio, i numeri usati da **due voci
+diverse** non erano uno: erano **quattro** — 84, 85, 86 e 87.
+
+⚠️ **E in tre casi su quattro una delle due era APERTA.** Chi cercava «la voce
+85» trovava «*le bozze di risposta ai ticket, chiusa l'8/8*» e concludeva che
+fosse fatta; la 85 vera era **«i prezzi salgono dal secondo anno»**, un impegno
+sui prezzi che Marco aveva dettato l'8/8 e che non è mai stato cominciato. Lo
+stesso per la 86 (i primi 500 in annuale) e la 87 (l'avviso 30 giorni prima di
+ogni aumento). **Tre sue decisioni sui soldi, nascoste dietro numeri che si
+leggevano come «già fatto».**
+
+⚠️ **La causa è nota e documentata**: due sessioni che numerano in parallelo lo
+stesso giorno. È lo **stesso difetto** dei numeri dei blocchi di questo diario,
+corretto poche ore prima, oggi stesso. E il diario dell'8/8 se n'era perfino
+accorto — «*Due sessioni hanno chiuso la voce 84 nella stessa ora*» — e nessuno
+ha rinumerato: si è annotato il sintomo e si è tirato dritto.
+
+### La regola applicata, scritta perché non si ridiscuta
+
+Il numero è un appiglio per dire «vai con la voce N». Chi si sposta è
+**l'ultimo arrivato**; e fra una voce aperta e una chiusa si sposta
+**l'aperta**, perché è quella che qualcuno deve ancora prendere in mano e non ha
+storia alle spalle da riscrivere. Quindi: 85 → **100**, 86 → **101**,
+87 → **102**, e per le due 84 (chiuse tutte e due) si è spostata la più recente,
+quella dello spazio dell'8/8 → **103**, con scritto accanto da dove viene. Lo
+sfondo del 7/8 si tiene la **84**, che è il numero con cui è citato in mezzo
+diario e in un commento del codice.
+
+### Il cancello, che è la parte che dura
+
+Senza, questo torna: sono sempre due sessioni che numerano lo stesso giorno.
+`check-roadmap-consistency.mjs` adesso pretende che **nessun numero sia usato da
+due voci diverse** dentro l'indice. **Collaudato**: rimesso il doppione, diventa
+rosso con «doppi: 85» — e per giunta lo prendono anche altri tre controlli già
+esistenti, da angoli diversi.
+
+### Come è stato fatto, che stavolta conta
+
+⚠️ **Non ho toccato la cartella di lavoro.** `ROADMAP.md`, `DOVE-SIAMO.md` e
+`check-roadmap-consistency.mjs` erano tutti e tre in mano all'altra sessione
+(gli ultimi due addirittura già in `git add`). Ho estratto `origin/main` in una
+**copia isolata**, applicato lì le tredici sostituzioni — ognuna con il suo
+assert, e lo script si ferma se un'ancora non c'è più invece di indovinare — e
+verificato lì il cancello. Toccare i loro file per «provare» avrebbe ucciso il
+loro lavoro preparato: è la regola del 27/7, pagata due volte.
+
+`docs/DOVE-SIAMO.md` è **rigenerato**, non scritto a mano: è la quinta coda, ed
+è sorvegliata da un controllo che la ricostruisce in memoria e la confronta.
+
+### Verifiche
+
+`check-roadmap-consistency` **712/712** (erano 708: quattro controlli in più) ·
+collaudo del cancello nuovo: rosso col doppione dentro, verde appena tolto.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 (trentesimo blocco) - lo sfondo si aggiusta, e poi torna intoccabile
 
 Marco, dopo la consegna di stamattina: «*nei livelli non si vede che l'immagine
@@ -313,7 +388,6 @@ una suite avrebbe provato un codice che non esiste più. È la stessa famiglia d
 `roadmap consistency` **708/708**.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
->>>>>>> origin/main
 
 ## 9 agosto 2026 (ventiseiesimo blocco) - l'immagine del foglio va nello sfondo, e la mia prima prova mentiva
 
