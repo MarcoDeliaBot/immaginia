@@ -1448,6 +1448,14 @@ const v44 = async () => {
     ALTER TABLE "consenso_ordine"
     ADD COLUMN IF NOT EXISTS "confermaInviata" timestamp
   `);
+  // ⚠️ In che lingua gli abbiamo presentato l'ordine. Non è un dato di comodo:
+  // è parte del consenso. Fra un anno la domanda non sarà solo «che cosa aveva
+  // davanti», ma «in che lingua gliel'abbiamo scritto» — e la conferma
+  // d'ordine, che è un documento contrattuale, deve uscire in quella.
+  await db.execute(sql`
+    ALTER TABLE "consenso_ordine"
+    ADD COLUMN IF NOT EXISTS "lingua" text NOT NULL DEFAULT 'it'
+  `);
 };
 
 const v42 = async () => {

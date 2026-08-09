@@ -20,7 +20,7 @@ type Props =
   | { stato: "pronto"; piano: Piano; periodicita: Periodicita; importo: string };
 
 export const AcquistaClient = (props: Props) => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [pagare, setPagare] = useState(false);
   const [subito, setSubito] = useState(false);
   const [inCorso, setInCorso] = useState(false);
@@ -69,6 +69,12 @@ export const AcquistaClient = (props: Props) => {
           periodicita,
           obbligoDiPagare: true,
           attivazioneImmediata: subito,
+          // ⚠️ In che lingua ha letto QUESTA pagina. Il server non lo può
+          // sapere da nessun'altra parte: non c'è nessuna colonna «lingua»
+          // sull'utente, e le preferenze del browser non sono la scelta fatta
+          // col selettore in alto. Da qui arriva la lingua della conferma
+          // d'ordine, che è un documento contrattuale.
+          lingua: lang,
         }),
       });
       if (!r.ok) throw new Error(String(r.status));

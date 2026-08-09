@@ -24,7 +24,7 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 9 agosto 2026 (ventiquattresimo blocco) - «Elimina definitivamente» non eliminava niente
+## 9 agosto 2026 (venticinquesimo blocco) - «Elimina definitivamente» non eliminava niente
 
 Marco: «fai la 1, la cancellazione definitiva». Era il primo dei diciassette
 rilievi usciti dalla revisione avversariale fatta appena il tetto e' stato
@@ -76,6 +76,91 @@ registro vuoto ne accende una.
 
 ⚠️ **Non eseguito**: niente di tutto questo ha cancellato un progetto vero. La
 prima volta che si preme quel pulsante e' la prova.
+
+## 9 agosto 2026 (ventiquattresimo blocco) - «la tua scelta non mi piace»: la conferma d'ordine parla trentadue lingue
+
+*(Marco, dopo aver letto la consegna del blocco precedente: «*la tua scelta non
+mi piace. Sistema questo problema, nella roadmap, che deve essere tradotta in
+tutte le lingue, per il momento inizio con quelle europee*». La scelta respinta
+era mia, e l'avevo pure argomentata.)*
+
+### Che cosa avevo scritto, e perche' era sbagliato
+
+Avevo chiuso il blocco precedente cosi': «*la mail e' in italiano, come le altre
+otto. Non c'e' nessun posto da cui prendere la lingua del cliente… E' una scelta,
+non una dimenticanza*». Le tre ragioni erano vere una per una e la conclusione
+era sbagliata lo stesso: «non c'e' da dove prendere la lingua» descriveva un
+limite del codice, e un limite del codice e' una cosa da togliere, non un motivo
+per non fare una cosa. Un prodotto che parla trentadue lingue non puo' mandare
+**l'unico documento contrattuale che manda** in una sola.
+
+### ⚠️ E il difetto era piu' grande di quello che avevo dichiarato
+
+Andando a prendere la lingua e' venuto fuori che non era solo la mail. Misurato
+contando i dizionari: **venticinque su trentadue mostravano la schermata
+d'ordine in INGLESE**, comprese le due formule di legge. La causa e'
+`scripts/i18n-add.mjs`, che da' testo proprio a it/en/es/fr/de/pt/nl e ripiega
+sull'inglese per gli altri venticinque — comportamento giusto per un'etichetta
+qualunque, sbagliato per il pulsante da cui dipende se un contratto e'
+vincolante.
+
+Quindi il lavoro non e' stato «tradurre una mail»: e' stato **far parlare la
+lingua del cliente a tutto il flusso d'acquisto**, dalla schermata di consenso
+alla cassa di Stripe alla conferma.
+
+### Che cosa c'e' adesso
+
+· **Cinquantasei stringhe di conferma × trentadue lingue.** Stanno in
+  `features/legal/conferma-testi/<lingua>.ts` e non nei dizionari di
+  `lib/i18n/`: le legge solo il server, e metterle li' vorrebbe dire far
+  scaricare un contratto a chi apre l'editor. Ogni file dichiara
+  `: TestiConferma`, quindi una stringa che manca **non compila**.
+· **Ventun stringhe della schermata d'ordine** tradotte per davvero nei
+  venticinque dizionari che mostravano l'inglese. Le formule ufficiali di
+  ciascun Paese ci sono: «Zahlungspflichtig bestellen», «Commande avec
+  obligation de paiement», «Zamowienie z obowiazkiem zaplaty».
+· **La lingua si registra col consenso** (colonna `lingua` in
+  `consenso_ordine`, dentro la v44): e' parte di quello che il cliente aveva
+  davanti, non un dato di comodo.
+· **Anche la cassa di Stripe parla la sua lingua**, con una lista di permessi —
+  sette delle nostre trentadue non sono nell'elenco di Stripe, e passargliene
+  una che non conosce sarebbe **un pagamento che non si apre**.
+· **La conferma cita il testo VERO delle due caselle**, letto dal dizionario che
+  le ha mostrate (`conferma-testi/spunte.ts`), non da una copia tradotta a
+  parte: la sezione «che cosa hai spuntato» serve a dimostrare **che cosa**, e
+  due copie della stessa frase prima o poi divergono.
+
+### Come sono state fatte, e come sono state controllate
+
+Trentun agenti, uno per lingua, con l'istruzione che i segnaposto non si
+traducono e che tre stringhe sono formule di legge; poi **trentun revisori
+giuristi indipendenti**, uno per lingua, con l'incarico di cercare solo gli
+errori che costano — e le loro correzioni applicate in codice, **scartando**
+quelle che perdevano un segnaposto (un revisore riscrive la frase per intero e
+puo' portarsi via una graffa).
+
+⚠️ **Il primo tentativo e' fallito in blocco e non ha prodotto niente**: lo
+schema di uscita aveva novantuno proprieta' e tutte e trentun le chiamate sono
+state rifiutate. La correzione — chiedere JSON a voce e validarlo in codice — e'
+anche piu' severa: uno schema controlla i tipi, il codice controlla i
+**segnaposto**, che sono la cosa che si rompe davvero traducendo.
+
+### Misure
+
+Venti prove unitarie, di cui cinque girano su **tutte e trentadue le lingue**:
+undici sezioni, nessuna riga vuota, il modulo di recesso con le sue nove righe,
+i quattordici giorni, e soprattutto **nessun segnaposto rimasto a vista** — che
+e' la classe di guasto che una traduzione produce davvero. Quattro cancelli
+nuovi, tutti collaudati: sei difetti reintrodotti, sei rossi, compreso quello
+che Marco ha trovato. Sedici verifiche nuove in browser su quattro lingue e tre
+alfabeti, a 360px, perche' il tedesco ha parole che non si spezzano.
+
+⚠️ **Cosa resta in italiano, e perche'**: i **Termini allegati**. Tradurre
+ventitre' sezioni di contratto in trentadue lingue senza un avvocato e' piu'
+pericoloso del problema che risolve — una clausola tradotta male vale, e vale
+contro di noi. Chi non legge italiano ne' inglese riceve l'inglese, e la
+conferma, che e' nella sua lingua, glielo dice invece di lasciarglielo scoprire
+aprendo l'allegato.
 
 ## 9 agosto 2026 (ventitreesimo blocco) - la riconciliazione guarda e basta, e il periodo non era il mese
 

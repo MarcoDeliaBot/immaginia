@@ -2721,9 +2721,75 @@ const testiLegali = read("src/features/legal/legal-testi.ts");
   // E la conferma li allega davvero, invece di limitarsi a collegarli: un
   // collegamento non e' un supporto durevole (Corte di giustizia, C-49/11).
   check(
-    /allegatoTermini\(\)/.test(soloCodice(conferma)) &&
+    /allegatoTermini\(/.test(soloCodice(conferma)) &&
       /sendOrderConfirmationEmail/.test(posta),
     "la conferma d'ordine allega i Termini, non li collega soltanto",
+  );
+}
+
+// ── LA CONFERMA PARLA LA LINGUA DEL CLIENTE (9/8) ───────────────────────────
+// ⚠️ Marco ha respinto la prima versione, che era in italiano fisso: «la tua
+// scelta non mi piace». Aveva ragione, e la misura che ha fatto emergere e'
+// peggiore di quello che avevo dichiarato — non era solo la mail: **venticinque
+// dizionari su trentadue mostravano la schermata d'ordine in INGLESE**, comprese
+// le due formule di legge. Questi controlli tengono chiuso quel buco.
+{
+  const codici = read("src/lib/i18n/lingue.ts");
+  const elencate = [...codici.matchAll(/"([a-z]{2})",/g)].map((m) => m[1]);
+  check(
+    elencate.length === 32 && new Set(elencate).size === 32,
+    `l'elenco delle lingue ne dichiara trentadue distinte (${elencate.length})`,
+  );
+
+  // 1. OGNI LINGUA HA LE SUE PAROLE, SU DISCO.
+  // Il tipo garantisce che un file dichiarato sia completo; non garantisce che
+  // esista. Un `import()` verso un file mancante e' un errore di compilazione,
+  // quindi in teoria basterebbe — ma il conto qui sopra e' quello che si legge
+  // quando si aggiunge una lingua, ed e' li' che si dimentica il file.
+  const daDisco = readdirSync(resolve(root, "src/features/legal/conferma-testi"))
+    .filter((f) => /^[a-z]{2}\.ts$/.test(f))
+    .map((f) => f.slice(0, 2));
+  const senzaTesti = elencate.filter((c) => !daDisco.includes(c));
+  check(
+    senzaTesti.length === 0 && daDisco.length === elencate.length,
+    `la conferma d'ordine ha le sue parole in tutte le lingue (mancano: ${senzaTesti.join(" ") || "nessuna"})`,
+  );
+
+  // 2. ⚠️ NESSUN DIZIONARIO MOSTRA PIU' L'INGLESE SULLA SCHERMATA D'ORDINE.
+  // E' il difetto esatto che Marco ha fatto notare, misurato: `i18n-add.mjs`
+  // da' testo proprio solo a it/en/es/fr/de/pt/nl e ripiega sull'inglese per
+  // gli altri venticinque. Su una schermata qualunque e' un fastidio; su
+  // quella dove si riconosce l'obbligo di pagare e' una formula di legge che
+  // il cliente non legge nella sua lingua.
+  const spuntaInglese = "I understand that this order carries an obligation to pay";
+  const pulsanteInglese = "Order with obligation to pay";
+  const inInglese = [];
+  for (const c of elencate) {
+    if (c === "en") continue;
+    const d = read(`src/lib/i18n/${c}.ts`);
+    if (d.includes(spuntaInglese) || d.includes(pulsanteInglese)) inInglese.push(c);
+  }
+  check(
+    inInglese.length === 0,
+    `nessun dizionario lascia in inglese le formule dell'ordine (${inInglese.join(" ") || "nessuno"})`,
+  );
+
+  // 3. LA LINGUA SI REGISTRA COL CONSENSO, E LA CONFERMA LA RILEGGE.
+  // Senza il primo pezzo il server non saprebbe in che lingua ha presentato
+  // l'ordine; senza il secondo la saprebbe e non la userebbe.
+  const rotta = soloCodice(read("src/app/api/[[...route]]/subscriptions.ts"));
+  check(
+    /lingua: z\.enum\(CODICI_LINGUA\)/.test(rotta) &&
+      /scriviConsenso\(\{[\s\S]{0,400}?lingua,/.test(rotta) &&
+      /consenso\?\.lingua/.test(rotta),
+    "la lingua dell'ordine si registra col consenso e la conferma la rilegge",
+  );
+  // E la cassa di Stripe parla la stessa lingua, con una lista di permessi:
+  // un locale che Stripe non conosce e' un pagamento che non si apre.
+  check(
+    /localeStripe\(lingua\)/.test(rotta) &&
+      /SENZA_LOCALE_STRIPE/.test(read("src/features/legal/locale-stripe.ts")),
+    "anche la cassa di Stripe parla la lingua del cliente, e solo se la conosce",
   );
 }
 

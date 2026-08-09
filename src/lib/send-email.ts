@@ -453,14 +453,18 @@ export async function sendCardEmail(opts: {
 // ⚠️ Ed è l'unica che porta un ALLEGATO: i Termini nella versione accettata.
 // Il perché sta nel commento sopra `allegatoTermini`.
 //
-// ⚠️ **È SCRITTA IN ITALIANO, come le altre otto, ed è una scelta da rivedere il
-// giorno in cui si venderà davvero fuori Italia.** Non c'è nessun posto da cui
-// prendere la lingua del cliente — la tabella `user` non ha una colonna lingua e
-// nessuna funzione di posta accetta un locale — e i Termini stessi esistono solo
-// in italiano e inglese, con l'italiano autoritativo. Inventarne una traduzione
-// non riletta da nessuno, dentro l'unico documento contrattuale che mandiamo,
-// sarebbe peggio del problema che risolve. Ma va detto invece che lasciato
-// implicito: questa è la prima email da tradurre, non l'ultima.
+// ⚠️ **ED È L'UNICA TRADOTTA.** Le altre otto sono in italiano fisso; questa
+// esce in tutte e trentadue le lingue del prodotto. La prima stesura era
+// italiana come le altre e l'avevo presentata a Marco come una scelta
+// ragionata: lui l'ha respinta, e aveva ragione — un prodotto che parla
+// trentadue lingue non può mandare l'unico documento contrattuale in una sola,
+// e «non c'è da dove prendere la lingua» era un limite da togliere, non un
+// motivo. La lingua adesso si registra col consenso all'ordine.
+//
+// Restano in italiano e inglese i **Termini allegati**: tradurre ventitré
+// sezioni di contratto in trentadue lingue senza un avvocato è più pericoloso
+// del problema che risolve, perché una clausola tradotta male vale — e vale
+// contro di noi. La conferma, che è nella sua lingua, glielo dice.
 //
 // ── ⚠️ IL MOMENTO IN CUI PARTE ──
 // L'art. 51 comma 7 dice «al più tardi prima che l'esecuzione del servizio abbia
@@ -483,7 +487,13 @@ export async function sendOrderConfirmationEmail(
   const { costruisciConfermaOrdine } = await import(
     "@/features/legal/conferma-ordine"
   );
-  const { oggetto, html, allegato } = costruisciConfermaOrdine(dati);
+  const { testiConfermaDi } = await import(
+    "@/features/legal/conferma-testi"
+  );
+  const { oggetto, html, allegato } = costruisciConfermaOrdine(
+    dati,
+    await testiConfermaDi(dati.lingua),
+  );
   const allegati = [allegato];
   return (
     (await sendViaSmtp(to, from, oggetto, html, allegati)) ||
