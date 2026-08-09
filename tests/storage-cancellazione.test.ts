@@ -25,6 +25,7 @@ const senzaCommenti = (s: string) =>
 const POTA = leggi("../src/lib/server/cestino-pota.ts");
 const ROTTE = leggi("../src/app/api/[[...route]]/projects.ts");
 const GUARDIA = leggi("../src/lib/server/storage-guard.ts");
+const PROVIDER = leggi("../src/lib/storage/s3-provider.ts");
 
 /** Il corpo della rotta che cancella definitivamente. */
 const rottaDelete = () => {
@@ -174,4 +175,45 @@ test("la corsa che resta produce un messaggio, non un 502 muto", () => {
   assert.match(corpo, /una_prenotazione_viva_per_chiave/);
   assert.match(corpo, /duplicate key/);
   assert.match(corpo, /riprova fra qualche secondo/);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UNA CHIAMATA E' UNA RICHIESTA FATTURATA (9/8)
+//
+// Il client S3 riprovava da solo fino a 3 volte - il valore predefinito
+// dell'SDK, verificato in `@smithy/core`: `DEFAULT_MAX_ATTEMPTS = 3`, con la
+// condizione `attempts < maxAttempts`. Il nostro contatore ne segnava una.
+// Tutta l'aritmetica del tetto aveva dentro un moltiplicatore nascosto fino a
+// 3, quindi «zero addebiti dimostrabile nel caso peggiore» era FALSO.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("il client S3 non riprova da solo: un tentativo, una richiesta fatturata", () => {
+  const i = PROVIDER.indexOf("new S3Client({");
+  assert.ok(i > 0, "il client S3 non si costruisce piu' qui");
+  const corpo = PROVIDER.slice(i, PROVIDER.indexOf("});", i));
+  assert.match(corpo, /maxAttempts: 1,/,
+    "senza questa riga vale il predefinito dell'SDK, che e' 3");
+});
+
+test("il motivo e' scritto accanto, non solo nel diario", () => {
+  // ⚠️ Chi un giorno vorra' rialzarlo deve trovare li' il conto che ci sta
+  // sotto, non doverlo ricostruire.
+  const i = PROVIDER.indexOf("maxAttempts: 1,");
+  assert.ok(i > 0, "la riga non c'e' piu'");
+  // ⚠️ Il commento va SRAMMATO prima di cercarci dentro: le frasi si spezzano
+  // a capo con il prefisso `//` in mezzo, quindi «il tetto non limitava la
+  // bolletta» nel file non esiste come stringa contigua. Cercarla cosi' com'e'
+  // dava rosso mentre la spiegazione era al posto giusto — e una prova che
+  // descrive male fa correggere il codice sano.
+  const sopra = PROVIDER.slice(Math.max(0, i - 2600), i)
+    .replace(/^\s*\/\/\s?/gm, "")
+    .replace(/\s+/g, " ");
+  assert.match(sopra, /DEFAULT_MAX_ATTEMPTS = 3/);
+  assert.match(sopra, /il tetto non limitava la bolletta/i);
+});
+
+test("la rotta delle letture dice che il tetto dipende da quella riga", () => {
+  const files = leggi("../src/app/api/files/[...chiave]/route.ts");
+  assert.match(files, /maxAttempts: 1/);
+  assert.match(files, /s3-provider/);
 });

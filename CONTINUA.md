@@ -24,6 +24,52 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (ventottesimo blocco) - una chiamata a R2 poteva valerne tre in fattura
+
+Marco: «fai la 3, maxAttempts sul client S3». Terzo dei rilievi rimasti.
+
+### Il difetto, verificato prima di correggerlo
+
+Il client S3 non impostava `maxAttempts`, quindi valeva il predefinito
+dell'SDK. Verificato leggendolo, non ricordandolo: in `@smithy/core`
+**`DEFAULT_MAX_ATTEMPTS = 3`**, con la condizione di ritentativo
+`attempts < maxAttempts`.
+
+Su un 429 o un 503 — cioe' **proprio quando R2 e' sotto carico** — una sola
+chiamata diventava fino a **tre richieste fatturate**, mentre il nostro
+contatore ne segnava una.
+
+⚠️ Il difetto non era la lentezza: era che **il tetto non limitava la
+bolletta**. Tutta l'aritmetica su cui poggia il lavoro di due giorni
+(«900.000 sotto il milione») aveva dentro un moltiplicatore nascosto fino a 3,
+quindi la frase «zero addebiti dimostrabile nel caso peggiore» **era falsa**. E
+una promessa falsa sui soldi e' peggio di un limite piu' basso.
+
+### La correzione
+
+`maxAttempts: 1`. Da adesso **una operazione contata e' una operazione
+fatturata**, e il conto torna a essere una promessa invece di una speranza.
+
+⚠️ **Il prezzo, detto**: un guasto passeggero non viene piu' assorbito in
+silenzio. Per le **scritture** non e' grave — da oggi riprovare riusa la
+prenotazione esistente invece di sbatterci contro, quindi un secondo tentativo
+dell'utente funziona e non riconta i byte. Per le **letture** si vede
+un'immagine rotta che un ricaricamento sistema. Chi vorra' ritentare lo
+decidera' **sapendo cosa costa**, invece di scoprirlo in fattura.
+
+E il commento nella rotta delle letture adesso dice che il tetto **dipende da
+quella riga**: se un giorno qualcuno rialza il valore, quel commento diventa
+falso e il tetto con lui.
+
+**Verifiche**: typecheck pulito · 2.383 unitari verdi (3 nuovi) · build 0 ·
+`test:storage` verde. Prova validata togliendo la riga: due prove diventano
+rosse.
+
+⚠️ **Una prova mia era scritta male e l'ho corretta**: cercava una frase del
+commento come stringa contigua, ma i commenti vanno a capo con `//` in mezzo,
+quindi quella frase nel file non esiste. Adesso il commento si srotola prima di
+confrontarlo. Una prova che descrive male fa correggere il codice sano.
+
 ## 9 agosto 2026 (ventiseiesimo blocco) - l'immagine del foglio va nello sfondo, e la mia prima prova mentiva
 
 Marco, con lo scatto del pannello Livelli: «*qui c'è un problema. Io voglio che

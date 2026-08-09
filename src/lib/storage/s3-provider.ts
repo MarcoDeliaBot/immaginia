@@ -66,6 +66,31 @@ export class S3StorageProvider implements StorageProvider {
             accessKeyId: this.env.accessKeyId,
             secretAccessKey: this.env.secretAccessKey,
           },
+          // ⚠️ UN TENTATIVO SOLO, E NON È UNA RINUNCIA ALLA ROBUSTEZZA (9/8).
+          //
+          // Senza questa riga vale il valore predefinito dell'SDK, che è **3**
+          // (verificato in `@smithy/core`: `DEFAULT_MAX_ATTEMPTS = 3`, con la
+          // condizione `attempts < maxAttempts`). Su un 429 o un 503 — cioè
+          // proprio quando R2 è sotto carico — una `send()` diventava fino a
+          // **tre richieste fatturate** mentre il nostro contatore ne segnava
+          // una.
+          //
+          // Il difetto non era la lentezza: era che **il tetto non limitava la
+          // bolletta**. Tutta l'aritmetica («900.000 sotto il milione») aveva
+          // dentro un moltiplicatore nascosto fino a 3, quindi la frase «zero
+          // addebiti dimostrabile nel caso peggiore» era falsa — e una
+          // promessa falsa sui soldi è peggio di un limite più basso.
+          //
+          // Con un tentativo solo: **una operazione contata è una operazione
+          // fatturata**, e il conto torna a essere una promessa.
+          //
+          // ⚠️ Il prezzo, detto: un guasto passeggero non viene più assorbito
+          // in silenzio. Per le SCRITTURE non è grave — dal 9/8 riprovare
+          // riusa la prenotazione esistente invece di sbatterci contro, quindi
+          // un secondo tentativo dell'utente funziona e non riconta i byte.
+          // Per le LETTURE si vede un'immagine rotta che un ricaricamento
+          // sistema. Chi vuole ritentare lo decide **sapendo** cosa costa.
+          maxAttempts: 1,
           // Cloudflare R2 NON supporta i checksum CRC32 di integrità che le
           // versioni recenti dell'SDK AWS aggiungono di default (→ "XML parse
           // error"). Li chiediamo solo quando strettamente necessari.

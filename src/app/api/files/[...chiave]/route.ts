@@ -63,6 +63,14 @@ export async function GET(
   // un'operazione fatturata: senza un tetto, «zero addebiti» non e'
   // dimostrabile nel caso peggiore. La riserva operativa resta al raccoglitore.
   //
+  // ⚠️ E IL TETTO VALE SOLO PERCHE' UNA CHIAMATA E' UNA RICHIESTA (9/8).
+  // Fino a stasera il client S3 riprovava da solo fino a **tre** volte — il
+  // valore predefinito dell'SDK — mentre qui si contava **uno**: il tetto
+  // dichiarava un limite e ne lasciava passare il triplo. Adesso il client ha
+  // `maxAttempts: 1` (`lib/storage/s3-provider.ts`), quindi il numero contato
+  // qui e' il numero che arriva in fattura. Se un giorno qualcuno rialza quel
+  // valore, questo commento diventa falso e il tetto con lui.
+  //
   // ⚠️ CHE COSA VEDE L'UTENTE quando il tetto e' raggiunto, e va detto perche'
   // e' la conseguenza necessaria della scelta «nessun addebito»: i file **non
   // presenti in cache** diventano temporaneamente non disponibili. Si risponde
