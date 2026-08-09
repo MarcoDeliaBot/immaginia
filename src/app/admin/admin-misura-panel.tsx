@@ -36,6 +36,8 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
   const [caricato, setCaricato] = useState(false);
   const [salvando, setSalvando] = useState(false);
   const [esito, setEsito] = useState<{ ok: boolean; testo: string } | null>(null);
+  // Che cosa sta usando il sito ADESSO, e da dove viene. Vedi la nota sotto.
+  const [inUso, setInUso] = useState<{ id: string; origine: string } | null>(null);
 
   const leggi = useCallback(async () => {
     try {
@@ -43,6 +45,11 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
       if (!r.ok) return;
       const j = await r.json();
       setGaId(typeof j?.gaId === "string" ? j.gaId : "");
+      setInUso(
+        typeof j?.inUso === "string"
+          ? { id: j.inUso, origine: typeof j?.origine === "string" ? j.origine : "" }
+          : null,
+      );
     } catch {
       /* il pannello resta usabile: si potrà comunque salvare */
     } finally {
@@ -99,6 +106,45 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
         <strong>Lascia il campo vuoto per spegnere la misurazione</strong>: da
         quel momento nessuna pagina caricherà più Google Analytics.
       </p>
+
+      {/* ⚠️ IL CAMPO VUOTO NON VUOL DIRE «SPENTO», e questo pannello lo faceva
+          credere (9/8, chiesto da Marco: «quando lo inserisco, da qualche parte
+          deve apparire»). Se qui non è mai stato salvato niente vale l'ordine
+          di precedenza — variabile d'ambiente, poi l'identificativo predefinito
+          scritto nel codice — e il campo resta vuoto lo stesso. Misurato quel
+          giorno: la home di produzione caricava `G-3MP3BQ7QTF`, il predefinito,
+          mentre questa schermata mostrava un campo vuoto. Chi la guardava
+          concludeva «la misurazione è spenta» stando davanti a un sito che
+          misurava. Questa riga dice quale identificativo sta usando il sito
+          adesso e da dove arriva: è l'unica cosa che il campo da solo non può
+          dire. */}
+      {caricato && (
+        <p
+          data-testid="misura-in-uso"
+          className="mt-4 rounded-xl border px-3 py-2.5 text-[14.5px] leading-6 text-adm-fg"
+        >
+          {inUso?.id ? (
+            <>
+              In uso adesso: <strong>{inUso.id}</strong>{" "}
+              <span className="text-adm-muted">
+                {inUso.origine === "pannello"
+                  ? "— scelto qui nel pannello."
+                  : inUso.origine === "ambiente"
+                    ? "— dalla variabile NEXT_PUBLIC_GA_ID su Vercel, perché qui non è mai stato salvato niente."
+                    : "— predefinito scritto nel codice, perché qui non è mai stato salvato niente."}
+              </span>
+            </>
+          ) : (
+            <>
+              <strong>Nessuna misurazione.</strong>{" "}
+              <span className="text-adm-muted">
+                Il campo è stato svuotato qui: nessuna pagina carica Google
+                Analytics.
+              </span>
+            </>
+          )}
+        </p>
+      )}
 
       <label
         htmlFor="misura-ga-id"
