@@ -569,14 +569,30 @@ export const scriviSonda = async (
  *    budget gratuito e' esattamente il contrario dell'obiettivo.
  *
  * Quindi si prende un BLOCCO di operazioni in un colpo solo e lo si consuma in
- * memoria: una scrittura su Postgres ogni `LOTTO_LETTURE` letture.
+ * memoria: una scrittura su Postgres ogni blocco, non a ogni lettura.
  *
  * ⚠️ Il blocco si prenota **prima** di spenderlo. Se l'istanza muore con delle
  * operazioni non usate, le abbiamo contate senza averle fatte: sbagliamo verso
  * il **chiuso**, che e' la direzione giusta. Il contrario — contarle dopo —
  * perderebbe il conto delle letture gia' fatte, e quelle sono soldi veri.
  */
-const LOTTO_LETTURE = 100;
+// ⚠️ IL BLOCCO CRESCE, E NON PARTE DA CENTO (9/8, misurato in produzione).
+// La prima stesura prendeva 100 letture in un colpo. Su una macchina sola
+// sarebbe stato giusto; su Vercel le istanze sono TANTE e BREVI, e ognuna si
+// prendeva cento letture anche se ne serviva cinque — poi moriva portandosi via
+// il resto. Misurato sul pannello mezz'ora dopo l'apertura: **700 letture
+// contate** con il registro ancora vuoto, cioe' sette istanze da cento, mentre
+// le letture vere erano una manciata.
+//
+// Il verso dell'errore e' comodo per i soldi e **pessimo per il prodotto**: il
+// contatore arriva a sette milioni senza che nessuno abbia letto niente, e da
+// quel momento OGNI immagine del sito risponde 503 fino al 16 del mese.
+//
+// Quindi il blocco parte piccolo e cresce solo se questa istanza dimostra di
+// servire davvero: chi ne fa cinque spreca al massimo cinque, chi ne fa
+// diecimila arriva presto a cento e ammortizza la scrittura su Postgres.
+const LOTTI = [5, 20, 100] as const;
+let scalinoLotto = 0;
 let lettureDisponibili = 0;
 let periodoDelLotto = "";
 /** Quando il tetto e' pieno, non si martella il database a ogni richiesta. */
@@ -588,6 +604,7 @@ export const scordaIlLotto = () => {
   lettureDisponibili = 0;
   periodoDelLotto = "";
   inutileRiprovarePrimaDi = 0;
+  scalinoLotto = 0;
 };
 
 /**
@@ -601,6 +618,7 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
   const ora = periodo();
   if (periodoDelLotto !== ora) {
     lettureDisponibili = 0;
+    scalinoLotto = 0;
     periodoDelLotto = ora;
   }
 
@@ -614,11 +632,14 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
   }
 
   await allineaPeriodo();
+  // Il blocco di questo giro: piccolo al primo, piu' grande se l'istanza ha
+  // gia' consumato quelli prima.
+  const quante = LOTTI[Math.min(scalinoLotto, LOTTI.length - 1)];
   const r = await db.execute(sql`
     UPDATE "storage_budget"
-       SET "class_b_periodo" = "class_b_periodo" + ${LOTTO_LETTURE}
+       SET "class_b_periodo" = "class_b_periodo" + ${quante}
      WHERE "id" = 'globale'
-       AND "class_b_periodo" + ${LOTTO_LETTURE} <= ${tettoClassB(chi)}
+       AND "class_b_periodo" + ${quante} <= ${tettoClassB(chi)}
     RETURNING "id"
   `);
   if (rowsOf(r).length === 0) {
@@ -628,5 +649,6 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
     inutileRiprovarePrimaDi = Date.now() + PAUSA_QUANDO_PIENO;
     throw new StorageBloccato("classB", "Le letture sono temporaneamente sospese.");
   }
-  lettureDisponibili = LOTTO_LETTURE - 1;
+  lettureDisponibili = quante - 1;
+  scalinoLotto += 1;
 };

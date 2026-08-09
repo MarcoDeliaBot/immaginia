@@ -201,8 +201,12 @@ test("col tetto pieno la miniatura risponde 503, non 404", () => {
 test("le letture si prenotano a BLOCCHI, non una per una", () => {
   // Una scrittura su Postgres per ogni miniatura metterebbe tutte le letture in
   // fila sulla stessa riga, e si pagherebbe Neon per sorvegliare Cloudflare.
-  const corpo = GUARDIA.slice(GUARDIA.indexOf("const LOTTO_LETTURE"));
-  assert.match(corpo, /"class_b_periodo" \+ \$\{LOTTO_LETTURE\}/);
+  const corpo = GUARDIA.slice(GUARDIA.indexOf("const LOTTI = ["));
+  assert.match(corpo, /"class_b_periodo" \+ \$\{quante\}/);
+  // ⚠️ Il blocco parte PICCOLO: su Vercel le istanze sono tante e brevi, e una
+  // che ne prende cento per servirne cinque porta il contatore a sette milioni
+  // senza che nessuno abbia letto niente — e da li' ogni immagine fa 503.
+  assert.match(corpo, /const LOTTI = \[5, 20, 100\]/);
   assert.match(corpo, /lettureDisponibili -= 1;/);
 });
 
@@ -219,8 +223,8 @@ test("il blocco si prenota PRIMA di spenderlo", () => {
   // averle fatte: si sbaglia verso il chiuso. Contarle dopo perderebbe il conto
   // di letture gia' fatte, e quelle sono soldi veri.
   const corpo = GUARDIA.slice(GUARDIA.indexOf("export const prenotaLettura"));
-  const update = corpo.indexOf("class_b_periodo\" + ${LOTTO_LETTURE}");
-  const assegna = corpo.indexOf("lettureDisponibili = LOTTO_LETTURE - 1");
+  const update = corpo.indexOf('class_b_periodo" + ${quante}');
+  const assegna = corpo.indexOf("lettureDisponibili = quante - 1");
   assert.ok(update > 0 && assegna > update,
     "il blocco viene distribuito prima di essere prenotato");
 });

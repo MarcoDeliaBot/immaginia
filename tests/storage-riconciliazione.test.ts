@@ -114,9 +114,26 @@ test("la scansione ha una rotta sua, in POST e da superuser", () => {
 test("il campo si riempie DA SOLO col numero misurato", () => {
   // ⚠️ Era l'unico passo che chiedeva a una persona di leggere un pannello
   // esterno e trascrivere una cifra, cioe' il punto in cui si sbaglia.
-  assert.match(PANNELLO, /setGb\(\(s\.byteDaDichiarare \/ GB\)/);
+  assert.match(PANNELLO, /setGb\(inGigabyte\(s\.byteDaDichiarare\)\)/);
 });
 
 test("il riquadro dice che la scansione non ha scritto niente", () => {
   assert.match(PANNELLO, /non ha scritto niente/);
+});
+
+test("il numero misurato si manda ESATTO, non riconvertito dal testo", () => {
+  // ⚠️ Alla prima prova vera 20,6 MB misurati sono diventati 20,4 dichiarati:
+  // un gigabyte con tre decimali ha una granularita' di 1,07 MB, e la perdita
+  // va nella direzione sbagliata — il tetto si crede piu' libero di quanto sia.
+  assert.match(PANNELLO, /const nonToccato = byteMisurati !== null && gb === inGigabyte\(byteMisurati\)/);
+  assert.match(PANNELLO, /nonToccato\s*\?\s*byteMisurati/);
+});
+
+test("il riquadro dice che la scansione vede UN BUCKET SOLO", () => {
+  // ⚠️ Le credenziali dell'applicazione sono legate al bucket di Immaginia, ma
+  // i 10 GB gratuiti si contano per ACCOUNT: senza questa riga il campo — che
+  // chiede il totale dell'account — verrebbe riempito col numero di un bucket
+  // solo, e nessuno se ne accorgerebbe.
+  assert.match(PANNELLO, /solo il bucket di Immaginia/);
+  assert.match(PANNELLO, /sommato a mano/);
 });

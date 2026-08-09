@@ -66,6 +66,10 @@ interface Scansione {
 
 const GB = 1024 * 1024 * 1024;
 
+/** I byte come li mostra il campo. Tenuto in un posto solo: chi confronta il
+ *  testo con questa forma sa se la persona l'ha modificato a mano. */
+const inGigabyte = (byte: number) => (byte / GB).toFixed(4).replace(".", ",");
+
 const peso = (byte: number) =>
   byte >= GB
     ? `${(byte / GB).toFixed(2)} GB`
@@ -79,6 +83,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
   const [gb, setGb] = useState("");
   const [errore, setErrore] = useState<string | null>(null);
   const [scansione, setScansione] = useState<Scansione | null>(null);
+  const [byteMisurati, setByteMisurati] = useState<number | null>(null);
 
   const leggi = useCallback(async () => {
     setInCorso(true);
@@ -104,8 +109,15 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
       try {
         // ⚠️ Si manda in BYTE, non in gigabyte: la conversione avviene qui, una
         // volta sola, e il server riceve l'unita' con cui ragiona il tetto.
+        // ⚠️ Se il campo e' ancora quello riempito dalla scansione si manda il
+        // numero MISURATO, non quello riletto dal testo: la scrittura in
+        // gigabyte e' per gli occhi, e riconvertirla perde byte verso il basso.
+        // Se invece la persona l'ha modificato, vince quello che ha scritto.
+        const nonToccato = byteMisurati !== null && gb === inGigabyte(byteMisurati);
         const byteGiaOccupati = apri
-          ? Math.round(Number(gb.replace(",", ".")) * GB)
+          ? nonToccato
+            ? byteMisurati
+            : Math.round(Number(gb.replace(",", ".")) * GB)
           : undefined;
         const r = await fetch("/api/maintenance/storage-tetto", {
           method: "POST",
@@ -122,7 +134,7 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
         setInCorso(false);
       }
     },
-    [adminKey, gb, leggi],
+    [adminKey, gb, byteMisurati, leggi],
   );
 
   // ── LA SCANSIONE: conta il bucket invece di far scrivere un numero a mano ──
@@ -140,7 +152,17 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
       // ⚠️ Il campo si riempie DA SOLO col numero misurato: era l'unico passo
       // che chiedeva a una persona di leggere un pannello esterno e trascrivere
       // una cifra — cioe' il punto in cui si sbaglia.
-      else setGb((s.byteDaDichiarare / GB).toFixed(3).replace(".", ","));
+      else {
+        // ⚠️ E I BYTE ESATTI SI TENGONO DA PARTE (9/8, secondo giro).
+        // Il campo mostra i gigabyte, che sono leggibili; ma un gigabyte con
+        // tre decimali ha una granularita' di **1,07 MB**, e alla prima prova
+        // vera 20,6 MB misurati sono diventati 20,4 dichiarati: 199 kB
+        // spariti, cioe' il tetto si crede piu' libero di quanto sia. Poco?
+        // Si', ma nella direzione sbagliata. Se il campo non viene toccato a
+        // mano si manda il numero MISURATO, non quello riletto dal testo.
+        setByteMisurati(s.byteDaDichiarare);
+        setGb(inGigabyte(s.byteDaDichiarare));
+      }
     } catch (e) {
       setErrore(e instanceof Error ? e.message : "scansione fallita");
     } finally {
@@ -276,6 +298,20 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
               {scansione.orfani === 0 && scansione.fantasmi === 0 && scansione.completa && (
                 <p>Registro e bucket coincidono.</p>
               )}
+              {/* ⚠️ LA SCANSIONE VEDE UN BUCKET SOLO, E VA DETTO (9/8).
+                  Le credenziali dell'applicazione sono legate al bucket di
+                  Immaginia: gli altri bucket dell'account non li può nemmeno
+                  elencare. Ma i 10 GB gratuiti si contano per ACCOUNT, quindi
+                  il numero qui sopra è una PARTE del totale che conta per la
+                  fattura. Senza questa riga il campo qui sotto — che chiede
+                  «il totale dell'account» — verrebbe riempito con il numero di
+                  un bucket solo, e nessuno se ne accorgerebbe. */}
+              <p>
+                ⚠️ Questo è <b>solo il bucket di Immaginia</b>: l&apos;applicazione gli
+                altri non li vede. Se nell&apos;account ce ne sono, il loro spazio va
+                <b> sommato a mano</b> nel campo qui sotto — i 10 GB gratuiti si
+                contano per account.
+              </p>
               <p className="text-adm-muted">
                 ⚠️ Questa scansione <b>non ha scritto niente</b>: né su R2, né sul
                 registro, né sui contatori. Ha solo guardato.
