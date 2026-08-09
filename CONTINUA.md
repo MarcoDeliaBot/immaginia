@@ -24,52 +24,95 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 9 agosto 2026 (trentaquattresimo blocco) - ogni salvataggio lasciava indietro una miniatura
+## 9 agosto 2026 (trentaquattresimo blocco) - la voce 99 chiedeva una cosa consegnata lo stesso giorno in cui era stata scritta
 
-Marco: «fai la 5, le miniature vecchie». Quinto dei rilievi.
+Marco: «*correggi la voce 99*».
 
-### Il difetto
+### Che cosa diceva, e che cosa e' vero
 
-Dall'8/8 la chiave della miniatura e' derivata dal contenuto: contenuto nuovo,
-chiave nuova. E' la cosa giusta per la cache — ma **nessuno toglieva la
-precedente**.
+La voce 99 divide il lavoro in due meta'. Quella di Marco — creare gli otto
+prezzi sul cruscotto Stripe — e' aperta e resta aperta. Quella mia era scritta
+cosi': «*la mappa piano→Price ID vive sul server, e il browser non deve poter
+nominare un prezzo … va scritta prima che i prezzi esistano, non dopo*».
 
-L'editor salva con mezzo secondo di ritardo e rigenera la miniatura ogni volta.
-Cento salvataggi in un'ora sono cento miniature da ~30 kB: **~3 MB l'ora, per
-progetto, per sempre**.
+**E' consegnata dall'8/8**, misurata e non dedotta:
 
-⚠️ E non produceva **nessun allarme di divergenza**, che e' la parte che lo
-rendeva insidioso: sono byte veri, scritti da noi e contati da noi, quindi R2 e
-il contatore restavano perfettamente allineati. La scansione avrebbe detto
-«registro e bucket coincidono». Il primo segnale sarebbe stato il tetto che
-rifiuta ogni caricamento con motivo «globale» — cioe' a spazio finito.
+· `VARIABILI_PREZZO` in `features/prezzi/listino.ts` contiene solo i **nomi**
+  delle otto variabili, con scritto accanto il motivo — quel file lo importa
+  anche il browser, e un identificativo di prezzo letto dal client e' un
+  identificativo che il client puo' cambiare;
+· i valori li risolve il server, `risolviPrezzoIn(process.env, …)` chiamata dal
+  checkout in `subscriptions.ts`.
 
-### La correzione, e perche' non costa niente
+⚠️ **E non e' rimasta una buona intenzione: tre cancelli la tengono ferma**, e
+c'erano gia'. Il checkout prende il prezzo dal listino e non da una variabile
+scritta a mano; se quel prezzo non e' configurato **rifiuta** invece di far
+pagare altro; il corpo accettato porta `piano`, `periodicita` e le due spunte,
+**mai** un prezzo ne' la fascia.
 
-Alla conferma di una miniatura nuova, `tieniSoloUltima` toglie le altre sotto
-`thumbs/<progetto>/`.
+### Quello che resta davvero, e non e' quello che c'era scritto
 
-⚠️ **L'elenco delle vecchie lo da' Postgres, non R2.** Elencarle su R2
-costerebbe **una operazione Class A per salvataggio** — e Class A e' la classe
-scarsa, un milione al mese contro dieci. Da Postgres costa zero, e su R2 la
-cancellazione **non e' fatturata**: quindi ripulire e' gratis.
+Cercando chi legge cosa e' venuto fuori il residuo vero, che e' la
+riconciliazione promessa in `docs/COSE-DI-MARCO.md` — «*le due variabili vecchie
+le riconcilio io con un commit*» — e mai fatta:
 
-⚠️ **Prima l'oggetto, poi la riga.** Al contrario, un oggetto che non si
-cancella resterebbe su R2 senza piu' nessuna riga che lo nomina: pagato per
-sempre e irraggiungibile.
+· **`STRIPE_PRICE_ID` non ha nessun lettore in `src/`.** Restano il suo
+  commento in `piani.ts` e la sua dichiarazione in `lib/ambiente.ts`, dove e'
+  marcata necessaria alla funzione con scritto «*senza, il checkout parte e non
+  sa cosa far pagare*». **Falso dall'8/8**: senza, il checkout rifiuta con
+  «Prezzo non configurato». Quindi il pannello dell'ambiente segnala mancante
+  una variabile che non serve piu' — cioe' manda a cercare un guasto che non
+  c'e'.
+· **`pianoDelPrezzo` in `piani.ts` non ha piu' chiamanti di produzione**: lo
+  citano solo tre commenti e le sue prove, mentre il lavoro vero lo fa
+  `pianoDaPrezzoIn`. E porta un commento che dice «*esiste un solo
+  `STRIPE_PRICE_ID`*», vero fino all'8/8 e oggi no: sono otto.
 
-⚠️ **E non puo' far fallire il salvataggio.** `tieniSoloUltima` non lancia mai:
-un progetto non salvato e' un lavoro perso, una miniatura vecchia rimasta
-indietro e' qualche kilobyte che la scansione ritrova. La pulizia tocca solo le
-chiavi di chi sta salvando, e mai quella appena scritta.
+⚠️ **`STRIPE_PRICE_ID_ULTRA` invece non si tocca**, e va detto perche' sembra
+la gemella della precedente: `listino-prezzi.ts` la usa come ripiego
+**dichiarato** per le righe vecchie, quelle in cui il webhook scriveva il
+prodotto al posto del prezzo. Si toglie quando quelle righe saranno migrate,
+non adesso.
 
-**Verifiche**: typecheck pulito · 2.395 unitari verdi (5 nuovi) · build 0 ·
-cancello roadmap verde. Tre mutazioni — pulizia tolta, filtro sul proprietario
-tolto, ordine invertito — e ognuna accende la sua prova.
+⛔ **Non l'ho fatta in questo blocco**: Marco ha chiesto di correggere la voce,
+non di riconciliare il codice, ed e' un lavoro suo separato — venti minuti, e
+mi basta un si'. Allargare un compito e' una cosa che qui e' gia' costata uno
+stop esplicito.
 
-⚠️ **Non eseguito**: nessun salvataggio vero e' passato di qui. Le miniature
-gia' accumulate finora **restano**: le toglie la scansione, o la prossima
-cancellazione del progetto.
+### Perche' la riga era falsa, che vale piu' della correzione
+
+La voce e' stata scritta l'8/8 rileggendo 638 messaggi. Il lavoro e' arrivato
+**lo stesso giorno**, dal blocco L4, da un'altra sessione. Nessuno e' tornato
+indietro a riscriverla. E' la stessa forma della issue #3 rimasta indietro di
+settantatre' minuti, e della lista «Dove siamo» che chiedeva a Marco una cosa
+gia' fatta.
+
+⚠️ **E nessun cancello la vede.** Contro «il testo di una voce non e' piu'
+vero» non c'e' automatismo: lo dice ROADMAP.md stessa, e la voce 25 l'aveva
+gia' dimostrato — il gate era verde perche' la voce **esisteva**. L'unica cosa
+che l'ha trovata e' stata una rilettura chiesta da Marco. Un cancello utile
+esisterebbe — pretendere che ogni variabile dichiarata «necessaria alla
+funzione» in `ambiente.ts` sia letta da qualche parte in `src/` — ma oggi
+sarebbe **rosso**, ed e' proprio il residuo qui sopra: si scrive insieme alla
+riconciliazione, non prima.
+
+### Come e' stato fatto
+
+⚠️ **Non ho toccato la cartella di lavoro.** `ROADMAP.md`, `docs/DOVE-SIAMO.md`
+e `check-roadmap-consistency.mjs` sono tutti e tre in mano all'altra sessione,
+i primi due gia' in `git add`. Ho estratto `origin/main` in una copia isolata,
+applicato li' le due sostituzioni — ognuna con il suo assert, e lo script si
+ferma se un'ancora non c'e' piu' invece di indovinare — e verificato li' il
+cancello. `docs/DOVE-SIAMO.md` e' **rigenerato**, non scritto a mano.
+
+### Verifiche
+
+Controllo positivo **prima** di toccare niente: il cancello sulla copia intatta,
+**712 su 712**, uscita 0 letta senza involucri. Dopo la correzione: **712 su
+712**, compreso il confronto che rigenera «Dove siamo» in memoria e lo paragona
+al file.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
 ## 9 agosto 2026 (trentatreesimo blocco) - i contatori adesso si possono far scendere
 

@@ -517,68 +517,6 @@ const prenotaOppureRiusa = async (opts: {
   }
 };
 
-/**
- * Sotto un prefisso tiene SOLO la chiave indicata e toglie le altre.
- *
- * ── ⚠️ IL DIFETTO CHE RIPARA (9/8) ──
- * Dall'8/8 le miniature hanno una chiave derivata dal contenuto: contenuto
- * nuovo, chiave nuova. Ottimo per la cache — e pessimo per lo spazio, perche'
- * **nessuno toglieva la precedente**. L'editor salva con un ritardo di mezzo
- * secondo e rigenera la miniatura ogni volta: cento salvataggi in un'ora sono
- * cento miniature da ~30 kB, cioe' ~3 MB l'ora **per progetto**, per sempre.
- *
- * ⚠️ E non produceva nessun allarme di divergenza: R2 e il contatore restavano
- * allineati: sono byte veri, scritti da noi, contati da noi. Il primo segnale
- * sarebbe stato il tetto che rifiuta ogni caricamento con motivo «globale».
- *
- * ── PERCHE' NON COSTA NIENTE ──
- * L'elenco delle vecchie lo da' **Postgres**, non R2: zero operazioni Class A,
- * che e' la classe scarsa. E su R2 la cancellazione **non e' fatturata**
- * (verificato sulla documentazione Cloudflare). Quindi ripulire e' gratis.
- *
- * ⚠️ NON LANCIA MAI. Se la pulizia fallisce, il salvataggio dell'utente non
- * deve fallire con lei: si lascia traccia e si va avanti. Quello che resta
- * indietro lo ritrova la scansione.
- */
-export const tieniSoloUltima = async (opts: {
-  prefisso: string;
-  chiaveDaTenere: string;
-  userId: string;
-}): Promise<number> => {
-  try {
-    const vecchie = rowsOf(
-      await db.execute(sql`
-        SELECT "chiave" FROM "user_file"
-         WHERE "chiave" LIKE ${`${opts.prefisso}%`}
-           AND "chiave" <> ${opts.chiaveDaTenere}
-           AND "userId" = ${opts.userId}
-         LIMIT 200
-      `),
-    );
-    if (!vecchie.length) return 0;
-
-    const storage = getStorage();
-    let tolte = 0;
-    for (const v of vecchie) {
-      const chiave = String(v.chiave);
-      try {
-        // ⚠️ PRIMA L'OGGETTO, POI LA RIGA. Al contrario, un oggetto che non si
-        // cancella resterebbe su R2 senza piu' nessuna riga che lo nomina:
-        // pagato per sempre e irraggiungibile.
-        await storage.delete(chiave);
-        await dimenticaConTetto(chiave);
-        tolte += 1;
-      } catch {
-        /* una che resiste non ferma le altre: la ritrova la scansione */
-      }
-    }
-    return tolte;
-  } catch (e) {
-    console.error("[tieniSoloUltima] pulizia fallita:", e instanceof Error ? e.message : e);
-    return 0;
-  }
-};
-
 // ── LA PORTA ───────────────────────────────────────────────────────────────
 
 export interface EsitoScrittura {

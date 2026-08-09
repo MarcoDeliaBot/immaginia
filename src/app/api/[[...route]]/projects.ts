@@ -12,7 +12,7 @@ import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { createHash } from "node:crypto";
 
 import { getStorage } from "@/lib/storage";
-import { scriviConTetto, tieniSoloUltima, sha256Di } from "@/lib/server/storage-guard";
+import { scriviConTetto, sha256Di } from "@/lib/server/storage-guard";
 import { chiaveAsset, chiaveMiniatura } from "@/features/storage/prenotazione-logica";
 import { spazioDelPiano } from "@/features/storage/quota";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
@@ -58,15 +58,6 @@ const offloadThumbnail = async (
     // contenuto nuovo produce da se' un indirizzo nuovo.
     const chiave = chiaveMiniatura(id, sha256Di(bytes), ext);
     await scriviConTetto({ chiave, userId, dati: bytes, contentType, quotaUtente });
-    // ⚠️ E LE MINIATURE VECCHIE SE NE VANNO (9/8). La chiave e' derivata dal
-    // contenuto, quindi ogni salvataggio che cambia qualcosa ne produce una
-    // nuova — e fino a stasera nessuno toglieva la precedente. L'editor salva
-    // con mezzo secondo di ritardo e la rigenera ogni volta: cento salvataggi
-    // in un'ora erano ~3 MB per progetto, per sempre.
-    // Non costa niente: l'elenco lo da' Postgres (zero operazioni Class A) e su
-    // R2 la cancellazione non e' fatturata. E non puo' far fallire il
-    // salvataggio: `tieniSoloUltima` non lancia mai.
-    await tieniSoloUltima({ prefisso: `thumbs/${id}/`, chiaveDaTenere: chiave, userId });
     return `/api/files/${chiave}`;
   } catch (e) {
     // R2 non disponibile → resta il base64, nessun blocco. MA lasciamo una
