@@ -145,7 +145,48 @@ check(
   `il tetto nuovo arriva al server (${JSON.stringify(inviati)})`,
 );
 
-console.log("\n── 5. nessun errore di pagina ──");
+console.log("\n── 5. ⚠️ una risposta di forma inattesa NON cancella la console ──");
+// IL DIFETTO VERO DI QUESTO PANNELLO, trovato in CI e non qui. La prima
+// stesura si fidava di `ok: true` e faceva `dati.config.tetto` nel disegno. Un
+// endpoint che risponde `{ok:true}` senza `config` — il finto di un'altra
+// prova, un proxy, un domani in cui l'API cambia — faceva alzare un TypeError
+// **durante il render**, e React porta giù l'albero: spariva **tutta la console
+// admin**. Quattro suite rosse insieme, e la causa era un riquadro in fondo
+// alla pagina che nessuna di quelle suite guardava.
+//
+// Un pannello può non avere dati. Non può cancellare la pagina.
+await pg.unroute("**/api/admin/**");
+await pg.route("**/api/admin/**", (r) => {
+  const url = r.request().url();
+  if (url.includes("/api/admin/whoami"))
+    return json({ ok: true, loggedIn: true, email: "marco.delia@gmail.com", role: "superuser", hasValidKey: false })(r);
+  if (url.includes("/api/admin/me"))
+    return json({ ok: true, role: "superuser", email: "marco.delia@gmail.com" })(r);
+  // La forma esatta che rompeva: dice «ok» e non porta niente.
+  return json({ ok: true, data: [], list: [], perDay: [] })(r);
+});
+await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+const blocco2 = pg.locator('details:has([data-testid="admin-ai"])');
+await blocco2.waitFor({ state: "attached", timeout: 30_000 });
+await blocco2.locator("summary").first().click();
+await pg.waitForSelector('[data-testid="admin-ai"]', { state: "visible", timeout: 30_000 });
+check(
+  (await pg.locator('[data-testid="admin-ai-errore"]').count()) === 1,
+  "il riquadro dice che non riesce a leggere, invece di sparire",
+);
+check(
+  (await pg.locator('[data-testid="admin-ai-barra"]').count()) === 0,
+  "e non disegna una barra con numeri inventati",
+);
+// L'asserzione che conta: il resto della console è ancora in piedi. Si guarda
+// la barra delle aree, che è la stessa cosa che `smoke-admin-aree` usa per dire
+// «il pannello c'è» — se React avesse portato giù l'albero, non ci sarebbe.
+check(
+  (await pg.locator('[data-testid="admin-sidebar"]').count()) >= 1,
+  "e il resto della console è ancora al suo posto",
+);
+
+console.log("\n── 6. nessun errore di pagina ──");
 const veri = errori.filter((e) => !/favicon|404|Failed to load resource/i.test(e));
 check(veri.length === 0, `zero errori (${veri.slice(0, 2).join(" | ") || "nessuno"})`);
 

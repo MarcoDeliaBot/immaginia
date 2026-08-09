@@ -57,12 +57,21 @@ export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
     try {
       const r = await fetch("/api/admin/consumi-ai", { headers: adminHeaders(adminKey) });
       const b = await r.json().catch(() => null);
-      if (!r.ok || !b?.ok) {
-        setErrore(b?.error ?? `risposta ${r.status}`);
+      // ⚠️ NON BASTA `ok`: SI GUARDA LA FORMA (9/8, difetto trovato in CI).
+      // La prima stesura si fidava di `b.ok` e faceva `dati.config.tetto` nel
+      // render. Un endpoint che risponde `{ok:true}` senza `config` — un finto
+      // di prova, un proxy, un domani in cui l'API cambia — faceva alzare un
+      // TypeError DURANTE IL DISEGNO, e React porta giu' l'albero: **spariva
+      // tutta la console admin**, non solo questo riquadro. Quattro suite
+      // rosse insieme, e la causa era un riquadro in fondo alla pagina.
+      // Un pannello puo' non avere dati; non puo' cancellare la pagina.
+      if (!r.ok || !b?.ok || !b.config || typeof b.globale !== "number") {
+        setErrore(b?.error ?? `risposta inattesa (${r.status})`);
+        setDati(null);
         return;
       }
       setDati(b);
-      setTetto(b.config?.tetto ?? "");
+      setTetto(b.config.tetto ?? "");
     } catch (e) {
       setErrore(e instanceof Error ? e.message : String(e));
     } finally {
@@ -101,8 +110,10 @@ export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
     [adminKey, carica],
   );
 
-  const perc = dati ? percentualeTetto(dati.globale, dati.config.tetto) : 0;
-  const limite = dati ? tettoDa(dati.config.tetto) : 0;
+  // Cintura oltre alla guardia: anche se un giorno passasse un dato a meta',
+  // il disegno non deve poter alzare. Le due cose insieme, non una sola.
+  const perc = dati ? percentualeTetto(dati.globale, dati.config?.tetto) : 0;
+  const limite = dati ? tettoDa(dati.config?.tetto) : 0;
 
   return (
     // ⚠️ NESSUN TITOLO QUI DENTRO: lo da' gia' `AdminBlocco` che lo contiene.
@@ -148,9 +159,9 @@ export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
                 />
               </div>
               <p className="mt-2 text-[14px]" data-testid="admin-ai-stato">
-                {dati.stato.acceso ? (
+                {dati.stato?.acceso ? (
                   <span className="font-semibold text-adm-ok">L&apos;AI è accesa.</span>
-                ) : dati.stato.motivo === "spenta-a-mano" ? (
+                ) : dati.stato?.motivo === "spenta-a-mano" ? (
                   <span className="font-semibold text-adm-guasto">
                     L&apos;AI è spenta a mano: nessuno può generare.
                   </span>
@@ -167,8 +178,8 @@ export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
               <div>
                 <h3 className="text-[15px] font-semibold text-adm-fg">Per tipo</h3>
                 <ul className="mt-1 space-y-1 text-[14px] text-adm-fg-2" data-testid="admin-ai-tipi">
-                  {dati.perOperazione.length === 0 && <li>Nessun consumo questo mese.</li>}
-                  {dati.perOperazione.map((o) => (
+                  {(dati.perOperazione ?? []).length === 0 && <li>Nessun consumo questo mese.</li>}
+                  {(dati.perOperazione ?? []).map((o) => (
                     <li key={o.operazione}>
                       {NOMI[o.operazione] ?? o.operazione}: <strong>{o.totale}</strong>
                     </li>
@@ -181,8 +192,8 @@ export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
                   className="mt-1 space-y-1 text-[14px] text-adm-fg-2"
                   data-testid="admin-ai-persone"
                 >
-                  {dati.persone.length === 0 && <li>Nessuno, per ora.</li>}
-                  {dati.persone.map((p) => (
+                  {(dati.persone ?? []).length === 0 && <li>Nessuno, per ora.</li>}
+                  {(dati.persone ?? []).map((p) => (
                     <li key={p.userId}>
                       <code className="text-[13px]">{p.userId.slice(0, 8)}…</code>{" "}
                       <strong>{p.totale}</strong>
@@ -234,29 +245,29 @@ export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
               <button
                 type="button"
                 data-testid="admin-ai-interruttore"
-                disabled={busy || !dati.config.leggibile}
+                disabled={busy || !dati.config?.leggibile}
                 onClick={() => {
                   // ⚠️ La conferma sta solo qui: spegnere l'AI la toglie a tutti
                   // in quel momento. Chiedere conferma per ogni cosa insegna a
                   // premere «sì» senza leggere.
                   if (
-                    !dati.config.spenta &&
+                    !dati.config?.spenta &&
                     !window.confirm(
                       "Spegnere l'AI per tutti? Le funzioni che generano immagini risponderanno che sono spente.",
                     )
                   ) {
                     return;
                   }
-                  void salva({ spenta: !dati.config.spenta });
+                  void salva({ spenta: !dati.config?.spenta });
                 }}
                 className={`adm-btn mt-4 ${
-                  dati.config.spenta ? "adm-btn-primario" : "adm-btn-guasto"
+                  dati.config?.spenta ? "adm-btn-primario" : "adm-btn-guasto"
                 }`}
               >
                 <Power className="size-4" />
-                {dati.config.spenta ? "Riaccendi l'AI" : "Spegni l'AI per tutti"}
+                {dati.config?.spenta ? "Riaccendi l'AI" : "Spegni l'AI per tutti"}
               </button>
-              {!dati.config.leggibile && (
+              {!dati.config?.leggibile && (
                 <p className="mt-2 text-[14px] text-adm-allerta">
                   La tabella delle impostazioni non risponde: l&apos;interruttore
                   non si può girare finché non si legge.

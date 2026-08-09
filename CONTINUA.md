@@ -298,6 +298,31 @@ leva che non c'e'.
 695/695. ⚠️ Il typecheck globale segnala solo file `.next/types` mancanti,
 ripuliti da un'altra build: zero errori dal codice, e la build passa.
 
+### ⚠️ E un rosso mio, trovato dalla CI e non da me
+
+Dopo la spinta, quattro suite **admin** rosse insieme. Le mie due erano verdi,
+quindi la tentazione era dire «non e' mia». L'ho isolato invece di dedurlo:
+spento il pannello, ricostruito, e `smoke-admin-aree` e' tornato verde. **Era
+mio.**
+
+La causa: il pannello si fidava di `ok: true` e faceva `dati.config.tetto`
+**durante il disegno**. Un endpoint che risponde `{ok: true}` senza `config` —
+il finto di un'altra prova, un proxy, un domani in cui l'API cambia — alza un
+TypeError nel render, e React porta giu' l'albero: spariva **tutta la console
+admin**, non solo il mio riquadro. Quattro suite rosse, e la causa era un
+riquadro in fondo alla pagina che nessuna di quelle quattro guardava.
+
+⚠️ **La lezione non e' «controlla i dati»**, che si sa. E': un pannello puo'
+non avere dati, non puo' cancellare la pagina. Adesso c'e' una guardia sulla
+FORMA della risposta, una cintura nel disegno (`dati.config?.…`), e un caso in
+`smoke-consumi-ai` che risponde con quella forma esatta e pretende che il resto
+della console sia ancora in piedi.
+
+⚠️ **E una cosa su di me**: avevo lanciato le mie suite e non quelle admin,
+dopo aver aggiunto un pannello ALLA CONSOLE ADMIN. E' la stessa regola gia'
+scritta il 5/8 per la navigazione — «una modifica si prova col GRUPPO, non con
+le suite che sospetti» — applicata a una superficie diversa.
+
 ### E un tetto sforato, pagato invece che alzato
 
 Le due rotte nuove hanno portato `admin.ts` a **1.087 righe su 1.040**. La
