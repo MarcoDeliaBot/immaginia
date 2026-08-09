@@ -297,6 +297,41 @@ miniatura e le immagini restano dentro il database, che è il ripiego previsto.
    un banco fermo — e sono le uniche che dimostrano la correttezza sotto carico.
 3. **La riconciliazione in sola osservazione** (mia), che userà `elenca()` per
    contare il bucket davvero invece di fidarsi di un numero dichiarato a mano.
+## 9 agosto 2026 (terzo blocco) - il pannello di Analytics diceva «vuoto» mentre il sito misurava
+
+Marco, mandando la schermata di Google Analytics: «*quando lo inserisco, lo devi
+fare in modo che da qualche parte appaia*».
+
+**Aveva ragione, e il difetto era peggiore di come lo aveva descritto.** Misurato
+il 9/8 sulla produzione: la home carica `gtag/js?id=` **`G-3MP3BQ7QTF`** — cioè
+`ID_GA_PREDEFINITO`, l'identificativo **scritto nel codice** — mentre in `/admin`
+→ «Google Analytics» il campo appare **vuoto**, sotto la frase «Vuoto =
+misurazione spenta».
+
+⚠️ **Le due cose insieme dicono il falso.** L'ordine di precedenza è giusto ed è
+documentato in `misura-store.ts` — pannello, poi `NEXT_PUBLIC_GA_ID`, poi il
+predefinito — e la distinzione fra `null` («mai deciso») e `""` («spento da
+Marco») è la parte fatta bene. Quello che mancava è che **il pannello mostrava
+solo il valore salvato**, cioè `""` in entrambi i casi: chi guarda non ha modo di
+distinguere «spenta» da «accesa su un identificativo che non ho scelto io».
+
+Adesso `GET /api/admin/misura` risponde anche `inUso` e `origine`, e sopra il
+campo c'è una riga sola: «**In uso adesso: G-… — predefinito scritto nel codice
+/ dalla variabile su Vercel / scelto qui nel pannello**», oppure «**Nessuna
+misurazione**» quando il campo è stato svuotato davvero.
+
+⚠️ **E questa superficie non era coperta da nessuna prova**: cercato,
+`misura-ga-id` non compare in nessun file di `e2e/`. Non l'ho aggiunta in questo
+blocco — è una voce, non un dettaglio — ma sta scritto qui perché la prossima
+volta non venga trovata di nuovo per caso.
+
+**Verifiche**: `npm run check` intero **verde** (dopo la lezione di stamattina,
+che il rosso su main l'ho fatto verificando solo i cancelli che avevo toccato) ·
+`smoke-admin-aree` e `smoke-admin-ui` verdi, cioè la riga nuova passa la misura
+del contrasto di ogni testo della console **nei due temi**, con la sonda tarata
+(21,00 e 4,54 sui controlli positivi).
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
 ## 9 agosto 2026 (ventunesimo blocco) - i consumi si vedono, e ci sono due leve (L9)
 

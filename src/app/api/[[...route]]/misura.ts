@@ -16,7 +16,7 @@ import { z } from "zod";
 import { zValidator } from "@hono/zod-validator";
 
 import { adminAuthUserId, allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
-import { leggiIdGaSalvato, salvaIdGa } from "@/lib/server/misura-store";
+import { idGaConfigurato, leggiIdGaSalvato, salvaIdGa } from "@/lib/server/misura-store";
 
 export const FORMA_GA = /^G-[A-Z0-9]{6,}$/;
 
@@ -34,7 +34,22 @@ const app = new Hono<{ Variables: AdminVariables }>()
   .get("/", async (c) => {
     if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
     const salvato = await leggiIdGaSalvato();
-    return c.json({ ok: true, gaId: salvato ?? "", maiImpostato: salvato === null });
+    // ⚠️ IL CAMPO VUOTO NON VUOL DIRE «SPENTO», E FINO A OGGI IL PANNELLO LO
+    // FACEVA CREDERE (9/8, chiesto da Marco). Se nessuno ha mai salvato niente
+    // vale l'ordine di precedenza: variabile d'ambiente, poi l'identificativo
+    // predefinito scritto nel codice. Misurato lo stesso giorno: la home di
+    // produzione caricava `G-3MP3BQ7QTF` — il predefinito — mentre questo campo
+    // era vuoto. Chi guardava il pannello concludeva «la misurazione e' spenta»
+    // e stava guardando un sito che misurava. Qui si risponde anche a «quale
+    // identificativo sta usando il sito ADESSO, e da dove viene».
+    const inUso = idGaConfigurato(salvato);
+    return c.json({
+      ok: true,
+      gaId: salvato ?? "",
+      maiImpostato: salvato === null,
+      inUso: inUso ?? "",
+      origine: salvato !== null ? "pannello" : process.env.NEXT_PUBLIC_GA_ID?.trim() ? "ambiente" : "predefinito",
+    });
   })
   .post("/", zValidator("json", corpo), async (c) => {
     if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
