@@ -24,7 +24,7 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 9 agosto 2026 (quarantaquattresimo blocco) - chiudere le scritture accendeva un rosso
+## 9 agosto 2026 (quarantacinquesimo blocco) - chiudere le scritture accendeva un rosso
 
 Marco: «fai la 2… attenzione, fai una verifica che nessuno abbia fatto questa
 task prima di scrivere anche una riga di codice». **Verificato prima**: il
@@ -52,6 +52,68 @@ pieno» fanno cercare in posti diversi.
 **Verifiche**: typecheck pulito · 2.408 unitari verdi (3 nuovi) · build 0 ·
 cancello roadmap verde. Controllo positivo: togliendo il riconoscimento, due
 prove diventano rosse.
+
+## 9 agosto 2026 (quarantaquattresimo blocco) - due schede che raccontavano un altro giorno
+
+Marco: «*se non e' stato fatto, sistema le due schede vecchie di STATO.html; mi
+raccomando, prima di toccare qualunque cosa, verifica che non e' stato gia' fatto
+da qualcun altro*».
+
+**Verificato prima, come chiesto**: tutt'e due i difetti erano ancora su `main`,
+e anche nella copia non committata dell'altra sessione — che su `STATO.html` sta
+lavorando. Nessuno le aveva sistemate.
+
+### 1 · La musica chiedeva a Marco una cosa fatta il 31 luglio
+
+La scheda diceva: «*Chiesto e mai entrato in roadmap. Esiste solo la musica di
+sottofondo nello Studio Video. Servono le repository che Marco aveva indicato*».
+
+Tre affermazioni, tre volte falsa. Le repository le ha date il **31 luglio**; il
+lavoro e' **entrato** in roadmap come voce 65; ed e' stato **consegnato oggi**
+col blocco L10 — ACE-Step, codice MIT e pesi Apache-2.0 verificati alla fonte,
+costo misurato 0,021 $ a canzone, cioe' lo 0,84 $ al mese delle quaranta canzoni
+dell'Ultra.
+
+⚠️ **E resta nella sezione «Aperto, ma non mio», ma per un motivo diverso**:
+adesso aspetta `REPLICATE_API_TOKEN` su Vercel, due minuti. Non e' un dettaglio
+di forma — una scheda che aspetta la cosa sbagliata manda a fare la cosa
+sbagliata.
+
+### 2 · Il gemello era indietro sei volte piu' di quanto dicesse
+
+Diceva «**43 commit dietro**»: era il numero del **3 agosto**. Contati oggi:
+**255**, con l'ultimo commit di `staging` fermo al 2 agosto (`14856fa`).
+
+⚠️ **Il numero adesso porta la data accanto**, e la riga dice anche quale numero
+c'era prima. Un dato senza la sua data sembra vero per sempre: e' il difetto
+esatto che questa scheda aveva.
+
+### Perche' due schede sole, e perche' non ho toccato il resto
+
+Marco ha chiesto queste due. Ne segnalo una terza **senza averla toccata**: nella
+tabella «Non miei» di `ROADMAP.md` la riga *2f · musica con l'AI* dice ancora
+«*il lavoro e' passato a me ed e' la voce 65, in posizione 6*» — la voce 65 e'
+**chiusa** dal 9/8, quindi la posizione non esiste piu'. Non chiede niente a
+nessuno, quindi non fa danno; ma e' la stessa famiglia.
+
+### ⚠️ Quello che questo blocco NON risolve
+
+Nessun cancello guarda la sezione «Aperto, ma non mio»: `codaStato` si ferma
+**esattamente** al suo titolo, e quel taglio e' scritto apposta perche' quella
+sezione non e' una coda derivata. Quindi queste schede sono restate false per
+giorni **senza che niente diventasse rosso**, e potrebbero tornare a esserlo.
+Verificato prima di scrivere: nessuna delle cinquantasei frasi che il cancello
+cerca in `STATO.html` cade dentro le due schede. E' la stessa cosa scritta in
+ROADMAP.md e ripetuta stamattina: contro «il testo non e' piu' vero» non c'e'
+automatismo, serve rileggere.
+
+### Verifiche
+
+Cancello roadmap **710/710**, con il controllo positivo sulla copia intatta
+prima di toccare niente. `docs/DOVE-SIAMO.md` non cambia, ed e' giusto: si
+genera da `ROADMAP.md`, che qui non e' stato toccato.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
 ## 9 agosto 2026 (quarantatreesimo blocco) - le foto si vedono anche senza account, e un difetto che avevo riferito non esisteva
 
