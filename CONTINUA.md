@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **9 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **10 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,71 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 10 agosto 2026 (primo blocco) - le prove hanno girato davvero, e il pulsante per guardare non c'era
+
+Due cose, e la prima è la più importante di tutto il lavoro sullo storage.
+
+### 1. Le prove di concorrenza hanno girato contro un database vero
+
+Per due giorni ogni consegna sullo storage ha portato la stessa riga: *«provato
+a secco, nessuna riga ha mai girato contro dati veri»*. **Adesso non è più
+così.** Marco ha creato su Neon il ramo `storage-verifica-reale`, copia di
+`production`, e ne ha messo la stringa di connessione in `.env.local` — un file
+che contiene **solo quella variabile** ed è ignorato da Git.
+
+**11 prove su 11 verdi**, contro Postgres vero, con transazioni vere:
+
+- la quota personale non si sfonda con dieci richieste insieme;
+- il tetto **globale** regge dodici richieste di utenti diversi;
+- sulla stessa chiave ne sopravvive **una sola**, e i contatori lo sanno;
+- conferma e annullamento in corsa: vince uno solo, i conti tornano;
+- annullare due volte **non** porta i contatori sotto zero;
+- con le scritture bloccate non passa **nessuna** delle dieci;
+- senza la riga del budget il sistema **si chiude**, non tira a indovinare;
+- trenta richieste mescolate: nessuno stallo;
+- della corsa notturna ne parte **una sola**, e chiusa quella la successiva sì;
+- una prenotazione coi tentativi esauriti esce dalla coda.
+
+⚠️ **E la guardia ha fatto il suo mestiere.** La prima corsa si è **rifiutata di
+partire**: il ramo conteneva **116 progetti**, cioè non era la copia vuota che
+lo script si aspetta. È servito dirlo esplicitamente (`--anche-con-dati-veri`)
+per proseguire. Un rifiuto che si toglie solo a voce alta è esattamente la
+differenza fra una prova e un incidente.
+
+⚠️ **Il limite resta, e va detto lo stesso.** Quelle prove girano contro il
+**database** vero, non contro il **bucket** vero: R2 lì è finto. Il
+comportamento di Cloudflare non l'ha ancora osservato nessuno.
+
+### 2. Il pulsante per misurare il bucket non si vedeva
+
+L'ha trovato Marco provando davvero: «*Non ho potuto eseguire «Conta quello che
+c'è davvero su R2»: il comando non compare*». Vero, e la causa era mia: il
+pulsante stava dentro il riquadro mostrato **solo a scritture chiuse**.
+
+**Perché è grave.** Quella scansione **non scrive niente** — né su R2, né sul
+registro, né sui contatori — ed è provato. Per farla bisognava però prima
+**fermare i caricamenti di tutti**. Uno strumento innocuo nascosto dietro un
+gesto pericoloso non è prudenza: è un difetto di disegno. E siccome nessuno
+chiude le scritture in produzione per curiosità, quel pulsante **di fatto non
+esisteva**.
+
+**La correzione.** La scansione si vede sempre che il tetto risponda. Il campo
+«quanto spazio è già occupato» e «Apri le scritture» restano invece legati alle
+scritture chiuse, che è l'unico momento in cui vogliono dire qualcosa.
+
+⚠️ **Controllo positivo sulla prova nuova**: rimettendo il vecchio cancello, la
+prova diventa rossa. E la mutazione si fa **per indice**, non con un `replace`
+su un pezzo di testo: il file ha i fine-riga di Windows, e alla prima scrittura
+l'ancora con `\n` non ha combaciato — la mutazione non era avvenuta e la prova
+sarebbe passata a vuoto.
+
+**Verifiche**: typecheck pulito · **2.433 unitari verdi** (3 nuovi) · build 0 ·
+cancello roadmap verde · 11/11 prove di concorrenza sul ramo Neon.
+
+**Resta a Marco**, adesso che il pulsante c'è: premere «Conta quello che c'è
+davvero su R2» — **senza chiudere le scritture**. È l'unica misura del
+comportamento vero di R2 che manchi.
 
 ## 9 agosto 2026 (cinquantesimo blocco) - la quota gratuita finisce davvero, e il token di Marco non era un vezzo
 

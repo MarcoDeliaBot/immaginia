@@ -294,7 +294,15 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
       )}
 
       {/* ── I COMANDI ── */}
-      {stato?.ok && stato.scrittureBloccate && (
+      {/* ⚠️ LA SCANSIONE SI VEDE SEMPRE (9/8 sera, difetto trovato da Marco).
+          Prima stava dentro il riquadro che compare solo a scritture CHIUSE, e
+          il risultato e' stato che con le scritture aperte il pulsante NON
+          C'ERA — quindi l'unico modo di misurare il bucket era chiudere le
+          scritture, cioe' fermare i caricamenti per fare una lettura. Assurdo:
+          la scansione **non scrive niente**, ed e' provato. Nascondere uno
+          strumento innocuo dietro un gesto pericoloso e' un difetto di
+          disegno, non una precauzione. */}
+      {stato?.ok && (
         <div className="space-y-3 rounded-xl border border-adm-bordo p-4">
           <button
             type="button"
@@ -361,33 +369,40 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
             </div>
           )}
 
-          <label className="block text-[14px] leading-6" htmlFor="gb-occupati">
-            <b>Quanto spazio è già occupato su R2?</b> In gigabyte.
-            <span className="mt-1 block text-[13px] text-adm-muted">
-              ⚠️ Il totale dell&apos;<b>account</b>, non del singolo bucket: i 10 GB
-              gratuiti si contano per account e qui i bucket sono più di uno.
-              Lo leggi su Cloudflare, alla voce R2.
-            </span>
-          </label>
-          <input
-            id="gb-occupati"
-            inputMode="decimal"
-            value={gb}
-            onChange={(e) => setGb(e.target.value)}
-            placeholder="per esempio 1,4"
-            /* ⚠️ 16px: sotto questa misura Safari su iPhone ingrandisce la
-               pagina da solo quando il campo prende il fuoco. */
-            className="w-full border border-adm-bordo bg-adm-surface px-3 py-2 text-[16px] leading-6"
-          />
-          <button
-            type="button"
-            disabled={inCorso || !numeroValido}
-            onClick={() => void comanda(true)}
-            className="inline-flex items-center gap-2 adm-btn adm-btn-primario disabled:opacity-50"
-          >
-            <Unlock className="size-4" aria-hidden />
-            Apri le scritture
-          </button>
+          {/* Il campo e la riapertura restano invece legati alle scritture
+              CHIUSE: riaprire quando sono già aperte non vuol dire niente, e il
+              numero da dichiarare serve solo in quel momento. */}
+          {stato.scrittureBloccate && (
+            <>
+              <label className="block text-[14px] leading-6" htmlFor="gb-occupati">
+                <b>Quanto spazio è già occupato su R2?</b> In gigabyte.
+                <span className="mt-1 block text-[13px] text-adm-muted">
+                  ⚠️ Il totale dell&apos;<b>account</b>, non del singolo bucket: i 10 GB
+                  gratuiti si contano per account e qui i bucket sono più di uno.
+                  Lo leggi su Cloudflare, alla voce R2.
+                </span>
+              </label>
+              <input
+                id="gb-occupati"
+                inputMode="decimal"
+                value={gb}
+                onChange={(e) => setGb(e.target.value)}
+                placeholder="per esempio 1,4"
+                /* ⚠️ 16px: sotto questa misura Safari su iPhone ingrandisce la
+                   pagina da solo quando il campo prende il fuoco. */
+                className="w-full border border-adm-bordo bg-adm-surface px-3 py-2 text-[16px] leading-6"
+              />
+              <button
+                type="button"
+                disabled={inCorso || !numeroValido}
+                onClick={() => void comanda(true)}
+                className="inline-flex items-center gap-2 adm-btn adm-btn-primario disabled:opacity-50"
+              >
+                <Unlock className="size-4" aria-hidden />
+                Apri le scritture
+              </button>
+            </>
+          )}
         </div>
       )}
 

@@ -129,6 +129,82 @@ test("il numero misurato si manda ESATTO, non riconvertito dal testo", () => {
   assert.match(PANNELLO, /nonToccato\s*\?\s*byteMisurati/);
 });
 
+// ── IL PULSANTE SI DEVE VEDERE (9/8 sera) ──────────────────────────────────
+//
+// Marco l'ha trovato provando davvero: «Non ho potuto eseguire "Conta quello
+// che c'è davvero su R2": il comando non compare». Il pulsante stava dentro il
+// riquadro mostrato solo a scritture CHIUSE, quindi per fare una lettura che
+// non scrive niente bisognava prima fermare i caricamenti di tutti. Uno
+// strumento innocuo nascosto dietro un gesto pericoloso: e siccome nessuno
+// chiude le scritture in produzione per curiosita', il pulsante non esisteva.
+
+const CANCELLO = "{stato?.ok && (";
+const BOX_COMANDI = '<div className="space-y-3 rounded-xl border border-adm-bordo p-4">';
+
+/** Dove apre il cancello che decide se il riquadro dei comandi esiste. */
+const cancelloDeiComandi = (sorgente: string) => {
+  const box = sorgente.indexOf(BOX_COMANDI);
+  assert.ok(box > 0, "il riquadro dei comandi non c'e' piu'");
+  // ⚠️ Il cancello e' la condizione IMMEDIATAMENTE sopra il riquadro: cercare
+  // `{stato?.ok && (` andrebbe a pescare il blocco dello stato piu' in alto
+  // appena qualcuno rimette una condizione qui, e la prova passerebbe sempre.
+  const apre = sorgente.lastIndexOf("{stato", box);
+  assert.ok(apre > 0 && apre < box, "il riquadro dei comandi non ha un cancello");
+  return apre;
+};
+
+/** Ritaglia dal cancello fino al pulsante della scansione. */
+const riquadroComandi = (sorgente: string) => {
+  const apre = cancelloDeiComandi(sorgente);
+  const bottone = sorgente.indexOf("Conta quello che c", apre);
+  assert.ok(bottone > apre, "il pulsante della scansione non e' nei comandi");
+  return sorgente.slice(apre, bottone);
+};
+
+test("la scansione si vede ANCHE con le scritture aperte", () => {
+  // Fra l'apertura del riquadro e il pulsante non ci deve essere nessuna
+  // condizione sulle scritture: se c'e', il pulsante sparisce quando servono.
+  assert.doesNotMatch(
+    riquadroComandi(PANNELLO),
+    /scrittureBloccate/,
+    "la scansione e' di nuovo nascosta dietro le scritture chiuse",
+  );
+});
+
+test("il controllo sulla scansione visibile SCATTA davvero", () => {
+  // ⚠️ Controllo positivo: rimesso il vecchio cancello, la prova qui sopra
+  // deve fallire. Senza questa riga non saprei se sta guardando dove credo.
+  // ⚠️ Si taglia per INDICE, non con `replace` su un pezzo di testo: il file
+  // ha i fine-riga di Windows, e un'ancora scritta con `\n` non combacia mai —
+  // la mutazione non sarebbe avvenuta e la prova sarebbe passata a vuoto.
+  const apre = cancelloDeiComandi(PANNELLO);
+  assert.equal(PANNELLO.slice(apre, apre + CANCELLO.length), CANCELLO);
+  const vecchio =
+    PANNELLO.slice(0, apre) +
+    "{stato?.ok && stato.scrittureBloccate && (" +
+    PANNELLO.slice(apre + CANCELLO.length);
+  assert.notEqual(vecchio, PANNELLO, "la mutazione non ha cambiato niente");
+  assert.match(riquadroComandi(vecchio), /scrittureBloccate/);
+});
+
+test("il campo da dichiarare e la riapertura restano a scritture CHIUSE", () => {
+  // L'altra meta': riaprire quando sono gia' aperte non vuol dire niente.
+  const gate = PANNELLO.indexOf("{stato.scrittureBloccate && (");
+  assert.ok(gate > 0, "il cancello sulla riapertura e' sparito");
+  assert.ok(
+    gate > PANNELLO.indexOf("Conta quello che c"),
+    "il cancello e' finito PRIMA della scansione",
+  );
+  assert.ok(
+    PANNELLO.indexOf("Apri le scritture", gate) > gate,
+    "la riapertura non e' piu' dentro il cancello",
+  );
+  assert.ok(
+    PANNELLO.indexOf('htmlFor="gb-occupati"', gate) > gate,
+    "il campo dei gigabyte non e' piu' dentro il cancello",
+  );
+});
+
 test("il riquadro dice che la scansione vede UN BUCKET SOLO", () => {
   // ⚠️ Le credenziali dell'applicazione sono legate al bucket di Immaginia, ma
   // i 10 GB gratuiti si contano per ACCOUNT: senza questa riga il campo — che
