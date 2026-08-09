@@ -419,6 +419,90 @@ export const dimenticaConTetto = async (chiave: string): Promise<boolean> => {
   });
 };
 
+/**
+ * Prenota, oppure RIUSA la prenotazione viva che c'e' gia' su quella chiave.
+ *
+ * ── ⚠️ IL DIFETTO CHE RIPARA (9/8) ──
+ * Se un caricamento si rompeva dopo la prenotazione, la riga restava viva.
+ * Riprovare con **la stessa foto** produceva la stessa chiave — sono derivate
+ * dal contenuto — e l'indice unico `una_prenotazione_viva_per_chiave` faceva
+ * fallire l'INSERT. L'eccezione non era uno `StorageBloccato`, quindi la rotta
+ * rispondeva **502 «scrittura-fallita»**: un errore muto su cui l'utente non
+ * puo' fare niente. E lo sbloccava solo il raccoglitore, che gira **una volta
+ * al giorno**. Cioe': sbagli un caricamento, e quella foto non la carichi piu'
+ * per ventiquattro ore.
+ *
+ * ── PERCHE' RIUSARE E' SICURO, E NON UNA SCORCIATOIA ──
+ * La chiave e' **immutabile e derivata dal contenuto**: riscrivere gli stessi
+ * byte sulla stessa chiave e' un'operazione senza effetti collaterali. Quindi
+ * ritentare il PUT sulla prenotazione che c'e' gia' e' esattamente cio' che si
+ * sarebbe voluto fare la prima volta — e **non conta i byte due volte**, perche'
+ * la prenotazione e' la stessa.
+ *
+ * ⚠️ Vale anche per una prenotazione `ambiguo`: li' il dubbio e' «il PUT e'
+ * atterrato?», e riprovarlo con gli stessi byte scioglie il dubbio invece di
+ * lasciarlo. Se era atterrato, si riscrive identico.
+ *
+ * ⚠️ Ma NON si riusa la prenotazione di un altro, ne' una con un contenuto
+ * diverso: la prima e' un furto di chiave, la seconda vuol dire che qualcosa
+ * non torna e va guardato, non aggirato.
+ */
+const prenotaOppureRiusa = async (opts: {
+  chiave: string;
+  userId: string;
+  peso: number;
+  sha256: string;
+  quotaUtente: number;
+  chi: Richiedente;
+}): Promise<Prenotazione> => {
+  const viva = rowsOf(
+    await db.execute(sql`
+      SELECT "id","user_id","peso_atteso","delta_prenotato","sha256_atteso"
+        FROM "storage_reservation"
+       WHERE "chiave" = ${opts.chiave} AND "stato" IN ('prenotato','ambiguo')
+       LIMIT 1
+    `),
+  )[0];
+
+  if (viva) {
+    if (String(viva.user_id) !== opts.userId) {
+      throw new StorageBloccato("contatore", "Quella chiave appartiene a un altro utente.");
+    }
+    if (String(viva.sha256_atteso) !== opts.sha256) {
+      throw new StorageBloccato(
+        "contatore",
+        "Su quella chiave c'e' una scrittura in sospeso con un contenuto diverso.",
+      );
+    }
+    return {
+      id: String(viva.id),
+      chiave: opts.chiave,
+      userId: opts.userId,
+      pesoAtteso: Number(viva.peso_atteso),
+      delta: Number(viva.delta_prenotato),
+      sha256: opts.sha256,
+    };
+  }
+
+  try {
+    return await prenota(opts);
+  } catch (e) {
+    // ⚠️ LA CORSA CHE RESTA. Fra la lettura qui sopra e questa INSERT un'altra
+    // richiesta puo' aver creato la prenotazione: l'indice unico la ferma, ed e'
+    // giusto. Ma il messaggio dev'essere leggibile, non un 502 muto — quindi si
+    // traduce, invece di lasciar risalire l'errore grezzo di Postgres.
+    if (e instanceof StorageBloccato) throw e;
+    const testo = e instanceof Error ? e.message.toLowerCase() : "";
+    if (testo.includes("una_prenotazione_viva_per_chiave") || testo.includes("duplicate key")) {
+      throw new StorageBloccato(
+        "contatore",
+        "Un'altra scrittura sullo stesso file e' in corso: riprova fra qualche secondo.",
+      );
+    }
+    throw e;
+  }
+};
+
 // ── LA PORTA ───────────────────────────────────────────────────────────────
 
 export interface EsitoScrittura {
@@ -471,7 +555,7 @@ export const scriviConTetto = async (opts: {
     return { url: getStorage().publicUrl(opts.chiave), chiave: opts.chiave, saltato: true };
   }
 
-  const p = await prenota({
+  const p = await prenotaOppureRiusa({
     chiave: opts.chiave,
     userId: opts.userId,
     peso: opts.dati.byteLength,

@@ -186,6 +186,55 @@ d'ambiente su Vercel. Da quel momento funziona senza toccare codice.
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 
 
+## 9 agosto 2026 (ventisettesimo blocco) - sbagliare un caricamento bloccava quella foto per un giorno
+
+Marco: «fai la 2, il ritentativo bloccato». Secondo dei quindici rilievi
+rimasti dalla revisione fatta a tetto aperto.
+
+### Il difetto
+
+Se un caricamento si rompeva **dopo** la prenotazione, la riga restava viva. Le
+chiavi sono derivate dal contenuto, quindi riprovare **con la stessa foto**
+produceva la stessa chiave — e l'indice unico `una_prenotazione_viva_per_chiave`
+faceva fallire l'INSERT.
+
+⚠️ L'eccezione non era uno `StorageBloccato`, quindi la rotta la registrava nei
+log e rispondeva **502 «scrittura-fallita»**: un errore muto, su cui l'utente
+non può fare niente. E a sbloccarlo era solo il raccoglitore, che gira **una
+volta al giorno**. Tradotto: sbagli un caricamento, e quella foto non la
+carichi più per ventiquattro ore.
+
+### La correzione: si riusa, invece di sbatterci contro
+
+`prenotaOppureRiusa` cerca la prenotazione viva su quella chiave e la **riusa**.
+
+⚠️ **Perché riusare è sicuro e non una scorciatoia**: la chiave è immutabile e
+derivata dal contenuto, quindi riscrivere gli stessi byte sulla stessa chiave
+non ha effetti collaterali. Ritentare il PUT sulla prenotazione che c'è già è
+esattamente ciò che si voleva fare la prima volta — e **non conta i byte due
+volte**, perché la prenotazione è la stessa.
+
+⚠️ Vale **anche per una prenotazione ambigua**: lì il dubbio è «il PUT è
+atterrato?», e riprovarlo con gli stessi byte scioglie il dubbio invece di
+lasciarlo lì per otto controlli e poi la quarantena.
+
+Ma non si riusa la prenotazione **di un altro** né una con un **contenuto
+diverso**: la prima sarebbe un furto di chiave, la seconda vuol dire che
+qualcosa non torna e va guardato, non aggirato. Tutti e due i rifiuti sono
+`StorageBloccato`, cioè arrivano all'utente come messaggio e non come 502.
+
+E la corsa che resta — fra la lettura e l'INSERT un'altra richiesta può creare
+la prenotazione — adesso produce **«riprova fra qualche secondo»** invece
+dell'errore grezzo di Postgres. L'indice unico continua a fermarla, ed è
+giusto: cambia solo che chi la riceve capisce cosa fare.
+
+**Verifiche**: typecheck pulito · 2.380 unitari verdi (4 nuovi) · build 0 ·
+cancello roadmap verde. Prove validate con due mutazioni: togliere il riuso ne
+accende una, togliere il controllo sul proprietario ne accende un'altra.
+
+⚠️ **Non eseguito**: nessun caricamento vero si è mai rotto qui dentro. La prova
+è provare a caricare due volte la stessa foto dopo un errore.
+
 ## 9 agosto 2026 (venticinquesimo blocco) - «Elimina definitivamente» non eliminava niente
 
 Marco: «fai la 1, la cancellazione definitiva». Era il primo dei diciassette

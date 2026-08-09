@@ -250,8 +250,11 @@ test("lo storage assente si scopre PRIMA di prenotare", () => {
   // controllo, un guasto dimostrabilmente precedente all'invio finiva a
   // `esitoDalFallimento({inviata: true})`, che risponde «ambiguo» senza guardare
   // l'errore — e `annulla()` non era raggiungibile dal prodotto.
+  // ⚠️ Dal 9/8 la porta chiama `prenotaOppureRiusa`, che riusa la prenotazione
+  // gia' viva invece di sbatterci contro l'indice unico. L'invariante provata
+  // qui non cambia — solo il nome di chi la esegue.
   const i = GUARDIA.indexOf("isConfigured()");
-  const j = GUARDIA.indexOf("await prenota({");
+  const j = GUARDIA.indexOf("await prenotaOppureRiusa({");
   assert.ok(i > 0 && j > 0 && i < j,
     "il controllo sullo storage non precede la prenotazione");
 });

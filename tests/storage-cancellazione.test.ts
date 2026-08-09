@@ -24,6 +24,7 @@ const senzaCommenti = (s: string) =>
 
 const POTA = leggi("../src/lib/server/cestino-pota.ts");
 const ROTTE = leggi("../src/app/api/[[...route]]/projects.ts");
+const GUARDIA = leggi("../src/lib/server/storage-guard.ts");
 
 /** Il corpo della rotta che cancella definitivamente. */
 const rottaDelete = () => {
@@ -118,4 +119,59 @@ test("un bucket irraggiungibile lascia traccia invece di dire «niente da fare»
   const i = POTA.indexOf("const cancellaFile = async");
   const corpo = POTA.slice(i, POTA.indexOf("\n};", i));
   assert.match(corpo, /console\.error\("\[cestino\] elenco R2 fallito/);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL RITENTATIVO CHE RESTAVA BLOCCATO PER VENTIQUATTRO ORE (9/8)
+//
+// Se un caricamento si rompeva dopo la prenotazione, la riga restava viva.
+// Riprovare con la STESSA foto produceva la stessa chiave — sono derivate dal
+// contenuto — e l'indice unico faceva fallire l'INSERT con un errore che la
+// rotta non sapeva leggere: 502 muto. Lo sbloccava solo il raccoglitore, che
+// gira una volta al giorno.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const riusa = () => {
+  const i = GUARDIA.indexOf("const prenotaOppureRiusa = async");
+  assert.ok(i > 0, "la funzione che riusa la prenotazione non esiste");
+  return GUARDIA.slice(i, GUARDIA.indexOf("\n};", i));
+};
+
+test("la porta cerca una prenotazione viva PRIMA di crearne una nuova", () => {
+  const corpo = riusa();
+  assert.match(corpo, /FROM "storage_reservation"/);
+  assert.match(corpo, /"stato" IN \('prenotato','ambiguo'\)/,
+    "guarda solo le prenotate: anche le ambigue bloccano la chiave");
+  assert.ok(
+    corpo.indexOf('FROM "storage_reservation"') < corpo.indexOf("await prenota(opts)"),
+    "crea la prenotazione prima di aver guardato se ce n'e' gia' una",
+  );
+});
+
+test("riusare la prenotazione NON riprenota i byte", () => {
+  // ⚠️ E' il motivo per cui il riuso e' sicuro: la prenotazione e' la stessa,
+  // quindi i byte restano contati una volta sola.
+  const corpo = riusa();
+  const ritorno = corpo.slice(corpo.indexOf("if (viva)"), corpo.indexOf("await prenota(opts)"));
+  assert.match(ritorno, /delta: Number\(viva\.delta_prenotato\)/);
+  assert.doesNotMatch(ritorno, /prenota\(/, "riprenota invece di riusare");
+});
+
+test("non si riusa la prenotazione di un ALTRO, ne' un contenuto diverso", () => {
+  const corpo = riusa();
+  assert.match(corpo, /String\(viva\.user_id\) !== opts\.userId/);
+  assert.match(corpo, /String\(viva\.sha256_atteso\) !== opts\.sha256/);
+  // Tutti e due i rifiuti sono `StorageBloccato`, cioe' arrivano all'utente
+  // come messaggio e non come 502.
+  const rifiuti = corpo.match(/throw new StorageBloccato/g) ?? [];
+  assert.ok(rifiuti.length >= 2, "i rifiuti non sono leggibili dalla rotta");
+});
+
+test("la corsa che resta produce un messaggio, non un 502 muto", () => {
+  // Fra la lettura e l'INSERT un'altra richiesta puo' creare la prenotazione:
+  // l'indice unico la ferma ed e' giusto, ma il messaggio dev'essere leggibile.
+  const corpo = riusa();
+  assert.match(corpo, /una_prenotazione_viva_per_chiave/);
+  assert.match(corpo, /duplicate key/);
+  assert.match(corpo, /riprova fra qualche secondo/);
 });
