@@ -24,6 +24,92 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (trentesimo blocco) - lo sfondo si aggiusta, e poi torna intoccabile
+
+Marco, dopo la consegna di stamattina: «*nei livelli non si vede che l'immagine
+è stata impostata come sfondo. Soprattutto quando è impostata come sfondo,
+voglio poterla aggiustare, spostare, modificare, allargare, e poi, dopo una
+volta impostata come sfondo, non si può toccare come a un altro tipo di
+livello*».
+
+### Aveva ragione due volte, e la seconda è la più grossa
+
+**(1) La riga lo diceva e non lo faceva vedere.** Dopo la consegna di stamattina
+il pannello Livelli scriveva «Sfondo · Immagine» — giusto — e il quadratino
+accanto restava **del colore di sotto**. Su un prodotto la cui regola d'oro è
+«il contenuto È l'interfaccia, anteprime vere ovunque, mai icone generiche», un
+quadratino giallo al posto della foto è la violazione esatta, e per giunta sulla
+riga che deve dire «qui c'è una foto». Adesso mostra la foto, riusando
+`thumbFor` — che sa già cavarsela col foglio «sporco», ripiegando sull'indirizzo
+dell'immagine quando il browser vieta di leggerne i pixel.
+
+**(2) Il blocco del 7/8 era senza porta d'ingresso.** Aveva una via d'uscita
+(«Togli la foto di sfondo») e **nessun modo di correggere l'inquadratura**: una
+foto entrata storta si poteva soltanto buttare e rimettere. Cioè rifare il
+lavoro invece di aggiustarlo.
+
+### Cosa c'è adesso
+
+Il blocco resta il comportamento normale — è quello che Marco aveva chiesto il
+7/8 e non si tocca. Ma si apre a richiesta: **«Modifica lo sfondo»**, dalla riga
+dei Livelli e dal pannello «Sfondo». Da lì la foto torna selezionabile, con le
+maniglie vere: si sposta, si allarga, si ritaglia con tutti gli strumenti che
+l'editor ha già. Si richiude con **«Fatto»**, che sta anche **sopra
+l'immagine** — dove la persona ha gli occhi mentre la sta spostando — e al suo
+posto «Imposta come sfondo» sparisce, perché sarebbe un comando già eseguito.
+
+⚠️ **E si richiude DA SOLA appena la selezione se ne va.** Se si chiudesse solo
+col pulsante, chi clicca altrove lascerebbe lo sfondo sbloccato — cioè di nuovo
+trascinabile per sbaglio, che è il difetto per cui il blocco esiste. Sta negli
+eventi del foglio insieme a connettori, timbro e selezione CAD, e per la stessa
+ragione: è il **gesto**, non un pulsante.
+
+⚠️ **Lo stato sta in una `WeakMap` legata al canvas**, non in una chiusura:
+`buildEditor` si ricostruisce a ogni salvataggio, quindi una variabile
+dichiarata lì si azzera al primo `save()` e la modalità si chiuderebbe da sola
+nel fotogramma dopo — senza errori e con gli unitari verdi. È la trappola già
+pagata dal timbro clone il 26/7.
+
+⚠️ **Chiudere NON rimette l'inquadratura «a posto»**: quello che la persona ha
+appena aggiustato è il punto di tutta la modalità, e raddrizzarlo nel momento in
+cui lo conferma sarebbe cancellarle il lavoro.
+
+### Due cose imparate misurando, non ragionando
+
+· **La prima stesura della prova sull'inquadratura passava senza provare
+  niente.** Confrontava «prima di Fatto» con «dopo Fatto» e stampava `16 → 16`:
+  se lo spostamento non fosse mai partito quei due numeri sarebbero stati
+  identici lo stesso. Adesso verifica **prima** che lo spostamento sia avvenuto
+  (`-121 → 16`) e poi che sia sopravvissuto. È lo stesso difetto trovato
+  stamattina nell'altra metà di questa stessa prova, e in un giorno solo è la
+  seconda volta.
+· **Stavo per pagare un pericolo che non avevo misurato.** Il margine del budget
+  gzip dell'editor è sceso a 64 byte, e `CLAUDE.md` dice che con «±130 byte di
+  variazione fra build» un margine così è un rosso a caso. Prima di estrarre
+  codice per far posto ho misurato: **due build pulite di fila danno 507.936 e
+  507.935 — un byte.** Quel ±130 era del budget **grezzo**, non del gzip. Non
+  c'era niente da pagare, e il posto guadagnato con un'estrazione affrettata
+  sarebbe costato più di quanto valeva.
+
+### Verifiche
+
+`tsc` pulito · lint pulito · **`test-background` 33/33** (erano 22 stamattina,
+16 ieri) · gruppo `editor-color` **32 suite su 32** · `smoke-bg-layer` verde
+(il blocco del 7/8 non si è rotto) · `smoke-i18n-estratti` verde · prove
+tradotte, prove orfane, gruppi delle suite, coerenza roadmap: verdi · budget
+rispettati, **nessun tetto alzato**.
+
+**Collaudo**: tre difetti rimessi dentro apposta — la miniatura che torna un
+colore, l'inquadratura azzerata alla chiusura, il blocco che non torna — e la
+prova è diventata rossa su **quattro** asserzioni, una per difetto più quella
+della chiusura automatica.
+
+Tre chiavi nuove (`bg.photo.edit`, `bg.photo.editDone`, `bg.photo.editing`) in
+**tutti e 32 i dizionari**, inserite da uno script con un assert per file.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 9 agosto 2026 (ventinovesimo blocco) - la visura chiude l'art. 2250, e porta un dato che nessuno aveva chiesto
 
 *(Marco ha confermato la migrazione — «67 voci applicate», con

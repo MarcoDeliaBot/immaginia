@@ -78,10 +78,109 @@ export const applicaPropSfondoPagina = (o: fabric.Object) => {
     lockRotation: true,
     lockScalingX: true,
     lockScalingY: true,
-    // non deve nemmeno comparire fra i bersagli di una selezione a rettangolo
+    // ⚠️ Lo sfondo ENTRA nell'esportazione: e' la foto della pagina, non un
+    // oggetto di servizio. (Il commento che stava qui parlava della selezione a
+    // rettangolo, che pero' la esclude per un'altra ragione — `evented: false`.
+    // Riga giusta, targhetta sbagliata: corretta il 9/8.)
     excludeFromExport: false,
   });
   o.setCoords();
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AGGIUSTARE LO SFONDO (9/8)
+//
+// Marco: «quando e' impostata come sfondo, voglio poterla aggiustare, spostare,
+// modificare, allargare, e poi, dopo una volta impostata come sfondo, non si
+// puo' toccare come a un altro tipo di livello».
+//
+// Il blocco del 7/8 non era sbagliato: era **senza porta d'ingresso**. Aveva una
+// via d'uscita («Togli la foto di sfondo») e nessun modo di correggere
+// l'inquadratura — una foto entrata storta si poteva solo buttare e rimettere.
+// Adesso il blocco resta il comportamento normale, e si apre a richiesta.
+//
+// ⚠️ LO STATO STA IN UNA WeakMap LEGATA AL CANVAS, non in una chiusura.
+// `buildEditor` viene ricostruito a ogni salvataggio, quindi una variabile
+// dichiarata li' si azzera al primo `save()`: la modalita' si chiuderebbe da
+// sola nel fotogramma dopo, senza nessun errore e con i test unitari verdi.
+// E' la trappola gia' pagata dal timbro clone il 26/7, e la casa giusta e'
+// questa — la stessa scelta di `utils/editor-stamp.ts`.
+// ─────────────────────────────────────────────────────────────────────────────
+const inModifica = new WeakMap<fabric.Canvas, true>();
+
+/** Vero se lo sfondo di questo foglio e' momentaneamente sbloccato. */
+export const sfondoInModifica = (canvas: fabric.Canvas): boolean => inModifica.has(canvas);
+
+/**
+ * Sblocca lo sfondo e lo seleziona: da qui si sposta, si allarga, si ritaglia
+ * con le maniglie vere, come un oggetto qualsiasi.
+ */
+export const apriModificaSfondo = (canvas: fabric.Canvas): boolean => {
+  const sfondo = trovaSfondoPagina(canvas);
+  if (!sfondo) return false;
+  sfondo.set({
+    selectable: true,
+    evented: true,
+    hasControls: true,
+    hasBorders: true,
+    lockMovementX: false,
+    lockMovementY: false,
+    lockRotation: false,
+    lockScalingX: false,
+    lockScalingY: false,
+  });
+  sfondo.setCoords();
+  inModifica.set(canvas, true);
+  canvas.setActiveObject(sfondo);
+  canvas.requestRenderAll();
+  return true;
+};
+
+/**
+ * Richiude: i blocchi tornano, la selezione si scioglie. Idempotente.
+ *
+ * ⚠️ NON tocca posizione ne' scala: quello che la persona ha appena aggiustato
+ * e' il punto di tutta la modalita'. Rimettere l'inquadratura «a posto» qui
+ * sarebbe cancellare il suo lavoro nel momento in cui lo conferma.
+ */
+export const chiudiModificaSfondo = (canvas: fabric.Canvas): boolean => {
+  if (!inModifica.has(canvas)) return false;
+  inModifica.delete(canvas);
+  const sfondo = trovaSfondoPagina(canvas);
+  if (sfondo) {
+    applicaPropSfondoPagina(sfondo);
+    if (canvas.getActiveObject() === sfondo) canvas.discardActiveObject();
+  }
+  canvas.requestRenderAll();
+  return true;
+};
+
+/**
+ * Richiude la modifica quando la selezione se ne va altrove.
+ *
+ * ⚠️ Sta qui e si aggancia agli eventi del foglio — non a un pulsante — per la
+ * stessa ragione dei connettori e del timbro: e' il **gesto**. Una modalita'
+ * che si chiude solo premendo «Fatto» resterebbe aperta a chi clicca altrove,
+ * e da quel momento lo sfondo sarebbe di nuovo trascinabile per sbaglio: cioe'
+ * esattamente il difetto che il blocco esiste per impedire.
+ */
+export const attachSfondoModifica = (canvas: fabric.Canvas, save: () => void) => {
+  const chiudiSeUscito = () => {
+    if (!inModifica.has(canvas)) return;
+    const attivo = canvas.getActiveObject();
+    // se sto ancora lavorando proprio su di lui, non e' un'uscita
+    if (attivo && eSfondoPagina(attivo)) return;
+    chiudiModificaSfondo(canvas);
+    save();
+  };
+  canvas.on("selection:cleared", chiudiSeUscito);
+  canvas.on("selection:updated", chiudiSeUscito);
+  canvas.on("selection:created", chiudiSeUscito);
+  return () => {
+    canvas.off("selection:cleared", chiudiSeUscito);
+    canvas.off("selection:updated", chiudiSeUscito);
+    canvas.off("selection:created", chiudiSeUscito);
+  };
 };
 
 /**
@@ -146,6 +245,9 @@ const sistemaComeSfondo = (
     name: "Sfondo",
   });
   applicaPropSfondoPagina(img);
+  // una foto nuova chiude l'eventuale modifica in corso: si stava aggiustando
+  // un'immagine che da qui in poi non e' piu' lo sfondo
+  inModifica.delete(canvas);
   img.moveTo(canvas.getObjects().indexOf(foglio) + 1);
   // ⚠️ Va deselezionato per forza: da qui in poi `evented: false` lo rende
   // invisibile al mouse, quindi una selezione lasciata attiva mostrerebbe le
@@ -175,6 +277,7 @@ export const promuoviASfondoPagina = (
 export const togliSfondoPagina = (canvas: fabric.Canvas): boolean => {
   const sfondo = trovaSfondoPagina(canvas);
   if (!sfondo) return false;
+  inModifica.delete(canvas);
   canvas.remove(sfondo);
   canvas.requestRenderAll();
   return true;

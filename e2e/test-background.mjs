@@ -241,6 +241,129 @@ try {
     return row ? row.textContent || "" : null;
   });
   check(swatch !== null, "e la riga «Sfondo» del pannello Livelli è ancora al suo posto");
+
+  // ════════════════════════════════════════════════════════════════════════
+  // LO SFONDO SI AGGIUSTA, E POI SI RICHIUDE (9/8, Marco)
+  //
+  // «quando è impostata come sfondo, voglio poterla aggiustare, spostare,
+  // modificare, allargare, e poi, dopo una volta impostata come sfondo, non si
+  // può toccare come a un altro tipo di livello». Il blocco del 7/8 non era
+  // sbagliato: era senza porta d'ingresso, e una foto entrata storta si poteva
+  // solo buttare e rimettere.
+  // ════════════════════════════════════════════════════════════════════════
+
+  // ── 1 · Nei Livelli si VEDE che è una foto, non solo lo si legge ──
+  // Marco: «nei livelli non si vede che l'immagine è stata impostata come
+  // sfondo». Il quadratino mostrava il colore di sotto.
+  const miniatura = await pg.evaluate(() => {
+    const riga = document.querySelector('[data-testid="layer-background"]');
+    const sw = riga?.querySelector("div[style]");
+    const s = sw ? getComputedStyle(sw) : null;
+    return { immagine: s ? s.backgroundImage : "", dimensione: s ? s.backgroundSize : "" };
+  });
+  check(
+    miniatura.immagine.includes("url(") && miniatura.dimensione === "cover",
+    `il quadratino dei Livelli mostra la FOTO, non un colore (${miniatura.immagine.slice(0, 28)}…)`,
+  );
+
+  // ── 2 · La porta d'ingresso esiste ──
+  await pg.waitForSelector('[data-testid="layer-bg-edit"]', { state: "visible", timeout: 8_000 });
+  check(true, "dalla riga «Sfondo» si può entrare in modifica");
+
+  // ── 3 · Entrando, la foto torna raggiungibile ──
+  // ⚠️ Sono queste cinque proprietà a decidere se la persona può prenderla col
+  // dito: `evented` la rende visibile al mouse, `selectable` selezionabile,
+  // `hasControls` le dà le maniglie, i `lock*` la lasciano muovere. Che poi il
+  // trascinamento vero funzioni è già misurato da `smoke-bg-layer`, che sullo
+  // sfondo bloccato trascina davvero e pretende che non si sposti.
+  const stato = () =>
+    pg.evaluate(() => {
+      const c = window.__ed.canvas;
+      const bg = c.getObjects().find((o) => o.isPageBackground);
+      return {
+        vistaDalMouse: bg.evented === true,
+        selezionabile: bg.selectable === true,
+        maniglie: bg.hasControls === true,
+        bloccoMovimento: bg.lockMovementX === true,
+        attivo: c.getActiveObject() === bg,
+        sinistra: Math.round(bg.left),
+      };
+    });
+  const bersaglio = stato;
+  const prima = await stato();
+  check(
+    !prima.vistaDalMouse && !prima.selezionabile && prima.bloccoMovimento,
+    "prima di entrare la foto è sorda al mouse e bloccata",
+  );
+
+  await pg.locator('[data-testid="layer-bg-edit"]').click();
+  await pg.waitForTimeout(500);
+  const dentro = await bersaglio();
+  check(
+    dentro.vistaDalMouse && dentro.selezionabile && dentro.maniglie && !dentro.bloccoMovimento,
+    "entrando in modifica il mouse la vede, ha le maniglie e si può spostare",
+  );
+  check(dentro.attivo, "ed è già selezionata: non serve andarla a cercare");
+
+  // ── 4 · Il pulsante «Fatto» è anche sopra l'immagine, e «Imposta come
+  //        sfondo» sparisce — sarebbe un comando già eseguito ──
+  await pg.waitForSelector('[data-testid="ft-bg-done"]', { state: "visible", timeout: 8_000 });
+  check(
+    (await pg.locator('[data-testid="ft-set-bg"]').count()) === 0,
+    "sopra l'immagine c'è «Fatto», e «Imposta come sfondo» non si ripete",
+  );
+
+  // ── 5 · LA COSA CHE CONTA: quello che aggiusti RESTA ──
+  //
+  // ⚠️ SI VERIFICA PRIMA CHE LO SPOSTAMENTO SIA AVVENUTO, e non è pedanteria:
+  // la prima stesura confrontava soltanto «prima di Fatto» con «dopo Fatto», e
+  // stampava `16 → 16`. Se lo spostamento non fosse mai partito quei due numeri
+  // sarebbero identici lo stesso, e l'asserzione sarebbe passata dicendo che
+  // l'inquadratura si conserva senza che nessuno l'avesse mai cambiata. È lo
+  // stesso difetto trovato stamattina nell'altra metà di questa prova.
+  const partenza = (await bersaglio()).sinistra;
+  await pg.evaluate(() => {
+    const c = window.__ed.canvas;
+    const bg = c.getObjects().find((o) => o.isPageBackground);
+    bg.set({ left: bg.left + 137 });
+    bg.setCoords();
+    c.requestRenderAll();
+  });
+  const spostata = await bersaglio();
+  check(
+    spostata.sinistra === partenza + 137,
+    `lo spostamento è avvenuto davvero (${partenza} → ${spostata.sinistra})`,
+  );
+  await pg.locator('[data-testid="ft-bg-done"]').click();
+  await pg.waitForTimeout(600);
+  const dopoFatto = await bersaglio();
+  check(
+    dopoFatto.sinistra === spostata.sinistra && dopoFatto.sinistra !== partenza,
+    `l'inquadratura scelta resta dov'era (${spostata.sinistra} → ${dopoFatto.sinistra}, e non è tornata a ${partenza})`,
+  );
+  check(
+    !dopoFatto.vistaDalMouse && !dopoFatto.selezionabile && dopoFatto.bloccoMovimento && !dopoFatto.attivo,
+    "e premendo «Fatto» torna intoccabile come prima",
+  );
+
+  // ── 6 · Cliccando altrove si richiude DA SOLA ──
+  // Una modalità che si chiude solo col pulsante resterebbe aperta a chi clicca
+  // altrove, e da lì lo sfondo sarebbe di nuovo trascinabile per sbaglio.
+  await pg.locator('[data-testid="layer-bg-edit"]').click();
+  await pg.waitForTimeout(400);
+  check((await bersaglio()).selezionabile, "riaperta per la controprova");
+  await pg.evaluate(() => {
+    const c = window.__ed.canvas;
+    c.discardActiveObject();
+    c.fire("selection:cleared", {});
+    c.requestRenderAll();
+  });
+  await pg.waitForTimeout(400);
+  const uscito = await bersaglio();
+  check(
+    !uscito.selezionabile && !uscito.vistaDalMouse && uscito.bloccoMovimento,
+    "e uscendo dalla selezione si riblocca da sola, senza premere niente",
+  );
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

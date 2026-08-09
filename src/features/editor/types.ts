@@ -460,6 +460,12 @@ export interface Editor {
   hasBackgroundImage: () => boolean;
   /** Toglie la foto di sfondo. Il colore o il gradiente sotto restano. */
   removeBackgroundImage: () => void;
+  /** Lo sfondo e' momentaneamente sbloccato per essere aggiustato? */
+  sfondoPaginaInModifica: () => boolean;
+  /** Sblocca la foto di sfondo e la seleziona: si sposta, si allarga, si ritaglia. */
+  modificaSfondoPagina: () => boolean;
+  /** Richiude la modifica: i blocchi tornano, l'inquadratura scelta resta. */
+  fineModificaSfondoPagina: () => boolean;
   setBackgroundGradient: (colors: string[], angleDeg: number) => void;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
   importSvgAsLayers: (svgText: string) => Promise<SvgImportResult>;

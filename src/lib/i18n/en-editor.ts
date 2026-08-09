@@ -870,4 +870,7 @@ export const enEditor = {
   "magicEraser.error": "The rebuild didn't work. Try again.",
   "bg.photo.remove": "Remove background photo",
   "bg.photo.locked": "Set as background: it stays behind everything and can't be moved",
+  "bg.photo.edit": "Edit background",
+  "bg.photo.editDone": "Done",
+  "bg.photo.editing": "Move or resize it, then press Done",
 } as const;

@@ -32,9 +32,12 @@ import {
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
 import {
+  apriModificaSfondo,
+  chiudiModificaSfondo,
   impostaSfondoPagina,
   normalizzaSfondoPagina,
   promuoviASfondoPagina,
+  sfondoInModifica,
   togliSfondoPagina,
   trovaSfondoPagina,
 } from "@/features/editor/utils/page-background";
@@ -779,6 +782,20 @@ const buildEditor = ({
     removeBackgroundImage: () => {
       if (!togliSfondoPagina(canvas)) return;
       save();
+    },
+    // ── AGGIUSTARE LO SFONDO (9/8, Marco) ──
+    // «voglio poterla aggiustare, spostare, modificare, allargare, e poi… non
+    // si puo' toccare come a un altro tipo di livello». Il blocco resta il
+    // comportamento normale; questa e' la porta per entrarci.
+    // ⚠️ Aprire NON salva: non e' cambiato niente che vada scritto nel
+    // progetto, e un salvataggio qui ricostruirebbe l'editor per nulla.
+    // Chiudere salva, perche' li' l'inquadratura puo' essere cambiata.
+    sfondoPaginaInModifica: () => sfondoInModifica(canvas),
+    modificaSfondoPagina: () => apriModificaSfondo(canvas),
+    fineModificaSfondoPagina: () => {
+      if (!chiudiModificaSfondo(canvas)) return false;
+      save();
+      return true;
     },
     // Pannello SFONDI ([A5]): riempie la pagina con un gradiente lineare
     // (stessa matematica di `applyGradientFill`, ma sul workspace).
