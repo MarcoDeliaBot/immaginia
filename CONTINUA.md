@@ -24,6 +24,114 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (secondo blocco) - i quattro rilievi rimasti, e tre erano peggio di come li avevo scritti
+
+Marco: «fai i 4 rilievi rimasti». **Verificati tutti e quattro leggendo il
+codice prima di scrivere una riga**, come chiede da due giorni: nessuno era
+già stato corretto, e tre si sono rivelati più gravi della descrizione.
+
+### 1. Il raccoglitore si spegneva da solo, e proprio quando serviva
+
+Il raccoglitore notturno risolve le prenotazioni rimaste appese. Alcune si
+chiudono **guardando R2** (una operazione a pagamento), altre **senza toccare
+R2**: quelle in cui la richiesta non è mai partita, e la prova sta in una
+colonna nostra.
+
+⚠️ **Stavano tutte dietro lo stesso cancello.** Se il contatore delle letture
+era pieno, il raccoglitore usciva subito e non faceva **niente** — nemmeno il
+lavoro gratis. E quel lavoro gratis è l'unico che libera spazio in automatico.
+
+Cioè: contatore gonfio → i byte restano prenotati → lo spazio non torna → e
+l'unica cosa che potrebbe rimetterlo a posto è spenta dal contatore, fino al
+16 del mese. Uno stallo che si alimenta da solo.
+
+⚠️ E non è teoria: il 9/8 quel contatore segnava **700 con il registro ancora
+vuoto**. Un contatore che si gonfia da solo esiste già, l'abbiamo visto.
+
+**Corretto**: due code separate. La gratuita gira sempre, fuori da ogni
+cancello; quella a pagamento resta sotto il tetto, e quando il tetto morde lo
+si dice — ma le liberazioni già fatte restano.
+
+### 2. Ogni immagine dipendeva da una scrittura riuscita su Neon
+
+Contare una lettura vuol dire **scriverla** sul database. Quindi con Neon
+lento, in manutenzione o a corto di connessioni, ogni immagine non ancora in
+cache smetteva di essere servita — non per un problema di Cloudflare, ma
+perché il contatore non riusciva a scrivere.
+
+⚠️ **E il messaggio d'errore mentiva.** Le due rotte raccoglievano tutto in un
+`catch` cieco e rispondevano «il tetto di lettura è stato raggiunto». Un guasto
+del database raccontato come un problema di budget: chi fosse andato a cercarlo
+avrebbe guardato dalla parte sbagliata.
+
+**Corretto in tre punti:**
+- i due motivi si distinguono, e portano **attese diverse**: un tetto pieno dura
+  fino al 16, un singhiozzo di Neon dura secondi;
+- una **scorta d'emergenza prepagata**: le operazioni del blocco vengono contate
+  su Postgres *prima* di essere spese, quindi tenerne da parte una fetta **non
+  aggiunge un solo addebito** — sposta solo il momento in cui si spendono. Con
+  il database muto, le immagini continuano a uscire finché la scorta regge;
+- la sonda di salute non dichiara più «sospesa, tutto bene» quando il database
+  è giù: quello è un guasto, e un verde lì nasconderebbe il problema più grosso
+  che ci possa essere.
+
+⚠️ **Quello che NON si fa, ed è una scelta:** se la scorta finisce e il database
+continua a tacere, si **rifiuta**. Servire senza poter contare vorrebbe dire
+spendere operazioni che nessuno sorveglia, ed è esattamente ciò che questo
+lavoro esiste per impedire. Il prezzo, detto chiaro: **un guasto lungo di Neon
+lascia le immagini non in cache irraggiungibili.**
+
+### 3. La potatura poteva cancellare il progetto lasciando i file su R2
+
+La potatura cerca i file di un progetto in due posti: il registro e il bucket.
+Se l'elenco del bucket falliva, il codice scriveva una riga di log e
+**proseguiva** — «tanto cancello quello che il registro conosce».
+
+⚠️ **Ma il 9/8 il registro conteneva ZERO righe contro 82 oggetti veri.** Con
+l'elenco fallito e il registro muto, la riga del progetto spariva lo stesso e i
+suoi oggetti restavano su R2 **pagati per sempre e senza più nessun modo di
+ritrovarli** — il modo era proprio quella riga.
+
+**Corretto**: se non si è sicuri di aver tolto tutto, il progetto **non si
+cancella**. Resta scaduto, la corsa dopo riprova. Un rinvio si vede, un orfano no.
+
+⚠️ **E un secondo difetto trovato lì dentro**: quei due elenchi per progetto —
+fino a cinquanta per corsa — su R2 sono **Class A**, la classe scarsa: un
+milione al mese contro dieci. **Non li contava nessuno.** Il commento diceva «su
+R2 la cancellazione è gratis, quindi il resto non aggiunge niente»: vero sulla
+cancellazione, falso sull'elenco, che è proprio la parte cara. Adesso passano
+dal budget, e se il tetto è pieno non si cancella (vedi sopra).
+
+### 4. La scansione buttava via il proprio conteggio vicino al tetto
+
+La riga che registrava le pagine di elenco spese portava una condizione:
+«aggiorna **solo se** il totale resta sotto il tetto». Vicino al tetto nessuna
+riga combaciava, l'aggiornamento non toccava niente, e le pagine **già chieste a
+Cloudflare e già fatturate** sparivano dal registro.
+
+⚠️ Cioè il conteggio si buttava via **esattamente quando serviva**: il sistema si
+credeva più lontano dal tetto di quanto fosse, e il tetto smetteva di proteggere
+nel momento in cui doveva.
+
+E c'era una seconda perdita, più silenziosa: le due uscite d'errore — registro
+illeggibile, bucket irraggiungibile — tornavano **prima** di arrivare a quella
+riga. Un bucket che smette di rispondere alla decima pagina lasciava dieci
+operazioni spese e zero contate.
+
+**Corretto**: si registra **sempre**, senza condizione, e da un `finally` che
+vede tutte le uscite. Scrivere un numero che supera il tetto è la direzione
+**sicura**: il tetto morde di più, non di meno.
+
+**Verifiche**: typecheck pulito · **2.446 unitari verdi (15 nuovi)** · lint 0 ·
+build 0 · prove storage verdi · cancello roadmap 722/722 · **e le 11 prove di
+concorrenza rifatte contro il ramo Neon vero dopo le correzioni: 11 su 11**.
+Ogni prova nuova porta il suo controllo positivo: la mutazione che la fa
+diventare rossa.
+
+⚠️ **Resta vero il limite di sempre**: quelle prove girano contro il **database**
+vero, non contro il **bucket** vero. Il comportamento di Cloudflare non l'ha
+ancora osservato nessuno.
+
 ## 10 agosto 2026 (primo blocco) - le prove hanno girato davvero, e il pulsante per guardare non c'era
 
 Due cose, e la prima è la più importante di tutto il lavoro sullo storage.

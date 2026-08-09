@@ -102,6 +102,63 @@ test("il numero da dichiarare e' quello MISURATO SU R2, non quello del registro"
   assert.doesNotMatch(SCANSIONE, /byteDaDichiarare: byteRegistrati/);
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LE PAGINE SPESE SI CONTANO SEMPRE, ANCHE VICINO AL TETTO (10/8)
+//
+// Il difetto: la `UPDATE` che registrava le pagine portava
+// `AND "class_a_periodo" + pagine <= tetto`. Vicino al tetto nessuna riga
+// combaciava, l'aggiornamento non toccava niente, e le pagine **gia' chieste a
+// R2 e gia' fatturate** sparivano dal registro. Cioe' il conteggio si buttava
+// via ESATTAMENTE quando serviva: il sistema si credeva piu' lontano dal tetto
+// di quanto fosse, e il tetto smetteva di proteggere nel momento in cui doveva.
+//
+// E c'era una seconda perdita, piu' silenziosa: le due uscite d'errore —
+// registro illeggibile, bucket irraggiungibile — tornavano prima di arrivare
+// alla `UPDATE`. Un bucket che smette di rispondere alla decima pagina lasciava
+// dieci operazioni spese e zero contate.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("le pagine spese si registrano SENZA condizione sul tetto", () => {
+  const codice = senzaCommenti(SCANSIONE);
+  assert.match(codice, /"class_a_periodo" \+ \$\{pagine\}/,
+    "non si registrano piu' le pagine spese");
+  assert.doesNotMatch(
+    codice,
+    /class_a_periodo" \+ \$\{pagine\} <=/,
+    "la registrazione e' di nuovo condizionata al tetto: vicino al tetto il conto si butta via",
+  );
+  // ⚠️ E il tetto non deve proprio comparire in questa funzione: se torna,
+  // torna anche la tentazione di condizionarci la scrittura.
+  assert.doesNotMatch(codice, /tettoClassA/,
+    "il tetto e' tornato dentro la registrazione delle pagine");
+});
+
+test("il controllo sulla condizione tolta SCATTA davvero", () => {
+  // ⚠️ Controllo positivo: rimessa la condizione, la prova qui sopra fallisce.
+  const codice = senzaCommenti(SCANSIONE);
+  const vecchio = codice.replace(
+    '"class_a_periodo" + ${pagine}\n       WHERE "id" = \'globale\'',
+    '"class_a_periodo" + ${pagine}\n       WHERE "id" = \'globale\' AND "class_a_periodo" + ${pagine} <=',
+  );
+  assert.notEqual(vecchio, codice, "la mutazione non ha cambiato niente");
+  assert.match(vecchio, /class_a_periodo" \+ \$\{pagine\} <=/);
+});
+
+test("le pagine si registrano anche quando la scansione muore a meta'", () => {
+  // ⚠️ Il `finally` e' l'unico posto che vede TUTTE le uscite: dentro il corpo
+  // ce ne sono tre, e prima solo una passava dalla registrazione.
+  const codice = senzaCommenti(SCANSIONE);
+  const corpo = codice.slice(codice.indexOf("export const scansionaR2"));
+  assert.match(corpo, /finally\s*\{\s*await registraPagineSpese\(pagine\);/,
+    "la registrazione non sta in un finally: un'uscita d'errore la salta");
+  // E il contatore delle pagine si aggiorna DOPO ogni elenco, non alla fine.
+  const dentro = codice.slice(codice.indexOf("const guardaEConfronta"));
+  const elenco = dentro.indexOf("storage.elenca!(");
+  const annota = dentro.indexOf("annota(pagine)");
+  assert.ok(elenco > 0 && annota > elenco,
+    "le pagine non vengono annotate subito dopo l'elenco");
+});
+
 // ── IL PULSANTE ────────────────────────────────────────────────────────────
 
 test("la scansione ha una rotta sua, in POST e da superuser", () => {

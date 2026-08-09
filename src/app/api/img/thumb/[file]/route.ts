@@ -8,7 +8,7 @@
 // Il nome file include l'estensione (es. <id>.jpg) → così la route conosce il
 // content-type senza doverlo dedurre. La chiave su R2 è `thumbs/<file>`.
 // ─────────────────────────────────────────────────────────────────────────────
-import { prenotaLettura } from "@/lib/server/storage-guard";
+import { prenotaLettura, StorageBloccato } from "@/lib/server/storage-guard";
 import { getStorage } from "@/lib/storage";
 
 const CACHE =
@@ -50,12 +50,19 @@ export async function GET(
   // arrivino solo i buchi di cache, non tutte le visite.
   try {
     await prenotaLettura("utente");
-  } catch {
+  } catch (errore) {
     // Tetto pieno: si dice «torna piu' tardi», non «non esiste». Un 404
     // insegnerebbe alla cache e ai client che la miniatura non c'e'.
-    return new Response("read-budget", {
+    // ⚠️ E se invece a non rispondere e' il CONTATORE (Postgres), lo si dice
+    // con un nome diverso e un'attesa corta: sono due guasti diversi, e fino a
+    // stamattina arrivavano identici (10/8). Il corpo e' la parte che si
+    // legge davvero — lo stato 503 e' lo stesso in tutti e due i casi.
+    const muto =
+      errore instanceof StorageBloccato && errore.motivo === "contatore-irraggiungibile";
+    if (muto) console.error("[thumb] contatore letture irraggiungibile:", errore.message);
+    return new Response(muto ? "counter-unreachable" : "read-budget", {
       status: 503,
-      headers: { "retry-after": "600", "cache-control": "no-store" },
+      headers: { "retry-after": muto ? "5" : "600", "cache-control": "no-store" },
     });
   }
 

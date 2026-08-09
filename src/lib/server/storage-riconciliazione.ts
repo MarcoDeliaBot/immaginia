@@ -28,7 +28,7 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { TETTI, tettoClassA } from "@/features/storage/prenotazione-logica";
+import { TETTI } from "@/features/storage/prenotazione-logica";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage, type OggettoElencato } from "@/lib/storage";
 
@@ -69,12 +69,46 @@ const VUOTO = {
 };
 
 /**
+ * Registra le pagine di elenco DAVVERO chieste a R2.
+ *
+ * ⚠️ SENZA CONDIZIONE SUL TETTO, e non e' una dimenticanza (10/8).
+ * Fino a stamattina la `UPDATE` portava `AND "class_a_periodo" + pagine <=
+ * tetto`: vicino al tetto nessuna riga combaciava, l'aggiornamento non toccava
+ * niente, e le pagine **gia' spese e gia' fatturate** sparivano dal registro.
+ * Cioe' il conteggio si buttava via ESATTAMENTE quando contava — il sistema si
+ * credeva piu' lontano dal tetto di quanto fosse, e il tetto smetteva di
+ * proteggere nel momento in cui doveva.
+ *
+ * ⚠️ Scrivere un numero che supera il tetto e' la direzione SICURA: il tetto
+ * morde di piu', non di meno. Il vincolo di non negativita' resta rispettato
+ * perche' qui si somma soltanto.
+ *
+ * ⚠️ E si chiama dal `finally`: un'uscita a meta' — bucket irraggiungibile,
+ * tempo scaduto, registro illeggibile — lascia comunque pagine che Cloudflare
+ * ha gia' contato. Non registrarle e' un ammanco, non una prudenza.
+ */
+const registraPagineSpese = async (pagine: number) => {
+  if (pagine <= 0) return;
+  try {
+    await db.execute(sql`
+      UPDATE "storage_budget"
+         SET "class_a_periodo" = "class_a_periodo" + ${pagine}
+       WHERE "id" = 'globale'
+    `);
+  } catch {
+    /* il conteggio delle operazioni non deve far fallire una lettura */
+  }
+};
+
+/**
  * Guarda il bucket e il registro, e riferisce le differenze.
  *
- * ⚠️ Nessuna scrittura, in nessun ramo. Se un giorno qualcuno aggiunge qui una
- * `UPDATE` o una `delete`, la prova in `tests/storage-riconciliazione.test.ts`
- * diventa rossa — ed e' voluto: e' la garanzia che rende questa funzione
- * sicura da lanciare anche quando non si sa cosa aspettarsi.
+ * ⚠️ Nessuna scrittura, in nessun ramo — tranne il conteggio delle operazioni
+ * gia' spese, che e' l'opposto di una modifica: e' l'ammissione di un costo.
+ * Se un giorno qualcuno aggiunge qui una `delete`, una `INSERT` o un tocco ai
+ * byte, la prova in `tests/storage-riconciliazione.test.ts` diventa rossa — ed
+ * e' voluto: e' la garanzia che rende questa funzione sicura da lanciare anche
+ * quando non si sa cosa aspettarsi.
  */
 export const scansionaR2 = async (): Promise<EsitoScansione> => {
   const storage = getStorage();
@@ -82,6 +116,33 @@ export const scansionaR2 = async (): Promise<EsitoScansione> => {
     return { ok: false, errore: "Lo spazio non e' configurato.", ...VUOTO };
   }
 
+  // ⚠️ Dichiarata QUI, fuori dal `try`, perche' il `finally` la deve vedere
+  // qualunque sia l'uscita.
+  let pagine = 0;
+  try {
+    return await guardaEConfronta(storage, (n) => {
+      pagine = n;
+    });
+  } finally {
+    await registraPagineSpese(pagine);
+  }
+};
+
+/**
+ * Il corpo della scansione. Separato da `scansionaR2` per una ragione sola: il
+ * conteggio delle pagine spese deve stare in un `finally` che avvolge **tutte**
+ * le uscite, comprese quelle d'errore, e con i `return` sparsi qui dentro
+ * l'unico modo di non dimenticarne uno e' che siano tutti dentro la stessa
+ * funzione avvolta.
+ *
+ * `annota` riporta fuori quante pagine sono state chieste finora: viene
+ * chiamata **dopo ogni elenco**, non alla fine, altrimenti un'uscita a meta'
+ * riporterebbe zero.
+ */
+const guardaEConfronta = async (
+  storage: ReturnType<typeof getStorage>,
+  annota: (pagine: number) => void,
+): Promise<EsitoScansione> => {
   // ── Il registro, in una sola query.
   let registrati = 0;
   let byteRegistrati = 0;
@@ -114,8 +175,11 @@ export const scansionaR2 = async (): Promise<EsitoScansione> => {
   let completa = true;
   try {
     do {
-      const pagina = await storage.elenca({ max: 1000, proseguiDa });
+      const pagina = await storage.elenca!({ max: 1000, proseguiDa });
       pagine += 1;
+      // ⚠️ Si annota SUBITO, non alla fine: se il giro dopo va storto, questa
+      // pagina e' gia' stata chiesta e gia' fatturata.
+      annota(pagine);
       for (const o of pagina.oggetti as OggettoElencato[]) suR2.set(o.chiave, o.peso);
       proseguiDa = pagina.proseguiDa;
       if (pagine >= MASSIME_PAGINE && proseguiDa) {
@@ -165,18 +229,9 @@ export const scansionaR2 = async (): Promise<EsitoScansione> => {
     }
   }
 
-  // Le pagine chieste sono operazioni Class A davvero spese: si registrano.
-  // ⚠️ Dopo, e senza rifiutare: sono gia' partite, e Cloudflare le ha gia'
-  // contate. Rifiutare qui non risparmierebbe niente e falserebbe il registro.
-  try {
-    await db.execute(sql`
-      UPDATE "storage_budget"
-         SET "class_a_periodo" = "class_a_periodo" + ${pagine}
-       WHERE "id" = 'globale' AND "class_a_periodo" + ${pagine} <= ${tettoClassA("sistema")}
-    `);
-  } catch {
-    /* il conteggio delle operazioni non deve far fallire una lettura */
-  }
+  // ⚠️ Le pagine spese le registra il `finally` di `scansionaR2`, non questa
+  // funzione: qui dentro ci sono tre uscite diverse e una sola di loro passava
+  // di qui. Vedi `registraPagineSpese`.
 
   return {
     ok: true,

@@ -149,37 +149,81 @@ interface Candidata {
   controlli: number;
 }
 
+const COLONNE = sql`"id","chiave","peso_atteso","sha256_atteso","stato","inviata_il","controlli"`;
+
 /**
- * Le prenotazioni da guardare adesso.
+ * ⚠️ IL PEZZO DI CODA CHE NON COSTA NIENTE (10/8).
+ *
+ * Una riga ancora `prenotato` con `inviata_il IS NULL` si chiude **senza
+ * toccare R2**: la prova che la richiesta non e' mai partita sta in una colonna
+ * nostra, e `annulla()` la ricontrolla sotto lock. Zero operazioni Class B,
+ * zero soldi.
+ *
+ * Prima queste righe stavano nella stessa coda delle altre e passavano dallo
+ * stesso cancello del budget. Conseguenza: **con il contatore Class B pieno il
+ * raccoglitore non faceva piu' niente**, nemmeno il lavoro gratis — e quel
+ * lavoro e' l'unico che libera byte in automatico. Uno stallo che si
+ * auto-alimenta: i byte restano prenotati, lo spazio non torna, e l'unica cosa
+ * che potrebbe rimetterlo a posto e' spenta dal contatore fino al giorno 16.
+ * ⚠️ E non e' teoria: il 9/8 il contatore delle letture segnava 700 con il
+ * registro ancora vuoto. Un contatore che si gonfia da solo esiste gia'.
+ */
+const daLiberareGratis = async (quante: number): Promise<Candidata[]> => {
+  const tx = await getDbTx();
+  const righe = rowsOf(
+    await tx.execute(sql`
+      SELECT ${COLONNE}
+        FROM "storage_reservation"
+       WHERE "stato" = 'prenotato'
+         AND "inviata_il" IS NULL
+         AND "scade_il" < now()
+         AND ("riguarda_dopo" IS NULL OR "riguarda_dopo" <= now())
+         AND "controlli" < ${CONTROLLI_PRIMA_DI_ARRENDERSI}
+       ORDER BY "scade_il" ASC
+       LIMIT ${quante}
+    `),
+  );
+  return righe.map(inCandidata);
+};
+
+/**
+ * Le prenotazioni da GUARDARE su R2, cioe' quelle che costano una Class B.
  *
  * ⚠️ L'ordine e' `riguarda_dopo` con i NULL per primi: una riga mai guardata
  * viene prima di una gia' rimandata. Ed e' la ragione per cui le indecidibili
  * non affamano la coda — a ogni giro finiscono piu' in la'.
+ *
+ * ⚠️ Le gratuite sono ESCLUSE da qui: le prende `daLiberareGratis`, e se
+ * restassero anche in questa coda occuperebbero posti del budget per un lavoro
+ * che il budget non lo tocca.
  */
 const daGuardare = async (quante: number): Promise<Candidata[]> => {
   const tx = await getDbTx();
   const righe = rowsOf(
     await tx.execute(sql`
-      SELECT "id","chiave","peso_atteso","sha256_atteso","stato","inviata_il","controlli"
+      SELECT ${COLONNE}
         FROM "storage_reservation"
        WHERE "stato" IN ('prenotato','ambiguo')
          AND "scade_il" < now()
          AND ("riguarda_dopo" IS NULL OR "riguarda_dopo" <= now())
          AND "controlli" < ${CONTROLLI_PRIMA_DI_ARRENDERSI}
+         AND NOT ("stato" = 'prenotato' AND "inviata_il" IS NULL)
        ORDER BY "riguarda_dopo" ASC NULLS FIRST, "scade_il" ASC
        LIMIT ${quante}
     `),
   );
-  return righe.map((r) => ({
-    id: String(r.id),
-    chiave: String(r.chiave),
-    pesoAtteso: Number(r.peso_atteso),
-    sha256Atteso: String(r.sha256_atteso ?? ""),
-    stato: String(r.stato),
-    inviataIl: r.inviata_il ? new Date(String(r.inviata_il)) : null,
-    controlli: Number(r.controlli ?? 0),
-  }));
+  return righe.map(inCandidata);
 };
+
+const inCandidata = (r: Record<string, unknown>): Candidata => ({
+  id: String(r.id),
+  chiave: String(r.chiave),
+  pesoAtteso: Number(r.peso_atteso),
+  sha256Atteso: String(r.sha256_atteso ?? ""),
+  stato: String(r.stato),
+  inviataIl: r.inviata_il ? new Date(String(r.inviata_il)) : null,
+  controlli: Number(r.controlli ?? 0),
+});
 
 /** Rimanda la riga, registrando cosa si e' visto. */
 const rimanda = async (c: Candidata, nota: string) => {
@@ -224,6 +268,19 @@ export const raccogli = async (innesco: InnescoRaccolta): Promise<EsitoRaccolta>
       return esito;
     }
 
+    // ── PRIMA IL LAVORO GRATIS, E FUORI DA OGNI CANCELLO DEL BUDGET (10/8).
+    //    La richiesta non e' mai partita: `annulla()` ricontrolla da se'
+    //    `stato='prenotato' AND inviata_il IS NULL` sotto lock, quindi se la
+    //    riga e' cambiata sotto non tocca niente. Nessuna Class B spesa, quindi
+    //    nessuna ragione perche' un contatore pieno lo impedisca — ed e'
+    //    l'unico lavoro che libera byte in automatico.
+    for (const c of await daLiberareGratis(MASSIME_PER_CORSA)) {
+      await annulla(c.id);
+      esito.annullate += 1;
+      esito.guardate += 1;
+    }
+
+    // ── POI IL LAVORO CHE COSTA: una HEAD a testa, cioe' una Class B.
     const candidate = await daGuardare(MASSIME_PER_CORSA);
     const quante = quanteNeGuardo({
       classBUsate: Number(b.class_b_periodo ?? 0),
@@ -231,24 +288,16 @@ export const raccogli = async (innesco: InnescoRaccolta): Promise<EsitoRaccolta>
       candidate: candidate.length,
     });
     if (quante === 0 && candidate.length > 0) {
+      // ⚠️ Si DICE che il budget ha fermato la parte a pagamento, ma non si
+      // torna indietro sulle liberazioni gia' fatte qui sopra: sono scritte nel
+      // database e sono vere. Prima questo `return` stava PRIMA di loro, e con
+      // il contatore pieno il raccoglitore non liberava piu' niente.
       esito.ok = false;
       esito.motivo = "budget-finito";
       return esito;
     }
 
     for (const c of candidate.slice(0, quante)) {
-      // ── Il caso dimostrabile, e l'unico che libera byte in automatico.
-      //    La richiesta non e' mai partita: `annulla()` ricontrolla da se'
-      //    `stato='prenotato' AND inviata_il IS NULL` sotto lock, quindi se la
-      //    riga e' cambiata sotto non tocca niente. Nessuna Class B spesa.
-      if (c.stato === "prenotato" && c.inviataIl === null) {
-        await annulla(c.id);
-        esito.annullate += 1;
-        esito.guardate += 1;
-        continue;
-      }
-
-      // ── Il caso da guardare: una HEAD, cioe' una Class B.
       let trovato: { peso: number; sha256: string | null } | null = null;
       let raggiungibile = true;
       try {

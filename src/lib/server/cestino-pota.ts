@@ -52,6 +52,7 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { progettiScadutiSql } from "@/lib/server/cestino-scadenza";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { prenotaElenco } from "@/lib/server/storage-guard";
 import { getStorage } from "@/lib/storage";
 
 /** Quanti progetti al massimo per corsa. Vedi la scelta 4 in cima. */
@@ -83,10 +84,16 @@ export interface EsitoPotatura {
   falliti: string[];
 }
 
-/** Toglie dallo spazio i file di un progetto. Torna quanti e quanto pesavano. */
+/**
+ * Toglie dallo spazio i file di un progetto. Torna quanti e quanto pesavano, e
+ * soprattutto **se il lavoro e' stato completo**.
+ *
+ * ⚠️ `completo: false` vuol dire «non so cosa e' rimasto su R2», e chi chiama
+ * NON deve cancellare la riga del progetto: vedi `distruggiProgetto`.
+ */
 const cancellaFile = async (
   progettoId: string,
-): Promise<{ quanti: number; byte: number; chiavi: string[] }> => {
+): Promise<{ quanti: number; byte: number; chiavi: string[]; completo: boolean }> => {
   const r = await db.execute(sql`
     SELECT "chiave", "peso" FROM "user_file"
     WHERE "chiave" LIKE ${`thumbs/${progettoId}%`}
@@ -110,28 +117,53 @@ const cancellaFile = async (
   // Costa due operazioni di elenco per progetto; su R2 la cancellazione e'
   // gratis, quindi il resto non aggiunge niente.
   const storage = getStorage();
-  if (storage.elenca) {
-    for (const prefisso of [`thumbs/${progettoId}`, `assets/${progettoId}/`]) {
-      try {
-        let proseguiDa: string | null = null;
-        do {
-          const pagina = await storage.elenca({ prefisso, max: 1000, proseguiDa });
-          for (const o of pagina.oggetti) {
-            if (!righe.some((r) => r.chiave === o.chiave)) {
-              righe.push({ chiave: o.chiave, peso: o.peso });
+  // ⚠️ Senza spazio configurato non esiste nessun bucket da cui restare
+  // orfani: il lavoro e' completo per costruzione. E' il caso delle prove e
+  // dello sviluppo, e va tenuto distinto da «configurato ma non risponde».
+  let completo = true;
+  if (storage.isConfigured()) {
+    if (!storage.elenca) {
+      // Configurato ma senza elenco: non c'e' modo di sapere cosa c'e' davvero
+      // nel bucket, quindi non si dichiara completo.
+      completo = false;
+    } else {
+      for (const prefisso of [`thumbs/${progettoId}`, `assets/${progettoId}/`]) {
+        try {
+          let proseguiDa: string | null = null;
+          do {
+            // ⚠️ E L'ELENCO SI PRENOTA (10/8). Su R2 un `ListObjects` e' una
+            // operazione **Class A**, la classe scarsa: un milione al mese
+            // contro dieci. Qui se ne spendono due per progetto, fino a
+            // venticinque progetti per corsa — cinquanta operazioni che fino a
+            // stamattina **non le contava nessuno**. Il commento che stava qui
+            // diceva «su R2 la cancellazione e' gratis, quindi il resto non
+            // aggiunge niente»: vero sulla cancellazione, falso sull'elenco,
+            // che e' proprio la parte cara.
+            await prenotaElenco("sistema");
+            const pagina = await storage.elenca({ prefisso, max: 1000, proseguiDa });
+            for (const o of pagina.oggetti) {
+              if (!righe.some((r) => r.chiave === o.chiave)) {
+                righe.push({ chiave: o.chiave, peso: o.peso });
+              }
             }
-          }
-          proseguiDa = pagina.proseguiDa;
-        } while (proseguiDa);
-      } catch (errore) {
-        // ⚠️ Non blocca: si cancella comunque quello che il registro conosce.
-        // Ma si LASCIA TRACCIA, o un bucket irraggiungibile diventerebbe
-        // «non c'era niente da togliere».
-        console.error("[cestino] elenco R2 fallito, cancello solo il registro:", prefisso, errore);
+            proseguiDa = pagina.proseguiDa;
+          } while (proseguiDa);
+        } catch (errore) {
+          // ⚠️ ADESSO BLOCCA, E PRIMA NO (10/8, ed e' il difetto vero).
+          // Il ramo di prima diceva «si cancella comunque quello che il
+          // registro conosce» — ma il 9/8 il registro conteneva ZERO righe
+          // contro 82 oggetti nel bucket. Con l'elenco fallito e il registro
+          // muto, `righe` resta vuoto, la riga del progetto viene cancellata
+          // lo stesso, e i suoi oggetti restano su R2 **pagati per sempre e
+          // senza piu' nessun modo di ritrovarli**: il modo era proprio quella
+          // riga. Un tetto Class A pieno produceva la stessa cosa in silenzio.
+          console.error("[cestino] elenco R2 fallito, NON cancello il progetto:", prefisso, errore);
+          completo = false;
+        }
       }
     }
   }
-  if (!righe.length) return { quanti: 0, byte: 0, chiavi: [] };
+  if (!righe.length) return { quanti: 0, byte: 0, chiavi: [], completo };
 
   const tolti: string[] = [];
   let byte = 0;
@@ -141,12 +173,16 @@ const cancellaFile = async (
       tolti.push(f.chiave);
       byte += f.peso;
     } catch {
-      // ⚠️ Un file che non si cancella NON blocca il resto, e la sua riga
-      // RESTA: cosi' il giro dopo riprova. Togliere la riga qui vorrebbe dire
-      // perdere l'unica traccia di un file che continuiamo a pagare.
+      // ⚠️ Un file che non si cancella lascia il lavoro INCOMPLETO, e la sua
+      // riga RESTA: cosi' il giro dopo riprova. Ma il giro dopo esiste solo se
+      // la riga del progetto e' ancora li' — cancellarla vorrebbe dire che
+      // `cancellaFile(id)` non verra' chiamata mai piu' per questo progetto, e
+      // quella riga di `user_file` resterebbe a togliere quota per sempre.
+      // Su R2 la cancellazione non e' fatturata: ritentare non costa niente.
+      completo = false;
     }
   }
-  return { quanti: tolti.length, byte, chiavi: tolti };
+  return { quanti: tolti.length, byte, chiavi: tolti, completo };
 };
 
 /**
@@ -202,6 +238,20 @@ export const distruggiProgetto = async (
 ): Promise<{ quanti: number; byte: number }> => {
   // ── 1. PRIMA I FILE ── vedi la scelta 3 in cima.
   const f = await cancellaFile(id);
+
+  // ⚠️ E SE NON SI E' SICURI DI AVER TOLTO TUTTO, NON SI CANCELLA LA RIGA
+  // (10/8). La scelta 3 in cima dice «prima i file, poi il database» proprio
+  // per non lasciare oggetti pagati e irraggiungibili; ma «prima i file» vale
+  // solo se i file sono stati DAVVERO tolti. Con l'elenco del bucket fallito —
+  // o con il tetto degli elenchi pieno — il registro puo' essere vuoto e
+  // sembrare che non ci fosse niente da togliere. Allora si rimanda: il
+  // progetto resta scaduto, la corsa dopo riprova, e nel frattempo non e'
+  // sparito niente. Un rinvio si vede, un orfano no.
+  if (!f.completo) {
+    throw new Error(
+      "Lo spazio non ha confermato la cancellazione dei file: il progetto resta, si riprova alla corsa successiva.",
+    );
+  }
 
   // ── 2. POI IL DATABASE, TUTTO INSIEME ──
   const design = sql`SELECT "id" FROM "public_design" WHERE "projectId" = ${id}`;

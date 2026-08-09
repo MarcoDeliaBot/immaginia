@@ -137,8 +137,18 @@ export const diagnosticaStorage = async (): Promise<Record<string, unknown>> => 
     //
     // Stesso discorso per il tetto delle letture pieno, che dall'8/8 fa
     // lanciare anche la rilettura: e' una sospensione voluta, non un difetto.
+    // ⚠️ MA «IL CONTATORE NON RISPONDE» NON E' UNA SOSPENSIONE VOLUTA (10/8).
+    // Il ramo qui sotto trasforma ogni rifiuto del tetto in un verde con la
+    // dicitura «sospesa», ed e' giusto per le scritture chiuse e per un tetto
+    // pieno: sono decisioni. Ma dal 10/8 esiste un rifiuto che non e' una
+    // decisione — il database non risponde — e farlo passare di li' vorrebbe
+    // dire mostrare un bollino verde mentre Postgres e' giu': un controllo di
+    // salute che nasconde il guasto piu' grosso che possa esserci.
     const bloccato = e as { name?: string; motivo?: string; message?: string };
-    if (bloccato?.name === "StorageBloccato") {
+    if (
+      bloccato?.name === "StorageBloccato" &&
+      bloccato.motivo !== "contatore-irraggiungibile"
+    ) {
       const perche =
         bloccato.motivo === "bloccato"
           ? "Le scritture sono chiuse dal pannello: la prova non e' stata eseguita."

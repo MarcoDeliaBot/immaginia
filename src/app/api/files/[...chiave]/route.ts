@@ -33,7 +33,7 @@
 import { NextResponse } from "next/server";
 
 import { intestazioniFile } from "@/lib/server/file-headers";
-import { prenotaLettura } from "@/lib/server/storage-guard";
+import { prenotaLettura, StorageBloccato } from "@/lib/server/storage-guard";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -76,13 +76,26 @@ export async function GET(
   // presenti in cache** diventano temporaneamente non disponibili. Si risponde
   // 503 con `retry-after`, non 404: «torna piu' tardi» e' vero, «non esiste»
   // sarebbe una bugia che fa cancellare un progetto sano.
+  // ⚠️ E I DUE MOTIVI SI DICONO SEPARATI (10/8). Un `catch` cieco rispondeva
+  // «il tetto di lettura e' stato raggiunto» anche quando il tetto non
+  // c'entrava niente: bastava che **Postgres non rispondesse**, perche' contare
+  // una lettura significa scriverla. Chi fosse andato a cercare il guasto
+  // avrebbe guardato il budget mentre il problema era il database — e le due
+  // cose vogliono anche attese diverse: un tetto pieno dura fino al 16, un
+  // singhiozzo di Neon dura secondi.
   try {
     await prenotaLettura("utente");
-  } catch {
+  } catch (errore) {
+    const muto =
+      errore instanceof StorageBloccato && errore.motivo === "contatore-irraggiungibile";
+    if (muto) console.error("[files] contatore letture irraggiungibile:", errore.message);
     return NextResponse.json(
-      { error: "letture-sospese",
-        messaggio: "Le immagini tornano disponibili a breve: il tetto di lettura e' stato raggiunto." },
-      { status: 503, headers: { "retry-after": "600" } },
+      muto
+        ? { error: "contatore-irraggiungibile",
+            messaggio: "Non riesco a contare le letture in questo momento: riprova fra pochi secondi." }
+        : { error: "letture-sospese",
+            messaggio: "Le immagini tornano disponibili a breve: il tetto di lettura e' stato raggiunto." },
+      { status: 503, headers: { "retry-after": muto ? "5" : "600" } },
     );
   }
 

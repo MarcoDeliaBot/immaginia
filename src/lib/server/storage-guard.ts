@@ -59,7 +59,25 @@ import {
 
 export class StorageBloccato extends Error {
   constructor(
-    readonly motivo: "globale" | "utente" | "classA" | "classB" | "bloccato" | "contatore",
+    readonly motivo:
+      | "globale"
+      | "utente"
+      | "classA"
+      | "classB"
+      | "bloccato"
+      | "contatore"
+      /**
+       * ⚠️ NON E' «TETTO PIENO», ED E' LA DISTINZIONE CHE MANCAVA (10/8).
+       * Vuol dire che il **contatore non risponde**: Postgres irraggiungibile,
+       * connessioni finite, risveglio lento. Il tetto potrebbe essere vuoto.
+       * Fino a stamattina i due casi arrivavano identici al chiamante, che
+       * rispondeva a tutti «il tetto di lettura e' stato raggiunto» — cioe' un
+       * guasto di Neon veniva raccontato come un problema di budget, e chi
+       * fosse andato a cercarlo avrebbe guardato dalla parte sbagliata. E i
+       * due vogliono anche attese diverse: un tetto pieno dura fino al giorno
+       * 16, un singhiozzo del database dura secondi.
+       */
+      | "contatore-irraggiungibile",
     messaggio: string,
   ) {
     super(messaggio);
@@ -788,6 +806,41 @@ let periodoDelLotto = "";
 /** Quando il tetto e' pieno, non si martella il database a ogni richiesta. */
 let inutileRiprovarePrimaDi = 0;
 const PAUSA_QUANDO_PIENO = 60_000;
+/**
+ * ⚠️ Quando invece il database non RISPONDE, la pausa e' corta.
+ * Un tetto pieno dura fino al rinnovo del mese; un singhiozzo di Neon dura
+ * secondi, e tenere chiuso un minuto per un guasto di due secondi trasforma un
+ * inciampo in un blackout. Serve pero' una pausa, perche' senza, ogni immagine
+ * della pagina riproverebbe subito e finirebbe di affogare un database che sta
+ * gia' annaspando.
+ */
+const PAUSA_QUANDO_MUTO = 2_000;
+
+/**
+ * ⚠️ LA SCORTA CHE TIENE IN PIEDI LE IMMAGINI QUANDO NEON NON RISPONDE (10/8).
+ *
+ * Il difetto: ogni lettura da R2 pretende una **scrittura riuscita** su
+ * Postgres. Quindi con Neon lento, in manutenzione o a corto di connessioni,
+ * ogni immagine non ancora in cache smetteva di essere servita — non per un
+ * problema di R2, ma perche' il CONTATORE non riusciva a scrivere. Un contatore
+ * che puo' spegnere il prodotto e' peggio del problema che risolve.
+ *
+ * ⚠️ E la scorta NON costa niente, che e' la ragione per cui e' ammissibile.
+ * Le operazioni del blocco vengono **contate su Postgres prima di essere
+ * spese**: tenerne da parte una fetta non aggiunge un solo addebito, sposta
+ * soltanto il momento in cui si spendono. Cioe' la promessa «zero addebiti
+ * dimostrabile nel caso peggiore» resta intatta — ogni lettura d'emergenza e'
+ * gia' passata dal tetto.
+ *
+ * ⚠️ Quello che NON si fa, ed e' voluto: aprire il rubinetto. Se la scorta
+ * finisce e il database continua a non rispondere, si rifiuta. Servire senza
+ * poter contare vorrebbe dire spendere operazioni che nessuno sorveglia, ed e'
+ * esattamente cio' che questo lavoro esiste per impedire.
+ */
+let scortaEmergenza = 0;
+const SCORTA_MASSIMA = 20;
+/** Che fetta di ogni blocco si mette da parte. Un quinto, almeno una. */
+const fettaDiScorta = (quante: number) => Math.max(1, Math.floor(quante / 5));
 
 /** Solo per le prove: azzera il blocco tenuto in memoria. */
 export const scordaIlLotto = () => {
@@ -795,11 +848,16 @@ export const scordaIlLotto = () => {
   periodoDelLotto = "";
   inutileRiprovarePrimaDi = 0;
   scalinoLotto = 0;
+  scortaEmergenza = 0;
 };
+
+/** Solo per le prove e per il pannello: quanto e' rimasto da parte. */
+export const scortaDiEmergenza = () => scortaEmergenza;
 
 /**
  * Prenota una lettura. ⚠️ Se il contatore non risponde si **rifiuta**: un
- * contatore muto non e' un permesso.
+ * contatore muto non e' un permesso. L'unica eccezione e' la scorta gia'
+ * prepagata qui sopra, che e' stata contata prima di essere spesa.
  */
 export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void> => {
   // ⚠️ Il blocco vale dentro un periodo di fatturazione. Al cambio del mese il
@@ -809,6 +867,10 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
   if (periodoDelLotto !== ora) {
     lettureDisponibili = 0;
     scalinoLotto = 0;
+    // ⚠️ Anche la scorta appartiene a un periodo: e' stata contata dentro quel
+    // ciclo di fatturazione, e spenderla nel successivo vorrebbe dire spendere
+    // operazioni prese da un conto che non esiste piu'.
+    scortaEmergenza = 0;
     periodoDelLotto = ora;
   }
 
@@ -821,24 +883,54 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
     throw new StorageBloccato("classB", "Le letture sono temporaneamente sospese.");
   }
 
-  await allineaPeriodo();
-  // Il blocco di questo giro: piccolo al primo, piu' grande se l'istanza ha
-  // gia' consumato quelli prima.
+  // ── Il blocco nuovo. Piccolo al primo giro, piu' grande se questa istanza ha
+  //    gia' consumato quelli prima.
   const quante = LOTTI[Math.min(scalinoLotto, LOTTI.length - 1)];
-  const r = await db.execute(sql`
-    UPDATE "storage_budget"
-       SET "class_b_periodo" = "class_b_periodo" + ${quante}
-     WHERE "id" = 'globale'
-       AND "class_b_periodo" + ${quante} <= ${tettoClassB(chi)}
-    RETURNING "id"
-  `);
-  if (rowsOf(r).length === 0) {
+  let righe: unknown[];
+  try {
+    await allineaPeriodo();
+    righe = rowsOf(
+      await db.execute(sql`
+        UPDATE "storage_budget"
+           SET "class_b_periodo" = "class_b_periodo" + ${quante}
+         WHERE "id" = 'globale'
+           AND "class_b_periodo" + ${quante} <= ${tettoClassB(chi)}
+        RETURNING "id"
+      `),
+    );
+  } catch (errore) {
+    // ⚠️ QUI IL DATABASE NON HA RISPOSTO — non ha detto di no (10/8).
+    // Prima questa eccezione usciva grezza e i chiamanti la raccoglievano in un
+    // `catch` cieco che annunciava «il tetto di lettura e' stato raggiunto»:
+    // un guasto di Neon travestito da problema di budget.
+    if (scortaEmergenza > 0) {
+      scortaEmergenza -= 1;
+      return; // gia' contata su Postgres quando il blocco e' stato preso
+    }
+    inutileRiprovarePrimaDi = Date.now() + PAUSA_QUANDO_MUTO;
+    throw new StorageBloccato(
+      "contatore-irraggiungibile",
+      `Il contatore delle letture non risponde: ${
+        errore instanceof Error ? errore.message.slice(0, 120) : "errore"
+      }`,
+    );
+  }
+
+  if (righe.length === 0) {
     // ⚠️ Nessuna riga vuol dire due cose insieme — tetto pieno **oppure** riga
     // del budget assente — e in tutte e due si rifiuta. Un contatore che non
     // c'e' non e' un contatore a zero.
     inutileRiprovarePrimaDi = Date.now() + PAUSA_QUANDO_PIENO;
     throw new StorageBloccato("classB", "Le letture sono temporaneamente sospese.");
   }
-  lettureDisponibili = quante - 1;
+
+  // Una la si spende adesso, una fetta va nella scorta, il resto e' disponibile.
+  // ⚠️ Se la scorta e' gia' piena, l'eccedenza NON si butta: torna fra le
+  // disponibili. Erano operazioni contate, e sprecarle sarebbe come pagarle due
+  // volte — e' lo stesso errore delle cento letture per istanza del 9/8.
+  const scorta = fettaDiScorta(quante);
+  const perLaScorta = Math.min(scorta, SCORTA_MASSIMA - scortaEmergenza);
+  scortaEmergenza += perLaScorta;
+  lettureDisponibili = quante - 1 - perLaScorta;
   scalinoLotto += 1;
 };

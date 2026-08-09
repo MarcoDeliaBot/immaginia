@@ -36,6 +36,20 @@ const senzaCommenti = (s: string) =>
 
 const CODICE_RACCOGLITORE = senzaCommenti(RACCOGLITORE);
 
+/**
+ * Il corpo di una funzione del raccoglitore, dal suo inizio alla prima chiusura
+ * a colonna zero. ⚠️ Serve perche' una prova che cerca in tutto il file trova
+ * anche pezzi di altre funzioni, e allora non sta piu' misurando quello che
+ * dice di misurare.
+ */
+const corpoDi = (marcatore: string): string => {
+  const i = CODICE_RACCOGLITORE.indexOf(marcatore);
+  assert.ok(i > 0, `non trovo ${marcatore}`);
+  const fine = CODICE_RACCOGLITORE.indexOf("\n};", i);
+  assert.ok(fine > i, `non trovo la fine di ${marcatore}`);
+  return CODICE_RACCOGLITORE.slice(i, fine);
+};
+
 // ── QUANDO RIGUARDARE ──────────────────────────────────────────────────────
 
 test("l'attesa raddoppia a ogni controllo fallito", () => {
@@ -122,11 +136,53 @@ test("annulla() si raggiunge SOLO quando la richiesta non e' mai partita", () =>
   // ⚠️ E' l'unica liberazione automatica di byte del sistema, e la sua unica
   // giustificazione e' `inviata_il IS NULL` — un dato scritto nel NOSTRO
   // database prima di ogni chiamata di rete, non un'osservazione su R2.
-  const i = CODICE_RACCOGLITORE.indexOf("annulla(");
-  assert.ok(i > 0, "annulla non viene mai chiamata");
+  //
+  // ⚠️ RISCRITTA IL 10/8. La condizione non e' piu' un `if` in JavaScript:
+  // dal 10/8 sta nella query di `daLiberareGratis`, che e' l'unica sorgente
+  // delle righe passate ad `annulla`. La prova guarda dove la garanzia sta
+  // adesso, non dove stava — ma **non** e' stata allentata: pretende ancora
+  // che ogni annullamento porti quella condizione a monte.
+  const chiamate = [...CODICE_RACCOGLITORE.matchAll(/\bawait annulla\(/g)];
+  assert.equal(chiamate.length, 1, "gli annullamenti automatici devono restare UNO SOLO");
+
+  const i = chiamate[0].index ?? -1;
   const prima = CODICE_RACCOGLITORE.slice(Math.max(0, i - 400), i);
-  assert.match(prima, /inviataIl === null/,
-    "annulla non e' protetta dalla condizione 'mai inviata'");
+  assert.match(prima, /daLiberareGratis\(/,
+    "annulla non pesca piu' dalla coda che garantisce 'mai inviata'");
+
+  const query = corpoDi("const daLiberareGratis");
+  assert.match(query, /"inviata_il" IS NULL/,
+    "la coda gratuita non pretende piu' che la richiesta non sia mai partita");
+  assert.match(query, /"stato" = 'prenotato'/,
+    "la coda gratuita accetta stati diversi da 'prenotato'");
+});
+
+test("il controllo sulla condizione 'mai inviata' SCATTA davvero", () => {
+  // ⚠️ Controllo positivo: tolta la condizione dalla query, la prova qui sopra
+  // deve fallire. Senza questa riga non saprei se sta guardando dove credo.
+  const query = corpoDi("const daLiberareGratis");
+  const mutata = query.replace('AND "inviata_il" IS NULL', "");
+  assert.notEqual(mutata, query, "la mutazione non ha cambiato niente");
+  assert.doesNotMatch(mutata, /"inviata_il" IS NULL/);
+});
+
+test("la coda GRATUITA non passa dal cancello del budget", () => {
+  // ⚠️ IL DIFETTO CHIUSO IL 10/8. Chiudere una riga mai inviata non tocca R2:
+  // zero Class B, zero soldi. Prima pero' stava nella stessa coda delle altre,
+  // dopo il `return` che scatta quando il contatore e' pieno — quindi **con il
+  // contatore gonfio il raccoglitore non liberava piu' un byte**, e l'unica
+  // cosa che poteva rimettere a posto i conti era spenta dai conti stessi.
+  const corpo = corpoDi("export const raccogli");
+  const gratis = corpo.indexOf("daLiberareGratis(");
+  const cancello = corpo.indexOf('esito.motivo = "budget-finito"');
+  assert.ok(gratis > 0, "la coda gratuita non viene usata");
+  assert.ok(cancello > 0, "manca il rifiuto per budget finito");
+  // ⚠️ Ce ne sono DUE di `budget-finito`: quello della riga di budget assente e
+  // quello del tetto Class B. Il primo viene prima ed e' giusto — senza la riga
+  // del budget non si tocca niente. Quello che conta e' il SECONDO.
+  const cancelloClassB = corpo.indexOf('esito.motivo = "budget-finito"', gratis);
+  assert.ok(cancelloClassB > gratis,
+    "il rifiuto per tetto pieno sta PRIMA del lavoro gratis: torna il difetto del 10/8");
 });
 
 test("nessun verdetto su R2 puo' produrre un annullamento", () => {

@@ -190,8 +190,11 @@ test("la miniatura prenota la lettura prima di leggere", () => {
 test("col tetto pieno la miniatura risponde 503, non 404", () => {
   // ⚠️ Un 404 insegnerebbe alla cache e ai client che la miniatura NON ESISTE,
   // e resterebbe sbagliato per trenta giorni.
+  // ⚠️ La finestra e' larga 1200 e non 500 (10/8): il ramo del rifiuto adesso
+  // distingue due motivi, ed e' piu' lungo. Una finestra troppo stretta non
+  // trova piu' l'asserzione e fallisce senza che ci sia un difetto.
   const i = THUMB.indexOf("await prenotaLettura");
-  const pezzo = THUMB.slice(i, i + 500);
+  const pezzo = THUMB.slice(i, i + 1200);
   assert.match(pezzo, /status: 503/);
   assert.match(pezzo, /"retry-after"/);
   assert.match(pezzo, /cache-control": "no-store"/,
@@ -227,4 +230,97 @@ test("il blocco si prenota PRIMA di spenderlo", () => {
   const assegna = corpo.indexOf("lettureDisponibili = quante - 1");
   assert.ok(update > 0 && assegna > update,
     "il blocco viene distribuito prima di essere prenotato");
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// «IL TETTO E' PIENO» E «IL CONTATORE NON RISPONDE» SONO DUE COSE (10/8)
+//
+// Ogni lettura da R2 pretende una **scrittura riuscita** su Postgres: contare
+// una lettura vuol dire scriverla. Quindi con Neon lento, in manutenzione o a
+// corto di connessioni, ogni immagine non ancora in cache smetteva di essere
+// servita — non per un problema di R2, ma perche' il CONTATORE non riusciva a
+// scrivere. E i chiamanti raccoglievano tutto in un `catch` cieco che
+// annunciava «il tetto di lettura e' stato raggiunto»: un guasto del database
+// raccontato come un problema di budget, cioe' chi fosse andato a cercarlo
+// avrebbe guardato dalla parte sbagliata.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const corpoPrenotaLettura = () =>
+  GUARDIA.slice(GUARDIA.indexOf("export const prenotaLettura"));
+
+test("un database muto non viene scambiato per un tetto pieno", () => {
+  const corpo = senzaCommenti(corpoPrenotaLettura());
+  assert.match(corpo, /catch \(errore\)/,
+    "l'errore del database esce ancora grezzo dal contatore");
+  assert.match(corpo, /"contatore-irraggiungibile"/,
+    "i due motivi non si distinguono");
+  // ⚠️ E le due pause sono diverse: un tetto pieno dura fino al giorno 16, un
+  // singhiozzo di Neon dura secondi. Tenere chiuso un minuto per un guasto di
+  // due secondi trasforma un inciampo in un blackout.
+  assert.match(corpo, /PAUSA_QUANDO_MUTO/);
+  assert.match(GUARDIA, /const PAUSA_QUANDO_MUTO = 2_000;/);
+  assert.match(GUARDIA, /const PAUSA_QUANDO_PIENO = 60_000;/);
+});
+
+test("le due rotte delle immagini dicono motivi diversi", () => {
+  const FILES = leggi("../src/app/api/files/[...chiave]/route.ts");
+  for (const [nome, sorgente] of [["files", FILES], ["thumb", THUMB]] as const) {
+    assert.match(sorgente, /contatore-irraggiungibile|counter-unreachable/,
+      `la rotta ${nome} non distingue il contatore muto dal tetto pieno`);
+    // ⚠️ Il `catch` deve LEGGERE il motivo, non ignorarlo: un `catch {}` senza
+    // parametro e' esattamente il difetto che si sta chiudendo.
+    const i = sorgente.indexOf("await prenotaLettura");
+    const pezzo = sorgente.slice(i, i + 1200);
+    assert.match(pezzo, /catch \(errore\)/,
+      `la rotta ${nome} raccoglie ancora l'errore senza guardarlo`);
+    assert.match(pezzo, /errore instanceof StorageBloccato/,
+      `la rotta ${nome} non riconosce il tipo dell'errore`);
+  }
+});
+
+test("la scorta d'emergenza e' PREPAGATA, quindi non genera addebiti", () => {
+  // ⚠️ E' la ragione per cui e' ammissibile. Le operazioni del blocco vengono
+  // contate su Postgres PRIMA di essere spese: tenerne da parte una fetta non
+  // aggiunge un solo addebito, sposta soltanto il momento in cui si spendono.
+  // Se invece si servisse senza poter contare, si spenderebbero operazioni che
+  // nessuno sorveglia — ed e' esattamente cio' che questo tetto esiste per
+  // impedire.
+  const corpo = senzaCommenti(corpoPrenotaLettura());
+  const update = corpo.indexOf('class_b_periodo" + ${quante}');
+  const riempi = corpo.indexOf("scortaEmergenza += perLaScorta");
+  assert.ok(update > 0 && riempi > update,
+    "la scorta si riempie prima di essere prenotata: sarebbero operazioni non contate");
+  // La scorta si spende SOLO nel ramo del database muto.
+  const spesa = [...corpo.matchAll(/scortaEmergenza -= 1;/g)];
+  assert.equal(spesa.length, 1, "la scorta si spende in piu' di un posto");
+  const primaDellaSpesa = corpo.slice(Math.max(0, (spesa[0].index ?? 0) - 400), spesa[0].index);
+  assert.match(primaDellaSpesa, /catch \(errore\)/,
+    "la scorta si spende fuori dal ramo del database irraggiungibile");
+  // Ed e' limitata: un numero che cresce senza freno non e' una scorta.
+  assert.match(GUARDIA, /const SCORTA_MASSIMA = \d+;/);
+});
+
+test("la scorta si azzera al cambio di periodo, come il blocco", () => {
+  // ⚠️ E' stata contata dentro un ciclo di fatturazione: spenderla nel
+  // successivo vorrebbe dire spendere operazioni prese da un conto chiuso.
+  const corpo = corpoPrenotaLettura();
+  const cambio = corpo.indexOf("periodoDelLotto !== ora");
+  const azzera = corpo.indexOf("scortaEmergenza = 0;", cambio);
+  const fine = corpo.indexOf("periodoDelLotto = ora;", cambio);
+  assert.ok(cambio > 0 && azzera > cambio && azzera < fine,
+    "la scorta sopravvive al cambio di periodo");
+});
+
+test("il contatore muto NON diventa un bollino verde nella sonda", () => {
+  // ⚠️ La sonda trasforma ogni rifiuto del tetto in un verde con la dicitura
+  // «sospesa», ed e' giusto per le scritture chiuse e per un tetto pieno: sono
+  // decisioni. Ma «il database non risponde» non e' una decisione, e farlo
+  // passare di li' mostrerebbe un verde mentre Postgres e' giu' — cioe' un
+  // controllo di salute che nasconde il guasto piu' grosso che possa esserci.
+  const codice = senzaCommenti(SALUTE);
+  assert.match(codice, /bloccato\.motivo !== "contatore-irraggiungibile"/,
+    "un database irraggiungibile viene ancora dichiarato «sospesa, tutto bene»");
+  const mutato = codice.replace(/&&\s*\n?\s*bloccato\.motivo !== "contatore-irraggiungibile"\s*\n?/, "");
+  assert.notEqual(mutato, codice, "la mutazione non ha cambiato niente");
+  assert.doesNotMatch(mutato, /contatore-irraggiungibile/);
 });

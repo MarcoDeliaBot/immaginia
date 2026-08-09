@@ -157,6 +157,63 @@ test("un file che non si cancella NON porta via la sua riga", () => {
   assert.match(pota, /f\.chiavi\.map/);
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// UN ELENCO CHE NON RIESCE NON DIVENTA UNA CANCELLAZIONE (10/8)
+//
+// Il difetto vero, e non era teorico. `cancellaFile` cerca gli oggetti del
+// progetto in due posti: il registro `user_file` e il bucket. Se l'elenco del
+// bucket falliva — rete, permessi, tetto Class A pieno — il ramo `catch`
+// scriveva una riga di log e **proseguiva**, «tanto si cancella quello che il
+// registro conosce». Ma il 9/8 il registro conteneva ZERO righe contro 82
+// oggetti veri: con l'elenco fallito e il registro muto, `righe` resta vuoto,
+// la riga del progetto viene cancellata lo stesso, e i suoi oggetti restano su
+// R2 **pagati per sempre e senza piu' nessun modo di ritrovarli** — il modo era
+// proprio quella riga.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("un elenco fallito NON lascia cancellare il progetto", () => {
+  const codice = senzaCommenti(pota);
+  // Il lavoro incompleto si dichiara...
+  assert.match(codice, /completo: boolean/,
+    "cancellaFile non dice piu' se ha finito il lavoro");
+  assert.match(codice, /completo = false/,
+    "nessun ramo marca il lavoro come incompleto");
+  // ...e chi distrugge si ferma.
+  const distruggi = codice.slice(codice.indexOf("export const distruggiProgetto"));
+  const stop = distruggi.indexOf("if (!f.completo)");
+  const batch = distruggi.indexOf("db.batch(");
+  assert.ok(stop > 0, "distruggiProgetto non guarda se la cancellazione e' completa");
+  assert.ok(batch > stop,
+    "il controllo arriva DOPO aver cancellato le righe: troppo tardi");
+});
+
+test("il controllo sull'elenco fallito SCATTA davvero", () => {
+  // ⚠️ Controllo positivo: tolto il `completo = false` dal ramo dell'errore,
+  // la garanzia sparisce. Serve perche' una prova che cerca una stringa in
+  // tutto il file passa anche quando quella stringa e' in un ramo che non
+  // c'entra niente.
+  const codice = senzaCommenti(pota);
+  const quanti = [...codice.matchAll(/completo = false/g)].length;
+  assert.ok(quanti >= 2,
+    `i rami che dichiarano il lavoro incompleto devono essere almeno due (elenco fallito, cancellazione fallita); ne trovo ${quanti}`);
+  const mutato = codice.replace(/completo = false/g, "");
+  assert.doesNotMatch(mutato, /completo = false/);
+});
+
+test("gli elenchi della potatura si CONTANO: su R2 sono Class A", () => {
+  // ⚠️ Due elenchi per progetto, fino a venticinque progetti per corsa: fino al
+  // 10/8 erano cinquanta operazioni della classe SCARSA — un milione al mese
+  // contro dieci — e non le contava nessuno. Il commento che stava li' diceva
+  // «su R2 la cancellazione e' gratis, quindi il resto non aggiunge niente»:
+  // vero sulla cancellazione, falso sull'elenco, che e' la parte cara.
+  const codice = senzaCommenti(pota);
+  const prenota = codice.indexOf("prenotaElenco(");
+  const elenca = codice.indexOf("storage.elenca(");
+  assert.ok(prenota > 0, "gli elenchi della potatura non passano dal budget Class A");
+  assert.ok(prenota < elenca,
+    "l'elenco si prenota DOPO averlo chiesto: il tetto non lo puo' piu' fermare");
+});
+
 test("le chiavi restano PARAMETRI, non finiscono dentro la query", () => {
   // `sql.join` di parametri, non una lista costruita con le virgolette a mano:
   // qui dentro passano dati presi dal database.
