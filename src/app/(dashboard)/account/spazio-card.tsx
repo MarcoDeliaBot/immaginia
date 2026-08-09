@@ -20,6 +20,8 @@ import { pesoLeggibile } from "@/features/storage/quota";
 
 interface Stato {
   usato: number;
+  /** Byte impegnati da scritture in corso: occupano ma non si cancellano. */
+  impegnati?: number;
   totale: number;
   perc: number;
   quasiPieno: boolean;
@@ -61,6 +63,18 @@ export const SpazioCard = () => {
         Stai usando <strong>{pesoLeggibile(dati.usato)}</strong> di{" "}
         {pesoLeggibile(dati.totale)}.
       </p>
+      {/* ⚠️ La parte IMPEGNATA si dice solo quando c'e' (9/8). Sono byte di
+          scritture in corso: il tetto li conta, ma NON si possono cancellare
+          per fare posto. Senza questa riga il numero sopra e un rifiuto
+          «hai finito lo spazio» si contraddicevano, e non c'era modo di
+          capire perche'. */}
+      {typeof dati.impegnati === "number" && dati.impegnati > 0 && (
+        <p className="mt-1 text-[14px] leading-6 text-slate-600" data-testid="spazio-impegnati">
+          Di questi, <strong>{pesoLeggibile(dati.impegnati)}</strong> sono
+          caricamenti ancora in corso: si liberano da soli, e non si possono
+          cancellare.
+        </p>
+      )}
 
       <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200">
         <div

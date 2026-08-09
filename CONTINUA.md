@@ -24,6 +24,38 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 9 agosto 2026 (quarantaduesimo blocco) - «0 MB usati su 500» e il caricamento rifiutato
+
+Marco: «fai la 1, i due spazio usato divergenti».
+
+**Il difetto.** La rotta dello spazio sommava **solo i file confermati**;
+`controllaTetti` decide su confermati **piu' impegnati**. Quindi si poteva
+leggere «**0 MB usati su 500**» nel riquadro dell'account e vedersi rifiutare
+il caricamento con «hai finito lo spazio del tuo piano» — **senza niente da
+cancellare per fare posto**, perche' cio' che occupava non era un file ma una
+prenotazione.
+
+⚠️ Due numeri diversi per la stessa domanda sono **peggio di un numero
+sbagliato**: quello sbagliato lo si corregge, questi due si danno ragione a
+vicenda e chi guarda non capisce a chi credere.
+
+**La correzione.** `spazioUsato` somma adesso confermati + impegnati, la stessa
+somma che fa il tetto. E la rotta espone la parte impegnata separatamente, cosi'
+il riquadro puo' **spiegarla**: «di questi, X sono caricamenti ancora in corso:
+si liberano da soli, e non si possono cancellare». Senza quella riga il numero e
+il rifiuto continuerebbero a contraddirsi, solo con numeri diversi.
+
+⚠️ Una riga di contatore assente vale **zero impegnati**, non un errore: e'
+normale per chi non ha mai scritto da quando c'e' il tetto.
+
+**Verifiche**: typecheck pulito · 2.405 unitari verdi (4 nuovi) · build 0 ·
+cancello roadmap verde. Controllo positivo: tornando a contare i soli
+confermati, una prova diventa rossa.
+
+⚠️ **E ci sono ricascato**: avevo rimesso in una prova la bandiera `s` delle
+espressioni regolari, che il typecheck rifiuta — le prove sarebbero girate
+verdi lo stesso. Stesso errore di stamattina, stesso file.
+
 ## 9 agosto 2026 (quarantunesimo blocco) - quattro chiamate a R2 che non contava nessuno
 
 Marco: «fai la 8». Ottavo dei rilievi.

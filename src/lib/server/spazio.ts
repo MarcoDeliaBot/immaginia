@@ -17,13 +17,52 @@ import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { dimenticaConTetto } from "@/lib/server/storage-guard";
 
+/**
+ * ⚠️ LO STESSO NUMERO SU CUI DECIDE IL TETTO (9/8), e prima non lo era.
+ *
+ * Questa funzione sommava **solo i file confermati**, mentre `controllaTetti`
+ * decide su `byteConfermati + bytePrenotati`. Risultato: si poteva leggere
+ * «**0 MB usati su 500**» nel riquadro dell'account e vedersi rifiutare il
+ * caricamento con «hai finito lo spazio del tuo piano» — **senza niente da
+ * cancellare per fare posto**, perche' cio' che occupava non era un file ma una
+ * prenotazione.
+ *
+ * ⚠️ Due numeri diversi per la stessa domanda sono peggio di un numero
+ * sbagliato: quello sbagliato lo si corregge, questi due si danno ragione a
+ * vicenda e chi guarda non capisce chi crede.
+ *
+ * I confermati si contano da `user_file`, che e' il registro completo; gli
+ * impegnati da `storage_utente`, che e' il contatore del tetto. Le due fonti
+ * restano quelle che sono — cambia che adesso si SOMMANO, come fa il tetto.
+ */
 export const spazioUsato = async (userId: string): Promise<number> => {
+  const d = await dettaglioSpazio(userId);
+  return d.usato;
+};
+
+export interface DettaglioSpazio {
+  /** Confermati + impegnati: il numero su cui decide il tetto. */
+  usato: number;
+  /** Solo i file che esistono davvero. */
+  confermati: number;
+  /** Byte impegnati da scritture in corso: occupano, ma non si cancellano. */
+  impegnati: number;
+}
+
+export const dettaglioSpazio = async (userId: string): Promise<DettaglioSpazio> => {
   try {
     const r = await db.execute(sql`
       SELECT COALESCE(SUM("peso"), 0)::bigint AS "tot"
       FROM "user_file" WHERE "userId" = ${userId}
     `);
-    return Number(rowsOf(r)[0]?.tot ?? 0);
+    const confermati = Number(rowsOf(r)[0]?.tot ?? 0);
+    // ⚠️ La riga puo' non esistere: e' normale per chi non ha mai scritto da
+    // quando c'e' il tetto. Zero impegnati e' la risposta giusta, non un buco.
+    const p = await db.execute(sql`
+      SELECT "byte_prenotati" FROM "storage_utente" WHERE "user_id" = ${userId}
+    `);
+    const impegnati = Number(rowsOf(p)[0]?.byte_prenotati ?? 0);
+    return { usato: confermati + impegnati, confermati, impegnati };
   } catch (e) {
     // ⚠️ MAI PIU' `return 0` (8/8). Tornare zero quando il contatore non
     // risponde significa dire «spazio libero: infinito» proprio nel momento in

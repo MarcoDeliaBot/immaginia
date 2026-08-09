@@ -8,7 +8,7 @@ import { Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 
 import { spazioDelPiano, statoSpazio } from "@/features/storage/quota";
-import { spazioUsato } from "@/lib/server/spazio";
+import { dettaglioSpazio } from "@/lib/server/spazio";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
 const app = new Hono().get("/", verifyAuth(), async (c) => {
@@ -22,9 +22,16 @@ const app = new Hono().get("/", verifyAuth(), async (c) => {
   const piano = await pianoPerLeQuote(me, c.get("authUser").token?.email);
   // `pro` resta nella risposta perché il riquadro dell'account lo legge già;
   // adesso però è **derivato** dal piano invece di essere una seconda verità.
+  // ⚠️ Si espone anche la parte IMPEGNATA (9/8): sono byte occupati da
+  // scritture in corso, che il tetto conta ma che **non si possono cancellare**
+  // per fare posto. Senza questo numero, il riquadro direbbe «usati X su 500»
+  // e un rifiuto sembrerebbe arbitrario.
+  const d = await dettaglioSpazio(me);
   return c.json({
     data: {
-      ...statoSpazio(await spazioUsato(me), spazioDelPiano(piano)),
+      ...statoSpazio(d.usato, spazioDelPiano(piano)),
+      confermati: d.confermati,
+      impegnati: d.impegnati,
       pro: piano !== "gratis",
       piano,
     },
