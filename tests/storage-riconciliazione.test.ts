@@ -4,6 +4,10 @@ import test from "node:test";
 
 import { GIORNO_RINNOVO, periodoDi } from "../src/features/storage/prenotazione-logica";
 import {
+  MASSIMI_IN_ELENCO,
+  TABELLA_ASSENTE,
+  eTabellaAssente,
+  leggiRiferimentiCon,
   registraPagineSpese,
   scansionaCon,
 } from "../src/lib/server/storage-riconciliazione";
@@ -295,6 +299,391 @@ test("con zero pagine non si scrive NIENTE", async () => {
   assert.deepEqual(ordine, [], "una scansione che non ha chiesto niente non deve toccare il contatore");
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LA DIAGNOSTICA: ELENCO LIMITATO, RAGGRUPPAMENTO, CONFRONTO (10/8 sera)
+//
+// Marco ha fermato la conclusione precedente — «57 storici vivi su 82» — perche'
+// era **congetturata**: avevo incrociato i riferimenti del database con un
+// elenco di R2 che non avevo. Da qui in avanti l'intersezione la fa la
+// scansione, chiave per chiave, mentre l'elenco ce l'ha in mano. E queste prove
+// la ESEGUONO: guardano i numeri che escono, non il sorgente.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Un bucket finto con `quanti` oggetti, tutti in una pagina sola. */
+const bucketCon = (chiavi: string[]) => ({
+  elenca: async () => ({
+    oggetti: chiavi.map((chiave, i) => ({
+      chiave,
+      peso: 100 + i,
+      etag: null,
+      modificatoIl: null,
+    })),
+    proseguiDa: null,
+  }),
+});
+
+test("l'elenco si ferma a 200, ma i totali contano TUTTI", async () => {
+  const chiavi = Array.from({ length: 512 }, (_, i) => `assets/p${i}/f${i}.png`);
+  const esito = await scansionaCon({
+    ...bucketCon(chiavi),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+    leggiRiferimenti: async () => new Set<string>(),
+  });
+  assert.equal(esito.ok, true);
+  assert.equal(esito.orfani, 512, "il totale e' stato tagliato insieme all'elenco");
+  assert.equal(esito.elencoOrfani.length, MASSIMI_IN_ELENCO);
+  assert.equal(esito.elencoTroncato, true, "il taglio non viene dichiarato");
+  // I byte totali devono comprendere anche i 312 non elencati.
+  const attesi = chiavi.reduce((s, _, i) => s + 100 + i, 0);
+  assert.equal(esito.byteOrfani, attesi);
+});
+
+test("con pochi orfani l'elenco NON si dichiara troncato", async () => {
+  // ⚠️ Controllo positivo del limite: se dicesse «troncato» sempre, la prova
+  // qui sopra passerebbe per il motivo sbagliato.
+  const esito = await scansionaCon({
+    ...bucketCon(["assets/a/1.png", "assets/a/2.png"]),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+    leggiRiferimenti: async () => new Set<string>(),
+  });
+  assert.equal(esito.elencoTroncato, false);
+  assert.equal(esito.elencoOrfani.length, 2);
+});
+
+test("gli orfani si raggruppano per cartella, con quanti e quanto", async () => {
+  const esito = await scansionaCon({
+    ...bucketCon([
+      "assets/p1/a.png",
+      "assets/p1/b.png",
+      "thumbs/p2.jpg",
+      "_diagnostica/health.txt",
+    ]),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+    leggiRiferimenti: async () => new Set<string>(),
+  });
+  const perPre = Object.fromEntries(esito.orfaniPerPrefisso.map((g) => [g.prefisso, g.quanti]));
+  assert.deepEqual(perPre, { "assets/": 2, "thumbs/": 1, "_diagnostica/": 1 });
+  // La somma dei gruppi deve fare il totale: un raggruppamento che perde pezzi
+  // e' peggio di nessun raggruppamento.
+  assert.equal(
+    esito.orfaniPerPrefisso.reduce((s, g) => s + g.quanti, 0),
+    esito.orfani,
+  );
+  assert.equal(
+    esito.orfaniPerPrefisso.reduce((s, g) => s + g.byte, 0),
+    esito.byteOrfani,
+  );
+});
+
+test("il confronto dice CHIAVE PER CHIAVE chi e' ancora citato", async () => {
+  const esito = await scansionaCon({
+    ...bucketCon(["assets/vivo/a.png", "assets/morto/b.png", "thumbs/vivo.jpg"]),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+    // Solo due delle tre sono citate da un progetto.
+    leggiRiferimenti: async () => new Set(["assets/vivo/a.png", "thumbs/vivo.jpg"]),
+  });
+  assert.equal(esito.confrontoFatto, true);
+  assert.equal(esito.orfaniReferenziati, 2);
+  assert.equal(esito.orfaniNonReferenziati, 1);
+  const mappa = Object.fromEntries(esito.elencoOrfani.map((o) => [o.chiave, o.referenziata]));
+  assert.deepEqual(mappa, {
+    "assets/vivo/a.png": true,
+    "assets/morto/b.png": false,
+    "thumbs/vivo.jpg": true,
+  });
+  // ⚠️ E i due gruppi devono sommare al totale, o qualcuno e' sparito.
+  assert.equal(esito.orfaniReferenziati + esito.orfaniNonReferenziati, esito.orfani);
+  assert.equal(
+    esito.byteOrfaniReferenziati + esito.byteOrfaniNonReferenziati,
+    esito.byteOrfani,
+  );
+});
+
+test("se i riferimenti non si leggono, il confronto NON si finge", async () => {
+  // ⚠️ E' l'errore che Marco ha fermato: dichiarare «57 storici vivi» senza
+  // avere l'intersezione. Meglio dire «non lo so» che dire un numero.
+  const esito = await scansionaCon({
+    ...bucketCon(["assets/a/1.png"]),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+    leggiRiferimenti: async () => {
+      throw new Error("database irraggiungibile");
+    },
+  });
+  assert.equal(esito.ok, true, "un confronto mancato non deve perdere la misura del bucket");
+  assert.equal(esito.confrontoFatto, false);
+  assert.equal(esito.orfaniReferenziati, 0);
+  assert.equal(esito.orfaniNonReferenziati, 0);
+  assert.equal(esito.elencoOrfani[0]?.referenziata, false);
+  assert.match(PANNELLO, /Il confronto con i progetti non è riuscito/);
+});
+
+test("senza la lettura dei riferimenti il confronto resta non fatto", async () => {
+  // Chi non passa la dipendenza non ottiene un confronto ottimista.
+  const esito = await scansionaCon({
+    ...bucketCon(["assets/a/1.png"]),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+  });
+  assert.equal(esito.confrontoFatto, false);
+});
+
+test("la scansione chiama SOLO le dipendenze che le sono state date", async () => {
+  // ⚠️ RISCRITTA, e la versione di prima era una FINTA (10/8, trovata da Marco).
+  // Passavo un bucket con `put` e `delete` che esplodevano — ma `scansionaCon`
+  // riceve solo `elenca`: quelle trappole erano **irraggiungibili**, quindi non
+  // potevano scattare, e la prova si presentava come garanzia esecutiva di una
+  // cosa che non poteva osservare. Peggio di una prova mancante.
+  //
+  // Quello che questa prova osserva DAVVERO, e che vale: quante volte e con
+  // quali argomenti vengono chiamate le dipendenze. Il divieto sulle chiamate
+  // distruttive sta nel cancello sul sorgente, qui sotto, ed e' dichiarato per
+  // quello che e'.
+  const chiamate: string[] = [];
+  const esito = await scansionaCon({
+    elenca: async () => {
+      chiamate.push("elenca");
+      return {
+        oggetti: [
+          { chiave: "assets/a/1.png", peso: 100, etag: null, modificatoIl: null },
+          { chiave: "assets/b/2.png", peso: 101, etag: null, modificatoIl: null },
+        ],
+        proseguiDa: null,
+      };
+    },
+    leggiRegistro: async () => {
+      chiamate.push("leggiRegistro");
+      return [{ chiave: "assets/b/2.png", peso: 101 }];
+    },
+    registraPagine: async (n) => {
+      chiamate.push(`registraPagine:${n}`);
+    },
+    leggiRiferimenti: async () => {
+      chiamate.push("leggiRiferimenti");
+      return new Set(["assets/a/1.png"]);
+    },
+  });
+  assert.equal(esito.ok, true);
+  // ⚠️ L'ordine conta: il registro PRIMA del bucket (senza registro non si
+  // spendono operazioni), e il costo registrato per ultimo, dal `finally`.
+  assert.deepEqual(chiamate, [
+    "leggiRegistro",
+    "elenca",
+    "leggiRiferimenti",
+    "registraPagine:1",
+  ]);
+  assert.equal(esito.orfani, 1);
+  assert.equal(esito.elencoOrfani[0]?.chiave, "assets/a/1.png");
+  assert.equal(esito.registrati, 1);
+});
+
+test("CANCELLO: il modulo non ha nessun modo di scrivere su R2 o sui byte", () => {
+  // ⚠️ Questo e' un controllo sul SORGENTE, e lo dice. Non osserva
+  // un'esecuzione: verifica che nel modulo non esista proprio la chiamata. E'
+  // il complemento della prova qui sopra, che invece esegue — le due insieme
+  // coprono «non l'ha fatto» e «non puo' farlo», che sono cose diverse.
+  const codice = senzaCommenti(SCANSIONE);
+  for (const vietata of [/\.put\(/, /\.delete\(/, /DELETE FROM/i, /INSERT INTO/i, /byte_confermati/]) {
+    assert.doesNotMatch(codice, vietata, `il modulo puo' scrivere: ${vietata}`);
+  }
+  // E le dipendenze del percorso VERO sono solo quelle quattro: se qualcuno ne
+  // aggiunge una che scrive, questa riga diventa rossa.
+  const i = codice.indexOf("export const scansionaR2");
+  const corpo = codice.slice(i, codice.indexOf("\n};", i));
+  const passate = [...corpo.matchAll(/^\s{4}(\w+):/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(passate, [
+    "elenca",
+    "leggiRegistro",
+    "leggiRiferimenti",
+    "registraPagine",
+  ], "il percorso vero passa una dipendenza in piu' o in meno del previsto");
+});
+
+// ── IL CENSIMENTO DEI RIFERIMENTI: QUATTRO FONTI, NON DUE ──────────────────
+
+/** Un esecutore finto: risponde per tabella, o lancia l'errore che gli dai. */
+const esecutoreFinto = (
+  risposte: Record<string, Record<string, unknown>[] | Error>,
+) => {
+  const viste: string[] = [];
+  return {
+    viste,
+    esegui: async (q: { queryChunks?: unknown[] }) => {
+      // ⚠️ Senza virgolette: `JSON.stringify` le trasforma in `\"`, e cercare
+      // `"project"` non combacia con niente. L'ordine invece conta davvero —
+      // `project` per ultimo, o si prenderebbe anche `project_version`.
+      const testo = JSON.stringify(q.queryChunks ?? q);
+      const tabella =
+        ["project_version", "public_design", "immagine_generata", "project"].find((t) =>
+          testo.includes(t),
+        ) ?? "?";
+      viste.push(tabella);
+      const r = risposte[tabella];
+      if (r instanceof Error) throw r;
+      // ⚠️ Per ogni tabella partono DUE query: le chiavi e le miniature scritte
+      // come indirizzo. Rispondere le stesse righe a tutte e due produrrebbe
+      // `thumbs/undefined` — ed e' cosi' che questa finta ha trovato un difetto
+      // vero nel codice, che ora salta i valori vuoti.
+      const perLeMiniature = testo.includes("api/img/thumb");
+      return perLeMiniature ? [] : (r ?? []);
+    },
+  };
+};
+
+const erroreConCodice = (codice: string) => {
+  const e = new Error(`errore ${codice}`) as Error & { code: string };
+  e.code = codice;
+  return e;
+};
+
+/**
+ * L'errore **come lo produce davvero il driver**, misurato sul ramo Neon il
+ * 10/8: il codice di Postgres NON sta al primo livello, sta dentro `cause`.
+ *
+ *     tabella assente -> code=undefined  cause.code=42P01
+ *     colonna assente -> code=undefined  cause.code=42703
+ */
+const erroreIncartato = (codice: string) => {
+  const dentro = new Error(`errore ${codice}`) as Error & { code: string };
+  dentro.code = codice;
+  return new Error("il driver ha incartato l'errore", { cause: dentro });
+};
+
+test("l'involucro VERO dell'errore viene riconosciuto", () => {
+  // ⚠️ E' la scoperta piu' importante della prova su Neon, e fino a ora non era
+  // protetta: tutte le prove costruivano errori con `code` al primo livello,
+  // cioe' una forma che il driver non produce mai. Guardando solo quel livello
+  // la tolleranza su `42P01` non sarebbe MAI scattata, e una tabella mancante
+  // avrebbe ucciso l'intero confronto — il contrario di quello che c'e' scritto.
+  assert.equal(eTabellaAssente(erroreIncartato(TABELLA_ASSENTE)), true,
+    "l'errore incartato con 42P01 non viene riconosciuto come tabella assente");
+  // Controllo positivo, dalla stessa corsa su Neon: colonna inesistente.
+  assert.equal(eTabellaAssente(erroreIncartato("42703")), false,
+    "un errore diverso da 42P01 viene perdonato: il confronto mentirebbe");
+  // E le altre forme restano coperte.
+  assert.equal(eTabellaAssente(erroreConCodice(TABELLA_ASSENTE)), true);
+  assert.equal(eTabellaAssente(erroreConCodice("42703")), false);
+  assert.equal(eTabellaAssente(new Error("senza codice")), false);
+  assert.equal(eTabellaAssente(undefined), false);
+});
+
+test("l'involucro vero attraversa TUTTA la catena, non solo la funzione", async () => {
+  // Con l'errore nella forma vera: `42P01` si perdona e le altre fonti restano…
+  const perdonato = await leggiRiferimentiCon(
+    esecutoreFinto({
+      project: [{ chiave: "assets/p/1.png" }],
+      project_version: erroreIncartato(TABELLA_ASSENTE),
+      public_design: [],
+      immagine_generata: erroreIncartato(TABELLA_ASSENTE),
+    }).esegui as never,
+  );
+  assert.deepEqual([...perdonato], ["assets/p/1.png"]);
+
+  // …mentre un codice diverso, sempre incartato, fa dichiarare il confronto NON
+  // FATTO fino al pannello.
+  const esito = await scansionaCon({
+    ...bucketCon(["assets/a/1.png"]),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+    leggiRiferimenti: () =>
+      leggiRiferimentiCon(
+        esecutoreFinto({
+          project: [],
+          project_version: [],
+          public_design: [],
+          immagine_generata: erroreIncartato("42703"),
+        }).esegui as never,
+      ),
+  });
+  assert.equal(esito.confrontoFatto, false);
+  assert.equal(esito.orfaniNonReferenziati, 0);
+});
+
+test("il censimento guarda TUTTE E QUATTRO le fonti", async () => {
+  // ⚠️ La prima stesura ne guardava due, e sarebbe bastato a dichiarare «non
+  // citato» un file che vive dentro una versione ripristinabile o dentro una
+  // pubblicazione. Un censimento incompleto sbaglia verso la cancellazione.
+  const f = esecutoreFinto({
+    project: [{ chiave: "assets/p/1.png" }],
+    project_version: [{ chiave: "assets/v/2.png" }],
+    public_design: [{ chiave: "assets/d/3.png" }],
+    immagine_generata: [{ chiave: "generate/u/4.png" }],
+  });
+  const chiavi = await leggiRiferimentiCon(f.esegui as never);
+  assert.deepEqual([...chiavi].sort(), [
+    "assets/d/3.png",
+    "assets/p/1.png",
+    "assets/v/2.png",
+    "generate/u/4.png",
+  ]);
+  for (const t of ["project", "project_version", "public_design", "immagine_generata"]) {
+    assert.ok(f.viste.includes(t), `la fonte ${t} non e' stata interrogata`);
+  }
+});
+
+test("una tabella ASSENTE (42P01) si perdona, le altre fonti restano", async () => {
+  const f = esecutoreFinto({
+    project: [{ chiave: "assets/p/1.png" }],
+    project_version: erroreConCodice(TABELLA_ASSENTE),
+    public_design: [],
+    immagine_generata: erroreConCodice(TABELLA_ASSENTE),
+  });
+  const chiavi = await leggiRiferimentiCon(f.esegui as never);
+  assert.deepEqual([...chiavi], ["assets/p/1.png"]);
+});
+
+test("QUALSIASI ALTRO errore NON si perdona: il confronto salta", async () => {
+  // ⚠️ Il `catch` largo di prima ignorava anche un guasto di Neon, e il
+  // confronto risultava riuscito lo stesso: le immagini generate sarebbero
+  // diventate falsi candidati alla pulizia. Cioe' un errore trasformato in una
+  // proposta di cancellare roba viva.
+  for (const codice of ["57014", "42703", "08006"]) {
+    const f = esecutoreFinto({
+      project: [{ chiave: "assets/p/1.png" }],
+      project_version: [],
+      public_design: [],
+      immagine_generata: erroreConCodice(codice),
+    });
+    await assert.rejects(
+      () => leggiRiferimentiCon(f.esegui as never),
+      (e: unknown) => (e as { code?: string }).code === codice,
+      `l'errore ${codice} e' stato inghiottito`,
+    );
+  }
+});
+
+test("un errore non-42P01 fa dichiarare il confronto NON FATTO", async () => {
+  // La catena intera: l'errore risale, `scansionaCon` lo raccoglie, e il
+  // pannello riceve `confrontoFatto: false` invece di numeri inventati.
+  const esito = await scansionaCon({
+    ...bucketCon(["assets/a/1.png"]),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {},
+    leggiRiferimenti: () => leggiRiferimentiCon(
+      esecutoreFinto({
+        project: [],
+        project_version: [],
+        public_design: [],
+        immagine_generata: erroreConCodice("57014"),
+      }).esegui as never,
+    ),
+  });
+  assert.equal(esito.confrontoFatto, false);
+  assert.equal(esito.orfaniNonReferenziati, 0, "senza confronto non si contano i candidati");
+});
+
+test("se manca `project` il confronto salta, anche se e' 42P01", () => {
+  // ⚠️ `project` non e' facoltativa: senza di lei il censimento non ha senso, e
+  // un elenco parziale spacciato per completo e' esattamente il difetto che
+  // Marco ha fermato.
+  const codice = senzaCommenti(SCANSIONE);
+  assert.match(codice, /tabella === "project" \|\| !eTabellaAssente\(e\)/);
+});
+
 test("un contatore che non risponde NON fa fallire la scansione", async () => {
   // Il conteggio delle operazioni e' importante, ma non piu' della lettura: se
   // il database non risponde, la scansione deve comunque riferire cosa ha visto.
@@ -323,8 +712,58 @@ test("il campo si riempie DA SOLO col numero misurato", () => {
   assert.match(PANNELLO, /setGb\(inGigabyte\(s\.byteDaDichiarare\)\)/);
 });
 
-test("il riquadro dice che la scansione non ha scritto niente", () => {
-  assert.match(PANNELLO, /non ha scritto niente/);
+test("il riquadro dice la verita' su cosa la scansione ha scritto", () => {
+  // ⚠️ RISCRITTA IL 10/8 SERA, e la vecchia era diventata FALSA. Diceva «non ha
+  // scritto niente: né su R2, né sul registro, né sui contatori» — ma dal 10/8
+  // la scansione REGISTRA le pagine di elenco nel contatore Class A. Era la
+  // correzione appena fatta, e la frase la nascondeva.
+  assert.match(PANNELLO, /non ha modificato niente/);
+  assert.match(PANNELLO, /contatori dei <b>byte<\/b>/);
+  assert.match(PANNELLO, /costo di s/, "non dice piu' che ha registrato il proprio costo");
+  // ⚠️ SENZA I COMMENTI, ed e' la trappola gia' pagata due volte: il commento
+  // che spiega **perche'** la frase e' stata tolta contiene la frase stessa.
+  assert.doesNotMatch(
+    senzaCommenti(PANNELLO),
+    /non ha scritto niente/,
+    "e' tornata la frase che nega una scrittura che avviene davvero",
+  );
+});
+
+test("l'etichetta della Class A non promette solo scritture", () => {
+  // Su R2 la classe cara comprende anche gli ELENCHI: chi leggeva «Operazioni
+  // scrittura» e vedeva il numero salire senza aver caricato niente cercava un
+  // difetto che non c'era.
+  assert.match(PANNELLO, /Operazioni scrittura ed elenco/);
+  assert.doesNotMatch(
+    senzaCommenti(PANNELLO),
+    /<dt className="text-adm-muted">Operazioni scrittura<\/dt>/,
+    "l'etichetta e' tornata a promettere solo scritture",
+  );
+});
+
+test("il riquadro non promette piu' cose che non puo' dimostrare", () => {
+  const codice = senzaCommenti(PANNELLO);
+  // ⚠️ «nessuno li conta» era falsa sul totale globale.
+  assert.doesNotMatch(codice, /nessuno li conta/);
+  // ⚠️ Ma anche «nel totale ci sono già» lo era, e l'ha fermata Marco: non e'
+  // dimostrabile per il SINGOLO oggetto, sappiamo solo che il totale globale e'
+  // vicino alla misura del bucket. E «nessun proprietario, nessun progetto» era
+  // contraddetta due righe sotto, dove alcuni risultano citati da progetti.
+  assert.doesNotMatch(codice, /Nel totale ci sono/);
+  assert.doesNotMatch(codice, /nessun proprietario/);
+  // Quello che si puo' dire davvero:
+  assert.match(codice, /manca la riga nel registro dettagliato/i);
+  assert.match(codice, /Non aggiungere separatamente questi byte/);
+  assert.match(codice, /totale reale del bucket/);
+});
+
+test("«non citato» diventa «non trovato nelle fonti controllate»", () => {
+  // ⚠️ «non lo cita piu' nessuno» e' un'affermazione sul mondo; quello che
+  // sappiamo e' un'affermazione sulle QUATTRO fonti che abbiamo guardato.
+  const codice = senzaCommenti(PANNELLO);
+  assert.match(codice, /non trovato nelle fonti controllate/);
+  assert.doesNotMatch(codice, /non li cita più nessuno/);
+  assert.match(codice, /non sono stati trovati nelle fonti controllate/);
 });
 
 test("il numero misurato si manda ESATTO, non riconvertito dal testo", () => {

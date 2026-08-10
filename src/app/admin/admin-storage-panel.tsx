@@ -62,6 +62,14 @@ interface Scansione {
   esempiOrfani: string[];
   esempiFantasmi: string[];
   byteDaDichiarare: number;
+  orfaniPerPrefisso: { prefisso: string; quanti: number; byte: number }[];
+  elencoOrfani: { chiave: string; peso: number; referenziata: boolean }[];
+  elencoTroncato: boolean;
+  orfaniReferenziati: number;
+  byteOrfaniReferenziati: number;
+  orfaniNonReferenziati: number;
+  byteOrfaniNonReferenziati: number;
+  confrontoFatto: boolean;
 }
 
 const GB = 1024 * 1024 * 1024;
@@ -257,8 +265,13 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
               <dt className="text-adm-muted">Liberi (su {peso(stato.byteTetto)})</dt>
               <dd className="font-semibold">{peso(stato.byteLiberi)}</dd>
             </div>
+            {/* ⚠️ NON SOLO SCRITTURE, E L'ETICHETTA MENTIVA (10/8).
+                Su R2 la classe cara comprende anche gli ELENCHI: la scansione,
+                i due elenchi della manutenzione, quelli della potatura. Chi
+                leggeva «Operazioni scrittura» e vedeva il numero salire senza
+                aver caricato niente cercava un difetto che non c'era. */}
             <div>
-              <dt className="text-adm-muted">Operazioni scrittura</dt>
+              <dt className="text-adm-muted">Operazioni scrittura ed elenco</dt>
               <dd className="font-semibold">{stato.classAPeriodo.toLocaleString("it")}</dd>
             </div>
             <div>
@@ -331,12 +344,95 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
                 Nel registro: {scansione.registrati.toLocaleString("it")} righe per{" "}
                 {peso(scansione.byteRegistrati)}.
               </p>
+              {/* ⚠️ DUE FRASI FALSE DI SEGUITO, TUTTE E DUE FERMATE DA MARCO.
+                  (1) «nessuno li conta»: il totale globale è stato dichiarato
+                  MISURANDO il bucket, quindi quei byte ci sono già dentro.
+                  (2) La sostituzione — «nel totale ci sono già» + «nessun
+                  proprietario, nessun progetto» — era falsa a sua volta: la
+                  prima non è dimostrabile per il SINGOLO oggetto (sappiamo solo
+                  che il totale globale è vicino alla misura del bucket), e la
+                  seconda è contraddetta dalla riga qui sotto, dove alcuni di
+                  questi risultano citati da progetti.
+                  Quello che si può dire e basta: manca la riga nel registro
+                  dettagliato, e una riconciliazione deve usare il totale reale
+                  del bucket. */}
               {scansione.orfani > 0 && (
                 <p>
                   <b>{scansione.orfani.toLocaleString("it")} oggetti</b> ({peso(scansione.byteOrfani)}) sono
-                  su R2 e <b>non</b> nel registro: si pagano e nessuno li conta. Per
-                  esempio <code className="text-[13px]">{scansione.esempiOrfani[0]}</code>.
+                  su R2 e <b>manca la riga nel registro dettagliato</b>. ⚠️{" "}
+                  <b>Non aggiungere separatamente questi byte</b>: un&apos;eventuale
+                  riconciliazione deve usare il <b>totale reale del bucket</b>. Per esempio{" "}
+                  <code className="text-[13px]">{scansione.esempiOrfani[0]}</code>.
                 </p>
+              )}
+              {scansione.orfaniPerPrefisso.length > 0 && (
+                <div className="rounded-xl bg-adm-surface p-3">
+                  <p className="mb-2 text-[14px] leading-6">
+                    <b>Dove stanno</b>, per cartella:
+                  </p>
+                  <ul className="space-y-1 text-[14px] leading-6">
+                    {scansione.orfaniPerPrefisso.map((g) => (
+                      <li key={g.prefisso}>
+                        <code className="text-[13px]">{g.prefisso}</code> —{" "}
+                        {g.quanti.toLocaleString("it")} oggetti, {peso(g.byte)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {scansione.orfani > 0 && (
+                <p>
+                  {scansione.confrontoFatto ? (
+                    <>
+                      Di questi, <b>{scansione.orfaniReferenziati.toLocaleString("it")}</b>{" "}
+                      ({peso(scansione.byteOrfaniReferenziati)}) sono <b>citati</b> da
+                      progetti, versioni ripristinabili o pubblicazioni: cancellarli
+                      romperebbe disegni veri.{" "}
+                      <b>{scansione.orfaniNonReferenziati.toLocaleString("it")}</b>{" "}
+                      ({peso(scansione.byteOrfaniNonReferenziati)}){" "}
+                      <b>non sono stati trovati nelle fonti controllate</b> — che non è la
+                      stessa cosa di «non li usa più nessuno»: le fonti controllate sono
+                      quattro, e potrebbero non essere tutte.
+                    </>
+                  ) : (
+                    <>
+                      ⚠️ <b>Il confronto con i progetti non è riuscito</b>: non so quali di
+                      questi siano ancora citati da un disegno vero e quali no. Senza
+                      quella distinzione, <b>nessuno di questi oggetti va toccato</b>.
+                    </>
+                  )}
+                </p>
+              )}
+              {scansione.elencoOrfani.length > 0 && (
+                <details className="rounded-xl bg-adm-surface p-3">
+                  <summary className="cursor-pointer text-[14px] leading-6">
+                    <b>Elenco</b>: {scansione.elencoOrfani.length.toLocaleString("it")} chiavi
+                    {scansione.elencoTroncato
+                      ? ` su ${scansione.orfani.toLocaleString("it")} — l'elenco è TRONCATO`
+                      : " (tutte)"}
+                  </summary>
+                  {/* ⚠️ Il troncamento si DICE anche qui dentro: chi apre
+                      l'elenco e lo scorre fino in fondo deve trovare scritto
+                      che finisce prima della fine, o conta quello che vede. */}
+                  {scansione.elencoTroncato && (
+                    <p className="mt-2 text-[14px] leading-6 text-adm-guasto">
+                      ⚠️ Ne mancano{" "}
+                      {(scansione.orfani - scansione.elencoOrfani.length).toLocaleString("it")}:
+                      i numeri qui sopra li contano tutti, questo elenco no.
+                    </p>
+                  )}
+                  <ul className="mt-2 space-y-1 text-[13px] leading-6">
+                    {scansione.elencoOrfani.map((o) => (
+                      <li key={o.chiave}>
+                        <code>{o.chiave}</code> — {peso(o.peso)}{" "}
+                        {scansione.confrontoFatto &&
+                          (o.referenziata
+                            ? "· citato"
+                            : "· non trovato nelle fonti controllate")}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
               {scansione.completa && scansione.fantasmi > 0 && (
                 <p>
@@ -362,9 +458,18 @@ export const AdminStoragePanel = ({ adminKey }: { adminKey: string }) => {
                 <b> sommato a mano</b> nel campo qui sotto — i 10 GB gratuiti si
                 contano per account.
               </p>
+              {/* ⚠️ ANCHE QUESTA ERA DIVENTATA FALSA (10/8, trovata da Marco).
+                  Dal 10/8 la scansione REGISTRA le pagine di elenco che ha
+                  chiesto nel contatore Class A — è il difetto che avevamo
+                  appena chiuso: prima quel costo si perdeva vicino al tetto.
+                  Quindi «non ha scritto niente nei contatori» adesso è una
+                  bugia, e per giunta nasconde proprio la correzione. */}
               <p className="text-adm-muted">
-                ⚠️ Questa scansione <b>non ha scritto niente</b>: né su R2, né sul
-                registro, né sui contatori. Ha solo guardato.
+                ⚠️ Questa scansione <b>non ha modificato niente</b>: né su R2, né sul
+                registro, né sui contatori dei <b>byte</b>. L&apos;unica cosa che ha
+                scritto è il <b>costo di sé stessa</b>: {scansione.pagine.toLocaleString("it")}{" "}
+                {scansione.pagine === 1 ? "elenco" : "elenchi"} nel contatore delle
+                operazioni di scrittura ed elenco.
               </p>
             </div>
           )}

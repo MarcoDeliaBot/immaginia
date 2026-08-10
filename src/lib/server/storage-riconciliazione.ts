@@ -2,9 +2,15 @@
 // LA RICONCILIAZIONE IN SOLA OSSERVAZIONE (9/8)
 //
 // ── COSA FA, E COSA NON FA ──
-// Conta quello che c'e' DAVVERO nel bucket e lo confronta con quello che dice
-// il nostro registro. **Non scrive niente**: ne' su R2, ne' su `user_file`, ne'
-// sui contatori. Guarda e riferisce.
+// Conta quello che c'e' DAVVERO nel bucket, lo confronta con il registro e con
+// i riferimenti del database, e riferisce.
+//
+// ⚠️ **Non MODIFICA niente**: ne' su R2, ne' su `user_file`, ne' sui contatori
+// dei **byte**. L'unica cosa che scrive e' il **costo di se' stessa** — le
+// pagine di elenco chieste, nel contatore Class A. Fino al 10/8 questa
+// intestazione diceva «non scrive niente, nemmeno sui contatori», ed era
+// diventata falsa il giorno stesso in cui abbiamo corretto il difetto per cui
+// quel costo si perdeva: la frase nascondeva proprio la correzione.
 //
 // ⚠️ Non cancella e non «sistema» un bel niente, e non e' timidezza: il primo
 // disegno che liberava byte o toglieva oggetti in automatico e' stato respinto
@@ -25,7 +31,7 @@
 // centomila, e quando morde **lo dice** — un conteggio parziale scambiato per
 // completo dichiarerebbe orfani migliaia di oggetti veri.
 // ─────────────────────────────────────────────────────────────────────────────
-import { sql } from "drizzle-orm";
+import { sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { TETTI } from "@/features/storage/prenotazione-logica";
@@ -48,7 +54,15 @@ export interface EsitoScansione {
   /** Quello che dice il nostro registro. */
   registrati: number;
   byteRegistrati: number;
-  /** Su R2 ma non in `user_file`: pagati e non contati da nessuno. */
+  /**
+   * Su R2 ma **senza riga in `user_file`**.
+   *
+   * ⚠️ NON vuol dire «non contati da nessuno», e la frase precedente lo diceva:
+   * il totale globale e' stato dichiarato MISURANDO il bucket, quindi questi
+   * byte ci sono gia' dentro. Quello che manca e' la riga nel registro
+   * dettagliato — proprietario, progetto, quota. Non vanno risommati: una
+   * riconciliazione deve usare il totale reale del bucket.
+   */
   orfani: number;
   byteOrfani: number;
   /** In `user_file` ma non su R2: contati e inesistenti. */
@@ -59,7 +73,56 @@ export interface EsitoScansione {
   esempiFantasmi: string[];
   /** Il numero da dichiarare per aprire le scritture: i byte VERI su R2. */
   byteDaDichiarare: number;
+
+  // ── LA DIAGNOSTICA (10/8 sera, chiesta da Marco) ─────────────────────────
+  //
+  // ⚠️ PERCHE' NON BASTAVANO I DIECI ESEMPI. Con dieci chiavi su ottantadue si
+  // possono fare solo congetture, e infatti ne ho fatte: avevo scritto «57
+  // storici vivi» incrociando i riferimenti del database con un elenco di R2
+  // che **non avevo**. Marco l'ha fermato: senza l'intersezione vera quelle
+  // sono CANDIDATE, e una chiave referenziata potrebbe perfino non esistere
+  // nel bucket. Da qui in avanti il confronto lo fa la scansione, chiave per
+  // chiave, mentre ha l'elenco in mano.
+
+  /** Gli orfani raggruppati per prefisso: `thumbs/`, `assets/`, `uploads/`… */
+  orfaniPerPrefisso: { prefisso: string; quanti: number; byte: number }[];
+  /**
+   * L'elenco dettagliato degli orfani. ⚠️ **Limitato**: vedi `MASSIMI_IN_ELENCO`.
+   * I totali qui sopra sono calcolati su TUTTI, non solo su quelli elencati.
+   */
+  elencoOrfani: { chiave: string; peso: number; referenziata: boolean }[];
+  /** `true` = l'elenco e' stato tagliato. Un taglio silenzioso si legge «e' tutto». */
+  elencoTroncato: boolean;
+  /**
+   * Quanti orfani sono **citati** da almeno una delle quattro fonti
+   * controllate: progetti, **versioni ripristinabili**, **pubblicazioni**,
+   * immagini generate. Sono file storici vivi: cancellarli romperebbe disegni
+   * veri — compresi quelli che tornano visibili ripristinando una versione.
+   */
+  orfaniReferenziati: number;
+  byteOrfaniReferenziati: number;
+  /**
+   * Quanti **non sono stati trovati nelle fonti controllate**.
+   *
+   * ⚠️ NON e' «non li cita piu' nessuno»: e' un'affermazione sulle quattro
+   * fonti che guardiamo, non sul mondo. Le fonti potrebbero non essere tutte, e
+   * chiamarli «candidati alla pulizia» ha gia' portato una volta a proporre di
+   * cancellare roba viva.
+   */
+  orfaniNonReferenziati: number;
+  byteOrfaniNonReferenziati: number;
+  /** `false` = i riferimenti non si sono potuti leggere: il confronto non vale. */
+  confrontoFatto: boolean;
 }
+
+/**
+ * Quante chiavi al massimo viaggiano nell'elenco dettagliato.
+ *
+ * ⚠️ Il numero l'ha fissato Marco. Serve a due cose: non far crescere senza
+ * limite la risposta (e la memoria della funzione che la costruisce), e non
+ * trasformare un pannello in un muro di testo. Quando morde **si dichiara**.
+ */
+export const MASSIMI_IN_ELENCO = 200;
 
 const VUOTO = {
   completa: false, pagine: 0, oggetti: 0, byte: 0,
@@ -67,6 +130,18 @@ const VUOTO = {
   orfani: 0, byteOrfani: 0, fantasmi: 0, byteFantasmi: 0,
   esempiOrfani: [] as string[], esempiFantasmi: [] as string[],
   byteDaDichiarare: 0,
+  orfaniPerPrefisso: [] as { prefisso: string; quanti: number; byte: number }[],
+  elencoOrfani: [] as { chiave: string; peso: number; referenziata: boolean }[],
+  elencoTroncato: false,
+  orfaniReferenziati: 0, byteOrfaniReferenziati: 0,
+  orfaniNonReferenziati: 0, byteOrfaniNonReferenziati: 0,
+  confrontoFatto: false,
+};
+
+/** Il prefisso di una chiave: la prima cartella, o `(radice)` se non ce n'e'. */
+export const prefissoDi = (chiave: string): string => {
+  const i = chiave.indexOf("/");
+  return i <= 0 ? "(radice)" : `${chiave.slice(0, i)}/`;
 };
 
 /**
@@ -142,6 +217,21 @@ export interface DipendenzeScansione {
   }>;
   leggiRegistro: () => Promise<{ chiave: string; peso: number }[]>;
   registraPagine: (pagine: number) => Promise<void>;
+  /**
+   * Le chiavi R2 che il database cita DAVVERO, da **quattro** fonti:
+   * - il JSON e la copertina dei **progetti**;
+   * - il JSON e la copertina delle **versioni ripristinabili**
+   *   (`project_version`): un file citato solo da li' torna vivo appena
+   *   qualcuno ripristina una versione;
+   * - il JSON e la copertina delle **pubblicazioni** (`public_design`), che
+   *   sono copie autonome e continuano a mostrarsi anche se il progetto cambia;
+   * - le **immagini generate**.
+   *
+   * ⚠️ Serve a distinguere «storico vivo» da «non trovato», e senza di lei la
+   * distinzione e' una congettura. Se non si riesce a leggerla, il confronto
+   * **non si finge**: `confrontoFatto` resta `false` e il pannello lo dice.
+   */
+  leggiRiferimenti?: () => Promise<Set<string>>;
 }
 
 /**
@@ -154,6 +244,118 @@ export interface DipendenzeScansione {
  * e' voluto: e' la garanzia che rende questa funzione sicura da lanciare anche
  * quando non si sa cosa aspettarsi.
  */
+/**
+ * Le chiavi R2 che il database cita davvero.
+ *
+ * ⚠️ L'ESTRAZIONE LA FA POSTGRES, NON NOI, ed e' una scelta di soldi. Il JSON
+ * di un progetto pesa; portarsene a casa centosedici per cercarci dentro una
+ * sottostringa vorrebbe dire **pagare Neon per contare Cloudflare** — cioe'
+ * spendere sul servizio con la carta attaccata per sorvegliarne uno gratuito.
+ * `regexp_matches` gira sul server e torna solo le chiavi.
+ *
+ * ⚠️ DUE FORME, NON UNA. Le miniature vecchie sono scritte come indirizzo
+ * nostro (`/api/img/thumb/<file>`), quelle nuove come chiave (`thumbs/…`).
+ * Cercare solo la seconda direbbe «nessuno la cita» di una copertina viva.
+ */
+const CHIAVE_R2 = String.raw`(?:assets|thumbs|uploads|fit-box|generate)/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+`;
+const INDIRIZZO_MINIATURA = String.raw`/api/img/thumb/([A-Za-z0-9_.-]+\.[A-Za-z0-9]+)`;
+
+/**
+ * ⚠️ QUATTRO FONTI, NON DUE (10/8 sera, terza correzione di Marco).
+ *
+ * La prima stesura guardava solo `project` e `immagine_generata`, e sarebbe
+ * bastato a dichiarare «non citato» un file che invece serve ancora:
+ * - **`project_version`** conserva il JSON e la copertina delle versioni
+ *   ripristinabili: un file citato solo da li' torna vivo appena qualcuno
+ *   ripristina una versione;
+ * - **`public_design`** e' una copia autonoma pubblicata, con JSON e copertina
+ *   suoi: continua a mostrarsi anche se il progetto cambia.
+ *
+ * Un censimento incompleto non e' un censimento prudente: e' un censimento che
+ * sbaglia nella direzione della cancellazione.
+ */
+const FONTI_CON_TESTO = ["project", "project_version", "public_design"] as const;
+
+/** «relation does not exist»: l'unico errore che si ha il diritto di ignorare. */
+export const TABELLA_ASSENTE = "42P01";
+
+/**
+ * ⚠️ SOLO `42P01`, e il `catch` largo di prima era pericoloso.
+ *
+ * Ignorava **qualsiasi** errore: un guasto di Neon, una query sbagliata, un
+ * timeout — e il confronto risultava comunque riuscito. Conseguenza concreta:
+ * le immagini generate sarebbero diventate **falsi candidati alla pulizia**,
+ * cioe' l'errore si sarebbe trasformato in una proposta di cancellare roba
+ * viva. Adesso l'unica cosa che si perdona e' «quella tabella non esiste».
+ */
+export const eTabellaAssente = (e: unknown): boolean => {
+  const codiceDi = (x: unknown): string | undefined =>
+    typeof x === "object" && x !== null && "code" in x
+      ? String((x as { code?: unknown }).code)
+      : undefined;
+  if (codiceDi(e) === TABELLA_ASSENTE) return true;
+  // ⚠️ E IL LIVELLO CHE CONTA E' `cause`, MISURATO SUL RAMO NEON (10/8 sera).
+  // Il driver incarta l'errore di Postgres dentro un altro: interrogando una
+  // tabella inesistente si legge `code = undefined` e `cause.code = 42P01`.
+  // Guardando solo il primo livello questa tolleranza non sarebbe mai
+  // scattata, e una tabella mancante avrebbe ucciso tutto il confronto — cioe'
+  // il contrario di quello che c'e' scritto qui sopra. Controllo positivo
+  // nella stessa corsa: una COLONNA inesistente da' `cause.code = 42703`, e
+  // questa funzione risponde `false`.
+  const causa = typeof e === "object" && e !== null ? (e as { cause?: unknown }).cause : undefined;
+  return codiceDi(causa) === TABELLA_ASSENTE;
+};
+
+/**
+ * Il censimento dei riferimenti, con l'esecutore in ingresso: e' cosi' che le
+ * prove possono farlo girare senza un database, e insieme farlo girare **con**
+ * quello vero da uno script.
+ */
+export const leggiRiferimentiCon = async (
+  esegui: (q: SQL) => Promise<Record<string, unknown>[]>,
+): Promise<Set<string>> => {
+  const chiavi = new Set<string>();
+  const testo = sql`COALESCE("json", '') || ' ' || COALESCE("thumbnailUrl", '')`;
+
+  for (const tabella of FONTI_CON_TESTO) {
+    const da = sql.raw(`"${tabella}"`);
+    try {
+      for (const r of await esegui(sql`
+        SELECT DISTINCT m[1] AS "chiave"
+          FROM ${da}, LATERAL regexp_matches(${testo}, ${CHIAVE_R2}, 'g') AS m
+      `)) {
+        // ⚠️ Si salta il vuoto invece di comporre una chiave con dentro
+        // «undefined»: una chiave inventata nell'insieme dei riferimenti
+        // farebbe risultare CITATO un oggetto che nessuno cita.
+        if (r.chiave) chiavi.add(String(r.chiave));
+      }
+      for (const r of await esegui(sql`
+        SELECT DISTINCT m[1] AS "file"
+          FROM ${da}, LATERAL regexp_matches(${testo}, ${INDIRIZZO_MINIATURA}, 'g') AS m
+      `)) {
+        if (r.file) chiavi.add(`thumbs/${String(r.file)}`);
+      }
+    } catch (e) {
+      // ⚠️ `project` NON e' facoltativa: se manca lei, il confronto non ha
+      // senso e va dichiarato non fatto, non salvato con un elenco parziale.
+      if (tabella === "project" || !eTabellaAssente(e)) throw e;
+    }
+  }
+
+  try {
+    for (const r of await esegui(sql`SELECT "chiave" FROM "immagine_generata"`)) {
+      if (r.chiave) chiavi.add(String(r.chiave));
+    }
+  } catch (e) {
+    if (!eTabellaAssente(e)) throw e;
+  }
+
+  return chiavi;
+};
+
+export const leggiRiferimentiDelDatabase = (): Promise<Set<string>> =>
+  leggiRiferimentiCon(async (q) => rowsOf(await db.execute(q)));
+
 export const scansionaR2 = async (): Promise<EsitoScansione> => {
   const storage = getStorage();
   if (!storage.isConfigured() || !storage.elenca) {
@@ -168,6 +370,7 @@ export const scansionaR2 = async (): Promise<EsitoScansione> => {
         peso: Number(r.peso ?? 0),
       })),
     registraPagine: registraPagineSpese,
+    leggiRiferimenti: leggiRiferimentiDelDatabase,
   });
 };
 
@@ -267,17 +470,59 @@ const guardaEConfronta = async (
     };
   }
 
+  // ── I RIFERIMENTI VERI DEL DATABASE ──────────────────────────────────────
+  // ⚠️ Si leggono ADESSO, mentre l'elenco del bucket e' in mano: e' l'unico
+  // momento in cui si puo' fare l'intersezione vera invece di congetturarla.
+  // Se falliscono, il confronto **non si finge**: si dichiara non fatto.
+  let riferimenti: Set<string> | null = null;
+  if (dip.leggiRiferimenti) {
+    try {
+      riferimenti = await dip.leggiRiferimenti();
+    } catch {
+      riferimenti = null;
+    }
+  }
+
   // ── Il confronto.
   let byte = 0;
   let orfani = 0;
   let byteOrfani = 0;
   const esempiOrfani: string[] = [];
+  const perPrefisso = new Map<string, { quanti: number; byte: number }>();
+  const elencoOrfani: { chiave: string; peso: number; referenziata: boolean }[] = [];
+  let elencoTroncato = false;
+  let orfaniReferenziati = 0;
+  let byteOrfaniReferenziati = 0;
+  let orfaniNonReferenziati = 0;
+  let byteOrfaniNonReferenziati = 0;
   for (const [chiave, peso] of suR2) {
     byte += peso;
     if (!pesoDiChiave.has(chiave)) {
       orfani += 1;
       byteOrfani += peso;
       if (esempiOrfani.length < 10) esempiOrfani.push(chiave);
+
+      const pre = prefissoDi(chiave);
+      const g = perPrefisso.get(pre) ?? { quanti: 0, byte: 0 };
+      g.quanti += 1;
+      g.byte += peso;
+      perPrefisso.set(pre, g);
+
+      const referenziata = riferimenti !== null && riferimenti.has(chiave);
+      if (riferimenti !== null) {
+        if (referenziata) {
+          orfaniReferenziati += 1;
+          byteOrfaniReferenziati += peso;
+        } else {
+          orfaniNonReferenziati += 1;
+          byteOrfaniNonReferenziati += peso;
+        }
+      }
+      // ⚠️ I TOTALI QUI SOPRA SI CONTANO SU TUTTI, L'ELENCO SI TAGLIA.
+      // Tagliare anche i totali darebbe un pannello che dice «200 orfani»
+      // quando sono mille: un limite silenzioso si legge come un conteggio.
+      if (elencoOrfani.length < MASSIMI_IN_ELENCO) elencoOrfani.push({ chiave, peso, referenziata });
+      else elencoTroncato = true;
     }
   }
 
@@ -318,6 +563,18 @@ const guardaEConfronta = async (
     // ⚠️ Il numero da dichiarare e' quello MISURATO SU R2, non quello del
     // registro: e' lo spazio che Cloudflare fattura, orfani compresi.
     byteDaDichiarare: byte,
+    // ⚠️ L'ordine e' per peso, non alfabetico: chi guarda vuole sapere dove
+    // stanno i megabyte, non quale prefisso viene prima nell'alfabeto.
+    orfaniPerPrefisso: [...perPrefisso]
+      .map(([prefisso, g]) => ({ prefisso, quanti: g.quanti, byte: g.byte }))
+      .sort((a, b) => b.byte - a.byte),
+    elencoOrfani,
+    elencoTroncato,
+    orfaniReferenziati,
+    byteOrfaniReferenziati,
+    orfaniNonReferenziati,
+    byteOrfaniNonReferenziati,
+    confrontoFatto: riferimenti !== null,
   };
 };
 
