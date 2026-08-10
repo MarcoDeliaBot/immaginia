@@ -24,6 +24,59 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (dodicesimo blocco) - ho cancellato undici prove di un'altra sessione, e la mia correzione era gia' stata fatta meglio
+
+⛔ **Due errori miei in un commit solo, e il secondo e' il piu' grave.**
+
+### 1 · La correzione era gia' fatta, e in un modo migliore
+
+Preparando la prova a fuoco del cestino (voce 79) ho trovato che
+`NullStorageProvider.delete()` era un `no-op` silenzioso e ho deciso di farlo
+sollevare. **Un'altra sessione aveva trovato lo stesso difetto stanotte e
+l'aveva gia' chiuso**, in un modo piu' solido: lascia il magazzino finto com'e'
+e mette la guardia **ai chiamanti** — `let completo = storage.isConfigured()`
+dentro la potatura, e un `throw SpazioNonHaCancellato("non-configurato")` in
+`immagini-generate`. Cosi' chi cancella dichiara «completo» solo se il
+magazzino c'e' davvero, invece di dedurlo da un'eccezione che potrebbe non
+arrivare.
+
+E la loro prova **inchioda** quel `no-op`, con un messaggio scritto apposta per
+chi lo cambia: «*il magazzino finto e' cambiato: rileggere questa prova*». L'ho
+letto solo dopo aver fatto diventare rosso `main`.
+
+⚠️ **Non avevo guardato se il difetto fosse gia' stato preso.** Marco me lo
+aveva chiesto esplicitamente sulla consegna precedente — «*prima di procedere,
+fa una verifica se non e' stata fatta gia' da qualcun altro*» — e quella volta
+l'ho fatto. Qui no, perche' il difetto l'avevo trovato io e ho dato per scontato
+che fosse mio. Con tre sessioni sullo stesso repo, «l'ho trovato io» non dice
+niente su chi l'ha gia' corretto.
+
+### 2 · E ho sovrascritto undici prove che non erano mie
+
+`tests/cestino-pota.test.ts` e' passato da **24 prove a 14**. Non le ho
+cancellate a mano: ho copiato la **mia** versione del file — di una cartella di
+lavoro ferma a quarantotto commit fa — sopra quella nuova su `origin`. Sono
+sparite le prove sulla **presa del progetto**, sul **ripristino**, sull'**elenco
+fallito che non lascia cancellare**, sul **conteggio Class A**.
+
+⚠️ **La procedura che uso per spingere e' costruita apposta per non fare questo**
+— copia isolata di `origin`, innesto del solo mio pezzo — e ha funzionato per
+tutta la giornata sui file di diario. Ma per i file di CODICE copia la mia
+versione intera, e quel passaggio non ha nessun controllo: se il file e'
+cambiato su origin, lo sovrascrive in silenzio. **Il controllo che avevo
+(«righe tolte dai diari: 0») guardava solo `CONTINUA.md` e `ROADMAP.md`.**
+
+Questo commit riporta i tre file **esattamente** alla versione precedente al
+mio, presa da git blob per blob e verificata con l'impronta, e ricontrolla che
+le prove siano tornate a ventiquattro.
+
+### Cosa resta vero della consegna
+
+La prova a fuoco **non e' stata eseguita** e resta ferma: il ramo di prova del
+database rifiuta le credenziali. Quella parte del blocco precedente vale ancora.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
 ## 10 agosto 2026 (undicesimo blocco) - la prova a fuoco del cestino è bloccata, e preparandola è saltato fuori un difetto che cancellava in silenzio
 
 Marco: «*vai con la prova a fuoco del cestino, voce 79… prima di cancellare

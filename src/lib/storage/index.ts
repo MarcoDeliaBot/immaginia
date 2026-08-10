@@ -139,34 +139,8 @@ class NullStorageProvider implements StorageProvider {
   async get(): Promise<Uint8Array | null> {
     return null;
   }
-  // ─────────────────────────────────────────────────────────────────────────
-  // ⚠️ QUESTA SOLLEVA, E FINO AL 10/8 ERA UN `no-op` SILENZIOSO.
-  //
-  // Trovata preparando la prova a fuoco del cestino (voce 79). `potaCestino`
-  // conta un file come **tolto** se `storage.delete()` non solleva, e subito
-  // dopo cancella righe, contatori e progetto. Con un `delete()` che non fa
-  // niente e riesce lo stesso, la potatura concludeva che il file era sparito
-  // e distruggeva **l'unica traccia** di un oggetto rimasto nel bucket:
-  // pagato per sempre e irraggiungibile.
-  //
-  // ⚠️ Non e' un problema del solo ambiente di prova. Se le `STORAGE_*`
-  // mancassero in produzione — una rotazione, un errore di battitura, un
-  // deploy senza variabili — la corsa notturna farebbe esattamente questo, in
-  // silenzio e ogni notte.
-  //
-  // Che il no-op fosse l'anomalia lo dicono i chiamanti, scritti tutti
-  // aspettandosi il contrario: `cestino-pota.ts` («un file che non si cancella
-  // NON blocca il resto, e la sua riga RESTA: cosi' il giro dopo riprova») e
-  // `immagini-generate.ts` («perdere la riga qui vorrebbe dire perdere l'unica
-  // traccia»). Quelle `catch` esistono per un errore che non arrivava mai.
-  //
-  // E `put()`, dieci righe piu' su, solleva da sempre: scrivere rifiutava ad
-  // alta voce, cancellare fingeva di riuscire.
-  // ─────────────────────────────────────────────────────────────────────────
   async delete(): Promise<void> {
-    throw new Error(
-      "Storage oggetti non configurato: impostare le env STORAGE_* e installare @aws-sdk/client-s3.",
-    );
+    /* no-op */
   }
   publicUrl(key: string): string {
     return key;

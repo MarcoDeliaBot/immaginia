@@ -49,15 +49,7 @@ async function main() {
 
   const g = await s.get("qualsiasi");
   check(g === null, "null provider get() → null");
-  // ⚠️ CANCELLARE DEVE SOLLEVARE, come scrivere (10/8, voce 79). Questa riga
-  // faceva `await s.delete("qualsiasi")` e basta: dava per buono il `no-op`
-  // silenzioso, cioe' **sanciva il difetto**. `potaCestino` conta un file come
-  // tolto quando quella chiamata non solleva, e subito dopo cancella righe,
-  // contatori e progetto: con lo storage non configurato distruggeva l'unica
-  // traccia di un oggetto rimasto nel bucket.
-  let haSollevatoIlDelete = false;
-  try { await s.delete("qualsiasi"); } catch (e: any) { haSollevatoIlDelete = /non configurato/i.test(String(e.message)); }
-  check(haSollevatoIlDelete, "null provider delete() lancia 'non configurato'");
+  await s.delete("qualsiasi");
   let threw = false;
   try { await s.put("k", "dati"); } catch (e: any) { threw = /non configurato/i.test(String(e.message)); }
   check(threw, "null provider put() lancia 'non configurato'");
