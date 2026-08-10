@@ -32,7 +32,11 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "lib", "i18n");
+// `I18N_DIR` serve per rifare lo stesso lavoro su una COPIA dei dizionari — per
+// esempio quelli estratti da `origin/main` mentre un'altra sessione tiene la
+// cartella di lavoro occupata: si traduce e si verifica la copia, e nessuno
+// tocca i file aperti da qualcun altro.
+const DIR = process.env.I18N_DIR ?? join(dirname(fileURLToPath(import.meta.url)), "..", "src", "lib", "i18n");
 const [lingua, ...payloads] = process.argv.slice(2);
 if (!lingua || !payloads.length) {
   console.error("Uso: node scripts/i18n-traduci.mjs <lingua> <payload.json> [...]");
