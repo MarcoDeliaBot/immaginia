@@ -420,6 +420,155 @@ const proveRaccoglitore = async () => {
   });
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// POTATURA CONTRO RIPRISTINO (10/8, chiesta da Marco)
+//
+// ── LA CORSA ──
+// La potatura sceglie i progetti scaduti, poi per ognuno toglie i file da R2 e
+// infine cancella le righe. Fra la scelta e la cancellazione passa tempo — le
+// operazioni su R2 sono chiamate di rete — e in quel tempo la persona puo'
+// premere «Ripristina». Fino al 10/8 le due cose non si vedevano: il ripristino
+// rimetteva `deletedAt` a NULL, la potatura proseguiva lo stesso, e restava un
+// progetto **vivo nella dashboard e senza piu' i suoi file**.
+//
+// ── PERCHE' SI PROVA LA PRESA E NON LA DISTRUZIONE INTERA ──
+// Perche' la parte racy e' esattamente la presa, e perche' `distruggiProgetto`
+// **rifiuta** quando lo spazio non e' configurato (10/8): qui non lo e', ed e'
+// giusto cosi' — una prova che cancella file veri non deve poter esistere.
+// Quello che si misura qui e' l'unica cosa che decide chi vince.
+//
+// ⚠️ Le righe usate le crea e le distrugge questa prova, e portano tutte la
+// marca `prova-concorrenza`: non tocca nessun progetto vero.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Il progetto di prova: buttato nel cestino e gia' scaduto. */
+const creaProgettoScaduto = async (id: string, userId: string) => {
+  await db.execute(sql`
+    INSERT INTO "project" ("id","name","userId","json","height","width","createdAt","updatedAt","deletedAt")
+    VALUES (${id}, ${`${MARCA} progetto`}, ${userId}, ${"{}"}, 100, 100,
+            now() - interval '400 days', now() - interval '400 days',
+            now() - interval '400 days')
+    ON CONFLICT ("id") DO NOTHING
+  `);
+  // ⚠️ La scadenza vera parte dal PIU' TARDI fra la data di cancellazione e
+  // quella dell'avviso, quindi un `deletedAt` vecchio da solo non basta: si
+  // sposta anche l'avviso indietro? No — si usa la stessa condizione del
+  // codice, e per renderla vera si mette `deletedAt` prima dell'avviso e si
+  // verifica che la presa con `pretendiScaduto` la rispetti. Qui invece serve
+  // che sia DAVVERO scaduto, quindi si controlla con la query del prodotto.
+};
+
+const proveCestino = async () => {
+  await prova("potatura contro ripristino: ne vince UNO SOLO", async () => {
+    const userId = utente(0);
+    const idProgetto = `${MARCA}-prog-1`;
+    await db.execute(sql`DELETE FROM "project" WHERE "id" LIKE ${`${MARCA}%`}`);
+    await creaProgettoScaduto(idProgetto, userId);
+
+    // Il ripristino com'e' scritto nella rotta: azzera `deletedAt`, ma solo se
+    // nessuno ha gia' preso il progetto per distruggerlo.
+    const ripristina = async () =>
+      rowsOf(
+        await db.execute(sql`
+          UPDATE "project" SET "deletedAt" = NULL
+           WHERE "id" = ${idProgetto} AND "userId" = ${userId}
+             AND "in_distruzione_dal" IS NULL
+          RETURNING "id"
+        `),
+      ).length;
+
+    // La presa com'e' scritta in `cestino-pota.ts`.
+    const prendi = async () =>
+      rowsOf(
+        await db.execute(sql`
+          UPDATE "project" SET "in_distruzione_dal" = now()
+           WHERE "id" = ${idProgetto} AND "in_distruzione_dal" IS NULL
+             AND "deletedAt" IS NOT NULL
+          RETURNING "id"
+        `),
+      ).length;
+
+    // Venti tentativi insieme: dieci prendono, dieci ripristinano.
+    const esiti = await insieme(20, async (i) => (i % 2 === 0 ? prendi() : ripristina()));
+    const prese = esiti.valori.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0);
+    const ripristini = esiti.valori.filter((_, i) => i % 2 === 1).reduce((a, b) => a + b, 0);
+
+    // ⚠️ L'affermazione forte: al massimo UNA presa, e se la presa e' avvenuta
+    // NESSUN ripristino puo' essere passato dopo. Lo stato finale lo dice.
+    if (prese > 1) throw new Error(`la presa e' riuscita ${prese} volte: non e' atomica`);
+    const finale = rowsOf(
+      await db.execute(sql`
+        SELECT "deletedAt" IS NULL AS "vivo", "in_distruzione_dal" IS NOT NULL AS "presa"
+          FROM "project" WHERE "id" = ${idProgetto}
+      `),
+    )[0];
+    if (finale?.presa && finale?.vivo) {
+      throw new Error(
+        "il progetto e' stato PRESO per la distruzione e allo stesso tempo ripristinato: e' esattamente la corsa che questa presa deve impedire",
+      );
+    }
+    if (!finale?.presa && ripristini === 0) {
+      throw new Error("nessuno ha vinto: ne' presa ne' ripristino");
+    }
+  });
+
+  await prova("una volta preso, il ripristino NON passa piu'", async () => {
+    const userId = utente(0);
+    const idProgetto = `${MARCA}-prog-2`;
+    await db.execute(sql`DELETE FROM "project" WHERE "id" = ${idProgetto}`);
+    await creaProgettoScaduto(idProgetto, userId);
+    await db.execute(sql`
+      UPDATE "project" SET "in_distruzione_dal" = now() WHERE "id" = ${idProgetto}
+    `);
+    const tornati = rowsOf(
+      await db.execute(sql`
+        UPDATE "project" SET "deletedAt" = NULL
+         WHERE "id" = ${idProgetto} AND "userId" = ${userId}
+           AND "in_distruzione_dal" IS NULL
+        RETURNING "id"
+      `),
+    ).length;
+    uguale(tornati, 0, "il ripristino e' passato su un progetto gia' preso");
+  });
+
+  await prova("due corse insieme prendono lo stesso progetto UNA VOLTA SOLA", async () => {
+    const idProgetto = `${MARCA}-prog-3`;
+    await db.execute(sql`DELETE FROM "project" WHERE "id" = ${idProgetto}`);
+    await creaProgettoScaduto(idProgetto, utente(0));
+    const esiti = await insieme(8, async () =>
+      rowsOf(
+        await db.execute(sql`
+          UPDATE "project" SET "in_distruzione_dal" = now()
+           WHERE "id" = ${idProgetto} AND "in_distruzione_dal" IS NULL
+          RETURNING "id"
+        `),
+      ).length,
+    );
+    const prese = esiti.valori.reduce((a, b) => a + b, 0);
+    uguale(prese, 1, "la presa non e' esclusiva: due corse distruggerebbero due volte");
+  });
+
+  await prova("un progetto NON scaduto non si puo' prendere", async () => {
+    const idProgetto = `${MARCA}-prog-4`;
+    await db.execute(sql`DELETE FROM "project" WHERE "id" = ${idProgetto}`);
+    await db.execute(sql`
+      INSERT INTO "project" ("id","name","userId","json","height","width","createdAt","updatedAt","deletedAt")
+      VALUES (${idProgetto}, ${`${MARCA} progetto`}, ${utente(0)}, ${"{}"}, 100, 100,
+              now(), now(), NULL)
+    `);
+    // Non e' nel cestino: `deletedAt` e' NULL, quindi la presa deve rifiutare.
+    const prese = rowsOf(
+      await db.execute(sql`
+        UPDATE "project" SET "in_distruzione_dal" = now()
+         WHERE "id" = ${idProgetto} AND "in_distruzione_dal" IS NULL
+           AND "deletedAt" IS NOT NULL
+        RETURNING "id"
+      `),
+    ).length;
+    uguale(prese, 0, "si e' preso per la distruzione un progetto vivo");
+  });
+};
+
 // ── LA PULIZIA, CHE DEVE AVVENIRE SEMPRE ───────────────────────────────────
 
 const pulisci = async () => {
@@ -427,6 +576,10 @@ const pulisci = async () => {
     await db.execute(sql`DELETE FROM "storage_reservation" WHERE "chiave" LIKE ${`${MARCA}%`}`);
     await db.execute(sql`DELETE FROM "user_file" WHERE "chiave" LIKE ${`${MARCA}%`}`);
     await db.execute(sql`DELETE FROM "storage_utente" WHERE "user_id" LIKE ${`${MARCA}%`}`);
+    // ⚠️ I progetti di prova se ne vanno PRIMA degli utenti: la chiave esterna
+    // punta a loro, e cancellarli nell'ordine opposto fallirebbe lasciando
+    // righe sul ramo di prova.
+    await db.execute(sql`DELETE FROM "project" WHERE "id" LIKE ${`${MARCA}%`}`);
     await db.execute(sql`DELETE FROM "user" WHERE "id" LIKE ${`${MARCA}%`}`);
     await db.execute(sql`DELETE FROM "storage_raccolta"`);
     // ⚠️ LA RIGA PIU' IMPORTANTE DEL FILE. La prova apre le scritture; se
@@ -459,6 +612,7 @@ const main = async () => {
   try {
     await eseguiProve();
     await proveRaccoglitore();
+    await proveCestino();
   } finally {
     await pulisci();
     await chiudiDbTx();

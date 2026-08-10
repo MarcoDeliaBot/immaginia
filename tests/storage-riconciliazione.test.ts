@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { GIORNO_RINNOVO, periodoDi } from "../src/features/storage/prenotazione-logica";
+import {
+  registraPagineSpese,
+  scansionaCon,
+} from "../src/lib/server/storage-riconciliazione";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA RICONCILIAZIONE IN SOLA OSSERVAZIONE, E IL PERIODO VERO (9/8)
@@ -144,19 +148,155 @@ test("il controllo sulla condizione tolta SCATTA davvero", () => {
   assert.match(vecchio, /class_a_periodo" \+ \$\{pagine\} <=/);
 });
 
-test("le pagine si registrano anche quando la scansione muore a meta'", () => {
-  // ⚠️ Il `finally` e' l'unico posto che vede TUTTE le uscite: dentro il corpo
-  // ce ne sono tre, e prima solo una passava dalla registrazione.
-  const codice = senzaCommenti(SCANSIONE);
-  const corpo = codice.slice(codice.indexOf("export const scansionaR2"));
-  assert.match(corpo, /finally\s*\{\s*await registraPagineSpese\(pagine\);/,
-    "la registrazione non sta in un finally: un'uscita d'errore la salta");
-  // E il contatore delle pagine si aggiorna DOPO ogni elenco, non alla fine.
-  const dentro = codice.slice(codice.indexOf("const guardaEConfronta"));
-  const elenco = dentro.indexOf("storage.elenca!(");
-  const annota = dentro.indexOf("annota(pagine)");
-  assert.ok(elenco > 0 && annota > elenco,
-    "le pagine non vengono annotate subito dopo l'elenco");
+// ── E QUI SI ESEGUE, NON SI LEGGE (10/8, terzo giro) ───────────────────────
+//
+// Marco: «correggi entrambi i casi con prove esecutive». Le due cose sbagliate
+// — contare una pagina che ha dato ERRORE, e scrivere il conto nel periodo
+// vecchio — non si vedono guardando il sorgente: si vedono **eseguendolo** e
+// osservando con quale numero, e in che ordine, viene chiamato il contatore.
+// Per questo `scansionaCon` prende le sue dipendenze in ingresso.
+
+/** Un bucket finto: `pagine` risposte, poi (se richiesto) un errore. */
+const bucketFinto = (opts: { pagine: number; poiErrore?: boolean }) => {
+  let chiamate = 0;
+  return {
+    get chiamate() {
+      return chiamate;
+    },
+    elenca: async () => {
+      chiamate += 1;
+      if (chiamate > opts.pagine) {
+        if (opts.poiErrore) throw new Error("R2 ha chiuso la connessione");
+        return { oggetti: [], proseguiDa: null };
+      }
+      return {
+        oggetti: [{ chiave: `k${chiamate}`, peso: 10, etag: null, modificatoIl: null }],
+        // L'ultima pagina non ha seguito, a meno che dopo debba arrivare l'errore.
+        proseguiDa: chiamate < opts.pagine || opts.poiErrore ? `cursore${chiamate}` : null,
+      };
+    },
+  };
+};
+
+test("una pagina che va in ERRORE viene contata lo stesso", async () => {
+  // ⚠️ Una richiesta che parte e fallisce a meta' Cloudflare l'ha comunque
+  // vista: un timeout, un 500, una connessione caduta durante la risposta sono
+  // operazioni **fatturate**. Contarle dopo la risposta vuol dire perderle, e
+  // le operazioni perse sono esattamente quelle che poi arrivano in fattura.
+  const bucket = bucketFinto({ pagine: 2, poiErrore: true });
+  const registrate: number[] = [];
+  const esito = await scansionaCon({
+    elenca: bucket.elenca,
+    leggiRegistro: async () => [],
+    registraPagine: async (n) => {
+      registrate.push(n);
+    },
+  });
+  assert.equal(esito.ok, false, "un bucket che si rompe non deve dare un esito buono");
+  assert.equal(bucket.chiamate, 3, "il bucket doveva essere interrogato tre volte");
+  assert.deepEqual(registrate, [3], "la terza chiamata, quella fallita, non e' stata contata");
+});
+
+test("se la PRIMA chiamata fallisce, quella si conta comunque", async () => {
+  const registrate: number[] = [];
+  const esito = await scansionaCon({
+    elenca: async () => {
+      throw new Error("subito giu'");
+    },
+    leggiRegistro: async () => [],
+    registraPagine: async (n) => {
+      registrate.push(n);
+    },
+  });
+  assert.equal(esito.ok, false);
+  assert.deepEqual(registrate, [1]);
+});
+
+test("senza registro non si chiede NIENTE al bucket, e si conta zero", async () => {
+  // L'uscita piu' a monte: se il registro non si legge non si va avanti, quindi
+  // non e' stata spesa nessuna operazione e non ce n'e' da contare.
+  let chiamate = 0;
+  const registrate: number[] = [];
+  const esito = await scansionaCon({
+    elenca: async () => {
+      chiamate += 1;
+      return { oggetti: [], proseguiDa: null };
+    },
+    leggiRegistro: async () => {
+      throw new Error("registro illeggibile");
+    },
+    registraPagine: async (n) => {
+      registrate.push(n);
+    },
+  });
+  assert.equal(esito.ok, false);
+  assert.match(esito.errore ?? "", /registro/);
+  assert.equal(chiamate, 0);
+  assert.deepEqual(registrate, [0], "il finally deve passare comunque, con zero");
+});
+
+test("una scansione che finisce bene conta esattamente le sue pagine", async () => {
+  // Controllo positivo del conteggio: se contasse male, il numero qui sotto
+  // sarebbe diverso e le due prove sopra non se ne accorgerebbero.
+  const bucket = bucketFinto({ pagine: 3 });
+  const registrate: number[] = [];
+  const esito = await scansionaCon({
+    elenca: bucket.elenca,
+    leggiRegistro: async () => [{ chiave: "k1", peso: 10 }],
+    registraPagine: async (n) => {
+      registrate.push(n);
+    },
+  });
+  assert.equal(esito.ok, true);
+  assert.equal(esito.completa, true);
+  assert.equal(esito.pagine, 3);
+  assert.deepEqual(registrate, [3]);
+  // k2 e k3 sono su R2 e non nel registro: orfani. k1 c'e' in tutti e due.
+  assert.equal(esito.orfani, 2);
+  assert.equal(esito.fantasmi, 0);
+});
+
+test("il periodo si ALLINEA prima di sommare le pagine", async () => {
+  // ⚠️ Il difetto: la prima operazione fatta dopo il giorno 16 veniva sommata
+  // al contatore del ciclo VECCHIO, che il primo allineamento successivo
+  // azzerava pochi istanti dopo. Spese davvero, contate mai. L'ordine e' la
+  // cosa che conta, e l'ordine si osserva solo eseguendo.
+  const ordine: string[] = [];
+  await registraPagineSpese(4, {
+    allinea: async () => {
+      ordine.push("allinea");
+    },
+    somma: async (n) => {
+      ordine.push(`somma:${n}`);
+    },
+  });
+  assert.deepEqual(ordine, ["allinea", "somma:4"]);
+});
+
+test("con zero pagine non si scrive NIENTE", async () => {
+  const ordine: string[] = [];
+  await registraPagineSpese(0, {
+    allinea: async () => {
+      ordine.push("allinea");
+    },
+    somma: async () => {
+      ordine.push("somma");
+    },
+  });
+  assert.deepEqual(ordine, [], "una scansione che non ha chiesto niente non deve toccare il contatore");
+});
+
+test("un contatore che non risponde NON fa fallire la scansione", async () => {
+  // Il conteggio delle operazioni e' importante, ma non piu' della lettura: se
+  // il database non risponde, la scansione deve comunque riferire cosa ha visto.
+  const esito = await scansionaCon({
+    elenca: async () => ({ oggetti: [], proseguiDa: null }),
+    leggiRegistro: async () => [],
+    registraPagine: async () => {
+      throw new Error("Postgres giu'");
+    },
+  });
+  assert.equal(esito.ok, true);
 });
 
 // ── IL PULSANTE ────────────────────────────────────────────────────────────

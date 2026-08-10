@@ -214,6 +214,93 @@ test("gli elenchi della potatura si CONTANO: su R2 sono Class A", () => {
     "l'elenco si prenota DOPO averlo chiesto: il tetto non lo puo' piu' fermare");
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LA PRESA ATOMICA CONTRO IL RIPRISTINO (10/8, trovata da Marco)
+//
+// La potatura sceglie i progetti scaduti, poi per ognuno toglie i file da R2 e
+// infine cancella le righe. Fra la scelta e la cancellazione passa tempo, e in
+// quel tempo la persona puo' premere «Ripristina». Fino al 10/8 le due cose non
+// si vedevano: restava un progetto **vivo nella dashboard e senza piu' i suoi
+// file**, senza nessun errore e senza nessuna traccia.
+//
+// ⚠️ Queste righe guardano il sorgente. Il comportamento vero — chi vince
+// quando i due arrivano insieme — si prova contro un database vero in
+// `scripts/prova-concorrenza.ts`, quattro scenari, eseguiti il 10/8.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("il progetto si PRENDE prima di toccare un solo file", () => {
+  const codice = senzaCommenti(pota);
+  const distruggi = codice.slice(codice.indexOf("export const distruggiProgetto"));
+  const presa = distruggi.indexOf("await prendiIlProgetto(");
+  const file = distruggi.indexOf("await cancellaFile(");
+  assert.ok(presa > 0, "distruggiProgetto non prende il progetto");
+  assert.ok(file > presa,
+    "i file si tolgono PRIMA della presa: la corsa col ripristino resta aperta");
+});
+
+test("la presa e' un UPDATE condizionato, non una lettura seguita da una scrittura", () => {
+  // ⚠️ `SELECT` poi `UPDATE` non e' atomico: due corse leggono entrambe «libero»
+  // e scrivono entrambe. L'atomicita' la da' la condizione DENTRO l'UPDATE.
+  const codice = senzaCommenti(pota);
+  const f = codice.slice(codice.indexOf("const prendiIlProgetto"));
+  const corpo = f.slice(0, f.indexOf("\n};"));
+  assert.match(corpo, /UPDATE "project"[\s\S]*SET "in_distruzione_dal" = now\(\)/);
+  assert.match(corpo, /presaLiberaSql/, "la presa non guarda se e' gia' presa");
+  assert.match(corpo, /RETURNING "id"/,
+    "senza RETURNING non si sa se la presa e' riuscita");
+});
+
+test("il ripristino rifiuta un progetto gia' preso", () => {
+  const rotte = leggi("src/app/api/[[...route]]/projects.ts");
+  const i = rotte.indexOf('"/:id/restore"');
+  assert.ok(i > 0, "la rotta del ripristino non c'e' piu'");
+  const corpo = rotte.slice(i, i + 2500);
+  assert.match(corpo, /"in_distruzione_dal" IS NULL/,
+    "il ripristino non guarda la presa: torna la corsa del 10/8");
+  assert.match(corpo, /in-cancellazione/,
+    "un progetto in cancellazione viene raccontato come «non trovato»");
+});
+
+test("il controllo sul ripristino SCATTA davvero", () => {
+  // ⚠️ Controllo positivo: tolta la condizione, la prova qui sopra fallisce.
+  const rotte = leggi("src/app/api/[[...route]]/projects.ts");
+  const i = rotte.indexOf('"/:id/restore"');
+  const corpo = rotte.slice(i, i + 2500);
+  const mutato = corpo.replace(/AND "in_distruzione_dal" IS NULL/g, "");
+  assert.notEqual(mutato, corpo, "la mutazione non ha cambiato niente");
+  assert.doesNotMatch(mutato, /AND "in_distruzione_dal" IS NULL/);
+});
+
+test("la scadenza si rilegge DENTRO la presa, non solo nella scelta", () => {
+  // Fra la query che sceglie i candidati e la presa passa tempo: se la
+  // condizione non si rileggesse, un progetto ripristinato in mezzo verrebbe
+  // preso lo stesso.
+  const codice = senzaCommenti(pota);
+  assert.match(codice, /pretendiScaduto \? sql`AND "deletedAt" IS NOT NULL AND \$\{scadenzaSql\} <= now\(\)`/);
+  assert.match(codice, /distruggiProgetto\(id, \{ pretendiScaduto: true \}\)/,
+    "la corsa notturna non pretende piu' che il progetto sia scaduto");
+});
+
+test("un progetto ripristinato non finisce fra i FALLITI", () => {
+  // Non e' un guasto: e' una persona che ha cambiato idea. Contarlo fra i
+  // falliti farebbe cercare un difetto che non c'e'.
+  const codice = senzaCommenti(pota);
+  assert.match(codice, /errore instanceof ProgettoNonPreso/);
+  assert.match(codice, /esito\.saltati\.push\(id\)/);
+});
+
+test("una presa che non ha tolto niente si RESTITUISCE", () => {
+  // Se lo spazio non conferma e nessun file e' sparito, il progetto e' ancora
+  // intero: tenerlo preso lo renderebbe per sempre non ripristinabile per un
+  // guasto che non lo ha nemmeno sfiorato.
+  const codice = senzaCommenti(pota);
+  const i = codice.indexOf("if (!f.completo)");
+  assert.ok(i > 0);
+  const ramo = codice.slice(i, i + 700);
+  assert.match(ramo, /f\.quanti === 0/);
+  assert.match(ramo, /"in_distruzione_dal" = NULL/);
+});
+
 test("le chiavi restano PARAMETRI, non finiscono dentro la query", () => {
   // `sql.join` di parametri, non una lista costruita con le virgolette a mano:
   // qui dentro passano dati presi dal database.

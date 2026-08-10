@@ -64,6 +64,18 @@ const indirizzo = (chiave: string) => `/api/files/${chiave}`;
  * piu' che esiste**: pagato per sempre e irraggiungibile. Meglio il contrario —
  * una riga che punta a un oggetto gia' sparito si vede subito e si ripulisce.
  */
+export class SpazioNonHaCancellato extends Error {
+  constructor(readonly perche: "non-configurato" | "rifiutato", causa?: unknown) {
+    super(
+      perche === "non-configurato"
+        ? "Lo spazio non e' configurato: l'immagine e' ancora nel bucket e non e' stata cancellata."
+        : "Lo spazio non ha cancellato l'immagine: riprova fra poco.",
+      causa instanceof Error ? { cause: causa } : undefined,
+    );
+    this.name = "SpazioNonHaCancellato";
+  }
+}
+
 const distruggi = async (chiave: string): Promise<void> => {
   const storage = getStorage();
   // ⚠️ E «NON CONFIGURATO» NON VUOL DIRE «CANCELLATO» (10/8).
@@ -73,13 +85,19 @@ const distruggi = async (chiave: string): Promise<void> => {
   // ancora su R2, pagato e senza piu' nessuna traccia. Basta che UNA delle
   // cinque variabili `STORAGE_*` si svuoti su Vercel — successo il 28/7 — e
   // questa rotta comincia a produrre orfani a ogni cancellazione.
-  if (!storage.isConfigured()) return;
+  //
+  // ⚠️ E SI LANCIA, non si esce in silenzio (10/8, secondo giro). Uscire
+  // lasciava il chiamante convinto di aver cancellato: la rotta rispondeva
+  // `{ok: true}` e l'interfaccia toglieva l'immagine dall'elenco, mentre il
+  // file era ancora li' e la riga pure. «Non ho fatto niente» e «fatto» non
+  // possono avere la stessa faccia.
+  if (!storage.isConfigured()) throw new SpazioNonHaCancellato("non-configurato");
   try {
     await storage.delete(chiave);
-  } catch {
+  } catch (causa) {
     // Se l'oggetto non si cancella, la riga RESTA: cosi' il prossimo giro
     // riprova. Perdere la riga qui vorrebbe dire perdere l'unica traccia.
-    return;
+    throw new SpazioNonHaCancellato("rifiutato", causa);
   }
   try {
     await db.execute(sql`DELETE FROM "immagine_generata" WHERE "chiave" = ${chiave}`);
@@ -194,20 +212,34 @@ export const elencaImmaginiGenerate = async (
   }
 };
 
-/** Cancellazione su richiesta di chi l'ha generata. `false` se non e' sua. */
+/**
+ * Cancellazione su richiesta di chi l'ha generata.
+ *
+ * ⚠️ TRE ESITI, NON DUE (10/8). Prima erano `true` e `false`, e `false` voleva
+ * dire sia «non e' tua» sia «e' andato storto qualcosa» — e il `catch` in fondo
+ * inghiottiva **anche** il caso peggiore: lo spazio che non aveva cancellato
+ * niente. Sommato al `delete()` del magazzino finto, che non fa niente e
+ * riesce, il risultato era una rotta che rispondeva **`{ok: true}`** mentre il
+ * file era ancora nel bucket e la riga pure. Il chiamante deve poter
+ * distinguere «non e' tua» (404) da «non ce l'ho fatta» (503): sono due
+ * risposte diverse per chi legge, e due azioni diverse per chi riprova.
+ */
+export type EsitoCancellazione = "fatto" | "non-e-tua" | "spazio-non-ha-cancellato";
+
 export const cancellaImmagineGenerata = async (
   userId: string,
   chiave: string,
-): Promise<boolean> => {
+): Promise<EsitoCancellazione> => {
+  const r = await db.execute(sql`
+    SELECT "chiave" FROM "immagine_generata"
+    WHERE "chiave" = ${chiave} AND "userId" = ${userId} LIMIT 1
+  `);
+  if (!rowsOf(r)[0]) return "non-e-tua";
   try {
-    const r = await db.execute(sql`
-      SELECT "chiave" FROM "immagine_generata"
-      WHERE "chiave" = ${chiave} AND "userId" = ${userId} LIMIT 1
-    `);
-    if (!rowsOf(r)[0]) return false;
     await distruggi(chiave);
-    return true;
-  } catch {
-    return false;
+  } catch (errore) {
+    if (errore instanceof SpazioNonHaCancellato) return "spazio-non-ha-cancellato";
+    throw errore;
   }
+  return "fatto";
 };

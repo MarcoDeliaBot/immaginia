@@ -789,6 +789,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v49();
   await v50();
   await v51();
+  await v52();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1905,6 +1906,43 @@ const v51 = async () => {
   await db.execute(sql`
     UPDATE "feedback" SET "esito" = 'accolta'
     WHERE "accettato" = true AND "esito" <> 'accolta'
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v52 — LA PRESA DEL PROGETTO PRIMA DI DISTRUGGERLO (10/8)
+//
+// ⚠️ IL DIFETTO. La potatura sceglie i progetti scaduti, poi per ognuno toglie
+// i file da R2 e infine cancella le righe. Fra la scelta e la cancellazione
+// passa tempo — le operazioni su R2 sono chiamate di rete — e in quel tempo la
+// persona puo' premere «Ripristina». Fino al 10/8 le due cose non si vedevano:
+// il ripristino rimetteva `deletedAt` a NULL, la potatura proseguiva lo stesso,
+// e restava un progetto vivo nella dashboard **senza piu' i suoi file**.
+//
+// ⚠️ E il contrario e' altrettanto brutto: due corse sovrapposte che prendono
+// lo stesso progetto lo distruggono due volte, e la seconda trova le righe
+// gia' sparite e i contatori gia' scesi.
+//
+// La colonna e' una PRESA: si scrive con un UPDATE condizionato a
+// «in_distruzione_dal IS NULL», che e' atomico per costruzione, e da quel
+// momento il ripristino non passa piu'.
+//
+// ⚠️ NON si libera da sola, ed e' voluto. Se una corsa muore dopo aver tolto i
+// file, il progetto NON deve tornare ripristinabile: i suoi file non ci sono
+// piu', e ridarlo indietro vuoto sarebbe una bugia peggiore di un progetto che
+// non torna. La distruzione invece riprende: chi distrugge puo' riprendere una
+// presa vecchia, chi ripristina no.
+// ─────────────────────────────────────────────────────────────────────────────
+const v52 = async () => {
+  await db.execute(sql`
+    ALTER TABLE "project"
+      ADD COLUMN IF NOT EXISTS "in_distruzione_dal" timestamp
+  `);
+  // L'indice serve alla corsa notturna, che filtra sempre su questa colonna.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "project_in_distruzione"
+      ON "project" ("in_distruzione_dal")
+     WHERE "in_distruzione_dal" IS NOT NULL
   `);
 };
 

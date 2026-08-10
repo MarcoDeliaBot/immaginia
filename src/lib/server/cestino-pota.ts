@@ -50,7 +50,7 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { progettiScadutiSql } from "@/lib/server/cestino-scadenza";
+import { presaLiberaSql, progettiScadutiSql, scadenzaSql } from "@/lib/server/cestino-scadenza";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { prenotaElenco } from "@/lib/server/storage-guard";
 import { getStorage } from "@/lib/storage";
@@ -82,6 +82,15 @@ export interface EsitoPotatura {
   troncato: boolean;
   /** Gli id che hanno dato problemi, cosi' si possono guardare. */
   falliti: string[];
+  /**
+   * Gli id NON toccati perche' qualcuno li ha ripristinati mentre la corsa
+   * lavorava, o perche' un'altra corsa li aveva gia' presi.
+   *
+   * ⚠️ Tenuti separati dai falliti di proposito: non e' un guasto, e' il
+   * comportamento voluto. Metterli insieme farebbe cercare un difetto dove c'e'
+   * stata solo una persona che ha cambiato idea.
+   */
+  saltati: string[];
 }
 
 /**
@@ -247,10 +256,71 @@ const registra = async (attore: string, esito: EsitoPotatura) => {
  * stesso istante. Era lo stato che il commento in cima dichiara di voler
  * evitare, prodotto dalla porta accanto.
  */
+export class ProgettoNonPreso extends Error {
+  constructor(readonly perche: "ripristinato" | "gia-in-corso") {
+    super(
+      perche === "ripristinato"
+        ? "Il progetto non e' piu' nel cestino: qualcuno l'ha ripristinato."
+        : "Un'altra corsa sta gia' distruggendo questo progetto.",
+    );
+    this.name = "ProgettoNonPreso";
+  }
+}
+
+/**
+ * ⚠️ LA PRESA ATOMICA, PRIMA DI TOCCARE UN SOLO FILE (10/8).
+ *
+ * Il difetto che chiude: fra il momento in cui la potatura sceglie un progetto
+ * scaduto e il momento in cui lo cancella passa tempo — togliere i file da R2
+ * sono chiamate di rete — e in quel tempo la persona puo' premere
+ * «Ripristina». Fino a stamattina le due cose non si vedevano: il ripristino
+ * rimetteva `deletedAt` a NULL, la potatura proseguiva lo stesso, e restava un
+ * progetto **vivo nella dashboard e senza piu' i suoi file**. Nessun errore,
+ * nessuna traccia: solo un progetto rotto.
+ *
+ * ⚠️ E il contrario e' altrettanto brutto: due corse sovrapposte prendono lo
+ * stesso progetto, tolgono gli stessi file e scalano **due volte** gli stessi
+ * byte dai contatori.
+ *
+ * La presa e' un `UPDATE ... WHERE "in_distruzione_dal" IS NULL`: atomico per
+ * costruzione, senza bisogno di una transazione interattiva. Se torna zero
+ * righe, qualcun altro e' arrivato prima — o la persona ha ripristinato — e
+ * **non si tocca niente**.
+ *
+ * `pretendiScaduto` distingue le due porte: la corsa notturna sceglie per
+ * scadenza, il pulsante «Elimina definitivamente» sceglie per proprieta' e puo'
+ * cancellare anche un progetto buttato ieri.
+ */
+const prendiIlProgetto = async (id: string, pretendiScaduto: boolean) => {
+  const preso = rowsOf(
+    await db.execute(sql`
+      UPDATE "project"
+         SET "in_distruzione_dal" = now()
+       WHERE "id" = ${id}
+         AND ${presaLiberaSql}
+         ${pretendiScaduto ? sql`AND "deletedAt" IS NOT NULL AND ${scadenzaSql} <= now()` : sql``}
+      RETURNING "id"
+    `),
+  );
+  if (preso.length) return;
+  // Zero righe: o la presa e' di qualcun altro, o la condizione non vale piu'.
+  // Si guarda quale delle due, perche' sono due messaggi diversi per chi legge.
+  const stato = rowsOf(
+    await db.execute(sql`
+      SELECT "in_distruzione_dal" IS NOT NULL AS "presa" FROM "project" WHERE "id" = ${id}
+    `),
+  )[0];
+  throw new ProgettoNonPreso(stato?.presa ? "gia-in-corso" : "ripristinato");
+};
+
 export const distruggiProgetto = async (
   id: string,
+  opzioni: { pretendiScaduto?: boolean } = {},
 ): Promise<{ quanti: number; byte: number }> => {
-  // ── 1. PRIMA I FILE ── vedi la scelta 3 in cima.
+  // ── 0. LA PRESA, PRIMA DI OGNI ALTRA COSA ── vedi `prendiIlProgetto`.
+  await prendiIlProgetto(id, opzioni.pretendiScaduto ?? false);
+
+  // ── 1. POI I FILE ── vedi la scelta 3 in cima.
   const f = await cancellaFile(id);
 
   // ⚠️ E SE NON SI E' SICURI DI AVER TOLTO TUTTO, NON SI CANCELLA LA RIGA
@@ -262,6 +332,21 @@ export const distruggiProgetto = async (
   // progetto resta scaduto, la corsa dopo riprova, e nel frattempo non e'
   // sparito niente. Un rinvio si vede, un orfano no.
   if (!f.completo) {
+    // ⚠️ E SE NON E' STATO TOLTO NIENTE, LA PRESA SI RESTITUISCE (10/8).
+    // Il progetto e' ancora intero: tenerlo «preso» lo renderebbe per sempre
+    // non ripristinabile per un guasto che non lo ha nemmeno sfiorato — e con
+    // una configurazione dello spazio rotta ogni corsa lo riprenderebbe e lo
+    // rifallirebbe, lasciandolo bloccato senza motivo.
+    // ⚠️ Se invece QUALCHE file e' gia' sparito, la presa RESTA: da quel
+    // momento il progetto e' incompleto, e ridarlo indietro vuoto sarebbe una
+    // bugia peggiore di un progetto che non torna.
+    if (f.quanti === 0) {
+      await db
+        .execute(sql`UPDATE "project" SET "in_distruzione_dal" = NULL WHERE "id" = ${id}`)
+        .catch(() => {
+          /* se non si riesce, la presa scade da se' dopo MINUTI_PRESA_SCADUTA */
+        });
+    }
     throw new Error(
       "Lo spazio non ha confermato la cancellazione dei file: il progetto resta, si riprova alla corsa successiva.",
     );
@@ -395,6 +480,7 @@ export const potaCestino = async (
     file: { quanti: 0, byte: 0 },
     troncato: false,
     falliti: [],
+    saltati: [],
   };
 
   try {
@@ -414,12 +500,24 @@ export const potaCestino = async (
 
     for (const id of daFare) {
       try {
-        const f = await distruggiProgetto(id);
+        // ⚠️ `pretendiScaduto` NON e' una formalita': la scadenza si rilegge
+        // DENTRO la presa atomica, non solo nella query che ha scelto i
+        // candidati. Fra le due cose passa tempo, e in quel tempo la persona
+        // puo' ripristinare — che e' esattamente la corsa che questa presa
+        // chiude.
+        const f = await distruggiProgetto(id, { pretendiScaduto: true });
 
         esito.cancellati += 1;
         esito.file.quanti += f.quanti;
         esito.file.byte += f.byte;
       } catch (errore) {
+        // ⚠️ «Ripristinato mentre lo guardavo» NON E' UN GUASTO: e' il
+        // comportamento voluto, e contarlo fra i falliti farebbe cercare un
+        // difetto dove c'e' stata solo una persona che ha cambiato idea.
+        if (errore instanceof ProgettoNonPreso) {
+          esito.saltati.push(id);
+          continue;
+        }
         // Un progetto che fallisce NON ferma gli altri, e il suo id si dice:
         // «tre falliti» senza sapere quali non fa guardare da nessuna parte.
         console.error("[cestino] progetto non cancellato", id, errore);

@@ -73,7 +73,11 @@ test("la corsa notturna usa la STESSA funzione", () => {
   // porte lascia gli orfani.
   const i = POTA.indexOf("for (const id of daFare)");
   assert.ok(i > 0, "il ciclo della corsa notturna non esiste");
-  assert.match(POTA.slice(i, i + 300), /await distruggiProgetto\(id\)/);
+  // ⚠️ La finestra e' larga 900 e non 300 (10/8): dal 10/8 la chiamata porta
+  // `{ pretendiScaduto: true }` e sopra c'e' il commento che spiega perche'.
+  // Una finestra troppo stretta non trova piu' l'asserzione e diventa rossa
+  // senza che ci sia un difetto.
+  assert.match(POTA.slice(i, i + 900), /await distruggiProgetto\(id, \{ pretendiScaduto: true \}\)/);
 });
 
 test("la rotta NON cancella piu' la riga per conto suo", () => {

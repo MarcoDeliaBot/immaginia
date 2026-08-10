@@ -24,6 +24,112 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (settimo blocco) - Marco ha riletto tutto, e aveva ragione su cinque punti
+
+Marco ha verificato per conto suo repository, commit e controlli automatici, e
+ha rimandato indietro il lavoro con cinque richieste. **Tutte e cinque fondate.**
+
+### ⚠️ 5. PRIMA DI TUTTO: il resoconto che avevo dato era incompleto
+
+Il commit `92685cf` **NON aveva tutti i controlli automatici verdi.** Misurato
+adesso, non ricordato:
+
+| gruppo | esito |
+|---|---|
+| controlli statici | ✅ verde |
+| browser (core) | ✅ verde |
+| browser (editor) | ✅ verde |
+| browser (social) | ✅ verde |
+| **browser (smoke)** | ❌ **ROSSO** |
+
+Il rosso erano due asserzioni di `smoke-demo-senza-account.mjs`: una rotta delle
+preferenze che rispondeva 401 su una pagina pubblica, e — al secondo tentativo —
+«le foto rispondono a chi non ha un account» che tornava **429**, cioè il limite
+di richieste scattato perché la suite era stata rilanciata.
+
+⚠️ **Non era mio**, e lo dico per precisione, non per scaricarlo: lo stesso
+gruppo era già rosso sul commit genitore `3cbaefc`, che è dell'altra sessione. È
+stato risolto da un commit successivo. **Ma nel mio resoconto avevo elencato
+solo le misure locali** (typecheck, unitari, build, cancello roadmap) e non avevo
+guardato la corsa vera su GitHub. Chi legge quell'elenco conclude «tutto verde»,
+e non lo era. La regola è già scritta in `CLAUDE.md` — «`gh run list` come prima
+cosa, e si legge la conclusione dei job» — e non l'ho applicata a me stesso.
+
+### 1. La procedura pericolosa era ancora scritta in quattro posti
+
+Avevo dimostrato che provare il cestino «senza le variabili `STORAGE_*`» è
+pericoloso, e avevo aggiunto una nota. **Ma la procedura era ancora lì**, in
+`docs/COSE-DI-MARCO.md`, `docs/STATO.html`, nella tabella delle priorità della
+roadmap e — di conseguenza — in `docs/DOVE-SIAMO.md`, che si genera da lì.
+
+Una procedura pericolosa con accanto una nota che dice «attenzione» resta una
+procedura: chi la trova la esegue. **Tolta**, e sostituita ovunque con la regola
+esplicita: ⛔ **nessuna prova distruttiva senza un bucket o un prefisso R2
+davvero isolato.** Togliere una variabile d'ambiente non è isolamento: è una
+scommessa su come si comporta il codice quando quella variabile manca, e quella
+scommessa l'abbiamo già persa.
+
+### 2. La potatura contro il ripristino: adesso c'è una presa atomica
+
+La corsa che Marco ha trovato: la potatura sceglie un progetto scaduto, toglie i
+suoi file da R2 — sono chiamate di rete, ci vuole tempo — e in quel tempo la
+persona può premere **«Ripristina»**. Le due cose non si vedevano: il ripristino
+rimetteva il progetto in vita, la potatura proseguiva, e restava **un progetto
+vivo nella dashboard e senza più i suoi file**. Nessun errore, nessuna traccia.
+
+**Corretto** con una colonna nuova (`in_distruzione_dal`, migrazione v52) che è
+una **presa**: si scrive con un aggiornamento condizionato, atomico per
+costruzione, **prima che venga toccato un solo file**. Da quel momento il
+ripristino non passa e risponde «questo progetto si sta cancellando».
+
+⚠️ **La presa non si libera da sola**, ed è voluto: se una corsa muore dopo aver
+tolto i file, ridare indietro il progetto vuoto sarebbe una bugia peggiore di un
+progetto che non torna. La distruzione invece riprende. ⚠️ **Ma se non è stato
+tolto NIENTE la presa si restituisce**: tenere bloccato un progetto intero per
+un guasto che non l'ha sfiorato sarebbe un difetto nuovo.
+
+⚠️ E **un progetto ripristinato non finisce fra i falliti**: non è un guasto, è
+una persona che ha cambiato idea. C'è un elenco a parte.
+
+### 3. La scansione: il periodo, e le richieste che finiscono in errore
+
+Due difetti, tutti e due sul contatore delle operazioni:
+
+- **il periodo non veniva allineato** prima di sommare. La prima operazione dopo
+  il giorno 16 finiva sommata al contatore del **ciclo vecchio**, che il primo
+  allineamento successivo azzerava pochi istanti dopo: spese davvero, contate
+  mai. La scansione era l'unico posto che toccava quel contatore saltando
+  l'allineamento;
+- **una richiesta che dà errore non veniva contata.** Si contava dopo la
+  risposta — ma un timeout, un 500, una connessione caduta a metà sono
+  operazioni che Cloudflare ha comunque visto, e **fatturato**. Adesso si conta
+  **prima** di chiedere: il caso peggiore è contarne una che non è mai uscita, e
+  quell'errore va nella direzione sicura.
+
+⚠️ **E qui le prove ESEGUONO invece di leggere il sorgente**, come Marco ha
+chiesto: la scansione prende le sue dipendenze in ingresso, e le prove le
+guidano con un bucket finto che si rompe alla terza pagina, controllando **con
+quale numero** e **in che ordine** viene chiamato il contatore. Sette prove
+nuove, eseguite.
+
+### 4. Cancellare un'immagine generata poteva rispondere «fatto» a vuoto
+
+`delete()` del magazzino finto non fa niente **e riesce**; sopra c'era un
+`catch` cieco che appiattiva ogni guasto su `false`. Risultato: la rotta poteva
+rispondere **`{ok: true}`** mentre il file era ancora nel bucket e la riga pure.
+
+Adesso gli esiti sono **tre**, non due — «fatto», «non è tua», «lo spazio non ha
+cancellato» — e la rotta risponde 200, 404 o **503**. Un fallimento raccontato
+come successo è peggio di un errore.
+
+**Verifiche**: typecheck pulito · **2.474 unitari verdi (23 nuovi in questo
+blocco)** · lint 0 · **15 su 15 prove di concorrenza contro il ramo Neon vero**,
+comprese le **quattro nuove sulla corsa potatura-ripristino** · e l'intera
+pipeline Quality sul commit finale, il cui esito è scritto qui sotto.
+
+⚠️ **La scansione del bucket di produzione resta un controllo separato**: R2 non
+è verificato finché Marco non manda i numeri del pannello.
+
 ## 10 agosto 2026 (quarto blocco) - i quattro rilievi rimasti, e tre erano peggio di come li avevo scritti
 
 Marco: «fai i 4 rilievi rimasti». **Verificati tutti e quattro leggendo il

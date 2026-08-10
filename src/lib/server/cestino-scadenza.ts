@@ -30,8 +30,32 @@ export const scadenzaSql = sql`(GREATEST("deletedAt", ${AVVISO_CESTINO_DAL.toISO
   `INTERVAL '${GIORNI_CESTINO} days'`,
 )})`;
 
-/** Gli id dei progetti che si possono cancellare adesso. */
+/**
+ * Quanto puo' restare «presa» una distruzione prima che un'altra corsa possa
+ * riprenderla. ⚠️ Vale solo per chi DISTRUGGE: il ripristino resta chiuso per
+ * sempre una volta che la presa e' stata scritta, perche' se i file sono gia'
+ * spariti ridare indietro il progetto vuoto e' una bugia peggiore.
+ */
+export const MINUTI_PRESA_SCADUTA = 15;
+
+/**
+ * Una presa che si puo' (ri)prendere: mai presa, oppure presa da troppo tempo
+ * — cioe' la corsa che l'aveva presa e' morta senza finire.
+ */
+export const presaLiberaSql = sql`(
+  "in_distruzione_dal" IS NULL
+  OR "in_distruzione_dal" < now() - ${sql.raw(`INTERVAL '${MINUTI_PRESA_SCADUTA} minutes'`)}
+)`;
+
+/**
+ * Gli id dei progetti che si possono cancellare adesso.
+ *
+ * ⚠️ Esclude quelli che un'altra corsa sta gia' distruggendo: sceglierli
+ * porterebbe due corse a togliere gli stessi file e a scalare due volte gli
+ * stessi byte.
+ */
 export const progettiScadutiSql = sql`
   SELECT "id" FROM "project"
   WHERE "deletedAt" IS NOT NULL AND ${scadenzaSql} <= now()
+    AND ${presaLiberaSql}
 `;

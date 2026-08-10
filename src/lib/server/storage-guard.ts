@@ -95,7 +95,7 @@ const periodo = () => periodoDi(new Date());
  * Azzera i contatori delle operazioni quando cambia il periodo.
  * ⚠️ I byte NON si azzerano mai: sono uno stato, non un flusso.
  */
-const allineaPeriodo = async () => {
+export const allineaPeriodoDelBudget = async () => {
   await db.execute(sql`
     UPDATE "storage_budget"
        SET "class_a_periodo" = 0, "class_b_periodo" = 0, "periodo" = ${periodo()}
@@ -748,7 +748,7 @@ export const scriviSonda = async (
  * non e' un permesso.
  */
 export const prenotaElenco = async (chi: Richiedente = "sistema"): Promise<void> => {
-  await allineaPeriodo();
+  await allineaPeriodoDelBudget();
   const r = await db.execute(sql`
     UPDATE "storage_budget"
        SET "class_a_periodo" = "class_a_periodo" + 1
@@ -906,7 +906,7 @@ export const prenotaLettura = async (chi: Richiedente = "utente"): Promise<void>
   const quante = LOTTI[Math.min(scalinoLotto, LOTTI.length - 1)];
   let righe: unknown[];
   try {
-    await allineaPeriodo();
+    await allineaPeriodoDelBudget();
     righe = rowsOf(
       await db.execute(sql`
         UPDATE "storage_budget"

@@ -9,6 +9,7 @@ import { projects, projectsInsertSchema } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
+import { rowsOf } from "@/lib/server/sql-rows";
 import { createHash } from "node:crypto";
 
 import { getStorage } from "@/lib/storage";
@@ -444,12 +445,52 @@ const app = new Hono()
       const auth = c.get("authUser");
       const { id } = c.req.valid("param");
       if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
-      const data = await db
-        .update(projects)
-        .set({ deletedAt: null })
-        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
-        .returning({ id: projects.id });
-      if (!data.length) return c.json({ error: "Not found" }, 404);
+      // ⚠️ NON SI RIPRISTINA UN PROGETTO CHE SI STA GIA' DISTRUGGENDO (10/8).
+      //
+      // Fra il momento in cui la potatura sceglie un progetto scaduto e quello
+      // in cui lo cancella passa tempo — togliere i file da R2 sono chiamate di
+      // rete — e in quel tempo questo pulsante poteva riportarlo in vita.
+      // Risultato: un progetto **vivo nella dashboard e senza piu' i suoi
+      // file**, senza nessun errore e senza nessuna traccia.
+      //
+      // La colonna `in_distruzione_dal` e' una presa atomica scritta prima che
+      // venga toccato un solo file. Se c'e', qui si rifiuta — e il rifiuto e'
+      // definitivo, non un'attesa: quando i file sono spariti, ridare indietro
+      // il progetto vuoto e' una bugia peggiore di un progetto che non torna.
+      //
+      // ⚠️ SQL grezza e non `db.update(projects)` perche' la colonna sta FUORI
+      // dallo schema drizzle: e' la regola di questo progetto per le colonne
+      // aggiunte a tabelle esistenti.
+      const ripristinate = rowsOf(
+        await db.execute(sql`
+          UPDATE "project" SET "deletedAt" = NULL
+           WHERE "id" = ${id} AND "userId" = ${auth.token.id}
+             AND "in_distruzione_dal" IS NULL
+          RETURNING "id"
+        `),
+      );
+      if (!ripristinate.length) {
+        // Due motivi diversi, due messaggi diversi: «non esiste» e «si sta
+        // cancellando proprio adesso» non sono la stessa cosa per chi legge.
+        const inCorso = rowsOf(
+          await db.execute(sql`
+            SELECT 1 FROM "project"
+             WHERE "id" = ${id} AND "userId" = ${auth.token.id}
+               AND "in_distruzione_dal" IS NOT NULL
+          `),
+        );
+        if (inCorso.length) {
+          return c.json(
+            {
+              error: "in-cancellazione",
+              messaggio:
+                "Questo progetto si sta cancellando definitivamente: i suoi file sono gia' stati tolti e non si puo' piu' recuperare.",
+            },
+            409,
+          );
+        }
+        return c.json({ error: "Not found" }, 404);
+      }
       return c.json({ data: { id } });
     },
   )
@@ -487,8 +528,28 @@ const app = new Hono()
         return c.json({ error: "Not found" }, 404);
       }
 
-      const { distruggiProgetto } = await import("@/lib/server/cestino-pota");
-      const f = await distruggiProgetto(id);
+      const { distruggiProgetto, ProgettoNonPreso } = await import("@/lib/server/cestino-pota");
+      let f: { quanti: number; byte: number };
+      try {
+        f = await distruggiProgetto(id);
+      } catch (errore) {
+        // ⚠️ La presa puo' essere gia' di qualcun altro: la corsa notturna sta
+        // distruggendo lo stesso progetto. Non e' un guasto del server, e
+        // rispondere 500 manderebbe a cercare un difetto che non c'e'.
+        if (errore instanceof ProgettoNonPreso) {
+          return c.json({ error: "in-cancellazione", messaggio: errore.message }, 409);
+        }
+        // Lo spazio non ha confermato la cancellazione: il progetto resta, ed e'
+        // la scelta giusta. Ma va detto, o chi ha premuto crede di aver fatto.
+        return c.json(
+          {
+            error: "spazio-non-confermato",
+            messaggio:
+              errore instanceof Error ? errore.message : "La cancellazione non e' riuscita.",
+          },
+          503,
+        );
+      }
 
       logActivity(auth.token.id, "project.delete", id, suo[0]?.name ?? undefined);
       return c.json({ data: { id, file: f.quanti, byte: f.byte } });

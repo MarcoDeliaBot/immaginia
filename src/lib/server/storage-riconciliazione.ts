@@ -30,6 +30,7 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { TETTI } from "@/features/storage/prenotazione-logica";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { allineaPeriodoDelBudget } from "@/lib/server/storage-guard";
 import { getStorage, type OggettoElencato } from "@/lib/storage";
 
 /** Quante pagine al massimo per corsa: 1000 oggetti l'una. */
@@ -87,18 +88,61 @@ const VUOTO = {
  * tempo scaduto, registro illeggibile — lascia comunque pagine che Cloudflare
  * ha gia' contato. Non registrarle e' un ammanco, non una prudenza.
  */
-const registraPagineSpese = async (pagine: number) => {
-  if (pagine <= 0) return;
-  try {
+export interface ScrittureDelContatore {
+  /** Azzera i contatori se il ciclo di fatturazione e' cambiato. */
+  allinea: () => Promise<void>;
+  /** Somma le pagine al contatore Class A. */
+  somma: (pagine: number) => Promise<void>;
+}
+
+const SCRITTURE_VERE: ScrittureDelContatore = {
+  allinea: allineaPeriodoDelBudget,
+  somma: async (pagine) => {
     await db.execute(sql`
       UPDATE "storage_budget"
          SET "class_a_periodo" = "class_a_periodo" + ${pagine}
        WHERE "id" = 'globale'
     `);
+  },
+};
+
+export const registraPagineSpese = async (
+  pagine: number,
+  scritture: ScrittureDelContatore = SCRITTURE_VERE,
+) => {
+  if (pagine <= 0) return;
+  try {
+    // ⚠️ E SI ALLINEA IL PERIODO PRIMA DI SOMMARE (10/8, terzo giro).
+    // Senza, la prima operazione fatta dopo il giorno 16 finiva sommata al
+    // contatore del ciclo VECCHIO — che il primo allineamento successivo
+    // avrebbe azzerato pochi istanti dopo. Cioe' le pagine venivano scritte in
+    // un conto che stava per essere buttato: spese davvero, contate mai.
+    // La scansione era l'unico posto che toccava `class_a_periodo` senza
+    // passare dall'allineamento.
+    await scritture.allinea();
+    await scritture.somma(pagine);
   } catch {
     /* il conteggio delle operazioni non deve far fallire una lettura */
   }
 };
+
+/**
+ * Le dipendenze della scansione, cosi' che si possa **eseguirla** in una prova
+ * invece di leggerne il sorgente.
+ *
+ * ⚠️ Non e' astrazione per il gusto di astrarre: le due cose che questo file ha
+ * sbagliato — contare una pagina che ha dato errore, e scrivere il conto nel
+ * periodo vecchio — non si vedono guardando il codice, si vedono **eseguendolo**
+ * e osservando *quando* e *con quale numero* vengono chiamate.
+ */
+export interface DipendenzeScansione {
+  elenca: (opts: { max: number; proseguiDa: string | null }) => Promise<{
+    oggetti: OggettoElencato[];
+    proseguiDa: string | null;
+  }>;
+  leggiRegistro: () => Promise<{ chiave: string; peso: number }[]>;
+  registraPagine: (pagine: number) => Promise<void>;
+}
 
 /**
  * Guarda il bucket e il registro, e riferisce le differenze.
@@ -115,16 +159,35 @@ export const scansionaR2 = async (): Promise<EsitoScansione> => {
   if (!storage.isConfigured() || !storage.elenca) {
     return { ok: false, errore: "Lo spazio non e' configurato.", ...VUOTO };
   }
+  const elenca = storage.elenca.bind(storage);
+  return scansionaCon({
+    elenca: (o) => elenca(o),
+    leggiRegistro: async () =>
+      rowsOf(await db.execute(sql`SELECT "chiave","peso" FROM "user_file"`)).map((r) => ({
+        chiave: String(r.chiave),
+        peso: Number(r.peso ?? 0),
+      })),
+    registraPagine: registraPagineSpese,
+  });
+};
 
+/** La scansione con le dipendenze in ingresso: e' questa che si esegue nelle prove. */
+export const scansionaCon = async (dip: DipendenzeScansione): Promise<EsitoScansione> => {
   // ⚠️ Dichiarata QUI, fuori dal `try`, perche' il `finally` la deve vedere
   // qualunque sia l'uscita.
   let pagine = 0;
   try {
-    return await guardaEConfronta(storage, (n) => {
+    return await guardaEConfronta(dip, (n) => {
       pagine = n;
     });
   } finally {
-    await registraPagineSpese(pagine);
+    // ⚠️ Il conteggio delle operazioni non deve MAI far fallire una lettura: e'
+    // importante, ma non piu' della risposta. Se il contatore non risponde, la
+    // scansione deve comunque riferire quello che ha visto — e il `finally` che
+    // rilancia trasformerebbe un esito buono in un errore.
+    await dip.registraPagine(pagine).catch(() => {
+      /* gia' registrato altrove: qui si sceglie di non perdere la risposta */
+    });
   }
 };
 
@@ -140,7 +203,7 @@ export const scansionaR2 = async (): Promise<EsitoScansione> => {
  * riporterebbe zero.
  */
 const guardaEConfronta = async (
-  storage: ReturnType<typeof getStorage>,
+  dip: DipendenzeScansione,
   annota: (pagine: number) => void,
 ): Promise<EsitoScansione> => {
   // ── Il registro, in una sola query.
@@ -148,11 +211,9 @@ const guardaEConfronta = async (
   let byteRegistrati = 0;
   const pesoDiChiave = new Map<string, number>();
   try {
-    for (const r of rowsOf(
-      await db.execute(sql`SELECT "chiave","peso" FROM "user_file"`),
-    )) {
-      const chiave = String(r.chiave);
-      const peso = Number(r.peso ?? 0);
+    for (const r of await dip.leggiRegistro()) {
+      const chiave = r.chiave;
+      const peso = r.peso;
       pesoDiChiave.set(chiave, peso);
       registrati += 1;
       byteRegistrati += peso;
@@ -175,11 +236,18 @@ const guardaEConfronta = async (
   let completa = true;
   try {
     do {
-      const pagina = await storage.elenca!({ max: 1000, proseguiDa });
+      // ⚠️ SI CONTA PRIMA DI CHIEDERE, NON DOPO (10/8, terzo giro).
+      // Contare dopo vuol dire non contare la richiesta che ha dato ERRORE — e
+      // una richiesta che parte e fallisce a meta' Cloudflare l'ha comunque
+      // vista: un timeout, un 500, una connessione caduta durante la risposta
+      // sono operazioni **fatturate**. Il caso peggiore contandole prima e'
+      // contarne una che non e' mai uscita (un errore di validazione, prima
+      // della rete): si sovrastima di uno, e il tetto morde un filo prima.
+      // Nell'altro verso si perdono operazioni vere, che e' la direzione in cui
+      // arrivano gli addebiti.
       pagine += 1;
-      // ⚠️ Si annota SUBITO, non alla fine: se il giro dopo va storto, questa
-      // pagina e' gia' stata chiesta e gia' fatturata.
       annota(pagine);
+      const pagina = await dip.elenca({ max: 1000, proseguiDa });
       for (const o of pagina.oggetti as OggettoElencato[]) suR2.set(o.chiave, o.peso);
       proseguiDa = pagina.proseguiDa;
       if (pagine >= MASSIME_PAGINE && proseguiDa) {

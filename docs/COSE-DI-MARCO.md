@@ -21,8 +21,16 @@
 
 ---
 
-## 1 · La stringa di connessione del ramo `prova-cestino` — **scade il 15 agosto**
+## 1 · La stringa di connessione del ramo `prova-cestino` — ⛔ **NON BASTA PIÙ**
 
+> ⛔ **Aggiornato il 10 agosto 2026: questo passo da solo NON sblocca più
+> niente.** La stringa di connessione serviva a far girare la prova a fuoco del
+> cestino, e quella prova — nella forma descritta più sotto — è stata **ritirata
+> perché pericolosa** (il perché è nel riquadro in fondo a questa sezione).
+> Serve prima un **bucket o un prefisso R2 isolato**, che non esiste ancora ed è
+> lavoro mio, non tuo. **Non fare niente per questa sezione**: te la ripropongo
+> quando l'isolamento c'è. La lascio scritta perché ne parliamo da giorni e
+> sparire senza spiegazione sarebbe peggio.
 
 **Perché.** Il codice che cancella i progetti scaduti **non ha mai cancellato
 una riga vera**, e non può farlo prima del 6 ottobre 2026: la regola stessa lo
@@ -48,20 +56,35 @@ passa da nessuna conversazione.
 3. Apri `C:\immaginia\.env.local` e aggiungi una riga: `DATABASE_URL=` seguito
    da quello che hai copiato.
 
-### ⚠️ E NON aggiungere le variabili `STORAGE_*` — è la cosa più importante di questa pagina
+### ⛔ La vecchia procedura è stata RITIRATA il 10 agosto 2026. Non rimetterla.
 
-Il **database** si ramifica, il **magazzino dei file no**: quel bucket è uno
-solo, condiviso con la produzione. La cancellazione del cestino toglie anche i
-file, quindi una prova col database finto **e** lo storage vero
-**cancellerebbe file veri di persone vere, per sempre**.
+**Cosa diceva.** «Fai la prova **senza** le variabili `STORAGE_*`: senza, il
+codice usa da sé un magazzino finto il cui `delete()` non fa niente, quindi non
+può toccare i file veri.»
 
-Senza `STORAGE_*` il codice usa da sé un magazzino finto il cui `delete()` non
-fa niente — verificato nel codice, non supposto. Oggi `.env.local` contiene solo
-`AUTH_SECRET`, `AUTH_TRUST_HOST` e `NEXTAUTH_URL`: va bene così, **non
-aggiungere altro** oltre a `DATABASE_URL`.
+**Perché era pericolosa.** Quel `delete()` non faceva niente, ma **riusciva**.
+La potatura ne concludeva che il file era stato tolto e proseguiva: cancellava
+le righe di `user_file`, faceva scendere i contatori dello spazio e portava via
+la riga del progetto — mentre l'oggetto era ancora nel bucket, ormai **pagato e
+senza più nessuna traccia**. Cioè la prova avrebbe toccato i dati sul serio,
+esattamente al contrario di quello che questa pagina prometteva.
 
-Conseguenza dichiarata: con lo storage finto la prova **non** verifica la
-cancellazione delle righe di `user_file`. Quel pezzo resta da provare a parte.
+Dal 10/8 il codice si difende da solo: un magazzino non configurato **ferma** le
+operazioni distruttive invece di lasciarle passare in silenzio. Ma la procedura
+qui sopra resta sbagliata, e va detto perché sta scritta in vecchie
+conversazioni.
+
+> ⛔ **REGOLA, DA OGGI: nessuna prova distruttiva senza un bucket R2 — o almeno
+> un prefisso — davvero isolato dalla produzione.**
+> Il **database** si ramifica in un clic, il **magazzino dei file no**: quel
+> bucket è uno solo ed è condiviso con il sito vivo. «Togliere una variabile
+> d'ambiente» non è isolamento: è una scommessa su come si comporta il codice
+> quando quella variabile manca — e quella scommessa l'abbiamo già persa una
+> volta.
+
+**Quindi la prova a fuoco del cestino resta aperta**, e non è più una riga da
+aggiungere a `.env.local`: serve un bucket o un prefisso di prova. È un lavoro
+nuovo, non ancora fatto.
 
 ---
 

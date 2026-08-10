@@ -407,8 +407,23 @@ const app = new Hono()
     // l'id — ma si verifica sulla riga: una chiave e' un dato che arriva da
     // fuori, e dedurre un permesso da una stringa dell'utente e' il modo
     // classico di regalare la cancellazione delle cose altrui.
-    const fatto = await cancellaImmagineGenerata(String(userId), c.req.param("chiave"));
-    return c.json({ ok: fatto }, fatto ? 200 : 404);
+    const esito = await cancellaImmagineGenerata(String(userId), c.req.param("chiave"));
+    // ⚠️ TRE ESITI, TRE RISPOSTE (10/8). Prima erano due, e «lo spazio non ha
+    // cancellato niente» finiva confuso con «fatto»: la rotta rispondeva
+    // `{ok: true}`, l'interfaccia toglieva l'immagine dall'elenco, e il file
+    // restava nel bucket — pagato, e ormai senza nessuno che sapesse di doverlo
+    // togliere. Un fallimento raccontato come successo e' peggio di un errore.
+    if (esito === "fatto") return c.json({ ok: true }, 200);
+    if (esito === "non-e-tua") return c.json({ ok: false, error: "non-trovata" }, 404);
+    return c.json(
+      {
+        ok: false,
+        error: "spazio-non-ha-cancellato",
+        messaggio:
+          "L'immagine non e' stata cancellata: lo spazio non ha confermato. Riprova fra poco.",
+      },
+      503,
+    );
   })
   .post(
     "/write-text",

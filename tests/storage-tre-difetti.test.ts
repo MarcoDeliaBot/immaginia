@@ -348,13 +348,50 @@ test("un magazzino NON CONFIGURATO non dichiara cancellato niente", () => {
     "senza magazzino la potatura si dichiara di nuovo completa");
 
   const GEN = senzaCommenti(leggi("../src/lib/server/immagini-generate.ts"));
-  const d = GEN.indexOf("const distruggi");
+  const d = GEN.indexOf("const distruggi = async");
   assert.ok(d > 0, "non trovo distruggi");
   const corpoDistruggi = GEN.slice(d, GEN.indexOf("\n};", d));
-  const guardia = corpoDistruggi.indexOf("if (!storage.isConfigured()) return;");
+  // ⚠️ Non `return` ma `throw`: uscire in silenzio lasciava il chiamante
+  // convinto di aver cancellato, ed e' il difetto di stanotte.
+  const guardia = corpoDistruggi.indexOf(
+    'if (!storage.isConfigured()) throw new SpazioNonHaCancellato("non-configurato");',
+  );
   const cancella = corpoDistruggi.indexOf("DELETE FROM \"immagine_generata\"");
   assert.ok(guardia > 0, "l'immagine generata cancella la riga anche senza magazzino");
   assert.ok(cancella > guardia, "la guardia arriva dopo la cancellazione della riga");
+});
+
+test("cancellare un'immagine generata NON puo' rispondere «fatto» a vuoto", () => {
+  // ⚠️ IL DIFETTO (10/8, secondo giro). `distruggi` usciva in silenzio quando
+  // lo spazio non era configurato, e `cancellaImmagineGenerata` aveva un
+  // `catch` che appiattiva tutto su `false`. Sommato al `delete()` del
+  // magazzino finto — che non fa niente e RIESCE — la rotta rispondeva
+  // `{ok: true}` mentre il file era ancora nel bucket e la riga pure.
+  const GEN = senzaCommenti(leggi("../src/lib/server/immagini-generate.ts"));
+  // Tre esiti, non due: «non e' tua» e «non ce l'ho fatta» sono cose diverse.
+  assert.match(GEN, /"fatto" \| "non-e-tua" \| "spazio-non-ha-cancellato"/,
+    "gli esiti sono tornati a essere due, e uno dei due mente");
+  assert.match(GEN, /throw new SpazioNonHaCancellato\("non-configurato"\)/,
+    "senza spazio configurato si esce ancora in silenzio");
+  assert.match(GEN, /throw new SpazioNonHaCancellato\("rifiutato"/,
+    "una cancellazione rifiutata dallo spazio non viene piu' segnalata");
+  // ⚠️ E il `catch` generico che inghiottiva tutto NON deve tornare: prendeva
+  // anche l'errore del database e lo raccontava come «non e' tua».
+  const f = GEN.slice(GEN.indexOf("export const cancellaImmagineGenerata"));
+  const corpo = f.slice(0, f.indexOf("\n};"));
+  assert.doesNotMatch(corpo, /catch \{/,
+    "e' tornato un catch cieco: inghiotte anche i guasti veri");
+  assert.match(corpo, /errore instanceof SpazioNonHaCancellato/);
+
+  // E la rotta deve dare tre risposte diverse, non due.
+  const AI = leggi("../src/app/api/[[...route]]/ai.ts");
+  const r = AI.indexOf("cancellaImmagineGenerata(String(userId)");
+  assert.ok(r > 0, "la rotta non chiama piu' la cancellazione");
+  const pezzo = AI.slice(r, r + 900);
+  assert.match(pezzo, /404/);
+  assert.match(pezzo, /503/, "un fallimento dello spazio non ha piu' un suo stato");
+  assert.doesNotMatch(pezzo, /ok: fatto/,
+    "la rotta e' tornata a rispondere con un booleano che non distingue niente");
 });
 
 test("il contatore muto NON diventa un bollino verde nella sonda", () => {
