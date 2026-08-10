@@ -126,10 +126,30 @@ try {
   // errore di caricamento — l'elenco dei rifiuti sarebbe vuoto e la prova
   // verde. E' il difetto che questa prova esiste per prendere, ricreato
   // dentro la prova stessa.
+  //
+  // ⚠️ LE RIUSCITE SI CONTANO SOLO FRA LE ROTTE CHE NON HANNO BISOGNO DEL
+  // DATABASE, e l'elenco e' **misurato**, non dedotto. In CI `DATABASE_URL` non
+  // esiste; riprodotta qui quella condizione (9/8, togliendo il file di
+  // ambiente) le risposte sono state:
+  //     /api/health 200 · /api/images 200 · /api/roadmap 200 ·
+  //     /api/social/explore 200 · /api/analytics/events 503
+  // Le prime due rispondono senza database **per costruzione**: `health` lo
+  // dichiara (torna `impronta: null`) e `images` ripiega sulla galleria libera.
+  // Le altre due oggi degradano a 200, ma sono letture DAL database: contarle
+  // vorrebbe dire appoggiare questo controllo a una cosa che in CI non c'e' —
+  // e il giorno che smettessero di degradare, il controllo diventerebbe rosso
+  // per un motivo che non c'entra niente con quello che sorveglia.
+  //
+  // La prima stesura chiedeva «almeno due riuscite» senza guardare quali: era
+  // verde per caso, non per costruzione. Marco l'ha chiesto prima di chiudere.
+  const SENZA_DATABASE = ["/api/health", "/api/images"];
   const riuscite = chiamate.filter((c) => c.stato >= 200 && c.stato < 300);
+  const riusciteSicure = riuscite.filter((c) =>
+    SENZA_DATABASE.some((p) => c.url.startsWith(p)),
+  );
   check(
-    chiamate.length >= 5 && riuscite.length >= 2,
-    `le pagine hanno davvero chiamato le nostre API (${chiamate.length} chiamate, ${riuscite.length} riuscite)`,
+    chiamate.length >= 5 && riusciteSicure.length >= 1,
+    `le pagine hanno davvero chiamato le nostre API (${chiamate.length} chiamate, ${riuscite.length} riuscite, di cui ${riusciteSicure.length} da rotte che non usano il database: ${[...new Set(riusciteSicure.map((c) => c.url))].join(", ") || "nessuna"})`,
   );
 
   // ── IL CANCELLO ─────────────────────────────────────────────────────────

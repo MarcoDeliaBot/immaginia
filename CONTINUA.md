@@ -24,7 +24,7 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 10 agosto 2026 (settimo blocco) - Marco ha riletto tutto, e aveva ragione su cinque punti
+## 10 agosto 2026 (ottavo blocco) - Marco ha riletto tutto, e aveva ragione su cinque punti
 
 Marco ha verificato per conto suo repository, commit e controlli automatici, e
 ha rimandato indietro il lavoro con cinque richieste. **Tutte e cinque fondate.**
@@ -129,6 +129,50 @@ pipeline Quality sul commit finale, il cui esito è scritto qui sotto.
 
 ⚠️ **La scansione del bucket di produzione resta un controllo separato**: R2 non
 è verificato finché Marco non manda i numeri del pannello.
+## 10 agosto 2026 (settimo blocco) - il controllo positivo del cancello era verde per caso, non per costruzione
+
+Marco, prima di dichiarare finito il cancello sulle rotte pubbliche: «*la prova
+che `smoke-demo-senza-account` funzioni correttamente anche nelle condizioni
+reali della CI, dove hai verificato che manca `DATABASE_URL`. Dimmi quali sono
+le due chiamate positive che lo rendono significativo, oppure correggi il
+controllo se dipende involontariamente dal database*».
+
+### La domanda era giusta, e la risposta l'ho dovuta misurare
+
+Il controllo positivo chiedeva «almeno **due** chiamate riuscite», senza
+guardare quali. Ho riprodotto le condizioni della CI togliendo il file di
+ambiente — server con `impronta: null`, cioè nessun database — e le risposte
+sono state:
+
+```
+/api/health 200 · /api/images 200 · /api/roadmap 200 ·
+/api/social/explore 200 · /api/analytics/events 503
+```
+
+⚠️ **Quattro riuscite, ma solo due lo sono per costruzione**: `health` risponde
+senza database e lo dichiara (`impronta: null`), e `images` ripiega sulla
+galleria libera. `roadmap` e `social/explore` sono **letture dal database** che
+oggi degradano a 200 — e domani potrebbero non farlo.
+
+Quindi il controllo era **verde per caso**: se quelle due smettessero di
+degradare, sarebbe diventato rosso per un motivo che non c'entra niente con
+quello che sorveglia. Adesso le riuscite si contano **solo fra le rotte che non
+hanno bisogno del database**, l'elenco è scritto nel file con la misura accanto,
+e il messaggio dice quali sono state: *«13 chiamate, 4 riuscite, di cui 2 da
+rotte che non usano il database: /api/images, /api/health»*.
+
+### ⚠️ E un rosso che NON è un rosso, che vale la pena saper leggere
+
+Nella stessa corsa senza database la voce `/api/preferenze/` è risultata
+fallita. **Non è un difetto**: quella rotta è di un'altra sessione e in questa
+cartella di lavoro — quarantotto commit indietro — `preferenze.ts` **non esiste
+ancora**, mentre su `origin` c'è. In CI, sull'albero vero, quella riga è verde.
+È la stessa trappola di ieri sera: un rosso letto da un albero vecchio parla di
+un altro programma.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 10 agosto 2026 (sesto blocco) - preparare il Pro con le vendite spente
 
 *(Marco, dopo il verdetto «non siamo pronti»: «procedi autonomamente», con otto
