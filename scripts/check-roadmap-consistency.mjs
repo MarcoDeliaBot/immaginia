@@ -2505,6 +2505,15 @@ check(
     (soloCodice(read("src/lib/indirizzo-app.ts")).match(/new URL\(/g) ?? []).length >= 1,
   "gli indirizzi di ritorno della cassa sono assoluti, verificati, e non dipendono da come e' scritta una variabile",
 );
+// ⚠️ E I METODI DI PAGAMENTO NON SI ELENCANO NEL CODICE. Secondo blocco trovato
+// al collaudo del 10/8: `payment_method_types: ["card", "paypal"]` con PayPal
+// non abilitato sull'account faceva cadere l'INTERA sessione — non «un metodo
+// in meno», proprio nessun pagamento, nemmeno con la carta. Omesso il campo,
+// Stripe usa quelli davvero attivi sul cruscotto.
+check(
+  !/^\s*payment_method_types:/m.test(soloCodice(abbonamenti)),
+  "i metodi di pagamento li decide il cruscotto Stripe, non un elenco cablato",
+);
 // La schermata esiste, e il pulsante dice che si paga: e' una formula di legge,
 // non una scelta di copywriting.
 {

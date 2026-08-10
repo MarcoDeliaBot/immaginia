@@ -384,7 +384,20 @@ const app = new Hono()
       // l'unico posto in cui lo sappiamo con certezza.
       success_url: `${indirizzoApp()}/dashboard?success=1&piano=${piano}`,
       cancel_url: `${indirizzoApp()}/dashboard?canceled=1`,
-      payment_method_types: ["card", "paypal"],
+      // ── ⚠️ I METODI DI PAGAMENTO NON SI ELENCANO QUI (10/8) ───────────────
+      // C'era `payment_method_types: ["card", "paypal"]`, e al primo collaudo
+      // live ha fatto cadere **l'intera sessione**: «The payment method type
+      // provided: paypal is invalid. Please ensure the provided type is
+      // activated in your dashboard». PayPal non è attivo sull'account, e un
+      // elenco scritto a mano che nomina un metodo spento non offre un metodo
+      // in meno — impedisce il pagamento **del tutto**, anche con la carta.
+      //
+      // Omettendo il campo, Stripe usa i metodi **davvero abilitati**
+      // sull'account: oggi la carta, e PayPal comparirà da solo il giorno in
+      // cui Marco lo accende, senza toccare il codice. Un elenco cablato è una
+      // seconda verità accanto a quella del cruscotto, e le due divergono al
+      // primo cambiamento — che qui vuol dire una cassa che non si apre.
+
       mode: "subscription",
       // ── ⚠️ ANCHE LA PAGINA DI STRIPE PARLA LA SUA LINGUA (9/8) ────────────
       // Senza, il cliente passa da una schermata d'ordine nella sua lingua a
@@ -432,8 +445,14 @@ const app = new Hono()
       });
     } catch (e) {
       const dettaglio = e instanceof Error ? e.message : String(e);
-      const codice =
-        e && typeof e === "object" && "code" in e ? String((e as { code?: unknown }).code) : null;
+      // ⚠️ `code` su un errore di Stripe spesso **c'è ma è vuoto**: la prima
+      // stesura stampava la stringa «undefined», che è peggio di niente perché
+      // sembra un valore. Si ripiega sul `type`, che c'è sempre.
+      const campo = (k: string) =>
+        e && typeof e === "object" && (e as Record<string, unknown>)[k] != null
+          ? String((e as Record<string, unknown>)[k])
+          : null;
+      const codice = campo("code") ?? campo("type");
       console.error("[stripe] sessione NON creata:", piano, periodicita, codice, dettaglio);
       return c.json(
         {
