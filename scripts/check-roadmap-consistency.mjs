@@ -2465,11 +2465,33 @@ check(
 // ⚠️ E il consenso si SCRIVE prima di aprire Stripe, senza un `try` che lascia
 // passare: aprire una cassa senza aver registrato il consenso vuol dire
 // incassare da un contratto a cui il consumatore non e' vincolato.
+// ⚠️ E si guarda il COMPORTAMENTO, non la sintassi. La prima stesura pretendeva
+// che non ci fosse nessun `try` intorno alla scrittura; il 10/8 ne e' arrivato
+// uno che **non lascia passare** — registra il guasto e risponde 503, cosi' la
+// causa si legge invece di uscire come «internal». Un cancello che vieta una
+// parola chiave invece di un esito boccia anche il codice che fa la cosa
+// giusta, e allora lo si toglie: e' cosi' che i cancelli muoiono.
 check(
-  /const consensoId = await scriviConsenso\(\{/.test(abbonamenti) &&
+  /consensoId = await scriviConsenso\(\{/.test(abbonamenti) &&
     abbonamenti.indexOf("scriviConsenso") <
-      abbonamenti.indexOf("stripe.checkout.sessions.create"),
-  "il consenso si scrive PRIMA di creare la sessione di pagamento",
+      abbonamenti.indexOf("stripe.checkout.sessions.create") &&
+    /error: "consenso-non-scritto"/.test(abbonamenti) &&
+    // Il ramo di guasto RITORNA: non prosegue verso la cassa.
+    /consenso NON scritto[\s\S]{0,120}return c\.json\(/.test(abbonamenti),
+  "il consenso si scrive PRIMA della sessione, e se non si scrive la cassa non si apre",
+);
+// ⚠️ E UNA CASSA CHE NON SI APRE DEVE DIRE PERCHE'. Al primo collaudo vero
+// (10/8) la creazione della sessione e' fallita e la risposta e' stata
+// `{"error":"internal"}`: il gestore globale inghiotte il messaggio di
+// proposito, e la causa restava solo nei registri del fornitore. Su una cassa
+// e' il peggior posto dove nasconderla — chi paga vede un errore muto, e noi lo
+// scopriamo se qualcuno ce lo scrive. Stripe la causa la dice sempre.
+// ⚠️ Questo cancello e' nato collaudando gli altri: sostituendo il nome
+// dell'errore con «internal» restava tutto verde, perche' nessuno guardava qui.
+check(
+  /error: "checkout-non-aperto"/.test(abbonamenti) &&
+    /\[stripe\] sessione NON creata/.test(abbonamenti),
+  "una cassa che non si apre dice perche', invece di uscire come «internal»",
 );
 // La schermata esiste, e il pulsante dice che si paga: e' una formula di legge,
 // non una scelta di copywriting.

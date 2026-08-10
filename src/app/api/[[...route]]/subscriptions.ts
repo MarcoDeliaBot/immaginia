@@ -313,16 +313,32 @@ const app = new Hono()
     // Quindi qui NON c'e' un `try` che lascia passare: se la scrittura fallisce,
     // il checkout fallisce con lei. E' il verso opposto a quello dei premi, e la
     // ragione e' che il baratto e' opposto.
-    const consensoId = await scriviConsenso({
-      userId: auth.token.id,
-      piano,
-      periodicita,
-      fase,
-      prezzoCentesimi: prezzo.centesimi,
-      obbligoDiPagare: true,
-      attivazioneImmediata,
-      lingua,
-    });
+    // ⚠️ Il `try` NON lascia passare: rilancia con un nome. Serve solo a
+    // distinguere «il consenso non si è scritto» da «Stripe ha rifiutato», che
+    // fino al 10/8 uscivano tutti e due come `internal` — cioè come niente.
+    let consensoId: string;
+    try {
+      consensoId = await scriviConsenso({
+        userId: auth.token.id,
+        piano,
+        periodicita,
+        fase,
+        prezzoCentesimi: prezzo.centesimi,
+        obbligoDiPagare: true,
+        attivazioneImmediata,
+        lingua,
+      });
+    } catch (e) {
+      const dettaglio = e instanceof Error ? e.message : String(e);
+      console.error("[ordine] consenso NON scritto:", auth.token.id, dettaglio);
+      return c.json(
+        {
+          error: "consenso-non-scritto",
+          ...(permesso.modo === "collaudo" ? { dettaglio: dettaglio.slice(0, 300) } : {}),
+        },
+        503,
+      );
+    }
 
     const nostriDati = {
       userId: auth.token.id,
@@ -336,7 +352,22 @@ const app = new Hono()
       ...(mesiPremio > 0 ? { mesiPremio: String(mesiPremio) } : {}),
     };
 
-    const session = await stripe.checkout.sessions.create({
+    // ── ⚠️ UN PAGAMENTO CHE NON SI APRE DEVE DIRE PERCHÉ (10/8) ──────────────
+    // Al primo collaudo vero questa chiamata è fallita e il cliente — cioè io,
+    // in prova — ha ricevuto `{"error":"internal"}`: il gestore globale degli
+    // errori inghiotte il messaggio di proposito (può contenere pezzi della
+    // stringa di connessione), e la causa restava solo nei registri di Vercel.
+    // Su una cassa è il peggior posto dove nasconderla: chi paga vede un errore
+    // muto, e noi lo scopriamo se e quando qualcuno ce lo scrive.
+    //
+    // Stripe, quando rifiuta, dice **sempre** la causa esatta — un metodo di
+    // pagamento non abilitato, un prezzo di un altro account, un campo in
+    // conflitto. Quel messaggio finisce nei registri **sempre**, e nella
+    // risposta **solo in collaudo**: al pubblico non si mostrano i dettagli
+    // interni di un fornitore.
+    let session: Stripe.Checkout.Session;
+    try {
+      session = await stripe.checkout.sessions.create({
       // ── ⚠️ SI TORNA IN DASHBOARD, NON ALLA RADICE (10/8) ──────────────────
       // La conferma a schermo **non si vedeva mai**, e il motivo era una riga
       // sola: la radice fa `if (session?.user) redirect("/dashboard")`, e un
@@ -397,7 +428,22 @@ const app = new Hono()
       // il prezzo è l'unico modo di leggere `tax_behavior` — cioè se l'IVA è
       // dentro il prezzo — senza una seconda chiamata a Stripe.
       expand: ["line_items.data.price.product"],
-    });
+      });
+    } catch (e) {
+      const dettaglio = e instanceof Error ? e.message : String(e);
+      const codice =
+        e && typeof e === "object" && "code" in e ? String((e as { code?: unknown }).code) : null;
+      console.error("[stripe] sessione NON creata:", piano, periodicita, codice, dettaglio);
+      return c.json(
+        {
+          error: "checkout-non-aperto",
+          ...(permesso.modo === "collaudo"
+            ? { codice, dettaglio: dettaglio.slice(0, 400) }
+            : {}),
+        },
+        502,
+      );
+    }
 
     await legaConsensoAllaSessione(consensoId, session.id);
 
