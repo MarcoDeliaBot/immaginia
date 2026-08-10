@@ -292,11 +292,11 @@ export type ModalitaVendite = "spente" | "collaudo" | "aperte";
  * (`lib/dati-strutturati.ts`), e girarla in anticipo vuol dire far indicizzare
  * «0 €» mentre la cassa ne chiede 5,90.
  */
-// ⚠️ **COLLAUDO — 10/8, autorizzato da Marco per il tempo di una prova.**
-// «Non autorizzo ancora l'apertura pubblica del Pro: autorizzo il collaudo live
-// controllato.» Il pubblico non se ne accorge (vedi `venditeAlPubblico`), e la
-// cassa si apre al solo superuser. **Si torna a `spente` finita la prova.**
-export const MODALITA_VENDITE: ModalitaVendite = "collaudo";
+// ⛔ **SPENTE.** Il collaudo live del 10/8 è finito: due sessioni Pro create e
+// verificate fino alla pagina di Stripe, nessun pagamento confermato, e la
+// modalità è tornata qui — come Marco aveva chiesto. L'apertura pubblica del
+// Pro richiede una **sua autorizzazione esplicita e separata**.
+export const MODALITA_VENDITE: ModalitaVendite = "spente";
 
 /**
  * Che cosa vede **il pubblico**.

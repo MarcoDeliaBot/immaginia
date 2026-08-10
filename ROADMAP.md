@@ -13012,6 +13012,13 @@ esattamente quello che vede a vendite spente, e la cassa si apre al solo
 **superuser**, verificato leggendo il ruolo **dal database** (mai da un
 parametro, un'intestazione o un campo del corpo; e la chiave di servizio, qui,
 non apre). ⛔ L'Ultra resta escluso in ogni modalità.
+⚠️ **Il collaudo live del 10/8 ha trovato due blocchi che fermavano tutto, e
+nessun cliente avrebbe potuto pagare**: gli indirizzi di ritorno erano relativi
+(Stripe rifiutava la sessione) e `payment_method_types` elencava PayPal, che
+sull'account non è abilitato — bastava quello a impedire il pagamento anche con
+la carta. Corretti tutti e due, e due sessioni Pro (mensile 5,90 € · annuale
+59 €, IVA inclusa, campo del codice promozionale, fascia «primi 500») sono
+state create e verificate **fino alla pagina di Stripe, senza confermare**.
 ⛔ **`PIANI_A_PAGAMENTO_ATTIVI` è `false`**: nessuno può comprare.
 
 ### Editor e strumenti

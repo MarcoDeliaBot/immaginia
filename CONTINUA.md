@@ -109,6 +109,66 @@ tutte e due. Un secondo cancello pretende che nella cassa stia **prima** di
 ogni scrittura: un rifiuto tardivo lascia in giro un coupon, una riga di
 consenso o un cliente Stripe di un ordine mai nato.
 
+### 6. Il collaudo live, e ha trovato DUE blocchi che fermavano tutto
+
+⚠️ **Nessun cliente avrebbe potuto pagare. Nessuno, in nessun modo.** Le due
+cause erano indipendenti e stavano tutte e due sull'unica riga di codice che
+non era mai stata eseguita — la creazione della sessione di pagamento.
+
+**Primo: gli indirizzi di ritorno erano relativi.** `success_url` e
+`cancel_url` erano composti con `${process.env.NEXT_PUBLIC_APP_URL}` **senza
+ripiego**, e in produzione quella variabile non da' un indirizzo assoluto.
+Stripe: «Invalid URL: An explicit scheme (such as https) must be provided».
+La parte istruttiva: nel progetto quella variabile e' letta in ventitre' punti,
+e **venti** hanno un ripiego. Le uniche tre senza erano quelle della cassa. Il
+difetto non era una variabile mancante: era una lettura scritta in modo diverso
+dalle altre, proprio dove nessuno passava mai.
+
+**Secondo: un metodo di pagamento spento non toglieva un metodo — toglieva il
+pagamento.** `payment_method_types: ["card", "paypal"]` con PayPal non
+abilitato sull'account faceva rifiutare a Stripe l'**intera** sessione, carta
+compresa. Adesso il campo non c'e': i metodi li decide il cruscotto, e PayPal
+comparira' da solo il giorno in cui Marco lo accende.
+
+⚠️ **E il primo tentativo non diceva niente.** La risposta era
+`{"error":"internal"}`: il gestore globale inghiotte i messaggi di proposito
+(possono contenere pezzi della stringa di connessione), e la causa restava solo
+nei registri del fornitore. Su una cassa e' il peggior posto dove nasconderla.
+Adesso il motivo finisce **sempre** nei registri e, in collaudo, anche nella
+risposta — ed e' cosi' che i due blocchi sono venuti fuori in due giri invece
+che a tentativi.
+
+**Le due sessioni, verificate.** Pro mensile e Pro annuale, create dall'account
+di Marco, aperte fino alla pagina di Stripe e **mai confermate**:
+
+| | mensile | annuale |
+|---|---|---|
+| prodotto | Immaginia Pro | Immaginia Pro |
+| totale | 590 centesimi (5,90 €) | 5.900 centesimi (59,00 €) |
+| ricorrenza | `month`, ogni 1 | `year`, ogni 1 |
+| IVA | `inclusive` | `inclusive` |
+| codice promozionale | campo presente | campo presente |
+| fase | `primi500` | `primi500` |
+
+Su tutte e due: valuta `eur`, lingua `it`, email giusta, metadata completi
+(piano, periodicita', fase, utente, consenso), ritorno a
+`/dashboard?success=1&piano=pro` e annullamento a `/dashboard?canceled=1`.
+La pagina di Stripe diceva «Abbonati a Immaginia Pro · 5,90 € al mese» e
+«59,00 € all'anno · 4,92 €/mese addebitati ogni anno».
+
+**I rifiuti, misurati sulla stessa revisione viva:** una richiesta anonima alla
+cassa riceve 401; `/acquista` a un anonimo dice «non disponibile»; `/prezzi`
+continua a dire «non ancora acquistabile»; e l'**Ultra riceve 403** anche
+dall'amministratore — che e' il controllo positivo del fatto che la guardia sta
+davvero rifiutando in produzione, non solo nelle prove.
+
+⚠️ **Quello che NON e' stato misurato in produzione**: il rifiuto a un account
+registrato ma non amministratore. Non ho un secondo account e non ne creo uno.
+Quel caso e' coperto dalle prove unitarie (tutte e quattro le figure, tutte e
+tre le modalita') e dallo stesso ramo di codice che produce il 403 dell'Ultra.
+
+⛔ **Finito il collaudo la modalita' e' tornata a `spente`.**
+
 ### 5. Le prove, e due cancelli che non provavano niente
 
 17 prove unitarie sulla regola pura — tre modalita' x quattro tipi di persona x
