@@ -35,7 +35,12 @@ export const GRUPPI_SUITE = {
 
   // `core` sono le diciannove prove recuperate il 27/7 più i video; `product` e
   // `a11y` sono corte e le stanno dietro senza allungare il gruppo.
-  core: ["test:e2e:core", "test:e2e:product", "test:e2e:a11y"],
+  // ⚠️ `contrasto` sta QUI, accanto ad `a11y`, per due motivi. Il primo è la
+  // durata: **sei secondi** misurati, cioè non sposta il gruppo più lento, che
+  // è quello che decide il tempo di tutta la CI. Il secondo è la parentela —
+  // guarda le stesse pagine di `a11y` e copre i punti ciechi del suo audit, e
+  // quando una delle due diventa rossa si va a leggere anche l'altra.
+  core: ["test:e2e:core", "test:e2e:product", "test:e2e:a11y", "test:e2e:contrasto"],
 
   // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale
   // un minuto). Con le due pagine che gli stanno vicine.
