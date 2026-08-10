@@ -1,0 +1,150 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// i18n-controlla — le tre misure che una rilettura NON fa (10/8)
+//
+// ── PERCHE' ESISTE ──
+// Tradurre 30 dizionari a mano produce difetti che nessuno vede rileggendo,
+// perche' a vedersi sono giusti. Questi tre li hanno trovati davvero, il 10/8:
+//
+//  1. ALFABETO — due omografe cirilliche entrate in lingue latine: «Maketе
+//     proizvoda» in croato e «Žemas suliеjа» in lituano. Sullo schermo sono
+//     identiche a una «e» e a una «a»; per il carattere non lo sono, e la
+//     ricerca dell'utente non le trova. Le avevo scritte io, e me ne sono
+//     accorto solo perche' questa sonda gira dopo ogni lingua.
+//
+//  2. INGLESE DI RIPIEGO CHE NON COMBACIA PIU' — `bg.photo.editing` era in
+//     inglese in 25 lingue, ma la frase inglese era stata ACCORCIATA dopo, in
+//     `en-editor.ts`. Una misura che confronta con l'inglese di oggi le
+//     contava come tradotte: erano inglesi e invisibili. Qui si trovano da un
+//     altro lato — un valore identico in dieci lingue o piu' non e' una
+//     traduzione, e' una copia.
+//
+//  3. SEGNAPOSTO — `{n}`, `{query}`, `{current}` persi in traduzione. Non si
+//     vede leggendo il file, si vede all'utente come «{n} progetti».
+//     ⚠️ I `{{doppi}}` NON sono segnaposto: sono il testo di esempio che
+//     l'utente scrive nel disegno (`bulk.step1.hint`), e VANNO tradotti.
+//
+// ── OGNI SONDA PORTA UN CONTROLLO POSITIVO ──
+// «Zero segnalazioni» e' una buona notizia solo se la sonda sa segnalare. Ogni
+// blocco finisce provando un caso finto che DEVE vedere: se non lo vede, esce
+// rosso dicendo che la rotta e' la sonda, non il dizionario.
+//
+// ── NON E' UN CANCELLO DELLA CI ──
+// Sta fuori da `npm run check` di proposito: il punto 2 e' un indizio, non una
+// prova (i nomi propri e i prestiti veri cadono nella stessa rete), e un
+// cancello che segnala il giusto e lo sbagliato insieme si impara a ignorare.
+// Si lancia a mano quando si lavora sui dizionari:
+//     node scripts/i18n-controlla.mjs
+// `I18N_DIR` permette di puntarlo a una COPIA dei dizionari — per esempio
+// quelli estratti da `origin/main` mentre un'altra sessione tiene occupata la
+// cartella di lavoro.
+// ─────────────────────────────────────────────────────────────────────────────
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const DIR =
+  process.env.I18N_DIR ?? join(dirname(fileURLToPath(import.meta.url)), "..", "src", "lib", "i18n");
+const RIGA = /^ {2}("(?:[^"\\]|\\.)*")\s*:\s*("(?:[^"\\]|\\.)*")\s*,\s*\r?$/;
+
+/** Legge un dizionario e torna chiave → valore. */
+const leggi = (file) => {
+  const m = new Map();
+  for (const r of readFileSync(join(DIR, file), "utf8").split("\n")) {
+    const x = RIGA.exec(r);
+    if (x) m.set(JSON.parse(x[1]), JSON.parse(x[2]));
+  }
+  return m;
+};
+
+const EN = new Map();
+for (const f of readdirSync(DIR).filter((f) => f === "en.ts" || /^en-.*\.ts$/.test(f)))
+  for (const [k, v] of leggi(f)) EN.set(k, v);
+
+const LINGUE = readdirSync(DIR)
+  .filter((f) => /^[a-z]{2}\.ts$/.test(f) && f !== "en.ts")
+  .map((f) => f.replace(".ts", ""));
+const DIZ = new Map(LINGUE.map((l) => [l, leggi(`${l}.ts`)]));
+
+let rotte = 0;
+const controllo = (nome, visto) => {
+  console.log(`   controllo positivo: ${visto ? "SI" : "NO — LA SONDA E' ROTTA"} (${nome})`);
+  if (!visto) rotte++;
+};
+
+// ── 1. alfabeto ──────────────────────────────────────────────────────────────
+// Chi scrive in cirillico, in greco o in nessuno dei due: un carattere fuori
+// dal proprio alfabeto e' quasi sempre un'omografa entrata per sbaglio.
+const CIRILLICO = /[Ѐ-ӿ]/;
+const GRECO = /[Ͱ-Ͽ]/;
+const ALTRO = /[　-鿿؀-ۿ֐-׿]/;
+const IN_CIRILLICO = new Set(["be", "bg", "ru", "uk"]);
+
+console.log("— 1) alfabeto —");
+let alfabeto = 0;
+const fuoriAlfabeto = (lang, v) =>
+  ALTRO.test(v) ||
+  (CIRILLICO.test(v) && !IN_CIRILLICO.has(lang)) ||
+  (GRECO.test(v) && lang !== "el");
+for (const [lang, d] of DIZ)
+  for (const [k, v] of d)
+    if (fuoriAlfabeto(lang, v)) {
+      console.log(`   ${lang} · ${k} · «${v}»`);
+      alfabeto++;
+    }
+console.log(`   ${alfabeto} righe segnalate`);
+controllo("una «е» cirillica dentro una parola croata", fuoriAlfabeto("hr", "Makete".replace("e", "е")));
+
+// ── 2. inglese di ripiego che non combacia piu' ──────────────────────────────
+const SOGLIA = 10;
+console.log("\n— 2) inglese di ripiego rimasto indietro —");
+const quante = (k, v) => {
+  let n = 0;
+  for (const d of DIZ.values()) if (d.get(k) === v) n++;
+  return n;
+};
+const sospette = new Map();
+for (const d of DIZ.values())
+  for (const [k, v] of d) {
+    const en = EN.get(k);
+    if (en === undefined || v === en || sospette.has(k)) continue;
+    if (quante(k, v) >= SOGLIA) sospette.set(k, v);
+  }
+for (const [k, v] of sospette)
+  console.log(`   ${k} · in ${quante(k, v)} lingue «${v}» · inglese di oggi «${EN.get(k)}»`);
+console.log(`   ${sospette.size} chiavi sospette (nomi propri e prestiti veri cadono qui dentro: si legge, non si corregge alla cieca)`);
+{
+  const finta = "__prova__";
+  for (const d of DIZ.values()) d.set(finta, "copiato ovunque");
+  EN.set(finta, "inglese cambiato dopo");
+  controllo("una frase copiata in tutte le lingue e cambiata in inglese", quante(finta, "copiato ovunque") >= SOGLIA);
+  for (const d of DIZ.values()) d.delete(finta);
+  EN.delete(finta);
+}
+
+// ── 3. segnaposto ────────────────────────────────────────────────────────────
+const segnaposti = (s) =>
+  (s.replace(/\{\{[^{}]*\}\}/g, "").match(/\{[a-zA-Z][a-zA-Z0-9_]*\}/g) ?? []).sort().join(",");
+
+console.log("\n— 3) segnaposto e valori vuoti —");
+let persi = 0;
+for (const [lang, d] of DIZ)
+  for (const [k, v] of d) {
+    if (!v.trim()) {
+      console.log(`   ${lang} · ${k} · VUOTO`);
+      persi++;
+      continue;
+    }
+    const en = EN.get(k);
+    if (en !== undefined && segnaposti(en) !== segnaposti(v)) {
+      console.log(`   ${lang} · ${k} · inglese «${segnaposti(en) || "nessuno"}» ≠ traduzione «${segnaposti(v) || "nessuno"}»`);
+      persi++;
+    }
+  }
+console.log(`   ${persi} righe segnalate`);
+controllo("un «{n}» perso in traduzione", segnaposti("{n} progetti") !== segnaposti("progetti"));
+
+// ── esito ────────────────────────────────────────────────────────────────────
+console.log(
+  `\n${alfabeto + persi} difetti · ${sospette.size} sospetti da leggere · ${rotte} sonde rotte`,
+);
+if (rotte || alfabeto || persi) process.exit(1);
