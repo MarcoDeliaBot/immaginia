@@ -28,6 +28,9 @@
 > contenitore da 1.120px appartiene alla sezione intera, titolo e griglia hanno
 > **0px di scarto** e le schede hanno spazio interno esplicito anche sul
 > telefono. Una prova nel browser misura posizione e padding renderizzati.
+> La corsa completa ha inoltre impedito che il redesign cancellasse il percorso
+> SEO: **Home / Prezzi** e il relativo `BreadcrumbList` sono di nuovo la stessa
+> fonte, in forma centrata e compatta.
 >
 > **La voce attiva della navigazione si SENTE, non solo si vede — 5 agosto
 > 2026.** Senza numero di release. La sezione corrente era marcata unicamente da

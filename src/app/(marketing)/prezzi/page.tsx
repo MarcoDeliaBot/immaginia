@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { Briciole } from "@/components/briciole";
 import { JsonLd } from "@/components/json-ld";
 import { EventoPagina } from "@/features/marketing/evento-pagina";
 import { EVENTI } from "@/features/marketing/pixel";
@@ -246,6 +247,7 @@ export default async function PrezziPage({
         {/* ── APERTURA ───────────────────────────────────────────────────── */}
         <section className="sec pz-hero">
           <div className="container">
+            <Briciole percorso="/prezzi" className="pz-briciole" />
             <EventoPagina evento={EVENTI.prezzi} />
 
             {/* ⚠️ IL TITOLO DEL CONCEPT NON ENTRA, NÉ COME `h1` NÉ COME

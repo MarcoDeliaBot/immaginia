@@ -892,3 +892,18 @@
   .pz-finale-azioni { width: 100%; }
   .pz-finale-azioni .btn { width: 100%; }
 }
+
+/* La scala visibile e il BreadcrumbList arrivano dallo stesso componente.
+   Nel redesign era stata tolta per guadagnare spazio, lasciando pero' Google
+   senza percorso. Centrata e compatta occupa 29px complessivi: resta leggibile
+   e non riapre il vuoto che la nuova apertura aveva eliminato. */
+.pz-hero .pz-briciole {
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+@media (max-width: 620px) {
+  .pz-hero .pz-briciole { margin-bottom: 10px; font-size: 13px; }
+}

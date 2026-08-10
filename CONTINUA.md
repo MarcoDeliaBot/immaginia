@@ -44,6 +44,15 @@ misure, nessuno sforamento mobile. La prova permanente dentro
 `smoke-prezzi-invito.mjs` legge posizione e padding renderizzati: non puo'
 tornare verde soltanto perche' le classi hanno il nome giusto.
 
+La corsa completa ha poi trovato una regressione distinta del redesign:
+togliendo la briciola visibile dall'apertura era sparito anche il
+`BreadcrumbList` costruito dallo stesso componente. L'audit SEO ha bocciato
+entrambe le meta' — percorso assente per Google e percorso dichiarato ma non
+visibile. **Home / Prezzi** e' quindi tornato, centrato a 13,5px (13 sul
+telefono) e con 14px di margine: 29px complessivi che non riaprono la vecchia
+voragine sopra i prezzi. Prodotto e dati strutturati tornano a nascere dalla
+stessa fonte.
+
 ## 10 agosto 2026 (sedicesimo blocco) - la cassa si apre dal server, non dalla grafica
 
 *(Marco: «non autorizzo ancora l'apertura pubblica del Pro: autorizzo il
