@@ -96,7 +96,19 @@ export default async function RootLayout({
   return (
     <SessionProvider session={session}>
       <html lang={documentLang} dir={documentDir}>
-        <body>
+        {/* ── ⚠️ «C'È UNA SESSIONE?» SCRITTO NEL DOM, E NON È UN VEZZO (9/8) ──
+            L'editor deve sapere se chi lo apre ha un account: senza, chiamava
+            `/api/preferenze/barra-editor` anche su `/demo` — 401 all'apertura e
+            una scrittura a ogni clic verso un account che non esiste.
+            La via ovvia era `useSession()` dentro il gancio della barra, ed è
+            stata scritta e poi **tolta**: `use-rail-prefs.ts` è l'unico file
+            dell'editor che tocchi `next-auth/react`, e importarlo lì porta la
+            libreria dentro il pacchetto dell'editor — misurato, **+213 byte
+            compressi**, che sfondavano il tetto. Il tetto non si alza.
+            Qui il dato c'è già (`await auth()` due righe sopra), costa un
+            attributo, e si legge in modo **sincrono** — che è anche ciò che
+            serve al gancio, fatto apposta per non far lampeggiare la barra. */}
+        <body data-auth={session ? "1" : "0"}>
           {/* PRIMA DI TUTTO IL RESTO, e nel layout RADICE: un sito di prova che
               si riconosce solo in alcune pagine non si riconosce. Rende `null`
               in produzione, quindi sul sito vero non arriva niente al browser. */}

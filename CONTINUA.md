@@ -24,6 +24,81 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (quinto blocco) - la barra scriveva verso un account che non c'era
+
+*(Nato da un rosso su `main`. Non e' una richiesta di Marco: e' la coda del
+lavoro di ieri, trovata da una sonda dell'altra sessione.)*
+
+### Il difetto, e chi l'ha trovato
+
+`smoke-demo-senza-account.mjs` — la sonda nuova dell'altra sessione, che passa
+sulle pagine pubbliche e segnala ogni chiamata rifiutata — ha bocciato
+`/api/preferenze/barra-editor → 401`. Quella rotta l'ho scritta io ieri.
+
+Su `/demo`, l'unica superficie dell'editor **senza sessione**, il gancio della
+barra chiedeva le preferenze dell'account a ogni apertura e ne **scriveva** una
+a ogni clic su una voce. Falliva sempre, e nessuno se ne accorgeva: il
+fallimento e' ignorato apposta e la barra funziona lo stesso da `localStorage`.
+
+⚠️ E la prova che avevo scritto ieri, `smoke-barra-account.mjs`, verificava la
+scrittura **proprio su `/demo`**: passava solo perche' il codice chiamava
+l'account comunque. Stavo provando un comportamento che non deve esistere — la
+forma peggiore di prova verde, quella che descrive il difetto e lo difende.
+
+### La correzione, e le tre strade scartate misurandole
+
+**Non si scrive mai verso un account che non c'e'.** La lettura invece resta, ed
+e' **dichiarata** in `RIFIUTI_PREVISTI` accanto a `/api/subscriptions/current` e
+`/api/brand`, che hanno la stessa forma. La differenza non e' di gusto: una
+lettura che degrada a «nessuna preferenza» costa una risposta a vuoto per
+apertura; una scrittura verso un account inesistente partirebbe **a ogni clic**.
+
+Come fa il gancio a sapere se c'e' una sessione: legge `data-auth` sul `body`,
+che il layout radice scrive da `await auth()`.
+
+⚠️ **Tre strade provate e buttate, tutte per misura, non per opinione.**
+ 1. **`useSession()` dentro il gancio** — la via ovvia. `use-rail-prefs.ts` e'
+    l'unico file dell'editor che tocchi `next-auth/react`, e importarlo li'
+    porta la libreria nel pacchetto dell'editor: **+213 byte compressi**, oltre
+    il tetto. Il tetto non si alza.
+ 2. **Una rotta-arnese `/dev/barra-account-preview`** con un `SessionProvider`
+    finto, per provare il giro completo. Scritta, e poi tolta: una rotta nuova
+    che importa un modulo dell'editor **ribilancia i chunk condivisi**, e sono
+    altri **204 byte compressi**. Il giro completo si prova adesso sull'editor
+    vero, in un contesto separato con `addInitScript` che mette l'attributo —
+    **lo stesso segnale del prodotto**, zero byte, e una prova migliore perche'
+    tocca la barra vera invece di un'impalcatura.
+ 3. **La guardia su tutte e due le chiamate** — 55 byte, e ne restavano solo
+    75 di margine: **507405 contro 507400**. Cinque byte. Tenendo la guardia
+    solo sulla scrittura: **507394**, e il tetto e' rimasto dov'era.
+
+### Il collaudo, nei due versi
+
+Il segnale nuovo puo' mentire in due modi, e li ho provati tutti e due
+ricostruendo ogni volta:
+ · `haUnAccount` sempre **falso** → la meta' «con account» diventa rossa (la
+   preferenza salvata non arriva piu' alla barra);
+ · sempre **vero** → diventa rossa la meta' «senza account» **e** la sonda
+   dell'altra sessione.
+Poi tolta la guardia sulla scrittura: rossa la riga che la sorveglia.
+
+### Due cose trovate di passaggio
+
+**Un test dell'altra sessione era rosso solo su Windows.** Il controllo positivo
+di `storage-riconciliazione.test.ts` si ancora con una barra-n a un file che qui
+e' CRLF: su GitHub il checkout e' in LF e la corsa restava verde, sulla macchina
+di chi lavora no. Adesso normalizza in lettura. ⚠️ E la prima stesura di questa
+correzione e' passata da un heredoc, che ha trasformato la barra-n in un a capo
+vero **dentro la regex**: file rotto e sostituzione «riuscita». Rifatta da
+script, con un assert **sul risultato** e non solo sulla ricerca.
+
+**`npm run check` mentiva sul proxy immagini.** Quattro 500 su
+`test:images-providers`: non era il codice, quella prova punta a `BASE_URL` che
+per difetto e' la porta 3000, e sulla 3000 c'era il server dell'altra sessione,
+che rispondeva 500 anche su `/prezzi`. Rifatta contro un server mio: 26/26.
+Con due sessioni sulla stessa macchina, quando cade una prova che non c'entra
+niente la prima domanda e' **a chi sta parlando**.
+
 ## 10 agosto 2026 (quarto blocco) - i quattro rilievi rimasti, e tre erano peggio di come li avevo scritti
 
 Marco: «fai i 4 rilievi rimasti». **Verificati tutti e quattro leggendo il

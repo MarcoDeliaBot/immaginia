@@ -58,6 +58,18 @@ const RIFIUTI_PREVISTI = [
     rotta: "/api/brand",
     perche: "il Brand Kit e' il TUO marchio: senza account non ne esiste uno.",
   },
+  {
+    rotta: "/api/preferenze/",
+    perche:
+      "la barra dell'editor segue l'account: senza account non c'e' niente da " +
+      "leggere, e la barra funziona lo stesso da `localStorage` — dove la " +
+      "scelta e' gia' salvata. ⚠️ Questo copre la LETTURA. La **scrittura** " +
+      "invece non parte affatto senza account, e la differenza e' di " +
+      "sostanza: una lettura a vuoto costa una risposta per apertura, una " +
+      "scrittura verso un account inesistente partirebbe a ogni clic su una " +
+      "voce della barra. La guardia sta in `use-rail-prefs.ts`, e questa " +
+      "sonda l'ha trovata mancante il 9/8 facendo diventare rosso `main`.",
+  },
 ];
 
 // ⚠️ I nomi qui sotto NON ricalcano il titolo delle pagine, e non e' pignoleria:

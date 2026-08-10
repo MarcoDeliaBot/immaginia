@@ -11,17 +11,34 @@ import { BASE_URL } from "./e2e-base.mjs";
 // `localStorage`, cioe' in quel browser su quel computer. Cambi macchina e la
 // barra torna com'era.
 //
-// ⚠️ QUESTA PROVA GUARDA LE DUE COSE CHE SI POSSONO ROMPERE, e sono opposte:
-//  1. che la scelta arrivi davvero all'account (una PUT parte, col corpo giusto);
-//  2. che la barra **NON LAMPEGGI**. La lettura dal browser e' sincrona apposta:
-//     se qualcuno la rendesse asincrona, a ogni apertura si vedrebbe per un
-//     istante la barra predefinita — su ogni computer, non solo sul primo. Qui
-//     si misura al PRIMO FOTOGRAMMA, prima che una risposta di rete possa
-//     arrivare, perche' e' l'unico momento in cui il difetto si vede.
+// ── ⚠️ RISCRITTA IL 9/8 SERA, E IL MOTIVO CONTA PIU' DELLA RISCRITTURA ──
+// La prima stesura provava la scrittura verso l'account su `/demo`, che e'
+// l'unica superficie dell'editor **senza sessione**. Passava perche' il codice
+// chiamava l'account comunque: la lettura tornava 401 e la scrittura partiva a
+// ogni clic verso un account che non esiste. L'ha trovato
+// `smoke-demo-senza-account.mjs` — la sonda che passa sulle pagine pubbliche e
+// segnala le chiamate rifiutate — e ha fatto diventare rosso `main`.
 //
-// ⚠️ E la terza: chi NON ha un account non deve accorgersi di niente. La
-// richiesta risponde 401 e si ignora — l'editor di `/demo` e' l'unica
-// superficie senza account, ed e' quella che questa prova usa.
+// Quindi stavo **provando un comportamento che non deve esistere**, ed e' la
+// forma peggiore di prova verde: descrive il difetto e lo difende.
+//
+// ── COME SI SIMULA L'ACCOUNT, E PERCHE' COSI' ──
+// Il prodotto sa se c'e' una sessione leggendo `data-auth` sul `body`,
+// che il layout radice scrive da `await auth()`. Qui si fa **la stessa cosa**,
+// in un contesto separato: `addInitScript` mette l'attributo appena il `body`
+// esiste, cioe' molto prima che React monti.
+//
+// ⚠️ Due contesti separati e non uno solo: `addInitScript` rigira a **ogni**
+// navigazione — e' il difetto che questa prova ha gia' avuto una volta, quando
+// riscriveva la preferenza a ogni ricaricamento e faceva fallire il passo che
+// verificava se la scelta sopravvive. Qui serve proprio in tutte le pagine
+// della meta' B, e non deve toccare la meta' A.
+//
+// ⚠️ E NON con un `SessionProvider` finto in una rotta-arnese: era la prima
+// stesura, ed e' stata **misurata e buttata**. Una rotta nuova che importa un
+// modulo dell'editor ribilancia i chunk condivisi: +204 byte compressi sul peso
+// dell'editor, oltre il tetto. Provare qui, sull'editor vero, costa zero byte
+// ed e' anche una prova migliore — tocca la barra vera, non un'impalcatura.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const fallite = [];
@@ -31,49 +48,64 @@ const check = (ok, msg) => {
 };
 
 const browser = await chromium.launch();
-const pg = await browser.newPage({ viewport: { width: 1400, height: 950 } });
 const errori = [];
-pg.on("pageerror", (e) => errori.push(String(e)));
 
 // Che cosa parte verso l'account: si registra, non si simula.
-const chiamate = [];
-await pg.route("**/api/preferenze/**", async (rotta) => {
-  const req = rotta.request();
-  chiamate.push({ metodo: req.method(), corpo: req.postData() });
-  // Si risponde come risponderebbe a chi non ha l'account: nessuna preferenza.
-  await rotta.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify({ data: null }),
+let chiamate = [];
+let rispostaGet = null;
+
+/** Un contesto pulito, con la finta risposta dell'account gia' agganciata. */
+const apriContesto = async ({ conAccount }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 950 } });
+  if (conAccount) {
+    // Appena il `body` esiste: `document.body` durante il parsing puo' essere
+    // ancora nullo, e un attributo messo dopo l'idratazione arriverebbe tardi.
+    await ctx.addInitScript(() => {
+      const segna = () => {
+        if (document.body) document.body.dataset.auth = "1";
+        else requestAnimationFrame(segna);
+      };
+      segna();
+    });
+  }
+  await ctx.route("**/api/preferenze/**", async (rotta) => {
+    const req = rotta.request();
+    chiamate.push({ metodo: req.method(), corpo: req.postData() });
+    await rotta.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ data: rispostaGet }),
+    });
   });
-});
+  const pg = await ctx.newPage();
+  pg.on("pageerror", (e) => errori.push(String(e)));
+  return pg;
+};
 
 try {
-  // ── 1. LA BARRA E' GIA' QUELLA GIUSTA AL PRIMO FOTOGRAMMA ────────────────
-  // Si scrive la preferenza e si RICARICA: al disegno successivo il pulsante
-  // deve esserci gia', senza aspettare nessuna risposta di rete.
-  //
-  // ⚠️ NON con `addInitScript`, ed e' un difetto che questa prova ha avuto per
-  // dieci minuti: quello script rigira a OGNI navigazione, ricaricamento
-  // compreso — quindi riscriveva la preferenza e il punto 3 (che verifica se la
-  // scelta sopravvive) falliva per colpa della prova, non del prodotto. Una
-  // preparazione che si riapplica da sola non prepara: falsifica.
+  // ═══ A) SENZA ACCOUNT: LA BARRA FUNZIONA, E NON PARTE NIENTE ═════════════
+  const pg = await apriContesto({ conAccount: false });
+
+  // ── A1. LA BARRA E' GIA' QUELLA GIUSTA AL PRIMO FOTOGRAMMA ───────────────
+  // La lettura da `localStorage` e' sincrona apposta: se qualcuno la rendesse
+  // asincrona, a ogni apertura si vedrebbe per un istante la barra
+  // predefinita. Si misura al PRIMO disegno, prima che una risposta di rete
+  // possa arrivare, perche' e' l'unico momento in cui il difetto si vede.
   await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 90_000 });
   await pg.waitForSelector('[data-testid="sidebar-settings"]', { timeout: 30_000 });
   await pg.evaluate(() =>
     localStorage.setItem("imm-rail-prefs", JSON.stringify({ qr: true })),
   );
+  chiamate = [];
   await pg.reload({ waitUntil: "domcontentloaded", timeout: 90_000 });
 
-  const qr = pg.locator('[data-testid="sidebar-qr"]');
-  await qr.waitFor({ state: "visible", timeout: 30_000 });
-  check(true, "il pulsante scelto c'e' subito, senza aspettare la rete");
+  await pg.locator('[data-testid="sidebar-qr"]').waitFor({ state: "visible", timeout: 30_000 });
+  check(true, "senza account il pulsante scelto c'e' subito, senza aspettare la rete");
 
-  // ── 2. SPEGNENDO UNA VOCE, LA SCELTA PARTE VERSO L'ACCOUNT ───────────────
+  // ── A2. E NON SI CHIAMA UN ACCOUNT CHE NON C'E' ──────────────────────────
+  // La riga che chiude il difetto trovato da `smoke-demo-senza-account.mjs`.
   await pg.locator('[data-testid="sidebar-settings"]').click();
   await pg.waitForSelector('[data-testid="settings-rail"]', { timeout: 20_000 });
-
-  const prima = chiamate.filter((c) => c.metodo === "PUT").length;
   await pg.locator('[data-testid="rail-toggle-qr"]').click();
   await pg.waitForFunction(
     () => !document.querySelector('[data-testid="sidebar-qr"]'),
@@ -81,13 +113,65 @@ try {
     { timeout: 15_000 },
   );
   check(true, "il pulsante sparisce dalla barra appena si toglie la spunta");
+  await pg.waitForTimeout(600);
+  // ⚠️ Si contano le SCRITTURE, non tutte le chiamate. La lettura parte anche
+  // senza account — torna 401, si ignora, e la barra funziona da
+  // `localStorage`: e' dichiarata in `RIFIUTI_PREVISTI` insieme a
+  // `/api/subscriptions/current` e `/api/brand`, che hanno la stessa forma.
+  // La scrittura no: quella partirebbe a ogni clic verso un account che non
+  // esiste, ed e' il difetto che questa riga sorveglia.
+  check(
+    chiamate.filter((c) => c.metodo === "PUT").length === 0,
+    `⚠️ senza account NON parte nessuna SCRITTURA verso l'account (${
+      chiamate.map((c) => c.metodo).join(" ") || "nessuna chiamata"
+    })`,
+  );
 
-  await pg.waitForTimeout(500);
+  // ── A3. LA SCELTA RESTA DOPO UN RICARICAMENTO ────────────────────────────
+  await pg.reload({ waitUntil: "domcontentloaded", timeout: 90_000 });
+  await pg.waitForSelector('[data-testid="sidebar-settings"]', { timeout: 30_000 });
+  check(
+    (await pg.locator('[data-testid="sidebar-qr"]').count()) === 0,
+    "e dopo un ricaricamento il pulsante resta spento, dal browser",
+  );
+  await pg.context().close();
+
+  // ═══ B) CON L'ACCOUNT: IL GIRO COMPLETO, SULL'EDITOR VERO ════════════════
+  // Contesto nuovo: `localStorage` riparte vuoto, ed e' necessario. La difesa
+  // del gancio — «se il valore locale e' cambiato da quando ho chiesto, vince
+  // chi guarda lo schermo» — scarterebbe giustamente la risposta, e la prova
+  // leggerebbe un rifiuto corretto come un difetto.
+  rispostaGet = JSON.stringify({ qr: true });
+  chiamate = [];
+  const pg2 = await apriContesto({ conAccount: true });
+  await pg2.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 90_000 });
+  await pg2.waitForSelector('[data-testid="sidebar-settings"]', { timeout: 30_000 });
+
+  await pg2
+    .locator('[data-testid="sidebar-qr"]')
+    .waitFor({ state: "visible", timeout: 20_000 });
+  check(true, "con l'account la preferenza salvata ARRIVA e si applica alla barra");
+  check(
+    chiamate.some((c) => c.metodo === "GET"),
+    "e la lettura parte davvero, invece di essere saltata",
+  );
+
+  // ── B2. UNA SCELTA PARTE VERSO L'ACCOUNT, UNA VOLTA SOLA ─────────────────
+  const prima = chiamate.filter((c) => c.metodo === "PUT").length;
+  await pg2.locator('[data-testid="sidebar-settings"]').click();
+  await pg2.waitForSelector('[data-testid="settings-rail"]', { timeout: 20_000 });
+  await pg2.locator('[data-testid="rail-toggle-qr"]').click();
+  await pg2.waitForFunction(
+    () => !document.querySelector('[data-testid="sidebar-qr"]'),
+    undefined,
+    { timeout: 15_000 },
+  );
+  await pg2.waitForTimeout(600);
   const put = chiamate.filter((c) => c.metodo === "PUT");
   check(put.length === prima + 1, `parte UNA scrittura verso l'account (${put.length - prima})`);
 
-  // ⚠️ Il corpo si guarda dentro: una PUT che parte con il valore sbagliato e'
-  // peggio di una che non parte, perche' sembra funzionare.
+  // ⚠️ Il corpo si guarda dentro: una scrittura che parte col valore sbagliato
+  // e' peggio di una che non parte, perche' sembra funzionare.
   const corpo = put.length ? JSON.parse(JSON.parse(put[put.length - 1].corpo).valore) : {};
   check(corpo.qr === false, `la scrittura porta la scelta vera (qr = ${corpo.qr})`);
   check(
@@ -95,15 +179,6 @@ try {
     `e porta anche le altre voci, non solo quella toccata (${Object.keys(corpo).length})`,
   );
 
-  // ── 3. LA SCELTA RESTA DOPO UN RICARICAMENTO ─────────────────────────────
-  await pg.reload({ waitUntil: "domcontentloaded", timeout: 90_000 });
-  await pg.waitForSelector('[data-testid="sidebar-settings"]', { timeout: 30_000 });
-  check(
-    (await pg.locator('[data-testid="sidebar-qr"]').count()) === 0,
-    "e dopo un ricaricamento il pulsante resta spento",
-  );
-
-  // ── 4. SENZA ACCOUNT NON SI ROMPE NIENTE ─────────────────────────────────
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
 } finally {
   await browser.close();
