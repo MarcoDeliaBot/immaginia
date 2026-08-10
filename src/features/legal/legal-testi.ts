@@ -78,17 +78,26 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
         {
           h: "5. Con chi condividiamo i dati",
           p: [
-            "Non vendiamo i tuoi dati personali. Ci appoggiamo a fornitori che li trattano per nostro conto, solo per far funzionare il servizio: hosting (Vercel), database (Neon), caricamento file (UploadThing), invio email (il nostro provider SMTP o Resend) e accesso social (Google, GitHub). Possiamo divulgare dati solo se richiesto dalla legge o da un’autorità competente.",
+            "Non vendiamo i tuoi dati personali. Ci appoggiamo a fornitori che li trattano per nostro conto, solo per far funzionare il servizio: hosting (Vercel), database (Neon), caricamento file (UploadThing), invio email (il nostro provider SMTP o Resend) accesso social (Google, GitHub) e — quando acquisti un abbonamento — pagamenti (Stripe Payments Europe, Ltd.). Possiamo divulgare dati solo se richiesto dalla legge o da un’autorità competente.",
           ],
         },
         {
-          h: "6. Contenuti pubblici",
+          h: "6. Pagamenti: che cosa passa da Stripe, e che cosa resta a noi",
+          p: [
+            "Quando acquisti un abbonamento il pagamento lo gestisce «Stripe Payments Europe, Ltd.», che agisce come responsabile del trattamento per nostro conto e, per gli obblighi antiriciclaggio e fiscali che riguardano lui, come titolare autonomo.",
+            "I dati della tua carta NON passano da noi e non li vediamo mai: li raccoglie Stripe sulle proprie pagine. Di ogni acquisto noi conserviamo soltanto l’identificativo del cliente e dell’abbonamento presso Stripe, il piano scelto, la periodicità, la data di rinnovo, lo stato del pagamento e le caselle che hai spuntato prima di ordinare. Ci servono per darti quello che hai comprato, per la conferma d’ordine e per gli obblighi contabili.",
+            "La base giuridica è l’esecuzione del contratto (art. 6.1.b GDPR) per la parte che serve a farti avere l’abbonamento, e l’obbligo di legge (art. 6.1.c) per le scritture contabili, che si conservano dieci anni come prescrive la legge italiana.",
+            "L’informativa di Stripe: https://stripe.com/it/privacy. Se chiedi di cancellare l’account ma abbiamo una fattura a tuo nome, i dati contabili restano per il tempo obbligatorio anche dopo la cancellazione: è l’unico caso in cui non possiamo cancellare tutto subito.",
+          ],
+        },
+        {
+          h: "7. Contenuti pubblici",
           p: [
             "Se scegli di pubblicare un design nella galleria della community, quel contenuto e il tuo nome utente diventano visibili pubblicamente. Puoi rimuoverlo in qualsiasi momento dalle tue impostazioni.",
           ],
         },
         {
-          h: "7. Per quanto tempo li conserviamo",
+          h: "8. Per quanto tempo li conserviamo",
           p: [
             "Conserviamo i dati dell’account e i tuoi progetti finché l’account resta attivo. Puoi cancellare i singoli progetti o richiedere la cancellazione dell’account: i dati vengono rimossi, salvo eventuali obblighi di legge.",
             // ── IL CESTINO (voce 79, 7/8) ──
@@ -101,19 +110,19 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "8. I tuoi diritti (GDPR)",
+          h: "9. I tuoi diritti (GDPR)",
           p: [
             "Hai diritto di accedere ai tuoi dati, correggerli, cancellarli, limitarne od opporti al trattamento, e alla portabilità. Per esercitarli scrivi a info@immaginia.com. Puoi inoltre proporre reclamo all’autorità di controllo (in Italia, il Garante per la protezione dei dati personali).",
           ],
         },
         {
-          h: "9. Minori",
+          h: "10. Minori",
           p: [
             "Immaginia non è destinato ai minori di 14 anni. Non raccogliamo consapevolmente dati personali di bambini.",
           ],
         },
         {
-          h: "10. Cookie",
+          h: "11. Cookie",
           p: [
             "I cookie tecnici, necessari all’accesso e alla sessione, ci sono sempre: senza, il sito non ti riconosce.",
             "Oltre a questi usiamo strumenti di misurazione di terze parti — Google Analytics, per capire quali pagine servono davvero, e il pixel di Meta quando facciamo pubblicità. Sono cookie di profilazione, e li trattiamo come tali: non vengono caricati finché non ci dici di sì con il banner, e se non scegli la risposta è no. Non «partono e poi si spengono»: se non hai acconsentito, quegli script non vengono proprio richiesti.",
@@ -121,13 +130,13 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "11. Trasferimenti internazionali",
+          h: "12. Trasferimenti internazionali",
           p: [
             "Alcuni fornitori possono trattare i dati anche fuori dall’UE/SEE, adottando garanzie adeguate (ad esempio le clausole contrattuali standard della Commissione europea).",
           ],
         },
         {
-          h: "12. Modifiche a questa informativa",
+          h: "13. Modifiche a questa informativa",
           p: [
             "Possiamo aggiornare questa informativa nel tempo. La data indicata in alto segnala l’ultima versione in vigore.",
           ],
@@ -173,35 +182,44 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
         {
           h: "5. Who we share data with",
           p: [
-            "We do not sell your personal data. We rely on providers that process data on our behalf, only to run the service: hosting (Vercel), database (Neon), file uploads (UploadThing), email delivery (our SMTP provider or Resend) and social sign-in (Google, GitHub). We may disclose data only where required by law or a competent authority.",
+            "We do not sell your personal data. We rely on providers that process data on our behalf, only to run the service: hosting (Vercel), database (Neon), file uploads (UploadThing), email delivery (our SMTP provider or Resend), social sign-in (Google, GitHub) and — when you buy a subscription — payments (Stripe Payments Europe, Ltd.). We may disclose data only where required by law or a competent authority.",
           ],
         },
         {
-          h: "6. Public content",
+          h: "6. Payments: what goes through Stripe, and what stays with us",
+          p: [
+            "When you buy a subscription the payment is handled by Stripe Payments Europe, Ltd., acting as a processor on our behalf and, for its own anti-money-laundering and tax duties, as an independent controller.",
+            "Your card details never pass through us and we never see them: Stripe collects them on its own pages. For each purchase we keep only your Stripe customer and subscription identifiers, the plan, the billing period, the renewal date, the payment status and the boxes you ticked before ordering. We need them to give you what you bought, to send the order confirmation and to meet accounting obligations.",
+            "The legal basis is performance of the contract (art. 6.1.b GDPR) for what is needed to give you the subscription, and legal obligation (art. 6.1.c) for accounting records, which Italian law requires us to keep for ten years.",
+            "Stripe’s policy: https://stripe.com/privacy. If you ask us to delete your account but we hold an invoice in your name, the accounting data stays for the mandatory period: it is the only case in which we cannot delete everything at once.",
+          ],
+        },
+        {
+          h: "7. Public content",
           p: [
             "If you choose to publish a design in the community gallery, that content and your username become publicly visible. You can remove it at any time from your settings.",
           ],
         },
         {
-          h: "7. How long we keep it",
+          h: "8. How long we keep it",
           p: [
             "We keep account data and your projects while your account is active. You can delete individual projects or request account deletion: data is removed, subject to any legal obligations.",
           ],
         },
         {
-          h: "8. Your rights (GDPR)",
+          h: "9. Your rights (GDPR)",
           p: [
             "You have the right to access, correct, delete, restrict or object to the processing of your data, and to data portability. To exercise them, write to info@immaginia.com. You may also lodge a complaint with a supervisory authority (in Italy, the Garante per la protezione dei dati personali).",
           ],
         },
         {
-          h: "9. Minors",
+          h: "10. Minors",
           p: [
             "Immaginia is not intended for children under 14. We do not knowingly collect personal data from children.",
           ],
         },
         {
-          h: "10. Cookies",
+          h: "11. Cookies",
           p: [
             "Technical cookies, needed for sign-in and sessions, are always there: without them the site cannot recognise you.",
             "Beyond those we use third-party measurement tools — Google Analytics, to understand which pages are actually useful, and the Meta pixel when we run ads. These are profiling cookies and we treat them as such: they are not loaded until you say yes in the banner, and if you do not choose, the answer is no. They do not “load and then switch off”: without your consent those scripts are never even requested.",
@@ -209,13 +227,13 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "11. International transfers",
+          h: "12. International transfers",
           p: [
             "Some providers may process data outside the EU/EEA, with appropriate safeguards in place (for example the European Commission’s standard contractual clauses).",
           ],
         },
         {
-          h: "12. Changes to this policy",
+          h: "13. Changes to this policy",
           p: [
             "We may update this policy over time. The date shown at the top indicates the latest version in force.",
           ],

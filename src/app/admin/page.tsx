@@ -53,6 +53,8 @@ import {
   type Stats,
   type UsersDetail,
 } from "./admin-types";
+import { AdminAbbonamenti } from "./admin-abbonamenti";
+import type { StatoAbbonamentiUI } from "./admin-abbonamenti";
 
 const AdminPage = () => {
   const [key, setKey] = useState(""); // "" con authed=true → dentro via SESSIONE
@@ -65,6 +67,9 @@ const AdminPage = () => {
   const [stats, setStats] = useState<Stats | null>(null);
   const [rows, setRows] = useState<FeedbackRow[]>([]);
   const [acts, setActs] = useState<ActivityRow[]>([]);
+  // Lo stato dei pagamenti: quanti abbonati, quali conferme d'ordine non
+  // sono partite, quali prezzi mancano. Prima non lo guardava nessuno.
+  const [pagamenti, setPagamenti] = useState<StatoAbbonamentiUI | null>(null);
   const [reports, setReports] = useState<ReportRow[]>([]);
   // analitica al click sulle card (19/7)
   const [openSection, setOpenSection] = useState<Section | null>(null);
@@ -139,6 +144,12 @@ const AdminPage = () => {
         fetch("/api/admin/activity", { headers: adminHeaders(k) }),
         fetch("/api/admin/reports", { headers: adminHeaders(k) }),
       ]);
+      // A parte, e con il suo ripiego: se questa lettura fallisce il resto del
+      // pannello si apre lo stesso. Un guasto dei pagamenti non deve chiudere
+      // la porta da cui ci si accorge dei guasti.
+      const rp = await fetch("/api/admin/abbonamenti", { headers: adminHeaders(k) }).catch(
+        () => null,
+      );
       if (rs.status === 401) {
         if (!silent) setError(k ? "Chiave sbagliata." : "Questo account non è amministratore.");
         setAuthed(false);
@@ -158,6 +169,7 @@ const AdminPage = () => {
       setRows(jf.data ?? []);
       setActs(ja.data ?? []);
       setReports(jr.data ?? []);
+      setPagamenti(rp?.ok ? ((await rp.json()).data ?? null) : null);
       setDetail({}); // Aggiorna = anche l'analitica si ricarica al prossimo click
       setKey(k);
       setAuthed(true);
@@ -644,6 +656,8 @@ const AdminPage = () => {
             decidiFeedback={decidiFeedback}
           />
         )}
+
+        {mostra("numeri") && <AdminAbbonamenti dati={pagamenti} />}
 
         {mostra("numeri") && <AdminActivityList acts={acts} />}
       </div>

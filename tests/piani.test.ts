@@ -27,6 +27,7 @@ import {
   risolviPiano,
   spiegaFonte,
 } from "@/features/subscriptions/piani";
+import type { Piano } from "@/features/subscriptions/piani";
 
 const T = (giorni: number) => new Date(Date.UTC(2026, 7, 3) + giorni * 86_400_000);
 const ORA = T(0).getTime();
@@ -138,40 +139,110 @@ describe("spiegare perché", () => {
     // Il pannello mostra questa riga: se una fonte restasse senza frase,
     // l'admin vedrebbe un piano senza sapere da dove viene.
     for (const fonte of ["beta", "allowlist", "stripe", "nessuna"] as const) {
-      const testo = spiegaFonte({ piano: "pro", fonte, scadeIl: null });
+      const testo = spiegaFonte({ piano: "pro", fonte, scadeIl: null, pagante: "pro" });
       assert.ok(testo.length > 0, `fonte senza spiegazione: ${fonte}`);
     }
     const conScadenza = spiegaFonte({
       piano: "ultra",
       fonte: "assegnato",
       scadeIl: T(30),
+      pagante: "ultra",
     });
     assert.match(conScadenza, /scade il/);
-    const senza = spiegaFonte({ piano: "ultra", fonte: "assegnato", scadeIl: null });
+    const senza = spiegaFonte({
+      piano: "ultra",
+      fonte: "assegnato",
+      scadeIl: null,
+      pagante: "ultra",
+    });
     assert.match(senza, /senza scadenza/);
   });
 });
 
 describe("le quote che costano soldi", () => {
-  it("⚠️ la beta NON regala i gigabyte, tutto il resto sì", () => {
-    // È la regola che l'8/8 ha sostituito `haPro()` in `spazio.ts`, e il verso
-    // conta: una funzione regalata non costa niente, cento gigabyte regalati
-    // arrivano in fattura. Ma un piano ASSEGNATO da una persona, e
-    // l'allowlist del proprietario, sono decisioni prese — e prima venivano
-    // negate insieme alla beta, che era il difetto.
-    assert.equal(pianoPagante({ piano: "ultra", fonte: "beta", scadeIl: null }), "gratis");
-    assert.equal(pianoPagante({ piano: "ultra", fonte: "allowlist", scadeIl: null }), "ultra");
-    assert.equal(pianoPagante({ piano: "pro", fonte: "assegnato", scadeIl: null }), "pro");
-    assert.equal(pianoPagante({ piano: "ultra", fonte: "stripe", scadeIl: null }), "ultra");
-    assert.equal(pianoPagante({ piano: "gratis", fonte: "nessuna", scadeIl: null }), "gratis");
+  // ⚠️ QUESTO BLOCCO E' STATO RISCRITTO IL 10/8, E IL MOTIVO CONTA.
+  // Le prove di prima chiamavano `pianoPagante` su un `PianoRisolto` COSTRUITO
+  // A MANO. Sembravano coprire tutto, e non componevano mai `risolviPiano` con
+  // `pianoPagante`: proprio la composizione dove viveva il difetto. Un Pro
+  // pagante durante la beta aperta usciva da `risolviPiano` con
+  // `fonte: "beta"` — la beta vale «ultra», che scavalca «pro» e si porta via
+  // la fonte — e la vecchia regola `fonte === "beta" ? "gratis" : piano`
+  // restituiva **gratis**: 500 MB e 40 operazioni a chi aveva appena pagato
+  // 79 EUR l'anno. Verde su cinque asserzioni, e il caso vero mai toccato.
+  //
+  // Adesso si parte dalle FONTI e si arriva alle quote, che e' il percorso che
+  // fa il prodotto. La tabella copre tutte e due le combinazioni che Marco ha
+  // chiesto il 10/8: Pro e Ultra paganti, con beta aperta e chiusa.
+
+  /** Dalle fonti alle quote, come in produzione. */
+  const quote = (fonti: Parameters<typeof risolviPiano>[0]) =>
+    pianoPagante(risolviPiano(fonti));
+
+  it("⚠️ un Pro pagante resta Pro anche con la beta APERTA", () => {
+    // La riga che chiude il difetto del 10/8.
+    assert.equal(quote({ stripe: "pro", beta: true }), "pro");
+  });
+
+  it("⚠️ e un Ultra pagante resta Ultra, con la beta aperta e chiusa", () => {
+    assert.equal(quote({ stripe: "ultra", beta: true }), "ultra");
+    assert.equal(quote({ stripe: "ultra", beta: false }), "ultra");
+  });
+
+  it("la tabella intera: paganti e non, beta aperta e chiusa", () => {
+    const casi: [Parameters<typeof risolviPiano>[0], Piano, string][] = [
+      [{ stripe: "pro", beta: true }, "pro", "Pro pagante, beta aperta"],
+      [{ stripe: "pro", beta: false }, "pro", "Pro pagante, beta chiusa"],
+      [{ stripe: "ultra", beta: true }, "ultra", "Ultra pagante, beta aperta"],
+      [{ stripe: "ultra", beta: false }, "ultra", "Ultra pagante, beta chiusa"],
+      [{ beta: true }, "gratis", "nessun pagamento, beta aperta"],
+      [{ beta: false }, "gratis", "nessun pagamento, beta chiusa"],
+    ];
+    for (const [fonti, atteso, nome] of casi) {
+      assert.equal(quote(fonti), atteso, nome);
+    }
+  });
+
+  it("la beta regala le FUNZIONI a tutti, anche a chi paga", () => {
+    // L'altra meta' della regola, e va provata insieme: la correzione non
+    // doveva togliere niente a nessuno. Con la beta aperta chiunque apre le
+    // funzioni dell'Ultra — un Pro pagante compreso.
+    assert.equal(risolviPiano({ stripe: "pro", beta: true }).piano, "ultra");
+    assert.equal(risolviPiano({ beta: true }).piano, "ultra");
+    // Ma la FONTE di un pagante resta leggibile per il pannello: e' «beta»
+    // perche' e' la ragione piu' generosa, e il suo abbonamento si vede in
+    // `pagante`. Un declassamento silenzioso di un abbonato sarebbe un modo per
+    // perdere soldi senza accorgersene.
+    assert.equal(risolviPiano({ stripe: "pro", beta: true }).pagante, "pro");
+  });
+
+  it("⚠️ nemmeno l'allowlist del proprietario viene cancellata dalla beta", () => {
+    // Stesso difetto, secondo caso: la beta vale «ultra» e arriva prima
+    // nell'ordine, quindi si prendeva la fonte anche all'allowlist. Marco sul
+    // suo prodotto restava a 500 MB.
+    assert.equal(quote({ allowlist: true, beta: true }), "ultra");
+    assert.equal(quote({ allowlist: true, beta: false }), "ultra");
+  });
+
+  it("una decisione presa a mano vale anche per le quote, in su e in giu'", () => {
+    assert.equal(quote({ assegnato: { piano: "ultra", scadeIl: null } }), "ultra");
+    // In giu': l'admin sceglie «gratis» per chi pagherebbe, e vale.
+    assert.equal(
+      quote({ assegnato: { piano: "gratis", scadeIl: null }, stripe: "pro", beta: true }),
+      "gratis",
+    );
+    // E un'assegnazione SCADUTA non conta piu': torna a decidere l'abbonamento.
+    assert.equal(
+      quote({ assegnato: { piano: "ultra", scadeIl: T(-1) }, stripe: "pro", beta: true }),
+      "pro",
+    );
   });
 
   it("chi paga non perde niente passando da qui", () => {
-    // Controllo positivo: se `pianoPagante` restituisse sempre «gratis» il
-    // test sopra sarebbe verde su tre righe su cinque. Qui si pretende che
-    // per ogni piano comprato la risposta sia il piano stesso.
+    // Controllo positivo: se `pianoPagante` restituisse sempre «gratis», o
+    // sempre il piano piu' alto, meta' delle righe qui sopra resterebbe verde.
     for (const piano of PIANI) {
-      assert.equal(pianoPagante({ piano, fonte: "stripe", scadeIl: null }), piano);
+      assert.equal(quote({ stripe: piano }), piano, `pagante ${piano}`);
     }
+    assert.equal(quote({}), "gratis", "nessuna fonte");
   });
 });

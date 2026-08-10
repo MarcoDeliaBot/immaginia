@@ -24,6 +24,133 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (sesto blocco) - preparare il Pro con le vendite spente
+
+*(Marco, dopo il verdetto «non siamo pronti»: «procedi autonomamente», con otto
+punti in ordine e due vincoli — `BETA_OPEN_ACCESS` resta acceso, e l'Ultra non
+si accende in questa fase.)*
+
+⛔ **`PIANI_A_PAGAMENTO_ATTIVI` resta `false`.** Nessun pagamento e' stato
+attivato, e non lo sara' senza una sua autorizzazione finale.
+
+### 1. Chi paga il Pro riceve il Pro, anche con la beta aperta
+
+Il difetto, misurato eseguendo: la beta assegna a tutti il livello Ultra, per un
+Pro pagante quel livello e' piu' alto e **si portava via la fonte** del piano
+(`stripe` → `beta`), e la regola delle quote toglieva la beta lasciandolo a
+`gratis`. 79 EUR l'anno per 500 MB invece di 25 GB.
+
+La correzione non e' una condizione in piu': e' **un campo in piu'**. Le due
+domande sono due — «che cosa puo' aprire questa persona?» e «quanti gigabyte le
+spettano?» — e adesso `risolviPiano` risponde a tutte e due con due
+accumulatori. La beta resta generosa sulle funzioni (nessuno perde niente) e non
+tocca piu' il piano di chi paga.
+
+⚠️ **E cancellava anche l'allowlist del proprietario**: stesso meccanismo, Marco
+sul suo prodotto restava a 500 MB.
+
+Le prove di prima costruivano il piano **a mano** e non componevano mai
+`risolviPiano` con `pianoPagante`: cinque asserzioni verdi e il caso vero mai
+toccato. Adesso partono dalle fonti, e coprono le quattro combinazioni chieste
+(Pro e Ultra paganti, beta aperta e chiusa).
+
+### 2. Il webhook capisce tutte e due le forme di Stripe
+
+Il codice leggeva `invoice.subscription` e `subscription.current_period_end` al
+primo livello. Dalla versione **2025-03-31** dell'API quei campi stanno altrove,
+e `apiVersion` **non protegge dai webhook**: la versione del carico la decide
+l'endpoint nel cruscotto, che per un account creato oggi nasce recente.
+
+Che cosa sarebbe successo, senza un errore da nessuna parte:
+· `invoice.payment_succeeded` usciva **con 200** → rinnovi mai registrati, e chi
+  paga risulta scaduto al primo rinnovo;
+· `invoice.payment_failed` idem → **nessuna mail** a chi ha la carta scaduta;
+· `customer.subscription.updated` → `Invalid Date` → 503 e ritentativi infiniti.
+Sul cruscotto i primi due risultano **consegnati con successo**.
+
+Adesso c'e' un lettore puro (`features/subscriptions/stripe-payload.ts`) con 13
+prove che coprono le due forme scritte a mano — l'unico modo di provare una
+versione dell'API che su questa macchina non esiste. ⚠️ Prende `unknown`: i tipi
+dell'SDK dichiarano `LatestApiVersion = '2024-06-20'`, quindi il compilatore
+**afferma una cosa falsa** sul carico che arriva.
+
+**Zero `catch` muti** sul percorso del denaro: erano quattro, e il peggiore
+inghiottiva il premio alla cassa — il cliente pagava pieno con i suoi mesi
+maturati in mano. Adesso incasso, pagamento fallito, rimborso e premio non
+applicato lasciano tutti una traccia.
+
+⚠️ E il **rimborso** non si fida piu' di `metadata.userId` sull'addebito: Stripe
+non copia i nostri metadata sul `Charge`, quindi il ramo non faceva niente. Ora
+risale addebito → fattura → abbonamento → la nostra riga.
+
+### 3. I pulsanti: il Pro compra, l'Ultra no
+
+Tutti e due puntavano a `/sign-up`, con le vendite accese e spente. Con
+l'interruttore acceso avrebbero detto «Passa a Pro» e mandato al modulo
+d'iscrizione, che per chi e' gia' entrato rimanda in dashboard.
+
+Adesso il Pro porta a `/acquista` **col periodo che la persona sta guardando** —
+se sceglie l'annuale e alla cassa trova il mensile, il prezzo che legge non e'
+quello che paga. L'Ultra ha un pulsante **spento** e una riga che dice perche',
+come Marco ha deciso.
+
+### 4. Il ritorno da Stripe non si perde piu'
+
+`success_url` puntava alla radice, che per chi e' loggato fa
+`redirect("/dashboard")` — e un redirect butta via la stringa di richiesta.
+Siccome chi paga e' **sempre** loggato, la conferma a schermo non l'ha mai vista
+nessuno. Adesso si punta direttamente alla dashboard, e la radice conserva la
+coda come rete di sicurezza.
+
+### 5. La privacy dichiara Stripe
+
+⚠️ **E qui ho corretto una MIA misura sbagliata.** Avevo riportato che `/termini`
+e `/privacy` erano in inglese anche chiedendo l'italiano: era un artefatto di
+`curl`, che non esegue JavaScript — la lingua la sceglie il client da
+`navigator.language`. In un browser italiano `/termini` esce in italiano, con
+«recesso». Misurato con Playwright su due locali.
+
+Quello che mancava davvero: `/privacy` non nominava **ne' Stripe ne' i
+pagamenti**, in nessuna delle due lingue — obbligo dell'art. 13 GDPR. Adesso c'e'
+una sezione 6 in italiano e in inglese: chi tratta i dati, che cosa NON passa da
+noi, base giuridica, dieci anni per le scritture contabili.
+
+### 6. Il pannello dei pagamenti
+
+Trentasei file in `src/app/admin/` e **nessuno parlava di soldi**. Adesso c'e' un
+blocco che dice tre cose: quanti abbonati e in che stato, quali conferme
+d'ordine non sono partite (obbligo di legge, e la colonna esisteva dal 9/8 senza
+che nessuno la leggesse), e quali Price ID mancano o sono duplicati —
+`prezziDuplicatiIn` era scritta e **senza un solo chiamante**.
+
+⚠️ La prima stesura, con una risposta di forma inattesa, **faceva cadere l'intera
+pagina admin**: il pannello nato per rendere visibili i guasti li nascondeva
+tutti. Trovato in prova, corretto: adesso degrada.
+
+### 7. Capacita' e costi — e qui c'e' il bloccante che resta
+
+Quattro indagini in parallelo. Il numero che conta:
+
+**Il tetto globale dello spazio e' 8 GiB per TUTTO il prodotto, e il Pro ne
+vende 25 GiB a testa.** Il primo cliente Pro viene bloccato al **32% della sua
+quota**, e il messaggio gli dice che la colpa e' sua. Il ramo «hai finito il TUO
+spazio» e' **irraggiungibile** per Pro e Ultra: il controllo globale viene prima.
+
+Clienti che i tetti di oggi reggono, a serbatoio pieno: **Pro 0 · Ultra 0 ·
+gratis 16**. Il tetto tiene la bolletta a zero al prezzo di bloccare tutti.
+
+⚠️ **Non l'ho alzato**, ed e' il vincolo di Marco: quantificare prima. Con 100
+Pro pieni la spesa R2 sarebbe di 40 $/mese contro 890 EUR di ricavo; il numero
+mancante non e' quello, sono Neon e Vercel, che nel repository non ci sono.
+
+### Le prove
+
+`npm run check` **verde**. 2.4xx unitarie (13 nuove sul lettore Stripe, 7
+riscritte sui piani), **743 cancelli** (10 nuovi, sei collaudati rimettendo il
+difetto), e le suite del browser toccate tutte verdi — `test-db-round` da 22 a
+27 verifiche, con il pannello dei pagamenti provato su un caso **scomodo**: una
+conferma non partita e un prezzo mancante.
+
 ## 10 agosto 2026 (quinto blocco) - la barra scriveva verso un account che non c'era
 
 *(Nato da un rosso su `main`. Non e' una richiesta di Marco: e' la coda del

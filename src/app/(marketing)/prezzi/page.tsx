@@ -432,13 +432,24 @@ export default async function PrezziPage({
                   ))}
                 </ul>
 
-                {/* Il pulsante porta a `/sign-up` sia prima sia dopo
-                    l'accensione dei pagamenti — cambia però che cosa PROMETTE.
-                    Chiamarlo «Passa a Pro» quando il Pro non si compra fa
-                    credere che il clic apra un pagamento. */}
+                {/* ── ⚠️ DOVE PORTA QUESTO PULSANTE (corretto il 10/8) ────────
+                    Prima portava a `/sign-up` **in tutti e due i casi**: con i
+                    pagamenti accesi avrebbe detto «Passa a Pro» e mandato al
+                    modulo d'iscrizione, che per chi è già entrato rimanda in
+                    dashboard. Cioè un pulsante che vende e non vende niente,
+                    su una pagina indicizzata.
+                    Adesso: a pagamenti spenti resta l'invito alla beta; a
+                    pagamenti accesi porta a `/acquista`, **con il periodo che
+                    la persona sta guardando** — se sceglie l'annuale e alla
+                    cassa trova il mensile, il prezzo che legge non è quello che
+                    paga. */}
                 <div className="pz-cta">
                   <Link
-                    href="/sign-up"
+                    href={
+                      PIANI_A_PAGAMENTO_ATTIVI
+                        ? `/acquista?piano=pro&periodicita=${periodo}`
+                        : "/sign-up"
+                    }
                     data-testid="prezzi-cta-pro"
                     className="btn btn-magia btn-block btn-lg"
                   >
@@ -479,10 +490,48 @@ export default async function PrezziPage({
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
+                {/* ── ⚠️ L'ULTRA NON SI COMPRA, E LO DICE (10/8) ──────────────
+                    Decisione di Marco: il Pro si accende per primo, l'Ultra
+                    resta fermo finché 100 GB, 1.500 operazioni AI, la musica
+                    con voce e l'accesso anticipato non sono capacità che
+                    riusciamo davvero a erogare. Oggi non lo sono: il tetto
+                    globale dello spazio è **8 GiB per tutto il prodotto** e
+                    quello dell'AI 20.000 operazioni al mese, il motore
+                    musicale produce strumentali, e per «le novità in prova per
+                    primo» non esiste una riga di codice.
+                    Quindi qui non c'è nessun collegamento a `/acquista`: c'è un
+                    pulsante **spento**, che è la cosa onesta da mettere sotto un
+                    prezzo che non si può ancora pagare. Prima il pulsante
+                    diceva «Passa a Ultra» e portava a `/sign-up`. */}
                 <div className="pz-cta">
-                  <Link href="/sign-up" className="btn btn-ghost btn-block">
-                    {PIANI_A_PAGAMENTO_ATTIVI ? "Passa a Ultra" : "Entra nella beta — è gratis"}
-                  </Link>
+                  {PIANI_A_PAGAMENTO_ATTIVI ? (
+                    <button
+                      type="button"
+                      disabled
+                      data-testid="prezzi-cta-ultra"
+                      className="btn btn-ghost btn-block"
+                      aria-describedby="ultra-non-acquistabile"
+                    >
+                      Non ancora acquistabile
+                    </button>
+                  ) : (
+                    <Link
+                      href="/sign-up"
+                      data-testid="prezzi-cta-ultra"
+                      className="btn btn-ghost btn-block"
+                    >
+                      Entra nella beta — è gratis
+                    </Link>
+                  )}
+                  <p
+                    id="ultra-non-acquistabile"
+                    data-testid="prezzi-ultra-non-acquistabile"
+                    className="pz-dopo mt-3"
+                  >
+                    L&apos;Ultra <strong>non è ancora in vendita</strong>: lo apriremo
+                    quando spazio, operazioni AI e musica saranno capacità che
+                    reggiamo davvero. Durante la beta le funzioni le hai già tutte.
+                  </p>
                 </div>
               </article>
             </div>

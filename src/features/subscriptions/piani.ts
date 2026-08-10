@@ -65,6 +65,33 @@ export interface PianoRisolto {
   fonte: FontePiano;
   /** Quando scade la ragione, se scade. `null` = non scade. */
   scadeIl: Date | null;
+  /**
+   * Il piano che vale per le quote **che costano soldi veri** — lo spazio, le
+   * operazioni AI, le canzoni.
+   *
+   * ── ⚠️ PERCHE' E' UN CAMPO A SE', E NON SI RICAVA DA `fonte` (10/8) ──
+   * Prima si ricavava, e la regola era `fonte === "beta" ? "gratis" : piano`.
+   * Sembra equivalente e non lo e', perche' `fonte` dice **una** ragione: la
+   * piu' generosa. Un Pro pagante durante la beta aperta prende `ultra` dalla
+   * beta — che e' un livello piu' alto di `pro` — e con esso si porta via anche
+   * la fonte: `fonte` diventa `"beta"`, e la regola di prima **cancellava il
+   * suo abbonamento**, lasciandolo alle quote del piano gratuito.
+   *
+   * Misurato il 10/8: `risolviPiano({stripe:"pro", beta:true})` rispondeva
+   * `piano: ultra, fonte: beta` e `pianoPagante` restituiva **`gratis`**. Chi
+   * pagava 79 EUR l'anno riceveva 500 MB invece di 25 GB e 40 operazioni AI
+   * invece di 400. L'Ultra non era colpito (ultra non scavalca ultra), e questo
+   * spiega perche' nessuna prova se ne fosse accorta: quelle che c'erano
+   * provavano `pianoPagante` **in isolamento**, senza mai comporlo con
+   * `risolviPiano`.
+   *
+   * Le due domande sono davvero due, e vanno tenute separate:
+   *   · `piano` — «che cosa puo' APRIRE questa persona?» La beta e' generosa e
+   *     vince, perche' regalare una funzione non costa niente;
+   *   · `pagante` — «quanti gigabyte le SPETTANO?» Qui la beta non entra mai,
+   *     e un abbonamento comprato non lo cancella nessuno.
+   */
+  pagante: Piano;
 }
 
 /** Una riga del registro delle assegnazioni, letta dal database. */
@@ -111,7 +138,9 @@ export const risolviPiano = (
   // 1. La decisione umana, se è ancora valida. Vince su tutto, anche in giù.
   const a = fonti.assegnato;
   if (a && (a.scadeIl === null || a.scadeIl.getTime() > adesso)) {
-    return { piano: a.piano, fonte: "assegnato", scadeIl: a.scadeIl };
+    // Anche per le quote: una decisione presa a mano e' una decisione, e vale
+    // anche quando costa — in su e in giu'.
+    return { piano: a.piano, fonte: "assegnato", scadeIl: a.scadeIl, pagante: a.piano };
   }
 
   // 2. Le altre ragioni, col più generoso che vince.
@@ -123,15 +152,30 @@ export const risolviPiano = (
       fonte = f;
     }
   };
-  if (fonti.stripe) considera(fonti.stripe, "stripe");
+  // ⚠️ Il secondo accumulatore e' la correzione del 10/8. Segue le stesse
+  // regole del primo — vince il piu' generoso — ma la **beta non lo tocca**:
+  // e' una concessione a chi non paga, e non deve poter riscrivere il piano di
+  // chi paga. L'allowlist invece entra: e' il proprietario sul suo prodotto, e
+  // prima la beta cancellava anche quella.
+  let pagante: Piano = "gratis";
+  const consideraPagante = (p: Piano) => {
+    if (livelloDi(p) > livelloDi(pagante)) pagante = p;
+  };
+  if (fonti.stripe) {
+    considera(fonti.stripe, "stripe");
+    consideraPagante(fonti.stripe);
+  }
   // La beta e l'allowlist danno il MASSIMO, non «pro»: durante la beta aperta
   // il prodotto è tutto gratuito, e dare metà delle funzioni sarebbe una
   // promessa a metà. Il giorno che la beta si chiude, questa riga sparisce da
   // sola perché `beta` diventa falso.
   if (fonti.beta) considera("ultra", "beta");
-  if (fonti.allowlist) considera("ultra", "allowlist");
+  if (fonti.allowlist) {
+    considera("ultra", "allowlist");
+    consideraPagante("ultra");
+  }
 
-  return { piano, fonte, scadeIl: null };
+  return { piano, fonte, scadeIl: null, pagante };
 };
 
 // ── `pianoDelPrezzo` È STATA TOLTA IL 9/8, e resta scritto perché ────────────
@@ -167,8 +211,7 @@ export const risolviPiano = (
  * modulo che interroga Postgres: è la stessa divisione per cui esiste
  * `risolviPiano`.
  */
-export const pianoPagante = (r: PianoRisolto): Piano =>
-  r.fonte === "beta" ? "gratis" : r.piano;
+export const pianoPagante = (r: PianoRisolto): Piano => r.pagante;
 
 export const NOME_PIANO: Record<Piano, string> = {
   gratis: "Gratis",
