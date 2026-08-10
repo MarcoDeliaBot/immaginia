@@ -1774,7 +1774,7 @@ export const hr: Record<TranslationKey, string> = {
   "dash.promo.body": "Stvori jedinstven sadržaj u nekoliko sekundi.",
   "dash.promo.cta": "Saznaj više",
   "rail.mockup": "Makete",
-  "mockup.title": "Maketе proizvoda",
+  "mockup.title": "Makete proizvoda",
   "mockup.desc": "Tvoj dizajn na majici, kutiji, zaslonu.",
   "mockup.hint": "Odaberi proizvod: na njega ide dizajn koji sada vidiš na stranici, a rezultat sleti na stranicu kao slika koju možeš pomicati ili izvesti.",
   "mockup.tip": "Proizvodi su vektorski nacrtani unutar Immaginije: ostaju oštri pri svakom povećanju i nemaju licencnih ograničenja.",
