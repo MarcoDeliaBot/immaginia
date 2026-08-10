@@ -537,6 +537,33 @@ senza «conferma» sarebbe una risposta che vale per tutto. Piu' due verifiche i
 uno sbagliato chiuderebbe la pratica di un altro). E tre cancelli nuovi, tutti
 collaudati reintroducendo il difetto: sette ancore diverse, sette rossi.
 
+### 10. Il collaudo della porta nuova, e un tetto rosso che non era un debito
+
+**In produzione, su `e8303a57`.** `/recesso` si apre e ha le sue due scelte;
+il collegamento «Recesso e rimborso» c'e' in `/account` e punta li'; i Termini
+nominano il modulo **prima** dell'email e portano la versione nuova («Ultimo
+aggiornamento: 10 agosto 2026»). E la correzione del numero si vede: dove il
+pannello diceva «Occupato: 0 GiB» adesso dice **«22 MiB»**.
+
+⚠️ **E il registro RISPONDE**, il che e' un'informazione nuova: con il codice
+di adesso un elenco vuoto vuol dire «vuoto» e non piu' «non lo so», quindi la
+tabella `recesso_richiesta` in produzione **c'e'**. Non l'ho creata io: il mio
+tentativo di eseguire la migrazione era stato bloccato. Qualcuno l'ha eseguita.
+⚠️ Quello che **non** e' stato provato contro il database vero e' la scrittura:
+compilare il modulo e' inviare un modulo a nome di Marco, e non lo faccio senza
+il suo permesso. Il giro completo — richiesta registrata, riga nel pannello,
+«gestita», riga che sparisce — e' provato in browser contro l'API finta.
+
+⚠️ **Il tetto gzip dell'editor era rosso qui e verde in CI, e non era mio.**
+507.426 / 507.400 su questo computer, su un albero in cui **nessuno dei 28
+file** che quel tetto somma conteneva una riga mia — verificato cercando le mie
+stringhe nei chunk (zero) e ricostruendo **senza** le mie rotte nuove (507.427,
+cioe' un byte in **piu'**). La stessa revisione in CI: 507.355. Lo scarto e'
+della macchina. La tentazione era pagare byte che non dovevo, o peggio alzare
+il tetto: e' finita in `CLAUDE.md` come trappola, con il comando che legge il
+numero vero (`gh run view <id> --log`). Misurato dopo: la CI dice **507.361**
+sul mio commit, cioe' sei byte, e tutti e cinque i gruppi di prove sono verdi.
+
 ## 10 agosto 2026 (ottavo blocco) - Marco ha riletto tutto, e aveva ragione su cinque punti
 
 Marco ha verificato per conto suo repository, commit e controlli automatici, e
