@@ -1552,3 +1552,99 @@ Con il budget beta attuale, il modello tecnico passa da negativo a positivo fra 
 ### Foglio Google
 
 È stata aggiunta la scheda **Costi reali**. Le celle modificabili permettono di cambiare prezzi di NAS, dischi, abbonamenti, fibra, potenza elettrica, pubblicità e influencer. La scheda **Incassi e costi** ora usa automaticamente questi valori.
+
+---
+
+## 25. Aggiornamento 11 agosto 2026 — costo reale della demo pubblica
+
+### Risposta breve
+
+La demo pubblica **non è oggi un rubinetto AI aperto a chiunque**. Un visitatore veramente anonimo può creare e scaricare un post nell'editor e può rimuovere lo sfondo, ma la generazione di immagini AI richiede il login. La richiesta anonima alla rotta reale `/api/ai/generate-image` è stata provata sul sito di produzione e ha risposto **401 — non autorizzato**.
+
+Il verdetto è quindi: **tenere la demo**, mantenere la generazione AI anonima bloccata e togliere le richieste inutili che oggi partono mentre una persona prova l'editor.
+
+### Le tre funzioni, separate
+
+| Funzione | Che cosa succede davvero | Costo diretto Immaginia |
+|---|---|---:|
+| creare un post nell'editor | il disegno vive nel browser; nella demo non esiste un progetto persistente e non dovrebbe salvarsi | quasi zero, oltre al traffico del sito |
+| rimuovere lo sfondo | BiRefNet Lite gira sul computer del visitatore; la foto non viene caricata sui nostri server | nessuna API a pagamento |
+| generare un'immagine AI | l'API server richiede un account; usa FLUX.1 schnell tramite Hugging Face solo dopo il login | **€0 per visitatori anonimi** |
+
+La pagina pubblica `/genera-immagini` è raggiungibile senza account per motivi SEO, ma al visitatore anonimo mostra “Crea un account gratuito per generare” e non il pulsante che chiama il modello.
+
+### Misure fatte sul sito reale
+
+Le misure seguenti sono state eseguite l'11 agosto 2026 su `https://www.immaginia.com`, in un browser nuovo senza cookie né cache:
+
+- caricamento iniziale di `/demo`: **1.853.607 byte**, circa **1,85 MB** trasferiti dal nostro dominio;
+- rimozione sfondo reale: riuscita;
+- pacchetti e runtime aggiuntivi serviti da Immaginia al primo scontorno: circa **3,64 MB**;
+- modello BiRefNet scaricato direttamente da Hugging Face: **98.484.532 byte**, circa **98,5 MB**;
+- richieste API all'apertura della demo: **7**;
+- di queste, **6 rispondono 401** perché il browser anonimo chiede Brand Kit, preferenze e abbonamento che non può avere; una registra l'evento analytics;
+- ogni raffica di modifiche del disegno tenta inoltre un `PATCH /api/projects/demo`, che il server rifiuta correttamente con 401.
+
+Il file da 98,5 MB viene scaricato dal CDN di Hugging Face direttamente sul dispositivo. È un peso importante per la connessione e l'attesa della persona, ma **non attraversa Vercel e non compare nella nostra fattura di traffico**. Il browser lo conserva nella Cache API: dopo la prima volta non dovrebbe riscaricarlo a ogni scontorno.
+
+### Conto semplice per 100, 1.000 e 10.000 visitatori
+
+Ipotesi prudente per l'AI, se un giorno la aprissimo: **€0,005 per immagine**. Il prezzo pubblico di FLUX.1 schnell è nell'ordine di circa **$0,003 per immagine/megapixel** presso provider come Replicate, fal e Together; il mezzo centesimo conserva un margine per cambio e differenze di instradamento.
+
+| Visitatori | solo editor: traffico nostro | editor + scontorno per tutti: traffico nostro | modello HF sui dispositivi, non fatturato a noi | costo AI oggi | se dessimo 1 immagine a tutti | se dessimo 3 immagini a tutti | se 40 immagini a tutti |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 0,19 GB | 0,55 GB | 9,85 GB | €0 | €0,50 | €1,50 | €20 |
+| 1.000 | 1,85 GB | 5,49 GB | 98,48 GB | €0 | €5 | €15 | €200 |
+| 10.000 | 18,54 GB | 54,90 GB | 984,85 GB | €0 | €50 | €150 | €2.000 |
+
+La colonna “40 immagini” non descrive la demo anonima: è il caso massimo mensile oggi assegnato a un account Free registrato. Serve a vedere il tetto economico pessimista.
+
+### Vercel: quando compare una vera bolletta
+
+Il sito di produzione gira oggi su **Vercel Hobby**. Il piano pubblica **100 GB di Fast Data Transfer**, 1 milione di invocazioni funzione e altri limiti inclusi; se Hobby supera il tetto, non compra automaticamente altra capacità e alcune funzioni possono fermarsi fino al rinnovo della finestra. Inoltre Vercel dichiara Hobby per uso personale e non commerciale: un SaaS che comincia a incassare deve pianificare **Pro**, oggi pubblicato a **$20/mese** con **1 TB** di traffico incluso e consumo ulteriore a partire da circa **$0,15/GB**. Fonti: https://vercel.com/pricing e https://vercel.com/docs/plans/hobby
+
+Se tutta la capacità fosse riservata solo alla demo:
+
+- 100 GB coprono circa **53.949** visite nuove che aprono soltanto l'editor;
+- 100 GB coprono circa **18.216** visite nuove se ognuna usa anche lo scontorno;
+- con l'ipotesi più naturale del 25% di persone che usa lo scontorno, coprono circa **36.200** visite nuove.
+
+Queste soglie non sono promesse: home, dashboard, API e tutto il resto del sito condividono le stesse quote. La cache aiuta chi torna con lo stesso browser, mentre bot e visitatori sempre nuovi rappresentano il caso peggiore.
+
+Le sette chiamate iniziali e i tentativi di salvataggio contano anche come richieste/invocazioni. Con dieci raffiche di modifiche per visitatore, 10.000 prove producono circa **170.000 chiamate API**, oltre alle richieste di pagina e file statici. Non è ancora una grande fattura, ma è lavoro inutile e rende il limite da un milione molto più vicino.
+
+### Altri costi e limiti nascosti
+
+1. **Database analytics:** ogni visita anonima inserisce almeno un evento. Diecimila visite significano almeno diecimila righe. Serve una politica di aggregazione e cancellazione, altrimenti il costo cresce lentamente anche se l'editor non salva i post.
+2. **Dizionari caricati troppo presto:** i dizionari italiano e inglese valgono insieme circa **1,08 MB**, cioè oltre metà del traffico iniziale misurato. Va caricato soltanto quello necessario e soltanto quando serve il controllo ortografico.
+3. **Foto stock:** oggi il live usa Unsplash e i file immagine arrivano direttamente dal suo CDN, quindi non paghiamo il peso delle foto. La nostra API però consuma la quota Unsplash: 50 richieste/ora in demo mode e 1.000/ora dopo l'approvazione production. Fonte: https://unsplash.com/documentation
+4. **Vecchia rotta server di scontorno:** esiste ancora una rotta autenticata che può usare Replicate, ma l'editor e la pagina pubblica usano il motore locale gratuito. Va confermato che nessuna superficie viva chiami più la rotta costosa; poi va ritirata o tenuta esplicitamente come solo fallback amministrato.
+5. **Quota AI che fallisce aperta:** se il database non riesce a contare le operazioni, oggi il codice lascia passare la generazione. Per gli account Free è più sicuro bloccare temporaneamente le operazioni costose quando il contatore non è affidabile.
+
+Hugging Face assegna soltanto **$0,10 di crediti mensili** agli account gratuiti e poi richiede crediti pay-as-you-go; il fallback ZeroGPU può essere gratuito ma non offre la disponibilità di un servizio pagato. Fonte: https://huggingface.co/docs/inference-providers/pricing
+
+### Decisione e roadmap
+
+**Da non fare:** eliminare tutta la demo. Ci toglierebbe il modo più semplice di far capire Immaginia prima di chiedere un account.
+
+**P0 — fare prima di mandare traffico pubblicitario:**
+
+1. in modalità demo non interrogare Brand Kit, preferenze o abbonamento;
+2. in modalità demo non avviare l'autosalvataggio e non chiamare mai `/api/projects/demo`;
+3. mantenere `/api/ai/generate-image` dietro autenticazione;
+4. aggiungere un tetto di spesa globale automatico sul provider e allarmi al 50%, 75%, 90% e 100%;
+5. per l'AI costosa degli account Free, non generare se il contatore mensile non è disponibile.
+
+**P1 — ottimizzazione utile:**
+
+1. caricare un solo dizionario e soltanto su richiesta;
+2. raggruppare le richieste duplicate di abbonamento in una sola query condivisa;
+3. mettere una retention agli eventi analytics anonimi e conservare aggregati, non dati grezzi per sempre;
+4. scrivere chiaramente nella demo: “puoi creare e scaricare; per salvare il progetto serve l'account gratuito”;
+5. monitorare separatamente visite demo, apertura editor, primo oggetto aggiunto, export, registrazione e ritorno dopo sette giorni.
+
+**Solo come esperimento futuro:** offrire una singola immagine AI anonima a bassa risoluzione, protetta da Turnstile, limite per dispositivo/IP, tetto giornaliero e interruttore globale. Prima si misura se aumenta davvero la registrazione. Non si apre mai una generazione anonima illimitata.
+
+### Foglio Google
+
+Nel calcolatore online è stata aggiunta la scheda **Costo demo**. Le celle gialle permettono di cambiare visite, percentuale di persone che usa lo scontorno, immagini AI per visita, costi e quote Vercel. La tabella confronta 100, 1.000 e 10.000 visitatori e separa il traffico Immaginia dal download Hugging Face che non viene fatturato a noi.
