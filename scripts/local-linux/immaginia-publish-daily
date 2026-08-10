@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+exec /home/immaginia/bin/immaginia-publish daily "$@"

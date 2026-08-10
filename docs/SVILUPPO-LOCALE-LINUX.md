@@ -59,8 +59,27 @@ riattivarlo automaticamente.
 Il guard rail condiviso dai comandi giornaliero ed emergenza legge il workflow
 dal `HEAD` che verrebbe pubblicato. Se Quality e' attivo, blocca la pubblicazione
 quando trova `push` o `pull_request`; non la blocca quando l'unico trigger e'
-`workflow_dispatch`. La modalita' `--verify-only` esegue comunque controlli e
-backup, ma termina prima della conferma e del push.
+`workflow_dispatch`. La modalita' `--verify-only` puo' essere ripetuta nello
+stesso giorno, anche quando `HEAD` e' gia' sincronizzato con `origin/main`:
+esegue comunque controlli e backup, ma non legge il limite giornaliero, non
+chiede `PUBBLICA MAIN`, non aggiorna il relativo stato e non esegue push.
+
+La fonte canonica dei tre comandi di pubblicazione e' in
+`scripts/local-linux/`. Dopo una modifica, installarla come utente isolato e
+verificare che sorgente e copia operativa coincidano:
+
+```bash
+sudo -n -u immaginia \
+  /home/immaginia/workspace/immaginia/scripts/local-linux/install-publish-tools
+sudo -n -u immaginia cmp \
+  /home/immaginia/workspace/immaginia/scripts/local-linux/immaginia-publish \
+  /home/immaginia/bin/immaginia-publish
+sudo -n -u immaginia /home/immaginia/bin/immaginia-run \
+  npm run test:local-publish
+```
+
+La suite usa solo fixture temporanee e comandi finti: non accede a GitHub e non
+puo' scrivere il marker operativo o eseguire un push reale.
 
 ## Backup e ripristino
 

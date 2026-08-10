@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+[[ $(id -un) == immaginia ]] || {
+  printf 'ERRORE: eseguire come utente immaginia\n' >&2
+  exit 1
+}
+
+readonly SOURCE_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+readonly TARGET_DIR=/home/immaginia/bin
+readonly FILES=(
+  immaginia-publish
+  immaginia-publish-daily
+  immaginia-publish-emergency
+)
+
+for file in "${FILES[@]}"; do
+  install -m 0750 -- "$SOURCE_DIR/$file" "$TARGET_DIR/$file"
+  cmp -s -- "$SOURCE_DIR/$file" "$TARGET_DIR/$file" || {
+    printf 'ERRORE: installazione non allineata per %s\n' "$file" >&2
+    exit 1
+  }
+done
+
+printf 'INSTALLAZIONE_ALLINEATA=%s\n' "$TARGET_DIR"
