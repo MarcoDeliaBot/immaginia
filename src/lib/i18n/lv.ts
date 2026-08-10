@@ -916,6 +916,7 @@ export const lv: Record<TranslationKey, string> = {
   "account.planFree": "Bezmaksas plāns",
   "account.planPro": "Pro plāns",
   "account.manageBilling": "Pārvaldīt abonementu",
+  "account.recesso": "Atteikums no līguma un naudas atmaksa",
   "account.freeDesc": "Tev ir bezmaksas plāns. Pārej uz Pro, lai atbloķētu visu.",
   "account.proDesc": "Tu esi Pro dalībnieks. Paldies!",
 

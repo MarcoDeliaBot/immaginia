@@ -916,6 +916,7 @@ export const is: Record<TranslationKey, string> = {
   "account.planFree": "Ókeypis áskrift",
   "account.planPro": "Pro áskrift",
   "account.manageBilling": "Stjórna áskrift",
+  "account.recesso": "Riftun og endurgreiðsla",
   "account.freeDesc": "Þú ert með ókeypis áskrift. Uppfærðu í Pro til að opna allt.",
   "account.proDesc": "Þú ert Pro meðlimur. Takk!",
 

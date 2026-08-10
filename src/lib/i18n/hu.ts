@@ -916,6 +916,7 @@ export const hu: Record<TranslationKey, string> = {
   "account.planFree": "Ingyenes csomag",
   "account.planPro": "Pro csomag",
   "account.manageBilling": "Előfizetés kezelése",
+  "account.recesso": "Elállás és visszatérítés",
   "account.freeDesc": "Ingyenes csomagot használsz. Válts Pro-ra, hogy mindent feloldj.",
   "account.proDesc": "Pro tag vagy. Köszönjük!",
 

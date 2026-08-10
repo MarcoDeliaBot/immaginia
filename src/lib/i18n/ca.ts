@@ -916,6 +916,7 @@ export const ca: Record<TranslationKey, string> = {
   "account.planFree": "Pla gratuït",
   "account.planPro": "Pla Pro",
   "account.manageBilling": "Gestiona la subscripció",
+  "account.recesso": "Desistiment i reemborsament",
   "account.freeDesc": "Tens el pla gratuït. Passa a Pro per desbloquejar-ho tot.",
   "account.proDesc": "Ets membre Pro. Gràcies!",
 

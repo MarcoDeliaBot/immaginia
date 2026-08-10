@@ -916,6 +916,7 @@ export const da: Record<TranslationKey, string> = {
   "account.planFree": "Gratis abonnement",
   "account.planPro": "Pro-abonnement",
   "account.manageBilling": "Administrer abonnement",
+  "account.recesso": "Fortrydelse og refusion",
   "account.freeDesc": "Du er på gratisabonnementet. Skift til Pro for at låse alt op.",
   "account.proDesc": "Du er Pro-medlem. Tak!",
 

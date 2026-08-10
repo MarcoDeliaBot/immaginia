@@ -916,6 +916,7 @@ export const ro: Record<TranslationKey, string> = {
   "account.planFree": "Plan gratuit",
   "account.planPro": "Plan Pro",
   "account.manageBilling": "Gestionează abonamentul",
+  "account.recesso": "Retragere și rambursare",
   "account.freeDesc": "Ești pe planul gratuit. Treci la Pro pentru a debloca tot.",
   "account.proDesc": "Ești membru Pro. Mulțumim!",
 

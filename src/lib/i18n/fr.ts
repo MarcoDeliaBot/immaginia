@@ -913,6 +913,7 @@ export const fr: Record<TranslationKey, string> = {
   "account.planFree": "Forfait gratuit",
   "account.planPro": "Forfait Pro",
   "account.manageBilling": "Gérer l'abonnement",
+  "account.recesso": "Rétractation et remboursement",
   "account.freeDesc": "Tu es sur le forfait gratuit. Passe à Pro pour tout débloquer.",
   "account.proDesc": "Tu es membre Pro. Merci !",
 

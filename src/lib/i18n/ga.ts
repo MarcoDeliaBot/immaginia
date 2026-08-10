@@ -916,6 +916,7 @@ export const ga: Record<TranslationKey, string> = {
   "account.planFree": "Plean saor in aisce",
   "account.planPro": "Plean Pro",
   "account.manageBilling": "Bainistigh síntiús",
+  "account.recesso": "Tarraingt siar agus aisíocaíocht",
   "account.freeDesc": "Tá tú ar an bplean saor in aisce. Uasghrádaigh go Pro chun gach rud a dhíghlasáil.",
   "account.proDesc": "Is ball Pro thú. Go raibh maith agat!",
 

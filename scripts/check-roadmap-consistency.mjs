@@ -3500,8 +3500,12 @@ check(
 {
   const reg = read("src/lib/server/recessi.ts");
   check(
-    /const v52 = async/.test(migrazioni) &&
-      /await v52\(\);/.test(migrazioni) &&
+    // ⚠️ v53, non v52: durante il riallineamento del 10/8 l'altra sessione
+    // aveva gia' una `v52` (`project.in_distruzione_dal`) e la mia e' slittata.
+    // Lasciato «v52» il cancello sarebbe rimasto verde grazie alla LORO
+    // migrazione, cioe' avrebbe smesso di guardare questa.
+    /const v53 = async/.test(migrazioni) &&
+      /await v53\(\);/.test(migrazioni) &&
       /"recesso_richiesta",/.test(migrazioni) &&
       /export const registraRichiesta/.test(reg) &&
       /GIORNI_PER_RIMBORSARE = 14/.test(reg) &&
@@ -3511,6 +3515,50 @@ check(
   check(
     !/stripe\.refunds/.test(reg) && !/refunds\.create/.test(reg),
     "e il registro non muove denaro: il rimborso resta un gesto su Stripe",
+  );
+
+  // ⚠️ MISURATO SUL SITO VERO IL 10/8, e sono due difetti della stessa
+  // famiglia: una risposta tranquilla che copre un guasto.
+  const pannello = soloCodice(read("src/app/admin/admin-abbonamenti.tsx"));
+  check(
+    /Promise<RichiestaRecesso\[\] \| null>/.test(soloCodice(reg)) &&
+      /return null;/.test(soloCodice(reg)) &&
+      /dati\.recessi === null/.test(pannello) &&
+      /NON risponde/.test(pannello),
+    "un registro dei recessi muto lo DICE: «nessuna richiesta» non e' la risposta a «non lo so»",
+  );
+  check(
+    /MiB/.test(pannello) && /KiB/.test(pannello),
+    "e lo spazio occupato sotto il GiB si legge, invece di arrotondarsi a «0 GiB»",
+  );
+
+  // ⚠️ IL REGISTRO DEVE AVERE DUE PORTE, O NON E' UN REGISTRO (10/8).
+  // Al primo collaudo ne aveva ZERO: `registraRichiesta` era chiamata solo da
+  // una rotta che nessuna schermata usava, e `chiudiRichiesta` non la chiamava
+  // nessuno. Un elenco in cui non entra niente resta vuoto per sempre; uno da
+  // cui non esce niente cresce per sempre. In tutti e due i casi il numero
+  // «quante ne abbiamo aperte» — l'unico che dice se rispettiamo i 14 giorni —
+  // smette di voler dire qualcosa.
+  const modulo = soloCodice(read("src/app/recesso/recesso-client.tsx"));
+  check(
+    /fetch\("\/api\/recesso"/.test(modulo) &&
+      /data-testid="recesso-invia"/.test(modulo) &&
+      /account\.recesso/.test(read("src/app/(dashboard)/account/page.tsx")) &&
+      /www\.immaginia\.com\/recesso/.test(read("src/features/legal/legal-testi.ts")),
+    "chi ha comprato può chiedere il recesso da una schermata, e i Termini la nominano",
+  );
+  check(
+    /"\/recesso\/:id\/chiudi"/.test(read("src/app/api/[[...route]]/admin.ts")) &&
+      /chiudiRichiesta/.test(read("src/app/api/[[...route]]/admin.ts")) &&
+      /recesso-chiudi-/.test(pannello),
+    "e una richiesta evasa si può chiudere: l'elenco non cresce e basta",
+  );
+  // ⚠️ La conferma si dà solo se la scrittura e' riuscita davvero. Un «richiesta
+  // registrata» detto a vuoto e' la bugia peggiore di quella schermata: la
+  // persona smette di insistere e il termine di legge corre lo stesso.
+  check(
+    /dati\?\.ok === true/.test(modulo) && /erroreTitolo/.test(modulo),
+    "e il modulo conferma solo se la richiesta e' stata davvero registrata",
   );
 }
 
@@ -3626,7 +3674,7 @@ check(
     /export const statoAbbonamenti/.test(dati) &&
       /prezziDuplicatiIn\(env\)/.test(dati) &&
       /confermaInviata" IS NULL/.test(dati) &&
-      /<AdminAbbonamenti dati=\{pagamenti\}/.test(pagina) &&
+      /<AdminAbbonamenti\s+dati=\{pagamenti\}/.test(pagina) &&
       read("src/app/api/[[...route]]/admin.ts").includes('"/abbonamenti"'),
     "il pannello dei pagamenti esiste, legge conferme e prezzi, ed e' montato in /admin",
   );

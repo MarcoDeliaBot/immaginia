@@ -916,6 +916,7 @@ export const sl: Record<TranslationKey, string> = {
   "account.planFree": "Brezplačni paket",
   "account.planPro": "Paket Pro",
   "account.manageBilling": "Upravljaj naročnino",
+  "account.recesso": "Odstop od pogodbe in vračilo denarja",
   "account.freeDesc": "Uporabljaš brezplačni paket. Preklopi na Pro, da odkleneš vse.",
   "account.proDesc": "Si član Pro. Hvala!",
 

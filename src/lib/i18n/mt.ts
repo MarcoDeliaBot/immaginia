@@ -916,6 +916,7 @@ export const mt: Record<TranslationKey, string> = {
   "account.planFree": "Pjan bla ħlas",
   "account.planPro": "Pjan Pro",
   "account.manageBilling": "Immaniġġja l-abbonament",
+  "account.recesso": "Reċess u rimborż",
   "account.freeDesc": "Qed tuża l-pjan bla ħlas. Aġġorna għal Pro biex tiżblokka kollox.",
   "account.proDesc": "Int membru Pro. Grazzi!",
 

@@ -349,6 +349,21 @@ Environment Variables**, non su GitHub.
   lo stesso, la prima cosa da chiedersi è chi altro ha scritto in `.next`:
   ricostruisci prima di indagare. Per i messaggi di React in chiaro, spegni la
   produzione, usa lo sviluppo, poi **ricostruisci**.
+- **Il tetto gzip dell'editor legge ~72 byte in piu' su Windows che in CI**
+  (10/8, misurato). `check-quality-budgets.mjs` ha dato **507.426 / 507.400**
+  su questo computer, rosso, su un albero in cui **nessuno dei 28 file** che
+  quel tetto somma conteneva una sola riga mia — verificato due volte: cercando
+  le mie stringhe nei chunk (zero) e ricostruendo **senza** le mie rotte nuove
+  (507.427, cioe' un byte in piu'). La stessa revisione in CI: **507.355**, e
+  1.676.684 di grezzo contro 1.676.773 qui. Lo scarto e' della macchina — zlib
+  e ordine dei moduli — e il margine vero e' **45 byte**, quindi qui il rosso
+  compare da solo.
+  ⚠️ **Non si alza il tetto e non si «paga» un debito che non esiste**: e' stato
+  calibrato sui numeri della CI, e quelli restano la misura. Prima di pagare
+  byte, chiedersi **se sono tuoi**: `gh run view <id> --log | grep "Peso totale"`
+  dice quanto misura la macchina che decide. E' la stessa famiglia del
+  «bollino verde su UNA macchina» dell'audit SEO: un budget rosso qui non e'
+  un budget rosso.
 - **`npm run check` DISTRUGGE la build E2E** (5/8, e mi ha fatto diagnosticare
   male): dentro `check` c'è `test:warnings`, che fa **un build suo, senza
   `NEXT_PUBLIC_E2E`**. Da quel momento `.next` non contiene più le pagine

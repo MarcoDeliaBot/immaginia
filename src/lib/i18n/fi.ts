@@ -916,6 +916,7 @@ export const fi: Record<TranslationKey, string> = {
   "account.planFree": "Ilmainen paketti",
   "account.planPro": "Pro-paketti",
   "account.manageBilling": "Hallitse tilausta",
+  "account.recesso": "Peruuttaminen ja hyvitys",
   "account.freeDesc": "Sinulla on ilmainen paketti. Siirry Pro-pakettiin avataksesi kaiken.",
   "account.proDesc": "Olet Pro-jäsen. Kiitos!",
 

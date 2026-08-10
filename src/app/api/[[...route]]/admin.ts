@@ -374,6 +374,26 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
   })
+  // ── CHIUDERE UNA RICHIESTA DI RECESSO (10/8) ──────────────────────────────
+  // ⚠️ Senza questa rotta il registro era a SENSO UNICO: le richieste
+  // entravano e non uscivano piu', quindi il pannello avrebbe mostrato per
+  // sempre un elenco che cresce, e il numero «quante ne abbiamo aperte» —
+  // l'unico che dice se stiamo rispettando i quattordici giorni — sarebbe
+  // diventato inutile al secondo cliente. `chiudiRichiesta` esisteva e non la
+  // chiamava nessuno: codice morto e funzione mancante sono la stessa cosa.
+  //
+  // ⛔ QUI NON SI RIMBORSA. Si segna che la richiesta e' stata gestita; il
+  // denaro si e' mosso a mano sul cruscotto Stripe, ed e' una scelta.
+  .post("/recesso/:id/chiudi", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const { chiudiRichiesta } = await import("@/lib/server/recessi");
+    const fatta = await chiudiRichiesta(c.req.param("id"));
+    // 404 e non 200: se la richiesta non c'e' o era gia' chiusa, chi ha premuto
+    // deve vederlo. Un 200 in bianco lascerebbe credere di aver chiuso una cosa
+    // che e' rimasta aperta.
+    if (!fatta) return c.json({ ok: false, error: "non-trovata" }, 404);
+    return c.json({ ok: true });
+  })
   .get("/activity", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {

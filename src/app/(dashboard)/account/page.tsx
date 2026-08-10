@@ -9,6 +9,7 @@
 // nome e avatar si aggiornano subito anche nella navbar, senza re-login.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import Link from "next/link";
 import { SpazioCard } from "./spazio-card";
 import { QuotaAiCard } from "./quota-ai-card";
 import { MetodiAccesso } from "./metodi-accesso";
@@ -763,6 +764,22 @@ const AccountPage = () => {
             </button>
           )}
         </div>
+        {/* ── ⚠️ LA PORTA DEL RECESSO (10/8) ──────────────────────────────────
+            Il registro delle richieste e la rotta che le deposita esistevano
+            dal 10/8 e **niente li chiamava**: un diritto che si può esercitare
+            solo componendo un'email è un diritto che molti non esercitano, e i
+            quattordici giorni corrono lo stesso. È un `Link` e non un pulsante
+            di proposito: il modulo vive su una rotta sua, così non pesa sul
+            JavaScript iniziale di questa pagina. */}
+        <p className="mt-4 text-[15px]">
+          <Link
+            href="/recesso"
+            data-testid="account-recesso"
+            className="font-medium text-primary hover:underline"
+          >
+            {t("account.recesso")}
+          </Link>
+        </p>
       </section>
 
       <McpAccessPanel />

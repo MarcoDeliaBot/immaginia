@@ -916,6 +916,7 @@ export const el: Record<TranslationKey, string> = {
   "account.planFree": "Δωρεάν πλάνο",
   "account.planPro": "Πλάνο Pro",
   "account.manageBilling": "Διαχείριση συνδρομής",
+  "account.recesso": "Υπαναχώρηση και επιστροφή χρημάτων",
   "account.freeDesc": "Έχεις το δωρεάν πλάνο. Αναβάθμισε σε Pro για να τα ξεκλειδώσεις όλα.",
   "account.proDesc": "Είσαι μέλος Pro. Ευχαριστούμε!",
 

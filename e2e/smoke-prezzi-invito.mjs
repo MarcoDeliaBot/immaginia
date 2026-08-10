@@ -12,9 +12,24 @@
 // prezzo qualsiasi»; e che il codice sopravviva davvero al giro sign-up →
 // dashboard, che è l'unica cosa che conta di quel meccanismo.
 // ─────────────────────────────────────────────────────────────────────────────
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 import { BASE_URL } from "./e2e-base.mjs";
+
+// ⚠️ LA VERSIONE DEI TERMINI SI LEGGE DALLA FONTE, NON SI RISCRIVE QUI (10/8).
+// Era incollata a mano — `2026-08-09` — e il 10/8, cambiando la sezione 11 per
+// nominare il modulo di recesso, ha fatto cadere cinque verifiche che non
+// avevano niente di rotto. Una data dei Termini e' **fatta** per cambiare: una
+// prova agganciata al suo valore misura il calendario, non il prodotto, e la
+// tentazione davanti al rosso e' rimettere indietro la versione. Quello che
+// conta e' che l'allegato porti la versione **corrente**, e quella sta in
+// `src/features/legal/versione.ts`. La prova che il numero non diverga fra i
+// due file la fa gia' `tests/conferma-ordine.test.ts`.
+const VERSIONE_TERMINI = (
+  await readFile(new URL("../src/features/legal/versione.ts", import.meta.url), "utf8")
+).match(/VERSIONE_TERMINI = "([0-9-]+)"/)?.[1];
+if (!VERSIONE_TERMINI) throw new Error("versione dei Termini non leggibile dalla fonte");
 
 const fallite = [];
 const check = (c, m) => {
@@ -338,7 +353,7 @@ try {
   );
   check(
     (await pg.locator('[data-testid="conferma-ordine-preview"]').getAttribute("data-allegato")) ===
-      "termini-immaginia-it-2026-08-09.txt",
+      `termini-immaginia-it-${VERSIONE_TERMINI}.txt`,
     "e i Termini viaggiano come allegato, con la lingua e la versione nel nome",
   );
 
@@ -393,7 +408,7 @@ try {
     );
     check(
       (await pg.locator('[data-testid="conferma-ordine-preview"]').getAttribute("data-allegato")) ===
-        `termini-immaginia-${allegato}-2026-08-09.txt`,
+        `termini-immaginia-${allegato}-${VERSIONE_TERMINI}.txt`,
       `${lingua}: allega i Termini in ${allegato}`,
     );
     // ⚠️ La colonna della mail è larga 600px fissi: il tedesco ha parole che

@@ -418,7 +418,9 @@ dizionario. Si sono riscritte quelle che c'erano.
 
 **Il registro dei recessi.** I Termini promettono il rimborso entro 14 giorni e
 sotto non c'era niente: nessuna tabella, nessuno scadenzario. Adesso c'e' il
-registro (**v52**), la rotta che deposita la richiesta, e il pannello che mostra
+registro (**v53** — era v52, ma nel riallineamento con l'altra sessione quel
+numero era gia' loro: `project.in_distruzione_dal`), la rotta che deposita la
+richiesta, e il pannello che mostra
 quante ce ne sono e **di quanti giorni siamo in ritardo**. ⚠️ Il denaro non si
 muove dal codice: il rimborso resta un gesto su Stripe.
 
@@ -431,14 +433,109 @@ Piu' l'elenco dei recessi aperti.
 
 ### 7. Le prove
 
-`npm run check` **verde**. 2.508 unitarie (13 sul modello di capacita', 12 sulle
-tre situazioni, 5 sull'ordine dei controlli), **752 cancelli** (10 nuovi, tutti
-collaudati), nove suite del browser verdi — `test-db-round` da 27 a **32**
+`npm run check` **verde**. 2.523 unitarie (13 sul modello di capacita', 12 sulle
+tre situazioni, 5 sull'ordine dei controlli), **754 cancelli** (12 nuovi, tutti
+collaudati), nove suite del browser verdi — `test-db-round` da 27 a **35**
 verifiche.
 
 ⚠️ Due cancelli sono passati per il motivo sbagliato al primo collaudo, e li ho
 stretti: uno misurava l'ordine leggendo il **tipo** invece dei `return`, l'altro
 cercava `DISTINCT ON` nel sorgente grezzo e lo trovava **nel commento**.
+
+### 8. Il collaudo in produzione, e due difetti che solo lui poteva trovare
+
+Distribuito con le vendite spente, e poi **misurato sul sito vero** dal browser
+di Marco. Le cose che funzionano: `/api/admin/abbonamenti` risponde, gli **otto**
+prezzi risultano presenti e distinti (`presenti: 8, attese: 8`, nessun mancante e
+nessun duplicato), la rotta del recesso esiste ed e' protetta (401 senza
+accesso), `/acquista` dice **la causa vera** — «I piani a pagamento non sono
+ancora attivi: oggi non si puo' comprare nulla. Durante la beta aperta e' tutto
+gratis» — e la conferma dopo l'acquisto nomina il **piano vero**: `?piano=pro`
+da' «Benvenuto in Pro», `?piano=ultra` da' «Benvenuto in Ultra». Nessun
+abbonamento e' stato creato: e' una finestra che si apre su un parametro.
+
+⚠️ **E due difetti che in locale non si vedevano, perche' i dati finti erano
+comodi.** Sono la stessa famiglia: **una risposta tranquilla che copre un
+guasto.**
+
+**«Occupato: 0 GiB»** — lo spazio davvero occupato in produzione e' 23.365.598
+byte, cioe' **22 MiB**, e il pannello lo arrotondava a zero. Il numero che esiste
+per rispondere a «quanto spazio stiamo usando» rispondeva «niente». In locale la
+prova passava le sue misure in GiB, quindi non l'ha mai chiesto. Adesso l'unita'
+si sceglie sul valore: GiB, MiB, KiB.
+
+**«Nessuna richiesta aperta»** — con la tabella dei recessi **non ancora creata**.
+`richiesteAperte()` prendeva l'errore e tornava un elenco vuoto, e il pannello
+leggeva quel vuoto come una buona notizia: la frase piu' rassicurante della
+schermata era anche quella che appariva quando le richieste **si stavano
+perdendo**. Adesso torna `null`, che e' una terza risposta — «non lo so» — e il
+pannello la mostra come guasto rosso, dicendo che probabilmente manca la
+migrazione. Una sonda che rassicura da spenta non e' una sonda.
+
+⛔ **Quello che NON si e' potuto collaudare, e perche'.** «Acquisto Pro fino alla
+pagina Stripe»: con le vendite spente quel percorso **non esiste**, e si ferma su
+`/acquista` prima che Stripe venga contattato. Non e' un difetto, e' il progetto
+— ma va detto che quel pezzo di strada resta non percorso finche' Marco non
+autorizza. E la **migrazione v53 non e' stata eseguita**: il tentativo e' stato
+bloccato, quindi la tabella `recesso_richiesta` in produzione **non c'e' ancora**.
+E' esattamente il motivo per cui il pannello adesso lo dice invece di tacere.
+
+### 9. Il registro dei recessi non aveva porte, ed era codice morto in due sensi
+
+⚠️ **Trovato guardando chi chiama che cosa, ed e' il difetto peggiore del
+blocco.** Il registro delle richieste, la rotta che le deposita e il pannello
+che le mostra erano stati costruiti tutti e tre — e **niente li collegava al
+mondo**:
+
+· `registraRichiesta` la chiamava soltanto `POST /api/recesso`, e quella rotta
+  non la usava **nessuna schermata**: nessun pulsante, nessun modulo, niente. I
+  Termini dicevano «scrivici a info@immaginia.com», quindi una richiesta vera
+  sarebbe arrivata in una casella di posta e il registro sarebbe rimasto vuoto
+  per sempre;
+· `chiudiRichiesta` **non la chiamava nessuno**: una volta entrata, una
+  richiesta non poteva piu' uscire. Il pannello avrebbe mostrato un elenco che
+  cresce, e «quante ne abbiamo aperte» — l'unico numero che dice se stiamo
+  rispettando i quattordici giorni — sarebbe diventato inutile al secondo
+  cliente.
+
+Un registro senza ingresso resta vuoto; uno senza uscita cresce e basta. In
+tutti e due i casi il pannello avrebbe detto una cosa tranquilla — «Nessuna
+richiesta aperta» — che e' la stessa forma dei due difetti trovati in
+produzione poche ore prima. Non e' un caso: e' il modo in cui questa superficie
+sbaglia.
+
+**Adesso le porte ci sono tutte e due.**
+
+**L'ingresso** e' `/recesso`: due scelte (recedo / chiedo un rimborso), un
+motivo facoltativo — il recesso e' un diritto e non si motiva (art. 52) — e un
+pulsante. Sta dietro l'accesso, perche' registrare una richiesta vuole un
+contratto, e si raggiunge dal proprio account sotto «Abbonamento». I Termini
+(sez. 11) adesso lo nominano **prima** dell'email, che resta valida: l'art. 54
+chiede una dichiarazione esplicita, non un formato, e fra «componi un'email» e
+«premi un pulsante» c'e' la differenza fra un diritto scritto e un diritto
+usato. ⚠️ Cambiando il testo dei Termini e' cambiata anche la loro **versione**
+(10 agosto 2026), che e' quella registrata insieme a ogni consenso: quattro
+attese sul nome dell'allegato sono state spostate con lei.
+
+⚠️ **E la conferma non mente.** Il modulo dice «registrata» **solo** se il
+corpo della risposta lo conferma, non se lo stato e' 200: un falso «registrata»
+fa smettere di insistere una persona il cui termine sta scadendo, ed e' il
+difetto piu' caro che questa schermata possa avere. Quando la scrittura
+fallisce compare l'indirizzo email, con scritto che quella vale lo stesso e che
+la data che conta e' quella della sua email.
+
+**L'uscita** e' il pulsante «gestita» accanto a ogni richiesta nel pannello, che
+chiama `POST /api/admin/recesso/:id/chiudi` e poi **rilegge l'elenco dal
+database** invece di togliere la riga a mano. ⛔ Chiudere **non rimborsa**: il
+denaro si e' mosso a mano su Stripe, e questo dice soltanto che e' successo.
+
+**Le prove.** `e2e/smoke-recesso.mjs`, sette verifiche, costruita intorno alla
+coppia simmetrica: scrittura riuscita → conferma; scrittura fallita → **niente
+conferma** e l'email. La seconda e' il controllo positivo della prima, perche'
+senza «conferma» sarebbe una risposta che vale per tutto. Piu' due verifiche in
+`test-db-round` sul pulsante «gestita» (che chiami la rotta con **l'id giusto**:
+uno sbagliato chiuderebbe la pratica di un altro). E tre cancelli nuovi, tutti
+collaudati reintroducendo il difetto: sette ancore diverse, sette rossi.
 
 ## 10 agosto 2026 (ottavo blocco) - Marco ha riletto tutto, e aveva ragione su cinque punti
 

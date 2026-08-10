@@ -913,6 +913,7 @@ export const sq: Record<TranslationKey, string> = {
   "account.planFree": "Plani falas",
   "account.planPro": "Plani Pro",
   "account.manageBilling": "Menaxho abonimin",
+  "account.recesso": "Tërheqja nga kontrata dhe rimbursimi",
   "account.freeDesc": "Je në planin falas. Kalo në Pro për të zhbllokuar gjithçka.",
   "account.proDesc": "Je anëtar Pro. Faleminderit!",
 

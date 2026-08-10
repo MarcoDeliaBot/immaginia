@@ -34,8 +34,8 @@ export const UPDATED_EN = "Last updated: 20 July 2026";
 // ⚠️ I Termini hanno la LORO data. Fino all’8/8 usavano quella della
 // Privacy, quindi riscrivere il contratto avrebbe fatto dichiarare
 // all’informativa una revisione che non c’e’ stata.
-export const TERMS_UPDATED_IT = "Ultimo aggiornamento: 9 agosto 2026";
-export const TERMS_UPDATED_EN = "Last updated: 9 August 2026";
+export const TERMS_UPDATED_IT = "Ultimo aggiornamento: 10 agosto 2026";
+export const TERMS_UPDATED_EN = "Last updated: 10 August 2026";
 
 export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
   privacy: {
@@ -328,7 +328,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           h: "11. Il diritto di recesso di 14 giorni",
           p: [
             "Se sei un consumatore — cioè compri per scopi che non riguardano la tua attività professionale — hai 14 giorni dalla conclusione del contratto per cambiare idea, senza dover dare nessuna motivazione.",
-            "Per esercitarlo basta scriverci a info@immaginia.com prima che i 14 giorni finiscano. Non serve un modulo particolare: bastano il tuo nome, l’indirizzo email dell’account e una frase come «recedo dal contratto concluso il [data]». Se preferisci puoi copiare questa formula, che è quella prevista dalla legge: «Con la presente comunico il recesso dal contratto di fornitura del servizio Immaginia concluso il [data]. Nome: [—]. Email dell’account: [—]. Data: [—].»",
+            "Il modo più rapido è il modulo che trovi nel tuo account, alla voce «Recesso e rimborso» (www.immaginia.com/recesso): la tua richiesta viene registrata subito, con la data. In alternativa basta scriverci a info@immaginia.com prima che i 14 giorni finiscano. Non serve un modulo particolare: bastano il tuo nome, l’indirizzo email dell’account e una frase come «recedo dal contratto concluso il [data]». Se preferisci puoi copiare questa formula, che è quella prevista dalla legge: «Con la presente comunico il recesso dal contratto di fornitura del servizio Immaginia concluso il [data]. Nome: [—]. Email dell’account: [—]. Data: [—].»",
             "Il nostro è un servizio digitale continuativo, non un contenuto che si scarica una volta: quindi non perdi il diritto di recesso per il fatto che il servizio sia già attivo.",
             "Quanto ti rimborsiamo dipende da una cosa sola: se al momento dell’ordine ti abbiamo chiesto, con una spunta dedicata, di attivare il servizio subito, spiegandoti che in caso di recesso avresti pagato la parte proporzionale. Se quella spunta c’era, paghi solo i giorni in cui hai avuto il servizio, calcolati sul prezzo totale concordato. Se non c’era, ti rimborsiamo tutto, senza trattenere niente.",
             "Il rimborso arriva entro 14 giorni dalla tua comunicazione, con lo stesso mezzo di pagamento che hai usato, senza costi per te.",
@@ -575,7 +575,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           h: "11. The 14-day right of withdrawal",
           p: [
             "If you are a consumer — that is, you are buying for purposes outside your trade or profession — you have 14 days from entering the contract to change your mind, with no reason needed.",
-            "To exercise it, just write to info@immaginia.com before the 14 days are up. No particular form is required: your name, the account email address and a sentence such as «I withdraw from the contract entered into on [date]» will do. If you prefer, you can copy this wording, which is the one the law provides: «I hereby give notice that I withdraw from the contract for the supply of the Immaginia service entered into on [date]. Name: [—]. Account email: [—]. Date: [—].»",
+            "The quickest way is the form in your account, under «Withdrawal and refunds» (www.immaginia.com/recesso): your request is recorded straight away, with the date. Alternatively, just write to info@immaginia.com before the 14 days are up. No particular form is required: your name, the account email address and a sentence such as «I withdraw from the contract entered into on [date]» will do. If you prefer, you can copy this wording, which is the one the law provides: «I hereby give notice that I withdraw from the contract for the supply of the Immaginia service entered into on [date]. Name: [—]. Account email: [—]. Date: [—].»",
             "Ours is a continuing digital service, not a one-off download: so you do not lose the right of withdrawal merely because the service is already running.",
             "How much we refund depends on one thing only: whether, when you ordered, we asked you with a dedicated tick box to start the service immediately, explaining that on withdrawal you would pay the proportionate part. If that tick box was there, you pay only for the days you had the service, calculated on the total agreed price. If it was not, we refund everything, with nothing withheld.",
             "The refund reaches you within 14 days of your notice, by the same payment method you used, at no cost to you.",

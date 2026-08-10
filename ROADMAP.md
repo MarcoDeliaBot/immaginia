@@ -12952,6 +12952,30 @@ visivo resta il re.
 
 ## ✅ FATTO (in produzione) — sintesi
 
+### Il percorso del denaro, distribuito **spento** (10/8)
+**La capacità cresce con chi paga**: gli 8 GiB non sono più il tetto del
+prodotto ma il bacino del piano gratuito, e ogni abbonato attivo porta i suoi
+25 GB (Pro) o 100 GB (Ultra) — *derivati* contando gli abbonamenti a ogni
+lettura, mai accumulati, così disdetta, rinnovo, cambio piano e riabbonamento
+tornano da sé senza doppi conteggi. Stessa regola per l'AI (20.000 di base +
+400/Pro + 1.500/Ultra). Il freno d'emergenza resta, separato e riconoscibile.
+Più: il lettore dei due formati di Stripe, la conferma d'ordine che nomina il
+piano vero, il registro dei recessi con il termine di 14 giorni (⛔ il denaro
+resta un gesto a mano su Stripe), e il pannello `/admin → Pagamenti`.
+⚠️ **Misurato sul sito vero il 10/8** — e il collaudo in produzione ha trovato
+due difetti che i dati finti non mostravano: 22 MiB occupati letti come
+«0 GiB», e «Nessuna richiesta aperta» detto con la tabella dei recessi
+inesistente. Tutti e due erano *una risposta tranquilla che copre un guasto*.
+**Il recesso ha due porte, e prima non ne aveva nessuna**: chi ha comprato
+lo chiede da `/recesso` (raggiungibile dal proprio account, e i Termini lo
+nominano prima dell'email, che resta valida), e una richiesta evasa si chiude
+dal pannello. Prima `registraRichiesta` la chiamava solo una rotta che nessuna
+schermata usava, e `chiudiRichiesta` era codice morto: un registro senza
+ingresso resta vuoto per sempre, uno senza uscita cresce e basta.
+⚠️ La versione dei Termini è passata al **10 agosto 2026**, ed è quella che
+viene registrata insieme a ogni consenso.
+⛔ **`PIANI_A_PAGAMENTO_ATTIVI` è `false`**: nessuno può comprare.
+
 ### Editor e strumenti
 Griglia/righelli/guide (#55) · calamita e allinea (#56) · **guide di
 distanza numeriche stile Canva + calamita di equidistanza** (19/7: badge
@@ -13122,7 +13146,9 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 | Cosa | Dove | Effetto | Guida |
 |---|---|---|---|
 | Chiavi OAuth Google + GitHub | Console Google / GitHub → env Vercel | Login social attivo (M2) | `docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md` — 10 min |
-| Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
+| ~~Chiavi Stripe + webhook~~ ✅ **FATTO (10/8, Marco)** — identità verificata, account live, otto Price ID IVA inclusa, webhook con sette eventi. **Verificato in produzione il 10/8**: `presenti: 8, attese: 8`, nessun prezzo mancante e nessun duplicato | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
+| ⛔ **Eseguire la migrazione `v53`** — la tabella `recesso_richiesta` in produzione **non c'è** | [www.immaginia.com/admin](https://www.immaginia.com/admin) → blocco **Sistema** → pulsante **«Esegui la migrazione»** | Le richieste di recesso e rimborso vengono **registrate** invece di perdersi: i Termini promettono il rimborso entro 14 giorni, e senza tabella quel termine non lo sorveglia nessuno. Finché manca, il pannello lo dichiara in rosso | **1 minuto.** Nessuna chiave: basta la tua sessione. La migrazione è additiva e ripetibile — il 10/8 ho provato a eseguirla io e la richiesta è stata bloccata |
+| ⛔ **Autorizzare l'accensione delle vendite del Pro** | decisione tua, poi lo faccio io: `PIANI_A_PAGAMENTO_ATTIVI = true` in `src/features/prezzi/listino.ts` | Oggi `/acquista` risponde «i piani a pagamento non sono ancora attivi» e nessuno può comprare. ⚠️ **Finché è giù, il tratto «acquisto Pro fino alla pagina Stripe» non si può collaudare**: il percorso si ferma prima che Stripe venga contattato. L'**Ultra resta escluso a parte** — 100 GB, 1.500 operazioni AI, musica con voce e accesso anticipato non sono consegnabili oggi | una tua frase; il codice è pronto e distribuito spento |
 | ~~RESEND_API_KEY~~ **SMTP di casa** | env Vercel: `SMTP_HOST`, `SMTP_PORT` (465 SSL / 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Email recupero password dal TUO server (18/7: Resend non serve più) | codice pronto; consigliati SPF+DKIM sul dominio |
 | ~~Comprare immaginia.com~~ ~~collegarlo~~ → ✅✅ **FATTO — Immaginia VIVE su www.immaginia.com** (18/7). Codice aggiornato (link reset domain-aware, metadataBase, canonical). Consigliato SOLO: settare `AUTH_URL=https://www.immaginia.com` su Vercel (facoltativo: `trustHost` già copre) | — | Brand definitivo M2 raggiunto lato dominio | quando attiverai OAuth, i redirect useranno www.immaginia.com (guida pronta) |
 | ~~Hosting n8n~~ ✅ **FATTO — n8n NOSTRO su `n8n.primisugoogle.com`** (21/7) | macchina Linux domestica separata, nostro dominio | Fabbrica template #74 (M4) **sbloccata** + automazioni | endpoint `/api/templates/ingest` ✅ FATTO (22/7); resta il workflow n8n |

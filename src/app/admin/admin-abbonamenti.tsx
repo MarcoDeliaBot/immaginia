@@ -24,9 +24,11 @@
 // ⚠️ I colori passano dai token `--adm-`, mai un esadecimale qui dentro: è la
 // regola della console, e i token in oklch vivono in `admin-tema.css`.
 // ─────────────────────────────────────────────────────────────────────────────
+import * as React from "react";
 import { AlertTriangle, CheckCircle2, CreditCard } from "lucide-react";
 
 import { AdminBlocco } from "./admin-blocco";
+import { adminHeaders } from "./admin-types";
 
 export interface StatoAbbonamentiUI {
   venditeAccese: boolean;
@@ -50,18 +52,38 @@ export interface StatoAbbonamentiUI {
     aiBase: number;
     aiImpegnata: number;
   } | null;
-  recessi: {
-    id: string;
-    email: string | null;
-    tipo: string;
-    quando: string;
-    giorniRimasti: number;
-  }[];
+  recessi:
+    | {
+        id: string;
+        email: string | null;
+        tipo: string;
+        quando: string;
+        giorniRimasti: number;
+      }[]
+    | null;
 }
 
-/** Byte in una forma che si legge a colpo d'occhio. */
-const gb = (byte: number): string =>
-  `${(byte / (1024 * 1024 * 1024)).toLocaleString("it-IT", { maximumFractionDigits: 1 })} GiB`;
+/**
+ * Byte in una forma che si legge a colpo d'occhio.
+ *
+ * ⚠️ L'unità si sceglie sul valore, e non è un vezzo grafico: con i GiB fissi i
+ * 22 MB davvero occupati in produzione si leggevano **«0 GiB»**, cioè il
+ * numero che esiste per dire quanto spazio c'è diceva «non c'è niente».
+ * Misurato sul sito il 10/8. Uno zero arrotondato è indistinguibile da uno zero
+ * vero, e questa è la riga da cui si decide se il prodotto sta per finire lo
+ * spazio: sotto il GiB si passa ai MiB, sotto il MiB ai KiB.
+ */
+const gb = (byte: number): string => {
+  const n = typeof byte === "number" && Number.isFinite(byte) && byte > 0 ? byte : 0;
+  const G = 1024 * 1024 * 1024;
+  const M = 1024 * 1024;
+  const num = (v: number, d: number) => v.toLocaleString("it-IT", { maximumFractionDigits: d });
+  if (n >= G) return `${num(n / G, 1)} GiB`;
+  if (n >= M) return `${num(n / M, 0)} MiB`;
+  // Lo zero esatto tiene l'unità: nella frase della capacità si legge meglio,
+  // ed è l'unico caso in cui «0 GiB» non nasconde niente.
+  return n > 0 ? `${num(Math.max(1, n / 1024), 0)} KiB` : "0 GiB";
+};
 
 const Riga = ({
   ok,
@@ -113,11 +135,66 @@ const normalizza = (d: StatoAbbonamentiUI | null): StatoAbbonamentiUI | null => 
     },
     capacita:
       d.capacita && typeof d.capacita === "object" ? d.capacita : null,
-    recessi: Array.isArray(d.recessi) ? d.recessi : [],
+    // ⚠️ Qui `null` si CONSERVA: è la risposta «il registro non risponde», e
+    // degradarla a elenco vuoto rimetterebbe in piedi la bugia rassicurante.
+    recessi: Array.isArray(d.recessi) ? d.recessi : null,
   };
 };
 
-export const AdminAbbonamenti = ({ dati: grezzi }: { dati: StatoAbbonamentiUI | null }) => (
+/**
+ * «Gestita»: segna che la richiesta è stata evasa.
+ *
+ * ⛔ **Non rimborsa.** Il denaro si è mosso a mano su Stripe, e questo pulsante
+ * dice soltanto che è successo. Automatizzare un movimento di denaro è una cosa
+ * che si decide, non che si aggiunge di passaggio.
+ *
+ * ⚠️ E se la chiusura fallisce lo **dice**: un pulsante che si spegne in
+ * silenzio farebbe credere di aver chiuso una pratica che è rimasta aperta,
+ * mentre il termine di legge continua a correre.
+ */
+const ChiudiRecesso = ({
+  id,
+  adminKey,
+  onFatto,
+}: {
+  id: string;
+  adminKey?: string;
+  onFatto?: () => void;
+}) => {
+  const [stato, setStato] = React.useState<"pronto" | "invio" | "errore">("pronto");
+  return (
+    <button
+      type="button"
+      data-testid={`recesso-chiudi-${id}`}
+      disabled={stato === "invio"}
+      onClick={async () => {
+        setStato("invio");
+        const r = await fetch(`/api/admin/recesso/${encodeURIComponent(id)}/chiudi`, {
+          method: "POST",
+          headers: adminHeaders(adminKey ?? "", true),
+        }).catch(() => null);
+        if (r?.ok) {
+          onFatto?.();
+          return;
+        }
+        setStato("errore");
+      }}
+      className="min-h-11 rounded-xl border border-adm-border bg-adm-surface px-3 text-[14px] font-medium text-adm-fg transition hover:bg-adm-surface-2 disabled:opacity-50"
+    >
+      {stato === "invio" ? "…" : stato === "errore" ? "non chiusa, riprova" : "gestita"}
+    </button>
+  );
+};
+
+export const AdminAbbonamenti = ({
+  dati: grezzi,
+  adminKey,
+  onCambiato,
+}: {
+  dati: StatoAbbonamentiUI | null;
+  adminKey?: string;
+  onCambiato?: () => void;
+}) => (
   ((dati) => (
   <AdminBlocco
     testId="admin-abbonamenti"
@@ -273,19 +350,24 @@ export const AdminAbbonamenti = ({ dati: grezzi }: { dati: StatoAbbonamentiUI | 
             Richieste di recesso e rimborso
           </p>
           <Riga
-            ok={!dati.recessi.some((r) => r.giorniRimasti < 0)}
+            ok={dati.recessi !== null && !dati.recessi.some((r) => r.giorniRimasti < 0)}
             testId="abbonamenti-recessi"
           >
-            {dati.recessi.length === 0
-              ? "Nessuna richiesta aperta."
-              : dati.recessi.some((r) => r.giorniRimasti < 0)
-                ? `${dati.recessi.filter((r) => r.giorniRimasti < 0).length} richieste OLTRE i 14 giorni di legge.`
-                : `${dati.recessi.length} richieste aperte, tutte entro i termini.`}
+            {/* ⚠️ Tre risposte, non due: la terza è «non lo so». Un registro
+                muto e un registro vuoto dicevano la stessa frase, e la frase
+                era quella tranquilla. */}
+            {dati.recessi === null
+              ? "Il registro dei recessi NON risponde: probabilmente la migrazione non è stata eseguita. Finché è così una richiesta di rimborso può arrivare e non essere registrata."
+              : dati.recessi.length === 0
+                ? "Nessuna richiesta aperta."
+                : dati.recessi.some((r) => r.giorniRimasti < 0)
+                  ? `${dati.recessi.filter((r) => r.giorniRimasti < 0).length} richieste OLTRE i 14 giorni di legge.`
+                  : `${dati.recessi.length} richieste aperte, tutte entro i termini.`}
           </Riga>
-          {dati.recessi.length > 0 && (
+          {dati.recessi !== null && dati.recessi.length > 0 && (
             <ul className="mt-1 space-y-1" data-testid="recessi-elenco">
               {dati.recessi.slice(0, 10).map((r) => (
-                <li key={r.id} className="text-[14px] text-adm-muted">
+                <li key={r.id} className="flex flex-wrap items-center gap-2 text-[14px] text-adm-muted">
                   <span className="tabular-nums">{r.quando}</span> · {r.tipo}
                   {r.email ? ` · ${r.email}` : ""} ·{" "}
                   <span className={r.giorniRimasti < 0 ? "font-semibold text-adm-danger" : ""}>
@@ -293,6 +375,7 @@ export const AdminAbbonamenti = ({ dati: grezzi }: { dati: StatoAbbonamentiUI | 
                       ? `in ritardo di ${-r.giorniRimasti} giorni`
                       : `${r.giorniRimasti} giorni al termine`}
                   </span>
+                  <ChiudiRecesso id={r.id} adminKey={adminKey} onFatto={onCambiato} />
                 </li>
               ))}
             </ul>

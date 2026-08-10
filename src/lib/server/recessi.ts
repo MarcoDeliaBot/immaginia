@@ -78,10 +78,20 @@ export const registraRichiesta = async (opts: {
   }
 };
 
-/** Le richieste ancora aperte, la più vecchia per prima: è quella che scade. */
+/**
+ * Le richieste ancora aperte, la più vecchia per prima: è quella che scade.
+ *
+ * ⚠️ Torna **`null`** se il registro non si riesce a leggere, e non un elenco
+ * vuoto. La differenza non è formale: «nessuna richiesta aperta» è la frase più
+ * rassicurante del pannello, e prima di questa riga era anche la risposta che
+ * arrivava quando la tabella **non esisteva** — cioè quando le richieste si
+ * stavano perdendo. Misurato in produzione il 10/8: il pannello diceva «Nessuna
+ * richiesta aperta» con la migrazione non ancora eseguita. Una sonda che
+ * risponde «tutto a posto» anche da spenta non è una sonda.
+ */
 export const richiesteAperte = async (
   adesso: number = Date.now(),
-): Promise<RichiestaRecesso[]> => {
+): Promise<RichiestaRecesso[] | null> => {
   try {
     const r = await db.execute(sql`
       SELECT "id", "userId", "email", "tipo", "motivo",
@@ -105,8 +115,9 @@ export const richiesteAperte = async (
         giorniRimasti: giorniRimasti(creata, adesso),
       };
     });
-  } catch {
-    return [];
+  } catch (e) {
+    console.error("[recesso] registro NON leggibile", e);
+    return null;
   }
 };
 

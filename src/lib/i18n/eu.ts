@@ -916,6 +916,7 @@ export const eu: Record<TranslationKey, string> = {
   "account.planFree": "Doako plana",
   "account.planPro": "Pro plana",
   "account.manageBilling": "Kudeatu harpidetza",
+  "account.recesso": "Atzera egitea eta dirua itzultzea",
   "account.freeDesc": "Doako planean zaude. Igo Pro-ra dena desblokeatzeko.",
   "account.proDesc": "Pro kidea zara. Eskerrik asko!",
 

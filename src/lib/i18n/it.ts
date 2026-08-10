@@ -935,6 +935,7 @@ export const it: Record<TranslationKey, string> = {
   "account.planFree": "Piano Gratuito",
   "account.planPro": "Piano Pro",
   "account.manageBilling": "Gestisci abbonamento",
+  "account.recesso": "Recesso e rimborso",
   "account.freeDesc": "Stai usando Immaginia gratis. Passa a Pro per sbloccare tutto.",
   "account.proDesc": "Sei un membro Pro. Grazie!",
 

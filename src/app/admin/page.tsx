@@ -657,7 +657,9 @@ const AdminPage = () => {
           />
         )}
 
-        {mostra("numeri") && <AdminAbbonamenti dati={pagamenti} />}
+        {mostra("numeri") && (
+          <AdminAbbonamenti dati={pagamenti} adminKey={key} onCambiato={() => void load(key, true)} />
+        )}
 
         {mostra("numeri") && <AdminActivityList acts={acts} />}
       </div>

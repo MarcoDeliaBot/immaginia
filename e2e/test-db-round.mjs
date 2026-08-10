@@ -20,6 +20,15 @@ console.log("— A) pannello /admin —");
   const GOOD = "imm-setup-2026";
   /** Il corpo dell'ultima decisione mandata dal pannello, per poterlo leggere. */
   let decisione = null;
+  // ⚠️ Il pannello si prova in DUE stati, e il secondo e' quello scomodo (10/8):
+  // spazio occupato sotto il GiB, e registro dei recessi muto. Tutti e due sono
+  // difetti trovati misurando il sito vero, non immaginandoli.
+  let chiusa = null;
+  let occupatiFinti = 3 * 1024 ** 3;
+  let recessiFinti = [
+    { id: "r1", email: "tizio@example.com", tipo: "rimborso", quando: "2026-07-20 09:00", giorniRimasti: -3 },
+    { id: "r2", email: null, tipo: "recesso", quando: "2026-08-09 09:00", giorniRimasti: 13 },
+  ];
   await page.route("**/api/admin/**", (route) => {
     const url = new URL(route.request().url());
     // La chiave viaggia nell'INTESTAZIONE, non nella URL. Questo mock leggeva
@@ -51,6 +60,18 @@ console.log("— A) pannello /admin —");
     // Si risponde con un caso SCOMODO — una conferma d'ordine non partita e un
     // prezzo mancante — perche' un pannello che si prova solo a tutto verde non
     // dice niente su cio' per cui esiste: farsi accorgere di un guasto.
+    // La chiusura di una richiesta: si registra CHI, perche' un pulsante che
+    // chiama la rotta con l'id sbagliato chiuderebbe la pratica di un altro.
+    const chiudi = url.pathname.match(/\/recesso\/([^/]+)\/chiudi$/);
+    if (chiudi) {
+      chiusa = decodeURIComponent(chiudi[1]);
+      recessiFinti = [];
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ ok: true }),
+      });
+    }
     if (url.pathname.endsWith("/abbonamenti"))
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: {
         venditeAccese: false,
@@ -61,7 +82,7 @@ console.log("— A) pannello /admin —");
         // Un Pro attivo: la capacita' deve valere bacino + 25 GiB, e il margine
         // deve essere quello che resta davvero.
         capacita: {
-          byteOccupati: 3 * 1024 ** 3,
+          byteOccupati: occupatiFinti,
           bacinoGratuito: 8 * 1024 ** 3,
           impegnataDagliAbbonati: 25 * 1024 ** 3,
           capacitaTotale: 33 * 1024 ** 3,
@@ -73,10 +94,7 @@ console.log("— A) pannello /admin —");
         },
         // ⚠️ Una in ritardo: un pannello provato solo col verde non dice niente
         // su cio' per cui esiste.
-        recessi: [
-          { id: "r1", email: "tizio@example.com", tipo: "rimborso", quando: "2026-07-20 09:00", giorniRimasti: -3 },
-          { id: "r2", email: null, tipo: "recesso", quando: "2026-08-09 09:00", giorniRimasti: 13 },
-        ],
+        recessi: recessiFinti,
       } }) });
     if (url.pathname.endsWith("/decidi")) {
       decisione = route.request().postDataJSON();
@@ -204,6 +222,60 @@ console.log("— A) pannello /admin —");
   check(
     (await page.textContent('[data-testid="recessi-elenco"]')).includes("in ritardo di 3"),
     "e si legge di quanti giorni siamo in ritardo",
+  );
+
+  // ── ⚠️ IL SECONDO STATO: I DUE DIFETTI TROVATI SUL SITO VERO (10/8) ───────
+  // 1. 22 MB occupati si leggevano «0 GiB»: il numero che esiste per dire
+  //    quanto spazio c'e' diceva «non ce n'e'».
+  // 2. Il registro dei recessi rispondeva «Nessuna richiesta aperta» anche
+  //    quando la tabella NON esisteva — cioe' quando le richieste si perdono.
+  //    Una sonda che rassicura da spenta non e' una sonda.
+  occupatiFinti = 22 * 1024 ** 2; // 22 MiB: sotto il GiB
+  recessiFinti = null; // il registro non risponde
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await apriBlocco(page, "admin-abbonamenti", 8000);
+  await page.waitForSelector('[data-testid="cap-occupato"]', { timeout: 8000 });
+  const occ = (await page.textContent('[data-testid="cap-occupato"]')).trim();
+  check(
+    occ.includes("22") && occ.includes("MiB"),
+    `22 MB occupati si leggono, non si arrotondano a zero (${occ})`,
+  );
+  const rec2 = await page.textContent('[data-testid="abbonamenti-recessi"]');
+  check(
+    /NON risponde/.test(rec2) && !/Nessuna richiesta/.test(rec2),
+    `un registro muto lo dice, invece di rassicurare (${rec2.replace(/\s+/g, " ").slice(0, 70)})`,
+  );
+  check(
+    await page.locator('[data-testid="abbonamenti-recessi"]').getAttribute("data-ok") === "0",
+    "e un registro muto e' segnato come guasto, non come normalita'",
+  );
+
+  // ── ⚠️ UNA RICHIESTA EVASA SI CHIUDE (10/8) ───────────────────────────────
+  // Senza questo pulsante il registro era a senso unico: le richieste
+  // entravano e non uscivano piu', e «quante ne abbiamo aperte» — l'unico
+  // numero che dice se rispettiamo i 14 giorni — sarebbe diventato inutile al
+  // secondo cliente. ⛔ Chiudere NON rimborsa: il denaro si e' mosso a mano su
+  // Stripe, e questo dice soltanto che e' successo.
+  recessiFinti = [
+    { id: "r1", email: "tizio@example.com", tipo: "rimborso", quando: "2026-07-20 09:00", giorniRimasti: -3 },
+  ];
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await apriBlocco(page, "admin-abbonamenti", 8000);
+  await page.waitForSelector('[data-testid="recesso-chiudi-r1"]', { timeout: 8000 });
+  await page.click('[data-testid="recesso-chiudi-r1"]');
+  await page
+    .waitForFunction(
+      () => !document.querySelector('[data-testid="recesso-chiudi-r1"]'),
+      { timeout: 8000 },
+    )
+    .catch(() => {});
+  check(
+    chiusa === "r1",
+    `«gestita» chiama la rotta di chiusura con l'id giusto (${chiusa ?? "nessuna chiamata"})`,
+  );
+  check(
+    (await page.locator('[data-testid="recesso-chiudi-r1"]').count()) === 0,
+    "e l'elenco si rilegge dal database invece di togliere la riga a mano",
   );
 
   await apriBlocco(page, "admin-activity", 8000);

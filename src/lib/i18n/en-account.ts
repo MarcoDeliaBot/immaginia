@@ -36,6 +36,7 @@ export const enAccount = {
   "account.planFree": "Free plan",
   "account.planPro": "Pro plan",
   "account.manageBilling": "Manage subscription",
+  "account.recesso": "Withdrawal and refunds",
   "account.freeDesc": "You're on the free plan. Upgrade to Pro to unlock everything.",
   "account.proDesc": "You're a Pro member. Thank you!",
   "account.firstName": "First name",

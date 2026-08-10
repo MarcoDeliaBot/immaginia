@@ -916,6 +916,7 @@ export const lt: Record<TranslationKey, string> = {
   "account.planFree": "Nemokamas planas",
   "account.planPro": "Pro planas",
   "account.manageBilling": "Tvarkyti prenumeratą",
+  "account.recesso": "Sutarties atsisakymas ir pinigų grąžinimas",
   "account.freeDesc": "Naudojiesi nemokamu planu. Pereik prie Pro, kad atrakintum viską.",
   "account.proDesc": "Esi Pro narys. Ačiū!",
 

@@ -913,6 +913,7 @@ export const ru: Record<TranslationKey, string> = {
   "account.planFree": "Бесплатный план",
   "account.planPro": "План Pro",
   "account.manageBilling": "Управление подпиской",
+  "account.recesso": "Отказ от договора и возврат средств",
   "account.freeDesc": "У тебя бесплатный план. Перейди на Pro, чтобы открыть всё.",
   "account.proDesc": "Ты участник Pro. Спасибо!",
 

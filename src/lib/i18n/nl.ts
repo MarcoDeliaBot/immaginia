@@ -916,6 +916,7 @@ export const nl: Record<TranslationKey, string> = {
   "account.planFree": "Gratis abonnement",
   "account.planPro": "Pro-abonnement",
   "account.manageBilling": "Abonnement beheren",
+  "account.recesso": "Herroeping en terugbetaling",
   "account.freeDesc": "Je gebruikt het gratis abonnement. Word Pro om alles te ontgrendelen.",
   "account.proDesc": "Je bent Pro-lid. Bedankt!",
 

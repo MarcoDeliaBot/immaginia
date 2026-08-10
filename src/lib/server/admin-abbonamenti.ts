@@ -102,7 +102,8 @@ export interface StatoAbbonamenti {
   confermeMancanti: ConfermaMancante[];
   prezzi: DiagnosiPrezzo;
   capacita: StatoCapacita | null;
-  recessi: RichiestaRecesso[];
+  /** ⚠️ `null` = il registro non risponde, che NON è «nessuna richiesta». */
+  recessi: RichiestaRecesso[] | null;
 }
 
 /**
