@@ -33,6 +33,9 @@ import {
 // da qui: dirlo e' meglio che fingere di averle fatte.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { BACINO_GRATUITO, capacitaTotale } from "@/features/storage/capacita";
+import { SPAZIO_PRO } from "@/features/storage/quota";
+
 const GB = 1024 * 1024 * 1024;
 const vuoto = { byteConfermati: 0, bytePrenotati: 0 };
 const base = {
@@ -40,6 +43,11 @@ const base = {
   globale: vuoto,
   utente: vuoto,
   quotaUtente: 500 * 1024 * 1024,
+  // ⚠️ DAL 10/8 LA CAPACITÀ È UN PARAMETRO, non una costante: bacino gratuito
+  // più lo spazio venduto a ogni abbonato attivo. Qui il caso «nessun
+  // abbonato», cioè il solo bacino — che è anche il valore del vecchio tetto.
+  capacitaTotale: capacitaTotale({ pro: 0, ultra: 0 }),
+  pianoRichiedente: "gratis",
   delta: 1000,
   classAUsate: 0,
   chi: "utente" as const,
@@ -335,4 +343,73 @@ test("una prenotazione senza riga di budget CHIUDE, non apre", () => {
   const g = readFileSync(new URL("../src/lib/server/storage-guard.ts", import.meta.url), "utf8");
   assert.match(g, /if \(!g\) throw new StorageBloccato/,
     "senza la riga del tetto la scrittura passerebbe");
+});
+
+// ── LA CAPACITÀ CRESCE CON CHI PAGA (10/8) ─────────────────────────────────
+// Il difetto: il limite era 8 GiB per TUTTO il prodotto mentre il Pro ne vende
+// 25 a testa. Il primo cliente pagante veniva rifiutato al 32% della sua quota,
+// e con il motivo sbagliato — il controllo globale veniva prima di quello
+// personale, quindi «hai finito il TUO spazio» gli era irraggiungibile.
+
+test("⚠️ prima si guarda la quota personale, poi quella complessiva", () => {
+  // Chi ha finito la SUA quota deve sentirsi dire quello, non «lo spazio non è
+  // disponibile» — che è una frase che parla di noi.
+  const e = controllaTetti({
+    ...base,
+    utente: { byteConfermati: 500 * 1024 * 1024, bytePrenotati: 0 },
+    globale: { byteConfermati: BACINO_GRATUITO, bytePrenotati: 0 },
+  });
+  assert.equal(e.ok, false);
+  assert.equal(e.ok === false && e.motivo, "utente", "il motivo giusto è quello personale");
+});
+
+test("⚠️ un Pro dentro la sua quota NON lo ferma il bacino gratuito", () => {
+  // La decisione di Marco del 10/8, in una riga di prova. Il bacino è pieno —
+  // l'hanno riempito gli utenti gratuiti — e il Pro ha ancora spazio suo.
+  const e = controllaTetti({
+    ...base,
+    pianoRichiedente: "pro",
+    quotaUtente: SPAZIO_PRO,
+    utente: { byteConfermati: 1024, bytePrenotati: 0 },
+    globale: { byteConfermati: BACINO_GRATUITO, bytePrenotati: 0 },
+    capacitaTotale: capacitaTotale({ pro: 1, ultra: 0 }),
+  });
+  assert.equal(e.ok, true, "un Pro con spazio suo è stato fermato dal bacino altrui");
+});
+
+test("ma un Pro che ha finito la SUA quota si ferma lo stesso", () => {
+  // Controllo positivo dell'esenzione: se esentasse sempre, questa passerebbe.
+  const e = controllaTetti({
+    ...base,
+    pianoRichiedente: "pro",
+    quotaUtente: SPAZIO_PRO,
+    utente: { byteConfermati: SPAZIO_PRO, bytePrenotati: 0 },
+    capacitaTotale: capacitaTotale({ pro: 1, ultra: 0 }),
+  });
+  assert.equal(e.ok, false);
+  assert.equal(e.ok === false && e.motivo, "utente");
+});
+
+test("chi NON paga si ferma quando il bacino è pieno", () => {
+  // L'altra metà: il bacino gratuito è un bacino, e deve poter finire.
+  const e = controllaTetti({
+    ...base,
+    globale: { byteConfermati: BACINO_GRATUITO, bytePrenotati: 0 },
+  });
+  assert.equal(e.ok, false);
+  assert.equal(e.ok === false && e.motivo, "globale");
+});
+
+test("⚠️ il freno d'emergenza vince su tutto, anche su chi paga", () => {
+  // È l'altra decisione di Marco: il freno resta separato dalle quote
+  // contrattuali, e non lo disattiva l'aver comprato qualcosa.
+  const e = controllaTetti({
+    ...base,
+    scrittureBloccate: true,
+    pianoRichiedente: "ultra",
+    quotaUtente: 100 * GB,
+    capacitaTotale: capacitaTotale({ pro: 0, ultra: 1 }),
+  });
+  assert.equal(e.ok, false);
+  assert.equal(e.ok === false && e.motivo, "bloccato");
 });

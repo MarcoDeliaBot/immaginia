@@ -19,6 +19,8 @@ import {
   type StatoAi,
 } from "@/features/ai/interruttore";
 import { consumoGlobaleDelMese } from "@/lib/server/consumo-ai";
+import { capacitaAiImpegnata } from "@/features/storage/capacita";
+import { abbonatiAttivi } from "@/lib/server/abbonati-attivi";
 import { readSettings, writeSettings } from "@/lib/server/app-settings";
 
 /**
@@ -32,14 +34,21 @@ import { readSettings, writeSettings } from "@/lib/server/app-settings";
  */
 export const statoAiOra = async (): Promise<StatoAi> => {
   try {
-    const [config, consumoGlobale] = await Promise.all([
+    const [config, consumoGlobale, attivi] = await Promise.all([
       readSettings([CHIAVE_AI_SPENTA, CHIAVE_AI_TETTO]),
       consumoGlobaleDelMese(),
+      // ⚠️ Le operazioni gia' vendute si CONTANO dagli abbonamenti attivi, non
+      // si accumulano: rinnovi, cambi di piano, disdette e rimborsi muovono la
+      // capacita' da soli, e nessuno conta due volte la stessa persona. Se il
+      // conto fallisce torna zero abbonati, cioe' la sola base gratuita — il
+      // verso prudente sulla spesa.
+      abbonatiAttivi(),
     ]);
     return statoAi({
       spenta: config.values[CHIAVE_AI_SPENTA],
       tetto: config.values[CHIAVE_AI_TETTO],
       consumoGlobale,
+      vendute: capacitaAiImpegnata(attivi),
     });
   } catch {
     return { acceso: true };

@@ -51,9 +51,27 @@ export interface LettureAi {
   tetto: string | undefined;
   /** Quante operazioni care ha consumato **tutto il prodotto** questo mese. */
   consumoGlobale: number;
+  /**
+   * Le operazioni **gia' vendute** agli abbonati attivi, da sommare alla base.
+   *
+   * Si deriva dagli abbonamenti attivi (`lib/server/abbonati-attivi.ts`), non
+   * si accumula: rinnovi, cambi di piano, disdette e rimborsi la muovono da
+   * soli. Assente o storta = zero, cioe' la sola base gratuita.
+   */
+  vendute?: number;
 }
 
 /** Legge un numero da una stringa di configurazione. Storto = predefinito. */
+/**
+ * Le operazioni vendute agli abbonati attivi, ripulite.
+ *
+ * ⚠️ Un numero storto vale **zero**, non «tanto»: un `NaN` sommato al tetto lo
+ * renderebbe `NaN`, e `consumo >= NaN` e' `false` — cioe' l'AI resterebbe accesa
+ * per sempre, oltre qualunque spesa, senza un errore da nessuna parte.
+ */
+const venduteValide = (n: number | undefined): number =>
+  typeof n === "number" && Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+
 export const tettoDa = (grezzo: string | undefined): number => {
   const n = Number((grezzo ?? "").trim());
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : TETTO_AI_PREDEFINITO;
@@ -71,9 +89,19 @@ export const tettoDa = (grezzo: string | undefined): number => {
  * consumo di un mese non scende mai. Riparte il primo del mese, oppure si alza
  * il tetto dal pannello — che è una decisione, e va presa da qualcuno.
  */
-export const statoAi = ({ spenta, tetto, consumoGlobale }: LettureAi): StatoAi => {
+export const statoAi = ({
+  spenta,
+  tetto,
+  consumoGlobale,
+  vendute,
+}: LettureAi): StatoAi => {
   if ((spenta ?? "").trim() === "1") return { acceso: false, motivo: "spenta-a-mano" };
-  const limite = tettoDa(tetto);
+  // ── ⚠️ IL TETTO E' LA BASE GRATUITA PIU' QUELLO CHE ABBIAMO VENDUTO (10/8) ──
+  // I 20.000 erano il tetto di TUTTO il prodotto, e il Pro ne vende 400 a
+  // testa: al cinquantesimo Pro saturo l'AI si spegneva per tutti, compresi
+  // quelli che avevano appena pagato. Adesso ogni abbonato attivo porta con
+  // se' le operazioni che gli sono state vendute.
+  const limite = tettoDa(tetto) + venduteValide(vendute);
   // Un conto rotto (negativo, non numerico) vale zero: spegnere tutto per un
   // dato che non sappiamo leggere sarebbe far pagare a tutti un problema
   // nostro. Il verso è lo stesso della quota per piano.

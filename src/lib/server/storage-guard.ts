@@ -44,6 +44,8 @@ import { db } from "@/db/drizzle";
 import { getDbTx } from "@/db/drizzle-tx";
 import { getStorage } from "@/lib/storage";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { capacitaTotale } from "@/features/storage/capacita";
+import { abbonatiAttivi } from "@/lib/server/abbonati-attivi";
 import {
   ContabilitaRotta,
   TETTI,
@@ -129,6 +131,13 @@ export const prenota = async (opts: {
   peso: number;
   sha256: string;
   quotaUtente: number;
+  /**
+   * Il piano di chi scrive. ⚠️ Viaggia insieme alla quota e non si ricava da
+   * lei: due quote possono coincidere per caso, e indovinare il piano da un
+   * numero e' il genere di scorciatoia che regala capacita' a chi non paga.
+   * Chi non lo passa e' trattato come gratis — il verso prudente.
+   */
+  piano?: string;
   chi: Richiedente;
 }): Promise<Prenotazione> => {
   const delta = deltaDaPrenotare(opts.peso);
@@ -184,6 +193,12 @@ export const prenota = async (opts: {
         bytePrenotati: Number(u?.byte_prenotati ?? 0),
       },
       quotaUtente: opts.quotaUtente,
+      // ── ⚠️ LA CAPACITA' SI CHIEDE, NON SI ASSUME (10/8) ────────────────────
+      // Bacino gratuito + spazio venduto a ogni abbonato attivo, ricalcolato
+      // dalle righe: cosi' rinnovi, cambi di piano, disdette e rimborsi la
+      // muovono da soli, e nessuno puo' contare due volte la stessa persona.
+      capacitaTotale: capacitaTotale(await abbonatiAttivi()),
+      pianoRichiedente: opts.piano ?? "gratis",
       delta,
       classAUsate: classA,
       chi: opts.chi,
@@ -485,6 +500,8 @@ const prenotaOppureRiusa = async (opts: {
   peso: number;
   sha256: string;
   quotaUtente: number;
+  /** Il piano di chi scrive: vedi `prenota`. */
+  piano?: string;
   chi: Richiedente;
 }): Promise<Prenotazione> => {
   const viva = rowsOf(
@@ -617,6 +634,8 @@ export const scriviConTetto = async (opts: {
   dati: Buffer;
   contentType: string;
   quotaUtente: number;
+  /** Il piano di chi scrive: vedi `prenota`. */
+  piano?: string;
   chi?: Richiedente;
 }): Promise<EsitoScrittura> => {
   const sha = sha256Di(opts.dati);
@@ -655,6 +674,7 @@ export const scriviConTetto = async (opts: {
     peso: opts.dati.byteLength,
     sha256: sha,
     quotaUtente: opts.quotaUtente,
+    piano: opts.piano,
     chi,
   });
 

@@ -21,6 +21,21 @@ export const TETTI = {
    * un margine serve perche' il nostro contatore e' una PREVISIONE — la fonte
    * autorevole resta Cloudflare, e le due divergono sempre un po'.
    */
+  /**
+   * ⚠️ DAL 10/8 QUESTO NON È PIÙ IL TETTO DEL PRODOTTO: è il **bacino
+   * operativo del piano gratuito**.
+   *
+   * Era il limite di tutti, e il Pro vende 25 GiB a testa: il primo cliente
+   * pagante veniva rifiutato al 32% della sua quota, e con il motivo sbagliato
+   * (il controllo globale veniva prima di quello personale, quindi il ramo
+   * «hai finito il TUO spazio» gli era irraggiungibile). Clienti che reggeva:
+   * zero.
+   *
+   * Adesso la capacità la calcola `features/storage/capacita.ts` — questo
+   * bacino **più** lo spazio venduto a ogni abbonato attivo — e arriva a
+   * `controllaTetti` come parametro. Qui resta il valore del bacino, che è
+   * anche quello che vale quando non c'è nessun abbonato.
+   */
   BYTE_GLOBALE: 8 * 1024 * 1024 * 1024, // 8 GiB su 10 GB dichiarati
   /** Class A ufficiali: 1.000.000 al mese. Agli utenti ne diamo 700.000. */
   CLASS_A_UTENTI: 700_000,
@@ -75,21 +90,56 @@ export const deltaDaPrenotare = (pesoAtteso: number): number =>
 
 /** Tutti i controlli, nell'ordine in cui conviene fallire. */
 export const controllaTetti = (opts: {
+  /**
+   * ⚠️ IL FRENO D'EMERGENZA, e non è una quota.
+   *
+   * Le quote qui sotto sono **contrattuali**: dicono che cosa abbiamo venduto.
+   * Questo dice «fermo tutto», ed è un gesto di chi amministra davanti a un
+   * guasto o a un abuso. Restano due cose separate apposta: confonderle
+   * vorrebbe dire spegnere un obbligo verso un cliente premendo un pulsante di
+   * sicurezza, o non premerlo per paura di negare una cosa venduta.
+   */
   scrittureBloccate: boolean;
   globale: Contatori;
   utente: Contatori;
   quotaUtente: number;
+  /**
+   * La capacità complessiva di oggi: bacino gratuito **più** lo spazio venduto
+   * a ogni abbonato attivo (`features/storage/capacita.ts`).
+   *
+   * ⚠️ È un parametro e non una costante perché **cresce e cala da sola** con
+   * gli abbonamenti: si deriva dalle righe attive, quindi rinnovi, cambi di
+   * piano, disdette e rimborsi la muovono senza che nessuno incrementi niente
+   * — e senza che nessuno possa contare due volte la stessa persona.
+   */
+  capacitaTotale: number;
+  /** Il piano di chi sta scrivendo: serve a non farlo fermare dal bacino altrui. */
+  pianoRichiedente: string;
   delta: number;
   classAUsate: number;
   chi: Richiedente;
 }): EsitoControllo => {
   if (opts.scrittureBloccate) return { ok: false, motivo: "bloccato" };
 
-  const globale = opts.globale.byteConfermati + opts.globale.bytePrenotati + opts.delta;
-  if (globale > TETTI.BYTE_GLOBALE) return { ok: false, motivo: "globale" };
-
+  // ── ⚠️ PRIMA LA QUOTA PERSONALE, POI QUELLA COMPLESSIVA (10/8) ─────────────
+  // L'ordine era rovesciato, e non era un dettaglio di stile: il controllo
+  // globale veniva prima, quindi un Pro che aveva ancora 17 GiB liberi si
+  // sentiva dire «lo spazio non è disponibile» — un messaggio che parla di noi
+  // — invece di «hai finito il tuo spazio», che è l'unica frase vera quando è
+  // vera. Con il tetto vecchio il ramo `utente` era **irraggiungibile** per Pro
+  // e Ultra, perché 8 GiB < 25 GiB < 100 GiB.
   const utente = opts.utente.byteConfermati + opts.utente.bytePrenotati + opts.delta;
-  if (utente > opts.quotaUtente) return { ok: false, motivo: "utente" };
+  const dentroLaSuaQuota = utente <= opts.quotaUtente;
+  if (!dentroLaSuaQuota) return { ok: false, motivo: "utente" };
+
+  // ── E CHI PAGA NON LO FERMA IL BACINO GRATUITO ────────────────────────────
+  // Decisione di Marco del 10/8. Con la capacità derivata questo caso non
+  // dovrebbe capitare — la quota di chi paga è già dentro il totale — ma «non
+  // dovrebbe» non basta quando dall'altra parte c'è qualcuno che ha comprato:
+  // se la contabilità va in deriva, il prezzo lo paga la nostra bolletta.
+  const paga = opts.pianoRichiedente === "pro" || opts.pianoRichiedente === "ultra";
+  const globale = opts.globale.byteConfermati + opts.globale.bytePrenotati + opts.delta;
+  if (!paga && globale > opts.capacitaTotale) return { ok: false, motivo: "globale" };
 
   // ⚠️ La Class A si prenota PRIMA della chiamata, e una volta partita non si
   // restituisce: Cloudflare puo' averla contata anche se la risposta si perde.
