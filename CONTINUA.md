@@ -24,6 +24,33 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (quindicesimo blocco) - la pagina prezzi segue finalmente il concept, non il suo elenco di ingredienti
+
+La prima consegna aveva preso dal concept quattro elementi isolati, ma non la
+gerarchia visiva. Verificata sulla pagina pubblica a **1440 x 900** e
+**375 x 812**, l'apertura lasciava il prezzo troppo in basso, le schede erano
+lunghi muri di testo e il risultato restava molto piu' vicino alla pagina
+vecchia che alla proposta approvata. Il difetto era nel metodo: la verifica
+finale era stata delegata ai controlli automatici invece di guardare la pagina.
+
+La correzione ricostruisce l'intera superficie:
+
+- apertura centrata e compatta, avviso beta leggibile, periodo e primo prezzo
+  nella prima schermata; sul telefono si vede anche **Gratis 0 euro**;
+- tre schede con identita' visiva, destinatario e sole differenze decisive;
+  prezzi, quote, spazio e Brand Kit continuano a provenire dal listino;
+- rinnovo Pro, prezzo mensile, stato non acquistabile e verita' sull'Ultra
+  restano espliciti: il concept non diventa una scusa per nascondere condizioni;
+- confronto raggruppato dentro una superficie leggibile, colonna Pro evidenziata,
+  confronto Canva separato e invito finale ad alta riconoscibilita'.
+
+Prove eseguite sulla build completa: TypeScript e build di produzione verdi;
+percorso prezzi/invito intero verde, compresi selettore persistente, 320/375 px,
+registrazione, acquisto e testi legali; accessibilita' su 24 pagine desktop e
+telefono senza errori seri o critici; contrasto su 4.120 elementi senza nuove
+regressioni. Un vecchio debito di contrasto della pagina prezzi e' stato
+corretto, quindi il cricchetto globale scende da 20 a **19**.
+
 ## 10 agosto 2026 (quattordicesimo blocco) - Federico chiude il ticket, il voto non lo tiene in ostaggio
 
 Federico ha proposto che anche chi chiede assistenza possa dichiarare concluso

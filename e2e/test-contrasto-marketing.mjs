@@ -129,8 +129,8 @@ const DEBITO_NOTO = [
   { pagina: "/rimuovi-sfondo", elemento: "span", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "ultima briciola" },
   { pagina: "/rimuovi-sfondo", elemento: "span.sep", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "separatore delle briciole" },
 
-  // I due rimasti, ognuno con la sua storia.
-  { pagina: "/prezzi", elemento: "span.pz-no", colori: "#ACA8B1 su #FAF8F5", rapporto: 2.2, cosa: "il trattino «non incluso» del confronto; ha un «non incluso» per chi ascolta, ma chi guarda vede solo il trattino" },
+  // Il trattino «non incluso» di `/prezzi` è stato corretto col redesign del
+  // 10/8: resta qui la storia, non l'eccezione. Il debito scende quindi a 19.
   { pagina: "/prova", elemento: "span.mt-0.5.text-emerald-600", colori: "#059669 su #FAF8F5", rapporto: 3.55, cosa: "le spunte verdi dell'elenco" },
   { pagina: "/roadmap", elemento: "span.text-slate-500", colori: "#64748B su #1B1D20", rapporto: 3.55, cosa: "il puntino separatore sulla striscia scura" },
 ];

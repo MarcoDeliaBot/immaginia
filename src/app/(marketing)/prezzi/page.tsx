@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { Briciole } from "@/components/briciole";
 import { JsonLd } from "@/components/json-ld";
 import { EventoPagina } from "@/features/marketing/evento-pagina";
 import { EVENTI } from "@/features/marketing/pixel";
@@ -24,9 +23,6 @@ import { LISTINO, QUOTE, euroDaCentesimi, mesiRegalati } from "@/features/prezzi
 import {
   CANVA_BUSINESS_ANNO,
   CANVA_PRO_ANNO,
-  COSA_C_E_NELL_ULTRA,
-  COSA_C_E_NEL_PRO,
-  COSA_RESTA_GRATIS,
   PIANI_A_PAGAMENTO_ATTIVI,
   POSTI_PROMO,
   PREZZO_ANNO,
@@ -198,14 +194,20 @@ export default async function PrezziPage({
             sparisce mai: sta nella riga sotto. Nascondere il mensile quando si
             guarda l'annuale costringe a due clic per fare un confronto che è
             la decisione stessa che la persona sta prendendo. */}
-        <span className="amt">{annuale ? euroDaCentesimi(annoCent) : euroDaCentesimi(meseCent)} €</span>
+        <span
+          className="amt"
+          data-testid={annuale ? testidAnno : testidMese}
+        >
+          {annuale ? euroDaCentesimi(annoCent) : euroDaCentesimi(meseCent)} €
+        </span>
         <span className="per">{annuale ? " all'anno" : " al mese"}</span>
       </div>
       <p className="yr">
         {annuale ? (
           <>
-            Sono <strong data-testid={testidMese}>{euroDaCentesimi(Math.round(annoCent / 12))} €</strong> al
-            mese. Pagando mese per mese costa {euroDaCentesimi(meseCent)} €.
+            Equivale a <strong>{euroDaCentesimi(Math.round(annoCent / 12))} € al mese</strong>.
+            Mese per mese costa{" "}
+            <strong data-testid={testidMese}>{euroDaCentesimi(meseCent)} €</strong>.
           </>
         ) : (
           <>
@@ -244,7 +246,6 @@ export default async function PrezziPage({
         {/* ── APERTURA ───────────────────────────────────────────────────── */}
         <section className="sec pz-hero">
           <div className="container">
-            <Briciole percorso="/prezzi" className="pz-briciole" />
             <EventoPagina evento={EVENTI.prezzi} />
 
             {/* ⚠️ IL TITOLO DEL CONCEPT NON ENTRA, NÉ COME `h1` NÉ COME
@@ -261,7 +262,7 @@ export default async function PrezziPage({
                 un quinto della schermata che deve arrivare al primo prezzo.
                 Restano l'obiezione («gratis finché non ti serve qualcosa») e le
                 tre cose che si pagano: è tutto quello che quella riga faceva. */}
-            <div className="sec-head">
+            <div className="sec-head pz-intro">
               <p className="eyebrow">Prezzi</p>
               <h1>L&apos;editor è gratis. Per sempre, davvero.</h1>
               <p className="lead">
@@ -350,7 +351,12 @@ export default async function PrezziPage({
             <div className="pz-piani">
               {/* ── GRATIS ── */}
               <article className="plan card pz-piano" data-testid="piano-gratis">
-                <h2>Gratis</h2>
+                <header className="pz-piano-header">
+                  <span className="pz-piano-ic" aria-hidden="true">
+                    <IconaPiano nome="gratis" />
+                  </span>
+                  <h2>Gratis</h2>
+                </header>
                 <div className="price">
                   <span className="amt">0 €</span>
                   <span className="per"> per sempre</span>
@@ -362,8 +368,8 @@ export default async function PrezziPage({
                     illimitatezza tre righe sopra le proprie quote è il modo
                     più veloce di farsi dare del bugiardo. */}
                 <p className="pz-perche">Per iniziare con l&apos;editor completo</p>
-                <ul>
-                  {COSA_RESTA_GRATIS.map((r) => (
+                <ul className="pz-punti">
+                  {PUNTI_GRATIS.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
@@ -376,7 +382,10 @@ export default async function PrezziPage({
 
               {/* ── PRO ── */}
               <article className="plan pro card pz-piano" data-testid="piano-pro">
-                <div className="flex flex-wrap items-center gap-2">
+                <header className="pz-piano-header">
+                  <span className="pz-piano-ic" aria-hidden="true">
+                    <IconaPiano nome="pro" />
+                  </span>
                   <h2>Pro</h2>
                   {/* ⚠️ «CONSIGLIATO», E NON TORNA «IL PIÙ SCELTO» DA SOLO.
                       La prima stesura lo faceva dipendere da
@@ -391,7 +400,7 @@ export default async function PrezziPage({
                       sblocca: è una decisione, e le decisioni non si automatizzano.
                       «Consigliato» invece è vero sempre — lo consigliamo noi. */}
                   <span className="pro-badge">Consigliato</span>
-                </div>
+                </header>
 
                 {/* ⚠️ IL CONTRASSEGNO SI DERIVA, NON SI SCRIVE (3/8).
                     `PIANI_A_PAGAMENTO_ATTIVI` è esistita per un giorno senza
@@ -415,19 +424,9 @@ export default async function PrezziPage({
                 <Prezzo
                   meseCent={proMese}
                   annoCent={proAnno}
-                  testidMese="prezzi-mese-equivalente"
-                  testidAnno="prezzi-anno-alternativa"
+                  testidMese="prezzi-mese"
+                  testidAnno="prezzi-anno"
                 />
-
-                {/* I due prezzi che le prove leggono stanno SEMPRE nel markup,
-                    qualunque periodo sia scelto. Non è una concessione ai test:
-                    è la stessa ragione per cui la riga sopra mostra l'altro
-                    periodo — chi confronta ha bisogno di vedere due numeri. */}
-                <p className="pz-dopo">
-                  <span data-testid="prezzi-mese">{euroDaCentesimi(proMese)} €</span> al mese
-                  {" · "}
-                  <span data-testid="prezzi-anno">{euroDaCentesimi(proAnno)} €</span> all&apos;anno
-                </p>
 
                 {/* ⚠️ COSA SI PAGA DOPO, SCRITTO GRANDE COME IL RESTO.
                     Il mandato vieta «aumenti nascosti in note minuscole», e un
@@ -442,16 +441,16 @@ export default async function PrezziPage({
                 )}
                 {!promoInVetrina && (
                   <p className="pz-dopo">
-                    Questo prezzo vale per i primi dodici mesi. Dal secondo anno il
-                    rinnovo è {euroDaCentesimi(LISTINO.pro.rinnovo.mensile)} € al mese
-                    ({euroDaCentesimi(LISTINO.pro.rinnovo.annuale)} € all&apos;anno).
+                    <strong>Rinnovo dal secondo anno:</strong>{" "}
+                    {euroDaCentesimi(LISTINO.pro.rinnovo.annuale)} € all&apos;anno
+                    ({euroDaCentesimi(LISTINO.pro.rinnovo.mensile)} € al mese).
                   </p>
                 )}
 
                 <p className="pz-perche">Per creator e piccoli studi</p>
 
-                <ul>
-                  {COSA_C_E_NEL_PRO.map((r) => (
+                <ul className="pz-punti">
+                  {PUNTI_PRO.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
@@ -501,7 +500,12 @@ export default async function PrezziPage({
                   motore musicale non è vero. Venderlo prima sarebbe la stessa
                   cosa che il mandato vieta al Pro. */}
               <article className="plan card pz-piano" data-testid="piano-ultra">
-                <h2>Ultra</h2>
+                <header className="pz-piano-header">
+                  <span className="pz-piano-ic" aria-hidden="true">
+                    <IconaPiano nome="ultra" />
+                  </span>
+                  <h2>Ultra</h2>
+                </header>
                 <Prezzo meseCent={LISTINO.ultra.mensile} annoCent={LISTINO.ultra.annuale} />
                 <p className="pz-dopo">
                   Nessun aumento programmato: l&apos;Ultra costa così anche al
@@ -509,8 +513,8 @@ export default async function PrezziPage({
                 </p>
                 <p className="pz-perche">Per chi usa molta AI e gestisce più brand</p>
 
-                <ul>
-                  {COSA_C_E_NELL_ULTRA.map((r) => (
+                <ul className="pz-punti">
+                  {PUNTI_ULTRA.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
@@ -552,9 +556,8 @@ export default async function PrezziPage({
                     data-testid="prezzi-ultra-non-acquistabile"
                     className="pz-dopo mt-3"
                   >
-                    L&apos;Ultra <strong>non è ancora in vendita</strong>: lo apriremo
-                    quando spazio, operazioni AI e musica saranno capacità che
-                    reggiamo davvero. Durante la beta le funzioni le hai già tutte.
+                    L&apos;Ultra <strong>non è ancora in vendita</strong>. Durante la
+                    beta le funzioni sono già incluse gratis.
                   </p>
                 </div>
               </article>
@@ -586,7 +589,7 @@ export default async function PrezziPage({
             Due tabelle in una sezione sola: cosa cambia fra i nostri piani, e
             quanto costiamo rispetto a Canva. Chi arriva qui sta facendo
             entrambe le domande insieme. */}
-        <section className="sec" data-testid="prezzi-confronto">
+        <section className="sec pz-confronto-sec" data-testid="prezzi-confronto">
           <div className="container">
             <div className="sec-head">
               <h2>Cosa cambia fra i piani</h2>
@@ -605,7 +608,7 @@ export default async function PrezziPage({
                   <tr>
                     <th scope="col">Funzione</th>
                     <th scope="col">Gratis</th>
-                    <th scope="col">Pro</th>
+                    <th scope="col" className="pz-col-pro">Pro</th>
                     <th scope="col">Ultra</th>
                   </tr>
                 </thead>
@@ -631,7 +634,7 @@ export default async function PrezziPage({
                         <td data-piano="Gratis">
                           <Cella valore={riga.gratis} />
                         </td>
-                        <td data-piano="Pro">
+                        <td data-piano="Pro" className="pz-col-pro">
                           <Cella valore={riga.pro} />
                         </td>
                         <td data-piano="Ultra">
@@ -644,16 +647,25 @@ export default async function PrezziPage({
               </table>
             </div>
 
-            <div className="sec-head" style={{ marginTop: 46 }}>
-              <h2>E rispetto a Canva</h2>
-              <p className="lead">
-                Prezzi di listino italiani, all&apos;anno. Listino Canva verificato il
-                9 agosto 2026.
-              </p>
-            </div>
+            <div className="pz-canva">
+              <div className="sec-head pz-canva-copy">
+                <p className="eyebrow">Confronto diretto</p>
+                <h2>E rispetto a Canva</h2>
+                <p className="lead">
+                  Prezzi di listino italiani, all&apos;anno. Listino Canva verificato il
+                  9 agosto 2026.
+                </p>
+                <p className="lead pz-canva-testo">
+                  Siamo il <strong>{scontoSuCanva(proAnno / 100)}% in meno</strong> di
+                  Canva Pro. Ma la differenza vera non è il prezzo: rimuovere lo
+                  sfondo, ridimensionare un disegno e tenere un Brand Kit da loro
+                  sono funzioni a pagamento — da noi l&apos;editor completo è gratis. {" "}
+                  <Link href="/immaginia-vs-canva">Il confronto riga per riga</Link>.
+                </p>
+              </div>
 
-            <div className="pz-tabella-wrap">
-              <table className="pz-tabella">
+              <div className="pz-tabella-wrap pz-canva-tabella">
+                <table className="pz-tabella">
                 <caption className="sr-only">
                   Confronto del prezzo annuale con i piani di Canva
                 </caption>
@@ -673,7 +685,8 @@ export default async function PrezziPage({
                     <td data-piano="All'anno">{CANVA_BUSINESS_ANNO} €</td>
                   </tr>
                 </tbody>
-              </table>
+                </table>
+              </div>
             </div>
 
             {/* ⚠️ LA PERCENTUALE LEGGE LA STESSA CIFRA DELLA TABELLA (9/8).
@@ -686,14 +699,6 @@ export default async function PrezziPage({
                 ⚠️ Le due descrizioni indicizzate restano invece sul 28% fisso, ed
                 è voluto: il motivo sta in `listino.ts` — una pagina in cache non
                 può promettere il 46% a chi arriva dopo il cinquecentesimo. */}
-            <p className="lead" style={{ marginTop: 18 }}>
-              Siamo il <strong>{scontoSuCanva(proAnno / 100)}% in meno</strong> di Canva
-              Pro. Ma la
-              differenza vera non è il prezzo: rimuovere lo sfondo, ridimensionare un
-              disegno e tenere un Brand Kit da loro sono funzioni a pagamento — da noi
-              l&apos;editor completo è gratis.{" "}
-              <Link href="/immaginia-vs-canva">Il confronto riga per riga</Link>.
-            </p>
           </div>
         </section>
 
@@ -748,22 +753,25 @@ export default async function PrezziPage({
         </section>
 
         {/* ── INVITO FINALE ──────────────────────────────────────────────── */}
-        <section className="sec">
+        <section className="sec pz-finale-sec">
           <div className="container">
-            <div className="sec-head">
-              <h2>Si comincia dal piano gratuito</h2>
-              <p className="lead">
-                Non serve la carta, e non c&apos;è una prova che scade: il piano
-                gratuito è un piano, non un assaggio.
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/sign-up" className="btn btn-magia btn-lg">
-                Crea il tuo account
-              </Link>
-              <Link href="/modelli" className="btn btn-ghost btn-lg">
-                Guarda i modelli
-              </Link>
+            <div className="pz-finale">
+              <div>
+                <p className="eyebrow">Pronto quando vuoi</p>
+                <h2>Si comincia dal piano gratuito</h2>
+                <p className="lead">
+                  Non serve la carta, e non c&apos;è una prova che scade: il piano
+                  gratuito è un piano, non un assaggio.
+                </p>
+              </div>
+              <div className="pz-finale-azioni">
+                <Link href="/sign-up" className="btn btn-magia btn-lg">
+                  Crea il tuo account
+                </Link>
+                <Link href="/modelli" className="btn btn-ghost btn-lg">
+                  Guarda i modelli
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -829,6 +837,58 @@ const spazio = (mb: number): string => (mb >= 1_000 ? `${mb / 1_000} GB` : `${mb
 
 /** `1500` → `«1.500»`. Il punto delle migliaia è quello italiano. */
 const migliaia = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+/**
+ * Le schede servono a scegliere, la tabella sotto a controllare ogni dettaglio.
+ * Per questo mostrano solo le differenze decisive, tutte derivate dal listino:
+ * niente numeri duplicati e niente muri di testo prima del pulsante.
+ */
+const PUNTI_GRATIS = [
+  "Editor completo e progetti illimitati",
+  `${migliaia(QUOTE.gratis.aiMese)} operazioni AI al mese`,
+  `${QUOTE.gratis.brandKit} Brand Kit`,
+  `${spazio(QUOTE.gratis.spazioMB)} per i progetti`,
+];
+
+const PUNTI_PRO = [
+  "Tutto il piano Gratis, più i modelli riservati",
+  `${migliaia(QUOTE.pro.aiMese)} operazioni AI al mese`,
+  `${QUOTE.pro.brandKit} Brand Kit`,
+  `${spazio(QUOTE.pro.spazioMB)} per i progetti`,
+  "Immagini salvate e collaborazione — in arrivo",
+];
+
+const PUNTI_ULTRA = [
+  "Tutto il piano Pro, senza eccezioni",
+  `${migliaia(QUOTE.ultra.aiMese)} operazioni AI al mese`,
+  `${QUOTE.ultra.brandKit} Brand Kit`,
+  `${spazio(QUOTE.ultra.spazioMB)} per i progetti`,
+  "Musica con voce e accesso anticipato — in arrivo",
+];
+
+type NomeIconaPiano = "gratis" | "pro" | "ultra";
+
+const IconaPiano = ({ nome }: { nome: NomeIconaPiano }) => {
+  if (nome === "gratis") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 9h16v11H4zM12 9v11M3 9h18M7.5 5.5c0-1.1.8-2 1.9-2 1.6 0 2.6 2.1 2.6 5.5-3 0-4.5-1.2-4.5-3.5zM16.5 5.5c0-1.1-.8-2-1.9-2C13 3.5 12 5.6 12 9c3 0 4.5-1.2 4.5-3.5z" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (nome === "pro") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="m4 8 4 4 4-7 4 7 4-4-2 11H6L4 8zM7 22h10" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M14.5 5.5c2.2-2.2 4.7-2.7 6.5-2.5.2 1.8-.3 4.3-2.5 6.5L14 14l-4-4 4.5-4.5zM10 10l-4.5 1.5L3 14l6 1 1 6 2.5-2.5L14 14M7 17l-3 3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};
 
 /**
  * Il confronto, RAGGRUPPATO PER CATEGORIA (10/8).

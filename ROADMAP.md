@@ -11,6 +11,17 @@
 > con la beta. Build verde, browser **17/17**, ciclo puro **4/4**, 32 lingue e
 > budget verdi.
 >
+> **La pagina prezzi segue il concept approvato - 10 agosto 2026.** La prima
+> consegna aveva aggiunto contenuti senza tradurre la gerarchia visiva: il prezzo
+> restava troppo in basso e le schede erano ancora muri di testo. Ora apertura,
+> avviso beta, selettore e tre piani formano un blocco unico; a 375 px si vede
+> gia' **Gratis 0 euro** nella prima schermata. Le schede mostrano le differenze
+> decisive, il confronto e' raggruppato e la colonna Pro si legge a colpo
+> d'occhio. Nessuna scorciatoia commerciale: rinnovo, mensile, beta e funzioni
+> in arrivo restano espliciti e tutti i numeri arrivano dal listino. Build e
+> percorso prezzi completi verdi, accessibilita' senza errori seri o critici,
+> contrasto globale senza regressioni e debito preesistente sceso da 20 a 19.
+>
 > **La voce attiva della navigazione si SENTE, non solo si vede — 5 agosto
 > 2026.** Senza numero di release. La sezione corrente era marcata unicamente da
 > `text-violet-700` / `bg-violet-100`: chi usa un lettore di schermo non aveva
