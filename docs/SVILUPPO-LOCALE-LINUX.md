@@ -52,11 +52,15 @@ sudo -n -u immaginia /home/immaginia/bin/immaginia-publish-daily --verify-only
 
 Ogni push su `main` avvia il deploy automatico Vercel. Prima del primo push
 mostrare commit, file, test e backup a Marco e ottenere la sua autorizzazione.
-Al 10 agosto 2026 il workflow GitHub Actions `Quality` risulta attivo anche sui
-push: pubblicare ora avvierebbe sia Vercel sia i job Actions. Poiche' gli stessi
-controlli girano localmente, prima della pubblicazione lasciare `Quality`
-disabilitato oppure convertirlo in un workflow esclusivamente manuale. Non
+Al 10 agosto 2026 il workflow GitHub Actions `Quality` e' disabilitato a livello
+GitHub; la versione locale lo limita al solo `workflow_dispatch`. Non
 riattivarlo automaticamente.
+
+Il guard rail condiviso dai comandi giornaliero ed emergenza legge il workflow
+dal `HEAD` che verrebbe pubblicato. Se Quality e' attivo, blocca la pubblicazione
+quando trova `push` o `pull_request`; non la blocca quando l'unico trigger e'
+`workflow_dispatch`. La modalita' `--verify-only` esegue comunque controlli e
+backup, ma termina prima della conferma e del push.
 
 ## Backup e ripristino
 

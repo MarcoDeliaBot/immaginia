@@ -1,15 +1,6 @@
 name: Quality
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  # ── AVVIO A MANO (10/8) ────────────────────────────────────────────────────
-  # Riabilitare un workflow spento NON rigioca le spinte avvenute nel
-  # frattempo: quei commit restano su `main` senza nessuna corsa, e sembrano
-  # verificati solo perche' non c'e' niente di rosso. Con `workflow_dispatch`
-  # la corsa si puo' chiedere a mano sulla punta del ramo, e i commit rimasti
-  # scoperti vengono coperti tutti insieme.
   workflow_dispatch:
 
 permissions:
