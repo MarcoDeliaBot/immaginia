@@ -2493,6 +2493,18 @@ check(
     /\[stripe\] sessione NON creata/.test(abbonamenti),
   "una cassa che non si apre dice perche', invece di uscire come «internal»",
 );
+// ⚠️ E GLI INDIRIZZI DI RITORNO SONO ASSOLUTI. Il difetto vero trovato al primo
+// collaudo (10/8): `success_url` e `cancel_url` erano composti con
+// `${process.env.NEXT_PUBLIC_APP_URL}` **senza ripiego**, mentre le altre venti
+// letture di quella variabile nel progetto ne hanno uno. Stripe ha risposto
+// «Invalid URL: An explicit scheme (such as https) must be provided»: nessun
+// cliente avrebbe potuto pagare, il primo giorno di vendita.
+check(
+  !/\$\{process\.env\.NEXT_PUBLIC_APP_URL\}/.test(abbonamenti) &&
+    /indirizzoApp\(\)/.test(abbonamenti) &&
+    (soloCodice(read("src/lib/indirizzo-app.ts")).match(/new URL\(/g) ?? []).length >= 1,
+  "gli indirizzi di ritorno della cassa sono assoluti, verificati, e non dipendono da come e' scritta una variabile",
+);
 // La schermata esiste, e il pulsante dice che si paga: e' una formula di legge,
 // non una scelta di copywriting.
 {
@@ -3725,7 +3737,10 @@ check(
   // buttava via `?success=1` — quindi la conferma a schermo non l'ha mai vista
   // nessuno, perche' chi paga e' sempre loggato.
   check(
-    /success_url: `\$\{process\.env\.NEXT_PUBLIC_APP_URL\}\/dashboard\?success=1/.test(cassa),
+    // ⚠️ L'indirizzo di base passa da `indirizzoApp()` dal 10/8: la variabile
+    // nuda non dava un indirizzo assoluto in produzione, e Stripe rifiutava la
+    // sessione. Qui interessa **dove si torna**, non da dove viene l'origine.
+    /success_url: `\$\{indirizzoApp\(\)\}\/dashboard\?success=1/.test(cassa),
     "il ritorno da Stripe punta alla dashboard, e la conferma non si perde",
   );
 }

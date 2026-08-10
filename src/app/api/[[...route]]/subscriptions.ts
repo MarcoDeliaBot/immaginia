@@ -7,6 +7,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { fasciaDaPriceIdIn, risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import { postiPromo } from "@/lib/server/promo";
+import { indirizzoApp } from "@/lib/indirizzo-app";
 import { messaggioRifiuto, venditaConsentitaA } from "@/lib/server/vendite-guardia";
 import { legaConsensoAllaSessione, scriviConsenso } from "@/lib/server/consenso-ordine";
 import { CODICI_LINGUA } from "@/lib/i18n/lingue";
@@ -57,7 +58,7 @@ const app = new Hono()
 
     const session = await stripe.billingPortal.sessions.create({
       customer: subscription.customerId,
-      return_url: `${process.env.NEXT_PUBLIC_APP_URL}`,
+      return_url: indirizzoApp(),
     });
 
     if (!session.url) {
@@ -381,8 +382,8 @@ const app = new Hono()
       // diceva «Benvenuto in Pro» a chiunque, Ultra compreso, perche' la
       // chiave i18n aveva «Pro» dentro. Qui il piano lo sappiamo, ed e'
       // l'unico posto in cui lo sappiamo con certezza.
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?success=1&piano=${piano}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?canceled=1`,
+      success_url: `${indirizzoApp()}/dashboard?success=1&piano=${piano}`,
+      cancel_url: `${indirizzoApp()}/dashboard?canceled=1`,
       payment_method_types: ["card", "paypal"],
       mode: "subscription",
       // ── ⚠️ ANCHE LA PAGINA DI STRIPE PARLA LA SUA LINGUA (9/8) ────────────
