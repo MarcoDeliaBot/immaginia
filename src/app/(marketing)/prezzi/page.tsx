@@ -247,20 +247,27 @@ export default async function PrezziPage({
             <Briciole percorso="/prezzi" className="pz-briciole" />
             <EventoPagina evento={EVENTI.prezzi} />
 
-            {/* ⚠️ IL TITOLO NON CAMBIA, ED È UNA DECISIONE DI MARCO (10/8). Il
-                concept proponeva «Prezzi semplici, senza sorprese» come `h1`.
-                Dice una cosa che dice chiunque; «L'editor è gratis» dice la
-                nostra, ed è anche il titolo che i motori hanno già indicizzato.
-                La frase del concept vive quindi come soprattitolo, dove il suo
-                lavoro — annunciare il tono della pagina — lo fa lo stesso. */}
+            {/* ⚠️ IL TITOLO DEL CONCEPT NON ENTRA, NÉ COME `h1` NÉ COME
+                SOPRATTITOLO (10/8, due decisioni di Marco in fila). «Prezzi
+                semplici, senza sorprese» come `h1` è stato scartato subito: lo
+                dice chiunque, mentre «L'editor è gratis» dice la nostra cosa,
+                ed è il titolo che i motori hanno già indicizzato. Provato poi
+                come soprattitolo, e scartato anche lì — in maiuscoletto
+                spaziato è lungo il doppio della riga che decora e non aggiunge
+                niente che l'`h1` non dica meglio una riga sotto.
+
+                ⚠️ IL SOTTOTITOLO È PIÙ CORTO DI PRIMA, e non per gusto: su uno
+                schermo da 375px occupava **171px in sei righe**, cioè da solo
+                un quinto della schermata che deve arrivare al primo prezzo.
+                Restano l'obiezione («gratis finché non ti serve qualcosa») e le
+                tre cose che si pagano: è tutto quello che quella riga faceva. */}
             <div className="sec-head">
-              <p className="eyebrow">Prezzi semplici, senza sorprese</p>
+              <p className="eyebrow">Prezzi</p>
               <h1>L&apos;editor è gratis. Per sempre, davvero.</h1>
               <p className="lead">
-                Non «gratis finché non ti serve qualcosa»: rimuovere lo sfondo,
-                ridimensionare, i font e tutti i modelli sono inclusi senza
-                pagare. Si paga per l&apos;AI usata tutti i giorni, per lo
-                spazio e per lavorare in più persone.
+                Non «gratis finché non ti serve qualcosa»: sfondo, formati, font
+                e modelli sono inclusi. Si paga solo per l&apos;AI di tutti i
+                giorni, lo spazio e il lavoro in più persone.
               </p>
             </div>
 
@@ -301,7 +308,20 @@ export default async function PrezziPage({
                 `aria-current` è il pezzo che conta: dice al lettore di schermo
                 quale dei due è quello attivo. Senza, si sentono due link
                 identici e si deve indovinare. */}
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            {/* ⚠️ LO SCONTO È USCITO DALLA PILLOLA (10/8), E LA MISURA DICE
+                PERCHÉ. Stava dentro il link «Annuale» come contrassegno in
+                linea: a 375px «2 mesi gratis» andava a capo su due righe, a
+                320px su tre, e la pillola cresceva da 44px a 66 per contenerlo.
+                Non sbordava e non veniva tagliato — misurato — ma era il
+                comando più importante della pagina reso storto proprio dove lo
+                schermo è più stretto.
+                Adesso è un elemento a sé accanto alla pillola: non va a capo
+                mai (`white-space: nowrap`), e quando lo spazio finisce è LUI
+                che scende sotto, intero, invece di deformare il selettore.
+                ⚠️ La coda per chi ascolta non è un ornamento: staccato dal
+                link, «2 mesi gratis» da solo non direbbe più a quale dei due
+                periodi si riferisce. */}
+            <div className="pz-periodo-riga">
               <nav className="pz-periodo" aria-label="Periodo di pagamento" data-testid="prezzi-periodo">
                 <Link
                   href={linkPeriodo("annuale")}
@@ -310,9 +330,6 @@ export default async function PrezziPage({
                   data-testid="periodo-annuale"
                 >
                   Annuale
-                  <span className="pz-sconto">
-                    {proRegalo} mesi gratis
-                  </span>
                 </Link>
                 <Link
                   href={linkPeriodo("mensile")}
@@ -323,6 +340,10 @@ export default async function PrezziPage({
                   Mensile
                 </Link>
               </nav>
+              <p className="pz-sconto" data-testid="prezzi-sconto-annuale">
+                {proRegalo} mesi gratis
+                <span className="sr-only"> scegliendo il pagamento annuale</span>
+              </p>
             </div>
 
             {/* ── LE TRE SCHEDE ──────────────────────────────────────────── */}
@@ -357,16 +378,19 @@ export default async function PrezziPage({
               <article className="plan pro card pz-piano" data-testid="piano-pro">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2>Pro</h2>
-                  {/* ⚠️ «IL PIÙ SCELTO» SU UN PIANO CHE NON HA MAI VENDUTO UNA
-                      COPIA È UN NUMERO INVENTATO, e questa pagina ne rifiuta
-                      già uno trenta righe più sotto: il contatore «restano N
-                      posti» resta nascosto durante la beta esattamente per
-                      questo. Finché i pagamenti sono spenti nessuno ha scelto
-                      niente, quindi si dice «Consigliato» — che è vero, perché
-                      lo consigliamo noi. Autorizzato da Marco il 10/8. */}
-                  <span className="pro-badge">
-                    {PIANI_A_PAGAMENTO_ATTIVI ? "Il più scelto" : "Consigliato"}
-                  </span>
+                  {/* ⚠️ «CONSIGLIATO», E NON TORNA «IL PIÙ SCELTO» DA SOLO.
+                      La prima stesura lo faceva dipendere da
+                      `PIANI_A_PAGAMENTO_ATTIVI`, cioè il giorno dell'accensione
+                      della cassa la pagina avrebbe ricominciato a dire «il più
+                      scelto» con zero abbonamenti venduti — lo stesso identico
+                      difetto di prima, solo rimandato e senza nessuno a
+                      guardarlo. Marco l'ha corretto il 10/8: quella frase è
+                      un'affermazione sui clienti, quindi si potrà scrivere solo
+                      quando ci saranno i dati per dimostrarla, e solo con una
+                      sua autorizzazione esplicita. Non è una costante che la
+                      sblocca: è una decisione, e le decisioni non si automatizzano.
+                      «Consigliato» invece è vero sempre — lo consigliamo noi. */}
+                  <span className="pro-badge">Consigliato</span>
                 </div>
 
                 {/* ⚠️ IL CONTRASSEGNO SI DERIVA, NON SI SCRIVE (3/8).

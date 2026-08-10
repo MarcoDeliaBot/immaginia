@@ -34,9 +34,42 @@
    frase sta in due righe invece di quattro — 140px recuperati sopra i prezzi. */
 .pz-hero .sec-head { max-width: 720px; margin-bottom: 26px; }
 .pz-hero .sec-head h1 { margin: 10px 0 14px; }
-/* Il sottotitolo NON eredita i 20ch del titolo: 20 caratteri di prosa sarebbero
-   una colonna di parole singole. Torna alla misura di lettura del sistema. */
+/* Il sottotitolo NON eredita la larghezza del titolo: torna alla misura di
+   lettura del sistema, che è calibrata sul corpo del testo e non sul display. */
 .pz-hero .sec-head .lead { max-width: 56ch; }
+
+/* ── RECUPERARE LA PIEGA SU TELEFONO (10/8) ────────────────────────────────
+   ⚠️ NUMERI, NON SENSAZIONI. A 375×812 il primo prezzo cadeva a 895px: 83px
+   sotto il bordo dello schermo, e il prezzo è alto 58 — quindi non se ne
+   vedeva niente. La fascia della beta ne è la causa diretta (186px), ed è la
+   causa che NON si tocca: è arrivata per essere letta prima dei prezzi.
+   Si paga altrove, dove lo spazio non stava facendo niente:
+
+     briciole su una riga sola invece di due      −47px
+     sottotitolo da sei righe a tre               −52px
+     contrassegno dello sconto in riga            −44px
+     respiro sopra l'apertura      36 → 16        −20px
+     stacco sotto l'intestazione   26 → 14        −12px
+     bordo e interlinea della fascia beta         −12px
+     stacco sotto la fascia beta   22 → 16         −6px
+     stacco sopra le schede        32 → 12        −20px
+     bordo interno delle schede    30 → 18        −24px
+
+   ⚠️ NESSUNA DI QUESTE TOCCA UN CORPO DI TESTO. La regola del progetto dice
+   «titoli ≥14px, righe ≥13-15px» e qui non scende niente: si tolgono margini,
+   non caratteri. Le due sole cose che cambiano davvero sono PAROLE — il
+   sottotitolo più corto — e la posizione del contrassegno dello sconto. */
+@media (max-width: 620px) {
+  .pz-hero { padding-block: 16px 40px; }
+  .pz-hero .sec-head { margin-bottom: 14px; }
+  .pz-briciole { margin: 8px 0 2px; }
+  .pz-piani { margin-top: 12px; }
+  /* ⚠️ `.pz-piano` e `.plan` hanno la stessa forza; vince questo perché il
+     foglio della pagina è importato DOPO il sistema condiviso. Se un giorno
+     l'ordine degli import cambia, questa riga smette di funzionare in
+     silenzio — è il tipo di cosa che si scopre solo guardando. */
+  .pz-piano { padding: 18px; gap: 14px; }
+}
 
 /* ── LA FASCIA DELLA BETA ──────────────────────────────────────────────────
    ⚠️ È IL BLOCCO PIÙ IMPORTANTE DELLA PAGINA, e prima non esisteva: lo stesso
@@ -95,11 +128,16 @@
    per un a capo. L'icona resta in riga — occupa 32px, non 244 — e il testo le
    scorre accanto. */
 @media (max-width: 620px) {
-  .pz-beta { gap: 12px; padding: 15px 16px; margin-bottom: 22px; }
+  .pz-beta { gap: 12px; padding: 12px 14px; margin-bottom: 16px; }
   .pz-beta-ic { width: 32px; height: 32px; border-radius: 10px; }
   .pz-beta-ic svg { width: 18px; height: 18px; }
+  /* ⚠️ SCENDE L'INTERLINEA, NON IL CORPO. 16px e 14px restano quelli che sono
+     — sopra il minimo del progetto — perché questa è la fascia che non si deve
+     indebolire: è arrivata per essere letta prima dei prezzi. Stringere lo
+     spazio FRA le righe si vede molto meno che stringere le lettere, e qui
+     vale una dozzina di pixel su quattro righe. */
   .pz-beta-titolo { font-size: 16px; }
-  .pz-beta-riga { font-size: 14px; }
+  .pz-beta-riga { font-size: 14px; line-height: 1.45; }
 }
 
 /* ── IL SELETTORE MENSILE / ANNUALE ────────────────────────────────────────
@@ -151,13 +189,49 @@
   font-weight: 700;
   box-shadow: var(--shadow-1);
 }
-.pz-periodo .pz-sconto {
+/* ── LA RIGA DEL SELETTORE ─────────────────────────────────────────────────
+   La pillola e il contrassegno dello sconto, affiancati e centrati. Sono due
+   elementi separati dal 10/8: dentro il link, «2 mesi gratis» andava a capo su
+   due righe a 375px e su tre a 320, e faceva crescere la pillola da 44px a 66.
+   Qui invece, quando lo spazio finisce, scende sotto **intero** — perché a
+   cedere è la riga, non la parola. */
+.pz-periodo-riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.pz-sconto {
+  margin: 0;
   font-size: 12.5px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: var(--scintilla);
   color: var(--ink);
+  /* ⚠️ IL PUNTO DI TUTTA LA CORREZIONE. Senza questa riga il contrassegno
+     torna ad andare a capo dentro sé stesso appena la riga si stringe, che è
+     esattamente il difetto da cui si viene. */
+  white-space: nowrap;
+}
+
+/* ⚠️ LA SOGLIA È 430px, E LA PRIMA VOLTA L'AVEVO MESSA A 360 SBAGLIANDO IL
+   CONTO. Lo spazio utile non è la larghezza dello schermo: `.container` toglie
+   40px di bordo **per lato**, quindi a 375px se ne usano 295, non 375.
+   Misurato lì dentro: pillola 203 + spazio 12 + contrassegno 99 = 314, cioè 19
+   di troppo — e il contrassegno scendeva sotto, portando la riga da 52px a 96.
+   Stringendo bordo della pillola, spazio e corpo del contrassegno si scende a
+   285 e la riga resta unica su tutti i telefoni comuni (375, 390, 414).
+   A 320px lo spazio utile è 240 e non ci sta comunque: lì il contrassegno va
+   sotto — ma **intero**, che era la richiesta.
+   ⚠️ L'altezza minima di 44px NON si tocca: è la misura del dito, ed è la sola
+   che il controllo dei comandi da telefono guarda. Il bordo orizzontale non
+   c'entra con quanto è facile centrare il bersaglio. */
+@media (max-width: 430px) {
+  .pz-periodo-riga { gap: 10px; }
+  .pz-periodo a { padding: 0 14px; }
+  .pz-sconto { font-size: 11.5px; padding: 4px 9px; }
 }
 
 /* ── LE TRE SCHEDE ─────────────────────────────────────────────────────────
@@ -425,5 +499,31 @@
 .pz-codici { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 @media (max-width: 820px) { .pz-codici { grid-template-columns: 1fr; } }
 
-/* Le briciole di pane, con lo spazio giusto sotto il telaio del sito. */
-.pz-briciole { margin: 26px 0 6px; }
+/* ── LE BRICIOLE DI PANE ───────────────────────────────────────────────────
+   ⚠️ ERANO SU DUE RIGHE SU OGNI SCHERMO, e nessuno l'aveva visto perché due
+   righe di briciole sembrano una scelta. Non lo erano: `Briciole` accetta un
+   `className` che **sostituisce** le sue classi Tailwind invece di
+   aggiungersi, e qui gli passavamo solo un margine. Rimasto senza
+   `display: flex`, ogni anello — che è un `<span class="flex">`, cioè un
+   blocco — andava a capo per conto suo: «Home» sopra, «/ Prezzi» sotto, 51px
+   dove ne bastano 22.
+   Il vestito è quello che `.mod-crumbs` dà già alle stesse briciole sulle
+   pagine dei modelli: se un componente ha due skin, che almeno si somiglino. */
+.pz-briciole {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 18px 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.pz-briciole a:hover { color: var(--magia); }
+/* ⚠️ IL SEPARATORE È PIÙ CHIARO DEL TESTO, MA NON QUANTO VOLEVO. Al 42% di
+   inchiostro misurava **2,95** — sotto il minimo di 3 che questo progetto
+   pretende perfino sulle icone. Il fatto che sia `aria-hidden` salva chi
+   ascolta, non chi guarda con poca vista: l'accessibilità non è solo il
+   lettore di schermo. Al 60% arriva sopra il minimo e resta comunque più
+   tenue dei nomi, che è tutto quello che doveva fare. */
+.pz-briciole .sep { color: color-mix(in oklab, var(--ink) 60%, var(--carta)); }
