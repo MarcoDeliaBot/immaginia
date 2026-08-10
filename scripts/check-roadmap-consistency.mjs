@@ -4248,11 +4248,6 @@ const CODA_CANONICA = [
   // «Miei» a ospitare per sempre una voce su cui non posso muovere un dito.
   { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
-  // 10/8, chiesta da Marco: le icone tecniche. `pubblica: null` a ragion veduta —
-  // la roadmap pubblica racconta cio' che e' USCITO, e questa non e' uscita: metterla
-  // la' sarebbe promettere una cosa che non c'e', che e' il difetto che questo
-  // progetto si e' dato da correggere.
-  { voce: 104, nome: "le icone tecniche per i diagrammi", stato: "Le icone tecniche per i diagrammi", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

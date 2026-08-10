@@ -24,6 +24,107 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (decimo blocco) - avevo contato 48 icone su 12.294, e la voce nata da quel numero è durata poche ore
+
+Marco: «*NON FATTO. Fermati: la voce 104 è stata aperta su una premessa falsa.*»
+
+Aveva ragione, e il difetto è mio.
+
+### Che cosa ho fatto di sbagliato
+
+Per sapere quante icone avesse il pannello ho cercato `const ICONS = [` in
+`shape-sidebar.tsx`, contato **48**, e scritto «oggi il pannello ha 48 icone».
+Poi ci ho costruito sopra una voce di roadmap che proponeva di portarne 375 da
+Tabler.
+
+Quel file è lungo **1.285 righe**. Le altre 1.200 non le ho lette. Alla riga
+**533** c'è questo:
+
+```ts
+Promise.all([import("react-icons/tb"), import("react-icons/bs"), import("react-icons/md")])
+```
+
+Tabler c'è **dal 18 luglio**, insieme a Bootstrap e Material, caricato a
+richiesta appena si scrivono due lettere. Contate dai pacchetti: **5.237 +
+2.716 + 4.341 = 12.294 icone**. Avevo proposto di aggiungere 375 icone Tabler a
+una libreria che contiene già tutto Tabler.
+
+⚠️ **E se l'avessi fatta, il danno non sarebbe stato solo il doppione**: il
+21/7 un import statico di `react-icons/bs` portò l'editor da 465 a 752 kB, ed è
+scritto in questo diario. Stavo per rifare un difetto già pagato.
+
+⚠️ **Il difetto l'ha trovato Marco, non un controllo.** Nessun cancello poteva
+prenderlo: la roadmap era coerente con sé stessa, e il numero sbagliato era
+dentro una frase in prosa.
+
+### La causa, che è la terza volta
+
+È «non troncare la propria ricerca». Il 6/8 avevo tagliato una `grep` a 8 file
+su 22 e i due giusti erano in posizione 11 e 15. Qui ho letto 138 righe su
+1.285. **Un array trovato non è il file letto**, e una funzione che si chiama
+«il pannello» non si misura da una sola costante.
+
+### Poi ho misurato in browser, come chiesto
+
+`e2e/smoke-icone-libreria.mjs`, su una build di produzione:
+
+| parola cercata | icone trovate nella libreria |
+|---|---|
+| `server` | 7 |
+| `database` | 41 |
+| `cloud` | **130** (48 mostrate) |
+| `network` | 23 |
+| `router` | 7 |
+| `device` | 239 |
+| **`firewall`** | **0** ← l'unico residuo vero |
+
+E un'icona presa dalla libreria **diventa un gruppo vettoriale** (4 tracciati) e
+**si ricolora davvero**: misurato **nei pixel** della tela, non nella proprietà
+dell'oggetto — 0 pixel rossi prima, 1.111 dopo, con il controllo positivo che
+prima non ce ne fosse nessuno. Funziona anche a 375 px.
+
+### Le tre cose vere uscite lo stesso
+
+**1. `/diagrammi` diceva una bugia, e da mesi.** Fra i limiti pubblicati:
+«*non c'è una libreria di icone tecniche (server, database, nuvole) per gli
+schemi di rete*». Falso. Riga sostituita con ciò che è vero e misurato — le
+icone ci sono e si ricolorano; mancano `firewall` e la ricerca in italiano.
+
+**2. La libreria era invisibile.** A campo vuoto non compare niente, e le
+etichette sono inglesi: «nuvola», «stampante», «telefono» trovavano **zero**.
+Adesso nella casa del pannello c'è la fila **«Icone tecniche»**: sette parole —
+Server, Database, Nuvola, Rete, Router, Dispositivi, Sicurezza — che riempiono
+la ricerca col termine inglese giusto. ⚠️ Sono **parole, non icone**: costruite
+sopra la libreria già differita, nessun pacchetto nuovo, **zero tracciati in
+più nel caricamento iniziale** — verificato dalla prova, che pretende che a
+campo vuoto la sezione libreria non esista proprio.
+
+⚠️ **Ogni parola è stata misurata prima di spedirla.** `firewall` non c'è, e
+per questo **non** è fra i sette: un pulsante che non trova niente è peggio di
+un pulsante che manca.
+
+**3. Il conteggio mentiva.** Diceva «48 risultati» anche su `cloud`, che ne ha
+130: chi cercava credeva di aver visto tutto. Adesso dice «primi 48 di 130».
+
+### E la prova che mancava da luglio
+
+Il codice c'era da tre settimane **senza una prova sua**. Non è solo «non
+verificato»: è **invisibile a chi legge il codice dopo** — ed è letteralmente
+il motivo per cui questa voce sbagliata è nata. `e2e/smoke-icone-libreria.mjs`
+ha **18 controlli** ed è dentro il gruppo `smoke`, quindi gira a ogni consegna.
+
+⚠️ La prima stesura della prova era rossa su due controlli **con il prodotto
+sano**: aspettavo che sparisse un testo simile a «caricando», ma la stringa
+vera è «Carico la libreria…». È la trappola scritta in `CLAUDE.md` — *una prova
+non si aggancia a una parola tradotta*. Adesso aspetta le icone.
+
+### La coda
+
+Voce **104 chiusa come doppione**, da 57 torna a **56** voci aperte. Resta
+scritta e barrata, non cancellata: un elenco che nasconde ciò che ha tolto non
+si può controllare.
+
+
 ## 10 agosto 2026 (nono blocco) - la capacita' cresce con chi paga
 
 *(Marco: «gli 8 GiB non devono essere un tetto fisso che prevale sulle quote

@@ -13,7 +13,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-10 · **57 voci aperte**
+> Aggiornato: 2026-08-10 · **56 voci aperte**
 
 ---
 
@@ -32,55 +32,54 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 6 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
 | 7 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
 | 8 | **63** | **Core Web Vitals veri del sito vivo** |
-| 9 | **104** | **Le icone tecniche per i diagrammi** |
-| 10 | **39** | **Upscale V2** |
-| 11 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 12 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 13 | **64** | **L'OCR riconosce anche il font originale** |
-| 14 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 15 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 16 | **56** | **Carta e griglie stampabili** |
-| 17 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 18 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 19 | **9** | **SDK plugin interno** |
-| 20 | **15** | **Hero: modelli professionali** |
-| 21 | **4** | **Reel automatici** |
-| 22 | **12** | **Hero: generazione AI con i livelli separati** |
-| 23 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 24 | **35** | **Ricompense che si sentono** |
-| 25 | **36** | **Contatti fra chi crea e chi cerca** |
-| 26 | **41** | **Confronto visuale fra versioni** |
-| 27 | **43** | **Diagrammi: il testo dentro la forma** |
-| 28 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 29 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 30 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 31 | **25b** | **page_content non ha una dimensione lingua** |
-| 32 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 33 | **38** | **Feed con qualità e diversità** |
-| 34 | **10** | **Adapter distribuito del rate-limit** |
-| 35 | **37** | **Font gratuiti in crescita** |
-| 36 | **44** | **Le sezioni storiche della homepage** |
-| 37 | **46** | **Valutare WebCodecs** |
-| 38 | **42** | **Sesto split** |
-| 39 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 40 | **26** | **Prezzi per mercato** |
-| 41 | **22** | **Anima una foto: da immagine ferma a video** |
-| 42 | **72** | **La fustella 3D si progetta e si stampa** |
-| 43 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 44 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 45 | **75** | **Progetti smette di duplicare il link di Home** |
-| 46 | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
-| 47 | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
-| 48 | **102** | **Nessuno può essere aumentato senza preavviso** |
-| 49 | **89** | **Misurare la pubblicità prima di spenderci** |
-| 50 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
-| 51 | **91** | **La timeline dello Studio Video a più tracce** |
-| 52 | **92** | **Chi c'è durante la beta resta gratis dopo** |
-| 53 | **93** | **I modelli AI commerciali dentro il Pro** |
-| 54 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
-| 55 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
-| 56 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
-| 57 | **97** | **La collezione «poster che dicono qualcosa»** |
+| 9 | **39** | **Upscale V2** |
+| 10 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 11 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 12 | **64** | **L'OCR riconosce anche il font originale** |
+| 13 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 14 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 15 | **56** | **Carta e griglie stampabili** |
+| 16 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 17 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 18 | **9** | **SDK plugin interno** |
+| 19 | **15** | **Hero: modelli professionali** |
+| 20 | **4** | **Reel automatici** |
+| 21 | **12** | **Hero: generazione AI con i livelli separati** |
+| 22 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 23 | **35** | **Ricompense che si sentono** |
+| 24 | **36** | **Contatti fra chi crea e chi cerca** |
+| 25 | **41** | **Confronto visuale fra versioni** |
+| 26 | **43** | **Diagrammi: il testo dentro la forma** |
+| 27 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 28 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 29 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 30 | **25b** | **page_content non ha una dimensione lingua** |
+| 31 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 32 | **38** | **Feed con qualità e diversità** |
+| 33 | **10** | **Adapter distribuito del rate-limit** |
+| 34 | **37** | **Font gratuiti in crescita** |
+| 35 | **44** | **Le sezioni storiche della homepage** |
+| 36 | **46** | **Valutare WebCodecs** |
+| 37 | **42** | **Sesto split** |
+| 38 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 39 | **26** | **Prezzi per mercato** |
+| 40 | **22** | **Anima una foto: da immagine ferma a video** |
+| 41 | **72** | **La fustella 3D si progetta e si stampa** |
+| 42 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 43 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 44 | **75** | **Progetti smette di duplicare il link di Home** |
+| 45 | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
+| 46 | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
+| 47 | **102** | **Nessuno può essere aumentato senza preavviso** |
+| 48 | **89** | **Misurare la pubblicità prima di spenderci** |
+| 49 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
+| 50 | **91** | **La timeline dello Studio Video a più tracce** |
+| 51 | **92** | **Chi c'è durante la beta resta gratis dopo** |
+| 52 | **93** | **I modelli AI commerciali dentro il Pro** |
+| 53 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
+| 54 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
+| 55 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
+| 56 | **97** | **La collezione «poster che dicono qualcosa»** |
 
 ### Perché stanno in quest'ordine
 
@@ -100,13 +99,13 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 **8. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
 
-**9. Le icone tecniche per i diagrammi** *(voce 104)* — ⚠️ Non è un desiderio: è un limite che stiamo già scrivendo a chi legge. La pagina pubblica /diagrammi elenca fra i suoi limiti «*non c'è una libreria di icone tecniche (server, database, nuvole) per gli schemi di rete*». Oggi il pannello ne ha 48, contate nel codice. Sta qui e non più in basso perché è poco lavoro su una pagina che vende, e la fonte è già scelta e misurata
+**9. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
 
-**10. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
+**10. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
 
-**11. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
+**11. Il gemello si verifica senza aprire il browser** *(voce 68)* — ⚠️ La voce del sito gemello dichiara insormontabile un ostacolo che era gia' stato risolto: dice che il confronto delle impronte «lo puo' fare solo Marco, aprendo la pagina dal browser», mentre il 2/8 era stato confermato che *Protection Bypass for Automation* e' disponibile e gratuito sul piano Hobby
 
-**12. Il gemello si verifica senza aprire il browser** *(voce 68)* — ⚠️ La voce del sito gemello dichiara insormontabile un ostacolo che era gia' stato risolto: dice che il confronto delle impronte «lo puo' fare solo Marco, aprendo la pagina dal browser», mentre il 2/8 era stato confermato che *Protection Bypass for Automation* e' disponibile e gratuito sul piano Hobby
+**12. L'OCR riconosce anche il font originale** *(voce 64)* — ⚠️ Chiesta il 29/7 con una domanda diretta — «dimmi se hai capito, puoi farlo?» — e mai risposta per iscritto. Riguarda una funzione gia' in produzione che oggi consegna meta' del valore: un testo riestratto col carattere sbagliato va rifatto a mano
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.

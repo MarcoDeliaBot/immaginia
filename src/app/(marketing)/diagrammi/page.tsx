@@ -65,7 +65,16 @@ export default function DiagrammiPage() {
       limits={[
         "Il testo dentro una casella è un elemento di testo appoggiato sopra, non incorporato nella forma: si scrive e si sposta, ma non cresce da solo con le parole. È in coda.",
         "Non si importa da Visio o da draw.io: un diagramma che hai già fatto altrove va rifatto qui, oppure incollato come immagine e non sarà più modificabile.",
-        "Non c'è una libreria di icone tecniche (server, database, nuvole) per gli schemi di rete: quelle forme vanno composte o portate da fuori come SVG.",
+        // ⚠️ RIGA CORRETTA IL 10/8: DICEVA UNA COSA FALSA, E DA MESI.
+        // Diceva «non c'è una libreria di icone tecniche (server, database,
+        // nuvole)». La libreria c'è dal 18 luglio — 12.294 icone MIT caricate a
+        // richiesta — e il 10/8 è stata misurata in browser: «server» 7,
+        // «database» 41, «cloud» 130, «network» 23, «router» 7, «device» 239.
+        // Un limite dichiarato che non esiste è una bugia che ci costa clienti,
+        // e stava su una pagina che vende. Qui resta scritto solo ciò che è
+        // ancora vero, misurato: manca «firewall», e la ricerca libera è in
+        // inglese.
+        "Le icone tecniche ci sono — server, database, nuvole, rete, router, dispositivi — e si ricolorano come ogni forma. Due limiti veri: «firewall» non ha un'icona sua, e la ricerca libera funziona in inglese (per l'italiano ci sono i pulsanti «Icone tecniche», che aprono la ricerca giusta).",
         "La sistemazione automatica ragiona sul verso delle frecce. Su un diagramma con molti anelli — passaggi che tornano indietro — il risultato è ordinato ma non sempre quello che avresti scelto tu.",
         "Nella demo il lavoro non si salva: per ritrovarlo domani serve un account, che è gratuito.",
       ]}

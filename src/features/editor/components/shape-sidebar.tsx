@@ -135,6 +135,41 @@ interface ShapeSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 };
 
+/**
+ * Quante icone della libreria si mostrano per ricerca.
+ *
+ * Il numero era sepolto in uno `slice(0, 48)` in mezzo a un filtro. Sta qui
+ * perché è una **scelta di prodotto** — quante ne può guardare una persona
+ * senza perdersi — e perché la frase sotto la sezione adesso lo cita: dire
+ * «primi 48 di 130» invece di «48 risultati» pretende che i due numeri
+ * vengano dallo stesso posto.
+ */
+const LIB_MOSTRATE = 48;
+
+/**
+ * LE PAROLE CHE APRONO LA LIBRERIA (10/8) — misurate una per una.
+ *
+ * Non sono icone: sono termini di ricerca **in inglese**, perché le etichette
+ * della libreria lo sono. Servono a due cose che il 10/8 sono state misurate
+ * come mancanti: far sapere che la libreria esiste (a campo vuoto non compare
+ * niente) e far arrivare chi scrive in italiano (`nuvola`, `rete` e
+ * `dispositivi` da soli trovano zero).
+ *
+ * ⚠️ Il numero accanto è quante icone trova quel termine sulle 12.294
+ * etichette dei tre pacchetti, contato il 10/8. **`firewall` non c'è** — zero
+ * risultati — e infatti non è in questo elenco: un pulsante che non trova
+ * niente è peggio di un pulsante che manca.
+ */
+const TECNICHE = [
+  { k: "server", q: "server" }, //        7
+  { k: "database", q: "database" }, //   41
+  { k: "cloud", q: "cloud" }, //        130
+  { k: "rete", q: "network" }, //        23
+  { k: "router", q: "router" }, //        7
+  { k: "dispositivi", q: "device" }, // 239
+  { k: "sicurezza", q: "shield" }, //    58
+] as const;
+
 const ICONS = [
   FaInstagram, FaFacebookF, FaTwitter, FaYoutube, FaWhatsapp, FaLinkedinIn,
   FaBolt, FaFire, FaGift, FaTag, FaShoppingCart, FaShoppingBag,
@@ -546,10 +581,13 @@ export const ShapeSidebar = ({
       alive = false;
     };
   }, [qq, iconLib]);
-  const libMatches =
-    qq.length >= 2 && iconLib
-      ? iconLib.filter(([label]) => label.includes(qq)).slice(0, 48)
-      : [];
+  // ⚠️ SI CONTANO TUTTE, E SE NE MOSTRANO 48 (10/8).
+  // Prima si tagliava a 48 e si scriveva «48 risultati»: su «cloud», che di
+  // icone ne ha 130, quella frase era **falsa** — e chi cercava credeva di
+  // aver visto tutto. Adesso il totale vero resta e la frase lo dice.
+  const libTutte =
+    qq.length >= 2 && iconLib ? iconLib.filter(([label]) => label.includes(qq)) : [];
+  const libMatches = libTutte.slice(0, LIB_MOSTRATE);
   const shapeMatches = SHAPE_CATALOG.filter(
     (s) =>
       !qq ||
@@ -805,6 +843,39 @@ export const ShapeSidebar = ({
               ))}
             </div>
 
+            {/* ── ICONE TECNICHE (10/8) ─────────────────────────────────────
+                La libreria da 12.294 icone c'è dal 18 luglio, ma **si vedeva
+                solo scrivendo due lettere in inglese**: misurato il 10/8, a
+                campo vuoto non compare nulla, e «nuvola», «stampante»,
+                «telefono» trovano zero perché le etichette sono inglesi.
+                Queste sono **parole, non icone**: non aggiungono un solo
+                tracciato al caricamento iniziale — riempiono il campo di
+                ricerca con il termine inglese giusto, e da lì parte l'`import()`
+                dinamico che già esisteva.
+                ⚠️ Ogni parola qui sotto è stata MISURATA e trova icone vere.
+                «firewall» non c'è (zero risultati su 12.294 etichette) e per
+                questo non compare: un pulsante che non trova niente è peggio
+                di un pulsante che manca. Per la sicurezza vale `shield`, 58. */}
+            <div className="px-4 pt-5 pb-2">
+              <SectionTitle>{t("elements.tecniche")}</SectionTitle>
+              <p className="text-[13.5px] leading-5 text-muted-foreground mt-0.5">
+                {t("elements.tec.desc")}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 px-4 pb-1" data-testid="elements-tecniche">
+              {TECNICHE.map(({ k, q: termine }) => (
+                <button
+                  key={k}
+                  type="button"
+                  data-testid={`tecnica-${k}`}
+                  onClick={() => setQ(termine)}
+                  className="rounded-full border px-3.5 py-1.5 text-[14px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition"
+                >
+                  {t(`elements.tec.${k}` as TranslationKey)}
+                </button>
+              ))}
+            </div>
+
             <div className="px-4 pt-5 pb-2">
               <SectionTitle>{t("elements.browse")}</SectionTitle>
             </div>
@@ -968,9 +1039,14 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-2 pb-1">
               <SectionTitle>{t("shapes.library")}</SectionTitle>
               <p className="text-[13.5px] text-muted-foreground mt-0.5">
-                {iconLib
-                  ? t("shapes.library.count", { n: libMatches.length })
-                  : t("shapes.library.loading")}
+                {!iconLib
+                  ? t("shapes.library.loading")
+                  : libTutte.length > libMatches.length
+                    ? t("shapes.library.count.parziale", {
+                        n: libMatches.length,
+                        tot: libTutte.length,
+                      })
+                    : t("shapes.library.count", { n: libMatches.length })}
               </p>
             </div>
             <div className="grid grid-cols-6 gap-2 p-4 pt-2">
