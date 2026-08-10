@@ -2241,7 +2241,7 @@ export const cs: Record<TranslationKey, string> = {
   "bg.photo.locked": "Nastaveno jako pozadí: zůstává za vším a nejde s ním hýbat",
   "bg.photo.edit": "Upravit pozadí",
   "bg.photo.editDone": "Hotovo",
-  "bg.photo.editing": "Posuň ho nebo změň velikost, pak stiskni «Hotovo»",
+  "bg.photo.editing": "Upravuješ pozadí: posuň ho nebo změň velikost, pak stiskni «Hotovo»",
   "pro.periodo.annuale": "Ročně",
   "pro.periodo.mensile": "Měsíčně",
   "pro.periodo.regalo": "{mesi} měsíců zdarma",

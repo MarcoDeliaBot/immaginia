@@ -2241,7 +2241,7 @@ export const fi: Record<TranslationKey, string> = {
   "bg.photo.locked": "Asetettu taustaksi: se pysyy kaiken takana eikä sitä voi siirtää",
   "bg.photo.edit": "Muokkaa taustaa",
   "bg.photo.editDone": "Valmis",
-  "bg.photo.editing": "Siirrä sitä tai muuta kokoa, paina sitten «Valmis»",
+  "bg.photo.editing": "Muokkaat taustaa: siirrä sitä tai muuta kokoa, paina sitten «Valmis»",
   "pro.periodo.annuale": "Vuosittain",
   "pro.periodo.mensile": "Kuukausittain",
   "pro.periodo.regalo": "{mesi} kuukautta ilmaiseksi",

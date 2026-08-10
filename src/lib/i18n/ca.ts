@@ -2241,7 +2241,7 @@ export const ca: Record<TranslationKey, string> = {
   "bg.photo.locked": "Posada com a fons: es queda darrere de tot i no es pot moure",
   "bg.photo.edit": "Edita el fons",
   "bg.photo.editDone": "Fet",
-  "bg.photo.editing": "Mou-la o canvia'n la mida, i després prem «Fet»",
+  "bg.photo.editing": "Estàs editant el fons: mou-lo o canvia'n la mida, i després prem «Fet»",
   "pro.periodo.annuale": "Anual",
   "pro.periodo.mensile": "Mensual",
   "pro.periodo.regalo": "{mesi} mesos de regal",

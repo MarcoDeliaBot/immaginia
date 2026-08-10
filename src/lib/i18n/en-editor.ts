@@ -873,5 +873,5 @@ export const enEditor = {
   "bg.photo.locked": "Set as background: it stays behind everything and can't be moved",
   "bg.photo.edit": "Edit background",
   "bg.photo.editDone": "Done",
-  "bg.photo.editing": "Move or resize it, then press Done",
+  "bg.photo.editing": "You are editing the background: move it or resize it, then press Done",
 } as const;

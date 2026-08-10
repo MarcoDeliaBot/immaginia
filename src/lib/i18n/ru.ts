@@ -2238,7 +2238,7 @@ export const ru: Record<TranslationKey, string> = {
   "bg.photo.locked": "Поставлено как фон: остаётся позади всего и не двигается",
   "bg.photo.edit": "Изменить фон",
   "bg.photo.editDone": "Готово",
-  "bg.photo.editing": "Передвинь его или измени размер, затем нажми «Готово»",
+  "bg.photo.editing": "Ты меняешь фон: передвинь его или измени размер, затем нажми «Готово»",
   "pro.periodo.annuale": "Ежегодно",
   "pro.periodo.mensile": "Ежемесячно",
   "pro.periodo.regalo": "{mesi} месяцев в подарок",

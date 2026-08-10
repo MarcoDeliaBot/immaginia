@@ -2241,7 +2241,7 @@ export const ro: Record<TranslationKey, string> = {
   "bg.photo.locked": "Pusă ca fundal: rămâne în spatele a tot și nu poate fi mutată",
   "bg.photo.edit": "Modifică fundalul",
   "bg.photo.editDone": "Gata",
-  "bg.photo.editing": "Mută-l sau redimensionează-l, apoi apasă «Gata»",
+  "bg.photo.editing": "Modifici fundalul: mută-l sau redimensionează-l, apoi apasă «Gata»",
   "pro.periodo.annuale": "Anual",
   "pro.periodo.mensile": "Lunar",
   "pro.periodo.regalo": "{mesi} luni cadou",

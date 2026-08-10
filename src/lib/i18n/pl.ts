@@ -2241,7 +2241,7 @@ export const pl: Record<TranslationKey, string> = {
   "bg.photo.locked": "Ustawione jako tło: zostaje za wszystkim i nie da się go przesunąć",
   "bg.photo.edit": "Edytuj tło",
   "bg.photo.editDone": "Gotowe",
-  "bg.photo.editing": "Przesuń go albo zmień rozmiar, potem naciśnij «Gotowe»",
+  "bg.photo.editing": "Edytujesz tło: przesuń je albo zmień rozmiar, potem naciśnij «Gotowe»",
   "pro.periodo.annuale": "Rocznie",
   "pro.periodo.mensile": "Miesięcznie",
   "pro.periodo.regalo": "{mesi} miesięcy gratis",

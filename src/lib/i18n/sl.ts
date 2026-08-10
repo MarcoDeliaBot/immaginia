@@ -2241,7 +2241,7 @@ export const sl: Record<TranslationKey, string> = {
   "bg.photo.locked": "Nastavljena kot ozadje: ostane za vsem in je ni mogoče premakniti",
   "bg.photo.edit": "Uredi ozadje",
   "bg.photo.editDone": "Končano",
-  "bg.photo.editing": "Premakni ga ali spremeni velikost, nato pritisni «Končano»",
+  "bg.photo.editing": "Urejaš ozadje: premakni ga ali spremeni velikost, nato pritisni «Končano»",
   "pro.periodo.annuale": "Letno",
   "pro.periodo.mensile": "Mesečno",
   "pro.periodo.regalo": "{mesi} mesecev brezplačno",

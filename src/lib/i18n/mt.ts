@@ -2241,7 +2241,7 @@ export const mt: Record<TranslationKey, string> = {
   "bg.photo.locked": "Imqiegħda bħala sfond: tibqa' wara kollox u ma tistax tiċċaqlaq",
   "bg.photo.edit": "Editja l-isfond",
   "bg.photo.editDone": "Lest",
-  "bg.photo.editing": "Mexxih jew ibdel id-daqs, imbagħad agħfas «Lest»",
+  "bg.photo.editing": "Qed teditja l-isfond: mexxih jew ibdel id-daqs, imbagħad agħfas «Lest»",
   "pro.periodo.annuale": "Annwali",
   "pro.periodo.mensile": "Mensili",
   "pro.periodo.regalo": "{mesi} xhur b'xejn",

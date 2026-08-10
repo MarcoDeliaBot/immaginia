@@ -2241,7 +2241,7 @@ export const eu: Record<TranslationKey, string> = {
   "bg.photo.locked": "Atzeko plano gisa jarrita: guztiaren atzean geratzen da eta ezin da mugitu",
   "bg.photo.edit": "Editatu atzeko planoa",
   "bg.photo.editDone": "Eginda",
-  "bg.photo.editing": "Mugitu edo handitu, eta gero sakatu «Eginda»",
+  "bg.photo.editing": "Atzeko planoa editatzen ari zara: mugitu edo handitu, eta gero sakatu «Eginda»",
   "pro.periodo.annuale": "Urtekoa",
   "pro.periodo.mensile": "Hilekoa",
   "pro.periodo.regalo": "{mesi} hilabete opari",

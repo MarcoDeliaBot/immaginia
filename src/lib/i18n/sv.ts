@@ -2241,7 +2241,7 @@ export const sv: Record<TranslationKey, string> = {
   "bg.photo.locked": "Satt som bakgrund: den ligger bakom allt och går inte att flytta",
   "bg.photo.edit": "Redigera bakgrunden",
   "bg.photo.editDone": "Klart",
-  "bg.photo.editing": "Flytta den eller ändra storleken, tryck sedan på «Klart»",
+  "bg.photo.editing": "Du redigerar bakgrunden: flytta den eller ändra storleken, tryck sedan på «Klart»",
   "pro.periodo.annuale": "Årsvis",
   "pro.periodo.mensile": "Månadsvis",
   "pro.periodo.regalo": "{mesi} månader gratis",

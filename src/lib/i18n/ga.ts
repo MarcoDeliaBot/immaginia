@@ -2241,7 +2241,7 @@ export const ga: Record<TranslationKey, string> = {
   "bg.photo.locked": "Curtha mar chúlra: fanann sé taobh thiar de gach rud agus ní féidir é a bhogadh",
   "bg.photo.edit": "Cuir an cúlra in eagar",
   "bg.photo.editDone": "Déanta",
-  "bg.photo.editing": "Bog é nó athraigh a mhéid, ansin brúigh «Déanta»",
+  "bg.photo.editing": "Tá an cúlra á chur in eagar agat: bog é nó athraigh a mhéid, ansin brúigh «Déanta»",
   "pro.periodo.annuale": "Bliantúil",
   "pro.periodo.mensile": "Míosúil",
   "pro.periodo.regalo": "{mesi} mí saor in aisce",

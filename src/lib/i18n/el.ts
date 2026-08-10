@@ -2241,7 +2241,7 @@ export const el: Record<TranslationKey, string> = {
   "bg.photo.locked": "Μπήκε ως φόντο: μένει πίσω από όλα και δεν μετακινείται",
   "bg.photo.edit": "Επεξεργασία φόντου",
   "bg.photo.editDone": "Έτοιμο",
-  "bg.photo.editing": "Μετακίνησέ το ή άλλαξε μέγεθος, μετά πάτα «Έτοιμο»",
+  "bg.photo.editing": "Επεξεργάζεσαι το φόντο: μετακίνησέ το ή άλλαξε μέγεθος, μετά πάτα «Έτοιμο»",
   "pro.periodo.annuale": "Ετήσιο",
   "pro.periodo.mensile": "Μηνιαίο",
   "pro.periodo.regalo": "{mesi} μήνες δώρο",

@@ -2241,7 +2241,7 @@ export const uk: Record<TranslationKey, string> = {
   "bg.photo.locked": "Поставлено як тло: лишається позаду всього і не пересувається",
   "bg.photo.edit": "Редагувати тло",
   "bg.photo.editDone": "Готово",
-  "bg.photo.editing": "Пересунь його або зміни розмір, потім натисни «Готово»",
+  "bg.photo.editing": "Ти редагуєш тло: пересунь його або зміни розмір, потім натисни «Готово»",
   "pro.periodo.annuale": "Щорічно",
   "pro.periodo.mensile": "Щомісяця",
   "pro.periodo.regalo": "{mesi} місяців у подарунок",

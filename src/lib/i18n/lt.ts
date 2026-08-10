@@ -2241,7 +2241,7 @@ export const lt: Record<TranslationKey, string> = {
   "bg.photo.locked": "Nustatyta kaip fonas: lieka už visko ir jos negalima perkelti",
   "bg.photo.edit": "Redaguoti foną",
   "bg.photo.editDone": "Atlikta",
-  "bg.photo.editing": "Perkelk jį arba pakeisk dydį, tada paspausk «Atlikta»",
+  "bg.photo.editing": "Redaguoji foną: perkelk jį arba pakeisk dydį, tada paspausk «Atlikta»",
   "pro.periodo.annuale": "Metinis",
   "pro.periodo.mensile": "Mėnesinis",
   "pro.periodo.regalo": "{mesi} mėnesiai dovanų",

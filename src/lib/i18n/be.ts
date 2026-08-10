@@ -2241,7 +2241,7 @@ export const be: Record<TranslationKey, string> = {
   "bg.photo.locked": "Пастаўлена як фон: застаецца ззаду ўсяго і не рухаецца",
   "bg.photo.edit": "Змяніць фон",
   "bg.photo.editDone": "Гатова",
-  "bg.photo.editing": "Перасунь яго ці змяні памер, потым націсні «Гатова»",
+  "bg.photo.editing": "Ты змяняеш фон: перасунь яго ці змяні памер, потым націсні «Гатова»",
   "pro.periodo.annuale": "Штогод",
   "pro.periodo.mensile": "Штомесяц",
   "pro.periodo.regalo": "{mesi} месяцаў у падарунак",

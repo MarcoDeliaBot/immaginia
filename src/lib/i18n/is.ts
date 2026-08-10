@@ -2241,7 +2241,7 @@ export const is: Record<TranslationKey, string> = {
   "bg.photo.locked": "Sett sem bakgrunnur: hún er á bak við allt og ekki hægt að færa hana",
   "bg.photo.edit": "Breyta bakgrunni",
   "bg.photo.editDone": "Búið",
-  "bg.photo.editing": "Færðu hana eða breyttu stærðinni, ýttu svo á «Búið»",
+  "bg.photo.editing": "Þú ert að breyta bakgrunninum: færðu hann eða breyttu stærðinni, ýttu svo á «Búið»",
   "pro.periodo.annuale": "Árlega",
   "pro.periodo.mensile": "Mánaðarlega",
   "pro.periodo.regalo": "{mesi} mánuðir í kaupbæti",

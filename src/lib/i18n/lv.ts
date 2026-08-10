@@ -2241,7 +2241,7 @@ export const lv: Record<TranslationKey, string> = {
   "bg.photo.locked": "Iestatīts kā fons: paliek aiz visa un to nevar pārvietot",
   "bg.photo.edit": "Rediģēt fonu",
   "bg.photo.editDone": "Gatavs",
-  "bg.photo.editing": "Pārvieto to vai maini izmēru, tad nospied «Gatavs»",
+  "bg.photo.editing": "Tu rediģē fonu: pārvieto to vai maini izmēru, tad nospied «Gatavs»",
   "pro.periodo.annuale": "Gada",
   "pro.periodo.mensile": "Mēneša",
   "pro.periodo.regalo": "{mesi} mēneši dāvanā",

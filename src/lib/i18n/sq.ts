@@ -2238,7 +2238,7 @@ export const sq: Record<TranslationKey, string> = {
   "bg.photo.locked": "Vendosur si sfond: rri prapa gjithçkaje dhe nuk lëviz",
   "bg.photo.edit": "Modifiko sfondin",
   "bg.photo.editDone": "U bë",
-  "bg.photo.editing": "Zhvendose ose ndrysho përmasat, pastaj shtyp «U bë»",
+  "bg.photo.editing": "Po modifikon sfondin: zhvendose ose ndrysho përmasat, pastaj shtyp «U bë»",
   "pro.periodo.annuale": "Vjetor",
   "pro.periodo.mensile": "Mujor",
   "pro.periodo.regalo": "{mesi} muaj dhuratë",

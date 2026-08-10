@@ -2241,7 +2241,7 @@ export const et: Record<TranslationKey, string> = {
   "bg.photo.locked": "Määratud taustaks: jääb kõige taha ja seda ei saa liigutada",
   "bg.photo.edit": "Muuda tausta",
   "bg.photo.editDone": "Valmis",
-  "bg.photo.editing": "Liiguta seda või muuda suurust, siis vajuta «Valmis»",
+  "bg.photo.editing": "Sa muudad tausta: liiguta seda või muuda suurust, siis vajuta «Valmis»",
   "pro.periodo.annuale": "Aastane",
   "pro.periodo.mensile": "Kuine",
   "pro.periodo.regalo": "{mesi} kuud kingiks",

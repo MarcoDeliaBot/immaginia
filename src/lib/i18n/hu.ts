@@ -2241,7 +2241,7 @@ export const hu: Record<TranslationKey, string> = {
   "bg.photo.locked": "Háttérnek beállítva: minden mögött marad, és nem lehet elmozdítani",
   "bg.photo.edit": "Háttér szerkesztése",
   "bg.photo.editDone": "Kész",
-  "bg.photo.editing": "Mozgasd vagy méretezd át, aztán nyomd meg a «Kész» gombot",
+  "bg.photo.editing": "A hátteret szerkeszted: mozgasd vagy méretezd át, aztán nyomd meg a «Kész» gombot",
   "pro.periodo.annuale": "Éves",
   "pro.periodo.mensile": "Havi",
   "pro.periodo.regalo": "{mesi} hónap ajándékba",
