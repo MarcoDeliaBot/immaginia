@@ -465,7 +465,7 @@ export const eu: Record<TranslationKey, string> = {
   "pro.feature.templates": "Harpidedunentzako txantiloiak baino ez",
   "pro.cta": "Hobetu orain",
   "pro.manage": "Kudeatu harpidetza",
-  "pro.success": "Ongi etorri Prora! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Ordainketa bertan behera utzi da",
 
   // ── Toast / erroreak ──
@@ -728,7 +728,7 @@ export const eu: Record<TranslationKey, string> = {
   // ── Pro (gehigarria) ──
   "pro.feature.projects": "5 Brand Kit arte, bakarraren ordez",
   "pro.canceled.desc": "Ezin izan dugu zure ordainketa prozesatu",
-  "pro.success.desc": "Zure Pro harpidetza aktibo dago",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Autentifikazioa (gehigarria) ──
   "auth.continueWith": "Jarraitu {provider}(r)ekin",

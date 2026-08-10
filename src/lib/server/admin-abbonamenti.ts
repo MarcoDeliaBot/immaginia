@@ -41,6 +41,16 @@ import {
   PIANI_A_PAGAMENTO_ATTIVI,
 } from "@/features/prezzi/listino";
 import type { FasePro, Periodicita, Piano } from "@/features/prezzi/listino";
+import {
+  BACINO_AI_GRATUITO,
+  BACINO_GRATUITO,
+  capacitaAiImpegnata,
+  capacitaImpegnata,
+  capacitaTotale,
+  costoMensileStimato,
+} from "@/features/storage/capacita";
+import { abbonatiAttivi, dimenticaAbbonatiAttivi } from "@/lib/server/abbonati-attivi";
+import { richiesteAperte, type RichiestaRecesso } from "@/lib/server/recessi";
 
 export interface RigaStato {
   stato: string;
@@ -64,12 +74,35 @@ export interface DiagnosiPrezzo {
   attese: number;
 }
 
+/**
+ * La capacità, come la vede chi amministra.
+ *
+ * ⚠️ **Occupato e capacità sono due cose diverse**, e tenerle vicine è il punto:
+ * R2 fattura l'occupato, il modello di capacità dice quanto **possiamo**
+ * accettare. Il margine fra i due è l'unico numero che risponde alla domanda
+ * «quanto manca prima che qualcuno venga bloccato».
+ */
+export interface StatoCapacita {
+  byteOccupati: number;
+  bacinoGratuito: number;
+  impegnataDagliAbbonati: number;
+  capacitaTotale: number;
+  margine: number;
+  abbonati: { pro: number; ultra: number };
+  costoMensileDollari: number;
+  /** Le operazioni AI: stessa forma, base gratuita più il venduto. */
+  aiBase: number;
+  aiImpegnata: number;
+}
+
 export interface StatoAbbonamenti {
   venditeAccese: boolean;
   perStato: RigaStato[];
   totale: number;
   confermeMancanti: ConfermaMancante[];
   prezzi: DiagnosiPrezzo;
+  capacita: StatoCapacita | null;
+  recessi: RichiestaRecesso[];
 }
 
 /**
@@ -151,13 +184,59 @@ const confermeMancanti = async (): Promise<ConfermaMancante[]> => {
   }
 };
 
+/** Quanti byte risultano occupati adesso, secondo il nostro contatore. */
+const byteOccupati = async (): Promise<number | null> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT "byte_confermati", "byte_prenotati" FROM "storage_budget" WHERE "id" = 'globale'
+    `);
+    const x = rowsOf(r)[0];
+    if (!x) return null;
+    return Number(x.byte_confermati ?? 0) + Number(x.byte_prenotati ?? 0);
+  } catch {
+    return null;
+  }
+};
+
+const statoCapacita = async (): Promise<StatoCapacita | null> => {
+  try {
+    // ⚠️ Si azzera la memoria prima di contare: il pannello e' l'unico posto
+    // dove un numero vecchio di trenta secondi si nota, ed e' anche l'unico
+    // dove qualcuno lo sta guardando per decidere qualcosa.
+    dimenticaAbbonatiAttivi();
+    const [attivi, occupati] = await Promise.all([abbonatiAttivi(), byteOccupati()]);
+    const totale = capacitaTotale(attivi);
+    const usati = occupati ?? 0;
+    return {
+      byteOccupati: usati,
+      bacinoGratuito: BACINO_GRATUITO,
+      impegnataDagliAbbonati: capacitaImpegnata(attivi),
+      capacitaTotale: totale,
+      margine: totale - usati,
+      abbonati: attivi,
+      costoMensileDollari: costoMensileStimato(usati),
+      aiBase: BACINO_AI_GRATUITO,
+      aiImpegnata: capacitaAiImpegnata(attivi),
+    };
+  } catch {
+    return null;
+  }
+};
+
 export const statoAbbonamenti = async (): Promise<StatoAbbonamenti> => {
-  const [stati, mancanti] = await Promise.all([perStato(), confermeMancanti()]);
+  const [stati, mancanti, capacita, recessi] = await Promise.all([
+    perStato(),
+    confermeMancanti(),
+    statoCapacita(),
+    richiesteAperte(),
+  ]);
   return {
     venditeAccese: PIANI_A_PAGAMENTO_ATTIVI,
     perStato: stati,
     totale: stati.reduce((n, r) => n + r.quanti, 0),
     confermeMancanti: mancanti,
     prezzi: diagnosiPrezzi(),
+    capacita,
+    recessi,
   };
 };

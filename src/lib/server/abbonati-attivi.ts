@@ -50,6 +50,74 @@ export const dimenticaAbbonatiAttivi = (): void => {
   memoria = null;
 };
 
+/** Una riga della tabella degli abbonamenti, ridotta a cio' che serve. */
+export interface RigaAbbonamento {
+  userId: string;
+  priceId: string | null;
+  status: string | null;
+  currentPeriodEnd: Date | null;
+  updatedAt: Date | null;
+}
+
+/**
+ * Il conto, come funzione PURA: righe dentro, abbonati per piano fuori.
+ *
+ * ⚠️ Sta fuori dalla query apposta. Le tre situazioni che Marco ha chiesto di
+ * provare — disdetta a fine periodo, pagamento fallito con tolleranza,
+ * riabbonamento o cambio piano — sono tutte **regole**, e una regola provata
+ * solo attraverso Postgres non e' provata: su questa macchina il database non
+ * c'e', e in produzione non si fanno esperimenti.
+ *
+ * ⚠️ **La deduplica si fa DUE volte**, qui e nella query. Non e' ridondanza
+ * inutile: `DISTINCT ON` protegge il caso normale, questa riga protegge dal
+ * giorno in cui qualcuno cambia la query — e la tabella `subscription` non ha
+ * un vincolo di unicita' sull'utente, quindi due righe per la stessa persona
+ * sono possibili davvero (un riabbonamento le lascia).
+ */
+export const contaAttivi = (
+  righe: RigaAbbonamento[],
+  env: NodeJS.ProcessEnv,
+  adesso: number,
+): AbbonatiAttivi => {
+  const ultima = new Map<string, RigaAbbonamento>();
+  for (const r of righe) {
+    if (!r?.userId) continue;
+    const gia = ultima.get(r.userId);
+    const quando = r.updatedAt?.getTime() ?? 0;
+    const quandoGia = gia?.updatedAt?.getTime() ?? -1;
+    if (!gia || quando >= quandoGia) ultima.set(r.userId, r);
+  }
+
+  let pro = 0;
+  let ultra = 0;
+  for (const r of ultima.values()) {
+    const stato = statoAbbonamento(
+      {
+        priceId: r.priceId,
+        currentPeriodEnd: r.currentPeriodEnd,
+        status: r.status,
+        updatedAt: r.updatedAt,
+      },
+      adesso,
+    );
+    // ⚠️ Si contano SOLO gli attivi, e «attivo» comprende **chi ha disdetto ma
+    // ha ancora il periodo pagato**: `statoAbbonamento` guarda la data, non lo
+    // stato — quindi la capacita' resta fino alla scadenza, che e' esattamente
+    // cio' per cui e' stata pagata.
+    //
+    // Chi e' «in ritardo» invece NON porta capacita', e la ragione e' che le
+    // due cose si muovono insieme: durante la tolleranza anche la sua quota
+    // personale torna quella del gratis (`pianoPagante` legge solo un
+    // abbonamento attivo). Contarlo qui vorrebbe dire tenere impegnati 25 GB
+    // per qualcuno che ne puo' usare 500 MB.
+    if (stato !== "attivo") continue;
+    const piano = pianoDaPrezzoIn(env, r.priceId);
+    if (piano === "ultra") ultra += 1;
+    else if (piano === "pro") pro += 1;
+  }
+  return { pro, ultra };
+};
+
 const conta = async (adesso: number): Promise<AbbonatiAttivi> => {
   const r = await db.execute(sql`
     SELECT DISTINCT ON ("userId")
@@ -57,29 +125,14 @@ const conta = async (adesso: number): Promise<AbbonatiAttivi> => {
       FROM "subscription"
      ORDER BY "userId", "updatedAt" DESC NULLS LAST
   `);
-  let pro = 0;
-  let ultra = 0;
-  for (const riga of rowsOf(r)) {
-    const stato = statoAbbonamento(
-      {
-        priceId: riga.priceId ? String(riga.priceId) : null,
-        currentPeriodEnd: riga.currentPeriodEnd
-          ? new Date(String(riga.currentPeriodEnd))
-          : null,
-        status: riga.status ? String(riga.status) : null,
-        updatedAt: riga.updatedAt ? new Date(String(riga.updatedAt)) : null,
-      },
-      adesso,
-    );
-    // ⚠️ Si contano SOLO gli attivi. Uno «scaduto» non porta capacità: la sua
-    // roba resta in giro finche' non la si toglie, ed e' giusto che pesi sul
-    // bacino invece che su una capacità che nessuno sta più pagando.
-    if (stato !== "attivo") continue;
-    const piano = pianoDaPrezzoIn(process.env, riga.priceId ? String(riga.priceId) : null);
-    if (piano === "ultra") ultra += 1;
-    else if (piano === "pro") pro += 1;
-  }
-  return { pro, ultra };
+  const righe: RigaAbbonamento[] = rowsOf(r).map((x) => ({
+    userId: String(x.userId ?? ""),
+    priceId: x.priceId ? String(x.priceId) : null,
+    status: x.status ? String(x.status) : null,
+    currentPeriodEnd: x.currentPeriodEnd ? new Date(String(x.currentPeriodEnd)) : null,
+    updatedAt: x.updatedAt ? new Date(String(x.updatedAt)) : null,
+  }));
+  return contaAttivi(righe, process.env, adesso);
 };
 
 /**

@@ -465,7 +465,7 @@ export const de: Record<TranslationKey, string> = {
   "pro.feature.templates": "Vorlagen nur für Abonnenten",
   "pro.cta": "Jetzt upgraden",
   "pro.manage": "Abo verwalten",
-  "pro.success": "Willkommen bei Pro! 🎉",
+  "pro.success": "Willkommen bei {piano}! 🎉",
   "pro.canceled": "Bezahlvorgang abgebrochen",
 
   // ── Toasts / Fehler ──
@@ -728,7 +728,7 @@ export const de: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Bis zu 5 Brand Kits statt einem",
   "pro.canceled.desc": "Wir konnten deine Zahlung nicht verarbeiten",
-  "pro.success.desc": "Dein Pro-Abo ist aktiv",
+  "pro.success.desc": "Dein {piano}-Abo ist aktiv.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Weiter mit {provider}",

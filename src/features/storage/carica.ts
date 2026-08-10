@@ -49,12 +49,36 @@ export const caricaImmagine = async (
     const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
     const dati = await risposta.json().catch(() => null);
     if (risposta.status === 507) {
-      // Lo spazio finito NON e' un errore generico: si dice quanto occupi e
-      // quanto hai, o non si capisce se cancellare una foto o cinquanta.
+      // ── ⚠️ LA FRASE SEGUE LA CAUSA, E I NUMERI SONO VERI (10/8) ───────────
+      // Prima ce n'era una sola — «Spazio esaurito: usi X su Y» — e i due
+      // numeri non arrivavano nella risposta: usciva **«usi 1 kB su 1 kB»**,
+      // perche' il formattatore arrotonda lo zero per eccesso. E la stessa
+      // frase compariva per quattro cause diverse, di cui tre non sono
+      // «hai finito il tuo spazio»: il freno di manutenzione, il bacino
+      // gratuito pieno, e le troppe scritture al minuto. Dire «cancella
+      // qualcosa» a chi non ha niente da cancellare e' peggio che tacere.
+      const usato = typeof dati?.usato === "number" ? dati.usato : null;
+      const totale = typeof dati?.totale === "number" ? dati.totale : null;
+      const conNumeri =
+        usato !== null && totale !== null && totale > 0
+          ? ` Usi ${pesoLeggibile(usato)} su ${pesoLeggibile(totale)}.`
+          : "";
+      const perCausa: Record<string, string> = {
+        utente: `Hai finito lo spazio del tuo piano.${conNumeri}`,
+        globale:
+          "Lo spazio condiviso del piano gratuito e' pieno in questo momento. " +
+          "Con un abbonamento lo spazio e' tuo e non dipende dagli altri.",
+        bloccato: "I caricamenti sono sospesi per manutenzione: riprova piu' tardi.",
+        classA: "Troppi caricamenti in questo momento: riprova fra qualche minuto.",
+      };
       return {
         url: null,
         nota: null,
-        errore: `Spazio esaurito: usi ${pesoLeggibile(dati?.usato ?? 0)} su ${pesoLeggibile(dati?.totale ?? 0)}.`,
+        errore:
+          perCausa[String(dati?.motivo ?? "")] ??
+          (typeof dati?.messaggio === "string" && dati.messaggio
+            ? dati.messaggio
+            : "Non riesco a salvare il file in questo momento."),
       };
     }
     if (!risposta.ok || !dati?.url) {

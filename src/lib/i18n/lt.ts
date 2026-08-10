@@ -465,7 +465,7 @@ export const lt: Record<TranslationKey, string> = {
   "pro.feature.templates": "Šablonai tik prenumeratoriams",
   "pro.cta": "Pereiti dabar",
   "pro.manage": "Tvarkyti prenumeratą",
-  "pro.success": "Sveiki atvykę į Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Apmokėjimas atšauktas",
 
   // ── Pranešimai / klaidos ──
@@ -728,7 +728,7 @@ export const lt: Record<TranslationKey, string> = {
   // ── Pro (papildomai) ──
   "pro.feature.projects": "Iki 5 Brand Kit vietoje vieno",
   "pro.canceled.desc": "Nepavyko apdoroti tavo mokėjimo",
-  "pro.success.desc": "Tavo Pro prenumerata aktyvi",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Autentifikavimas (papildomai) ──
   "auth.continueWith": "Tęsti su {provider}",

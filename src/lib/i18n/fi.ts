@@ -465,7 +465,7 @@ export const fi: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mallit vain tilaajille",
   "pro.cta": "Päivitä nyt",
   "pro.manage": "Hallitse tilausta",
-  "pro.success": "Tervetuloa Proon! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Maksu peruutettu",
 
   // ── Ilmoitukset / virheet ──
@@ -728,7 +728,7 @@ export const fi: Record<TranslationKey, string> = {
   // ── Pro (lisä) ──
   "pro.feature.projects": "Jopa 5 Brand Kitiä yhden sijaan",
   "pro.canceled.desc": "Maksuasi ei voitu käsitellä",
-  "pro.success.desc": "Pro-tilauksesi on aktiivinen",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Kirjautuminen (lisä) ──
   "auth.continueWith": "Jatka palvelulla {provider}",

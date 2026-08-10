@@ -484,7 +484,7 @@ export const it: Record<TranslationKey, string> = {
   "pro.feature.templates": "Modelli riservati agli abbonati",
   "pro.cta": "Passa a Pro",
   "pro.manage": "Gestisci abbonamento",
-  "pro.success": "Benvenuto in Pro! 🎉",
+  "pro.success": "Benvenuto in {piano}! 🎉",
   "pro.canceled": "Pagamento annullato",
 
   // ── Toast / errori ──
@@ -747,7 +747,7 @@ export const it: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Fino a 5 Brand Kit invece di uno",
   "pro.canceled.desc": "Non siamo riusciti a elaborare il pagamento",
-  "pro.success.desc": "Il tuo abbonamento Pro è attivo",
+  "pro.success.desc": "Il tuo abbonamento {piano} è attivo.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Continua con {provider}",

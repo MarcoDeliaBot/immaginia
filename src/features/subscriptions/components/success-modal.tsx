@@ -20,7 +20,20 @@ import { Button } from "@/components/ui/button";
 export const SuccessModal = () => {
   const { t } = useI18n();
   const router = useRouter();
-  const { isOpen, onClose } = useSuccessModal();
+  const { isOpen, onClose, piano } = useSuccessModal();
+  // Il nome del piano non si traduce — «Pro» e «Ultra» sono nomi propri — ma
+  // la frase intorno si': le chiavi portano un segnaposto `{piano}`. Se il
+  // piano non e' arrivato si ricade sulle chiavi vecchie, che non lo nominano
+  // affatto invece di nominarne uno sbagliato.
+  // ⚠️ Il nome del piano NON si traduce — «Pro» e «Ultra» sono nomi propri —
+  // ma la frase intorno sì: le chiavi portano il segnaposto `{piano}`. Prima
+  // il nome era dentro il testo tradotto, quindi la conferma diceva «Benvenuto
+  // in Pro» anche a chi comprava Ultra.
+  //
+  // ⚠️ E non sono chiavi NUOVE: sono le stesse, riscritte. Aggiungerne due
+  // costava 29 byte compressi oltre il tetto del pacchetto dell'editor, che
+  // porta con sé il dizionario. Il tetto non si alza.
+  const nome = piano === "ultra" ? "Ultra" : piano === "pro" ? "Pro" : null;
 
   const handleClose = () => {
     router.replace("/");
@@ -38,10 +51,10 @@ export const SuccessModal = () => {
             height={36}
           />
           <DialogTitle className="text-center">
-            {t("pro.success")}
+            {t("pro.success", { piano: nome ?? "Pro" })}
           </DialogTitle>
           <DialogDescription className="text-center">
-            {t("pro.success.desc")}
+            {t("pro.success.desc", { piano: nome ?? "Pro" })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="pt-2 mt-4 gap-y-2">

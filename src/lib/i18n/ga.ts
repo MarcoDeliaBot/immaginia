@@ -465,7 +465,7 @@ export const ga: Record<TranslationKey, string> = {
   "pro.feature.templates": "Teimpléid do shíntiúsóirí amháin",
   "pro.cta": "Uasghrádaigh anois",
   "pro.manage": "Bainistigh an síntiús",
-  "pro.success": "Fáilte go Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Cuireadh an t-íoc ar ceal",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const ga: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Suas le 5 Brand Kit in ionad ceann amháin",
   "pro.canceled.desc": "Níorbh fhéidir linn d'íocaíocht a phróiseáil",
-  "pro.success.desc": "Tá do shíntiús Pro gníomhach",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Lean ar aghaidh le {provider}",

@@ -81,6 +81,17 @@ export class StorageBloccato extends Error {
        */
       | "contatore-irraggiungibile",
     messaggio: string,
+    /**
+     * ⚠️ I NUMERI VERI, e il motivo per cui adesso viaggiano con l'errore.
+     *
+     * Il messaggio che arrivava a chi caricava era **«usi 1 kB su 1 kB»**:
+     * la risposta 507 non portava `usato` ne' `totale`, il client leggeva
+     * `?? 0`, e il formattatore arrotonda per eccesso a un kB. Un limite
+     * raccontato con numeri finti non sembra un limite: sembra un guasto, e
+     * manda la gente all'assistenza invece che a cancellare una foto.
+     */
+    readonly usato?: number,
+    readonly quota?: number,
   ) {
     super(messaggio);
     this.name = "StorageBloccato";
@@ -204,11 +215,23 @@ export const prenota = async (opts: {
       chi: opts.chi,
     });
     if (!esito.ok) {
+      // ── ⚠️ LA FRASE SEGUE LA CAUSA, E PORTA I NUMERI (10/8) ───────────────
+      // Prima le cause erano quattro e le frasi due, di cui una — «lo spazio
+      // non e' disponibile» — parla di NOI a una persona che voleva sapere
+      // che cosa deve fare lei. Adesso ogni causa ha la sua, e quella del
+      // piano porta quanto usi e quanto hai.
+      const usatoOra = Number(u?.byte_confermati ?? 0) + Number(u?.byte_prenotati ?? 0);
       throw new StorageBloccato(
         esito.motivo,
         esito.motivo === "utente"
           ? "Hai finito lo spazio del tuo piano."
-          : "Lo spazio non e' disponibile in questo momento.",
+          : esito.motivo === "bloccato"
+            ? "I caricamenti sono sospesi per manutenzione: riprova piu' tardi."
+            : esito.motivo === "globale"
+              ? "Lo spazio condiviso del piano gratuito e' pieno in questo momento."
+              : "Troppe scritture in questo momento: riprova fra qualche minuto.",
+        usatoOra,
+        opts.quotaUtente,
       );
     }
 

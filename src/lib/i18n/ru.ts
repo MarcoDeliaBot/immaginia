@@ -462,7 +462,7 @@ export const ru: Record<TranslationKey, string> = {
   "pro.feature.templates": "Шаблоны только для подписчиков",
   "pro.cta": "Перейти на Pro",
   "pro.manage": "Управление подпиской",
-  "pro.success": "Добро пожаловать в Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Оплата отменена",
 
   // ── Уведомления / ошибки ──
@@ -725,7 +725,7 @@ export const ru: Record<TranslationKey, string> = {
   // ── Pro (дополнительно) ──
   "pro.feature.projects": "До 5 Brand Kit вместо одного",
   "pro.canceled.desc": "Не удалось обработать твой платёж",
-  "pro.success.desc": "Твоя подписка Pro активна",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Авторизация (дополнительно) ──
   "auth.continueWith": "Продолжить с {provider}",

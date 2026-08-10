@@ -58,6 +58,25 @@ console.log("— A) pannello /admin —");
         perStato: [{ stato: "active", quanti: 2 }, { stato: "past_due", quanti: 1 }],
         confermeMancanti: [{ id: "c1", quando: "2026-08-10 09:00", email: "tizio@example.com", piano: "pro" }],
         prezzi: { mancanti: ["ultra · annuale · primoAnno"], duplicati: [["A","B"]], presenti: 7, attese: 8 },
+        // Un Pro attivo: la capacita' deve valere bacino + 25 GiB, e il margine
+        // deve essere quello che resta davvero.
+        capacita: {
+          byteOccupati: 3 * 1024 ** 3,
+          bacinoGratuito: 8 * 1024 ** 3,
+          impegnataDagliAbbonati: 25 * 1024 ** 3,
+          capacitaTotale: 33 * 1024 ** 3,
+          margine: 30 * 1024 ** 3,
+          abbonati: { pro: 1, ultra: 0 },
+          costoMensileDollari: 0,
+          aiBase: 20000,
+          aiImpegnata: 400,
+        },
+        // ⚠️ Una in ritardo: un pannello provato solo col verde non dice niente
+        // su cio' per cui esiste.
+        recessi: [
+          { id: "r1", email: "tizio@example.com", tipo: "rimborso", quando: "2026-07-20 09:00", giorniRimasti: -3 },
+          { id: "r2", email: null, tipo: "recesso", quando: "2026-08-09 09:00", giorniRimasti: 13 },
+        ],
       } }) });
     if (url.pathname.endsWith("/decidi")) {
       decisione = route.request().postDataJSON();
@@ -158,6 +177,33 @@ console.log("— A) pannello /admin —");
   check(
     await page.locator('[data-testid="abbonamenti-interruttore"]').getAttribute("data-ok") === "1",
     "e si vede che le vendite sono spente",
+  );
+
+  // ── ⚠️ LA CAPACITA' SI VEDE, E DICE DA DOVE VIENE (10/8) ──────────────────
+  // Occupato, totale e margine: sono i tre numeri che rispondono a «quanto
+  // manca prima che qualcuno venga bloccato». Prima non ce n'era nessuno.
+  const cap = await page.textContent('[data-testid="abbonamenti-capacita"]');
+  check(
+    cap.includes("33") && cap.includes("8") && cap.includes("25"),
+    `la capacita' dice totale, bacino e venduto (${cap.replace(/\s+/g, " ").slice(0, 90)})`,
+  );
+  check(
+    (await page.textContent('[data-testid="cap-margine"]')).includes("30"),
+    "e il margine residuo e' quello vero",
+  );
+  check(
+    (await page.textContent('[data-testid="cap-occupato"]')).includes("3"),
+    "e l'occupato e' distinto dalla capacita'",
+  );
+
+  // ── ⚠️ E UN TERMINE DI LEGGE SCADUTO E' UN GUASTO, NON UNA NOTA ───────────
+  check(
+    await page.locator('[data-testid="abbonamenti-recessi"]').getAttribute("data-ok") === "0",
+    "una richiesta di rimborso oltre i 14 giorni e' segnata come guasto",
+  );
+  check(
+    (await page.textContent('[data-testid="recessi-elenco"]')).includes("in ritardo di 3"),
+    "e si legge di quanti giorni siamo in ritardo",
   );
 
   await apriBlocco(page, "admin-activity", 8000);

@@ -465,7 +465,7 @@ export const da: Record<TranslationKey, string> = {
   "pro.feature.templates": "Skabeloner kun for abonnenter",
   "pro.cta": "Opgradér nu",
   "pro.manage": "Administrér abonnement",
-  "pro.success": "Velkommen til Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Betaling annulleret",
 
   // ── Notifikationer / fejl ──
@@ -728,7 +728,7 @@ export const da: Record<TranslationKey, string> = {
   // ── Pro (ekstra) ──
   "pro.feature.projects": "Op til 5 Brand Kits i stedet for ét",
   "pro.canceled.desc": "Vi kunne ikke behandle din betaling",
-  "pro.success.desc": "Dit Pro-abonnement er aktivt",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Godkendelse (ekstra) ──
   "auth.continueWith": "Fortsæt med {provider}",

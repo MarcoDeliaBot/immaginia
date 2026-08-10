@@ -325,7 +325,11 @@ const app = new Hono()
       // dell'acquisto restava l'estratto conto.
       //
       // Si punta direttamente dove la persona sta andando comunque.
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?success=1`,
+      // ⚠️ IL PIANO VIAGGIA NELL'INDIRIZZO (10/8): la conferma a schermo
+      // diceva «Benvenuto in Pro» a chiunque, Ultra compreso, perche' la
+      // chiave i18n aveva «Pro» dentro. Qui il piano lo sappiamo, ed e'
+      // l'unico posto in cui lo sappiamo con certezza.
+      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?success=1&piano=${piano}`,
       cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?canceled=1`,
       payment_method_types: ["card", "paypal"],
       mode: "subscription",

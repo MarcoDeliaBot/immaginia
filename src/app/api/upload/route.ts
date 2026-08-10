@@ -123,9 +123,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ url: `/api/files/${esito.chiave}`, key: esito.chiave });
   } catch (errore) {
     if (errore instanceof StorageBloccato) {
+      // ── ⚠️ SI MANDANO ANCHE I NUMERI, E LA CAUSA (10/8) ────────────────────
+      // Prima uscivano solo `error` e `messaggio`, e il client componeva
+      // «usi ${dati?.usato ?? 0} su ${dati?.totale ?? 0}» — cioe' **«usi 1 kB
+      // su 1 kB»**, perche' il formattatore arrotonda lo zero per eccesso. Chi
+      // lo leggeva pensava a un guasto, non a un limite.
       return NextResponse.json(
-        { error: errore.motivo === "utente" ? "spazio-esaurito" : "storage-bloccato",
-          messaggio: errore.message },
+        {
+          error: errore.motivo === "utente" ? "spazio-esaurito" : "storage-bloccato",
+          motivo: errore.motivo,
+          messaggio: errore.message,
+          usato: errore.usato,
+          totale: errore.quota,
+        },
         { status: 507 },
       );
     }

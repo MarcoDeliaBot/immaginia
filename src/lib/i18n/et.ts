@@ -465,7 +465,7 @@ export const et: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mallid ainult tellijatele",
   "pro.cta": "Uuenda kohe",
   "pro.manage": "Halda tellimust",
-  "pro.success": "Tere tulemast Pro-sse! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Ost tühistatud",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const et: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Kuni 5 Brand Kiti ühe asemel",
   "pro.canceled.desc": "Me ei saanud sinu makset töödelda",
-  "pro.success.desc": "Sinu Pro-tellimus on aktiivne",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Jätka teenusega {provider}",

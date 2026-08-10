@@ -10,6 +10,7 @@ import users from "./users";
 import images from "./images";
 import projects from "./projects";
 import folders from "./folders";
+import recesso from "./recesso";
 import subscriptions from "./subscriptions";
 import feedbackRoute from "./feedback";
 import activity from "./activity";
@@ -73,6 +74,7 @@ const routes = app
   .route("/projects", projects)
   .route("/folders", folders)
   .route("/subscriptions", subscriptions)
+  .route("/recesso", recesso)
   .route("/feedback", feedbackRoute)
   .route("/activity", activity)
   .route("/admin", admin)

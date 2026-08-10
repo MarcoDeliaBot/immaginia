@@ -465,7 +465,7 @@ export const no: Record<TranslationKey, string> = {
   "pro.feature.templates": "Maler bare for abonnenter",
   "pro.cta": "Oppgrader nå",
   "pro.manage": "Administrer abonnement",
-  "pro.success": "Velkommen til Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Betaling avbrutt",
 
   // ── Varsler / feil ──
@@ -728,7 +728,7 @@ export const no: Record<TranslationKey, string> = {
   // ── Pro (ekstra) ──
   "pro.feature.projects": "Opptil 5 Brand Kit i stedet for ett",
   "pro.canceled.desc": "Vi kunne ikke behandle betalingen din",
-  "pro.success.desc": "Pro-abonnementet ditt er aktivt",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Innlogging (ekstra) ──
   "auth.continueWith": "Fortsett med {provider}",

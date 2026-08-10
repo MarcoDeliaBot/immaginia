@@ -465,7 +465,7 @@ export const sl: Record<TranslationKey, string> = {
   "pro.feature.templates": "Predloge samo za naročnike",
   "pro.cta": "Nadgradi zdaj",
   "pro.manage": "Upravljaj naročnino",
-  "pro.success": "Dobrodošli v Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Nakup preklican",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const sl: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Do 5 Brand Kitov namesto enega",
   "pro.canceled.desc": "Tvojega plačila nismo mogli obdelati",
-  "pro.success.desc": "Tvoja naročnina Pro je aktivna",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Nadaljuj z {provider}",

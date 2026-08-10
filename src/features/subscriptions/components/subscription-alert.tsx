@@ -14,6 +14,11 @@ export const SubscriptionAlert = () => {
 
   const canceled = params.get("canceled");
   const success = params.get("success");
+  // ⚠️ Il piano arriva dall'indirizzo perche' e' l'unico posto che lo sa al
+  // ritorno da Stripe: la riga dell'abbonamento la scrive il webhook, che puo'
+  // arrivare dopo. Se manca, il modale non nomina nessun piano invece di
+  // nominarne uno a caso.
+  const piano = params.get("piano");
 
   useEffect(() => {
     if (canceled) {
@@ -21,9 +26,9 @@ export const SubscriptionAlert = () => {
     }
 
     if (success) {
-      onOpenSuccess();
+      onOpenSuccess(piano);
     }
-  }, [canceled, onOpenFail, success, onOpenSuccess]);
+  }, [canceled, onOpenFail, success, piano, onOpenSuccess]);
 
   return null;
 };

@@ -465,7 +465,7 @@ export const nl: Record<TranslationKey, string> = {
   "pro.feature.templates": "Sjablonen alleen voor abonnees",
   "pro.cta": "Nu upgraden",
   "pro.manage": "Abonnement beheren",
-  "pro.success": "Welkom bij Pro! 🎉",
+  "pro.success": "Welkom bij {piano}! 🎉",
   "pro.canceled": "Afrekenen geannuleerd",
 
   // ── Toasts / fouten ──
@@ -728,7 +728,7 @@ export const nl: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Tot 5 Brand Kits in plaats van één",
   "pro.canceled.desc": "We konden je betaling niet verwerken",
-  "pro.success.desc": "Je Pro-abonnement is actief",
+  "pro.success.desc": "Je {piano}-abonnement is actief.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Doorgaan met {provider}",

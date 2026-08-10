@@ -465,7 +465,7 @@ export const uk: Record<TranslationKey, string> = {
   "pro.feature.templates": "Шаблони лише для передплатників",
   "pro.cta": "Перейти на Pro зараз",
   "pro.manage": "Керувати підпискою",
-  "pro.success": "Вітаємо у Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Оплату скасовано",
 
   // ── Сповіщення / помилки ──
@@ -728,7 +728,7 @@ export const uk: Record<TranslationKey, string> = {
   // ── Pro (додатково) ──
   "pro.feature.projects": "До 5 Brand Kit замість одного",
   "pro.canceled.desc": "Ми не змогли обробити твій платіж",
-  "pro.success.desc": "Твоя підписка Pro активна",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Автентифікація (додатково) ──
   "auth.continueWith": "Продовжити через {provider}",

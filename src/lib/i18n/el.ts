@@ -465,7 +465,7 @@ export const el: Record<TranslationKey, string> = {
   "pro.feature.templates": "Πρότυπα μόνο για συνδρομητές",
   "pro.cta": "Αναβάθμιση τώρα",
   "pro.manage": "Διαχείριση συνδρομής",
-  "pro.success": "Καλώς ήρθες στο Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Η ολοκλήρωση αγοράς ακυρώθηκε",
 
   // ── Ειδοποιήσεις / σφάλματα ──
@@ -728,7 +728,7 @@ export const el: Record<TranslationKey, string> = {
   // ── Pro (επιπλέον) ──
   "pro.feature.projects": "Έως 5 Brand Kit αντί για ένα",
   "pro.canceled.desc": "Δεν ήταν δυνατή η επεξεργασία της πληρωμής σου",
-  "pro.success.desc": "Η συνδρομή σου Pro είναι ενεργή",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Έλεγχος ταυτότητας (επιπλέον) ──
   "auth.continueWith": "Συνέχεια με {provider}",

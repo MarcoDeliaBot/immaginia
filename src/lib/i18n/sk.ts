@@ -465,7 +465,7 @@ export const sk: Record<TranslationKey, string> = {
   "pro.feature.templates": "Šablóny len pre predplatiteľov",
   "pro.cta": "Prejsť na Pro",
   "pro.manage": "Spravovať predplatné",
-  "pro.success": "Vitaj v Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Platba zrušená",
 
   // ── Upozornenia / chyby ──
@@ -728,7 +728,7 @@ export const sk: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Až 5 Brand Kitov namiesto jedného",
   "pro.canceled.desc": "Vašu platbu sa nepodarilo spracovať",
-  "pro.success.desc": "Tvoje predplatné Pro je aktívne",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Prihlásenie (extra) ──
   "auth.continueWith": "Pokračovať cez {provider}",

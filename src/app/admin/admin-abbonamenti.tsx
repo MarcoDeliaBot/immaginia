@@ -39,7 +39,29 @@ export interface StatoAbbonamentiUI {
     presenti: number;
     attese: number;
   };
+  capacita: {
+    byteOccupati: number;
+    bacinoGratuito: number;
+    impegnataDagliAbbonati: number;
+    capacitaTotale: number;
+    margine: number;
+    abbonati: { pro: number; ultra: number };
+    costoMensileDollari: number;
+    aiBase: number;
+    aiImpegnata: number;
+  } | null;
+  recessi: {
+    id: string;
+    email: string | null;
+    tipo: string;
+    quando: string;
+    giorniRimasti: number;
+  }[];
 }
+
+/** Byte in una forma che si legge a colpo d'occhio. */
+const gb = (byte: number): string =>
+  `${(byte / (1024 * 1024 * 1024)).toLocaleString("it-IT", { maximumFractionDigits: 1 })} GiB`;
 
 const Riga = ({
   ok,
@@ -89,6 +111,9 @@ const normalizza = (d: StatoAbbonamentiUI | null): StatoAbbonamentiUI | null => 
       presenti: Number.isFinite(d.prezzi?.presenti) ? d.prezzi.presenti : 0,
       attese: Number.isFinite(d.prezzi?.attese) ? d.prezzi.attese : 0,
     },
+    capacita:
+      d.capacita && typeof d.capacita === "object" ? d.capacita : null,
+    recessi: Array.isArray(d.recessi) ? d.recessi : [],
   };
 };
 
@@ -185,6 +210,93 @@ export const AdminAbbonamenti = ({ dati: grezzi }: { dati: StatoAbbonamentiUI | 
                   .map((g) => g.join(" = "))
                   .join(" · ")}`}
           </Riga>
+        </div>
+
+        {/* ── LA CAPACITÀ (10/8) ──
+            Occupato e capacità sono due cose diverse, e stanno vicine apposta:
+            R2 fattura l'occupato, il modello dice quanto possiamo accettare. Il
+            margine fra i due è l'unico numero che risponde a «quanto manca
+            prima che qualcuno venga bloccato». */}
+        {dati.capacita && (
+          <div data-testid="abbonamenti-capacita">
+            <p className="text-[14px] font-semibold text-adm-muted">Capacità</p>
+            <ul className="mt-1 space-y-1 text-[15px] text-adm-fg">
+              <li>
+                Occupato:{" "}
+                <span className="font-semibold tabular-nums" data-testid="cap-occupato">
+                  {gb(dati.capacita.byteOccupati)}
+                </span>
+              </li>
+              <li>
+                Capacità totale:{" "}
+                <span className="font-semibold tabular-nums" data-testid="cap-totale">
+                  {gb(dati.capacita.capacitaTotale)}
+                </span>{" "}
+                <span className="text-adm-muted">
+                  ({gb(dati.capacita.bacinoGratuito)} di bacino gratuito +{" "}
+                  {gb(dati.capacita.impegnataDagliAbbonati)} venduti a{" "}
+                  {dati.capacita.abbonati.pro} Pro e {dati.capacita.abbonati.ultra} Ultra)
+                </span>
+              </li>
+              <li>
+                Margine residuo:{" "}
+                <span className="font-semibold tabular-nums" data-testid="cap-margine">
+                  {gb(dati.capacita.margine)}
+                </span>
+              </li>
+              <li>
+                Costo R2 stimato:{" "}
+                <span className="font-semibold tabular-nums" data-testid="cap-costo">
+                  {dati.capacita.costoMensileDollari.toLocaleString("it-IT", {
+                    maximumFractionDigits: 2,
+                  })}{" "}
+                  $/mese
+                </span>{" "}
+                <span className="text-adm-muted">
+                  (sullo spazio occupato, non sulla capacità: i primi 10 GB sono inclusi)
+                </span>
+              </li>
+              <li className="text-adm-muted">
+                Operazioni AI: {dati.capacita.aiBase.toLocaleString("it-IT")} di base +{" "}
+                {dati.capacita.aiImpegnata.toLocaleString("it-IT")} vendute
+              </li>
+            </ul>
+          </div>
+        )}
+
+        {/* ── RECESSI E RIMBORSI ──
+            I Termini promettono il rimborso entro 14 giorni. ⚠️ Il denaro NON si
+            muove da qui: si esegue su Stripe. Questo elenco serve ad accorgersi
+            che un termine di legge sta per scadere. */}
+        <div>
+          <p className="text-[14px] font-semibold text-adm-muted">
+            Richieste di recesso e rimborso
+          </p>
+          <Riga
+            ok={!dati.recessi.some((r) => r.giorniRimasti < 0)}
+            testId="abbonamenti-recessi"
+          >
+            {dati.recessi.length === 0
+              ? "Nessuna richiesta aperta."
+              : dati.recessi.some((r) => r.giorniRimasti < 0)
+                ? `${dati.recessi.filter((r) => r.giorniRimasti < 0).length} richieste OLTRE i 14 giorni di legge.`
+                : `${dati.recessi.length} richieste aperte, tutte entro i termini.`}
+          </Riga>
+          {dati.recessi.length > 0 && (
+            <ul className="mt-1 space-y-1" data-testid="recessi-elenco">
+              {dati.recessi.slice(0, 10).map((r) => (
+                <li key={r.id} className="text-[14px] text-adm-muted">
+                  <span className="tabular-nums">{r.quando}</span> · {r.tipo}
+                  {r.email ? ` · ${r.email}` : ""} ·{" "}
+                  <span className={r.giorniRimasti < 0 ? "font-semibold text-adm-danger" : ""}>
+                    {r.giorniRimasti < 0
+                      ? `in ritardo di ${-r.giorniRimasti} giorni`
+                      : `${r.giorniRimasti} giorni al termine`}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <p className="flex items-start gap-2 text-[14px] leading-6 text-adm-muted">

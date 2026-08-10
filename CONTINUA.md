@@ -24,6 +24,115 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (nono blocco) - la capacita' cresce con chi paga
+
+*(Marco: «gli 8 GiB non devono essere un tetto fisso che prevale sulle quote
+vendute». Piu' le tre correzioni gia' individuate, e tre prove esplicite
+chieste prima del rapporto finale.)*
+
+⛔ **`PIANI_A_PAGAMENTO_ATTIVI` resta `false`.** Nessun pagamento attivato.
+
+### 1. Il modello nuovo
+
+    capacita' = bacino gratuito (8 GiB) + spazio venduto a ogni abbonato attivo
+
+Gli 8 GiB restano, ma cambiano significato: non sono piu' il tetto del prodotto,
+sono il **bacino operativo del piano gratuito**. Il fondamento e' che R2 non ha
+un limite di bucket e fattura lo spazio **occupato**, non quello disponibile: il
+tetto fisso non risparmiava niente, bloccava e basta.
+
+Lo stesso per l'AI: 20.000 operazioni restano la base gratuita, e ogni abbonato
+attivo porta le sue (400 il Pro, 1.500 l'Ultra). Prima, al cinquantesimo Pro
+saturo l'AI si spegneva **per tutti**, compresi quelli che avevano appena pagato.
+
+⚠️ **E l'ordine dei controlli era rovesciato.** Il tetto globale veniva prima
+della quota personale, quindi per Pro e Ultra il ramo «hai finito il TUO spazio»
+era **irraggiungibile** — 8 GiB < 25 GiB < 100 GiB — e chi aveva ancora 17 GiB
+liberi si sentiva dire «lo spazio non e' disponibile», che parla di noi. Adesso:
+freno d'emergenza → quota personale → capacita' complessiva → operazioni R2.
+
+⚠️ **Chi paga non lo ferma il bacino gratuito.** Con la capacita' derivata il
+caso non dovrebbe capitare, ma «non dovrebbe» non basta: se i conti vanno in
+deriva il prezzo lo paga la nostra bolletta, non chi ha comprato.
+
+### 2. Si deriva, non si accumula — ed e' quello che chiude i quattro casi
+
+Non esiste nessun contatore da incrementare quando qualcuno compra e da
+decrementare quando disdice. Gli abbonati attivi si **contano** a ogni lettura:
+
+· un **rinnovo** sposta la data, il conto non cambia, e una riconsegna di Stripe
+  non aggiunge niente;
+· un **cambio di piano** sposta la stessa persona da Pro a Ultra in un colpo —
+  un contatore avrebbe fatto +1 Ultra senza −1 Pro, cioe' +125 GB invece di +75;
+· una **disdetta** e un **rimborso** la fanno uscire il giorno giusto, da soli.
+
+⚠️ **`DISTINCT ON ("userId")`, due volte.** La tabella non ha un vincolo di
+unicita' sull'utente e un riabbonamento puo' lasciare due righe: senza, la stessa
+persona porterebbe capacita' due volte. La deduplica c'e' nella query **e** nella
+funzione pura — la seconda protegge dal giorno in cui qualcuno cambia la prima.
+
+### 3. Le tre prove chieste da Marco
+
+**Disdetta a fine periodo**: chi ha disdetto **conta ancora**, fino alla scadenza
+pagata; il confine e' la data, non lo stato scritto da Stripe; e smette da solo il
+giorno dopo.
+
+**Pagamento fallito e tolleranza**: durante la tolleranza **non** porta capacita',
+e la ragione e' che nemmeno la sua quota personale c'e' piu' — `pianoPagante` lo
+riporta al gratis. Le due cose si muovono insieme: tenergli impegnati 25 GB che
+non puo' usare toglierebbe margine a tutti per niente. Con il controllo positivo:
+se il pagamento riesce, la capacita' torna con lui.
+
+**Riabbonamento e cambio piano**: due righe per la stessa persona valgono una, in
+qualunque ordine arrivino; un passaggio Pro→Ultra sposta invece di sommare.
+
+### 4. Il freno d'emergenza, separato
+
+Resta la prima cosa che si guarda, e adesso e' **dichiarato** separato dalle
+quote in tutti e due i posti: le quote sono contrattuali — dicono che cosa
+abbiamo venduto — il freno dice «fermo tutto». Confonderli vorrebbe dire spegnere
+un obbligo verso un cliente premendo un pulsante di sicurezza, o non premerlo per
+paura di negare una cosa venduta. C'e' una prova che il freno vince **anche su
+chi paga**.
+
+### 5. Le tre correzioni
+
+**Il messaggio dello spazio.** Diceva «usi 1 kB su 1 kB»: la risposta non portava
+i numeri, il client leggeva `?? 0`, e il formattatore arrotonda lo zero per
+eccesso. E la stessa frase usciva per **quattro cause diverse**, tre delle quali
+non sono «hai finito il tuo spazio». Adesso ogni causa ha la sua frase, e quella
+del piano porta quanto usi e quanto hai.
+
+**La conferma d'acquisto.** Diceva «Benvenuto in Pro» a chiunque, perche' il nome
+era dentro il testo tradotto. Adesso il piano viaggia nell'indirizzo di ritorno e
+la frase ha un segnaposto. ⚠️ **Senza chiavi nuove**: aggiungerne due costava 29
+byte compressi oltre il tetto del pacchetto dell'editor, che porta con se' il
+dizionario. Si sono riscritte quelle che c'erano.
+
+**Il registro dei recessi.** I Termini promettono il rimborso entro 14 giorni e
+sotto non c'era niente: nessuna tabella, nessuno scadenzario. Adesso c'e' il
+registro (**v52**), la rotta che deposita la richiesta, e il pannello che mostra
+quante ce ne sono e **di quanti giorni siamo in ritardo**. ⚠️ Il denaro non si
+muove dal codice: il rimborso resta un gesto su Stripe.
+
+### 6. Il pannello
+
+Spazio occupato, capacita' totale con la sua composizione, margine residuo e
+costo R2 stimato — **sullo spazio occupato, non sulla capacita'**: e' la
+differenza per cui il modello nuovo non costa niente finche' nessuno riempie.
+Piu' l'elenco dei recessi aperti.
+
+### 7. Le prove
+
+`npm run check` **verde**. 2.508 unitarie (13 sul modello di capacita', 12 sulle
+tre situazioni, 5 sull'ordine dei controlli), **752 cancelli** (10 nuovi, tutti
+collaudati), nove suite del browser verdi — `test-db-round` da 27 a **32**
+verifiche.
+
+⚠️ Due cancelli sono passati per il motivo sbagliato al primo collaudo, e li ho
+stretti: uno misurava l'ordine leggendo il **tipo** invece dei `return`, l'altro
+cercava `DISTINCT ON` nel sorgente grezzo e lo trovava **nel commento**.
+
 ## 10 agosto 2026 (ottavo blocco) - Marco ha riletto tutto, e aveva ragione su cinque punti
 
 Marco ha verificato per conto suo repository, commit e controlli automatici, e

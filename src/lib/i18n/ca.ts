@@ -465,7 +465,7 @@ export const ca: Record<TranslationKey, string> = {
   "pro.feature.templates": "Plantilles reservades als subscriptors",
   "pro.cta": "Passar a Pro ara",
   "pro.manage": "Gestionar la subscripció",
-  "pro.success": "Benvingut a Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Pagament cancel·lat",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const ca: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Fins a 5 Brand Kits en comptes d'un",
   "pro.canceled.desc": "No hem pogut processar el teu pagament",
-  "pro.success.desc": "La teva subscripció Pro està activa",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Continuar amb {provider}",

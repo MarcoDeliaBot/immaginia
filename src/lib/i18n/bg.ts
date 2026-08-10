@@ -465,7 +465,7 @@ export const bg: Record<TranslationKey, string> = {
   "pro.feature.templates": "Шаблони само за абонати",
   "pro.cta": "Надгради сега",
   "pro.manage": "Управление на абонамента",
-  "pro.success": "Добре дошли в Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Плащането е отменено",
 
   // ── Известия / грешки ──
@@ -728,7 +728,7 @@ export const bg: Record<TranslationKey, string> = {
   // ── Pro (допълнителни) ──
   "pro.feature.projects": "До 5 Brand Kit вместо един",
   "pro.canceled.desc": "Не успяхме да обработим плащането ти",
-  "pro.success.desc": "Твоят Pro абонамент е активен",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Удостоверяване (допълнителни) ──
   "auth.continueWith": "Продължи с {provider}",

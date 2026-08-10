@@ -465,7 +465,7 @@ export const pl: Record<TranslationKey, string> = {
   "pro.feature.templates": "Szablony tylko dla abonentów",
   "pro.cta": "Przejdź na Pro teraz",
   "pro.manage": "Zarządzaj subskrypcją",
-  "pro.success": "Witaj w Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Anulowano płatność",
 
   // ── Powiadomienia / błędy ──
@@ -728,7 +728,7 @@ export const pl: Record<TranslationKey, string> = {
   // ── Pro (dodatkowe) ──
   "pro.feature.projects": "Do 5 zestawów Brand Kit zamiast jednego",
   "pro.canceled.desc": "Nie udało się przetworzyć Twojej płatności",
-  "pro.success.desc": "Twoja subskrypcja Pro jest aktywna",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Uwierzytelnianie (dodatkowe) ──
   "auth.continueWith": "Kontynuuj z {provider}",

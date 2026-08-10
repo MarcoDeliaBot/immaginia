@@ -124,7 +124,7 @@ export const en = {
   "pro.feature.templates": "Subscriber-only templates",
   "pro.cta": "Upgrade now",
   "pro.manage": "Manage subscription",
-  "pro.success": "Welcome to Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Checkout canceled",
 
   // ── Toasts / errors ──
@@ -200,7 +200,7 @@ export const en = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "We could not process your payment",
-  "pro.success.desc": "Your Pro subscription is active",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auth (extra) ──
 

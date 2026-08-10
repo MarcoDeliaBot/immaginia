@@ -465,7 +465,7 @@ export const hu: Record<TranslationKey, string> = {
   "pro.feature.templates": "Csak előfizetőknek szánt sablonok",
   "pro.cta": "Válts most",
   "pro.manage": "Előfizetés kezelése",
-  "pro.success": "Üdvözlünk a Próban! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "A fizetés megszakítva",
 
   // ── Értesítések / hibák ──
@@ -728,7 +728,7 @@ export const hu: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Egy helyett akár 5 Brand Kit",
   "pro.canceled.desc": "Nem sikerült feldolgozni a fizetésedet",
-  "pro.success.desc": "A Pro előfizetésed aktív",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Hitelesítés (extra) ──
   "auth.continueWith": "Folytatás ezzel: {provider}",

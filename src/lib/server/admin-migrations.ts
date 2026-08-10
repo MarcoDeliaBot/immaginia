@@ -92,6 +92,7 @@ export const MIGRATED_TABLES = [
   "consenso_ordine.lingua",
   "preferenza_utente",
   "premio_speso",
+  "recesso_richiesta",
   "feedback.esito",
   "feedback.condizioneMancante",
   "ticket.roadmapTitolo",
@@ -790,6 +791,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v50();
   await v51();
   await v52();
+  await v53();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1943,6 +1945,35 @@ const v52 = async () => {
     CREATE INDEX IF NOT EXISTS "project_in_distruzione"
       ON "project" ("in_distruzione_dal")
      WHERE "in_distruzione_dal" IS NOT NULL
+  `);
+};
+
+// ──────────────────────────────────────────────────────────────────────────────
+// v53 (10/8) — IL REGISTRO DELLE RICHIESTE DI RECESSO E RIMBORSO.
+//
+// I Termini promettono il rimborso entro 14 giorni dalla richiesta, e sotto
+// quella promessa non c'era niente: nessuna tabella, nessuno scadenzario. Una
+// richiesta viveva in una casella di posta, cioe' in un posto dove nessuno puo'
+// dire quante ce ne sono e quali stanno per scadere.
+//
+// ⚠️ Nessuna colonna «scadenza»: si somma alla data della richiesta. Una data
+// scritta due volte prima o poi diverge, e questa e' la data che dice se
+// abbiamo rispettato la legge.
+// ──────────────────────────────────────────────────────────────────────────────
+const v53 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "recesso_richiesta" (
+      "id" text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+      "userId" text,
+      "email" text,
+      "tipo" text NOT NULL DEFAULT 'recesso',
+      "motivo" text,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "chiusaIl" timestamp
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "recesso_aperte" ON "recesso_richiesta" ("chiusaIl", "createdAt")
   `);
 };
 

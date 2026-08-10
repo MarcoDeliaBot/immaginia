@@ -465,7 +465,7 @@ export const lv: Record<TranslationKey, string> = {
   "pro.feature.templates": "Veidnes tikai abonentiem",
   "pro.cta": "Jaunināt tagad",
   "pro.manage": "Pārvaldīt abonementu",
-  "pro.success": "Laipni lūgti Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Norēķins atcelts",
 
   // ── Paziņojumi / kļūdas ──
@@ -728,7 +728,7 @@ export const lv: Record<TranslationKey, string> = {
   // ── Pro (papildu) ──
   "pro.feature.projects": "Līdz 5 Brand Kit viena vietā",
   "pro.canceled.desc": "Neizdevās apstrādāt tavu maksājumu",
-  "pro.success.desc": "Tavs Pro abonements ir aktīvs",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Autentifikācija (papildu) ──
   "auth.continueWith": "Turpināt ar {provider}",

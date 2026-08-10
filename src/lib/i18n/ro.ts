@@ -465,7 +465,7 @@ export const ro: Record<TranslationKey, string> = {
   "pro.feature.templates": "Șabloane rezervate abonaților",
   "pro.cta": "Treci la Pro acum",
   "pro.manage": "Gestionează abonamentul",
-  "pro.success": "Bine ai venit la Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Plată anulată",
 
   // ── Toasts / erori ──
@@ -728,7 +728,7 @@ export const ro: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Până la 5 Brand Kituri în loc de unul",
   "pro.canceled.desc": "Nu am putut procesa plata ta",
-  "pro.success.desc": "Abonamentul tău Pro este activ",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Autentificare (extra) ──
   "auth.continueWith": "Continuă cu {provider}",

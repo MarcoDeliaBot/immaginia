@@ -465,7 +465,7 @@ export const is: Record<TranslationKey, string> = {
   "pro.feature.templates": "Sniðmát aðeins fyrir áskrifendur",
   "pro.cta": "Uppfæra núna",
   "pro.manage": "Stjórna áskrift",
-  "pro.success": "Velkomin(n) í Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Hætt við kaup",
 
   // ── Tilkynningar / villur ──
@@ -728,7 +728,7 @@ export const is: Record<TranslationKey, string> = {
   // ── Pro (auka) ──
   "pro.feature.projects": "Allt að 5 Brand Kit í stað eins",
   "pro.canceled.desc": "Við gátum ekki unnið úr greiðslunni þinni",
-  "pro.success.desc": "Pro-áskriftin þín er virk",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auðkenning (auka) ──
   "auth.continueWith": "Halda áfram með {provider}",

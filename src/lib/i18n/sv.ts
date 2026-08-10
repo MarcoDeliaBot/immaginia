@@ -465,7 +465,7 @@ export const sv: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mallar bara för prenumeranter",
   "pro.cta": "Uppgradera nu",
   "pro.manage": "Hantera prenumeration",
-  "pro.success": "Välkommen till Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Betalning avbruten",
 
   // ── Toasts / fel ──
@@ -728,7 +728,7 @@ export const sv: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Upp till 5 Brand Kit i stället för ett",
   "pro.canceled.desc": "Vi kunde inte behandla din betalning",
-  "pro.success.desc": "Din Pro-prenumeration är aktiv",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Fortsätt med {provider}",

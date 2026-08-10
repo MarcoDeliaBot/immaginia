@@ -462,7 +462,7 @@ export const sq: Record<TranslationKey, string> = {
   "pro.feature.templates": "Shabllone vetëm për abonentët",
   "pro.cta": "Kalo në Pro tani",
   "pro.manage": "Menaxho abonimin",
-  "pro.success": "Mirë se erdhe në Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Pagesa u anulua",
 
   // ── Toasts / gabime ──
@@ -725,7 +725,7 @@ export const sq: Record<TranslationKey, string> = {
   // ── Pro (ekstra) ──
   "pro.feature.projects": "Deri në 5 Brand Kit në vend të një",
   "pro.canceled.desc": "Nuk mundëm ta përpunojmë pagesën tënde",
-  "pro.success.desc": "Abonimi yt Pro është aktiv",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Auth (ekstra) ──
   "auth.continueWith": "Vazhdo me {provider}",

@@ -3410,6 +3410,110 @@ check(
   "la canzone generata diventa la traccia audio, e una prova in browser lo verifica",
 );
 
+// ══ LA CAPACITA' CRESCE CON CHI PAGA (10/8) ════════════════════════════════
+// Decisione di Marco: gli 8 GiB non sono piu' il tetto del prodotto ma il
+// bacino del piano gratuito, e ogni abbonato attivo porta la capacita' che gli
+// e' stata venduta. Il difetto chiuso: il primo cliente Pro veniva rifiutato al
+// 32% della sua quota, e con il motivo sbagliato — il controllo globale veniva
+// prima di quello personale, quindi «hai finito il TUO spazio» era
+// irraggiungibile per Pro e Ultra.
+{
+  const logica = soloCodice(read("src/features/storage/prenotazione-logica.ts"));
+  const capacita = read("src/features/storage/capacita.ts");
+  // ⚠️ `soloCodice`: il commento in cima al file NOMINA `DISTINCT ON`, e un
+  // cancello che legge il sorgente grezzo resterebbe verde su una query da cui
+  // la deduplica e' stata tolta. Misurato in collaudo il 10/8.
+  const conteggio = soloCodice(read("src/lib/server/abbonati-attivi.ts"));
+
+  // ⚠️ L'ORDINE. La quota personale si guarda PRIMA di quella complessiva: e'
+  // la riga che fa arrivare alla persona il messaggio vero.
+  const iUtente = logica.indexOf('return { ok: false, motivo: "utente" }');
+  const iGlobale = logica.indexOf('return { ok: false, motivo: "globale" }');
+  check(
+    iUtente > 0 && iGlobale > 0 && iUtente < iGlobale,
+    "si controlla prima la quota personale, poi quella complessiva",
+  );
+
+  // ⚠️ E chi paga non lo ferma il bacino gratuito.
+  check(
+    /const paga = opts\.pianoRichiedente === "pro" \|\| opts\.pianoRichiedente === "ultra";/.test(
+      logica,
+    ) && /if \(!paga && globale > opts\.capacitaTotale\)/.test(logica),
+    "un abbonato dentro la sua quota non viene fermato dal bacino gratuito",
+  );
+
+  // ⚠️ La capacita' si DERIVA dagli abbonamenti, e la capacita' aggiunta e'
+  // quella venduta: due costanti gemelle prima o poi divergono.
+  check(
+    /spazioDelPiano\("pro"\)/.test(capacita) &&
+      /spazioDelPiano\("ultra"\)/.test(capacita) &&
+      /QUOTE\.pro\.aiMese/.test(capacita) &&
+      /DISTINCT ON \("userId"\)/.test(conteggio) &&
+      /export const contaAttivi/.test(conteggio),
+    "la capacita' si deriva dagli abbonamenti attivi, senza duplicazioni",
+  );
+
+  // ⚠️ E le tre situazioni che Marco ha chiesto hanno una prova ciascuna.
+  const proveConto = read("tests/abbonati-attivi.test.ts");
+  check(
+    /disdetta a fine periodo/.test(proveConto) &&
+      /pagamento fallito e periodo di tolleranza/.test(proveConto) &&
+      /riabbonamento e cambio piano: mai due volte/.test(proveConto),
+    "disdetta, tolleranza e cambio piano hanno la loro prova",
+  );
+
+  // Il freno d'emergenza resta separato dalle quote contrattuali.
+  check(
+    read("src/features/storage/prenotazione-logica.ts").includes("FRENO D'EMERGENZA") &&
+      read("src/features/ai/interruttore.ts").includes("BLOCCO D'EMERGENZA"),
+    "il freno d'emergenza e' dichiarato separato dalle quote, in tutti e due i posti",
+  );
+}
+
+// ══ I MESSAGGI DICONO LA VERITA' (10/8) ════════════════════════════════════
+{
+  const rotta = read("src/app/api/upload/route.ts");
+  const client = read("src/features/storage/carica.ts");
+  // «usi 1 kB su 1 kB»: la risposta non portava i numeri e il client leggeva
+  // `?? 0`, che il formattatore arrotonda per eccesso a un kB.
+  check(
+    /usato: errore\.usato/.test(rotta) &&
+      /totale: errore\.quota/.test(rotta) &&
+      /motivo: errore\.motivo/.test(rotta) &&
+      /const perCausa: Record<string, string>/.test(client) &&
+      !/dati\?\.usato \?\? 0/.test(client),
+    "il messaggio dello spazio porta i numeri veri e cambia con la causa",
+  );
+  // La conferma d'acquisto dice il piano comprato, non «Pro» per tutti.
+  check(
+    /success=1&piano=\$\{piano\}/.test(read("src/app/api/[[...route]]/subscriptions.ts")) &&
+      /t\("pro\.success", \{ piano: /.test(
+        read("src/features/subscriptions/components/success-modal.tsx"),
+      ),
+    "la conferma d'acquisto nomina il piano vero",
+  );
+}
+
+// ══ IL REGISTRO DEI RECESSI (10/8) ═════════════════════════════════════════
+// I Termini promettono il rimborso entro 14 giorni e sotto non c'era niente.
+// ⚠️ Il denaro NON si muove dal codice: si registra la richiesta e il termine.
+{
+  const reg = read("src/lib/server/recessi.ts");
+  check(
+    /const v52 = async/.test(migrazioni) &&
+      /await v52\(\);/.test(migrazioni) &&
+      /"recesso_richiesta",/.test(migrazioni) &&
+      /export const registraRichiesta/.test(reg) &&
+      /GIORNI_PER_RIMBORSARE = 14/.test(reg) &&
+      read("src/app/api/[[...route]]/route.ts").includes('.route("/recesso", recesso)'),
+    "le richieste di recesso hanno un registro, un termine e una rotta",
+  );
+  check(
+    !/stripe\.refunds/.test(reg) && !/refunds\.create/.test(reg),
+    "e il registro non muove denaro: il rimborso resta un gesto su Stripe",
+  );
+}
+
 // ══ IL PERCORSO DEL DENARO, PRIMA DI ACCENDERE (10/8) ══════════════════════
 // Il mandato di Marco del 10/8: preparare il Pro con le vendite SPENTE, e
 // lasciare l'Ultra esplicitamente non acquistabile. Questi cancelli tengono
@@ -3476,7 +3580,7 @@ check(
   // buttava via `?success=1` — quindi la conferma a schermo non l'ha mai vista
   // nessuno, perche' chi paga e' sempre loggato.
   check(
-    /success_url: `\$\{process\.env\.NEXT_PUBLIC_APP_URL\}\/dashboard\?success=1`/.test(cassa),
+    /success_url: `\$\{process\.env\.NEXT_PUBLIC_APP_URL\}\/dashboard\?success=1/.test(cassa),
     "il ritorno da Stripe punta alla dashboard, e la conferma non si perde",
   );
 }

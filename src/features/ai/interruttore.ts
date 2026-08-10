@@ -46,6 +46,16 @@ export type StatoAi =
 
 export interface LettureAi {
   /** L'interruttore a mano, come sta scritto in `app_setting`. */
+  /**
+   * ⚠️ IL BLOCCO D'EMERGENZA, e non è una quota.
+   *
+   * Resta separato dalle quote contrattuali (decisione di Marco, 10/8):
+   * quelle dicono che cosa abbiamo venduto, questo dice «fermo tutto»
+   * davanti a un guasto o a un abuso. Ed è per questo che viene letto **per
+   * primo**: se un giorno il conto del consumo tornasse zero il tetto direbbe
+   * «acceso», e l'unica cosa che deve continuare a valere è la decisione che
+   * ha preso una persona.
+   */
   spenta: string | undefined;
   /** Il tetto, come sta scritto in `app_setting`. Vuoto = quello predefinito. */
   tetto: string | undefined;

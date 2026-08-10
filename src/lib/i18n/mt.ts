@@ -465,7 +465,7 @@ export const mt: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mudelli għall-abbonati biss",
   "pro.cta": "Aġġorna issa",
   "pro.manage": "Immaniġġja l-abbonament",
-  "pro.success": "Merħba fi Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Il-ħlas ġie kkanċellat",
 
   // ── Toasts / żbalji ──
@@ -728,7 +728,7 @@ export const mt: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Sa 5 Brand Kits minflok wieħed",
   "pro.canceled.desc": "Ma stajniex nipproċessaw il-ħlas tiegħek",
-  "pro.success.desc": "L-abbonament Pro tiegħek huwa attiv",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Awtentikazzjoni (extra) ──
   "auth.continueWith": "Kompli bi {provider}",

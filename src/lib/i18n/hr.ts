@@ -465,7 +465,7 @@ export const hr: Record<TranslationKey, string> = {
   "pro.feature.templates": "Predlošci samo za pretplatnike",
   "pro.cta": "Prijeđi sada",
   "pro.manage": "Upravljaj pretplatom",
-  "pro.success": "Dobrodošli u Pro! 🎉",
+  "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Naplata otkazana",
 
   // ── Obavijesti / pogreške ──
@@ -728,7 +728,7 @@ export const hr: Record<TranslationKey, string> = {
   // ── Pro (dodatno) ──
   "pro.feature.projects": "Do 5 Brand Kitova umjesto jednog",
   "pro.canceled.desc": "Nismo mogli obraditi tvoje plaćanje",
-  "pro.success.desc": "Tvoja Pro pretplata je aktivna",
+  "pro.success.desc": "Your {piano} plan is active.",
 
   // ── Autentifikacija (dodatno) ──
   "auth.continueWith": "Nastavi s {provider}",
