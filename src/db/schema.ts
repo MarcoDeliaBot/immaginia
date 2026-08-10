@@ -9,6 +9,7 @@ import {
   integer,
   index,
   uniqueIndex,
+  bigserial,
 } from "drizzle-orm/pg-core"
 import type { AdapterAccountType } from "next-auth/adapters"
  
@@ -267,6 +268,28 @@ export const projectReviewStates = pgTable("project_review_state", {
   actorName: text("actorName"),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
 });
+
+export const ticketEvents = pgTable("ticket_event", {
+  seq: bigserial("seq", { mode: "number" }).primaryKey(),
+  ticketId: text("ticketId").notNull(),
+  tipo: text("tipo").notNull(),
+  actorId: text("actorId"),
+  motivo: text("motivo"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("ticket_event_ticket_idx").on(table.ticketId, table.seq),
+]);
+
+export const ticketFeedback = pgTable("ticket_feedback", {
+  ticketId: text("ticketId").primaryKey(),
+  userId: text("userId").notNull(),
+  voto: text("voto"),
+  commento: text("commento"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("ticket_feedback_user_idx").on(table.userId, table.createdAt),
+]);
 
 export const projectVersions = pgTable("project_version", {
   id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),

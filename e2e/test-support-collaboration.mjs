@@ -79,6 +79,7 @@ await context.addInitScript(() => {
 {
   const page = await context.newPage();
   const replies = [];
+  const lifecycle = [];
   const ticket = {
     id: "ticket-1", userId: "u1", email: null, userEmail: "cliente@example.test",
     userName: "Cliente", subject: "Esportazione PDF non riuscita", category: "bug",
@@ -95,6 +96,19 @@ await context.addInitScript(() => {
       replies.push(body.text);
       messages.push({ id: "m2", text: body.text, fromAdmin: true, createdAt: "2026-07-21T10:05:00Z" });
       return route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ data: messages.at(-1) }) });
+    }
+    if (request.method() === "POST" && path.endsWith("/roadmap-close")) {
+      const body = JSON.parse(request.postData() || "{}");
+      lifecycle.push({ action: "roadmap-close", body });
+      Object.assign(ticket, { status: "chiuso", roadmapPublic: true, roadmapStatus: body.stato, roadmapTitolo: body.titolo });
+      messages.push({ id: "m3", text: body.messaggio, fromAdmin: true, createdAt: "2026-07-21T10:10:00Z" });
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: ticket }) });
+    }
+    if (request.method() === "POST" && path.endsWith("/archive")) {
+      const body = JSON.parse(request.postData() || "{}");
+      ticket.archived = body.archived;
+      lifecycle.push({ action: "archive", body });
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { archived: ticket.archived } }) });
     }
     if (request.method() === "PATCH") {
       Object.assign(ticket, JSON.parse(request.postData() || "{}"));
@@ -115,6 +129,60 @@ await context.addInitScript(() => {
   await page.click('[data-testid="admin-ticket-send"]');
   await page.waitForFunction(() => document.body.innerText.includes("Abbiamo individuato"), undefined, { timeout: 10_000 });
   check(replies[0] === "Abbiamo individuato il problema, riprova ora.", "la risposta admin viene inviata nel thread");
+  await page.click('[data-testid="admin-ticket-roadmap-close"]');
+  await page.fill('[data-testid="admin-roadmap-close-title"]', "Esportazione PDF affidabile");
+  await page.click('[data-testid="admin-close-confirm"]');
+  await page.waitForSelector('[data-testid="admin-ticket-reopen"]', { timeout: 10_000 });
+  check(lifecycle[0]?.action === "roadmap-close" && lifecycle[0].body.stato === "proposto", "roadmap, messaggio e chiusura partono in un'unica azione");
+  check(lifecycle[0]?.body.titolo === "Esportazione PDF affidabile" && /roadmap/.test(lifecycle[0]?.body.messaggio), "il titolo pubblico e il messaggio conclusivo sono espliciti");
+  await page.getByRole("button", { name: "Archivia", exact: true }).click();
+  await page.waitForFunction(() => document.body.innerText.includes("Togli dall’archivio"), undefined, { timeout: 10_000 });
+  check(lifecycle.some((item) => item.action === "archive" && item.body.archived === true), "solo il ticket chiuso entra nell'archivio");
+  await page.close();
+}
+
+// Cliente: la chiusura viene prima del feedback, che resta facoltativo.
+{
+  const page = await context.newPage();
+  const calls = [];
+  const ticket = {
+    id: "ticket-user", subject: "Aiuto accesso", category: "account", status: "aperto", priority: "alta",
+    createdAt: "2026-08-10T08:00:00Z", updatedAt: "2026-08-10T08:00:00Z",
+    feedbackRating: null, feedbackComment: null,
+  };
+  const messages = [{ id: "u1", text: "Non riesco ad accedere", fromAdmin: false, createdAt: "2026-08-10T08:00:00Z" }];
+  await page.route("**/api/tickets**", async (route) => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (request.method() === "POST" && path.endsWith("/close")) {
+      calls.push({ action: "close" });
+      ticket.status = "chiuso";
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: ticket }) });
+    }
+    if (request.method() === "POST" && path.endsWith("/feedback")) {
+      const body = JSON.parse(request.postData() || "{}");
+      calls.push({ action: "feedback", body });
+      Object.assign(ticket, { feedbackRating: body.voto, feedbackComment: body.commento });
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: body }) });
+    }
+    if (path.endsWith("/ticket-user")) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: ticket, messages }) });
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [ticket] }) });
+  });
+  await page.goto(`${BASE_URL}/dev/support-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.getByRole("button", { name: /Aiuto accesso/i }).click();
+  await page.waitForSelector('[data-testid="support-close-ticket"]', { timeout: 10_000 });
+  await page.click('[data-testid="support-close-ticket"]');
+  await page.waitForSelector('[data-testid="support-feedback-dialog"]', { timeout: 10_000 });
+  check(calls.length === 1 && calls[0].action === "close", "il ticket è già chiuso prima di chiedere una valutazione");
+  await page.keyboard.press("Escape");
+  await page.waitForSelector('[data-testid="support-ticket-closed"]', { timeout: 10_000 });
+  check((await page.locator('[data-testid="support-ticket-closed"]').count()) === 1, "chiudere la finestrella non riapre il ticket");
+  await page.getByRole("button", { name: /Invia valutazione/i }).click();
+  await page.click('[data-testid="support-rating-positivo"]');
+  await page.fill('[data-testid="support-feedback-comment"]', "Assistenza chiara e veloce");
+  await page.click('[data-testid="support-feedback-submit"]');
+  await page.waitForFunction(() => !document.querySelector('[data-testid="support-feedback-dialog"]'), undefined, { timeout: 10_000 });
+  check(calls[1]?.action === "feedback" && calls[1].body.voto === "positivo", "voto e commento facoltativi vengono salvati dopo la chiusura");
   await page.close();
 }
 

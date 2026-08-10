@@ -55,12 +55,34 @@ export const elencoTicket = async (): Promise<unknown[]> =>
       SELECT t.*,
              u."name" AS "userName", u."email" AS "userEmail",
              a."name" AS "assigneeName",
-             count(m."id")::int AS "messageCount"
+             count(m."id")::int AS "messageCount",
+             COALESCE((
+               SELECT e."tipo" = 'archiviato' FROM "ticket_event" e
+               WHERE e."ticketId" = t."id"
+                 AND e."tipo" IN ('archiviato', 'ripristinato_archivio', 'riaperto')
+               ORDER BY e."seq" DESC LIMIT 1
+             ), false) AS "archived",
+             COALESCE((
+               SELECT e."tipo" = 'cestinato' FROM "ticket_event" e
+               WHERE e."ticketId" = t."id"
+                 AND e."tipo" IN ('cestinato', 'ripristinato_cestino', 'riaperto')
+               ORDER BY e."seq" DESC LIMIT 1
+             ), false) AS "trashed",
+             (SELECT e."tipo" FROM "ticket_event" e WHERE e."ticketId" = t."id"
+               AND e."tipo" IN ('chiuso_utente', 'chiuso_admin', 'chiuso_roadmap')
+               ORDER BY e."seq" DESC LIMIT 1) AS "closureType",
+             (SELECT e."motivo" FROM "ticket_event" e WHERE e."ticketId" = t."id"
+               AND e."tipo" IN ('chiuso_utente', 'chiuso_admin', 'chiuso_roadmap')
+               ORDER BY e."seq" DESC LIMIT 1) AS "closureReason",
+             f."voto" AS "feedbackRating", f."commento" AS "feedbackComment",
+             f."updatedAt" AS "feedbackAt"
       FROM "ticket" t
       LEFT JOIN "user" u ON u."id" = t."userId"
       LEFT JOIN "user" a ON a."id" = t."assigneeId"
       LEFT JOIN "ticket_message" m ON m."ticketId" = t."id"
-      GROUP BY t."id", u."name", u."email", a."name"
+      LEFT JOIN "ticket_feedback" f ON f."ticketId" = t."id"
+      GROUP BY t."id", u."name", u."email", a."name",
+               f."voto", f."commento", f."updatedAt"
       ORDER BY
         CASE t."status"
           WHEN 'aperto' THEN 0 WHEN 'in_lavorazione' THEN 1

@@ -77,6 +77,44 @@ export const ensureSupportTables = async (): Promise<void> => {
     // il controllo le sorveglia da solo.
     await db.execute(sql`ALTER TABLE "ticket_message" ADD COLUMN IF NOT EXISTS "bozza" boolean NOT NULL DEFAULT false`);
     await db.execute(sql`ALTER TABLE "ticket_message" ADD COLUMN IF NOT EXISTS "bozzaDi" text`);
+    // Il ciclo del ticket e la valutazione vivono in tabelle nuove: la prima
+    // richiesta dopo il deploy le prepara da sola, senza aspettare il pulsante
+    // delle migrazioni. Il registro e' append-only: archiviare o riaprire non
+    // cancella il gesto precedente, quindi resta leggibile chi ha fatto cosa.
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "ticket_event" (
+        "seq" bigserial PRIMARY KEY,
+        "ticketId" text NOT NULL,
+        "tipo" text NOT NULL,
+        "actorId" text,
+        "motivo" text,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    // Esplicita anche la rete di sicurezza per la sequenza: il controllo dello
+    // schema sorveglia le colonne aggiungibili, non interpreta `bigserial`
+    // dentro un CREATE TABLE.
+    await db.execute(sql`
+      ALTER TABLE "ticket_event" ADD COLUMN IF NOT EXISTS "seq" bigserial
+    `);
+    await db.execute(sql`
+      CREATE INDEX IF NOT EXISTS "ticket_event_ticket_idx"
+        ON "ticket_event" ("ticketId", "seq")
+    `);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "ticket_feedback" (
+        "ticketId" text PRIMARY KEY,
+        "userId" text NOT NULL,
+        "voto" text,
+        "commento" text,
+        "createdAt" timestamp NOT NULL DEFAULT now(),
+        "updatedAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`
+      CREATE INDEX IF NOT EXISTS "ticket_feedback_user_idx"
+        ON "ticket_feedback" ("userId", "createdAt")
+    `);
     supportReady = true;
   })();
   try {

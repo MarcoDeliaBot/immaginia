@@ -3,6 +3,10 @@
 import { ShieldAlert } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
+import { enAuth } from "@/lib/i18n/en-auth";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+registraDizionarioExtra(enAuth);
 
 /**
  * I due casi in cui il flusso si ferma QUI invece di rimandare al client.

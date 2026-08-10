@@ -50,6 +50,20 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    date: "2026-08-10",
+    title: "Adesso puoi chiudere una richiesta di assistenza",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Quando hai risolto, puoi chiudere tu il ticket con «Ho risolto». La chiusura è immediata: il breve voto e il commento che proponiamo dopo sono facoltativi e puoi saltarli.",
+      },
+      {
+        kind: "migliorato",
+        text: "I suggerimenti accolti passano alla roadmap con un messaggio chiaro. Il ticket si chiude perché la proposta è stata registrata, mentre gli aggiornamenti continuano nella roadmap.",
+      },
+    ],
+  },
+  {
     date: "2026-08-09",
     title: "Rimuovi lo sfondo: adesso funziona davvero dalla pagina",
     changes: [

@@ -86,6 +86,7 @@ import {
   proposteConNomi,
 } from "@/lib/server/proposte";
 import { decidiBozza, messaggiConBozze } from "@/lib/server/ticket-bozze";
+import { leggiCicloTicket } from "@/lib/server/ticket-ciclo";
 import {
   attachProjectsToUsers,
   getAdminProjectCatalog,
@@ -532,8 +533,8 @@ const app = new Hono<{ Variables: AdminVariables }>()
         // Qui le bozze SI VEDONO — è il contrario della rotta del cliente:
         // questo è il pannello di chi approva, e una bozza invisibile anche qui
         // sarebbe una risposta preparata e persa.
-        const messages = await messaggiConBozze(id);
-        return c.json({ data: data[0], messages });
+        const [messages, ciclo] = await Promise.all([messaggiConBozze(id), leggiCicloTicket(id)]);
+        return c.json({ data: { ...data[0], ...ciclo }, messages });
       } catch (e) {
         return c.json({ error: "unavailable", dettaglio: String(e).slice(0, 200) }, 503);
       }
@@ -569,7 +570,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
     zValidator(
       "json",
       z.object({
-        status: z.enum(["aperto", "in_lavorazione", "risolto", "chiuso"]).optional(),
+        // Chiusura e riapertura hanno messaggio/evento obbligatori nelle rotte
+        // dedicate: qui restano solo gli stati di un dialogo ancora attivo.
+        status: z.enum(["aperto", "in_lavorazione", "risolto"]).optional(),
         priority: z.enum(["bassa", "media", "alta"]).optional(),
         category: z.enum(["bug", "suggerimento", "segnalazione", "account", "altro"]).optional(),
         assigneeId: z.string().max(100).nullable().optional(),
@@ -591,6 +594,11 @@ const app = new Hono<{ Variables: AdminVariables }>()
       const input = c.req.valid("json");
       try {
         await ensureSupportTables();
+        if (input.status) {
+          const corrente = await db.select({ status: tickets.status }).from(tickets).where(eq(tickets.id, id)).limit(1);
+          if (!corrente[0]) return c.json({ error: "not-found" }, 404);
+          if (corrente[0].status === "chiuso") return c.json({ error: "use-reopen" }, 409);
+        }
         const data = await db
           .update(tickets)
           .set({ ...input, updatedAt: new Date() })
@@ -622,6 +630,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
         const found = await db.select().from(tickets).where(eq(tickets.id, id)).limit(1);
         const ticket = found[0];
         if (!ticket) return c.json({ error: "not-found" }, 404);
+        if (ticket.status === "chiuso") return c.json({ error: "ticket-closed" }, 409);
 
         let actorId: string | null = null;
         try {
@@ -636,7 +645,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
         await db
           .update(tickets)
           .set({
-            status: ticket.status === "chiuso" ? "chiuso" : "in_lavorazione",
+            status: "in_lavorazione",
             assigneeId: ticket.assigneeId ?? actorId,
             updatedAt: now,
           })

@@ -11,6 +11,7 @@ import { ensureSupportTables } from "@/db/ensure-product-tables";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { programmaAvviso } from "@/lib/server/ticket-avviso";
 import { programmaBozza } from "@/lib/server/assistente-bozza";
+import { leggiCicloTicket } from "@/lib/server/ticket-ciclo";
 
 const category = z.enum([
   "bug",
@@ -165,14 +166,17 @@ const app = new Hono()
         // riga che nasce per sbaglio con `bozza = false` sarebbe gia' partita.
         // E la colonna si legge in SQL grezzo perche' sta fuori dallo schema
         // drizzle, come tutte le colonne aggiunte a tabelle esistenti.
-        const righe = await db.execute(sql`
-          SELECT "id", "ticketId", "authorId", "fromAdmin", "text", "createdAt"
-          FROM "ticket_message"
-          WHERE "ticketId" = ${id} AND COALESCE("bozza", false) = false
-          ORDER BY "createdAt" ASC
-        `);
+        const [righe, ciclo] = await Promise.all([
+          db.execute(sql`
+            SELECT "id", "ticketId", "authorId", "fromAdmin", "text", "createdAt"
+            FROM "ticket_message"
+            WHERE "ticketId" = ${id} AND COALESCE("bozza", false) = false
+            ORDER BY "createdAt" ASC
+          `),
+          leggiCicloTicket(id),
+        ]);
         const messages = rowsOf(righe);
-        return c.json({ data: data[0], messages });
+        return c.json({ data: { ...data[0], ...ciclo }, messages });
       } catch (errore) {
         console.error("[tickets] thread non leggibile", errore);
         return c.json({ error: "unavailable" }, 503);
@@ -197,11 +201,12 @@ const app = new Hono()
       try {
         await ensureSupportTables();
         const owned = await db
-          .select({ id: tickets.id })
+          .select({ id: tickets.id, status: tickets.status })
           .from(tickets)
           .where(and(eq(tickets.id, id), eq(tickets.userId, me)))
           .limit(1);
         if (!owned[0]) return c.json({ error: "not-found" }, 404);
+        if (owned[0].status === "chiuso") return c.json({ error: "ticket-closed" }, 409);
         const now = new Date();
         const data = await db
           .insert(ticketMessages)

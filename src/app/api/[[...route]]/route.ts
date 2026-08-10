@@ -31,6 +31,8 @@ import notes from "./notes";
 import preferenze from "./preferenze";
 import social from "./social";
 import tickets from "./tickets";
+import ticketCicloUtente from "./ticket-ciclo-utente";
+import adminTicketCiclo from "./admin-ticket-ciclo";
 import collaboration from "./collaboration";
 import health from "./health";
 import maintenance from "./maintenance";
@@ -78,6 +80,7 @@ const routes = app
   .route("/feedback", feedbackRoute)
   .route("/activity", activity)
   .route("/admin", admin)
+  .route("/admin/tickets", adminTicketCiclo)
   // Il blog scrivibile dal pannello (30/7): modulo a parte perche' `admin.ts`
   // e' al suo tetto di righe, e perche' parla di articoli, non di sistema.
   .route("/admin/blog", blogAdmin)
@@ -102,6 +105,7 @@ const routes = app
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
   .route("/tickets", tickets)
+  .route("/tickets", ticketCicloUtente)
   .route("/collaboration", collaboration)
   .route("/mcp", mcp)
   // OAuth 2.1 per il server MCP remoto (2/8). Modulo a parte da `mcp.ts`:

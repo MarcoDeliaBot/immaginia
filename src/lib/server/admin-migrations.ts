@@ -96,6 +96,8 @@ export const MIGRATED_TABLES = [
   "feedback.esito",
   "feedback.condizioneMancante",
   "ticket.roadmapTitolo",
+  "ticket_event",
+  "ticket_feedback",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -792,6 +794,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v51();
   await v52();
   await v53();
+  await v54();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1974,6 +1977,50 @@ const v53 = async () => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "recesso_aperte" ON "recesso_richiesta" ("chiusaIl", "createdAt")
+  `);
+};
+
+// ──────────────────────────────────────────────────────────────────────────────
+// v54 (10/8) — CHIUSURA, VALUTAZIONE E ARCHIVIO DEI TICKET.
+//
+// Proposta di Federico adottata da Marco: anche chi ha aperto il ticket puo'
+// chiuderlo e, DOPO la chiusura, lasciare un voto/commento facoltativo. Il
+// pannello conserva il controllo completo, ma non puo' archiviare o cestinare
+// un lavoro aperto. Un suggerimento accolto passa alla roadmap e il dialogo si
+// chiude: il lavoro continua li', invece di restare appeso nel supporto.
+//
+// Due tabelle nuove, nessuna colonna sulla tabella che il 6/8 aveva gia'
+// spento l'assistenza. Gli eventi si aggiungono e non si riscrivono: chiusura,
+// riapertura, archivio e cestino restano ricostruibili.
+// ──────────────────────────────────────────────────────────────────────────────
+const v54 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "ticket_event" (
+      "seq" bigserial PRIMARY KEY,
+      "ticketId" text NOT NULL,
+      "tipo" text NOT NULL,
+      "actorId" text,
+      "motivo" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "ticket_event_ticket_idx"
+      ON "ticket_event" ("ticketId", "seq")
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "ticket_feedback" (
+      "ticketId" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "voto" text,
+      "commento" text,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "ticket_feedback_user_idx"
+      ON "ticket_feedback" ("userId", "createdAt")
   `);
 };
 

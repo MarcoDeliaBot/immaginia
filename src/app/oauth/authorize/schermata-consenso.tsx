@@ -4,6 +4,10 @@ import { useState } from "react";
 import { KeyRound, Loader2, ShieldCheck, ShieldX } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
+import { enAuth } from "@/lib/i18n/en-auth";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+registraDizionarioExtra(enAuth);
 
 interface Campi {
   client_id: string;

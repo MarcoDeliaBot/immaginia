@@ -10,7 +10,7 @@ const ROADMAP_VERSION = "2026.08.03-103";
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "9 agosto 2026";
+const UPDATED_AT = "10 agosto 2026";
 
 // ── LA ROADMAP ALIMENTATA DAI TICKET (Marco 23/7, votabile dal 2/8) ────────
 // L'elenco NON si legge piu' qui: sta in `richieste-votabili.tsx`, dal client.

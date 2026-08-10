@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
+import { TicketCicloActions } from "./ticket-ciclo-actions";
 
 const KEY_STORAGE = "immaginia.adminKey";
 
@@ -41,6 +42,10 @@ type Ticket = {
   roadmapTitolo?: string | null;
   createdAt: string;
   updatedAt: string;
+  archived?: boolean;
+  trashed?: boolean;
+  feedbackRating?: string | null;
+  feedbackComment?: string | null;
 };
 
 // Etichette leggibili per lo stato mostrato sulla roadmap pubblica.
@@ -218,8 +223,15 @@ export default function AdminTicketsPage() {
   };
 
   const filtered = useMemo(() => tickets.filter((ticket) => {
-    if (statusFilter === "attivi" && ["risolto", "chiuso"].includes(ticket.status)) return false;
-    if (statusFilter !== "attivi" && statusFilter !== "tutti" && ticket.status !== statusFilter) return false;
+    if (statusFilter === "archiviati") {
+      if (!ticket.archived || ticket.trashed) return false;
+    } else if (statusFilter === "cestino") {
+      if (!ticket.trashed) return false;
+    } else {
+      if ((ticket.archived || ticket.trashed) && statusFilter !== "tutti") return false;
+      if (statusFilter === "attivi" && ["risolto", "chiuso"].includes(ticket.status)) return false;
+      if (statusFilter !== "attivi" && statusFilter !== "tutti" && ticket.status !== statusFilter) return false;
+    }
     if (categoryFilter !== "tutte" && ticket.category !== categoryFilter) return false;
     const haystack = `${ticket.subject} ${ticket.email ?? ""} ${ticket.userEmail ?? ""} ${ticket.id}`.toLowerCase();
     return haystack.includes(query.trim().toLowerCase());
@@ -266,7 +278,7 @@ export default function AdminTicketsPage() {
               <div className="relative"><Search className="absolute left-3 top-3 size-4 text-muted-foreground" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca oggetto, email o ID" className="h-10 w-full rounded-xl border pl-9 pr-3 text-sm" /></div>
               <div className="grid grid-cols-2 gap-2">
                 <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="h-10 rounded-xl border bg-white px-2 text-sm">
-                  <option value="attivi">Attivi</option><option value="tutti">Tutti gli stati</option><option value="aperto">Aperti</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolti</option><option value="chiuso">Chiusi</option>
+                  <option value="attivi">Attivi</option><option value="tutti">Tutti gli stati</option><option value="aperto">Aperti</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolti</option><option value="chiuso">Chiusi</option><option value="archiviati">Archivio</option><option value="cestino">Cestino</option>
                 </select>
                 <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="h-10 rounded-xl border bg-white px-2 text-sm">
                   <option value="tutte">Tutte le categorie</option><option value="bug">Bug</option><option value="suggerimento">Suggerimenti</option><option value="segnalazione">Segnalazioni</option><option value="account">Account</option><option value="altro">Altro</option>
@@ -301,15 +313,21 @@ export default function AdminTicketsPage() {
                   <button type="button" onClick={() => setSelected(null)} className="inline-flex items-center gap-1 text-sm text-muted-foreground xl:hidden"><ArrowLeft className="size-4" />Coda</button>
                   <div className="flex flex-wrap items-start gap-3"><div className="mr-auto"><h2 className="text-xl font-bold">{current.subject}</h2><p className="mt-1 text-xs text-muted-foreground">#{current.id} · {current.source}{current.refId ? ` · rif. ${current.refId}` : ""}</p></div><span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", statusStyle[current.status])}>{current.status.replace("_", " ")}</span></div>
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <label className="text-xs font-medium text-muted-foreground">Stato<select disabled={saving} value={current.status} onChange={(e) => void patchTicket({ status: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="aperto">Aperto</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolto</option><option value="chiuso">Chiuso</option></select></label>
+                    <label className="text-xs font-medium text-muted-foreground">Stato{current.status === "chiuso" ? <span className="mt-1 flex h-10 items-center rounded-xl border bg-slate-50 px-3 text-sm text-slate-900">Chiuso</span> : <select disabled={saving} value={current.status} onChange={(e) => void patchTicket({ status: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="aperto">Aperto</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolto</option></select>}</label>
                     <label className="text-xs font-medium text-muted-foreground">Priorità<select disabled={saving} value={current.priority} onChange={(e) => void patchTicket({ priority: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="bassa">Bassa</option><option value="media">Media</option><option value="alta">Alta</option></select></label>
                     <label className="text-xs font-medium text-muted-foreground">Categoria<select disabled={saving} value={current.category} onChange={(e) => void patchTicket({ category: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="bug">Bug</option><option value="suggerimento">Suggerimento</option><option value="segnalazione">Segnalazione</option><option value="account">Account</option><option value="altro">Altro</option></select></label>
                   </div>
 
+                  <TicketCicloActions
+                    ticket={current}
+                    adminKey={key}
+                    onChanged={async () => { await Promise.all([openTicket(current.id), load(key, true)]); }}
+                  />
+
                   {/* Roadmap-da-ticket (Marco 23/7): un click promuove il ticket
                       sulla roadmap pubblica e ne imposta lo stato mostrato.
                       Pubblichiamo SOLO l'oggetto del ticket, mai l'utente. */}
-                  <div className={cn("rounded-xl border p-4", current.roadmapPublic ? "border-violet-300 bg-violet-50" : "border-slate-200 bg-slate-50")}>
+                  {current.roadmapPublic && <div className="rounded-xl border border-violet-300 bg-violet-50 p-4">
                     {/* ⚠️ IL TITOLO PUBBLICO (2/8, voce 8).
                         Fino a oggi la roadmap mostrava il `subject` COSI' COM'E'
                         scritto dall'utente: bastava promuovere un ticket con un
@@ -389,7 +407,7 @@ export default function AdminTicketsPage() {
                         </Link>
                       </div>
                     )}
-                  </div>
+                  </div>}
                 </div>
                 <div className="flex-1 space-y-4 overflow-auto bg-slate-50/60 p-5">
                   {messages.map((item) => (
@@ -417,7 +435,7 @@ export default function AdminTicketsPage() {
                     )
                   ))}
                 </div>
-                <form onSubmit={sendReply} className="flex gap-2 border-t p-4"><textarea data-testid="admin-ticket-reply" value={reply} onChange={(e) => setReply(e.target.value)} rows={3} maxLength={8000} placeholder="Scrivi la risposta al cliente…" className="flex-1 resize-none rounded-xl border p-3 text-sm" /><button data-testid="admin-ticket-send" disabled={saving || !reply.trim()} className="inline-flex h-12 items-center gap-2 self-end rounded-xl bg-primary px-5 font-semibold text-white disabled:opacity-40">{saving ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />} Rispondi</button></form>
+                {current.status === "chiuso" ? (<div className="border-t bg-slate-50 p-4 text-sm text-muted-foreground">Ticket chiuso. Riaprilo prima di inviare una nuova risposta.</div>) : <form onSubmit={sendReply} className="flex gap-2 border-t p-4"><textarea data-testid="admin-ticket-reply" value={reply} onChange={(e) => setReply(e.target.value)} rows={3} maxLength={8000} placeholder="Scrivi la risposta al cliente…" className="flex-1 resize-none rounded-xl border p-3 text-sm" /><button data-testid="admin-ticket-send" disabled={saving || !reply.trim()} className="inline-flex h-12 items-center gap-2 self-end rounded-xl bg-primary px-5 font-semibold text-white disabled:opacity-40">{saving ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />} Rispondi</button></form>}
               </div>
             )}
           </section>

@@ -7,8 +7,8 @@
 // Ogni chiave che vive li' dentro la pagano TUTTE le pagine, editor compreso.
 //
 // Queste le mostrano solo le schermate di accesso, registrazione, password
-// dimenticata e verifica dell'email: chi sta disegnando e' gia' entrato, e non
-// le vedra' mai.
+// dimenticata, verifica dell'email e consenso OAuth: chi sta disegnando non le
+// vedra' mai.
 //
 // ── ⚠️ COSA HA BLOCCATO QUESTA ESTRAZIONE FINO AL 7/8 ──
 // `src/app/error.tsx` — il confine d'errore di TUTTE le rotte, editor compreso —
@@ -84,4 +84,20 @@ export const enAuth = {
   "auth.valore.uno": "The full editor, with no project limits",
   "auth.valore.due": "500 MB of storage for your projects",
   "auth.valore.tre": "Every template and every font, with no watermark on export",
+  "oauth.title": "Allow access?",
+  "oauth.asking": "{client} is asking to connect to your Immaginia account.",
+  "oauth.account": "Signed in as",
+  "oauth.willBeAble": "What it will be able to do",
+  "oauth.scopeRead": "Read your projects: names, sizes and content.",
+  "oauth.scopeWrite": "Create new projects and templates in your account.",
+  "oauth.wontBeAble": "What it will never be able to do",
+  "oauth.neverList": "Read your support tickets, see other people's accounts, propose moderation, change your settings, or delete anything.",
+  "oauth.revokeNote": "You can revoke this access at any time from Account.",
+  "oauth.allow": "Allow",
+  "oauth.deny": "No, cancel",
+  "oauth.working": "One moment…",
+  "oauth.failed": "It did not work. Go back to the app that sent you here and try again.",
+  "oauth.stopTitle": "This request cannot be completed",
+  "oauth.stopClient": "The app that sent you here is not registered with Immaginia. Nothing was shared.",
+  "oauth.stopRedirect": "The return address does not match the one the app registered. This is the check that stops a stolen authorisation, so we stop here. Nothing was shared.",
 } as const;

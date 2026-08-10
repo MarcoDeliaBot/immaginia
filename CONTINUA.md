@@ -24,6 +24,39 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (quattordicesimo blocco) - Federico chiude il ticket, il voto non lo tiene in ostaggio
+
+Federico ha proposto che anche chi chiede assistenza possa dichiarare concluso
+un ticket. Marco ha fissato la politica prima del codice: l'utente puo' chiudere
+e poi scegliere liberamente se dare un voto e lasciare un commento; chiudere la
+finestrella del voto **non annulla la chiusura**. Il premio in mesi di Pro/Ultra
+non entra in questo blocco: la beta oggi concede gia' funzioni Ultra e
+un'assegnazione automatica rischierebbe di modificare male un piano reale.
+
+Consegnato il ciclo completo:
+
+- l'utente ha **Ho risolto**; la chiusura viene salvata prima di mostrare i tre
+  giudizi e il commento facoltativo. Un ticket chiuso non accetta messaggi e non
+  si riapre per effetto collaterale;
+- il pannello puo' chiudere con motivo e messaggio finale, riaprire, archiviare,
+  togliere dall'archivio, cestinare e ripristinare. Archivio e cestino accettano
+  solo ticket chiusi: un lavoro aperto non puo' sparire dalla coda;
+- **Roadmap e chiudi** registra in una sola operazione titolo pubblico riscritto,
+  stato `proposto`/`in-arrivo`, messaggio al cliente, notifica e chiusura col
+  motivo `trasferito_roadmap`. Il testo non promette che il lavoro verra' fatto:
+  dice che la proposta e' registrata e che gli aggiornamenti vivono in roadmap;
+- `ticket_event` conserva la storia append-only; `ticket_feedback` conserva una
+  valutazione per ticket. Bootstrap serverless e migrazione manuale **v54**
+  creano entrambe le tabelle.
+
+Prove eseguite: TypeScript e build di produzione verdi; ciclo puro **4/4**;
+percorso browser supporto/collaborazione **17/17**, compresa la chiusura della
+finestrella senza voto; 32 dizionari completi, controlli lingua e registro
+verdi. Il costo globale della nuova superficie e' stato pagato spostando i
+testi inglesi del consenso OAuth fuori dal pacchetto condiviso, senza cambiare
+il copy; budget prestazioni verde con editor a **507.010 / 507.400 byte gzip**.
+
+
 ## 10 agosto 2026 (tredicesimo blocco) - la fila di pulsanti sforava il tetto, e pagando è venuta fuori la cosa migliore
 
 Il blocco precedente aveva chiuso la voce 104 e aggiunto una fila di sette

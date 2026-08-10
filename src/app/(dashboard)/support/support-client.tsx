@@ -10,6 +10,7 @@ import {
   MessageSquare,
   Plus,
   Send,
+  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { TranslationKey, useI18n } from "@/lib/i18n";
 import { enSupport } from "@/lib/i18n/en-support";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { SupportFeedbackDialog } from "./support-feedback-dialog";
 
 // Le stringhe dell'assistenza vivono fuori dal pacchetto iniziale (voce 32): la
 // superficie che le mostra le registra all'import. Sincrono di proposito — un
@@ -32,6 +34,8 @@ type Ticket = {
   priority: string;
   createdAt: string;
   updatedAt: string;
+  feedbackRating?: string | null;
+  feedbackComment?: string | null;
 };
 
 type TicketMessage = {
@@ -80,6 +84,7 @@ export const SupportClient = () => {
   const [message, setMessage] = useState("");
   const [reply, setReply] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const date = useCallback(
     (value: string) =>
@@ -170,6 +175,23 @@ export const SupportClient = () => {
       if (!response.ok) throw new Error();
       setReply("");
       await Promise.all([loadThread(selected), loadTickets()]);
+    } catch {
+      toast.error(t("support.unavailable"));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const closeTicket = async () => {
+    if (!selected || !current || current.status === "chiuso") return;
+    setSubmitting(true);
+    try {
+      const response = await fetch(`/api/tickets/${encodeURIComponent(selected)}/close`, { method: "POST" });
+      if (!response.ok) throw new Error();
+      setCurrent((value) => value ? { ...value, status: "chiuso" } : value);
+      setTickets((value) => value.map((ticket) => ticket.id === selected ? { ...ticket, status: "chiuso" } : ticket));
+      setFeedbackOpen(true);
+      toast.success(t("support.closedConfirmation"));
     } catch {
       toast.error(t("support.unavailable"));
     } finally {
@@ -272,6 +294,17 @@ export const SupportClient = () => {
                   </button>
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="mr-auto text-xl font-bold">{current.subject}</h2>
+                    {current.status !== "chiuso" && (
+                      <button
+                        type="button"
+                        data-testid="support-close-ticket"
+                        disabled={submitting}
+                        onClick={() => void closeTicket()}
+                        className="inline-flex h-9 items-center gap-2 rounded-xl border border-emerald-300 px-3 text-sm font-semibold text-emerald-700 disabled:opacity-40"
+                      >
+                        <CheckCircle2 className="size-4" /> {t("support.closeTicket")}
+                      </button>
+                    )}
                     <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", STATUS_STYLE[current.status])}>{t(STATUS_KEY[current.status] ?? "support.status.open")}</span>
                     <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs">{t(CATEGORY_KEY[current.category] ?? "support.category.other")}</span>
                   </div>
@@ -287,10 +320,28 @@ export const SupportClient = () => {
                     </div>
                   ))}
                 </div>
-                <form onSubmit={sendReply} className="flex min-w-0 gap-2 border-t p-3 sm:p-4">
-                  <textarea value={reply} onChange={(e) => setReply(e.target.value)} maxLength={8000} rows={2} placeholder={t("support.replyPlaceholder")} className="min-h-12 min-w-0 flex-1 resize-none rounded-xl border p-3 text-sm outline-none focus:border-primary" />
-                  <button disabled={submitting || !reply.trim()} aria-label={t("support.send")} className="grid size-12 place-items-center self-end rounded-xl bg-primary text-white disabled:opacity-40"><Send className="size-5" /></button>
-                </form>
+                {current.status === "chiuso" ? (
+                  <div data-testid="support-ticket-closed" className="border-t bg-emerald-50/60 p-4 text-sm text-emerald-800">
+                    <p className="font-semibold">{t("support.closedTitle")}</p>
+                    <p>{current.feedbackRating || current.feedbackComment ? t("support.feedbackThanks") : t("support.closedDescription")}</p>
+                    {!current.feedbackRating && !current.feedbackComment && (
+                      <button type="button" onClick={() => setFeedbackOpen(true)} className="mt-2 font-semibold underline underline-offset-2">
+                        {t("support.feedbackSend")}
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <form onSubmit={sendReply} className="flex min-w-0 gap-2 border-t p-3 sm:p-4">
+                    <textarea value={reply} onChange={(e) => setReply(e.target.value)} maxLength={8000} rows={2} placeholder={t("support.replyPlaceholder")} className="min-h-12 min-w-0 flex-1 resize-none rounded-xl border p-3 text-sm outline-none focus:border-primary" />
+                    <button disabled={submitting || !reply.trim()} aria-label={t("support.send")} className="grid size-12 place-items-center self-end rounded-xl bg-primary text-white disabled:opacity-40"><Send className="size-5" /></button>
+                  </form>
+                )}
+                <SupportFeedbackDialog
+                  ticketId={current.id}
+                  open={feedbackOpen}
+                  onOpenChange={setFeedbackOpen}
+                  onSaved={() => setCurrent((value) => value ? { ...value, feedbackRating: "saved" } : value)}
+                />
               </div>
             )
           ) : (
