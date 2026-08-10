@@ -690,7 +690,7 @@ export const it: Record<TranslationKey, string> = {
   "dash.preset.story": "Storia",
   "dash.preset.presentation": "Presentazione",
   "dash.preset.a4": "Documento A4",
-  "dash.preset.poster": "Locandina",
+  "dash.preset.poster": "Poster",
   "dash.preset.card": "Copertina",
   "dash.preset.video": "Video",
   "dash.tab.active": "Attivi",
