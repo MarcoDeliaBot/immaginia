@@ -1,4 +1,5 @@
 import { ConsensoEPixel } from "@/features/marketing/consenso";
+import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
 import { idGa, pezziGa } from "@/features/marketing/ga-host";
 import { idGaConfigurato, leggiIdGaSalvato } from "@/lib/server/misura-store";
 import type { Metadata } from "next";
@@ -108,7 +109,16 @@ export default async function RootLayout({
             Qui il dato c'è già (`await auth()` due righe sopra), costa un
             attributo, e si legge in modo **sincrono** — che è anche ciò che
             serve al gancio, fatto apposta per non far lampeggiare la barra. */}
-        <body data-auth={session ? "1" : "0"}>
+        {/* ⚠️ L'ESITO, non la variabile. `MODALITA_VENDITE` vive solo sul
+            server (niente prefisso pubblico, quindi non entra nel pacchetto
+            JavaScript): qui esce un attributo che dice soltanto se il
+            pubblico puo' comprare. In `collaudo` vale «chiuse» come a
+            vendite spente — il browser non deve nemmeno sapere che esiste
+            un collaudo in corso. Stesso mestiere di `data-auth`. */}
+        <body
+          data-auth={session ? "1" : "0"}
+          data-vendite={venditeAperteAlPubblico() ? "aperte" : "chiuse"}
+        >
           {/* PRIMA DI TUTTO IL RESTO, e nel layout RADICE: un sito di prova che
               si riconosce solo in alcune pagine non si riconosce. Rende `null`
               in produzione, quindi sul sito vero non arriva niente al browser. */}

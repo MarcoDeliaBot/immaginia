@@ -29,7 +29,6 @@
 //     cambia da sola invece di restare indietro. E' l'unico modo per cui un
 //     dato strutturato non diventi la prossima bugia viva.
 // ─────────────────────────────────────────────────────────────────────────────
-import { PIANI_A_PAGAMENTO_ATTIVI } from "@/features/prezzi/prezzi";
 
 const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
 
@@ -41,7 +40,13 @@ const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
  * pubblica il sito e quella che sviluppa l'applicazione sono la stessa. Tre
  * blocchi sciolti glielo lascerebbero indovinare.
  */
-export const datiStrutturatiHome = (locale: string, lingua: string) => {
+export const datiStrutturatiHome = (
+  locale: string,
+  lingua: string,
+  /** ⚠️ Arriva da chi chiama (il server), non si legge qui: questo file lo
+   *  importa una pagina, e la modalita' sta in una variabile solo-server. */
+  venditeAperte = false,
+) => {
   const home = `${SITE}/${locale}`;
   return {
     "@context": "https://schema.org",
@@ -89,7 +94,7 @@ export const datiStrutturatiHome = (locale: string, lingua: string) => {
         offers: {
           "@type": "Offer",
           // ⚠️ DERIVATO, non scritto. Vedi il commento in cima.
-          price: PIANI_A_PAGAMENTO_ATTIVI ? undefined : "0",
+          price: venditeAperte ? undefined : "0",
           priceCurrency: "EUR",
           availability: "https://schema.org/InStock",
         },

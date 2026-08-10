@@ -13032,7 +13032,15 @@ sull'account non è abilitato — bastava quello a impedire il pagamento anche c
 la carta. Corretti tutti e due, e due sessioni Pro (mensile 5,90 € · annuale
 59 €, IVA inclusa, campo del codice promozionale, fascia «primi 500») sono
 state create e verificate **fino alla pagina di Stripe, senza confermare**.
-⛔ **`PIANI_A_PAGAMENTO_ATTIVI` è `false`**: nessuno può comprare.
+⛔ **L'interruttore non è più nel codice**: dal 10/8 è la variabile d'ambiente
+**`MODALITA_VENDITE`** (`spente` · `collaudo` · `aperte`), letta **solo lato
+server** — niente prefisso pubblico, perché con `NEXT_PUBLIC_` finirebbe nel
+pacchetto JavaScript di chiunque apra il sito. **Se manca, è vuota o contiene
+un valore sconosciuto vale `spente`**, e al browser arriva soltanto l'esito
+(`data-vendite` sul `<body>`), mai la leva. Il pannello `/admin` mostra la
+modalità **effettiva** e distingue «non impostata» da «scritta male», che si
+comportano allo stesso modo e si correggono in modo opposto.
+⛔ **Oggi la variabile non è impostata su Vercel, quindi le vendite sono spente.**
 
 ### Editor e strumenti
 Griglia/righelli/guide (#55) · calamita e allinea (#56) · **guide di

@@ -202,14 +202,24 @@ test("⚠️ il listino non importa NIENTE", () => {
   assert.deepEqual(importazioni, [], "il listino ha cominciato a importare qualcosa");
 });
 
-test("⚠️ i pagamenti sono ancora spenti", () => {
-  // Finche' e' `false` nessuno puo' pagare. Questa prova non impedisce di
-  // accenderli: pretende che accenderli sia una DECISIONE, cioe' che chi lo fa
-  // veda un rosso e debba togliere questa riga sapendo cosa sta facendo.
-  // Girarla senza il listino completo fa indicizzare «0 EUR» a Google mentre
-  // il checkout ne chiede 5,90.
-  const { PIANI_A_PAGAMENTO_ATTIVI } = require("../src/features/prezzi/listino") as {
-    PIANI_A_PAGAMENTO_ATTIVI: boolean;
-  };
-  assert.equal(PIANI_A_PAGAMENTO_ATTIVI, false);
+test("⚠️ il listino non sa se si vende, e va bene così", () => {
+  // Fino al 10/8 qui c'era una costante `PIANI_A_PAGAMENTO_ATTIVI` e questa
+  // prova pretendeva che fosse `false`. Adesso lo stato sta in una variabile
+  // d'ambiente **solo lato server** (`MODALITA_VENDITE`), e questo file — che
+  // lo importa anche il browser — non lo sa più: sa solo **leggere** un valore
+  // e chiudere se non lo riconosce.
+  //
+  // ⚠️ La proprietà da tenere ferma non è più «è spento»: è che una costante
+  // non torni, perché sarebbe una seconda verità accanto all'ambiente, e le due
+  // divergerebbero al primo cambio fatto su Vercel.
+  const listino = require("../src/features/prezzi/listino") as Record<string, unknown>;
+  assert.equal(listino.PIANI_A_PAGAMENTO_ATTIVI, undefined, "la costante non deve tornare");
+  assert.equal(listino.MODALITA_VENDITE, undefined, "nemmeno lo stato scritto a mano");
+
+  // E la lettura chiude in caso di dubbio: è la sola cosa che impedisce a un
+  // refuso in un pannello di configurazione di mettere in vendita il prodotto.
+  const leggi = listino.leggiModalita as (v: unknown) => string;
+  assert.equal(leggi(undefined), "spente");
+  assert.equal(leggi("Aperte"), "spente");
+  assert.equal(leggi("aperte"), "aperte");
 });

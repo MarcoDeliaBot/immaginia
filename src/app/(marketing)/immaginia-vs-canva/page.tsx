@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
 import { EventoPagina } from "@/features/marketing/evento-pagina";
 import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
@@ -13,7 +14,6 @@ import {
   COSA_C_E_NELL_ULTRA,
   COSA_C_E_NEL_PRO,
   COSA_RESTA_GRATIS,
-  PIANI_A_PAGAMENTO_ATTIVI,
   PREZZO_ANNO,
   PREZZO_MESE,
   PREZZO_ULTRA_ANNO,
@@ -546,7 +546,7 @@ export default function VsCanvaPage() {
               <p className="vs-nota" data-testid="vs-nota-prezzi">
                 Prezzi di listino italiani, IVA inclusa, verificati il 30 luglio
                 2026.{" "}
-                {!PIANI_A_PAGAMENTO_ATTIVI &&
+                {!venditeAperteAlPubblico() &&
                   "Su Immaginia oggi non si può pagare: i piani a pagamento sono in arrivo."}
               </p>
             </section>

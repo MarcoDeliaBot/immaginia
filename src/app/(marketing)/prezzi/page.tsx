@@ -24,7 +24,6 @@ import { LISTINO, QUOTE, euroDaCentesimi, mesiRegalati } from "@/features/prezzi
 import {
   CANVA_BUSINESS_ANNO,
   CANVA_PRO_ANNO,
-  PIANI_A_PAGAMENTO_ATTIVI,
   POSTI_PROMO,
   PREZZO_ANNO,
   PREZZO_MESE,
@@ -32,6 +31,7 @@ import {
   scontoSuCanva,
 } from "@/features/prezzi/prezzi";
 import { postiPromo } from "@/lib/server/promo";
+import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
 
 import "../immaginia-landing.css"; // sistema visivo condiviso
 import "./page.css";
@@ -166,6 +166,9 @@ export default async function PrezziPage({
   // posti» su una porta chiusa è un conto alla rovescia su niente, e il primo
   // che ci casca è chi torna fra un mese e trova lo stesso numero. Quindi
   // durante la beta il listino esposto è quello pieno del primo anno.
+  // ⚠️ Dall'ambiente, e **solo** `aperte` conta: in `collaudo` questa pagina
+  // deve essere identica a com'e' a vendite spente.
+  const PIANI_A_PAGAMENTO_ATTIVI = venditeAperteAlPubblico();
   const promoInVetrina = PIANI_A_PAGAMENTO_ATTIVI && promo.attiva;
   const proMese = promoInVetrina ? promo.mensileCent : LISTINO.pro.primoAnno.mensile;
   const proAnno = promoInVetrina ? promo.annualeCent : LISTINO.pro.primoAnno.annuale;

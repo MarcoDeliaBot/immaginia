@@ -72,6 +72,18 @@ export const AMBIENTE: VoceAmbiente[] = [
     letta: "NextAuth v5, più i nostri link firmati",
     schema: testo,
   },
+  // ── L'INTERRUTTORE DELLE VENDITE (10/8) ──────────────────────────────────
+  // ⚠️ SENZA prefisso pubblico, di proposito: con `NEXT_PUBLIC_` finirebbe nel
+  // pacchetto JavaScript di chiunque apra il sito, e la leva che decide se si
+  // incassa non si mette in mano al browser nemmeno in sola lettura.
+  {
+    nome: "MODALITA_VENDITE",
+    classe: "funzione",
+    area: "pagamenti",
+    senza: "le vendite restano SPENTE: nessuno puo' comprare, ed e' il ripiego voluto",
+    letta: "src/lib/server/modalita-vendite.ts — soli valori ammessi: spente, collaudo, aperte; qualunque altra cosa vale spente",
+    schema: testo,
+  },
   {
     nome: "NEXT_PUBLIC_APP_URL",
     classe: "obbligatoria",

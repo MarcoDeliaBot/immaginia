@@ -12,9 +12,11 @@ import { describe, it } from "node:test";
 
 import { puoAprireLaCassa } from "@/lib/server/vendite-guardia";
 import {
-  MODALITA_VENDITE,
+  MODALITA_AMMESSE,
+  leggiModalita,
   ULTRA_ACQUISTABILE,
   pianiVendibili,
+  diagnosiModalitaDa,
   venditeAlPubblico,
   type ModalitaVendite,
 } from "@/features/prezzi/listino";
@@ -114,19 +116,88 @@ describe("⚠️ il pubblico vede la cassa aperta solo quando lo è davvero", ()
   });
 });
 
-describe("⛔ lo stato scritto nel codice", () => {
-  it("è uno dei tre", () => assert.ok(MODI.includes(MODALITA_VENDITE), MODALITA_VENDITE));
+describe("⛔ la modalità arriva dall'ambiente, e nel dubbio è CHIUSA", () => {
+  // ⚠️ Dal 10/8 lo stato non è più scritto nel codice: è la variabile
+  // `MODALITA_VENDITE`, solo lato server. Questa è la funzione che la legge, e
+  // l'unico errore che non può fare è **aprire per sbaglio**: un refuso in un
+  // pannello di configurazione non deve poter mettere in vendita un prodotto.
+  const STORTI = [
+    undefined,
+    null,
+    "",
+    "   ",
+    "Aperte",
+    "APERTE",
+    " aperte",
+    "aperte ",
+    "aperto",
+    "open",
+    "true",
+    "1",
+    "si",
+    "collaudo?",
+    "spente;aperte",
+    0,
+    1,
+    true,
+    {},
+    [],
+    ["aperte"],
+  ];
 
-  it("e NON è «aperte»: il pubblico non compra finché Marco non lo autorizza", () => {
-    // ⚠️ È scritta come «non aperte» e non come «uguale a spente», di proposito.
-    // Un'asserzione sul valore esatto costringerebbe a modificarla per fare un
-    // collaudo — cioè a cambiare una prova per far passare una consegna, che è
-    // il gesto da cui nascono le prove che non provano più niente. Quella che
-    // conta è l'unica proprietà che Marco ha chiesto di tenere ferma: la cassa
-    // non è aperta al pubblico. `collaudo` e `spente` la rispettano tutte e due;
-    // `aperte` la rompe, ed è esattamente il giorno in cui questa riga deve
-    // fermare la consegna e farsi togliere di proposito.
-    assert.notEqual(MODALITA_VENDITE, "aperte");
-    assert.equal(venditeAlPubblico(MODALITA_VENDITE), false);
+  it("i tre valori giusti si leggono", () => {
+    // Controllo positivo del gruppo: senza, «spente» sarebbe una risposta che
+    // vale per tutto e le prove qui sotto non direbbero niente.
+    for (const m of MODALITA_AMMESSE) assert.equal(leggiModalita(m), m, m);
+  });
+
+  it("⚠️ e TUTTO il resto è «spente»", () => {
+    for (const v of STORTI) {
+      assert.equal(leggiModalita(v), "spente", JSON.stringify(v) ?? String(v));
+    }
+  });
+
+  it("⚠️ quindi il pubblico non compra mai per un valore storto", () => {
+    for (const v of STORTI) {
+      assert.equal(venditeAlPubblico(leggiModalita(v)), false, String(v));
+      assert.deepEqual([...pianiVendibili(leggiModalita(v))], [], String(v));
+      assert.equal(
+        puoAprireLaCassa({ modo: leggiModalita(v), piano: "pro", ruolo: "superuser" }).ok,
+        false,
+        String(v),
+      );
+    }
+  });
+
+  it("solo «aperte» apre al pubblico", () => {
+    assert.equal(venditeAlPubblico(leggiModalita("aperte")), true);
+    assert.equal(venditeAlPubblico(leggiModalita("collaudo")), false);
+    assert.equal(venditeAlPubblico(leggiModalita("spente")), false);
+  });
+
+  it("la diagnosi distingue «non impostata» da «scritta male»", () => {
+    // Si comportano allo stesso modo e sono opposte per chi deve capire perché
+    // la cassa non si apre: un pannello che le confonde manda a cercare nel
+    // posto sbagliato.
+    assert.deepEqual(diagnosiModalitaDa(undefined), {
+      effettiva: "spente",
+      assente: true,
+      ripiegata: false,
+    });
+    assert.deepEqual(diagnosiModalitaDa("   "), {
+      effettiva: "spente",
+      assente: true,
+      ripiegata: false,
+    });
+    assert.deepEqual(diagnosiModalitaDa("Aperte"), {
+      effettiva: "spente",
+      assente: false,
+      ripiegata: true,
+    });
+    assert.deepEqual(diagnosiModalitaDa("collaudo"), {
+      effettiva: "collaudo",
+      assente: false,
+      ripiegata: false,
+    });
   });
 });

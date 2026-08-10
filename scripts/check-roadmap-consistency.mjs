@@ -577,14 +577,14 @@ const importaDavvero = (percorso) =>
   read(percorso)
     .split(/\r?\n/)
     .filter((riga) => !riga.trim().startsWith("//") && !riga.trim().startsWith("*"))
-    .some((riga) => riga.includes("PIANI_A_PAGAMENTO_ATTIVI"));
+    .some((riga) => riga.includes("venditeAperteAlPubblico()"));
 for (const pagina of [
   "src/app/(marketing)/prezzi/page.tsx",
   "src/app/(marketing)/immaginia-vs-canva/page.tsx",
 ]) {
   check(
     importaDavvero(pagina),
-    `${pagina.split("/").at(-2)} legge davvero PIANI_A_PAGAMENTO_ATTIVI, non solo in un commento`,
+    `${pagina.split("/").at(-2)} chiede davvero al server se si vende, non solo in un commento`,
   );
 }
 // E la pagina prezzi deve DIRLO, non solo saperlo: la prova in browser verifica
@@ -3148,8 +3148,10 @@ check(
   modale.includes("PIANI_A_PAGAMENTO_ATTIVI") &&
     /data-testid="paywall-avviso-beta"/.test(modale) &&
     /data-testid="paywall-compra"/.test(modale) &&
-    read("e2e/smoke-modelli-pro.mjs").includes("PIANI_A_PAGAMENTO_ATTIVI = true"),
-  "il paywall non vende quando i piani sono spenti, e la prova lo DERIVA dall'interruttore",
+    /"data-vendite"\)\) === "aperte"/.test(
+      soloCodice(read("e2e/smoke-modelli-pro.mjs")),
+    ),
+  "il paywall non vende a vendite chiuse, e la prova lo DERIVA dalla stessa fonte",
 );
 // ⚠️ E NON PARLA ITALIANO A CHI HA SCELTO UN'ALTRA LINGUA.
 // Il riquadro del prezzo era scritto a mano in italiano dentro un prodotto in
@@ -3572,16 +3574,49 @@ check(
   );
   check(
     /"spente"/.test(listino) && /"collaudo"/.test(listino) && /"aperte"/.test(listino) &&
-      /export const MODALITA_VENDITE: ModalitaVendite/.test(listino),
-    "la modalita' di vendita ha tre stati, non due",
+      /export const MODALITA_AMMESSE/.test(listino) &&
+      // ⚠️ E lo stato NON e' piu' scritto nel codice: sta in una variabile
+      // d'ambiente solo-server. Una costante qui vorrebbe dire due verita'.
+      !/export const MODALITA_VENDITE/.test(listino) &&
+      /import "server-only"/.test(read("src/lib/server/modalita-vendite.ts")) &&
+      // ⛔ Senza prefisso pubblico: con `NEXT_PUBLIC_` finirebbe nel pacchetto
+      // JavaScript di chiunque apra il sito.
+      !/NEXT_PUBLIC_MODALITA/.test(read("src/lib/server/modalita-vendite.ts")),
+    "la modalita' di vendita ha tre stati, sta nell'ambiente, e non arriva al browser",
   );
   // ⚠️ In collaudo il pubblico non deve accorgersi di niente: `venditeAlPubblico`
   // e' vera **solo** in `aperte`, ed e' quella che leggono /prezzi, il confronto
   // con Canva, `llms.txt` e i dati strutturati.
   check(
     /modo === "aperte"/.test(listino) &&
-      /PIANI_A_PAGAMENTO_ATTIVI: boolean = venditeAlPubblico\(\)/.test(listino),
-    "in collaudo il sito pubblico si comporta come a vendite spente",
+      // ⚠️ Si chiude in caso di dubbio: manca, e' vuota, e' scritta male → spente.
+      /: "spente";/.test(listino) &&
+      /leggiModalita/.test(soloCodice(read("src/lib/server/modalita-vendite.ts"))),
+    "in collaudo il pubblico non se ne accorge, e un valore storto chiude",
+  );
+  // ⚠️ E LA MODALITA' EFFETTIVA SI VEDE. Con lo stato in una variabile
+  // d'ambiente, «le vendite sono spente» diventa una frase senza causa
+  // visibile — e un valore SCRITTO MALE si comporta esattamente come uno non
+  // impostato. Due situazioni identiche a vedersi e opposte da correggere: se
+  // il pannello non le distingue, un refuso su Vercel si scopre dal fatto che
+  // nessuno compra.
+  const pannelloPagamenti = soloCodice(read("src/app/admin/admin-abbonamenti.tsx"));
+  check(
+    /data-testid="abbonamenti-modalita"/.test(pannelloPagamenti) &&
+      /modalita\.ripiegata/.test(pannelloPagamenti) &&
+      /modalita\.assente/.test(pannelloPagamenti) &&
+      /diagnosiModalita\(\)/.test(soloCodice(read("src/lib/server/admin-abbonamenti.ts"))),
+    "il pannello dice la modalita' effettiva, e distingue «non impostata» da «scritta male»",
+  );
+  // ⚠️ Al browser arriva l'ESITO, mai la variabile.
+  check(
+    /data-vendite=\{venditeAperteAlPubblico\(\) \? "aperte" : "chiuse"\}/.test(
+      read("src/app/layout.tsx"),
+    ) &&
+      /dataset\.vendite === "aperte"/.test(
+        soloCodice(read("src/features/subscriptions/components/subscription-modal.tsx")),
+      ),
+    "il paywall legge l'esito dal <body>, non la variabile",
   );
   // ⚠️ Il ruolo si legge dal DATABASE. Non da un parametro, non da
   // un'intestazione, non dal corpo: tutte cose che chi bussa controlla.

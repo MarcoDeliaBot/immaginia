@@ -30,7 +30,6 @@
 // la pagina dice di no e la cassa dice di sì.
 // ─────────────────────────────────────────────────────────────────────────────
 import {
-  MODALITA_VENDITE,
   ULTRA_ACQUISTABILE,
   pianiVendibili,
   type ModalitaVendite,
@@ -97,17 +96,30 @@ export const puoAprireLaCassa = (opts: {
 export const venditaConsentitaA = async (
   userId: string | null | undefined,
   piano: Piano,
-  modo: ModalitaVendite = MODALITA_VENDITE,
+  /**
+   * La modalità. Se non arriva, la si legge dall'ambiente.
+   *
+   * ⚠️ La lettura è un `import()` **dentro** la funzione, non in cima al file, e
+   * non è un vezzo: `modalita-vendite.ts` comincia con `import "server-only"`,
+   * che è la riga che impedisce a un componente del browser di tirarselo
+   * dietro — e che, importata in cima, renderebbe questo file **impossibile da
+   * provare** (`Cannot find module 'server-only'`, misurato). È la stessa
+   * trappola già documentata in `listino-prezzi.ts`. Così la regola resta
+   * provabile e la barriera resta in piedi.
+   */
+  modo?: ModalitaVendite,
 ): Promise<EsitoVendita> => {
+  const attuale =
+    modo ?? (await import("@/lib/server/modalita-vendite")).modalitaVendite();
   // Nessuna lettura inutile: se la modalità non dipende dal ruolo, non si
   // interroga il database. In `aperte` e in `spente` la risposta è la stessa
   // per tutti, e una query in meno su una rotta di pagamento è una cosa in meno
   // che può fallire.
-  if (modo !== "collaudo") return puoAprireLaCassa({ modo, piano, ruolo: null });
-  if (!userId) return puoAprireLaCassa({ modo, piano, ruolo: null });
+  if (attuale !== "collaudo") return puoAprireLaCassa({ modo: attuale, piano, ruolo: null });
+  if (!userId) return puoAprireLaCassa({ modo: attuale, piano, ruolo: null });
 
   const { ruoloDiUtente } = await import("@/lib/server/ruolo-utente");
-  return puoAprireLaCassa({ modo, piano, ruolo: await ruoloDiUtente(userId) });
+  return puoAprireLaCassa({ modo: attuale, piano, ruolo: await ruoloDiUtente(userId) });
 };
 
 /** Quello che si dice a chi bussa. Mai «riprova», che non serve a niente. */

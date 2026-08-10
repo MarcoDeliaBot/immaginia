@@ -26,7 +26,7 @@
 // posto fatto per loro.
 // ─────────────────────────────────────────────────────────────────────────────
 import { CATEGORIES } from "@/features/templates/catalog";
-import { PIANI_A_PAGAMENTO_ATTIVI } from "@/features/prezzi/prezzi";
+import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
 import { tuttiGliArticoli } from "@/lib/server/blog-store";
 
 // Come la sitemap: rigenerato ogni ora, cosi' le novita' entrano da sole.
@@ -43,7 +43,7 @@ export async function GET() {
   // ⚠️ Questa frase e' l'unica cosa che molti assistenti leggeranno per intero.
   // Dice che cosa costa, perche' e' la prima domanda di chiunque — e lo dice
   // derivandolo dalla costante vera, non a memoria.
-  const costo = PIANI_A_PAGAMENTO_ATTIVI
+  const costo = venditeAperteAlPubblico()
     ? "Ha un piano gratuito completo e piani a pagamento."
     : "Durante la beta e' tutto gratuito: non esiste ancora nessun piano a pagamento acquistabile.";
 

@@ -32,6 +32,14 @@ import { adminHeaders } from "./admin-types";
 
 export interface StatoAbbonamentiUI {
   venditeAccese: boolean;
+  /** La modalità EFFETTIVA, letta dalla variabile d'ambiente sul server. */
+  modalita: {
+    effettiva: string;
+    grezzo: string | null;
+    assente: boolean;
+    ripiegata: boolean;
+    variabile: string;
+  };
   totale: number;
   perStato: { stato: string; quanti: number }[];
   confermeMancanti: { id: string; quando: string; email: string | null; piano: string | null }[];
@@ -124,6 +132,18 @@ const normalizza = (d: StatoAbbonamentiUI | null): StatoAbbonamentiUI | null => 
   if (!d || typeof d !== "object" || Array.isArray(d)) return null;
   return {
     venditeAccese: d.venditeAccese === true,
+    // ⚠️ Se la risposta non porta la modalità si mostra «spente»: è la stessa
+    // regola del server, e un pannello che in caso di dubbio dicesse «aperte»
+    // sarebbe la bugia peggiore di questa schermata.
+    modalita: {
+      effettiva:
+        typeof d.modalita?.effettiva === "string" ? d.modalita.effettiva : "spente",
+      grezzo: typeof d.modalita?.grezzo === "string" ? d.modalita.grezzo : null,
+      assente: d.modalita?.assente !== false,
+      ripiegata: d.modalita?.ripiegata === true,
+      variabile:
+        typeof d.modalita?.variabile === "string" ? d.modalita.variabile : "MODALITA_VENDITE",
+    },
     totale: Number.isFinite(d.totale) ? d.totale : 0,
     perStato: Array.isArray(d.perStato) ? d.perStato : [],
     confermeMancanti: Array.isArray(d.confermeMancanti) ? d.confermeMancanti : [],
@@ -215,8 +235,32 @@ export const AdminAbbonamenti = ({
         <Riga ok={!dati.venditeAccese} testId="abbonamenti-interruttore">
           {dati.venditeAccese
             ? "Le vendite sono ACCESE."
-            : "Le vendite sono spente: nessuno può comprare."}
+            : dati.modalita.effettiva === "collaudo"
+              ? "Vendite in COLLAUDO: il pubblico non compra, la cassa si apre solo per te."
+              : "Le vendite sono spente: nessuno può comprare."}
         </Riga>
+
+        {/* ── ⚠️ DA DOVE VIENE QUELLO STATO (10/8) ─────────────────────────
+            Dal 10/8 la modalità è una variabile d'ambiente, non una riga di
+            codice: si gira su Vercel e non lascia traccia in un commit. Senza
+            questa riga, «le vendite sono spente» sarebbe una frase senza una
+            causa visibile — e soprattutto un valore **scritto male** si
+            comporta esattamente come uno non impostato. Sono due situazioni
+            identiche a vedersi e opposte da correggere. */}
+        <p className="text-[14px] leading-6 text-adm-muted" data-testid="abbonamenti-modalita">
+          <code className="font-mono">{dati.modalita.variabile}</code>{" "}
+          {dati.modalita.assente ? (
+            <>non è impostata → <strong>spente</strong></>
+          ) : dati.modalita.ripiegata ? (
+            <span className="font-semibold text-adm-danger">
+              vale «{dati.modalita.grezzo}», che non è un valore valido → si è chiuso per
+              sicurezza (<strong>spente</strong>). I valori ammessi sono spente, collaudo,
+              aperte.
+            </span>
+          ) : (
+            <>vale <strong>{dati.modalita.effettiva}</strong></>
+          )}
+        </p>
 
         <div>
           <p className="text-[14px] font-semibold text-adm-muted">Abbonamenti</p>

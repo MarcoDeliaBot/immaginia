@@ -200,10 +200,18 @@ try {
     // L'aspettativa si DERIVA dall'interruttore, non si scrive: scritta a mano
     // diventerebbe rossa il giorno in cui Marco accende i pagamenti, cioè nel
     // momento peggiore. Stessa forma del contrassegno su `/prezzi`.
-    const { readFileSync } = await import("node:fs");
-    const attivi = /export const PIANI_A_PAGAMENTO_ATTIVI = true;/.test(
-      readFileSync("src/features/prezzi/listino.ts", "utf8"),
-    );
+    // ⚠️ DAL 10/8 SI CHIEDE ALLA PAGINA, NON AL SORGENTE. Prima si cercava
+    // `PIANI_A_PAGAMENTO_ATTIVI = true` dentro `listino.ts`: quella costante
+    // **non esiste piu'** — lo stato e' una variabile d'ambiente solo-server —
+    // quindi la ricerca dava `false` per sempre e questa verifica sarebbe
+    // rimasta verde anche il giorno dell'accensione, cioe' nel momento in cui
+    // serve. Un'aspettativa derivata da una riga che non c'e' piu' non e' una
+    // derivazione: e' una costante travestita.
+    //
+    // La fonte giusta e' la stessa che legge il paywall: l'attributo che il
+    // layout radice scrive sul `<body>`. Cosi' la prova e il prodotto guardano
+    // lo stesso posto, e non possono divergere.
+    const attivi = (await page.getAttribute("body", "data-vendite")) === "aperte";
     const compra = await page.locator('[data-testid="paywall-compra"]').count();
     const avviso = await page.locator('[data-testid="paywall-avviso-beta"]').count();
     check(

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
@@ -24,7 +24,6 @@ import { cn } from "@/lib/utils";
 import { eventoPixel } from "@/features/marketing/consenso";
 import { EVENTI } from "@/features/marketing/pixel";
 import {
-  PIANI_A_PAGAMENTO_ATTIVI,
   PREZZO_ANNO,
   PREZZO_MESE,
   euro,
@@ -77,10 +76,29 @@ const VANTAGGI = [
   "pro.feature.ai",
 ] as const;
 
+/**
+ * Se il pubblico può comprare, letto dall'attributo che il layout radice
+ * scrive sul `<body>`.
+ *
+ * ⚠️ **Parte da «no».** La modalità di vendita è una variabile solo-server: qui
+ * non arriva, e non deve arrivare. Il primo fotogramma mostra sempre la forma
+ * «beta», e se le vendite sono davvero aperte diventa acquistabile subito dopo.
+ * Il verso sbagliato — partire da «sì» — offrirebbe per un istante un acquisto
+ * che può non esistere, ed è l'unico errore che qui non si può fare.
+ */
+const useVenditeAperte = (): boolean => {
+  const [aperte, setAperte] = useState(false);
+  useEffect(() => {
+    setAperte(document.body.dataset.vendite === "aperte");
+  }, []);
+  return aperte;
+};
+
 export const SubscriptionModal = () => {
   const { t } = useI18n();
   const mutation = useCheckout();
   const { isOpen, onClose } = useSubscriptionModal();
+  const PIANI_A_PAGAMENTO_ATTIVI = useVenditeAperte();
   const [periodo, setPeriodo] = useState<Periodicita>("annuale");
 
   const annuale = periodo === "annuale";

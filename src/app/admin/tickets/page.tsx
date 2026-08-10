@@ -327,7 +327,16 @@ export default function AdminTicketsPage() {
                   {/* Roadmap-da-ticket (Marco 23/7): un click promuove il ticket
                       sulla roadmap pubblica e ne imposta lo stato mostrato.
                       Pubblichiamo SOLO l'oggetto del ticket, mai l'utente. */}
-                  {current.roadmapPublic && <div className="rounded-xl border border-violet-300 bg-violet-50 p-4">
+                  {/* ⚠️ SEMPRE VISIBILE, E NON È UN DETTAGLIO GRAFICO (10/8).
+                      Il 10/8 questo riquadro era stato reso condizionale a
+                      `current.roadmapPublic`, cioè **visibile solo per i ticket
+                      già in roadmap**. Dentro ci sono le uniche due cose che
+                      servono a metterceli: il titolo pubblico e il pulsante.
+                      Risultato: nessun ticket poteva più essere promosso, e
+                      l'unico segnale è stato `smoke-admin-roadmap` che andava
+                      in timeout su un pulsante che non nasceva più.
+                      Il colore distingue i due stati; la presenza no. */}
+                  <div className={cn("rounded-xl border p-4", current.roadmapPublic ? "border-violet-300 bg-violet-50" : "border-slate-200 bg-slate-50")}>
                     {/* ⚠️ IL TITOLO PUBBLICO (2/8, voce 8).
                         Fino a oggi la roadmap mostrava il `subject` COSI' COM'E'
                         scritto dall'utente: bastava promuovere un ticket con un
@@ -407,7 +416,7 @@ export default function AdminTicketsPage() {
                         </Link>
                       </div>
                     )}
-                  </div>}
+                  </div>
                 </div>
                 <div className="flex-1 space-y-4 overflow-auto bg-slate-50/60 p-5">
                   {messages.map((item) => (

@@ -284,39 +284,54 @@ export const scontoSuCanva = (
 /** I tre stati della cassa. */
 export type ModalitaVendite = "spente" | "collaudo" | "aperte";
 
+/** I tre valori ammessi, in una forma che si può controllare. */
+export const MODALITA_AMMESSE = ["spente", "collaudo", "aperte"] as const;
+
 /**
- * Lo stato attuale.
+ * Legge la modalità da un valore qualunque, **chiudendo in caso di dubbio**.
  *
- * ⚠️ Si cambia **in un commit solo** con il listino completo: la leggono anche
- * `llms.txt` e il campo `price` dei dati strutturati che finiscono su Google
- * (`lib/dati-strutturati.ts`), e girarla in anticipo vuol dire far indicizzare
- * «0 €» mentre la cassa ne chiede 5,90.
+ * ⚠️ Manca, è vuota, ha spazi, è scritta male, è un numero, è `aperte ` con
+ * uno spazio in fondo, è `Aperte` con la maiuscola: tutto questo è `spente`.
+ * Non è pignoleria — questa funzione decide se si può incassare, e l'unico
+ * errore che non si può fare è **aprire per sbaglio**. Un refuso in un pannello
+ * di configurazione non deve poter mettere in vendita un prodotto.
+ *
+ * ⚠️ E non si fa `toLowerCase()` né `trim()` prima di confrontare, di
+ * proposito: accettare `" Aperte "` vorrebbe dire aprire la cassa su una
+ * stringa che nessuno ha scritto con quell'intenzione. Il valore giusto è uno
+ * solo, e va scritto esatto.
  */
-// ⛔ **SPENTE.** Il collaudo live del 10/8 è finito: due sessioni Pro create e
-// verificate fino alla pagina di Stripe, nessun pagamento confermato, e la
-// modalità è tornata qui — come Marco aveva chiesto. L'apertura pubblica del
-// Pro richiede una **sua autorizzazione esplicita e separata**.
-export const MODALITA_VENDITE: ModalitaVendite = "spente";
+export const leggiModalita = (valore: unknown): ModalitaVendite =>
+  (MODALITA_AMMESSE as readonly string[]).includes(valore as string)
+    ? (valore as ModalitaVendite)
+    : "spente";
 
 /**
  * Che cosa vede **il pubblico**.
  *
  * ⚠️ È `true` solo in `aperte`: in `collaudo` ogni pagina pubblica deve
- * comportarsi **esattamente** come a vendite spente. Questa costante ha il nome
- * di prima apposta — la leggono `/prezzi`, `/immaginia-vs-canva`, `llms.txt` e
- * i dati strutturati, e volerle far dire la verità nuova senza toccarle una per
- * una è il modo più sicuro di non dimenticarne una.
+ * comportarsi **esattamente** come a vendite spente.
  */
-export const venditeAlPubblico = (
-  modo: ModalitaVendite = MODALITA_VENDITE,
-): boolean => modo === "aperte";
+export const venditeAlPubblico = (modo: ModalitaVendite): boolean => modo === "aperte";
 
-// ⚠️ Passa da una funzione e non da un confronto diretto per un motivo che
-// TypeScript rende concreto: una `const` inizializzata con un letterale viene
-// **ristretta a quel letterale**, quindi `MODALITA_VENDITE === "aperte"`
-// diventa un errore di compilazione («questi due tipi non si sovrappongono»)
-// invece di una domanda. Il parametro di una funzione non si restringe.
-export const PIANI_A_PAGAMENTO_ATTIVI: boolean = venditeAlPubblico();
+/**
+ * Che cosa dire in un pannello: la modalita' effettiva **e** com'e' stata
+ * ottenuta.
+ *
+ * ⚠️ «Non l'ho impostata» e «l'ho scritta male» si comportano allo stesso modo
+ * — tutte e due `spente` — e sono opposte per chi deve capire perche' la cassa
+ * non si apre. Un pannello che le confonde manda a cercare nel posto sbagliato.
+ */
+export const diagnosiModalitaDa = (grezzo: string | undefined | null) => {
+  const effettiva = leggiModalita(grezzo);
+  const assente = grezzo == null || grezzo.trim() === "";
+  return {
+    effettiva,
+    assente,
+    /** Scritta, ma con un valore che non esiste: si e' chiuso per sicurezza. */
+    ripiegata: !assente && grezzo !== effettiva,
+  };
+};
 
 /**
  * ⛔ **L'Ultra non è acquistabile, e non dipende dalla modalità.**
@@ -329,7 +344,5 @@ export const PIANI_A_PAGAMENTO_ATTIVI: boolean = venditeAlPubblico();
 export const ULTRA_ACQUISTABILE = false;
 
 /** I piani che si possono davvero comprare, in questa modalità. */
-export const pianiVendibili = (
-  modo: ModalitaVendite = MODALITA_VENDITE,
-): readonly Piano[] =>
+export const pianiVendibili = (modo: ModalitaVendite): readonly Piano[] =>
   modo === "spente" ? [] : ULTRA_ACQUISTABILE ? ["pro", "ultra"] : ["pro"];

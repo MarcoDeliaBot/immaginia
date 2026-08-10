@@ -321,6 +321,37 @@ try {
   );
 
 
+  // ═══ ⚠️ SI FALLISCE IN CHIUSURA, E QUI SI MISURA (10/8) ══════════════════
+  // Dal 10/8 la modalita' di vendita e' la variabile d'ambiente
+  // `MODALITA_VENDITE`, letta SOLO dal server. Nei controlli automatici quella
+  // variabile **non e' impostata**: questo blocco e' quindi la prova reale del
+  // caso «variabile mancante», che deve comportarsi come `spente` su tutte e
+  // tre le superfici — pagina prezzi, pagina d'acquisto, cassa.
+  //
+  // ⚠️ Le tre si controllano INSIEME di proposito. Ognuna ha la sua strada per
+  // sapere se si vende (la pagina legge il server, la cassa la guardia, il
+  // paywall un attributo sul `<body>`), e il difetto che conta non e' «una
+  // sbaglia»: e' «una dice si' mentre le altre dicono no».
+  const chiusa = await pg.request.get(`${BASE_URL}/prezzi`, { failOnStatusCode: false });
+  const htmlPrezzi = await chiusa.text();
+  check(
+    /non ancora acquistabile/i.test(htmlPrezzi),
+    "senza la variabile, /prezzi dice che non si compra",
+  );
+  check(
+    /data-vendite="chiuse"/.test(htmlPrezzi),
+    "e il `<body>` porta «chiuse», che e' cio' che legge il paywall",
+  );
+  const ordineChiuso = await pg.request.get(
+    `${BASE_URL}/acquista?piano=pro&periodicita=mensile`,
+    { failOnStatusCode: false },
+  );
+  const htmlOrdine = await ordineChiuso.text();
+  check(
+    /acquista-non-disponibile/.test(htmlOrdine) && !/acquista-riepilogo/.test(htmlOrdine),
+    "e la pagina d'acquisto mostra «non disponibile», non il modulo d'ordine",
+  );
+
   // ═══ ⚠️ LA CASSA NON SI APRE DALLA GRAFICA (10/8) ════════════════════════
   // Il buco chiuso oggi: fino a stamattina `POST /api/subscriptions/checkout`
   // **non guardava l'interruttore del lancio** — lo guardava solo la pagina

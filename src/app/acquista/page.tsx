@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 
 import { auth } from "@/auth";
-import { MODALITA_VENDITE, euroDaCentesimi } from "@/features/prezzi/listino";
+import { euroDaCentesimi } from "@/features/prezzi/listino";
+import { modalitaVendite } from "@/lib/server/modalita-vendite";
 import { venditaConsentitaA } from "@/lib/server/vendite-guardia";
 import { risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import { postiPromo } from "@/lib/server/promo";
@@ -77,7 +78,8 @@ export default async function AcquistaPage({
   // ⚠️ In modalità `collaudo` un anonimo cade qui, ed è giusto: chi non ha un
   // nome non può essere l'amministratore. Chi ce l'ha passa oltre e viene
   // giudicato sotto, sul **ruolo letto dal database**.
-  if (MODALITA_VENDITE === "spente" || !prezzo) {
+  const modo = modalitaVendite();
+  if (modo === "spente" || !prezzo) {
     return <AcquistaClient stato="non-attivo" />;
   }
 
@@ -86,7 +88,7 @@ export default async function AcquistaPage({
   // rifiuterebbe da solo al primo clic.
   const sessione = await auth();
   if (!sessione?.user) {
-    if (MODALITA_VENDITE !== "aperte") {
+    if (modo !== "aperte") {
       // In collaudo non si manda nessuno ad accedere: la cassa non è per lui,
       // e spedirlo alla registrazione sarebbe promettergli un acquisto.
       return <AcquistaClient stato="non-attivo" />;
@@ -100,7 +102,7 @@ export default async function AcquistaPage({
   // `POST /api/subscriptions/checkout`. Scritta due volte, prima o poi le due
   // dicono cose diverse — e la volta che diverge è quella in cui la pagina
   // mostra il modulo e la cassa lo rifiuta, o peggio il contrario.
-  const permesso = await venditaConsentitaA(sessione.user.id, piano);
+  const permesso = await venditaConsentitaA(sessione.user.id, piano, modo);
   if (!permesso.ok) {
     return <AcquistaClient stato="non-attivo" />;
   }

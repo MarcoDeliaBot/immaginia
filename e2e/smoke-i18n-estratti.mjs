@@ -56,6 +56,11 @@ const PAGINE = {
     "/verify-email?token=prova",
   ],
   account: ["/dev/account-preview"],
+  // ⚠️ Gruppo nato il 10/8 con le chiavi `oauth.*` in `en-auth.ts`. La
+  // pagina vera (`/oauth/authorize`) pretende sessione, client registrato e
+  // richiesta firmata: in prova rimanda all'accesso, quindi le sue stringhe
+  // non le guarderebbe nessuno. Si monta dall'anteprima.
+  oauth: ["/dev/consenso-oauth-preview"],
   an: ["/dev/analytics-preview"],
   support: ["/dev/support-preview"],
   rep: ["/dev/reputazione-preview"],

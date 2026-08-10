@@ -36,10 +36,12 @@ import {
   prezziDuplicatiIn,
   risolviPrezzoIn,
 } from "@/features/prezzi/listino-prezzi";
+import { NOMI_VARIABILI_PREZZO } from "@/features/prezzi/listino";
 import {
-  NOMI_VARIABILI_PREZZO,
-  PIANI_A_PAGAMENTO_ATTIVI,
-} from "@/features/prezzi/listino";
+  NOME_VARIABILE_MODALITA,
+  diagnosiModalita,
+  venditeAperteAlPubblico,
+} from "@/lib/server/modalita-vendite";
 import type { FasePro, Periodicita, Piano } from "@/features/prezzi/listino";
 import {
   BACINO_AI_GRATUITO,
@@ -97,6 +99,14 @@ export interface StatoCapacita {
 
 export interface StatoAbbonamenti {
   venditeAccese: boolean;
+  /** La modalita' vera, com'e' stata letta dall'ambiente. */
+  modalita: {
+    effettiva: "spente" | "collaudo" | "aperte";
+    grezzo: string | null;
+    assente: boolean;
+    ripiegata: boolean;
+    variabile: string;
+  };
   perStato: RigaStato[];
   totale: number;
   confermeMancanti: ConfermaMancante[];
@@ -232,7 +242,13 @@ export const statoAbbonamenti = async (): Promise<StatoAbbonamenti> => {
     richiesteAperte(),
   ]);
   return {
-    venditeAccese: PIANI_A_PAGAMENTO_ATTIVI,
+    venditeAccese: venditeAperteAlPubblico(),
+    // ⚠️ La modalita' EFFETTIVA, non quella che qualcuno crede di aver
+    // impostato: e' l'unico posto in cui si vede che una variabile scritta
+    // male e' stata ignorata, e che quindi la cassa e' chiusa **per
+    // ripiego**. Senza, un refuso su Vercel si scoprirebbe dal fatto che
+    // nessuno compra.
+    modalita: { ...diagnosiModalita(), variabile: NOME_VARIABILE_MODALITA },
     perStato: stati,
     totale: stati.reduce((n, r) => n + r.quanti, 0),
     confermeMancanti: mancanti,

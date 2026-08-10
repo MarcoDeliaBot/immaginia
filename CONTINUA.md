@@ -24,6 +24,92 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (diciannovesimo blocco) - l'interruttore esce dal codice, e main torna verde
+
+*(Marco: «non autorizzo ancora l'apertura pubblica finche' `main` e' rosso,
+indipendentemente da chi abbia introdotto gli errori».)*
+
+### 1. Le due suite rosse non erano mie, e una nascondeva un difetto vero
+
+Rosse dal commit `6e318f21` dell'automazione, arrivato subito dopo l'ultimo
+verde. Marco ha chiesto di correggerle comunque.
+
+⚠️ **La prima non era una prova rotta: era una funzione sparita.** Il riquadro
+«Roadmap pubblica» nel dettaglio di un ticket era stato reso condizionale a
+`current.roadmapPublic`, cioe' **visibile solo per i ticket gia' in roadmap**.
+Dentro ci sono le uniche due cose che servono a metterceli — il titolo pubblico
+e il pulsante. Risultato: **nessun ticket poteva piu' essere promosso**, e
+l'unico segnale era `smoke-admin-roadmap` che andava in timeout su un pulsante
+che non nasceva piu'. Il colore distingue i due stati; la presenza no.
+
+**La seconda** era un gruppo di traduzioni senza occhi: le chiavi `oauth.*` sono
+nate in `en-auth.ts` e nessuna pagina le mostrava a una prova, perche' quella
+vera (`/oauth/authorize`) pretende sessione, client registrato e richiesta
+firmata. Adesso c'e' l'anteprima `/dev/consenso-oauth-preview`, come per le
+altre superfici che dipendono da uno stato che in prova non c'e'. Non e' un
+formalismo: senza, una **chiave grezza** su quella schermata la vedrebbe per
+primo l'utente.
+
+### 2. L'interruttore esce dal codice
+
+Era una costante: cambiarla voleva dire un commit, una distribuzione e otto
+minuti, e riportarla indietro altrettanto. Per un collaudo va male in tutti e
+due i versi — si e' tentati di «lasciarla su ancora un po'», ed e' la
+tentazione da togliere di mezzo, non da resistere.
+
+Adesso e' la variabile d'ambiente **`MODALITA_VENDITE`**, letta **solo dal
+server**:
+
+· ⛔ **niente prefisso pubblico.** Con `NEXT_PUBLIC_` finirebbe dentro il
+  pacchetto JavaScript di chiunque apra il sito. Non e' un segreto in senso
+  stretto, ma e' la leva che decide se si incassa, e una leva del genere non si
+  mette in mano al browser nemmeno in sola lettura — perche' il passo dopo,
+  sempre, e' che qualcuno la usi per decidere qualcosa **nel** browser;
+· **si chiude in caso di dubbio.** Manca, e' vuota, ha spazi, e' `Aperte` con la
+  maiuscola, e' `aperte ` con uno spazio in fondo, e' un numero: tutto questo e'
+  `spente`. E non si fa `trim()` ne' `toLowerCase()` prima di confrontare, di
+  proposito — accettare `" Aperte "` vorrebbe dire aprire la cassa su una
+  stringa che nessuno ha scritto con quell'intenzione;
+· **il browser riceve l'esito, non la leva.** Il layout radice scrive
+  `data-vendite="aperte|chiuse"` sul `<body>` e il paywall legge quello, con lo
+  stesso mestiere di `data-auth`. ⚠️ E **parte da «chiuse»**: il primo fotogramma
+  non offre mai un acquisto che potrebbe non esistere.
+
+⚠️ **E il pannello dice la modalita' effettiva**, non quella che uno crede di
+aver impostato. «Non l'ho impostata» e «l'ho scritta male» si comportano allo
+stesso modo — tutte e due `spente` — e sono opposte da correggere: un pannello
+che le confonde manda a cercare nel posto sbagliato, e un refuso su Vercel si
+scoprirebbe dal fatto che nessuno compra.
+
+### 3. Le prove, e due cancelli che non provavano niente
+
+Le nove combinazioni della guardia c'erano gia'; si aggiungono **ventuno valori
+storti** che devono dare tutti `spente`, e per ognuno si verifica che il
+pubblico non compri, che l'elenco dei piani vendibili sia vuoto e che la cassa
+resti chiusa **anche al superuser**.
+
+Piu' tre verifiche in browser sul caso vero: nei controlli automatici quella
+variabile **non e' impostata**, quindi il gruppo di prove e' letteralmente il
+caso «variabile mancante» — e si controlla che `/prezzi` dica «non ancora
+acquistabile», che `/acquista` mostri «non disponibile» invece del modulo, e che
+il `<body>` porti «chiuse». Le tre insieme di proposito: ognuna ha la sua strada
+per sapere se si vende, e il difetto che conta non e' «una sbaglia», e' «una
+dice si' mentre le altre dicono no».
+
+⚠️ Collaudando i cancelli nuovi ne sono usciti **due vuoti**, tutti e due della
+stessa famiglia — guardavano che un nome **comparisse**, non che venisse usato:
+· quello sulle pagine pubbliche restava verde sostituendo la chiamata con una
+  costante scritta a mano, perche' la riga dell'`import` gli bastava;
+· e ne era gia' uscito uno identico ieri su `ruoloDiUtente`.
+Adesso guardano la chiamata.
+
+⚠️ E due prove vecchie sono state riscritte invece che aggiustate:
+`tests/listino.test.ts` pretendeva `PIANI_A_PAGAMENTO_ATTIVI === false`, cioe'
+una costante che non deve piu' esistere: adesso pretende **che non torni**, e
+che la lettura chiuda in caso di dubbio. E la prova dei dati strutturati aveva
+un `if` sulla costante, quindi provava **un ramo solo** — quello attivo quel
+giorno: adesso li prova tutti e due, sempre.
+
 ## 10 agosto 2026 (diciottesimo blocco) - la seconda meta' dei prezzi usa una sola colonna
 
 La prima correzione del blocco **Codici sconto e passaparola** aveva risolto lo

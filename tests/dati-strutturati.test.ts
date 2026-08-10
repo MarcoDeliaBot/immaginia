@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { PIANI_A_PAGAMENTO_ATTIVI } from "../src/features/prezzi/prezzi";
 import { datiStrutturatiHome } from "../src/lib/dati-strutturati";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -53,14 +52,25 @@ test("la ricerca dichiarata punta a una ricerca che ESISTE", () => {
   assert.match(azione.target.urlTemplate, /\/gallery\?q=\{search_term_string\}$/);
 });
 
-test("il prezzo si DERIVA dai piani, non e' scritto a mano", () => {
-  const offerta = nodo(datiStrutturatiHome("it_it", "it-IT"), "SoftwareApplication")
-    .offers as { price?: string };
-  if (PIANI_A_PAGAMENTO_ATTIVI) {
-    // Il giorno che si accendono, dichiarare «gratis» sarebbe una bugia viva
-    // su una pagina indicizzata: qui il prezzo sparisce invece di mentire.
-    assert.equal(offerta.price, undefined, "coi piani attivi non si dichiara 0");
-  } else {
-    assert.equal(offerta.price, "0", "in beta e' gratis, e va detto");
-  }
+test("il prezzo si DERIVA dallo stato delle vendite, non e' scritto a mano", () => {
+  // ⚠️ Dal 10/8 lo stato delle vendite e' una variabile **solo-server**, quindi
+  // non si puo' importare qui: arriva come argomento. Meglio cosi' — prima
+  // questa prova aveva un `if` sulla costante, cioe' provava **un ramo solo**,
+  // quello attivo quel giorno. Adesso li prova tutti e due, sempre.
+  const prezzoCon = (aperte: boolean) =>
+    (nodo(datiStrutturatiHome("it_it", "it-IT", aperte), "SoftwareApplication")
+      .offers as { price?: string }).price;
+
+  // A vendite chiuse il prodotto e' gratis, e va detto.
+  assert.equal(prezzoCon(false), "0", "in beta e' gratis, e va detto");
+  // Il giorno che si aprono, dichiarare «gratis» sarebbe una bugia viva su una
+  // pagina indicizzata: il prezzo sparisce invece di mentire.
+  assert.equal(prezzoCon(true), undefined, "a vendite aperte non si dichiara 0");
+  // ⚠️ E il valore predefinito e' quello CHIUSO: se un chiamante si dimentica
+  // di passarlo, si dichiara gratis — che e' vero finche' non si vende.
+  assert.equal(
+    (nodo(datiStrutturatiHome("it_it", "it-IT"), "SoftwareApplication").offers as { price?: string })
+      .price,
+    "0",
+  );
 });
