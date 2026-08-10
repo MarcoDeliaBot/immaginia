@@ -465,7 +465,7 @@ export const uk: Record<TranslationKey, string> = {
   "pro.feature.templates": "Шаблони лише для передплатників",
   "pro.cta": "Перейти на Pro зараз",
   "pro.manage": "Керувати підпискою",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Ласкаво просимо до {piano}! 🎉",
   "pro.canceled": "Оплату скасовано",
 
   // ── Сповіщення / помилки ──
@@ -728,7 +728,7 @@ export const uk: Record<TranslationKey, string> = {
   // ── Pro (додатково) ──
   "pro.feature.projects": "До 5 Brand Kit замість одного",
   "pro.canceled.desc": "Ми не змогли обробити твій платіж",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Твоя підписка {piano} активна.",
 
   // ── Автентифікація (додатково) ──
   "auth.continueWith": "Продовжити через {provider}",
@@ -2276,14 +2276,14 @@ export const uk: Record<TranslationKey, string> = {
   "auth.valore.uno": "Повний редактор, без обмежень на проєкти",
   "auth.valore.due": "500 МБ місця для твоїх проєктів",
   "auth.valore.tre": "Усі шаблони й усі шрифти, без водяного знака під час експорту",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Технічні значки",
+  "elements.tec.desc": "Схеми та мережеві діаграми: торкнись слова, щоб відкрити бібліотеку.",
+  "elements.tec.server": "Сервер",
+  "elements.tec.database": "База даних",
+  "elements.tec.cloud": "Хмара",
+  "elements.tec.rete": "Мережа",
+  "elements.tec.router": "Маршрутизатор",
+  "elements.tec.dispositivi": "Пристрої",
+  "elements.tec.sicurezza": "Безпека",
+  "shapes.library.count.parziale": "перші {n} з {tot} — натисни, щоб додати",
 };

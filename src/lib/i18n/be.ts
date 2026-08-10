@@ -465,7 +465,7 @@ export const be: Record<TranslationKey, string> = {
   "pro.feature.templates": "Шаблоны толькі для падпісчыкаў",
   "pro.cta": "Перайсці на Pro зараз",
   "pro.manage": "Кіраваць падпіскай",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Вітаем у {piano}! 🎉",
   "pro.canceled": "Аплата скасавана",
 
   // ── Апавяшчэнні / памылкі ──
@@ -728,7 +728,7 @@ export const be: Record<TranslationKey, string> = {
   // ── Pro (дадаткова) ──
   "pro.feature.projects": "Да 5 Brand Kit замест аднаго",
   "pro.canceled.desc": "Мы не змаглі апрацаваць тваю аплату",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Твая падпіска {piano} актыўная.",
 
   // ── Аўтэнтыфікацыя (дадаткова) ──
   "auth.continueWith": "Працягнуць з {provider}",
@@ -2276,14 +2276,14 @@ export const be: Record<TranslationKey, string> = {
   "auth.valore.uno": "Поўны рэдактар, без абмежаванняў на праекты",
   "auth.valore.due": "500 МБ месца для тваіх праектаў",
   "auth.valore.tre": "Усе шаблоны і ўсе шрыфты, без вадзянога знака пры экспарце",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Тэхнічныя значкі",
+  "elements.tec.desc": "Дыяграмы і схемы сеткі: націсні слова, каб адкрыць бібліятэку.",
+  "elements.tec.server": "Сервер",
+  "elements.tec.database": "База даных",
+  "elements.tec.cloud": "Воблака",
+  "elements.tec.rete": "Сетка",
+  "elements.tec.router": "Маршрутызатар",
+  "elements.tec.dispositivi": "Прылады",
+  "elements.tec.sicurezza": "Бяспека",
+  "shapes.library.count.parziale": "першыя {n} з {tot} — націсні, каб дадаць",
 };

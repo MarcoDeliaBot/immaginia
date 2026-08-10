@@ -465,7 +465,7 @@ export const eu: Record<TranslationKey, string> = {
   "pro.feature.templates": "Harpidedunentzako txantiloiak baino ez",
   "pro.cta": "Hobetu orain",
   "pro.manage": "Kudeatu harpidetza",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Ongi etorri {piano} planera! 🎉",
   "pro.canceled": "Ordainketa bertan behera utzi da",
 
   // ── Toast / erroreak ──
@@ -728,7 +728,7 @@ export const eu: Record<TranslationKey, string> = {
   // ── Pro (gehigarria) ──
   "pro.feature.projects": "5 Brand Kit arte, bakarraren ordez",
   "pro.canceled.desc": "Ezin izan dugu zure ordainketa prozesatu",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Zure {piano} harpidetza aktibo dago.",
 
   // ── Autentifikazioa (gehigarria) ──
   "auth.continueWith": "Jarraitu {provider}(r)ekin",
@@ -2276,14 +2276,14 @@ export const eu: Record<TranslationKey, string> = {
   "auth.valore.uno": "Editore osoa, proiektu mugarik gabe",
   "auth.valore.due": "500 MB toki zure proiektuentzat",
   "auth.valore.tre": "Txantiloi guztiak eta letra-tipo guztiak, esportatzean ur-markarik gabe",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Ikono teknikoak",
+  "elements.tec.desc": "Diagramak eta sare-eskemak: ukitu hitz bat liburutegia irekitzeko.",
+  "elements.tec.server": "Zerbitzaria",
+  "elements.tec.database": "Datu-basea",
+  "elements.tec.cloud": "Hodeia",
+  "elements.tec.rete": "Sarea",
+  "elements.tec.router": "Bideratzailea",
+  "elements.tec.dispositivi": "Gailuak",
+  "elements.tec.sicurezza": "Segurtasuna",
+  "shapes.library.count.parziale": "lehen {n} / {tot} — egin klik gehitzeko",
 };

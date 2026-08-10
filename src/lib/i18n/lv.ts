@@ -465,7 +465,7 @@ export const lv: Record<TranslationKey, string> = {
   "pro.feature.templates": "Veidnes tikai abonentiem",
   "pro.cta": "Jaunināt tagad",
   "pro.manage": "Pārvaldīt abonementu",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Laipni lūdzam {piano}! 🎉",
   "pro.canceled": "Norēķins atcelts",
 
   // ── Paziņojumi / kļūdas ──
@@ -728,7 +728,7 @@ export const lv: Record<TranslationKey, string> = {
   // ── Pro (papildu) ──
   "pro.feature.projects": "Līdz 5 Brand Kit viena vietā",
   "pro.canceled.desc": "Neizdevās apstrādāt tavu maksājumu",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Tavs {piano} abonements ir aktīvs.",
 
   // ── Autentifikācija (papildu) ──
   "auth.continueWith": "Turpināt ar {provider}",
@@ -2276,14 +2276,14 @@ export const lv: Record<TranslationKey, string> = {
   "auth.valore.uno": "Pilns redaktors, bez projektu skaita ierobežojuma",
   "auth.valore.due": "500 MB vietas taviem projektiem",
   "auth.valore.tre": "Visas veidnes un visi fonti, bez ūdenszīmes eksportējot",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Tehniskās ikonas",
+  "elements.tec.desc": "Diagrammas un tīkla shēmas: pieskaries vārdam, lai atvērtu bibliotēku.",
+  "elements.tec.server": "Serveris",
+  "elements.tec.database": "Datubāze",
+  "elements.tec.cloud": "Mākonis",
+  "elements.tec.rete": "Tīkls",
+  "elements.tec.router": "Maršrutētājs",
+  "elements.tec.dispositivi": "Ierīces",
+  "elements.tec.sicurezza": "Drošība",
+  "shapes.library.count.parziale": "pirmās {n} no {tot} — noklikšķini, lai pievienotu",
 };

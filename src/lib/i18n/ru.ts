@@ -462,7 +462,7 @@ export const ru: Record<TranslationKey, string> = {
   "pro.feature.templates": "Шаблоны только для подписчиков",
   "pro.cta": "Перейти на Pro",
   "pro.manage": "Управление подпиской",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Добро пожаловать в {piano}! 🎉",
   "pro.canceled": "Оплата отменена",
 
   // ── Уведомления / ошибки ──
@@ -725,7 +725,7 @@ export const ru: Record<TranslationKey, string> = {
   // ── Pro (дополнительно) ──
   "pro.feature.projects": "До 5 Brand Kit вместо одного",
   "pro.canceled.desc": "Не удалось обработать твой платёж",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Твоя подписка {piano} активна.",
 
   // ── Авторизация (дополнительно) ──
   "auth.continueWith": "Продолжить с {provider}",
@@ -2273,14 +2273,14 @@ export const ru: Record<TranslationKey, string> = {
   "auth.valore.uno": "Полный редактор, без ограничения на проекты",
   "auth.valore.due": "500 МБ места для твоих проектов",
   "auth.valore.tre": "Все шаблоны и все шрифты, без водяного знака при экспорте",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Технические значки",
+  "elements.tec.desc": "Схемы и сетевые диаграммы: коснись слова, чтобы открыть библиотеку.",
+  "elements.tec.server": "Сервер",
+  "elements.tec.database": "База данных",
+  "elements.tec.cloud": "Облако",
+  "elements.tec.rete": "Сеть",
+  "elements.tec.router": "Маршрутизатор",
+  "elements.tec.dispositivi": "Устройства",
+  "elements.tec.sicurezza": "Безопасность",
+  "shapes.library.count.parziale": "первые {n} из {tot} — нажми, чтобы добавить",
 };

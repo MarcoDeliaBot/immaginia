@@ -465,7 +465,7 @@ export const sl: Record<TranslationKey, string> = {
   "pro.feature.templates": "Predloge samo za naročnike",
   "pro.cta": "Nadgradi zdaj",
   "pro.manage": "Upravljaj naročnino",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Dobrodošel v {piano}! 🎉",
   "pro.canceled": "Nakup preklican",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const sl: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Do 5 Brand Kitov namesto enega",
   "pro.canceled.desc": "Tvojega plačila nismo mogli obdelati",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Tvoja naročnina {piano} je aktivna.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Nadaljuj z {provider}",
@@ -2276,14 +2276,14 @@ export const sl: Record<TranslationKey, string> = {
   "auth.valore.uno": "Celoten urejevalnik, brez omejitve projektov",
   "auth.valore.due": "500 MB prostora za tvoje projekte",
   "auth.valore.tre": "Vse predloge in vse pisave, brez vodnega žiga pri izvozu",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Tehnične ikone",
+  "elements.tec.desc": "Diagrami in omrežne sheme: dotakni se besede, da odpreš knjižnico.",
+  "elements.tec.server": "Strežnik",
+  "elements.tec.database": "Podatkovna zbirka",
+  "elements.tec.cloud": "Oblak",
+  "elements.tec.rete": "Omrežje",
+  "elements.tec.router": "Usmerjevalnik",
+  "elements.tec.dispositivi": "Naprave",
+  "elements.tec.sicurezza": "Varnost",
+  "shapes.library.count.parziale": "prvih {n} od {tot} — klikni za dodajanje",
 };

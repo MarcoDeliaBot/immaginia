@@ -465,7 +465,7 @@ export const is: Record<TranslationKey, string> = {
   "pro.feature.templates": "Sniðmát aðeins fyrir áskrifendur",
   "pro.cta": "Uppfæra núna",
   "pro.manage": "Stjórna áskrift",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Velkomin í {piano}! 🎉",
   "pro.canceled": "Hætt við kaup",
 
   // ── Tilkynningar / villur ──
@@ -728,7 +728,7 @@ export const is: Record<TranslationKey, string> = {
   // ── Pro (auka) ──
   "pro.feature.projects": "Allt að 5 Brand Kit í stað eins",
   "pro.canceled.desc": "Við gátum ekki unnið úr greiðslunni þinni",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "{piano}-áskriftin þín er virk.",
 
   // ── Auðkenning (auka) ──
   "auth.continueWith": "Halda áfram með {provider}",
@@ -2276,14 +2276,14 @@ export const is: Record<TranslationKey, string> = {
   "auth.valore.uno": "Allur ritillinn, án takmarkana á verkefnum",
   "auth.valore.due": "500 MB pláss fyrir verkefnin þín",
   "auth.valore.tre": "Öll sniðmát og öll letur, án vatnsmerkis við útflutning",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Tæknitákn",
+  "elements.tec.desc": "Skýringarmyndir og netteikningar: pikkaðu á orð til að opna safnið.",
+  "elements.tec.server": "Netþjónn",
+  "elements.tec.database": "Gagnagrunnur",
+  "elements.tec.cloud": "Ský",
+  "elements.tec.rete": "Net",
+  "elements.tec.router": "Beinir",
+  "elements.tec.dispositivi": "Tæki",
+  "elements.tec.sicurezza": "Öryggi",
+  "shapes.library.count.parziale": "fyrstu {n} af {tot} — smelltu til að bæta við",
 };

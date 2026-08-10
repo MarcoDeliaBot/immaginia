@@ -465,7 +465,7 @@ export const no: Record<TranslationKey, string> = {
   "pro.feature.templates": "Maler bare for abonnenter",
   "pro.cta": "Oppgrader nå",
   "pro.manage": "Administrer abonnement",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Velkommen til {piano}! 🎉",
   "pro.canceled": "Betaling avbrutt",
 
   // ── Varsler / feil ──
@@ -728,7 +728,7 @@ export const no: Record<TranslationKey, string> = {
   // ── Pro (ekstra) ──
   "pro.feature.projects": "Opptil 5 Brand Kit i stedet for ett",
   "pro.canceled.desc": "Vi kunne ikke behandle betalingen din",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "{piano}-abonnementet ditt er aktivt.",
 
   // ── Innlogging (ekstra) ──
   "auth.continueWith": "Fortsett med {provider}",
@@ -2276,14 +2276,14 @@ export const no: Record<TranslationKey, string> = {
   "auth.valore.uno": "Hele editoren, uten grense for antall prosjekter",
   "auth.valore.due": "500 MB plass til prosjektene dine",
   "auth.valore.tre": "Alle maler og alle skrifter, uten vannmerke ved eksport",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
+  "elements.tecniche": "Tekniske ikoner",
+  "elements.tec.desc": "Diagrammer og nettverksskjemaer: trykk på et ord for å åpne biblioteket.",
   "elements.tec.server": "Server",
   "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.cloud": "Sky",
+  "elements.tec.rete": "Nettverk",
+  "elements.tec.router": "Ruter",
+  "elements.tec.dispositivi": "Enheter",
+  "elements.tec.sicurezza": "Sikkerhet",
+  "shapes.library.count.parziale": "de første {n} av {tot} — klikk for å legge til",
 };

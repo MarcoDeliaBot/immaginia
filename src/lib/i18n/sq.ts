@@ -462,7 +462,7 @@ export const sq: Record<TranslationKey, string> = {
   "pro.feature.templates": "Shabllone vetëm për abonentët",
   "pro.cta": "Kalo në Pro tani",
   "pro.manage": "Menaxho abonimin",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Mirë se erdhe në {piano}! 🎉",
   "pro.canceled": "Pagesa u anulua",
 
   // ── Toasts / gabime ──
@@ -725,7 +725,7 @@ export const sq: Record<TranslationKey, string> = {
   // ── Pro (ekstra) ──
   "pro.feature.projects": "Deri në 5 Brand Kit në vend të një",
   "pro.canceled.desc": "Nuk mundëm ta përpunojmë pagesën tënde",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Abonimi yt {piano} është aktiv.",
 
   // ── Auth (ekstra) ──
   "auth.continueWith": "Vazhdo me {provider}",
@@ -2273,14 +2273,14 @@ export const sq: Record<TranslationKey, string> = {
   "auth.valore.uno": "Redaktori i plotë, pa kufi projektesh",
   "auth.valore.due": "500 MB hapësirë për projektet e tua",
   "auth.valore.tre": "Të gjitha shabllonet dhe të gjitha shkronjat, pa vulë uji në eksport",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
+  "elements.tecniche": "Ikona teknike",
+  "elements.tec.desc": "Diagrame dhe skema rrjeti: prek një fjalë për të hapur bibliotekën.",
   "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.database": "Bazë të dhënash",
+  "elements.tec.cloud": "Re",
+  "elements.tec.rete": "Rrjet",
+  "elements.tec.router": "Ruter",
+  "elements.tec.dispositivi": "Pajisje",
+  "elements.tec.sicurezza": "Siguri",
+  "shapes.library.count.parziale": "{n} të parat nga {tot} — kliko për të shtuar",
 };

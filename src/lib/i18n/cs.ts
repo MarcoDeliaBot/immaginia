@@ -465,7 +465,7 @@ export const cs: Record<TranslationKey, string> = {
   "pro.feature.templates": "Šablony jen pro předplatitele",
   "pro.cta": "Přejít na Pro teď",
   "pro.manage": "Spravovat předplatné",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Vítej v {piano}! 🎉",
   "pro.canceled": "Platba zrušena",
 
   // ── Oznámení / chyby ──
@@ -728,7 +728,7 @@ export const cs: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Až 5 Brand Kitů místo jednoho",
   "pro.canceled.desc": "Tvoji platbu se nepodařilo zpracovat",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Tvoje předplatné {piano} je aktivní.",
 
   // ── Přihlášení (extra) ──
   "auth.continueWith": "Pokračovat s {provider}",
@@ -2276,14 +2276,14 @@ export const cs: Record<TranslationKey, string> = {
   "auth.valore.uno": "Kompletní editor, bez omezení počtu projektů",
   "auth.valore.due": "500 MB místa pro tvoje projekty",
   "auth.valore.tre": "Všechny šablony a všechna písma, bez vodoznaku při exportu",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
+  "elements.tecniche": "Technické ikony",
+  "elements.tec.desc": "Diagramy a síťová schémata: klepni na slovo a otevře se knihovna.",
   "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
+  "elements.tec.database": "Databáze",
   "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
+  "elements.tec.rete": "Síť",
   "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.dispositivi": "Zařízení",
+  "elements.tec.sicurezza": "Zabezpečení",
+  "shapes.library.count.parziale": "prvních {n} z {tot} — kliknutím přidáš",
 };

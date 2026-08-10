@@ -465,7 +465,7 @@ export const el: Record<TranslationKey, string> = {
   "pro.feature.templates": "Πρότυπα μόνο για συνδρομητές",
   "pro.cta": "Αναβάθμιση τώρα",
   "pro.manage": "Διαχείριση συνδρομής",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Καλώς ήρθες στο {piano}! 🎉",
   "pro.canceled": "Η ολοκλήρωση αγοράς ακυρώθηκε",
 
   // ── Ειδοποιήσεις / σφάλματα ──
@@ -728,7 +728,7 @@ export const el: Record<TranslationKey, string> = {
   // ── Pro (επιπλέον) ──
   "pro.feature.projects": "Έως 5 Brand Kit αντί για ένα",
   "pro.canceled.desc": "Δεν ήταν δυνατή η επεξεργασία της πληρωμής σου",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Η συνδρομή σου {piano} είναι ενεργή.",
 
   // ── Έλεγχος ταυτότητας (επιπλέον) ──
   "auth.continueWith": "Συνέχεια με {provider}",
@@ -2276,14 +2276,14 @@ export const el: Record<TranslationKey, string> = {
   "auth.valore.uno": "Ο πλήρης επεξεργαστής, χωρίς όριο στα έργα",
   "auth.valore.due": "500 MB χώρου για τα έργα σου",
   "auth.valore.tre": "Όλα τα πρότυπα και όλες οι γραμματοσειρές, χωρίς υδατογράφημα στην εξαγωγή",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Τεχνικά εικονίδια",
+  "elements.tec.desc": "Διαγράμματα και σχέδια δικτύου: πάτα μια λέξη για να ανοίξει η βιβλιοθήκη.",
+  "elements.tec.server": "Διακομιστής",
+  "elements.tec.database": "Βάση δεδομένων",
+  "elements.tec.cloud": "Σύννεφο",
+  "elements.tec.rete": "Δίκτυο",
+  "elements.tec.router": "Δρομολογητής",
+  "elements.tec.dispositivi": "Συσκευές",
+  "elements.tec.sicurezza": "Ασφάλεια",
+  "shapes.library.count.parziale": "τα πρώτα {n} από {tot} — κάνε κλικ για προσθήκη",
 };

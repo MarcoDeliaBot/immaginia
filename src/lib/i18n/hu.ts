@@ -465,7 +465,7 @@ export const hu: Record<TranslationKey, string> = {
   "pro.feature.templates": "Csak előfizetőknek szánt sablonok",
   "pro.cta": "Válts most",
   "pro.manage": "Előfizetés kezelése",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Üdv a {piano} csomagban! 🎉",
   "pro.canceled": "A fizetés megszakítva",
 
   // ── Értesítések / hibák ──
@@ -728,7 +728,7 @@ export const hu: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Egy helyett akár 5 Brand Kit",
   "pro.canceled.desc": "Nem sikerült feldolgozni a fizetésedet",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "A {piano} előfizetésed aktív.",
 
   // ── Hitelesítés (extra) ──
   "auth.continueWith": "Folytatás ezzel: {provider}",
@@ -2276,14 +2276,14 @@ export const hu: Record<TranslationKey, string> = {
   "auth.valore.uno": "A teljes szerkesztő, projektkorlát nélkül",
   "auth.valore.due": "500 MB hely a projektjeidnek",
   "auth.valore.tre": "Minden sablon és minden betűtípus, vízjel nélküli exporttal",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
+  "elements.tecniche": "Műszaki ikonok",
+  "elements.tec.desc": "Diagramok és hálózati rajzok: koppints egy szóra a könyvtár megnyitásához.",
+  "elements.tec.server": "Kiszolgáló",
+  "elements.tec.database": "Adatbázis",
+  "elements.tec.cloud": "Felhő",
+  "elements.tec.rete": "Hálózat",
   "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.dispositivi": "Eszközök",
+  "elements.tec.sicurezza": "Biztonság",
+  "shapes.library.count.parziale": "az első {n} / {tot} — kattints a hozzáadáshoz",
 };

@@ -465,7 +465,7 @@ export const fi: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mallit vain tilaajille",
   "pro.cta": "Päivitä nyt",
   "pro.manage": "Hallitse tilausta",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Tervetuloa {piano}! 🎉",
   "pro.canceled": "Maksu peruutettu",
 
   // ── Ilmoitukset / virheet ──
@@ -728,7 +728,7 @@ export const fi: Record<TranslationKey, string> = {
   // ── Pro (lisä) ──
   "pro.feature.projects": "Jopa 5 Brand Kitiä yhden sijaan",
   "pro.canceled.desc": "Maksuasi ei voitu käsitellä",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "{piano}-tilauksesi on aktiivinen.",
 
   // ── Kirjautuminen (lisä) ──
   "auth.continueWith": "Jatka palvelulla {provider}",
@@ -2276,14 +2276,14 @@ export const fi: Record<TranslationKey, string> = {
   "auth.valore.uno": "Koko editori, ilman projektirajoja",
   "auth.valore.due": "500 Mt tilaa projekteillesi",
   "auth.valore.tre": "Kaikki mallit ja kaikki fontit, ilman vesileimaa viennissä",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Tekniset kuvakkeet",
+  "elements.tec.desc": "Kaaviot ja verkkokuvat: napauta sanaa avataksesi kirjaston.",
+  "elements.tec.server": "Palvelin",
+  "elements.tec.database": "Tietokanta",
+  "elements.tec.cloud": "Pilvi",
+  "elements.tec.rete": "Verkko",
+  "elements.tec.router": "Reititin",
+  "elements.tec.dispositivi": "Laitteet",
+  "elements.tec.sicurezza": "Tietoturva",
+  "shapes.library.count.parziale": "ensimmäiset {n} / {tot} — lisää napsauttamalla",
 };

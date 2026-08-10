@@ -465,7 +465,7 @@ export const pl: Record<TranslationKey, string> = {
   "pro.feature.templates": "Szablony tylko dla abonentów",
   "pro.cta": "Przejdź na Pro teraz",
   "pro.manage": "Zarządzaj subskrypcją",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Witaj w {piano}! 🎉",
   "pro.canceled": "Anulowano płatność",
 
   // ── Powiadomienia / błędy ──
@@ -728,7 +728,7 @@ export const pl: Record<TranslationKey, string> = {
   // ── Pro (dodatkowe) ──
   "pro.feature.projects": "Do 5 zestawów Brand Kit zamiast jednego",
   "pro.canceled.desc": "Nie udało się przetworzyć Twojej płatności",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Twoja subskrypcja {piano} jest aktywna.",
 
   // ── Uwierzytelnianie (dodatkowe) ──
   "auth.continueWith": "Kontynuuj z {provider}",
@@ -2276,14 +2276,14 @@ export const pl: Record<TranslationKey, string> = {
   "auth.valore.uno": "Pełny edytor, bez limitu projektów",
   "auth.valore.due": "500 MB miejsca na twoje projekty",
   "auth.valore.tre": "Wszystkie szablony i wszystkie czcionki, bez znaku wodnego przy eksporcie",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
+  "elements.tecniche": "Ikony techniczne",
+  "elements.tec.desc": "Diagramy i schematy sieci: dotknij słowa, aby otworzyć bibliotekę.",
+  "elements.tec.server": "Serwer",
+  "elements.tec.database": "Baza danych",
+  "elements.tec.cloud": "Chmura",
+  "elements.tec.rete": "Sieć",
   "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.dispositivi": "Urządzenia",
+  "elements.tec.sicurezza": "Bezpieczeństwo",
+  "shapes.library.count.parziale": "pierwsze {n} z {tot} — kliknij, aby dodać",
 };

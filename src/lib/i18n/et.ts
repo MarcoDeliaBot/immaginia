@@ -465,7 +465,7 @@ export const et: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mallid ainult tellijatele",
   "pro.cta": "Uuenda kohe",
   "pro.manage": "Halda tellimust",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Tere tulemast {piano} juurde! 🎉",
   "pro.canceled": "Ost tühistatud",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const et: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Kuni 5 Brand Kiti ühe asemel",
   "pro.canceled.desc": "Me ei saanud sinu makset töödelda",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Sinu {piano} tellimus on aktiivne.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Jätka teenusega {provider}",
@@ -2276,14 +2276,14 @@ export const et: Record<TranslationKey, string> = {
   "auth.valore.uno": "Täielik redaktor, ilma projektide piiranguta",
   "auth.valore.due": "500 MB ruumi sinu projektide jaoks",
   "auth.valore.tre": "Kõik mallid ja kõik kirjatüübid, eksportimisel ilma vesimärgita",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
+  "elements.tecniche": "Tehnilised ikoonid",
+  "elements.tec.desc": "Diagrammid ja võrguskeemid: puuduta sõna, et avada teek.",
   "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.database": "Andmebaas",
+  "elements.tec.cloud": "Pilv",
+  "elements.tec.rete": "Võrk",
+  "elements.tec.router": "Ruuter",
+  "elements.tec.dispositivi": "Seadmed",
+  "elements.tec.sicurezza": "Turvalisus",
+  "shapes.library.count.parziale": "esimesed {n} / {tot} — klõpsa lisamiseks",
 };

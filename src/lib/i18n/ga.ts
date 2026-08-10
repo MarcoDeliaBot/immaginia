@@ -465,7 +465,7 @@ export const ga: Record<TranslationKey, string> = {
   "pro.feature.templates": "Teimpléid do shíntiúsóirí amháin",
   "pro.cta": "Uasghrádaigh anois",
   "pro.manage": "Bainistigh an síntiús",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Fáilte go {piano}! 🎉",
   "pro.canceled": "Cuireadh an t-íoc ar ceal",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const ga: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Suas le 5 Brand Kit in ionad ceann amháin",
   "pro.canceled.desc": "Níorbh fhéidir linn d'íocaíocht a phróiseáil",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Tá do shíntiús {piano} gníomhach.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Lean ar aghaidh le {provider}",
@@ -2276,14 +2276,14 @@ export const ga: Record<TranslationKey, string> = {
   "auth.valore.uno": "An t-eagarthóir iomlán, gan teorainn le tionscadail",
   "auth.valore.due": "500 MB spáis do do thionscadail",
   "auth.valore.tre": "Gach teimpléad agus gach cló, gan comhartha uisce ar an easpórtáil",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Deilbhíní teicniúla",
+  "elements.tec.desc": "Léaráidí agus scéimeanna líonra: tapáil focal chun an leabharlann a oscailt.",
+  "elements.tec.server": "Freastalaí",
+  "elements.tec.database": "Bunachar sonraí",
+  "elements.tec.cloud": "Néal",
+  "elements.tec.rete": "Líonra",
+  "elements.tec.router": "Ródaire",
+  "elements.tec.dispositivi": "Gléasanna",
+  "elements.tec.sicurezza": "Slándáil",
+  "shapes.library.count.parziale": "an chéad {n} as {tot} — cliceáil chun cur leis",
 };

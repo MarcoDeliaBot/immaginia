@@ -465,7 +465,7 @@ export const sv: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mallar bara för prenumeranter",
   "pro.cta": "Uppgradera nu",
   "pro.manage": "Hantera prenumeration",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Välkommen till {piano}! 🎉",
   "pro.canceled": "Betalning avbruten",
 
   // ── Toasts / fel ──
@@ -728,7 +728,7 @@ export const sv: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Upp till 5 Brand Kit i stället för ett",
   "pro.canceled.desc": "Vi kunde inte behandla din betalning",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Din {piano}-prenumeration är aktiv.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Fortsätt med {provider}",
@@ -2276,14 +2276,14 @@ export const sv: Record<TranslationKey, string> = {
   "auth.valore.uno": "Hela redigeraren, utan gräns för antal projekt",
   "auth.valore.due": "500 MB utrymme för dina projekt",
   "auth.valore.tre": "Alla mallar och alla typsnitt, utan vattenstämpel vid export",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
+  "elements.tecniche": "Tekniska ikoner",
+  "elements.tec.desc": "Diagram och nätverksscheman: tryck på ett ord för att öppna biblioteket.",
   "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
+  "elements.tec.database": "Databas",
+  "elements.tec.cloud": "Moln",
+  "elements.tec.rete": "Nätverk",
   "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.dispositivi": "Enheter",
+  "elements.tec.sicurezza": "Säkerhet",
+  "shapes.library.count.parziale": "de första {n} av {tot} — klicka för att lägga till",
 };

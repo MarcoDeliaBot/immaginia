@@ -465,7 +465,7 @@ export const bg: Record<TranslationKey, string> = {
   "pro.feature.templates": "Шаблони само за абонати",
   "pro.cta": "Надгради сега",
   "pro.manage": "Управление на абонамента",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Добре дошъл в {piano}! 🎉",
   "pro.canceled": "Плащането е отменено",
 
   // ── Известия / грешки ──
@@ -728,7 +728,7 @@ export const bg: Record<TranslationKey, string> = {
   // ── Pro (допълнителни) ──
   "pro.feature.projects": "До 5 Brand Kit вместо един",
   "pro.canceled.desc": "Не успяхме да обработим плащането ти",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Твоят абонамент {piano} е активен.",
 
   // ── Удостоверяване (допълнителни) ──
   "auth.continueWith": "Продължи с {provider}",
@@ -2276,14 +2276,14 @@ export const bg: Record<TranslationKey, string> = {
   "auth.valore.uno": "Пълният редактор, без ограничение за броя проекти",
   "auth.valore.due": "500 МБ място за твоите проекти",
   "auth.valore.tre": "Всички шаблони и всички шрифтове, без воден знак при експорта",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Технически икони",
+  "elements.tec.desc": "Диаграми и мрежови схеми: докосни дума, за да отвориш библиотеката.",
+  "elements.tec.server": "Сървър",
+  "elements.tec.database": "База данни",
+  "elements.tec.cloud": "Облак",
+  "elements.tec.rete": "Мрежа",
+  "elements.tec.router": "Рутер",
+  "elements.tec.dispositivi": "Устройства",
+  "elements.tec.sicurezza": "Сигурност",
+  "shapes.library.count.parziale": "първите {n} от {tot} — щракни, за да добавиш",
 };

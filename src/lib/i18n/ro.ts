@@ -465,7 +465,7 @@ export const ro: Record<TranslationKey, string> = {
   "pro.feature.templates": "Șabloane rezervate abonaților",
   "pro.cta": "Treci la Pro acum",
   "pro.manage": "Gestionează abonamentul",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Bine ai venit în {piano}! 🎉",
   "pro.canceled": "Plată anulată",
 
   // ── Toasts / erori ──
@@ -728,7 +728,7 @@ export const ro: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Până la 5 Brand Kituri în loc de unul",
   "pro.canceled.desc": "Nu am putut procesa plata ta",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Abonamentul tău {piano} este activ.",
 
   // ── Autentificare (extra) ──
   "auth.continueWith": "Continuă cu {provider}",
@@ -2276,14 +2276,14 @@ export const ro: Record<TranslationKey, string> = {
   "auth.valore.uno": "Editorul complet, fără limită de proiecte",
   "auth.valore.due": "500 MB de spațiu pentru proiectele tale",
   "auth.valore.tre": "Toate șabloanele și toate fonturile, fără filigran la export",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
+  "elements.tecniche": "Pictograme tehnice",
+  "elements.tec.desc": "Diagrame și scheme de rețea: atinge un cuvânt ca să deschizi biblioteca.",
   "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
+  "elements.tec.database": "Bază de date",
+  "elements.tec.cloud": "Nor",
+  "elements.tec.rete": "Rețea",
   "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.dispositivi": "Dispozitive",
+  "elements.tec.sicurezza": "Securitate",
+  "shapes.library.count.parziale": "primele {n} din {tot} — dă clic pentru a adăuga",
 };

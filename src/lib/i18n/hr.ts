@@ -465,7 +465,7 @@ export const hr: Record<TranslationKey, string> = {
   "pro.feature.templates": "Predlošci samo za pretplatnike",
   "pro.cta": "Prijeđi sada",
   "pro.manage": "Upravljaj pretplatom",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Dobro došao u {piano}! 🎉",
   "pro.canceled": "Naplata otkazana",
 
   // ── Obavijesti / pogreške ──
@@ -728,7 +728,7 @@ export const hr: Record<TranslationKey, string> = {
   // ── Pro (dodatno) ──
   "pro.feature.projects": "Do 5 Brand Kitova umjesto jednog",
   "pro.canceled.desc": "Nismo mogli obraditi tvoje plaćanje",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Tvoja pretplata {piano} je aktivna.",
 
   // ── Autentifikacija (dodatno) ──
   "auth.continueWith": "Nastavi s {provider}",
@@ -2276,14 +2276,14 @@ export const hr: Record<TranslationKey, string> = {
   "auth.valore.uno": "Cijeli uređivač, bez ograničenja broja projekata",
   "auth.valore.due": "500 MB prostora za tvoje projekte",
   "auth.valore.tre": "Svi predlošci i svi fontovi, bez vodenog žiga pri izvozu",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Tehničke ikone",
+  "elements.tec.desc": "Dijagrami i mrežne sheme: dodirni riječ da otvoriš biblioteku.",
+  "elements.tec.server": "Poslužitelj",
+  "elements.tec.database": "Baza podataka",
+  "elements.tec.cloud": "Oblak",
+  "elements.tec.rete": "Mreža",
+  "elements.tec.router": "Usmjerivač",
+  "elements.tec.dispositivi": "Uređaji",
+  "elements.tec.sicurezza": "Sigurnost",
+  "shapes.library.count.parziale": "prvih {n} od {tot} — klikni za dodavanje",
 };

@@ -465,7 +465,7 @@ export const ca: Record<TranslationKey, string> = {
   "pro.feature.templates": "Plantilles reservades als subscriptors",
   "pro.cta": "Passar a Pro ara",
   "pro.manage": "Gestionar la subscripció",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Benvingut a {piano}! 🎉",
   "pro.canceled": "Pagament cancel·lat",
 
   // ── Toasts / errors ──
@@ -728,7 +728,7 @@ export const ca: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Fins a 5 Brand Kits en comptes d'un",
   "pro.canceled.desc": "No hem pogut processar el teu pagament",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "La teva subscripció {piano} és activa.",
 
   // ── Auth (extra) ──
   "auth.continueWith": "Continuar amb {provider}",
@@ -2276,14 +2276,14 @@ export const ca: Record<TranslationKey, string> = {
   "auth.valore.uno": "L'editor complet, sense límit de projectes",
   "auth.valore.due": "500 MB d'espai per als teus projectes",
   "auth.valore.tre": "Totes les plantilles i totes les lletres, sense marca d'aigua en exportar",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Icones tècniques",
+  "elements.tec.desc": "Diagrames i esquemes de xarxa: toca una paraula per obrir la biblioteca.",
+  "elements.tec.server": "Servidor",
+  "elements.tec.database": "Base de dades",
+  "elements.tec.cloud": "Núvol",
+  "elements.tec.rete": "Xarxa",
+  "elements.tec.router": "Encaminador",
+  "elements.tec.dispositivi": "Dispositius",
+  "elements.tec.sicurezza": "Seguretat",
+  "shapes.library.count.parziale": "els primers {n} de {tot} — fes clic per afegir",
 };

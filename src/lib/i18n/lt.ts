@@ -465,7 +465,7 @@ export const lt: Record<TranslationKey, string> = {
   "pro.feature.templates": "Šablonai tik prenumeratoriams",
   "pro.cta": "Pereiti dabar",
   "pro.manage": "Tvarkyti prenumeratą",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Sveikas atvykęs į {piano}! 🎉",
   "pro.canceled": "Apmokėjimas atšauktas",
 
   // ── Pranešimai / klaidos ──
@@ -728,7 +728,7 @@ export const lt: Record<TranslationKey, string> = {
   // ── Pro (papildomai) ──
   "pro.feature.projects": "Iki 5 Brand Kit vietoje vieno",
   "pro.canceled.desc": "Nepavyko apdoroti tavo mokėjimo",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "Tavo {piano} prenumerata aktyvi.",
 
   // ── Autentifikavimas (papildomai) ──
   "auth.continueWith": "Tęsti su {provider}",
@@ -2276,14 +2276,14 @@ export const lt: Record<TranslationKey, string> = {
   "auth.valore.uno": "Visas redaktorius, be projektų skaičiaus ribos",
   "auth.valore.due": "500 MB vietos tavo projektams",
   "auth.valore.tre": "Visi šablonai ir visi šriftai, be vandens ženklo eksportuojant",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tecniche": "Techninės piktogramos",
+  "elements.tec.desc": "Diagramos ir tinklo schemos: bakstelėk žodį, kad atidarytum biblioteką.",
+  "elements.tec.server": "Serveris",
+  "elements.tec.database": "Duomenų bazė",
+  "elements.tec.cloud": "Debesis",
+  "elements.tec.rete": "Tinklas",
+  "elements.tec.router": "Maršrutizatorius",
+  "elements.tec.dispositivi": "Įrenginiai",
+  "elements.tec.sicurezza": "Sauga",
+  "shapes.library.count.parziale": "pirmi {n} iš {tot} — spustelėk, kad pridėtum",
 };

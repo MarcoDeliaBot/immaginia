@@ -465,7 +465,7 @@ export const mt: Record<TranslationKey, string> = {
   "pro.feature.templates": "Mudelli għall-abbonati biss",
   "pro.cta": "Aġġorna issa",
   "pro.manage": "Immaniġġja l-abbonament",
-  "pro.success": "Welcome to {piano}!",
+  "pro.success": "Merħba fi {piano}! 🎉",
   "pro.canceled": "Il-ħlas ġie kkanċellat",
 
   // ── Toasts / żbalji ──
@@ -728,7 +728,7 @@ export const mt: Record<TranslationKey, string> = {
   // ── Pro (extra) ──
   "pro.feature.projects": "Sa 5 Brand Kits minflok wieħed",
   "pro.canceled.desc": "Ma stajniex nipproċessaw il-ħlas tiegħek",
-  "pro.success.desc": "Your {piano} plan is active.",
+  "pro.success.desc": "L-abbonament {piano} tiegħek huwa attiv.",
 
   // ── Awtentikazzjoni (extra) ──
   "auth.continueWith": "Kompli bi {provider}",
@@ -2276,14 +2276,14 @@ export const mt: Record<TranslationKey, string> = {
   "auth.valore.uno": "L-editur sħiħ, bla limitu ta' proġetti",
   "auth.valore.due": "500 MB spazju għall-proġetti tiegħek",
   "auth.valore.tre": "It-templates kollha u l-fonts kollha, bla watermark fl-esportazzjoni",
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
+  "elements.tecniche": "Ikoni tekniċi",
+  "elements.tec.desc": "Dijagrammi u skemi tan-netwerk: mess kelma biex tiftaħ il-librerija.",
   "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
+  "elements.tec.database": "Bażi tad-data",
   "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
+  "elements.tec.rete": "Netwerk",
   "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
-  "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+  "elements.tec.dispositivi": "Apparati",
+  "elements.tec.sicurezza": "Sigurtà",
+  "shapes.library.count.parziale": "l-ewwel {n} minn {tot} — ikklikkja biex iżżid",
 };
