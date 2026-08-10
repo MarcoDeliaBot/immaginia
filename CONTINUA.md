@@ -24,6 +24,36 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (quindicesimo blocco) - la qualita' gira sul computer isolato, prima di Vercel
+
+Il nuovo ambiente principale e' `/home/immaginia/workspace/immaginia`, sotto
+l'utente Linux non privilegiato `immaginia` e dentro Podman rootless. I
+container montano soltanto il clone, pubblicano lo staging esclusivamente su
+`127.0.0.1:3100` e non hanno accesso a Docker o alle directory personali di
+`marco`. GitHub resta l'origine e Vercel continua a partire da `main`, ma il
+push non e' automatico: i comandi giornaliero ed emergenza pretendono albero
+pulito, `origin` esatto, commit locali, controlli completi, backup e conferma
+testuale. Il runbook e' in `docs/SVILUPPO-LOCALE-LINUX.md`.
+
+Il primo ciclo preso dall'attuale `origin/main` ha trovato due regressioni vere:
+
+- la gestione roadmap nell'admin veniva montata soltanto quando la roadmap era
+  gia' pubblica, quindi da spenta non esisteva il comando per pubblicarla;
+- il dizionario OAuth estratto non aveva una superficie browser associata e il
+  gate i18n falliva prima di poter controllare le chiavi.
+
+La sezione roadmap ora e' sempre amministrabile; una pagina `/dev/oauth-preview`
+abilitata solo in sviluppo/E2E rende il consenso con dati fittizi ed e' censita
+nel test delle superfici estratte. Corretto anche `scripts/staging.mjs`: su
+Linux termina l'intero gruppo del server `next start`, non soltanto il processo
+`npm` padre, cosi' la porta non resta occupata a suite concluse.
+
+Prove locali nell'ambiente isolato: `npm run check` verde, compresi **2527 test**
+e build di produzione; `CI=true PORT=3100 npm run staging` verde su tutte le
+**15 suite browser**, con smoke **76/76**, editoriale **70/70**, zero flaky e
+zero rossi. Nessun push, deploy Vercel o modifica a produzione/database e'
+stato eseguito in questo blocco.
+
 ## 10 agosto 2026 (quattordicesimo blocco) - Federico chiude il ticket, il voto non lo tiene in ostaggio
 
 Federico ha proposto che anche chi chiede assistenza possa dichiarare concluso

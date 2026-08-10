@@ -327,7 +327,7 @@ export default function AdminTicketsPage() {
                   {/* Roadmap-da-ticket (Marco 23/7): un click promuove il ticket
                       sulla roadmap pubblica e ne imposta lo stato mostrato.
                       Pubblichiamo SOLO l'oggetto del ticket, mai l'utente. */}
-                  {current.roadmapPublic && <div className="rounded-xl border border-violet-300 bg-violet-50 p-4">
+                  <div className="rounded-xl border border-violet-300 bg-violet-50 p-4">
                     {/* ⚠️ IL TITOLO PUBBLICO (2/8, voce 8).
                         Fino a oggi la roadmap mostrava il `subject` COSI' COM'E'
                         scritto dall'utente: bastava promuovere un ticket con un
@@ -407,7 +407,7 @@ export default function AdminTicketsPage() {
                         </Link>
                       </div>
                     )}
-                  </div>}
+                  </div>
                 </div>
                 <div className="flex-1 space-y-4 overflow-auto bg-slate-50/60 p-5">
                   {messages.map((item) => (

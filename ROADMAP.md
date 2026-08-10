@@ -1,5 +1,17 @@
 ﻿# ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
+> **Controlli locali isolati prima del deploy — 10 agosto 2026.** Il clone
+> corrente di `origin/main` gira sotto l'utente non privilegiato `immaginia` in
+> Podman rootless, con staging limitato a `127.0.0.1:3100`. Il flusso separa
+> commit locali, verifica completa, backup e un solo push giornaliero; esiste un
+> comando emergenza distinto, ma nessuno dei due pubblica senza conferma
+> testuale. Il primo ciclo ha corretto la roadmap admin irraggiungibile quando
+> era ancora privata, ha dato al dizionario OAuth estratto una superficie E2E e
+> ha reso affidabile la chiusura del server staging su Linux. `npm run check`
+> verde con **2527 test** e build; tutte le **15 suite browser** verdi, smoke
+> **76/76**, editoriale **70/70**, zero flaky e zero rossi. In questa fase non
+> e' stato eseguito alcun push o deploy.
+>
 > **Il cliente può chiudere l'assistenza — 10 agosto 2026.** Proposta di
 > Federico, politica definita con Marco e consegnata: **Ho risolto** chiude
 > subito il ticket; voto a tre livelli e commento arrivano dopo e restano

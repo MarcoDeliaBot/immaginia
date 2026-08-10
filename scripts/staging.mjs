@@ -133,7 +133,7 @@ const portBusy = await fetch(`${BASE_URL}/gallery`, {
 // controllo di sicurezza aggiunto nella `-17b` fermava il proprio server.
 // Non si poteva lanciare `npm run staging` due volte di fila.
 const stopServer = (child) => {
-  if (!child.pid || child.exitCode !== null) return;
+  if (!child.pid) return;
   if (process.platform === "win32") {
     // `/T` = tutto l'albero, che è il punto: il nipote è quello che ascolta.
     spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], {
@@ -141,7 +141,14 @@ const stopServer = (child) => {
     });
     return;
   }
-  child.kill();
+  try {
+    // npm avvia `next start` come figlio: chiudere solo npm lascia la porta
+    // occupata. Il server POSIX nasce in un gruppo dedicato, quindi terminiamo
+    // insieme il comando e tutti i suoi discendenti.
+    process.kill(-child.pid, "SIGTERM");
+  } catch {
+    if (child.exitCode === null) child.kill();
+  }
 };
 
 if (portBusy) {
@@ -172,6 +179,7 @@ const server = spawn(npm, ["run", "start"], {
   env,
   stdio: ["ignore", "pipe", "pipe"],
   shell: process.platform === "win32",
+  detached: process.platform !== "win32",
 });
 const serverLog = [];
 for (const stream of [server.stdout, server.stderr]) {

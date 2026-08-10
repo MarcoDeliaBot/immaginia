@@ -55,6 +55,7 @@ const PAGINE = {
     "/reset-password?token=prova",
     "/verify-email?token=prova",
   ],
+  oauth: ["/dev/oauth-preview"],
   account: ["/dev/account-preview"],
   an: ["/dev/analytics-preview"],
   support: ["/dev/support-preview"],
