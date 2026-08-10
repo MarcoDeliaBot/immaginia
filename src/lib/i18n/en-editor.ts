@@ -875,14 +875,5 @@ export const enEditor = {
   "bg.photo.editDone": "Done",
   "bg.photo.editing": "You are editing the background: move it or resize it, then press Done",
 
-  "elements.tecniche": "Technical icons",
-  "elements.tec.desc": "Diagrams and network schematics: tap a word to open the library.",
-  "elements.tec.server": "Server",
-  "elements.tec.database": "Database",
-  "elements.tec.cloud": "Cloud",
-  "elements.tec.rete": "Network",
-  "elements.tec.router": "Router",
-  "elements.tec.dispositivi": "Devices",
-  "elements.tec.sicurezza": "Security",
   "shapes.library.count.parziale": "first {n} of {tot} — click to add",
 } as const;

@@ -147,28 +147,44 @@ interface ShapeSidebarProps {
 const LIB_MOSTRATE = 48;
 
 /**
- * LE PAROLE CHE APRONO LA LIBRERIA (10/8) — misurate una per una.
+ * DALL'ITALIANO ALL'INGLESE, PRIMA DI CERCARE (10/8).
  *
- * Non sono icone: sono termini di ricerca **in inglese**, perché le etichette
- * della libreria lo sono. Servono a due cose che il 10/8 sono state misurate
- * come mancanti: far sapere che la libreria esiste (a campo vuoto non compare
- * niente) e far arrivare chi scrive in italiano (`nuvola`, `rete` e
- * `dispositivi` da soli trovano zero).
+ * ── IL DIFETTO MISURATO ──
+ * La libreria ha 12.294 icone, ma le etichette sono **inglesi**: il 10/8, in
+ * browser, «nuvola» «stampante» «telefono» «cuore» trovavano **zero**, e
+ * «rete» due. Chi scrive in italiano — cioè chi usa un prodotto italiano —
+ * concludeva che la libreria non avesse quelle icone.
  *
- * ⚠️ Il numero accanto è quante icone trova quel termine sulle 12.294
- * etichette dei tre pacchetti, contato il 10/8. **`firewall` non c'è** — zero
- * risultati — e infatti non è in questo elenco: un pulsante che non trova
- * niente è peggio di un pulsante che manca.
+ * ── PERCHÉ UNA MAPPA E NON UNA FILA DI PULSANTI ──
+ * La prima versione era una fila di sette parole cliccabili. Funzionava, ma è
+ * costata **151 byte compressi** sul peso iniziale dell'editor contro un
+ * margine di **64** — misurato dai controlli su GitHub, non stimato. La regola
+ * 18 dice che il tetto non si alza: si paga il posto. E pagando è venuta fuori
+ * la soluzione migliore, non solo quella più leggera: sette pulsanti aiutano
+ * sette casi, questa mappa fa funzionare **la ricerca** — che è la cosa che
+ * una persona usa comunque, e in cui può scrivere quello che vuole.
+ *
+ * Le icone che trova ogni termine, contate sulle 12.294 etichette:
+ * cloud 130 · network 23 · device 239 · printer 5 · phone (in `mobile`) ·
+ * shield 58 · lock 183 · folder 63. ⚠️ **`firewall` non esiste** — zero
+ * risultati — e per questo non è mappato: mandare a un termine che non trova
+ * niente è peggio che non mappare.
  */
-const TECNICHE = [
-  { k: "server", q: "server" }, //        7
-  { k: "database", q: "database" }, //   41
-  { k: "cloud", q: "cloud" }, //        130
-  { k: "rete", q: "network" }, //        23
-  { k: "router", q: "router" }, //        7
-  { k: "dispositivi", q: "device" }, // 239
-  { k: "sicurezza", q: "shield" }, //    58
-] as const;
+const SINONIMI: Record<string, string> = {
+  nuvola: "cloud",
+  nuvole: "cloud",
+  rete: "network",
+  dispositivo: "device",
+  dispositivi: "device",
+  stampante: "printer",
+  telefono: "mobile",
+  cartella: "folder",
+  lucchetto: "lock",
+  scudo: "shield",
+  sicurezza: "shield",
+  server: "server",
+  database: "database",
+};
 
 const ICONS = [
   FaInstagram, FaFacebookF, FaTwitter, FaYoutube, FaWhatsapp, FaLinkedinIn,
@@ -585,8 +601,11 @@ export const ShapeSidebar = ({
   // Prima si tagliava a 48 e si scriveva «48 risultati»: su «cloud», che di
   // icone ne ha 130, quella frase era **falsa** — e chi cercava credeva di
   // aver visto tutto. Adesso il totale vero resta e la frase lo dice.
+  // ⚠️ Si cerca con la parola tradotta se esiste, altrimenti con la sua: così
+  // «nuvola» trova le 130 icone di `cloud` e «cloud» continua a funzionare.
+  const qLib = SINONIMI[qq] ?? qq;
   const libTutte =
-    qq.length >= 2 && iconLib ? iconLib.filter(([label]) => label.includes(qq)) : [];
+    qq.length >= 2 && iconLib ? iconLib.filter(([label]) => label.includes(qLib)) : [];
   const libMatches = libTutte.slice(0, LIB_MOSTRATE);
   const shapeMatches = SHAPE_CATALOG.filter(
     (s) =>
@@ -839,39 +858,6 @@ export const ShapeSidebar = ({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/stickers/${s.file}`} alt="" className="h-full w-full object-contain" />
-                </button>
-              ))}
-            </div>
-
-            {/* ── ICONE TECNICHE (10/8) ─────────────────────────────────────
-                La libreria da 12.294 icone c'è dal 18 luglio, ma **si vedeva
-                solo scrivendo due lettere in inglese**: misurato il 10/8, a
-                campo vuoto non compare nulla, e «nuvola», «stampante»,
-                «telefono» trovano zero perché le etichette sono inglesi.
-                Queste sono **parole, non icone**: non aggiungono un solo
-                tracciato al caricamento iniziale — riempiono il campo di
-                ricerca con il termine inglese giusto, e da lì parte l'`import()`
-                dinamico che già esisteva.
-                ⚠️ Ogni parola qui sotto è stata MISURATA e trova icone vere.
-                «firewall» non c'è (zero risultati su 12.294 etichette) e per
-                questo non compare: un pulsante che non trova niente è peggio
-                di un pulsante che manca. Per la sicurezza vale `shield`, 58. */}
-            <div className="px-4 pt-5 pb-2">
-              <SectionTitle>{t("elements.tecniche")}</SectionTitle>
-              <p className="text-[13.5px] leading-5 text-muted-foreground mt-0.5">
-                {t("elements.tec.desc")}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2 px-4 pb-1" data-testid="elements-tecniche">
-              {TECNICHE.map(({ k, q: termine }) => (
-                <button
-                  key={k}
-                  type="button"
-                  data-testid={`tecnica-${k}`}
-                  onClick={() => setQ(termine)}
-                  className="rounded-full border px-3.5 py-1.5 text-[14px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition"
-                >
-                  {t(`elements.tec.${k}` as TranslationKey)}
                 </button>
               ))}
             </div>

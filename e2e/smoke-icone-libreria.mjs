@@ -159,35 +159,40 @@ check(
   "ma le categorie si vedono lo stesso, quindi il pannello non è vuoto",
 );
 
-console.log("\n── 5. ⚠️ le parole tecniche si vedono SENZA sapere cosa scrivere ──");
-// Il difetto misurato il 10/8: la libreria esisteva ma era invisibile finché
-// non scrivevi due lettere **in inglese**. Queste sono parole, non icone: non
-// aggiungono un tracciato al caricamento iniziale.
+console.log("\n── 5-6. ⚠️ chi cerca in ITALIANO trova, e le etichette sono inglesi ──");
+// Misurato il 10/8: «nuvola» «stampante» «telefono» trovavano ZERO su 12.294
+// icone, e «rete» due — perché le etichette della libreria sono in inglese.
+// Chi scrive in italiano concludeva che quelle icone non ci fossero.
+//
+// ⚠️ Questa prova ha già bocciato una versione precedente della cura. Era una
+// fila di sette parole cliccabili: funzionava, ma costava 151 byte compressi
+// sul peso iniziale dell'editor contro un margine di 64, e la regola 18 dice
+// che il tetto non si alza. La mappa dei sinonimi costa una frazione e vale per
+// **qualunque** parola mappata, non per sette pulsanti.
+// ⚠️ Le soglie sono sui RIQUADRI DISEGNATI, non sul totale: a schermo se ne
+// mostrano al massimo 48 (`LIB_MOSTRATE`). La prima stesura chiedeva 100 per
+// «nuvola» — che di icone ne ha 130 — ed era rossa con il prodotto sano.
+// Il totale vero si legge nella frase, e c'è un controllo apposta più sotto.
+for (const [italiano, minimo] of [
+  ["nuvola", 40],
+  ["rete", 20],
+  ["stampante", 3],
+  ["dispositivi", 40],
+]) {
+  const n = await cerca(pg, italiano);
+  check(n >= minimo, `«${italiano}» disegna ${n} icone (prima erano 0 o 2)`);
+}
+// E il totale dichiarato dice che dietro ce ne sono molte di più.
+await cerca(pg, "nuvola");
+const totaleNuvola = await pg.locator('[data-testid="library-section"]').innerText();
 check(
-  (await pg.locator('[data-testid="elements-tecniche"]').count()) === 1,
-  "a campo vuoto la fila «Icone tecniche» c'è",
+  /130/.test(totaleNuvola),
+  `«nuvola» dichiara il totale vero delle icone «cloud» («${totaleNuvola.replace(/\s+/g, " ").slice(0, 70)}»)`,
 );
-const quante = await pg.locator('[data-testid^="tecnica-"]').count();
-check(quante >= 5, `e porta ${quante} parole`);
-check(
-  (await pg.locator('[data-testid="tecnica-firewall"]').count()) === 0,
-  "e NON c'è «firewall», che sulle 12.294 etichette trova zero: un pulsante vuoto è peggio di uno che manca",
-);
-
-console.log("\n── 6. ⚠️ una parola ITALIANA apre la libreria giusta ──");
-// «rete» da sola trova 2 icone su 12.294, perché le etichette sono inglesi.
-// Il pulsante deve tradurre l'intenzione, non il testo.
-await pg.click('[data-testid="tecnica-rete"]');
-await pg.waitForFunction(
-  () => document.querySelectorAll('[data-testid="lib-icon"]').length > 0,
-  { timeout: 30_000 },
-);
-const dopoRete = await pg.locator('[data-testid="lib-icon"]').count();
-check(dopoRete > 2, `premendo «Rete» compaiono ${dopoRete} icone (cercando «rete» a mano sarebbero 2)`);
-check(
-  (await pg.inputValue('[data-testid="shapes-search"]')) === "network",
-  "e il campo mostra il termine inglese, così si capisce cosa è stato cercato",
-);
+// IL CONTROLLO NEGATIVO: una parola che non è mappata e non esiste in inglese
+// deve continuare a dare zero, altrimenti la mappa starebbe inventando.
+const inventata = await cerca(pg, "qwertyuiop", false);
+check(inventata === 0, `e una parola inesistente dà ancora ${inventata}: la mappa non inventa`);
 
 console.log("\n── 7. ⚠️ il conteggio non mente più quando taglia ──");
 // Prima diceva «48 risultati» anche su «cloud», che di icone ne ha 130.

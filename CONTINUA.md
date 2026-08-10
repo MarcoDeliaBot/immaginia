@@ -24,6 +24,71 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (tredicesimo blocco) - la fila di pulsanti sforava il tetto, e pagando è venuta fuori la cosa migliore
+
+Il blocco precedente aveva chiuso la voce 104 e aggiunto una fila di sette
+parole cliccabili nel pannello Elementi. **I controlli su GitHub l'hanno
+bocciata**: peso iniziale dell'editor **507.487 byte compressi contro un tetto
+di 507.400**.
+
+### Il difetto di metodo, prima di quello di peso
+
+Avevo eseguito il controllo dei budget **prima** di rinominare le chiavi e
+ricostruire, e non dopo. Un budget misurato su una build che non è quella che
+spedisci non è una misura: è un ricordo.
+
+⚠️ **E la seconda misura mentiva pure lei**, per un motivo peggiore: pesavo il
+**mio disco** — che è indietro rispetto a `main` su file che non ho toccato —
+contro il tetto di `main`. Numeri veri, confronto senza senso. La misura giusta
+è arrivata solo costruendo **due volte nella stessa copia isolata**, con e
+senza la mia differenza:
+
+| | peso iniziale editor (gzip) |
+|---|---|
+| `main` con la fila di pulsanti | 509.481 |
+| `main` con la correzione | **509.348** |
+
+I valori assoluti non coincidono con quelli di GitHub — ambiente diverso — ma
+**lo scarto sì**: −133 byte. Su GitHub fa 507.354, dentro il tetto di 46.
+
+### La regola 18 ha prodotto una soluzione migliore, non solo più leggera
+
+«Il tetto non si alza, si paga il posto». Pagando ho dovuto ripensare la cura, e
+quella nuova è meglio di quella bocciata:
+
+- **prima**: sette parole cliccabili. Aiutavano sette casi, costavano 151 byte
+  compressi e 9 chiavi in tutti i 32 dizionari;
+- **adesso**: una **mappa di sinonimi** applicata alla ricerca. «nuvola» →
+  `cloud`, «rete» → `network`, «stampante» → `printer`, «dispositivi» →
+  `device`, «telefono» → `mobile`, «cartella» → `folder`, «lucchetto»/«scudo» →
+  `lock`/`shield`. Non aiuta sette pulsanti: fa funzionare **la ricerca**, che è
+  la cosa che una persona usa comunque e in cui può scrivere quello che vuole.
+
+Misurato in browser dopo il cambio: «nuvola» **48 disegnate su 130**, «rete»
+23, «stampante» 5, «dispositivi» 48 su 239 — dove prima erano **zero**.
+
+⚠️ **Col controllo negativo**: una parola inventata («qwertyuiop») continua a
+dare **0**. Senza, una mappa che allarga la ricerca potrebbe sembrare utile
+mentre inventa risultati.
+
+### Quello che resta vero del blocco prima
+
+La libreria da 12.294 icone c'era già dal 18 luglio; la voce 104 resta chiusa
+come doppione; `/diagrammi` non dichiara più un limite falso; il conteggio dice
+«primi 48 di 130» invece di «48 risultati»; e la prova permanente
+`e2e/smoke-icone-libreria.mjs` c'è.
+
+⚠️ **Anche la prova ha sbagliato una volta**, e va detto: chiedeva 100 icone per
+«nuvola» mentre a schermo se ne disegnano **48** (`LIB_MOSTRATE`). Rossa col
+prodotto sano, come il caso della parola tradotta poche ore prima. Adesso la
+soglia è sui riquadri disegnati e il totale vero si legge nella frase.
+
+### Cosa NON è più vero, e resta scritto
+
+La fila «Icone tecniche» **non esiste più**. Chi legge il blocco precedente la
+troverebbe descritta: sta qui il perché è sparita, invece che in un silenzio.
+
+
 ## 10 agosto 2026 (dodicesimo blocco) - ho cancellato undici prove di un'altra sessione, e la mia correzione era gia' stata fatta meglio
 
 ⛔ **Due errori miei in un commit solo, e il secondo e' il piu' grave.**
