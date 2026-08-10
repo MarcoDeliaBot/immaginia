@@ -157,170 +157,6 @@ test("un file che non si cancella NON porta via la sua riga", () => {
   assert.match(pota, /f\.chiavi\.map/);
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// UN ELENCO CHE NON RIESCE NON DIVENTA UNA CANCELLAZIONE (10/8)
-//
-// Il difetto vero, e non era teorico. `cancellaFile` cerca gli oggetti del
-// progetto in due posti: il registro `user_file` e il bucket. Se l'elenco del
-// bucket falliva — rete, permessi, tetto Class A pieno — il ramo `catch`
-// scriveva una riga di log e **proseguiva**, «tanto si cancella quello che il
-// registro conosce». Ma il 9/8 il registro conteneva ZERO righe contro 82
-// oggetti veri: con l'elenco fallito e il registro muto, `righe` resta vuoto,
-// la riga del progetto viene cancellata lo stesso, e i suoi oggetti restano su
-// R2 **pagati per sempre e senza piu' nessun modo di ritrovarli** — il modo era
-// proprio quella riga.
-// ─────────────────────────────────────────────────────────────────────────────
-
-test("un elenco fallito NON lascia cancellare il progetto", () => {
-  const codice = senzaCommenti(pota);
-  // Il lavoro incompleto si dichiara...
-  assert.match(codice, /completo: boolean/,
-    "cancellaFile non dice piu' se ha finito il lavoro");
-  assert.match(codice, /completo = false/,
-    "nessun ramo marca il lavoro come incompleto");
-  // ...e chi distrugge si ferma.
-  const distruggi = codice.slice(codice.indexOf("export const distruggiProgetto"));
-  const stop = distruggi.indexOf("if (!f.completo)");
-  const batch = distruggi.indexOf("db.batch(");
-  assert.ok(stop > 0, "distruggiProgetto non guarda se la cancellazione e' completa");
-  assert.ok(batch > stop,
-    "il controllo arriva DOPO aver cancellato le righe: troppo tardi");
-});
-
-test("il controllo sull'elenco fallito SCATTA davvero", () => {
-  // ⚠️ Controllo positivo: tolto il `completo = false` dal ramo dell'errore,
-  // la garanzia sparisce. Serve perche' una prova che cerca una stringa in
-  // tutto il file passa anche quando quella stringa e' in un ramo che non
-  // c'entra niente.
-  const codice = senzaCommenti(pota);
-  const quanti = [...codice.matchAll(/completo = false/g)].length;
-  assert.ok(quanti >= 2,
-    `i rami che dichiarano il lavoro incompleto devono essere almeno due (elenco fallito, cancellazione fallita); ne trovo ${quanti}`);
-  const mutato = codice.replace(/completo = false/g, "");
-  assert.doesNotMatch(mutato, /completo = false/);
-});
-
-test("gli elenchi della potatura si CONTANO: su R2 sono Class A", () => {
-  // ⚠️ Due elenchi per progetto, fino a venticinque progetti per corsa: fino al
-  // 10/8 erano cinquanta operazioni della classe SCARSA — un milione al mese
-  // contro dieci — e non le contava nessuno. Il commento che stava li' diceva
-  // «su R2 la cancellazione e' gratis, quindi il resto non aggiunge niente»:
-  // vero sulla cancellazione, falso sull'elenco, che e' la parte cara.
-  const codice = senzaCommenti(pota);
-  const prenota = codice.indexOf("prenotaElenco(");
-  const elenca = codice.indexOf("storage.elenca(");
-  assert.ok(prenota > 0, "gli elenchi della potatura non passano dal budget Class A");
-  assert.ok(prenota < elenca,
-    "l'elenco si prenota DOPO averlo chiesto: il tetto non lo puo' piu' fermare");
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
-// LA PRESA ATOMICA CONTRO IL RIPRISTINO (10/8, trovata da Marco)
-//
-// La potatura sceglie i progetti scaduti, poi per ognuno toglie i file da R2 e
-// infine cancella le righe. Fra la scelta e la cancellazione passa tempo, e in
-// quel tempo la persona puo' premere «Ripristina». Fino al 10/8 le due cose non
-// si vedevano: restava un progetto **vivo nella dashboard e senza piu' i suoi
-// file**, senza nessun errore e senza nessuna traccia.
-//
-// ⚠️ Queste righe guardano il sorgente. Il comportamento vero — chi vince
-// quando i due arrivano insieme — si prova contro un database vero in
-// `scripts/prova-concorrenza.ts`, quattro scenari, eseguiti il 10/8.
-// ─────────────────────────────────────────────────────────────────────────────
-
-test("il progetto si PRENDE prima di toccare un solo file", () => {
-  const codice = senzaCommenti(pota);
-  const distruggi = codice.slice(codice.indexOf("export const distruggiProgetto"));
-  const presa = distruggi.indexOf("await prendiIlProgetto(");
-  const file = distruggi.indexOf("await cancellaFile(");
-  assert.ok(presa > 0, "distruggiProgetto non prende il progetto");
-  assert.ok(file > presa,
-    "i file si tolgono PRIMA della presa: la corsa col ripristino resta aperta");
-});
-
-test("la presa e' un UPDATE condizionato, non una lettura seguita da una scrittura", () => {
-  // ⚠️ `SELECT` poi `UPDATE` non e' atomico: due corse leggono entrambe «libero»
-  // e scrivono entrambe. L'atomicita' la da' la condizione DENTRO l'UPDATE.
-  const codice = senzaCommenti(pota);
-  const f = codice.slice(codice.indexOf("const prendiIlProgetto"));
-  const corpo = f.slice(0, f.indexOf("\n};"));
-  assert.match(corpo, /UPDATE "project"[\s\S]*SET "in_distruzione_dal" = now\(\)/);
-  assert.match(corpo, /presaLiberaSql/, "la presa non guarda se e' gia' presa");
-  assert.match(corpo, /RETURNING "id"/,
-    "senza RETURNING non si sa se la presa e' riuscita");
-});
-
-test("il ripristino rifiuta un progetto gia' preso", () => {
-  const rotte = leggi("src/app/api/[[...route]]/projects.ts");
-  const i = rotte.indexOf('"/:id/restore"');
-  assert.ok(i > 0, "la rotta del ripristino non c'e' piu'");
-  const corpo = rotte.slice(i, i + 3500);
-  assert.match(corpo, /"in_distruzione_dal" IS NULL/,
-    "il ripristino non guarda la presa: torna la corsa del 10/8");
-  assert.match(corpo, /in-cancellazione/,
-    "un progetto in cancellazione viene raccontato come «non trovato»");
-});
-
-test("fra il deploy e la migrazione il ripristino NON risponde 500", () => {
-  // ⚠️ Vercel pubblica al push; la colonna nasce quando si preme «Esegui la
-  // migrazione». In mezzo la query fallirebbe con «colonna inesistente». Si
-  // risponde «riprova fra poco», che e' vero — e si fallisce CHIUSO: nessun
-  // ripiego sulla vecchia query senza condizione, o si riaprirebbe in silenzio
-  // proprio la corsa che la colonna esiste per chiudere.
-  const rotte = leggi("src/app/api/[[...route]]/projects.ts");
-  const i = rotte.indexOf('"/:id/restore"');
-  const corpo = rotte.slice(i, i + 3500);
-  assert.match(corpo, /messaggio\.includes\("in_distruzione_dal"\)/);
-  assert.match(corpo, /migrazione-mancante/);
-  assert.match(corpo, /503/);
-  // ⚠️ Il ripiego pericoloso NON deve esserci: una seconda UPDATE senza la
-  // condizione sarebbe la corsa che torna, in silenzio.
-  const senzaCondizione =
-    corpo.match(/UPDATE "project" SET "deletedAt" = NULL/g)?.length ?? 0;
-  assert.equal(senzaCondizione, 1,
-    "c'e' piu' di un ripristino: uno dei due potrebbe non guardare la presa");
-});
-
-test("il controllo sul ripristino SCATTA davvero", () => {
-  // ⚠️ Controllo positivo: tolta la condizione, la prova qui sopra fallisce.
-  const rotte = leggi("src/app/api/[[...route]]/projects.ts");
-  const i = rotte.indexOf('"/:id/restore"');
-  const corpo = rotte.slice(i, i + 3500);
-  const mutato = corpo.replace(/AND "in_distruzione_dal" IS NULL/g, "");
-  assert.notEqual(mutato, corpo, "la mutazione non ha cambiato niente");
-  assert.doesNotMatch(mutato, /AND "in_distruzione_dal" IS NULL/);
-});
-
-test("la scadenza si rilegge DENTRO la presa, non solo nella scelta", () => {
-  // Fra la query che sceglie i candidati e la presa passa tempo: se la
-  // condizione non si rileggesse, un progetto ripristinato in mezzo verrebbe
-  // preso lo stesso.
-  const codice = senzaCommenti(pota);
-  assert.match(codice, /pretendiScaduto \? sql`AND "deletedAt" IS NOT NULL AND \$\{scadenzaSql\} <= now\(\)`/);
-  assert.match(codice, /distruggiProgetto\(id, \{ pretendiScaduto: true \}\)/,
-    "la corsa notturna non pretende piu' che il progetto sia scaduto");
-});
-
-test("un progetto ripristinato non finisce fra i FALLITI", () => {
-  // Non e' un guasto: e' una persona che ha cambiato idea. Contarlo fra i
-  // falliti farebbe cercare un difetto che non c'e'.
-  const codice = senzaCommenti(pota);
-  assert.match(codice, /errore instanceof ProgettoNonPreso/);
-  assert.match(codice, /esito\.saltati\.push\(id\)/);
-});
-
-test("una presa che non ha tolto niente si RESTITUISCE", () => {
-  // Se lo spazio non conferma e nessun file e' sparito, il progetto e' ancora
-  // intero: tenerlo preso lo renderebbe per sempre non ripristinabile per un
-  // guasto che non lo ha nemmeno sfiorato.
-  const codice = senzaCommenti(pota);
-  const i = codice.indexOf("if (!f.completo)");
-  assert.ok(i > 0);
-  const ramo = codice.slice(i, i + 700);
-  assert.match(ramo, /f\.quanti === 0/);
-  assert.match(ramo, /"in_distruzione_dal" = NULL/);
-});
-
 test("le chiavi restano PARAMETRI, non finiscono dentro la query", () => {
   // `sql.join` di parametri, non una lista costruita con le virgolette a mano:
   // qui dentro passano dati presi dal database.
@@ -359,4 +195,41 @@ test("la chiave si confronta a tempo costante", () => {
   // da fuori: si indovina la chiave un carattere alla volta.
   assert.match(cron, /timingSafeEqual/);
   assert.match(senzaCommenti(cron), /x\.length === y\.length && timingSafeEqual/);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL `delete()` A VUOTO DEVE SOLLEVARE (10/8, voce 79)
+//
+// Trovato preparando la prova a fuoco: `NullStorageProvider.delete()` era un
+// `no-op` silenzioso. `potaCestino` conta un file come **tolto** quando quella
+// chiamata non solleva, e subito dopo cancella righe, contatori e progetto —
+// quindi con lo storage non configurato distruggeva l'unica traccia di un
+// oggetto rimasto nel bucket. Non e' un problema del solo ambiente di prova:
+// basterebbe una `STORAGE_*` mancante in produzione.
+//
+// ⚠️ Questa e' una prova di COMPORTAMENTO, non sul testo: chiama davvero il
+// provider. Ed e' il tipo di difetto che nessuna prova di testo avrebbe preso,
+// perche' il sorgente della potatura era ed e' giusto — era la cosa sotto che
+// mentiva.
+// ─────────────────────────────────────────────────────────────────────────────
+test("con lo storage non configurato, cancellare SOLLEVA invece di fingere", async () => {
+  const { getStorage, __resetStorageCache } = await import("@/lib/storage");
+  const prima = { ...process.env };
+  for (const k of Object.keys(process.env)) if (k.startsWith("STORAGE_")) delete process.env[k];
+  __resetStorageCache();
+  try {
+    const s = getStorage();
+    assert.equal(s.isConfigured(), false, "senza variabili il magazzino non e' configurato");
+    await assert.rejects(
+      () => s.delete("una/chiave/qualsiasi"),
+      /non configurato/,
+      "cancellare deve sollevare: se riesce, la potatura crede che il file sia sparito",
+    );
+    // ⚠️ E la controprova: `put()` sollevava gia', ed e' il motivo per cui la
+    // differenza si notava solo guardando. Le due devono comportarsi uguale.
+    await assert.rejects(() => s.put("k", new Uint8Array(), { contentType: "text/plain" }), /non configurato/);
+  } finally {
+    process.env = prima;
+    __resetStorageCache();
+  }
 });

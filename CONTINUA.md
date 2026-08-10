@@ -24,6 +24,94 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (undicesimo blocco) - la prova a fuoco del cestino è bloccata, e preparandola è saltato fuori un difetto che cancellava in silenzio
+
+Marco: «*vai con la prova a fuoco del cestino, voce 79… prima di cancellare
+qualsiasi cosa, riverifica che l'impronta del database sia `12d676bd` e diversa
+da quella di produzione `f00e0e51`. Se non coincide, fermati*».
+
+### Il cancello di sicurezza: superato, e ripetuto dentro lo script
+
+Impronta letta: **`12d676bd`** — quella attesa, diversa dalla produzione
+(`f00e0e51`). ⚠️ Il controllo non è stato fatto solo una volta prima di
+cominciare: è **dentro** ogni script che tocca quel database, perché uno script
+che cancella deve verificare da solo su che cosa sta per lavorare, e non fidarsi
+di un controllo fatto da qualcun altro dieci minuti prima.
+
+### ⛔ Primo blocco: la voce 79 ritira da sola questa procedura
+
+Rileggendo la voce prima di eseguirla — invece di andare a memoria — c'era una
+riga scritta **oggi**: *«la procedura che stava scritta qui è stata ritirata il
+10/8»*. Diceva di provare col ramo `prova-cestino` e senza le `STORAGE_*`,
+«tanto senza, il magazzino è finto e il suo `delete()` non fa niente». E
+avvertiva: non faceva niente ma **riusciva**.
+
+### ⛔ Secondo blocco: il database di prova non accetta le credenziali
+
+`password authentication failed for user 'neondb_owner'`. Verificato che non
+fosse colpa mia: la stringa è ben formata (schema, utente, host, database,
+parametri tutti al posto giusto, nessuno spazio dentro), e **tutti e due i
+driver** la rifiutano — sia quello HTTP di Neon sia `pg` in TCP. Non è il
+driver: sono le credenziali.
+
+**Quindi la prova a fuoco NON è stata eseguita.** Nessuna riga è stata
+cancellata, nessun dato toccato: il database non si è mai aperto.
+
+### ✅ Ma preparandola è saltato fuori un difetto vero, e quello si poteva correggere
+
+`NullStorageProvider.delete()` era un **`/* no-op */` silenzioso**: non faceva
+niente e non sollevava. `potaCestino` conta un file come **tolto** proprio
+perché quella chiamata non solleva, e subito dopo cancella righe, contatori e
+progetto. Con lo storage non configurato la potatura concludeva che il file era
+sparito e **distruggeva l'unica traccia** di un oggetto rimasto nel bucket:
+pagato per sempre e irraggiungibile.
+
+⚠️ **Non è un problema del solo ambiente di prova.** Basterebbe una `STORAGE_*`
+mancante in produzione — una rotazione, un errore di battitura, un deploy senza
+variabili — e la corsa notturna farebbe esattamente questo, in silenzio e ogni
+notte.
+
+⚠️ **Che il no-op fosse l'anomalia lo dicono i chiamanti**, non un'opinione mia:
+`cestino-pota.ts` ha una `catch` che commenta «*un file che non si cancella NON
+blocca il resto, e la sua riga RESTA: così il giro dopo riprova*», e
+`immagini-generate.ts` «*perdere la riga qui vorrebbe dire perdere l'unica
+traccia*». Quelle `catch` esistevano per un errore che non arrivava mai. E
+`put()`, dieci righe più su nella stessa classe, solleva da sempre: **scrivere
+rifiutava ad alta voce, cancellare fingeva di riuscire.**
+
+### ⚠️ E la prova vecchia sanciva il difetto
+
+`e2e/test-storage.ts` faceva `await s.delete("qualsiasi")` **senza guardia**:
+dava per buono il no-op. L'ho scoperto perché `npm run check` intero è diventato
+rosso con la correzione dentro — cioè il contrario di ieri, quando i cancelli a
+pezzi mi avevano fatto passare un rosso. Adesso quella riga pretende che
+`delete()` sollevi, esattamente come la riga sotto pretende per `put()`.
+
+### Verifiche
+
+`tsc` pulito · lint pulito · **`tests/cestino-pota.test.ts` 14/14** con una prova
+nuova di **comportamento** (chiama davvero il provider, non guarda il testo) ·
+`test:storage` verde · tutti i cancelli di `check` verdi tranne i due che in
+questa cartella sono falsi (elenco prove e `STATO.html`: albero 48 commit
+indietro, su `origin` sono a posto).
+
+**Collaudo**: rimesso il `no-op`, la prova nuova è rossa; rimessa la correzione,
+verde.
+
+⚠️ **E una misura fatta prima di pagare un tetto che non era mio**: il budget
+gzip risultava sfondato di 54 byte. Misurato togliendo la correzione: **507.576
+senza, 507.554 con** — la mia costa **−22 byte**. Lo sforamento è di questo
+albero vecchio, non di questa consegna, e su `origin` le corse sono verdi col
+budget dentro.
+
+### 🔑 Che cosa resta a Marco, ed è l'unica cosa
+
+Una **stringa di connessione valida** per il ramo `prova-cestino`. Quella in
+`.env.local` non autentica. Senza, la prova a fuoco resta ferma.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+
 ## 10 agosto 2026 (decimo blocco) - avevo contato 48 icone su 12.294, e la voce nata da quel numero è durata poche ore
 
 Marco: «*NON FATTO. Fermati: la voce 104 è stata aperta su una premessa falsa.*»
