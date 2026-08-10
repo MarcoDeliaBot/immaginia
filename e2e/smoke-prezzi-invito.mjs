@@ -161,6 +161,47 @@ try {
     `codici sconto: titolo e schede allineati (${codiciGrafica.scarto}px), padding ${codiciGrafica.paddingX}x${codiciGrafica.paddingY}px`,
   );
 
+  // I blocchi principali della seconda meta' della pagina usano una sola
+  // colonna visiva. Il 10/8 confronto e invito erano larghi 1240px, i codici
+  // 1040px, mentre nelle FAQ il titolo partiva a 40px e le domande a 152,5px:
+  // ogni pezzo era plausibile da solo, ma la pagina aveva tre assi diversi.
+  const allineamentoBlocchi = await pg.evaluate(() => {
+    const rettangolo = (selettore) => {
+      const r = document.querySelector(selettore)?.getBoundingClientRect();
+      return r ? { sinistra: r.left, destra: r.right } : null;
+    };
+    const blocchi = {
+      confronto: rettangolo('[data-testid="prezzi-confronto"] .pz-tabella-wrap'),
+      codiciTitolo: rettangolo('[data-testid="prezzi-codici"] .sec-head'),
+      codiciSchede: rettangolo('[data-testid="prezzi-codici"] .pz-codici'),
+      faqTitolo: rettangolo('[data-testid="prezzi-faq"] .sec-head'),
+      faqDomande: rettangolo('[data-testid="prezzi-faq"] .pz-faq'),
+      invito: rettangolo('.pz-finale'),
+    };
+    const presenti = Object.values(blocchi).filter(Boolean);
+    const sinistre = presenti.map((r) => r.sinistra);
+    // I titoli hanno intenzionalmente una larghezza di lettura ridotta: devono
+    // condividere il bordo sinistro, non occupare tutta la riga. Il bordo
+    // destro si confronta soltanto fra le quattro superfici larghe.
+    const destre = [
+      blocchi.confronto,
+      blocchi.codiciSchede,
+      blocchi.faqDomande,
+      blocchi.invito,
+    ].filter(Boolean).map((r) => r.destra);
+    return {
+      mancanti: Object.keys(blocchi).filter((nome) => !blocchi[nome]),
+      scartoSinistra: Math.max(...sinistre) - Math.min(...sinistre),
+      scartoDestra: Math.max(...destre) - Math.min(...destre),
+    };
+  });
+  check(
+    allineamentoBlocchi.mancanti.length === 0 &&
+      allineamentoBlocchi.scartoSinistra <= 1 &&
+      allineamentoBlocchi.scartoDestra <= 1,
+    `confronto, codici, FAQ e invito sulla stessa colonna (scarti ${allineamentoBlocchi.scartoSinistra}px / ${allineamentoBlocchi.scartoDestra}px)`,
+  );
+
 
   // ── ⚠️ RISCRITTO IL 3/8, E VALE IN TUTTI E DUE GLI STATI ──────────────────
   // Prima pretendeva il contrassegno della promozione, punto. Ma finché i piani

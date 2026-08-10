@@ -22,6 +22,16 @@
 > percorso prezzi completi verdi, accessibilita' senza errori seri o critici,
 > contrasto globale senza regressioni e debito preesistente sceso da 20 a 19.
 >
+> **Confronto, codici, FAQ e invito sulla stessa colonna - 10 agosto 2026.**
+> La correzione precedente aveva allineato titolo e schede dei codici fra loro,
+> ma aveva lasciato l'intera sezione 200px piu' stretta del blocco superiore;
+> nelle FAQ titolo e domande partivano addirittura da due assi diversi. Misura
+> pubblica: x=92,5 per confronto e invito, x=192,5 per i codici, x=40 e 152,5
+> nelle FAQ. Ora le quattro superfici occupano la stessa colonna utile da
+> **1.240px**, con scarto renderizzato **0px** sui due bordi; a 375px coincidono
+> tutte fra x=20 e x=340. La prova automatica confronta l'intera pagina, non
+> piu' soltanto titolo e schede dentro una singola sezione.
+>
 > **Il blocco codici e' di nuovo una sezione, non due assi diversi - 10 agosto
 > 2026.** Marco ha trovato nella pagina intera uno scarto misurato di 159,5px:
 > titolo a 40px, schede a 199,5px; inoltre le card avevano padding zero. Ora il

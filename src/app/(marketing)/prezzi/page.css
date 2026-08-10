@@ -503,7 +503,8 @@
    mentre il testo toccava il bordo. Qui la larghezza appartiene alla SEZIONE:
    titolo e schede condividono lo stesso asse, e le schede si prendono il loro
    spazio interno esplicito. */
-.pz-codici-sec > .container { max-width: 1120px; }
+.pz-codici-sec > .container,
+.pz-faq-sec > .container { max-width: 1320px; }
 .pz-codici-sec .sec-head { margin-bottom: 24px; }
 .pz-codici {
   display: grid;
@@ -799,8 +800,8 @@
 
 .pz-codici,
 .pz-faq {
-  max-width: 1120px;
-  margin-inline: auto;
+  max-width: none;
+  margin-inline: 0;
 }
 
 .pz-faq + * { margin-top: 0; }

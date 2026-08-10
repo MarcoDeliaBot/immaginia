@@ -24,6 +24,25 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (diciottesimo blocco) - la seconda meta' dei prezzi usa una sola colonna
+
+La prima correzione del blocco **Codici sconto e passaparola** aveva risolto lo
+scarto interno fra titolo e schede, ma aveva fissato l'intera sezione a una
+colonna piu' stretta del confronto sopra. Contemporaneamente, nelle FAQ il
+titolo viveva nel contenitore largo e le domande in uno stretto: erano rimasti
+**tre assi diversi** su una stessa pagina.
+
+Misurato sulla pagina pubblica a 1.440px: confronto e invito finale occupavano
+1.240px da x=92,5; i codici soltanto 1.040px da x=192,5; il titolo FAQ partiva
+da x=40 e le domande da x=152,5. Ora confronto, codici, FAQ e invito usano tutti
+la stessa colonna utile da **1.240px**. Sul telefono condividono x=20 e x=340,
+senza scorrimento orizzontale.
+
+La prova permanente non controlla piu' soltanto l'allineamento interno dei
+codici: confronta i bordi renderizzati delle quattro superfici e i bordi
+sinistri dei titoli. Verificati nel browser desktop e telefono: scarto **0px**
+su entrambi i lati; TypeScript, build e percorso prezzi completi verdi.
+
 ## 10 agosto 2026 (diciassettesimo blocco) - il titolo e le schede dei codici tornano sulla stessa riga verticale
 
 Marco ha visto nello screenshot a pagina intera quello che la verifica della
