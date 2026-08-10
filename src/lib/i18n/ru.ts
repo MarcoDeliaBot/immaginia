@@ -1121,7 +1121,7 @@ export const ru: Record<TranslationKey, string> = {
   "support.rating.negative": "Не удовлетворен",
   "support.rating.neutral": "Хорошо",
   "support.rating.positive": "Доволен",
-  "support.feedbackComment": "Хотите что-нибудь добавить? (необязательно)",
+  "support.feedbackComment": "Хочешь что-нибудь добавить? (необязательно)",
   "support.feedbackPlaceholder": "Комментарий помогает нам улучшить…",
   "support.notNow": "Не сейчас",
   "support.feedbackSend": "Отправить отзыв",

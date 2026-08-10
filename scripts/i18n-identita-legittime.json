@@ -656,52 +656,6 @@
  "elements.cat.stickers": [
   "nl"
  ],
- "elements.tec.cloud": [
-  "cs",
-  "de",
-  "mt",
-  "nl",
-  "sk"
- ],
- "elements.tec.database": [
-  "da",
-  "it",
-  "nl",
-  "no"
- ],
- "elements.tec.router": [
-  "cs",
-  "da",
-  "de",
-  "es",
-  "hu",
-  "it",
-  "mt",
-  "nl",
-  "pl",
-  "pt",
-  "ro",
-  "sk",
-  "sv"
- ],
- "elements.tec.server": [
-  "cs",
-  "da",
-  "de",
-  "es",
-  "et",
-  "hu",
-  "it",
-  "mt",
-  "nl",
-  "no",
-  "pl",
-  "pt",
-  "ro",
-  "sk",
-  "sq",
-  "sv"
- ],
  "feedback.send": [
   "da",
   "no"

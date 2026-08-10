@@ -172,6 +172,42 @@ const percorsoElenco = join(
 const legittime = JSON.parse(readFileSync(percorsoElenco, "utf8"));
 const ammessa = (lang, k) => (legittime[k] ?? []).includes(lang);
 
+// ── L'ELENCO CONTROLLA SE STESSO (10/8) ─────────────────────────────────────
+// Un permesso che sopravvive alla sua chiave e' peggio di nessun permesso: e'
+// un buco che nessuno vede. E' successo lo stesso giorno in cui l'elenco e'
+// nato — le nove chiavi delle icone tecniche sono state cancellate un'ora dopo
+// essere state tradotte, e le loro quattro autorizzazioni sono rimaste li',
+// pronte a legittimare in anticipo una chiave futura con lo stesso nome.
+// Quindi ogni riga dell'elenco deve reggere tre prove:
+//  · la chiave esiste ancora in inglese;
+//  · il codice lingua esiste davvero (un refuso «pr» al posto di «pt» sarebbe
+//    un permesso che non serve a niente e non lo direbbe nessuno);
+//  · la coppia e' ANCORA identica all'inglese — se qualcuno l'ha tradotta, il
+//    permesso non serve piu' e va tolto, o resta a coprire un caso diverso da
+//    quello per cui era stato dato.
+let elenco = 0;
+{
+  const codici = new Set(DIZ.keys());
+  for (const [k, langs] of Object.entries(legittime)) {
+    if (!EN.has(k)) {
+      console.log(`   ✖ ${k} · autorizzata ma non esiste piu' in inglese`);
+      elenco++;
+      continue;
+    }
+    for (const lang of langs) {
+      if (!codici.has(lang)) {
+        console.log(`   ✖ ${k} · «${lang}» non e' una lingua che esiste`);
+        elenco++;
+        continue;
+      }
+      const v = DIZ.get(lang).get(k);
+      if (v !== EN.get(k))
+        console.log(`   ✖ ${lang} · ${k} · autorizzata come identica, ma dice «${v}»`),
+          elenco++;
+    }
+  }
+}
+
 let nuove = 0;
 for (const [lang, d] of DIZ)
   for (const [k, v] of d) {
@@ -180,14 +216,31 @@ for (const [lang, d] of DIZ)
     console.log(`   ${lang} · ${k} · «${v}» — identica all'inglese e non nell'elenco`);
     nuove++;
   }
-console.log(`   ${nuove} righe segnalate`);
+console.log(`   ${nuove} righe segnalate · ${elenco} permessi dormienti nell'elenco`);
 controllo(
   "una chiave identica all'inglese e fuori dall'elenco",
   !ammessa("ru", "__chiave_che_non_esiste__"),
 );
+// I tre controlli positivi dell'auto-validazione: si provano su un elenco
+// finto, cosi' la prova non dipende da un difetto vero che oggi non c'e'.
+{
+  const codici = new Set(DIZ.keys());
+  const finto = { "__chiave_sparita__": ["it"], "np.f.a4": ["zz"], "dash.home": ["ru"] };
+  const visti = { sparita: false, lingua: false, tradotta: false };
+  for (const [k, langs] of Object.entries(finto)) {
+    if (!EN.has(k)) { visti.sparita = true; continue; }
+    for (const lang of langs) {
+      if (!codici.has(lang)) { visti.lingua = true; continue; }
+      if (DIZ.get(lang).get(k) !== EN.get(k)) visti.tradotta = true;
+    }
+  }
+  controllo("un permesso su una chiave sparita", visti.sparita);
+  controllo("un permesso con un codice lingua inesistente", visti.lingua);
+  controllo("un permesso su una coppia ormai tradotta", visti.tradotta);
+}
 
 // ── esito ────────────────────────────────────────────────────────────────────
 console.log(
-  `\n${alfabeto + persi + nuove} difetti · ${sospette.size} sospetti da leggere · ${rotte} sonde rotte`,
+  `\n${alfabeto + persi + nuove + elenco} difetti · ${sospette.size} sospetti da leggere · ${rotte} sonde rotte`,
 );
-if (rotte || alfabeto || persi || nuove) process.exit(1);
+if (rotte || alfabeto || persi || nuove || elenco) process.exit(1);

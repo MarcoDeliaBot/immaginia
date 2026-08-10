@@ -1124,7 +1124,7 @@ export const be: Record<TranslationKey, string> = {
   "support.rating.negative": "Не задаволены",
   "support.rating.neutral": "Добра",
   "support.rating.positive": "Задаволены",
-  "support.feedbackComment": "Хочаце што-небудзь дадаць? (неабавязкова)",
+  "support.feedbackComment": "Хочаш нешта дадаць? (неабавязкова)",
   "support.feedbackPlaceholder": "Каментарый дапамагае нам палепшыць...",
   "support.notNow": "Не цяпер",
   "support.feedbackSend": "Адправіць водгук",

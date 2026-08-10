@@ -19,10 +19,14 @@
 // in bulgaro «-те» e' anche l'articolo determinativo plurale («страниците» =
 // le pagine) e in slovacco «-te» e' un locativo («v projekte»), quindi una rete
 // sui verbi segnalerebbe centinaia di righe giuste.
-// ⚠️ Il TEDESCO resta fuori di proposito: «Sie» maiuscolo e' tanto la forma di
-// cortesia quanto «essi/esse» a inizio frase, e su dodici righe segnalate sette
-// erano «Sie» = «esse». Un cancello che sbaglia piu' di quanto prende si impara
-// a ignorare. Il tedesco lo controlla la rilettura, non questo file.
+// ⚠️ Il TEDESCO c'e' dal 10/8, ma a un patto. «Sie» maiuscolo e' tanto la forma
+// di cortesia quanto «essi/esse» a inizio frase, e delle righe segnalate sette
+// erano «Sie» = «esse»: un cancello che sbaglia piu' di quanto prende si impara
+// a ignorare. Quindi quelle sette stanno in `ECCEZIONI_DE`, **con il testo
+// esatto**: se qualcuno riscrive la frase, l'eccezione non combacia piu' e la
+// riga torna sotto esame. Un'eccezione che non aggancia piu' niente e' un
+// permesso dormiente ed e' anch'essa un errore, come nell'elenco delle
+// identita' legittime.
 //
 // ── OGNI LINGUA PORTA IL SUO CONTROLLO POSITIVO ──
 // «Zero» vale solo se la sonda sa vedere: la prima versione di questa misura
@@ -60,6 +64,22 @@ const CORTESIA = {
   sl: /(?<![\p{L}])(vi|vas|vam|vaš\p{L}*)(?![\p{L}])/giu,
   hr: /(?<![\p{L}])(vi|vas|vam|vaš\p{L}*)(?![\p{L}])/giu,
   pt: /(?<![\p{L}])(você|vocês)(?![\p{L}])|(?<![\p{L}])(o|a|os|as)\s+(seu|sua|seus|suas)(?![\p{L}])/giu,
+  // Solo le maiuscole: «sie» e «ihr» minuscoli sono «essi» e «suo», non cortesia.
+  de: /(?<![\p{L}])(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)(?![\p{L}])/gu,
+};
+
+// Le sette righe tedesche in cui «Sie»/«Ihr» maiuscoli NON sono cortesia:
+// sei volte «essi/esse» a inizio frase o dopo i due punti, e una volta «ihr»
+// plurale confidenziale («Ihr könnt euch…», che si rivolge a due amici).
+// Il testo e' quello esatto: se cambia, l'eccezione decade da sola.
+const ECCEZIONI_DE = {
+  "messages.notFriends": "Ihr könnt euch nur als Freunde schreiben. Sende zuerst eine Freundschaftsanfrage!",
+  "rep.subtitle": "Sie entsteht aus überprüften Fakten: hilfreiche Kritiken, freigegebene Projekte, veröffentlichte Arbeiten. Nicht aus Likes.",
+  "attivita.privacy": "Dient nur dazu, dir deinen Verlauf zu zeigen. Sie wird nicht zur Profilbildung genutzt und niemand sonst kann sie lesen.",
+  "collage.fillAllHint": "Wähle sie alle auf einmal: Sie füllen die leeren Zellen in Leserichtung, oben links zuerst.",
+  "blocks.mine.hint": "Speichere deinen Kopfbereich mit dem Logo und finde ihn in jedem Projekt wieder. Sie bleiben auf diesem Rechner: in einem anderen Browser sind sie nicht da.",
+  "brand.colorsHint": "Bis zu {n}. Sie erscheinen im Farbwähler unter «Deine Marke».",
+  "diagram.aiDropped": "{n} Verbindungen verworfen: Sie zeigten auf nicht vorhandene Kästen oder wiederholten eine bereits gezeichnete.",
 };
 
 /** Una frase finta per lingua: la rete DEVE vederla. */
@@ -67,6 +87,7 @@ const PROVE = {
   ru: "Ваш проект", be: "Ваш праект", uk: "Ваш проєкт", bg: "Вашият проект",
   cs: "Váš projekt", sk: "Váš projekt", el: "το έργο σας", lt: "Jūsų projektas",
   lv: "Jūsu projekts", sl: "Vaš projekt", hr: "Vaš projekt", pt: "o seu projeto",
+  de: "Klicken Sie auf Ihr Projekt",
 };
 
 const leggi = (f) => {
@@ -79,10 +100,15 @@ const leggi = (f) => {
 };
 
 let difetti = 0;
+const eccezioniUsate = new Set();
 for (const [lang, re] of Object.entries(CORTESIA)) {
   const fuori = [];
   for (const [k, v] of leggi(`${lang}.ts`)) {
     if (LEGALI(k)) continue;
+    if (lang === "de" && ECCEZIONI_DE[k] === v) {
+      eccezioniUsate.add(k);
+      continue;
+    }
     re.lastIndex = 0;
     if (re.test(v)) fuori.push(`${k}: ${v}`);
   }
@@ -101,8 +127,17 @@ for (const [lang, re] of Object.entries(CORTESIA)) {
   rotte++;
 }
 
+// Un'eccezione che non aggancia piu' niente e' un permesso dormiente: la frase
+// e' stata riscritta, e l'esenzione resta li' pronta a coprire un'altra cosa.
+let dormienti = 0;
+for (const k of Object.keys(ECCEZIONI_DE)) {
+  if (eccezioniUsate.has(k)) continue;
+  console.log(`✖ eccezione tedesca dormiente: ${k} non combacia piu' con il testo dichiarato`);
+  dormienti++;
+}
+
 const n = Object.keys(CORTESIA).length;
 console.log(
-  `registro: ${difetti} righe di cortesia fuori dai blocchi legali · controlli positivi ${n - rotte}/${n}`,
+  `registro: ${difetti} righe di cortesia fuori dai blocchi legali · ${dormienti} eccezioni dormienti · controlli positivi ${n - rotte}/${n}`,
 );
-if (difetti || rotte) process.exit(1);
+if (difetti || rotte || dormienti) process.exit(1);
