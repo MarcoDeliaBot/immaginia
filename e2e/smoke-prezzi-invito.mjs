@@ -140,6 +140,27 @@ try {
   }
   await pg.setViewportSize({ width: 1400, height: 1000 });
 
+  // Titolo e schede dei codici devono condividere davvero la stessa griglia.
+  // Il 10/8 il titolo partiva a 40px e le schede a 199,5px: entrambe le parti
+  // erano sane prese da sole, ma il max-width viveva soltanto sulla griglia.
+  // Inoltre `.card` non porta padding per costruzione, e qui nessuno glielo
+  // aveva dato. Si misura il risultato renderizzato, non il nome delle classi.
+  const codiciGrafica = await pg.locator('[data-testid="prezzi-codici"]').evaluate((sezione) => {
+    const titolo = sezione.querySelector(".sec-head")?.getBoundingClientRect();
+    const griglia = sezione.querySelector(".pz-codici")?.getBoundingClientRect();
+    const scheda = sezione.querySelector(".pz-codici .card");
+    const stile = scheda ? getComputedStyle(scheda) : null;
+    return {
+      scarto: Math.abs((titolo?.left ?? -999) - (griglia?.left ?? 999)),
+      paddingX: Number.parseFloat(stile?.paddingLeft ?? "0"),
+      paddingY: Number.parseFloat(stile?.paddingTop ?? "0"),
+    };
+  });
+  check(
+    codiciGrafica.scarto <= 1 && codiciGrafica.paddingX >= 20 && codiciGrafica.paddingY >= 20,
+    `codici sconto: titolo e schede allineati (${codiciGrafica.scarto}px), padding ${codiciGrafica.paddingX}x${codiciGrafica.paddingY}px`,
+  );
+
 
   // ── ⚠️ RISCRITTO IL 3/8, E VALE IN TUTTI E DUE GLI STATI ──────────────────
   // Prima pretendeva il contrassegno della promozione, punto. Ma finché i piani

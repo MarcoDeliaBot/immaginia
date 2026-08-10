@@ -703,7 +703,7 @@ export default async function PrezziPage({
         </section>
 
         {/* ── SCONTI E SEGNALAZIONI ──────────────────────────────────────── */}
-        <section className="sec">
+        <section className="sec pz-codici-sec" data-testid="prezzi-codici">
           <div className="container">
             <div className="sec-head">
               <h2>Codici sconto e passaparola</h2>

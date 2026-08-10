@@ -22,6 +22,13 @@
 > percorso prezzi completi verdi, accessibilita' senza errori seri o critici,
 > contrasto globale senza regressioni e debito preesistente sceso da 20 a 19.
 >
+> **Il blocco codici e' di nuovo una sezione, non due assi diversi - 10 agosto
+> 2026.** Marco ha trovato nella pagina intera uno scarto misurato di 159,5px:
+> titolo a 40px, schede a 199,5px; inoltre le card avevano padding zero. Ora il
+> contenitore da 1.120px appartiene alla sezione intera, titolo e griglia hanno
+> **0px di scarto** e le schede hanno spazio interno esplicito anche sul
+> telefono. Una prova nel browser misura posizione e padding renderizzati.
+>
 > **La voce attiva della navigazione si SENTE, non solo si vede — 5 agosto
 > 2026.** Senza numero di release. La sezione corrente era marcata unicamente da
 > `text-violet-700` / `bg-violet-100`: chi usa un lettore di schermo non aveva

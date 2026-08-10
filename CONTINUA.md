@@ -24,6 +24,26 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (diciassettesimo blocco) - il titolo e le schede dei codici tornano sulla stessa riga verticale
+
+Marco ha visto nello screenshot a pagina intera quello che la verifica della
+sola apertura non poteva mostrare: nella sezione **Codici sconto e
+passaparola** il titolo partiva a 40px e le schede a 199,5px, mentre il testo
+delle schede toccava il bordo. Non era una sensazione: **159,5px di scarto** e
+`padding: 0` misurati sulla pagina pubblica.
+
+La causa erano due regole separate: il limite di larghezza viveva sulla sola
+griglia delle schede, non sulla sezione intera; inoltre la `.card` condivisa
+disegna fondo, bordo e ombra ma lascia intenzionalmente lo spazio interno alle
+singole superfici, e qui mancava.
+
+Ora titolo e schede condividono il contenitore da 1.120px, la griglia parte
+senza margine aggiuntivo e le schede hanno 26x24px di spazio interno su desktop,
+20x22px sul telefono. Verificato nel browser: **0px di scarto** in entrambe le
+misure, nessuno sforamento mobile. La prova permanente dentro
+`smoke-prezzi-invito.mjs` legge posizione e padding renderizzati: non puo'
+tornare verde soltanto perche' le classi hanno il nome giusto.
+
 ## 10 agosto 2026 (sedicesimo blocco) - la cassa si apre dal server, non dalla grafica
 
 *(Marco: «non autorizzo ancora l'apertura pubblica del Pro: autorizzo il
