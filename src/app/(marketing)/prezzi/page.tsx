@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { Briciole } from "@/components/briciole";
 import { JsonLd } from "@/components/json-ld";
@@ -11,7 +12,15 @@ import { SiteFooter, SiteHeader } from "@/features/marketing/site-chrome";
 // (`Math.round(x * 100)`), e qui i centesimi ce li ho già interi. Ogni
 // passaggio per la virgola mobile su del denaro è un'occasione di sbagliare
 // che non serve a niente: `7.9 * 12` fa `94.80000000000001`.
-import { LISTINO, euroDaCentesimi, mesiRegalati } from "@/features/prezzi/listino";
+// ⚠️ `QUOTE` ARRIVA DA QUI, E NON COSTA NIENTE (10/8). Il commento storico
+// accanto a `RIGHE_CONFRONTO` diceva che le quote vanno scritte a mano perché
+// importarle costa 1.245 byte sul pacchetto dell'editor: quella misura vale per
+// `KIT_PER_PIANO` di `features/brand`, che è un ALTRO modulo. `listino.ts`
+// questa pagina lo importa già tre righe più su — prendere anche `QUOTE` da lì
+// è un import in più su un file già caricato, cioè zero byte, e toglie di mezzo
+// la classe di difetti che il commento stesso chiamava «un difetto in attesa»
+// (l'8/8 la tabella diceva «5 GB» mentre l'elenco sopra diceva 25).
+import { LISTINO, QUOTE, euroDaCentesimi, mesiRegalati } from "@/features/prezzi/listino";
 import {
   CANVA_BUSINESS_ANNO,
   CANVA_PRO_ANNO,
@@ -78,6 +87,46 @@ import "./page.css";
 // L'unica lettura è `postiPromo()`, ed è in cache: è una pagina pubblica, e
 // ogni visitatore sarebbe una lettura. Il 26/7 la quota Neon è finita per meno
 // di così.
+//
+// ─────────────────────────────────────────────────────────────────────────────
+// L'APERTURA RIFATTA IL 10/8 — QUATTRO COSE, E UNA MISURA CHE LE HA CHIESTE
+//
+// Marco è arrivato con un concept disegnato fuori dal progetto. I suoi prezzi
+// erano tutti veri (verificati uno per uno contro `listino.ts`), ma toglieva
+// tre cose che non si possono togliere — il rinnovo dal secondo anno, il
+// prezzo mensile, e il confronto con Canva — e ne aggiungeva quattro che
+// mancavano davvero. Sono quelle quattro, e basta quelle.
+//
+// ── LA MISURA CHE LE GIUSTIFICA (browser, build di produzione) ──
+// A 1440×900 il primo prezzo cadeva a **929px**, cioè sotto la piega: si
+// vedevano un titolo alto 280px e un sottotitolo, e nessun numero. E l'avviso
+// «oggi non si può comprare nulla» stava a **1633px**, sepolto dentro la
+// scheda Pro — due schermate sotto. A 375px era peggio: la scheda Pro a 1564px
+// e l'avviso a 2652px, cioè oltre tre schermate.
+// Quindi il problema non era estetico: la pagina teneva nascosta fino a metà
+// scorrimento **l'unica cosa che cambia la lettura di tutti i prezzi**.
+//
+// ── LE QUATTRO ──
+//  1. `.pz-beta` — la fascia della beta sale IN CIMA, sopra il selettore, e si
+//     porta dietro il contrassegno `prezzi-avviso-beta` che prima viveva sotto
+//     il pulsante del Pro. Non è un duplicato: è lo stesso avviso, spostato
+//     dove si legge. Compare solo finché `PIANI_A_PAGAMENTO_ATTIVI` è falsa.
+//  2. `.pz-perche` — una riga «per chi è» su ognuna delle tre schede. I testi
+//     li ha scritti Marco. ⚠️ Nessuno dei tre dice «senza limiti»: l'AI e lo
+//     spazio hanno quote, e prometterlo sul gratuito sarebbe la stessa classe
+//     di frase che `tests/prezzi-verita.test.ts` esiste per impedire.
+//  3. Le garanzie prendono un'icona ciascuna (scudo, ciclo, cartella). Sono
+//     `<svg aria-hidden>`: decorano una frase che si legge già da sola.
+//  4. Il confronto si raggruppa per categoria — un `<tbody>` per gruppo, con
+//     l'intestazione in `scope="colgroup"`. Tredici righe di fila non si
+//     leggono; cinque gruppi da due-tre sì.
+//
+// ── E IL CONTRASSEGNO DEL PRO NON MENTE PIÙ ──
+// Diceva «Il più scelto» su un piano che **non ha mai venduto una copia**: i
+// pagamenti sono spenti. È lo stesso identico difetto che questa pagina si
+// rifiuta di fare trenta righe più sotto, dove il contatore «restano N posti»
+// resta nascosto durante la beta perché sarebbe un numero inventato. Adesso si
+// deriva: «Consigliato» finché non si vende, «Il più scelto» quando si venderà.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
@@ -193,13 +242,19 @@ export default async function PrezziPage({
         />
 
         {/* ── APERTURA ───────────────────────────────────────────────────── */}
-        <section className="sec">
+        <section className="sec pz-hero">
           <div className="container">
             <Briciole percorso="/prezzi" className="pz-briciole" />
             <EventoPagina evento={EVENTI.prezzi} />
 
+            {/* ⚠️ IL TITOLO NON CAMBIA, ED È UNA DECISIONE DI MARCO (10/8). Il
+                concept proponeva «Prezzi semplici, senza sorprese» come `h1`.
+                Dice una cosa che dice chiunque; «L'editor è gratis» dice la
+                nostra, ed è anche il titolo che i motori hanno già indicizzato.
+                La frase del concept vive quindi come soprattitolo, dove il suo
+                lavoro — annunciare il tono della pagina — lo fa lo stesso. */}
             <div className="sec-head">
-              <p className="eyebrow">Prezzi</p>
+              <p className="eyebrow">Prezzi semplici, senza sorprese</p>
               <h1>L&apos;editor è gratis. Per sempre, davvero.</h1>
               <p className="lead">
                 Non «gratis finché non ti serve qualcosa»: rimuovere lo sfondo,
@@ -208,6 +263,39 @@ export default async function PrezziPage({
                 spazio e per lavorare in più persone.
               </p>
             </div>
+
+            {/* ── LA FASCIA DELLA BETA ─────────────────────────────────────
+                ⚠️ STA QUI, SOPRA I PREZZI, E NON È UNA SCELTA GRAFICA. Misurato
+                il 10/8 sulla versione precedente: questo stesso avviso viveva
+                sotto il pulsante del Pro, a 1633px su desktop e a 2652px su
+                telefono. Cioè chi leggeva i tre prezzi — tutti — li leggeva
+                credendo di poterli pagare, e scopriva il contrario due
+                schermate dopo, ammesso che arrivasse.
+                Sparisce da sé quando i pagamenti si accendono: la condizione è
+                la stessa costante che governa i pulsanti e il contrassegno. */}
+            {!PIANI_A_PAGAMENTO_ATTIVI && (
+              <div className="pz-beta" data-testid="prezzi-fascia-beta">
+                <span className="pz-beta-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" strokeLinecap="round" />
+                    <circle cx="12" cy="12" r="4" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="pz-beta-titolo">Oggi è tutto gratis in beta</p>
+                  {/* ⚠️ CORTA DI PROPOSITO. La prima stesura diceva la stessa
+                      cosa in tre frasi e su un telefono occupava sei righe: un
+                      avviso lungo si salta, e questo è l'unico che non si può
+                      saltare. Restano i tre fatti — quando valgono i prezzi,
+                      che oggi non si compra, che non serve la carta. */}
+                  <p className="pz-beta-riga" data-testid="prezzi-avviso-beta">
+                    Questi sono i prezzi dal lancio:{" "}
+                    <strong>oggi non si può comprare nulla</strong> e non serve
+                    la carta. Tutto quello che vedi qui sotto è già incluso.
+                  </p>
+                </div>
+              </div>
+            )}
 
             {/* ── IL SELETTORE ─────────────────────────────────────────────
                 `aria-current` è il pezzo che conta: dice al lettore di schermo
@@ -247,6 +335,12 @@ export default async function PrezziPage({
                   <span className="per"> per sempre</span>
                 </div>
                 <p className="yr">Senza carta di credito. Non te la chiediamo nemmeno dopo.</p>
+                {/* ⚠️ «Per iniziare con l'editor completo», e NON «senza
+                    limiti»: l'AI ha 40 operazioni al mese e lo spazio 500 MB.
+                    La riga sotto le elenca entrambe — una promessa di
+                    illimitatezza tre righe sopra le proprie quote è il modo
+                    più veloce di farsi dare del bugiardo. */}
+                <p className="pz-perche">Per iniziare con l&apos;editor completo</p>
                 <ul>
                   {COSA_RESTA_GRATIS.map((r) => (
                     <li key={r}>{r}</li>
@@ -263,7 +357,16 @@ export default async function PrezziPage({
               <article className="plan pro card pz-piano" data-testid="piano-pro">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2>Pro</h2>
-                  <span className="pro-badge">Il più scelto</span>
+                  {/* ⚠️ «IL PIÙ SCELTO» SU UN PIANO CHE NON HA MAI VENDUTO UNA
+                      COPIA È UN NUMERO INVENTATO, e questa pagina ne rifiuta
+                      già uno trenta righe più sotto: il contatore «restano N
+                      posti» resta nascosto durante la beta esattamente per
+                      questo. Finché i pagamenti sono spenti nessuno ha scelto
+                      niente, quindi si dice «Consigliato» — che è vero, perché
+                      lo consigliamo noi. Autorizzato da Marco il 10/8. */}
+                  <span className="pro-badge">
+                    {PIANI_A_PAGAMENTO_ATTIVI ? "Il più scelto" : "Consigliato"}
+                  </span>
                 </div>
 
                 {/* ⚠️ IL CONTRASSEGNO SI DERIVA, NON SI SCRIVE (3/8).
@@ -321,6 +424,8 @@ export default async function PrezziPage({
                   </p>
                 )}
 
+                <p className="pz-perche">Per creator e piccoli studi</p>
+
                 <ul>
                   {COSA_C_E_NEL_PRO.map((r) => (
                     <li key={r}>{r}</li>
@@ -339,13 +444,14 @@ export default async function PrezziPage({
                   >
                     {PIANI_A_PAGAMENTO_ATTIVI ? "Passa a Pro" : "Entra nella beta — è gratis"}
                   </Link>
+                  {/* ⚠️ L'AVVISO ESTESO NON È SPARITO: è salito nella fascia in
+                      cima alla pagina (`prezzi-fascia-beta`), dove lo si legge
+                      PRIMA dei prezzi invece che due schermate sotto. Qui resta
+                      una riga sola, perché chi ha appena letto il pulsante deve
+                      poter sapere dov'è finito il pagamento senza risalire. */}
                   {!PIANI_A_PAGAMENTO_ATTIVI && (
-                    <p className="pz-dopo mt-3" data-testid="prezzi-avviso-beta">
-                      I piani a pagamento non sono ancora attivi:{" "}
-                      <strong>oggi non si può comprare nulla</strong>. Durante la beta
-                      ogni funzione elencata qui sopra è già inclusa, gratis e senza
-                      carta di credito. Questi prezzi dicono quanto costerà, non
-                      quanto costa.
+                    <p className="pz-dopo mt-3">
+                      Ti iscrivi alla beta: nessun addebito, nessuna carta.
                     </p>
                   )}
                 </div>
@@ -366,6 +472,8 @@ export default async function PrezziPage({
                   Nessun aumento programmato: l&apos;Ultra costa così anche al
                   rinnovo.
                 </p>
+                <p className="pz-perche">Per chi usa molta AI e gestisce più brand</p>
+
                 <ul>
                   {COSA_C_E_NELL_ULTRA.map((r) => (
                     <li key={r}>{r}</li>
@@ -379,20 +487,24 @@ export default async function PrezziPage({
               </article>
             </div>
 
-            {/* ── LE TRE OBIEZIONI VERE ─────────────────────────────────── */}
+            {/* ── LE TRE OBIEZIONI VERE ───────────────────────────────────
+                ⚠️ L'ICONA È DECORAZIONE, E LO DICHIARA. Ogni `<svg>` porta
+                `aria-hidden`: la frase accanto si legge già da sola, e un
+                lettore di schermo che annunciasse «immagine» prima di ogni
+                garanzia aggiungerebbe rumore, non informazione. Sono disegnate
+                a mano con `stroke: currentColor` — nessun file, nessuna
+                richiesta di rete, e il colore lo eredita dal testo. */}
             <div className="pz-garanzie">
-              <p className="pz-garanzia">
-                <strong>Si disdice quando vuoi.</strong> Un clic dalle
-                impostazioni, senza scrivere a nessuno e senza spiegare perché.
-              </p>
-              <p className="pz-garanzia">
-                <strong>I progetti restano tuoi.</strong> Anche senza abbonamento
-                puoi aprirli, modificarli e scaricarli: non si chiudono a chiave.
-              </p>
-              <p className="pz-garanzia">
-                <strong>Prezzi IVA inclusa.</strong> Quello che vedi è quello che
-                paghi — niente sorprese alla cassa.
-              </p>
+              {GARANZIE.map((g) => (
+                <p className="pz-garanzia" key={g.titolo}>
+                  <span className="pz-garanzia-ic" aria-hidden="true">
+                    <Icona nome={g.icona} />
+                  </span>
+                  <span>
+                    <strong>{g.titolo}</strong> {g.testo}
+                  </span>
+                </p>
+              ))}
             </div>
           </div>
         </section>
@@ -424,22 +536,38 @@ export default async function PrezziPage({
                     <th scope="col">Ultra</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {RIGHE_CONFRONTO.map((riga) => (
-                    <tr key={riga.cosa}>
-                      <th scope="row">{riga.cosa}</th>
-                      <td data-piano="Gratis">
-                        <Cella valore={riga.gratis} />
-                      </td>
-                      <td data-piano="Pro">
-                        <Cella valore={riga.pro} />
-                      </td>
-                      <td data-piano="Ultra">
-                        <Cella valore={riga.ultra} />
-                      </td>
+                {/* ⚠️ UN `<tbody>` PER GRUPPO, e non un `<tr>` travestito da
+                    titolo. Raggruppare più righe è ESATTAMENTE ciò per cui
+                    esiste `tbody`: una tabella può averne quanti ne vuole, e i
+                    lettori di schermo li annunciano come sezioni. L'etichetta
+                    del gruppo è una `<th scope="colgroup">`, quindi si legge
+                    come intestazione di ciò che segue e non come una cella
+                    vuota. Su telefono la tabella diventa un elenco di blocchi e
+                    il gruppo resta il suo separatore: senza, tredici righe
+                    sciolte non dicono più a che cosa appartengono. */}
+                {GRUPPI_CONFRONTO.map((gruppo) => (
+                  <tbody key={gruppo.nome}>
+                    <tr className="pz-gruppo">
+                      <th scope="colgroup" colSpan={4}>
+                        {gruppo.nome}
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
+                    {gruppo.righe.map((riga) => (
+                      <tr key={riga.cosa}>
+                        <th scope="row">{riga.cosa}</th>
+                        <td data-piano="Gratis">
+                          <Cella valore={riga.gratis} />
+                        </td>
+                        <td data-piano="Pro">
+                          <Cella valore={riga.pro} />
+                        </td>
+                        <td data-piano="Ultra">
+                          <Cella valore={riga.ultra} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
               </table>
             </div>
 
@@ -611,31 +739,157 @@ const Cella = ({ valore }: { valore: Valore }) => {
 };
 
 /**
- * ⚠️ LE QUOTE SONO SCRITTE A MANO, E NON È UNA SVISTA — è la stessa decisione
- * già presa in `COSA_C_E_NEL_PRO`, per la stessa ragione misurata: importare
- * `KIT_PER_PIANO` da `features/brand` costa **+1.245 byte** sul pacchetto
- * iniziale dell'editor, perché trascina il listino in un chunk condiviso, e il
- * budget di qualità diventa rosso. A legare i due posti è
- * `tests/prezzi-verita.test.ts`, che importa entrambi — cosa che un test può
- * fare senza pesare su niente — e diventa rosso se divergono.
+ * ⚠️ LE QUOTE NON SONO PIÙ SCRITTE A MANO (10/8), E IL COMMENTO CHE LO
+ * IMPONEVA ERA UN EQUIVOCO. Diceva: importarle costa **+1.245 byte** sul
+ * pacchetto iniziale dell'editor. Quella misura è vera, ma riguarda
+ * `KIT_PER_PIANO` di `features/brand` — un altro modulo, che trascina con sé
+ * mezza cartella. `QUOTE` sta in `listino.ts`, che **non importa niente** e che
+ * questa pagina importa già in cima per `LISTINO` e `euroDaCentesimi`: leggerne
+ * un secondo nome è zero byte, misurabili come tali.
+ *
+ * Il commento vecchio si chiudeva da solo dicendo la verità: «non è un doppione
+ * da tollerare — è un difetto in attesa». L'8/8 quel difetto era già scattato
+ * (la riga diceva «5 GB» mentre l'elenco sopra diceva 25, in produzione, per
+ * un'ora). Adesso non può più: il numero è uno solo.
  */
-const RIGHE_CONFRONTO: { cosa: string; gratis: Valore; pro: Valore; ultra: Valore }[] = [
-  { cosa: "Editor completo, progetti illimitati", gratis: true, pro: true, ultra: true },
-  { cosa: "Rimuovere lo sfondo, ridimensionare, tutti i font", gratis: true, pro: true, ultra: true },
-  { cosa: "Modelli del catalogo libero", gratis: true, pro: true, ultra: true },
-  { cosa: "Modelli riservati agli abbonati", gratis: false, pro: true, ultra: true },
-  { cosa: "Brand Kit", gratis: "1", pro: "5", ultra: "15" },
-  // ⚠️ 8/8: questa riga diceva ancora «5 GB» mentre l'elenco due blocchi sopra
-  // diceva già 25, e la pagina si è contraddetta IN PRODUZIONE per un'ora.
-  // Le quote stanno in `features/storage/quota.ts`: se cambiano lì e non qui,
-  // il confronto mente. Non è un doppione da tollerare — è un difetto in attesa.
-  { cosa: "Spazio per i progetti", gratis: "500 MB", pro: "25 GB", ultra: "100 GB" },
-  { cosa: "Immagini AI che restano salvate", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
-  { cosa: "Bacheche condivise col team", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
-  { cosa: "Canzoni con voce, ogni mese", gratis: false, pro: false, ultra: "in arrivo" },
-  { cosa: "Sottotitoli automatici ai video", gratis: true, pro: true, ultra: true },
-  { cosa: "Profilo pubblico e galleria", gratis: true, pro: true, ultra: true },
+const spazio = (mb: number): string => (mb >= 1_000 ? `${mb / 1_000} GB` : `${mb} MB`);
+
+/** `1500` → `«1.500»`. Il punto delle migliaia è quello italiano. */
+const migliaia = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+/**
+ * Il confronto, RAGGRUPPATO PER CATEGORIA (10/8).
+ *
+ * ⚠️ L'ordine dei gruppi non è casuale: si apre con ciò che il piano gratuito
+ * dà già per intero — quattro righe su cinque con la spunta in tutte e tre le
+ * colonne — perché è la nostra differenza vera da Canva, e chiuderla in fondo
+ * la nasconde. I gruppi dove si paga vengono dopo.
+ *
+ * ⚠️ «Operazioni AI al mese» è una RIGA NUOVA, e mancava: era il vantaggio
+ * principale del Pro (dieci volte il gratuito) e nel confronto non compariva.
+ */
+const GRUPPI_CONFRONTO: {
+  nome: string;
+  righe: { cosa: string; gratis: Valore; pro: Valore; ultra: Valore }[];
+}[] = [
+  {
+    nome: "Crea e modifica",
+    righe: [
+      { cosa: "Editor completo, progetti illimitati", gratis: true, pro: true, ultra: true },
+      {
+        cosa: "Rimuovere lo sfondo, ridimensionare, tutti i font",
+        gratis: true,
+        pro: true,
+        ultra: true,
+      },
+      { cosa: "Modelli del catalogo libero", gratis: true, pro: true, ultra: true },
+      { cosa: "Modelli riservati agli abbonati", gratis: false, pro: true, ultra: true },
+    ],
+  },
+  {
+    nome: "Intelligenza artificiale",
+    righe: [
+      {
+        cosa: "Operazioni AI al mese",
+        gratis: migliaia(QUOTE.gratis.aiMese),
+        pro: migliaia(QUOTE.pro.aiMese),
+        ultra: migliaia(QUOTE.ultra.aiMese),
+      },
+      { cosa: "Immagini AI che restano salvate", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
+      { cosa: "Canzoni con voce, ogni mese", gratis: false, pro: false, ultra: "in arrivo" },
+    ],
+  },
+  {
+    nome: "Brand e collaborazione",
+    righe: [
+      {
+        cosa: "Brand Kit",
+        gratis: String(QUOTE.gratis.brandKit),
+        pro: String(QUOTE.pro.brandKit),
+        ultra: String(QUOTE.ultra.brandKit),
+      },
+      { cosa: "Bacheche condivise col team", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
+    ],
+  },
+  {
+    nome: "Spazio e progetti",
+    righe: [
+      {
+        cosa: "Spazio per i progetti",
+        gratis: spazio(QUOTE.gratis.spazioMB),
+        pro: spazio(QUOTE.pro.spazioMB),
+        ultra: spazio(QUOTE.ultra.spazioMB),
+      },
+    ],
+  },
+  {
+    nome: "Video e community",
+    righe: [
+      { cosa: "Sottotitoli automatici ai video", gratis: true, pro: true, ultra: true },
+      { cosa: "Profilo pubblico e galleria", gratis: true, pro: true, ultra: true },
+    ],
+  },
 ];
+
+/**
+ * Le tre obiezioni di chi sta per pagare, con un'icona ciascuna.
+ *
+ * ⚠️ L'ORDINE È QUELLO DELLE DOMANDE VERE: prima quanto pago davvero (l'IVA),
+ * poi come esco (la disdetta), poi cosa mi resta se esco (i progetti). È la
+ * sequenza in cui le obiezioni arrivano, non l'ordine in cui fa comodo a noi.
+ */
+const GARANZIE: { icona: NomeIcona; titolo: string; testo: string }[] = [
+  {
+    icona: "scudo",
+    titolo: "Prezzi IVA inclusa.",
+    testo: "Quello che vedi è quello che paghi — niente sorprese alla cassa.",
+  },
+  {
+    icona: "ciclo",
+    titolo: "Si disdice quando vuoi.",
+    testo: "Un clic dalle impostazioni, senza scrivere a nessuno e senza spiegare perché.",
+  },
+  {
+    icona: "cartella",
+    titolo: "I progetti restano tuoi.",
+    testo:
+      "Anche senza abbonamento puoi aprirli, modificarli e scaricarli: non si chiudono a chiave.",
+  },
+];
+
+type NomeIcona = "scudo" | "ciclo" | "cartella";
+
+/**
+ * Le tre icone delle garanzie, disegnate qui.
+ *
+ * ⚠️ Non è una libreria: tre tracciati costano meno di una dipendenza, non
+ * aggiungono una richiesta di rete e prendono il colore dal testo accanto
+ * (`stroke: currentColor`), quindi non possono desincronizzarsi dal tema.
+ */
+const Icona = ({ nome }: { nome: NomeIcona }) => {
+  const tracciati: Record<NomeIcona, ReactNode> = {
+    scudo: <path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" />,
+    ciclo: (
+      <>
+        <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+        <path d="M20 4v4h-4" />
+      </>
+    ),
+    cartella: <path d="M3 7a2 2 0 0 1 2-2h3.6l2 2.4H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />,
+  };
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {tracciati[nome]}
+    </svg>
+  );
+};
 
 /**
  * Le domande sono quelle vere. ⚠️ Cinque delle sette vengono dai ticket
