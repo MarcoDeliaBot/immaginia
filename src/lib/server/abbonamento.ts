@@ -218,7 +218,11 @@ export const pianoDi = async (
     // trasformare la libreria in un muro per chi ha pagato. Ma si dichiara la
     // fonte «beta», non «assegnato»: dire «gliel'ha dato Marco» quando non lo
     // sappiamo sarebbe inventare una decisione che nessuno ha preso.
-    return { piano: "ultra", fonte: "beta", scadeIl: null };
+    // ⚠️ `pagante: "gratis"` e non `"ultra"`: nel dubbio si aprono le
+    // FUNZIONI, non i gigabyte. Un guasto del database non deve diventare un
+    // modo per farsi assegnare cento giga — e non toglie niente a chi paga,
+    // perche' in questo ramo l'abbonamento non l'abbiamo potuto leggere.
+    return { piano: "ultra", fonte: "beta", scadeIl: null, pagante: "gratis" };
   }
 
   return risolviPiano(

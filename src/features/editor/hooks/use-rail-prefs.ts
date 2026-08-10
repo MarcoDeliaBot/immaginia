@@ -41,6 +41,28 @@ export type { RailKey } from "@/features/editor/plugins/editor-plugin-manifest";
 
 const STORAGE_KEY = "imm-rail-prefs";
 const EVENT = "imm-rail-prefs-changed";
+/**
+ * C'e' una sessione? Lo dice il DOM, non `next-auth`.
+ *
+ * ⚠️ **La versione con `useSession()` e' stata scritta e poi tolta**, e il
+ * motivo e' misurato: questo e' l'unico file dell'editor che toccherebbe
+ * `next-auth/react`, e importarlo qui porta la libreria dentro il pacchetto
+ * dell'editor — **+213 byte compressi**, che sfondavano il tetto. Il tetto non
+ * si alza: si paga il posto, e qui il posto costava un attributo che il layout
+ * radice puo' scrivere gratis perche' la sessione ce l'ha gia' in mano.
+ *
+ * E c'e' un guadagno oltre ai byte: la lettura e' **sincrona**. `useSession()`
+ * al primo disegno risponde «loading», quindi la lettura dall'account sarebbe
+ * arrivata un giro dopo — proprio in un gancio scritto per non far lampeggiare
+ * la barra.
+ *
+ * Se l'attributo non c'e' (una prova che monta il componente da solo, una
+ * pagina fuori dal layout) si risponde **no**: il caso peggiore e' non
+ * sincronizzare una preferenza, contro il caso peggiore opposto, che e'
+ * scrivere verso un account inesistente a ogni clic.
+ */
+const haUnAccount = () => document.body?.dataset.auth === "1";
+
 /** La chiave `barra-editor` e' dichiarata in `lib/server/preferenze-utente.ts`. */
 const URL_ACCOUNT = "/api/preferenze/barra-editor";
 
@@ -111,6 +133,19 @@ export function useRailPrefs() {
   // si applica: chi sta guardando lo schermo ha ragione su chi ha risposto
   // dalla rete.
   useEffect(() => {
+    // ── ⚠️ QUESTA LETTURA PARTE ANCHE SENZA ACCOUNT, ED E' DICHIARATO ───────
+    // Su `/demo` — l'unica superficie dell'editor senza sessione — torna 401 e
+    // si ignora: la barra funziona lo stesso da `localStorage`. E' la stessa
+    // forma di `/api/subscriptions/current` e `/api/brand`, e sta insieme a
+    // loro in `RIFIUTI_PREVISTI` dentro `smoke-demo-senza-account.mjs`, col suo
+    // perche' — la sonda che passa sulle pagine pubbliche pretende che ogni
+    // rifiuto sia o un difetto o una scelta scritta.
+    //
+    // ⚠️ **La SCRITTURA invece no**, e li' la differenza e' di sostanza: una
+    // lettura che degrada a «nessuna preferenza» costa una risposta a vuoto per
+    // apertura, una scrittura verso un account inesistente partirebbe **a ogni
+    // clic** su una voce della barra. La guardia sta la' sotto, in `setPref`.
+    //
     // ⚠️ Si fotografa quello che c'era PRIMA e lo si riconfronta alla risposta:
     // se nel frattempo e' cambiato, l'ha cambiato qualcuno — questa persona o
     // un'altra scheda — e chi guarda lo schermo ha ragione su chi risponde dalla
@@ -137,6 +172,9 @@ export function useRailPrefs() {
   const setPref = (key: RailKey, visible: boolean) => {
     const next = { ...readRailPrefs(), [key]: visible };
     salvaInLocale(next);
+    // La scelta e' gia' salvata qui sopra: chi non ha un account ha finito, e
+    // non manda niente a nessuno.
+    if (!haUnAccount()) return;
     // ⚠️ Si scrive e non si aspetta. Una spunta che gira dopo mezzo secondo di
     // rete è una spunta rotta; e se la scrittura fallisce, la scelta resta
     // valida su questo computer — che è dove la persona sta lavorando adesso.

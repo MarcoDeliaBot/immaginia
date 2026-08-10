@@ -47,6 +47,18 @@ console.log("— A) pannello /admin —");
     // manca». Una prova che controllasse solo lo stato 200 sarebbe verde anche
     // con un rifiuto in bianco — che e' esattamente cio' che il contratto
     // esclude.
+    // ── LO STATO DEI PAGAMENTI (10/8) ────────────────────────────────────────
+    // Si risponde con un caso SCOMODO — una conferma d'ordine non partita e un
+    // prezzo mancante — perche' un pannello che si prova solo a tutto verde non
+    // dice niente su cio' per cui esiste: farsi accorgere di un guasto.
+    if (url.pathname.endsWith("/abbonamenti"))
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: {
+        venditeAccese: false,
+        totale: 3,
+        perStato: [{ stato: "active", quanti: 2 }, { stato: "past_due", quanti: 1 }],
+        confermeMancanti: [{ id: "c1", quando: "2026-08-10 09:00", email: "tizio@example.com", piano: "pro" }],
+        prezzi: { mancanti: ["ultra · annuale · primoAnno"], duplicati: [["A","B"]], presenti: 7, attese: 8 },
+      } }) });
     if (url.pathname.endsWith("/decidi")) {
       decisione = route.request().postDataJSON();
       return route.fulfill({
@@ -121,6 +133,32 @@ console.log("— A) pannello /admin —");
   await secondo.locator('[data-testid="feedback-non-accolgo"]').click();
   await page.waitForTimeout(400);
   check(decisione === null, `senza motivo non parte nessun rifiuto (${JSON.stringify(decisione)})`);
+
+  // ── ⚠️ IL PANNELLO DEI PAGAMENTI (10/8) ───────────────────────────────────
+  // Prima non esisteva: nessuna superficie diceva quanti abbonati ci fossero,
+  // a chi non fosse arrivata la conferma d'ordine, o quale prezzo mancasse.
+  // Qui si pretende che i tre guasti finti si VEDANO, e che siano marcati come
+  // guasti: un pannello che li elenca in grigio non fa accorgere di niente.
+  await apriBlocco(page, "admin-abbonamenti", 8000);
+  const pag = await page.textContent('[data-testid="admin-abbonamenti"]');
+  check(pag.includes("2") && pag.includes("active"), "gli abbonamenti si contano per stato");
+  check(
+    await page.locator('[data-testid="abbonamenti-conferme"]').getAttribute("data-ok") === "0",
+    "una conferma d'ordine non partita e' segnata come guasto, non come nota",
+  );
+  check(
+    await page.locator('[data-testid="abbonamenti-prezzi-mancanti"]').getAttribute("data-ok") === "0" &&
+      (await page.textContent('[data-testid="abbonamenti-prezzi-mancanti"]')).includes("ultra"),
+    "e la fascia senza prezzo si legge, col suo nome",
+  );
+  check(
+    await page.locator('[data-testid="abbonamenti-prezzi-duplicati"]').getAttribute("data-ok") === "0",
+    "e due variabili con lo stesso identificativo sono un guasto",
+  );
+  check(
+    await page.locator('[data-testid="abbonamenti-interruttore"]').getAttribute("data-ok") === "1",
+    "e si vede che le vendite sono spente",
+  );
 
   await apriBlocco(page, "admin-activity", 8000);
   const actTxt = await page.textContent('[data-testid="admin-activity-list"]');
@@ -241,6 +279,14 @@ const shot = await browser.newPage({ viewport: { width: 1500, height: 950 } });
 await shot.route("**/api/admin/**", (route) => {
   const url = new URL(route.request().url());
   if (url.pathname.endsWith("/stats")) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, users: 7, projects: 42, feedback: 2, activity: 31 }) });
+  // ⚠️ Anche qui: senza questa riga `/abbonamenti` cadeva nel ripiego qui
+  // sotto, che risponde con un ELENCO. Il pannello dei pagamenti si aspetta un
+  // oggetto, e con la forma sbagliata faceva cadere l'INTERA pagina admin —
+  // difetto vero, trovato cosi' e corretto: adesso il pannello degrada.
+  if (url.pathname.endsWith("/abbonamenti")) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: {
+    venditeAccese: false, totale: 0, perStato: [], confermeMancanti: [],
+    prezzi: { mancanti: [], duplicati: [], presenti: 8, attese: 8 },
+  } }) });
   if (url.pathname.endsWith("/feedback")) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [
     { id: "f1", userId: "u123456789", email: "tizio@example.com", message: "Bellissimo, ma vorrei più font!", page: "/demo", createdAt: "2026-07-19T10:00:00Z" },
     { id: "f2", userId: null, email: null, message: "Il glitch è fantastico", page: "/editor/abc", createdAt: "2026-07-19T09:30:00Z" },

@@ -3410,6 +3410,165 @@ check(
   "la canzone generata diventa la traccia audio, e una prova in browser lo verifica",
 );
 
+// ══ IL PERCORSO DEL DENARO, PRIMA DI ACCENDERE (10/8) ══════════════════════
+// Il mandato di Marco del 10/8: preparare il Pro con le vendite SPENTE, e
+// lasciare l'Ultra esplicitamente non acquistabile. Questi cancelli tengono
+// ferme le correzioni che quel lavoro ha portato — tutte cose che, sbagliate,
+// non danno errore.
+{
+  const cassa = soloCodice(read("src/app/api/[[...route]]/subscriptions.ts"));
+  const lettore = read("src/features/subscriptions/stripe-payload.ts");
+
+  // ⚠️ NIENTE LETTURE AL PRIMO LIVELLO. Dalla versione 2025-03-31 dell'API di
+  // Stripe `invoice.subscription` e `subscription.current_period_end` non
+  // esistono piu' li': su un endpoint recente il primo faceva uscire il ramo
+  // con 200 senza fare niente (rinnovi mai registrati, avvisi di pagamento
+  // fallito mai spediti), il secondo produceva `Invalid Date` e un 503
+  // perpetuo. E il tipo TypeScript dice che i campi ci sono, quindi il
+  // compilatore non protegge da niente.
+  check(
+    !/invoice\.subscription/.test(cassa) &&
+      !/subscription\.current_period_end/.test(cassa) &&
+      /idAbbonamentoDi\(/.test(cassa) &&
+      /dataFinePeriodo\(/.test(cassa) &&
+      /export const idAbbonamentoDi/.test(lettore) &&
+      /export const finePeriodoDi/.test(lettore),
+    "il webhook legge Stripe con un lettore che capisce tutte e due le forme",
+  );
+
+  // Le due forme si provano davvero, con un carico scritto a mano: su questa
+  // macchina non esiste nessuna delle due, e la versione la decide il cruscotto.
+  const proveCarico = read("tests/stripe-payload.test.ts");
+  check(
+    /parent: \{ subscription_details/.test(proveCarico) &&
+      /items: \{ data: \[\{ current_period_end/.test(proveCarico) &&
+      /subscription: "sub_vecchia"/.test(proveCarico),
+    "le prove del lettore coprono la forma vecchia E quella nuova",
+  );
+
+  // ⚠️ NIENTE `catch` MUTI SUL PERCORSO DEL DENARO. Erano quattro, e il peggiore
+  // inghiottiva il premio alla cassa: il cliente pagava pieno con i suoi mesi
+  // maturati in mano, e non lo sapeva nessuno.
+  check(
+    !/\} catch \{\}/.test(cassa),
+    "nessun `catch` muto nella rotta dei pagamenti",
+  );
+
+  // I quattro momenti che valgono soldi lasciano una traccia leggibile.
+  check(
+    /\[stripe\] incasso registrato/.test(cassa) &&
+      /\[stripe\] pagamento fallito/.test(cassa) &&
+      /risalita al cliente fallita/.test(cassa) &&
+      /\[premi\] sconto NON applicato alla cassa/.test(cassa),
+    "incasso, pagamento fallito, rimborso e premio non applicato si scrivono nel log",
+  );
+
+  // ⚠️ E il rimborso non si fida piu' di `metadata.userId` sull'addebito:
+  // Stripe non copia i nostri metadata sul `Charge`, quindi il ramo non faceva
+  // niente — senza una riga di log. Adesso risale: addebito → fattura →
+  // abbonamento → la nostra riga.
+  check(
+    /stripe\.invoices\.retrieve\(idFattura\)/.test(cassa),
+    "il rimborso risale al cliente dalla fattura, non solo dai metadata",
+  );
+
+  // Il ritorno da Stripe non passa piu' dalla radice, che con un `redirect`
+  // buttava via `?success=1` — quindi la conferma a schermo non l'ha mai vista
+  // nessuno, perche' chi paga e' sempre loggato.
+  check(
+    /success_url: `\$\{process\.env\.NEXT_PUBLIC_APP_URL\}\/dashboard\?success=1`/.test(cassa),
+    "il ritorno da Stripe punta alla dashboard, e la conferma non si perde",
+  );
+}
+
+// ══ I PULSANTI: IL PRO COMPRA, L'ULTRA NO (10/8) ═══════════════════════════
+// Decisione di Marco: si prepara il Pro, l'Ultra resta fermo finche' 100 GB,
+// 1.500 operazioni AI, musica con voce e accesso anticipato non sono capacita'
+// davvero erogabili. Prima i due pulsanti puntavano tutti e due a `/sign-up`:
+// con le vendite accese avrebbero detto «Passa a Pro» senza vendere niente.
+{
+  const pag = read("src/app/(marketing)/prezzi/page.tsx");
+  check(
+    /\/acquista\?piano=pro&periodicita=\$\{periodo\}/.test(pag) &&
+      pag.includes('data-testid="prezzi-ultra-non-acquistabile"') &&
+      !/\/acquista\?piano=ultra/.test(pag),
+    "il Pro porta alla cassa col suo periodo, e l'Ultra non ha nessun percorso d'acquisto",
+  );
+}
+
+// ══ LA PRIVACY NOMINA CHI TRATTA I PAGAMENTI (10/8) ════════════════════════
+// Obbligo dell'art. 13 GDPR, e misurato in produzione: `/privacy` non conteneva
+// ne' «Stripe» ne' «pagamenti», in nessuna delle due lingue.
+{
+  const legali = read("src/features/legal/legal-testi.ts");
+  check(
+    /Stripe Payments Europe, Ltd\./.test(legali) &&
+      /Pagamenti: che cosa passa da Stripe/.test(legali) &&
+      /Payments: what goes through Stripe/.test(legali),
+    "l'informativa privacy dichiara Stripe, in italiano e in inglese",
+  );
+}
+
+// ══ IL PANNELLO DEI PAGAMENTI ESISTE, ED E' MONTATO (10/8) ═════════════════
+// Trentasei file in `src/app/admin/` e nessuno parlava di soldi: nessuna
+// superficie diceva quanti abbonati ci fossero, a chi non fosse arrivata la
+// conferma d'ordine, o quale Price ID mancasse. Le due funzioni che lo
+// sapevano dire — `prezziDuplicatiIn` e la risoluzione delle fasce — erano
+// scritte e senza un solo chiamante.
+{
+  const dati = read("src/lib/server/admin-abbonamenti.ts");
+  const pagina = read("src/app/admin/page.tsx");
+  check(
+    /export const statoAbbonamenti/.test(dati) &&
+      /prezziDuplicatiIn\(env\)/.test(dati) &&
+      /confermaInviata" IS NULL/.test(dati) &&
+      /<AdminAbbonamenti dati=\{pagamenti\}/.test(pagina) &&
+      read("src/app/api/[[...route]]/admin.ts").includes('"/abbonamenti"'),
+    "il pannello dei pagamenti esiste, legge conferme e prezzi, ed e' montato in /admin",
+  );
+  // ⚠️ E DEGRADA invece di abbattere. Con una risposta di forma inattesa la
+  // prima stesura faceva cadere l'INTERA pagina admin: il pannello nato per
+  // rendere visibili i guasti li nascondeva tutti. Trovato in prova.
+  check(
+    /const normalizza = /.test(read("src/app/admin/admin-abbonamenti.tsx")),
+    "e se non capisce la risposta degrada, invece di spegnere tutta la console",
+  );
+}
+
+// ══ UN ABBONAMENTO COMPRATO NON LO CANCELLA LA BETA (10/8) ═════════════════
+// Il difetto: `risolviPiano` tiene la fonte piu' GENEROSA, e la beta vale
+// «ultra». Per un Pro pagante quella fonte diventava `"beta"`, e la vecchia
+// regola `fonte === "beta" ? "gratis" : piano` gli restituiva **gratis**: 500 MB
+// invece di 25 GB e 40 operazioni AI invece di 400, a chi aveva appena pagato.
+// L'Ultra non era colpito (ultra non scavalca ultra), ed e' il motivo per cui
+// non se n'era accorto nessuno.
+//
+// Adesso il piano che vale per le quote e' un CAMPO calcolato a parte
+// (`pagante`), dove la beta non entra mai. Il cancello pretende tutte e due le
+// meta': che il campo esista e che nessuno ricostruisca la regola vecchia.
+{
+  const piani = soloCodice(read("src/features/subscriptions/piani.ts"));
+  check(
+    /pagante: Piano;/.test(piani) &&
+      /export const pianoPagante = \(r: PianoRisolto\): Piano => r\.pagante;/.test(piani) &&
+      !/fonte === "beta" \? "gratis"/.test(piani),
+    "il piano che vale per le quote e' un campo suo, e la beta non lo tocca",
+  );
+  // ⚠️ E LA PROVA DEVE COMPORRE, non costruire il piano a mano. Quelle di prima
+  // chiamavano `pianoPagante` su un oggetto scritto a mano: cinque asserzioni
+  // verdi, e la composizione dove viveva il difetto mai toccata. Qui si pretende
+  // che la prova parta dalle FONTI e che nomini i quattro casi chiesti.
+  const provaPiani = read("tests/piani.test.ts");
+  check(
+    /pianoPagante\(risolviPiano\(fonti\)\)/.test(provaPiani) &&
+      /stripe: "pro", beta: true/.test(provaPiani) &&
+      /stripe: "pro", beta: false/.test(provaPiani) &&
+      /stripe: "ultra", beta: true/.test(provaPiani) &&
+      /stripe: "ultra", beta: false/.test(provaPiani),
+    "le prove dei piani compongono le fonti, e coprono Pro e Ultra con beta aperta e chiusa",
+  );
+}
+
 // ══ LA CIFRA DEL CONCORRENTE HA UNA FONTE, E DICE DI CHI E' (9/8) ══════════
 // «Altrove 12€/mese» stava sulla landing dal 14 luglio, scritta a mano, e la
 // costante `CANVA` conosceva solo i prezzi ANNUALI: nel repository non c'era

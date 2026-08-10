@@ -461,14 +461,38 @@ const app = new Hono()
       // ⚠️ SQL grezza e non `db.update(projects)` perche' la colonna sta FUORI
       // dallo schema drizzle: e' la regola di questo progetto per le colonne
       // aggiunte a tabelle esistenti.
-      const ripristinate = rowsOf(
-        await db.execute(sql`
-          UPDATE "project" SET "deletedAt" = NULL
-           WHERE "id" = ${id} AND "userId" = ${auth.token.id}
-             AND "in_distruzione_dal" IS NULL
-          RETURNING "id"
-        `),
-      );
+      // ⚠️ E LA FINESTRA FRA IL DEPLOY E LA MIGRAZIONE VA GESTITA (10/8).
+      // Vercel pubblica al push; la colonna nasce quando qualcuno preme «Esegui
+      // la migrazione» in `/admin`. In mezzo la query qui sotto fallirebbe con
+      // «colonna inesistente», e chi preme «Ripristina» vedrebbe un errore del
+      // server senza capire niente. Si risponde invece «riprova fra poco», che
+      // e' vero. ⚠️ E si fallisce CHIUSO: non si ripiega sulla vecchia query
+      // senza la condizione, perche' quella riaprirebbe in silenzio proprio la
+      // corsa che questa colonna esiste per chiudere.
+      let ripristinate: unknown[];
+      try {
+        ripristinate = rowsOf(
+          await db.execute(sql`
+            UPDATE "project" SET "deletedAt" = NULL
+             WHERE "id" = ${id} AND "userId" = ${auth.token.id}
+               AND "in_distruzione_dal" IS NULL
+            RETURNING "id"
+          `),
+        );
+      } catch (errore) {
+        const messaggio = errore instanceof Error ? errore.message : "";
+        if (messaggio.includes("in_distruzione_dal")) {
+          return c.json(
+            {
+              error: "migrazione-mancante",
+              messaggio:
+                "Il sistema si sta aggiornando: riprova fra qualche minuto. Il progetto e' ancora nel cestino.",
+            },
+            503,
+          );
+        }
+        throw errore;
+      }
       if (!ripristinate.length) {
         // Due motivi diversi, due messaggi diversi: «non esiste» e «si sta
         // cancellando proprio adesso» non sono la stessa cosa per chi legge.

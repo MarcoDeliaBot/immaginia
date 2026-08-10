@@ -17,7 +17,16 @@ import {
 // 16**, non dal primo del mese.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const leggi = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+// ⚠️ SI NORMALIZZA IN LETTURA, e non è pignoleria: su Windows il clone tiene
+// i file in CRLF (`core.autocrlf=true`), quindi ogni ancora scritta con una
+// barra-n non combacia con niente. Il controllo positivo qui sotto — quello
+// che rimette la condizione tolta per verificare che la prova SCATTI — falliva
+// per questo, e falliva **solo su Windows**: su GitHub il checkout è in LF e la
+// corsa restava verde. Una prova che passa in CI e cade sulla macchina di chi
+// lavora è peggio di una rossa in tutti e due i posti: sembra un difetto del
+// codice appena scritto, e ci si perde dietro.
+const leggi = (p: string) =>
+  readFileSync(new URL(p, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const senzaCommenti = (s: string) =>
   s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 

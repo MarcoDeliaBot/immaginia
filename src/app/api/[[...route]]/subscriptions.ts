@@ -22,6 +22,11 @@ import { sendPaymentFailedEmail } from "@/lib/send-email";
 
 import { stripe } from "@/lib/stripe";
 import { db } from "@/db/drizzle";
+import {
+  chiaviDi,
+  dataFinePeriodo,
+  idAbbonamentoDi,
+} from "@/features/subscriptions/stripe-payload";
 import { subscriptions, users } from "@/db/schema";
 import {
   cancellazionePiuRecente,
@@ -234,7 +239,15 @@ const app = new Hono()
         sconto = [{ coupon: coupon.id }];
         mesiPremio = decisione.mesi;
       }
-    } catch {}
+    } catch (e) {
+      // ⚠️ QUESTO `catch` ERA VUOTO, ed era il piu' caro di tutti. `/beta`
+      // promette «i mesi guadagnati li trovi gia' scontati alla cassa»: se
+      // qualcosa qui dentro alza — la tabella dei premi non c'e', Neon
+      // tossisce, l'`import()` va male — il cliente **paga il prezzo pieno con
+      // i suoi mesi maturati in mano**, e l'unico che se ne accorge e' lui.
+      // Non si blocca il pagamento per un regalo mancato, ma lo si SCRIVE.
+      console.error("[premi] sconto NON applicato alla cassa:", auth.token.id, e);
+    }
 
     // ── ⚠️ LA FASCIA LA DECIDE IL SERVER, CONTANDO I POSTI ───────────────────
     // `postiPromo()` legge quanti dei 500 sono presi. È una **previsione**, non
@@ -303,8 +316,17 @@ const app = new Hono()
     };
 
     const session = await stripe.checkout.sessions.create({
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}?success=1`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}?canceled=1`,
+      // ── ⚠️ SI TORNA IN DASHBOARD, NON ALLA RADICE (10/8) ──────────────────
+      // La conferma a schermo **non si vedeva mai**, e il motivo era una riga
+      // sola: la radice fa `if (session?.user) redirect("/dashboard")`, e un
+      // redirect butta via la stringa di richiesta. Chi paga e' sempre loggato
+      // — la cassa pretende la sessione — quindi `?success=1` spariva SEMPRE,
+      // per tutti, e `SubscriptionAlert` non apriva niente. L'unico riscontro
+      // dell'acquisto restava l'estratto conto.
+      //
+      // Si punta direttamente dove la persona sta andando comunque.
+      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?success=1`,
+      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/dashboard?canceled=1`,
       payment_method_types: ["card", "paypal"],
       mode: "subscription",
       // ── ⚠️ ANCHE LA PAGINA DI STRIPE PARLA LA SUA LINGUA (9/8) ────────────
@@ -427,6 +449,22 @@ const app = new Hono()
           session.subscription as string,
         );
 
+        // ⚠️ Non `subscription.current_period_end`: dalla versione 2025-03-31
+        // dell'API quel campo sta sull'ELEMENTO, e qui arrivava `undefined`.
+        // `new Date(undefined * 1000)` non alza: e' `Invalid Date`, che passa
+        // i controlli di tipo e va a rompersi dentro il driver del database,
+        // molto lontano dal punto in cui la lettura e' andata storta.
+        const finePeriodo = dataFinePeriodo(subscription);
+        if (!finePeriodo) {
+          console.error(
+            "[stripe] fine periodo illeggibile al primo pagamento",
+            subscription.id,
+            "chiavi:",
+            chiaviDi(subscription),
+          );
+          return c.json({ error: "fine-periodo-illeggibile", id: subscription.id }, 500);
+        }
+
         await db
           .insert(subscriptions)
           .values({
@@ -445,9 +483,13 @@ const app = new Hono()
             // l'Ultra. Un guasto perfettamente silenzioso: nessun errore, solo
             // il livello sbagliato.
             priceId: subscription.items.data[0].price.id,
-            currentPeriodEnd: new Date(
-              subscription.current_period_end * 1000
-            ),
+            // ⚠️ Non `subscription.current_period_end`: dalla versione
+            // 2025-03-31 dell'API quel campo sta sull'ELEMENTO, e qui
+            // arrivava `undefined` → `Invalid Date` → l'INSERT alzava. Il
+            // lettore capisce tutte e due le forme; il controllo qui sotto
+            // esiste perche' una data mancante non deve diventare una riga
+            // scritta a meta'.
+            currentPeriodEnd: finePeriodo,
             createdAt: new Date(),
             updatedAt: new Date(),
           });
@@ -528,7 +570,11 @@ const app = new Hono()
         try {
           const { segnaPagato } = await import("@/lib/server/premi");
           await segnaPagato(session.metadata.userId);
-        } catch {}
+        } catch (e) {
+          // Chi ha portato questa persona non riceve il suo mese, e senza
+          // questa riga non lo saprebbe nessuno.
+          console.error("[premi] pagamento NON segnato:", session.metadata.userId, e);
+        }
 
         // ── ⚠️ E IL PREMIO SI SPENDE QUI, NON ALLA CASSA (9/8) ───────────────
         // Il buono lo crea la rotta di checkout, ma «creato» non vuol dire
@@ -552,7 +598,12 @@ const app = new Hono()
           if (mesiSpesi > 0) {
             await segnaSpeso(session.metadata.userId, mesiSpesi, subscription.id);
           }
-        } catch {}
+        } catch (e) {
+          // ⚠️ Se questa non passa, lo stesso saldo si puo' incassare di nuovo
+          // alla cassa dopo: e' il difetto del doppio incasso, chiuso il 9/8,
+          // che tornerebbe vivo in silenzio.
+          console.error("[premi] spesa NON registrata:", subscription.id, e);
+        }
 
         // ── LA CONFERMA D'ORDINE (9/8) ───────────────────────────────────────
         // È un obbligo dell'art. 51 comma 7 del Codice del Consumo, e va
@@ -643,7 +694,7 @@ const app = new Hono()
                   ? prezzoDopoUnAnno(process.env, fasciaComprata)
                   : null,
                 dataOrdine: consenso?.createdAt ?? new Date(session.created * 1000),
-                prossimoRinnovo: new Date(subscription.current_period_end * 1000),
+                prossimoRinnovo: finePeriodo,
                 attivazioneImmediata: consenso?.attivazioneImmediata ?? false,
                 terminiVersione: consenso?.terminiVersione ?? VERSIONE_TERMINI,
                 urlBase: process.env.NEXT_PUBLIC_APP_URL ?? "https://www.immaginia.com",
@@ -678,9 +729,24 @@ const app = new Hono()
       // l'accesso Pro al mese successivo nonostante il pagamento riuscito.
       if (event.type === "invoice.payment_succeeded") {
         const invoice = event.data.object as Stripe.Invoice;
-        if (!invoice.subscription) {
-          // fattura non legata a un abbonamento (es. addebito una tantum): niente da sincronizzare
-          return c.json(null, 200);
+        // ⚠️ NIENTE PIU' `invoice.subscription` NUDO, E NIENTE PIU' 200 MUTO.
+        // Quel campo esiste solo fino alla versione 2024-06-20 dell'API: su un
+        // endpoint piu' recente era `undefined`, il ramo usciva **con 200** e
+        // la data di rinnovo non si aggiornava mai piu' — chi paga risultava
+        // scaduto al primo rinnovo, e sul cruscotto Stripe l'evento risultava
+        // consegnato con successo. Adesso il lettore prova tutte le forme, e se
+        // non trova niente lo **scrive**, invece di tacere.
+        const idAbb = idAbbonamentoDi(invoice);
+        if (!idAbb) {
+          console.warn(
+            "[stripe] fattura senza abbonamento, ignorata:",
+            invoice.id,
+            "motivo:",
+            invoice.billing_reason ?? "n/d",
+            "chiavi:",
+            chiaviDi(invoice),
+          );
+          return c.json({ ok: true, ignorato: "fattura senza abbonamento" }, 200);
         }
 
         // ── ⚠️ NON SI RESUSCITA UN ABBONAMENTO CANCELLATO ────────────────────
@@ -696,20 +762,36 @@ const app = new Hono()
           return c.json({ ok: true, ignorato: "cancellazione piu recente" }, 200);
         }
 
-        const subscription = await stripe.subscriptions.retrieve(
-          invoice.subscription as string,
-        );
+        const subscription = await stripe.subscriptions.retrieve(idAbb);
+        const fine = dataFinePeriodo(subscription);
+        if (!fine) {
+          console.error(
+            "[stripe] incasso senza fine periodo leggibile",
+            subscription.id,
+            "chiavi:",
+            chiaviDi(subscription),
+          );
+          return c.json({ error: "fine-periodo-illeggibile", id: subscription.id }, 500);
+        }
 
         await db
           .update(subscriptions)
           .set({
             status: subscription.status,
-            currentPeriodEnd: new Date(
-              subscription.current_period_end * 1000,
-            ),
+            currentPeriodEnd: fine,
             updatedAt: new Date(),
           })
           .where(eq(subscriptions.subscriptionId, subscription.id));
+        // Un incasso e' la cosa piu' importante che succede a questo prodotto:
+        // si scrive nel registro, con l'id, cosi' si puo' ritrovare.
+        console.log(
+          "[stripe] incasso registrato",
+          subscription.id,
+          "stato:",
+          subscription.status,
+          "fino al:",
+          fine.toISOString(),
+        );
       }
 
       // NUOVI (16/7): senza questi due eventi, il nostro DB non veniva MAI
@@ -735,18 +817,31 @@ const app = new Hono()
       // ───────────────────────────────────────────────────────────────────
       if (event.type === "invoice.payment_failed") {
         const invoice = event.data.object as Stripe.Invoice;
-        if (!invoice.subscription) return c.json(null, 200);
+        // Stessa correzione del ramo dell'incasso, e qui il silenzio costava di
+        // piu': senza questo ramo non parte **la mail** a chi ha la carta
+        // scaduta, e la prima cosa che nota il cliente e' l'abbonamento sparito.
+        const idFallito = idAbbonamentoDi(invoice);
+        if (!idFallito) {
+          console.warn(
+            "[stripe] pagamento fallito su una fattura senza abbonamento:",
+            invoice.id,
+            "chiavi:",
+            chiaviDi(invoice),
+          );
+          return c.json({ ok: true, ignorato: "fattura senza abbonamento" }, 200);
+        }
+        console.warn("[stripe] pagamento fallito", idFallito, "fattura:", invoice.id);
 
         const [prima] = await db
           .select()
           .from(subscriptions)
-          .where(eq(subscriptions.subscriptionId, invoice.subscription as string));
+          .where(eq(subscriptions.subscriptionId, idFallito));
 
         if (prima && !eNonPagato(prima.status)) {
           await db
             .update(subscriptions)
             .set({ status: "past_due", updatedAt: new Date() })
-            .where(eq(subscriptions.subscriptionId, invoice.subscription as string));
+            .where(eq(subscriptions.subscriptionId, idFallito));
 
           // Si avvisa SUBITO, ed e' il motivo per cui la tolleranza serve: nove
           // volte su dieci e' una carta scaduta, non una persona che se ne va.
@@ -773,6 +868,19 @@ const app = new Hono()
 
       if (event.type === "customer.subscription.updated") {
         const subscription = event.data.object as Stripe.Subscription;
+        // ⚠️ Qui la vecchia lettura non usciva con 200: faceva
+        // `new Date(undefined * 1000)` = Invalid Date, l'UPDATE alzava, il
+        // `catch` grande rispondeva 503 e Stripe ritentava **per sempre**.
+        const fineAggiornata = dataFinePeriodo(subscription);
+        if (!fineAggiornata) {
+          console.error(
+            "[stripe] aggiornamento senza fine periodo leggibile",
+            subscription.id,
+            "chiavi:",
+            chiaviDi(subscription),
+          );
+          return c.json({ error: "fine-periodo-illeggibile", id: subscription.id }, 500);
+        }
 
         // ⚠️ Stessa guardia del ramo della fattura, e serve per lo stesso
         // motivo: anche questo ramo riscrive `currentPeriodEnd`, quindi
@@ -804,9 +912,7 @@ const app = new Hono()
             // **cambi di piano**, cioè il momento in cui il livello cambia
             // davvero e va riletto giusto.
             priceId: subscription.items.data[0]?.price.id ?? undefined,
-            currentPeriodEnd: new Date(
-              subscription.current_period_end * 1000,
-            ),
+            currentPeriodEnd: fineAggiornata,
             ...(statoCambiato && !restaNonPagato ? { updatedAt: new Date() } : {}),
           })
           .where(eq(subscriptions.subscriptionId, subscription.id));
@@ -858,13 +964,61 @@ const app = new Hono()
       // rotto, è muto — ed è la ragione per cui sta scritto qui e nella
       // roadmap invece che solo nel commit.
       if (event.type === "charge.refunded" || event.type === "charge.dispute.created") {
-        const oggetto = event.data.object as { metadata?: Record<string, string> };
-        const userId = oggetto.metadata?.userId;
-        if (userId) {
+        // ── ⚠️ NON BASTAVA `metadata.userId` SULL'ADDEBITO (10/8) ─────────────
+        // I metadata che scriviamo noi stanno sulla **sessione** e
+        // sull'**abbonamento**; Stripe non li copia sul `Charge`. Quindi
+        // `oggetto.metadata?.userId` e' quasi sempre `undefined`, e il ramo non
+        // faceva niente — senza una riga di log. Un rimborso lasciava il premio
+        // maturato per sempre, che e' esattamente la meta' per cui il registro
+        // in coda era stato costruito.
+        //
+        // Adesso si risale: addebito → fattura → abbonamento → la nostra riga.
+        const addebito = event.data.object as {
+          id?: string;
+          invoice?: string | { id?: string } | null;
+          metadata?: Record<string, string>;
+        };
+        let userId = addebito.metadata?.userId ?? null;
+        if (!userId) {
           try {
-            const { annullaPremio } = await import("@/lib/server/premi");
-            await annullaPremio(userId);
-          } catch {}
+            const idFattura =
+              typeof addebito.invoice === "string"
+                ? addebito.invoice
+                : (addebito.invoice?.id ?? null);
+            if (idFattura) {
+              const fattura = await stripe.invoices.retrieve(idFattura);
+              const idAbbonamento = idAbbonamentoDi(fattura);
+              if (idAbbonamento) {
+                const [riga] = await db
+                  .select({ userId: subscriptions.userId })
+                  .from(subscriptions)
+                  .where(eq(subscriptions.subscriptionId, idAbbonamento));
+                userId = riga?.userId ?? null;
+              }
+            }
+          } catch (e) {
+            console.error("[stripe] risalita al cliente fallita:", addebito.id, e);
+          }
+        }
+
+        if (!userId) {
+          // Rumoroso: un rimborso di cui non sappiamo dire di CHI e' non e' un
+          // non-evento, e' una cosa da guardare a mano.
+          console.error(
+            "[stripe] " + event.type + " senza cliente riconoscibile:",
+            addebito.id,
+            "chiavi:",
+            chiaviDi(addebito),
+          );
+          return c.json({ ok: true, ignorato: "cliente non riconoscibile" }, 200);
+        }
+
+        console.warn("[stripe] " + event.type + " per", userId, "addebito:", addebito.id);
+        try {
+          const { annullaPremio } = await import("@/lib/server/premi");
+          await annullaPremio(userId);
+        } catch (e) {
+          console.error("[premi] annullamento NON registrato:", userId, e);
         }
       }
 

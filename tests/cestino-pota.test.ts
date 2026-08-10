@@ -254,18 +254,38 @@ test("il ripristino rifiuta un progetto gia' preso", () => {
   const rotte = leggi("src/app/api/[[...route]]/projects.ts");
   const i = rotte.indexOf('"/:id/restore"');
   assert.ok(i > 0, "la rotta del ripristino non c'e' piu'");
-  const corpo = rotte.slice(i, i + 2500);
+  const corpo = rotte.slice(i, i + 3500);
   assert.match(corpo, /"in_distruzione_dal" IS NULL/,
     "il ripristino non guarda la presa: torna la corsa del 10/8");
   assert.match(corpo, /in-cancellazione/,
     "un progetto in cancellazione viene raccontato come «non trovato»");
 });
 
+test("fra il deploy e la migrazione il ripristino NON risponde 500", () => {
+  // ⚠️ Vercel pubblica al push; la colonna nasce quando si preme «Esegui la
+  // migrazione». In mezzo la query fallirebbe con «colonna inesistente». Si
+  // risponde «riprova fra poco», che e' vero — e si fallisce CHIUSO: nessun
+  // ripiego sulla vecchia query senza condizione, o si riaprirebbe in silenzio
+  // proprio la corsa che la colonna esiste per chiudere.
+  const rotte = leggi("src/app/api/[[...route]]/projects.ts");
+  const i = rotte.indexOf('"/:id/restore"');
+  const corpo = rotte.slice(i, i + 3500);
+  assert.match(corpo, /messaggio\.includes\("in_distruzione_dal"\)/);
+  assert.match(corpo, /migrazione-mancante/);
+  assert.match(corpo, /503/);
+  // ⚠️ Il ripiego pericoloso NON deve esserci: una seconda UPDATE senza la
+  // condizione sarebbe la corsa che torna, in silenzio.
+  const senzaCondizione =
+    corpo.match(/UPDATE "project" SET "deletedAt" = NULL/g)?.length ?? 0;
+  assert.equal(senzaCondizione, 1,
+    "c'e' piu' di un ripristino: uno dei due potrebbe non guardare la presa");
+});
+
 test("il controllo sul ripristino SCATTA davvero", () => {
   // ⚠️ Controllo positivo: tolta la condizione, la prova qui sopra fallisce.
   const rotte = leggi("src/app/api/[[...route]]/projects.ts");
   const i = rotte.indexOf('"/:id/restore"');
-  const corpo = rotte.slice(i, i + 2500);
+  const corpo = rotte.slice(i, i + 3500);
   const mutato = corpo.replace(/AND "in_distruzione_dal" IS NULL/g, "");
   assert.notEqual(mutato, corpo, "la mutazione non ha cambiato niente");
   assert.doesNotMatch(mutato, /AND "in_distruzione_dal" IS NULL/);

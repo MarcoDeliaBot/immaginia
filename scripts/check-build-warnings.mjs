@@ -113,7 +113,19 @@ if (inizio === -1) {
     .split("\n")
     .map((r) => r.trim())
     .filter(Boolean)
-    .filter((r) => !r.startsWith("./") && !r.startsWith("Import trace"))
+    // ⚠️ ANCHE `../`, E NON E' UN ALLARGAMENTO DELLA MAGLIA (10/8, misurato).
+    // Le righe che cominciano con un percorso dicono DOVE sta il warning, non
+    // ne sono uno nuovo: si saltano da sempre. Ma su un worktree di git
+    // `node_modules` e' una giunzione verso l'altro clone, quindi webpack
+    // stampa `../immaginia/node_modules/...` invece di `./node_modules/...` —
+    // e il cancello dichiarava «un warning nuovo» leggendo il percorso dello
+    // stesso warning gia' dichiarato. Su GitHub il checkout ha le sue
+    // dipendenze e il path resta `./`, quindi il rosso si vedeva **solo sulla
+    // macchina di chi lavora**: una prova verde in CI e rossa qui e' peggio di
+    // una rossa in tutti e due i posti, perche' fa cercare un difetto nel
+    // codice appena scritto. Il messaggio vero di un warning non comincia mai
+    // con un percorso, quindi la maglia non si allarga.
+    .filter((r) => !r.startsWith("./") && !r.startsWith("../") && !r.startsWith("Import trace"))
     .filter((r) => !r.startsWith("Compiled with warnings"))
     .filter((r) => !impronte.some((i) => r.includes(i)));
 

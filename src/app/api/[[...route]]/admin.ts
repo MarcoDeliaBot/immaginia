@@ -359,6 +359,21 @@ const app = new Hono<{ Variables: AdminVariables }>()
     return c.json({ ok: true, ...(await conteggiAdmin()) });
   })
   .route("/feedback", feedbackRoutes)
+  // ── LO STATO DEI PAGAMENTI, IN UN POSTO SOLO (10/8) ───────────────────────
+  // Prima non esisteva: nessuna superficie diceva quanti abbonati ci fossero,
+  // a chi non fosse arrivata la conferma d'ordine, o quale degli otto Price ID
+  // mancasse. Il percorso del denaro e' scritto per non fallire mai
+  // rumorosamente, e senza una pagina che lo guardi ogni guasto resta
+  // invisibile finche' non e' il cliente a scriverlo.
+  .get("/abbonamenti", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      const { statoAbbonamenti } = await import("@/lib/server/admin-abbonamenti");
+      return c.json({ ok: true, data: await statoAbbonamenti() });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+    }
+  })
   .get("/activity", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
