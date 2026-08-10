@@ -1856,7 +1856,7 @@ export const it: Record<TranslationKey, string> = {
   "todo.ready": "{n} progetti finiti non sono ancora pubblici.",
   "todo.cta.publish": "Pubblica ora",
   "quest.stat.missions": "Missioni completate",
-  "quest.stat.streak": "Streak",
+  "quest.stat.streak": "Giorni di fila",
   "quest.stat.next": "Prossimo obiettivo",
   "quality.nv": "Non verificato",
   "dash.templates.seeAll": "Vedi tutti i template",

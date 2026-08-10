@@ -1836,7 +1836,7 @@ export const nl: Record<TranslationKey, string> = {
   "data.failed.title": "Dit verzoek is niet gelukt.",
   "data.failed.body": "Het kan de verbinding zijn geweest. Opnieuw proberen is meestal genoeg.",
   "data.retry": "Opnieuw proberen",
-  "dash.nav.brandKit": "Brand Kit",
+  "dash.nav.brandKit": "Merkkit",
   "dash.nav.analytics": "Analytics",
   "dash.nav.publish": "Publiceren",
   "dash.nav.trash": "Prullenbak",

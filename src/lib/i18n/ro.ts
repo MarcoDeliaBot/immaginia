@@ -1638,7 +1638,7 @@ export const ro: Record<TranslationKey, string> = {
   "bulk.title": "Creare în masă",
   "bulk.desc": "O listă de 200 de produse devine 200 de grafici, dintr-o foaie de calcul.",
   "bulk.step1": "1 · Scrie substituentele în desen",
-  "bulk.step1.hint": "Oriunde e text, scrie {{nume}} sau {{pret}}. Locul lor e luat de coloana care se numește așa.",
+  "bulk.step1.hint": "Oriunde e text, scrie {{nume}} sau {{preț}}. Locul lor e luat de coloana care se numește așa.",
   "bulk.found": "Găsite în acest desen:",
   "bulk.none": "Încă niciunul. Pune măcar unul, altfel toate copiile ar fi identice.",
   "bulk.step2": "2 · Încarcă foaia de calcul",

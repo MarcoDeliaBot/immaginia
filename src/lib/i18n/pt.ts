@@ -1836,7 +1836,7 @@ export const pt: Record<TranslationKey, string> = {
   "data.failed.title": "Este pedido não foi concluído.",
   "data.failed.body": "Pode ter sido a ligação. Tentar de novo costuma bastar.",
   "data.retry": "Tentar de novo",
-  "dash.nav.brandKit": "Brand Kit",
+  "dash.nav.brandKit": "Kit de marca",
   "dash.nav.analytics": "Analytics",
   "dash.nav.publish": "Publicar",
   "dash.nav.trash": "Reciclagem",

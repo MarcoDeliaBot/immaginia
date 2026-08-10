@@ -1836,7 +1836,7 @@ export const de: Record<TranslationKey, string> = {
   "data.failed.title": "Diese Anfrage ist nicht durchgekommen.",
   "data.failed.body": "Vielleicht war es die Verbindung. Ein neuer Versuch reicht meist.",
   "data.retry": "Erneut versuchen",
-  "dash.nav.brandKit": "Brand Kit",
+  "dash.nav.brandKit": "Marken-Kit",
   "dash.nav.analytics": "Analytics",
   "dash.nav.publish": "Veröffentlichen",
   "dash.nav.trash": "Papierkorb",
