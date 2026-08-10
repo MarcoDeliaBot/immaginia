@@ -1,0 +1,1905 @@
+{
+ "account.bio": [
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "et",
+  "fi",
+  "fr",
+  "hr",
+  "it",
+  "lt",
+  "lv",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "sk",
+  "sq",
+  "sv"
+ ],
+ "account.gender.male": [
+  "nl",
+  "sv"
+ ],
+ "account.planPro": [
+  "hr"
+ ],
+ "account.usage.student": [
+  "nl"
+ ],
+ "account.website": [
+  "de",
+  "nl"
+ ],
+ "activity.other": [
+  "fr"
+ ],
+ "ai.switch.title": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "animate.stop": [
+  "da"
+ ],
+ "animate.title": [
+  "fr"
+ ],
+ "auth.email": [
+  "el",
+  "it",
+  "mt",
+  "pt",
+  "ro",
+  "ru",
+  "sq"
+ ],
+ "auth.password": [
+  "it",
+  "mt"
+ ],
+ "barcode.format": [
+  "ca",
+  "da",
+  "de",
+  "fr",
+  "hr",
+  "mt",
+  "no",
+  "pl",
+  "ro",
+  "sv"
+ ],
+ "barcode.title": [
+  "de",
+  "mt"
+ ],
+ "bc.apply.silhouette": [
+  "de",
+  "fr"
+ ],
+ "bc.bgTransparent": [
+  "ca",
+  "de",
+  "fr",
+  "ro"
+ ],
+ "bc.cat.animal": [
+  "ca"
+ ],
+ "bc.cat.nature": [
+  "fr"
+ ],
+ "bc.logoUpload": [
+  "da"
+ ],
+ "bc.mode.artistic": [
+  "ro"
+ ],
+ "bc.mode.standard": [
+  "da",
+  "de",
+  "fr",
+  "it",
+  "mt",
+  "no",
+  "pl",
+  "ro",
+  "sq",
+  "sv"
+ ],
+ "bc.pal.oceano": [
+  "da",
+  "hr",
+  "pl",
+  "ro",
+  "sl",
+  "sv"
+ ],
+ "bc.pal.tropicale": [
+  "ca",
+  "es",
+  "fr",
+  "pt",
+  "ro"
+ ],
+ "bc.shape.chitarra": [
+  "da"
+ ],
+ "bc.shape.gatto": [
+  "ga"
+ ],
+ "bc.shape.pizza": [
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "hr",
+  "hu",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "sk",
+  "sl",
+  "sv"
+ ],
+ "bc.shape.skyline": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "bc.shape.zigzag": [
+  "it"
+ ],
+ "bg.photos.trending": [
+  "nl"
+ ],
+ "bg.recents": [
+  "nl"
+ ],
+ "bg.tab.colors": [
+  "ca"
+ ],
+ "bg.tab.photos": [
+  "fr"
+ ],
+ "board.roleEditor": [
+  "es",
+  "pt"
+ ],
+ "board.team": [
+  "da",
+  "de",
+  "it",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "sv"
+ ],
+ "board.title": [
+  "de"
+ ],
+ "brand.contacts": [
+  "fr"
+ ],
+ "brand.email": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "brand.fonts": [
+  "mt"
+ ],
+ "brand.logo": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "brand.nav": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "lt",
+  "lv",
+  "mt",
+  "no",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "brand.site": [
+  "de",
+  "nl"
+ ],
+ "brand.title": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "lt",
+  "lv",
+  "mt",
+  "no",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "collab.title": [
+  "fr"
+ ],
+ "collab.versions": [
+  "ca",
+  "fr"
+ ],
+ "collage.slots": [
+  "fr"
+ ],
+ "common.image": [
+  "fr"
+ ],
+ "common.upload": [
+  "da"
+ ],
+ "ctx.spell": [
+  "nl"
+ ],
+ "dash.card.pages": [
+  "fr"
+ ],
+ "dash.filter.folder": [
+  "mt",
+  "pl"
+ ],
+ "dash.filter.kind": [
+  "ca",
+  "da",
+  "de",
+  "fr",
+  "hr",
+  "mt",
+  "no",
+  "pl",
+  "ro",
+  "sk",
+  "sq",
+  "sv"
+ ],
+ "dash.filter.state": [
+  "da",
+  "de",
+  "nl",
+  "no",
+  "sv"
+ ],
+ "dash.header.help": [
+  "nl"
+ ],
+ "dash.home": [
+  "it",
+  "nl"
+ ],
+ "dash.nav.aiStudio": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "dash.nav.analytics": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "dash.nav.brandKit": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "no",
+  "pl",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "dash.nav.community": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "dash.nav.reputation": [
+  "de"
+ ],
+ "dash.nav.settings": [
+  "mt"
+ ],
+ "dash.preset.post": [
+  "nl"
+ ],
+ "dash.preset.poster": [
+  "de",
+  "it",
+  "mt",
+  "nl",
+  "sq"
+ ],
+ "dash.preset.presentation": [
+  "sv"
+ ],
+ "dash.preset.story": [
+  "cs",
+  "da",
+  "de",
+  "el",
+  "fr",
+  "hu",
+  "nl",
+  "no",
+  "pt",
+  "ro",
+  "sv"
+ ],
+ "dash.preset.video": [
+  "cs",
+  "da",
+  "de",
+  "et",
+  "fi",
+  "hr",
+  "it",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "ro",
+  "sk",
+  "sl",
+  "sq",
+  "sv"
+ ],
+ "dash.public": [
+  "fr",
+  "ro"
+ ],
+ "dash.sort.name": [
+  "de"
+ ],
+ "dash.support": [
+  "da",
+  "de",
+  "sv"
+ ],
+ "dash.tab.active": [
+  "ro"
+ ],
+ "dash.tab.recent": [
+  "nl"
+ ],
+ "dash.template.badge": [
+  "it"
+ ],
+ "decor.cat.blobs": [
+  "de",
+  "fr",
+  "nl",
+  "pt"
+ ],
+ "decor.cat.confetti": [
+  "nl",
+  "ro"
+ ],
+ "dock.notes": [
+  "ca",
+  "fr"
+ ],
+ "draw.marker": [
+  "de",
+  "et",
+  "hr",
+  "it",
+  "mt",
+  "nl",
+  "pl",
+  "ro",
+  "sq"
+ ],
+ "effects.eco": [
+  "de",
+  "nl",
+  "pl"
+ ],
+ "effects.gradiente": [
+  "pl",
+  "sq"
+ ],
+ "elements.cat.stickers": [
+  "nl"
+ ],
+ "elements.tec.cloud": [
+  "cs",
+  "de",
+  "mt",
+  "nl",
+  "sk"
+ ],
+ "elements.tec.database": [
+  "da",
+  "it",
+  "nl",
+  "no"
+ ],
+ "elements.tec.router": [
+  "cs",
+  "da",
+  "de",
+  "es",
+  "hu",
+  "it",
+  "mt",
+  "nl",
+  "pl",
+  "pt",
+  "ro",
+  "sk",
+  "sv"
+ ],
+ "elements.tec.server": [
+  "cs",
+  "da",
+  "de",
+  "es",
+  "et",
+  "hu",
+  "it",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "sk",
+  "sq",
+  "sv"
+ ],
+ "feedback.send": [
+  "da",
+  "no"
+ ],
+ "feedback.title": [
+  "da"
+ ],
+ "fill.gradient": [
+  "pl",
+  "sq"
+ ],
+ "fill.gradient.angle": [
+  "ca",
+  "fr"
+ ],
+ "filters.contrast": [
+  "ca",
+  "nl",
+  "ro"
+ ],
+ "filters.saturation": [
+  "fr"
+ ],
+ "filters.title": [
+  "nl"
+ ],
+ "font.recents": [
+  "nl"
+ ],
+ "font.title": [
+  "it",
+  "mt",
+  "ro"
+ ],
+ "footer.privacy": [
+  "it",
+  "nl"
+ ],
+ "format.invitation": [
+  "da",
+  "fr"
+ ],
+ "format.menu": [
+  "fr",
+  "it",
+  "mt",
+  "nl",
+  "pl",
+  "pt",
+  "sq"
+ ],
+ "format.pinPinterest": [
+  "hr"
+ ],
+ "format.poster": [
+  "de",
+  "it",
+  "mt",
+  "nl",
+  "sq"
+ ],
+ "format.presentation": [
+  "sv"
+ ],
+ "format.sticker": [
+  "de",
+  "nl"
+ ],
+ "format.story": [
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "et",
+  "eu",
+  "fr",
+  "hu",
+  "is",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pt",
+  "ro",
+  "sv"
+ ],
+ "format.webBanner": [
+  "hr"
+ ],
+ "frames.empty.rect": [
+  "ca",
+  "fr"
+ ],
+ "frames.letter": [
+  "nl"
+ ],
+ "frames.letters": [
+  "nl"
+ ],
+ "frames.mask.hexagon": [
+  "ro",
+  "sv"
+ ],
+ "frames.number": [
+  "et"
+ ],
+ "fx.glitch": [
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "pl",
+  "pt",
+  "ro",
+  "sk",
+  "sl",
+  "sq",
+  "sv"
+ ],
+ "help.stop": [
+  "da"
+ ],
+ "hero.persa": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "hero.schermoLaptop": [
+  "de",
+  "hu",
+  "mt",
+  "nl",
+  "pl",
+  "ro",
+  "sq"
+ ],
+ "hero.schermoTablet": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "images.alt": [
+  "fr"
+ ],
+ "images.title": [
+  "fr"
+ ],
+ "layers.tab.overlap": [
+  "da"
+ ],
+ "layers.type.image": [
+  "fr"
+ ],
+ "layers.type.text": [
+  "ca",
+  "cs",
+  "de",
+  "ro",
+  "sk",
+  "sv"
+ ],
+ "magicLayers.tolerance": [
+  "cs",
+  "da"
+ ],
+ "messages.send": [
+  "da",
+  "no"
+ ],
+ "messages.title": [
+  "fr"
+ ],
+ "mockup.tote": [
+  "fr"
+ ],
+ "mockup.tshirt": [
+  "da",
+  "fr",
+  "nl",
+  "pt",
+  "sv"
+ ],
+ "navbar.download.pptx": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "navbar.download.webp": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "navbar.file": [
+  "it"
+ ],
+ "navbar.open": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "navbar.openPdf": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "note.placeholder": [
+  "da",
+  "fr"
+ ],
+ "notif.title": [
+  "fr"
+ ],
+ "np.cat.social": [
+  "it",
+  "mt",
+  "nl",
+  "ro"
+ ],
+ "np.f.a4": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "np.f.cv": [
+  "ca",
+  "da",
+  "es",
+  "et",
+  "fi",
+  "fr",
+  "ga",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "sq",
+  "sv"
+ ],
+ "np.f.flyer": [
+  "de",
+  "fr",
+  "nl",
+  "no"
+ ],
+ "np.f.heroShopifyDesktop": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "no",
+  "pl",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "np.f.invite": [
+  "da",
+  "fr"
+ ],
+ "np.f.logo": [
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "es",
+  "et",
+  "fi",
+  "fr",
+  "it",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "sk",
+  "sq"
+ ],
+ "np.f.moodboard": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "eu",
+  "fi",
+  "fr",
+  "hr",
+  "hu",
+  "it",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "np.f.poster": [
+  "de",
+  "it",
+  "mt",
+  "nl",
+  "sq"
+ ],
+ "np.f.pres169": [
+  "sv"
+ ],
+ "np.f.pres43": [
+  "sv"
+ ],
+ "pages.page": [
+  "fr"
+ ],
+ "props.distributeH.short": [
+  "de",
+  "es",
+  "eu",
+  "fr",
+  "lt",
+  "lv",
+  "nl",
+  "pt",
+  "sq"
+ ],
+ "props.distributeV.short": [
+  "ca",
+  "de",
+  "es",
+  "fr",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "pt",
+  "ro",
+  "sq"
+ ],
+ "props.height.short": [
+  "da",
+  "de",
+  "fr",
+  "is",
+  "nl",
+  "no",
+  "sv"
+ ],
+ "props.imgStyle.shadow.dist": [
+  "fr"
+ ],
+ "props.link": [
+  "da",
+  "de",
+  "et",
+  "hu",
+  "it",
+  "mt",
+  "nl",
+  "pl",
+  "pt",
+  "ro",
+  "sq"
+ ],
+ "props.position": [
+  "de",
+  "fr",
+  "sv"
+ ],
+ "props.rotation": [
+  "da",
+  "fr",
+  "sv"
+ ],
+ "props.width.short": [
+  "mt"
+ ],
+ "qr.style": [
+  "fr"
+ ],
+ "qr.title": [
+  "fr",
+  "it"
+ ],
+ "quest.challenge.week": [
+  "nl"
+ ],
+ "quest.level.artisan": [
+  "fr"
+ ],
+ "quest.level.creator": [
+  "ro"
+ ],
+ "quest.title": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "rail.ai": [
+  "cs",
+  "da",
+  "el",
+  "et",
+  "ga",
+  "hr",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "sk",
+  "sl",
+  "sv"
+ ],
+ "rail.bulk": [
+  "nl"
+ ],
+ "rail.diagram": [
+  "cs",
+  "da",
+  "nl",
+  "no",
+  "sk",
+  "sl",
+  "sq"
+ ],
+ "rail.hero": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "rail.images": [
+  "fr"
+ ],
+ "rail.mockup": [
+  "da",
+  "de",
+  "es",
+  "mt",
+  "nl",
+  "pt"
+ ],
+ "rail.pen": [
+  "da",
+  "nl"
+ ],
+ "rail.qr": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "rail.shapes": [
+  "ca"
+ ],
+ "rail.stickers": [
+  "nl"
+ ],
+ "rail.styles": [
+  "fr"
+ ],
+ "rail.text": [
+  "ca",
+  "cs",
+  "de",
+  "ro",
+  "sk",
+  "sv"
+ ],
+ "rep.briefDesc": [
+  "de",
+  "nl"
+ ],
+ "settings.guides.addH": [
+  "de",
+  "es",
+  "fr",
+  "pt"
+ ],
+ "settings.guides.addV": [
+  "ca",
+  "es",
+  "fr",
+  "pt"
+ ],
+ "settings.language.en": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "settings.language.it": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "shapes.cat.buttons": [
+  "de"
+ ],
+ "shapes.charts.sample": [
+  "sk"
+ ],
+ "shapes.title": [
+  "ca"
+ ],
+ "social.f.storia": [
+  "be",
+  "bg",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pt",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "social.message": [
+  "fr"
+ ],
+ "stats.percent": [
+  "nl"
+ ],
+ "stats.ring": [
+  "da",
+  "de",
+  "nl",
+  "no",
+  "sv"
+ ],
+ "stickers.cat.animali": [
+  "ca"
+ ],
+ "stickers.cat.feste": [
+  "de"
+ ],
+ "stickers.cat.tech": [
+  "fr",
+  "nl"
+ ],
+ "stickers.title": [
+  "nl"
+ ],
+ "styles.title": [
+  "fr"
+ ],
+ "support.category.suggestion": [
+  "fr"
+ ],
+ "support.message": [
+  "de",
+  "nl"
+ ],
+ "support.status.open": [
+  "nl"
+ ],
+ "text.title": [
+  "ca",
+  "cs",
+  "de",
+  "ro",
+  "sk",
+  "sv"
+ ],
+ "toolbar.filters": [
+  "nl"
+ ],
+ "toolbar.font": [
+  "it",
+  "mt",
+  "ro"
+ ],
+ "toolbar.mask": [
+  "et",
+  "sv"
+ ],
+ "video.caption": [
+  "ca",
+  "cs",
+  "de",
+  "ro",
+  "sk",
+  "sv"
+ ],
+ "video.clipOf": [
+  "ca",
+  "de",
+  "es",
+  "fr",
+  "it",
+  "nl",
+  "pt",
+  "ro"
+ ],
+ "video.filter": [
+  "da",
+  "de",
+  "et",
+  "nl",
+  "no",
+  "sk",
+  "sl",
+  "sv"
+ ],
+ "video.fx.none": [
+  "ca",
+  "da",
+  "de",
+  "es",
+  "fr",
+  "no",
+  "pt",
+  "ro",
+  "sv"
+ ],
+ "video.fx.sepia": [
+  "da",
+  "de",
+  "es",
+  "eu",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "sq",
+  "sv"
+ ],
+ "video.fx.vintage": [
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "sk",
+  "sl",
+  "sq",
+  "sv"
+ ],
+ "video.fx.warm": [
+  "de",
+  "nl"
+ ],
+ "video.image": [
+  "fr"
+ ],
+ "video.start": [
+  "da",
+  "de",
+  "no"
+ ],
+ "video.textAlignCenter": [
+  "ca",
+  "fr",
+  "lt"
+ ],
+ "video.textAnim": [
+  "da",
+  "de",
+  "fr",
+  "sv"
+ ],
+ "video.textHorizontal": [
+  "de",
+  "es",
+  "fr",
+  "pt",
+  "sq"
+ ],
+ "video.textPanelTitle": [
+  "ca",
+  "cs",
+  "de",
+  "ro",
+  "sk",
+  "sv"
+ ],
+ "video.textVertical": [
+  "ca",
+  "es",
+  "fr",
+  "pt",
+  "ro"
+ ],
+ "video.timeline": [
+  "de",
+  "fr",
+  "it"
+ ],
+ "video.total": [
+  "ca",
+  "es",
+  "fr",
+  "mt",
+  "pt",
+  "ro"
+ ],
+ "video.trackAudio": [
+  "be",
+  "bg",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "es",
+  "et",
+  "eu",
+  "fi",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "video.trackVideo": [
+  "be",
+  "bg",
+  "cs",
+  "da",
+  "de",
+  "el",
+  "et",
+  "eu",
+  "fi",
+  "ga",
+  "hr",
+  "hu",
+  "is",
+  "it",
+  "lt",
+  "lv",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "ro",
+  "ru",
+  "sk",
+  "sl",
+  "sq",
+  "sv",
+  "uk"
+ ],
+ "watermark.angle": [
+  "ca",
+  "fr"
+ ],
+ "watermark.color": [
+  "ca",
+  "es"
+ ],
+ "watermark.kind.logo": [
+  "cs",
+  "da",
+  "de",
+  "et",
+  "fi",
+  "fr",
+  "it",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "sk",
+  "sq"
+ ],
+ "watermark.kind.text": [
+  "ca",
+  "cs",
+  "de",
+  "ro",
+  "sk",
+  "sv"
+ ]
+}

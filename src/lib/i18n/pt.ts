@@ -2277,7 +2277,7 @@ export const pt: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB de espaço para os teus projetos",
   "auth.valore.tre": "Todos os modelos e fontes, sem marca de água na exportação",
   "elements.tecniche": "Ícones técnicos",
-  "elements.tec.desc": "Diagramas e esquemas de rede: toque numa palavra para abrir a biblioteca.",
+  "elements.tec.desc": "Diagramas e esquemas de rede: toca numa palavra para abrir a biblioteca.",
   "elements.tec.server": "Servidor",
   "elements.tec.database": "Base de dados",
   "elements.tec.cloud": "Nuvem",

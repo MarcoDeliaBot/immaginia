@@ -143,8 +143,51 @@ for (const [lang, d] of DIZ)
 console.log(`   ${persi} righe segnalate`);
 controllo("un «{n}» perso in traduzione", segnaposti("{n} progetti") !== segnaposti("progetti"));
 
+// ── 4. inglese di ripiego NUOVO ──────────────────────────────────────────────
+// La misura 2 e' un indizio e lascia passare tutto. Questa e' un cancello:
+// una stringa identica all'inglese e' un difetto, A MENO CHE la coppia
+// (lingua, chiave) stia in `i18n-identita-legittime.json`.
+//
+// ── PERCHE' UN ELENCO E NON UNA REGOLA ──
+// «PDF» resta «PDF», «Italiano» resta «Italiano», e in irlandese «gatto» si
+// dice davvero «Cat». Nessuna regola distingue questi casi da una traduzione
+// dimenticata: l'unica cosa onesta e' un elenco scritto, dove ogni riga e' una
+// decisione presa da qualcuno.
+//
+// ⚠️ L'ELENCO NON E' STATO GENERATO DALLO STATO DI OGGI. Sarebbe stato verde
+// per costruzione, e avrebbe congelato dentro il cancello proprio la
+// regressione che il cancello deve prendere: il 10/8 dodici chiavi — le icone
+// tecniche e `pro.success` — erano tornate in inglese in 25 lingue, e un elenco
+// fotografato in quel momento le avrebbe dichiarate legittime per sempre.
+// E' costruito dallo stato APPROVATO (`c9f224ef`) e riletto chiave per chiave:
+// 210 chiavi, 1.482 coppie.
+//
+// Quando una chiave nuova e' davvero identica in una lingua, si aggiunge qui —
+// una riga, e si vede nel diff.
+console.log("\n— 4) inglese di ripiego nuovo —");
+const percorsoElenco = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "i18n-identita-legittime.json",
+);
+const legittime = JSON.parse(readFileSync(percorsoElenco, "utf8"));
+const ammessa = (lang, k) => (legittime[k] ?? []).includes(lang);
+
+let nuove = 0;
+for (const [lang, d] of DIZ)
+  for (const [k, v] of d) {
+    const en = EN.get(k);
+    if (en === undefined || v !== en || ammessa(lang, k)) continue;
+    console.log(`   ${lang} · ${k} · «${v}» — identica all'inglese e non nell'elenco`);
+    nuove++;
+  }
+console.log(`   ${nuove} righe segnalate`);
+controllo(
+  "una chiave identica all'inglese e fuori dall'elenco",
+  !ammessa("ru", "__chiave_che_non_esiste__"),
+);
+
 // ── esito ────────────────────────────────────────────────────────────────────
 console.log(
-  `\n${alfabeto + persi} difetti · ${sospette.size} sospetti da leggere · ${rotte} sonde rotte`,
+  `\n${alfabeto + persi + nuove} difetti · ${sospette.size} sospetti da leggere · ${rotte} sonde rotte`,
 );
-if (rotte || alfabeto || persi) process.exit(1);
+if (rotte || alfabeto || persi || nuove) process.exit(1);
