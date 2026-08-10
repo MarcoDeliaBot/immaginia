@@ -2522,8 +2522,15 @@ check(
 // ⚠️ LA COLONNA `priceId` DEVE CONTENERE UN PREZZO. Fino all'8/8 ci finiva
 // `price.product`, cioe' `prod_...`: `fasciaDaPriceId` non avrebbe trovato
 // corrispondenza MAI, e chi comprava l'Ultra risultava «pro». Guasto muto.
+// ⚠️ E si guarda l'ASSEGNAZIONE, non la stringa. La prima stesura cercava
+// `price.product` **ovunque** nel file, e il 10/8 e' diventata rossa per una
+// riga che non c'entrava niente: `expand: ["line_items.data.price.product"]`
+// nel checkout, che serve a leggere il NOME del prodotto per il collaudo. Un
+// cancello che vieta una sequenza di caratteri invece di un comportamento
+// obbliga a rinominare codice sano per farlo tacere — ed e' cosi' che i
+// cancelli si imparano a disattivare.
 check(
-  !/price\.product/.test(soloCodice(abbonamenti)) &&
+  !/priceId:[^,\n]*price\.product/.test(soloCodice(abbonamenti)) &&
     (soloCodice(abbonamenti).match(/priceId: subscription\.items\.data\[0\]\??\.price\.id/g) ?? [])
       .length === 2,
   "il webhook salva il PREZZO in `priceId`, in tutti e due i punti che lo scrivono",
@@ -3491,6 +3498,74 @@ check(
         read("src/features/subscriptions/components/success-modal.tsx"),
       ),
     "la conferma d'acquisto nomina il piano vero",
+  );
+}
+
+// ══ LA CASSA SI APRE DAL SERVER, NON DALLA GRAFICA (10/8) ══════════════════
+// Marco ha autorizzato un **collaudo live controllato**: sito pubblico chiuso,
+// cassa aperta al solo amministratore, verifica lato server. Questi cancelli
+// tengono ferme le tre cose che, sbagliate, non danno nessun errore — aprono e
+// basta.
+{
+  const listino = soloCodice(read("src/features/prezzi/listino.ts"));
+  const guardia = soloCodice(read("src/lib/server/vendite-guardia.ts"));
+  const cassa = soloCodice(read("src/app/api/[[...route]]/subscriptions.ts"));
+  const ordine = soloCodice(read("src/app/acquista/page.tsx"));
+
+  // ⚠️ IL BUCO CHE HA APERTO QUESTO BLOCCO. Fino al 10/8 `POST /checkout` non
+  // guardava l'interruttore: lo guardava solo la pagina. Cioe' la protezione
+  // stava nella grafica, e una richiesta scritta a mano apriva una cassa viva
+  // mentre il sito diceva «non si puo' comprare nulla».
+  check(
+    /venditaConsentitaA\(/.test(cassa) && /venditaConsentitaA\(/.test(ordine),
+    "la cassa E la pagina d'ordine chiedono alla STESSA guardia",
+  );
+  // E la guardia sta prima di ogni scrittura: un rifiuto tardivo lascia in giro
+  // un coupon, una riga di consenso o un cliente Stripe di un ordine mai nato.
+  check(
+    cassa.indexOf("venditaConsentitaA(") > 0 &&
+      cassa.indexOf("venditaConsentitaA(") < cassa.indexOf("scriviConsenso({"),
+    "e il permesso si chiede PRIMA di scrivere qualunque cosa",
+  );
+  check(
+    /"spente"/.test(listino) && /"collaudo"/.test(listino) && /"aperte"/.test(listino) &&
+      /export const MODALITA_VENDITE: ModalitaVendite/.test(listino),
+    "la modalita' di vendita ha tre stati, non due",
+  );
+  // ⚠️ In collaudo il pubblico non deve accorgersi di niente: `venditeAlPubblico`
+  // e' vera **solo** in `aperte`, ed e' quella che leggono /prezzi, il confronto
+  // con Canva, `llms.txt` e i dati strutturati.
+  check(
+    /modo === "aperte"/.test(listino) &&
+      /PIANI_A_PAGAMENTO_ATTIVI: boolean = venditeAlPubblico\(\)/.test(listino),
+    "in collaudo il sito pubblico si comporta come a vendite spente",
+  );
+  // ⚠️ Il ruolo si legge dal DATABASE. Non da un parametro, non da
+  // un'intestazione, non dal corpo: tutte cose che chi bussa controlla.
+  // ⚠️ Si guarda la CHIAMATA, non che il nome compaia. Collaudando questo
+  // cancello e' venuto fuori che con `/ruoloDiUtente/` restava verde anche
+  // sostituendo `ruolo: await ruoloDiUtente(userId)` con `ruolo: "superuser"`:
+  // la riga dell'`import` bastava a farlo tacere, e la cassa si sarebbe aperta
+  // a chiunque. Un nome citato non e' un nome usato.
+  check(
+    /ruolo: await ruoloDiUtente\(userId\)/.test(guardia) &&
+      /SELECT "role" FROM "user"/.test(soloCodice(read("src/lib/server/ruolo-utente.ts"))),
+    "il permesso del collaudo si verifica sul database, non su cio' che dice il browser",
+  );
+  // ⛔ E la chiave `ADMIN_SETUP_KEY` qui NON apre: viaggia in un'intestazione, e
+  // un segreto che viaggia e' un segreto che puo' finire in un registro.
+  check(
+    !/ADMIN_SETUP_KEY|hasAdminSetupKey|x-admin-key/i.test(guardia),
+    "e la chiave di servizio non apre la cassa: solo il ruolo sul database",
+  );
+  check(
+    /ruolo === "superuser"/.test(guardia) && !/ruolo === "admin"/.test(guardia),
+    "in collaudo compra il solo superuser, non un `admin` qualsiasi",
+  );
+  check(
+    /ULTRA_ACQUISTABILE = false/.test(listino) &&
+      /pianiVendibili\(modo\)\.includes\(piano\)/.test(guardia),
+    "⛔ l'Ultra resta fuori dalla vendita in ogni modalita'",
   );
 }
 

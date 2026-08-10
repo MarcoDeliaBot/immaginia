@@ -12996,6 +12996,15 @@ schermata usava, e `chiudiRichiesta` era codice morto: un registro senza
 ingresso resta vuoto per sempre, uno senza uscita cresce e basta.
 ⚠️ La versione dei Termini è passata al **10 agosto 2026**, ed è quella che
 viene registrata insieme a ogni consenso.
+**La cassa si apre dal server, e ha tre stati** (`spente` · `collaudo` ·
+`aperte`). ⚠️ Fino al 10/8 `POST /api/subscriptions/checkout` **non guardava
+affatto** l'interruttore — lo guardava solo la pagina: una richiesta scritta a
+mano da un account qualunque apriva una sessione di pagamento viva mentre il
+sito diceva «non si può comprare nulla». In `collaudo` il pubblico vede
+esattamente quello che vede a vendite spente, e la cassa si apre al solo
+**superuser**, verificato leggendo il ruolo **dal database** (mai da un
+parametro, un'intestazione o un campo del corpo; e la chiave di servizio, qui,
+non apre). ⛔ L'Ultra resta escluso in ogni modalità.
 ⛔ **`PIANI_A_PAGAMENTO_ATTIVI` è `false`**: nessuno può comprare.
 
 ### Editor e strumenti

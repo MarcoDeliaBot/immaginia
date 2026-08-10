@@ -259,6 +259,46 @@ try {
   );
 
 
+  // ═══ ⚠️ LA CASSA NON SI APRE DALLA GRAFICA (10/8) ════════════════════════
+  // Il buco chiuso oggi: fino a stamattina `POST /api/subscriptions/checkout`
+  // **non guardava l'interruttore del lancio** — lo guardava solo la pagina
+  // `/acquista`. Cioe' la protezione stava nel disegno, e una richiesta scritta
+  // a mano apriva una sessione di pagamento **viva** mentre il sito dichiarava
+  // «non si puo' comprare nulla».
+  //
+  // ⚠️ Si guarda il CORPO, non solo il numero: la rotta puo' rispondere male per
+  // tanti motivi, e una prova che si accontenta di «non 200» sarebbe verde anche
+  // il giorno in cui fallisse per un guasto invece che per un rifiuto.
+  const senzaAccesso = await pg.request.post(`${BASE_URL}/api/subscriptions/checkout`, {
+    data: {
+      piano: "pro",
+      periodicita: "mensile",
+      obbligoDiPagare: true,
+      attivazioneImmediata: false,
+      lingua: "it",
+    },
+    failOnStatusCode: false,
+  });
+  const corpoSenzaAccesso = await senzaAccesso.text();
+  check(
+    senzaAccesso.status() === 401,
+    `una richiesta anonima alla cassa riceve 401 (${senzaAccesso.status()})`,
+  );
+  check(
+    !/stripe\.com|checkout\.stripe/.test(corpoSenzaAccesso),
+    "e nella risposta non c'e' nessun indirizzo di pagamento",
+  );
+  // ⚠️ Il controllo positivo di quella riga qui sopra: se la rotta non esistesse
+  // affatto, «niente indirizzo Stripe» sarebbe vero per il motivo sbagliato.
+  const rottaInesistente = await pg.request.post(
+    `${BASE_URL}/api/subscriptions/checkout-che-non-esiste`,
+    { data: {}, failOnStatusCode: false },
+  );
+  check(
+    rottaInesistente.status() === 404 && senzaAccesso.status() !== 404,
+    `la rotta esiste davvero: 404 su una finta, ${senzaAccesso.status()} su quella vera`,
+  );
+
   // ═══ LA SCHERMATA D'ORDINE (8/8) ═════════════════════════════════════════
   // ⚠️ Perche' `/dev/acquista-preview` e non `/acquista`: quest'ultima oggi
   // mostra sempre «i piani non sono ancora attivi», perche' i prezzi su Stripe

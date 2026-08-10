@@ -24,6 +24,93 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 10 agosto 2026 (sedicesimo blocco) - la cassa si apre dal server, non dalla grafica
+
+*(Marco: «non autorizzo ancora l'apertura pubblica del Pro: autorizzo il
+collaudo live controllato».)*
+
+### 1. Il buco che nessuno aveva guardato
+
+⚠️ **`POST /api/subscriptions/checkout` non guardava l'interruttore del
+lancio.** Lo guardava soltanto la pagina `/acquista`. Cioe' la protezione
+stava nel disegno, e il disegno non protegge niente: una richiesta scritta a
+mano da un account qualunque — chiunque si fosse registrato — otteneva una
+sessione di pagamento **viva** mentre il sito dichiarava «non si puo' comprare
+nulla». Non l'ha fatto nessuno perche' nessuno lo sapeva, ed e' il tipo di
+difetto che si scopre il giorno in cui qualcuno prova.
+
+Non l'ho trovato cercandolo: e' saltato fuori leggendo dove mettere il terzo
+stato. Il mandato di Marco chiedeva «l'autorizzazione deve essere verificata
+dal server»; la domanda «e oggi dov'e' verificata?» aveva come risposta
+«da nessuna parte».
+
+### 2. Tre stati invece di due
+
+    spente    nessuno compra. E' lo stato di riposo, e ci si torna sempre.
+    collaudo  il pubblico vede ancora «non si puo' comprare»; la cassa si apre
+              SOLO per l'amministratore autenticato.
+    aperte    in vendita per tutti.
+
+La scorciatoia sarebbe stata accendere per cinque minuti e rispegnere: quei
+cinque minuti la cassa sarebbe stata aperta **a tutti**.
+
+⚠️ **In `collaudo` il pubblico non si accorge di niente.** `venditeAlPubblico`
+e' vera solo in `aperte`, e la costante che leggono `/prezzi`, il confronto con
+Canva, `llms.txt` e i dati strutturati **ha tenuto il nome di prima**: cosi'
+quelle quattro superfici seguono il cambio da sole, invece di essere corrette
+una per una — che e' il modo in cui se ne dimentica una.
+
+### 3. Chi sei lo dice il database
+
+Il ruolo si legge con una query su `user`, per l'identificativo che sta nella
+sessione firmata. Non un parametro nell'indirizzo, non un'intestazione, non un
+campo del corpo: tutte cose che chi bussa controlla.
+
+⛔ **E la chiave `ADMIN_SETUP_KEY` qui NON apre**, mentre altrove va benissimo.
+Questa porta da' su una cassa viva, e una chiave e' un segreto che viaggia in
+un'intestazione: se finisce in un registro, apre. Per il collaudo non serve —
+Marco entra con la sua sessione — quindi toglierla non costa niente e chiude
+una strada.
+
+⚠️ **Solo `superuser`, non `admin`**: il ruolo `admin` si assegna dal pannello,
+il `superuser` lo mette solo la migrazione, all'email di Marco.
+
+⛔ **L'Ultra resta fuori in ogni modalita'**, anche per l'amministratore: una
+sessione Ultra aperta per sbaglio creerebbe un abbonamento vero a una promessa
+che non possiamo mantenere.
+
+### 4. La stessa regola in due posti, scritta una volta
+
+La decisione la prendono la cassa e la pagina d'ordine. Scritta due volte,
+prima o poi dicono cose diverse — e la volta che divergono e' quella in cui la
+pagina mostra il modulo e la cassa lo rifiuta, o peggio il contrario. E' una
+funzione sola, `venditaConsentitaA`, e un cancello pretende che la chiamino
+tutte e due. Un secondo cancello pretende che nella cassa stia **prima** di
+ogni scrittura: un rifiuto tardivo lascia in giro un coupon, una riga di
+consenso o un cliente Stripe di un ordine mai nato.
+
+### 5. Le prove, e due cancelli che non provavano niente
+
+17 prove unitarie sulla regola pura — tre modalita' x quattro tipi di persona x
+due piani, tutte, perche' questa e' la funzione che sbagliata **non da' nessun
+errore**: apre e basta. Piu' tre verifiche in browser sulla rotta vera (una
+richiesta anonima riceve 401, nessun indirizzo Stripe nel corpo, e la rotta
+esiste davvero — il controllo positivo).
+
+⚠️ Collaudando i **dieci** cancelli nuovi ne sono usciti due vuoti:
+· uno pretendeva che il nome `ruoloDiUtente` **comparisse**, e restava verde
+  sostituendo `ruolo: await ruoloDiUtente(userId)` con `ruolo: "superuser"` —
+  la riga dell'`import` bastava a farlo tacere, e la cassa si sarebbe aperta a
+  chiunque. Adesso guarda la chiamata;
+· uno vietava la sequenza `price.product` **ovunque** nel file della cassa, e
+  si e' acceso su un `expand` che serve a leggere il nome del prodotto. Un
+  cancello che vieta dei caratteri invece di un comportamento obbliga a
+  rinominare codice sano per farlo tacere: adesso guarda l'assegnazione.
+
+⚠️ E la prova che fissa lo stato dice **«non aperte»**, non «uguale a spente»:
+un'asserzione sul valore esatto costringerebbe a modificarla per fare un
+collaudo, cioe' a cambiare una prova per far passare una consegna.
+
 ## 10 agosto 2026 (quindicesimo blocco) - la pagina prezzi segue finalmente il concept, non il suo elenco di ingredienti
 
 La prima consegna aveva preso dal concept quattro elementi isolati, ma non la

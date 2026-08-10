@@ -7,6 +7,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { fasciaDaPriceIdIn, risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import { postiPromo } from "@/lib/server/promo";
+import { messaggioRifiuto, venditaConsentitaA } from "@/lib/server/vendite-guardia";
 import { legaConsensoAllaSessione, scriviConsenso } from "@/lib/server/consenso-ordine";
 import { CODICI_LINGUA } from "@/lib/i18n/lingue";
 import { localeStripe } from "@/features/legal/locale-stripe";
@@ -166,6 +167,26 @@ const app = new Hono()
     }
 
     const { piano, periodicita, attivazioneImmediata, lingua } = c.req.valid("json");
+
+    // ── ⚠️ LA CASSA SI APRE SOLO SE IL SERVER DICE DI SÌ (10/8) ──────────────
+    // Prima di oggi qui non c'era **niente**: l'interruttore del lancio lo
+    // guardava soltanto la pagina `/acquista`, cioè la protezione stava nella
+    // grafica. Una richiesta scritta a mano da un account qualunque otteneva
+    // una sessione di pagamento **live** mentre il sito dichiarava «non si può
+    // comprare nulla».
+    //
+    // ⚠️ Sta **prima** di tutto il resto — prima dei premi, dei coupon, del
+    // consenso, del cliente Stripe — perché ognuna di quelle righe scrive
+    // qualcosa: un coupon creato, una riga di consenso, un cliente nuovo. Un
+    // rifiuto che arriva dopo lascia in giro le tracce di un ordine che non
+    // doveva nemmeno cominciare.
+    const permesso = await venditaConsentitaA(auth.token.id, piano);
+    if (!permesso.ok) {
+      return c.json(
+        { error: messaggioRifiuto(permesso.motivo), motivo: permesso.motivo },
+        403,
+      );
+    }
 
     // ── I MESI GUADAGNATI DIVENTANO SCONTO (30/7, punto 1) ────────────────
     // Chi ha portato amici o mandato segnalazioni accettate ha maturato dei
@@ -371,6 +392,11 @@ const app = new Hono()
       // e di cambio piano non vedono i metadata della sessione, e senza questi
       // il webhook non saprebbe più da quale fascia viene chi rinnova.
       subscription_data: { metadata: nostriDati },
+      // ⚠️ Serve solo al collaudo, e si chiede sempre perché una sessione creata
+      // «in modo diverso» non è la sessione che il cliente riceverà. Espandere
+      // il prezzo è l'unico modo di leggere `tax_behavior` — cioè se l'IVA è
+      // dentro il prezzo — senza una seconda chiamata a Stripe.
+      expand: ["line_items.data.price.product"],
     });
 
     await legaConsensoAllaSessione(consensoId, session.id);
@@ -379,6 +405,59 @@ const app = new Hono()
     
     if (!url) {
       return c.json({ error: "Failed to create session" }, 400);
+    }
+
+    // ── ⚠️ IL RIEPILOGO DEL COLLAUDO (10/8) ──────────────────────────────────
+    // Marco chiede di verificare prodotto, importo, periodicità, IVA inclusa,
+    // campo del codice promozionale, email e metadata, indirizzi di ritorno e
+    // annullamento. Quei dati stanno nell'oggetto che **abbiamo appena creato**:
+    // farseli dire da qui è più onesto che andarli a guardare sul cruscotto
+    // Stripe, perché è la sessione vera, quella su cui il cliente atterra.
+    //
+    // ⚠️ Esce **solo in collaudo**, e solo a chi la guardia ha già autorizzato
+    // — cioè al superuser. In `aperte` la risposta resta quella di sempre: un
+    // indirizzo e basta. Un diagnostico che sopravvive al lancio è un
+    // diagnostico che prima o poi finisce nelle mani sbagliate.
+    //
+    // ⚠️ E l'identificativo esce **oscurato**: le ultime sei lettere bastano a
+    // ritrovarla, e un `cs_live_…` intero in una conversazione è un indirizzo
+    // di pagamento che chiunque legga può aprire.
+    if (permesso.modo === "collaudo") {
+      const riga = session.line_items?.data?.[0];
+      const prezzoEspanso =
+        riga?.price && typeof riga.price === "object" ? riga.price : null;
+      return c.json({
+        data: url,
+        collaudo: {
+          sessione: `…${session.id.slice(-6)}`,
+          modo: session.mode,
+          stato: session.status,
+          email: session.customer_email ?? session.customer_details?.email ?? null,
+          totale: session.amount_total,
+          valuta: session.currency,
+          codicePromozionale: session.allow_promotion_codes === true,
+          lingua: session.locale ?? null,
+          ritorno: session.success_url,
+          annullamento: session.cancel_url,
+          metadata: session.metadata,
+          prezzo: prezzoEspanso
+            ? {
+                id: `…${String(prezzoEspanso.id).slice(-6)}`,
+                importo: prezzoEspanso.unit_amount,
+                // «inclusive» = l'IVA è dentro il prezzo scritto sul listino.
+                iva: prezzoEspanso.tax_behavior,
+                ricorrenza: prezzoEspanso.recurring?.interval ?? null,
+                ogni: prezzoEspanso.recurring?.interval_count ?? null,
+              }
+            : null,
+          // ⚠️ Il NOME, non l'identificativo: «prodotto corretto» si verifica
+          // leggendo «Immaginia Pro», non confrontando una stringa opaca.
+          prodotto:
+            prezzoEspanso?.product && typeof prezzoEspanso.product === "object"
+              ? ((prezzoEspanso.product as { name?: string }).name ?? null)
+              : null,
+        },
+      });
     }
 
     return c.json({ data: url });

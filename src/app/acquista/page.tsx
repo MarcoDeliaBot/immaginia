@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 
 import { auth } from "@/auth";
-import { PIANI_A_PAGAMENTO_ATTIVI, euroDaCentesimi } from "@/features/prezzi/listino";
+import { MODALITA_VENDITE, euroDaCentesimi } from "@/features/prezzi/listino";
+import { venditaConsentitaA } from "@/lib/server/vendite-guardia";
 import { risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import { postiPromo } from "@/lib/server/promo";
 import { AcquistaClient } from "./acquista-client";
@@ -66,14 +67,17 @@ export default async function AcquistaPage({
   const prezzo = risolviPrezzoIn(process.env, piano, periodicita, fase);
 
   // ── ⚠️ «NON SI PUÒ COMPRARE» SI DICE PRIMA DI CHIEDERE CHI SEI ───────────
-  // Oggi vale sempre: i piani sono spenti e i prezzi non sono configurati.
   // Questo controllo sta **prima** dell'accesso di proposito, per due ragioni.
   // La prima è per chi legge: mandare qualcuno a registrarsi per poi dirgli che
   // non può comprare niente è una porta girevole. La seconda è che questa è
   // l'unica schermata dove le stringhe di questo gruppo si vedono, e la prova
   // che controlla le traduzioni la apre **senza account**: dietro l'accesso
   // sarebbe verde su una pagina che non ha mai guardato.
-  if (!PIANI_A_PAGAMENTO_ATTIVI || !prezzo) {
+  //
+  // ⚠️ In modalità `collaudo` un anonimo cade qui, ed è giusto: chi non ha un
+  // nome non può essere l'amministratore. Chi ce l'ha passa oltre e viene
+  // giudicato sotto, sul **ruolo letto dal database**.
+  if (MODALITA_VENDITE === "spente" || !prezzo) {
     return <AcquistaClient stato="non-attivo" />;
   }
 
@@ -82,8 +86,23 @@ export default async function AcquistaPage({
   // rifiuterebbe da solo al primo clic.
   const sessione = await auth();
   if (!sessione?.user) {
+    if (MODALITA_VENDITE !== "aperte") {
+      // In collaudo non si manda nessuno ad accedere: la cassa non è per lui,
+      // e spedirlo alla registrazione sarebbe promettergli un acquisto.
+      return <AcquistaClient stato="non-attivo" />;
+    }
     const q = new URLSearchParams({ piano, periodicita }).toString();
     redirect(`/sign-in?callbackUrl=${encodeURIComponent(`/acquista?${q}`)}`);
+  }
+
+  // ── ⚠️ LA STESSA REGOLA DELLA CASSA, NON UNA SOMIGLIANTE ─────────────────
+  // `venditaConsentitaA` è la funzione che decide anche in
+  // `POST /api/subscriptions/checkout`. Scritta due volte, prima o poi le due
+  // dicono cose diverse — e la volta che diverge è quella in cui la pagina
+  // mostra il modulo e la cassa lo rifiuta, o peggio il contrario.
+  const permesso = await venditaConsentitaA(sessione.user.id, piano);
+  if (!permesso.ok) {
+    return <AcquistaClient stato="non-attivo" />;
   }
 
   return (

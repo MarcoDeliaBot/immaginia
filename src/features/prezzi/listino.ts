@@ -266,17 +266,70 @@ export const scontoSuCanva = (
   loroCent: number = CANVA.proAnno,
 ): number => (loroCent > 0 ? Math.round(((loroCent - nostroCent) / loroCent) * 100) : 0);
 
-// ── L'INTERRUTTORE DEL LANCIO ─────────────────────────────────────────────────
+// ── L'INTERRUTTORE DEL LANCIO — TRE STATI, NON DUE (10/8) ────────────────────
+//
+// Marco: «autorizzo il collaudo live controllato». Un interruttore acceso/spento
+// non sa esprimere quella cosa, e la scorciatoia — accendere per cinque minuti e
+// rispegnere — aprirebbe la cassa **a tutti** per quei cinque minuti.
+//
+//   `spente`    nessuno compra. È lo stato di riposo, e ci si torna sempre.
+//   `collaudo`  il sito pubblico dice ancora «non si può comprare», e la cassa
+//               si apre **soltanto** per l'amministratore autenticato.
+//   `aperte`    in vendita per tutti.
+//
+// ⚠️ **`collaudo` non è «aperte con un cartello»**: la differenza vive nel
+// server, non nella grafica. Vedi `lib/server/vendite-guardia.ts` — il ruolo si
+// legge dal DATABASE, non dalla richiesta.
+
+/** I tre stati della cassa. */
+export type ModalitaVendite = "spente" | "collaudo" | "aperte";
 
 /**
- * ⚠️ **Né Pro né Ultra sono aperti.** Finché è `false` nessuno può pagare, e le
- * pagine pubbliche devono dirlo invece di vendere un abbonamento che non si
- * può comprare.
+ * Lo stato attuale.
  *
- * Questa riga non accende solo due schede: la leggono anche `llms.txt` e il
- * campo `price` dei dati strutturati che finiscono su Google
- * (`lib/dati-strutturati.ts`). Girarla senza i prezzi giusti vuol dire far
- * indicizzare «0 €» mentre il checkout ne chiede 5,90 — quindi si gira **nello
- * stesso commit** in cui il listino è completo, mai prima.
+ * ⚠️ Si cambia **in un commit solo** con il listino completo: la leggono anche
+ * `llms.txt` e il campo `price` dei dati strutturati che finiscono su Google
+ * (`lib/dati-strutturati.ts`), e girarla in anticipo vuol dire far indicizzare
+ * «0 €» mentre la cassa ne chiede 5,90.
  */
-export const PIANI_A_PAGAMENTO_ATTIVI = false;
+// ⚠️ **COLLAUDO — 10/8, autorizzato da Marco per il tempo di una prova.**
+// «Non autorizzo ancora l'apertura pubblica del Pro: autorizzo il collaudo live
+// controllato.» Il pubblico non se ne accorge (vedi `venditeAlPubblico`), e la
+// cassa si apre al solo superuser. **Si torna a `spente` finita la prova.**
+export const MODALITA_VENDITE: ModalitaVendite = "collaudo";
+
+/**
+ * Che cosa vede **il pubblico**.
+ *
+ * ⚠️ È `true` solo in `aperte`: in `collaudo` ogni pagina pubblica deve
+ * comportarsi **esattamente** come a vendite spente. Questa costante ha il nome
+ * di prima apposta — la leggono `/prezzi`, `/immaginia-vs-canva`, `llms.txt` e
+ * i dati strutturati, e volerle far dire la verità nuova senza toccarle una per
+ * una è il modo più sicuro di non dimenticarne una.
+ */
+export const venditeAlPubblico = (
+  modo: ModalitaVendite = MODALITA_VENDITE,
+): boolean => modo === "aperte";
+
+// ⚠️ Passa da una funzione e non da un confronto diretto per un motivo che
+// TypeScript rende concreto: una `const` inizializzata con un letterale viene
+// **ristretta a quel letterale**, quindi `MODALITA_VENDITE === "aperte"`
+// diventa un errore di compilazione («questi due tipi non si sovrappongono»)
+// invece di una domanda. Il parametro di una funzione non si restringe.
+export const PIANI_A_PAGAMENTO_ATTIVI: boolean = venditeAlPubblico();
+
+/**
+ * ⛔ **L'Ultra non è acquistabile, e non dipende dalla modalità.**
+ *
+ * Decisione di Marco del 10/8: l'attivazione commerciale dei due piani è
+ * separata. 100 GB, 1.500 operazioni AI, musica con voce e accesso anticipato
+ * non sono consegnabili oggi, quindi venderli sarebbe una promessa che non
+ * possiamo mantenere — e questa riga resta `false` anche quando la cassa apre.
+ */
+export const ULTRA_ACQUISTABILE = false;
+
+/** I piani che si possono davvero comprare, in questa modalità. */
+export const pianiVendibili = (
+  modo: ModalitaVendite = MODALITA_VENDITE,
+): readonly Piano[] =>
+  modo === "spente" ? [] : ULTRA_ACQUISTABILE ? ["pro", "ultra"] : ["pro"];
