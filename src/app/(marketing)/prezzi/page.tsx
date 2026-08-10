@@ -738,7 +738,7 @@ export default async function PrezziPage({
         </section>
 
         {/* ── LE DOMANDE ─────────────────────────────────────────────────── */}
-        <section className="sec">
+        <section className="sec pz-faq-sec" data-testid="prezzi-faq">
           <div className="container">
             <div className="sec-head">
               <h2>Domande che fanno tutti</h2>
