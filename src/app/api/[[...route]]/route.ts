@@ -45,6 +45,8 @@ import team from "./team";
 import portfolio from "./portfolio";
 import misura from "./misura";
 import smtp from "./smtp";
+import adminPublish from "./admin-publish";
+import publishAgent from "./publish-agent";
 
 import authConfig from "@/auth.config";
 
@@ -119,6 +121,8 @@ const routes = app
   .route("/portfolio", portfolio)
   .route("/admin/smtp", smtp)
   .route("/admin/misura", misura)
+  .route("/admin/publish", adminPublish)
+  .route("/publish-agent", publishAgent)
   .route("/health", health)
   .route("/maintenance", maintenance);
 

@@ -19,6 +19,7 @@ import { AdminPagesEditor } from "./admin-pages-editor";
 import { AdminSmtpPanel } from "./admin-smtp-panel";
 import { AdminStoragePanel } from "./admin-storage-panel";
 import { AdminAiPanel } from "./admin-ai-panel";
+import { AdminPublishPanel } from "./admin-publish-panel";
 
 export const AdminSystemSection = ({ adminKey }: { adminKey: string }) => (
   <div className="space-y-3">
@@ -53,6 +54,12 @@ export const AdminSystemSection = ({ adminKey }: { adminKey: string }) => (
       sottotitolo="Quanto abbiamo consumato questo mese, da dove viene, e le due leve per fermarlo."
     >
       <AdminAiPanel adminKey={adminKey} />
+    </AdminBlocco>
+    <AdminBlocco
+      titolo="Pubblicazione da Linux"
+      sottotitolo="Anteprime, via libera PRONTO e orario della pubblicazione ufficiale."
+    >
+      <AdminPublishPanel adminKey={adminKey} />
     </AdminBlocco>
   </div>
 );

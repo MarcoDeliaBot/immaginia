@@ -1,0 +1,168 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+readonly REPO=${IMMAGINIA_AGENT_REPO:-/home/immaginia/workspace/immaginia}
+readonly CONFIG_FILE=${IMMAGINIA_AGENT_CONFIG:-/home/immaginia/.config/immaginia/publish-agent.env}
+readonly STATE_DIR=${IMMAGINIA_AGENT_STATE_DIR:-/home/immaginia/.local/state/immaginia}
+readonly LOCK_FILE=$STATE_DIR/publish-agent.lock
+readonly COMMAND_CACHE=$STATE_DIR/publish-agent-last-command.json
+readonly SCHEDULE_ATTEMPT=$STATE_DIR/publish-agent-schedule-attempt
+readonly VERCEL_READY_FILE=${IMMAGINIA_AGENT_VERCEL_READY:-/home/immaginia/.config/immaginia/vercel-ready}
+
+die() {
+  printf 'ERRORE: %s\n' "$*" >&2
+  exit 1
+}
+
+[[ $(id -un) == immaginia ]] || die "eseguire come utente immaginia"
+[[ ${1:-} == "" || ${1:-} == --once ]] || die "opzione inattesa"
+[[ -r "$CONFIG_FILE" ]] || die "agente non configurato"
+
+# Il file è 600 e contiene soltanto URL e token. Non viene mai stampato.
+# shellcheck disable=SC1090
+source "$CONFIG_FILE"
+: "${IMMAGINIA_CONTROL_URL:?}"
+: "${IMMAGINIA_AGENT_TOKEN:?}"
+[[ $IMMAGINIA_CONTROL_URL == https://* ]] || die "indirizzo di controllo non HTTPS"
+
+install -d -m 0700 -- "$STATE_DIR"
+exec 9>"$LOCK_FILE"
+flock -n 9 || exit 0
+cd "$REPO"
+
+head=$(git rev-parse HEAD)
+branch=$(git branch --show-current)
+if [[ -z $(git status --porcelain) ]]; then clean=true; else clean=false; fi
+if git rev-parse --verify origin/main >/dev/null 2>&1; then
+  ahead=$(git rev-list --count origin/main..HEAD)
+else
+  ahead=0
+fi
+if [[ -r "$VERCEL_READY_FILE" && ( -r .vercel/project.json || -r .vercel/repo.json ) ]]; then
+  vercel_ready=true
+else
+  vercel_ready=false
+fi
+
+heartbeat=$(HEAD_SHA="$head" BRANCH="$branch" CLEAN="$clean" AHEAD="$ahead" VERCEL_READY="$vercel_ready" node -e '
+  process.stdout.write(JSON.stringify({
+    head: process.env.HEAD_SHA,
+    branch: process.env.BRANCH,
+    clean: process.env.CLEAN === "true",
+    ahead: Number(process.env.AHEAD),
+    vercelReady: process.env.VERCEL_READY === "true"
+  }))
+')
+
+response=$(curl --silent --show-error --fail-with-body \
+  --connect-timeout 15 --max-time 60 \
+  -H "Authorization: Bearer $IMMAGINIA_AGENT_TOKEN" \
+  -H 'Content-Type: application/json' \
+  --data "$heartbeat" \
+  "$IMMAGINIA_CONTROL_URL/heartbeat") || die "pannello non raggiungibile"
+
+json_value() {
+  RESPONSE_JSON="$response" node -e '
+    const data = JSON.parse(process.env.RESPONSE_JSON || "{}");
+    const path = process.argv[1].split(".");
+    let value = data;
+    for (const key of path) value = value?.[key];
+    if (value === undefined || value === null) process.stdout.write("");
+    else if (typeof value === "boolean") process.stdout.write(value ? "true" : "false");
+    else process.stdout.write(String(value));
+  ' "$1"
+}
+
+schedule_enabled=$(json_value schedule.enabled)
+schedule_time=$(json_value schedule.time)
+ready_active=$(json_value ready.active)
+ready_commit=$(json_value ready.commit)
+command_id=$(json_value command.id)
+command_kind=$(json_value command.kind)
+command_commit=$(json_value command.commit)
+
+result_json() {
+  local kind=$1 commit=$2 ok=$3 message=$4 command_id_value=${5:-} url=${6:-}
+  RESULT_KIND="$kind" RESULT_COMMIT="$commit" RESULT_OK="$ok" \
+    RESULT_MESSAGE="$message" RESULT_COMMAND_ID="$command_id_value" RESULT_URL="$url" \
+    node -e '
+      const body = {
+        kind: process.env.RESULT_KIND,
+        commit: process.env.RESULT_COMMIT,
+        ok: process.env.RESULT_OK === "true",
+        message: (process.env.RESULT_MESSAGE || "").slice(-1000)
+      };
+      if (process.env.RESULT_COMMAND_ID) body.commandId = process.env.RESULT_COMMAND_ID;
+      if (process.env.RESULT_URL) body.url = process.env.RESULT_URL;
+      process.stdout.write(JSON.stringify(body));
+    '
+}
+
+report_result() {
+  local body=$1
+  curl --silent --show-error --fail-with-body \
+    --connect-timeout 15 --max-time 60 \
+    -H "Authorization: Bearer $IMMAGINIA_AGENT_TOKEN" \
+    -H 'Content-Type: application/json' \
+    --data "$body" \
+    "$IMMAGINIA_CONTROL_URL/result" >/dev/null
+}
+
+run_action() {
+  local kind=$1 commit=$2 command=${3:-}
+  local output_file status message url body
+  output_file=$(mktemp "$STATE_DIR/publish-agent.XXXXXX")
+  trap 'rm -f -- "$output_file"' RETURN
+
+  if [[ "$commit" != "$head" || "$branch" != main || "$clean" != true ]]; then
+    body=$(result_json "$kind" "$commit" false "Checkout Linux cambiato o non pulito: comando rifiutato." "$command")
+  else
+    set +e
+    if [[ "$kind" == preview ]]; then
+      /home/immaginia/bin/immaginia-preview >"$output_file" 2>&1
+    else
+      printf 'PUBBLICA MAIN\n' | /home/immaginia/bin/immaginia-publish "${PUBLISH_MODE:-emergency}" >"$output_file" 2>&1
+    fi
+    status=$?
+    set -e
+    message=$(tail -n 12 "$output_file" | tr '\n' ' ' | sed 's/[[:space:]]\+/ /g' | cut -c1-1000)
+    url=""
+    if [[ "$kind" == preview && $status -eq 0 ]]; then
+      url=$(grep -Eo 'https://[^[:space:]]+\.vercel\.app' "$output_file" | tail -n 1 || true)
+    fi
+    if [[ $status -eq 0 ]]; then
+      body=$(result_json "$kind" "$commit" true "${message:-Operazione completata.}" "$command" "$url")
+    else
+      body=$(result_json "$kind" "$commit" false "${message:-Operazione non riuscita.}" "$command")
+    fi
+  fi
+  printf '%s\n' "$body" > "$COMMAND_CACHE"
+  chmod 0600 "$COMMAND_CACHE"
+  report_result "$body"
+}
+
+if [[ -n "$command_id" ]]; then
+  cached_id=""
+  if [[ -r "$COMMAND_CACHE" ]]; then
+    cached_id=$(CACHE_JSON=$(<"$COMMAND_CACHE") node -e '
+      const value = JSON.parse(process.env.CACHE_JSON || "{}");
+      process.stdout.write(value.commandId || "");
+    ' 2>/dev/null || true)
+  fi
+  if [[ "$cached_id" == "$command_id" ]]; then
+    report_result "$(<"$COMMAND_CACHE")"
+  elif [[ "$command_kind" == preview || "$command_kind" == publish ]]; then
+    run_action "$command_kind" "$command_commit" "$command_id"
+  fi
+  exit 0
+fi
+
+today=$(TZ=Europe/Rome date '+%F')
+now=$(TZ=Europe/Rome date '+%H:%M')
+attempted=""
+[[ -r "$SCHEDULE_ATTEMPT" ]] && attempted=$(<"$SCHEDULE_ATTEMPT")
+if [[ "$schedule_enabled" == true && "$ready_active" == true && "$ready_commit" == "$head" && ( "$now" == "$schedule_time" || "$now" > "$schedule_time" ) && "$attempted" != "$today" ]]; then
+  printf '%s\n' "$today" > "$SCHEDULE_ATTEMPT"
+  chmod 0600 "$SCHEDULE_ATTEMPT"
+  PUBLISH_MODE=daily run_action publish "$head"
+fi

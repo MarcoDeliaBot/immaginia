@@ -12,6 +12,10 @@ readonly FILES=(
   immaginia-publish
   immaginia-publish-daily
   immaginia-publish-emergency
+  immaginia-preview
+  immaginia-vercel-configure
+  immaginia-publish-agent
+  immaginia-publish-agent-configure
 )
 
 for file in "${FILES[@]}"; do

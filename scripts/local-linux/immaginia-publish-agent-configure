@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+readonly CONFIG_DIR=/home/immaginia/.config/immaginia
+readonly CONFIG_FILE=$CONFIG_DIR/publish-agent.env
+readonly LOG_DIR=/home/immaginia/.local/state/immaginia
+readonly CRON_MARKER='# immaginia-publish-agent'
+readonly CRON_LINE="*/5 * * * * /home/immaginia/bin/immaginia-publish-agent >> /home/immaginia/.local/state/immaginia/publish-agent.log 2>&1 $CRON_MARKER"
+
+[[ $(id -un) == immaginia ]] || {
+  printf 'ERRORE: eseguire come utente immaginia\n' >&2
+  exit 1
+}
+
+printf 'Incolla il codice creato nel pannello Admin (non verra mostrato): '
+IFS= read -r -s token
+printf '\n'
+[[ $token =~ ^[A-Za-z0-9_-]{40,200}$ ]] || {
+  printf 'ERRORE: codice non valido\n' >&2
+  exit 1
+}
+
+control_url=${IMMAGINIA_CONTROL_URL:-https://www.immaginia.com/api/publish-agent}
+[[ $control_url == https://* ]] || {
+  printf 'ERRORE: l indirizzo di controllo deve usare HTTPS\n' >&2
+  exit 1
+}
+
+umask 077
+install -d -m 0700 -- "$CONFIG_DIR" "$LOG_DIR"
+{
+  printf 'IMMAGINIA_CONTROL_URL=%q\n' "$control_url"
+  printf 'IMMAGINIA_AGENT_TOKEN=%q\n' "$token"
+} > "$CONFIG_FILE"
+chmod 0600 "$CONFIG_FILE"
+unset token
+
+current=$(crontab -l 2>/dev/null || true)
+filtered=$(printf '%s\n' "$current" | grep -Fv -- "$CRON_MARKER" || true)
+{
+  printf '%s\n' "$filtered"
+  printf '%s\n' "$CRON_LINE"
+} | awk 'NF && !seen[$0]++' | crontab -
+
+/home/immaginia/bin/immaginia-publish-agent --once
+printf 'AGENTE_CONFIGURATO=si\n'
+printf 'CONTROLLO_OGNI_MINUTI=5\n'

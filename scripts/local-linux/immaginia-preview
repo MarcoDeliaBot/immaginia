@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+readonly REPO=${IMMAGINIA_PREVIEW_REPO:-/home/immaginia/workspace/immaginia}
+readonly VERCEL_VERSION=58.9.1
+readonly VERCEL_PROJECT=immaginia
+readonly VERCEL_SCOPE=marcodeliabots-projects
+snapshot=
+
+die() {
+  printf 'ERRORE: %s\n' "$*" >&2
+  exit 1
+}
+
+cleanup() {
+  if [[ -n $snapshot && $snapshot == /tmp/immaginia-preview.* ]]; then
+    rm -rf -- "$snapshot"
+  fi
+}
+
+trap cleanup EXIT
+
+[[ $(id -un) == immaginia ]] || die "eseguire come utente immaginia"
+cd "$REPO"
+[[ $(git branch --show-current) == main ]] || die "il branch corrente non e main"
+[[ -z $(git status --porcelain) ]] || die "working tree non pulito"
+[[ -r .vercel/project.json || -r .vercel/repo.json ]] \
+  || die "progetto Vercel non collegato; eseguire immaginia-vercel-configure"
+
+printf 'ANTEPRIMA_COMMIT=%s\n' "$(git rev-parse HEAD)"
+# Esporta esclusivamente il commit corrente in una directory senza .git.
+# In questo modo Vercel riceve i file dal Linux senza cercare il commit su GitHub.
+snapshot=$(mktemp -d /tmp/immaginia-preview.XXXXXXXX)
+git archive --format=tar HEAD | tar -xf - -C "$snapshot"
+
+# Senza --prod Vercel crea sempre una Preview Deployment: il dominio pubblico
+# non viene modificato e GitHub non viene contattato.
+cd "$snapshot"
+npx --yes "vercel@${VERCEL_VERSION}" deploy --yes \
+  --project "$VERCEL_PROJECT" --scope "$VERCEL_SCOPE"

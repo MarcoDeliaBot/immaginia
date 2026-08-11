@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+readonly REPO=/home/immaginia/workspace/immaginia
+readonly READY_FILE=/home/immaginia/.config/immaginia/vercel-ready
+readonly VERCEL_VERSION=58.9.1
+
+[[ $(id -un) == immaginia ]] || {
+  printf 'ERRORE: eseguire come utente immaginia\n' >&2
+  exit 1
+}
+
+cd "$REPO"
+printf 'Si aprira il collegamento protetto Vercel. Non incollare token nei log.\n'
+npx --yes "vercel@${VERCEL_VERSION}" login
+npx --yes "vercel@${VERCEL_VERSION}" link
+# Vercel CLI 58 scrive `directory: "."` nel nuovo repo.json multi-progetto,
+# poi il deploy rifiuta proprio quel valore. Per la radice il campo va omesso:
+# si normalizza soltanto questo caso noto, senza leggere o stampare ID.
+node <<'NODE'
+const fs = require("node:fs");
+const path = ".vercel/repo.json";
+if (fs.existsSync(path)) {
+  const data = JSON.parse(fs.readFileSync(path, "utf8"));
+  const projects = Object.values(data.projects ?? {});
+  if (projects.length !== 1) throw new Error("collegamento Vercel inatteso");
+  if (projects[0].directory !== "." && projects[0].directory !== "" && projects[0].directory !== undefined) {
+    throw new Error("directory Vercel inattesa");
+  }
+  delete projects[0].directory;
+  const temporary = `${path}.tmp`;
+  fs.writeFileSync(temporary, `${JSON.stringify(data, null, 2)}\n`, { mode: 0o600 });
+  fs.renameSync(temporary, path);
+  fs.chmodSync(path, 0o600);
+}
+if (fs.existsSync(".env.local")) fs.chmodSync(".env.local", 0o600);
+NODE
+npx --yes "vercel@${VERCEL_VERSION}" whoami >/dev/null
+install -d -m 0700 -- "$(dirname -- "$READY_FILE")"
+touch "$READY_FILE"
+chmod 0600 "$READY_FILE"
+printf 'VERCEL_COLLEGATO=si\n'
