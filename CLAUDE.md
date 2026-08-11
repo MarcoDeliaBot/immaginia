@@ -13,13 +13,27 @@
 4. **UX prima di tutto** e **testi UI GRANDI e leggibili** (titoli ≥14px, righe
    ≥13–15px; mai micro-testo). "Se la vedi, la legge."
 5. **Aggiorna `CONTINUA.md` (nuova voce datata) + `ROADMAP.md` a OGNI blocco.**
-6. **Deploy**: push su `main` → Vercel fa il deploy automatico. Il remoto è la
-   fonte di verità. ⚠️ **La CI NON è un cancello sul deploy**: è un cancello sul
-   ramo. Vercel pubblica anche quando GitHub Quality è rossa — quindi «main è
-   rosso» non vuol dire «il difetto aspetta di essere corretto», vuol dire **il
-   difetto è ONLINE**. Il 3/8 una violazione di contrasto su `/roadmap` è stata
-   viva su www.immaginia.com per dodici ore mentre la CI la segnalava. Prima di
-   dire «lo sistemo dopo», chiedersi che cosa sta vedendo la gente adesso.
+6. **La sorgente operativa è il checkout Linux, e il push NON è automatico.**
+   Si lavora in `/home/immaginia/workspace/immaginia` come utente `immaginia`:
+   quello è il canonico. ⚠️ **Un commit non è una pubblicazione**: la
+   pubblicazione la governa il pannello Admin → **«Pubblicazione da Linux»**,
+   con il via libera **PRONTO** di Marco sull'esatto commit, i controlli, lo
+   staging e il backup prima del push, e la conferma testuale
+   **`PUBBLICA MAIN`**. ⚠️ **Il limite di un push al giorno è del percorso
+   giornaliero, non della pubblicazione**: dal pannello si pubblica anche più
+   volte nello stesso giorno col percorso d'urgenza (`emergency`), che fa
+   comunque PRONTO, controlli, staging e backup. Il procedimento per esteso sta in
+   **`docs/SVILUPPO-LOCALE-LINUX.md`**, che è la fonte: qui non se ne
+   ricopiano i comandi, perché una copia invecchia.
+   ⚠️ **Ma quando il push parte, Vercel pubblica lo stesso.** I controlli su
+   GitHub («Quality») dal 10/8 sono **manuali**, e comunque
+   **La CI NON è un cancello sul deploy**: è un cancello sul ramo.
+   Il cancello vero è il comando di pubblicazione qui sopra, che gira
+   controlli, staging e backup **prima** di spingere. Il 3/8 una
+   violazione di contrasto su `/roadmap` è stata viva su www.immaginia.com per
+   dodici ore mentre i controlli la segnalavano: un ramo rosso già pubblicato
+   non vuol dire «il difetto aspetta», vuol dire **il difetto è ONLINE**. Prima
+   di dire «lo sistemo dopo», chiedersi che cosa sta vedendo la gente adesso.
 7. **Solo strumenti/AI gratuiti.** Licenze: MIT/Apache/BSD = codice riusabile;
    GPL/AGPL/CC-NC = solo ispirazione, mai copiare codice.
 8. **Un ticket si INDAGA, non si corregge di slancio** (voce 59, 6/8). Quando
@@ -67,13 +81,15 @@
 12. **La risposta si apre con FATTO o NON FATTO**, poi il resto, e resta corta.
     5/8: «*dimmi se hai fatto o non hai fatto il lavoro richiesto*». 31/7:
     «*devi essere neandertaliano nelle risposte*». Il verdetto non va in fondo.
-13. **Il lavoro verificato si spinge, e si consegna finito.** Verifica pulita →
-    commit e push **senza chiederlo**; e non si restituisce una parte intermedia
-    per farsi dare il permesso di continuare: si arriva a `main` pubblicato e
-    controlli verdi. Marco l'ha chiesto **sette volte in quattordici ore** il
-    4-5/8. Si chiede conferma **solo** prima di: operazioni distruttive, cambi
-    radicali di architettura, costi ricorrenti, servizi esterni a pagamento,
-    codice AGPL.
+13. **Il lavoro verificato si COMMITTA da solo; pubblicarlo è un'altra cosa.**
+    Verifica pulita → commit sul Linux **senza chiederlo**, e non si restituisce
+    una parte intermedia per farsi dare il permesso di continuare: si arriva al
+    lavoro finito e ai controlli verdi. Marco l'ha chiesto **sette volte in quattordici ore** il 4-5/8, e quella parte non cambia.
+    ⚠️ **Quello che è cambiato è la fine della catena**: il push non si fa di
+    slancio. Passa dal pannello Admin e dal **PRONTO** di Marco, secondo
+    `docs/SVILUPPO-LOCALE-LINUX.md`. Si chiede conferma **solo** prima di:
+    pubblicazione, operazioni distruttive, cambi radicali di architettura,
+    costi ricorrenti, servizi esterni a pagamento, codice AGPL.
 14. **Guarda due passi avanti, e porta il contesto.** 30/7: «*metti un occhio
     due passi avanti, non fermarti solo sulla mia richiesta… ti prego di non
     essere pigro*». Ogni consegna dice cosa manca a valle. E ogni scelta che gli

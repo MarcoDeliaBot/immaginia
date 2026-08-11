@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **10 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **11 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,67 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 11 agosto 2026 (primo blocco) - quattro documenti dicevano cose non più vere, e uno prometteva più di quanto misurasse
+
+Correzioni chieste da Marco su questo checkout Linux, senza toccare il
+comportamento del codice.
+
+### Tre bugie residue della voce 104
+
+Il 10/8 la cura per la ricerca in italiano era una **fila di sette parole
+cliccabili**; i controlli l'hanno bocciata per il peso, ed è stata sostituita da
+una **mappa di sinonimi**. Ma tre testi continuavano a descrivere i pulsanti:
+
+- **`/diagrammi`** mandava i visitatori a «*i pulsanti "Icone tecniche"*», che
+  non esistono. ⚠️ È il caso peggiore dei tre: una pagina **pubblica**, corretta
+  il 10/8 da una bugia grande, che nel farlo ne aveva introdotta una piccola.
+  Adesso dice il vero — alcune parole italiane le traduce la ricerca da sé
+  (`SINONIMI`), per le altre può servire l'inglese — e **conserva il limite
+  reale**: «firewall» non ha un'icona sua.
+- **`ROADMAP.md`, voce 104**: il punto (b) raccontava i sette pulsanti. Adesso
+  racconta la mappa, con i numeri misurati. La **storia della voce resta**:
+  l'errore d'analisi, le 12.294 icone, il rischio del pacchetto iniziale.
+- **La coda della voce** diceva «non è fra i sette pulsanti»: adesso «non è
+  nella mappa».
+
+### ⚠️ Una prova che dichiarava più di quanto misurava
+
+`smoke-icone-libreria` aveva una sezione intitolata «senza cercare, la libreria
+NON viene scaricata». **Non lo dimostrava**, per due motivi: girava **dopo** le
+ricerche precedenti — quindi il pacchetto era già arrivato — e comunque una
+sezione non disegnata non dice niente su che cosa il browser abbia scaricato.
+Era una deduzione con l'aspetto di una misura, ed è la stessa famiglia del
+«verde per il motivo sbagliato».
+
+Due interventi invece di uno:
+
+1. la sezione **4** è stata **ridotta a ciò che prova davvero** — «la sezione
+   non è nel DOM (questo, e solo questo)»;
+2. è nata la **4b**, che il rinvio lo **osserva sulla rete**: contesto nuovo,
+   nessuna ricerca, si contano i pacchetti `/_next/static/chunks/*.js` prima e
+   dopo la prima ricerca. Se la libreria fosse nel caricamento iniziale,
+   cercare non ne aggiungerebbe nessuno. ⚠️ Non si cerca un **nome** di file: i
+   chunk hanno nomi generati, e scriverli renderebbe la prova rossa al primo
+   build diverso.
+
+### E `CLAUDE.md` descriveva un mondo finito
+
+Le regole **6** e **13** raccontavano ancora «push su `main` → Vercel fa il
+deploy automatico» e «commit e push senza chiederlo». Adesso dicono quello che
+succede davvero: la sorgente operativa è il **checkout Linux**, il commit resta
+automatico, la **pubblicazione no** — passa dal pannello Admin, dal **PRONTO**
+di Marco sull'esatto commit e dalla conferma `PUBBLICA MAIN`. ⚠️ **Il limite
+di un push al giorno è del percorso giornaliero, non della pubblicazione**: il
+pannello pubblica anche più volte nello stesso giorno col percorso d'urgenza
+(`emergency`), sempre con PRONTO, controlli, staging e backup. Il procedimento
+non è ricopiato qui: la fonte è
+`docs/SVILUPPO-LOCALE-LINUX.md`, perché una copia invecchia.
+
+⚠️ **Le altre diciannove regole non sono state toccate**, e un controllo lo
+verifica: la lezione del 3/8 — un difetto pubblicato è **online**, non in attesa
+— resta dov'era, perché quando il push parte Vercel pubblica lo stesso.
+
 
 ## 10 agosto 2026 (ventesimo blocco) - la qualita' gira sul computer isolato, prima di Vercel
 

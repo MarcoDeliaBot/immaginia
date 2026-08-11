@@ -23,8 +23,13 @@
 //
 // ── E LA LIBRERIA NON DEVE ENTRARE NEL CARICAMENTO INIZIALE ──
 // Il 21/7 un import statico di `react-icons/bs` portò l'editor da 465 a 752 kB.
-// Qui si verifica che **senza cercare** la sezione non esista proprio: è la
-// prova che il caricamento resta differito.
+// ⚠️ Attenzione a che cosa dimostra che cosa: la sezione assente dal DOM a
+// campo vuoto prova **soltanto l'assenza visiva**, non che il pacchetto non
+// sia stato scaricato — sono due fatti diversi, e per mesi qui ne era scritto
+// uno al posto dell'altro. Il caricamento differito lo verifica la **sezione
+// 4b**, che guarda la **rete** in un contesto nuovo e prima di qualunque
+// ricerca: conta i pacchetti scaricati prima e dopo, e se la libreria fosse
+// nel caricamento iniziale cercare non ne aggiungerebbe nessuno.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
@@ -145,19 +150,70 @@ check(
 // questa misura direbbe «riuscito» anche su una tela già rossa.
 check(rossoPrima === 0, `e prima non ce n'era nessuno (${rossoPrima}), quindi la misura sa dire di no`);
 
-console.log("\n── 4. ⚠️ senza cercare, la libreria NON viene scaricata ──");
+console.log("\n── 4. a campo vuoto la sezione non si DISEGNA ──");
+// ⚠️ QUESTO CONTROLLO DICE MENO DI QUANTO DICEVA, ED È LA CORREZIONE (11/8).
+// Si intitolava «la libreria NON viene scaricata» e non lo dimostrava: gira
+// DOPO le ricerche di sopra — quindi il pacchetto è già arrivato — e comunque
+// una sezione non disegnata non dice niente su che cosa il browser abbia
+// scaricato. Era una deduzione con l'aspetto di una misura.
 // Il 21/7 un import statico di `react-icons/bs` portò l'editor da 465 a 752 kB.
-// La sezione assente a campo vuoto è la prova che il caricamento resta differito.
+// La prova del caricamento differito sta nella 4b, che guarda la RETE.
 await pg.fill('[data-testid="shapes-search"]', "");
 await pg.waitForTimeout(400);
 check(
   (await pg.locator('[data-testid="library-section"]').count()) === 0,
-  "a campo vuoto la sezione libreria non esiste: niente migliaia di tracciati all'apertura",
+  "a campo vuoto la sezione libreria non è nel DOM (questo, e solo questo)",
 );
 check(
   (await pg.locator('[data-testid^="cat-card-"]').count()) > 0,
   "ma le categorie si vedono lo stesso, quindi il pannello non è vuoto",
 );
+
+console.log("\n── 4b. ⚠️ IL CARICAMENTO DIFFERITO, GUARDANDO LA RETE ──");
+// La 4 dice solo che la sezione non è nel DOM. Questa guarda che cosa il
+// browser SCARICA, in un contesto nuovo e prima di qualunque ricerca: è
+// l'unica forma che dimostra il rinvio invece di dedurlo.
+//
+// ⚠️ Non si cerca un nome di file: i chunk di Next hanno nomi generati, e
+// scriverli qui vorrebbe dire una prova che diventa rossa al primo build
+// diverso. Si contano i chunk PRIMA e DOPO la ricerca: se il pacchetto delle
+// icone fosse nel caricamento iniziale, cercare non aggiungerebbe niente.
+{
+  const c2 = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
+  const p2 = await c2.newPage();
+  const chunk = [];
+  p2.on("request", (r) => {
+    const u = r.url();
+    if (/\/_next\/static\/chunks\/.*\.js/.test(u)) chunk.push(u);
+  });
+  await p2.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 90_000 });
+  await p2.waitForFunction(() => !!window.__ed, { timeout: 60_000 });
+  const apri = p2.locator('[data-testid="sidebar-shapes"]');
+  if (await apri.count()) await apri.click();
+  await p2.waitForSelector('[data-testid="shapes-search"]', { timeout: 60_000 });
+  // Si aspetta che la rete si calmi: due secondi senza chunk nuovi.
+  let fermo = 0;
+  while (fermo < 8) {
+    const n = chunk.length;
+    await p2.waitForTimeout(250);
+    fermo = chunk.length === n ? fermo + 1 : 0;
+  }
+  const prima = [...chunk];
+  check(prima.length > 0, `il pannello è aperto e ha già scaricato ${prima.length} pacchetti`);
+
+  await p2.fill('[data-testid="shapes-search"]', "server");
+  await p2.waitForFunction(
+    () => document.querySelectorAll('[data-testid="lib-icon"]').length > 0,
+    { timeout: 30_000 },
+  );
+  const nuovi = chunk.filter((u) => !prima.includes(u));
+  check(
+    nuovi.length > 0,
+    `cercare ha fatto scaricare ${nuovi.length} pacchetti che prima non c'erano: la libreria arriva SU RICHIESTA`,
+  );
+  await c2.close();
+}
+
 
 console.log("\n── 5-6. ⚠️ chi cerca in ITALIANO trova, e le etichette sono inglesi ──");
 // Misurato il 10/8: «nuvola» «stampante» «telefono» trovavano ZERO su 12.294

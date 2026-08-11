@@ -74,7 +74,16 @@ export default function DiagrammiPage() {
         // e stava su una pagina che vende. Qui resta scritto solo ciò che è
         // ancora vero, misurato: manca «firewall», e la ricerca libera è in
         // inglese.
-        "Le icone tecniche ci sono — server, database, nuvole, rete, router, dispositivi — e si ricolorano come ogni forma. Due limiti veri: «firewall» non ha un'icona sua, e la ricerca libera funziona in inglese (per l'italiano ci sono i pulsanti «Icone tecniche», che aprono la ricerca giusta).",
+        // ⚠️ RIGA CORRETTA DUE VOLTE, E LA SECONDA È COLPA MIA (11/8).
+        // Il 10/8 diceva «non c'è una libreria di icone tecniche»: falso da
+        // mesi. La correzione di quel giorno però rimandava a «i pulsanti
+        // "Icone tecniche"», che nel frattempo **sono stati tolti** perché
+        // sforavano il tetto del peso: una pagina pubblica che manda a cercare
+        // un comando inesistente è di nuovo una bugia, solo più piccola.
+        // Qui resta ciò che il codice fa davvero (`SINONIMI` in
+        // `shape-sidebar.tsx`) e il limite vero, misurato: «firewall» non ha
+        // un'icona sua su 12.294 etichette.
+        "Le icone tecniche ci sono — server, database, nuvole, rete, router, dispositivi — e si ricolorano come ogni forma. Alcune parole italiane comuni le traduce la ricerca da sé (nuvola, rete, dispositivi, stampante, telefono, cartella, lucchetto, scudo): per le altre può servire cercare in inglese, perché i nomi delle icone lo sono. Un limite vero resta: «firewall» non ha un'icona sua.",
         "La sistemazione automatica ragiona sul verso delle frecce. Su un diagramma con molti anelli — passaggi che tornano indietro — il risultato è ordinato ma non sempre quello che avresti scelto tu.",
         "Nella demo il lavoro non si salva: per ritrovarlo domani serve un account, che è gratuito.",
       ]}
