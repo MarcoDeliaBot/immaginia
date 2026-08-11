@@ -13,7 +13,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-11 · **67 voci aperte**
+> Aggiornato: 2026-08-12 · **68 voci aperte**
 
 ---
 
@@ -87,10 +87,11 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 | 61 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
 | 62 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
 | 63 | **97** | **La collezione «poster che dicono qualcosa»** |
-| 64 | **112** | **Ritocco del ritratto, e gli effetti «cartone»** |
-| 65 | **113** | **Il pennello dice cosa vuole, non solo dove** |
-| 66 | **114** | **Il confronto prima e dopo, dentro l'operazione** |
-| 67 | **115** | **Una diapositiva-immagine torna modificabile** |
+| 64 | **116** | **La pagina /sign-in parla con la voce di Immaginia** |
+| 65 | **112** | **Ritocco del ritratto, e gli effetti «cartone»** |
+| 66 | **113** | **Il pennello dice cosa vuole, non solo dove** |
+| 67 | **114** | **Il confronto prima e dopo, dentro l'operazione** |
+| 68 | **115** | **Una diapositiva-immagine torna modificabile** |
 
 ### Perché stanno in quest'ordine
 

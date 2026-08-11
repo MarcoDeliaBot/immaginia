@@ -24,6 +24,47 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (secondo blocco) - la voce di /sign-in e due promesse AI rimesse al loro confine
+
+Marco ha approvato per la pagina `/sign-in` questo copy:
+
+- **«Il tuo studio creativo. Intelligente, collaborativo, davvero tuo.»**
+- **«Crea, collabora e automatizza con un’AI che comprende davvero il tuo
+  progetto.»**
+
+La verifica del codice ha evitato di registrare una richiesta piu' grande del
+necessario: la pagina di accesso **e' gia' localizzata**. `SignInCard` e
+`PannelloValore` usano `useI18n`; il vecchio titolo che confronta Immaginia con
+Canva e' presente in tutti i **32 dizionari**. La nuova voce **116** chiede
+quindi di sostituire quel titolo, aggiungere il sottotitolo e tradurre entrambe
+le chiavi in tutte le lingue supportate. Non chiede di rifare il modulo, la
+foto, OAuth o i messaggi d'errore, che restano invariati e gia' tradotti.
+
+Nello stesso passaggio sono state corrette due conclusioni troppo ottimistiche
+del primo blocco di oggi.
+
+**PaddleOCR-VL non e' una strada browser.** La misura e' ormai chiusa: circa
+**1,9 GB** di pesi utilizzabili, contro circa **15,6 MB** dell'OCR attuale e il
+tetto pratico di **98 MB** di BiRefNet, che a 1024 px arriva gia'
+all'esaurimento della memoria WASM. La voce 64 lo conserva soltanto come
+possibile **pilot Pro server asincrono da studiare**, non come soluzione
+promessa. Prima servono costo e tempo per pagina, coda, tetto per piano,
+consenso, regione, cifratura, conservazione e cancellazione; la qualita' sul
+riconoscimento del font va comunque misurata su documenti reali.
+
+**Piccolo non significa commercialmente utilizzabile.** I 18 MB di
+AnimeGANv2 e i 21 MB di photo2cartoon dicono che una prova browser sarebbe
+tecnicamente sensata, non che i checkpoint si possano incorporare. La voce 112
+resta **da studiare**: per ogni modello devono essere compatibili la licenza
+del codice, quella del singolo peso e le condizioni dei dati di addestramento.
+Anche GFPGAN non diventa automaticamente una funzione Pro: oltre ai 293 MB,
+servono un modello o fornitore autorizzato, costi misurati e tutele esplicite
+per i volti, che sono dati personali.
+
+Questo intervento e' soltanto documentale. Non modifica `/sign-in`, l'OCR o i
+modelli di immagine; aggiunge una richiesta diretta di Marco e restringe due
+proposte del task a cio' che le misure e le licenze permettono davvero.
+
 ## 12 agosto 2026 (primo blocco) - ventuno repo passate al setaccio, quattro voci nuove e una strada per la 64
 
 Marco ha portato tre repo in tre momenti diversi (PaddleGAN, MagicQuill,
@@ -57,9 +98,10 @@ Pesi veri scaricati oggi: First Order Motion **342 MB**, GFPGAN **293 MB**,
 StyleGAN2 **189 MB**, Wav2Lip HQ **138 MB**, DAIN **76 MB**. MagicQuill chiede
 **25 GB** e una GPU da 8 GB. Nessuno di questi entra nel browser, e il piano
 gratuito resta a zero euro per scelta dichiarata.
-Le uniche due eccezioni, e sono vere: **AnimeGANv2 18 MB** e **photo2cartoon
-21 MB**. Ci stanno con un quinto dello spazio di BiRefNet: da qui nasce la voce
-112.
+Due pesi sono molto piu' piccoli: **AnimeGANv2 18 MB** e **photo2cartoon
+21 MB**. Ci stanno con un quinto dello spazio di BiRefNet, ma questa misura
+dimostra soltanto la fattibilita' tecnica del download. Non dimostra il diritto
+di usare commercialmente checkpoint e dati: la voce 112 resta da studiare.
 
 **Wav2Lip e' vietato a prescindere dal peso.** L'autore originale scrive che i
 modelli sono addestrati su LRS2 e che «any form of commercial use is strictly
@@ -90,10 +132,11 @@ priorita' apposta: non le ha chieste Marco.
 **E una strada per una voce ferma.** La **64** («l'OCR riconosce anche il font
 originale», chiesta il 29/7) non aveva nessuna strada scritta. `image-to-editable-ppt-skill`
 chiama **PaddleOCR-VL** proprio per correggere riquadri, corpo del carattere e
-raggruppamento dei corpi, ed e' della stessa famiglia del PP-OCRv4 che gia' gira
-nel nostro browser. La strada e' annotata nella voce, **con l'obbligo di
-misurarla prima di prometterla**: se il peso non entra in WASM diventa una
-chiamata nel Pro, non una funzione gratuita.
+raggruppamento dei corpi. La misura successiva ha chiuso l'ipotesi browser:
+circa **1,9 GB** di pesi utilizzabili, oltre centoventi volte l'OCR attuale e
+molto sopra il tetto pratico gia' raggiunto da BiRefNet. La voce lo annota
+soltanto come possibile **pilot Pro server asincrono da studiare**, con costi,
+tempi, privacy e qualita' da provare prima di qualunque promessa.
 
 **⚠️ E un difetto trovato per strada, che non riguarda nessuna di queste repo.**
 La V2 della Gomma Magica e' registrata come «MI-GAN onnx in-browser (MIT),

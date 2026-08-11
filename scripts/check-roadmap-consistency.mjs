@@ -4461,6 +4461,9 @@ const CODA_CANONICA = [
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
   { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
   { voce: 111, nome: "clic e zoom sull immagine generata", stato: "Clic e zoom sull immagine generata", pubblica: null },
+  // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
+  // gia' localizzata; la voce riguarda titolo, sottotitolo e i 32 dizionari.
+  { voce: 116, nome: "la pagina di accesso parla con la voce di Immaginia", stato: "La pagina di accesso parla con la voce di Immaginia", pubblica: null },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
