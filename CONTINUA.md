@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **11 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **12 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,95 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 12 agosto 2026 (primo blocco) - ventuno repo passate al setaccio, quattro voci nuove e una strada per la 64
+
+Marco ha portato tre repo in tre momenti diversi (PaddleGAN, MagicQuill,
+ImageMagick) e poi altre diciotto in blocco, chiedendo ogni volta un'analisi
+critica e infine di aggiungere alla roadmap quello che manca. Questo blocco e'
+il risultato, e vale piu' per i **no** che per i si'.
+
+**Il metodo, perche' cambia le conclusioni.** Non ho letto i README: ho misurato
+i pesi con `curl -I` sugli URL veri e le licenze aprendo i file `LICENSE`. Le
+due cose non coincidono quasi mai, ed e' li' che stanno le trappole.
+
+**Le tre trappole di licenza, tutte invisibili dal titolo.**
+· **ICEdit** e' la piu' seducente del gruppo (NeurIPS 2025, «supera GPT-4o nella
+persistenza dell'identita'», «bastano 4 GB di VRAM») e GitHub la marca
+«NOASSERTION». Nel file `LICENSE` c'e' la **FLUX.1 [dev] Non-Commercial
+License**: e' un LoRA sopra FLUX Fill dev, quindi non commerciale. Chi si
+fermasse al README la porterebbe in produzione.
+· **MagicQuill** e' **CC BY-NC 4.0**, e sotto ha un secondo strato: gira su
+fusioni SD1.5 di comunita' (Realistic Vision, DreamShaper, majicMIX, MeinaMix,
+ghostmix) piu' il sottomodulo LLaVA, cioe' **cinque catene di licenze** da
+verificare. Regola 7: solo ispirazione.
+· **no-code-architects-toolkit** e' **GPL-2.0**. Stessa regola.
+· Minori: **Boogu-Image** dice Apache-2.0 ma il README nomina anche «research
+purposes»; **Step1X-Edit**, **Lance**, **MimicBrush** e **Paint-by-Example** non
+dichiarano nel README sotto quale licenza stiano i **pesi**, che e' cosa diversa
+dal codice.
+
+**Il muro fisico, misurato invece che dedotto.** Il nostro tetto e' BiRefNet a
+**98 MB** fp16, e a 1024 px va gia' in esaurimento memoria sul runtime WASM.
+Pesi veri scaricati oggi: First Order Motion **342 MB**, GFPGAN **293 MB**,
+StyleGAN2 **189 MB**, Wav2Lip HQ **138 MB**, DAIN **76 MB**. MagicQuill chiede
+**25 GB** e una GPU da 8 GB. Nessuno di questi entra nel browser, e il piano
+gratuito resta a zero euro per scelta dichiarata.
+Le uniche due eccezioni, e sono vere: **AnimeGANv2 18 MB** e **photo2cartoon
+21 MB**. Ci stanno con un quinto dello spazio di BiRefNet: da qui nasce la voce
+112.
+
+**Wav2Lip e' vietato a prescindere dal peso.** L'autore originale scrive che i
+modelli sono addestrati su LRS2 e che «any form of commercial use is strictly
+prohibited». La licenza Apache-2.0 di PaddleGAN copre il **codice**, non i
+**pesi**: un peso porta i vincoli dei dati su cui e' stato addestrato.
+
+**ImageMagick e' il caso opposto, e la risposta e' comunque no.** Licenza
+permissiva che consente esplicitamente l'uso commerciale, ultimo commit di ieri,
+progetto vivissimo. Ma: **500 avvisi di sicurezza pubblicati, e i 300 piu'
+recenti sono tutti del 2026** — heap over-read, integer overflow, stack
+overflow, policy bypass, cioe' errori di memoria in C innescati da file
+malformati. E soprattutto **la sua funzione ce l'abbiamo gia'**: `sharp` 0.35.3
+e' importato in `src/lib/server/carica-asset.ts` e in `src/app/api/fit-box/route.ts`.
+Metterlo davanti ai file caricati dagli sconosciuti sarebbe l'unico posto dove
+servirebbe, ed e' l'unico dove non va messo.
+
+**Due erano gia' nostre.** `InternGPT` e' l'interazione «punta l'oggetto col
+dito», chiusa dalla release 55. `hyperstyle` e `encoder4editing` sono inversione
+StyleGAN per volti, ferme al 2022-2023: sono la conferma che per il ritocco del
+volto la strada GAN e' quella vecchia, non che vada presa.
+
+**Cosa e' entrato in coda.** Quattro voci nuove, tutte **proposte mie**: **112**
+ritocco del ritratto ed effetti cartone, **113** il pennello che dichiara
+l'intenzione, **114** il confronto prima e dopo dentro l'operazione, **115** una
+diapositiva-immagine che torna modificabile. Sono in fondo all'ordine di
+priorita' apposta: non le ha chieste Marco.
+
+**E una strada per una voce ferma.** La **64** («l'OCR riconosce anche il font
+originale», chiesta il 29/7) non aveva nessuna strada scritta. `image-to-editable-ppt-skill`
+chiama **PaddleOCR-VL** proprio per correggere riquadri, corpo del carattere e
+raggruppamento dei corpi, ed e' della stessa famiglia del PP-OCRv4 che gia' gira
+nel nostro browser. La strada e' annotata nella voce, **con l'obbligo di
+misurarla prima di prometterla**: se il peso non entra in WASM diventa una
+chiamata nel Pro, non una funzione gratuita.
+
+**⚠️ E un difetto trovato per strada, che non riguarda nessuna di queste repo.**
+La V2 della Gomma Magica e' registrata come «MI-GAN onnx in-browser (MIT),
+2-3 gg». Ho aperto la repo di MI-GAN: MIT confermata, ma **ultimo commit
+novembre 2024, nessuna release e nessun peso pubblicato**, e una versione ONNX
+su Hugging Face non l'ho trovata. Quei 2-3 giorni presuppongono un modello che
+oggi non risulta pronto: il lavoro vero e' l'esportazione, e non e' stimato da
+nessuna parte. Annotato nella voce 113.
+
+**⚠️ Cosa NON e' stato verificato, e perche' va detto.** Su questo blocco non
+sono girati `npx tsc --noEmit` ne' `npm run build`: mentre lavoravo **un'altra
+sessione stava scrivendo sul checkout canonico** (sette file di
+`src/features/planner/` modificati e otto nuovi, l'ultimo scritto tre minuti
+prima di questo commit). Lanciare i controlli pesanti avrebbe misurato il loro
+lavoro a meta', non il mio, e `npm run staging` avrebbe ucciso il loro server.
+Quello che e' girato e' **`npm run test:roadmap-consistency`**, che e' il
+cancello che sorveglia esattamente i file toccati qui. Nessun file loro e' stato
+toccato: il commit porta solo percorsi espliciti miei.
 
 ## 11 agosto 2026 (terzo blocco) - sette richieste sulla generazione entrano nella coda
 

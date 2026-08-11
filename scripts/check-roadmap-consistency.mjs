@@ -4461,6 +4461,13 @@ const CODA_CANONICA = [
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
   { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
   { voce: 111, nome: "clic e zoom sull immagine generata", stato: "Clic e zoom sull immagine generata", pubblica: null },
+  // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
+  // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
+  // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
+  { voce: 112, nome: "ritocco del ritratto ed effetti cartone", stato: "Ritocco del ritratto ed effetti cartone", pubblica: null },
+  { voce: 113, nome: "il pennello dice cosa vuole, non solo dove", stato: "Il pennello dice cosa vuole, non solo dove", pubblica: null },
+  { voce: 114, nome: "il confronto prima e dopo dentro una operazione", stato: "Il confronto prima e dopo dentro una operazione", pubblica: null },
+  { voce: 115, nome: "una diapositiva-immagine torna modificabile", stato: "Una diapositiva-immagine torna modificabile", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
