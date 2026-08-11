@@ -24,6 +24,40 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 11 agosto 2026 (terzo blocco) - sette richieste sulla generazione entrano nella coda
+
+Marco ha autorizzato il trasferimento documentale selettivo delle verifiche
+fatte su /genera-immagini, demo, editor e accesso Google. Entrano come voci
+**105–111**, senza implementare ora le funzioni.
+
+**Difetti confermati.** La demo mostra ancora «Salvato», Condividi ed Esporta:
+deve restare provabile ma non conservare o portare fuori il risultato prima
+della registrazione. Il generatore non è limitato al quadrato — la prova live
+16:9 aveva prodotto **1216 × 688** — ma le immagini conservate vengono
+ritagliate in un riquadro quadrato e il passaggio all'editor non misura il file
+ricevuto. Il risultato generato non è cliccabile: il visore AnteprimaGrande
+esiste già e va riusato per zoom, trascinamento, gesto a due dita, tastiera e
+misure reali.
+
+**Assenze confermate.** Il prompt italiano arriva a FLUX senza traduzione o
+ottimizzazione, con la sola aggiunta inglese dello stile. Il logo dell'editor
+porta a /dashboard, ma non c'è un comando Home esplicito che aspetti la
+conferma del salvataggio. Google è un provider di accesso; il Drive nominato
+nei documenti è un backup cifrato dell'infrastruttura, non il salvataggio
+visibile dei progetti. Per Drive è registrata una prima versione
+unidirezionale, con consenso separato, cartella scelta e permesso limitato.
+
+**Il Render 3D non risulta guasto.** La prova era coerente, con geometria,
+materiali, luce morbida e profondità, nel formato orizzontale richiesto. La
+voce 110 costruisce quindi un benchmark ripetibile e non finge una correzione
+di un difetto non riprodotto.
+
+La coda sale da 56 a **63 voci**. Aggiornati semanticamente ROADMAP, coda
+canonica e STATO; DOVE-SIAMO viene rigenerato dalla sorgente corrente. Restano
+intatti sia il riallineamento della voce 104 e delle icone, sia l'anteprima PDF
+navigabile del Planner già presente sul Linux. Nessun codice funzionale delle
+voci 105–111 è stato aggiunto.
+
 ## 11 agosto 2026 (primo blocco) - quattro documenti dicevano cose non più vere, e uno prometteva più di quanto misurasse
 
 Correzioni chieste da Marco su questo checkout Linux, senza toccare il

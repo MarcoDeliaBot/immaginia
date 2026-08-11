@@ -13,7 +13,7 @@
 > nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
 > intero accanto a ogni posizione.
 >
-> Aggiornato: 2026-08-10 · **56 voci aperte**
+> Aggiornato: 2026-08-11 · **63 voci aperte**
 
 ---
 
@@ -24,88 +24,95 @@ In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
 
 | # | Voce | Che cos'è |
 |---|---|---|
-| 1 | **33** | **🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
-| 2 | **53** | **Dossier sul marchio «Immaginia»** |
-| 3 | **54** | **Dominio breve alternativo** |
-| 4 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
-| 5 | **32** | **🟡 Spezzare src/lib/i18n/en.ts** |
-| 6 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
-| 7 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
-| 8 | **63** | **Core Web Vitals veri del sito vivo** |
-| 9 | **39** | **Upscale V2** |
-| 10 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
-| 11 | **68** | **Il gemello si verifica senza aprire il browser** |
-| 12 | **64** | **L'OCR riconosce anche il font originale** |
-| 13 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
-| 14 | **71** | **Il video si pubblica direttamente sulle reti** |
-| 15 | **56** | **Carta e griglie stampabili** |
-| 16 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
-| 17 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
-| 18 | **9** | **SDK plugin interno** |
-| 19 | **15** | **Hero: modelli professionali** |
-| 20 | **4** | **Reel automatici** |
-| 21 | **12** | **Hero: generazione AI con i livelli separati** |
-| 22 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
-| 23 | **35** | **Ricompense che si sentono** |
-| 24 | **36** | **Contatti fra chi crea e chi cerca** |
-| 25 | **41** | **Confronto visuale fra versioni** |
-| 26 | **43** | **Diagrammi: il testo dentro la forma** |
-| 27 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
-| 28 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
-| 29 | **29b** | **PSD coi testi che restano testo, e DXF** |
-| 30 | **25b** | **page_content non ha una dimensione lingua** |
-| 31 | **11** | **Hero: la coppia desktop+mobile collegata** |
-| 32 | **38** | **Feed con qualità e diversità** |
-| 33 | **10** | **Adapter distribuito del rate-limit** |
-| 34 | **37** | **Font gratuiti in crescita** |
-| 35 | **44** | **Le sezioni storiche della homepage** |
-| 36 | **46** | **Valutare WebCodecs** |
-| 37 | **42** | **Sesto split** |
-| 38 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
-| 39 | **26** | **Prezzi per mercato** |
-| 40 | **22** | **Anima una foto: da immagine ferma a video** |
-| 41 | **72** | **La fustella 3D si progetta e si stampa** |
-| 42 | **73** | **Le pagine modello prendono il prefisso di lingua** |
-| 43 | **74** | **Il primo articolo con la copertina va pubblicato** |
-| 44 | **75** | **Progetti smette di duplicare il link di Home** |
-| 45 | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
-| 46 | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
-| 47 | **102** | **Nessuno può essere aumentato senza preavviso** |
-| 48 | **89** | **Misurare la pubblicità prima di spenderci** |
-| 49 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
-| 50 | **91** | **La timeline dello Studio Video a più tracce** |
-| 51 | **92** | **Chi c'è durante la beta resta gratis dopo** |
-| 52 | **93** | **I modelli AI commerciali dentro il Pro** |
-| 53 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
-| 54 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
-| 55 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
-| 56 | **97** | **La collezione «poster che dicono qualcosa»** |
+| 1 | **105** | **Demo senza salvataggio, condivisione o esportazione** |
+| 2 | **106** | **Proporzioni native dalla generazione all'editor** |
+| 3 | **111** | **Clic e zoom sull'immagine generata** |
+| 4 | **107** | **Prompt italiani ottimizzati prima della generazione** |
+| 5 | **108** | **Home esplicita e uscita sicura dall'editor** |
+| 6 | **109** | **Salvataggio visibile su Google Drive** |
+| 7 | **110** | **Qualità verificabile del preset Render 3D** |
+| 8 | **33** | **🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** |
+| 9 | **53** | **Dossier sul marchio «Immaginia»** |
+| 10 | **54** | **Dominio breve alternativo** |
+| 11 | **78** | **Collocamento sul mercato: come ci facciamo conoscere** |
+| 12 | **32** | **🟡 Spezzare src/lib/i18n/en.ts** |
+| 13 | **82** | **🟡 La dashboard pesa il doppio dell'editor** |
+| 14 | **79** | **Il cestino si svuota da solo dopo 60 giorni** |
+| 15 | **63** | **Core Web Vitals veri del sito vivo** |
+| 16 | **39** | **Upscale V2** |
+| 17 | **67** | **Le dieci schermate autenticate si verificano da telefono** |
+| 18 | **68** | **Il gemello si verifica senza aprire il browser** |
+| 19 | **64** | **L'OCR riconosce anche il font originale** |
+| 20 | **69** | **Il bilancio previsionale copre i primi dodici mesi** |
+| 21 | **71** | **Il video si pubblica direttamente sulle reti** |
+| 22 | **56** | **Carta e griglie stampabili** |
+| 23 | **60** | **Vettoriale AI, e da immagine a vettoriale** |
+| 24 | **61** | **Un ingresso solo per l'AI, dentro l'editor** |
+| 25 | **9** | **SDK plugin interno** |
+| 26 | **15** | **Hero: modelli professionali** |
+| 27 | **4** | **Reel automatici** |
+| 28 | **12** | **Hero: generazione AI con i livelli separati** |
+| 29 | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo** |
+| 30 | **35** | **Ricompense che si sentono** |
+| 31 | **36** | **Contatti fra chi crea e chi cerca** |
+| 32 | **41** | **Confronto visuale fra versioni** |
+| 33 | **43** | **Diagrammi: il testo dentro la forma** |
+| 34 | **45** | **«Chiedo una critica» sulla pagina pubblica** |
+| 35 | **6** | **Studio Video: transizioni, ritaglio e keyframe** |
+| 36 | **29b** | **PSD coi testi che restano testo, e DXF** |
+| 37 | **25b** | **page_content non ha una dimensione lingua** |
+| 38 | **11** | **Hero: la coppia desktop+mobile collegata** |
+| 39 | **38** | **Feed con qualità e diversità** |
+| 40 | **10** | **Adapter distribuito del rate-limit** |
+| 41 | **37** | **Font gratuiti in crescita** |
+| 42 | **44** | **Le sezioni storiche della homepage** |
+| 43 | **46** | **Valutare WebCodecs** |
+| 44 | **42** | **Sesto split** |
+| 45 | **40** | **Le lingue che la home promette e l'applicazione non parla** |
+| 46 | **26** | **Prezzi per mercato** |
+| 47 | **22** | **Anima una foto: da immagine ferma a video** |
+| 48 | **72** | **La fustella 3D si progetta e si stampa** |
+| 49 | **73** | **Le pagine modello prendono il prefisso di lingua** |
+| 50 | **74** | **Il primo articolo con la copertina va pubblicato** |
+| 51 | **75** | **Progetti smette di duplicare il link di Home** |
+| 52 | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola** |
+| 53 | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera** |
+| 54 | **102** | **Nessuno può essere aumentato senza preavviso** |
+| 55 | **89** | **Misurare la pubblicità prima di spenderci** |
+| 56 | **90** | **L'editor delle pagine statiche funziona solo per la home** |
+| 57 | **91** | **La timeline dello Studio Video a più tracce** |
+| 58 | **92** | **Chi c'è durante la beta resta gratis dopo** |
+| 59 | **93** | **I modelli AI commerciali dentro il Pro** |
+| 60 | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia** |
+| 61 | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente** |
+| 62 | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri** |
+| 63 | **97** | **La collezione «poster che dicono qualcosa»** |
 
 ### Perché stanno in quest'ordine
 
-**1. 🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». ⛔ La frase NON si tocca: lo ha deciso Marco il 4/8 — «quando attiveremo n8n saranno decine al giorno». Quindi questa voce non è «correggi un testo», è «fai quello che il testo promette», e il lavoro è la fabbrica dei modelli — cioè la voce 9 (workflow n8n), che gira sulla sua macchina. ⚠️ Chi riprende non riapra la discussione sul testo: è già stata fatta. *(Questa riga diceva il contrario fino al 9/8 — «si chiude in due minuti riscrivendo la coda della frase» — mentre il dettaglio della voce, quattrocento righe più sotto, riportava correttamente il divieto. L'indice è quello che si legge per primo, quindi vinceva la versione sbagliata.)* I numeri, al 9/8: i modelli incorporati sono 14, non 10, e l'ultimo è dell'8 agosto, non del 17 luglio — quattro ne sono nati l'8/8, costruiti dentro l'editor vero. Restano un debito dichiarato finché non nascono da soli: quattro in un giorno non sono «ogni giorno». La PR #8 ne ha un altro pronto e mai unito
+**1. Demo senza salvataggio, condivisione o esportazione** *(voce 105)* — /demo mostra «Salvato», Condividi ed Esporta. La demo deve restare interamente provabile, ma conservare o portare fuori il risultato richiede la registrazione e non produce effetti prima di essa. Nessuna richiesta di salvataggio per il progetto demo; stato esplicito «Demo — non salvata»; prova anonima dei divieti e dell'editing che continua.
 
-**2. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
+**2. Proporzioni native dalla generazione all'editor** *(voce 106)* — La prova viva 16:9 ha restituito 1216 × 688: il generatore non ha un limite generale 1:1. È confermato il riquadro quadrato con ritaglio nelle immagini conservate. Il server deve misurare il file ricevuto, rifiutare una proporzione diversa da quella richiesta e passare all'editor larghezza e altezza vere, senza tagliare o stirare in silenzio.
 
-**3. Dominio breve alternativo** *(voce 54)* — ⚠️ Già misurata: il TLD chiesto non esiste (NXDOMAIN alla radice). Resta la decisione su .ai, che è tua
+**3. Clic e zoom sull'immagine generata** *(voce 111)* — Oggi il clic sul risultato non fa nulla. Si riusa il visore comune AnteprimaGrande: clic o Invio apre, pulsanti/rotella/gesto a due dita ingrandiscono, il trascinamento sposta, il 100% ripristina, Esc/pulsante/tocco esterno chiudono. Su telefono il gesto non scorre la pagina; misure reali e proporzioni native restano visibili.
 
-**4. Collocamento sul mercato: come ci facciamo conoscere** *(voce 78)* — ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
+**4. Prompt italiani ottimizzati prima della generazione** *(voce 107)* — Il testo italiano arriva oggi direttamente a FLUX con la sola coda inglese dello stile. Serve una preparazione sul server che conserva l'originale, produce un inglese visivo conciso senza cambiare nomi, numeri, colori o negazioni e mostra il prompt interpretato perché l'utente possa correggerlo. Se il passaggio linguistico non risponde, si usa l'originale.
 
-**5. 🟡 Spezzare src/lib/i18n/en.ts** *(voce 32)* — Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
+**5. Home esplicita e uscita sicura dall'editor** *(voce 108)* — Il logo porta a /dashboard, ma non esiste un comando Home riconoscibile. L'uscita deve inviare le modifiche in attesa, aspettare la conferma e, se fallisce, offrire Riprova, Scarica una copia o Esci senza salvare. Il logo può restare un collegamento, ma non l'unica porta.
 
-**6. 🟡 La dashboard pesa il doppio dell'editor** *(voce 82)* — Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ✅ 8/8 sera — altri 40.025 byte, e un difetto vero trovato per strada. 747.545 → 707.520, tre mosse pesate una per una: (1) date-fns fuori (−16.135) — e portava con sé un difetto che nessuno aveva segnalato: caricava una lingua sola, quindi trentuno lingue su trentadue leggevano le date in inglese in mezzo a un'interfaccia tradotta. Adesso lo fa Intl.RelativeTimeFormat, che sta già nel browser e le conosce tutte; (2) Quest e Controllo qualità caricati dopo (−15.773) — sono l'ultima riga della pagina, dove Marco stesso li ha messi. ⚠️ La nota di ieri qui sotto era sbagliata: diceva +1.745 byte. Rimisurata con ssr:false: −15.773; (3) il menu dei formati social caricato al clic (−8.168) — la sua prima riga è if (!open) return null. Costo dichiarato: gli import differiti allargano il runtime di webpack di ~122 byte su ogni rotta, editor compreso, e il tetto dell'editor non è stato alzato. Il codice proprio della Dashboard (351.944) è ora più leggero del pavimento condiviso (355.576)
+**6. Salvataggio visibile su Google Drive** *(voce 109)* — Non c'è già: Google serve per l'accesso, mentre il Drive documentato è un backup tecnico cifrato. Prima versione: consenso Drive separato, cartella scelta, permesso limitato ai file creati o scelti, progetto modificabile più anteprima, stesso file aggiornato tramite il suo id, token cifrato e revocabile. Immaginia resta la fonte principale; Drive è una copia unidirezionale.
 
-**7. Il cestino si svuota da solo dopo 60 giorni** *(voce 79)* — ⚠️ Il codice c'e' tutto e l'automatismo e' acceso: anteprima, cancellazione, corsa notturna, pulizia opportunistica. Quello che manca e' l'unica cosa che non posso procurarmi da solo — vederlo cancellare una riga vera. La regola stessa lo impedisce fino al 6 ottobre 2026. ⛔ E LA PROCEDURA CHE STAVA SCRITTA QUI E' STATA RITIRATA IL 10/8: diceva di provare col ramo prova-cestino del database e senza le variabili STORAGE_*, «tanto senza, il magazzino e' finto e il suo delete() non fa niente». Non faceva niente ma riusciva, quindi la potatura concludeva che il file era stato tolto e cancellava lo stesso righe, contatori e progetto — lasciando l'oggetto nel bucket, pagato e senza piu' traccia. ⛔ Nessuna prova distruttiva senza un bucket o un prefisso R2 davvero isolato: togliere una variabile d'ambiente non e' isolamento, e' una scommessa su come si comporta il codice quando quella variabile manca. Quindi o si costruisce quell'isolamento — lavoro nuovo, non ancora fatto — o si aspetta il 6 ottobre. ✅ CRON_SECRET su Vercel c'e' dall'8/8, e questa riga ha continuato a chiederlo: misurato l'8/8 alle 23:48, /api/cron/cestino risponde 401 (chiave presente, chiamata senza chiave rifiutata) dove prima rispondeva 503
+**7. Qualità verificabile del preset Render 3D** *(voce 110)* — Il guasto non è riprodotto: la prova live era coerente e nel formato orizzontale richiesto. Serve una raccolta fissa di scene e un controllo su geometria, materiali, luce, fedeltà e proporzioni, così un cambio di modello o fornitore non peggiora il preset senza essere visto.
 
-**8. Core Web Vitals veri del sito vivo** *(voce 63)* — ⚠️ Chiesta il 25 luglio e mai entrata in coda: l'ho ritrovata rileggendo due mesi di conversazioni. Quel giorno Marco chiese cinque cose; quattro sono state consegnate e questa e' sparita. E' l'unica metrica SEO che Google usa come fattore di posizionamento dichiarato, ed e' l'unica che nessun cancello attuale puo' vedere: test:budgets misura il peso del pacchetto, non l'esperienza su una macchina vera. Il sito e' online, quindi il dato si misura oggi
+**8. 🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n** *(voce 33)* — La più piccola di tutta la coda, e la prima. Tre righe di /immaginia-vs-canva dicono «Decine, e ne nascono ogni giorno» e «ne aggiungiamo ogni giorno». ⛔ La frase NON si tocca: lo ha deciso Marco il 4/8 — «quando attiveremo n8n saranno decine al giorno». Quindi questa voce non è «correggi un testo», è «fai quello che il testo promette», e il lavoro è la fabbrica dei modelli — cioè la voce 9 (workflow n8n), che gira sulla sua macchina. ⚠️ Chi riprende non riapra la discussione sul testo: è già stata fatta. *(Questa riga diceva il contrario fino al 9/8 — «si chiude in due minuti riscrivendo la coda della frase» — mentre il dettaglio della voce, quattrocento righe più sotto, riportava correttamente il divieto. L'indice è quello che si legge per primo, quindi vinceva la versione sbagliata.)* I numeri, al 9/8: i modelli incorporati sono 14, non 10, e l'ultimo è dell'8 agosto, non del 17 luglio — quattro ne sono nati l'8/8, costruiti dentro l'editor vero. Restano un debito dichiarato finché non nascono da soli: quattro in un giorno non sono «ogni giorno». La PR #8 ne ha un altro pronto e mai unito
 
-**9. Upscale V2** *(voce 39)* — ⚠️ Chiesta da Marco il 18/7, mai entrata in coda: è la più vecchia di tutte
+**9. Dossier sul marchio «Immaginia»** *(voce 53)* — ⚠️ È una ricerca, non un lavoro. Fuori dalla pagina pubblica: in UE vale il primo che deposita
 
-**10. Le dieci schermate autenticate si verificano da telefono** *(voce 67)* — ⚠️ Marco ha rifiutato due volte una dichiarazione di «fatto» su questo, e il residuo e' scritto dove lui non guardera' mai — un commento in dev/dashboard-vera. Delle undici schermate autenticate ne monta il contenuto vero una sola
+**10. Dominio breve alternativo** *(voce 54)* — ⚠️ Già misurata: il TLD chiesto non esiste (NXDOMAIN alla radice). Resta la decisione su .ai, che è tua
 
-**11. Il gemello si verifica senza aprire il browser** *(voce 68)* — ⚠️ La voce del sito gemello dichiara insormontabile un ostacolo che era gia' stato risolto: dice che il confronto delle impronte «lo puo' fare solo Marco, aprendo la pagina dal browser», mentre il 2/8 era stato confermato che *Protection Bypass for Automation* e' disponibile e gratuito sul piano Hobby
+**11. Collocamento sul mercato: come ci facciamo conoscere** *(voce 78)* — ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
 
-**12. L'OCR riconosce anche il font originale** *(voce 64)* — ⚠️ Chiesta il 29/7 con una domanda diretta — «dimmi se hai capito, puoi farlo?» — e mai risposta per iscritto. Riguarda una funzione gia' in produzione che oggi consegna meta' del valore: un testo riestratto col carattere sbagliato va rifatto a mano
+**12. 🟡 Spezzare src/lib/i18n/en.ts** *(voce 32)* — Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
 
 > Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
 > ognuna sta nella tabella «Miei» di `ROADMAP.md`.

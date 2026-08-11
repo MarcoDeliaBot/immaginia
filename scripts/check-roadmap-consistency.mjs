@@ -4452,6 +4452,15 @@ const CODA_CANONICA = [
   // «Miei» a ospitare per sempre una voce su cui non posso muovere un dito.
   { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
+  // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
+  // interne finche' non sono consegnate: un audit non diventa una promessa.
+  { voce: 105, nome: "demo senza salvataggio o condivisione", stato: "Demo senza salvataggio, condivisione o esportazione", pubblica: null },
+  { voce: 106, nome: "proporzioni native fino all editor", stato: "Proporzioni native dalla generazione al progetto", pubblica: null },
+  { voce: 107, nome: "prompt italiani ottimizzati", stato: "Prompt italiani ottimizzati prima della generazione", pubblica: null },
+  { voce: 108, nome: "Home esplicita nell editor", stato: "Home esplicita e uscita sicura dall editor", pubblica: null },
+  { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
+  { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
+  { voce: 111, nome: "clic e zoom sull immagine generata", stato: "Clic e zoom sull immagine generata", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
