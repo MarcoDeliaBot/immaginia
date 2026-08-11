@@ -24,7 +24,7 @@ import {
 import { openPdfDocument, pdfPageToDataUrl } from "@/lib/pdf-import";
 import { cn } from "@/lib/utils";
 
-import { generatePlannerPreviewPdf } from "./planner-client";
+import { generatePlannerPreviewBatchPdf, generatePlannerPreviewPdf } from "./planner-client";
 import type { PlannerCopy } from "./planner-copy";
 import {
   getPlannerFormat,
@@ -33,7 +33,7 @@ import {
   type PlannerPageMap,
   type PlannerSpec,
 } from "./planner-spec";
-import { PLANNER_PALETTES } from "./planner-theme";
+import { resolvePlannerStyle } from "./planner-style";
 
 const KIND_ICONS = {
   cover: BookOpen,
@@ -86,11 +86,13 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
   const previousPageRef = useRef<PlannerPage | undefined>(currentPage);
   const requestRef = useRef(0);
   const cacheRef = useRef(new Map<string, string>());
+  const thumbCacheRef = useRef(new Map<string, string>());
+  const [, setThumbVersion] = useState(0);
   const specKey = useMemo(() => JSON.stringify(spec), [spec]);
   const renderKey = `${specKey}:${currentPage.id}`;
   const thumbnails = useMemo(() => previewWindow(pages, currentIndex), [pages, currentIndex]);
   const format = getPlannerFormat(spec);
-  const palette = PLANNER_PALETTES[spec.theme];
+  const palette = resolvePlannerStyle(spec).palette;
   const landscape = format.widthPt >= format.heightPt;
   const CurrentIcon = KIND_ICONS[currentPage.kind];
   const currentImage = rendered?.key === renderKey;
@@ -146,6 +148,38 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
       controller.abort();
     };
   }, [currentPage.id, renderKey, spec]);
+
+  useEffect(() => {
+    const missing = thumbnails.filter(({ page }) => !thumbCacheRef.current.has(`${specKey}:${page.id}`));
+    if (!missing.length) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      let document: Awaited<ReturnType<typeof openPdfDocument>> | null = null;
+      try {
+        const result = await generatePlannerPreviewBatchPdf(spec, missing.map(({ page }) => page.id), { signal: controller.signal });
+        document = await openPdfDocument(result.buffer);
+        for (let index = 0; index < result.pageIds.length; index += 1) {
+          const dataUrl = await pdfPageToDataUrl(document, index + 1, 320);
+          if (controller.signal.aborted) return;
+          thumbCacheRef.current.set(`${specKey}:${result.pageIds[index]}`, dataUrl);
+        }
+        while (thumbCacheRef.current.size > 24) {
+          const oldest = thumbCacheRef.current.keys().next().value;
+          if (typeof oldest !== "string") break;
+          thumbCacheRef.current.delete(oldest);
+        }
+        setThumbVersion((value) => value + 1);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) setThumbVersion((value) => value + 1);
+      } finally {
+        await document?.destroy();
+      }
+    }, 320);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [spec, specKey, thumbnails]);
 
   const goTo = (index: number) => {
     const next = pages[Math.min(Math.max(index, 0), pages.length - 1)];
@@ -295,8 +329,8 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
         </div>
         <div data-testid="planner-preview-thumbnails" className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1" aria-label={copy.previewPages}>
           {thumbnails.map(({ page, index }) => {
-            const Icon = KIND_ICONS[page.kind];
             const active = page.id === currentPage.id;
+            const thumbUrl = thumbCacheRef.current.get(`${specKey}:${page.id}`);
             return (
               <button
                 key={page.id}
@@ -307,16 +341,16 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
                 aria-current={active ? "page" : undefined}
                 onClick={() => setActiveId(page.id)}
                 className={cn(
-                  "group relative flex h-[78px] min-w-[104px] snap-center items-center gap-2 overflow-hidden rounded-xl border bg-white/70 p-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md motion-reduce:transform-none",
+                  "group relative flex h-[86px] min-w-[112px] snap-center items-end overflow-hidden rounded-xl border bg-white/70 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md motion-reduce:transform-none",
                   active ? "border-primary ring-2 ring-primary/15" : "border-white/80",
                 )}
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: palette.accentSoft, color: palette.accentInk }}>
-                  <Icon className="size-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[11px] font-black text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="block truncate text-[12px] font-bold text-foreground">{pageKindLabel(page.kind, copy)}</span>
+                {thumbUrl ? <Image src={thumbUrl} alt="" fill unoptimized sizes="112px" className="object-contain p-1.5 pb-6" /> : (
+                  <span className="absolute inset-1.5 bottom-6 animate-pulse rounded-lg motion-reduce:animate-none" style={{ backgroundColor: palette.accentSoft }} />
+                )}
+                <span className="relative z-10 flex w-full min-w-0 items-center gap-1 bg-white/95 px-2 py-1 shadow-[0_-4px_12px_rgba(0,0,0,.05)]">
+                  <span className="text-[10px] font-black text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="truncate text-[11px] font-bold text-foreground">{pageKindLabel(page.kind, copy)}</span>
                 </span>
               </button>
             );

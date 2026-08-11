@@ -1,6 +1,36 @@
 export type PlannerProfile = "digital" | "print" | "kdp";
 export type PlannerOrientation = "portrait" | "landscape";
-export type PlannerTheme = "minimal" | "botanical" | "terracotta" | "midnight";
+import {
+  normalizePlannerCustomStyle,
+  PLANNER_FAMILIES,
+  PLANNER_PALETTES,
+  resolvePlannerStyle,
+  type PlannerCustomStyle,
+} from "./planner-style";
+
+export type PlannerTheme =
+  | "minimal"
+  | "elegant"
+  | "botanical"
+  | "professional"
+  | "modern"
+  | "creative"
+  | "playful"
+  | "dark-digital"
+  | "legacy"
+  | "terracotta"
+  | "midnight";
+export type PlannerFamily =
+  | "studio"
+  | "minimal"
+  | "elegant"
+  | "botanical"
+  | "professional"
+  | "modern"
+  | "creative"
+  | "playful"
+  | "dark-digital"
+  | "legacy";
 export type PlannerSystem = "focus" | "wellness" | "academic" | "creator";
 export type PlannerFormat =
   | "a4"
@@ -18,7 +48,9 @@ export interface PlannerSpec {
   profile: PlannerProfile;
   format: PlannerFormat;
   orientation: PlannerOrientation;
+  family: PlannerFamily;
   theme: PlannerTheme;
+  customStyle?: PlannerCustomStyle;
   system: PlannerSystem;
   weekStartsOn: 0 | 1;
   includeWeeks: boolean;
@@ -118,6 +150,7 @@ export const defaultPlannerSpec = (locale = "it-IT"): PlannerSpec => {
     profile: "digital",
     format: "ipad",
     orientation: "portrait",
+    family: "studio",
     theme: "botanical",
     system: "focus",
     weekStartsOn: 1,
@@ -138,11 +171,21 @@ export function normalizePlannerSpec(input: PlannerSpec): PlannerSpec {
   const format = allowedFormats.some((item) => item.id === input.format)
     ? input.format
     : allowedFormats[0].id;
+  const family = input.family && input.family in PLANNER_FAMILIES
+    ? input.family
+    : "legacy";
+  const theme = input.theme && input.theme in PLANNER_PALETTES
+    ? input.theme
+    : PLANNER_FAMILIES[family].defaultTheme;
+  const customStyle = normalizePlannerCustomStyle(input.customStyle, family, theme);
   return {
     ...input,
     title: input.title.trim().slice(0, 100) || "Planner",
     locale: input.locale || "en-GB",
     format,
+    family,
+    theme,
+    customStyle,
     notesPages: Math.max(0, Math.min(100, Math.round(input.notesPages || 0))),
     hyperlinks: profile === "digital" ? input.hyperlinks : false,
     bookmarks: profile === "digital" ? input.bookmarks : false,
@@ -240,11 +283,14 @@ export interface PlannerValidation {
 
 export function validatePlannerSpec(rawSpec: PlannerSpec): PlannerValidation[] {
   const spec = normalizePlannerSpec(rawSpec);
+  const renderStyle = resolvePlannerStyle(spec);
   const pageCount = buildPlannerPageMap(spec).pages.length;
   const warnings: PlannerValidation[] = [];
   if (pageCount > 500) warnings.push({ level: "error", code: "too-many-pages" });
   if (pageCount > 350) warnings.push({ level: "info", code: "large-planner" });
-  if (spec.profile !== "digital" && spec.theme === "midnight") {
+  const pageColor = Number.parseInt(renderStyle.palette.page.slice(1), 16);
+  const pageBrightness = (((pageColor >> 16) & 255) * 299 + ((pageColor >> 8) & 255) * 587 + (pageColor & 255) * 114) / 255_000;
+  if (spec.profile !== "digital" && (renderStyle.inkCoverage === "high" || pageBrightness < 0.45)) {
     warnings.push({ level: "warning", code: "ink-heavy" });
   }
   if (spec.profile === "kdp" && spec.orientation === "landscape") {

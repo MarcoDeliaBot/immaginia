@@ -1,6 +1,7 @@
 import type {
   PlannerBuildProgress,
   PlannerPdfResult,
+  PlannerPreviewBatchPdfResult,
   PlannerPreviewPdfResult,
 } from "./planner-pdf";
 import type { PlannerSpec } from "./planner-spec";
@@ -12,7 +13,8 @@ export interface GeneratePlannerOptions {
 
 type WorkerPayload =
   | { mode: "export"; spec: PlannerSpec }
-  | { mode: "preview"; spec: PlannerSpec; pageId: string };
+  | { mode: "preview"; spec: PlannerSpec; pageId: string }
+  | { mode: "preview-batch"; spec: PlannerSpec; pageIds: string[] };
 
 const runPlannerWorker = <Result>(payload: WorkerPayload, options: GeneratePlannerOptions) =>
   new Promise<Result>((resolve, reject) => {
@@ -79,4 +81,16 @@ export async function generatePlannerPreviewPdf(
   }
 
   return runPlannerWorker<PlannerPreviewPdfResult>({ mode: "preview", spec, pageId }, options);
+}
+
+export async function generatePlannerPreviewBatchPdf(
+  spec: PlannerSpec,
+  pageIds: string[],
+  options: Pick<GeneratePlannerOptions, "signal"> = {},
+): Promise<PlannerPreviewBatchPdfResult> {
+  if (typeof Worker === "undefined") {
+    const { buildPlannerPreviewBatchPdf } = await import("./planner-pdf");
+    return buildPlannerPreviewBatchPdf(spec, pageIds);
+  }
+  return runPlannerWorker<PlannerPreviewBatchPdfResult>({ mode: "preview-batch", spec, pageIds }, options);
 }

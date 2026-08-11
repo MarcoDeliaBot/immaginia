@@ -1,5 +1,43 @@
 # Studio — «Perfect Planner»
 
+> **Aggiornamento 12 agosto 2026 — dieci famiglie reali e Atelier personale
+> consegnati.** Planner Studio offre **Studio Immaginia** come nuova base
+> predefinita, otto famiglie strutturali — Minimal, Elegant, Botanical,
+> Professional, Modern, Creative, Playful e Dark Digital — e **Legacy** per
+> conservare il renderer precedente come scelta. Non sono variazioni di solo
+> colore: lo stesso motore PDF cambia copertina, caratteri, sfondo,
+> intestazione, piè di pagina, linguette, bordi, spaziatura e composizione di
+> anno, mese, settimana, giorno, moduli e note. Dark Digital è disponibile
+> soltanto per il profilo digitale.
+>
+> La galleria mostra per ogni famiglia **tre pagine PDF vere** (copertina e
+> pagine interne), generate in batch dal worker. Anche le miniature del
+> navigatore sono raster reali, non icone dimostrative. «Crea il mio stile»
+> modifica in tempo reale colori, Helvetica/Times/Courier, scale tipografiche,
+> copertina, fondi e decorazioni vettoriali, bordi e angoli, spessori, margini,
+> ritmo, header/footer, linguette, impaginazioni interne, area sicura e
+> abbondanza. Gli stili personali possono essere nominati, salvati, riaperti,
+> duplicati ed eliminati e si riutilizzano in altri Planner nello stesso
+> browser.
+>
+> **Parità e prove misurate:** 18 confronti fra PDF completo e anteprima
+> (Studio, Modern e uno stile personale; copertina, anno, mese, modulo,
+> settimana e note) rasterizzati da Poppler a 144 dpi hanno dato **zero pixel
+> e zero canali differenti**. Il profilo compatto espone 91 pagine; quello
+> giornaliero 456 ed esporta tutte le 456 pagine in circa 1,16 s, 2.118.136
+> byte, con link e segnalibri. Verdi: 22 test Planner/libreria, 27 controlli
+> browser desktop/mobile, accessibilità senza violazioni gravi, typecheck,
+> lint, build e budget di qualità.
+>
+> **Limiti reali:** l'Atelier combina strutture curate, ma non è ancora un
+> canvas libero per spostare ogni elemento di una singola pagina. I font
+> disponibili sono i tre incorporabili e coerenti con il PDF; non si caricano
+> ancora caratteri arbitrari. La libreria è locale al browser (massimo 24
+> stili e 256 KiB), senza sincronizzazione account/dispositivi e senza
+> import/export nell'interfaccia. Restano fuori feste nazionali,
+> marketplace/pacchetto Etsy, licenza commerciale e master Fabric → SVG
+> liberamente disegnabile.
+
 > **Aggiornamento 11 agosto 2026 - anteprima navigabile consegnata.** Planner
 > Studio non mostra più una sola copertina ricostruita a mano. La pagina
 > selezionata viene generata in un worker dallo **stesso renderer del PDF
@@ -26,14 +64,12 @@
 > è stato trovato così e poi ricontrollato. Verdi: 5 test del motore, percorso
 > browser desktop/mobile, typecheck, lint, build, gate warning e budget.
 >
-> **Confine attuale, senza fingere completezza:** i quattro “stili” sono quattro
-> palette curate sopra **un solo sistema di impaginazione**. Non esistono ancora
-> un costruttore di temi personali (colori, caratteri, ornamenti), famiglie di
-> layout alternative, correzione libera di una singola pagina nel canvas,
-> libreria/marketplace paragonabile a Planify, feste nazionali, pacchetto Etsy
-> o licenza commerciale. L'anteprima è fedele e navigabile, ma resta una
-> superficie di controllo, non un secondo editor. Queste sono evoluzioni vere,
-> non difetti nascosti della V1.
+> **Confine storico dell'11 agosto:** in quella consegna i quattro “stili” erano
+> palette sopra un solo sistema di impaginazione e non esistevano miniature
+> PDF reali o temi personali. L'aggiornamento del 12 agosto documenta ciò che
+> ha superato quel confine; restano validi i limiti sul canvas libero per
+> singola pagina, sincronizzazione, marketplace, feste, pacchetto Etsy e
+> licenza commerciale.
 >
 > **Aggiornamento 8 agosto 2026 - prima versione implementata.** La nota
 > storica più sotto non descrive più lo stato del prodotto. Nell'editor esiste

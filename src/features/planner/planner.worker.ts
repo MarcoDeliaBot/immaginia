@@ -1,12 +1,13 @@
 /// <reference lib="webworker" />
 
-import { buildPlannerPdf, buildPlannerPreviewPdf } from "./planner-pdf";
+import { buildPlannerPdf, buildPlannerPreviewBatchPdf, buildPlannerPreviewPdf } from "./planner-pdf";
 import type { PlannerSpec } from "./planner-spec";
 
 type Request =
   | { id: string; cancel: true }
   | { id: string; mode: "export"; spec: PlannerSpec }
-  | { id: string; mode: "preview"; spec: PlannerSpec; pageId: string };
+  | { id: string; mode: "preview"; spec: PlannerSpec; pageId: string }
+  | { id: string; mode: "preview-batch"; spec: PlannerSpec; pageIds: string[] };
 const cancelled = new Set<string>();
 
 self.onmessage = async (event: MessageEvent<Request>) => {
@@ -18,7 +19,9 @@ self.onmessage = async (event: MessageEvent<Request>) => {
   try {
     const result = request.mode === "preview"
       ? await buildPlannerPreviewPdf(request.spec, request.pageId)
-      : await buildPlannerPdf(request.spec, {
+      : request.mode === "preview-batch"
+        ? await buildPlannerPreviewBatchPdf(request.spec, request.pageIds)
+        : await buildPlannerPdf(request.spec, {
         isCancelled: () => cancelled.has(request.id),
         onProgress: (progress) => self.postMessage({ id: request.id, type: "progress", progress }),
       });

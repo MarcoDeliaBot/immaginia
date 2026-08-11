@@ -39,11 +39,15 @@ import {
   PLANNER_FORMATS,
   validatePlannerSpec,
   type PlannerProfile,
+  type PlannerFamily,
   type PlannerSpec,
   type PlannerSystem,
-  type PlannerTheme,
 } from "./planner-spec";
-import { PLANNER_PALETTES } from "./planner-theme";
+import { createPlannerCustomStyle, PLANNER_FAMILIES, PLANNER_FAMILY_ORDER, type PlannerCustomStyle } from "./planner-style";
+import { PlannerStyleEditor } from "./planner-style-editor";
+import { PlannerStyleGallery } from "./planner-style-gallery";
+import { usePlannerFamilyPreviews } from "./use-planner-family-previews";
+import { usePlannerStyles } from "./use-planner-styles";
 
 interface PlannerStudioDialogProps {
   open: boolean;
@@ -100,11 +104,12 @@ const OptionCard = ({
   </button>
 );
 
-const ToggleRow = ({ checked, onChange, label, disabled }: { checked: boolean; onChange: (checked: boolean) => void; label: string; disabled?: boolean }) => (
+const ToggleRow = ({ checked, onChange, label, disabled, testId }: { checked: boolean; onChange: (checked: boolean) => void; label: string; disabled?: boolean; testId?: string }) => (
   <label className={cn("flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-xl border px-3.5 py-2.5", disabled && "cursor-not-allowed opacity-50")}>
     <span className="text-[13px] font-medium text-foreground">{label}</span>
     <input
       type="checkbox"
+      data-testid={testId}
       checked={checked}
       disabled={disabled}
       onChange={(event) => onChange(event.target.checked)}
@@ -124,8 +129,12 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
   }));
   const [progress, setProgress] = useState(0);
   const [generating, setGenerating] = useState(false);
+  const [editingStyle, setEditingStyle] = useState(false);
+  const [styleSaveState, setStyleSaveState] = useState<"idle" | "saved" | "error">("idle");
   const abortRef = useRef<AbortController | null>(null);
   const normalized = useMemo(() => normalizePlannerSpec(spec), [spec]);
+  const styles = usePlannerStyles(open);
+  const familyPreviews = usePlannerFamilyPreviews(normalized, open && step === 1 && !editingStyle);
   const map = useMemo(() => buildPlannerPageMap(normalized), [normalized]);
   const format = getPlannerFormat(normalized);
   const warnings = validatePlannerSpec(spec);
@@ -136,7 +145,73 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
 
   const chooseProfile = (profile: PlannerProfile) => {
     const preferredFormat = profile === "digital" ? "ipad" : profile === "kdp" ? "kdp-6x9" : "a4";
-    setSpec((current) => normalizePlannerSpec({ ...current, profile, format: preferredFormat, theme: profile === "digital" ? current.theme : current.theme === "midnight" ? "minimal" : current.theme }));
+    setSpec((current) => {
+      const family = PLANNER_FAMILIES[current.family].profiles.includes(profile) ? current.family : "studio";
+      return normalizePlannerSpec({
+        ...current,
+        profile,
+        format: preferredFormat,
+        family,
+        theme: family === current.family ? current.theme : PLANNER_FAMILIES[family].defaultTheme,
+        customStyle: family === current.family ? current.customStyle : undefined,
+      });
+    });
+  };
+
+  const chooseFamily = (family: PlannerFamily) => {
+    const definition = PLANNER_FAMILIES[family];
+    if (!definition.profiles.includes(normalized.profile)) return;
+    setEditingStyle(false);
+    setSpec((current) => normalizePlannerSpec({ ...current, family, theme: definition.defaultTheme, customStyle: undefined }));
+  };
+
+  const beginCustomStyle = (family: PlannerFamily) => {
+    const definition = PLANNER_FAMILIES[family];
+    const draft = createPlannerCustomStyle(family, definition.defaultTheme, lang === "it" ? "Il mio stile" : "My style", `style_${crypto.randomUUID()}`);
+    setSpec((current) => normalizePlannerSpec({ ...current, family, theme: definition.defaultTheme, customStyle: draft }));
+    setStyleSaveState("idle");
+    setEditingStyle(true);
+  };
+
+  const changeCustomStyle = (draft: PlannerCustomStyle) => {
+    setStyleSaveState("idle");
+    setSpec((current) => normalizePlannerSpec({ ...current, family: draft.baseFamily, theme: draft.baseTheme, customStyle: draft }));
+  };
+
+  const saveCustomStyle = () => {
+    const draft = normalized.customStyle;
+    if (!draft) return;
+    const saved = styles.library.styles.some((style) => style.id === draft.id) ? styles.update(draft) : styles.create(draft);
+    setStyleSaveState(saved ? "saved" : "error");
+    if (saved) setSpec((current) => normalizePlannerSpec({ ...current, customStyle: saved }));
+  };
+
+  const duplicateCustomStyle = () => {
+    const draft = normalized.customStyle;
+    if (!draft) return;
+    const saved = styles.library.styles.some((style) => style.id === draft.id)
+      ? styles.duplicate(draft)
+      : styles.create({ ...draft, id: `style_${crypto.randomUUID()}`, name: `${draft.name} copia` });
+    setStyleSaveState(saved ? "saved" : "error");
+    if (saved) setSpec((current) => normalizePlannerSpec({ ...current, family: saved.baseFamily, theme: saved.baseTheme, customStyle: saved }));
+  };
+
+  const deleteCustomStyle = () => {
+    const draft = normalized.customStyle;
+    if (!draft) return;
+    const stored = styles.library.styles.some((style) => style.id === draft.id);
+    if (stored && !styles.remove(draft.id)) {
+      setStyleSaveState("error");
+      return;
+    }
+    setEditingStyle(false);
+    setSpec((current) => normalizePlannerSpec({ ...current, family: draft.baseFamily, theme: PLANNER_FAMILIES[draft.baseFamily].defaultTheme, customStyle: undefined }));
+  };
+
+  const selectSavedStyle = (style: PlannerCustomStyle) => {
+    setSpec((current) => normalizePlannerSpec({ ...current, family: style.baseFamily, theme: style.baseTheme, customStyle: style }));
+    setStyleSaveState("idle");
+    setEditingStyle(true);
   };
 
   const onGenerate = async () => {
@@ -264,8 +339,8 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
                 <div className="space-y-6">
                   <section className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label>{copy.format}</Label>
-                      <select data-testid="planner-format" value={normalized.format} onChange={(event) => update("format", event.target.value as PlannerSpec["format"])} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
+                      <Label htmlFor="planner-format">{copy.format}</Label>
+                      <select id="planner-format" data-testid="planner-format" value={normalized.format} onChange={(event) => update("format", event.target.value as PlannerSpec["format"])} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
                         {PLANNER_FORMATS.filter((item) => item.profiles.includes(normalized.profile)).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
                       </select>
                     </div>
@@ -278,24 +353,57 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
                       </div>
                     </div>
                   </section>
-                  <section>
-                    <Label className="mb-3 block text-sm font-semibold">{copy.theme}</Label>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {(["minimal", "botanical", "terracotta", "midnight"] as PlannerTheme[]).map((theme) => (
-                        <button type="button" key={theme} onClick={() => update("theme", theme)} className={cn("flex min-h-14 items-center gap-3 rounded-xl border px-3 text-left text-[13px] font-semibold", normalized.theme === theme ? "border-primary bg-primary/5" : "border-input")}>
-                          <span className="flex -space-x-1.5">
-                            {[PLANNER_PALETTES[theme].page, PLANNER_PALETTES[theme].accentSoft, PLANNER_PALETTES[theme].accent].map((color) => <span key={color} className="size-5 rounded-full border border-black/10" style={{ backgroundColor: color }} />)}
-                          </span>
-                          {copy[theme]}
-                        </button>
-                      ))}
-                    </div>
-                  </section>
+                  {editingStyle && normalized.customStyle ? (
+                    <PlannerStyleEditor
+                      value={normalized.customStyle}
+                      locale={normalized.locale}
+                      saveState={styleSaveState}
+                      onChange={changeCustomStyle}
+                      onSave={saveCustomStyle}
+                      onDuplicate={duplicateCustomStyle}
+                      onDelete={deleteCustomStyle}
+                      onClose={() => setEditingStyle(false)}
+                    />
+                  ) : (
+                    <>
+                      <PlannerStyleGallery
+                        value={normalized.family}
+                        profile={normalized.profile}
+                        familyIds={PLANNER_FAMILY_ORDER}
+                        previewUrls={familyPreviews.urls}
+                        previewStates={familyPreviews.states}
+                        onValueChange={chooseFamily}
+                        onCreateCustomStyle={beginCustomStyle}
+                        copy={lang === "en" ? {
+                          eyebrow: "Immaginia collection",
+                          title: "Choose your planner personality",
+                          description: "Every family changes the real cover, grids, type, tabs and internal pages.",
+                          createEyebrow: "Personal atelier",
+                          createTitle: "Create my style",
+                          createDescription: "Start from a family and customise every detail in the real PDF.",
+                          createAction: "Start customising",
+                        } : undefined}
+                      />
+                      {styles.library.styles.length ? (
+                        <section className="rounded-2xl border border-border/70 p-4">
+                          <Label className="mb-3 block text-sm font-semibold">{lang === "it" ? "I miei stili salvati" : "My saved styles"}</Label>
+                          <div className="grid gap-2 sm:grid-cols-2">
+                            {styles.library.styles.map((style) => (
+                              <button key={style.id} type="button" data-testid="planner-saved-style" data-style-id={style.id} onClick={() => selectSavedStyle(style)} className="flex min-h-11 items-center justify-between rounded-xl border px-3 text-left text-[12px] font-bold transition hover:border-primary/40 hover:bg-primary/5">
+                                <span className="truncate">{style.name}</span><span className="ml-2 shrink-0 text-[10px] uppercase text-muted-foreground">{style.baseFamily}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </section>
+                      ) : null}
+                      {styles.error ? <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] font-semibold text-amber-900">{lang === "it" ? "La libreria degli stili non è disponibile in questo browser. Puoi continuare senza salvare." : "The style library is unavailable in this browser. You can continue without saving."}</p> : null}
+                    </>
+                  )}
                   <section>
                     <Label className="mb-3 block text-sm font-semibold">{copy.structure}</Label>
                     <div className="grid gap-2 sm:grid-cols-2">
                       <ToggleRow checked={normalized.includeWeeks} onChange={(value) => update("includeWeeks", value)} label={copy.weeks} />
-                      <ToggleRow checked={normalized.includeDays} onChange={(value) => update("includeDays", value)} label={copy.days} />
+                      <ToggleRow checked={normalized.includeDays} onChange={(value) => update("includeDays", value)} label={copy.days} testId="planner-include-days" />
                       <ToggleRow checked={normalized.includeTrackers} onChange={(value) => update("includeTrackers", value)} label={copy.trackers} />
                       <label className="flex min-h-11 items-center justify-between gap-3 rounded-xl border px-3.5 py-2">
                         <span className="text-[13px] font-medium">{copy.notes}</span>
