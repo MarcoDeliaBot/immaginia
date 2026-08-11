@@ -23820,3 +23820,43 @@ Implementato `/mcp` come trasporto Streamable HTTP stateless per i 13 strumenti
 Immaginia. Il PAT resta nell'header Bearer, non nell'URL; richieste senza token
 o con token malformato rispondono 401. Il server locale stdio continua a usare
 lo stesso catalogo condiviso. Aggiunto test dell'handshake e di `tools/list`.
+
+## 11/8/2026 — Planner Studio: anteprima PDF reale, navigabile e mobile
+
+La vecchia colonna destra mostrava soltanto una copertina HTML e spariva sotto
+1024 px. Ora sfoglia **le pagine reali del PDF**: il renderer di
+`planner-pdf.ts` è diventato la sorgente unica sia per l'esportazione completa
+sia per la pagina singola dell'anteprima. Il worker genera soltanto il foglio
+selezionato; PDF.js locale lo rende a 1.800 px. Debounce da 240 ms, abort delle
+richieste superate e cache limitata a sei immagini evitano di rigenerare 91-500
+pagine a ogni correzione.
+
+Interfaccia: frecce, selettore di tutte le pagine, indicatore tipo + X/Y,
+miniature vicine, `aria-current`, stato annunciato e tastiera frecce/Home/Fine/
+Pagina su/giù. Se una pagina sparisce dalla struttura, il fallback sceglie il
+mese o lo stesso tipo. Il tavolo resta neutro e luminoso; il tema colora il
+foglio, non l'interfaccia. Sotto `lg` il dialogo è a schermo intero con due
+schede **Configura / Anteprima**; a 390 × 844 i controlli misurano almeno 44 px,
+il dialogo ha `clientWidth = scrollWidth = 388` e sta sopra cartelli e barre
+dell'editor.
+
+Il refactoring ha tolto anche due difetti di stampa: ogni pagina reimposta
+esplicitamente il tratto da 0,5 pt, quindi mese/settimana/giorno non ereditano
+più i 2 pt dell'intestazione o della pagina precedente; sulla pagina Note il
+numero non si sovrappone più al titolo (`Note 12`).
+
+**Verifica reale:** typecheck e lint verdi; 5 test Planner verdi; percorso
+browser con 17 controlli verdi su desktop e telefono, inclusi download PDF e
+zero errori JavaScript; build Next verde; gate warning verde; budget verdi
+(peso editor gzip 507.043/507.400 byte). Generato un planner italiano gennaio
+2027 da 91 pagine, 379.598 byte. Copertina, mese, settimana e ultima Note
+renderizzati con Poppler e guardati. Il PNG della pagina mensile nel PDF
+completo e quello prodotto per l'anteprima hanno SHA-256 identico
+`6bbeb33df0a67f3c474fa9eb69ec5761b2fd3007d7268043d7aa6ea0a5ae0b53`.
+
+**Confine onesto:** i quattro temi attuali sono palette curate sopra un solo
+layout. Non sono ancora costruiti temi personali (colori/font/ornamenti),
+layout alternativi, modifica libera di una singola pagina nel canvas, feste,
+pacchetto Etsy/marketplace o licenza commerciale. L'anteprima è navigabile e
+fedele, non un secondo editor. Queste voci restano proposte future, non parti
+date per concluse.

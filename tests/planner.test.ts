@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildPlannerPdf } from "../src/features/planner/planner-pdf";
+import { buildPlannerPdf, buildPlannerPreviewPdf } from "../src/features/planner/planner-pdf";
 import {
   buildPlannerPageMap,
   defaultPlannerSpec,
@@ -78,4 +78,25 @@ test("planner: il PDF è multipagina, compresso e contiene link e segnalibri", a
   assert.match(source, /\/Outlines/);
   assert.equal(Math.round(result.widthPt), 768);
   assert.equal(Math.round(result.heightPt), 1024);
+});
+
+test("planner: l'anteprima usa il renderer reale di una pagina interna", async () => {
+  const spec = normalizePlannerSpec({
+    ...defaultPlannerSpec("it-IT"),
+    title: "Anteprima fedele",
+    startMonth: "2027-01",
+    includeWeeks: false,
+    includeDays: false,
+    includeTrackers: false,
+    notesPages: 0,
+  });
+  const result = await buildPlannerPreviewPdf(spec, "month:2027-01");
+  const source = new TextDecoder("latin1").decode(result.buffer);
+
+  assert.equal(result.pageId, "month:2027-01");
+  assert.equal(result.pageNumber, 3);
+  assert.equal(result.pageCount, 14);
+  assert.match(source, /%PDF-/);
+  assert.doesNotMatch(source, /\/Subtype \/Link/);
+  assert.ok(result.buffer.byteLength > 2_000);
 });

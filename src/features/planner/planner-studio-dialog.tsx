@@ -3,7 +3,6 @@
 import { useMemo, useRef, useState } from "react";
 import {
   BookOpenCheck,
-  CalendarDays,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -31,6 +30,7 @@ import { cn } from "@/lib/utils";
 
 import { generatePlannerPdf } from "./planner-client";
 import { getPlannerCopy } from "./planner-copy";
+import { PlannerPreviewNavigator } from "./planner-preview";
 import {
   buildPlannerPageMap,
   defaultPlannerSpec,
@@ -113,39 +113,11 @@ const ToggleRow = ({ checked, onChange, label, disabled }: { checked: boolean; o
   </label>
 );
 
-const PlannerPreview = ({ spec }: { spec: PlannerSpec }) => {
-  const palette = PLANNER_PALETTES[spec.theme];
-  const landscape = spec.orientation === "landscape";
-  return (
-    <div className="flex h-full min-h-[330px] items-center justify-center overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_top,#ffffff_0%,#eef0f5_60%,#e4e7ed_100%)] p-7">
-      <div
-        data-testid="planner-preview"
-        className={cn("relative overflow-hidden rounded-md shadow-[0_24px_55px_rgba(19,26,42,0.22)] transition-all duration-300", landscape ? "aspect-[1.35] w-[92%]" : "aspect-[0.72] h-[92%]")}
-        style={{ backgroundColor: palette.page, color: palette.ink }}
-      >
-        <div className="absolute -right-[12%] top-[8%] size-[42%] rounded-full opacity-80" style={{ backgroundColor: palette.accentSoft }} />
-        <div className="absolute -left-[8%] bottom-[8%] size-[24%] rounded-full" style={{ backgroundColor: palette.accent }} />
-        <div className="absolute inset-x-[12%] top-[34%] text-center">
-          <div className="mx-auto mb-4 h-1 w-12 rounded-full" style={{ backgroundColor: palette.accent }} />
-          <p className="line-clamp-2 text-xl font-bold tracking-tight sm:text-2xl">{spec.title}</p>
-          <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.26em] opacity-60">Immaginia Planner Studio</p>
-        </div>
-        {spec.profile === "digital" && (
-          <div className="absolute right-0 top-[18%] flex flex-col gap-1">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <span key={index} className="h-3.5 w-4 rounded-l-sm" style={{ backgroundColor: index % 2 ? palette.accentSoft : palette.accent }} />
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
-
 export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: PlannerStudioDialogProps) {
   const { lang } = useI18n();
   const copy = getPlannerCopy(lang);
   const [step, setStep] = useState(0);
+  const [mobileView, setMobileView] = useState<"settings" | "preview">("settings");
   const [spec, setSpec] = useState<PlannerSpec>(() => ({
     ...defaultPlannerSpec(lang),
     title: suggestedName?.trim() || defaultPlannerSpec(lang).title,
@@ -207,9 +179,30 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
 
   return (
     <Dialog open={open} onOpenChange={(next) => !generating && onOpenChange(next)}>
-      <DialogContent data-testid="planner-studio" className="h-[min(860px,92vh)] max-w-6xl gap-0 overflow-hidden p-0">
-        <div className="grid min-h-0 flex-1 lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="flex min-h-0 flex-col border-r bg-background">
+      <DialogContent data-testid="planner-studio" className="z-[150] h-[min(860px,100dvh)] max-w-6xl gap-0 overflow-hidden rounded-none p-0 sm:h-[min(860px,92vh)] sm:rounded-lg">
+        <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden">
+          <div className="grid min-w-0 grid-cols-2 gap-1 border-b bg-background p-2 pr-12 lg:hidden" aria-label={copy.previewTab}>
+            <button
+              type="button"
+              data-testid="planner-mobile-settings"
+              aria-pressed={mobileView === "settings"}
+              onClick={() => setMobileView("settings")}
+              className={cn("min-h-11 rounded-xl px-3 text-sm font-bold transition-colors", mobileView === "settings" ? "bg-primary text-white shadow-sm" : "text-muted-foreground hover:bg-muted")}
+            >
+              {copy.settingsTab}
+            </button>
+            <button
+              type="button"
+              data-testid="planner-mobile-preview"
+              aria-pressed={mobileView === "preview"}
+              onClick={() => setMobileView("preview")}
+              className={cn("min-h-11 rounded-xl px-3 text-sm font-bold transition-colors", mobileView === "preview" ? "bg-primary text-white shadow-sm" : "text-muted-foreground hover:bg-muted")}
+            >
+              {copy.previewTab}
+            </button>
+          </div>
+          <div className="grid min-h-0 min-w-0 flex-1 overflow-hidden lg:grid-cols-[1.08fr_0.92fr]">
+          <div className={cn("min-h-0 min-w-0 flex-col bg-background lg:flex lg:border-r", mobileView === "settings" ? "flex" : "hidden")}>
             <DialogHeader className="border-b px-6 py-5 pr-14">
               <div className="mb-1 flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-primary">
                 <Sparkles className="size-3.5" /> {copy.eyebrow}
@@ -357,13 +350,9 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
               )}
             </div>
           </div>
-          <div className="hidden min-h-0 bg-muted/30 p-5 lg:flex lg:flex-col">
-            <PlannerPreview spec={normalized} />
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              <div className="rounded-xl bg-background p-3 text-center shadow-sm"><CalendarDays className="mx-auto mb-1 size-4 text-primary" /><p className="text-[11px] font-semibold">{map.pages.length} {copy.pages}</p></div>
-              <div className="rounded-xl bg-background p-3 text-center shadow-sm"><FileCheck2 className="mx-auto mb-1 size-4 text-primary" /><p className="text-[11px] font-semibold">{format.label}</p></div>
-              <div className="rounded-xl bg-background p-3 text-center shadow-sm"><Sparkles className="mx-auto mb-1 size-4 text-primary" /><p className="text-[11px] font-semibold">{copy.vectors}</p></div>
-            </div>
+          <div className={cn("min-h-0 min-w-0 overflow-hidden flex-col bg-muted/30 p-2 sm:p-4 lg:flex", mobileView === "preview" ? "flex" : "hidden")}>
+            <PlannerPreviewNavigator spec={normalized} map={map} copy={copy} />
+          </div>
           </div>
         </div>
       </DialogContent>

@@ -7,6 +7,8 @@
 // Renderizza la prima pagina ad alta risoluzione e restituisce un PNG data URL.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { PDFDocumentProxy } from "pdfjs-dist";
+
 const LOCAL_LIBRARY = "/pdfjs/pdf.min.mjs";
 const LOCAL_WORKER = "/pdfjs/pdf.worker.min.mjs";
 
@@ -19,37 +21,48 @@ const loadPdfJs = () =>
     typeof import("pdfjs-dist")
   >;
 
+export async function openPdfDocument(data: ArrayBuffer): Promise<PDFDocumentProxy> {
+  libPromise ??= loadPdfJs();
+  const pdfjs = await libPromise;
+  pdfjs.GlobalWorkerOptions.workerSrc = LOCAL_WORKER;
+  return pdfjs.getDocument({ data }).promise;
+}
+
+export async function pdfPageToDataUrl(
+  doc: PDFDocumentProxy,
+  pageNumber: number,
+  maxDimension = 2200,
+): Promise<string> {
+  const page = await doc.getPage(pageNumber);
+  const base = page.getViewport({ scale: 1 });
+  const scale = Math.min(3, maxDimension / Math.max(base.width, base.height));
+  const viewport = page.getViewport({ scale });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(viewport.width);
+  canvas.height = Math.round(viewport.height);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no-canvas");
+
+  await page.render({ canvas, canvasContext: ctx, viewport }).promise;
+  const dataUrl = canvas.toDataURL("image/png");
+  page.cleanup();
+  canvas.width = 1;
+  canvas.height = 1;
+  return dataUrl;
+}
+
 export async function pdfFirstPageToDataUrl(
   file: File,
   onStatus?: (msg: string) => void,
 ): Promise<{ dataUrl: string; pages: number }> {
   onStatus?.("Carico il motore PDF…");
-  libPromise ??= loadPdfJs();
-  const pdfjs = await libPromise;
-  pdfjs.GlobalWorkerOptions.workerSrc = LOCAL_WORKER;
-
   onStatus?.("Leggo il PDF…");
   const buf = await file.arrayBuffer();
-  const doc = await pdfjs.getDocument({ data: buf }).promise;
+  const doc = await openPdfDocument(buf);
   try {
-    const page = await doc.getPage(1);
-
-    // Scala per una resa nitida (~2200px sul lato lungo, max).
-    const base = page.getViewport({ scale: 1 });
-    const scale = Math.min(3, 2200 / Math.max(base.width, base.height));
-    const viewport = page.getViewport({ scale });
-
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(viewport.width);
-    canvas.height = Math.round(viewport.height);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("no-canvas");
-
     onStatus?.("Disegno la pagina 1…");
-    await page.render({ canvas, canvasContext: ctx, viewport }).promise;
-
     return {
-      dataUrl: canvas.toDataURL("image/png"),
+      dataUrl: await pdfPageToDataUrl(doc, 1),
       pages: doc.numPages as number,
     };
   } finally {

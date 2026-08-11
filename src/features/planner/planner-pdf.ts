@@ -30,6 +30,11 @@ export interface PlannerPdfResult {
   heightPt: number;
 }
 
+export interface PlannerPreviewPdfResult extends PlannerPdfResult {
+  pageId: string;
+  pageNumber: number;
+}
+
 export interface PlannerBuildOptions {
   onProgress?: (progress: PlannerBuildProgress) => void;
   isCancelled?: () => boolean;
@@ -48,6 +53,7 @@ const setText = (pdf: Doc, color: string) => pdf.setTextColor(color);
 const roundedBox = (pdf: Doc, box: Box, palette: PlannerPalette, radius = 8) => {
   setFill(pdf, palette.surface);
   setDraw(pdf, palette.line);
+  pdf.setLineWidth(0.5);
   pdf.roundedRect(box.x, box.y, box.w, box.h, radius, radius, "FD");
 };
 
@@ -85,6 +91,7 @@ const drawTabs = (
   palette: PlannerPalette,
   width: number,
   height: number,
+  linkAnnotations: boolean,
 ) => {
   if (!spec.hyperlinks) return;
   const months = [...map.monthPageByMonth.keys()];
@@ -97,7 +104,7 @@ const drawTabs = (
   setText(pdf, palette.page);
   pdf.setFontSize(8);
   pdf.text("H", x + tabWidth / 2, homeBox.y + tabHeight / 2 + 2, { align: "center" });
-  linkToPage(pdf, true, map.pageNumberById.get("year"), homeBox);
+  linkToPage(pdf, linkAnnotations, map.pageNumberById.get("year"), homeBox);
   months.forEach((month, index) => {
     const date = utcDate(`${month}-01`);
     const label = new Intl.DateTimeFormat(spec.locale, { month: "short", timeZone: "UTC" })
@@ -112,7 +119,7 @@ const drawTabs = (
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(6.5);
     pdf.text(label, x + tabWidth / 2, box.y + box.h / 2 + 2, { align: "center" });
-    linkToPage(pdf, true, map.monthPageByMonth.get(month), box);
+    linkToPage(pdf, linkAnnotations, map.monthPageByMonth.get(month), box);
   });
 };
 
@@ -138,7 +145,7 @@ const drawHeader = (
   pdf.line(box.x, box.y + 52, box.x + Math.min(72, box.w / 4), box.y + 52);
 };
 
-const drawCover = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, area: Box) => {
+const drawCover = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, area: Box, linkAnnotations: boolean) => {
   setFill(pdf, palette.accentSoft);
   pdf.circle(area.x + area.w * 0.78, area.y + area.h * 0.2, area.w * 0.27, "F");
   setFill(pdf, palette.accent);
@@ -153,10 +160,10 @@ const drawCover = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Plann
   setText(pdf, palette.page);
   pdf.setFontSize(10);
   pdf.text("START  >", startBox.x + startBox.w / 2, startBox.y + 26, { align: "center" });
-  linkToPage(pdf, spec.hyperlinks, map.pageNumberById.get("year"), startBox);
+  linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.pageNumberById.get("year"), startBox);
 };
 
-const drawYear = (pdf: Doc, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box) => {
+const drawYear = (pdf: Doc, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box, linkAnnotations: boolean) => {
   const months = [...map.monthPageByMonth.keys()];
   const gap = 10;
   const top = area.y + 70;
@@ -175,7 +182,7 @@ const drawYear = (pdf: Doc, map: PlannerPageMap, spec: PlannerSpec, palette: Pla
     setDraw(pdf, palette.line);
     pdf.setLineWidth(0.5);
     for (let line = 0; line < 3; line += 1) pdf.line(box.x + 10, box.y + 35 + line * 14, box.x + box.w - 10, box.y + 35 + line * 14);
-    linkToPage(pdf, spec.hyperlinks, map.monthPageByMonth.get(month), box);
+    linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.monthPageByMonth.get(month), box);
   });
   setText(pdf, palette.muted);
   pdf.setFont("helvetica", "normal");
@@ -183,7 +190,7 @@ const drawYear = (pdf: Doc, map: PlannerPageMap, spec: PlannerSpec, palette: Pla
   pdf.text(labels.months, area.x + area.w, area.y + 22, { align: "right" });
 };
 
-const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box) => {
+const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box, linkAnnotations: boolean) => {
   if (!page.date) return;
   const first = utcDate(page.date);
   const gridStart = (() => {
@@ -214,7 +221,7 @@ const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Plann
     pdf.setFont("helvetica", date.getUTCDate() === 1 ? "bold" : "normal");
     pdf.setFontSize(8);
     pdf.text(String(date.getUTCDate()), box.x + 5, box.y + 12);
-    linkToPage(pdf, spec.hyperlinks, destinationForDate(map, isoDate(date)), box);
+    linkToPage(pdf, spec.hyperlinks && linkAnnotations, destinationForDate(map, isoDate(date)), box);
   }
   const sideX = area.x + calendarW + 13;
   const available = area.h - 73;
@@ -231,7 +238,7 @@ const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Plann
   });
 };
 
-const drawWeek = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box) => {
+const drawWeek = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box, linkAnnotations: boolean) => {
   if (!page.date) return;
   const start = utcDate(page.date);
   const top = area.y + 72;
@@ -250,7 +257,7 @@ const drawWeek = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Planne
     pdf.text(new Intl.DateTimeFormat(spec.locale, { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }).format(date), box.x + 10, box.y + 18);
     setDraw(pdf, palette.line);
     for (let line = 0; line < 3; line += 1) pdf.line(box.x + 10, box.y + 35 + line * 16, box.x + box.w - 10, box.y + 35 + line * 16);
-    linkToPage(pdf, spec.hyperlinks, map.dayPageByDate.get(isoDate(date)), box);
+    linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.dayPageByDate.get(isoDate(date)), box);
   }
   const lastBox = { x: area.x + cellW + gap, y: top + 3 * (cellH + gap), w: cellW, h: cellH };
   roundedBox(pdf, lastBox, palette);
@@ -262,7 +269,7 @@ const drawWeek = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Planne
   for (let line = 0; line < 3; line += 1) pdf.line(lastBox.x + 10, lastBox.y + 35 + line * 16, lastBox.x + lastBox.w - 10, lastBox.y + 35 + line * 16);
 };
 
-const drawDay = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box) => {
+const drawDay = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, palette: PlannerPalette, labels: PlannerLabels, area: Box, linkAnnotations: boolean) => {
   if (!page.date) return;
   const top = area.y + 74;
   const gap = 12;
@@ -300,7 +307,7 @@ const drawDay = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, palette: Planne
     setText(pdf, palette.accentInk);
     pdf.setFontSize(7.5);
     pdf.text(labels.addCalendar, linkBox.x + linkBox.w / 2, linkBox.y + 15, { align: "center" });
-    pdf.link(linkBox.x, linkBox.y, linkBox.w, linkBox.h, { url });
+    if (linkAnnotations) pdf.link(linkBox.x, linkBox.y, linkBox.w, linkBox.h, { url });
   }
 };
 
@@ -338,25 +345,14 @@ const drawModule = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, palette: Pla
   });
 };
 
-const drawNotes = (pdf: Doc, palette: PlannerPalette, labels: PlannerLabels, area: Box) => {
+const drawNotes = (pdf: Doc, palette: PlannerPalette, area: Box) => {
   const top = area.y + 70;
-  setText(pdf, palette.muted);
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(8);
-  pdf.text(labels.notes.toUpperCase(), area.x, area.y + 24);
   setDraw(pdf, palette.line);
   pdf.setLineWidth(0.5);
   for (let y = top; y < area.y + area.h; y += 22) pdf.line(area.x, y, area.x + area.w, y);
 };
 
-export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuildOptions = {}): Promise<PlannerPdfResult> {
-  const spec = normalizePlannerSpec(rawSpec);
-  const map = buildPlannerPageMap(spec);
-  const { widthPt, heightPt } = getPlannerFormat(spec);
-  const palette = PLANNER_PALETTES[spec.theme];
-  const labels = getPlannerLabels(spec.locale);
-  options.onProgress?.({ completed: 0, total: map.pages.length, stage: "mapping" });
-
+const createPlannerDocument = (spec: PlannerSpec, widthPt: number, heightPt: number) => {
   const pdf = new jsPDF({
     orientation: widthPt >= heightPt ? "landscape" : "portrait",
     unit: "pt",
@@ -367,6 +363,74 @@ export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuil
   });
   pdf.setProperties({ title: spec.title, subject: "Interactive planner created with Immaginia", creator: "Immaginia" });
   pdf.viewerPreferences({ DisplayDocTitle: true });
+  return pdf;
+};
+
+const renderPlannerPage = ({
+  pdf,
+  page,
+  pageNumber,
+  spec,
+  map,
+  palette,
+  labels,
+  widthPt,
+  heightPt,
+  linkAnnotations,
+}: {
+  pdf: Doc;
+  page: PlannerPage;
+  pageNumber: number;
+  spec: PlannerSpec;
+  map: PlannerPageMap;
+  palette: PlannerPalette;
+  labels: PlannerLabels;
+  widthPt: number;
+  heightPt: number;
+  linkAnnotations: boolean;
+}) => {
+  drawBackground(pdf, widthPt, heightPt, palette);
+  const margins = pageMargins(spec, pageNumber, map.pages.length, widthPt);
+  const tabRoom = spec.hyperlinks ? Math.min(38, widthPt * 0.065) : 0;
+  const area = {
+    x: margins.left,
+    y: margins.top,
+    w: widthPt - margins.left - margins.right - tabRoom,
+    h: heightPt - margins.top - margins.bottom,
+  };
+
+  if (page.kind !== "cover") {
+    const headerPage = page.kind === "notes"
+      ? { ...page, title: `${labels.notes} ${page.title}` }
+      : page;
+    const subtitle = page.kind === "week" && page.date
+      ? `${labels.week} · ${new Intl.DateTimeFormat(spec.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(utcDate(page.date))}`
+      : undefined;
+    drawHeader(pdf, headerPage, palette, area, subtitle);
+    drawTabs(pdf, spec, map, palette, widthPt, heightPt, linkAnnotations);
+  }
+
+  // Every page starts from an explicit hairline. Individual accents may change
+  // it temporarily, but no layout can inherit a stroke from the previous page.
+  pdf.setLineWidth(0.5);
+  if (page.kind === "cover") drawCover(pdf, page, map, spec, palette, area, linkAnnotations);
+  if (page.kind === "year") drawYear(pdf, map, spec, palette, labels, area, linkAnnotations);
+  if (page.kind === "month") drawMonth(pdf, page, map, spec, palette, labels, area, linkAnnotations);
+  if (page.kind === "week") drawWeek(pdf, page, map, spec, palette, labels, area, linkAnnotations);
+  if (page.kind === "day") drawDay(pdf, page, spec, palette, labels, area, linkAnnotations);
+  if (page.kind === "module") drawModule(pdf, page, spec, palette, labels, area);
+  if (page.kind === "notes") drawNotes(pdf, palette, area);
+};
+
+export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuildOptions = {}): Promise<PlannerPdfResult> {
+  const spec = normalizePlannerSpec(rawSpec);
+  const map = buildPlannerPageMap(spec);
+  const { widthPt, heightPt } = getPlannerFormat(spec);
+  const palette = PLANNER_PALETTES[spec.theme];
+  const labels = getPlannerLabels(spec.locale);
+  options.onProgress?.({ completed: 0, total: map.pages.length, stage: "mapping" });
+
+  const pdf = createPlannerDocument(spec, widthPt, heightPt);
 
   const monthOutlines = new Map<string, ReturnType<typeof pdf.outline.add>>();
   for (let index = 0; index < map.pages.length; index += 1) {
@@ -374,31 +438,7 @@ export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuil
     if (index > 0) pdf.addPage([widthPt, heightPt], widthPt >= heightPt ? "landscape" : "portrait");
     const page = map.pages[index];
     const pageNumber = index + 1;
-    drawBackground(pdf, widthPt, heightPt, palette);
-    const margins = pageMargins(spec, pageNumber, map.pages.length, widthPt);
-    const tabRoom = spec.hyperlinks ? Math.min(38, widthPt * 0.065) : 0;
-    const area = {
-      x: margins.left,
-      y: margins.top,
-      w: widthPt - margins.left - margins.right - tabRoom,
-      h: heightPt - margins.top - margins.bottom,
-    };
-
-    if (page.kind !== "cover") {
-      const subtitle = page.kind === "week" && page.date
-        ? `${labels.week} · ${new Intl.DateTimeFormat(spec.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(utcDate(page.date))}`
-        : undefined;
-      drawHeader(pdf, page, palette, area, subtitle);
-      drawTabs(pdf, spec, map, palette, widthPt, heightPt);
-    }
-
-    if (page.kind === "cover") drawCover(pdf, page, map, spec, palette, area);
-    if (page.kind === "year") drawYear(pdf, map, spec, palette, labels, area);
-    if (page.kind === "month") drawMonth(pdf, page, map, spec, palette, labels, area);
-    if (page.kind === "week") drawWeek(pdf, page, map, spec, palette, labels, area);
-    if (page.kind === "day") drawDay(pdf, page, spec, palette, labels, area);
-    if (page.kind === "module") drawModule(pdf, page, spec, palette, labels, area);
-    if (page.kind === "notes") drawNotes(pdf, palette, labels, area);
+    renderPlannerPage({ pdf, page, pageNumber, spec, map, palette, labels, widthPt, heightPt, linkAnnotations: true });
 
     if (spec.bookmarks) {
       if (page.kind === "year") pdf.outline.add(null, labels.year, { pageNumber });
@@ -416,4 +456,37 @@ export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuil
 
   options.onProgress?.({ completed: map.pages.length, total: map.pages.length, stage: "finalizing" });
   return { buffer: pdf.output("arraybuffer"), pageCount: map.pages.length, widthPt, heightPt };
+}
+
+export async function buildPlannerPreviewPdf(rawSpec: PlannerSpec, requestedPageId: string): Promise<PlannerPreviewPdfResult> {
+  const spec = normalizePlannerSpec(rawSpec);
+  const map = buildPlannerPageMap(spec);
+  const { widthPt, heightPt } = getPlannerFormat(spec);
+  const palette = PLANNER_PALETTES[spec.theme];
+  const labels = getPlannerLabels(spec.locale);
+  const pageNumber = map.pageNumberById.get(requestedPageId) ?? 1;
+  const page = map.pages[pageNumber - 1] ?? map.pages[0];
+  const pdf = createPlannerDocument(spec, widthPt, heightPt);
+
+  renderPlannerPage({
+    pdf,
+    page,
+    pageNumber,
+    spec,
+    map,
+    palette,
+    labels,
+    widthPt,
+    heightPt,
+    linkAnnotations: false,
+  });
+
+  return {
+    buffer: pdf.output("arraybuffer"),
+    pageCount: map.pages.length,
+    pageId: page.id,
+    pageNumber,
+    widthPt,
+    heightPt,
+  };
 }

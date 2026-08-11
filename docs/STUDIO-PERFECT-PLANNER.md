@@ -1,5 +1,40 @@
 # Studio — «Perfect Planner»
 
+> **Aggiornamento 11 agosto 2026 - anteprima navigabile consegnata.** Planner
+> Studio non mostra più una sola copertina ricostruita a mano. La pagina
+> selezionata viene generata in un worker dallo **stesso renderer del PDF
+> esportato** e rasterizzata con il PDF.js già ospitato da Immaginia. Si può
+> sfogliare con frecce, selettore, miniature, tastiera (`←`, `→`, Home, Fine,
+> Pagina su/giù); titolo, tipo, indice e numero totale restano sincronizzati.
+> La selezione sopravvive ai cambi di tema e formato; se una pagina viene
+> rimossa, il ritorno preferisce il mese o lo stesso tipo invece di lasciare un
+> foglio vuoto. Debounce, annullamento delle richieste obsolete e una cache di
+> sei pagine mantengono fluido anche un planner da 500 fogli.
+>
+> L'anteprima ora esiste anche sotto 1024 px: il dialogo diventa a schermo
+> intero con le schede **Configura / Anteprima**, controlli touch da 44 px e
+> nessuno scorrimento orizzontale a 390 px. Il tavolo di lavoro usa i token di
+> Immaginia, mentre il tema scelto colora solo il foglio. Durante questa
+> verifica è stato corretto anche un difetto di stampa: gli spessori dei bordi
+> non ereditano più lo stato della pagina precedente; inoltre la pagina Note
+> non sovrappone più numero e titolo.
+>
+> **Prova di parità:** gennaio 2027, 91 pagine, 379.598 byte. La pagina mensile
+> 3 del PDF completo e la pagina 3 prodotta per l'anteprima, renderizzate da
+> Poppler a 120 dpi, hanno lo **stesso SHA-256**. Copertina, mese, settimana e
+> ultima pagina Note sono state ispezionate come immagini; l'errore della Note
+> è stato trovato così e poi ricontrollato. Verdi: 5 test del motore, percorso
+> browser desktop/mobile, typecheck, lint, build, gate warning e budget.
+>
+> **Confine attuale, senza fingere completezza:** i quattro “stili” sono quattro
+> palette curate sopra **un solo sistema di impaginazione**. Non esistono ancora
+> un costruttore di temi personali (colori, caratteri, ornamenti), famiglie di
+> layout alternative, correzione libera di una singola pagina nel canvas,
+> libreria/marketplace paragonabile a Planify, feste nazionali, pacchetto Etsy
+> o licenza commerciale. L'anteprima è fedele e navigabile, ma resta una
+> superficie di controllo, non un secondo editor. Queste sono evoluzioni vere,
+> non difetti nascosti della V1.
+>
 > **Aggiornamento 8 agosto 2026 - prima versione implementata.** La nota
 > storica più sotto non descrive più lo stato del prodotto. Nell'editor esiste
 > ora **Planner Studio**, caricato solo quando viene aperto. Genera PDF
@@ -26,9 +61,9 @@
 > funzione Perfect Planner… prendere il meglio dai concorrenti e vedere quello
 > che riusciamo a fare*»).
 >
-> ⚠️ **Questo è uno studio, non un lavoro consegnato.** Niente di quello che c'è
-> scritto qui è stato costruito. Le voci di roadmap che ne dovessero nascere le
-> decide Marco.
+> **Nota storica:** dal capitolo 0 in poi resta la fotografia del 7 agosto,
+> precedente all'implementazione. Serve a conservare fonti, misure e decisioni,
+> ma per lo stato corrente prevalgono gli aggiornamenti datati qui sopra.
 >
 > **Metodo**: i numeri di questo documento sono **misurati**, non stimati. Dove
 > ho stimato, c'è scritto «stima». Dove non ho misurato, c'è scritto «non
