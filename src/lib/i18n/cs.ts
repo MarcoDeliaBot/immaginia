@@ -2292,4 +2292,6 @@ export const cs: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB místa pro tvoje projekty",
   "auth.valore.tre": "Všechny šablony a všechna písma, bez vodoznaku při exportu",
   "shapes.library.count.parziale": "prvních {n} z {tot} — kliknutím přidáš",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Vytvořte propojený plánovač pro obrazovku nebo tisk",
 };

@@ -253,6 +253,7 @@ function PreviewBody() {
               search={search}
               onSearch={setSearch}
               lastProject={items[0] ?? null}
+              plannerAttribution="made-with-immaginia"
             />
             <TodoSection progetti={items} onShow={() => {}} />
             <ProjectsView

@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { buildPlannerPdf, buildPlannerPreviewPdf } from "../src/features/planner/planner-pdf";
+import {
+  PLANNER_FREE_POLICY,
+  PLANNER_PAID_POLICY,
+} from "../src/features/planner/planner-render-policy";
 import {
   buildPlannerPageMap,
   defaultPlannerSpec,
@@ -99,4 +104,74 @@ test("planner: l'anteprima usa il renderer reale di una pagina interna", async (
   assert.match(source, /%PDF-/);
   assert.doesNotMatch(source, /\/Subtype \/Link/);
   assert.ok(result.buffer.byteLength > 2_000);
+});
+
+const plannerPageTexts = async (buffer: ArrayBuffer, pages: number[]) => {
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const standardFontDataUrl = fileURLToPath(new URL(
+    "../node_modules/pdfjs-dist/standard_fonts/",
+    import.meta.url,
+  ));
+  const document = await pdfjs.getDocument({
+    data: new Uint8Array(buffer),
+    standardFontDataUrl,
+  }).promise;
+  try {
+    return await Promise.all(pages.map(async (pageNumber) => {
+      const page = await document.getPage(pageNumber);
+      const content = await page.getTextContent();
+      return content.items
+        .map((item) => ("str" in item ? item.str : ""))
+        .join(" ");
+    }));
+  } finally {
+    await document.destroy();
+  }
+};
+
+test("planner: solo Gratis firma prima e ultima pagina, anche nell'anteprima reale", async () => {
+  const spec = normalizePlannerSpec({
+    ...defaultPlannerSpec("it-IT"),
+    title: "Firma Planner",
+    startMonth: "2027-01",
+    includeWeeks: false,
+    includeDays: false,
+    includeTrackers: false,
+    notesPages: 1,
+  });
+  const map = buildPlannerPageMap(spec);
+  const lastPage = map.pages.at(-1);
+  assert.ok(lastPage);
+
+  const free = await buildPlannerPdf(spec, {
+    renderPolicy: PLANNER_FREE_POLICY,
+    yieldEvery: 100,
+  });
+  const [first, middle, last] = await plannerPageTexts(
+    free.buffer,
+    [1, 2, free.pageCount],
+  );
+  assert.match(first, /Made with Immaginia/);
+  assert.doesNotMatch(middle, /Made with Immaginia/);
+  assert.match(last, /Made with Immaginia/);
+
+  const paid = await buildPlannerPdf(spec, {
+    renderPolicy: PLANNER_PAID_POLICY,
+    yieldEvery: 100,
+  });
+  const [paidFirst, paidLast] = await plannerPageTexts(
+    paid.buffer,
+    [1, paid.pageCount],
+  );
+  assert.doesNotMatch(paidFirst, /Made with Immaginia/);
+  assert.doesNotMatch(paidLast, /Made with Immaginia/);
+
+  const preview = await buildPlannerPreviewPdf(
+    spec,
+    lastPage.id,
+    PLANNER_FREE_POLICY,
+  );
+  const [previewText] = await plannerPageTexts(preview.buffer, [1]);
+  assert.match(previewText, /Made with Immaginia/);
+  assert.equal(preview.pageNumber, map.pages.length);
 });

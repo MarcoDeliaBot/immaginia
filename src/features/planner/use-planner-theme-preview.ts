@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { openPdfDocument, pdfPageToDataUrl } from "@/lib/pdf-import";
 
 import { generatePlannerPreviewBatchPdf } from "./planner-client";
+import { plannerPolicyKey, type PlannerRenderPolicy } from "./planner-render-policy";
 import { buildPlannerPageMap, normalizePlannerSpec, type PlannerSpec } from "./planner-spec";
 import type { PlannerCustomStyle } from "./planner-style";
 import type { PlannerStylePreviewState } from "./planner-style-gallery";
@@ -39,7 +40,11 @@ const cacheSet = (key: string, value: string[]) => {
   while (cache.size > MAX_CACHE_ENTRIES) cache.delete(cache.keys().next().value ?? "");
 };
 
-const previewKey = (style: PlannerCustomStyle, spec: PlannerSpec) => JSON.stringify({
+const previewKey = (
+  style: PlannerCustomStyle,
+  spec: PlannerSpec,
+  renderPolicy: PlannerRenderPolicy,
+) => JSON.stringify({
   id: style.id,
   revision: style.revision,
   updatedAt: style.updatedAt,
@@ -49,9 +54,15 @@ const previewKey = (style: PlannerCustomStyle, spec: PlannerSpec) => JSON.string
   startMonth: spec.startMonth,
   locale: spec.locale,
   system: spec.system,
+  renderPolicy: plannerPolicyKey(renderPolicy),
 });
 
-const generatePreview = (key: string, style: PlannerCustomStyle, baseSpec: PlannerSpec) => {
+const generatePreview = (
+  key: string,
+  style: PlannerCustomStyle,
+  baseSpec: PlannerSpec,
+  renderPolicy: PlannerRenderPolicy,
+) => {
   const cached = cache.get(key);
   if (cached) return Promise.resolve(cached);
   const running = inflight.get(key);
@@ -70,7 +81,11 @@ const generatePreview = (key: string, style: PlannerCustomStyle, baseSpec: Plann
       map.pages.find((page) => page.kind === "month"),
       map.pages.find((page) => page.kind === "week") ?? map.pages.find((page) => page.kind === "module"),
     ].filter((page): page is NonNullable<typeof page> => Boolean(page));
-    const result = await generatePlannerPreviewBatchPdf(spec, samples.map((page) => page.id));
+    const result = await generatePlannerPreviewBatchPdf(
+      spec,
+      samples.map((page) => page.id),
+      renderPolicy,
+    );
     const document = await openPdfDocument(result.buffer);
     try {
       const images = await Promise.all(
@@ -90,7 +105,11 @@ const generatePreview = (key: string, style: PlannerCustomStyle, baseSpec: Plann
   return task;
 };
 
-export function usePlannerThemePreview(style: PlannerCustomStyle, spec: PlannerSpec) {
+export function usePlannerThemePreview(
+  style: PlannerCustomStyle,
+  spec: PlannerSpec,
+  renderPolicy: PlannerRenderPolicy,
+) {
   const targetRef = useRef<HTMLElement | null>(null);
   const [nearViewport, setNearViewport] = useState(false);
   const previewSpec = useMemo<PlannerSpec>(() => ({
@@ -106,7 +125,10 @@ export function usePlannerThemePreview(style: PlannerCustomStyle, spec: PlannerS
     bookmarks: false,
     calendarLinks: false,
   }), [spec, style]);
-  const key = useMemo(() => previewKey(style, previewSpec), [previewSpec, style]);
+  const key = useMemo(
+    () => previewKey(style, previewSpec, renderPolicy),
+    [previewSpec, renderPolicy, style],
+  );
   const [urls, setUrls] = useState<string[]>(() => cache.get(key) ?? []);
   const [state, setState] = useState<PlannerStylePreviewState>(() => cache.has(key) ? "ready" : "idle");
 
@@ -142,7 +164,7 @@ export function usePlannerThemePreview(style: PlannerCustomStyle, spec: PlannerS
     if (!nearViewport) return;
     let live = true;
     setState("loading");
-    void generatePreview(key, style, previewSpec).then(
+    void generatePreview(key, style, previewSpec, renderPolicy).then(
       (images) => {
         if (!live) return;
         setUrls(images);
@@ -153,7 +175,7 @@ export function usePlannerThemePreview(style: PlannerCustomStyle, spec: PlannerS
       },
     );
     return () => { live = false; };
-  }, [key, nearViewport, previewSpec, style]);
+  }, [key, nearViewport, previewSpec, renderPolicy, style]);
 
   return { targetRef, urls, state };
 }

@@ -26,8 +26,15 @@ import { useDashboardSearch } from "./dashboard-search";
 import { CockpitHeader } from "./cockpit/cockpit-header";
 import { ProjectsSection } from "./projects-section";
 import type { ProjectItem } from "./projects-view";
+import type { PlannerAttribution } from "@/features/planner/planner-render-policy";
 
-export const DashboardClient = ({ cestino = false }: { cestino?: boolean }) => {
+export const DashboardClient = ({
+  cestino = false,
+  plannerAttribution,
+}: {
+  cestino?: boolean;
+  plannerAttribution: PlannerAttribution;
+}) => {
   // La ricerca ora vive in TESTATA (riferimento approvato): qui si legge, non
   // si possiede. Il provider sta nel layout, sopra entrambi.
   const { search, setSearch } = useDashboardSearch();
@@ -58,6 +65,7 @@ export const DashboardClient = ({ cestino = false }: { cestino?: boolean }) => {
         onSearch={setSearch}
         lastProject={lastProject}
         loadingProjects={status === "pending"}
+        plannerAttribution={plannerAttribution}
       />
       <ProjectsSection search={search} cestino={cestino} />
     </>

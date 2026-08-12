@@ -6,7 +6,6 @@ import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
 import {
   ChevronDown,
-  CalendarDays,
   Cloud,
   CloudOff,
   Download,
@@ -58,10 +57,6 @@ import { Button } from "@/components/ui/button";
 // alzare il tetto per la sesta volta.
 const NewDesignDialog = dynamic(
   () => import("@/components/new-design-dialog").then((m) => m.NewDesignDialog),
-  { ssr: false },
-);
-const PlannerStudioDialog = dynamic(
-  () => import("@/features/planner/planner-studio-dialog").then((m) => m.PlannerStudioDialog),
   { ssr: false },
 );
 import dynamic from "next/dynamic";
@@ -210,7 +205,6 @@ export const Navbar = ({
   // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
   const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
   const [sharing, setSharing] = useState(false);
-  const [plannerOpen, setPlannerOpen] = useState(false);
 
   const copyReviewLink = async () => {
     if (id === "demo") {
@@ -727,15 +721,6 @@ export const Navbar = ({
               )}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setPlannerOpen(true)}
-            className="hidden border-primary/25 bg-primary/[0.04] text-primary hover:bg-primary/[0.09] xl:inline-flex"
-          >
-            <CalendarDays className="mr-2 size-4" />
-            Planner
-          </Button>
           {/* Il modulo di export si carica APRENDO il menu, non cliccando il
               formato (29/7, voce 2g): mentre l'utente legge le sei voci il
               codice arriva, e il clic resta immediato come prima. */}
@@ -757,16 +742,6 @@ export const Navbar = ({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-[21rem] p-1.5">
-              <MenuRow
-                testId="export-planner-studio"
-                icon={CalendarDays}
-                bg="bg-emerald-100"
-                fg="text-emerald-700"
-                title="Planner Studio"
-                description="Digital, print and KDP"
-                onClick={() => setPlannerOpen(true)}
-              />
-              <DropdownMenuSeparator className="my-1" />
               <MenuRow
                 icon={FileImage}
                 bg="bg-blue-100"
@@ -873,13 +848,6 @@ export const Navbar = ({
         <PresenterMode
           images={presenterImages}
           onClose={() => setPresenterImages(null)}
-        />
-      )}
-      {plannerOpen && (
-        <PlannerStudioDialog
-          open={plannerOpen}
-          onOpenChange={setPlannerOpen}
-          suggestedName={name}
         />
       )}
     </nav>

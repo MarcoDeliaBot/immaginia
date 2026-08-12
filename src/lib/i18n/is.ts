@@ -2292,4 +2292,6 @@ export const is: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB pláss fyrir verkefnin þín",
   "auth.valore.tre": "Öll sniðmát og öll letur, án vatnsmerkis við útflutning",
   "shapes.library.count.parziale": "fyrstu {n} af {tot} — smelltu til að bæta við",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Búðu til tengdan skipuleggjanda fyrir skjá eða prentun",
 };

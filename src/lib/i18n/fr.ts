@@ -2289,4 +2289,6 @@ export const fr: Record<TranslationKey, string> = {
   "auth.valore.due": "500 Mo d'espace pour vos projets",
   "auth.valore.tre": "Tous les modèles et polices, sans filigrane à l'export",
   "shapes.library.count.parziale": "les {n} premiers sur {tot} — cliquez pour ajouter",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Créez un agenda lié pour écran ou impression",
 };

@@ -5,7 +5,7 @@
 // fallback SINCRONO di `t()`, quindi non si carica pigramente come gli altri 31.
 // Ogni chiave che vive li' dentro la pagano TUTTE le pagine, editor compreso.
 //
-// Queste 25 chiavi le usa la testata della Dashboard, e l'editor non le mostra mai: valgono
+// Queste 27 chiavi le usa la testata della Dashboard, e l'editor non le mostra mai: valgono
 // **1503 byte** sul pacchetto iniziale.
 //
 // ⚠️ **NESSUNO LE IMPORTA DA `en.ts`, NEMMENO COME TIPO.** Finche' il file che
@@ -43,6 +43,8 @@ export const enCockpit = {
   "cockpit.create.templateHint": "Hundreds ready to make yours",
   "cockpit.create.blank": "Create a blank project",
   "cockpit.create.blankHint": "From scratch, at the size you want",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Build a linked planner for screen or print",
   "cockpit.create.formats": "Or pick a format",
   "cockpit.search.placeholder": "Search your projects, templates and formats…",
 } as const;

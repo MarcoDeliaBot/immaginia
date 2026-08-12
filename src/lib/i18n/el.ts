@@ -2292,4 +2292,6 @@ export const el: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB χώρου για τα έργα σου",
   "auth.valore.tre": "Όλα τα πρότυπα και όλες οι γραμματοσειρές, χωρίς υδατογράφημα στην εξαγωγή",
   "shapes.library.count.parziale": "τα πρώτα {n} από {tot} — κάνε κλικ για προσθήκη",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Δημιούργησε ένα συνδεδεμένο planner για οθόνη ή εκτύπωση",
 };

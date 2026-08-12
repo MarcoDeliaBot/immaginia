@@ -2292,4 +2292,6 @@ export const hu: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB hely a projektjeidnek",
   "auth.valore.tre": "Minden sablon és minden betűtípus, vízjel nélküli exporttal",
   "shapes.library.count.parziale": "az első {n} / {tot} — kattints a hozzáadáshoz",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Készíts összekapcsolt tervezőt képernyőre vagy nyomtatásra",
 };

@@ -2292,4 +2292,6 @@ export const sv: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB utrymme för dina projekt",
   "auth.valore.tre": "Alla mallar och alla typsnitt, utan vattenstämpel vid export",
   "shapes.library.count.parziale": "de första {n} av {tot} — klicka för att lägga till",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Skapa en länkad planer för skärm eller utskrift",
 };

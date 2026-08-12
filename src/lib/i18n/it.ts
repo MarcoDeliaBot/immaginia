@@ -2292,4 +2292,6 @@ export const it: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB di spazio per i tuoi progetti",
   "auth.valore.tre": "Tutti i modelli e tutti i font, senza filigrana sull'esportazione",
   "shapes.library.count.parziale": "primi {n} di {tot} — clic per aggiungere",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Crea un planner navigabile per schermo o stampa",
 };

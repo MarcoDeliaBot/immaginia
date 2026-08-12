@@ -2292,4 +2292,6 @@ export const nl: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB opslag voor je projecten",
   "auth.valore.tre": "Alle sjablonen en lettertypen, zonder watermerk bij export",
   "shapes.library.count.parziale": "eerste {n} van {tot} — klik om toe te voegen",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Maak een gekoppelde planner voor scherm of print",
 };

@@ -20,9 +20,29 @@ const check = (condition, label) => {
 page.on("pageerror", (error) => errors.push(String(error)));
 
 try {
-  await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  const editorPage = await context.newPage();
+  await editorPage.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  await editorPage.getByTestId("navbar-export").waitFor({ state: "visible" });
+  check(
+    await editorPage.getByRole("button", { name: "Planner", exact: true }).count() === 0,
+    "il Planner non occupa piÃ¹ la barra dell'editor",
+  );
+  await editorPage.getByTestId("navbar-export").click();
+  check(
+    await editorPage.getByTestId("export-planner-studio").count() === 0,
+    "il Planner non Ã¨ piÃ¹ nascosto nel menu Esporta",
+  );
+  await editorPage.close();
+
+  await page.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 45_000 });
   await page.evaluate(() => localStorage.removeItem("immaginia.planner.styles.v1"));
-  await page.getByRole("button", { name: "Planner", exact: true }).evaluate((element) => element.click());
+  const plannerLauncher = page.getByTestId("cockpit-path-planner");
+  await plannerLauncher.waitFor({ state: "visible" });
+  check(
+    await plannerLauncher.getAttribute("data-planner-attribution") === "made-with-immaginia",
+    "la Dashboard di prova applica la policy Gratis",
+  );
+  await plannerLauncher.click();
   await page.getByTestId("planner-studio").waitFor({ state: "visible" });
   await page.locator("#planner-start").fill("2027-01");
   const preview = page.getByTestId("planner-preview");
@@ -177,9 +197,8 @@ try {
   const mobile = await context.newPage();
   await mobile.setViewportSize({ width: 390, height: 844 });
   mobile.on("pageerror", (error) => errors.push(`mobile: ${String(error)}`));
-  await mobile.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
-  await mobile.getByTestId("navbar-export").dispatchEvent("pointerdown", { button: 0, ctrlKey: false, pointerType: "mouse" });
-  await mobile.getByTestId("export-planner-studio").evaluate((element) => element.click());
+  await mobile.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  await mobile.getByTestId("cockpit-path-planner").click();
   await mobile.getByTestId("planner-mobile-preview").click();
   check(await mobile.getByTestId("planner-preview").isVisible(), "anteprima disponibile anche su telefono");
   const nextBox = await mobile.getByTestId("planner-preview-next").boundingBox();

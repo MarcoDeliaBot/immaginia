@@ -2292,4 +2292,6 @@ export const et: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB ruumi sinu projektide jaoks",
   "auth.valore.tre": "Kõik mallid ja kõik kirjatüübid, eksportimisel ilma vesimärgita",
   "shapes.library.count.parziale": "esimesed {n} / {tot} — klõpsa lisamiseks",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Loo lingitud plaanija ekraanile või trükiks",
 };

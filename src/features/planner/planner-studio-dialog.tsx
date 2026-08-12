@@ -34,6 +34,10 @@ import { cn } from "@/lib/utils";
 import { generatePlannerPdf } from "./planner-client";
 import { getPlannerCopy } from "./planner-copy";
 import { PlannerPreviewNavigator } from "./planner-preview";
+import type {
+  PlannerAttribution,
+  PlannerRenderPolicy,
+} from "./planner-render-policy";
 import {
   buildPlannerPageMap,
   defaultPlannerSpec,
@@ -57,6 +61,7 @@ import { usePlannerThemePreview } from "./use-planner-theme-preview";
 interface PlannerStudioDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  attribution: PlannerAttribution;
   suggestedName?: string;
 }
 
@@ -200,6 +205,7 @@ function MyThemeCard({
   onWithdraw,
   onDelete,
   previewSpec,
+  renderPolicy,
 }: {
   style: PlannerCustomStyle;
   cloud?: PlannerCloudStyle;
@@ -213,8 +219,9 @@ function MyThemeCard({
   onWithdraw: () => void;
   onDelete: () => void;
   previewSpec: PlannerSpec;
+  renderPolicy: PlannerRenderPolicy;
 }) {
-  const preview = usePlannerThemePreview(style, previewSpec);
+  const preview = usePlannerThemePreview(style, previewSpec, renderPolicy);
   const published = cloud?.published;
   const hasUpdate = !!published && cloud.revision !== published.snapshotRevision;
   const status = hasUpdate
@@ -268,6 +275,7 @@ function CommunityThemeCard({
   italian,
   onCopy,
   previewSpec,
+  renderPolicy,
 }: {
   publication: PlannerStylePublication;
   profile: PlannerProfile;
@@ -275,8 +283,9 @@ function CommunityThemeCard({
   italian: boolean;
   onCopy: () => void;
   previewSpec: PlannerSpec;
+  renderPolicy: PlannerRenderPolicy;
 }) {
-  const preview = usePlannerThemePreview(publication.style, previewSpec);
+  const preview = usePlannerThemePreview(publication.style, previewSpec, renderPolicy);
   const compatible = PLANNER_FAMILIES[publication.style.baseFamily].profiles.includes(profile);
   return (
     <article ref={preview.targetRef} data-testid="planner-community-theme" data-publication-id={publication.id} className="rounded-2xl border border-border/70 bg-background p-3">
@@ -299,7 +308,12 @@ function CommunityThemeCard({
   );
 }
 
-export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: PlannerStudioDialogProps) {
+export function PlannerStudioDialog({
+  open,
+  onOpenChange,
+  attribution,
+  suggestedName,
+}: PlannerStudioDialogProps) {
   const { lang } = useI18n();
   const copy = getPlannerCopy(lang);
   const [step, setStep] = useState(0);
@@ -316,6 +330,10 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
   const [galleryFamily, setGalleryFamily] = useState<PlannerFamily>("studio");
   const abortRef = useRef<AbortController | null>(null);
   const normalized = useMemo(() => normalizePlannerSpec(spec), [spec]);
+  const renderPolicy = useMemo<PlannerRenderPolicy>(
+    () => ({ attribution }),
+    [attribution],
+  );
   const styles = usePlannerStyles(open);
   const myThemes = useMemo(() => {
     const localById = new Map(styles.library.styles.map((item) => [item.id, item]));
@@ -328,7 +346,11 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
       ...styles.library.styles.filter((item) => !cloudIds.has(item.id)).map((style) => ({ style, cloud: undefined })),
     ];
   }, [styles.cloudStyles, styles.library.styles]);
-  const familyPreviews = usePlannerFamilyPreviews(normalized, open && step === 1 && !editingStyle);
+  const familyPreviews = usePlannerFamilyPreviews(
+    normalized,
+    renderPolicy,
+    open && step === 1 && !editingStyle,
+  );
   const map = useMemo(() => buildPlannerPageMap(normalized), [normalized]);
   const format = getPlannerFormat(normalized);
   const warnings = validatePlannerSpec(spec);
@@ -534,7 +556,7 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
     setGenerating(true);
     setProgress(0);
     try {
-      const result = await generatePlannerPdf(normalized, {
+      const result = await generatePlannerPdf(normalized, renderPolicy, {
         signal: controller.signal,
         onProgress: ({ completed, total }) => setProgress(Math.round((completed / Math.max(total, 1)) * 100)),
       });
@@ -569,7 +591,11 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
     <Dialog open={open} onOpenChange={(next) => !generating && onOpenChange(next)}>
       <DialogContent data-testid="planner-studio" className="z-[150] h-[min(860px,100dvh)] max-w-6xl gap-0 overflow-hidden rounded-none p-0 sm:h-[min(860px,92vh)] sm:rounded-lg">
         <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden">
-          <div className="grid min-w-0 grid-cols-2 gap-1 border-b bg-background p-2 pr-12 lg:hidden" aria-label={copy.previewTab}>
+          <div
+            className="grid min-w-0 grid-cols-2 gap-1 border-b bg-background p-2 pr-12 lg:hidden"
+            role="group"
+            aria-label={copy.previewTab}
+          >
             <button
               type="button"
               data-testid="planner-mobile-settings"
@@ -599,7 +625,7 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
               <DialogDescription className="text-[13px]">{copy.description}</DialogDescription>
             </DialogHeader>
 
-            <div className="flex items-center gap-2 border-b px-6 py-3" aria-label="Progress">
+            <div className="flex items-center gap-2 border-b px-6 py-3" role="group" aria-label="Progress">
               {[copy.step1, copy.step2, copy.step3].map((label, index) => (
                 <div key={label} className="flex flex-1 items-center gap-2">
                   <span className={cn("flex size-6 items-center justify-center rounded-full text-xs font-bold", index <= step ? "bg-primary text-white" : "bg-muted text-muted-foreground")}>{index < step ? <Check className="size-3.5" /> : index + 1}</span>
@@ -760,6 +786,7 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
                                 onWithdraw={() => void withdrawTheme(style)}
                                 onDelete={() => void removeSavedTheme(style)}
                                 previewSpec={normalized}
+                                renderPolicy={renderPolicy}
                               />
                             ))}
                           </div>
@@ -789,6 +816,7 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
                                 pending={styles.pendingAction !== null}
                                 onCopy={() => void copyCommunityTheme(publication)}
                                 previewSpec={normalized}
+                                renderPolicy={renderPolicy}
                               />
                             ))}
                           </div>
@@ -880,7 +908,12 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
             </div>
           </div>
           <div className={cn("min-h-0 min-w-0 overflow-hidden flex-col bg-muted/30 p-2 sm:p-4 lg:flex", mobileView === "preview" ? "flex" : "hidden")}>
-            <PlannerPreviewNavigator spec={normalized} map={map} copy={copy} />
+            <PlannerPreviewNavigator
+              spec={normalized}
+              map={map}
+              copy={copy}
+              renderPolicy={renderPolicy}
+            />
           </div>
           </div>
         </div>

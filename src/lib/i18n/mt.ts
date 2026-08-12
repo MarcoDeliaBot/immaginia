@@ -2292,4 +2292,6 @@ export const mt: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB spazju għall-proġetti tiegħek",
   "auth.valore.tre": "It-templates kollha u l-fonts kollha, bla watermark fl-esportazzjoni",
   "shapes.library.count.parziale": "l-ewwel {n} minn {tot} — ikklikkja biex iżżid",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Oħloq planner marbut għall-iskrin jew l-istampar",
 };

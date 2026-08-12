@@ -28,6 +28,7 @@ import {
   spiegaFonte,
 } from "@/features/subscriptions/piani";
 import type { Piano } from "@/features/subscriptions/piani";
+import { plannerAttributionForPlan } from "@/features/planner/planner-render-policy";
 
 const T = (giorni: number) => new Date(Date.UTC(2026, 7, 3) + giorni * 86_400_000);
 const ORA = T(0).getTime();
@@ -44,6 +45,12 @@ describe("i tre piani", () => {
     assert.equal(ePiano("Ultra"), false); // le maiuscole non passano: è un id, non un'etichetta
     assert.equal(ePiano("premium"), false);
     assert.equal(ePiano(null), false);
+  });
+
+  it("solo il piano realmente gratuito riceve la firma nel Planner", () => {
+    assert.equal(plannerAttributionForPlan("gratis"), "made-with-immaginia");
+    assert.equal(plannerAttributionForPlan("pro"), "none");
+    assert.equal(plannerAttributionForPlan("ultra"), "none");
   });
 
   it("il più alto fra due", () => {

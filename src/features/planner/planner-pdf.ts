@@ -15,6 +15,10 @@ import {
   type PlannerLabels,
 } from "./planner-theme";
 import { resolvePlannerStyle, type PlannerResolvedStyle } from "./planner-style";
+import {
+  PLANNER_FREE_POLICY,
+  type PlannerRenderPolicy,
+} from "./planner-render-policy";
 
 export interface PlannerBuildProgress {
   completed: number;
@@ -43,6 +47,7 @@ export interface PlannerBuildOptions {
   onProgress?: (progress: PlannerBuildProgress) => void;
   isCancelled?: () => boolean;
   yieldEvery?: number;
+  renderPolicy?: PlannerRenderPolicy;
 }
 
 type Doc = jsPDF;
@@ -302,6 +307,37 @@ const drawFooter = (
     pdf.text(style.footer === "brand" ? `PLANNER  ·  ${page.kind.toUpperCase()}` : `${page.kind.toUpperCase()}  ·  ${pageNumber}`, box.x, y);
     pdf.text(`${pageNumber} / ${pageCount}`, box.x + box.w, y, { align: "right" });
   }
+};
+
+const drawAttribution = (
+  pdf: Doc,
+  pageNumber: number,
+  pageCount: number,
+  style: PlannerResolvedStyle,
+  area: Box,
+  policy: PlannerRenderPolicy,
+) => {
+  if (
+    policy.attribution !== "made-with-immaginia"
+    || (pageNumber !== 1 && pageNumber !== pageCount)
+  ) return;
+
+  const label = "Made with Immaginia";
+  const { palette } = style;
+  pdf.setLineDashPattern([], 0);
+  pdf.setCharSpace(0);
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(7);
+  const width = Math.max(92, pdf.getTextWidth(label) + 14);
+  const height = 17;
+  const x = area.x + area.w - width;
+  const y = area.y + area.h - height;
+  setFill(pdf, palette.surface);
+  setDraw(pdf, palette.accentSoft);
+  pdf.setLineWidth(0.5);
+  pdf.roundedRect(x, y, width, height, 5, 5, "FD");
+  setText(pdf, palette.ink);
+  pdf.text(label, x + width / 2, y + 11.5, { align: "center" });
 };
 
 const drawCover = (
@@ -770,6 +806,7 @@ const renderPlannerPage = ({
   widthPt,
   heightPt,
   linkAnnotations,
+  renderPolicy,
 }: {
   pdf: Doc;
   page: PlannerPage;
@@ -781,6 +818,7 @@ const renderPlannerPage = ({
   widthPt: number;
   heightPt: number;
   linkAnnotations: boolean;
+  renderPolicy: PlannerRenderPolicy;
 }) => {
   const { palette } = style;
   drawBackground(pdf, widthPt, heightPt, style, spec);
@@ -794,6 +832,16 @@ const renderPlannerPage = ({
     w: widthPt - margins.left - margins.right - tabRoom,
     h: heightPt - margins.top - margins.bottom,
   };
+  const attributionBand = renderPolicy.attribution === "made-with-immaginia"
+    && (pageNumber === 1 || pageNumber === map.pages.length)
+    ? 22
+    : 0;
+  // La firma Gratis non deve coprire righe, tracker o decorazioni. Prima e
+  // ultima pagina le riservano una fascia reale; il footer resta nel margine
+  // esterno e la cornice dell'area sicura continua a descrivere il foglio.
+  const contentArea = attributionBand > 0
+    ? { ...area, h: Math.max(1, area.h - attributionBand) }
+    : area;
 
   if (page.kind !== "cover") {
     const headerPage = page.kind === "notes"
@@ -802,7 +850,7 @@ const renderPlannerPage = ({
     const subtitle = page.kind === "week" && page.date
       ? `${labels.week} · ${new Intl.DateTimeFormat(spec.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(utcDate(page.date))}`
       : undefined;
-    drawHeader(pdf, headerPage, style, area, subtitle);
+    drawHeader(pdf, headerPage, style, contentArea, subtitle);
     drawTabs(pdf, spec, map, page, style, widthPt, heightPt, linkAnnotations);
     drawFooter(pdf, page, pageNumber, map.pages.length, style, area);
   }
@@ -810,13 +858,13 @@ const renderPlannerPage = ({
   // Every page starts from an explicit hairline. Individual accents may change
   // it temporarily, but no layout can inherit a stroke from the previous page.
   pdf.setLineWidth(0.5);
-  if (page.kind === "cover") drawCover(pdf, page, map, spec, style, labels, area, linkAnnotations);
-  if (page.kind === "year") drawYear(pdf, map, spec, style, labels, area, linkAnnotations);
-  if (page.kind === "month") drawMonth(pdf, page, map, spec, style, labels, area, linkAnnotations);
-  if (page.kind === "week") drawWeek(pdf, page, map, spec, style, labels, area, linkAnnotations);
-  if (page.kind === "day") drawDay(pdf, page, spec, style, labels, area, linkAnnotations);
-  if (page.kind === "module") drawModule(pdf, page, spec, style, labels, area);
-  if (page.kind === "notes") drawNotes(pdf, style, area);
+  if (page.kind === "cover") drawCover(pdf, page, map, spec, style, labels, contentArea, linkAnnotations);
+  if (page.kind === "year") drawYear(pdf, map, spec, style, labels, contentArea, linkAnnotations);
+  if (page.kind === "month") drawMonth(pdf, page, map, spec, style, labels, contentArea, linkAnnotations);
+  if (page.kind === "week") drawWeek(pdf, page, map, spec, style, labels, contentArea, linkAnnotations);
+  if (page.kind === "day") drawDay(pdf, page, spec, style, labels, contentArea, linkAnnotations);
+  if (page.kind === "module") drawModule(pdf, page, spec, style, labels, contentArea);
+  if (page.kind === "notes") drawNotes(pdf, style, contentArea);
 
   if (style.showSafeArea && !linkAnnotations) {
     setDraw(pdf, palette.accentAlt);
@@ -832,6 +880,7 @@ const renderPlannerPage = ({
     pdf.rect(4.5, 9, widthPt - 9, heightPt - 18, "S");
     pdf.setLineDashPattern([], 0);
   }
+  drawAttribution(pdf, pageNumber, map.pages.length, style, area, renderPolicy);
 };
 
 export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuildOptions = {}): Promise<PlannerPdfResult> {
@@ -850,7 +899,19 @@ export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuil
     if (index > 0) pdf.addPage([widthPt, heightPt], widthPt >= heightPt ? "landscape" : "portrait");
     const page = map.pages[index];
     const pageNumber = index + 1;
-    renderPlannerPage({ pdf, page, pageNumber, spec, map, style, labels, widthPt, heightPt, linkAnnotations: true });
+    renderPlannerPage({
+      pdf,
+      page,
+      pageNumber,
+      spec,
+      map,
+      style,
+      labels,
+      widthPt,
+      heightPt,
+      linkAnnotations: true,
+      renderPolicy: options.renderPolicy ?? PLANNER_FREE_POLICY,
+    });
 
     if (spec.bookmarks) {
       if (page.kind === "year") pdf.outline.add(null, labels.year, { pageNumber });
@@ -870,7 +931,11 @@ export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuil
   return { buffer: pdf.output("arraybuffer"), pageCount: map.pages.length, widthPt, heightPt };
 }
 
-export async function buildPlannerPreviewPdf(rawSpec: PlannerSpec, requestedPageId: string): Promise<PlannerPreviewPdfResult> {
+export async function buildPlannerPreviewPdf(
+  rawSpec: PlannerSpec,
+  requestedPageId: string,
+  renderPolicy: PlannerRenderPolicy = PLANNER_FREE_POLICY,
+): Promise<PlannerPreviewPdfResult> {
   const spec = normalizePlannerSpec(rawSpec);
   const map = buildPlannerPageMap(spec);
   const { widthPt, heightPt } = getPlannerFormat(spec);
@@ -891,6 +956,7 @@ export async function buildPlannerPreviewPdf(rawSpec: PlannerSpec, requestedPage
     widthPt,
     heightPt,
     linkAnnotations: false,
+    renderPolicy,
   });
 
   return {
@@ -906,6 +972,7 @@ export async function buildPlannerPreviewPdf(rawSpec: PlannerSpec, requestedPage
 export async function buildPlannerPreviewBatchPdf(
   rawSpec: PlannerSpec,
   requestedPageIds: string[],
+  renderPolicy: PlannerRenderPolicy = PLANNER_FREE_POLICY,
 ): Promise<PlannerPreviewBatchPdfResult> {
   const spec = normalizePlannerSpec(rawSpec);
   const map = buildPlannerPageMap(spec);
@@ -920,7 +987,19 @@ export async function buildPlannerPreviewBatchPdf(
   const pdf = createPlannerDocument(spec, widthPt, heightPt);
   pages.forEach(({ page, pageNumber }, index) => {
     if (index > 0) pdf.addPage([widthPt, heightPt], widthPt >= heightPt ? "landscape" : "portrait");
-    renderPlannerPage({ pdf, page, pageNumber, spec, map, style, labels, widthPt, heightPt, linkAnnotations: false });
+    renderPlannerPage({
+      pdf,
+      page,
+      pageNumber,
+      spec,
+      map,
+      style,
+      labels,
+      widthPt,
+      heightPt,
+      linkAnnotations: false,
+      renderPolicy,
+    });
   });
   return {
     buffer: pdf.output("arraybuffer"),

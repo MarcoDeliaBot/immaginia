@@ -1,6 +1,8 @@
 import { protectServer } from "@/features/auth/utils";
+import { plannerAttributionForPlan } from "@/features/planner/planner-render-policy";
 
 import { LatePaymentBanner } from "@/features/subscriptions/components/late-payment-banner";
+import { pianoDi } from "@/lib/server/abbonamento";
 
 import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
@@ -18,7 +20,9 @@ export default async function Home({
 }: {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await protectServer();
+  const session = await protectServer();
+  const piano = await pianoDi(session.user.id, session.user.email);
+  const plannerAttribution = plannerAttributionForPlan(piano.pagante);
   const cestino = ((await searchParams) ?? {}).cestino !== undefined;
 
   return (
@@ -36,7 +40,10 @@ export default async function Home({
           cosa piu' urgente che possa esserci su questa pagina, e ha tre giorni
           di tempo. Sotto il Cockpit non lo vedrebbe nessuno. */}
       <LatePaymentBanner />
-      <DashboardClient cestino={cestino} />
+      <DashboardClient
+        cestino={cestino}
+        plannerAttribution={plannerAttribution}
+      />
       <TemplatesSection />
       {/* Riga finale del riferimento: Quest e Controllo qualità affiancati. */}
       <DashboardFooterRow />

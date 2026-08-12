@@ -1,5 +1,30 @@
 # Studio — «Perfect Planner»
 
+> **Aggiornamento 12 agosto 2026 — ingresso dalla Dashboard, firma Gratis e
+> percorso prodotto.** Planner Studio non è più un comando dell'editor: è uno
+> dei quattro percorsi di creazione del Creative Cockpit nella Dashboard e si
+> apre senza generare un falso progetto quadrato. Il motore e il sistema dei
+> temi restano la base completata della voce 86; le evoluzioni sono ora dieci
+> voci autonome della roadmap (119–128), nell'ordine concordato con Marco.
+>
+> Il PDF del piano **Gratis** porta «Made with Immaginia» soltanto sulla prima
+> e sull'ultima pagina, dentro l'area sicura. L'anteprima usa la stessa regola
+> e lo stesso renderer del PDF, quindi non promette un risultato diverso.
+> Pro e Ultra non mostrano la firma. Durante la beta si guarda il piano
+> realmente pagato, non l'accesso Ultra temporaneo: un account Gratis in beta
+> resta correttamente Gratis. La regola di piano non entra nella specifica del
+> Planner né nello snapshot di un tema, perciò un file salvato non può
+> conservare per errore un diritto commerciale o un'esenzione dal marchio.
+>
+> **Scelta di prodotto:** oggi non esistono «temi premium» del Planner e le
+> dieci famiglie già consegnate non vengono tolte retroattivamente al Gratis.
+> Gratis deve poter creare un risultato bello e utile; Pro aggiungerà
+> continuità, personalizzazione e strumenti professionali; Ultra aggiungerà
+> strumenti per pubblicare e vendere, soltanto quando licenze e preflight
+> saranno reali. L'eventuale prodotto Planner autonomo con funzioni da seller
+> condividerà motore, renderer, formato dei dati, temi e Community: non sarà un
+> fork tecnico destinato a divergere.
+
 > **Aggiornamento 12 agosto 2026 — libreria temi privata e Community.** Il
 > tema ufficiale **Studio Immaginia** resta sempre presente, protetto e
 > duplicabile. La libreria distingue ora Tema ufficiale, Temi Immaginia,
@@ -16,7 +41,8 @@
 > identificatore**: nessuno può modificare l'originale dell'autore. Ogni
 > Planner conserva inoltre lo snapshot completo del tema in uso, quindi
 > rinominare, aggiornare, ritirare o eliminare una voce della libreria non
-> altera i PDF configurati in precedenza. Il server applica proprietà dalla
+> altera la specifica corrente incorporata nel PDF. Salvare, riaprire e
+> correggere l'intero Planner resta una voce autonoma della roadmap. Il server applica proprietà dalla
 > sessione, revisioni anti-sovrascrittura, limite di 24 temi e 256 KiB, e
 > separa le righe private dagli snapshot pubblici. Il tema Classico originale
 > conserva le quattro palette storiche e la geometria della copertina, senza
@@ -42,11 +68,11 @@
 >
 > La galleria mostra per ogni famiglia **tre pagine PDF vere** (copertina e
 > pagine interne), generate in batch dal worker. Anche le miniature del
-> navigatore sono raster reali, non icone dimostrative. «Crea il mio stile»
+> navigatore sono raster reali, non icone dimostrative. «Crea il mio tema»
 > modifica in tempo reale colori, Helvetica/Times/Courier, scale tipografiche,
 > copertina, fondi e decorazioni vettoriali, bordi e angoli, spessori, margini,
 > ritmo, header/footer, linguette, impaginazioni interne, area sicura e
-> abbondanza. Gli stili personali possono essere nominati, salvati, riaperti,
+> abbondanza. I temi personali possono essere nominati, salvati, riaperti,
 > duplicati ed eliminati e si riutilizzano in altri Planner nello stesso
 > browser. L'aggiornamento successivo dello stesso giorno aggiunge la libreria
 > account e la pubblicazione volontaria in Community, mantenendo il browser
@@ -57,8 +83,9 @@
 > settimana e note) rasterizzati da Poppler a 144 dpi hanno dato **zero pixel
 > e zero canali differenti**. Il profilo compatto espone 91 pagine; quello
 > giornaliero 456 ed esporta tutte le 456 pagine in circa 1,16 s, 2.118.136
-> byte, con link e segnalibri. Verdi: 22 test Planner/libreria, 27 controlli
-> browser desktop/mobile, accessibilità senza violazioni gravi, typecheck,
+> byte, con link e segnalibri. Le prove correnti coprono motore, temi,
+> account/Community, 91/456 pagine e il percorso browser desktop/mobile,
+> accessibilità senza violazioni gravi, typecheck,
 > lint, build e budget di qualità.
 >
 > **Limiti reali al momento di quella consegna:** l'Atelier combina strutture curate, ma non è ancora un

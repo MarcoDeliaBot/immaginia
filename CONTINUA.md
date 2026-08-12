@@ -24,6 +24,42 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (quinto blocco) - il Planner entra dalla Dashboard e il Gratis firma solo due pagine
+
+Marco ha chiesto di non trattare più il Planner come un accessorio dell'editor:
+il suo ingresso principale è ora nel Creative Cockpit della **Dashboard**, fra
+i percorsi di creazione. Aprirlo non crea un progetto 1080 × 1080 e il codice
+resta caricato soltanto quando serve. Il vecchio pulsante e la voce nel menu
+Esporta dell'editor sono stati rimossi: un Planner autonomo non deve fingere di
+esportare il disegno aperto.
+
+La voce **86** non è stata riaperta né cancellata. È stata rinominata **«Motore
+Planner e sistema temi — completato»**: dice con precisione che sono finiti il
+renderer, l'anteprima PDF reale, la navigazione e il sistema dei temi, non tutte
+le possibili evoluzioni del prodotto. La prima evoluzione, voce **118**, chiude
+questa consegna. Le voci **119–128** raccolgono in ordine: pubblicazione della
+versione account/Community e migrazione Admin; salvataggio/riapertura/correzione
+del Planner; font Unicode e preflight KDP; prove automatiche PDF/456
+pagine/Community autenticata; paese, settimana, festività e durata; compositore
+di moduli; Community ricercabile e moderata; import/export dei temi e
+riconciliazione offline; catalogo coordinato; pagina viva, QR, pacchetto Etsy,
+AI e licenza commerciale.
+
+La regola commerciale consegnata adesso è piccola e verificabile: il piano
+**Gratis** stampa «Made with Immaginia» soltanto sulla prima e sull'ultima
+pagina, dentro l'area sicura; Pro e Ultra no. Anteprima, PDF completo e worker
+ricevono la stessa politica di rendering, distinta dalla specifica e dallo
+snapshot del tema. Per non far sparire la firma durante la beta aperta si usa
+il piano realmente pagato (`pagante`), non l'accesso temporaneo alle funzioni.
+
+Non esistono oggi temi premium nel Planner e non vengono sottratte al Gratis le
+dieci famiglie già consegnate. La scelta proposta è: **Gratis crea davvero;
+Pro personalizza, conserva e lavora meglio; Ultra pubblica e vende
+professionalmente**. Il futuro prodotto Planner autonomo potrà aggiungere
+catalogo commerciale, produzione in serie, clienti e marketplace, ma deve
+condividere motore, renderer, formato dei dati, temi e Community con Immaginia:
+nessun fork tecnico che diventi incompatibile.
+
 ## 12 agosto 2026 (quarto blocco) - che cosa resta davvero delle immagini generate
 
 Marco ha chiesto: «Le immagini create rimangono in memoria da qualche parte?

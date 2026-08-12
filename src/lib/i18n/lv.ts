@@ -2292,4 +2292,6 @@ export const lv: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB vietas taviem projektiem",
   "auth.valore.tre": "Visas veidnes un visi fonti, bez ūdenszīmes eksportējot",
   "shapes.library.count.parziale": "pirmās {n} no {tot} — noklikšķini, lai pievienotu",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Izveido saistītu plānotāju ekrānam vai drukai",
 };

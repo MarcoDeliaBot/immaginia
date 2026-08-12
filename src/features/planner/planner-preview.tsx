@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 
 import { generatePlannerPreviewBatchPdf, generatePlannerPreviewPdf } from "./planner-client";
 import type { PlannerCopy } from "./planner-copy";
+import { plannerPolicyKey, type PlannerRenderPolicy } from "./planner-render-policy";
 import {
   getPlannerFormat,
   type PlannerPage,
@@ -75,7 +76,17 @@ const bestFallback = (previous: PlannerPage | undefined, pages: PlannerPage[]) =
 
 type PreviewState = "updating" | "ready" | "error";
 
-export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec; map: PlannerPageMap; copy: PlannerCopy }) {
+export function PlannerPreviewNavigator({
+  spec,
+  map,
+  copy,
+  renderPolicy,
+}: {
+  spec: PlannerSpec;
+  map: PlannerPageMap;
+  copy: PlannerCopy;
+  renderPolicy: PlannerRenderPolicy;
+}) {
   const [activeId, setActiveId] = useState("cover");
   const [previewState, setPreviewState] = useState<PreviewState>("updating");
   const [rendered, setRendered] = useState<{ key: string; pageId: string; dataUrl: string } | null>(null);
@@ -88,7 +99,8 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
   const cacheRef = useRef(new Map<string, string>());
   const thumbCacheRef = useRef(new Map<string, string>());
   const [, setThumbVersion] = useState(0);
-  const specKey = useMemo(() => JSON.stringify(spec), [spec]);
+  const policyKey = plannerPolicyKey(renderPolicy);
+  const specKey = useMemo(() => `${JSON.stringify(spec)}:${policyKey}`, [policyKey, spec]);
   const renderKey = `${specKey}:${currentPage.id}`;
   const thumbnails = useMemo(() => previewWindow(pages, currentIndex), [pages, currentIndex]);
   const format = getPlannerFormat(spec);
@@ -121,7 +133,12 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
     const timer = window.setTimeout(async () => {
       let document: Awaited<ReturnType<typeof openPdfDocument>> | null = null;
       try {
-        const result = await generatePlannerPreviewPdf(spec, currentPage.id, { signal: controller.signal });
+        const result = await generatePlannerPreviewPdf(
+          spec,
+          currentPage.id,
+          renderPolicy,
+          { signal: controller.signal },
+        );
         document = await openPdfDocument(result.buffer);
         const dataUrl = await pdfPageToDataUrl(document, 1, 1800);
         if (controller.signal.aborted || requestRef.current !== requestId) return;
@@ -147,7 +164,7 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [currentPage.id, renderKey, spec]);
+  }, [currentPage.id, renderKey, renderPolicy, spec]);
 
   useEffect(() => {
     const missing = thumbnails.filter(({ page }) => !thumbCacheRef.current.has(`${specKey}:${page.id}`));
@@ -156,7 +173,12 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
     const timer = window.setTimeout(async () => {
       let document: Awaited<ReturnType<typeof openPdfDocument>> | null = null;
       try {
-        const result = await generatePlannerPreviewBatchPdf(spec, missing.map(({ page }) => page.id), { signal: controller.signal });
+        const result = await generatePlannerPreviewBatchPdf(
+          spec,
+          missing.map(({ page }) => page.id),
+          renderPolicy,
+          { signal: controller.signal },
+        );
         document = await openPdfDocument(result.buffer);
         for (let index = 0; index < result.pageIds.length; index += 1) {
           const dataUrl = await pdfPageToDataUrl(document, index + 1, 320);
@@ -179,7 +201,7 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [spec, specKey, thumbnails]);
+  }, [renderPolicy, spec, specKey, thumbnails]);
 
   const goTo = (index: number) => {
     const next = pages[Math.min(Math.max(index, 0), pages.length - 1)];
@@ -327,7 +349,12 @@ export function PlannerPreviewNavigator({ spec, map, copy }: { spec: PlannerSpec
           <p className="truncate text-[13px] font-semibold text-muted-foreground">{copy.previewHint}</p>
           <span className="shrink-0 rounded-full bg-white/75 px-2.5 py-1 text-[12px] font-bold text-muted-foreground shadow-sm">{format.label}</span>
         </div>
-        <div data-testid="planner-preview-thumbnails" className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1" aria-label={copy.previewPages}>
+        <div
+          data-testid="planner-preview-thumbnails"
+          className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1"
+          role="group"
+          aria-label={copy.previewPages}
+        >
           {thumbnails.map(({ page, index }) => {
             const active = page.id === currentPage.id;
             const thumbUrl = thumbCacheRef.current.get(`${specKey}:${page.id}`);

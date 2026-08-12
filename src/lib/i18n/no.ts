@@ -2292,4 +2292,6 @@ export const no: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB plass til prosjektene dine",
   "auth.valore.tre": "Alle maler og alle skrifter, uten vannmerke ved eksport",
   "shapes.library.count.parziale": "de første {n} av {tot} — klikk for å legge til",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Lag en lenket planlegger for skjerm eller utskrift",
 };

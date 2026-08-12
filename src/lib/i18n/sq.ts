@@ -2289,4 +2289,6 @@ export const sq: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB hapësirë për projektet e tua",
   "auth.valore.tre": "Të gjitha shabllonet dhe të gjitha shkronjat, pa vulë uji në eksport",
   "shapes.library.count.parziale": "{n} të parat nga {tot} — kliko për të shtuar",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Krijo një planifikues të lidhur për ekran ose printim",
 };

@@ -2292,4 +2292,6 @@ export const pl: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB miejsca na twoje projekty",
   "auth.valore.tre": "Wszystkie szablony i wszystkie czcionki, bez znaku wodnego przy eksporcie",
   "shapes.library.count.parziale": "pierwsze {n} z {tot} — kliknij, aby dodać",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Utwórz połączony planer na ekran lub do druku",
 };

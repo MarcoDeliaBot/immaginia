@@ -2292,4 +2292,6 @@ export const ga: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB spáis do do thionscadail",
   "auth.valore.tre": "Gach teimpléad agus gach cló, gan comhartha uisce ar an easpórtáil",
   "shapes.library.count.parziale": "an chéad {n} as {tot} — cliceáil chun cur leis",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Cruthaigh pleanálaí nasctha don scáileán nó don chló",
 };

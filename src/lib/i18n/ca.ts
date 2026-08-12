@@ -2292,4 +2292,6 @@ export const ca: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB d'espai per als teus projectes",
   "auth.valore.tre": "Totes les plantilles i totes les lletres, sense marca d'aigua en exportar",
   "shapes.library.count.parziale": "els primers {n} de {tot} — fes clic per afegir",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Crea un planificador enllaçat per a pantalla o impressió",
 };

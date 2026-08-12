@@ -4467,6 +4467,18 @@ const CODA_CANONICA = [
   // 12/8: richiesta diretta di Marco. Prima si espongono nell'Admin i file
   // conservati davvero; l'eventuale conservazione di tutti richiede privacy e costi.
   { voce: 117, nome: "l Admin vede immagini generate e prompt", stato: "Il pannello Admin vede le immagini generate e il loro prompt", pubblica: null },
+  // 12/8: evoluzioni autonome del Planner. La voce 118 e' gia' chiusa nello
+  // stesso intervento (Dashboard + firma Gratis), quindi non vive nella coda.
+  { voce: 119, nome: "pubblicare Planner account e Community", stato: "Pubblicare la versione account/Community e applicare la migrazione Admin", pubblica: null },
+  { voce: 120, nome: "salvare riaprire e correggere un Planner", stato: "Salva, riapri e correggi un Planner", pubblica: null },
+  { voce: 121, nome: "font Unicode e preflight KDP", stato: "Font Unicode incorporati e preflight KDP", pubblica: null },
+  { voce: 122, nome: "test automatici Planner lunghi e Community", stato: "Test automatici PDF, 456 pagine e Community autenticata", pubblica: null },
+  { voce: 123, nome: "paese settimana festivita e durata", stato: "Paese, primo giorno della settimana, festività e durata", pubblica: null },
+  { voce: 124, nome: "compositore moduli e pagine", stato: "Compositore di moduli e pagine", pubblica: null },
+  { voce: 125, nome: "Community Planner ricercabile e moderata", stato: "Community con ricerca, autori e moderazione", pubblica: null },
+  { voce: 126, nome: "temi import export e offline", stato: "Import/export temi e riconciliazione offline", pubblica: null },
+  { voce: 127, nome: "catalogo Planner e carta", stato: "Catalogo di planner, tracker, pattern e carta stampabile", pubblica: null },
+  { voce: 128, nome: "Planner professionale e prodotto futuro", stato: "Pagina viva, QR, pacchetto Etsy, AI e licenza commerciale", pubblica: null },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.

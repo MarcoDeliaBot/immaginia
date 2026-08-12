@@ -2292,4 +2292,6 @@ export const da: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB plads til dine projekter",
   "auth.valore.tre": "Alle skabeloner og alle skrifttyper, uden vandmærke ved eksport",
   "shapes.library.count.parziale": "de første {n} af {tot} — klik for at tilføje",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Lav en sammenkædet planner til skærm eller print",
 };

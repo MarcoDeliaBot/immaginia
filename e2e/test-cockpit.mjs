@@ -122,15 +122,25 @@ try {
     "le azioni secondarie chieste ci sono: Anteprima, Duplica, Pubblica",
   );
 
-  // ── 2. I tre percorsi ────────────────────────────────────────────────────
-  console.log("\n── i tre percorsi di creazione");
+  // ── 2. I quattro percorsi ────────────────────────────────────────────────
+  console.log("\n── i quattro percorsi di creazione");
   await pg.waitForSelector('[data-testid="cockpit-create"]', { timeout: 20_000 });
-  for (const path of ["ai", "template", "blank"]) {
+  for (const path of ["ai", "template", "blank", "planner"]) {
     check(
       (await pg.locator(`[data-testid="cockpit-path-${path}"]`).count()) === 1,
       `il percorso «${path}» è offerto prima dei formati`,
     );
   }
+  const projectsBeforePlanner = await pg.locator('[data-testid="project-card"]').count();
+  await pg.click('[data-testid="cockpit-path-planner"]');
+  await pg.waitForSelector('[data-testid="planner-studio"]', { timeout: 30_000 });
+  check(true, "Planner Studio si apre direttamente dalla Dashboard");
+  await pg.keyboard.press("Escape");
+  await pg.locator('[data-testid="planner-studio"]').waitFor({ state: "hidden" });
+  check(
+    await pg.locator('[data-testid="project-card"]').count() === projectsBeforePlanner,
+    "aprire il Planner non crea un falso progetto quadrato",
+  );
   // I formati NON sono spariti: per chi torna sono la strada più rapida.
   check(
     (await pg.locator('[data-testid="dash-presets"] button').count()) >= 6,

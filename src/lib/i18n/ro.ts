@@ -2292,4 +2292,6 @@ export const ro: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB de spațiu pentru proiectele tale",
   "auth.valore.tre": "Toate șabloanele și toate fonturile, fără filigran la export",
   "shapes.library.count.parziale": "primele {n} din {tot} — dă clic pentru a adăuga",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Creează un planner conectat pentru ecran sau tipar",
 };

@@ -2292,4 +2292,6 @@ export const eu: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB toki zure proiektuentzat",
   "auth.valore.tre": "Txantiloi guztiak eta letra-tipo guztiak, esportatzean ur-markarik gabe",
   "shapes.library.count.parziale": "lehen {n} / {tot} — egin klik gehitzeko",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Sortu estekatutako planner bat pantailarako edo inprimatzeko",
 };

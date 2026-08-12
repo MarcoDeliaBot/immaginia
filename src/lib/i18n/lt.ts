@@ -2292,4 +2292,6 @@ export const lt: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB vietos tavo projektams",
   "auth.valore.tre": "Visi šablonai ir visi šriftai, be vandens ženklo eksportuojant",
   "shapes.library.count.parziale": "pirmi {n} iš {tot} — spustelėk, kad pridėtum",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Kurkite susietą planuoklį ekranui arba spaudai",
 };

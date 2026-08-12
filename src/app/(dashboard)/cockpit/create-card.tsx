@@ -10,13 +10,16 @@
 //
 // Prima la dashboard offriva **solo** la seconda metà di quella frase: sei
 // icone di formato. Chi non sapeva ancora *come* cominciare doveva scegliere
-// una misura in pixel per scoprirlo. Adesso i tre percorsi vengono prima, e i
+// una misura in pixel per scoprirlo. Adesso i quattro percorsi vengono prima, e i
 // formati restano sotto per chi sa già cosa vuole — non spariscono, perché per
 // chi torna sono la strada più rapida.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import {
+  CalendarDays,
   Clapperboard,
   FileText,
   FilePlus2,
@@ -31,6 +34,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import type { PlannerAttribution } from "@/features/planner/planner-render-policy";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { enCockpit } from "@/lib/i18n/en-cockpit";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
@@ -40,6 +44,13 @@ import { registraDizionarioExtra } from "@/lib/i18n/extra";
 // un caricamento pigro farebbe comparire le chiavi grezze per un istante.
 registraDizionarioExtra(enCockpit);
 
+const PlannerStudioDialog = dynamic(
+  () =>
+    import("@/features/planner/planner-studio-dialog").then(
+      (module) => module.PlannerStudioDialog,
+    ),
+  { ssr: false },
+);
 
 export interface Preset {
   key: TranslationKey;
@@ -86,6 +97,7 @@ interface CreateCardProps {
    * introdurre altrove.
    */
   onPickSocial?: () => void;
+  plannerAttribution: PlannerAttribution;
 }
 
 /** Il formato che apre il menu delle reti invece di creare direttamente. */
@@ -110,9 +122,16 @@ const PATHS = [
   },
 ] as const;
 
-export const CreateCard = ({ onCreate, onCreateBlank, creating, onPickSocial }: CreateCardProps) => {
+export const CreateCard = ({
+  onCreate,
+  onCreateBlank,
+  creating,
+  onPickSocial,
+  plannerAttribution,
+}: CreateCardProps) => {
   const { t } = useI18n();
   const router = useRouter();
+  const [plannerOpen, setPlannerOpen] = useState(false);
 
   return (
     <section
@@ -124,7 +143,10 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating, onPickSocial }: 
       </h2>
       <p className="mt-0.5 text-[13.5px] text-slate-600">{t("cockpit.create.subtitle")}</p>
 
-      {/* TRE CARD AFFIANCATE (27/7, riferimento approvato). Erano impilate una
+      {/* QUATTRO PERCORSI IN UNA GRIGLIA (12/8). I tre originali erano
+          affiancati; Planner Studio si aggiunge senza comprimere i testi:
+          due colonne alle larghezze intermedie, quattro solo sui monitor larghi.
+          Erano impilate una
           per riga: sembrava una scelta ragionevole — «in tre colonne strette il
           testo d'aiuto diventa micro-testo» — ed era sbagliata per una ragione
           che si vede solo guardando la pagina intera. Impilate, questa scheda
@@ -133,7 +155,10 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating, onPickSocial }: 
           lasciando **duecento pixel di viola vuoto** sotto i pulsanti.
           Affiancate, le due colonne finiscono insieme. Il testo d'aiuto ci sta
           perché va a capo: resta a 13,5px, sopra la soglia. */}
-      <div className="mt-4 grid gap-3 sm:grid-cols-3" data-testid="cockpit-paths">
+      <div
+        className="mt-4 grid gap-3 sm:grid-cols-2 2xl:grid-cols-4"
+        data-testid="cockpit-paths"
+      >
         {PATHS.map((path) => (
           <button
             key={path.id}
@@ -177,6 +202,27 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating, onPickSocial }: 
             </span>
             <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
               {t("cockpit.create.blankHint")}
+            </span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-testid="cockpit-path-planner"
+          data-planner-attribution={plannerAttribution}
+          aria-haspopup="dialog"
+          onClick={() => setPlannerOpen(true)}
+          className="group flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-emerald-200 bg-[linear-gradient(145deg,#ffffff_0%,#f0fdf7_100%)] p-4 text-left transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_12px_30px_rgba(16,185,129,.12)] motion-reduce:transform-none"
+        >
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-emerald-100 text-emerald-700 transition group-hover:scale-105 motion-reduce:transform-none">
+            <CalendarDays className="size-5" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[14.5px] font-bold leading-tight text-slate-900">
+              {t("cockpit.create.planner")}
+            </span>
+            <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
+              {t("cockpit.create.plannerHint")}
             </span>
           </span>
         </button>
@@ -233,6 +279,13 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating, onPickSocial }: 
           </span>
         </button>
       </div>
+      {plannerOpen ? (
+        <PlannerStudioDialog
+          open={plannerOpen}
+          onOpenChange={setPlannerOpen}
+          attribution={plannerAttribution}
+        />
+      ) : null}
     </section>
   );
 };

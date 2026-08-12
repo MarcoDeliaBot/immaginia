@@ -1,6 +1,8 @@
 import { protectServer } from "@/features/auth/utils";
+import { plannerAttributionForPlan } from "@/features/planner/planner-render-policy";
 
 import { LatePaymentBanner } from "@/features/subscriptions/components/late-payment-banner";
+import { pianoDi } from "@/lib/server/abbonamento";
 
 import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
@@ -36,12 +38,14 @@ import { DashboardFooterRow } from "../dashboard-footer-row";
 // `dashboard/page.tsx`, che passa la stessa prop.
 // ─────────────────────────────────────────────────────────────────────────────
 export default async function CestinoPage() {
-  await protectServer();
+  const session = await protectServer();
+  const piano = await pianoDi(session.user.id, session.user.email);
+  const plannerAttribution = plannerAttributionForPlan(piano.pagante);
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col space-y-7 pb-12 lg:space-y-8">
       <LatePaymentBanner />
-      <DashboardClient cestino />
+      <DashboardClient cestino plannerAttribution={plannerAttribution} />
       <TemplatesSection />
       <DashboardFooterRow />
     </div>

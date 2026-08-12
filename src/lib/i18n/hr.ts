@@ -2292,4 +2292,6 @@ export const hr: Record<TranslationKey, string> = {
   "auth.valore.due": "500 MB prostora za tvoje projekte",
   "auth.valore.tre": "Svi predlošci i svi fontovi, bez vodenog žiga pri izvozu",
   "shapes.library.count.parziale": "prvih {n} od {tot} — klikni za dodavanje",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Izradite povezani planer za zaslon ili ispis",
 };

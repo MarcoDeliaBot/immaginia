@@ -37,6 +37,7 @@ import { usePublishDesign } from "@/features/projects/api/use-publish-design";
 import { searchFormats, type DesignFormat } from "@/features/projects/formats";
 import { useI18n } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
+import type { PlannerAttribution } from "@/features/planner/planner-render-policy";
 
 import type { ProjectItem } from "../projects-view";
 import { CreateCard, type Preset } from "./create-card";
@@ -66,6 +67,7 @@ interface CockpitHeaderProps {
   /** Il progetto più recente, o `null` se non ce n'è ancora nessuno. */
   lastProject: ProjectItem | null;
   loadingProjects?: boolean;
+  plannerAttribution: PlannerAttribution;
 }
 
 /** Il nome di battesimo: «Buon pomeriggio, Marco», non «Marco D'Elia». */
@@ -82,6 +84,7 @@ export const CockpitHeader = ({
   onSearch,
   lastProject,
   loadingProjects,
+  plannerAttribution,
 }: CockpitHeaderProps) => {
   const { t } = useI18n();
   const router = useRouter();
@@ -211,6 +214,7 @@ export const CockpitHeader = ({
           onCreateBlank={onCreateBlank}
           creating={creating}
           onPickSocial={() => setSocialAperto(true)}
+          plannerAttribution={plannerAttribution}
         />
         <SocialPicker
           open={socialAperto}

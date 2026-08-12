@@ -2292,4 +2292,6 @@ export const fi: Record<TranslationKey, string> = {
   "auth.valore.due": "500 Mt tilaa projekteillesi",
   "auth.valore.tre": "Kaikki mallit ja kaikki fontit, ilman vesileimaa viennissä",
   "shapes.library.count.parziale": "ensimmäiset {n} / {tot} — lisää napsauttamalla",
+  "cockpit.create.planner": "Planner Studio",
+  "cockpit.create.plannerHint": "Luo linkitetty planneri näytölle tai tulostukseen",
 };
