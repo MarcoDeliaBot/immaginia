@@ -22,12 +22,13 @@ import {
 type Copy = {
   title: string; subtitle: string; name: string; colors: string; typography: string;
   composition: string; print: string; save: string; duplicate: string; remove: string;
+  publish: string; updatePublish: string; withdraw: string; published: string; updateReady: string; privateDraft: string;
   close: string; saved: string; saveError: string; safe: string; bleed: string; bleedBackground: string;
 };
 
 const COPY: Record<"it" | "en", Copy> = {
-  it: { title: "Crea il mio stile", subtitle: "Ogni modifica appare subito nel PDF reale.", name: "Nome dello stile", colors: "Colori", typography: "Caratteri e ritmo", composition: "Copertina e dettagli", print: "Stampa e aree sicure", save: "Salva stile", duplicate: "Duplica", remove: "Elimina", close: "Chiudi atelier", saved: "Salvato nella tua libreria", saveError: "Salvataggio non riuscito", safe: "Mostra area sicura", bleed: "Mostra abbondanza", bleedBackground: "Sfondo nell’abbondanza" },
-  en: { title: "Create my style", subtitle: "Every change appears immediately in the real PDF.", name: "Style name", colors: "Colours", typography: "Type and rhythm", composition: "Cover and details", print: "Print and safe areas", save: "Save style", duplicate: "Duplicate", remove: "Delete", close: "Close atelier", saved: "Saved to your library", saveError: "Could not save", safe: "Show safe area", bleed: "Show bleed", bleedBackground: "Extend background into bleed" },
+  it: { title: "Crea il mio tema", subtitle: "Ogni modifica appare subito nel PDF reale. Salva una bozza privata prima di pubblicarla.", name: "Nome del tema", colors: "Colori", typography: "Caratteri e ritmo", composition: "Copertina e dettagli", print: "Stampa e aree sicure", save: "Salva tema", duplicate: "Duplica", remove: "Elimina", publish: "Pubblica", updatePublish: "Aggiorna pubblicazione", withdraw: "Ritira", published: "Pubblicato nella community", updateReady: "Aggiornamento da pubblicare", privateDraft: "Bozza privata", close: "Chiudi atelier", saved: "Salvato nella tua libreria", saveError: "Operazione non riuscita", safe: "Mostra area sicura", bleed: "Mostra abbondanza", bleedBackground: "Sfondo nell’abbondanza" },
+  en: { title: "Create my theme", subtitle: "Every change appears immediately in the real PDF. Save a private draft before publishing.", name: "Theme name", colors: "Colours", typography: "Type and rhythm", composition: "Cover and details", print: "Print and safe areas", save: "Save theme", duplicate: "Duplicate", remove: "Delete", publish: "Publish", updatePublish: "Update publication", withdraw: "Withdraw", published: "Published to the community", updateReady: "Update ready to publish", privateDraft: "Private draft", close: "Close atelier", saved: "Saved to your library", saveError: "Action failed", safe: "Show safe area", bleed: "Show bleed", bleedBackground: "Extend background into bleed" },
 };
 
 const OPTIONS = {
@@ -72,7 +73,8 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 const inputClass = "h-10 w-full rounded-xl border border-input bg-background px-3 text-[13px] font-semibold text-foreground outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15";
 
 export function PlannerStyleEditor({
-  value, locale, saveState, onChange, onSave, onDuplicate, onDelete, onClose,
+  value, locale, saveState, dirty = false, published = false, updateAvailable = false, actionPending = false,
+  onChange, onSave, onDuplicate, onPublish, onWithdraw, onDelete, onClose,
 }: {
   value: PlannerCustomStyle;
   locale: string;
@@ -80,6 +82,12 @@ export function PlannerStyleEditor({
   onChange: (style: PlannerCustomStyle) => void;
   onSave: () => void;
   onDuplicate: () => void;
+  dirty?: boolean;
+  published?: boolean;
+  updateAvailable?: boolean;
+  actionPending?: boolean;
+  onPublish?: () => void;
+  onWithdraw?: () => void;
   onDelete: () => void;
   onClose: () => void;
 }) {
@@ -90,12 +98,18 @@ export function PlannerStyleEditor({
   const range = (key: "titleScale" | "bodyScale" | "radius" | "lineWidth" | "marginScale" | "spacingScale" | "extraSafeInsetPt") => (event: ChangeEvent<HTMLInputElement>) => patch(key, Number(event.target.value));
 
   return (
-    <section data-testid="planner-style-editor" className="overflow-hidden rounded-[26px] border border-primary/20 bg-[linear-gradient(145deg,hsl(var(--background)),hsl(var(--muted)/.35))] shadow-[0_18px_55px_rgba(44,33,74,.1)]">
+    <section
+      data-testid="planner-style-editor"
+      data-cloud-dirty={dirty ? "true" : "false"}
+      data-publication-update={updateAvailable ? "true" : "false"}
+      aria-busy={actionPending}
+      className="overflow-hidden rounded-[26px] border border-primary/20 bg-[linear-gradient(145deg,hsl(var(--background)),hsl(var(--muted)/.35))] shadow-[0_18px_55px_rgba(44,33,74,.1)]"
+    >
       <header className="flex items-start justify-between gap-3 border-b border-border/60 px-4 py-4">
-        <div><p className="text-[11px] font-black uppercase tracking-[.16em] text-primary">ATELIER IMMAGINIA</p><h3 className="mt-1 text-lg font-black">{copy.title}</h3><p className="mt-1 text-[12px] text-muted-foreground">{copy.subtitle}</p></div>
-        <button type="button" data-testid="planner-style-close" onClick={onClose} className="min-h-11 rounded-xl border px-3 text-[12px] font-bold">{copy.close}</button>
+        <div><p className="text-[11px] font-black uppercase tracking-[.16em] text-primary">ATELIER IMMAGINIA</p><h3 className="mt-1 text-lg font-black">{copy.title}</h3><p className="mt-1 text-[12px] text-muted-foreground">{copy.subtitle}</p><span className={published ? "mt-2 inline-flex rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black text-emerald-800" : "mt-2 inline-flex rounded-full bg-muted px-2 py-1 text-[10px] font-black text-muted-foreground"}>{updateAvailable ? copy.updateReady : published ? copy.published : copy.privateDraft}</span></div>
+        <button type="button" data-testid="planner-style-close" disabled={actionPending} onClick={onClose} className="min-h-11 rounded-xl border px-3 text-[12px] font-bold disabled:cursor-wait disabled:opacity-50">{copy.close}</button>
       </header>
-      <div className="max-h-[58vh] space-y-3 overflow-y-auto p-4">
+      <fieldset disabled={actionPending} className="max-h-[58vh] space-y-3 overflow-y-auto p-4 disabled:cursor-wait disabled:opacity-70">
         <Field label={copy.name}><input data-testid="planner-style-name" value={value.name} maxLength={48} onChange={(event) => patch("name", event.target.value)} className={inputClass} /></Field>
         <Group title={copy.colors} open>
           {(["page", "surface", "ink", "muted", "accent", "accentAlt", "accentSoft", "functionalGrid"] as const).map((key) => <Field key={key} label={LABELS[key]}><span className="flex h-10 items-center gap-2 rounded-xl border bg-background px-2"><input type="color" value={value.palette[key]} onChange={(event) => palette(key, event.target.value)} className="size-7 cursor-pointer rounded border-0 bg-transparent" /><input data-testid={`planner-style-color-${key}`} value={value.palette[key]} onChange={(event) => palette(key, event.target.value)} className="min-w-0 flex-1 bg-transparent font-mono text-[12px] uppercase outline-none" /></span></Field>)}
@@ -117,12 +131,14 @@ export function PlannerStyleEditor({
           <label className="flex min-h-11 items-center justify-between rounded-xl border px-3 text-[12px] font-bold"><span>{copy.bleed}</span><input type="checkbox" checked={value.showBleedArea} onChange={(event) => patch("showBleedArea", event.target.checked)} className="size-5 accent-primary" /></label>
           <label className="flex min-h-11 items-center justify-between rounded-xl border px-3 text-[12px] font-bold"><span>{copy.bleedBackground}</span><input type="checkbox" checked={value.extendBackgroundIntoBleed} onChange={(event) => patch("extendBackgroundIntoBleed", event.target.checked)} className="size-5 accent-primary" /></label>
         </Group>
-      </div>
+      </fieldset>
       <footer className="flex flex-wrap items-center gap-2 border-t border-border/60 px-4 py-3">
-        <button type="button" data-testid="planner-style-save" onClick={onSave} className="min-h-11 rounded-xl bg-primary px-4 text-[13px] font-black text-primary-foreground">{copy.save}</button>
-        <button type="button" data-testid="planner-style-duplicate" onClick={onDuplicate} className="min-h-11 rounded-xl border px-3 text-[12px] font-bold">{copy.duplicate}</button>
-        <button type="button" data-testid="planner-style-delete" onClick={onDelete} className="min-h-11 rounded-xl border border-red-200 px-3 text-[12px] font-bold text-red-700">{copy.remove}</button>
-        <span role="status" aria-live="polite" className="ml-auto text-[11px] font-bold text-muted-foreground">{saveState === "saved" ? copy.saved : saveState === "error" ? copy.saveError : ""}</span>
+        <button type="button" data-testid="planner-style-save" disabled={actionPending} onClick={onSave} className="min-h-11 rounded-xl bg-primary px-4 text-[13px] font-black text-primary-foreground disabled:opacity-50">{dirty ? (locale.toLowerCase().startsWith("it") ? "Aggiorna" : "Update") : copy.save}</button>
+        <button type="button" data-testid="planner-style-duplicate" disabled={actionPending} onClick={onDuplicate} className="min-h-11 rounded-xl border px-3 text-[12px] font-bold disabled:opacity-50">{copy.duplicate}</button>
+        {!published || updateAvailable ? <button type="button" data-testid="planner-style-publish" disabled={actionPending || !onPublish} onClick={onPublish} className="min-h-11 rounded-xl border border-primary/30 bg-primary/5 px-3 text-[12px] font-bold text-primary disabled:opacity-50">{updateAvailable ? copy.updatePublish : copy.publish}</button> : null}
+        {published ? <button type="button" data-testid="planner-style-withdraw" disabled={actionPending || !onWithdraw} onClick={onWithdraw} className="min-h-11 rounded-xl border border-amber-200 bg-amber-50 px-3 text-[12px] font-bold text-amber-900 disabled:opacity-50">{copy.withdraw}</button> : null}
+        <button type="button" data-testid="planner-style-delete" disabled={actionPending || published} title={published ? copy.withdraw : undefined} onClick={onDelete} className="min-h-11 rounded-xl border border-red-200 px-3 text-[12px] font-bold text-red-700 disabled:opacity-50">{copy.remove}</button>
+        <span data-testid="planner-style-status" role="status" aria-live="polite" className="ml-auto text-[11px] font-bold text-muted-foreground">{saveState === "saved" ? copy.saved : saveState === "error" ? copy.saveError : ""}</span>
       </footer>
     </section>
   );

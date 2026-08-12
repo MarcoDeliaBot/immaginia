@@ -1,0 +1,98 @@
+{
+  "schema": "immaginia.planner-spec.fixture",
+  "schemaVersion": 0,
+  "description": "Planner salvato prima dell'introduzione di family e customStyle.",
+  "spec": {
+    "title": "Planner storico",
+    "locale": "it-IT",
+    "startMonth": "2027-01",
+    "profile": "digital",
+    "format": "ipad",
+    "orientation": "portrait",
+    "theme": "botanical",
+    "system": "focus",
+    "weekStartsOn": 1,
+    "includeWeeks": true,
+    "includeDays": false,
+    "includeTrackers": true,
+    "notesPages": 12,
+    "hyperlinks": true,
+    "bookmarks": true,
+    "calendarLinks": true,
+    "bleed": false
+  },
+  "historicalPalettes": {
+    "minimal": {
+      "page": "#FAFAF8",
+      "surface": "#FFFFFF",
+      "ink": "#17202A",
+      "muted": "#667085",
+      "line": "#D9DEE5",
+      "accent": "#335CFF",
+      "accentSoft": "#E8EDFF",
+      "accentInk": "#1737AE"
+    },
+    "botanical": {
+      "page": "#FBF8F0",
+      "surface": "#FFFDF8",
+      "ink": "#24362B",
+      "muted": "#65736A",
+      "line": "#CBD4CC",
+      "accent": "#3D7651",
+      "accentSoft": "#DDEBDD",
+      "accentInk": "#24492F"
+    },
+    "terracotta": {
+      "page": "#FFF9F4",
+      "surface": "#FFFFFF",
+      "ink": "#382820",
+      "muted": "#7D6B61",
+      "line": "#E7D4C9",
+      "accent": "#C76542",
+      "accentSoft": "#F6DED1",
+      "accentInk": "#7D351F"
+    },
+    "midnight": {
+      "page": "#172032",
+      "surface": "#202C43",
+      "ink": "#F6F7FB",
+      "muted": "#BCC6D9",
+      "line": "#43516B",
+      "accent": "#7DD3FC",
+      "accentSoft": "#263B55",
+      "accentInk": "#E7F7FF"
+    }
+  },
+  "legacyStructure": {
+    "displayFont": "helvetica",
+    "bodyFont": "helvetica",
+    "titleScale": 1,
+    "bodyScale": 1,
+    "headingWeight": "bold",
+    "cover": "legacy-orbs",
+    "background": "plain",
+    "motif": "none",
+    "border": "solid",
+    "header": "line",
+    "footer": "none",
+    "tabs": "rounded",
+    "radius": 8,
+    "lineWidth": 0.5,
+    "marginScale": 1,
+    "spacingScale": 1,
+    "yearColumns": 3,
+    "monthLayout": "sidebar-right",
+    "weekLayout": "cards",
+    "dayLayout": "schedule-left",
+    "moduleLayout": "hero",
+    "notesPattern": "lines",
+    "extraSafeInsetPt": 0,
+    "extendBackgroundIntoBleed": true,
+    "showSafeArea": false,
+    "showBleedArea": false
+  },
+  "expectedPages": {
+    "compact": 91,
+    "daily": 456
+  }
+}

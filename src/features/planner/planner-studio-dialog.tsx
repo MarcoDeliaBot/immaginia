@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import {
   BookOpenCheck,
   Check,
@@ -10,8 +11,10 @@ import {
   FileCheck2,
   Loader2,
   MonitorSmartphone,
+  Pencil,
   Printer,
   Sparkles,
+  Users,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -45,9 +48,11 @@ import {
 } from "./planner-spec";
 import { createPlannerCustomStyle, PLANNER_FAMILIES, PLANNER_FAMILY_ORDER, type PlannerCustomStyle } from "./planner-style";
 import { PlannerStyleEditor } from "./planner-style-editor";
-import { PlannerStyleGallery } from "./planner-style-gallery";
+import { getPlannerThemeName, PlannerStyleGallery } from "./planner-style-gallery";
+import type { PlannerCloudStyle, PlannerStylePublication } from "./planner-style-api";
 import { usePlannerFamilyPreviews } from "./use-planner-family-previews";
-import { usePlannerStyles } from "./use-planner-styles";
+import { isPlannerStyleDraftDirty, usePlannerStyles } from "./use-planner-styles";
+import { usePlannerThemePreview } from "./use-planner-theme-preview";
 
 interface PlannerStudioDialogProps {
   open: boolean;
@@ -118,6 +123,182 @@ const ToggleRow = ({ checked, onChange, label, disabled, testId }: { checked: bo
   </label>
 );
 
+const ThemeAction = ({ children, primary, danger, wide, disabled, onClick, testId }: { children: ReactNode; primary?: boolean; danger?: boolean; wide?: boolean; disabled?: boolean; onClick: () => void; testId?: string }) => (
+  <button
+    type="button"
+    data-testid={testId}
+    disabled={disabled}
+    onClick={onClick}
+    className={cn(
+      "min-h-11 rounded-xl border px-3 text-[12px] font-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+      wide && "w-full",
+      primary ? "border-primary bg-primary text-primary-foreground shadow-sm" : danger ? "border-red-200 text-red-700 hover:bg-red-50" : "border-border bg-background hover:border-primary/35 hover:bg-primary/5",
+    )}
+  >
+    {children}
+  </button>
+);
+
+type ThemeOrigin = "official" | "immaginia" | "mine" | "community" | "compatibility";
+
+function ThemePdfPreview({
+  urls,
+  state,
+  name,
+  italian,
+}: {
+  urls: string[];
+  state: "idle" | "loading" | "ready" | "error";
+  name: string;
+  italian: boolean;
+}) {
+  return (
+    <div
+      data-testid="planner-theme-real-preview"
+      data-preview-state={state}
+      aria-label={`${italian ? "Anteprima PDF reale" : "Real PDF preview"}: ${name}`}
+      className="relative mb-3 aspect-[16/9] overflow-hidden rounded-xl border border-border/60 bg-muted/35"
+    >
+      {urls.length ? (
+        <div className="absolute inset-2 grid grid-cols-3 gap-1.5">
+          {urls.slice(0, 3).map((url, index) => (
+            <span key={url} className="relative overflow-hidden rounded-md border border-black/10 bg-white shadow-sm">
+              <Image
+                src={url}
+                alt={index === 0 ? `${italian ? "Copertina" : "Cover"} ${name}` : `${italian ? "Pagina interna" : "Inside page"} ${index}`}
+                fill
+                unoptimized
+                sizes="110px"
+                className="object-contain"
+              />
+            </span>
+          ))}
+        </div>
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-[11px] font-bold text-muted-foreground">
+          {state === "error"
+            ? (italian ? "Anteprima non disponibile" : "Preview unavailable")
+            : state === "loading"
+              ? (italian ? "Creo copertina e pagine interne…" : "Creating cover and inside pages…")
+              : (italian ? "L’anteprima si carica quando arrivi qui" : "The preview loads when you get here")}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MyThemeCard({
+  style,
+  cloud,
+  active,
+  pending,
+  italian,
+  onUse,
+  onEdit,
+  onDuplicate,
+  onPublish,
+  onWithdraw,
+  onDelete,
+  previewSpec,
+}: {
+  style: PlannerCustomStyle;
+  cloud?: PlannerCloudStyle;
+  active: boolean;
+  pending: boolean;
+  italian: boolean;
+  onUse: () => void;
+  onEdit: () => void;
+  onDuplicate: () => void;
+  onPublish: () => void;
+  onWithdraw: () => void;
+  onDelete: () => void;
+  previewSpec: PlannerSpec;
+}) {
+  const preview = usePlannerThemePreview(style, previewSpec);
+  const published = cloud?.published;
+  const hasUpdate = !!published && cloud.revision !== published.snapshotRevision;
+  const status = hasUpdate
+    ? (italian ? "Aggiornamento da pubblicare" : "Update to publish")
+    : published
+      ? (italian ? "Pubblicato" : "Published")
+      : (italian ? "Bozza" : "Draft");
+
+  return (
+    <article
+      ref={preview.targetRef}
+      data-testid="planner-saved-style"
+      data-style-id={style.id}
+      className={cn(
+        "rounded-2xl border p-3",
+        active ? "border-primary bg-primary/[0.04]" : "border-border/70",
+      )}
+    >
+      <ThemePdfPreview urls={preview.urls} state={preview.state} name={style.name} italian={italian} />
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h4 className="truncate text-sm font-black">{style.name}</h4>
+          <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            {getPlannerThemeName(style.baseFamily)}
+          </p>
+        </div>
+        <span className={published ? "rounded-full bg-emerald-100 px-2 py-1 text-[9px] font-black text-emerald-800" : "rounded-full bg-muted px-2 py-1 text-[9px] font-black text-muted-foreground"}>
+          {status}
+        </span>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <ThemeAction primary onClick={onUse}>{italian ? "Usa" : "Use"}</ThemeAction>
+        <ThemeAction onClick={onEdit}>{italian ? "Modifica" : "Edit"}</ThemeAction>
+        <ThemeAction disabled={pending} onClick={onDuplicate}>{italian ? "Duplica" : "Duplicate"}</ThemeAction>
+        {!published || hasUpdate ? (
+          <ThemeAction disabled={pending} onClick={onPublish}>
+            {hasUpdate ? (italian ? "Aggiorna" : "Update") : (italian ? "Pubblica" : "Publish")}
+          </ThemeAction>
+        ) : null}
+        {published ? <ThemeAction disabled={pending} onClick={onWithdraw}>{italian ? "Ritira" : "Withdraw"}</ThemeAction> : null}
+        <ThemeAction danger disabled={pending || !!published} onClick={onDelete}>{italian ? "Elimina" : "Delete"}</ThemeAction>
+      </div>
+    </article>
+  );
+}
+
+function CommunityThemeCard({
+  publication,
+  profile,
+  pending,
+  italian,
+  onCopy,
+  previewSpec,
+}: {
+  publication: PlannerStylePublication;
+  profile: PlannerProfile;
+  pending: boolean;
+  italian: boolean;
+  onCopy: () => void;
+  previewSpec: PlannerSpec;
+}) {
+  const preview = usePlannerThemePreview(publication.style, previewSpec);
+  const compatible = PLANNER_FAMILIES[publication.style.baseFamily].profiles.includes(profile);
+  return (
+    <article ref={preview.targetRef} data-testid="planner-community-theme" data-publication-id={publication.id} className="rounded-2xl border border-border/70 bg-background p-3">
+      <ThemePdfPreview urls={preview.urls} state={preview.state} name={publication.title} italian={italian} />
+      <h4 className="truncate text-sm font-black">{publication.title}</h4>
+      <p className="mt-1 line-clamp-2 min-h-8 text-[11px] text-muted-foreground">
+        {publication.description || (italian ? "Tema condiviso dalla community Immaginia." : "A theme shared by the Immaginia community.")}
+      </p>
+      <p className="mt-2 text-[10px] font-bold text-muted-foreground">
+        {getPlannerThemeName(publication.style.baseFamily)} · {publication.copyCount} {italian ? "copie" : "copies"}
+      </p>
+      <div className="mt-3">
+        <ThemeAction wide primary disabled={!compatible || pending} onClick={onCopy}>
+          {compatible
+            ? (italian ? "Usa e salva copia" : "Use and save copy")
+            : (italian ? "Non compatibile" : "Not compatible")}
+        </ThemeAction>
+      </div>
+    </article>
+  );
+}
+
 export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: PlannerStudioDialogProps) {
   const { lang } = useI18n();
   const copy = getPlannerCopy(lang);
@@ -131,20 +312,54 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
   const [generating, setGenerating] = useState(false);
   const [editingStyle, setEditingStyle] = useState(false);
   const [styleSaveState, setStyleSaveState] = useState<"idle" | "saved" | "error">("idle");
+  const [themeOrigin, setThemeOrigin] = useState<ThemeOrigin>("official");
+  const [galleryFamily, setGalleryFamily] = useState<PlannerFamily>("studio");
   const abortRef = useRef<AbortController | null>(null);
   const normalized = useMemo(() => normalizePlannerSpec(spec), [spec]);
   const styles = usePlannerStyles(open);
+  const myThemes = useMemo(() => {
+    const localById = new Map(styles.library.styles.map((item) => [item.id, item]));
+    const cloudIds = new Set(styles.cloudStyles.map((item) => item.id));
+    return [
+      ...styles.cloudStyles.map((item) => {
+        const local = localById.get(item.id);
+        return { style: local && local.updatedAt > item.style.updatedAt ? local : item.style, cloud: item };
+      }),
+      ...styles.library.styles.filter((item) => !cloudIds.has(item.id)).map((style) => ({ style, cloud: undefined })),
+    ];
+  }, [styles.cloudStyles, styles.library.styles]);
   const familyPreviews = usePlannerFamilyPreviews(normalized, open && step === 1 && !editingStyle);
   const map = useMemo(() => buildPlannerPageMap(normalized), [normalized]);
   const format = getPlannerFormat(normalized);
   const warnings = validatePlannerSpec(spec);
   const hasErrors = warnings.some((item) => item.level === "error");
+  const currentThemeName = normalized.customStyle?.name ?? getPlannerThemeName(normalized.family);
+  const currentCloudTheme = normalized.customStyle
+    ? styles.cloudStyles.find((item) => item.id === normalized.customStyle?.id)
+    : undefined;
+  const currentThemeDirty = !!normalized.customStyle && !!currentCloudTheme &&
+    isPlannerStyleDraftDirty(normalized.customStyle, currentCloudTheme.style);
+  const publicationUpdateAvailable = !!currentCloudTheme?.published &&
+    (currentThemeDirty || currentCloudTheme.revision !== currentCloudTheme.published.snapshotRevision);
+  const themeOriginLabel = {
+    official: lang === "it" ? "Tema ufficiale" : "Official theme",
+    immaginia: lang === "it" ? "Tema Immaginia" : "Immaginia theme",
+    mine: lang === "it" ? "Il mio tema" : "My theme",
+    community: lang === "it" ? "Dalla community" : "From the community",
+    compatibility: lang === "it" ? "Compatibilità" : "Compatibility",
+  }[themeOrigin];
 
   const update = <K extends keyof PlannerSpec>(key: K, value: PlannerSpec[K]) =>
     setSpec((current) => normalizePlannerSpec({ ...current, [key]: value }));
 
   const chooseProfile = (profile: PlannerProfile) => {
     const preferredFormat = profile === "digital" ? "ipad" : profile === "kdp" ? "kdp-6x9" : "a4";
+    if (!PLANNER_FAMILIES[normalized.family].profiles.includes(profile)) {
+      setThemeOrigin("official");
+      setGalleryFamily("studio");
+    } else if (!PLANNER_FAMILIES[galleryFamily].profiles.includes(profile)) {
+      setGalleryFamily(normalized.family);
+    }
     setSpec((current) => {
       const family = PLANNER_FAMILIES[current.family].profiles.includes(profile) ? current.family : "studio";
       return normalizePlannerSpec({
@@ -161,13 +376,41 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
   const chooseFamily = (family: PlannerFamily) => {
     const definition = PLANNER_FAMILIES[family];
     if (!definition.profiles.includes(normalized.profile)) return;
+    setGalleryFamily(family);
+  };
+
+  const applyBuiltInTheme = (family: PlannerFamily) => {
+    const definition = PLANNER_FAMILIES[family];
+    const snapshot = createPlannerCustomStyle(family, definition.defaultTheme, getPlannerThemeName(family), `builtin:${family}`);
+    setGalleryFamily(family);
     setEditingStyle(false);
-    setSpec((current) => normalizePlannerSpec({ ...current, family, theme: definition.defaultTheme, customStyle: undefined }));
+    setThemeOrigin(family === "studio" ? "official" : family === "legacy" ? "compatibility" : "immaginia");
+    setSpec((current) => normalizePlannerSpec({ ...current, family, theme: definition.defaultTheme, customStyle: snapshot }));
+    toast.success(lang === "it" ? "Tema applicato" : "Theme applied");
+  };
+
+  const duplicateBuiltInTheme = async (family: PlannerFamily) => {
+    const definition = PLANNER_FAMILIES[family];
+    const draft = createPlannerCustomStyle(family, definition.defaultTheme, `${getPlannerThemeName(family)} copia`, `style_${crypto.randomUUID()}`);
+    const result = await styles.save(draft);
+    setStyleSaveState(result.ok ? "saved" : "error");
+    if (result.fallback === "local") {
+      toast.info(lang === "it" ? "Salvato solo su questo dispositivo: il cloud non è raggiungibile." : "Saved on this device only: cloud is unavailable.");
+    }
+    const saved = result.style ?? draft;
+    if (result.ok) {
+      setGalleryFamily(saved.baseFamily);
+      setThemeOrigin("mine");
+      setSpec((current) => normalizePlannerSpec({ ...current, family: saved.baseFamily, theme: saved.baseTheme, customStyle: saved }));
+      setEditingStyle(true);
+    }
   };
 
   const beginCustomStyle = (family: PlannerFamily) => {
     const definition = PLANNER_FAMILIES[family];
-    const draft = createPlannerCustomStyle(family, definition.defaultTheme, lang === "it" ? "Il mio stile" : "My style", `style_${crypto.randomUUID()}`);
+    const draft = createPlannerCustomStyle(family, definition.defaultTheme, lang === "it" ? "Il mio tema" : "My theme", `style_${crypto.randomUUID()}`);
+    setGalleryFamily(family);
+    setThemeOrigin("mine");
     setSpec((current) => normalizePlannerSpec({ ...current, family, theme: definition.defaultTheme, customStyle: draft }));
     setStyleSaveState("idle");
     setEditingStyle(true);
@@ -178,39 +421,109 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
     setSpec((current) => normalizePlannerSpec({ ...current, family: draft.baseFamily, theme: draft.baseTheme, customStyle: draft }));
   };
 
-  const saveCustomStyle = () => {
+  const saveCustomStyle = async () => {
     const draft = normalized.customStyle;
     if (!draft) return;
-    const saved = styles.library.styles.some((style) => style.id === draft.id) ? styles.update(draft) : styles.create(draft);
-    setStyleSaveState(saved ? "saved" : "error");
-    if (saved) setSpec((current) => normalizePlannerSpec({ ...current, customStyle: saved }));
+    const result = await styles.save(draft);
+    setStyleSaveState(result.ok ? "saved" : "error");
+    if (result.fallback === "local") {
+      toast.info(lang === "it" ? "Salvato solo su questo dispositivo: il cloud non è raggiungibile." : "Saved on this device only: cloud is unavailable.");
+    } else if (!result.ok && result.error === "unauthorized") {
+      toast.error(lang === "it" ? "Accedi per salvare il tema nel cloud." : "Sign in to save the theme to the cloud.");
+    } else if (!result.ok && (result.error === "revision-conflict" || result.error === "not-found")) {
+      toast.error(lang === "it" ? "Il tema è cambiato altrove. La tua bozza è rimasta intatta: controlla e riprova." : "The theme changed elsewhere. Your draft is intact: review it and try again.");
+    }
+    if (result.style) {
+      setSpec((current) => {
+        if (current.customStyle?.updatedAt !== draft.updatedAt) return current;
+        return normalizePlannerSpec({ ...current, family: result.style!.baseFamily, theme: result.style!.baseTheme, customStyle: result.style });
+      });
+    }
   };
 
-  const duplicateCustomStyle = () => {
+  const duplicateCustomStyle = async () => {
     const draft = normalized.customStyle;
     if (!draft) return;
-    const saved = styles.library.styles.some((style) => style.id === draft.id)
-      ? styles.duplicate(draft)
-      : styles.create({ ...draft, id: `style_${crypto.randomUUID()}`, name: `${draft.name} copia` });
-    setStyleSaveState(saved ? "saved" : "error");
-    if (saved) setSpec((current) => normalizePlannerSpec({ ...current, family: saved.baseFamily, theme: saved.baseTheme, customStyle: saved }));
+    const result = await styles.duplicate(draft);
+    setStyleSaveState(result.ok ? "saved" : "error");
+    if (result.style) {
+      setThemeOrigin("mine");
+      setSpec((current) => normalizePlannerSpec({ ...current, family: result.style!.baseFamily, theme: result.style!.baseTheme, customStyle: result.style }));
+    }
   };
 
-  const deleteCustomStyle = () => {
+  const deleteCustomStyle = async () => {
     const draft = normalized.customStyle;
     if (!draft) return;
-    const stored = styles.library.styles.some((style) => style.id === draft.id);
-    if (stored && !styles.remove(draft.id)) {
+    const stored = myThemes.some((item) => item.style.id === draft.id);
+    const result = stored ? await styles.remove(draft.id) : { ok: true };
+    if (!result.ok) {
       setStyleSaveState("error");
       return;
     }
     setEditingStyle(false);
+    setThemeOrigin(draft.baseFamily === "studio" ? "official" : "immaginia");
     setSpec((current) => normalizePlannerSpec({ ...current, family: draft.baseFamily, theme: PLANNER_FAMILIES[draft.baseFamily].defaultTheme, customStyle: undefined }));
   };
 
-  const selectSavedStyle = (style: PlannerCustomStyle) => {
+  const applySavedTheme = (style: PlannerCustomStyle) => {
+    setGalleryFamily(style.baseFamily);
+    setThemeOrigin("mine");
     setSpec((current) => normalizePlannerSpec({ ...current, family: style.baseFamily, theme: style.baseTheme, customStyle: style }));
     setStyleSaveState("idle");
+    setEditingStyle(false);
+  };
+
+  const editSavedTheme = (style: PlannerCustomStyle) => {
+    applySavedTheme(style);
+    setEditingStyle(true);
+  };
+
+  const publishTheme = async (draft: PlannerCustomStyle) => {
+    const result = await styles.publish(draft);
+    setStyleSaveState(result.ok ? "saved" : "error");
+    if (!result.ok && result.error === "unauthorized") toast.error(lang === "it" ? "Accedi per pubblicare nella community" : "Sign in to publish to the community");
+    if (!result.ok && (result.error === "revision-conflict" || result.error === "not-found")) {
+      toast.error(lang === "it" ? "Il tema è cambiato altrove. La tua bozza non è stata pubblicata ed è rimasta intatta." : "The theme changed elsewhere. Your draft was not published and remains intact.");
+    } else if (!result.ok && (result.error === "network" || result.error === "unavailable")) {
+      toast.error(lang === "it" ? "Serve una connessione al cloud per pubblicare. La bozza non è stata pubblicata." : "A cloud connection is required to publish. The draft was not published.");
+    }
+    if (result.style) {
+      setSpec((current) => {
+        if (current.customStyle?.updatedAt !== draft.updatedAt) return current;
+        return normalizePlannerSpec({ ...current, family: result.style!.baseFamily, theme: result.style!.baseTheme, customStyle: result.style });
+      });
+    }
+  };
+
+  const publishCustomTheme = async () => normalized.customStyle && publishTheme(normalized.customStyle);
+
+  const withdrawTheme = async (draft: PlannerCustomStyle) => {
+    const result = await styles.withdraw(draft);
+    setStyleSaveState(result.ok ? "saved" : "error");
+  };
+
+  const withdrawCustomTheme = async () => normalized.customStyle && withdrawTheme(normalized.customStyle);
+
+  const removeSavedTheme = async (style: PlannerCustomStyle) => {
+    const result = await styles.remove(style.id);
+    if (result.ok) {
+      toast.success(lang === "it" ? "Tema eliminato dalla libreria" : "Theme removed from your library");
+      return;
+    }
+    toast.error(
+      result.error === "published-style"
+        ? (lang === "it" ? "Ritira il tema dalla community prima di eliminarlo." : "Withdraw the theme from the community before deleting it.")
+        : (lang === "it" ? "Non è stato possibile eliminare il tema." : "The theme could not be deleted."),
+    );
+  };
+
+  const copyCommunityTheme = async (publication: PlannerStylePublication) => {
+    const result = await styles.copyCommunity(publication);
+    if (!result.ok || !result.style) return;
+    setGalleryFamily(result.style.baseFamily);
+    setThemeOrigin("mine");
+    setSpec((current) => normalizePlannerSpec({ ...current, family: result.style!.baseFamily, theme: result.style!.baseTheme, customStyle: result.style }));
     setEditingStyle(true);
   };
 
@@ -348,7 +661,17 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
                       <Label>{copy.orientation}</Label>
                       <div className="grid grid-cols-2 gap-2">
                         {(["portrait", "landscape"] as const).map((orientation) => (
-                          <button type="button" key={orientation} onClick={() => update("orientation", orientation)} className={cn("h-10 rounded-md border text-[13px] font-medium", normalized.orientation === orientation ? "border-primary bg-primary/5 text-primary" : "border-input")}>{copy[orientation]}</button>
+                          <button
+                            type="button"
+                            key={orientation}
+                            onClick={() => update("orientation", orientation)}
+                            className={cn(
+                              "h-10 rounded-md border text-[13px] font-medium",
+                              normalized.orientation === orientation ? "border-primary bg-primary/5 text-primary" : "border-input",
+                            )}
+                          >
+                            {copy[orientation]}
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -358,45 +681,131 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
                       value={normalized.customStyle}
                       locale={normalized.locale}
                       saveState={styleSaveState}
+                      dirty={currentThemeDirty}
+                      published={!!currentCloudTheme?.published}
+                      updateAvailable={publicationUpdateAvailable}
+                      actionPending={styles.pendingAction !== null}
                       onChange={changeCustomStyle}
-                      onSave={saveCustomStyle}
-                      onDuplicate={duplicateCustomStyle}
-                      onDelete={deleteCustomStyle}
+                      onSave={() => void saveCustomStyle()}
+                      onDuplicate={() => void duplicateCustomStyle()}
+                      onPublish={() => void publishCustomTheme()}
+                      onWithdraw={() => void withdrawCustomTheme()}
+                      onDelete={() => void deleteCustomStyle()}
                       onClose={() => setEditingStyle(false)}
                     />
                   ) : (
                     <>
+                      <section data-testid="planner-theme-in-use" className="relative overflow-hidden rounded-[24px] border border-primary/20 bg-[linear-gradient(120deg,hsl(var(--primary)/.10),hsl(var(--background))_58%,hsl(var(--muted)/.45))] p-4 shadow-sm">
+                        <div aria-hidden="true" className="absolute -right-8 -top-10 size-28 rounded-full bg-primary/10 blur-2xl" />
+                        <div className="relative flex items-center gap-3">
+                          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm"><Sparkles className="size-5" /></span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-primary">{lang === "it" ? "Tema in uso" : "Theme in use"}</p>
+                            <p className="truncate text-base font-black text-foreground">{currentThemeName}</p>
+                            <p className="text-[11px] font-semibold text-muted-foreground">
+                              {themeOriginLabel} · {lang === "it" ? "snapshot completo nel planner" : "complete snapshot in the planner"}
+                            </p>
+                          </div>
+                          {normalized.customStyle && themeOrigin === "mine" ? <ThemeAction onClick={() => setEditingStyle(true)}><Pencil className="mr-1 inline size-3.5" />{lang === "it" ? "Modifica" : "Edit"}</ThemeAction> : null}
+                        </div>
+                      </section>
                       <PlannerStyleGallery
-                        value={normalized.family}
+                        value={galleryFamily}
                         profile={normalized.profile}
                         familyIds={PLANNER_FAMILY_ORDER}
                         previewUrls={familyPreviews.urls}
                         previewStates={familyPreviews.states}
                         onValueChange={chooseFamily}
+                        onUseTheme={applyBuiltInTheme}
+                        onDuplicateTheme={(family) => void duplicateBuiltInTheme(family)}
                         onCreateCustomStyle={beginCustomStyle}
                         copy={lang === "en" ? {
-                          eyebrow: "Immaginia collection",
-                          title: "Choose your planner personality",
-                          description: "Every family changes the real cover, grids, type, tabs and internal pages.",
+                          eyebrow: "Theme library",
+                          title: "Choose your planner theme",
+                          description: "Each theme changes the real cover, grids, type, tabs and internal pages. Select one to preview it, then choose Use.",
                           createEyebrow: "Personal atelier",
-                          createTitle: "Create my style",
-                          createDescription: "Start from a family and customise every detail in the real PDF.",
+                          createTitle: "Create my theme",
+                          createDescription: "Start from a theme and customise every detail in the real PDF.",
                           createAction: "Start customising",
+                          officialTheme: "Official theme",
+                          immaginiaThemes: "Immaginia themes",
+                          officialBadge: "Official",
+                          useTheme: "Use",
+                          duplicateTheme: "Duplicate",
+                          compatibility: "Compatibility",
                         } : undefined}
                       />
-                      {styles.library.styles.length ? (
-                        <section className="rounded-2xl border border-border/70 p-4">
-                          <Label className="mb-3 block text-sm font-semibold">{lang === "it" ? "I miei stili salvati" : "My saved styles"}</Label>
-                          <div className="grid gap-2 sm:grid-cols-2">
-                            {styles.library.styles.map((style) => (
-                              <button key={style.id} type="button" data-testid="planner-saved-style" data-style-id={style.id} onClick={() => selectSavedStyle(style)} className="flex min-h-11 items-center justify-between rounded-xl border px-3 text-left text-[12px] font-bold transition hover:border-primary/40 hover:bg-primary/5">
-                                <span className="truncate">{style.name}</span><span className="ml-2 shrink-0 text-[10px] uppercase text-muted-foreground">{style.baseFamily}</span>
-                              </button>
+                      <section className="rounded-[24px] border border-border/70 bg-background p-4 shadow-sm">
+                        <div className="mb-3 flex items-center justify-between gap-3">
+                          <div>
+                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-primary">{lang === "it" ? "Libreria personale" : "Personal library"}</p>
+                            <h3 className="text-base font-black">{lang === "it" ? "I miei temi" : "My themes"}</h3>
+                          </div>
+                          <span className="rounded-full bg-muted px-2 py-1 text-[10px] font-black text-muted-foreground">{myThemes.length}/24</span>
+                        </div>
+                        {myThemes.length ? (
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            {myThemes.map(({ style, cloud }) => (
+                              <MyThemeCard
+                                key={style.id}
+                                style={style}
+                                cloud={cloud}
+                                italian={lang === "it"}
+                                active={normalized.customStyle?.id === style.id && themeOrigin === "mine"}
+                                pending={styles.pendingAction !== null}
+                                onUse={() => applySavedTheme(style)}
+                                onEdit={() => editSavedTheme(style)}
+                                onDuplicate={() => void styles.duplicate(style)}
+                                onPublish={() => void publishTheme(style)}
+                                onWithdraw={() => void withdrawTheme(style)}
+                                onDelete={() => void removeSavedTheme(style)}
+                                previewSpec={normalized}
+                              />
                             ))}
                           </div>
-                        </section>
+                        ) : (
+                          <div className="rounded-2xl border border-dashed p-4 text-center">
+                            <p className="text-sm font-bold">{lang === "it" ? "Qui appariranno i temi che crei o duplichi." : "Themes you create or duplicate will appear here."}</p>
+                            <p className="mt-1 text-[11px] text-muted-foreground">{lang === "it" ? "Le bozze restano private finché non scegli Pubblica." : "Drafts stay private until you choose Publish."}</p>
+                          </div>
+                        )}
+                      </section>
+                      <section className="rounded-[24px] border border-border/70 bg-[linear-gradient(145deg,hsl(var(--background)),hsl(var(--muted)/.28))] p-4 shadow-sm">
+                        <div className="mb-3 flex items-center gap-3">
+                          <span className="flex size-10 items-center justify-center rounded-2xl bg-foreground text-background"><Users className="size-4.5" /></span>
+                          <div>
+                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-primary">{lang === "it" ? "Dalla community" : "From the community"}</p>
+                            <h3 className="text-base font-black">{lang === "it" ? "Temi di altri creator" : "Themes by other creators"}</h3>
+                          </div>
+                        </div>
+                        {styles.community.length ? (
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            {styles.community.map((publication) => (
+                              <CommunityThemeCard
+                                key={publication.id}
+                                publication={publication}
+                                profile={normalized.profile}
+                                italian={lang === "it"}
+                                pending={styles.pendingAction !== null}
+                                onCopy={() => void copyCommunityTheme(publication)}
+                                previewSpec={normalized}
+                              />
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="rounded-2xl border border-dashed bg-background/70 p-4 text-center">
+                            <p className="text-sm font-bold">{lang === "it" ? "La galleria crescerà con i temi pubblicati." : "The gallery will grow with published themes."}</p>
+                            <p className="mt-1 text-[11px] text-muted-foreground">{lang === "it" ? "Puoi continuare a creare e usare temi anche offline." : "You can keep creating and using themes offline."}</p>
+                          </div>
+                        )}
+                      </section>
+                      {styles.error && styles.syncState === "offline" ? (
+                        <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] font-semibold text-amber-900">
+                          {lang === "it"
+                            ? "Cloud non raggiungibile: i temi restano disponibili e vengono salvati su questo dispositivo."
+                            : "Cloud unavailable: themes remain usable and are saved on this device."}
+                        </p>
                       ) : null}
-                      {styles.error ? <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] font-semibold text-amber-900">{lang === "it" ? "La libreria degli stili non è disponibile in questo browser. Puoi continuare senza salvare." : "The style library is unavailable in this browser. You can continue without saving."}</p> : null}
                     </>
                   )}
                   <section>
@@ -435,7 +844,19 @@ export function PlannerStudioDialog({ open, onOpenChange, suggestedName }: Plann
                     {normalized.profile === "kdp" && <div className="flex items-start gap-2 text-[13px] text-muted-foreground"><FileCheck2 className="mt-0.5 size-4 shrink-0" /><span>{copy.noLinksKdp}</span></div>}
                   </div>
                   {warnings.map((warning) => (
-                    <div key={warning.code} className={cn("rounded-xl border px-4 py-3 text-[13px]", warning.level === "error" ? "border-red-300 bg-red-50 text-red-800" : warning.level === "warning" ? "border-amber-300 bg-amber-50 text-amber-900" : "border-blue-200 bg-blue-50 text-blue-800")}>{warningText(warning.code)}</div>
+                    <div
+                      key={warning.code}
+                      className={cn(
+                        "rounded-xl border px-4 py-3 text-[13px]",
+                        warning.level === "error"
+                          ? "border-red-300 bg-red-50 text-red-800"
+                          : warning.level === "warning"
+                            ? "border-amber-300 bg-amber-50 text-amber-900"
+                            : "border-blue-200 bg-blue-50 text-blue-800",
+                      )}
+                    >
+                      {warningText(warning.code)}
+                    </div>
                   ))}
                   {generating && (
                     <div data-testid="planner-progress" className="rounded-2xl border bg-muted/30 p-4">

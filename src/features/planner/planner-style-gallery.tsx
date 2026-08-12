@@ -29,12 +29,20 @@ export interface PlannerStyleGalleryCopy {
   createDescription: string;
   createAction: string;
   basedOn: string;
+  officialTheme: string;
+  immaginiaThemes: string;
+  officialBadge: string;
+  useTheme: string;
+  duplicateTheme: string;
+  compatibility: string;
 }
 
 export interface PlannerStyleGalleryProps {
   value: PlannerStyleGalleryFamilyId;
   onValueChange: (family: PlannerStyleGalleryFamilyId) => void;
   onCreateCustomStyle: (baseFamily: PlannerStyleGalleryFamilyId) => void;
+  onUseTheme?: (family: PlannerStyleGalleryFamilyId) => void;
+  onDuplicateTheme?: (family: PlannerStyleGalleryFamilyId) => void;
   profile?: PlannerStyleGalleryProfile;
   familyIds?: readonly PlannerStyleGalleryFamilyId[];
   previewUrls?: Partial<Record<PlannerStyleGalleryFamilyId, string[]>>;
@@ -48,19 +56,25 @@ export interface PlannerStyleGalleryProps {
 }
 
 const DEFAULT_COPY: PlannerStyleGalleryCopy = {
-  eyebrow: "Collezione Immaginia",
-  title: "Scegli la personalità del tuo planner",
-  description: "Ogni famiglia cambia davvero ritmo, griglia, caratteri e dettagli. Potrai rifinire colori e stile nel passaggio successivo.",
-  selected: "Selezionato",
+  eyebrow: "Libreria temi",
+  title: "Scegli il tema del tuo planner",
+  description: "Ogni tema cambia davvero copertina, griglie, caratteri e pagine interne. Selezionalo per vederlo nel PDF, poi scegli Usa.",
+  selected: "In anteprima",
   digitalOnly: "Solo digitale",
-  previewAlt: "Anteprima della famiglia",
+  previewAlt: "Anteprima del tema",
   previewLoading: "Creo l’anteprima reale…",
   previewUnavailable: "Anteprima in preparazione",
   createEyebrow: "Atelier personale",
-  createTitle: "Crea il mio stile",
-  createDescription: "Parti dalla famiglia che ami e trasformala con la tua palette, i tuoi caratteri e i tuoi dettagli.",
+  createTitle: "Crea il mio tema",
+  createDescription: "Parti dal tema che ami e trasformalo con la tua palette, i tuoi caratteri e i tuoi dettagli.",
   createAction: "Inizia a personalizzare",
-  basedOn: "Base",
+  basedOn: "Basato su",
+  officialTheme: "Tema ufficiale",
+  immaginiaThemes: "Temi Immaginia",
+  officialBadge: "Ufficiale",
+  useTheme: "Usa",
+  duplicateTheme: "Duplica",
+  compatibility: "Compatibilità",
 };
 
 const DEFAULT_FAMILY_TEXT: Record<PlannerStyleGalleryFamilyId, PlannerStyleFamilyText> = {
@@ -116,7 +130,10 @@ const DEFAULT_FAMILY_TEXT: Record<PlannerStyleGalleryFamilyId, PlannerStyleFamil
   },
 };
 
-const DEFAULT_FAMILY_IDS = PLANNER_FAMILY_ORDER.filter((family) => family !== "legacy");
+export const getPlannerThemeName = (family: PlannerStyleGalleryFamilyId) =>
+  DEFAULT_FAMILY_TEXT[family].name;
+
+const DEFAULT_FAMILY_IDS = PLANNER_FAMILY_ORDER;
 
 const cx = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(" ");
 
@@ -211,6 +228,8 @@ export function PlannerStyleGallery({
   value,
   onValueChange,
   onCreateCustomStyle,
+  onUseTheme,
+  onDuplicateTheme,
   profile = "digital",
   familyIds = DEFAULT_FAMILY_IDS,
   previewUrls,
@@ -230,6 +249,104 @@ export function PlannerStyleGallery({
   const selectedText = selectedFamily ? familyTextFor(selectedFamily, familyText) : null;
   const selectedDefinition = selectedFamily ? PLANNER_FAMILIES[selectedFamily] : null;
   const selectedPalette = selectedDefinition ? PLANNER_PALETTES[selectedDefinition.defaultTheme] : null;
+  const officialFamilies = visibleFamilies.filter((family) => family === "studio");
+  const immaginiaFamilies = visibleFamilies.filter((family) => family !== "studio" && family !== "legacy");
+  const compatibilityFamilies = visibleFamilies.filter((family) => family === "legacy");
+
+  const renderFamilyCard = (familyId: PlannerStyleGalleryFamilyId) => {
+    const definition = PLANNER_FAMILIES[familyId];
+    const text = familyTextFor(familyId, familyText);
+    const available = definition.profiles.includes(profile);
+    const selected = value === familyId;
+    const previewUrl = previewUrls?.[familyId];
+    const previewState = previewStates?.[familyId] ?? (previewUrl?.length ? "ready" : "idle");
+    const optionDisabled = disabled || !available;
+    const descriptionId = `${generatedName}-${familyId}-description`;
+
+    return (
+      <div
+        key={familyId}
+        data-testid={`planner-style-${familyId}`}
+        data-family-id={familyId}
+        data-preview-state={previewState}
+        className={cx("group relative block", optionDisabled && "opacity-55")}
+      >
+        <div
+          className={cx(
+            "relative overflow-hidden rounded-2xl border bg-background/90 shadow-sm transition duration-200",
+            !optionDisabled && "group-hover:-translate-y-0.5 group-hover:border-primary/35 group-hover:shadow-lg motion-reduce:transform-none",
+            selected ? "border-primary ring-2 ring-primary/15 shadow-[0_12px_34px_hsl(var(--primary)/.14)]" : "border-border/75",
+          )}
+        >
+          <label className={cx("absolute inset-0 z-10", optionDisabled ? "cursor-not-allowed" : "cursor-pointer")}>
+            <span className="sr-only">{text.name}</span>
+            <input
+              type="radio"
+              name={name}
+              value={familyId}
+              checked={selected}
+              disabled={optionDisabled}
+              aria-describedby={descriptionId}
+              onChange={() => onValueChange(familyId)}
+              className="peer sr-only"
+            />
+            <span className="pointer-events-none absolute inset-0 rounded-2xl peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2" />
+          </label>
+          <div className="relative aspect-[16/10] overflow-hidden border-b border-border/60 bg-muted/45">
+            {previewUrl?.length ? (
+              <div className="absolute inset-2 grid grid-cols-3 gap-1.5">
+                {previewUrl.map((url, index) => (
+                  <span key={url} className="relative overflow-hidden rounded-md border border-black/10 bg-white shadow-sm">
+                    <Image
+                      src={url}
+                      alt={index === 0 ? `${copy.previewAlt} ${text.name}` : ""}
+                      fill
+                      unoptimized
+                      sizes="110px"
+                      className="object-contain"
+                    />
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <FamilyFallbackPreview familyId={familyId} />
+            )}
+            <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2">
+              {previewState === "loading" ? (
+                <span className="rounded-full border border-white/80 bg-white/90 px-2 py-1 text-[10px] font-bold text-slate-700 shadow-sm backdrop-blur motion-safe:animate-pulse">{copy.previewLoading}</span>
+              ) : previewState === "error" ? (
+                <span className="rounded-full border border-amber-200 bg-amber-50/95 px-2 py-1 text-[10px] font-bold text-amber-900 shadow-sm">{copy.previewUnavailable}</span>
+              ) : <span />}
+              {!available ? <span className="ml-auto rounded-full bg-slate-950/85 px-2 py-1 text-[10px] font-bold text-white shadow-sm">{copy.digitalOnly}</span> : null}
+            </div>
+          </div>
+
+          <div className="p-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <span className="block text-sm font-black tracking-tight text-foreground">{text.name}</span>
+                <span id={descriptionId} className="mt-1 block text-[12px] leading-relaxed text-muted-foreground">{text.description}</span>
+              </div>
+              <span aria-hidden="true" className={cx("mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border transition", selected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-transparent")}>
+                <CheckMark />
+              </span>
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {text.tags.map((tag) => <span key={tag} className="rounded-full border border-border/65 bg-muted/45 px-2 py-1 text-[10px] font-bold text-muted-foreground">{tag}</span>)}
+              {familyId === "studio" ? <span className="rounded-full bg-foreground px-2 py-1 text-[10px] font-black text-background">{copy.officialBadge}</span> : null}
+              {selected ? <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-black text-primary">{copy.selected}</span> : null}
+            </div>
+            {selected ? (
+              <div className="relative z-20 mt-3 flex gap-2 border-t border-border/60 pt-3">
+                <button type="button" data-testid={`planner-use-theme-${familyId}`} disabled={optionDisabled} onClick={() => onUseTheme?.(familyId)} className="min-h-11 flex-1 rounded-xl bg-primary px-3 text-[12px] font-black text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">{copy.useTheme}</button>
+                <button type="button" data-testid={`planner-duplicate-theme-${familyId}`} disabled={optionDisabled} onClick={() => onDuplicateTheme?.(familyId)} className="min-h-11 rounded-xl border px-3 text-[12px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">{copy.duplicateTheme}</button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section
@@ -247,106 +364,9 @@ export function PlannerStyleGallery({
 
       <fieldset disabled={disabled} className="p-3 sm:p-4">
         <legend className="sr-only">{copy.title}</legend>
-        <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-3">
-          {visibleFamilies.map((familyId) => {
-            const definition = PLANNER_FAMILIES[familyId];
-            const text = familyTextFor(familyId, familyText);
-            const available = definition.profiles.includes(profile);
-            const selected = value === familyId;
-            const previewUrl = previewUrls?.[familyId];
-            const previewState = previewStates?.[familyId] ?? (previewUrl?.length ? "ready" : "idle");
-            const optionDisabled = disabled || !available;
-            const descriptionId = `${generatedName}-${familyId}-description`;
-
-            return (
-              <label
-                key={familyId}
-                data-testid={`planner-style-${familyId}`}
-                data-family-id={familyId}
-                data-preview-state={previewState}
-                className={cx("group relative block", optionDisabled ? "cursor-not-allowed opacity-55" : "cursor-pointer")}
-              >
-                <input
-                  type="radio"
-                  name={name}
-                  value={familyId}
-                  checked={selected}
-                  disabled={optionDisabled}
-                  aria-describedby={descriptionId}
-                  onChange={() => onValueChange(familyId)}
-                  className="peer sr-only"
-                />
-                <span
-                  className={cx(
-                    "block overflow-hidden rounded-2xl border bg-background/90 shadow-sm transition duration-200",
-                    "peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2",
-                    !optionDisabled && "group-hover:-translate-y-0.5 group-hover:border-primary/35 group-hover:shadow-lg motion-reduce:transform-none",
-                    selected ? "border-primary ring-2 ring-primary/15 shadow-[0_12px_34px_hsl(var(--primary)/.14)]" : "border-border/75",
-                  )}
-                >
-                  <span className="relative block aspect-[16/10] overflow-hidden border-b border-border/60 bg-muted/45">
-                    {previewUrl?.length ? (
-                      <span className="absolute inset-2 grid grid-cols-3 gap-1.5">
-                        {previewUrl.map((url, index) => (
-                          <span key={url} className="relative overflow-hidden rounded-md border border-black/10 bg-white shadow-sm">
-                            <Image
-                              src={url}
-                              alt={index === 0 ? `${copy.previewAlt} ${text.name}` : ""}
-                              fill
-                              unoptimized
-                              sizes="110px"
-                              className="object-contain"
-                            />
-                          </span>
-                        ))}
-                      </span>
-                    ) : (
-                      <FamilyFallbackPreview familyId={familyId} />
-                    )}
-                    <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2">
-                      {previewState === "loading" ? (
-                        <span className="rounded-full border border-white/80 bg-white/90 px-2 py-1 text-[10px] font-bold text-slate-700 shadow-sm backdrop-blur motion-safe:animate-pulse">
-                          {copy.previewLoading}
-                        </span>
-                      ) : previewState === "error" ? (
-                        <span className="rounded-full border border-amber-200 bg-amber-50/95 px-2 py-1 text-[10px] font-bold text-amber-900 shadow-sm">
-                          {copy.previewUnavailable}
-                        </span>
-                      ) : <span />}
-                      {!available ? (
-                        <span className="ml-auto rounded-full bg-slate-950/85 px-2 py-1 text-[10px] font-bold text-white shadow-sm">{copy.digitalOnly}</span>
-                      ) : null}
-                    </span>
-                  </span>
-
-                  <span className="block p-3">
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="min-w-0">
-                        <span className="block text-sm font-black tracking-tight text-foreground">{text.name}</span>
-                        <span id={descriptionId} className="mt-1 block text-[12px] leading-relaxed text-muted-foreground">{text.description}</span>
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={cx(
-                          "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border transition",
-                          selected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-transparent",
-                        )}
-                      >
-                        <CheckMark />
-                      </span>
-                    </span>
-                    <span className="mt-2.5 flex flex-wrap gap-1.5">
-                      {text.tags.map((tag) => (
-                        <span key={tag} className="rounded-full border border-border/65 bg-muted/45 px-2 py-1 text-[10px] font-bold text-muted-foreground">{tag}</span>
-                      ))}
-                      {selected ? <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-black text-primary">{copy.selected}</span> : null}
-                    </span>
-                  </span>
-                </span>
-              </label>
-            );
-          })}
-        </div>
+        {officialFamilies.length ? <section><p className="mb-2 px-1 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.officialTheme}</p><div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-3">{officialFamilies.map(renderFamilyCard)}</div></section> : null}
+        {immaginiaFamilies.length ? <section className={officialFamilies.length ? "mt-5" : undefined}><p className="mb-2 px-1 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.immaginiaThemes}</p><div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-3">{immaginiaFamilies.map(renderFamilyCard)}</div></section> : null}
+        {compatibilityFamilies.length ? <details className="mt-5 rounded-2xl border border-dashed border-border/75 bg-muted/20 p-3"><summary className="cursor-pointer text-[11px] font-black uppercase tracking-[0.14em] text-muted-foreground">{copy.compatibility}</summary><div className="mt-3 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-3">{compatibilityFamilies.map(renderFamilyCard)}</div></details> : null}
       </fieldset>
 
       <div className="border-t border-border/60 bg-background/70 p-3 sm:p-4">

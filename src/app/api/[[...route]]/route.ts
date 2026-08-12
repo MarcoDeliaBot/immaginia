@@ -47,6 +47,7 @@ import misura from "./misura";
 import smtp from "./smtp";
 import adminPublish from "./admin-publish";
 import publishAgent from "./publish-agent";
+import plannerStyles from "./planner-styles";
 
 import authConfig from "@/auth.config";
 
@@ -123,6 +124,7 @@ const routes = app
   .route("/admin/misura", misura)
   .route("/admin/publish", adminPublish)
   .route("/publish-agent", publishAgent)
+  .route("/planner-styles", plannerStyles)
   .route("/health", health)
   .route("/maintenance", maintenance);
 

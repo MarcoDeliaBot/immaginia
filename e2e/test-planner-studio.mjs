@@ -4,6 +4,12 @@ import { BASE_URL, launchOptions } from "./smoke-env.mjs";
 
 const browser = await chromium.launch(launchOptions);
 const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1600, height: 950 } });
+await context.addInitScript(() => {
+  globalThis.__plannerUnhandledRejections = [];
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    globalThis.__plannerUnhandledRejections.push(String(event.reason));
+  });
+});
 const page = await context.newPage();
 let ok = true;
 const errors = [];
@@ -15,6 +21,7 @@ page.on("pageerror", (error) => errors.push(String(error)));
 
 try {
   await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  await page.evaluate(() => localStorage.removeItem("immaginia.planner.styles.v1"));
   await page.getByRole("button", { name: "Planner", exact: true }).evaluate((element) => element.click());
   await page.getByTestId("planner-studio").waitFor({ state: "visible" });
   await page.locator("#planner-start").fill("2027-01");
@@ -60,22 +67,67 @@ try {
     return cards.length === 10 && cards.every((card) => card.getAttribute("data-preview-state") === "ready");
   }, null, { timeout: 45_000 });
   check(await page.getByTestId("planner-style-studio").locator("img").count() === 3, "ogni famiglia mostra copertina e pagine interne PDF reali");
+  check(await styleGallery.getByText(/Tema ufficiale|Official theme/, { exact: true }).first().isVisible(), "la galleria distingue il Tema ufficiale");
+  check(await styleGallery.getByText(/Temi Immaginia|Immaginia themes/, { exact: true }).first().isVisible(), "la galleria mostra i Temi Immaginia");
+  check(await styleGallery.getByText(/Compatibilità|Compatibility/, { exact: true }).first().isVisible(), "la compatibilità con il tema precedente resta dichiarata");
+  check(await page.getByRole("heading", { name: /I miei temi|My themes/, exact: true }).isVisible(), "la libreria I miei temi è visibile");
+  check(await page.getByText(/Dalla community|From the community/, { exact: true }).first().isVisible(), "la sezione Community è visibile");
 
   const accessibility = await new AxeBuilder({ page }).include('[data-testid="planner-studio"]').analyze();
   const blockingAccessibility = accessibility.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical");
   if (blockingAccessibility.length > 0) console.error(JSON.stringify(blockingAccessibility, null, 2));
   check(blockingAccessibility.length === 0, `accessibilità del Planner senza violazioni gravi (${blockingAccessibility.length})`);
 
+  const themeInUse = page.getByTestId("planner-theme-in-use");
+  const themeInUseBeforeFamily = await themeInUse.evaluate((element) => element.textContent?.replace(/\s+/g, " ").trim() ?? "");
   const imageBeforeFamily = await previewPage.locator("img").getAttribute("src");
-  await page.getByTestId("planner-style-modern").click();
-  await page.waitForFunction((previous) => {
-    const image = document.querySelector('[data-testid="planner-preview-page"] img');
-    return image?.getAttribute("src") && image.getAttribute("src") !== previous && document.querySelector('[data-testid="planner-preview-page"]')?.getAttribute("data-preview-status") === "ready";
-  }, imageBeforeFamily, { timeout: 30_000 });
-  check(await page.getByTestId("planner-style-modern").locator("input").isChecked(), "la famiglia scelta aggiorna subito il PDF reale");
+  const modernCard = page.getByTestId("planner-style-modern");
+  await modernCard.click();
+  await modernCard.locator("input").waitFor({ state: "attached" });
+  check(await modernCard.locator("input").isChecked(), "Modern viene selezionato come tema candidato");
+  const useModern = modernCard.getByRole("button", { name: /^(Usa|Use)$/ });
+  await useModern.waitFor({ state: "visible" });
+  const candidateStayedUnapplied = await page.evaluate(({ expectedTheme, expectedImage }) => new Promise((resolve) => {
+    const inUse = document.querySelector('[data-testid="planner-theme-in-use"]');
+    const previewElement = document.querySelector('[data-testid="planner-preview-page"]');
+    if (!inUse || !previewElement) {
+      resolve(false);
+      return;
+    }
+    let timer = 0;
+    const sameSnapshot = () => (
+      inUse.textContent?.replace(/\s+/g, " ").trim() === expectedTheme
+      && previewElement.querySelector("img")?.getAttribute("src") === expectedImage
+    );
+    const observer = new MutationObserver(() => {
+      if (!sameSnapshot()) finish(false);
+    });
+    const finish = (result) => {
+      observer.disconnect();
+      if (timer) clearTimeout(timer);
+      resolve(result);
+    };
+    observer.observe(inUse, { childList: true, characterData: true, subtree: true });
+    observer.observe(previewElement, { attributes: true, childList: true, subtree: true, attributeFilter: ["src", "data-preview-status"] });
+    timer = window.setTimeout(() => finish(sameSnapshot()), 700);
+  }), { expectedTheme: themeInUseBeforeFamily, expectedImage: imageBeforeFamily });
+  check(candidateStayedUnapplied, "selezionare Modern lascia invariati tema in uso e PDF");
+  await useModern.click();
+  await page.waitForFunction(({ previousImage }) => {
+    const inUse = document.querySelector('[data-testid="planner-theme-in-use"]');
+    const previewElement = document.querySelector('[data-testid="planner-preview-page"]');
+    const image = previewElement?.querySelector("img")?.getAttribute("src");
+    return inUse?.textContent?.includes("Modern")
+      && image
+      && image !== previousImage
+      && previewElement?.getAttribute("data-preview-status") === "ready";
+  }, { previousImage: imageBeforeFamily }, { timeout: 30_000 });
+  check((await themeInUse.innerText()).includes("Modern"), "solo Usa applica Modern al tema e al PDF reali");
 
   await page.getByTestId("planner-create-custom-style").click();
-  await page.getByTestId("planner-style-editor").waitFor({ state: "visible" });
+  const styleEditor = page.getByTestId("planner-style-editor");
+  await styleEditor.waitFor({ state: "visible" });
+  check(await styleEditor.getByText(/Bozza privata|Private draft/, { exact: true }).isVisible(), "un nuovo stile personale nasce come bozza privata");
   const imageBeforeCustom = await previewPage.locator("img").getAttribute("src");
   await page.getByTestId("planner-style-name").fill("Atelier E2E");
   await page.getByTestId("planner-style-color-accent").fill("#235789");
@@ -91,12 +143,24 @@ try {
   await page.getByTestId("planner-style-save").click();
   await page.getByText(/Salvato nella tua libreria|Saved to your library/).waitFor({ state: "visible" });
   check(await page.evaluate(() => JSON.parse(localStorage.getItem("immaginia.planner.styles.v1") ?? "{}").styles?.length === 1), "lo stile personale viene salvato nel browser");
+  const savedLocalBeforePublish = await page.evaluate(() => localStorage.getItem("immaginia.planner.styles.v1"));
+  check(await page.locator("body").getAttribute("data-auth") !== "1", "la demo esegue il caso senza account autenticato");
+  await page.getByTestId("planner-style-publish").click();
+  await page.getByText(/Accedi per pubblicare nella community|Sign in to publish to the community/, { exact: true }).waitFor({ state: "visible" });
+  check(await page.evaluate((before) => localStorage.getItem("immaginia.planner.styles.v1") === before, savedLocalBeforePublish), "la pubblicazione richiede un account senza alterare la copia locale");
+  check(await styleEditor.getByText(/Bozza privata|Private draft/, { exact: true }).isVisible(), "dopo il rifiuto la bozza resta privata e modificabile");
   await page.getByTestId("planner-style-duplicate").click();
   check(await page.evaluate(() => JSON.parse(localStorage.getItem("immaginia.planner.styles.v1") ?? "{}").styles?.length === 2), "lo stile personale può essere duplicato");
   await page.getByTestId("planner-style-delete").click();
   check(await page.evaluate(() => JSON.parse(localStorage.getItem("immaginia.planner.styles.v1") ?? "{}").styles?.length === 1), "la copia personale può essere eliminata senza perdere l'originale");
-  await page.getByTestId("planner-saved-style").waitFor({ state: "visible", timeout: 10_000 });
-  check(await page.getByTestId("planner-saved-style").isVisible(), "lo stile salvato resta riutilizzabile nel Planner");
+  const savedStyleCard = page.getByTestId("planner-saved-style");
+  await savedStyleCard.waitFor({ state: "visible", timeout: 10_000 });
+  check(await savedStyleCard.isVisible(), "lo stile salvato resta riutilizzabile nel Planner");
+  const savedStylePreview = savedStyleCard.getByTestId("planner-theme-real-preview");
+  await page.waitForFunction(() => (
+    document.querySelector('[data-testid="planner-saved-style"] [data-testid="planner-theme-real-preview"]')?.getAttribute("data-preview-state") === "ready"
+  ), null, { timeout: 30_000 });
+  check(await savedStylePreview.locator("img").count() === 3, "il tema salvato mostra tre miniature PDF reali caricate su richiesta");
 
   await page.getByRole("button", { name: /Back|Indietro/ }).click();
   await page.getByTestId("planner-profile-kdp").click();
@@ -123,7 +187,9 @@ try {
   const mobileFits = await mobile.getByTestId("planner-studio").evaluate((element) => element.scrollWidth <= element.clientWidth + 1);
   check(mobileFits, "nessun overflow orizzontale nel dialog mobile");
   await mobile.close();
-  check(errors.length === 0, `nessun errore JavaScript (${errors.length})`);
+  const unhandledRejections = await page.evaluate(() => globalThis.__plannerUnhandledRejections ?? []);
+  check(unhandledRejections.length === 0, `nessuna Promise rifiutata senza gestione (${unhandledRejections.length})`);
+  check(errors.length === 0, `nessun pageerror JavaScript (${errors.length})`);
 } catch (error) {
   check(false, String(error).slice(0, 180));
 } finally {

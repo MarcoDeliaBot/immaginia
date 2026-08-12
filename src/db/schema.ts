@@ -754,6 +754,93 @@ export const brandKit = pgTable("brand_kit", {
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// Stili personali del Planner sincronizzati con l'account. Lo snapshot resta
+// testo JSON perché viene sempre letto e scritto per intero, dopo la
+// normalizzazione del parser Planner; scomporlo in decine di colonne renderebbe
+// ogni evoluzione grafica una migrazione.
+export const plannerStyles = pgTable(
+  "planner_style",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    revision: integer("revision").notNull().default(1),
+    style: text("style").notNull(),
+    sourcePublicationId: text("sourcePublicationId"),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => ({
+    userUpdatedIdx: index("planner_style_user_updated_idx").on(
+      table.userId,
+      table.updatedAt,
+    ),
+  }),
+);
+
+// La community legge una COPIA del tema pubblicato, non la riga privata. In
+// questo modo continuare a lavorare sul proprio stile non cambia ciò che altre
+// persone vedono o copiano finché l'autore non pubblica di nuovo.
+export const plannerStylePublications = pgTable(
+  "planner_style_publication",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    sourceStyleId: text("sourceStyleId")
+      .notNull()
+      .references(() => plannerStyles.id, { onDelete: "cascade" }),
+    authorId: text("authorId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    description: text("description"),
+    style: text("style").notNull(),
+    snapshotRevision: integer("snapshotRevision").notNull(),
+    revision: integer("revision").notNull().default(1),
+    copyCount: integer("copyCount").notNull().default(0),
+    publishedAt: timestamp("publishedAt", { mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+    withdrawnAt: timestamp("withdrawnAt", { mode: "date" }),
+  },
+  (table) => ({
+    sourceUnique: uniqueIndex("planner_style_publication_source_idx").on(
+      table.sourceStyleId,
+    ),
+    galleryIdx: index("planner_style_publication_gallery_idx").on(
+      table.withdrawnAt,
+      table.publishedAt,
+    ),
+  }),
+);
+
+// Registro idempotente delle persone che hanno copiato una pubblicazione.
+// La copia privata puo essere cancellata e ricreata, ma il contatore pubblico
+// aumenta una sola volta per coppia pubblicazione/account.
+export const plannerStylePublicationCopies = pgTable(
+  "planner_style_publication_copy",
+  {
+    publicationId: text("publicationId")
+      .notNull()
+      .references(() => plannerStylePublications.id, { onDelete: "cascade" }),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    firstCopiedAt: timestamp("firstCopiedAt", { mode: "date" })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => ({
+    publicationUserPk: primaryKey({
+      columns: [table.publicationId, table.userId],
+    }),
+  }),
+);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // IL REGISTRO DEI PIANI ASSEGNATI A MANO (3/8, v38)
 //

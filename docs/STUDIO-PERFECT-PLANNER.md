@@ -1,5 +1,35 @@
 # Studio — «Perfect Planner»
 
+> **Aggiornamento 12 agosto 2026 — libreria temi privata e Community.** Il
+> tema ufficiale **Studio Immaginia** resta sempre presente, protetto e
+> duplicabile. La libreria distingue ora Tema ufficiale, Temi Immaginia,
+> Compatibilità, I miei temi e Community. Un tema creato o duplicato nasce
+> **privato**; chi ha un account lo ritrova sugli altri dispositivi, mentre in
+> assenza di sessione o rete continua a funzionare la copia locale del browser.
+> La pubblicazione nella Community avviene soltanto con il comando esplicito
+> «Pubblica» e crea una fotografia indipendente: le modifiche successive non
+> cambiano ciò che gli altri vedono finché l'autore non sceglie «Aggiorna».
+> «Ritira» nasconde la pubblicazione senza cancellare il tema privato. Un tema
+> ancora pubblico non può essere eliminato per errore.
+>
+> Usare un tema della Community salva una **copia personale con un nuovo
+> identificatore**: nessuno può modificare l'originale dell'autore. Ogni
+> Planner conserva inoltre lo snapshot completo del tema in uso, quindi
+> rinominare, aggiornare, ritirare o eliminare una voce della libreria non
+> altera i PDF configurati in precedenza. Il server applica proprietà dalla
+> sessione, revisioni anti-sovrascrittura, limite di 24 temi e 256 KiB, e
+> separa le righe private dagli snapshot pubblici. Il tema Classico originale
+> conserva le quattro palette storiche e la geometria della copertina, senza
+> rinunciare alle correzioni del nuovo renderer.
+>
+> **Confine di questa tranche:** restano fuori preferiti, segnalazioni e
+> moderazione editoriale della Community, collegamenti pubblici diretti,
+> import/export dalla schermata, caricamento di font arbitrari e modifica
+> libera di ogni singolo elemento della pagina. Le due nuove tabelle sono una
+> migrazione additiva: finché non viene applicata dal pannello Admin, il
+> Planner degrada onestamente alla libreria locale e non dichiara un falso
+> salvataggio cloud.
+
 > **Aggiornamento 12 agosto 2026 — dieci famiglie reali e Atelier personale
 > consegnati.** Planner Studio offre **Studio Immaginia** come nuova base
 > predefinita, otto famiglie strutturali — Minimal, Elegant, Botanical,
@@ -18,7 +48,9 @@
 > ritmo, header/footer, linguette, impaginazioni interne, area sicura e
 > abbondanza. Gli stili personali possono essere nominati, salvati, riaperti,
 > duplicati ed eliminati e si riutilizzano in altri Planner nello stesso
-> browser.
+> browser. L'aggiornamento successivo dello stesso giorno aggiunge la libreria
+> account e la pubblicazione volontaria in Community, mantenendo il browser
+> come ripiego offline.
 >
 > **Parità e prove misurate:** 18 confronti fra PDF completo e anteprima
 > (Studio, Modern e uno stile personale; copertina, anno, mese, modulo,
@@ -29,12 +61,12 @@
 > browser desktop/mobile, accessibilità senza violazioni gravi, typecheck,
 > lint, build e budget di qualità.
 >
-> **Limiti reali:** l'Atelier combina strutture curate, ma non è ancora un
+> **Limiti reali al momento di quella consegna:** l'Atelier combina strutture curate, ma non è ancora un
 > canvas libero per spostare ogni elemento di una singola pagina. I font
 > disponibili sono i tre incorporabili e coerenti con il PDF; non si caricano
-> ancora caratteri arbitrari. La libreria è locale al browser (massimo 24
-> stili e 256 KiB), senza sincronizzazione account/dispositivi e senza
-> import/export nell'interfaccia. Restano fuori feste nazionali,
+> ancora caratteri arbitrari. La libreria era locale al browser (massimo 24
+> stili e 256 KiB); l'aggiornamento successivo aggiunge la sincronizzazione
+> account e la Community, ma non l'import/export nell'interfaccia. Restano fuori feste nazionali,
 > marketplace/pacchetto Etsy, licenza commerciale e master Fabric → SVG
 > liberamente disegnabile.
 

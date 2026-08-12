@@ -24,6 +24,38 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (terzo blocco) - Planner: temi privati, account e Community esplicita
+
+Marco ha chiarito che **Studio Immaginia deve restare sempre**: non viene
+sostituito dai temi personali. Planner Studio distingue Tema ufficiale, otto
+Temi Immaginia, Classico originale in Compatibilita', I miei temi e Community.
+La selezione nella galleria serve a vedere le tre pagine PDF reali; il comando
+«Usa» applica il tema. Un solo snapshot completo resta incorporato nel Planner,
+percio' modifiche successive alla libreria non alterano un PDF gia' impostato.
+
+I temi creati o duplicati nascono privati. Con un account vengono salvati nella
+nuova tabella additiva `planner_style`; senza sessione o quando il servizio dati
+non risponde rimane il fallback locale versionato (24 temi, 256 KiB). La
+pubblicazione e' un gesto esplicito e scrive uno snapshot separato in
+`planner_style_publication`. Modificare il privato non cambia la Community:
+serve «Aggiorna». «Ritira» revoca la visibilita' senza cancellare il privato;
+un tema ancora pubblico non puo' essere eliminato. «Usa e salva copia» assegna
+nuovo ID e proprietario, senza alcun legame live con l'originale.
+
+La frontiera server prende sempre il proprietario dalla sessione, usa revisioni
+per evitare sovrascritture, filtra ogni mutazione per proprietario e serializza
+pubblicazione/cancellazione. La migrazione e' registrata nel pannello Admin ma
+non viene applicata da questo task. Prima della migrazione l'interfaccia degrada
+alla libreria locale senza dichiarare un falso salvataggio cloud. I test coprono
+privacy iniziale, publish/republish, ritiro, copia, snapshot immutabile,
+ownership/IDOR, revisioni, input ostili, Classico storico e 91/456 pagine.
+
+Il Classico originale conserva le palette storiche minimal, botanica,
+terracotta e notte e la geometria della vecchia copertina, continuando pero' a
+usare il renderer nuovo con le correzioni di stampa. Restano fuori da questa
+tranche moderazione/preferiti/segnalazioni della Community, link pubblici,
+import/export nella UI, font arbitrari e modifica libera della singola pagina.
+
 ## 12 agosto 2026 (secondo blocco) - la voce di /sign-in e due promesse AI rimesse al loro confine
 
 Marco ha approvato per la pagina `/sign-in` questo copy:

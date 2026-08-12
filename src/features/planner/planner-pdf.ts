@@ -164,6 +164,7 @@ const drawTabs = (
   height: number,
   linkAnnotations: boolean,
 ) => {
+  if (style.family === "legacy" && !spec.hyperlinks) return;
   const { palette } = style;
   const months = [...map.monthPageByMonth.keys()];
   const tabHeight = Math.min(30, (height - 88) / (months.length + 1));
@@ -324,15 +325,29 @@ const drawCover = (
 
   if (style.cover === "studio-orbs" || style.cover === "legacy-orbs") {
     setFill(pdf, palette.accentSoft);
-    pdf.circle(area.x + area.w * 0.82, area.y + area.h * 0.18, area.w * 0.29, "F");
+    pdf.circle(
+      area.x + area.w * (style.cover === "legacy-orbs" ? 0.78 : 0.82),
+      area.y + area.h * (style.cover === "legacy-orbs" ? 0.2 : 0.18),
+      area.w * (style.cover === "legacy-orbs" ? 0.27 : 0.29),
+      "F",
+    );
     setFill(pdf, palette.accent);
-    pdf.circle(area.x + area.w * 0.08, area.y + area.h * 0.82, area.w * 0.17, "F");
+    pdf.circle(
+      area.x + area.w * (style.cover === "legacy-orbs" ? 0.12 : 0.08),
+      area.y + area.h * (style.cover === "legacy-orbs" ? 0.78 : 0.82),
+      area.w * (style.cover === "legacy-orbs" ? 0.16 : 0.17),
+      "F",
+    );
     if (style.cover === "studio-orbs") {
       setDraw(pdf, palette.accent);
       pdf.setLineWidth(3);
       pdf.line(cx - 27, area.y + area.h * 0.37, cx + 27, area.y + area.h * 0.37);
     }
-    title(cx, area.y + area.h * 0.45, area.w * 0.78);
+    title(
+      cx,
+      area.y + area.h * (style.cover === "legacy-orbs" ? 0.43 : 0.45),
+      area.w * (style.cover === "legacy-orbs" ? 0.76 : 0.78),
+    );
     if (style.cover === "studio-orbs") {
       setText(pdf, palette.muted);
       pdf.setFont(style.bodyFont, "bold");
@@ -443,13 +458,20 @@ const drawCover = (
     pdf.text("01 / 12  ·  52 / 52  ·  365", cx, area.y + area.h * 0.59, { align: "center" });
   }
 
-  const startBox = { x: area.x + area.w * 0.31, y: area.y + area.h * 0.68, w: area.w * 0.38, h: 42 };
+  const legacyCover = style.cover === "legacy-orbs";
+  const startBox = {
+    x: area.x + area.w * (legacyCover ? 0.29 : 0.31),
+    y: area.y + area.h * (legacyCover ? 0.61 : 0.68),
+    w: area.w * (legacyCover ? 0.42 : 0.38),
+    h: 42,
+  };
   setFill(pdf, palette.ink);
-  pdf.roundedRect(startBox.x, startBox.y, startBox.w, startBox.h, Math.min(16, style.radius), Math.min(16, style.radius), "F");
+  const startRadius = legacyCover ? 16 : Math.min(16, style.radius);
+  pdf.roundedRect(startBox.x, startBox.y, startBox.w, startBox.h, startRadius, startRadius, "F");
   setText(pdf, palette.page);
   pdf.setFont(style.bodyFont, "bold");
-  pdf.setFontSize(9 * style.bodyScale);
-  pdf.text(`${labels.openPlanner.toUpperCase()}  ›`, startBox.x + startBox.w / 2, startBox.y + 26, { align: "center" });
+  pdf.setFontSize((legacyCover ? 10 : 9) * style.bodyScale);
+  pdf.text(legacyCover ? "START  >" : `${labels.openPlanner.toUpperCase()}  ›`, startBox.x + startBox.w / 2, startBox.y + 26, { align: "center" });
   linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.pageNumberById.get("year"), startBox);
 };
 
@@ -763,7 +785,9 @@ const renderPlannerPage = ({
   const { palette } = style;
   drawBackground(pdf, widthPt, heightPt, style, spec);
   const margins = pageMargins(spec, pageNumber, map.pages.length, widthPt, style);
-  const tabRoom = page.kind === "cover" ? 0 : Math.min(style.tabs === "bubble" ? 44 : 38, widthPt * 0.07);
+  const tabRoom = page.kind === "cover" || (style.family === "legacy" && !spec.hyperlinks)
+    ? 0
+    : Math.min(style.tabs === "bubble" ? 44 : 38, widthPt * 0.07);
   const area = {
     x: margins.left,
     y: margins.top,

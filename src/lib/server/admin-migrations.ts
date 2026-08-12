@@ -98,6 +98,9 @@ export const MIGRATED_TABLES = [
   "ticket.roadmapTitolo",
   "ticket_event",
   "ticket_feedback",
+  "planner_style",
+  "planner_style_publication",
+  "planner_style_publication_copy",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -795,6 +798,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v52();
   await v53();
   await v54();
+  await v55();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2021,6 +2025,73 @@ const v54 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "ticket_feedback_user_idx"
       ON "ticket_feedback" ("userId", "createdAt")
+  `);
+};
+
+// v55 (12/8) - STILI PLANNER PRIVATI E SNAPSHOT PUBBLICI.
+//
+// Lo stile che una persona continua a modificare e la versione visibile nella
+// community sono righe diverse. Pubblicare fotografa il JSON normalizzato;
+// modifiche successive al privato non riscrivono cio che altri stanno vedendo.
+const v55 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_style" (
+      "id" text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "name" text NOT NULL,
+      "revision" integer NOT NULL DEFAULT 1
+        CONSTRAINT "planner_style_revision_positive" CHECK ("revision" > 0),
+      "style" text NOT NULL,
+      "sourcePublicationId" text,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_style_user_updated_idx"
+      ON "planner_style" ("userId", "updatedAt")
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_style_publication" (
+      "id" text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+      "sourceStyleId" text NOT NULL
+        REFERENCES "planner_style"("id") ON DELETE CASCADE,
+      "authorId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "title" text NOT NULL,
+      "description" text,
+      "style" text NOT NULL,
+      "snapshotRevision" integer NOT NULL
+        CONSTRAINT "planner_style_publication_snapshot_revision_positive"
+        CHECK ("snapshotRevision" > 0),
+      "revision" integer NOT NULL DEFAULT 1
+        CONSTRAINT "planner_style_publication_revision_positive"
+        CHECK ("revision" > 0),
+      "copyCount" integer NOT NULL DEFAULT 0
+        CONSTRAINT "planner_style_publication_copy_count_nonnegative"
+        CHECK ("copyCount" >= 0),
+      "publishedAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now(),
+      "withdrawnAt" timestamp
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "planner_style_publication_source_idx"
+      ON "planner_style_publication" ("sourceStyleId")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_style_publication_gallery_idx"
+      ON "planner_style_publication" ("withdrawnAt", "publishedAt")
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_style_publication_copy" (
+      "publicationId" text NOT NULL
+        REFERENCES "planner_style_publication"("id") ON DELETE CASCADE,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "firstCopiedAt" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("publicationId", "userId")
+    )
   `);
 };
 

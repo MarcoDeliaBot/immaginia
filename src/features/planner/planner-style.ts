@@ -245,11 +245,39 @@ const BASE_PALETTES = {
   }),
 } satisfies Record<Exclude<PlannerPaletteId, "legacy" | "terracotta" | "midnight">, PlannerPalette>;
 
+/**
+ * Original Planner Studio palettes, kept as an append-only compatibility set.
+ * Existing planners created before layout families must not silently inherit a
+ * redesigned palette when they are opened or exported again.
+ */
+export const LEGACY_PLANNER_PALETTES = Object.freeze({
+  minimal: definePalette({
+    page: "#FAFAF8", surface: "#FFFFFF", ink: "#17202A", muted: "#667085",
+    line: "#D9DEE5", accent: "#335CFF", accentAlt: "#335CFF", accentSoft: "#E8EDFF",
+    accentInk: "#1737AE", onAccent: "#FFFFFF", functionalGrid: "#667085", subtleRule: "#D9DEE5",
+  }),
+  botanical: definePalette({
+    page: "#FBF8F0", surface: "#FFFDF8", ink: "#24362B", muted: "#65736A",
+    line: "#CBD4CC", accent: "#3D7651", accentAlt: "#3D7651", accentSoft: "#DDEBDD",
+    accentInk: "#24492F", onAccent: "#FFFFFF", functionalGrid: "#65736A", subtleRule: "#CBD4CC",
+  }),
+  terracotta: definePalette({
+    page: "#FFF9F4", surface: "#FFFFFF", ink: "#382820", muted: "#7D6B61",
+    line: "#E7D4C9", accent: "#C76542", accentAlt: "#C76542", accentSoft: "#F6DED1",
+    accentInk: "#7D351F", onAccent: "#FFFFFF", functionalGrid: "#7D6B61", subtleRule: "#E7D4C9",
+  }),
+  midnight: definePalette({
+    page: "#172032", surface: "#202C43", ink: "#F6F7FB", muted: "#BCC6D9",
+    line: "#43516B", accent: "#7DD3FC", accentAlt: "#7DD3FC", accentSoft: "#263B55",
+    accentInk: "#E7F7FF", onAccent: "#172032", functionalGrid: "#BCC6D9", subtleRule: "#43516B",
+  }),
+} satisfies Record<"minimal" | "botanical" | "terracotta" | "midnight", PlannerPalette>);
+
 export const PLANNER_PALETTES: Record<PlannerPaletteId, PlannerPalette> = {
   ...BASE_PALETTES,
-  legacy: BASE_PALETTES.botanical,
-  terracotta: BASE_PALETTES.creative,
-  midnight: BASE_PALETTES["dark-digital"],
+  legacy: LEGACY_PLANNER_PALETTES.botanical,
+  terracotta: LEGACY_PLANNER_PALETTES.terracotta,
+  midnight: LEGACY_PLANNER_PALETTES.midnight,
 };
 
 const ALL_PROFILES = ["digital", "print", "kdp"] as const satisfies readonly PlannerProfile[];
@@ -464,11 +492,19 @@ export const resolvePlannerStyle = (spec: PlannerStyleSource): PlannerResolvedSt
   const family = PLANNER_FAMILIES[familyId];
   const theme = custom?.baseTheme ?? requestedTheme;
   const { id: _id, defaultTheme: _defaultTheme, ...base } = family;
+  const historicPalette = familyId === "legacy"
+    ? LEGACY_PLANNER_PALETTES[
+      (theme === "legacy" ? "botanical" : theme) as keyof typeof LEGACY_PLANNER_PALETTES
+    ]
+    : undefined;
+  const palette = historicPalette ?? PLANNER_PALETTES[theme];
   return {
     ...base,
     family: familyId,
     theme,
-    palette: normalizePlannerPalette(custom?.palette, PLANNER_PALETTES[theme]),
+    // Built-in legacy colours remain byte-for-byte stable. Custom palettes
+    // still pass through the contrast and input normaliser.
+    palette: custom ? normalizePlannerPalette(custom.palette, palette) : palette,
     displayFont: custom?.displayFont ?? family.displayFont,
     bodyFont: custom?.bodyFont ?? family.bodyFont,
     titleScale: custom?.titleScale ?? family.titleScale,
