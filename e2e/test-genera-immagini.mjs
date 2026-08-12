@@ -1,4 +1,6 @@
 import { chromium } from "playwright";
+import sharp from "sharp";
+
 import { BASE_URL } from "./e2e-base.mjs";
 
 // GENERATORE DI IMMAGINI, PAGINA DEDICATA (26/7, punto 8 della coda).
@@ -18,8 +20,63 @@ const check = (condition, message) => {
   if (!condition) failures.push(message);
 };
 
-const PNG =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+// ── LE PROPORZIONI ARRIVANO FINO ALLO SCHERMO (voce 106, 12/8) ──────────────
+//
+// ⚠️ QUI SERVONO IMMAGINI **VERE**. Fino al 12/8 questa suite usava un PNG da
+// 1 × 1 scritto in base64 dentro il file, e andava bene finché si verificava
+// che l'immagine ci fosse.
+// Le prove nuove misurano il riquadro in cui l'immagine viene disegnata e lo
+// confrontano con le misure naturali del file: con un pixel quadrato ogni
+// rapporto darebbe 1, e la prova sarebbe verde anche col difetto. Si fabbricano
+// con `sharp` — già dipendenza del progetto — alle misure esatte che servono.
+const immagineVera = async (width, height) => {
+  const dati = await sharp({
+    create: { width, height, channels: 3, background: { r: 12, g: 24, b: 48 } },
+  })
+    .png()
+    .toBuffer();
+  return `data:image/png;base64,${dati.toString("base64")}`;
+};
+
+// ⚠️ 1232 × 688 E NON 1216 × 688, cioè NON la misura del preset «Orizzontale
+// 16:9». È il cuore della prova: il fornitore ha arrotondato di un quanto (16
+// pixel, quelli che FLUX dichiara), il server ha misurato il file e ha
+// accettato — 1,3 % di scarto, dentro la tolleranza — e da qui in avanti tutto
+// deve usare **1232**. Chi tornasse a costruire il progetto con
+// `ratioSize(image.ratio)` scriverebbe 1216, e questa suite diventerebbe rossa.
+const LARGA_VERA = { width: 1232, height: 688 };
+const IMG_LARGA = await immagineVera(LARGA_VERA.width, LARGA_VERA.height);
+const RITRATTO_VERO = { width: 896, height: 1184 };
+const IMG_RITRATTO = await immagineVera(RITRATTO_VERO.width, RITRATTO_VERO.height);
+const IMG_QUADRATA = await immagineVera(1024, 1024);
+
+/** Il rapporto del riquadro in cui l'immagine è disegnata davvero. */
+const rapportoDisegnato = (locator) =>
+  locator.evaluate((nodo) => {
+    const box = nodo.getBoundingClientRect();
+    return {
+      disegnato: box.height > 0 ? box.width / box.height : 0,
+      naturale: nodo.naturalHeight > 0 ? nodo.naturalWidth / nodo.naturalHeight : 0,
+      classi: nodo.className,
+      // Le misure DICHIARATE nell'etichetta: vedi il commento della prova che
+      // le usa — non sono la stessa cosa del riquadro disegnato.
+      larghezzaDichiarata: nodo.getAttribute("width"),
+      altezzaDichiarata: nodo.getAttribute("height"),
+    };
+  });
+
+/**
+ * Due rapporti sono lo stesso rapporto a meno dell'arrotondamento del layout.
+ *
+ * ⚠️ MEZZO PER CENTO, e il numero e' stato scelto misurando. Il primo tentativo
+ * diceva 2 %, ed era una soglia che NON distingueva il difetto: fra il preset
+ * (1216 × 688) e la misura vera dell'immagine di prova (1232 × 688) corre l'1,3
+ * %, quindi una pagina tornata a fidarsi del preset sarebbe rimasta verde. Il
+ * riquadro disegnato lo decide il rapporto dichiarato, e l'arrotondamento del
+ * layout su un riquadro da ~480 px vale meno dello 0,05 %: mezzo per cento e'
+ * dieci volte il rumore e due volte e mezzo piu' stretto del difetto.
+ */
+const stessoRapporto = (a, b) => a > 0 && b > 0 && Math.abs(a - b) / b < 0.005;
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -105,10 +162,34 @@ await pg.route("**/api/ai/generate-image", async (route) => {
       body: JSON.stringify({ error: "rate limit" }),
     });
   }
+  // Il rifiuto del server quando il fornitore manda un'altra proporzione
+  // (voce 106): 422, la parola in codice per i log **e** la frase per chi
+  // legge. La pagina deve mostrare la seconda, non la prima.
+  if (mode === "proporzione") {
+    return route.fulfill({
+      status: 422,
+      contentType: "application/json",
+      body: JSON.stringify({
+        data: "",
+        error: "proporzione-sbagliata",
+        messaggio:
+          "Il servizio ha restituito un'immagine 1024×1024, che non ha le proporzioni che hai chiesto (Orizzontale 16:9, 1216×688). Non te la consegniamo ritagliata né stirata: riprova, di solito al secondo tentativo arriva giusta.",
+        width: 1024,
+        height: 1024,
+      }),
+    });
+  }
+  // ⚠️ La risposta porta le misure VERE del file, non quelle del preset: è il
+  // contratto nuovo della rotta (voce 106).
   return route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify({ data: PNG }),
+    body: JSON.stringify({
+      data: IMG_LARGA,
+      width: LARGA_VERA.width,
+      height: LARGA_VERA.height,
+      rapporto: 1.7907,
+    }),
   });
 });
 
@@ -159,6 +240,41 @@ try {
     "il risultato si può scaricare",
   );
 
+  // ── L'ANTEPRIMA NON RITAGLIA (voce 106, criterio D) ──────────────────────
+  // Non si guarda una classe CSS: si misura il riquadro in cui l'immagine è
+  // disegnata e lo si confronta con le misure naturali del file. Un
+  // contenitore quadrato con riempimento darebbe rapporto 1 su un'immagine che
+  // vale 1,79, ed è esattamente il difetto della voce.
+  const anteprima = await rapportoDisegnato(
+    pg.locator('[data-testid="genera-result-item"] img').first(),
+  );
+  check(
+    stessoRapporto(anteprima.disegnato, LARGA_VERA.width / LARGA_VERA.height),
+    `l'anteprima ha il rapporto vero dell'immagine (${anteprima.disegnato.toFixed(3)} contro ${(LARGA_VERA.width / LARGA_VERA.height).toFixed(3)})`,
+  );
+  check(
+    stessoRapporto(anteprima.disegnato, anteprima.naturale),
+    `l'immagine intera ci sta dentro, non è tagliata (naturale ${anteprima.naturale.toFixed(3)})`,
+  );
+  check(
+    !anteprima.classi.includes("object-cover") &&
+      !anteprima.classi.includes("aspect-square"),
+    `l'anteprima non usa né il riempimento né il quadrato (${anteprima.classi})`,
+  );
+  // ⚠️ E LE MISURE DICHIARATE, che sono una cosa DIVERSA dal riquadro disegnato.
+  // Scoperto rimettendo il difetto apposta (12/8): con le misure del preset al
+  // posto di quelle vere le tre prove qui sopra restavano VERDI. Non è un
+  // difetto loro: un'immagine già caricata prende il rapporto del riquadro da
+  // sé stessa — l'etichetta conta solo *prima* che arrivi. Ed è proprio lì che
+  // serve: è il posto che la pagina tiene occupato mentre l'immagine viaggia, e
+  // dichiararlo sbagliato fa saltare il testo sotto al primo fotogramma. Le tre
+  // prove sopra vedono il ritaglio; questa vede la dichiarazione.
+  check(
+    anteprima.larghezzaDichiarata === String(LARGA_VERA.width) &&
+      anteprima.altezzaDichiarata === String(LARGA_VERA.height),
+    `il posto tenuto occupato prima dell'arrivo è quello vero (${anteprima.larghezzaDichiarata}×${anteprima.altezzaDichiarata})`,
+  );
+
   // Errore del servizio: si riferisce, non si ingoia
   mode = "error";
   await pg.click('[data-testid="genera-send"]');
@@ -179,6 +295,29 @@ try {
     { timeout: 20_000 },
   );
   check(true, "superato il limite si dice qual è il limite e che basta aspettare");
+
+  // ── PROPORZIONE SBAGLIATA: SI RIFIUTA, E LO SI SPIEGA (voce 106, criterio C)
+  // Il server ha misurato il file e ha visto che non è quello che era stato
+  // chiesto. Alla persona deve arrivare la frase, non la parola in codice:
+  // «proporzione-sbagliata» scritto in faccia a qualcuno non è un messaggio.
+  mode = "proporzione";
+  await pg.click('[data-testid="genera-send"]');
+  await pg.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="genera-error"]')
+        ?.textContent?.includes("1024×1024"),
+    { timeout: 20_000 },
+  );
+  const rifiuto = await pg.textContent('[data-testid="genera-error"]');
+  check(
+    rifiuto.includes("1216×688") && rifiuto.includes("Orizzontale 16:9"),
+    "il rifiuto dice che cosa era stato chiesto, non solo che cosa è arrivato",
+  );
+  check(
+    !rifiuto.includes("proporzione-sbagliata"),
+    `alla persona arriva la frase, non la parola in codice (${rifiuto.slice(0, 60)}…)`,
+  );
 
   // Le immagini già generate restano: un errore non porta via il lavoro fatto
   check(
@@ -245,9 +384,33 @@ try {
     pg.url().includes("/editor/nuovo-progetto"),
     `porta all'editor sul progetto nuovo (${pg.url().split("/").slice(-2).join("/")})`,
   );
+  // ⚠️ RISCRITTA IL 12/8 (voce 106), E LA VECCHIA PASSAVA PER IL MOTIVO
+  // SBAGLIATO. Cercava `1216 × 688` mentre il finto server restituiva un PNG da
+  // **1 × 1**: l'unico modo di ottenere quei numeri era che il codice li
+  // prendesse dal PRESET, cioè proprio il difetto che la voce 106 doveva
+  // togliere. La prova proteggeva l'intenzione giusta — «il progetto non deve
+  // nascere quadrato» — con un metodo che confermava il difetto, ed è il caso
+  // di scuola della verifica che passa per il motivo sbagliato.
+  // Adesso il finto server manda un'immagine VERA da 1232 × 688 e dichiara
+  // quelle misure: 1232 non è il preset, quindi questo confronto si può
+  // superare **solo** leggendo la risposta.
   check(
-    creato?.width === 1216 && creato?.height === 688,
-    "il progetto nasce con le proporzioni dell'immagine, non quadrato",
+    creato?.width === LARGA_VERA.width && creato?.height === LARGA_VERA.height,
+    `il progetto nasce con le misure vere dell'immagine (${creato?.width}×${creato?.height})`,
+  );
+  check(
+    creato?.width !== 1216,
+    "e non con quelle del preset, che sono un'altra cosa",
+  );
+  const dentroImmagine = JSON.parse(creato?.json ?? "{}").objects?.find(
+    (o) => o.type === "image",
+  );
+  check(
+    dentroImmagine?.width === LARGA_VERA.width &&
+      dentroImmagine?.height === LARGA_VERA.height &&
+      dentroImmagine?.scaleX === 1 &&
+      dentroImmagine?.scaleY === 1,
+    "l'immagine dentro il progetto non è né stirata né rimpicciolita (scala 1:1)",
   );
   const dentro = JSON.parse(creato?.json ?? "{}");
   check(
@@ -260,6 +423,99 @@ try {
   );
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);
+}
+
+// ── 3bis) LA DIFESA DEL BROWSER QUANDO IL SERVER NON MANDA LE MISURE ────────
+//
+// (voce 106, seconda revisione Codex del 12/8.) La pagina sa misurare da sola
+// l'immagine quando la risposta non porta le misure — una versione vecchia del
+// server, durante il tempo in cui le due convivono. La prima stesura si fermava
+// lì: misurava e poi accettava qualunque cosa, cioè rimetteva il difetto proprio
+// nella finestra in cui è più probabile incontrarlo. Adesso applica lo stesso
+// confronto del server, e queste due prove lo verificano nelle due direzioni —
+// perché una difesa che dice sempre «no» non è una difesa, è un guasto.
+const legacy = await context.newPage();
+let corpoLegacy = { data: IMG_QUADRATA };
+await legacy.route("**/api/ai/generate-image", (route) =>
+  route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify(corpoLegacy),
+  }),
+);
+let progettoLegacy = null;
+await legacy.route("**/api/projects", (route) => {
+  if (route.request().method() !== "POST") return route.fallback();
+  progettoLegacy = JSON.parse(route.request().postData() || "{}");
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ data: { id: "progetto-legacy" } }),
+  });
+});
+
+try {
+  await legacy.goto(`${BASE_URL}/dev/genera-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await legacy.waitForSelector('[data-testid="genera-send"]', { timeout: 30_000 });
+  await legacy.fill(
+    '[data-testid="genera-prompt"]',
+    "un faro sulla scogliera al tramonto, mare mosso, luce dorata",
+  );
+  await legacy.click('[data-testid="genera-ratio-orizzontale"]');
+
+  // (a) DIREZIONE NEGATIVA: risposta senza misure, immagine quadrata, richiesta
+  // 16:9. Il browser misura e rifiuta, con la stessa frase del server.
+  await legacy.click('[data-testid="genera-send"]');
+  await legacy.waitForSelector('[data-testid="genera-error"]', { timeout: 20_000 });
+  const testoLegacy = await legacy.textContent('[data-testid="genera-error"]');
+  check(
+    testoLegacy.includes("1024×1024") && testoLegacy.includes("Orizzontale 16:9"),
+    `senza le misure dal server il browser misura e rifiuta lo stesso (${testoLegacy.slice(0, 50)}…)`,
+  );
+  check(
+    (await legacy.locator('[data-testid="genera-result-item"]').count()) === 0,
+    "e l'immagine sbagliata non entra fra i risultati",
+  );
+
+  // (b) DIREZIONE POSITIVA, e viene subito dopo apposta: la stessa risposta
+  // senza misure, ma con un'immagine giusta, deve essere ACCETTATA. Una difesa
+  // che dice sempre «no» non è una difesa, è un guasto.
+  corpoLegacy = { data: IMG_LARGA };
+  await legacy.click('[data-testid="genera-send"]');
+  await legacy.waitForSelector('[data-testid="genera-result-item"]', { timeout: 20_000 });
+  check(true, "e un'immagine giusta senza misure viene accettata, non rifiutata per prudenza");
+
+  // (c) MISURE FRAZIONARIE IN UNA RISPOSTA RIUSCITA (revisione Codex, 12/8).
+  // Larghezza e altezza sono PIXEL: `1232.5` non è una misura, è un numero che
+  // somiglia a una misura. Non si arrotonda per conto nostro — un
+  // arrotondamento è un'invenzione, e su un lato solo cambia il rapporto — si
+  // scarta e si rimisura il file, che è l'unica fonte che non stiamo indovinando.
+  corpoLegacy = { data: IMG_LARGA, width: 1232.5, height: 688.25 };
+  await legacy.click('[data-testid="genera-send"]');
+  await legacy.waitForFunction(
+    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 2,
+    { timeout: 20_000 },
+  );
+  check(true, "una risposta con misure frazionarie non viene rifiutata: si rimisura il file");
+
+  await legacy.locator('[data-testid="genera-apri-editor"]').first().click();
+  await legacy.waitForFunction(() => location.pathname.includes("/editor/"), {
+    timeout: 20_000,
+  });
+  check(
+    progettoLegacy?.width === LARGA_VERA.width &&
+      progettoLegacy?.height === LARGA_VERA.height,
+    `il progetto nasce sulle misure lette dal browser (${progettoLegacy?.width}×${progettoLegacy?.height})`,
+  );
+  check(
+    Number.isInteger(progettoLegacy?.width) && Number.isInteger(progettoLegacy?.height),
+    `e sono pixel interi, non i decimali arrivati nella risposta (${progettoLegacy?.width}×${progettoLegacy?.height})`,
+  );
+} catch (error) {
+  check(false, `eccezione (risposta senza misure): ${error?.message || error}`);
 }
 
 // ── 3) «LE IMMAGINI GENERATE RESTANO TUE» (voce 58, 7/8) ────────────────────
@@ -298,9 +554,14 @@ try {
 
   // (b) DIREZIONE POSITIVA: si RICARICA la pagina — cioe' il gesto vero della
   // promessa, «le ritrovi domani» — e le immagini ci sono.
+  // ⚠️ DUE RAPPORTI DIVERSI E IMMAGINI VERE (voce 106, 12/8). Prima erano due
+  // quadrati da 512 con dentro un PNG di 1 × 1: con quelle misure il riquadro
+  // quadrato e il riempimento — che erano il difetto — non si vedevano, perché
+  // un quadrato dentro un quadrato non taglia niente. Un 16:9 e un 3:4 lo
+  // rendono visibile, e misurabile.
   elenco = [
-    { chiave: "generate/u1/2-b.png", url: PNG, prompt: "faro sulla scogliera al tramonto", width: 512, height: 512, createdAt: "2026-08-07T10:00:00Z" },
-    { chiave: "generate/u1/1-a.png", url: PNG, prompt: "volpe rossa nella neve", width: 512, height: 512, createdAt: "2026-08-06T10:00:00Z" },
+    { chiave: "generate/u1/2-b.png", url: IMG_LARGA, prompt: "faro sulla scogliera al tramonto", width: LARGA_VERA.width, height: LARGA_VERA.height, createdAt: "2026-08-07T10:00:00Z" },
+    { chiave: "generate/u1/1-a.png", url: IMG_RITRATTO, prompt: "volpe rossa nella neve", width: RITRATTO_VERO.width, height: RITRATTO_VERO.height, createdAt: "2026-08-06T10:00:00Z" },
   ];
   await tenute.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   await tenute.waitForSelector('[data-testid="genera-tenute"]', { timeout: 30_000 });
@@ -324,6 +585,35 @@ try {
     n.filter((i) => i.complete && i.naturalWidth > 0).length,
   );
   check(caricate === 2, `le miniature si caricano davvero (${caricate}/2)`);
+
+  // ── E NON SONO RITAGLIATE (voce 106, criterio D) ─────────────────────────
+  // Qui viveva il difetto **visibile** della voce: `aspect-square object-cover`
+  // sulla miniatura. Un 16:9 conservato arrivava intero fin qui e veniva
+  // mostrato dentro un quadrato, riempito — cioè tagliato ai lati — proprio
+  // nel punto in cui la pagina promette che le proporzioni sono vere.
+  // La prova misura il riquadro disegnato, non legge una classe: una classe si
+  // può togliere lasciando il ritaglio a un contenitore che sta più in su.
+  for (const [indice, atteso] of [
+    [0, LARGA_VERA],
+    [1, RITRATTO_VERO],
+  ]) {
+    const miniatura = await rapportoDisegnato(
+      tenute.locator('[data-testid="genera-tenute"] img').nth(indice),
+    );
+    check(
+      stessoRapporto(miniatura.disegnato, atteso.width / atteso.height),
+      `la miniatura ${indice + 1} tiene il rapporto vero ${atteso.width}×${atteso.height} (disegnata ${miniatura.disegnato.toFixed(3)}, attesa ${(atteso.width / atteso.height).toFixed(3)})`,
+    );
+    check(
+      stessoRapporto(miniatura.disegnato, miniatura.naturale),
+      `la miniatura ${indice + 1} mostra l'immagine intera, non un ritaglio`,
+    );
+    check(
+      !miniatura.classi.includes("object-cover") &&
+        !miniatura.classi.includes("aspect-square"),
+      `la miniatura ${indice + 1} non usa né riempimento né quadrato (${miniatura.classi})`,
+    );
+  }
 } catch (error) {
   check(false, `eccezione (immagini conservate): ${error?.message || error}`);
 }

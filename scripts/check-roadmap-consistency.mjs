@@ -3314,12 +3314,58 @@ check(
 // della generazione sono DUE (fornitore principale e ripiego) e vanno contate
 // tutte e due, altrimenti la quota vale il doppio proprio quando i crediti del
 // fornitore sono finiti — cioe' quando la gente genera di piu'.
+// ⚠️ Contare le occorrenze di una stringa protegge la FORMA del codice; qui si
+// protegge il fatto. Le due strade della generazione attraversano una porta
+// sola, quindi l'aggancio e' uno: si controlla che sia quello vero e che dentro
+// quella porta si conti PRIMA di ogni uscita.
+// ⚠️ Si conta **ogni immagine ottenuta dal fornitore**, anche quella che poi
+// rifiutiamo: l'unita' venduta e' «operazioni AI» (pagina dei prezzi e scheda in
+// /account) e quel tetto e' derivato dal costo che sosteniamo noi. Non contarla
+// aprirebbe un buco — chiedere una proporzione che il fornitore non rispetta
+// costerebbe a noi e niente a chi la chiede. La regola di `consumo-ai.ts` («si
+// conta dopo che l'operazione e' riuscita») riguarda il tentativo **senza
+// risultato**, che non arriva nemmeno alla consegna.
+const portaConsegna = read("src/lib/server/consegna-immagine.ts");
+const doveSiConta = portaConsegna.indexOf("await conta();");
+// ⚠️ L'ancora e' `return {` e non `stato: "non-misurabile"`: quelle parole
+// compaiono anche nella dichiarazione del tipo, molte righe piu' su, e
+// un'ancora che combacia due volte non misura quello che si crede.
+const dovEsceLaPrima = portaConsegna.indexOf("return {");
 check(
-  (rotteAi.match(/await segnaOperazione\(c, /g) || []).length >= 4 &&
+  // UNA sola chiamata: l'`import` destruttura il nome senza parentesi, quindi
+  // l'unica occorrenza con la parentesi e' il punto in cui la rotta chiama.
+  (rotteAi.match(/generaEConsegna\(/g) || []).length === 1 &&
+    /conta: \(\) => segnaOperazione\(c, "generate-image"\)/.test(rotteAi) &&
+    /conserva: \([^)]*\) => tieni\(/.test(rotteAi) &&
+    doveSiConta > 0 &&
+    dovEsceLaPrima > 0 &&
+    doveSiConta < dovEsceLaPrima &&
+    (rotteAi.match(/await segnaOperazione\(c, /g) || []).length >= 2 &&
     /const fuoriQuota = await quotaEsaurita\(c, "generate-image"\)/.test(rotteAi) &&
     /const fuoriQuota = await quotaEsaurita\(c, "remove-bg"\)/.test(rotteAi) &&
     /const fuoriQuota = await quotaEsaurita\(c, "magic-eraser"\)/.test(rotteAi),
-  "le tre operazioni care controllano la quota, e la contano solo se riescono",
+  "le tre operazioni care controllano la quota, e ogni immagine ottenuta si conta una volta",
+);
+
+// ══ VOCE 106 (12/8) — UNA VOLTA OTTENUTI I BYTE, NIENTE GENERA DUE VOLTE ═════
+// Il ripiego su Space e' una **seconda generazione vera**, cioe' un secondo
+// costo. Se la consegna stesse dentro il `try` della chiamata al fornitore,
+// qualunque errore successivo ai byte — contare, conservare, serializzare —
+// verrebbe scambiato per «il principale e' caduto» e farebbe pagare due
+// immagini per una. L'ordine e' quindi una struttura: `ottieniImmagine` e'
+// l'unico posto in cui il ripiego puo' partire, e la consegna viene chiamata
+// **dopo** che quella funzione e' tornata. Qui si controlla che resti cosi':
+const ordineGenerazione = read("src/lib/server/genera-immagine.ts");
+const doveIlRipiego = ordineGenerazione.lastIndexOf("await ripiego()");
+const doveLaConsegna = ordineGenerazione.indexOf("return consegnaImmagine(");
+check(
+  (ordineGenerazione.match(/await ripiego\(\)/g) || []).length === 1 &&
+    doveIlRipiego > 0 &&
+    doveLaConsegna > 0 &&
+    doveIlRipiego < doveLaConsegna &&
+    /ripiego: \(\) => fluxViaSpace\(/.test(rotteAi) &&
+    !/await fluxViaSpace\(/.test(rotteAi),
+  "ottenuti i byte, nessun errore puo' far partire una seconda generazione",
 );
 // IL LIMITE A RAFFICA RESTA: risponde a «quanto in fretta», la quota a «quanto
 // in tutto». Toglierne uno per aggiungere l'altro sarebbe uno scambio.
@@ -4461,7 +4507,7 @@ const CODA_CANONICA = [
   // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
   // interne finche' non sono consegnate: un audit non diventa una promessa.
   { voce: 105, nome: "demo senza salvataggio o condivisione", stato: "Demo senza salvataggio, condivisione o esportazione", pubblica: null },
-  { voce: 106, nome: "proporzioni native fino all editor", stato: "Proporzioni native dalla generazione al progetto", pubblica: null },
+  { voce: 131, nome: "conservazione immagini generate: errore visibile e riprova", stato: "Conservazione delle immagini generate: errore visibile, telemetria e riprova", pubblica: null },
   { voce: 107, nome: "prompt italiani ottimizzati", stato: "Prompt italiani ottimizzati prima della generazione", pubblica: null },
   { voce: 108, nome: "Home esplicita nell editor", stato: "Home esplicita e uscita sicura dall editor", pubblica: null },
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
@@ -4900,6 +4946,7 @@ for (const voce of CODA_CANONICA) {
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
   { nome: "compositore singola occorrenza (12/8)", frase: "Completare il compositore fino alla singola occorrenza" },
+  { nome: "proporzioni native fino all editor (13/8)", frase: "Proporzioni native dalla generazione al progetto" },
   { nome: "visibilita' sugli LLM (7/8)", frase: "sugli LLM ha una voce propria" },
   { nome: "prove agganciate a parole tradotte (7/8)", frase: "si agganciano a parole tradotte" },
   { nome: "retry non duplicano (7/8)", frase: "retry di un assistente non devono creare progetti doppi" },

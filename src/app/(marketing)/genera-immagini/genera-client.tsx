@@ -1,16 +1,9 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// GENERATORE DI IMMAGINI — pagina dedicata (26/7, punto 8 della coda).
+// GENERATORE DI IMMAGINI — la pagina pubblica dello strumento.
 //
-// Il generatore esisteva già, ma **solo dentro l'editor**, in un pannello
-// laterale: per provarlo bisognava creare un progetto, aprire l'editor e
-// trovare la voce giusta. Chi arriva da una ricerca cercando «generatore
-// immagini AI gratis» non farà mai quei tre passi. Pixlr, che Marco ha portato
-// come riferimento, ha una pagina per ogni strumento: si arriva, si prova, e
-// solo dopo si scopre che c'è un editor intero dietro.
-//
-// Tre scelte deliberate:
+// Tre scelte che il codice qui sotto dà per scontate:
 //
 // · **Le proporzioni ci sono davvero.** Non sono un ritaglio dopo: la misura
 //   viene passata al modello, perché un 16:9 generato è composto diversamente
@@ -19,9 +12,9 @@
 // · **I limiti sono scritti in pagina, non nascosti in un aiuto.** Un servizio
 //   gratuito che tace sulla coda fa sembrare un guasto ogni attesa lunga.
 //
-// · **Le immagini non si salvano da nessuna parte.** Restano in memoria finché
-//   la pagina è aperta, e lo diciamo prima — non dopo che qualcuno ha chiuso
-//   la finestra.
+// · **Le immagini di questa sessione vivono nella pagina** e muoiono con lei;
+//   quelle conservate sul server sono un elenco a parte, e lo si dice prima —
+//   non dopo che qualcuno ha chiuso la finestra.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -60,6 +53,12 @@ import {
   promptAdvice,
   ratioSize,
 } from "@/lib/image-prompt";
+// Il confronto fra proporzione chiesta e ricevuta: lo stesso modulo puro che
+// gira sul server, così le due risposte non possono divergere.
+import {
+  confrontaProporzioni,
+  spiegaProporzioneSbagliata,
+} from "@/lib/proporzioni-immagine";
 import { cn } from "@/lib/utils";
 
 interface Generated {
@@ -67,9 +66,14 @@ interface Generated {
   url: string;
   prompt: string;
   ratio: string;
+  // ⚠️ Le misure VERE dell'immagine, non quelle del preset: `ratio` resta la
+  // ricetta — ciò che si è chiesto, e che «rigenera» rimanda — ma le misure le
+  // manda il server dopo averle lette sul file.
+  width: number;
+  height: number;
 }
 
-/** Un'immagine conservata sul server (voce 58). L'URL e' nostro, non del bucket. */
+/** Un'immagine conservata sul server: l'URL è nostro, non del bucket. */
 interface Tenuta {
   chiave: string;
   url: string;
@@ -78,6 +82,38 @@ interface Tenuta {
   height: number;
   createdAt: string;
 }
+
+/**
+ * Le misure di un'immagine lette dal browser, sul file vero.
+ *
+ * Rete di sicurezza: le misure buone arrivano dal server, che le ha lette sul
+ * file. Se mancassero — un server più vecchio, una risposta a metà — la
+ * risposta giusta non è tornare al preset: è misurare l'immagine che abbiamo
+ * già in mano.
+ */
+const misuraDalBrowser = (url: string) =>
+  new Promise<{ width: number; height: number } | null>((resolve) => {
+    const img = document.createElement("img");
+    img.onload = () =>
+      resolve(
+        img.naturalWidth > 0 && img.naturalHeight > 0
+          ? { width: img.naturalWidth, height: img.naturalHeight }
+          : null,
+      );
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+
+/**
+ * Un numero di pixel utilizzabile: **intero**, positivo, non inventato.
+ *
+ * ⚠️ `Number.isInteger` e non `Number.isFinite`: larghezza e altezza di una
+ * pagina sono pixel e non ammettono virgole. Una misura frazionaria non si
+ * aggiusta con un arrotondamento nostro — su un lato solo cambierebbe il
+ * rapporto — si scarta e si rimisura il file.
+ */
+const misuraValida = (valore: unknown): valore is number =>
+  typeof valore === "number" && Number.isInteger(valore) && valore > 0;
 
 const ESEMPI = [
   "un faro sulla scogliera al tramonto, mare mosso, luce dorata",
@@ -96,10 +132,9 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [images, setImages] = useState<Generated[]>([]);
-  // ── «Le immagini generate restano tue» (voce 58, 7/8) ────────────────────
-  // Sono quelle conservate sul server per chi ha il Pro, e sono cosa DIVERSA
-  // da `images`: quelle vivono nella pagina e muoiono con lei. Queste esistono
-  // ancora domani, ed e' tutto il punto della voce.
+  // Le immagini conservate sul server per chi ha il Pro: cosa DIVERSA da
+  // `images`, che vive nella pagina e muore con lei. Queste esistono ancora
+  // domani, ed e' tutto il punto.
   const [tenute, setTenute] = useState<Tenuta[]>([]);
 
   const advice = useMemo(() => promptAdvice(prompt), [prompt]);
@@ -160,15 +195,18 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     setApertura(image.id);
     setError(null);
     try {
-      const size = ratioSize(image.ratio);
+      // ⚠️ Le misure vere dell'immagine, non quelle del preset: con il preset
+      // l'editor aprirebbe una pagina della forma sbagliata intorno
+      // all'immagine, e Fabric la stirerebbe per farcela stare — senza errori e
+      // senza avvisi.
       const response = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           buildImageProject({
             dataUrl: image.url,
-            width: size.width,
-            height: size.height,
+            width: image.width,
+            height: image.height,
             prompt: image.prompt,
           }),
         ),
@@ -192,6 +230,11 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const generate = async () => {
     setBusy(true);
     setError(null);
+    // Le misure chieste si fissano adesso, non dopo la risposta: in mezzo
+    // passano decine di secondi e la persona può aver premuto un'altra
+    // proporzione. Confrontare con quella nuova direbbe «sbagliata» a
+    // un'immagine giusta per ciò che era stato chiesto.
+    const chiesta = ratioSize(ratio);
     try {
       const response = await fetch("/api/ai/generate-image", {
         method: "POST",
@@ -211,15 +254,46 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       const body = (await response.json().catch(() => ({}))) as {
         data?: string;
         error?: string;
+        messaggio?: string;
+        width?: number;
+        height?: number;
       };
       if (!body.data) {
         // Il messaggio del servizio, se c'è, vale più di un nostro generico:
         // «quota esaurita» e «modello occupato» richiedono risposte diverse.
+        // ⚠️ `messaggio` viene prima di `error`: quando il rifiuto è nostro il
+        // server manda una frase scritta per chi la legge, mentre `error` è la
+        // parola in codice per i registri. Mostrare quella vorrebbe dire
+        // scrivere «proporzione-sbagliata» in faccia a una persona.
         setError(
-          body.error
-            ? `Non riuscita: ${body.error}`
-            : "Non riuscita: il servizio gratuito è occupato. Riprova fra qualche secondo.",
+          body.messaggio
+            ? `Non riuscita: ${body.messaggio}`
+            : body.error
+              ? `Non riuscita: ${body.error}`
+              : "Non riuscita: il servizio gratuito è occupato. Riprova fra qualche secondo.",
         );
+        return;
+      }
+      // Le misure vere: dal server, che le ha lette sul file. Se mancassero si
+      // misura l'immagine qui — mai dal preset (vedi `misuraDalBrowser`).
+      const misura =
+        misuraValida(body.width) && misuraValida(body.height)
+          ? { width: body.width, height: body.height }
+          : await misuraDalBrowser(body.data);
+      if (!misura) {
+        setError(
+          "Non riuscita: l'immagine è arrivata ma non siamo riusciti a misurarla. Riprova fra qualche secondo.",
+        );
+        return;
+      }
+      // ⚠️ Lo stesso confronto del server, con la stessa funzione pura, la
+      // stessa tolleranza e la stessa frase. Il ramo qui sopra esiste per la
+      // risposta che non porta le misure — un server più vecchio — ed è proprio
+      // il caso in cui nessuno ha ancora controllato niente: misurare e poi
+      // accettare qualunque cosa sarebbe mezzo lavoro.
+      const esito = confrontaProporzioni(chiesta, misura);
+      if (!esito.ok) {
+        setError(`Non riuscita: ${spiegaProporzioneSbagliata(chiesta, misura)}`);
         return;
       }
       setImages((current) => [
@@ -228,6 +302,8 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           url: body.data as string,
           prompt,
           ratio,
+          width: misura.width,
+          height: misura.height,
         },
         ...current,
       ]);
@@ -415,14 +491,16 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               >
                 {/* `unoptimized`: l'immagine è un data URL già pronto, non un
                     file su disco — passarla all'ottimizzatore di Next non
-                    avrebbe nulla da ottimizzare. Le misure le conosciamo dalle
-                    proporzioni scelte, quindi il posto resta occupato prima
-                    che l'immagine compaia e la pagina non salta. */}
+                    avrebbe nulla da ottimizzare.
+                    ⚠️ Le misure sono quelle vere dell'immagine e non quelle del
+                    preset: sono il posto che la pagina tiene occupato mentre
+                    l'immagine arriva, e dichiararlo della forma sbagliata fa
+                    saltare il testo sotto al primo fotogramma. */}
                 <Image
                   src={image.url}
                   alt={image.prompt}
-                  width={ratioSize(image.ratio).width}
-                  height={ratioSize(image.ratio).height}
+                  width={image.width}
+                  height={image.height}
                   unoptimized
                   className="h-auto w-full bg-black object-contain"
                 />
@@ -513,7 +591,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         </section>
       )}
 
-      {/* ── Le tue immagini conservate (voce 58, 7/8) ──
+      {/* ── Le tue immagini conservate ──
           Compare SOLO se ce n'e' almeno una. Chi non ha il Pro riceve un
           elenco vuoto e non vede nessuna sezione: niente cartello «questa
           roba e' per chi paga» davanti a chi sta lavorando gratis. La
@@ -528,7 +606,10 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             Conservate per te: le ritrovi qui anche domani. Teniamo le ultime{" "}
             {TETTO_IMMAGINI_PRO} — quando ne generi una nuova, esce la più vecchia.
           </p>
-          <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {/* `items-start`: senza, la griglia allunga ogni riquadro fino
+              all'altezza del piu' alto della riga, e con miniature di rapporti
+              diversi si vedrebbe un bordo vuoto sotto le piu' basse. */}
+          <ul className="mt-5 grid grid-cols-2 items-start gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {tenute.map((img) => (
               <li
                 key={img.chiave}
@@ -538,13 +619,22 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     da /api/files, di misure arbitrarie, quindi `next/image`
                     non va — ma la disattivazione della regola sta in UN posto
                     solo, che e' il motivo per cui quel componente esiste.
-                    ⚠️ Scritto prima con un `<img>` grezzo: il budget si e'
-                    fatto rosso a 47 su 46 e ha fatto bene. Una funzione nuova
-                    paga il suo posto, il tetto resta dov'e'. */}
+
+                    ⚠️ NIENTE `aspect-square` e niente `object-cover`: insieme
+                    costringono la miniatura in un quadrato e le dicono di
+                    riempirlo, cioe' di TAGLIARE ai lati. Il contenitore prende
+                    il rapporto vero misurato sul file, e l'immagine ci sta
+                    dentro intera. Se le misure mancano — righe piu' vecchie —
+                    non se ne inventa una: decide l'immagine. */}
                 <ThumbImg
                   src={img.url}
                   alt={img.prompt || "Immagine generata"}
-                  className="aspect-square w-full bg-black/30 object-cover"
+                  className="h-auto w-full bg-black/30 object-contain"
+                  style={
+                    img.width > 0 && img.height > 0
+                      ? { aspectRatio: `${img.width} / ${img.height}` }
+                      : undefined
+                  }
                 />
                 <p
                   className="px-3 py-2 text-[13.5px] leading-5 text-slate-400"

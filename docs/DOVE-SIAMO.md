@@ -27,14 +27,14 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **91** | **15** | **57** | **0** | **19** | **56** | **35** |
+| **91** | **16** | **56** | **0** | **19** | **56** | **35** |
 
 ## Lista operativa completa, in ordine di priorità
 
 | # | Stato | Chi | ID | Cosa | Prossimo passo |
 |---:|---|---|---:|---|---|
 | **1** | 🔴 **NON INIZIATA** | 🤖 Io | **105** | **Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato*** | Nella demo lasciare libero tutto l'editing, ma intercettare Salva, Condividi ed Esporta: spiegare che serve registrarsi e non produrre alcun effetto anonimo. |
-| **2** | 🟡 **PARZIALE** | 🤖 Io | **106** | **Proporzioni native dalla generazione all'editor — *chiesta da Marco l'11/8, causa verificata*** | Misurare il file ricevuto dal modello, rifiutare rapporti diversi da quello richiesto e passare all'editor dimensioni reali, senza ritaglio o stiramento silenzioso. |
+| **2** | 🔴 **NON INIZIATA** | 🤖 Io | **131** | **Conservazione delle immagini generate: errore visibile, telemetria e riprova idempotente — *aperta il 13/8, uscita dalla chiusura della 106*** | Il confine: distinguere «non previsto» (piano gratis, nessuna conservazione prevista) e «non autorizzato» da un errore vero; avvisare con parole chiare senza far perdere l'immagine appena consegnata; registrare l'errore… |
 | **3** | 🔴 **NON INIZIATA** | 🤖 Io | **111** | **Clic e zoom sull'immagine generata — *chiesto da Marco l'11/8, assenza verificata*** | Riusare il visore grande: clic/Invio apre; pulsanti, rotella e pinch zoomano; trascinamento sposta; 100% ripristina; Esc o tocco esterno chiudono. |
 | **4** | 🔴 **NON INIZIATA** | 🤖 Io | **107** | **Prompt italiani ottimizzati prima della generazione — *chiesta da Marco l'11/8, assenza verificata*** | Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce. |
 | **5** | 🟡 **PARZIALE** | 🤖 Io | **108** | **Home esplicita e uscita sicura dall'editor — *chiesta da Marco l'11/8, assenza verificata*** | Aggiungere Home visibile e uscita sicura: attendere il salvataggio; in caso di errore offrire Riprova, Scarica una copia o Esci senza salvare. |
@@ -138,13 +138,13 @@
 
 ---
 
-### 2 · 106 · Proporzioni native dalla generazione all'editor — *chiesta da Marco l'11/8, causa verificata*
+### 2 · 131 · Conservazione delle immagini generate: errore visibile, telemetria e riprova idempotente — *aperta il 13/8, uscita dalla chiusura della 106*
 
-**🟡 PARZIALE** · **🤖 Io**
+**🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Misurare il file ricevuto dal modello, rifiutare rapporti diversi da quello richiesto e passare all'editor dimensioni reali, senza ritaglio o stiramento silenzioso.
+**Prossimo passo:** Il confine: distinguere «non previsto» (piano gratis, nessuna conservazione prevista) e «non autorizzato» da un errore vero; avvisare con parole chiare senza far perdere l'immagine appena consegnata; registrare l'errore…
 
-**Confine completo:** Il generatore non è limitato al quadrato: una prova viva 16:9 ha restituito 1216 × 688. Il difetto confermato è nell'elenco delle immagini conservate, dove il contenitore quadrato e il riempimento ritagliano l'anteprima. Inoltre l'API non restituisce larghezza e altezza misurate e l'editor si fida del formato selezionato. Il confine: preset esatti, dimensioni lette dal file, risultato errato rifiutato, anteprime e progetto costruiti sul rapporto reale, mai stirati o ritagliati in silenzio.
+**Confine completo:** Il salvataggio di un'immagine generata non può far fallire la consegna, e non deve: chi ha appena generato riceve comunque il suo file. Ma oggi, se non riesce, nessuno glielo dice — la risposta esce senza tenuta e l'immagine non compare fra le conservate, mentre il Pro promette «le ritrovi qui anche domani». Il confine: distinguere «non previsto» (piano gratis, nessuna conservazione prevista) e «non autorizzato» da un errore vero; avvisare con parole chiare senza far perdere l'immagine appena consegnata; registrare l'errore dove l'Admin lo veda; offrire una riprova che ripete solo il salvataggio, mai una nuova generazione e mai un nuovo addebito; e non allargare la conservazione del prompt oltre quello che già si tiene.
 
 ---
 
@@ -1070,6 +1070,7 @@ posizione a ciò che resta da fare.
 
 | Stato | ID | Cosa | Prova sintetica |
 |---|---:|---|---|
+| ✅ **COMPLETATA** | **106** | **proporzioni native dalla generazione all'editor** | Chiusa il 13/8. Il server misura il file ricevuto con sharp, la risposta porta larghezza, altezza e rapporto veri, una proporzione diversa da quella chiesta viene rifiutata con 422 e una frase leggibile, e anteprime, elenco delle conservate e apertura… |
 | ✅ **COMPLETATA** | **104** | **le icone tecniche per i diagrammi** | CHIUSA IL 10/8 COME DOPPIONE, ed era nata da un'analisi mia sbagliata — aperta e chiusa in poche ore. Avevo letto un solo array in shape-sidebar.tsx, contato 48 icone, e concluso che il pannello ne avesse 48, proponendo di portarne 375 da Tabler. ⚠️ Tabler è… |
 | ✅ **COMPLETATA** | **30** | **la pagina dei prezzi promette due cose che il codice non fa** | Chiusa il 5/8. Le due righe false sono uscite da /prezzi — e con loro «rimozione dello sfondo», che era gratis e la stessa pagina lo diceva trenta righe più sotto. È entrata la cosa che mancava: i modelli riservati, l'unica che il codice riserva davvero. ⚠️ E… |
 | ✅ **COMPLETATA** | **83** | **il testo bianco torna nero da solo** | CHIUSA l'8/8, e la causa era una sola riga. ⚠️ Riprodotto in browser prima di correggere, con la sequenza esatta: testo nero → si applica un'ombra (effectBaseFill = #000000) → si cambia il colore in bianco (schermo #ffffff, ricordato #000000) → si cambia… |
@@ -1116,11 +1117,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 121 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 122 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 13 AGOSTO — voce 106 chiusa: le proporzioni native arrivano fino all'editor
 - ✅ 7 AGOSTO — voci 80 e 81 chiuse, e la issue #3 completata
 - ✅ 7 AGOSTO — voce 70 chiusa: la home dice chi siamo, e c'è llms.txt
 - ✅ 7 AGOSTO — voce 58 chiusa: le immagini generate restano tue

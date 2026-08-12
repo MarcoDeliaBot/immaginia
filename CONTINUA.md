@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **12 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **13 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24395,3 +24395,59 @@ layout alternativi, modifica libera di una singola pagina nel canvas, feste,
 pacchetto Etsy/marketplace o licenza commerciale. L'anteprima è navigabile e
 fedele, non un secondo editor. Queste voci restano proposte future, non parti
 date per concluse.
+
+## 13 agosto 2026 (primo blocco) — voce 106: le proporzioni native arrivano fino all'editor
+
+**Che cos'era.** Il generatore non è mai stato limitato al quadrato — una prova
+viva 16:9 aveva dato 1216 × 688 — ma **nessuno misurava il file**. Le misure di
+un'immagine generata erano quelle del preset richiesto (`ratioSize(ratio)`), e da
+lì finivano nella riga del database, nell'anteprima e nella pagina del progetto.
+Finché il fornitore rispetta la richiesta le due cose coincidono e non si vede
+niente; il giorno in cui restituisce altro, l'immagine viene stirata o ritagliata
+in silenzio. Nell'elenco delle immagini conservate il ritaglio c'era già,
+visibile: `aspect-square` e `object-cover` sulla stessa miniatura.
+
+**Che cosa è stato fatto.** Il server misura il file ricevuto con `sharp`
+(`lib/server/misura-immagine.ts`, con lo scambio dei lati sull'orientamento
+EXIF); la risposta porta `width`, `height` e `rapporto` veri, e sono quelli che
+finiscono nel database; una proporzione diversa da quella chiesta viene rifiutata
+con **422** e una frase leggibile, con tolleranza **5 %**; anteprima, elenco
+delle conservate e apertura nell'editor usano le misure del file. La decisione
+sta in `lib/server/consegna-immagine.ts` e l'ordine delle due fasi in
+`lib/server/genera-immagine.ts`, entrambi con le dipendenze iniettate.
+
+**Le due cose che non erano nella richiesta e sono venute fuori dalla revisione.**
+La prima: contare. La prima stesura non contava le generazioni rifiutate, «perché
+la quota paga le immagini ricevute» — sbagliato, perché l'unità venduta è
+«operazioni AI» e il tetto per piano è derivato dal costo che sosteniamo noi:
+chiedere una proporzione che il fornitore non rispetta sarebbe costato a noi e
+niente a chi la chiede. Adesso ogni immagine ottenuta si conta una volta,
+qualunque sia l'esito del controllo. La seconda: la consegna stava dentro il
+`try` che innesca il ripiego su Space, cioè una seconda generazione vera. Un
+errore successivo ai byte — contare, conservare, serializzare — sarebbe stato
+scambiato per «il fornitore è caduto» e avrebbe fatto pagare due immagini per
+una. Non succedeva, ma solo perché tre `catch` in tre file diversi lo
+impedivano: un invariante che dipende da tre coincidenze non è un invariante.
+Adesso le due fasi sono separate e la seconda sta fuori da ogni `try`.
+
+**Provato.** Unitarie 2849/2849, in browser 50/50 con immagini vere e il finto
+server che risponde **1232 × 688** — una misura che non appartiene a nessun
+preset, quindi le asserzioni si superano solo leggendo la risposta. Ogni prova è
+stata collaudata rimettendo il difetto: unitarie e cancello diventano rossi, e in
+browser cadono esattamente le asserzioni attese. `tsc`, `lint`, budget, coerenza
+roadmap e `diff --check` puliti.
+
+**Non provato.** Il giro completo sul database: da questo clone `DATABASE_URL`
+non punta a Neon e `salvaImmagineGenerata` conserva solo per chi ha il Pro, che
+oggi non esiste. Il passaggio «misure vere → riga conservata» è verificato con una
+dipendenza iniettata che registra con quali misure viene chiamata.
+
+**Resta aperto, ed è la voce 131.** Se il salvataggio non riesce, l'immagine
+viene consegnata lo stesso — è la regola giusta — ma nessuno lo dice a chi ha
+generato: la risposta esce senza `tenuta` e l'immagine non compare fra le
+conservate, mentre il Pro promette «le ritrovi qui anche domani». Serve
+distinguere «non previsto» da un errore vero, avvisare senza far perdere
+l'immagine, registrarlo per l'Admin e poter ripetere **solo** il salvataggio,
+mai la generazione.
+
+⚠️ **Consegna locale**: un commit, nessuna pubblicazione.

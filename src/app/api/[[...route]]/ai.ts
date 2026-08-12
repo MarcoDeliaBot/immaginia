@@ -5,6 +5,9 @@ import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
 import { ratioSize } from "@/lib/image-prompt";
+// Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
+// dentro niente di quel modulo.
+import type { DipendenzeConsegna } from "@/lib/server/consegna-immagine";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 // Le regole del formato intermedio dei diagrammi: le stesse che gira il
@@ -36,15 +39,15 @@ const enforceAiRateLimit = (
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// LA QUOTA DEL MESE (voce 88, 8/8) — accanto al limite a raffica, non al posto.
+// LA QUOTA DEL MESE — accanto al limite a raffica, non al posto.
 //
 // Le due cose rispondono a due domande diverse: `enforceAiRateLimit` chiede
 // **quanto in fretta**, questa chiede **quanto in tutto**. Il limite a raffica
 // è per indirizzo di rete e sta in memoria — serve contro le raffiche e non
 // serve a niente contro il costo, perché una famiglia dietro lo stesso router
 // se lo divide e una persona con l'indirizzo che cambia non lo incontra mai.
-// E soprattutto non distingueva chi paga da chi non paga: è la frase della
-// voce 88, «il Pro non offre la cosa che la pagina dei prezzi gli attribuisce».
+// E soprattutto non distingue chi paga da chi non paga: senza una quota per
+// piano, il Pro non offre la cosa che la pagina dei prezzi gli attribuisce.
 //
 // ⚠️ **Solo le operazioni care.** Il testo costa una frazione: restringerlo
 // darebbe fastidio a tutti senza far risparmiare niente. L'elenco sta in
@@ -57,7 +60,7 @@ const enforceAiRateLimit = (
 // quello del pagamento, dove il dubbio si risolve rifiutando — lì il dubbio
 // costa a noi, qui costerebbe a lui.
 const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
-  // ── PRIMA L'INTERRUTTORE, POI LA QUOTA (blocco L9, 9/8) ──────────────────
+  // ── PRIMA L'INTERRUTTORE, POI LA QUOTA ───────────────────────────────────
   // La quota per piano protegge da UNA persona che consuma troppo. Non
   // protegge da noi: un difetto che rilancia in ciclo, una campagna che porta
   // mille iscritti in un'ora, un modello che cambia prezzo. In quei casi ogni
@@ -118,7 +121,7 @@ const segnaOperazione = async (c: Context, operazione: OperazioneAi) => {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// «LE IMMAGINI GENERATE RESTANO TUE» (voce 58, 7/8) — l'aggancio.
+// LE IMMAGINI GENERATE CHE RESTANO — l'aggancio alla conservazione.
 //
 // Due funzioni corte perche' le strade di generazione sono DUE (provider
 // principale e ripiego su Space) e devono comportarsi allo stesso modo. La
@@ -154,27 +157,39 @@ const tieni = async (
   }
 };
 
-const tieniDaDataUrl = async (
-  c: Context,
-  dataUrl: string,
-  prompt: string,
-  size: { width: number; height: number },
-): Promise<string | null> => {
-  // `[\s\S]` invece della flag `s`: il target TypeScript del progetto e' sotto
-  // es2018 e `tsc` la rifiuta. Stessa semantica, zero dipendenze dal target.
-  const m = /^data:([^;]+);base64,([\s\S]+)$/.exec(dataUrl);
-  if (!m) return null;
-  return tieni(c, Buffer.from(m[2], "base64"), m[1], prompt, size);
-};
+// Misurare, conservare e contare: la decisione sta in
+// `lib/server/consegna-immagine.ts` e l'ordine delle due fasi in
+// `lib/server/genera-immagine.ts`, dove entrano come parametri e si provano.
+// Qui c'è solo quali sono quelle tre cose in produzione.
+const dipendenzeConsegna = (c: Context): DipendenzeConsegna => ({
+  // `sharp` si carica solo quando serve: le altre rotte di questo file (testo,
+  // diagrammi, sottotitoli) non devono pagarne l'avvio.
+  //
+  // ⚠️ Il caricamento ha il suo `catch` perché `sharp` porta dentro un binario
+  // compilato: se mancasse per la piattaforma su cui giriamo, l'`import`
+  // solleverebbe e un caso previsto — «non l'ho potuta misurare», con la sua
+  // frase — diventerebbe un 500 muto.
+  misura: (bytes) =>
+    import("@/lib/server/misura-immagine")
+      .then((modulo) => modulo.misuraImmagine(bytes))
+      .catch((errore) => {
+        console.error("[immagini] misura non riuscita", errore);
+        return null;
+      }),
+  conserva: (bytes, tipo, testo, misura) => tieni(c, bytes, tipo, testo, misura),
+  conta: () => segnaOperazione(c, "generate-image"),
+});
 
 // Ripiego gratuito: Space ufficiale FLUX.1-schnell (API Gradio, ZeroGPU).
 // infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
+//
+// ⚠️ Torna i BYTE, non un data URL: la consegna deve poter misurare il file.
 async function fluxViaSpace(
   prompt: string,
   token: string,
   width = 1024,
   height = 1024,
-): Promise<string | null> {
+): Promise<{ dati: Buffer; type: string } | null> {
   const base = "https://black-forest-labs-flux-1-schnell.hf.space";
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -211,7 +226,7 @@ async function fluxViaSpace(
       if (!img.ok) continue;
       const buf = Buffer.from(await img.arrayBuffer());
       const type = img.headers.get("content-type") || "image/webp";
-      return `data:${type};base64,${buf.toString("base64")}`;
+      return { dati: buf, type };
     } catch {
       /* riga non-JSON: continua */
     }
@@ -221,7 +236,7 @@ async function fluxViaSpace(
 
 // Modelli di testo GRATUITI su OpenRouter (solo :free, come richiesto).
 // La route prova in ordine finché uno risponde (auto-fallback).
-// Slug verificati LIVE su OpenRouter (sonda or-test, 15/07/2026).
+// Gli slug si verificano sul vivo: un modello che sparisce va tolto da qui.
 const OPENROUTER_FREE_MODELS = [
   "google/gemma-4-31b-it:free",
   "nvidia/nemotron-3-super-120b-a12b:free",
@@ -311,8 +326,7 @@ const app = new Hono()
       "json",
       z.object({
         prompt: z.string().trim().min(2).max(2_000),
-        // Proporzioni (26/7, pagina dedicata al generatore). Opzionale: chi
-        // chiamava prima continua a ricevere il quadrato, senza cambiamenti.
+        // Opzionale: chi chiama senza proporzione riceve il quadrato.
         ratio: z.string().max(40).optional(),
       }),
     ),
@@ -329,64 +343,55 @@ const app = new Hono()
         return c.json({ data: "" });
       }
 
-      try {
-        // FIX 18/7 (segnalazione Marco "Generation failed"): FLUX.1-schnell
-        // NON è più sul provider interno hf-inference (verificato: ora è
-        // gated e servito solo da nscale/fal-ai/together/replicate). Il
-        // client ufficiale con provider "auto" instrada sul primo provider
-        // attivo usando i crediti inferenza inclusi nell'account HF.
-        const { InferenceClient } = await import("@huggingface/inference");
-        const client = new InferenceClient(token);
-        const blob = (await client.textToImage(
-          {
-            model: "black-forest-labs/FLUX.1-schnell",
-            inputs: prompt,
-            parameters: {
-              num_inference_steps: 4,
-              width: size.width,
-              height: size.height,
-            },
+      // ⚠️ L'ordine delle due fasi — prima i byte, poi la consegna, con la
+      // seconda fuori da ogni `try` che possa raggiungere il ripiego — sta in
+      // `lib/server/genera-immagine.ts`, che è anche dove si prova. Il ripiego è
+      // una seconda generazione, quindi un secondo costo: se il fornitore
+      // principale restituisce un'immagine illeggibile o con la proporzione
+      // sbagliata **si rifiuta e basta**, invece di tentare la seconda strada
+      // sperando che vada meglio. Un'immagine, un costo.
+      const { generaEConsegna } = await import("@/lib/server/genera-immagine");
+      const esito = await generaEConsegna(
+        {
+          // ⚠️ FLUX.1-schnell è gated e non sta sul provider interno
+          // hf-inference: serve il client ufficiale con provider "auto", che
+          // instrada sul primo attivo usando i crediti inclusi nell'account HF.
+          principale: async () => {
+            const { InferenceClient } = await import("@huggingface/inference");
+            const client = new InferenceClient(token);
+            const blob = (await client.textToImage(
+              {
+                model: "black-forest-labs/FLUX.1-schnell",
+                inputs: prompt,
+                parameters: {
+                  num_inference_steps: 4,
+                  width: size.width,
+                  height: size.height,
+                },
+              },
+              { outputType: "blob" },
+            )) as Blob;
+            return {
+              dati: Buffer.from(await blob.arrayBuffer()),
+              type: blob.type || "image/png",
+            };
           },
-          { outputType: "blob" },
-        )) as Blob;
-        const buf = Buffer.from(await blob.arrayBuffer());
-        const type = blob.type || "image/png";
-        const tenuta = await tieni(c, buf, type, prompt, size);
-        // ⚠️ SI CONTA SU TUTTE E DUE LE STRADE, principale e ripiego: sono la
-        // stessa immagine consegnata alla stessa persona, e contarne una sola
-        // vorrebbe dire che la quota vale il doppio quando i crediti del
-        // fornitore sono finiti — cioe' proprio quando la gente genera di piu'.
-        await segnaOperazione(c, "generate-image");
-        return c.json({
-          data: `data:${type};base64,${buf.toString("base64")}`,
-          ...(tenuta ? { tenuta } : {}),
-        });
-      } catch (e) {
-        // RIPIEGO GRATUITO (18/7, crediti Inference esauriti sul token):
-        // Space ufficiale FLUX.1-schnell via API Gradio — quota ZeroGPU
-        // gratuita dell'account, SEPARATA dai crediti Inference Providers.
-        try {
-          const data = await fluxViaSpace(prompt, token, size.width, size.height);
-          if (data) {
-            // ⚠️ ANCHE QUI, e non e' una ripetizione da togliere: questo e' il
-            // ripiego, cioe' la strada che si percorre quando i crediti sono
-            // esauriti — che e' anche quando la gente genera di piu'. Salvare
-            // solo sulla strada principale avrebbe prodotto il difetto peggiore
-            // di questa voce: «a volte le ritrovo e a volte no», senza che
-            // nessuno possa capire perche'.
-            const tenuta = await tieniDaDataUrl(c, data, prompt, size);
-            await segnaOperazione(c, "generate-image");
-            return c.json({ data, ...(tenuta ? { tenuta } : {}) });
-          }
-        } catch {
-          /* si riporta l'errore originale sotto */
-        }
-        const msg = e instanceof Error ? e.message.slice(0, 200) : "unknown";
-        return c.json({ data: "", error: msg });
-      }
+          // Ripiego per quando i crediti Inference del token sono esauriti:
+          // lo Space ufficiale via API Gradio, che attinge alla quota ZeroGPU
+          // dell'account — separata dai crediti Inference Providers.
+          ripiego: () => fluxViaSpace(prompt, token, size.width, size.height),
+        },
+        { prompt, chiesta: size },
+        // ⚠️ Le due strade passano di qui entrambe: sono la stessa immagine
+        // consegnata alla stessa persona, e misurare o contare su una sola
+        // vorrebbe dire che le proporzioni si controllano a giorni alterni e che
+        // la quota vale il doppio quando i crediti del fornitore sono finiti.
+        dipendenzeConsegna(c),
+      );
+      return c.json(esito.corpo, esito.codice);
     },
   )
-  // ── LE TUE IMMAGINI GENERATE (voce 58, 7/8) ──────────────────────────────
+  // ── LE TUE IMMAGINI GENERATE ─────────────────────────────────────────────
   // ⚠️ Statement SINGOLI e non in catena: rotte scritte cosi' NON entrano nel
   // tipo RPC del client Hono, quindi dal browser si chiamano con `fetch`
   // grezzo. E' la regola scritta in CLAUDE.md; qui e' in catena perche' lo e'
@@ -408,11 +413,9 @@ const app = new Hono()
     // fuori, e dedurre un permesso da una stringa dell'utente e' il modo
     // classico di regalare la cancellazione delle cose altrui.
     const esito = await cancellaImmagineGenerata(String(userId), c.req.param("chiave"));
-    // ⚠️ TRE ESITI, TRE RISPOSTE (10/8). Prima erano due, e «lo spazio non ha
-    // cancellato niente» finiva confuso con «fatto»: la rotta rispondeva
-    // `{ok: true}`, l'interfaccia toglieva l'immagine dall'elenco, e il file
-    // restava nel bucket — pagato, e ormai senza nessuno che sapesse di doverlo
-    // togliere. Un fallimento raccontato come successo e' peggio di un errore.
+    // ⚠️ TRE ESITI, TRE RISPOSTE. Accorpare «non ce l'ho fatta» a «fatto»
+    // lascerebbe l'oggetto nel bucket — pagato e senza piu' nessuno che sappia
+    // di doverlo togliere — mentre l'interfaccia lo toglie dall'elenco.
     if (esito === "fatto") return c.json({ ok: true }, 200);
     if (esito === "non-e-tua") return c.json({ ok: false, error: "non-trovata" }, 404);
     return c.json(
@@ -559,7 +562,7 @@ const app = new Hono()
       }
     },
   )
-  // ── DIAGRAMMA DI FLUSSO DAL TESTO (2/8, voce 5) ───────────────────────────
+  // ── DIAGRAMMA DI FLUSSO DAL TESTO ─────────────────────────────────────────
   //
   // ⚠️ IL SERVER VALIDA PRIMA DI RISPONDERE, E NON È RIDONDANTE.
   // La roadmap chiedeva un formato intermedio «di nodi e archi **verificabili**,
