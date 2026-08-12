@@ -79,9 +79,9 @@ const DEFAULT_COPY: PlannerStyleGalleryCopy = {
 
 const DEFAULT_FAMILY_TEXT: Record<PlannerStyleGalleryFamilyId, PlannerStyleFamilyText> = {
   studio: {
-    name: "Studio Immaginia",
-    description: "Morbido, luminoso e ben bilanciato: la firma originale di Immaginia.",
-    tags: ["Armonioso", "Versatile"],
+    name: "Studio originale",
+    description: "La grafica originale di Immaginia: crema, capsule verdi ai bordi e pagine interne armoniose.",
+    tags: ["Originale", "Ufficiale"],
   },
   minimal: {
     name: "Minimal",
@@ -124,9 +124,9 @@ const DEFAULT_FAMILY_TEXT: Record<PlannerStyleGalleryFamilyId, PlannerStyleFamil
     tags: ["Notturno", "Digitale"],
   },
   legacy: {
-    name: "Classico originale",
-    description: "La composizione storica, mantenuta per i planner creati in precedenza.",
-    tags: ["Classico", "Compatibile"],
+    name: "Classico originale — grafica iniziale",
+    description: "La composizione storica, sempre selezionabile e mantenuta per i planner creati in precedenza.",
+    tags: ["Storico", "Compatibile"],
   },
 };
 
@@ -169,7 +169,7 @@ function FamilyFallbackPreview({ familyId }: { familyId: PlannerStyleGalleryFami
           family.motif === "collage" && "-right-[4%] top-[5%] h-[29%] w-[34%] rotate-6 rounded-md",
           family.motif === "confetti" && "right-[7%] top-[8%] size-[22%] rounded-full",
           family.motif === "circuit" && "right-[7%] top-[9%] h-px w-[30%] shadow-[0_8px_0_currentColor,0_16px_0_currentColor]",
-          family.motif === "orbs" && "-right-[7%] -top-[12%] size-[43%] rounded-full",
+          family.motif === "orbs" && "-right-[15%] -top-[9%] h-[40%] w-[54%] rounded-[999px]",
         )}
         style={{ backgroundColor: family.motif === "arches" || family.motif === "circuit" ? undefined : family.motif === "none" ? palette.accent : palette.accentSoft, borderColor: palette.accent, color: palette.accent }}
       />
@@ -250,8 +250,7 @@ export function PlannerStyleGallery({
   const selectedDefinition = selectedFamily ? PLANNER_FAMILIES[selectedFamily] : null;
   const selectedPalette = selectedDefinition ? PLANNER_PALETTES[selectedDefinition.defaultTheme] : null;
   const officialFamilies = visibleFamilies.filter((family) => family === "studio");
-  const immaginiaFamilies = visibleFamilies.filter((family) => family !== "studio" && family !== "legacy");
-  const compatibilityFamilies = visibleFamilies.filter((family) => family === "legacy");
+  const immaginiaFamilies = visibleFamilies.filter((family) => family !== "studio");
 
   const renderFamilyCard = (familyId: PlannerStyleGalleryFamilyId) => {
     const definition = PLANNER_FAMILIES[familyId];
@@ -366,7 +365,6 @@ export function PlannerStyleGallery({
         <legend className="sr-only">{copy.title}</legend>
         {officialFamilies.length ? <section><p className="mb-2 px-1 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.officialTheme}</p><div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-3">{officialFamilies.map(renderFamilyCard)}</div></section> : null}
         {immaginiaFamilies.length ? <section className={officialFamilies.length ? "mt-5" : undefined}><p className="mb-2 px-1 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{copy.immaginiaThemes}</p><div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-3">{immaginiaFamilies.map(renderFamilyCard)}</div></section> : null}
-        {compatibilityFamilies.length ? <details className="mt-5 rounded-2xl border border-dashed border-border/75 bg-muted/20 p-3"><summary className="cursor-pointer text-[11px] font-black uppercase tracking-[0.14em] text-muted-foreground">{copy.compatibility}</summary><div className="mt-3 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-3">{compatibilityFamilies.map(renderFamilyCard)}</div></details> : null}
       </fieldset>
 
       <div className="border-t border-border/60 bg-background/70 p-3 sm:p-4">

@@ -201,6 +201,21 @@ const drawBackground = (pdf: Doc, width: number, height: number, style: PlannerR
     setFill(pdf, palette.surface);
     pdf.triangle(width, height, width * 0.72, height, width, height * 0.78, "F");
   }
+
+};
+
+const drawStudioPageCapsules = (
+  pdf: Doc,
+  width: number,
+  height: number,
+  style: PlannerResolvedStyle,
+) => {
+  if (style.family !== "studio") return;
+  const { palette } = style;
+  setFill(pdf, palette.accentSoft);
+  pdf.roundedRect(width - 38, 54, 74, 26, 13, 13, "F");
+  setFill(pdf, palette.accent);
+  pdf.roundedRect(-28, height - 82, 62, 30, 15, 15, "F");
 };
 
 const drawTabs = (
@@ -460,7 +475,56 @@ const drawCover = (
     safeText(pdf, page.title, x, y, width, { align });
   };
 
-  if (style.cover === "studio-orbs" || style.cover === "legacy-orbs") {
+  if (style.cover === "studio-orbs") {
+    // Screenshot-faithful cover: both shapes are elongated pills clipped by
+    // the physical page edge. They intentionally are not circles.
+    setFill(pdf, palette.accentSoft);
+    pdf.roundedRect(
+      area.x + area.w * 0.77,
+      area.y + area.h * 0.08,
+      area.w * 0.42,
+      area.h * 0.35,
+      area.w * 0.2,
+      area.w * 0.2,
+      "F",
+    );
+    setFill(pdf, palette.accent);
+    pdf.roundedRect(
+      area.x - area.w * 0.145,
+      area.y + area.h * 0.675,
+      area.w * 0.2,
+      area.h * 0.255,
+      area.w * 0.1,
+      area.w * 0.1,
+      "F",
+    );
+    setDraw(pdf, palette.accent);
+    pdf.setLineWidth(3);
+    pdf.setLineCap("round");
+    pdf.line(cx - 27, area.y + area.h * 0.34, cx + 27, area.y + area.h * 0.34);
+    pdf.setLineCap("butt");
+    title(cx, area.y + area.h * 0.42, area.w * 0.74);
+    setText(pdf, palette.muted);
+    setPlannerFont(pdf, style.bodyFont, "bold");
+    pdf.setFontSize(8);
+    pdf.text("IMMAGINIA PLANNER STUDIO", cx, area.y + area.h * 0.47, { align: "center", charSpace: 1.5 });
+    const months = [...map.monthPageByMonth.keys()];
+    const coverTabs = [
+      map.pageNumberById.get("year"),
+      ...[0, 3, 6, 9].map((index) => map.monthPageByMonth.get(months[index] ?? "")),
+    ];
+    coverTabs.forEach((destination, index) => {
+      const tab = {
+        x: area.x + area.w - 12,
+        y: area.y + area.h * (0.18 + index * 0.062),
+        w: 54,
+        h: 18,
+      };
+      setFill(pdf, index % 2 ? palette.accentAlt : palette.accent);
+      pdf.roundedRect(tab.x, tab.y, tab.w, tab.h, 9, 9, "F");
+      linkToPage(pdf, spec.hyperlinks && linkAnnotations, destination, tab);
+    });
+  } else if (style.cover === "legacy-orbs") {
     setFill(pdf, palette.accentSoft);
     pdf.circle(
       area.x + area.w * (style.cover === "legacy-orbs" ? 0.78 : 0.82),
@@ -475,22 +539,11 @@ const drawCover = (
       area.w * (style.cover === "legacy-orbs" ? 0.16 : 0.17),
       "F",
     );
-    if (style.cover === "studio-orbs") {
-      setDraw(pdf, palette.accent);
-      pdf.setLineWidth(3);
-      pdf.line(cx - 27, area.y + area.h * 0.37, cx + 27, area.y + area.h * 0.37);
-    }
     title(
       cx,
       area.y + area.h * (style.cover === "legacy-orbs" ? 0.43 : 0.45),
       area.w * (style.cover === "legacy-orbs" ? 0.76 : 0.78),
     );
-    if (style.cover === "studio-orbs") {
-      setText(pdf, palette.muted);
-    setPlannerFont(pdf, style.bodyFont, "bold");
-      pdf.setFontSize(8);
-      pdf.text(`PLANNER STUDIO  ·  01—${durationOrdinal}`, cx, area.y + area.h * 0.5, { align: "center", charSpace: 1.5 });
-    }
   } else if (style.cover === "minimal-type") {
     setDraw(pdf, palette.accent);
     pdf.setLineWidth(7);
@@ -596,6 +649,16 @@ const drawCover = (
   }
 
   const legacyCover = style.cover === "legacy-orbs";
+  const originalStudioCover = style.cover === "studio-orbs";
+  if (originalStudioCover) {
+    linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.pageNumberById.get("year"), {
+      x: area.x + area.w * 0.28,
+      y: area.y + area.h * 0.32,
+      w: area.w * 0.44,
+      h: area.h * 0.2,
+    });
+    return;
+  }
   const startBox = {
     x: area.x + area.w * (legacyCover ? 0.29 : 0.31),
     y: area.y + area.h * (legacyCover ? 0.61 : 0.68),
@@ -970,6 +1033,7 @@ const renderPlannerPage = ({
 }) => {
   const { palette } = style;
   drawBackground(pdf, widthPt, heightPt, style, spec);
+  if (page.kind !== "cover") drawStudioPageCapsules(pdf, widthPt, heightPt, style);
   const margins = pageMargins(spec, pageNumber, map.pages.length, widthPt, style);
   const tabRoom = page.kind === "cover" || (style.family === "legacy" && !spec.hyperlinks)
     ? 0
