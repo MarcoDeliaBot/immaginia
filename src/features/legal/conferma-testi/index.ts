@@ -48,6 +48,10 @@ const CARICATORI: Record<Lang, () => Promise<TestiConferma>> = {
   sl: () => import("./sl").then((m) => m.sl),
   no: () => import("./no").then((m) => m.no),
   is: () => import("./is").then((m) => m.is),
+  ar: () => import("./ar").then((m) => m.ar),
+  zh: () => import("./zh").then((m) => m.zh),
+  ja: () => import("./ja").then((m) => m.ja),
+  ko: () => import("./ko").then((m) => m.ko),
 };
 
 /** Tutte le lingue in cui la conferma d'ordine sa parlare. */

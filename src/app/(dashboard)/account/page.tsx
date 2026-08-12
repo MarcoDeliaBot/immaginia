@@ -800,7 +800,11 @@ const AccountPage = () => {
             className="flex w-full items-center gap-2.5 rounded-xl border bg-white px-3 h-11 text-[15px] transition hover:border-primary/50"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={currentLang.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
+            {currentLang.flagSrc ? (
+              <img src={currentLang.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
+            ) : (
+              <span aria-hidden className="h-4 w-6 shrink-0 text-center text-[15px] leading-4">{currentLang.flag}</span>
+            )}
             <span className="flex-1 text-left font-medium">{currentLang.label}</span>
             <ChevronDown className={cn("size-4 text-muted-foreground transition", langOpen && "rotate-180")} />
           </button>
@@ -826,7 +830,11 @@ const AccountPage = () => {
                   )}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={l.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
+                  {l.flagSrc ? (
+                    <img src={l.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
+                  ) : (
+                    <span aria-hidden className="h-4 w-6 shrink-0 text-center text-[15px] leading-4">{l.flag}</span>
+                  )}
                   <span className="flex-1 truncate">{l.label}</span>
                   {lang === l.code && <Check className="size-4 text-primary" />}
                 </button>

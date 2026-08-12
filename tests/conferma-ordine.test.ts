@@ -213,7 +213,11 @@ test("niente immagini caricate da noi: la mail deve restare identica nel tempo",
 
 test("il caricatore conosce esattamente le lingue del prodotto", () => {
   assert.deepEqual([...LINGUE_CONFERMA].sort(), [...CODICI_LINGUA].sort());
-  assert.equal(LINGUE_CONFERMA.length, 32);
+  // ⚠️ 12/8: qui c'era `32` scritto a mano, ed e' diventato falso il giorno
+  // in cui sono entrate arabo, cinese, giapponese e coreano. La cosa VERA la
+  // garantisce gia' l'assert qui sopra (l'elenco combacia con CODICI_LINGUA);
+  // il numero si deriva, cosi' non puo' piu' invecchiare da solo.
+  assert.equal(LINGUE_CONFERMA.length, CODICI_LINGUA.length);
 });
 
 test("in ogni lingua la conferma è completa, e non resta nessun segnaposto", async () => {

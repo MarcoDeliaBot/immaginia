@@ -24,6 +24,8 @@ export const CODICI_LINGUA = [
   "ro", "el", "sv", "cs", "sq", "fi", "ru", "be",
   "uk", "hu", "bg", "ca", "eu", "da",
   "hr", "et", "ga", "lv", "lt", "mt", "sk", "sl", "no", "is",
+  // 12/8: le quattro fuori dall'Europa, promesse dalle home dal 25/7
+  "ar", "zh", "ja", "ko",
 ] as const;
 
 export type Lang = (typeof CODICI_LINGUA)[number];

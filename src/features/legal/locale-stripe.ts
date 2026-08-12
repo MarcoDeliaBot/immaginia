@@ -67,6 +67,10 @@ const PERMESSI: Partial<Record<Lang, LocaleStripe>> = {
   sk: "sk",
   sl: "sl",
   sv: "sv",
+  // 12/8: Stripe conosce giapponese, coreano e cinese; l'arabo NO.
+  ja: "ja",
+  ko: "ko",
+  zh: "zh",
 };
 
 /** Le sette lingue per cui Stripe decide da sé. Esplicite, per le prove. */
@@ -78,7 +82,7 @@ export const SENZA_LOCALE_STRIPE: readonly Lang[] = [
   "eu",
   "ga",
   "is",
-];
+ "ar",];
 
 /** Il locale da passare a Stripe, o `null` se lasciar decidere a lui. */
 export const localeStripe = (lingua: Lang): LocaleStripe | null =>

@@ -76,6 +76,10 @@ const LOADERS: Record<Exclude<Lang, "en">, () => Promise<Dict>> = {
   sl: () => import("./sl").then((m) => m.sl),
   no: () => import("./no").then((m) => m.no),
   is: () => import("./is").then((m) => m.is),
+  ar: () => import("./ar").then((m) => m.ar),
+  zh: () => import("./zh").then((m) => m.zh),
+  ja: () => import("./ja").then((m) => m.ja),
+  ko: () => import("./ko").then((m) => m.ko),
 };
 
 const SUPPORTED: Lang[] = ["en", ...(Object.keys(LOADERS) as Exclude<Lang, "en">[])];
@@ -118,6 +122,16 @@ export const LANGUAGES: { code: Lang; label: string; flag: string; flagSrc: stri
   { code: "sl", label: "Slovenščina", flag: "🇸🇮", flagSrc: "/flags/si.svg" },
   { code: "no", label: "Norsk", flag: "🇳🇴", flagSrc: "/flags/no.svg" },
   { code: "is", label: "Íslenska", flag: "🇮🇸", flagSrc: "/flags/is.svg" },
+  // ⚠️ 12/8 — `flagSrc: ""` NON e' una dimenticanza.
+  // Le altre bandiere vengono da flag-icons (MIT): disegnarne quattro a mano
+  // avrebbe dato file di un'altra provenienza e un'altra qualita'. E una lingua
+  // non e' un paese: l'arabo non e' l'Arabia Saudita. Soprattutto, legare una
+  // lingua a un file grafico e' cio' che rende caro aggiungerne una: con la
+  // stringa vuota si cade sull'emoji, che il sistema disegna da se'.
+  { code: "ar", label: "العربية", flag: "🇸🇦", flagSrc: "" },
+  { code: "zh", label: "简体中文", flag: "🇨🇳", flagSrc: "" },
+  { code: "ja", label: "日本語", flag: "🇯🇵", flagSrc: "" },
+  { code: "ko", label: "한국어", flag: "🇰🇷", flagSrc: "" },
 ];
 
 const detectInitial = (): Lang => {

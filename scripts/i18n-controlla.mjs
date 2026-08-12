@@ -74,17 +74,33 @@ const controllo = (nome, visto) => {
 // ── 1. alfabeto ──────────────────────────────────────────────────────────────
 // Chi scrive in cirillico, in greco o in nessuno dei due: un carattere fuori
 // dal proprio alfabeto e' quasi sempre un'omografa entrata per sbaglio.
-const CIRILLICO = /[Ѐ-ӿ]/;
-const GRECO = /[Ͱ-Ͽ]/;
-const ALTRO = /[　-鿿؀-ۿ֐-׿]/;
-const IN_CIRILLICO = new Set(["be", "bg", "ru", "uk"]);
+// ⚠️ 12/8 — RISCRITTA QUANDO SONO ENTRATE ARABO, CINESE, GIAPPONESE E COREANO.
+// Prima c'erano tre regole e una quarta, `ALTRO`, che dichiarava errore
+// QUALUNQUE carattere CJK, arabo o ebraico: giusto finche' le trentadue lingue
+// erano tutte europee, sbagliato il giorno dopo. E aveva un buco proprio dove
+// serviva: l'hangul coreano sta a U+AC00, **fuori** dall'intervallo di `ALTRO`,
+// quindi il coreano non sarebbe stato guardato da nessuno.
+// Adesso la regola e' una sola: ogni scrittura dichiara CHI puo' usarla.
+const SCRITTURE = [
+  { nome: "cirillico", re: /[\u0400-\u04FF]/, lingue: new Set(["be", "bg", "ru", "uk"]) },
+  { nome: "greco", re: /[\u0370-\u03FF]/, lingue: new Set(["el"]) },
+  { nome: "arabo", re: /[\u0600-\u06FF\u0750-\u077F]/, lingue: new Set(["ar"]) },
+  { nome: "ebraico", re: /[\u0590-\u05FF]/, lingue: new Set() },
+  { nome: "ideogrammi", re: /[\u3400-\u9FFF]/, lingue: new Set(["zh", "ja"]) },
+  { nome: "kana", re: /[\u3040-\u30FF]/, lingue: new Set(["ja"]) },
+  { nome: "hangul", re: /[\u1100-\u11FF\uAC00-\uD7AF]/, lingue: new Set(["ko"]) },
+  { nome: "punteggiatura CJK", re: /[\u3000-\u303F]/, lingue: new Set(["zh", "ja", "ko"]) },
+  // ⚠️ NIENTE regola sulla «larghezza piena» (U+FF01-FF60), ed e' una scelta
+  // misurata: il progetto usa APPOSTA il piu' a larghezza piena «＋» come
+  // simbolo dell'interfaccia (`filters.vignette.add`, `settings.guides.add*`),
+  // e quel carattere sta in tutti i dizionari. Provata il 12/8: segnalava 96
+  // righe legittime in 32 lingue, cioe' avrebbe bocciato una scelta voluta.
+];
 
 console.log("— 1) alfabeto —");
 let alfabeto = 0;
 const fuoriAlfabeto = (lang, v) =>
-  ALTRO.test(v) ||
-  (CIRILLICO.test(v) && !IN_CIRILLICO.has(lang)) ||
-  (GRECO.test(v) && lang !== "el");
+  SCRITTURE.some((s) => s.re.test(v) && !s.lingue.has(lang));
 for (const [lang, d] of DIZ)
   for (const [k, v] of d)
     if (fuoriAlfabeto(lang, v)) {
@@ -93,6 +109,16 @@ for (const [lang, d] of DIZ)
     }
 console.log(`   ${alfabeto} righe segnalate`);
 controllo("una «е» cirillica dentro una parola croata", fuoriAlfabeto("hr", "Makete".replace("e", "е")));
+// ⚠️ I tre controlli qui sotto non sono teorici: i primi due sono errori che ho
+// fatto DAVVERO il 12/8 scrivendo le home, e una sonda li ha presi prima del
+// file. Il terzo guarda il verso opposto — una scrittura legittima non deve
+// diventare rossa, o la sonda renderebbe impossibile la lingua che sorveglia.
+controllo("un ideogramma cinese finito nel bulgaro", fuoriAlfabeto("bg", "които创 творят"));
+controllo("una sillaba coreana finita nel bielorusso", fuoriAlfabeto("be", "з클 клопатам"));
+controllo("il kana giapponese dentro il cinese", fuoriAlfabeto("zh", "テンプレート"));
+controllo("l'arabo NON e' un errore in arabo", !fuoriAlfabeto("ar", "تصميم احترافي"));
+controllo("l'hangul NON e' un errore in coreano", !fuoriAlfabeto("ko", "무료 디자인"));
+controllo("gli ideogrammi NON sono un errore in giapponese", !fuoriAlfabeto("ja", "無料デザイン"));
 
 // ── 2. inglese di ripiego che non combacia piu' ──────────────────────────────
 const SOGLIA = 10;

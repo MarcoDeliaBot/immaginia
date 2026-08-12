@@ -53,6 +53,10 @@ const DIZIONARI: Record<Exclude<Lang, "en">, () => Promise<Dizionario>> = {
   sl: () => import("@/lib/i18n/sl").then((m) => m.sl as unknown as Dizionario),
   no: () => import("@/lib/i18n/no").then((m) => m.no as unknown as Dizionario),
   is: () => import("@/lib/i18n/is").then((m) => m.is as unknown as Dizionario),
+  ar: () => import("@/lib/i18n/ar").then((m) => m.ar as unknown as Dizionario),
+  zh: () => import("@/lib/i18n/zh").then((m) => m.zh as unknown as Dizionario),
+  ja: () => import("@/lib/i18n/ja").then((m) => m.ja as unknown as Dizionario),
+  ko: () => import("@/lib/i18n/ko").then((m) => m.ko as unknown as Dizionario),
 };
 
 export interface TestiSpunta {
