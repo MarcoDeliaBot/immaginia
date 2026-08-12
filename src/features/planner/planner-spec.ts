@@ -20,6 +20,11 @@ import {
   normalizePlannerLiveReference,
   type PlannerLivePageReferenceV1,
 } from "./planner-live";
+import {
+  fitPlannerCalendarSnapshot,
+  type PlannerCalendarEventSnapshotV1,
+  type PlannerCalendarSourceSnapshotV1,
+} from "./planner-calendar-sources";
 
 export type PlannerTheme =
   | "minimal"
@@ -73,6 +78,10 @@ export interface PlannerSpec {
   durationMonths?: number;
   holidays?: PlannerHolidayV1[];
   customHolidays?: PlannerCustomHolidayV1[];
+  /** Snapshot portabili delle fonti Pro: mai token, URL o credenziali. */
+  calendarSources?: PlannerCalendarSourceSnapshotV1[];
+  /** Eventi sincronizzati usati sia dall'anteprima sia dal PDF esportato. */
+  calendarEvents?: PlannerCalendarEventSnapshotV1[];
   composition?: PlannerCompositionV1;
   /** Slug e revisione della Pagina viva resa nel PDF come QR vettoriale. */
   livePage?: PlannerLivePageReferenceV1;
@@ -259,6 +268,7 @@ export function normalizePlannerSpec(input: PlannerSpec): PlannerSpec {
     includeTrackers: input.includeTrackers,
     notesPages: input.notesPages,
   });
+  const calendarSnapshot = fitPlannerCalendarSnapshot(input.calendarSources, input.calendarEvents);
   return {
     ...input,
     title: input.title.trim().slice(0, 100) || "Planner",
@@ -274,6 +284,8 @@ export function normalizePlannerSpec(input: PlannerSpec): PlannerSpec {
     durationMonths,
     holidays: normalizePlannerHolidays(input.holidays, countryCode),
     customHolidays: normalizePlannerCustomHolidays(input.customHolidays),
+    calendarSources: calendarSnapshot.sources,
+    calendarEvents: calendarSnapshot.events,
     composition: input.composition
       ? normalizePlannerComposition(input.composition, fallbackComposition)
       : undefined,

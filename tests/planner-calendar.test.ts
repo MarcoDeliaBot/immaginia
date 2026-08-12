@@ -63,7 +63,7 @@ test("normalizza la risposta OpenHolidays e conserva provenienza", () => {
 
 test("unisce festivita personali senza duplicare quelle ufficiali", () => {
   const official = parseOpenHolidays([{
-    id: "new-year", startDate: "2027-01-01", name: [{ language: "IT", text: "Capodanno" }],
+    id: "new-year", startDate: "2027-01-01", nationwide: true, name: [{ language: "IT", text: "Capodanno" }],
   }], { countryCode: "IT", locale: "it" });
   const merged = mergePlannerHolidays(official, [
     { id: "same", date: "2027-01-01", name: "Capodanno" },

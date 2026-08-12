@@ -23,6 +23,10 @@ import {
 } from "@/lib/server/planner-document-cloud";
 import { plannerEntitlementsForUser } from "@/lib/server/planner-entitlements";
 import {
+  PlannerCalendarAccessError,
+  assertPlannerCalendarSnapshotAccess,
+} from "@/lib/server/planner-calendar-access";
+import {
   plannerLivePublicOrigin,
   securePlannerDocumentLiveReference,
 } from "@/lib/server/planner-live-access";
@@ -81,6 +85,11 @@ const premiumRequired = (
   c: Context,
   decision: ReturnType<typeof plannerDocumentThemeAccess>,
 ) => c.json({ error: "premium-required", requiredPlan: decision.requiredPlan }, 403);
+
+const calendarSnapshotRequired = (c: Context) => c.json({
+  error: "planner-plan-required",
+  requiredPlan: "pro",
+}, 403);
 
 const liveReferenceError = (
   c: Context,
@@ -216,6 +225,7 @@ const app = new Hono()
       );
       if (!secured.ok) return liveReferenceError(c, secured);
       const prepared = secured.prepared;
+      assertPlannerCalendarSnapshotAccess(entitlements, prepared.value.document.spec);
       const themeAccess = plannerDocumentThemeAccess(entitlements, prepared);
       if (!themeAccess.allowed) return premiumRequired(c, themeAccess);
       const created = await insertDocument(
@@ -226,6 +236,7 @@ const app = new Hono()
       );
       return c.json({ data: documentResponse(created) }, 201);
     } catch (error) {
+      if (error instanceof PlannerCalendarAccessError) return calendarSnapshotRequired(c);
       if (error instanceof PlannerDocumentLimitError) return c.json({ error: "limit-reached" }, 409);
       return unavailable(c);
     }
@@ -267,6 +278,7 @@ const app = new Hono()
       );
       if (!secured.ok) return liveReferenceError(c, secured);
       const prepared = secured.prepared;
+      assertPlannerCalendarSnapshotAccess(entitlements, prepared.value.document.spec);
       const themeAccess = plannerDocumentThemeAccess(entitlements, prepared);
       if (!themeAccess.allowed) return premiumRequired(c, themeAccess);
       const thumbnail = body.thumbnailUrl === undefined
@@ -307,7 +319,8 @@ const app = new Hono()
           : c.json({ error: "not-found" }, 404);
       }
       return c.json({ data: documentResponse(updated) });
-    } catch {
+    } catch (error) {
+      if (error instanceof PlannerCalendarAccessError) return calendarSnapshotRequired(c);
       return unavailable(c);
     }
   })
@@ -344,6 +357,14 @@ const app = new Hono()
           name,
         );
         if (!prepared.ok) return { kind: "invalid", error: prepared.error } as const;
+        try {
+          assertPlannerCalendarSnapshotAccess(entitlements, prepared.value.document.spec);
+        } catch (error) {
+          if (error instanceof PlannerCalendarAccessError) {
+            return { kind: "planner-plan-required", requiredPlan: "pro" as const } as const;
+          }
+          throw error;
+        }
         const themeAccess = plannerDocumentThemeAccess(entitlements, prepared);
         if (!themeAccess.allowed) {
           return {
@@ -374,6 +395,9 @@ const app = new Hono()
       if (outcome.kind === "invalid") return c.json({ error: outcome.error }, 400);
       if (outcome.kind === "premium-required") {
         return c.json({ error: "premium-required", requiredPlan: outcome.requiredPlan }, 403);
+      }
+      if (outcome.kind === "planner-plan-required") {
+        return c.json({ error: "planner-plan-required", requiredPlan: outcome.requiredPlan }, 403);
       }
       return c.json({ error: "revision-conflict", data: documentResponse(outcome.current) }, 409);
     } catch {

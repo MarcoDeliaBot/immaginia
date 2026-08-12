@@ -10,11 +10,15 @@ import { Label } from "@/components/ui/label";
 
 import { fetchPlannerCountries, fetchPlannerHolidays } from "./planner-calendar-api";
 import { normalizePlannerDurationMonths, suggestedPlannerWeekStart, type PlannerCountryOption } from "./planner-calendar";
+import { PlannerCalendarSourcesPanel } from "./planner-calendar-sources-panel";
+import type { PlannerEntitlements } from "./planner-entitlements";
 import { buildPlannerPageMap, normalizePlannerSpec, type PlannerCustomHolidayV1, type PlannerSpec } from "./planner-spec";
 
 interface PlannerCalendarSettingsProps {
   value: PlannerSpec;
   onChange: (next: PlannerSpec) => void;
+  entitlements: PlannerEntitlements;
+  onUpgrade: () => void;
 }
 
 const holidayQueryKey = (value: Pick<PlannerSpec, "countryCode" | "subdivisionCode" | "locale" | "startMonth" | "durationMonths">) => [
@@ -25,7 +29,7 @@ const holidayQueryKey = (value: Pick<PlannerSpec, "countryCode" | "subdivisionCo
   value.durationMonths ?? 12,
 ].join(":");
 
-export function PlannerCalendarSettings({ value, onChange }: PlannerCalendarSettingsProps) {
+export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgrade }: PlannerCalendarSettingsProps) {
   const it = value.locale.toLowerCase().startsWith("it");
   const [countries, setCountries] = useState<PlannerCountryOption[]>([]);
   const [loadingCountries, setLoadingCountries] = useState(false);
@@ -247,6 +251,18 @@ export function PlannerCalendarSettings({ value, onChange }: PlannerCalendarSett
         </div>
       </div>
       {(value.customHolidays?.length ?? 0) > 0 && <ul className="grid gap-2 sm:grid-cols-2">{value.customHolidays?.map((holiday) => <li key={holiday.id} className="flex items-center gap-2 rounded-xl border bg-background px-3 py-2 text-sm"><span className="font-bold">{holiday.date}</span><span className="min-w-0 flex-1 truncate">{holiday.name}</span><button type="button" aria-label={it ? "Elimina data" : "Delete date"} onClick={() => update("customHolidays", value.customHolidays?.filter((item) => item.id !== holiday.id) ?? [])} className="flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"><Trash2 className="size-4" /></button></li>)}</ul>}
+
+      <div className="rounded-xl border border-dashed bg-background p-3 text-xs leading-relaxed text-muted-foreground">
+        <strong className="text-foreground">{it ? "Link singolo Aggiungi evento:" : "Single Add event link:"}</strong>{" "}
+        {it ? "e il pulsante opzionale nelle pagine giornaliere. Non importa un calendario." : "it is the optional button on daily pages. It does not import a calendar."}
+      </div>
+
+      <PlannerCalendarSourcesPanel
+        value={value}
+        entitlements={entitlements}
+        onChange={onChange}
+        onUpgrade={onUpgrade}
+      />
     </section>
   );
 }

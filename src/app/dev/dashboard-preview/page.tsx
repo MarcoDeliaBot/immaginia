@@ -181,6 +181,7 @@ function PreviewBody() {
   const [activeFolder, setActiveFolder] = useState<string | null>(null);
   const [starFilter, setStarFilter] = useState(false);
   const [kindFilter, setKindFilter] = useState<string | null>(null);
+  const [plannerPlan, setPlannerPlan] = useState<"gratis" | "pro">("gratis");
 
   useEffect(() => setHydrated(true), []);
 
@@ -190,7 +191,11 @@ function PreviewBody() {
   // l'errore #418 che questa stessa pagina esiste per stanare.
   const [rigaVera, setRigaVera] = useState(false);
   useEffect(() => {
-    setRigaVera(new URLSearchParams(window.location.search).has("riga"));
+    const params = new URLSearchParams(window.location.search);
+    setRigaVera(params.has("riga"));
+    // Solo questa pagina dev può simulare un pagante. Produzione continua a
+    // ricevere il piano dal server e non legge mai questo parametro.
+    setPlannerPlan(params.get("plannerPlan") === "pro" ? "pro" : "gratis");
   }, []);
 
   const q = search.trim().toLowerCase();
@@ -254,16 +259,14 @@ function PreviewBody() {
               onSearch={setSearch}
               lastProject={items[0] ?? null}
               plannerEntitlements={{
-                accessPlan: "gratis",
-                paidPlan: "gratis",
-                accessSource: "nessuna",
+                accessPlan: plannerPlan,
+                paidPlan: plannerPlan,
+                accessSource: plannerPlan === "pro" ? "stripe" : "nessuna",
                 hasBetaUplift: false,
-                attribution: "made-with-immaginia",
-                limits: {
-                  cloudThemes: 3,
-                  savedPlanners: 3,
-                  activeCommunityPublications: 1,
-                },
+                attribution: plannerPlan === "pro" ? "none" : "made-with-immaginia",
+                limits: plannerPlan === "pro"
+                  ? { cloudThemes: 24, savedPlanners: 50, activeCommunityPublications: 10 }
+                  : { cloudThemes: 3, savedPlanners: 3, activeCommunityPublications: 1 },
               }}
             />
             <TodoSection progetti={items} onShow={() => {}} />

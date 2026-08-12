@@ -2,6 +2,10 @@ import { plannerTextNeedsEmbeddedFont } from "./planner-font-loader";
 import { buildPlannerPageMap, getPlannerFormat, normalizePlannerSpec, type PlannerSpec } from "./planner-spec";
 import { resolvePlannerStyle } from "./planner-style";
 import { getPlannerLabels } from "./planner-theme";
+import {
+  plannerCalendarEventDate,
+  plannerCalendarEventDisplayTitle,
+} from "./planner-calendar-sources";
 
 export type PlannerPreflightLevel = "info" | "warning" | "error";
 
@@ -43,6 +47,8 @@ export function preflightPlanner(raw: PlannerSpec): PlannerPreflightReport {
     ...map.pages.map((page) => page.title),
     ...(spec.holidays ?? []).flatMap((holiday) => [holiday.name, holiday.localName ?? ""]),
     ...(spec.customHolidays ?? []).map((holiday) => holiday.name),
+    ...(spec.calendarSources ?? []).map((source) => source.name),
+    ...(spec.calendarEvents ?? []).map((event) => plannerCalendarEventDisplayTitle(spec.calendarSources, event, spec.locale)),
   ];
   // KDP richiede che i font siano incorporati anche quando il testo contiene
   // soltanto caratteri ASCII. I PDF digitali continuano a caricare Noto solo
@@ -69,6 +75,14 @@ export function preflightPlanner(raw: PlannerSpec): PlannerPreflightReport {
   for (const holiday of [...(spec.holidays ?? []), ...(spec.customHolidays ?? [])]) {
     const time = Date.parse(`${holiday.date}T00:00:00.000Z`);
     if (time < startTime || time >= end.getTime()) issues.push(issue("holiday-outside-range", "warning", `La festivita ${holiday.name} e fuori dalla durata scelta.`));
+  }
+  for (const event of spec.calendarEvents ?? []) {
+    const date = plannerCalendarEventDate(event, spec.calendarSources);
+    const time = Date.parse(`${date}T00:00:00.000Z`);
+    if (time < startTime || time >= end.getTime()) {
+      const title = plannerCalendarEventDisplayTitle(spec.calendarSources, event, spec.locale);
+      issues.push(issue("calendar-event-outside-range", "warning", `L'evento ${title} e fuori dalla durata scelta.`));
+    }
   }
 
   if (spec.profile === "kdp") {

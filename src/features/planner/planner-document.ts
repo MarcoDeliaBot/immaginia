@@ -216,6 +216,8 @@ export const normalizePlannerDocumentSpec = (value: unknown): PlannerSpec | null
     durationMonths: cleanDuration(value.durationMonths, fallback.durationMonths ?? 12),
     holidays: Array.isArray(value.holidays) ? value.holidays as PlannerSpec["holidays"] : fallback.holidays,
     customHolidays: Array.isArray(value.customHolidays) ? value.customHolidays as PlannerSpec["customHolidays"] : fallback.customHolidays,
+    calendarSources: Array.isArray(value.calendarSources) ? value.calendarSources as PlannerSpec["calendarSources"] : fallback.calendarSources,
+    calendarEvents: Array.isArray(value.calendarEvents) ? value.calendarEvents as PlannerSpec["calendarEvents"] : fallback.calendarEvents,
     composition,
     livePage: normalizePlannerLiveReference(value.livePage),
     includeWeeks,

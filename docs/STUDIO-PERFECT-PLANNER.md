@@ -5,7 +5,7 @@
 > documenti Planner salvabili e correggibili, compositore, catalogo, calendario
 > per paese/durata/festività, font Unicode incorporati, preflight, quote per
 > piano, temi premium, export autenticato, Pagina viva/QR, proposta AI e bundle
-> Etsy **in bozza**. Le migrazioni Admin v55/v56/v57 e la prova con due account
+> Etsy **in bozza**. Le migrazioni Admin v55/v56/v57/v58 e la prova con due account
 > reali non sono ancora state eseguite: il codice non equivale alla funzione
 > online finché quel collaudo non passa.
 >
@@ -17,6 +17,31 @@
 > server rafforza firma e premium, ma non è DRM contro una variante quasi
 > identica ricostruita a mano. I 7 font statici pesano circa 52 MiB e l'export
 > Unicode da 456 pagine va misurato su anteprima Vercel prima della produzione.
+
+> **Aggiornamento 12 agosto 2026 — grafica originale e Fonti calendario Pro.**
+> La copertina ufficiale si chiama **Studio originale** e riprende la grafica
+> approvata: una grande forma ovale chiara tagliata dal bordo superiore destro,
+> una capsula verde verticale tagliata dal bordo inferiore sinistro, linea corta,
+> titolo centrato e linguette a pillola. Non sono cerchi decorativi. **Classico
+> originale — grafica iniziale** è visibile direttamente tra i Temi Immaginia:
+> la compatibilità tecnica resta automatica, ma non è più nascosta in una sezione
+> da aprire.
+>
+> Il vecchio collegamento Google resta una funzione Gratis e crea **un singolo
+> evento**. La nuova area **Fonti calendario Pro** è un'altra cosa: collega in
+> sola lettura i calendari che Google espone davvero, importa file `.ics` e feed
+> ICS, permette di mostrare i titoli oppure soltanto «Occupato» e stampa gli
+> eventi sulle pagine mese, settimana e giorno. Pro può usare 5 fonti e 2 account
+> Google; Ultra 20 fonti e 5 account. Token, URL privati e identificatori del
+> fornitore non entrano nel Planner: viene salvato soltanto uno snapshot degli
+> eventi scelti.
+>
+> Calendari sportivi, feste locali e calendari lunari entrano quando Google li
+> espone come calendari selezionabili o quando esiste un feed ICS affidabile. Una
+> semplice modalità visiva «calendario alternativo» di Google non viene promessa
+> come sincronizzazione. Per attivare questa funzione online servono ancora la
+> migrazione Admin v58, le credenziali e la schermata consenso Google Calendar,
+> un'anteprima privata e la prova con due account reali.
 
 > **Aggiornamento 12 agosto 2026 — ingresso dalla Dashboard, firma Gratis e
 > percorso prodotto.** Planner Studio non è più un comando dell'editor: è uno
@@ -44,9 +69,10 @@
 > non sarà un fork tecnico destinato a divergere.
 
 > **Aggiornamento 12 agosto 2026 — libreria temi privata e Community.** Il
-> tema ufficiale **Studio Immaginia** resta sempre presente, protetto e
+> tema ufficiale **Studio originale** resta sempre presente, protetto e
 > duplicabile. La libreria distingue ora Tema ufficiale, Temi Immaginia,
-> Compatibilità, I miei temi e Community. Un tema creato o duplicato nasce
+> I miei temi e Community; **Classico originale** è mostrato direttamente nei
+> Temi Immaginia. Un tema creato o duplicato nasce
 > **privato**; chi ha un account lo ritrova sugli altri dispositivi, mentre in
 > assenza di sessione o rete continua a funzionare la copia locale del browser.
 > La pubblicazione nella Community avviene soltanto con il comando esplicito
@@ -76,7 +102,7 @@
 > salvataggio cloud.
 
 > **Aggiornamento 12 agosto 2026 — dieci famiglie reali e Atelier personale
-> consegnati.** Planner Studio offre **Studio Immaginia** come nuova base
+> consegnati.** Planner Studio offre **Studio originale** come base
 > predefinita, otto famiglie strutturali — Minimal, Elegant, Botanical,
 > Professional, Modern, Creative, Playful e Dark Digital — e **Legacy** per
 > conservare il renderer precedente come scelta. Non sono variazioni di solo
@@ -156,8 +182,9 @@
 > centinaia di tele e senza dipendere dal limite di 30 pagine dell'editor.
 > Include profili separati digitale/stampa/KDP; A4, A5, Letter, iPad,
 > reMarkable e due tagli KDP; 4 sistemi e 4 stili; anno, mesi, settimane,
-> giornate opzionali, tracker e note; linguette, link profondi, segnalibri e
-> Google Calendar; margini KDP alternati, abbondanza e avvisi; generazione in
+> giornate opzionali, tracker e note; linguette, link profondi, segnalibri e il
+> link per creare un singolo evento in Google Calendar; margini KDP alternati,
+> abbondanza e avvisi; generazione in
 > worker con progresso e annullamento. Anche il PDF normale dell'editor ora
 > esporta tutte le pagine, usa la dimensione fisica corretta, comprime e
 > conserva link web e link interni.

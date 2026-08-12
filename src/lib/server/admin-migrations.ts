@@ -104,6 +104,11 @@ export const MIGRATED_TABLES = [
   "planner_document",
   "planner_live_page",
   "planner_live_revision",
+  "planner_calendar_connection",
+  "planner_calendar_oauth_state",
+  "planner_calendar_source",
+  "planner_calendar_snapshot",
+  "planner_calendar_sync",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -804,6 +809,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v55();
   await v56();
   await v57();
+  await v58();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2216,6 +2222,133 @@ const v57 = async () => {
       END IF;
     END;
     $$
+  `);
+};
+
+// v58 (12/8) - FONTI CALENDARIO PRO DEL PLANNER.
+//
+// Il consenso Calendar non riusa quello del login Google: state e PKCE sono
+// monouso e i token restano cifrati. Le fonti remote non entrano nel JSON del
+// Planner; quel documento riceve soltanto snapshot normalizzati e limitati
+// all'intervallo scelto dalla persona.
+const v58 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_calendar_connection" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "provider" text NOT NULL
+        CONSTRAINT "planner_calendar_connection_provider" CHECK ("provider" = 'google'),
+      "providerAccountHash" text NOT NULL,
+      "label" text NOT NULL,
+      "accessTokenEncrypted" text NOT NULL,
+      "refreshTokenEncrypted" text NOT NULL DEFAULT '',
+      "accessTokenExpiresAt" timestamp NOT NULL,
+      "scopes" text NOT NULL,
+      "status" text NOT NULL DEFAULT 'active'
+        CONSTRAINT "planner_calendar_connection_status" CHECK ("status" IN ('active', 'revoked', 'error')),
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now(),
+      "revokedAt" timestamp
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "planner_calendar_connection_account_idx"
+      ON "planner_calendar_connection" ("userId", "provider", "providerAccountHash")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_calendar_connection_user_idx"
+      ON "planner_calendar_connection" ("userId", "status", "updatedAt")
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_calendar_oauth_state" (
+      "stateHash" text PRIMARY KEY,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "connectionId" text NOT NULL,
+      "verifierEncrypted" text NOT NULL,
+      "returnTo" text NOT NULL DEFAULT '/dashboard',
+      "expiresAt" timestamp NOT NULL,
+      "usedAt" timestamp,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_calendar_oauth_expiry_idx"
+      ON "planner_calendar_oauth_state" ("expiresAt")
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_calendar_source" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "connectionId" text REFERENCES "planner_calendar_connection"("id") ON DELETE CASCADE,
+      "kind" text NOT NULL
+        CONSTRAINT "planner_calendar_source_kind" CHECK ("kind" IN ('google', 'ics-upload', 'ics-feed')),
+      "name" text NOT NULL,
+      "color" text,
+      "timeZone" text,
+      "privacy" text NOT NULL DEFAULT 'details'
+        CONSTRAINT "planner_calendar_source_privacy" CHECK ("privacy" IN ('details', 'busy')),
+      "remoteRefEncrypted" text NOT NULL DEFAULT '',
+      "remoteRefHash" text NOT NULL,
+      "enabled" boolean NOT NULL DEFAULT true,
+      "syncCursorEncrypted" text NOT NULL DEFAULT '',
+      "syncStatus" text NOT NULL DEFAULT 'ready'
+        CONSTRAINT "planner_calendar_source_status" CHECK ("syncStatus" IN ('ready', 'syncing', 'error')),
+      "lastSyncedAt" timestamp,
+      "lastError" text,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "planner_calendar_source_remote_idx"
+      ON "planner_calendar_source" ("userId", "kind", "remoteRefHash")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_calendar_source_user_idx"
+      ON "planner_calendar_source" ("userId", "updatedAt")
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_calendar_snapshot" (
+      "id" text PRIMARY KEY,
+      "sourceId" text NOT NULL REFERENCES "planner_calendar_source"("id") ON DELETE CASCADE,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "rangeFrom" text NOT NULL,
+      "rangeTo" text NOT NULL,
+      "eventsEncrypted" text NOT NULL,
+      "eventCount" integer NOT NULL
+        CONSTRAINT "planner_calendar_snapshot_count" CHECK ("eventCount" BETWEEN 0 AND 1500),
+      "contentHash" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "expiresAt" timestamp NOT NULL
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_calendar_snapshot_source_idx"
+      ON "planner_calendar_snapshot" ("sourceId", "rangeFrom", "rangeTo", "createdAt")
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_calendar_sync" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "sourceId" text NOT NULL REFERENCES "planner_calendar_source"("id") ON DELETE CASCADE,
+      "status" text NOT NULL DEFAULT 'running'
+        CONSTRAINT "planner_calendar_sync_status" CHECK ("status" IN ('running', 'success', 'error')),
+      "rangeFrom" text NOT NULL,
+      "rangeTo" text NOT NULL,
+      "eventCount" integer NOT NULL DEFAULT 0
+        CONSTRAINT "planner_calendar_sync_count" CHECK ("eventCount" BETWEEN 0 AND 1500),
+      "error" text,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "finishedAt" timestamp
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_calendar_sync_source_idx"
+      ON "planner_calendar_sync" ("sourceId", "createdAt")
   `);
 };
 

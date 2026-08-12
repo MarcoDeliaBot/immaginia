@@ -184,7 +184,10 @@ try {
   check(await page.getByTestId("planner-style-studio").locator("img").count() === 3, "ogni famiglia mostra copertina e pagine interne PDF reali");
   check(await styleGallery.getByText(/Tema ufficiale|Official theme/, { exact: true }).first().isVisible(), "la galleria distingue il Tema ufficiale");
   check(await styleGallery.getByText(/Temi Immaginia|Immaginia themes/, { exact: true }).first().isVisible(), "la galleria mostra i Temi Immaginia");
-  check(await styleGallery.getByText(/Compatibilità|Compatibility/, { exact: true }).first().isVisible(), "la compatibilità con il tema precedente resta dichiarata");
+  check(
+    await styleGallery.getByText(/Classico originale|Original classic/, { exact: false }).first().isVisible(),
+    "il tema classico originale è visibile direttamente tra i temi Immaginia",
+  );
   check(await page.getByRole("heading", { name: /I miei temi|My themes/, exact: true }).isVisible(), "la libreria I miei temi è visibile");
   check(await page.getByText(/Dalla community|From the community/, { exact: true }).first().isVisible(), "la sezione Community è visibile");
 

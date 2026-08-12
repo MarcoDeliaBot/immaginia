@@ -36,6 +36,12 @@ import {
   type PlannerLivePageReferenceV1,
 } from "./planner-live";
 import { renderPlannerQrVector } from "./planner-qr";
+import {
+  layoutPlannerCalendarRows,
+  plannerCalendarEventDisplayTitle,
+  plannerCalendarEventsForDate,
+  plannerCalendarEventTime,
+} from "./planner-calendar-sources";
 
 export interface PlannerBuildProgress {
   completed: number;
@@ -138,6 +144,13 @@ const holidayLabelForDate = (spec: PlannerSpec, date: string) => [
   ...(spec.holidays ?? []).filter((holiday) => holiday.date === date).map((holiday) => holiday.localName ?? holiday.name),
   ...(spec.customHolidays ?? []).filter((holiday) => holiday.date === date).map((holiday) => holiday.name),
 ].filter((label, index, labels) => labels.indexOf(label) === index).slice(0, 2).join(" · ");
+
+const calendarLabelsForDate = (spec: PlannerSpec, date: string, limit: number) =>
+  plannerCalendarEventsForDate(spec, date).slice(0, limit).map((event) => {
+    const time = plannerCalendarEventTime(event, spec.calendarSources);
+    const title = plannerCalendarEventDisplayTitle(spec.calendarSources, event, spec.locale);
+    return `${time ? `${time} ` : ""}${title}`.trim();
+  });
 
 const linkToPage = (pdf: Doc, enabled: boolean, pageNumber: number | undefined, box: Box) => {
   if (enabled && pageNumber) pdf.link(box.x, box.y, box.w, box.h, { pageNumber, top: 0 });
@@ -772,6 +785,19 @@ const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Plann
       pdf.setFontSize(Math.max(4.5, 5.5 * style.bodyScale));
       safeText(pdf, holiday, box.x + 5, box.y + 23, box.w - 9);
     }
+    if (monthKey(date) === page.month) {
+      const calendarLabels = calendarLabelsForDate(spec, isoDate(date), cellH < 48 ? 1 : 2);
+      if (calendarLabels.length > 0) {
+        setFill(pdf, palette.accent);
+        pdf.roundedRect(box.x + 5, box.y + (holiday ? 30 : 19), 3, Math.max(8, calendarLabels.length * 8), 1.5, 1.5, "F");
+        setText(pdf, palette.ink);
+        setPlannerFont(pdf, style.bodyFont, "normal");
+        pdf.setFontSize(Math.max(4.2, 5 * style.bodyScale));
+        calendarLabels.forEach((label, labelIndex) => {
+          safeText(pdf, label, box.x + 11, box.y + (holiday ? 36 : 25) + labelIndex * 9, box.w - 15);
+        });
+      }
+    }
     linkToPage(pdf, spec.hyperlinks && linkAnnotations, destinationForDate(map, isoDate(date)), box);
   }
   const sideX = bottom ? area.x : style.monthLayout === "sidebar-left" ? area.x : area.x + calendarW + sideGap;
@@ -834,6 +860,15 @@ const drawWeek = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Planne
         safeText(pdf, holiday, box.x + 10, box.y + 30, box.w - 20);
       }
     }
+    const calendarLabels = calendarLabelsForDate(spec, isoDate(date), style.weekLayout === "bands" ? 2 : 3);
+    if (calendarLabels.length > 0) {
+      const eventTop = style.weekLayout === "bands" ? box.y + 18 : box.y + (holiday ? 43 : 31);
+      const eventX = style.weekLayout === "bands" ? box.x + Math.min(255, box.w * 0.46) : box.x + 10;
+      setText(pdf, palette.ink);
+      setPlannerFont(pdf, style.bodyFont, "bold");
+      pdf.setFontSize(Math.max(4.7, 5.8 * style.bodyScale));
+      calendarLabels.forEach((label, labelIndex) => safeText(pdf, `• ${label}`, eventX, eventTop + labelIndex * 10, box.x + box.w - eventX - 10));
+    }
     setDraw(pdf, palette.functionalGrid);
     const lineStart = style.weekLayout === "bands"
       ? box.x + (holiday ? Math.min(255, box.w * 0.46) : Math.min(130, box.w * 0.23))
@@ -889,12 +924,38 @@ const drawDay = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, style: PlannerR
   setDraw(pdf, palette.functionalGrid);
   setPlannerFont(pdf, style.bodyFont, "normal");
   pdf.setFontSize(7 * style.bodyScale);
+  const calendarEvents = plannerCalendarEventsForDate(spec, page.date).slice(0, 12);
   for (let hour = 6; hour <= 22; hour += 1) {
     const y = schedule.y + 38 + (hour - 6) * ((schedule.h - 50) / 17);
     setText(pdf, palette.muted);
     pdf.text(`${String(hour).padStart(2, "0")}:00`, schedule.x + 10, y + 2);
     pdf.line(schedule.x + 42, y, schedule.x + schedule.w - 10, y);
   }
+  const positionedEvents = calendarEvents.map((event, index) => {
+    const time = plannerCalendarEventTime(event, spec.calendarSources);
+    const parsedHour = time ? Number(time.slice(0, 2)) + Number(time.slice(3, 5)) / 60 : NaN;
+    const preferredTop = Number.isFinite(parsedHour) && parsedHour >= 6 && parsedHour <= 22
+      ? schedule.y + 30 + (parsedHour - 6) * ((schedule.h - 50) / 17)
+      : schedule.y + 30 + index * 14;
+    return { event, time, preferredTop, index };
+  }).sort((a, b) => a.preferredTop - b.preferredTop || a.index - b.index);
+  const rows = layoutPlannerCalendarRows(
+    positionedEvents.map((item) => item.preferredTop),
+    schedule.y + 30,
+    schedule.y + schedule.h - 6,
+  );
+  positionedEvents.forEach(({ event, time }, index) => {
+    const row = rows[index];
+    if (!row) return;
+    setFill(pdf, palette.accentSoft);
+    pdf.roundedRect(schedule.x + 46, row.top, Math.max(40, schedule.w - 60), row.height, Math.min(4, style.radius), Math.min(4, style.radius), "F");
+    setText(pdf, palette.accentInk);
+    setPlannerFont(pdf, style.bodyFont, "bold");
+    pdf.setFontSize(Math.max(5, 6 * style.bodyScale));
+    const title = plannerCalendarEventDisplayTitle(spec.calendarSources, event, spec.locale);
+    const [line] = pdf.splitTextToSize(`${time ? `${time} ` : ""}${title}`, schedule.w - 68);
+    pdf.text(String(line ?? ""), schedule.x + 50, row.top + Math.min(8, row.height - 1));
+  });
   for (let line = 0; line < 9; line += 1) {
     const y = tasks.y + 40 + line * Math.max(12, Math.min(19, (tasks.h - 44) / 9));
     if (y > tasks.y + tasks.h - 8) break;
@@ -1004,6 +1065,8 @@ const plannerTextSamples = (spec: PlannerSpec, map: PlannerPageMap, labels: Plan
   ...map.pages.map((page) => page.title),
   ...(spec.holidays ?? []).flatMap((holiday) => [holiday.name, holiday.localName ?? ""]),
   ...(spec.customHolidays ?? []).map((holiday) => holiday.name),
+  ...(spec.calendarSources ?? []).map((source) => source.name),
+  ...(spec.calendarEvents ?? []).map((event) => plannerCalendarEventDisplayTitle(spec.calendarSources, event, spec.locale)),
 ];
 
 const renderPlannerPage = ({

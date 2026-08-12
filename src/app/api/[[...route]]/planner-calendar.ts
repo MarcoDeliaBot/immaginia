@@ -1,4 +1,4 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { z } from "zod";
 import { zValidator } from "@hono/zod-validator";
 
@@ -13,14 +13,19 @@ const calendar = new Hono();
 const API = "https://openholidaysapi.org";
 
 const locale = z.string().trim().min(2).max(35).default("en");
+const invalid = (result: { success: boolean }, c: Context) => result.success
+  ? undefined
+  : c.json({ error: "invalid-request" }, 400);
 
 calendar.get(
   "/countries",
-  zValidator("query", z.object({ locale })),
+  zValidator("query", z.object({ locale }), invalid),
   async (c) => {
     const { locale: requestedLocale } = c.req.valid("query");
-    const response = await fetch(`${API}/Countries`, { headers: { accept: "text/json" }, cache: "force-cache" });
-    if (!response.ok) return c.json({ error: "holiday-provider-unavailable" }, 503);
+    const response = await fetch(`${API}/Countries`, {
+      headers: { accept: "text/json" }, cache: "force-cache", signal: AbortSignal.timeout(8_000),
+    }).catch(() => null);
+    if (!response?.ok) return c.json({ error: "holiday-provider-unavailable" }, 503);
     const body = await response.json() as unknown;
     if (!Array.isArray(body)) return c.json({ error: "holiday-provider-invalid" }, 503);
     const data = body.flatMap((raw) => {
@@ -41,7 +46,7 @@ calendar.get(
     locale,
     from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  })),
+  }), invalid),
   async (c) => {
     const query = c.req.valid("query");
     const from = Date.parse(`${query.from}T00:00:00.000Z`);
@@ -55,8 +60,10 @@ calendar.get(
     upstream.searchParams.set("validFrom", query.from);
     upstream.searchParams.set("validTo", query.to);
     if (query.subdivision) upstream.searchParams.set("subdivisionCode", query.subdivision.toUpperCase());
-    const response = await fetch(upstream, { headers: { accept: "text/json" }, cache: "force-cache" });
-    if (!response.ok) return c.json({ error: response.status === 400 ? "holidays-not-supported" : "holiday-provider-unavailable" }, response.status === 400 ? 400 : 503);
+    const response = await fetch(upstream, {
+      headers: { accept: "text/json" }, cache: "force-cache", signal: AbortSignal.timeout(8_000),
+    }).catch(() => null);
+    if (!response?.ok) return c.json({ error: response?.status === 400 ? "holidays-not-supported" : "holiday-provider-unavailable" }, response?.status === 400 ? 400 : 503);
     const body = await response.json() as unknown;
     const data = parseOpenHolidays(body, {
       countryCode: query.country,

@@ -891,7 +891,12 @@ export function PlannerStudioDialog({
                       </select>
                     </div>
                   </div>
-                  <PlannerCalendarSettings value={normalized} onChange={setSpec} />
+                  <PlannerCalendarSettings
+                    value={normalized}
+                    onChange={setSpec}
+                    entitlements={entitlements}
+                    onUpgrade={() => requestUpgrade("pro")}
+                  />
                 </div>
               )}
 

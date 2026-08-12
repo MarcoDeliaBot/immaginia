@@ -928,6 +928,122 @@ export const plannerLiveRevisions = pgTable(
   }),
 );
 
+// Fonti calendario del Planner (v58). L'autorizzazione Google e' separata dal
+// login: qui vivono soltanto token cifrati e riferimenti remoti cifrati. Il
+// documento Planner riceve una fotografia normalizzata, mai questi segreti.
+export const plannerCalendarConnections = pgTable(
+  "planner_calendar_connection",
+  {
+    id: text("id").primaryKey(),
+    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    provider: text("provider").notNull(),
+    providerAccountHash: text("providerAccountHash").notNull(),
+    label: text("label").notNull(),
+    accessTokenEncrypted: text("accessTokenEncrypted").notNull(),
+    refreshTokenEncrypted: text("refreshTokenEncrypted").notNull().default(""),
+    accessTokenExpiresAt: timestamp("accessTokenExpiresAt", { mode: "date" }).notNull(),
+    scopes: text("scopes").notNull(),
+    status: text("status").notNull().default("active"),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+    revokedAt: timestamp("revokedAt", { mode: "date" }),
+  },
+  (table) => ({
+    accountUnique: uniqueIndex("planner_calendar_connection_account_idx").on(
+      table.userId, table.provider, table.providerAccountHash,
+    ),
+    userStatusIdx: index("planner_calendar_connection_user_idx").on(table.userId, table.status, table.updatedAt),
+  }),
+);
+
+export const plannerCalendarOAuthStates = pgTable(
+  "planner_calendar_oauth_state",
+  {
+    stateHash: text("stateHash").primaryKey(),
+    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    connectionId: text("connectionId").notNull(),
+    verifierEncrypted: text("verifierEncrypted").notNull(),
+    returnTo: text("returnTo").notNull().default("/dashboard"),
+    expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
+    usedAt: timestamp("usedAt", { mode: "date" }),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => ({
+    expiryIdx: index("planner_calendar_oauth_expiry_idx").on(table.expiresAt),
+  }),
+);
+
+export const plannerCalendarSources = pgTable(
+  "planner_calendar_source",
+  {
+    id: text("id").primaryKey(),
+    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    connectionId: text("connectionId").references(() => plannerCalendarConnections.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    name: text("name").notNull(),
+    color: text("color"),
+    timeZone: text("timeZone"),
+    privacy: text("privacy").notNull().default("details"),
+    remoteRefEncrypted: text("remoteRefEncrypted").notNull().default(""),
+    remoteRefHash: text("remoteRefHash").notNull(),
+    enabled: boolean("enabled").notNull().default(true),
+    syncCursorEncrypted: text("syncCursorEncrypted").notNull().default(""),
+    syncStatus: text("syncStatus").notNull().default("ready"),
+    lastSyncedAt: timestamp("lastSyncedAt", { mode: "date" }),
+    lastError: text("lastError"),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => ({
+    remoteUnique: uniqueIndex("planner_calendar_source_remote_idx").on(
+      table.userId, table.kind, table.remoteRefHash,
+    ),
+    userUpdatedIdx: index("planner_calendar_source_user_idx").on(table.userId, table.updatedAt),
+  }),
+);
+
+export const plannerCalendarSnapshots = pgTable(
+  "planner_calendar_snapshot",
+  {
+    id: text("id").primaryKey(),
+    sourceId: text("sourceId").notNull().references(() => plannerCalendarSources.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    rangeFrom: text("rangeFrom").notNull(),
+    rangeTo: text("rangeTo").notNull(),
+    // Il payload è cifrato AES-GCM: contiene appuntamenti personali e non deve
+    // diventare una seconda copia leggibile del calendario nel database.
+    eventsEncrypted: text("eventsEncrypted").notNull(),
+    eventCount: integer("eventCount").notNull(),
+    contentHash: text("contentHash").notNull(),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
+  },
+  (table) => ({
+    sourceRangeIdx: index("planner_calendar_snapshot_source_idx").on(
+      table.sourceId, table.rangeFrom, table.rangeTo, table.createdAt,
+    ),
+  }),
+);
+
+export const plannerCalendarSyncs = pgTable(
+  "planner_calendar_sync",
+  {
+    id: text("id").primaryKey(),
+    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    sourceId: text("sourceId").notNull().references(() => plannerCalendarSources.id, { onDelete: "cascade" }),
+    status: text("status").notNull().default("running"),
+    rangeFrom: text("rangeFrom").notNull(),
+    rangeTo: text("rangeTo").notNull(),
+    eventCount: integer("eventCount").notNull().default(0),
+    error: text("error"),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    finishedAt: timestamp("finishedAt", { mode: "date" }),
+  },
+  (table) => ({
+    sourceCreatedIdx: index("planner_calendar_sync_source_idx").on(table.sourceId, table.createdAt),
+  }),
+);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // IL REGISTRO DEI PIANI ASSEGNATI A MANO (3/8, v38)
 //

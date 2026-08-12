@@ -12,6 +12,10 @@ import {
 import { buildPlannerPdf, type PlannerPdfResult } from "@/features/planner/planner-pdf";
 import type { PlannerRenderPolicy } from "@/features/planner/planner-render-policy";
 import type { PlannerSpec } from "@/features/planner/planner-spec";
+import {
+  PlannerCalendarAccessError,
+  assertPlannerCalendarSnapshotAccess,
+} from "./planner-calendar-access";
 
 import { plannerServerFontLoader } from "./planner-font-loader";
 
@@ -73,6 +77,15 @@ export const preparePlannerServerExport = (
   }
   const spec = parsed.document.spec;
   const pageCount = parsed.pageCount;
+
+  try {
+    assertPlannerCalendarSnapshotAccess(entitlements, spec);
+  } catch (error) {
+    if (error instanceof PlannerCalendarAccessError) {
+      return { ok: false, error: "premium-required", requiredPlan: "pro" };
+    }
+    throw error;
+  }
 
   if (spec.livePage && !plannerPaidAccessDecision(entitlements, "ultra").allowed) {
     return { ok: false, error: "premium-required", requiredPlan: "ultra" };

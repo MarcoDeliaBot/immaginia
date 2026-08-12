@@ -49,6 +49,7 @@ import adminPublish from "./admin-publish";
 import publishAgent from "./publish-agent";
 import plannerStyles from "./planner-styles";
 import plannerCalendar from "./planner-calendar";
+import plannerCalendarSources from "./planner-calendar-sources";
 import planners from "./planners";
 import plannerAi from "./planner-ai";
 import plannerLive from "./planner-live";
@@ -131,6 +132,7 @@ const routes = app
   .route("/publish-agent", publishAgent)
   .route("/planner-styles", plannerStyles)
   .route("/planner-calendar", plannerCalendar)
+  .route("/planner-calendar-sources", plannerCalendarSources)
   .route("/planners", planners)
   .route("/planner-ai", plannerAi)
   .route("/planner-live", plannerLive)

@@ -4480,7 +4480,7 @@ const CODA_CANONICA = [
   { voce: 120, nome: "attivare collaudare salvataggio Planner cloud", stato: "Attivare e collaudare Salva, riapri e correggi", pubblica: null },
   { voce: 121, nome: "collaudare font Unicode e preflight sul runtime finale", stato: "Collaudare font Unicode e preflight KDP sul runtime finale", pubblica: null },
   { voce: 122, nome: "chiudere test lunghi e Community autenticata", stato: "Chiudere i test automatici lunghi e Community autenticata", pubblica: null },
-  { voce: 123, nome: "calendario internazionale e suddivisioni", stato: "Completare calendario internazionale e suddivisioni", pubblica: null },
+  { voce: 123, nome: "calendario internazionale e fonti Pro", stato: "Completare calendario internazionale e fonti Pro", pubblica: null },
   { voce: 125, nome: "Community Planner ricercabile e moderata", stato: "Community con ricerca, autori e moderazione", pubblica: null },
   { voce: 126, nome: "temi import export e offline", stato: "Import/export temi e riconciliazione offline", pubblica: null },
   { voce: 127, nome: "far crescere il catalogo Planner", stato: "Far crescere il catalogo Planner senza perdere provenienza", pubblica: null },

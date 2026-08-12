@@ -25,6 +25,17 @@ interface OpenHolidayRecord {
   subdivisions?: unknown;
 }
 
+const subdivisionCodes = (value: unknown) => {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    if (typeof entry === "string") return [entry.toUpperCase()];
+    if (!entry || typeof entry !== "object") return [];
+    const code = (entry as { code?: unknown; shortName?: unknown }).code
+      ?? (entry as { shortName?: unknown }).shortName;
+    return typeof code === "string" ? [code.toUpperCase()] : [];
+  }).filter((code) => /^[A-Z]{2}-[A-Z0-9-]{1,20}$/.test(code));
+};
+
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
 export function normalizePlannerDurationMonths(value: string | number, fallback = 12) {
@@ -75,6 +86,14 @@ export function parseOpenHolidays(
     if (!raw || typeof raw !== "object") continue;
     const item = raw as OpenHolidayRecord;
     if (typeof item.startDate !== "string" || !isoDate.test(item.startDate)) continue;
+    const subdivisions = subdivisionCodes(item.subdivisions ?? item.regionalScope);
+    const nationwide = item.nationwide === true;
+    const requestedSubdivision = input.subdivisionCode?.toUpperCase();
+    // Senza una regione scelta mostriamo soltanto ricorrenze esplicitamente
+    // nazionali. Una festa comunale non deve diventare festa d'Italia solo
+    // perché il fornitore l'ha restituita nello stesso elenco.
+    if (!requestedSubdivision && !nationwide) continue;
+    if (requestedSubdivision && !nationwide && !subdivisions.includes(requestedSubdivision)) continue;
     const names = translations(item.name);
     const localName = names.find((entry) => entry.language === language)?.text ?? names[0]?.text;
     if (!localName) continue;
@@ -90,7 +109,7 @@ export function parseOpenHolidays(
       localName,
       type: "public",
       countryCode: input.countryCode.toUpperCase(),
-      subdivisionCode: input.subdivisionCode?.toUpperCase(),
+      subdivisionCode: nationwide ? undefined : requestedSubdivision,
       source: OPEN_HOLIDAYS_SOURCE,
       sourceVersion: OPEN_HOLIDAYS_SOURCE_VERSION,
     });

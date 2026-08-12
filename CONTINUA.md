@@ -24,6 +24,48 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (nono blocco) - grafica originale e Fonti calendario Pro
+
+Marco ha precisato che la grafica approvata non usa «palle»: la copertina ha
+**forme ovali e capsule tagliate dai bordi**. Il tema ufficiale si chiama ora
+**Studio originale** e il PDF reale riprende la grande forma chiara in alto a
+destra, la capsula verde verticale in basso a sinistra, la linea corta e le
+linguette pill. Anche le pagine interne parlano lo stesso linguaggio grafico.
+**Classico originale — grafica iniziale** è visibile direttamente tra i Temi
+Immaginia: la compatibilità automatica resta, ma non è più una sezione nascosta
+che Marco deve cercare.
+
+La richiesta calendario è stata separata in modo onesto. Il link esistente crea
+soltanto **un singolo evento Google Calendar** e resta Gratis. La nuova area
+**Fonti calendario Pro** collega Google Calendar in sola lettura con OAuth
+separato dal login, importa file `.ics` e feed ICS e permette privacy «titoli»
+oppure «solo occupato». Pro ha 5 fonti e 2 connessioni Google; Ultra 20 fonti e
+5 connessioni. Il server cifra i token, filtra URL/feed pericolosi e redige i
+titoli privati prima della risposta. Nel documento entrano soltanto fonti ed
+eventi normalizzati, mai token, URL segreti o ID remoti; mese, settimana e
+giorno usano lo stesso snapshot nell'anteprima e nel PDF.
+
+L'audit finale ha chiuso quattro difetti prima del passaggio al Linux: il
+callback Google recupera l'email canonica dal database e non perde l'allowlist
+del proprietario; gli orari ICS `floating` conservano ora e fuso della fonte;
+gli appuntamenti simultanei vengono impaginati senza coprirsi; la
+sincronizzazione usa al massimo tre fonti insieme, un budget globale di 42
+secondi e restituisce gli errori parziali senza oltrepassare la rotta da 60
+secondi.
+
+I calendari sportivi, le feste locali e i calendari lunari funzionano quando
+Google li espone come veri calendari selezionabili o quando esiste un feed ICS
+affidabile. Una modalità visiva alternativa di Google non viene presentata come
+fonte sincronizzabile. OpenHolidays non trasforma più feste regionali o comunali
+in nazionali; manca ancora il selettore della suddivisione territoriale.
+
+Il codice richiede la migrazione additiva **v58** e la configurazione OAuth
+Google; non sono state applicate né pubblicate da questo task. Prima dell'online
+servono anteprima privata, consenso Google configurato e prova con due account
+reali. Nel banco integrato sono verdi **193 prove Planner**, **2.769 unitarie**,
+build, budget e due percorsi browser completi, compresi 456 pagine, privacy,
+telefono e accessibilità.
+
 ## 12 agosto 2026 (ottavo blocco) - Planner Studio diventa un prodotto salvabile, componibile e verificato
 
 Il Planner non è più soltanto un generatore effimero. Il nuovo documento
@@ -31,8 +73,9 @@ versionato conserva specifica, composizione e snapshot grafico; si può salvare,
 riaprire, correggere, rinominare, duplicare, cestinare e recuperare. Il client
 mantiene una copia di recupero, il cloud usa proprietario e revisione per non
 sovrascrivere due schede, e piano/firma non vengono mai salvati nel documento:
-si ricalcolano dal server. Le migrazioni additive sono **v56** per i documenti e
-**v57** per Pagina viva; finché Marco non le applica dal pannello Admin e non
+si ricalcolano dal server. Le migrazioni additive sono **v56** per i documenti,
+**v57** per Pagina viva e **v58** per le Fonti calendario; finché Marco non le
+applica dal pannello Admin e non
 proviamo due account reali, questa parte resta pronta nel codice ma non attiva
 online.
 
@@ -41,7 +84,7 @@ arabo, cinese semplificato/tradizionale, giapponese e coreano. Anteprima ed
 export condividono il renderer; il preflight controlla pagine, margini, bleed,
 link, font e KDP. L'export degli account passa da una rotta autenticata che
 ricalcola piano, firma e accesso premium; la demo anonima resta locale e firmata
-Gratis. Sono verdi 165 prove Planner, 2.741 unitarie con concorrenza controllata,
+Gratis. Sono verdi 193 prove Planner, 2.769 unitarie con concorrenza controllata,
 build, budget e il percorso browser completo, comprese 91/456 pagine e telefono.
 I sette font pesano circa **52 MiB**; il PDF Unicode da 456 pagine ha raggiunto
 circa **476 MiB** di memoria nel banco locale. Va ancora misurato su un'anteprima
@@ -292,9 +335,10 @@ non cambia la politica di conservazione.
 
 ## 12 agosto 2026 (terzo blocco) - Planner: temi privati, account e Community esplicita
 
-Marco ha chiarito che **Studio Immaginia deve restare sempre**: non viene
-sostituito dai temi personali. Planner Studio distingue Tema ufficiale, otto
-Temi Immaginia, Classico originale in Compatibilita', I miei temi e Community.
+Marco ha chiarito che **Studio originale deve restare sempre**: non viene
+sostituito dai temi personali. Planner Studio distingue Tema ufficiale, Temi
+Immaginia, I miei temi e Community; Classico originale è visibile direttamente
+nei Temi Immaginia, senza una sezione Compatibilità da aprire.
 La selezione nella galleria serve a vedere le tre pagine PDF reali; il comando
 «Usa» applica il tema. Un solo snapshot completo resta incorporato nel Planner,
 percio' modifiche successive alla libreria non alterano un PDF gia' impostato.
@@ -7105,7 +7149,8 @@ di 30 canvas dell'editor.
   profili digitale/stampa/KDP, 4 sistemi e 4 temi; anno, mesi, settimane,
   giornate opzionali, tracker e note.
 - PDF vettoriale in worker con progresso/annullamento; tab dei mesi, link dalle
-  date, segnalibri e Google Calendar nel digitale. KDP rimuove annotazioni e
+  date, segnalibri e link per creare un singolo evento in Google Calendar nel
+  digitale. KDP rimuove annotazioni e
   calcola gutter/abbondanza senza crop marks.
 - Nuovo ingresso «Planner» nella navbar e nel menu Esporta, con percorso in tre
   passi, anteprima e avvisi prima della generazione.
