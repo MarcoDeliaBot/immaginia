@@ -37,6 +37,7 @@
   "fr"
  ],
  "ai.switch.title": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -54,6 +55,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -67,7 +70,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "animate.stop": [
   "da"
@@ -371,6 +375,7 @@
   "uk"
  ],
  "cockpit.create.planner": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -388,6 +393,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -401,7 +408,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "collab.title": [
   "fr"
@@ -458,6 +466,7 @@
   "nl"
  ],
  "dash.nav.aiStudio": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -475,6 +484,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -488,7 +499,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "dash.nav.analytics": [
   "be",
@@ -829,6 +841,7 @@
   "da"
  ],
  "hero.persa": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -844,6 +857,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -857,7 +872,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "hero.schermoLaptop": [
   "de",
@@ -941,6 +957,7 @@
   "sv"
  ],
  "navbar.download.pptx": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -958,6 +975,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -971,9 +990,11 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "navbar.download.webp": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -991,6 +1012,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1004,12 +1027,14 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "navbar.file": [
   "it"
  ],
  "navbar.open": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -1027,6 +1052,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1040,9 +1067,11 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "navbar.openPdf": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -1060,6 +1089,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1073,7 +1104,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "note.placeholder": [
   "da",
@@ -1089,6 +1121,7 @@
   "ro"
  ],
  "np.f.a4": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -1106,6 +1139,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1119,7 +1154,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "np.f.cv": [
   "ca",
@@ -1321,6 +1357,7 @@
   "ro"
  ],
  "quest.title": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -1338,6 +1375,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1351,7 +1390,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "rail.ai": [
   "cs",
@@ -1362,6 +1402,8 @@
   "hr",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1371,7 +1413,8 @@
   "ro",
   "sk",
   "sl",
-  "sv"
+  "sv",
+  "zh"
  ],
  "rail.bulk": [
   "nl"
@@ -1434,6 +1477,7 @@
   "nl"
  ],
  "rail.qr": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -1451,6 +1495,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1500,6 +1546,7 @@
   "pt"
  ],
  "settings.language.en": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -1517,6 +1564,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1530,9 +1579,11 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "settings.language.it": [
+  "ar",
   "be",
   "bg",
   "ca",
@@ -1550,6 +1601,8 @@
   "hu",
   "is",
   "it",
+  "ja",
+  "ko",
   "lt",
   "lv",
   "mt",
@@ -1563,7 +1616,8 @@
   "sl",
   "sq",
   "sv",
-  "uk"
+  "uk",
+  "zh"
  ],
  "shapes.cat.buttons": [
   "de"
