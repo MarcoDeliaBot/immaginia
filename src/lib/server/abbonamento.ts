@@ -181,6 +181,7 @@ export const pianoDi = async (
   userId: string,
   email?: string | null,
   adesso: number = Date.now(),
+  onUnavailable: "fallback" | "throw" = "fallback",
 ): Promise<PianoRisolto> => {
   const scorciatoia = proSenzaDatabase(email);
 
@@ -213,7 +214,10 @@ export const pianoDi = async (
       // per le righe scritte prima della correzione.
       if (statoAbbonamento(ab, adesso) === "attivo") stripe = pianoDaPrezzoIn(process.env, ab.priceId);
     }
-  } catch {
+  } catch (error) {
+    if (onUnavailable === "throw") {
+      throw new PianoNonDisponibileError(error);
+    }
     // ⚠️ Nel dubbio si APRE, come sopra: un guasto del database non deve
     // trasformare la libreria in un muro per chi ha pagato. Ma si dichiara la
     // fonte «beta», non «assegnato»: dire «gliel'ha dato Marco» quando non lo
@@ -235,6 +239,24 @@ export const pianoDi = async (
     adesso,
   );
 };
+
+/**
+ * Variante per decisioni commerciali irreversibili (firma ed export premium).
+ * Qui un database non leggibile non equivale mai a Gratis: chi chiama deve
+ * mostrare un'indisponibilita temporanea e riprovare.
+ */
+export class PianoNonDisponibileError extends Error {
+  constructor(cause?: unknown) {
+    super("piano-unavailable", { cause });
+    this.name = "PianoNonDisponibileError";
+  }
+}
+
+export const pianoDiAffidabile = async (
+  userId: string,
+  email?: string | null,
+  adesso: number = Date.now(),
+): Promise<PianoRisolto> => pianoDi(userId, email, adesso, "throw");
 
 /**
  * Il piano da usare per le quote **che costano soldi veri**: lo spazio, e

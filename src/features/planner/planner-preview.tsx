@@ -43,6 +43,7 @@ const KIND_ICONS = {
   week: CalendarDays,
   day: ListChecks,
   module: Sparkles,
+  paper: FileText,
   notes: FileText,
 } as const;
 
@@ -53,6 +54,7 @@ const pageKindLabel = (kind: PlannerPageKind, copy: PlannerCopy) => ({
   week: copy.previewWeek,
   day: copy.previewDay,
   module: copy.previewModule,
+  paper: copy.previewNotes,
   notes: copy.previewNotes,
 })[kind];
 
@@ -235,7 +237,7 @@ export function PlannerPreviewNavigator({
       aria-busy={previewState === "updating"}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="relative flex h-full min-h-0 min-w-0 max-w-full flex-col overflow-hidden rounded-[28px] border border-white/80 bg-[linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,242,250,.9)_48%,rgba(236,240,248,.95))] p-3 shadow-[0_18px_60px_rgba(44,33,74,.11)] outline-none ring-primary/40 focus-visible:ring-2 sm:p-4"
+      className="relative flex h-full min-h-0 min-w-0 max-w-full flex-col overflow-x-hidden overflow-y-auto overscroll-contain rounded-[28px] border border-white/80 bg-[linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,242,250,.9)_48%,rgba(236,240,248,.95))] p-3 shadow-[0_18px_60px_rgba(44,33,74,.11)] outline-none ring-primary/40 focus-visible:ring-2 sm:p-4"
     >
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-60 rounded-full bg-primary/10 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 size-60 rounded-full bg-fuchsia-200/30 blur-3xl" />
@@ -270,7 +272,8 @@ export function PlannerPreviewNavigator({
           aria-label={copy.previewPrevious}
           disabled={currentIndex === 0}
           onClick={() => goTo(currentIndex - 1)}
-          className="flex size-11 items-center justify-center rounded-2xl border border-white/90 bg-white/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
+          style={{ width: 44, height: 44, minWidth: 44, minHeight: 44, flexShrink: 0 }}
+          className="flex size-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-white/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -293,7 +296,8 @@ export function PlannerPreviewNavigator({
           aria-label={copy.previewNext}
           disabled={currentIndex === pages.length - 1}
           onClick={() => goTo(currentIndex + 1)}
-          className="flex size-11 items-center justify-center rounded-2xl border border-white/90 bg-white/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
+          style={{ width: 44, height: 44, minWidth: 44, minHeight: 44, flexShrink: 0 }}
+          className="flex size-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-white/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
         >
           <ChevronRight className="size-5" />
         </button>

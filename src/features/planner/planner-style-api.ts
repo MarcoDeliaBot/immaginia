@@ -12,6 +12,7 @@ export type PlannerStyleApiErrorCode =
   | "not-found"
   | "revision-conflict"
   | "limit-reached"
+  | "premium-required"
   | "already-published"
   | "published-style"
   | "too-large"
@@ -49,6 +50,8 @@ export class PlannerStyleApiError extends Error {
     public readonly code: PlannerStyleApiErrorCode,
     public readonly status = 0,
     public readonly current?: PlannerCloudStyle,
+    public readonly requiredPlan?: "pro" | "ultra",
+    public readonly limit?: number,
   ) {
     super(code);
     this.name = "PlannerStyleApiError";
@@ -126,7 +129,7 @@ export const normalizePlannerCloudStyle = (value: unknown): PlannerCloudStyle | 
 const errorCode = (status: number, body: unknown): PlannerStyleApiErrorCode => {
   const reported = isRecord(body) ? cleanString(body.error).toLowerCase() : "";
   if (reported === "invalid-style" || reported === "invalid-name") return reported;
-  if (reported === "revision-conflict" || reported === "limit-reached" || reported === "already-published" || reported === "published-style" || reported === "too-large") return reported;
+  if (reported === "revision-conflict" || reported === "limit-reached" || reported === "premium-required" || reported === "already-published" || reported === "published-style" || reported === "too-large") return reported;
   if (reported === "not-found" || reported === "withdrawn") return reported;
   if (status === 400) return "invalid-style";
   if (status === 401 || status === 403) return "unauthorized";
@@ -154,7 +157,17 @@ const request = async (path: string, init: RequestInit = {}) => {
   const body = await response.json().catch(() => null) as unknown;
   if (!response.ok) {
     const current = isRecord(body) ? normalizePlannerCloudStyle(body.data) : undefined;
-    throw new PlannerStyleApiError(errorCode(response.status, body), response.status, current);
+    const requiredPlan = isRecord(body) && (body.requiredPlan === "pro" || body.requiredPlan === "ultra")
+      ? body.requiredPlan
+      : undefined;
+    const limit = isRecord(body) ? cleanInteger(body.limit, 0, 1) || undefined : undefined;
+    throw new PlannerStyleApiError(
+      errorCode(response.status, body),
+      response.status,
+      current,
+      requiredPlan,
+      limit,
+    );
   }
   if (!isRecord(body)) throw new PlannerStyleApiError("invalid-response", response.status);
   return body;

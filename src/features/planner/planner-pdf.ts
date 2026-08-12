@@ -2,6 +2,7 @@ import { jsPDF } from "jspdf";
 
 import {
   buildPlannerPageMap,
+  getPlannerDurationCounts,
   getPlannerFormat,
   normalizePlannerSpec,
   plannerDateHelpers,
@@ -14,11 +15,27 @@ import {
   systemModuleTitle,
   type PlannerLabels,
 } from "./planner-theme";
-import { resolvePlannerStyle, type PlannerResolvedStyle } from "./planner-style";
+import {
+  resolvePlannerStyle,
+  type PlannerPdfFont,
+  type PlannerResolvedStyle,
+} from "./planner-style";
 import {
   PLANNER_FREE_POLICY,
   type PlannerRenderPolicy,
 } from "./planner-render-policy";
+import {
+  registerPlannerDocumentFonts,
+  resolvePlannerPdfFontStyle,
+  resolvePlannerDocumentFonts,
+  type PlannerFontBinaryLoader,
+  type PlannerPdfFontStyle,
+} from "./planner-font-loader";
+import {
+  plannerLiveAppearsOnPage,
+  type PlannerLivePageReferenceV1,
+} from "./planner-live";
+import { renderPlannerQrVector } from "./planner-qr";
 
 export interface PlannerBuildProgress {
   completed: number;
@@ -48,6 +65,7 @@ export interface PlannerBuildOptions {
   isCancelled?: () => boolean;
   yieldEvery?: number;
   renderPolicy?: PlannerRenderPolicy;
+  fontLoader?: PlannerFontBinaryLoader;
 }
 
 type Doc = jsPDF;
@@ -58,6 +76,12 @@ const { utcDate, isoDate, monthKey, addDays, addMonths } = plannerDateHelpers;
 const setFill = (pdf: Doc, color: string) => pdf.setFillColor(color);
 const setDraw = (pdf: Doc, color: string) => pdf.setDrawColor(color);
 const setText = (pdf: Doc, color: string) => pdf.setTextColor(color);
+const setPlannerFont = (
+  pdf: Doc,
+  font: PlannerPdfFont,
+  style: PlannerPdfFontStyle,
+) => pdf.setFont(font, resolvePlannerPdfFontStyle(font, style));
+const printSafeLineWidth = (spec: PlannerSpec, width: number) => spec.profile === "kdp" ? Math.max(0.75, width) : width;
 
 const roundedBox = (pdf: Doc, box: Box, style: PlannerResolvedStyle, radius = style.radius) => {
   const { palette } = style;
@@ -95,6 +119,26 @@ const safeText = (pdf: Doc, text: string, x: number, y: number, maxWidth: number
 const destinationForDate = (map: PlannerPageMap, date: string) =>
   map.dayPageByDate.get(date) ?? map.weekPageByDate.get(date) ?? map.monthPageByMonth.get(date.slice(0, 7));
 
+const plannerPageHeaderTitle = (
+  page: PlannerPage,
+  labels: PlannerLabels,
+) => {
+  if (page.kind !== "notes" && page.kind !== "paper") return page.title;
+  const pageTitle = page.title.trim();
+  // I Planner legacy salvano "Notes" come titolo tecnico della ricetta.
+  // Non deve affiancarsi alla traduzione visibile ("Note Notes").
+  if (
+    page.kind === "notes"
+    && (pageTitle.toLocaleLowerCase() === "notes" || pageTitle.toLocaleLowerCase() === labels.notes.toLocaleLowerCase())
+  ) return labels.notes;
+  return `${labels.notes} ${pageTitle}`.trim();
+};
+
+const holidayLabelForDate = (spec: PlannerSpec, date: string) => [
+  ...(spec.holidays ?? []).filter((holiday) => holiday.date === date).map((holiday) => holiday.localName ?? holiday.name),
+  ...(spec.customHolidays ?? []).filter((holiday) => holiday.date === date).map((holiday) => holiday.name),
+].filter((label, index, labels) => labels.indexOf(label) === index).slice(0, 2).join(" · ");
+
 const linkToPage = (pdf: Doc, enabled: boolean, pageNumber: number | undefined, box: Box) => {
   if (enabled && pageNumber) pdf.link(box.x, box.y, box.w, box.h, { pageNumber, top: 0 });
 };
@@ -128,7 +172,7 @@ const drawBackground = (pdf: Doc, width: number, height: number, style: PlannerR
     pdf.rect(4.5, 9, width - 9, height - 18, "F");
   }
   setDraw(pdf, palette.subtleRule);
-  pdf.setLineWidth(Math.max(0.35, style.lineWidth * 0.5));
+  pdf.setLineWidth(printSafeLineWidth(spec, Math.max(0.35, style.lineWidth * 0.5)));
   if (style.background === "pinstripe") {
     for (let x = 0; x < width; x += 24 * style.spacingScale) pdf.line(x, 0, x, height);
   }
@@ -210,7 +254,7 @@ const drawTabs = (
     const active = page.month === month;
     tab(box, active, index % 2 === 1);
     setText(pdf, active ? palette.page : index % 2 ? palette.accentInk : palette.onAccent);
-    pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(6.5);
     pdf.text(label, x + tabWidth / 2, box.y + box.h / 2 + 2, { align: "center" });
     linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.monthPageByMonth.get(month), box);
@@ -231,7 +275,7 @@ const drawHeader = (
   }
   setText(pdf, palette.ink);
   if (style.header === "band") setText(pdf, palette.onAccent);
-  pdf.setFont(style.displayFont, style.headingWeight);
+    setPlannerFont(pdf, style.displayFont, style.headingWeight);
   pdf.setFontSize(Math.min(31, (box.w / 17) * style.titleScale));
   const centered = style.header === "centered";
   const titleX = centered ? box.x + box.w / 2 : box.x + (style.header === "number" ? 72 : 0);
@@ -240,21 +284,21 @@ const drawHeader = (
     setFill(pdf, palette.accent);
     pdf.roundedRect(box.x, box.y + 2, 48, 34, style.radius, style.radius, "F");
     setText(pdf, palette.onAccent);
-    pdf.setFont(style.displayFont, "bold");
+    setPlannerFont(pdf, style.displayFont, "bold");
     pdf.setFontSize(15);
-    const sectionNumber = ({ year: "01", month: "02", week: "03", day: "04", module: "05", notes: "06", cover: "00" } as const)[page.kind];
+    const sectionNumber = ({ year: "01", month: "02", week: "03", day: "04", module: "05", notes: "06", paper: "07", cover: "00" } as const)[page.kind];
     pdf.text(sectionNumber, box.x + 24, box.y + 24, { align: "center" });
   }
   if (style.header === "breadcrumb") {
     setText(pdf, palette.accent);
-    pdf.setFont("courier", "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(7);
     pdf.text(`IMM/${page.kind.toUpperCase()}/${page.id.replaceAll(":", "-").toUpperCase()}`, box.x, box.y - 3);
   }
   if (subtitle) {
     setText(pdf, palette.muted);
     if (style.header === "band") setText(pdf, palette.onAccent);
-    pdf.setFont(style.bodyFont, "normal");
+  setPlannerFont(pdf, style.bodyFont, "normal");
     pdf.setFontSize(9 * style.bodyScale);
     pdf.text(subtitle, centered ? box.x + box.w / 2 : titleX, box.y + 42, { align: centered ? "center" : "left" });
   }
@@ -284,7 +328,7 @@ const drawFooter = (
   const { palette } = style;
   const y = box.y + box.h + 20;
   setText(pdf, palette.muted);
-  pdf.setFont(style.bodyFont, "normal");
+  setPlannerFont(pdf, style.bodyFont, "normal");
   pdf.setFontSize(7.5 * style.bodyScale);
   if (style.footer === "progress") {
     setDraw(pdf, palette.subtleRule);
@@ -293,12 +337,12 @@ const drawFooter = (
     setDraw(pdf, palette.accent);
     pdf.line(box.x, y, box.x + box.w * (pageNumber / pageCount), y);
   } else if (style.footer === "coordinates") {
-    pdf.setFont("courier", "normal");
+    setPlannerFont(pdf, style.bodyFont, "normal");
     pdf.text(`${String(pageNumber).padStart(3, "0")} / ${String(pageCount).padStart(3, "0")}  ·  ${page.kind.toUpperCase()}`, box.x, y);
   } else if (style.footer === "centered") {
     pdf.text(`—  ${pageNumber}  —`, box.x + box.w / 2, y, { align: "center" });
   } else if (style.footer === "signature") {
-    pdf.setFont(style.displayFont, "italic");
+    setPlannerFont(pdf, style.displayFont, "italic");
     pdf.text(`${page.kind.toUpperCase()}  ·  ${pageNumber}`, box.x + box.w, y, { align: "right" });
   } else if (style.footer === "dots") {
     setFill(pdf, palette.accent);
@@ -315,6 +359,7 @@ const drawAttribution = (
   pageCount: number,
   style: PlannerResolvedStyle,
   area: Box,
+  spec: PlannerSpec,
   policy: PlannerRenderPolicy,
 ) => {
   if (
@@ -326,7 +371,7 @@ const drawAttribution = (
   const { palette } = style;
   pdf.setLineDashPattern([], 0);
   pdf.setCharSpace(0);
-  pdf.setFont("helvetica", "bold");
+  setPlannerFont(pdf, style.bodyFont, "bold");
   pdf.setFontSize(7);
   const width = Math.max(92, pdf.getTextWidth(label) + 14);
   const height = 17;
@@ -334,10 +379,63 @@ const drawAttribution = (
   const y = area.y + area.h - height;
   setFill(pdf, palette.surface);
   setDraw(pdf, palette.accentSoft);
-  pdf.setLineWidth(0.5);
+  pdf.setLineWidth(printSafeLineWidth(spec, 0.5));
   pdf.roundedRect(x, y, width, height, 5, 5, "FD");
   setText(pdf, palette.ink);
   pdf.text(label, x + width / 2, y + 11.5, { align: "center" });
+};
+
+const PLANNER_LIVE_BAND_HEIGHT = 84;
+
+const drawPlannerLivePage = (
+  pdf: Doc,
+  reference: PlannerLivePageReferenceV1,
+  style: PlannerResolvedStyle,
+  area: Box,
+  spec: PlannerSpec,
+  linkAnnotations: boolean,
+) => {
+  const { palette } = style;
+  const inset = 5;
+  const card = {
+    x: area.x,
+    y: area.y + inset,
+    w: area.w,
+    h: Math.max(64, area.h - inset * 2),
+  };
+  const qrSize = Math.min(60, card.h - 8);
+  const qr = {
+    x: card.x + card.w - qrSize - 6,
+    y: card.y + (card.h - qrSize) / 2,
+    size: qrSize,
+  };
+  setFill(pdf, palette.surface);
+  setDraw(pdf, palette.accentSoft);
+  pdf.setLineWidth(printSafeLineWidth(spec, Math.max(0.5, style.lineWidth)));
+  pdf.roundedRect(card.x, card.y, card.w, card.h, Math.min(10, style.radius), Math.min(10, style.radius), "FD");
+
+  const italian = spec.locale.toLowerCase().startsWith("it");
+  const eyebrow = reference.label || (italian ? "PAGINA VIVA" : "LIVE PAGE");
+  const help = italian
+    ? "Inquadra il QR per vedere gli aggiornamenti di questo Planner."
+    : "Scan the QR code to see this Planner's latest updates.";
+  setText(pdf, palette.accentInk);
+    setPlannerFont(pdf, style.bodyFont, "bold");
+  pdf.setFontSize(8 * style.bodyScale);
+  pdf.text(eyebrow.toUpperCase(), card.x + 12, card.y + 20);
+  setText(pdf, palette.ink);
+  setPlannerFont(pdf, style.bodyFont, "normal");
+  pdf.setFontSize(7.5 * style.bodyScale);
+  safeText(pdf, help, card.x + 12, card.y + 37, Math.max(40, card.w - qrSize - 36));
+  setText(pdf, palette.muted);
+  pdf.setFontSize(6.5);
+  const urlLabel = reference.publicUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  safeText(pdf, urlLabel, card.x + 12, card.y + card.h - 9, Math.max(40, card.w - qrSize - 36));
+
+  renderPlannerQrVector(pdf, reference.publicUrl, qr);
+  if (linkAnnotations && spec.profile === "digital") {
+    pdf.link(card.x, card.y, card.w, card.h, { url: reference.publicUrl });
+  }
 };
 
 const drawCover = (
@@ -352,9 +450,12 @@ const drawCover = (
 ) => {
   const { palette } = style;
   const cx = area.x + area.w / 2;
+  const duration = getPlannerDurationCounts(spec);
+  const durationOrdinal = String(duration.months).padStart(2, "0");
+  const durationSummary = `${duration.months} / ${duration.weeks} / ${duration.days}`;
   const title = (x: number, y: number, width: number, align: "left" | "center" = "center", scale = 1) => {
     setText(pdf, palette.ink);
-    pdf.setFont(style.displayFont, style.headingWeight);
+    setPlannerFont(pdf, style.displayFont, style.headingWeight);
     pdf.setFontSize(Math.min(50, (area.w / 9) * style.titleScale * scale));
     safeText(pdf, page.title, x, y, width, { align });
   };
@@ -386,18 +487,18 @@ const drawCover = (
     );
     if (style.cover === "studio-orbs") {
       setText(pdf, palette.muted);
-      pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
       pdf.setFontSize(8);
-      pdf.text("PLANNER STUDIO  ·  01—12", cx, area.y + area.h * 0.5, { align: "center", charSpace: 1.5 });
+      pdf.text(`PLANNER STUDIO  ·  01—${durationOrdinal}`, cx, area.y + area.h * 0.5, { align: "center", charSpace: 1.5 });
     }
   } else if (style.cover === "minimal-type") {
     setDraw(pdf, palette.accent);
     pdf.setLineWidth(7);
     pdf.line(area.x, area.y + 18, area.x + area.w * 0.22, area.y + 18);
     setText(pdf, palette.muted);
-    pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(10);
-    pdf.text("01 / 12", area.x, area.y + 64);
+    pdf.text(`01 / ${durationOrdinal}`, area.x, area.y + 64);
     title(area.x, area.y + area.h * 0.42, area.w * 0.78, "left", 1.18);
     setDraw(pdf, palette.functionalGrid);
     pdf.setLineWidth(1);
@@ -408,12 +509,12 @@ const drawCover = (
     pdf.setLineWidth(1.2);
     pdf.rect(area.x + 10, area.y + 10, area.w - 20, area.h - 20, "S");
     setDraw(pdf, palette.accentAlt);
-    pdf.setLineWidth(0.5);
+    pdf.setLineWidth(printSafeLineWidth(spec, 0.5));
     pdf.rect(area.x + 18, area.y + 18, area.w - 36, area.h - 36, "S");
     setText(pdf, palette.accent);
-    pdf.setFont(style.displayFont, "italic");
+    setPlannerFont(pdf, style.displayFont, "italic");
     pdf.setFontSize(16);
-    pdf.text("—   01 / 12   —", cx, area.y + area.h * 0.32, { align: "center" });
+    pdf.text(`—   01 / ${durationOrdinal}   —`, cx, area.y + area.h * 0.32, { align: "center" });
     title(cx, area.y + area.h * 0.47, area.w * 0.7, "center", 1.02);
     setDraw(pdf, palette.accent);
     pdf.line(cx - 50, area.y + area.h * 0.54, cx + 50, area.y + area.h * 0.54);
@@ -429,19 +530,19 @@ const drawCover = (
     }
     title(cx, area.y + area.h * 0.46, area.w * 0.72);
     setText(pdf, palette.muted);
-    pdf.setFont(style.bodyFont, "normal");
+  setPlannerFont(pdf, style.bodyFont, "normal");
     pdf.setFontSize(10);
-    pdf.text("01  ·  12  ·  365", cx, area.y + area.h * 0.53, { align: "center" });
+    pdf.text(durationSummary, cx, area.y + area.h * 0.53, { align: "center" });
   } else if (style.cover === "professional-rail") {
     setFill(pdf, palette.accent);
     pdf.rect(area.x, area.y, area.w * 0.18, area.h, "F");
     setText(pdf, palette.onAccent);
-    pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(10);
-    pdf.text("12 / 52 / 365", area.x + area.w * 0.09, area.y + 28, { align: "center", angle: 90 });
+    pdf.text(durationSummary, area.x + area.w * 0.09, area.y + 28, { align: "center", angle: 90 });
     setText(pdf, palette.muted);
     pdf.setFontSize(8);
-    pdf.text("01  /  12", area.x + area.w * 0.25, area.y + area.h * 0.28);
+    pdf.text(`01  /  ${durationOrdinal}`, area.x + area.w * 0.25, area.y + area.h * 0.28);
     title(area.x + area.w * 0.25, area.y + area.h * 0.42, area.w * 0.68, "left", 1.05);
     setDraw(pdf, palette.functionalGrid);
     for (let row = 0; row < 4; row += 1) pdf.line(area.x + area.w * 0.25, area.y + area.h * (0.58 + row * 0.06), area.x + area.w * 0.92, area.y + area.h * (0.58 + row * 0.06));
@@ -454,9 +555,9 @@ const drawCover = (
     setFill(pdf, palette.accentSoft);
     pdf.roundedRect(area.x, area.y + top.h + gap, area.w, area.h * 0.22, style.radius, style.radius, "F");
     setText(pdf, palette.onAccent);
-    pdf.setFont(style.displayFont, "bold");
+    setPlannerFont(pdf, style.displayFont, "bold");
     pdf.setFontSize(48);
-    pdf.text("12", area.x + area.w - 20, area.y + top.h - 22, { align: "right" });
+    pdf.text(String(duration.months), area.x + area.w - 20, area.y + top.h - 22, { align: "right" });
     title(area.x + 22, area.y + top.h + gap + area.h * 0.13, area.w - 44, "left", 1.12);
   } else if (style.cover === "creative-collage") {
     setFill(pdf, palette.accentSoft);
@@ -468,9 +569,9 @@ const drawCover = (
     pdf.rect(area.x + area.w * 0.14, area.y + area.h * 0.3, area.w * 0.72, area.h * 0.32, "S");
     title(area.x + area.w * 0.2, area.y + area.h * 0.48, area.w * 0.58, "left", 1.1);
     setText(pdf, palette.muted);
-    pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(9);
-    pdf.text("01  ·  12  ·  365", area.x + area.w * 0.2, area.y + area.h * 0.58);
+    pdf.text(durationSummary, area.x + area.w * 0.2, area.y + area.h * 0.58);
   } else if (style.cover === "playful-arches") {
     setFill(pdf, palette.accentSoft);
     pdf.roundedRect(area.x + area.w * 0.08, area.y + area.h * 0.1, area.w * 0.36, area.h * 0.42, area.w * 0.18, area.w * 0.18, "F");
@@ -489,9 +590,9 @@ const drawCover = (
     pdf.roundedRect(area.x + area.w * 0.12, area.y + area.h * 0.32, area.w * 0.76, area.h * 0.22, 12, 12, "F");
     title(cx, area.y + area.h * 0.44, area.w * 0.66, "center", 0.98);
     setText(pdf, palette.accent);
-    pdf.setFont("courier", "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(8);
-    pdf.text("01 / 12  ·  52 / 52  ·  365", cx, area.y + area.h * 0.59, { align: "center" });
+    pdf.text(`${durationOrdinal} M  ·  ${duration.weeks} W  ·  ${duration.days} D`, cx, area.y + area.h * 0.59, { align: "center" });
   }
 
   const legacyCover = style.cover === "legacy-orbs";
@@ -505,7 +606,7 @@ const drawCover = (
   const startRadius = legacyCover ? 16 : Math.min(16, style.radius);
   pdf.roundedRect(startBox.x, startBox.y, startBox.w, startBox.h, startRadius, startRadius, "F");
   setText(pdf, palette.page);
-  pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
   pdf.setFontSize((legacyCover ? 10 : 9) * style.bodyScale);
   pdf.text(legacyCover ? "START  >" : `${labels.openPlanner.toUpperCase()}  ›`, startBox.x + startBox.w / 2, startBox.y + 26, { align: "center" });
   linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.pageNumberById.get("year"), startBox);
@@ -514,12 +615,22 @@ const drawCover = (
 const drawYear = (pdf: Doc, map: PlannerPageMap, spec: PlannerSpec, style: PlannerResolvedStyle, labels: PlannerLabels, area: Box, linkAnnotations: boolean) => {
   const { palette } = style;
   const months = [...map.monthPageByMonth.keys()];
-  const gap = 10 * style.spacingScale;
-  const top = area.y + 70;
-  const columns = style.yearColumns;
+  const dense = months.length > 12;
+  const gap = (dense ? 5 : 10) * style.spacingScale;
+  const headerHeight = dense ? 54 : 70;
+  const top = area.y + headerHeight;
+  let columns = Math.min(months.length, Math.max(style.yearColumns, months.length > 18 ? 4 : months.length > 12 ? 3 : style.yearColumns));
+  const maximumColumns = Math.min(6, Math.max(1, months.length));
+  const availableHeight = area.h - headerHeight - 15;
+  while (columns < maximumColumns) {
+    const candidateRows = Math.ceil(months.length / columns);
+    const candidateHeight = (availableHeight - gap * (candidateRows - 1)) / candidateRows;
+    if (candidateHeight >= 48) break;
+    columns += 1;
+  }
   const rows = Math.ceil(months.length / columns);
   const cardW = (area.w - gap * (columns - 1)) / columns;
-  const cardH = (area.h - 85 - gap * (rows - 1)) / rows;
+  const cardH = (availableHeight - gap * (rows - 1)) / rows;
   months.forEach((month, index) => {
     const col = index % columns;
     const row = Math.floor(index / columns);
@@ -527,25 +638,27 @@ const drawYear = (pdf: Doc, map: PlannerPageMap, spec: PlannerSpec, style: Plann
     roundedBox(pdf, box, style);
     const date = utcDate(`${month}-01`);
     setText(pdf, palette.accentInk);
-    pdf.setFont(style.displayFont, style.headingWeight);
-    pdf.setFontSize(Math.max(8, 12 * style.bodyScale));
-    safeText(pdf, new Intl.DateTimeFormat(spec.locale, { month: "long", timeZone: "UTC" }).format(date), box.x + 10, box.y + 20, box.w - 20);
+    setPlannerFont(pdf, style.displayFont, style.headingWeight);
+    pdf.setFontSize(Math.max(7, (dense ? 9 : 12) * style.bodyScale));
+    safeText(pdf, new Intl.DateTimeFormat(spec.locale, { month: dense || cardW < 105 ? "short" : "long", year: dense ? "2-digit" : undefined, timeZone: "UTC" }).format(date), box.x + 8, box.y + (dense ? 16 : 20), box.w - 16);
     setDraw(pdf, palette.functionalGrid);
     pdf.setLineWidth(style.lineWidth);
-    if (style.family === "modern") {
+    if (style.family === "modern" && !dense) {
       setFill(pdf, index % 2 ? palette.accentSoft : palette.accent);
       pdf.roundedRect(box.x + box.w - 34, box.y + 8, 24, 24, style.radius, style.radius, "F");
       setText(pdf, index % 2 ? palette.accentInk : palette.onAccent);
-      pdf.setFont("helvetica", "bold");
+      setPlannerFont(pdf, style.bodyFont, "bold");
       pdf.setFontSize(11);
       pdf.text(String(index + 1).padStart(2, "0"), box.x + box.w - 22, box.y + 24, { align: "center" });
     }
-    const lineCount = Math.max(2, Math.min(4, Math.floor((cardH - 34) / 14)));
-    for (let line = 0; line < lineCount; line += 1) pdf.line(box.x + 10, box.y + 35 + line * 14, box.x + box.w - 10, box.y + 35 + line * 14);
+    const lineTop = dense ? 27 : 35;
+    const lineGap = dense ? 10 : 14;
+    const lineCount = Math.max(1, Math.min(4, Math.floor((cardH - lineTop - 5) / lineGap) + 1));
+    for (let line = 0; line < lineCount; line += 1) pdf.line(box.x + 8, box.y + lineTop + line * lineGap, box.x + box.w - 8, box.y + lineTop + line * lineGap);
     linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.monthPageByMonth.get(month), box);
   });
   setText(pdf, palette.muted);
-  pdf.setFont(style.bodyFont, "normal");
+  setPlannerFont(pdf, style.bodyFont, "normal");
   pdf.setFontSize(8);
   pdf.text(labels.months, area.x + area.w, area.y + 22, { align: "right" });
 };
@@ -570,7 +683,7 @@ const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Plann
   for (let day = 0; day < 7; day += 1) {
     const labelDate = addDays(gridStart, day);
     setText(pdf, palette.muted);
-    pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(7 * style.bodyScale);
     pdf.text(new Intl.DateTimeFormat(spec.locale, { weekday: "short", timeZone: "UTC" }).format(labelDate).slice(0, 3).toUpperCase(), calendarX + day * cellW + 5, gridY - 7);
   }
@@ -586,9 +699,16 @@ const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Plann
     if (style.family === "elegant") pdf.roundedRect(box.x + 1.5, box.y + 1.5, box.w - 3, box.h - 3, 2, 2, "FD");
     else pdf.rect(box.x, box.y, box.w, box.h, "FD");
     setText(pdf, monthKey(date) === page.month ? palette.ink : palette.muted);
-    pdf.setFont(style.bodyFont, date.getUTCDate() === 1 ? "bold" : "normal");
+    setPlannerFont(pdf, style.bodyFont, date.getUTCDate() === 1 ? "bold" : "normal");
     pdf.setFontSize(8 * style.bodyScale);
     pdf.text(String(date.getUTCDate()), box.x + 5, box.y + 12);
+    const holiday = holidayLabelForDate(spec, isoDate(date));
+    if (holiday && monthKey(date) === page.month) {
+      setText(pdf, palette.accentInk);
+    setPlannerFont(pdf, style.bodyFont, "bold");
+      pdf.setFontSize(Math.max(4.5, 5.5 * style.bodyScale));
+      safeText(pdf, holiday, box.x + 5, box.y + 23, box.w - 9);
+    }
     linkToPage(pdf, spec.hyperlinks && linkAnnotations, destinationForDate(map, isoDate(date)), box);
   }
   const sideX = bottom ? area.x : style.monthLayout === "sidebar-left" ? area.x : area.x + calendarW + sideGap;
@@ -602,7 +722,7 @@ const drawMonth = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Plann
       : { x: sideX, y: sideY + index * (boxH + sideGap), w: sideW, h: boxH };
     roundedBox(pdf, box, style);
     setText(pdf, palette.accentInk);
-    pdf.setFont(style.displayFont, style.headingWeight);
+    setPlannerFont(pdf, style.displayFont, style.headingWeight);
     pdf.setFontSize(9 * style.bodyScale);
     pdf.text(title.toUpperCase(), box.x + 10, box.y + 18);
     setDraw(pdf, palette.functionalGrid);
@@ -635,13 +755,27 @@ const drawWeek = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Planne
     const box = cardBox(day);
     roundedBox(pdf, box, style);
     setText(pdf, palette.accentInk);
-    pdf.setFont(style.displayFont, style.headingWeight);
+    setPlannerFont(pdf, style.displayFont, style.headingWeight);
     pdf.setFontSize(Math.max(7, 9 * style.bodyScale));
     const dayLabel = new Intl.DateTimeFormat(spec.locale, { weekday: style.weekLayout === "columns" ? "short" : "long", day: "numeric", month: "short", timeZone: "UTC" }).format(date);
     safeText(pdf, dayLabel, box.x + 10, box.y + 18, box.w - 20);
+    const holiday = holidayLabelForDate(spec, isoDate(date));
+    if (holiday && style.weekLayout !== "columns") {
+      setText(pdf, palette.accent);
+    setPlannerFont(pdf, style.bodyFont, "bold");
+      pdf.setFontSize(Math.max(5, 6 * style.bodyScale));
+      if (style.weekLayout === "bands") {
+        const labelX = box.x + Math.min(130, box.w * 0.23);
+        safeText(pdf, holiday, labelX, box.y + 18, Math.max(50, box.w * 0.2));
+      } else {
+        safeText(pdf, holiday, box.x + 10, box.y + 30, box.w - 20);
+      }
+    }
     setDraw(pdf, palette.functionalGrid);
-    const lineStart = style.weekLayout === "bands" ? box.x + Math.min(130, box.w * 0.23) : box.x + 10;
-    const lineTop = style.weekLayout === "bands" ? box.y + 16 : box.y + 35;
+    const lineStart = style.weekLayout === "bands"
+      ? box.x + (holiday ? Math.min(255, box.w * 0.46) : Math.min(130, box.w * 0.23))
+      : box.x + 10;
+    const lineTop = style.weekLayout === "bands" ? box.y + 16 : box.y + (holiday ? 45 : 35);
     const lineCount = style.weekLayout === "columns" ? Math.max(5, Math.floor((box.h - 44) / 24)) : style.weekLayout === "bands" ? 1 : 3;
     for (let line = 0; line < lineCount; line += 1) pdf.line(lineStart, lineTop + line * 18, box.x + box.w - 10, lineTop + line * 18);
     linkToPage(pdf, spec.hyperlinks && linkAnnotations, map.dayPageByDate.get(isoDate(date)), box);
@@ -650,7 +784,7 @@ const drawWeek = (pdf: Doc, page: PlannerPage, map: PlannerPageMap, spec: Planne
     const lastBox = cardBox(7);
     roundedBox(pdf, lastBox, style);
     setText(pdf, palette.muted);
-    pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(8 * style.bodyScale);
     pdf.text(labels.notes.toUpperCase(), lastBox.x + 10, lastBox.y + 18);
     setDraw(pdf, palette.functionalGrid);
@@ -684,13 +818,13 @@ const drawDay = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, style: PlannerR
   }
   [schedule, tasks, notes].forEach((box) => roundedBox(pdf, box, style));
   setText(pdf, palette.accentInk);
-  pdf.setFont(style.displayFont, style.headingWeight);
+  setPlannerFont(pdf, style.displayFont, style.headingWeight);
   pdf.setFontSize(9 * style.bodyScale);
   pdf.text(labels.schedule.toUpperCase(), schedule.x + 12, schedule.y + 20);
   pdf.text(labels.tasks.toUpperCase(), tasks.x + 12, tasks.y + 20);
   pdf.text(labels.notes.toUpperCase(), notes.x + 12, notes.y + 20);
   setDraw(pdf, palette.functionalGrid);
-  pdf.setFont(style.bodyFont, "normal");
+  setPlannerFont(pdf, style.bodyFont, "normal");
   pdf.setFontSize(7 * style.bodyScale);
   for (let hour = 6; hour <= 22; hour += 1) {
     const y = schedule.y + 38 + (hour - 6) * ((schedule.h - 50) / 17);
@@ -726,7 +860,7 @@ const drawModule = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, style: Plann
     : { x: area.x, y: top, w: area.w, h: (area.h - 94) * (style.moduleLayout === "grid" ? 0.28 : 0.38) };
   roundedBox(pdf, large, style);
   setText(pdf, palette.accentInk);
-  pdf.setFont(style.displayFont, style.headingWeight);
+  setPlannerFont(pdf, style.displayFont, style.headingWeight);
   pdf.setFontSize(10 * style.bodyScale);
   pdf.text(title.toUpperCase(), large.x + 12, large.y + 22);
   setDraw(pdf, palette.functionalGrid);
@@ -740,6 +874,12 @@ const drawModule = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, style: Plann
     wellness: [labels.habits, labels.wellbeing, labels.reflection],
     academic: [labels.study, labels.projects, labels.reflection],
     creator: [labels.content, labels.ideas, labels.reflection],
+    finance: [labels.goals, labels.finance, labels.reflection],
+    meals: [labels.meals, labels.habits, labels.notes],
+    mood: [labels.mood, labels.wellbeing, labels.reflection],
+    goals: [labels.goals, labels.priorities, labels.reflection],
+    reflection: [labels.reflection, labels.notes, labels.goals],
+    routine: [labels.routine, labels.habits, labels.reflection],
   }[page.module ?? spec.system];
   const cardW = style.moduleLayout === "dashboard" ? area.w - large.w - gap : (area.w - gap * 2) / 3;
   const cardH = style.moduleLayout === "dashboard" ? (large.h - gap * 2) / 3 : area.h - large.h - 104;
@@ -749,7 +889,7 @@ const drawModule = (pdf: Doc, page: PlannerPage, spec: PlannerSpec, style: Plann
       : { x: area.x + index * (cardW + gap), y: large.y + large.h + gap, w: cardW, h: cardH };
     roundedBox(pdf, box, style);
     setText(pdf, palette.accentInk);
-    pdf.setFont(style.bodyFont, "bold");
+    setPlannerFont(pdf, style.bodyFont, "bold");
     pdf.setFontSize(8 * style.bodyScale);
     pdf.text(label.toUpperCase(), box.x + 10, box.y + 19);
     setDraw(pdf, palette.functionalGrid);
@@ -795,6 +935,14 @@ const createPlannerDocument = (spec: PlannerSpec, widthPt: number, heightPt: num
   return pdf;
 };
 
+const plannerTextSamples = (spec: PlannerSpec, map: PlannerPageMap, labels: PlannerLabels) => [
+  spec.title,
+  ...Object.values(labels),
+  ...map.pages.map((page) => page.title),
+  ...(spec.holidays ?? []).flatMap((holiday) => [holiday.name, holiday.localName ?? ""]),
+  ...(spec.customHolidays ?? []).map((holiday) => holiday.name),
+];
+
 const renderPlannerPage = ({
   pdf,
   page,
@@ -836,20 +984,21 @@ const renderPlannerPage = ({
     && (pageNumber === 1 || pageNumber === map.pages.length)
     ? 22
     : 0;
+  const showLivePage = plannerLiveAppearsOnPage(spec.livePage, pageNumber, map.pages.length);
+  const livePageBand = showLivePage ? PLANNER_LIVE_BAND_HEIGHT : 0;
   // La firma Gratis non deve coprire righe, tracker o decorazioni. Prima e
   // ultima pagina le riservano una fascia reale; il footer resta nel margine
   // esterno e la cornice dell'area sicura continua a descrivere il foglio.
-  const contentArea = attributionBand > 0
-    ? { ...area, h: Math.max(1, area.h - attributionBand) }
+  const contentArea = attributionBand > 0 || livePageBand > 0
+    ? { ...area, h: Math.max(1, area.h - attributionBand - livePageBand) }
     : area;
 
   if (page.kind !== "cover") {
-    const headerPage = page.kind === "notes"
-      ? { ...page, title: `${labels.notes} ${page.title}` }
-      : page;
+    const headerPage = { ...page, title: plannerPageHeaderTitle(page, labels) };
+    const holiday = page.date ? holidayLabelForDate(spec, page.date) : "";
     const subtitle = page.kind === "week" && page.date
-      ? `${labels.week} · ${new Intl.DateTimeFormat(spec.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(utcDate(page.date))}`
-      : undefined;
+      ? `${labels.week} · ${new Intl.DateTimeFormat(spec.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(utcDate(page.date))}${holiday ? ` · ${holiday}` : ""}`
+      : page.kind === "day" && holiday ? holiday : undefined;
     drawHeader(pdf, headerPage, style, contentArea, subtitle);
     drawTabs(pdf, spec, map, page, style, widthPt, heightPt, linkAnnotations);
     drawFooter(pdf, page, pageNumber, map.pages.length, style, area);
@@ -857,7 +1006,7 @@ const renderPlannerPage = ({
 
   // Every page starts from an explicit hairline. Individual accents may change
   // it temporarily, but no layout can inherit a stroke from the previous page.
-  pdf.setLineWidth(0.5);
+  pdf.setLineWidth(printSafeLineWidth(spec, 0.5));
   if (page.kind === "cover") drawCover(pdf, page, map, spec, style, labels, contentArea, linkAnnotations);
   if (page.kind === "year") drawYear(pdf, map, spec, style, labels, contentArea, linkAnnotations);
   if (page.kind === "month") drawMonth(pdf, page, map, spec, style, labels, contentArea, linkAnnotations);
@@ -865,6 +1014,22 @@ const renderPlannerPage = ({
   if (page.kind === "day") drawDay(pdf, page, spec, style, labels, contentArea, linkAnnotations);
   if (page.kind === "module") drawModule(pdf, page, spec, style, labels, contentArea);
   if (page.kind === "notes") drawNotes(pdf, style, contentArea);
+  if (page.kind === "paper") drawNotes(pdf, { ...style, notesPattern: page.paper ?? "lines" }, contentArea);
+  if (showLivePage && spec.livePage) {
+    drawPlannerLivePage(
+      pdf,
+      spec.livePage,
+      style,
+      {
+        x: area.x,
+        y: contentArea.y + contentArea.h,
+        w: area.w,
+        h: livePageBand,
+      },
+      spec,
+      linkAnnotations,
+    );
+  }
 
   if (style.showSafeArea && !linkAnnotations) {
     setDraw(pdf, palette.accentAlt);
@@ -880,18 +1045,25 @@ const renderPlannerPage = ({
     pdf.rect(4.5, 9, widthPt - 9, heightPt - 18, "S");
     pdf.setLineDashPattern([], 0);
   }
-  drawAttribution(pdf, pageNumber, map.pages.length, style, area, renderPolicy);
+  drawAttribution(pdf, pageNumber, map.pages.length, style, area, spec, renderPolicy);
 };
 
 export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuildOptions = {}): Promise<PlannerPdfResult> {
   const spec = normalizePlannerSpec(rawSpec);
   const map = buildPlannerPageMap(spec);
   const { widthPt, heightPt } = getPlannerFormat(spec);
-  const style = resolvePlannerStyle(spec);
+  const style = resolvePlannerDocumentFonts(
+    resolvePlannerStyle(spec),
+    spec.locale,
+    spec.countryCode,
+    plannerTextSamples(spec, map, getPlannerLabels(spec.locale)),
+    spec.profile === "kdp",
+  );
   const labels = getPlannerLabels(spec.locale);
   options.onProgress?.({ completed: 0, total: map.pages.length, stage: "mapping" });
 
   const pdf = createPlannerDocument(spec, widthPt, heightPt);
+  await registerPlannerDocumentFonts(pdf, style, options.fontLoader);
 
   const monthOutlines = new Map<string, ReturnType<typeof pdf.outline.add>>();
   for (let index = 0; index < map.pages.length; index += 1) {
@@ -909,7 +1081,9 @@ export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuil
       labels,
       widthPt,
       heightPt,
-      linkAnnotations: true,
+      // L'anteprima e il PDF digitale possono avere link cliccabili. KDP no:
+      // la pagina viva conserva il QR stampabile, ma non l'annotazione /Link.
+      linkAnnotations: spec.profile !== "kdp" && spec.hyperlinks,
       renderPolicy: options.renderPolicy ?? PLANNER_FREE_POLICY,
     });
 
@@ -919,7 +1093,7 @@ export async function buildPlannerPdf(rawSpec: PlannerSpec, options: PlannerBuil
         monthOutlines.set(page.month, pdf.outline.add(null, page.title, { pageNumber }));
       }
       if (page.kind === "module" && page.month) {
-        pdf.outline.add(monthOutlines.get(page.month) ?? null, systemModuleTitle(spec.system, labels), { pageNumber });
+        pdf.outline.add(monthOutlines.get(page.month) ?? null, systemModuleTitle(page.module ?? spec.system, labels), { pageNumber });
       }
     }
 
@@ -935,15 +1109,23 @@ export async function buildPlannerPreviewPdf(
   rawSpec: PlannerSpec,
   requestedPageId: string,
   renderPolicy: PlannerRenderPolicy = PLANNER_FREE_POLICY,
+  fontLoader?: PlannerFontBinaryLoader,
 ): Promise<PlannerPreviewPdfResult> {
   const spec = normalizePlannerSpec(rawSpec);
   const map = buildPlannerPageMap(spec);
   const { widthPt, heightPt } = getPlannerFormat(spec);
-  const style = resolvePlannerStyle(spec);
   const labels = getPlannerLabels(spec.locale);
+  const style = resolvePlannerDocumentFonts(
+    resolvePlannerStyle(spec),
+    spec.locale,
+    spec.countryCode,
+    plannerTextSamples(spec, map, labels),
+    spec.profile === "kdp",
+  );
   const pageNumber = map.pageNumberById.get(requestedPageId) ?? 1;
   const page = map.pages[pageNumber - 1] ?? map.pages[0];
   const pdf = createPlannerDocument(spec, widthPt, heightPt);
+  await registerPlannerDocumentFonts(pdf, style, fontLoader);
 
   renderPlannerPage({
     pdf,
@@ -973,18 +1155,26 @@ export async function buildPlannerPreviewBatchPdf(
   rawSpec: PlannerSpec,
   requestedPageIds: string[],
   renderPolicy: PlannerRenderPolicy = PLANNER_FREE_POLICY,
+  fontLoader?: PlannerFontBinaryLoader,
 ): Promise<PlannerPreviewBatchPdfResult> {
   const spec = normalizePlannerSpec(rawSpec);
   const map = buildPlannerPageMap(spec);
   const { widthPt, heightPt } = getPlannerFormat(spec);
-  const style = resolvePlannerStyle(spec);
   const labels = getPlannerLabels(spec.locale);
+  const style = resolvePlannerDocumentFonts(
+    resolvePlannerStyle(spec),
+    spec.locale,
+    spec.countryCode,
+    plannerTextSamples(spec, map, labels),
+    spec.profile === "kdp",
+  );
   const unique = [...new Set(requestedPageIds)].slice(0, 24);
   const pages = (unique.length ? unique : ["cover"]).map((requestedId) => {
     const pageNumber = map.pageNumberById.get(requestedId) ?? 1;
     return { pageNumber, page: map.pages[pageNumber - 1] ?? map.pages[0] };
   });
   const pdf = createPlannerDocument(spec, widthPt, heightPt);
+  await registerPlannerDocumentFonts(pdf, style, fontLoader);
   pages.forEach(({ page, pageNumber }, index) => {
     if (index > 0) pdf.addPage([widthPt, heightPt], widthPt >= heightPt ? "landscape" : "portrait");
     renderPlannerPage({

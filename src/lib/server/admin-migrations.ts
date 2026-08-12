@@ -101,6 +101,9 @@ export const MIGRATED_TABLES = [
   "planner_style",
   "planner_style_publication",
   "planner_style_publication_copy",
+  "planner_document",
+  "planner_live_page",
+  "planner_live_revision",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -799,6 +802,8 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v53();
   await v54();
   await v55();
+  await v56();
+  await v57();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2092,6 +2097,125 @@ const v55 = async () => {
       "firstCopiedAt" timestamp NOT NULL DEFAULT now(),
       PRIMARY KEY ("publicationId", "userId")
     )
+  `);
+};
+
+// v56 (12/8) - PLANNER COMPLETI SALVATI NELL'ACCOUNT.
+//
+// Tabella nuova e indipendente dai progetti Fabric. Lo snapshot JSON e'
+// versionato; revisione e proprietario restano colonne SQL per impedire sia le
+// sovrascritture concorrenti sia letture fra account diversi.
+const v56 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_document" (
+      "id" text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "name" text NOT NULL,
+      "revision" integer NOT NULL DEFAULT 1
+        CONSTRAINT "planner_document_revision_positive" CHECK ("revision" > 0),
+      "schemaVersion" integer NOT NULL DEFAULT 1
+        CONSTRAINT "planner_document_schema_version_positive" CHECK ("schemaVersion" > 0),
+      "document" text NOT NULL,
+      "documentHash" text NOT NULL,
+      "pageCount" integer NOT NULL
+        CONSTRAINT "planner_document_page_count" CHECK ("pageCount" BETWEEN 1 AND 500),
+      "profile" text NOT NULL,
+      "format" text NOT NULL,
+      "family" text NOT NULL,
+      "thumbnailUrl" text,
+      "sourceCatalogId" text,
+      "sourceCatalogVersion" integer
+        CONSTRAINT "planner_document_catalog_version_positive"
+        CHECK ("sourceCatalogVersion" IS NULL OR "sourceCatalogVersion" > 0),
+      "deletedAt" timestamp,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_document_user_deleted_updated_idx"
+      ON "planner_document" ("userId", "deletedAt", "updatedAt")
+  `);
+};
+
+// v57 (12/8) - PAGINA VIVA DEL PLANNER E REVISIONI APPEND-ONLY.
+//
+// La pagina conserva uno slug casuale e stabile; il contenuto pubblico vive in
+// fotografie numerate. Non c'e' nessuna UPDATE sulla tabella delle revisioni:
+// un trigger lo impedisce anche se una futura rotta sbaglia query.
+// `plannerDocumentId` punta al documento canonico creato immediatamente prima
+// dalla v56: questa migrazione non inventa una seconda fonte di ownership.
+const v57 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_live_page" (
+      "id" text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+      "ownerId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "plannerDocumentId" text NOT NULL
+        REFERENCES "planner_document"("id") ON DELETE CASCADE,
+      "slug" text NOT NULL,
+      "status" text NOT NULL DEFAULT 'active'
+        CONSTRAINT "planner_live_page_status_valid"
+        CHECK ("status" IN ('active', 'retired')),
+      "currentRevision" integer NOT NULL DEFAULT 1
+        CONSTRAINT "planner_live_page_revision_positive"
+        CHECK ("currentRevision" > 0),
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now(),
+      "retiredAt" timestamp
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "planner_live_page_slug_idx"
+      ON "planner_live_page" ("slug")
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "planner_live_page_document_idx"
+      ON "planner_live_page" ("plannerDocumentId")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_live_page_owner_updated_idx"
+      ON "planner_live_page" ("ownerId", "updatedAt")
+  `);
+  await db.execute(sql`
+    COMMENT ON COLUMN "planner_live_page"."plannerDocumentId" IS
+      'Reference to planner_document.id (v56); ownership is also checked by the API.'
+  `);
+
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_live_revision" (
+      "id" text PRIMARY KEY DEFAULT gen_random_uuid()::text,
+      "livePageId" text NOT NULL
+        REFERENCES "planner_live_page"("id") ON DELETE CASCADE,
+      "revision" integer NOT NULL
+        CONSTRAINT "planner_live_revision_positive" CHECK ("revision" > 0),
+      "snapshot" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "planner_live_revision_page_idx"
+      ON "planner_live_revision" ("livePageId", "revision")
+  `);
+  await db.execute(sql`
+    CREATE OR REPLACE FUNCTION "planner_live_revision_reject_update"()
+    RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN
+      RAISE EXCEPTION 'planner_live_revision is immutable';
+    END;
+    $$
+  `);
+  await db.execute(sql`
+    DO $$
+    BEGIN
+      IF NOT EXISTS (
+        SELECT 1 FROM pg_trigger WHERE tgname = 'planner_live_revision_no_update'
+      ) THEN
+        CREATE TRIGGER "planner_live_revision_no_update"
+          BEFORE UPDATE ON "planner_live_revision"
+          FOR EACH ROW EXECUTE FUNCTION "planner_live_revision_reject_update"();
+      END IF;
+    END;
+    $$
   `);
 };
 

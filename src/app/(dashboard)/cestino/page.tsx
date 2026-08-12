@@ -1,8 +1,7 @@
 import { protectServer } from "@/features/auth/utils";
-import { plannerAttributionForPlan } from "@/features/planner/planner-render-policy";
 
 import { LatePaymentBanner } from "@/features/subscriptions/components/late-payment-banner";
-import { pianoDi } from "@/lib/server/abbonamento";
+import { plannerEntitlementsForUser } from "@/lib/server/planner-entitlements";
 
 import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
@@ -39,13 +38,15 @@ import { DashboardFooterRow } from "../dashboard-footer-row";
 // ─────────────────────────────────────────────────────────────────────────────
 export default async function CestinoPage() {
   const session = await protectServer();
-  const piano = await pianoDi(session.user.id, session.user.email);
-  const plannerAttribution = plannerAttributionForPlan(piano.pagante);
+  const plannerEntitlements = await plannerEntitlementsForUser(
+    session.user.id,
+    session.user.email,
+  );
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col space-y-7 pb-12 lg:space-y-8">
       <LatePaymentBanner />
-      <DashboardClient cestino plannerAttribution={plannerAttribution} />
+      <DashboardClient cestino plannerEntitlements={plannerEntitlements} />
       <TemplatesSection />
       <DashboardFooterRow />
     </div>

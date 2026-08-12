@@ -5,11 +5,82 @@ import type {
   PlannerPreviewPdfResult,
 } from "./planner-pdf";
 import type { PlannerRenderPolicy } from "./planner-render-policy";
+import { PLANNER_FREE_POLICY } from "./planner-render-policy";
 import type { PlannerSpec } from "./planner-spec";
 
 export interface GeneratePlannerOptions {
   signal?: AbortSignal;
   onProgress?: (progress: PlannerBuildProgress) => void;
+}
+
+export class PlannerExportRequestError extends Error {
+  constructor(
+    public readonly code: string,
+    public readonly status: number,
+    public readonly requiredPlan?: "pro" | "ultra",
+  ) {
+    super(code);
+    this.name = "PlannerExportRequestError";
+  }
+}
+
+const plannerHasAuthenticatedAccount = () =>
+  typeof document !== "undefined" && document.body?.dataset.auth === "1";
+
+const plannerExportError = async (response: Response) => {
+  let payload: { error?: unknown; requiredPlan?: unknown } = {};
+  try {
+    payload = await response.json() as typeof payload;
+  } catch {
+    // Una risposta interrotta resta un errore controllato, senza testo grezzo.
+  }
+  const code = typeof payload.error === "string" ? payload.error : "planner-export-failed";
+  const requiredPlan = payload.requiredPlan === "pro" || payload.requiredPlan === "ultra"
+    ? payload.requiredPlan
+    : undefined;
+  return new PlannerExportRequestError(code, response.status, requiredPlan);
+};
+
+export async function generatePlannerPdfOnServer(
+  spec: PlannerSpec,
+  options: GeneratePlannerOptions = {},
+): Promise<PlannerPdfResult> {
+  if (options.signal?.aborted) throw new DOMException("Planner generation cancelled", "AbortError");
+  options.onProgress?.({ completed: 0, total: 1, stage: "mapping" });
+  const response = await fetch("/api/planner-export", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ spec }),
+    signal: options.signal,
+  });
+  if (!response.ok) throw await plannerExportError(response);
+  const buffer = await response.arrayBuffer();
+  const pageCount = Number(response.headers.get("X-Planner-Page-Count"));
+  const widthPt = Number(response.headers.get("X-Planner-Width-Pt"));
+  const heightPt = Number(response.headers.get("X-Planner-Height-Pt"));
+  if (!Number.isSafeInteger(pageCount) || pageCount < 1 || buffer.byteLength < 5) {
+    throw new PlannerExportRequestError("planner-export-invalid-response", 502);
+  }
+  options.onProgress?.({ completed: 1, total: 1, stage: "finalizing" });
+  return {
+    buffer,
+    pageCount,
+    widthPt: Number.isFinite(widthPt) && widthPt > 0 ? widthPt : 0,
+    heightPt: Number.isFinite(heightPt) && heightPt > 0 ? heightPt : 0,
+  };
+}
+
+/**
+ * Gli account esportano dal server, dove piano, tema premium e firma vengono
+ * ricalcolati. La demo anonima conserva l'export locale, sempre con policy Free.
+ */
+export async function generatePlannerExportPdf(
+  spec: PlannerSpec,
+  options: GeneratePlannerOptions = {},
+): Promise<PlannerPdfResult> {
+  if (plannerHasAuthenticatedAccount()) return generatePlannerPdfOnServer(spec, options);
+  return generatePlannerPdf(spec, PLANNER_FREE_POLICY, options);
 }
 
 type WorkerPayload =

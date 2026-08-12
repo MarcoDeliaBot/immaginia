@@ -253,7 +253,18 @@ function PreviewBody() {
               search={search}
               onSearch={setSearch}
               lastProject={items[0] ?? null}
-              plannerAttribution="made-with-immaginia"
+              plannerEntitlements={{
+                accessPlan: "gratis",
+                paidPlan: "gratis",
+                accessSource: "nessuna",
+                hasBetaUplift: false,
+                attribution: "made-with-immaginia",
+                limits: {
+                  cloudThemes: 3,
+                  savedPlanners: 3,
+                  activeCommunityPublications: 1,
+                },
+              }}
             />
             <TodoSection progetti={items} onShow={() => {}} />
             <ProjectsView

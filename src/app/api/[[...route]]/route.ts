@@ -48,6 +48,11 @@ import smtp from "./smtp";
 import adminPublish from "./admin-publish";
 import publishAgent from "./publish-agent";
 import plannerStyles from "./planner-styles";
+import plannerCalendar from "./planner-calendar";
+import planners from "./planners";
+import plannerAi from "./planner-ai";
+import plannerLive from "./planner-live";
+import plannerExport from "./planner-export";
 
 import authConfig from "@/auth.config";
 
@@ -125,6 +130,11 @@ const routes = app
   .route("/admin/publish", adminPublish)
   .route("/publish-agent", publishAgent)
   .route("/planner-styles", plannerStyles)
+  .route("/planner-calendar", plannerCalendar)
+  .route("/planners", planners)
+  .route("/planner-ai", plannerAi)
+  .route("/planner-live", plannerLive)
+  .route("/planner-export", plannerExport)
   .route("/health", health)
   .route("/maintenance", maintenance);
 

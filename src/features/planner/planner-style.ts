@@ -34,7 +34,17 @@ export const PLANNER_PALETTE_IDS = [
 ] as const satisfies readonly PlannerTheme[];
 
 export type PlannerPaletteId = PlannerTheme;
-export type PlannerPdfFont = "helvetica" | "times" | "courier";
+export type PlannerPdfFont =
+  | "helvetica"
+  | "times"
+  | "courier"
+  | "noto-sans"
+  | "noto-serif"
+  | "noto-sans-arabic"
+  | "noto-sans-sc"
+  | "noto-sans-tc"
+  | "noto-sans-jp"
+  | "noto-sans-kr";
 export type PlannerCoverStyle =
   | "studio-orbs"
   | "minimal-type"
@@ -182,6 +192,13 @@ export interface PlannerCustomStyle {
   extendBackgroundIntoBleed: boolean;
   showSafeArea: boolean;
   showBleedArea: boolean;
+  /**
+   * Provenienza immutabile del catalogo. Il server usa soltanto l'ID per
+   * ritrovare il livello minimo nel proprio catalogo: non si fida mai di un
+   * eventuale piano dichiarato dal browser.
+   */
+  catalogItemId?: string;
+  catalogItemVersion?: number;
 }
 
 export interface PlannerResolvedStyle
@@ -299,7 +316,18 @@ export const PLANNER_FAMILIES = {
 
 export const PLANNER_FAMILY_ORDER: readonly PlannerFamily[] = PLANNER_FAMILY_IDS;
 
-const FONTS = ["helvetica", "times", "courier"] as const;
+const FONTS = [
+  "helvetica",
+  "times",
+  "courier",
+  "noto-sans",
+  "noto-serif",
+  "noto-sans-arabic",
+  "noto-sans-sc",
+  "noto-sans-tc",
+  "noto-sans-jp",
+  "noto-sans-kr",
+] as const;
 const COVERS = ["studio-orbs", "minimal-type", "elegant-frame", "botanical-leaves", "professional-rail", "modern-bento", "creative-collage", "playful-arches", "dark-portal", "legacy-orbs"] as const;
 const BACKGROUNDS = ["plain", "paper", "botanical", "pinstripe", "grid", "collage", "dots", "dark-grid"] as const;
 const MOTIFS = ["none", "orbs", "arches", "leaves", "rail", "blocks", "collage", "confetti", "circuit"] as const;
@@ -413,6 +441,13 @@ export const normalizePlannerCustomStyle = (
   const now = Date.now();
   const createdAt = Math.round(clamp(source.createdAt, 0, Number.MAX_SAFE_INTEGER, now));
   const updatedAt = Math.max(createdAt, Math.round(clamp(source.updatedAt, 0, Number.MAX_SAFE_INTEGER, now)));
+  const catalogItemId =
+    typeof source.catalogItemId === "string" && /^[a-z0-9][a-z0-9_-]{0,79}$/i.test(source.catalogItemId)
+      ? source.catalogItemId
+      : undefined;
+  const catalogItemVersion = catalogItemId
+    ? Math.round(clamp(source.catalogItemVersion, 1, 1_000_000, 1))
+    : undefined;
   return {
     schemaVersion: 1,
     id: typeof source.id === "string" && source.id.trim()
@@ -453,6 +488,7 @@ export const normalizePlannerCustomStyle = (
     extendBackgroundIntoBleed: source.extendBackgroundIntoBleed !== false,
     showSafeArea: source.showSafeArea === true,
     showBleedArea: source.showBleedArea === true,
+    ...(catalogItemId ? { catalogItemId, catalogItemVersion } : {}),
   };
 };
 
@@ -518,7 +554,9 @@ export const resolvePlannerStyle = (spec: PlannerStyleSource): PlannerResolvedSt
     footer: custom?.footer ?? family.footer,
     tabs: custom?.tabs ?? family.tabs,
     radius: custom?.radius ?? family.radius,
-    lineWidth: custom?.lineWidth ?? family.lineWidth,
+    lineWidth: spec.profile === "kdp"
+      ? Math.max(0.75, custom?.lineWidth ?? family.lineWidth)
+      : custom?.lineWidth ?? family.lineWidth,
     marginScale: custom?.marginScale ?? family.marginScale,
     spacingScale: custom?.spacingScale ?? family.spacingScale,
     yearColumns: custom?.yearColumns ?? family.yearColumns,

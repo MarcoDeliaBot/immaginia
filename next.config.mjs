@@ -99,6 +99,11 @@ const nextConfig = {
   // stampata male: il tipo di guasto peggiore, quello silenzioso.
   outputFileTracingIncludes: {
     "/attestato/[token]/og-image": ["./public/font/*.woff"],
+    // L'export Planner autenticato legge i TTF dal filesystem e ne verifica
+    // l'hash prima di passarli a jsPDF. Il percorso e composto a runtime: senza
+    // inclusione esplicita Vercel pubblicherebbe gli asset statici, ma non li
+    // porterebbe necessariamente nella funzione serverless Hono.
+    "/api/[[...route]]": ["./public/planner-fonts/*.ttf"],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

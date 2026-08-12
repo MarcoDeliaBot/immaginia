@@ -31,13 +31,15 @@ import { Label } from "@/components/ui/label";
 import { LANGUAGES, useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-import { generatePlannerPdf } from "./planner-client";
+import { generatePlannerExportPdf, PlannerExportRequestError } from "./planner-client";
 import { getPlannerCopy } from "./planner-copy";
+import { PlannerDocumentToolbar } from "./planner-document-toolbar";
+import { PlannerAiPanel } from "./planner-ai-panel";
+import { PlannerCommercePanel } from "./planner-commerce-panel";
 import { PlannerPreviewNavigator } from "./planner-preview";
-import type {
-  PlannerAttribution,
-  PlannerRenderPolicy,
-} from "./planner-render-policy";
+import { inspectPlannerPdfBinary } from "./planner-preflight";
+import type { PlannerRenderPolicy } from "./planner-render-policy";
+import type { PlannerEntitlements } from "./planner-entitlements";
 import {
   buildPlannerPageMap,
   defaultPlannerSpec,
@@ -57,12 +59,31 @@ import type { PlannerCloudStyle, PlannerStylePublication } from "./planner-style
 import { usePlannerFamilyPreviews } from "./use-planner-family-previews";
 import { isPlannerStyleDraftDirty, usePlannerStyles } from "./use-planner-styles";
 import { usePlannerThemePreview } from "./use-planner-theme-preview";
+import { PlannerCalendarSettings } from "./planner-calendar-settings";
+import { PlannerComposer } from "./planner-composer";
+import { PlannerCatalogDrawer } from "./planner-catalog-drawer";
+import {
+  applyPlannerCatalogItem,
+  applyPlannerCatalogTheme,
+  plannerCatalogAccessDecision,
+  plannerCatalogCompatibility,
+  plannerStylePayloadAccessDecision,
+  type PlannerCatalogItem,
+  type PlannerCatalogPlan,
+} from "./planner-catalog";
+import {
+  createLegacyPlannerComposition,
+  readPlannerLegacyStructure,
+  updatePlannerLegacyStructure,
+  type PlannerLegacyStructureUpdate,
+} from "./planner-composition";
 
 interface PlannerStudioDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  attribution: PlannerAttribution;
+  entitlements: PlannerEntitlements;
   suggestedName?: string;
+  onUpgrade?: (plan: Exclude<PlannerCatalogPlan, "gratis">) => void;
 }
 
 const profileIcons = {
@@ -311,8 +332,9 @@ function CommunityThemeCard({
 export function PlannerStudioDialog({
   open,
   onOpenChange,
-  attribution,
+  entitlements,
   suggestedName,
+  onUpgrade,
 }: PlannerStudioDialogProps) {
   const { lang } = useI18n();
   const copy = getPlannerCopy(lang);
@@ -328,13 +350,14 @@ export function PlannerStudioDialog({
   const [styleSaveState, setStyleSaveState] = useState<"idle" | "saved" | "error">("idle");
   const [themeOrigin, setThemeOrigin] = useState<ThemeOrigin>("official");
   const [galleryFamily, setGalleryFamily] = useState<PlannerFamily>("studio");
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const normalized = useMemo(() => normalizePlannerSpec(spec), [spec]);
   const renderPolicy = useMemo<PlannerRenderPolicy>(
-    () => ({ attribution }),
-    [attribution],
+    () => ({ attribution: entitlements.attribution }),
+    [entitlements.attribution],
   );
-  const styles = usePlannerStyles(open);
+  const styles = usePlannerStyles(open, entitlements.limits.cloudThemes);
   const myThemes = useMemo(() => {
     const localById = new Map(styles.library.styles.map((item) => [item.id, item]));
     const cloudIds = new Set(styles.cloudStyles.map((item) => item.id));
@@ -346,15 +369,28 @@ export function PlannerStudioDialog({
       ...styles.library.styles.filter((item) => !cloudIds.has(item.id)).map((style) => ({ style, cloud: undefined })),
     ];
   }, [styles.cloudStyles, styles.library.styles]);
+  const activePublications = useMemo(
+    () => styles.cloudStyles.filter((item) => !!item.published).length,
+    [styles.cloudStyles],
+  );
   const familyPreviews = usePlannerFamilyPreviews(
     normalized,
     renderPolicy,
     open && step === 1 && !editingStyle,
   );
   const map = useMemo(() => buildPlannerPageMap(normalized), [normalized]);
+  const composition = useMemo(() => normalized.composition ?? createLegacyPlannerComposition({
+    system: normalized.system,
+    includeWeeks: normalized.includeWeeks,
+    includeDays: normalized.includeDays,
+    includeTrackers: normalized.includeTrackers,
+    notesPages: normalized.notesPages,
+  }), [normalized]);
+  const legacyStructure = useMemo(() => readPlannerLegacyStructure(composition), [composition]);
   const format = getPlannerFormat(normalized);
   const warnings = validatePlannerSpec(spec);
   const hasErrors = warnings.some((item) => item.level === "error");
+  const exceedsPageLimit = map.pages.length > 500;
   const currentThemeName = normalized.customStyle?.name ?? getPlannerThemeName(normalized.family);
   const currentCloudTheme = normalized.customStyle
     ? styles.cloudStyles.find((item) => item.id === normalized.customStyle?.id)
@@ -373,6 +409,106 @@ export function PlannerStudioDialog({
 
   const update = <K extends keyof PlannerSpec>(key: K, value: PlannerSpec[K]) =>
     setSpec((current) => normalizePlannerSpec({ ...current, [key]: value }));
+
+  const loadPlannerDocument = (next: PlannerSpec) => {
+    const loaded = normalizePlannerSpec(next);
+    setSpec(loaded);
+    setGalleryFamily(loaded.family);
+    const embeddedBuiltIn = loaded.customStyle?.id.startsWith("snapshot:");
+    setThemeOrigin(
+      loaded.customStyle && !embeddedBuiltIn
+        ? "mine"
+        : loaded.family === "studio"
+          ? "official"
+          : loaded.family === "legacy"
+            ? "compatibility"
+            : "immaginia",
+    );
+    setEditingStyle(false);
+    setStyleSaveState("idle");
+    setCatalogOpen(false);
+    setStep(0);
+  };
+
+  const startNewPlanner = () => loadPlannerDocument({
+    ...defaultPlannerSpec(lang),
+    title: suggestedName?.trim() || defaultPlannerSpec(lang).title,
+  });
+
+  const updateStructure = (change: PlannerLegacyStructureUpdate) => {
+    setSpec((current) => {
+      const currentNormalized = normalizePlannerSpec(current);
+      const currentComposition = currentNormalized.composition ?? createLegacyPlannerComposition({
+        system: currentNormalized.system,
+        includeWeeks: currentNormalized.includeWeeks,
+        includeDays: currentNormalized.includeDays,
+        includeTrackers: currentNormalized.includeTrackers,
+        notesPages: currentNormalized.notesPages,
+      });
+      return normalizePlannerSpec({
+        ...currentNormalized,
+        ...change,
+        composition: updatePlannerLegacyStructure(currentComposition, change),
+      });
+    });
+  };
+
+  const applyCatalogItem = (item: PlannerCatalogItem) => {
+    const compatibility = plannerCatalogCompatibility(normalized, item);
+    if (!compatibility.compatible) {
+      toast.error(lang === "it" ? "Elemento non compatibile" : "Incompatible item", {
+        description: compatibility.reason === "profile"
+          ? (lang === "it" ? "Cambia il profilo del Planner per poterlo usare." : "Change the planner profile to use it.")
+          : (lang === "it" ? "Cambia il formato del Planner per poterlo usare." : "Change the planner format to use it."),
+      });
+      return;
+    }
+    const access = plannerCatalogAccessDecision(entitlements, item);
+    if (!access.allowed) {
+      if (access.upgradeTo) requestUpgrade(access.upgradeTo);
+      return;
+    }
+    if (item.kind === "planner" && !window.confirm(lang === "it"
+      ? `Applicare “${item.title}”? La composizione attuale verrà sostituita. Titolo, calendario e tema restano invariati.`
+      : `Apply “${item.title}”? The current composition will be replaced. Title, calendar and theme stay unchanged.`)) return;
+    setSpec((current) => {
+      const normalizedCurrent = normalizePlannerSpec(current);
+      if (item.kind === "theme" || item.kind === "pattern") return normalizePlannerSpec(applyPlannerCatalogTheme(normalizedCurrent, item));
+      const currentComposition = normalizedCurrent.composition ?? createLegacyPlannerComposition({
+        system: normalizedCurrent.system,
+        includeWeeks: normalizedCurrent.includeWeeks,
+        includeDays: normalizedCurrent.includeDays,
+        includeTrackers: normalizedCurrent.includeTrackers,
+        notesPages: normalizedCurrent.notesPages,
+      });
+      return normalizePlannerSpec({
+        ...normalizedCurrent,
+        system: item.kind === "planner" ? item.payload.system : normalizedCurrent.system,
+        composition: applyPlannerCatalogItem(currentComposition, item, { spec: normalizedCurrent }),
+      });
+    });
+    setCatalogOpen(false);
+    toast.success(lang === "it" ? "Aggiunto al Planner" : "Added to planner", { description: item.title });
+  };
+
+  const requestUpgrade = (requiredPlan: "pro" | "ultra") => {
+    if (onUpgrade) {
+      onUpgrade(requiredPlan);
+      return;
+    }
+    if (requiredPlan === "ultra") {
+      toast.info(lang === "it" ? "Ultra non e ancora acquistabile" : "Ultra is not available for purchase yet");
+      return;
+    }
+    window.location.assign(`/prezzi?from=planner&plan=${requiredPlan}`);
+  };
+
+  const canUseStyle = (style: PlannerCustomStyle) => {
+    const access = plannerStylePayloadAccessDecision(entitlements, style);
+    if (access.allowed) return true;
+    if (access.upgradeTo) requestUpgrade(access.upgradeTo);
+    return false;
+  };
 
   const chooseProfile = (profile: PlannerProfile) => {
     const preferredFormat = profile === "digital" ? "ipad" : profile === "kdp" ? "kdp-6x9" : "a4";
@@ -445,13 +581,17 @@ export function PlannerStudioDialog({
 
   const saveCustomStyle = async () => {
     const draft = normalized.customStyle;
-    if (!draft) return;
+    if (!draft || !canUseStyle(draft)) return;
     const result = await styles.save(draft);
     setStyleSaveState(result.ok ? "saved" : "error");
     if (result.fallback === "local") {
       toast.info(lang === "it" ? "Salvato solo su questo dispositivo: il cloud non è raggiungibile." : "Saved on this device only: cloud is unavailable.");
     } else if (!result.ok && result.error === "unauthorized") {
       toast.error(lang === "it" ? "Accedi per salvare il tema nel cloud." : "Sign in to save the theme to the cloud.");
+    } else if (!result.ok && result.error === "limit-reached") {
+      toast.error(lang === "it" ? `Hai raggiunto il limite di ${entitlements.limits.cloudThemes} temi cloud.` : `You reached the ${entitlements.limits.cloudThemes} cloud theme limit.`);
+    } else if (!result.ok && result.error === "premium-required") {
+      toast.error(lang === "it" ? "Questo tema richiede un piano superiore." : "This theme requires a higher plan.");
     } else if (!result.ok && (result.error === "revision-conflict" || result.error === "not-found")) {
       toast.error(lang === "it" ? "Il tema è cambiato altrove. La tua bozza è rimasta intatta: controlla e riprova." : "The theme changed elsewhere. Your draft is intact: review it and try again.");
     }
@@ -465,7 +605,7 @@ export function PlannerStudioDialog({
 
   const duplicateCustomStyle = async () => {
     const draft = normalized.customStyle;
-    if (!draft) return;
+    if (!draft || !canUseStyle(draft)) return;
     const result = await styles.duplicate(draft);
     setStyleSaveState(result.ok ? "saved" : "error");
     if (result.style) {
@@ -489,23 +629,29 @@ export function PlannerStudioDialog({
   };
 
   const applySavedTheme = (style: PlannerCustomStyle) => {
+    if (!canUseStyle(style)) return false;
     setGalleryFamily(style.baseFamily);
     setThemeOrigin("mine");
     setSpec((current) => normalizePlannerSpec({ ...current, family: style.baseFamily, theme: style.baseTheme, customStyle: style }));
     setStyleSaveState("idle");
     setEditingStyle(false);
+    return true;
   };
 
   const editSavedTheme = (style: PlannerCustomStyle) => {
-    applySavedTheme(style);
-    setEditingStyle(true);
+    if (applySavedTheme(style)) setEditingStyle(true);
   };
 
   const publishTheme = async (draft: PlannerCustomStyle) => {
+    if (!canUseStyle(draft)) return;
     const result = await styles.publish(draft);
     setStyleSaveState(result.ok ? "saved" : "error");
     if (!result.ok && result.error === "unauthorized") toast.error(lang === "it" ? "Accedi per pubblicare nella community" : "Sign in to publish to the community");
-    if (!result.ok && (result.error === "revision-conflict" || result.error === "not-found")) {
+    if (!result.ok && result.error === "limit-reached") {
+      toast.error(lang === "it" ? `Hai raggiunto il limite di ${entitlements.limits.activeCommunityPublications} pubblicazioni attive.` : `You reached the ${entitlements.limits.activeCommunityPublications} active publication limit.`);
+    } else if (!result.ok && result.error === "premium-required") {
+      toast.error(lang === "it" ? "Il tuo piano non può pubblicare questo tema premium." : "Your plan cannot publish this premium theme.");
+    } else if (!result.ok && (result.error === "revision-conflict" || result.error === "not-found")) {
       toast.error(lang === "it" ? "Il tema è cambiato altrove. La tua bozza non è stata pubblicata ed è rimasta intatta." : "The theme changed elsewhere. Your draft was not published and remains intact.");
     } else if (!result.ok && (result.error === "network" || result.error === "unavailable")) {
       toast.error(lang === "it" ? "Serve una connessione al cloud per pubblicare. La bozza non è stata pubblicata." : "A cloud connection is required to publish. The draft was not published.");
@@ -541,8 +687,16 @@ export function PlannerStudioDialog({
   };
 
   const copyCommunityTheme = async (publication: PlannerStylePublication) => {
+    if (!canUseStyle(publication.style)) return;
     const result = await styles.copyCommunity(publication);
-    if (!result.ok || !result.style) return;
+    if (!result.ok || !result.style) {
+      if (result.error === "limit-reached") {
+        toast.error(lang === "it" ? `Hai raggiunto il limite di ${entitlements.limits.cloudThemes} temi cloud.` : `You reached the ${entitlements.limits.cloudThemes} cloud theme limit.`);
+      } else if (result.error === "premium-required") {
+        toast.error(lang === "it" ? "Questo tema della community richiede un piano superiore." : "This community theme requires a higher plan.");
+      }
+      return;
+    }
     setGalleryFamily(result.style.baseFamily);
     setThemeOrigin("mine");
     setSpec((current) => normalizePlannerSpec({ ...current, family: result.style!.baseFamily, theme: result.style!.baseTheme, customStyle: result.style }));
@@ -556,10 +710,22 @@ export function PlannerStudioDialog({
     setGenerating(true);
     setProgress(0);
     try {
-      const result = await generatePlannerPdf(normalized, renderPolicy, {
+      const result = await generatePlannerExportPdf(normalized, {
         signal: controller.signal,
         onProgress: ({ completed, total }) => setProgress(Math.round((completed / Math.max(total, 1)) * 100)),
       });
+      const binaryPreflight = inspectPlannerPdfBinary(result.buffer, normalized);
+      if (!binaryPreflight.ready) {
+        const details = binaryPreflight.issues
+          .filter((issue) => issue.level === "error")
+          .map((issue) => issue.message)
+          .join(" ");
+        toast.error(
+          lang === "it" ? "Il controllo finale del PDF non e passato." : "The final PDF check did not pass.",
+          { description: details || copy.error },
+        );
+        return;
+      }
       const blob = new Blob([result.buffer], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
@@ -572,7 +738,23 @@ export function PlannerStudioDialog({
       toast.success(copy.downloadReady, { description: `${result.pageCount} ${copy.pages}` });
       onOpenChange(false);
     } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError")) toast.error(copy.error);
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
+        const exportMessage = error instanceof PlannerExportRequestError
+          ? ({
+              unauthorized: lang === "it" ? "La sessione e scaduta: accedi di nuovo." : "Your session expired: sign in again.",
+              "premium-required": lang === "it"
+                ? `Questo tema richiede il piano ${error.requiredPlan?.toUpperCase() ?? "Pro"}.`
+                : `This theme requires the ${error.requiredPlan?.toUpperCase() ?? "Pro"} plan.`,
+              "request-too-large": lang === "it" ? "Il Planner contiene troppi dati per essere esportato." : "The planner contains too much data to export.",
+              "invalid-planner": lang === "it" ? "Il Planner contiene dati non validi." : "The planner contains invalid data.",
+              "too-many-pages": lang === "it" ? "Il Planner supera il limite di 500 pagine." : "The planner exceeds the 500-page limit.",
+              "planner-font-size-mismatch": lang === "it" ? "Un font incorporato non ha superato il controllo di integrita." : "An embedded font failed its integrity check.",
+              "planner-font-integrity-mismatch": lang === "it" ? "Un font incorporato non ha superato il controllo di integrita." : "An embedded font failed its integrity check.",
+              "planner-font-unavailable": lang === "it" ? "Un font necessario non e disponibile sul server." : "A required font is unavailable on the server.",
+            } as Record<string, string>)[error.code]
+          : undefined;
+        toast.error(copy.error, { description: exportMessage });
+      }
     } finally {
       abortRef.current = null;
       setGenerating(false);
@@ -589,7 +771,10 @@ export function PlannerStudioDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !generating && onOpenChange(next)}>
-      <DialogContent data-testid="planner-studio" className="z-[150] h-[min(860px,100dvh)] max-w-6xl gap-0 overflow-hidden rounded-none p-0 sm:h-[min(860px,92vh)] sm:rounded-lg">
+      <DialogContent
+        data-testid="planner-studio"
+        className="z-[150] h-[min(860px,100dvh)] max-w-6xl gap-0 overflow-hidden rounded-none p-0 max-lg:[&_button]:min-h-11 max-lg:[&_button]:min-w-11 max-lg:[&_input]:min-h-11 max-lg:[&_select]:min-h-11 sm:h-[min(860px,92vh)] sm:rounded-lg"
+      >
         <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-hidden">
           <div
             className="grid min-w-0 grid-cols-2 gap-1 border-b bg-background p-2 pr-12 lg:hidden"
@@ -618,12 +803,47 @@ export function PlannerStudioDialog({
           <div className="grid min-h-0 min-w-0 flex-1 overflow-hidden lg:grid-cols-[1.08fr_0.92fr]">
           <div className={cn("min-h-0 min-w-0 flex-col bg-background lg:flex lg:border-r", mobileView === "settings" ? "flex" : "hidden")}>
             <DialogHeader className="border-b px-6 py-5 pr-14">
-              <div className="mb-1 flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-primary">
+              <div className="mb-1 flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-primary">
                 <Sparkles className="size-3.5" /> {copy.eyebrow}
+                <span
+                  data-testid="planner-plan-badge"
+                  className="rounded-full bg-primary/10 px-2 py-1 text-[9px] tracking-[0.08em]"
+                >
+                  {entitlements.paidPlan.toUpperCase()}
+                </span>
+                {entitlements.hasBetaUplift ? (
+                  <span className="rounded-full bg-amber-100 px-2 py-1 text-[9px] tracking-[0.08em] text-amber-900">
+                    {lang === "it" ? "ACCESSO BETA" : "BETA ACCESS"}
+                  </span>
+                ) : null}
               </div>
               <DialogTitle className="text-2xl tracking-tight">{copy.title}</DialogTitle>
               <DialogDescription className="text-[13px]">{copy.description}</DialogDescription>
             </DialogHeader>
+
+            <PlannerDocumentToolbar
+              open={open}
+              lang={lang}
+              spec={normalized}
+              entitlements={entitlements}
+              saveBlocked={exceedsPageLimit}
+              onLoad={loadPlannerDocument}
+              onNew={startNewPlanner}
+              onUpgrade={() => requestUpgrade("ultra")}
+            />
+
+            {exceedsPageLimit ? (
+              <div
+                id="planner-page-limit-alert"
+                data-testid="planner-page-limit-alert"
+                role="alert"
+                className="border-b border-red-300 bg-red-50 px-6 py-3 text-[13px] font-semibold leading-relaxed text-red-900"
+              >
+                {lang === "it"
+                  ? `Questo Planner ha ${map.pages.length} pagine: il limite sicuro è 500. Salvataggio ed esportazione sono bloccati. Riduci la durata o le pagine giornaliere; in alternativa crea due Planner, per esempio mesi 1–12 e 13–24.`
+                  : `This Planner has ${map.pages.length} pages; the safe limit is 500. Saving and export are blocked. Reduce duration or daily pages, or split it into two Planners, for example months 1–12 and 13–24.`}
+              </div>
+            ) : null}
 
             <div className="flex items-center gap-2 border-b px-6 py-3" role="group" aria-label="Progress">
               {[copy.step1, copy.step2, copy.step3].map((label, index) => (
@@ -651,7 +871,7 @@ export function PlannerStudioDialog({
                     <Label className="mb-3 block text-sm font-semibold">{copy.system}</Label>
                     <div className="grid grid-cols-2 gap-2.5">
                       {(["focus", "wellness", "academic", "creator"] as PlannerSystem[]).map((system) => (
-                        <OptionCard key={system} selected={normalized.system === system} title={copy[system]} onClick={() => update("system", system)} />
+                        <OptionCard key={system} selected={normalized.system === system} title={copy[system]} onClick={() => updateStructure({ system })} />
                       ))}
                     </div>
                   </section>
@@ -671,6 +891,7 @@ export function PlannerStudioDialog({
                       </select>
                     </div>
                   </div>
+                  <PlannerCalendarSettings value={normalized} onChange={setSpec} />
                 </div>
               )}
 
@@ -750,7 +971,7 @@ export function PlannerStudioDialog({
                           title: "Choose your planner theme",
                           description: "Each theme changes the real cover, grids, type, tabs and internal pages. Select one to preview it, then choose Use.",
                           createEyebrow: "Personal atelier",
-                          createTitle: "Create my theme",
+                          createTitle: "Create my style",
                           createDescription: "Start from a theme and customise every detail in the real PDF.",
                           createAction: "Start customising",
                           officialTheme: "Official theme",
@@ -767,7 +988,14 @@ export function PlannerStudioDialog({
                             <p className="text-[10px] font-black uppercase tracking-[0.17em] text-primary">{lang === "it" ? "Libreria personale" : "Personal library"}</p>
                             <h3 className="text-base font-black">{lang === "it" ? "I miei temi" : "My themes"}</h3>
                           </div>
-                          <span className="rounded-full bg-muted px-2 py-1 text-[10px] font-black text-muted-foreground">{myThemes.length}/24</span>
+                          <div className="flex flex-wrap justify-end gap-1.5">
+                            <span className="rounded-full bg-muted px-2 py-1 text-[10px] font-black text-muted-foreground">
+                              {lang === "it" ? "Temi" : "Themes"} {styles.cloudStyles.length}/{entitlements.limits.cloudThemes}
+                            </span>
+                            <span className="rounded-full bg-muted px-2 py-1 text-[10px] font-black text-muted-foreground">
+                              {lang === "it" ? "Pubblicati" : "Published"} {activePublications}/{entitlements.limits.activeCommunityPublications}
+                            </span>
+                          </div>
                         </div>
                         {myThemes.length ? (
                           <div className="grid gap-3 sm:grid-cols-2">
@@ -839,12 +1067,12 @@ export function PlannerStudioDialog({
                   <section>
                     <Label className="mb-3 block text-sm font-semibold">{copy.structure}</Label>
                     <div className="grid gap-2 sm:grid-cols-2">
-                      <ToggleRow checked={normalized.includeWeeks} onChange={(value) => update("includeWeeks", value)} label={copy.weeks} />
-                      <ToggleRow checked={normalized.includeDays} onChange={(value) => update("includeDays", value)} label={copy.days} testId="planner-include-days" />
-                      <ToggleRow checked={normalized.includeTrackers} onChange={(value) => update("includeTrackers", value)} label={copy.trackers} />
+                      <ToggleRow checked={legacyStructure.includeWeeks} onChange={(value) => updateStructure({ includeWeeks: value })} label={copy.weeks} />
+                      <ToggleRow checked={legacyStructure.includeDays} onChange={(value) => updateStructure({ includeDays: value })} label={copy.days} testId="planner-include-days" />
+                      <ToggleRow checked={legacyStructure.includeTrackers} onChange={(value) => updateStructure({ includeTrackers: value })} label={copy.trackers} />
                       <label className="flex min-h-11 items-center justify-between gap-3 rounded-xl border px-3.5 py-2">
                         <span className="text-[13px] font-medium">{copy.notes}</span>
-                        <Input type="number" min={0} max={100} value={normalized.notesPages} onChange={(event) => update("notesPages", Number(event.target.value))} className="h-8 w-20" />
+                        <Input type="number" min={0} max={100} value={legacyStructure.notesPages} onChange={(event) => updateStructure({ notesPages: Number(event.target.value) })} className="h-8 w-20" />
                       </label>
                       {normalized.profile === "digital" && <ToggleRow checked={normalized.hyperlinks} onChange={(value) => update("hyperlinks", value)} label={copy.links} />}
                       {normalized.profile === "digital" && <ToggleRow checked={normalized.bookmarks} onChange={(value) => update("bookmarks", value)} label={copy.bookmarks} />}
@@ -852,6 +1080,24 @@ export function PlannerStudioDialog({
                       {normalized.profile === "kdp" && <ToggleRow checked={normalized.bleed} onChange={(value) => update("bleed", value)} label={copy.bleed} />}
                     </div>
                   </section>
+                  <PlannerComposer
+                    value={composition}
+                    pages={map.pages}
+                    pageCount={map.pages.length}
+                    locale={normalized.locale}
+                    onChange={(next) => update("composition", next)}
+                    onOpenCatalog={() => setCatalogOpen((current) => !current)}
+                  />
+                  {catalogOpen && (
+                    <PlannerCatalogDrawer
+                      spec={normalized}
+                      renderPolicy={renderPolicy}
+                      entitlements={entitlements}
+                      locale={normalized.locale}
+                      onApply={applyCatalogItem}
+                      onUpgrade={requestUpgrade}
+                    />
+                  )}
                 </div>
               )}
 
@@ -886,6 +1132,25 @@ export function PlannerStudioDialog({
                       {warningText(warning.code)}
                     </div>
                   ))}
+                  <PlannerAiPanel
+                    spec={normalized}
+                    plan={entitlements.paidPlan}
+                    renderPolicy={renderPolicy}
+                    locale={normalized.locale}
+                    onApply={(next) => {
+                      setSpec(normalizePlannerSpec(next));
+                      setStep(1);
+                      toast.success(lang === "it" ? "Proposta AI applicata" : "AI proposal applied");
+                    }}
+                    onUpgrade={requestUpgrade}
+                  />
+                  <PlannerCommercePanel
+                    spec={normalized}
+                    plan={entitlements.paidPlan}
+                    renderPolicy={renderPolicy}
+                    locale={normalized.locale}
+                    onUpgrade={requestUpgrade}
+                  />
                   {generating && (
                     <div data-testid="planner-progress" className="rounded-2xl border bg-muted/30 p-4">
                       <div className="mb-2 flex items-center justify-between text-[13px] font-semibold"><span className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" />{copy.generating}</span><span>{progress}%</span></div>
@@ -903,7 +1168,7 @@ export function PlannerStudioDialog({
               ) : generating ? (
                 <Button variant="destructive" onClick={() => abortRef.current?.abort()}>{copy.cancel}</Button>
               ) : (
-                <Button data-testid="planner-generate" onClick={onGenerate} disabled={hasErrors} className="grad-magia text-white"><Download className="mr-2 size-4" />{copy.generate}</Button>
+                <Button data-testid="planner-generate" onClick={onGenerate} disabled={hasErrors} aria-describedby={exceedsPageLimit ? "planner-page-limit-alert" : undefined} className="grad-magia text-white"><Download className="mr-2 size-4" />{copy.generate}</Button>
               )}
             </div>
           </div>

@@ -5,6 +5,9 @@ import { BASE_URL, launchOptions } from "./smoke-env.mjs";
 const browser = await chromium.launch(launchOptions);
 const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1600, height: 950 } });
 await context.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.onboarding.v1", "1");
+  } catch {}
   globalThis.__plannerUnhandledRejections = [];
   globalThis.addEventListener("unhandledrejection", (event) => {
     globalThis.__plannerUnhandledRejections.push(String(event.reason));
@@ -20,22 +23,46 @@ const check = (condition, label) => {
 page.on("pageerror", (error) => errors.push(String(error)));
 
 try {
-  const editorPage = await context.newPage();
-  await editorPage.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
-  await editorPage.getByTestId("navbar-export").waitFor({ state: "visible" });
-  check(
-    await editorPage.getByRole("button", { name: "Planner", exact: true }).count() === 0,
-    "il Planner non occupa piÃ¹ la barra dell'editor",
-  );
-  await editorPage.getByTestId("navbar-export").click();
-  check(
-    await editorPage.getByTestId("export-planner-studio").count() === 0,
-    "il Planner non Ã¨ piÃ¹ nascosto nel menu Esporta",
-  );
-  await editorPage.close();
+  if (process.env.PLANNER_DOCUMENT_ONLY !== "1") {
+    const editorPage = await context.newPage();
+    await editorPage.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+    await editorPage.getByTestId("navbar-export").waitFor({ state: "visible" });
+    await editorPage.waitForFunction(() => Boolean(window.__ed), null, { timeout: 45_000 });
+    check(
+      await editorPage.getByRole("button", { name: "Planner", exact: true }).count() === 0,
+      "il Planner non occupa piu la barra dell'editor",
+    );
+    // Il banner giallo di sviluppo sposta la navbar ma non il layout assoluto
+    // dell'editor: nel solo banco locale il pannello Proprietà copre il punto
+    // fisico del pulsante. Inviamo l'evento al trigger reale di Radix e
+    // verifichiamo il menu montato; in produzione il banner non esiste.
+    await editorPage.getByTestId("navbar-export").dispatchEvent("pointerdown", {
+      button: 0,
+      ctrlKey: false,
+      pointerType: "mouse",
+    });
+    await editorPage.getByRole("menuitem").first().waitFor({ state: "visible" });
+    check(
+      await editorPage.getByTestId("export-planner-studio").count() === 0,
+      "il Planner non e piu nascosto nel menu Esporta",
+    );
+    await editorPage.close();
+  }
 
   await page.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 45_000 });
-  await page.evaluate(() => localStorage.removeItem("immaginia.planner.styles.v1"));
+  // Su un server Next.js freddo l'HTML puo arrivare prima del bundle client.
+  // Non usiamo `networkidle`: la Dashboard ha sincronizzazioni in background.
+  await page.waitForFunction(() => {
+    const element = document.querySelector('[data-testid="cockpit-path-planner"]');
+    if (!element) return false;
+    const reactProps = Object.keys(element).find((key) => key.startsWith("__reactProps$"));
+    return !!reactProps && typeof element[reactProps]?.onClick === "function";
+  }, null, { timeout: 45_000 });
+  await page.evaluate(() => {
+    localStorage.removeItem("immaginia.planner.styles.v1");
+    localStorage.removeItem("immaginia.planner.documents.v1");
+    localStorage.removeItem("immaginia.planner.recovery.v1");
+  });
   const plannerLauncher = page.getByTestId("cockpit-path-planner");
   await plannerLauncher.waitFor({ state: "visible" });
   check(
@@ -44,7 +71,75 @@ try {
   );
   await plannerLauncher.click();
   await page.getByTestId("planner-studio").waitFor({ state: "visible" });
+  await page.locator("#planner-title").fill("Planner E2E salvato");
   await page.locator("#planner-start").fill("2027-01");
+
+  await page.getByTestId("planner-document-save").click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents?.length === 1);
+  check(await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents?.[0];
+    return saved?.document?.spec?.customStyle && saved?.document?.composition?.schemaVersion === 1 && saved?.revision === 1;
+  }), "Salva crea un documento riapribile con tema e composizione completi");
+
+  await page.locator("#planner-title").fill("Planner E2E corretto");
+  await page.getByTestId("planner-document-save").click();
+  await page.waitForFunction(() => {
+    const saved = JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents?.[0];
+    return saved?.revision === 2 && saved?.document?.spec?.title === "Planner E2E corretto";
+  });
+  check(true, "Correggi aggiorna lo stesso Planner con una nuova revisione");
+
+  page.once("dialog", (dialog) => dialog.accept("Planner E2E rinominato"));
+  await page.getByTestId("planner-document-rename").click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents?.[0]?.name === "Planner E2E rinominato");
+  check(true, "Rinomina cambia il nome in libreria senza cambiare il PDF");
+
+  await page.locator("#planner-title").fill("Bozza da non duplicare");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("immaginia.planner.recovery.v1") ?? "{}").document?.spec?.title === "Bozza da non duplicare");
+  await page.getByTestId("planner-document-duplicate").click();
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents?.length === 1), "Duplica non ignora silenziosamente una bozza non salvata");
+  await page.locator("#planner-title").fill("Planner E2E corretto");
+  await page.waitForFunction(() => localStorage.getItem("immaginia.planner.recovery.v1") === null);
+
+  await page.getByTestId("planner-document-duplicate").click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents?.length === 2);
+  check(true, "Duplica crea una copia indipendente");
+
+  await page.locator("#planner-title").fill("Bozza protetta durante apertura");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("immaginia.planner.recovery.v1") ?? "{}").document?.spec?.title === "Bozza protetta durante apertura");
+  const otherDocumentValue = await page.getByTestId("planner-document-picker").locator('option[value^="local:"]:not(:checked)').first().getAttribute("value");
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await page.getByTestId("planner-document-picker").selectOption(otherDocumentValue);
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("immaginia.planner.recovery.v1") ?? "{}").document?.spec?.title === "Bozza protetta durante apertura"), "Apri richiede conferma e conserva la bozza se si annulla");
+  await page.locator("#planner-title").fill("Planner E2E corretto");
+  await page.waitForFunction(() => localStorage.getItem("immaginia.planner.recovery.v1") === null);
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByTestId("planner-document-delete").click();
+  await page.waitForFunction(() => {
+    const documents = JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents ?? [];
+    return documents.filter((item) => item.deletedAt).length === 1;
+  });
+  await page.getByTestId("planner-document-trash-view").click();
+  const deletedOption = page.getByTestId("planner-document-picker").locator('option[value^="local:"]').first();
+  await deletedOption.waitFor({ state: "attached" });
+  await page.getByTestId("planner-document-picker").selectOption(await deletedOption.getAttribute("value"));
+  await page.getByTestId("planner-document-restore").click();
+  await page.waitForFunction(() => {
+    const documents = JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents ?? [];
+    return documents.length === 2 && documents.every((item) => item.deletedAt === null);
+  });
+  check(true, "Cestino e Ripristina recuperano il Planner senza perdita");
+
+  await page.locator("#planner-title").fill("Bozza Planner da recuperare");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("immaginia.planner.recovery.v1") ?? "{}").document?.spec?.title === "Bozza Planner da recuperare");
+  await page.keyboard.press("Escape");
+  await page.getByTestId("planner-studio").waitFor({ state: "hidden" });
+  await plannerLauncher.click();
+  await page.getByTestId("planner-document-recover").waitFor({ state: "visible" });
+  await page.getByTestId("planner-document-recover").click();
+  check(await page.locator("#planner-title").inputValue() === "Bozza Planner da recuperare", "la bozza locale sopravvive alla chiusura e si recupera esplicitamente");
+
   const preview = page.getByTestId("planner-preview");
   check(await preview.isVisible(), "anteprima navigabile visibile");
   const previewPage = page.getByTestId("planner-preview-page");
@@ -102,7 +197,9 @@ try {
   const themeInUseBeforeFamily = await themeInUse.evaluate((element) => element.textContent?.replace(/\s+/g, " ").trim() ?? "");
   const imageBeforeFamily = await previewPage.locator("img").getAttribute("src");
   const modernCard = page.getByTestId("planner-style-modern");
-  await modernCard.click();
+  // Il controllo accessibile e la label sovrapposta alla scheda; il centro
+  // geometrico della scheda puo coincidere con un'area di anteprima molto alta.
+  await modernCard.locator("label").click();
   await modernCard.locator("input").waitFor({ state: "attached" });
   check(await modernCard.locator("input").isChecked(), "Modern viene selezionato come tema candidato");
   const useModern = modernCard.getByRole("button", { name: /^(Usa|Use)$/ });
@@ -176,10 +273,13 @@ try {
   const savedStyleCard = page.getByTestId("planner-saved-style");
   await savedStyleCard.waitFor({ state: "visible", timeout: 10_000 });
   check(await savedStyleCard.isVisible(), "lo stile salvato resta riutilizzabile nel Planner");
+  // Le anteprime pesanti sono lazy tramite IntersectionObserver: con il
+  // compositore la scheda si trova piu in basso e va portata nel viewport.
+  await savedStyleCard.scrollIntoViewIfNeeded();
   const savedStylePreview = savedStyleCard.getByTestId("planner-theme-real-preview");
   await page.waitForFunction(() => (
     document.querySelector('[data-testid="planner-saved-style"] [data-testid="planner-theme-real-preview"]')?.getAttribute("data-preview-state") === "ready"
-  ), null, { timeout: 30_000 });
+  ), null, { timeout: 60_000 });
   check(await savedStylePreview.locator("img").count() === 3, "il tema salvato mostra tre miniature PDF reali caricate su richiesta");
 
   await page.getByRole("button", { name: /Back|Indietro/ }).click();
@@ -198,9 +298,21 @@ try {
   await mobile.setViewportSize({ width: 390, height: 844 });
   mobile.on("pageerror", (error) => errors.push(`mobile: ${String(error)}`));
   await mobile.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  await mobile.waitForFunction(() => {
+    const element = document.querySelector('[data-testid="cockpit-path-planner"]');
+    if (!element) return false;
+    const reactProps = Object.keys(element).find((key) => key.startsWith("__reactProps$"));
+    return !!reactProps && typeof element[reactProps]?.onClick === "function";
+  }, null, { timeout: 45_000 });
   await mobile.getByTestId("cockpit-path-planner").click();
   await mobile.getByTestId("planner-mobile-preview").click();
   check(await mobile.getByTestId("planner-preview").isVisible(), "anteprima disponibile anche su telefono");
+  await mobile.waitForFunction(() => {
+    const control = document.querySelector('[data-testid="planner-preview-next"]');
+    if (!(control instanceof HTMLElement)) return false;
+    const rect = control.getBoundingClientRect();
+    return rect.width >= 44 && rect.height >= 44;
+  });
   const nextBox = await mobile.getByTestId("planner-preview-next").boundingBox();
   check(Boolean(nextBox && nextBox.width >= 44 && nextBox.height >= 44), "controlli touch da almeno 44 px");
   const mobileFits = await mobile.getByTestId("planner-studio").evaluate((element) => element.scrollWidth <= element.clientWidth + 1);

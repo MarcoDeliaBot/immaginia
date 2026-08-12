@@ -65,7 +65,7 @@ const DEFAULT_COPY: PlannerStyleGalleryCopy = {
   previewLoading: "Creo l’anteprima reale…",
   previewUnavailable: "Anteprima in preparazione",
   createEyebrow: "Atelier personale",
-  createTitle: "Crea il mio tema",
+  createTitle: "Crea il mio stile",
   createDescription: "Parti dal tema che ami e trasformalo con la tua palette, i tuoi caratteri e i tuoi dettagli.",
   createAction: "Inizia a personalizzare",
   basedOn: "Basato su",

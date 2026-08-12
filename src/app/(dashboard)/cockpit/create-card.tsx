@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import type { PlannerAttribution } from "@/features/planner/planner-render-policy";
+import type { PlannerEntitlements } from "@/features/planner/planner-entitlements";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { enCockpit } from "@/lib/i18n/en-cockpit";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
@@ -97,7 +97,7 @@ interface CreateCardProps {
    * introdurre altrove.
    */
   onPickSocial?: () => void;
-  plannerAttribution: PlannerAttribution;
+  plannerEntitlements: PlannerEntitlements;
 }
 
 /** Il formato che apre il menu delle reti invece di creare direttamente. */
@@ -127,7 +127,7 @@ export const CreateCard = ({
   onCreateBlank,
   creating,
   onPickSocial,
-  plannerAttribution,
+  plannerEntitlements,
 }: CreateCardProps) => {
   const { t } = useI18n();
   const router = useRouter();
@@ -209,7 +209,9 @@ export const CreateCard = ({
         <button
           type="button"
           data-testid="cockpit-path-planner"
-          data-planner-attribution={plannerAttribution}
+          data-planner-attribution={plannerEntitlements.attribution}
+          data-planner-access-plan={plannerEntitlements.accessPlan}
+          data-planner-paid-plan={plannerEntitlements.paidPlan}
           aria-haspopup="dialog"
           onClick={() => setPlannerOpen(true)}
           className="group flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-emerald-200 bg-[linear-gradient(145deg,#ffffff_0%,#f0fdf7_100%)] p-4 text-left transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_12px_30px_rgba(16,185,129,.12)] motion-reduce:transform-none"
@@ -283,7 +285,7 @@ export const CreateCard = ({
         <PlannerStudioDialog
           open={plannerOpen}
           onOpenChange={setPlannerOpen}
-          attribution={plannerAttribution}
+          entitlements={plannerEntitlements}
         />
       ) : null}
     </section>

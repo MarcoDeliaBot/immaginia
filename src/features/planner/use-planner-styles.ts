@@ -53,7 +53,7 @@ export interface PlannerStyleActionResult {
   error?: PlannerStyleApiError["code"] | PlannerStyleLibraryErrorCode;
 }
 
-export function usePlannerStyles(enabled = true) {
+export function usePlannerStyles(enabled = true, localLimit = 24) {
   const [library, setLibrary] = useState<PlannerStyleLibraryV1>(emptyPlannerStyleLibrary);
   const [cloudStyles, setCloudStyles] = useState<PlannerCloudStyle[]>([]);
   const [community, setCommunity] = useState<PlannerStylePublication[]>([]);
@@ -140,9 +140,13 @@ export function usePlannerStyles(enabled = true) {
 
   const createLocal = useCallback((draft: PlannerCustomStyle) => {
     const current = libraryRef.current;
+    if (current.styles.length >= localLimit) {
+      setError("limit-reached");
+      return { ok: false as const, error: "limit-reached" as const };
+    }
     const id = current.styles.some((style) => style.id === draft.id) ? newId() : draft.id;
     return commitLocal(createPlannerStyle(current, { ...draft, id }, Date.now(), { expectedLibraryRevision: current.revision }), current.revision);
-  }, [commitLocal]);
+  }, [commitLocal, localLimit]);
 
   const updateLocal = useCallback((draft: PlannerCustomStyle) => {
     const current = libraryRef.current;
@@ -154,13 +158,17 @@ export function usePlannerStyles(enabled = true) {
 
   const duplicateLocal = useCallback((style: PlannerCustomStyle) => {
     const current = libraryRef.current;
+    if (current.styles.length >= localLimit) {
+      setError("limit-reached");
+      return { ok: false as const, error: "limit-reached" as const };
+    }
     return commitLocal(duplicatePlannerStyle(current, style.id, newId(), `${style.name} copia`, Date.now(), {
       expectedLibraryRevision: current.revision,
       expectedStyleRevision: current.styles.find((item) => item.id === style.id)?.revision,
       resolveBuiltIn: () => style,
       isBuiltInId: (id) => id === style.id && !current.styles.some((item) => item.id === id),
     }), current.revision);
-  }, [commitLocal]);
+  }, [commitLocal, localLimit]);
 
   const removeLocal = useCallback((id: string) => {
     const current = libraryRef.current;

@@ -841,6 +841,93 @@ export const plannerStylePublicationCopies = pgTable(
   }),
 );
 
+// Documenti Planner completi. Il JSON versionato contiene specifica, snapshot
+// grafico e composizione; le colonne leggere alimentano la libreria senza
+// scaricare l'intero documento per ogni scheda della Dashboard.
+export const plannerDocuments = pgTable(
+  "planner_document",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    revision: integer("revision").notNull().default(1),
+    schemaVersion: integer("schemaVersion").notNull().default(1),
+    document: text("document").notNull(),
+    documentHash: text("documentHash").notNull(),
+    pageCount: integer("pageCount").notNull(),
+    profile: text("profile").notNull(),
+    format: text("format").notNull(),
+    family: text("family").notNull(),
+    thumbnailUrl: text("thumbnailUrl"),
+    sourceCatalogId: text("sourceCatalogId"),
+    sourceCatalogVersion: integer("sourceCatalogVersion"),
+    deletedAt: timestamp("deletedAt", { mode: "date" }),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => ({
+    userDeletedUpdatedIdx: index("planner_document_user_deleted_updated_idx").on(
+      table.userId,
+      table.deletedAt,
+      table.updatedAt,
+    ),
+  }),
+);
+
+// Pagina viva del Planner: lo slug resta stabile mentre ogni modifica crea una
+// fotografia separata. Il riferimento usa il documento Planner canonico: non
+// esiste una seconda ownership nascosta nei progetti dell'editor.
+export const plannerLivePages = pgTable(
+  "planner_live_page",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    ownerId: text("ownerId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    plannerDocumentId: text("plannerDocumentId")
+      .notNull()
+      .references(() => plannerDocuments.id, { onDelete: "cascade" }),
+    slug: text("slug").notNull(),
+    status: text("status").notNull().default("active"),
+    currentRevision: integer("currentRevision").notNull().default(1),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+    retiredAt: timestamp("retiredAt", { mode: "date" }),
+  },
+  (table) => ({
+    slugUnique: uniqueIndex("planner_live_page_slug_idx").on(table.slug),
+    documentUnique: uniqueIndex("planner_live_page_document_idx").on(table.plannerDocumentId),
+    ownerUpdatedIdx: index("planner_live_page_owner_updated_idx").on(table.ownerId, table.updatedAt),
+  }),
+);
+
+export const plannerLiveRevisions = pgTable(
+  "planner_live_revision",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    livePageId: text("livePageId")
+      .notNull()
+      .references(() => plannerLivePages.id, { onDelete: "cascade" }),
+    revision: integer("revision").notNull(),
+    snapshot: text("snapshot").notNull(),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => ({
+    pageRevisionUnique: uniqueIndex("planner_live_revision_page_idx").on(
+      table.livePageId,
+      table.revision,
+    ),
+  }),
+);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // IL REGISTRO DEI PIANI ASSEGNATI A MANO (3/8, v38)
 //

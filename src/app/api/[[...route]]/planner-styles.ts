@@ -8,9 +8,15 @@ import { bodyLimit } from "hono/body-limit";
 import { db } from "@/db/drizzle";
 import { getDbTx } from "@/db/drizzle-tx";
 import { plannerStylePublications, plannerStyles, users } from "@/db/schema";
+import {
+  PLANNER_LIMITS_BY_PAID_PLAN,
+  type PlannerEntitlements,
+} from "@/features/planner/planner-entitlements";
+import { plannerStylePayloadAccessDecision } from "@/features/planner/planner-catalog";
+import type { Piano } from "@/features/subscriptions/piani";
+import { plannerEntitlementsForUser } from "@/lib/server/planner-entitlements";
 import { rowsOf } from "@/lib/server/sql-rows";
 import {
-  PLANNER_STYLE_CLOUD_LIMIT,
   PLANNER_STYLE_CLOUD_MAX_BYTES,
   PLANNER_STYLE_PUBLIC_DESCRIPTION_MAX,
   PLANNER_STYLE_PUBLIC_TITLE_MAX,
@@ -29,7 +35,49 @@ import type { PlannerCustomStyle } from "@/features/planner/planner-style";
 type StyleRow = typeof plannerStyles.$inferSelect;
 type PublicationRow = typeof plannerStylePublications.$inferSelect;
 
-class PlannerStyleLimitError extends Error {}
+class PlannerResourceLimitError extends Error {
+  constructor(
+    public readonly resource: "cloud-themes" | "community-publications",
+    public readonly limit: number,
+  ) {
+    super("planner-resource-limit");
+  }
+}
+
+class PlannerPremiumAccessError extends Error {
+  constructor(public readonly requiredPlan: Exclude<Piano, "gratis">) {
+    super("planner-premium-required");
+  }
+}
+
+const PLANNER_STYLE_CLOUD_MAX_ITEMS =
+  PLANNER_LIMITS_BY_PAID_PLAN.ultra.cloudThemes;
+
+const assertPlannerStyleAccess = (
+  entitlements: PlannerEntitlements,
+  input: unknown,
+) => {
+  const access = plannerStylePayloadAccessDecision(entitlements, input);
+  if (!access.allowed && access.upgradeTo) {
+    throw new PlannerPremiumAccessError(access.upgradeTo);
+  }
+};
+
+const entitlementFailure = (c: Context, error: unknown) => {
+  if (error instanceof PlannerResourceLimitError) {
+    return c.json(
+      { error: "limit-reached", resource: error.resource, limit: error.limit },
+      409,
+    );
+  }
+  if (error instanceof PlannerPremiumAccessError) {
+    return c.json(
+      { error: "premium-required", requiredPlan: error.requiredPlan },
+      403,
+    );
+  }
+  return null;
+};
 
 const me = (c: { get: (key: "authUser") => { token?: { id?: string } } }) =>
   c.get("authUser").token?.id ?? null;
@@ -87,6 +135,7 @@ const copyBody = z.object({ name: z.string().max(48).optional() });
 const insertPrivate = async (
   userId: string,
   candidates: { id: string; style: PlannerCustomStyle; json: string; sourcePublicationId?: string | null }[],
+  entitlements: PlannerEntitlements,
 ) => {
   const connection = await getDbTx();
   return connection.transaction(async (tx) => {
@@ -94,8 +143,11 @@ const insertPrivate = async (
     const total = Number(rowsOf<{ total: number }>(await tx.execute(sql`
       SELECT count(*)::integer AS total FROM "planner_style" WHERE "userId" = ${userId}
     `))[0]?.total ?? 0);
-    if (total + candidates.length > PLANNER_STYLE_CLOUD_LIMIT) {
-      throw new PlannerStyleLimitError();
+    if (total + candidates.length > entitlements.limits.cloudThemes) {
+      throw new PlannerResourceLimitError(
+        "cloud-themes",
+        entitlements.limits.cloudThemes,
+      );
     }
 
     const created: StyleRow[] = [];
@@ -204,14 +256,13 @@ const app = new Hono()
       if (!userId) return c.json({ error: "Unauthorized" }, 401);
       const publicationId = c.req.param("publicationId");
       try {
+        const entitlements = await plannerEntitlementsForUser(
+          userId,
+          c.get("authUser").token?.email,
+        );
         const connection = await getDbTx();
         const created = await connection.transaction(async (tx) => {
           await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`planner-style:${userId}`}))`);
-          const total = Number(rowsOf<{ total: number }>(await tx.execute(sql`
-            SELECT count(*)::integer AS total FROM "planner_style" WHERE "userId" = ${userId}
-          `))[0]?.total ?? 0);
-          if (total >= PLANNER_STYLE_CLOUD_LIMIT) throw new PlannerStyleLimitError();
-
           const publication = rowsOf<PublicationRow>(await tx.execute(sql`
             SELECT * FROM "planner_style_publication"
              WHERE "id" = ${publicationId} AND "withdrawnAt" IS NULL
@@ -219,6 +270,16 @@ const app = new Hono()
           `))[0];
           if (!publication) return null;
           const snapshot = decodeStyle(publication.style);
+          assertPlannerStyleAccess(entitlements, snapshot);
+          const total = Number(rowsOf<{ total: number }>(await tx.execute(sql`
+            SELECT count(*)::integer AS total FROM "planner_style" WHERE "userId" = ${userId}
+          `))[0]?.total ?? 0);
+          if (total >= entitlements.limits.cloudThemes) {
+            throw new PlannerResourceLimitError(
+              "cloud-themes",
+              entitlements.limits.cloudThemes,
+            );
+          }
           const now = Date.now();
           const id = crypto.randomUUID();
           const requestedName = c.req.valid("json").name;
@@ -259,7 +320,8 @@ const app = new Hono()
         if (!created) return c.json({ error: "not-found" }, 404);
         return c.json({ data: privateResponse(created) }, 201);
       } catch (error) {
-        if (error instanceof PlannerStyleLimitError) return c.json({ error: "limit-reached" }, 409);
+        const entitlement = entitlementFailure(c, error);
+        if (entitlement) return entitlement;
         if (error instanceof Error && (error.message === "invalid-name" || error.message === "invalid-style" || error.message === "too-large")) {
           return c.json({ error: error.message }, 400);
         }
@@ -271,6 +333,10 @@ const app = new Hono()
     const userId = me(c);
     if (!userId) return c.json({ error: "Unauthorized" }, 401);
     try {
+      const entitlements = await plannerEntitlementsForUser(
+        userId,
+        c.get("authUser").token?.email,
+      );
       const rows = await db
         .select({ style: plannerStyles, publication: plannerStylePublications })
         .from(plannerStyles)
@@ -280,10 +346,10 @@ const app = new Hono()
         )
         .where(eq(plannerStyles.userId, userId))
         .orderBy(desc(plannerStyles.updatedAt))
-        .limit(PLANNER_STYLE_CLOUD_LIMIT);
+        .limit(PLANNER_STYLE_CLOUD_MAX_ITEMS);
       return c.json({
         data: rows.map((row) => privateResponse(row.style, row.publication)),
-        limit: PLANNER_STYLE_CLOUD_LIMIT,
+        limit: entitlements.limits.cloudThemes,
       });
     } catch {
       return unavailable(c);
@@ -292,9 +358,21 @@ const app = new Hono()
   .post("/", verifyAuth(), zValidator("json", styleBody), async (c) => {
     const userId = me(c);
     if (!userId) return c.json({ error: "Unauthorized" }, 401);
+    const input = c.req.valid("json").style;
+    const entitlements = await plannerEntitlementsForUser(
+      userId,
+      c.get("authUser").token?.email,
+    );
+    try {
+      assertPlannerStyleAccess(entitlements, input);
+    } catch (error) {
+      const entitlement = entitlementFailure(c, error);
+      if (entitlement) return entitlement;
+      throw error;
+    }
     const now = Date.now();
     const id = crypto.randomUUID();
-    const parsed = parsePlannerStyleCloudInput(c.req.valid("json").style, {
+    const parsed = parsePlannerStyleCloudInput(input, {
       id,
       revision: 1,
       createdAt: now,
@@ -302,22 +380,35 @@ const app = new Hono()
     });
     if (!parsed.ok) return c.json({ error: parsed.error }, 400);
     try {
-      const rows = await insertPrivate(userId, [{ id, ...parsed }]);
+      assertPlannerStyleAccess(entitlements, parsed.style);
+      const rows = await insertPrivate(userId, [{ id, ...parsed }], entitlements);
       return c.json({ data: privateResponse(rows[0]) }, 201);
     } catch (error) {
-      if (error instanceof PlannerStyleLimitError) return c.json({ error: "limit-reached" }, 409);
+      const entitlement = entitlementFailure(c, error);
+      if (entitlement) return entitlement;
       return unavailable(c);
     }
   })
   .post(
     "/import",
     verifyAuth(),
-    zValidator("json", z.object({ styles: z.array(z.unknown()).min(1).max(PLANNER_STYLE_CLOUD_LIMIT) })),
+    zValidator("json", z.object({ styles: z.array(z.unknown()).min(1).max(PLANNER_STYLE_CLOUD_MAX_ITEMS) })),
     async (c) => {
       const userId = me(c);
       if (!userId) return c.json({ error: "Unauthorized" }, 401);
+      const entitlements = await plannerEntitlementsForUser(
+        userId,
+        c.get("authUser").token?.email,
+      );
       const now = Date.now();
       const inputs = c.req.valid("json").styles;
+      try {
+        for (const input of inputs) assertPlannerStyleAccess(entitlements, input);
+      } catch (error) {
+        const entitlement = entitlementFailure(c, error);
+        if (entitlement) return entitlement;
+        throw error;
+      }
       const payloadBytes = plannerStyleCloudPayloadBytes(inputs);
       if (payloadBytes === null) return c.json({ error: "invalid-style" }, 400);
       if (payloadBytes > PLANNER_STYLE_CLOUD_MAX_BYTES) {
@@ -338,11 +429,13 @@ const app = new Hono()
       try {
         const rows = await insertPrivate(userId, candidates.map(({ id, parsed }) => {
           if (!parsed.ok) throw new Error(parsed.error);
+          assertPlannerStyleAccess(entitlements, parsed.style);
           return { id, ...parsed };
-        }));
+        }), entitlements);
         return c.json({ data: rows.map((row) => privateResponse(row)), imported: rows.length }, 201);
       } catch (error) {
-        if (error instanceof PlannerStyleLimitError) return c.json({ error: "limit-reached" }, 409);
+        const entitlement = entitlementFailure(c, error);
+        if (entitlement) return entitlement;
         return unavailable(c);
       }
     },
@@ -365,8 +458,14 @@ const app = new Hono()
     const id = c.req.param("id");
     const { style: input, expectedRevision } = c.req.valid("json");
     try {
+      const entitlements = await plannerEntitlementsForUser(
+        userId,
+        c.get("authUser").token?.email,
+      );
+      assertPlannerStyleAccess(entitlements, input);
       const current = await currentStyle(userId, id);
       if (!current) return c.json({ error: "not-found" }, 404);
+      assertPlannerStyleAccess(entitlements, decodeStyle(current.style));
       if (current.revision !== expectedRevision) {
         return c.json({ error: "revision-conflict", data: privateResponse(current) }, 409);
       }
@@ -398,7 +497,9 @@ const app = new Hono()
           : c.json({ error: "not-found" }, 404);
       }
       return c.json({ data: privateResponse(updated, await currentPublication(userId, id)) });
-    } catch {
+    } catch (error) {
+      const entitlement = entitlementFailure(c, error);
+      if (entitlement) return entitlement;
       return unavailable(c);
     }
   })
@@ -464,8 +565,13 @@ const app = new Hono()
     const styleId = c.req.param("id");
     const body = c.req.valid("json");
     try {
+      const entitlements = await plannerEntitlementsForUser(
+        userId,
+        c.get("authUser").token?.email,
+      );
       const connection = await getDbTx();
       const outcome = await connection.transaction(async (tx) => {
+        await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${`planner-style-publication:${userId}`}))`);
         // Stesso lock usato dal delete: o lo snapshot viene scritto per intero,
         // oppure la cancellazione vince e questa richiesta vede not-found.
         const style = rowsOf<StyleRow>(await tx.execute(sql`
@@ -478,6 +584,7 @@ const app = new Hono()
           return { kind: "revision-conflict", style } as const;
         }
         const snapshot = decodeStyle(style.style);
+        assertPlannerStyleAccess(entitlements, snapshot);
         const title = cleanPlannerPublicationTitle(body.title ?? style.name);
         if (!title) return { kind: "invalid-name" } as const;
         const description = cleanPlannerPublicationDescription(body.description);
@@ -487,6 +594,19 @@ const app = new Hono()
            FOR UPDATE
         `))[0];
         const now = new Date();
+        if (!existing || existing.withdrawnAt) {
+          const active = Number(rowsOf<{ total: number }>(await tx.execute(sql`
+            SELECT count(*)::integer AS total
+              FROM "planner_style_publication"
+             WHERE "authorId" = ${userId} AND "withdrawnAt" IS NULL
+          `))[0]?.total ?? 0);
+          if (active >= entitlements.limits.activeCommunityPublications) {
+            return {
+              kind: "limit-reached",
+              limit: entitlements.limits.activeCommunityPublications,
+            } as const;
+          }
+        }
         if (existing) {
           const updated = rowsOf<PublicationRow>(await tx.execute(sql`
             UPDATE "planner_style_publication"
@@ -520,6 +640,12 @@ const app = new Hono()
       });
       if (outcome.kind === "not-found") return c.json({ error: "not-found" }, 404);
       if (outcome.kind === "invalid-name") return c.json({ error: "invalid-name" }, 400);
+      if (outcome.kind === "limit-reached") {
+        return c.json(
+          { error: "limit-reached", resource: "community-publications", limit: outcome.limit },
+          409,
+        );
+      }
       if (outcome.kind === "revision-conflict") {
         return c.json({ error: "revision-conflict", data: privateResponse(outcome.style) }, 409);
       }
@@ -530,7 +656,9 @@ const app = new Hono()
         { data: publicResponse(outcome.publication) },
         outcome.kind === "created" ? 201 : 200,
       );
-    } catch {
+    } catch (error) {
+      const entitlement = entitlementFailure(c, error);
+      if (entitlement) return entitlement;
       return unavailable(c);
     }
   })

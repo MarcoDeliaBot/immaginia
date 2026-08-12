@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { buildPlannerPdf, buildPlannerPreviewPdf } from "../src/features/planner/planner-pdf";
+import { createLegacyPlannerComposition } from "../src/features/planner/planner-composition";
 import {
   PLANNER_FREE_POLICY,
   PLANNER_PAID_POLICY,
@@ -10,10 +12,34 @@ import {
 import {
   buildPlannerPageMap,
   defaultPlannerSpec,
+  getPlannerDurationCounts,
   getPlannerFormat,
   normalizePlannerSpec,
   validatePlannerSpec,
 } from "../src/features/planner/planner-spec";
+
+test("planner: 24 mesi giornalieri avvisano subito prima di salvare o generare", () => {
+  const spec = {
+    ...defaultPlannerSpec("it-IT"),
+    startMonth: "2027-01",
+    durationMonths: 24,
+    includeDays: true,
+  };
+  assert.equal(buildPlannerPageMap(spec).pages.length, 898);
+  assert.equal(validatePlannerSpec(spec).find((warning) => warning.code === "too-many-pages")?.level, "error");
+  const dialog = new URL("../src/features/planner/planner-studio-dialog.tsx", import.meta.url);
+  const toolbar = new URL("../src/features/planner/planner-document-toolbar.tsx", import.meta.url);
+  assert.match(readFileSync(dialog, "utf8"), /planner-page-limit-alert/);
+  assert.match(readFileSync(toolbar, "utf8"), /saveBlocked/);
+});
+
+test("planner: la copertina usa conteggi reali anche su intervalli bisestili", () => {
+  assert.deepEqual(getPlannerDurationCounts({ startMonth: "2028-01", durationMonths: 24, weekStartsOn: 1 }), {
+    months: 24,
+    weeks: 106,
+    days: 731,
+  });
+});
 
 test("planner: la mappa compatta crea destinazioni profonde senza materializzare tele", () => {
   const spec = {
@@ -111,7 +137,7 @@ const plannerPageTexts = async (buffer: ArrayBuffer, pages: number[]) => {
   const standardFontDataUrl = fileURLToPath(new URL(
     "../node_modules/pdfjs-dist/standard_fonts/",
     import.meta.url,
-  ));
+  )).replaceAll("\\", "/").replace(/\/?$/, "/");
   const document = await pdfjs.getDocument({
     data: new Uint8Array(buffer),
     standardFontDataUrl,
@@ -129,8 +155,19 @@ const plannerPageTexts = async (buffer: ArrayBuffer, pages: number[]) => {
   }
 };
 
-test("planner: solo Gratis firma prima e ultima pagina, anche nell'anteprima reale", async () => {
+test("planner: la copertina non ripete l'anno quando e gia nel titolo", async () => {
   const spec = normalizePlannerSpec({
+    ...defaultPlannerSpec("it-IT"),
+    title: "Planner 2027",
+    startMonth: "2027-01",
+  });
+  const preview = await buildPlannerPreviewPdf(spec, "cover");
+  const [coverText] = await plannerPageTexts(preview.buffer, [1]);
+  assert.equal(coverText.match(/\b2027\b/g)?.length, 1);
+});
+
+test("planner: solo Gratis firma prima e ultima pagina, anche nell'anteprima reale", async () => {
+  const baseSpec = normalizePlannerSpec({
     ...defaultPlannerSpec("it-IT"),
     title: "Firma Planner",
     startMonth: "2027-01",
@@ -139,7 +176,21 @@ test("planner: solo Gratis firma prima e ultima pagina, anche nell'anteprima rea
     includeTrackers: false,
     notesPages: 1,
   });
+  const baseMap = buildPlannerPageMap(baseSpec);
+  const pageOrder = baseMap.pages.map((page) => page.id);
+  const formerLast = pageOrder.pop();
+  assert.ok(formerLast);
+  pageOrder.unshift(formerLast);
+  const composition = createLegacyPlannerComposition({
+    system: baseSpec.system,
+    includeWeeks: baseSpec.includeWeeks,
+    includeDays: baseSpec.includeDays,
+    includeTrackers: baseSpec.includeTrackers,
+    notesPages: baseSpec.notesPages,
+  });
+  const spec = normalizePlannerSpec({ ...baseSpec, composition: { ...composition, pageOrder } });
   const map = buildPlannerPageMap(spec);
+  assert.equal(map.pages[0]?.id, formerLast, "la firma segue la posizione fisica, non il tipo di pagina");
   const lastPage = map.pages.at(-1);
   assert.ok(lastPage);
 
@@ -174,4 +225,30 @@ test("planner: solo Gratis firma prima e ultima pagina, anche nell'anteprima rea
   const [previewText] = await plannerPageTexts(preview.buffer, [1]);
   assert.match(previewText, /Made with Immaginia/);
   assert.equal(preview.pageNumber, map.pages.length);
+});
+
+test("planner: le note legacy hanno un solo titolo localizzato in anteprima ed export", async () => {
+  for (const [locale, expected] of [["it-IT", "Note"], ["en-GB", "Notes"]] as const) {
+    const spec = normalizePlannerSpec({
+      ...defaultPlannerSpec(locale),
+      startMonth: "2027-01",
+      includeWeeks: false,
+      includeDays: false,
+      includeTrackers: false,
+      notesPages: 1,
+    });
+    const map = buildPlannerPageMap(spec);
+    const notesPage = map.pages.at(-1);
+    assert.equal(notesPage?.kind, "notes");
+
+    const full = await buildPlannerPdf(spec, { yieldEvery: 100 });
+    const [fullText] = await plannerPageTexts(full.buffer, [full.pageCount]);
+    assert.match(fullText, new RegExp(`\\b${expected}\\b`));
+    assert.doesNotMatch(fullText, /Note Notes|Notes Notes/);
+
+    const preview = await buildPlannerPreviewPdf(spec, notesPage!.id);
+    const [previewText] = await plannerPageTexts(preview.buffer, [1]);
+    assert.match(previewText, new RegExp(`\\b${expected}\\b`));
+    assert.doesNotMatch(previewText, /Note Notes|Notes Notes/);
+  }
 });
