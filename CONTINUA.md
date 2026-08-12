@@ -24,6 +24,32 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (decimo blocco) - migrazione e accessi reali chiudono X01 e X04
+
+Marco ha eseguito dal pannello Admin la migrazione richiesta per recesso e
+rimborso. Il risultato è rimasto **74 voci applicate** e non indica un
+fallimento: quel numero non conta soltanto le tabelle, ma un inventario misto
+di tabelle, colonne e altri marcatori dello schema. La produzione pubblicata
+comprende già la migrazione v53 e `recesso_richiesta` è compresa nelle 74. La
+salute è rimasta verde. La precedente indicazione secondo cui il numero avrebbe
+dovuto aumentare era sbagliata: **X01 è completata**.
+
+Nella sessione Chrome autorizzata ho poi provato davvero entrambi gli accessi.
+Dopo l'uscita, il rientro con Google ha ripristinato l'account
+`marco.delia@gmail.com`, il piano Pro, il profilo e i due provider collegati.
+Una seconda uscita e il rientro con GitHub hanno mostrato la conferma di
+collegamento e lo stesso account; in Dashboard era visibile lo stesso progetto
+«Progetto senza titolo». **X04 è completata**: non serve più un intervento di
+Marco per collegare i provider.
+
+`/prezzi` non doveva cambiare dopo la migrazione. Sul sito vivo dice ancora,
+correttamente, **«oggi non si può comprare nulla»**, «Pro in arrivo» e «Entra
+nella beta»: il collaudo X03 è una prova del percorso Stripe, non una modifica
+grafica. Resta bloccato dalla revisione legale X02 e da un'autorizzazione
+esplicita a un acquisto reale controllato con account/carta di prova separati.
+In questa verifica non è stato effettuato nessun acquisto e non è stata accesa
+la vendita pubblica.
+
 ## 12 agosto 2026 (nono blocco) - grafica originale e Fonti calendario Pro
 
 Marco ha precisato che la grafica approvata non usa «palle»: la copertina ha
