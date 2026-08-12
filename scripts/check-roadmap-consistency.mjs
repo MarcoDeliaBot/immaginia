@@ -4477,15 +4477,14 @@ const CODA_CANONICA = [
   // 12/8: evoluzioni autonome del Planner. La voce 118 e' gia' chiusa nello
   // stesso intervento (Dashboard + firma Gratis), quindi non vive nella coda.
   { voce: 119, nome: "pubblicare Planner account e Community", stato: "Pubblicare la versione account/Community e applicare la migrazione Admin", pubblica: null },
-  { voce: 120, nome: "salvare riaprire e correggere un Planner", stato: "Salva, riapri e correggi un Planner", pubblica: null },
-  { voce: 121, nome: "font Unicode e preflight KDP", stato: "Font Unicode incorporati e preflight KDP", pubblica: null },
-  { voce: 122, nome: "test automatici Planner lunghi e Community", stato: "Test automatici PDF, 456 pagine e Community autenticata", pubblica: null },
-  { voce: 123, nome: "paese settimana festivita e durata", stato: "Paese, primo giorno della settimana, festività e durata", pubblica: null },
-  { voce: 124, nome: "compositore moduli e pagine", stato: "Compositore di moduli e pagine", pubblica: null },
+  { voce: 120, nome: "attivare collaudare salvataggio Planner cloud", stato: "Attivare e collaudare Salva, riapri e correggi", pubblica: null },
+  { voce: 121, nome: "collaudare font Unicode e preflight sul runtime finale", stato: "Collaudare font Unicode e preflight KDP sul runtime finale", pubblica: null },
+  { voce: 122, nome: "chiudere test lunghi e Community autenticata", stato: "Chiudere i test automatici lunghi e Community autenticata", pubblica: null },
+  { voce: 123, nome: "calendario internazionale e suddivisioni", stato: "Completare calendario internazionale e suddivisioni", pubblica: null },
   { voce: 125, nome: "Community Planner ricercabile e moderata", stato: "Community con ricerca, autori e moderazione", pubblica: null },
   { voce: 126, nome: "temi import export e offline", stato: "Import/export temi e riconciliazione offline", pubblica: null },
-  { voce: 127, nome: "catalogo Planner e carta", stato: "Catalogo di planner, tracker, pattern e carta stampabile", pubblica: null },
-  { voce: 128, nome: "Planner professionale e prodotto futuro", stato: "Pagina viva, QR, pacchetto Etsy, AI e licenza commerciale", pubblica: null },
+  { voce: 127, nome: "far crescere il catalogo Planner", stato: "Far crescere il catalogo Planner senza perdere provenienza", pubblica: null },
+  { voce: 128, nome: "chiudere livello commerciale e prodotto futuro", stato: "Chiudere livello commerciale e prodotto Planner futuro", pubblica: null },
   // 12/8: richieste dirette di Marco. La Gallery nasce privata e opt-in; le
   // regole legali/di conservazione sono una voce separata perché richiedono
   // revisione professionale prima dell'attivazione.
@@ -4900,6 +4899,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "compositore singola occorrenza (12/8)", frase: "Completare il compositore fino alla singola occorrenza" },
   { nome: "visibilita' sugli LLM (7/8)", frase: "sugli LLM ha una voce propria" },
   { nome: "prove agganciate a parole tradotte (7/8)", frase: "si agganciano a parole tradotte" },
   { nome: "retry non duplicano (7/8)", frase: "retry di un assistente non devono creare progetti doppi" },

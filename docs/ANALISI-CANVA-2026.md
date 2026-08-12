@@ -135,7 +135,7 @@ condivisione `PRO`, **pipeline stile Trello** (kanban Bozza→…→Approvato) `
 cronologia versioni (#53), realtime; e il lato **educativo/aziendale** —
 Pagina Scuola + Classi (cuneo studenti), Badge professore, **Pagina Brand**
 per le aziende che assumono (lato domanda del marketplace gig). Più tema scuro
-(#36), Content-Planner-lite, Bulk Create da CSV.
+(#36), Planner Studio, Bulk Create da CSV.
 **Video professionale** (Tappa 3): fondazione **WebCodecs + WebAV (MIT) +
 Mediabunny**, non OpenCut come motore (vedi `STUDIO-VIDEO-PRO.md`).
 **Fuori focus deliberato** (per ora): Docs, Sheets, Whiteboard, Siti, Code —

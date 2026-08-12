@@ -24,6 +24,48 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (ottavo blocco) - Planner Studio diventa un prodotto salvabile, componibile e verificato
+
+Il Planner non è più soltanto un generatore effimero. Il nuovo documento
+versionato conserva specifica, composizione e snapshot grafico; si può salvare,
+riaprire, correggere, rinominare, duplicare, cestinare e recuperare. Il client
+mantiene una copia di recupero, il cloud usa proprietario e revisione per non
+sovrascrivere due schede, e piano/firma non vengono mai salvati nel documento:
+si ricalcolano dal server. Le migrazioni additive sono **v56** per i documenti e
+**v57** per Pagina viva; finché Marco non le applica dal pannello Admin e non
+proviamo due account reali, questa parte resta pronta nel codice ma non attiva
+online.
+
+Il PDF usa sette famiglie Noto TTF/OFL verificate per latino, greco, cirillico,
+arabo, cinese semplificato/tradizionale, giapponese e coreano. Anteprima ed
+export condividono il renderer; il preflight controlla pagine, margini, bleed,
+link, font e KDP. L'export degli account passa da una rotta autenticata che
+ricalcola piano, firma e accesso premium; la demo anonima resta locale e firmata
+Gratis. Sono verdi 165 prove Planner, 2.741 unitarie con concorrenza controllata,
+build, budget e il percorso browser completo, comprese 91/456 pagine e telefono.
+I sette font pesano circa **52 MiB**; il PDF Unicode da 456 pagine ha raggiunto
+circa **476 MiB** di memoria nel banco locale. Va ancora misurato su un'anteprima
+Vercel privata prima della produzione.
+
+Il calendario ora separa lingua e paese, mostra primo giorno, durata libera da
+1 a 24 mesi e festività versionate. Se la combinazione supera 500 pagine (per
+esempio 24 mesi giornalieri = 898) avvisa subito e blocca Salva/Genera. Il
+compositore ordina gruppi e ricette, sposta moduli fra gruppi, duplica e
+nasconde; inoltre riordina direttamente qualunque pagina fisica con
+Prima/Su/Giù/Ultima/Ripristina, mantenendo compatte anche 456 pagine;
+il catalogo applica davvero 4 planner, 4 tracker, 5 carte, 3 pattern e 4 temi
+premium, con anteprime PDF e compatibilità formato/profilo.
+
+Pagina viva, QR stabile, proposta AI e pacchetto Etsy sono implementati, ma con
+confini onesti: Etsy produce soltanto una **bozza**, non una licenza commerciale;
+Ultra e il prodotto Planner separato sono ancora pianificati, senza finto
+checkout o sconto inventato. I blocchi premium sono applicati lato server a
+documenti, temi, Community ed export, ma non sono DRM: un tecnico può ancora
+ricostruire una variante quasi uguale perché i temi personali sono ammessi.
+Una protezione più forte richiederà snapshot premium opachi custoditi solo sul
+server. Restano inoltre Community completa, import/export temi nella UI,
+moderazione, decisioni legali e collaudo DB autenticato.
+
 ## 12 agosto 2026 (settimo blocco) - una roadmap sola, e le generazioni AI hanno memoria, regole e responsabilità
 
 Marco ha chiesto una lista completa «una volta per tutte», leggibile con
@@ -202,8 +244,9 @@ ricevono la stessa politica di rendering, distinta dalla specifica e dallo
 snapshot del tema. Per non far sparire la firma durante la beta aperta si usa
 il piano realmente pagato (`pagante`), non l'accesso temporaneo alle funzioni.
 
-Non esistono oggi temi premium nel Planner e non vengono sottratte al Gratis le
-dieci famiglie già consegnate. La scelta proposta è: **Gratis crea davvero;
+**Stato storico di quel blocco:** non esistevano ancora temi premium nel Planner
+e non venivano sottratte al Gratis le dieci famiglie già consegnate. Il blocco
+ottavo registra i quattro temi premium nuovi. La scelta resta: **Gratis crea davvero;
 Pro personalizza, conserva e lavora meglio; Ultra pubblica e vende
 professionalmente**. Il futuro prodotto Planner autonomo potrà aggiungere
 catalogo commerciale, produzione in serie, clienti e marketplace, ma deve

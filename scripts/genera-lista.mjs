@@ -81,17 +81,17 @@ const PARZIALI = new Set([
   "38", "40", "41", "42", "43", "44", "45", "53", "57", "61", "64",
   "67", "68", "71", "74", "75", "78", "82", "89", "90", "91", "93", "94",
   "95", "96", "97", "100", "101", "102", "106", "108", "110", "112", "113", "115",
-  "116", "117", "121", "122", "123", "124", "125", "126", "127", "128",
+  "116", "117", "121", "122", "123", "125", "126", "127", "128",
   "130",
 ]);
 const IN_LAVORAZIONE = new Set([]);
-const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92", "119"]);
+const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92", "119", "120"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
 // accenderlo, spendere, firmare o approvarlo su un servizio di terzi.
 const CONDIVISE_CON_MARCO = new Set([
   "10", "22", "25", "26", "33", "54", "73", "79", "89", "92", "93",
-  "100", "101", "102", "119",
+  "100", "101", "102", "119", "120",
 ]);
 const CONDIVISE_CON_ESTERNI = new Set([
   "53", "71", "94", "109", "112", "117", "129", "130",
@@ -130,15 +130,14 @@ const PROSSIMI_ESPLICITI = new Map([
   ["116", "Sostituire il confronto con Canva col copy approvato e tradurre titolo/sottotitolo in tutte le lingue; verificare chiavi, 375 px e assenza dello slogan precedente."],
   ["117", "Creare schema/migrazione e pipeline con generationId, ricetta completa versionata, file ed esiti; poi una console Admin paginata, filtrabile e con registro di ogni apertura/esportazione."],
   ["119", "Marco applica la migrazione Planner dal pannello Admin; io verifico l'HEAD esatto e due account reali in anteprima. Pubblicazione soltanto dopo salvataggio, aggiornamento, ritiro e copia riusciti."],
-  ["120", "Creare l'entità Planner persistente con specifica normalizzata, tema congelato, autosalvataggio e revisioni; aggiungere in Dashboard Apri, Duplica, Rinomina ed Elimina."],
-  ["121", "Scegliere pochi TTF/OFL con copertura Unicode, incorporarli nel renderer/worker e aggiungere un preflight KDP su trim, bleed, margini, link, immagini e font."],
-  ["122", "Trasformare le prove una tantum in gate ripetibili: confronto raster/PDF, documenti 91 e 456 pagine, flussi Community su due account, telefono, accessibilità e budget."],
-  ["123", "Aggiungere paese/locale, primo giorno della settimana, intervallo e festività ufficiali versionate; completare le traduzioni e dichiarare ogni fallback inglese."],
-  ["124", "Costruire un compositore compatto per aggiungere, duplicare, riordinare e nascondere moduli/pagine senza materializzare centinaia di tele e senza rompere anteprima/PDF."],
+  ["120", "Marco applica v56 dal pannello Admin; io provo con due account salvataggio, riapertura, conflitto fra schede, quote e recupero. Il documento locale/cloud e il cestino sono già implementati."],
+  ["121", "Misurare su anteprima Vercel il pacchetto font da circa 52 MiB e il picco memoria Unicode/456; poi fare una prova di stampa. PDF/X e CMYK restano fuori dal confine attuale."],
+  ["122", "Dopo le migrazioni, eseguire E2E autenticato con due account e database; rendere permanente anche il confronto raster. Gli altri gate 91/456, Unicode, KDP, mobile, build e budget sono già verdi."],
+  ["123", "Aggiungere selezione delle suddivisioni regionali e completare le etichette PDF per tutte le lingue; paese, primo giorno, durata e festività sono già collegati."],
   ["125", "Collegare al client ricerca e paginazione già disponibili; aggiungere autore, attribuzione, preferiti, segnalazioni, moderazione Admin, licenza e audit."],
   ["126", "Esporre Importa/Esporta tema con anteprima, backup, migrazione di schema e scelta esplicita nei conflitti fra copia locale e cloud."],
-  ["127", "Separare nel catalogo famiglie estetiche, strutture, moduli/tracker, pattern e carta stampabile; mostrare vere anteprime, compatibilità, lingua, formato, licenza e provenienza."],
-  ["128", "Spezzare il programma professionale in moduli: pagina viva/QR, bundle Etsy, AI guidata, varianti e licenza commerciale; niente fork tecnico e nessuna vendita prima di costi e condizioni."],
+  ["127", "Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante."],
+  ["128", "Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato."],
   ["129", "Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione."],
   ["130", "Usare il rapporto già pronto per redigere Privacy, Condizioni, AUP, Gallery, conservazione, ricorsi e procedura autorità; attivare solo dopo revisione di un legale italiano e traduzioni."],
 ]);

@@ -1,5 +1,23 @@
 # Studio — «Perfect Planner»
 
+> **Stato verificato il 12/8/2026.** Il motore, l'anteprima PDF navigabile, le
+> famiglie grafiche, l'Atelier e il Classico restano. In aggiunta sono pronti:
+> documenti Planner salvabili e correggibili, compositore, catalogo, calendario
+> per paese/durata/festività, font Unicode incorporati, preflight, quote per
+> piano, temi premium, export autenticato, Pagina viva/QR, proposta AI e bundle
+> Etsy **in bozza**. Le migrazioni Admin v55/v56/v57 e la prova con due account
+> reali non sono ancora state eseguite: il codice non equivale alla funzione
+> online finché quel collaudo non passa.
+>
+> **Limiti dichiarati, non nascosti.** Il compositore ordina gruppi, ricette e
+> anche ogni singola pagina fisica senza trasformarla in una tela pesante. Non
+> è però un canvas libero per trascinare ogni elemento interno alla pagina. Il
+> pacchetto Etsy non concede ancora una licenza commerciale. Il futuro prodotto
+> Planner separato non ha ancora nome, listino, SKU, checkout o SSO. L'export
+> server rafforza firma e premium, ma non è DRM contro una variante quasi
+> identica ricostruita a mano. I 7 font statici pesano circa 52 MiB e l'export
+> Unicode da 456 pagine va misurato su anteprima Vercel prima della produzione.
+
 > **Aggiornamento 12 agosto 2026 — ingresso dalla Dashboard, firma Gratis e
 > percorso prodotto.** Planner Studio non è più un comando dell'editor: è uno
 > dei quattro percorsi di creazione del Creative Cockpit nella Dashboard e si
@@ -16,14 +34,14 @@
 > Planner né nello snapshot di un tema, perciò un file salvato non può
 > conservare per errore un diritto commerciale o un'esenzione dal marchio.
 >
-> **Scelta di prodotto:** oggi non esistono «temi premium» del Planner e le
-> dieci famiglie già consegnate non vengono tolte retroattivamente al Gratis.
-> Gratis deve poter creare un risultato bello e utile; Pro aggiungerà
-> continuità, personalizzazione e strumenti professionali; Ultra aggiungerà
-> strumenti per pubblicare e vendere, soltanto quando licenze e preflight
-> saranno reali. L'eventuale prodotto Planner autonomo con funzioni da seller
-> condividerà motore, renderer, formato dei dati, temi e Community: non sarà un
-> fork tecnico destinato a divergere.
+> **Scelta di prodotto aggiornata:** le dieci famiglie già consegnate restano
+> Gratis e non vengono sottratte retroattivamente. Il catalogo aggiunge quattro
+> temi premium nuovi, con badge e blocco coerenti col piano. Gratis crea un
+> risultato bello e utile; Pro conserva e lavora con quote più ampie; Ultra
+> mostra in anteprima le funzioni future, ma non finge un acquisto finché il
+> piano non è acquistabile. L'eventuale prodotto Planner autonomo con funzioni
+> da seller condividerà motore, renderer, formato dei dati, temi e Community:
+> non sarà un fork tecnico destinato a divergere.
 
 > **Aggiornamento 12 agosto 2026 — libreria temi privata e Community.** Il
 > tema ufficiale **Studio Immaginia** resta sempre presente, protetto e
@@ -42,7 +60,8 @@
 > Planner conserva inoltre lo snapshot completo del tema in uso, quindi
 > rinominare, aggiornare, ritirare o eliminare una voce della libreria non
 > altera la specifica corrente incorporata nel PDF. Salvare, riaprire e
-> correggere l'intero Planner resta una voce autonoma della roadmap. Il server applica proprietà dalla
+> correggere l'intero Planner è ora implementato; l'attivazione cloud aspetta
+> v56 e la prova con due account. Il server applica proprietà dalla
 > sessione, revisioni anti-sovrascrittura, limite di 24 temi e 256 KiB, e
 > separa le righe private dagli snapshot pubblici. Il tema Classico originale
 > conserva le quattro palette storiche e la geometria della copertina, senza
@@ -68,7 +87,7 @@
 >
 > La galleria mostra per ogni famiglia **tre pagine PDF vere** (copertina e
 > pagine interne), generate in batch dal worker. Anche le miniature del
-> navigatore sono raster reali, non icone dimostrative. «Crea il mio tema»
+> navigatore sono raster reali, non icone dimostrative. «Crea il mio stile»
 > modifica in tempo reale colori, Helvetica/Times/Courier, scale tipografiche,
 > copertina, fondi e decorazioni vettoriali, bordi e angoli, spessori, margini,
 > ritmo, header/footer, linguette, impaginazioni interne, area sicura e

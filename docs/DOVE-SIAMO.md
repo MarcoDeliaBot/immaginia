@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **94** | **16** | **58** | **0** | **20** | **58** | **36** |
+| **93** | **15** | **57** | **0** | **21** | **56** | **37** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -113,23 +113,22 @@
 | **78** | 🔴 **NON INIZIATA** | 🌍 Io + esterno | **129** | **Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*** | Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione. |
 | **79** | 🟡 **PARZIALE** | 🌍 Io + esterno | **130** | **Patto legale, conservazione e poteri sulle generazioni AI — *chiesta da Marco il 12/8 dopo aver chiesto il confronto con le aziende del settore e il massimo vantaggio per Immaginia*** | Usare il rapporto già pronto per redigere Privacy, Condizioni, AUP, Gallery, conservazione, ricorsi e procedura autorità; attivare solo dopo revisione di un legale italiano e traduzioni. |
 | **80** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **119** | **Pubblicare la versione account/Community e applicare la migrazione Admin — *chiesta da Marco il 12/8*** | Marco applica la migrazione Planner dal pannello Admin; io verifico l'HEAD esatto e due account reali in anteprima. Pubblicazione soltanto dopo salvataggio, aggiornamento, ritiro e copia riusciti. |
-| **81** | 🔴 **NON INIZIATA** | 🤖 Io | **120** | **Salva, riapri e correggi un Planner — *chiesta da Marco il 12/8*** | Creare l'entità Planner persistente con specifica normalizzata, tema congelato, autosalvataggio e revisioni; aggiungere in Dashboard Apri, Duplica, Rinomina ed Elimina. |
-| **82** | 🟡 **PARZIALE** | 🤖 Io | **121** | **Font Unicode incorporati e preflight KDP — *chiesta da Marco il 12/8*** | Scegliere pochi TTF/OFL con copertura Unicode, incorporarli nel renderer/worker e aggiungere un preflight KDP su trim, bleed, margini, link, immagini e font. |
+| **81** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **120** | **Attivare e collaudare Salva, riapri e correggi — *chiesta da Marco il 12/8*** | Marco applica v56 dal pannello Admin; io provo con due account salvataggio, riapertura, conflitto fra schede, quote e recupero. Il documento locale/cloud e il cestino sono già implementati. |
+| **82** | 🟡 **PARZIALE** | 🤖 Io | **121** | **Collaudare font Unicode e preflight KDP sul runtime finale — *chiesta da Marco il 12/8*** | Misurare su anteprima Vercel il pacchetto font da circa 52 MiB e il picco memoria Unicode/456; poi fare una prova di stampa. PDF/X e CMYK restano fuori dal confine attuale. |
 | **83** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X10** | **Decidere se esiste davvero il programma Immaginia Creators** | Marco decide sì/no e budget. La pagina oggi non promette compensi. Il piano stimato storico è 14–18 mila euro, escluso sviluppo: non si riapre finché non esistono ricavi o un budget esplicito. |
-| **84** | 🟡 **PARZIALE** | 🤖 Io | **122** | **Test automatici PDF, 456 pagine e Community autenticata — *chiesta da Marco il 12/8*** | Trasformare le prove una tantum in gate ripetibili: confronto raster/PDF, documenti 91 e 456 pagine, flussi Community su due account, telefono, accessibilità e budget. |
-| **85** | 🟡 **PARZIALE** | 🤖 Io | **123** | **Paese, primo giorno della settimana, festività e durata — *chiesta da Marco il 12/8*** | Aggiungere paese/locale, primo giorno della settimana, intervallo e festività ufficiali versionate; completare le traduzioni e dichiarare ogni fallback inglese. |
-| **86** | 🟡 **PARZIALE** | 🤖 Io | **124** | **Compositore di moduli e pagine — *chiesto da Marco il 12/8*** | Costruire un compositore compatto per aggiungere, duplicare, riordinare e nascondere moduli/pagine senza materializzare centinaia di tele e senza rompere anteprima/PDF. |
-| **87** | 🟡 **PARZIALE** | 🤖 Io | **125** | **Community con ricerca, autori e moderazione — *chiesta da Marco il 12/8*** | Collegare al client ricerca e paginazione già disponibili; aggiungere autore, attribuzione, preferiti, segnalazioni, moderazione Admin, licenza e audit. |
-| **88** | 🟡 **PARZIALE** | 🤖 Io | **126** | **Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*** | Esporre Importa/Esporta tema con anteprima, backup, migrazione di schema e scelta esplicita nei conflitti fra copia locale e cloud. |
-| **89** | 🟡 **PARZIALE** | 🤖 Io | **127** | **Catalogo di planner, tracker, pattern e carta stampabile — *chiesto da Marco il 12/8*** | Separare nel catalogo famiglie estetiche, strutture, moduli/tracker, pattern e carta stampabile; mostrare vere anteprime, compatibilità, lingua, formato, licenza e provenienza. |
-| **90** | 🟡 **PARZIALE** | 🤖 Io | **128** | **Pagina viva, QR, pacchetto Etsy, AI e licenza commerciale — *chiesta da Marco il 12/8*** | Spezzare il programma professionale in moduli: pagina viva/QR, bundle Etsy, AI guidata, varianti e licenza commerciale; niente fork tecnico e nessuna vendita prima di costi e condizioni. |
-| **91** | 🟡 **PARZIALE** | 🌍 Io + esterno | **112** | **Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*** | Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne. |
-| **92** | 🟡 **PARZIALE** | 🤖 Io | **113** | **Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*** | Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio. |
-| **93** | 🔴 **NON INIZIATA** | 🤖 Io | **114** | **Il confronto prima e dopo, dentro l'operazione — *proposta mia, dall'analisi di filerobot-image-editor chiesta da Marco il 12/8*** | Aggiungere un confronto prima/dopo trascinabile dentro le operazioni AI, accessibile da tastiera e gesto, senza duplicare il file né alterare l'undo. |
-| **94** | 🟡 **PARZIALE** | 🤖 Io | **115** | **Una diapositiva-immagine torna modificabile — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8*** | Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo. |
+| **84** | 🟡 **PARZIALE** | 🤖 Io | **122** | **Chiudere i test automatici lunghi e Community autenticata — *chiesta da Marco il 12/8*** | Dopo le migrazioni, eseguire E2E autenticato con due account e database; rendere permanente anche il confronto raster. Gli altri gate 91/456, Unicode, KDP, mobile, build e budget sono già verdi. |
+| **85** | 🟡 **PARZIALE** | 🤖 Io | **123** | **Completare calendario internazionale e suddivisioni — *chiesta da Marco il 12/8*** | Aggiungere selezione delle suddivisioni regionali e completare le etichette PDF per tutte le lingue; paese, primo giorno, durata e festività sono già collegati. |
+| **86** | 🟡 **PARZIALE** | 🤖 Io | **125** | **Community con ricerca, autori e moderazione — *chiesta da Marco il 12/8*** | Collegare al client ricerca e paginazione già disponibili; aggiungere autore, attribuzione, preferiti, segnalazioni, moderazione Admin, licenza e audit. |
+| **87** | 🟡 **PARZIALE** | 🤖 Io | **126** | **Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*** | Esporre Importa/Esporta tema con anteprima, backup, migrazione di schema e scelta esplicita nei conflitti fra copia locale e cloud. |
+| **88** | 🟡 **PARZIALE** | 🤖 Io | **127** | **Far crescere il catalogo Planner senza perdere provenienza — *chiesto da Marco il 12/8*** | Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante. |
+| **89** | 🟡 **PARZIALE** | 🤖 Io | **128** | **Chiudere livello commerciale e prodotto Planner futuro — *chiesta da Marco il 12/8*** | Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato. |
+| **90** | 🟡 **PARZIALE** | 🌍 Io + esterno | **112** | **Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*** | Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne. |
+| **91** | 🟡 **PARZIALE** | 🤖 Io | **113** | **Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*** | Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio. |
+| **92** | 🔴 **NON INIZIATA** | 🤖 Io | **114** | **Il confronto prima e dopo, dentro l'operazione — *proposta mia, dall'analisi di filerobot-image-editor chiesta da Marco il 12/8*** | Aggiungere un confronto prima/dopo trascinabile dentro le operazioni AI, accessibile da tastiera e gesto, senza duplicare il file né alterare l'undo. |
+| **93** | 🟡 **PARZIALE** | 🤖 Io | **115** | **Una diapositiva-immagine torna modificabile — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8*** | Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 94 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 93 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato*
 
@@ -955,23 +954,23 @@
 
 ---
 
-### 81 · 120 · Salva, riapri e correggi un Planner — *chiesta da Marco il 12/8*
+### 81 · 120 · Attivare e collaudare Salva, riapri e correggi — *chiesta da Marco il 12/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**⛔ BLOCCATA** · **🤝 Io + Marco**
 
-**Prossimo passo:** Creare l'entità Planner persistente con specifica normalizzata, tema congelato, autosalvataggio e revisioni; aggiungere in Dashboard Apri, Duplica, Rinomina ed Elimina.
+**Prossimo passo:** Marco applica v56 dal pannello Admin; io provo con due account salvataggio, riapertura, conflitto fra schede, quote e recupero. Il documento locale/cloud e il cestino sono già implementati.
 
-**Confine completo:** Oggi PlannerSpec vive nello stato del dialogo: chiudere o scaricare perde la configurazione, mentre si salvano soltanto i temi. Serve una vera entità Planner con specifica normalizzata e snapshot immutabile del tema, elenco in Dashboard, Apri/Duplica/Rinomina/Elimina, autosalvataggio con revisioni e possibilità di rigenerare il PDF senza perdere la bozza. Gratis deve poter salvare, riaprire e correggere almeno i propri Planner: togliere questa base impedirebbe di capire il valore. Pro può avere sync cloud più ampia, cronologia/versioni e Brand Kit; Ultra collaborazione e produzione in serie.
+**Confine completo:** Il prodotto è implementato nel codice: documento versionato, snapshot tema, locale/cloud, recupero, revisioni, Apri/Rinomina/Duplica/Cestino/Ripristina e PDF identico dopo riapertura. La riga resta aperta solo per un motivo verificabile: applicare v56 dal pannello Admin e provare due account reali, conflitto fra due schede, quote 3/50/250 e recupero. Non dichiarare cloud attivo prima di quel collaudo.
 
 ---
 
-### 82 · 121 · Font Unicode incorporati e preflight KDP — *chiesta da Marco il 12/8*
+### 82 · 121 · Collaudare font Unicode e preflight KDP sul runtime finale — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Scegliere pochi TTF/OFL con copertura Unicode, incorporarli nel renderer/worker e aggiungere un preflight KDP su trim, bleed, margini, link, immagini e font.
+**Prossimo passo:** Misurare su anteprima Vercel il pacchetto font da circa 52 MiB e il picco memoria Unicode/456; poi fare una prova di stampa. PDF/X e CMYK restano fuori dal confine attuale.
 
-**Confine completo:** I font dell'editor sono WOFF/WOFF2 e non diventano automaticamente font PDF; oggi il Planner usa Helvetica, Times e Courier. Serve un registro PDF controllato di pochi TTF/OFL con pesi e copertura glifi, fallback dichiarato e stessa registrazione nel worker. Il preflight deve verificare formato, trim/bleed/safe area, gutter recto-verso, linee minime, inchiostro, immagini, link rimossi e font incorporati, producendo un rapporto prima del download. Il PDF personale standard resta Gratis; font personali e controlli avanzati possono essere Pro, mentre PDF/X/CMYK/crocini e conformità professionale sono candidati Ultra soltanto dopo verifica reale.
+**Confine completo:** Core implementato: sette famiglie Noto TTF/OFL verificate coprono latino, greco, cirillico, arabo, cinese SC/TC, giapponese e coreano; fallback di stile controllato, font incorporati, preflight su pagine, trim/bleed, safe area, gutter, link e glifi. I font statici pesano circa 52 MiB; un PDF Unicode da 456 pagine ha toccato circa 476 MiB nel banco locale. Restano benchmark nell'anteprima Vercel e prova di stampa. PDF/X, CMYK e crocini restano futuri e non sono una promessa corrente.
 
 ---
 
@@ -987,37 +986,27 @@
 
 ---
 
-### 84 · 122 · Test automatici PDF, 456 pagine e Community autenticata — *chiesta da Marco il 12/8*
+### 84 · 122 · Chiudere i test automatici lunghi e Community autenticata — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Trasformare le prove una tantum in gate ripetibili: confronto raster/PDF, documenti 91 e 456 pagine, flussi Community su due account, telefono, accessibilità e budget.
+**Prossimo passo:** Dopo le migrazioni, eseguire E2E autenticato con due account e database; rendere permanente anche il confronto raster. Gli altri gate 91/456, Unicode, KDP, mobile, build e budget sono già verdi.
 
-**Confine completo:** Le misure raster 18/18 e l'export 456 pagine sono verdi ma in parte una tantum. Vanno trasformati in gate ripetibili: raster pagina del PDF completo contro anteprima per famiglie rappresentative e tema personale, prima/ultima/interne e KDP; documento 91 e 456 pagine con ultima pagina, outline e link; E2E autenticato su database per crea/salva/conflitto/pubblica/aggiorna/ritira/copia e due proprietari; desktop e 390 px, accessibilità, errori console e budget. La prova lunga può restare un gate pre-pubblicazione mirato, ma non una memoria di chat.
+**Confine completo:** Ripetibili adesso: 91/456 pagine reali, export server, KDP senza link, Unicode, Planner salvato, mobile, accessibilità, build e budget. La suite Planner conta 165 prove e l'intera suite 2.741. Restano il confronto raster permanente nel gate e soprattutto l'E2E con database e due account reali per ownership, conflitto, pubblicazione, ritiro e copia dopo le migrazioni Admin.
 
 ---
 
-### 85 · 123 · Paese, primo giorno della settimana, festività e durata — *chiesta da Marco il 12/8*
+### 85 · 123 · Completare calendario internazionale e suddivisioni — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Aggiungere paese/locale, primo giorno della settimana, intervallo e festività ufficiali versionate; completare le traduzioni e dichiarare ogni fallback inglese.
+**Prossimo passo:** Aggiungere selezione delle suddivisioni regionali e completare le etichette PDF per tutte le lingue; paese, primo giorno, durata e festività sono già collegati.
 
-**Confine completo:** Il selettore offre molte lingue, ma i testi fissi del PDF ne coprono soltanto una parte; weekStartsOn esiste e non ha controllo UI; il Planner forza dodici mesi e non conosce paese o festività. Il confine: scegliere paese/locale, domenica o lunedì, intervallo o data finale, festività ufficiali versionate con fonte e possibilità di esclusione, traduzioni complete e avviso quando una lingua ricade in inglese. Gratis riceve le impostazioni fondamentali; cataloghi specialistici e aggiornamenti professionali possono ampliare Pro.
-
----
-
-### 86 · 124 · Compositore di moduli e pagine — *chiesto da Marco il 12/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Costruire un compositore compatto per aggiungere, duplicare, riordinare e nascondere moduli/pagine senza materializzare centinaia di tele e senza rompere anteprima/PDF.
-
-**Confine completo:** Il motore ha sette tipi e una sequenza globale fissa. Serve una mappa compatta composta dall'utente: aggiungi più moduli, scegli frequenza, duplica, riordina, nascondi e assegna layout per sezione senza materializzare 456 tele. Prime famiglie: trimestre, obiettivi, routine, benessere/mood, finanze, pasti, studio, creator e riflessione. Il renderer unico deve continuare a garantire parità anteprima/export e link ricalcolati. Una composizione base resta Gratis; moduli specialistici, preset salvati e automazioni sono leve Pro.
+**Confine completo:** Core consegnato: paese distinto dalla lingua, primo giorno visibile, durata libera 1–24 mesi, festività OpenHolidays versionate e personalizzate; oltre 500 pagine l'avviso è immediato e Salva/Genera si fermano. Restano scelta delle suddivisioni regionali, verifica/traduzione completa delle etichette PDF in tutte le lingue e decisione sui calendari non gregoriani.
 
 ---
 
-### 87 · 125 · Community con ricerca, autori e moderazione — *chiesta da Marco il 12/8*
+### 86 · 125 · Community con ricerca, autori e moderazione — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1027,7 +1016,7 @@
 
 ---
 
-### 88 · 126 · Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*
+### 87 · 126 · Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1037,27 +1026,27 @@
 
 ---
 
-### 89 · 127 · Catalogo di planner, tracker, pattern e carta stampabile — *chiesto da Marco il 12/8*
+### 88 · 127 · Far crescere il catalogo Planner senza perdere provenienza — *chiesto da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Separare nel catalogo famiglie estetiche, strutture, moduli/tracker, pattern e carta stampabile; mostrare vere anteprime, compatibilità, lingua, formato, licenza e provenienza.
+**Prossimo passo:** Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante.
 
-**Confine completo:** Temi, template e collezioni non sono la stessa cosa. Il catalogo deve separare famiglie estetiche, strutture pagina, moduli/tracker, pattern vettoriali e fogli stampabili, con vere anteprime interne, compatibilità, lingua, formato, licenza e provenienza. Un nucleo curato e bello resta Gratis; collezioni specialistiche e aggiornamenti periodici possono essere Pro. Non etichettare retroattivamente come premium le dieci famiglie già offerte: oggi non esistono temi premium distinti.
+**Confine completo:** Catalogo built-in consegnato: 4 planner, 4 tracker, 5 carte, 3 pattern e 4 temi premium con anteprime PDF vere, compatibilità profilo/formato, piano minimo e provenienza; le dieci famiglie storiche restano Gratis. Restano catalogo dinamico/Admin, revisioni pubblicate, ricerca più ricca, traduzioni editoriali e nuove collezioni con licenza verificata.
 
 ---
 
-### 90 · 128 · Pagina viva, QR, pacchetto Etsy, AI e licenza commerciale — *chiesta da Marco il 12/8*
+### 89 · 128 · Chiudere livello commerciale e prodotto Planner futuro — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Spezzare il programma professionale in moduli: pagina viva/QR, bundle Etsy, AI guidata, varianti e licenza commerciale; niente fork tecnico e nessuna vendita prima di costi e condizioni.
+**Prossimo passo:** Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato.
 
-**Confine completo:** È un programma, non una singola checkbox: pagina web collegata al Planner, QR stabile, aggiornamenti, bundle ZIP con copertine/immagini/listing, generazione AI guidata, varianti in serie e licenza commerciale verificata. Direzione di prodotto: Gratis crea davvero; Pro personalizza, conserva e lavora meglio; Ultra pubblica e vende professionalmente; un futuro prodotto Planner separato gestisce cataloghi, clienti, marketplace, analytics e automazioni. Non va creato un fork tecnico: motore, formato, renderer, temi e Community restano condivisi, altrimenti le due versioni divergono e ogni correzione si paga due volte. Gli Ultra potranno ricevere accesso completo e i Pro uno sconto soltanto dopo listino, costi e condizioni scritti.
+**Confine completo:** Già funzionanti nel codice: Pagina viva con URL/QR stabile, proposta AI con conferma, e ZIP Etsy dichiarato bozza. Non ancora consegnati: licenza commerciale e diritti sui file, listing/seller kit definitivo, varianti in serie, app Planner separata, nome/dominio, SKU, listino, checkout, SSO, percentuale di sconto Pro e accesso Ultra. Nessuna di queste condizioni va inventata nel codice. Il core deve restare condiviso, non un fork divergente. L'export account è autenticato e ricalcola firma/piano sul server; tuttavia la protezione premium non è DRM contro una quasi-copia ricostruita a mano, finché gli snapshot premium non restano opachi sul server.
 
 ---
 
-### 91 · 112 · Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*
+### 90 · 112 · Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*
 
 **🟡 PARZIALE** · **🌍 Io + esterno**
 
@@ -1067,7 +1056,7 @@
 
 ---
 
-### 92 · 113 · Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*
+### 91 · 113 · Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1077,7 +1066,7 @@
 
 ---
 
-### 93 · 114 · Il confronto prima e dopo, dentro l'operazione — *proposta mia, dall'analisi di filerobot-image-editor chiesta da Marco il 12/8*
+### 92 · 114 · Il confronto prima e dopo, dentro l'operazione — *proposta mia, dall'analisi di filerobot-image-editor chiesta da Marco il 12/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1087,7 +1076,7 @@
 
 ---
 
-### 94 · 115 · Una diapositiva-immagine torna modificabile — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8*
+### 93 · 115 · Una diapositiva-immagine torna modificabile — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1140,6 +1129,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **77** | **la pagina d'ingresso e' spoglia** | Chiusa il 9/8. Pannello diviso: il valore accanto al modulo invece che da nessuna parte. ⛔ La repository indicata NON e' stata usata — Nazia-99/Premium-Sign-Up-Login-UI non ha licenza, quindi per difetto tutti i diritti riservati: stessa idea, rifatta col… |
 | ✅ **COMPLETATA** | **76** | **i prezzi vecchi escono da _landing.html** | CHIUSA il 9/8, su richiesta di Marco. La diagnosi del 6/8 era giusta in pieno: una mina, non un difetto vivo. Rimisurato sul sito vivo — di quelle cifre non ne arriva nessuna, perche' localizeLandingHtml sostituisce l'intera sezione con l'invito alla beta a… |
 | ✅ **COMPLETATA** | **88** | **la quota AI cambia col piano** | Chiusa l'8/8 sera. Fino a quel giorno non esisteva nessun tetto per piano: chi paga e chi non paga avevano lo stesso trattamento, quindi il Pro non offriva la cosa che la pagina dei prezzi gli attribuisce. Adesso aiMese sta nel listino canonico (gratis 40 ·… |
+| ✅ **COMPLETATA** | **124** | **completare il compositore fino alla singola occorrenza** | Chiusa il 12/8. Il documento conserva un pageOrder leggero: si seleziona qualunque pagina fisica — anche una settimana o giornata specifica — e la si porta prima, su, giù o ultima senza materializzare 456 tele. Anteprima, miniature, navigazione, PDF e firma… |
 | ✅ **COMPLETATA** | **98** | **ogni consegna dice cosa posso fare da solo** | Chiusa l'8/8 sera, ed è stata Marco a chiuderla chiedendola per la sesta volta. Era «una riga in CLAUDE.md, non un lavoro» — e non essendo scritta veniva rispettata a intermittenza. Adesso è la regola 21, e pretende tre cose che prima si perdevano: due elenchi… |
 | ✅ **COMPLETATA** | **X90** | **Stripe live: otto prezzi e webhook completo** | Verificato il 10/8 in produzione: presenti: 8, attese: 8, nessun mancante/duplicato; endpoint con sette eventi, compresi rimborso e contestazione. |
 | ✅ **COMPLETATA** | **X91** | **Search Console non segnala più pagine ingannevoli** | Il pannello Problemi di sicurezza mostra “Nessun problema rilevato”; la causa tecnica era già stata rimossa. |
