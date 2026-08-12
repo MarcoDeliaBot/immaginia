@@ -24,6 +24,43 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (quarto blocco) - che cosa resta davvero delle immagini generate
+
+Marco ha chiesto: «Le immagini create rimangono in memoria da qualche parte?
+Se si', dal pannello Admin devo poter vedere tutte le immagini generate con
+tanto di prompt». Ha confermato l'inserimento in roadmap dopo che gli e' stato
+riassunto l'obiettivo.
+
+La risposta verificata nel codice e' **si', ma non per tutte**. La migrazione
+v39 crea `immagine_generata`; `salvaImmagineGenerata()` salva il file nello
+storage e una riga con proprietario, prompt, misure e data. Lo fa pero' soltanto
+quando `pianoPerLeQuote()` restituisce un piano a pagamento e pota oltre le
+ultime **100 immagini per persona**. Il prompt registrato e' quello arrivato
+all'API, tagliato a 500 caratteri: dalla pagina dedicata contiene anche
+l'ampliamento dello stile aggiunto da `buildImagePrompt()`, non due campi
+separati «testo originale» e «testo inviato al modello».
+
+Per gli utenti gratuiti il server non conserva il file. L'immagine generata e'
+un `data:` URL tenuto nello stato della pagina e scompare quando la pagina si
+chiude; `localStorage` ricorda soltanto la ricetta testuale. Quelle immagini
+non si possono ricostruire dopo. Anche per i file conservati manca oggi la vista
+chiesta: `/api/ai/immagini` filtra per la persona autenticata e l'Admin non ha
+una rotta globale ne' una galleria.
+
+La nuova voce **117** registra quindi due confini distinti. La prima tranche
+mostra nell'Admin tutte le immagini che esistono davvero nello storage, con
+prompt, proprietario, data, misure, ricerca, paginazione e apertura
+dell'originale; l'accesso e' riservato, tracciato e non permette cancellazioni
+accidentali. Per conservare anche ogni generazione gratuita futura serve prima
+una decisione di prodotto e privacy: informativa prima della generazione,
+base giuridica o consenso, durata, cancellazione, tracciamento degli accessi e
+tetto di costo. In quella eventuale seconda tranche si salvano separatamente
+prompt scritto dall'utente e prompt ampliato inviato al modello. La roadmap non
+chiama «tutte» immagini che oggi non sono mai state memorizzate.
+
+Questo blocco e' soltanto documentale: non aggiunge ancora la galleria Admin e
+non cambia la politica di conservazione.
+
 ## 12 agosto 2026 (terzo blocco) - Planner: temi privati, account e Community esplicita
 
 Marco ha chiarito che **Studio Immaginia deve restare sempre**: non viene

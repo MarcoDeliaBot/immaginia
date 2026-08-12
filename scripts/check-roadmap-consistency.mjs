@@ -4464,6 +4464,9 @@ const CODA_CANONICA = [
   // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
   // gia' localizzata; la voce riguarda titolo, sottotitolo e i 32 dizionari.
   { voce: 116, nome: "la pagina di accesso parla con la voce di Immaginia", stato: "La pagina di accesso parla con la voce di Immaginia", pubblica: null },
+  // 12/8: richiesta diretta di Marco. Prima si espongono nell'Admin i file
+  // conservati davvero; l'eventuale conservazione di tutti richiede privacy e costi.
+  { voce: 117, nome: "l Admin vede immagini generate e prompt", stato: "Il pannello Admin vede le immagini generate e il loro prompt", pubblica: null },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.

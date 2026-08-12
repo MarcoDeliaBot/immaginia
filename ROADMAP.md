@@ -1,5 +1,20 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
+> **Il pannello Admin vede le immagini generate che Immaginia conserva — 12
+> agosto 2026.** La verifica del codice ha dato una risposta precisa: oggi il
+> server conserva nello storage e nella tabella `immagine_generata` soltanto le
+> ultime **100 immagini degli abbonati reali**, insieme al prompt ricevuto dal
+> modello, misure e data. Per gli utenti gratuiti l'immagine resta nella memoria
+> della pagina e il solo testo della richiesta vive nel browser: chiudendo la
+> pagina, l'immagine non è recuperabile. Inoltre l'Admin non ha né una rotta né
+> una galleria globale. La nuova voce **117**, richiesta direttamente da Marco,
+> aggiunge una sezione riservata agli amministratori autorizzati per vedere le
+> immagini realmente conservate con prompt, proprietario, data e misure. Se si
+> vorrà estenderla letteralmente a **tutte** le generazioni future, comprese
+> quelle gratuite, prima andranno decisi informativa, consenso, durata,
+> cancellazione e costo dello spazio: la roadmap non finge che quei file
+> esistano già. Questo intervento è soltanto documentale.
+>
 > **La pagina di accesso parla con una voce propria, e due ipotesi AI tornano
 > «da studiare» — 12 agosto 2026.** Marco ha approvato per `/sign-in` il titolo
 > «Il tuo studio creativo. Intelligente, collaborativo, davvero tuo.» e il
@@ -253,7 +268,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **68 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **69 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -510,10 +525,11 @@ blocco»), con la **release 103**.
 | **62** | **96** — i limiti veri sulla pagina di confronto *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
 | **63** | **97** — i poster che dicono qualcosa *(ritrovata l'8/8 rileggendo 638 messaggi)* | ⚠️ **Mai registrata da nessuna parte** prima dell'8/8: il dettaglio, con la citazione di Marco e la data, sta nella tabella qui sotto |
 | **64** | 🟠 **116** — `/sign-in` parla con la voce di Immaginia *(Marco, 12/8)* | La pagina è già localizzata in 32 lingue: si sostituisce il vecchio confronto con Canva col titolo approvato, si aggiunge il sottotitolo e si traducono entrambi in ogni dizionario, senza cambiare modulo o flussi di accesso. |
-| **65** | **112** — ritocco del ritratto ed effetti «cartone» *(proposta mia, 12/8 · da studiare)* | I 18/21 MB misurano il peso, non il diritto d'uso: nessun modello entra finché licenze di codice, singoli pesi e dati non risultano commercialmente compatibili. Il ritocco del volto non entra nel browser. |
-| **66** | **113** — il pennello dice cosa vuole, non solo dove *(proposta mia, 12/8)* | La Gomma Magica oggi cancella e basta: tre pennelli (aggiungi, togli, ricolora) tolgono di mezzo il campo di testo |
-| **67** | **114** — il confronto prima e dopo dentro l'operazione *(proposta mia, 12/8)* | E' il gesto che rende visibile il valore di ogni funzione AI, e non esiste |
-| **68** | **115** — una diapositiva-immagine torna modificabile *(proposta mia, 12/8)* | Esportiamo in PowerPoint e non importiamo: chi arriva da un altro strumento porta i suoi file |
+| **65** | 🟠 **117** — l'Admin vede immagini generate e prompt *(Marco, 12/8)* | Oggi si conservano solo le ultime 100 immagini degli abbonati reali; l'Admin non le può vedere. Prima si espone ciò che esiste davvero, poi un'eventuale conservazione di tutte le generazioni richiede una politica esplicita su privacy, durata, cancellazione e costi. |
+| **66** | **112** — ritocco del ritratto ed effetti «cartone» *(proposta mia, 12/8 · da studiare)* | I 18/21 MB misurano il peso, non il diritto d'uso: nessun modello entra finché licenze di codice, singoli pesi e dati non risultano commercialmente compatibili. Il ritocco del volto non entra nel browser. |
+| **67** | **113** — il pennello dice cosa vuole, non solo dove *(proposta mia, 12/8)* | La Gomma Magica oggi cancella e basta: tre pennelli (aggiungi, togli, ricolora) tolgono di mezzo il campo di testo |
+| **68** | **114** — il confronto prima e dopo dentro l'operazione *(proposta mia, 12/8)* | E' il gesto che rende visibile il valore di ogni funzione AI, e non esiste |
+| **69** | **115** — una diapositiva-immagine torna modificabile *(proposta mia, 12/8)* | Esportiamo in PowerPoint e non importiamo: chi arriva da un altro strumento porta i suoi file |
 | ✅ | ~~**98** — ogni consegna dice cosa posso fare da solo~~ | **Chiusa l'8/8 sera, ed è stata Marco a chiuderla chiedendola per la sesta volta.** Era «una riga in `CLAUDE.md`, non un lavoro» — e non essendo scritta veniva rispettata a intermittenza. Adesso è la **regola 21**, e pretende tre cose che prima si perdevano: due elenchi separati in ordine di priorità, ogni riga «serve Marco» con **URL, etichetta esatta del pulsante e tempo**, e l'**origine** di ogni voce che propongo io — perché molte voci di coda le hanno scritte sessioni Claude, non lui, e spacciarle per lavoro dovuto gli fa scegliere su premesse false |
 
 ---
@@ -683,6 +699,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 114 | **Il confronto prima e dopo, dentro l'operazione** — *proposta mia, dall'analisi di filerobot-image-editor chiesta da Marco il 12/8* | Un cursore che scopre l'originale sotto il risultato, per rimozione sfondo, ingrandimento, gomma magica e filtri. **Cercato nell'editor: non c'e'.** ⚠️ **Non e' la voce 41**: quella confronta due **versioni salvate**, questa vive dentro **una singola operazione** — e' il gesto che rende visibile il valore di una funzione AI nel momento esatto in cui finisce, che e' anche il momento in cui l'utente decide se fidarsi. Si fa in canvas, nessuna dipendenza nuova. ⚠️ **Di filerobot si prende l'idea, non il codice**: e' MIT ma gira su **Konva** e noi su **Fabric.js** — stessa situazione di `vue-fabric-editor` nel documento 05, si traducono i moduli. E il resto del suo elenco ce l'abbiamo gia': luminosita', contrasto, tinta, saturazione, nitidezza, sfocatura, vibranza, grana e vignettatura sono tutte nell'editor, misurate. |
 | 115 | **Una diapositiva-immagine torna modificabile** — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8* | ⚠️ **C'e' un'asimmetria, e non era scritta da nessuna parte**: con `pptxgenjs` **esportiamo** in PowerPoint, ma un PPTX o una diapositiva-immagine di qualcun altro **non si importano**. Chi arriva da un altro strumento porta i suoi file: e' la stessa leva per cui l'import PSD era stato definito «un differenziatore enorme» nel documento 05. **La tassonomia da rubare** e' la parte che oggi manca ai Livelli Magici: il testo leggibile torna **casella di testo**, la geometria semplice torna **forma**, e cio' che non si smonta **resta un'immagine dichiarata** invece di essere indovinata. ⛔ **Il confine lo dettano gli autori stessi di quella skill**: la ricostruzione a colpi di agente costa **oltre dieci minuti a pagina**, dieci pagine bruciano una quota di cinque ore, e loro scrivono di non usarla senza un bisogno forte. Qui si fa **deterministico e istantaneo**, come i Livelli Magici di oggi — e se una pagina non si smonta, lo si dice invece di inventarla. |
 | 116 | **La pagina `/sign-in` parla con la voce di Immaginia** — *chiesta e copy approvato da Marco il 12/8* | La pagina non e' da tradurre da zero: `SignInCard` e `PannelloValore` usano gia' `useI18n`, e il vecchio `auth.valore.titolo` esiste in **tutti i 32 dizionari**. Va sostituito, senza un confronto diretto col concorrente, con il titolo approvato: **«Il tuo studio creativo. Intelligente, collaborativo, davvero tuo.»** Va aggiunto sotto il nuovo sottotitolo: **«Crea, collabora e automatizza con un’AI che comprende davvero il tuo progetto.»** Entrambi diventano chiavi del gruppo i18n dell'accesso e ricevono una traduzione naturale in ogni lingua supportata, con fallback inglese e nessuna frase italiana hardcoded. Il resto non si rompe: immagine, tre righe di valore, email/password, Google/GitHub, errori OAuth, privacy e termini restano dove sono. Il confine: parita' delle chiavi fra 32 dizionari, nessuna chiave grezza, impaginazione leggibile a 375 px e nessun ritorno del vecchio slogan su `/sign-in`. |
+| 117 | **Il pannello Admin vede le immagini generate e il loro prompt** — *chiesta da Marco il 12/8, dopo aver chiesto se le immagini restano in memoria* | **La risposta verificata e' sì, ma solo in parte.** `salvaImmagineGenerata()` scrive nello storage e in `immagine_generata` soltanto per gli abbonati reali; conserva le ultime **100** per persona e registra chiave, `userId`, prompt ricevuto dall'API (tagliato a 500 caratteri), larghezza, altezza e data. Gli utenti gratuiti ricevono invece un `data:` URL che vive nella pagina; il loro storico locale conserva il testo, non il file. Oggi `/api/ai/immagini` mostra a ciascuno soltanto le proprie e l'Admin non ha una lettura globale. **Prima tranche:** nuova sezione Admin riservata ai ruoli autorizzati, con griglia paginata delle immagini realmente conservate, prompt conservato (per lo storico attuale al massimo 500 caratteri), proprietario, data, dimensioni, ricerca per utente/testo/data e apertura dell'originale; nessun accesso dedotto dal percorso del file, registro delle visualizzazioni amministrative e nessuna cancellazione accidentale dalla griglia. **Seconda decisione, necessaria prima di promettere “tutte”:** per conservare anche ogni generazione gratuita bisogna salvare separatamente prompt originale e prompt ampliato inviato al modello, modello/fornitore e stato, e stabilire informativa visibile prima della generazione, base giuridica/consenso, tempo di conservazione, diritto di cancellazione, accessi tracciati e tetto di spesa. Le immagini storiche gratuite non si possono recuperare retroattivamente. |
 
 ### Non miei — aspettano qualcosa che non ho
 
