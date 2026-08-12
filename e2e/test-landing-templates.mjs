@@ -52,6 +52,14 @@ check(
   (await section.locator(".thumb.real img").count()) === 8,
   "ogni card usa una vera miniatura, non un gradiente finto",
 );
+// ⚠️ L'ORDINE DI QUESTE DUE RIGHE È IL CONTROLLO (12/8). Le miniature nascono
+// `loading="lazy"` (localized-landing.tsx) e `#template` è la quinta sezione
+// della pagina: fuori dallo schermo il browser non le scarica proprio, e
+// l'attesa qui sotto scadeva a 30s senza che niente fosse rotto. `visible`
+// di Playwright non basta: vuol dire "ha un riquadro", non "è nello schermo".
+// Prima si porta la sezione sotto gli occhi, poi si pretende che le immagini
+// siano caricate — altrimenti si misura la soglia di pigrizia di Chromium.
+await section.scrollIntoViewIfNeeded();
 await page.waitForFunction(() =>
   Array.from(document.querySelectorAll("#template .thumb.real img")).every(
     (image) => image.complete && image.naturalWidth > 0,
@@ -81,7 +89,6 @@ const screenshotPath = path.join(
   process.env.TEMP || process.env.TMP || "/tmp",
   "immaginia-landing-templates.png",
 );
-await section.scrollIntoViewIfNeeded();
 await page.waitForTimeout(600);
 await section.screenshot({ path: screenshotPath });
 console.log(`  · tavola controllo visivo: ${screenshotPath}`);

@@ -1,6 +1,7 @@
 // Test 10 nuove lingue europee: selettore, bandiere, lazy-load, traduzione UI.
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
+import { CODICI_LINGUA, NUMERO_LINGUE } from "./lingue.mjs";
 
 const ok = [];
 const ko = [];
@@ -36,7 +37,14 @@ await page.locator('[data-testid="lang-dropdown"]').click();
 await page.waitForSelector('[data-testid="lang-menu"]', { timeout: 5000 });
 const codes = await page.$$eval('[data-testid="lang-menu"] button[data-testid^="lang-"]',
   (bs) => bs.map((b) => b.getAttribute("data-testid").replace("lang-", "")));
-check(codes.length === 32, `32 lingue nel selettore (trovate ${codes.length})`);
+// Il numero non si scrive qui (12/8): lo dichiara `src/lib/i18n/lingue.ts`.
+// Scritto a mano, diventava falso nel momento esatto in cui entrava una
+// lingua nuova — ed e' successo con arabo, cinese, giapponese e coreano.
+check(
+  codes.length === NUMERO_LINGUE &&
+    CODICI_LINGUA.every((codice) => codes.includes(codice)),
+  `il selettore mostra tutte e sole le ${NUMERO_LINGUE} lingue dichiarate (trovate ${codes.length})`,
+);
 const missing = NEW.filter((c) => !codes.includes(c));
 check(missing.length === 0, `tutte le 10 nuove presenti${missing.length ? " (mancano " + missing.join(",") + ")" : ""}`);
 

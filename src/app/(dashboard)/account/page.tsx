@@ -799,8 +799,8 @@ const AccountPage = () => {
             onClick={() => setLangOpen((o) => !o)}
             className="flex w-full items-center gap-2.5 rounded-xl border bg-white px-3 h-11 text-[15px] transition hover:border-primary/50"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             {currentLang.flagSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img src={currentLang.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
             ) : (
               <span aria-hidden className="h-4 w-6 shrink-0 text-center text-[15px] leading-4">{currentLang.flag}</span>
@@ -829,8 +829,8 @@ const AccountPage = () => {
                       : "hover:bg-slate-100",
                   )}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   {l.flagSrc ? (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={l.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
                   ) : (
                     <span aria-hidden className="h-4 w-6 shrink-0 text-center text-[15px] leading-4">{l.flag}</span>

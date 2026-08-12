@@ -35,7 +35,7 @@ import path from "node:path";
 
 import { chromium } from "playwright";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 const fallite = [];
 const check = (c, m) => {
@@ -182,7 +182,7 @@ for (const g of gruppi) {
   check(Array.isArray(PAGINE[g]) && PAGINE[g].length > 0, `il gruppo «${g}» ha una pagina dove si vede`);
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions);
 const ctx = await browser.newContext({ locale: "en-US" });
 
 // Una chiave grezza si riconosce da sola: prefisso noto, punto, e nessuno

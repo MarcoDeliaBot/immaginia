@@ -13,6 +13,21 @@
 // Uso: node e2e/run.mjs <file1> <file2> …
 import { spawn } from "child_process";
 
+import { percorsoBrowser } from "./e2e-base.mjs";
+
+// IL BROWSER, PASSATO AI FIGLI (12/8). Un centinaio di prove legge
+// `process.env.CHROMIUM_PATH` per conto suo: se nessuno l'ha dichiarata
+// cercano il browser di Playwright, che su una macchina senza
+// `~/.cache/ms-playwright` non esiste — e cadono tutte insieme sul primo
+// `launch()`, con un errore che parla della cache mancante e non del Chrome
+// che invece c'e'. Lo risolviamo una volta sola qui, cosi' vale anche
+// lanciando il runner a mano, fuori da `npm run staging`.
+const ENV_PROVE = { ...process.env };
+if (!ENV_PROVE.CHROMIUM_PATH) {
+  const browser = percorsoBrowser();
+  if (browser) ENV_PROVE.CHROMIUM_PATH = browser;
+}
+
 const files = process.argv.slice(2);
 if (!files.length) {
   console.error("uso: node e2e/run.mjs <test1.mjs> [test2.mjs …]");
@@ -51,7 +66,7 @@ const runOne = (file) =>
     const started = now();
     const child = spawn(process.execPath, [file], {
       stdio: ["ignore", "pipe", "pipe"],
-      env: process.env,
+      env: ENV_PROVE,
       windowsHide: true,
     });
     let timedOut = false;

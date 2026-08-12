@@ -1,7 +1,9 @@
 import { chromium } from "playwright";
 
+import { launchOptions } from "./e2e-base.mjs";
+
 const base = process.env.BASE_URL || "http://localhost:3100";
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch(launchOptions);
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const failures = [];
 const check = (ok, label) => { if (!ok) failures.push(label); };

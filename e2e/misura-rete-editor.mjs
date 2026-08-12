@@ -17,7 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 const ROTTE = process.argv.slice(2).length
   ? process.argv.slice(2)
@@ -25,7 +25,7 @@ const ROTTE = process.argv.slice(2).length
 
 const kb = (n) => (n / 1024).toFixed(1).padStart(8) + " kB";
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions);
 
 console.log("\nByte SCARICATI DALLA RETE all'apertura (cache vuota, una visita pulita)\n");
 console.log("  rotta            totale     JS tot   JS iniz       CSS   immagini    font  richieste");

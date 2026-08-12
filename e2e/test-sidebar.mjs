@@ -2,6 +2,7 @@
 // Billing, supporto in fondo, voce Impostazioni account + pagina /account.
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
+import { NUMERO_LINGUE } from "./lingue.mjs";
 
 const ok = [];
 const ko = [];
@@ -192,13 +193,13 @@ check(await page.locator('[data-testid="account-upgrade"]').count() === 1, "uten
 check(await page.locator('[data-testid="account-langs"]').count() === 1, "sezione Lingua con selettore");
 check(await page.locator('[data-testid="account-logout"]').count() === 1, "pulsante Logout");
 
-// Le 32 lingue non sono più 32 pulsanti in fila: dal 19/7 il selettore è una
+// Le lingue non sono più un pulsante per una in fila: dal 19/7 il selettore è una
 // TENDINA che mostra la lingua corrente e apre l'elenco. Contarle a tendina
 // chiusa dava 1 — cioè il difetto era nel test, non nel selettore.
 await page.click('[data-testid="lang-dropdown"]');
 await page.waitForSelector('[data-testid="lang-menu"]', { timeout: 8000 });
 const nLangs = await page.locator('[data-testid="lang-menu"] button').count();
-check(nLangs === 32, `32 lingue nella tendina dell'account (${nLangs})`);
+check(nLangs === NUMERO_LINGUE, `${NUMERO_LINGUE} lingue nella tendina dell'account (${nLangs})`);
 
 // cambio lingua funziona
 await page.locator('[data-testid="account-lang-it"]').click();

@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA BARRA DELL'EDITOR SEGUE L'ACCOUNT, NON IL BROWSER (9/8)
@@ -47,7 +47,7 @@ const check = (ok, msg) => {
   if (!ok) fallite.push(msg);
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions);
 const errori = [];
 
 // Che cosa parte verso l'account: si registra, non si simula.

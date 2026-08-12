@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // I RIQUADRI COLORATI DELLA CONSOLE SI LEGGONO, E HANNO IL COLORE GIUSTO (9/8)
@@ -39,7 +39,7 @@ const check = (ok, msg) => {
   if (!ok) fallite.push(msg);
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions);
 const pg = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 
 // I tre stati del pannello, e il colore che ognuno deve avere. La `tinta` dice

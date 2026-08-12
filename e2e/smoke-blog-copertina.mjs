@@ -23,7 +23,7 @@
 // qui non si finge di provarlo.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 // ⚠️ L'INDIRIZZO ARRIVA DAL MODULO CONDIVISO (corretto il 9/8).
 // Qui c'era una copia locale che leggeva SOLO `E2E_BASE_URL`, mentre
@@ -43,7 +43,7 @@ const check = (ok, msg) => {
   if (!ok) failures.push(msg);
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions);
 try {
   const pg = await browser.newPage();
   await pg.goto(`${BASE}/dev/blog-copertina-preview`, { waitUntil: "domcontentloaded" });

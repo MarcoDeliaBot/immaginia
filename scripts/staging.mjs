@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 
+import { percorsoBrowser } from "../e2e/e2e-base.mjs";
 import { TUTTE_LE_SUITE } from "../e2e/suite-groups.mjs";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -54,6 +55,15 @@ const env = {
   // a casa propria.
   BASE_URL,
   E2E_BASE_URL: BASE_URL,
+  // IL BROWSER (12/8). Circa centosessanta prove leggono `CHROMIUM_PATH`
+  // per conto loro, quindi non basta che `launchOptions` sappia
+  // risolversi da solo: se nessuno l'ha dichiarata la mettiamo qui, una
+  // volta, per tutte le suite. Cosi' `npm run staging` funziona senza
+  // doversi ricordare una variabile — e chi la dichiara continua a
+  // vincere, perche' `percorsoBrowser()` la guarda per prima.
+  // Se non c'e' niente da mettere non si scrive nulla: una variabile
+  // vuota direbbe «cercalo qui», che e' peggio del silenzio.
+  ...(percorsoBrowser() ? { CHROMIUM_PATH: percorsoBrowser() } : {}),
 };
 
 // ── L'ELENCO NON STA PIU' QUI (30/7) ────────────────────────────────────────
