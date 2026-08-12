@@ -3063,8 +3063,14 @@ const testiLegali = read("src/features/legal/legal-testi.ts");
   const codici = read("src/lib/i18n/lingue.ts");
   const elencate = [...codici.matchAll(/"([a-z]{2})",/g)].map((m) => m[1]);
   check(
-    elencate.length === 32 && new Set(elencate).size === 32,
-    `l'elenco delle lingue ne dichiara trentadue distinte (${elencate.length})`,
+    // ⚠️ 12/8: qui c'era `=== 32` due volte, ed e' diventato falso nel momento
+    // esatto in cui sono entrate arabo, cinese, giapponese e coreano. La cosa
+    // vera da sorvegliare non e' il numero, sono DUE invarianti: che non ci
+    // siano doppioni (un codice ripetuto rompe il caricatore in silenzio) e che
+    // non se ne perdano per strada. Trentadue e' il pavimento storico, non il
+    // tetto.
+    elencate.length === new Set(elencate).size && elencate.length >= 32,
+    `l'elenco delle lingue non ha doppioni e non ne perde (${elencate.length} dichiarate, ${new Set(elencate).size} distinte)`,
   );
 
   // 1. OGNI LINGUA HA LE SUE PAROLE, SU DISCO.

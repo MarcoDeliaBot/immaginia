@@ -24,6 +24,108 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (sesto blocco) - il sito smette di parlare inglese a chi non lo parla
+
+Marco, stamattina: «*il tedesco cade sull'inglese. Questo e' inaccettabile... le
+home page devono essere in tutte le lingue, come il sito deve essere tradotto in
+ogni singola parte in tutte le lingue. Anche in Swahili*». Due consegne, e la
+prima e' molto piu' grande di come l'avevo raccontata ieri sera.
+
+**PRIMA META' — non era il tedesco, erano ventotto lingue su trentadue.**
+L'applicazione parla 32 lingue; `LANGUAGE_TO_LOCALE` ne conosceva **4** (en, it,
+pt, ru). Tutte le altre — francese, spagnolo, olandese, polacco, greco, i tre
+nordici, i tre baltici, i balcanici, catalano, basco, irlandese, maltese,
+islandese — atterravano su `/en_us`. I dizionari c'erano gia' e completi:
+mancava solo il marketing. Adesso le home sono **37** e le lingue che cadono
+sull'inglese sono **zero**, misurato contro il codice vero.
+Il compilatore ha trovato una struttura che mi era sfuggita: credevo servissero
+due file, il tipo `Record<LandingLocale>` ne ha preteso una terza (`CORE_COPY`,
+il testo vero della pagina). Una home costa **45 stringhe**, non 24.
+Sitemap e hreflang non sono stati toccati: derivano da `LANDING_LOCALE_CODES` e
+hanno preso le 37 da soli. `tests/lingue-home.test.ts` e' il cancello nuovo, e
+prende l'elenco da `CODICI_LINGUA` — la fonte, non una copia che invecchia.
+**Collaudato rompendolo** due volte (tolto il tedesco, poi francese+svedese+
+maltese): rosso entrambe, verde al ripristino, file byte-identico.
+
+**SECONDA META' — arabo, cinese, giapponese e coreano entrano nel prodotto.**
+E' la voce 40, l'unico posto dove **mentivamo in produzione**: le home lo
+promettevano dal 25/7 e l'applicazione non ne parlava nessuna.
+⚠️ **E una riga della voce 40 era falsa**: diceva che ogni lingua nuova pesa sul
+pacchetto iniziale, e ci legava la dipendenza dalla voce 32. Misurato: i
+dizionari si caricano con `import()` dinamico, un pezzo per lingua. Il tappo
+dichiarato non c'era, e ha tenuto ferma quella voce per giorni.
+Sono **quattro e non cinque**: `zh_cn` e `zh_tw` sono due home ma una lingua
+sola d'interfaccia.
+
+**⚠️ TRE COSE TROVATE FACENDO, CHE NESSUNO STAVA GUARDANDO.**
+1) La sonda dell'alfabeto trattava **ogni** carattere CJK, arabo o ebraico come
+   un errore — giusto finche' le lingue erano tutte europee. E aveva un buco
+   proprio li': l'hangul coreano sta a U+AC00, **fuori** dall'intervallo che
+   guardava, quindi il coreano non sarebbe stato controllato da nessuno.
+   Riscritta: ogni scrittura dichiara chi puo' usarla, con sei controlli
+   positivi nei due versi.
+2) Una regola che avevo aggiunto **io** era sbagliata: vietava i caratteri a
+   larghezza piena, ma il progetto usa apposta «＋» (U+FF0B) come simbolo.
+   Segnalava **96 righe legittime in 32 lingue**. Tolta, col motivo scritto.
+3) `LINGUE_CONFERMA.length === 32` era un numero scritto a mano in una prova, ed
+   e' diventato falso nel momento esatto in cui la lingua trentatreesima e'
+   entrata. Derivato.
+
+**⚠️ E UN ERRORE DI METODO MIO, che vale la pena scrivere.** Per generare i
+dizionari ho estratto le chiavi con un'espressione che non ammetteva il
+trattino, e ho perso quattro chiavi (`animate.kind.scorri-*`). Il mio controllo
+diceva «combacia con `de.ts`» — ma **confrontava due letture dello stesso
+lettore rotto**: una sonda che si valida da sola non vale niente. L'ha preso
+`tsc`.
+
+**⚠️ I TESTI LEGALI: prima li avevo lasciati in inglese, e una prova mi ha dato
+torto.** Avevo scritto che tradurre il modulo di recesso dell'allegato I(B)
+della direttiva 2011/83/UE in lingue che nessuno qui rilegge era un rischio
+scaricato sul cliente. La prova «*nessuna lingua e' rimasta in italiano o in
+inglese per sbaglio*» li ha bocciati, e aveva ragione: un cliente arabo che
+riceve la conferma d'ordine in inglese **e' esattamente il difetto che quella
+prova esiste per impedire**. Tradotti, 70 chiavi per lingua, con i segnaposto
+verificati uno per uno e un controllo positivo che se ne toglie uno lo vede.
+⛔ Restano da far rileggere a un legale prima di vendere in quei mercati.
+
+**⚠️ E DUE DIFETTI NEGLI ATTREZZI, trovati provando a usarli.**
+1) **`i18n-traduci` non poteva tradurre sei chiavi, e nessuno lo sapeva.** Il
+   suo lettore pretende chiave e valore sulla STESSA riga; in `en-ordine.ts` sei
+   valori lunghi stanno a capo (`ordine.spunta.pagare`, `ordine.disdetta`,
+   `ordine.nonAttivo`…). Lo strumento le dichiarava «assenti in inglese» e —
+   qui sta il danno — **rifiutava l'intero carico**, quindi quelle sei chiavi
+   erano intraducibili e si portavano dietro tutte le altre del file. Corretto:
+   le righe spezzate si riuniscono prima di leggerle. La scrittura resta riga
+   per riga di proposito, cosi' un caso non previsto si ferma senza scrivere.
+   ⚠️ E' **lo stesso identico difetto** che avevo fatto io mezz'ora prima
+   generando i dizionari. Due volte la stessa forma, in due punti diversi: non
+   e' distrazione, e' che leggere un file di configurazione riga per riga
+   sembra sempre abbastanza finche' un valore va a capo.
+2) `elencate.length === 32` nel cancello della roadmap: un altro numero scritto
+   a mano, falso appena entra la lingua trentatreesima. Sostituito con le due
+   invarianti vere — niente doppioni, e non se ne perdono per strada.
+
+**E la pagina d'ordine e' tradotta.** Il cancello «*nessun dizionario lascia in
+inglese le formule dell'ordine*» ha bocciato le quattro lingue nuove, e aveva
+ragione: `ordine.spunta.pagare` e' il riconoscimento dell'obbligo di pagare e
+`ordine.spunta.attivazione` l'avviso sulla perdita del recesso — un cliente non
+puo' accettarle in una lingua che non parla. **21 chiavi per lingua**, applicate
+con lo strumento del progetto (che riscrive solo cio' che e' identico
+all'inglese, quindi non puo' calpestare lavoro fatto).
+⚠️ In arabo avevo scritto «quattordici» in lettere: una prova pretende la cifra,
+e ha ragione — la conferma d'ordine cita la casella ESATTA che il cliente ha
+visto sullo schermo. Corretto nei due posti insieme, cosi' le frasi restano
+identiche.
+
+**Quello che resta**, e non e' poco: i **2176 messaggi dell'interfaccia** sono
+ancora in inglese in tutte e quattro le lingue nuove. Il binario e' quello della
+campagna del 10/8: `i18n-traduci` riscrive solo cio' che e' identico
+all'inglese, `i18n-controlla` dice quanto manca.
+
+Prove: `tsc --noEmit` 0 errori · `test:unit` 2619/2619 · `i18n-controlla` 9
+controlli positivi superati, 0 sonde rotte, 0 righe fuori alfabeto, e le 32
+lingue preesistenti senza un difetto nuovo. Commit `3e7bbd39` e `c4cfa234`.
+
 ## 12 agosto 2026 (quinto blocco) - il Planner entra dalla Dashboard e il Gratis firma solo due pagine
 
 Marco ha chiesto di non trattare più il Planner come un accessorio dell'editor:

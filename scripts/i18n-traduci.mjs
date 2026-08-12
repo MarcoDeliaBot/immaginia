@@ -49,10 +49,25 @@ if (!lingua || !payloads.length) {
 // restando silenziosamente a zero sostituzioni.
 const RIGA = /^ {2}("(?:[^"\\]|\\.)*")\s*:\s*("(?:[^"\\]|\\.)*")\s*,\s*\r?$/;
 
-/** Legge un file-dizionario e torna la mappa chiave → valore. */
+/** Legge un file-dizionario e torna la mappa chiave → valore.
+ *
+ * ⚠️ 12/8 — LE CHIAVI COL VALORE SULLA RIGA SOTTO ERANO INVISIBILI.
+ * `RIGA` pretende chiave e valore sulla stessa riga, e in `en-ordine.ts` sei
+ * valori lunghi stanno a capo (`ordine.spunta.pagare`, `ordine.disdetta`…).
+ * Risultato: lo strumento le dichiarava «assenti in inglese» e — peggio —
+ * rifiutava l'INTERO carico, quindi quelle sei chiavi erano intraducibili e si
+ * portavano dietro tutte le altre. Qui le righe spezzate si riuniscono PRIMA
+ * di leggerle. La scrittura resta riga per riga: se un giorno un dizionario
+ * tradotto avesse un valore a capo, il controllo «attese N sostituzioni» lo
+ * fermerebbe senza scrivere niente — che e' il fallimento giusto.
+ */
 const leggiDizionario = (file) => {
   const map = new Map();
-  for (const riga of readFileSync(join(DIR, file), "utf8").split("\n")) {
+  const testo = readFileSync(join(DIR, file), "utf8").replace(
+    /^( {2}"(?:[^"\\]|\\.)*")\s*:\s*\r?\n\s*/gm,
+    "$1: ",
+  );
+  for (const riga of testo.split("\n")) {
     const m = RIGA.exec(riga);
     if (m) map.set(JSON.parse(m[1]), JSON.parse(m[2]));
   }
