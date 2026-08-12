@@ -6,8 +6,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // «METTILA IN UN DOCUMENTO CHE POSSO RILEGGERE» (Marco, 7/8)
 //
 // ── PERCHÉ SI GENERA E NON SI SCRIVE ──
-// Marco ha chiesto un documento con due liste: cosa posso fare da solo, e cosa
-// serve a lui. Scriverlo a mano sarebbe stato più veloce e **sbagliato**: un
+// Marco ha chiesto un documento unico, leggibile con dislessia e ADHD: ordine,
+// stato reale, responsabile e prossimo passo devono stare nella stessa riga.
+// Scriverlo a mano sarebbe stato più veloce e **sbagliato**: un
 // elenco copiato dalla roadmap invecchia alla prima voce chiusa, e questo
 // progetto ha passato il 6 e il 7 agosto a pagare esattamente quel difetto —
 // 29 richieste ritrovate rileggendo due mesi di conversazioni, tredici delle
@@ -21,7 +22,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // numero della voce, non il nome per esteso. Marco il 7/8: «*io vedo che manca
 // sempre qualche pezzo… queste cose io non le leggo, fammi capire dove sono
 // scritte*». Erano tutte in coda: illeggibili, non assenti. Questo file mette
-// **il nome intero accanto a ogni posizione**, che è l'unica cosa che mancava.
+// **il nome intero accanto a ogni posizione**. Dal 12/8 unisce anche i passi di
+// Marco e degli esterni: non esistono più una lista «mia» e una «sua» che si
+// contraddicono. Le completate e lo storico restano visibili, ma fuori coda.
 //
 // ── PERCHÉ ESPONE UNA FUNZIONE E SCRIVE SOLO SE LO ESEGUI (8/8) ──
 // La frase «se le due cose divergono ha ragione la roadmap» era una **buona
@@ -56,6 +59,135 @@ const pulisci = (t) =>
     .replace(/`/g, "")
     .trim();
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LO STATO NON SI INDOVINA DAL COLORE DELLA RIGA (12/8)
+//
+// La vecchia lista chiamava tutte le 69 voci «aperte»: una voce mai cominciata,
+// una col codice completo che aspettava una prova vera e una bloccata da una
+// decisione sembravano la stessa cosa. Questi insiemi classificano il RESIDUO,
+// non l'importanza. Il controllo di coerenza pretende più sotto che ogni voce
+// aperta riceva esattamente uno stato.
+//
+// Regole:
+//   · non iniziata: nessun criterio della voce è stato consegnato;
+//   · parziale: almeno un criterio è consegnato, ma il confine non è chiuso;
+//   · in lavorazione: qualcuno ci sta lavorando adesso, non «prima o poi»;
+//   · bloccata: il prossimo passo non può partire senza una decisione, un dato
+//     o un servizio esterno;
+//   · completata: non vive più fra le aperte e porta una prova nello storico.
+// ─────────────────────────────────────────────────────────────────────────────
+const PARZIALI = new Set([
+  "4", "6", "9", "10", "25", "29", "32", "33", "35", "36", "37",
+  "38", "40", "41", "42", "43", "44", "45", "53", "57", "61", "64",
+  "67", "68", "71", "74", "75", "78", "82", "89", "90", "91", "93", "94",
+  "95", "96", "97", "100", "101", "102", "106", "108", "110", "112", "113", "115",
+  "116", "117", "121", "122", "123", "124", "125", "126", "127", "128",
+  "130",
+]);
+const IN_LAVORAZIONE = new Set([]);
+const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92", "119"]);
+
+// «Miei» significa che posso scrivere il codice, non sempre che posso anche
+// accenderlo, spendere, firmare o approvarlo su un servizio di terzi.
+const CONDIVISE_CON_MARCO = new Set([
+  "10", "22", "25", "26", "33", "54", "73", "79", "89", "92", "93",
+  "100", "101", "102", "119",
+]);
+const CONDIVISE_CON_ESTERNI = new Set([
+  "53", "71", "94", "109", "112", "117", "129", "130",
+]);
+
+const STATI = {
+  non_iniziata: { icona: "🔴", etichetta: "NON INIZIATA" },
+  parziale: { icona: "🟡", etichetta: "PARZIALE" },
+  in_lavorazione: { icona: "🔵", etichetta: "IN LAVORAZIONE" },
+  bloccata: { icona: "⛔", etichetta: "BLOCCATA" },
+  completata: { icona: "✅", etichetta: "COMPLETATA" },
+};
+
+// Le richieste più recenti hanno un confine lungo e più frasi storiche. Il
+// riepilogo automatico non deve scambiare una premessa per il prossimo gesto.
+const PROSSIMI_ESPLICITI = new Map([
+  ["33", "Attivare davvero la Template Factory sul nostro n8n, programmarla e misurare che pubblichi nuovi modelli con continuità; la promessa «ogni giorno» si chiude solo con corse reali."],
+  ["53", "Completare ricerca di anteriorità, classi e rischi del marchio; preparare costi e raccomandazione. Deposito e parere finale restano a Marco e a un professionista."],
+  ["54", "Marco sceglie se vuole davvero il dominio .ai dopo disponibilità e costo; io configuro il collegamento soltanto dopo acquisto."],
+  ["63", "Misurare PageSpeed Insights e dati CrUX del sito vivo su telefono e desktop, salvare la base e trasformare i peggiori scarti in interventi verificabili."],
+  ["78", "Chiudere il posizionamento scegliendo pubblico prioritario, problema ricorrente, messaggio, canali e prova di domanda; poi misurare una campagna piccola prima di spendere davvero."],
+  ["100", "Eseguire un acquisto controllato e verificare che il prezzo del primo anno non torni dopo interruzione o riattivazione; il codice è pronto, manca la prova Stripe viva."],
+  ["101", "Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva."],
+  ["102", "Completare email e procedura di preavviso, poi verificarle su un aumento simulato senza cambiare il prezzo di nessun cliente reale."],
+  ["105", "Nella demo lasciare libero tutto l'editing, ma intercettare Salva, Condividi ed Esporta: spiegare che serve registrarsi e non produrre alcun effetto anonimo."],
+  ["106", "Misurare il file ricevuto dal modello, rifiutare rapporti diversi da quello richiesto e passare all'editor dimensioni reali, senza ritaglio o stiramento silenzioso."],
+  ["107", "Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce."],
+  ["108", "Aggiungere Home visibile e uscita sicura: attendere il salvataggio; in caso di errore offrire Riprova, Scarica una copia o Esci senza salvare."],
+  ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],
+  ["110", "Costruire una raccolta fissa di scene e un confronto su geometria, materiali, luce, fedeltà e proporzioni, così ogni cambio di modello rende visibile un peggioramento."],
+  ["111", "Riusare il visore grande: clic/Invio apre; pulsanti, rotella e pinch zoomano; trascinamento sposta; 100% ripristina; Esc o tocco esterno chiudono."],
+  ["112", "Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne."],
+  ["113", "Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio."],
+  ["114", "Aggiungere un confronto prima/dopo trascinabile dentro le operazioni AI, accessibile da tastiera e gesto, senza duplicare il file né alterare l'undo."],
+  ["115", "Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo."],
+  ["116", "Sostituire il confronto con Canva col copy approvato e tradurre titolo/sottotitolo in tutte le lingue; verificare chiavi, 375 px e assenza dello slogan precedente."],
+  ["117", "Creare schema/migrazione e pipeline con generationId, ricetta completa versionata, file ed esiti; poi una console Admin paginata, filtrabile e con registro di ogni apertura/esportazione."],
+  ["119", "Marco applica la migrazione Planner dal pannello Admin; io verifico l'HEAD esatto e due account reali in anteprima. Pubblicazione soltanto dopo salvataggio, aggiornamento, ritiro e copia riusciti."],
+  ["120", "Creare l'entità Planner persistente con specifica normalizzata, tema congelato, autosalvataggio e revisioni; aggiungere in Dashboard Apri, Duplica, Rinomina ed Elimina."],
+  ["121", "Scegliere pochi TTF/OFL con copertura Unicode, incorporarli nel renderer/worker e aggiungere un preflight KDP su trim, bleed, margini, link, immagini e font."],
+  ["122", "Trasformare le prove una tantum in gate ripetibili: confronto raster/PDF, documenti 91 e 456 pagine, flussi Community su due account, telefono, accessibilità e budget."],
+  ["123", "Aggiungere paese/locale, primo giorno della settimana, intervallo e festività ufficiali versionate; completare le traduzioni e dichiarare ogni fallback inglese."],
+  ["124", "Costruire un compositore compatto per aggiungere, duplicare, riordinare e nascondere moduli/pagine senza materializzare centinaia di tele e senza rompere anteprima/PDF."],
+  ["125", "Collegare al client ricerca e paginazione già disponibili; aggiungere autore, attribuzione, preferiti, segnalazioni, moderazione Admin, licenza e audit."],
+  ["126", "Esporre Importa/Esporta tema con anteprima, backup, migrazione di schema e scelta esplicita nei conflitti fra copia locale e cloud."],
+  ["127", "Separare nel catalogo famiglie estetiche, strutture, moduli/tracker, pattern e carta stampabile; mostrare vere anteprime, compatibilità, lingua, formato, licenza e provenienza."],
+  ["128", "Spezzare il programma professionale in moduli: pagina viva/QR, bundle Etsy, AI guidata, varianti e licenza commerciale; niente fork tecnico e nessuna vendita prima di costi e condizioni."],
+  ["129", "Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione."],
+  ["130", "Usare il rapporto già pronto per redigere Privacy, Condizioni, AUP, Gallery, conservazione, ricorsi e procedura autorità; attivare solo dopo revisione di un legale italiano e traduzioni."],
+]);
+
+const profiloVoce = (voce) => {
+  const id = String(voce).replace(/[a-z]$/i, "");
+  const stato = BLOCCATE.has(id)
+    ? "bloccata"
+    : IN_LAVORAZIONE.has(id)
+      ? "in_lavorazione"
+      : PARZIALI.has(id)
+        ? "parziale"
+        : "non_iniziata";
+  const chi = CONDIVISE_CON_MARCO.has(id)
+    ? "🤝 Io + Marco"
+    : CONDIVISE_CON_ESTERNI.has(id)
+      ? "🌍 Io + esterno"
+      : "🤖 Io";
+  return { stato, chi };
+};
+
+const riduci = (testo, massimo = 220) => {
+  const pulito = pulisci(testo)
+    .replace(/^[🔴🟡🟠🔵🔶⛔✅⚠️⬆️⚡\s]+/u, "")
+    .replace(/\s+/g, " ");
+  if (pulito.length <= massimo) return pulito;
+  const taglio = pulito.slice(0, massimo + 1);
+  return `${taglio.slice(0, Math.max(taglio.lastIndexOf(" "), massimo - 35)).trim()}…`;
+};
+
+const prossimoPasso = (dettaglio, motivo) => {
+  const frasi = pulisci(dettaglio)
+    .replace(/\s+/g, " ")
+    .split(/(?<=[.!?])\s+/)
+    .filter(Boolean);
+  const azione = frasi.find((frase) =>
+    /\b(serve|resta|manca|va |vanno |deve |devono |si costruisce|prima versione|il confine|il lavoro vero)\b/i.test(frase),
+  );
+  return riduci(azione || dettaglio || motivo);
+};
+
+const statoDaCella = (cella) => {
+  if (cella.includes("✅")) return "completata";
+  if (cella.includes("🔵")) return "in_lavorazione";
+  if (cella.includes("🟡")) return "parziale";
+  if (cella.includes("⛔")) return "bloccata";
+  return "non_iniziata";
+};
+
 /**
  * Costruisce «Dove siamo» dal testo di ROADMAP.md. Pura: stesso ingresso,
  * stessa uscita — è ciò che permette al gate di confrontarla col disco.
@@ -79,81 +211,244 @@ export const costruisciLista = (roadmap, oggi) => {
     return { pos: Number(m[1]), voce, titolo, perche: pulisci(m[3]) };
   });
 
-  // ── La tabella «Miei»: `| M | **Titolo** — *nota* | testo |` ────────────────
-  const NOMI = new Map();
-  for (const m of miei.matchAll(/^\| (\d+[a-z]?) \| \*\*([^*]+)\*\*/gm)) NOMI.set(m[1], pulisci(m[2]));
-
-  // ── «Non miei»: righe senza numero, `| <segno> **Titolo** … | cosa manca |` ─
-  const BLOCCATE = [...nonMiei.matchAll(/^\|\s*([^|]*?\*\*[^*]+\*\*[^|]*)\|([^|]*)\|/gm)]
-    .map((m) => ({ titolo: pulisci(m[1].replace(/—\s*\*[^*]*\*/g, "")), manca: pulisci(m[2]) }))
-    .filter((x) => x.titolo && !/^Voce$/i.test(x.titolo) && !x.titolo.startsWith("~~"));
-
-  let out = `# Dove siamo — la lista, in ordine di priorità
-
-> ⚠️ **Questo file è GENERATO da \`ROADMAP.md\`.** Non si modifica a mano: si
-> rigenera con \`npm run lista\`. Se dice una cosa diversa dalla roadmap, ha
-> ragione la roadmap.
->
-> ⚠️ **E dall'8/8 non è più una raccomandazione**: \`test:roadmap-consistency\`
-> rigenera questa lista in memoria e la confronta con il file. Un ritocco a mano
-> diventa rosso, perché è già successo — il file dichiarava 62 voci aperte
-> quando erano 61.
->
-> Esiste perché la tabella delle priorità dà il **numero** della voce e non il
-> nome per esteso, e con cinquanta voci un numero non si legge. Qui c'è il nome
-> intero accanto a ogni posizione.
->
-> Aggiornato: ${oggi} · **${POSIZIONI.length} voci aperte**
-
----
-
-## 1 · Quello che posso fare da solo
-
-In ordine di priorità. Il criterio è quello dichiarato in cima alla roadmap:
-**quanto costa lasciarla aperta un mese**.
-
-| # | Voce | Che cos'è |
-|---|---|---|
-`;
-
-  for (const p of POSIZIONI) {
-    const nome = NOMI.get(p.voce) ?? p.titolo;
-    out += `| ${p.pos} | **${p.voce}** | **${nome}** |\n`;
+  // Se una voce chiude, non può restare per mesi in un insieme di stato o di
+  // responsabilità. È la stessa protezione già usata per l'ordine canonico:
+  // i metadati della lista devono descrivere esattamente la coda di oggi.
+  const idAperti = new Set(POSIZIONI.map((p) => p.voce.replace(/[a-z]$/i, "")));
+  const insiemiStato = [PARZIALI, IN_LAVORAZIONE, BLOCCATE];
+  const duplicatiStato = [...idAperti].filter(
+    (id) => insiemiStato.filter((insieme) => insieme.has(id)).length > 1,
+  );
+  if (duplicatiStato.length) {
+    throw new Error(`stato multiplo per le voci: ${duplicatiStato.join(", ")}`);
+  }
+  const metadatiStantii = [
+    ...new Set([
+      ...PARZIALI,
+      ...IN_LAVORAZIONE,
+      ...BLOCCATE,
+      ...CONDIVISE_CON_MARCO,
+      ...CONDIVISE_CON_ESTERNI,
+    ]),
+  ].filter((id) => !idAperti.has(id));
+  if (metadatiStantii.length) {
+    throw new Error(`metadati rimasti su voci non aperte: ${metadatiStantii.join(", ")}`);
   }
 
-  out += `
-### Perché stanno in quest'ordine
-
-`;
-  for (const p of POSIZIONI.slice(0, 12)) {
-    out += `**${p.pos}. ${NOMI.get(p.voce) ?? p.titolo}** *(voce ${p.voce})* — ${p.perche}\n\n`;
+  // ── La tabella «Miei»: nome intero e confine completo della voce ───────────
+  const DETTAGLI = new Map();
+  for (const riga of miei.split(/\r?\n/)) {
+    const celle = riga.split("|").slice(1, -1).map((c) => c.trim());
+    if (!/^\d+[a-z]?$/.test(celle[0] ?? "") || !celle[1]) continue;
+    const voce = celle[0];
+    const titolo = pulisci(celle[1].replace(/\*\([^)]*\)\*/g, "").replace(/—\s*$/, ""));
+    DETTAGLI.set(voce, { titolo, dettaglio: pulisci(celle.slice(2).join(" | ")) });
   }
 
-  out += `> Le posizioni dalla 13 in giù seguono lo stesso criterio; il dettaglio di
-> ognuna sta nella tabella «Miei» di \`ROADMAP.md\`.
+  // ── Interventi esterni strutturati ─────────────────────────────────────────
+  // Il nuovo formato vive nella stessa sezione «Non miei» di ROADMAP.md:
+  // | ordine decimale | ID | stato | chi | cosa | prossimo | dove/tempo |
+  // Il decimale permette di inserire l'intervento fra due voci senza mantenere
+  // a mano una seconda numerazione. La lista finale torna 1..N.
+  const ESTERNI = [];
+  for (const riga of nonMiei.split(/\r?\n/)) {
+    const celle = riga.split("|").slice(1, -1).map((c) => c.trim());
+    if (!/^(?:\d+(?:\.\d+)?|—)$/.test(celle[0] ?? "") || !/^X\d+$/.test(celle[1] ?? "")) continue;
+    const stato = statoDaCella(celle[2] ?? "");
+    ESTERNI.push({
+      ordine: celle[0] === "—" ? Number.POSITIVE_INFINITY : Number(celle[0]),
+      id: celle[1],
+      stato,
+      chi: pulisci(celle[3] ?? "🌍 Esterno"),
+      titolo: pulisci(celle[4] ?? ""),
+      prossimo: pulisci(celle[5] ?? ""),
+      dove: pulisci(celle.slice(6).join(" | ")),
+    });
+  }
+  const idEsterni = ESTERNI.map((x) => x.id);
+  const duplicatiEsterni = idEsterni.filter((id, indice) => idEsterni.indexOf(id) !== indice);
+  if (duplicatiEsterni.length) {
+    throw new Error(`ID esterno duplicato: ${[...new Set(duplicatiEsterni)].join(", ")}`);
+  }
+  const esterniIncompleti = ESTERNI.filter(
+    (x) =>
+      !x.titolo ||
+      !x.prossimo ||
+      !x.dove ||
+      (x.stato === "completata" ? Number.isFinite(x.ordine) : !Number.isFinite(x.ordine)),
+  );
+  if (esterniIncompleti.length) {
+    throw new Error(
+      `azione esterna senza titolo, prova, luogo/tempo o ordine valido: ${esterniIncompleti
+        .map((x) => x.id)
+        .join(", ")}`,
+    );
+  }
 
----
+  const ATTIVE = POSIZIONI.map((p) => {
+    // Alcune voci hanno un suffisso solo nell'ordine (25b, 29b), mentre la
+    // tabella canonica conserva il numero base. Senza il secondo lookup la
+    // lista mostrerebbe il motivo sintetico al posto del confine completo.
+    const dettaglio = DETTAGLI.get(p.voce) ?? DETTAGLI.get(p.voce.replace(/[a-z]$/, "")) ?? {
+      titolo: p.titolo,
+      dettaglio: p.perche,
+    };
+    const profilo = profiloVoce(p.voce);
+    return {
+      ordine: p.pos,
+      id: p.voce,
+      ...profilo,
+      titolo: dettaglio.titolo,
+      prossimo:
+        PROSSIMI_ESPLICITI.get(p.voce.replace(/[a-z]$/i, "")) ??
+        prossimoPasso(dettaglio.dettaglio, p.perche),
+      dettaglio: dettaglio.dettaglio,
+      motivo: p.perche,
+      dove: "",
+    };
+  });
+  for (const e of ESTERNI.filter((x) => x.stato !== "completata")) {
+    ATTIVE.push({
+      ordine: e.ordine,
+      id: e.id,
+      stato: e.stato,
+      chi: e.chi,
+      titolo: e.titolo,
+      prossimo: riduci(e.prossimo),
+      dettaglio: e.prossimo,
+      motivo: "",
+      dove: e.dove,
+    });
+  }
+  ATTIVE.sort((a, b) => a.ordine - b.ordine || String(a.id).localeCompare(String(b.id)));
 
-## 2 · Quello che non posso fare senza Marco
+  // ── Completate che erano davvero nella coda ────────────────────────────────
+  const COMPLETATE = [...ordine.matchAll(/^\| ✅ \|([^|]*)\|([^|]*)\|/gm)].map((m, indice) => {
+    const voce = m[1].match(/\*\*([^*]+)\*\*/)?.[1] ?? `C${indice + 1}`;
+    const titolo = pulisci(
+      m[1]
+        .replace(/~~/g, "")
+        .replace(/^\s*[^*]*\*\*[^*]+\*\*\s*—\s*/, "")
+        .replace(/\*\([^)]*\)\*/g, ""),
+    );
+    return { id: voce, titolo: titolo || pulisci(m[1]), prova: riduci(m[2], 260) };
+  });
+  for (const e of ESTERNI.filter((x) => x.stato === "completata")) {
+    COMPLETATE.push({ id: e.id, titolo: e.titolo, prova: riduci(e.prossimo || e.dove, 260) });
+  }
 
-Non sono cose dimenticate: sono cose che **dipendono da una sua decisione, da un
-suo account o da un suo pagamento**. Per ognuna è scritto cosa manca, esattamente.
+  // Lo storico lungo non compete con la priorità, ma non sparisce. Ogni
+  // intestazione datata/di release completata della roadmap entra qui.
+  const STORICO = [
+    ...roadmap.matchAll(/^## ✅ (.+)$/gm),
+    ...roadmap.matchAll(/^## Fatto \(([^)]+)\)\s*[—-]\s*(.+)$/gm),
+  ].map((m) => pulisci(m[2] ? `${m[1]} — ${m[2]}` : m[1]));
+  const STORICO_UNICO = [...new Set(STORICO)];
 
-| Che cosa | Che cosa manca |
+  const conteggi = Object.fromEntries(Object.keys(STATI).map((stato) => [stato, ATTIVE.filter((x) => x.stato === stato).length]));
+  const soloIo = ATTIVE.filter((x) => x.chi === "🤖 Io").length;
+  const condivise = ATTIVE.length - soloIo;
+
+  let out = `# Roadmap unica — tutto Immaginia, senza liste parallele
+
+> **Questo è il documento da leggere.** È generato da \`ROADMAP.md\` con
+> \`npm run lista\` e non si modifica a mano. Il controllo automatico lo
+> rigenera in memoria: se cambia una voce, questo file deve cambiare con lei.
+>
+> **Ordine unico:** attività mie, decisioni di Marco e interventi esterni sono
+> nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
+> mese. Le completate stanno sotto e non rientrano in coda.
+>
+> Aggiornato: ${oggi}
+
+## Legenda fissa
+
+| Simbolo | Significato |
 |---|---|
+| 🔴 **NON INIZIATA** | Nessun criterio della voce è stato ancora consegnato |
+| 🟡 **PARZIALE** | Una parte verificabile c'è, ma il risultato non è completo |
+| 🔵 **IN LAVORAZIONE** | Qualcuno ci sta lavorando adesso |
+| ⛔ **BLOCCATA** | Il prossimo passo aspetta una decisione, un dato o un servizio esterno |
+| ✅ **COMPLETATA** | Tutti i criteri sono verificati; non è più nella coda |
+| 🤖 **Io** | Posso portarla avanti autonomamente |
+| 🤝 **Io + Marco** | Posso fare il lavoro, ma una decisione o un accesso finale è di Marco |
+| 🌍 **Esterno** | Serve anche un legale, una piattaforma o un altro soggetto |
+
+## Il quadro in 20 secondi
+
+| Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
+|---:|---:|---:|---:|---:|---:|---:|
+| **${ATTIVE.length}** | **${conteggi.non_iniziata}** | **${conteggi.parziale}** | **${conteggi.in_lavorazione}** | **${conteggi.bloccata}** | **${soloIo}** | **${condivise}** |
+
+## Lista operativa completa, in ordine di priorità
+
+| # | Stato | Chi | ID | Cosa | Prossimo passo |
+|---:|---|---|---:|---|---|
 `;
 
-  for (const b of BLOCCATE) {
-    out += `| **${b.titolo}** | ${b.manca} |\n`;
+  for (const [indice, voce] of ATTIVE.entries()) {
+    const stato = STATI[voce.stato];
+    out += `| **${indice + 1}** | ${stato.icona} **${stato.etichetta}** | ${voce.chi} | **${voce.id}** | **${voce.titolo}** | ${voce.prossimo || "Vedi il confine completo sotto"} |\n`;
   }
 
   out += `
+<details>
+<summary><strong>Apri i dettagli completi delle ${ATTIVE.length} attività</strong></summary>
+
+`;
+  for (const [indice, voce] of ATTIVE.entries()) {
+    const stato = STATI[voce.stato];
+    out += `### ${indice + 1} · ${voce.id} · ${voce.titolo}
+
+**${stato.icona} ${stato.etichetta}** · **${voce.chi}**
+
+**Prossimo passo:** ${voce.prossimo || "Definito nel confine completo."}
+
+${voce.dove ? `**Dove e tempo:** ${voce.dove}\n\n` : ""}**Confine completo:** ${voce.dettaglio || voce.motivo}
+
+---
+
+`;
+  }
+  out += `</details>
+
+## Completate — non tornano nella coda
+
+Queste sono le attività che comparivano nell'ordine corrente e sono state
+chiuse con una prova. Sono separate perché una cosa finita non deve rubare una
+posizione a ciò che resta da fare.
+
+| Stato | ID | Cosa | Prova sintetica |
+|---|---:|---|---|
+`;
+  for (const voce of COMPLETATE) {
+    out += `| ✅ **COMPLETATA** | **${voce.id}** | **${voce.titolo}** | ${voce.prova} |\n`;
+  }
+
+  out += `
+<details>
+<summary><strong>Apri lo storico completo delle ${STORICO_UNICO.length} consegne e release</strong></summary>
+
+Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
+recente alla più antica. Il dettaglio e le prove restano in \`ROADMAP.md\`.
+
+`;
+  for (const titolo of STORICO_UNICO) out += `- ✅ ${titolo}\n`;
+  out += `
+</details>
+
 ---
 
 *Generato da \`scripts/genera-lista.mjs\` leggendo \`ROADMAP.md\`.*
 `;
 
-  return { testo: out, aperte: POSIZIONI.length, bloccate: BLOCCATE.length };
+  return {
+    testo: out,
+    aperte: ATTIVE.length,
+    bloccate: conteggi.bloccata,
+    completate: COMPLETATE.length,
+    storico: STORICO_UNICO.length,
+  };
 };
 
 /** Il nome del file derivato, in un posto solo: lo usa anche il controllo. */
@@ -166,7 +461,10 @@ const eseguito = process.argv[1] && pathToFileURL(process.argv[1]).href === impo
 if (eseguito) {
   const roadmap = readFileSync(path.join(root, "ROADMAP.md"), "utf8");
   const oggi = process.env.DATA_LISTA || new Date().toISOString().slice(0, 10);
-  const { testo, aperte, bloccate } = costruisciLista(roadmap, oggi);
+  const { testo, aperte, bloccate, completate, storico } = costruisciLista(roadmap, oggi);
   writeFileSync(path.join(root, PERCORSO_LISTA), testo, "utf8");
-  console.log(`✓ ${PERCORSO_LISTA} — ${aperte} voci aperte, ${bloccate} righe che aspettano Marco`);
+  console.log(
+    `✓ ${PERCORSO_LISTA} — ${aperte} attive, ${bloccate} bloccate, ` +
+      `${completate} completate correnti, ${storico} consegne nello storico`,
+  );
 }

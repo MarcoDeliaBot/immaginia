@@ -4470,9 +4470,10 @@ const CODA_CANONICA = [
   // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
   // gia' localizzata; la voce riguarda titolo, sottotitolo e i 32 dizionari.
   { voce: 116, nome: "la pagina di accesso parla con la voce di Immaginia", stato: "La pagina di accesso parla con la voce di Immaginia", pubblica: null },
-  // 12/8: richiesta diretta di Marco. Prima si espongono nell'Admin i file
-  // conservati davvero; l'eventuale conservazione di tutti richiede privacy e costi.
-  { voce: 117, nome: "l Admin vede immagini generate e prompt", stato: "Il pannello Admin vede le immagini generate e il loro prompt", pubblica: null },
+  // 12/8: richiesta diretta di Marco, ampliata dopo la precisazione sulle
+  // opzioni. Il registro copre ogni tentativo futuro e la console Admin; la
+  // demo anonima resta effimera e lo storico gratuito perso non si inventa.
+  { voce: 117, nome: "registro completo generazioni e console Admin", stato: "Registro completo delle generazioni e console Admin", pubblica: null },
   // 12/8: evoluzioni autonome del Planner. La voce 118 e' gia' chiusa nello
   // stesso intervento (Dashboard + firma Gratis), quindi non vive nella coda.
   { voce: 119, nome: "pubblicare Planner account e Community", stato: "Pubblicare la versione account/Community e applicare la migrazione Admin", pubblica: null },
@@ -4485,6 +4486,11 @@ const CODA_CANONICA = [
   { voce: 126, nome: "temi import export e offline", stato: "Import/export temi e riconciliazione offline", pubblica: null },
   { voce: 127, nome: "catalogo Planner e carta", stato: "Catalogo di planner, tracker, pattern e carta stampabile", pubblica: null },
   { voce: 128, nome: "Planner professionale e prodotto futuro", stato: "Pagina viva, QR, pacchetto Etsy, AI e licenza commerciale", pubblica: null },
+  // 12/8: richieste dirette di Marco. La Gallery nasce privata e opt-in; le
+  // regole legali/di conservazione sono una voce separata perché richiedono
+  // revisione professionale prima dell'attivazione.
+  { voce: 129, nome: "Gallery dei prompt migliori privata all origine", stato: "Gallery Immaginia dei prompt migliori, privata per impostazione predefinita", pubblica: null },
+  { voce: 130, nome: "patto legale e conservazione generazioni AI", stato: "Patto legale, conservazione e poteri sulle generazioni AI", pubblica: null },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
@@ -4725,9 +4731,10 @@ check(
 // controllo sarebbe rosso qui e verde nei controlli automatici di GitHub, cioe'
 // peggio che assente — un gate che dipende dalla macchina insegna a ignorarlo.
 const listaSuDisco = read(PERCORSO_LISTA);
-const listaAttesa = costruisciLista(roadmap, "").testo;
+const risultatoListaAttesa = costruisciLista(roadmap, "");
+const listaAttesa = risultatoListaAttesa.testo;
 const senzaDataNeFineRiga = (t) =>
-  t.replace(/\r\n/g, "\n").replace(/^> Aggiornato: .*? · /m, "> Aggiornato: · ");
+  t.replace(/\r\n/g, "\n").replace(/^> Aggiornato: .*$/m, "> Aggiornato:");
 check(
   senzaDataNeFineRiga(listaSuDisco) === senzaDataNeFineRiga(listaAttesa),
   `${PERCORSO_LISTA} e' ancora quello che la roadmap produce (se rosso: npm run lista)`,
@@ -4735,10 +4742,12 @@ check(
 // ── E il conteggio a parte, per un motivo di diagnosi. Il confronto qui sopra
 // dice «diverso» e non «dove»: questo secondo controllo nomina il caso piu'
 // frequente, che e' quello gia' successo.
-const aperteScritte = listaSuDisco.match(/\*\*(\d+) voci aperte\*\*/)?.[1];
+const aperteScritte = listaSuDisco.match(
+  /\| Totale attivo[^\n]*\n\|[-:| ]+\|\n\| \*\*(\d+)\*\*/,
+)?.[1];
 check(
-  Number(aperteScritte) === VOCI_VALIDE.length,
-  `${PERCORSO_LISTA} dichiara il numero vero di voci aperte (dice: ${aperteScritte ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
+  Number(aperteScritte) === risultatoListaAttesa.aperte,
+  `${PERCORSO_LISTA} dichiara il numero vero di attività aperte, interventi esterni compresi (dice: ${aperteScritte ?? "niente"}, sono: ${risultatoListaAttesa.aperte})`,
 );
 // ── E il comando che ripara esiste davvero. Senza, il messaggio del rosso
 // manderebbe a eseguire una cosa che non c'e': un'istruzione sbagliata dentro
@@ -4746,6 +4755,24 @@ check(
 check(
   read("package.json").includes('"lista":'),
   "il comando che ripara la lista esiste (npm run lista)",
+);
+
+// La ricerca legale e le istruzioni di Marco non devono tornare a essere due
+// code invisibili. Il rapporto è una prova richiamata dalla voce 130; il file
+// operativo di Marco deve dichiarare che l'ordine vero vive in DOVE-SIAMO.
+const rapportoGenerazioni = read("docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md");
+check(
+  roadmap.includes("docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md") &&
+    rapportoGenerazioni.includes("## Fonti primarie consultate") &&
+    rapportoGenerazioni.includes("## Richieste della polizia e di altre autorità"),
+  "la voce 130 conserva rapporto legale, fonti primarie e procedura autorita'",
+);
+const coseDiMarco = read("docs/COSE-DI-MARCO.md");
+check(
+  coseDiMarco.includes("Questo non è più una seconda lista") &&
+    coseDiMarco.includes("DOVE-SIAMO.md") &&
+    coseDiMarco.includes("FATTO IL 10 AGOSTO"),
+  "COSE-DI-MARCO rimanda alla roadmap unica e non riapre Stripe gia' completato",
 );
 
 // ═══════════════════════════════════════════════════════════════════════════

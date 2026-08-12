@@ -24,6 +24,54 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 12 agosto 2026 (settimo blocco) - una roadmap sola, e le generazioni AI hanno memoria, regole e responsabilità
+
+Marco ha chiesto una lista completa «una volta per tutte», leggibile con
+dislessia e ADHD: stesso ordine per lavoro tecnico, decisioni sue e interventi
+esterni; stato **non iniziata / parziale / in lavorazione / bloccata /
+completata**; responsabile e prossimo passo nella stessa riga. La risposta non
+è un'altra copia a mano. `docs/DOVE-SIAMO.md` resta generato da `ROADMAP.md`, ma
+adesso è la **roadmap unica**: incorpora anche le azioni strutturate di Marco e
+degli esterni, tiene le completate separate e conserva lo storico in una sezione
+richiudibile. `docs/COSE-DI-MARCO.md` resta soltanto un raccoglitore di procedure
+lunghe e rimanda esplicitamente alla lista unica.
+
+La voce **117** non dice più soltanto «Admin vede immagine e prompt». Il registro
+futuro copre ogni tentativo autenticato e conserva prompt originale,
+interpretato e finale; lingua; stile; rapporto; dimensioni richieste e reali;
+snapshot versionato di **tutte le opzioni presenti e future**; modello,
+fornitore, ripiego, esito, durata, costo e riferimenti del file. La console Admin
+è ricercabile, i permessi sono separati e ogni accesso amministrativo lascia una
+traccia. Il limite reale resta scritto: oggi esistono solo le ultime 100 immagini
+degli abbonati reali; le immagini gratuite già scomparse non si ricostruiscono.
+
+Due voci nuove evitano di nascondere decisioni diverse dentro il registro:
+
+- **129 — Gallery dei prompt migliori:** privata all'origine, candidatura
+  volontaria non preselezionata, curatela Admin; pubblicazione, attribuzione,
+  remix, addestramento, stock e marketing sono permessi separati.
+- **130 — Patto legale, conservazione e poteri:** confronto con Canva, Adobe,
+  OpenAI, Microsoft, Freepik, Leonardo, Midjourney, Ideogram e Stability e con
+  le fonti UE. Il rapporto verificabile è in
+  `docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md`.
+
+La strategia proposta dà a Immaginia poteri utili ma difendibili: licenza stretta
+sui contenuti privati per erogare il servizio, licenza Gallery separata,
+consensi distinti per marketing e addestramento; conservazione delle generazioni
+riuscite per la vita dell'account attivo, gratuiti inattivi per 24 mesi più 60
+giorni di preavviso, cancellazione dal servizio entro 30 giorni e dai backup
+entro 90, fallimenti 90 giorni, evidenze di abuso e log Admin 24 mesi. Per
+autorità e polizia si verificano identità, competenza e base legale e si consegna
+il minimo necessario con audit; non esiste un accesso informale. Account e
+contenuti possono essere moderati per regole precise, con intervento immediato
+nei casi gravi e motivo/ricorso negli altri: «Dio Supremo» non diventa una
+clausola arbitraria che un giudice può annullare.
+
+Prima di attivare registro esteso o Gallery servono Privacy, Condizioni, AUP e
+condizioni Gallery, revisione di un legale italiano, valutazione DPIA/DSA/AI Act
+e traduzione nelle lingue supportate. In questo blocco non è stata implementata
+nessuna funzione: sono stati unificati stato, priorità, confini e prove.
+
 ## 12 agosto 2026 (sesto blocco) - il sito smette di parlare inglese a chi non lo parla
 
 Marco, stamattina: «*il tedesco cade sull'inglese. Questo e' inaccettabile... le

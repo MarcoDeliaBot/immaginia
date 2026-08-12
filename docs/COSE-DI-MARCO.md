@@ -1,5 +1,11 @@
 # Le cose che deve fare Marco — prompt pronti da dare a ChatGPT Cowork
 
+> ⚠️ **Questo non è più una seconda lista delle cose da fare.** Lo stato unico,
+> l'ordine, il responsabile e il prossimo passo sono sempre in
+> [`DOVE-SIAMO.md`](DOVE-SIAMO.md), generato dalla roadmap. Qui restano soltanto
+> istruzioni operative lunghe e prove storiche richiamate da quella lista. Se
+> una frase qui sembra contraddirla, vale `DOVE-SIAMO.md`.
+
 > Scritto l'**8 agosto 2026** su sua richiesta: «*per le cose mie prepara i
 > prompt operativi che le faccio fare a chatgpt cowork*».
 > **Riletto e riordinato l'8/8 in serata**, dopo che la prima voce è stata fatta.
@@ -119,41 +125,35 @@ Se no, di' di quanto si sfora e su quale voce — e NON toccare niente.
 
 ---
 
-## 3 · Rami, pull request e issue — **una decisione, non un lavoro**
+## 3 · Rami, pull request e issue — **rimisurati il 12 agosto**
 
-**Perché.** Sono sul profilo GitHub di Marco, e chiuderli è un gesto pubblico:
-non lo faccio io. Misurati uno per uno il 4/8, così la decisione parte dai dati.
+**Perché.** Sono sul profilo GitHub di Marco, e chiuderli è un gesto pubblico.
+Il vecchio conteggio del 4/8 non è più valido; questo è lo stato letto il 12/8.
 
-| Cosa | Stato misurato | Cosa direi io |
+| Cosa | Stato misurato il 12/8 | Prossimo passo |
 |---|---|---|
-| ramo `fix-styled-line-color` | 7 file, 224 righe, del **20 luglio**, **444 commit indietro** | non si unisce più: chiudere |
-| ramo `stabilize-beta-security` | 21 file, 2.451 righe, **445 commit indietro** | è di sicurezza, quasi certamente superato dalle correzioni del 29/7 e 3/8 — ma prima di buttarlo vale un'occhiata |
-| altri due rami `agent/*` | un commit ciascuno, mai uniti | chiudere |
-| PR **#7** | un solo documento, 462 righe, **nessun codice** | unirla non rischia niente: decidere se il documento vale |
-| PR **#8** | un template + 117 righe, 88 commit indietro ma tocca **solo file di template** | la più recuperabile: sarebbe l'undicesimo modello |
-| issue **#3** (MCP remoto) | **completata il 7/8** | si chiude e basta |
-| issue **#4, #5, #6, #9** | aperte davvero | restano |
+| rami di lavoro oltre `main` e `staging` | **6**: `fix-styled-line-color`, `immaginia-master-plan`, `immaginia-operating-system`, `pomerania-shampoo-template`, `stabilize-beta-security`, `storage-tetto` | io preparo il verdetto file per file; Marco autorizza chiusure o unioni |
+| PR **#18** | bozza `immaginia-master-plan`, tre commit documentali | decidere se il master plan aggiunge valore alla roadmap canonica |
+| PR **#7** | bozza `immaginia-operating-system`, un documento di 462 righe | decidere se conservarlo come riferimento o chiuderlo |
+| issue **#3** | **già chiusa** | nessuna azione |
+| issue **#4, #5, #6, #9** | aperte: Template Factory, monitoraggio quotidiano, otto template pilota, Creators | mantenere soltanto quelle ancora coerenti con la roadmap unica |
 
-**Cosa succede se non si fa.** Niente, tecnicamente. Ma sono nove cose aperte
-sul profilo pubblico del progetto, e chi ci arriva le legge come lavoro
-abbandonato.
+**Cosa succede se non si fa.** Niente si rompe subito, ma rami, PR e issue
+continuano a raccontare una seconda roadmap non allineata.
 
 ---
 
-## 4 · Gli otto prezzi su Stripe — **l'ultima cosa che manca per incassare**
+## 4 · Gli otto prezzi su Stripe — ✅ **FATTO IL 10 AGOSTO**
 
-**Perché.** Il codice del checkout è finito e provato (blocco L4, 8/8): sceglie
-fra otto prezzi, riconosce la fascia dal prezzo davvero pagato, non elabora due
-volte lo stesso evento e assegna i 500 posti uno per uno. Quello che non esiste
-sono **i prezzi veri su Stripe**: senza, il checkout rifiuta con «Prezzo non
-configurato» invece di far pagare la cifra sbagliata — è la scelta giusta, ed è
-anche il motivo per cui oggi non incassa nessuno.
+**Stato misurato.** In produzione risultano `presenti: 8`, `attese: 8`, nessun
+prezzo mancante e nessun duplicato. Il webhook è iscritto a sette eventi,
+compresi `charge.refunded` e `charge.dispute.created`.
 
-**Cosa succede se non si fa.** Niente si rompe: Pro e Ultra restano marcati «in
-arrivo» e nessuno può comprare. È l'unico punto fra tutti quelli aperti che
-separa il prodotto dal primo euro.
+Il prompt sotto resta come prova e procedura di ricostruzione; **non va
+rieseguito**. Oggi a impedire il primo incasso sono l'autorizzazione commerciale,
+la migrazione di produzione e i passaggi legali riportati nella roadmap unica.
 
-**Quanto ci vuole.** Mezz'ora, quasi tutta di copia-incolla.
+**Tempo già impiegato.** Circa mezz'ora, quasi tutta di copia-incolla.
 
 **Che cosa NON deve fare chi esegue:** non toccare il codice, non attivare i
 piani. La riga che li accende (`PIANI_A_PAGAMENTO_ATTIVI`) sta nel codice e la
