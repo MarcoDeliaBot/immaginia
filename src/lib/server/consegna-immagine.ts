@@ -23,10 +23,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import {
-  confrontaProporzioni,
+  confrontaMisure,
   rapportoArrotondato,
   spiegaProporzioneNonMisurabile,
   spiegaProporzioneSbagliata,
+  spiegaTagliaSbagliata,
   type Misura,
 } from "@/lib/proporzioni-immagine";
 
@@ -76,7 +77,7 @@ export type EsitoConsegna =
       };
     }
   | {
-      readonly stato: "non-misurabile" | "proporzione-sbagliata";
+      readonly stato: "non-misurabile" | "proporzione-sbagliata" | "taglia-sbagliata";
       readonly codice: 422;
       readonly corpo: {
         data: "";
@@ -112,17 +113,27 @@ export const consegnaImmagine = async (
     };
   }
 
-  const esito = confrontaProporzioni(chiesta, vera);
-  if (!esito.ok) {
+  // ⚠️ I PIXEL CHIESTI, NON SOLO LA FORMA. Il perché — e i due casi che una
+  // tolleranza sul rapporto non può prendere nemmeno in linea di principio —
+  // sta in `lib/proporzioni-immagine.ts`, sopra `confrontaMisure`.
+  const esito = confrontaMisure(chiesta, vera);
+  if (esito.stato !== "esatta") {
     // Le misure vere escono anche nel rifiuto: chi legge i registri deve poter
     // vedere che cosa è arrivato senza rigenerare l'immagine per saperlo.
+    //
+    // I due rifiuti portano due parole in codice diverse perché sono due guasti
+    // diversi: «forma» vuol dire che la richiesta è stata ignorata, «taglia»
+    // che è stata capita e non rispettata.
+    const forma = esito.stato === "forma-diversa";
     return {
-      stato: "proporzione-sbagliata",
+      stato: forma ? "proporzione-sbagliata" : "taglia-sbagliata",
       codice: 422,
       corpo: {
         data: "",
-        error: "proporzione-sbagliata",
-        messaggio: spiegaProporzioneSbagliata(chiesta, vera),
+        error: forma ? "proporzione-sbagliata" : "taglia-sbagliata",
+        messaggio: forma
+          ? spiegaProporzioneSbagliata(chiesta, vera)
+          : spiegaTagliaSbagliata(chiesta, vera),
         width: vera.width,
         height: vera.height,
         rapporto: rapportoArrotondato(vera),

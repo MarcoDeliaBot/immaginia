@@ -5,6 +5,11 @@ import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
 import { ratioSize } from "@/lib/image-prompt";
+import { FAL, SPACE, rigaDiEventoAmbiguo, rigaDiRegistro } from "@/lib/fornitori-immagine";
+import {
+  classificaFallimento,
+  osservaSubmit,
+} from "@/lib/server/fallimento-fornitore";
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
 // dentro niente di quel modulo.
 import type { DipendenzeConsegna } from "@/lib/server/consegna-immagine";
@@ -350,26 +355,71 @@ const app = new Hono()
       // principale restituisce un'immagine illeggibile o con la proporzione
       // sbagliata **si rifiuta e basta**, invece di tentare la seconda strada
       // sperando che vada meglio. Un'immagine, un costo.
-      const { generaEConsegna } = await import("@/lib/server/genera-immagine");
+      const { generaEConsegna, misureDelloEsito } = await import(
+        "@/lib/server/genera-immagine"
+      );
+
+      // ⚠️ IL BIT CHE DECIDE SE SI PUÒ RIPROVARE ALTROVE.
+      // Avvolge il `fetch` che il client ufficiale userà per il submit, e
+      // registra solo che cosa ha risposto. Il perché — e perché vede il submit
+      // e nient'altro — sta in `lib/server/fallimento-fornitore.ts`.
+      const osservatore = osservaSubmit(fetch);
+
       const esito = await generaEConsegna(
         {
           // ⚠️ FLUX.1-schnell è gated e non sta sul provider interno
-          // hf-inference: serve il client ufficiale con provider "auto", che
-          // instrada sul primo attivo usando i crediti inclusi nell'account HF.
+          // hf-inference: serve il client ufficiale, che instrada sul router di
+          // Hugging Face usando i crediti inclusi nell'account.
+          //
+          // Fino al 13/8 questa riga diceva «con provider "auto", che instrada
+          // sul primo attivo», ed era il difetto scritto come se fosse il
+          // progetto: «il primo attivo» è il primo dell'ordine salvato su
+          // hf.co/settings/inference-providers, cioè una scelta che non sta qui.
           principale: async () => {
+            // ⚠️ IL FORNITORE SI NOMINA, E LA MISURA SI SCRIVE NELLA SUA LINGUA.
+            // Il perché — cioè perché «auto» e `width`/`height` sembravano una
+            // richiesta di misura senza esserlo — sta in `lib/fornitori-immagine.ts`.
+            const parametri = FAL.misuraIn(size);
+            if (!parametri) {
+              // Non si prova nemmeno: una misura che il fornitore non sa
+              // esprimere si ferma PRIMA di spendere, non si scopre misurando
+              // il file che è tornato indietro.
+              //
+              // ⚠️ QUESTA FRASE PUÒ ARRIVARE A UNA PERSONA. Il client mostra
+              // `error` quando non c'è `messaggio` («Non riuscita: …»), quindi
+              // è scritta per chi la legge e non per i registri — il nome del
+              // fornitore sta nella riga di registro, non qui.
+              //
+              // In italiano come tutto il resto di questa pagina, che non ha
+              // una versione tradotta: le sue frasi stanno nel componente, non
+              // nei 36 dizionari.
+              //
+              // È comunque un ramo che i cinque preset non possono raggiungere,
+              // e `tests/fornitori-immagine.test.ts` lo tiene vero: se qualcuno
+              // aggiunge una proporzione che il fornitore non sa fare, la prova
+              // diventa rossa prima che la frase serva a qualcuno.
+              throw new Error(
+                `la proporzione ${size.width}×${size.height} non è fra quelle che ` +
+                  `il servizio sa generare, e non te la consegniamo ritagliata.`,
+              );
+            }
             const { InferenceClient } = await import("@huggingface/inference");
             const client = new InferenceClient(token);
             const blob = (await client.textToImage(
               {
-                model: "black-forest-labs/FLUX.1-schnell",
+                provider: FAL.id,
+                model: FAL.modello,
                 inputs: prompt,
                 parameters: {
                   num_inference_steps: 4,
-                  width: size.width,
-                  height: size.height,
+                  ...parametri,
                 },
               },
-              { outputType: "blob" },
+              // ⚠️ `fetch` iniettato: è l'unico modo per sapere se il lavoro è
+              // stato accettato. Senza, un'attesa scaduta dopo il submit
+              // sarebbe indistinguibile da «crediti finiti», e farebbe partire
+              // una seconda generazione su un lavoro già pagato.
+              { outputType: "blob", fetch: osservatore.fetch },
             )) as Blob;
             return {
               dati: Buffer.from(await blob.arrayBuffer()),
@@ -379,7 +429,16 @@ const app = new Hono()
           // Ripiego per quando i crediti Inference del token sono esauriti:
           // lo Space ufficiale via API Gradio, che attinge alla quota ZeroGPU
           // dell'account — separata dai crediti Inference Providers.
-          ripiego: () => fluxViaSpace(prompt, token, size.width, size.height),
+          ripiego: () => {
+            // La stessa domanda fatta anche alla seconda strada: se non sa fare
+            // questa misura, «non ho niente da darti» — che è ciò che `null`
+            // vuol dire qui — invece di un'immagine della forma sbagliata.
+            const parametri = SPACE.misuraIn(size);
+            if (!parametri) return Promise.resolve(null);
+            return fluxViaSpace(prompt, token, parametri.width, parametri.height);
+          },
+          // Come lo sappiamo: dalla traccia del submit, non dall'eccezione.
+          motivoDelFallimento: () => classificaFallimento(osservatore.traccia()),
         },
         { prompt, chiesta: size },
         // ⚠️ Le due strade passano di qui entrambe: sono la stessa immagine
@@ -388,6 +447,27 @@ const app = new Hono()
         // la quota vale il doppio quando i crediti del fornitore sono finiti.
         dipendenzeConsegna(c),
       );
+      // ⚠️ CHI HA RISPOSTO, NON SOLO CHE COSA. La voce 106 è nata due volte
+      // perché la prima ci si era fermati a «una prova viva aveva dato
+      // 1216 × 688»: vero quel giorno, e irrileggibile il giorno dopo, quando
+      // l'ordine dei fornitori era cambiato e nessun registro diceva più chi
+      // avesse prodotto quella misura.
+      const percorso = esito.stato === "nessuna-immagine" ? null : esito.da;
+      // ⚠️ Le misure NON si pescano più da un elenco di stati scritto qui: quel
+      // elenco aveva già dimenticato `taglia-sbagliata`, e un rifiuto con
+      // misure verissime finiva nel registro come «non-misurabile».
+      const ricevuta = misureDelloEsito(esito);
+      console.info(rigaDiRegistro(percorso === "ripiego" ? SPACE : FAL, size, ricevuta));
+
+      // ⚠️ L'ESITO AMBIGUO LASCIA UNA TRACCIA, PERCHÉ NON LASCIA UN CONTEGGIO.
+      // Il lavoro può essere stato accettato e pagato dalla nostra parte, ma la
+      // persona non ha ricevuto niente: non le si conta un'operazione. Senza
+      // questa riga lo scarto con la fattura del fornitore sarebbe invisibile.
+      // La riga non può contenere il testo della richiesta, chi l'ha fatta o la
+      // chiave: quei tre non entrano nemmeno come parametri.
+      if (esito.stato === "nessuna-immagine" && esito.motivo === "esito-ambiguo") {
+        console.warn(rigaDiEventoAmbiguo(FAL, size, osservatore.traccia()));
+      }
       return c.json(esito.corpo, esito.codice);
     },
   )
