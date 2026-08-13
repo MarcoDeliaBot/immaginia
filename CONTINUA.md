@@ -24,6 +24,41 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 13 agosto 2026 (quinto blocco) — PhotoBook entra con audit e regola estetica
+
+Marco ha chiesto una nuova iniziativa **Immaginia PhotoBook** e ha fissato due
+confini che non vanno indeboliti nelle implementazioni successive:
+
+- la persona **non parte da pagine bianche**: dopo l'upload riceve una prima
+  proposta già bella, equilibrata e professionale, poi la personalizza;
+- un lavoro tecnicamente completo ma mediocre da vedere o difficile da capire
+  resta **parziale**. Bellezza, semplicità, gerarchia, naturalezza, coerenza e
+  prima impressione sono criteri funzionali di chiusura per tutto Immaginia.
+
+La voce **136** è classificata parziale perché l'audit è realmente iniziato,
+ma PhotoBook non è implementato. Il rapporto verificabile è in
+`docs/AUDIT-PHOTOBOOK.md`.
+
+**Verdetto provvisorio dell'audit:**
+
+- `Kubimeter/Photo-Book-Binder` è MIT e contiene logiche interessanti di
+  imposizione, crop, doppie pagine e cache; non è una base da integrare intera:
+  è monolitico, senza test, limitato ad A6, desktop, con auto-fill sequenziale,
+  memoria a data URL ed export raster non sufficiente per promettere
+  prestampa professionale;
+- `GraphicMeat/PhotoBooks` è un riferimento funzionale forte per curation,
+  scoring, reflow, preflight e geometria comune, ma non ha licenza open source
+  e dichiara “All rights reserved”: si studiano i comportamenti, zero codice;
+- Printbox è il benchmark professionale, PhotoBook Worldwide quello consumer,
+  Canva quello di qualità percepita e immediatezza;
+- Immaginia parte da un core TypeScript indipendente, riusa React/Fabric e
+  mette il PDF dietro un adapter. Konva, `pdf-lib` o un renderer server entrano
+  soltanto se un prototipo e una prova di stampa dimostrano un vantaggio reale.
+
+Famiglie richieste: **Minimal, Editorial, Wedding, Travel, Family, Baby,
+Luxury, Portfolio, Scrapbook e Polaroid**. “Una/due/tre foto” descrive una
+griglia tecnica, non un template professionale.
+
 ## 13 agosto 2026 (quarto blocco) — la voce 111 esce dalla coda
 
 La funzione **clic e zoom sull'immagine generata** è completa nella superficie

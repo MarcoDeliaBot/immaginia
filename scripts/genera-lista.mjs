@@ -82,7 +82,7 @@ const PARZIALI = new Set([
   "67", "68", "71", "78", "82", "89", "90", "91", "93", "94",
   "95", "96", "97", "100", "101", "102", "108", "110", "112", "113", "115",
   "117", "121", "122", "123", "125", "126", "127", "128",
-  "106", "130", "132", "133", "134",
+  "106", "130", "132", "133", "134", "136",
 ]);
 const IN_LAVORAZIONE = new Set([]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92", "119", "120"]);
@@ -142,6 +142,7 @@ const PROSSIMI_ESPLICITI = new Map([
   ["133", "Inventariare ogni limite per piano e spostarlo in una configurazione Admin server-side versionata; collegare API, account e prezzi alla stessa fonte con validazione, audit e ripristino."],
   ["134", "Prototipare due sessioni sullo stesso progetto con presenza e CRDT, confrontare trasporto gestito e VPS su costi/affidabilità, poi provare convergenza, permessi e riconnessione senza perdite."],
   ["135", "Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità."],
+  ["136", "Completare il prototipo del core PhotoBook e della prima proposta intelligente: import robusto, curation, famiglie estetiche, geometria unica editor/PDF e prova di stampa. Non introdurre un secondo canvas o renderer senza una misura che lo giustifichi."],
 ]);
 
 const profiloVoce = (voce) => {

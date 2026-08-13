@@ -4542,6 +4542,10 @@ const CODA_CANONICA = [
   { voce: 133, nome: "limiti dei piani governati dall Admin", stato: "Limiti Free Pro e Ultra governati dall Admin", pubblica: null },
   { voce: 134, nome: "collaborazione simultanea C4", stato: "Collaborazione simultanea come Google Docs e Canva", pubblica: "Modifica in tempo reale con più persone" },
   { voce: 135, nome: "rimozione cliente e archivio separato", stato: "Rimuovi dalla raccolta e conserva nell archivio legale", pubblica: "Rimuovere un'immagine dalla propria raccolta" },
+  // 13/8: iniziativa PhotoBook chiesta direttamente da Marco. L'audit e' gia'
+  // iniziato, ma non diventa una promessa pubblica finche' il prototipo e la
+  // prova di stampa non dimostrano qualita' tecnica, estetica e d'uso.
+  { voce: 136, nome: "PhotoBook da fotografie a un libro gia bello", stato: "Immaginia PhotoBook da fotografie a un libro gia bello", pubblica: null },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
