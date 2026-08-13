@@ -59,6 +59,14 @@ Famiglie richieste: **Minimal, Editorial, Wedding, Travel, Family, Baby,
 Luxury, Portfolio, Scrapbook e Polaroid**. “Una/due/tre foto” descrive una
 griglia tecnica, non un template professionale.
 
+La schermata Admin fornita da Marco nello stesso controllo dichiara
+**“Migrazione eseguita · 85 voci applicate”** e mostra le strutture Planner. Le
+voci **119** e **120** non restano quindi bloccate da una migrazione già
+eseguita: avanzano a **parziali**. Non sono chiuse, perché mancano ancora i due
+account reali, ownership/pubblicazione/ritiro/copia, conflitto fra schede,
+quote, recupero e riapertura. Il quadro derivato passa così a **92 attive, 59
+parziali, 17 bloccate, 56 autonome e 36 condivise/esterne**.
+
 ## 13 agosto 2026 (quarto blocco) — la voce 111 esce dalla coda
 
 La funzione **clic e zoom sull'immagine generata** è completa nella superficie

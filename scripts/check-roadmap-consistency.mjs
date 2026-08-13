@@ -4521,8 +4521,8 @@ const CODA_CANONICA = [
   { voce: 117, nome: "registro completo generazioni e console Admin", stato: "Registro completo delle generazioni e console Admin", pubblica: null },
   // 12/8: evoluzioni autonome del Planner. La voce 118 e' gia' chiusa nello
   // stesso intervento (Dashboard + firma Gratis), quindi non vive nella coda.
-  { voce: 119, nome: "pubblicare Planner account e Community", stato: "Pubblicare la versione account/Community e applicare la migrazione Admin", pubblica: null },
-  { voce: 120, nome: "attivare collaudare salvataggio Planner cloud", stato: "Attivare e collaudare Salva, riapri e correggi", pubblica: null },
+  { voce: 119, nome: "collaudare Planner account e Community dopo la migrazione", stato: "Collaudare account/Community dopo la migrazione Admin", pubblica: null },
+  { voce: 120, nome: "collaudare salvataggio Planner cloud dopo la migrazione", stato: "Collaudare Salva riapri e correggi sul cloud", pubblica: null },
   { voce: 121, nome: "collaudare font Unicode e preflight sul runtime finale", stato: "Collaudare font Unicode e preflight KDP sul runtime finale", pubblica: null },
   { voce: 122, nome: "chiudere test lunghi e Community autenticata", stato: "Chiudere i test automatici lunghi e Community autenticata", pubblica: null },
   { voce: 123, nome: "calendario internazionale e fonti Pro", stato: "Completare calendario internazionale e fonti Pro", pubblica: null },
