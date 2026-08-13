@@ -4,6 +4,8 @@
 // arriva da una ricerca, non noi. Quindi si controllano le cose che rompono la
 // pagina o la rendono invisibile ai motori, non lo stile.
 import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { ARTICOLI, articoliOrdinati, articoloDaSlug, testoSemplice } from "../src/lib/blog";
@@ -154,4 +156,64 @@ test("le misure dei social nell'articolo coincidono con quelle del prodotto", ()
   }
 
   assert.ok(!testo.includes("820 × 312"), "la copertina Facebook vecchia non deve comparire");
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA COPERTINA (13/8, voce 74)
+//
+// Il campo esiste dal 4/8 e per nove giorni NESSUN articolo lo ha usato: la
+// roadmap diceva «fatto», il codice era pronto, e la pagina pubblica non aveva
+// mai mostrato un'immagine. Queste prove esistono perche' il modo di rompere
+// una copertina e' uno solo ed e' silenzioso — un percorso che non corrisponde
+// a nessun file. Il tipo non lo vede, `tsc` nemmeno, e la pagina rende un
+// <img> vuoto: identico a uno buono, nel DOM.
+// ─────────────────────────────────────────────────────────────────────────────
+test("almeno un articolo pubblicato ha una copertina", () => {
+  assert.ok(
+    ARTICOLI.some((a) => a.copertina),
+    "nessun articolo usa il campo `copertina`: la voce 74 sarebbe di nuovo aperta",
+  );
+});
+
+test("ogni copertina punta a un file che esiste davvero", () => {
+  for (const a of ARTICOLI) {
+    if (!a.copertina) continue;
+    const { src, alt } = a.copertina;
+    // `//host` NO: in un browser e' un indirizzo assoluto verso un altro
+    // dominio, scritto in modo da sembrare interno.
+    assert.ok(
+      src.startsWith("/") && !src.startsWith("//"),
+      `«${a.slug}»: la copertina non e' un percorso interno (${src})`,
+    );
+    assert.ok(
+      existsSync(join(process.cwd(), "public", src)),
+      `«${a.slug}»: manca il file public${src}`,
+    );
+    // Un alt di due parole non serve a nessuno: chi non vede l'immagine deve
+    // sapere cosa c'era, non che «c'era un'immagine».
+    assert.ok(alt.trim().length >= 20, `«${a.slug}»: alt troppo corto («${alt}»)`);
+  }
+});
+
+test("la copertina dei formati pesa quanto l'articolo dice", () => {
+  // L'articolo scrive «pesa 66 kB» e su quel numero costruisce il confronto con
+  // WebP e JPG. Se un giorno venisse rigenerata molto piu' pesante la pagina
+  // pubblica direbbe una cosa falsa senza che nessuno se ne accorga. Il tetto
+  // e' largo quanto il rumore di una ricodifica, non quanto un ridisegno.
+  const a = articoloDaSlug("png-jpg-webp-svg-quale-formato-usare");
+  assert.ok(a, "l'articolo dei formati esiste");
+  const copertina = a.copertina;
+  assert.ok(copertina, "e ha una copertina");
+  const file = join(process.cwd(), "public", copertina.src);
+  const peso = statSync(file).size;
+  assert.ok(peso <= 85_000, `la copertina pesa ${peso} B, mentre l'articolo dice 66 kB`);
+
+  // ⚠️ E CHE SIA DAVVERO UN PNG, il che qui non e' pignoleria di forma.
+  // La prima stesura consegnava un WebP: la pagina lo mostrava benissimo e
+  // l'anteprima social usciva NERA, perche' Satori non sa caricare un WebP di
+  // sfondo — con stato 200 e nessun rosso. Finche' quel limite c'e', il
+  // formato di questo file e' un requisito, non una preferenza.
+  // L'intestazione di un PNG e' \x89 P N G \r \n \x1a \n.
+  const testa = readFileSync(file).subarray(0, 8);
+  assert.deepEqual([...testa], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 });

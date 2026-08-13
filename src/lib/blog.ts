@@ -107,6 +107,174 @@ export interface Articolo {
 // tipo di pagina che qualcuno cerca davvero.
 // ─────────────────────────────────────────────────────────────────────────────
 export const ARTICOLI: Articolo[] = [
+  // ── IL PRIMO ARTICOLO CON LA COPERTINA (13/8, voce 74) ──────────────────────
+  // Il campo `copertina` esiste dal 4/8 (voce 24) e fino a oggi **nessun
+  // articolo lo usava**: la roadmap diceva «fatto», il codice era pronto, e la
+  // cosa che Marco aveva chiesto — vederlo funzionare — non era successa.
+  //
+  // ── PERCHÉ QUESTO ARGOMENTO E NON UN ALTRO ──
+  // Serviva un articolo che avesse una ragione di esistere anche senza la voce
+  // di roadmap. «Che differenza c'è fra PNG e JPG» è una domanda che la gente
+  // fa davvero, e la risposta la conosciamo per costruzione: l'editor esporta
+  // in tutti e quattro i formati di cui parla. Ogni affermazione sul prodotto
+  // qui sotto è verificabile in `features/editor/utils/editor-exporters.ts` —
+  // le qualità, il PDF a tripla risoluzione, il controllo sul WebP.
+  //
+  // ── E I NUMERI SONO MISURATI, NON RICORDATI ──
+  // I pesi citati nel paragrafo sul WebP vengono da una misura su **questa
+  // stessa copertina**, che `scripts/gen-blog-cover.mjs` ristampa a ogni corsa:
+  // 67 839 B consegnati in PNG, circa 28 kB in WebP con qualita 90, 52 620 B in
+  // JPEG. Chi legge può ricontrollarli scaricando il file, ed è il motivo per
+  // cui l'esempio è la copertina e non una foto che nessuno ha.
+  //
+  // ── ⚠️ E PERCHÉ UN PNG, IN UN ARTICOLO CHE CONSIGLIA IL WEBP ──
+  // Perché **Satori non sa aprire i WebP**, e `blog/[slug]/og-image` disegna
+  // con Satori. Verificato isolando la domanda dalla rete, con lo stesso
+  // disegno passato come `data:` URI nei tre formati: PNG e JPEG vengono
+  // disegnati, il WebP si ferma con `u2 is not iterable`. Quindi qui il
+  // formato è un **requisito**, non una preferenza: un WebP darebbe
+  // un'anteprima social vuota anche una volta pubblicato.
+  //
+  // ⚠️ NON CONFONDERLO CON L'ALTRA COSA, che mi ha ingannato per un giro:
+  // in locale l'anteprima esce a tinta unita **qualunque sia il formato**,
+  // perché la rotta risolve la copertina su `CANONICAL_ORIGIN` — l'origine
+  // pubblica, scelta apposta per non fidarsi dell'intestazione `Host` — e una
+  // copertina appena scritta lì non c'è ancora: 404. Sono due fatti diversi
+  // con lo stesso sintomo, e il secondo sparisce da solo al rilascio.
+  // `tests/blog.test.ts` tiene il tetto: se un giorno la copertina venisse
+  // rigenerata molto più pesante, la frase diventerebbe falsa in silenzio.
+  {
+    slug: "png-jpg-webp-svg-quale-formato-usare",
+    lang: "it",
+    data: "2026-08-13",
+    titolo: "PNG, JPG, WebP o SVG: quale formato scegliere",
+    descrizione:
+      "Quattro formati, quattro mestieri: quando serve la trasparenza, quando conviene il vettoriale, e perché il file più piccolo non è sempre quello giusto.",
+    domanda: "meglio PNG o JPG? e quando servono WebP e SVG?",
+    copertina: {
+      src: "/blog/png-jpg-webp-svg.png",
+      alt: "Quattro schede affiancate, una per formato: PNG sopra la scacchiera della trasparenza, JPG e WebP con la stessa sfumatura fotografica, SVG con una curva e i suoi punti di ancoraggio.",
+    },
+    corpo: [
+      {
+        tipo: "paragrafo",
+        testo:
+          "Quando premi «Salva», l'editor ti fa una domanda che sembra un dettaglio tecnico e non lo è: in che formato. Sbagliare non dà errore — il file si scarica e sembra a posto. Te ne accorgi dopo, quando il logo che doveva stare su fondo colorato arriva con un rettangolo bianco intorno, o quando una locandina da due megabyte non entra in un'email.",
+      },
+      { tipo: "titolo", testo: "La risposta corta" },
+      {
+        tipo: "elenco",
+        voci: [
+          "Una fotografia, e basta: JPG.",
+          "Un disegno, un logo, uno schema, o qualsiasi cosa debba avere lo sfondo trasparente: PNG.",
+          "La stessa cosa, ma destinata a un sito: WebP.",
+          "Un logo o un'icona che dovrà essere ingrandita chissà quanto: SVG.",
+        ],
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Il resto dell'articolo spiega perché, e soprattutto che cosa si rompe quando si sceglie l'altro.",
+      },
+      { tipo: "titolo", testo: "PNG — quello che non butta via niente" },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Il PNG comprime senza perdere: i pixel che rimetti fuori sono esattamente quelli che avevi messo dentro, anche dopo dieci salvataggi di fila. Ed è quello che sa dire «qui non c'è niente», cioè la trasparenza. È il motivo per cui un logo si esporta in PNG: su una pagina rossa deve restare un logo, non un francobollo bianco.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Il prezzo lo paga sulle fotografie. Non perdere niente vuol dire descrivere ogni sfumatura una per una, e una foto è fatta quasi soltanto di sfumature: lo stesso scatto in PNG pesa parecchie volte il suo JPG senza che si veda meglio.",
+      },
+      { tipo: "titolo", testo: "JPG — quello nato per le fotografie" },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Il JPG butta via delle informazioni, ed è esattamente il suo mestiere: butta via quelle che l'occhio non nota, e in una fotografia sono tantissime. Su una foto il risultato è ottimo e il file è piccolo.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Su un disegno no. Dove il colore cambia di colpo — il bordo di una lettera, la linea netta di un logo — la compressione lascia un alone sporco, e più si stringe più si vede. E il JPG non conosce la trasparenza: quello che era vuoto diventa bianco.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "C'è una seconda trappola, più lenta: ogni volta che riapri un JPG e lo risalvi, butta via un altro po'. Un file passato per cinque modifiche non torna più indietro. Se un lavoro dovrà essere ripreso, il file di lavoro non è il JPG.",
+      },
+      { tipo: "titolo", testo: "WebP — la stessa immagine, molto più leggera" },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Il WebP fa tutti e due i mestieri: sa comprimere con perdita come il JPG e senza perdita come il PNG, e in entrambi i casi conosce la trasparenza. A parità di resa il file è più piccolo, e la differenza non è di poco.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Un esempio che puoi controllare da solo, perché è in questa pagina: la copertina qui sopra è larga 1200 × 630, la serviamo in PNG e pesa 66 kB. Una versione WebP a qualita 90 pesa circa 28 kB — meno della meta, con una resa visivamente equivalente ma non con pixel identici.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "E allora perché non serviamo il WebP? Per un limite nostro, e conviene scriverlo invece di nasconderlo: il programma con cui disegniamo le anteprime per i social non sa aprire i WebP — gliene abbiamo dato uno e si è fermato con un errore. Finché non lo sistemiamo, questa copertina resta un PNG. È il genere di vincolo che decide un formato molto più spesso della teoria.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "C'è un ultimo numero che vale la pena guardare: la stessa copertina in JPG pesa 51 kB, cioè meno del PNG che ti stiamo servendo. Non l'abbiamo scelto lo stesso, perché sui bordi netti delle lettere — «PNG», «WebP» — il JPG lascia gli aloni di cui sopra. Il file più piccolo non è automaticamente quello giusto.",
+      },
+      { tipo: "titolo", testo: "SVG — quando il disegno deve poter crescere" },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Gli altri tre sono griglie di pixel: oltre una certa dimensione si sgranano. L'SVG no, perché non contiene pixel — contiene le istruzioni per ridisegnare: questa linea, questo cerchio, questo colore. Lo stesso file va bene per un'icona da 16 pixel e per un manifesto lungo tre metri, e di solito è piccolissimo.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Vale per i disegni: loghi, icone, schemi, grafici. Non per le fotografie — una foto dentro un SVG resta una foto infilata in un contenitore vettoriale, e non ci guadagna niente.",
+      },
+      { tipo: "titolo", testo: "In breve" },
+      {
+        tipo: "tabella",
+        intestazioni: ["Formato", "Trasparenza", "Il suo mestiere"],
+        righe: [
+          ["PNG", "sì", "loghi, schermate, tinte piatte"],
+          ["JPG", "no", "fotografie"],
+          ["WebP", "sì", "tutto ciò che finisce su un sito"],
+          ["SVG", "sì", "loghi e icone, a ogni misura"],
+        ],
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "E al contrario, perché conta almeno altrettanto: il JPG non va sui testi e sui loghi, il PNG non va sulle fotografie grandi, l'SVG non va sulle fotografie. Il WebP lo aprono tutti i browser di oggi, ma non tutti i programmi da scrivania: se il file deve finire in mano a qualcun altro, chiedi prima.",
+      },
+      { tipo: "titolo", testo: "L'errore che abbiamo fatto noi" },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Vale la pena raccontarlo, perché è invisibile e capita anche ai programmi seri. Fino al 26 luglio 2026 il nostro «Salva JPG» scaricava un PNG con l'estensione .jpg. La causa sta in una sigla: il tipo si scrive image/jpeg, e chiedere image/jpg non produce un errore — chi riceve la richiesta non riconosce la sigla e restituisce un PNG in silenzio. Il file si apriva benissimo, pesava parecchie volte il dovuto, e qualche programma che guarda dentro il file invece del nome lo rifiutava.",
+      },
+      {
+        tipo: "paragrafo",
+        testo:
+          "L'abbiamo corretto, e con la correzione è arrivata una regola: dopo aver chiesto un formato si controlla che sia arrivato quello. Se il tuo browser non sapesse produrre un WebP, Immaginia te lo dice invece di darti un PNG travestito.",
+      },
+      { tipo: "titolo", testo: "Come si salva in Immaginia" },
+      {
+        tipo: "paragrafo",
+        testo:
+          "Dal menu di salvataggio trovi PNG, PNG con sfondo trasparente, JPG, WebP e SVG — e per i documenti il PDF, per le presentazioni il PowerPoint. Il PDF ha due varianti, e la differenza è reale: «standard» è leggera, per mandarlo via email; «stampa» ridisegna tutto a tripla risoluzione, perché su carta la differenza si vede. L'SVG è vettoriale davvero, non un PNG rinominato.",
+      },
+      {
+        tipo: "citazione",
+        testo:
+          "Nel dubbio: PNG per i disegni, JPG per le fotografie, WebP quando la destinazione è un sito. E se il risultato ti sembra sbagliato, lo è — questi difetti si vedono a occhio, non serve un programma per misurarli.",
+      },
+    ],
+  },
   {
     slug: "misure-immagini-social-2026",
     lang: "it",
