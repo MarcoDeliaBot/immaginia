@@ -4,7 +4,6 @@ import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "reac
 import {
   Clapperboard,
   Crown,
-  FolderKanban,
   Home,
   KanbanSquare,
   LayoutTemplate,
@@ -52,9 +51,20 @@ registraDizionarioExtra(enBoard);
 // avvia un pagamento, il controllo di espansione muove la barra: non sono link
 // e restano scritti a mano più sotto.
 //
-// ⚠️ «Progetti» NON è principale: punta a `/dashboard` come Home e non ha uno
-// stato attivo reale — due dei cinque posti del telefono per lo stesso
-// collegamento. Resta nel pannello finché non ha una pagina sua.
+// ⚠️ «PROGETTI» È USCITA DA QUI (13/8, voce 75). Era
+// `{ href: "/dashboard", m: "" }`: lo STESSO indirizzo di Home e un criterio di
+// attivazione vuoto, cioè una voce che non si accende mai. Due voci di menu
+// per un collegamento solo, e una delle due spenta per sempre.
+// Il 5/8 era stata spostata nel pannello secondario con un «finché non ha una
+// pagina sua» scritto soltanto dentro questo commento: una scadenza che nessuno
+// poteva vedere. `/progetti` non esiste, quindi la voce esce invece di aspettare
+// ancora — rinominarla avrebbe lasciato in piedi lo stesso link.
+// Non si rimette senza una pagina sua: `navigazione-dashboard.test.ts` diventa
+// rosso su un indirizzo ripetuto, su un `m` vuoto e su un href senza `page.tsx`.
+// ⚠️ La chiave `dash.nav.projects` RESTA nei dizionari, inutilizzata e per
+// decisione: toglierla voleva dire toccare 36 cataloghi e finire addosso al
+// lavoro in corso sulla voce 116, senza cambiare di una virgola quello che si
+// vede. Una chiave che nessuno legge non disegna niente; una voce di menu si.
 // `cestino` = ci si trova nel cestino, per il percorso nuovo o per la query
 // vecchia. Serve ancora a spegnere «Home» quando si arriva da un vecchio link
 // `/dashboard?cestino=1`: li' il percorso e' `/dashboard` per tutti e due.
@@ -72,7 +82,6 @@ const DEST = [
   { id: "template", href: "/modelli", icon: LayoutTemplate, k: "dash.nav.templates", p: true, m: "^/modelli" },
   { id: "ai", href: "/genera-immagini", icon: Wand2, k: "dash.nav.aiStudio", p: true, m: "=/genera-immagini" },
   { id: "brand", href: "/brand-kit", icon: Palette, k: "dash.nav.brandKit", p: true, m: "^/brand-kit" },
-  { id: "progetti", href: "/dashboard", icon: FolderKanban, k: "dash.nav.projects", m: "" },
   { id: "pubblica", href: "/gallery", icon: Send, k: "dash.nav.publish", m: "^/gallery" },
   { id: "video", href: "/video", icon: Clapperboard, k: "dash.video", m: "^/video" },
   { id: "board", href: "/board", icon: KanbanSquare, k: "board.title", m: "^/board" },
