@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import EditorLoading from "./loading";
-import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Loader, TriangleAlert } from "lucide-react";
 
@@ -27,7 +26,6 @@ const Editor = dynamic(
   { ssr: false, loading: () => <EditorLoading /> },
 );
 import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
-import { Button } from "@/components/ui/button";
 
 // Font di design (caricamento pigro, Marco 23/7): l'editor è una delle due
 // superfici che disegnano il testo dei progetti, quindi qui carichiamo tutte le
@@ -46,14 +44,6 @@ const EditorProjectIdPage = () => {
     isError
   } = useGetProject(params.projectId);
 
-  if (isLoading || !data) {
-    return (
-      <div className="h-full flex flex-col items-center justify-center">
-        <Loader className="size-6 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
   if (isError) {
     return (
       <div className="h-full flex flex-col gap-y-5 items-center justify-center">
@@ -61,11 +51,22 @@ const EditorProjectIdPage = () => {
         <p className="text-muted-foreground text-sm">
           Failed to fetch project
         </p>
-        <Button asChild variant="secondary">
-          <Link href="/dashboard">
-            Back to Home
-          </Link>
-        </Button>
+        {/* Link nativo intenzionale: evita di ricaricare il componente Button nel primo bundle. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a
+          href="/dashboard"
+          className="inline-flex h-10 items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          Back to Home
+        </a>
+      </div>
+    );
+  }
+
+  if (isLoading || !data) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center">
+        <Loader className="size-6 animate-spin text-muted-foreground" />
       </div>
     );
   }

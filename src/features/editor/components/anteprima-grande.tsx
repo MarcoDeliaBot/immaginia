@@ -101,14 +101,6 @@ export const SCACCHIERA =
 // E' la stessa strada presa dal barcode il 3/8, ed e' scritta in quel budget.
 // ⚠️ 13/8: vale ancora, e la voce 111 non ne ha aggiunta nessuna.
 
-/**
- * Ciò che si può mettere a fuoco dentro il visore. Sono solo i suoi pulsanti —
- * l'elenco è generico perché la trappola non deve sapere quanti sono: chi
- * aggiungerà un pulsante domani non deve ricordarsi di venire qui.
- */
-const SELETTORE_FUOCO =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 interface AnteprimaGrandeProps {
   src: string;
   larghezza: number;
@@ -187,17 +179,17 @@ export const AnteprimaGrande = ({
       // tocco fuori. Ciò che non deve succedere è finire col Tab su un pulsante
       // della pagina sotto — che è nascosta dal visore ma resta lì.
       if (e.key !== "Tab") return;
-      const nodo = riquadro.current;
-      if (!nodo) return;
-      const fuochi = Array.from(
-        nodo.querySelectorAll<HTMLElement>(SELETTORE_FUOCO),
-      );
-      if (!fuochi.length) return;
+      // Il gestore vive solo mentre il dialogo è montato; il dialogo contiene
+      // sempre i cinque pulsanti X, −, +, Adatta e 100%.
+      const nodo = riquadro.current!;
+      const fuochi = nodo.querySelectorAll<HTMLButtonElement>("button");
       const primo = fuochi[0];
       const ultimo = fuochi[fuochi.length - 1];
       const attivo = document.activeElement;
-      const fuori = !attivo || !nodo.contains(attivo);
-      if (e.shiftKey ? fuori || attivo === primo : fuori || attivo === ultimo) {
+      if (
+        !nodo.contains(attivo) ||
+        (e.shiftKey ? attivo === primo : attivo === ultimo)
+      ) {
         e.preventDefault();
         (e.shiftKey ? ultimo : primo).focus();
       }
@@ -222,7 +214,7 @@ export const AnteprimaGrande = ({
     // ma lascia i pulsanti cliccabili e raggiungibili col Tab, che è metà del
     // difetto. `inert` toglie tutto e tre insieme.
     const spenti: HTMLElement[] = [];
-    for (const figlio of Array.from(document.body.children)) {
+    for (const figlio of document.body.children) {
       if (!(figlio instanceof HTMLElement)) continue;
       // Il visore vive in un portale su `document.body`: sé stesso no.
       if (riquadro.current && figlio.contains(riquadro.current)) continue;
@@ -233,7 +225,7 @@ export const AnteprimaGrande = ({
       spenti.push(figlio);
     }
 
-    chiudi.current?.focus();
+    chiudi.current!.focus();
 
     const primaOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -246,7 +238,7 @@ export const AnteprimaGrande = ({
       for (const n of spenti) n.removeAttribute("inert");
       // `isConnected`: fra l'apertura e la chiusura il riquadro che l'aveva
       // aperta può essere sparito (una rigenerazione, una navigazione).
-      if (origine?.isConnected) origine.focus?.();
+      if (origine?.isConnected) origine.focus();
     };
   }, []);
 
@@ -295,10 +287,6 @@ export const AnteprimaGrande = ({
           type="button"
           data-testid="anteprima-chiudi"
           aria-label={t("common.close")}
-          // «Esc» sta nel suggerimento e non in una riga di aiuto sotto
-          // l'immagine: la riga era una chiave nuova in 32 dizionari, e su
-          // questo budget costava 46 byte compressi su 54 di margine. Il nome
-          // di un tasto non si traduce, quindi qui è gratis.
           title={`${t("common.close")} · Esc`}
           onClick={onChiudi}
           className="rounded-full p-1.5 text-white/70 hover:bg-white/10 hover:text-white"
@@ -310,7 +298,7 @@ export const AnteprimaGrande = ({
       <div
         ref={zona}
         data-testid="anteprima-zona"
-        className="relative grid flex-1 touch-none place-items-center overflow-hidden"
+        className="relative grid flex-1 place-items-center overflow-hidden"
         onWheel={(e) => {
           const r = zona.current?.getBoundingClientRect();
           if (!r) return;
@@ -321,9 +309,9 @@ export const AnteprimaGrande = ({
         }}
         onPointerDown={(e) => {
           dita.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          e.currentTarget.setPointerCapture?.(e.pointerId);
+          e.currentTarget.setPointerCapture(e.pointerId);
           if (dita.current.size === 2) {
-            const [a, b] = Array.from(dita.current.values());
+            const [a, b] = dita.current.values();
             pizzico.current = {
               distanza: distanzaFra(a, b),
               scala: scalaRef.current,
@@ -349,7 +337,7 @@ export const AnteprimaGrande = ({
             const inizio = pizzico.current;
             const r = zona.current?.getBoundingClientRect();
             if (!inizio || !r) return;
-            const [a, b] = Array.from(dita.current.values());
+            const [a, b] = dita.current.values();
             mosso.current = true;
             porta(
               scalaDelPizzico(inizio.scala, inizio.distanza, distanzaFra(a, b)),
@@ -377,7 +365,7 @@ export const AnteprimaGrande = ({
             // Tolto un dito dal pizzico, quello rimasto riprende a trascinare
             // **da dove si trova**: senza questa riga l'immagine saltava di
             // colpo alla posizione del dito.
-            const [solo] = Array.from(dita.current.values());
+            const [solo] = dita.current.values();
             presa.current = {
               x: solo.x - scostamentoRef.current.x,
               y: solo.y - scostamentoRef.current.y,
@@ -417,7 +405,7 @@ export const AnteprimaGrande = ({
         />
       </div>
 
-      <div className="flex shrink-0 flex-col items-center gap-2 px-4 pb-4">
+      <div className="flex shrink-0 flex-col items-center px-4 pb-4">
         <div className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full bg-white/95 px-2 py-1.5">
           <button
             type="button"
