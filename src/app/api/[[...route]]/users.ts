@@ -15,6 +15,7 @@ import {
 } from "@/lib/reset-token";
 import { createVerifyToken, verifyVerifyToken } from "@/lib/verify-token";
 import { controllaAvatar, valoreAvatar } from "@/lib/avatar-source";
+import { scollegaProvider } from "@/lib/server/scollega-provider";
 import {
   consumeRateLimit,
   getClientIp,
@@ -292,6 +293,14 @@ const meApp = new Hono()
           email: users.email,
           image: users.image,
           emailVerified: users.emailVerified,
+          // ── C'È UNA PASSWORD? (voce 57) ──
+          // ⚠️ Un SÌ/NO **calcolato dal database**, mai la colonna: l'impronta
+          // della password non esce di qui, e non può finire per sbaglio in una
+          // risposta JSON che la Dashboard legge in chiaro.
+          // Serve alla schermata Account per dire *perché* un provider non si
+          // può scollegare: senza, chi ha solo Google vedrebbe un pulsante che
+          // non c'è e nessuna spiegazione del motivo.
+          hasPassword: sql<boolean>`(${users.password} IS NOT NULL AND ${users.password} <> '')`,
         })
         .from(users)
         .where(eq(users.id, id));
@@ -336,6 +345,62 @@ const meApp = new Hono()
       } catch {}
       return c.json({ data: { ...rows[0], ...extra, links, linkedProviders } });
     } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  })
+  // ── SCOLLEGA UN PROVIDER (voce 57) ──
+  // ⚠️ **IL DIVIETO DI TOGLIERE L'ULTIMO METODO NON STA QUI, E NON STA NELLA
+  // SCHERMATA.** Sta in `scollegaProvider`, dentro una coda sulla riga
+  // dell'utente, perché questa rotta la può chiamare chiunque abbia una
+  // sessione — con un `fetch` dalla console del browser, saltando del tutto
+  // l'interfaccia. Un controllo nell'interfaccia sarebbe una decorazione.
+  // Qui si traduce un esito in un numero, e basta.
+  //
+  // ⚠️ Si accetta **solo il nome del provider**, dall'indirizzo. NON si accetta
+  // l'identificativo dell'account presso il provider, e non è una semplificazione:
+  // la `unlinkAccount` dell'adapter Drizzle cancella per (provider,
+  // providerAccountId) **senza guardare di chi è la riga**, quindi accettare
+  // quel valore da fuori vorrebbe dire lasciar scollegare l'account di un altro.
+  // Il proprietario esce dalla sessione, sempre.
+  .delete("/me/collegamenti/:provider", verifyAuth(), async (c) => {
+    const auth = c.get("authUser");
+    const id = auth.token?.id;
+    if (!id) return c.json({ error: "Unauthorized" }, 401);
+
+    // Senza un tetto sui tentativi questa diventa la via più comoda per provare
+    // a chiudere fuori qualcuno a forza di richieste.
+    const blocked = rateLimitFor(c.req.raw.headers, "scollega-provider", 30, 15 * 60_000);
+    if (blocked) {
+      // ⚠️ L'intestazione NON è cortesia: senza, chi riprova — una persona che
+      // ripreme, o un'automazione — riparte subito e resta a girare a vuoto
+      // contro un muro, senza sapere quanto deve aspettare. È la stessa scelta
+      // già fatta nelle altre cinque rotte con tetto di questo file, e il
+      // ragionamento per esteso sta in `mcp.ts`.
+      c.header("Retry-After", String(blocked.retryAfter));
+      return c.json({ error: "rate-limit", retryAfter: blocked.retryAfter }, 429);
+    }
+
+    try {
+      const esito = await scollegaProvider(id, c.req.param("provider"));
+      switch (esito.esito) {
+        // «Già scollegato» è una RISPOSTA BUONA, non un errore: è quello che
+        // vede il secondo clic di un doppio clic. Vedi `scollega-logica.ts`.
+        case "fatto":
+        case "gia-scollegato":
+          return c.json({ esito: esito.esito, metodiRimasti: esito.metodiRimasti });
+        case "ultimo-metodo":
+          return c.json({ esito: esito.esito, metodiRimasti: esito.metodiRimasti }, 409);
+        case "utente-sconosciuto":
+          return c.json({ esito: esito.esito }, 404);
+        default:
+          // Nessun conteggio in questa risposta: a una richiesta malfatta non si
+          // dice quante porte ha quell'account.
+          return c.json({ esito: "provider-sconosciuto" }, 400);
+      }
+    } catch {
+      // ⚠️ L'errore NON si stampa. Il messaggio di un errore SQL si porta dietro
+      // il testo della query e i suoi parametri — cioè l'identificativo della
+      // persona — e finirebbe nei registri di Vercel in chiaro.
       return c.json({ error: "unavailable" }, 503);
     }
   })
