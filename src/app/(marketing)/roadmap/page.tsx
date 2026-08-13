@@ -351,7 +351,7 @@ const delivered = [
   "Corretto: nel pannello Livelli i prezzi comparivano tagliati e le linee di separazione lasciavano riquadri vuoti. Ora ogni livello si mostra come si legge meglio",
   "Corretto: le email di Immaginia — recupero password, conferma indirizzo, inviti — ora arrivano davvero",
   "Il generatore di immagini ha una pagina tutta sua: descrivi, scegli stile e proporzioni, scarichi. Prima esisteva solo dentro l’editor, e per provarlo bisognava creare un progetto",
-  "Le proporzioni del generatore arrivano davvero al modello: un’immagine orizzontale nasce orizzontale, non è un quadrato ritagliato dopo. I limiti del servizio gratuito sono scritti nella pagina invece di essere scoperti al terzo tentativo",
+  "Il generatore controlla le dimensioni reali ricevute: se il fornitore restituisce un quadrato al posto del formato chiesto, non lo ritaglia e non lo stira fingendo che sia corretto",
   "«Chiedo una critica» è sotto ogni lavoro pubblicato, dove il lavoro si guarda: si vota su quattro aspetti e si scrivono un pregio e un suggerimento. Un voto senza spiegazione non viene accettato",
   "Gli inviti nel team e i passaggi di stato di un progetto arrivano per email a chi è coinvolto — tranne a chi ha appena fatto la mossa",
   "Le sezioni già esistenti della homepage si riscrivono dal pannello di controllo: prima si potevano solo aggiungere sezioni nuove in fondo",
@@ -567,6 +567,18 @@ const active = [
 // controllava NIENTE. Dal 29/7 ci sono quattro controlli al contrario in
 // `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
+  {
+    title: "Formati nativi verificati",
+    text: "Il controllo che rifiuta un quadrato sbagliato esiste; manca il risultato. In produzione 16:9, 9:16, 3:4 e 4:3 stanno tornando tutti 1024×1024. La voce si chiude quando ogni formato nasce davvero nelle proporzioni richieste, senza ritaglio o stiramento.",
+  },
+  {
+    title: "Modalita' giorno e notte in tutto il sito",
+    text: "Una sola scelta — Giorno, Notte o Sistema — per roadmap, pagine pubbliche, accesso, Dashboard, editor, strumenti e pannello Admin. La scelta resta memorizzata e nessuna pagina impone più un tema diverso.",
+  },
+  {
+    title: "Rimuovere un'immagine dalla propria raccolta",
+    text: "Il risultato sparisce subito dallo spazio personale. L'eventuale archivio separato per sicurezza, obblighi e richieste valide delle autorità avrà durata e accessi limitati, dichiarati chiaramente nella Privacy e tracciati.",
+  },
   // ── 4/8: sei lavori che erano promessi qui e non erano in nessuna coda, piu'
   // tre che stavano solo dentro sezioni vecchie di ROADMAP.md. Detti a chi usa
   // Immaginia, non a chi la sviluppa.

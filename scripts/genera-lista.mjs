@@ -82,7 +82,7 @@ const PARZIALI = new Set([
   "67", "68", "71", "74", "75", "78", "82", "89", "90", "91", "93", "94",
   "95", "96", "97", "100", "101", "102", "108", "110", "112", "113", "115",
   "116", "117", "121", "122", "123", "125", "126", "127", "128",
-  "130",
+  "106", "130", "132", "133", "134",
 ]);
 const IN_LAVORAZIONE = new Set([]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92", "119", "120"]);
@@ -94,7 +94,7 @@ const CONDIVISE_CON_MARCO = new Set([
   "100", "101", "102", "119", "120",
 ]);
 const CONDIVISE_CON_ESTERNI = new Set([
-  "53", "71", "94", "109", "112", "117", "129", "130",
+  "53", "71", "94", "109", "112", "117", "129", "130", "135",
 ]);
 
 const STATI = {
@@ -117,7 +117,7 @@ const PROSSIMI_ESPLICITI = new Map([
   ["101", "Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva."],
   ["102", "Completare email e procedura di preavviso, poi verificarle su un aumento simulato senza cambiare il prezzo di nessun cliente reale."],
   ["105", "Nella demo lasciare libero tutto l'editing, ma intercettare Salva, Condividi ed Esporta: spiegare che serve registrarsi e non produrre alcun effetto anonimo."],
-  ["106", "Misurare il file ricevuto dal modello, rifiutare rapporti diversi da quello richiesto e passare all'editor dimensioni reali, senza ritaglio o stiramento silenzioso."],
+  ["106", "Fissare o sostituire il percorso di generazione che oggi restituisce 1024×1024; provare 1:1, 16:9, 9:16, 3:4 e 4:3 con file reali e chiudere solo quando tutti nascono nel rapporto richiesto."],
   ["107", "Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce."],
   ["108", "Aggiungere Home visibile e uscita sicura: attendere il salvataggio; in caso di errore offrire Riprova, Scarica una copia o Esci senza salvare."],
   ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],
@@ -139,7 +139,11 @@ const PROSSIMI_ESPLICITI = new Map([
   ["127", "Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante."],
   ["128", "Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato."],
   ["129", "Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione."],
-  ["130", "Usare il rapporto già pronto per redigere Privacy, Condizioni, AUP, Gallery, conservazione, ricorsi e procedura autorità; attivare solo dopo revisione di un legale italiano e traduzioni."],
+  ["130", "Usare il rapporto aggiornato per redigere Privacy, Condizioni, AUP, Gallery, archivio separato, ricorsi e procedura autorità; attivare solo dopo revisione di un legale italiano e traduzioni."],
+  ["132", "Creare un provider globale Giorno/Notte/Sistema, migrare le superfici a token comuni, persistere la scelta e provare tutte le pagine chiave in entrambi i temi senza lampi o contrasti insufficienti."],
+  ["133", "Inventariare ogni limite per piano e spostarlo in una configurazione Admin server-side versionata; collegare API, account e prezzi alla stessa fonte con validazione, audit e ripristino."],
+  ["134", "Prototipare due sessioni sullo stesso progetto con presenza e CRDT, confrontare trasporto gestito e VPS su costi/affidabilità, poi provare convergenza, permessi e riconnessione senza perdite."],
+  ["135", "Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità."],
 ]);
 
 const profiloVoce = (voce) => {

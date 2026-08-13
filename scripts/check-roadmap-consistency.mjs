@@ -4507,6 +4507,10 @@ const CODA_CANONICA = [
   // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
   // interne finche' non sono consegnate: un audit non diventa una promessa.
   { voce: 105, nome: "demo senza salvataggio o condivisione", stato: "Demo senza salvataggio, condivisione o esportazione", pubblica: null },
+  // 13/8: il collaudo vivo ha riaperto la 106. Misurare e rifiutare un file
+  // quadrato e' corretto, ma non consegna il rapporto richiesto: in produzione
+  // tutti e quattro i preset non quadrati sono tornati 1024x1024.
+  { voce: 106, nome: "proporzioni native realmente generate", stato: "Proporzioni native realmente generate", pubblica: "Formati nativi verificati" },
   { voce: 131, nome: "conservazione immagini generate: errore visibile e riprova", stato: "Conservazione delle immagini generate: errore visibile, telemetria e riprova", pubblica: null },
   { voce: 107, nome: "prompt italiani ottimizzati", stato: "Prompt italiani ottimizzati prima della generazione", pubblica: null },
   { voce: 108, nome: "Home esplicita nell editor", stato: "Home esplicita e uscita sicura dall editor", pubblica: null },
@@ -4536,6 +4540,13 @@ const CODA_CANONICA = [
   // revisione professionale prima dell'attivazione.
   { voce: 129, nome: "Gallery dei prompt migliori privata all origine", stato: "Gallery Immaginia dei prompt migliori, privata per impostazione predefinita", pubblica: null },
   { voce: 130, nome: "patto legale e conservazione generazioni AI", stato: "Patto legale, conservazione e poteri sulle generazioni AI", pubblica: null },
+  // 13/8: richieste dirette di Marco. Tema e collaborazione sono visibili a chi
+  // usa il prodotto; la matrice Admin resta interna. La rimozione e' pubblica,
+  // mentre il dettaglio dell'archivio vive in Privacy e nelle procedure.
+  { voce: 132, nome: "tema giorno notte globale", stato: "Modalita giorno e notte in tutto il sito", pubblica: "Modalita' giorno e notte in tutto il sito" },
+  { voce: 133, nome: "limiti dei piani governati dall Admin", stato: "Limiti Free Pro e Ultra governati dall Admin", pubblica: null },
+  { voce: 134, nome: "collaborazione simultanea C4", stato: "Collaborazione simultanea come Google Docs e Canva", pubblica: "Modifica in tempo reale con più persone" },
+  { voce: 135, nome: "rimozione cliente e archivio separato", stato: "Rimuovi dalla raccolta e conserva nell archivio legale", pubblica: "Rimuovere un'immagine dalla propria raccolta" },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
@@ -4946,7 +4957,6 @@ for (const voce of CODA_CANONICA) {
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
   { nome: "compositore singola occorrenza (12/8)", frase: "Completare il compositore fino alla singola occorrenza" },
-  { nome: "proporzioni native fino all editor (13/8)", frase: "Proporzioni native dalla generazione al progetto" },
   { nome: "visibilita' sugli LLM (7/8)", frase: "sugli LLM ha una voce propria" },
   { nome: "prove agganciate a parole tradotte (7/8)", frase: "si agganciano a parole tradotte" },
   { nome: "retry non duplicano (7/8)", frase: "retry di un assistente non devono creare progetti doppi" },

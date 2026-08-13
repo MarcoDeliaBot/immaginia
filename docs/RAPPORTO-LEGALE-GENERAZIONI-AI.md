@@ -17,11 +17,13 @@ pubblici richiede motivazioni e possibilità di contestazione.
 
 La soluzione più favorevole a Immaginia e insieme difendibile è questa:
 
-1. **Archivio privato completo come funzione del servizio.** Ogni generazione
-   autenticata futura conserva immagine, prompt e intera ricetta finché
-   l'account resta attivo o la persona la elimina. Questo dà a Immaginia una
-   memoria lunga con una finalità reale, invece di un «per sempre, forse un
-   giorno servirà» incompatibile con la limitazione della conservazione.
+1. **Due archivi distinti e dichiarati.** La raccolta del cliente conserva le
+   generazioni finché restano nel suo spazio. Il comando «Rimuovi dalla mia
+   raccolta» le rende subito invisibili e non più utilizzabili dal servizio
+   ordinario; un archivio separato può conservarne immagine e ricetta per
+   sicurezza, contestazioni, obblighi o richieste valide delle autorità soltanto
+   con finalità, base giuridica, durata e accessi dichiarati. Non è una
+   cancellazione segreta né un «per sempre, forse un giorno servirà».
 2. **Gallery separata e volontaria.** Il contenuto è privato per impostazione
    predefinita. Solo il comando esplicito «Proponi alla Gallery» rende una
    generazione candidabile. L'Admin sceglie cosa pubblicare, rifiuta o ritira
@@ -93,10 +95,12 @@ di ottenere un archivio o candidare un lavoro alla Gallery.
 
 | Categoria | Durata proposta | Perché |
 |---|---:|---|
-| Generazioni riuscite e ricette di account attivi | Per tutta la vita dell'account, finché la persona non elimina | È lo storico cloud che il servizio promette e rende disponibile; base contrattuale, esportazione e cancellazione |
+| Generazioni nella raccolta di account attivi | Per tutta la vita dell'account, finché la persona non le rimuove | È lo storico cloud visibile; base contrattuale, esportazione e rimozione dalla raccolta |
+| Archivio separato dopo «Rimuovi dalla mia raccolta» | Durata massima da fissare con valutazione documentata e revisione legale; scadenza automatica, salvo legal hold specifico | Sicurezza, contestazioni e obblighi non rendono lecito un archivio eterno o nascosto; accesso ristretto, motivato e registrato |
 | Account gratuito inattivo | 24 mesi di inattività, poi preavviso di 60 giorni | Evita una banca dati eterna senza uso; il rientro annulla la scadenza |
 | Account pagante | Finché account e rapporto restano attivi | Lo spazio fa parte del servizio; eventuali quote devono essere visibili, mai cancellazioni silenziose |
-| Eliminazione volontaria | Fuori dal servizio attivo entro 30 giorni; copie di sicurezza entro 90 | Tempo operativo breve e dichiarato; il contenuto non torna consultabile durante la coda di backup |
+| Rimozione volontaria dalla raccolta | Invisibile subito nel servizio cliente; copie operative escluse entro il termine dichiarato | Il record passa, se applicabile, all'archivio separato e non torna consultabile dal cliente o dall'assistenza ordinaria |
+| Cancellazione definitiva alla scadenza dell'archivio | Automatizzata; backup entro il termine dichiarato | Eccezione soltanto per legal hold o obbligo specifico, con revisione e sblocco documentati |
 | Tentativi falliti non segnalati | 90 giorni | Diagnosi e contestazioni senza conservare per sempre prompt inutili |
 | Evidenze di abuso, sicurezza e ricorso | 24 mesi dalla decisione finale | Difesa da recidiva e contestazioni; accesso molto ristretto e motivato |
 | Registro degli accessi Admin | 24 mesi | Responsabilità interna e indagini su accessi impropri |
@@ -249,8 +253,10 @@ di interesse pubblico richiedono regole e indicazioni specifiche.
 ## Modifiche legali necessarie prima dell'attivazione
 
 - Privacy Policy: generazione server, categorie di dati e ricette, fornitori e
-  regione, finalità/basi giuridiche, durate, Admin, moderazione, autorità,
-  trasferimenti, diritti, cancellazione e Gallery.
+  regione, distinzione fra raccolta cliente e archivio separato dopo la
+  rimozione, finalità/basi giuridiche, durate, Admin, moderazione, autorità,
+  trasferimenti, diritti, rimozione dalla raccolta, cancellazione definitiva e
+  Gallery.
 - Condizioni: proprietà nei limiti di legge, output non esclusivi, licenza
   privata, servizio e cessazione, quota storage, esportazione e ricorso.
 - Regole AI/AUP: contenuti vietati, misure graduate, errori e ricorsi.

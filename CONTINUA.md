@@ -24,6 +24,34 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 13 agosto 2026 (secondo blocco) — cinque requisiti riallineati dal collaudo
+
+Il collaudo vivo ha riaperto la voce **106**: misurare e rifiutare un quadrato
+è corretto, ma non consegna il 16:9, 9:16, 3:4 o 4:3 richiesto. In produzione
+tutti i formati non quadrati hanno restituito 1024 × 1024. La voce resta
+parziale finché un percorso di generazione stabile produce tutti i preset nelle
+misure native, senza ritaglio o stiramento.
+
+Quattro richieste di Marco diventano voci autonome, leggibili nella lista unica:
+
+- **132:** Giorno/Notte/Sistema governa tutto il sito, compresa /roadmap, senza
+  pagine che impongono un tema diverso e con scelta persistente.
+- **133:** l'Admin vede e modifica tutte le quote Free, Pro e Ultra senza
+  deploy, con validazione, effetto/costo, cronologia, autore e ripristino.
+- **134:** C4 esce dai blocchi storici: presenza, cursori, selezioni e modifiche
+  simultanee come Google Docs/Canva sopra C1–C3 già consegnati.
+- **135:** Rimuovi dalla mia raccolta toglie subito l'immagine dallo spazio del
+  cliente; originale, prompt e intera ricetta passano in un archivio separato,
+  cifrato e tracciato per sicurezza, obblighi e richieste valide delle autorità.
+
+Il requisito 135 **non autorizza una conservazione segreta**. Privacy e
+informativa breve devono dichiarare categorie, finalità, basi giuridiche, durata,
+accessi e diritti; l'Admin apre soltanto con ruolo, motivo e audit. Una richiesta
+delle autorità viene verificata e riceve il minimo necessario, non l'intero
+database per automatismo. Durata e testi vanno approvati da un legale italiano
+prima dell'attivazione. Questo blocco è solo documentale: nessuna delle cinque
+funzioni è stata implementata o pubblicata.
+
 ## 12 agosto 2026 (decimo blocco) - migrazione e accessi reali chiudono X01 e X04
 
 Marco ha eseguito dal pannello Admin la migrazione richiesta per recesso e
@@ -24398,14 +24426,13 @@ date per concluse.
 
 ## 13 agosto 2026 (primo blocco) — voce 106: le proporzioni native arrivano fino all'editor
 
-**Che cos'era.** Il generatore non è mai stato limitato al quadrato — una prova
-viva 16:9 aveva dato 1216 × 688 — ma **nessuno misurava il file**. Le misure di
-un'immagine generata erano quelle del preset richiesto (`ratioSize(ratio)`), e da
-lì finivano nella riga del database, nell'anteprima e nella pagina del progetto.
-Finché il fornitore rispetta la richiesta le due cose coincidono e non si vede
-niente; il giorno in cui restituisce altro, l'immagine viene stirata o ritagliata
-in silenzio. Nell'elenco delle immagini conservate il ritaglio c'era già,
-visibile: `aspect-square` e `object-cover` sulla stessa miniatura.
+**Che cos'era.** Una prova viva 16:9 aveva dato 1216 × 688, ma il collaudo
+successivo del 13/8 ha mostrato che non era un comportamento affidabile: tutti
+i quattro preset non quadrati sono tornati 1024 × 1024. La parte consegnata
+misura il file invece di fidarsi del preset (`ratioSize(ratio)`), impedendo che
+un quadrato venga stirato o ritagliato in silenzio. Nell'elenco delle immagini
+conservate il ritaglio c'era già, visibile: `aspect-square` e `object-cover`
+sulla stessa miniatura.
 
 **Che cosa è stato fatto.** Il server misura il file ricevuto con `sharp`
 (`lib/server/misura-immagine.ts`, con lo scambio dei lati sull'orientamento
@@ -24442,12 +24469,12 @@ non punta a Neon e `salvaImmagineGenerata` conserva solo per chi ha il Pro, che
 oggi non esiste. Il passaggio «misure vere → riga conservata» è verificato con una
 dipendenza iniettata che registra con quali misure viene chiamata.
 
-**Resta aperto, ed è la voce 131.** Se il salvataggio non riesce, l'immagine
-viene consegnata lo stesso — è la regola giusta — ma nessuno lo dice a chi ha
-generato: la risposta esce senza `tenuta` e l'immagine non compare fra le
-conservate, mentre il Pro promette «le ritrovi qui anche domani». Serve
-distinguere «non previsto» da un errore vero, avvisare senza far perdere
-l'immagine, registrarlo per l'Admin e poter ripetere **solo** il salvataggio,
-mai la generazione.
+**Restano aperte due voci.** La **106** finché il fornitore effettivo non genera
+davvero 1:1, 16:9, 9:16, 3:4 e 4:3 nelle misure richieste; la **131** perché, se
+il salvataggio non riesce, l'immagine viene consegnata lo stesso ma nessuno lo
+dice a chi ha generato. Serve distinguere «non previsto» da un errore vero,
+avvisare senza far perdere l'immagine, registrarlo per l'Admin e poter ripetere
+**solo** il salvataggio, mai la generazione.
 
-⚠️ **Consegna locale**: un commit, nessuna pubblicazione.
+⚠️ **Consegna locale del controllo**: un commit, nessuna pubblicazione. La voce
+106 è stata riaperta dal collaudo di produzione e non va più dichiarata chiusa.
