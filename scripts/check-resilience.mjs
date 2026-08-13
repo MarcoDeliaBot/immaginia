@@ -47,6 +47,8 @@ const INTENTIONAL_PROPAGATORS = {
     "un antiduplicato che fallisce non deve far passare il commento: la rotta intercetta e risponde 503",
   "src/lib/server/admin-ticket-letture.ts":
     "un elenco vuoto e un elenco irraggiungibile non sono la stessa cosa: decide la rotta admin, che le avvolge entrambe in try/catch",
+  "src/lib/server/planner-calendar-store.ts":
+    "e' l'unico chiamante a decidere: `api/planner-calendar-sources.ts` avvolge ogni gestore in try/catch e traduce l'errore in un codice, e `app.onError` classifica comunque il guasto del database in 503",
   "src/lib/server/admin-templates.ts":
     "stessa ragione dei ticket: «nessun template» e «non riesco a leggerli» sono due risposte diverse, e a distinguerle è la rotta — che risponde `ok: false` col motivo invece di un elenco vuoto che sembrerebbe un catalogo svuotato",
 };

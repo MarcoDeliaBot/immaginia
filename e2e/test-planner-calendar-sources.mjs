@@ -4,7 +4,12 @@ import { BASE_URL, launchOptions } from "./smoke-env.mjs";
 
 const browser = await chromium.launch(launchOptions);
 const context = await browser.newContext({ viewport: { width: 1440, height: 960 } });
+// ⚠️ La lingua si forza, come nelle altre suite: alcune asserzioni di questo
+// file cercano parole italiane («1 font…»), e su un browser inglese — quello
+// del container della CI — l'interfaccia risponde «1 sources failed to sync».
+// Senza questa riga la prova e' rossa senza che ci sia alcun difetto.
 await context.addInitScript(() => {
+  try { localStorage.setItem("immaginia.lang", "it"); } catch {}
   try { localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {}
 });
 

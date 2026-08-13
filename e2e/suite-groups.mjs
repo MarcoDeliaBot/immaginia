@@ -40,7 +40,19 @@ export const GRUPPI_SUITE = {
   // è quello che decide il tempo di tutta la CI. Il secondo è la parentela —
   // guarda le stesse pagine di `a11y` e copre i punti ciechi del suo audit, e
   // quando una delle due diventa rossa si va a leggere anche l'altra.
-  core: ["test:e2e:core", "test:e2e:product", "test:e2e:a11y", "test:e2e:contrasto"],
+  // Le due del Planner stanno qui per parentela: `planner-mobile` guarda le
+  // stesse cose di `a11y` (assi di Axe) su due viewport estremi, e
+  // `planner-calendar` e' un file solo. ⚠️ La loro durata NON e' stata
+  // misurata su una corsa vera: se questo gruppo diventa il piu' lento, il
+  // posto giusto e' quello che pareggia i tempi, non questo commento.
+  core: [
+    "test:e2e:core",
+    "test:e2e:product",
+    "test:e2e:a11y",
+    "test:e2e:contrasto",
+    "test:e2e:planner-calendar",
+    "test:e2e:planner-mobile",
+  ],
 
   // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale
   // un minuto). Con le due pagine che gli stanno vicine.

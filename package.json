@@ -100,6 +100,7 @@
     "test:e2e:tool-pages": "node e2e/test-tool-pages.mjs",
     "test:e2e:cockpit": "node e2e/test-cockpit.mjs",
     "test:e2e:planner-calendar": "node e2e/test-planner-calendar-sources.mjs",
+    "test:e2e:planner-mobile": "node e2e/test-planner-mobile-extremes.mjs",
     "test:e2e:card-actions": "node e2e/test-card-actions.mjs",
     "test:e2e:brand-kit": "node e2e/test-brand-kit.mjs",
     "test:e2e:analytics-mie": "node e2e/test-analytics-mie.mjs",
