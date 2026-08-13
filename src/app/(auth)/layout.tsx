@@ -9,9 +9,16 @@ import { PannelloValore } from "@/features/auth/components/pannello-valore";
 // ⚠️ SU SCHERMO STRETTO IL VALORE STA SOPRA, E RESTA CORTO. Metterlo sotto
 // vorrebbe dire che chi arriva da un invito vede un modulo nudo (il difetto di
 // partenza); metterlo alto quanto sullo schermo largo spingerebbe il modulo
-// sotto la piega, cioe' farebbe scorrere chi voleva solo entrare. Misurato a
-// 375x812: il pannello prende 232px e il modulo comincia dentro la prima
-// schermata.
+// sotto la piega, cioe' farebbe scorrere chi voleva solo entrare.
+//
+// ⚠️ LA MISURA E' CAMBIATA CON LA VOCE 116 (13/8), ED E' RIMISURATA, NON
+// DEDOTTA. Il pannello adesso porta anche un sottotitolo, quindi a 375x812 non
+// prende piu' 232px ma **340px**: il primo campo del modulo comincia a 483px e
+// il pulsante «Accedi» a 625px — tutti e due dentro la prima schermata, che era
+// la ragione del vincolo. In italiano la pagina non scorre affatto (alta 812px
+// esatti); nelle lingue che scrivono piu' lungo — tedesco, giapponese — arriva
+// a 827px, cioe' 15px di scorrimento. Numeri presi da Chromium sul checkout
+// Linux, build di produzione, non da un ragionamento.
 //
 // ⚠️ Il telaio vale per TUTTE le pagine di questa cartella — ingresso,
 // registrazione, password dimenticata, reimposta, verifica email — quindi il
