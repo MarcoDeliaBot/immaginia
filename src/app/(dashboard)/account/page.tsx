@@ -182,6 +182,10 @@ const AccountPage = () => {
   // I provider gia' collegati arrivano dalla stessa GET /api/users/me che
   // riempie il resto della schermata: nessuna chiamata in piu' per tre stringhe.
   const [providers, setProviders] = useState<string[]>([]);
+  // Serve a `MetodiAccesso` per sapere se un provider è l'ULTIMO modo di
+  // entrare (voce 57). È un sì/no calcolato dal database: l'impronta della
+  // password non arriva mai fin qui.
+  const [haPassword, setHaPassword] = useState(false);
 
   // ── IL RITORNO DA GOOGLE/GITHUB (5/8) ──
   // `callbackUrl` riporta a `/account?collegato=<provider>`: qui si conferma
@@ -240,6 +244,7 @@ const AccountPage = () => {
           setGender(data?.gender ?? "");
           setHandle(data?.handle ?? "");
           setProviders(Array.isArray(data?.linkedProviders) ? data.linkedProviders : []);
+          setHaPassword(data?.hasPassword === true);
           initialHandle.current = data?.handle ?? "";
           setBio(data?.bio ?? "");
           setPublicEmail(data?.publicEmail ?? "");
@@ -383,7 +388,11 @@ const AccountPage = () => {
         <h1 className="text-[23px] font-bold text-slate-900 sm:text-[26px]">{t("dash.account")}</h1>
       </header>
 
-      <MetodiAccesso collegati={providers} />
+      <MetodiAccesso
+        collegati={providers}
+        haPassword={haPassword}
+        onCambiati={setProviders}
+      />
 
       {/* ── Profilo (Marco 19/7: nome+cognome, uso, avatar) ── */}
       <section className="rounded-2xl border bg-white p-4 sm:p-6">

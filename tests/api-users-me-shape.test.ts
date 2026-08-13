@@ -113,3 +113,56 @@ test("la risposta espone i provider con un nome esplicito, non l'intera riga", (
     "dalle righe si prende il solo nome del provider",
   );
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA PASSWORD (voce 57, 13/8).
+//
+// Dal 13/8 `/me` dice anche SE esiste una password, perché la schermata Account
+// deve poter spiegare perché un provider non si può scollegare. È un dato in
+// più che esce da una rotta che la Dashboard legge in chiaro, quindi vale la
+// stessa regola dei token: esce il SÌ/NO, mai l'impronta.
+//
+// ⚠️ La via corta e sbagliata è `password: users.password` dentro la `.select`:
+// è più breve da scrivere di un'espressione SQL, quindi è quella in cui si
+// scivola rifattorizzando — esattamente come `.select()` nudo per i token.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const rottaMe = senzaCommenti(
+  sorgente.slice(sorgente.indexOf('.get("/me"'), sorgente.indexOf("send-verification")),
+);
+
+test("l'impronta della password non viene MAI selezionata", () => {
+  assert.doesNotMatch(
+    rottaMe,
+    /password:\s*users\.password/,
+    "`password: users.password` porterebbe l'impronta dentro la risposta JSON",
+  );
+  assert.ok(
+    !rottaMe.includes("users.password,"),
+    "la colonna `password` non si nomina come campo della select",
+  );
+});
+
+test("il sì/no sulla password lo calcola il DATABASE, non il server", () => {
+  // Se il confronto lo facesse il server, l'impronta dovrebbe prima uscire dal
+  // database e attraversare la memoria della funzione: è proprio ciò che si
+  // evita chiedendo a Postgres un booleano già fatto.
+  assert.match(
+    rottaMe,
+    /hasPassword:\s*sql<boolean>/,
+    "`hasPassword` deve essere un'espressione SQL, non un confronto in JavaScript",
+  );
+  assert.match(
+    rottaMe,
+    /IS NOT NULL AND[\s\S]{0,40}<> ''/,
+    "una password vuota non è una password",
+  );
+});
+
+test("CONTROLLO POSITIVO: la fetta di codice esaminata è quella giusta", () => {
+  // «Nessuna occorrenza» vale solo se stiamo guardando dove crediamo. Queste
+  // due righe esistono di sicuro dentro la rotta /me: se non ci sono, la fetta
+  // è sbagliata e i due controlli qui sopra non guardano niente.
+  assert.ok(rottaMe.includes("linkedProviders"), "la fetta non contiene la rotta /me");
+  assert.ok(rottaMe.includes("hasPassword"), "la fetta non contiene il campo nuovo");
+});
