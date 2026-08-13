@@ -352,7 +352,7 @@ const delivered = [
   "Corretto: le email di Immaginia — recupero password, conferma indirizzo, inviti — ora arrivano davvero",
   "Il generatore di immagini ha una pagina tutta sua: descrivi, scegli stile e proporzioni, scarichi. Prima esisteva solo dentro l’editor, e per provarlo bisognava creare un progetto",
   "Il generatore controlla le dimensioni reali ricevute: se il fornitore restituisce un quadrato al posto del formato chiesto, non lo ritaglia e non lo stira fingendo che sia corretto",
-  "«Chiedo una critica» è sotto ogni lavoro pubblicato, dove il lavoro si guarda: si vota su quattro aspetti e si scrivono un pregio e un suggerimento. Un voto senza spiegazione non viene accettato",
+  "«Chiedo una critica» è sotto ogni lavoro pubblicato, dove il lavoro si guarda: si vota su cinque assi e si scrivono un pregio e un suggerimento. Un voto senza spiegazione non viene accettato; dopo una critica valida, il proprietario dell'opera riceve una notifica che riporta a quel lavoro",
   "Gli inviti nel team e i passaggi di stato di un progetto arrivano per email a chi è coinvolto — tranne a chi ha appena fatto la mossa",
   "Le sezioni già esistenti della homepage si riscrivono dal pannello di controllo: prima si potevano solo aggiungere sezioni nuove in fondo",
   "Collage: riempi tutte le celle vuote con un colpo solo, e scambi due foto trascinandole fra celle",
@@ -601,10 +601,6 @@ const planned = [
   {
     title: "Il testo che si adatta dentro le caselle",
     text: "Nei diagrammi, invece di uscire dalla forma. E le etichette sulle frecce.",
-  },
-  {
-    title: "Chiedere una critica dalla pagina pubblica",
-    text: "Con avviso a chi risponde. Oggi si puo' fare solo da dentro l'editor.",
   },
   // ⚠️ «Impostazioni» e «Premi» nel menu dell'avatar erano QUI, fra le cose
   // pianificate, e il 5/8 sono state **consegnate**: sono uscite di qui ed

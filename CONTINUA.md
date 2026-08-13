@@ -24,6 +24,34 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 13 agosto 2026 (terzo blocco) — quattro voci pubblicate escono davvero dalla coda
+
+Il codice era online ma la lista continuava a contarlo come lavoro parziale.
+Sono state chiuse formalmente le voci **45, 74, 75 e 116** soltanto dopo le
+prove e il controllo della produzione:
+
+- **45:** «Chiedo una critica» è sulla pagina pubblica e la notifica dedicata
+  arriva al proprietario soltanto dopo il salvataggio; 13/13 prove verdi.
+- **74:** l'articolo «PNG, JPG, WebP o SVG: quale formato usare?» è pubblico con
+  card, hero e immagine sociale originale verificata a **1200×630**.
+- **75:** la voce Progetti che duplicava Home è uscita dalla navigazione; prova
+  dedicata 6/6.
+- **116:** il copy approvato di `/sign-in` è nelle **36 lingue** supportate,
+  senza confronto con Canva, hardcode o regressioni ai metodi di accesso.
+
+La voce **95 non viene chiusa**. Il controllo severo ha verificato che i filtri
+sincroni non mostrano letteralmente i tre stati visibili chiesti da Marco: la
+banda «in corso» non può essere dipinta prima della fine e manca una conferma
+esplicita «completata». Le prove e la coda globale consegnate restano valide,
+ma il residuo resta parziale invece di essere nascosto.
+
+Le consegne applicative 45, 75 e 116 sono nella revisione di produzione
+`9a70d4a4`; l'articolo è nella revisione `a1e1c72f`. Il controllo pubblico ha
+ricevuto 200 dall'articolo e dall'immagine sociale, e `/api/health` espone
+`a1e1c72fa7be`. La coda canonica, la tabella leggibile, STATO e la roadmap
+pubblica vengono riallineate nello stesso commit: una voce completata non resta
+più fra le parziali.
+
 ## 13 agosto 2026 (secondo blocco) — cinque requisiti riallineati dal collaudo
 
 Il collaudo vivo ha riaperto la voce **106**: misurare e rifiutare un quadrato

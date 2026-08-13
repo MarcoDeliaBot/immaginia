@@ -78,10 +78,10 @@ const pulisci = (t) =>
 // ─────────────────────────────────────────────────────────────────────────────
 const PARZIALI = new Set([
   "4", "6", "9", "10", "25", "29", "32", "33", "35", "36", "37",
-  "38", "40", "41", "42", "43", "44", "45", "53", "57", "61", "64",
-  "67", "68", "71", "74", "75", "78", "82", "89", "90", "91", "93", "94",
+  "38", "40", "41", "42", "43", "44", "53", "57", "61", "64",
+  "67", "68", "71", "78", "82", "89", "90", "91", "93", "94",
   "95", "96", "97", "100", "101", "102", "108", "110", "112", "113", "115",
-  "116", "117", "121", "122", "123", "125", "126", "127", "128",
+  "117", "121", "122", "123", "125", "126", "127", "128",
   "106", "130", "132", "133", "134",
 ]);
 const IN_LAVORAZIONE = new Set([]);
@@ -127,7 +127,6 @@ const PROSSIMI_ESPLICITI = new Map([
   ["113", "Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio."],
   ["114", "Aggiungere un confronto prima/dopo trascinabile dentro le operazioni AI, accessibile da tastiera e gesto, senza duplicare il file né alterare l'undo."],
   ["115", "Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo."],
-  ["116", "Sostituire il confronto con Canva col copy approvato e tradurre titolo/sottotitolo in tutte le lingue; verificare chiavi, 375 px e assenza dello slogan precedente."],
   ["117", "Creare schema/migrazione e pipeline con generationId, ricetta completa versionata, file ed esiti; poi una console Admin paginata, filtrabile e con registro di ogni apertura/esportazione."],
   ["119", "Marco applica la migrazione Planner dal pannello Admin; io verifico l'HEAD esatto e due account reali in anteprima. Pubblicazione soltanto dopo salvataggio, aggiornamento, ritiro e copia riusciti."],
   ["120", "Marco applica v56 dal pannello Admin; io provo con due account salvataggio, riapertura, conflitto fra schede, quote e recupero. Il documento locale/cloud e il cestino sono già implementati."],

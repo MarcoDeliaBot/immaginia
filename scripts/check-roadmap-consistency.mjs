@@ -4391,7 +4391,6 @@ const CODA_CANONICA = [
   { voce: 42, nome: "sesto split e as any", stato: "Sesto split", pubblica: null },
   { voce: 43, nome: "rifiniture dei diagrammi", stato: "Diagrammi: il testo dentro la forma", pubblica: "testo che si adatta dentro le caselle" },
   { voce: 44, nome: "sezioni storiche della homepage", stato: "Le sezioni storiche della homepage", pubblica: null },
-  { voce: 45, nome: "chiedo una critica in pubblico", stato: "&laquo;Chiedo una critica&raquo; sulla pagina pubblica", pubblica: "hiedere una critica dalla pagina pubblica" },
   { voce: 46, nome: "WebCodecs al posto di ffmpeg.wasm", stato: "Valutare WebCodecs", pubblica: null },
   // ═════════════════════════════════════════════════════════════════════════
   // LE RICHIESTE DI MARCO DEL 5 AGOSTO — 51, 52, 53, 54 e 55
@@ -4461,8 +4460,6 @@ const CODA_CANONICA = [
   { voce: 71, nome: "il video si pubblica sulle reti", stato: "Il video si pubblica direttamente sulle reti", pubblica: null },
   { voce: 72, nome: "la fustella 3D", stato: "La fustella 3D si progetta e si stampa", pubblica: null },
   { voce: 73, nome: "il prefisso di lingua sui modelli", stato: "Le pagine modello prendono il prefisso di lingua", pubblica: null },
-  { voce: 74, nome: "il primo articolo con la copertina", stato: "Il primo articolo con la copertina va pubblicato", pubblica: null },
-  { voce: 75, nome: "Progetti non duplica Home", stato: "Progetti smette di duplicare il link di Home", pubblica: null },
   // ✅ 76 chiusa il 9/8: le cifre morte sono uscite da `_landing.html`, e due
   //    cancelli impediscono che tornino. Vedi il blocco «LA LANDING NON TIENE
   //    PREZZI IN CANTINA» piu' su.
@@ -4519,7 +4516,6 @@ const CODA_CANONICA = [
   { voce: 111, nome: "clic e zoom sull immagine generata", stato: "Clic e zoom sull immagine generata", pubblica: null },
   // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
   // gia' localizzata; la voce riguarda titolo, sottotitolo e i 32 dizionari.
-  { voce: 116, nome: "la pagina di accesso parla con la voce di Immaginia", stato: "La pagina di accesso parla con la voce di Immaginia", pubblica: null },
   // 12/8: richiesta diretta di Marco, ampliata dopo la precisazione sulle
   // opzioni. Il registro copre ogni tentativo futuro e la console Admin; la
   // demo anonima resta effimera e lo storico gratuito perso non si inventa.
@@ -4956,6 +4952,10 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "critica pubblica con notifica (13/8)", frase: "Chiedo una critica&raquo; sulla pagina pubblica" },
+  { nome: "primo articolo con copertina pubblicato (13/8)", frase: "Il primo articolo con la copertina va pubblicato" },
+  { nome: "Progetti non duplica Home (13/8)", frase: "Progetti smette di duplicare il link di Home" },
+  { nome: "copy Immaginia su sign-in (13/8)", frase: "La pagina di accesso parla con la voce di Immaginia" },
   { nome: "compositore singola occorrenza (12/8)", frase: "Completare il compositore fino alla singola occorrenza" },
   { nome: "visibilita' sugli LLM (7/8)", frase: "sugli LLM ha una voce propria" },
   { nome: "prove agganciate a parole tradotte (7/8)", frase: "si agganciano a parole tradotte" },
@@ -5054,6 +5054,7 @@ check(
 // cita la promessa per dire che e' morta la farebbe risorgere agli occhi del
 // controllo. Sbagliato una volta il 27/7 con il `data-testid` del menu schede.
 const CHIUSE_PUBBLICHE = [
+  { nome: "critica dalla pagina pubblica (voce 45)", frase: "hiedere una critica dalla pagina pubblica" },
   { nome: "editoriale completo e RTL/CJK (rel. 100)", frase: "Editoriale completo delle quattro homepage" },
   { nome: "voto sulla roadmap (rel. 95)", frase: "voto e regole di moderazione" },
   { nome: "pagina dei traguardi (rel. 93)", frase: "pagina dei traguardi arriver" },
