@@ -117,11 +117,20 @@ export default async function ArticoloPage({
             richiesta prima di aver dato niente — e chi arriva da una ricerca e'
             venuto per la misura, non per iscriversi. */}
         <aside className="mt-12 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 p-7 text-white">
+          {/* ⚠️ IL TESTO E' GENERICO, E LO E' DIVENTATO IL 13/8 (voce 74).
+              Diceva «Queste misure sono gia' dentro Immaginia / Scegli il
+              social, non i pixel»: scritto quando di articoli ce n'era uno
+              solo, ed esatto per quello. Al secondo articolo — i formati di
+              esportazione — la stessa frase prometteva una cosa che l'articolo
+              non aveva mai nominato, proprio sotto il testo di chi era appena
+              arrivato da una ricerca su PNG e JPG. Un invito che parla d'altro
+              non e' un invito, e' rumore. Adesso vale per qualunque articolo,
+              ed e' il motivo per cui non nomina piu' il contenuto di nessuno. */}
           <p className="text-[21px] font-bold leading-tight">
-            Queste misure sono gia&apos; dentro Immaginia
+            Tutto questo si fa dentro Immaginia
           </p>
           <p className="mt-2 text-[16px] leading-7 text-white/90">
-            Scegli il social, non i pixel. Gratis, nel browser, senza installare
+            Editor grafico completo, nel browser. Gratis, senza installare
             niente.
           </p>
           <Link

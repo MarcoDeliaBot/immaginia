@@ -90,11 +90,127 @@ try {
   const lang = await pg.locator('[data-testid="blog-article"]').getAttribute("lang");
   check(Boolean(lang), `il contenuto dichiara la propria lingua (${lang})`);
 
-  // SI CONTANO le righe, non si verifica che la tabella «ci sia»: una tabella
-  // vuota e' presente quanto una piena, e su questo articolo le misure SONO il
-  // contenuto. Se il render dei blocchi si rompe, questo numero va a zero.
+  // Il corpo rende i suoi blocchi. Vale per QUALUNQUE articolo sia il piu'
+  // recente, quindi non si rompe il giorno che ne esce uno nuovo.
+  const paragrafi = await pg.locator('[data-testid="blog-article"] p').count();
+  check(paragrafi >= 3, `il corpo dell'articolo rende i suoi paragrafi (${paragrafi})`);
+
+  // ⚠️ E LE RIGHE DELLE MISURE SI CONTANO SULL'ARTICOLO CHE LE CONTIENE (13/8).
+  // Questa asserzione stava qui sopra, cioe' sulla PRIMA scheda dell'indice —
+  // l'articolo piu' recente. Reggeva solo finche' il piu' recente era quello
+  // delle misure: il primo articolo pubblicato dopo l'avrebbe fatta diventare
+  // rossa senza che niente fosse rotto, ed e' successo il 13/8 con i formati.
+  // Il resto della prova resta senza slug scritti dentro, per la ragione
+  // spiegata piu' su; ma un'asserzione sul CONTENUTO di un articolo deve
+  // nominarlo, e se un giorno quello slug cambia e' giusto che qui sia rosso.
+  await pg.goto(`${BASE_URL}/blog/misure-immagini-social-2026`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="blog-article"]', { timeout: 30_000 });
   const righe = await pg.locator('[data-testid="blog-article"] table tbody tr').count();
   check(righe >= 20, `le tabelle delle misure rendono le loro righe (${righe})`);
+
+  console.log("— la copertina, sul blog VERO (voce 74) —");
+  // Fino a oggi la copertina si provava solo su `/dev/blog-copertina-preview`,
+  // con dati finti: quella prova dice che il COMPONENTE funziona, non che un
+  // articolo pubblicato ne abbia una. La voce 74 chiede l'altra cosa, ed e'
+  // l'unica che si vede da fuori.
+  //
+  // Si cerca la scheda CHE HA una copertina invece di prendere la prima: cosi'
+  // la prova non si lega a quale articolo sia il piu' recente — l'errore che
+  // questa stessa suite aveva appena pagato tre righe piu' su.
+  await pg.goto(`${BASE_URL}/blog`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="blog-index"]', { timeout: 30_000 });
+  const conCopertina = pg
+    .locator('[data-testid="blog-card"]:has([data-testid="blog-card-copertina"])')
+    .first();
+  check((await conCopertina.count()) > 0, "almeno un articolo pubblicato ha una copertina");
+  const hrefCop = await conCopertina.getAttribute("href");
+
+  // ⚠️ `naturalWidth > 0` e non la presenza del nodo: un <img> con l'indirizzo
+  // sbagliato esiste nel DOM esattamente come uno buono. Contare i nodi farebbe
+  // passare la prova con l'immagine invisibile, cioe' proprio il caso che la
+  // voce 74 doveva chiudere.
+  const caricata = (l) => l.evaluate((el) => el.complete && el.naturalWidth > 0);
+  check(
+    await caricata(conCopertina.locator('[data-testid="blog-card-copertina"]')),
+    "e la miniatura nell'indice si e' caricata davvero (naturalWidth > 0)",
+  );
+
+  await conCopertina.click();
+  await pg.waitForURL(new RegExp(`${hrefCop.replace(/[/-]/g, "\\$&")}$`), {
+    timeout: 30_000,
+  });
+  const copertina = pg.locator('[data-testid="blog-copertina"] img');
+  check((await copertina.count()) === 1, "l'articolo mostra la sua copertina");
+  check(await caricata(copertina), "e anche li' l'immagine si e' caricata davvero");
+  const altCop = await copertina.getAttribute("alt");
+  check(
+    Boolean(altCop && altCop.trim().length > 0),
+    `con il testo alternativo scritto («${(altCop ?? "").slice(0, 40)}…»)`,
+  );
+
+  // L'ANTEPRIMA SOCIAL DISEGNATA DAVVERO, non il ripiego. `og-image` rimanda
+  // all'immagine generica ogni volta che qualcosa va storto — copertina
+  // assente, formato che Satori non sa leggere, scaricamento fallito — e lo fa
+  // in SILENZIO, perche' per un crawler un rimando e' meglio di un errore.
+  // Senza questa riga la copertina potrebbe non arrivare mai all'anteprima e
+  // nessuno se ne accorgerebbe: e' uno dei tre mestieri per cui il campo esiste.
+  const og = await pg.request.get(`${BASE_URL}${hrefCop}/og-image`, { maxRedirects: 0 });
+  check(og.status() === 200, `og-image dell'articolo con copertina risponde 200 (${og.status()})`);
+  check(
+    (og.headers()["content-type"] ?? "").includes("image/png"),
+    `ed e' un PNG disegnato da noi (${og.headers()["content-type"]})`,
+  );
+
+  // ⚠️ E LO STATO 200 NON BASTA: questa prova e' stata VERDE su un'immagine
+  // completamente NERA. Stato giusto, tipo giusto, misura giusta, e dentro un
+  // rettangolo di tinta unita — il campo `copertina` che perde uno dei suoi
+  // tre mestieri in silenzio. Quindi si guardano i PIXEL.
+  //
+  // ⚠️ MA IL CONTENUTO QUI E' VERIFICABILE SOLO A META', e vale la pena
+  // saperlo prima di inseguire un rosso che non c'e'. La rotta risolve la
+  // copertina su `CANONICAL_ORIGIN` — l'origine PUBBLICA, scelta apposta per
+  // non fidarsi dell'intestazione `Host` (vedi `og-image/route.tsx`) — quindi
+  // in locale l'immagine viene scaricata da www.immaginia.com. Una copertina
+  // appena scritta li' non c'e' ancora: 404, e l'anteprima esce a tinta unita
+  // **qualunque sia il formato**. E' atteso, non un difetto.
+  //
+  // Percio' i pixel si pretendono SOLO se la copertina e' gia' online. Farlo
+  // sempre renderebbe la suite rossa a ogni copertina nuova fino al rilascio,
+  // e una prova che si impara a ignorare ha smesso di proteggere qualcosa.
+  const srcCop = await copertina.getAttribute("src");
+  const online = await pg.request
+    .get(`https://www.immaginia.com${srcCop}`, { maxRedirects: 0 })
+    .catch(() => null);
+  if (online?.status() !== 200) {
+    console.log(
+      `  ——   i pixel dell'anteprima non si controllano qui: ${srcCop} non e'` +
+        ` ancora su www.immaginia.com (stato ${online?.status() ?? "irraggiungibile"}).` +
+        ` Si ricontrolla dopo il rilascio.`,
+    );
+  } else {
+  const anteprima = await pg.evaluate(async (url) => {
+    const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+    const tela = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const ctx = tela.getContext("2d");
+    ctx.drawImage(bitmap, 0, 0);
+    const d = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+    // Passo primo, per non campionare sempre la stessa colonna.
+    const colori = new Set();
+    for (let i = 0; i < d.length; i += 4 * 997) colori.add(`${d[i]},${d[i + 1]},${d[i + 2]}`);
+    return { larghezza: bitmap.width, altezza: bitmap.height, colori: colori.size };
+  }, `${BASE_URL}${hrefCop}/og-image`);
+  check(
+    anteprima.larghezza === 1200 && anteprima.altezza === 630,
+    `l'anteprima e' 1200x630 (${anteprima.larghezza}x${anteprima.altezza})`,
+  );
+  check(
+    anteprima.colori > 5,
+    `e dentro c'e' la copertina, non una tinta unita (${anteprima.colori} colori campionati)`,
+  );
+  }
 
   console.log("— un indirizzo inventato —");
   const risposta = await pg.goto(`${BASE_URL}/blog/questo-articolo-non-esiste`, {
