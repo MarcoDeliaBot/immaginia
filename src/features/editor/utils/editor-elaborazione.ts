@@ -149,6 +149,101 @@ export const elaborazioneInCorso = (
 };
 
 /**
+ * Perché un avvio non è partito.
+ *
+ * ⚠️ ESISTE PERCHÉ `avviaElaborazione` TORNA `false` PER DUE RAGIONI DIVERSE, e
+ * confonderle è costato un difetto vero (voce 95, trovato da Codex in
+ * revisione). «Occupato» = la fila ha già un'operazione viva. «Senza ancora» =
+ * manca l'oggetto su cui posare l'attesa — che per «Rimuovi sfondo» è la foto
+ * selezionata e per la generazione AI è il FOGLIO.
+ *
+ * ⚠️ In tutti e due i casi **non si parte**, e `lavora()` non viene chiamata.
+ * Distinguerli serve al MESSAGGIO, non al permesso: chi legge un solo `false`
+ * non sa dire all'utente quale dei due sia successo. La prima stesura di questa
+ * voce aveva invece letto nella seconda ragione un via libera — «l'immagine non
+ * esiste ancora, quindi l'ancora è facoltativa» — e proseguiva: scavalcava la
+ * fila globale e, senza foglio, spendeva la richiesta per inserire un oggetto
+ * scalato a zero. Il foglio non è il supporto dell'animazione: è il posto dove
+ * l'immagine deve andare.
+ */
+export type EsitoAvvio = "avviata" | "occupato" | "senza-ancora";
+
+/**
+ * Come `avviaElaborazione`, ma dice PERCHÉ non è partita.
+ *
+ * ⚠️ NON È UNA SECONDA CODA: non tiene stato proprio, chiede a
+ * `elaborazioneInCorso` e delega ad `avviaElaborazione`. La fila resta una,
+ * quella della `WeakMap` qui sopra.
+ */
+export const avviaSeLibero = (
+  canvas: fabric.Canvas | null | undefined,
+  oggetto: fabric.Object | null | undefined,
+  messaggio: TranslationKey,
+  adesso: number = Date.now(),
+): EsitoAvvio => {
+  if (elaborazioneInCorso(canvas)) return "occupato";
+  return avviaElaborazione(canvas, oggetto, messaggio, adesso)
+    ? "avviata"
+    : "senza-ancora";
+};
+
+/** Com'è finita una corsa completa. */
+export type EsitoCorsa = EsitoAvvio | "fatta" | "fallita";
+
+export interface CorsaImmagine {
+  canvas: fabric.Canvas | null | undefined;
+  /**
+   * L'oggetto su cui posare l'attesa, ed è **obbligatorio**: la foto
+   * selezionata per «Rimuovi sfondo», il foglio per la generazione AI. Se
+   * manca non parte niente e non si spedisce niente — vedi `EsitoAvvio`.
+   */
+  ancora: fabric.Object | null | undefined;
+  messaggio: TranslationKey;
+  /** Il lavoro lento. **Solleva** quando va male, col suo messaggio. */
+  lavora: () => Promise<string>;
+  /** L'inserimento vero: `true` solo a immagine DAVVERO sul foglio. */
+  inserisci: (src: string) => Promise<boolean>;
+  /** Il testo da mostrare a chi ha aspettato. */
+  testoErrore: (err: unknown) => string;
+  /** Che cosa rifà «Riprova». */
+  riprova: () => void;
+}
+
+/**
+ * Una corsa intera che finisce con un'immagine sul foglio.
+ *
+ * ⚠️ ESISTE PER DUE RAGIONI, ENTRAMBE PAGATE (voce 95).
+ * 1. Il completamento arriva **dopo l'inserimento vero**. `addImage` rientra
+ *    prima che Fabric abbia caricato l'URL: chiudere l'attesa lì la chiudeva
+ *    su un foglio ancora vuoto, e un caricamento fallito passava per riuscito.
+ * 2. «Rimuovi sfondo» viveva in DUE copie identiche — il pannello e la barra
+ *    flottante — e il difetto qui sopra stava in tutte e due. Una correzione
+ *    che si scrive due volte è una correzione che la terza volta si dimentica.
+ *
+ * ⚠️ NIENTE PARTE SE LO STATO NON È PARTITO, e non è una regola di stile: è la
+ * difesa contro una richiesta pagata a vuoto. `lavora()` sta **dopo** il
+ * controllo, quindi «occupato» e «senza ancora» non spediscono niente. Una
+ * versione precedente lasciava proseguire chi non aveva l'ancora, e per la
+ * generazione AI l'ancora è il foglio: senza foglio spendeva la chiamata e
+ * l'immagine finiva scalata a zero, invisibile e dichiarata inserita.
+ */
+export const corsaConImmagine = async (o: CorsaImmagine): Promise<EsitoCorsa> => {
+  const avvio = avviaSeLibero(o.canvas, o.ancora, o.messaggio);
+  if (avvio !== "avviata") return avvio;
+  try {
+    const src = await o.lavora();
+    // Un inserimento che non è avvenuto non è un successo: `false` diventa un
+    // errore come qualunque altro, col «Riprova» attaccato.
+    if (!(await o.inserisci(src))) throw new Error();
+    fineElaborazione(o.canvas);
+    return "fatta";
+  } catch (err) {
+    erroreElaborazione(o.canvas, o.testoErrore(err), o.riprova);
+    return "fallita";
+  }
+};
+
+/**
  * Quale fase mostrare, dato quanto è passata. Funzione pura: è la parte che si
  * prova senza un browser, e contiene le due decisioni che contano.
  */

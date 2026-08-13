@@ -252,7 +252,12 @@ export const EDITOR_PLUGIN_MANIFEST = [
   { id: "stroke-width", panel: true, requiresSelection: true },
   { id: "font", panel: true, requiresSelection: true },
   { id: "opacity", panel: true, requiresSelection: true },
-  { id: "filter", panel: true, requiresSelection: true },
+  // Effetti (voce 95): Marco li ha nominati — «filtri complessi» — fra le
+  // operazioni che devono avere i tre stati. Lavorano su una foto che è già sul
+  // foglio, quindi la famiglia è `"oggetto"` e non `"pannello"`. ⚠️ Il lavoro è
+  // SINCRONO: il collegamento serve all'errore e alla fila unica del canvas, non
+  // a far comparire la banda — il perché sta scritto in `filter-sidebar.tsx`.
+  { id: "filter", panel: true, requiresSelection: true, lento: "oggetto" },
   { id: "remove-bg", panel: true, requiresSelection: true, lento: "oggetto" },
   { id: "magic-layers", panel: true, lento: "oggetto" },
   { id: "magic-eraser", panel: true, requiresSelection: true, lento: "oggetto" },

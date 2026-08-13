@@ -12,11 +12,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
-import {
-  avviaElaborazione,
-  erroreElaborazione,
-  fineElaborazione,
-} from "@/features/editor/utils/editor-elaborazione";
+import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -55,27 +51,32 @@ export const RemoveBgSidebar = ({
   // la difesa vera contro il doppio clic, perche' questo strumento parte anche
   // dalla barra flottante, dal menu contestuale e dal deep-link `?strumento=`,
   // e disabilitare il solo pulsante qui sotto ne lascerebbe aperte tre.
+  // ⚠️ IL «FATTO» ARRIVAVA PRIMA DEL FATTO (corretto in voce 95, trovato da
+  // Codex). Qui c'era `addImage(result); fineElaborazione(canvas);` — ma
+  // `addImage` rientra PRIMA che Fabric abbia caricato l'immagine: l'attesa si
+  // spegneva su un foglio ancora vuoto, e un caricamento fallito passava per
+  // riuscito. Ora il completamento lo dà `corsaConImmagine`, che aspetta
+  // l'inserimento vero — ed è lo stesso codice che usa la barra flottante,
+  // dove questo strumento ha la sua seconda porta.
   const onClick = async () => {
     if (!imageSrc) return;
-    const canvas = editor?.canvas;
-    const oggetto = selectedObject;
-    if (!avviaElaborazione(canvas, oggetto, "elab.sfondo")) return;
     setLoading(true);
-    try {
-      const result = await removeBackground(imageSrc, originalEl);
-      editor?.addImage(result);
-      fineElaborazione(canvas);
-    } catch (err) {
-      console.error("[rimuovi-sfondo]", err);
+    await corsaConImmagine({
+      canvas: editor?.canvas,
+      ancora: selectedObject,
+      messaggio: "elab.sfondo",
+      lavora: () => removeBackground(imageSrc, originalEl),
+      inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
       // Il messaggio resta SULL'IMMAGINE con «Riprova», invece di scivolare via
       // in un angolo: chi ha aspettato dieci secondi deve trovare lì la
       // spiegazione e il modo di rifare, non doverlo ricordare.
-      erroreElaborazione(canvas, t("removeBg.error") + aiErrorDetail(err), () => {
-        void onClick();
-      });
-    } finally {
-      setLoading(false);
-    }
+      testoErrore: (err) => {
+        console.error("[rimuovi-sfondo]", err);
+        return t("removeBg.error") + aiErrorDetail(err);
+      },
+      riprova: () => void onClick(),
+    });
+    setLoading(false);
   };
 
   return (

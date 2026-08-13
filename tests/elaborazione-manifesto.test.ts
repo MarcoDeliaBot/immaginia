@@ -66,6 +66,58 @@ const fileDelPannello = (id: string): string | null => {
   return m[1].replace("@/", "../src/") + ".tsx";
 };
 
+/**
+ * I tre stati obbligatori, cercati in un pezzo di codice.
+ *
+ * `avvia` è anche la difesa contro il doppio clic (confine 4), `errore` è ciò
+ * che sostituisce il toast che scivola via (confine 5), `fine` è ciò che
+ * impedisce all'immagine di restare attenuata per sempre su un lavoro finito.
+ *
+ * Sta in una funzione sola perché la usano quattro controlli: se ognuno
+ * riscrivesse le tre espressioni, al primo rinominamento due resterebbero
+ * indietro — e resterebbero **verdi**, che è il modo peggiore di sbagliare.
+ */
+const statiMancanti = (src: string): string[] => {
+  // ⚠️ `corsaConImmagine` VALE PER TUTTI E TRE, e non è uno sconto: è la corsa
+  // intera — avvio che rispetta la fila, completamento **dopo l'inserimento
+  // vero**, errore col «Riprova» — scritta una volta sola in
+  // `editor-elaborazione.ts` e provata lì dal comportamento, non dal testo.
+  // Chi ci passa ha i tre stati per costruzione; chi non ci passa deve
+  // scriverseli, e allora si cercano uno per uno qui sotto.
+  if (/corsaConImmagine\(/.test(src)) return [];
+  const manca: string[] = [];
+  if (!/avviaElaborazione\(/.test(src)) manca.push("avviaElaborazione");
+  if (!/fineElaborazione\(/.test(src)) manca.push("fineElaborazione");
+  if (!/erroreElaborazione\(/.test(src)) manca.push("erroreElaborazione");
+  return manca;
+};
+
+/**
+ * I collegamenti da cui QUESTO pezzo di codice dipende davvero — cioè quelli la
+ * cui rimozione deve farlo diventare rosso. Derivati, non scritti a mano: un
+ * elenco fisso qui direbbe «togli `avviaElaborazione`» a un pannello che passa
+ * dalla corsa condivisa e non lo chiama mai, e la controprova fallirebbe per il
+ * motivo sbagliato — o peggio, verrebbe ammorbidita fino a non provare niente.
+ */
+const collegamentiDi = (src: string): string[] =>
+  /corsaConImmagine\(/.test(src)
+    ? ["corsaConImmagine"]
+    : ["avviaElaborazione", "fineElaborazione", "erroreElaborazione"];
+
+/**
+ * Il corpo di UNA funzione, non il file intero.
+ *
+ * ⚠️ Serve perché `floating-toolbar.tsx` contiene DUE operazioni lente: con un
+ * controllo sul file intero, cablarne una sola sarebbe bastato a far passare
+ * anche l'altra — cioè esattamente il buco che questa voce è venuta a chiudere.
+ */
+const corpo = (src: string, da: string, a: string): string => {
+  const i = src.indexOf(da);
+  if (i < 0) return "";
+  const j = src.indexOf(a, i + da.length);
+  return src.slice(i, j < 0 ? undefined : j);
+};
+
 const LENTI = EDITOR_PLUGIN_MANIFEST.filter(
   (p): p is typeof p & { lento: "oggetto" | "pannello" } => "lento" in p && Boolean(p.lento),
 );
@@ -87,15 +139,7 @@ test("ogni strumento «lento: oggetto» posa i tre stati SULL'IMMAGINE", () => {
       senza.push(`${p.id}: nessun pannello trovato in editor-tool-panels`);
       continue;
     }
-    const src = sorgente(file);
-    const manca: string[] = [];
-    // I tre stati obbligatori. `avvia` è anche la difesa contro il doppio clic
-    // (confine 4), `errore` è ciò che sostituisce il toast che scivola via
-    // (confine 5), `fine` è ciò che impedisce all'immagine di restare attenuata
-    // per sempre su un lavoro già finito.
-    if (!/avviaElaborazione\(/.test(src)) manca.push("avviaElaborazione");
-    if (!/fineElaborazione\(/.test(src)) manca.push("fineElaborazione");
-    if (!/erroreElaborazione\(/.test(src)) manca.push("erroreElaborazione");
+    const manca = statiMancanti(sorgente(file));
     if (manca.length) senza.push(`${p.id} (${file}): manca ${manca.join(", ")}`);
   }
   assert.deepEqual(
@@ -160,5 +204,133 @@ test("le soglie stanno in un posto solo (se ogni chiamante le ridichiara, diverg
       !/SOGLIA_MOSTRA_MS\s*=/.test(src) && !/SOGLIA_RASSICURA_MS\s*=/.test(src),
       `${p.id} ridichiara una soglia: deve importarla, non copiarla`,
     );
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 95 — LE OPERAZIONI CHE MARCO AVEVA NOMINATO E CHE ERANO RESTATE FUORI
+//
+// Il suo criterio, testuale: «*ogni operazione asincrona sull'immagine deve
+// avere tre stati visibili e coerenti*», e l'elenco: «*Rimuovi sfondo,
+// generazione AI, miglioramento qualità, filtri complessi o ritaglio
+// intelligente*». La voce 55 aveva consegnato le prime due. Queste sono le tre
+// che mancavano, più una quarta che l'audit non aveva chiesto e che è saltata
+// fuori leggendo il codice — vedi il caso `rimuovi sfondo (barra flottante)`.
+//
+// ⚠️ PERCHE' NON BASTA IL CONTROLLO DERIVATO DAL MANIFESTO, QUI SOPRA.
+// Due di queste tre non hanno un `id` da cui derivarle: gli effetti ce l'hanno
+// (ed è per questo che `filter` ora dichiara `lento: "oggetto"`), ma la barra
+// flottante non è un pannello, e la generazione AI resta `lento: "pannello"`
+// perché produce un'immagine che ancora non esiste. Sono eccezioni **dichiarate
+// invece che dimenticate**, esattamente come l'ingrandimento.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Nome leggibile → il pezzo di codice che deve contenere i tre stati. */
+const CABLAGGI: ReadonlyArray<readonly [string, () => string]> = [
+  [
+    "generazione AI (ai-sidebar)",
+    () =>
+      corpo(
+        sorgente("../src/features/editor/components/ai-sidebar.tsx"),
+        "const lanciaGenerazione",
+        "const onGenerate",
+      ),
+  ],
+  [
+    "effetti (filter-sidebar)",
+    () =>
+      corpo(
+        sorgente("../src/features/editor/components/filter-sidebar.tsx"),
+        "const applicaEffetto",
+        "return (",
+      ),
+  ],
+  [
+    "adatta riquadro (barra flottante)",
+    () =>
+      corpo(
+        sorgente("../src/features/editor/components/floating-toolbar.tsx"),
+        "const onFitBox",
+        "return (",
+      ),
+  ],
+  [
+    "rimuovi sfondo (barra flottante)",
+    () =>
+      corpo(
+        sorgente("../src/features/editor/components/floating-toolbar.tsx"),
+        "const onRemoveBg",
+        "const onFitBox",
+      ),
+  ],
+];
+
+test("le operazioni lente rimaste fuori dalla voce 55 hanno i tre stati (voce 95)", () => {
+  const senza: string[] = [];
+  for (const [nome, leggi] of CABLAGGI) {
+    const src = leggi();
+    // ⚠️ Un corpo vuoto vuol dire che l'ancora non c'è più: rinominare la
+    // funzione renderebbe il controllo verde su un file che non guarda più.
+    if (!src.trim()) {
+      senza.push(`${nome}: non trovo più la funzione — l'ancora è cambiata`);
+      continue;
+    }
+    const manca = statiMancanti(src);
+    if (manca.length) senza.push(`${nome}: manca ${manca.join(", ")}`);
+  }
+  assert.deepEqual(
+    senza,
+    [],
+    "Un'operazione lenta nominata da Marco non mostra i tre stati:\n  " +
+      senza.join("\n  "),
+  );
+});
+
+test("l'inserimento non scala mai su ZERO: senza foglio non entra, invece di entrare invisibile", () => {
+  // ⚠️ QUESTA PROVA GUARDA IL TESTO, e va detto perché: `fabric` è il pacchetto
+  // «browser» e senza DOM non si carica, quindi `addImage` non si può eseguire
+  // qui. La prova comportamentale vera vive un livello sopra — «senza foglio,
+  // zero richieste» in `editor-elaborazione.test.ts` — e questa fa da fermo
+  // sulla riga esatta che era sbagliata: `scaleToWidth(workspace?.width || 0)`.
+  // Un ripiego a zero è un'immagine 0×0, cioè invisibile, dichiarata inserita.
+  const corpoAdd = corpo(
+    sorgente("../src/features/editor/hooks/use-editor.ts"),
+    "addImage:",
+    "delete:",
+  );
+  assert.ok(corpoAdd.trim(), "non trovo più `addImage`: l'ancora è cambiata");
+  assert.ok(
+    !/scaleTo(Width|Height)\([^)]*\|\|\s*0\s*\)/.test(corpoAdd),
+    "`addImage` scala di nuovo su un ripiego a ZERO: 0×0 è invisibile, e dichiararla inserita è una bugia",
+  );
+  assert.ok(
+    /!foglio\?\.width/.test(corpoAdd) &&
+      /!foglio\?\.height/.test(corpoAdd) &&
+      /resolve\(false\)/.test(corpoAdd),
+    "manca la guardia che, senza foglio, rifiuta l'inserimento invece di far finta",
+  );
+});
+
+test("CONTROPROVA: togliendo un collegamento questo controllo diventa rosso", () => {
+  // ⚠️ QUESTA E' LA PROVA DELLA PROVA, e non è zelo: il 9/8 un controllo di
+  // questa stessa famiglia restava verde su un pannello a cui il cablaggio era
+  // stato tolto, perché pescava la parola dentro il commento che la descriveva.
+  // Un controllo che non è mai stato visto fallire non è un controllo: è una
+  // decorazione. Qui si mutila il sorgente VERO, uno stato per volta, e si
+  // pretende che la sonda se ne accorga.
+  for (const [nome, leggi] of CABLAGGI) {
+    const vero = leggi();
+    // Controllo negativo: il file com'è davvero deve essere completo.
+    assert.deepEqual(statiMancanti(vero), [], `${nome}: il codice vero è completo`);
+    // Controllo positivo, un collegamento per volta. Quali siano dipende da
+    // come il pezzo è cablato: chi passa dalla corsa condivisa ne ha UNO — e
+    // toglierlo lo lascia senza tutti e tre — chi se li scrive ne ha tre.
+    for (const stato of collegamentiDi(vero)) {
+      const mutilato = vero.split(`${stato}(`).join("collegamentoTolto(");
+      assert.ok(
+        statiMancanti(mutilato).length > 0,
+        `${nome}: togliendo ${stato} la sonda deve accorgersene, e non se n'è accorta`,
+      );
+    }
   }
 });

@@ -1439,21 +1439,21 @@ const buildEditor = ({
       save(true);
       firePagesChanged();
     },
-    addImage: (value: string) => {
-      fabric.Image.fromURL(indirizzoInterno(value),
-        (image) => {
-          const workspace = getWorkspace();
-
-          image.scaleToWidth(workspace?.width || 0);
-          image.scaleToHeight(workspace?.height || 0);
-
-          addToCanvas(image);
-        },
-        {
-          crossOrigin: "anonymous",
-        },
-      );
-    },
+    addImage: (value: string) =>
+      new Promise<boolean>((resolve) => {
+        fabric.Image.fromURL(
+          indirizzoInterno(value),
+          (image) => {
+            const foglio = getWorkspace();
+            if (!image?.width || !foglio?.width || !foglio?.height) return resolve(false);
+            image.scaleToWidth(foglio.width);
+            image.scaleToHeight(foglio.height);
+            addToCanvas(image);
+            resolve(true);
+          },
+          { crossOrigin: "anonymous" },
+        );
+      }),
     // ── LIVELLI MAGICI (auto): l'immagine attiva viene sostituita da DUE
     // livelli alla SUA stessa posizione/scala/rotazione — "Sfondo" (sotto,
     // ricostruito senza il soggetto) e "Soggetto" (sopra, scontornato). I due
