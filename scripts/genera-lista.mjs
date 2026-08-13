@@ -122,7 +122,6 @@ const PROSSIMI_ESPLICITI = new Map([
   ["108", "Aggiungere Home visibile e uscita sicura: attendere il salvataggio; in caso di errore offrire Riprova, Scarica una copia o Esci senza salvare."],
   ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],
   ["110", "Costruire una raccolta fissa di scene e un confronto su geometria, materiali, luce, fedeltà e proporzioni, così ogni cambio di modello rende visibile un peggioramento."],
-  ["111", "Riusare il visore grande: clic/Invio apre; pulsanti, rotella e pinch zoomano; trascinamento sposta; 100% ripristina; Esc o tocco esterno chiudono."],
   ["112", "Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne."],
   ["113", "Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio."],
   ["114", "Aggiungere un confronto prima/dopo trascinabile dentro le operazioni AI, accessibile da tastiera e gesto, senza duplicare il file né alterare l'undo."],

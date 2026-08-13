@@ -4513,7 +4513,6 @@ const CODA_CANONICA = [
   { voce: 108, nome: "Home esplicita nell editor", stato: "Home esplicita e uscita sicura dall editor", pubblica: null },
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
   { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
-  { voce: 111, nome: "clic e zoom sull immagine generata", stato: "Clic e zoom sull immagine generata", pubblica: null },
   // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
   // gia' localizzata; la voce riguarda titolo, sottotitolo e i 32 dizionari.
   // 12/8: richiesta diretta di Marco, ampliata dopo la precisazione sulle
@@ -4952,6 +4951,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "clic e zoom sull'immagine generata (13/8)", frase: "Clic e zoom sull immagine generata" },
   { nome: "critica pubblica con notifica (13/8)", frase: "Chiedo una critica&raquo; sulla pagina pubblica" },
   { nome: "primo articolo con copertina pubblicato (13/8)", frase: "Il primo articolo con la copertina va pubblicato" },
   { nome: "Progetti non duplica Home (13/8)", frase: "Progetti smette di duplicare il link di Home" },

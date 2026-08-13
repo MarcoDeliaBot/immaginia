@@ -24,6 +24,28 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 13 agosto 2026 (quarto blocco) — la voce 111 esce dalla coda
+
+La funzione **clic e zoom sull'immagine generata** è completa nella superficie
+`/genera-immagini`: sia il risultato appena creato sia un'immagine conservata
+aprono lo stesso visore comune, senza avviare Scarica né creare un progetto.
+
+- Clic e Invio aprono; pulsanti, rotella e pizzico ingrandiscono; trascinamento,
+  Adatta e 100% controllano la vista; Esc, X e tocco esterno chiudono.
+- Le misure reali e il rapporto nativo restano visibili; su telefono il gesto
+  non trascina la pagina. Focus trap, ripristino del focus e pagina sottostante
+  inerte proteggono anche l'accessibilità.
+- `tests/visore-zoom.test.ts` passa **17/17**; lo smoke dedicato desktop e
+  telefono passa **48/48**. Le regressioni del generatore passano **50/50** e
+  quelle del visore editor **18/18**.
+- La build di produzione e tutti i budget sono verdi: peso totale iniziale
+  dell'editor **507.167 / 507.400 byte compressi**.
+
+Implementazione: commit `b9b01d0b`; rifinitura prestazionale e correzione del
+recupero da errore: commit `b33a1b69`. La voce 111 era classificata **non
+iniziata**, non parziale: chiuderla riduce le attività attive e le non iniziate,
+mentre il numero delle parziali resta invariato.
+
 ## 13 agosto 2026 (terzo blocco) — quattro voci pubblicate escono davvero dalla coda
 
 Il codice era online ma la lista continuava a contarlo come lavoro parziale.
