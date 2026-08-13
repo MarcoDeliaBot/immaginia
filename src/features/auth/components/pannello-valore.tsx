@@ -13,14 +13,23 @@
 // la stessa IDEA (pannello diviso, valore accanto al modulo) rifatta col nostro
 // sistema visivo: nessuna riga presa da li'.
 //
+// ⚠️ IL TITOLO NON NOMINA PIU' CANVA (voce 116, 13/8 — approvato da Marco
+// il 12/8). Diceva «Tutto quello che Canva ti fa pagare, gratis»: un confronto
+// diretto con un concorrente, cioe' una promessa scritta col metro di un
+// altro. Adesso la pagina dice cosa E' Immaginia — «Il tuo studio creativo» —
+// e sotto c'e' un SOTTOTITOLO nuovo (`auth.valore.sottotitolo`) che dice cosa
+// ci si fa. Sono due chiavi del dizionario, tradotte in tutte e 36 le lingue:
+// qui dentro non c'e' una parola di italiano.
+//
 // ⚠️ LE TRE RIGHE NON SONO SCRITTE A MANO QUI. Sono le stesse di
 // `COSA_RESTA_GRATIS` in `features/prezzi/prezzi.ts` — l'elenco gia' approvato,
 // che ha gia' pagato due correzioni sanguinose (la voce 88 ne ha tolte due
 // FALSE: «8 immagini al minuto» quando il codice ne dava 8 ogni quindici, e uno
 // sfondo «quante volte vuoi» che dal giorno dopo consumava quota). Passano dal
-// dizionario perche' questa pagina e' tradotta in 32 lingue, e a tenere le due
-// cose insieme c'e' `tests/ingresso-verita.test.ts`: se quell'elenco cambia, la
-// pagina d'ingresso diventa rossa invece di continuare a promettere il vecchio.
+// dizionario perche' questa pagina e' tradotta in tutte le lingue supportate,
+// e a tenere le due cose insieme c'e' `tests/ingresso-verita.test.ts`: se
+// quell'elenco cambia, la pagina d'ingresso diventa rossa invece di continuare
+// a promettere il vecchio.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useI18n } from "@/lib/i18n";
 import { enAuth } from "@/lib/i18n/en-auth";
@@ -64,7 +73,10 @@ export const PannelloValore = () => {
         <h1 className="mt-2 text-balance font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[30px] lg:text-[38px]">
           {t("auth.valore.titolo")}
         </h1>
-        <ul className="mt-5 space-y-2.5 lg:mt-7 lg:space-y-3.5">
+        <p className="mt-2.5 text-pretty text-[14px] leading-snug text-white/80 lg:mt-3.5 lg:text-[16px]">
+          {t("auth.valore.sottotitolo")}
+        </p>
+        <ul className="mt-4 space-y-2.5 lg:mt-6 lg:space-y-3.5">
           {righe.map((k) => (
             <li key={k} className="flex gap-2.5 text-[14px] leading-snug text-white/90 lg:text-[15px]">
               <Spunta />
