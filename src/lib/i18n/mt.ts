@@ -1040,6 +1040,7 @@ export const mt: Record<TranslationKey, string> = {
   "notif.follow": "{name} beda jsegwik",
   "notif.like": "Lil {name} jogħġbu «{title}»",
   "notif.comment": "{name} ikkummenta fuq «{title}»",
+  "notif.critique": "{name} kiteb kritika dwar «{title}»",
   "notif.friend_request": "{name} bagħatlek talba ta' ħbiberija",
   "notif.friend_accept": "{name} aċċetta t-talba ta' ħbiberija tiegħek",
   "dash.public": "Pubbliku",

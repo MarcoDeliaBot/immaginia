@@ -1040,6 +1040,7 @@ export const ga: Record<TranslationKey, string> = {
   "notif.follow": "Thosaigh {name} do do leanúint",
   "notif.like": "Thaitin «{title}» le {name}",
   "notif.comment": "Rinne {name} trácht ar «{title}»",
+  "notif.critique": "Scríobh {name} léirmheas ar «{title}»",
   "notif.friend_request": "Sheol {name} iarratas cairdis chugat",
   "notif.friend_accept": "Ghlac {name} le d'iarratas cairdis",
   "dash.public": "Poiblí",

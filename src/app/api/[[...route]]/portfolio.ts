@@ -7,16 +7,15 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
-import { sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
-import { db } from "@/db/drizzle";
-import { rowsOf } from "@/lib/server/sql-rows";
+import { notify, publicDesignOwner } from "@/lib/server/social-graph";
 import {
   AXIS_LABELS,
   CRITIQUE_AXES,
   CRITIQUE_FOCUS,
+  critiqueNotifyTarget,
   summarizeCritiques,
   validateCritique,
 } from "@/lib/critique";
@@ -43,18 +42,6 @@ import {
 
 const meOf = (c: { get: (key: "authUser") => { token?: { id?: string } } }) =>
   c.get("authUser").token?.id ?? null;
-
-/** Chi ha pubblicato quel design: serve per sapere a chi va la critica. */
-const designOwner = async (designId: string): Promise<string | null> => {
-  try {
-    const result = await db.execute(sql`
-      SELECT "userId" FROM "public_design" WHERE "id" = ${designId} LIMIT 1
-    `);
-    return rowsOf(result)[0]?.userId ?? null;
-  } catch {
-    return null;
-  }
-};
 
 const app = new Hono()
   // ── Reputazione di chi guarda, con la spiegazione riga per riga ──
@@ -98,9 +85,9 @@ const app = new Hono()
       const designId = c.req.param("designId");
       const body = c.req.valid("json");
 
-      const owner = await designOwner(designId);
+      const owner = await publicDesignOwner("id", designId);
       if (!owner) return c.json({ ok: false, errors: ["Lavoro non trovato."] }, 404);
-      if (owner === me) {
+      if (owner.userId === me) {
         return c.json(
           { ok: false, errors: ["Non puoi criticare un lavoro tuo: non sarebbe una critica."] },
           400,
@@ -114,11 +101,12 @@ const app = new Hono()
       });
       if (!check.ok) return c.json({ ok: false, errors: check.errors }, 400);
 
+      const critiqueId = crypto.randomUUID();
       const outcome = await saveCritique({
-        id: crypto.randomUUID(),
+        id: critiqueId,
         designId,
         authorId: me,
-        recipientId: owner,
+        recipientId: owner.userId,
         focus: body.focus ?? "tutto",
         critique: check.critique,
       });
@@ -129,8 +117,42 @@ const app = new Hono()
         return c.json({ ok: false, errors: ["Tabella non ancora migrata."] }, 503);
       }
 
+      // ── L'AVVISO AL PROPRIETARIO (13/8, voce 45) ──
+      // Da qui in poi la critica è scritta e nulla la rimette in discussione:
+      // ritentarla colpirebbe `critique_once_idx` e restituirebbe 409 a chi
+      // l'ha invece salvata. Quindi se l'avviso non parte, si perde l'avviso,
+      // **mai** la critica — ma non in silenzio: `notified` lo dice al client e
+      // il log lo dice a noi. Il retry rientra dal 409 qui sopra e non arriva
+      // mai a questa riga: una critica, al massimo una notifica.
+      const destinatario = critiqueNotifyTarget({
+        esito: outcome,
+        authorId: me,
+        ownerId: owner.userId,
+      });
+      let notified = false;
+      if (destinatario) {
+        const esito = await notify({
+          userId: destinatario,
+          type: "critique",
+          actorId: me,
+          targetId: owner.designId,
+          meta: owner.title,
+        });
+        notified = esito === "inviata";
+        // Solo identificatori: il testo della critica non finisce nei log.
+        if (!notified) {
+          console.error("[critica] avviso non recapitato", { critiqueId, designId, esito });
+        }
+      }
+
       const critiques = await getCritiques(designId);
-      return c.json({ ok: true, critiques, summary: summarizeCritiques(critiques) });
+      return c.json({
+        ok: true,
+        notified,
+        critiqueId,
+        critiques,
+        summary: summarizeCritiques(critiques),
+      });
     },
   )
   // Solo chi l'ha ricevuta può dire che una critica è stata utile.

@@ -1040,6 +1040,7 @@ export const nl: Record<TranslationKey, string> = {
   "notif.follow": "{name} volgt je nu",
   "notif.like": "{name} vindt «{title}» leuk",
   "notif.comment": "{name} reageerde op «{title}»",
+  "notif.critique": "{name} schreef een kritiek op «{title}»",
   "notif.friend_request": "{name} heeft je een vriendschapsverzoek gestuurd",
   "notif.friend_accept": "{name} heeft je vriendschapsverzoek geaccepteerd",
   "dash.public": "Openbaar",

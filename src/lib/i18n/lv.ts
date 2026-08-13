@@ -1040,6 +1040,7 @@ export const lv: Record<TranslationKey, string> = {
   "notif.follow": "{name} sāka tev sekot",
   "notif.like": "{name} novērtēja «{title}»",
   "notif.comment": "{name} komentēja «{title}»",
+  "notif.critique": "{name} uzrakstīja kritiku par «{title}»",
   "notif.friend_request": "{name} nosūtīja tev draudzības pieprasījumu",
   "notif.friend_accept": "{name} pieņēma tavu draudzības pieprasījumu",
   "dash.public": "Publisks",

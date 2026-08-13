@@ -182,6 +182,7 @@ export const ko: Record<TranslationKey, string> = {
   "notif.follow": "{name}님이 회원님을 팔로우하기 시작했습니다",
   "notif.like": "{name}님이 «{title}»을(를) 좋아합니다",
   "notif.comment": "{name}님이 «{title}»에 댓글을 남겼습니다",
+  "notif.critique": "{name}님이 «{title}»에 비평을 남겼습니다",
   "notif.friend_request": "{name}님이 친구 요청을 보냈습니다",
   "notif.friend_accept": "{name}님이 회원님의 친구 요청을 수락했습니다",
   "collections.delete": "이 컬렉션을 삭제할까요?",

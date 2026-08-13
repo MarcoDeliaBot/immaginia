@@ -182,6 +182,7 @@ export const ar: Record<TranslationKey, string> = {
   "notif.follow": "بدأ {name} بمتابعتك",
   "notif.like": "أعجب {name} بـ «{title}»",
   "notif.comment": "علّق {name} على «{title}»",
+  "notif.critique": "كتب {name} نقدًا حول «{title}»",
   "notif.friend_request": "أرسل لك {name} طلب صداقة",
   "notif.friend_accept": "قبِل {name} طلب الصداقة الخاص بك",
   "collections.delete": "حذف هذه المجموعة؟",

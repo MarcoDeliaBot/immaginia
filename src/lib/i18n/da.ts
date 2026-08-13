@@ -1040,6 +1040,7 @@ export const da: Record<TranslationKey, string> = {
   "notif.follow": "{name} er begyndt at følge dig",
   "notif.like": "{name} synes godt om «{title}»",
   "notif.comment": "{name} kommenterede «{title}»",
+  "notif.critique": "{name} skrev en kritik af «{title}»",
   "notif.friend_request": "{name} sendte dig en venneanmodning",
   "notif.friend_accept": "{name} accepterede din venneanmodning",
   "dash.public": "Offentlig",

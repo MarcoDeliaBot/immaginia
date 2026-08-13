@@ -1040,6 +1040,7 @@ export const sv: Record<TranslationKey, string> = {
   "notif.follow": "{name} har börjat följa dig",
   "notif.like": "{name} gillade «{title}»",
   "notif.comment": "{name} kommenterade «{title}»",
+  "notif.critique": "{name} skrev en kritik av «{title}»",
   "notif.friend_request": "{name} skickade en vänförfrågan till dig",
   "notif.friend_accept": "{name} accepterade din vänförfrågan",
   "dash.public": "Offentlig",

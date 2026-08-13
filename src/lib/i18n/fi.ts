@@ -1040,6 +1040,7 @@ export const fi: Record<TranslationKey, string> = {
   "notif.follow": "{name} alkoi seurata sinua",
   "notif.like": "{name} tykkäsi kohteesta «{title}»",
   "notif.comment": "{name} kommentoi kohdetta «{title}»",
+  "notif.critique": "{name} kirjoitti kritiikin kohteesta «{title}»",
   "notif.friend_request": "{name} lähetti sinulle kaveripyynnön",
   "notif.friend_accept": "{name} hyväksyi kaveripyyntösi",
   "dash.public": "Julkinen",

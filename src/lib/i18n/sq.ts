@@ -1037,6 +1037,7 @@ export const sq: Record<TranslationKey, string> = {
   "notif.follow": "{name} filloi të të ndjekë",
   "notif.like": "{name} pëlqeu «{title}»",
   "notif.comment": "{name} komentoi «{title}»",
+  "notif.critique": "{name} shkroi një kritikë për «{title}»",
   "notif.friend_request": "{name} të dërgoi një kërkesë miqësie",
   "notif.friend_accept": "{name} pranoi kërkesën tënde për miqësi",
   "dash.public": "Publik",

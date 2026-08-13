@@ -1040,6 +1040,7 @@ export const sk: Record<TranslationKey, string> = {
   "notif.follow": "{name} teba začal(a) sledovať",
   "notif.like": "{name} dal(a) Páči sa mi «{title}»",
   "notif.comment": "{name} komentoval(a) «{title}»",
+  "notif.critique": "{name} napísal(a) kritiku k «{title}»",
   "notif.friend_request": "{name} ti poslal(a) žiadosť o priateľstvo",
   "notif.friend_accept": "{name} prijal(a) vašu žiadosť o priateľstvo",
   "dash.public": "Verejné",

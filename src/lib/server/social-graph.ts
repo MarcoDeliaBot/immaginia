@@ -60,7 +60,27 @@ export type NotificationKind =
   // un'email si legge domani e a volte finisce nello spam: chi collabora su un
   // progetto deve trovare l'avviso **dove sta lavorando**, non solo in casella.
   | "project_invite"
-  | "project_stage";
+  | "project_stage"
+  // Voce 45: una critica è un lavoro serio fatto sul lavoro di un altro. Chi
+  // la riceve deve saperlo, o resta scritta sotto un'opera che nessuno
+  // ricarica. Non è un `comment`: la campanella lo dice con parole sue.
+  | "critique";
+
+/**
+ * Esito di un avviso. `saltata` NON è un errore: è «non andava mandato» —
+ * nessun destinatario, o destinatario uguale all'attore. I callsite storici
+ * ignorano il valore di ritorno e restano validi.
+ */
+export type NotifyEsito = "inviata" | "saltata" | "fallita";
+
+/**
+ * Chi esegue la scrittura dell'avviso. Esiste per una ragione sola: il ramo
+ * del FALLIMENTO è quello che conta di più ed è l'unico che un test non può
+ * provocare senza un database. Con questa cucitura si prova iniettando un
+ * esecutore che rifiuta — senza rete, senza credenziali finte, senza il
+ * rischio che in un ambiente diverso la prova scriva davvero da qualche parte.
+ */
+export type EsecutoreAvviso = (query: SQL) => Promise<unknown>;
 
 const NEUTRAL_SAFETY: SocialSafety = {
   blockedByMe: false,
@@ -249,25 +269,35 @@ export const areFriends = async (a: string, b: string): Promise<boolean> => {
 
 /**
  * NOTIFICHE (S4): inserisce una notifica per il DESTINATARIO. "Fire and
- * forget": mai a se stessi, e ogni errore è ingoiato — se la tabella non è
+ * forget": mai a se stessi, e nessun errore risale — se la tabella non è
  * migrata o il DB tossisce, l'azione vera (like/segui/commento) NON si rompe.
+ *
+ * 13/8, voce 45 — RESTITUISCE l'esito invece di `void`. L'azione non si rompe
+ * lo stesso (l'eccezione resta catturata qui dentro), ma «ingoiato» e
+ * «invisibile» sono due cose diverse: chi vuole sapere se l'avviso è partito
+ * ora può chiederlo. I callsite che non lo chiedono non cambiano di una riga.
  */
-export const notify = async (opts: {
-  userId: string | null | undefined; // destinatario
-  type: NotificationKind;
-  actorId: string;
-  targetId?: string | null;
-  meta?: string | null;
-}): Promise<void> => {
+export const notify = async (
+  opts: {
+    userId: string | null | undefined; // destinatario
+    type: NotificationKind;
+    actorId: string;
+    targetId?: string | null;
+    meta?: string | null;
+  },
+  esegui: EsecutoreAvviso = (query) => db.execute(query),
+): Promise<NotifyEsito> => {
   try {
-    if (!opts.userId || opts.userId === opts.actorId) return; // mai a se stessi
-    await db.execute(sql`
+    if (!opts.userId || opts.userId === opts.actorId) return "saltata"; // mai a se stessi
+    await esegui(sql`
       INSERT INTO "notification" ("id", "userId", "type", "actorId", "targetId", "meta")
       VALUES (${crypto.randomUUID()}, ${opts.userId}, ${opts.type},
               ${opts.actorId}, ${opts.targetId ?? null}, ${opts.meta ?? null})
     `);
+    return "inviata";
   } catch {
     /* la campanella non deve MAI far fallire l'azione */
+    return "fallita";
   }
 };
 

@@ -1040,6 +1040,7 @@ export const sl: Record<TranslationKey, string> = {
   "notif.follow": "{name} ti zdaj sledi",
   "notif.like": "{name} je všečkal »{title}«",
   "notif.comment": "{name} je komentiral »{title}«",
+  "notif.critique": "{name} je napisal(a) kritiko na »{title}«",
   "notif.friend_request": "{name} ti je poslal prošnjo za prijateljstvo",
   "notif.friend_accept": "{name} je sprejel tvojo prošnjo za prijateljstvo",
   "dash.public": "Javno",

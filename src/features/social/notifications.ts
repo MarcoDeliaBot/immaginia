@@ -10,7 +10,8 @@ export type NotifType =
   | "friend_accept"
   | "support_reply"
   | "project_invite"
-  | "project_stage";
+  | "project_stage"
+  | "critique";
 
 export interface Notification {
   id: string;
@@ -62,7 +63,9 @@ export function notifLink(n: Notification): string {
   if (n.type === "support_reply") {
     return n.targetId ? `/support?ticket=${encodeURIComponent(n.targetId)}` : "/support";
   }
-  if (n.type === "like" || n.type === "comment") {
+  // Una critica porta al lavoro criticato, come like e commento: è lì che la
+  // critica sta scritta, ed è lì che si risponde «mi è stata utile».
+  if (n.type === "like" || n.type === "comment" || n.type === "critique") {
     return n.targetId ? `/d/${n.targetId}` : "/gallery";
   }
   // Team (26/7): un avviso di progetto porta alla bacheca, che è il posto da

@@ -18,6 +18,7 @@ import {
   Heart,
   LifeBuoy,
   MessageCircle,
+  MessageSquareQuote,
   UserPlus,
   Users,
 } from "lucide-react";
@@ -45,6 +46,8 @@ const ICON: Record<NotifType, typeof Bell> = {
   // mosso», così si distinguono senza leggere.
   project_invite: FolderPlus,
   project_stage: ArrowRightLeft,
+  // Voce 45: una critica non è un commento — si distingue senza leggere.
+  critique: MessageSquareQuote,
 };
 const ICON_COLOR: Record<NotifType, string> = {
   follow: "text-sky-500",
@@ -55,6 +58,7 @@ const ICON_COLOR: Record<NotifType, string> = {
   support_reply: "text-primary",
   project_invite: "text-fuchsia-500",
   project_stage: "text-cyan-500",
+  critique: "text-teal-500",
 };
 
 export const NotificationBell = () => {
@@ -139,6 +143,10 @@ export const NotificationBell = () => {
           return t("notif.project_invite", { name, title });
         case "project_stage":
           return t("notif.project_stage", { name, title });
+        // `meta` porta il titolo del lavoro: «ha criticato X» senza dire quale
+        // costringerebbe ad aprire per sapere di cosa si parla.
+        case "critique":
+          return t("notif.critique", { name, title });
         default:
           return name;
       }

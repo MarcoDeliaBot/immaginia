@@ -1040,6 +1040,7 @@ export const ro: Record<TranslationKey, string> = {
   "notif.follow": "{name} a început să te urmărească",
   "notif.like": "{name} a apreciat „{title}”",
   "notif.comment": "{name} a comentat la „{title}”",
+  "notif.critique": "{name} a scris o critică la „{title}”",
   "notif.friend_request": "{name} ți-a trimis o cerere de prietenie",
   "notif.friend_accept": "{name} ți-a acceptat cererea de prietenie",
   "dash.public": "Public",
