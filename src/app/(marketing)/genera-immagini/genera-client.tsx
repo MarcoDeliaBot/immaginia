@@ -17,7 +17,8 @@
 //   non dopo che qualcuno ha chiuso la finestra.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -29,7 +30,35 @@ import {
   PencilRuler,
   RotateCcw,
   Sparkles,
+  ZoomIn,
 } from "lucide-react";
+
+// ⚠️ Il visore è QUELLO DELL'EDITOR, non una seconda copia (voce 111, 13/8).
+// Un motore di zoom si scrive una volta: la rotella ancorata al cursore, il
+// pizzico, la trappola del fuoco e il ripristino dello sfondo sono difficili
+// da fare bene, e due copie divergono al primo difetto corretto in una sola.
+// Il prezzo è un import che esce da `features/editor` verso una pagina
+// pubblica; il guadagno è che questa pagina eredita anche le correzioni che
+// arriveranno lì.
+//
+// ── PERCHÉ DIFFERITO, E COL NUMERO MISURATO ──
+// Con l'import normale il pacchetto iniziale di /genera-immagini passava da
+// **128 kB a 142 kB** (misurato per differenza, ricostruendo la stessa
+// macchina senza queste modifiche): +14 kB su una pagina PUBBLICA, che è la
+// prima cosa che scarica chi arriva da una ricerca. Quasi tutti non sono il
+// visore — sono `@/lib/i18n`, che questa pagina non usava e che il visore si
+// porta dietro per le etichette dei suoi pulsanti.
+// Il visore serve solo DOPO un clic: differirlo rimette il pacchetto a 128 kB
+// e sposta quei byte su chi decide di ingrandire.
+// ⚠️ `ssr: false` non è decorazione: `AnteprimaGrande` vive in un portale su
+// `document.body`, che sul server non esiste.
+const AnteprimaGrande = dynamic(
+  () =>
+    import("@/features/editor/components/anteprima-grande").then(
+      (m) => m.AnteprimaGrande,
+    ),
+  { ssr: false },
+);
 
 import {
   HISTORY_KEY,
@@ -122,6 +151,73 @@ const ESEMPI = [
   "città futuristica di notte vista dall'alto, luci al neon, pioggia",
 ];
 
+/** Ciò che il visore sta mostrando, o `null` se è chiuso. */
+interface Ingrandita {
+  url: string;
+  larghezza: number;
+  altezza: number;
+}
+
+/**
+ * IL RIQUADRO CHE SI APRE (voce 111, 13/8).
+ *
+ * ── Perché è un `<button>` e non un `<div onClick>` ──
+ * Gratis, e sono tre cose che a mano si sbagliano: il Invio e la barra
+ * spaziatrice funzionano, l'anello del fuoco compare navigando da tastiera, e
+ * un lettore di schermo lo annuncia come comando invece di leggerlo come
+ * un'immagine qualunque.
+ *
+ * ── ⚠️ AVVOLGE SOLO L'IMMAGINE ──
+ * Non la didascalia. Sotto ci sono «Scarica» e «Apri nell'editor», e un
+ * pulsante che li contenesse sarebbe HTML non valido (comandi annidati) **e**
+ * farebbe partire un download a ogni tentativo di ingrandire. È il confine
+ * scritto nella voce: guardare l'immagine non deve avviare niente.
+ *
+ * ── La lente è decorativa, di proposito ──
+ * `aria-hidden` e `pointer-events-none`: è l'indizio VISIVO che qui si può
+ * ingrandire — indispensabile su telefono, dove non esiste il passaggio del
+ * cursore a suggerirlo. Ma il comando è uno solo, questo pulsante: farne due
+ * che fanno la stessa cosa costringerebbe un lettore di schermo ad annunciare
+ * ogni immagine due volte.
+ */
+const Ingrandibile = ({
+  etichetta,
+  testid,
+  onApri,
+  children,
+}: {
+  etichetta: string;
+  testid: string;
+  onApri: () => void;
+  children: ReactNode;
+}) => (
+  <button
+    type="button"
+    data-testid={testid}
+    aria-label={etichetta}
+    title={etichetta}
+    onClick={(e) => {
+      // ⚠️ Il fuoco si prende A MANO. Il visore, per riportarlo dove stava,
+      // legge `document.activeElement` quando si apre — e un `<button>`
+      // cliccato col mouse NON riceve il fuoco su Safari (né su Firefox
+      // macOS). Lì «torna all'origine» avrebbe rimesso il fuoco sul `body`,
+      // cioè in cima alla pagina: il difetto che il ripristino esiste per
+      // evitare, presente solo su metà dei browser.
+      e.currentTarget.focus();
+      onApri();
+    }}
+    className="relative block w-full cursor-zoom-in"
+  >
+    {children}
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute right-2 top-2 rounded-full bg-black/55 p-2 text-white shadow-sm backdrop-blur-sm"
+    >
+      <ZoomIn className="size-4" />
+    </span>
+  </button>
+);
+
 export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const router = useRouter();
   const [prompt, setPrompt] = useState("");
@@ -136,6 +232,32 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   // `images`, che vive nella pagina e muore con lei. Queste esistono ancora
   // domani, ed e' tutto il punto.
   const [tenute, setTenute] = useState<Tenuta[]>([]);
+  // L'immagine aperta a tutto schermo (voce 111). `null` = visore chiuso.
+  const [ingrandita, setIngrandita] = useState<Ingrandita | null>(null);
+
+  /**
+   * Apre il visore su un'immagine.
+   *
+   * ⚠️ Le misure sono OBBLIGATORIE: il visore disegna `larghezza × scala`, e
+   * con uno zero l'immagine sarebbe alta un pixel. Di norma arrivano dal
+   * server, che le ha lette sul file; per le righe più vecchie di `tenute`,
+   * salvate prima che le misure esistessero, si misura il file nel browser —
+   * la stessa rete di sicurezza già usata dalla generazione, non un preset
+   * indovinato.
+   */
+  const apriVisore = useCallback(
+    async (url: string, larghezza: number, altezza: number) => {
+      if (larghezza > 0 && altezza > 0) {
+        setIngrandita({ url, larghezza, altezza });
+        return;
+      }
+      const misura = await misuraDalBrowser(url);
+      if (misura) {
+        setIngrandita({ url, larghezza: misura.width, altezza: misura.height });
+      }
+    },
+    [],
+  );
 
   const advice = useMemo(() => promptAdvice(prompt), [prompt]);
   const size = ratioSize(ratio);
@@ -496,14 +618,22 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     preset: sono il posto che la pagina tiene occupato mentre
                     l'immagine arriva, e dichiararlo della forma sbagliata fa
                     saltare il testo sotto al primo fotogramma. */}
-                <Image
-                  src={image.url}
-                  alt={image.prompt}
-                  width={image.width}
-                  height={image.height}
-                  unoptimized
-                  className="h-auto w-full bg-black object-contain"
-                />
+                <Ingrandibile
+                  testid="genera-ingrandisci"
+                  etichetta={`Ingrandisci l'immagine: ${image.prompt}`}
+                  onApri={() =>
+                    void apriVisore(image.url, image.width, image.height)
+                  }
+                >
+                  <Image
+                    src={image.url}
+                    alt={image.prompt}
+                    width={image.width}
+                    height={image.height}
+                    unoptimized
+                    className="h-auto w-full bg-black object-contain"
+                  />
+                </Ingrandibile>
                 <figcaption className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <span className="max-w-[60%] truncate text-[14px] text-slate-400">
                     {image.prompt}
@@ -626,16 +756,26 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     il rapporto vero misurato sul file, e l'immagine ci sta
                     dentro intera. Se le misure mancano — righe piu' vecchie —
                     non se ne inventa una: decide l'immagine. */}
-                <ThumbImg
-                  src={img.url}
-                  alt={img.prompt || "Immagine generata"}
-                  className="h-auto w-full bg-black/30 object-contain"
-                  style={
-                    img.width > 0 && img.height > 0
-                      ? { aspectRatio: `${img.width} / ${img.height}` }
-                      : undefined
-                  }
-                />
+                {/* Anche queste si ingrandiscono: sono «i risultati» della
+                    pagina esattamente come quelle appena generate, e una
+                    miniatura da 160 px conservata per domani è proprio il caso
+                    in cui serve guardarla davvero. */}
+                <Ingrandibile
+                  testid="genera-tenuta-ingrandisci"
+                  etichetta={`Ingrandisci l'immagine: ${img.prompt || "senza descrizione"}`}
+                  onApri={() => void apriVisore(img.url, img.width, img.height)}
+                >
+                  <ThumbImg
+                    src={img.url}
+                    alt={img.prompt || "Immagine generata"}
+                    className="h-auto w-full bg-black/30 object-contain"
+                    style={
+                      img.width > 0 && img.height > 0
+                        ? { aspectRatio: `${img.width} / ${img.height}` }
+                        : undefined
+                    }
+                  />
+                </Ingrandibile>
                 <p
                   className="px-3 py-2 text-[13.5px] leading-5 text-slate-400"
                   title={img.prompt}
@@ -672,6 +812,21 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           — è lo stesso strumento, con tutto il resto intorno.
         </p>
       </section>
+
+      {/* Il visore sta FUORI dalle due griglie, e ce n'è uno solo: si apre su
+          qualunque immagine della pagina. Montarne uno per riquadro
+          significherebbe tenere in piedi decine di finestre chiuse.
+          Il montaggio condizionale non è un dettaglio: `AnteprimaGrande` vive
+          in un portale su `document.body`, che durante il render sul server
+          non esiste. */}
+      {ingrandita && (
+        <AnteprimaGrande
+          src={ingrandita.url}
+          larghezza={ingrandita.larghezza}
+          altezza={ingrandita.altezza}
+          onChiudi={() => setIngrandita(null)}
+        />
+      )}
     </div>
   );
 };
