@@ -182,6 +182,7 @@ export const ja: Record<TranslationKey, string> = {
   "notif.follow": "{name} さんがあなたをフォローしました",
   "notif.like": "{name} さんが「{title}」に「いいね」しました",
   "notif.comment": "{name} さんが「{title}」にコメントしました",
+  "notif.critique": "{name} さんが「{title}」に批評を書きました",
   "notif.friend_request": "{name} さんから友達リクエストが届きました",
   "notif.friend_accept": "{name} さんが友達リクエストを承認しました",
   "collections.delete": "このコレクションを削除しますか？",

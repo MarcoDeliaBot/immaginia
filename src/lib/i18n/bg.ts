@@ -1040,6 +1040,7 @@ export const bg: Record<TranslationKey, string> = {
   "notif.follow": "{name} започна да те следва",
   "notif.like": "{name} хареса „{title}“",
   "notif.comment": "{name} коментира „{title}“",
+  "notif.critique": "{name} написа критика за „{title}“",
   "notif.friend_request": "{name} ти изпрати заявка за приятелство",
   "notif.friend_accept": "{name} прие заявката ти за приятелство",
   "dash.public": "Публичен",

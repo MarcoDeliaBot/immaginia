@@ -1040,6 +1040,7 @@ export const be: Record<TranslationKey, string> = {
   "notif.follow": "{name} падпісаўся на цябе",
   "notif.like": "{name} падабаецца «{title}»",
   "notif.comment": "{name} пракаментаваў «{title}»",
+  "notif.critique": "{name} напісаў(-ла) крытыку на «{title}»",
   "notif.friend_request": "{name} даслаў табе запыт у сябры",
   "notif.friend_accept": "{name} прыняў твой запыт у сябры",
   "dash.public": "Публічны",

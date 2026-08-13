@@ -182,6 +182,7 @@ export const zh: Record<TranslationKey, string> = {
   "notif.follow": "{name} 关注了你",
   "notif.like": "{name} 赞了“{title}”",
   "notif.comment": "{name} 评论了“{title}”",
+  "notif.critique": "{name} 点评了“{title}”",
   "notif.friend_request": "{name} 向你发送了好友请求",
   "notif.friend_accept": "{name} 接受了你的好友请求",
   "collections.delete": "删除这个合集？",

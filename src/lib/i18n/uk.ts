@@ -1040,6 +1040,7 @@ export const uk: Record<TranslationKey, string> = {
   "notif.follow": "{name} тепер стежить за тобою",
   "notif.like": "{name} вподобав(-ла) «{title}»",
   "notif.comment": "{name} прокоментував(-ла) «{title}»",
+  "notif.critique": "{name} написав(-ла) критику на «{title}»",
   "notif.friend_request": "{name} надіслав(-ла) тобі запит у друзі",
   "notif.friend_accept": "{name} прийняв(-ла) твій запит у друзі",
   "dash.public": "Публічний",

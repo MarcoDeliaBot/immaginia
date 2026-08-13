@@ -1040,6 +1040,7 @@ export const es: Record<TranslationKey, string> = {
   "notif.follow": "{name} empezó a seguirte",
   "notif.like": "A {name} le gusta «{title}»",
   "notif.comment": "{name} comentó en «{title}»",
+  "notif.critique": "{name} escribió una crítica de «{title}»",
   "notif.friend_request": "{name} te envió una solicitud de amistad",
   "notif.friend_accept": "{name} aceptó tu solicitud de amistad",
   "dash.public": "Público",

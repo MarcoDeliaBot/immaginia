@@ -179,3 +179,28 @@ export const critiqueWeight = ({
   if (authorIsRecipient) return 0; // criticarsi da soli non è reputazione
   return helpful ? 1 : 0.25;
 };
+
+/**
+ * Chi va avvisato quando una critica entra (voce 45): il proprietario del
+ * lavoro, e **solo se la critica è stata scritta davvero**. `null` = nessuno.
+ *
+ * I tre esiti non sono equivalenti, e qui sta tutta la difesa dai doppioni:
+ * `duplicate` è il RITENTATIVO — l'indice unico `critique_once_idx` ha
+ * respinto la seconda scrittura, quindi la notifica è già partita col primo
+ * tentativo e rifarla sarebbe un doppione; `unavailable` è la tabella che non
+ * risponde, e non c'è nessuna critica da annunciare. Solo `ok` significa che
+ * una riga nuova esiste.
+ *
+ * L'autocritica è già vietata dalla rotta con un 400, e `notify` la scarta a
+ * sua volta: resta vietata anche qui perché è l'unico punto che si può provare
+ * senza database.
+ */
+export const critiqueNotifyTarget = ({
+  esito,
+  authorId,
+  ownerId,
+}: {
+  esito: "ok" | "duplicate" | "unavailable";
+  authorId: string;
+  ownerId: string;
+}): string | null => (esito === "ok" && ownerId !== authorId ? ownerId : null);

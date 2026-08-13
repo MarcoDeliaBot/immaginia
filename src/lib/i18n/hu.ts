@@ -1040,6 +1040,7 @@ export const hu: Record<TranslationKey, string> = {
   "notif.follow": "{name} követni kezdett téged",
   "notif.like": "{name} kedvelte ezt: «{title}»",
   "notif.comment": "{name} hozzászólt ehhez: «{title}»",
+  "notif.critique": "{name} kritikát írt erről: «{title}»",
   "notif.friend_request": "{name} ismerőskérést küldött neked",
   "notif.friend_accept": "{name} elfogadta az ismerőskérésedet",
   "dash.public": "Nyilvános",

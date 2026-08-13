@@ -1040,6 +1040,7 @@ export const el: Record<TranslationKey, string> = {
   "notif.follow": "Ο/Η {name} άρχισε να σου ακολουθεί",
   "notif.like": "Στον/Στην {name} άρεσε το «{title}»",
   "notif.comment": "Ο/Η {name} σχολίασε το «{title}»",
+  "notif.critique": "Ο/Η {name} έγραψε κριτική για το «{title}»",
   "notif.friend_request": "Ο/Η {name} σου έστειλε αίτημα φιλίας",
   "notif.friend_accept": "Ο/Η {name} αποδέχτηκε το αίτημα φιλίας σου",
   "dash.public": "Δημόσιο",

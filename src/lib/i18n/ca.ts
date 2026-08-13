@@ -1040,6 +1040,7 @@ export const ca: Record<TranslationKey, string> = {
   "notif.follow": "{name} ha començat a seguir-te",
   "notif.like": "A {name} li agrada «{title}»",
   "notif.comment": "{name} ha comentat «{title}»",
+  "notif.critique": "{name} ha escrit una crítica de «{title}»",
   "notif.friend_request": "{name} t'ha enviat una sol·licitud d'amistat",
   "notif.friend_accept": "{name} ha acceptat la teva sol·licitud d'amistat",
   "dash.public": "Públic",
