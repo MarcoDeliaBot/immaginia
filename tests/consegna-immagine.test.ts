@@ -74,10 +74,14 @@ const testimoni = (indirizzo: string | null = "/api/files/generate/u1/x.png") =>
 
 describe("un'immagine giusta arriva intera fino alla risposta", () => {
   it("misure vere nella risposta, misure vere nella conservazione", async () => {
-    // ⚠️ 1232 × 688 e NON 1216 × 688: il fornitore ha arrotondato di un quanto,
-    // il rapporto resta dentro tolleranza (1,3 %), e da qui in avanti tutto deve
-    // usare 1232. Chi rimettesse il preset scriverebbe 1216 e questa cade.
-    const dati = await immagineVera(1232, 688);
+    // ⚠️ RISCRITTA IL 14/8, e la versione di prima diceva una cosa che oggi è
+    // FALSA. Usava 1232 × 688 per un 1216 × 688 chiesto — un quanto di
+    // arrotondamento, rapporto dentro tolleranza — e pretendeva «consegnata».
+    // Adesso quel caso è un RIFIUTO: si chiedono pixel, non una forma
+    // (`confrontaMisure`). La prova non è stata ammorbidita per farla passare:
+    // il caso da cui nasceva è sceso di sotto, dove i due numeri differiscono
+    // ancora, ed è lì che continua a fare il suo mestiere.
+    const dati = await immagineVera(ORIZZONTALE.width, ORIZZONTALE.height);
     const { dip, conservazioni, conteggi } = testimoni();
     const esito = await consegnaImmagine(
       { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE },
@@ -86,15 +90,14 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
 
     assert.equal(esito.stato, "consegnata");
     assert.equal(esito.codice, 200);
-    assert.equal(esito.corpo.width, 1232);
+    assert.equal(esito.corpo.width, 1216);
     assert.equal(esito.corpo.height, 688);
-    assert.notEqual(esito.corpo.width, ORIZZONTALE.width);
-    assert.equal(esito.corpo.rapporto, 1.7907);
+    assert.equal(esito.corpo.rapporto, 1.7674);
 
-    // La conservazione riceve le misure VERE: è la riga che finisce nel
-    // database e che domani l'elenco delle immagini ripete.
+    // La conservazione riceve le misure lette sul FILE: è la riga che finisce
+    // nel database e che domani l'elenco delle immagini ripete.
     assert.equal(conservazioni.length, 1);
-    assert.deepEqual(conservazioni[0].misura, { width: 1232, height: 688 });
+    assert.deepEqual(conservazioni[0].misura, { width: 1216, height: 688 });
     assert.equal(conservazioni[0].byte, dati.length);
     assert.equal(conteggi(), 1);
 
@@ -106,7 +109,37 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
     )!;
     const tornato = Buffer.from(base64, "base64");
     assert.ok(tornato.equals(dati));
-    assert.deepEqual(await misuraImmagine(tornato), { width: 1232, height: 688 });
+    assert.deepEqual(await misuraImmagine(tornato), { width: 1216, height: 688 });
+  });
+
+  it("un quanto di arrotondamento NON è più «abbastanza vicino»", async () => {
+    // Il caso della vecchia prova, spostato dove adesso appartiene. È anche
+    // l'unico posto in cui misura chiesta e misura vera DIFFERISCONO, quindi
+    // l'unico in cui si può ancora dimostrare che la risposta riporta il file e
+    // non il preset: chi rimettesse `chiesta` al posto di `vera` scriverebbe
+    // 1216, e queste due righe cadrebbero.
+    const dati = await immagineVera(1232, 688);
+    const { dip, conservazioni, conteggi } = testimoni();
+    const esito = await consegnaImmagine(
+      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE },
+      dip,
+    );
+
+    assert.equal(esito.stato, "taglia-sbagliata");
+    assert.equal(esito.codice, 422);
+    const corpo = esito.corpo as {
+      width?: number;
+      height?: number;
+      chieste?: { width: number; height: number };
+    };
+    assert.equal(corpo.width, 1232);
+    assert.notEqual(corpo.width, ORIZZONTALE.width);
+    assert.deepEqual(corpo.chieste, { width: 1216, height: 688 });
+
+    // Rifiutata vuol dire NON conservata — e contata lo stesso, perché il
+    // fornitore ha prodotto e il costo c'è già stato.
+    assert.equal(conservazioni.length, 0);
+    assert.equal(conteggi(), 1);
   });
 
   it("l'indirizzo della copia conservata esce solo se è stata conservata", async () => {

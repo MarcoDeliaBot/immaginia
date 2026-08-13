@@ -11,6 +11,16 @@
 // deve restare **zero**. Una prova che pretende zero è debole se non si è visto
 // che lo stesso contatore sa arrivare a uno — per questo la prima prova del file
 // è quella che il ripiego PARTE quando deve.
+//
+// ── AGGIORNATO IL 14/8 (P1 della rilettura di Marco) ────────────────────────
+// Le prove di questo file modellano tutte lo stesso caso: il fornitore ha
+// **rifiutato senza accettare niente**, che è l'unico in cui il ripiego è
+// lecito. Prima era implicito — bastava sollevare — e questo era il difetto:
+// «ha rifiutato» e «non so com'è andata» finivano nello stesso `catch`.
+//
+// Adesso va DICHIARATO, perché `motivoDelFallimento` è obbligatorio nel tipo.
+// Il caso opposto — lavoro accettato, esito ignoto, zero seconde generazioni —
+// vive in `tests/fallimento-fornitore.test.ts`.
 // ─────────────────────────────────────────────────────────────────────────────
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -21,6 +31,7 @@ import { IMAGE_RATIOS } from "../src/lib/image-prompt";
 import type { DipendenzeConsegna } from "../src/lib/server/consegna-immagine";
 import { misuraImmagine } from "../src/lib/server/misura-immagine";
 import { generaEConsegna, ottieniImmagine } from "../src/lib/server/genera-immagine";
+import type { MotivoFallimento } from "../src/lib/server/fallimento-fornitore";
 
 const ORIZZONTALE = IMAGE_RATIOS.find((r) => r.id === "orizzontale")!;
 
@@ -53,6 +64,9 @@ const banco = (opzioni: {
       chiamate.ripiego += 1;
       return { dati: await bytes(), type: "image/webp" };
     },
+    // Questo banco modella «crediti esauriti»: un rifiuto esplicito, prima che
+    // esista un lavoro. È il caso in cui il ripiego DEVE partire.
+    motivoDelFallimento: (): MotivoFallimento => "mai-partita",
   };
 
   const dipendenze: DipendenzeConsegna = {
@@ -92,6 +106,7 @@ describe("il ripiego parte quando deve — il controllo positivo del contatore",
       ripiego: async () => {
         throw new Error("lo Space non risponde");
       },
+      motivoDelFallimento: (): MotivoFallimento => "mai-partita",
     });
     assert.equal(esito.stato, "nessuna-immagine");
     // Il secondo errore dice perché non ha funzionato il ripiego; il primo dice
@@ -108,6 +123,7 @@ describe("il ripiego parte quando deve — il controllo positivo del contatore",
         throw new Error("crediti esauriti");
       },
       ripiego: async () => null,
+      motivoDelFallimento: (): MotivoFallimento => "mai-partita",
     });
     assert.equal(esito.stato, "nessuna-immagine");
   });
@@ -152,6 +168,9 @@ describe("ottenuti i byte, NIENTE può far partire una seconda generazione", () 
           chiamate.ripiego += 1;
           return { dati: await immagineVera(1216, 688), type: "image/webp" };
         },
+        // Anche col ripiego DICHIARATO lecito il contatore resta a zero: qui i
+        // byte ci sono già, e questo ramo non passa nemmeno dal classificatore.
+        motivoDelFallimento: (): MotivoFallimento => "mai-partita",
       },
       richiesta,
       {
@@ -205,7 +224,11 @@ describe("quando non c'è nessuna immagine la rotta risponde come prima", () => 
     // gestione dell'errore senza che questa voce c'entrasse niente.
     const { fonti, dipendenze, chiamate } = banco({ principale: "cade" });
     const esito = await generaEConsegna(
-      { principale: fonti.principale, ripiego: async () => null },
+      {
+        principale: fonti.principale,
+        ripiego: async () => null,
+        motivoDelFallimento: (): MotivoFallimento => "mai-partita",
+      },
       richiesta,
       dipendenze,
     );

@@ -81,6 +81,53 @@ export const confrontaProporzioni = (
   return { ok: scarto <= tolleranza, scarto, tolleranza, chiesto, ricevuto };
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// IL RAPPORTO NON BASTA: SERVE LA TAGLIA (14/8, P1 della rilettura di Marco).
+//
+// La tolleranza del 5 % qui sopra confronta le PROPORZIONI, ed è giusta per
+// quello. Ma su un'immagine GENERATA noi non chiediamo una forma: chiediamo
+// 1184 × 896, e il fornitore sa produrre esattamente quei pixel. Confrontare
+// solo la forma lascia passare due cose che nessuno vuole:
+//
+//   · «Cartolina 4:3» chiesta 1184 × 896, ricevuta 1024 × 768 — scarto sul
+//     rapporto 0,90 %, DENTRO la tolleranza. Un terzo di pixel in meno,
+//     accettato in silenzio;
+//   · e il caso che una tolleranza più stretta non può prendere nemmeno in
+//     linea di principio: 592 × 448, cioè la metà esatta. Rapporto IDENTICO,
+//     scarto ZERO, metà dell'immagine.
+//
+// Il secondo è la dimostrazione che il rimedio non è un numero più piccolo: è
+// una domanda diversa. Sono i pixel chiesti, sì o no.
+//
+// ⚠️ Restano DUE esiti negativi e non uno, perché sono due fatti diversi da
+// riferire: «forma diversa» vuol dire che il fornitore ha ignorato la richiesta;
+// «taglia diversa» vuol dire che l'ha capita e ha consegnato un'altra misura.
+// Chi legge i registri deve poterli separare senza rigenerare niente.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type EsitoMisura =
+  | { readonly stato: "esatta" }
+  | { readonly stato: "taglia-diversa"; readonly proporzione: EsitoProporzione }
+  | { readonly stato: "forma-diversa"; readonly proporzione: EsitoProporzione };
+
+/**
+ * I pixel chiesti, sì o no — e se no, per quale dei due motivi.
+ *
+ * ⚠️ L'ordine dei rami conta: la forma si guarda per PRIMA. Un'immagine con la
+ * forma sbagliata ha anche la taglia sbagliata, ma la cosa da dire è la prima.
+ */
+export const confrontaMisure = (
+  chiesta: Misura,
+  ricevuta: Misura,
+): EsitoMisura => {
+  const proporzione = confrontaProporzioni(chiesta, ricevuta);
+  if (!proporzione.ok) return { stato: "forma-diversa", proporzione };
+  if (chiesta.width === ricevuta.width && chiesta.height === ricevuta.height) {
+    return { stato: "esatta" };
+  }
+  return { stato: "taglia-diversa", proporzione };
+};
+
 /**
  * Il messaggio per chi ha premuto il pulsante: che cosa è arrivato, che cosa
  * aveva chiesto, e che può riprovare.
@@ -97,6 +144,22 @@ export const spiegaProporzioneSbagliata = (
   `che non ha le proporzioni che hai chiesto (${chiesta.label ?? "quelle scelte"}, ` +
   `${chiesta.width}×${chiesta.height}). Non te la consegniamo ritagliata né ` +
   `stirata: puoi riprovare.`;
+
+/**
+ * Stesso mestiere, per la misura giusta di forma e sbagliata di taglia.
+ *
+ * ⚠️ Non dice «proporzione sbagliata», perché la proporzione è giusta: dirlo
+ * manderebbe a cercare un difetto che non c'è. Dice i due numeri, che sono la
+ * cosa che si vede.
+ */
+export const spiegaTagliaSbagliata = (
+  chiesta: Misura & { readonly label?: string },
+  ricevuta: Misura,
+): string =>
+  `Il servizio ha restituito un'immagine ${ricevuta.width}×${ricevuta.height} ` +
+  `invece dei ${chiesta.width}×${chiesta.height} che hai chiesto ` +
+  `(${chiesta.label ?? "la misura scelta"}). La forma è quella giusta, la ` +
+  `misura no: non te la consegniamo ingrandita né rimpicciolita, puoi riprovare.`;
 
 /** Stesso mestiere, per il caso in cui il file non si sia potuto misurare. */
 export const spiegaProporzioneNonMisurabile = (
