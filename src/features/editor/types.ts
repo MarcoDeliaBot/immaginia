@@ -589,7 +589,28 @@ export interface Editor {
   onCopy: () => void;
   onPaste: () => void;
   changeImageFilter: (value: string) => void;
-  addImage: (value: string) => void;
+  /**
+   * Mette un'immagine sul foglio. ⚠️ **TORNA UNA PROMESSA, E ASPETTARLA CONTA**
+   * (voce 95): `fabric.Image.fromURL` carica dalla rete, quindi la funzione
+   * RIENTRA PRIMA che l'immagine esista sul canvas. Chi dichiarava «fatto»
+   * subito dichiarava il falso — l'attesa spariva mentre il foglio era ancora
+   * vuoto — e un caricamento **fallito** non lo diceva nessuno: `fromURL`
+   * richiama comunque il suo callback, con un'immagine senza `width`.
+   *
+   * `true` = l'immagine è davvero entrata. `false` = non è entrata, e i motivi
+   * sono due: il caricamento è fallito, **oppure non c'è un foglio**.
+   *
+   * ⚠️ IL SECONDO NON È PEDANTERIA (voce 95, trovato da Codex). Qui c'era
+   * `scaleToWidth(workspace?.width || 0)`: senza foglio l'immagine veniva
+   * scalata a **zero per zero** — e `center()` si arrende a sua volta, quindi
+   * finiva pure fuori posto. Il risultato era un oggetto invisibile sul canvas
+   * dichiarato come inserito: per l'AI, una richiesta pagata per niente e un
+   * «fatto» che non era vero. Senza foglio adesso non entra e lo dice.
+   *
+   * Non rifiuta mai: i dieci chiamanti che non la aspettano non devono
+   * produrre rifiuti non gestiti.
+   */
+  addImage: (value: string) => Promise<boolean>;
   /** Livelli Magici: sostituisce l'immagine indicata (o quella attiva) con
    *  Sfondo + Soggetto. `target` va passato dal chiamante e catturato PRIMA
    *  dell'elaborazione asincrona, così la selezione può cambiare senza danni. */

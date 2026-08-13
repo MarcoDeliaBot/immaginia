@@ -28,6 +28,12 @@ import { isTextType } from "@/features/editor/utils";
 import { removeBackground } from "@/lib/remove-bg";
 import { eSfondoPagina } from "@/features/editor/utils/page-background";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
+import {
+  avviaElaborazione,
+  corsaConImmagine,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
@@ -266,6 +272,14 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
     setOpenPopover((v) => (v === kind ? null : kind));
   };
 
+  // ⚠️ QUESTA È LA SECONDA PORTA DI «RIMUOVI SFONDO», ED ERA MUTA (voce 95).
+  // Il pannello — `remove-bg-sidebar.tsx` — è cablato dal 5/8, e il commento
+  // che ci sta sopra dice che `avviaElaborazione` è «la difesa vera contro il
+  // doppio clic, perché questo strumento parte ANCHE dalla barra flottante».
+  // Solo che la barra flottante non la chiamava: partiva di qui senza toccare
+  // la fila, quindi la difesa descritta là non esisteva su questa strada, e
+  // l'errore era di nuovo un avviso che scivola via. Stesso lavoro, stessa
+  // foto, due comportamenti diversi a seconda del pulsante premuto.
   const onRemoveBg = async () => {
     if (bgLoading) return;
     // @ts-expect-error — stessa estrazione usata in remove-bg-sidebar.tsx
@@ -275,14 +289,64 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
     const imageSrc = originalEl?.currentSrc;
     if (!imageSrc) return;
     setBgLoading(true);
+    // Stesso identico giro del pannello, e ora **la stessa riga**: il
+    // completamento aspetta l'inserimento vero, e l'errore sale sull'immagine
+    // col «Riprova» invece di scivolare via in un angolo dello schermo.
+    await corsaConImmagine({
+      canvas: editor?.canvas,
+      ancora: selectedObject,
+      messaggio: "elab.sfondo",
+      lavora: () => removeBackground(imageSrc, originalEl),
+      inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
+      testoErrore: (err) => {
+        console.error("[rimuovi-sfondo]", err);
+        return t("removeBg.error") + aiErrorDetail(err);
+      },
+      riprova: () => void onRemoveBg(),
+    });
+    setBgLoading(false);
+  };
+
+  // ── ADATTA IL RIQUADRO: LENTA, E FINORA SENZA RETE (voce 95) ──
+  // `adattaRiquadroAncheDalServer` può passare dal server quando il browser non
+  // riesce a leggere i pixel, quindi è un'attesa vera. Stava scritta dentro
+  // l'`onClick` **senza un solo `try`**: una rete caduta a metà non diventava un
+  // messaggio, diventava una promessa non gestita in console e un pulsante che
+  // sembrava non aver fatto niente.
+  //
+  // Gli esiti restano tre e distinti — è la regola del 29/7, «ogni esito dice
+  // qualcosa»: il guadagno e il «non serviva» restano avvisi, perché non sono
+  // guasti; solo il fallimento vero sale sull'immagine, dove c'è il «Riprova».
+  const onFitBox = async () => {
+    const c = editor?.canvas;
+    if (!c) return;
+    const oggetto = c.getActiveObject() ?? undefined;
+    if (!avviaElaborazione(c, oggetto, "elab.generico")) return;
     try {
-      const result = await removeBackground(imageSrc, originalEl);
-      editor?.addImage(result);
+      const { adattaRiquadroAncheDalServer } = await import(
+        "@/features/editor/utils/fit-image-box"
+      );
+      const esito = await adattaRiquadroAncheDalServer(c, oggetto);
+      if (esito.ok) {
+        // `object:modified` e' la strada che usa tutto il resto dell'editor:
+        // salva E tiene allineata la cronologia, cosi' Annulla rimette
+        // l'immagine intera.
+        c.fire("object:modified", {});
+        fineElaborazione(c);
+        toast.success(t("props.fitBox.done", { n: String(esito.guadagno ?? 0) }));
+      } else if (esito.motivo === "non-leggibile") {
+        erroreElaborazione(c, t("images.uploadFailed"), () => {
+          void onFitBox();
+        });
+      } else {
+        fineElaborazione(c);
+        toast.message(t("props.fitBox.none"));
+      }
     } catch (err) {
-      console.error("[rimuovi-sfondo]", err);
-      toast.error(t("removeBg.error") + aiErrorDetail(err));
-    } finally {
-      setBgLoading(false);
+      console.error("[adatta-riquadro]", err);
+      erroreElaborazione(c, t("images.uploadFailed"), () => {
+        void onFitBox();
+      });
     }
   };
 
@@ -343,30 +407,12 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               <Btn
                 testid="ft-fit-box"
                 label={t("props.fitBox")}
-                onClick={async () => {
-                  const c = editor?.canvas;
-                  if (!c) return;
-                  const { adattaRiquadroAncheDalServer } = await import(
-                    "@/features/editor/utils/fit-image-box"
-                  );
-                  const esito = await adattaRiquadroAncheDalServer(c, c.getActiveObject() ?? undefined);
-                  // OGNI ESITO DICE QUALCOSA (29/7). La prima versione taceva
-                  // quando non c'era niente da stringere: Marco ha cliccato e
-                  // non e' successo nulla, e un pulsante che tace e' un pulsante
-                  // rotto — chi lo preme non puo' distinguere «non serviva» da
-                  // «non funziona».
-                  if (esito.ok) {
-                    // `object:modified` e' la strada che usa tutto il resto
-                    // dell'editor: salva E tiene allineata la cronologia, cosi'
-                    // Annulla rimette l'immagine intera.
-                    c.fire("object:modified", {});
-                    toast.success(t("props.fitBox.done", { n: String(esito.guadagno ?? 0) }));
-                  } else if (esito.motivo === "non-leggibile") {
-                    toast.error(t("images.uploadFailed"));
-                  } else {
-                    toast.message(t("props.fitBox.none"));
-                  }
-                }}
+                // OGNI ESITO DICE QUALCOSA (29/7). La prima versione taceva
+                // quando non c'era niente da stringere: Marco ha cliccato e non
+                // e' successo nulla, e un pulsante che tace e' un pulsante rotto
+                // — chi lo preme non puo' distinguere «non serviva» da «non
+                // funziona». Il corpo sta in `onFitBox`, con i tre stati.
+                onClick={() => void onFitBox()}
               >
                 <Shrink className="size-3.5" />
               </Btn>

@@ -32,6 +32,8 @@ import {
   sanitizeSpec,
 } from "@/features/editor/utils/magic-design";
 import { buildDeck, fontForStyle, sanitizeDeck } from "@/features/editor/utils/deck";
+import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
+import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { useBrandKit } from "@/features/brand/api/use-brand-kit";
 import {
   brandDeckApplicabile,
@@ -279,22 +281,49 @@ export const AiSidebar = ({
     return true;
   };
 
+  // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──
+  // Marco l'ha nominata per nome fra le operazioni che devono avere i tre stati.
+  // Qui c'è però una differenza vera dalle altre, e va detta: l'immagine **non
+  // esiste ancora**, quindi l'oggetto su cui posare l'attesa non può essere il
+  // risultato. L'ancora è il FOGLIO (`getWorkspace()`, il rettangolo `clip`):
+  // è il posto dove l'immagine comparirà, ed è già sul canvas. Nessuna riga del
+  // meccanismo cambia — la voce dice «collegare, non riscrivere».
+  //
+  // ⚠️ E IL FOGLIO È OBBLIGATORIO, non un ornamento dell'attesa. `addImage`
+  // scala l'immagine su `foglio.width` e la centra sul foglio: senza, entrerebbe
+  // 0×0 e fuori posto — cioè una richiesta **pagata** per depositare un oggetto
+  // invisibile, per giunta dichiarato riuscito. Perciò senza foglio, o senza
+  // canvas, non parte NESSUNA richiesta: `corsaConImmagine` esce prima di
+  // chiamare `lavora()`.
+  //
+  // ⚠️ Una SELEZIONE invece non serve, ed è la distinzione che conta: la
+  // generazione non lavora su un oggetto scelto, e pretenderla la spegnerebbe
+  // nel caso normale — foglio aperto e niente selezionato, che è come si genera
+  // un'immagine quasi sempre.
+  const lanciaGenerazione = async () => {
+    const esito = await corsaConImmagine({
+      canvas: editor?.canvas,
+      ancora: editor?.getWorkspace(),
+      messaggio: "elab.generico",
+      lavora: async () => {
+        const res = (await generate.mutateAsync({ prompt: imgPrompt })) as any;
+        // Risposta arrivata ma vuota: è un fallimento, e porta con sé il motivo.
+        if (!res?.data) throw new Error(res?.error ? String(res.error) : "");
+        return res.data as string;
+      },
+      inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
+      testoErrore: (err) => t("ai.error") + aiErrorDetail(err),
+      riprova: () => void lanciaGenerazione(),
+    });
+    // Non è partito niente, e va detto: un pulsante che tace è un pulsante
+    // rotto — chi lo preme non distingue «manca il foglio» da «non funziona».
+    if (esito === "senza-ancora") toast.error(t("toast.errorRetry"));
+  };
+
   const onGenerate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!guard()) return;
-    generate.mutate(
-      { prompt: imgPrompt },
-      {
-        onSuccess: (res: any) => {
-          if (res?.data) editor?.addImage(res.data);
-          else
-            toast.error(
-              res?.error ? `${t("ai.error")} — ${res.error}` : t("ai.error"),
-            );
-        },
-        onError: () => toast.error(t("ai.error")),
-      },
-    );
+    void lanciaGenerazione();
   };
 
   const onWrite = (e: React.FormEvent) => {
