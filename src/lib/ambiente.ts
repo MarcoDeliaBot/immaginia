@@ -313,6 +313,47 @@ export const AMBIENTE: VoceAmbiente[] = [
   // c'e' un valore, vince quello. L'ordine sta in `lib/server/misura-store.ts`.
   { nome: "NEXT_PUBLIC_GA_ID", classe: "funzione", area: "annunci", senza: "Google Analytics usa la proprieta' predefinita di Immaginia, o quella scelta in /admin", schema: testo },
 
+  // ── Calendario del Planner ──────────────────────────────────────────────
+  // Le tre `GOOGLE_CALENDAR_*` vanno insieme: `plannerGoogleConfig` torna
+  // `null` se ne manca una sola, quindi mezzo collegamento non esiste.
+  {
+    nome: "GOOGLE_CALENDAR_CLIENT_ID",
+    classe: "funzione",
+    area: "calendario del Planner",
+    senza: "le fonti calendario Google non si collegano: il consenso non parte nemmeno",
+    schema: testo,
+  },
+  {
+    nome: "GOOGLE_CALENDAR_CLIENT_SECRET",
+    classe: "funzione",
+    area: "calendario del Planner",
+    senza: "le fonti calendario Google non si collegano: senza il segreto lo scambio del codice non si puo' nemmeno tentare",
+    schema: testo,
+  },
+  {
+    // ⚠️ `url` e non `testo`: `plannerGoogleConfig` la passa a `new URL()` e
+    // pretende https (http solo su localhost), senza credenziali e senza
+    // frammento. Un indirizzo storto qui spegne il collegamento in silenzio.
+    nome: "GOOGLE_CALENDAR_REDIRECT_URI",
+    classe: "funzione",
+    area: "calendario del Planner",
+    senza: "le fonti calendario Google non si collegano: Google non sa dove riportare chi ha dato il consenso",
+    schema: url,
+  },
+  {
+    // ⚠️ AREA A PARTE, e non e' pignoleria: senza questa chiave il calendario
+    // continua a funzionare — `planner-calendar-security.ts` ripiega su
+    // `AUTH_SECRET`, che e' obbligatoria — quindi metterla accanto alle tre di
+    // sopra farebbe dire alla diagnostica «calendario spento» mentre e' acceso.
+    // Il minimo di 32 caratteri e' quello che pretende quel modulo: sotto,
+    // solleva `secret-not-configured` invece di cifrare con poco.
+    nome: "PLANNER_CALENDAR_ENCRYPTION_KEY",
+    classe: "funzione",
+    area: "cifratura del calendario",
+    senza: "i segreti del calendario si cifrano con `AUTH_SECRET`: funziona, ma le due chiavi non si possono piu' ruotare separatamente",
+    schema: z.string().trim().min(32),
+  },
+
   // ── Nomi storici ────────────────────────────────────────────────────────
   // ⚠️ Sono i nomi di NextAuth v4. Il codice li legge ancora COME RIPIEGO in
   // cinque punti. Non si aggiungono a un ambiente nuovo: stanno qui perché
