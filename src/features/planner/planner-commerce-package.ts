@@ -57,10 +57,7 @@ export interface PlannerCommerceListingRenderRequest {
 
 export type PlannerCommerceListingRenderer = (
   request: PlannerCommerceListingRenderRequest,
-// L'ultimo anello: chi rende le anteprime promette immagini, e ogni
-// implementazione le costruisce con `new`/`from`. Dichiararlo chiude la
-// catena senza un solo cast.
-) => Promise<Uint8Array<ArrayBuffer>[]>;
+) => Promise<Uint8Array[]>;
 
 export interface PlannerCommercePackageDependencies {
   renderListingImages?: PlannerCommerceListingRenderer;
@@ -74,11 +71,7 @@ const safeName = (value: string) => value
   .replace(/\s+/g, "-")
   .slice(0, 48) || "planner";
 
-// ⚠️ Qui il tipo largo stava sul PARAMETRO: `crypto.subtle.digest` vuole un
-// `BufferSource` su `ArrayBuffer`, e chi chiama passa sempre il risultato di
-// `Uint8Array.from(...)`, che un `ArrayBuffer` normale ce l'ha. Si stringe
-// la richiesta a quello che i chiamanti già danno.
-const sha256 = async (bytes: Uint8Array<ArrayBuffer>) => {
+const sha256 = async (bytes: Uint8Array) => {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 };
@@ -115,10 +108,7 @@ const renderListingImagesInBrowser: PlannerCommerceListingRenderer = async ({
   const { openPdfDocument, pdfPageToDataUrl } = await import("@/lib/pdf-import");
   const document = await openPdfDocument(pdfBuffer);
   try {
-    // ⚠️ Anche qui l'annotazione era più larga della verità: `dataUrlBytes`
-    // costruisce con `Uint8Array.from(...)`, che alloca un `ArrayBuffer`
-    // normale. Dichiararlo è ciò che permette a `sha256` di pretenderlo.
-    const images: Uint8Array<ArrayBuffer>[] = [];
+    const images: Uint8Array[] = [];
     for (const pageNumber of pageNumbers) {
       images.push(dataUrlBytes(await pdfPageToDataUrl(document, pageNumber, maxDimension)));
     }
@@ -130,7 +120,7 @@ const renderListingImagesInBrowser: PlannerCommerceListingRenderer = async ({
 
 export async function buildPlannerCommerceManifest(
   spec: PlannerSpec,
-  assets: Array<Omit<PlannerCommerceAsset, "sha256"> & { data: Uint8Array<ArrayBuffer> }>,
+  assets: Array<Omit<PlannerCommerceAsset, "sha256"> & { data: Uint8Array }>,
   now = new Date(),
 ): Promise<PlannerCommerceManifestV1> {
   const normalized = normalizePlannerSpec(spec);

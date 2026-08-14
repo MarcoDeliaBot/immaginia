@@ -200,21 +200,10 @@ export const magicWandSelect = (
  * Lavora su una **copia**: la sorgente resta intatta, così l'operazione si può
  * annullare senza rileggere l'immagine dal disco.
  */
-// ── ⚠️ `<ArrayBuffer>` NON È DECORAZIONE (prerequisito, 14/8) ─────────────
-// Da TypeScript 5.7 `Uint8Array` è generico sul tipo di buffer e il suo
-// default è `ArrayBufferLike`, che comprende anche `SharedArrayBuffer`. Le
-// firme del DOM — `Blob`, `ImageData`, `crypto.subtle.digest` — vogliono un
-// `ArrayBuffer` vero, quindi il tipo di default non ci passa e `next build`
-// si ferma sul controllo dei tipi.
-// ⚠️ La correzione NON è un cast: è dire la verità. Questa funzione alloca
-// il suo buffer con `new`, quindi restituisce **sempre** un `ArrayBuffer`
-// normale — l'annotazione larga prometteva una genericità che il codice non
-// ha mai avuto. Nessuna copia in più, nessun `any`, nessun comportamento
-// cambiato: cambia solo cosa il tipo dichiara.
 export const eraseSelection = (
   data: Uint8ClampedArray,
   mask: Uint8Array,
-): Uint8ClampedArray<ArrayBuffer> => {
+): Uint8ClampedArray => {
   const out = new Uint8ClampedArray(data);
   for (let i = 0; i < mask.length; i++) {
     if (mask[i] === 255) out[i * 4 + 3] = 0;
@@ -229,12 +218,10 @@ export const eraseSelection = (
  * bacchetta e che senza questa funzione richiederebbe due clic e un'inversione
  * mentale.
  */
-// Stessa ragione della gemella qui sopra: `new Uint8ClampedArray(...)`
-// alloca un `ArrayBuffer` normale, e `ImageData` vuole esattamente quello.
 export const keepSelection = (
   data: Uint8ClampedArray,
   mask: Uint8Array,
-): Uint8ClampedArray<ArrayBuffer> => {
+): Uint8ClampedArray => {
   const out = new Uint8ClampedArray(data);
   for (let i = 0; i < mask.length; i++) {
     if (mask[i] !== 255) out[i * 4 + 3] = 0;
