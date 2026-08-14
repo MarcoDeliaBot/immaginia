@@ -95,6 +95,25 @@ export const eConflitto = (errore: unknown): errore is ConflittoDiSalvataggio =>
   errore instanceof ConflittoDiSalvataggio;
 
 /**
+ * Il salvataggio interrotto da NOI, non fallito.
+ *
+ * ⚠️ LA DIFFERENZA NON È UN DETTAGLIO (voce 108). Quando qualcuno sceglie
+ * «esci senza salvare» la richiesta in volo viene abortita: `fetch` solleva un
+ * `AbortError`. Trattarlo come un guasto vorrebbe dire mostrare «salvataggio
+ * fallito» a chi ha appena chiesto di NON salvare — un allarme su un'azione
+ * riuscita.
+ *
+ * Si guarda il `name`, non il messaggio: il messaggio cambia da browser a
+ * browser ed è tradotto, il nome no. `DOMException` non esiste su ogni
+ * ambiente (i test unitari girano in Node senza DOM), quindi il controllo è
+ * strutturale invece che `instanceof`.
+ */
+export const eAnnullato = (errore: unknown): boolean =>
+  typeof errore === "object" &&
+  errore !== null &&
+  (errore as { name?: unknown }).name === "AbortError";
+
+/**
  * La riga che descrive un conflitto per chi lo leggerà dopo.
  *
  * ⚠️ IL NUMERO CHE CONTA È IL RITARDO, non il fatto.

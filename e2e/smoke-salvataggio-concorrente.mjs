@@ -18,8 +18,33 @@
 // Una verifica che passa per il motivo sbagliato e' peggio di una che manca.
 // Qui il 409 porta un valore che il client non puo' avere: se lo rimanda, l'ha
 // letto dalla risposta del conflitto e non da altrove.
+//
+// ── ⚠️ SPOSTATA DA /demo A UN PROGETTO FINTO (voce 108, 13/8) ───────────────
+// Girava sulla demo, che era l'unica superficie dell'editor apribile senza
+// account. Ma la demo NON ha un progetto: ogni suo salvataggio finiva su
+// `/api/projects/demo`, che senza account risponde 401 — una richiesta che non
+// poteva riuscire, spedita ogni mezzo secondo di disegno, e un «salvataggio
+// fallito» in faccia a chi stava provando il prodotto. Dalla voce 108 la demo
+// non chiede piu' di salvare, quindi questa prova non aveva piu' un
+// salvataggio da guardare.
+// Adesso apre un progetto VERO con `GET` finto — la stessa strada di
+// `test-mcp-bridge.mjs` — e misura la rotta che usano i clienti invece di una
+// scorciatoia. La prova non e' cambiata: sono cambiate le pareti attorno.
 import { chromium } from "playwright";
 import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+
+const PROGETTO = {
+  id: "conflitto-e2e",
+  name: "Conflitto",
+  json: "",
+  width: 1080,
+  height: 1080,
+  userId: "e2e",
+  isTemplate: null,
+  thumbnailUrl: null,
+  createdAt: "2026-08-13T00:00:00.000Z",
+  updatedAt: "2026-08-13T00:00:00.000Z",
+};
 
 const b = await chromium.launch(launchOptions);
 const p = await b.newPage();
@@ -36,7 +61,13 @@ let conflittiServiti = 0;
 try {
   await p.route("**/api/projects/**", async (route) => {
     const req = route.request();
-    if (req.method() !== "PATCH") return route.continue();
+    if (req.method() !== "PATCH") {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ data: PROGETTO }),
+      });
+    }
     let corpo = {};
     try { corpo = JSON.parse(req.postData() || "{}"); } catch {}
     const indice = patch.length;
@@ -57,11 +88,11 @@ try {
     return route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ data: { id: "demo", updatedAt: RIF_NORMALE } }),
+      body: JSON.stringify({ data: { id: PROGETTO.id, updatedAt: RIF_NORMALE } }),
     });
   });
 
-  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/editor/${PROGETTO.id}`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForFunction(() => !!window.__ed, { timeout: 45000 });
   await p.waitForTimeout(2500); // il debounce e' 500 ms: si lascia respirare
 

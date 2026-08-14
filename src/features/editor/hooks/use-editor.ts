@@ -53,6 +53,7 @@ import {
   createWorkspace,
   ensureWorkspace,
   normalizeProjectJson,
+  bustaProgetto,
   serializePages,
   isAutoPageName,
 } from "@/features/editor/utils/pages";
@@ -312,7 +313,67 @@ const buildEditor = ({
     logClientActivity("export.json");
   };
 
+  // ── LA COPIA DI SOCCORSO È IL PROGETTO INTERO (voce 108) ────────────────
+  //
+  // ⚠️ `saveJson` QUI SOPRA NON BASTAVA, e il motivo è che serializza
+  // `canvas`, che è **una pagina alla volta**: su un progetto di cinque
+  // pagine avrebbe salvato la quinta e buttato le altre quattro senza dirlo.
+  // Come esportazione va bene — chi sceglie «Esporta → JSON» sta esportando
+  // il foglio che vede — ma come copia di sicurezza sarebbe stata la peggiore
+  // delle bugie: un file che sembra un salvataggio e ne contiene un quinto.
+  //
+  // ── E NON È UN SECONDO FORMATO ──
+  // Il file è **esattamente la busta che il server avrebbe ricevuto**: la
+  // stessa `serializePages` che usa `wrappedSaveCallback` a ogni
+  // salvataggio automatico. Non c'è un secondo posto dove mettere i progetti
+  // e non c'è niente di nuovo da imparare a leggere: `loadJson` qui sotto
+  // riconosce quella busta, quindi il file torna dentro dalla porta di
+  // sempre — «File → Apri».
+  const esportaProgetto = (filename?: string) => {
+    const jsonAttiva = JSON.stringify(canvas.toJSON(JSON_KEYS));
+    const pagine = pagesRef.current.map((p) =>
+      p.id === activePageIdRef.current ? { ...p, json: jsonAttiva } : p,
+    );
+    const busta = serializePages(pagine, activePageIdRef.current);
+    downloadFile(
+      `data:text/json;charset=utf-8,${encodeURIComponent(busta)}`,
+      "json",
+      filename,
+    );
+  };
+
   const loadJson = (json: string) => {
+    // ── UNA BUSTA DI PROGETTO NON È UN FOGLIO (voce 108) ──────────────────
+    // `{v:2, pages:[…]}` è il formato in cui il progetto vive nel database, ed
+    // è quello che produce la copia di soccorso. Dandolo a Fabric così com'è
+    // si otterrebbe un foglio vuoto senza un solo errore — cioè il modo
+    // peggiore di perdere un lavoro: in silenzio, mentre lo si sta
+    // recuperando. Qui si riconosce e si rimettono TUTTE le pagine.
+    const busta = bustaProgetto(json);
+    if (busta) {
+      pagesRef.current = busta.pages;
+      activePageIdRef.current = busta.activePageId;
+      // Lo storico per-pagina della sessione precedente non descrive più
+      // niente: le pagine sono altre. Tenerlo vorrebbe dire poter «annullare»
+      // dentro un documento che non esiste più.
+      pageHistoryCacheRef.current.clear();
+      firePagesChanged();
+      const attiva =
+        busta.pages.find((p) => p.id === busta.activePageId) ?? busta.pages[0];
+      // Una pagina vuota non ha un JSON da caricare: si lascia il foglio
+      // pulito e si salva, così la busta nuova arriva comunque al server.
+      if (!attiva?.json?.trim()) {
+        canvas.getObjects().forEach((o) => canvas.remove(o));
+        ensureWorkspace(canvas);
+        ensureCanvasObjectIds(canvas);
+        canvas.renderAll();
+        save();
+        autoZoom();
+        return;
+      }
+      return loadJson(attiva.json);
+    }
+
     // Indirizzi del bucket -> nostri (vedi lib/storage/indirizzo-interno.ts).
     // ⚠️ E via i tracciati dei testi PRIMA di dare i dati a Fabric: rientrano
     // come oggetti nudi e fanno fallire il caricamento — un progetto con un
@@ -1336,8 +1397,19 @@ const buildEditor = ({
     // di pagine. Nessuna nuova colonna DB: pagesRef viene serializzato nello
     // stesso campo `json` di sempre (vedi wrappedSaveCallback in
     // use-editor.ts).
+    // ── ⚠️ `save` ERA DICHIARATO NEL TIPO E NON C'ERA (voce 108, misurato) ──
+    // `types.ts` lo promette dal primo giorno (`save: (skip?: boolean) => void`)
+    // ma l'oggetto non lo conteneva: `tsc` non se n'e' accorto perche' questo
+    // oggetto e' composto anche da `...createXTools(…)`, e uno spread toglie a
+    // TypeScript la possibilita' di contare le chiavi. Fuori di qui nessuno lo
+    // chiamava, quindi la bugia non e' mai costata niente — fino a «Riprova»,
+    // che con l'optional chaining ha semplicemente **non fatto niente**, in
+    // silenzio, e il browser l'ha detto al primo giro.
+    // Qui il tipo torna vero: e' la stessa `save` che usano gli strumenti.
+    save,
     getPages: () => pagesRef.current,
     getActivePageId: () => activePageIdRef.current,
+    esportaProgetto,
     switchPage,
     addPage: () => {
       if (pagesRef.current.length >= MAX_PAGES) return false;

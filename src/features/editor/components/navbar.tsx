@@ -16,6 +16,7 @@ import {
   Image as ImageIcon,
   FileText,
   Globe,
+  Home,
   Link2,
   Layers3,
   Loader,
@@ -43,6 +44,7 @@ import {
 } from "@/features/projects/api/use-publish-design";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import type { Uscita } from "@/features/editor/hooks/use-uscita-sicura";
 import { Logo } from "@/features/editor/components/logo";
 import { PresenterMode } from "@/features/editor/components/presenter-mode";
 
@@ -84,7 +86,30 @@ interface NavbarProps {
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
   defaultName?: string;
-  onRename?: (name: string) => void;
+  /**
+   * Invio o uscita dal campo. Torna il titolo VALIDO da rimettere nella
+   * casella: chi cancella tutto non deve restare con un campo vuoto mentre il
+   * server e la copia di soccorso hanno ancora il nome di prima.
+   */
+  onRename?: (name: string) => string | void;
+  /**
+   * Il titolo mentre lo si scrive (voce 108, P1-4). Serve a far diventare il
+   * progetto sporco al primo carattere: prima il nome partiva solo uscendo dal
+   * campo, e chi scriveva un titolo e premeva Home nello stesso momento se ne
+   * andava con il nome vecchio senza che nessuno lo avvisasse.
+   */
+  onRenameDraft?: (name: string) => void;
+  /**
+   * L'uscita sicura (voce 108). La barra non naviga da sé: chiede, e chi
+   * risponde è l'editor, che è l'unico a sapere se c'è un salvataggio in volo.
+   *
+   * ⚠️ CI PASSANO **TUTTE** LE USCITE, non solo «Home» e il logo. Alla prima
+   * stesura ne erano rimaste fuori tre — la registrazione dalla demo, il
+   * progetto nuovo e la pagina di collaborazione — e una porta non protegge
+   * niente se accanto ce ne sono altre tre aperte. Un `router.push` scritto
+   * a mano in questo file è, da oggi, un difetto.
+   */
+  onEsci: (destinazione: Uscita) => void;
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -194,6 +219,8 @@ export const Navbar = ({
   onChangeActiveTool,
   defaultName,
   onRename,
+  onRenameDraft,
+  onEsci,
 }: NavbarProps) => {
   const { t } = useI18n();
   const router = useRouter();
@@ -256,28 +283,36 @@ export const Navbar = ({
   const [newDesignOpen, setNewDesignOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const onNewProject = () => setNewDesignOpen(true);
+  // ── ANCHE «CREA NUOVO» È UN'USCITA (revisione della voce 108) ────────────
+  // Porta via da questo progetto tanto quanto il comando Home: da qui in poi
+  // il lavoro aperto è su un'altra pagina. Quindi passa dallo stesso cancello.
+  //
+  // ⚠️ E IL PROGETTO NUOVO SI CREA **DOPO**, non prima. Creandolo subito, un
+  // salvataggio fallito lascerebbe l'utente qui — giustamente — e sul server
+  // un progetto vuoto nato per un'uscita mai avvenuta. Il cancello riceve
+  // l'azione intera e la esegue solo quando il lavoro è al sicuro.
   const createWithSize = (width: number, height: number) => {
     if (id === "demo") {
-      router.push("/sign-up");
+      onEsci("/sign-up");
       return;
     }
-    createProject.mutate(
-      {
+    // ⚠️ `mutateAsync`, non `mutate`. Con `mutate` questa funzione finiva
+    // subito e l'uscita si dichiarava avvenuta mentre la creazione era ancora
+    // in volo: se poi falliva, l'utente restava qui **e il cancello restava
+    // chiuso per sempre** — niente più Home, niente più logo. La promessa
+    // lega la fine dell'uscita alla fine della creazione.
+    // L'avviso d'errore lo mostra già `useCreateProject`, che sa cosa è
+    // andato storto; qui si lascia solo passare il rifiuto.
+    onEsci(async () => {
+      const { data } = await createProject.mutateAsync({
         name: t("dash.untitled"),
         json: "",
         width,
         height,
-      },
-      {
-        onSuccess: ({ data }) => {
-          setNewDesignOpen(false);
-          router.push(`/editor/${data.id}`);
-        },
-        onError: () => {
-          toast.error(t("toast.projectCreateFailed"));
-        },
-      },
-    );
+      });
+      setNewDesignOpen(false);
+      router.push(`/editor/${data.id}`);
+    });
   };
 
   const data = useMutationState({
@@ -460,11 +495,39 @@ export const Navbar = ({
         onCreate={createWithSize}
       />
       <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
-      <Logo />
+      <Logo onNavigate={onEsci} />
+      {/* ── IL COMANDO HOME, VISIBILE (voce 108) ────────────────────────────
+          Prima l'unica porta era il logo, e un logo non è un comando: lo si
+          clicca se si sa già che fa quello. Qui c'è un'icona con la sua
+          parola, nella PRIMA riga della barra — quella che su telefono non
+          scorre, a differenza della fila degli strumenti sotto — quindi si
+          vede sullo schermo piccolo come su quello grande.
+          ⚠️ Sta nella barra, non sul foglio: non copre niente di quello che
+          l'utente sta disegnando, e non può finire sopra un elemento in alto
+          a sinistra del disegno. È il motivo per cui non è un pulsante
+          flottante. */}
+      <Hint label={t("editor.exit.homeHint")} side="bottom" sideOffset={10}>
+        <Button
+          size="sm"
+          variant="ghost"
+          data-testid="editor-home"
+          onClick={() => onEsci("/dashboard")}
+          className="shrink-0 gap-x-1.5 px-2 sm:px-3"
+        >
+          <Home className="size-4" />
+          {t("dash.home")}
+        </Button>
+      </Hint>
       <input
         value={name}
-        onChange={(e) => setName(e.target.value)}
-        onBlur={() => onRename?.(name)}
+        onChange={(e) => {
+          setName(e.target.value);
+          onRenameDraft?.(e.target.value);
+        }}
+        onBlur={() => {
+          const valido = onRename?.(name);
+          if (typeof valido === "string" && valido !== name) setName(valido);
+        }}
         onKeyDown={(e) => {
           if (e.key === "Enter") (e.target as HTMLInputElement).blur();
         }}
@@ -701,7 +764,8 @@ export const Navbar = ({
                 <>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
-                    onClick={() => router.push(`/collaboration/${id}`)}
+                    data-testid="navbar-collaboration"
+                    onClick={() => onEsci(`/collaboration/${id}`)}
                   >
                     <Users className="size-4 mr-2" /> {t("collab.manage")}
                   </DropdownMenuItem>

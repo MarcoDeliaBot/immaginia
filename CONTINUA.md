@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **13 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **14 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,70 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 14 agosto 2026 — la voce 108 esce dalla coda: dall'editor si esce da una porta sola
+
+Fino a ieri l'unica protezione dell'uscita era `beforeunload`, che il browser
+mostra soltanto su chiusura e ricarica. La navigazione **interna** — il logo,
+«Crea nuovo», la collaborazione, il tasto Indietro — usciva senza chiedere
+niente. Adesso ogni uscita passa dallo stesso cancello: pulito si esce subito,
+sporco si salva e si aspetta, e su un fallimento **non si naviga** — si sceglie
+fra Riprova, Scarica una copia ed Esci senza salvare, con conferma esplicita.
+La copia di soccorso è il progetto **intero**, nella stessa busta che riceve il
+server, e «File → Apri» la rilegge. In demo non parte **nessun** salvataggio
+per tutta la sessione.
+
+⚠️ **Non si mente sul dubbio.** Dopo quindici secondi senza risposta l'esito è
+«ambiguo», non «fallito»: «Riprova» sparisce, perché spedirebbe una seconda
+richiesta sopra una ancora viva, e il testo dice che non sappiamo se le
+modifiche siano salvate o perse. Per lo stesso motivo «esci senza salvare» non
+promette che andranno perse: `abort()` chiude la richiesta dal lato del
+browser, non dice cosa ha fatto il server.
+
+⚠️ **Quattro difetti trovati misurando, non leggendo.** (a) La sequenza del
+salvataggio si leggeva **dopo** gli `await` che preparano il carico. (b)
+`mutate(valori, {onSuccess})` non lega i callback a quella chiamata:
+`MutationObserver` ne tiene uno solo e la chiamata nuova stacca l'osservatore
+della precedente — bastava **rinominare** il progetto per rompere il
+salvataggio del disegno. (c) Il ritentativo dopo un 409 poteva prendersi un
+conflitto **prodotto da noi**: ora tutte le scritture passano da una fila
+unica. (d) **Preesistente e più largo della voce**: col cartello del sito di
+prova in cima, il guscio `h-[100dvh]` e la riga `absolute top-[104px]`
+finivano **sopra** i comandi, e su `/editor` del sito di prova logo, Importa,
+Annulla/Ripeti ed Esporta non si potevano cliccare — non solo Home. Chiuso
+mettendo la riga nel flusso, non alzando uno z-index.
+
+**Prove:** 119/119 in browser senza ritentativi, 28/28 sulle decisioni pure e 13/13 sul salvataggio concorrente. Controprova: rimettendo dentro il difetto
+(`passoDopoSalvataggio` che torna «esci») cadono le asserzioni che guardano
+l'indirizzo della pagina.
+
+⚠️ **Confine dichiarato, e non è piccolo:** la corsa in browser è girata su
+`next dev` in una copia isolata, **non su una build di produzione**. Il
+`node_modules` condiviso è in layout ibrido npm/pnpm e `next build` va in
+segmentation fault: finché non è riparato, la verifica sulla build vera resta
+da fare.
+
+Commit sorgente: `f3a43b16fd77661757127a44bedc044e907647a4` (ramo
+`claude/108-uscita`, base `9503c276`), trasferito qui in integrazione
+semantica dal main `86266fe6` — 12 file in parità verificata per impronta, 38
+fusi preservando `addImage: Promise<boolean>` e le guardie della voce 95, la
+copertura del feed della 38, gli smoke della 111 e della 57. ⚠️ **Dodici e non
+tredici**: `e2e/smoke-uscita-editor.mjs` è stato corretto qui in integrazione,
+perché armava l'osservatore della fase «salvataggio» **dopo** il clic — una
+corsa fra la sonda e un'interfaccia che quello stato lo attraversa in fretta.
+Difetto della prova, non del prodotto: nessuna riga di runtime è cambiata.
+
+⚠️ **E la corsa sull'integrazione non è mai arrivata a un verde pieno: 118 PASS
+e un controllo rosso, ambientale.** Quel controllo pretendeva che dopo l'uscita
+l'indirizzo restasse *fermo*, ma qui `/dashboard` rimanda all'accesso e
+`/dashboard → /sign-in` è un passaggio legittimo — che lo smoke **ammetteva
+già** nei tre blocchi del tasto Indietro. Era la quarta occorrenza dello stesso
+difetto di sonda, e l'avevo lasciata indietro correggendo le altre tre:
+l'invariante giusto è «una sola PATCH e nessun rientro nell'editor», non
+«destinazione ferma». Corretto **solo nel test**, nessuna riga di runtime.
+Non è stata fatta una terza corsa, per il limite di corse fissato in revisione:
+il `119/119` citato qui sopra resta quello del **worktree sorgente**, e
+l'integrazione **non ha ancora un verde E2E proprio**.
 
 ## 13 agosto 2026 (quinto blocco) — PhotoBook entra con audit e regola estetica
 

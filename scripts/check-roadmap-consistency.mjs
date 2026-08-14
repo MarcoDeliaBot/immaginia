@@ -4599,7 +4599,6 @@ const CODA_CANONICA = [
   { voce: 106, nome: "proporzioni native realmente generate", stato: "Proporzioni native realmente generate", pubblica: "Formati nativi verificati" },
   { voce: 131, nome: "conservazione immagini generate: errore visibile e riprova", stato: "Conservazione delle immagini generate: errore visibile, telemetria e riprova", pubblica: null },
   { voce: 107, nome: "prompt italiani ottimizzati", stato: "Prompt italiani ottimizzati prima della generazione", pubblica: null },
-  { voce: 108, nome: "Home esplicita nell editor", stato: "Home esplicita e uscita sicura dall editor", pubblica: null },
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
   { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
   // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
@@ -5044,6 +5043,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "Home esplicita e uscita sicura dall'editor (14/8)", frase: "Home esplicita e uscita sicura dall editor" },
   { nome: "clic e zoom sull'immagine generata (13/8)", frase: "Clic e zoom sull immagine generata" },
   { nome: "critica pubblica con notifica (13/8)", frase: "Chiedo una critica&raquo; sulla pagina pubblica" },
   { nome: "primo articolo con copertina pubblicato (13/8)", frase: "Il primo articolo con la copertina va pubblicato" },

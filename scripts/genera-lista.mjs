@@ -80,7 +80,7 @@ const PARZIALI = new Set([
   "4", "6", "9", "10", "25", "29", "32", "33", "35", "36", "37",
   "38", "40", "41", "42", "43", "44", "53", "57", "61", "64",
   "67", "68", "71", "78", "82", "89", "90", "91", "93", "94",
-  "95", "96", "97", "100", "101", "102", "108", "110", "112", "113", "115",
+  "95", "96", "97", "100", "101", "102", "110", "112", "113", "115",
   "117", "121", "122", "123", "125", "126", "127", "128",
   "106", "119", "120", "130", "132", "133", "134", "136",
 ]);
@@ -119,7 +119,6 @@ const PROSSIMI_ESPLICITI = new Map([
   ["105", "Nella demo lasciare libero tutto l'editing, ma intercettare Salva, Condividi ed Esporta: spiegare che serve registrarsi e non produrre alcun effetto anonimo."],
   ["106", "Fissare o sostituire il percorso di generazione che oggi restituisce 1024×1024; provare 1:1, 16:9, 9:16, 3:4 e 4:3 con file reali e chiudere solo quando tutti nascono nel rapporto richiesto."],
   ["107", "Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce."],
-  ["108", "Aggiungere Home visibile e uscita sicura: attendere il salvataggio; in caso di errore offrire Riprova, Scarica una copia o Esci senza salvare."],
   ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],
   ["110", "Costruire una raccolta fissa di scene e un confronto su geometria, materiali, luce, fedeltà e proporzioni, così ogni cambio di modello rende visibile un peggioramento."],
   ["112", "Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne."],

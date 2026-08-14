@@ -419,6 +419,17 @@ export interface SvgImportResult {
 }
 
 export interface Editor {
+  /**
+   * Rimanda al server il documento di ADESSO, passando dal salvataggio
+   * automatico di sempre. `skip: true` non crea un passo di Annulla: serve a
+   * chi ripete una scrittura (voce 108, «Riprova»), non a chi disegna.
+   *
+   * ⚠️ ESISTEVA IN `BuildEditorProps` E NON QUI, e il 13/8 e' costato un
+   * pulsante muto: `editorRef` era `any`, `?.save?.(true)` non e' un errore
+   * per nessuno, e «Riprova» non faceva niente in silenzio. Un metodo che
+   * serve fuori dal hook va scritto nel tipo che esce dal hook.
+   */
+  save: (skip?: boolean) => void;
   /** Command layer V1: allowlist validata, serializzabile e atomica. */
   executeCommand: (
     command: EditorCommand,
@@ -480,6 +491,13 @@ export interface Editor {
   cancelShapeCrop: () => void;
   removeShapeCrop: () => void;
   saveJson: (filename?: string) => void;
+  /**
+   * La copia di soccorso: TUTTE le pagine nella stessa busta che il server
+   * riceve a ogni salvataggio (voce 108). `saveJson` qui sopra esporta invece
+   * il solo foglio aperto, ed è giusto così — sono due cose diverse.
+   */
+  esportaProgetto: (filename?: string) => void;
+  /** Accetta sia un foglio (`canvas.toJSON`) sia una busta di progetto. */
   loadJson: (json: string) => void;
   // Griglia, guide, righelli (#55)
   getGrid: () => GridState;

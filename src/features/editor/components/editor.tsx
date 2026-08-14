@@ -2,13 +2,24 @@
 
 import { fabric } from "fabric";
 import debounce from "lodash.debounce";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 
 import {
   decidiSulConflitto,
+  eAnnullato,
   eConflitto,
   riferimentoInMillisecondi,
 } from "@/features/editor/utils/salvataggio-concorrente";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  decidiSuIndietro,
+  eSporcoInsieme,
+  esitoComplessivo,
+  passiIndietro,
+} from "@/features/editor/utils/uscita-sicura";
+import type { EsitoAttesa } from "@/features/editor/utils/uscita-sicura";
+import { useUscitaSicura } from "@/features/editor/hooks/use-uscita-sicura";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 
 import { ResponseType } from "@/features/projects/api/use-get-project";
@@ -16,6 +27,7 @@ import { useUpdateProject } from "@/features/projects/api/use-update-project";
 import { useBrandColors } from "@/features/brand/api/use-brand-colors";
 
 import { ActiveTool } from "@/features/editor/types";
+import type { Editor as EditorType } from "@/features/editor/types";
 import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
 import { useMcpCommandBridge } from "@/features/editor/hooks/use-mcp-command-bridge";
 import { Navbar } from "@/features/editor/components/navbar";
@@ -59,6 +71,31 @@ import { registraDizionarioExtra } from "@/lib/i18n/extra";
 // quindi quando un pannello si apre le sue parole ci sono già — nessun istante
 // con le chiavi grezze sullo schermo, che sarebbe il difetto peggiore.
 registraDizionarioExtra(enEditor);
+
+// ── LA FINESTRA DELL'USCITA ARRIVA DOPO (voce 108) ──────────────────────────
+// La vede solo chi se ne va con del lavoro non salvato. Tenerla nel pacchetto
+// iniziale vorrebbe dire farla scaricare a chiunque apra un progetto per
+// spostare un testo — e il tetto dell'editor non si alza per una finestra.
+const UscitaSicuraDialog = dynamic(
+  () =>
+    import("@/features/editor/components/uscita-sicura-dialog").then(
+      (m) => m.UscitaSicuraDialog,
+    ),
+  { ssr: false },
+);
+
+// ── ⚠️ E SI SCALDA ALLA PRIMA MODIFICA, NON AL PRIMO ERRORE ─────────────────
+// Il motivo più comune per cui un salvataggio fallisce è che la rete non c'è.
+// Se la finestra la chiedessimo in quel momento, il browser proverebbe a
+// scaricare il suo pezzo di codice **sulla stessa rete che è appena caduta**:
+// niente finestra, nessuna scelta, e la persona davanti a un comando Home che
+// sembra non fare niente. Sarebbe il difetto peggiore di tutti — quello che
+// compare solo quando serve.
+// Qui il pezzo si chiede appena il progetto diventa sporco, cioè finché la
+// rete c'è ancora. Chi apre l'editor e non tocca niente non lo scarica mai.
+const scaldaFinestraUscita = () => {
+  void import("@/features/editor/components/uscita-sicura-dialog");
+};
 
 interface EditorProps {
   initialData: ResponseType["data"];
@@ -106,7 +143,77 @@ const shrinkDataUrl = (src: string): Promise<string> =>
 
 export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   const { t } = useI18n();
-  const { mutate } = useUpdateProject(initialData.id);
+  // ── ⚠️ DUE CANALI, NON UNO (revisione severa del 14/8) ──────────────────
+  // Il disegno e il nome hanno **due istanze di mutazione separate**, e non e'
+  // prudenza generica: `MutationObserver` ne tiene una sola in volo per
+  // istanza — `mutate` fa `removeObserver` sulla precedente e sovrascrive i
+  // callback (`@tanstack/query-core@5.51.1`, righe 56-59 e 77-85). Con
+  // un'istanza sola, rinominare mentre il disegno era per strada **rompeva il
+  // salvataggio del disegno**: il suo esito non tornava piu' a nessuno.
+  // Le promesse di `mutateAsync` sono per-esecuzione e bastano a non perdere
+  // gli esiti; le due istanze servono al resto — stati indipendenti, e nessuna
+  // delle due che si porta via l'osservatore dell'altra.
+  const salvataggioDisegno = useUpdateProject(initialData.id);
+  const salvataggioNome = useUpdateProject(initialData.id);
+  // ── ⚠️ L'IDENTITA' DELLA MUTAZIONE NON DEVE PROPAGARSI (14/8, misurato) ──
+  // `useMutation` torna un OGGETTO NUOVO a ogni render. Mettendolo fra le
+  // dipendenze, `spedisciNome` cambiava identita' di continuo e con lui il
+  // debounce della rinomina, che veniva **ricreato a ogni battuta di tasto**:
+  // ogni carattere si portava dietro il proprio timer, il primo scadeva da
+  // solo e spediva «T» invece del titolo intero, e due rinomine serie
+  // finivano al server nell'ordine sbagliato. Misurato nello smoke del 14/8
+  // («il nome spedito e' quello digitato (T)»).
+  // Con il riferimento, la funzione e' stabile per costruzione e non dipende
+  // da come react-query decide di ricostruire i suoi oggetti.
+  const mutateNomeRef = useRef(salvataggioNome.mutateAsync);
+  mutateNomeRef.current = salvataggioNome.mutateAsync;
+  const mutateAsync = salvataggioDisegno.mutateAsync;
+  // Le richieste ancora per strada, per poterle davvero interrompere quando
+  // qualcuno sceglie «esci senza salvare» (voce 108, P1-3).
+  const inVoloRef = useRef<Set<AbortController>>(new Set());
+
+  // ── ⚠️ UNA CODA SOLA PER TUTTE LE SCRITTURE (P0, 14/8) ──────────────────
+  // Il disegno e il nome hanno due canali indipendenti — giusto, perché i
+  // loro esiti non si coprono a vicenda — ma NON possono scrivere insieme.
+  // Il motivo e' il controllo di concorrenza: il salvataggio del disegno
+  // manda `attesoUpdatedAt`, e ha UN SOLO ritentativo dopo un 409. Se fra il
+  // rifiuto e il ritentativo atterra una rinomina, `updatedAt` sul server si
+  // sposta di nuovo: il ritentativo prende un secondo 409 — definitivo — e il
+  // disegno risulta fallito per un conflitto **che ci siamo prodotti da
+  // soli**, senza che nessun altro utente abbia toccato niente.
+  //
+  // ⚠️ NON BASTAVA LEGGERE IL RIFERIMENTO PIU' FRESCO, e la prima correzione
+  // faceva solo quello: fra la lettura e l'arrivo della richiesta al server
+  // resta una finestra: piccola, ma reale, e su una rete lenta non cosi'
+  // piccola. Una finestra stretta non e' una finestra chiusa.
+  //
+  // Qui le richieste si mettono in fila: quella dopo parte quando la
+  // precedente ha finito. L'intero ciclo conflitto+ritentativo del disegno e'
+  // una sezione sola, quindi nessuna rinomina puo' infilarsi in mezzo — e il
+  // riferimento si legge DENTRO la fila, cioe' quando e' ancora vero.
+  // Costa la sovrapposizione fra le due scritture: e' un prezzo che si paga
+  // volentieri per non avere conflitti inventati.
+  // ── ⚠️ L'EPOCA DELL'ABBANDONO (P0, 14/8) ────────────────────────────────
+  // Abortire le richieste in volo non basta: un salvataggio **in coda dietro
+  // un altro** non ha ancora un `AbortController`, quindi non sta in
+  // `inVoloRef` e nessun `abort()` lo raggiunge. Chi sceglie «esci senza
+  // salvare» mentre una rinomina lenta occupa la fila se ne andrebbe, e mezzo
+  // secondo dopo partirebbe comunque la PATCH del disegno — dalla pagina che
+  // ha appena lasciato, con il lavoro che ha appena rifiutato di salvare.
+  // Ogni lavoro si porta dietro l'epoca in cui e' stato messo in fila: se
+  // quando tocca a lui l'epoca e' cambiata, non parte affatto.
+  const epocaRef = useRef(0);
+  const catenaRef = useRef<Promise<unknown>>(Promise.resolve());
+  const inCatena = useCallback(<T,>(lavoro: () => Promise<T>): Promise<T> => {
+    // `then(lavoro, lavoro)`: la fila prosegue anche se chi c'era prima ha
+    // fallito. Un errore non deve fermare le scritture successive per sempre.
+    const prossimo = catenaRef.current.then(lavoro, lavoro);
+    catenaRef.current = prossimo.then(
+      () => undefined,
+      () => undefined,
+    );
+    return prossimo;
+  }, []);
   // L'ultimo documento SANO che abbiamo visto: serve al confronto qui sotto.
   // Parte da quello caricato dal server, cioè da com'era il progetto prima che
   // questa sessione lo toccasse.
@@ -128,6 +235,19 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   // differenza si puo' attribuire con certezza: l'utente non ha ancora fatto
   // niente. Dopo, un'immagine in meno puo' essere una cancellazione voluta.
   const primoSalvataggio = useRef(true);
+  /**
+   * Il riferimento alla versione in mano NON torna mai indietro.
+   *
+   * ⚠️ Due risposte che si sorpassano — e con due canali succede — potrebbero
+   * farci scrivere addosso un `updatedAt` piu' vecchio di quello che abbiamo
+   * gia'. Il salvataggio dopo partirebbe con un riferimento superato e si
+   * prenderebbe un conflitto inventato da noi.
+   */
+  const aggiornaRiferimento = (nuovo: number | null) => {
+    if (nuovo === null) return;
+    const attuale = riferimentoNoto.current;
+    if (attuale === null || nuovo > attuale) riferimentoNoto.current = nuovo;
+  };
   // I colori del brand servono al controllo «Brand applicato»: senza kit quel
   // controllo NON viene prodotto, e a valle resta «Non verificato».
   const brandColors = useBrandColors();
@@ -140,7 +260,15 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
 
   // Dashboard V2: a ogni salvataggio va anche l'ANTEPRIMA (pagina 1) del
   // progetto. editorRef evita la closure stantia dentro il debounce.
-  const editorRef = useRef<any>(undefined);
+  //
+  // ── ⚠️ TIPIZZATO, NON `any` (13/8) ─────────────────────────────────────
+  // Era `useRef<any>`, e su `any` l'optional chaining diventa un tappeto:
+  // `editorRef.current?.save?.(true)` compilava, girava, e non faceva niente
+  // perche' `save` sull'oggetto non c'era. Nessun errore, nessun avviso,
+  // «Riprova» muto — trovato solo dal browser. Con il tipo vero, una chiamata
+  // a un metodo che non esiste e' un rosso di `tsc`: e' quello che deve fare
+  // un typecheck.
+  const editorRef = useRef<EditorType | undefined>(undefined);
 
   // ── Modifiche "sporche" a sequenza (21/7, segnalazione Marco) ───────────
   // Ogni modifica incrementa saveSeq; quando il server CONFERMA un
@@ -149,15 +277,102 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   // uscita: niente più "modifiche non salvate" a lavoro già salvato.
   const saveSeqRef = useRef(0);
   const savedSeqRef = useRef(0);
+  // ── LA RINOMINA È UNA SCRITTURA A SÉ (revisione severa del 14/8) ────────
+  // Ha le sue tre sequenze, separate da quelle del disegno, e per due motivi
+  // che non si sovrappongono:
+  //  · **correttezza** — le due scritture si sorpassano, quindi un unico
+  //    massimo dichiarerebbe salvato il disegno solo perché è tornato il nome;
+  //  · **completezza** — finché il nome è per strada il progetto è sporco, e
+  //    Home non deve uscire. Prima la rinomina non entrava affatto nel conto:
+  //    si poteva rinominare e uscire nello stesso secondo, e il nome restava
+  //    nel browser che si stava chiudendo.
+  const nomeSeqRef = useRef(0);
+  // Una rinomina per volta, e la piu' recente vince: vedi `spedisciNome`.
+  const nomeInVoloRef = useRef(false);
+  const nomeInCodaRef = useRef<{ nome: string; seq: number } | null>(null);
+  const nomeOkRef = useRef(0);
+  const nomeFallitoRef = useRef(0);
+  // ── LA TERZA SEQUENZA (voce 108) ────────────────────────────────────────
+  // Fin dove il salvataggio ha SMESSO di provarci: errore di rete, conflitto
+  // abbandonato, o guardia delle immagini che ha fermato la scrittura.
+  // ⚠️ Senza di lei «non ancora salvato» e «non si salverà» hanno lo stesso
+  // aspetto, e chi aspetta l'esito non può fare altro che contare fino a
+  // quindici secondi prima di dire qualcosa. Vedi `utils/uscita-sicura.ts`.
+  const falliteSeqRef = useRef(0);
+  const rinuncia = (seq: number) => {
+    falliteSeqRef.current = Math.max(falliteSeqRef.current, seq);
+  };
+  // Il nome con cui si scarica la copia di soccorso. Parte da quello aperto e
+  // segue le rinomine, che l'editor già intercetta qui sotto per il PATCH.
+  const nomeProgetto = useRef<string>(initialData.name ?? "");
+  // La finestra dell'uscita si chiede una volta sola, alla prima modifica.
+  const finestraScaldata = useRef(false);
+  // La voce in più messa in cronologia per intercettare il tasto Indietro, e
+  // il permesso che ci diamo quando siamo NOI a muoverla (P0-2).
+  const sentinellaRef = useRef(false);
+  const uscitaAutorizzataRef = useRef(false);
+
+  /**
+   * Da qui in poi c'è qualcosa da difendere.
+   *
+   * ── ⚠️ IDEMPOTENTE E CHIAMATA DA PIÙ PORTE (revisione live del 14/8) ──
+   * Stava dentro `queueSave`, cioè si armava solo quando cambiava il DISEGNO.
+   * Chi apriva un progetto e cambiava soltanto il titolo restava senza
+   * sentinella: il tasto Indietro non incontrava niente e il nome appena
+   * scritto se ne andava con la pagina. Adesso la chiamano tutte e due le
+   * scritture, e chiamarla due volte non fa niente — la voce in cronologia si
+   * mette una volta sola, o si finirebbe per impilarne una per carattere.
+   */
+  const armaProtezione = useCallback(() => {
+    if (!finestraScaldata.current) {
+      finestraScaldata.current = true;
+      scaldaFinestraUscita();
+    }
+    if (!sentinellaRef.current) {
+      sentinellaRef.current = true;
+      window.history.pushState(null, "", window.location.href);
+    }
+  }, []);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedSave = useCallback(
     debounce(
-      async (values: {
+      async (carico: {
         json: string,
         height: number,
         width: number,
+        /** La sequenza DI QUESTO contenuto: la attacca `queueSave`. */
+        seq: number,
       }) => {
+        // ── ⚠️ LA SEQUENZA VIAGGIA COL CONTENUTO, NON SI LEGGE QUI ─────────
+        // Prima veniva letta da `saveSeqRef` **dentro** questa funzione, dopo
+        // l'`await` del modulo di guardia. In mezzo a quell'attesa può
+        // arrivare un'altra modifica: il contatore avanza, e il salvataggio
+        // che sta partendo — che porta il documento di PRIMA — si prende il
+        // numero di quello DOPO. Quando il server conferma, l'editor segna
+        // come salvata anche la modifica che non ha mai spedito, si dichiara
+        // pulito, e l'uscita porta via del lavoro senza dire niente.
+        // Legata al carico, la sequenza descrive per costruzione il documento
+        // che sta partendo. La prova sta in `e2e/smoke-uscita-editor.mjs`
+        // («A in volo, B scritta dopo»).
+        const seq = carico.seq;
+        let values = {
+          json: carico.json,
+          height: carico.height,
+          width: carico.width,
+        };
+
+        // ── ⚠️ LA DEMO NON SCRIVE, E NON CI PROVA NEMMENO ──────────────────
+        // In /demo non esiste nessun progetto: il PATCH andava comunque a
+        // `/api/projects/demo`, che risponde 401 perché non c'è un account.
+        // Cioè a ogni mezzo secondo di disegno partiva una richiesta che non
+        // poteva riuscire, e chi provava il prodotto senza registrarsi si
+        // vedeva comparire «salvataggio fallito» — un allarme su un divieto.
+        // Il divieto di salvare, se c'è, si rispetta qui: non si chiede.
+        // Le sequenze restano indietro apposta, ed è la verità: in demo il
+        // lavoro NON è salvato. È da lì che l'uscita capisce di dover
+        // chiedere invece di far finta di salvare.
+        if (demo) return;
         // ── UN SALVATAGGIO NON PUÒ CANCELLARE UN'IMMAGINE (28/7) ─────────
         // Se il caricamento di un'immagine fallisce anche una volta sola,
         // Fabric serializza quell'oggetto con `src` vuoto e il riferimento si
@@ -208,50 +423,118 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         const nienteDaAnnullare = editorRef.current?.canUndo?.() === false;
         primoSalvataggio.current = false;
         if (!salvataggioSicuro(values.json, ultimoJsonBuono.current)) {
+          // Non si è scritto niente: per chi sta uscendo è un fallimento, e
+          // deve saperlo subito invece di guardare una clessidra.
+          rinuncia(seq);
           const { toast } = await import("sonner");
           toast.error(t("editor.saveGuardImages"));
           return;
         }
         ultimoJsonBuono.current = values.json;
 
-        const seq = saveSeqRef.current; // copre tutte le modifiche fin qui
         const thumbnailUrl = await editorRef.current
           ?.getThumbnail?.()
           .catch(() => "");
-        const spedisci = (riferimento: number | null, giaRiprovato: boolean) =>
-          mutate(
-            {
+        // ── ⚠️ PROMESSE, NON CALLBACK PER-CHIAMATA (14/8, misurato) ───────
+        // `mutate(valori, { onSuccess })` sembra legare quei callback a QUELLA
+        // chiamata. Non è così: `MutationObserver` ne tiene UNO SOLO
+        // (`#mutateOptions`, sovrascritto a ogni `mutate`) e, peggio, la
+        // chiamata nuova fa `removeObserver` su quella in volo. Letto nel
+        // sorgente di `@tanstack/query-core@5.51.1`, righe 56-59 e 77-85.
+        // Conseguenza concreta: bastava rinominare il progetto mentre un
+        // salvataggio era per strada perché il suo `onSuccess` **non venisse
+        // mai chiamato**. `savedSeq` restava indietro per sempre, l'editor si
+        // credeva sporco a vita, e premendo Home si aspettavano quindici
+        // secondi per poi vedersi offrire «riprova / scarica / esci» su un
+        // salvataggio che era andato benissimo.
+        // La promessa di `mutateAsync` è invece di quella singola esecuzione:
+        // nessuno può togliergliela.
+        const epocaRitentativo = epocaRef.current;
+        const spedisci = async (
+          riferimento: number | null,
+          giaRiprovato: boolean,
+        ): Promise<void> => {
+          const controllore = new AbortController();
+          inVoloRef.current.add(controllore);
+          try {
+            const risposta = await mutateAsync({
               ...values,
               ...(thumbnailUrl ? { thumbnailUrl } : {}),
               ...(riferimento !== null ? { attesoUpdatedAt: riferimento } : {}),
-            },
-            {
-              onSuccess: (risposta) => {
-                savedSeqRef.current = Math.max(savedSeqRef.current, seq);
-                riferimentoNoto.current = riferimentoInMillisecondi(
-                  (risposta as { data?: { updatedAt?: string } })?.data?.updatedAt,
-                );
-              },
-              onError: async (errore) => {
-                if (!eConflitto(errore)) return;
-                // Il riferimento si aggiorna SEMPRE: e' cio' che impedisce al
-                // conflitto di ripetersi all'infinito.
-                riferimentoNoto.current = errore.updatedAt;
-                const { toast } = await import("sonner");
-                if (giaRiprovato || decidiSulConflitto(nienteDaAnnullare) === "abbandona") {
-                  // Nessun lavoro da difendere (o abbiamo gia' insistito una
-                  // volta): non si sovrascrive, si dice come stanno le cose.
-                  toast.warning(t("editor.saveConflict"));
-                  return;
-                }
-                // C'e' il disegno di una persona: ha la precedenza su
-                // un'automazione, che puo' rifare. Ma lo si dice.
-                toast.warning(t("editor.saveConflictOverwrite"));
-                spedisci(errore.updatedAt, true);
-              },
-            },
-          );
-        spedisci(riferimentoNoto.current, false);
+              segnale: controllore.signal,
+            });
+            savedSeqRef.current = Math.max(savedSeqRef.current, seq);
+            aggiornaRiferimento(
+              riferimentoInMillisecondi(
+                (risposta as { data?: { updatedAt?: string } })?.data?.updatedAt,
+              ),
+            );
+          } catch (errore) {
+            // Annullato da chi sta uscendo senza salvare: non è un guasto, ma
+            // per chi aspetta resta una scrittura che non c'è stata.
+            if (eAnnullato(errore)) {
+              rinuncia(seq);
+              return;
+            }
+            if (!eConflitto(errore)) {
+              // Rete caduta, 500, sessione scaduta: questo salvataggio non
+              // arriverà mai. ⚠️ Si segna PRIMA di qualunque `await`: chi sta
+              // uscendo legge queste sequenze cento volte al secondo, e un
+              // carico di modulo in mezzo sarebbe ritardo puro.
+              rinuncia(seq);
+              return;
+            }
+            // Il riferimento si aggiorna SEMPRE: e' cio' che impedisce al
+            // conflitto di ripetersi all'infinito. Monotono, perche' nel
+            // frattempo puo' essere tornata una rinomina piu' avanti.
+            aggiornaRiferimento(errore.updatedAt);
+            const abbandona =
+              giaRiprovato ||
+              decidiSulConflitto(nienteDaAnnullare) === "abbandona";
+            // Un conflitto abbandonato è un salvataggio che non c'è stato:
+            // vale come fallimento per chi aspetta di uscire. Un conflitto
+            // che riprova invece no — decideranno le sue risposte.
+            if (abbandona) rinuncia(seq);
+            const { toast } = await import("sonner");
+            if (abbandona) {
+              // Nessun lavoro da difendere (o abbiamo gia' insistito una
+              // volta): non si sovrascrive, si dice come stanno le cose.
+              toast.warning(t("editor.saveConflict"));
+              return;
+            }
+            // C'e' il disegno di una persona: ha la precedenza su
+            // un'automazione, che puo' rifare. Ma lo si dice.
+            toast.warning(t("editor.saveConflictOverwrite"));
+            // ── ⚠️ IL RITENTATIVO PARTE CON IL RIFERIMENTO DI ADESSO ───────
+            // Non con quello che il 409 ci aveva dato: fra il rifiuto e il
+            // ritentativo puo' essere atterrata una RINOMINA, che sposta
+            // `updatedAt` sul server. Ripartendo dal valore vecchio il
+            // secondo tentativo si prende un altro 409 — questa volta
+            // definitivo, perche' l'unico giro concesso l'ha gia' speso — e
+            // il salvataggio del disegno risulta fallito **per colpa
+            // nostra**, non del conflitto. `riferimentoNoto` e' monotono,
+            // quindi qui c'e' sempre il valore piu' avanti che conosciamo.
+            if (epocaRitentativo !== epocaRef.current) {
+              rinuncia(seq);
+              return;
+            }
+            await spedisci(riferimentoNoto.current, true);
+          } finally {
+            inVoloRef.current.delete(controllore);
+          }
+        };
+        // ⚠️ Il riferimento si legge QUANDO la fila arriva a noi, non adesso:
+        // prima di allora puo' essere partita e tornata una rinomina.
+        // E l'epoca si fotografa ADESSO: se nel frattempo qualcuno esce senza
+        // salvare, questo lavoro non deve partire piu'.
+        const epoca = epocaRef.current;
+        void inCatena(async () => {
+          if (epoca !== epocaRef.current) {
+            rinuncia(seq);
+            return;
+          }
+          return spedisci(riferimentoNoto.current, false);
+        });
 
         // ── IL CONTROLLO QUALITÀ, CALCOLATO QUI (28/7, blocco 1b) ──────────
         // Gira dove il canvas è già in memoria e spedisce solo il VERDETTO:
@@ -292,33 +575,366 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         }
     },
     500
-  ), [mutate, demo, initialData.id]);
+  ), [inCatena, mutateAsync, demo, initialData.id]);
 
   // marca la modifica PRIMA del debounce: così l'avviso di uscita è vero
   // anche nella finestra dei 500ms in cui il salvataggio è solo in coda
   const queueSave = useCallback(
     (values: { json: string; height: number; width: number }) => {
+      armaProtezione();
       saveSeqRef.current += 1;
-      debouncedSave(values);
+      debouncedSave({ ...values, seq: saveSeqRef.current });
     },
-    [debouncedSave],
+    [armaProtezione, debouncedSave],
   );
 
-  const waitForPersistence = useCallback(async () => {
-    const target = saveSeqRef.current;
-    const deadline = Date.now() + 15_000;
-    while (savedSeqRef.current < target && Date.now() < deadline) {
+  // ── L'ATTESA ORA SA ANCHE DIRE DI NO (voce 108) ──────────────────────────
+  // Prima usciva `false` solo allo scadere dei quindici secondi: un errore di
+  // rete istantaneo si travestiva da attesa lunga. Adesso legge le tre
+  // sequenze e risponde appena c'è una risposta — riuscito o rinunciato.
+  // ⚠️ Il contratto verso l'esterno non cambia (`Promise<boolean>`), quindi il
+  // ponte dei comandi MCP continua a funzionare come prima: smette solo di
+  // aspettare quindici secondi per sentirsi dire una cosa già decisa.
+  /** Le due scritture indipendenti, lette insieme: disegno e nome. */
+  const pipeline = useCallback(
+    (attesoDisegno: number, attesoNome: number) => [
+      {
+        atteso: attesoDisegno,
+        confermato: savedSeqRef.current,
+        fallito: falliteSeqRef.current,
+      },
+      {
+        atteso: attesoNome,
+        confermato: nomeOkRef.current,
+        fallito: nomeFallitoRef.current,
+      },
+    ],
+    [],
+  );
+
+  const eSporco = useCallback(
+    () =>
+      eSporcoInsieme(pipeline(saveSeqRef.current, nomeSeqRef.current)),
+    [pipeline],
+  );
+
+  /**
+   * Aspetta che le due scritture abbiano un esito, e lo dice per intero.
+   *
+   * ⚠️ ALLO SCADERE NON SI DICE «FALLITO». Una richiesta ancora in volo non è
+   * una richiesta fallita: dirlo autorizzerebbe «Riprova» a spedirne una
+   * seconda mentre la prima è ancora viva. Si dice «ambiguo», che è la
+   * verità, e chi mostra la finestra si comporta di conseguenza.
+   */
+  const attendiEsito = useCallback(async (): Promise<EsitoAttesa> => {
+    const attesoDisegno = saveSeqRef.current;
+    const attesoNome = nomeSeqRef.current;
+    const scadenza = Date.now() + 15_000;
+    for (;;) {
+      const esito = esitoComplessivo(pipeline(attesoDisegno, attesoNome));
+      if (esito !== "in-corso") return esito;
+      if (Date.now() >= scadenza) return "ambiguo";
       await new Promise((resolve) => window.setTimeout(resolve, 100));
     }
-    return savedSeqRef.current >= target;
-  }, []);
+  }, [pipeline]);
+
+  // Il ponte dei comandi MCP vuole un sì/no: l'ambiguo, per lui, non è un sì.
+  const waitForPersistence = useCallback(
+    async () => (await attendiEsito()) === "salvato",
+    [attendiEsito],
+  );
 
   useWindowEvents({
-    isDirty: () => saveSeqRef.current !== savedSeqRef.current,
+    isDirty: eSporco,
     flush: () => {
+      // ⚠️ ANCHE IL NOME. Il conto dello sporco comprende la rinomina, quindi
+      // chiudere o ricaricare con un titolo ancora nel debounce lo perdeva:
+      // l'avviso del browser compariva — giustamente — ma il mezzo secondo di
+      // attesa non veniva scaricato, e il titolo restava nella scheda che si
+      // stava chiudendo.
       debouncedSave.flush();
+      rinominaDebounced.flush();
     },
   });
+
+  // ── I QUATTRO PEZZI CHE L'USCITA CHIEDE ALL'EDITOR ───────────────────────
+  // Nessuno di loro inventa una persistenza nuova: sono la stessa strada del
+  // salvataggio automatico, percorsa quando lo chiede una persona invece del
+  // debounce.
+  const router = useRouter();
+
+  /**
+   * La rinomina, che è una scrittura come le altre e da oggi si conta come
+   * tale (P1-4).
+   *
+   * ⚠️ Prima passava da `mutate({name})` senza nessun callback: non entrava
+   * nel conto dello sporco, quindi Home usciva mentre il nome era ancora per
+   * strada — e chi rinominava e usciva subito ritrovava il vecchio nome. E,
+   * peggio, quella `mutate` **staccava l'osservatore** del salvataggio in
+   * volo (vedi il commento sopra `spedisci`): rinominare rompeva il
+   * salvataggio del disegno.
+   */
+  const spedisciNomeRef = useRef<
+    ((nome: string, seq: number) => Promise<void>) | null
+  >(null);
+
+  /**
+   * Spedisce il nome, UNA RICHIESTA PER VOLTA.
+   *
+   * ── ⚠️ IL DIFETTO CHE CHIUDE (revisione severa del 14/8) ──
+   * Con due rinomine in volo insieme, l'ordine di arrivo al server lo decide
+   * la rete: la lenta «A» puo' atterrare DOPO la veloce «B» e rimettere il
+   * nome vecchio. E il client, che conta solo le conferme, si dichiarerebbe
+   * pulito con il titolo sbagliato sul server — il tipo di bugia che si
+   * scopre il giorno dopo, riaprendo il progetto.
+   *
+   * Qui ne parte una sola: se ne arriva un'altra mentre la prima e' per
+   * strada, si tiene da parte **l'ultima** e si spedisce quando la prima ha
+   * finito. Serializzato cosi', «vince la piu' recente» e' una proprieta' del
+   * codice, non una speranza sui tempi di rete.
+   */
+  const spedisciNome = useCallback(
+    async (nome: string, seq: number) => {
+      if (nomeInVoloRef.current) {
+        // Sempre e solo l'ultima: le intermedie non servono a nessuno, e la
+        // sequenza alta le copre gia' nel conto dello sporco.
+        nomeInCodaRef.current = { nome, seq };
+        return;
+      }
+      nomeInVoloRef.current = true;
+      const epoca = epocaRef.current;
+      const controllore = new AbortController();
+      inVoloRef.current.add(controllore);
+      try {
+        if (epoca !== epocaRef.current) {
+          nomeFallitoRef.current = Math.max(nomeFallitoRef.current, seq);
+          return;
+        }
+        // Stessa fila del disegno: se il disegno sta gestendo un conflitto,
+        // questa rinomina aspetta che abbia finito invece di spostargli il
+        // riferimento sotto i piedi.
+        const risposta = await inCatena(() => {
+          // Stessa guardia, letta quando la fila arriva a noi: fra
+          // l'accodamento e adesso puo' essere passata un'uscita.
+          if (epoca !== epocaRef.current) throw new Error("abbandonata");
+          return mutateNomeRef.current({
+            name: nome,
+            segnale: controllore.signal,
+          });
+        });
+        nomeOkRef.current = Math.max(nomeOkRef.current, seq);
+        // Il nome cambia `updatedAt` sul server: senza questa riga il
+        // salvataggio successivo del disegno arriverebbe con un riferimento
+        // vecchio e si prenderebbe un conflitto che abbiamo creato noi.
+        aggiornaRiferimento(
+          riferimentoInMillisecondi(
+            (risposta as { data?: { updatedAt?: string } })?.data?.updatedAt,
+          ),
+        );
+      } catch {
+        // Vale sia per un guasto sia per un annullamento di chi sta uscendo:
+        // in entrambi i casi questo nome non risulta scritto da noi. La
+        // differenza la fa il messaggio, e quello lo mostra `useUpdateProject`,
+        // che tace sugli annullamenti.
+        nomeFallitoRef.current = Math.max(nomeFallitoRef.current, seq);
+      } finally {
+        inVoloRef.current.delete(controllore);
+        nomeInVoloRef.current = false;
+        const inCoda = nomeInCodaRef.current;
+        nomeInCodaRef.current = null;
+        if (inCoda) void spedisciNomeRef.current?.(inCoda.nome, inCoda.seq);
+      }
+    },
+    [inCatena],
+  );
+  spedisciNomeRef.current = spedisciNome;
+
+  // ⚠️ UNO SOLO, PER TUTTA LA VITA DEL COMPONENTE. Legge la funzione dal
+  // riferimento, quindi non ha dipendenze e non si ricrea mai: il timer che
+  // parte con il primo carattere e' lo stesso che si spegne con l'ultimo.
+  const rinominaDebounced = useMemo(
+    () =>
+      debounce((nome: string, seq: number) => {
+        void spedisciNomeRef.current?.(nome, seq);
+      }, 500),
+    [],
+  );
+  // Smontando l'editor un timer in sospeso spedirebbe un nome da una pagina
+  // che non c'e' piu'.
+  useEffect(() => () => rinominaDebounced.cancel(), [rinominaDebounced]);
+
+  /**
+   * Il titolo mentre lo si scrive.
+   *
+   * ⚠️ SPORCO SUBITO, NON AL PRIMO INVIO (revisione severa del 14/8). Prima la
+   * rinomina partiva solo quando il campo perdeva il fuoco: chi scriveva un
+   * nome e premeva Home nello stesso momento usciva con il nome vecchio, e
+   * nessuno glielo diceva. Adesso la sequenza avanza al primo carattere — da
+   * quell'istante il progetto e' sporco — e la spedizione aspetta mezzo
+   * secondo come fa il disegno, cosi' non parte una PATCH per lettera.
+   */
+  const bozzaNome = useCallback(
+    (nome: string) => {
+      // ⚠️ IL VUOTO NON È UN NOME, E NON SI IGNORA IN SILENZIO.
+      // Svuotando il campo, prima non partiva niente: sullo schermo il titolo
+      // spariva, sul server e nella copia di soccorso restava quello vecchio,
+      // e le due cose divergevano senza che nessuno lo dicesse. Qui si sceglie
+      // esplicitamente: il vuoto NON si spedisce, e il campo torna all'ultimo
+      // titolo valido quando si esce da lì (vedi `rinomina`). Un progetto
+      // senza nome non è una funzione richiesta da nessuno.
+      if (!nome.trim()) return;
+      armaProtezione();
+      nomeProgetto.current = nome.trim();
+      if (demo) return;
+      nomeSeqRef.current += 1;
+      rinominaDebounced(nomeProgetto.current, nomeSeqRef.current);
+    },
+    [armaProtezione, demo, rinominaDebounced],
+  );
+
+  /**
+   * Invio o uscita dal campo: si spedisce adesso, senza aspettare.
+   * Torna il titolo da rimettere nel campo — l'ultimo valido — così chi ha
+   * cancellato tutto non resta con una casella vuota che non corrisponde a
+   * niente.
+   */
+  const rinomina = useCallback(
+    (nome: string) => {
+      const pulito = nome.trim();
+      // ⚠️ SI REGISTRA SOLO SE E' DAVVERO CAMBIATO. `onChange` ha gia'
+      // allocato la sequenza per questo testo: rifarlo qui ne creava una
+      // seconda per la STESSA scrittura, e quella in piu' non veniva mai
+      // confermata da nessuno — il progetto restava sporco per sempre.
+      if (pulito && pulito !== nomeProgetto.current) bozzaNome(pulito);
+      rinominaDebounced.flush();
+      return nomeProgetto.current;
+    },
+    [bozzaNome, rinominaDebounced],
+  );
+
+  /**
+   * «Riprova». `save(true)` rifà passare il documento di ADESSO da
+   * `queueSave`, quindi la sequenza avanza e l'attesa ha un bersaglio nuovo;
+   * `flush` lo spedisce senza aspettare il mezzo secondo. Il `true` dice che
+   * non è una modifica: un tentativo di rete non deve creare un passo di
+   * Annulla.
+   */
+  const riprovaSalvataggio = useCallback(() => {
+    // ⚠️ Niente `?.save?.(…)`: con l'optional chiamare un metodo che non esiste
+    // non e' un errore, e «Riprova» diventerebbe un pulsante che non fa NIENTE
+    // senza dirlo. È successo davvero — `save` era dichiarato nel tipo ma non
+    // stava nell'oggetto. Se l'editor non c'e' si esce di qui e basta:
+    // l'attesa non vedra' nessuna sequenza nuova e mostrera' di nuovo la
+    // scelta, che e' la verita'.
+    const salva = editorRef.current?.save;
+    if (typeof salva === "function") {
+      salva(true);
+      debouncedSave.flush();
+    }
+    // ⚠️ E si rimanda anche il NOME, se è lui a essere rimasto indietro.
+    // Senza, un progetto con la rinomina fallita non si sarebbe più potuto
+    // salvare: «Riprova» avrebbe rispedito il disegno, la sequenza del nome
+    // sarebbe rimasta fallita, e l'attesa avrebbe risposto «fallito» per
+    // sempre — un editor da cui si esce solo perdendo qualcosa.
+    if (nomeOkRef.current < nomeSeqRef.current && nomeProgetto.current) {
+      rinomina(nomeProgetto.current);
+    }
+  }, [debouncedSave, rinomina]);
+
+  /**
+   * «Scarica una copia»: il PROGETTO intero, tutte le pagine, nella stessa
+   * busta che il server riceve a ogni salvataggio — e che «File → Apri»
+   * rilegge. Nessun secondo formato e nessun secondo posto dove mettere i
+   * progetti.
+   *
+   * ⚠️ NON È `saveJson`. Quello esporta il foglio aperto, e come copia di
+   * sicurezza di un progetto a più pagine sarebbe stato peggio di niente: un
+   * file che sembra un salvataggio e ne contiene una fetta.
+   *
+   * ⚠️ L'avviso di riuscita esce DOPO, e solo se non è stato sollevato niente:
+   * un «scaricato» stampato prima del file sarebbe la falsa conferma che
+   * questa funzione esiste per non dare.
+   */
+  const scaricaCopia = useCallback(async () => {
+    const { toast } = await import("sonner");
+    try {
+      const esporta = editorRef.current?.esportaProgetto;
+      if (!esporta) throw new Error("editor-non-pronto");
+      esporta(nomeProgetto.current);
+      toast.success(t("editor.exit.downloaded"));
+    } catch {
+      toast.error(t("editor.exit.downloadFailed"));
+    }
+  }, [t]);
+
+  const uscita = useUscitaSicura({
+    demo,
+    eSporco,
+    avviaSalvataggio: () => {
+      debouncedSave.flush();
+      rinominaDebounced.flush();
+    },
+    riprovaSalvataggio,
+    attendiSalvataggio: attendiEsito,
+    /**
+     * Butta via ciò che non è ancora partito e smette di aspettare ciò che è
+     * già in volo.
+     *
+     * ⚠️ NON GARANTISCE CHE IL SERVER NON ABBIA SCRITTO, e il commento
+     * precedente diceva il contrario: «interrompe davvero». Falso. `abort()`
+     * chiude la richiesta **dal lato del browser**; se i byte erano già
+     * arrivati, il server la esegue lo stesso e noi non lo sapremo mai. È
+     * comunque meglio del solo `cancel()` di prima — quello lasciava partire
+     * anche ciò che era ancora in coda — ma il limite va scritto qui e detto
+     * all'utente: per questo il testo dell'uscita è `leaveMaybe`, «non
+     * possiamo promettere né che siano salvate né che siano perse», e non
+     * «andranno perse».
+     */
+    abbandonaSalvataggio: () => {
+      // ⚠️ PRIMA DI TUTTO l'epoca: da questo istante nessun lavoro gia' in
+      // coda parte piu', nemmeno quello che aspetta dietro a un altro.
+      epocaRef.current += 1;
+      debouncedSave.cancel();
+      rinominaDebounced.cancel();
+      nomeInCodaRef.current = null;
+      for (const controllore of inVoloRef.current) controllore.abort();
+      inVoloRef.current.clear();
+    },
+    scaricaCopia,
+    vaiA: (destinazione) => router.push(destinazione),
+  });
+
+  // ── LA GUARDIA SUL TASTO INDIETRO (P0-2) ─────────────────────────────────
+  // Vedi la spiegazione lunga in `utils/uscita-sicura.ts`. Qui c'è solo il
+  // cablaggio: si arma alla prima modifica, e a ogni `popstate` rimette la
+  // sentinella e passa la parola al cancello.
+  const uscitaRef = useRef(uscita);
+  uscitaRef.current = uscita;
+
+  useEffect(() => {
+    const suIndietro = () => {
+      if (
+        decidiSuIndietro({
+          sentinellaArmata: sentinellaRef.current,
+          uscitaAutorizzata: uscitaAutorizzataRef.current,
+        }) === "lascia-passare"
+      ) {
+        // ⚠️ Senza il controllo sulla sentinella, un Indietro legittimo su un
+        // progetto mai modificato veniva trattenuto e rimesso: la persona
+        // restava chiusa nell'editor. Difetto scritto e tolto il 14/8.
+        return;
+      }
+      // Si rimette la voce consumata: la pagina non si muove finché il
+      // cancello non ha deciso.
+      window.history.pushState(null, "", window.location.href);
+      uscitaRef.current.chiediUscita(async () => {
+        uscitaAutorizzataRef.current = true;
+        window.history.go(passiIndietro(true));
+      });
+    };
+    window.addEventListener("popstate", suIndietro);
+    return () => window.removeEventListener("popstate", suIndietro);
+  }, []);
 
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
   const [mobilePropertiesOpen, setMobilePropertiesOpen] = useState(false);
@@ -674,13 +1290,44 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         activeTool={activeTool}
         onChangeActiveTool={onChangeActiveTool}
         defaultName={initialData.name}
+        onEsci={uscita.chiediUscita}
+        onRenameDraft={(name) => {
+          if (name.trim()) bozzaNome(name.trim());
+        }}
         onRename={(name) => {
-          if (!demo && name.trim()) mutate({ name: name.trim() });
+          // Passa da `rinomina`, che tiene il nome anche per la copia di
+          // soccorso e — soprattutto — lo mette nel conto dello sporco: finché
+          // è per strada, Home non porta fuori nessuno.
+          return rinomina(name);
         }}
       />
       {/* Ctrl+K: la finestra vera arriva a richiesta (voce 1b). */}
       <CommandPaletteHost editor={editor} onChangeActiveTool={onChangeActiveTool} />
-      <div className="absolute top-[104px] flex h-[calc(100dvh-104px)] w-full min-w-0 overflow-hidden lg:top-[68px] lg:h-[calc(100dvh-68px)] [@media(max-height:500px)]:top-[56px] [@media(max-height:500px)]:h-[calc(100dvh-56px)]">
+      {/* ── ⚠️ NEL FLUSSO, NON IN POSIZIONE ASSOLUTA (14/8, misurato) ──────
+          Questa riga era `absolute top-[104px] h-[calc(100dvh-104px)]`, con
+          le varianti `lg:68px` e `max-height:500px:56px` che ricopiavano a
+          mano le tre altezze della barra qui sopra. Due difetti in uno:
+
+          · i numeri erano un DOPPIONE dell'altezza della barra, quindi
+            cambiarla in un posto solo bastava a disallineare tutto;
+          · e soprattutto `top` si misurava dall'origine della PAGINA, non da
+            sotto la barra. Con il cartello del sito di prova in cima (43px su
+            scrivania, 119px su telefono) la barra scendeva ma questa riga no:
+            si sovrapponeva ai comandi, e `elementFromPoint` sul centro di
+            Home, del logo e di «Crea nuovo» restituiva la barra degli
+            strumenti o il canvas. Cioe' sul sito di prova quei comandi NON si
+            potevano cliccare — misurato il 14/8, difetto preesistente alla
+            voce 108 e piu' largo di lei.
+
+          ⚠️ Non si e' corretto con uno `z-index`: alzare la barra avrebbe
+          nascosto il sintomo lasciando la riga sovrapposta, cioe' un pannello
+          che copre il foglio senza che nessuno se ne accorga. Qui la riga
+          semplicemente **sta nel flusso** e prende lo spazio che avanza:
+          parte sotto qualunque barra ci sia, senza sapere quanto e' alta. */}
+      {/* `min-h-0` non e' decorativo: senza, un figlio flex non scende sotto
+          il proprio contenuto e la riga sfonderebbe in basso invece di
+          scorrere dentro i pannelli. */}
+      <div className="flex w-full min-h-0 min-w-0 flex-1 overflow-hidden">
         <Sidebar
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}
@@ -783,6 +1430,20 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         />
       </div>
       <ShortcutsHelp />
+      {/* Si monta solo quando serve: finché nessuno esce con del lavoro in
+          sospeso, questa finestra non esiste nemmeno nel documento. */}
+      {uscita.fase !== "inattivo" && (
+        <UscitaSicuraDialog
+          fase={uscita.fase}
+          motivo={uscita.motivo}
+          conferma={uscita.conferma}
+          onRiprova={uscita.riprovaOra}
+          onScarica={uscita.scarica}
+          onChiediConferma={uscita.chiediConferma}
+          onEsciSenzaSalvare={uscita.esciSenzaSalvare}
+          onResta={uscita.resta}
+        />
+      )}
     </div>
   );
 };
