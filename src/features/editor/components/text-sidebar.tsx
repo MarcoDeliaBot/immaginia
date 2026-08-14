@@ -5,6 +5,7 @@ import {
   Editor,
 } from "@/features/editor/types";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
+import { FONT_PAIRINGS } from "@/features/editor/utils/font-pairings";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -47,6 +48,13 @@ export const TextSidebar = ({
   };
   const addPreset = (id: string) => {
     editor?.addTextPreset(id);
+    afterAdd();
+  };
+  const addPairing = (id: string) => {
+    editor?.addTextPairing(id, {
+      heading: t("text.heading"),
+      body: t("text.body"),
+    });
     afterAdd();
   };
 
@@ -105,6 +113,61 @@ export const TextSidebar = ({
           >
             {t("text.addBody")}
           </Button>
+        </div>
+
+        {/* Coppie curate #138: due testi veri, indipendenti e modificabili. */}
+        <div className="px-4 pt-4 pb-1">
+          <p className="text-[14px] font-semibold text-slate-800">
+            {t("font.title")} × {t("text.styles")}
+          </p>
+          <p className="mt-0.5 text-[13px] text-muted-foreground">
+            {t("text.styles.desc")}
+          </p>
+        </div>
+        <div
+          data-testid="font-pairings"
+          className="grid grid-cols-2 gap-2 px-4 pt-2 pb-4"
+        >
+          {FONT_PAIRINGS.map((pairing) => (
+            <button
+              key={pairing.id}
+              type="button"
+              data-testid={`font-pairing-${pairing.id}`}
+              onClick={() => addPairing(pairing.id)}
+              className="group relative min-h-[106px] overflow-hidden rounded-2xl border bg-white p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md"
+            >
+              <span
+                className="absolute inset-x-0 top-0 h-1"
+                style={{ backgroundColor: pairing.accent }}
+                aria-hidden="true"
+              />
+              <span
+                className="block truncate pt-1 text-[19px] leading-tight"
+                style={{
+                  color: pairing.titleColor,
+                  fontFamily: pairing.titleFont,
+                  fontWeight: pairing.titleWeight,
+                  textAlign: pairing.align,
+                }}
+              >
+                {t("text.heading")}
+              </span>
+              <span
+                className="mt-1 block truncate text-[12px]"
+                style={{
+                  color: pairing.bodyColor,
+                  fontFamily: pairing.bodyFont,
+                  fontWeight: pairing.bodyWeight,
+                  textAlign: pairing.align,
+                }}
+              >
+                {t("text.body")}
+              </span>
+              <span className="mt-2 block truncate text-[10px] text-slate-400">
+                {pairing.titleFont} + {pairing.bodyFont}
+              </span>
+            </button>
+          ))}
         </div>
 
         {/* ── Stili pronti (#77, parità LidoJS) ── */}

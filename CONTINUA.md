@@ -122,6 +122,26 @@ adesivi animati esterni con licenza/provenienza leggibile, preferiti, velocità,
 riduci movimento, fallback statico e una matrice chiara degli export. Nessun
 asset o catalogo HyCanvas è stato copiato. Nessun push o deploy.
 
+### Terza consegna locale: 12 coppie tipografiche, non altri dodici pulsanti vuoti
+
+Immaginia aveva già 155 famiglie curate, ricerca, preferiti e recenti, ma chi
+non conosce i font doveva abbinarli da solo. Testo mostra ora dodici partenze
+curate — Modern, Editorial, Elegant, Bold, Friendly, Tech, Luxury, Organic,
+Minimal, Classic, Creative e Handmade — costruite soltanto con famiglie OFL
+già self-hosted.
+
+Ogni scelta crea **due Textbox indipendenti**: titolo e corpo hanno font,
+peso, colore, posizione, identità e ruolo propri. Restano editabili e la
+provenienza della coppia viaggia nel JSON del progetto. La prova browser ha
+inserito Editorial, verificato Playfair Display + Source Serif 4, due posizioni
+distinte e zero rasterizzazione. Test tipografia 3/3; insieme a grafici e icone
+sono 10 controlli mirati verdi, con ESLint e TypeScript verdi.
+
+**Confine onesto:** non è ancora l'upload di un font. Quello richiede licenza,
+validazione, conservazione, caricamento cross-device e fallback sicuri. Restano
+anche ricerca trasversale, preferiti comuni e il catalogo template/layout. La
+138 resta 🔵 in lavorazione. Nessun push o deploy.
+
 ## 14 agosto 2026 — la voce 108 esce dalla coda: dall'editor si esce da una porta sola
 
 Fino a ieri l'unica protezione dell'uscita era `beforeunload`, che il browser

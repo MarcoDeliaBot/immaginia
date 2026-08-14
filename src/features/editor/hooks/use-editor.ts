@@ -63,6 +63,7 @@ import { initShapeText } from "@/features/editor/utils/shape-text";
 import { FxType } from "@/features/editor/utils/fx-core";
 import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
+import { fontPairingById } from "@/features/editor/utils/font-pairings";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import type { MagicLayersResult } from "@/lib/magic-layers";
@@ -1883,6 +1884,66 @@ const buildEditor = ({
           : {}),
       });
       addToCanvas(object);
+    },
+    // ── Abbinamenti tipografici (#138) ──────────────────────────────────
+    // Titolo e corpo sono due Textbox indipendenti: una coppia deve essere
+    // una buona partenza, non un gruppo sigillato impossibile da riscrivere.
+    addTextPairing: (
+      pairingId: string,
+      copy: { heading: string; body: string },
+    ) => {
+      const pairing = fontPairingById(pairingId);
+      const workspace = getWorkspace();
+      const point = workspace?.getCenterPoint();
+      if (!pairing || !workspace || !point) return;
+
+      const width = Math.max(
+        300,
+        Math.min(680, (workspace.width ?? 900) * 0.72),
+      );
+      const title = new fabric.Textbox(copy.heading, {
+        ...TEXT_OPTIONS,
+        left: point.x,
+        top: point.y - 82,
+        originX: "center",
+        originY: "center",
+        width,
+        fontFamily: pairing.titleFont,
+        fontWeight: pairing.titleWeight,
+        fontSize: 68,
+        fill: pairing.titleColor,
+        textAlign: pairing.align,
+        name: "font-pairing-title",
+      });
+      const body = new fabric.Textbox(copy.body, {
+        ...TEXT_OPTIONS,
+        left: point.x,
+        top: point.y + 36,
+        originX: "center",
+        originY: "center",
+        width,
+        fontFamily: pairing.bodyFont,
+        fontWeight: pairing.bodyWeight,
+        fontSize: 28,
+        lineHeight: 1.35,
+        fill: pairing.bodyColor,
+        textAlign: pairing.align,
+        name: "font-pairing-body",
+      });
+      Object.assign(title, {
+        fontPairingId: pairing.id,
+        fontPairingRole: "title",
+      });
+      Object.assign(body, {
+        fontPairingId: pairing.id,
+        fontPairingRole: "body",
+      });
+      ensureAddedObjectId(canvas, title);
+      ensureAddedObjectId(canvas, body);
+      canvas.add(title, body);
+      canvas.setActiveObject(new fabric.ActiveSelection([title, body], { canvas }));
+      canvas.requestRenderAll();
+      save();
     },
     // ── QR con cornice grafica (#78, parità LidoJS) ───────────────────────
     ...createQrCompositionTools({ addToCanvas }),

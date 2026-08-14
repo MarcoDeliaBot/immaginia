@@ -410,6 +410,51 @@ await cerca(pg, "cloud");
 const frase = await pg.locator('[data-testid="library-section"]').innerText();
 check(/130/.test(frase), `dice il totale vero, non solo i 48 mostrati («${frase.replace(/\s+/g, " ").slice(0, 80)}»)`);
 
+console.log("\n-- 7a. dodici coppie tipografiche aggiungono testi VERI e separati --");
+await pg.locator('[data-testid="sidebar-text"]').click();
+await pg.waitForSelector('[data-testid="font-pairings"]', {
+  state: "visible",
+  timeout: 30_000,
+});
+check(
+  (await pg.locator('[data-testid^="font-pairing-"]').count()) === 12,
+  "il pannello mostra 12 abbinamenti tipografici curati",
+);
+const testiPrima = await pg.evaluate(
+  () => window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length,
+);
+await pg.locator('[data-testid="font-pairing-editorial"]').click();
+await pg.waitForFunction(
+  (n) =>
+    window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length >= n + 2,
+  testiPrima,
+  { timeout: 15_000 },
+);
+const coppia = await pg.evaluate(() => {
+  const oggetti = window.__ed.canvas
+    .getObjects()
+    .filter((o) => o.fontPairingId === "editorial");
+  return oggetti.map((o) => ({
+    type: o.type,
+    role: o.fontPairingRole,
+    font: o.fontFamily,
+    top: o.top,
+    id: o.objectId,
+    serializzato: o.toObject(["fontPairingId", "fontPairingRole", "objectId"]),
+  }));
+});
+check(
+  coppia.length === 2 &&
+    coppia.every((o) => o.type === "textbox" && o.id && o.serializzato?.fontPairingId === "editorial"),
+  "la coppia crea due Textbox editabili con identita e provenienza salvate",
+);
+check(
+  coppia.find((o) => o.role === "title")?.font === "Playfair Display" &&
+    coppia.find((o) => o.role === "body")?.font === "Source Serif 4" &&
+    coppia[0]?.top !== coppia[1]?.top,
+  "Editorial usa Playfair + Source Serif e non sovrappone titolo e corpo",
+);
+
 const veri = errori.filter((e) => !/favicon|404|Failed to load resource/i.test(e));
 check(veri.length === 0, `zero errori di pagina (${veri.slice(0, 2).join(" | ") || "nessuno"})`);
 await ctx.close();

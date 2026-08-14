@@ -89,6 +89,10 @@ export const JSON_KEYS = [
   // il NOME, e la deformazione si rifà al rendering.
   "textMesh",
   "label",
+  // Abbinamenti tipografici #138: i due testi restano indipendenti, ma la
+  // provenienza permette di riconoscere titolo e corpo dopo riapertura/undo.
+  "fontPairingId",
+  "fontPairingRole",
   // Grafici #139: conservare la fonte evita di trasformare i dati in soli
   // rettangoli/tracciati impossibili da ricostruire dopo salvataggio e undo.
   "chartType",
@@ -925,6 +929,10 @@ export interface Editor {
   endImageShift: () => void;
   // Preset di testo stilizzati (#77)
   addTextPreset: (presetId: string) => void;
+  addTextPairing: (
+    pairingId: string,
+    copy: { heading: string; body: string },
+  ) => void;
   // QR con cornice grafica (#78)
   addQrComposition: (opts: {
     qrDataUrl: string;
