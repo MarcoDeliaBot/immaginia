@@ -4634,6 +4634,10 @@ const CODA_CANONICA = [
   // iniziato, ma non diventa una promessa pubblica finche' il prototipo e la
   // prova di stampa non dimostrano qualita' tecnica, estetica e d'uso.
   { voce: 136, nome: "PhotoBook da fotografie a un libro gia bello", stato: "Immaginia PhotoBook da fotografie a un libro gia bello", pubblica: null },
+  // 14/8: il pannello di pubblicazione non deve confondere il commit locale con
+  // quello realmente online. La ricevuta dell'ultimo deploy riuscito alimenta
+  // Admin e footer; la preparazione compare soltanto quando i due stati divergono.
+  { voce: 137, nome: "versione online e ultimo aggiornamento", stato: "Versione online e data dell ultimo aggiornamento", pubblica: "Versione online e ultimo aggiornamento" },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.

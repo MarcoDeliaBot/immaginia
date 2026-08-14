@@ -24,6 +24,33 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 14 agosto 2026 — riconciliazione ROADMAP Windows/Linux e nuova voce 137
+
+Prima della pubblicazione Marco ha segnalato che alcune conversazioni erano
+proseguite per errore sul ROADMAP locale Windows. La pubblicazione è stata
+fermata **prima del push** e il via libera PRONTO è stato tolto. Il file Windows
+è stato letto e confrontato integralmente con il canonico Linux, senza
+sovrascriverlo: **13.350 righe**, **994.819 byte**, SHA-256
+`43c4b2d88d2ed133c37078379c4b8cb00e1ffc21f2f22cdad09e853d9c737dc8`.
+
+**Esito:** non è emersa una richiesta Windows perduta. Le voci 105–111, le
+decisioni e i criteri che nel file locale sembravano ancora aperti sono già
+presenti nel canonico Linux con gli aggiornamenti successivi: 45, 74, 75, 108
+e 111 risultano chiuse con prove; 95 è ancora parziale con il criterio originale
+conservato; 105–110 sono presenti con stato e confini più recenti. Le altre
+differenze sono nuove voci 112–136, avanzamenti, correzioni di misure e registri
+canonici introdotti dopo la fotografia Windows.
+
+Entra la voce **137 — Versione online e data dell'ultimo aggiornamento**. Il
+pannello Admin «Pubblicazione da Linux» e il footer devono leggere la stessa
+ricevuta dell'ultimo deploy riuscito. Quella ricevuta porta versione, commit e
+data/ora; viene aggiornata soltanto dopo il successo reale. Il checkout locale
+può comparire come **versione in preparazione** quando è diverso, mai come
+versione online. Un deploy fallito non cambia numero, data o commit mostrati.
+
+Questo blocco è soltanto documentale e di riconciliazione: **nessun push e
+nessun deploy** sono stati eseguiti.
+
 ## 14 agosto 2026 — la voce 108 esce dalla coda: dall'editor si esce da una porta sola
 
 Fino a ieri l'unica protezione dell'uscita era `beforeunload`, che il browser

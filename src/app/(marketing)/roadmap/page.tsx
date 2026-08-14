@@ -568,6 +568,10 @@ const active = [
 // `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
   {
+    title: "Versione online e ultimo aggiornamento",
+    text: "Il pannello Admin e il footer mostreranno il numero di versione, il commit breve e la data dell'ultimo deploy riuscito leggendo la stessa ricevuta reale. Un commit presente soltanto sul computer Linux comparirà come versione in preparazione, mai come versione online.",
+  },
+  {
     title: "Formati nativi verificati",
     text: "Il controllo che rifiuta un quadrato sbagliato esiste; manca il risultato. In produzione 16:9, 9:16, 3:4 e 4:3 stanno tornando tutti 1024×1024. La voce si chiude quando ogni formato nasce davvero nelle proporzioni richieste, senza ritaglio o stiramento.",
   },
