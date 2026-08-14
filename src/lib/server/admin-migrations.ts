@@ -109,6 +109,7 @@ export const MIGRATED_TABLES = [
   "planner_calendar_source",
   "planner_calendar_snapshot",
   "planner_calendar_sync",
+  "richiesta_contatto",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -810,6 +811,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v56();
   await v57();
   await v58();
+  await v59();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2358,5 +2360,54 @@ const v48 = async () => {
   await db.execute(sql`
     ALTER TABLE "user_file"
       ADD COLUMN IF NOT EXISTS "conteggiato_nel_budget" boolean NOT NULL DEFAULT false
+  `);
+};
+
+// ── v59 (13/8, voce 36): LE RICHIESTE DI CONTATTO ───────────────────────────
+//
+// Chi cerca qualcuno che disegni gli scrive da qui, e non da una casella di
+// posta: il canale sta dentro Immaginia, dove ci sono il blocco e la
+// segnalazione, e nessun indirizzo cambia di mano.
+//
+// ⚠️ L'INDICE UNICO E' PARZIALE, e la parola «parziale» e' tutta la
+// migrazione. Un vincolo su (mittente, destinatario) impedirebbe di
+// riscrivere a qualcuno DOPO un rifiuto o un ritiro — cioe' trasformerebbe un
+// «no» di oggi in un «no» per sempre. Con `WHERE "stato" = 'in_attesa'` il
+// vincolo vale solo sulle richieste APERTE: una per coppia, e le altre restano
+// nello storico.
+//
+// Additiva e ripetibile: `IF NOT EXISTS` ovunque, nessuna riga toccata,
+// nessuna colonna aggiunta a `user`.
+const v59 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "richiesta_contatto" (
+      "id" text PRIMARY KEY,
+      "mittenteId" text NOT NULL,
+      "destinatarioId" text NOT NULL,
+      "motivo" text NOT NULL,
+      "messaggio" text NOT NULL,
+      "stato" text NOT NULL DEFAULT 'in_attesa',
+      "letta" boolean NOT NULL DEFAULT false,
+      "impronta" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "richiesta_contatto_destinatario_idx"
+    ON "richiesta_contatto" ("destinatarioId", "createdAt")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "richiesta_contatto_mittente_idx"
+    ON "richiesta_contatto" ("mittenteId", "createdAt")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "richiesta_contatto_impronta_idx"
+    ON "richiesta_contatto" ("mittenteId", "impronta")
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "richiesta_contatto_aperta_unica"
+    ON "richiesta_contatto" ("mittenteId", "destinatarioId")
+    WHERE "stato" = 'in_attesa'
   `);
 };

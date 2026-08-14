@@ -60,7 +60,12 @@ export type NotificationKind =
   // un'email si legge domani e a volte finisce nello spam: chi collabora su un
   // progetto deve trovare l'avviso **dove sta lavorando**, non solo in casella.
   | "project_invite"
-  | "project_stage";
+  | "project_stage"
+  // Voce 36 (13/8): il contatto fra chi cerca e chi crea. Sono DUE e non tre:
+  // «ti ho rifiutato» non esiste di proposito — non aiuta chi lo riceve, e
+  // conferma a chi manda volantini che dall'altra parte qualcuno legge.
+  | "contatto_richiesta"
+  | "contatto_accettato";
 
 const NEUTRAL_SAFETY: SocialSafety = {
   blockedByMe: false,
@@ -334,15 +339,33 @@ export const followStats = async (
   }
 };
 
+/**
+ * Come `userIdByHandle`, ma **un guasto del database risale** invece di
+ * diventare «questa persona non esiste».
+ *
+ * ⚠️ La differenza non è di stile. Con la versione morbida, una rotta che
+ * cerca un destinatario e non lo trova risponde 404 — e 404 vuol dire «hai
+ * sbagliato l'indirizzo», cioè manda una persona a ricontrollare una @ che era
+ * giusta mentre il vero problema era che il database non rispondeva. Le rotte
+ * che devono distinguere le due cose (per esempio l'invio di una richiesta di
+ * contatto) usano questa; quelle a cui basta «niente da mostrare» usano
+ * l'altra.
+ */
+export const userIdByHandleStretto = async (
+  handle: string,
+): Promise<string | null> => {
+  const result = await db.execute(
+    sql`SELECT "id" FROM "user" WHERE lower("handle") = ${handle} LIMIT 1`,
+  );
+  return rowsOf<SocialRow>(result)[0]?.id ?? null;
+};
+
 /** Risolve un @handle nell'id utente (i bottoni follow usano l'handle). */
 export const userIdByHandle = async (
   handle: string,
 ): Promise<string | null> => {
   try {
-    const result = await db.execute(
-      sql`SELECT "id" FROM "user" WHERE lower("handle") = ${handle} LIMIT 1`,
-    );
-    return rowsOf<SocialRow>(result)[0]?.id ?? null;
+    return await userIdByHandleStretto(handle);
   } catch {
     return null;
   }

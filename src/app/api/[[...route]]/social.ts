@@ -274,11 +274,10 @@ const app = new Hono()
       try {
         // La raccolta dei dati sta in `lib/server/social-profile.ts`: qui la
         // rotta decide solo CHI sta chiedendo e cosa puo' vedere.
-        const letto = await profiloPerHandle(handle);
-        if (!letto) return c.json({ error: "not-found" }, 404);
-        const { utente: user, links, attestati } = letto;
-
         const meId = await optionalUserId(c);
+        const letto = await profiloPerHandle(handle, meId);
+        if (!letto) return c.json({ error: "not-found" }, 404);
+        const { utente: user, links, attestati, contatto } = letto;
         const safety = await safetyBetween(meId, String(user.id));
         if (safety.blockedMe) return c.json({ error: "not-found" }, 404);
         const designs = safety.blockedByMe || safety.mutedByMe
@@ -299,7 +298,7 @@ const app = new Hono()
             mutedByMe: safety.mutedByMe,
             links,
             ...follow,
-            ...friend,
+            ...friend, ...contatto,
           },
           designs,
           attestati,

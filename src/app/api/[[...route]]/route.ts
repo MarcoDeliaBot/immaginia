@@ -57,6 +57,7 @@ import plannerExport from "./planner-export";
 
 import authConfig from "@/auth.config";
 
+import contatti from "./contatti";
 // Revert to "edge" if planning on running on the edge
 export const runtime = "nodejs";
 // Generazione immagini/deck può superare i 10s di default su Vercel
@@ -126,6 +127,7 @@ const routes = app
   .route("/roadmap", roadmap)
   .route("/team", team)
   .route("/portfolio", portfolio)
+  .route("/contatti", contatti)
   .route("/admin/smtp", smtp)
   .route("/admin/misura", misura)
   .route("/admin/publish", adminPublish)
@@ -176,8 +178,18 @@ app.onError((error, c) => {
   return c.json({ error: "internal" }, 500);
 });
 
+// ⚠️ UN METODO NON ESPORTATO QUI E' UNA ROTTA MORTA, per quanto bene sia
+// scritta dietro. Next risponde 405 da solo, senza mai consultare Hono: la
+// riga `.put(...)` dentro `preferenze.ts` e quella dentro `brand.ts` non
+// venivano raggiunte da nessuna richiesta. Trovato il 15/8 con la voce 36,
+// perche' l'interruttore con cui si spengono le richieste di contatto passa
+// esattamente da li' — si sceglieva «nessuno», compariva l'errore, e nel
+// database non cambiava niente.
+// La prova che lo tiene fermo sta in `tests/contatti-rotte.test.ts`, e non
+// controlla la stringa: chiama i metodi e pretende che siano funzioni.
 export const GET = handle(app);
 export const POST = handle(app);
+export const PUT = handle(app);
 export const PATCH = handle(app);
 export const DELETE = handle(app);
 

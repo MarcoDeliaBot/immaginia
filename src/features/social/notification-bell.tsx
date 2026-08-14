@@ -18,6 +18,7 @@ import {
   Heart,
   LifeBuoy,
   MessageCircle,
+  Send,
   UserPlus,
   Users,
 } from "lucide-react";
@@ -45,6 +46,11 @@ const ICON: Record<NotifType, typeof Bell> = {
   // mosso», così si distinguono senza leggere.
   project_invite: FolderPlus,
   project_stage: ArrowRightLeft,
+  // Voce 36: la richiesta e la sua accettazione condividono l'icona — sono la
+  // stessa cosa in due momenti — e si distinguono dal colore: ambra = c'e' una
+  // decisione da prendere, verde = e' andata.
+  contatto_richiesta: Send,
+  contatto_accettato: Check,
 };
 const ICON_COLOR: Record<NotifType, string> = {
   follow: "text-sky-500",
@@ -55,6 +61,8 @@ const ICON_COLOR: Record<NotifType, string> = {
   support_reply: "text-primary",
   project_invite: "text-fuchsia-500",
   project_stage: "text-cyan-500",
+  contatto_richiesta: "text-amber-500",
+  contatto_accettato: "text-emerald-500",
 };
 
 export const NotificationBell = () => {
@@ -139,6 +147,13 @@ export const NotificationBell = () => {
           return t("notif.project_invite", { name, title });
         case "project_stage":
           return t("notif.project_stage", { name, title });
+        // Voce 36: `meta` porta il MOTIVO della richiesta (una delle cinque
+        // parole chiuse), mai il testo — la campanella si legge in un elenco,
+        // e il messaggio si legge dopo aver accettato.
+        case "contatto_richiesta":
+          return t("notif.contatto_richiesta", { name });
+        case "contatto_accettato":
+          return t("notif.contatto_accettato", { name });
         default:
           return name;
       }

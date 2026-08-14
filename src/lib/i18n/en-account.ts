@@ -89,4 +89,11 @@ export const enAccount = {
   "account.linked.connect": "Connect {p}",
   "account.linked.done": "{p} connected",
   "account.linked.ok": "{p} is now connected to your account.",
+  "account.contatti.titolo": "Who can contact you",
+  "account.contatti.desc": "Requests arrive here, without anyone seeing your email address. A conversation starts only when you accept.",
+  "account.contatti.tutti": "Anyone with an account",
+  "account.contatti.seguo": "Only people I follow",
+  "account.contatti.nessuno": "No one — contacts off",
+  "account.contatti.salvato": "Choice saved",
+  "account.contatti.errore": "It didn't work. Try again.",
 } as const;

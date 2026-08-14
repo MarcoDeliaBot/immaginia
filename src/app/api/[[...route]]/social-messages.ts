@@ -16,6 +16,25 @@ import { ensureSocialSafetyTables } from "@/db/ensure-product-tables";
 import { logActivity } from "@/lib/activity";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { areFriends, isBlocked, userIdByHandle } from "@/lib/server/social-graph";
+import { possonoScriversi } from "@/lib/contatti";
+import { chiudiRichiesteFra, contattoAccettato } from "@/lib/server/contatti-store";
+
+/**
+ * Chi puo' scriversi in chat (voce 36, 13/8): gli AMICI come sempre, **oppure**
+ * chi ha una richiesta di contatto accettata. Il permesso si allarga, la
+ * regola non cambia: senza uno dei due il filo non si apre.
+ *
+ * ⚠️ Le due letture partono INSIEME. In serie sarebbero due viaggi al database
+ * per ogni apertura di conversazione, su una pagina che si ricarica da sola
+ * ogni venti secondi.
+ */
+const puoScrivere = async (a: string, b: string): Promise<boolean> => {
+  const [amici, contatto] = await Promise.all([
+    areFriends(a, b),
+    contattoAccettato(a, b),
+  ]);
+  return possonoScriversi({ amici, contattoAccettato: contatto });
+};
 
 /**
  * Il tipo dell'app social: un Hono generico, così le rotte appese qui vedono
@@ -103,7 +122,7 @@ export const registerSocialMessages = (app: SocialApp) => {
           SELECT "name", "handle", "image" FROM "user" WHERE "id" = ${target} LIMIT 1
         `);
         const other = rowsOf(ur)[0] ?? null;
-        const friend = await areFriends(me, target);
+        const friend = await puoScrivere(me, target);
         if (!friend) return c.json({ messages: [], friend: false, other });
         const r: any = await db.execute(sql`
           SELECT "id", "text", "senderId",
@@ -145,7 +164,7 @@ export const registerSocialMessages = (app: SocialApp) => {
       if (!target) return c.json({ error: "not-found" }, 404);
       if (target === me) return c.json({ error: "self" }, 400);
       if (await isBlocked(me, target)) return c.json({ error: "blocked" }, 403);
-      if (!(await areFriends(me, target))) {
+      if (!(await puoScrivere(me, target))) {
         return c.json({ error: "not-friends" }, 403);
       }
       const text = c.req.valid("json").text.trim();
@@ -204,6 +223,10 @@ export const registerSocialMessages = (app: SocialApp) => {
             db.execute(sql`DELETE FROM "friendship"
               WHERE ("requesterId" = ${me} AND "addresseeId" = ${target})
                  OR ("requesterId" = ${target} AND "addresseeId" = ${me})`),
+            // ⚠️ Voce 36: senza questa riga bloccare qualcuno lo toglieva dalla
+            // vista e gli lasciava una richiesta di contatto in attesa — cioe'
+            // esattamente la cosa da cui uno si stava proteggendo.
+            chiudiRichiesteFra(me, target),
           ]);
         }
         logActivity(me, `user.${kind}`, target, handle);
