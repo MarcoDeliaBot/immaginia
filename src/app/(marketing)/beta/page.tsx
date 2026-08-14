@@ -5,6 +5,11 @@ import { SCALA_BETA } from "@/features/premi/premi";
 import { CONDIZIONI_SEGNALAZIONE } from "@/features/premi/segnalazioni";
 import { PREZZO_ANNO } from "@/features/prezzi/prezzi";
 import { Briciole } from "@/components/briciole";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import {
+  BlocchiPagina,
+  riscrittura,
+} from "@/lib/page-content-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // I BETA TESTER (30/7 — punto 3, decisione di Marco).
@@ -44,16 +49,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.immaginia.com/beta" },
 };
 
-export default function BetaPage() {
+export default async function BetaPage() {
+  const contenuto = await contenutoPubblicatoDiPagina("beta");
   return (
     <main className="mx-auto max-w-3xl px-5 py-14" data-testid="pagina-beta">
       <Briciole percorso="/beta" className="mt-0 mb-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
       <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
-        Diventa beta tester
+        {riscrittura(contenuto, "hero", "heading") ?? "Diventa beta tester"}
       </h1>
       <p className="mt-3 text-[17px] leading-7 text-slate-600">
-        Immaginia è nuovo, e le cose che non funzionano le trova chi lo usa —
-        non chi lo scrive. Se ce le dici, ti paghiamo in mesi di Pro.
+        {riscrittura(contenuto, "hero", "body") ?? (
+          <>
+            Immaginia è nuovo, e le cose che non funzionano le trova chi lo usa
+            — non chi lo scrive. Se ce le dici, ti paghiamo in mesi di Pro.
+          </>
+        )}
       </p>
 
       {/* ── LA SCALA, COL NUMERO ── */}
@@ -193,6 +203,7 @@ export default function BetaPage() {
         scontati alla cassa. Se ne guadagni {SCALA_BETA[1].mesi} usi Immaginia
         Pro per un anno senza pagare niente.
       </p>
+      <BlocchiPagina contenuto={contenuto} />
     </main>
   );
 }

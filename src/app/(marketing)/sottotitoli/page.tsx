@@ -33,6 +33,7 @@ export default function SottotitoliPage() {
   return (
     <ToolLanding
       current="/sottotitoli"
+      pagina="sottotitoli"
       testId="tool-sottotitoli"
       h1="Sottotitoli per i tuoi video"
       lead="Scritti a mano, incollati da un copione o trascritti dall'audio. La trascrizione gira sul tuo computer: l'audio non viene caricato su nessun server, nostro o di altri — non perché lo promettiamo, ma perché non esce dal browser."

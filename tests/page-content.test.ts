@@ -125,8 +125,8 @@ describe("contenuti di pagina · lettura tollerante", () => {
     });
     const parsed = parsePageContent(stored);
     assert.equal(parsed?.blocks[0].heading, "Titolo");
-    assert.equal(parsed?.theme.accent, "#111111");
-    assert.equal(parsed?.theme.density, "ariosa");
+    assert.equal(parsed?.theme?.accent, "#111111");
+    assert.equal(parsed?.theme?.density, "ariosa");
   });
 });
 

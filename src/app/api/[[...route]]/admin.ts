@@ -47,7 +47,9 @@ import {
 } from "@/lib/server/page-content-store";
 import {
   EDITABLE_PAGES,
+  SEZIONI_PER_PAGINA,
   isEditablePage,
+  paginaUsaTema,
   sanitizePageContent,
 } from "@/lib/page-content";
 import {
@@ -978,6 +980,15 @@ const app = new Hono<{ Variables: AdminVariables }>()
         key,
         ...value,
       })),
+      // Le sezioni riscrivibili sono quelle di QUESTA pagina. Il pannello
+      // non deve offrire campi che il server poi scarta: prima mostrava le
+      // cinque della home su ogni pagina, e su /prezzi quattro riscritture
+      // su cinque si salvavano per poi non applicarsi da nessuna parte.
+      sezioni: SEZIONI_PER_PAGINA[page] ?? [],
+      // Se questa pagina il tema non lo applica, il pannello non deve
+      // nemmeno mostrarne i comandi: un colore che si cambia e non si vede
+      // è una promessa falsa, e il server lo scarta comunque.
+      tema: paginaUsaTema(page),
       // `null` = la pagina usa i suoi testi predefiniti: il pannello lo dice.
       content,
       history: history.map((version) => ({
@@ -1008,7 +1019,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
       // stato davvero salvato, invece di credere di aver salvato altro.
       return c.json({
         ok: true,
-        content: sanitizePageContent(c.req.valid("json").content),
+        // Ripulito **per questa pagina**: la risposta mostra ciò che è stato
+        // davvero conservato, riscritture scartate comprese.
+        content: sanitizePageContent(c.req.valid("json").content, page),
       });
     },
   );
