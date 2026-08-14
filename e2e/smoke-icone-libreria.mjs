@@ -169,6 +169,35 @@ check(
   "ma le categorie si vedono lo stesso, quindi il pannello non è vuoto",
 );
 
+console.log("\n── 4a. il valore già presente è visibile senza cercarlo ──");
+check(
+  (await pg.locator('[data-testid="cat-card-icons"]').innerText()).includes("12k+"),
+  "la categoria Icone dichiara subito la profondità della libreria (12k+)",
+);
+check(
+  (await pg.locator('[data-testid="cat-card-collage"]').count()) === 1,
+  "Mosaici e griglie hanno un ingresso diretto nel pannello Elementi",
+);
+check(
+  (await pg.locator('[data-testid="cat-card-collage"]').innerText()).includes("8"),
+  "l'ingresso Mosaici mostra gli 8 layout disponibili",
+);
+await pg.locator('[data-testid="cat-card-collage"]').click();
+await pg.waitForSelector('[data-testid="collage-section"]', {
+  state: "visible",
+  timeout: 30_000,
+});
+check(
+  (await pg.locator('[data-testid="collage-layouts"] [data-testid^="collage-"]').count()) === 8,
+  "il clic apre davvero gli 8 mosaici editabili già presenti",
+);
+// Si torna a Elementi per non alterare le verifiche storiche successive.
+await pg.locator('[data-testid="sidebar-shapes"]').click();
+await pg.waitForSelector('[data-testid="shapes-search"]', {
+  state: "visible",
+  timeout: 30_000,
+});
+
 console.log("\n── 4b. ⚠️ IL CARICAMENTO DIFFERITO, GUARDANDO LA RETE ──");
 // La 4 dice solo che la sezione non è nel DOM. Questa guarda che cosa il
 // browser SCARICA, in un contesto nuovo e prima di qualunque ricerca: è

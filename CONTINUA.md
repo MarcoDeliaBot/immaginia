@@ -51,6 +51,35 @@ versione online. Un deploy fallito non cambia numero, data o commit mostrati.
 Questo blocco è soltanto documentale e di riconciliazione: **nessun push e
 nessun deploy** sono stati eseguiti.
 
+## 14 agosto 2026 — HyCanvas e Presenton: il divario vero, non quello apparente
+
+Marco ha portato schermate e una richiesta esplicita: mosaici, dati e codici,
+icone anche animate, testo, font, moltissimi template, una Community viva e
+un'esperienza piacevole. L'audit ha letto le fonti ufficiali dei due prodotti,
+ha aperto le loro superfici pubbliche e ha confrontato il risultato col sito e
+col codice Immaginia.
+
+**Il dato più importante:** non manca tutto. Immaginia possiede già 12.294
+icone vettoriali, cornici e 8 mosaici, QR e barcode, tabelle e statistiche, tre
+grafici, 100 sticker, 155 font curati, 14 template incorporati, presentazioni
+AI modificabili e una Community. Il primo divario è che molte di queste cose
+sono sparse, nascoste nelle preferenze o non dichiarano la propria ampiezza.
+I vuoti veri sono sei grafici, elementi animati, upload/abbinamenti font,
+quantità e qualità dei template/layout e strumenti di scoperta/riuso della
+Community.
+
+Entrano quattro voci: **138** libreria unificata e gradevole, **139** dati
+visuali completi, **140** icone e sticker animati, **141** Template Studio e
+presentazioni ricche. Le voci esistenti 15, 33, 37, 115, 125 e 134 non vengono
+duplicate: restano i motori e i confini dei lavori già registrati. L'audit
+completo è in `docs/AUDIT-HYCANVAS-PRESENTON.md`.
+
+**Licenze:** HyCanvas è un riferimento funzionale sotto Elastic License 2.0:
+zero codice, asset, template o interfacce copiati. Presenton è Apache-2.0, ma
+si costruisce comunque una grammatica Immaginia indipendente e tracciabile.
+La prima tranche della 138 è in lavorazione: far emergere i mosaici e la
+dimensione reale delle categorie direttamente dentro Elementi.
+
 ## 14 agosto 2026 — la voce 108 esce dalla coda: dall'editor si esce da una porta sola
 
 Fino a ieri l'unica protezione dell'uscita era `beforeunload`, che il browser

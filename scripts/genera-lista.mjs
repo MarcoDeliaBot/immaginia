@@ -92,7 +92,7 @@ const PARZIALI = new Set([
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
   "105",
 ]);
-const IN_LAVORAZIONE = new Set([]);
+const IN_LAVORAZIONE = new Set(["138"]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
@@ -151,6 +151,10 @@ const PROSSIMI_ESPLICITI = new Map([
   ["135", "Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità."],
   ["136", "Completare il prototipo del core PhotoBook e della prima proposta intelligente: import robusto, curation, famiglie estetiche, geometria unica editor/PDF e prova di stampa. Non introdurre un secondo canvas o renderer senza una misura che lo giustifichi."],
   ["137", "Definire una ricevuta canonica dell'ultimo deploy riuscito e far leggere la stessa sorgente ad Admin e footer; distinguere sempre versione online e checkout in preparazione, con prove su successo, fallimento e commit locale avanti."],
+  ["138", "Completare la libreria creativa unificata: rendere raggiungibili in massimo due gesti mosaici, icone, dati/codici, template e presentazioni AI, con categorie, quantità, ricerca e prove su computer e telefono."],
+  ["139", "Aggiungere i sei grafici mancanti e un'unica fonte dati editabile/importabile CSV o JSON; provare salvataggio, riapertura, undo, accessibilità ed export senza rasterizzare."],
+  ["140", "Definire formati e collezioni commercialmente compatibili, poi costruire catalogo, anteprima e controlli per icone/adesivi animati con fallback statico, riduci movimento ed export coerente."],
+  ["141", "Costruire il Template Studio e portare il catalogo per tappe ad almeno 60 layout e 200 template modificabili, con categorie, densità, limiti di contenuto, Brand Kit e prove sui casi estremi."],
 ]);
 
 const profiloVoce = (voce) => {

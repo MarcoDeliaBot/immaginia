@@ -78,6 +78,7 @@ import {
   Hexagon,
   Pentagon,
   Frame,
+  LayoutGrid,
   QrCode,
   Shapes,
   Sparkles,
@@ -669,16 +670,22 @@ export const ShapeSidebar = ({
   };
 
   // Card categorie (home) — colori pastello alla Canva
-  const CATS: { k: Exclude<ElemView, null>; label: TranslationKey; icon: any; tile: string }[] = [
+  const CATS: {
+    k: Exclude<ElemView, null>;
+    label: TranslationKey;
+    icon: any;
+    tile: string;
+    count?: string;
+  }[] = [
     { k: "shapes", label: "shapes.cat.shapes", icon: Shapes, tile: "bg-teal-100 text-teal-700" },
     { k: "buttons", label: "shapes.cat.buttons", icon: MousePointerClick, tile: "bg-orange-100 text-orange-700" },
     // Frecce UNITE dentro "Linee e frecce" (Marco 19/7): una card sola
     { k: "lines", label: "shapes.cat.lines", icon: ArrowBigRight, tile: "bg-sky-100 text-sky-700" },
-    { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700" },
+    { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700", count: "12k+" },
     { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
-    { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700" },
-    { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700" },
-    { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700" },
+    { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700", count: String(STICKERS.length) },
+    { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700", count: String(FRAME_CATALOG.length) },
+    { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "3" },
     { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
   ];
 
@@ -876,17 +883,42 @@ export const ShapeSidebar = ({
                 >
                   <span
                     className={cn(
-                      "w-full aspect-square max-w-[84px] rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md",
+                      "relative w-full aspect-square max-w-[84px] rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md",
                       c.tile,
                     )}
                   >
                     <c.icon className="size-8" />
+                    {c.count && (
+                      <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-700 shadow-sm">
+                        {c.count}
+                      </span>
+                    )}
                   </span>
                   <span className="text-[13px] font-medium text-slate-700 leading-tight">
                     {t(c.label)}
                   </span>
                 </button>
               ))}
+              {/* Il collage esisteva gia', ma viveva nel pannello Cornici,
+                  nascosto per impostazione predefinita. Una persona che cerca
+                  un mosaico non deve sapere che tecnicamente e' una griglia
+                  di cornici: questa card apre direttamente il motore vero. */}
+              <button
+                type="button"
+                data-testid="cat-card-collage"
+                onClick={() => onChangeActiveTool("frames")}
+                className="group flex flex-col items-center gap-1.5"
+              >
+                <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
+                  <LayoutGrid className="size-8" />
+                  <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-700 shadow-sm">
+                    8
+                  </span>
+                </span>
+                <span className="text-[13px] font-medium leading-tight text-slate-700">
+                  {t("collage.title")}
+                </span>
+              </button>
               {/* QR dentro Elementi (Marco 18/7): apre il pannello QR
                   completo — la voce in barra è ora opzionale */}
               <button

@@ -4638,6 +4638,14 @@ const CODA_CANONICA = [
   // quello realmente online. La ricevuta dell'ultimo deploy riuscito alimenta
   // Admin e footer; la preparazione compare soltanto quando i due stati divergono.
   { voce: 137, nome: "versione online e ultimo aggiornamento", stato: "Versione online e data dell ultimo aggiornamento", pubblica: "Versione online e ultimo aggiornamento" },
+  // 14/8: confronto chiesto da Marco con HyCanvas e Presenton. La prima voce
+  // rende finalmente visibile il valore gia' presente; le altre tre chiudono
+  // assenze misurate. Restano fuori dalla promessa pubblica finche' non hanno
+  // almeno una prima tranche verificata.
+  { voce: 138, nome: "libreria creativa unificata e piacevole", stato: "Libreria creativa unificata e piacevole", pubblica: null },
+  { voce: 139, nome: "dati visuali completi e modificabili", stato: "Dati visuali completi e modificabili", pubblica: null },
+  { voce: 140, nome: "icone e adesivi animati con provenienza", stato: "Icone e adesivi animati con provenienza", pubblica: null },
+  { voce: 141, nome: "Template Studio e presentazioni ricche", stato: "Template Studio e presentazioni ricche", pubblica: null },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
