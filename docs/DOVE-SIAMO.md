@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **96** | **19** | **59** | **1** | **17** | **60** | **36** |
+| **96** | **18** | **60** | **1** | **17** | **60** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -48,7 +48,7 @@
 | **13** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X03** | **Autorizzare e collaudare le vendite Pro, senza aprire Ultra** | Dopo X02 Marco autorizza un collaudo controllato. Oggi /prezzi dichiara correttamente «non si può comprare nulla» e mostra «Entra nella beta»: la migrazione non doveva cambiare quella pagina. Per il collaudo io abilito… |
 | **14** | 🔴 **NON INIZIATA** | 🤖 Io | **137** | **Versione online e data dell'ultimo aggiornamento nel pannello Admin e nel footer — *chiesta da Marco il 14/8 durante l'audit della pubblicazione*** | Definire una ricevuta canonica dell'ultimo deploy riuscito e far leggere la stessa sorgente ad Admin e footer; distinguere sempre versione online e checkout in preparazione, con prove su successo, fallimento e commit locale avanti. |
 | **15** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **138** | **Libreria creativa unificata e piacevole — *chiesta da Marco il 14/8 dopo il confronto diretto con HyCanvas e Presenton*** | Completare la libreria creativa unificata: rendere raggiungibili in massimo due gesti mosaici, icone, dati/codici, template e presentazioni AI, con categorie, quantità, ricerca e prove su computer e telefono. |
-| **16** | 🔴 **NON INIZIATA** | 🤖 Io | **139** | **Dati visuali completi e modificabili — *chiesta da Marco il 14/8; assenza verificata contro HyCanvas*** | Aggiungere i sei grafici mancanti e un'unica fonte dati editabile/importabile CSV o JSON; provare salvataggio, riapertura, undo, accessibilità ed export senza rasterizzare. |
+| **16** | 🟡 **PARZIALE** | 🤖 Io | **139** | **Dati visuali completi e modificabili — *chiesta da Marco il 14/8; prima tranche verificata localmente*** | Aprire un grafico già inserito e modificarne dati, assi, legenda, etichette, palette/Brand Kit e riepilogo accessibile; poi provare riapertura, undo ed export. I 9 tipi e l'import testo/CSV/TSV/JSON sono già verdi localmente. |
 | **17** | 🔴 **NON INIZIATA** | 🤖 Io | **140** | **Icone e adesivi animati con provenienza — *chiesta da Marco il 14/8; assenza verificata*** | Definire formati e collezioni commercialmente compatibili, poi costruire catalogo, anteprima e controlli per icone/adesivi animati con fallback statico, riduci movimento ed export coerente. |
 | **18** | 🟡 **PARZIALE** | 🤝 Marco + io | **X05** | **Ripulire GitHub usando lo stato vivo, non i numeri del 4 agosto** | Io preparo il verdetto finale; Marco decide i gesti pubblici. Stato misurato il 12/8: 6 rami di lavoro oltre main/staging, PR bozze #18 e #7, issue aperte #4, #5, #6, #9; la #3 è già chiusa. |
 | **19** | 🔴 **NON INIZIATA** | 🤖 Io | **141** | **Template Studio e presentazioni ricche, senza pagine bianche — *chiesta da Marco il 14/8; Presenton usato come benchmark funzionale*** | Costruire il Template Studio e portare il catalogo per tappe ad almeno 60 layout e 200 template modificabili, con categorie, densità, limiti di contenuto, Brand Kit e prove sui casi estremi. |
@@ -283,17 +283,17 @@
 
 **Prossimo passo:** Completare la libreria creativa unificata: rendere raggiungibili in massimo due gesti mosaici, icone, dati/codici, template e presentazioni AI, con categorie, quantità, ricerca e prove su computer e telefono.
 
-**Confine completo:** Non parte da zero. Immaginia possiede 12.294 icone vettoriali ricercabili, 100 sticker, cornici fotografiche con riempimento e ritaglio, 8 mosaici, tabelle, tre grafici, QR e barcode, 10 stili di testo, 155 famiglie font curate, 14 template incorporati e presentazioni AI modificabili. Il difetto misurato è che queste capacità vivono in pannelli, categorie e preferenze diverse: una persona vede un foglio bianco e non capisce cosa possiede. Il confine è un ingresso editoriale unico e gradevole: partenze sul foglio vuoto; categorie visive con quantità e anteprime; ricerca trasversale; recenti e preferiti; accesso diretto a mosaici, dati/codici e icone; caricamento differito che non gonfia il primo pacchetto; tastiera, lettore di schermo e telefono. Prove di prodotto: una persona deve raggiungere in massimo due gesti template, mosaico, icona, grafico/tabella, QR e presentazione AI; chiude un pannello senza perdere il lavoro; nessuna categoria vuota o pulsante senza nome. Prima tranche in lavorazione: la card «Collage fotografico» apre il pannello completo dal centro di Elementi e le categorie dichiarano la propria ampiezza senza inventare contenuti.
+**Confine completo:** Non parte da zero. Immaginia possiede 12.294 icone vettoriali ricercabili, 100 sticker, cornici fotografiche con riempimento e ritaglio, 8 mosaici, tabelle, nove grafici, QR e barcode, 10 stili di testo, 155 famiglie font curate, 14 template incorporati e presentazioni AI modificabili. Il difetto misurato è che queste capacità vivono in pannelli, categorie e preferenze diverse: una persona vede un foglio bianco e non capisce cosa possiede. Il confine è un ingresso editoriale unico e gradevole: partenze sul foglio vuoto; categorie visive con quantità e anteprime; ricerca trasversale; recenti e preferiti; accesso diretto a mosaici, dati/codici e icone; caricamento differito che non gonfia il primo pacchetto; tastiera, lettore di schermo e telefono. Prove di prodotto: una persona deve raggiungere in massimo due gesti template, mosaico, icona, grafico/tabella, QR e presentazione AI; chiude un pannello senza perdere il lavoro; nessuna categoria vuota o pulsante senza nome. Prima tranche verificata localmente: «Mosaici e griglie» apre gli 8 layout dal centro di Elementi; categorie e grafici dichiarano l'ampiezza reale; la smoke raggiunge ogni percorso anche su telefono. Restano foglio vuoto, ricerca trasversale, recenti/preferiti comuni e accessi diretti alle altre famiglie.
 
 ---
 
-### 16 · 139 · Dati visuali completi e modificabili — *chiesta da Marco il 14/8; assenza verificata contro HyCanvas*
+### 16 · 139 · Dati visuali completi e modificabili — *chiesta da Marco il 14/8; prima tranche verificata localmente*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Aggiungere i sei grafici mancanti e un'unica fonte dati editabile/importabile CSV o JSON; provare salvataggio, riapertura, undo, accessibilità ed export senza rasterizzare.
+**Prossimo passo:** Aprire un grafico già inserito e modificarne dati, assi, legenda, etichette, palette/Brand Kit e riepilogo accessibile; poi provare riapertura, undo ed export. I 9 tipi e l'import testo/CSV/TSV/JSON sono già verdi localmente.
 
-**Confine completo:** Oggi ChartType copre soltanto barre, torta e linea; tabella e statistiche esistono, così come QR e barcode. Entrano sei famiglie mancanti — barre raggruppate, barre impilate, area, ciambella, dispersione e radar — nello stesso modello editabile, non come immagini. Importazione/incolla CSV e JSON, serie/assi/legenda/etichette, palette/Brand Kit, valori accessibili e riepilogo testuale devono usare una fonte dati unica. Ridimensionamento, salvataggio, riapertura, undo, esportazione SVG/PDF/PNG e contrasto sono gate; dati non validi mostrano riga e colonna, non falliscono in silenzio.
+**Confine completo:** ChartType copre ora nove famiglie: barre, raggruppate, impilate, linea, area, torta, ciambella, dispersione e radar. Testo semplice, serie separate da  | , CSV, TSV e JSON entrano nella stessa fonte; chartType e chartData viaggiano nel JSON del progetto. Il browser ha costruito tutti i nove grafici come gruppi da 9–18 livelli vettoriali, zero immagini, con due serie CSV conservate. Resta aperta: selezionare un grafico già inserito e modificarne dati, assi, legenda, etichette, colori/Brand Kit e testo accessibile; invalidi con riga/colonna; prove di riapertura, undo e tutti gli export. QR e barcode esistenti restano una capacità già consegnata.
 
 ---
 

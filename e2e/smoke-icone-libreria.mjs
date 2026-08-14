@@ -27,7 +27,7 @@
 // campo vuoto prova **soltanto l'assenza visiva**, non che il pacchetto non
 // sia stato scaricato — sono due fatti diversi, e per mesi qui ne era scritto
 // uno al posto dell'altro. Il caricamento differito lo verifica la **sezione
-// 4b**, che guarda la **rete** in un contesto nuovo e prima di qualunque
+// 4c**, che guarda la **rete** in un contesto nuovo e prima di qualunque
 // ricerca: conta i pacchetti scaricati prima e dopo, e se la libreria fosse
 // nel caricamento iniziale cercare non ne aggiungerebbe nessuno.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -157,7 +157,7 @@ console.log("\n── 4. a campo vuoto la sezione non si DISEGNA ──");
 // una sezione non disegnata non dice niente su che cosa il browser abbia
 // scaricato. Era una deduzione con l'aspetto di una misura.
 // Il 21/7 un import statico di `react-icons/bs` portò l'editor da 465 a 752 kB.
-// La prova del caricamento differito sta nella 4b, che guarda la RETE.
+// La prova del caricamento differito sta nella 4c, che guarda la RETE.
 await pg.fill('[data-testid="shapes-search"]', "");
 await pg.waitForTimeout(400);
 check(
@@ -198,7 +198,80 @@ await pg.waitForSelector('[data-testid="shapes-search"]', {
   timeout: 30_000,
 });
 
-console.log("\n── 4b. ⚠️ IL CARICAMENTO DIFFERITO, GUARDANDO LA RETE ──");
+console.log("\n── 4b. nove grafici dati diventano livelli vettoriali veri ──");
+check(
+  (await pg.locator('[data-testid="cat-card-charts"]').innerText()).includes("9"),
+  "la categoria Grafici dichiara le 9 visualizzazioni disponibili",
+);
+await pg.locator('[data-testid="cat-card-charts"]').click();
+await pg.waitForSelector('[data-testid="chart-types"]', {
+  state: "visible",
+  timeout: 30_000,
+});
+check(
+  (await pg.locator('[data-testid="chart-types"] button').count()) === 9,
+  "il selettore contiene davvero 9 tipi",
+);
+await pg.fill(
+  '[data-testid="chart-data"]',
+  "mese,vendite,target\nGen,40,25\nFeb,65,32\nMar,52,44\nApr,80,61",
+);
+for (const tipo of [
+  "bar",
+  "grouped-bar",
+  "stacked-bar",
+  "line",
+  "area",
+  "pie",
+  "donut",
+  "scatter",
+  "radar",
+]) {
+  await pg.locator(`[data-testid="chart-type-${tipo}"]`).click();
+  const prima = await pg.evaluate(() => window.__ed.canvas.getObjects().length);
+  await pg.locator('[data-testid="chart-add"]').click();
+  await pg.waitForFunction(
+    (n) => window.__ed.canvas.getObjects().length > n,
+    prima,
+    { timeout: 20_000 },
+  );
+  const esito = await pg.evaluate(() => {
+    const c = window.__ed.canvas;
+    const ultimo = c.getObjects().at(-1);
+    const risultato = {
+      type: ultimo?.type,
+      name: ultimo?.name,
+      figli: typeof ultimo?.getObjects === "function" ? ultimo.getObjects().length : 0,
+      immagini:
+        typeof ultimo?.getObjects === "function"
+          ? ultimo.getObjects().filter((o) => o.type === "image").length
+          : -1,
+      chartType: ultimo?.chartType,
+      serie: ultimo?.chartData?.series?.length ?? 0,
+      serializzato: ultimo?.toObject(["chartType", "chartData"]),
+    };
+    if (ultimo) c.remove(ultimo);
+    c.renderAll();
+    return risultato;
+  });
+  check(
+    esito.type === "group" &&
+      esito.name === "chart" &&
+      esito.figli > 3 &&
+      esito.immagini === 0 &&
+      esito.chartType === tipo &&
+      esito.serie === 2 &&
+      esito.serializzato?.chartData?.labels?.length === 4,
+    `${tipo}: ${esito.figli} livelli vettoriali, CSV e 2 serie conservati`,
+  );
+}
+await pg.locator('[data-testid="elements-back"]').click();
+await pg.waitForSelector('[data-testid="shapes-search"]', {
+  state: "visible",
+  timeout: 30_000,
+});
+
+console.log("\n── 4c. ⚠️ IL CARICAMENTO DIFFERITO, GUARDANDO LA RETE ──");
 // La 4 dice solo che la sezione non è nel DOM. Questa guarda che cosa il
 // browser SCARICA, in un contesto nuovo e prima di qualunque ricerca: è
 // l'unica forma che dimostra il rinvio invece di dedurlo.

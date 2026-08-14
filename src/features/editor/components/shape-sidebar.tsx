@@ -685,7 +685,7 @@ export const ShapeSidebar = ({
     { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
     { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700", count: String(STICKERS.length) },
     { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700", count: String(FRAME_CATALOG.length) },
-    { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "3" },
+    { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "9" },
     { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
   ];
 
@@ -1240,18 +1240,25 @@ export const ShapeSidebar = ({
         {showSection("charts") && !qq && (
           <div className="px-4 pt-3 pb-4 space-y-2.5">
             <SectionTitle>{t("shapes.cat.charts")}</SectionTitle>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-3 gap-1" data-testid="chart-types">
               {([
                 ["bar", t("shapes.charts.bar")],
-                ["pie", t("shapes.charts.pie")],
+                ["grouped-bar", t("shapes.charts.groupedBar")],
+                ["stacked-bar", t("shapes.charts.stackedBar")],
                 ["line", t("shapes.charts.line")],
+                ["area", t("shapes.charts.area")],
+                ["pie", t("shapes.charts.pie")],
+                ["donut", t("shapes.charts.donut")],
+                ["scatter", t("shapes.charts.scatter")],
+                ["radar", t("shapes.charts.radar")],
               ] as [ChartType, string][]).map(([v, l]) => (
                 <button
                   key={v}
                   type="button"
+                  data-testid={`chart-type-${v}`}
                   onClick={() => setChartType(v)}
                   className={
-                    "text-[13px] rounded-md border px-1 py-2 transition " +
+                    "text-[12.5px] leading-tight rounded-md border px-1 py-2 transition " +
                     (chartType === v
                       ? "border-primary bg-primary text-white"
                       : "hover:border-primary/50")
@@ -1262,14 +1269,26 @@ export const ShapeSidebar = ({
               ))}
             </div>
             <textarea
+              data-testid="chart-data"
               value={chartText}
               onChange={(e) => setChartText(e.target.value)}
               rows={4}
               className="w-full text-[13px] border rounded-md p-2 font-mono outline-none focus:border-primary/60"
               placeholder={t("shapes.charts.placeholder")}
             />
+            <div className="flex flex-wrap gap-1" data-testid="chart-formats">
+              {["A: 40", "CSV", "TSV", "JSON"].map((formato) => (
+                <span
+                  key={formato}
+                  className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[11.5px] font-medium text-violet-700"
+                >
+                  {formato}
+                </span>
+              ))}
+            </div>
             <button
               type="button"
+              data-testid="chart-add"
               onClick={addChart}
               className="w-full rounded-md bg-primary text-white text-[14px] py-2.5 hover:brightness-105 transition"
             >
@@ -1278,6 +1297,13 @@ export const ShapeSidebar = ({
             <p className="text-[13.5px] text-muted-foreground">
               {t("shapes.charts.hint")}
             </p>
+            {(chartType === "grouped-bar" ||
+              chartType === "stacked-bar" ||
+              chartType === "scatter") && (
+              <p className="rounded-md bg-violet-50 px-2 py-1.5 text-[12.5px] text-violet-800">
+                {t("shapes.charts.multiHint")}
+              </p>
+            )}
           </div>
         )}
 

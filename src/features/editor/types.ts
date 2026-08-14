@@ -76,6 +76,10 @@ export const JSON_KEYS = [
   // il NOME, e la deformazione si rifà al rendering.
   "textMesh",
   "label",
+  // Grafici #139: conservare la fonte evita di trasformare i dati in soli
+  // rettangoli/tracciati impossibili da ricostruire dopo salvataggio e undo.
+  "chartType",
+  "chartData",
   "frameName",
   // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
   // il legame fra le due caselle si perderebbe e la linea tornerebbe un

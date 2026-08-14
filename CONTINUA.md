@@ -80,6 +80,28 @@ si costruisce comunque una grammatica Immaginia indipendente e tracciabile.
 La prima tranche della 138 è in lavorazione: far emergere i mosaici e la
 dimensione reale delle categorie direttamente dentro Elementi.
 
+### Prima consegna locale: mosaici visibili e dati da 3 a 9 grafici
+
+Il primo problema era di scoperta: gli 8 mosaici esistevano nel pannello
+Cornici, ma chi apriva Elementi non li vedeva. Ora hanno una card diretta
+«Mosaici e griglie» con quantità reale; Icone dichiara `12k+` e anche sticker,
+cornici e grafici mostrano l'ampiezza senza gonfiare i cataloghi. La prova
+browser apre davvero tutti gli 8 layout e mantiene la libreria icone caricata
+soltanto quando si cerca.
+
+La voce 139 avanza da 3 a **9 grafici vettoriali**: barre, raggruppate,
+impilate, linea, area, torta, ciambella, dispersione e radar. La stessa casella
+accetta il formato storico, serie con `|`, CSV, TSV e JSON. Tipo e fonte dati
+restano nel JSON del gruppo per salvataggio e undo; non si ricavano domani dai
+rettangoli. Nel browser tutti e nove sono diventati gruppi da 9–18 livelli,
+zero immagini, con CSV e due serie conservati. Test parser/cablaggio 4/4,
+traduzioni 36/36, ESLint e TypeScript verdi.
+
+**Confine onesto:** non è ancora un foglio dati completo. Restano modifica di
+un grafico già inserito, assi, legenda, palette/Brand Kit, riepilogo accessibile,
+errori con riga/colonna e prove riapertura/undo/export. Per questo la 139 è
+🟡 parziale e la 138 resta 🔵 in lavorazione. Nessun push o deploy.
+
 ## 14 agosto 2026 — la voce 108 esce dalla coda: dall'editor si esce da una porta sola
 
 Fino a ieri l'unica protezione dell'uscita era `beforeunload`, che il browser
