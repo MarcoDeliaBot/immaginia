@@ -336,12 +336,23 @@ export interface OpzioniGif {
 }
 
 /** Il file GIF89a completo. Puro: nessun DOM, nessun worker. */
+// ── ⚠️ `<ArrayBuffer>` NON È DECORAZIONE (prerequisito, 14/8) ─────────────
+// Da TypeScript 5.7 `Uint8Array` è generico sul tipo di buffer e il suo
+// default è `ArrayBufferLike`, che comprende anche `SharedArrayBuffer`. Le
+// firme del DOM — `Blob`, `ImageData`, `crypto.subtle.digest` — vogliono un
+// `ArrayBuffer` vero, quindi il tipo di default non ci passa e `next build`
+// si ferma sul controllo dei tipi.
+// ⚠️ La correzione NON è un cast: è dire la verità. Questa funzione alloca
+// il suo buffer con `new`, quindi restituisce **sempre** un `ArrayBuffer`
+// normale — l'annotazione larga prometteva una genericità che il codice non
+// ha mai avuto. Nessuna copia in più, nessun `any`, nessun comportamento
+// cambiato: cambia solo cosa il tipo dichiara.
 export const codificaGif = ({
   larghezza,
   altezza,
   fotogrammi,
   ripetizioni = 0,
-}: OpzioniGif): Uint8Array => {
+}: OpzioniGif): Uint8Array<ArrayBuffer> => {
   if (larghezza <= 0 || altezza <= 0) throw new Error("misure non valide");
   if (!fotogrammi.length) throw new Error("nessun fotogramma");
 
