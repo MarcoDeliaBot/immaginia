@@ -386,6 +386,46 @@ export const AMBIENTE: VoceAmbiente[] = [
     senza: "niente, se c'è `AUTH_URL`. È il nome della v4",
     schema: url,
   },
+  // ── IL FEED «SCOPRI» (voce 38, 14/8) ─────────────────────────────────────
+  // ⚠️ Tutte di classe «funzione» — senza, quella funzione resta spenta e il
+  // resto sta in piedi — e il valore di partenza è SPENTO: senza nessuna di
+  // queste la galleria serve il feed di prima, che funziona. Sono la leva per
+  // accenderlo un poco alla volta, non un requisito per stare in piedi.
+  {
+    nome: "FEED_SEGRETO",
+    classe: "funzione",
+    area: "galleria",
+    senza: "il feed nuovo non si accende: senza segreto non si firmano i cursori, e uno diverso per istanza darebbe una galleria che si comporta in modo diverso a ogni richiesta",
+    schema: z.string().trim().min(32),
+  },
+  {
+    nome: "FEED_ACCESO",
+    classe: "funzione",
+    area: "galleria",
+    senza: "il feed nuovo resta spento per tutti — è l'interruttore di emergenza, e vince sulla percentuale",
+    schema: testo,
+  },
+  {
+    nome: "FEED_ROLLOUT",
+    classe: "funzione",
+    area: "galleria",
+    senza: "nessuno entra nel feed nuovo: la percentuale parte da zero",
+    schema: testo,
+  },
+  {
+    nome: "FEED_VERSIONE",
+    classe: "funzione",
+    area: "galleria",
+    senza: "si serve la versione predefinita. Con il nome di una versione storica si torna a quella, senza riaccendere l'esperimento a tre bracci",
+    schema: testo,
+  },
+  {
+    nome: "FEED_EPOCA",
+    classe: "funzione",
+    area: "galleria",
+    senza: "niente. Alzandola si invalidano in blocco i cursori già emessi: è ciò che rende un rollback immediato invece che «da quando ognuno ricomincia»",
+    schema: testo,
+  },
 ];
 
 export const NOMI_AMBIENTE: string[] = AMBIENTE.map((v) => v.nome);

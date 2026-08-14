@@ -18,6 +18,7 @@ import { sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { ensureSocialSafetyTables } from "@/db/ensure-product-tables";
+import { REGOLE_CATEGORIA } from "@/lib/feed/formato-foglio";
 import { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
 
 /** Riga generica che arriva da una `db.execute` in SQL raw. */
@@ -233,22 +234,21 @@ export const withTags = async <T extends SocialRow>(
  * RICERCA (S4): condizione SQL per la CATEGORIA/formato, dedotta da
  * larghezza×altezza (stessa logica di projectKind lato client). Zero migrate.
  */
+// ⚠️ Le soglie NON stanno più qui (voce 38, 13/8). Erano scritte a mano in SQL,
+// e il feed ne ha bisogno anche in TypeScript per distribuire le categorie
+// dentro una finestra: due copie sarebbero derivate al primo formato nuovo. Ora
+// la tabella vive in `lib/feed/formato-foglio.ts` e questa funzione la TRADUCE
+// in SQL invece di riscriverla. Un `kind` sconosciuto continua a valere
+// «locandina», come prima.
 export const kindCond = (kind: string): SQL => {
   const ratio = sql`(pd."width"::float / NULLIF(pd."height", 0)::float)`;
-  switch (kind) {
-    case "a4":
-      return sql`(pd."width" = 794 AND pd."height" = 1123)`;
-    case "post":
-      return sql`abs(${ratio} - 1) < 0.02`;
-    case "story":
-      return sql`abs(${ratio} - 0.5625) < 0.03`;
-    case "presentation":
-      return sql`abs(${ratio} - 1.7778) < 0.03`;
-    case "card":
-      return sql`abs(${ratio} - 1.9108) < 0.05`;
-    default: // poster
-      return sql`abs(${ratio} - 0.75) < 0.03`;
+  const regola =
+    REGOLE_CATEGORIA.find((r) => r.categoria === kind) ??
+    REGOLE_CATEGORIA.filter((r) => r.categoria === "poster")[0];
+  if ("misura" in regola) {
+    return sql`(pd."width" = ${regola.misura.larghezza} AND pd."height" = ${regola.misura.altezza})`;
   }
+  return sql`abs(${ratio} - ${regola.proporzione}) < ${regola.tolleranza}`;
 };
 
 /** MESSAGGI (S4): due utenti sono AMICI (friendship accepted)? Resiliente. */

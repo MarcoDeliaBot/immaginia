@@ -123,7 +123,11 @@ export const applyMusaV2Diversity = (
 // FNV-1a: deterministico, senza dipendenze, e soprattutto **stabile** — la
 // stessa identità finisce sempre nello stesso secchio, senza cookie di
 // profilazione né tabella esterna.
-const identityHash = (identity: string): number => {
+// ⚠️ Esportata dal 13/8 (voce 38): il feed v3 ne ha bisogno per il seme della
+// varietà e per il confronto offline. Una SECONDA implementazione della stessa
+// impronta avrebbe voluto dire due sorteggi diversi che si somigliano — cioè
+// esattamente il tipo di divergenza silenziosa che la voce 38 chiude.
+export const improntaStabile = (identity: string): number => {
   let hash = 2_166_136_261;
   for (let index = 0; index < identity.length; index += 1) {
     hash ^= identity.charCodeAt(index);
@@ -135,7 +139,7 @@ const identityHash = (identity: string): number => {
 // Assegnazione A/B stabile: lo stesso utente (o anonimo) resta nella stessa
 // variante senza cookie di profilazione né tabella esterna.
 export const assignRankingVariant = (identity: string): RankingVariant =>
-  identityHash(identity) % 2 === 0 ? "control" : "musa";
+  improntaStabile(identity) % 2 === 0 ? "control" : "musa";
 
 /**
  * Esperimento a tre bracci di MUSA V2: beauty (controllo), MUSA V1 e MUSA V2.
@@ -144,7 +148,7 @@ export const assignRankingVariant = (identity: string): RankingVariant =>
  * fatto di aver cambiato qualcosa.
  */
 export const assignRankingVariantV2 = (identity: string): RankingVariantV2 => {
-  const bucket = identityHash(identity) % 3;
+  const bucket = improntaStabile(identity) % 3;
   return bucket === 0 ? "control" : bucket === 1 ? "musa" : "musa2";
 };
 

@@ -1070,3 +1070,38 @@ export const pianiAssegnati = pgTable("piano_assegnato", {
   scadeIl: timestamp("scadeIl", { mode: "date" }),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
+
+// ── VOCE 38 (14/8): LA SCORSA DEL FEED «SCOPRI».
+// L'ordine dei primi 240 posti si calcola UNA VOLTA e si salva qui; le pagine
+// successive sono una fetta di questo elenco. Senza, la fila si ricalcola a
+// ogni pagina e si muove sotto chi scorre — i candidati «gia' amati» sono
+// ordinati per numero di mi piace, che cambia mentre la persona guarda, e
+// tornano doppioni e buchi con un cursore che sembrava impedirli.
+//
+// Il cursore consegnato al browser e' `v1.<id>.<firma>` e non contiene niente:
+// tutto cio' che lega la scorsa a chi l'ha aperta sta in queste colonne, e si
+// riconfronta a ogni pagina.
+export const feedScorse = pgTable("feed_scorsa", {
+  id: text("id").primaryKey(),
+  /**
+   * Impronta HMAC di chi guarda: mai l'identita' in chiaro, mai l'indirizzo IP.
+   * ⚠️ Resta un dato PSEUDONIMIZZATO — identifica stabilmente la stessa
+   * persona — non un dato anonimo. Per questo la riga scade dopo mezz'ora.
+   */
+  semePseudonimo: text("semePseudonimo").notNull(),
+  sort: text("sort").notNull(),
+  limite: integer("limite").notNull(),
+  /** Impronta dei filtri normalizzati: lega la scorsa alla domanda che l'ha aperta. */
+  improntaFiltri: text("improntaFiltri").notNull(),
+  /** Cambia quando si torna indietro: invalida in blocco i cursori gia' emessi. */
+  epoca: integer("epoca").notNull(),
+  versione: text("versione").notNull(),
+  /** L'istante che congela il catalogo, come timestamp. */
+  istante: timestamp("istante", { mode: "date" }).notNull(),
+  /** Gli id in ordine, come JSON. */
+  ordine: text("ordine").notNull(),
+  creatoIl: timestamp("creatoIl", { mode: "date" }).notNull().defaultNow(),
+  scadeIl: timestamp("scadeIl", { mode: "date" }).notNull(),
+}, (table) => [
+  index("feed_scorsa_scadenza_idx").on(table.scadeIl),
+]);

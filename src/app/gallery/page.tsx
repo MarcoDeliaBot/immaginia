@@ -13,7 +13,7 @@
 // reindirizzato qui (next.config).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -27,6 +27,15 @@ import { SavedView } from "@/features/social/saved-view";
 import { enSocial } from "@/lib/i18n/en-social";
 import { enGallery } from "@/lib/i18n/en-gallery";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import {
+  accodaRisposta,
+  apriRichiesta,
+  azzeraSeCambiata,
+  chiaveScorsa,
+  scorsaIniziale,
+  urlScorsa,
+  type StatoScorsa,
+} from "@/features/social/scorsa-galleria";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
@@ -83,22 +92,36 @@ export default function GalleryPage() {
     }
   }, []);
 
-  const urlFor = (tb: Tab, p: number, qv: string, kv: string | null, tv: string | null) => {
-    if (tb === "seguiti") return `/api/social/feed/following?page=${p}&limit=24`;
-    if (tb === "classifica") return `/api/social/leaderboard?page=${p}&limit=24`;
-    const extra =
-      (tb === "esplora" && qv ? `&q=${encodeURIComponent(qv)}` : "") +
-      (tb === "esplora" && kv ? `&kind=${kv}` : "") +
-      (tb === "esplora" && tv ? `&tag=${encodeURIComponent(tv)}` : "");
-    return `/api/social/explore?sort=${tb === "scopri" ? "quality" : "recent"}&page=${p}&limit=24${extra}`;
-  };
+  // ── LA SCORSA (voce 38) ───────────────────────────────────────────────────
+  // Lo stato vive in un ref e non in `useState` di proposito: `load` deve
+  // leggere il cursore e il gettone AGGIORNATI, non quelli catturati alla
+  // creazione della funzione. Con lo stato in React servirebbero dipendenze
+  // che rifanno `load` a ogni pagina, e il `useEffect` sotto ricaricherebbe da
+  // capo a ogni caricamento — cioè il difetto opposto.
+  const scorsa = useRef<StatoScorsa>(scorsaIniziale(chiaveScorsa("esplora", "", null, null)));
+  const inVolo = useRef<AbortController | null>(null);
 
   const load = useCallback(
     async (tb: Tab, p: number, qv: string, kv: string | null, tv: string | null) => {
+      const chiave = chiaveScorsa(tb, qv, kv, tv);
+      // Cambiata la domanda, si ricomincia: cursore compreso.
+      if (p === 1) scorsa.current = azzeraSeCambiata(scorsa.current, chiave);
+      const aperta = apriRichiesta(scorsa.current);
+      scorsa.current = aperta.stato;
+
+      // La richiesta precedente non serve più: annullarla è ciò che impedisce a
+      // una ricerca abbandonata di accodare i propri risultati dopo la nuova.
+      inVolo.current?.abort();
+      const controllo = new AbortController();
+      inVolo.current = controllo;
+
       setLoading(true);
       if (p === 1) setNeedLogin(false);
       try {
-        const res = await fetch(urlFor(tb, p, qv, kv, tv));
+        const res = await fetch(
+          urlScorsa({ tab: tb, pagina: p, q: qv, kind: kv, tag: tv, cursore: scorsa.current.cursore }),
+          { signal: controllo.signal },
+        );
         if (res.status === 401) {
           setNeedLogin(true);
           setDesigns([]);
@@ -107,19 +130,30 @@ export default function GalleryPage() {
         }
         const json = await res.json();
         const experiment = json?.experiment;
-        const data: PublicDesign[] = (json?.data ?? []).map(
-          (design: PublicDesign) => ({
-            ...design,
-            experimentId: experiment?.id,
-            rankingVariant: experiment?.variant,
-          }),
-        );
-        setDesigns((cur) => (p === 1 ? data : [...cur, ...data]));
-        setNextPage(json?.nextPage ?? null);
-      } catch {
+        const decorati = (json?.data ?? []).map((design: PublicDesign) => ({
+          ...design,
+          experimentId: experiment?.id,
+          rankingVariant: experiment?.variant,
+        }));
+        const dopo = accodaRisposta(scorsa.current, aperta.gettone, p, {
+          ...json,
+          data: decorati,
+        });
+        // Identità invariata = gettone vecchio = risposta arrivata tardi.
+        if (dopo === scorsa.current) return;
+        scorsa.current = dopo;
+        setDesigns(dopo.elementi as unknown as PublicDesign[]);
+        setNextPage(dopo.paginaSuccessiva);
+      } catch (errore) {
+        // Un annullamento NON è un guasto: spegnere `nextPage` qui vorrebbe
+        // dire fermare la galleria ogni volta che si digita nella ricerca.
+        if ((errore as Error)?.name === "AbortError") return;
         setNextPage(null);
       } finally {
-        setLoading(false);
+        if (inVolo.current === controllo) {
+          inVolo.current = null;
+          setLoading(false);
+        }
       }
     },
     [],

@@ -58,6 +58,7 @@ export const MIGRATED_TABLES = [
   "brand_kit",
   "project.quality",
   "user.lastSeenAt",
+  "feed_scorsa",
   "brand_kit.multi",
   "bacheche",
   "bacheche.condivise",
@@ -810,6 +811,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v56();
   await v57();
   await v58();
+  await v59();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2358,5 +2360,39 @@ const v48 = async () => {
   await db.execute(sql`
     ALTER TABLE "user_file"
       ADD COLUMN IF NOT EXISTS "conteggiato_nel_budget" boolean NOT NULL DEFAULT false
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v59 — LA SCORSA DEL FEED (14/8, voce 38)
+//
+// L'ordine di «Scopri» si calcola una volta e si conserva qui per mezz'ora.
+//
+// ⚠️ **La riga contiene un dato PSEUDONIMIZZATO, non un dato non personale.**
+// `semePseudonimo` e' un HMAC stabile di chi guarda: non e' l'identita' in
+// chiaro, ma resta un identificatore della stessa persona, collegabile a lei
+// da chi ha il segreto. Va trattato come dato personale — si conserva mezz'ora
+// e si pota da solo proprio per questo. Il cursore consegnato al browser,
+// invece, e' un id casuale piu' una firma: da quello non si ricava niente.
+// ─────────────────────────────────────────────────────────────────────────────
+const v59 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "feed_scorsa" (
+      "id" text PRIMARY KEY,
+      "semePseudonimo" text NOT NULL,
+      "sort" text NOT NULL,
+      "limite" integer NOT NULL,
+      "improntaFiltri" text NOT NULL,
+      "epoca" integer NOT NULL,
+      "versione" text NOT NULL,
+      "istante" timestamp NOT NULL,
+      "ordine" text NOT NULL,
+      "creatoIl" timestamp NOT NULL DEFAULT now(),
+      "scadeIl" timestamp NOT NULL
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "feed_scorsa_scadenza_idx"
+      ON "feed_scorsa" ("scadeIl")
   `);
 };

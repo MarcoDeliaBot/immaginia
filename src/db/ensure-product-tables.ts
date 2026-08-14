@@ -10,6 +10,8 @@ let socialSafetyReady = false;
 let socialSafetyPending: Promise<void> | null = null;
 let mcpReady = false;
 let mcpPending: Promise<void> | null = null;
+let feedReady = false;
+let feedPending: Promise<void> | null = null;
 let productAnalyticsReady = false;
 let productAnalyticsPending: Promise<void> | null = null;
 let oauthReady = false;
@@ -319,5 +321,43 @@ export const ensureProductAnalyticsTables = async (): Promise<void> => {
     await productAnalyticsPending;
   } finally {
     productAnalyticsPending = null;
+  }
+};
+
+/**
+ * La scorsa del feed (voce 38). Tabella nuova, quindi sicura: nessuna SELECT
+ * esistente la nomina. Vive qui **e** nella migrazione manuale **e** in
+ * `schema.ts`: una tabella che sta in un posto solo e' invisibile al controllo
+ * che dovrebbe sorvegliarla.
+ */
+export const ensureFeedTables = async (): Promise<void> => {
+  if (feedReady) return;
+  if (feedPending) return feedPending;
+  feedPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "feed_scorsa" (
+        "id" text PRIMARY KEY,
+        "semePseudonimo" text NOT NULL,
+        "sort" text NOT NULL,
+        "limite" integer NOT NULL,
+        "improntaFiltri" text NOT NULL,
+        "epoca" integer NOT NULL,
+        "versione" text NOT NULL,
+        "istante" timestamp NOT NULL,
+        "ordine" text NOT NULL,
+        "creatoIl" timestamp NOT NULL DEFAULT now(),
+        "scadeIl" timestamp NOT NULL
+      )
+    `);
+    await db.execute(sql`
+      CREATE INDEX IF NOT EXISTS "feed_scorsa_scadenza_idx"
+        ON "feed_scorsa" ("scadeIl")
+    `);
+    feedReady = true;
+  })();
+  try {
+    await feedPending;
+  } finally {
+    feedPending = null;
   }
 };
