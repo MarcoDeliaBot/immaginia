@@ -71,7 +71,19 @@ for (const file of serverFiles) {
     report.push(`SKIP · ${relative} propaga di proposito: ${reason}`);
     continue;
   }
-  const guarded = source.includes("try {") || source.includes(".catch(");
+  // page-content-store inietta db.execute nel cuore puro, dove tutte e tre le
+  // operazioni hanno il proprio catch. Verifichiamo la catena esatta: una
+  // semplice eccezione per nome renderebbe verde anche una delega spezzata.
+  const delegatedGuard =
+    relative === "src/lib/server/page-content-store.ts" &&
+    source.includes("creaStorePagine") &&
+    source.includes("esegui: (query) => db.execute(query)") &&
+    (read("src/lib/server/page-content-core.ts").match(/} catch {/g) ?? [])
+      .length >= 3;
+  const guarded =
+    source.includes("try {") ||
+    source.includes(".catch(") ||
+    delegatedGuard;
   check(guarded, `${relative} gestisce il fallimento del database`);
 }
 
@@ -88,8 +100,8 @@ const insideTry = (source, call) => {
 
 const socialRoute = read("src/app/api/[[...route]]/social.ts");
 check(
-  insideTry(socialRoute, "getExploreRows({"),
-  "la rotta /explore avvolge getExploreRows in un try",
+  insideTry(socialRoute, "esploraGalleria({"),
+  "la rotta /explore avvolge esploraGalleria in un try",
 );
 check(
   insideTry(socialRoute, "isDuplicateRecentComment({"),

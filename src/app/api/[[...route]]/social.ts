@@ -101,42 +101,46 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const { page, limit, sort, q, kind, tag } = c.req.valid("query");
-      const conds = [];
-      if (q) {
-        const like = `%${q.replace(/[%_]/g, (m) => `\\${m}`)}%`;
-        // la ricerca libera trova anche nei tag (pd."tags" è JSON string)
-        conds.push(
-          sql`(pd."title" ILIKE ${like} OR u."name" ILIKE ${like} OR u."handle" ILIKE ${like} OR pd."tags" ILIKE ${like})`,
+      try {
+        const { page, limit, sort, q, kind, tag } = c.req.valid("query");
+        const conds = [];
+        if (q) {
+          const like = `%${q.replace(/[%_]/g, (m) => `\\${m}`)}%`;
+          // la ricerca libera trova anche nei tag (pd."tags" è JSON string)
+          conds.push(
+            sql`(pd."title" ILIKE ${like} OR u."name" ILIKE ${like} OR u."handle" ILIKE ${like} OR pd."tags" ILIKE ${like})`,
+          );
+        }
+        if (tag) {
+          const clean = sanitizeTags([tag])[0];
+          if (clean) conds.push(sql`pd."tags" ILIKE ${`%"${clean}"%`}`);
+        }
+        if (kind) conds.push(kindCond(kind));
+        const me = await optionalUserId(c);
+        const anonymousId = c.req
+          .header("x-immaginia-anonymous-id")
+          ?.replace(/[^a-zA-Z0-9_-]/g, "")
+          .slice(0, 80);
+        // Tutto il resto — filtri, candidati, punteggio, diversità, cursore, e la
+        // via storica per il rollback — vive in `lib/server/feed-esplora.ts`
+        // (voce 38). Questo file ha un tetto di righe, e quando una funzione
+        // cresce la risposta prevista è ESTRARRE, non alzare il tetto.
+        return c.json(
+          await esploraGalleria({
+            sort,
+            condizioni: conds,
+            filtri: { q, kind, tag },
+            page,
+            limit,
+            identita:
+              me || anonymousId || getClientIp(c.req.raw.headers) || "guest",
+            visitatoreId: me,
+            cursoreTesto: c.req.query("cursore") ?? null,
+          }),
         );
+      } catch {
+        return c.json({ data: [], nextPage: null });
       }
-      if (tag) {
-        const clean = sanitizeTags([tag])[0];
-        if (clean) conds.push(sql`pd."tags" ILIKE ${`%"${clean}"%`}`);
-      }
-      if (kind) conds.push(kindCond(kind));
-      const me = await optionalUserId(c);
-      const anonymousId = c.req
-        .header("x-immaginia-anonymous-id")
-        ?.replace(/[^a-zA-Z0-9_-]/g, "")
-        .slice(0, 80);
-      // Tutto il resto — filtri, candidati, punteggio, diversità, cursore, e la
-      // via storica per il rollback — vive in `lib/server/feed-esplora.ts`
-      // (voce 38). Questo file ha un tetto di righe, e quando una funzione
-      // cresce la risposta prevista è ESTRARRE, non alzare il tetto.
-      return c.json(
-        await esploraGalleria({
-          sort,
-          condizioni: conds,
-          filtri: { q, kind, tag },
-          page,
-          limit,
-          identita:
-            me || anonymousId || getClientIp(c.req.raw.headers) || "guest",
-          visitatoreId: me,
-          cursoreTesto: c.req.query("cursore") ?? null,
-        }),
-      );
     },
   )
   // ── CLASSIFICA settimanale (S4): i design più amati negli ultimi 7 giorni.
