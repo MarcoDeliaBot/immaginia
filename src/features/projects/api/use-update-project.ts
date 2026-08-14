@@ -6,11 +6,21 @@ import { client } from "@/lib/hono";
 import { t } from "@/lib/i18n";
 import {
   ConflittoDiSalvataggio,
+  eAnnullato,
   eConflitto,
 } from "@/features/editor/utils/salvataggio-concorrente";
 
 type ResponseType = InferResponseType<typeof client.api.projects[":id"]["$patch"], 200>;
 type RequestType = InferRequestType<typeof client.api.projects[":id"]["$patch"]>["json"];
+
+/**
+ * ── UNA RICHIESTA SI PUÒ ANNULLARE (voce 108) ────────────────────────────────
+ * `segnale` non è un campo del progetto: viaggia con la chiamata e non entra
+ * nel corpo. Serve a «esci senza salvare», che prima si limitava a togliere di
+ * mezzo il salvataggio **in coda** — quello **in volo** partiva lo stesso e
+ * atterrava sul server. Cioè il pulsante diceva una cosa e ne faceva un'altra.
+ */
+export type VariabiliAggiornaProgetto = RequestType & { segnale?: AbortSignal };
 
 export const useUpdateProject = (id: string) => {
   const queryClient = useQueryClient();
@@ -18,14 +28,19 @@ export const useUpdateProject = (id: string) => {
   const mutation = useMutation<
     ResponseType,
     Error,
-    RequestType
+    VariabiliAggiornaProgetto
   >({
     mutationKey: ["project", { id }],
-    mutationFn: async (json) => {
-      const response = await client.api.projects[":id"].$patch({ 
-        json,
-        param: { id },
-      });
+    mutationFn: async ({ segnale, ...json }) => {
+      const response = await client.api.projects[":id"].$patch(
+        {
+          json,
+          param: { id },
+        },
+        // Hono inoltra `init` alla fetch (verificato in `hono/dist/client`,
+        // dove `...opt?.init` è l'ultimo spread): il segnale arriva davvero.
+        segnale ? { init: { signal: segnale } } : undefined,
+      );
 
       // ⚠️ IL 409 NON E' UN GUASTO, E' UNA RISPOSTA (2/8).
       // Il server dice «qualcuno ha scritto dopo di te» e allega il suo
@@ -53,6 +68,9 @@ export const useUpdateProject = (id: string) => {
       // Un conflitto lo gestisce l'editor, che sa se c'e' del lavoro da
       // difendere: qui un «salvataggio fallito» sarebbe falso e allarmante.
       if (eConflitto(errore)) return;
+      // E un salvataggio annullato da chi sta uscendo senza salvare non e' un
+      // guasto: e' esattamente quello che ha chiesto.
+      if (eAnnullato(errore)) return;
       toast.error(t("toast.saveFailed"));
     }
   });

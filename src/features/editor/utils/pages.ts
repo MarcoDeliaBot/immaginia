@@ -114,6 +114,46 @@ export function normalizeProjectJson(raw: string | undefined): {
   return soloPage(raw);
 }
 
+/**
+ * La busta di progetto — cioè `{v:2, pages:[…]}` — oppure `null` se questa
+ * stringa è soltanto un foglio (il formato di `canvas.toJSON`).
+ *
+ * ── PERCHE' NON BASTA `normalizeProjectJson` (voce 108) ──
+ * Quella funzione risponde sempre: un foglio nudo glielo si dà e lei lo
+ * avvolge come pagina unica, che in lettura dal database è la cosa giusta —
+ * i progetti di prima del 16/7 sono fatti così. Ma «File → Apri» deve
+ * **distinguere**: un foglio va caricato sul canvas, una busta va rimessa
+ * pagina per pagina. Con una funzione che dice sempre di sì, aprire una copia
+ * di soccorso di cinque pagine ne avrebbe rimessa una — e senza un errore.
+ *
+ * ⚠️ Non duplica il riconoscimento: quando la busta c'è, la normalizzazione
+ * (id mancanti, nomi automatici, pagina attiva che non esiste più) resta
+ * quella di `normalizeProjectJson`. Qui si aggiunge solo la domanda.
+ */
+export function bustaProgetto(raw: string | undefined): {
+  pages: PageState[];
+  activePageId: string;
+} | null {
+  if (!raw || !raw.trim()) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  const forse = parsed as Partial<ProjectPagesEnvelope> | null;
+  if (
+    !forse ||
+    typeof forse !== "object" ||
+    forse.v !== 2 ||
+    !Array.isArray(forse.pages) ||
+    forse.pages.length === 0
+  ) {
+    return null;
+  }
+  return normalizeProjectJson(raw);
+}
+
 export function serializePages(pages: PageState[], activePageId: string): string {
   const envelope: ProjectPagesEnvelope = { v: 2, activePageId, pages };
   return JSON.stringify(envelope);
