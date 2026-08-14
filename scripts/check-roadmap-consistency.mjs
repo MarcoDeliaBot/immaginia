@@ -1,5 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
+// Serve alla sonda della voce 106: nomi e graffe dentro stringhe o commenti non
+// devono contare, e un parser artigianale li conterebbe.
+import ts from "typescript";
 // ⚠️ IMPORTARLO NON SCRIVE NIENTE: `genera-lista.mjs` scrive solo se eseguito.
 // Se scrivesse all'import, il controllo piu' in basso riscriverebbe il file che
 // sta per confrontare e sarebbe verde per costruzione (8/8).
@@ -3355,16 +3358,102 @@ check(
 // immagini per una. L'ordine e' quindi una struttura: `ottieniImmagine` e'
 // l'unico posto in cui il ripiego puo' partire, e la consegna viene chiamata
 // **dopo** che quella funzione e' tornata. Qui si controlla che resti cosi':
-const ordineGenerazione = read("src/lib/server/genera-immagine.ts");
-const doveIlRipiego = ordineGenerazione.lastIndexOf("await ripiego()");
-const doveLaConsegna = ordineGenerazione.indexOf("return consegnaImmagine(");
+// ⚠️ Ancore aggiornate il 14/8 e portate su AST. Cercavano due frasi letterali
+// che la voce 106 ha cambiato PER RAFFORZARE questo stesso invariante, e la
+// sonda era diventata rossa su un codice piu' sicuro di prima.
+const albero = (p) => ts.createSourceFile(p, read(p), ts.ScriptTarget.Latest, true);
+// ⚠️ Il corpo a blocco NON e' stile: `forEachChild` si ferma al primo valore di
+// ritorno truthy, quindi una arrow che restituisce l'array visita un figlio solo.
+const rami = (n, out = []) => {
+  out.push(n);
+  n.forEachChild((c) => {
+    rami(c, out);
+  });
+  return out;
+};
+// ⚠️ Il nome CHIAMATO, non il testo dell'espressione: dentro `generaEConsegna`
+// il ripiego si invoca come `fonti.ripiego()`, e un confronto sul testo intero
+// leggerebbe «fonti.ripiego» e non lo vedrebbe. E' la forma realistica della
+// regressione, ed era il buco che la controprova esterna ha trovato.
+const nomeChiamato = (x) => {
+  if (ts.isIdentifier(x.expression)) return x.expression.text;
+  if (ts.isPropertyAccessExpression(x.expression)) return x.expression.name.text;
+  return "";
+};
+const chiamateA = (n, nome) =>
+  rami(n).filter((x) => ts.isCallExpression(x) && nomeChiamato(x) === nome);
+const dentro = (n, a) => n.getStart() >= a.getStart() && n.getEnd() <= a.getEnd();
+const funzione = (f, nome) =>
+  rami(f).find((n) => ts.isVariableDeclaration(n) && n.name.getText() === nome);
+const proprieta = (f, nome) =>
+  rami(f).find((n) => ts.isPropertyAssignment(n) && n.name.getText() === nome);
+
+const fGenera = albero("src/lib/server/genera-immagine.ts");
+const fRotte = albero("src/app/api/[[...route]]/ai.ts");
+const ottieni = funzione(fGenera, "ottieniImmagine");
+const consegnaFn = funzione(fGenera, "generaEConsegna");
+const alRipiego = chiamateA(fGenera, "ripiego");
+const laFonte = consegnaFn ? chiamateA(consegnaFn, "ottieniImmagine") : [];
+const laConsegna = consegnaFn ? chiamateA(consegnaFn, "consegnaImmagine") : [];
+// ⚠️ Il vaglio si valida ESATTAMENTE, non «c'e' un if che nomina la funzione»:
+// togliere il solo `!` lascia l'if e la chiamata dove sono e INVERTE la guardia,
+// cioe' fa partire il ripiego proprio sugli esiti ambigui.
+const vaglioValido = (n) => {
+  if (!ts.isIfStatement(n) || !ts.isPrefixUnaryExpression(n.expression)) return false;
+  if (n.expression.operator !== ts.SyntaxKind.ExclamationToken) return false;
+  const chiamata = n.expression.operand;
+  if (!ts.isCallExpression(chiamata) || nomeChiamato(chiamata) !== "ripiegoConsentito") return false;
+  if (chiamata.arguments.length !== 1 || chiamata.arguments[0].getText() !== "motivo") return false;
+  // ⚠️ E il ramo vero ESCE, per davvero: un blocco con UNA sola istruzione, ed
+  // e' un `return`. «Contiene da qualche parte un return» accetterebbe un
+  // `if (false) return x;` annidato — vero per la sonda, e in esecuzione si
+  // cade oltre l'if fino al ripiego, che e' esattamente cio' che si vieta.
+  if (!ts.isBlock(n.thenStatement) || n.thenStatement.statements.length !== 1) return false;
+  const sola = n.thenStatement.statements[0];
+  return ts.isReturnStatement(sola) && chiamateA(sola, "ripiego").length === 0;
+};
+const ilVaglio = ottieni ? rami(ottieni).find(vaglioValido) : undefined;
+
+// ⚠️ E il motivo dev'essere QUEL calcolo e nient'altro: un corpo come
+// `(classificaFallimento(...), "mai-partita")` contiene la chiamata giusta e
+// butta via il risultato, restituendo la costante che riapre la spesa doppia.
+const motivoValido = (p) => {
+  if (!p || !ts.isArrowFunction(p.initializer) || p.initializer.parameters.length !== 0) return false;
+  const corpo = p.initializer.body;
+  if (!ts.isCallExpression(corpo) || nomeChiamato(corpo) !== "classificaFallimento") return false;
+  if (corpo.arguments.length !== 1) return false;
+  const argomento = corpo.arguments[0];
+  return (
+    ts.isCallExpression(argomento) &&
+    argomento.arguments.length === 0 &&
+    nomeChiamato(argomento) === "traccia" &&
+    ts.isPropertyAccessExpression(argomento.expression) &&
+    argomento.expression.expression.getText() === "osservatore"
+  );
+};
+const ilMotivo = proprieta(fRotte, "motivoDelFallimento");
+const laCallback = proprieta(fRotte, "ripiego");
+const alloSpace = chiamateA(fRotte, "fluxViaSpace");
 check(
-  (ordineGenerazione.match(/await ripiego\(\)/g) || []).length === 1 &&
-    doveIlRipiego > 0 &&
-    doveLaConsegna > 0 &&
-    doveIlRipiego < doveLaConsegna &&
-    /ripiego: \(\) => fluxViaSpace\(/.test(rotteAi) &&
-    !/await fluxViaSpace\(/.test(rotteAi),
+  Boolean(ottieni && consegnaFn && ilVaglio && ilMotivo && laCallback) &&
+    // Il ripiego si invoca UNA volta in tutto il file — in qualunque forma, non
+    // solo `await` — dentro `ottieniImmagine` e dopo il vaglio che separa «ha
+    // rifiutato» da «non so com'e' andata». Senza quel vaglio, un lavoro gia'
+    // accettato farebbe partire una seconda generazione.
+    alRipiego.length === 1 &&
+    dentro(alRipiego[0], ottieni) &&
+    ilVaglio.getStart() < alRipiego[0].getStart() &&
+    // I byte prima della consegna, una consegna sola, e nessun `try` in
+    // `generaEConsegna`: nessun `catch` puo' riaprire il ripiego.
+    laFonte.length === 1 &&
+    laConsegna.length === 1 &&
+    laFonte[0].getStart() < laConsegna[0].getStart() &&
+    !rami(consegnaFn).some(ts.isTryStatement) &&
+    // Il motivo si CALCOLA dalla traccia del submit, ed e' solo quello.
+    motivoValido(ilMotivo) &&
+    // Lo Space si invoca una volta sola, e dentro la callback del ripiego.
+    alloSpace.length === 1 &&
+    dentro(alloSpace[0], laCallback),
   "ottenuti i byte, nessun errore puo' far partire una seconda generazione",
 );
 // IL LIMITE A RAFFICA RESTA: risponde a «quanto in fretta», la quota a «quanto
