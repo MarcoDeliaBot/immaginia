@@ -41,7 +41,17 @@ test("la libreria espone fermo, pulsa, fluttua e oscilla senza duplicare le icon
     assert.match(pannello, new RegExp(`value: \\"${movimento}\\"`));
     assert.match(pannello, new RegExp(`icon-motion-\\$\\{motion\\.value\\}`));
   }
-  assert.match(pannello, /12k\+ · MIT · SVG/);
+  assert.match(pannello, /12\.294 · SVG/);
+  assert.doesNotMatch(
+    pannello,
+    /12k\+ · MIT · SVG/,
+    "una libreria composta da famiglie diverse non deve promettere una sola licenza",
+  );
+  assert.match(
+    pannello,
+    /Tabler e Bootstrap: MIT · Material: Apache 2\.0/,
+    "le famiglie devono dichiarare le rispettive licenze senza accorparle",
+  );
   assert.match(pannello, /name: iconMotion === "nessuno" \? "icon" : "animated-icon"/);
   assert.match(pannello, /entry: "ingrandisci"/);
   assert.match(pannello, /exit: "dissolvenza"/);

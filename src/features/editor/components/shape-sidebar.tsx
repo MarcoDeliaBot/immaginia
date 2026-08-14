@@ -455,6 +455,68 @@ const ICON_MOTIONS: {
   { value: "ruota", label: "animate.loop.ruota" },
 ];
 
+const CHART_TYPES: { value: ChartType; label: TranslationKey }[] = [
+  { value: "bar", label: "shapes.charts.bar" },
+  { value: "grouped-bar", label: "shapes.charts.groupedBar" },
+  { value: "stacked-bar", label: "shapes.charts.stackedBar" },
+  { value: "line", label: "shapes.charts.line" },
+  { value: "area", label: "shapes.charts.area" },
+  { value: "pie", label: "shapes.charts.pie" },
+  { value: "donut", label: "shapes.charts.donut" },
+  { value: "scatter", label: "shapes.charts.scatter" },
+  { value: "radar", label: "shapes.charts.radar" },
+];
+
+type IconMotionPickerProps = {
+  value: LoopKind;
+  onChange: (value: LoopKind) => void;
+  translate: (key: TranslationKey) => string;
+};
+
+/** Resta stabile mentre si scrive nella ricerca delle icone. */
+const IconMotionPicker = ({
+  value,
+  onChange,
+  translate,
+}: IconMotionPickerProps) => (
+  <section
+    data-testid="icon-motion-picker"
+    aria-labelledby="icon-motion-title"
+    className="mx-4 mt-3 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-violet-50/50 to-fuchsia-50/60 p-3.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.75)]"
+  >
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <div>
+        <h3 id="icon-motion-title" className="text-[14px] font-semibold text-slate-900">
+          {translate("animate.loop")}
+        </h3>
+        <p className="mt-0.5 text-[12px] text-slate-500">12.294 · SVG</p>
+      </div>
+      <span className="grid size-9 place-items-center rounded-xl bg-violet-100 text-violet-600">
+        <Sparkles className="size-[18px]" aria-hidden="true" />
+      </span>
+    </div>
+    <div className="grid grid-cols-2 gap-2">
+      {ICON_MOTIONS.map((motion) => (
+        <button
+          key={motion.value}
+          type="button"
+          data-testid={`icon-motion-${motion.value}`}
+          aria-pressed={value === motion.value}
+          onClick={() => onChange(motion.value)}
+          className={cn(
+            "min-h-11 rounded-xl border px-3 py-2 text-[13px] font-medium transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
+            value === motion.value
+              ? "border-violet-600 bg-violet-600 text-white shadow-sm"
+              : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
+          )}
+        >
+          {translate(motion.label)}
+        </button>
+      ))}
+    </div>
+  </section>
+);
+
 export const ShapeSidebar = ({
   editor,
   activeTool,
@@ -587,8 +649,9 @@ export const ShapeSidebar = ({
     } catch {}
   };
 
-  // DB di shape: TRE librerie complete via react-icons (tutte MIT) —
-  // Tabler (~4.600) + Bootstrap (~2.000) + Material (~4.300) ≈ 10.000+
+  // DB di shape: tre librerie complete via react-icons. Tabler e Bootstrap
+  // sono MIT; Material Icons è Apache 2.0. Non accorparle sotto una licenza
+  // unica. Tabler (~4.600) + Bootstrap (~2.000) + Material (~4.300) ≈ 10.000+
   // icone, caricate SOLO alla prima ricerca (chunk separati: il bundle
   // dell'editor resta magro). Richiesta Marco 18/7: "pack icone extra".
   const [iconLib, setIconLib] = useState<[string, IconType][] | null>(null);
@@ -716,42 +779,6 @@ export const ShapeSidebar = ({
   const home = !qq && view === null;
   const showSection = (c: Exclude<ElemView, null>) =>
     qq ? true : view === c;
-
-  const IconMotionPicker = () => (
-    <div
-      data-testid="icon-motion-picker"
-      className="mx-4 mt-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 p-3 shadow-sm"
-    >
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <div>
-          <p className="text-[14px] font-semibold text-slate-800">
-            {t("animate.loop")}
-          </p>
-          <p className="text-[12px] text-slate-500">12k+ · MIT · SVG</p>
-        </div>
-        <Sparkles className="size-5 text-violet-500" aria-hidden="true" />
-      </div>
-      <div className="grid grid-cols-2 gap-1.5">
-        {ICON_MOTIONS.map((motion) => (
-          <button
-            key={motion.value}
-            type="button"
-            data-testid={`icon-motion-${motion.value}`}
-            aria-pressed={iconMotion === motion.value}
-            onClick={() => setIconMotion(motion.value)}
-            className={cn(
-              "min-h-9 rounded-xl border px-2.5 py-1.5 text-[13px] font-medium transition",
-              iconMotion === motion.value
-                ? "border-violet-500 bg-violet-600 text-white shadow-sm"
-                : "border-white/80 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
-            )}
-          >
-            {t(motion.label)}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
 
   // Render di un elemento "usato di recente"
   const RecentTile = ({ r }: { r: RecentItem }) => {
@@ -1088,8 +1115,14 @@ export const ShapeSidebar = ({
         {/* ── ICONE: le stesse 12k+ forme possono nascere ferme o animate ── */}
         {!home &&
           ((view === "icons" && !qq) ||
-            iconMatches.length > 0 ||
-            libMatches.length > 0) && <IconMotionPicker />}
+            (qq.length >= 2 &&
+              (iconMatches.length > 0 || libMatches.length > 0))) && (
+            <IconMotionPicker
+              value={iconMotion}
+              onChange={setIconMotion}
+              translate={t}
+            />
+          )}
 
         {showSection("icons") && iconMatches.length > 0 && (
           <>
@@ -1117,7 +1150,7 @@ export const ShapeSidebar = ({
           </>
         )}
 
-        {/* ── LIBRERIA (Tabler ~4.600 icone MIT): appare cercando ── */}
+        {/* ── LIBRERIA Tabler + Bootstrap + Material: appare cercando ── */}
         {qq.length >= 2 && (
           <div data-testid="library-section">
             <div className="px-4 pt-2 pb-1">
@@ -1131,6 +1164,12 @@ export const ShapeSidebar = ({
                         tot: libTutte.length,
                       })
                     : t("shapes.library.count", { n: libMatches.length })}
+              </p>
+              <p
+                data-testid="icon-library-licenses"
+                className="mt-1 text-[11px] leading-4 text-slate-400"
+              >
+                Tabler e Bootstrap: MIT · Material: Apache 2.0
               </p>
             </div>
             <div className="grid grid-cols-6 gap-2 p-4 pt-2">
@@ -1305,72 +1344,78 @@ export const ShapeSidebar = ({
 
         {/* ── GRAFICI (#62) ── */}
         {showSection("charts") && !qq && (
-          <div className="px-4 pt-3 pb-4 space-y-2.5">
-            <SectionTitle>{t("shapes.cat.charts")}</SectionTitle>
-            <div className="grid grid-cols-3 gap-1" data-testid="chart-types">
-              {([
-                ["bar", t("shapes.charts.bar")],
-                ["grouped-bar", t("shapes.charts.groupedBar")],
-                ["stacked-bar", t("shapes.charts.stackedBar")],
-                ["line", t("shapes.charts.line")],
-                ["area", t("shapes.charts.area")],
-                ["pie", t("shapes.charts.pie")],
-                ["donut", t("shapes.charts.donut")],
-                ["scatter", t("shapes.charts.scatter")],
-                ["radar", t("shapes.charts.radar")],
-              ] as [ChartType, string][]).map(([v, l]) => (
-                <button
-                  key={v}
-                  type="button"
-                  data-testid={`chart-type-${v}`}
-                  onClick={() => setChartType(v)}
-                  className={
-                    "text-[12.5px] leading-tight rounded-md border px-1 py-2 transition " +
-                    (chartType === v
-                      ? "border-primary bg-primary text-white"
-                      : "hover:border-primary/50")
-                  }
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-            <textarea
-              data-testid="chart-data"
-              value={chartText}
-              onChange={(e) => setChartText(e.target.value)}
-              rows={4}
-              className="w-full text-[13px] border rounded-md p-2 font-mono outline-none focus:border-primary/60"
-              placeholder={t("shapes.charts.placeholder")}
-            />
-            <div className="flex flex-wrap gap-1" data-testid="chart-formats">
-              {["A: 40", "CSV", "TSV", "JSON"].map((formato) => (
-                <span
-                  key={formato}
-                  className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[11.5px] font-medium text-violet-700"
-                >
-                  {formato}
-                </span>
-              ))}
-            </div>
-            <button
-              type="button"
-              data-testid="chart-add"
-              onClick={addChart}
-              className="w-full rounded-md bg-primary text-white text-[14px] py-2.5 hover:brightness-105 transition"
+          <div className="px-4 pb-5 pt-3">
+            <section
+              aria-labelledby="chart-builder-title"
+              className="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 p-3.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.65)]"
             >
-              {t("shapes.charts.add")}
-            </button>
-            <p className="text-[13.5px] text-muted-foreground">
-              {t("shapes.charts.hint")}
-            </p>
+              <div>
+                <h3 id="chart-builder-title" className="text-[14px] font-semibold text-slate-900">
+                  {t("shapes.cat.charts")}
+                </h3>
+                <p className="mt-0.5 text-[12.5px] leading-5 text-slate-500">
+                  {t("shapes.charts.multiHint")}
+                </p>
+              </div>
+              <div className="grid grid-cols-3 gap-2" data-testid="chart-types">
+                {CHART_TYPES.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    data-testid={`chart-type-${value}`}
+                    aria-pressed={chartType === value}
+                    onClick={() => setChartType(value)}
+                    className={cn(
+                      "min-h-12 rounded-xl border px-2 py-2 text-[12.5px] font-medium leading-tight transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
+                      chartType === value
+                        ? "border-violet-600 bg-violet-600 text-white shadow-sm"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
+                    )}
+                  >
+                    {t(label)}
+                  </button>
+                ))}
+              </div>
+              <label className="block">
+                <span className="sr-only">{t("shapes.charts.hint")}</span>
+                <textarea
+                  data-testid="chart-data"
+                  value={chartText}
+                  onChange={(e) => setChartText(e.target.value)}
+                  rows={5}
+                  className="w-full resize-y rounded-xl border border-slate-200 bg-white p-3 font-mono text-[13px] leading-5 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
+                  placeholder={t("shapes.charts.placeholder")}
+                />
+              </label>
+              <div className="flex flex-wrap gap-1.5" data-testid="chart-formats">
+                {["A: 40", "CSV", "TSV", "JSON"].map((formato) => (
+                  <span
+                    key={formato}
+                    className="rounded-full border border-violet-200/80 bg-violet-50 px-2.5 py-1 text-[11.5px] font-medium text-violet-700"
+                  >
+                    {formato}
+                  </span>
+                ))}
+              </div>
+              <button
+                type="button"
+                data-testid="chart-add"
+                onClick={addChart}
+                className="min-h-11 w-full rounded-xl bg-violet-600 px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+              >
+                {t("shapes.charts.add")}
+              </button>
+              <p className="text-[12.5px] leading-5 text-slate-500">
+                {t("shapes.charts.hint")}
+              </p>
             {(chartType === "grouped-bar" ||
               chartType === "stacked-bar" ||
               chartType === "scatter") && (
-              <p className="rounded-md bg-violet-50 px-2 py-1.5 text-[12.5px] text-violet-800">
+              <p className="rounded-xl border border-violet-100 bg-violet-50 px-3 py-2 text-[12.5px] leading-5 text-violet-800">
                 {t("shapes.charts.multiHint")}
               </p>
             )}
+            </section>
           </div>
         )}
 

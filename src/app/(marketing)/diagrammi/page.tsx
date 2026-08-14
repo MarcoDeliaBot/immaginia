@@ -68,8 +68,9 @@ export default function DiagrammiPage() {
         "Non si importa da Visio o da draw.io: un diagramma che hai già fatto altrove va rifatto qui, oppure incollato come immagine e non sarà più modificabile.",
         // ⚠️ RIGA CORRETTA IL 10/8: DICEVA UNA COSA FALSA, E DA MESI.
         // Diceva «non c'è una libreria di icone tecniche (server, database,
-        // nuvole)». La libreria c'è dal 18 luglio — 12.294 icone MIT caricate a
-        // richiesta — e il 10/8 è stata misurata in browser: «server» 7,
+        // nuvole)». La libreria c'è dal 18 luglio — 12.294 icone caricate a
+        // richiesta da famiglie con licenze distinte (MIT e Apache 2.0) — e
+        // il 10/8 è stata misurata in browser: «server» 7,
         // «database» 41, «cloud» 130, «network» 23, «router» 7, «device» 239.
         // Un limite dichiarato che non esiste è una bugia che ci costa clienti,
         // e stava su una pagina che vende. Qui resta scritto solo ciò che è

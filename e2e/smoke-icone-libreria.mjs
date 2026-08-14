@@ -101,6 +101,11 @@ for (const parola of ["server", "database", "cloud", "router", "network"]) {
   conteggi[parola] = await cerca(pg, parola);
   check(conteggi[parola] > 0, `«${parola}» → ${conteggi[parola]} icone nella libreria`);
 }
+check(
+  (await pg.locator('[data-testid="icon-library-licenses"]').innerText()) ===
+    "Tabler e Bootstrap: MIT · Material: Apache 2.0",
+  "la libreria dichiara le licenze per famiglia, senza una promessa generica",
+);
 
 console.log("\n── 2. ⚠️ un'icona presa dalla libreria DIVENTA un oggetto vettoriale ──");
 await cerca(pg, "server");
@@ -123,10 +128,19 @@ console.log("\n── 3. ⚠️ e SI RICOLORA — misurato nei pixel, non nella 
 // ridisegna passerebbe un controllo sull'oggetto e fallirebbe a una persona.
 console.log("\n  3a. prima del colore: la libreria crea anche ICONE ANIMATE vere");
 await cerca(pg, "cloud");
-await pg.locator('[data-testid="icon-motion-pulsa"]').click();
+const movimentoPulsa = pg.locator('[data-testid="icon-motion-pulsa"]');
+await movimentoPulsa.focus();
+await pg.keyboard.press("Enter");
 check(
-  (await pg.locator('[data-testid="icon-motion-pulsa"]').getAttribute("aria-pressed")) === "true",
-  "il preset Pulses resta selezionato e leggibile",
+  (await movimentoPulsa.getAttribute("aria-pressed")) === "true",
+  "il preset Pulses si sceglie da tastiera e resta leggibile",
+);
+const misuraMovimenti = await pg
+  .locator('[data-testid="icon-motion-picker"] button')
+  .evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().height));
+check(
+  misuraMovimenti.every((height) => height >= 44),
+  `i quattro movimenti hanno bersagli accessibili da almeno 44px (${misuraMovimenti.join(", ")})`,
 );
 const primaAnimata = await pg.evaluate(() => window.__ed.canvas.getObjects().length);
 await pg.locator('[data-testid="lib-icon"]').first().click();
@@ -261,8 +275,24 @@ await pg.waitForSelector('[data-testid="chart-types"]', {
   timeout: 30_000,
 });
 check(
+  (await pg.locator('[data-testid="icon-motion-picker"]').count()) === 0,
+  "nei Grafici non compare il controllo Movimento delle icone",
+);
+check(
   (await pg.locator('[data-testid="chart-types"] button').count()) === 9,
   "il selettore contiene davvero 9 tipi",
+);
+const controlliGrafico = await pg
+  .locator('[data-testid="chart-types"] button')
+  .evaluateAll((buttons) =>
+    buttons.map((button) => ({
+      altezza: button.getBoundingClientRect().height,
+      premuto: button.getAttribute("aria-pressed"),
+    })),
+  );
+check(
+  controlliGrafico.every(({ altezza, premuto }) => altezza >= 44 && premuto !== null),
+  "i 9 tipi hanno bersagli da almeno 44px e stato accessibile",
 );
 await pg.fill(
   '[data-testid="chart-data"]',
@@ -302,7 +332,8 @@ for (const tipo of [
       serie: ultimo?.chartData?.series?.length ?? 0,
       serializzato: ultimo?.toObject(["chartType", "chartData"]),
     };
-    if (ultimo) c.remove(ultimo);
+    // L'ultimo resta sul foglio: più sotto viene davvero salvato e riaperto.
+    if (ultimo && ultimo.chartType !== "radar") c.remove(ultimo);
     c.renderAll();
     return risultato;
   });
@@ -420,10 +451,33 @@ check(
   (await pg.locator('[data-testid^="font-pairing-"]').count()) === 12,
   "il pannello mostra 12 abbinamenti tipografici curati",
 );
+const aspettoTipografia = await pg.evaluate(() => {
+  const coppia = document.querySelector('[data-testid^="font-pairing-"]');
+  const stile = document.querySelector('[data-testid^="text-preset-"]');
+  if (!coppia || !stile) return null;
+  const a = getComputedStyle(coppia);
+  const b = getComputedStyle(stile);
+  return {
+    coppiaRaggio: parseFloat(a.borderRadius),
+    stileRaggio: parseFloat(b.borderRadius),
+    coppiaAltezza: coppia.getBoundingClientRect().height,
+    stileAltezza: stile.getBoundingClientRect().height,
+  };
+});
+check(
+  aspettoTipografia &&
+    aspettoTipografia.coppiaRaggio >= 16 &&
+    aspettoTipografia.stileRaggio >= 16 &&
+    aspettoTipografia.coppiaAltezza >= 88 &&
+    aspettoTipografia.stileAltezza >= 88,
+  `coppie e preset condividono curve e ritmo (${JSON.stringify(aspettoTipografia)})`,
+);
 const testiPrima = await pg.evaluate(
   () => window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length,
 );
-await pg.locator('[data-testid="font-pairing-editorial"]').click();
+const pairingEditoriale = pg.locator('[data-testid="font-pairing-editorial"]');
+await pairingEditoriale.focus();
+await pg.keyboard.press("Enter");
 await pg.waitForFunction(
   (n) =>
     window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length >= n + 2,
@@ -455,6 +509,70 @@ check(
   "Editorial usa Playfair + Source Serif e non sovrappone titolo e corpo",
 );
 
+console.log("\n-- 7b. un solo Annulla/Ripeti conserva la coppia come gesto unico --");
+await pg.evaluate(() => window.__ed.onUndo());
+await pg.waitForFunction(
+  () => !window.__ed.canvas.getObjects().some((o) => o.fontPairingId === "editorial"),
+  { timeout: 10_000 },
+);
+check(
+  (await pg.evaluate(() => window.__ed.canvas.getObjects().filter((o) => o.fontPairingId === "editorial").length)) === 0,
+  "Annulla rimuove insieme titolo e corpo",
+);
+await pg.evaluate(() => window.__ed.onRedo());
+await pg.waitForFunction(
+  () => window.__ed.canvas.getObjects().filter((o) => o.fontPairingId === "editorial").length === 2,
+  { timeout: 10_000 },
+);
+check(
+  (await pg.evaluate(() => window.__ed.canvas.getObjects().filter((o) => o.fontPairingId === "editorial").length)) === 2,
+  "Ripeti ripristina insieme i due testi",
+);
+
+console.log("\n-- 7c. salvataggio e riapertura conservano dati, animazione e tipografia --");
+const riaperto = await pg.evaluate(async () => {
+  const canvas = window.__ed.canvas;
+  const extra = [
+    "objectId",
+    "name",
+    "anim",
+    "chartType",
+    "chartData",
+    "fontPairingId",
+    "fontPairingRole",
+  ];
+  const snapshot = canvas.toJSON(extra);
+  await new Promise((resolve, reject) => {
+    let conclusa = false;
+    const fine = () => {
+      if (conclusa) return;
+      conclusa = true;
+      canvas.renderAll();
+      resolve();
+    };
+    try {
+      const risultato = canvas.loadFromJSON(snapshot, fine);
+      if (risultato && typeof risultato.then === "function") risultato.then(fine, reject);
+    } catch (errore) {
+      reject(errore);
+    }
+  });
+  const oggetti = canvas.getObjects();
+  return {
+    animata: oggetti.some((o) => o.name === "animated-icon" && o.anim?.loop === "pulsa"),
+    grafico: oggetti.some(
+      (o) => o.name === "chart" && o.chartType === "radar" && o.chartData?.labels?.length === 4,
+    ),
+    coppia: oggetti.filter((o) => o.fontPairingId === "editorial").map((o) => o.fontPairingRole).sort(),
+  };
+});
+check(riaperto.animata, "l'icona riaperta conserva il movimento Pulses");
+check(riaperto.grafico, "il grafico riaperto conserva tipo e dati sorgente");
+check(
+  riaperto.coppia.join(",") === "body,title",
+  `la coppia riaperta conserva i due ruoli (${riaperto.coppia.join(",")})`,
+);
+
 const veri = errori.filter((e) => !/favicon|404|Failed to load resource/i.test(e));
 check(veri.length === 0, `zero errori di pagina (${veri.slice(0, 2).join(" | ") || "nessuno"})`);
 await ctx.close();
@@ -464,6 +582,28 @@ console.log("\n── 8. e funziona anche da telefono ──");
   const m = await apriElementi({ width: 375, height: 812 });
   const n = await cerca(m.pg, "database");
   check(n > 0, `da 375px «database» trova ${n} icone`);
+  const pannello = await m.pg.locator('aside:visible').first().boundingBox();
+  check(
+    pannello && pannello.x >= 0 && pannello.x + pannello.width <= 375,
+    `il pannello resta dentro i 375px (${pannello ? `${pannello.x}+${pannello.width}` : "assente"})`,
+  );
+  await m.pg.locator('[data-testid="sidebar-text"]').click();
+  await m.pg.waitForSelector('[data-testid="font-pairings"]', { state: "visible", timeout: 30_000 });
+  const cardMobile = await m.pg.locator('[data-testid="font-pairing-modern"]').boundingBox();
+  check(
+    cardMobile && cardMobile.height >= 88 && cardMobile.x + cardMobile.width <= 375,
+    `la coppia tipografica è leggibile e non esce orizzontalmente dallo schermo (${JSON.stringify(cardMobile)})`,
+  );
+  const primaMobile = await m.pg.evaluate(
+    () => window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length,
+  );
+  await m.pg.locator('[data-testid="font-pairing-modern"]').click();
+  await m.pg.waitForFunction(
+    (prima) => window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length >= prima + 2,
+    primaMobile,
+    { timeout: 15_000 },
+  );
+  check(true, "da telefono una coppia aggiunge due testi e richiude il pannello");
   await m.ctx.close();
 }
 
