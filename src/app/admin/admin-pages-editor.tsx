@@ -31,57 +31,20 @@ import {
 
 import { adminHeaders } from "./admin-types";
 import {
+  normalizzaRisposta,
+  payloadDaPubblicare,
+  siPuoPubblicare,
+  temaVisibile,
+  type PagePayload,
+} from "./pages-editor-logica";
+import {
   DEFAULT_THEME,
-  LANDING_SECTIONS,
+  type EditablePage,
   type PageBlock,
   type PageContent,
   type PageTheme,
   type SectionOverride,
 } from "@/lib/page-content";
-
-interface PageOption {
-  key: string;
-  label: string;
-  path: string;
-}
-
-interface PagePayload {
-  ok: boolean;
-  page: string;
-  label: string;
-  path: string;
-  pages: PageOption[];
-  content: PageContent | null;
-  history: { id: string; createdAt: string; blocks: number }[];
-}
-
-/**
- * Non ci si fida della forma della risposta.
- *
- * Non è pedanteria: questo componente vive DENTRO il pannello Admin, e un
- * accesso a `data.history.length` su un oggetto senza `history` non rompe
- * l'editor — fa crollare l'INTERA pagina, coda antifrode e migrazione
- * comprese. È successo davvero: il gate e2e ha visto sparire il pannello
- * perché una rotta rispondeva con una forma diversa (25/7).
- */
-const normalizePayload = (body: unknown, key: string): PagePayload => {
-  const raw = (body ?? {}) as Partial<PagePayload>;
-  const pages = Array.isArray(raw.pages) ? raw.pages : [];
-  return {
-    ok: true,
-    page: typeof raw.page === "string" ? raw.page : key,
-    label: typeof raw.label === "string" ? raw.label : key,
-    path: typeof raw.path === "string" && raw.path.startsWith("/") ? raw.path : "/",
-    pages: pages.filter(
-      (option): option is PageOption =>
-        !!option &&
-        typeof option.key === "string" &&
-        typeof option.label === "string",
-    ),
-    content: raw.content ?? null,
-    history: Array.isArray(raw.history) ? raw.history : [],
-  };
-};
 
 const emptyBlock = (index: number): PageBlock => ({
   id: `blocco-${index + 1}`,
@@ -134,7 +97,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
           setData(null);
           return;
         }
-        const body = normalizePayload(await response.json(), key);
+        const body = normalizzaRisposta(await response.json(), key);
         setData(body);
         setBlocks(body.content?.blocks ?? []);
         setTheme(body.content?.theme ?? DEFAULT_THEME);
@@ -152,6 +115,20 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
   useEffect(() => {
     void load(page);
   }, [load, page]);
+
+  // La regola di «si puo' pubblicare?» e' quella del server, non una sua
+  // imitazione: `siPuoPubblicare` ripulisce con le stesse funzioni e per la
+  // stessa pagina. Cosi' il pulsante non resta spento su un contenuto
+  // valido, ne' acceso su uno che verrebbe rifiutato.
+  const qualcosaDaSalvare =
+    !!data &&
+    siPuoPubblicare({
+      page: page as EditablePage,
+      blocks,
+      sections,
+      theme,
+      tema: temaVisibile(data),
+    });
 
   const update = (index: number, patch: Partial<PageBlock>) => {
     setBlocks((current) =>
@@ -180,7 +157,14 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
       const response = await fetch(`/api/admin/pages/${page}`, {
         method: "POST",
         headers: adminHeaders(adminKey, true),
-        body: JSON.stringify({ content: { blocks, theme, sections } }),
+        body: JSON.stringify(
+          payloadDaPubblicare({
+            blocks,
+            sections,
+            theme,
+            tema: temaVisibile(data),
+          }),
+        ),
       });
       const body = await response.json().catch(() => ({ ok: false }));
       if (body?.ok) {
@@ -299,8 +283,17 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 Riscrivi titolo e testo delle sezioni che ci sono già. Campo
                 vuoto = resta il testo originale.
               </p>
+              {!data.sezioni.length && (
+                <p
+                  data-testid="pages-no-sections"
+                  className="text-[14px] text-adm-muted"
+                >
+                  Questa pagina non ha sezioni riscrivibili: si possono
+                  comunque aggiungere sezioni nuove qui sotto.
+                </p>
+              )}
               <div className="mt-3 flex flex-col gap-4">
-                {LANDING_SECTIONS.map((section) => (
+                {data.sezioni.map((section) => (
                   <div key={section.id} data-testid={`pages-section-${section.id}`}>
                     <p className="text-[14.5px] font-medium text-adm-fg">
                       {section.label}
@@ -342,8 +335,15 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
               </div>
             </fieldset>
 
-            {/* ── Tema (variante A) ── */}
-            <fieldset className="mt-6 rounded-xl border p-4">
+            {/* ── Tema (variante A) ──
+                Compare SOLO dove la pagina lo applica davvero: la lista e'
+                PAGINE_CON_TEMA in lib/page-content.ts, e oggi contiene la
+                sola home.
+                Sulle altre i comandi c'erano, il POST li salvava e il pubblico
+                non cambiava: cambiare colore e vedersi dire «Pubblicato» senza
+                che accada niente e' la stessa bugia che questa voce toglie. */}
+            {temaVisibile(data) && (
+            <fieldset className="mt-6 rounded-xl border p-4" data-testid="pages-theme">
               <legend className="px-2 text-[15px] font-semibold text-adm-fg">
                 Tema
               </legend>
@@ -406,6 +406,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 </Field>
               </div>
             </fieldset>
+            )}
 
             {/* ── Blocchi (variante B) ── */}
             <div className="mt-6 space-y-4" data-testid="page-blocks">
@@ -545,7 +546,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 type="button"
                 data-testid="pages-publish"
                 onClick={() => void publish()}
-                disabled={saving || !blocks.length}
+                disabled={saving || !qualcosaDaSalvare}
                 className="inline-flex h-12 items-center gap-2 rounded-xl bg-adm-accento px-5 text-[16px] font-semibold text-adm-su-accento disabled:opacity-50"
               >
                 <Save className="size-4" aria-hidden="true" />

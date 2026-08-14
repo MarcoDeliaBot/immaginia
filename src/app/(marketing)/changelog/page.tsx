@@ -11,6 +11,11 @@ import {
   releaseKey,
   type ChangeKind,
 } from "@/lib/changelog";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import {
+  BlocchiPagina,
+  riscrittura,
+} from "@/lib/page-content-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CHANGELOG PUBBLICO (26/7) — «dove trovo la changelog?» (Marco).
@@ -53,7 +58,8 @@ const formatDate = (iso: string): string => {
   return `${day} ${mesi[month - 1]} ${year}`;
 };
 
-export default function ChangelogPage() {
+export default async function ChangelogPage() {
+  const contenuto = await contenutoPubblicatoDiPagina("changelog");
   // ⚠️ L'ultima **numerata**, non l'ultima in assoluto (4/8, voce 34): da qui
   // esce `data-latest-version`, che il controllo di coerenza confronta con la
   // versione di ROADMAP.md. Una consegna senza numero in cima non deve
@@ -89,11 +95,15 @@ export default function ChangelogPage() {
 
         <section className="py-12 sm:py-16">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
-            Novità e versioni
+            {riscrittura(contenuto, "hero", "heading") ?? "Novità e versioni"}
           </h1>
           <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate-300">
-            Tutto quello che è cambiato, versione per versione. Scritto per chi
-            usa Immaginia: le note tecniche restano nel repository.
+            {riscrittura(contenuto, "hero", "body") ?? (
+              <>
+                Tutto quello che è cambiato, versione per versione. Scritto per
+                chi usa Immaginia: le note tecniche restano nel repository.
+              </>
+            )}
           </p>
           <p className="mt-3 text-[15px] text-slate-400">
             <span data-testid="changelog-count">{countChanges()}</span> voci ·
@@ -156,6 +166,7 @@ export default function ChangelogPage() {
           racconta invece che cosa arriverà.
         </footer>
       </div>
+      <BlocchiPagina contenuto={contenuto} />
     </main>
   );
 }

@@ -33,6 +33,7 @@ export default function CollagePage() {
   return (
     <ToolLanding
       current="/collage"
+      pagina="collage"
       testId="tool-collage"
       h1="Collage di foto"
       lead="Scegli una disposizione, trascina dentro le foto e sistemale. Le celle non sono buchi in un'immagine: sono cornici vere, quindi la foto si sposta e si ingrandisce dentro la sua casella senza muovere le altre."

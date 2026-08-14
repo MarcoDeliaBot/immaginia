@@ -6,6 +6,11 @@ import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 import { VERIFIED_MODELS } from "@/lib/verified-models";
 
 import { StrumentoSfondo } from "./strumento-sfondo";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import {
+  BlocchiPagina,
+  riscrittura,
+} from "@/lib/page-content-react";
 
 import "../immaginia-landing.css"; // sistema visivo condiviso
 import "./page.css"; // stili specifici della quick action
@@ -70,7 +75,8 @@ const DOMANDE = [
   },
 ];
 
-export default function RimuoviSfondoPage() {
+export default async function RimuoviSfondoPage() {
+  const contenuto = await contenutoPubblicatoDiPagina("rimuovi-sfondo");
   return (
     <>
       <header className="qa-nav" data-od-id="qa-nav">
@@ -112,12 +118,21 @@ export default function RimuoviSfondoPage() {
             Rimozione sfondo AI
           </span>
           <h1>
-            Rimuovi lo sfondo da un&apos;immagine. <span className="em">Gratis.</span>
+            {riscrittura(contenuto, "hero", "heading") ?? (
+              <>
+                Rimuovi lo sfondo da un&apos;immagine.{" "}
+                <span className="em">Gratis.</span>
+              </>
+            )}
           </h1>
           <p className="lead">
-            Carica una foto, l&apos;AI scontorna il soggetto e scarichi il PNG
-            trasparente. Nessuna registrazione, nessuna filigrana — e la foto
-            non lascia il tuo browser.
+            {riscrittura(contenuto, "hero", "body") ?? (
+              <>
+                Carica una foto, l&apos;AI scontorna il soggetto e scarichi il
+                PNG trasparente. Nessuna registrazione, nessuna filigrana — e la
+                foto non lascia il tuo browser.
+              </>
+            )}
           </p>
           <div className="qa-badges">
             <span className="pill">100% gratis</span>
@@ -227,6 +242,7 @@ export default function RimuoviSfondoPage() {
             </div>
           </div>
         </section>
+        <BlocchiPagina contenuto={contenuto} />
       </main>
 
       <footer className="pagefoot" data-od-id="footer" style={{ paddingBlock: 44 }}>

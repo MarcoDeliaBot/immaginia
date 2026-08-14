@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Briciole } from "@/components/briciole";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import { BlocchiPagina, testoSezione } from "@/lib/page-content-react";
+import type { EditablePage } from "@/lib/page-content";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
@@ -42,9 +45,18 @@ export interface ToolLandingProps {
   features: readonly { title: string; text: string }[];
   /** Che cosa NON fa, o a che condizioni. Obbligatorio, per scelta. */
   limits: readonly string[];
+  /**
+   * La chiave con cui questa pagina è modificabile dal pannello.
+   *
+   * Facoltativa di proposito: una pagina-strumento che non la passa resta
+   * esattamente com'era, e non compare come modificabile da nessuna parte.
+   * Passarla è ciò che rende vera la riga in `EDITABLE_PAGES` — non il
+   * contrario.
+   */
+  pagina?: EditablePage;
 }
 
-export const ToolLanding = ({
+export const ToolLanding = async ({
   current,
   testId,
   h1,
@@ -52,8 +64,12 @@ export const ToolLanding = ({
   cta,
   features,
   limits,
+  pagina,
 }: ToolLandingProps) => {
   const others = TOOL_PAGES.filter((page) => page.href !== current);
+  // Senza `pagina` non si tocca il database: le pagine-strumento che non
+  // sono modificabili non pagano nemmeno una query.
+  const contenuto = pagina ? await contenutoPubblicatoDiPagina(pagina) : null;
 
   return (
     <main
@@ -87,8 +103,12 @@ export const ToolLanding = ({
         <Briciole percorso={current} className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
 
         <section className="py-12 sm:py-14">
-          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">{h1}</h1>
-          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate-300">{lead}</p>
+          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
+            {testoSezione(contenuto, "hero", "heading", h1)}
+          </h1>
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate-300">
+            {testoSezione(contenuto, "hero", "body", lead)}
+          </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
@@ -137,6 +157,8 @@ export const ToolLanding = ({
             ))}
           </ul>
         </section>
+
+        <BlocchiPagina contenuto={contenuto} />
 
         <footer className="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-8 text-[15px] font-semibold text-slate-400">
           <Link href="/" className="transition hover:text-white">

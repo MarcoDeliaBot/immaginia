@@ -31,6 +31,11 @@ import {
   scontoSuCanva,
 } from "@/features/prezzi/prezzi";
 import { postiPromo } from "@/lib/server/promo";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import {
+  BlocchiPagina,
+  riscrittura,
+} from "@/lib/page-content-react";
 import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
 
 import "../immaginia-landing.css"; // sistema visivo condiviso
@@ -160,6 +165,7 @@ export default async function PrezziPage({
   // che, scoperta, costa più di quanto la fretta faccia guadagnare — basta una
   // persona che torna dopo un mese e vede lo stesso numero.
   const promo = await postiPromo();
+  const contenuto = await contenutoPubblicatoDiPagina("prezzi");
 
   // ⚠️ QUALE PREZZO SI MOSTRA LO DECIDE IL SERVER, E NON SOLO PER SICUREZZA.
   // Finché non si può pagare, la promozione non si annuncia: «restano 500
@@ -269,11 +275,19 @@ export default async function PrezziPage({
                 tre cose che si pagano: è tutto quello che quella riga faceva. */}
             <div className="sec-head pz-intro">
               <p className="eyebrow">Prezzi</p>
-              <h1>L&apos;editor è gratis. Per sempre, davvero.</h1>
+              <h1>
+                {riscrittura(contenuto, "hero", "heading") ?? (
+                  <>L&apos;editor è gratis. Per sempre, davvero.</>
+                )}
+              </h1>
               <p className="lead">
-                Non «gratis finché non ti serve qualcosa»: sfondo, formati, font
-                e modelli sono inclusi. Si paga solo per l&apos;AI di tutti i
-                giorni, lo spazio e il lavoro in più persone.
+                {riscrittura(contenuto, "hero", "body") ?? (
+                  <>
+                    Non «gratis finché non ti serve qualcosa»: sfondo, formati,
+                    font e modelli sono inclusi. Si paga solo per l&apos;AI di
+                    tutti i giorni, lo spazio e il lavoro in più persone.
+                  </>
+                )}
               </p>
             </div>
 
@@ -780,6 +794,7 @@ export default async function PrezziPage({
             </div>
           </div>
         </section>
+        <BlocchiPagina contenuto={contenuto} />
       </main>
 
       <SiteFooter />

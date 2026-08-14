@@ -28,6 +28,7 @@ export default function DiagrammiPage() {
   return (
     <ToolLanding
       current="/diagrammi"
+      pagina="diagrammi"
       testId="tool-diagrammi"
       h1="Diagrammi di flusso"
       lead="Caselle e frecce che restano attaccate. Sposti un passaggio e le linee lo seguono; lo cancelli e le frecce che ci arrivavano se ne vanno con lui, invece di restare appese nel vuoto."

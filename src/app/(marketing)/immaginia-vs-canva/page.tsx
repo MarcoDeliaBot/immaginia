@@ -21,6 +21,11 @@ import {
   euro,
   scontoSuCanva,
 } from "@/features/prezzi/prezzi";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import {
+  BlocchiPagina,
+  riscrittura,
+} from "@/lib/page-content-react";
 
 import "../immaginia-landing.css"; // sistema visivo condiviso
 import "./page.css"; // solo ciò che serve al confronto
@@ -400,7 +405,8 @@ const Segno = ({ esito }: { esito: Esito }) => (
   </span>
 );
 
-export default function VsCanvaPage() {
+export default async function VsCanvaPage() {
+  const contenuto = await contenutoPubblicatoDiPagina("immaginia-vs-canva");
   return (
     <>
       <SiteHeader />
@@ -423,8 +429,12 @@ export default function VsCanvaPage() {
           <Briciole percorso="/immaginia-vs-canva" className="vs-briciole" />
           <span className="hero-badge">Confronto onesto · righe perse comprese</span>
           <h1>
-            Immaginia o Canva?<br />
-            <span className="em">Guarda cosa paghi.</span>
+            {riscrittura(contenuto, "hero", "heading") ?? (
+              <>
+                Immaginia o Canva?<br />
+                <span className="em">Guarda cosa paghi.</span>
+              </>
+            )}
           </h1>
           <p className="lead vs-lead">
             Le tre funzioni per cui si passa a Canva Pro — togliere lo sfondo,
@@ -674,6 +684,7 @@ export default function VsCanvaPage() {
             </section>
           </div>
         </div>
+        <BlocchiPagina contenuto={contenuto} />
       </main>
       <SiteFooter />
     </>

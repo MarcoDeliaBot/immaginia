@@ -14,6 +14,11 @@ import {
 import { SiteHeader, SiteFooter, JsonLd } from "./_chrome";
 import { Briciole } from "@/components/briciole";
 import { TemplateSearch, type SearchItem } from "./_search";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import {
+  BlocchiPagina,
+  testoSezione,
+} from "@/lib/page-content-react";
 
 export const revalidate = 300; // ISR: la vetrina si aggiorna coi nuovi template
 
@@ -39,9 +44,14 @@ export const metadata: Metadata = {
 };
 
 export default async function ModelliIndex() {
-  const [all, categories] = await Promise.all([
+  // Contenuto pubblicato dal pannello (voce 90, 13/8). Fino a oggi /modelli
+  // era dichiarata modificabile e non leggeva niente: si pubblicava e la
+  // pagina restava identica. `null` = nessun contenuto, e valgono i testi
+  // qui sotto: la pagina non dipende dal database per esistere.
+  const [all, categories, contenuto] = await Promise.all([
     getAllTemplates(),
     getNonEmptyCategories(),
+    contenutoPubblicatoDiPagina("modelli"),
   ]);
 
   const items: SearchItem[] = all.map((t) => {
@@ -81,12 +91,21 @@ export default async function ModelliIndex() {
 
           <header className="mod-head">
             <span className="eyebrow">Modelli gratis</span>
-            <h1>Modelli gratis da personalizzare</h1>
+            <h1>
+              {testoSezione(
+                contenuto,
+                "hero",
+                "heading",
+                "Modelli gratis da personalizzare",
+              )}
+            </h1>
             <p className="lead">
-              Parti da un modello già pronto e rendilo tuo in pochi minuti:
-              post, storie, volantini, poster e presentazioni. Tutto gratis,
-              senza filigrana e senza abbonamento — modifichi online e scarichi
-              in alta risoluzione con Immaginia.
+              {testoSezione(
+                contenuto,
+                "hero",
+                "body",
+                "Parti da un modello già pronto e rendilo tuo in pochi minuti: post, storie, volantini, poster e presentazioni. Tutto gratis, senza filigrana e senza abbonamento — modifichi online e scarichi in alta risoluzione con Immaginia.",
+              )}
             </p>
           </header>
 
@@ -115,6 +134,8 @@ export default async function ModelliIndex() {
             </div>
             <TemplateSearch items={items} />
           </section>
+
+          <BlocchiPagina contenuto={contenuto} />
         </div>
       </main>
       <SiteFooter />

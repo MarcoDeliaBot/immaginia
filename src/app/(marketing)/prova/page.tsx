@@ -5,6 +5,11 @@ import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
 
 import { CANVA_PRO_MESE, PREZZO_MESE, euro, scontoSuCanva } from "@/features/prezzi/prezzi";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import {
+  BlocchiPagina,
+  riscrittura,
+} from "@/lib/page-content-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA PAGINA DOVE ATTERRANO GLI ANNUNCI (30/7 — punto 2).
@@ -42,7 +47,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function ProvaPage() {
+export default async function ProvaPage() {
+  const contenuto = await contenutoPubblicatoDiPagina("prova");
   return (
     <main
       className="mx-auto flex min-h-[100dvh] max-w-3xl flex-col justify-center px-5 py-16"
@@ -56,13 +62,18 @@ export default function ProvaPage() {
       {/* UNA PROMESSA. È la frase dell'annuncio, ripetuta identica: chi arriva
           deve riconoscere subito di essere nel posto giusto. */}
       <h1 className="mt-3 text-[42px] font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[52px]">
-        Togliere lo sfondo a una foto non dovrebbe costare un abbonamento.
+        {riscrittura(contenuto, "hero", "heading") ??
+          "Togliere lo sfondo a una foto non dovrebbe costare un abbonamento."}
       </h1>
 
       <p className="mt-5 max-w-2xl text-[19px] leading-8 text-slate-600">
-        Su Immaginia lo fai gratis. Come ridimensionare un disegno, tenere il tuo
-        Brand Kit e generare immagini con l&apos;AI — le funzioni per cui altrove
-        si paga.
+        {riscrittura(contenuto, "hero", "body") ?? (
+          <>
+            Su Immaginia lo fai gratis. Come ridimensionare un disegno, tenere il
+            tuo Brand Kit e generare immagini con l&apos;AI — le funzioni per cui
+            altrove si paga.
+          </>
+        )}
       </p>
 
       {/* UNA COSA SOLA DA FARE. */}
@@ -96,6 +107,7 @@ export default function ProvaPage() {
           </li>
         ))}
       </ul>
+      <BlocchiPagina contenuto={contenuto} />
     </main>
   );
 }

@@ -1,114 +1,49 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// LETTURA E SCRITTURA DEI CONTENUTI DI PAGINA (25/7).
+// I CONTENUTI DI PAGINA, COLLEGATI AL DATABASE VERO (25/7, rivisto voce 90).
 //
-// Regola non negoziabile: **la pagina pubblica non deve mai dipendere da questa
-// tabella per esistere**. Se il database è muto, se la migrazione non è ancora
-// passata, se il JSON salvato è illeggibile — la homepage mostra i suoi testi
-// predefiniti, esattamente come oggi. Il contenuto redazionale è un
-// *miglioramento*, non un requisito.
+// Qui c'è solo il **cablaggio**: quale database, quale cache. Le regole stanno
+// in `page-content-core.ts`, che non importa né Next né il driver e quindi si
+// può esercitare da una prova iniettandogli un esecutore finto.
 //
-// Ogni salvataggio **inserisce una riga nuova** invece di sovrascrivere: la
-// versione precedente resta e si può ripristinare. Costa qualche kilobyte e
-// vale un ripensamento alle undici di sera.
+// Regola non negoziabile, e vive nel cuore: **la pagina pubblica non deve mai
+// dipendere da questa tabella per esistere**. Database muto, migrazione non
+// passata, JSON illeggibile → testi predefiniti, come prima.
+//
+// ── PERCHÉ LA LETTURA È IN CACHE CON UN'ETICHETTA ──
+// Le pagine modificabili sono passate da una a undici, e sono tutte rese a
+// richiesta: una lettura non in cache sarebbe una query in più **a ogni visita
+// di ogni landing**, cioè proprio ciò che `db-egress-audit` sorveglia.
+// `revalidateTag` alla pubblicazione tiene insieme le due cose che altrimenti
+// si escludono: poche query, e il contenuto che compare subito.
 // ─────────────────────────────────────────────────────────────────────────────
-import { sql } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
 
 import { db } from "@/db/drizzle";
-import { rowsOf } from "@/lib/server/sql-rows";
-import {
-  parsePageContent,
-  sanitizePageContent,
-  type EditablePage,
-  type PageContent,
-} from "@/lib/page-content";
+import { cachedPublicRead } from "@/lib/server/cached-read";
+import { creaStorePagine } from "@/lib/server/page-content-core";
 
-export interface PageContentVersion {
-  id: string;
-  page: EditablePage;
-  content: PageContent;
-  authorId: string | null;
-  createdAt: string;
-}
+export type { PageContentVersion } from "@/lib/server/page-content-core";
+
+/** L'etichetta che invalida ogni lettura pubblica di contenuto di pagina. */
+export const TAG_CONTENUTO_PAGINE = "contenuto-pagine";
+
+const store = creaStorePagine({
+  esegui: (query) => db.execute(query),
+  invalida: () => revalidateTag(TAG_CONTENUTO_PAGINE),
+});
 
 /**
  * Contenuto pubblicato di una pagina, oppure `null` se non ne esiste uno.
  * `null` significa "usa i testi predefiniti", mai "mostra una pagina vuota".
  */
-export const getPublishedPageContent = async (
-  page: EditablePage,
-): Promise<PageContent | null> => {
-  try {
-    const result = await db.execute(sql`
-      SELECT "content" FROM "page_content"
-      WHERE "page" = ${page}
-      ORDER BY "createdAt" DESC
-      LIMIT 1
-    `);
-    return parsePageContent(rowsOf(result)[0]?.content);
-  } catch {
-    // tabella non migrata o database irraggiungibile: testi predefiniti
-    return null;
-  }
-};
+export const getPublishedPageContent = cachedPublicRead(
+  "contenuto-pagina",
+  store.leggiPubblicato,
+  { tags: [TAG_CONTENUTO_PAGINE] },
+);
 
-/** Le ultime versioni di una pagina, per poter tornare indietro. */
-export const getPageContentHistory = async (
-  page: EditablePage,
-  limit = 10,
-): Promise<PageContentVersion[]> => {
-  try {
-    const result = await db.execute(sql`
-      SELECT "id", "page", "content", "authorId",
-             to_char("createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt"
-      FROM "page_content"
-      WHERE "page" = ${page}
-      ORDER BY "createdAt" DESC
-      LIMIT ${limit}
-    `);
-    return rowsOf(result).flatMap((row) => {
-      const content = parsePageContent(row.content);
-      if (!content) return [];
-      return [
-        {
-          id: String(row.id),
-          page,
-          content,
-          authorId: row.authorId ?? null,
-          createdAt: String(row.createdAt ?? ""),
-        },
-      ];
-    });
-  } catch {
-    return [];
-  }
-};
+/** Le ultime versioni di una pagina. */
+export const getPageContentHistory = store.cronologia;
 
-/**
- * Salva una nuova versione. Il contenuto viene **sempre** ripulito qui, anche
- * se il chiamante dice di averlo già fatto: è l'ultima porta prima del
- * database, e le porte si chiudono a chiave anche quando c'è già un cancello.
- */
-export const savePageContent = async ({
-  page,
-  content,
-  authorId,
-}: {
-  page: EditablePage;
-  content: unknown;
-  authorId: string | null;
-}): Promise<{ ok: boolean; error?: string }> => {
-  const clean = sanitizePageContent(content);
-  if (!clean.blocks.length) {
-    return { ok: false, error: "servono almeno un blocco di contenuto" };
-  }
-  try {
-    await db.execute(sql`
-      INSERT INTO "page_content" ("id", "page", "content", "authorId")
-      VALUES (${crypto.randomUUID()}, ${page}, ${JSON.stringify(clean)},
-              ${authorId})
-    `);
-    return { ok: true };
-  } catch {
-    return { ok: false, error: "tabella page_content non ancora migrata" };
-  }
-};
+/** Salva una nuova versione e fa comparire il contenuto sul sito. */
+export const savePageContent = store.salva;
