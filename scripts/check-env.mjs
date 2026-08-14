@@ -78,6 +78,15 @@ const cammina = (dir) => {
 };
 cammina(resolve(root, "src"));
 
+/**
+ * I nomi locali che in un file SONO l'ambiente: `env`, `ambiente`, qualunque
+ * cosa venga da `= process.env`. Si impara dal file invece di indovinarne uno.
+ */
+const alias = (testo) =>
+  new Set(
+    [...testo.matchAll(/(\w+)\s*(?::[^=\n]+)?=\s*process\.env\b/g)].map((m) => m[1]),
+  );
+
 // ⚠️ SI CERCANO DUE FORME, NON UNA (2/8).
 // La prima versione guardava solo `process.env.X`, e non vedeva il modo in cui
 // mezzo progetto legge davvero l'ambiente:
@@ -104,8 +113,20 @@ for (const p of file) {
   // perche' non guardava. L'unica cosa che l'ha rivelato e' la controprova che
   // si RIFIUTAVA di diventare rossa: se avessi solo guardato il verde, avrei
   // spedito un controllo che non controlla.
-  if (/=\s*process\.env/.test(testo)) {
-    for (const m of testo.matchAll(/\benv\.([A-Z][A-Z0-9_]+)/g)) lette.add(m[1]);
+  // ⚠️ E NON BASTAVA CERCARE UN PARAMETRO CHIAMATO `env` (14/8, voce 38).
+  // Il ripiego si scrive con qualunque nome:
+  //
+  //   export const f = (ambiente: Record<string, string | undefined> = process.env) =>
+  //     ambiente.FEED_SEGRETO
+  //
+  // Cinque variabili lette cosi' erano INVISIBILI a questo controllo, che
+  // restava verde senza averle guardate — lo stesso difetto del 2/8, con un
+  // nome diverso. Adesso si impara dal file QUALI nomi locali sono l'ambiente,
+  // invece di indovinarne uno.
+  for (const nome of alias(testo)) {
+    for (const m of testo.matchAll(new RegExp(`\\b${nome}\\.([A-Z][A-Z0-9_]+)`, "g"))) {
+      lette.add(m[1]);
+    }
   }
 }
 const nonDichiarate = [...lette]
@@ -255,8 +276,13 @@ const usate = new Set();
 const leggiForme = (p, conVirgolette) => {
   const testo = senzaCommenti(readFileSync(p, "utf8"));
   for (const m of testo.matchAll(/process\.env\.([A-Z0-9_]+)/g)) usate.add(m[1]);
-  if (/=\s*process\.env/.test(testo)) {
-    for (const m of testo.matchAll(/\benv\.([A-Z][A-Z0-9_]+)/g)) usate.add(m[1]);
+  // ⚠️ STESSO PUNTO CIECO DEL CONTROLLO 1, e va corretto qui dentro o questo
+  // dichiara morte le variabili che quello vede vive: un falso ROSSO, che
+  // insegna a spegnere il controllo invece che a guardarlo.
+  for (const nome of alias(testo)) {
+    for (const m of testo.matchAll(new RegExp(`\\b${nome}\\.([A-Z][A-Z0-9_]+)`, "g"))) {
+      usate.add(m[1]);
+    }
   }
   if (conVirgolette) {
     for (const m of testo.matchAll(/["']([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)["']/g)) usate.add(m[1]);

@@ -13,19 +13,12 @@ import {
 import { projects } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
-import {
-  MUSA_RANKING_VERSION,
-  MUSA_V2_RANKING_VERSION,
-  RANKING_EXPERIMENT_ID,
-  RANKING_VERSION,
-} from "@/lib/product-events-shared";
 import { recordProductEvent } from "@/lib/server/product-events";
 import {
   extractCanvasSignals,
   serializeCanvasSignals,
 } from "@/lib/canvas-signals";
-import { getExploreRows } from "@/lib/server/social-explore";
-import { assignRankingVariantV2 } from "@/lib/social-ranking";
+import { esploraGalleria } from "@/lib/server/feed-esplora";
 import { isDuplicateRecentComment } from "@/lib/server/social-integrity";
 import { statoModerazione } from "@/lib/server/moderazione";
 import {
@@ -34,7 +27,6 @@ import {
   segnaNotificheLette,
 } from "@/lib/server/social-notifiche";
 import {
-  decorateRankedRows as decorateRanked,
   optionalSocialUserId as optionalUserId,
   rowsOf,
   sanitizeSocialTags as sanitizeTags,
@@ -120,62 +112,28 @@ const app = new Hono()
         if (clean) conds.push(sql`pd."tags" ILIKE ${`%"${clean}"%`}`);
       }
       if (kind) conds.push(kindCond(kind));
-      const where = conds.length
-        ? sql`WHERE ${sql.join(conds, sql` AND `)}`
-        : sql``;
-      try {
-        const me = await optionalUserId(c);
-        const anonymousId = c.req
-          .header("x-immaginia-anonymous-id")
-          ?.replace(/[^a-zA-Z0-9_-]/g, "")
-          .slice(0, 80);
-        const identity =
-          me || anonymousId || getClientIp(c.req.raw.headers) || "guest";
-        // Esperimento a tre bracci (MUSA V2, 24/7): beauty · MUSA V1 · MUSA V2.
-        // Tenere V1 in gara è ciò che permette di attribuire un eventuale
-        // miglioramento ai segnali visuali e non al solo cambiamento.
-        const variant = assignRankingVariantV2(identity);
-        const rankingVersion =
-          sort === "quality"
-            ? variant === "musa2"
-              ? MUSA_V2_RANKING_VERSION
-              : variant === "musa"
-              ? MUSA_RANKING_VERSION
-              : RANKING_VERSION
-            : `${sort}-v1`;
-        const r = await getExploreRows({
+      const me = await optionalUserId(c);
+      const anonymousId = c.req
+        .header("x-immaginia-anonymous-id")
+        ?.replace(/[^a-zA-Z0-9_-]/g, "")
+        .slice(0, 80);
+      // Tutto il resto — filtri, candidati, punteggio, diversità, cursore, e la
+      // via storica per il rollback — vive in `lib/server/feed-esplora.ts`
+      // (voce 38). Questo file ha un tetto di righe, e quando una funzione
+      // cresce la risposta prevista è ESTRARRE, non alzare il tetto.
+      return c.json(
+        await esploraGalleria({
           sort,
-          where,
+          condizioni: conds,
+          filtri: { q, kind, tag },
           page,
           limit,
-          rankingVersion,
-          identity,
-          viewerId: me,
-        });
-        const visible = await filterHiddenAuthors(rowsOf(r), me);
-        const ranked = decorateRanked(
-          lightThumbs(await markLiked(visible, me)),
-          page,
-          limit,
-          rankingVersion,
-        );
-        return c.json({
-          ...ranked,
-          nextPage: ranked.data.length === limit ? page + 1 : null,
-          experiment:
-            sort === "quality"
-              ? { id: RANKING_EXPERIMENT_ID, variant }
-              : null,
-        });
-      } catch {
-        // tabella non ancora migrata: galleria vuota, niente errore
-        return c.json({
-          data: [],
-          nextPage: null,
-          feedRequestId: crypto.randomUUID(),
-          rankingVersion: sort === "quality" ? RANKING_VERSION : `${sort}-v1`,
-        });
-      }
+          identita:
+            me || anonymousId || getClientIp(c.req.raw.headers) || "guest",
+          visitatoreId: me,
+          cursoreTesto: c.req.query("cursore") ?? null,
+        }),
+      );
     },
   )
   // ── CLASSIFICA settimanale (S4): i design più amati negli ultimi 7 giorni.
