@@ -876,4 +876,10 @@ export const enEditor = {
   "bg.photo.editing": "You are editing the background: move it or resize it, then press Done",
 
   "shapes.library.count.parziale": "first {n} of {tot} — click to add",
+
+  // ── voce 131: il salvataggio di un'immagine generata non e' riuscito ──
+  "ai.tenuta.titolo": "Generated, but not saved to your images.",
+  "ai.tenuta.spiega": "You haven't lost it: it's already on the canvas. Retrying saves this same image — it doesn't generate a new one and doesn't use a second operation.",
+  "ai.tenuta.riprova": "Retry saving",
+  "ai.tenuta.ok": "Saved. You'll find it among your images.",
 } as const;

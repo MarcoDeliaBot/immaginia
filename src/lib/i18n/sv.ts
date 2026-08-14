@@ -2294,4 +2294,8 @@ export const sv: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "de första {n} av {tot} — klicka för att lägga till",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Skapa en länkad planer för skärm eller utskrift",
+  "ai.tenuta.titolo": "Skapad, men inte sparad bland dina bilder.",
+  "ai.tenuta.spiega": "Du har inte förlorat den: den ligger redan på arbetsytan. Ett nytt försök sparar samma bild – det skapar ingen ny och drar ingen andra åtgärd.",
+  "ai.tenuta.riprova": "Försök spara igen",
+  "ai.tenuta.ok": "Sparad. Du hittar den bland dina bilder.",
 };

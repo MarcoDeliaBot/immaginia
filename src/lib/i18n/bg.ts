@@ -2294,4 +2294,8 @@ export const bg: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "първите {n} от {tot} — щракни, за да добавиш",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Създайте свързан планер за екран или печат",
+  "ai.tenuta.titolo": "Създадено, но не е запазено в твоите изображения.",
+  "ai.tenuta.spiega": "Не си го изгубил: вече е върху платното. Повторният опит запазва същото изображение — не създава ново и не изразходва втора операция.",
+  "ai.tenuta.riprova": "Опитай запазването отново",
+  "ai.tenuta.ok": "Запазено. Ще го намериш сред своите изображения.",
 };

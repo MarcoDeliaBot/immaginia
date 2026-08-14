@@ -2206,4 +2206,8 @@ export const ja: Record<TranslationKey, string> = {
   "video.trans.scorri": "スライド",
   "video.transHint": "2 つのクリップがこの時間を共有するため、動画は短くなります。短いクリップどうしでは、長さが自然に縮みます。",
   "video.transJoinFailed": "トランジションはファイルに適用されませんでした。クリップは切り替えなしのカットで結合されています。",
+  "ai.tenuta.titolo": "生成しましたが、あなたの画像に保存できませんでした。",
+  "ai.tenuta.spiega": "失われてはいません。すでにキャンバス上にあります。再試行はこの同じ画像を保存するだけで、新しく生成せず、二回目の処理も消費しません。",
+  "ai.tenuta.riprova": "保存をやり直す",
+  "ai.tenuta.ok": "保存しました。あなたの画像の中で見つかります。",
 };

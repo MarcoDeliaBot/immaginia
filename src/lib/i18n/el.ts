@@ -2294,4 +2294,8 @@ export const el: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "τα πρώτα {n} από {tot} — κάνε κλικ για προσθήκη",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Δημιούργησε ένα συνδεδεμένο planner για οθόνη ή εκτύπωση",
+  "ai.tenuta.titolo": "Δημιουργήθηκε, αλλά δεν αποθηκεύτηκε στις εικόνες σου.",
+  "ai.tenuta.spiega": "Δεν τη χάνεις: βρίσκεται ήδη στον καμβά. Η νέα προσπάθεια αποθηκεύει την ίδια εικόνα — δεν δημιουργεί άλλη και δεν καταναλώνει δεύτερη ενέργεια.",
+  "ai.tenuta.riprova": "Δοκίμασε ξανά την αποθήκευση",
+  "ai.tenuta.ok": "Αποθηκεύτηκε. Θα τη βρεις στις εικόνες σου.",
 };

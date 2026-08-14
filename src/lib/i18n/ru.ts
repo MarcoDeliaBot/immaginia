@@ -2291,4 +2291,8 @@ export const ru: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "первые {n} из {tot} — нажми, чтобы добавить",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Создайте связанный планер для экрана или печати",
+  "ai.tenuta.titolo": "Создано, но не сохранено среди твоих изображений.",
+  "ai.tenuta.spiega": "Оно не потеряно: оно уже на холсте. Повтор сохраняет это же изображение — он не создаёт новое и не расходует вторую операцию.",
+  "ai.tenuta.riprova": "Повторить сохранение",
+  "ai.tenuta.ok": "Сохранено. Найдёшь его среди своих изображений.",
 };

@@ -2294,4 +2294,8 @@ export const be: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "першыя {n} з {tot} — націсні, каб дадаць",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Стварыце звязаны планер для экрана або друку",
+  "ai.tenuta.titolo": "Створана, але не захавана сярод тваіх выяў.",
+  "ai.tenuta.spiega": "Яна не згубілася: яна ўжо на палатне. Паўтор захоўвае тую самую выяву — ён не стварае новую і не марнуе другую аперацыю.",
+  "ai.tenuta.riprova": "Паўтарыць захаванне",
+  "ai.tenuta.ok": "Захавана. Знойдзеш яе сярод сваіх выяў.",
 };

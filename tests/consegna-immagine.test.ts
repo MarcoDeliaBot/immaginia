@@ -21,6 +21,7 @@ import { describe, it } from "node:test";
 
 import sharp from "sharp";
 
+import type { EsitoConservazione } from "../src/lib/conservazione-generata";
 import { IMAGE_RATIOS } from "../src/lib/image-prompt";
 import type { Misura } from "../src/lib/proporzioni-immagine";
 import { misuraImmagine } from "../src/lib/server/misura-immagine";
@@ -29,6 +30,9 @@ import {
   type DipendenzeConsegna,
   type EsitoConsegna,
 } from "../src/lib/server/consegna-immagine";
+
+/** La chiave con cui questa immagine si conserva, e con cui si riprova. */
+const CHIAVE = "6c7f2f7a-5f5b-4a5e-9f1a-2b3c4d5e6f70";
 
 /**
  * Restringe il tipo a un rifiuto — e nel farlo **verifica** che lo sia.
@@ -56,14 +60,24 @@ const immagineVera = (width: number, height: number): Promise<Buffer> =>
     .toBuffer();
 
 /** Le due dipendenze che toccano il database, sostituite da testimoni. */
-const testimoni = (indirizzo: string | null = "/api/files/generate/u1/x.png") => {
-  const conservazioni: Array<{ misura: Misura; contentType: string; byte: number }> = [];
+const testimoni = (
+  esito: EsitoConservazione = {
+    stato: "conservata",
+    indirizzo: "/api/files/generate/u1/x.png",
+  },
+) => {
+  const conservazioni: Array<{
+    misura: Misura;
+    contentType: string;
+    byte: number;
+    chiave: string;
+  }> = [];
   let conteggi = 0;
   const dip: DipendenzeConsegna = {
     misura: misuraImmagine,
-    conserva: async (dati, contentType, _prompt, misura) => {
-      conservazioni.push({ misura, contentType, byte: dati.length });
-      return indirizzo;
+    conserva: async ({ dati, contentType, misura, chiave }) => {
+      conservazioni.push({ misura, contentType, byte: dati.length, chiave });
+      return esito;
     },
     conta: async () => {
       conteggi += 1;
@@ -80,7 +94,7 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
     const dati = await immagineVera(1232, 688);
     const { dip, conservazioni, conteggi } = testimoni();
     const esito = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE },
+      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE, chiaveConservazione: CHIAVE },
       dip,
     );
 
@@ -112,18 +126,50 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
   it("l'indirizzo della copia conservata esce solo se è stata conservata", async () => {
     const dati = await immagineVera(1216, 688);
     const conservata = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "x", chiesta: ORIZZONTALE },
-      testimoni("/api/files/k.png").dip,
+      {
+        dati,
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "conservata", indirizzo: "/api/files/k.png" }).dip,
     );
     assert.equal((conservata.corpo as { tenuta?: string }).tenuta, "/api/files/k.png");
 
-    // `null` non è un errore: vuol dire «questa persona non ha il Pro». Il
-    // campo sparisce invece di comparire vuoto.
+    // «Non prevista» non è un errore: vuol dire «questa persona non ha il Pro».
+    // Il campo sparisce invece di comparire vuoto.
     const senza = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "x", chiesta: ORIZZONTALE },
-      testimoni(null).dip,
+      {
+        dati,
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "non-prevista" }).dip,
     );
     assert.equal("tenuta" in senza.corpo, false);
+  });
+
+  it("⚠️ la chiave della conservazione arriva intatta a chi conserva", async () => {
+    // È da lei che discende il nome dell'oggetto su R2, ed è lei che rende una
+    // riprova la RIPETIZIONE dello stesso salvataggio invece di uno nuovo. Se
+    // qualcuno la rigenerasse qui in mezzo, riprovare produrrebbe un secondo
+    // file, prenoterebbe una seconda volta i byte e aggiungerebbe una seconda
+    // riga all'elenco.
+    const { dip, conservazioni } = testimoni();
+    await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      dip,
+    );
+    assert.equal(conservazioni[0].chiave, CHIAVE);
   });
 
   it("tutti i preset: quello che entra è quello che esce", async () => {
@@ -131,7 +177,7 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
       const dati = await immagineVera(preset.width, preset.height);
       const { dip, conservazioni } = testimoni();
       const esito = await consegnaImmagine(
-        { dati, contentType: "image/png", prompt: "x", chiesta: preset },
+        { dati, contentType: "image/png", prompt: "x", chiesta: preset, chiaveConservazione: CHIAVE },
         dip,
       );
       assert.equal(esito.stato, "consegnata", preset.id);
@@ -150,7 +196,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
     const dati = await immagineVera(1024, 1024);
     const { dip, conservazioni, conteggi } = testimoni();
     const esito = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE },
+      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE, chiaveConservazione: CHIAVE },
       dip,
     );
 
@@ -172,7 +218,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
     const dati = await immagineVera(1216, 688);
     const { dip, conservazioni } = testimoni();
     const esito = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "x", chiesta: QUADRATO },
+      { dati, contentType: "image/png", prompt: "x", chiesta: QUADRATO, chiaveConservazione: CHIAVE },
       dip,
     );
     assert.equal(esito.stato, "proporzione-sbagliata");
@@ -187,6 +233,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
         contentType: "image/png",
         prompt: "x",
         chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
       },
       dip,
     );
@@ -202,6 +249,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
         contentType: "image/png",
         prompt: "x",
         chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
       },
       testimoni().dip,
     );
@@ -229,6 +277,7 @@ describe("il conteggio segue l'immagine ottenuta, non l'esito del controllo", ()
           contentType: "image/png",
           prompt: "x",
           chiesta: ORIZZONTALE,
+          chiaveConservazione: CHIAVE,
         },
         dip,
       );
@@ -246,10 +295,11 @@ describe("il conteggio segue l'immagine ottenuta, non l'esito del controllo", ()
         contentType: "image/png",
         prompt: "x",
         chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
       },
       {
         misura: misuraImmagine,
-        conserva: async () => null,
+        conserva: async () => ({ stato: "fallita", motivo: "spazio-pieno" }),
         conta: async () => {
           conteggi += 1;
         },
@@ -257,5 +307,107 @@ describe("il conteggio segue l'immagine ottenuta, non l'esito del controllo", ()
     );
     assert.equal(esito.stato, "consegnata");
     assert.equal(conteggi, 1);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 131 — LA CONSEGNA NON DIPENDE DA COM'È ANDATA LA CONSERVAZIONE.
+//
+// Il requisito, testualmente: «la generazione riuscita va sempre consegnata
+// anche se la conservazione fallisce». Qui si verifica sul corpo della
+// risposta, non sull'intenzione: che i byte ci siano, che siano gli STESSI, e
+// che le misure non cambino — in tutti e quattro gli esiti.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("l'immagine esce comunque, e si dice che cosa è successo al salvataggio", () => {
+  const ESITI: EsitoConservazione[] = [
+    { stato: "conservata", indirizzo: "/api/files/k.png" },
+    { stato: "non-prevista" },
+    { stato: "non-autorizzata" },
+    { stato: "fallita", motivo: "spazio-pieno" },
+  ];
+
+  it("⚠️ i byte consegnati sono identici, qualunque cosa faccia la conservazione", async () => {
+    const dati = await immagineVera(1216, 688);
+    const corpi = [];
+    for (const esito of ESITI) {
+      const r = await consegnaImmagine(
+        {
+          dati,
+          contentType: "image/png",
+          prompt: "x",
+          chiesta: ORIZZONTALE,
+          chiaveConservazione: CHIAVE,
+        },
+        testimoni(esito).dip,
+      );
+      assert.equal(r.stato, "consegnata", esito.stato);
+      corpi.push(r.corpo as { data: string; width: number; height: number });
+    }
+    // Stessa immagine, stesse misure, in tutti e quattro i casi: se un giorno
+    // qualcuno facesse dipendere la consegna dal salvataggio, questa cade.
+    const primo = corpi[0];
+    for (const c of corpi) {
+      assert.equal(c.data, primo.data);
+      assert.equal(c.width, 1216);
+      assert.equal(c.height, 688);
+      assert.ok(c.data.startsWith("data:image/png;base64,"));
+    }
+  });
+
+  it("fallita: esce l'avviso con la chiave della riprova, e NON esce `tenuta`", async () => {
+    const esito = await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "fallita", motivo: "spazio-non-risponde" }).dip,
+    );
+    const corpo = esito.corpo as {
+      tenuta?: string;
+      conservazione?: { stato: string; motivo?: string; riprova?: string };
+    };
+    assert.equal("tenuta" in corpo, false);
+    assert.equal(corpo.conservazione?.stato, "fallita");
+    assert.equal(corpo.conservazione?.motivo, "spazio-non-risponde");
+    assert.equal(corpo.conservazione?.riprova, CHIAVE);
+  });
+
+  it("⚠️ non prevista: si dice, ma senza chiave — nessun falso errore", async () => {
+    // Chi usa il piano gratuito non deve trovarsi un pulsante «riprova» che
+    // promette una cosa che non succederà mai.
+    const esito = await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "non-prevista" }).dip,
+    );
+    const corpo = esito.corpo as {
+      conservazione?: { stato: string; riprova?: string };
+    };
+    assert.equal(corpo.conservazione?.stato, "non-prevista");
+    assert.equal(corpo.conservazione?.riprova, undefined);
+  });
+
+  it("conservata: nessun avviso, solo l'indirizzo", async () => {
+    const esito = await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "conservata", indirizzo: "/api/files/k.png" }).dip,
+    );
+    const corpo = esito.corpo as { tenuta?: string; conservazione?: unknown };
+    assert.equal(corpo.tenuta, "/api/files/k.png");
+    assert.equal("conservazione" in corpo, false);
   });
 });

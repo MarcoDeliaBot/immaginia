@@ -2294,4 +2294,8 @@ export const sl: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "prvih {n} od {tot} — klikni za dodajanje",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Ustvarite povezan planer za zaslon ali tisk",
+  "ai.tenuta.titolo": "Ustvarjeno, a ni shranjeno med tvojimi slikami.",
+  "ai.tenuta.spiega": "Nisi je izgubil: že je na platnu. Ponovni poskus shrani isto sliko — ne ustvari nove in ne porabi druge operacije.",
+  "ai.tenuta.riprova": "Poskusi znova shraniti",
+  "ai.tenuta.ok": "Shranjeno. Našel jo boš med svojimi slikami.",
 };

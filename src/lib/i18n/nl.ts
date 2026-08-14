@@ -2294,4 +2294,8 @@ export const nl: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "eerste {n} van {tot} — klik om toe te voegen",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Maak een gekoppelde planner voor scherm of print",
+  "ai.tenuta.titolo": "Gegenereerd, maar niet opgeslagen bij je afbeeldingen.",
+  "ai.tenuta.spiega": "Je bent hem niet kwijt: hij staat al op het canvas. Opnieuw proberen bewaart precies deze afbeelding — het maakt er geen nieuwe en gebruikt geen tweede bewerking.",
+  "ai.tenuta.riprova": "Opslaan opnieuw proberen",
+  "ai.tenuta.ok": "Opgeslagen. Je vindt hem bij je afbeeldingen.",
 };

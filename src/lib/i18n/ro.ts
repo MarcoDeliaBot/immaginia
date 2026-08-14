@@ -2294,4 +2294,8 @@ export const ro: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "primele {n} din {tot} — dă clic pentru a adăuga",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Creează un planner conectat pentru ecran sau tipar",
+  "ai.tenuta.titolo": "Generată, dar nesalvată în imaginile tale.",
+  "ai.tenuta.spiega": "Nu ai pierdut-o: este deja pe planșă. Reîncercarea salvează exact această imagine — nu generează alta și nu consumă o a doua operație.",
+  "ai.tenuta.riprova": "Reîncearcă salvarea",
+  "ai.tenuta.ok": "Salvată. O găsești printre imaginile tale.",
 };

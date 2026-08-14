@@ -2294,4 +2294,8 @@ export const sk: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "prvých {n} z {tot} — kliknutím pridáš",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Vytvorte prepojený plánovač na obrazovku alebo tlač",
+  "ai.tenuta.titolo": "Vytvorené, ale neuložené medzi tvoje obrázky.",
+  "ai.tenuta.spiega": "Nestratil sa: už je na plátne. Nový pokus uloží ten istý obrázok — nevytvorí nový a nespotrebuje druhú operáciu.",
+  "ai.tenuta.riprova": "Skúsiť uloženie znova",
+  "ai.tenuta.ok": "Uložené. Nájdeš ho medzi svojimi obrázkami.",
 };

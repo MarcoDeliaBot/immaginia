@@ -2294,4 +2294,8 @@ export const lv: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "pirmās {n} no {tot} — noklikšķini, lai pievienotu",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Izveido saistītu plānotāju ekrānam vai drukai",
+  "ai.tenuta.titolo": "Izveidots, bet nav saglabāts tavos attēlos.",
+  "ai.tenuta.spiega": "Tu to neesi pazaudējis: tas jau ir uz audekla. Atkārtots mēģinājums saglabā to pašu attēlu — tas neizveido jaunu un nepatērē otru darbību.",
+  "ai.tenuta.riprova": "Mēģināt saglabāt vēlreiz",
+  "ai.tenuta.ok": "Saglabāts. Tu to atradīsi savos attēlos.",
 };

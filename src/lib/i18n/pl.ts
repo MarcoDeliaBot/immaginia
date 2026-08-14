@@ -2294,4 +2294,8 @@ export const pl: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "pierwsze {n} z {tot} — kliknij, aby dodać",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Utwórz połączony planer na ekran lub do druku",
+  "ai.tenuta.titolo": "Wygenerowano, ale nie zapisano wśród twoich obrazów.",
+  "ai.tenuta.spiega": "Nie zniknął: jest już na obszarze roboczym. Ponowna próba zapisuje ten sam obraz — nie tworzy nowego i nie zużywa drugiej operacji.",
+  "ai.tenuta.riprova": "Spróbuj zapisać ponownie",
+  "ai.tenuta.ok": "Zapisano. Znajdziesz go wśród swoich obrazów.",
 };

@@ -2294,4 +2294,8 @@ export const ca: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "els primers {n} de {tot} — fes clic per afegir",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Crea un planificador enllaçat per a pantalla o impressió",
+  "ai.tenuta.titolo": "Generada, però no desada a les teves imatges.",
+  "ai.tenuta.spiega": "No l'has perduda: ja és al llenç. Tornar-ho a provar desa aquesta mateixa imatge; no en genera una de nova ni consumeix una segona operació.",
+  "ai.tenuta.riprova": "Torna a provar el desament",
+  "ai.tenuta.ok": "Desada. La trobaràs entre les teves imatges.",
 };

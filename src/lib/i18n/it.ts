@@ -2294,4 +2294,8 @@ export const it: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "primi {n} di {tot} — clic per aggiungere",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Crea un planner navigabile per schermo o stampa",
+  "ai.tenuta.titolo": "Generata, ma non è finita fra le tue immagini.",
+  "ai.tenuta.spiega": "Non l'hai persa: è già sulla tela. La riprova salva questa stessa immagine — non ne genera un'altra e non consuma una seconda operazione.",
+  "ai.tenuta.riprova": "Riprova il salvataggio",
+  "ai.tenuta.ok": "Salvata. La ritrovi fra le tue immagini.",
 };

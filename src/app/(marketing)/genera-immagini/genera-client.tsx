@@ -17,17 +17,19 @@
 //   non dopo che qualcuno ha chiuso la finestra.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  CheckCircle2,
   Download,
   History,
   ImageIcon,
   Loader2,
   PencilRuler,
   RotateCcw,
+  Save,
   Sparkles,
 } from "lucide-react";
 
@@ -61,6 +63,21 @@ import {
 } from "@/lib/proporzioni-immagine";
 import { cn } from "@/lib/utils";
 
+/**
+ * Che fine ha fatto la copia conservata di UNA immagine (voce 131, 13/8).
+ *
+ * ⚠️ **Solo tre di questi stati si vedono**, e non è una svista: «conservata» e
+ * «non prevista» non mostrano niente. La prima perché è andato tutto bene, la
+ * seconda perché il piano gratuito non ha mai comprato la conservazione —
+ * mettere un cartello lì racconterebbe un guasto dove c'è solo un piano diverso,
+ * e manderebbe a riprovare una persona che non ha niente da riprovare.
+ */
+type StatoTenuta =
+  | { fase: "muta" }
+  | { fase: "da-riprovare"; chiave: string }
+  | { fase: "in-corso"; chiave: string }
+  | { fase: "recuperata" };
+
 interface Generated {
   id: string;
   url: string;
@@ -71,6 +88,8 @@ interface Generated {
   // manda il server dopo averle lette sul file.
   width: number;
   height: number;
+  /** Voce 131: se il salvataggio non è riuscito, qui c'è di che riprovare. */
+  tenuta: StatoTenuta;
 }
 
 /** Un'immagine conservata sul server: l'URL è nostro, non del bucket. */
@@ -227,6 +246,75 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     }
   };
 
+  // ── RIPROVA IL SALVATAGGIO, E BASTA (voce 131, 13/8) ──────────────────────
+  //
+  // ⚠️ Non rigenera niente: rimanda al server **la stessa immagine** che il
+  // server ci ha appena consegnato, con **la stessa chiave**. Da quella chiave
+  // discende il nome del file, quindi due riprove non producono due immagini,
+  // non consumano una seconda operazione e non aggiungono una seconda riga.
+  //
+  // ⚠️ IL CONTATORE DEI TENTATIVI SERVE ALLE RISPOSTE TARDIVE. Una riprova può
+  // metterci trenta secondi: se nel frattempo ne parte un'altra sulla stessa
+  // immagine, la risposta della prima arriva **dopo** e racconterebbe un
+  // presente che non c'è più — un «non è riuscita» che cancella dallo schermo
+  // un «riuscita» già vero. Ogni tentativo si porta il suo numero, e quando
+  // torna si guarda se è ancora il tentativo corrente: se non lo è, si butta.
+  const tentativi = useRef(new Map<string, number>());
+  // ⚠️ E IL DOPPIO CLIC SI FERMA QUI, NON CON `disabled` (13/8).
+  // Il pulsante diventa `disabled` al render **successivo**: due pressioni
+  // dentro lo stesso fotogramma leggono lo stesso `image`, vedono tutte e due
+  // «da riprovare» e partono tutte e due. `disabled` è la cintura che si vede;
+  // questo insieme è quella che regge, perché si aggiorna nell'istante del clic.
+  const inVolo = useRef(new Set<string>());
+
+  const riprovaSalvataggio = useCallback(
+    async (image: Generated) => {
+      if (image.tenuta.fase !== "da-riprovare") return;
+      if (inVolo.current.has(image.id)) return;
+      inVolo.current.add(image.id);
+      const chiave = image.tenuta.chiave;
+      const numero = (tentativi.current.get(image.id) ?? 0) + 1;
+      tentativi.current.set(image.id, numero);
+      const attuale = () => tentativi.current.get(image.id) === numero;
+      const aggiorna = (fase: StatoTenuta) =>
+        setImages((current) =>
+          current.map((x) => (x.id === image.id ? { ...x, tenuta: fase } : x)),
+        );
+
+      aggiorna({ fase: "in-corso", chiave });
+      try {
+        const response = await fetch("/api/ai/immagini/riprova", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chiave, data: image.url, prompt: image.prompt }),
+        });
+        const body = (await response.json().catch(() => ({}))) as { ok?: boolean };
+        if (!attuale()) return;
+        if (response.ok && body.ok) {
+          aggiorna({ fase: "recuperata" });
+          // L'elenco si rilegge dal SERVER: è lui a sapere che cosa ha davvero,
+          // e la striscia qui sotto deve dire quello, non quello che il browser
+          // crede di aver mandato.
+          void caricaTenute();
+          return;
+        }
+        // Non è riuscita neanche stavolta: si torna a offrire la riprova. Una
+        // riprova che sparisce dopo il primo no lascia la persona senza niente
+        // da fare proprio nel momento in cui le serve.
+        aggiorna({ fase: "da-riprovare", chiave });
+      } catch {
+        if (!attuale()) return;
+        aggiorna({ fase: "da-riprovare", chiave });
+      } finally {
+        // Anche se la risposta era tardiva: il volo di QUESTO tentativo è
+        // finito, e un insieme che non si svuota bloccherebbe ogni riprova
+        // successiva su quell'immagine.
+        inVolo.current.delete(image.id);
+      }
+    },
+    [caricaTenute],
+  );
+
   const generate = async () => {
     setBusy(true);
     setError(null);
@@ -257,6 +345,12 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         messaggio?: string;
         width?: number;
         height?: number;
+        tenuta?: string;
+        conservazione?: {
+          stato?: string;
+          motivo?: string;
+          riprova?: string;
+        };
       };
       if (!body.data) {
         // Il messaggio del servizio, se c'è, vale più di un nostro generico:
@@ -296,6 +390,12 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         setError(`Non riuscita: ${spiegaProporzioneSbagliata(chiesta, misura)}`);
         return;
       }
+      // ⚠️ LA RIPROVA SI OFFRE **SOLO** SE IL SERVER MANDA LA CHIAVE (voce 131).
+      // La sua presenza è l'offerta: senza chiave non c'è niente da ripetere, e
+      // dedurla da uno stato vorrebbe dire poterla dedurre male — per esempio
+      // mostrando un cartello di guasto a chi usa il piano gratuito, che la
+      // conservazione non l'ha mai comprata.
+      const riprova = body.conservazione?.riprova;
       setImages((current) => [
         {
           id: `${current.length}-${prompt.slice(0, 12)}`,
@@ -304,6 +404,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           ratio,
           width: misura.width,
           height: misura.height,
+          tenuta: riprova ? { fase: "da-riprovare", chiave: riprova } : { fase: "muta" },
         },
         ...current,
       ]);
@@ -533,6 +634,68 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     </button>
                   </span>
                 </figcaption>
+
+                {/* ── IL SALVATAGGIO NON È RIUSCITO (voce 131, 13/8) ────────
+                    ⚠️ AMBRA E NON ROSSO, e non è una scelta di gusto: la
+                    generazione **è riuscita** e l'immagine è lì sopra, intera
+                    e scaricabile. Un riquadro rosso direbbe «è andata male» di
+                    una cosa andata bene, e la prima reazione sarebbe
+                    rigenerare — cioè pagare una seconda operazione per un
+                    problema nostro.
+                    ⚠️ E sta DENTRO la figura, sotto la sua immagine: con più
+                    risultati in pagina un avviso in cima non direbbe di quale. */}
+                {image.tenuta.fase === "da-riprovare" ||
+                image.tenuta.fase === "in-corso" ? (
+                  // ⚠️ Il riquadro compare dopo la generazione: senza
+                  // `role="status"` la riprova sarebbe offerta soltanto a chi
+                  // guarda lo schermo. Vedi la stessa scelta in `ai-sidebar.tsx`.
+                  <div
+                    data-testid="genera-tenuta-avviso"
+                    role="status"
+                    aria-live="polite"
+                    className="border-t border-amber-800/60 bg-amber-950/40 px-4 py-3.5"
+                  >
+                    <p className="text-[15px] font-semibold leading-6 text-amber-100">
+                      Generata, ma non è finita fra le tue immagini.
+                    </p>
+                    <p className="mt-1 text-[14.5px] leading-6 text-amber-200/90">
+                      Non l&apos;hai persa: è qui sopra e la puoi scaricare
+                      adesso. Se ricarichi la pagina, però, sparisce. La riprova
+                      rimette via <strong className="font-semibold">questa</strong>{" "}
+                      immagine: non ne genera un&apos;altra e non consuma una
+                      seconda operazione.
+                    </p>
+                    <button
+                      type="button"
+                      data-testid="genera-tenuta-riprova"
+                      disabled={image.tenuta.fase === "in-corso"}
+                      aria-busy={image.tenuta.fase === "in-corso"}
+                      onClick={() => void riprovaSalvataggio(image)}
+                      className="mt-3 inline-flex items-center gap-2 rounded-lg border border-amber-500/60 bg-amber-500/15 px-4 py-2 text-[14.5px] font-semibold text-amber-100 transition hover:bg-amber-500/25 disabled:opacity-60"
+                    >
+                      {image.tenuta.fase === "in-corso" ? (
+                        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <Save className="size-4" aria-hidden="true" />
+                      )}
+                      {image.tenuta.fase === "in-corso"
+                        ? "Sto salvando…"
+                        : "Riprova il salvataggio"}
+                    </button>
+                  </div>
+                ) : null}
+
+                {image.tenuta.fase === "recuperata" && (
+                  <p
+                    data-testid="genera-tenuta-ok"
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-center gap-2 border-t border-emerald-800/60 bg-emerald-950/40 px-4 py-3 text-[14.5px] leading-6 text-emerald-200"
+                  >
+                    <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                    Salvata. La ritrovi qui sotto, fra le tue immagini.
+                  </p>
+                )}
               </figure>
             ))}
           </div>

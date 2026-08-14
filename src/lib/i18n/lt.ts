@@ -2294,4 +2294,8 @@ export const lt: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "pirmi {n} iš {tot} — spustelėk, kad pridėtum",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Kurkite susietą planuoklį ekranui arba spaudai",
+  "ai.tenuta.titolo": "Sukurta, bet neįrašyta tarp tavo vaizdų.",
+  "ai.tenuta.spiega": "Jo nepraradai: jis jau darbo srityje. Pakartotinis bandymas įrašo tą patį vaizdą — jis nesukuria naujo ir nesunaudoja antros operacijos.",
+  "ai.tenuta.riprova": "Bandyti įrašyti dar kartą",
+  "ai.tenuta.ok": "Įrašyta. Rasi jį tarp savo vaizdų.",
 };

@@ -2206,4 +2206,8 @@ export const zh: Record<TranslationKey, string> = {
   "video.trans.scorri": "滑动",
   "video.transHint": "两个片段共享这段时间，所以成片会变短。在短片段之间，时长会自动缩短。",
   "video.transJoinFailed": "转场没有应用到文件上：片段是用硬切拼接起来的。",
+  "ai.tenuta.titolo": "已生成，但未保存到你的图片中。",
+  "ai.tenuta.spiega": "它没有丢失：它已经在画布上。重试只会保存这张图片，不会重新生成，也不会消耗第二次操作。",
+  "ai.tenuta.riprova": "重试保存",
+  "ai.tenuta.ok": "已保存。你可以在你的图片中找到它。",
 };

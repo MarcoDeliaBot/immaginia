@@ -2294,4 +2294,8 @@ export const de: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "die ersten {n} von {tot} — zum Hinzufügen klicken",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Erstelle einen verknüpften Planer für Bildschirm oder Druck",
+  "ai.tenuta.titolo": "Erzeugt, aber nicht in deinen Bildern gespeichert.",
+  "ai.tenuta.spiega": "Du hast es nicht verloren: Es liegt schon auf der Arbeitsfläche. Der neue Versuch speichert genau dieses Bild – er erzeugt kein neues und verbraucht keinen zweiten Vorgang.",
+  "ai.tenuta.riprova": "Speichern erneut versuchen",
+  "ai.tenuta.ok": "Gespeichert. Du findest es bei deinen Bildern.",
 };

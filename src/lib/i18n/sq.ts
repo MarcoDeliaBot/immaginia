@@ -2291,4 +2291,8 @@ export const sq: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "{n} të parat nga {tot} — kliko për të shtuar",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Krijo një planifikues të lidhur për ekran ose printim",
+  "ai.tenuta.titolo": "U krijua, por nuk u ruajt te imazhet e tua.",
+  "ai.tenuta.spiega": "Nuk e ke humbur: është tashmë në tabelë. Riprovimi ruan pikërisht këtë imazh — nuk krijon një të ri dhe nuk harxhon një veprim të dytë.",
+  "ai.tenuta.riprova": "Riprovo ruajtjen",
+  "ai.tenuta.ok": "U ruajt. Do ta gjesh te imazhet e tua.",
 };

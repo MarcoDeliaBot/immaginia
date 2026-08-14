@@ -2294,4 +2294,8 @@ export const fi: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "ensimmäiset {n} / {tot} — lisää napsauttamalla",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Luo linkitetty planneri näytölle tai tulostukseen",
+  "ai.tenuta.titolo": "Luotiin, mutta ei tallennettu kuviisi.",
+  "ai.tenuta.spiega": "Et menettänyt sitä: se on jo työtasolla. Uusi yritys tallentaa saman kuvan – se ei luo uutta eikä kuluta toista toimintoa.",
+  "ai.tenuta.riprova": "Yritä tallennusta uudelleen",
+  "ai.tenuta.ok": "Tallennettu. Löydät sen kuvistasi.",
 };

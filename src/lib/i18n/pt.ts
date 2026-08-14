@@ -2294,4 +2294,8 @@ export const pt: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "primeiros {n} de {tot} — clique para adicionar",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Cria um planner com ligações para ecrã ou impressão",
+  "ai.tenuta.titolo": "Gerada, mas não guardada nas tuas imagens.",
+  "ai.tenuta.spiega": "Não a perdeste: já está na tela. Tentar de novo guarda esta mesma imagem — não gera outra nem consome uma segunda operação.",
+  "ai.tenuta.riprova": "Tentar guardar de novo",
+  "ai.tenuta.ok": "Guardada. Vais encontrá-la nas tuas imagens.",
 };

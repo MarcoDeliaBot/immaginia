@@ -2291,4 +2291,8 @@ export const fr: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "les {n} premiers sur {tot} — cliquez pour ajouter",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Créez un agenda lié pour écran ou impression",
+  "ai.tenuta.titolo": "Générée, mais pas enregistrée dans vos images.",
+  "ai.tenuta.spiega": "Vous ne l'avez pas perdue : elle est déjà sur le plan de travail. Réessayer enregistre cette même image, sans en générer une nouvelle ni consommer une seconde opération.",
+  "ai.tenuta.riprova": "Réessayer l'enregistrement",
+  "ai.tenuta.ok": "Enregistrée. Vous la retrouverez dans vos images.",
 };

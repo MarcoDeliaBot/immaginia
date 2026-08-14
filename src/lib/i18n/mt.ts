@@ -2294,4 +2294,8 @@ export const mt: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "l-ewwel {n} minn {tot} — ikklikkja biex iżżid",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Oħloq planner marbut għall-iskrin jew l-istampar",
+  "ai.tenuta.titolo": "Inħoloq, imma ma ġiex issejvjat fost l-istampi tiegħek.",
+  "ai.tenuta.spiega": "Ma tlifthiex: diġà tinsab fuq il-kanvas. Il-prova mill-ġdid tissejvja l-istess stampa — ma toħloqx waħda ġdida u ma tikkonsmax operazzjoni oħra.",
+  "ai.tenuta.riprova": "Erġa' pprova ssejvja",
+  "ai.tenuta.ok": "Issejvjat. Issibha fost l-istampi tiegħek.",
 };

@@ -2294,4 +2294,8 @@ export const hu: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "az első {n} / {tot} — kattints a hozzáadáshoz",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Készíts összekapcsolt tervezőt képernyőre vagy nyomtatásra",
+  "ai.tenuta.titolo": "Elkészült, de nem került a képeid közé.",
+  "ai.tenuta.spiega": "Nem veszett el: már a vásznon van. Az újrapróbálkozás ugyanezt a képet menti el — nem készít újat, és nem használ el egy második műveletet.",
+  "ai.tenuta.riprova": "Mentés újra",
+  "ai.tenuta.ok": "Elmentve. Megtalálod a képeid között.",
 };

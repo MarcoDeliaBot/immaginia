@@ -2294,4 +2294,8 @@ export const is: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "fyrstu {n} af {tot} — smelltu til að bæta við",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Búðu til tengdan skipuleggjanda fyrir skjá eða prentun",
+  "ai.tenuta.titolo": "Búið til en ekki vistað meðal myndanna þinna.",
+  "ai.tenuta.spiega": "Þú hefur ekki tapað henni: hún er þegar á vinnusvæðinu. Ný tilraun vistar sömu mynd – hún býr ekki til nýja og eyðir ekki annarri aðgerð.",
+  "ai.tenuta.riprova": "Reyna að vista aftur",
+  "ai.tenuta.ok": "Vistað. Þú finnur hana meðal myndanna þinna.",
 };

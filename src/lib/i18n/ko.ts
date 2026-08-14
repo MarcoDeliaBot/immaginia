@@ -2206,4 +2206,8 @@ export const ko: Record<TranslationKey, string> = {
   "video.trans.scorri": "밀어내기",
   "video.transHint": "두 클립이 이 시간을 함께 쓰기 때문에 영상이 짧아집니다. 짧은 클립 사이에서는 길이가 저절로 줄어듭니다.",
   "video.transJoinFailed": "전환 효과가 파일에 적용되지 않았습니다. 클립은 하드 컷으로 이어 붙였습니다.",
+  "ai.tenuta.titolo": "생성했지만 내 이미지에 저장하지 못했습니다.",
+  "ai.tenuta.spiega": "잃어버린 것은 아닙니다. 이미 캔버스에 있습니다. 다시 시도하면 같은 이미지를 저장할 뿐, 새로 생성하지 않고 두 번째 작업도 소모하지 않습니다.",
+  "ai.tenuta.riprova": "저장 다시 시도",
+  "ai.tenuta.ok": "저장했습니다. 내 이미지에서 찾을 수 있습니다.",
 };

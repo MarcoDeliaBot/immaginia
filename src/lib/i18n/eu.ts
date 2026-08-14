@@ -2294,4 +2294,8 @@ export const eu: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "lehen {n} / {tot} — egin klik gehitzeko",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Sortu estekatutako planner bat pantailarako edo inprimatzeko",
+  "ai.tenuta.titolo": "Sortu da, baina ez da zure irudien artean gorde.",
+  "ai.tenuta.spiega": "Ez duzu galdu: oihalean dago jada. Berriro saiatzeak irudi bera gordetzen du: ez du beste bat sortzen, ez du bigarren eragiketarik kontsumitzen.",
+  "ai.tenuta.riprova": "Saiatu berriro gordetzen",
+  "ai.tenuta.ok": "Gordeta. Zure irudien artean aurkituko duzu.",
 };

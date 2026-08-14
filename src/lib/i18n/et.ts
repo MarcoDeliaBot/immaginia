@@ -2294,4 +2294,8 @@ export const et: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "esimesed {n} / {tot} — klõpsa lisamiseks",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Loo lingitud plaanija ekraanile või trükiks",
+  "ai.tenuta.titolo": "Loodud, kuid pole sinu piltide hulka salvestatud.",
+  "ai.tenuta.spiega": "Sa pole seda kaotanud: see on juba lõuendil. Uus katse salvestab sama pildi — see ei loo uut ega kuluta teist toimingut.",
+  "ai.tenuta.riprova": "Proovi uuesti salvestada",
+  "ai.tenuta.ok": "Salvestatud. Leiad selle oma piltide hulgast.",
 };
