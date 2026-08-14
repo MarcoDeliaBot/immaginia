@@ -21,6 +21,7 @@ import { useMemo, useState } from "react";
 import { Crop, Download, Eye, ScanEye } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import {
@@ -220,6 +221,11 @@ export const HeroSidebar = ({
 
   const scaricaWebp = async () => {
     if (!editor) return;
+    // ⚠️ Il divieto va letto QUI e non solo sotto: `saveWebp` torna un
+    // booleano, e un export bloccato tornerebbe `undefined` — cioe'
+    // «falso» — facendo comparire «il tuo browser non sa fare WebP». Un
+    // guasto inventato al posto di un divieto spiegato.
+    if (bloccaInDemo("esporta")) return;
     setEsitoExport(null);
     const ok = await editor.saveWebp(nomeFile || undefined);
     setEsitoExport(
@@ -231,6 +237,11 @@ export const HeroSidebar = ({
 
   const scaricaZip = async () => {
     if (!editor) return;
+    // ⚠️ LA TERZA STRADA VERSO IL DISCO (voce 105). Questo zip non passa
+    // ne' da `downloadFile` ne' dal ponte degli export: se lo costruisce
+    // con JSZip e se lo scarica con un `<a download>` suo. Le altre due
+    // guardie non lo vedono, e infatti in demo restava l'unica via aperta.
+    if (bloccaInDemo("esporta")) return;
     setEsitoExport(null);
     const webp = await editor.immagineDataUrl("webp", 1);
     const png = await editor.immagineDataUrl("png", 1);

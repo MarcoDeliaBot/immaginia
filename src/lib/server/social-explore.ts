@@ -2,6 +2,7 @@ import { sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { ensureProductAnalyticsTables } from "@/db/ensure-product-tables";
+import { PUBLIC_DESIGN_SENZA_DEMO } from "@/lib/server/demo-sql";
 import {
   MUSA_RANKING_VERSION,
   MUSA_V2_RANKING_VERSION,
@@ -108,7 +109,7 @@ export const getExploreRows = async ({
                ) AS "craft",
                COALESCE(aff."authorAffinity", 0)::float AS "authorAffinity",
                COALESCE(aff."formatAffinity", 0)::float AS "formatAffinity"
-        FROM "public_design" pd
+        FROM ${PUBLIC_DESIGN_SENZA_DEMO} pd
         LEFT JOIN "user" u ON u."id" = pd."userId"
         LEFT JOIN LATERAL (
           SELECT COALESCE(sum(
@@ -243,7 +244,7 @@ export const getExploreRows = async ({
            pd."userId" AS "ownerId",
            u."name" AS "authorName", u."image" AS "authorImage",
            u."handle" AS "authorHandle"
-    FROM "public_design" pd
+    FROM ${PUBLIC_DESIGN_SENZA_DEMO} pd
     LEFT JOIN "user" u ON u."id" = pd."userId"
     ${where}
     ORDER BY ${order}

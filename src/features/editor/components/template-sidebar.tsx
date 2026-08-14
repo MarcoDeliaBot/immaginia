@@ -207,6 +207,11 @@ export const TemplateSidebar = ({
             {templates.map((template) => {
               return (
                 <button
+                  // ⚠️ Un nome stabile per la card: le prove la cercavano per
+                  // forma o per posizione, e qualunque ritocco al riquadro le
+                  // faceva sbagliare bersaglio in silenzio.
+                  data-testid="template-card"
+                  data-template-id={template.id}
                   style={{
                     aspectRatio: `${template.width}/${template.height}`
                   }}

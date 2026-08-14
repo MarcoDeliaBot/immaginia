@@ -10,6 +10,7 @@ import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
 import "../fonts-design.css";
 import { enEditor } from "@/lib/i18n/en-editor";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { ID_PROGETTO_DEMO } from "@/lib/demo";
 
 // Le stringhe dei pannelli dell'editor vivono fuori dal dizionario base
 // (voce 82): chi le mostra le registra all'import, in modo sincrono — un
@@ -29,13 +30,17 @@ const Editor = dynamic(
   },
 );
 
+// ⚠️ L'id NON si scrive a mano (voce 105): la stessa stringa la legge il
+// server per rifiutare le scritture su questo progetto che non esiste, e
+// due copie della stessa costante sono il modo esatto in cui i due lati
+// finiscono per non essere piu' d'accordo.
 const demoProject = {
-  id: "demo",
+  id: ID_PROGETTO_DEMO,
   name: "Demo Immaginia",
   json: "",
   width: 1080,
   height: 1350,
-  userId: "demo",
+  userId: ID_PROGETTO_DEMO,
   isTemplate: null,
   thumbnailUrl: null,
   createdAt: new Date(),

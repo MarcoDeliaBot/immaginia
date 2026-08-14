@@ -2,6 +2,8 @@ import { fabric } from "fabric";
 import { useRef } from "react";
 import { useEvent } from "react-use";
 
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+
 // Spostamento con le frecce: 1px, con Shift 10px (standard Canva/Figma).
 const NUDGE: Record<string, [number, number]> = {
   ArrowUp: [0, -1],
@@ -88,6 +90,14 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
 
     if (isCtrlKey && event.key === "s") {
       event.preventDefault();
+      // ⚠️ IN DEMO NON BASTA CHE NON SUCCEDA NIENTE. La coda di
+      // salvataggio gia' si ferma da sola (`editor.tsx`, `if (demo)
+      // return`), quindi nessun PATCH partiva nemmeno prima: ma chi preme
+      // Ctrl+S sta CHIEDENDO di salvare, e riceveva silenzio. Un comando
+      // che non risponde si legge come un guasto, e la persona lo ripete.
+      // ⚠️ `preventDefault` resta PRIMA e fuori dal divieto: senza, il
+      // browser aprirebbe «Salva pagina con nome» sopra la nostra finestra.
+      if (bloccaInDemo("salva")) return;
       save(true);
     }
 

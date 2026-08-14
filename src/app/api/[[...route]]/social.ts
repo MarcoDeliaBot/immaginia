@@ -3,6 +3,8 @@ import { profiloPerHandle } from "@/lib/server/social-profile";
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
+
+import { eProgettoDemo } from "@/lib/demo";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -52,6 +54,7 @@ import {
 } from "@/lib/server/social-graph";
 import { registerSocialCollections } from "./social-collections";
 import { registerSocialMessages } from "./social-messages";
+import { nienteDemo, designPubblicoEDemo, commentoSuDesignDemo } from "@/lib/server/demo-sql";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IMMAGINIA SOCIAL — Fase S1 (20/7). La "vetrina": profili pubblici e galleria.
@@ -165,6 +168,7 @@ const app = new Hono()
           LEFT JOIN "design_like" dl
             ON dl."projectId" = pd."projectId"
            AND dl."createdAt" > now() - interval '7 days'
+          WHERE ${nienteDemo("pd")}
           GROUP BY pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
                    pd."width", pd."height", pd."likeCount",
                    u."name", u."image", u."handle"
@@ -212,6 +216,7 @@ const app = new Hono()
           JOIN "follow" f
             ON f."followingId" = pd."userId" AND f."followerId" = ${me}
           LEFT JOIN "user" u ON u."id" = pd."userId"
+          WHERE ${nienteDemo("pd")}
           ORDER BY pd."publishedAt" DESC
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
@@ -279,7 +284,8 @@ const app = new Hono()
       try {
         const r: any = await db.execute(sql`
           SELECT "id" FROM "public_design"
-          WHERE "projectId" = ${projectId} AND "userId" = ${id} LIMIT 1
+          WHERE "projectId" = ${projectId} AND "userId" = ${id}
+            AND ${nienteDemo()} LIMIT 1
         `);
         return c.json({ published: rowsOf(r).length > 0 });
       } catch {
@@ -643,10 +649,16 @@ app.get(
                u."handle" AS "authorHandle"
         FROM "public_design" pd
         LEFT JOIN "user" u ON u."id" = pd."userId"
-        WHERE pd."id" = ${id} LIMIT 1
+        WHERE pd."id" = ${id} AND ${nienteDemo("pd")} LIMIT 1
       `);
       const row = rowsOf(r)[0];
       if (!row) return c.json({ error: "not-found" }, 404);
+      // ⚠️ Uno snapshot legato al progetto demo non si serve più: se una
+      // riga del genere esistesse — pubblicata prima della voce 105, o
+      // scritta a mano — questa rotta continuerebbe a mostrarla al mondo.
+      if (eProgettoDemo(String(row.projectId ?? ""))) {
+        return c.json({ error: "not-found" }, 404);
+      }
       const meId = await optionalUserId(c);
       if (meId && await isBlocked(meId, row.ownerId)) {
         return c.json({ error: "not-found" }, 404);
@@ -675,7 +687,7 @@ app.post(
     try {
       const r: any = await db.execute(sql`
         UPDATE "public_design" SET "tags" = ${JSON.stringify(tags)}
-        WHERE "id" = ${id} AND "userId" = ${me}
+        WHERE "id" = ${id} AND "userId" = ${me} AND ${nienteDemo()}
         RETURNING "id"
       `);
       // niente riga = non è tuo (o non esiste)
@@ -700,11 +712,19 @@ app.post(
     const { id } = c.req.valid("param");
     try {
       const r: any = await db.execute(sql`
-        SELECT "title", "json", "width", "height"
-        FROM "public_design" WHERE "id" = ${id} LIMIT 1
+        SELECT "title", "json", "width", "height", "projectId"
+        FROM "public_design" WHERE "id" = ${id} AND ${nienteDemo()} LIMIT 1
       `);
       const d = rowsOf(r)[0];
       if (!d) return c.json({ error: "not-found" }, 404);
+      // ⚠️ PRIMA DI CREARE IL PROGETTO NUOVO, non dopo. «Usa questo
+      // disegno» COPIA lo snapshot in un progetto di chi chiede: partendo
+      // da una riga legata a «demo» avrebbe fatto nascere un progetto vero
+      // da un disegno che non doveva essere conservato. La `projectId` non
+      // veniva nemmeno letta: è stata aggiunta alla SELECT apposta.
+      if (eProgettoDemo(String(d.projectId ?? ""))) {
+        return c.json({ error: "not-found" }, 404);
+      }
       const inserted = await db
         .insert(projects)
         .values({
@@ -762,7 +782,8 @@ app.get(
                u."image" AS "authorImage"
         FROM "design_comment" c
         LEFT JOIN "user" u ON u."id" = c."userId"
-        WHERE c."designId" = ${designId}
+        JOIN "public_design" pd ON pd."id" = c."designId"
+        WHERE c."designId" = ${designId} AND ${nienteDemo("pd")}
         ORDER BY c."createdAt" DESC LIMIT 100
       `);
       const visible = await filterHiddenAuthors(rowsOf(r), meId);
@@ -796,7 +817,14 @@ app.post(
         return c.json({ error: "account-limitato", motivo: moderazione.motivo }, 403);
       }
       const owner = await publicDesignOwner("id", designId);
-      if (owner && await isBlocked(me, owner.userId)) {
+      // ── ⚠️ `owner === null` VUOL DIRE «QUESTO DESIGN NON C'È» ──────────
+      // Prima si tirava dritto: il controllo sul blocco si saltava e il
+      // commento veniva inserito lo stesso, su un id che non risolve. Da
+      // quando `publicDesignOwner` esclude la demo, quel `null` è anche la
+      // risposta per uno snapshot demo — e tirare dritto vorrebbe dire
+      // scrivere commenti su un progetto che non esiste.
+      if (!owner) return c.json({ error: "not-found" }, 404);
+      if (await isBlocked(me, owner.userId)) {
         return c.json({ error: "blocked" }, 403);
       }
       const recent: any = await db.execute(sql`
@@ -856,6 +884,13 @@ app.delete(
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
     const { commentId } = c.req.valid("param");
+    // ⚠️ Anche cancellare è un'azione su un progetto che non esiste. Il
+    // «tanto è una pulizia» non regge: una porta che si comporta in modo
+    // diverso dalle altre sullo stesso oggetto è una porta incoerente, e
+    // domani qualcuno ci appoggia sopra un ragionamento.
+    if (await commentoSuDesignDemo(commentId)) {
+      return c.json({ error: "not-found" }, 404);
+    }
     try {
       await db.execute(sql`
         DELETE FROM "design_comment" WHERE "id" = ${commentId} AND "userId" = ${me}
@@ -879,6 +914,9 @@ app.post(
     const rateLimit = socialMutationLimit("report", me);
     if (rateLimit) return c.json(rateLimit, 429);
     const { commentId } = c.req.valid("param");
+    if (await commentoSuDesignDemo(commentId)) {
+      return c.json({ error: "not-found" }, 404);
+    }
     try {
       await db.execute(sql`
         INSERT INTO "comment_report" ("id", "commentId", "userId")
@@ -940,7 +978,8 @@ app.get("/my-published", verifyAuth(), async (c) => {
   if (!me) return c.json({ projectIds: [] });
   try {
     const r: any = await db.execute(sql`
-      SELECT "projectId" FROM "public_design" WHERE "userId" = ${me}
+      SELECT "projectId" FROM "public_design"
+      WHERE "userId" = ${me} AND ${nienteDemo()}
     `);
     return c.json({ projectIds: rowsOf(r).map((x) => x.projectId) });
   } catch {
@@ -1011,6 +1050,12 @@ app.post(
     const rateLimit = socialMutationLimit("report", me);
     if (rateLimit) return c.json(rateLimit, 429);
     const input = c.req.valid("json");
+    // ⚠️ PRIMA della segnalazione E del ticket: segnalare uno snapshot
+    // legato alla demo aprirebbe una pratica di moderazione su un progetto
+    // che non esiste, con dentro il suo id.
+    if (input.targetType === "design" && (await designPubblicoEDemo(input.targetId))) {
+      return c.json({ error: "not-found" }, 404);
+    }
     try {
       await Promise.all([ensureSocialSafetyTables(), ensureSupportTables()]);
       const reportId = crypto.randomUUID();

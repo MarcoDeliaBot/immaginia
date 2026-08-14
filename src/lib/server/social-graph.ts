@@ -20,6 +20,7 @@ import { db } from "@/db/drizzle";
 import { ensureSocialSafetyTables } from "@/db/ensure-product-tables";
 import { REGOLE_CATEGORIA } from "@/lib/feed/formato-foglio";
 import { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
+import { nienteDemo } from "@/lib/server/demo-sql";
 
 /** Riga generica che arriva da una `db.execute` in SQL raw. */
 export type SocialRow = SqlRow;
@@ -314,10 +315,10 @@ export const publicDesignOwner = async (
       by === "projectId"
         ? await db.execute(sql`
             SELECT "id", "userId", "title" FROM "public_design"
-            WHERE "projectId" = ${value} LIMIT 1`)
+            WHERE "projectId" = ${value} AND ${nienteDemo()} LIMIT 1`)
         : await db.execute(sql`
             SELECT "id", "userId", "title" FROM "public_design"
-            WHERE "id" = ${value} LIMIT 1`);
+            WHERE "id" = ${value} AND ${nienteDemo()} LIMIT 1`);
     const row = rowsOf<SocialRow>(result)[0];
     if (!row) return null;
     return {

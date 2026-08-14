@@ -1,7 +1,13 @@
+// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
+// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
+// gli export non producono niente — e' il comportamento voluto — quindi il
+// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
+// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 // Verifica che le funzioni di export estratte funzionino: ogni save* deve
 // avviare un download senza errori JS.
 import { chromium } from "playwright";
-import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { launchOptions } from "./smoke-env.mjs";
+import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 const b = await chromium.launch(launchOptions);
 const ctx = await b.newContext({ acceptDownloads: true });
 const p = await ctx.newPage();
@@ -26,7 +32,11 @@ async function expectDownload(label, fn) {
 }
 
 try {
-  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
+  const registroEditor = await apriEditorReale(p);
+  // ⚠️ Controllo immediato (una finta mal configurata si vede subito); il
+  // conto vero lo chiude il gancio di uscita dell'helper, perché una chiamata
+  // inattesa arriva durante la suite, non al suo avvio.
+  await pretendiNessunaInattesa(registroEditor);
   await p.waitForFunction(() => !!window.__ed, { timeout: 45000 });
   await p.evaluate(() => {
     const ed = window.__ed;

@@ -20,6 +20,7 @@ import { useMemo, useRef, useState } from "react";
 import { FileSpreadsheet, FileDown, Copy, Loader2 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import {
@@ -83,6 +84,12 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
 
   const scaricaZip = async () => {
     if (!editor || !table) return;
+    // ⚠️ Anche qui prima del lavoro: `bulkZip` genera fino a `BULK_MAX`
+    // immagini una per una. In demo si ferma all'ingresso.
+    // ⛔ `creaPagine` qui sopra NON si tocca: crea pagine DENTRO il foglio,
+    // non produce niente che esca — ed e' esattamente il genere di cosa
+    // che in demo deve continuare a funzionare.
+    if (bloccaInDemo("esporta")) return;
     setAvanzamento({ fatte: 0, totale: Math.min(table.rows.length, BULK_MAX) });
     const blob = await editor.bulkZip(table, nomeFile, (fatte, totale) =>
       setAvanzamento({ fatte, totale }),
@@ -143,8 +150,14 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
         {/* ── Passo 2: il file ── */}
         <section>
           <h3 className="text-[14.5px] font-semibold text-slate-800">{t("bulk.step2")}</h3>
+          {/* ⚠️ Il testid sta sull'INPUT, non solo sul pulsante che lo apre:
+              `bulk-pick` è un `<button>` che fa `fileRef.current.click()`, e
+              una prova che gli mandasse un file non troverebbe nessun campo
+              dove metterlo. Il nome stabile serve a chi deve caricare un CSV
+              senza aprire la finestra di sistema. */}
           <input
             ref={fileRef}
+            data-testid="bulk-file"
             type="file"
             accept=".csv,text/csv,text/plain"
             className="hidden"

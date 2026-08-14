@@ -309,7 +309,7 @@ const buildEditor = ({
     const fileString = `data:text/json;charset=utf-8,${encodeURIComponent(
       JSON.stringify(dataUrl, null, "\t"),
     )}`;
-    downloadFile(fileString, "json", filename);
+    if (!downloadFile(fileString, "json", filename)) return;
     logClientActivity("export.json");
   };
 

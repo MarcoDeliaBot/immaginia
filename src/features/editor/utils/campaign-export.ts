@@ -26,6 +26,7 @@
 // che si scopre quando è già stato pubblicato.
 // ─────────────────────────────────────────────────────────────────────────────
 import type { Editor } from "@/features/editor/types";
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 
 export interface FormatoCampagna {
   /** Chiave breve, finisce nel nome del file. */
@@ -64,6 +65,12 @@ export const esportaCampagna = async (
   attesa = 450,
 ): Promise<EsitoCampagna> => {
   const esito: EsitoCampagna = { fatti: [], falliti: [], ripristinato: false };
+  // ── ⚠️ SI FERMA ALL'INGRESSO, NON A META' (voce 105) ───────────────────
+  // Lasciarla entrare avrebbe fatto due danni: il foglio veniva
+  // ridimensionato cinque volte per produrre zero file, e ogni `savePng`
+  // bloccato non solleva niente — quindi finiva in `fatti`, e la campagna
+  // annunciava «quattro formati esportati» con la cartella vuota.
+  if (bloccaInDemo("esporta")) return esito;
   const ws = editor.getWorkspace();
   const partenza = { width: ws?.width ?? 1080, height: ws?.height ?? 1080 };
 

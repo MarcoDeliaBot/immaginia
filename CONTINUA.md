@@ -709,6 +709,64 @@ Quello che e' girato e' **`npm run test:roadmap-consistency`**, che e' il
 cancello che sorveglia esattamente i file toccati qui. Nessun file loro e' stato
 toccato: il commit porta solo percorsi espliciti miei.
 
+## 14 agosto 2026 - la demo limitata esiste in locale, e il verde e' arrivato alla terza corsa browser
+
+La voce 105 e' **implementata e verificata in locale**, sul ramo
+`claude/105-demo-v2`. **Non e' integrata su `main` e non e' rilasciata**: nessun
+deploy, nessuna verifica in produzione. Il prossimo passo e' l'audit dei due
+commit, l'integrazione, il rilascio e la verifica in produzione.
+
+**Il principio che ha guidato il lavoro.** Il divieto sta **sotto le funzioni,
+non sopra i pulsanti**. `downloadFile` e il ponte degli export sono gli imbuti
+che nessuna via nuova puo' aggirare; le guardie sui singoli comandi servono a
+un'altra cosa — evitare che il rifiuto arrivi **dopo** il lavoro (registrare un
+filmato, generare uno zip) o che produca un messaggio falso. Quali siano, e che
+ci siano ancora, non e' scritto in un commento: lo **misura**
+`tests/demo-inventario-sink.test.ts`, che diventa rosso se compare un sink che
+nessuno ha classificato.
+
+**Le cose trovate perche' le si e' cercate, non perche' si sapeva.** L'inventario
+ha scoperto vie che nessun elenco a memoria conteneva: la GIF e il filmato di
+Anima, lo zip del Blocco, l'SVG del codice a barre **copiato negli appunti** —
+non scaricato, copiato —, «I miei blocchi» che scrive in `localStorage`, e il
+suo **cestino**, dove il divieto di scrivere lasciava passare la cancellazione.
+Nel verso opposto: gli appunti persistenti e i blocchi salvati da una sessione
+vera **rientravano** nella demo, che e' conservazione travestita da lettura.
+
+**Un tentativo di build prerequisito e tre corse browser, per intero.**
+
+| giro | esito | motivo |
+|---|---|---|
+| 1 | build rossa | tre errori TypeScript **preesistenti su `main`**, non del lavoro: `next build` si ferma sul type check. Chiusi come **prerequisito separato** (`gif-encoder.ts`, `magic-wand.ts`, `planner-commerce-package.ts`), stringendo annotazioni piu' larghe di cio' che il codice restituisce da sempre — nessun cast, nessuna copia, nessun runtime cambiato |
+| 2 | 5 PASS / 1 FAIL | **difetto della sonda**: l'overlay della Presentazione restava aperto e copriva la barra. La prova lo chiudeva con Escape e un'attesa cieca invece che con il suo pulsante |
+| 3 | 12 PASS / 6 FAIL | **difetto della sonda**: i pannelli arrivano a caricamento differito e la prova li interrogava con `.count()`, che non aspetta. La controprova era nel giro stesso — «Blocco» passava, perche' li' si usa `setInputFiles`, che attende da solo |
+| 4 | **60 PASS / 0 FAIL**, uscita 0 | **terza corsa browser** (giro 4 complessivo): corretta la sonda, riusata la stessa build. Una sola esecuzione, `E2E_RETRIES=0` |
+
+⚠️ **In nessuna delle tre corse browser e' stato dimostrato un difetto di
+runtime.** I rossi erano miei, nella prova. Il primo giro non e' una corsa
+browser: e' il tentativo di build che si e' fermato sul prerequisito.
+
+**Che cosa la terza corsa browser ha misurato davvero**, e non solo dichiarato: tredici
+superfici vietate, ognuna con **una sola** finestra e l'azione giusta; lo stato
+letto dal DOM e confrontato col dizionario; i contatori a zero — nessuna
+scrittura verso progetti, condivisione, pubblicazione o `/api/activity`, nessun
+file, nessun URL oggetto, nessun contenuto negli appunti oltre alla sentinella;
+i semi di una sessione precedente **ne' letti ne' sovrascritti**; e la gara del
+clone corsa con una barriera vera — callback sospesa, uscita dalla demo,
+rilascio **dopo**, seme intatto.
+
+**Prove statiche:** 3.397 su 3.397, `tsc` a **zero errori** (erano tre su
+`main`), lint pulito, i cancelli i18n/orphan/suite verdi. Le prove e2e registrate
+salgono a **193**.
+
+**Dodici suite** che aprivano `/demo` solo perche' era l'unico editor senza
+accesso sono state spostate su `/editor/<id>` con un helper condiviso: le loro
+verifiche **positive** restano positive, e il divieto della demo si prova a
+parte. `test-navbar-publish` e' un **caso a se'**: non usa l'helper, perche' il
+suo blocco sulla demo e' stato tolto — quella policy vive ora nella prova
+dedicata — e la parte positiva e' stata rinforzata perche' provi l'**effetto**,
+cioe' che la richiesta parta, invece della presenza di una voce di menu.
+
 ## 11 agosto 2026 (terzo blocco) - sette richieste sulla generazione entrano nella coda
 
 Marco ha autorizzato il trasferimento documentale selettivo delle verifiche

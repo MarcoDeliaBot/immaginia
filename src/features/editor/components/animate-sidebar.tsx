@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { Clapperboard, Download, LoaderCircle, Play, Square } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 import {
   avviaElaborazione,
   erroreElaborazione,
@@ -88,6 +89,11 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
 
   const scarica = async () => {
     if (!editor || inCorso) return;
+    // ⚠️ PRIMA DELLA REGISTRAZIONE, non dopo (voce 105): filmare il foglio
+    // per i secondi richiesti e POI rifiutare il file sarebbe stato il
+    // divieto piu' scortese possibile — l'attesa piu' lunga dell'editor
+    // spesa per niente.
+    if (bloccaInDemo("esporta")) return;
     // ── I TRE STATI SULL'OGGETTO ANIMATO (7/8, voce 55) ──
     // La registrazione dura quanto il filmato: e' l'attesa piu' lunga
     // dell'editor, e finora si vedeva solo uno spinner dentro il pulsante.
@@ -127,6 +133,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
 
   const scaricaGif = async () => {
     if (!editor || inCorso) return;
+    if (bloccaInDemo("esporta")) return;
     setInCorso(true);
     setNota(null);
     try {

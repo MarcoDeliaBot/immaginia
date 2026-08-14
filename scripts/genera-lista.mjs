@@ -83,6 +83,14 @@ const PARZIALI = new Set([
   "95", "96", "97", "100", "101", "102", "110", "112", "113", "115",
   "117", "121", "122", "123", "125", "126", "127", "128",
   "106", "119", "120", "130", "132", "133", "134", "136",
+  // 14/8: la 105 e' implementata e verificata in locale — build di
+  // produzione verde e prova anonima 60/60 — ma NON integrata su main e non
+  // rilasciata: nessun deploy, nessuna verifica in produzione. «Parziale» e'
+  // esattamente questo: il lavoro esiste, la consegna no. Lasciarla fra le
+  // non iniziate avrebbe fatto dire alla stessa riga due cose opposte.
+  // ⚠️ E il testo non nomina piu' l'assenza di commit: e' una frase che si
+  // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
+  "105",
 ]);
 const IN_LAVORAZIONE = new Set([]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92"]);
@@ -116,7 +124,7 @@ const PROSSIMI_ESPLICITI = new Map([
   ["100", "Eseguire un acquisto controllato e verificare che il prezzo del primo anno non torni dopo interruzione o riattivazione; il codice è pronto, manca la prova Stripe viva."],
   ["101", "Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva."],
   ["102", "Completare email e procedura di preavviso, poi verificarle su un aumento simulato senza cambiare il prezzo di nessun cliente reale."],
-  ["105", "Nella demo lasciare libero tutto l'editing, ma intercettare Salva, Condividi ed Esporta: spiegare che serve registrarsi e non produrre alcun effetto anonimo."],
+  ["105", "Il codice esiste ed e' verificato in locale (build di produzione verde, prova anonima 60/60 in una sola esecuzione). Restano l'audit finale dei due commit, l'integrazione su main, il rilascio e la verifica in produzione: fino ad allora nulla e' pubblicato."],
   ["106", "Fissare o sostituire il percorso di generazione che oggi restituisce 1024×1024; provare 1:1, 16:9, 9:16, 3:4 e 4:3 con file reali e chiudere solo quando tutti nascono nel rapporto richiesto."],
   ["107", "Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce."],
   ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],

@@ -7,6 +7,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
+import { nienteDemo } from "@/lib/server/demo-sql";
 
 // Gli header CDN qui sotto fanno gia' il grosso: servita dall'edge, la
 // miniatura non tocca il database. Ma a ogni MANCATO colpo di cache — regione
@@ -17,7 +18,8 @@ const leggiMiniatura = cachedPublicRead(
   "design-og",
   async (id: string) => {
     const r: any = await db.execute(sql`
-      SELECT "thumbnailUrl" FROM "public_design" WHERE "id" = ${id} LIMIT 1
+      SELECT "thumbnailUrl" FROM "public_design"
+      WHERE "id" = ${id} AND ${nienteDemo()} LIMIT 1
     `);
     return (((r?.rows ?? r ?? []) as any[])[0]?.thumbnailUrl ?? null) as string | null;
   },

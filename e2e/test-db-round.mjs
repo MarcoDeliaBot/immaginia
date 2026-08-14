@@ -1,9 +1,15 @@
+// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
+// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
+// gli export non producono niente — e' il comportamento voluto — quindi il
+// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
+// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 // Turno DB (#177-180): pannello /admin, feedback online, log attività
 // (export + template), note persistenti. DB simulato con page.route
 // (Neon è irraggiungibile dalla sandbox — i mock verificano il CONTRATTO).
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
 import { apriBlocco } from "./admin-blocchi.mjs";
+import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 
 const ok = [];
 const ko = [];
@@ -293,7 +299,7 @@ console.log("— A) pannello /admin —");
   await page.close();
 }
 
-// ════ B+C+D+E) EDITOR /demo: feedback, log export, template, note ════
+// ════ B+C+D+E) EDITOR su progetto vero: feedback, log export, template, note ════
 console.log("— B) feedback online dal menu File —");
 const page = await browser.newPage({ viewport: { width: 1600, height: 950 } });
 await page.addInitScript(() => {
@@ -323,7 +329,11 @@ await page.route("**/api/projects/templates**", (route) =>
 );
 page.on("download", () => {}); // gli export scaricano davvero: ignora
 
-await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
+const registroEditor = await apriEditorReale(page);
+// ⚠️ Controllo immediato (una finta mal configurata si vede subito); il
+// conto vero lo chiude il gancio di uscita dell'helper, perché una chiamata
+// inattesa arriva durante la suite, non al suo avvio.
+await pretendiNessunaInattesa(registroEditor);
 await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
 await page.waitForTimeout(1000);
 
@@ -339,7 +349,7 @@ await page.click('[data-testid="feedback-send"]');
 await page.waitForTimeout(1200);
 check(feedbackPayload?.message === "Test end-to-end del giro database!", "POST /api/feedback col messaggio giusto");
 check(feedbackPayload?.email === "marco@test.it", "email inclusa nel payload");
-check(typeof feedbackPayload?.page === "string" && feedbackPayload.page.includes("demo"), `pagina di provenienza nel payload (${feedbackPayload?.page})`);
+check(typeof feedbackPayload?.page === "string" && feedbackPayload.page.includes("/editor/e2e-reale"), `pagina di provenienza nel payload (${feedbackPayload?.page})`);
 check(await page.locator('[data-testid="feedback-dialog"]').isHidden().catch(() => true), "dialog chiuso dopo l'invio");
 
 console.log("— C) log attività: export —");

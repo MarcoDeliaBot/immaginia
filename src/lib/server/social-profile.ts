@@ -18,6 +18,7 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { attestatiPubblici } from "@/lib/server/public-certificates";
+import { nienteDemo } from "@/lib/server/demo-sql";
 
 export interface ProfiloGrezzo {
   utente: Record<string, unknown>;
@@ -50,7 +51,7 @@ export const profiloPerHandle = async (
     SELECT "id", "projectId", "title", "thumbnailUrl",
            "width", "height", "likeCount"
     FROM "public_design"
-    WHERE "userId" = ${utente.id}
+    WHERE "userId" = ${utente.id} AND ${nienteDemo()}
     ORDER BY "publishedAt" DESC LIMIT 60
   `);
 

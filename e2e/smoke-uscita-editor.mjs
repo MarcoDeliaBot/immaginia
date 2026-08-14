@@ -1295,10 +1295,27 @@ try {
     check(patchDemo.length === 0, `⚠️ in demo non parte NESSUN salvataggio, per tutta la sessione (${patchDemo.length})`);
     check(await p.locator('[data-testid="uscita-riprova"]').count() === 0, "e non offre di riprovare qualcosa che non puo' riuscire");
 
-    const attesa = p.waitForEvent("download", { timeout: 20_000 });
-    await p.click('[data-testid="uscita-scarica"]');
-    const testo = readFileSync(await (await attesa).path(), "utf8");
-    check(testo.includes("prova in demo"), "dalla demo si porta via il lavoro con la copia locale");
+    // ── ⚠️ LA COPIA DI SOCCORSO NON SI OFFRE IN DEMO (voce 105) ────────────
+    // Fino al 14/8 questa prova pretendeva l'opposto: cliccava `uscita-scarica`
+    // e leggeva il file per controllare che ci fosse dentro il lavoro. Era
+    // coerente con la voce 108 — quella riga e' la rete di sicurezza per chi non
+    // riesce a salvare un progetto VERO — ed era, senza che nessuno lo avesse
+    // deciso, la via per portare fuori il risultato dalla demo senza
+    // registrarsi: cioe' esattamente cio' che la voce 105 chiude, riaperto
+    // dalla porta di servizio e per giunta nel momento in cui una persona e'
+    // piu' disposta a cliccare qualunque cosa pur di non perdere il lavoro.
+    // Adesso al suo posto c'e' l'unica strada che risolve il problema che la
+    // finestra ha appena descritto.
+    let scaricati = 0;
+    p.on("download", () => { scaricati += 1; });
+    check(
+      await p.locator('[data-testid="uscita-scarica"]').count() === 0,
+      "in demo la copia di soccorso NON si offre",
+    );
+    check(
+      await p.locator('[data-testid="uscita-registrati"]').count() === 1,
+      "al suo posto c'e' la registrazione",
+    );
 
     await p.click('[data-testid="uscita-esci"]');
     await p.waitForSelector('[data-testid="uscita-esci-conferma"]', { timeout: 10_000 });
@@ -1306,6 +1323,7 @@ try {
     await p.waitForURL((u) => !String(u).includes("/demo"), { timeout: 15_000 });
     check(!p.url().includes("/demo"), "dalla demo si esce dopo una conferma esplicita");
     check(patchDemo.length === 0, `e nemmeno uscendo la demo scrive niente (${patchDemo.length})`);
+    check(scaricati === 0, `e non e' uscito nessun file (${scaricati})`);
     await contesto.close();
   }
 } catch (e) {

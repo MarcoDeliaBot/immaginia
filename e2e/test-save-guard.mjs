@@ -1,5 +1,10 @@
+// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
+// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
+// gli export non producono niente — e' il comportamento voluto — quindi il
+// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
+// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { apriEditorReale } from "./editor-reale.mjs";
 
 // AVVISO DI USCITA INTELLIGENTE (21/7, segnalazione Marco): il browser
 // mostrava "le modifiche potrebbero non essere salvate" a OGNI ricarica,
@@ -36,16 +41,15 @@ await page.route("**/api/admin/me**", (r) =>
   r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
 );
 // il PATCH di salvataggio RIESCE (mock): così il flag "sporco" si pulisce
+// ── ⚠️ IL PATCH LO CONTA L'HELPER, NON UNA SECONDA `route` ────────────────
+// C'era qui una `page.route("**/api/projects/**")` che contava i PATCH. Con
+// l'helper è diventata una trappola silenziosa: Playwright dà la precedenza
+// alla route registrata **più tardi**, quindi quella dell'helper prendeva il
+// PATCH e questo contatore restava a zero — cioè il controllo «il salvataggio
+// è partito davvero» sarebbe stato rosso, o peggio verde per un altro motivo.
+// Un contatore solo, dove la finta vive.
 let patches = 0;
-await page.route("**/api/projects/**", (r) => {
-  if (r.request().method() === "PATCH") {
-    patches += 1;
-    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { id: "demo" } }) });
-  }
-  return r.fallback();
-});
-
-await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+const registroEditor = await apriEditorReale(page, { onPatch: () => { patches += 1; } });
 await page.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
 const probe = () =>
@@ -97,6 +101,10 @@ await page.waitForFunction(
 );
 check((await probe()) === false, "dopo il salvataggio confermato: di nuovo nessun avviso");
 check(patches >= 1, `il salvataggio è partito davvero (${patches} PATCH)`);
+check(
+  registroEditor.inattese.length === 0,
+  `nessuna chiamata inattesa al progetto finto (${registroEditor.inattese.join(", ") || "zero"})`,
+);
 
 await browser.close();
 

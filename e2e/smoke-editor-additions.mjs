@@ -1,5 +1,10 @@
+// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
+// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
+// gli export non producono niente — e' il comportamento voluto — quindi il
+// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
+// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LE AGGIUNTE DEL 27/7 FANNO DAVVERO QUALCOSA (prova in browser).
@@ -60,10 +65,11 @@ const quantiOggetti = () =>
   pg.evaluate(() => window.__ed.canvas.getObjects().length);
 
 try {
-  await pg.goto(`${BASE_URL}/demo`, {
-    waitUntil: "domcontentloaded",
-    timeout: 60_000,
-  });
+  const registroEditor = await apriEditorReale(pg);
+  // ⚠️ Controllo immediato (una finta mal configurata si vede subito); il
+  // conto vero lo chiude il gancio di uscita dell'helper, perché una chiamata
+  // inattesa arriva durante la suite, non al suo avvio.
+  await pretendiNessunaInattesa(registroEditor);
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
   // ── ELEMENTI: statistiche e blocchi ──────────────────────────────────────

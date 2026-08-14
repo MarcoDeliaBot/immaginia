@@ -4,6 +4,8 @@ import { z } from "zod";
 import { Hono } from "hono";
 import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
+
+import { eProgettoDemo } from "@/lib/demo";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -76,7 +78,17 @@ const activeLink = async (token: string) => {
       ),
     )
     .limit(1);
-  return rows[0] ?? null;
+  const link = rows[0] ?? null;
+  // ── ⚠️ UN LINK VALIDO SUL PROGETTO DEMO NON È UN LINK (voce 105) ──────────
+  // Il token è opaco e la guardia globale non può leggerlo: qui invece il
+  // record è risolto e si sa a quale progetto punta. Un link firmato su «demo»
+  // avrebbe aperto la revisione, accettato commenti e cambi di stato su un
+  // progetto che non esiste — cioè la condivisione che la voce 105 vieta,
+  // raggiunta da un indirizzo che nessuno guarda.
+  // Si tratta come scaduto: le tre rotte che lo usano rispondono già 404, e non
+  // c'è motivo di spiegare a un estraneo perché quel link non vale.
+  if (link && eProgettoDemo(link.projectId)) return null;
+  return link;
 };
 
 const app = new Hono()

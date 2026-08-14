@@ -1,8 +1,13 @@
+// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
+// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
+// gli export non producono niente — e' il comportamento voluto — quindi il
+// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
+// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 // Test Effetti immagine V2 (#170): 10 effetti artistici + nessuno,
 // anteprime live, intensità, persistenza, regolazioni e visibilità export.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
 import { readFile } from "node:fs/promises";
+import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 
 const ok = [];
 const ko = [];
@@ -17,7 +22,11 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1600, height: 950 } });
 page.on("pageerror", (e) => console.log("  [pageerror]", String(e).slice(0, 200)));
 
-await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
+const registroEditor = await apriEditorReale(page);
+// ⚠️ Controllo immediato (una finta mal configurata si vede subito); il
+// conto vero lo chiude il gancio di uscita dell'helper, perché una chiamata
+// inattesa arriva durante la suite, non al suo avvio.
+await pretendiNessunaInattesa(registroEditor);
 await page.waitForFunction(() => (window).__ed && (window).__ed.canvas, null, { timeout: 60000 });
 await page.waitForTimeout(1200);
 

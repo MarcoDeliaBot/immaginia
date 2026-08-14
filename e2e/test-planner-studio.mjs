@@ -1,6 +1,12 @@
+// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
+// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
+// gli export non producono niente — e' il comportamento voluto — quindi il
+// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
+// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 
 const browser = await chromium.launch(launchOptions);
 const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1600, height: 950 } });
@@ -25,7 +31,11 @@ page.on("pageerror", (error) => errors.push(String(error)));
 try {
   if (process.env.PLANNER_DOCUMENT_ONLY !== "1") {
     const editorPage = await context.newPage();
-    await editorPage.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+    const registroEditor = await apriEditorReale(editorPage);
+    // ⚠️ Controllo immediato (una finta mal configurata si vede subito); il
+    // conto vero lo chiude il gancio di uscita dell'helper, perché una chiamata
+    // inattesa arriva durante la suite, non al suo avvio.
+    await pretendiNessunaInattesa(registroEditor);
     await editorPage.getByTestId("navbar-export").waitFor({ state: "visible" });
     await editorPage.waitForFunction(() => Boolean(window.__ed), null, { timeout: 45_000 });
     check(

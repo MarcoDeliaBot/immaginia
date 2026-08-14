@@ -1,6 +1,6 @@
 "use client";
 
-import { CloudOff, Download, Loader, LogOut, RefreshCw } from "lucide-react";
+import { CloudOff, Download, Loader, LogOut, RefreshCw, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import {
@@ -107,6 +107,7 @@ interface UscitaSicuraDialogProps {
   conferma: boolean;
   onRiprova: () => void;
   onScarica: () => void;
+  onRegistrati: () => void;
   onChiediConferma: () => void;
   onEsciSenzaSalvare: () => void;
   onResta: () => void;
@@ -118,6 +119,7 @@ export const UscitaSicuraDialog = ({
   conferma,
   onRiprova,
   onScarica,
+  onRegistrati,
   onChiediConferma,
   onEsciSenzaSalvare,
   onResta,
@@ -197,14 +199,35 @@ export const UscitaSicuraDialog = ({
                   onClick={onRiprova}
                 />
               )}
-              <Riga
-                testId="uscita-scarica"
-                icon={Download}
-                autoFocus={!inErrore}
-                title={t("editor.exit.download")}
-                description={t("editor.exit.downloadHint")}
-                onClick={onScarica}
-              />
+              {/* ── ⚠️ IN DEMO LA COPIA NON SI OFFRE (voce 105) ──────────────
+                  «Scarica una copia» e' la rete di sicurezza della voce 108
+                  per chi non riesce a salvare un progetto VERO. Offrirla
+                  anche qui l'avrebbe trasformata nella via per portare
+                  fuori il risultato senza registrarsi — cioe' il divieto
+                  della voce 105 riaperto dalla porta di servizio, e per
+                  giunta nel punto in cui la persona e' piu' disposta a
+                  cliccare qualunque cosa.
+                  Al suo posto c'e' l'unica strada che risolve davvero il
+                  problema che la finestra ha appena descritto. */}
+              {motivo === "demo" ? (
+                <Riga
+                  testId="uscita-registrati"
+                  icon={Sparkles}
+                  autoFocus
+                  title={t("editor.exit.demoRegistrati")}
+                  description={t("editor.exit.demoRegistratiHint")}
+                  onClick={onRegistrati}
+                />
+              ) : (
+                <Riga
+                  testId="uscita-scarica"
+                  icon={Download}
+                  autoFocus={!inErrore}
+                  title={t("editor.exit.download")}
+                  description={t("editor.exit.downloadHint")}
+                  onClick={onScarica}
+                />
+              )}
               {conferma ? (
                 <Riga
                   testId="uscita-esci-conferma"

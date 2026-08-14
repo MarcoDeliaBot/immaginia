@@ -12,6 +12,7 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { cachedPublicRead } from "@/lib/server/cached-read";
 import { DesignDetailClient } from "./design-detail-client";
+import { nienteDemo } from "@/lib/server/demo-sql";
 
 // Questa lettura girava a OGNI visita e a ogni anteprima di link: la misura del
 // traffico (`scripts/db-egress-audit.mjs`) l'ha indicata come prima voce da
@@ -23,7 +24,7 @@ const leggiDesign = cachedPublicRead("design-meta", async (id: string) => {
            u."name" AS "authorName", u."handle" AS "authorHandle"
     FROM "public_design" pd
     LEFT JOIN "user" u ON u."id" = pd."userId"
-    WHERE pd."id" = ${id} LIMIT 1
+    WHERE pd."id" = ${id} AND ${nienteDemo("pd")} LIMIT 1
   `);
   return ((r?.rows ?? r ?? []) as any[])[0] ?? null;
 });

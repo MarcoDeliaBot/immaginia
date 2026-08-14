@@ -135,7 +135,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
 
-    downloadFile(dataUrl, "png", filename);
+    if (!downloadFile(dataUrl, "png", filename)) return;
     logClientActivity("export.png");
     trackExport("png");
     autoZoom();
@@ -160,7 +160,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     );
 
     const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    downloadFile(dataUrl, "svg", filename);
+    if (!downloadFile(dataUrl, "svg", filename)) return;
     logClientActivity("export.svg");
     trackExport("svg");
   };
@@ -181,7 +181,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     canvas.renderAll();
     // suffisso distintivo: altrimenti ha lo stesso nome del PNG normale e,
     // scaricandoli entrambi, il browser li confonde con un "(1)" finale
-    downloadFile(dataUrl, "png", `${sanitizeFilename(filename)}-trasparente`);
+    if (!downloadFile(dataUrl, "png", `${sanitizeFilename(filename)}-trasparente`))
+      return;
     logClientActivity("export.png-transparent");
     trackExport("png-transparent");
     autoZoom();
@@ -193,7 +194,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
 
-    downloadFile(dataUrl, "jpg", filename);
+    if (!downloadFile(dataUrl, "jpg", filename)) return;
     logClientActivity("export.jpg");
     trackExport("jpg");
     autoZoom();
@@ -218,7 +219,10 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
 
     if (!dataUrl.startsWith("data:image/webp")) return false;
 
-    downloadFile(dataUrl, "webp", filename);
+    // ⚠️ `false`, non un `return` nudo: questa funzione promette un booleano
+    // e chi la chiama lo legge. `undefined` avrebbe significato «il browser
+    // non sa fare WebP» — un guasto inventato al posto di un divieto.
+    if (!downloadFile(dataUrl, "webp", filename)) return false;
     logClientActivity("export.webp");
     trackExport("webp");
     return true;

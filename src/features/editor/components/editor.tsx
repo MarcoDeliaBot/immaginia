@@ -19,7 +19,19 @@ import {
 } from "@/features/editor/utils/uscita-sicura";
 import type { EsitoAttesa } from "@/features/editor/utils/uscita-sicura";
 import { useUscitaSicura } from "@/features/editor/hooks/use-uscita-sicura";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  accendiBloccoDemo,
+  spegniBloccoDemo,
+} from "@/features/editor/utils/demo-blocco";
+import type { AzioneDemo } from "@/lib/demo";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { SlidersHorizontal } from "lucide-react";
 
 import { ResponseType } from "@/features/projects/api/use-get-project";
@@ -97,6 +109,18 @@ const scaldaFinestraUscita = () => {
   void import("@/features/editor/components/uscita-sicura-dialog");
 };
 
+// ── LA FINESTRA DEL DIVIETO IN DEMO (voce 105) ──────────────────────────────
+// Stessa regola delle altre due: la vede solo chi, senza account, prova a
+// salvare, condividere, pubblicare o esportare. Chi ha un account non la
+// scarica mai.
+const RegistrazioneDemoDialog = dynamic(
+  () =>
+    import("@/features/editor/components/registrazione-demo-dialog").then(
+      (m) => m.RegistrazioneDemoDialog,
+    ),
+  { ssr: false },
+);
+
 interface EditorProps {
   initialData: ResponseType["data"];
   demo?: boolean;
@@ -171,6 +195,64 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   // Le richieste ancora per strada, per poterle davvero interrompere quando
   // qualcuno sceglie «esci senza salvare» (voce 108, P1-3).
   const inVoloRef = useRef<Set<AbortController>>(new Set());
+
+  // ── IL BLOCCO DELLA DEMO SI ACCENDE QUI (voce 105) ─────────────────────
+  // È la pagina che monta l'editor a sapere se è la demo, quindi è lei ad
+  // accendere l'interruttore che tutte le vie d'uscita interrogano.
+  //
+  // ⚠️ E LO SPEGNE ALLO SMONTAGGIO. Da `/demo` si arriva a `/editor/<id>`
+  // senza ricaricare il browser: un interruttore rimasto acceso murerebbe
+  // l'esportazione di un progetto VERO, e nessuno collegherebbe mai quel
+  // guasto alla demo visitata cinque minuti prima. Il ritorno di
+  // `attivaBloccoDemo` è esattamente quella funzione: usarla come cleanup
+  // è il modo per non poterselo dimenticare.
+  const [azioneVietata, setAzioneVietata] = useState<AzioneDemo | null>(null);
+  // ── ⚠️ `useLayoutEffect`, E ACCENSIONE E SPEGNIMENTO INSIEME ────────────
+  // Due stesure sbagliate prima di questa, e vale la pena scriverle:
+  //
+  // 1. `useEffect` — gli effetti normali girano DOPO che il browser ha
+  //    disegnato la pagina. Fra il disegno e l'effetto i pulsanti sono
+  //    sullo schermo e cliccabili, e il blocco non c'e' ancora: piccola,
+  //    ma e' una finestra vera, e si allarga su un telefono lento.
+  //    `useLayoutEffect` gira PRIMA del disegno — quindi non esiste un
+  //    istante in cui qualcosa e' visibile e non e' ancora protetto.
+  //
+  // 2. Accensione nel corpo del componente — chiudeva la finestra ma
+  //    apriva un guaio peggiore: e' una scrittura su stato globale fatta
+  //    durante il render, cioe' in una funzione che React puo' eseguire
+  //    piu' volte, interrompere e buttare via. E soprattutto separava
+  //    l'accensione dallo spegnimento, che stava in un altro effetto: due
+  //    meta' che React puo' far girare in ordini diversi, ed e' esattamente
+  //    cosi' che il blocco della demo finisce ereditato da un progetto
+  //    vero — o non applicato affatto.
+  //
+  // Qui accensione e cleanup sono la stessa riga di codice, come devono
+  // essere: se una gira, gira anche l'altra.
+  //
+  // ⚠️ Nessun problema di render sul server: `Editor` arriva con
+  // `ssr: false`, quindi questo effetto non esiste mai fuori dal browser.
+  // La controprova statica — che nessuno rimetta la chiamata nel corpo del
+  // componente — sta in `tests/demo-policy.test.ts`.
+  useLayoutEffect(() => {
+    // ── ⚠️ IL PROGETTO ATTIVO SI SPOSTA QUI, INSIEME AL GATE ─────────────
+    // Stava in un `useEffect` a parte, e quella separazione era una corsa:
+    // passando da `/editor/<id>` a `/demo` senza ricaricare il browser, il
+    // vecchio `activeProjectId` sopravviveva fino all'esecuzione
+    // dell'effetto passivo. Un gesto immediato nella demo — applicare un
+    // modello, importare un PSD — registrava sul progetto **precedente**:
+    // una riga di cronologia scritta sul lavoro di qualcun altro, dalla
+    // superficie che promette di non scrivere niente.
+    // Qui i due stati si muovono insieme, prima del disegno della pagina, e
+    // in ordine esplicito: prima si toglie il bersaglio, poi si accende il
+    // divieto.
+    setActiveProject(demo ? null : initialData.id);
+    if (!demo) return () => setActiveProject(null);
+    accendiBloccoDemo(setAzioneVietata);
+    return () => {
+      setActiveProject(null);
+      spegniBloccoDemo();
+    };
+  }, [demo, initialData.id]);
 
   // ── ⚠️ UNA CODA SOLA PER TUTTE LE SCRITTURE (P0, 14/8) ──────────────────
   // Il disegno e il nome hanno due canali indipendenti — giusto, perché i
@@ -856,6 +938,23 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
    * questa funzione esiste per non dare.
    */
   const scaricaCopia = useCallback(async () => {
+    // ── ⚠️ IN DEMO LA COPIA DI SOCCORSO NON È UNA SCAPPATOIA (voce 105) ──
+    // La voce 108 offre «Scarica una copia» a chi non riesce a salvare un
+    // progetto VERO: è una rete di sicurezza sul lavoro di un abbonato. In
+    // demo sarebbe stata l'ennesima via per portare fuori il risultato senza
+    // registrarsi — cioè proprio quello che la voce 105 chiude, riaperto
+    // dalla porta di servizio, e per giunta nel punto in cui la persona è
+    // più disposta a cliccare qualunque cosa pur di non perdere il lavoro.
+    //
+    // ⚠️ E SERVE ANCHE SE LA FINESTRA NON OFFRE PIÙ QUELLA RIGA. Senza
+    // questa guardia il file non uscirebbe comunque — lo ferma
+    // `downloadFile` — ma `esporta()` non solleva niente, quindi qui sotto
+    // sarebbe comparso «Copia scaricata»: una conferma falsa, che è peggio
+    // di un divieto.
+    if (demo) {
+      setAzioneVietata("esporta");
+      return;
+    }
     const { toast } = await import("sonner");
     try {
       const esporta = editorRef.current?.esportaProgetto;
@@ -865,7 +964,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     } catch {
       toast.error(t("editor.exit.downloadFailed"));
     }
-  }, [t]);
+  }, [demo, t]);
 
   const uscita = useUscitaSicura({
     demo,
@@ -946,11 +1045,9 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     targetIsImage: boolean;
   } | null>(null);
 
-  // progetto attivo per il log attività (null in demo → niente log/cronologia)
-  useEffect(() => {
-    setActiveProject(demo ? null : initialData.id);
-    return () => setActiveProject(null);
-  }, [demo, initialData.id]);
+  // ⚠️ Il progetto attivo NON si imposta più qui: vive nello stesso
+  // `useLayoutEffect` che accende il divieto della demo. Il perché — una
+  // corsa vera fra progetto reale e demo — è scritto lassù.
 
   const onClearSelection = useCallback(() => {
     if (editorPluginRequiresSelection(activeTool)) {
@@ -1439,9 +1536,30 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
           conferma={uscita.conferma}
           onRiprova={uscita.riprovaOra}
           onScarica={uscita.scarica}
+          onRegistrati={uscita.registratiOra}
           onChiediConferma={uscita.chiediConferma}
           onEsciSenzaSalvare={uscita.esciSenzaSalvare}
           onResta={uscita.resta}
+        />
+      )}
+      {/* Il divieto della demo, spiegato. Stessa regola: si monta solo
+          quando qualcuno tocca una delle quattro azioni vietate. */}
+      {azioneVietata !== null && (
+        <RegistrazioneDemoDialog
+          azione={azioneVietata}
+          onRegistrati={() => {
+            setAzioneVietata(null);
+            // ⚠️ `registratiOra`, NON `chiediUscita` (P0-5). Il cancello
+            // della voce 108, in demo e con del lavoro sul foglio, risponde
+            // aprendo la SUA finestra: chi aveva appena letto «per tenerlo
+            // serve un account» e premuto «Registrati» si sarebbe trovato
+            // una seconda finestra che gli chiede di nuovo se e' sicuro.
+            // Un avviso, una decisione, un'uscita. Il cancello non e'
+            // aggirato: `registratiOra` e' una sua uscita, interrompe le
+            // richieste in volo come l'altra, e vale solo in demo.
+            uscita.registratiOra();
+          }}
+          onChiudi={() => setAzioneVietata(null)}
         />
       )}
     </div>

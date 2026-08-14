@@ -6,6 +6,7 @@ import type { DotType } from "qr-code-styling";
 import type { fabric } from "fabric";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -414,6 +415,12 @@ export const QrSidebar = ({
 
   const onCopiaSvg = async () => {
     if (!artSvg) return;
+    // ⚠️ COPIARE E' PORTARE FUORI (voce 105). Questa era la via piu'
+    // silenziosa di tutte: non produce un file, non tocca il disco, non
+    // compare in nessun elenco di download — mette il sorgente SVG
+    // completo negli appunti, da cui si incolla dove si vuole. Un
+    // inventario fatto sui `download` non l'avrebbe mai trovata.
+    if (bloccaInDemo("esporta")) return;
     try {
       await navigator.clipboard.writeText(artSvg);
       setCopiato(true);
@@ -425,6 +432,7 @@ export const QrSidebar = ({
 
   const onScaricaSvg = () => {
     if (!artSvg) return;
+    if (bloccaInDemo("esporta")) return;
     const blob = new Blob([artSvg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

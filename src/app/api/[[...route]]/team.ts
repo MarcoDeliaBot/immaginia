@@ -14,6 +14,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { logActivity } from "@/lib/activity";
+import { eProgettoDemo } from "@/lib/demo";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { notify } from "@/lib/server/social-graph";
 import {
@@ -303,6 +304,18 @@ const app = new Hono()
         },
         400,
       );
+    }
+
+    // ── ⚠️ IL TOKEN PUÒ ESSERE LETTERALMENTE «demo» SENZA COLPA ────────────
+    // La guardia globale lascia passare `/api/team/invito/demo` di proposito:
+    // un token è opaco, e se ne esce uno che vale «demo» quell'invito deve
+    // funzionare come tutti gli altri. Ma quello che conta non è il token —
+    // è il progetto che il token porta **firmato dentro**: un invito valido
+    // con `projectId: "demo"` sarebbe passato dritto fino a
+    // `upsertProjectMember`, scrivendo una riga di appartenenza a un progetto
+    // che non esiste. Qui si ferma prima di toccare qualunque cosa.
+    if (eProgettoDemo(read.invite.projectId)) {
+      return c.json({ ok: false, error: "demo-riservato" }, 403);
     }
 
     const contatto = await getUserContact(me);

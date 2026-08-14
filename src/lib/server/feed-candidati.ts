@@ -29,6 +29,7 @@ import type { SegnaliFeed } from "@/lib/feed/punteggio-feed";
 import type { RegoleFeed } from "@/lib/feed/regole-feed";
 import type { Esecutore } from "@/lib/server/feed-scorsa";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { nienteDemo } from "@/lib/server/demo-sql";
 
 /** Finestre di misura. Sono le stesse della classifica storica: cambiarle renderebbe incomparabili i confronti. */
 export const FINESTRE_FEED = Object.freeze({
@@ -129,7 +130,7 @@ export const queryCandidatiFeed = ({
         SELECT pd."id"
         FROM "public_design" pd
         LEFT JOIN "user" u ON u."id" = pd."userId"
-        WHERE pd."publishedAt" <= ${soglia}
+        WHERE pd."publishedAt" <= ${soglia} AND ${nienteDemo("pd")}
         ${dove}
         ORDER BY pd."publishedAt" DESC, pd."id" DESC
         LIMIT ${regole.candidatiRecenti}
@@ -139,7 +140,7 @@ export const queryCandidatiFeed = ({
         SELECT pd."id"
         FROM "public_design" pd
         LEFT JOIN "user" u ON u."id" = pd."userId"
-        WHERE pd."publishedAt" <= ${soglia}
+        WHERE pd."publishedAt" <= ${soglia} AND ${nienteDemo("pd")}
         ${dove}
         ORDER BY pd."likeCount" DESC, pd."publishedAt" DESC, pd."id" DESC
         LIMIT ${regole.candidatiStorici}
@@ -331,7 +332,7 @@ export const leggiSchedeFeed = async (
            u."handle" AS "authorHandle"
     FROM "public_design" pd
     LEFT JOIN "user" u ON u."id" = pd."userId"
-    WHERE pd."id" IN (${elenco})
+    WHERE pd."id" IN (${elenco}) AND ${nienteDemo("pd")}
   `;
   const esito = esegui ? await esegui(query) : await db.execute(query);
   return rowsOf(esito);

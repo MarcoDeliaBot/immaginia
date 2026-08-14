@@ -30,6 +30,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import type { fabric } from "fabric";
 
+import { bloccaInDemo, inDemo } from "@/features/editor/utils/demo-blocco";
+
 type ModuloExport = typeof import("@/features/editor/utils/editor-exporters");
 type Exporters = ReturnType<ModuloExport["createExporters"]>;
 type OpzioniExport = Parameters<ModuloExport["createExporters"]>[0];
@@ -39,6 +41,34 @@ const PONTI = new WeakMap<
   fabric.Canvas,
   { strumenti: Exporters | null; caricamento: Promise<Exporters> | null }
 >();
+
+/**
+ * Che cosa torna una funzione di export bloccata dalla demo.
+ *
+ * ── ⚠️ NON PUÒ TORNARE SEMPRE `undefined`, E LA PRIMA STESURA LO FACEVA ──
+ * Le sette funzioni hanno contratti diversi, e due di loro vengono LETTE:
+ * · `saveWebp` torna un booleano che significa una cosa sola — «il browser
+ *   sa produrre WebP». `undefined` e' falso, quindi chi legge mostrava «il
+ *   tuo browser non sa fare WebP»: un guasto inventato al posto di un
+ *   divieto spiegato, e per giunta una calunnia al browser di chi legge.
+ * · `savePdf` e `savePptx` tornano PROMESSE, e chi le chiama ci attacca un
+ *   `.then()`. Su `undefined` quella riga solleva `TypeError` — cioe' un
+ *   pulsante che rompe la pagina invece di spiegare un divieto.
+ *
+ * Qui il contratto resta quello dichiarato. `true` per il WebP e' la
+ * risposta esatta alla domanda che quel booleano pone: il browser sa farlo,
+ * e' questa pagina che non lo scarica.
+ *
+ * ⚠️ In pratica nessuno lo legge, perche' ogni pulsante ha la sua guardia a
+ * monte e non arriva fin qui. Questo e' il fondo della rete, non la rete:
+ * esiste perche' un pulsante NUOVO, scritto da chi non sa che la demo
+ * esiste, non possa produrre un file — e non debba nemmeno rompersi.
+ */
+const esitoBloccato = (nome: string): unknown => {
+  if (nome === "saveWebp") return true;
+  if (nome === "savePdf" || nome === "savePptx") return Promise.resolve();
+  return undefined;
+};
 
 export const createExportBridge = (opts: OpzioniExport & { canvas: fabric.Canvas }) => {
   const cassetto = PONTI.get(opts.canvas) ?? { strumenti: null, caricamento: null };
@@ -69,6 +99,19 @@ export const createExportBridge = (opts: OpzioniExport & { canvas: fabric.Canvas
   // Meglio una conversione sola, qui, con il tipo vero scritto accanto.
   const giro = <K extends keyof Exporters>(nome: K) =>
     ((...argomenti: unknown[]) => {
+      // ── ⚠️ IL RIFIUTO DELLA DEMO ARRIVA PRIMA DI `carica()` (voce 105) ──
+      // Qui passano anche PDF e PPTX, che NON passano da `downloadFile`
+      // perche' jsPDF e pptxgenjs scrivono il file per conto loro: senza
+      // questa riga sarebbero le due sole vie rimaste aperte.
+      // E arriva prima del caricamento perche' quel modulo si porta
+      // dietro ~750 kB di motori: rifiutare DOPO averli scaricati sarebbe
+      // stato corretto e stupido insieme.
+      // ⚠️ `immagineDataUrl` e' fuori dal divieto, e non e' una svista:
+      // non scarica niente, serve alle anteprime dentro la pagina — e la
+      // demo deve restare interamente provabile.
+      if (nome !== "immagineDataUrl" && bloccaInDemo("esporta")) {
+        return esitoBloccato(nome);
+      }
       const chiama = (t: Exporters) =>
         (t[nome] as (...a: unknown[]) => unknown)(...argomenti);
       return cassetto.strumenti ? chiama(cassetto.strumenti) : carica().then(chiama);
@@ -77,8 +120,23 @@ export const createExportBridge = (opts: OpzioniExport & { canvas: fabric.Canvas
     ) => ReturnType<Exporters[K]> | Promise<Awaited<ReturnType<Exporters[K]>>>;
 
   return {
-    /** Da chiamare all'apertura del menu «Scarica»: toglie l'attesa dal clic. */
-    preparaExport: () => void carica(),
+    /**
+     * Da chiamare all'apertura del menu «Scarica»: toglie l'attesa dal clic.
+     *
+     * ⚠️ In demo non si prepara niente. Oggi la barra non ci arriva
+     * nemmeno — il menu «Scarica» in demo non si apre affatto, rifiuta
+     * all'apertura e spiega perche' — quindi questa riga e' il fondo
+     * della rete come tutte le altre di questo file: vale per un
+     * chiamante futuro che chieda la preparazione da un'altra strada, e
+     * gli evita di scaricare ~750 kB di motori per un'azione vietata.
+     * (Una versione precedente di questo commento diceva «il menu si apre
+     * (deve invogliare)»: era vero mentre lo scrivevo e falso mezz'ora
+     * dopo, quando la barra ha smesso di aprirlo.)
+     */
+    preparaExport: () => {
+      if (inDemo()) return;
+      void carica();
+    },
     savePng: giro("savePng"),
     saveSvg: giro("saveSvg"),
     savePngTransparent: giro("savePngTransparent"),

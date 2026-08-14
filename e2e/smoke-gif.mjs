@@ -1,3 +1,8 @@
+// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
+// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
+// gli export non producono niente — e' il comportamento voluto — quindi il
+// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
+// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 // ─────────────────────────────────────────────────────────────────────────────
 // L'EXPORT ANIMATO IN GIF (voce 3 della coda, 29/7).
 //
@@ -18,7 +23,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 
 const fallite = [];
 const check = (c, m) => {
@@ -40,7 +45,11 @@ await pg.route("**/api/subscriptions/**", json({ data: { active: true } }));
 await pg.route("**/api/admin/me**", json({ role: "user" }));
 
 try {
-  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  const registroEditor = await apriEditorReale(pg);
+  // ⚠️ Controllo immediato (una finta mal configurata si vede subito); il
+  // conto vero lo chiude il gancio di uscita dell'helper, perché una chiamata
+  // inattesa arriva durante la suite, non al suo avvio.
+  await pretendiNessunaInattesa(registroEditor);
   await pg.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, {
     timeout: 45_000,
   });

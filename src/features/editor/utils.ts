@@ -1,6 +1,8 @@
 import { fabric } from "fabric";
 import type { RGBColor } from "react-color";
 
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+
 export function transformText(objects: any) {
   if (!objects) return;
 
@@ -43,7 +45,31 @@ const dataUrlToBlob = (dataUrl: string): Blob => {
   return new Blob([decodeURIComponent(body)], { type: mime });
 };
 
-export function downloadFile(file: string, type: string, filename?: string) {
+/**
+ * Scarica un file. Torna `false` se il divieto della demo l'ha fermato.
+ *
+ * ── ⚠️ PERCHÉ TORNA UN VALORE, E NON È DECORAZIONE ──
+ * Chi scarica **registra** subito dopo: `logClientActivity("export.png")` e
+ * `trackExport(...)`, cioè una POST verso `/api/activity`. Con una funzione
+ * che non dice niente, un export bloccato lasciava comunque partire quella
+ * richiesta: zero file prodotti e una riga «esportato PNG» nel registro —
+ * un evento inventato, per giunta dalla superficie che deve dimostrare di
+ * non mandare niente. Chi chiama guarda l'esito prima di raccontare.
+ */
+export function downloadFile(
+  file: string,
+  type: string,
+  filename?: string,
+): boolean {
+  // ── ⚠️ L'IMBUTO DELLA VOCE 105 ────────────────────────────────────────
+  // PNG, PNG trasparente, JPG, WebP, SVG, il JSON del foglio e la copia di
+  // soccorso dell'uscita passano tutti di qui. In demo nessuno di loro
+  // produce un file: il divieto sta sotto le funzioni, non sopra i
+  // pulsanti, quindi vale anche per la via che qualcuno aprira' domani
+  // senza sapere che la demo esiste.
+  // ⚠️ PDF e PPTX NON passano di qui — jsPDF e pptxgenjs scrivono il file
+  // da soli — e per quelli il rifiuto sta in `editor-export-bridge.ts`.
+  if (bloccaInDemo("esporta")) return false;
   const name = `${sanitizeFilename(filename)}.${type}`;
   const anchorElement = document.createElement("a");
 
@@ -56,7 +82,7 @@ export function downloadFile(file: string, type: string, filename?: string) {
       anchorElement.click();
       anchorElement.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      return;
+      return true;
     } catch {
       // se qualcosa va storto nella conversione, si torna al data: URI
       // diretto — meglio un nome file un po' meno affidabile che nessun file
@@ -68,6 +94,7 @@ export function downloadFile(file: string, type: string, filename?: string) {
   document.body.appendChild(anchorElement);
   anchorElement.click();
   anchorElement.remove();
+  return true;
 };
 
 export function isTextType(type: string | undefined) {

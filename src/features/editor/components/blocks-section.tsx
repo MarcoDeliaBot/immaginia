@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { Blocks, BookmarkPlus, Trash2 } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
+import { bloccaInDemo, inDemo } from "@/features/editor/utils/demo-blocco";
 import {
   addMyBlock,
   CONTENT_BLOCKS,
@@ -38,6 +39,16 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
   // durante il render farebbe divergere quello che il server ha disegnato da
   // quello che il browser disegna subito dopo.
   useEffect(() => {
+    // ── ⚠️ IN DEMO NON SI LEGGE NEMMENO (voce 105) ──────────────────────
+    // Trovato dall'inventario dei sink, non a mente: proteggere la
+    // scrittura lasciava intatta la LETTURA, e i blocchi salvati da una
+    // sessione vera comparivano dentro la prova anonima — pronti da
+    // trascinare sul foglio. È lo stesso verso del difetto degli appunti:
+    // non «esce», «entra», e arriva comunque a mostrare in demo un
+    // contenuto conservato che la demo dichiara di non avere.
+    // ⛔ Si esce prima della lettura: leggere e poi non mostrare lascerebbe
+    // comunque quel contenuto nella memoria di questa pagina.
+    if (inDemo()) return;
     try {
       setMiei(parseMyBlocks(localStorage.getItem(MY_BLOCKS_KEY)));
     } catch {
@@ -46,6 +57,17 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
   }, []);
 
   const scrivi = (elenco: SavedBlock[]) => {
+    // ── ⚠️ LA GUARDIA STA QUI, SULL'UNICA SCRITTURA (voce 105) ───────────
+    // Prima stava su «Salva», e proteggeva un pulsante invece di un
+    // effetto: il cestino di un blocco passa dallo stesso `scrivi` con
+    // `removeMyBlock`, quindi in demo si poteva **cancellare** un blocco
+    // salvato da una sessione vera. Cioè il divieto di scrivere lasciava
+    // passare la distruzione — il caso peggiore, perché non si ripara.
+    // Qui ogni mutazione dell'elenco passa da un punto solo: salvare,
+    // cancellare, e qualunque cosa venga aggiunta domani.
+    // ⛔ Si esce prima anche di `setMiei`: lo schermo non deve mostrare un
+    // elenco diverso da quello che è rimasto su disco.
+    if (bloccaInDemo("salva")) return;
     setMiei(elenco);
     try {
       localStorage.setItem(MY_BLOCKS_KEY, JSON.stringify(elenco));
@@ -56,6 +78,10 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
     }
   };
 
+  // ⚠️ Nessuna guardia qui: la porta la sorveglia `scrivi`, che è l'unico
+  // punto in cui questo elenco tocca `localStorage`. Metterne una anche qui
+  // vorrebbe dire tenerne due allineate a mano — ed è esattamente così che
+  // il cestino era rimasto scoperto.
   const salva = () => {
     const json = editor?.getSelectionJson() ?? "";
     if (!json) {

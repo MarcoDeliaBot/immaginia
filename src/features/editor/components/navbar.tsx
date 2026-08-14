@@ -44,6 +44,8 @@ import {
 } from "@/features/projects/api/use-publish-design";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+import { eProgettoDemo } from "@/lib/demo";
 import type { Uscita } from "@/features/editor/hooks/use-uscita-sicura";
 import { Logo } from "@/features/editor/components/logo";
 import { PresenterMode } from "@/features/editor/components/presenter-mode";
@@ -232,13 +234,20 @@ export const Navbar = ({
   // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
   const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
   const [sharing, setSharing] = useState(false);
+  // Controllato, e solo per questo: in demo l'apertura si rifiuta. Vedi la
+  // nota sul menu «Scarica» piu' sotto.
+  const [exportAperto, setExportAperto] = useState(false);
 
   const copyReviewLink = async () => {
-    if (id === "demo") {
-      await navigator.clipboard?.writeText(window.location.href);
-      toast.success(t("share.copied"));
-      return;
-    }
+    // ── ⚠️ IN DEMO NON SI COPIA NIENTE (voce 105) ────────────────────────
+    // Prima di oggi qui finiva `window.location.href` negli appunti con un
+    // «Link copiato!» verde. Era la bugia piu' silenziosa delle tre: quel
+    // link non porta a NIENTE di quello che la persona ha appena disegnato
+    // — apre una demo vuota — e chi lo mandava a un collega se ne sarebbe
+    // accorto dall'altra parte. Condividere un lavoro presuppone che il
+    // lavoro esista da qualche parte: in demo non esiste, e dirlo e' l'unica
+    // risposta onesta.
+    if (bloccaInDemo("condividi")) return;
     setSharing(true);
     try {
       const response = await fetch(
@@ -292,7 +301,7 @@ export const Navbar = ({
   // un progetto vuoto nato per un'uscita mai avvenuta. Il cancello riceve
   // l'azione intera e la esegue solo quando il lavoro è al sicuro.
   const createWithSize = (width: number, height: number) => {
-    if (id === "demo") {
+    if (eProgettoDemo(id)) {
       onEsci("/sign-up");
       return;
     }
@@ -708,29 +717,52 @@ export const Navbar = ({
           </Button>
         </Hint>
         <Separator orientation="vertical" className="mx-2" />
-        {isPending && (
-          <div className="flex items-center gap-x-2">
-            <Loader className="size-4 animate-spin text-muted-foreground" />
-            <div className="text-xs text-muted-foreground">
-              {t("navbar.saving")}
-            </div>
-          </div>
-        )}
-        {!isPending && isError && (
-          <div className="flex items-center gap-x-2">
+        {/* ── ⚠️ LO STATO DELLA DEMO E' UN RAMO A PARTE (voce 105) ──────────
+            Non basta che «Salvato» non compaia PER CASO. In demo nessuna
+            mutazione parte, quindi `isPending` e `isError` restano falsi e
+            il terzo ramo — quello verde — vinceva da solo: la barra diceva
+            «Salvato» a chi non aveva salvato niente, e lo diceva proprio
+            PERCHE' non era successo niente. Il giorno che una qualunque
+            mutazione con la chiave `["project", {id:"demo"}]` tornasse a
+            esistere, la bugia tornerebbe da sola. Qui invece il ramo demo
+            viene prima e gli altri tre non vengono nemmeno guardati. */}
+        {eProgettoDemo(id) ? (
+          <div
+            className="flex items-center gap-x-2"
+            data-testid="navbar-stato-demo"
+          >
             <CloudOff className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
-              {t("navbar.saveFailed")}
+              {t("demo.stato")}
             </div>
           </div>
-        )}
-        {!isPending && !isError && (
-          <div className="flex items-center gap-x-2">
-            <Cloud className="size-[20px] text-muted-foreground" />
-            <div className="text-xs text-muted-foreground">
-              {t("navbar.saved")}
-            </div>
-          </div>
+        ) : (
+          <>
+            {isPending && (
+              <div className="flex items-center gap-x-2">
+                <Loader className="size-4 animate-spin text-muted-foreground" />
+                <div className="text-xs text-muted-foreground">
+                  {t("navbar.saving")}
+                </div>
+              </div>
+            )}
+            {!isPending && isError && (
+              <div className="flex items-center gap-x-2">
+                <CloudOff className="size-[20px] text-muted-foreground" />
+                <div className="text-xs text-muted-foreground">
+                  {t("navbar.saveFailed")}
+                </div>
+              </div>
+            )}
+            {!isPending && !isError && (
+              <div className="flex items-center gap-x-2">
+                <Cloud className="size-[20px] text-muted-foreground" />
+                <div className="text-xs text-muted-foreground">
+                  {t("navbar.saved")}
+                </div>
+              </div>
+            )}
+          </>
         )}
         <div className="ml-auto flex items-center gap-x-3">
           <Hint label={t("navbar.present.desc")} side="bottom" sideOffset={10}>
@@ -759,22 +791,43 @@ export const Navbar = ({
               >
                 {sharing ? <Loader className="size-4 mr-2 animate-spin" /> : <Link2 className="size-4 mr-2" />} {t("navbar.copyLink")}
               </DropdownMenuItem>
-              {/* In /demo non c'è un progetto vero da pubblicare */}
-              {id !== "demo" && (
+              <DropdownMenuSeparator />
+              {/* ⚠️ VISIBILE ANCHE IN DEMO, come «Pubblica»: nascondere non è
+                  vietare, e chi prova il prodotto deve vedere che la
+                  collaborazione esiste. Il clic NON naviga verso
+                  `/collaboration/demo` — che è la pagina di un progetto che
+                  non esiste — ma apre la registrazione con l'azione giusta:
+                  condividere. */}
+              <DropdownMenuItem
+                data-testid="navbar-collaboration"
+                onClick={() => {
+                  if (bloccaInDemo("condividi")) return;
+                  onEsci(`/collaboration/${id}`);
+                }}
+              >
+                <Users className="size-4 mr-2" /> {t("collab.manage")}
+              </DropdownMenuItem>
+              {/* ── ⚠️ PUBBLICA RESTA VISIBILE ANCHE IN DEMO (voce 105) ────────
+                  Una versione precedente lo nascondeva, e nascondere non è
+                  vietare: chi prova il prodotto senza account deve poter
+                  VEDERE che la pubblicazione esiste — è metà del motivo per
+                  cui uno si registra — e scoprire lì, in una frase, perché
+                  qui non parte. Un pulsante che sparisce non spiega niente e
+                  non invoglia nessuno.
+                  Il divieto è comunque doppio: qui il clic non chiama la
+                  mutazione, e il server rifiuta `POST /api/social/publish/demo`
+                  con 403 anche a chi ha una sessione vera in tasca. */}
+              <DropdownMenuItem
+                data-testid="navbar-publish"
+                onClick={() => {
+                  if (bloccaInDemo("pubblica")) return;
+                  publishDesign.mutate(id);
+                }}
+              >
+                <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
+              </DropdownMenuItem>
+              {!eProgettoDemo(id) && (
                 <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    data-testid="navbar-collaboration"
-                    onClick={() => onEsci(`/collaboration/${id}`)}
-                  >
-                    <Users className="size-4 mr-2" /> {t("collab.manage")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    data-testid="navbar-publish"
-                    onClick={() => publishDesign.mutate(id)}
-                  >
-                    <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
-                  </DropdownMenuItem>
                   <DropdownMenuItem
                     data-testid="navbar-unpublish"
                     onClick={() => unpublishDesign.mutate(id)}
@@ -783,6 +836,13 @@ export const Navbar = ({
                   </DropdownMenuItem>
                 </>
               )}
+              {/* ⛔ «Ritira» resta l'unica voce fuori dalla demo, e non è
+                  un'incoerenza: ritirare presuppone che qualcosa sia stato
+                  pubblicato, e in demo non lo è mai. Un divieto su
+                  un'azione che non può esistere è solo rumore.
+                  «Pubblica» e «Collabora» invece si vedono: descrivono cose
+                  che il prodotto fa davvero, ed è metà del motivo per cui
+                  uno si registra. */}
             </DropdownMenuContent>
           </DropdownMenu>
           {/* Il modulo di export si carica APRENDO il menu, non cliccando il
@@ -790,7 +850,19 @@ export const Navbar = ({
               codice arriva, e il clic resta immediato come prima. */}
           <DropdownMenu
             modal={false}
+            open={exportAperto}
             onOpenChange={(aperto) => {
+              // ── ⚠️ IN DEMO IL MENU NON SI APRE NEMMENO (voce 105) ─────────
+              // Il divieto strutturale sta sotto (`downloadFile` e il ponte
+              // degli export): nessuna di queste nove voci puo' produrre un
+              // file. Ma lasciarle aprire avrebbe prodotto due bugie di
+              // interfaccia che il divieto da solo non toglie: «WebP» legge
+              // il valore di ritorno e avrebbe detto «il tuo browser non sa
+              // fare WebP» — un guasto inventato — e «PowerPoint» chiama
+              // `.then()` su quel valore, che bloccato non e' una promessa.
+              // Un clic, una risposta chiara, zero messaggi falsi.
+              if (aperto && bloccaInDemo("esporta")) return;
+              setExportAperto(aperto);
               if (aperto) editor?.preparaExport?.();
             }}
           >

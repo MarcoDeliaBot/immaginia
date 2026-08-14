@@ -2,6 +2,7 @@ import { Context, Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 
 import { classifyDbError } from "@/lib/server/db-error";
+import { guardiaProgettoDemo } from "@/lib/server/demo-guard";
 import { handle } from "hono/vercel";
 import { AuthConfig, initAuthConfig } from "@hono/auth-js";
 
@@ -77,6 +78,16 @@ function getAuthConfig(c: Context): AuthConfig {
 const app = new Hono().basePath("/api");
 
 app.use("*", initAuthConfig(getAuthConfig));
+
+// ⚠️ PRIMA DI OGNI ROTTA, E NON DENTRO A CIASCUNA (voce 105). `demo` e' un
+// id riservato: nelle posizioni dichiarate nessuna rotta lo tratta come un
+// progetto vero.
+// ⛔ E NON copre da sola le rotte che nasceranno: l'elenco delle posizioni e'
+// esplicito, perche' una regola larga rifiutava per sbaglio bacheche,
+// cartelle e voci di roadmap chiamate «demo». Chi aggiunge una rotta che
+// prende un id di PROGETTO deve aggiungere il suo schema in `lib/demo.ts`.
+// Il perche' per esteso sta li' e in `lib/server/demo-guard.ts`.
+app.use("*", guardiaProgettoDemo);
 
 const routes = app
   .route("/ai", ai)

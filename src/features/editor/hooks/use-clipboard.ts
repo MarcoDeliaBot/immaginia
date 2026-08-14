@@ -1,4 +1,6 @@
 import { fabric } from "fabric";
+
+import { inDemo } from "@/features/editor/utils/demo-blocco";
 import { useCallback, useRef } from "react";
 
 import { JSON_KEYS } from "@/features/editor/types";
@@ -57,10 +59,35 @@ export const useClipboard = ({
     const active = canvas?.getActiveObject();
     if (!active) return;
 
+    // ── ⚠️ LO SCATTO SI PRENDE ADESSO, NON DENTRO LA CALLBACK ────────────
+    // `clone` è **asincrona**: la callback qui sotto gira più tardi, e in
+    // mezzo può succedere di tutto — fra le altre cose lo smontaggio
+    // dell'editor, che spegne il blocco della demo. Leggendo `inDemo()`
+    // là dentro, una copia partita in demo e clonata dopo la navigazione
+    // avrebbe trovato l'interruttore già spento e scritto il disegno in
+    // `localStorage`: cioè la demo che persiste, per una manciata di
+    // millisecondi di sfasamento e senza che niente lo segnali.
+    // La domanda giusta è «da dove è partita questa copia», e la risposta
+    // esiste solo qui.
+    const copiaDallaDemo = inDemo();
+
     active.clone((cloned: any) => {
       clipboard.current = cloned;
       // segna la clipboard di sistema: "l'ultima copia è interna"
       navigator.clipboard?.writeText(INTERNAL_CLIP_MARKER).catch(() => {});
+      // ── ⚠️ IN DEMO IL COPIA/INCOLLA RESTA, MA SOLO PER QUESTA SESSIONE ──
+      // Copiare e incollare dentro il foglio e' uno strumento creativo, e
+      // la voce 105 dice che gli strumenti restano tutti usabili: infatti
+      // la clipboard in memoria qui sopra non si tocca, e incollare
+      // funziona esattamente come prima.
+      // Quello che non deve restare e' la copia in `localStorage`: quella
+      // sopravvive alla chiusura della scheda ed e' pensata per portare un
+      // elemento in un ALTRO progetto — cioe' e' conservazione e uscita
+      // insieme, dalla porta piu' defilata che ci sia.
+      // ⛔ Il marcatore negli appunti di sistema resta: non e' il disegno,
+      // e' la sentinella che dice a `paste` «l'ultima copia e' interna».
+      // Toglierlo avrebbe rotto l'incolla, che deve continuare a funzionare.
+      if (copiaDallaDemo) return;
       // clipboard persistente cross-project/tab
       try {
         const payload = {
@@ -86,6 +113,23 @@ export const useClipboard = ({
       }, JSON_KEYS);
       return;
     }
+
+    // ── ⚠️ IN DEMO NON SI LEGGE NEMMENO (voce 105) ────────────────────────
+    // Non bastava non SCRIVERE. `__immaginia_clipboard_v1` è condiviso fra
+    // le schede della stessa origine e sopravvive alle sessioni: chi aveva
+    // usato l'editor da abbonato e poi apriva `/demo` si ritrovava, con un
+    // Ctrl+V, un pezzo di un suo progetto vero dentro la prova anonima.
+    // È il verso opposto del divieto — non «esce», «entra» — e sarebbe
+    // arrivato lo stesso a una conservazione che la demo dichiara di non
+    // fare: quell'oggetto è contenuto persistito, e qui dentro non deve
+    // esisterne.
+    // ⛔ Si esce PRIMA della lettura, non dopo: leggere e poi scartare
+    // lascerebbe comunque il disegno di qualcun altro nella memoria di
+    // questa pagina.
+    // Il copia/incolla dentro la sessione non passa di qui — lo serve il
+    // `ref` qui sopra — quindi resta intatto, che è quello che la voce 105
+    // pretende dagli strumenti creativi.
+    if (inDemo()) return;
 
     // percorso cross-project / cross-tab: reidrata da localStorage
     let stored: any = null;

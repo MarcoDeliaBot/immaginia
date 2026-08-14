@@ -27,13 +27,13 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **91** | **16** | **58** | **0** | **17** | **55** | **36** |
+| **91** | **15** | **59** | **0** | **17** | **55** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
 | # | Stato | Chi | ID | Cosa | Prossimo passo |
 |---:|---|---|---:|---|---|
-| **1** | 🔴 **NON INIZIATA** | 🤖 Io | **105** | **Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato*** | Nella demo lasciare libero tutto l'editing, ma intercettare Salva, Condividi ed Esporta: spiegare che serve registrarsi e non produrre alcun effetto anonimo. |
+| **1** | 🟡 **PARZIALE** | 🤖 Io | **105** | **Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*** | Il codice esiste ed e' verificato in locale (build di produzione verde, prova anonima 60/60 in una sola esecuzione). Restano l'audit finale dei due commit, l'integrazione su main, il rilascio e la verifica in produzione: fino ad allora nulla e' pubblicato. |
 | **2** | 🟡 **PARZIALE** | 🤖 Io | **106** | **Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco*** | Fissare o sostituire il percorso di generazione che oggi restituisce 1024×1024; provare 1:1, 16:9, 9:16, 3:4 e 4:3 con file reali e chiudere solo quando tutti nascono nel rapporto richiesto. |
 | **3** | 🟡 **PARZIALE** | 🤖 Io | **132** | **Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*** | Creare un provider globale Giorno/Notte/Sistema, migrare le superfici a token comuni, persistere la scelta e provare tutte le pagine chiave in entrambi i temi senza lampi o contrasti insufficienti. |
 | **4** | 🟡 **PARZIALE** | 🤖 Io | **133** | **Limiti Free, Pro e Ultra governati dall'Admin — *chiesta da Marco il 13/8*** | Inventariare ogni limite per piano e spostarlo in una configurazione Admin server-side versionata; collegare API, account e prezzi alla stessa fonte con validazione, audit e ripristino. |
@@ -128,13 +128,13 @@
 <details>
 <summary><strong>Apri i dettagli completi delle 91 attività</strong></summary>
 
-### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato*
+### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Nella demo lasciare libero tutto l'editing, ma intercettare Salva, Condividi ed Esporta: spiegare che serve registrarsi e non produrre alcun effetto anonimo.
+**Prossimo passo:** Il codice esiste ed e' verificato in locale (build di produzione verde, prova anonima 60/60 in una sola esecuzione). Restano l'audit finale dei due commit, l'integrazione su main, il rilascio e la verifica in produzione: fino ad allora nulla e' pubblicato.
 
-**Confine completo:** /demo mostra oggi «Salvato», Condividi ed Esporta e conserva la normale coda di salvataggio pur non avendo un progetto reale. Tutti gli strumenti creativi restano utilizzabili nella sessione, ma salvataggio, condivisione, pubblicazione ed esportazione non producono effetti e aprono la registrazione. Lo stato dice «Demo — non salvata»; nessuna richiesta parte verso /api/projects/demo; una prova anonima controlla i divieti e l'editing.
+**Confine completo:** Il confine, invariato: tutti gli strumenti creativi restano utilizzabili nella sessione, ma salvataggio, condivisione, pubblicazione ed esportazione non producono effetti e aprono la registrazione; lo stato dice «Demo — non salvata»; nessuna richiesta parte verso /api/projects/demo. Che cosa esiste ora, in locale: il divieto vive sotto le funzioni e non sopra i pulsanti — downloadFile e il ponte degli export sono gli imbuti, e ogni altra via (Anima, Blocco, codice a barre, «I miei blocchi», appunti persistenti, Ctrl+S, copia di soccorso dell'uscita) ha la sua guardia. Il server rifiuta l'id riservato demo nelle posizioni di progetto delle mutazioni, e le vetrine pubbliche non servono uno snapshot legato alla demo. «Pubblica» e «Collabora» restano visibili e portano alla registrazione: nascondere non è vietare. Come è stato misurato: build di produzione verde e una prova anonima in browser (e2e/smoke-demo-limitata.mjs, una sola esecuzione, E2E_RETRIES=0) 60 controlli su 60, uscita 0. ⚠️ Non integrata su main e non rilasciata: nessun deploy, nessuna verifica in produzione. ⛔ E il verde è arrivato alla terza corsa browser: le due precedenti erano rosse per difetti della sonda — l'overlay della Presentazione che la prova non chiudeva, e i pannelli a caricamento differito interrogati senza attenderli. In nessuna delle tre corse browser è stato dimostrato un difetto di runtime. Prossimo passo: audit dei due commit, integrazione, rilascio e verifica in produzione.
 
 ---
 

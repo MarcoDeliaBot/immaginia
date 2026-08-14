@@ -208,6 +208,40 @@ export const useUscitaSicura = ({
     void scaricaCopia();
   }, [scaricaCopia]);
 
+  /**
+   * «Registrati»: l'unica uscita costruttiva della demo (voce 105).
+   *
+   * ── ⚠️ PERCHE' NON CHIEDE CONFERMA, E PERCHE' NON E' UN INDEBOLIMENTO ──
+   * La doppia conferma di «Esci senza salvare» esiste per una ragione
+   * precisa: su un progetto vero quel pulsante butta via del lavoro che il
+   * server non ha ancora ricevuto, e la persona potrebbe non saperlo. Qui
+   * non c'e' niente da buttare via — in demo nessun salvataggio e' mai
+   * partito — e la finestra che ospita questa riga ha come TITOLO «La demo
+   * non salva». L'avvertimento c'e' gia' stato: chiederne un secondo
+   * sarebbe attrito messo davanti all'unica strada che risolve il problema.
+   *
+   * ⚠️ E VALE SOLO IN DEMO. Senza questa riga sarebbe diventata una
+   * scorciatoia per uscire da un progetto vero saltando la conferma —
+   * cioe' esattamente il buco che la voce 108 ha appena finito di chiudere.
+   * `abbandonaSalvataggio` resta al suo posto: le stesse richieste in volo
+   * vengono interrotte come nell'altra uscita.
+   */
+  const registratiOra = useCallback(() => {
+    // ⚠️ LA CONDIZIONE E' «SIAMO IN DEMO», NON «LA FINESTRA DICE DEMO».
+    // Legandola a `motivo` questa strada sarebbe esistita solo DOPO che la
+    // finestra dell'uscita si era gia' aperta: l'invito a registrarsi che
+    // nasce da un divieto (voce 105) avrebbe dovuto aprirla per poterla
+    // usare — due finestre di fila per una decisione sola. Su un progetto
+    // vero resta impossibile, che e' l'unica cosa che quella condizione
+    // doveva davvero garantire.
+    if (uscitoRef.current || !demo) return;
+    generazioneRef.current += 1;
+    occupatoRef.current = false;
+    abbandonaSalvataggio();
+    destinazioneRef.current = "/sign-up";
+    void esci();
+  }, [abbandonaSalvataggio, demo, esci]);
+
   /** Il primo dei due passi di «Esci senza salvare». */
   const chiediConferma = useCallback(() => setConferma(true), []);
 
@@ -240,6 +274,7 @@ export const useUscitaSicura = ({
     chiediUscita,
     riprovaOra,
     scarica,
+    registratiOra,
     chiediConferma,
     esciSenzaSalvare,
     resta,
