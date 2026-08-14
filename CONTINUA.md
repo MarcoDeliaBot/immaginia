@@ -711,10 +711,11 @@ toccato: il commit porta solo percorsi espliciti miei.
 
 ## 14 agosto 2026 - la demo limitata esiste in locale, e il verde e' arrivato alla terza corsa browser
 
-La voce 105 e' **implementata e verificata in locale**, sul ramo
-`claude/105-demo-v2`. **Non e' integrata su `main` e non e' rilasciata**: nessun
-deploy, nessuna verifica in produzione. Il prossimo passo e' l'audit dei due
-commit, l'integrazione, il rilascio e la verifica in produzione.
+La voce 105 e' **implementata, verificata e integrata localmente su `main`**
+il 14/8, con due commit distinti: `215ae927` per il prerequisito TypeScript e
+`84937fb0` per la voce. **Non e' inviata e non e' rilasciata**: nessun deploy,
+nessuna verifica in produzione. Il prossimo passo e' soltanto il push
+coordinato, il rilascio e la verifica in produzione.
 
 **Il principio che ha guidato il lavoro.** Il divieto sta **sotto le funzioni,
 non sopra i pulsanti**. `downloadFile` e il ponte degli export sono gli imbuti
