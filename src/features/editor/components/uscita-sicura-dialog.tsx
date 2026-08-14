@@ -12,11 +12,15 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enEditorExit } from "@/lib/i18n/en-editor-exit";
 import { cn } from "@/lib/utils";
 import type {
   FaseUscita,
   MotivoScelta,
 } from "@/features/editor/hooks/use-uscita-sicura";
+
+registraDizionarioExtra(enEditorExit);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA FINESTRA DELL'USCITA (voce 108)

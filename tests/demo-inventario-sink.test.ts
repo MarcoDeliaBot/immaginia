@@ -119,6 +119,12 @@ const DELEGATI: Record<string, { perche: string; catena: RegExp }> = {
     perche: "`saveJson` ed `esportaProgetto` passano da `downloadFile`",
     catena: /downloadFile\(/,
   },
+  "features/editor/utils/project-envelope.ts": {
+    perche:
+      "la copia multipagina passa da `downloadFile`, l'imbuto condiviso che " +
+      "rifiuta l'uscita in demo prima di creare il file",
+    catena: /downloadFile\(/,
+  },
   "features/editor/utils/pptx-export.ts": {
     perche:
       "pptxgenjs scrive il file da sé (`writeFile`), ma questo modulo lo " +

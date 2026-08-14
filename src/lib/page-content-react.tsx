@@ -26,6 +26,7 @@ import {
   type PageBlock,
   type PageContent,
 } from "@/lib/page-content";
+import { ImgSemplice } from "@/components/img-semplice";
 
 /**
  * Il testo di una sezione riscritta dal pannello, o quello originale.
@@ -78,8 +79,7 @@ const Blocco = ({ blocco }: { blocco: PageBlock }) => {
         // `alt` vuoto di proposito: è un'immagine decorativa scelta dal
         // pannello, e un testo alternativo inventato da noi sarebbe una
         // descrizione falsa letta ad alta voce da uno screen reader.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <ImgSemplice
           className="page-block__img"
           src={image}
           alt=""

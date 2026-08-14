@@ -122,8 +122,10 @@ describe("feed_scorsa: parita' fra i tre posti", () => {
     const scorsa = leggi("../src/lib/server/feed-scorsa.ts");
     const durata = /DURATA_SCORSA_MS = ([^;]+);/.exec(scorsa);
     assert.ok(durata, "DURATA_SCORSA_MS non trovata");
-    // eslint-disable-next-line no-eval
-    const valore = Number(eval(durata![1]));
+    const valore = durata![1]
+      .split("*")
+      .map((fattore) => Number(fattore.trim()))
+      .reduce((totale, fattore) => totale * fattore, 1);
     assert.ok(valore > 0 && valore <= 24 * 60 * 60 * 1000, `TTL fuori scala: ${valore}`);
     assert.ok(
       /DELETE FROM "feed_scorsa" WHERE "scadeIl" </.test(scorsa),

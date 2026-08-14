@@ -50,7 +50,14 @@ const SEME_BLOCCHI = JSON.stringify([{ id: "blk_storico", name: "BLOCCO-STORICO"
 const CSV_MINIMO = "nome,citta\nAda,Torino\nGrace,Napoli\n";
 
 const b = await chromium.launch(launchOptions);
-const contesto = await b.newContext({ viewport: { width: 1500, height: 950 }, acceptDownloads: true });
+const contesto = await b.newContext({
+  viewport: { width: 1500, height: 950 },
+  acceptDownloads: true,
+  // La prova usa Ctrl+C/Ctrl+V veri. Senza permesso Chromium può rifiutare la
+  // scrittura di sistema: la spia vede il tentativo, ma l'evento paste riceve
+  // appunti vuoti e accusa il copia/incolla interno per un limite del runner.
+  permissions: ["clipboard-read", "clipboard-write"],
+});
 
 await contesto.addInitScript(
   ({ seme, blocchi }) => {
@@ -97,7 +104,16 @@ await contesto.addInitScript(
     try {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
-        value: { ...base, writeText: (t) => { window.__appunti.push(String(t)); return vero(t); } },
+        value: {
+          ...base,
+          writeText: async (t) => {
+            // Conta una scrittura solo DOPO che Chromium l'ha confermata:
+            // segnare il tentativo prima della Promise faceva partire Ctrl+V
+            // mentre gli appunti di sistema erano ancora vuoti.
+            await vero(t);
+            window.__appunti.push(String(t));
+          },
+        },
       });
     } catch {}
 
@@ -392,11 +408,24 @@ try {
   // ── 6. COPIA/INCOLLA: DI SESSIONE, E SOLO LA SENTINELLA ───────────────────
   await p.evaluate(() => window.__ed.canvas.setActiveObject(window.__ed.canvas.getObjects()[0]));
   await p.keyboard.press("Control+c");
-  await p.waitForTimeout(500);
+  await p.waitForFunction(
+    (marcatore) => (window.__appunti ?? []).includes(marcatore),
+    MARCATORE,
+    { timeout: 5_000 },
+  );
   const primaIncolla = await p.evaluate(() => window.__ed.canvas.getObjects().length);
   await p.keyboard.press("Control+v");
-  await p.waitForTimeout(700);
-  check(await p.evaluate(() => window.__ed.canvas.getObjects().length) > primaIncolla, "copia/incolla nella sessione funziona");
+  let incollaRiuscito = true;
+  try {
+    await p.waitForFunction(
+      (prima) => window.__ed.canvas.getObjects().length > prima,
+      primaIncolla,
+      { timeout: 5_000 },
+    );
+  } catch {
+    incollaRiuscito = false;
+  }
+  check(incollaRiuscito, "copia/incolla nella sessione funziona");
 
   const appunti = await p.evaluate(() => window.__appunti ?? []);
   check(appunti.includes(MARCATORE), `il marcatore interno arriva negli appunti (${appunti.length} scritture)`);

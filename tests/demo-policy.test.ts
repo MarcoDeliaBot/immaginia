@@ -308,11 +308,20 @@ test("nessuno spegnimento sciolto in un secondo effetto", () => {
 // ⚠️ PERCHÉ NON BASTAVANO LE FUNZIONI PURE.
 // I test qui sopra provano la REGOLA. Non provano che la regola sia collegata,
 // che risponda 403, che fermi davvero la rotta a valle, e soprattutto che
-// leggendo il corpo non lo consumi — perché se `c.req.json()` svuotasse il
-// flusso, ogni POST che passa da qui arriverebbe alla sua rotta senza corpo, e
-// il guasto si vedrebbe solo in produzione, su rotte che non c'entrano niente
-// con la demo. Quella è la classe di difetto che una prova sulle funzioni pure
-// non può vedere per costruzione.
+// leggendo il corpo non lo consumi. I test diretti di Hono riutilizzano il
+// corpo letto, ma l'adattatore Next rifiuta una request già disturbata: per
+// questo la guardia deve leggere una copia della request, non `c.req.json()`.
+// Quella è la classe di difetto che una prova sulle funzioni pure non può
+// vedere per costruzione.
+
+test("⚠️ la guardia legge una copia del corpo per non rompere l'adattatore Next", () => {
+  const sorgente = readFileSync(
+    new URL("../src/lib/server/demo-guard.ts", import.meta.url),
+    "utf8",
+  );
+  assert.match(sorgente, /c\.req\.raw\.clone\(\)\.json\(\)/);
+  assert.doesNotMatch(sorgente, /await c\.req\.json\(\)/);
+});
 
 const appDiProva = (conGuardia: boolean) => {
   const registro = { arrivato: false, corpoVisto: null as unknown };

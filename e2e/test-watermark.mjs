@@ -5,7 +5,11 @@
 // Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
-import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
+import {
+  apriEditorReale,
+  pretendiNessunaInattesa,
+  PROGETTO_E2E,
+} from "./editor-reale.mjs";
 
 const failures = [];
 let total = 0;
@@ -171,8 +175,10 @@ const [pngDownload] = await Promise.all([
 ]);
 const pngStats = await analyzePng(await readFile(await pngDownload.path()));
 check(
-  pngStats.width === 1080 && pngStats.height === 1350 && pngStats.warmPct > 0.002,
-  `il PNG esportato contiene davvero la filigrana (${(pngStats.warmPct * 100).toFixed(2)}% pixel colorati)`,
+  pngStats.width === PROGETTO_E2E.width &&
+    pngStats.height === PROGETTO_E2E.height &&
+    pngStats.warmPct > 0.002,
+  `il PNG esportato contiene davvero la filigrana (${pngStats.width}×${pngStats.height}, ${(pngStats.warmPct * 100).toFixed(2)}% pixel colorati)`,
 );
 check(
   (await page.evaluate(() => window.__ed.canvas.getObjects().find((o) => o.isWatermark)?.visible)) === false,

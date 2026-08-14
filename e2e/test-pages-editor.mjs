@@ -61,6 +61,7 @@ await page.route("**/api/admin/**", async (route) => {
       label: "Homepage",
       path: "/",
       pages: PAGES,
+      tema: match[1] === "home",
       content: stored,
       history: stored ? [{ id: "v1", createdAt: new Date().toISOString(), blocks: 1 }] : [],
     });

@@ -11,7 +11,11 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enEditorExit } from "@/lib/i18n/en-editor-exit";
 import type { AzioneDemo } from "@/lib/demo";
+
+registraDizionarioExtra(enEditorExit);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL DIVIETO DELLA DEMO, SPIEGATO (voce 105)
@@ -50,8 +54,8 @@ import type { AzioneDemo } from "@/lib/demo";
  * un indirizzo che non mostra niente.
  */
 // ⚠️ UNA SOLA DEFINIZIONE, E STA QUI. Non in `lib/demo.ts`, che lo importa
-// anche il server: un file che NOMINA una chiave di `en-editor.ts` deve
-// registrare quel pezzo di dizionario, e il server non puo'. Qui invece
+// anche il server: chi mostra queste chiavi registra `en-editor-exit.ts`, e
+// il server non deve trascinarsi dietro quel dizionario. Qui invece
 // siamo dentro l'unico componente che quelle quattro frasi le mostra.
 // ⚠️ TIPIZZATA SU `TranslationKey`, NON SU `string`. Con `string` un refuso
 // («demo.blocco.exporta») compilava benissimo e si vedeva soltanto a

@@ -73,13 +73,14 @@ export const guardiaProgettoDemo = async (c: Context, next: Next) => {
   // comprese quelle che caricano un'immagine da dieci megabyte.
   const campo = campoDaGuardareNelCorpo(c.req.method, percorso);
   if (campo) {
-    // ⚠️ `c.req.json()` NON consuma il flusso per chi viene dopo: Hono tiene in
-    // cache il corpo già letto, quindi il `zValidator` della rotta lo rilegge
-    // identico. Senza quella cache questa riga avrebbe rotto ogni POST che
-    // passa di qui — e il guasto si sarebbe visto solo in produzione.
+    // ⚠️ SI LEGGE UNA COPIA DELLA REQUEST. `c.req.json()` sembrava riusabile
+    // nei test diretti di Hono, ma nell'adattatore Next lasciava il corpo
+    // «disturbed or locked»: la rotta autenticata successiva rispondeva 500
+    // prima ancora di poter dire 401. Il clone conserva intatto il flusso
+    // originale per autenticazione e `zValidator`.
     // Un corpo che non è JSON (multipart, vuoto) non è un errore: non contiene
     // un `projectId`, quindi non riguarda questa guardia.
-    const corpo = await c.req.json().catch(() => null);
+    const corpo = await c.req.raw.clone().json().catch(() => null);
     if (corpoNominaLaDemo(corpo, campo)) {
       return rifiuto(c, `${percorso} (corpo → ${campo})`);
     }

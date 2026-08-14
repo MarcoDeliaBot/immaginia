@@ -31,6 +31,7 @@ const senzaCommenti = (s: string) =>
 
 const util = leggi("src/features/editor/utils/page-background.ts");
 const editor = leggi("src/features/editor/hooks/use-editor.ts");
+const bustaProgetto = leggi("src/features/editor/utils/project-envelope.ts");
 const pannello = leggi("src/features/editor/components/background-sidebar.tsx");
 const livelli = leggi("src/features/editor/components/layers-sidebar.tsx");
 const tipi = leggi("src/features/editor/types.ts");
@@ -58,7 +59,10 @@ test("OGNI percorso di caricamento rimette a posto lo sfondo", () => {
   // JSON: Fabric ricostruisce l'immagine coi suoi valori predefiniti. Un
   // `loadFromJSON` senza normalizzazione da' uno sfondo di nuovo trascinabile,
   // e solo sui progetti RIAPERTI — cioe' mai mentre lo si prova.
-  const nudo = senzaCommenti(editor);
+  // Il caricamento del progetto intero vive nel modulo differito della busta;
+  // il foglio corrente continua a essere caricato direttamente dall'editor.
+  // Entrambi devono applicare la stessa normalizzazione dello sfondo.
+  const nudo = senzaCommenti(`${editor}\n${bustaProgetto}`);
   const caricamenti = [...nudo.matchAll(/loadFromJSON\(/g)].length;
   assert.ok(caricamenti >= 2, `mi aspettavo almeno due caricamenti, trovati ${caricamenti}`);
   const normalizzazioni = [...nudo.matchAll(/normalizzaSfondoPagina\(canvas\)/g)].length;

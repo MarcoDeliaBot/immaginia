@@ -106,10 +106,7 @@ const app = new Hono()
         const conds = [];
         if (q) {
           const like = `%${q.replace(/[%_]/g, (m) => `\\${m}`)}%`;
-          // la ricerca libera trova anche nei tag (pd."tags" è JSON string)
-          conds.push(
-            sql`(pd."title" ILIKE ${like} OR u."name" ILIKE ${like} OR u."handle" ILIKE ${like} OR pd."tags" ILIKE ${like})`,
-          );
+          conds.push(sql`(pd."title" ILIKE ${like} OR u."name" ILIKE ${like} OR u."handle" ILIKE ${like} OR pd."tags" ILIKE ${like})`);
         }
         if (tag) {
           const clean = sanitizeTags([tag])[0];
@@ -121,10 +118,6 @@ const app = new Hono()
           .header("x-immaginia-anonymous-id")
           ?.replace(/[^a-zA-Z0-9_-]/g, "")
           .slice(0, 80);
-        // Tutto il resto — filtri, candidati, punteggio, diversità, cursore, e la
-        // via storica per il rollback — vive in `lib/server/feed-esplora.ts`
-        // (voce 38). Questo file ha un tetto di righe, e quando una funzione
-        // cresce la risposta prevista è ESTRARRE, non alzare il tetto.
         return c.json(
           await esploraGalleria({
             sort,

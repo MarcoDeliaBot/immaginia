@@ -33,10 +33,14 @@ import {
 
 import { cn } from "@/lib/utils";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enBarcode } from "@/lib/i18n/en-barcode";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
+
+registraDizionarioExtra(enBarcode);
 
 interface QrSidebarProps {
   editor: Editor | undefined;

@@ -55,7 +55,11 @@ import type { PiattaformaHero } from "@/features/hero/formati-hero";
 import type { TranslationKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enHero } from "@/lib/i18n/en-hero";
 import { ScrollArea } from "@/components/ui/scroll-area";
+
+registraDizionarioExtra(enHero);
 
 interface HeroSidebarProps {
   editor: Editor | undefined;

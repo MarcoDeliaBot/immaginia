@@ -53,7 +53,6 @@ import {
   createWorkspace,
   ensureWorkspace,
   normalizeProjectJson,
-  bustaProgetto,
   serializePages,
   isAutoPageName,
 } from "@/features/editor/utils/pages";
@@ -313,90 +312,34 @@ const buildEditor = ({
     logClientActivity("export.json");
   };
 
-  // ── LA COPIA DI SOCCORSO È IL PROGETTO INTERO (voce 108) ────────────────
-  //
-  // ⚠️ `saveJson` QUI SOPRA NON BASTAVA, e il motivo è che serializza
-  // `canvas`, che è **una pagina alla volta**: su un progetto di cinque
-  // pagine avrebbe salvato la quinta e buttato le altre quattro senza dirlo.
-  // Come esportazione va bene — chi sceglie «Esporta → JSON» sta esportando
-  // il foglio che vede — ma come copia di sicurezza sarebbe stata la peggiore
-  // delle bugie: un file che sembra un salvataggio e ne contiene un quinto.
-  //
-  // ── E NON È UN SECONDO FORMATO ──
-  // Il file è **esattamente la busta che il server avrebbe ricevuto**: la
-  // stessa `serializePages` che usa `wrappedSaveCallback` a ogni
-  // salvataggio automatico. Non c'è un secondo posto dove mettere i progetti
-  // e non c'è niente di nuovo da imparare a leggere: `loadJson` qui sotto
-  // riconosce quella busta, quindi il file torna dentro dalla porta di
-  // sempre — «File → Apri».
-  const esportaProgetto = (filename?: string) => {
-    const jsonAttiva = JSON.stringify(canvas.toJSON(JSON_KEYS));
-    const pagine = pagesRef.current.map((p) =>
-      p.id === activePageIdRef.current ? { ...p, json: jsonAttiva } : p,
+  const esportaProgetto = async (filename?: string) => {
+    const { esportaProgettoIntero } = await import(
+      "@/features/editor/utils/project-envelope"
     );
-    const busta = serializePages(pagine, activePageIdRef.current);
-    downloadFile(
-      `data:text/json;charset=utf-8,${encodeURIComponent(busta)}`,
-      "json",
+    esportaProgettoIntero({
+      canvas,
+      pages: pagesRef.current,
+      activePageId: activePageIdRef.current,
       filename,
-    );
+    });
   };
 
-  const loadJson = (json: string) => {
-    // ── UNA BUSTA DI PROGETTO NON È UN FOGLIO (voce 108) ──────────────────
-    // `{v:2, pages:[…]}` è il formato in cui il progetto vive nel database, ed
-    // è quello che produce la copia di soccorso. Dandolo a Fabric così com'è
-    // si otterrebbe un foglio vuoto senza un solo errore — cioè il modo
-    // peggiore di perdere un lavoro: in silenzio, mentre lo si sta
-    // recuperando. Qui si riconosce e si rimettono TUTTE le pagine.
-    const busta = bustaProgetto(json);
-    if (busta) {
-      pagesRef.current = busta.pages;
-      activePageIdRef.current = busta.activePageId;
-      // Lo storico per-pagina della sessione precedente non descrive più
-      // niente: le pagine sono altre. Tenerlo vorrebbe dire poter «annullare»
-      // dentro un documento che non esiste più.
-      pageHistoryCacheRef.current.clear();
-      firePagesChanged();
-      const attiva =
-        busta.pages.find((p) => p.id === busta.activePageId) ?? busta.pages[0];
-      // Una pagina vuota non ha un JSON da caricare: si lascia il foglio
-      // pulito e si salva, così la busta nuova arriva comunque al server.
-      if (!attiva?.json?.trim()) {
-        canvas.getObjects().forEach((o) => canvas.remove(o));
-        ensureWorkspace(canvas);
-        ensureCanvasObjectIds(canvas);
-        canvas.renderAll();
-        save();
-        autoZoom();
-        return;
-      }
-      return loadJson(attiva.json);
-    }
-
-    // Indirizzi del bucket -> nostri (vedi lib/storage/indirizzo-interno.ts).
-    // ⚠️ E via i tracciati dei testi PRIMA di dare i dati a Fabric: rientrano
-    // come oggetti nudi e fanno fallire il caricamento — un progetto con un
-    // testo curvo non si riapriva affatto (misurato l'8/8, difetto vivo dal
-    // #57). Si rifanno subito sotto da `textShape` + `curve`, che sono salvati.
-    const data = senzaTracciatiDelTesto(
-      JSON.parse(jsonConIndirizziInterni(json)),
+  const loadJson = async (json: string) => {
+    const { caricaJsonProgetto } = await import(
+      "@/features/editor/utils/project-envelope"
     );
-    const previousSkip = skipSave.current;
-    skipSave.current = true;
-
-    canvas.loadFromJSON(data, () => {
-      ensureWorkspace(canvas); // paracadute json senza foglio (18/7)
-      ensureCanvasObjectIds(canvas);
-      normalizeWatermarkStack(canvas);
-      // ⚠️ `selectable`/`evented` NON viaggiano nel JSON: senza questa riga il
-      // blocco dello sfondo varrebbe solo nella sessione in cui l'hai messo, e
-      // riaprendo il progetto tornerebbe trascinabile.
-      normalizzaSfondoPagina(canvas);
-      normalizzaFormeTesto(canvas); // stessa ragione, per le deformazioni
-      skipSave.current = previousSkip;
-      save(); // import JSON = un solo passo di history/autosave
-      autoZoom();
+    caricaJsonProgetto({
+      json,
+      canvas,
+      sostituisciPagine: (pages, activePageId) => {
+        pagesRef.current = pages;
+        activePageIdRef.current = activePageId;
+      },
+      azzeraCronologia: () => pageHistoryCacheRef.current.clear(),
+      comunicaPagine: firePagesChanged,
+      save,
+      autoZoom,
+      skipSave,
     });
   };
 
@@ -414,12 +357,8 @@ const buildEditor = ({
     pageTransitionRef,
   });
 
-  // Funzioni di export estratte in utils/editor-exporters.ts (Marco 23/7).
-  // Definite qui, dopo getWorkspace, con le dipendenze esplicite iniettate.
-  // Si tiene l'oggetto intero e lo si monta con lo spread più sotto, invece di
-  // elencare ogni funzione due volte (qui e nell'Editor). Aggiungere un formato
-  // — il WebP del 26/7 — costava due righe di sola impalcatura in un file col
-  // tetto: così ne costa zero, e il tetto scende invece di salire.
+  // Gli export restano nel ponte differito e ricevono solo le dipendenze che
+  // usano; l'oggetto viene montato più sotto senza duplicarne tutte le chiavi.
   const exporters = createExportBridge({
     canvas,
     getWorkspace,
@@ -1390,22 +1329,10 @@ const buildEditor = ({
       canvas.requestRenderAll();
       save();
     },
-    // ── Multi-pagina (#35) ────────────────────────────────────────────────
-    // Il canvas fabric resta SEMPRE quello di una sola pagina alla volta
-    // (stessa architettura di sempre) — switchPage (sopra, funzione libera)
-    // gestisce lo scambio del contenuto e la persistenza dell'intero array
-    // di pagine. Nessuna nuova colonna DB: pagesRef viene serializzato nello
-    // stesso campo `json` di sempre (vedi wrappedSaveCallback in
-    // use-editor.ts).
-    // ── ⚠️ `save` ERA DICHIARATO NEL TIPO E NON C'ERA (voce 108, misurato) ──
-    // `types.ts` lo promette dal primo giorno (`save: (skip?: boolean) => void`)
-    // ma l'oggetto non lo conteneva: `tsc` non se n'e' accorto perche' questo
-    // oggetto e' composto anche da `...createXTools(…)`, e uno spread toglie a
-    // TypeScript la possibilita' di contare le chiavi. Fuori di qui nessuno lo
-    // chiamava, quindi la bugia non e' mai costata niente — fino a «Riprova»,
-    // che con l'optional chaining ha semplicemente **non fatto niente**, in
-    // silenzio, e il browser l'ha detto al primo giro.
-    // Qui il tipo torna vero: e' la stessa `save` che usano gli strumenti.
+    // Il canvas mostra una pagina; switchPage e pagesRef persistono l'intero
+    // progetto nello stesso campo JSON, senza una seconda architettura.
+    // Il tipo prometteva `save`, ma l'oggetto non lo esponeva: «Riprova»
+    // diventava un no-op. Questa è la stessa funzione usata dagli strumenti.
     save,
     getPages: () => pagesRef.current,
     getActivePageId: () => activePageIdRef.current,

@@ -35,6 +35,9 @@ import type { enCritique } from "./en-critique";
 import type { enGallery } from "./en-gallery";
 import type { enEditor } from "./en-editor";
 import type { enQuest } from "./en-quest";
+import type { enHero } from "./en-hero";
+import type { enBarcode } from "./en-barcode";
+import type { enEditorExit } from "./en-editor-exit";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
@@ -56,5 +59,7 @@ export type TranslationKey =
   | keyof typeof enCritique
   | keyof typeof enGallery
   | keyof typeof enEditor
-  | keyof typeof enQuest;
-
+  | keyof typeof enQuest
+  | keyof typeof enHero
+  | keyof typeof enBarcode
+  | keyof typeof enEditorExit;
