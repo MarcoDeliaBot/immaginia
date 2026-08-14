@@ -68,3 +68,22 @@ public/models/Xenova/whisper-tiny/onnx/
 # Terza (8/8, voce 82): il peso della Dashboard si misura confrontando build
 # successive, quindi ne servono di proprie che nessun altro sovrascriva.
 .next-peso
+
+# ── LE CORSE DEL BANCO «RENDER 3D» (voce 110) ────────────────────────────────
+# ⚠️ Metà cartella entra nel repository e metà no, ed è una scelta.
+#
+# `banco/secco/` e `banco/parziali/` sono ignorate **per intero**: una corsa a
+# vuoto o a metà non è una misura, e lasciarla committare vorrebbe dire poterla
+# usare per sbaglio come baseline. Non è una raccomandazione: lo strumento
+# scrive lì dentro da solo quando la corsa non è completa.
+#
+# `banco/corse/` invece si committa, ma **senza le immagini**: pesano e si
+# rigenerano, mentre `manifesto.json` e `verdetto.json`/`verdetto.csv` sono
+# pochi kilobyte e sono l'unica cosa che fra sei mesi permette di confrontare
+# una corsa con quella di prima. Il perché sta in `docs/BANCO-RENDER-3D.md`.
+banco/secco/
+banco/parziali/
+banco/**/*.webp
+banco/**/*.png
+banco/**/*.jpg
+banco/**/revisione.html
