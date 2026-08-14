@@ -17,6 +17,7 @@ import {
   ImageAdjust,
   DEFAULT_ADJUST,
   WatermarkConfig,
+  SvgAnimationOptions,
 } from "@/features/editor/types";
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
@@ -84,7 +85,10 @@ import {
   EditorCommandSource,
   executeEditorCommands,
 } from "@/features/editor/utils/editor-commands";
-import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
+import {
+  ensureAddedObjectId,
+  ensureCanvasObjectIds,
+} from "@/features/editor/utils/object-id";
 import {
   buildWatermark,
   normalizeWatermarkStack,
@@ -1260,12 +1264,38 @@ const buildEditor = ({
       save();
     },
     // ── Elementi SVG (#63) ──
-    addSvg: (svg: string, svgOptions?: { width?: number; label?: string; meta?: Record<string, unknown> }) => {
+    addSvg: (
+      svg: string,
+      svgOptions?: {
+        width?: number;
+        label?: string;
+        meta?: Record<string, unknown>;
+        animation?: SvgAnimationOptions;
+      },
+    ) => {
       fabric.loadSVGFromString(svg, (objects, options) => {
         if (!objects?.length) return;
         const obj = fabric.util.groupSVGElements(objects, options);
         obj.scaleToWidth(svgOptions?.width ?? 140);
         Object.assign(obj, svgOptions?.label ? { label: svgOptions.label } : {}, svgOptions?.meta ?? {});
+
+        // Le icone animate non sono una GIF opaca: restano gruppi SVG
+        // colorabili. Il movimento entra nel documento prima di object:added,
+        // così il primo salvataggio contiene già identità e animazione.
+        if (svgOptions?.animation) {
+          const objectId = ensureAddedObjectId(canvas, obj);
+          const animation = svgOptions.animation;
+          Object.assign(obj, {
+            anim: {
+              objectId,
+              entry: animation.entry ?? "nessuna",
+              exit: animation.exit ?? "nessuna",
+              loop: animation.loop ?? "nessuno",
+              delay: Math.max(0, animation.delay ?? 0),
+              duration: Math.max(0.1, animation.duration ?? 0.6),
+            },
+          });
+        }
         addToCanvas(obj);
       });
     },

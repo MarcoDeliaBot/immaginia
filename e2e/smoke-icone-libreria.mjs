@@ -121,6 +121,58 @@ check(nato.figli > 0, `e ha ${nato.figli} tracciati dentro`);
 console.log("\n── 3. ⚠️ e SI RICOLORA — misurato nei pixel, non nella proprietà ──");
 // Il colore si legge dipingendo e guardando la tela: un `set({fill})` che non
 // ridisegna passerebbe un controllo sull'oggetto e fallirebbe a una persona.
+console.log("\n  3a. prima del colore: la libreria crea anche ICONE ANIMATE vere");
+await cerca(pg, "cloud");
+await pg.locator('[data-testid="icon-motion-pulsa"]').click();
+check(
+  (await pg.locator('[data-testid="icon-motion-pulsa"]').getAttribute("aria-pressed")) === "true",
+  "il preset Pulses resta selezionato e leggibile",
+);
+const primaAnimata = await pg.evaluate(() => window.__ed.canvas.getObjects().length);
+await pg.locator('[data-testid="lib-icon"]').first().click();
+await pg.waitForFunction(
+  (n) => window.__ed.canvas.getObjects().length > n,
+  primaAnimata,
+  { timeout: 15_000 },
+);
+const animata = await pg.evaluate(() => {
+  const c = window.__ed.canvas;
+  const o = c.getObjects().at(-1);
+  return {
+    type: o?.type,
+    name: o?.name,
+    objectId: o?.objectId,
+    anim: o?.anim,
+    serializzato: o?.toObject(["objectId", "name", "anim"]),
+    scale: o?.scaleX,
+  };
+});
+check(
+  animata.type === "group" && animata.name === "animated-icon",
+  "l'icona animata resta un gruppo SVG editabile",
+);
+check(
+  animata.anim?.loop === "pulsa" &&
+    animata.anim?.entry === "ingrandisci" &&
+    animata.anim?.objectId === animata.objectId &&
+    animata.serializzato?.anim?.loop === "pulsa",
+  "identita, entrata e movimento vengono salvati nel documento",
+);
+await pg.evaluate(() => window.__ed.animPlay(2));
+const siMuove = await pg
+  .waitForFunction(
+    (partenza) => {
+      const o = window.__ed.canvas.getObjects().at(-1);
+      return Math.abs((o?.scaleX ?? 0) - partenza) > 0.02;
+    },
+    animata.scale,
+    { timeout: 5_000 },
+  )
+  .then(() => true)
+  .catch(() => false);
+check(siMuove, "l'anteprima cambia davvero la scala dell'icona nel tempo");
+await pg.evaluate(() => window.__ed.animStop());
+
 const rossoPrima = await pg.evaluate(() => {
   const c = window.__ed.canvas;
   const d = c.getContext().getImageData(0, 0, c.getWidth(), c.getHeight()).data;

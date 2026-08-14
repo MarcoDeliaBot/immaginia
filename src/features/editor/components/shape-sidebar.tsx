@@ -92,6 +92,7 @@ import { useEffect, useState } from "react";
 import type { IconType } from "react-icons";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import type { LoopKind } from "@/features/editor/utils/animation";
 import { parseChartData, ChartType } from "@/features/editor/utils/charts";
 import {
   SHAPE_CATALOG,
@@ -444,21 +445,44 @@ type ElemView =
   | "charts"
   | "tables";
 
+const ICON_MOTIONS: {
+  value: LoopKind;
+  label: TranslationKey;
+}[] = [
+  { value: "nessuno", label: "animate.loop.nessuno" },
+  { value: "pulsa", label: "animate.loop.pulsa" },
+  { value: "ondeggia", label: "animate.loop.ondeggia" },
+  { value: "ruota", label: "animate.loop.ruota" },
+];
+
 export const ShapeSidebar = ({
   editor,
   activeTool,
   onChangeActiveTool,
 }: ShapeSidebarProps) => {
   const { t } = useI18n();
+  const [iconMotion, setIconMotion] = useState<LoopKind>("nessuno");
 
   const onClose = () => {
     onChangeActiveTool("select");
   };
 
   // Icona → SVG → gruppo Fabric sul foglio, colorabile come una forma
-  const addIcon = (Icon: React.ElementType) => {
+  const addIcon = (Icon: React.ElementType, label?: string) => {
     const svg = renderToStaticMarkup(<Icon color="#1A1533" size={140} />);
-    editor?.addSvg(svg);
+    editor?.addSvg(svg, {
+      label: label ?? t("shapes.cat.icons"),
+      meta: { name: iconMotion === "nessuno" ? "icon" : "animated-icon" },
+      animation:
+        iconMotion === "nessuno"
+          ? undefined
+          : {
+              entry: "ingrandisci",
+              exit: "dissolvenza",
+              loop: iconMotion,
+              duration: 0.6,
+            },
+    });
   };
 
   // Tabelle (#73)
@@ -692,6 +716,42 @@ export const ShapeSidebar = ({
   const home = !qq && view === null;
   const showSection = (c: Exclude<ElemView, null>) =>
     qq ? true : view === c;
+
+  const IconMotionPicker = () => (
+    <div
+      data-testid="icon-motion-picker"
+      className="mx-4 mt-3 rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 p-3 shadow-sm"
+    >
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <div>
+          <p className="text-[14px] font-semibold text-slate-800">
+            {t("animate.loop")}
+          </p>
+          <p className="text-[12px] text-slate-500">12k+ · MIT · SVG</p>
+        </div>
+        <Sparkles className="size-5 text-violet-500" aria-hidden="true" />
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        {ICON_MOTIONS.map((motion) => (
+          <button
+            key={motion.value}
+            type="button"
+            data-testid={`icon-motion-${motion.value}`}
+            aria-pressed={iconMotion === motion.value}
+            onClick={() => setIconMotion(motion.value)}
+            className={cn(
+              "min-h-9 rounded-xl border px-2.5 py-1.5 text-[13px] font-medium transition",
+              iconMotion === motion.value
+                ? "border-violet-500 bg-violet-600 text-white shadow-sm"
+                : "border-white/80 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
+            )}
+          >
+            {t(motion.label)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 
   // Render di un elemento "usato di recente"
   const RecentTile = ({ r }: { r: RecentItem }) => {
@@ -1025,7 +1085,12 @@ export const ShapeSidebar = ({
           </>
         )}
 
-        {/* ── ICONE ── */}
+        {/* ── ICONE: le stesse 12k+ forme possono nascere ferme o animate ── */}
+        {!home &&
+          ((view === "icons" && !qq) ||
+            iconMatches.length > 0 ||
+            libMatches.length > 0) && <IconMotionPicker />}
+
         {showSection("icons") && iconMatches.length > 0 && (
           <>
             <div className="px-4 pt-3 pb-1">
@@ -1041,6 +1106,7 @@ export const ShapeSidebar = ({
                 <button
                   key={i}
                   data-testid={`icon-${i}`}
+                  data-motion={iconMotion}
                   onClick={() => addIconAt(i)}
                   className="aspect-square border rounded-md p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
@@ -1073,7 +1139,8 @@ export const ShapeSidebar = ({
                   key={label}
                   title={label}
                   data-testid="lib-icon"
-                  onClick={() => addIcon(Icon)}
+                  data-motion={iconMotion}
+                  onClick={() => addIcon(Icon, label)}
                   className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
                   <Icon className="h-full w-full" />

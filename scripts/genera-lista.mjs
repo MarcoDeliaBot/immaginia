@@ -82,7 +82,7 @@ const PARZIALI = new Set([
   "67", "68", "71", "78", "82", "89", "90", "91", "93", "94",
   "95", "96", "97", "100", "101", "102", "110", "112", "113", "115",
   "117", "121", "122", "123", "125", "126", "127", "128",
-  "106", "119", "120", "130", "132", "133", "134", "136", "139",
+  "106", "119", "120", "130", "132", "133", "134", "136", "139", "140",
   // 14/8: la 105 e' implementata, verificata e integrata localmente su main
   // — build di produzione verde e prova anonima 60/60 — ma NON inviata e non
   // rilasciata: nessun deploy, nessuna verifica in produzione. «Parziale» e'
@@ -153,7 +153,7 @@ const PROSSIMI_ESPLICITI = new Map([
   ["137", "Definire una ricevuta canonica dell'ultimo deploy riuscito e far leggere la stessa sorgente ad Admin e footer; distinguere sempre versione online e checkout in preparazione, con prove su successo, fallimento e commit locale avanti."],
   ["138", "Completare la libreria creativa unificata: rendere raggiungibili in massimo due gesti mosaici, icone, dati/codici, template e presentazioni AI, con categorie, quantità, ricerca e prove su computer e telefono."],
   ["139", "Aprire un grafico già inserito e modificarne dati, assi, legenda, etichette, palette/Brand Kit e riepilogo accessibile; poi provare riapertura, undo ed export. I 9 tipi e l'import testo/CSV/TSV/JSON sono già verdi localmente."],
-  ["140", "Definire formati e collezioni commercialmente compatibili, poi costruire catalogo, anteprima e controlli per icone/adesivi animati con fallback statico, riduci movimento ed export coerente."],
+  ["140", "Ampliare i preset già verdi con adesivi animati a provenienza verificata, preferiti, velocità, riduci movimento, fallback statico e una matrice chiara degli export. Le 12.294 icone MIT sono già animabili come SVG senza duplicare il catalogo."],
   ["141", "Costruire il Template Studio e portare il catalogo per tappe ad almeno 60 layout e 200 template modificabili, con categorie, densità, limiti di contenuto, Brand Kit e prove sui casi estremi."],
 ]);
 

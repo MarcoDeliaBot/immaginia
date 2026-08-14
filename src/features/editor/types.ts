@@ -17,6 +17,10 @@ import type {
   TextShape,
   TextTexture,
 } from "@/features/editor/utils/text-effects";
+import type {
+  AnimKind,
+  LoopKind,
+} from "@/features/editor/utils/animation";
 
 export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
 export type {
@@ -25,6 +29,15 @@ export type {
   TextShape,
   TextTexture,
 } from "@/features/editor/utils/text-effects";
+
+/** Movimento pronto applicabile mentre un SVG entra nel documento. */
+export interface SvgAnimationOptions {
+  entry?: AnimKind;
+  exit?: AnimKind;
+  loop?: LoopKind;
+  delay?: number;
+  duration?: number;
+}
 
 // Regolazioni foto live (#59) — pannello "Ritocco"
 export interface ImageAdjust {
@@ -579,7 +592,12 @@ export interface Editor {
   // Elementi (#63) + vignetta (#66)
   addSvg: (
     svg: string,
-    options?: { width?: number; label?: string; meta?: Record<string, unknown> },
+    options?: {
+      width?: number;
+      label?: string;
+      meta?: Record<string, unknown>;
+      animation?: SvgAnimationOptions;
+    },
   ) => void;
   addVignette: () => void;
   // Ridimensiona magico (#47)

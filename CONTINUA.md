@@ -102,6 +102,26 @@ un grafico già inserito, assi, legenda, palette/Brand Kit, riepilogo accessibil
 errori con riga/colonna e prove riapertura/undo/export. Per questo la 139 è
 🟡 parziale e la 138 resta 🔵 in lavorazione. Nessun push o deploy.
 
+### Seconda consegna locale: 12.294 icone, anche animate senza rasterizzarle
+
+Il motore temporale esisteva già e poteva animare qualunque oggetto, ma la
+libreria Icone non lo rendeva scopribile. Ora, prima di inserire un risultato,
+si sceglie **Ferma, Pulsa, Fluttua o Oscilla**. Non sono GIF opache: restano
+gruppi SVG colorabili e ricercabili nelle tre librerie MIT già caricate a
+richiesta. Identità e movimento entrano nell'oggetto prima del primo
+autosalvataggio e viaggiano nel JSON del progetto.
+
+La prova browser ha selezionato Pulsa, inserito un risultato `cloud`, verificato
+gruppo vettoriale, `objectId`, serializzazione e variazione reale della scala.
+Nella stessa corsa sono rimasti verdi ricerca italiana, ricolorazione nei pixel,
+8 mosaici, 9 grafici, caricamento differito e telefono. Test mirati 3/3,
+ESLint e TypeScript verdi.
+
+**Confine onesto:** la voce 140 diventa 🟡 parziale, non completa. Mancano
+adesivi animati esterni con licenza/provenienza leggibile, preferiti, velocità,
+riduci movimento, fallback statico e una matrice chiara degli export. Nessun
+asset o catalogo HyCanvas è stato copiato. Nessun push o deploy.
+
 ## 14 agosto 2026 — la voce 108 esce dalla coda: dall'editor si esce da una porta sola
 
 Fino a ieri l'unica protezione dell'uscita era `beforeunload`, che il browser
