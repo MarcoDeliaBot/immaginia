@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import type { fabric } from "fabric";
 import {
   Shrink,
   ArrowDown,
@@ -27,6 +28,7 @@ import { ActiveTool, Editor } from "@/features/editor/types";
 import { isTextType } from "@/features/editor/utils";
 import { removeBackground } from "@/lib/remove-bg";
 import { eSfondoPagina } from "@/features/editor/utils/page-background";
+import { conConfronto } from "@/features/editor/utils/editor-confronto";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -275,9 +277,19 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
     const imageSrc = originalEl?.currentSrc;
     if (!imageSrc) return;
     setBgLoading(true);
+    // Il confronto (voce 114) non dipende da DA DOVE parte l'operazione: lo
+    // scontorno si comanda anche da qui e dal menu del tasto destro, e una
+    // funzione che compare solo passando dal pannello è una funzione che metà
+    // delle persone non vede mai.
     try {
-      const result = await removeBackground(imageSrc, originalEl);
-      editor?.addImage(result);
+      await conConfronto(editor?.canvas, selectedObject, "confronto.op.sfondo", async () => {
+        const result = await removeBackground(imageSrc, originalEl);
+        // Si aspetta il livello nuovo: è quello che porta il risultato, ed è
+        // lì che va posata la tenda. `null` se l'immagine non si carica.
+        return await new Promise<fabric.Image | null>((risolvi) => {
+          editor?.addImage(result, risolvi);
+        });
+      });
     } catch (err) {
       console.error("[rimuovi-sfondo]", err);
       toast.error(t("removeBg.error") + aiErrorDetail(err));

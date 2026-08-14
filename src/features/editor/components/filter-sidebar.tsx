@@ -10,6 +10,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { conConfronto } from "@/features/editor/utils/editor-confronto";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { ImgSemplice } from "@/components/img-semplice";
@@ -68,6 +69,30 @@ export const FilterSidebar = ({
     onChangeActiveTool("select");
   };
 
+  // ── L'EFFETTO, COL SUO CONFRONTO (voce 114) ──
+  // ⚠️ L'istantanea si prende PRIMA e si ASPETTA, invece di lanciarla e tirare
+  // dritto. Sembra pignoleria su un'operazione istantanea, e non lo è: la
+  // cattura legge `_element`, che è il fotogramma che Fabric sta mostrando, e
+  // `changeImageFilter` lo riscrive. Senza l'attesa le due cose corrono, e il
+  // «prima» conterrebbe l'effetto che dovrebbe fare da «dopo».
+  //
+  // ⚠️ E si legge `_element`, non `_originalElement`: cambiando effetto due
+  // volte di fila il «prima» giusto è l'immagine con l'effetto precedente,
+  // quella che la persona ha davanti — non la foto pulita di partenza, che in
+  // quel momento non sta guardando nessuno.
+  const applicaEffetto = async (filter: string) => {
+    const tela = editor?.canvas;
+    const oggetto = tela?.getActiveObject();
+    if (oggetto?.type !== "image") {
+      // Niente da confrontare: l'effetto si applica e basta.
+      editor?.changeImageFilter(filter);
+      return;
+    }
+    await conConfronto(tela, oggetto, "confronto.op.filtro", () => {
+      editor?.changeImageFilter(filter);
+    });
+  };
+
   return (
     <aside
       className={cn(
@@ -87,7 +112,7 @@ export const FilterSidebar = ({
               variant="secondary"
               size="lg"
               className="w-full h-16 justify-start gap-3 text-left"
-              onClick={() => editor?.changeImageFilter(filter)}
+              onClick={() => void applicaEffetto(filter)}
             >
               {/* ── ANTEPRIMA DELL'EFFETTO (29/7, Marco: «negli effetti non ci
                   sono le anteprime») ──

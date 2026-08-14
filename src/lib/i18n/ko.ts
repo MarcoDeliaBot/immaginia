@@ -509,7 +509,7 @@ export const ko: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "매달 청구됩니다. 연간 요금제로 하면 {mesi}개월이 무료입니다.",
   "pro.beta.pill": "출시 예정 — 아직 구매할 수 없습니다",
   "pro.beta.avviso": "유료 요금제는 아직 켜지지 않아서 오늘은 아무것도 구매할 수 없습니다. 여기 있는 가격은 Pro가 앞으로 얼마일지를 말할 뿐, 지금의 가격이 아닙니다.",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "모든 요금제 보기",
   // ── da en-account.ts ──
   "account.profile": "프로필",
   "account.subscription": "구독",
@@ -2206,4 +2206,14 @@ export const ko: Record<TranslationKey, string> = {
   "video.trans.scorri": "밀어내기",
   "video.transHint": "두 클립이 이 시간을 함께 쓰기 때문에 영상이 짧아집니다. 짧은 클립 사이에서는 길이가 저절로 줄어듭니다.",
   "video.transJoinFailed": "전환 효과가 파일에 적용되지 않았습니다. 클립은 하드 컷으로 이어 붙였습니다.",
+  "confronto.titolo": "전후 비교",
+  "confronto.cursore": "비교 슬라이더 — 끌거나 화살표 키를 사용하세요",
+  "confronto.valore": "원본의 {n}%",
+  "confronto.centro": "가운데로",
+  "confronto.gira": "슬라이더 방향 바꾸기",
+  "confronto.chiudi": "비교 닫기",
+  "confronto.op.sfondo": "배경 제거됨",
+  "confronto.op.ingrandisci": "확대됨",
+  "confronto.op.gomma": "매직 지우개",
+  "confronto.op.filtro": "효과 적용됨",
 };

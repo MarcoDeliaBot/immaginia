@@ -58,7 +58,28 @@ for (const file of files) {
     additions.push(`  ${JSON.stringify(k)}: ${JSON.stringify(val)},`);
   }
   if (!additions.length) continue;
-  src = src.slice(0, idx) + additions.join("\n") + "\n" + src.slice(idx);
+  // ── ⚠️ IL FINE RIGA SI LEGGE DAL FILE, NON SI DA' PER SCONTATO (13/8) ──
+  // `en.ts` sta in **CRLF**, gli altri 35 dizionari in **LF**. Scrivendo "\n"
+  // sempre, dentro `en.ts` finivano righe di tipo misto — e la prima chiave si
+  // SALDAVA alla riga precedente («…"See all the plans",\r  "confronto.titolo"»).
+  // Resta TypeScript valido, quindi `tsc` non dice niente: il guasto si vede
+  // solo dopo, perche' `i18n-traduci.mjs` legge per righe e quella chiave per
+  // lui «non esiste in inglese». Cioe' la chiave nasce non traducibile, in
+  // silenzio, in tutte le altre lingue.
+  // Si guarda la MAGGIORANZA delle righe, non la presenza: un singolo "\r\n"
+  // capitato per sbaglio in un file LF non deve convertire tutto il resto.
+  const aCapo =
+    (src.match(/\r\n/g) || []).length > (src.split("\n").length - 1) / 2 ? "\r\n" : "\n";
+  // E l'inserimento comincia sempre su una riga sua. Non basta CONTROLLARE che
+  // ci sia gia' un a capo: quello che c'era era una `\r` orfana, che nessun
+  // controllo su "\n" avrebbe visto. Quindi si toglie qualunque fine riga
+  // davanti all'ancora e se ne rimette uno buono — conservando il rientro
+  // dell'ancora, che in un dizionario annidato non e' detto sia a colonna zero.
+  let prima = src.slice(0, idx);
+  const coda = prima.match(/(?:\r\n|\r|\n)([ \t]*)$/);
+  const rientro = coda ? coda[1] : "";
+  if (coda) prima = prima.slice(0, prima.length - coda[0].length);
+  src = prima + aCapo + additions.join(aCapo) + aCapo + rientro + src.slice(idx);
   writeFileSync(path, src);
   touched++;
 }

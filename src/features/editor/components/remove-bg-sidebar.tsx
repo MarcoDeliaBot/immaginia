@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AlertTriangle, Loader } from "lucide-react";
+import type { fabric } from "fabric";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { AnteprimaImmagine } from "@/features/editor/components/anteprima-immagine";
@@ -17,6 +18,7 @@ import {
   erroreElaborazione,
   fineElaborazione,
 } from "@/features/editor/utils/editor-elaborazione";
+import { conConfronto } from "@/features/editor/utils/editor-confronto";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -61,9 +63,27 @@ export const RemoveBgSidebar = ({
     const oggetto = selectedObject;
     if (!avviaElaborazione(canvas, oggetto, "elab.sfondo")) return;
     setLoading(true);
+    // ── IL CONFRONTO PRIMA/DOPO (voce 114) ──
+    // L'istantanea si prende ADESSO, prima di toccare qualsiasi cosa: è il
+    // «prima» di QUESTA operazione, non una versione salvata del progetto (che
+    // è invece la voce 41, e descriverebbe un altro momento). Se ne occupa
+    // `conConfronto`, che è anche l'unico punto in cui il `blob:` viene
+    // revocato quando l'operazione va male.
     try {
-      const result = await removeBackground(imageSrc, originalEl);
-      editor?.addImage(result);
+      await conConfronto(canvas, oggetto, "confronto.op.sfondo", async () => {
+        const result = await removeBackground(imageSrc, originalEl);
+        // ⚠️ La tenda va sopra il livello NUOVO, non sopra l'originale: lo
+        // scontorno non sostituisce l'immagine, ne aggiunge una. Le due
+        // combaciano lo stesso perché BiRefNet restituisce le identiche
+        // dimensioni naturali della sorgente.
+        // ⚠️ E si ASPETTA quel livello: `addImage` lo costruisce dentro una
+        // callback di Fabric, quindi senza attesa il confronto si accenderebbe
+        // sull'originale. La callback arriva anche in caso di errore, con
+        // `null`, ed è ciò che impedisce di restare appesi qui per sempre.
+        return await new Promise<fabric.Image | null>((risolvi) => {
+          editor?.addImage(result, risolvi);
+        });
+      });
       fineElaborazione(canvas);
     } catch (err) {
       console.error("[rimuovi-sfondo]", err);

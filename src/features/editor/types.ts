@@ -589,7 +589,15 @@ export interface Editor {
   onCopy: () => void;
   onPaste: () => void;
   changeImageFilter: (value: string) => void;
-  addImage: (value: string) => void;
+  // `pronto` riceve il livello appena creato. Serve a chi deve fare qualcosa
+  // SU QUELL'OGGETTO — il confronto prima/dopo della voce 114 posa la tenda
+  // sopra il risultato, e «Rimuovi sfondo» il risultato lo crea qui dentro,
+  // dentro una callback asincrona di Fabric: senza questo aggancio il chiamante
+  // non ha nessun modo di sapere quale sia.
+  // ⚠️ `null` quando l'immagine non si è caricata. Il tipo lo dice apposta:
+  // chi aspetta questa callback deve avere un modo di sapere che il risultato
+  // non arriverà, invece di restare appeso.
+  addImage: (value: string, pronto?: (immagine: fabric.Image | null) => void) => void;
   /** Livelli Magici: sostituisce l'immagine indicata (o quella attiva) con
    *  Sfondo + Soggetto. `target` va passato dal chiamante e catturato PRIMA
    *  dell'elaborazione asincrona, così la selezione può cambiare senza danni. */

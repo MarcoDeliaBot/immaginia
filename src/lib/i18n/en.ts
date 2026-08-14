@@ -623,6 +623,17 @@ export const en = {
   "pro.prezzo.notaMensile": "Billed every month. With the yearly plan {mesi} months are free.",
   "pro.beta.pill": "Coming soon — not on sale yet",
   "pro.beta.avviso": "Paid plans are not switched on yet, so nothing can be bought today. These prices say what Pro will cost, not what it costs now.",
-  "pro.beta.cta": "See all the plans",} as const;
+  "pro.beta.cta": "See all the plans",
+  "confronto.titolo": "Before and after",
+  "confronto.cursore": "Comparison slider — drag, or use the arrow keys",
+  "confronto.valore": "{n}% of the original",
+  "confronto.centro": "Center",
+  "confronto.gira": "Turn the slider",
+  "confronto.chiudi": "Close the comparison",
+  "confronto.op.sfondo": "Background removed",
+  "confronto.op.ingrandisci": "Enlarged",
+  "confronto.op.gomma": "Magic eraser",
+  "confronto.op.filtro": "Effect applied",
+} as const;
 
 export type TranslationKey = keyof typeof en;

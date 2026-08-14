@@ -1439,15 +1439,35 @@ const buildEditor = ({
       save(true);
       firePagesChanged();
     },
-    addImage: (value: string) => {
+    addImage: (value: string, pronto?: (immagine: fabric.Image | null) => void) => {
       fabric.Image.fromURL(indirizzoInterno(value),
         (image) => {
+          // ── ⚠️ IL CARICAMENTO PUÒ FALLIRE, E LA CALLBACK ARRIVA LO STESSO ──
+          // Su errore Fabric fa `callback(new fabric.Image(null), true)`: un
+          // oggetto immagine c'è, ma dentro non ha nessun elemento. Prima si
+          // tirava dritto, e `scaleToWidth` scoppiava qui dentro — in una
+          // callback asincrona che nessuno ascolta, quindi in silenzio — e chi
+          // aspettava `pronto` restava appeso per sempre.
+          //
+          // Si guarda `_element` invece del secondo argomento `isError` per due
+          // motivi: i tipi di Fabric dichiarano la callback con un argomento
+          // solo (e leggerne un secondo non compilerebbe), e con un indirizzo
+          // vuoto Fabric chiama la callback SENZA quel flag. L'elemento assente
+          // invece copre tutti e due i casi.
+          const dentro = (image as unknown as { _element?: unknown } | null)?._element;
+          if (!image || !dentro) {
+            pronto?.(null);
+            return;
+          }
           const workspace = getWorkspace();
 
           image.scaleToWidth(workspace?.width || 0);
           image.scaleToHeight(workspace?.height || 0);
 
           addToCanvas(image);
+          // Dopo `addToCanvas`, così chi ascolta trova l'oggetto già sul foglio
+          // e già attivo: il confronto della voce 114 ha bisogno di misurarlo.
+          pronto?.(image);
         },
         {
           crossOrigin: "anonymous",

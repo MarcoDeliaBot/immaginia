@@ -19,6 +19,7 @@ import {
   erroreElaborazione,
   fineElaborazione,
 } from "@/features/editor/utils/editor-elaborazione";
+import { conConfronto } from "@/features/editor/utils/editor-confronto";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { SliderField } from "@/features/editor/components/slider-field";
@@ -144,6 +145,12 @@ export const MagicEraserSidebar = ({
   const onErase = async () => {
     const obj: any = selectedObject;
     if (!obj || !hasMask || working || !canvasRef.current) return;
+    // ⚠️ La maschera si prende ADESSO in una costante. Il controllo qui sopra
+    // restringe `canvasRef.current`, ma quel restringimento non attraversa la
+    // funzione asincrona qui sotto — dentro, per TypeScript, torna a poter
+    // essere `null`. Catturarla è anche più giusto nei fatti: il riquadro può
+    // essere smontato mentre l'operazione gira.
+    const maschera = canvasRef.current;
     // ── I TRE STATI SULL'IMMAGINE (7/8, voce 55) ──
     // ⚠️ `avviaElaborazione` torna `false` se un'altra e' gia' in corso: e' la
     // difesa vera contro il doppio clic (confine 4 di Marco), perche' questo
@@ -153,28 +160,33 @@ export const MagicEraserSidebar = ({
     if (!avviaElaborazione(tela, obj, "elab.gomma")) return;
     setWorking(true);
     setNotice(null);
+    // Il «prima» della gomma (voce 114): è l'operazione in cui il confronto
+    // serve a verificare, non ad ammirare — si guarda se al posto dell'intruso
+    // è rimasta una macchia, e lo si vede solo scoprendo cosa c'era.
     try {
-      const { inpaintMasked } = await import("@/lib/inpaint");
-      const el = obj._originalElement || obj._element;
-      // respiro al browser: prima disegna lo stato "working", poi calcola
-      await new Promise((r) => setTimeout(r, 30));
-      const out = inpaintMasked(el, canvasRef.current);
-      await new Promise<void>((resolve, reject) => {
-        try {
-          obj.setSrc(
-            out,
-            () => resolve(),
-            { crossOrigin: "anonymous" },
-          );
-        } catch (e) {
-          reject(e);
-        }
+      await conConfronto(tela, obj, "confronto.op.gomma", async () => {
+        const { inpaintMasked } = await import("@/lib/inpaint");
+        const el = obj._originalElement || obj._element;
+        // respiro al browser: prima disegna lo stato "working", poi calcola
+        await new Promise((r) => setTimeout(r, 30));
+        const out = inpaintMasked(el, maschera);
+        await new Promise<void>((resolve, reject) => {
+          try {
+            obj.setSrc(
+              out,
+              () => resolve(),
+              { crossOrigin: "anonymous" },
+            );
+          } catch (e) {
+            reject(e);
+          }
+        });
+        obj.setCoords();
+        editor?.canvas.requestRenderAll();
+        editor?.canvas.fire("object:modified", { target: obj });
+        clearMask();
+        fineElaborazione(tela);
       });
-      obj.setCoords();
-      editor?.canvas.requestRenderAll();
-      editor?.canvas.fire("object:modified", { target: obj });
-      clearMask();
-      fineElaborazione(tela);
     } catch {
       setNotice("error");
       // Il messaggio resta SULL'IMMAGINE con «Riprova», invece di un avviso in

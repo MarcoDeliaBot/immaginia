@@ -42,6 +42,7 @@ import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 import { CommandPaletteHost } from "@/features/editor/components/command-palette-host";
 import { useI18n } from "@/lib/i18n";
 import { StatoElaborazione } from "@/features/editor/components/stato-elaborazione";
+import { ConfrontoPrimaDopo } from "@/features/editor/components/confronto-prima-dopo";
 import { enEditor } from "@/lib/i18n/en-editor";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -738,6 +739,12 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
                 lo stesso ancoraggio della barra flottante. Fuori da questo
                 contenitore le coordinate non tornerebbero. */}
             <StatoElaborazione canvas={editor?.canvas} />
+            {/* ── IL CONFRONTO PRIMA/DOPO (voce 114) ──
+                Accanto allo stato di elaborazione, e per la stessa ragione:
+                si posiziona sulla trasformazione dell'oggetto a schermo, e
+                fuori da questo contenitore le coordinate non tornerebbero.
+                È l'operazione appena finita che lo accende, non un pannello. */}
+            <ConfrontoPrimaDopo canvas={editor?.canvas} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
             {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +
