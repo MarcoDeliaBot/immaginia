@@ -8,6 +8,7 @@ import {
   giraConfronto,
   leggiConfronto,
   POSIZIONE_INIZIALE,
+  sottoscriviConfronto,
   spostaConfronto,
 } from "../src/features/editor/utils/editor-confronto";
 
@@ -246,5 +247,137 @@ test("senza canvas o senza oggetto l'operazione gira lo stesso", async () => {
     eseguita = true;
   });
   assert.equal(eseguita, true, "l'operazione non è stata eseguita");
+  assert.equal(vivi.size, 0);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LE DUE PROMESSE CHE NESSUNO ESEGUIVA (audit del 15/8)
+//
+// Le prove qui sopra coprono l'imbuto quando l'istantanea si prende. Restavano
+// scoperte due affermazioni che questo modulo fa su se stesso in testa al file,
+// e che nessuna riga eseguiva:
+//
+//  1. «un'operazione che fallisce PER COLPA del confronto sarebbe un guasto
+//     vero» — provata finora soltanto per la strada `canvas`/`oggetto` assenti,
+//     che esce da `preparaConfronto` PRIMA di arrivare alla cattura. Il caso
+//     vero e' l'altro: canvas e oggetto ci sono, e la cattura non riesce lo
+//     stesso — immagine di altra origine (la tela «sporca» di
+//     `smoke-thumbs-tainted`), memoria esaurita, canvas troppo grande.
+//  2. «chiudere revoca» era misurato sul conto dei `blob:`, ma NON sul fatto
+//     che qualcuno venga avvisato. Il componente non rilegge lo stato da solo:
+//     si sveglia solo per la sottoscrizione. Se `chiudiConfronto` smettesse di
+//     avvisare, il conto dei blob resterebbe verde e la tenda resterebbe
+//     disegnata sullo schermo, appesa a un `blob:` gia' revocato — cioe' un
+//     rettangolo rotto sopra la foto, senza nessun errore.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Come `montaAmbiente`, ma la cattura non riesce: `toBlob` non produce niente. */
+const montaAmbienteSenzaCattura = () => {
+  montaAmbiente();
+  (globalThis as { document?: unknown }).document = {
+    createElement: () => ({
+      width: 0,
+      height: 0,
+      getContext: () => ({ drawImage: () => {} }),
+      // È la forma vera del rifiuto su tela «sporca»: `toBlob` richiama con
+      // `null` invece di sollevare. Se sollevasse, il `catch` di
+      // `catturaIstantanea` lo prenderebbe comunque — questa è la strada che
+      // NON passa da nessun `catch`, ed è quella che vale la pena esercitare.
+      toBlob: (cb: (b: unknown) => void) => cb(null),
+    }),
+  };
+};
+
+test("se l'istantanea non si puo' prendere, l'operazione avviene lo stesso", async () => {
+  // ⚠️ È il confine di questa voce: il confronto è un di più. Su un'immagine di
+  // altra origine la tela è «sporca» e i pixel non si leggono — ma «Rimuovi
+  // sfondo» deve rimuovere lo sfondo comunque. Un'operazione che si rifiuta di
+  // partire perché non si è potuta fare una miniatura sarebbe un guasto vero.
+  montaAmbienteSenzaCattura();
+  const obj = creaOggetto();
+  const tela = creaCanvas([obj]);
+
+  let eseguita = false;
+  const esito = await conConfronto(
+    comeTela(tela),
+    comeOggetto(obj),
+    "confronto.op.sfondo",
+    async () => {
+      eseguita = true;
+    },
+  );
+
+  assert.equal(eseguita, true, "l'operazione non è avvenuta: il confronto l'ha impedita");
+  assert.equal(
+    leggiConfronto(comeTela(tela)),
+    null,
+    "senza «prima» non si accende una tenda che non può confrontare niente",
+  );
+  assert.equal(esito, null, "e il chiamante lo sa: non c'è nessun bersaglio da mostrare");
+  assert.equal(vivi.size, 0, `nessun blob doveva nascere: ${[...vivi].join(", ")}`);
+});
+
+test("una cattura fallita non lascia in piedi il confronto precedente", async () => {
+  // Due operazioni di fila, la seconda su una tela «sporca»: la tenda vecchia
+  // descrive un'operazione che non è più l'ultima, e mostrarla sarebbe una
+  // bugia — l'utente la leggerebbe come il risultato di quello che ha appena
+  // fatto.
+  montaAmbiente();
+  const obj = creaOggetto();
+  const tela = creaCanvas([obj]);
+  await conConfronto(comeTela(tela), comeOggetto(obj), "confronto.op.gomma", async () => {});
+  assert.equal(leggiConfronto(comeTela(tela))?.operazione, "confronto.op.gomma");
+
+  // La cattura smette di funzionare, il resto dell'ambiente resta quello di prima.
+  (globalThis as { document?: unknown }).document = {
+    createElement: () => ({
+      width: 0,
+      height: 0,
+      getContext: () => ({ drawImage: () => {} }),
+      toBlob: (cb: (b: unknown) => void) => cb(null),
+    }),
+  };
+
+  await conConfronto(comeTela(tela), comeOggetto(obj), "confronto.op.filtro", async () => {});
+  assert.equal(
+    leggiConfronto(comeTela(tela)),
+    null,
+    "è rimasta appesa la tenda della gomma sopra il risultato del filtro",
+  );
+  assert.equal(vivi.size, 0, `l'istantanea della prima operazione non è stata revocata`);
+});
+
+test("chi si è iscritto viene avvisato alla chiusura, e non più dopo essersi staccato", async () => {
+  // ⚠️ Il componente non rilegge lo stato per conto suo: `useSyncExternalStore`
+  // lo risveglia SOLO su avviso. Un `chiudiConfronto` che revoca senza avvisare
+  // lascerebbe il conto dei `blob:` a zero — verde — e la tenda disegnata sullo
+  // schermo sopra un indirizzo appena revocato.
+  montaAmbiente();
+  const obj = creaOggetto();
+  const tela = creaCanvas([obj]);
+
+  let avvisi = 0;
+  const stacca = sottoscriviConfronto(comeTela(tela), () => {
+    avvisi += 1;
+  });
+
+  await conConfronto(comeTela(tela), comeOggetto(obj), "confronto.op.filtro", async () => {});
+  const dopoAccensione = avvisi;
+  assert.ok(dopoAccensione > 0, "accendere il confronto non ha avvisato nessuno");
+
+  chiudiConfronto(comeTela(tela));
+  assert.ok(
+    avvisi > dopoAccensione,
+    "chiudere non ha avvisato: la tenda resterebbe sullo schermo su un blob revocato",
+  );
+
+  // Staccato, non deve arrivare più niente: è l'altra metà: un ascoltatore che
+  // sopravvive allo smontaggio fa lavorare React su un componente morto.
+  const dopoChiusura = avvisi;
+  stacca();
+  await conConfronto(comeTela(tela), comeOggetto(obj), "confronto.op.gomma", async () => {});
+  assert.equal(avvisi, dopoChiusura, "un ascoltatore staccato viene ancora avvisato");
+
+  chiudiConfronto(comeTela(tela));
   assert.equal(vivi.size, 0);
 });
