@@ -219,7 +219,14 @@ export function PlannerThemeTransferPanel({
         >
           {copy.exportAll}
         </button>
-        <label className={cx(BTN, "inline-flex cursor-pointer items-center border border-border bg-background")}>
+        {/* ⚠️ L'ANELLO DEL FUOCO VA DISEGNATO QUI, non sull'input.
+            L'input e' `sr-only`: alto un pixel e ritagliato via, quindi
+            l'anello che il browser gli mette addosso non lo vede nessuno e chi
+            naviga con Tab non sa dove si trova. Il `focus-visible:` che arriva
+            da `BTN` su questa etichetta non serve a niente — un'etichetta il
+            fuoco non lo prende mai — quindi si guarda DENTRO, e si mostra lo
+            stesso anello degli altri comandi del pannello. */}
+        <label className={cx(BTN, "inline-flex cursor-pointer items-center border border-border bg-background has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2")}>
           {copy.importFile}
           <input
             ref={fileRef}
