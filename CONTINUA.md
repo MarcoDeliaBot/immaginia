@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **14 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **15 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,69 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 15 agosto 2026 — la voce 108 verificata sulla build vera, in locale su main
+
+Il confine dichiarato il 14/8 è caduto. La corsa che mancava — **su una build
+di produzione, non su `next dev`** — è stata fatta, e su `main` corrente
+`1cd575c10cdef1e679283c0a96b9c27b8300725a`: cioè sul codice che contiene la
+voce 108 **più** il lavoro arrivato dopo, voce 105 compresa, che tocca gli
+stessi file. Non è la riverifica di un ramo sorgente: è la build vera di `main` `1cd575c10cdef1e679283c0a96b9c27b8300725a`, che è la **base** di questo lotto di pubblicazione `publish-20260815-batch6`. ⚠️ **Il lotto impila sopra questa base gli item #138, #43, #41 e #126**: la corsa `121/121` e i numeri di questo blocco valgono per la **base** (voci 108 e 105, sui file condivisi), **non** per lo stack del lotto, che ha i propri cancelli registrati a parte.
+
+**Su che cosa.** Albero di lavoro nuovo `108-verifica-main-1cd575` sul commit
+esatto di `main`, con contenuto **identico** all'albero: `git status` vuoto e
+`git diff HEAD` vuoto, 2.067 file tracciati e 2.067 nell'albero. L'oggetto
+corrotto nel pack condiviso — `b153cace34891c3dbdd4628b1fefdaf8b224500c`,
+cioè `public/ort/ort-wasm-simd-threaded.wasm` — blocca ancora il checkout, e
+lo si è aggirato con checkout sparso più copia locale **verificata per
+impronta**: `git hash-object` sui due file di `public/ort` restituisce
+esattamente gli SHA che l'albero dichiara. ⛔ Il pack condiviso **non** è stato
+riparato: il difetto è ancora lì.
+
+**`next build` non va più in segmentation fault.** Uscita 0, 2m22s. Il
+`node_modules` di questo albero è una copia hard-link di quello canonico e ha
+**zero** collegamenti rotti e **zero** collegamenti uscenti verso altri alberi
+di lavoro: il layout ibrido npm/pnpm che il 14/8 faceva morire il build, qui
+non c'è più. È una misura su QUESTA macchina e su QUESTO `node_modules`, non
+una promessa sulla CI.
+
+**La prova.** `e2e/smoke-uscita-editor.mjs` contro `next start` su
+`http://localhost:3108`, build di produzione, autenticazione locale fittizia:
+**121 PASS, 0 FAIL, uscita 0**, in **una sola corsa**, 2m51s. Lanciata
+**direttamente**, non da `e2e/run.mjs`: i ritentativi non sono stati messi a
+zero, su quel percorso non esistono — `E2E_RETRIES` lo legge soltanto il
+runner, e il runner non è stato usato. Un browser solo, chiuso dalla suite;
+nessun processo residuo, porta liberata.
+
+⚠️ **121 e non 119: il numero non si eredita a memoria.** I 119 del worktree
+sorgente e i 118+1 dell'integrazione contavano una prova che in demo pretendeva
+la copia di soccorso; la voce 105 l'ha sostituita con la registrazione,
+togliendo un controllo e aggiungendone tre. Contati sul sorgente di `main`
+prima della corsa: 115 chiamate a `check()`, tre delle quali dentro cicli da
+tre elementi — 121 attesi, 121 prodotti, nessuna etichetta ripetuta.
+
+⚠️ **E il rosso dell'integrazione era davvero della sonda.** Verificato sul
+codice, non sulla memoria: fra `f3a43b16` e `a3a714d8` cambia **soltanto**
+`e2e/smoke-uscita-editor.mjs`, nessuna riga di runtime, e la correzione è
+esattamente quella dichiarata — l'invariante «una sola PATCH e nessun rientro
+nell'editor» al posto di «destinazione ferma», che in un ambiente senza
+sessione pretendeva che la catena legittima `/dashboard` → `/sign-in` non
+avvenisse.
+
+**Cancelli leggeri, tutti verdi prima della corsa in browser:** `tsc --noEmit`
+0 errori; `tests/uscita-sicura.test.ts` 28/28; l'intera batteria unitaria
+3.398/3.398 con **zero** saltate; `eslint --max-warnings=0` sui sette file
+della voce, 0 problemi; `node --check` su tutte e 193 le prove e2e; audit
+runtime 4/4; orfani e2e 5/5; gruppi delle suite 6/6; ambiente 7/7; i18n 0
+difetti e 0 sonde rotte; registro i18n 13/13; prove tradotte 3/3; coerenza
+roadmap 836/836; resilienza 77.
+
+⛔ **Che cosa questo NON dice.** Nessun push, nessun deploy, nessuna verifica in
+produzione, nessun indirizzo pubblico interrogato: **Vercel non è stato usato.**
+La voce resta chiusa come già era, con in più la prova che il 14/8 mancava.
+Nessuna riga di prodotto e nessuna riga di prova sono state toccate — non è
+stato trovato nessun difetto da correggere. Questo blocco è **soltanto
+documentale**, e il commit che lo porta è **locale**, sul ramo di integrazione `publish-20260815-batch6` — non spinto, non in produzione.
 
 ## 14 agosto 2026 — riconciliazione ROADMAP Windows/Linux e nuova voce 137
 
@@ -182,7 +245,8 @@ l'indirizzo della pagina.
 `next dev` in una copia isolata, **non su una build di produzione**. Il
 `node_modules` condiviso è in layout ibrido npm/pnpm e `next build` va in
 segmentation fault: finché non è riparato, la verifica sulla build vera resta
-da fare.
+da fare. ✅ **Superato il 15/8** — vedi il blocco del 15 agosto in cima:
+`next build` è arrivato a termine e la corsa sulla build vera è stata fatta.
 
 Commit sorgente: `f3a43b16fd77661757127a44bedc044e907647a4` (ramo
 `claude/108-uscita`, base `9503c276`), trasferito qui in integrazione
@@ -204,7 +268,9 @@ l'invariante giusto è «una sola PATCH e nessun rientro nell'editor», non
 «destinazione ferma». Corretto **solo nel test**, nessuna riga di runtime.
 Non è stata fatta una terza corsa, per il limite di corse fissato in revisione:
 il `119/119` citato qui sopra resta quello del **worktree sorgente**, e
-l'integrazione **non ha ancora un verde E2E proprio**.
+l'integrazione **non ha ancora un verde E2E proprio**. ✅ **Superato il 15/8**:
+il verde proprio ce l'ha adesso `main` corrente — 121/121 sulla build di
+produzione, in locale.
 
 ## 13 agosto 2026 (quinto blocco) — PhotoBook entra con audit e regola estetica
 
