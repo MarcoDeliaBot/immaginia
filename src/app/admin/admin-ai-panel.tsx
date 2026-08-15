@@ -67,6 +67,8 @@ const MOTIVI: Record<string, string> = {
   "spazio-sospeso": "Scritture sospese o tetto di operazioni raggiunto",
   "spazio-non-risponde": "Il contatore dello spazio non ha risposto",
   registro: "L'oggetto è stato scritto ma la riga no: oggetto ritirato",
+  "stato-non-verificabile":
+    "Il registro dei piani non ha risposto: conservazione non tentata",
   imprevisto: "Imprevisto (guarda i registri del server)",
 };
 

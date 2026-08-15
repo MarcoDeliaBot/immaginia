@@ -293,3 +293,51 @@ export const pianoPerLeQuote = async (
   email?: string | null,
   adesso: number = Date.now(),
 ): Promise<Piano> => pianoPagante(await pianoDi(userId, email, adesso));
+
+/**
+ * Il piano, oppure l'ammissione di non averlo potuto leggere (voce 131, 15/8).
+ *
+ * ── PERCHÉ NON BASTA `pianoPerLeQuote` ──
+ * Quella funzione risponde sempre con un piano, e quando il registro è giù
+ * quel piano è `"gratis"`: è il ripiego prudente di `pianoDi`, giusto per lo
+ * SPAZIO — nel dubbio non si regalano gigabyte — e scritto lì accanto.
+ *
+ * Ma «gratis» ha due significati che a quel punto diventano indistinguibili:
+ * «questa persona non ha comprato la conservazione» e «non lo so». Chi deve
+ * decidere se **avvisare** ha bisogno di saperlo, perché una sola delle due si
+ * può riprovare, e dire la prima a un abbonato mentre vale la seconda vuol dire
+ * raccontargli una cosa falsa sul suo abbonamento.
+ *
+ * È la regola che sta già scritta sopra `PianoNonDisponibileError`: «un
+ * database non leggibile non equivale mai a Gratis». Qui viene onorata.
+ *
+ * ⚠️ **Non sostituisce `pianoPerLeQuote`**, e non è pigrizia: per lo spazio e
+ * per la potatura il ripiego prudente resta la risposta giusta, e cambiarlo per
+ * tutti sarebbe una decisione su funzioni che questa voce non guarda.
+ *
+ * ⚠️ E si intercetta **solo** `PianoNonDisponibileError`: mangiare qualunque
+ * eccezione vorrebbe dire chiamare «non lo so» anche un difetto nostro, e non
+ * accorgersene mai più.
+ */
+export type StatoPiano =
+  | { readonly stato: "noto"; readonly piano: Piano }
+  | { readonly stato: "ignoto" };
+
+export const pianoPerLeQuoteConStato = async (
+  userId: string,
+  email?: string | null,
+  adesso: number = Date.now(),
+  /** Iniettabile per le prove; in produzione è il lettore che solleva. */
+  leggi: (
+    userId: string,
+    email: string | null | undefined,
+    adesso: number,
+  ) => Promise<PianoRisolto> = pianoDiAffidabile,
+): Promise<StatoPiano> => {
+  try {
+    return { stato: "noto", piano: pianoPagante(await leggi(userId, email, adesso)) };
+  } catch (errore) {
+    if (errore instanceof PianoNonDisponibileError) return { stato: "ignoto" };
+    throw errore;
+  }
+};

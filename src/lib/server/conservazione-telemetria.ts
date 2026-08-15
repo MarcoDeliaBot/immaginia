@@ -22,7 +22,7 @@
 // Resta l'identificativo della persona, che sta nella **colonna** di ogni
 // evento di prodotto e non è un dato in più aggiunto da qui: senza, la domanda
 // «è una persona sola o sono tutti?» non ha risposta, ed è la prima che si fa
-// chi guarda. E resta il **motivo**, che è una categoria di sei parole, non un
+// chi guarda. E resta il **motivo**, che è una categoria di sette parole, non un
 // messaggio.
 //
 // ── LA TELEMETRIA NON PUÒ ROMPERE NIENTE ──

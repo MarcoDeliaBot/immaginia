@@ -46,6 +46,21 @@ export type MotivoConservazione =
   | "spazio-non-risponde"
   /** L'oggetto c'era, la riga no: l'oggetto è stato ritirato per non lasciarlo orfano. */
   | "registro"
+  /**
+   * Non si è potuto sapere se a questa persona la conservazione spetti (15/8).
+   *
+   * ⚠️ Non è «non prevista», ed è la distinzione che questa voce esiste per
+   * fare: lì il piano lo conosciamo e non la comprende, qui il registro dei
+   * piani non ha risposto e non sappiamo niente. Il primo è muto perché non
+   * c'è niente da dire; questo si dice e si riprova, perché fra dieci secondi
+   * la risposta può essere diversa.
+   *
+   * ⚠️ E non nomina nessun piano: è la stessa parola per chi paga e per chi
+   * no, perché una parola diversa direbbe a chi guarda qualcosa del suo
+   * abbonamento che in questo momento non abbiamo il diritto di affermare —
+   * non sapendolo.
+   */
+  | "stato-non-verificabile"
   /** Qualunque altra cosa. Si registra lo stesso, perché sparire è peggio. */
   | "imprevisto";
 

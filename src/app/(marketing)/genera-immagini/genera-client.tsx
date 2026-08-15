@@ -97,6 +97,12 @@ import {
   confrontaProporzioni,
   spiegaProporzioneSbagliata,
 } from "@/lib/proporzioni-immagine";
+import {
+  creaGestoreRiprove,
+  creaScattoRiprove,
+  type GestoreRiprove,
+  type ScattoRiprove,
+} from "@/lib/riprova-tenuta-client";
 import { cn } from "@/lib/utils";
 
 /**
@@ -385,67 +391,92 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   // qui non si vede: due riprove non producono due immagini, non consumano una
   // seconda operazione e non aggiungono una seconda riga.
   //
-  // ⚠️ IL CONTATORE DEI TENTATIVI SERVE ALLE RISPOSTE TARDIVE. Una riprova può
-  // metterci trenta secondi: se nel frattempo ne parte un'altra sulla stessa
-  // immagine, la risposta della prima arriva **dopo** e racconterebbe un
-  // presente che non c'è più — un «non è riuscita» che cancella dallo schermo
-  // un «riuscita» già vero. Ogni tentativo si porta il suo numero, e quando
-  // torna si guarda se è ancora il tentativo corrente: se non lo è, si butta.
-  const tentativi = useRef(new Map<string, number>());
-  // ⚠️ E IL DOPPIO CLIC SI FERMA QUI, NON CON `disabled` (13/8).
-  // Il pulsante diventa `disabled` al render **successivo**: due pressioni
-  // dentro lo stesso fotogramma leggono lo stesso `image`, vedono tutte e due
-  // «da riprovare» e partono tutte e due. `disabled` è la cintura che si vede;
-  // questo insieme è quella che regge, perché si aggiorna nell'istante del clic.
-  const inVolo = useRef(new Set<string>());
+  // ⚠️ IL MECCANISMO STA IN `lib/riprova-tenuta-client.ts`, NON QUI (15/8).
+  // Era scritto due volte — la stessa riprova vive anche nella barra
+  // dell'editor — e il commento che stava proprio qui avvertiva già che due
+  // copie divergono al primo difetto corretto in una sola. L'annullamento era
+  // quel difetto: il contatore dei tentativi scartava sì la risposta tardiva,
+  // ma la richiesta precedente **restava in volo** — un data URL da megabyte
+  // che continua a salire — e su una pagina lasciata non la fermava nessuno.
+  // Adesso la sostituzione e l'uscita chiudono la connessione, il tentativo
+  // superato non può più riscrivere lo schermo, e un annullamento nostro non si
+  // traveste da guasto sotto gli occhi di chi guarda.
+  //
+  // ⚠️ E IL DOPPIO CLIC SI FERMA ANCORA QUI, NON CON `disabled` (13/8, tenuto
+  // il 15/8). Il pulsante diventa `disabled` al render **successivo**: due
+  // pressioni dentro lo stesso fotogramma leggono lo stesso `image`, vedono
+  // tutte e due «da riprovare» e partirebbero tutte e due. L'annullamento non
+  // basta a fermarle — chiude una richiesta che è già partita, e il server ne
+  // ha comunque viste due. La guardia sincrona vive adesso in
+  // `creaScattoRiprove`, insieme al resto, invece che riscritta qui.
+  const caricaTenuteRef = useRef(caricaTenute);
+  useEffect(() => {
+    caricaTenuteRef.current = caricaTenute;
+  }, [caricaTenute]);
 
-  const riprovaSalvataggio = useCallback(
-    async (image: Generated) => {
-      if (image.tenuta.fase !== "da-riprovare") return;
-      if (inVolo.current.has(image.id)) return;
-      inVolo.current.add(image.id);
-      const ricevuta = image.tenuta.ricevuta;
-      const numero = (tentativi.current.get(image.id) ?? 0) + 1;
-      tentativi.current.set(image.id, numero);
-      const attuale = () => tentativi.current.get(image.id) === numero;
-      const aggiorna = (fase: StatoTenuta) =>
-        setImages((current) =>
-          current.map((x) => (x.id === image.id ? { ...x, tenuta: fase } : x)),
-        );
-
-      aggiorna({ fase: "in-corso", ricevuta });
-      try {
-        const response = await fetch("/api/ai/immagini/riprova", {
+  // ⚠️ IL GESTORE NASCE E MUORE COL MONTAGGIO, non al primo render. In
+  // sviluppo React monta, smonta e rimonta apposta (`reactStrictMode`, acceso
+  // per impostazione predefinita): un gestore creato una volta sola sarebbe
+  // quello **già smontato** dal primo ciclo, e la riprova smetterebbe di
+  // partire senza che nessun errore lo dica. Crearlo qui lo lega al ciclo di
+  // vita vero, che è anche l'unico posto da cui si può chiudere davvero.
+  const gestore = useRef<GestoreRiprove | null>(null);
+  /** Il cancello del doppio clic: nasce da QUEL gestore, e muore con lui. */
+  const scatto = useRef<ScattoRiprove | null>(null);
+  useEffect(() => {
+    const attuale = creaGestoreRiprove({
+      invia: (richiesta, signal) =>
+        fetch("/api/ai/immagini/riprova", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ricevuta, data: image.url, prompt: image.prompt }),
-        });
-        const body = (await response.json().catch(() => ({}))) as { ok?: boolean };
-        if (!attuale()) return;
-        if (response.ok && body.ok) {
-          aggiorna({ fase: "recuperata" });
-          // L'elenco si rilegge dal SERVER: è lui a sapere che cosa ha davvero,
-          // e la striscia qui sotto deve dire quello, non quello che il browser
-          // crede di aver mandato.
-          void caricaTenute();
-          return;
-        }
-        // Non è riuscita neanche stavolta: si torna a offrire la riprova. Una
-        // riprova che sparisce dopo il primo no lascia la persona senza niente
-        // da fare proprio nel momento in cui le serve.
-        aggiorna({ fase: "da-riprovare", ricevuta });
-      } catch {
-        if (!attuale()) return;
-        aggiorna({ fase: "da-riprovare", ricevuta });
-      } finally {
-        // Anche se la risposta era tardiva: il volo di QUESTO tentativo è
-        // finito, e un insieme che non si svuota bloccherebbe ogni riprova
-        // successiva su quell'immagine.
-        inVolo.current.delete(image.id);
-      }
-    },
-    [caricaTenute],
-  );
+          body: JSON.stringify(richiesta),
+          // ⚠️ È QUESTA RIGA. Senza, `abort()` chiuderebbe soltanto una
+          // promessa nostra e la richiesta continuerebbe a viaggiare lo stesso.
+          signal,
+        }).then(async (response) => ({
+          ok: response.ok,
+          corpo: (await response.json().catch(() => ({}))) as { ok?: boolean },
+        })),
+      aggiorna: (id, fase) =>
+        setImages((current) =>
+          current.map((x) => {
+            if (x.id !== id) return x;
+            if (fase === "recuperata") return { ...x, tenuta: { fase: "recuperata" } };
+            // Le altre due fasi hanno bisogno della ricevuta: se quell'immagine
+            // non ne ha più una, non c'è niente da aggiornare.
+            const ricevuta =
+              x.tenuta.fase === "da-riprovare" || x.tenuta.fase === "in-corso"
+                ? x.tenuta.ricevuta
+                : null;
+            return ricevuta ? { ...x, tenuta: { fase, ricevuta } } : x;
+          }),
+        ),
+      // L'elenco si rilegge dal SERVER: è lui a sapere che cosa ha davvero, e
+      // la striscia qui sotto deve dire quello, non quello che il browser crede
+      // di aver mandato.
+      suRecupero: () => void caricaTenuteRef.current(),
+    });
+    gestore.current = attuale;
+    scatto.current = creaScattoRiprove(attuale);
+    // ⚠️ L'USCITA DI SCENA. Senza, la richiesta sopravvive alla pagina che
+    // l'ha chiesta e la sua risposta cerca uno stato che non c'è più.
+    return () => {
+      gestore.current?.smonta();
+      gestore.current = null;
+      scatto.current = null;
+    };
+  }, []);
+
+  const riprovaSalvataggio = useCallback((image: Generated) => {
+    if (image.tenuta.fase !== "da-riprovare") return;
+    // ⚠️ `premi` e non `riprova`: il cancello si chiude adesso, nell'istante
+    // del clic, e la seconda pressione dello stesso fotogramma non manda niente.
+    scatto.current?.premi(image.id, {
+      ricevuta: image.tenuta.ricevuta,
+      data: image.url,
+      prompt: image.prompt,
+    });
+  }, []);
 
   const generate = async () => {
     setBusy(true);

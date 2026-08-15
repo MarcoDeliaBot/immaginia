@@ -802,8 +802,8 @@ try {
   //
   // ⚠️ E QUELLO CHE QUESTA PROVA **NON** DICE, detto invece che lasciato
   // intendere: non distingue quale delle due cinture ha retto. Se React ha già
-  // ridisegnato, ferma `disabled`; se non ha fatto in tempo, ferma l'insieme
-  // `inVolo`. Quello che si misura è la proprietà che conta per chi usa il
+  // ridisegnato, ferma `disabled`; se non ha fatto in tempo, ferma il cancello
+  // di `creaScattoRiprove`. Quello che si misura è la proprietà che conta per chi usa il
   // prodotto — due pressioni, una sola scrittura — non quale riga l'ha
   // ottenuta.
   await bottone.dblclick();

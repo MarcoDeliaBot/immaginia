@@ -34,6 +34,13 @@ import {
 import { buildDeck, fontForStyle, sanitizeDeck } from "@/features/editor/utils/deck";
 import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
+import {
+  applicaSeStessaTenuta,
+  creaGestoreRiprove,
+  creaScattoRiprove,
+  type GestoreRiprove,
+  type ScattoRiprove,
+} from "@/lib/riprova-tenuta-client";
 import { useBrandKit } from "@/features/brand/api/use-brand-kit";
 import {
   brandDeckApplicabile,
@@ -298,47 +305,94 @@ export const AiSidebar = ({
     data: string;
     prompt: string;
   } | null>(null);
-  /** Vedi `genera-client.tsx`: una risposta tardiva non deve riscrivere il presente. */
-  const tentativoTenuta = useRef(0);
   /**
-   * ⚠️ E il doppio clic si ferma qui, non con `disabled`: il pulsante diventa
-   * inerte al render **successivo**, mentre due pressioni dentro lo stesso
-   * fotogramma leggono lo stesso stato e partono tutte e due.
+   * ⚠️ IL MECCANISMO È CONDIVISO CON `/genera-immagini` (15/8).
+   *
+   * Qui c'era la seconda copia della stessa riprova, e il commento accanto
+   * all'altra avvertiva già che due copie divergono al primo difetto corretto
+   * in una sola: l'annullamento era quel difetto. Il contatore dei tentativi
+   * scartava la risposta tardiva, ma la richiesta precedente restava in volo, e
+   * chiudendo l'editor non la fermava nessuno — la risposta tornava a cercare
+   * uno stato smontato. Adesso la logica sta in `lib/riprova-tenuta-client.ts`,
+   * dove si può provare senza browser, e qui resta solo il cablaggio.
+   *
+   * ⚠️ E il doppio clic si ferma ancora prima di `disabled`, che diventa
+   * effettivo solo al render successivo. L'annullamento non basterebbe: chiude
+   * una richiesta **già partita**, e il server ne ha comunque viste due. La
+   * guardia sincrona vive in `creaScattoRiprove`, dentro il modulo condiviso.
    */
-  const tenutaInVolo = useRef(false);
-
-  const riprovaTenuta = async () => {
-    if (!tenuta || tenuta.fase === "in-corso") return;
-    if (tenutaInVolo.current) return;
-    tenutaInVolo.current = true;
-    const numero = (tentativoTenuta.current += 1);
-    setTenuta({ ...tenuta, fase: "in-corso" });
-    try {
+  /**
+   * ⚠️ L'IDENTIFICATORE È LA RICEVUTA, NON UNA COSTANTE (giro correttivo 15/8).
+   *
+   * Qui c'era scritto `const TENUTA_SOLA = "tenuta"`, col ragionamento che
+   * l'immagine in ballo è sempre una sola. È vero che è una sola, e non è vero
+   * che è sempre la stessa: se ne genera un'altra mentre la riprova della
+   * precedente è ancora in volo, e sotto una chiave costante il ritorno della
+   * prima si prendeva lo stato della seconda — «salvata» detto di un'immagine
+   * che non lo era. La ricevuta è firmata dal server e vale per QUELLA
+   * conservazione: è l'unica cosa che non può dire di sì a un'immagine diversa.
+   */
+  // ⚠️ Nasce col montaggio e non al primo render: in sviluppo React monta,
+  // smonta e rimonta apposta, e un gestore creato una volta sola resterebbe
+  // quello già smontato dal primo ciclo — riprova morta, e in silenzio.
+  const gestoreTenuta = useRef<GestoreRiprove | null>(null);
+  /** Il cancello del doppio clic: nasce da QUEL gestore, e muore con lui. */
+  const scattoTenuta = useRef<ScattoRiprove | null>(null);
+  useEffect(() => {
+    const attuale = creaGestoreRiprove({
       // ⚠️ `fetch` grezzo e non il client tipizzato: questa rotta sta in catena
       // ma il corpo porta un data URL da megabyte, e passare di qui la tiene
       // accanto alla sua logica invece che dentro un hook che nessun altro usa.
-      const r = await fetch("/api/ai/immagini/riprova", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ricevuta: tenuta.ricevuta,
-          data: tenuta.data,
-          prompt: tenuta.prompt,
-        }),
-      });
-      const b = (await r.json().catch(() => ({}))) as { ok?: boolean };
-      if (tentativoTenuta.current !== numero) return;
-      setTenuta(
-        r.ok && b.ok
-          ? { ...tenuta, fase: "recuperata" }
-          : { ...tenuta, fase: "da-riprovare" },
-      );
-    } catch {
-      if (tentativoTenuta.current !== numero) return;
-      setTenuta({ ...tenuta, fase: "da-riprovare" });
-    } finally {
-      tenutaInVolo.current = false;
-    }
+      invia: (richiesta, signal) =>
+        fetch("/api/ai/immagini/riprova", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(richiesta),
+          // ⚠️ È QUESTA RIGA: senza, `abort()` chiuderebbe soltanto una
+          // promessa nostra e la richiesta continuerebbe a viaggiare.
+          signal,
+        }).then(async (r) => ({
+          ok: r.ok,
+          corpo: (await r.json().catch(() => ({}))) as { ok?: boolean },
+        })),
+      // ⚠️ SOLO se lo schermo mostra ancora QUELLA conservazione: il ritorno
+      // della riprova di un'immagine non deve poter parlare di un'altra.
+      aggiorna: (id, fase) => setTenuta((corrente) => applicaSeStessaTenuta(corrente, id, fase)),
+    });
+    gestoreTenuta.current = attuale;
+    scattoTenuta.current = creaScattoRiprove(attuale);
+    // Chiudere l'editor chiude anche la richiesta: senza, sopravvive alla
+    // pagina che l'ha chiesta.
+    return () => {
+      gestoreTenuta.current?.smonta();
+      gestoreTenuta.current = null;
+      scattoTenuta.current = null;
+    };
+  }, []);
+
+  /** La conservazione che lo schermo mostra adesso. Cambia a ogni immagine nuova. */
+  const ricevutaMostrata = tenuta?.ricevuta ?? null;
+  useEffect(() => {
+    // ⚠️ QUANDO L'IMMAGINE CAMBIA, IL TENTATIVO DI PRIMA ESCE DI SCENA.
+    // Scartare il suo ritorno non basterebbe da solo: quella richiesta
+    // continuerebbe a salire — un data URL da megabyte — per uno schermo che
+    // nessuno guarda più. `interrompi` chiude la connessione **e** revoca la
+    // proprietà del tentativo, così anche un ritorno che sfugge all'annullamento
+    // non trova più niente da scrivere.
+    return () => {
+      if (ricevutaMostrata) gestoreTenuta.current?.interrompi(ricevutaMostrata);
+    };
+  }, [ricevutaMostrata]);
+
+  const riprovaTenuta = () => {
+    if (!tenuta || tenuta.fase !== "da-riprovare") return;
+    // ⚠️ `premi` e non `riprova`: il cancello si chiude adesso, nell'istante
+    // del clic, e la seconda pressione dello stesso fotogramma non manda niente.
+    scattoTenuta.current?.premi(tenuta.ricevuta, {
+      ricevuta: tenuta.ricevuta,
+      data: tenuta.data,
+      prompt: tenuta.prompt,
+    });
   };
 
   // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──

@@ -34,7 +34,7 @@ import {
 } from "@/lib/conservazione-generata";
 import { TETTO_IMMAGINI_PRO, daPotare } from "@/lib/immagini-tenute";
 import { dimenticaFile, registraFile } from "@/lib/server/spazio";
-import { pianoPerLeQuote } from "@/lib/server/abbonamento";
+import { pianoPerLeQuoteConStato, type StatoPiano } from "@/lib/server/abbonamento";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage } from "@/lib/storage";
 import { scriviConTetto } from "@/lib/server/storage-guard";
@@ -138,12 +138,25 @@ const distruggi = async (chiave: string): Promise<void> => {
  * Pro secondo `pianoPerLeQuote`, dentro la quota del suo piano, con la potatura
  * al tetto. Cambia soltanto che cosa si RACCONTA di com'e' andata.
  *
- * ⚠️ **E il limite noto, detto invece di lasciato intendere**: quando il
- * database non risponde, `pianoPerLeQuote` risponde «gratis» per scelta sua
- * (`abbonamento.ts`: nel dubbio le quote si chiudono). Quindi in quel caso qui
- * si esce con «non prevista» e nessun avviso — anche per un abbonato. E' il
- * verso giusto: l'alternativa sarebbe mettere un cartello di guasto davanti a
- * chi non ha mai comprato la conservazione, cioe' la maggioranza.
+ * ⚠️ **E IL LIMITE CHE QUI C'ERA SCRITTO, ADESSO CHIUSO** (15/8). Fino a oggi
+ * questa riga diceva: quando il database non risponde, `pianoPerLeQuote`
+ * risponde «gratis» per scelta sua, quindi si esce con «non prevista» e nessun
+ * avviso — anche per un abbonato. Era vero, ed era il buco piu' grosso rimasto
+ * nella voce: proprio nel guasto che questa funzione esiste per raccontare, a
+ * chi paga si rispondeva col silenzio riservato a chi non ha comprato niente.
+ *
+ * Adesso il piano si chiede con `pianoPerLeQuoteConStato`, che ha un terzo
+ * esito — «non lo so» — e quel terzo esito esce come guasto vero, con la sua
+ * ricevuta e la sua riprova. La prudenza di `pianoDi` resta intatta dov'era
+ * giusta: per lo SPAZIO il ripiego continua a rispondere «gratis», e nessuna
+ * quota si apre per un database muto.
+ *
+ * ⚠️ E l'avviso non nomina nessun piano: e' la stessa frase per tutti. Il
+ * timore vecchio — «un cartello di guasto davanti a chi non ha mai comprato la
+ * conservazione» — non si avvera, perche' chi ha un piano leggibile e gratuito
+ * continua a passare per «non prevista», in silenzio. Il cartello lo vede solo
+ * chi si trova davanti un registro che non risponde, che e' una cosa vera per
+ * chiunque la incontri.
  */
 export const salvaImmagineGenerata = async (
   userId: string,
@@ -153,12 +166,22 @@ export const salvaImmagineGenerata = async (
   prompt: string,
   width: number,
   height: number,
+  /** Iniettabile per le prove: e' l'unica cosa che tocca il mondo prima del rifiuto. */
+  leggiPiano: (userId: string) => Promise<StatoPiano> = pianoPerLeQuoteConStato,
 ): Promise<EsitoConservazione> => {
   try {
     // Una lettura sola: la stessa risposta serve al permesso e alla quota, e
     // chiederla due volte era un viaggio in piu' su Neon per lo stesso dato.
-    const piano = await pianoPerLeQuote(userId);
-    if (piano === "gratis") return { stato: "non-prevista" };
+    const piano = await leggiPiano(userId);
+
+    // ⚠️ L'IGNOTO PRIMA DI TUTTO, e non e' un ordine qualunque: se si guardasse
+    // prima «e' gratis?» si ricadrebbe esattamente nel difetto di ieri, perche'
+    // il ripiego di un database muto ha proprio la forma di un piano gratuito.
+    // Qui non c'e' nessun piano da guardare: non lo sappiamo, e lo si dice.
+    if (piano.stato === "ignoto") {
+      return { stato: "fallita", motivo: "stato-non-verificabile" };
+    }
+    if (piano.piano === "gratis") return { stato: "non-prevista" };
 
     // ⚠️ Dal tetto (8/8): prima controllava il PIANO ma non lo SPAZIO, quindi
     // un utente pagante poteva generare oltre la propria quota.
@@ -168,7 +191,7 @@ export const salvaImmagineGenerata = async (
       userId,
       dati: Buffer.from(dati),
       contentType,
-      quotaUtente: spazioDelPiano(piano),
+      quotaUtente: spazioDelPiano(piano.piano),
     });
 
     try {
