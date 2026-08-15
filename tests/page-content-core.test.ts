@@ -45,6 +45,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  NON_SALVATO,
   REVISIONE_SUPERATA,
   creaStorePagine,
   type EsecutoreSql,
@@ -535,6 +536,143 @@ describe("STRUTTURALE: com'è scritta la richiesta di scrittura", () => {
       revisioneAttesa: "vecchia",
     });
     assert.equal(conflitto.invalidazioni(), 0, "invalidata senza aver scritto");
+  });
+
+  // ── ⚠️ L'INVALIDAZIONE CHE LANCIA NON DEVE NEGARE UNA SCRITTURA CONFERMATA ──
+  //
+  // Misurato il 15/8 contro un PostgreSQL 16 vero, con il trasporto vero: lo
+  // store di produzione ha inserito la riga — c'era, con il contenuto giusto —
+  // e ha restituito `NON_SALVATO`. La riga era gia' confermata; a lanciare era
+  // `revalidateTag`, che fuori da una richiesta Next dice «Invariant: static
+  // generation store missing».
+  //
+  // `invalida()` sta DENTRO il `try`, dopo la transazione. Quindi un guasto
+  // della cache — l'unica cosa che a quel punto puo' ancora andare storta —
+  // viene raccontato a chi pubblica come «il database non ha risposto». E' il
+  // contrario di quello che il commento sopra `invalida()` promette: si
+  // annuncia una scrittura solo quando e' confermata. Qui si NEGA una
+  // scrittura che e' confermata.
+  //
+  // Non e' teoria, ed e' peggio di un messaggio sbagliato: chi legge
+  // «non salvato» ripubblica, la revisione nel frattempo e' cambiata davvero,
+  // e al secondo tentativo si sente dire che «qualcun altro ha pubblicato».
+  // Nessuno ha pubblicato: era lui, la prima volta.
+  it("se l'invalidazione lancia, la scrittura confermata resta riuscita", async () => {
+    const query: string[] = [];
+    const store = creaStorePagine({
+      esegui: async () => ({ rows: [] }),
+      inTransazione: (fn) =>
+        fn(async (q) => {
+          query.push(testoSql(q));
+          // La INSERT e' la seconda istruzione e torna una riga: scritto.
+          return query.length === 2 ? { rows: [{ id: "nuova" }] } : { rows: [] };
+        }),
+      invalida: () => {
+        throw new Error("Invariant: static generation store missing in revalidateTag");
+      },
+    });
+
+    const esito = await store.salva({
+      page: "home",
+      content: contenuto,
+      authorId: null,
+      revisioneAttesa: null,
+    });
+
+    // La riga e' stata inserita: la INSERT ha risposto con un id.
+    assert.match(query[1] ?? "", /INSERT INTO "page_content"/);
+    assert.equal(
+      esito.ok,
+      true,
+      "una scrittura confermata dichiarata fallita perche' la cache non si e' invalidata",
+    );
+    assert.notEqual(
+      (esito as { error?: string }).error,
+      NON_SALVATO,
+      "manda a cercare un guasto del database che non c'e'",
+    );
+  });
+
+  // ── ⚠️ E NON DEVE NEMMENO SPARIRE ────────────────────────────────────────
+  //
+  // Salvare la scrittura tacendo il guasto scambia un difetto rumoroso con uno
+  // silenzioso, e il silenzioso e' peggio: l'invalidazione persa vuol dire che
+  // il sito pubblico continua a mostrare il testo di PRIMA finche' la cache non
+  // scade da sola. Chi ha pubblicato ha letto «Pubblicato», quindi non sta
+  // guardando; chi visita vede un contenuto vecchio e non ha modo di saperlo.
+  // Un `catch` vuoto qui e' esattamente il modo in cui un guasto operativo non
+  // arriva mai a nessuno.
+  //
+  // Quindi la regola e' doppia, e le due meta' non si sostituiscono a vicenda:
+  // la scrittura resta RIUSCITA **e** il guasto viene DETTO, una volta sola.
+  it("il guasto dell'invalidazione si segnala, una volta sola, senza far fallire la scrittura", async () => {
+    const segnalazioni: { messaggio: string; errore: unknown }[] = [];
+    const esploso = new Error("Invariant: static generation store missing in revalidateTag");
+    let query = 0;
+    const store = creaStorePagine({
+      esegui: async () => ({ rows: [] }),
+      inTransazione: (fn) =>
+        fn(async () => {
+          query += 1;
+          return query === 2 ? { rows: [{ id: "nuova" }] } : { rows: [] };
+        }),
+      invalida: () => {
+        throw esploso;
+      },
+      segnala: (messaggio, errore) => segnalazioni.push({ messaggio, errore }),
+    });
+
+    const esito = await store.salva({
+      page: "home",
+      content: contenuto,
+      authorId: null,
+      revisioneAttesa: null,
+    });
+
+    assert.equal(esito.ok, true, "la scrittura confermata deve restare riuscita");
+    assert.equal(
+      segnalazioni.length,
+      1,
+      `il guasto dell'invalidazione deve essere segnalato esattamente una volta (segnalazioni: ${segnalazioni.length})`,
+    );
+    assert.equal(
+      segnalazioni[0]?.errore,
+      esploso,
+      "e deve portarsi dietro l'errore vero, non solo una frase",
+    );
+    assert.match(
+      segnalazioni[0]?.messaggio ?? "",
+      /cache|invalida/i,
+      "il messaggio deve dire di che guasto si tratta",
+    );
+  });
+
+  it("quando l'invalidazione funziona non si segnala niente", async () => {
+    // Il controllo positivo del controllo: se segnalasse sempre, la prova qui
+    // sopra sarebbe verde per il motivo sbagliato e il registro diventerebbe
+    // rumore che nessuno legge piu'.
+    const segnalazioni: string[] = [];
+    let query = 0;
+    const store = creaStorePagine({
+      esegui: async () => ({ rows: [] }),
+      inTransazione: (fn) =>
+        fn(async () => {
+          query += 1;
+          return query === 2 ? { rows: [{ id: "nuova" }] } : { rows: [] };
+        }),
+      invalida: () => {},
+      segnala: (messaggio) => segnalazioni.push(messaggio),
+    });
+
+    const esito = await store.salva({
+      page: "home",
+      content: contenuto,
+      authorId: null,
+      revisioneAttesa: null,
+    });
+
+    assert.equal(esito.ok, true);
+    assert.deepEqual(segnalazioni, [], "segnalato un guasto che non c'e' stato");
   });
 });
 

@@ -2,7 +2,7 @@
 // tema, mai markup libero. API mockate: si verifica il comportamento del
 // pannello e che cosa manda al server.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 import { apriBlocco } from "./admin-blocchi.mjs";
 
@@ -20,10 +20,15 @@ const PAGES = [
   { key: "gallery", label: "Galleria", path: "/gallery" },
 ];
 
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  args: ["--no-sandbox"],
-});
+// ⚠️ IL BROWSER DAL RISOLUTORE CANONICO (15/8). Qui c'era la forma pre-12/8,
+// `process.env.CHROMIUM_PATH || undefined`. Senza quella variabile dichiarata
+// `undefined` non vuol dire «arrangiati»: vuol dire «cercalo nella cache di
+// Playwright». Dove la cache non c'e' — questa macchina — la prova non parte
+// AFFATTO, e una prova che non parte non e' un rosso: e' zero misura. Il 15/8
+// e' andata cosi', mentre nello stesso ambiente il driver della voce 44
+// partiva, perche' usa `launchOptions`. `launchOptions` risolve da solo, e la
+// sua terza regola e' il browser di sistema (`/usr/bin/google-chrome`).
+const browser = await chromium.launch(launchOptions);
 const page = await browser.newPage({ viewport: { width: 1400, height: 1200 } });
 
 let published = null;
@@ -367,6 +372,26 @@ try {
     "il testo appena scritto resta nel campo: non lo si perde per un conflitto",
   );
   simulaConflitto = false;
+
+  // ── ⚠️ I FONT PRIMA DELLA CHIUSURA (sincronizzazione di smontaggio) ──────
+  // `domcontentloaded` non aspetta i font: su una cache fredda un `woff2`
+  // ancora in volo verrebbe annullato da `browser.close()`, cioe' un
+  // `net::ERR_ABORTED` in fase di smontaggio. Qui non c'e' una sorveglianza
+  // che lo raccolga, ma la battuta di sincronizzazione va messa lo stesso —
+  // stretta, con un tetto e un'asserzione: si aspetta che il set dei font si
+  // CHIUDA prima di chiudere, e se non ci riesce il rosso lo dice.
+  const font = await page.evaluate(async () => {
+    document.body.getBoundingClientRect();
+    const esito = await Promise.race([
+      document.fonts.ready.then(() => "pronti"),
+      new Promise((r) => setTimeout(() => r("scaduti"), 5000)),
+    ]);
+    return { esito, stato: document.fonts.status };
+  });
+  check(
+    font.esito === "pronti" && font.stato === "loaded",
+    `i font si sono chiusi prima della chiusura del browser (${font.esito}, ${font.stato})`,
+  );
 } catch (error) {
   fail(`eccezione: ${error?.message || error}`);
 }

@@ -88,6 +88,25 @@ export type EsecutoreTransazione = <T>(
 export type Invalidatore = () => void;
 
 /**
+ * Come si segnala un guasto che **non ferma** l'operazione e **non deve
+ * sparire**.
+ *
+ * ⚠️ ESISTE PER NON AVERE UN `catch` VUOTO. Qui sotto ce n'era uno: teneva
+ * buona la scrittura — giusto — e con essa buttava via l'unica notizia del
+ * fatto che la cache non si era invalidata. Uno scambio pessimo: il difetto
+ * rumoroso diventava silenzioso, e il silenzioso non lo trova nessuno, perché
+ * chi ha pubblicato ha letto «Pubblicato» e non sta più guardando, mentre chi
+ * visita il sito vede il testo di prima e non ha modo di sapere che è vecchio.
+ *
+ * È iniettabile per la stessa ragione degli altri tre: perché una prova possa
+ * **contarlo**. Il valore predefinito è la convenzione già in uso in tutto
+ * `src/lib/server/` — `console.error("[area] …", errore)` — così i chiamanti
+ * che c'erano prima non cambiano di una riga e ottengono comunque la voce nel
+ * registro.
+ */
+export type Segnalatore = (messaggio: string, errore: unknown) => void;
+
+/**
  * L'esito di un salvataggio. `conflitto` distingue «non si può salvare questo»
  * da «non si può salvare **adesso**»: il primo è colpa del contenuto, il
  * secondo si risolve ricaricando, e il pannello deve dire cose diverse.
@@ -154,10 +173,12 @@ export const creaStorePagine = ({
   esegui,
   inTransazione,
   invalida,
+  segnala = (messaggio, errore) => console.error(messaggio, errore),
 }: {
   esegui: EsecutoreSql;
   inTransazione: EsecutoreTransazione;
   invalida: Invalidatore;
+  segnala?: Segnalatore;
 }): StorePagine => ({
   async leggiPubblicato(page) {
     try {
@@ -309,7 +330,43 @@ export const creaStorePagine = ({
       // penserebbe che non ha funzionato. È il difetto della voce 90 un piano
       // più sotto. Sta **dopo** la transazione: si annuncia una scrittura solo
       // quando è confermata.
-      invalida();
+      // ── ⚠️ E IL SUO GUASTO NON PUO' NEGARE UNA SCRITTURA CONFERMATA ──
+      // Qui la riga c'e' gia': la transazione ha confermato. Finche' questa
+      // chiamata stava nuda dentro il `try`, un `invalida()` che lanciava
+      // finiva nel `catch` qui sotto e la pubblicazione riuscita veniva
+      // raccontata come «il database non ha risposto».
+      //
+      // Misurato il 15/8 contro un PostgreSQL 16 vero, con il trasporto vero:
+      // riga inserita, contenuto giusto, esito `NON_SALVATO`. A lanciare era
+      // `revalidateTag` fuori da una richiesta Next («Invariant: static
+      // generation store missing»). In produzione quel contesto c'e', quindi
+      // il difetto e' latente — ma la forma e' comunque rovesciata rispetto
+      // alla promessa scritta due righe piu' su: si annuncia una scrittura
+      // solo quando e' confermata, non si NEGA una scrittura confermata.
+      //
+      // E costa il doppio, perche' chi legge «non salvato» ripubblica: la
+      // revisione nel frattempo e' cambiata sul serio, e al secondo tentativo
+      // si sente rispondere che «qualcun altro ha pubblicato». Non e' vero:
+      // era lui, la prima volta.
+      //
+      // Il prezzo di questo confine e' che la pagina pubblica puo' restare
+      // indietro fino alla scadenza della cache. E' il male minore: il
+      // contenuto e' salvo e si rivede da solo, mentre l'altra strada manda a
+      // cercare un guasto del database che non esiste.
+      try {
+        invalida();
+      } catch (errore) {
+        // La riga c'è: la scrittura resta riuscita, e questo non è
+        // negoziabile. Ma il guasto **si dice**, perché le sue conseguenze
+        // durano: il sito pubblico continua a mostrare il testo di prima fino
+        // a quando la cache non scade da sola. Una volta sola, qui: questo
+        // ramo si attraversa una volta per pubblicazione riuscita.
+        segnala(
+          "[contenuto-pagine] pubblicato, ma la cache non si è invalidata: " +
+            "il sito pubblico resta indietro fino alla scadenza",
+          errore,
+        );
+      }
       return { ok: true, revisione: id };
     } catch {
       // ⚠️ Anche la transazione che non si apre finisce qui, e finisce CHIUSA:
