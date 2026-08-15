@@ -1,0 +1,20 @@
+# `en.ts` è l'unico dizionario in CRLF di tutto il repo, e non per una scelta:
+# ci è diventato il 10/8 col commit c8b6798e, che ha riscritto 644 righe con il
+# CR in coda. Finché resta così, OGNI riga aggiunta lì dentro fa scattare
+# `blank-at-eol` del controllo standard `git diff --check`, perché il CR viene
+# letto come spazio finale. È già successo due volte: a c8b6798e (1288 righe di
+# segnalazione) e alla voce 43 (3 righe).
+#
+# ⚠️ QUESTA RIGA NON TOCCA IL CHECKOUT. `whitespace` sta nella sezione
+# «Checking whitespace errors» di gitattributes(5) e cambia soltanto che cosa
+# `diff` e `apply` CONSIDERANO un errore, su questo percorso. Il verso dei fine
+# riga nella copia di lavoro lo decidono `text` ed `eol`, che qui NON sono
+# impostati: «eol ... has effect only if text or text=auto is set».
+#
+# ⚠️ E NON SPEGNE IL CONTROLLO. `cr-at-eol` «treats a carriage-return at the end
+# of line as part of the line terminator, i.e. with it, trailing-space does not
+# trigger IF the character before such a carriage-return is not a whitespace».
+# Uno spazio vero prima del CR fa ancora rosso: è provato nel commit.
+#
+# Percorso esatto, nessun jolly: il resto del repo tiene le regole di sempre.
+src/lib/i18n/en.ts whitespace=cr-at-eol
