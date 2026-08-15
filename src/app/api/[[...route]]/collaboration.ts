@@ -3,12 +3,13 @@ import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import { Hono } from "hono";
 import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { verifyAuth } from "@hono/auth-js";
 
 import { eProgettoDemo } from "@/lib/demo";
 import { zValidator } from "@hono/zod-validator";
 
-import { db } from "@/db/drizzle";
+import { db as dbProduzione } from "@/db/drizzle";
 import {
   projectReviewStates,
   projects,
@@ -36,9 +37,50 @@ const hashToken = (token: string) =>
 // la riga, invece di essere invisibile come prima.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LA FABBRICA, E PERCHE' LE DIPENDENZE SONO DUE (15/8, ordine di Marco)
+//
+// Le rotte parlavano col database attraverso un binding di modulo costruito
+// all'import: `ownsProject` e `ownProject` erano private, e non esisteva un
+// punto in cui sostituire il database senza sostituire il modulo. Cosi'
+// proprieta' del progetto, versione di un altro progetto e forma esatta della
+// risposta non erano provate da nessuno — l'unica prova che le sfiorava era
+// l'e2e, che intercetta le chiamate e risponde lei.
+//
+// ⚠️ LE DIPENDENZE SONO DUE, E NON E' UN ALLARGAMENTO GRATUITO. In questo
+// modulo il database ha due facce: il **gateway** che esegue le query, e il
+// **bootstrap** che crea le tabelle se mancano (`ensureCollaborationTables`,
+// che vive in un altro modulo e importa il database per conto suo). Iniettare
+// solo la prima lascerebbe la seconda attaccata al database vero: la prima
+// riga di ogni aiutante aprirebbe comunque una connessione, e la seam non
+// servirebbe a niente. Sono due facce della stessa dipendenza, non due
+// dipendenze.
+//
+// Il tipo e' `PgDatabase<PgQueryResultHKT, …>`: il piu' stretto che accetta sia
+// il `db` di produzione (`neon-http`) sia un driver drizzle vero costruito
+// altrove. Niente `any`, niente `as never`, nessuna variabile globale
+// modificabile: l'unico modo di cambiare database e' passarlo qui.
+//
+// `export default creaApp()` tiene `route.ts` e il comportamento a runtime
+// identici a prima: chi importa il modulo riceve la stessa applicazione.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type DipendenzeCollaborazione = {
+  /** Il gateway delle query: in produzione `neon-http`, nelle prove un driver vero. */
+  db: PgDatabase<PgQueryResultHKT, Record<string, never>>;
+  /** Il bootstrap delle tabelle, che nel prodotto e' `ensureCollaborationTables`. */
+  ensureTables: () => Promise<void>;
+};
+
+const DIPENDENZE_VERE: DipendenzeCollaborazione = {
+  db: dbProduzione,
+  ensureTables: ensureCollaborationTables,
+};
+
+export const creaApp = ({ db, ensureTables }: DipendenzeCollaborazione = DIPENDENZE_VERE) => {
 /** Il progetto e' suo? Torna id e nome, niente disegno. */
 const ownsProject = async (projectId: string, userId: string) => {
-  await ensureCollaborationTables();
+  await ensureTables();
   const rows = await db
     .select({ id: projects.id, name: projects.name })
     .from(projects)
@@ -49,7 +91,7 @@ const ownsProject = async (projectId: string, userId: string) => {
 
 /** Il progetto con il disegno: solo dove serve copiarlo o versionarlo. */
 const ownProject = async (projectId: string, userId: string) => {
-  await ensureCollaborationTables();
+  await ensureTables();
   const rows = await db
     .select({
       id: projects.id,
@@ -66,7 +108,7 @@ const ownProject = async (projectId: string, userId: string) => {
 };
 
 const activeLink = async (token: string) => {
-  await ensureCollaborationTables();
+  await ensureTables();
   const rows = await db
     .select()
     .from(projectShareLinks)
@@ -115,7 +157,7 @@ const app = new Hono()
       const { projectId } = c.req.valid("param");
       const { role, expiresDays } = c.req.valid("json");
       try {
-        await ensureCollaborationTables();
+        await ensureTables();
         const project = await ownProject(projectId, me);
         if (!project) return c.json({ error: "not-found" }, 404);
         const rawToken = randomBytes(32).toString("base64url");
@@ -169,7 +211,7 @@ const app = new Hono()
       if (!me) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
       try {
-        await ensureCollaborationTables();
+        await ensureTables();
         const project = await ownProject(projectId, me);
         if (!project) return c.json({ error: "not-found" }, 404);
         const [links, comments, versions, states] = await Promise.all([
@@ -212,7 +254,7 @@ const app = new Hono()
       if (!me) return c.json({ error: "Unauthorized" }, 401);
       const { projectId, id } = c.req.valid("param");
       try {
-        await ensureCollaborationTables();
+        await ensureTables();
         const data = await db
           .update(projectShareLinks)
           .set({ revokedAt: new Date() })
@@ -536,4 +578,7 @@ const app = new Hono()
     },
   );
 
-export default app;
+  return app;
+};
+
+export default creaApp();
