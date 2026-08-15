@@ -567,6 +567,7 @@ export interface Editor {
   addChart: (
     type: import("@/features/editor/utils/charts").ChartType,
     data: import("@/features/editor/utils/charts").ChartData,
+    labels?: import("@/features/editor/utils/charts").ChartLabels,
   ) => Promise<void>;
   setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
   getImageFrame: () => import("@/features/editor/utils/frames").FrameName;

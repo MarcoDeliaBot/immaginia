@@ -93,7 +93,12 @@ import type { IconType } from "react-icons";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import type { LoopKind } from "@/features/editor/utils/animation";
-import { parseChartData, ChartType } from "@/features/editor/utils/charts";
+import {
+  parseChartInput,
+  type ChartDataError,
+  type ChartLabels,
+  type ChartType,
+} from "@/features/editor/utils/charts";
 import {
   SHAPE_CATALOG,
   LINE_CATALOG,
@@ -135,6 +140,30 @@ interface ShapeSidebarProps {
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
+};
+
+const CHART_HINT_KEYS: Record<ChartType, TranslationKey> = {
+  bar: "shapes.charts.singleHint",
+  "grouped-bar": "shapes.charts.multiHint",
+  "stacked-bar": "shapes.charts.multiHint",
+  line: "shapes.charts.multiHint",
+  area: "shapes.charts.multiHint",
+  pie: "shapes.charts.singleHint",
+  donut: "shapes.charts.singleHint",
+  scatter: "shapes.charts.scatterHint",
+  radar: "shapes.charts.multiHint",
+};
+
+const CHART_ERROR_KEYS: Record<ChartDataError, TranslationKey> = {
+  empty: "shapes.charts.error.empty",
+  invalid: "shapes.charts.error.invalid",
+  "length-mismatch": "shapes.charts.error.lengthMismatch",
+  "single-series": "shapes.charts.error.singleSeries",
+  "scatter-series": "shapes.charts.error.scatterSeries",
+  "scatter-extra-series": "shapes.charts.error.scatterExtraSeries",
+  "non-negative": "shapes.charts.error.nonNegative",
+  "radar-min-categories": "shapes.charts.error.radarMinCategories",
+  "positive-total-required": "shapes.charts.error.positiveTotal",
 };
 
 /**
@@ -749,11 +778,35 @@ export const ShapeSidebar = ({
   // Grafici (#62)
   const [chartType, setChartType] = useState<ChartType>("bar");
   const [chartText, setChartText] = useState(() => t("shapes.charts.sample"));
+  const [chartError, setChartError] = useState<ChartDataError | null>(null);
+
+  // TUTTE le etichette visibili di riserva le decide il chiamante con t: il
+  // motore dei grafici resta puro e non conosce la lingua. Sono quattro perche'
+  // quattro sono i testi che il motore altrimenti inventerebbe — e i primi due
+  // si vedono PRIMA degli altri: il nome della categoria finisce disegnato
+  // sull'asse e dentro `chartData` nel progetto salvato, il nome del grafico e'
+  // quello che il pannello Livelli mostra.
+  const chartLabels: ChartLabels = {
+    categoryName: (n) => t("shapes.charts.categoryName").replace("{n}", String(n)),
+    seriesName: (n) => t("shapes.charts.seriesName").replace("{n}", String(n)),
+    total: t("shapes.charts.total"),
+    chartName: t("shapes.charts.chartName"),
+  };
+
+  const aggiornaErroreGrafico = (type: ChartType, text: string) => {
+    if (!chartError) return;
+    const validation = parseChartInput(type, text, chartLabels);
+    setChartError(validation.ok ? null : validation.error);
+  };
 
   const addChart = () => {
-    const data = parseChartData(chartText);
-    if (!data.values.length) return;
-    editor?.addChart(chartType, data);
+    const validation = parseChartInput(chartType, chartText, chartLabels);
+    if (!validation.ok) {
+      setChartError(validation.error);
+      return;
+    }
+    setChartError(null);
+    editor?.addChart(chartType, validation.data, chartLabels);
   };
 
   // Card categorie (home) — colori pastello alla Canva
@@ -1354,7 +1407,7 @@ export const ShapeSidebar = ({
                   {t("shapes.cat.charts")}
                 </h3>
                 <p className="mt-0.5 text-[12.5px] leading-5 text-slate-500">
-                  {t("shapes.charts.multiHint")}
+                  {t(CHART_HINT_KEYS[chartType])}
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-2" data-testid="chart-types">
@@ -1364,7 +1417,10 @@ export const ShapeSidebar = ({
                     type="button"
                     data-testid={`chart-type-${value}`}
                     aria-pressed={chartType === value}
-                    onClick={() => setChartType(value)}
+                    onClick={() => {
+                      setChartType(value);
+                      aggiornaErroreGrafico(value, chartText);
+                    }}
                     className={cn(
                       "min-h-12 rounded-xl border px-2 py-2 text-[12.5px] font-medium leading-tight transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
                       chartType === value
@@ -1381,12 +1437,28 @@ export const ShapeSidebar = ({
                 <textarea
                   data-testid="chart-data"
                   value={chartText}
-                  onChange={(e) => setChartText(e.target.value)}
+                  onChange={(e) => {
+                    setChartText(e.target.value);
+                    aggiornaErroreGrafico(chartType, e.target.value);
+                  }}
+                  aria-invalid={chartError ? true : undefined}
+                  aria-describedby={chartError ? "chart-error" : undefined}
                   rows={5}
                   className="w-full resize-y rounded-xl border border-slate-200 bg-white p-3 font-mono text-[13px] leading-5 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
                   placeholder={t("shapes.charts.placeholder")}
                 />
               </label>
+              {chartError && (
+                <p
+                  id="chart-error"
+                  data-testid="chart-error"
+                  role="alert"
+                  aria-live="polite"
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[12.5px] font-medium leading-5 text-rose-800"
+                >
+                  {t(CHART_ERROR_KEYS[chartError])}
+                </p>
+              )}
               <div className="flex flex-wrap gap-1.5" data-testid="chart-formats">
                 {["A: 40", "CSV", "TSV", "JSON"].map((formato) => (
                   <span
@@ -1408,13 +1480,6 @@ export const ShapeSidebar = ({
               <p className="text-[12.5px] leading-5 text-slate-500">
                 {t("shapes.charts.hint")}
               </p>
-            {(chartType === "grouped-bar" ||
-              chartType === "stacked-bar" ||
-              chartType === "scatter") && (
-              <p className="rounded-xl border border-violet-100 bg-violet-50 px-3 py-2 text-[12.5px] leading-5 text-violet-800">
-                {t("shapes.charts.multiHint")}
-              </p>
-            )}
             </section>
           </div>
         )}

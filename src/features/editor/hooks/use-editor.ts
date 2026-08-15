@@ -46,7 +46,7 @@ import {
 // I grafici (charts.ts, ~270 righe) servono solo all'azione "aggiungi grafico":
 // import dinamico, così escono dal bundle iniziale dell'editor. I tipi restano
 // import-only (costo zero a runtime). Marco 23/7.
-import type { ChartData, ChartType } from "@/features/editor/utils/charts";
+import type { ChartData, ChartLabels, ChartType } from "@/features/editor/utils/charts";
 import {
   PageState,
   MAX_PAGES,
@@ -980,9 +980,9 @@ const buildEditor = ({
     // tetto non si alza — si paga il posto. Vedi `editor-text-tools.ts`.
     ...createTextTools({ canvas, save, selectedObjects, isTextType, isLocked }),
     // ── Grafici (#62): gruppo di forme vere, separabile e colorabile ──
-    addChart: async (type: ChartType, data: ChartData) => {
+    addChart: async (type: ChartType, data: ChartData, labels?: ChartLabels) => {
       const { buildChart } = await import("@/features/editor/utils/charts");
-      const group = buildChart(type, data);
+      const group = buildChart(type, data, labels);
       if (!group) return;
       const ws = getWorkspace();
       const target = Math.min(ws?.width ?? 800, ws?.height ?? 800) * 0.7;
