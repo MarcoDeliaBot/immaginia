@@ -15,6 +15,11 @@
 // di ogni landing**, cioè proprio ciò che `db-egress-audit` sorveglia.
 // `revalidateTag` alla pubblicazione tiene insieme le due cose che altrimenti
 // si escludono: poche query, e il contenuto che compare subito.
+//
+// ⚠️ LA CACHE È DELLA PAGINA PUBBLICA, E RESTA SOLO LÌ. Il pannello legge da
+// `getPageContentPerPannello`, che non passa dalla cache: vedere il titolo di
+// ieri su un sito visitato da fuori costa cinque minuti di ritardo, vederlo nel
+// pannello costa il lavoro di un collega. Non sono lo stesso compromesso.
 // ─────────────────────────────────────────────────────────────────────────────
 import { revalidateTag } from "next/cache";
 
@@ -29,12 +34,31 @@ export const TAG_CONTENUTO_PAGINE = "contenuto-pagine";
 
 const store = creaStorePagine({
   esegui: (query) => db.execute(query),
+  // ⚠️ `db` è `neon-http`: ogni query è una chiamata HTTP a sé, e il driver
+  // rifiuta esplicitamente le transazioni («No transactions support in
+  // neon-http driver»). Un lock preso di lì si scioglierebbe subito. La
+  // connessione che sa tenere un lock è `getDbTx`, ed è quella che il tetto
+  // dello storage e i planner già usano.
+  //
+  // ⚠️ IMPORTATA A RICHIESTA, e non in cima al file: questo modulo lo importa
+  // anche `localized-landing.tsx`, cioè ogni pagina pubblica. Il pool con
+  // WebSocket serve solo a chi PUBBLICA — una manciata di richieste dal
+  // pannello — e non deve entrare nel percorso di chi legge.
+  inTransazione: async (corpo) => {
+    const { getDbTx } = await import("@/db/drizzle-tx");
+    const connessione = await getDbTx();
+    return connessione.transaction((tx) => corpo((query) => tx.execute(query)));
+  },
   invalida: () => revalidateTag(TAG_CONTENUTO_PAGINE),
 });
 
 /**
  * Contenuto pubblicato di una pagina, oppure `null` se non ne esiste uno.
  * `null` significa "usa i testi predefiniti", mai "mostra una pagina vuota".
+ *
+ * ⚠️ PER LE PAGINE PUBBLICHE. Chi deve poi **riscrivere** quel contenuto non
+ * può usarla: passa da qui una risposta calcolata prima, e accoppiata a una
+ * revisione fresca diventa il permesso di seppellire il lavoro di un altro.
  */
 export const getPublishedPageContent = cachedPublicRead(
   "contenuto-pagina",
@@ -48,6 +72,12 @@ export const getPublishedPageContent = cachedPublicRead(
  * minuto direbbe di sì quando ormai è no.
  */
 export const getPageContentRevision = store.revisione;
+
+/**
+ * Contenuto e revisione **della stessa riga**, per il pannello. Non passa dalla
+ * cache e non può discordare: è una lettura sola.
+ */
+export const getPageContentPerPannello = store.leggiPerPannello;
 
 /** Le ultime versioni di una pagina. */
 export const getPageContentHistory = store.cronologia;

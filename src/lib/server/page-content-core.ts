@@ -9,15 +9,17 @@
 // test, che poi diverge dall'originale senza che nessuno se ne accorga.
 //
 // Qui dentro non c'è niente di tutto ciò: si riceve **come si esegue una
-// query** e **come si invalida la cache**, e il resto è codice normale. Le
-// prove iniettano un esecutore finto ed esercitano **queste righe**, non una
-// loro imitazione.
+// query**, **come si apre una transazione** e **come si invalida la cache**, e
+// il resto è codice normale. Le prove iniettano un esecutore finto ed
+// esercitano **queste righe**, non una loro imitazione.
 //
-// Le due regole che questo modulo custodisce:
+// Le tre regole che questo modulo custodisce:
 //  1. si INSERISCE sempre una riga nuova, non si sovrascrive mai;
 //  2. si legge la riga più recente **di quella pagina**, e il contenuto viene
 //     ripulito conoscendo la pagina — così una riscrittura che quella pagina
-//     non sa applicare non entra e non esce.
+//     non sa applicare non entra e non esce;
+//  3. due pubblicazioni sovrapposte sulla stessa pagina si mettono in fila, e
+//     la seconda si accorge della prima.
 // ─────────────────────────────────────────────────────────────────────────────
 import { sql, type SQL } from "drizzle-orm";
 
@@ -42,6 +44,16 @@ import {
 export const REVISIONE_SUPERATA =
   "qualcun altro ha pubblicato nel frattempo: ricarica la pagina e riprova";
 
+/**
+ * Il rifiuto quando il database non ha collaborato. Non nomina una causa sola:
+ * può essere la tabella non migrata, il database muto o la connessione
+ * transazionale che non si apre, e indovinare quale manda a cercare la cosa
+ * sbagliata. L'unica cosa certa — ed è quella che serve a chi legge — è che
+ * **non si è scritto niente**.
+ */
+export const NON_SALVATO =
+  "non è stato possibile salvare: il database non ha risposto (tabella non migrata, o connessione non disponibile)";
+
 export interface PageContentVersion {
   id: string;
   page: EditablePage;
@@ -50,8 +62,27 @@ export interface PageContentVersion {
   createdAt: string;
 }
 
+/** Contenuto e revisione **della stessa riga**, per il pannello. */
+export interface LetturaPannello {
+  content: PageContent | null;
+  revisione: string | null;
+}
+
 /** Come si esegue una query. In produzione è `db.execute`. */
 export type EsecutoreSql = (query: SQL) => Promise<unknown>;
+
+/**
+ * Come si apre una transazione vera: il corpo riceve un esecutore le cui
+ * istruzioni stanno tutte dentro lo stesso `BEGIN … COMMIT`, e la transazione
+ * si chiude quando il corpo ha finito.
+ *
+ * ⚠️ Non è un dettaglio di comodo: `pg_advisory_xact_lock` si libera alla fine
+ * della transazione, quindi **senza** una transazione vera il lock si
+ * scioglierebbe subito e non serializzerebbe nessuno.
+ */
+export type EsecutoreTransazione = <T>(
+  corpo: (esegui: EsecutoreSql) => Promise<T>,
+) => Promise<T>;
 
 /** Come si dice al resto del mondo che il contenuto è cambiato. */
 export type Invalidatore = () => void;
@@ -65,10 +96,29 @@ export type EsitoSalvataggio =
   | { ok: true; revisione: string }
   | { ok: false; error: string; conflitto?: boolean };
 
+/**
+ * La chiave del lock d'avviso: **una per pagina**. Se fosse una sola per tutto
+ * lo store, pubblicare su /prezzi aspetterebbe chi sta pubblicando sulla home —
+ * corretto, e inutilmente lento.
+ */
+export const chiaveLockPagina = (page: EditablePage): string => `page-content:${page}`;
+
 export interface StorePagine {
   leggiPubblicato: (page: EditablePage) => Promise<PageContent | null>;
   /** L'id dell'ultima versione pubblicata, o `null` se non ce n'è nessuna. */
   revisione: (page: EditablePage) => Promise<string | null>;
+  /**
+   * Contenuto **e** revisione dalla stessa riga, in una sola istruzione.
+   *
+   * ⚠️ ESISTE PER NON POTER DISCORDARE. Il pannello prendeva il contenuto da
+   * `getPublishedPageContent` — che passa dalla cache pubblica e può rispondere
+   * con un valore calcolato prima — e la revisione da una lettura fresca. Con
+   * quella coppia in mano il pannello ripubblicava un contenuto vecchio
+   * dichiarando la revisione nuova: il controllo del 409 lo lasciava passare, e
+   * la protezione contro le sovrascritture diventava il timbro che le
+   * autorizzava. Una riga sola non può essere vecchia a metà.
+   */
+  leggiPerPannello: (page: EditablePage) => Promise<LetturaPannello>;
   cronologia: (page: EditablePage, limit?: number) => Promise<PageContentVersion[]>;
   salva: (args: {
     page: EditablePage;
@@ -79,20 +129,34 @@ export interface StorePagine {
      * ancora l'ultima. `null` = «non c'era niente di pubblicato»: se nel
      * frattempo qualcosa è comparso, è comunque un conflitto.
      *
-     * **Assente** (`undefined`) = nessun controllo, ultimo che scrive vince.
-     * È il comportamento storico, tenuto per chi salva da uno script; la rotta
-     * HTTP invece ne dichiara sempre una, quindi dal pannello non ci si passa
-     * mai per sbaglio.
+     * ── ⚠️ OBBLIGATORIA, E NON È PEDANTERIA ──
+     * Finché è stata facoltativa, ometterla apriva un ramo che scriveva senza
+     * controllo, senza lock e senza transazione. Quel ramo si dichiarava «il
+     * comportamento storico, tenuto per chi salva da uno script», e non era
+     * vero due volte: nel main canonico questo parametro **non esiste
+     * affatto** — è nato insieme al controllo — e **nessuno script** scrive
+     * contenuti di pagina. Non aveva un chiamante il giorno in cui è stato
+     * scritto, e non ne ha mai avuto uno.
+     *
+     * Il pericolo però era reale e a un operatore di distanza. La rotta passa
+     * `revision ?? null`: togliendo quel `?? null`, un corpo JSON senza
+     * `revision` — che lo schema permette — sarebbe arrivato qui come
+     * `undefined` e avrebbe riacceso l'ultimo-che-scrive-vince sulla rotta di
+     * pubblicazione, in silenzio e senza far cadere nessuna prova. Nessuno
+     * sceglie di sovrascrivere il lavoro di un altro: si dimentica un campo.
+     * Adesso quella modifica non compila.
      */
-    revisioneAttesa?: string | null;
+    revisioneAttesa: string | null;
   }) => Promise<EsitoSalvataggio>;
 }
 
 export const creaStorePagine = ({
   esegui,
+  inTransazione,
   invalida,
 }: {
   esegui: EsecutoreSql;
+  inTransazione: EsecutoreTransazione;
   invalida: Invalidatore;
 }): StorePagine => ({
   async leggiPubblicato(page) {
@@ -124,6 +188,28 @@ export const creaStorePagine = ({
       // Database muto: nessuna revisione da confrontare. Il salvataggio
       // fallirà comunque, e fallirà **chiuso**.
       return null;
+    }
+  },
+
+  async leggiPerPannello(page) {
+    try {
+      const risultato = await esegui(sql`
+        SELECT "id", "content" FROM "page_content"
+        WHERE "page" = ${page}
+        ORDER BY "createdAt" DESC, "id" DESC
+        LIMIT 1
+      `);
+      const riga = rowsOf(risultato)[0];
+      if (!riga) return { content: null, revisione: null };
+      // Il contenuto può essere illeggibile e la revisione restare valida: sono
+      // la stessa riga, e il pannello che mostra i testi predefiniti deve
+      // comunque sapere sopra che cosa sta scrivendo.
+      return {
+        content: parsePageContent(riga.content, page),
+        revisione: riga.id == null ? null : String(riga.id),
+      };
+    } catch {
+      return { content: null, revisione: null };
     }
   },
 
@@ -164,23 +250,42 @@ export const creaStorePagine = ({
     if (!cSonoContenuti(clean)) return { ok: false, error: NIENTE_DA_SALVARE };
     const id = crypto.randomUUID();
     try {
-      if (revisioneAttesa === undefined) {
-        // Chi non dichiara nessuna revisione non sta chiedendo la protezione:
-        // si scrive e basta, come si è sempre fatto. **La rotta ne dichiara
-        // sempre una**, anche `null`, quindi tutto ciò che arriva dal
-        // pannello passa comunque dal controllo qui sotto.
-        await esegui(sql`
-          INSERT INTO "page_content" ("id", "page", "content", "authorId")
-          VALUES (${id}, ${page}, ${JSON.stringify(clean)}, ${authorId})
+      // ── ⚠️ PERCHÉ SERVE UN LOCK, E PERCHÉ IN UN'ISTRUZIONE A SÉ ──
+      //
+      // Il controllo dentro la INSERT, da solo, NON è una protezione. Sotto
+      // `READ COMMITTED` ogni istruzione fotografa il database quando
+      // comincia: due INSERT … SELECT sovrapposte fotografano lo stesso
+      // «ultimo id», lo trovano tutte e due uguale alla revisione attesa, e
+      // inseriscono tutte e due. Non si bloccano a vicenda, perché due
+      // inserimenti si ostacolano solo su un vincolo di unicità, e qui non ce
+      // n'è nessuno sulla coppia (pagina, revisione precedente). Un'istruzione
+      // sola è ATOMICA — o tutta o niente — e l'atomicità non è l'isolamento.
+      //
+      // Serve quindi mettere in fila i due scrittori **sulla pagina**:
+      // `pg_advisory_xact_lock` fa esattamente questo e si libera solo alla
+      // fine della transazione, mai prima.
+      //
+      // E il lock deve stare in un'ISTRUZIONE SEPARATA, prima. È il confine
+      // fra le due istruzioni che compra la lettura fresca: quando il secondo
+      // scrittore viene ammesso, la sua INSERT **comincia adesso** e quindi
+      // fotografa un database che contiene già la riga del primo. Lock e
+      // INSERT nella stessa istruzione userebbero la fotografia presa prima
+      // dell'attesa, e saremmo di nuovo al punto di partenza.
+      //
+      // ⚠️ `SELECT … FOR UPDATE` sulla riga più recente non basterebbe: mette
+      // in fila, ma al risveglio PostgreSQL ricontrolla solo quella riga, non
+      // rifà `ORDER BY … LIMIT 1` su una fotografia nuova. Il secondo
+      // continuerebbe a vedere il vecchio «ultimo» e inserirebbe lo stesso.
+      //
+      // ⚠️ ED È L'UNICA STRADA CHE SCRIVE. Non esiste più un ramo «scrivi e
+      // basta»: `revisioneAttesa` è obbligatoria, quindi non c'è modo di
+      // arrivare al database saltando il lock, nemmeno dimenticandosi un
+      // campo. Vedi il commento su `revisioneAttesa`.
+      const inserita = await inTransazione(async (dentro) => {
+        await dentro(sql`
+          SELECT pg_advisory_xact_lock(hashtextextended(${chiaveLockPagina(page)}, 0))
         `);
-      } else {
-        // Controllo e inserimento in **una sola istruzione**: fra un SELECT e
-        // un INSERT separati ci sta comodo il salvataggio di qualcun altro, e
-        // la protezione sarebbe teatro. `IS NOT DISTINCT FROM` confronta anche
-        // il caso «non c'era niente», che con un `=` non funzionerebbe: in SQL
-        // NULL non è mai uguale a se stesso. Zero righe tornate = nel
-        // frattempo qualcuno ha pubblicato.
-        const risultato = await esegui(sql`
+        const risultato = await dentro(sql`
           INSERT INTO "page_content" ("id", "page", "content", "authorId")
           SELECT ${id}, ${page}, ${JSON.stringify(clean)}, ${authorId}
           WHERE (
@@ -191,18 +296,26 @@ export const creaStorePagine = ({
           ) IS NOT DISTINCT FROM ${revisioneAttesa}
           RETURNING "id"
         `);
-        if (!rowsOf(risultato).length) {
-          return { ok: false, error: REVISIONE_SUPERATA, conflitto: true };
-        }
+        // `IS NOT DISTINCT FROM` confronta anche il caso «non c'era niente»,
+        // che con un `=` non funzionerebbe: in SQL NULL non è mai uguale a se
+        // stesso. Zero righe tornate = nel frattempo qualcuno ha pubblicato.
+        return rowsOf(risultato).length > 0;
+      });
+      if (!inserita) {
+        return { ok: false, error: REVISIONE_SUPERATA, conflitto: true };
       }
       // Senza questa riga il contenuto starebbe nel database e la pagina
       // mostrerebbe ancora quello di prima: chi ha premuto «Pubblica»
       // penserebbe che non ha funzionato. È il difetto della voce 90 un piano
-      // più sotto.
+      // più sotto. Sta **dopo** la transazione: si annuncia una scrittura solo
+      // quando è confermata.
       invalida();
       return { ok: true, revisione: id };
     } catch {
-      return { ok: false, error: "tabella page_content non ancora migrata" };
+      // ⚠️ Anche la transazione che non si apre finisce qui, e finisce CHIUSA:
+      // mai `ok: true` senza aver scritto, e mai `conflitto` — che manderebbe a
+      // ricaricare per un guasto che ricaricare non risolve.
+      return { ok: false, error: NON_SALVATO };
     }
   },
 });
