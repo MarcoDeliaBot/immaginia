@@ -1572,7 +1572,7 @@ export const el: Record<TranslationKey, string> = {
   "critique.unreliable": "Πολύ λίγες απαντήσεις για να σημαίνει κάτι ο μέσος όρος.",
   "critique.login": "Συνδέσου για να γράψεις κριτική.",
   "diagram.label": "Ετικέτα στον σύνδεσμο",
-  "diagram.labelHint": "Διάλεξε έναν σύνδεσμο και γράψε τη λέξη που πάει πάνω του — «ναι», «όχι», «αν αποτύχει». Το κενό τη σβήνει.",
+  "diagram.labelHint": "Διπλό κλικ σε ένα βέλος για να γράψετε πάνω του ή επιλέξτε το και πατήστε F2. Κενό το αφαιρεί.",
   "diagram.labelApply": "Εφαρμογή",
   "diagram.labelNone": "Δεν επιλέχθηκε σύνδεσμος: κάνε πρώτα κλικ σε μια γραμμή.",
   "diagram.labelDone": "Η ετικέτα εφαρμόστηκε.",
@@ -2294,4 +2294,5 @@ export const el: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "τα πρώτα {n} από {tot} — κάνε κλικ για προσθήκη",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Δημιούργησε ένα συνδεδεμένο planner για οθόνη ή εκτύπωση",
+  "diagram.labelPlaceholder": "ναι / όχι / αν αποτύχει",
 };

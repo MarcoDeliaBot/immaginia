@@ -1572,7 +1572,7 @@ export const ro: Record<TranslationKey, string> = {
   "critique.unreliable": "Prea puține răspunsuri ca media să însemne ceva.",
   "critique.login": "Conectează-te ca să scrii o critică.",
   "diagram.label": "Etichetă pe conector",
-  "diagram.labelHint": "Selectează un conector și scrie cuvântul care merge pe el — «da», «nu», «dacă eșuează». Gol o șterge.",
+  "diagram.labelHint": "Dublu clic pe o săgeată pentru a scrie pe ea, sau selecteaz-o și apasă F2. Gol o elimină.",
   "diagram.labelApply": "Aplică",
   "diagram.labelNone": "Niciun conector selectat: dă clic mai întâi pe o linie.",
   "diagram.labelDone": "Etichetă aplicată.",
@@ -2294,4 +2294,5 @@ export const ro: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "primele {n} din {tot} — dă clic pentru a adăuga",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Creează un planner conectat pentru ecran sau tipar",
+  "diagram.labelPlaceholder": "da / nu / dacă eșuează",
 };

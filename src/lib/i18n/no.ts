@@ -1572,7 +1572,7 @@ export const no: Record<TranslationKey, string> = {
   "critique.unreliable": "For få svar til at gjennomsnittet betyr noe.",
   "critique.login": "Logg inn for å skrive en kritikk.",
   "diagram.label": "Merkelapp på koblingen",
-  "diagram.labelHint": "Velg en kobling og skriv ordet som skal stå på den — «ja», «nei», «hvis det feiler». Tomt fjerner det.",
+  "diagram.labelHint": "Dobbeltklikk på en pil for å skrive på den, eller merk den og trykk F2. Tomt fjerner den.",
   "diagram.labelApply": "Bruk",
   "diagram.labelNone": "Ingen kobling valgt: klikk på en linje først.",
   "diagram.labelDone": "Merkelapp lagt på.",
@@ -2294,4 +2294,5 @@ export const no: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "de første {n} av {tot} — klikk for å legge til",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Lag en lenket planlegger for skjerm eller utskrift",
+  "diagram.labelPlaceholder": "ja / nei / hvis det mislykkes",
 };

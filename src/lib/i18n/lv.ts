@@ -1572,7 +1572,7 @@ export const lv: Record<TranslationKey, string> = {
   "critique.unreliable": "Pārāk maz atbilžu, lai vidējais kaut ko nozīmētu.",
   "critique.login": "Piesakies, lai uzrakstītu kritiku.",
   "diagram.label": "Uzraksts uz savienotāja",
-  "diagram.labelHint": "Atlasi savienotāju un uzraksti vārdu, kas uz tā jāliek — «jā», «nē», «ja neizdodas». Tukšs to noņem.",
+  "diagram.labelHint": "Veiciet dubultklikšķi uz bultas, lai uz tās rakstītu, vai atlasiet to un nospiediet F2. Tukšs to noņem.",
   "diagram.labelApply": "Lietot",
   "diagram.labelNone": "Nav atlasīts neviens savienotājs: vispirms noklikšķini uz līnijas.",
   "diagram.labelDone": "Uzraksts pielietots.",
@@ -2294,4 +2294,5 @@ export const lv: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "pirmās {n} no {tot} — noklikšķini, lai pievienotu",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Izveido saistītu plānotāju ekrānam vai drukai",
+  "diagram.labelPlaceholder": "jā / nē / ja neizdodas",
 };

@@ -509,7 +509,7 @@ export const ko: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "매달 청구됩니다. 연간 요금제로 하면 {mesi}개월이 무료입니다.",
   "pro.beta.pill": "출시 예정 — 아직 구매할 수 없습니다",
   "pro.beta.avviso": "유료 요금제는 아직 켜지지 않아서 오늘은 아무것도 구매할 수 없습니다. 여기 있는 가격은 Pro가 앞으로 얼마일지를 말할 뿐, 지금의 가격이 아닙니다.",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "모든 요금제 보기",
   // ── da en-account.ts ──
   "account.profile": "프로필",
   "account.subscription": "구독",
@@ -1543,7 +1543,7 @@ export const ko: Record<TranslationKey, string> = {
   "collage.gap": "사진 사이 간격",
   "collage.slots": "사진 {n}장",
   "diagram.label": "연결선 위 레이블",
-  "diagram.labelHint": "연결선을 선택하고 그 위에 들어갈 말을 쓰세요 — ‘예’, ‘아니오’, ‘실패하면’. 비워 두면 지워집니다.",
+  "diagram.labelHint": "화살표를 두 번 클릭하면 글자를 쓸 수 있습니다. 선택 후 F2도 가능합니다. 비우면 삭제됩니다.",
   "diagram.labelApply": "적용",
   "diagram.labelNone": "선택된 연결선이 없어요. 먼저 선을 클릭하세요.",
   "diagram.labelDone": "레이블을 적용했어요.",
@@ -2206,4 +2206,5 @@ export const ko: Record<TranslationKey, string> = {
   "video.trans.scorri": "밀어내기",
   "video.transHint": "두 클립이 이 시간을 함께 쓰기 때문에 영상이 짧아집니다. 짧은 클립 사이에서는 길이가 저절로 줄어듭니다.",
   "video.transJoinFailed": "전환 효과가 파일에 적용되지 않았습니다. 클립은 하드 컷으로 이어 붙였습니다.",
+  "diagram.labelPlaceholder": "예 / 아니오 / 실패하면",
 };

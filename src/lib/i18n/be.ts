@@ -1572,7 +1572,7 @@ export const be: Record<TranslationKey, string> = {
   "critique.unreliable": "Занадта мала адказаў, каб сярэдняе нешта значыла.",
   "critique.login": "Увайдзі, каб напісаць крытыку.",
   "diagram.label": "Подпіс на злучальніку",
-  "diagram.labelHint": "Абяры злучальнік і напішы слова, якое на ім стаіць — «так», «не», «калі не выйдзе». Пустое яго прыбірае.",
+  "diagram.labelHint": "Двойчы пстрыкніце па стрэлцы, каб напісаць на ёй, або вылучыце яе і націсніце F2. Пуста — выдаліць.",
   "diagram.labelApply": "Ужыць",
   "diagram.labelNone": "Злучальнік не выбраны: пстрыкні спачатку па лініі.",
   "diagram.labelDone": "Подпіс ужыты.",
@@ -2294,4 +2294,5 @@ export const be: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "першыя {n} з {tot} — націсні, каб дадаць",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Стварыце звязаны планер для экрана або друку",
+  "diagram.labelPlaceholder": "так / не / калі не атрымалася",
 };

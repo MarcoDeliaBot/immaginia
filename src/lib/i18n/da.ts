@@ -1572,7 +1572,7 @@ export const da: Record<TranslationKey, string> = {
   "critique.unreliable": "For få svar til, at gennemsnittet betyder noget.",
   "critique.login": "Log ind for at skrive en kritik.",
   "diagram.label": "Mærkat på forbindelsen",
-  "diagram.labelHint": "Vælg en forbindelse, og skriv ordet, der skal stå på den — «ja», «nej», «hvis det fejler». Tomt fjerner det.",
+  "diagram.labelHint": "Dobbeltklik på en pil for at skrive på den, eller markér den og tryk F2. Tomt fjerner den.",
   "diagram.labelApply": "Anvend",
   "diagram.labelNone": "Ingen forbindelse valgt: klik først på en linje.",
   "diagram.labelDone": "Mærkat anvendt.",
@@ -2294,4 +2294,5 @@ export const da: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "de første {n} af {tot} — klik for at tilføje",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Lav en sammenkædet planner til skærm eller print",
+  "diagram.labelPlaceholder": "ja / nej / hvis det mislykkes",
 };

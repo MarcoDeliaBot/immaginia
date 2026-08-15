@@ -1572,7 +1572,7 @@ export const es: Record<TranslationKey, string> = {
   "critique.unreliable": "Muy pocas respuestas para que la media signifique algo.",
   "critique.login": "Inicia sesión para escribir una crítica.",
   "diagram.label": "Etiqueta en el conector",
-  "diagram.labelHint": "Selecciona un conector y escribe la palabra que va encima — «sí», «no», «si falla». Vacío la quita.",
+  "diagram.labelHint": "Haz doble clic en una flecha para escribir encima, o selecciónala y pulsa F2. Vacío la quita.",
   "diagram.labelApply": "Aplicar",
   "diagram.labelNone": "Ningún conector seleccionado: haz clic antes en una línea.",
   "diagram.labelDone": "Etiqueta aplicada.",
@@ -2294,4 +2294,5 @@ export const es: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "primeros {n} de {tot} — clic para añadir",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Crea un planificador enlazado para pantalla o impresión",
+  "diagram.labelPlaceholder": "sí / no / si falla",
 };

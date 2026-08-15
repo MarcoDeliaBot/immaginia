@@ -1572,7 +1572,7 @@ export const sk: Record<TranslationKey, string> = {
   "critique.unreliable": "Príliš málo odpovedí, aby priemer niečo znamenal.",
   "critique.login": "Prihlás sa, aby si mohol napísať kritiku.",
   "diagram.label": "Popis na spojnici",
-  "diagram.labelHint": "Vyber spojnicu a napíš slovo, ktoré na ňu patrí — «áno», «nie», «ak zlyhá». Prázdne ho zmaže.",
+  "diagram.labelHint": "Dvojitým kliknutím na šípku na ňu napíšete text, alebo ju vyberte a stlačte F2. Prázdne ju odstráni.",
   "diagram.labelApply": "Použiť",
   "diagram.labelNone": "Nie je vybratá žiadna spojnica: klikni najprv na čiaru.",
   "diagram.labelDone": "Popis použitý.",
@@ -2294,4 +2294,5 @@ export const sk: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "prvých {n} z {tot} — kliknutím pridáš",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Vytvorte prepojený plánovač na obrazovku alebo tlač",
+  "diagram.labelPlaceholder": "áno / nie / ak zlyhá",
 };

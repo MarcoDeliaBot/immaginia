@@ -1572,7 +1572,7 @@ export const mt: Record<TranslationKey, string> = {
   "critique.unreliable": "Wisq ftit tweġibiet biex il-medja tfisser xi ħaġa.",
   "critique.login": "Idħol biex tikteb kritika.",
   "diagram.label": "Tikketta fuq il-konnettur",
-  "diagram.labelHint": "Agħżel konnettur u ikteb il-kelma li tmur fuqu — «iva», «le», «jekk ifalli». Vojt ineħħiha.",
+  "diagram.labelHint": "Ikklikkja darbtejn fuq vleġġa biex tikteb fuqha, jew agħżilha u agħfas F2. Vojt ineħħiha.",
   "diagram.labelApply": "Applika",
   "diagram.labelNone": "L-ebda konnettur magħżul: l-ewwel ikklikkja fuq linja.",
   "diagram.labelDone": "Tikketta applikata.",
@@ -2294,4 +2294,5 @@ export const mt: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "l-ewwel {n} minn {tot} — ikklikkja biex iżżid",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Oħloq planner marbut għall-iskrin jew l-istampar",
+  "diagram.labelPlaceholder": "iva / le / jekk ifalli",
 };

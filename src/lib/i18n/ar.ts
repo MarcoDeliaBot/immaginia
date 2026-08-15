@@ -509,7 +509,7 @@ export const ar: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "تُدفع كل شهر. مع الخطة السنوية تكون {mesi} أشهر مجانية.",
   "pro.beta.pill": "قريبًا — غير متاح للشراء بعد",
   "pro.beta.avviso": "الخطط المدفوعة لم تُفعَّل بعد، لذا لا يمكن شراء أي شيء اليوم. هذه الأسعار تقول كم سيكلّف Pro، لا كم يكلّف الآن.",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "اطّلع على جميع الخطط",
   // ── da en-account.ts ──
   "account.profile": "الملف الشخصي",
   "account.subscription": "الاشتراك",
@@ -1543,7 +1543,7 @@ export const ar: Record<TranslationKey, string> = {
   "collage.gap": "المسافة بين الصور",
   "collage.slots": "{n} صور",
   "diagram.label": "تسمية على خط الوصل",
-  "diagram.labelHint": "حدد خط وصل واكتب الكلمة التي توضع عليه — «نعم»، «لا»، «إذا فشل». تركه فارغًا يزيلها.",
+  "diagram.labelHint": "انقر نقرًا مزدوجًا على سهم للكتابة عليه، أو حدّده واضغط F2. الفراغ يزيله.",
   "diagram.labelApply": "تطبيق",
   "diagram.labelNone": "لم يُحدَّد أي خط وصل: انقر على خط أولًا.",
   "diagram.labelDone": "تم تطبيق التسمية.",
@@ -2206,4 +2206,5 @@ export const ar: Record<TranslationKey, string> = {
   "video.trans.scorri": "انزلاق",
   "video.transHint": "المقطعان يتقاسمان هذا الوقت، لذا يقصر الفيلم. وبين المقاطع القصيرة تتقلّص المدة من تلقاء نفسها.",
   "video.transJoinFailed": "لم تُطبَّق الانتقالات على الملف: جُمعت المقاطع بقطعات حادة.",
+  "diagram.labelPlaceholder": "نعم / لا / إذا فشل",
 };

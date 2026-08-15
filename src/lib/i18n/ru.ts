@@ -1569,7 +1569,7 @@ export const ru: Record<TranslationKey, string> = {
   "critique.unreliable": "Слишком мало ответов, чтобы среднее что-то значило.",
   "critique.login": "Войди, чтобы написать критику.",
   "diagram.label": "Подпись на соединителе",
-  "diagram.labelHint": "Выбери соединитель и напиши слово, которое на нём стоит — «да», «нет», «если не выйдет». Пустое его убирает.",
+  "diagram.labelHint": "Дважды щёлкните по стрелке, чтобы написать на ней, или выделите её и нажмите F2. Пусто — удалить.",
   "diagram.labelApply": "Применить",
   "diagram.labelNone": "Соединитель не выбран: сначала щёлкни по линии.",
   "diagram.labelDone": "Подпись применена.",
@@ -2291,4 +2291,5 @@ export const ru: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "первые {n} из {tot} — нажми, чтобы добавить",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Создайте связанный планер для экрана или печати",
+  "diagram.labelPlaceholder": "да / нет / если не удалось",
 };

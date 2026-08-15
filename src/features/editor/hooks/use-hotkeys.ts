@@ -2,6 +2,15 @@ import { fabric } from "fabric";
 import { useRef } from "react";
 import { useEvent } from "react-use";
 
+import {
+  apriEtichettaConnettore,
+  selectedConnectorId,
+} from "@/features/editor/utils/connector-links";
+import {
+  apriTestoDellaForma,
+  puoAvereTestoDentro,
+} from "@/features/editor/utils/shape-text";
+
 // Spostamento con le frecce: 1px, con Shift 10px (standard Canva/Figma).
 const NUDGE: Record<string, [number, number]> = {
   ArrowUp: [0, -1],
@@ -55,6 +64,29 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
         canvas.requestRenderAll();
       }
       return;
+    }
+
+    // F2 = scrivi sulla freccia selezionata (voce 43, 13/8). È la strada da
+    // tastiera per le etichette dei connettori: col mouse è il doppio clic,
+    // ma un doppio clic non lo si può fare senza mouse, e un'etichetta
+    // raggiungibile solo col mouse non è raggiungibile da tutti. F2 è il tasto
+    // che ovunque significa «rinomina questo».
+    if (event.key === "F2" && canvas) {
+      const id = selectedConnectorId(canvas);
+      if (id) {
+        event.preventDefault();
+        apriEtichettaConnettore(canvas, id);
+        return;
+      }
+      // …e se non è una freccia ma una CASELLA, lo stesso tasto ci scrive
+      // dentro. Col mouse è il doppio clic; senza mouse un doppio clic non
+      // esiste, e una casella su cui si può scrivere solo col mouse non è una
+      // casella su cui possono scrivere tutti.
+      const attivo = canvas.getActiveObject();
+      if (puoAvereTestoDentro(attivo) && apriTestoDellaForma(canvas, attivo)) {
+        event.preventDefault();
+        return;
+      }
     }
 
     // delete key

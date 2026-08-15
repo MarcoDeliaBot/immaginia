@@ -1572,7 +1572,7 @@ export const fi: Record<TranslationKey, string> = {
   "critique.unreliable": "Liian vähän vastauksia, jotta keskiarvo merkitsisi mitään.",
   "critique.login": "Kirjaudu sisään kirjoittaaksesi kritiikin.",
   "diagram.label": "Nimike liittimessä",
-  "diagram.labelHint": "Valitse liitin ja kirjoita sana, joka siihen kuuluu — «kyllä», «ei», «jos epäonnistuu». Tyhjä poistaa sen.",
+  "diagram.labelHint": "Kaksoisnapsauta nuolta kirjoittaaksesi siihen tai valitse se ja paina F2. Tyhjä poistaa sen.",
   "diagram.labelApply": "Käytä",
   "diagram.labelNone": "Yhtään liitintä ei ole valittu: napsauta ensin viivaa.",
   "diagram.labelDone": "Nimike lisätty.",
@@ -2294,4 +2294,5 @@ export const fi: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "ensimmäiset {n} / {tot} — lisää napsauttamalla",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Luo linkitetty planneri näytölle tai tulostukseen",
+  "diagram.labelPlaceholder": "kyllä / ei / jos epäonnistuu",
 };

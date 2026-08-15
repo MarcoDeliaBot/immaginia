@@ -1572,7 +1572,7 @@ export const ga: Record<TranslationKey, string> = {
   "critique.unreliable": "Rófhreagraí beaga le go gciallódh an meán aon rud.",
   "critique.login": "Logáil isteach chun léirmheas a scríobh.",
   "diagram.label": "Lipéad ar an nascóir",
-  "diagram.labelHint": "Roghnaigh nascóir agus scríobh an focal a théann air — «tá», «níl», «má theipeann». Baineann folamh é.",
+  "diagram.labelHint": "Déan cliceáil dhúbailte ar shaighead chun scríobh uirthi, nó roghnaigh í agus brúigh F2. Folamh a bhaineann di.",
   "diagram.labelApply": "Cuir i bhfeidhm",
   "diagram.labelNone": "Níl nascóir roghnaithe: cliceáil ar líne ar dtús.",
   "diagram.labelDone": "Lipéad curtha i bhfeidhm.",
@@ -2294,4 +2294,5 @@ export const ga: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "an chéad {n} as {tot} — cliceáil chun cur leis",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Cruthaigh pleanálaí nasctha don scáileán nó don chló",
+  "diagram.labelPlaceholder": "tá / níl / má theipeann air",
 };

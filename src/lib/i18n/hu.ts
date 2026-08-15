@@ -1572,7 +1572,7 @@ export const hu: Record<TranslationKey, string> = {
   "critique.unreliable": "Túl kevés válasz ahhoz, hogy az átlag jelentsen valamit.",
   "critique.login": "Lépj be, hogy kritikát írhass.",
   "diagram.label": "Felirat az összekötőn",
-  "diagram.labelHint": "Jelölj ki egy összekötőt, és írd rá a szót — «igen», «nem», «ha nem sikerül». Ha üresen hagyod, eltűnik.",
+  "diagram.labelHint": "Kattints duplán egy nyílra, hogy ráírj, vagy jelöld ki és nyomd meg az F2-t. Üresen törli.",
   "diagram.labelApply": "Alkalmaz",
   "diagram.labelNone": "Nincs kijelölt összekötő: kattints előbb egy vonalra.",
   "diagram.labelDone": "Felirat alkalmazva.",
@@ -2294,4 +2294,5 @@ export const hu: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "az első {n} / {tot} — kattints a hozzáadáshoz",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Készíts összekapcsolt tervezőt képernyőre vagy nyomtatásra",
+  "diagram.labelPlaceholder": "igen / nem / ha nem sikerül",
 };

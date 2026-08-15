@@ -1572,7 +1572,7 @@ export const de: Record<TranslationKey, string> = {
   "critique.unreliable": "Zu wenige Antworten, als dass der Durchschnitt etwas aussagt.",
   "critique.login": "Melde dich an, um eine Kritik zu schreiben.",
   "diagram.label": "Beschriftung am Verbinder",
-  "diagram.labelHint": "Wähle einen Verbinder und schreibe das Wort darauf — «ja», «nein», «wenn es fehlschlägt». Leer entfernt es.",
+  "diagram.labelHint": "Doppelklick auf einen Pfeil, um darauf zu schreiben, oder auswählen und F2 drücken. Leer entfernt sie.",
   "diagram.labelApply": "Anwenden",
   "diagram.labelNone": "Kein Verbinder ausgewählt: klicke zuerst auf eine Linie.",
   "diagram.labelDone": "Beschriftung angewendet.",
@@ -2294,4 +2294,5 @@ export const de: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "die ersten {n} von {tot} — zum Hinzufügen klicken",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Erstelle einen verknüpften Planer für Bildschirm oder Druck",
+  "diagram.labelPlaceholder": "ja / nein / wenn es fehlschlägt",
 };

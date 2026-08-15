@@ -1572,7 +1572,7 @@ export const eu: Record<TranslationKey, string> = {
   "critique.unreliable": "Erantzun gutxiegi batez bestekoak ezer esan dezan.",
   "critique.login": "Sartu kritika bat idazteko.",
   "diagram.label": "Etiketa lotailuan",
-  "diagram.labelHint": "Hautatu lotailu bat eta idatzi gainean doan hitza — «bai», «ez», «huts eginez gero». Hutsik uzteak kentzen du.",
+  "diagram.labelHint": "Egin klik bikoitza gezi batean gainean idazteko, edo hautatu eta sakatu F2. Hutsik kentzen du.",
   "diagram.labelApply": "Aplikatu",
   "diagram.labelNone": "Ez dago lotailurik hautatuta: egin klik lehenengo marra batean.",
   "diagram.labelDone": "Etiketa aplikatuta.",
@@ -2294,4 +2294,5 @@ export const eu: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "lehen {n} / {tot} — egin klik gehitzeko",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Sortu estekatutako planner bat pantailarako edo inprimatzeko",
+  "diagram.labelPlaceholder": "bai / ez / huts egiten badu",
 };

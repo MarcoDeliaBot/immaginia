@@ -1572,7 +1572,7 @@ export const hr: Record<TranslationKey, string> = {
   "critique.unreliable": "Premalo odgovora da bi prosjek nešto značio.",
   "critique.login": "Prijavi se da napišeš kritiku.",
   "diagram.label": "Oznaka na spojnici",
-  "diagram.labelHint": "Odaberi spojnicu i napiši riječ koja ide na nju — «da», «ne», «ako ne uspije». Prazno je briše.",
+  "diagram.labelHint": "Dvaput kliknite strelicu da biste pisali po njoj ili je odaberite i pritisnite F2. Prazno je uklanja.",
   "diagram.labelApply": "Primijeni",
   "diagram.labelNone": "Nije odabrana nijedna spojnica: klikni prvo na crtu.",
   "diagram.labelDone": "Oznaka primijenjena.",
@@ -2294,4 +2294,5 @@ export const hr: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "prvih {n} od {tot} — klikni za dodavanje",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Izradite povezani planer za zaslon ili ispis",
+  "diagram.labelPlaceholder": "da / ne / ako ne uspije",
 };

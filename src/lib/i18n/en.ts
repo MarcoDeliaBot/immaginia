@@ -623,6 +623,8 @@ export const en = {
   "pro.prezzo.notaMensile": "Billed every month. With the yearly plan {mesi} months are free.",
   "pro.beta.pill": "Coming soon — not on sale yet",
   "pro.beta.avviso": "Paid plans are not switched on yet, so nothing can be bought today. These prices say what Pro will cost, not what it costs now.",
-  "pro.beta.cta": "See all the plans",} as const;
+  "pro.beta.cta": "See all the plans",
+  "diagram.labelPlaceholder": "yes / no / if it fails",
+} as const;
 
 export type TranslationKey = keyof typeof en;

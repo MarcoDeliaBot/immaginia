@@ -509,7 +509,7 @@ export const zh: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "每月收费。选择年付则有{mesi}个月免费。",
   "pro.beta.pill": "即将推出——暂未开售",
   "pro.beta.avviso": "付费方案还没有开启，所以今天买不了任何东西。这些价格说的是 Pro 将来要多少钱，不是现在要多少钱。",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "查看所有方案",
   // ── da en-account.ts ──
   "account.profile": "个人资料",
   "account.subscription": "订阅",
@@ -1543,7 +1543,7 @@ export const zh: Record<TranslationKey, string> = {
   "collage.gap": "照片之间的间距",
   "collage.slots": "{n} 张照片",
   "diagram.label": "连接线上的标签",
-  "diagram.labelHint": "选中一条连接线，写上要标在它上面的词——“是”“否”“失败时”。留空即可删除。",
+  "diagram.labelHint": "双击箭头即可在上面写字，或选中后按 F2。留空即删除。",
   "diagram.labelApply": "应用",
   "diagram.labelNone": "没有选中连接线：请先点击一条线。",
   "diagram.labelDone": "标签已应用。",
@@ -2206,4 +2206,5 @@ export const zh: Record<TranslationKey, string> = {
   "video.trans.scorri": "滑动",
   "video.transHint": "两个片段共享这段时间，所以成片会变短。在短片段之间，时长会自动缩短。",
   "video.transJoinFailed": "转场没有应用到文件上：片段是用硬切拼接起来的。",
+  "diagram.labelPlaceholder": "是 / 否 / 如果失败",
 };

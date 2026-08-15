@@ -1572,7 +1572,7 @@ export const nl: Record<TranslationKey, string> = {
   "critique.unreliable": "Te weinig antwoorden om het gemiddelde iets te laten zeggen.",
   "critique.login": "Log in om kritiek te schrijven.",
   "diagram.label": "Label op de verbinding",
-  "diagram.labelHint": "Selecteer een verbinding en schrijf het woord erop — «ja», «nee», «als het mislukt». Leeg verwijdert het.",
+  "diagram.labelHint": "Dubbelklik op een pijl om erop te schrijven, of selecteer hem en druk op F2. Leeg verwijdert hem.",
   "diagram.labelApply": "Toepassen",
   "diagram.labelNone": "Geen verbinding geselecteerd: klik eerst op een lijn.",
   "diagram.labelDone": "Label toegepast.",
@@ -2294,4 +2294,5 @@ export const nl: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "eerste {n} van {tot} — klik om toe te voegen",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Maak een gekoppelde planner voor scherm of print",
+  "diagram.labelPlaceholder": "ja / nee / als het mislukt",
 };

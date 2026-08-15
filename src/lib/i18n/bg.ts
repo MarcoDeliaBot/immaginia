@@ -1572,7 +1572,7 @@ export const bg: Record<TranslationKey, string> = {
   "critique.unreliable": "Твърде малко отговори, за да значи нещо средното.",
   "critique.login": "Влез, за да напишеш критика.",
   "diagram.label": "Етикет на връзката",
-  "diagram.labelHint": "Избери връзка и напиши думата, която стои върху нея — «да», «не», «ако се провали». Празно я маха.",
+  "diagram.labelHint": "Щракнете двукратно върху стрелка, за да пишете върху нея, или я изберете и натиснете F2. Празно я премахва.",
   "diagram.labelApply": "Приложи",
   "diagram.labelNone": "Няма избрана връзка: кликни първо върху линия.",
   "diagram.labelDone": "Етикетът е приложен.",
@@ -2294,4 +2294,5 @@ export const bg: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "първите {n} от {tot} — щракни, за да добавиш",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Създайте свързан планер за екран или печат",
+  "diagram.labelPlaceholder": "да / не / ако се провали",
 };

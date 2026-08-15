@@ -1572,7 +1572,7 @@ export const is: Record<TranslationKey, string> = {
   "critique.unreliable": "Of fá svör til að meðaltalið segi eitthvað.",
   "critique.login": "Skráðu þig inn til að skrifa gagnrýni.",
   "diagram.label": "Merki á tengingunni",
-  "diagram.labelHint": "Veldu tengingu og skrifaðu orðið sem á að standa á henni — «já», «nei», «ef það mistekst». Autt fjarlægir það.",
+  "diagram.labelHint": "Tvísmelltu á ör til að skrifa á hana, eða veldu hana og ýttu á F2. Tómt fjarlægir hana.",
   "diagram.labelApply": "Beita",
   "diagram.labelNone": "Engin tenging valin: smelltu fyrst á línu.",
   "diagram.labelDone": "Merki sett á.",
@@ -2294,4 +2294,5 @@ export const is: Record<TranslationKey, string> = {
   "shapes.library.count.parziale": "fyrstu {n} af {tot} — smelltu til að bæta við",
   "cockpit.create.planner": "Planner Studio",
   "cockpit.create.plannerHint": "Búðu til tengdan skipuleggjanda fyrir skjá eða prentun",
+  "diagram.labelPlaceholder": "já / nei / ef það mistekst",
 };
