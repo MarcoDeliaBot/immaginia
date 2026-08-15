@@ -2335,4 +2335,8 @@ export const ro: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Dacă te înscrii vei putea salva proiectele următoare. Încercarea asta nu se păstrează: rămâne în pagina asta până o închizi.",
   "editor.exit.demoRegistrati": "Înscrie-te",
   "editor.exit.demoRegistratiHint": "De atunci încolo proiectele tale se salvează. Încercarea asta nu.",
+  "ai.tenuta.titolo": "Generată, dar nesalvată în imaginile tale.",
+  "ai.tenuta.spiega": "Nu ai pierdut-o: este deja pe planșă. Reîncercarea salvează exact această imagine — nu generează alta și nu consumă o a doua operație.",
+  "ai.tenuta.riprova": "Reîncearcă salvarea",
+  "ai.tenuta.ok": "Salvată. O găsești printre imaginile tale.",
 };

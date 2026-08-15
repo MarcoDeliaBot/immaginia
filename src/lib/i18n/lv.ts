@@ -2335,4 +2335,8 @@ export const lv: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Ar kontu varēsi saglabāt nākamos darbus. Šis mēģinājums netiek paturēts: tas paliek šajā lapā, līdz to aizver.",
   "editor.exit.demoRegistrati": "Reģistrējies",
   "editor.exit.demoRegistratiHint": "No tā brīža tavi darbi tiek saglabāti. Šis mēģinājums nē.",
+  "ai.tenuta.titolo": "Izveidots, bet nav saglabāts tavos attēlos.",
+  "ai.tenuta.spiega": "Tu to neesi pazaudējis: tas jau ir uz audekla. Atkārtots mēģinājums saglabā to pašu attēlu — tas neizveido jaunu un nepatērē otru darbību.",
+  "ai.tenuta.riprova": "Mēģināt saglabāt vēlreiz",
+  "ai.tenuta.ok": "Saglabāts. Tu to atradīsi savos attēlos.",
 };

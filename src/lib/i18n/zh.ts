@@ -2247,4 +2247,8 @@ export const zh: Record<TranslationKey, string> = {
   "demo.blocco.resta": "注册后你以后的作品就能保存了。这次试用不会保留：关掉页面就没了。",
   "editor.exit.demoRegistrati": "注册",
   "editor.exit.demoRegistratiHint": "从那以后你的作品会保存。这次试用不会。",
+  "ai.tenuta.titolo": "已生成，但未保存到你的图片中。",
+  "ai.tenuta.spiega": "它没有丢失：它已经在画布上。重试只会保存这张图片，不会重新生成，也不会消耗第二次操作。",
+  "ai.tenuta.riprova": "重试保存",
+  "ai.tenuta.ok": "已保存。你可以在你的图片中找到它。",
 };

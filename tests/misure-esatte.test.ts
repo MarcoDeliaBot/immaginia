@@ -112,13 +112,18 @@ describe("la frase dice i due numeri, e non accusa la proporzione", () => {
 });
 
 // ═══ La consegna: 422 con la parola in codice giusta, e si conta lo stesso ══
+/** La chiave con cui l'immagine si conserva, e con cui si riprova (voce 131). */
+const CHIAVE = "6c7f2f7a-5f5b-4a5e-9f1a-2b3c4d5e6f70";
+
 const bancoConsegna = (vera: { width: number; height: number }) => {
   const chiamate = { conta: 0, conserva: 0 };
   const dipendenze: DipendenzeConsegna = {
     misura: async () => vera,
     conserva: async () => {
       chiamate.conserva += 1;
-      return "/api/files/x.png";
+      // Voce 131: chi conserva torna un ESITO, non un indirizzo — «non
+      // conservata» aveva tre significati diversi e uno solo merita una riprova.
+      return { stato: "conservata", indirizzo: "/api/files/x.png" } as const;
     },
     conta: async () => {
       chiamate.conta += 1;
@@ -136,6 +141,7 @@ describe("la consegna separa i due rifiuti", () => {
         contentType: "image/png",
         prompt: "una cartolina",
         chiesta: preset("cartolina"),
+        chiaveConservazione: CHIAVE,
       },
       dipendenze,
     );
@@ -156,6 +162,7 @@ describe("la consegna separa i due rifiuti", () => {
         contentType: "image/png",
         prompt: "una cartolina",
         chiesta: preset("cartolina"),
+        chiaveConservazione: CHIAVE,
       },
       dipendenze,
     );
@@ -176,6 +183,7 @@ describe("la consegna separa i due rifiuti", () => {
         contentType: "image/png",
         prompt: "un faro",
         chiesta: preset("orizzontale"),
+        chiaveConservazione: CHIAVE,
       },
       dipendenze,
     );
@@ -192,6 +200,7 @@ describe("la consegna separa i due rifiuti", () => {
         contentType: "image/png",
         prompt: "una cartolina",
         chiesta: p,
+        chiaveConservazione: CHIAVE,
       },
       dipendenze,
     );

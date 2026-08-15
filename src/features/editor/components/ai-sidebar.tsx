@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fabric } from "fabric";
 import { toast } from "sonner";
 import {
@@ -281,6 +281,65 @@ export const AiSidebar = ({
     return true;
   };
 
+  // ── IL SALVATAGGIO CHE NON È RIUSCITO (voce 131, 13/8) ────────────────────
+  //
+  // ⚠️ UN RIQUADRO, NON UN TOAST. Un avviso che sparisce dopo quattro secondi
+  // si porta via anche la riprova: chi stava disegnando lo vede con la coda
+  // dell'occhio e quando torna non c'è più niente da premere. Qui resta finché
+  // non è risolto, ed è l'unico modo in cui «offrire una riprova» vuol dire
+  // davvero offrirla.
+  //
+  // ⚠️ E l'immagine è già sulla tela, sempre: la generazione era riuscita, e
+  // quello che non è riuscito è solo il metterla via.
+  const [tenuta, setTenuta] = useState<{
+    fase: "da-riprovare" | "in-corso" | "recuperata";
+    chiave: string;
+    data: string;
+    prompt: string;
+  } | null>(null);
+  /** Vedi `genera-client.tsx`: una risposta tardiva non deve riscrivere il presente. */
+  const tentativoTenuta = useRef(0);
+  /**
+   * ⚠️ E il doppio clic si ferma qui, non con `disabled`: il pulsante diventa
+   * inerte al render **successivo**, mentre due pressioni dentro lo stesso
+   * fotogramma leggono lo stesso stato e partono tutte e due.
+   */
+  const tenutaInVolo = useRef(false);
+
+  const riprovaTenuta = async () => {
+    if (!tenuta || tenuta.fase === "in-corso") return;
+    if (tenutaInVolo.current) return;
+    tenutaInVolo.current = true;
+    const numero = (tentativoTenuta.current += 1);
+    setTenuta({ ...tenuta, fase: "in-corso" });
+    try {
+      // ⚠️ `fetch` grezzo e non il client tipizzato: questa rotta sta in catena
+      // ma il corpo porta un data URL da megabyte, e passare di qui la tiene
+      // accanto alla sua logica invece che dentro un hook che nessun altro usa.
+      const r = await fetch("/api/ai/immagini/riprova", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chiave: tenuta.chiave,
+          data: tenuta.data,
+          prompt: tenuta.prompt,
+        }),
+      });
+      const b = (await r.json().catch(() => ({}))) as { ok?: boolean };
+      if (tentativoTenuta.current !== numero) return;
+      setTenuta(
+        r.ok && b.ok
+          ? { ...tenuta, fase: "recuperata" }
+          : { ...tenuta, fase: "da-riprovare" },
+      );
+    } catch {
+      if (tentativoTenuta.current !== numero) return;
+      setTenuta({ ...tenuta, fase: "da-riprovare" });
+    } finally {
+      tenutaInVolo.current = false;
+    }
+  };
+
   // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──
   // Marco l'ha nominata per nome fra le operazioni che devono avere i tre stati.
   // Qui c'è però una differenza vera dalle altre, e va detta: l'immagine **non
@@ -309,6 +368,22 @@ export const AiSidebar = ({
         const res = (await generate.mutateAsync({ prompt: imgPrompt })) as any;
         // Risposta arrivata ma vuota: è un fallimento, e porta con sé il motivo.
         if (!res?.data) throw new Error(res?.error ? String(res.error) : "");
+        // ⚠️ LA CHIAVE C'È **SOLO** QUANDO RIPROVARE HA SENSO (voce 131): piano
+        // che non conserva e sessione assente non producono nessun cartello.
+        // Sta qui dentro, e non dopo `corsaConImmagine`: è l'unico punto in cui
+        // la risposta del server è ancora in mano a qualcuno — `lavora`
+        // restituisce i byte, non il resto del corpo.
+        const chiaveTenuta = res?.conservazione?.riprova;
+        setTenuta(
+          chiaveTenuta
+            ? {
+                fase: "da-riprovare",
+                chiave: String(chiaveTenuta),
+                data: res.data as string,
+                prompt: imgPrompt,
+              }
+            : null,
+        );
         return res.data as string;
       },
       inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
@@ -359,6 +434,64 @@ export const AiSidebar = ({
         description={t("ai.hub.desc")}
       />
       <ScrollArea>
+        {/* ⚠️ FUORI DAI `mode`, E APPOSTA: chi ha appena generato spesso torna
+            al menu o passa a un altro strumento, e un avviso legato a una sola
+            schermata sparirebbe proprio mentre serve. Resta finché non è
+            risolto. */}
+        {tenuta && tenuta.fase !== "recuperata" && (
+          // ⚠️ `role="status"`: il riquadro COMPARE dopo la generazione, e chi
+          // non guarda lo schermo non ha nessun altro modo di sapere che
+          // l'immagine non è stata messa via — cioè la riprova sarebbe offerta
+          // soltanto a chi vede. `polite` e non `assertive`: la generazione è
+          // riuscita, non c'è niente da interrompere. È la convenzione già usata
+          // negli altri avvisi ambra (per esempio `planner-catalog-drawer.tsx`).
+          <div
+            data-testid="ai-tenuta-avviso"
+            role="status"
+            aria-live="polite"
+            className="m-4 rounded-xl border border-amber-300 bg-amber-50 p-3"
+          >
+            <p className="text-[14px] font-semibold text-amber-900">
+              {t("ai.tenuta.titolo")}
+            </p>
+            <p className="mt-1 text-[13px] leading-snug text-amber-800">
+              {t("ai.tenuta.spiega")}
+            </p>
+            <Button
+              type="button"
+              data-testid="ai-tenuta-riprova"
+              disabled={tenuta.fase === "in-corso"}
+              aria-busy={tenuta.fase === "in-corso"}
+              onClick={() => void riprovaTenuta()}
+              className="mt-3 h-10 w-full items-center justify-center gap-2 bg-amber-600 text-[14px] text-white hover:bg-amber-700"
+            >
+              {/* ⚠️ IL TESTO RESTA ANCHE MENTRE GIRA, e non è una scelta grafica.
+                  Prima, durante il salvataggio, il pulsante conteneva SOLO la
+                  rotellina: un pulsante senza testo è un pulsante senza nome
+                  accessibile — «pulsante», e basta, per chi lo ascolta. Adesso la
+                  rotellina è decorazione (`aria-hidden`), lo stato lo porta
+                  `aria-busy`, e il nome non se ne va mai: in tutte e 36 le lingue,
+                  senza una chiave in più da tradurre. */}
+              {tenuta.fase === "in-corso" && (
+                <Loader className="size-4 animate-spin" aria-hidden="true" />
+              )}
+              {t("ai.tenuta.riprova")}
+            </Button>
+          </div>
+        )}
+        {tenuta?.fase === "recuperata" && (
+          // Anche il lieto fine si annuncia: chi ha premuto «Riprova» deve poter
+          // sapere com'è andata senza guardare lo schermo.
+          <p
+            data-testid="ai-tenuta-ok"
+            role="status"
+            aria-live="polite"
+            className="m-4 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-[13.5px] leading-snug text-emerald-900"
+          >
+            {t("ai.tenuta.ok")}
+          </p>
+        )}
+
         {mode === "menu" && (
           <div className="p-4 space-y-3">
             <div className="grad-magia text-white rounded-xl p-4">

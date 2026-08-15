@@ -2247,4 +2247,8 @@ export const ko: Record<TranslationKey, string> = {
   "demo.blocco.resta": "가입하면 다음 작업부터 저장돼. 이번 시도는 보관되지 않아. 닫을 때까지 이 페이지에 있을 뿐이야.",
   "editor.exit.demoRegistrati": "가입하기",
   "editor.exit.demoRegistratiHint": "그때부터 네 작업은 저장돼. 이번 시도는 아니야.",
+  "ai.tenuta.titolo": "생성했지만 내 이미지에 저장하지 못했습니다.",
+  "ai.tenuta.spiega": "잃어버린 것은 아닙니다. 이미 캔버스에 있습니다. 다시 시도하면 같은 이미지를 저장할 뿐, 새로 생성하지 않고 두 번째 작업도 소모하지 않습니다.",
+  "ai.tenuta.riprova": "저장 다시 시도",
+  "ai.tenuta.ok": "저장했습니다. 내 이미지에서 찾을 수 있습니다.",
 };

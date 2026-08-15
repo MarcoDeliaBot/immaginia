@@ -2335,4 +2335,8 @@ export const it: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Registrandoti potrai salvare i tuoi prossimi progetti. Questa prova non viene conservata: resta su questa pagina finché non la chiudi.",
   "editor.exit.demoRegistrati": "Registrati",
   "editor.exit.demoRegistratiHint": "Da lì in poi i tuoi progetti si salvano. Questa prova no.",
+  "ai.tenuta.titolo": "Generata, ma non è finita fra le tue immagini.",
+  "ai.tenuta.spiega": "Non l'hai persa: è già sulla tela. La riprova salva questa stessa immagine — non ne genera un'altra e non consuma una seconda operazione.",
+  "ai.tenuta.riprova": "Riprova il salvataggio",
+  "ai.tenuta.ok": "Salvata. La ritrovi fra le tue immagini.",
 };

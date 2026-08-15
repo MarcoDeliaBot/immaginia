@@ -13,6 +13,15 @@ import {
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
 // dentro niente di quel modulo.
 import type { DipendenzeConsegna } from "@/lib/server/consegna-immagine";
+// ⚠️ Questo invece si importa DAVVERO, ed è voluto: è un modulo puro — tipi,
+// una regexp e uno `switch` — senza database e senza rete. Sono le decisioni
+// che distinguono «non previsto» da un guasto vero, e vanno prese qui.
+import {
+  chiaveConservazioneValida,
+  conEsitoIntatto,
+  motivoDaErrore,
+  type EsitoConservazione,
+} from "@/lib/conservazione-generata";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 // Le regole del formato intermedio dei diagrammi: le stesse che gira il
@@ -132,34 +141,70 @@ const segnaOperazione = async (c: Context, operazione: OperazioneAi) => {
 // principale e ripiego su Space) e devono comportarsi allo stesso modo. La
 // regola, i limiti e la potatura stanno in `lib/server/immagini-generate.ts`.
 //
-// ⚠️ Tornano sempre `null` invece di sollevare. Chi chiama ha gia' in mano
-// un'immagine riuscita: qualunque cosa vada storta nel conservarla, quella
-// immagine si consegna comunque. Il campo `tenuta` nella risposta e'
-// FACOLTATIVO proprio per questo — c'e' se e' stata conservata, non c'e' se la
-// persona non ha il Pro o se il salvataggio non e' riuscito.
+// ⚠️ NON SOLLEVANO MAI. Chi chiama ha gia' in mano un'immagine riuscita:
+// qualunque cosa vada storta nel conservarla, quella immagine si consegna
+// comunque.
+//
+// ⚠️ **MA ADESSO DICONO ANCHE PERCHE'** (voce 131, 13/8). Prima tornavano
+// `null` per tre cose diverse — piano che non conserva, nessuna sessione,
+// guasto vero — e chi legge non poteva distinguerle: la pagina taceva anche
+// quando avrebbe dovuto avvisare, e chi paga il Pro non aveva modo di
+// accorgersi che una volta la sua immagine non era stata messa via.
 // ─────────────────────────────────────────────────────────────────────────────
 const tieni = async (
   c: Context,
-  dati: Buffer,
-  contentType: string,
-  prompt: string,
-  size: { width: number; height: number },
-): Promise<string | null> => {
+  richiesta: {
+    dati: Buffer;
+    contentType: string;
+    prompt: string;
+    misura: { width: number; height: number };
+    chiave: string;
+  },
+  tentativo: "primo" | "riprova",
+): Promise<EsitoConservazione> => {
+  const userId = c.get("authUser")?.token?.id;
+  if (!userId) return { stato: "non-autorizzata" };
+  let esito: EsitoConservazione;
   try {
-    const userId = c.get("authUser")?.token?.id;
-    if (!userId) return null;
     const { salvaImmagineGenerata } = await import("@/lib/server/immagini-generate");
-    return await salvaImmagineGenerata(
+    esito = await salvaImmagineGenerata(
       String(userId),
-      dati,
-      contentType,
-      prompt,
-      size.width,
-      size.height,
+      richiesta.chiave,
+      richiesta.dati,
+      richiesta.contentType,
+      richiesta.prompt,
+      richiesta.misura.width,
+      richiesta.misura.height,
     );
-  } catch {
-    return null;
+  } catch (errore) {
+    // Non dovrebbe arrivarci niente — quella funzione ha gia' il suo `catch` —
+    // ma un errore mangiato qui tornerebbe a essere il silenzio di prima.
+    console.error("[immagini] conservazione non riuscita", errore);
+    esito = { stato: "fallita", motivo: motivoDaErrore(errore) };
   }
+  if (esito.stato !== "fallita") return esito;
+  // ⚠️ Si ASPETTA la scrittura invece di lasciarla per strada: su Vercel la
+  // funzione muore con la risposta, e una nota presa dopo non e' una nota.
+  //
+  // ⚠️ MA SI ASPETTA DENTRO `conEsitoIntatto`, ed e' la parte che mancava
+  // (15/8). Qui c'era scritto che aspettare non poteva far fallire una consegna
+  // riuscita, «perche' il modulo inghiotte gia' i propri errori». Vero della
+  // funzione, falso del modo in cui la si raggiunge: l'`import()` carica
+  // `@/db/drizzle`, che SOLLEVA DURANTE IL CARICAMENTO quando `DATABASE_URL`
+  // c'e' ma e' vuota. In quello stato ogni generazione riuscita tornava 500 e
+  // l'immagine gia' pagata andava persa — per non essere riusciti a prendere
+  // nota di un guasto. Vedi `tests/conservazione-nota-non-rompe.test.ts`.
+  const fallita = esito;
+  return conEsitoIntatto(fallita, async () => {
+    const { registraConservazioneFallita } = await import(
+      "@/lib/server/conservazione-telemetria"
+    );
+    await registraConservazioneFallita({
+      userId: String(userId),
+      motivo: fallita.motivo,
+      tentativo,
+    });
+  });
 };
 
 // Misurare, conservare e contare: la decisione sta in
@@ -181,9 +226,36 @@ const dipendenzeConsegna = (c: Context): DipendenzeConsegna => ({
         console.error("[immagini] misura non riuscita", errore);
         return null;
       }),
-  conserva: (bytes, tipo, testo, misura) => tieni(c, bytes, tipo, testo, misura),
+  conserva: (richiesta) => tieni(c, richiesta, "primo"),
   conta: () => segnaOperazione(c, "generate-image"),
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// I BYTE DI UN DATA URL, CON IL LORO TIPO (voce 131).
+//
+// ⚠️ Il tipo si legge **dall'intestazione del data URL**, non da un campo a
+// parte della richiesta: sono la stessa informazione, e tenerne due copie vuol
+// dire che un giorno diranno cose diverse — con il tipo sbagliato l'oggetto
+// finirebbe su R2 con l'estensione di un'altra immagine.
+//
+// ⚠️ E si accettano solo le immagini. Questo pezzo di stringa arriva dal
+// browser e diventa il contenuto di un file nostro: `text/html` scritto in un
+// bucket che serviamo noi e' esattamente il modo in cui si regala una pagina
+// ospitata sul proprio dominio a chi la vuole usare per truffare qualcuno.
+// ─────────────────────────────────────────────────────────────────────────────
+const DATA_URL_IMMAGINE = /^data:(image\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)$/i;
+
+const byteDelDataUrl = (grezzo: string): { dati: Buffer; contentType: string } | null => {
+  const pezzi = DATA_URL_IMMAGINE.exec(grezzo.trim());
+  if (!pezzi) return null;
+  try {
+    const dati = Buffer.from(pezzi[2], "base64");
+    if (dati.byteLength === 0) return null;
+    return { dati, contentType: pezzi[1].toLowerCase() };
+  } catch {
+    return null;
+  }
+};
 
 // Ripiego gratuito: Space ufficiale FLUX.1-schnell (API Gradio, ZeroGPU).
 // infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
@@ -440,7 +512,13 @@ const app = new Hono()
           // Come lo sappiamo: dalla traccia del submit, non dall'eccezione.
           motivoDelFallimento: () => classificaFallimento(osservatore.traccia()),
         },
-        { prompt, chiesta: size },
+        // ⚠️ LA CHIAVE NASCE QUI, PRIMA DEL TENTATIVO (voce 131). È il nome con
+        // cui questa immagine si conserva, e con cui — se non ci riesce — si
+        // RIPETE lo stesso salvataggio invece di farne uno nuovo. Deciderla
+        // dentro chi conserva vorrebbe dire una chiave diversa a ogni giro,
+        // cioè una riprova che produce un secondo file, prenota una seconda
+        // volta i byte e aggiunge una seconda riga all'elenco.
+        { prompt, chiesta: size, chiaveConservazione: crypto.randomUUID() },
         // ⚠️ Le due strade passano di qui entrambe: sono la stessa immagine
         // consegnata alla stessa persona, e misurare o contare su una sola
         // vorrebbe dire che le proporzioni si controllano a giorni alterni e che
@@ -483,6 +561,97 @@ const app = new Hono()
     const { elencaImmaginiGenerate } = await import("@/lib/server/immagini-generate");
     return c.json({ immagini: await elencaImmaginiGenerate(String(userId)) });
   })
+  // ── RIPROVA IL SALVATAGGIO, E BASTA (voce 131, 13/8) ─────────────────────
+  //
+  // ⚠️ QUESTA ROTTA NON GENERA NIENTE, E NON PUÒ.
+  // Non chiama il fornitore, non ha il ripiego, non passa da `quotaEsaurita` e
+  // non chiama `segnaOperazione`. L'immagine ce l'ha già chi la manda: gliela
+  // abbiamo consegnata noi un minuto fa, insieme alla chiave con cui doveva
+  // essere conservata. Qui si ripete **solo** la seconda metà — la scrittura su
+  // R2 e la riga — che è la parte che non era riuscita.
+  //
+  // Le tre cose che rendono vero «nessun secondo addebito»:
+  //   1. `riprovaConservazione` non riceve nessuna fonte e nessun contatore:
+  //      non ha un modo di generare né di contare (vedi il suo file);
+  //   2. l'interruttore dell'AI **non** si guarda: spegnere le generazioni non
+  //      deve impedire a nessuno di mettere al sicuro una cosa già generata;
+  //   3. la quota del mese **non** si guarda e non si tocca: chi ha finito le
+  //      operazioni ha comunque diritto a conservare quella che ha appena
+  //      pagato.
+  //
+  // ⚠️ Resta il limite a raffica, che è un'altra cosa: protegge dalla ripetuta
+  // e non costa niente a chi preme una volta.
+  .post(
+    "/immagini/riprova",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        // La chiave del primo tentativo: è lei a rendere questa una ripetizione
+        // e non una scrittura nuova. La forma si controlla in
+        // `chiaveConservazioneValida`, non qui, perché è una decisione provata.
+        chiave: z.string().min(1).max(80),
+        // Gli stessi byte che abbiamo consegnato, come li ha ricevuti.
+        data: z.string().min(1).max(15_000_000),
+        prompt: z.string().max(2_000).optional(),
+      }),
+    ),
+    async (c) => {
+      const blocked = enforceAiRateLimit(c, "riprova-tenuta", 20);
+      if (blocked) return blocked;
+
+      const userId = c.get("authUser")?.token?.id;
+      if (!userId) return c.json({ ok: false, error: "non-autorizzato" }, 401);
+
+      const { chiave, data, prompt } = c.req.valid("json");
+      const chiavePulita = chiaveConservazioneValida(chiave);
+      if (!chiavePulita) return c.json({ ok: false, error: "chiave-non-valida" }, 400);
+
+      const immagine = byteDelDataUrl(data);
+      if (!immagine) return c.json({ ok: false, error: "immagine-non-valida" }, 400);
+
+      const { riprovaConservazione } = await import(
+        "@/lib/server/riprova-conservazione"
+      );
+      const esito = await riprovaConservazione(
+        {
+          dati: immagine.dati,
+          contentType: immagine.contentType,
+          prompt: prompt ?? "",
+          chiave: chiavePulita,
+        },
+        {
+          // Lo stesso misuratore della consegna, con lo stesso `catch`: se
+          // `sharp` non c'è, un caso previsto non deve diventare un 500 muto.
+          misura: (bytes) =>
+            import("@/lib/server/misura-immagine")
+              .then((modulo) => modulo.misuraImmagine(bytes))
+              .catch((errore) => {
+                console.error("[immagini] misura non riuscita", errore);
+                return null;
+              }),
+          conserva: (richiesta) => tieni(c, richiesta, "riprova"),
+        },
+      );
+
+      if (esito.stato === "conservata") {
+        // Il lieto fine si registra come si registra il guasto: senza, il
+        // pannello conterebbe dieci fallimenti dove nove sono stati recuperati
+        // in venti secondi.
+        //
+        // ⚠️ E dentro `conEsitoIntatto` come nella consegna — qui anzi era
+        // peggio: l'immagine E' STATA CONSERVATA, e un errore sollevato mentre
+        // si annota il lieto fine avrebbe risposto 500 su una cosa riuscita,
+        // mandando a premere di nuovo un pulsante che aveva gia' funzionato.
+        await conEsitoIntatto(null, () =>
+          import("@/lib/server/conservazione-telemetria").then((m) =>
+            m.registraConservazioneRecuperata(String(userId)),
+          ),
+        );
+      }
+      return c.json(esito.corpo, esito.codice);
+    },
+  )
   .delete("/immagini/:chiave{.+}", verifyAuth(), async (c) => {
     const userId = c.get("authUser")?.token?.id;
     if (!userId) return c.json({ ok: false }, 401);

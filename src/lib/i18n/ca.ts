@@ -2335,4 +2335,8 @@ export const ca: Record<TranslationKey, string> = {
   "demo.blocco.resta": "En registrar-te podràs desar els teus propers projectes. Aquesta prova no es conserva: es queda en aquesta pàgina fins que la tanquis.",
   "editor.exit.demoRegistrati": "Registra't",
   "editor.exit.demoRegistratiHint": "A partir d'aquí els teus projectes es desen. Aquesta prova no.",
+  "ai.tenuta.titolo": "Generada, però no desada a les teves imatges.",
+  "ai.tenuta.spiega": "No l'has perduda: ja és al llenç. Tornar-ho a provar desa aquesta mateixa imatge; no en genera una de nova ni consumeix una segona operació.",
+  "ai.tenuta.riprova": "Torna a provar el desament",
+  "ai.tenuta.ok": "Desada. La trobaràs entre les teves imatges.",
 };

@@ -2335,4 +2335,8 @@ export const is: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Með aðgangi geturðu vistað næstu verkefni. Þessi prufa er ekki geymd: hún er á þessari síðu þar til þú lokar henni.",
   "editor.exit.demoRegistrati": "Skráðu þig",
   "editor.exit.demoRegistratiHint": "Eftir það vistast verkefnin þín. Þessi prufa ekki.",
+  "ai.tenuta.titolo": "Búið til en ekki vistað meðal myndanna þinna.",
+  "ai.tenuta.spiega": "Þú hefur ekki tapað henni: hún er þegar á vinnusvæðinu. Ný tilraun vistar sömu mynd – hún býr ekki til nýja og eyðir ekki annarri aðgerð.",
+  "ai.tenuta.riprova": "Reyna að vista aftur",
+  "ai.tenuta.ok": "Vistað. Þú finnur hana meðal myndanna þinna.",
 };

@@ -2335,4 +2335,8 @@ export const sk: Record<TranslationKey, string> = {
   "demo.blocco.resta": "S účtom si uložíš ďalšie projekty. Tento pokus sa neuchováva: ostane na tejto stránke, kým ju nezavrieš.",
   "editor.exit.demoRegistrati": "Zaregistruj sa",
   "editor.exit.demoRegistratiHint": "Odvtedy sa tvoje projekty ukladajú. Tento pokus nie.",
+  "ai.tenuta.titolo": "Vytvorené, ale neuložené medzi tvoje obrázky.",
+  "ai.tenuta.spiega": "Nestratil sa: už je na plátne. Nový pokus uloží ten istý obrázok — nevytvorí nový a nespotrebuje druhú operáciu.",
+  "ai.tenuta.riprova": "Skúsiť uloženie znova",
+  "ai.tenuta.ok": "Uložené. Nájdeš ho medzi svojimi obrázkami.",
 };

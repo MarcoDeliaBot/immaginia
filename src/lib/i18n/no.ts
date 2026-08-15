@@ -2335,4 +2335,8 @@ export const no: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Med en konto kan du lagre de neste prosjektene dine. Dette forsøket blir ikke tatt vare på: det blir på siden til du lukker den.",
   "editor.exit.demoRegistrati": "Opprett konto",
   "editor.exit.demoRegistratiHint": "Derfra lagres prosjektene dine. Dette forsøket gjør det ikke.",
+  "ai.tenuta.titolo": "Generert, men ikke lagret blant bildene dine.",
+  "ai.tenuta.spiega": "Du har ikke mistet det: det ligger allerede på arbeidsflaten. Et nytt forsøk lagrer det samme bildet – det lager ikke et nytt og bruker ikke en ny operasjon.",
+  "ai.tenuta.riprova": "Prøv å lagre igjen",
+  "ai.tenuta.ok": "Lagret. Du finner det blant bildene dine.",
 };

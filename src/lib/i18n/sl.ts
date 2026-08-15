@@ -2335,4 +2335,8 @@ export const sl: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Z računom boš lahko shranil naslednje projekte. Ta poskus se ne ohrani: ostane na tej strani, dokler je ne zapreš.",
   "editor.exit.demoRegistrati": "Registriraj se",
   "editor.exit.demoRegistratiHint": "Od takrat naprej se tvoji projekti shranjujejo. Ta poskus ne.",
+  "ai.tenuta.titolo": "Ustvarjeno, a ni shranjeno med tvojimi slikami.",
+  "ai.tenuta.spiega": "Nisi je izgubil: že je na platnu. Ponovni poskus shrani isto sliko — ne ustvari nove in ne porabi druge operacije.",
+  "ai.tenuta.riprova": "Poskusi znova shraniti",
+  "ai.tenuta.ok": "Shranjeno. Našel jo boš med svojimi slikami.",
 };

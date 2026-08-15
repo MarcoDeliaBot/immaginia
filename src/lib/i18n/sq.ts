@@ -2332,4 +2332,8 @@ export const sq: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Me një llogari do të mund të ruash projektet e ardhshme. Kjo provë nuk ruhet: rri në këtë faqe derisa ta mbyllësh.",
   "editor.exit.demoRegistrati": "Regjistrohu",
   "editor.exit.demoRegistratiHint": "Që andej projektet e tua ruhen. Kjo provë jo.",
+  "ai.tenuta.titolo": "U krijua, por nuk u ruajt te imazhet e tua.",
+  "ai.tenuta.spiega": "Nuk e ke humbur: është tashmë në tabelë. Riprovimi ruan pikërisht këtë imazh — nuk krijon një të ri dhe nuk harxhon një veprim të dytë.",
+  "ai.tenuta.riprova": "Riprovo ruajtjen",
+  "ai.tenuta.ok": "U ruajt. Do ta gjesh te imazhet e tua.",
 };

@@ -2335,4 +2335,8 @@ export const et: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Kontoga saad oma järgmised tööd salvestada. Seda proovi ei hoita alles: see jääb sellele lehele, kuni selle sulged.",
   "editor.exit.demoRegistrati": "Loo konto",
   "editor.exit.demoRegistratiHint": "Sealt edasi sinu tööd salvestuvad. See proov mitte.",
+  "ai.tenuta.titolo": "Loodud, kuid pole sinu piltide hulka salvestatud.",
+  "ai.tenuta.spiega": "Sa pole seda kaotanud: see on juba lõuendil. Uus katse salvestab sama pildi — see ei loo uut ega kuluta teist toimingut.",
+  "ai.tenuta.riprova": "Proovi uuesti salvestada",
+  "ai.tenuta.ok": "Salvestatud. Leiad selle oma piltide hulgast.",
 };

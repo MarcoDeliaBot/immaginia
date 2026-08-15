@@ -75,7 +75,7 @@ const banco = (opzioni: {
       opzioni.conserva ??
       (async () => {
         chiamate.conserva += 1;
-        return "/api/files/x.png";
+        return { stato: "conservata", indirizzo: "/api/files/x.png" };
       }),
     conta:
       opzioni.conta ??
@@ -87,7 +87,14 @@ const banco = (opzioni: {
   return { fonti, dipendenze, chiamate };
 };
 
-const richiesta = { prompt: "un faro", chiesta: ORIZZONTALE };
+// ⚠️ La chiave della conservazione entra nella richiesta dalla voce 131: e'
+// quella con cui, se il salvataggio non riesce, si RIPETE lo stesso
+// salvataggio invece di farne uno nuovo.
+const richiesta = {
+  prompt: "un faro",
+  chiesta: ORIZZONTALE,
+  chiaveConservazione: "6c7f2f7a-5f5b-4a5e-9f1a-2b3c4d5e6f70",
+};
 
 describe("il ripiego parte quando deve — il controllo positivo del contatore", () => {
   it("il principale cade senza immagine: il ripiego parte e consegna", async () => {
@@ -175,7 +182,7 @@ describe("ottenuti i byte, NIENTE può far partire una seconda generazione", () 
       richiesta,
       {
         misura: misuraImmagine,
-        conserva: async () => null,
+        conserva: async () => ({ stato: "non-prevista" as const }),
         conta: async () => {},
       },
     );

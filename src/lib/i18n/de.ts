@@ -2335,4 +2335,8 @@ export const de: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Mit einem Konto kannst du deine nächsten Projekte speichern. Dieser Versuch wird nicht aufbewahrt: er bleibt auf dieser Seite, bis du sie schließt.",
   "editor.exit.demoRegistrati": "Anmelden",
   "editor.exit.demoRegistratiHint": "Ab dann werden deine Projekte gespeichert. Dieser Versuch nicht.",
+  "ai.tenuta.titolo": "Erzeugt, aber nicht in deinen Bildern gespeichert.",
+  "ai.tenuta.spiega": "Du hast es nicht verloren: Es liegt schon auf der Arbeitsfläche. Der neue Versuch speichert genau dieses Bild – er erzeugt kein neues und verbraucht keinen zweiten Vorgang.",
+  "ai.tenuta.riprova": "Speichern erneut versuchen",
+  "ai.tenuta.ok": "Gespeichert. Du findest es bei deinen Bildern.",
 };

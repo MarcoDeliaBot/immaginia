@@ -2335,4 +2335,8 @@ export const pl: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Z kontem zapiszesz swoje kolejne projekty. Ta próba nie jest zachowywana: zostaje na tej stronie, dopóki jej nie zamkniesz.",
   "editor.exit.demoRegistrati": "Załóż konto",
   "editor.exit.demoRegistratiHint": "Od tego momentu twoje projekty się zapisują. Ta próba nie.",
+  "ai.tenuta.titolo": "Wygenerowano, ale nie zapisano wśród twoich obrazów.",
+  "ai.tenuta.spiega": "Nie zniknął: jest już na obszarze roboczym. Ponowna próba zapisuje ten sam obraz — nie tworzy nowego i nie zużywa drugiej operacji.",
+  "ai.tenuta.riprova": "Spróbuj zapisać ponownie",
+  "ai.tenuta.ok": "Zapisano. Znajdziesz go wśród swoich obrazów.",
 };

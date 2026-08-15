@@ -2335,4 +2335,8 @@ export const hu: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Fiókkal elmentheted a következő munkáidat. Ez a próba nem marad meg: itt van az oldalon, amíg be nem zárod.",
   "editor.exit.demoRegistrati": "Regisztrálj",
   "editor.exit.demoRegistratiHint": "Onnantól a munkáid mentődnek. Ez a próba nem.",
+  "ai.tenuta.titolo": "Elkészült, de nem került a képeid közé.",
+  "ai.tenuta.spiega": "Nem veszett el: már a vásznon van. Az újrapróbálkozás ugyanezt a képet menti el — nem készít újat, és nem használ el egy második műveletet.",
+  "ai.tenuta.riprova": "Mentés újra",
+  "ai.tenuta.ok": "Elmentve. Megtalálod a képeid között.",
 };

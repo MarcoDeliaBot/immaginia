@@ -2335,4 +2335,8 @@ export const da: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Med en konto kan du gemme dine næste projekter. Det her forsøg bliver ikke gemt: det bliver på siden, indtil du lukker den.",
   "editor.exit.demoRegistrati": "Opret konto",
   "editor.exit.demoRegistratiHint": "Derfra bliver dine projekter gemt. Det her forsøg gør ikke.",
+  "ai.tenuta.titolo": "Genereret, men ikke gemt blandt dine billeder.",
+  "ai.tenuta.spiega": "Du har ikke mistet det: det ligger allerede på lærredet. Et nyt forsøg gemmer det samme billede – det laver ikke et nyt og bruger ikke en anden handling.",
+  "ai.tenuta.riprova": "Prøv at gemme igen",
+  "ai.tenuta.ok": "Gemt. Du finder det blandt dine billeder.",
 };

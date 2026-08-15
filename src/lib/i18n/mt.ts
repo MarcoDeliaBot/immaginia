@@ -2335,4 +2335,8 @@ export const mt: Record<TranslationKey, string> = {
   "demo.blocco.resta": "B'kont tkun tista' tissejvja l-proġetti li jmiss. Din il-prova ma tinżammx: tibqa' f'din il-paġna sakemm tagħlaqha.",
   "editor.exit.demoRegistrati": "Irreġistra",
   "editor.exit.demoRegistratiHint": "Minn hemm 'il quddiem il-proġetti tiegħek jiġu ssejvjati. Din il-prova le.",
+  "ai.tenuta.titolo": "Inħoloq, imma ma ġiex issejvjat fost l-istampi tiegħek.",
+  "ai.tenuta.spiega": "Ma tlifthiex: diġà tinsab fuq il-kanvas. Il-prova mill-ġdid tissejvja l-istess stampa — ma toħloqx waħda ġdida u ma tikkonsmax operazzjoni oħra.",
+  "ai.tenuta.riprova": "Erġa' pprova ssejvja",
+  "ai.tenuta.ok": "Issejvjat. Issibha fost l-istampi tiegħek.",
 };

@@ -2335,4 +2335,8 @@ export const ga: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Le cuntas beidh tú in ann do chuid tionscadal eile a shábháil. Ní choinnítear an triail seo: fanann sí ar an leathanach seo go dtí go ndúnann tú é.",
   "editor.exit.demoRegistrati": "Cláraigh",
   "editor.exit.demoRegistratiHint": "As sin amach sábhálfar do chuid tionscadal. Ní shábhálfar an triail seo.",
+  "ai.tenuta.titolo": "Cruthaíodh í, ach níor sábháladh i measc do chuid íomhánna í.",
+  "ai.tenuta.spiega": "Níor chaill tú í: tá sí ar an gcanbhás cheana. Sábhálann an dara hiarracht an íomhá chéanna — ní chruthaíonn sí ceann nua agus ní ídíonn sí oibríocht eile.",
+  "ai.tenuta.riprova": "Bain triail eile as an tsábháil",
+  "ai.tenuta.ok": "Sábháladh í. Gheobhaidh tú i measc do chuid íomhánna í.",
 };

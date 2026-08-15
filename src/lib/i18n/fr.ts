@@ -2332,4 +2332,8 @@ export const fr: Record<TranslationKey, string> = {
   "demo.blocco.resta": "En t'inscrivant tu pourras enregistrer tes prochains projets. Cet essai n'est pas conservé : il reste sur cette page jusqu'à ce que tu la fermes.",
   "editor.exit.demoRegistrati": "Inscris-toi",
   "editor.exit.demoRegistratiHint": "À partir de là tes projets sont enregistrés. Pas cet essai.",
+  "ai.tenuta.titolo": "Générée, mais pas enregistrée dans vos images.",
+  "ai.tenuta.spiega": "Vous ne l'avez pas perdue : elle est déjà sur le plan de travail. Réessayer enregistre cette même image, sans en générer une nouvelle ni consommer une seconde opération.",
+  "ai.tenuta.riprova": "Réessayer l'enregistrement",
+  "ai.tenuta.ok": "Enregistrée. Vous la retrouverez dans vos images.",
 };

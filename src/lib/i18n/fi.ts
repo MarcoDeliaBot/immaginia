@@ -2335,4 +2335,8 @@ export const fi: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Tilillä voit tallentaa seuraavat työsi. Tätä kokeilua ei säilytetä: se pysyy tällä sivulla, kunnes suljet sen.",
   "editor.exit.demoRegistrati": "Luo tili",
   "editor.exit.demoRegistratiHint": "Siitä eteenpäin työsi tallentuvat. Tämä kokeilu ei.",
+  "ai.tenuta.titolo": "Luotiin, mutta ei tallennettu kuviisi.",
+  "ai.tenuta.spiega": "Et menettänyt sitä: se on jo työtasolla. Uusi yritys tallentaa saman kuvan – se ei luo uutta eikä kuluta toista toimintoa.",
+  "ai.tenuta.riprova": "Yritä tallennusta uudelleen",
+  "ai.tenuta.ok": "Tallennettu. Löydät sen kuvistasi.",
 };

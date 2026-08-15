@@ -2335,4 +2335,8 @@ export const eu: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Izena emanda hurrengo proiektuak gorde ahal izango dituzu. Proba hau ez da gordetzen: orri honetan geratzen da ixten duzun arte.",
   "editor.exit.demoRegistrati": "Eman izena",
   "editor.exit.demoRegistratiHint": "Hortik aurrera zure proiektuak gordetzen dira. Proba hau ez.",
+  "ai.tenuta.titolo": "Sortu da, baina ez da zure irudien artean gorde.",
+  "ai.tenuta.spiega": "Ez duzu galdu: oihalean dago jada. Berriro saiatzeak irudi bera gordetzen du: ez du beste bat sortzen, ez du bigarren eragiketarik kontsumitzen.",
+  "ai.tenuta.riprova": "Saiatu berriro gordetzen",
+  "ai.tenuta.ok": "Gordeta. Zure irudien artean aurkituko duzu.",
 };

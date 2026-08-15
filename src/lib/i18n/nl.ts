@@ -2335,4 +2335,8 @@ export const nl: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Met een account kun je je volgende ontwerpen opslaan. Deze proef wordt niet bewaard: hij blijft op deze pagina tot je hem sluit.",
   "editor.exit.demoRegistrati": "Aanmelden",
   "editor.exit.demoRegistratiHint": "Vanaf dan worden je ontwerpen opgeslagen. Deze proef niet.",
+  "ai.tenuta.titolo": "Gegenereerd, maar niet opgeslagen bij je afbeeldingen.",
+  "ai.tenuta.spiega": "Je bent hem niet kwijt: hij staat al op het canvas. Opnieuw proberen bewaart precies deze afbeelding — het maakt er geen nieuwe en gebruikt geen tweede bewerking.",
+  "ai.tenuta.riprova": "Opslaan opnieuw proberen",
+  "ai.tenuta.ok": "Opgeslagen. Je vindt hem bij je afbeeldingen.",
 };

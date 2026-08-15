@@ -2335,4 +2335,8 @@ export const sv: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Med ett konto kan du spara dina nästa projekt. Det här försöket sparas inte: det stannar på sidan tills du stänger den.",
   "editor.exit.demoRegistrati": "Skapa konto",
   "editor.exit.demoRegistratiHint": "Därifrån sparas dina projekt. Det här försöket gör det inte.",
+  "ai.tenuta.titolo": "Skapad, men inte sparad bland dina bilder.",
+  "ai.tenuta.spiega": "Du har inte förlorat den: den ligger redan på arbetsytan. Ett nytt försök sparar samma bild – det skapar ingen ny och drar ingen andra åtgärd.",
+  "ai.tenuta.riprova": "Försök spara igen",
+  "ai.tenuta.ok": "Sparad. Du hittar den bland dina bilder.",
 };

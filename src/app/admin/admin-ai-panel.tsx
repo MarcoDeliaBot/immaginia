@@ -36,6 +36,15 @@ interface Dati {
   globale: number;
   perOperazione: { operazione: string; totale: number }[];
   persone: { userId: string; totale: number }[];
+  /** Voce 131: le immagini generate che non si è riusciti a conservare. */
+  conservazioni?: {
+    /** `false` = il registro non si è potuto leggere. Non è uno zero. */
+    leggibile: boolean;
+    fallite: number;
+    perMotivo: { motivo: string; totale: number }[];
+    recuperate: number;
+    persone: number;
+  };
 }
 
 /** I nomi che legge una persona, non quelli delle rotte. */
@@ -43,6 +52,22 @@ const NOMI: Record<string, string> = {
   "generate-image": "Generare immagini",
   "remove-bg": "Togliere lo sfondo",
   "magic-eraser": "Gomma magica",
+};
+
+/**
+ * Perché un salvataggio non è riuscito, in italiano (voce 131).
+ *
+ * ⚠️ Le parole in codice restano nei registri e nella risposta dell'API; qui si
+ * legge la frase. «spazio-non-risponde» scritto in un pannello non dice a
+ * nessuno da che parte guardare.
+ */
+const MOTIVI: Record<string, string> = {
+  "spazio-pieno": "Spazio esaurito (quota della persona o bacino comune)",
+  "spazio-non-disponibile": "Lo spazio ha rifiutato la scrittura",
+  "spazio-sospeso": "Scritture sospese o tetto di operazioni raggiunto",
+  "spazio-non-risponde": "Il contatore dello spazio non ha risposto",
+  registro: "L'oggetto è stato scritto ma la riga no: oggetto ritirato",
+  imprevisto: "Imprevisto (guarda i registri del server)",
 };
 
 export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
@@ -201,6 +226,66 @@ export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {
                   ))}
                 </ul>
               </div>
+            </div>
+
+            {/* ── 2bis. LE IMMAGINI CHE NON SI È RIUSCITI A CONSERVARE ─────
+                (voce 131, 13/8.) Sta qui e non in un pannello suo perché la
+                domanda è la stessa: che cosa succede alle immagini che
+                generiamo. E perché un guasto che vede solo la persona a cui è
+                capitato è un guasto che non esiste — lei chiude la pagina, e
+                la promessa «le ritrovi qui anche domani» resta scritta sulla
+                pagina dei prezzi.
+                ⚠️ Si mostra ANCHE quando è zero: un riquadro che compare solo
+                quando qualcosa va storto non insegna a nessuno che esiste, e
+                uno zero è un'informazione — vuol dire che sta funzionando. */}
+            <div className="border-t border-adm-bordo pt-4">
+              <h3 className="text-[15px] font-semibold text-adm-fg">
+                Immagini generate non conservate
+              </h3>
+              <p
+                className="mt-1 text-[14px] text-adm-fg-2"
+                data-testid="admin-ai-conservazioni"
+              >
+                {/* ⚠️ «Non ho guardato» non si scrive «zero». Se il registro
+                    non si legge — tabella non migrata, database muto — un
+                    «nessun salvataggio fallito» sarebbe una buona notizia che
+                    non abbiamo nessun modo di sapere. */}
+                {!dati.conservazioni || dati.conservazioni.leggibile === false ? (
+                  <span className="text-adm-allerta">
+                    Il registro degli eventi non si riesce a leggere: questo
+                    numero non c&apos;è, e non vuol dire zero.
+                  </span>
+                ) : dati.conservazioni.fallite === 0 ? (
+                  <>Nessun salvataggio fallito questo mese.</>
+                ) : (
+                  <>
+                    <strong className="text-adm-allerta">
+                      {dati.conservazioni?.fallite}
+                    </strong>{" "}
+                    salvataggi non riusciti questo mese, su{" "}
+                    {dati.conservazioni?.persone} persone.{" "}
+                    <strong>{dati.conservazioni?.recuperate ?? 0}</strong>{" "}
+                    rimessi a posto da una riprova.
+                  </>
+                )}
+              </p>
+              {(dati.conservazioni?.perMotivo ?? []).length > 0 && (
+                <ul
+                  className="mt-2 space-y-1 text-[14px] text-adm-fg-2"
+                  data-testid="admin-ai-conservazioni-motivi"
+                >
+                  {(dati.conservazioni?.perMotivo ?? []).map((m) => (
+                    <li key={m.motivo}>
+                      {MOTIVI[m.motivo] ?? m.motivo}: <strong>{m.totale}</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="mt-2 text-[13.5px] text-adm-fg-2">
+                L&apos;immagine viene consegnata comunque, e a chi l&apos;ha
+                generata compare una riprova che ripete solo il salvataggio:
+                nessuna seconda generazione, nessun secondo addebito.
+              </p>
             </div>
 
             {/* ── 3. LE DUE LEVE ── */}

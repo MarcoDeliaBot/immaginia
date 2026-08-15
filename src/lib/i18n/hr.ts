@@ -2335,4 +2335,8 @@ export const hr: Record<TranslationKey, string> = {
   "demo.blocco.resta": "S računom ćeš moći spremiti sljedeće projekte. Ovaj pokušaj se ne čuva: ostaje na ovoj stranici dok je ne zatvoriš.",
   "editor.exit.demoRegistrati": "Registriraj se",
   "editor.exit.demoRegistratiHint": "Od tada se tvoji projekti spremaju. Ovaj pokušaj ne.",
+  "ai.tenuta.titolo": "Stvoreno, ali nije spremljeno među tvoje slike.",
+  "ai.tenuta.spiega": "Nisi je izgubio: već je na platnu. Ponovni pokušaj sprema istu sliku — ne stvara novu i ne troši drugu operaciju.",
+  "ai.tenuta.riprova": "Pokušaj ponovno spremiti",
+  "ai.tenuta.ok": "Spremljeno. Naći ćeš je među svojim slikama.",
 };

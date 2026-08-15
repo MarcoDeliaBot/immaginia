@@ -2247,4 +2247,8 @@ export const ja: Record<TranslationKey, string> = {
   "demo.blocco.resta": "登録すれば次からの作品は保存できる。この試し描きは残らない。閉じるまでこのページにあるだけ。",
   "editor.exit.demoRegistrati": "登録する",
   "editor.exit.demoRegistratiHint": "そこから先の作品は保存される。この試し描きは残らない。",
+  "ai.tenuta.titolo": "生成しましたが、あなたの画像に保存できませんでした。",
+  "ai.tenuta.spiega": "失われてはいません。すでにキャンバス上にあります。再試行はこの同じ画像を保存するだけで、新しく生成せず、二回目の処理も消費しません。",
+  "ai.tenuta.riprova": "保存をやり直す",
+  "ai.tenuta.ok": "保存しました。あなたの画像の中で見つかります。",
 };

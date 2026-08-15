@@ -2335,4 +2335,8 @@ export const lt: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Su paskyra galėsi išsaugoti kitus darbus. Šis bandymas neišsaugomas: jis lieka šiame puslapyje, kol jo neuždarysi.",
   "editor.exit.demoRegistrati": "Registruokis",
   "editor.exit.demoRegistratiHint": "Nuo tada tavo darbai išsaugomi. Šis bandymas ne.",
+  "ai.tenuta.titolo": "Sukurta, bet neįrašyta tarp tavo vaizdų.",
+  "ai.tenuta.spiega": "Jo nepraradai: jis jau darbo srityje. Pakartotinis bandymas įrašo tą patį vaizdą — jis nesukuria naujo ir nesunaudoja antros operacijos.",
+  "ai.tenuta.riprova": "Bandyti įrašyti dar kartą",
+  "ai.tenuta.ok": "Įrašyta. Rasi jį tarp savo vaizdų.",
 };
