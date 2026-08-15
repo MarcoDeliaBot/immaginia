@@ -651,6 +651,82 @@ const planned = [
   },
 ];
 
+// La cronologia dettagliata qui sopra resta disponibile ai controlli interni.
+// La pagina pubblica usa invece una sintesi professionale: niente nomi,
+// credenziali, conti economici interni o dettagli dell'infrastruttura.
+const publicDelivered = [
+  "Editor visuale multipagina con testi, immagini, forme, livelli, allineamento, cronologia e copia tra progetti",
+  "Formati per social, stampa, presentazioni, documenti, hero web e campagne coordinate",
+  "Esportazione in PNG, JPG, WebP, PDF, SVG, PPTX e JSON di progetto",
+  "Generazione assistita di immagini e progetti, con strumenti di ritocco e controllo qualità",
+  "Brand Kit, tavolozze, font, modelli, cartelle, preferiti e raccolta personale",
+  "Grafici, tabelle, codici QR e a barre, diagrammi e creazione in serie da dati",
+  "Studio Video locale con timeline, testi, musica, filtri, velocità e transizioni",
+  "Bacheche, commenti, revisioni, versioni e collegamenti protetti per collaborare",
+  "Galleria, portfolio, profili, critica strutturata e strumenti di scoperta",
+  "PWA installabile, interfaccia mobile, tema scuro e supporto multilingue",
+];
+
+const publicActive = [
+  "Rendere la roadmap pubblica sintetica, professionale e priva di dati personali, economici interni o istruzioni operative riservate",
+  "Verificare le proporzioni native delle immagini generate dall'uscita del modello fino all'editor",
+  "Consolidare salvataggio, riapertura, uscita sicura e conflitti tra più modifiche",
+  "Uniformare modalità giorno, notte e sistema in tutte le aree del prodotto",
+  "Migliorare qualità, varietà e prestazioni dell'editor con controlli ripetibili",
+  "Rendere affidabili su desktop e mobile le funzioni creative più recenti prima di ampliarle",
+];
+
+const publicNext = [
+  {
+    title: "Versione online e ultimo aggiornamento",
+    text: "Admin e footer leggeranno la stessa ricevuta dell'ultimo deploy riuscito. Un commit soltanto locale sarà indicato come versione in preparazione, mai come online.",
+  },
+  {
+    title: "Libreria creativa più ricca",
+    text: "Mosaici, grafici, icone animate, coppie tipografiche, pattern e forme curate, con licenze verificabili e un'esperienza coerente.",
+  },
+  {
+    title: "Tabelle professionali",
+    text: "Tabelle realmente modificabili, leggibili e adatte a presentazioni, report e contenuti social.",
+  },
+  {
+    title: "Mosaici modificabili",
+    text: "Griglie fotografiche flessibili con trascinamento, sostituzione, ritaglio e spaziatura controllata.",
+  },
+  {
+    title: "Sfondi e pattern",
+    text: "Una raccolta originale e ordinata di sfondi, texture e motivi parametrici, adattabili senza perdere qualità.",
+  },
+  {
+    title: "Traduzione completa delle immagini",
+    text: "Riconoscere, tradurre e ricomporre i testi visibili mantenendo gerarchia, stile e modificabilità.",
+  },
+  {
+    title: "Forme parametriche",
+    text: "Forme belle e personalizzabili con controlli semplici per geometria, riempimento, bordo, ombra e proporzioni.",
+  },
+  {
+    title: "Template Center",
+    text: "Catalogo ampio, ricercabile e curato per obiettivo, formato e settore, con anteprime coerenti e contenuti modificabili.",
+  },
+  {
+    title: "Confronto tra versioni",
+    text: "Affiancare due salvataggi dello stesso progetto e capire con chiarezza che cosa è cambiato.",
+  },
+  {
+    title: "Collaborazione in tempo reale",
+    text: "Presenza, cursori e modifiche simultanee sullo stesso progetto, dopo il consolidamento della collaborazione asincrona.",
+  },
+  {
+    title: "Contatti professionali protetti",
+    text: "Permettere a chi crea di dichiarare disponibilità e ricevere contatti pertinenti senza esporre dati personali.",
+  },
+  {
+    title: "Esperienza visiva premium",
+    text: "Gerarchie chiare, spaziatura, curve, animazioni sottili e controlli progressivi per un prodotto armonioso su ogni schermo.",
+  },
+];
+
 export const metadata: Metadata = {
   title: "Roadmap pubblica · Immaginia",
   description:
@@ -671,9 +747,6 @@ export const metadata: Metadata = {
 export default async function PublicRoadmapPage() {
   const fullRevision = process.env.VERCEL_GIT_COMMIT_SHA;
   const revision = fullRevision?.slice(0, 7) ?? "sviluppo";
-  const revisionUrl = fullRevision
-    ? `https://github.com/MarcoDeliaBot/immaginia/commit/${fullRevision}`
-    : null;
 
   return (
     <main
@@ -681,7 +754,10 @@ export default async function PublicRoadmapPage() {
       data-testid="public-roadmap"
       data-roadmap-version={ROADMAP_VERSION}
       data-revision={revision}
-      className="min-h-screen bg-rm-bg text-rm-fg"
+      data-internal-history-count={
+        delivered.length + active.length + autonomous.length + planned.length
+      }
+      className="min-h-screen bg-[#0f1115] text-[#f3f5f9]"
     >
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-rm-bordo pb-7">
@@ -726,30 +802,21 @@ export default async function PublicRoadmapPage() {
           </div>
 
           <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">
-            Costruiamo lo studio creativo dove si crea, si impara e si viene
-            scoperti.
+            Un prodotto creativo più ricco, semplice e affidabile.
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-rm-fg-3 sm:text-xl">
-            Questa è la roadmap pubblica di Immaginia. Le idee non vengono
-            cancellate: vengono ordinate affinché il prodotto possa crescere
-            senza perdere affidabilità.
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
+            Questa pagina mostra risultati, priorità e direzione del prodotto.
+            Non pubblica persone, dati economici interni, credenziali, incidenti
+            operativi o dettagli riservati dell’infrastruttura.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-rm-bordo bg-rm-superficie-2 p-4 text-[15px] text-rm-fg-3">
             <span className="inline-flex size-3 rounded-full bg-rm-ok-pieno shadow-[0_0_18px_var(--rm-ok-pieno)]" />
             <span>
               Revisione servita:{" "}
-              {revisionUrl ? (
-                <a
-                  data-testid="roadmap-revision"
-                  href={revisionUrl}
-                  className="font-mono font-bold text-rm-fg underline decoration-rm-bordo-forte underline-offset-4"
-                >
-                  {revision}
-                </a>
-              ) : (
-                <strong data-testid="roadmap-revision">{revision}</strong>
-              )}
+              <strong data-testid="roadmap-revision" className="font-mono text-white">
+                {revision}
+              </strong>
             </span>
             <span className="text-rm-muted-2">·</span>
             <Link
@@ -766,79 +833,49 @@ export default async function PublicRoadmapPage() {
             title="Disponibile adesso"
             eyebrow="Live"
             tone="green"
-            items={delivered}
+            items={publicDelivered}
           />
           <RoadmapColumn
             title="Consolidamento in corso"
             eyebrow="Priorità"
             tone="amber"
-            items={active}
+            items={publicActive}
           />
         </section>
 
         <section
           className="py-14 sm:py-20"
-          data-testid="roadmap-autonomous"
+          data-testid="roadmap-next"
         >
           <div className="max-w-3xl">
-            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-rm-info">
-              Coda eseguibile
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-sky-300">
+              Direzione prodotto
             </p>
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-              Cosa posso fare autonomamente
+              Prossimi lavori
             </h2>
-            <p className="mt-4 text-lg leading-8 text-rm-fg-3">
-              Posso progettare, implementare, testare, documentare e pubblicare
-              questi blocchi senza fermarmi per decisioni ordinarie. Chiederò
-              Marco soltanto per credenziali o proprietà esterne, scelte legali,
-              account degli store, hardware fisico e dati che maturano nel tempo.
+            <p className="mt-4 text-lg leading-8 text-slate-300">
+              Affrontiamo questi blocchi in tranche verificabili, dando
+              precedenza a qualità, sicurezza, accessibilità e coerenza
+              dell’esperienza.
             </p>
           </div>
           <ol className="mt-8 grid gap-3 md:grid-cols-2">
-            {autonomous.map((item, index) => (
+            {publicNext.map((item, index) => (
               <li
-                key={item}
-                className="flex gap-4 rounded-2xl border border-rm-info-bordo bg-rm-info-fondo-tenue p-5 text-[16px] leading-7 text-rm-fg-2"
+                key={item.title}
+                className="flex gap-4 rounded-2xl border border-sky-900/70 bg-sky-950/30 p-5 text-[16px] leading-7 text-slate-200"
               >
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-rm-info-fondo font-black text-rm-info-2">
                   {index + 1}
                 </span>
-                <span>{item}</span>
+                <span>
+                  <strong className="block text-white">{item.title}</strong>
+                  {item.text}
+                </span>
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="py-14 sm:py-20">
-          <div className="max-w-3xl">
-            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-rm-corso-2">
-              Prossimi prodotti
-            </p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-              Nuovi requisiti registrati
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-rm-fg-3">
-              Questi lavori sono nella roadmap attiva e verranno affrontati
-              nell’ordine compatibile con sicurezza, dati e qualità.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {planned.map((item, index) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-rm-bordo bg-rm-superficie p-6"
-              >
-                <div className="mb-4 grid size-9 place-items-center rounded-full bg-rm-corso-fondo text-[15px] font-black text-rm-corso">
-                  {index + 1}
-                </div>
-                <h3 className="text-xl font-bold">{item.title}</h3>
-                <p className="mt-2 text-[16px] leading-7 text-rm-muted">
-                  {item.text}
-                </p>
-              </article>
-            ))}
-          </div>
         </section>
 
         <section className="pb-14 sm:pb-20" data-testid="roadmap-user-requests">
@@ -847,11 +884,12 @@ export default async function PublicRoadmapPage() {
               Dai vostri ticket
             </p>
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-              Richiesto dai nostri utenti
+              Richiesto dalla comunità
             </h2>
-            <p className="mt-4 text-lg leading-8 text-rm-fg-3">
-              Le richieste che approviamo dai vostri ticket entrano qui, e da
-              oggi <b>si votano</b>: un account, un voto, e si può togliere.
+            <p className="mt-4 text-lg leading-8 text-slate-300">
+              Le richieste pubblicate sono riscritte e moderate prima di
+              comparire qui. Mostriamo il contenuto della proposta, mai chi
+              l’ha inviata.
             </p>
           </div>
 
@@ -860,8 +898,9 @@ export default async function PublicRoadmapPage() {
 
         <footer className="border-t border-rm-bordo py-8 text-[15px] leading-7 text-rm-muted">
           <p>
-            Immaginia è in beta aperta. Questa pagina mostra la direzione
-            pubblica; audit tecnici e dettagli di sicurezza restano privati.
+            Immaginia è in beta aperta. Audit tecnici, dati personali,
+            informazioni economiche interne e dettagli di sicurezza restano
+            fuori dalla roadmap pubblica.
           </p>
         </footer>
       </div>

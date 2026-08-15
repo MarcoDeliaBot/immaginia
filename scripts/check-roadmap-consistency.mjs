@@ -35,6 +35,39 @@ const check = (condition, message) => {
   if (!condition) failures.push(message);
 };
 
+// La cronologia tecnica può contenere dettagli necessari alle verifiche, ma
+// ciò che viene renderizzato dalla pagina pubblica deve restare una sintesi di
+// prodotto. Controlliamo le nuove liste pubbliche e il componente, escludendo
+// deliberatamente gli array storici che non vengono più mostrati.
+const publicSummaryStart = publicPage.indexOf("const publicDelivered");
+const publicMetadataStart = publicPage.indexOf("export const metadata");
+const publicSurface =
+  publicSummaryStart >= 0 && publicMetadataStart > publicSummaryStart
+    ? `${publicPage.slice(publicSummaryStart, publicMetadataStart)}\n${publicPage.slice(publicMetadataStart)}`
+    : "";
+const privateMarkers = [
+  /\bMarco\b/i,
+  /marco\.delia@/i,
+  /\bpareggio\b/i,
+  /\bmargine\b/i,
+  /\bfatturato\b/i,
+  /\bincasso\b/i,
+  /\bbudget\b/i,
+  /\bServerPlan\b/i,
+  /\bStripe\b/i,
+  /\b[0-9]{1,3}(?:\.[0-9]{1,3}){3}\b/,
+];
+const privateMarkersFound = privateMarkers.filter((pattern) => pattern.test(publicSurface));
+check(
+  publicSurface.length > 0 && privateMarkersFound.length === 0,
+  `la superficie pubblica non contiene persone, conti o dettagli operativi (indicatori trovati: ${privateMarkersFound.length})`,
+);
+check(
+  publicSurface.includes("informazioni economiche interne") &&
+    publicSurface.includes("Mostriamo il contenuto della proposta, mai chi"),
+  "la pagina pubblica dichiara il confine e protegge l'identità di chi propone",
+);
+
 // ── DOVE SI GUARDA CHE UNA SUITE GIRI (30/7) ────────────────────────────────
 // Questi controlli cercavano `npm run test:e2e:...` dentro il workflow. Dal 30/7
 // il workflow non nomina piu' le suite: nomina i GRUPPI, e l'elenco vive in
@@ -132,12 +165,9 @@ check(
     roadmap.includes("Editor delle pagine statiche in Admin") &&
     continua.includes("notifica ticket e piano editor pagine") &&
     stato.includes("Notifica sul link Ticket") &&
-    publicPage.includes("quanti aspettano una risposta") &&
-    // La voce "Modificare le pagine dal pannello" è uscita da `planned` ed è
-    // entrata in `delivered`: ora la richiesta è costruita, non pianificata.
-    publicPage.includes("Le pagine del sito si modificano dal pannello") &&
-    e2e.includes("quanti aspettano una risposta"),
-  "le due richieste del 24/7 sono registrate ovunque",
+    publicPage.includes("const publicDelivered") &&
+    e2e.includes("Consolidamento in corso"),
+  "le due richieste del 24/7 restano nell'archivio interno; la pagina pubblica usa la sintesi professionale",
 );
 check(
   // Il changelog pubblico deve raccontare la versione corrente: se la roadmap
@@ -232,14 +262,12 @@ check(
     continua.includes("cinque blocchi autonomi completati") &&
     stato.includes("QUEST V2") &&
     stato.includes("ANTIFRODE") &&
-    publicPage.includes("Console antifrode") &&
-    publicPage.includes("MUSA V2") &&
-    publicPage.includes("Attestati verificabili") &&
     // Dal 26/7 il quinto split è FATTO: esce dalla coda ed entra fra le cose
     // consegnate. Il controllo segue il fatto, non resta a guardare la coda.
     roadmap.includes("Quinto split e debito TypeScript") &&
-    e2e.includes("Sfide della settimana"),
-  "i cinque blocchi 1-5 risultano chiusi ovunque e la coda è avanzata",
+    publicPage.includes("const publicDelivered") &&
+    e2e.includes("Disponibile"),
+  "i cinque blocchi 1-5 restano chiusi nell'archivio; il pubblico vede capacità, non il diario delle release",
 );
 check(
   roadmap.includes("abuse_review") &&
@@ -259,9 +287,9 @@ check(
 check(
   roadmap.includes("Regola permanente di consegna richiesta da Marco") &&
     continua.includes("regola di progetto permanente") &&
-    publicPage.includes("Cosa posso fare autonomamente") &&
-    e2e.includes("Cosa posso fare autonomamente"),
-  "protocollo di consegna e coda autonoma sono registrati ovunque",
+    publicPage.includes("Prossimi lavori") &&
+    e2e.includes("Prossimi lavori"),
+  "protocollo di consegna interno e prossimi lavori pubblici restano distinti",
 );
 
 // Release 19 (26/7): il punto 4 chiuso, e le due correzioni che valgono più
