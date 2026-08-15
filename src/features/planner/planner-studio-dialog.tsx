@@ -57,6 +57,8 @@ import { PlannerStyleEditor } from "./planner-style-editor";
 import { getPlannerThemeName, PlannerStyleGallery } from "./planner-style-gallery";
 import type { PlannerCloudStyle, PlannerStylePublication } from "./planner-style-api";
 import { usePlannerFamilyPreviews } from "./use-planner-family-previews";
+import type { PlannerThemeConflictChoice } from "./planner-theme-reconcile";
+import { PlannerThemeTransferPanel } from "./planner-theme-transfer-panel";
 import { isPlannerStyleDraftDirty, usePlannerStyles } from "./use-planner-styles";
 import { usePlannerThemePreview } from "./use-planner-theme-preview";
 import { PlannerCalendarSettings } from "./planner-calendar-settings";
@@ -336,7 +338,7 @@ export function PlannerStudioDialog({
   suggestedName,
   onUpgrade,
 }: PlannerStudioDialogProps) {
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
   const copy = getPlannerCopy(lang);
   const [step, setStep] = useState(0);
   const [mobileView, setMobileView] = useState<"settings" | "preview">("settings");
@@ -388,6 +390,80 @@ export function PlannerStudioDialog({
   }), [normalized]);
   const legacyStructure = useMemo(() => readPlannerLegacyStructure(composition), [composition]);
   const format = getPlannerFormat(normalized);
+
+  const temiCopy = {
+    eyebrow: t("planner.temi.eyebrow"),
+    title: t("planner.temi.titolo"),
+    description: t("planner.temi.descrizione"),
+    manualOnly: t("planner.temi.soloManuale"),
+    freeIncluded: t("planner.temi.inclusoGratis"),
+    exportAll: t("planner.temi.esporta"),
+    importFile: t("planner.temi.importa"),
+    previewTitle: t("planner.temi.anteprima"),
+    previewEmpty: t("planner.temi.vuoto"),
+    origin: t("planner.temi.origine"),
+    schema: t("planner.temi.schema"),
+    migrated: t("planner.temi.migrato"),
+    statusNew: t("planner.temi.nuovo"),
+    statusCollision: t("planner.temi.sostituisce"),
+    statusRejected: t("planner.temi.scartata"),
+    reason: t("planner.temi.motivo"),
+    compatible: t("planner.temi.compatibile"),
+    changes: t("planner.temi.cambia"),
+    confirmImport: t("planner.temi.conferma"),
+    imported: t("planner.temi.importati"),
+    backupDone: t("planner.temi.backup"),
+    restore: t("planner.temi.ripristina"),
+    restored: t("planner.temi.ripristinata"),
+    conflictTitle: t("planner.temi.conflitto"),
+    onThisDevice: t("planner.temi.suQuesto"),
+    inYourAccount: t("planner.temi.nelTuo"),
+    updatedAt: t("planner.temi.aggiornato"),
+    keepLocal: t("planner.temi.tieniQuesta"),
+    keepCloud: t("planner.temi.tieniQuella"),
+    keepBoth: t("planner.temi.tieniEntrambe"),
+    draftSafe: t("planner.temi.bozzaSalva"),
+    readFailed: t("planner.temi.letturaFallita"),
+    revision: t("planner.temi.revisione"),
+    reasons: {
+      "unsafe-key": t("planner.temi.motivo.chiaviNonAmmesse"),
+      "not-an-object": t("planner.temi.motivo.nonUnTema"),
+      "invalid-id": t("planner.temi.motivo.idNonValido"),
+      "invalid-name": t("planner.temi.motivo.nomeMancante"),
+      "invalid-theme": t("planner.temi.motivo.datiNonValidi"),
+      "duplicate-id": t("planner.temi.motivo.ripetuta"),
+      "limit-reached": t("planner.temi.motivo.oltreIlMassimo"),
+    },
+    codes: {
+      "invalid-json": t("planner.temi.errore.jsonNonValido"),
+      "invalid-archive": t("planner.temi.errore.nonUnArchivio"),
+      "future-version": t("planner.temi.errore.versioneFutura"),
+      "unsupported-version": t("planner.temi.errore.versioneNonSupportata"),
+      "too-large": t("planner.temi.errore.troppoGrande"),
+      "unsafe-key": t("planner.temi.motivo.chiaviNonAmmesse"),
+      empty: t("planner.temi.errore.nessunTema"),
+    },
+    pending: t("planner.temi.inCorso"),
+    remoteLanded: t("planner.temi.passoRemotoFatto"),
+    cancel: t("common.cancel"),
+  };
+
+  // Il nome della copia lo decide QUI la lingua attiva: il motore puro non
+  // deve inventare nessuna parola.
+  const risolviConflittoTema = (choice: PlannerThemeConflictChoice) => {
+    const suffisso = t("planner.temi.copiaLocale");
+    const nome = styles.conflict
+      ? `${styles.conflict.local.theme.name} ${suffisso}`
+      : suffisso;
+    // Asincrona: il servizio scrive, e solo a scrittura riuscita il conflitto
+    // si chiude. Qui non si tocca nulla a mano.
+    void styles.resolveConflict(choice, nome);
+  };
+
+  // Data resa nella lingua attiva e nel fuso di chi guarda. Il confronto fra
+  // revisioni resta numerico: queste stringhe servono solo a leggere.
+  const formattaData = (valore: number) =>
+    new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(valore);
   const warnings = validatePlannerSpec(spec);
   const hasErrors = warnings.some((item) => item.level === "error");
   const exceedsPageLimit = map.pages.length > 500;
@@ -1030,6 +1106,21 @@ export function PlannerStudioDialog({
                           </div>
                         )}
                       </section>
+                      <PlannerThemeTransferPanel
+                        library={styles.library}
+                        themes={myThemes.map((voce) => voce.style)}
+                        onApply={styles.applyLibrary}
+                        conflict={styles.conflict}
+                        onResolveConflict={risolviConflittoTema}
+                        conflictBusy={styles.conflictPending}
+                        conflictLockedChoice={
+                          styles.conflictProgress?.cloudDone ? styles.conflictProgress.choice : undefined
+                        }
+                        canRestoreConflict={Boolean(styles.conflictBackup)}
+                        onRestoreConflict={() => styles.restoreConflictBackup()}
+                        copy={temiCopy}
+                        formatDateTime={formattaData}
+                      />
                       <section className="rounded-[24px] border border-border/70 bg-[linear-gradient(145deg,hsl(var(--background)),hsl(var(--muted)/.28))] p-4 shadow-sm">
                         <div className="mb-3 flex items-center gap-3">
                           <span className="flex size-10 items-center justify-center rounded-2xl bg-foreground text-background"><Users className="size-4.5" /></span>
