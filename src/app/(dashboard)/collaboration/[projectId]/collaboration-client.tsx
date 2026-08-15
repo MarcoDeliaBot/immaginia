@@ -12,6 +12,7 @@ import {
   Link2,
   Loader2,
   MessageSquare,
+  Pencil,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
@@ -24,6 +25,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { enCollab } from "@/lib/i18n/en-collab";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { ConfrontoVersioniDialog } from "./confronto-versioni";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
@@ -70,6 +72,12 @@ export const CollaborationClient = () => {
   const [busy, setBusy] = useState<string | null>(null);
   const [role, setRole] = useState("approver");
   const [days, setDays] = useState(14);
+  // Voce 41: un nome scritto a mano, la rinomina di uno vecchio, e il
+  // confronto. Tre stati piccoli, tutti e tre di sola lettura sul progetto.
+  const [nomeNuovo, setNomeNuovo] = useState("");
+  const [rinominaId, setRinominaId] = useState<string | null>(null);
+  const [rinominaNome, setRinominaNome] = useState("");
+  const [confrontoAperto, setConfrontoAperto] = useState(false);
 
   const date = useCallback((value: string) =>
     new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)), [lang]);
@@ -148,6 +156,56 @@ export const CollaborationClient = () => {
     }
   };
 
+  // Congela lo stato attuale con un nome scelto: il progetto non cambia, si
+  // aggiunge soltanto una riga alla cronologia.
+  const salvaVersione = async () => {
+    const name = nomeNuovo.trim();
+    if (!name) return;
+    setBusy("snapshot");
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(projectId)}/versions`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      setNomeNuovo("");
+      toast.success(t("collab.snapshotSaved"));
+      await load();
+    } catch {
+      toast.error(t("collab.error"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const rinomina = async (id: string) => {
+    const name = rinominaNome.trim();
+    if (!name) return;
+    setBusy(id);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(projectId)}/versions/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      setRinominaId(null);
+      toast.success(t("collab.renamed"));
+      await load();
+    } catch {
+      toast.error(t("collab.error"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const restore = async (version: Version) => {
     if (!window.confirm(t("collab.restoreConfirm"))) return;
     setBusy(version.id);
@@ -208,11 +266,122 @@ export const CollaborationClient = () => {
         </section>
 
         <section className="space-y-4 rounded-2xl border bg-white p-5 md:p-6">
-          <h2 className="flex items-center gap-2 text-xl font-bold"><History className="size-5 text-primary" />{t("collab.versions")}</h2>
+          <div className="flex flex-wrap items-start gap-3">
+            <h2 className="mr-auto flex items-center gap-2 text-xl font-bold">
+              <History className="size-5 text-primary" />
+              {t("collab.versions")}
+            </h2>
+            <button
+              type="button"
+              data-testid="collab-confronta"
+              onClick={() => setConfrontoAperto(true)}
+              disabled={data.versions.length < 2}
+              className="inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold disabled:opacity-50"
+            >
+              {t("collab.compare")}
+            </button>
+          </div>
           <p className="text-sm text-muted-foreground">{t("collab.versionsDesc")}</p>
-          {data.versions.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">{t("collab.noVersions")}</p> : <ul className="divide-y rounded-xl border">{data.versions.map((version) => <li key={version.id} className="flex items-center gap-3 p-3"><History className="size-4 text-muted-foreground" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{version.name}</p><p className="text-xs text-muted-foreground">{version.width} × {version.height} · {date(version.createdAt)}</p></div><button disabled={busy === version.id} onClick={() => void restore(version)} className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium"><RotateCcw className="size-3.5" />{t("collab.restore")}</button></li>)}</ul>}
+
+          {/* Un nome scritto a mano: e' cio' che separa una cronologia usabile
+              da una cronologia che c'e' e basta. */}
+          <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
+            <input
+              data-testid="collab-nome-versione"
+              value={nomeNuovo}
+              onChange={(event) => setNomeNuovo(event.target.value)}
+              maxLength={80}
+              placeholder={t("collab.snapshotName")}
+              aria-label={t("collab.snapshotName")}
+              className="h-11 rounded-xl border px-3 text-base"
+            />
+            <button
+              type="button"
+              data-testid="collab-salva-versione"
+              onClick={() => void salvaVersione()}
+              disabled={!nomeNuovo.trim() || busy === "snapshot"}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white disabled:opacity-50"
+            >
+              {busy === "snapshot" ? <Loader2 className="size-4 animate-spin" /> : null}
+              {t("collab.snapshotSave")}
+            </button>
+          </div>
+          <p className="text-sm text-muted-foreground">{t("collab.snapshotHint")}</p>
+
+          {data.versions.length === 0 ? (
+            <p className="py-8 text-center text-sm text-muted-foreground">{t("collab.noVersions")}</p>
+          ) : (
+            <ul className="divide-y rounded-xl border">
+              {data.versions.map((version) => (
+                <li key={version.id} data-testid="collab-versione" className="flex flex-wrap items-center gap-3 p-3">
+                  <History className="size-4 shrink-0 text-muted-foreground" />
+                  {rinominaId === version.id ? (
+                    <>
+                      <input
+                        data-testid="collab-rinomina-campo"
+                        value={rinominaNome}
+                        onChange={(event) => setRinominaNome(event.target.value)}
+                        maxLength={80}
+                        aria-label={t("collab.snapshotName")}
+                        autoFocus
+                        className="h-11 min-w-0 flex-1 rounded-xl border px-3 text-base"
+                      />
+                      <button
+                        type="button"
+                        data-testid="collab-rinomina-salva"
+                        disabled={!rinominaNome.trim() || busy === version.id}
+                        onClick={() => void rinomina(version.id)}
+                        className="inline-flex h-11 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium"
+                      >
+                        <Check className="size-4" />
+                        {t("collab.renameSave")}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div className="min-w-0 flex-1">
+                        <p data-testid="collab-versione-nome" className="truncate text-sm font-medium">{version.name}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {version.width} × {version.height} · {date(version.createdAt)}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        data-testid="collab-rinomina"
+                        onClick={() => {
+                          setRinominaId(version.id);
+                          setRinominaNome(version.name);
+                        }}
+                        className="inline-flex h-11 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium"
+                      >
+                        <Pencil className="size-4" />
+                        {t("collab.rename")}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy === version.id}
+                        onClick={() => void restore(version)}
+                        className="inline-flex h-11 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium"
+                      >
+                        <RotateCcw className="size-4" />
+                        {t("collab.restore")}
+                      </button>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
+
+      {confrontoAperto ? (
+        <ConfrontoVersioniDialog
+          projectId={projectId}
+          versioni={data.versions}
+          onClose={() => setConfrontoAperto(false)}
+        />
+      ) : null}
     </div>
   );
 };

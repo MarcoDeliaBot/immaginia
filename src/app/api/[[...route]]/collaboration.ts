@@ -251,6 +251,151 @@ const app = new Hono()
       }
     },
   )
+  // ───────────────────────────────────────────────────────────────────────────
+  // UNA VERSIONE CON UN NOME, E UNA VERSIONE DA GUARDARE (voce 41)
+  //
+  // La cronologia nasceva tutta automatica: «Review 2026-08-13 09:12», «Before
+  // restore …». Sono orari, e un orario non dice mai perche' quella versione
+  // conta. Le tre rotte qui sotto aggiungono le due cose che mancavano — dare
+  // un nome a mano, e **leggere** il contenuto di una versione senza
+  // ripristinarla — e nessuna delle tre tocca il progetto.
+  //
+  // ⚠️ Il ripristino resta dov'era, separato e con la sua conferma. E' la
+  // distinzione che rende utile il confronto: guardare non deve costare
+  // niente, altrimenti si torna a ripristinare per vedere.
+  // ───────────────────────────────────────────────────────────────────────────
+  .post(
+    "/projects/:projectId/versions",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    zValidator("json", z.object({ name: z.string().trim().min(1).max(80) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const ip = getClientIp(c.req.raw.headers);
+      // Ogni snapshot copia il disegno intero: e' la scrittura piu' pesante di
+      // questo modulo, quindi ha il tetto piu' basso.
+      const rate = consumeRateLimit(`version-create:${me}:${ip}`, 30, 60 * 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      const { projectId } = c.req.valid("param");
+      const { name } = c.req.valid("json");
+      try {
+        const project = await ownProject(projectId, me);
+        if (!project) return c.json({ error: "not-found" }, 404);
+        const data = await db
+          .insert(projectVersions)
+          .values({
+            projectId,
+            userId: me,
+            name,
+            json: project.json,
+            width: project.width,
+            height: project.height,
+            thumbnailUrl: project.thumbnailUrl,
+            createdAt: new Date(),
+          })
+          // Il disegno NON torna indietro: il client l'ha appena mandato lui.
+          .returning({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            width: projectVersions.width,
+            height: projectVersions.height,
+            thumbnailUrl: projectVersions.thumbnailUrl,
+            createdAt: projectVersions.createdAt,
+          });
+        return c.json({ data: data[0] }, 201);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .patch(
+    "/projects/:projectId/versions/:versionId",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string(), versionId: z.string() })),
+    zValidator("json", z.object({ name: z.string().trim().min(1).max(80) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, versionId } = c.req.valid("param");
+      // Il controllo di proprieta' passa dal PROGETTO, non dalla versione: e'
+      // il progetto che ha un padrone, e chiederlo con `ownsProject` costa un
+      // id invece del disegno intero (le due letture del 27/7, in cima).
+      if (!(await ownsProject(projectId, me))) return c.json({ error: "not-found" }, 404);
+      const { name } = c.req.valid("json");
+      try {
+        const data = await db
+          .update(projectVersions)
+          .set({ name })
+          .where(and(
+            eq(projectVersions.id, versionId),
+            eq(projectVersions.projectId, projectId),
+          ))
+          .returning({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            width: projectVersions.width,
+            height: projectVersions.height,
+            thumbnailUrl: projectVersions.thumbnailUrl,
+            createdAt: projectVersions.createdAt,
+          });
+        return data[0] ? c.json({ data: data[0] }) : c.json({ error: "not-found" }, 404);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .get(
+    "/projects/:projectId/versions/:versionId/content",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string(), versionId: z.string() })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, versionId } = c.req.valid("param");
+      // La lettura piu' pesante del modulo: un disegno puo' pesare megabyte, e
+      // il traffico verso il database e' gia' costato la sospensione del piano
+      // gratuito una volta (26/7). Il client tiene in memoria le versioni gia'
+      // lette, quindi un confronto normale costa DUE letture: questo tetto non
+      // lo sfiora nessuno che stia lavorando, e ferma un ciclo impazzito.
+      const ip = getClientIp(c.req.raw.headers);
+      const rate = consumeRateLimit(`version-read:${me}:${ip}`, 120, 60 * 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      if (!(await ownsProject(projectId, me))) return c.json({ error: "not-found" }, 404);
+      try {
+        // egress-ok: e' il confronto visuale, e il disegno E' il dato chiesto.
+        // Si prendono le colonne una per una lo stesso — `select()` nudo
+        // porterebbe via anche `userId` e `thumbnailUrl`, che al confronto non
+        // servono e che nessuno si accorgerebbe di aver spedito.
+        const versions = await db
+          .select({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            json: projectVersions.json,
+            width: projectVersions.width,
+            height: projectVersions.height,
+            createdAt: projectVersions.createdAt,
+          })
+          .from(projectVersions)
+          .where(and(
+            eq(projectVersions.id, versionId),
+            eq(projectVersions.projectId, projectId),
+          ))
+          .limit(1);
+        return versions[0]
+          ? c.json({ data: versions[0] })
+          : c.json({ error: "not-found" }, 404);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
   .post(
     "/projects/:projectId/versions/:versionId/restore",
     verifyAuth(),
