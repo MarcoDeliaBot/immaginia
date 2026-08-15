@@ -206,6 +206,52 @@ try {
   if (blockingAccessibility.length > 0) console.error(JSON.stringify(blockingAccessibility, null, 2));
   check(blockingAccessibility.length === 0, `accessibilità del Planner senza violazioni gravi (${blockingAccessibility.length})`);
 
+
+  // -- voce 126 - trasferimento dei temi --------------------------------
+  const transfer = page.getByTestId("planner-theme-transfer");
+  await transfer.scrollIntoViewIfNeeded();
+  check(await transfer.isVisible(), "il pannello di trasferimento e raggiungibile nello Studio");
+
+  const archivioProva = JSON.stringify({
+    schema: "immaginia.planner-theme-archive",
+    schemaVersion: 2,
+    origin: { app: "Immaginia Planner", exportedAt: 1723600000000 },
+    themes: [
+      { schemaVersion: 1, id: "style_prova_e2e", name: "Tema di prova", baseFamily: "studio", baseTheme: "botanical", revision: 1, createdAt: 1700000000000, updatedAt: 1700000000000, palette: {} },
+      { id: "style_rotto" },
+    ],
+  });
+  const scegliFile = async () => page.setInputFiles("[data-testid=planner-theme-import-file]", { name: "temi.json", mimeType: "application/json", buffer: Buffer.from(archivioProva) });
+  const salvato = async () => page.evaluate(() => localStorage.getItem("immaginia.planner.styles.v1") ?? "");
+  await scegliFile();
+  const anteprima = page.getByTestId("planner-theme-preview");
+  await anteprima.waitFor({ state: "visible" });
+  check(await anteprima.getAttribute("role") === "status", "l anteprima si annuncia come stato accessibile");
+  check(await page.getByTestId("planner-theme-entry-0").getAttribute("data-status") === "new", "la voce sana e presentata come nuova");
+  check(await page.getByTestId("planner-theme-entry-1").getAttribute("data-status") === "rejected", "la voce rotta resta al suo indice ed e dichiarata scartata");
+  check(!(await salvato()).includes("style_prova_e2e"), "scegliere il file non importa niente da solo");
+
+  await page.getByTestId("planner-theme-cancel").click();
+  await anteprima.waitFor({ state: "hidden" });
+  check(!(await salvato()).includes("style_prova_e2e"), "annullare lascia la libreria intatta");
+  await scegliFile();
+  await anteprima.waitFor({ state: "visible" });
+  await page.getByTestId("planner-theme-confirm").click();
+  const esitoTema = page.getByTestId("planner-theme-outcome");
+  await esitoTema.waitFor({ state: "visible" });
+  check(await esitoTema.getAttribute("role") === "status", "l esito si annuncia come stato accessibile");
+  await page.waitForFunction(() => (localStorage.getItem("immaginia.planner.styles.v1") ?? "").includes("style_prova_e2e"), null, { timeout: 15000 });
+  check(true, "solo la conferma esplicita importa il tema");
+
+  const ripristina = page.getByTestId("planner-theme-restore");
+  check(await ripristina.isVisible(), "dopo l import viene offerto il ripristino dal backup");
+  await ripristina.click();
+  await page.waitForFunction(() => !(localStorage.getItem("immaginia.planner.styles.v1") ?? "").includes("style_prova_e2e"), null, { timeout: 15000 });
+  check(true, "il ripristino riporta la libreria a com era prima");
+
+  const boxEsporta = await page.getByTestId("planner-theme-export").boundingBox();
+  check(Boolean(boxEsporta && boxEsporta.height >= 44), "il comando di esportazione e alto almeno 44 px");
+
   const themeInUse = page.getByTestId("planner-theme-in-use");
   const themeInUseBeforeFamily = await themeInUse.evaluate((element) => element.textContent?.replace(/\s+/g, " ").trim() ?? "");
   const imageBeforeFamily = await previewPage.locator("img").getAttribute("src");
@@ -336,6 +382,37 @@ try {
   check(errors.length === 0, `nessun pageerror JavaScript (${errors.length})`);
 } catch (error) {
   check(false, String(error).slice(0, 180));
+  // -- DIAGNOSTICA, solo sul percorso di fallimento ----------------------
+  // Non cambia attese, tempi ne esito: stampa lo stato al momento del guasto,
+  // che altrimenti va perduto. Solo chiavi del Planner: niente credenziali,
+  // cookie o corpi di documento.
+  try {
+    const diagnostica = await page.evaluate(() => {
+      const grezzo = localStorage.getItem("immaginia.planner.documents.v1");
+      let elenco = null;
+      try {
+        elenco = (JSON.parse(grezzo ?? "{}").documents ?? []).map((d) => ({
+          id: String(d.id ?? "").slice(0, 40),
+          deletedAt: d.deletedAt ?? null,
+        }));
+      } catch {}
+      const picker = document.querySelector("[data-testid=planner-document-picker]");
+      const presente = (t) => t + "=" + (document.querySelector("[data-testid=" + t + "]") ? "si" : "no");
+      return {
+        byteGrezzi: grezzo ? grezzo.length : 0,
+        documenti: elenco,
+        conteggio: elenco ? elenco.length : null,
+        nonEliminati: elenco ? elenco.filter((d) => d.deletedAt === null).length : null,
+        opzioniPicker: picker ? [...picker.options].map((o) => o.value).slice(0, 12) : null,
+        selezionata: picker ? picker.value : null,
+        visibili: [presente("planner-studio"), presente("planner-document-restore"), presente("planner-document-trash-view")],
+      };
+    });
+    console.log("DIAGNOSTICA " + JSON.stringify(diagnostica).slice(0, 1200));
+  } catch (guasto) {
+    console.log("DIAGNOSTICA non raccolta: " + String(guasto).slice(0, 120));
+  }
+  console.log("DIAGNOSTICA pageerror " + JSON.stringify(errors.slice(0, 5)).slice(0, 800));
 } finally {
   await browser.close();
 }
