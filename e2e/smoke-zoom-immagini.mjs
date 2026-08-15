@@ -398,6 +398,180 @@ try {
     "la X chiude e restituisce il fuoco al riquadro",
   );
 
+  // ── CONTROPROVA (15/8): UN CLIC SULL'IMMAGINE NON DEVE CHIUDERE ──────────
+  // La prova qui sotto tocca lo spazio VUOTO accanto all'immagine: dimostra che
+  // il fondo chiude, non che l'immagine NON chiuda. Sono due fatti diversi, e
+  // il secondo non era mai stato misurato — lo `stopPropagation` sull'`<img>`
+  // è scritto nel codice, ma nessuno gli aveva mai chiesto di funzionare.
+  //
+  // ⚠️ PERCHÉ POTREBBE NON FUNZIONARE, cioè cosa si sta davvero misurando.
+  // `onPointerDown` della zona chiama `setPointerCapture` **sulla zona**. Da
+  // quel momento la cattura RIBERSAGLIA gli eventi del puntatore, e con loro
+  // gli eventi mouse di compatibilità. L'ordine atteso di un clic al centro
+  // dell'immagine è:
+  //   pointerdown  bersaglio `<img>`, risale alla zona → cattura sulla zona
+  //   mousedown    già sotto cattura
+  //   pointerup    bersaglio: la ZONA, non più l'immagine
+  //   mouseup      idem
+  //   click        il bersaglio lo decide il browser dai due eventi mouse
+  // Se il `click` finisce sulla zona, l'`onClick` dell'`<img>` — cioè lo
+  // `stopPropagation` — non gira mai; `mosso.current` è falso perché il dito
+  // non si è spostato, e l'`onClick` della zona chiude il visore sotto un clic
+  // del tutto normale. Quale dei due succeda non si deduce dal codice: si
+  // guarda in un browser vero, ed è quello che fanno le righe qui sotto.
+
+  /** I due punti si MISURANO dai riquadri veri, e si torna a misurarli a ogni
+   * apertura: una coordinata scritta a mano proverebbe un'altra cosa al primo
+   * cambio di misura del visore. `elementFromPoint` è il test di impatto del
+   * browser stesso — dice se lì sotto c'è davvero quello che crediamo. */
+  const misuraBersagli = () =>
+    pg.evaluate(() => {
+      const foto = document.querySelector('[data-testid="anteprima-grande-foto"]');
+      const fondo = document.querySelector('[data-testid="anteprima-zona"]');
+      const i = foto.getBoundingClientRect();
+      const z = fondo.getBoundingClientRect();
+      const centro = {
+        x: Math.round(i.left + i.width / 2),
+        y: Math.round(i.top + i.height / 2),
+      };
+      const accanto = {
+        x: Math.round((z.left + i.left) / 2),
+        y: Math.round(i.top + i.height / 2),
+      };
+      const nome = (n) => n?.getAttribute?.("data-testid") || n?.tagName || "?";
+      return {
+        centro,
+        accanto,
+        margine: Math.round(i.left - z.left),
+        sottoIlCentro: nome(document.elementFromPoint(centro.x, centro.y)),
+        sottoIlControllo: nome(document.elementFromPoint(accanto.x, accanto.y)),
+      };
+    });
+
+  /** `true` se il visore sparisce entro un secondo e mezzo. La stessa misura
+   * per il controllo e per il gesto vero: cambia solo dove si clicca. */
+  const visoreSparisce = async () => {
+    try {
+      await pg.waitForSelector('[data-testid="anteprima-grande"]', {
+        state: "detached",
+        timeout: 1_500,
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  /** Aspetta che l'immagine sia DAVVERO posata prima di misurarla (15/8).
+   * Alla riapertura la scala di adattamento la mette un effetto dopo il
+   * primo paint: fino a lì l'`<img>` è `invisible` e misura 1 px, e il
+   * «centro» del suo riquadro cade sulla zona sotto. Misurare in
+   * quell'istante darebbe un rosso falso — e il controllo positivo
+   * passerebbe per il motivo sbagliato, proprio quello contro cui è
+   * scritto. Lo stato «visibile» di Playwright (riquadro non vuoto E non
+   * `visibility:hidden`) è il momento esatto in cui la scala è stata
+   * posata. Aspetta e basta: non simula e non ritenta nessun clic. */
+  const aspettaFotoPosata = () =>
+    pg
+      .locator('[data-testid="anteprima-grande-foto"]')
+      .waitFor({ state: "visible" });
+
+  // ── CONTROLLO POSITIVO, CON LA STESSA IDENTICA MECCANICA ─────────────────
+  // «Il visore è rimasto aperto» è un'asserzione sull'assenza: sarebbe verde
+  // anche se il clic non fosse mai arrivato alla pagina. Prima si prova che
+  // QUESTO clic, spostato di qualche decina di pixel sul fondo, chiude davvero.
+  await grilletto.click();
+  await pg.waitForSelector('[data-testid="anteprima-grande"]', { timeout: 10_000 });
+  await aspettaFotoPosata();
+  const controllo = await misuraBersagli();
+  check(
+    controllo.margine > 8 && controllo.sottoIlControllo === "anteprima-zona",
+    `CONTROLLO: accanto all'immagine c'è ${controllo.margine} px di fondo vero (${controllo.sottoIlControllo})`,
+  );
+  await pg.mouse.click(controllo.accanto.x, controllo.accanto.y);
+  check(
+    (await visoreSparisce()) === true,
+    "CONTROLLO: lo stesso clic, sul fondo accanto all'immagine, chiude il visore",
+  );
+
+  // ── IL GESTO VERO: UN CLIC AL CENTRO DELL'IMMAGINE ───────────────────────
+  await grilletto.focus();
+  await grilletto.click();
+  await pg.waitForSelector('[data-testid="anteprima-grande"]', { timeout: 10_000 });
+  await aspettaFotoPosata();
+  const bersagli = await misuraBersagli();
+  check(
+    bersagli.sottoIlCentro === "anteprima-grande-foto",
+    `il punto del clic è davvero sull'immagine visibile (${bersagli.sottoIlCentro})`,
+  );
+  // ARMATO PRIMA DEL GESTO, perché dopo sarebbe troppo tardi: registra il
+  // bersaglio vero del `click`, che è la diagnosi del ribersagliamento. Ascolta
+  // e basta — non ferma, non annulla e non simula nessun evento.
+  await pg.evaluate(() => {
+    window.__clicVisti = [];
+    document.addEventListener(
+      "click",
+      (e) => {
+        const n = e.target;
+        window.__clicVisti.push(n?.getAttribute?.("data-testid") || n?.tagName || "?");
+      },
+      true,
+    );
+  });
+  await pg.mouse.click(bersagli.centro.x, bersagli.centro.y);
+  const chiusoDalClic = await visoreSparisce();
+  const bersaglioDelClic =
+    (await pg.evaluate(() => window.__clicVisti ?? [])).join(" → ") || "nessuno";
+  check(
+    chiusoDalClic === false,
+    `un clic normale al centro dell'immagine NON chiude il visore (bersaglio del click: ${bersaglioDelClic})`,
+  );
+
+  if (!chiusoDalClic) {
+    // ── E IL VISORE È ANCORA VIVO, non soltanto attaccato ──────────────────
+    const vivo = await pg.evaluate(() => {
+      const visore = document.querySelector('[data-testid="anteprima-grande"]');
+      const nome = (n) => n?.getAttribute?.("data-testid") || n?.tagName || "?";
+      // Dove è finito il fuoco lo si REGISTRA e basta: un `<img>` non è
+      // focalizzabile, quindi il browser lo posa sul corpo, ed è normale.
+      // La domanda che conta è un'altra: il visore lo prende ancora?
+      const doveIlFuoco = nome(document.activeElement);
+      document.querySelector('[data-testid="anteprima-chiudi"]')?.focus();
+      return {
+        attaccato: !!visore?.isConnected,
+        doveIlFuoco,
+        prendeIlFuoco: !!visore && visore.contains(document.activeElement),
+        fondoSpento: !!document
+          .querySelector('[data-testid="genera-result-item"]')
+          ?.closest("[inert]"),
+        scorrimentoFermo: document.body.style.overflow === "hidden",
+      };
+    });
+    check(vivo.attaccato, "il visore è ancora nel documento dopo il clic");
+    check(
+      vivo.prendeIlFuoco,
+      `e prende ancora il fuoco sui suoi comandi (dopo il clic era su ${vivo.doveIlFuoco})`,
+    );
+    check(vivo.fondoSpento, "la pagina sotto è ancora spenta (`inert`)");
+    check(vivo.scorrimentoFermo, "e lo scorrimento della pagina è ancora bloccato");
+
+    // Usabile per davvero: i comandi rispondono ancora dopo il clic.
+    await pg.locator('[data-testid="anteprima-reale"]').click();
+    check(
+      Math.abs((await larghezzaNelVisore(pg)) - LARGA) <= 1,
+      "e i comandi rispondono ancora: «100%» riporta al pixel vero",
+    );
+
+    await pg.keyboard.press("Escape");
+    await pg.waitForSelector('[data-testid="anteprima-grande"]', {
+      state: "detached",
+      timeout: 10_000,
+    });
+  }
+  // Comunque sia andata, si riconsegna alle prove che seguono lo stato che si
+  // aspettano: visore chiuso e fuoco sul riquadro che lo apre.
+  await grilletto.focus();
+
   // ── IL TOCCO FUORI CHIUDE, E IL FUOCO TORNA ─────────────────────────────
   await grilletto.click();
   await pg.waitForSelector('[data-testid="anteprima-grande"]', { timeout: 10_000 });
