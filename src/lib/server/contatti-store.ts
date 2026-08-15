@@ -114,6 +114,14 @@ export const formattaRichiesta = (
 //
 // `politicaContatto` più sotto ha il suo `catch`, e va bene così: lì la domanda
 // è «che cosa disegno sul profilo», e la risposta prudente è un bottone spento.
+//
+// ⚠️ Ma vale SOLO perché le letture che chiama lasciano risalire l'errore fino
+// a lei. `statoFraDue` un `catch` suo ce l'aveva, e rispondeva `null`: il
+// `catch` esterno non vedeva mai niente, e un guasto di mezzo secondo accendeva
+// il bottone «Contatta» sul profilo di chiunque. Chiuso il 15/8 — la prova che
+// lo tiene fermo è `tests/contatti-politica.mock-test.ts`, e distingue apposta
+// «nessuna richiesta» (elenco vuoto, bottone acceso) da «non ho potuto
+// leggere» (guasto, bottone spento).
 
 /**
  * L'impostazione di una persona, con il ripiego quando non ha mai scelto.
@@ -466,23 +474,28 @@ export const politicaContatto = async (
   }
 };
 
-/** Lo stato dell'ultima richiesta fra due persone, in un verso solo. */
+/**
+ * Lo stato dell'ultima richiesta fra due persone, in un verso solo.
+ *
+ * ⚠️ `null` qui vuol dire UNA cosa sola: «fra i due non c'è niente». Aveva un
+ * `catch` che rispondeva `null` anche quando il database non aveva risposto, e
+ * i due casi non sono lo stesso caso: il primo è un elenco vuoto e ACCENDE il
+ * bottone «Contatta», il secondo è un guasto e lo deve spegnere. Adesso
+ * l'errore risale, e a leggerlo è il `catch` di `politicaContatto` — l'unico
+ * posto che sa che cosa farne.
+ */
 const statoFraDue = async (
   mittenteId: string,
   destinatarioId: string,
 ): Promise<StatoContatto | null> => {
-  try {
-    await ensureContattiTables();
-    const r = await db.execute(sql`
-      SELECT "stato" FROM "richiesta_contatto"
-      WHERE "mittenteId" = ${mittenteId} AND "destinatarioId" = ${destinatarioId}
-      ORDER BY "createdAt" DESC LIMIT 1
-    `);
-    const stato = rowsOf(r)[0]?.stato;
-    return eStatoContatto(stato) ? stato : null;
-  } catch {
-    return null;
-  }
+  await ensureContattiTables();
+  const r = await db.execute(sql`
+    SELECT "stato" FROM "richiesta_contatto"
+    WHERE "mittenteId" = ${mittenteId} AND "destinatarioId" = ${destinatarioId}
+    ORDER BY "createdAt" DESC LIMIT 1
+  `);
+  const stato = rowsOf(r)[0]?.stato;
+  return eStatoContatto(stato) ? stato : null;
 };
 
 /**
