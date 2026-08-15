@@ -85,6 +85,11 @@ test("le scritture sul progetto demo si fermano, in tutte le posizioni vere", ()
     ["DELETE", "/api/collaboration/projects/demo/links/lnk_1"],
     ["PATCH", "/api/collaboration/projects/demo/comments/cmt_1"],
     ["POST", "/api/collaboration/projects/demo/versions/v3/restore"],
+    // Voce 41: le due scritture che danno un nome a una versione. La lettura
+    // `.../content` NON sta qui: guardare non e' scrivere, e sta fra i passaggi
+    // consentiti piu' sotto.
+    ["POST", "/api/collaboration/projects/demo/versions"],
+    ["PATCH", "/api/collaboration/projects/demo/versions/v3"],
     ["POST", "/api/social/publish/demo"],
     ["DELETE", "/api/social/publish/demo"],
     ["POST", "/api/social/like/demo"],
@@ -374,6 +379,21 @@ const appDiProva = (conGuardia: boolean) => {
     registro.corpoVisto = await c.req.json();
     return c.json({ ok: true });
       });
+  // Voce 41: le due scritture sulla cronologia e la lettura del contenuto.
+  app.post("/collaboration/projects/:id/versions", async (c) => {
+    registro.arrivato = true;
+    registro.corpoVisto = await c.req.json();
+    return c.json({ ok: true });
+      });
+      app.patch("/collaboration/projects/:id/versions/:versionId", async (c) => {
+    registro.arrivato = true;
+    registro.corpoVisto = await c.req.json();
+    return c.json({ ok: true });
+      });
+      app.get("/collaboration/projects/:id/versions/:versionId/content", (c) => {
+    registro.arrivato = true;
+    return c.json({ ok: true });
+      });
       return { app, registro };
 };
 
@@ -447,7 +467,16 @@ test("la guardia è montata su TUTTE le rotte, prima di ognuna", () => {
     fileURLToPath(new URL("../src/app/api/[[...route]]/route.ts", import.meta.url)),
     "utf8",
   );
-  assert.match(rotte, /app\.use\("\*", guardiaProgettoDemo\);/);
+  // ⚠️ ANCORATA A INIZIO RIGA, e la ragione e' una mutazione del 15/8: questa
+  // riga diceva `assert.match(rotte, /app\.use\(…\)/)` senza ancora, e una
+  // guardia COMMENTATA la soddisfaceva lo stesso — `// app.use("*", …)`
+  // contiene la stessa sottostringa. Smontare la protezione lasciava il
+  // cancello verde. Ora la riga deve essere viva: nessun `//` davanti.
+  assert.match(
+    rotte,
+    /^\s*app\.use\("\*", guardiaProgettoDemo\);/m,
+    "il montaggio deve essere una riga eseguita, non commentata",
+  );
   // ⚠️ E PRIMA delle rotte, non dopo: un middleware registrato dopo `.route()`
   // non vede le richieste che quelle rotte hanno già servito.
   assert.ok(
@@ -469,6 +498,11 @@ test("⚠️ e le stesse rotte, con un id normale, passano", () => {
     ["DELETE", "/api/collaboration/projects/prog_1/links/lnk_1"],
     ["PATCH", "/api/collaboration/projects/prog_1/comments/cmt_1"],
     ["POST", "/api/collaboration/projects/prog_1/versions/v3/restore"],
+    ["POST", "/api/collaboration/projects/prog_1/versions"],
+    ["PATCH", "/api/collaboration/projects/prog_1/versions/v3"],
+    // ⚠️ E la lettura del contenuto passa ANCHE sul progetto demo: e' una
+    // lettura, e la demo puo' guardare la propria cronologia.
+    ["GET", "/api/collaboration/projects/demo/versions/v3/content"],
     ["POST", "/api/social/publish/prog_1"],
     ["DELETE", "/api/social/publish/prog_1"],
     ["POST", "/api/social/like/prog_1"],
@@ -493,6 +527,41 @@ test("⚠️ e le stesse rotte, con un id normale, passano", () => {
       `${metodo} ${percorso} è un progetto vero: deve passare`,
     );
   }
+});
+// ── VOCE 41: LE DUE SCRITTURE SULLA CRONOLOGIA ──────────────────────────────
+test("⚠️ dare un nome a una versione del progetto demo si ferma, e il gestore non parte", async () => {
+  for (const [metodo, percorso] of [
+    ["POST", "/api/collaboration/projects/demo/versions"],
+    ["PATCH", "/api/collaboration/projects/demo/versions/v3"],
+  ] as const) {
+    const { app, registro } = appDiProva(true);
+    const r = await app.request(percorso, { ...json({ name: "una versione" }), method: metodo });
+    assert.equal(r.status, 403, `${metodo} ${percorso} deve fermarsi`);
+    assert.equal(registro.arrivato, false, `${metodo} ${percorso}: il gestore non deve essere raggiunto`);
+  }
+});
+test("⚠️ CONTROESEMPIO: tolta la guardia, le stesse due richieste arrivano al gestore", async () => {
+  // Senza questa prova il 403 qui sopra potrebbe venire dal fatto che quelle
+  // rotte non esistono nell'app di prova — un verde che si dimostra da solo.
+  // Se questa diventa rossa, la matrice sopra non sta piu' misurando la guardia.
+  for (const [metodo, percorso] of [
+    ["POST", "/api/collaboration/projects/demo/versions"],
+    ["PATCH", "/api/collaboration/projects/demo/versions/v3"],
+  ] as const) {
+    const { app, registro } = appDiProva(false);
+    const r = await app.request(percorso, { ...json({ name: "una versione" }), method: metodo });
+    assert.equal(r.status, 200, `${metodo} ${percorso} senza guardia deve passare`);
+    assert.equal(registro.arrivato, true, `${metodo} ${percorso}: il gestore deve essere raggiunto`);
+  }
+});
+test("⚠️ ma LEGGERE il contenuto di una versione passa anche sulla demo", async () => {
+  // Il confine della voce 41: guardare non cambia niente, e la demo puo'
+  // guardare la propria cronologia. Se questa diventasse rossa, la guardia
+  // starebbe bloccando una lettura — un guasto nato dalla protezione.
+  const { app, registro } = appDiProva(true);
+  const r = await app.request("/api/collaboration/projects/demo/versions/v3/content");
+  assert.equal(r.status, 200);
+  assert.equal(registro.arrivato, true, "la lettura arriva al gestore");
 });
 test("⚠️ una scheda di bacheca sul progetto demo si ferma sul corpo", async () => {
   const { app, registro } = appDiProva(true);

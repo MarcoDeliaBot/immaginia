@@ -3,12 +3,13 @@ import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import { Hono } from "hono";
 import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { verifyAuth } from "@hono/auth-js";
 
 import { eProgettoDemo } from "@/lib/demo";
 import { zValidator } from "@hono/zod-validator";
 
-import { db } from "@/db/drizzle";
+import { db as dbProduzione } from "@/db/drizzle";
 import {
   projectReviewStates,
   projects,
@@ -36,9 +37,50 @@ const hashToken = (token: string) =>
 // la riga, invece di essere invisibile come prima.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LA FABBRICA, E PERCHE' LE DIPENDENZE SONO DUE (15/8, ordine di Marco)
+//
+// Le rotte parlavano col database attraverso un binding di modulo costruito
+// all'import: `ownsProject` e `ownProject` erano private, e non esisteva un
+// punto in cui sostituire il database senza sostituire il modulo. Cosi'
+// proprieta' del progetto, versione di un altro progetto e forma esatta della
+// risposta non erano provate da nessuno — l'unica prova che le sfiorava era
+// l'e2e, che intercetta le chiamate e risponde lei.
+//
+// ⚠️ LE DIPENDENZE SONO DUE, E NON E' UN ALLARGAMENTO GRATUITO. In questo
+// modulo il database ha due facce: il **gateway** che esegue le query, e il
+// **bootstrap** che crea le tabelle se mancano (`ensureCollaborationTables`,
+// che vive in un altro modulo e importa il database per conto suo). Iniettare
+// solo la prima lascerebbe la seconda attaccata al database vero: la prima
+// riga di ogni aiutante aprirebbe comunque una connessione, e la seam non
+// servirebbe a niente. Sono due facce della stessa dipendenza, non due
+// dipendenze.
+//
+// Il tipo e' `PgDatabase<PgQueryResultHKT, …>`: il piu' stretto che accetta sia
+// il `db` di produzione (`neon-http`) sia un driver drizzle vero costruito
+// altrove. Niente `any`, niente `as never`, nessuna variabile globale
+// modificabile: l'unico modo di cambiare database e' passarlo qui.
+//
+// `export default creaApp()` tiene `route.ts` e il comportamento a runtime
+// identici a prima: chi importa il modulo riceve la stessa applicazione.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type DipendenzeCollaborazione = {
+  /** Il gateway delle query: in produzione `neon-http`, nelle prove un driver vero. */
+  db: PgDatabase<PgQueryResultHKT, Record<string, never>>;
+  /** Il bootstrap delle tabelle, che nel prodotto e' `ensureCollaborationTables`. */
+  ensureTables: () => Promise<void>;
+};
+
+const DIPENDENZE_VERE: DipendenzeCollaborazione = {
+  db: dbProduzione,
+  ensureTables: ensureCollaborationTables,
+};
+
+export const creaApp = ({ db, ensureTables }: DipendenzeCollaborazione = DIPENDENZE_VERE) => {
 /** Il progetto e' suo? Torna id e nome, niente disegno. */
 const ownsProject = async (projectId: string, userId: string) => {
-  await ensureCollaborationTables();
+  await ensureTables();
   const rows = await db
     .select({ id: projects.id, name: projects.name })
     .from(projects)
@@ -49,7 +91,7 @@ const ownsProject = async (projectId: string, userId: string) => {
 
 /** Il progetto con il disegno: solo dove serve copiarlo o versionarlo. */
 const ownProject = async (projectId: string, userId: string) => {
-  await ensureCollaborationTables();
+  await ensureTables();
   const rows = await db
     .select({
       id: projects.id,
@@ -66,7 +108,7 @@ const ownProject = async (projectId: string, userId: string) => {
 };
 
 const activeLink = async (token: string) => {
-  await ensureCollaborationTables();
+  await ensureTables();
   const rows = await db
     .select()
     .from(projectShareLinks)
@@ -115,7 +157,7 @@ const app = new Hono()
       const { projectId } = c.req.valid("param");
       const { role, expiresDays } = c.req.valid("json");
       try {
-        await ensureCollaborationTables();
+        await ensureTables();
         const project = await ownProject(projectId, me);
         if (!project) return c.json({ error: "not-found" }, 404);
         const rawToken = randomBytes(32).toString("base64url");
@@ -169,7 +211,7 @@ const app = new Hono()
       if (!me) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
       try {
-        await ensureCollaborationTables();
+        await ensureTables();
         const project = await ownProject(projectId, me);
         if (!project) return c.json({ error: "not-found" }, 404);
         const [links, comments, versions, states] = await Promise.all([
@@ -212,7 +254,7 @@ const app = new Hono()
       if (!me) return c.json({ error: "Unauthorized" }, 401);
       const { projectId, id } = c.req.valid("param");
       try {
-        await ensureCollaborationTables();
+        await ensureTables();
         const data = await db
           .update(projectShareLinks)
           .set({ revokedAt: new Date() })
@@ -246,6 +288,151 @@ const app = new Hono()
           .where(and(eq(reviewComments.id, id), eq(reviewComments.projectId, projectId)))
           .returning();
         return data[0] ? c.json({ data: data[0] }) : c.json({ error: "not-found" }, 404);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  // ───────────────────────────────────────────────────────────────────────────
+  // UNA VERSIONE CON UN NOME, E UNA VERSIONE DA GUARDARE (voce 41)
+  //
+  // La cronologia nasceva tutta automatica: «Review 2026-08-13 09:12», «Before
+  // restore …». Sono orari, e un orario non dice mai perche' quella versione
+  // conta. Le tre rotte qui sotto aggiungono le due cose che mancavano — dare
+  // un nome a mano, e **leggere** il contenuto di una versione senza
+  // ripristinarla — e nessuna delle tre tocca il progetto.
+  //
+  // ⚠️ Il ripristino resta dov'era, separato e con la sua conferma. E' la
+  // distinzione che rende utile il confronto: guardare non deve costare
+  // niente, altrimenti si torna a ripristinare per vedere.
+  // ───────────────────────────────────────────────────────────────────────────
+  .post(
+    "/projects/:projectId/versions",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    zValidator("json", z.object({ name: z.string().trim().min(1).max(80) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const ip = getClientIp(c.req.raw.headers);
+      // Ogni snapshot copia il disegno intero: e' la scrittura piu' pesante di
+      // questo modulo, quindi ha il tetto piu' basso.
+      const rate = consumeRateLimit(`version-create:${me}:${ip}`, 30, 60 * 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      const { projectId } = c.req.valid("param");
+      const { name } = c.req.valid("json");
+      try {
+        const project = await ownProject(projectId, me);
+        if (!project) return c.json({ error: "not-found" }, 404);
+        const data = await db
+          .insert(projectVersions)
+          .values({
+            projectId,
+            userId: me,
+            name,
+            json: project.json,
+            width: project.width,
+            height: project.height,
+            thumbnailUrl: project.thumbnailUrl,
+            createdAt: new Date(),
+          })
+          // Il disegno NON torna indietro: il client l'ha appena mandato lui.
+          .returning({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            width: projectVersions.width,
+            height: projectVersions.height,
+            thumbnailUrl: projectVersions.thumbnailUrl,
+            createdAt: projectVersions.createdAt,
+          });
+        return c.json({ data: data[0] }, 201);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .patch(
+    "/projects/:projectId/versions/:versionId",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string(), versionId: z.string() })),
+    zValidator("json", z.object({ name: z.string().trim().min(1).max(80) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, versionId } = c.req.valid("param");
+      // Il controllo di proprieta' passa dal PROGETTO, non dalla versione: e'
+      // il progetto che ha un padrone, e chiederlo con `ownsProject` costa un
+      // id invece del disegno intero (le due letture del 27/7, in cima).
+      if (!(await ownsProject(projectId, me))) return c.json({ error: "not-found" }, 404);
+      const { name } = c.req.valid("json");
+      try {
+        const data = await db
+          .update(projectVersions)
+          .set({ name })
+          .where(and(
+            eq(projectVersions.id, versionId),
+            eq(projectVersions.projectId, projectId),
+          ))
+          .returning({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            width: projectVersions.width,
+            height: projectVersions.height,
+            thumbnailUrl: projectVersions.thumbnailUrl,
+            createdAt: projectVersions.createdAt,
+          });
+        return data[0] ? c.json({ data: data[0] }) : c.json({ error: "not-found" }, 404);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .get(
+    "/projects/:projectId/versions/:versionId/content",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string(), versionId: z.string() })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, versionId } = c.req.valid("param");
+      // La lettura piu' pesante del modulo: un disegno puo' pesare megabyte, e
+      // il traffico verso il database e' gia' costato la sospensione del piano
+      // gratuito una volta (26/7). Il client tiene in memoria le versioni gia'
+      // lette, quindi un confronto normale costa DUE letture: questo tetto non
+      // lo sfiora nessuno che stia lavorando, e ferma un ciclo impazzito.
+      const ip = getClientIp(c.req.raw.headers);
+      const rate = consumeRateLimit(`version-read:${me}:${ip}`, 120, 60 * 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      if (!(await ownsProject(projectId, me))) return c.json({ error: "not-found" }, 404);
+      try {
+        // egress-ok: e' il confronto visuale, e il disegno E' il dato chiesto.
+        // Si prendono le colonne una per una lo stesso — `select()` nudo
+        // porterebbe via anche `userId` e `thumbnailUrl`, che al confronto non
+        // servono e che nessuno si accorgerebbe di aver spedito.
+        const versions = await db
+          .select({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            json: projectVersions.json,
+            width: projectVersions.width,
+            height: projectVersions.height,
+            createdAt: projectVersions.createdAt,
+          })
+          .from(projectVersions)
+          .where(and(
+            eq(projectVersions.id, versionId),
+            eq(projectVersions.projectId, projectId),
+          ))
+          .limit(1);
+        return versions[0]
+          ? c.json({ data: versions[0] })
+          : c.json({ error: "not-found" }, 404);
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }
@@ -391,4 +578,7 @@ const app = new Hono()
     },
   );
 
-export default app;
+  return app;
+};
+
+export default creaApp();
