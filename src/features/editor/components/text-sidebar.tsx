@@ -5,6 +5,7 @@ import {
   Editor,
 } from "@/features/editor/types";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
+import { FONT_PAIRINGS } from "@/features/editor/utils/font-pairings";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -47,6 +48,13 @@ export const TextSidebar = ({
   };
   const addPreset = (id: string) => {
     editor?.addTextPreset(id);
+    afterAdd();
+  };
+  const addPairing = (id: string) => {
+    editor?.addTextPairing(id, {
+      heading: t("text.heading"),
+      body: t("text.body"),
+    });
     afterAdd();
   };
 
@@ -107,29 +115,90 @@ export const TextSidebar = ({
           </Button>
         </div>
 
+        {/* Coppie curate #138: due testi veri, indipendenti e modificabili. */}
+        <section className="border-t border-slate-100 px-4 py-5" aria-labelledby="font-pairings-title">
+          <div>
+            <h2 id="font-pairings-title" className="text-[14px] font-semibold text-slate-900">
+              {t("font.title")} × {t("text.styles")}
+            </h2>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+              {t("text.styles.desc")}
+            </p>
+          </div>
+          <div
+            data-testid="font-pairings"
+            className="mt-3 grid grid-cols-2 gap-2.5"
+          >
+            {FONT_PAIRINGS.map((pairing) => (
+              <button
+                key={pairing.id}
+                type="button"
+                data-testid={`font-pairing-${pairing.id}`}
+                aria-label={`${pairing.titleFont} + ${pairing.bodyFont}`}
+                onClick={() => addPairing(pairing.id)}
+                className="group relative min-h-[116px] overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 p-3.5 text-left shadow-[0_10px_24px_-22px_rgba(15,23,42,0.75)] transition duration-150 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+              >
+                <span
+                  className="absolute inset-x-3 top-0 h-1 rounded-b-full"
+                  style={{ backgroundColor: pairing.accent }}
+                  aria-hidden="true"
+                />
+                <span
+                  className="block truncate pt-1.5 text-[19px] leading-tight"
+                  style={{
+                    color: pairing.titleColor,
+                    fontFamily: pairing.titleFont,
+                    fontWeight: pairing.titleWeight,
+                    textAlign: pairing.align,
+                  }}
+                >
+                  {t("text.heading")}
+                </span>
+                <span
+                  className="mt-1.5 block truncate text-[12.5px]"
+                  style={{
+                    color: pairing.bodyColor,
+                    fontFamily: pairing.bodyFont,
+                    fontWeight: pairing.bodyWeight,
+                    textAlign: pairing.align,
+                  }}
+                >
+                  {t("text.body")}
+                </span>
+                <span className="mt-2.5 block truncate text-[11px] font-medium text-slate-400">
+                  {pairing.titleFont} + {pairing.bodyFont}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+
         {/* ── Stili pronti (#77, parità LidoJS) ── */}
-        <div className="px-4 pt-4 pb-1">
-          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
-            {t("text.styles")}
-          </p>
-          <p className="text-[13px] text-muted-foreground mt-0.5">
-            {t("text.styles.desc")}
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2 p-4 pt-2 pb-8">
-          {TEXT_PRESETS.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => addPreset(p.id)}
-              data-testid={`text-preset-${p.id}`}
-              className="min-h-[72px] border rounded-md px-2 py-3 hover:border-primary/60 hover:bg-primary/5 transition grid place-items-center overflow-hidden"
-            >
-              <span style={p.previewCss} className="whitespace-nowrap leading-none">
-                {p.text}
-              </span>
-            </button>
-          ))}
-        </div>
+        <section className="border-t border-slate-100 px-4 py-5" aria-labelledby="text-presets-title">
+          <div>
+            <h2 id="text-presets-title" className="text-[14px] font-semibold text-slate-900">
+              {t("text.styles")}
+            </h2>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+              {t("text.styles.desc")}
+            </p>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 pb-3">
+            {TEXT_PRESETS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => addPreset(p.id)}
+                data-testid={`text-preset-${p.id}`}
+                className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 px-3 py-4 shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+              >
+                <span style={p.previewCss} className="whitespace-nowrap leading-none">
+                  {p.text}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

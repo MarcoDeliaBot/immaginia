@@ -17,6 +17,10 @@ import type {
   TextShape,
   TextTexture,
 } from "@/features/editor/utils/text-effects";
+import type {
+  AnimKind,
+  LoopKind,
+} from "@/features/editor/utils/animation";
 
 export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
 export type {
@@ -25,6 +29,15 @@ export type {
   TextShape,
   TextTexture,
 } from "@/features/editor/utils/text-effects";
+
+/** Movimento pronto applicabile mentre un SVG entra nel documento. */
+export interface SvgAnimationOptions {
+  entry?: AnimKind;
+  exit?: AnimKind;
+  loop?: LoopKind;
+  delay?: number;
+  duration?: number;
+}
 
 // Regolazioni foto live (#59) — pannello "Ritocco"
 export interface ImageAdjust {
@@ -76,6 +89,14 @@ export const JSON_KEYS = [
   // il NOME, e la deformazione si rifà al rendering.
   "textMesh",
   "label",
+  // Abbinamenti tipografici #138: i due testi restano indipendenti, ma la
+  // provenienza permette di riconoscere titolo e corpo dopo riapertura/undo.
+  "fontPairingId",
+  "fontPairingRole",
+  // Grafici #139: conservare la fonte evita di trasformare i dati in soli
+  // rettangoli/tracciati impossibili da ricostruire dopo salvataggio e undo.
+  "chartType",
+  "chartData",
   "frameName",
   // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
   // il legame fra le due caselle si perderebbe e la linea tornerebbe un
@@ -546,6 +567,7 @@ export interface Editor {
   addChart: (
     type: import("@/features/editor/utils/charts").ChartType,
     data: import("@/features/editor/utils/charts").ChartData,
+    labels?: import("@/features/editor/utils/charts").ChartLabels,
   ) => Promise<void>;
   setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
   getImageFrame: () => import("@/features/editor/utils/frames").FrameName;
@@ -575,7 +597,12 @@ export interface Editor {
   // Elementi (#63) + vignetta (#66)
   addSvg: (
     svg: string,
-    options?: { width?: number; label?: string; meta?: Record<string, unknown> },
+    options?: {
+      width?: number;
+      label?: string;
+      meta?: Record<string, unknown>;
+      animation?: SvgAnimationOptions;
+    },
   ) => void;
   addVignette: () => void;
   // Ridimensiona magico (#47)
@@ -903,6 +930,12 @@ export interface Editor {
   endImageShift: () => void;
   // Preset di testo stilizzati (#77)
   addTextPreset: (presetId: string) => void;
+  // Attende le facce esatte della coppia prima di costruire i due Textbox:
+  // il chiamante puo' ignorare la promessa, il tipo non deve mentire.
+  addTextPairing: (
+    pairingId: string,
+    copy: { heading: string; body: string },
+  ) => Promise<void>;
   // QR con cornice grafica (#78)
   addQrComposition: (opts: {
     qrDataUrl: string;

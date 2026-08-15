@@ -29,8 +29,8 @@ const regularPolygon = (
 };
 
 // ── Generatori parametrici (21/7, "libreria forme" richiesta Marco con
-// screenshot IMG.LY). NIENTE codice altrui: l'ecosistema MIT offre icone
-// (Tabler & co., già caricate nella ricerca), non forme piene da editor —
+// screenshot IMG.LY). NIENTE codice altrui: le librerie già caricate nella
+// ricerca offrono icone con licenze proprie, non forme piene da editor —
 // quelle di IMG.LY/Canva sono proprietarie. Qui è tutta matematica nostra:
 // scalabile all'infinito, ricolorabile, zero rischi di licenza. ─────────────
 

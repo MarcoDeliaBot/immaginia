@@ -51,6 +51,97 @@ versione online. Un deploy fallito non cambia numero, data o commit mostrati.
 Questo blocco è soltanto documentale e di riconciliazione: **nessun push e
 nessun deploy** sono stati eseguiti.
 
+## 14 agosto 2026 — HyCanvas e Presenton: il divario vero, non quello apparente
+
+Marco ha portato schermate e una richiesta esplicita: mosaici, dati e codici,
+icone anche animate, testo, font, moltissimi template, una Community viva e
+un'esperienza piacevole. L'audit ha letto le fonti ufficiali dei due prodotti,
+ha aperto le loro superfici pubbliche e ha confrontato il risultato col sito e
+col codice Immaginia.
+
+**Il dato più importante:** non manca tutto. Immaginia possiede già 12.294
+icone vettoriali, cornici e 8 mosaici, QR e barcode, tabelle e statistiche, tre
+grafici, 100 sticker, 155 font curati, 14 template incorporati, presentazioni
+AI modificabili e una Community. Il primo divario è che molte di queste cose
+sono sparse, nascoste nelle preferenze o non dichiarano la propria ampiezza.
+I vuoti veri sono sei grafici, elementi animati, upload/abbinamenti font,
+quantità e qualità dei template/layout e strumenti di scoperta/riuso della
+Community.
+
+Entrano quattro voci: **138** libreria unificata e gradevole, **139** dati
+visuali completi, **140** icone e sticker animati, **141** Template Studio e
+presentazioni ricche. Le voci esistenti 15, 33, 37, 115, 125 e 134 non vengono
+duplicate: restano i motori e i confini dei lavori già registrati. L'audit
+completo è in `docs/AUDIT-HYCANVAS-PRESENTON.md`.
+
+**Licenze:** HyCanvas è un riferimento funzionale sotto Elastic License 2.0:
+zero codice, asset, template o interfacce copiati. Presenton è Apache-2.0, ma
+si costruisce comunque una grammatica Immaginia indipendente e tracciabile.
+La prima tranche della 138 è in lavorazione: far emergere i mosaici e la
+dimensione reale delle categorie direttamente dentro Elementi.
+
+### Prima consegna locale: mosaici visibili e dati da 3 a 9 grafici
+
+Il primo problema era di scoperta: gli 8 mosaici esistevano nel pannello
+Cornici, ma chi apriva Elementi non li vedeva. Ora hanno una card diretta
+«Mosaici e griglie» con quantità reale; Icone dichiara `12k+` e anche sticker,
+cornici e grafici mostrano l'ampiezza senza gonfiare i cataloghi. La prova
+browser apre davvero tutti gli 8 layout e mantiene la libreria icone caricata
+soltanto quando si cerca.
+
+La voce 139 avanza da 3 a **9 grafici vettoriali**: barre, raggruppate,
+impilate, linea, area, torta, ciambella, dispersione e radar. La stessa casella
+accetta il formato storico, serie con `|`, CSV, TSV e JSON. Tipo e fonte dati
+restano nel JSON del gruppo per salvataggio e undo; non si ricavano domani dai
+rettangoli. Nel browser tutti e nove sono diventati gruppi da 9–18 livelli,
+zero immagini, con CSV e due serie conservati. Test parser/cablaggio 4/4,
+traduzioni 36/36, ESLint e TypeScript verdi.
+
+**Confine onesto:** non è ancora un foglio dati completo. Restano modifica di
+un grafico già inserito, assi, legenda, palette/Brand Kit, riepilogo accessibile,
+errori con riga/colonna e prove riapertura/undo/export. Per questo la 139 è
+🟡 parziale e la 138 resta 🔵 in lavorazione. Nessun push o deploy.
+
+### Seconda consegna locale: 12.294 icone, anche animate senza rasterizzarle
+
+Il motore temporale esisteva già e poteva animare qualunque oggetto, ma la
+libreria Icone non lo rendeva scopribile. Ora, prima di inserire un risultato,
+si sceglie **Ferma, Pulsa, Fluttua o Oscilla**. Non sono GIF opache: restano
+gruppi SVG colorabili e ricercabili nelle tre librerie MIT già caricate a
+richiesta. Identità e movimento entrano nell'oggetto prima del primo
+autosalvataggio e viaggiano nel JSON del progetto.
+
+La prova browser ha selezionato Pulsa, inserito un risultato `cloud`, verificato
+gruppo vettoriale, `objectId`, serializzazione e variazione reale della scala.
+Nella stessa corsa sono rimasti verdi ricerca italiana, ricolorazione nei pixel,
+8 mosaici, 9 grafici, caricamento differito e telefono. Test mirati 3/3,
+ESLint e TypeScript verdi.
+
+**Confine onesto:** la voce 140 diventa 🟡 parziale, non completa. Mancano
+adesivi animati esterni con licenza/provenienza leggibile, preferiti, velocità,
+riduci movimento, fallback statico e una matrice chiara degli export. Nessun
+asset o catalogo HyCanvas è stato copiato. Nessun push o deploy.
+
+### Terza consegna locale: 12 coppie tipografiche, non altri dodici pulsanti vuoti
+
+Immaginia aveva già 155 famiglie curate, ricerca, preferiti e recenti, ma chi
+non conosce i font doveva abbinarli da solo. Testo mostra ora dodici partenze
+curate — Modern, Editorial, Elegant, Bold, Friendly, Tech, Luxury, Organic,
+Minimal, Classic, Creative e Handmade — costruite soltanto con famiglie OFL
+già self-hosted.
+
+Ogni scelta crea **due Textbox indipendenti**: titolo e corpo hanno font,
+peso, colore, posizione, identità e ruolo propri. Restano editabili e la
+provenienza della coppia viaggia nel JSON del progetto. La prova browser ha
+inserito Editorial, verificato Playfair Display + Source Serif 4, due posizioni
+distinte e zero rasterizzazione. Test tipografia 3/3; insieme a grafici e icone
+sono 10 controlli mirati verdi, con ESLint e TypeScript verdi.
+
+**Confine onesto:** non è ancora l'upload di un font. Quello richiede licenza,
+validazione, conservazione, caricamento cross-device e fallback sicuri. Restano
+anche ricerca trasversale, preferiti comuni e il catalogo template/layout. La
+138 resta 🔵 in lavorazione. Nessun push o deploy.
+
 ## 14 agosto 2026 — la voce 108 esce dalla coda: dall'editor si esce da una porta sola
 
 Fino a ieri l'unica protezione dell'uscita era `beforeunload`, che il browser

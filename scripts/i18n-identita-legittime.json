@@ -1622,8 +1622,46 @@
  "shapes.cat.buttons": [
   "de"
  ],
+ "shapes.charts.area": [
+  "it"
+ ],
+ "shapes.charts.categoryName": [
+  "nl",
+  "pt"
+ ],
+ "shapes.charts.radar": [
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "es",
+  "et",
+  "fr",
+  "ga",
+  "hr",
+  "hu",
+  "it",
+  "mt",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "ro",
+  "sk",
+  "sl",
+  "sq",
+  "sv"
+ ],
  "shapes.charts.sample": [
   "sk"
+ ],
+ "shapes.charts.total": [
+  "ca",
+  "es",
+  "fr",
+  "mt",
+  "pt",
+  "ro"
  ],
  "shapes.title": [
   "ca"

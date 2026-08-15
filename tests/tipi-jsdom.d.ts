@@ -15,7 +15,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 declare module "jsdom" {
   export class JSDOM {
-    constructor(html?: string);
+    // `url` da un'origine vera a `localStorage`; `pretendToBeVisual` accende
+    // `requestAnimationFrame`, che serve a chi rende componenti React veri.
+    constructor(
+      html?: string,
+      opzioni?: { url?: string; pretendToBeVisual?: boolean },
+    );
     readonly window: {
       document: Document;
       DOMParser: { new (): DOMParser };

@@ -78,6 +78,7 @@ import {
   Hexagon,
   Pentagon,
   Frame,
+  LayoutGrid,
   QrCode,
   Shapes,
   Sparkles,
@@ -91,7 +92,13 @@ import { useEffect, useState } from "react";
 import type { IconType } from "react-icons";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
-import { parseChartData, ChartType } from "@/features/editor/utils/charts";
+import type { LoopKind } from "@/features/editor/utils/animation";
+import {
+  parseChartInput,
+  type ChartDataError,
+  type ChartLabels,
+  type ChartType,
+} from "@/features/editor/utils/charts";
 import {
   SHAPE_CATALOG,
   LINE_CATALOG,
@@ -116,6 +123,10 @@ import {
 } from "@/features/editor/utils/arrows";
 import { STICKERS } from "@/features/editor/data/stickers";
 import {
+  ELENCO_LICENZE_ICONE,
+  TOTALE_ICONE,
+} from "@/features/editor/utils/icone-licenze";
+import {
   FRAME_CATALOG,
   FRAME_PLACEHOLDER_FILL,
 } from "@/features/editor/utils/frame-shapes";
@@ -126,13 +137,37 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { ElementActionMenu } from "@/features/editor/components/element-action-menu";
 
 import { cn } from "@/lib/utils";
-import { useI18n, TranslationKey } from "@/lib/i18n";
+import { useI18n, TranslationKey, type Lang } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface ShapeSidebarProps {
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
+};
+
+const CHART_HINT_KEYS: Record<ChartType, TranslationKey> = {
+  bar: "shapes.charts.singleHint",
+  "grouped-bar": "shapes.charts.multiHint",
+  "stacked-bar": "shapes.charts.multiHint",
+  line: "shapes.charts.multiHint",
+  area: "shapes.charts.multiHint",
+  pie: "shapes.charts.singleHint",
+  donut: "shapes.charts.singleHint",
+  scatter: "shapes.charts.scatterHint",
+  radar: "shapes.charts.multiHint",
+};
+
+const CHART_ERROR_KEYS: Record<ChartDataError, TranslationKey> = {
+  empty: "shapes.charts.error.empty",
+  invalid: "shapes.charts.error.invalid",
+  "length-mismatch": "shapes.charts.error.lengthMismatch",
+  "single-series": "shapes.charts.error.singleSeries",
+  "scatter-series": "shapes.charts.error.scatterSeries",
+  "scatter-extra-series": "shapes.charts.error.scatterExtraSeries",
+  "non-negative": "shapes.charts.error.nonNegative",
+  "radar-min-categories": "shapes.charts.error.radarMinCategories",
+  "positive-total-required": "shapes.charts.error.positiveTotal",
 };
 
 /**
@@ -443,21 +478,120 @@ type ElemView =
   | "charts"
   | "tables";
 
+const ICON_MOTIONS: {
+  value: LoopKind;
+  label: TranslationKey;
+}[] = [
+  { value: "nessuno", label: "animate.loop.nessuno" },
+  { value: "pulsa", label: "animate.loop.pulsa" },
+  { value: "ondeggia", label: "animate.loop.ondeggia" },
+  { value: "ruota", label: "animate.loop.ruota" },
+];
+
+const CHART_TYPES: { value: ChartType; label: TranslationKey }[] = [
+  { value: "bar", label: "shapes.charts.bar" },
+  { value: "grouped-bar", label: "shapes.charts.groupedBar" },
+  { value: "stacked-bar", label: "shapes.charts.stackedBar" },
+  { value: "line", label: "shapes.charts.line" },
+  { value: "area", label: "shapes.charts.area" },
+  { value: "pie", label: "shapes.charts.pie" },
+  { value: "donut", label: "shapes.charts.donut" },
+  { value: "scatter", label: "shapes.charts.scatter" },
+  { value: "radar", label: "shapes.charts.radar" },
+];
+
+type IconMotionPickerProps = {
+  value: LoopKind;
+  onChange: (value: LoopKind) => void;
+  translate: (key: TranslationKey) => string;
+  /** La lingua attiva, passata esplicitamente: qui non si legge nessuna
+   *  globale, cosi' il componente resta rendibile e misurabile da solo. */
+  locale: Lang;
+};
+
+/** Resta stabile mentre si scrive nella ricerca delle icone. */
+const IconMotionPicker = ({
+  value,
+  onChange,
+  translate,
+  locale,
+}: IconMotionPickerProps) => (
+  <section
+    data-testid="icon-motion-picker"
+    aria-labelledby="icon-motion-title"
+    className="mx-4 mt-3 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-violet-50/50 to-fuchsia-50/60 p-3.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.75)]"
+  >
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <div>
+        <h3 id="icon-motion-title" className="text-[14px] font-semibold text-slate-900">
+          {translate("animate.loop")}
+        </h3>
+        {/* ── IL TOTALE VIENE DAL MANIFEST, E SI LEGGE NELLA LINGUA ATTIVA ──
+            Prima era scritto a mano, col punto all'italiana: poteva restare
+            fermo mentre il pacchetto cambiava, e per chi legge in inglese quel
+            punto e' una virgola decimale — diceva «dodici virgola due-nove-
+            quattro». Erano 23 lingue su 36 con il numero nel formato sbagliato.
+            ⚠️ Il numero NON si riscrive qui, nemmeno in un commento: la guardia
+            in `tests/icone-animate.test.ts` cerca il testo nel sorgente e non
+            sa distinguere il codice dalla prosa. */}
+        <p className="mt-0.5 text-[12px] text-slate-500">
+          {TOTALE_ICONE.toLocaleString(locale)} · SVG
+        </p>
+      </div>
+      <span className="grid size-9 place-items-center rounded-xl bg-violet-100 text-violet-600">
+        <Sparkles className="size-[18px]" aria-hidden="true" />
+      </span>
+    </div>
+    <div className="grid grid-cols-2 gap-2">
+      {ICON_MOTIONS.map((motion) => (
+        <button
+          key={motion.value}
+          type="button"
+          data-testid={`icon-motion-${motion.value}`}
+          aria-pressed={value === motion.value}
+          onClick={() => onChange(motion.value)}
+          className={cn(
+            "min-h-11 rounded-xl border px-3 py-2 text-[13px] font-medium transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
+            value === motion.value
+              ? "border-violet-600 bg-violet-600 text-white shadow-sm"
+              : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
+          )}
+        >
+          {translate(motion.label)}
+        </button>
+      ))}
+    </div>
+  </section>
+);
+
 export const ShapeSidebar = ({
   editor,
   activeTool,
   onChangeActiveTool,
 }: ShapeSidebarProps) => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const [iconMotion, setIconMotion] = useState<LoopKind>("nessuno");
 
   const onClose = () => {
     onChangeActiveTool("select");
   };
 
   // Icona → SVG → gruppo Fabric sul foglio, colorabile come una forma
-  const addIcon = (Icon: React.ElementType) => {
+  const addIcon = (Icon: React.ElementType, label?: string) => {
     const svg = renderToStaticMarkup(<Icon color="#1A1533" size={140} />);
-    editor?.addSvg(svg);
+    editor?.addSvg(svg, {
+      label: label ?? t("shapes.cat.icons"),
+      meta: { name: iconMotion === "nessuno" ? "icon" : "animated-icon" },
+      animation:
+        iconMotion === "nessuno"
+          ? undefined
+          : {
+              entry: "ingrandisci",
+              exit: "dissolvenza",
+              loop: iconMotion,
+              duration: 0.6,
+            },
+    });
   };
 
   // Tabelle (#73)
@@ -562,9 +696,12 @@ export const ShapeSidebar = ({
     } catch {}
   };
 
-  // DB di shape: TRE librerie complete via react-icons (tutte MIT) —
-  // Tabler (~4.600) + Bootstrap (~2.000) + Material (~4.300) ≈ 10.000+
-  // icone, caricate SOLO alla prima ricerca (chunk separati: il bundle
+  // DB di shape: tre librerie complete via react-icons. Nomi, licenze e
+  // conteggi stanno in `utils/icone-licenze.ts`, letti nei pacchetti
+  // installati: 5.237 + 2.716 + 4.341 = 12.294. I numeri che stavano qui
+  // (~4.600 + ~2.000 + ~4.300) erano di una versione precedente del pacchetto
+  // e contraddicevano il 12.294 gia’ scritto e gia’ provato piu’ sotto.
+  // Caricate SOLO alla prima ricerca (chunk separati: il bundle
   // dell'editor resta magro). Richiesta Marco 18/7: "pack icone extra".
   const [iconLib, setIconLib] = useState<[string, IconType][] | null>(null);
   useEffect(() => {
@@ -661,24 +798,54 @@ export const ShapeSidebar = ({
   // Grafici (#62)
   const [chartType, setChartType] = useState<ChartType>("bar");
   const [chartText, setChartText] = useState(() => t("shapes.charts.sample"));
+  const [chartError, setChartError] = useState<ChartDataError | null>(null);
+
+  // TUTTE le etichette visibili di riserva le decide il chiamante con t: il
+  // motore dei grafici resta puro e non conosce la lingua. Sono quattro perche'
+  // quattro sono i testi che il motore altrimenti inventerebbe — e i primi due
+  // si vedono PRIMA degli altri: il nome della categoria finisce disegnato
+  // sull'asse e dentro `chartData` nel progetto salvato, il nome del grafico e'
+  // quello che il pannello Livelli mostra.
+  const chartLabels: ChartLabels = {
+    categoryName: (n) => t("shapes.charts.categoryName").replace("{n}", String(n)),
+    seriesName: (n) => t("shapes.charts.seriesName").replace("{n}", String(n)),
+    total: t("shapes.charts.total"),
+    chartName: t("shapes.charts.chartName"),
+  };
+
+  const aggiornaErroreGrafico = (type: ChartType, text: string) => {
+    if (!chartError) return;
+    const validation = parseChartInput(type, text, chartLabels);
+    setChartError(validation.ok ? null : validation.error);
+  };
 
   const addChart = () => {
-    const data = parseChartData(chartText);
-    if (!data.values.length) return;
-    editor?.addChart(chartType, data);
+    const validation = parseChartInput(chartType, chartText, chartLabels);
+    if (!validation.ok) {
+      setChartError(validation.error);
+      return;
+    }
+    setChartError(null);
+    editor?.addChart(chartType, validation.data, chartLabels);
   };
 
   // Card categorie (home) — colori pastello alla Canva
-  const CATS: { k: Exclude<ElemView, null>; label: TranslationKey; icon: any; tile: string }[] = [
+  const CATS: {
+    k: Exclude<ElemView, null>;
+    label: TranslationKey;
+    icon: any;
+    tile: string;
+    count?: string;
+  }[] = [
     { k: "shapes", label: "shapes.cat.shapes", icon: Shapes, tile: "bg-teal-100 text-teal-700" },
     { k: "buttons", label: "shapes.cat.buttons", icon: MousePointerClick, tile: "bg-orange-100 text-orange-700" },
     // Frecce UNITE dentro "Linee e frecce" (Marco 19/7): una card sola
     { k: "lines", label: "shapes.cat.lines", icon: ArrowBigRight, tile: "bg-sky-100 text-sky-700" },
-    { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700" },
+    { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700", count: "12k+" },
     { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
-    { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700" },
-    { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700" },
-    { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700" },
+    { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700", count: String(STICKERS.length) },
+    { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700", count: String(FRAME_CATALOG.length) },
+    { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "9" },
     { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
   ];
 
@@ -771,6 +938,10 @@ export const ShapeSidebar = ({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("shapes.search")}
+          // Un `placeholder` non e' un nome: sparisce appena si scrive, e chi
+          // naviga a voce trovava un campo muto. Stessa chiave gia' tradotta in
+          // 36 lingue, nessuna stringa nuova.
+          aria-label={t("shapes.search")}
           data-testid="shapes-search"
           className="w-full h-10 rounded-xl border px-3.5 text-[14px] outline-none focus:border-primary/50 bg-slate-50 focus:bg-white transition"
         />
@@ -876,17 +1047,42 @@ export const ShapeSidebar = ({
                 >
                   <span
                     className={cn(
-                      "w-full aspect-square max-w-[84px] rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md",
+                      "relative w-full aspect-square max-w-[84px] rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md",
                       c.tile,
                     )}
                   >
                     <c.icon className="size-8" />
+                    {c.count && (
+                      <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-700 shadow-sm">
+                        {c.count}
+                      </span>
+                    )}
                   </span>
                   <span className="text-[13px] font-medium text-slate-700 leading-tight">
                     {t(c.label)}
                   </span>
                 </button>
               ))}
+              {/* Il collage esisteva gia', ma viveva nel pannello Cornici,
+                  nascosto per impostazione predefinita. Una persona che cerca
+                  un mosaico non deve sapere che tecnicamente e' una griglia
+                  di cornici: questa card apre direttamente il motore vero. */}
+              <button
+                type="button"
+                data-testid="cat-card-collage"
+                onClick={() => onChangeActiveTool("frames")}
+                className="group flex flex-col items-center gap-1.5"
+              >
+                <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
+                  <LayoutGrid className="size-8" />
+                  <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-700 shadow-sm">
+                    8
+                  </span>
+                </span>
+                <span className="text-[13px] font-medium leading-tight text-slate-700">
+                  {t("collage.title")}
+                </span>
+              </button>
               {/* QR dentro Elementi (Marco 18/7): apre il pannello QR
                   completo — la voce in barra è ora opzionale */}
               <button
@@ -993,7 +1189,19 @@ export const ShapeSidebar = ({
           </>
         )}
 
-        {/* ── ICONE ── */}
+        {/* ── ICONE: le stesse 12k+ forme possono nascere ferme o animate ── */}
+        {!home &&
+          ((view === "icons" && !qq) ||
+            (qq.length >= 2 &&
+              (iconMatches.length > 0 || libMatches.length > 0))) && (
+            <IconMotionPicker
+              value={iconMotion}
+              onChange={setIconMotion}
+              translate={t}
+              locale={lang}
+            />
+          )}
+
         {showSection("icons") && iconMatches.length > 0 && (
           <>
             <div className="px-4 pt-3 pb-1">
@@ -1008,7 +1216,16 @@ export const ShapeSidebar = ({
               {iconMatches.map(({ Icon, i }) => (
                 <button
                   key={i}
+                  // ⚠️ SENZA QUESTO, UN LETTORE DI SCHERMO DICE «pulsante» 48 VOLTE.
+                  // Il pulsante contiene solo un disegno: niente testo, niente
+                  // nome. La griglia della LIBRERIA, due sezioni piu' sotto, il
+                  // nome lo dava gia' (`title={label}`) — stessa forma, stesso
+                  // punto della pagina, esito opposto. `ICON_LABELS` esiste gia'
+                  // ed e' allineato a `ICONS`: si usa quello, senza inventare
+                  // stringhe nuove ne' chiederne la traduzione in 36 lingue.
+                  title={ICON_LABELS[i]}
                   data-testid={`icon-${i}`}
+                  data-motion={iconMotion}
                   onClick={() => addIconAt(i)}
                   className="aspect-square border rounded-md p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
@@ -1019,7 +1236,7 @@ export const ShapeSidebar = ({
           </>
         )}
 
-        {/* ── LIBRERIA (Tabler ~4.600 icone MIT): appare cercando ── */}
+        {/* ── LIBRERIA Tabler + Bootstrap + Material: appare cercando ── */}
         {qq.length >= 2 && (
           <div data-testid="library-section">
             <div className="px-4 pt-2 pb-1">
@@ -1034,6 +1251,20 @@ export const ShapeSidebar = ({
                       })
                     : t("shapes.library.count", { n: libMatches.length })}
               </p>
+              {/* ── L’ATTRIBUZIONE NON E’ UNA FRASE, E’ UN ELENCO ──
+                  Era cablata in italiano: la leggevano cosi’ anche le altre 35
+                  lingue. E accorpava Tabler e Bootstrap sotto un solo «MIT»,
+                  che e’ una cosa diversa da due licenze omonime. I nomi e i
+                  token SPDX vengono da `icone-licenze.ts` (letti nei pacchetti
+                  installati); la frase intorno vive nei 36 dizionari. */}
+              <p
+                data-testid="icon-library-licenses"
+                role="note"
+                aria-label={t("shapes.library.licenses.aria")}
+                className="mt-1 text-[11px] leading-4 text-slate-400"
+              >
+                {t("shapes.library.licenses", { famiglie: ELENCO_LICENZE_ICONE })}
+              </p>
             </div>
             <div className="grid grid-cols-6 gap-2 p-4 pt-2">
               {libMatches.map(([label, Icon]) => (
@@ -1041,7 +1272,8 @@ export const ShapeSidebar = ({
                   key={label}
                   title={label}
                   data-testid="lib-icon"
-                  onClick={() => addIcon(Icon)}
+                  data-motion={iconMotion}
+                  onClick={() => addIcon(Icon, label)}
                   className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
                   <Icon className="h-full w-full" />
@@ -1206,46 +1438,90 @@ export const ShapeSidebar = ({
 
         {/* ── GRAFICI (#62) ── */}
         {showSection("charts") && !qq && (
-          <div className="px-4 pt-3 pb-4 space-y-2.5">
-            <SectionTitle>{t("shapes.cat.charts")}</SectionTitle>
-            <div className="grid grid-cols-3 gap-1">
-              {([
-                ["bar", t("shapes.charts.bar")],
-                ["pie", t("shapes.charts.pie")],
-                ["line", t("shapes.charts.line")],
-              ] as [ChartType, string][]).map(([v, l]) => (
-                <button
-                  key={v}
-                  type="button"
-                  onClick={() => setChartType(v)}
-                  className={
-                    "text-[13px] rounded-md border px-1 py-2 transition " +
-                    (chartType === v
-                      ? "border-primary bg-primary text-white"
-                      : "hover:border-primary/50")
-                  }
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-            <textarea
-              value={chartText}
-              onChange={(e) => setChartText(e.target.value)}
-              rows={4}
-              className="w-full text-[13px] border rounded-md p-2 font-mono outline-none focus:border-primary/60"
-              placeholder={t("shapes.charts.placeholder")}
-            />
-            <button
-              type="button"
-              onClick={addChart}
-              className="w-full rounded-md bg-primary text-white text-[14px] py-2.5 hover:brightness-105 transition"
+          <div className="px-4 pb-5 pt-3">
+            <section
+              aria-labelledby="chart-builder-title"
+              className="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 p-3.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.65)]"
             >
-              {t("shapes.charts.add")}
-            </button>
-            <p className="text-[13.5px] text-muted-foreground">
-              {t("shapes.charts.hint")}
-            </p>
+              <div>
+                <h3 id="chart-builder-title" className="text-[14px] font-semibold text-slate-900">
+                  {t("shapes.cat.charts")}
+                </h3>
+                <p className="mt-0.5 text-[12.5px] leading-5 text-slate-500">
+                  {t(CHART_HINT_KEYS[chartType])}
+                </p>
+              </div>
+              <div className="grid grid-cols-3 gap-2" data-testid="chart-types">
+                {CHART_TYPES.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    data-testid={`chart-type-${value}`}
+                    aria-pressed={chartType === value}
+                    onClick={() => {
+                      setChartType(value);
+                      aggiornaErroreGrafico(value, chartText);
+                    }}
+                    className={cn(
+                      "min-h-12 rounded-xl border px-2 py-2 text-[12.5px] font-medium leading-tight transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
+                      chartType === value
+                        ? "border-violet-600 bg-violet-600 text-white shadow-sm"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
+                    )}
+                  >
+                    {t(label)}
+                  </button>
+                ))}
+              </div>
+              <label className="block">
+                <span className="sr-only">{t("shapes.charts.hint")}</span>
+                <textarea
+                  data-testid="chart-data"
+                  value={chartText}
+                  onChange={(e) => {
+                    setChartText(e.target.value);
+                    aggiornaErroreGrafico(chartType, e.target.value);
+                  }}
+                  aria-invalid={chartError ? true : undefined}
+                  aria-describedby={chartError ? "chart-error" : undefined}
+                  rows={5}
+                  className="w-full resize-y rounded-xl border border-slate-200 bg-white p-3 font-mono text-[13px] leading-5 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
+                  placeholder={t("shapes.charts.placeholder")}
+                />
+              </label>
+              {chartError && (
+                <p
+                  id="chart-error"
+                  data-testid="chart-error"
+                  role="alert"
+                  aria-live="polite"
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[12.5px] font-medium leading-5 text-rose-800"
+                >
+                  {t(CHART_ERROR_KEYS[chartError])}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-1.5" data-testid="chart-formats">
+                {["A: 40", "CSV", "TSV", "JSON"].map((formato) => (
+                  <span
+                    key={formato}
+                    className="rounded-full border border-violet-200/80 bg-violet-50 px-2.5 py-1 text-[11.5px] font-medium text-violet-700"
+                  >
+                    {formato}
+                  </span>
+                ))}
+              </div>
+              <button
+                type="button"
+                data-testid="chart-add"
+                onClick={addChart}
+                className="min-h-11 w-full rounded-xl bg-violet-600 px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+              >
+                {t("shapes.charts.add")}
+              </button>
+              <p className="text-[12.5px] leading-5 text-slate-500">
+                {t("shapes.charts.hint")}
+              </p>
+            </section>
           </div>
         )}
 

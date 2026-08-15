@@ -82,7 +82,7 @@ const PARZIALI = new Set([
   "67", "68", "71", "78", "82", "89", "90", "91", "93", "94",
   "95", "96", "97", "100", "101", "102", "110", "112", "113", "115",
   "117", "121", "122", "123", "125", "126", "127", "128",
-  "106", "119", "120", "130", "132", "133", "134", "136",
+  "106", "119", "120", "130", "132", "133", "134", "136", "139", "140",
   // 14/8: la 105 e' implementata, verificata e integrata localmente su main
   // — build di produzione verde e prova anonima 60/60 — ma NON inviata e non
   // rilasciata: nessun deploy, nessuna verifica in produzione. «Parziale» e'
@@ -92,7 +92,7 @@ const PARZIALI = new Set([
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
   "105",
 ]);
-const IN_LAVORAZIONE = new Set([]);
+const IN_LAVORAZIONE = new Set(["138"]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
@@ -151,6 +151,10 @@ const PROSSIMI_ESPLICITI = new Map([
   ["135", "Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità."],
   ["136", "Completare il prototipo del core PhotoBook e della prima proposta intelligente: import robusto, curation, famiglie estetiche, geometria unica editor/PDF e prova di stampa. Non introdurre un secondo canvas o renderer senza una misura che lo giustifichi."],
   ["137", "Definire una ricevuta canonica dell'ultimo deploy riuscito e far leggere la stessa sorgente ad Admin e footer; distinguere sempre versione online e checkout in preparazione, con prove su successo, fallimento e commit locale avanti."],
+  ["138", "Completare foglio vuoto guidato, ricerca trasversale, preferiti/recenti comuni, upload font sicuro e catalogo template/layout. Sono già verdi localmente 8 mosaici, quantità vere, 9 grafici, icone animate e 12 coppie tipografiche."],
+  ["139", "Aprire un grafico già inserito e modificarne dati, assi, legenda, etichette, palette/Brand Kit e riepilogo accessibile; poi provare riapertura, undo ed export. I 9 tipi e l'import testo/CSV/TSV/JSON sono già verdi localmente."],
+  ["140", "Ampliare i preset già verdi con adesivi animati a provenienza verificata, preferiti, velocità, riduci movimento, fallback statico e una matrice chiara degli export. Le 12.294 icone MIT sono già animabili come SVG senza duplicare il catalogo."],
+  ["141", "Costruire il Template Studio e portare il catalogo per tappe ad almeno 60 layout e 200 template modificabili, con categorie, densità, limiti di contenuto, Brand Kit e prove sui casi estremi."],
 ]);
 
 const profiloVoce = (voce) => {
