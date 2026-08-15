@@ -1594,7 +1594,7 @@ export const ru: Record<TranslationKey, string> = {
   "critique.unreliable": "Слишком мало ответов, чтобы среднее что-то значило.",
   "critique.login": "Войди, чтобы написать критику.",
   "diagram.label": "Подпись на соединителе",
-  "diagram.labelHint": "Выбери соединитель и напиши слово, которое на нём стоит — «да», «нет», «если не выйдет». Пустое его убирает.",
+  "diagram.labelHint": "Дважды щёлкните по стрелке, чтобы написать на ней, или выделите её и нажмите F2. Пусто — удалить.",
   "diagram.labelApply": "Применить",
   "diagram.labelNone": "Соединитель не выбран: сначала щёлкни по линии.",
   "diagram.labelDone": "Подпись применена.",
@@ -2356,4 +2356,5 @@ export const ru: Record<TranslationKey, string> = {
   "demo.blocco.resta": "С аккаунтом ты сможешь сохранять следующие работы. Эта проба не сохраняется: она остаётся на этой странице, пока ты её не закроешь.",
   "editor.exit.demoRegistrati": "Зарегистрироваться",
   "editor.exit.demoRegistratiHint": "С этого момента твои работы сохраняются. Эта проба — нет.",
+  "diagram.labelPlaceholder": "да / нет / если не удалось",
 };

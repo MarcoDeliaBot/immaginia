@@ -8,6 +8,7 @@ import {
   arrowHeadPath,
   boxCenter,
   connectorGeometry,
+  partiDaTogliere,
   pickAnchors,
   type Box,
 } from "../src/features/editor/utils/connectors";
@@ -149,5 +150,66 @@ describe("forme del diagramma", () => {
     for (const shape of DIAGRAM_SHAPES) {
       assert.ok(shape.hint.length > 15, `${shape.id}: ${shape.hint}`);
     }
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UNA FRECCIA È UNA COSA SOLA, ANCHE SE SUL FOGLIO SONO TRE OGGETTI.
+//
+// ⚠️ PERCHÉ QUESTA REGOLA NASCE ADESSO. Un connettore è sempre stato linea +
+// punta (+ etichetta), ma fino al 13/8 **non si poteva selezionare**: la pagina
+// si prendeva il clic. Rendendolo selezionabile — che è ciò che serviva per
+// potergli scrivere sopra — si è aperta una strada che prima non esisteva:
+// **Canc su una freccia**. Fabric toglie l'oggetto selezionato e basta, quindi
+// resta sul foglio una punta di freccia che non appartiene più a niente, con la
+// sua etichetta, appesa al vuoto.
+//
+// Il riaggancio non se ne accorge, e non è un suo difetto: `refreshConnectors`
+// toglie i legami a cui manca una CASELLA, e qui le caselle ci sono entrambe.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("togliere una freccia la toglie tutta", () => {
+  const pezzi = [
+    { objectId: "l1", connectorId: "c1", kind: "line" },
+    { objectId: "h1", connectorId: "c1", kind: "head" },
+    { objectId: "t1", connectorId: "c1", kind: "label" },
+    { objectId: "l2", connectorId: "c2", kind: "line" },
+    { objectId: "h2", connectorId: "c2", kind: "head" },
+  ] as const;
+
+  it("cancellando la linea se ne vanno anche punta ed etichetta", () => {
+    assert.deepEqual(partiDaTogliere(pezzi, "l1").sort(), ["h1", "t1"]);
+  });
+
+  it("vale anche partendo dalla punta: non c'è un pezzo privilegiato", () => {
+    // Fabric dà la selezione a chi sta sopra: cliccando vicino all'estremità si
+    // prende la PUNTA, non la linea. Se la regola valesse solo per la linea,
+    // metà delle cancellazioni lascerebbe il residuo.
+    assert.deepEqual(partiDaTogliere(pezzi, "h1").sort(), ["l1", "t1"]);
+  });
+
+  it("cancellando la sola etichetta la freccia resta", () => {
+    // È il verso opposto, e conta altrettanto: togliere la scritta da una
+    // biforcazione non deve portarsi via la freccia.
+    assert.deepEqual(partiDaTogliere(pezzi, "t1"), []);
+  });
+
+  it("non tocca le altre frecce del foglio", () => {
+    // ⚠️ Il controllo che smaschera un filtro che guarda `kind` e dimentica
+    // `connectorId`: con due frecce sul foglio si porterebbe via tutto.
+    const via = partiDaTogliere(pezzi, "l1");
+    assert.ok(!via.includes("l2") && !via.includes("h2"), "ha toccato l'altra freccia");
+  });
+
+  it("un oggetto che non è una freccia non porta via niente", () => {
+    assert.deepEqual(partiDaTogliere(pezzi, "una-casella"), []);
+    assert.deepEqual(partiDaTogliere([], "l1"), []);
+  });
+
+  it("non chiede di togliere due volte lo stesso pezzo", () => {
+    // Chi chiama passa la lista a `canvas.remove`: un doppione diventa una
+    // rimozione su un oggetto già tolto, cioè un evento in più e uno stato
+    // incoerente nella cronologia.
+    const via = partiDaTogliere(pezzi, "l1");
+    assert.equal(new Set(via).size, via.length);
   });
 });

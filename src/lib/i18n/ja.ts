@@ -1579,7 +1579,7 @@ export const ja: Record<TranslationKey, string> = {
   "collage.gap": "写真の間隔",
   "collage.slots": "写真 {n} 枚",
   "diagram.label": "コネクタのラベル",
-  "diagram.labelHint": "コネクタを選んで、そこに載せる言葉を書きます — 「はい」「いいえ」「失敗したら」。空にすると消えます。",
+  "diagram.labelHint": "矢印をダブルクリックすると文字を書けます。選択して F2 でも可。空にすると消えます。",
   "diagram.labelApply": "適用",
   "diagram.labelNone": "コネクタが選択されていません。まず線をクリックしてください。",
   "diagram.labelDone": "ラベルを適用しました。",
@@ -2271,4 +2271,5 @@ export const ja: Record<TranslationKey, string> = {
   "demo.blocco.resta": "登録すれば次からの作品は保存できる。この試し描きは残らない。閉じるまでこのページにあるだけ。",
   "editor.exit.demoRegistrati": "登録する",
   "editor.exit.demoRegistratiHint": "そこから先の作品は保存される。この試し描きは残らない。",
+  "diagram.labelPlaceholder": "はい / いいえ / 失敗した場合",
 };

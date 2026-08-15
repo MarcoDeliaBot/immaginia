@@ -1579,7 +1579,7 @@ export const ar: Record<TranslationKey, string> = {
   "collage.gap": "المسافة بين الصور",
   "collage.slots": "{n} صور",
   "diagram.label": "تسمية على خط الوصل",
-  "diagram.labelHint": "حدد خط وصل واكتب الكلمة التي توضع عليه — «نعم»، «لا»، «إذا فشل». تركه فارغًا يزيلها.",
+  "diagram.labelHint": "انقر نقرًا مزدوجًا على سهم للكتابة عليه، أو حدّده واضغط F2. الفراغ يزيله.",
   "diagram.labelApply": "تطبيق",
   "diagram.labelNone": "لم يُحدَّد أي خط وصل: انقر على خط أولًا.",
   "diagram.labelDone": "تم تطبيق التسمية.",
@@ -2271,4 +2271,5 @@ export const ar: Record<TranslationKey, string> = {
   "demo.blocco.resta": "بحساب ستتمكن من حفظ مشاريعك التالية. هذه التجربة لا يُحتفظ بها: تبقى في هذه الصفحة حتى تغلقها.",
   "editor.exit.demoRegistrati": "سجّل",
   "editor.exit.demoRegistratiHint": "من بعدها تُحفظ مشاريعك. أما هذه التجربة فلا.",
+  "diagram.labelPlaceholder": "نعم / لا / إذا فشل",
 };

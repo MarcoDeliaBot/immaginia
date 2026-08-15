@@ -273,3 +273,59 @@ export const DIAGRAM_SHAPES: DiagramShapeDef[] = [
       "M 0 18 Q 0 36 65 36 Q 130 36 130 18",
   },
 ];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UNA FRECCIA È UNA COSA SOLA, ANCHE SE SUL FOGLIO SONO TRE OGGETTI (voce 43)
+//
+// ── PERCHÉ QUESTA REGOLA NASCE ADESSO ──
+// Un connettore è sempre stato linea + punta (+ etichetta): sono nature diverse
+// — un path non può essere insieme pieno e vuoto — ma vivono e muoiono insieme.
+// Fino al 13/8 la cosa non si vedeva, perché **un connettore non si poteva
+// selezionare**: la pagina si prendeva il clic. Rendendolo selezionabile — che
+// è quello che serviva per potergli scrivere sopra — si è aperta una strada che
+// prima non esisteva: **Canc su una freccia**.
+//
+// Fabric toglie l'oggetto selezionato e basta. Il risultato è una punta di
+// freccia rimasta sul foglio, con la sua etichetta, appesa al vuoto.
+//
+// ⚠️ **Il riaggancio non se ne accorge, e non è un suo difetto**:
+// `refreshConnectors` toglie i legami a cui manca una CASELLA, e qui le due
+// caselle ci sono ancora tutte e due. È una regola diversa e vuole un conto suo
+// — puro, così si prova senza un browser.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Un pezzo di connettore, ridotto a ciò che serve per decidere. */
+export interface ConnectorPart {
+  objectId: string;
+  connectorId: string;
+  kind: "line" | "head" | "label";
+}
+
+/**
+ * Gli ALTRI pezzi da togliere quando se ne toglie uno.
+ *
+ * L'etichetta è l'eccezione voluta: cancellare la scritta «sì» da una
+ * biforcazione non deve portarsi via la freccia. Nel verso opposto invece sì —
+ * una freccia che se ne va si porta dietro la sua scritta, che da sola non vuol
+ * dire più niente.
+ */
+export const partiDaTogliere = (
+  parti: ReadonlyArray<ConnectorPart>,
+  rimosso: string,
+): string[] => {
+  const via = parti.find((parte) => parte.objectId === rimosso);
+  // Non è un pezzo di freccia (una casella), oppure è la sola etichetta.
+  if (!via || via.kind === "label") return [];
+
+  const visti = new Set<string>();
+  const restano: string[] = [];
+  for (const parte of parti) {
+    // ⚠️ `connectorId`, non `kind`: con due frecce sul foglio un filtro sul
+    // solo tipo si porterebbe via anche l'altra.
+    if (parte.connectorId !== via.connectorId) continue;
+    if (parte.objectId === rimosso || visti.has(parte.objectId)) continue;
+    visti.add(parte.objectId);
+    restano.push(parte.objectId);
+  }
+  return restano;
+};

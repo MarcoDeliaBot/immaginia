@@ -1597,7 +1597,7 @@ export const sl: Record<TranslationKey, string> = {
   "critique.unreliable": "Premalo odgovorov, da bi povprečje kaj pomenilo.",
   "critique.login": "Prijavi se, da napišeš kritiko.",
   "diagram.label": "Oznaka na povezovalniku",
-  "diagram.labelHint": "Izberi povezovalnik in napiši besedo, ki gre nanj — «da», «ne», «če ne uspe». Prazno jo odstrani.",
+  "diagram.labelHint": "Dvakrat kliknite puščico, da nanjo pišete, ali jo izberite in pritisnite F2. Prazno jo odstrani.",
   "diagram.labelApply": "Uporabi",
   "diagram.labelNone": "Noben povezovalnik ni izbran: najprej klikni na črto.",
   "diagram.labelDone": "Oznaka uporabljena.",
@@ -2359,4 +2359,5 @@ export const sl: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Z računom boš lahko shranil naslednje projekte. Ta poskus se ne ohrani: ostane na tej strani, dokler je ne zapreš.",
   "editor.exit.demoRegistrati": "Registriraj se",
   "editor.exit.demoRegistratiHint": "Od takrat naprej se tvoji projekti shranjujejo. Ta poskus ne.",
+  "diagram.labelPlaceholder": "da / ne / če spodleti",
 };

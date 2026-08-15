@@ -1597,7 +1597,7 @@ export const et: Record<TranslationKey, string> = {
   "critique.unreliable": "Liiga vähe vastuseid, et keskmine midagi tähendaks.",
   "critique.login": "Logi sisse, et kriitikat kirjutada.",
   "diagram.label": "Silt ühendusjoonel",
-  "diagram.labelHint": "Vali ühendusjoon ja kirjuta sõna, mis sellele käib — «jah», «ei», «kui ebaõnnestub». Tühi eemaldab selle.",
+  "diagram.labelHint": "Noolele kirjutamiseks tehke topeltklõps või valige see ja vajutage F2. Tühi eemaldab selle.",
   "diagram.labelApply": "Rakenda",
   "diagram.labelNone": "Ühendusjoont pole valitud: klõpsa kõigepealt joonel.",
   "diagram.labelDone": "Silt rakendatud.",
@@ -2359,4 +2359,5 @@ export const et: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Kontoga saad oma järgmised tööd salvestada. Seda proovi ei hoita alles: see jääb sellele lehele, kuni selle sulged.",
   "editor.exit.demoRegistrati": "Loo konto",
   "editor.exit.demoRegistratiHint": "Sealt edasi sinu tööd salvestuvad. See proov mitte.",
+  "diagram.labelPlaceholder": "jah / ei / kui ebaõnnestub",
 };

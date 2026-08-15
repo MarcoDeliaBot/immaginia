@@ -1597,7 +1597,7 @@ export const es: Record<TranslationKey, string> = {
   "critique.unreliable": "Muy pocas respuestas para que la media signifique algo.",
   "critique.login": "Inicia sesión para escribir una crítica.",
   "diagram.label": "Etiqueta en el conector",
-  "diagram.labelHint": "Selecciona un conector y escribe la palabra que va encima — «sí», «no», «si falla». Vacío la quita.",
+  "diagram.labelHint": "Haz doble clic en una flecha para escribir encima, o selecciónala y pulsa F2. Vacío la quita.",
   "diagram.labelApply": "Aplicar",
   "diagram.labelNone": "Ningún conector seleccionado: haz clic antes en una línea.",
   "diagram.labelDone": "Etiqueta aplicada.",
@@ -2359,4 +2359,5 @@ export const es: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Al registrarte podrás guardar tus próximos proyectos. Esta prueba no se conserva: se queda en esta página hasta que la cierres.",
   "editor.exit.demoRegistrati": "Regístrate",
   "editor.exit.demoRegistratiHint": "A partir de ahí tus proyectos se guardan. Esta prueba no.",
+  "diagram.labelPlaceholder": "sí / no / si falla",
 };

@@ -1597,7 +1597,7 @@ export const de: Record<TranslationKey, string> = {
   "critique.unreliable": "Zu wenige Antworten, als dass der Durchschnitt etwas aussagt.",
   "critique.login": "Melde dich an, um eine Kritik zu schreiben.",
   "diagram.label": "Beschriftung am Verbinder",
-  "diagram.labelHint": "Wähle einen Verbinder und schreibe das Wort darauf — «ja», «nein», «wenn es fehlschlägt». Leer entfernt es.",
+  "diagram.labelHint": "Doppelklick auf einen Pfeil, um darauf zu schreiben, oder auswählen und F2 drücken. Leer entfernt sie.",
   "diagram.labelApply": "Anwenden",
   "diagram.labelNone": "Kein Verbinder ausgewählt: klicke zuerst auf eine Linie.",
   "diagram.labelDone": "Beschriftung angewendet.",
@@ -2359,4 +2359,5 @@ export const de: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Mit einem Konto kannst du deine nächsten Projekte speichern. Dieser Versuch wird nicht aufbewahrt: er bleibt auf dieser Seite, bis du sie schließt.",
   "editor.exit.demoRegistrati": "Anmelden",
   "editor.exit.demoRegistratiHint": "Ab dann werden deine Projekte gespeichert. Dieser Versuch nicht.",
+  "diagram.labelPlaceholder": "ja / nein / wenn es fehlschlägt",
 };

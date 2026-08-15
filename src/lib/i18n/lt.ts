@@ -1597,7 +1597,7 @@ export const lt: Record<TranslationKey, string> = {
   "critique.unreliable": "Per mažai atsakymų, kad vidurkis ką nors reikštų.",
   "critique.login": "Prisijunk, kad parašytum kritiką.",
   "diagram.label": "Užrašas ant jungties",
-  "diagram.labelHint": "Pasirink jungtį ir parašyk žodį, kuris ant jos eina — «taip», «ne», «jei nepavyks». Tuščias jį pašalina.",
+  "diagram.labelHint": "Dukart spustelėkite rodyklę, kad ant jos rašytumėte, arba pažymėkite ją ir paspauskite F2. Tuščia pašalina.",
   "diagram.labelApply": "Taikyti",
   "diagram.labelNone": "Nepasirinkta jokia jungtis: pirma spustelėk liniją.",
   "diagram.labelDone": "Užrašas pritaikytas.",
@@ -2359,4 +2359,5 @@ export const lt: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Su paskyra galėsi išsaugoti kitus darbus. Šis bandymas neišsaugomas: jis lieka šiame puslapyje, kol jo neuždarysi.",
   "editor.exit.demoRegistrati": "Registruokis",
   "editor.exit.demoRegistratiHint": "Nuo tada tavo darbai išsaugomi. Šis bandymas ne.",
+  "diagram.labelPlaceholder": "taip / ne / jei nepavyksta",
 };

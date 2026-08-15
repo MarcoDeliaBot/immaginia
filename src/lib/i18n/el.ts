@@ -1597,7 +1597,7 @@ export const el: Record<TranslationKey, string> = {
   "critique.unreliable": "Πολύ λίγες απαντήσεις για να σημαίνει κάτι ο μέσος όρος.",
   "critique.login": "Συνδέσου για να γράψεις κριτική.",
   "diagram.label": "Ετικέτα στον σύνδεσμο",
-  "diagram.labelHint": "Διάλεξε έναν σύνδεσμο και γράψε τη λέξη που πάει πάνω του — «ναι», «όχι», «αν αποτύχει». Το κενό τη σβήνει.",
+  "diagram.labelHint": "Διπλό κλικ σε ένα βέλος για να γράψετε πάνω του ή επιλέξτε το και πατήστε F2. Κενό το αφαιρεί.",
   "diagram.labelApply": "Εφαρμογή",
   "diagram.labelNone": "Δεν επιλέχθηκε σύνδεσμος: κάνε πρώτα κλικ σε μια γραμμή.",
   "diagram.labelDone": "Η ετικέτα εφαρμόστηκε.",
@@ -2359,4 +2359,5 @@ export const el: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Με λογαριασμό θα μπορείς να αποθηκεύεις τα επόμενα σχέδιά σου. Αυτή η δοκιμή δεν κρατιέται: μένει σε αυτή τη σελίδα μέχρι να την κλείσεις.",
   "editor.exit.demoRegistrati": "Κάνε εγγραφή",
   "editor.exit.demoRegistratiHint": "Από εκεί και πέρα τα σχέδιά σου αποθηκεύονται. Αυτή η δοκιμή όχι.",
+  "diagram.labelPlaceholder": "ναι / όχι / αν αποτύχει",
 };

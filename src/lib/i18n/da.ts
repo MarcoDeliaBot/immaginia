@@ -1597,7 +1597,7 @@ export const da: Record<TranslationKey, string> = {
   "critique.unreliable": "For få svar til, at gennemsnittet betyder noget.",
   "critique.login": "Log ind for at skrive en kritik.",
   "diagram.label": "Mærkat på forbindelsen",
-  "diagram.labelHint": "Vælg en forbindelse, og skriv ordet, der skal stå på den — «ja», «nej», «hvis det fejler». Tomt fjerner det.",
+  "diagram.labelHint": "Dobbeltklik på en pil for at skrive på den, eller markér den og tryk F2. Tomt fjerner den.",
   "diagram.labelApply": "Anvend",
   "diagram.labelNone": "Ingen forbindelse valgt: klik først på en linje.",
   "diagram.labelDone": "Mærkat anvendt.",
@@ -2359,4 +2359,5 @@ export const da: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Med en konto kan du gemme dine næste projekter. Det her forsøg bliver ikke gemt: det bliver på siden, indtil du lukker den.",
   "editor.exit.demoRegistrati": "Opret konto",
   "editor.exit.demoRegistratiHint": "Derfra bliver dine projekter gemt. Det her forsøg gør ikke.",
+  "diagram.labelPlaceholder": "ja / nej / hvis det mislykkes",
 };

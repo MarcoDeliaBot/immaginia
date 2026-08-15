@@ -8,7 +8,7 @@
 // Fabric in `utils/connector-links.ts`. Qui c'è solo l'interfaccia.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link2, Sparkles, Waypoints } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -23,6 +23,7 @@ import {
 import {
   autoLayoutDiagram,
   createConnector,
+  getConnectorLabel,
   isConnector,
   refreshConnectors,
   selectedConnectorId,
@@ -81,6 +82,41 @@ export const DiagramSidebar = ({
   const [messaggioAi, setMessaggioAi] = useState<string | null>(null);
 
   const canvas = editor?.canvas;
+
+  // ── IL CAMPO MOSTRA L'ETICHETTA CHE C'E', NON UN CAMPO VUOTO (voce 43) ───
+  // Prima si poteva solo SOVRASCRIVERE: per cambiare «si» in «si, sempre»
+  // bisognava riscriverlo da capo, e chi non ricordava cosa ci fosse scritto
+  // doveva chiudere il pannello per andare a guardarlo sul foglio.
+  //
+  // ⚠️ Le dipendenze sono `[canvas, activeTool]` e NON `editor`: l'oggetto
+  // `editor` viene ricostruito a ogni salvataggio, e un effetto agganciato a
+  // lui si smonterebbe mentre l'utente sta scrivendo (gotcha di CLAUDE.md).
+  useEffect(() => {
+    if (!canvas || activeTool !== "diagram") return undefined;
+    const leggiEtichetta = () => {
+      const id = selectedConnectorId(canvas);
+      setLabel(id ? getConnectorLabel(canvas, id) : "");
+    };
+    leggiEtichetta();
+    const eventi = ["selection:created", "selection:updated", "selection:cleared"] as const;
+    for (const evento of eventi) canvas.on(evento, leggiEtichetta);
+    return () => {
+      for (const evento of eventi) canvas.off(evento, leggiEtichetta);
+    };
+  }, [canvas, activeTool]);
+
+  /** Scrive l'etichetta sulla freccia selezionata. */
+  const applicaEtichetta = () => {
+    setMessage(null);
+    if (!canvas) return;
+    const id = selectedConnectorId(canvas);
+    if (!id) {
+      setMessage(t("diagram.labelNone"));
+      return;
+    }
+    setConnectorLabel(canvas, id, label);
+    setMessage(t("diagram.labelDone"));
+  };
 
   /**
    * Dal testo al diagramma (voce 5).
@@ -346,9 +382,21 @@ export const DiagramSidebar = ({
                 value={label}
                 maxLength={40}
                 data-testid="diagram-label-input"
-                placeholder="sì / no / se fallisce"
+                // ⚠️ Era scritto a mano in italiano dentro il componente: in
+                // 36 lingue il segnaposto restava «sì / no / se fallisce».
+                placeholder={t("diagram.labelPlaceholder")}
                 onChange={(event) => setLabel(event.target.value)}
-                className="mt-1 h-10 w-full rounded-lg border px-2.5 text-[14px]"
+                onKeyDown={(event) => {
+                  // Invio applica: chi scrive due lettere in un campo non va a
+                  // cercare un pulsante col mouse.
+                  if (event.key !== "Enter") return;
+                  event.preventDefault();
+                  applicaEtichetta();
+                }}
+                // 44px: sotto questa misura un dito manca il bersaglio
+                // (WCAG 2.5.5). Era alto 43 — e il campo e il pulsante qui
+                // sotto sono a due millimetri l'uno dall'altro.
+                className="mt-1 min-h-[44px] w-full rounded-lg border px-2.5 text-[14px]"
               />
             </label>
             <p className="mt-1 text-[13px] leading-5 text-slate-500">
@@ -357,24 +405,21 @@ export const DiagramSidebar = ({
             <button
               type="button"
               data-testid="diagram-label-apply"
-              onClick={() => {
-                setMessage(null);
-                if (!canvas) return;
-                const id = selectedConnectorId(canvas);
-                if (!id) {
-                  setMessage(t("diagram.labelNone"));
-                  return;
-                }
-                setConnectorLabel(canvas, id, label);
-                setMessage(t("diagram.labelDone"));
-              }}
+              onClick={applicaEtichetta}
               className="mt-2 rounded-lg border px-3 py-2 text-[13.5px] font-medium text-slate-700 transition hover:border-primary/50"
             >
               {t("diagram.labelApply")}
             </button>
 
             {message && (
-              <p data-testid="diagram-message" className="mt-2 text-[13.5px] leading-6 text-slate-700">
+              // `role="status"` e non un `<p>` muto: «Etichetta applicata» e
+              // «Nessun connettore selezionato» sono LE risposte del pannello,
+              // e senza vengono annunciate a nessuno.
+              <p
+                role="status"
+                data-testid="diagram-message"
+                className="mt-2 text-[13.5px] leading-6 text-slate-700"
+              >
                 {message}
               </p>
             )}

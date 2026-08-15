@@ -1597,7 +1597,7 @@ export const mt: Record<TranslationKey, string> = {
   "critique.unreliable": "Wisq ftit tweġibiet biex il-medja tfisser xi ħaġa.",
   "critique.login": "Idħol biex tikteb kritika.",
   "diagram.label": "Tikketta fuq il-konnettur",
-  "diagram.labelHint": "Agħżel konnettur u ikteb il-kelma li tmur fuqu — «iva», «le», «jekk ifalli». Vojt ineħħiha.",
+  "diagram.labelHint": "Ikklikkja darbtejn fuq vleġġa biex tikteb fuqha, jew agħżilha u agħfas F2. Vojt ineħħiha.",
   "diagram.labelApply": "Applika",
   "diagram.labelNone": "L-ebda konnettur magħżul: l-ewwel ikklikkja fuq linja.",
   "diagram.labelDone": "Tikketta applikata.",
@@ -2359,4 +2359,5 @@ export const mt: Record<TranslationKey, string> = {
   "demo.blocco.resta": "B'kont tkun tista' tissejvja l-proġetti li jmiss. Din il-prova ma tinżammx: tibqa' f'din il-paġna sakemm tagħlaqha.",
   "editor.exit.demoRegistrati": "Irreġistra",
   "editor.exit.demoRegistratiHint": "Minn hemm 'il quddiem il-proġetti tiegħek jiġu ssejvjati. Din il-prova le.",
+  "diagram.labelPlaceholder": "iva / le / jekk ifalli",
 };

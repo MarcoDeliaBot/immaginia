@@ -1597,7 +1597,7 @@ export const pl: Record<TranslationKey, string> = {
   "critique.unreliable": "Za mało odpowiedzi, żeby średnia coś znaczyła.",
   "critique.login": "Zaloguj się, żeby napisać krytykę.",
   "diagram.label": "Etykieta na łączniku",
-  "diagram.labelHint": "Zaznacz łącznik i wpisz słowo, które ma się na nim znaleźć — «tak», «nie», «jeśli się nie uda». Puste je usuwa.",
+  "diagram.labelHint": "Kliknij dwukrotnie strzałkę, aby na niej napisać, lub zaznacz ją i naciśnij F2. Puste usuwa.",
   "diagram.labelApply": "Zastosuj",
   "diagram.labelNone": "Nie zaznaczono łącznika: kliknij najpierw linię.",
   "diagram.labelDone": "Etykieta zastosowana.",
@@ -2359,4 +2359,5 @@ export const pl: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Z kontem zapiszesz swoje kolejne projekty. Ta próba nie jest zachowywana: zostaje na tej stronie, dopóki jej nie zamkniesz.",
   "editor.exit.demoRegistrati": "Załóż konto",
   "editor.exit.demoRegistratiHint": "Od tego momentu twoje projekty się zapisują. Ta próba nie.",
+  "diagram.labelPlaceholder": "tak / nie / jeśli się nie uda",
 };

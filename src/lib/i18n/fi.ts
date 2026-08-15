@@ -1597,7 +1597,7 @@ export const fi: Record<TranslationKey, string> = {
   "critique.unreliable": "Liian vähän vastauksia, jotta keskiarvo merkitsisi mitään.",
   "critique.login": "Kirjaudu sisään kirjoittaaksesi kritiikin.",
   "diagram.label": "Nimike liittimessä",
-  "diagram.labelHint": "Valitse liitin ja kirjoita sana, joka siihen kuuluu — «kyllä», «ei», «jos epäonnistuu». Tyhjä poistaa sen.",
+  "diagram.labelHint": "Kaksoisnapsauta nuolta kirjoittaaksesi siihen tai valitse se ja paina F2. Tyhjä poistaa sen.",
   "diagram.labelApply": "Käytä",
   "diagram.labelNone": "Yhtään liitintä ei ole valittu: napsauta ensin viivaa.",
   "diagram.labelDone": "Nimike lisätty.",
@@ -2359,4 +2359,5 @@ export const fi: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Tilillä voit tallentaa seuraavat työsi. Tätä kokeilua ei säilytetä: se pysyy tällä sivulla, kunnes suljet sen.",
   "editor.exit.demoRegistrati": "Luo tili",
   "editor.exit.demoRegistratiHint": "Siitä eteenpäin työsi tallentuvat. Tämä kokeilu ei.",
+  "diagram.labelPlaceholder": "kyllä / ei / jos epäonnistuu",
 };

@@ -415,6 +415,11 @@ export const createShapeFactories = ({
       strokeWidth: 2,
       name: "diagram",
     });
+    // QUALE forma è, non solo «è una forma di diagramma»: il testo scritto
+    // dentro un rombo dispone di metà del riquadro, dentro un cilindro di meno
+    // della metà (`testo-nella-forma.ts`). Senza questo dato la scritta
+    // starebbe «dentro» per il calcolo e fuori per gli occhi.
+    (object as unknown as { diagramShape: string }).diagramShape = id;
     addToCanvas(object);
   },
   addArrowElement: (id: string) => {

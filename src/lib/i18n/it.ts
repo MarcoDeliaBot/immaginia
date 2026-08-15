@@ -1597,7 +1597,7 @@ export const it: Record<TranslationKey, string> = {
   "critique.unreliable": "Troppe poche risposte perché la media significhi qualcosa.",
   "critique.login": "Accedi per scrivere una critica.",
   "diagram.label": "Etichetta sul connettore",
-  "diagram.labelHint": "Seleziona un connettore e scrivi la parola che ci va sopra — «sì», «no», «se fallisce». Vuoto la toglie.",
+  "diagram.labelHint": "Doppio clic su una freccia per scriverci sopra, o selezionala e premi F2. Vuoto la toglie.",
   "diagram.labelApply": "Applica",
   "diagram.labelNone": "Nessun connettore selezionato: clicca prima su una linea.",
   "diagram.labelDone": "Etichetta applicata.",
@@ -2359,4 +2359,5 @@ export const it: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Registrandoti potrai salvare i tuoi prossimi progetti. Questa prova non viene conservata: resta su questa pagina finché non la chiudi.",
   "editor.exit.demoRegistrati": "Registrati",
   "editor.exit.demoRegistratiHint": "Da lì in poi i tuoi progetti si salvano. Questa prova no.",
+  "diagram.labelPlaceholder": "sì / no / se fallisce",
 };

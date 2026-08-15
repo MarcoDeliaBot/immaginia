@@ -1597,7 +1597,7 @@ export const sv: Record<TranslationKey, string> = {
   "critique.unreliable": "För få svar för att snittet ska betyda något.",
   "critique.login": "Logga in för att skriva en kritik.",
   "diagram.label": "Etikett på kopplingen",
-  "diagram.labelHint": "Markera en koppling och skriv ordet som ska stå på den — «ja», «nej», «om det misslyckas». Tomt tar bort den.",
+  "diagram.labelHint": "Dubbelklicka på en pil för att skriva på den, eller markera den och tryck F2. Tomt tar bort den.",
   "diagram.labelApply": "Tillämpa",
   "diagram.labelNone": "Ingen koppling markerad: klicka på en linje först.",
   "diagram.labelDone": "Etikett tillämpad.",
@@ -2359,4 +2359,5 @@ export const sv: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Med ett konto kan du spara dina nästa projekt. Det här försöket sparas inte: det stannar på sidan tills du stänger den.",
   "editor.exit.demoRegistrati": "Skapa konto",
   "editor.exit.demoRegistratiHint": "Därifrån sparas dina projekt. Det här försöket gör det inte.",
+  "diagram.labelPlaceholder": "ja / nej / om det misslyckas",
 };

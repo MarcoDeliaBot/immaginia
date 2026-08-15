@@ -1597,7 +1597,7 @@ export const uk: Record<TranslationKey, string> = {
   "critique.unreliable": "Замало відповідей, щоб середнє щось означало.",
   "critique.login": "Увійди, щоб написати критику.",
   "diagram.label": "Підпис на з'єднувачі",
-  "diagram.labelHint": "Обери з'єднувач і напиши слово, яке на ньому має бути — «так», «ні», «якщо не вдасться». Порожнє його прибирає.",
+  "diagram.labelHint": "Двічі клацніть по стрілці, щоб написати на ній, або виділіть її та натисніть F2. Порожньо — видалити.",
   "diagram.labelApply": "Застосувати",
   "diagram.labelNone": "Не вибрано жодного з'єднувача: спершу клацни лінію.",
   "diagram.labelDone": "Підпис застосовано.",
@@ -2359,4 +2359,5 @@ export const uk: Record<TranslationKey, string> = {
   "demo.blocco.resta": "З обліковим записом ти зможеш зберігати наступні роботи. Ця спроба не зберігається: вона лишається на цій сторінці, доки ти її не закриєш.",
   "editor.exit.demoRegistrati": "Зареєструватися",
   "editor.exit.demoRegistratiHint": "Відтоді твої роботи зберігаються. Ця спроба — ні.",
+  "diagram.labelPlaceholder": "так / ні / якщо не вдалося",
 };

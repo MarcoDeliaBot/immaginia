@@ -1597,7 +1597,7 @@ export const be: Record<TranslationKey, string> = {
   "critique.unreliable": "Занадта мала адказаў, каб сярэдняе нешта значыла.",
   "critique.login": "Увайдзі, каб напісаць крытыку.",
   "diagram.label": "Подпіс на злучальніку",
-  "diagram.labelHint": "Абяры злучальнік і напішы слова, якое на ім стаіць — «так», «не», «калі не выйдзе». Пустое яго прыбірае.",
+  "diagram.labelHint": "Двойчы пстрыкніце па стрэлцы, каб напісаць на ёй, або вылучыце яе і націсніце F2. Пуста — выдаліць.",
   "diagram.labelApply": "Ужыць",
   "diagram.labelNone": "Злучальнік не выбраны: пстрыкні спачатку па лініі.",
   "diagram.labelDone": "Подпіс ужыты.",
@@ -2359,4 +2359,5 @@ export const be: Record<TranslationKey, string> = {
   "demo.blocco.resta": "З акаўнтам ты зможаш захоўваць наступныя работы. Гэтая спроба не захоўваецца: яна застаецца на гэтай старонцы, пакуль ты яе не закрыеш.",
   "editor.exit.demoRegistrati": "Зарэгістравацца",
   "editor.exit.demoRegistratiHint": "З гэтага моманту твае работы захоўваюцца. Гэтая спроба — не.",
+  "diagram.labelPlaceholder": "так / не / калі не атрымалася",
 };
