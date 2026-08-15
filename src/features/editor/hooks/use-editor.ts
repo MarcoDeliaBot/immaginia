@@ -63,7 +63,10 @@ import { initShapeText } from "@/features/editor/utils/shape-text";
 import { FxType } from "@/features/editor/utils/fx-core";
 import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
-import { fontPairingById } from "@/features/editor/utils/font-pairings";
+import {
+  fontPairingById,
+  larghezzaCoppia,
+} from "@/features/editor/utils/font-pairings";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import type { MagicLayersResult } from "@/lib/magic-layers";
@@ -1888,19 +1891,46 @@ const buildEditor = ({
     // ── Abbinamenti tipografici (#138) ──────────────────────────────────
     // Titolo e corpo sono due Textbox indipendenti: una coppia deve essere
     // una buona partenza, non un gruppo sigillato impossibile da riscrivere.
-    addTextPairing: (
+    addTextPairing: async (
       pairingId: string,
       copy: { heading: string; body: string },
     ) => {
       const pairing = fontPairingById(pairingId);
+      if (!pairing || !getWorkspace()) return;
+
+      // ⚠️ SI MISURA DOPO AVER CARICATO, NON PRIMA. Un Textbox decide dove
+      // andare a capo MISURANDO il testo con il contesto 2D, e lo fa
+      // nell'istante in cui nasce. I font di Immaginia sono self-hosted e si
+      // scaricano quando servono: se la coppia nascesse prima che la faccia sia
+      // pronta, Fabric misurerebbe il ripiego di sistema e fisserebbe altezza e
+      // andate a capo su metriche di un altro font — poi la faccia arriva, il
+      // testo cambia forma e il riquadro resta quello sbagliato.
+      // Si chiedono le facce ESATTE, peso compreso: `16px Fraunces` non
+      // promette il 500. E' la stessa cura che `changeFontFamily` fa piu' in
+      // basso in questo file.
+      if (typeof document !== "undefined" && document.fonts?.load) {
+        try {
+          await Promise.all([
+            document.fonts.load(
+              `${pairing.titleWeight} 16px "${pairing.titleFont}"`,
+            ),
+            document.fonts.load(
+              `${pairing.bodyWeight} 16px "${pairing.bodyFont}"`,
+            ),
+          ]);
+        } catch {
+          // Un font che non arriva non deve impedire l'inserimento: si va
+          // avanti col ripiego, che e' meglio di nessun testo.
+        }
+      }
+
+      // Il foglio si rilegge DOPO l'attesa: nel frattempo puo' essere cambiato
+      // (formato, pagina) o l'editor puo' essere stato chiuso.
       const workspace = getWorkspace();
       const point = workspace?.getCenterPoint();
-      if (!pairing || !workspace || !point) return;
+      if (!workspace || !point) return;
 
-      const width = Math.max(
-        300,
-        Math.min(680, (workspace.width ?? 900) * 0.72),
-      );
+      const width = larghezzaCoppia(workspace.width ?? 900);
       const title = new fabric.Textbox(copy.heading, {
         ...TEXT_OPTIONS,
         left: point.x,
@@ -1940,9 +1970,20 @@ const buildEditor = ({
       });
       ensureAddedObjectId(canvas, title);
       ensureAddedObjectId(canvas, body);
-      canvas.add(title, body);
-      canvas.setActiveObject(new fabric.ActiveSelection([title, body], { canvas }));
-      canvas.requestRenderAll();
+      // Una coppia e' UN gesto solo. Senza questa parentesi `object:added`
+      // salva una volta per testo: la cronologia registrerebbe prima il solo
+      // titolo e poi la coppia, e un Annulla lascerebbe il titolo sul foglio.
+      const previousSkip = skipSave.current;
+      skipSave.current = true;
+      try {
+        canvas.add(title, body);
+        canvas.setActiveObject(
+          new fabric.ActiveSelection([title, body], { canvas }),
+        );
+        canvas.requestRenderAll();
+      } finally {
+        skipSave.current = previousSkip;
+      }
       save();
     },
     // ── QR con cornice grafica (#78, parità LidoJS) ───────────────────────

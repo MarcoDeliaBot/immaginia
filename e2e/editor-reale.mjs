@@ -48,7 +48,9 @@ export const PROGETTO_E2E = {
  * Sostituisce, riga per riga, un `p.goto(BASE_URL + "/demo")`.
  *
  * @param {import("playwright").Page} p
- * @param {{ id?: string, onPatch?: (corpo: any) => void }} [opzioni]
+ * @param {{ id?: string, onPatch?: (corpo: any) => void, persisti?: boolean }} [opzioni]
+ *   `persisti` fa si' che la finta CONSERVI cio' che riceve, cosi' una
+ *   ricarica ritrova il documento salvato invece di quello di partenza.
  * @returns {Promise<{ patch: any[], inattese: string[] }>} il registro delle
  *   chiamate: `inattese` deve restare vuoto, ed è lì per essere controllato.
  */
@@ -87,6 +89,19 @@ export const apriEditorReale = async (p, opzioni = {}) => {
         } catch {}
         registro.patch.push(corpo);
         opzioni.onPatch?.(corpo);
+        // ── ⚠️ RIAPRIRE DEVE RITROVARE (opzione, spenta di regola) ──────────
+        // Di regola la finta serve sempre il progetto di partenza: basta a chi
+        // apre l'editor una volta sola, e cambiarlo per tutti sposterebbe il
+        // terreno sotto dodici suite. Una prova di PERSISTENZA, pero', deve
+        // poter RICARICARE la pagina — e un GET che dopo una PATCH riuscita
+        // restituisse ancora il documento vuoto direbbe «lavoro perso» su un
+        // prodotto sano. Si copiano i soli campi del progetto, non il corpo
+        // intero: la sequenza dell'autosave non e' roba da documento.
+        if (opzioni.persisti) {
+          for (const campo of ["json", "width", "height", "name"]) {
+            if (corpo[campo] !== undefined) progetto[campo] = corpo[campo];
+          }
+        }
         return route.fulfill({
           status: 200,
           contentType: "application/json",
