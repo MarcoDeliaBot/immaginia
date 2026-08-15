@@ -191,6 +191,8 @@ export const it: Record<TranslationKey, string> = {
   "shapes.library": "Libreria (10.000+ icone)",
   "shapes.library.count": "{n} risultati — clic per aggiungere",
   "shapes.library.loading": "Carico la libreria…",
+  "shapes.library.licenses": "Ridistribuite tramite react-icons (MIT); ogni famiglia mantiene la propria licenza: {famiglie}",
+  "shapes.library.licenses.aria": "Licenze delle famiglie di icone",
   "fill.gradient": "Gradiente",
   "fill.gradient.angle": "Angolo",
   "fill.gradient.apply": "Applica gradiente",

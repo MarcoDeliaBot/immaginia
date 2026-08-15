@@ -106,10 +106,32 @@ for (const parola of ["server", "database", "cloud", "router", "network"]) {
   conteggi[parola] = await cerca(pg, parola);
   check(conteggi[parola] > 0, `«${parola}» → ${conteggi[parola]} icone nella libreria`);
 }
+// ── ⚠️ QUI C'ERA LA FRASE ITALIANA, CONFRONTATA ESATTA ──────────────────────
+// Fino a oggi questa riga pretendeva «Tabler e Bootstrap: MIT · Material:
+// Apache 2.0» — cablata nel pannello, quindi letta in italiano anche dalle
+// altre 35 lingue. La prova usciva verde e CONGELAVA il difetto.
+// E leggeva con `innerText`, che restituisce il testo COME LO DISEGNA IL CSS:
+// per il contenuto si usa `textContent`.
+// Adesso si misura il contratto, non la lingua: ogni famiglia con la propria
+// licenza, il token SPDX esatto, chi ridistribuisce, e un nome accessibile.
+const licenze = pg.locator('[data-testid="icon-library-licenses"]');
+const testoLicenze = (await licenze.textContent()) ?? "";
+for (const atteso of [
+  "Tabler Icons: MIT",
+  "Bootstrap Icons: MIT",
+  "Material Design Icons: Apache-2.0",
+  "react-icons",
+]) {
+  check(testoLicenze.includes(atteso), `la nota licenze dichiara «${atteso}»`);
+}
 check(
-  (await pg.locator('[data-testid="icon-library-licenses"]').innerText()) ===
-    "Tabler e Bootstrap: MIT · Material: Apache 2.0",
-  "la libreria dichiara le licenze per famiglia, senza una promessa generica",
+  !testoLicenze.includes("Tabler e Bootstrap: MIT"),
+  "le due famiglie omonime non sono piu accorpate sotto una licenza sola",
+);
+check(
+  (await licenze.getAttribute("role")) === "note" &&
+    ((await licenze.getAttribute("aria-label")) ?? "").trim().length > 0,
+  "la nota licenze ha un ruolo e un nome accessibile",
 );
 
 console.log("\n── 2. ⚠️ un'icona presa dalla libreria DIVENTA un oggetto vettoriale ──");

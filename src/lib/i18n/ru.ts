@@ -180,6 +180,8 @@ export const ru: Record<TranslationKey, string> = {
   "shapes.library": "Библиотека (более 10 000 значков)",
   "shapes.library.count": "Результатов: {n} — нажми, чтобы добавить",
   "shapes.library.loading": "Загрузка библиотеки…",
+  "shapes.library.licenses.aria": "Лицензии семейств значков",
+  "shapes.library.licenses": "Распространяются через react-icons (MIT); каждое семейство сохраняет свою лицензию: {famiglie}",
   "fill.gradient": "Градиент",
   "fill.gradient.angle": "Угол",
   "fill.gradient.apply": "Применить градиент",

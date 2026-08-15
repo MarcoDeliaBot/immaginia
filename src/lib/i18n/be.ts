@@ -183,6 +183,8 @@ export const be: Record<TranslationKey, string> = {
   "shapes.library": "Бібліятэка (больш за 10 000 значкоў)",
   "shapes.library.count": "{n} вынікаў — націсні, каб дадаць",
   "shapes.library.loading": "Загрузка бібліятэкі…",
+  "shapes.library.licenses.aria": "Ліцэнзіі набораў значкоў",
+  "shapes.library.licenses": "Распаўсюджваюцца праз react-icons (MIT); кожны набор захоўвае сваю ліцэнзію: {famiglie}",
   "fill.gradient": "Градыент",
   "fill.gradient.angle": "Вугал",
   "fill.gradient.apply": "Ужыць градыент",

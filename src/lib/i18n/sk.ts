@@ -183,6 +183,8 @@ export const sk: Record<TranslationKey, string> = {
   "shapes.library": "Knižnica (10 000+ ikon)",
   "shapes.library.count": "{n} výsledkov — kliknutím pridáš",
   "shapes.library.loading": "Načítava sa knižnica…",
+  "shapes.library.licenses.aria": "Licencie rodín ikon",
+  "shapes.library.licenses": "Šírené cez react-icons (MIT); každá rodina si ponecháva vlastnú licenciu: {famiglie}",
   "fill.gradient": "Prechod",
   "fill.gradient.angle": "Uhol",
   "fill.gradient.apply": "Použiť prechod",

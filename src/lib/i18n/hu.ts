@@ -183,6 +183,8 @@ export const hu: Record<TranslationKey, string> = {
   "shapes.library": "Könyvtár (10 000+ ikon)",
   "shapes.library.count": "{n} találat — kattints a hozzáadáshoz",
   "shapes.library.loading": "A könyvtár betöltése…",
+  "shapes.library.licenses.aria": "Az ikoncsaládok licencei",
+  "shapes.library.licenses": "A react-icons (MIT) csomagon keresztül érkeznek; minden család megtartja a saját licencét: {famiglie}",
   "fill.gradient": "Színátmenet",
   "fill.gradient.angle": "Szög",
   "fill.gradient.apply": "Színátmenet alkalmazása",

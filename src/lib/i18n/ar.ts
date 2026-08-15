@@ -1064,6 +1064,8 @@ export const ar: Record<TranslationKey, string> = {
   "shapes.library": "المكتبة (أكثر من 10,000 أيقونة)",
   "shapes.library.count": "{n} نتيجة — انقر للإضافة",
   "shapes.library.loading": "جارٍ تحميل المكتبة…",
+  "shapes.library.licenses.aria": "تراخيص عائلات الأيقونات",
+  "shapes.library.licenses": "مُعاد توزيعها عبر react-icons (MIT)؛ كل عائلة تحتفظ برخصتها: {famiglie}",
   "fill.gradient": "تدرّج لوني",
   "fill.gradient.angle": "الزاوية",
   "fill.gradient.apply": "طبّق التدرّج",

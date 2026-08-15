@@ -183,6 +183,8 @@ export const eu: Record<TranslationKey, string> = {
   "shapes.library": "Liburutegia (10.000+ ikono)",
   "shapes.library.count": "{n} emaitza — egin klik gehitzeko",
   "shapes.library.loading": "Liburutegia kargatzen…",
+  "shapes.library.licenses.aria": "Ikono-familien lizentziak",
+  "shapes.library.licenses": "react-icons bidez banatuak (MIT); familia bakoitzak bere lizentzia gordetzen du: {famiglie}",
   "fill.gradient": "Gradientea",
   "fill.gradient.angle": "Angelua",
   "fill.gradient.apply": "Aplikatu gradientea",

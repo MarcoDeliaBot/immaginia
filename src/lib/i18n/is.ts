@@ -183,6 +183,8 @@ export const is: Record<TranslationKey, string> = {
   "shapes.library": "Safn (10.000+ táknmyndir)",
   "shapes.library.count": "{n} niðurstöður — smelltu til að bæta við",
   "shapes.library.loading": "Hleð safninu…",
+  "shapes.library.licenses": "Dreift með react-icons (MIT); hver fjölskylda heldur sínu eigin leyfi: {famiglie}",
+  "shapes.library.licenses.aria": "Leyfi táknmyndafjölskyldnanna",
   "fill.gradient": "Litstigull",
   "fill.gradient.angle": "Horn",
   "fill.gradient.apply": "Nota litstigul",

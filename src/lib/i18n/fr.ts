@@ -180,6 +180,8 @@ export const fr: Record<TranslationKey, string> = {
   "shapes.library": "Bibliothèque (10 000+ icônes)",
   "shapes.library.count": "{n} résultats — cliquez pour ajouter",
   "shapes.library.loading": "Chargement de la bibliothèque…",
+  "shapes.library.licenses": "Redistribuées via react-icons (MIT) ; chaque famille garde sa propre licence : {famiglie}",
+  "shapes.library.licenses.aria": "Licences des familles d’icônes",
   "fill.gradient": "Dégradé",
   "fill.gradient.angle": "Angle",
   "fill.gradient.apply": "Appliquer le dégradé",

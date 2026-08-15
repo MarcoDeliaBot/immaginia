@@ -1064,6 +1064,8 @@ export const zh: Record<TranslationKey, string> = {
   "shapes.library": "素材库（10,000+图标）",
   "shapes.library.count": "{n}个结果——点击添加",
   "shapes.library.loading": "正在加载素材库…",
+  "shapes.library.licenses.aria": "图标家族许可证",
+  "shapes.library.licenses": "通过 react-icons（MIT）分发；每个图标家族保留各自的许可证：{famiglie}",
   "fill.gradient": "渐变",
   "fill.gradient.angle": "角度",
   "fill.gradient.apply": "应用渐变",

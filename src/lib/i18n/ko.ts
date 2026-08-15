@@ -1064,6 +1064,8 @@ export const ko: Record<TranslationKey, string> = {
   "shapes.library": "라이브러리 (아이콘 10,000개 이상)",
   "shapes.library.count": "결과 {n}개 — 클릭하면 추가됩니다",
   "shapes.library.loading": "라이브러리를 불러오는 중…",
+  "shapes.library.licenses.aria": "아이콘 계열 라이선스",
+  "shapes.library.licenses": "react-icons(MIT)를 통해 배포되며, 각 아이콘 계열은 고유한 라이선스를 유지합니다: {famiglie}",
   "fill.gradient": "그라데이션",
   "fill.gradient.angle": "각도",
   "fill.gradient.apply": "그라데이션 적용",

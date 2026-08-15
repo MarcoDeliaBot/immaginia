@@ -183,6 +183,8 @@ export const sv: Record<TranslationKey, string> = {
   "shapes.library": "Bibliotek (10 000+ ikoner)",
   "shapes.library.count": "{n} resultat — klicka för att lägga till",
   "shapes.library.loading": "Läser in biblioteket…",
+  "shapes.library.licenses": "Vidaredistribuerade via react-icons (MIT); varje familj behåller sin egen licens: {famiglie}",
+  "shapes.library.licenses.aria": "Licenser för ikonfamiljerna",
   "fill.gradient": "Övertoning",
   "fill.gradient.angle": "Vinkel",
   "fill.gradient.apply": "Använd gradient",

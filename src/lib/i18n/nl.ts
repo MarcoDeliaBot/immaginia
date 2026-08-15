@@ -183,6 +183,8 @@ export const nl: Record<TranslationKey, string> = {
   "shapes.library": "Bibliotheek (10.000+ pictogrammen)",
   "shapes.library.count": "{n} resultaten — klik om toe te voegen",
   "shapes.library.loading": "Bibliotheek laden…",
+  "shapes.library.licenses": "Doorgegeven via react-icons (MIT); elke familie behoudt haar eigen licentie: {famiglie}",
+  "shapes.library.licenses.aria": "Licenties van de pictogramfamilies",
   "fill.gradient": "Verloop",
   "fill.gradient.angle": "Hoek",
   "fill.gradient.apply": "Verloop toepassen",

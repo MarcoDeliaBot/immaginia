@@ -183,6 +183,8 @@ export const ro: Record<TranslationKey, string> = {
   "shapes.library": "Bibliotecă (peste 10.000 de pictograme)",
   "shapes.library.count": "{n} rezultate — dă clic pentru a adăuga",
   "shapes.library.loading": "Se încarcă biblioteca…",
+  "shapes.library.licenses": "Redistribuite prin react-icons (MIT); fiecare familie își păstrează licența: {famiglie}",
+  "shapes.library.licenses.aria": "Licențele familiilor de pictograme",
   "fill.gradient": "Degrade",
   "fill.gradient.angle": "Unghi",
   "fill.gradient.apply": "Aplică degradeul",

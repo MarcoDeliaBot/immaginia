@@ -123,6 +123,10 @@ import {
 } from "@/features/editor/utils/arrows";
 import { STICKERS } from "@/features/editor/data/stickers";
 import {
+  ELENCO_LICENZE_ICONE,
+  TOTALE_ICONE,
+} from "@/features/editor/utils/icone-licenze";
+import {
   FRAME_CATALOG,
   FRAME_PLACEHOLDER_FILL,
 } from "@/features/editor/utils/frame-shapes";
@@ -133,7 +137,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { ElementActionMenu } from "@/features/editor/components/element-action-menu";
 
 import { cn } from "@/lib/utils";
-import { useI18n, TranslationKey } from "@/lib/i18n";
+import { useI18n, TranslationKey, type Lang } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface ShapeSidebarProps {
@@ -500,6 +504,9 @@ type IconMotionPickerProps = {
   value: LoopKind;
   onChange: (value: LoopKind) => void;
   translate: (key: TranslationKey) => string;
+  /** La lingua attiva, passata esplicitamente: qui non si legge nessuna
+   *  globale, cosi' il componente resta rendibile e misurabile da solo. */
+  locale: Lang;
 };
 
 /** Resta stabile mentre si scrive nella ricerca delle icone. */
@@ -507,6 +514,7 @@ const IconMotionPicker = ({
   value,
   onChange,
   translate,
+  locale,
 }: IconMotionPickerProps) => (
   <section
     data-testid="icon-motion-picker"
@@ -518,7 +526,17 @@ const IconMotionPicker = ({
         <h3 id="icon-motion-title" className="text-[14px] font-semibold text-slate-900">
           {translate("animate.loop")}
         </h3>
-        <p className="mt-0.5 text-[12px] text-slate-500">12.294 · SVG</p>
+        {/* ── IL TOTALE VIENE DAL MANIFEST, E SI LEGGE NELLA LINGUA ATTIVA ──
+            Prima era scritto a mano, col punto all'italiana: poteva restare
+            fermo mentre il pacchetto cambiava, e per chi legge in inglese quel
+            punto e' una virgola decimale — diceva «dodici virgola due-nove-
+            quattro». Erano 23 lingue su 36 con il numero nel formato sbagliato.
+            ⚠️ Il numero NON si riscrive qui, nemmeno in un commento: la guardia
+            in `tests/icone-animate.test.ts` cerca il testo nel sorgente e non
+            sa distinguere il codice dalla prosa. */}
+        <p className="mt-0.5 text-[12px] text-slate-500">
+          {TOTALE_ICONE.toLocaleString(locale)} · SVG
+        </p>
       </div>
       <span className="grid size-9 place-items-center rounded-xl bg-violet-100 text-violet-600">
         <Sparkles className="size-[18px]" aria-hidden="true" />
@@ -551,7 +569,7 @@ export const ShapeSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: ShapeSidebarProps) => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [iconMotion, setIconMotion] = useState<LoopKind>("nessuno");
 
   const onClose = () => {
@@ -678,10 +696,12 @@ export const ShapeSidebar = ({
     } catch {}
   };
 
-  // DB di shape: tre librerie complete via react-icons. Tabler e Bootstrap
-  // sono MIT; Material Icons è Apache 2.0. Non accorparle sotto una licenza
-  // unica. Tabler (~4.600) + Bootstrap (~2.000) + Material (~4.300) ≈ 10.000+
-  // icone, caricate SOLO alla prima ricerca (chunk separati: il bundle
+  // DB di shape: tre librerie complete via react-icons. Nomi, licenze e
+  // conteggi stanno in `utils/icone-licenze.ts`, letti nei pacchetti
+  // installati: 5.237 + 2.716 + 4.341 = 12.294. I numeri che stavano qui
+  // (~4.600 + ~2.000 + ~4.300) erano di una versione precedente del pacchetto
+  // e contraddicevano il 12.294 gia’ scritto e gia’ provato piu’ sotto.
+  // Caricate SOLO alla prima ricerca (chunk separati: il bundle
   // dell'editor resta magro). Richiesta Marco 18/7: "pack icone extra".
   const [iconLib, setIconLib] = useState<[string, IconType][] | null>(null);
   useEffect(() => {
@@ -918,6 +938,10 @@ export const ShapeSidebar = ({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("shapes.search")}
+          // Un `placeholder` non e' un nome: sparisce appena si scrive, e chi
+          // naviga a voce trovava un campo muto. Stessa chiave gia' tradotta in
+          // 36 lingue, nessuna stringa nuova.
+          aria-label={t("shapes.search")}
           data-testid="shapes-search"
           className="w-full h-10 rounded-xl border px-3.5 text-[14px] outline-none focus:border-primary/50 bg-slate-50 focus:bg-white transition"
         />
@@ -1174,6 +1198,7 @@ export const ShapeSidebar = ({
               value={iconMotion}
               onChange={setIconMotion}
               translate={t}
+              locale={lang}
             />
           )}
 
@@ -1191,6 +1216,14 @@ export const ShapeSidebar = ({
               {iconMatches.map(({ Icon, i }) => (
                 <button
                   key={i}
+                  // ⚠️ SENZA QUESTO, UN LETTORE DI SCHERMO DICE «pulsante» 48 VOLTE.
+                  // Il pulsante contiene solo un disegno: niente testo, niente
+                  // nome. La griglia della LIBRERIA, due sezioni piu' sotto, il
+                  // nome lo dava gia' (`title={label}`) — stessa forma, stesso
+                  // punto della pagina, esito opposto. `ICON_LABELS` esiste gia'
+                  // ed e' allineato a `ICONS`: si usa quello, senza inventare
+                  // stringhe nuove ne' chiederne la traduzione in 36 lingue.
+                  title={ICON_LABELS[i]}
                   data-testid={`icon-${i}`}
                   data-motion={iconMotion}
                   onClick={() => addIconAt(i)}
@@ -1218,11 +1251,19 @@ export const ShapeSidebar = ({
                       })
                     : t("shapes.library.count", { n: libMatches.length })}
               </p>
+              {/* ── L’ATTRIBUZIONE NON E’ UNA FRASE, E’ UN ELENCO ──
+                  Era cablata in italiano: la leggevano cosi’ anche le altre 35
+                  lingue. E accorpava Tabler e Bootstrap sotto un solo «MIT»,
+                  che e’ una cosa diversa da due licenze omonime. I nomi e i
+                  token SPDX vengono da `icone-licenze.ts` (letti nei pacchetti
+                  installati); la frase intorno vive nei 36 dizionari. */}
               <p
                 data-testid="icon-library-licenses"
+                role="note"
+                aria-label={t("shapes.library.licenses.aria")}
                 className="mt-1 text-[11px] leading-4 text-slate-400"
               >
-                Tabler e Bootstrap: MIT · Material: Apache 2.0
+                {t("shapes.library.licenses", { famiglie: ELENCO_LICENZE_ICONE })}
               </p>
             </div>
             <div className="grid grid-cols-6 gap-2 p-4 pt-2">

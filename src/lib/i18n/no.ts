@@ -183,6 +183,8 @@ export const no: Record<TranslationKey, string> = {
   "shapes.library": "Bibliotek (10 000+ ikoner)",
   "shapes.library.count": "{n} resultater — klikk for å legge til",
   "shapes.library.loading": "Laster biblioteket…",
+  "shapes.library.licenses": "Videredistribuert via react-icons (MIT); hver familie beholder sin egen lisens: {famiglie}",
+  "shapes.library.licenses.aria": "Lisenser for ikonfamiliene",
   "fill.gradient": "Fargeovergang",
   "fill.gradient.angle": "Vinkel",
   "fill.gradient.apply": "Bruk gradient",

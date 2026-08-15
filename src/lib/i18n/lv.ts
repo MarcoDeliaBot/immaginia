@@ -183,6 +183,8 @@ export const lv: Record<TranslationKey, string> = {
   "shapes.library": "Bibliotēka (10 000+ ikonu)",
   "shapes.library.count": "{n} rezultāti — noklikšķini, lai pievienotu",
   "shapes.library.loading": "Ielādē bibliotēku…",
+  "shapes.library.licenses.aria": "Ikonu saimju licences",
+  "shapes.library.licenses": "Izplatītas ar react-icons (MIT); katra saime saglabā savu licenci: {famiglie}",
   "fill.gradient": "Gradients",
   "fill.gradient.angle": "Leņķis",
   "fill.gradient.apply": "Lietot gradientu",

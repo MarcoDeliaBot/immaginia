@@ -180,6 +180,8 @@ export const sq: Record<TranslationKey, string> = {
   "shapes.library": "Bibliotekë (mbi 10.000 ikona)",
   "shapes.library.count": "{n} rezultate — kliko për të shtuar",
   "shapes.library.loading": "Duke ngarkuar bibliotekën…",
+  "shapes.library.licenses": "Rishpërndarë nga react-icons (MIT); çdo familje ruan licencën e vet: {famiglie}",
+  "shapes.library.licenses.aria": "Licencat e familjeve të ikonave",
   "fill.gradient": "Gradient",
   "fill.gradient.angle": "Këndi",
   "fill.gradient.apply": "Zbato gradientin",

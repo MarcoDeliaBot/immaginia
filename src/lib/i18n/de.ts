@@ -183,6 +183,8 @@ export const de: Record<TranslationKey, string> = {
   "shapes.library": "Bibliothek (über 10.000 Symbole)",
   "shapes.library.count": "{n} Ergebnisse — zum Hinzufügen klicken",
   "shapes.library.loading": "Bibliothek wird geladen…",
+  "shapes.library.licenses": "Weitergegeben über react-icons (MIT); jede Familie behält ihre eigene Lizenz: {famiglie}",
+  "shapes.library.licenses.aria": "Lizenzen der Symbolfamilien",
   "fill.gradient": "Verlauf",
   "fill.gradient.angle": "Winkel",
   "fill.gradient.apply": "Verlauf anwenden",

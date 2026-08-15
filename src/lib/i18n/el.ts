@@ -183,6 +183,8 @@ export const el: Record<TranslationKey, string> = {
   "shapes.library": "Βιβλιοθήκη (10.000+ εικονίδια)",
   "shapes.library.count": "{n} αποτελέσματα — κάνε κλικ για προσθήκη",
   "shapes.library.loading": "Φόρτωση της βιβλιοθήκης…",
+  "shapes.library.licenses": "Αναδιανέμονται μέσω του react-icons (MIT). Κάθε οικογένεια διατηρεί τη δική της άδεια: {famiglie}",
+  "shapes.library.licenses.aria": "Άδειες των οικογενειών εικονιδίων",
   "fill.gradient": "Διαβάθμιση",
   "fill.gradient.angle": "Γωνία",
   "fill.gradient.apply": "Εφαρμογή διαβάθμισης",

@@ -183,6 +183,8 @@ export const lt: Record<TranslationKey, string> = {
   "shapes.library": "Biblioteka (10 000+ piktogramų)",
   "shapes.library.count": "{n} rezultatų — spustelėk, kad pridėtumėte",
   "shapes.library.loading": "Įkeliama biblioteka…",
+  "shapes.library.licenses.aria": "Piktogramų šeimų licencijos",
+  "shapes.library.licenses": "Platinamos per react-icons (MIT); kiekviena šeima išlaiko savo licenciją: {famiglie}",
   "fill.gradient": "Gradientas",
   "fill.gradient.angle": "Kampas",
   "fill.gradient.apply": "Taikyti gradientą",

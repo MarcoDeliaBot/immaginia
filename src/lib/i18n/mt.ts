@@ -183,6 +183,8 @@ export const mt: Record<TranslationKey, string> = {
   "shapes.library": "Librerija (10,000+ ikoni)",
   "shapes.library.count": "{n} riżultati — ikklikkja biex iżżid",
   "shapes.library.loading": "Qed titgħabba l-librerija…",
+  "shapes.library.licenses.aria": "Liċenzji tal-familji ta ikoni",
+  "shapes.library.licenses": "Imqassma permezz tal-pakkett react-icons (MIT); kull familja żżomm il-liċenzja tagħha: {famiglie}",
   "fill.gradient": "Gradjent",
   "fill.gradient.angle": "Angolu",
   "fill.gradient.apply": "Applika l-gradjent",

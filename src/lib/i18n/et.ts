@@ -183,6 +183,8 @@ export const et: Record<TranslationKey, string> = {
   "shapes.library": "Teek (10 000+ ikooni)",
   "shapes.library.count": "{n} tulemust — klõpsa lisamiseks",
   "shapes.library.loading": "Teegi laadimine…",
+  "shapes.library.licenses.aria": "Ikooniperekondade litsentsid",
+  "shapes.library.licenses": "Levitatakse react-icons (MIT) kaudu; iga perekond säilitab oma litsentsi: {famiglie}",
   "fill.gradient": "Üleminek",
   "fill.gradient.angle": "Nurk",
   "fill.gradient.apply": "Rakenda üleminek",

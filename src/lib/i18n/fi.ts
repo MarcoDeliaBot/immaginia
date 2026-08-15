@@ -183,6 +183,8 @@ export const fi: Record<TranslationKey, string> = {
   "shapes.library": "Kirjasto (yli 10 000 kuvaketta)",
   "shapes.library.count": "{n} tulosta — lisää napsauttamalla",
   "shapes.library.loading": "Ladataan kirjastoa…",
+  "shapes.library.licenses": "Jaellaan react-icons-paketin (MIT) kautta; jokainen perhe säilyttää oman lisenssinsä: {famiglie}",
+  "shapes.library.licenses.aria": "Kuvakeperheiden lisenssit",
   "fill.gradient": "Liukuväri",
   "fill.gradient.angle": "Kulma",
   "fill.gradient.apply": "Käytä liukuväriä",

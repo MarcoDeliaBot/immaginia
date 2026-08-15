@@ -183,6 +183,8 @@ export const hr: Record<TranslationKey, string> = {
   "shapes.library": "Knjižnica (10.000+ ikona)",
   "shapes.library.count": "{n} rezultata — klikni za dodavanje",
   "shapes.library.loading": "Učitavam knjižnicu…",
+  "shapes.library.licenses": "Distribuirane putem react-icons (MIT); svaka obitelj zadržava vlastitu licencu: {famiglie}",
+  "shapes.library.licenses.aria": "Licence obitelji ikona",
   "fill.gradient": "Gradijent",
   "fill.gradient.angle": "Kut",
   "fill.gradient.apply": "Primijeni gradijent",

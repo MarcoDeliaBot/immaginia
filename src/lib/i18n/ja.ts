@@ -1064,6 +1064,8 @@ export const ja: Record<TranslationKey, string> = {
   "shapes.library": "ライブラリ（10,000 以上のアイコン）",
   "shapes.library.count": "{n} 件の結果 — クリックで追加",
   "shapes.library.loading": "ライブラリを読み込み中…",
+  "shapes.library.licenses.aria": "アイコンファミリーのライセンス",
+  "shapes.library.licenses": "react-icons（MIT）経由で配布。各ファミリーはそれぞれのライセンスを保持します: {famiglie}",
   "fill.gradient": "グラデーション",
   "fill.gradient.angle": "角度",
   "fill.gradient.apply": "グラデーションを適用",

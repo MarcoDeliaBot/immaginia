@@ -159,6 +159,8 @@ export const enEditor = {
   "shapes.library": "Library (10,000+ icons)",
   "shapes.library.count": "{n} results — click to add",
   "shapes.library.loading": "Loading the library…",
+  "shapes.library.licenses": "Redistributed by react-icons (MIT); each family keeps its own licence: {famiglie}",
+  "shapes.library.licenses.aria": "Icon family licences",
   "fill.gradient": "Gradient",
   "fill.gradient.angle": "Angle",
   "fill.gradient.apply": "Apply gradient",

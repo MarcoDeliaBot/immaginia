@@ -183,6 +183,8 @@ export const uk: Record<TranslationKey, string> = {
   "shapes.library": "Бібліотека (понад 10 000 іконок)",
   "shapes.library.count": "{n} результатів — натисни, щоб додати",
   "shapes.library.loading": "Завантаження бібліотеки…",
+  "shapes.library.licenses.aria": "Ліцензії родин піктограм",
+  "shapes.library.licenses": "Розповсюджуються через react-icons (MIT); кожна родина зберігає власну ліцензію: {famiglie}",
   "fill.gradient": "Градієнт",
   "fill.gradient.angle": "Кут",
   "fill.gradient.apply": "Застосувати градієнт",

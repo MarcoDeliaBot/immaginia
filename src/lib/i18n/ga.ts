@@ -183,6 +183,8 @@ export const ga: Record<TranslationKey, string> = {
   "shapes.library": "Leabharlann (10,000+ deilbhín)",
   "shapes.library.count": "{n} toradh — cliceáil chun cur leis",
   "shapes.library.loading": "Ag luchtú na leabharlainne…",
+  "shapes.library.licenses.aria": "Ceadúnais na dteaghlach deilbhíní",
+  "shapes.library.licenses": "Dáilte trí react-icons (MIT); coinníonn gach teaghlach a cheadúnas féin: {famiglie}",
   "fill.gradient": "Grádán",
   "fill.gradient.angle": "Uillinn",
   "fill.gradient.apply": "Cuir grádán i bhfeidhm",

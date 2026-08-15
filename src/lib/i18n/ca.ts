@@ -183,6 +183,8 @@ export const ca: Record<TranslationKey, string> = {
   "shapes.library": "Biblioteca (més de 10.000 icones)",
   "shapes.library.count": "{n} resultats — fes clic per afegir",
   "shapes.library.loading": "Carregant la biblioteca…",
+  "shapes.library.licenses.aria": "Llicències de les famílies d’icones",
+  "shapes.library.licenses": "Redistribuïdes per react-icons (MIT); cada família conserva la seva llicència: {famiglie}",
   "fill.gradient": "Degradat",
   "fill.gradient.angle": "Angle",
   "fill.gradient.apply": "Aplicar degradat",

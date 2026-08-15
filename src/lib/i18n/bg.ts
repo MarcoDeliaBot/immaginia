@@ -183,6 +183,8 @@ export const bg: Record<TranslationKey, string> = {
   "shapes.library": "Библиотека (над 10 000 икони)",
   "shapes.library.count": "{n} резултата — щракни, за да добавиш",
   "shapes.library.loading": "Зареждане на библиотеката…",
+  "shapes.library.licenses.aria": "Лицензи на семействата икони",
+  "shapes.library.licenses": "Разпространяват се чрез react-icons (MIT); всяко семейство запазва своя лиценз: {famiglie}",
   "fill.gradient": "Градиент",
   "fill.gradient.angle": "Ъгъл",
   "fill.gradient.apply": "Приложи градиент",

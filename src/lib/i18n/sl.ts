@@ -183,6 +183,8 @@ export const sl: Record<TranslationKey, string> = {
   "shapes.library": "Knjižnica (10.000+ ikon)",
   "shapes.library.count": "{n} rezultatov — klikni za dodajanje",
   "shapes.library.loading": "Nalagam knjižnico…",
+  "shapes.library.licenses": "Razširjene prek react-icons (MIT); vsaka družina ohrani svojo licenco: {famiglie}",
+  "shapes.library.licenses.aria": "Licence družin ikon",
   "fill.gradient": "Preliv",
   "fill.gradient.angle": "Kot",
   "fill.gradient.apply": "Uporabi preliv",

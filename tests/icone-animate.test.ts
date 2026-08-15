@@ -41,16 +41,50 @@ test("la libreria espone fermo, pulsa, fluttua e oscilla senza duplicare le icon
     assert.match(pannello, new RegExp(`value: \\"${movimento}\\"`));
     assert.match(pannello, new RegExp(`icon-motion-\\$\\{motion\\.value\\}`));
   }
-  assert.match(pannello, /12\.294 · SVG/);
+  // ⚠️ QUI PRIMA C'ERA IL NUMERO SCRITTO A MANO, CERCATO ESATTO.
+  // `/12\.294 · SVG/` congelava due difetti insieme: il totale non veniva dal
+  // manifest (poteva restare fermo mentre il pacchetto cambiava) e «12.294» e'
+  // formattazione italiana, servita a tutte e 36 le lingue.
+  // Questa riga misura UNA COSA SOLA, sul SORGENTE: che il totale sia derivato
+  // e formattato nella lingua attiva. Che i numeri siano poi giusti in ognuna
+  // delle 36 lingue lo prova `tests/icone-licenze-lingua.test.ts` (N0/N1/N2),
+  // rendendo il pannello vero.
+  assert.doesNotMatch(
+    pannello,
+    /12\.294 · SVG/,
+    "il totale non deve tornare a essere un numero scritto a mano",
+  );
+  assert.match(
+    pannello,
+    /\{TOTALE_ICONE\.toLocaleString\(locale\)\} · SVG/,
+    "il totale deve venire dal manifest e leggersi nella lingua attiva",
+  );
   assert.doesNotMatch(
     pannello,
     /12k\+ · MIT · SVG/,
     "una libreria composta da famiglie diverse non deve promettere una sola licenza",
   );
+  // ⚠️ QUI PRIMA C'ERA LA FRASE ITALIANA, CERCATA ESATTA.
+  // «Tabler e Bootstrap: MIT · Material: Apache 2.0» era cablata nel pannello, e
+  // questa riga la CONGELAVA: usciva verde mentre 35 lingue su 36 leggevano
+  // italiano. Una prova che congela un difetto lo rende permanente, perche'
+  // correggerlo diventa «rompere i test».
+  //
+  // Adesso qui si misura UNA COSA SOLA, ed e' una misura sul SORGENTE: che nel
+  // pannello non ci sia piu' nessuna frase di licenza scritta a mano. Che le
+  // licenze siano giuste, complete, tradotte in 36 lingue e accessibili lo
+  // provano invece, montando il pannello vero in un DOM,
+  // `tests/icone-licenze-lingua.test.ts` e la sezione 1 di
+  // `e2e/smoke-icone-libreria.mjs`.
+  assert.doesNotMatch(
+    pannello,
+    /Tabler e Bootstrap: MIT/,
+    "la nota licenze non deve tornare a essere una frase cablata in italiano",
+  );
   assert.match(
     pannello,
-    /Tabler e Bootstrap: MIT · Material: Apache 2\.0/,
-    "le famiglie devono dichiarare le rispettive licenze senza accorparle",
+    /t\("shapes\.library\.licenses", \{ famiglie: ELENCO_LICENZE_ICONE \}\)/,
+    "la nota licenze deve venire dal dizionario e dall'elenco delle famiglie",
   );
   assert.match(pannello, /name: iconMotion === "nessuno" \? "icon" : "animated-icon"/);
   assert.match(pannello, /entry: "ingrandisci"/);
