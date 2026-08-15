@@ -1597,7 +1597,7 @@ export const ca: Record<TranslationKey, string> = {
   "critique.unreliable": "Massa poques respostes perquè la mitjana signifiqui res.",
   "critique.login": "Entra per escriure una crítica.",
   "diagram.label": "Etiqueta al connector",
-  "diagram.labelHint": "Selecciona un connector i escriu la paraula que hi va — «sí», «no», «si falla». Buit la treu.",
+  "diagram.labelHint": "Fes doble clic a una fletxa per escriure-hi, o selecciona-la i prem F2. Buit la treu.",
   "diagram.labelApply": "Aplica",
   "diagram.labelNone": "Cap connector seleccionat: fes clic primer sobre una línia.",
   "diagram.labelDone": "Etiqueta aplicada.",
@@ -2359,4 +2359,5 @@ export const ca: Record<TranslationKey, string> = {
   "demo.blocco.resta": "En registrar-te podràs desar els teus propers projectes. Aquesta prova no es conserva: es queda en aquesta pàgina fins que la tanquis.",
   "editor.exit.demoRegistrati": "Registra't",
   "editor.exit.demoRegistratiHint": "A partir d'aquí els teus projectes es desen. Aquesta prova no.",
+  "diagram.labelPlaceholder": "sí / no / si falla",
 };

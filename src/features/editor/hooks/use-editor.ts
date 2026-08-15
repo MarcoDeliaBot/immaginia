@@ -2353,7 +2353,24 @@ export const useEditor = ({
       });
 
       // Testo dentro le forme col doppio click (Marco 19/7)
-      initShapeText(initialCanvas);
+      //
+      // ⚠️ La `transazione` è della voce 43: creare la casella di testo VUOTA
+      // non deve essere un passo di cronologia a sé. Senza, «ho scritto dentro
+      // una forma» — un gesto solo, per chi lo fa — diventa due Annulla, e il
+      // primo lascia sul foglio una casella invisibile che si seleziona per
+      // sbaglio. Le parole entrano poi con `object:modified`, che è il passo
+      // vero e che porta con sé la forma, la scritta e il loro legame.
+      initShapeText(initialCanvas, {
+        transazione: (azione) => {
+          const precedente = skipSave.current;
+          skipSave.current = true;
+          try {
+            azione();
+          } finally {
+            skipSave.current = precedente;
+          }
+        },
+      });
 
       setCanvas(initialCanvas);
       setContainer(initialContainer);
@@ -2367,6 +2384,7 @@ export const useEditor = ({
     [
       canvasHistory, // No need, this is from useRef
       setHistoryIndex, // No need, this is from useState
+      skipSave, // idem: è una ref, l'identità non cambia mai
     ]
   );
 

@@ -1597,7 +1597,7 @@ export const eu: Record<TranslationKey, string> = {
   "critique.unreliable": "Erantzun gutxiegi batez bestekoak ezer esan dezan.",
   "critique.login": "Sartu kritika bat idazteko.",
   "diagram.label": "Etiketa lotailuan",
-  "diagram.labelHint": "Hautatu lotailu bat eta idatzi gainean doan hitza — «bai», «ez», «huts eginez gero». Hutsik uzteak kentzen du.",
+  "diagram.labelHint": "Egin klik bikoitza gezi batean gainean idazteko, edo hautatu eta sakatu F2. Hutsik kentzen du.",
   "diagram.labelApply": "Aplikatu",
   "diagram.labelNone": "Ez dago lotailurik hautatuta: egin klik lehenengo marra batean.",
   "diagram.labelDone": "Etiketa aplikatuta.",
@@ -2359,4 +2359,5 @@ export const eu: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Izena emanda hurrengo proiektuak gorde ahal izango dituzu. Proba hau ez da gordetzen: orri honetan geratzen da ixten duzun arte.",
   "editor.exit.demoRegistrati": "Eman izena",
   "editor.exit.demoRegistratiHint": "Hortik aurrera zure proiektuak gordetzen dira. Proba hau ez.",
+  "diagram.labelPlaceholder": "bai / ez / huts egiten badu",
 };

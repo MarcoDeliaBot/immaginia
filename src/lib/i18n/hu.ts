@@ -1597,7 +1597,7 @@ export const hu: Record<TranslationKey, string> = {
   "critique.unreliable": "Túl kevés válasz ahhoz, hogy az átlag jelentsen valamit.",
   "critique.login": "Lépj be, hogy kritikát írhass.",
   "diagram.label": "Felirat az összekötőn",
-  "diagram.labelHint": "Jelölj ki egy összekötőt, és írd rá a szót — «igen», «nem», «ha nem sikerül». Ha üresen hagyod, eltűnik.",
+  "diagram.labelHint": "Kattints duplán egy nyílra, hogy ráírj, vagy jelöld ki és nyomd meg az F2-t. Üresen törli.",
   "diagram.labelApply": "Alkalmaz",
   "diagram.labelNone": "Nincs kijelölt összekötő: kattints előbb egy vonalra.",
   "diagram.labelDone": "Felirat alkalmazva.",
@@ -2359,4 +2359,5 @@ export const hu: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Fiókkal elmentheted a következő munkáidat. Ez a próba nem marad meg: itt van az oldalon, amíg be nem zárod.",
   "editor.exit.demoRegistrati": "Regisztrálj",
   "editor.exit.demoRegistratiHint": "Onnantól a munkáid mentődnek. Ez a próba nem.",
+  "diagram.labelPlaceholder": "igen / nem / ha nem sikerül",
 };

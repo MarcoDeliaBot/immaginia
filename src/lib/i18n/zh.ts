@@ -1579,7 +1579,7 @@ export const zh: Record<TranslationKey, string> = {
   "collage.gap": "照片之间的间距",
   "collage.slots": "{n} 张照片",
   "diagram.label": "连接线上的标签",
-  "diagram.labelHint": "选中一条连接线，写上要标在它上面的词——“是”“否”“失败时”。留空即可删除。",
+  "diagram.labelHint": "双击箭头即可在上面写字，或选中后按 F2。留空即删除。",
   "diagram.labelApply": "应用",
   "diagram.labelNone": "没有选中连接线：请先点击一条线。",
   "diagram.labelDone": "标签已应用。",
@@ -2271,4 +2271,5 @@ export const zh: Record<TranslationKey, string> = {
   "demo.blocco.resta": "注册后你以后的作品就能保存了。这次试用不会保留：关掉页面就没了。",
   "editor.exit.demoRegistrati": "注册",
   "editor.exit.demoRegistratiHint": "从那以后你的作品会保存。这次试用不会。",
+  "diagram.labelPlaceholder": "是 / 否 / 如果失败",
 };

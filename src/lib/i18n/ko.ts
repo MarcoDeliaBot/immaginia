@@ -1579,7 +1579,7 @@ export const ko: Record<TranslationKey, string> = {
   "collage.gap": "사진 사이 간격",
   "collage.slots": "사진 {n}장",
   "diagram.label": "연결선 위 레이블",
-  "diagram.labelHint": "연결선을 선택하고 그 위에 들어갈 말을 쓰세요 — ‘예’, ‘아니오’, ‘실패하면’. 비워 두면 지워집니다.",
+  "diagram.labelHint": "화살표를 두 번 클릭하면 글자를 쓸 수 있습니다. 선택 후 F2도 가능합니다. 비우면 삭제됩니다.",
   "diagram.labelApply": "적용",
   "diagram.labelNone": "선택된 연결선이 없어요. 먼저 선을 클릭하세요.",
   "diagram.labelDone": "레이블을 적용했어요.",
@@ -2271,4 +2271,5 @@ export const ko: Record<TranslationKey, string> = {
   "demo.blocco.resta": "가입하면 다음 작업부터 저장돼. 이번 시도는 보관되지 않아. 닫을 때까지 이 페이지에 있을 뿐이야.",
   "editor.exit.demoRegistrati": "가입하기",
   "editor.exit.demoRegistratiHint": "그때부터 네 작업은 저장돼. 이번 시도는 아니야.",
+  "diagram.labelPlaceholder": "예 / 아니오 / 실패하면",
 };

@@ -1594,7 +1594,7 @@ export const sq: Record<TranslationKey, string> = {
   "critique.unreliable": "Shumë pak përgjigje që mesatarja të thotë diçka.",
   "critique.login": "Hyr për të shkruar një kritikë.",
   "diagram.label": "Etiketë mbi lidhësin",
-  "diagram.labelHint": "Zgjidh një lidhës dhe shkruaj fjalën që shkon mbi të — «po», «jo», «nëse dështon». Bosh e heq.",
+  "diagram.labelHint": "Klikoni dy herë mbi një shigjetë për të shkruar mbi të, ose zgjidheni dhe shtypni F2. Bosh e heq.",
   "diagram.labelApply": "Zbato",
   "diagram.labelNone": "Asnjë lidhës i zgjedhur: kliko së pari mbi një vijë.",
   "diagram.labelDone": "Etiketa u zbatua.",
@@ -2356,4 +2356,5 @@ export const sq: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Me një llogari do të mund të ruash projektet e ardhshme. Kjo provë nuk ruhet: rri në këtë faqe derisa ta mbyllësh.",
   "editor.exit.demoRegistrati": "Regjistrohu",
   "editor.exit.demoRegistratiHint": "Që andej projektet e tua ruhen. Kjo provë jo.",
+  "diagram.labelPlaceholder": "po / jo / nëse dështon",
 };

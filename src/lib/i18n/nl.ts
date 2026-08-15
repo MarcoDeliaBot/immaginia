@@ -1597,7 +1597,7 @@ export const nl: Record<TranslationKey, string> = {
   "critique.unreliable": "Te weinig antwoorden om het gemiddelde iets te laten zeggen.",
   "critique.login": "Log in om kritiek te schrijven.",
   "diagram.label": "Label op de verbinding",
-  "diagram.labelHint": "Selecteer een verbinding en schrijf het woord erop — «ja», «nee», «als het mislukt». Leeg verwijdert het.",
+  "diagram.labelHint": "Dubbelklik op een pijl om erop te schrijven, of selecteer hem en druk op F2. Leeg verwijdert hem.",
   "diagram.labelApply": "Toepassen",
   "diagram.labelNone": "Geen verbinding geselecteerd: klik eerst op een lijn.",
   "diagram.labelDone": "Label toegepast.",
@@ -2359,4 +2359,5 @@ export const nl: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Met een account kun je je volgende ontwerpen opslaan. Deze proef wordt niet bewaard: hij blijft op deze pagina tot je hem sluit.",
   "editor.exit.demoRegistrati": "Aanmelden",
   "editor.exit.demoRegistratiHint": "Vanaf dan worden je ontwerpen opgeslagen. Deze proef niet.",
+  "diagram.labelPlaceholder": "ja / nee / als het mislukt",
 };

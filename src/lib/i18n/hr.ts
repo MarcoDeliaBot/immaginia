@@ -1597,7 +1597,7 @@ export const hr: Record<TranslationKey, string> = {
   "critique.unreliable": "Premalo odgovora da bi prosjek nešto značio.",
   "critique.login": "Prijavi se da napišeš kritiku.",
   "diagram.label": "Oznaka na spojnici",
-  "diagram.labelHint": "Odaberi spojnicu i napiši riječ koja ide na nju — «da», «ne», «ako ne uspije». Prazno je briše.",
+  "diagram.labelHint": "Dvaput kliknite strelicu da biste pisali po njoj ili je odaberite i pritisnite F2. Prazno je uklanja.",
   "diagram.labelApply": "Primijeni",
   "diagram.labelNone": "Nije odabrana nijedna spojnica: klikni prvo na crtu.",
   "diagram.labelDone": "Oznaka primijenjena.",
@@ -2359,4 +2359,5 @@ export const hr: Record<TranslationKey, string> = {
   "demo.blocco.resta": "S računom ćeš moći spremiti sljedeće projekte. Ovaj pokušaj se ne čuva: ostaje na ovoj stranici dok je ne zatvoriš.",
   "editor.exit.demoRegistrati": "Registriraj se",
   "editor.exit.demoRegistratiHint": "Od tada se tvoji projekti spremaju. Ovaj pokušaj ne.",
+  "diagram.labelPlaceholder": "da / ne / ako ne uspije",
 };

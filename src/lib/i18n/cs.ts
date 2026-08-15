@@ -1597,7 +1597,7 @@ export const cs: Record<TranslationKey, string> = {
   "critique.unreliable": "Příliš málo odpovědí, aby průměr něco znamenal.",
   "critique.login": "Přihlas se, ať můžeš napsat kritiku.",
   "diagram.label": "Popisek na spojnici",
-  "diagram.labelHint": "Vyber spojnici a napiš slovo, které na ni patří — «ano», «ne», «když selže». Prázdné ho smaže.",
+  "diagram.labelHint": "Dvojklikem na šipku na ni napíšete text, nebo ji vyberte a stiskněte F2. Prázdné ji odstraní.",
   "diagram.labelApply": "Použít",
   "diagram.labelNone": "Není vybraná žádná spojnice: klikni nejdřív na čáru.",
   "diagram.labelDone": "Popisek použit.",
@@ -2359,4 +2359,5 @@ export const cs: Record<TranslationKey, string> = {
   "demo.blocco.resta": "S účtem si uložíš další projekty. Tenhle pokus se neuchovává: zůstane na téhle stránce, dokud ji nezavřeš.",
   "editor.exit.demoRegistrati": "Zaregistruj se",
   "editor.exit.demoRegistratiHint": "Od té chvíle se tvoje projekty ukládají. Tenhle pokus ne.",
+  "diagram.labelPlaceholder": "ano / ne / když selže",
 };

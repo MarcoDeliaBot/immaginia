@@ -1597,7 +1597,7 @@ export const ga: Record<TranslationKey, string> = {
   "critique.unreliable": "Rófhreagraí beaga le go gciallódh an meán aon rud.",
   "critique.login": "Logáil isteach chun léirmheas a scríobh.",
   "diagram.label": "Lipéad ar an nascóir",
-  "diagram.labelHint": "Roghnaigh nascóir agus scríobh an focal a théann air — «tá», «níl», «má theipeann». Baineann folamh é.",
+  "diagram.labelHint": "Déan cliceáil dhúbailte ar shaighead chun scríobh uirthi, nó roghnaigh í agus brúigh F2. Folamh a bhaineann di.",
   "diagram.labelApply": "Cuir i bhfeidhm",
   "diagram.labelNone": "Níl nascóir roghnaithe: cliceáil ar líne ar dtús.",
   "diagram.labelDone": "Lipéad curtha i bhfeidhm.",
@@ -2359,4 +2359,5 @@ export const ga: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Le cuntas beidh tú in ann do chuid tionscadal eile a shábháil. Ní choinnítear an triail seo: fanann sí ar an leathanach seo go dtí go ndúnann tú é.",
   "editor.exit.demoRegistrati": "Cláraigh",
   "editor.exit.demoRegistratiHint": "As sin amach sábhálfar do chuid tionscadal. Ní shábhálfar an triail seo.",
+  "diagram.labelPlaceholder": "tá / níl / má theipeann air",
 };

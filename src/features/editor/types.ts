@@ -140,6 +140,15 @@ export const JSON_KEYS = [
   "labelAnchor",
   "attachedTo",
   "labelOffset",
+  // Il corpo a cui la scritta TORNA quando la casella si riallarga (voce 43,
+  // 13/8). Senza questa chiave, un progetto riaperto avrebbe come punto di
+  // partenza il corpo rimpicciolito: la scritta non tornerebbe mai grande
+  // com'era, e nessun errore lo direbbe.
+  "baseFontSize",
+  // Quale forma del catalogo è (voce 43): decide quanta parte della forma è
+  // scrivibile. Senza, un rombo riaperto tornerebbe a comportarsi come un
+  // rettangolo e il testo uscirebbe dagli spigoli.
+  "diagramShape",
   // Angoli arrotondati delle forme (Marco 19/7)
   "shapeRoundPct",
   "rx",

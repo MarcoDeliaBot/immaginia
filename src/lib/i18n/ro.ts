@@ -1597,7 +1597,7 @@ export const ro: Record<TranslationKey, string> = {
   "critique.unreliable": "Prea puține răspunsuri ca media să însemne ceva.",
   "critique.login": "Conectează-te ca să scrii o critică.",
   "diagram.label": "Etichetă pe conector",
-  "diagram.labelHint": "Selectează un conector și scrie cuvântul care merge pe el — «da», «nu», «dacă eșuează». Gol o șterge.",
+  "diagram.labelHint": "Dublu clic pe o săgeată pentru a scrie pe ea, sau selecteaz-o și apasă F2. Gol o elimină.",
   "diagram.labelApply": "Aplică",
   "diagram.labelNone": "Niciun conector selectat: dă clic mai întâi pe o linie.",
   "diagram.labelDone": "Etichetă aplicată.",
@@ -2359,4 +2359,5 @@ export const ro: Record<TranslationKey, string> = {
   "demo.blocco.resta": "Dacă te înscrii vei putea salva proiectele următoare. Încercarea asta nu se păstrează: rămâne în pagina asta până o închizi.",
   "editor.exit.demoRegistrati": "Înscrie-te",
   "editor.exit.demoRegistratiHint": "De atunci încolo proiectele tale se salvează. Încercarea asta nu.",
+  "diagram.labelPlaceholder": "da / nu / dacă eșuează",
 };
