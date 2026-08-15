@@ -510,7 +510,7 @@ export const zh: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "每月收费。选择年付则有{mesi}个月免费。",
   "pro.beta.pill": "即将推出——暂未开售",
   "pro.beta.avviso": "付费方案还没有开启，所以今天买不了任何东西。这些价格说的是 Pro 将来要多少钱，不是现在要多少钱。",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "查看所有方案",
   // ── da en-account.ts ──
   "account.profile": "个人资料",
   "account.subscription": "订阅",
@@ -2247,4 +2247,14 @@ export const zh: Record<TranslationKey, string> = {
   "demo.blocco.resta": "注册后你以后的作品就能保存了。这次试用不会保留：关掉页面就没了。",
   "editor.exit.demoRegistrati": "注册",
   "editor.exit.demoRegistratiHint": "从那以后你的作品会保存。这次试用不会。",
+  "confronto.titolo": "前后对比",
+  "confronto.cursore": "对比滑块 — 拖动，或使用方向键",
+  "confronto.valore": "原图显示 {n}%",
+  "confronto.centro": "回到中间",
+  "confronto.gira": "切换滑块方向",
+  "confronto.chiudi": "关闭对比",
+  "confronto.op.sfondo": "已移除背景",
+  "confronto.op.ingrandisci": "已放大",
+  "confronto.op.gomma": "魔术橡皮擦",
+  "confronto.op.filtro": "已应用效果",
 };

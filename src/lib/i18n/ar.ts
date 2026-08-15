@@ -510,7 +510,7 @@ export const ar: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "تُدفع كل شهر. مع الخطة السنوية تكون {mesi} أشهر مجانية.",
   "pro.beta.pill": "قريبًا — غير متاح للشراء بعد",
   "pro.beta.avviso": "الخطط المدفوعة لم تُفعَّل بعد، لذا لا يمكن شراء أي شيء اليوم. هذه الأسعار تقول كم سيكلّف Pro، لا كم يكلّف الآن.",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "اطّلع على جميع الخطط",
   // ── da en-account.ts ──
   "account.profile": "الملف الشخصي",
   "account.subscription": "الاشتراك",
@@ -2247,4 +2247,14 @@ export const ar: Record<TranslationKey, string> = {
   "demo.blocco.resta": "بحساب ستتمكن من حفظ مشاريعك التالية. هذه التجربة لا يُحتفظ بها: تبقى في هذه الصفحة حتى تغلقها.",
   "editor.exit.demoRegistrati": "سجّل",
   "editor.exit.demoRegistratiHint": "من بعدها تُحفظ مشاريعك. أما هذه التجربة فلا.",
+  "confronto.titolo": "قبل وبعد",
+  "confronto.cursore": "شريط المقارنة — اسحبه أو استخدم مفاتيح الأسهم",
+  "confronto.valore": "{n}% من الأصل",
+  "confronto.centro": "إلى المنتصف",
+  "confronto.gira": "تدوير الشريط",
+  "confronto.chiudi": "إغلاق المقارنة",
+  "confronto.op.sfondo": "تمت إزالة الخلفية",
+  "confronto.op.ingrandisci": "تم التكبير",
+  "confronto.op.gomma": "الممحاة السحرية",
+  "confronto.op.filtro": "تم تطبيق التأثير",
 };

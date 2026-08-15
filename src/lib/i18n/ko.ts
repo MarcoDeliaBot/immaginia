@@ -510,7 +510,7 @@ export const ko: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "매달 청구됩니다. 연간 요금제로 하면 {mesi}개월이 무료입니다.",
   "pro.beta.pill": "출시 예정 — 아직 구매할 수 없습니다",
   "pro.beta.avviso": "유료 요금제는 아직 켜지지 않아서 오늘은 아무것도 구매할 수 없습니다. 여기 있는 가격은 Pro가 앞으로 얼마일지를 말할 뿐, 지금의 가격이 아닙니다.",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "모든 요금제 보기",
   // ── da en-account.ts ──
   "account.profile": "프로필",
   "account.subscription": "구독",
@@ -2247,4 +2247,14 @@ export const ko: Record<TranslationKey, string> = {
   "demo.blocco.resta": "가입하면 다음 작업부터 저장돼. 이번 시도는 보관되지 않아. 닫을 때까지 이 페이지에 있을 뿐이야.",
   "editor.exit.demoRegistrati": "가입하기",
   "editor.exit.demoRegistratiHint": "그때부터 네 작업은 저장돼. 이번 시도는 아니야.",
+  "confronto.titolo": "전후 비교",
+  "confronto.cursore": "비교 슬라이더 — 끌거나 화살표 키를 사용하세요",
+  "confronto.valore": "원본의 {n}%",
+  "confronto.centro": "가운데로",
+  "confronto.gira": "슬라이더 방향 바꾸기",
+  "confronto.chiudi": "비교 닫기",
+  "confronto.op.sfondo": "배경 제거됨",
+  "confronto.op.ingrandisci": "확대됨",
+  "confronto.op.gomma": "매직 지우개",
+  "confronto.op.filtro": "효과 적용됨",
 };

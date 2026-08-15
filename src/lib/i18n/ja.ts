@@ -510,7 +510,7 @@ export const ja: Record<TranslationKey, string> = {
   "pro.prezzo.notaMensile": "毎月のお支払いです。年額プランなら {mesi} か月分が無料になります。",
   "pro.beta.pill": "近日公開 — まだご購入いただけません",
   "pro.beta.avviso": "有料プランはまだ有効になっていないため、今日は何もご購入いただけません。ここに書かれているのは Pro がいくらになるかであって、今いくらかではありません。",
-  "pro.beta.cta": "See all the plans",
+  "pro.beta.cta": "すべてのプランを見る",
   // ── da en-account.ts ──
   "account.profile": "プロフィール",
   "account.subscription": "サブスクリプション",
@@ -2247,4 +2247,14 @@ export const ja: Record<TranslationKey, string> = {
   "demo.blocco.resta": "登録すれば次からの作品は保存できる。この試し描きは残らない。閉じるまでこのページにあるだけ。",
   "editor.exit.demoRegistrati": "登録する",
   "editor.exit.demoRegistratiHint": "そこから先の作品は保存される。この試し描きは残らない。",
+  "confronto.titolo": "ビフォー・アフター",
+  "confronto.cursore": "比較スライダー — ドラッグするか矢印キーを使います",
+  "confronto.valore": "元の画像を {n}% 表示",
+  "confronto.centro": "中央へ",
+  "confronto.gira": "スライダーの向きを変える",
+  "confronto.chiudi": "比較を閉じる",
+  "confronto.op.sfondo": "背景を削除しました",
+  "confronto.op.ingrandisci": "拡大しました",
+  "confronto.op.gomma": "マジック消しゴム",
+  "confronto.op.filtro": "効果を適用しました",
 };

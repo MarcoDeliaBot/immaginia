@@ -1439,16 +1439,22 @@ const buildEditor = ({
       firePagesChanged();
     },
     addImage: (value: string) =>
-      new Promise<boolean>((resolve) => {
+      // ⚠️ Torna l'OGGETTO invece di `true` (voce 114): la tenda del confronto
+      // va posata sul livello appena creato, e questo è l'unico punto che lo
+      // conosce — Fabric lo costruisce dentro una callback asincrona.
+      // Il controllo su `image?.width` resta il guardiano di sempre: su
+      // fallimento Fabric chiama comunque la callback, con un'immagine senza
+      // niente dentro, e prima della voce 95 si tirava dritto scalandola a zero.
+      new Promise<fabric.Image | null>((resolve) => {
         fabric.Image.fromURL(
           indirizzoInterno(value),
           (image) => {
             const foglio = getWorkspace();
-            if (!image?.width || !foglio?.width || !foglio?.height) return resolve(false);
+            if (!image?.width || !foglio?.width || !foglio?.height) return resolve(null);
             image.scaleToWidth(foglio.width);
             image.scaleToHeight(foglio.height);
             addToCanvas(image);
-            resolve(true);
+            resolve(image);
           },
           { crossOrigin: "anonymous" },
         );

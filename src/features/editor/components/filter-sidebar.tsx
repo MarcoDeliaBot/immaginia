@@ -10,6 +10,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { conConfronto } from "@/features/editor/utils/editor-confronto";
 import {
   avviaElaborazione,
   erroreElaborazione,
@@ -93,7 +94,23 @@ export const FilterSidebar = ({
   //  · l'effetto entra nella fila unica del canvas, quindi non può più partire
   //    MENTRE «Rimuovi sfondo» sta riscrivendo la stessa foto — due scritture
   //    sullo stesso oggetto erano una corsa che nessuno guardava.
-  const applicaEffetto = (filter: string) => {
+  // ── ⚠️ UNA SOLA `applicaEffetto`, CON DENTRO TUTTI E DUE I MECCANISMI ──
+  // L'elaborazione (fila, errore sull'immagine, completamento) è di main; il
+  // confronto prima/dopo è la voce 114. Tenerne due sarebbe stato più comodo e
+  // sbagliato: due strade per lo stesso clic vogliono dire che una delle due
+  // non ha le protezioni dell'altra.
+  //
+  // ⚠️ L'istantanea si prende PRIMA e si ASPETTA. Sembra pignoleria su
+  // un'operazione istantanea, e non lo è: la cattura legge `_element`, che è il
+  // fotogramma che Fabric sta mostrando, e `changeImageFilter` lo riscrive.
+  // Senza l'attesa le due cose corrono, e il «prima» conterrebbe l'effetto che
+  // dovrebbe fare da «dopo».
+  //
+  // ⚠️ E si legge `_element`, non `_originalElement`: cambiando effetto due
+  // volte di fila il «prima» giusto è l'immagine con l'effetto precedente,
+  // quella che la persona ha davanti — non la foto pulita di partenza, che in
+  // quel momento non sta guardando nessuno.
+  const applicaEffetto = async (filter: string) => {
     const canvas = editor?.canvas;
     // `getActiveObject()` e non `getActiveObjects()`: con più foto selezionate
     // Fabric torna il gruppo, che è l'oggetto giusto su cui posare l'attesa —
@@ -101,12 +118,20 @@ export const FilterSidebar = ({
     const oggetto = canvas?.getActiveObject();
     if (!avviaElaborazione(canvas, oggetto, "elab.generico")) return;
     try {
-      editor?.changeImageFilter(filter);
+      // Il confronto ha senso solo su un'immagine: su un gruppo o su una forma
+      // non c'è nessun «prima» da catturare, e l'effetto si applica e basta.
+      if (oggetto?.type === "image") {
+        await conConfronto(canvas, oggetto, "confronto.op.filtro", () => {
+          editor?.changeImageFilter(filter);
+        });
+      } else {
+        editor?.changeImageFilter(filter);
+      }
       fineElaborazione(canvas);
     } catch (err) {
       console.error("[effetti]", err);
       erroreElaborazione(canvas, t("toast.genericError"), () => {
-        applicaEffetto(filter);
+        void applicaEffetto(filter);
       });
     }
   };
@@ -130,7 +155,12 @@ export const FilterSidebar = ({
               variant="secondary"
               size="lg"
               className="w-full h-16 justify-start gap-3 text-left"
-              onClick={() => applicaEffetto(filter)}
+              // ⚠️ La CHIAVE dell'effetto in un attributo suo: la prova in
+              // browser deve poter chiedere «premi invert» senza contare le
+              // posizioni nella lista (si rompe in silenzio al primo riordino)
+              // e senza leggere il testo, che in altre lingue è tradotto.
+              data-effetto={filter}
+              onClick={() => void applicaEffetto(filter)}
             >
               {/* ── ANTEPRIMA DELL'EFFETTO (29/7, Marco: «negli effetti non ci
                   sono le anteprime») ──

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
-import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
+import { corsaConConfronto } from "@/features/editor/utils/editor-confronto";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -61,12 +61,25 @@ export const RemoveBgSidebar = ({
   const onClick = async () => {
     if (!imageSrc) return;
     setLoading(true);
-    await corsaConImmagine({
+    // ── IL CONFRONTO PRIMA/DOPO (voce 114) ──
+    // ⚠️ `corsaConConfronto` NON sostituisce `corsaConImmagine`: ci si avvolge
+    // attorno. La fila, il completamento dopo l'inserimento vero e il «Riprova»
+    // sull'immagine restano quelli della voce 95, parola per parola. Qui si
+    // aggiunge soltanto l'istantanea del «prima», presa un attimo prima che i
+    // pixel cambino — e buttata da sola se la corsa non parte o va male.
+    // ⚠️ Il «prima» è di QUESTA operazione, non una versione salvata del
+    // progetto: quella è la voce 41, e descriverebbe un altro momento.
+    await corsaConConfronto({
       canvas: editor?.canvas,
       ancora: selectedObject,
       messaggio: "elab.sfondo",
+      operazione: "confronto.op.sfondo",
       lavora: () => removeBackground(imageSrc, originalEl),
-      inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
+      // ⚠️ `?? Promise.resolve(null)` e non una promessa costruita a mano: con
+      // `editor` assente l'optional chaining non chiama niente, e una
+      // `new Promise` scritta qui non si risolverebbe MAI — pannello bloccato
+      // in caricamento e istantanea mai revocata, senza un solo errore.
+      inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(null),
       // Il messaggio resta SULL'IMMAGINE con «Riprova», invece di scivolare via
       // in un angolo: chi ha aspettato dieci secondi deve trovare lì la
       // spiegazione e il modo di rifare, non doverlo ricordare.
