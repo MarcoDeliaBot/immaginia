@@ -200,10 +200,20 @@ const app = new Hono()
         // ⚠️ `motivoPubblico` NON e' una traduzione del motivo: e' una
         // riduzione. Tre rifiuti diversi escono con lo stesso codice, perche'
         // distinguerli qui vorrebbe dire dire a qualcuno che e' stato bloccato.
+        //
+        // ── ⚠️ E IL CONFRONTO E' CON `undefined`, NON UN CONTROLLO DI VERITA' ──
+        // Prima era `esito.retryAfter ? … : {}`. Sembra la stessa cosa e non lo
+        // e': uno `0` e' falsy, quindi spariva. Il tetto del giorno rispondeva
+        // proprio `0`, e per un ciclo intero nessuno se n'e' accorto perche'
+        // questa riga lo cancellava prima che arrivasse a qualcuno. Adesso
+        // quello che dice il negozio dati ESCE, giusto o sbagliato che sia — e
+        // se torna a essere sbagliato si vede.
+        const attesa = esito.retryAfter;
+        if (attesa !== undefined) c.header("Retry-After", String(attesa));
         return c.json(
           {
             error: motivoPubblico(esito.motivo),
-            ...(esito.retryAfter ? { retryAfter: esito.retryAfter } : {}),
+            ...(attesa !== undefined ? { retryAfter: attesa } : {}),
           },
           statoHttpDelRifiuto(esito.motivo),
         );

@@ -48,9 +48,9 @@ const banco = (modifiche: Partial<DipendenzeInvio> = {}) => {
     rifiutataDiRecente: async () => false,
     duplicata: async () => false,
     consumaLimite: () => ({ allowed: true, retryAfter: 0 }),
-    inserisci: async () => {
+    scriviSottoIlTetto: async () => {
       conteggi.inserimenti += 1;
-      return true;
+      return { esito: "scritta" as const };
     },
     notifica: async () => {
       conteggi.notifiche += 1;
@@ -87,10 +87,17 @@ test("con tutte le letture sane la richiesta passa, e scrive una riga sola", asy
 
 // ── 2 · OGNI LETTURA CHE SI GUASTA CHIUDE LA PORTA, NON LA APRE ─────────────
 //
-// ⚠️ Le sette letture stanno in un `Promise.all`: basta che UNA non risponda
+// ⚠️ Le SETTE letture stanno in un `Promise.all`: basta che UNA non risponda
 // perché la decisione sia presa senza sapere. La cosa da provare è che in quel
 // caso la risposta sia «no» — e che sia lo stesso «no» neutro degli altri, per
 // non regalare a chi sonda un modo di riconoscere il guasto.
+//
+// ⚠️ Ne erano diventate otto per qualche ora, il 15/8: il tetto del giorno era
+// una lettura come le altre. Poi si è visto che leggere e scrivere in due
+// tempi non è un tetto — sei richieste simultanee lo scavalcano — e il
+// conteggio è finito DENTRO la scrittura, dove c'è la serratura. Non è una
+// protezione tolta: è la stessa protezione spostata dove regge. Il guasto di
+// quel percorso lo prova `tests/contatti-limite-giornaliero.test.ts`.
 for (const lettura of [
   "bloccatoFra",
   "preferenzaDi",

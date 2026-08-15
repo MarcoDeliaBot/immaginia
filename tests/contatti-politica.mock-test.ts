@@ -122,9 +122,26 @@ const conDb = async (esegui: (testo: string) => Promise<Righe>, caso: string) =>
 const VUOTO = async (): Promise<Righe> => ({ rows: [] });
 const CHIUSA = { aperti: false, puoi: false, inAttesa: false, accettata: false };
 
+/**
+ * Il database di chi HA scelto di farsi contattare.
+ *
+ * ── ⚠️ PERCHÉ DAL 15/8 QUESTA RIGA SERVE ──
+ * La preferenza assente vuol dire `nessuno`: chi non ha mai scelto non riceve
+ * richieste, ed è la decisione del direttore. Le prove che parlano dello STATO
+ * fra due persone devono quindi DICHIARARE la scelta — altrimenti proverebbero
+ * il valore di partenza invece della cosa che dicono di provare, e sarebbero
+ * verdi per il motivo sbagliato.
+ */
+const APERTI =
+  (altro: (t: string) => Promise<Righe> = VUOTO) =>
+  async (t: string): Promise<Righe> => {
+    if (E_PREFERENZA(t)) return { rows: [{ valore: "tutti" }] };
+    return altro(t);
+  };
+
 // ── 1 · L'ELENCO VUOTO È UN PERMESSO, E RESTA TALE ──────────────────────────
 test("nessuna richiesta fra i due: «Contatta» si accende", async () => {
-  const { politicaContatto, viste } = await conDb(VUOTO, "vuoto");
+  const { politicaContatto, viste } = await conDb(APERTI(), "vuoto");
   const p = await politicaContatto("creator", "cliente");
   // ⚠️ Il controllo positivo della sonda: se il riconoscitore di SQL non
   // trovasse mai questa query, tutte le prove negative sarebbero verdi senza
@@ -144,10 +161,16 @@ test("nessuna richiesta fra i due: «Contatta» si accende", async () => {
 
 // ── 2 · IL CONTROESEMPIO: LA STESSA LETTURA, MA CHE SI GUASTA ───────────────
 test("se la lettura dello stato non risponde, «Contatta» NON compare", async () => {
-  const { politicaContatto, viste } = await conDb(async (t) => {
-    if (E_STATO_FRA_DUE(t)) throw new Error("il database non ha risposto");
-    return { rows: [] };
-  }, "guasto-stato");
+  // ⚠️ La preferenza dice «tutti», cioè la persona ha scelto di farsi
+  // contattare: se il bottone resta spento è per il GUASTO, non per il valore
+  // di partenza. Senza questa riga la prova sarebbe verde da sola.
+  const { politicaContatto, viste } = await conDb(
+    APERTI(async (t) => {
+      if (E_STATO_FRA_DUE(t)) throw new Error("il database non ha risposto");
+      return { rows: [] };
+    }),
+    "guasto-stato",
+  );
   const p = await politicaContatto("creator", "cliente");
   assert.equal(
     viste.some(E_PREFERENZA),
@@ -203,12 +226,47 @@ test("controllo positivo di «solo chi seguo»: se mi segue, il bottone c'è", a
   assert.equal(p.puoi, true, "il percorso «seguo» sano non accende il bottone");
 });
 
+// ── 4-bis · IL VALORE DI PARTENZA, LETTO DOVE VIVE DAVVERO ─────────────────
+//
+// ⚠️ Questa è l'altra metà della decisione del 15/8, e sta qui e non fra le
+// prove pure perché il ripiego non è una costante: è quello che succede quando
+// la riga della preferenza NON C'È. La costante si può leggere in
+// `tests/contatti-predefinito.test.ts`; che la lettura vera ci ripieghi sopra
+// si vede solo intercettando il database.
+test("chi non ha mai scelto non riceve richieste: il profilo resta chiuso", async () => {
+  const { politicaContatto, viste } = await conDb(VUOTO, "senza-preferenza");
+  const p = await politicaContatto("creator", "cliente");
+  // Controllo positivo: la preferenza è stata DAVVERO cercata. Senza, una
+  // politica chiusa per un altro motivo darebbe verde qui.
+  assert.equal(
+    viste.some(E_PREFERENZA),
+    true,
+    "la preferenza non è stata nemmeno letta: il riconoscitore è sbagliato",
+  );
+  assert.deepEqual(
+    p,
+    CHIUSA,
+    "un account che non ha mai scelto è diventato contattabile da solo",
+  );
+});
+
+test("e appena sceglie, il bottone c'è: la funzione non è stata rimossa", async () => {
+  // Il controesempio della prova qui sopra: stesso database tranne UNA riga,
+  // risposte opposte. Una sola delle due non proverebbe niente.
+  const { politicaContatto } = await conDb(APERTI(), "con-preferenza");
+  const p = await politicaContatto("creator", "cliente");
+  assert.equal(p.aperti, true);
+  assert.equal(p.puoi, true, "la scelta esplicita non ha acceso il bottone");
+});
+
 // ── 5 · GLI STATI VERI CONTINUANO A LEGGERSI ────────────────────────────────
 test("con una richiesta già in attesa, il bottone lascia il posto allo stato", async () => {
-  const { politicaContatto } = await conDb(async (t) => {
-    if (E_STATO_FRA_DUE(t)) return { rows: [{ stato: "in_attesa" }] };
-    return { rows: [] };
-  }, "in-attesa");
+  const { politicaContatto } = await conDb(
+    APERTI(async (t) =>
+      E_STATO_FRA_DUE(t) ? { rows: [{ stato: "in_attesa" }] } : { rows: [] },
+    ),
+    "in-attesa",
+  );
   assert.deepEqual(await politicaContatto("creator", "cliente"), {
     aperti: true,
     puoi: false,
@@ -218,10 +276,12 @@ test("con una richiesta già in attesa, il bottone lascia il posto allo stato", 
 });
 
 test("con un contatto già accettato, «Contatta» non torna a comparire", async () => {
-  const { politicaContatto } = await conDb(async (t) => {
-    if (E_STATO_FRA_DUE(t)) return { rows: [{ stato: "accettata" }] };
-    return { rows: [] };
-  }, "accettata");
+  const { politicaContatto } = await conDb(
+    APERTI(async (t) =>
+      E_STATO_FRA_DUE(t) ? { rows: [{ stato: "accettata" }] } : { rows: [] },
+    ),
+    "accettata",
+  );
   assert.deepEqual(await politicaContatto("creator", "cliente"), {
     aperti: true,
     puoi: false,

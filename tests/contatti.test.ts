@@ -70,9 +70,9 @@ const banco = (modifiche: Partial<DipendenzeInvio> = {}) => {
       conteggi.limiti += 1;
       return { allowed: true, retryAfter: 0 };
     },
-    inserisci: async () => {
+    scriviSottoIlTetto: async () => {
       conteggi.inserimenti += 1;
-      return true;
+      return { esito: "scritta" as const };
     },
     notifica: async () => {
       conteggi.notifiche += 1;
@@ -133,8 +133,13 @@ test("«solo chi seguo»: passa chi è seguito, non passa chi non lo è", async 
   assert.equal(estraneo.conteggi.notifiche, 0);
 });
 
-test("il valore di partenza è «tutti»: un portfolio esiste per essere trovato", () => {
-  assert.equal(PREDEFINITO_CONTATTI, "tutti");
+// ⚠️ Era «tutti», con l'argomento che un portfolio esiste per essere trovato.
+// Vale per chi arriva domani e sceglie; non per chi c'è già, che sarebbe
+// diventato contattabile senza aver scelto niente. Decisione del direttore del
+// 15/8: si parte chiusi, e l'adesione è un gesto. Il perché per intero sta in
+// `lib/contatti.ts`, le prove in `tests/contatti-predefinito.test.ts`.
+test("il valore di partenza è «nessuno»: nessuno diventa contattabile per inerzia", () => {
+  assert.equal(PREDEFINITO_CONTATTI, "nessuno");
   assert.equal(eChiPuoContattare("tutti"), true);
   assert.equal(eChiPuoContattare("chiunque"), false);
   assert.equal(eChiPuoContattare(7), false);
@@ -242,7 +247,9 @@ test("una richiesta già in attesa non se ne porta dietro un'altra", async () =>
 });
 
 test("il database ha l'ultima parola: se rifiuta la riga, è «già in attesa»", async () => {
-  const { deps, conteggi } = banco({ inserisci: async () => false });
+  const { deps, conteggi } = banco({
+    scriviSottoIlTetto: async () => ({ esito: "duplicata" as const }),
+  });
   assert.deepEqual(await invia(deps), { ok: false, motivo: "gia-in-attesa" });
   // ⚠️ Questa è la corsa fra due richieste simultanee: il controllo a monte le
   // ha viste entrambe libere, l'indice unico ne ha fermata una — e la campanella
@@ -268,7 +275,19 @@ test("nessun modo di dire no fa partire una notifica", async () => {
     ["rifiutata di recente", { rifiutataDiRecente: async () => true }, {}],
     ["duplicato", { duplicata: async () => true }, {}],
     ["limite", { consumaLimite: () => ({ allowed: false, retryAfter: 60 }) }, {}],
-    ["database che rifiuta", { inserisci: async () => false }, {}],
+    [
+      "database che rifiuta la riga",
+      { scriviSottoIlTetto: async () => ({ esito: "duplicata" as const }) },
+      {},
+    ],
+    // ⚠️ E il caso che prima non si poteva nemmeno scrivere: il database muto.
+    // Con `inserisci` che rispondeva `boolean` era indistinguibile dal
+    // duplicato — vedi `tests/contatti-esito-scrittura.test.ts`.
+    [
+      "database muto",
+      { scriviSottoIlTetto: async () => ({ esito: "guasto" as const }) },
+      {},
+    ],
     ["se stesso", {}, { destinatarioId: "cliente" }],
     ["troppo corto", {}, { messaggio: "ciao" }],
     ["motivo inventato", {}, { motivo: "vendita" }],

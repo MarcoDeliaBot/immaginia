@@ -42,6 +42,12 @@ const CHIAVI_ERRORE: Record<MotivoPubblico, string> = {
   lungo: "contatti.errore.lungo",
   collegamenti: "contatti.errore.collegamenti",
   motivo: "contatti.errore.motivo",
+  // ⚠️ Riusa la frase generica invece di averne una sua, e non è pigrizia: a
+  // chi scrive non serve sapere che cosa si è rotto, gli serve sapere che non
+  // è partita e che può riprovare. Una chiave nuova avrebbe voluto dire
+  // trentasei dizionari toccati per dire quello che «La richiesta non è
+  // partita. Riprova.» dice già.
+  "non-disponibile": "contatti.errore.generico",
 };
 
 /** La chiave di testo per un rifiuto, o quella generica se il codice e' ignoto. */

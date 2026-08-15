@@ -26,12 +26,20 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+// ⚠️ La connessione con le transazioni vere. `db` è `neon-http`, che le
+// istruzioni le manda una per volta: un lock preso lì sarebbe rilasciato prima
+// della lettura successiva, cioè non servirebbe a niente. `getDbTx` apre il
+// pool WebSocket, ed è la stessa strada che prende `planner-calendar-store`
+// per la sua quota.
+import { getDbTx } from "@/db/drizzle-tx";
 import { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
 import { consumeSocialMutation } from "@/lib/server/social-integrity";
 import { ensureContattiTables } from "@/db/ensure-product-tables";
 import {
   GIORNI_DOPO_RIFIUTO,
   GIORNI_DUPLICATO,
+  LIMITE_GIORNALIERO,
+  ORE_LIMITE_GIORNALIERO,
   PREDEFINITO_CONTATTI,
   attoreDellAzione,
   eChiPuoContattare,
@@ -215,6 +223,36 @@ const bloccatoFra = async (a: string, b: string): Promise<boolean> => {
   return rowsOf(r).length > 0;
 };
 
+/**
+ * Che cosa è successo provando a scrivere la riga.
+ *
+ * ── ⚠️ ERA UN `boolean`, E NON BASTAVA ──
+ * `inserisci` rispondeva `true`/`false`. Il `false` però usciva da due strade
+ * diverse: l'indice unico che rifiuta la seconda richiesta aperta della stessa
+ * coppia (**vero**: ce n'è già una), e il `catch` di un database che non ha
+ * risposto (**ignoto**: non lo sappiamo). Chi chiamava traduceva tutti e due in
+ * `gia-in-attesa`, cioè affermava l'esistenza di una richiesta che nessuno
+ * aveva visto, con un 409 che vuol dire «c'è già». Chi legge quella frase
+ * smette di riprovare, e l'unica cosa vera era che il servizio era muto.
+ *
+ * Un booleano non ha abbastanza posti per due risposte diverse: adesso ce ne
+ * sono tre, e ognuna esce con la sua.
+ */
+export type EsitoScrittura =
+  | { esito: "scritta" }
+  | { esito: "duplicata" }
+  /**
+   * Il tetto del giorno era già pieno **quando il lock era in mano nostra**.
+   *
+   * ⚠️ `attesaSecondi` non è un ornamento: è il primo istante in cui la
+   * richiesta più vecchia esce dalla finestra mobile, e senza di lui il rifiuto
+   * usciva con uno `0` che vuol dire «riprova adesso». Si calcola dentro la
+   * stessa transazione, con l'orologio del database — l'unico coerente con il
+   * `now()` che decide la finestra.
+   */
+  | { esito: "tetto"; attesaSecondi: number }
+  | { esito: "guasto" };
+
 export interface DatiRichiesta {
   id: string;
   mittenteId: string;
@@ -244,9 +282,26 @@ export interface DipendenzeInvio {
     impronta: string,
     giorni: number,
   ): Promise<boolean>;
+  /** Il freno alla raffica, per istanza: vede anche i tentativi rifiutati. */
   consumaLimite(mittenteId: string): { allowed: boolean; retryAfter: number };
-  /** `false` quando il database rifiuta (conflitto o guasto). */
-  inserisci(dati: DatiRichiesta): Promise<boolean>;
+  /**
+   * ⚠️ **CONTA E SCRIVE IN UN GESTO SOLO**, e questa è tutta la firma.
+   *
+   * Prima erano due dipendenze — `inviateNelPeriodo` e `inserisci` — e il tetto
+   * si decideva in mezzo. Misurato: sei richieste simultanee dello stesso
+   * mittente verso sei destinatari DIVERSI leggevano tutte zero e scrivevano
+   * tutte, perché l'indice unico è su `(mittente, destinatario)` e non ne
+   * ferma nessuna. Sei righe con un tetto di cinque.
+   *
+   * Un controllo che legge e poi scrive non è un tetto: è un tetto finché
+   * nessuno arriva in due. Chi implementa questa funzione deve garantire che
+   * fra il conteggio e la scrittura non si infili nessun altro **dello stesso
+   * mittente** — in produzione con un lock consultivo di transazione.
+   */
+  scriviSottoIlTetto(
+    dati: DatiRichiesta,
+    tetto: { limite: number; ore: number },
+  ): Promise<EsitoScrittura>;
   notifica(dati: {
     destinatarioId: string;
     mittenteId: string;
@@ -266,15 +321,18 @@ export type EsitoInvio =
  * ── ⚠️ L'ORDINE DEI PASSI È UNA DECISIONE ──
  * 1. **la forma** (gratis, nessuna query): un messaggio di tre lettere non
  *    merita nemmeno una lettura del database;
- * 2. **il limite** subito dopo: consumarlo *prima* dei controlli sulla
- *    relazione è voluto — chi tenta a raffica sonda a proprio costo, e cinque
- *    tentativi al giorno restano abbondanti per una persona vera;
- * 3. **la relazione** (le letture);
- * 4. **la scrittura**, che è anche l'arbitro finale: l'indice unico parziale
- *    sul database rifiuta la seconda richiesta aperta della stessa coppia anche
- *    quando due chiamate arrivano insieme e il controllo al punto 3 le ha viste
- *    entrambe libere;
- * 5. **la notifica, solo se il punto 4 è andato**. È l'unica riga che manda la
+ * 2. **il freno alla raffica** subito dopo: consumarlo *prima* dei controlli
+ *    sulla relazione è voluto — chi tenta a raffica sonda a proprio costo;
+ * 3. **le letture** sulle due persone;
+ * 4. **la relazione** (il verdetto sulle due persone);
+ * 5. **il tetto del giorno E la scrittura, in un gesto solo**: contare prima e
+ *    scrivere dopo lascia passare chi arriva in sei insieme, perché sei letture
+ *    vedono zero e l'indice unico — che è su `(mittente, destinatario)` — non
+ *    ferma sei destinatari diversi. In produzione la serratura è un lock
+ *    consultivo di transazione sul mittente. ⚠️ E distingue le sue quattro
+ *    risposte: scritta, duplicata, tetto, guasto — un guasto non si traveste né
+ *    da duplicato né da tetto;
+ * 6. **la notifica, solo se il punto 5 è andato**. È l'unica riga che manda la
  *    campanella, sta dentro il ramo del successo, e sotto c'è una prova che
  *    conta le notifiche in ognuno dei modi in cui questa funzione può dire no.
  */
@@ -366,17 +424,40 @@ export const creaRichiestaContatto = async (
   if (!relazione.ok) return { ok: false, motivo: relazione.motivo };
 
   const id = crypto.randomUUID();
-  const scritta = await deps.inserisci({
-    id,
-    mittenteId: input.mittenteId,
-    destinatarioId: input.destinatarioId,
-    motivo,
-    messaggio,
-    impronta,
-  });
-  // Il database ha detto no: quasi sempre l'indice unico parziale, cioè una
-  // seconda richiesta aperta arrivata nello stesso istante.
-  if (!scritta) return { ok: false, motivo: "gia-in-attesa" };
+  // ⚠️ Il conteggio del giorno e la scrittura succedono QUI DENTRO, insieme.
+  // Un `try` intorno perché una dipendenza che solleva invece di rispondere
+  // deve chiudere come tutte le altre letture: non scrivere e non suonare.
+  let scritta: EsitoScrittura;
+  try {
+    scritta = await deps.scriviSottoIlTetto(
+      {
+        id,
+        mittenteId: input.mittenteId,
+        destinatarioId: input.destinatarioId,
+        motivo,
+        messaggio,
+        impronta,
+      },
+      { limite: LIMITE_GIORNALIERO, ore: ORE_LIMITE_GIORNALIERO },
+    );
+  } catch {
+    scritta = { esito: "guasto" };
+  }
+  // Il tetto era pieno mentre la serratura era in mano nostra: è un no vero,
+  // non una stima presa un istante prima.
+  if (scritta.esito === "tetto") {
+    return {
+      ok: false,
+      motivo: "limite-raggiunto",
+      retryAfter: scritta.attesaSecondi,
+    };
+  }
+  // L'indice unico parziale ha rifiutato: c'è già una richiesta aperta fra i
+  // due, arrivata nello stesso istante. Qui `gia-in-attesa` è vero.
+  if (scritta.esito === "duplicata") return { ok: false, motivo: "gia-in-attesa" };
+  // ⚠️ E qui NO: il database non ha risposto, e non sappiamo se quella
+  // richiesta esista. Dirlo lo stesso sarebbe inventarsi uno stato.
+  if (scritta.esito === "guasto") return { ok: false, motivo: "non-disponibile" };
 
   await deps.notifica({
     destinatarioId: input.destinatarioId,
@@ -403,20 +484,80 @@ export const dipendenzeReali = (
     const esito = consumeSocialMutation("contatto", mittenteId);
     return { allowed: esito.allowed, retryAfter: esito.retryAfter };
   },
-  inserisci: async (dati) => {
+  /**
+   * ── ⚠️ TRE ISTRUZIONI, UNA TRANSAZIONE, E L'ORDINE NON È NEGOZIABILE ──
+   *
+   * 1. **il lock**, con la chiave derivata dal MITTENTE. Prima di leggere, non
+   *    dopo: un lock preso dopo il conteggio non protegge il conteggio. È
+   *    `pg_advisory_xact_lock`, quindi si rilascia da solo al commit o al
+   *    rollback — non c'è una `unlock` che qualcuno possa dimenticare.
+   * 2. **il conteggio**. Sta dopo il lock anche per una ragione di snapshot: in
+   *    READ COMMITTED ogni istruzione ne prende uno nuovo, quindi questa vede
+   *    le righe di chi ha appena rilasciato la serratura. Con tutto in una
+   *    istruzione sola — un `WITH` che fa lock, conteggio e inserimento — lo
+   *    snapshot sarebbe UNO, preso prima del lock, e la corsa resterebbe
+   *    identica: è la ragione per cui questa non è una query sola.
+   * 3. **la scrittura**, che resta l'arbitro sull'unicità della coppia.
+   *
+   * ⚠️ La chiave è del mittente: due mittenti diversi non si aspettano a
+   * vicenda. Una chiave costante sarebbe una fila unica per tutto il sito.
+   */
+  scriviSottoIlTetto: async (dati, tetto) => {
     try {
       await ensureContattiTables();
-      const r = await db.execute(sql`
-        INSERT INTO "richiesta_contatto"
-          ("id", "mittenteId", "destinatarioId", "motivo", "messaggio", "impronta")
-        VALUES (${dati.id}, ${dati.mittenteId}, ${dati.destinatarioId},
-                ${dati.motivo}, ${dati.messaggio}, ${dati.impronta})
-        ON CONFLICT DO NOTHING
-        RETURNING "id"
-      `);
-      return rowsOf(r).length > 0;
+      const connessione = await getDbTx();
+      return await connessione.transaction(async (tx) => {
+        await tx.execute(sql`
+          SELECT pg_advisory_xact_lock(hashtext(${`contatti:${dati.mittenteId}`}))
+        `);
+        // ⚠️ UNA sola lettura, non due: il conteggio e l'attesa escono insieme.
+        // `MIN("createdAt")` è la richiesta più vecchia ancora nella finestra, e
+        // il primo istante utile è quando esce. `CEIL` arrotonda per eccesso e
+        // `GREATEST(1, …)` tiene il minimo a un secondo: mezzo secondo che
+        // diventa zero rimanderebbe qualcuno a riprovare subito.
+        const riga = rowsOf(
+          await tx.execute(sql`
+            SELECT COUNT(*)::int AS "n",
+                   GREATEST(1, CEIL(EXTRACT(EPOCH FROM
+                     MIN("createdAt") + make_interval(hours => ${tetto.ore}) - now()
+                   )))::int AS "attesa"
+            FROM "richiesta_contatto"
+            WHERE "mittenteId" = ${dati.mittenteId}
+              AND "createdAt" > now() - make_interval(hours => ${tetto.ore})
+          `),
+        )[0];
+        const quante = Number(riga?.n ?? 0);
+        if (quante >= tetto.limite) {
+          const attesaSecondi = Number(riga?.attesa ?? 0);
+          // ⚠️ Col tetto pieno c'è almeno una riga, quindi l'attesa esiste
+          // sempre. Se il database rispondesse comunque un valore inutilizzabile
+          // la risposta onesta è «non ho potuto»: mettere un numero al suo posto
+          // vorrebbe dire inventare un'istruzione di riprova.
+          if (!Number.isFinite(attesaSecondi) || attesaSecondi < 1) {
+            return { esito: "guasto" as const };
+          }
+          return { esito: "tetto" as const, attesaSecondi };
+        }
+
+        const r = await tx.execute(sql`
+          INSERT INTO "richiesta_contatto"
+            ("id", "mittenteId", "destinatarioId", "motivo", "messaggio", "impronta")
+          VALUES (${dati.id}, ${dati.mittenteId}, ${dati.destinatarioId},
+                  ${dati.motivo}, ${dati.messaggio}, ${dati.impronta})
+          ON CONFLICT DO NOTHING
+          RETURNING "id"
+        `);
+        // Zero righe con l'INSERT andato a buon fine vuol dire una cosa sola:
+        // l'indice unico parziale ha rifiutato. Ed è un'informazione vera.
+        return rowsOf(r).length > 0
+          ? { esito: "scritta" as const }
+          : { esito: "duplicata" as const };
+      });
     } catch {
-      return false;
+      // ⚠️ Qui non sappiamo niente: né che ci sia una richiesta aperta, né che
+      // non ci sia, né se il tetto fosse pieno. L'unica risposta onesta è «non
+      // ho potuto», e la transazione ha già fatto rollback da sola.
+      return { esito: "guasto" };
     }
   },
   notifica,

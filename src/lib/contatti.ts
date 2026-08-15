@@ -75,13 +75,27 @@ export const eChiPuoContattare = (v: unknown): v is ChiPuoContattare =>
  * Il valore di partenza, e il perché — che è una decisione, non un default
  * tecnico.
  *
- * Un portfolio esiste per essere trovato: se i contatti nascessero chiusi, la
- * voce 36 sarebbe una funzione che non succede mai a nessuno. Il consenso
- * esplicito resta dov'è utile — **sulla singola richiesta**, che va accettata
- * prima che esista una conversazione — e chi non vuole essere cercato ha
- * `nessuno` a un clic, nelle impostazioni dell'account.
+ * ── ⚠️ ERA `tutti`, ED È STATO CAMBIATO (15/8, decisione del direttore) ──
+ * L'argomento di prima era buono e resta vero per metà: un portfolio esiste per
+ * essere trovato, e con i contatti chiusi la voce 36 non succede a nessuno.
+ * Vale per chi arriva domani, apre le impostazioni e sceglie.
+ *
+ * Non vale per chi c'è già. La preferenza assente ripiegava su `tutti`, quindi
+ * il giorno della migrazione ogni account esistente sarebbe diventato
+ * contattabile **senza aver scelto niente**. Un consenso che nessuno ha dato
+ * non si deduce da un valore predefinito: si chiede. E la differenza fra le due
+ * strade non è simmetrica — chi parte chiuso e voleva essere trovato perde
+ * qualche richiesta finché non se ne accorge; chi parte aperto e non lo voleva
+ * ha già ricevuto quello che non voleva ricevere, e indietro non si torna.
+ *
+ * Quindi si parte da `nessuno`, e l'adesione è un gesto esplicito: le tre
+ * scelte stanno nelle impostazioni dell'account, a un clic, e ci sono già.
+ *
+ * ⚠️ Il prezzo è dichiarato: finché una persona non sceglie, sul suo profilo
+ * pubblico il bottone «Contatta» resta spento. È il comportamento voluto, non
+ * un guasto — e `politicaContatto` lo disegna così di proposito.
  */
-export const PREDEFINITO_CONTATTI: ChiPuoContattare = "tutti";
+export const PREDEFINITO_CONTATTI: ChiPuoContattare = "nessuno";
 
 /** Il messaggio più corto che si possa chiamare richiesta. */
 export const LUNGHEZZA_MINIMA = 30;
@@ -103,6 +117,27 @@ export const GIORNI_DOPO_RIFIUTO = 30;
 
 /** E lo stesso testo non si spedisce a mezzo mondo nella stessa settimana. */
 export const GIORNI_DUPLICATO = 7;
+
+/**
+ * Quante richieste può aprire una persona in un giorno.
+ *
+ * ── ⚠️ QUESTO NUMERO SI CONTA NEL DATABASE, NON IN UNA ISTANZA ──
+ * C'era già un limite con lo stesso valore, e viveva in una mappa in memoria
+ * (`lib/rate-limit.ts`): in serverless ogni istanza ha la sua, quindi «cinque
+ * al giorno» diventava cinque al giorno PER ISTANZA. Per la difesa principale
+ * della voce 36 — il numero più basso di tutta l'applicazione, messo lì
+ * apposta — non è abbastanza: chi ripete la chiamata mentre la piattaforma
+ * scala ottiene un multiplo che nessuno ha deciso.
+ *
+ * Il conteggio vero adesso è una lettura sulla tabella delle richieste, che
+ * tutte le istanze condividono. Quello in memoria resta come freno alla
+ * raffica: vede anche i tentativi che non diventano righe, e risponde senza
+ * toccare il database. Guardano cose diverse, servono tutti e due.
+ */
+export const LIMITE_GIORNALIERO = 5;
+
+/** La finestra su cui si conta, in ore. */
+export const ORE_LIMITE_GIORNALIERO = 24;
 
 /**
  * Il testo, ridotto alla sua sostanza: serve a riconoscere due richieste
@@ -136,16 +171,114 @@ export const improntaRichiesta = (
 /**
  * Quanti indirizzi web ci sono nel testo.
  *
- * Conta anche i `www.` e i domini scritti senza schema, perché è esattamente
- * così che si aggira un conteggio che guarda solo `http`.
+ * ── ⚠️ PERCHÉ NON C'È PIÙ UN ELENCO DI SUFFISSI ──
+ * Ce n'era uno, chiuso: com, net, org, io, it, eu, dev, shop, xyz, info, biz,
+ * top, link, click. Fuori da lì il conteggio era zero — e dentro non c'era
+ * nessuno degli accorciatori, che sono lo strumento tipico di chi manda
+ * volantini. Misurato prima della correzione: tre `bit.ly` in un messaggio
+ * davano 0, e lo stesso `t.co`, `t.me`, `.co`, `.ru`, `.app`. Il controllo
+ * fermava il cliente onesto che allega il sito dell'evento e lasciava passare
+ * esattamente il caso per cui era stato scritto.
+ *
+ * Adesso un suffisso è una sequenza di lettere da 2 a 24: vale per quelli di
+ * oggi e per quelli che escono domani, senza che nessuno aggiorni un elenco.
+ *
+ * ── ⚠️ LE MAIUSCOLE: LA PRIMA VERSIONE LE PERDEVA TUTTE ──
+ * Il riconoscitore leggeva solo minuscolo. La ragione era buona a metà —
+ * respingere «ho finito.Il giorno dopo», il punto fermo senza spazio — ma il
+ * prezzo non era stato misurato: gli host non distinguono maiuscole e
+ * minuscole, e `BIT.LY`, `T.CO`, `T.ME`, `Example.PHOTOGRAPHY` tornavano tutti
+ * a contare ZERO. Cioè il difetto di partenza, con il Bloc Maiusc premuto: un
+ * volantino intero scritto in maiuscolo passava la soglia. Misurato.
+ *
+ * Quello che separa `BIT.LY` da `finito.Il` non è «minuscolo», è
+ * l'**uniformità del suffisso**: un suffisso vero si scrive tutto minuscolo o
+ * tutto maiuscolo, mentre `Il`, `Ok`, `Ma` sono Capitalizzati — che è la forma
+ * dell'inizio di frase, non quella di un indirizzo.
+ *
+ * ── LE DIFESE, OGNUNA CON LA SUA PROVA ──
+ *  · il suffisso vuole almeno DUE lettere (`e.g.`, `i.e.` non contano) ed è
+ *    **uniforme**: `[a-z]{2,24}` oppure `[A-Z]{2,24}`, mai `Capitalizzato`;
+ *  · l'etichetta subito prima del suffisso deve contenere una LETTERA. Serve
+ *    solo da quando si accettano le maiuscole: senza, `3.IL` diventerebbe un
+ *    indirizzo. Prima era respinto di riflesso dal vincolo minuscolo, non da
+ *    una regola sua — e un riflesso non è una protezione;
+ *  · quello che tocca una chiocciola è posta e non un collegamento, da tutte e
+ *    due le parti: in `mario.rossi@esempio.com` non c'è niente da contare.
+ *
+ * ── ⚠️ LE ABBREVIAZIONI DI PROSA, E PERCHÉ «INNOCUE» ERA PREZZATO MALE ──
+ * «p.es.» (it), «p.ej.» (es), «p.ex.» (pt/fr/ca) hanno la forma esatta di un
+ * host: una lettera, punto, due lettere. Erano state dichiarate innocue perché
+ * «la soglia è più di due, ne servirebbero tre». Il conto era sbagliato: il
+ * conteggio è UNO SOLO, e le abbreviazioni si sommano ai collegamenti veri.
+ * Il modo realistico di cadere non è scriverne tre, è
+ *
+ *     due riferimenti legittimi — il massimo consentito — PIÙ UNA abbreviazione
+ *
+ * cioè il cliente in buona fede che allega il sito dell'evento e il programma e
+ * scrive «p.es.» una volta. Per chi scrive così la soglia effettiva non era
+ * due: era due meno le abbreviazioni. E l'italiano è la lingua principale del
+ * prodotto, lo spagnolo una di quelle supportate.
+ *
+ * ── L'ECCEZIONE, E PERCHÉ È STRETTA ──
+ * Quello che separa l'abbreviazione dall'host non è il suffisso — quella strada
+ * porta a un elenco di suffissi, che è la trappola da cui veniamo. È **il punto
+ * fermo che l'abbreviazione si porta dietro**, unito a una prima etichetta di
+ * UNA sola lettera. Vedi `paresAbbreviazione` più sotto.
+ *
+ * Non tocca né le maiuscole né la soglia: `t.co/xyz` è seguito da una barra,
+ * `bit.ly` ha tre lettere davanti, `esempio.com.` a fine frase ne ha sette.
+ *
+ * ── I DUE RESIDUI, DICHIARATI ──
+ *  · «p.es» SENZA punto finale: la forma è identica a `t.co` e l'eccezione non
+ *    si applica. Raro, perché un'abbreviazione il punto ce l'ha per definizione;
+ *  · «finito.IL», la frase nuova tutta maiuscola attaccata al punto fermo. Non
+ *    esiste una regola generale che la separi da un host maiuscolo legittimo —
+ *    `finito.IL` e `ESEMPIO.IT` hanno la stessa forma — e inventarne una ad hoc
+ *    riaprirebbe il buco delle maiuscole. Resta, ed è raro: richiede una parola
+ *    intera in maiuscolo subito dopo un punto senza spazio.
+ *  · («Bit.Ly», il dominio in Iniziali Maiuscole, resta un falso negativo.)
  */
+const CON_SCHEMA = /(?:https?:\/\/|www\.)[^\s<>"'()[\]«»]+/gi;
+
+const HOST_NUDO =
+  /(?<![@\w.-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)*[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*\.(?:[a-z]{2,24}|[A-Z]{2,24})(?![\w.-]*@)\b(?:\/[^\s<>"'()[\]«»]*)?/g;
+
+/**
+ * L'abbreviazione di prosa: prima etichetta di UNA lettera, e subito dopo la
+ * corrispondenza il punto fermo che l'abbreviazione si porta dietro.
+ *
+ * ⚠️ Le due condizioni servono tutte e due, e nessuna da sola basterebbe:
+ *  · solo il punto finale assolverebbe «esempio.com.» a fine frase;
+ *  · solo l'etichetta di una lettera assolverebbe `t.co` e `t.me`, che sono
+ *    accorciatori veri e vanno contati.
+ * Insieme lasciano fuori esattamente `p.es.`, `p.ej.`, `p.ex.` e i loro pari,
+ * senza nominare nessun suffisso e senza guardare le maiuscole.
+ */
+const paresAbbreviazione = (corrispondenza: string, carattereDopo: string | undefined): boolean =>
+  carattereDopo === "." && corrispondenza.indexOf(".") === 1;
+
 export const contaCollegamenti = (testo: string): number => {
   const normalizzato = testo.normalize("NFKC");
-  const trovati =
-    normalizzato.match(
-      /(https?:\/\/|www\.)[^\s]+|\b[a-z0-9-]+\.(com|net|org|io|it|eu|dev|shop|xyz|info|biz|top|link|click)\b/gi,
-    ) ?? [];
-  return trovati.length;
+
+  // Prima quelli con schema o `www.`: sono certi, e occupano un tratto di testo
+  // che l'host nudo non deve poi contare una seconda volta.
+  const tratti: Array<[number, number]> = [];
+  for (const trovato of normalizzato.matchAll(CON_SCHEMA)) {
+    tratti.push([trovato.index, trovato.index + trovato[0].length]);
+  }
+
+  let nudi = 0;
+  for (const trovato of normalizzato.matchAll(HOST_NUDO)) {
+    const dentroUnAltro = tratti.some(
+      ([da, a]) => trovato.index >= da && trovato.index < a,
+    );
+    if (dentroUnAltro) continue;
+    const dopo = normalizzato[trovato.index + trovato[0].length];
+    if (paresAbbreviazione(trovato[0], dopo)) continue;
+    nudi += 1;
+  }
+  return tratti.length + nudi;
 };
 
 /** I motivi per cui una richiesta non parte. Stringhe stabili: sono un contratto. */
@@ -162,7 +295,13 @@ export type MotivoRifiuto =
   | "gia-in-attesa"
   | "gia-accettata"
   | "rifiutata-di-recente"
-  | "limite-raggiunto";
+  | "limite-raggiunto"
+  /**
+   * ⚠️ Il database non ha potuto scrivere, e non si sa altro. NON è
+   * `gia-in-attesa`: quella frase afferma che esiste una richiesta aperta, e
+   * qui non lo sappiamo. Vedi `EsitoScrittura` in `contatti-store.ts`.
+   */
+  | "non-disponibile";
 
 export type Verdetto =
   | { ok: true }
@@ -253,7 +392,7 @@ export const valutaRelazione = (fatti: FattiContatto): Verdetto => {
  */
 export const statoHttpDelRifiuto = (
   motivo: MotivoRifiuto,
-): 400 | 403 | 409 | 429 => {
+): 400 | 403 | 409 | 429 | 503 => {
   switch (motivo) {
     case "motivo-non-valido":
     case "troppo-corto":
@@ -265,6 +404,11 @@ export const statoHttpDelRifiuto = (
       return 409;
     case "limite-raggiunto":
       return 429;
+    // ⚠️ 503 e non 409: un 409 dice «c'è già», cioè afferma l'esistenza di una
+    // richiesta che nessuno ha visto. Un servizio muto è muto, e chi riprova
+    // fra un minuto fa la cosa giusta.
+    case "non-disponibile":
+      return 503;
     default:
       return 403;
   }
@@ -296,6 +440,7 @@ export const MOTIVI_PUBBLICI = [
   "lungo",
   "collegamenti",
   "motivo",
+  "non-disponibile",
 ] as const;
 
 export type MotivoPubblico = (typeof MOTIVI_PUBBLICI)[number];
@@ -327,6 +472,11 @@ export const motivoPubblico = (motivo: MotivoRifiuto): MotivoPubblico => {
       return "lungo";
     case "troppi-collegamenti":
       return "collegamenti";
+    // ⚠️ Non collassa su nessun altro codice: «non ho potuto scrivere» è una
+    // cosa sua, e l'interfaccia la traduce con la frase generica invece di
+    // inventare uno stato che non c'è.
+    case "non-disponibile":
+      return "non-disponibile";
     default:
       return "motivo";
   }

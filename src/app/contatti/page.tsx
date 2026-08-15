@@ -38,6 +38,11 @@ import {
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { timeAgo } from "@/features/social/notifications";
+import {
+  SchedeContatti,
+  idPannello,
+  idScheda,
+} from "@/features/social/schede-contatti";
 import { ReportDialog } from "@/features/social/report-dialog";
 import { azioneAmmessa, type StatoContatto } from "@/lib/contatti";
 import {
@@ -111,31 +116,6 @@ export default function ContattiPage() {
 
   const elenco = scheda === "ricevute" ? ricevute : inviate;
 
-  const Scheda = ({
-    valore,
-    etichetta,
-    quante,
-  }: {
-    valore: "ricevute" | "inviate";
-    etichetta: string;
-    quante: number;
-  }) => (
-    <button
-      type="button"
-      data-testid={`tab-${valore}`}
-      data-attiva={scheda === valore ? "1" : "0"}
-      onClick={() => setScheda(valore)}
-      className={cn(
-        "h-11 rounded-full px-5 text-[14.5px] font-medium transition",
-        scheda === valore
-          ? "grad-magia text-white shadow-sm"
-          : "border bg-white text-slate-700 hover:border-primary/40",
-      )}
-    >
-      {etichetta} {quante > 0 && <span className="tabular-nums">({quante})</span>}
-    </button>
-  );
-
   return (
     <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-slate-50">
       <header className="sticky top-0 z-10 border-b bg-white/90 backdrop-blur">
@@ -197,19 +177,31 @@ export default function ContattiPage() {
           </div>
         ) : (
           <>
-            <div className="mb-4 flex flex-wrap gap-2">
-              <Scheda
-                valore="ricevute"
-                etichetta={t("contatti.tab.ricevute")}
-                quante={ricevute.filter((r) => r.stato === "in_attesa").length}
-              />
-              <Scheda
-                valore="inviate"
-                etichetta={t("contatti.tab.inviate")}
-                quante={inviate.filter((r) => r.stato === "in_attesa").length}
-              />
-            </div>
+            <SchedeContatti
+              attiva={scheda}
+              onCambia={setScheda}
+              conteggi={{
+                ricevute: ricevute.filter((r) => r.stato === "in_attesa").length,
+                inviate: inviate.filter((r) => r.stato === "in_attesa").length,
+              }}
+              etichette={{
+                ricevute: t("contatti.tab.ricevute"),
+                inviate: t("contatti.tab.inviate"),
+              }}
+            />
 
+            {/* ⚠️ Il pannello si fa nominare dalla scheda aperta e ne porta
+                l'identificativo: senza questo legame `aria-controls` punterebbe
+                a un elemento che non esiste, e la barra sarebbe una barra solo
+                per finta. `tabIndex` perché quando l'elenco è vuoto qui dentro
+                non c'è niente da mettere a fuoco. */}
+            <div
+              role="tabpanel"
+              id={idPannello(scheda)}
+              aria-labelledby={idScheda(scheda)}
+              tabIndex={0}
+              className="outline-none"
+            >
             {elenco.length === 0 ? (
               <div
                 data-testid="contatti-vuoto"
@@ -358,6 +350,7 @@ export default function ContattiPage() {
                 ))}
               </ul>
             )}
+            </div>
 
             <p className="mt-6 flex items-start gap-2 rounded-2xl border bg-white p-4 text-[13.5px] leading-snug text-slate-600">
               <Send className="mt-0.5 size-4 shrink-0 text-primary" />
