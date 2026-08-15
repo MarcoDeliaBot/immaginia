@@ -31,6 +31,17 @@ import {
   type PageContent,
 } from "@/lib/page-content";
 
+/**
+ * Il rifiuto quando qualcun altro ha pubblicato mentre il pannello era aperto.
+ *
+ * Senza questo controllo l'ultimo che preme «Pubblica» vince, e il lavoro
+ * dell'altro sparisce **in silenzio**: la riga vecchia resta nello storico, ma
+ * la pagina pubblica mostra solo l'ultima. Chi ha perso il proprio testo non
+ * riceve nessun segnale.
+ */
+export const REVISIONE_SUPERATA =
+  "qualcun altro ha pubblicato nel frattempo: ricarica la pagina e riprova";
+
 export interface PageContentVersion {
   id: string;
   page: EditablePage;
@@ -45,14 +56,36 @@ export type EsecutoreSql = (query: SQL) => Promise<unknown>;
 /** Come si dice al resto del mondo che il contenuto è cambiato. */
 export type Invalidatore = () => void;
 
+/**
+ * L'esito di un salvataggio. `conflitto` distingue «non si può salvare questo»
+ * da «non si può salvare **adesso**»: il primo è colpa del contenuto, il
+ * secondo si risolve ricaricando, e il pannello deve dire cose diverse.
+ */
+export type EsitoSalvataggio =
+  | { ok: true; revisione: string }
+  | { ok: false; error: string; conflitto?: boolean };
+
 export interface StorePagine {
   leggiPubblicato: (page: EditablePage) => Promise<PageContent | null>;
+  /** L'id dell'ultima versione pubblicata, o `null` se non ce n'è nessuna. */
+  revisione: (page: EditablePage) => Promise<string | null>;
   cronologia: (page: EditablePage, limit?: number) => Promise<PageContentVersion[]>;
   salva: (args: {
     page: EditablePage;
     content: unknown;
     authorId: string | null;
-  }) => Promise<{ ok: boolean; error?: string }>;
+    /**
+     * La revisione che il pannello aveva sotto gli occhi. Si salva solo se è
+     * ancora l'ultima. `null` = «non c'era niente di pubblicato»: se nel
+     * frattempo qualcosa è comparso, è comunque un conflitto.
+     *
+     * **Assente** (`undefined`) = nessun controllo, ultimo che scrive vince.
+     * È il comportamento storico, tenuto per chi salva da uno script; la rotta
+     * HTTP invece ne dichiara sempre una, quindi dal pannello non ci si passa
+     * mai per sbaglio.
+     */
+    revisioneAttesa?: string | null;
+  }) => Promise<EsitoSalvataggio>;
 }
 
 export const creaStorePagine = ({
@@ -67,12 +100,29 @@ export const creaStorePagine = ({
       const risultato = await esegui(sql`
         SELECT "content" FROM "page_content"
         WHERE "page" = ${page}
-        ORDER BY "createdAt" DESC
+        ORDER BY "createdAt" DESC, "id" DESC
         LIMIT 1
       `);
       return parsePageContent(rowsOf(risultato)[0]?.content, page);
     } catch {
       // tabella non migrata o database irraggiungibile: testi predefiniti
+      return null;
+    }
+  },
+
+  async revisione(page) {
+    try {
+      const risultato = await esegui(sql`
+        SELECT "id" FROM "page_content"
+        WHERE "page" = ${page}
+        ORDER BY "createdAt" DESC, "id" DESC
+        LIMIT 1
+      `);
+      const id = rowsOf(risultato)[0]?.id;
+      return id == null ? null : String(id);
+    } catch {
+      // Database muto: nessuna revisione da confrontare. Il salvataggio
+      // fallirà comunque, e fallirà **chiuso**.
       return null;
     }
   },
@@ -105,25 +155,52 @@ export const creaStorePagine = ({
     }
   },
 
-  async salva({ page, content, authorId }) {
+  async salva({ page, content, authorId, revisioneAttesa }) {
     // Ripulito **qui**, anche se il chiamante dice di averlo già fatto: è
     // l'ultima porta prima del database, e le porte si chiudono a chiave anche
     // quando c'è già un cancello. `page` non è solo la destinazione: decide
     // quali sezioni sopravvivono e se il tema ha senso su questa pagina.
     const clean = sanitizePageContent(content, page);
     if (!cSonoContenuti(clean)) return { ok: false, error: NIENTE_DA_SALVARE };
+    const id = crypto.randomUUID();
     try {
-      await esegui(sql`
-        INSERT INTO "page_content" ("id", "page", "content", "authorId")
-        VALUES (${crypto.randomUUID()}, ${page}, ${JSON.stringify(clean)},
-                ${authorId})
-      `);
+      if (revisioneAttesa === undefined) {
+        // Chi non dichiara nessuna revisione non sta chiedendo la protezione:
+        // si scrive e basta, come si è sempre fatto. **La rotta ne dichiara
+        // sempre una**, anche `null`, quindi tutto ciò che arriva dal
+        // pannello passa comunque dal controllo qui sotto.
+        await esegui(sql`
+          INSERT INTO "page_content" ("id", "page", "content", "authorId")
+          VALUES (${id}, ${page}, ${JSON.stringify(clean)}, ${authorId})
+        `);
+      } else {
+        // Controllo e inserimento in **una sola istruzione**: fra un SELECT e
+        // un INSERT separati ci sta comodo il salvataggio di qualcun altro, e
+        // la protezione sarebbe teatro. `IS NOT DISTINCT FROM` confronta anche
+        // il caso «non c'era niente», che con un `=` non funzionerebbe: in SQL
+        // NULL non è mai uguale a se stesso. Zero righe tornate = nel
+        // frattempo qualcuno ha pubblicato.
+        const risultato = await esegui(sql`
+          INSERT INTO "page_content" ("id", "page", "content", "authorId")
+          SELECT ${id}, ${page}, ${JSON.stringify(clean)}, ${authorId}
+          WHERE (
+            SELECT "id" FROM "page_content"
+            WHERE "page" = ${page}
+            ORDER BY "createdAt" DESC, "id" DESC
+            LIMIT 1
+          ) IS NOT DISTINCT FROM ${revisioneAttesa}
+          RETURNING "id"
+        `);
+        if (!rowsOf(risultato).length) {
+          return { ok: false, error: REVISIONE_SUPERATA, conflitto: true };
+        }
+      }
       // Senza questa riga il contenuto starebbe nel database e la pagina
       // mostrerebbe ancora quello di prima: chi ha premuto «Pubblica»
       // penserebbe che non ha funzionato. È il difetto della voce 90 un piano
       // più sotto.
       invalida();
-      return { ok: true };
+      return { ok: true, revisione: id };
     } catch {
       return { ok: false, error: "tabella page_content non ancora migrata" };
     }

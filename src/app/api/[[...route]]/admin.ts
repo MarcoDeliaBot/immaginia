@@ -42,6 +42,7 @@ import { describeRateLimitStore } from "@/lib/rate-limit-store";
 import { getAbuseQueue, recordAbuseReview } from "@/lib/server/abuse-queue";
 import {
   getPageContentHistory,
+  getPageContentRevision,
   getPublishedPageContent,
   savePageContent,
 } from "@/lib/server/page-content-store";
@@ -967,9 +968,10 @@ const app = new Hono<{ Variables: AdminVariables }>()
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const page = c.req.param("page");
     if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
-    const [content, history] = await Promise.all([
+    const [content, history, revisione] = await Promise.all([
       getPublishedPageContent(page),
       getPageContentHistory(page),
+      getPageContentRevision(page),
     ]);
     return c.json({
       ok: true,
@@ -991,6 +993,11 @@ const app = new Hono<{ Variables: AdminVariables }>()
       tema: paginaUsaTema(page),
       // `null` = la pagina usa i suoi testi predefiniti: il pannello lo dice.
       content,
+      // La versione che il pannello sta per modificare. Torna indietro con
+      // «Pubblica»: se nel frattempo ne è comparsa un'altra, il salvataggio
+      // viene rifiutato invece di seppellire il lavoro di chi ha pubblicato
+      // per primo.
+      revisione,
       history: history.map((version) => ({
         id: version.id,
         createdAt: version.createdAt,
@@ -1000,7 +1007,16 @@ const app = new Hono<{ Variables: AdminVariables }>()
   })
   .post(
     "/pages/:page",
-    zValidator("json", z.object({ content: z.unknown() })),
+    zValidator(
+      "json",
+      z.object({
+        content: z.unknown(),
+        // Assente = «quando ho aperto non c'era niente di pubblicato». È un
+        // valore, non un permesso di saltare il controllo: se intanto una
+        // versione è comparsa, resta un conflitto.
+        revision: z.string().nullable().optional(),
+      }),
+    ),
     async (c) => {
       if (!(await allowSuper(c))) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -1012,7 +1028,14 @@ const app = new Hono<{ Variables: AdminVariables }>()
         page,
         content: c.req.valid("json").content,
         authorId,
+        revisioneAttesa: c.req.valid("json").revision ?? null,
       });
+      // 409, non 503: qui il database ha risposto benissimo: è il contenuto
+      // che è vecchio. Dire «servizio non disponibile» manderebbe il pannello
+      // a suggerire «riprova», che è esattamente la cosa da non fare.
+      if (!result.ok && result.conflitto) {
+        return c.json({ ok: false, error: result.error, conflitto: true }, 409);
+      }
       if (!result.ok) return c.json({ ok: false, error: result.error }, 503);
       await logActivity(authorId ?? "admin", "page_content_publish", page);
       // Restituisce il contenuto ripulito: il pannello vede subito che cosa è
@@ -1022,6 +1045,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
         // Ripulito **per questa pagina**: la risposta mostra ciò che è stato
         // davvero conservato, riscritture scartate comprese.
         content: sanitizePageContent(c.req.valid("json").content, page),
+        // La nuova revisione: il pannello la tiene e può ripubblicare senza
+        // ricaricare.
+        revisione: result.revisione,
       });
     },
   );

@@ -1147,8 +1147,13 @@ test("sulle pagine esiste una sola rotta: il perimetro non si e' allargato", () 
   const rotte = [...codiceAdmin.matchAll(/"\/pages\/[^"]*"/g)].map((m) => m[0]);
   assert.deepEqual([...new Set(rotte)], ['"/pages/:page"']);
   const post = codiceAdmin.slice(codiceAdmin.indexOf(".post(", codiceAdmin.indexOf('.get("/pages/:page"')), );
-  assert.ok(post.slice(0, 300).includes("z.object({ content: z.unknown() })"));
+  const intestazione = post.slice(0, 700);
+  assert.ok(intestazione.includes("content: z.unknown()"));
+  // `revision` è entrata con la voce 44 ed è l'**unico** campo in più: serve a
+  // rifiutare un salvataggio scritto sopra una versione ormai vecchia. Il
+  // perimetro si allarga di un campo dichiarato, non di una porta aperta.
+  assert.ok(intestazione.includes("revision: z.string().nullable().optional()"));
   for (const campo of ["bozza", "versionId", "svuota"]) {
-    assert.equal(post.slice(0, 300).includes(campo), false, `fuori perimetro: ${campo}`);
+    assert.equal(intestazione.includes(campo), false, `fuori perimetro: ${campo}`);
   }
 });

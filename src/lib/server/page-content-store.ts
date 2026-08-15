@@ -42,6 +42,13 @@ export const getPublishedPageContent = cachedPublicRead(
   { tags: [TAG_CONTENUTO_PAGINE] },
 );
 
+/**
+ * L'id dell'ultima versione pubblicata. **Non** passa dalla cache: serve a
+ * decidere se un salvataggio è ancora buono, e una risposta vecchia di un
+ * minuto direbbe di sì quando ormai è no.
+ */
+export const getPageContentRevision = store.revisione;
+
 /** Le ultime versioni di una pagina. */
 export const getPageContentHistory = store.cronologia;
 
