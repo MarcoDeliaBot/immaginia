@@ -20,11 +20,13 @@ import {
 } from "../src/lib/conservazione-generata";
 
 const CHIAVE = "6c7f2f7a-5f5b-4a5e-9f1a-2b3c4d5e6f70";
+/** Il gettone opaco che il server firma: qui basta che sia una stringa. */
+const RICEVUTA = "cGF5bG9hZA.ZmlybWE";
 
 describe("che cosa esce dalla rotta, per ciascuno dei quattro esiti", () => {
   it("conservata: non esce NIENTE, perché l'indirizzo sta già in `tenuta`", () => {
     const esito: EsitoConservazione = { stato: "conservata", indirizzo: "/api/files/x.png" };
-    assert.equal(conservazionePubblica(esito, CHIAVE), undefined);
+    assert.equal(conservazionePubblica(esito, RICEVUTA), undefined);
     assert.equal(siPuoRiprovare(esito), false);
   });
 
@@ -33,28 +35,29 @@ describe("che cosa esce dalla rotta, per ciascuno dei quattro esiti", () => {
     // gratuito non ha mai comprato la conservazione: un pulsante «riprova»
     // davanti a lui prometterebbe una cosa che non succederà mai, e un cartello
     // rosso racconterebbe un guasto dove c'è solo un piano diverso.
-    const pubblica = conservazionePubblica({ stato: "non-prevista" }, CHIAVE);
+    const pubblica = conservazionePubblica({ stato: "non-prevista" }, RICEVUTA);
     assert.equal(pubblica?.stato, "non-prevista");
-    assert.equal(pubblica?.riprova, undefined);
+    assert.equal(pubblica?.ricevuta, undefined);
     assert.equal(pubblica?.motivo, undefined);
     assert.equal(siPuoRiprovare({ stato: "non-prevista" }), false);
   });
 
   it("non autorizzata: stessa regola, nessuna riprova", () => {
-    const pubblica = conservazionePubblica({ stato: "non-autorizzata" }, CHIAVE);
+    const pubblica = conservazionePubblica({ stato: "non-autorizzata" }, RICEVUTA);
     assert.equal(pubblica?.stato, "non-autorizzata");
-    assert.equal(pubblica?.riprova, undefined);
+    assert.equal(pubblica?.ricevuta, undefined);
     assert.equal(siPuoRiprovare({ stato: "non-autorizzata" }), false);
   });
 
   it("fallita: esce il motivo E la chiave con cui ripetere lo stesso salvataggio", () => {
     const esito: EsitoConservazione = { stato: "fallita", motivo: "spazio-pieno" };
-    const pubblica = conservazionePubblica(esito, CHIAVE);
+    const pubblica = conservazionePubblica(esito, RICEVUTA);
     assert.equal(pubblica?.stato, "fallita");
     assert.equal(pubblica?.motivo, "spazio-pieno");
-    // ⚠️ **La chiave è l'offerta.** Il browser non deve dedurre da uno stato se
-    // può riprovare: gli si dà la chiave, o non gliela si dà.
-    assert.equal(pubblica?.riprova, CHIAVE);
+    // ⚠️ **La ricevuta è l'offerta.** Il browser non deve dedurre da uno stato
+    // se può riprovare: gli si dà un gettone firmato, o non gliela si dà. E
+    // dalla ricevuta non può fabbricarne un'altra (15/8).
+    assert.equal(pubblica?.ricevuta, RICEVUTA);
     assert.equal(siPuoRiprovare(esito), true);
   });
 
@@ -65,7 +68,7 @@ describe("che cosa esce dalla rotta, per ciascuno dei quattro esiti", () => {
       { stato: "non-autorizzata" },
       { stato: "fallita", motivo: "imprevisto" },
     ];
-    const conRiprova = tutti.filter((e) => conservazionePubblica(e, CHIAVE)?.riprova);
+    const conRiprova = tutti.filter((e) => conservazionePubblica(e, RICEVUTA)?.ricevuta);
     assert.equal(conRiprova.length, 1);
     assert.equal(conRiprova[0].stato, "fallita");
   });

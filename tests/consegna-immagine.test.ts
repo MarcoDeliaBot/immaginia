@@ -82,6 +82,9 @@ const testimoni = (
     conta: async () => {
       conteggi += 1;
     },
+    // Voce 131 (15/8): la firma della ricevuta. Qui basta una costante — che
+    // cosa viene firmato lo prova il blocco dedicato in fondo al file.
+    firmaRicevuta: () => "RICEVUTA-FINTA",
   };
   return { dip, conservazioni, conteggi: () => conteggi };
 };
@@ -342,6 +345,7 @@ describe("il conteggio segue l'immagine ottenuta, non l'esito del controllo", ()
         conta: async () => {
           conteggi += 1;
         },
+        firmaRicevuta: () => "RICEVUTA-FINTA",
       },
     );
     assert.equal(esito.stato, "consegnata");
@@ -393,7 +397,7 @@ describe("l'immagine esce comunque, e si dice che cosa è successo al salvataggi
     }
   });
 
-  it("fallita: esce l'avviso con la chiave della riprova, e NON esce `tenuta`", async () => {
+  it("fallita: esce l'avviso con la RICEVUTA, e NON esce `tenuta`", async () => {
     const esito = await consegnaImmagine(
       {
         dati: await immagineVera(1216, 688),
@@ -406,15 +410,19 @@ describe("l'immagine esce comunque, e si dice che cosa è successo al salvataggi
     );
     const corpo = esito.corpo as {
       tenuta?: string;
-      conservazione?: { stato: string; motivo?: string; riprova?: string };
+      conservazione?: { stato: string; motivo?: string; ricevuta?: string; riprova?: string };
     };
     assert.equal("tenuta" in corpo, false);
     assert.equal(corpo.conservazione?.stato, "fallita");
     assert.equal(corpo.conservazione?.motivo, "spazio-non-risponde");
-    assert.equal(corpo.conservazione?.riprova, CHIAVE);
+    // ⚠️ Una RICEVUTA firmata, e NON piu' la chiave in chiaro (15/8): quella
+    // chiave era l'autorizzazione, e bastava averne una della forma giusta.
+    assert.equal(corpo.conservazione?.ricevuta, "RICEVUTA-FINTA");
+    assert.equal(corpo.conservazione?.riprova, undefined);
+    assert.equal(JSON.stringify(corpo.conservazione).includes(CHIAVE), false);
   });
 
-  it("⚠️ non prevista: si dice, ma senza chiave — nessun falso errore", async () => {
+  it("⚠️ non prevista: si dice, ma senza ricevuta — nessun falso errore", async () => {
     // Chi usa il piano gratuito non deve trovarsi un pulsante «riprova» che
     // promette una cosa che non succederà mai.
     const esito = await consegnaImmagine(
@@ -428,10 +436,10 @@ describe("l'immagine esce comunque, e si dice che cosa è successo al salvataggi
       testimoni({ stato: "non-prevista" }).dip,
     );
     const corpo = esito.corpo as {
-      conservazione?: { stato: string; riprova?: string };
+      conservazione?: { stato: string; ricevuta?: string };
     };
     assert.equal(corpo.conservazione?.stato, "non-prevista");
-    assert.equal(corpo.conservazione?.riprova, undefined);
+    assert.equal(corpo.conservazione?.ricevuta, undefined);
   });
 
   it("conservata: nessun avviso, solo l'indirizzo", async () => {
@@ -448,5 +456,86 @@ describe("l'immagine esce comunque, e si dice che cosa è successo al salvataggi
     const corpo = esito.corpo as { tenuta?: string; conservazione?: unknown };
     assert.equal(corpo.tenuta, "/api/files/k.png");
     assert.equal("conservazione" in corpo, false);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 131, GIRO CORRETTIVO — LA RICEVUTA SI EMETTE SOLO QUANDO SERVE.
+//
+// La riprova non e' piu' offerta con una chiave in chiaro: e' offerta con una
+// RICEVUTA FIRMATA, e solo nel caso in cui riprovare abbia senso. Le altre tre
+// uscite non devono produrne nessuna — una ricevuta emessa per una
+// conservazione RIUSCITA sarebbe un permesso di scrittura regalato senza motivo.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("la ricevuta della riprova: quando si emette, e quando no", () => {
+  const conFirma = (esito: EsitoConservazione, ricevuta: string | null = "RICEVUTA-FINTA") => {
+    const firme: Array<{ chiave: string; contentType: string; misura: Misura }> = [];
+    const dip: DipendenzeConsegna = {
+      misura: misuraImmagine,
+      conserva: async () => esito,
+      conta: async () => {},
+      firmaRicevuta: (info) => {
+        firme.push({ chiave: info.chiave, contentType: info.contentType, misura: info.misura });
+        return ricevuta;
+      },
+    };
+    return { dip, firme };
+  };
+
+  const consegna = async (dip: DipendenzeConsegna) =>
+    consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      dip,
+    );
+
+  it("⚠️ «fallita»: la ricevuta esce, e la chiave in chiaro NON esce piu'", async () => {
+    const { dip, firme } = conFirma({ stato: "fallita", motivo: "spazio-pieno" });
+    const esito = await consegna(dip);
+    const corpo = esito.corpo as {
+      conservazione?: { stato: string; ricevuta?: string; riprova?: string; chiave?: string };
+    };
+    assert.equal(corpo.conservazione?.stato, "fallita");
+    assert.equal(corpo.conservazione?.ricevuta, "RICEVUTA-FINTA");
+    assert.equal(corpo.conservazione?.riprova, undefined, "niente chiave in chiaro");
+    assert.equal(corpo.conservazione?.chiave, undefined, "niente chiave in chiaro");
+    assert.equal(firme.length, 1);
+    assert.equal(firme[0].chiave, CHIAVE);
+    assert.equal(firme[0].contentType, "image/png", "si firma il tipo VERO dei byte");
+    assert.deepEqual(firme[0].misura, { width: 1216, height: 688 });
+  });
+
+  for (const esito of [
+    { stato: "conservata", indirizzo: "/api/files/k.png" },
+    { stato: "non-prevista" },
+    { stato: "non-autorizzata" },
+  ] as EsitoConservazione[]) {
+    it(`⚠️ «${esito.stato}»: nessuna ricevuta, e non si firma nemmeno`, async () => {
+      const { dip, firme } = conFirma(esito);
+      const risposta = await consegna(dip);
+      const corpo = risposta.corpo as { conservazione?: { ricevuta?: string } };
+      assert.equal(corpo.conservazione?.ricevuta, undefined, esito.stato);
+      assert.equal(firme.length, 0, "firmare qui sarebbe regalare un permesso di scrittura");
+    });
+  }
+
+  it("⚠️ firma non disponibile: l'immagine esce lo stesso, senza riprova", async () => {
+    // Il segreto manca. La generazione e' gia' stata pagata: non si ritira
+    // l'immagine, e non si offre una riprova che nessuno saprebbe verificare.
+    const { dip } = conFirma({ stato: "fallita", motivo: "imprevisto" }, null);
+    const esito = await consegna(dip);
+    assert.equal(esito.stato, "consegnata");
+    const corpo = esito.corpo as {
+      data: string;
+      conservazione?: { stato: string; motivo?: string; ricevuta?: string };
+    };
+    assert.ok(corpo.data.startsWith("data:image/png;base64,"), "l'immagine c'e'");
+    assert.equal(corpo.conservazione?.stato, "fallita", "e si dice che non e' stata messa via");
+    assert.equal(corpo.conservazione?.ricevuta, undefined, "ma senza riprova offerta");
   });
 });

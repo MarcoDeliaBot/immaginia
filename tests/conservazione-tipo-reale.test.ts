@@ -163,7 +163,7 @@ describe("la consegna e la riprova dichiarano lo stesso tipo", () => {
         chiesta: ORIZZONTALE,
         chiaveConservazione: CHIAVE,
       },
-      { misura: misuraImmagine, conserva: consegna.conserva, conta: async () => {} },
+      { misura: misuraImmagine, conserva: consegna.conserva, conta: async () => {}, firmaRicevuta: () => null },
     );
     assert.equal(esito.stato, "consegnata");
 
@@ -190,7 +190,7 @@ describe("la consegna e la riprova dichiarano lo stesso tipo", () => {
         chiesta: ORIZZONTALE,
         chiaveConservazione: CHIAVE,
       },
-      { misura: misuraImmagine, conserva, conta: async () => {} },
+      { misura: misuraImmagine, conserva, conta: async () => {}, firmaRicevuta: () => null },
     );
     if (esito.stato !== "consegnata") throw new Error("attesa una consegna");
     assert.ok(

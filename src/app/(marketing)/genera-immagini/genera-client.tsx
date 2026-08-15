@@ -110,8 +110,10 @@ import { cn } from "@/lib/utils";
  */
 type StatoTenuta =
   | { fase: "muta" }
-  | { fase: "da-riprovare"; chiave: string }
-  | { fase: "in-corso"; chiave: string }
+  // ⚠️ Una RICEVUTA firmata, non la chiave in chiaro (15/8): il browser la
+  // rimanda e basta: non sa che cosa contiene e non può fabbricarne un'altra.
+  | { fase: "da-riprovare"; ricevuta: string }
+  | { fase: "in-corso"; ricevuta: string }
   | { fase: "recuperata" };
 
 interface Generated {
@@ -378,9 +380,10 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   // ── RIPROVA IL SALVATAGGIO, E BASTA (voce 131, 13/8) ──────────────────────
   //
   // ⚠️ Non rigenera niente: rimanda al server **la stessa immagine** che il
-  // server ci ha appena consegnato, con **la stessa chiave**. Da quella chiave
-  // discende il nome del file, quindi due riprove non producono due immagini,
-  // non consumano una seconda operazione e non aggiungono una seconda riga.
+  // server ci ha appena consegnato, insieme alla **ricevuta firmata** che il
+  // server aveva emesso per lei. La chiave del file sta dentro la ricevuta e da
+  // qui non si vede: due riprove non producono due immagini, non consumano una
+  // seconda operazione e non aggiungono una seconda riga.
   //
   // ⚠️ IL CONTATORE DEI TENTATIVI SERVE ALLE RISPOSTE TARDIVE. Una riprova può
   // metterci trenta secondi: se nel frattempo ne parte un'altra sulla stessa
@@ -401,7 +404,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       if (image.tenuta.fase !== "da-riprovare") return;
       if (inVolo.current.has(image.id)) return;
       inVolo.current.add(image.id);
-      const chiave = image.tenuta.chiave;
+      const ricevuta = image.tenuta.ricevuta;
       const numero = (tentativi.current.get(image.id) ?? 0) + 1;
       tentativi.current.set(image.id, numero);
       const attuale = () => tentativi.current.get(image.id) === numero;
@@ -410,12 +413,12 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           current.map((x) => (x.id === image.id ? { ...x, tenuta: fase } : x)),
         );
 
-      aggiorna({ fase: "in-corso", chiave });
+      aggiorna({ fase: "in-corso", ricevuta });
       try {
         const response = await fetch("/api/ai/immagini/riprova", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chiave, data: image.url, prompt: image.prompt }),
+          body: JSON.stringify({ ricevuta, data: image.url, prompt: image.prompt }),
         });
         const body = (await response.json().catch(() => ({}))) as { ok?: boolean };
         if (!attuale()) return;
@@ -430,10 +433,10 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         // Non è riuscita neanche stavolta: si torna a offrire la riprova. Una
         // riprova che sparisce dopo il primo no lascia la persona senza niente
         // da fare proprio nel momento in cui le serve.
-        aggiorna({ fase: "da-riprovare", chiave });
+        aggiorna({ fase: "da-riprovare", ricevuta });
       } catch {
         if (!attuale()) return;
-        aggiorna({ fase: "da-riprovare", chiave });
+        aggiorna({ fase: "da-riprovare", ricevuta });
       } finally {
         // Anche se la risposta era tardiva: il volo di QUESTO tentativo è
         // finito, e un insieme che non si svuota bloccherebbe ogni riprova
@@ -478,7 +481,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         conservazione?: {
           stato?: string;
           motivo?: string;
-          riprova?: string;
+          ricevuta?: string;
         };
       };
       if (!body.data) {
@@ -519,12 +522,14 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         setError(`Non riuscita: ${spiegaProporzioneSbagliata(chiesta, misura)}`);
         return;
       }
-      // ⚠️ LA RIPROVA SI OFFRE **SOLO** SE IL SERVER MANDA LA CHIAVE (voce 131).
-      // La sua presenza è l'offerta: senza chiave non c'è niente da ripetere, e
-      // dedurla da uno stato vorrebbe dire poterla dedurre male — per esempio
+      // ⚠️ LA RIPROVA SI OFFRE **SOLO** SE IL SERVER MANDA LA RICEVUTA (131).
+      // La sua presenza è l'offerta: senza ricevuta non c'è niente da ripetere,
+      // e dedurla da uno stato vorrebbe dire poterla dedurre male — per esempio
       // mostrando un cartello di guasto a chi usa il piano gratuito, che la
-      // conservazione non l'ha mai comprata.
-      const riprova = body.conservazione?.riprova;
+      // conservazione non l'ha mai comprata. E manca anche quando il server non
+      // ha potuto firmarla: allora si dice che non è stata messa via, e non si
+      // offre una riprova che nessuno saprebbe verificare.
+      const ricevuta = body.conservazione?.ricevuta;
       setImages((current) => [
         {
           id: `${current.length}-${prompt.slice(0, 12)}`,
@@ -533,7 +538,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           ratio,
           width: misura.width,
           height: misura.height,
-          tenuta: riprova ? { fase: "da-riprovare", chiave: riprova } : { fase: "muta" },
+          tenuta: ricevuta ? { fase: "da-riprovare", ricevuta } : { fase: "muta" },
         },
         ...current,
       ]);

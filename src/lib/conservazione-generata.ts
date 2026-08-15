@@ -73,11 +73,19 @@ export interface ConservazionePubblica {
   readonly stato: "non-prevista" | "non-autorizzata" | "fallita";
   readonly motivo?: MotivoConservazione;
   /**
-   * La chiave con cui ripetere **solo il salvataggio**. C'è **soltanto** quando
-   * riprovare ha senso: la sua presenza È l'offerta della riprova, così il
-   * browser non deve dedurla da uno stato — e non può dedurla male.
+   * La RICEVUTA FIRMATA con cui ripetere **solo il salvataggio** (15/8).
+   *
+   * ⚠️ Prima qui c'era la chiave in chiaro, e bastava averne una qualunque
+   * della forma giusta per farsi scrivere un file: la rotta controllava la
+   * FORMA di quella stringa, non la sua provenienza. Adesso è un gettone opaco
+   * firmato dal server, che lega persona, chiave, byte, tipo, misure, prompt e
+   * scadenza; il browser lo rimanda e basta, senza poterne fabbricare uno.
+   *
+   * C'è **soltanto** quando riprovare ha senso, e solo se si è potuta firmare:
+   * la sua presenza È l'offerta della riprova, così il browser non deve
+   * dedurla da uno stato — e non può dedurla male.
    */
-  readonly riprova?: string;
+  readonly ricevuta?: string;
 }
 
 /** Riprovare ha senso solo se c'è stato un guasto: negli altri casi non c'è niente da ripetere. */
@@ -91,11 +99,15 @@ export const siPuoRiprovare = (esito: EsitoConservazione): boolean =>
  */
 export const conservazionePubblica = (
   esito: EsitoConservazione,
-  chiave: string,
+  ricevuta: string | null,
 ): ConservazionePubblica | undefined => {
   if (esito.stato === "conservata") return undefined;
   if (esito.stato === "fallita") {
-    return { stato: "fallita", motivo: esito.motivo, riprova: chiave };
+    // ⚠️ `ricevuta` può mancare: succede quando la firma non è disponibile
+    // (nessun `AUTH_SECRET`). Allora si dice comunque che non è stata messa
+    // via, ma non si offre una riprova che nessuno saprebbe verificare — mai
+    // una riprova insicura pur di averne una.
+    return { stato: "fallita", motivo: esito.motivo, ...(ricevuta ? { ricevuta } : {}) };
   }
   return { stato: esito.stato };
 };

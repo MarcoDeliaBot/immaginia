@@ -84,6 +84,25 @@ export interface DipendenzeConsegna {
     readonly chiave: string;
   }) => Promise<EsitoConservazione>;
   readonly conta: () => Promise<void>;
+  /**
+   * Firma la RICEVUTA con cui ripetere solo il salvataggio (15/8).
+   *
+   * ⚠️ Torna `null` quando non si puo' firmare — tipicamente perche' manca
+   * `AUTH_SECRET`. In quel caso l'immagine esce lo stesso e si dice che non e'
+   * stata messa via, ma non si offre nessuna riprova: una riprova che il
+   * server non saprebbe verificare sarebbe una porta aperta, non un servizio.
+   *
+   * ⚠️ E' obbligatoria nel tipo, non facoltativa con un valore predefinito: un
+   * predefinito vorrebbe dire che dimenticarla spegne la riprova in silenzio,
+   * e nessuna prova se ne accorgerebbe.
+   */
+  readonly firmaRicevuta: (info: {
+    readonly dati: Buffer;
+    readonly contentType: string;
+    readonly prompt: string;
+    readonly misura: Misura;
+    readonly chiave: string;
+  }) => string | null;
 }
 
 export type EsitoConsegna =
@@ -120,7 +139,7 @@ export type EsitoConsegna =
 
 export const consegnaImmagine = async (
   { dati, contentType, prompt, chiesta, chiaveConservazione }: RichiestaConsegna,
-  { misura, conserva, conta }: DipendenzeConsegna,
+  { misura, conserva, conta, firmaRicevuta }: DipendenzeConsegna,
 ): Promise<EsitoConsegna> => {
   // ⚠️ PRIMA DI OGNI USCITA. Essere qui vuol dire che il fornitore ha prodotto
   // un'immagine, e da quel momento il costo è nostro: il conteggio non dipende
@@ -193,7 +212,14 @@ export const consegnaImmagine = async (
   // gli stessi in tutti e quattro gli esiti. Una generazione riuscita non si
   // ritira perché il salvataggio non è riuscito — chi ha appena generato riceve
   // il suo file, e semmai gli si dice anche che non è stato messo via.
-  const conservazione = conservazionePubblica(tenuta, chiaveConservazione);
+  // ⚠️ SI FIRMA SOLO QUANDO SI RIPROVA, e non e' un'ottimizzazione: una
+  // ricevuta emessa per una conservazione RIUSCITA sarebbe un permesso di
+  // scrittura regalato a chi non ne ha bisogno, valido quindici minuti.
+  const ricevuta =
+    tenuta.stato === "fallita"
+      ? firmaRicevuta({ dati, contentType: tipoVero, prompt, misura: vera, chiave: chiaveConservazione })
+      : null;
+  const conservazione = conservazionePubblica(tenuta, ricevuta);
   return {
     stato: "consegnata",
     codice: 200,

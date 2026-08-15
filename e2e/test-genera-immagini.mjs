@@ -633,7 +633,11 @@ try {
 //   · il doppio clic non ne manda due;
 //   · «non previsto» e «non autorizzato» non producono nessun falso allarme.
 const rip = await context.newPage();
-const CHIAVE_TENUTA = "6c7f2f7a-5f5b-4a5e-9f1a-2b3c4d5e6f70";
+// ⚠️ Un gettone OPACO: dal 15/8 il browser non vede piu' una chiave, vede una
+// ricevuta firmata dal server. Qui e' una costante finta — che cosa contenga e
+// come si verifichi lo provano `tests/ricevuta-conservazione.test.ts` e
+// `tests/riprova-tenuta-rotta.test.ts`, dove la rotta gira davvero.
+const RICEVUTA_TENUTA = "cGF5bG9hZC1maW50bw.ZmlybWEtZmludGE";
 let generazioni = 0;
 let riprove = 0;
 let corpiRiprova = [];
@@ -641,7 +645,7 @@ let letturaElenco = 0;
 let conservazione = {
   stato: "fallita",
   motivo: "spazio-non-risponde",
-  riprova: CHIAVE_TENUTA,
+  ricevuta: RICEVUTA_TENUTA,
 };
 let modoRiprova = "ok";
 
@@ -748,8 +752,14 @@ try {
     `e ZERO alla generazione: nessuna seconda immagine, nessun secondo addebito (${generazioni} contro ${generazioniPrima})`,
   );
   check(
-    corpiRiprova[0]?.chiave === CHIAVE_TENUTA,
-    `riprova la STESSA conservazione, con la chiave del primo tentativo (${corpiRiprova[0]?.chiave})`,
+    corpiRiprova[0]?.ricevuta === RICEVUTA_TENUTA,
+    `riprova la STESSA conservazione, con la ricevuta del primo tentativo (${corpiRiprova[0]?.ricevuta})`,
+  );
+  // ⚠️ E NON manda piu' una chiave: se continuasse a mandarla, il server
+  // potrebbe tornare ad accettarla senza che nessuno se ne accorga.
+  check(
+    corpiRiprova[0]?.chiave === undefined,
+    `nel corpo non c'e' nessuna chiave in chiaro (${JSON.stringify(Object.keys(corpiRiprova[0] || {}))})`,
   );
   check(
     corpiRiprova[0]?.data === IMG_LARGA,
@@ -845,7 +855,7 @@ try {
   await rip.locator('[data-testid="genera-tenuta-riprova"]').first().click();
   check(await attendi(() => riprove === 2), `si può riprovare ancora (${riprove} tentativi)`);
   check(
-    corpiRiprova.length === 2 && corpiRiprova[0].chiave === corpiRiprova[1].chiave,
+    corpiRiprova.length === 2 && corpiRiprova[0].ricevuta === corpiRiprova[1].ricevuta,
     "e la seconda riprova ripete la STESSA conservazione, non ne apre un'altra",
   );
   check(
@@ -897,12 +907,46 @@ try {
     "«non autorizzato»: nessun avviso e nessuna riprova offerta",
   );
 
+  // (g-bis) ⚠️ FALLITA **SENZA RICEVUTA**: il controllo negativo della
+  // contraffazione, visto dal lato che il browser puo' vedere.
+  // Succede quando il server non ha potuto firmare (nessun `AUTH_SECRET`).
+  // Deve restare vero, insieme, che:
+  //   · l'immagine c'e' e si scarica — una generazione pagata non si ritira;
+  //   · si dice che non e' stata messa via;
+  //   · NON si offre nessuna riprova, perche' una riprova senza ricevuta
+  //     sarebbe una richiesta che il server rifiuterebbe comunque, e un
+  //     pulsante che non puo' funzionare e' peggio di nessun pulsante.
+  const riprovePrimaDelSenzaRicevuta = riprove;
+  conservazione = { stato: "fallita", motivo: "imprevisto" };
+  await rip.click('[data-testid="genera-send"]');
+  await rip.waitForFunction(
+    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 6,
+    { timeout: 20_000 },
+  );
+  const ultima = () => rip.locator('[data-testid="genera-result-item"]').first();
+  check(
+    (await ultima().locator("img").count()) === 1,
+    "fallita senza ricevuta: l'immagine resta in pagina",
+  );
+  check(
+    (await ultima().locator("a[download]").count()) === 1,
+    "e si puo' ancora scaricare",
+  );
+  check(
+    (await ultima().locator('[data-testid="genera-tenuta-riprova"]').count()) === 0,
+    "ma NESSUN pulsante di riprova: senza ricevuta non c'e' niente da mandare",
+  );
+  check(
+    riprove === riprovePrimaDelSenzaRicevuta,
+    `e nessuna richiesta parte da sola (${riprove} contro ${riprovePrimaDelSenzaRicevuta})`,
+  );
+
   // (h) NESSUN CAMPO: un server più vecchio, che non manda `conservazione`.
   // Deve comportarsi come «non c'è niente da dire», non come un guasto.
   conservazione = null;
   await rip.click('[data-testid="genera-send"]');
   await rip.waitForFunction(
-    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 6,
+    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 7,
     { timeout: 20_000 },
   );
   check(

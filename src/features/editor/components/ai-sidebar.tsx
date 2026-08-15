@@ -293,7 +293,8 @@ export const AiSidebar = ({
   // quello che non è riuscito è solo il metterla via.
   const [tenuta, setTenuta] = useState<{
     fase: "da-riprovare" | "in-corso" | "recuperata";
-    chiave: string;
+    /** Il gettone firmato dal server (15/8): opaco, si rimanda e basta. */
+    ricevuta: string;
     data: string;
     prompt: string;
   } | null>(null);
@@ -320,7 +321,7 @@ export const AiSidebar = ({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          chiave: tenuta.chiave,
+          ricevuta: tenuta.ricevuta,
           data: tenuta.data,
           prompt: tenuta.prompt,
         }),
@@ -368,17 +369,18 @@ export const AiSidebar = ({
         const res = (await generate.mutateAsync({ prompt: imgPrompt })) as any;
         // Risposta arrivata ma vuota: è un fallimento, e porta con sé il motivo.
         if (!res?.data) throw new Error(res?.error ? String(res.error) : "");
-        // ⚠️ LA CHIAVE C'È **SOLO** QUANDO RIPROVARE HA SENSO (voce 131): piano
-        // che non conserva e sessione assente non producono nessun cartello.
-        // Sta qui dentro, e non dopo `corsaConImmagine`: è l'unico punto in cui
-        // la risposta del server è ancora in mano a qualcuno — `lavora`
-        // restituisce i byte, non il resto del corpo.
-        const chiaveTenuta = res?.conservazione?.riprova;
+        // ⚠️ LA RICEVUTA C'È **SOLO** QUANDO RIPROVARE HA SENSO (voce 131):
+        // piano che non conserva, sessione assente e firma non disponibile non
+        // producono nessun cartello. Sta qui dentro, e non dopo
+        // `corsaConImmagine`: è l'unico punto in cui la risposta del server è
+        // ancora in mano a qualcuno — `lavora` restituisce i byte, non il
+        // resto del corpo.
+        const ricevutaTenuta = res?.conservazione?.ricevuta;
         setTenuta(
-          chiaveTenuta
+          ricevutaTenuta
             ? {
                 fase: "da-riprovare",
-                chiave: String(chiaveTenuta),
+                ricevuta: String(ricevutaTenuta),
                 data: res.data as string,
                 prompt: imgPrompt,
               }

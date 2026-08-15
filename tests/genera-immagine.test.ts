@@ -77,6 +77,7 @@ const banco = (opzioni: {
         chiamate.conserva += 1;
         return { stato: "conservata", indirizzo: "/api/files/x.png" };
       }),
+    firmaRicevuta: () => "RICEVUTA-FINTA",
     conta:
       opzioni.conta ??
       (async () => {
@@ -184,6 +185,7 @@ describe("ottenuti i byte, NIENTE può far partire una seconda generazione", () 
         misura: misuraImmagine,
         conserva: async () => ({ stato: "non-prevista" as const }),
         conta: async () => {},
+        firmaRicevuta: () => "RICEVUTA-FINTA",
       },
     );
     assert.equal(esito.stato, "non-misurabile");

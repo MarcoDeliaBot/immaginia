@@ -128,6 +128,7 @@ const bancoConsegna = (vera: { width: number; height: number }) => {
     conta: async () => {
       chiamate.conta += 1;
     },
+    firmaRicevuta: () => "RICEVUTA-FINTA",
   };
   return { dipendenze, chiamate };
 };
