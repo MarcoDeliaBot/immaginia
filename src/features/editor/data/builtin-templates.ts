@@ -35,6 +35,16 @@ import saldiBlocco from "./templates/saldi-blocco.json";
 import festivalArco from "./templates/festival-arco.json";
 import citazioneOnda from "./templates/citazione-onda.json";
 import menuRilievo from "./templates/menu-rilievo.json";
+// ── I TRE HERO (voce 15, 16/8) ──────────────────────────────────────────────
+// Le dimensioni 1920x1080 sono la hero di una pagina web, e il catalogo le
+// classifica da solo (categorySlugOf deriva la categoria dalle misure).
+// Costruiti con livelli veri — testo, rettangoli, nessuna immagine piatta —
+// e verificati rendendoli nell'editor vero: le miniature non sono disegnate,
+// sono ritagli del render vero (il criterio della voce: mai coordinate che
+// nessuno ha visto rendere).
+import heroLancio from "./templates/hero-lancio.json";
+import heroConferenza from "./templates/hero-conferenza.json";
+import heroStudio from "./templates/hero-studio.json";
 
 export type BuiltinTemplate = {
   id: string;
@@ -174,5 +184,32 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     height: 1350,
     isPro: false,
     thumbnailUrl: "/templates/menu-rilievo.png",
+  },
+  {
+    id: "builtin-hero-lancio",
+    name: "Hero lancio prodotto — web",
+    json: asJson(heroLancio),
+    width: 1920,
+    height: 1080,
+    isPro: false,
+    thumbnailUrl: "/templates/hero-lancio.png",
+  },
+  {
+    id: "builtin-hero-conferenza",
+    name: "Hero conferenza — web",
+    json: asJson(heroConferenza),
+    width: 1920,
+    height: 1080,
+    isPro: false,
+    thumbnailUrl: "/templates/hero-conferenza.png",
+  },
+  {
+    id: "builtin-hero-studio",
+    name: "Hero studio minimal — web",
+    json: asJson(heroStudio),
+    width: 1920,
+    height: 1080,
+    isPro: false,
+    thumbnailUrl: "/templates/hero-studio.png",
   },
 ];
