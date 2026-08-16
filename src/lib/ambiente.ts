@@ -92,6 +92,37 @@ export const AMBIENTE: VoceAmbiente[] = [
     schema: url,
   },
 
+  // ── LA RICEVUTA DI DEPLOY (voce 137, 16/8) ─────────────────────────────
+  // Non si scrivono a mano e non hanno senso fuori da un build Vercel:
+  // `next.config.mjs` le assegna durante la costruzione copiandole da
+  // VERCEL_GIT_COMMIT_SHA e VERCEL_ENV. Vuote, la ricevuta non esiste — che
+  // è il ripiego voluto: una build non distribuita non può dichiararsi
+  // online. Lo schema è permissivo proprio perché il vuoto è legittimo.
+  {
+    nome: "DEPLOY_COMMIT",
+    classe: "funzione",
+    area: "build",
+    senza: "la ricevuta di deploy non esiste: pannello Admin e footer non possono dire quale versione è online",
+    letta: "src/lib/server/deploy-receipt.ts; la assegna next.config.mjs durante il build da VERCEL_GIT_COMMIT_SHA",
+    schema: z.string(),
+  },
+  {
+    nome: "DEPLOY_ENV",
+    classe: "funzione",
+    area: "build",
+    senza: "la ricevuta di deploy non esiste: una build di anteprima o locale non è quella distribuita, e non deve spacciarsi per tale",
+    letta: "src/lib/server/deploy-receipt.ts; la assegna next.config.mjs durante il build da VERCEL_ENV",
+    schema: z.string(),
+  },
+  {
+    nome: "DEPLOY_BUILT_AT",
+    classe: "funzione",
+    area: "build",
+    senza: "la ricevuta non può dire quando è stata costruita la versione online",
+    letta: "src/lib/server/deploy-receipt.ts; la assegna next.config.mjs con l'istante dell'avvio del build",
+    schema: z.string(),
+  },
+
   // ── Accesso con Google e GitHub ─────────────────────────────────────────
   // ⚠️ I due `_SECRET` non compaiono in nessun `process.env.` nostro: li legge
   // NextAuth. Toglierli perché «nessuno li usa» spegnerebbe l'accesso.
