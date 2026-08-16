@@ -12,7 +12,7 @@
 | 143 | Claude Code | 16/8 | selettore browser per l'automazione — cantiere aperto, file non committati |
 | 138 | Claude Code | 16/8 | libreria creativa unificata — 🔵 in lavorazione nella graduatoria |
 | 107 · tranche 2 | ZCode | 16/8 | anteprima prompt nella barra AI editor — parte quando la 143 si libera (stessa area) |
-| 106 | ZCode | 16/8 | proporzioni native: percorso server che dà 1024×1024 — area generazione, provata su tutti i rapporti |
+| 106 · residuo | ZCode | 16/8 | LIBERATA la tranche principale: provati 3/5 preset nativi dal vivo, scoperto fal-ai 401. Restano: ritratto/cartolina quando la quota ZeroGPU torna (`scripts/prova-proporzioni-106.ts ritratto cartolina`) e la decisione di Marco sul primario |
 | 133 | ZCode | 16/8 | limiti dei piani in configurazione Admin versionata — area server/Admin, fonte unica |
 | 96 | ZCode | 16/8 | limiti veri sulla pagina di confronto — la bugia viva del limite giornaliero inesistente |
 
