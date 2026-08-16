@@ -300,6 +300,11 @@
   z-index: 30;
   display: flex;
   align-items: center;
+  /* VOCE 132, riparato il 17/8: con il selettore del tema la riga non entra
+     più in 320px, e prima di questa regola spingeva FUORI SCHERMO la testata
+     dell'area (che su telefono è l'unica che dice dove sei). La riga va a
+     capo: niente scorre in orizzontale, niente resta invisibile. */
+  flex-wrap: wrap;
   gap: var(--adm-gap-sm);
   padding: 12px 24px;
   border-bottom: 1px solid var(--adm-border);
@@ -767,6 +772,8 @@
 .adm-tema-gruppo {
   display: inline-flex;
   flex: none;
+  /* e non allarga il documento: se la riga è stretta, va sotto da sola */
+  min-width: 0;
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--adm-border);
