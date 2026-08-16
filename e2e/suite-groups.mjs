@@ -52,6 +52,11 @@ export const GRUPPI_SUITE = {
     "test:e2e:contrasto",
     "test:e2e:planner-calendar",
     "test:e2e:planner-mobile",
+    // La ricevuta di deploy (voce 137): tre pagine, sola lettura del footer.
+    // Sta qui per parentela con contrasto/a11y: guarda le stesse pagine
+    // pubbliche, e se un giorno diventasse rossa insieme a quelle si va a
+    // leggere prima il telaio condiviso.
+    "test:e2e:ricevuta",
   ],
 
   // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale

@@ -6,6 +6,7 @@ import {
 } from "node:crypto";
 
 import { readSettings, writeSettings } from "@/lib/server/app-settings";
+import { onlineReceipt, type OnlineReceipt } from "@/lib/server/deploy-receipt";
 
 const KEYS = {
   schedule: "publish.schedule.v1",
@@ -179,6 +180,25 @@ export const publishReadyReason = (
   return null;
 };
 
+/**
+ * «Versione in preparazione» (voce 137): esiste soltanto quando lo sappiamo
+ * per certo, cioè quando la ricevuta online c'è E il Linux risponde dal ramo
+ * main. Confronta il main Linux con il commit DISTRIBUITO — non con quello
+ * segnalato PRONTO — perché la domanda è «c'è qualcosa che non è ancora
+ * online», a prescindere dal via libera. Negli altri casi torna `null`:
+ * «non lo so» non si può colorare né di sì né di no.
+ */
+export const publishPreparation = (
+  online: OnlineReceipt | null,
+  agent: PublishAgentState | null,
+  now = new Date(),
+): boolean | null => {
+  if (!online) return null;
+  if (!publishAgentIsFresh(agent, now)) return null;
+  if (agent?.branch !== "main") return null;
+  return agent.head !== online.commit;
+};
+
 const readValues = async (): Promise<Record<string, string>> => {
   const read = await readSettings(PUBLISH_SETTING_KEYS);
   if (read.stato !== "ok") throw new Error("Impostazioni di pubblicazione non disponibili");
@@ -192,6 +212,10 @@ export const loadPublishOverview = async (now = new Date()) => {
   const readyCommit = values[KEYS.ready] ?? "";
   const readyReason = publishReadyReason(readyCommit, agent, now);
   const command = parsePublishCommand(values[KEYS.command]);
+  // La ricevuta online non passa dal database: la porta la build stessa
+  // (voce 137). Se non c'è, i campi restano null e il pannello lo dice —
+  // senza mai sostituirvi il commit del checkout Linux.
+  const online = onlineReceipt();
   return {
     schedule,
     agent,
@@ -204,6 +228,8 @@ export const loadPublishOverview = async (now = new Date()) => {
     },
     command: command?.status === "pending" ? command : null,
     result: parsePublishResult(values[KEYS.result]),
+    online,
+    inPreparazione: publishPreparation(online, agent, now),
   };
 };
 

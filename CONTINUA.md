@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **14 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **16 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,65 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 16 agosto 2026 — la voce 137 entra nel codice: la ricevuta di deploy che non può mentire
+
+*(voce 137, richiesta di Marco del 14/8 — «versione online e data dell'ultimo
+aggiornamento»)*
+
+Il pannello Admin «Pubblicazione da Linux» mostrava il commit del checkout
+Linux, non quello distribuito: due numeri che coincidono soltanto quando tutto
+è pubblicato, e che nel frattempo raccontano il futuro come presente. La
+richiesta era una ricevuta **reale**: versione online, ultimo aggiornamento e
+versione in preparazione, nel pannello e nel footer.
+
+### Da dove vengono i numeri: la build li porta con sé
+`next.config.mjs` cotte nel bundle, al momento della costruzione, il commit
+(`VERCEL_GIT_COMMIT_SHA`) e l'istante del build. Chi serve la richiesta — il
+pannello Admin o il footer — legge `src/lib/server/deploy-receipt.ts`, che
+restituisce la ricevuta **della build che sta rispondendo**, non del checkout
+Linux e non del database: il commit locale non entra affatto nel campo
+«online». Un tentativo fallito non avanza la ricevuta **per costruzione** (un
+build che fallisce non produce deployment, e la riga nasce solo lì); un
+rollback riporta in vita la build vecchia e mostra la ricevuta vecchia, che è
+la verità di ciò che serve le richieste. Fuori da Vercel la ricevuta non
+esiste: sviluppo e staging mostrano «non disponibile» nel pannello e nessuna
+riga nel footer — una build non distribuita non può dichiararsi online.
+
+### Le tre righe nuove
+Nel pannello la griglia passa da quattro a sette card: **Versione online**
+(`v2026.08.16 · 1cd575c1`), **Ultimo aggiornamento** (data e ora italiane,
+fuso di Roma) e **In preparazione**, che esiste solo quando lo sappiamo per
+certo — ricevuta presente **e** Linux vivo dal ramo main — e confronta il main
+Linux col commit distribuito. Negli altri casi scrive «sconosciuto», perché
+«non lo so» non si può colorare né di sì né di no. Nel footer del sito una
+riga compatta sotto la tagline: «Immaginia v2026.08.16 · aggiornata il
+16/08/2026 alle 09:41».
+
+### Due confini dichiarati
+⚠️ **«Ultimo aggiornamento» è l'istante della costruzione**, non il momento
+esatto in cui Vercel promuove la build: fra i due passano di norma pochi
+minuti. È la fonte più onesta disponibile senza chiamare le API di Vercel con
+un token. ⚠️ **Il numero di versione non porta il contatore giornaliero**
+dell'esempio («v2026.08.14.1»): Vercel non espone al build un contatore dei
+deploy del giorno, e contarli da soli vorrebbe dire scrivere uno stato che un
+build fallito potrebbe avanzare — la cosa che la voce vieta. La data distingue
+i giorni, il commit e l'ora distinguono i deploy; il contatore, se un giorno
+servisse, va costruito con una registrazione a runtime dopo un deploy
+riuscito, e non si improvvisa.
+
+### Prove
+`tsc` pulito, eslint pulito. `tests/deploy-receipt.test.ts` **5/5**: la
+ricevuta esiste solo per un build di produzione Vercel, rifiuta commit che non
+siano quaranta cifre esadecimali, forma versione CalVer e ora di Roma (provata
+anche sull'ora solare di gennaio), e «in preparazione» resta `null` quando
+ricevuta o Linux mancano. `e2e/test-ricevuta-deploy.mjs` (gruppo `core`)
+prova l'assenza onesta: su tre pagine pubbliche il footer c'è con la sua
+tagline ma **nessuna riga di ricevuta**, perché il build di staging non ha
+identità di deploy. I casi di presenza non si possono riprodurre su questa
+macchina senza fingersi Vercel, e sono coperti dagli unitari con valori
+iniettati. Verifica finale su build di produzione con `NEXT_PUBLIC_E2E=true`,
+porta 3137, in un albero di lavoro isolato `137-ricevuta-main-1cd575`.
 
 ## 14 agosto 2026 — riconciliazione ROADMAP Windows/Linux e nuova voce 137
 
