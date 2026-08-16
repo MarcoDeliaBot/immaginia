@@ -25,6 +25,8 @@
 // (4) E non si lascia mai un file a meta': la riga si scrive **dopo** che
 //     l'oggetto e' nello spazio, e se la riga fallisce l'oggetto si ritira.
 // ─────────────────────────────────────────────────────────────────────────────
+import { createHash } from "node:crypto";
+
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
@@ -111,6 +113,101 @@ const distruggi = async (chiave: string): Promise<void> => {
  * Torna l'indirizzo con cui rileggerla, oppure `null` — che NON e' un errore:
  * vuol dire «questa persona non ha il Pro», che e' il caso normale oggi.
  */
+/**
+ * VOCE 131 — l'esito della conservazione, DISTINTO: «non previsto» (piano
+ * gratis, nessuna conservazione prevista), «spazio» (previsto anche lui:
+ * il tetto e' finito) e «errore» vero. Fino al 17/8 qualunque esito
+ * tornava `null`, e la persona non sapeva che il Pro non stava mantenendo
+ * la promessa «le ritrovi qui anche domani».
+ */
+export type EsitoTenuta =
+  | { stato: "conservata"; url: string }
+  | { stato: "non-previsto" }
+  | { stato: "spazio" }
+  | { stato: "errore"; motivo: string };
+
+/**
+ * VOCE 131 — la riprova e' idempotente PER CONTENUTO: con
+ * `deterministica` la chiave deriva dai byte, quindi riprovare dieci volte
+ * non crea dieci copie (lo storage «salta» gli oggetti gia' confermati e
+ * la riga va in conflitto e si riusa). La generazione normale continua a
+ * usare un UUID: ogni immagine generata resta una immagine.
+ */
+export const ridDeterministico = (dati: Buffer | Uint8Array): string =>
+  createHash("sha256").update(Buffer.from(dati)).digest("hex").slice(0, 32);
+
+/** Come `salvaImmagineGenerata`, ma dice COM'E' FINITA, non solo dove sta. */
+export const salvaImmagineGenerataConEsito = async (
+  userId: string,
+  dati: Buffer | Uint8Array,
+  contentType: string,
+  prompt: string,
+  width: number,
+  height: number,
+  opzioni?: { deterministica?: boolean },
+): Promise<EsitoTenuta> => {
+  try {
+    const piano = await pianoPerLeQuote(userId);
+    if (piano === "gratis") return { stato: "non-previsto" };
+
+    // ⚠️ Dal tetto (8/8): prima controllava il PIANO ma non lo SPAZIO, quindi
+    // un utente pagante poteva generare oltre la propria quota.
+    const rid = opzioni?.deterministica
+      ? ridDeterministico(dati)
+      : crypto.randomUUID();
+    const chiave = chiaveGenerata(userId, rid, estensione(contentType));
+    try {
+      await scriviConTetto({
+        chiave,
+        userId,
+        dati: Buffer.from(dati),
+        contentType,
+        quotaUtente: spazioDelPiano(piano),
+      });
+    } catch {
+      // il tetto dello spazio e' un esito PREVISTO, non un guasto: si dice
+      // com'e', non si finge un errore generico
+      return { stato: "spazio" };
+    }
+
+    try {
+      const r = await db.execute(sql`
+        INSERT INTO "immagine_generata"
+          ("chiave", "userId", "prompt", "width", "height")
+        VALUES (${chiave}, ${userId}, ${prompt.slice(0, 500)}, ${width}, ${height})
+        ON CONFLICT ("chiave") DO NOTHING
+        RETURNING "chiave"
+      `);
+      if (rowsOf(r).length === 0) {
+        // gia' conservata da una riprova precedente: idempotente per davvero
+        return { stato: "conservata", url: indirizzo(chiave) };
+      }
+    } catch (errore) {
+      // La riga non c'e': l'oggetto non deve restare orfano nel bucket.
+      console.error("[immagini] riga non scritta, ritiro l'oggetto", errore);
+      try {
+        await getStorage().delete(chiave);
+        // ⚠️ E ANCHE LA RIGA DI `user_file`, CHE PRIMA RESTAVA (8/8).
+        await dimenticaFile(chiave);
+      } catch {}
+      return { stato: "errore", motivo: String(errore).slice(0, 200) };
+    }
+
+    await potaImmagini(userId);
+    return { stato: "conservata", url: indirizzo(chiave) };
+  } catch (errore) {
+    // Non si propaga MAI: l'immagine e' gia' stata generata e va consegnata.
+    // Ma adesso lo si DICE (voce 131), non lo si ingoia in silenzio.
+    console.error("[immagini] salvataggio fallito", errore);
+    return { stato: "errore", motivo: String(errore).slice(0, 200) };
+  }
+};
+
+/**
+ * Il nome storico: torna l'indirizzo oppure `null` — che NON e' un errore:
+ * vuol dire «questa persona non ha il Pro» o «non e' riuscita», e i due
+ * casi si distinguono col la funzione ConEsito.
+ */
 export const salvaImmagineGenerata = async (
   userId: string,
   dati: Buffer | Uint8Array,
@@ -119,49 +216,15 @@ export const salvaImmagineGenerata = async (
   width: number,
   height: number,
 ): Promise<string | null> => {
-  try {
-    if ((await pianoPerLeQuote(userId)) === "gratis") return null;
-
-    // ⚠️ Dal tetto (8/8): prima controllava il PIANO ma non lo SPAZIO, quindi
-    // un utente pagante poteva generare oltre la propria quota.
-    const rid = crypto.randomUUID();
-    const chiave = chiaveGenerata(userId, rid, estensione(contentType));
-    await scriviConTetto({
-      chiave,
-      userId,
-      dati: Buffer.from(dati),
-      contentType,
-      quotaUtente: spazioDelPiano(await pianoPerLeQuote(userId)),
-    });
-
-    try {
-      await db.execute(sql`
-        INSERT INTO "immagine_generata"
-          ("chiave", "userId", "prompt", "width", "height")
-        VALUES (${chiave}, ${userId}, ${prompt.slice(0, 500)}, ${width}, ${height})
-      `);
-    } catch (errore) {
-      // La riga non c'e': l'oggetto non deve restare orfano nel bucket.
-      console.error("[immagini] riga non scritta, ritiro l'oggetto", errore);
-      try {
-        await getStorage().delete(chiave);
-        // ⚠️ E ANCHE LA RIGA DI `user_file`, CHE PRIMA RESTAVA (8/8).
-        // `scriviConTetto` l'ha gia' scritta poco sopra: ritirare solo
-        // l'oggetto lasciava una riga che punta al nulla e che mangiava la
-        // quota di quella persona **per sempre**, senza nessun file dietro.
-        // Si chiama dopo la cancellazione, mai prima.
-        await dimenticaFile(chiave);
-      } catch {}
-      return null;
-    }
-
-    await potaImmagini(userId);
-    return indirizzo(chiave);
-  } catch (errore) {
-    // Non si propaga MAI: l'immagine e' gia' stata generata e va consegnata.
-    console.error("[immagini] salvataggio fallito", errore);
-    return null;
-  }
+  const esito = await salvaImmagineGenerataConEsito(
+    userId,
+    dati,
+    contentType,
+    prompt,
+    width,
+    height,
+  );
+  return esito.stato === "conservata" ? esito.url : null;
 };
 
 /** Applica il tetto. Separata perche' la regola e' provata a parte. */

@@ -60,7 +60,9 @@ export interface DipendenzeConsegna {
     contentType: string,
     prompt: string,
     misura: Misura,
-  ) => Promise<string | null>;
+  ) => Promise<
+    string | null | { stato: "spazio" | "errore"; motivo?: string }
+  >;
   readonly conta: () => Promise<void>;
 }
 
@@ -74,6 +76,7 @@ export type EsitoConsegna =
         height: number;
         rapporto: number;
         tenuta?: string;
+        tenutaErrore?: { stato: "spazio" | "errore"; motivo?: string };
       };
     }
   | {
@@ -146,6 +149,14 @@ export const consegnaImmagine = async (
   // l'elenco delle immagini conservate le riporta vere anche domani, quando il
   // preset non c'è più.
   const tenuta = await conserva(dati, contentType, prompt, vera);
+  // VOCE 131: l'immagine e' consegnata in ogni caso. Ma se la conservazione
+  // non e' riuscita lo si DICE, perche' il Pro promette «le ritrovi qui
+  // anche domani» e un silenzio qui e' una promessa rotta in silenzio.
+  const tenutaUrl = typeof tenuta === "string" ? tenuta : undefined;
+  const tenutaErrore =
+    tenuta && typeof tenuta !== "string"
+      ? { stato: tenuta.stato, motivo: tenuta.motivo }
+      : undefined;
   return {
     stato: "consegnata",
     codice: 200,
@@ -154,7 +165,8 @@ export const consegnaImmagine = async (
       width: vera.width,
       height: vera.height,
       rapporto: rapportoArrotondato(vera),
-      ...(tenuta ? { tenuta } : {}),
+      ...(tenutaUrl ? { tenuta: tenutaUrl } : {}),
+      ...(tenutaErrore ? { tenutaErrore } : {}),
     },
   };
 };

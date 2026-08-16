@@ -153,12 +153,12 @@ const tieni = async (
   contentType: string,
   prompt: string,
   size: { width: number; height: number },
-): Promise<string | null> => {
+): Promise<string | null | { stato: "spazio" | "errore"; motivo?: string }> => {
   try {
     const userId = c.get("authUser")?.token?.id;
     if (!userId) return null;
-    const { salvaImmagineGenerata } = await import("@/lib/server/immagini-generate");
-    return await salvaImmagineGenerata(
+    const { salvaImmagineGenerataConEsito } = await import("@/lib/server/immagini-generate");
+    const esito = await salvaImmagineGenerataConEsito(
       String(userId),
       dati,
       contentType,
@@ -166,6 +166,20 @@ const tieni = async (
       size.width,
       size.height,
     );
+    // VOCE 131: «non previsto» e' il silenzio giusto del piano gratis;
+    // «spazio» e «errore» si devono VEDERE, sia dalla persona sia
+    // dall'Admin, che li trova fra le attivita'.
+    if (esito.stato === "spazio" || esito.stato === "errore") {
+      const { logActivity } = await import("@/lib/activity");
+      await logActivity(
+        String(userId),
+        "generate-image-tenuta-fallita",
+        undefined,
+        `${esito.stato}${"motivo" in esito ? `: ${esito.motivo}` : ""}`,
+      );
+      return { stato: esito.stato, motivo: "motivo" in esito ? esito.motivo : undefined };
+    }
+    return esito.stato === "conservata" ? esito.url : null;
   } catch {
     return null;
   }
@@ -281,6 +295,61 @@ const app = new Hono()
       } catch {
         return c.json({ data: "" });
       }
+    },
+  )
+  .post(
+    // VOCE 131 — la riprova della conservazione. Ripete SOLO il salvataggio:
+    // mai una nuova generazione, mai un nuovo addebito (nessun conteggio
+    // di quota), ed e' idempotente per contenuto: la chiave deriva dai byte.
+    "/generate-image/conserva",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        immagine: z.string().startsWith("data:").max(14_000_000),
+        prompt: z.string().trim().min(2).max(2_000),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+      }),
+    ),
+    async (c) => {
+      const blocked = enforceAiRateLimit(c, "conserva-immagine", 20);
+      if (blocked) return blocked;
+      const userId = c.get("authUser")?.token?.id;
+      if (!userId) return c.json({ stato: "errore", motivo: "no-session" }, 401);
+      const corpo = c.req.valid("json");
+      const [prefisso, base64] = corpo.immagine.split(",");
+      const contentType =
+        prefisso.slice(5).replace(";base64", "") || "image/png";
+      const dati = Buffer.from(base64 ?? "", "base64");
+      if (!dati.length || dati.length > 10_000_000) {
+        return c.json(
+          { stato: "errore", motivo: "immagine assente o troppo grande" },
+          422,
+        );
+      }
+      const { salvaImmagineGenerataConEsito } = await import(
+        "@/lib/server/immagini-generate"
+      );
+      const esito = await salvaImmagineGenerataConEsito(
+        String(userId),
+        dati,
+        contentType,
+        corpo.prompt,
+        corpo.width,
+        corpo.height,
+        { deterministica: true },
+      );
+      if (esito.stato === "spazio" || esito.stato === "errore") {
+        const { logActivity } = await import("@/lib/activity");
+        await logActivity(
+          String(userId),
+          "generate-image-tenuta-fallita",
+          undefined,
+          `riprova ${esito.stato}${"motivo" in esito ? `: ${esito.motivo}` : ""}`,
+        );
+      }
+      return c.json(esito);
     },
   )
   .post(
