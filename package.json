@@ -111,7 +111,8 @@
     "test:suite-groups": "node scripts/check-suite-groups.mjs",
     "test:local-publish": "node --test scripts/test-local-publish.mjs",
     "prova:concorrenza": "tsx scripts/prova-concorrenza.ts",
-    "prova:scollega": "tsx scripts/prova-scollega-concorrenza.ts"
+    "prova:scollega": "tsx scripts/prova-scollega-concorrenza.ts",
+    "prova:riprova-server": "node scripts/prova-riprova-server.mjs"
   },
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^2.0.1",

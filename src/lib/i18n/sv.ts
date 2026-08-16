@@ -2454,4 +2454,8 @@ export const sv: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "innehåller inga teman",
   "planner.temi.inCorso": "Tillämpar ditt val…",
   "planner.temi.passoRemotoFatto": "Ändringen på ditt konto är redan sparad. Bara steget på den här enheten återstår: gör om samma val.",
+  "ai.tenuta.titolo": "Skapad, men inte sparad bland dina bilder.",
+  "ai.tenuta.spiega": "Du har inte förlorat den: den ligger redan på arbetsytan. Ett nytt försök sparar samma bild – det skapar ingen ny och drar ingen andra åtgärd.",
+  "ai.tenuta.riprova": "Försök spara igen",
+  "ai.tenuta.ok": "Sparad. Du hittar den bland dina bilder.",
 };

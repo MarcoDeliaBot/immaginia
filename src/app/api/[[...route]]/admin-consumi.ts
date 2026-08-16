@@ -29,18 +29,33 @@ import {
 const app = new Hono<{ Variables: AdminVariables }>()
   .get("/", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-    const [{ statoAiOra, configurazioneAi }, consumi] = await Promise.all([
+    const [{ statoAiOra, configurazioneAi }, consumi, tenute] = await Promise.all([
       import("@/lib/server/interruttore-ai"),
       import("@/lib/server/consumo-ai"),
+      // Voce 131: quante immagini generate non si è riusciti a conservare. Sta
+      // qui e non in una rotta sua perché è la stessa domanda — che cosa
+      // succede alle immagini che generiamo — e una rotta in più vorrebbe dire
+      // una seconda andata e ritorno per riempire lo stesso pannello.
+      import("@/lib/server/conservazione-telemetria"),
     ]);
-    const [stato, config, globale, perOperazione, persone] = await Promise.all([
-      statoAiOra(),
-      configurazioneAi(),
-      consumi.consumoGlobaleDelMese(),
-      consumi.consumoPerOperazione(),
-      consumi.consumiDelMese(new Date(), 10),
-    ]);
-    return c.json({ ok: true, stato, config, globale, perOperazione, persone });
+    const [stato, config, globale, perOperazione, persone, conservazioni] =
+      await Promise.all([
+        statoAiOra(),
+        configurazioneAi(),
+        consumi.consumoGlobaleDelMese(),
+        consumi.consumoPerOperazione(),
+        consumi.consumiDelMese(new Date(), 10),
+        tenute.conservazioniDelMese(),
+      ]);
+    return c.json({
+      ok: true,
+      stato,
+      config,
+      globale,
+      perOperazione,
+      persone,
+      conservazioni,
+    });
   })
   .post(
     "/",

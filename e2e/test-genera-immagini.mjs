@@ -618,6 +618,388 @@ try {
   check(false, `eccezione (immagini conservate): ${error?.message || error}`);
 }
 
+// ── 4) IL SALVATAGGIO NON RIUSCITO, E LA RIPROVA (voce 131, 13/8) ───────────
+//
+// ⚠️ CHE COSA PROVA QUESTO BLOCCO E CHE COSA NO.
+// Il salvataggio vero vuole un abbonamento, uno spazio S3 e un database: qui il
+// server è finto, e l'idempotenza della scrittura la garantisce la chiave (la
+// provano le unitarie). Qui si prova la parte che vive nel browser, ed è quella
+// che la voce chiede per nome:
+//   · la generazione riuscita si vede **comunque**, anche se conservarla non è
+//     riuscito — l'immagine non si perde;
+//   · l'avviso c'è, e non è quello rosso degli errori di generazione;
+//   · premere «Riprova» manda **una** richiesta al salvataggio e **zero** alla
+//     generazione, con la stessa chiave e la stessa immagine;
+//   · il doppio clic non ne manda due;
+//   · «non previsto» e «non autorizzato» non producono nessun falso allarme.
+const rip = await context.newPage();
+// ⚠️ Un gettone OPACO: dal 15/8 il browser non vede piu' una chiave, vede una
+// ricevuta firmata dal server. Qui e' una costante finta — che cosa contenga e
+// come si verifichi lo provano `tests/ricevuta-conservazione.test.ts` e
+// `tests/riprova-tenuta-rotta.test.ts`, dove la rotta gira davvero.
+const RICEVUTA_TENUTA = "cGF5bG9hZC1maW50bw.ZmlybWEtZmludGE";
+let generazioni = 0;
+let riprove = 0;
+let corpiRiprova = [];
+let letturaElenco = 0;
+let conservazione = {
+  stato: "fallita",
+  motivo: "spazio-non-risponde",
+  ricevuta: RICEVUTA_TENUTA,
+};
+let modoRiprova = "ok";
+
+await rip.route("**/api/ai/generate-image", (route) => {
+  generazioni += 1;
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      data: IMG_LARGA,
+      width: LARGA_VERA.width,
+      height: LARGA_VERA.height,
+      rapporto: 1.7907,
+      // ⚠️ NIENTE `tenuta`: è proprio il caso della voce — l'immagine è stata
+      // consegnata e la copia conservata non c'è.
+      // ⚠️ Il server REALE firma una ricevuta DISTINTA per ogni tenuta (una
+      // chiave UUID per scatto). Qui la si rende unica per generazione, cosi'
+      // la fix C (matching per ricevuta) è esercitata davvero e la riprova su
+      // una card non può corrispondere alle altre.
+      ...(conservazione
+        ? {
+            conservazione: conservazione.ricevuta
+              ? { ...conservazione, ricevuta: `${conservazione.ricevuta}-${generazioni}` }
+              : conservazione,
+          }
+        : {}),
+    }),
+  });
+});
+await rip.route("**/api/ai/immagini", (route) => {
+  letturaElenco += 1;
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ immagini: [] }),
+  });
+});
+// Registrata per ultima: se due regole combaciassero, Playwright prova prima
+// l'ultima aggiunta.
+await rip.route("**/api/ai/immagini/riprova", async (route) => {
+  riprove += 1;
+  corpiRiprova.push(JSON.parse(route.request().postData() || "{}"));
+  // ⚠️ SNAPSHOT del modo ALL'INGRESSO, prima di ogni `await`: una richiesta gia'
+  // entrata deve rispondere secondo il modo di QUANDO e' entrata. Senza, la
+  // richiesta «lento» della prova (d) leggeva `modoRiprova` DOPO l'attesa, cioe'
+  // dopo che (e) l'aveva cambiato a "503": la (e) alterava retroattivamente una
+  // richiesta ancora in volo della (d).
+  const modo = modoRiprova;
+  if (modo === "lento") await new Promise((r) => setTimeout(r, 1500));
+  if (modo === "503") {
+    return route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: false, error: "conservazione-fallita", motivo: "spazio-pieno" }),
+    });
+  }
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ ok: true, tenuta: "/api/files/generate/u1/x.png" }),
+  });
+});
+
+try {
+  await rip.goto(`${BASE_URL}/dev/genera-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await rip.waitForSelector('[data-testid="genera-send"]', { timeout: 30_000 });
+  await rip.fill(
+    '[data-testid="genera-prompt"]',
+    "un faro sulla scogliera al tramonto, mare mosso, luce dorata",
+  );
+  // ⚠️ SERVE, e la prima stesura non ce l'aveva: il finto server manda un'immagine
+  // 16:9, la proporzione predefinita è il quadrato, e la pagina rifiuta —
+  // giustamente — un'immagine che non ha le proporzioni chieste. Senza questo
+  // clic il blocco cadeva sul primo `waitForSelector` per un difetto della
+  // prova, non del codice.
+  await rip.click('[data-testid="genera-ratio-orizzontale"]');
+  await rip.click('[data-testid="genera-send"]');
+
+  // (a) L'IMMAGINE C'È LO STESSO. È il requisito principale della voce: «la
+  // generazione riuscita va sempre consegnata anche se la conservazione
+  // fallisce».
+  await rip.waitForSelector('[data-testid="genera-result-item"]', { timeout: 20_000 });
+  check(
+    (await rip.locator('[data-testid="genera-result-item"] img').count()) === 1,
+    "conservazione fallita: l'immagine generata resta in pagina, non si perde",
+  );
+  check(
+    (await rip.locator('[data-testid="genera-result-item"] a[download]').count()) === 1,
+    "e si può ancora scaricare",
+  );
+
+  // (b) L'AVVISO C'È, e non è il riquadro rosso degli errori di generazione:
+  // la generazione **è riuscita**, e un rosso manderebbe a rigenerare — cioè a
+  // pagare una seconda operazione per un problema nostro.
+  await rip.waitForSelector('[data-testid="genera-tenuta-avviso"]', { timeout: 10_000 });
+  check(
+    (await rip.locator('[data-testid="genera-error"]').count()) === 0,
+    "l'avviso del salvataggio non è l'errore rosso della generazione",
+  );
+  const avviso = await rip.textContent('[data-testid="genera-tenuta-avviso"]');
+  check(
+    avviso.includes("non consuma una seconda operazione"),
+    "l'avviso dice che riprovare non costa una seconda operazione",
+  );
+  check(
+    !avviso.includes("spazio-non-risponde"),
+    `alla persona arriva la frase, non la parola in codice (${avviso.slice(0, 50)}…)`,
+  );
+
+  // (c) LA RIPROVA: una richiesta al salvataggio, ZERO alla generazione.
+  const generazioniPrima = generazioni;
+  await rip.click('[data-testid="genera-tenuta-riprova"]');
+  await rip.waitForSelector('[data-testid="genera-tenuta-ok"]', { timeout: 20_000 });
+  check(riprove === 1, `la riprova manda UNA richiesta al salvataggio (${riprove})`);
+  check(
+    generazioni === generazioniPrima,
+    `e ZERO alla generazione: nessuna seconda immagine, nessun secondo addebito (${generazioni} contro ${generazioniPrima})`,
+  );
+  // ⚠️ La ricevuta è quella firmata per QUESTA tenuta (unica per generazione),
+  // non una costante condivisa fra le card.
+  check(
+    typeof corpiRiprova[0]?.ricevuta === "string" &&
+      corpiRiprova[0].ricevuta.startsWith(RICEVUTA_TENUTA) &&
+      corpiRiprova[0].ricevuta !== RICEVUTA_TENUTA,
+    `riprova la STESSA conservazione, con la ricevuta firmata di quella tenuta (${corpiRiprova[0]?.ricevuta})`,
+  );
+  // ⚠️ E NON manda piu' una chiave: se continuasse a mandarla, il server
+  // potrebbe tornare ad accettarla senza che nessuno se ne accorga.
+  check(
+    corpiRiprova[0]?.chiave === undefined,
+    `nel corpo non c'e' nessuna chiave in chiaro (${JSON.stringify(Object.keys(corpiRiprova[0] || {}))})`,
+  );
+  check(
+    corpiRiprova[0]?.data === IMG_LARGA,
+    "e rimanda la STESSA immagine, non una nuova",
+  );
+  check(
+    (await rip.locator('[data-testid="genera-tenuta-avviso"]').count()) === 0,
+    "riuscita la riprova, l'avviso sparisce",
+  );
+  check(
+    (await rip.locator('[data-testid="genera-result-item"] img').count()) === 1,
+    "e l'immagine è sempre lì",
+  );
+  // L'elenco delle conservate si rilegge dal server: è lui a sapere che cosa ha.
+  check(letturaElenco >= 2, `dopo il successo si rilegge l'elenco dal server (${letturaElenco})`);
+
+  // (d) DOPPIO CLIC: una sola richiesta. La seconda pressione arriva mentre la
+  // prima è in volo, ed è il caso che produce due scritture se nessuno lo ferma.
+  //
+  // ⚠️ Il finto server risponde LENTO apposta: con una risposta immediata i due
+  // clic non si sovrapporrebbero mai e la prova sarebbe verde anche senza
+  // nessuna guardia — cioè passerebbe per il motivo sbagliato.
+  modoRiprova = "lento";
+  riprove = 0;
+  corpiRiprova = [];
+  await rip.click('[data-testid="genera-send"]');
+  await rip.waitForSelector('[data-testid="genera-tenuta-avviso"]', { timeout: 20_000 });
+  const bottone = rip.locator('[data-testid="genera-tenuta-riprova"]').first();
+  // ⚠️ `dblclick` E NON DUE `click`, NÉ UN CLIC FORZATO (15/8).
+  // Qui c'era `click({ force: true }).catch(() => {})`: due difetti in una
+  // riga. Il primo — un clic forzato su un pulsante `disabled` non fa partire
+  // nessun gestore in React, quindi la prova era verde per il motivo
+  // sbagliato: non perché una guardia avesse fermato la seconda pressione, ma
+  // perché la seconda pressione non c'era mai stata. Il secondo — quel
+  // `.catch(() => {})` avrebbe ingoiato qualunque altro guasto della prova.
+  //
+  // `dblclick` manda due pressioni VERE, di seguito, dopo un solo controllo di
+  // agibilità: è il gesto che una persona fa davvero quando non è sicura che
+  // il primo clic sia arrivato.
+  //
+  // ⚠️ E QUELLO CHE QUESTA PROVA **NON** DICE, detto invece che lasciato
+  // intendere: non distingue quale delle due cinture ha retto. Se React ha già
+  // ridisegnato, ferma `disabled`; se non ha fatto in tempo, ferma il cancello
+  // di `creaScattoRiprove`. Quello che si misura è la proprietà che conta per chi usa il
+  // prodotto — due pressioni, una sola scrittura — non quale riga l'ha
+  // ottenuta.
+  await bottone.dblclick();
+  await rip.waitForFunction(
+    () => document.querySelectorAll('[data-testid="genera-tenuta-ok"]').length === 2,
+    { timeout: 25_000 },
+  );
+  check(riprove === 1, `due clic ravvicinati mandano UNA sola richiesta (${riprove})`);
+
+  // (e) LA RIPROVA CHE NON RIESCE: il pulsante torna, e la seconda riprova usa
+  // la STESSA chiave — cioè ripete lo stesso salvataggio, non ne apre un altro.
+  //
+  // ⚠️ Le attese guardano il CONTATORE DELLE RICHIESTE, non lo stato del
+  // pulsante: `disabled === false` è vero anche nell'istante prima che React
+  // disegni il «sto salvando», quindi un'attesa su quello tornerebbe subito e
+  // le asserzioni guarderebbero la pagina di prima.
+  const attendi = async (condizione, quanto = 20_000) => {
+    const inizio = Date.now();
+    while (Date.now() - inizio < quanto) {
+      if (condizione()) return true;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return false;
+  };
+
+  modoRiprova = "503";
+  riprove = 0;
+  corpiRiprova = [];
+  const generazioniPrimaDelleRiprove = generazioni;
+  await rip.click('[data-testid="genera-send"]');
+  await rip.waitForSelector('[data-testid="genera-tenuta-avviso"]', { timeout: 20_000 });
+  await rip.locator('[data-testid="genera-tenuta-riprova"]').first().click();
+  check(await attendi(() => riprove === 1), "la riprova parte");
+  await rip
+    .locator('[data-testid="genera-tenuta-riprova"]')
+    .first()
+    .waitFor({ state: "visible", timeout: 20_000 });
+  await rip.waitForFunction(
+    () =>
+      document.querySelector('[data-testid="genera-tenuta-riprova"]')?.disabled === false,
+    { timeout: 20_000 },
+  );
+  check(
+    (await rip.locator('[data-testid="genera-tenuta-avviso"]').count()) >= 1,
+    "una riprova fallita non toglie l'offerta di riprovare",
+  );
+  check(
+    (await rip.locator('[data-testid="genera-result-item"] img').count()) === 3,
+    "e nemmeno l'immagine: due riprove andate male non la portano via",
+  );
+
+  await rip.locator('[data-testid="genera-tenuta-riprova"]').first().click();
+  check(await attendi(() => riprove === 2), `si può riprovare ancora (${riprove} tentativi)`);
+  check(
+    corpiRiprova.length === 2 && corpiRiprova[0].ricevuta === corpiRiprova[1].ricevuta,
+    "e la seconda riprova ripete la STESSA conservazione, non ne apre un'altra",
+  );
+  check(
+    corpiRiprova[0]?.data === corpiRiprova[1]?.data,
+    "con la stessa identica immagine",
+  );
+  check(
+    generazioni === generazioniPrimaDelleRiprove + 1,
+    `due riprove, nessuna generazione in più oltre al clic su «Genera» (${generazioni} contro ${generazioniPrimaDelleRiprove + 1})`,
+  );
+  // ⚠️ ISOLAMENTO FRA CARD (Correzione C): le riprove qui sopra agiscono sulla
+  // card più recente, con la SUA ricevuta. Con ricevute distinte per tenuta, le
+  // due immagini già salvate nelle prove (c) e (d) NON devono essere toccate:
+  // restano «salvate», non tornano indietro né si riaprono.
+  check(
+    (await rip.locator('[data-testid="genera-tenuta-ok"]').count()) === 2,
+    `le riprove su una card non toccano le altre: le due già salvate restano tali (${await rip
+      .locator('[data-testid="genera-tenuta-ok"]')
+      .count()})`,
+  );
+
+  // (f) «NON PREVISTO»: nessun falso errore. Chi usa il piano gratuito non ha
+  // mai comprato la conservazione — un cartello lì racconterebbe un guasto che
+  // non c'è, e manderebbe a rigenerare.
+  conservazione = { stato: "non-prevista" };
+  await rip.click('[data-testid="genera-send"]');
+  await rip.waitForFunction(
+    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 4,
+    { timeout: 20_000 },
+  );
+  // ⚠️ Si guarda la figura NUOVA, non tutta la pagina: le immagini di prima
+  // tengono giustamente il loro avviso — quella della prova (e) è rimasta senza
+  // salvataggio apposta. Un conteggio su tutta la pagina era rosso per un
+  // difetto della prova, non del codice.
+  const avvisoSullUltima = () =>
+    rip
+      .locator('[data-testid="genera-result-item"]')
+      .first()
+      .locator('[data-testid="genera-tenuta-avviso"]')
+      .count();
+  check(
+    (await avvisoSullUltima()) === 0,
+    "«non previsto»: nessun avviso di salvataggio non riuscito",
+  );
+  check(
+    (await rip.locator('[data-testid="genera-error"]').count()) === 0,
+    "e nessun errore rosso: non è un guasto, è un piano diverso",
+  );
+
+  // (g) «NON AUTORIZZATO»: stessa regola.
+  conservazione = { stato: "non-autorizzata" };
+  await rip.click('[data-testid="genera-send"]');
+  await rip.waitForFunction(
+    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 5,
+    { timeout: 20_000 },
+  );
+  check(
+    (await avvisoSullUltima()) === 0,
+    "«non autorizzato»: nessun avviso e nessuna riprova offerta",
+  );
+
+  // (g-bis) ⚠️ FALLITA **SENZA RICEVUTA**: il controllo negativo della
+  // contraffazione, visto dal lato che il browser puo' vedere.
+  // Succede quando il server non ha potuto firmare (nessun `AUTH_SECRET`).
+  // Deve restare vero, insieme, che:
+  //   · l'immagine c'e' e si scarica — una generazione pagata non si ritira;
+  //   · si dice che non e' stata messa via;
+  //   · NON si offre nessuna riprova, perche' una riprova senza ricevuta
+  //     sarebbe una richiesta che il server rifiuterebbe comunque, e un
+  //     pulsante che non puo' funzionare e' peggio di nessun pulsante.
+  const riprovePrimaDelSenzaRicevuta = riprove;
+  conservazione = { stato: "fallita", motivo: "imprevisto" };
+  await rip.click('[data-testid="genera-send"]');
+  await rip.waitForFunction(
+    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 6,
+    { timeout: 20_000 },
+  );
+  const ultima = () => rip.locator('[data-testid="genera-result-item"]').first();
+  check(
+    (await ultima().locator("img").count()) === 1,
+    "fallita senza ricevuta: l'immagine resta in pagina",
+  );
+  check(
+    (await ultima().locator("a[download]").count()) === 1,
+    "e si puo' ancora scaricare",
+  );
+  // ⚠️ Correzione B: un fallimento SENZA ricevuta non e piu' muto — l'avviso
+  // «generata ma non salvata» compare comunque, ed e' annunciato.
+  check(
+    (await ultima().locator('[data-testid="genera-tenuta-avviso"]').count()) === 1,
+    "fallita senza ricevuta: lo dice comunque, «generata ma non salvata»",
+  );
+  check(
+    (await ultima().locator('[data-testid="genera-tenuta-avviso"][role="alert"]').count()) === 1,
+    "e l'avviso e' annunciato (role=alert)",
+  );
+  check(
+    (await ultima().locator('[data-testid="genera-tenuta-riprova"]').count()) === 0,
+    "ma NESSUN pulsante di riprova: senza ricevuta non c'e' niente da mandare",
+  );
+  check(
+    riprove === riprovePrimaDelSenzaRicevuta,
+    `e nessuna richiesta parte da sola (${riprove} contro ${riprovePrimaDelSenzaRicevuta})`,
+  );
+
+  // (h) NESSUN CAMPO: un server più vecchio, che non manda `conservazione`.
+  // Deve comportarsi come «non c'è niente da dire», non come un guasto.
+  conservazione = null;
+  await rip.click('[data-testid="genera-send"]');
+  await rip.waitForFunction(
+    () => document.querySelectorAll('[data-testid="genera-result-item"]').length === 7,
+    { timeout: 20_000 },
+  );
+  check(
+    (await avvisoSullUltima()) === 0,
+    "una risposta senza il campo nuovo non inventa nessun avviso",
+  );
+} catch (error) {
+  check(false, `eccezione (riprova del salvataggio): ${error?.message || error}`);
+}
+
 await browser.close();
 console.log(`\n═══ ${total - failures.length}/${total} verifiche superate ═══`);
 if (failures.length) {

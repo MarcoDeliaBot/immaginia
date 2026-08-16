@@ -2454,4 +2454,8 @@ export const es: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "no contiene temas",
   "planner.temi.inCorso": "Aplicando tu elección…",
   "planner.temi.passoRemotoFatto": "El cambio en tu cuenta ya está guardado. Solo queda el paso en este dispositivo: repite la misma elección.",
+  "ai.tenuta.titolo": "Generada, pero no se ha guardado en tus imágenes.",
+  "ai.tenuta.spiega": "No la has perdido: ya está en el lienzo. Reintentar guarda esta misma imagen: no genera otra ni consume una segunda operación.",
+  "ai.tenuta.riprova": "Reintentar el guardado",
+  "ai.tenuta.ok": "Guardada. La encontrarás entre tus imágenes.",
 };

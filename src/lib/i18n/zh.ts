@@ -2366,4 +2366,8 @@ export const zh: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "不包含主题",
   "planner.temi.inCorso": "正在应用你的选择…",
   "planner.temi.passoRemotoFatto": "你账户中的更改已保存，只剩下本设备上的这一步：请重试相同的选择。",
+  "ai.tenuta.titolo": "已生成，但未保存到你的图片中。",
+  "ai.tenuta.spiega": "它没有丢失：它已经在画布上。重试只会保存这张图片，不会重新生成，也不会消耗第二次操作。",
+  "ai.tenuta.riprova": "重试保存",
+  "ai.tenuta.ok": "已保存。你可以在你的图片中找到它。",
 };

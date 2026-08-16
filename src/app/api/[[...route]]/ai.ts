@@ -3,6 +3,8 @@ import { Context, Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
+import { createHash } from "node:crypto";
+
 import { replicate } from "@/lib/replicate";
 import { RITMO_GENERAZIONE, ratioSize } from "@/lib/image-prompt";
 import { FAL, SPACE, rigaDiEventoAmbiguo, rigaDiRegistro } from "@/lib/fornitori-immagine";
@@ -15,6 +17,18 @@ import { preparaPrompt } from "@/lib/server/prompt-italiani";
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
 // dentro niente di quel modulo.
 import type { DipendenzeConsegna } from "@/lib/server/consegna-immagine";
+// ⚠️ Questo invece si importa DAVVERO, ed è voluto: è un modulo puro — tipi,
+// una regexp e uno `switch` — senza database e senza rete. Sono le decisioni
+// che distinguono «non previsto» da un guasto vero, e vanno prese qui.
+import { type EsitoConservazione } from "@/lib/conservazione-generata";
+import { conservaConNota } from "@/lib/server/conserva-con-nota";
+// ⚠️ La rotta della riprova sta in un file suo: dentro questa catena non era
+// eseguibile da nessuna prova, e infatti non la eseguiva nessuno.
+import { creaRottaRiprovaTenuta } from "./riprova-tenuta";
+import {
+  emettiRicevuta,
+  type DatiRicevuta,
+} from "@/lib/server/ricevuta-conservazione";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 // Le regole del formato intermedio dei diagrammi: le stesse che gira il
@@ -141,35 +155,31 @@ const segnaOperazione = async (c: Context, operazione: OperazioneAi) => {
 // principale e ripiego su Space) e devono comportarsi allo stesso modo. La
 // regola, i limiti e la potatura stanno in `lib/server/immagini-generate.ts`.
 //
-// ⚠️ Tornano sempre `null` invece di sollevare. Chi chiama ha gia' in mano
-// un'immagine riuscita: qualunque cosa vada storta nel conservarla, quella
-// immagine si consegna comunque. Il campo `tenuta` nella risposta e'
-// FACOLTATIVO proprio per questo — c'e' se e' stata conservata, non c'e' se la
-// persona non ha il Pro o se il salvataggio non e' riuscito.
+// ⚠️ NON SOLLEVANO MAI. Chi chiama ha gia' in mano un'immagine riuscita:
+// qualunque cosa vada storta nel conservarla, quella immagine si consegna
+// comunque.
+//
+// ⚠️ **MA ADESSO DICONO ANCHE PERCHE'** (voce 131, 13/8). Prima tornavano
+// `null` per tre cose diverse — piano che non conserva, nessuna sessione,
+// guasto vero — e chi legge non poteva distinguerle: la pagina taceva anche
+// quando avrebbe dovuto avvisare, e chi paga il Pro non aveva modo di
+// accorgersi che una volta la sua immagine non era stata messa via.
 // ─────────────────────────────────────────────────────────────────────────────
-const tieni = async (
+const tieni = (
   c: Context,
-  dati: Buffer,
-  contentType: string,
-  prompt: string,
-  size: { width: number; height: number },
-): Promise<string | null> => {
-  try {
-    const userId = c.get("authUser")?.token?.id;
-    if (!userId) return null;
-    const { salvaImmagineGenerata } = await import("@/lib/server/immagini-generate");
-    return await salvaImmagineGenerata(
-      String(userId),
-      dati,
-      contentType,
-      prompt,
-      size.width,
-      size.height,
-    );
-  } catch {
-    return null;
-  }
-};
+  richiesta: {
+    dati: Buffer;
+    contentType: string;
+    prompt: string;
+    misura: { width: number; height: number };
+    chiave: string;
+  },
+  tentativo: "primo" | "riprova",
+): Promise<EsitoConservazione> =>
+  // ⚠️ Il corpo sta in `lib/server/conserva-con-nota.ts` perche' lo usa anche
+  // la rotta della riprova: due copie divergono al primo difetto corretto in
+  // una sola. Qui resta solo la lettura della sessione dal contesto.
+  conservaConNota(c.get("authUser")?.token?.id, richiesta, tentativo);
 
 // Misurare, conservare e contare: la decisione sta in
 // `lib/server/consegna-immagine.ts` e l'ordine delle due fasi in
@@ -190,8 +200,33 @@ const dipendenzeConsegna = (c: Context): DipendenzeConsegna => ({
         console.error("[immagini] misura non riuscita", errore);
         return null;
       }),
-  conserva: (bytes, tipo, testo, misura) => tieni(c, bytes, tipo, testo, misura),
+  conserva: (richiesta) => tieni(c, richiesta, "primo"),
   conta: () => segnaOperazione(c, "generate-image"),
+  // ⚠️ LA RICEVUTA, E IL CASO IN CUI NON SI PUO' FIRMARE (15/8).
+  // Senza `AUTH_SECRET` la firma solleva, e qui si torna `null`: l'immagine
+  // esce comunque e si dice che non e' stata messa via, ma non si offre una
+  // riprova che il server non saprebbe verificare. Una generazione gia' pagata
+  // non si ritira per un segreto mancante, e una porta non si apre per averne
+  // una in piu'.
+  firmaRicevuta: (info) => {
+    const userId = c.get("authUser")?.token?.id;
+    if (!userId) return null;
+    try {
+      const campi: Omit<DatiRicevuta, "emessaIl" | "scadeIl"> = {
+        userId: String(userId),
+        chiave: info.chiave,
+        sha256: createHash("sha256").update(info.dati).digest("hex"),
+        contentType: info.contentType,
+        width: info.misura.width,
+        height: info.misura.height,
+        promptSha256: createHash("sha256").update(info.prompt).digest("hex"),
+      };
+      return emettiRicevuta(campi);
+    } catch (errore) {
+      console.error("[immagini] ricevuta non firmata: niente riprova offerta", errore);
+      return null;
+    }
+  },
 });
 
 // Ripiego gratuito: Space ufficiale FLUX.1-schnell (API Gradio, ZeroGPU).
@@ -399,7 +434,13 @@ const app = new Hono()
           // Come lo sappiamo: dalla traccia del submit, non dall'eccezione.
           motivoDelFallimento: () => classificaFallimento(osservatore.traccia()),
         },
-        { prompt, chiesta: size },
+        // ⚠️ LA CHIAVE NASCE QUI, PRIMA DEL TENTATIVO (voce 131). È il nome con
+        // cui questa immagine si conserva, e con cui — se non ci riesce — si
+        // RIPETE lo stesso salvataggio invece di farne uno nuovo. Deciderla
+        // dentro chi conserva vorrebbe dire una chiave diversa a ogni giro,
+        // cioè una riprova che produce un secondo file, prenota una seconda
+        // volta i byte e aggiunge una seconda riga all'elenco.
+        { prompt, chiesta: size, chiaveConservazione: crypto.randomUUID() },
         // ⚠️ Le due strade passano di qui entrambe: sono la stessa immagine
         // consegnata alla stessa persona, e misurare o contare su una sola
         // vorrebbe dire che le proporzioni si controllano a giorni alterni e che
@@ -442,6 +483,15 @@ const app = new Hono()
     const { elencaImmaginiGenerate } = await import("@/lib/server/immagini-generate");
     return c.json({ immagini: await elencaImmaginiGenerate(String(userId)) });
   })
+  // ── RIPROVA IL SALVATAGGIO, E BASTA (voce 131; ricevuta firmata dal 15/8) ──
+  //
+  // ⚠️ QUESTA ROTTA NON GENERA NIENTE, E NON PUO': non chiama il fornitore, non
+  // ha il ripiego, non passa da `quotaEsaurita` e non chiama `segnaOperazione`.
+  // E dal 15/8 non si fida piu' nemmeno di quello che le arriva: l'unica cosa
+  // che autorizza e' una RICEVUTA FIRMATA, e la chiave dell'oggetto si legge
+  // dentro di lei. Il corpo, le dipendenze iniettabili e i controesempi stanno
+  // in `./riprova-tenuta.ts` e in `tests/riprova-tenuta-rotta.test.ts`.
+  .route("/immagini/riprova", creaRottaRiprovaTenuta())
   .delete("/immagini/:chiave{.+}", verifyAuth(), async (c) => {
     const userId = c.get("authUser")?.token?.id;
     if (!userId) return c.json({ ok: false }, 401);

@@ -217,6 +217,37 @@ export const modelloRiservato = async (templateId: string): Promise<boolean> => 
  * e se il risolutore sbagliasse si vedrebbe subito, invece che il giorno in
  * cui la beta si chiude, che è il giorno in cui non deve essere rotto.
  */
+/**
+ * Legge la copertura "beta storica" (#92), con la rete giusta PER OGNI PERCORSO.
+ *
+ * IL DIFETTO CHE CHIUDE (giro correttivo): prima questa lettura inghiottiva
+ * SEMPRE il proprio errore e tornava `false`, anche nel percorso AFFIDABILE
+ * (`onUnavailable === "throw"`). A beta CHIUSA quel `false` e una bugia
+ * pericolosa: una coorte STORICA il cui flag non si e potuto leggere veniva
+ * trattata come non-storica, e poteva scivolare a gratis/non-prevista invece
+ * di restare "ignoto" — cioe si perdeva la promessa beta proprio quando conta,
+ * e in silenzio.
+ *
+ * Adesso l'incertezza segue lo stesso patto del resto di `pianoDi`:
+ *   - percorso AFFIDABILE (`throw`): un errore NON diventa mai `false`, si
+ *     propaga come `PianoNonDisponibileError`, che il chiamante affidabile
+ *     (`pianoPerLeQuoteConStato`) traduce in "ignoto".
+ *   - percorso best-effort (`fallback`): l'incertezza conservativa verso il
+ *     basso resta accettabile — colonna non ancora migrata o database giu
+ *     significano "non storica", e nessuno diventa Pro per un errore.
+ */
+export const leggiBetaStorica = async (
+  esegui: () => Promise<boolean>,
+  onUnavailable: "fallback" | "throw",
+): Promise<boolean> => {
+  try {
+    return await esegui();
+  } catch (error) {
+    if (onUnavailable === "throw") throw new PianoNonDisponibileError(error);
+    return false;
+  }
+};
+
 export const pianoDi = async (
   userId: string,
   email?: string | null,
@@ -276,15 +307,15 @@ export const pianoDi = async (
   // database giù — significa «non storica», la risposta conservativa: nessuno
   // diventa Pro per un errore, e nulla di ciò che è già stato letto sopra si
   // perde.
-  let betaStorica = false;
-  try {
+  // WARN Correzione: la rete di questa lettura dipende dal PERCORSO — vedi
+  // `leggiBetaStorica`. Nel percorso affidabile un errore diventa "ignoto", non
+  // un `false` che tradirebbe una coorte storica a beta chiusa.
+  const betaStorica = await leggiBetaStorica(async () => {
     const r = await db.execute(
       sql`SELECT "betaStorico" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
     );
-    betaStorica = (r.rows as { betaStorico?: boolean }[])[0]?.betaStorico === true;
-  } catch {
-    // colonna non ancora migrata o database non raggiungibile: non storica.
-  }
+    return (r.rows as { betaStorico?: boolean }[])[0]?.betaStorico === true;
+  }, onUnavailable);
 
   return risolviPiano(
     {
@@ -351,3 +382,51 @@ export const pianoPerLeQuote = async (
   email?: string | null,
   adesso: number = Date.now(),
 ): Promise<Piano> => pianoPagante(await pianoDi(userId, email, adesso));
+
+/**
+ * Il piano, oppure l'ammissione di non averlo potuto leggere (voce 131, 15/8).
+ *
+ * ── PERCHÉ NON BASTA `pianoPerLeQuote` ──
+ * Quella funzione risponde sempre con un piano, e quando il registro è giù
+ * quel piano è `"gratis"`: è il ripiego prudente di `pianoDi`, giusto per lo
+ * SPAZIO — nel dubbio non si regalano gigabyte — e scritto lì accanto.
+ *
+ * Ma «gratis» ha due significati che a quel punto diventano indistinguibili:
+ * «questa persona non ha comprato la conservazione» e «non lo so». Chi deve
+ * decidere se **avvisare** ha bisogno di saperlo, perché una sola delle due si
+ * può riprovare, e dire la prima a un abbonato mentre vale la seconda vuol dire
+ * raccontargli una cosa falsa sul suo abbonamento.
+ *
+ * È la regola che sta già scritta sopra `PianoNonDisponibileError`: «un
+ * database non leggibile non equivale mai a Gratis». Qui viene onorata.
+ *
+ * ⚠️ **Non sostituisce `pianoPerLeQuote`**, e non è pigrizia: per lo spazio e
+ * per la potatura il ripiego prudente resta la risposta giusta, e cambiarlo per
+ * tutti sarebbe una decisione su funzioni che questa voce non guarda.
+ *
+ * ⚠️ E si intercetta **solo** `PianoNonDisponibileError`: mangiare qualunque
+ * eccezione vorrebbe dire chiamare «non lo so» anche un difetto nostro, e non
+ * accorgersene mai più.
+ */
+export type StatoPiano =
+  | { readonly stato: "noto"; readonly piano: Piano }
+  | { readonly stato: "ignoto" };
+
+export const pianoPerLeQuoteConStato = async (
+  userId: string,
+  email?: string | null,
+  adesso: number = Date.now(),
+  /** Iniettabile per le prove; in produzione è il lettore che solleva. */
+  leggi: (
+    userId: string,
+    email: string | null | undefined,
+    adesso: number,
+  ) => Promise<PianoRisolto> = pianoDiAffidabile,
+): Promise<StatoPiano> => {
+  try {
+    return { stato: "noto", piano: pianoPagante(await leggi(userId, email, adesso)) };
+  } catch (errore) {
+    if (errore instanceof PianoNonDisponibileError) return { stato: "ignoto" };
+    throw errore;
+  }
+};
