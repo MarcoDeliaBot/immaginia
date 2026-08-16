@@ -17,6 +17,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const enVideo = {
+  "video.inquadratura": "Reframe",
+  "video.inquadraturaAiuto": "Drag the corners, or use the arrow keys. Hold Shift to resize.",
+  "video.inquadraturaIntera": "Whole frame",
+  "video.inquadraturaFatto": "Done",
+  "video.inquadraturaManiglia": "Reframe handle",
+  "video.keyframe": "Keyframes",
+  "video.keyframeAggiungi": "Add a keyframe here",
+  "video.keyframeTogli": "Remove keyframe",
+  "video.keyframeCurva": "Motion",
+  "video.curva.lineare": "Steady",
+  "video.curva.morbido": "Smooth",
+  "video.curva.entra": "Ease in",
+  "video.curva.esce": "Ease out",
+  "video.inquadraturaPersa": "The reframing did not make it into the file: these clips were exported with a fixed frame.",
+  "video.clipSenzaFile": "These clips lost their video file: the settings are still here, but the footage has to be imported again.",
   "video.title": "Video Studio",
   "video.backToDashboard": "Back to dashboard",
   "video.h1": "Edit videos and photos in a snap",
