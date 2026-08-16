@@ -201,6 +201,9 @@ describe("geometria · il fotogramma sul canvas si calcola, non si ricorda", () 
     const verticale = riquadroFotogramma({ larghezza: 1080, altezza: 1920 }, 0, c);
     const orizzontale = riquadroFotogramma({ larghezza: 1920, altezza: 1080 }, 0, c);
     assert.notDeepEqual(verticale, orizzontale);
+    // Due sorgenti misurate danno sempre un riquadro: se qui arrivasse `null`
+    // la prova deve dirlo, non morire su un accesso a proprieta' di nulla.
+    if (!verticale || !orizzontale) throw new Error("due sorgenti misurate, nessun riquadro");
     assert.equal(orizzontale.x, 0);
     assert.ok(verticale.x > 0, "il verticale dovrebbe avere bande laterali");
   });
