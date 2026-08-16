@@ -80,7 +80,10 @@ ${name === 'staging' && stagingFallisce ? 'exit 1' : ''}
 
   const env = {
     ...process.env,
-    PATH: `${bin}:/usr/bin:/bin`,
+    // il PATH comprende la directory del node in uso: nel container di
+    // pubblicazione node sta in /usr/local/bin, non in /usr/bin, e uno
+    // PATH fisso lo renderebbe invisibile ai copioni sotto prova.
+    PATH: `${bin}:${process.execPath.split("/").slice(0, -1).join("/")}:/usr/bin:/bin`,
     IMMAGINIA_PUBLISH_TEST_MODE: '1',
     IMMAGINIA_PUBLISH_REPO: repo,
     IMMAGINIA_PUBLISH_RUN: helpers.run,
