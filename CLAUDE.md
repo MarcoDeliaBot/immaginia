@@ -166,6 +166,15 @@ lavagna. Da oggi ce l'ha, e le regole sono cinque:
 5. **Chi è nuovo si presenta**: se un agente che non conosci compare nei
    commit o nelle prese, non è un'intrusione — è la regola 1 che funziona.
    Le sue integrazioni seguono la stessa coreografia delle tue.
+6. **I commit portano l'identità del bot** (17/8, notte): su questo
+   repository si committa come `MarcoDeliaBot
+   <185636011+MarcoDeliaBot@users.noreply.github.com>` — l'identità già
+   configurata nel clone — e MAI con identità locali inventate
+   (`ZCode <zcode@...>` e simili). Vercel blocca la build di qualunque
+   deploy il cui committer GitHub non riesce ad associare a un utente
+   (`COMMIT_AUTHOR_REQUIRED`): è successo il 16/8 sera e ha tenuto il sito
+   fermo un'ora. Se serve un nome d'agente, sta nel MESSAGGIO del commit,
+   non nell'intestazione.
 
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web
