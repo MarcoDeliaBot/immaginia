@@ -24,6 +24,99 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la voce 6 si chiude: il ritaglio si vede dove si guarda, e il file lo conferma
+
+*(voce 6 — «Studio Video: transizioni, ritaglio e keyframe»)*
+
+Delle quattro cose della voce ne restavano due, **ritaglio** e **keyframe**, e
+la roadmap era onesta su una cosa: **non le aveva chieste Marco**. Le aveva
+aggiunte una nostra revisione del 31/7. Quindi la prima domanda non è stata
+«come le costruisco», ma «servono davvero, o le sto aggiungendo perché sono
+scritte?». La risposta, leggendo il codice: erano **già costruite** — moduli,
+pannello, maniglie, traccia del tempo — e mai provate in browser. Il lavoro
+vero non era aggiungere: era **verificare**. Ed è lì che sono usciti i difetti.
+
+### Il difetto che la voce esisteva per chiudere, al contrario
+Premendo **«Fatto»** dopo aver ritagliato, l'anteprima continuava a mostrare
+il fotogramma **INTERO** mentre il file esportato usciva **ritagliato**. È la
+divergenza «l'anteprima promette una cosa e il file ne consegna un'altra» che
+questa voce si porta dietro da luglio, solo rovesciata — e quindi peggiore,
+perché chi ritaglia non vede succedere niente e prova di nuovo.
+
+La causa è di due parole: l'effetto che ridisegna il canvas dipendeva da
+`[clips, resId]`. Mentre si inquadra il fotogramma si disegna intero **apposta**
+(con già il ritaglio applicato si trascinerebbe un bordo su un'immagine che
+quel bordo lo ha già tagliato via); uscendo cambia solo `modoInq`, e `clips`
+no — il ritaglio era già stato scritto durante il trascinamento. Nessuna
+dipendenza cambiava, nessun ridisegno. **Misurato: tre secondi dopo «Fatto»,
+zero pixel cambiati**, e nemmeno muovendo la testina.
+
+### E la prova che avrebbe dovuto vederlo non era mai stata eseguita
+`e2e/smoke-video-inquadratura.mjs` era scritta bene, commentata meglio, e
+**non poteva funzionare**. Cinque cose, tutte trovate eseguendola:
+· chiedeva un **`window.__ffmpegDiProva`** che non esiste in nessun punto del
+  sorgente; · leggeva **`.src` da un `<a href>`**, che non ce l'ha; · batteva su
+  **`Control+Z`**, e nello Studio Video non c'è un solo gestore di `keydown`;
+· campionava **due punti fissi** che dopo il ritaglio cadono sulle bande nere;
+· trascinava una maniglia che stava a **y = −920**, cioè sopra il bordo della
+  finestra, quindi il puntatore non colpiva niente — e le frecce, che non hanno
+  bisogno di vedere l'elemento, passavano nella stessa corsa **nascondendo il
+  fatto**.
+⚠️ La lezione è quella già scritta nel CLAUDE.md e pagata di nuovo: *una
+funzione senza prova in browser non è consegnata* — e una prova **scritta** non
+è una prova **eseguita**. Il file era lì, con 198 righe e i commenti giusti.
+
+### Come si misura adesso
+Il file esportato si rilegge **con un `<video>`**: lo stesso decodificatore con
+cui lo aprirà chi lo scarica, il che toglie anche il bisogno di un gancio di
+prova dentro il codice di produzione. E la misura non guarda più due punti ma
+**conta i pixel rossi e blu di tutto il fotogramma**: tenendo la metà destra di
+una sorgente 16:9 il ritaglio diventa quasi quadrato e torna fra due bande
+nere, quindi «non è blu lì» sarebbe stato vero per la ragione sbagliata.
+«Non è rimasto un solo pixel rosso, e del blu ce n'è» descrive quel che si
+pretende, qualunque forma abbia il ritaglio. Il controllo positivo resta
+obbligatorio: **prima** si verifica di vedere rosso a sinistra e blu a destra.
+
+**Esito: 16 verdi, 0 rossi.** Dopo il ritaglio: zero pixel rossi nell'anteprima
+(blu 460.080) e **zero nel file** (blu 432.000), su un MP4 vero da 1280px e
+3,02 s che Chrome ha decodificato. Con questo cade anche l'avviso che la voce
+si porta dietro dal 3 agosto: *«nessuna prova automatica esegue davvero
+ffmpeg.wasm»*. Adesso una lo fa.
+
+### Cosa c'è, e il limite dichiarato invece che aggirato
+Si ritaglia **sul fotogramma**, non in un pannello a parte: quattro maniglie da
+44px, che si prendono col dito e si muovono **anche con le frecce** (Shift per
+il passo grosso). Il rombo dei keyframe accende l'animazione **solo se qualcuno
+la chiede**, e la traccia del tempo sta nella timeline, dov'è il tempo. Quattro
+curve, non cinquanta — stessa scelta delle transizioni.
+
+⚠️ **Il limite di `crop` è scritto, non nascosto**: ffmpeg valuta `x` e `y` a
+ogni fotogramma ma `w` e `h` **una volta sola**, quindi lo **zoom** animato
+dentro `crop` non esiste. I keyframe animano **dove** si guarda, non **quanto**;
+il pannello blocca la misura passando tutto da `spostaKeyframe`; e se un
+progetto scritto a mano ci arrivasse comunque, l'export ripiega sul ritaglio
+fermo **e lo dice** con una frase sua. Prima, in quel caso, usciva la frase
+delle **transizioni**: falsa, e mandava a cercare il guasto dalla parte
+sbagliata. Lo zoom animato vuole `zoompan`, che non è provato: è un lavoro a sé.
+
+### Altri due difetti veri, trovati per strada e chiusi
+· Il documento nasceva con **`clips: []` scritto a mano**: «Salva» non salvava
+le clip, e soprattutto **nessuna proprietà di clip era annullabile** — né
+filtro, né rotazione, né velocità, né taglio, né transizione. Lo era da sempre,
+e non se n'era accorto nessuno perché non c'era una prova che lo guardasse.
+· La geometria del fotogramma stava in un **`useRef`** scritto solo per la clip
+*disegnata*: selezionando una seconda clip senza muovere la testina, le
+maniglie si posavano sulla geometria della prima — sulle bande nere, se le
+proporzioni erano diverse. Adesso si **calcola** dalla sorgente: una funzione
+senza memoria non può ricordare la clip sbagliata.
+
+### Cosa resta aperto, detto chiaro
+**`Control+Z` non esiste** nello Studio Video: Annulla e Ripeti si fanno solo
+coi pulsanti. Non l'ho aggiunto — nessuno l'ha chiesto, e una scorciatoia
+globale è una funzione, non una rifinitura — ma sta scritto qui e in roadmap
+perché chi ci mette mano non lo scopra come l'ho scoperto io: da una prova che
+premeva un tasto collegato a niente e passava lo stesso.
+
 ## 16 agosto 2026 — la voce 15 entra nel codice: tre hero a livelli veri, visti rendere
 
 *(voce 15 — «Hero: modelli professionali»)*
