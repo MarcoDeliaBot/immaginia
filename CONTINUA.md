@@ -24,6 +24,43 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la 106 provata dal vivo: il ripiego onora le misure, il fornitore primario è morto
+
+*(voce 106, riaperta dal collaudo di Marco del 13/8)*
+
+### La prova viva
+`scripts/prova-proporzioni-106.ts` chiede generazioni Vere — non mock — per
+ogni preset su entrambe le strade della rotta, e misura i byte con lo stesso
+`misuraImmagine` della consegna. Seconda corsa (16/8, token di produzione):
+
+- **spazio (ripiego)**: quadrato **nato 1024×1024**, orizzontale **nato
+  1216×688**, verticale **nato 688×1216** — rapporto giusto, scarto ~0.
+- **fal (primario)**: **401 su tutti i preset** — «Cannot access application
+  fal-ai/flux. Authentication is required». Il contratto `image_size` parte
+  (si vede nel corpo della richiesta), ma il token di Marco non ha accesso a
+  fal-ai: in produzione ogni generazione cade sul ripiego, sempre.
+- ritratto (3:4) e cartolina (4:3) restano da provare: la terza corsa ha
+  trovato lo Space senza quota ZeroGPU (esaurita dalle prove stesse — segno
+  che erano reali). Il probe accetta i preset per nome, per riprovare solo
+  quelli quando la quota torna.
+
+### Le due conseguenze
+1. **Il difetto del collaudo non c'è più**: i quadrati del 13/8 erano il
+   deploy precedente al fix delle 14/8; il percorso che produzione usa davvero
+   (lo Space, dato che fal è 401) genera nativo nelle misure chieste. Il
+   meccanismo è dimostrato su tre misure diverse, quadrate e non.
+2. **Il primario è un morto che cammina**: ogni immagine paga prima il
+   round-trip fallito di fal. Servono o l'accesso fal-ai riattivato
+   sull'account Hugging Face di Marco (hf.co → Settings → Billing/Providers),
+   o una chiave fal propria, o la decisione di promuovere lo Space a
+   primario e tenere fal solo per il futuro. È una scelta di conto e quota:
+   **decisione di Marco**, con i tre dati sopra.
+
+### Il permane
+Lo script resta nel repo come strumento manuale (spende crediti: non sta nei
+cancelli). Prove: `tsc` ed eslint puliti. Residui della voce: i due preset
+ mancanti (quota), la decisione sul primario (Marco).
+
 ## 16 agosto 2026 — la voce 15 entra nel codice: tre hero a livelli veri, visti rendere
 
 *(voce 15 — «Hero: modelli professionali»)*
