@@ -1231,6 +1231,98 @@ try {
     `il messaggio del pannello viene annunciato (role=${annuncio.ruolo} aria-live=${annuncio.vivo})`,
   );
 
+  // ── 17 · IL CORPO SCELTO A MANO RESTA QUELLO CHE HAI SCELTO ─────────────
+  // Il pannello del corpo lavora sul TESTO selezionato, e dentro una forma
+  // quel testo si rimisura da solo a ogni gesto. Le prove col componente
+  // isolato dicono che la casella consegna il numero giusto; questa dice
+  // l'unica cosa che conta per chi lo fa: che dopo, sul foglio, il testo sia
+  // grande come l'hai chiesto — e che ci resti quando tocchi ancora la forma.
+  const preparaCorpo = await pg.evaluate(async () => {
+    const V = window.__v43;
+    const c = window.__ed.canvas;
+    V.pulisci();
+    await new Promise((r) => setTimeout(r, 400));
+    // Larga apposta: in una casella stretta un corpo grande non ci starebbe e
+    // l'adattamento lo ridurrebbe per un motivo legittimo, cioè la prova
+    // sarebbe verde (o rossa) per il motivo sbagliato.
+    const o = V.forma("processo", 360, 300, 3, 2.4);
+    await new Promise((r) => setTimeout(r, 400));
+    c.fire("mouse:dblclick", { target: o });
+    const label = V.scrivi(o, "poche");
+    if (label.isEditing) label.exitEditing();
+    await new Promise((r) => setTimeout(r, 500));
+    c.setActiveObject(label);
+    c.requestRenderAll();
+    return { corpoPrima: label.fontSize };
+  });
+  await pg.waitForSelector('[data-testid="font-size-input"]', { timeout: 10_000 });
+  check(true, `la casella del corpo compare selezionando la scritta (corpo ${preparaCorpo.corpoPrima}px)`);
+
+  // Il gesto vero: si seleziona quello che c'è scritto e si digita, come fa
+  // una persona. Niente `evaluate` che scriva il valore da sotto.
+  const casella = pg.locator('[data-testid="font-size-input"]');
+  await casella.click();
+  await casella.press("ControlOrMeta+a");
+  await casella.type("44");
+
+  // PRIMA di Invio: la scelta non è ancora partita. È la bozza — e serve a
+  // impedire che «44» arrivi al foglio come «4» e poi «44», cioè due passi.
+  const durante = await pg.evaluate(() => {
+    const label = window.__ed.canvas.getObjects().find((o) => o.attachedTo);
+    return { corpo: label?.fontSize ?? 0, mostrato: document.querySelector('[data-testid="font-size-input"]')?.value };
+  });
+  check(
+    durante.mostrato === "44" && durante.corpo === preparaCorpo.corpoPrima,
+    `mentre si scrive il foglio non si muove (casella «${durante.mostrato}», testo ancora ${durante.corpo}px)`,
+  );
+
+  await casella.press("Enter");
+  await pg.waitForTimeout(600);
+  const dopoInvio = await pg.evaluate(() => {
+    const label = window.__ed.canvas.getObjects().find((o) => o.attachedTo);
+    return { corpo: label?.fontSize ?? 0, base: label?.baseFontSize ?? 0 };
+  });
+  check(dopoInvio.corpo === 44, `con Invio il testo diventa davvero 44 (${dopoInvio.corpo}px)`);
+  check(
+    dopoInvio.base === 44,
+    `e 44 diventa il TETTO da cui riparte l'adattamento (baseFontSize ${dopoInvio.base})`,
+  );
+
+  // Il difetto della voce 43: si tocca ancora la forma e il corpo torna
+  // indietro da solo, perché la ricerca riparte dal tetto vecchio.
+  const dopoTocco = await pg.evaluate(async () => {
+    const c = window.__ed.canvas;
+    const forma = c.getObjects().find((o) => o.name === "diagram");
+    forma.set({ left: forma.left + 40 });
+    forma.setCoords();
+    c.fire("object:moving", { target: forma });
+    c.fire("object:modified", { target: forma });
+    await new Promise((r) => setTimeout(r, 500));
+    const label = c.getObjects().find((o) => o.attachedTo);
+    return { corpo: label?.fontSize ?? 0 };
+  });
+  check(
+    dopoTocco.corpo === 44,
+    `e spostando la forma il corpo NON torna indietro da solo (${dopoTocco.corpo}px)`,
+  );
+
+  // Una casella svuotata non deve mandare al foglio un corpo che non è un
+  // numero: `parseInt("")` dà NaN, che nel progetto salvato diventa `null` —
+  // una scritta senza corpo, che si scopre solo riaprendo.
+  await casella.click();
+  await casella.press("ControlOrMeta+a");
+  await casella.press("Backspace");
+  await casella.press("Enter");
+  await pg.waitForTimeout(400);
+  const dopoVuoto = await pg.evaluate(() => {
+    const label = window.__ed.canvas.getObjects().find((o) => o.attachedTo);
+    return { corpo: label?.fontSize ?? 0 };
+  });
+  check(
+    dopoVuoto.corpo === 44,
+    `svuotare la casella non manda giù un corpo che non è un numero (${dopoVuoto.corpo}px)`,
+  );
+
   await pg.screenshot({ path: "e2e/_testo-diagrammi.png" });
   console.log("screenshot: e2e/_testo-diagrammi.png");
 } catch (error) {
