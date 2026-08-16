@@ -74,6 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/diagrammi`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/sottotitoli`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/video`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/converti-video-audio`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/demo`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/sign-up`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },

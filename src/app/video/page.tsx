@@ -18,6 +18,13 @@ import { Briciole } from "@/components/briciole";
 // ⚠️ IMPORT PER EFFETTO (4/8, voce 32): registra le stringhe dello Studio Video,
 // che non stanno in `en.ts` per non pesare sul pacchetto di ogni pagina.
 import { enVideo } from "@/lib/i18n/en-video";
+
+import {
+  comandiConversioneAudio,
+  conversioneRiuscita,
+  mimeAudio,
+  nomeUscitaAudio,
+} from "@/lib/video/audio-export";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
 registraDizionarioExtra(enVideo);
@@ -320,6 +327,8 @@ export default function VideoStudioPage() {
   const [selId, setSelId] = useState<string | null>(null);
   const [resId, setResId] = useState("landscape");
   const [playing, setPlaying] = useState(false);
+  // voce 158: il formato della conversione audio (MP3 o WAV), scelto dal pannello
+  const [formatoAudio, setFormatoAudio] = useState<"mp3" | "wav">("mp3");
   const [curTime, setCurTime] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
@@ -2120,8 +2129,22 @@ export default function VideoStudioPage() {
   };
 
   // estrai audio dalla clip video selezionata (V1 conservata, per-clip)
-  const extractAudio = async () => {
-    if (!sel || sel.kind !== "video" || busy) return;
+  const extractAudio = async (sorgente: "clip" | "montaggio" = "clip") => {
+    if (busy) return;
+    // voce 158: la sorgente è la clip selezionata OPPURE il montaggio già
+    // esportato (movie.mp4): «estrarre dal montaggio intero» parte dal file
+    // finito, non dalla clip singola.
+    const file =
+      sorgente === "montaggio"
+        ? outFileRef.current
+        : sel?.kind === "video"
+          ? sel.file
+          : null;
+    if (sorgente === "montaggio" && !file) {
+      setError(t("video.esportaPrima"));
+      return;
+    }
+    if (!file) return;
     setBusy(t("video.audio"));
     setProgress(0);
     setError(null);
@@ -2129,22 +2152,44 @@ export default function VideoStudioPage() {
     try {
       const ff = await getFF();
       const { fetchFile } = await import("@ffmpeg/util");
-      const ext = (sel.file.name.match(/\.(\w+)$/)?.[1] || "mp4").toLowerCase();
-      const isMp4 = ["mp4", "mov", "m4v"].includes(ext);
-      const outName = isMp4 ? "audio.m4a" : "audio.ogg";
+      const ext = (file.name.match(/\.(\w+)$/)?.[1] || "mp4").toLowerCase();
       const inName = `a.${ext}`;
-      await ff.writeFile(inName, await fetchFile(sel.file));
-      await ff.exec(["-i", inName, "-vn", "-acodec", "copy", outName]);
-      const data = await ff.readFile(outName);
-      const blob = new Blob([data], { type: isMp4 ? "audio/mp4" : "audio/ogg" });
-      if (!blob.size) throw new Error("output vuoto / empty output");
-      // L'estrazione audio non si condivide col foglio di sistema: e' un file
-      // di lavoro, non un video finito.
+      await ff.writeFile(inName, await fetchFile(file));
+      // voce 158: RICODIFICA per davvero. Fino al 17/8 c'era `-acodec copy`,
+      // che cambiava solo il contenitore (da mp4 un .m4a, dal resto un .ogg)
+      // e non era una conversione. Adesso MP3 (libmp3lame 192k) o WAV
+      // (pcm_s16le), e i byte prodotti vengono riconosciuti prima di dirlo.
+      let formatoOttenuto: "mp3" | "wav" | null = formatoAudio;
+      let blob: Blob | null = null;
+      const ordine: ("mp3" | "wav")[] =
+        formatoAudio === "mp3" ? ["mp3", "wav"] : ["wav"];
+      for (const formato of ordine) {
+        const outName = nomeUscitaAudio(formato);
+        await ff.exec(comandiConversioneAudio(formato, inName, outName)).catch(() => {});
+        const data = await ff.readFile(outName).catch(() => null);
+        await ff.deleteFile(outName).catch(() => {});
+        if (data && conversioneRiuscita(formato, data as Uint8Array)) {
+          blob = new Blob([data], { type: mimeAudio(formato) });
+          formatoOttenuto = formato;
+          break;
+        }
+        formatoOttenuto = null;
+      }
+      if (!blob) {
+        // nessun formato è uscito: quasi sempre il video non ha una traccia
+        // audio. La stringa grezza di ffmpeg non è un messaggio (voce 158c).
+        setError(t("video.noAudio"));
+        return;
+      }
+      // L'audio non si condivide col foglio di sistema: è un file di lavoro.
       outFileRef.current = null;
       setCondivisibile(false);
-      setOut({ name: outName, url: URL.createObjectURL(blob), size: blob.size });
+      setOut({
+        name: nomeUscitaAudio(formatoOttenuto!),
+        url: URL.createObjectURL(blob),
+        size: blob.size,
+      });
       await ff.deleteFile(inName).catch(() => {});
-      await ff.deleteFile(outName).catch(() => {});
     } catch (e: any) {
       setError(String(e?.message || e));
     } finally {
@@ -3101,9 +3146,47 @@ export default function VideoStudioPage() {
                       )}
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <Button size="sm" variant="outline" onClick={extractAudio} disabled={!!busy}>
+                      <div
+                        data-testid="gruppo-audio"
+                        className="inline-flex items-center gap-1 rounded-lg border p-0.5"
+                      >
+                        {(["mp3", "wav"] as const).map((f) => (
+                          <button
+                            key={f}
+                            type="button"
+                            data-testid={`audio-${f}`}
+                            aria-pressed={formatoAudio === f}
+                            onClick={() => setFormatoAudio(f)}
+                            className={cn(
+                              "rounded-md px-2 py-1 text-[12px] font-medium transition",
+                              formatoAudio === f
+                                ? "bg-slate-900 text-white"
+                                : "text-slate-600 hover:bg-slate-100",
+                            )}
+                          >
+                            {f === "mp3" ? t("video.audioMp3") : t("video.audioWav")}
+                          </button>
+                        ))}
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => extractAudio("clip")}
+                        disabled={!!busy || !sel || sel.kind !== "video"}
+                        data-testid="estrai-audio-clip"
+                      >
                         <FileAudio className="mr-1.5 size-4" />
                         {t("video.audio")}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => extractAudio("montaggio")}
+                        disabled={!!busy || !outFileRef.current}
+                        data-testid="estrai-audio-montaggio"
+                        title={outFileRef.current ? undefined : t("video.esportaPrima")}
+                      >
+                        {t("video.audioWhole")}
                       </Button>
                       <button
                         type="button"

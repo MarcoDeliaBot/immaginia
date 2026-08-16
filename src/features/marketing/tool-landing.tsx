@@ -32,6 +32,7 @@ export const TOOL_PAGES = [
   { href: "/sottotitoli", label: "Sottotitoli" },
   { href: "/genera-immagini", label: "Genera immagini" },
   { href: "/rimuovi-sfondo", label: "Rimuovi sfondo" },
+  { href: "/converti-video-audio", label: "Converti video in audio" },
 ] as const;
 
 export interface ToolLandingProps {
