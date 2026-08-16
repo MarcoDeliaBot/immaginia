@@ -19,6 +19,15 @@ export const PRODUCT_EVENT_NAMES = [
   "project_export",
   "client_error",
   "web_performance",
+  // ── Voce 131 (13/8): la conservazione di un'immagine generata ──
+  // Due nomi e non uno: senza il secondo il pannello conterebbe solo i guasti,
+  // e «dieci fallimenti» senza «nove recuperati» è un numero che spaventa
+  // invece di informare. I due valori si leggono da
+  // `lib/conservazione-generata.ts`, che è dove li usa chi registra: qui stanno
+  // nell'elenco perché è **questo** l'elenco dei nomi ammessi, e una stringa
+  // che non c'è dentro non compila.
+  "immagine.conservazione.fallita",
+  "immagine.conservazione.recuperata",
 ] as const;
 
 export type ProductEventName = (typeof PRODUCT_EVENT_NAMES)[number];

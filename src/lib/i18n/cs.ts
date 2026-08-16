@@ -2454,4 +2454,8 @@ export const cs: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "neobsahuje žádné motivy",
   "planner.temi.inCorso": "Používám tvou volbu…",
   "planner.temi.passoRemotoFatto": "Změna ve tvém účtu je už uložená. Zbývá jen krok v tomto zařízení: zopakuj stejnou volbu.",
+  "ai.tenuta.titolo": "Vytvořeno, ale neuloženo mezi tvé obrázky.",
+  "ai.tenuta.spiega": "Neztratil se: už je na plátně. Nový pokus uloží tentýž obrázek — nevytvoří nový a nespotřebuje druhou operaci.",
+  "ai.tenuta.riprova": "Zkusit uložení znovu",
+  "ai.tenuta.ok": "Uloženo. Najdeš ho mezi svými obrázky.",
 };

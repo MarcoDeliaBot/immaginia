@@ -2451,4 +2451,8 @@ export const fr: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ne contient aucun thème",
   "planner.temi.inCorso": "Application de ton choix…",
   "planner.temi.passoRemotoFatto": "La modification dans ton compte est déjà enregistrée. Il ne reste que l’étape sur cet appareil : réessaie le même choix.",
+  "ai.tenuta.titolo": "Générée, mais pas enregistrée dans vos images.",
+  "ai.tenuta.spiega": "Vous ne l'avez pas perdue : elle est déjà sur le plan de travail. Réessayer enregistre cette même image, sans en générer une nouvelle ni consommer une seconde opération.",
+  "ai.tenuta.riprova": "Réessayer l'enregistrement",
+  "ai.tenuta.ok": "Enregistrée. Vous la retrouverez dans vos images.",
 };
