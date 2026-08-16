@@ -99,6 +99,15 @@ try {
     (await pg.getAttribute('[data-testid="periodo-annuale"]', "aria-current")) === "true",
     "si apre sull'annuale, che è il prezzo più basso al mese",
   );
+  // ── ⚠️ IL CONTRASSEGNO «MESI GRATIS» VIVE SOLO SULL'ANNUALE (#147) ─────
+  // Si rendeva SEMPRE, anche col selettore sul mensile, dove promette uno
+  // sconto che non c'è. Deve stare nel DOM una volta sull'annuale e sparire
+  // del tutto sul mensile — non nascosto dalla CSS, proprio assente: niente
+  // testo, niente spazio, niente coda per il lettore di schermo.
+  check(
+    (await pg.locator('[data-testid="prezzi-sconto-annuale"]').count()) === 1,
+    "sull'annuale il contrassegno «mesi gratis» è in pagina, una volta sola",
+  );
   await pg.click('[data-testid="periodo-mensile"]');
   await pg.waitForURL(/periodo=mensile/, { timeout: 15_000 });
   // ⚠️ Si aspetta l'attributo, non il link: `[data-testid="periodo-mensile"]`
@@ -108,6 +117,10 @@ try {
   await pg.waitForSelector('[data-testid="periodo-mensile"][aria-current="true"]', {
     timeout: 15_000,
   });
+  check(
+    (await pg.locator('[data-testid="prezzi-sconto-annuale"]').count()) === 0,
+    "e sul mensile il contrassegno sparisce del tutto dal DOM",
+  );
   check(true, "e scegliendo il mensile la scelta finisce nell'indirizzo");
   await pg.goto(`${BASE_URL}/prezzi`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForSelector('[data-testid="pagina-prezzi"]', { timeout: 30_000 });
@@ -138,6 +151,25 @@ try {
       }`,
     );
   }
+  // ── ⚠️ E LA REGOLA TIENE ANCHE SUL TELEFONO ─────────────────────────────
+  // È dove la riga del selettore è più stretta e più fragile: il contrassegno
+  // deve comparire sull'annuale e sparire sul mensile anche qui, senza lasciare
+  // spazio vuoto. Il viewport è ancora quello stretto del controllo qui sopra.
+  check(
+    (await pg.locator('[data-testid="prezzi-sconto-annuale"]').count()) === 1,
+    "su telefono, sull'annuale il contrassegno c'è",
+  );
+  await pg.click('[data-testid="periodo-mensile"]');
+  await pg.waitForSelector('[data-testid="periodo-mensile"][aria-current="true"]', {
+    timeout: 15_000,
+  });
+  check(
+    (await pg.locator('[data-testid="prezzi-sconto-annuale"]').count()) === 0,
+    "e su telefono, sul mensile, non resta né badge né spazio",
+  );
+  // Si torna allo stato predefinito (annuale) prima delle misure a valle.
+  await pg.goto(`${BASE_URL}/prezzi`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="pagina-prezzi"]', { timeout: 30_000 });
   await pg.setViewportSize({ width: 1400, height: 1000 });
 
   // Titolo e schede dei codici devono condividere davvero la stessa griglia.
