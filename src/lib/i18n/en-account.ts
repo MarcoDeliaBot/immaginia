@@ -99,4 +99,11 @@ export const enAccount = {
   "account.linked.lastOne": "This is your only way to sign in, so it can’t be removed. Add a password or connect another provider first.",
   "account.linked.lastRefused": "It can’t be removed: it’s your only way to sign in.",
   "account.linked.failed": "{p} couldn’t be disconnected. Try again in a moment.",
+  "account.contatti.titolo": "Who can contact you",
+  "account.contatti.desc": "Requests arrive here, without anyone seeing your email address. A conversation starts only when you accept.",
+  "account.contatti.tutti": "Anyone with an account",
+  "account.contatti.seguo": "Only people I follow",
+  "account.contatti.nessuno": "No one — contacts off",
+  "account.contatti.salvato": "Choice saved",
+  "account.contatti.errore": "It didn't work. Try again.",
 } as const;

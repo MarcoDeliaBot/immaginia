@@ -9,7 +9,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Ban, Check, Clock, Flag, Globe, Link2, Loader2, Mail, MapPin, MoreHorizontal, Sparkles, UserPlus, UserCheck, Users, Volume2, VolumeX, X as XIcon } from "lucide-react";
+import { Ban, Check, Clock, Flag, Globe, Link2, Loader2, Mail, MapPin, MoreHorizontal, Send, Sparkles, UserPlus, UserCheck, Users, Volume2, VolumeX, X as XIcon } from "lucide-react";
 // (Mail riusata anche per il bottone Messaggio S4)
 
 import { cn } from "@/lib/utils";
@@ -19,6 +19,7 @@ import { toggleLikeRequest } from "@/features/social/like";
 import { toggleFollowRequest } from "@/features/social/follow";
 import { friendAction, fetchFriendRequests, FriendRequest } from "@/features/social/friend";
 import { ReportDialog } from "@/features/social/report-dialog";
+import { ContactDialog } from "@/features/social/contact-dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,6 +52,18 @@ interface Profile {
   friendCount?: number;
   blockedByMe?: boolean;
   mutedByMe?: boolean;
+  // Voce 36: che cosa si puo' fare, riguardo al contatto, DA QUI.
+  // ⚠️ `puoi: false` non dice mai perche': tre motivi diversi — porta chiusa,
+  // «solo chi seguo», blocco — arrivano identici, e devono restare identici.
+  // Un'interfaccia che li distingue diventa un modo per scoprire chi ti ha
+  // bloccato. Il perche' vero resta sul server, che e' anche l'unico a
+  // rifiutare davvero: qui si spegne un bottone, la' si nega l'azione.
+  contatti?: {
+    aperti: boolean;
+    puoi: boolean;
+    inAttesa: boolean;
+    accettata: boolean;
+  };
 }
 
 const countryName = (code?: string | null, lang?: string) => {
@@ -122,6 +135,7 @@ export function ProfileClient({
   >([]);
   const [requests, setRequests] = useState<FriendRequest[]>([]);
   const [reportOpen, setReportOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -437,8 +451,32 @@ export function ProfileClient({
                     )}
                   </button>}
                   {!profile.blockedByMe && <FriendButton status={profile.friendStatus ?? "none"} onClick={onFriend} />}
+                  {/* Voce 36 — «Contatta»: la via di chi cerca qualcuno con cui
+                      lavorare e non e' un amico. Compare solo se quella persona
+                      riceve richieste E chi guarda ne puo' aprire una adesso;
+                      con una gia' in attesa il bottone lascia il posto allo
+                      stato, perche' insistere non e' un'azione. */}
+                  {!profile.blockedByMe && profile.contatti?.puoi && (
+                    <button
+                      type="button"
+                      data-testid="contact-btn"
+                      onClick={() => setContactOpen(true)}
+                      className="h-10 px-4 rounded-full border bg-white text-[14px] font-medium text-slate-700 inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
+                    >
+                      <Send className="size-4" /> {t("contatti.bottone")}
+                    </button>
+                  )}
+                  {!profile.blockedByMe && profile.contatti?.inAttesa && (
+                    <span
+                      data-testid="contact-pending"
+                      className="h-10 px-4 rounded-full border border-amber-200 bg-amber-50 text-[14px] font-medium text-amber-800 inline-flex items-center gap-2"
+                    >
+                      <Clock className="size-4" /> {t("contatti.inAttesa")}
+                    </span>
+                  )}
                   {/* S4 — messaggi privati: solo tra amici */}
-                  {!profile.blockedByMe && profile.friendStatus === "friends" && (
+                  {!profile.blockedByMe &&
+                    (profile.friendStatus === "friends" || profile.contatti?.accettata) && (
                     <Link
                       href={`/messages?to=${profile.handle}`}
                       data-testid="msg-btn"
@@ -582,6 +620,21 @@ export function ProfileClient({
           onClose={() => setReportOpen(false)}
           targetType="profile"
           targetId={profile.handle}
+        />
+      )}
+      {profile && (
+        <ContactDialog
+          open={contactOpen}
+          onClose={() => setContactOpen(false)}
+          handle={profile.handle}
+          nome={profile.name}
+          onInviata={() =>
+            setProfile((p) =>
+              p
+                ? { ...p, contatti: { ...(p.contatti ?? { aperti: true, accettata: false }), puoi: false, inAttesa: true } }
+                : p,
+            )
+          }
         />
       )}
     </div>

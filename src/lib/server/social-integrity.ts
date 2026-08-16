@@ -8,7 +8,8 @@ export type SocialMutation =
   | "follow"
   | "comment"
   | "remix"
-  | "report";
+  | "report"
+  | "contatto";
 
 const POLICIES: Record<
   SocialMutation,
@@ -19,6 +20,12 @@ const POLICIES: Record<
   comment: { limit: 30, windowMs: 15 * 60_000 },
   remix: { limit: 20, windowMs: 60 * 60_000 },
   report: { limit: 20, windowMs: 24 * 60 * 60_000 },
+  // ⚠️ Voce 36: cinque al giorno, ed e' il numero piu' basso di tutti apposta.
+  // Le altre mutazioni le subisce un contenuto; una richiesta di contatto la
+  // subisce una PERSONA, che deve leggerla e decidere. Cinque bastano
+  // abbondantemente a chi cerca davvero qualcuno con cui lavorare, e non
+  // bastano a chi distribuisce volantini.
+  contatto: { limit: 5, windowMs: 24 * 60 * 60_000 },
 };
 
 export const consumeSocialMutation = (

@@ -29,7 +29,12 @@ test("l'elenco delle chiavi e' chiuso, e una chiave inventata non passa", () => 
   }
   assert.ok(!eChiavePreferenza(null));
   assert.ok(!eChiavePreferenza(42));
-  assert.equal(CHIAVI_PREFERENZA.length, 1);
+  assert.ok(eChiavePreferenza("contatti"));
+  // ⚠️ Si confronta l'ELENCO, non la sua lunghezza. Un numero va ritoccato a
+  // ogni chiave nuova e non dice quali siano: resterebbe verde anche il giorno
+  // in cui una chiave sparisce e un'altra prende il suo posto — che e' il
+  // giorno in cui una preferenza smette di salvarsi senza che nessuno lo veda.
+  assert.deepEqual([...CHIAVI_PREFERENZA], ["barra-editor", "contatti"]);
 });
 
 test("il tetto sul valore c'e' ed e' abbondante per quello che serve davvero", () => {
