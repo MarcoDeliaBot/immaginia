@@ -20,7 +20,6 @@ import { quadroEsecuzione } from "@/lib/ambiente-esecuzione";
 
 import "./admin-tema.css";
 import "./admin-componenti.css";
-import { SCRIPT_TEMA } from "./admin-tema";
 import { AdminShell } from "./admin-shell";
 
 export const metadata: Metadata = {
@@ -33,13 +32,13 @@ export const metadata: Metadata = {
 
 const AdminLayout = ({ children }: { children: React.ReactNode }) => (
   <>
-    {/* ⚠️ Questo script gira PRIMA che React monti qualsiasi cosa, ed è l'unico
-      * modo di non far lampeggiare il tema sbagliato a ogni caricamento.
-      * `beforeInteractive` di `next/script` non serve e non basterebbe: è
-      * pensato per i tag esterni, mentre qui ci vogliono due righe eseguite
-      * subito, in linea, senza aspettare nessuna rete. Il contenuto è una
-      * costante nostra, non arriva da nessun dato: vedi `admin-tema.tsx`. */}
-    <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+    {/* ⚠️ QUI NON C'È PIÙ NESSUNO SCRIPT DEL TEMA (voce 132, 15/8).
+      * Ce n'era uno, e faceva il suo mestiere: applicava il tema della console
+      * prima del primo disegno. Il guaio è che applicava il tema DELLA CONSOLE,
+      * ricordato in una chiave tutta sua — quindi `/admin` poteva essere chiara
+      * con il resto del sito scuro. Adesso lo script sta nel layout RADICE e
+      * vale per tutte le pagine: la console eredita la stessa scelta, con la
+      * stessa garanzia sul primo disegno e una riga in meno da mantenere. */}
     <div className="adm">
       {/* ⚠️ L'ambiente si legge QUI, sul server, e scende come proprietà: è un
         * dato vero (`VERCEL_ENV`), non un'ipotesi del browser. Il guscio è un

@@ -63,15 +63,15 @@ export function CreatorProgramRoadmap() {
     <section
       data-testid="roadmap-creators-program"
       aria-labelledby="creators-roadmap-title"
-      className="border-t border-white/10 bg-[#0f1115] text-[#f3f5f9]"
+      className="border-t border-rm-bordo bg-rm-bg text-rm-fg"
     >
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-fuchsia-300">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-rm-creator">
               Programma Creator
             </p>
-            <span className="rounded-full border border-amber-700 bg-amber-950 px-3 py-1 text-[13px] font-bold text-amber-200">
+            <span className="rounded-full border border-rm-nota-bordo bg-rm-nota-fondo px-3 py-1 text-[13px] font-bold text-rm-nota">
               Una direzione · non un programma aperto
             </span>
           </div>
@@ -82,7 +82,7 @@ export function CreatorProgramRoadmap() {
             Immaginia Creators: prima la reputazione, il denaro solo quando ci
             sarà.
           </h2>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-rm-fg-3">
             Non apriremo un deposito incontrollato di modelli, e non apriremo
             candidature retribuite finché Immaginia non incassa: promettere un
             compenso che il conto non regge è il modo più rapido di bruciare la
@@ -95,26 +95,26 @@ export function CreatorProgramRoadmap() {
           {phases.map((item) => (
             <li
               key={item.phase}
-              className="rounded-2xl border border-white/10 bg-[#171a21] p-5"
+              className="rounded-2xl border border-rm-bordo bg-rm-superficie p-5"
             >
-              <p className="text-[13px] font-black uppercase tracking-[0.14em] text-fuchsia-300">
+              <p className="text-[13px] font-black uppercase tracking-[0.14em] text-rm-creator">
                 {item.phase}
               </p>
-              <h3 className="mt-2 text-xl font-bold text-white">{item.title}</h3>
-              <p className="mt-3 text-[15px] leading-7 text-slate-400">{item.text}</p>
+              <h3 className="mt-2 text-xl font-bold text-rm-fg">{item.title}</h3>
+              <p className="mt-3 text-[15px] leading-7 text-rm-muted">{item.text}</p>
             </li>
           ))}
         </ol>
 
-        <div className="mt-8 grid gap-6 rounded-3xl border border-violet-900/70 bg-violet-950/25 p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mt-8 grid gap-6 rounded-3xl border border-rm-corso-bordo-2 bg-rm-corso-fondo-tenue p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-[13px] font-black uppercase tracking-[0.16em] text-violet-300">
+            <p className="text-[13px] font-black uppercase tracking-[0.16em] text-rm-corso-2">
               Regole non negoziabili
             </p>
-            <h3 className="mt-3 text-2xl font-black text-white">
+            <h3 className="mt-3 text-2xl font-black text-rm-fg">
               Quando arriverà, non scaricherà il rischio sui creator.
             </h3>
-            <p className="mt-4 text-[16px] leading-7 text-slate-300">
+            <p className="mt-4 text-[16px] leading-7 text-rm-fg-3">
               Le regole si scrivono adesso, che non ci sono soldi in gioco:
               scriverle dopo vorrebbe dire scriverle mentre qualcuno aspetta di
               essere pagato. Queste valgono da subito come impegno, e nessuna di
@@ -126,11 +126,11 @@ export function CreatorProgramRoadmap() {
             {safeguards.map((rule) => (
               <li
                 key={rule}
-                className="flex gap-3 rounded-2xl border border-white/10 bg-black/15 p-4 text-[15px] leading-6 text-slate-200"
+                className="flex gap-3 rounded-2xl border border-rm-bordo bg-rm-velo p-4 text-[15px] leading-6 text-rm-fg-2"
               >
                 <span
                   aria-hidden="true"
-                  className="mt-2 size-2 shrink-0 rounded-full bg-fuchsia-400"
+                  className="mt-2 size-2 shrink-0 rounded-full bg-rm-creator-pieno"
                 />
                 <span>{rule}</span>
               </li>
@@ -138,7 +138,7 @@ export function CreatorProgramRoadmap() {
           </ul>
         </div>
 
-        {/* ⚠️ `text-slate-400`, NON `text-slate-500` (3/8). Su questo fondo
+        {/* ⚠️ `text-rm-muted`, NON `text-rm-muted-2` (3/8). Su questo fondo
             (#0f1115) lo slate-500 dà un contrasto di **3,97:1** — misurato da
             axe sulla pagina servita, non calcolato a mano — e la soglia per un
             testo da 14px è 4,5:1. Ha tenuto `main` rosso per dodici ore e la
@@ -146,7 +146,7 @@ export function CreatorProgramRoadmap() {
             deploya anche quando la CI è rossa. Lo slate-400 misura zero
             violazioni ed è già il colore usato dalle schede qui sopra: non è
             una scelta estetica nuova, è quella che il componente aveva già. */}
-        <p className="mt-6 text-[14px] leading-6 text-slate-400">
+        <p className="mt-6 text-[14px] leading-6 text-rm-muted">
           Nessuna percentuale, nessun compenso e nessun paese sono stati decisi,
           e finché non lo saranno non troverai un numero scritto qui. Questa
           sezione registra la direzione e le condizioni che dovrà rispettare, non

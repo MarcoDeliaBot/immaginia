@@ -42,6 +42,24 @@ body {
     --scintilla: 36 100% 62%;          /* ambra #FFB13D */
     --fucsia: 293 69% 49%;             /* #C026D3 */
 
+    /* ── I RUOLI CHE MANCAVANO PER UNA MIGRAZIONE VERA (voce 132) ──
+     * I token qui sopra sono quelli di shadcn e coprono il caso «una carta su
+     * un fondo». Non bastano: appena si scende nei gusci veri servono un
+     * GRADINO sopra il fondo (pannelli, barre, intestazioni) e un VELO per le
+     * finestre modali. Senza questi due nomi ogni pannello torna a `bg-white` e
+     * ogni velo a `bg-black/50` — che e' il modo esatto in cui una migrazione
+     * «per token» resta finta: verde nei file, chiara sullo schermo.
+     *
+     * ⚠️ `--superficie` e `--superficie-2` sono TERNE HSL, come tutti i token
+     * qui sopra, e si consumano con `hsl(var(...))`: e' il contratto che
+     * `tailwind.config.ts` si aspetta. `--sovrapposizione` invece e' un colore
+     * COMPLETO, perche' ha bisogno dell'alfa e una terna non puo' portarlo:
+     * si usa con `var(--sovrapposizione)` e basta. Sono due contratti diversi
+     * apposta, e i nomi lo dicono. */
+    --superficie: 0 0% 100%;           /* pannelli sollevati sul fondo */
+    --superficie-2: 260 53% 97%;       /* il gradino dopo: barre, intestazioni */
+    --sovrapposizione: rgb(26 21 51 / 0.45); /* il velo dietro le finestre */
+
     --radius: 0.75rem;                 /* 12px */
   }
 
@@ -76,6 +94,14 @@ body {
 
     --scintilla: 36 100% 62%;
     --fucsia: 293 69% 49%;
+
+    /* Gli stessi ruoli, per la notte. Il gradino e' piu' CHIARO del fondo:
+     * al buio un pannello si stacca salendo di luminosita', non scendendo —
+     * al contrario di quello che fa di giorno un'ombra. Il velo e' piu' denso,
+     * perche' su fondo scuro un velo al 45% non separa piu' niente. */
+    --superficie: 250 40% 16%;
+    --superficie-2: 250 34% 21%;
+    --sovrapposizione: rgb(0 0 0 / 0.65);
   }
 }
 

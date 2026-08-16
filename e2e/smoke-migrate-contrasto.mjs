@@ -165,8 +165,9 @@ try {
 
   for (const tema of ["scuro", "chiaro"]) {
     await pg.evaluate((t) => {
-      if (t === "chiaro") document.documentElement.setAttribute("data-adm-tema", "chiaro");
-      else document.documentElement.removeAttribute("data-adm-tema");
+      // Voce 132: l'attributo del tema e' globale (`data-tema`), non piu' della
+      // sola console; e i suoi valori sono «giorno» e «notte».
+      document.documentElement.setAttribute("data-tema", t === "chiaro" ? "giorno" : "notte");
     }, tema);
 
     for (const s of STATI) {
@@ -204,7 +205,7 @@ try {
   // La riga che spiega il numero: e' quella che risponde a «la migrazione ha
   // funzionato?» quando il conto non cambia, e si vede solo nello stato buono.
   stato = STATI[0];
-  await pg.evaluate(() => document.documentElement.removeAttribute("data-adm-tema"));
+  await pg.evaluate(() => document.documentElement.setAttribute("data-tema", "notte"));
   await pg.locator('[data-testid="demo-migrazione"] button').first().click();
   await pg.waitForSelector('[data-testid="migrate-nota"]', { timeout: 20_000 });
   const verdetto = await pg.locator('[data-testid="migrate-verdetto"]').innerText();

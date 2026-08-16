@@ -1,0 +1,159 @@
+"use client";
+
+import { useRef } from "react";
+
+import { SCELTE_TEMA, type SceltaTema } from "@/lib/tema/nucleo";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL COMANDO A TRE VIE — Giorno / Notte / Sistema (voce 132)
+//
+// ── ⚠️ PERCHÉ NON C'È NEMMENO UNA PAROLA VISIBILE QUI DENTRO ──
+// Le etichette arrivano tutte da `etichette`, tipizzate e obbligatorie. Non è
+// purismo: al 15/8 i dizionari delle 36 lingue sono di un'altra lavorazione
+// (voce 125/126) e non si toccano. Scrivere qui «Giorno» in italiano avrebbe
+// voluto dire consegnare un comando che parla una lingua sola a un sito che ne
+// parla 36, e poi dover ricordare di tornarci. Così il componente è finito, e
+// quando i dizionari si liberano si aggiungono le chiavi e lo si monta.
+//
+// Il componente è CONTROLLATO: non sa dove la scelta viene ricordata, non parla
+// con `localStorage`, non tocca il documento. Riceve `valore` e chiama
+// `onCambia`. Chi lo monta lo collega a `useTema()`, che è dove vivono la
+// persistenza e l'ascolto del sistema operativo.
+//
+// ── LE TRE VIE SONO TRE, NON DUE PIÙ UNA ──
+// «Sistema» non è uno stato speciale: è una scelta come le altre, e si può
+// tornarci quando si vuole. Tornarci deve RIACCENDERE l'automatismo, cioè la
+// pagina deve subito prendere il colore che il sistema operativo ha in quel
+// momento — non restare sull'ultimo colore scelto a mano. Quella parte la fa il
+// motore (`lib/tema/motore.ts`); qui si garantisce che la terza via esista e sia
+// raggiungibile da tastiera come le altre.
+//
+// ── ⚠️ IL COMPORTAMENTO DA TASTIERA È QUELLO DI UN GRUPPO DI RADIO ──
+// Non è una fila di pulsanti. In un `radiogroup` il Tab entra e esce dal gruppo
+// UNA volta (tabindex mobile: solo la voce scelta è raggiungibile con Tab), e
+// dentro ci si muove con le frecce — che spostano il fuoco E scelgono. È quello
+// che uno screen reader annuncia come «gruppo, 1 di 3, selezionato», ed è la
+// ragione per cui non si usano tre `<button>` indipendenti: con quelli il Tab
+// costerebbe tre pressioni e nessuno saprebbe che le tre voci sono alternative.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface EtichetteTema {
+  /** Nome accessibile del gruppo. Non è un titolo visibile: è ciò che annuncia
+   *  lo screen reader quando il fuoco entra («Aspetto», «Appearance»…). */
+  gruppo: string;
+  giorno: string;
+  notte: string;
+  sistema: string;
+}
+
+export interface SelettoreTemaProps {
+  valore: SceltaTema;
+  onCambia: (scelta: SceltaTema) => void;
+  etichette: EtichetteTema;
+  className?: string;
+}
+
+/** Le tre voci nell'ordine in cui si mostrano e in cui le frecce le percorrono. */
+const ORDINE: readonly SceltaTema[] = SCELTE_TEMA;
+
+export const SelettoreTema = ({
+  valore,
+  onCambia,
+  etichette,
+  className,
+}: SelettoreTemaProps) => {
+  const gruppo = useRef<HTMLDivElement>(null);
+
+  /** Sposta il fuoco sulla voce `indice` e la sceglie, come vuole il pattern. */
+  const vaiA = (indice: number) => {
+    const quante = ORDINE.length;
+    // Il resto sempre positivo: da «Giorno» con freccia sinistra si arriva a
+    // «Sistema», non a `-1`.
+    const scelta = ORDINE[((indice % quante) + quante) % quante];
+    onCambia(scelta);
+    gruppo.current
+      ?.querySelector<HTMLButtonElement>(`[data-scelta="${scelta}"]`)
+      ?.focus();
+  };
+
+  const allaTastiera = (evento: React.KeyboardEvent<HTMLButtonElement>, indice: number) => {
+    switch (evento.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        evento.preventDefault();
+        vaiA(indice + 1);
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        evento.preventDefault();
+        vaiA(indice - 1);
+        break;
+      case "Home":
+        evento.preventDefault();
+        vaiA(0);
+        break;
+      case "End":
+        evento.preventDefault();
+        vaiA(ORDINE.length - 1);
+        break;
+      case " ":
+      case "Enter":
+        // Il `<button>` nativo già attiva con Spazio e Invio, ma solo dopo aver
+        // tradotto il tasto in un clic: dichiararlo qui rende il comportamento
+        // indipendente da quella traduzione, ed è ciò che la prova esercita.
+        evento.preventDefault();
+        onCambia(ORDINE[indice]);
+        break;
+      default:
+        break;
+    }
+  };
+
+  return (
+    <div
+      ref={gruppo}
+      role="radiogroup"
+      aria-label={etichette.gruppo}
+      className={className}
+      data-tocco-comodo
+    >
+      {ORDINE.map((scelta, indice) => {
+        const scelto = scelta === valore;
+        return (
+          <button
+            key={scelta}
+            type="button"
+            role="radio"
+            aria-checked={scelto}
+            data-scelta={scelta}
+            // ⚠️ Il tabindex mobile: fuori dal gruppo si entra sulla voce
+            // scelta, non sulla prima. Senza, il Tab si ferma tre volte e il
+            // gruppo smette di comportarsi da gruppo.
+            tabIndex={scelto ? 0 : -1}
+            onClick={() => onCambia(scelta)}
+            onKeyDown={(evento) => allaTastiera(evento, indice)}
+            className={[
+              // 44px pieni: è il minimo tocco comodo che il progetto si è dato
+              // il 4/8, e vale anche qui perché questo comando finirà in una
+              // barra su telefono.
+              "inline-flex min-h-[44px] min-w-[44px] items-center justify-center",
+              "rounded-full px-4 text-sm font-semibold",
+              // Il fuoco si VEDE: `focus-visible` e non `focus`, così il
+              // contorno compare a chi naviga da tastiera e non a chi clicca.
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              // Niente animazioni decorative, e quel poco sparisce per chi ha
+              // chiesto meno movimento.
+              "transition-colors motion-reduce:transition-none",
+              scelto
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-superficie-2",
+            ].join(" ")}
+          >
+            {etichette[scelta]}
+          </button>
+        );
+      })}
+    </div>
+  );
+};

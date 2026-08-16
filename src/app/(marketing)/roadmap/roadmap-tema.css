@@ -1,0 +1,174 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * /roadmap — I RUOLI CROMATICI DELLA PAGINA (voce 132, 15/8)
+ *
+ * ── PERCHÉ QUESTA PAGINA HA UN FOGLIO PROPRIO ──
+ * È la pagina da cui è nata la voce: il 13/8 Marco l'ha collaudata e l'ha
+ * trovata scura qualunque tema avesse scelto. Il fondo era scritto a mano nel
+ * sorgente (`bg-[#0f1115] text-[#f3f5f9]`) e sopra ci stavano un centinaio di
+ * utilità tarate per quel fondo — `text-slate-300`, `border-white/10`,
+ * `bg-emerald-950` — cioè un tema intero incollato dentro il JSX.
+ *
+ * Quei colori NON sono i token globali del sito: la roadmap ha un linguaggio
+ * suo, fatto di stati (fatto, in corso, da guardare, informazione) che altrove
+ * non esistono. Tradurli in `--background`/`--card` avrebbe voluto dire o
+ * perdere gli stati o gonfiare la tavolozza globale con roba che una pagina
+ * sola usa. Quindi: ruoli di pagina, con il prefisso `--rm-`, sullo stesso
+ * modello con cui la console Admin tiene i suoi `--adm-` (`admin-tema.css`).
+ *
+ * ── ⚠️ IL PREFISSO NON È DECORATIVO ──
+ * Stessa ragione scritta in `admin-tema.css`: nomi come `--border` o `--muted`
+ * esistono già in `globals.css`, dove NON sono colori ma terne HSL consumate
+ * come `hsl(var(--border))`. Ridefinirli qui produrrebbe `hsl(#ffffff…)`, che
+ * non è un colore, per ogni classe Tailwind che li usa.
+ *
+ * ── ⚠️ I VALORI SONO IN ESADECIMALE, E C'È UN MOTIVO ──
+ * Non è pigrizia rispetto all'`oklch` della console: `tests/roadmap-tema.test.ts`
+ * LEGGE questo file, costruisce le due tavolozze e CALCOLA i rapporti di
+ * contrasto con le stesse funzioni che usa il controllo di contrasto
+ * dell'editor. Quelle funzioni leggono esadecimale e `rgb()`. Un valore che la
+ * prova non sa leggere è un valore che nessuno misura più.
+ *
+ * ── ⚠️ LA NOTTE STA IN `:root`, IL GIORNO IN `[data-tema="giorno"]` ──
+ * Non è simmetrico apposta. Lo script d'avvio scrive sempre `data-tema`, quindi
+ * il caso «attributo assente» non esiste in una pagina viva; ma se un giorno lo
+ * script non girasse — JavaScript spento e nessun cookie — la pagina resterebbe
+ * scura com'è sempre stata, invece di restare senza colori. Stessa scelta della
+ * console Admin, per la stessa ragione.
+ *
+ * ── CHE COSA NON È CAMBIATO ──
+ * Nessun contenuto, nessuna gerarchia, nessuna misura, nessun raggio. Di notte
+ * la pagina è quella di prima: i valori qui sotto sono gli stessi colori che il
+ * JSX aveva scritto a mano — con due sole eccezioni dichiarate, i due grigi più
+ * spenti (`--rm-muted-2`, era `slate-500`) alzati perché sotto 4.5:1 anche sul
+ * fondo scuro. Un contrasto insufficiente non si conserva per fedeltà.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── NEUTRI ── */
+  --rm-bg: #0f1115;
+  --rm-superficie: #171a21;
+  --rm-superficie-2: rgb(255 255 255 / 0.05);
+  --rm-superficie-3: rgb(255 255 255 / 0.1);
+  --rm-velo: rgb(0 0 0 / 0.15);
+
+  --rm-fg: #f3f5f9;
+  --rm-fg-2: #e2e8f0;
+  --rm-fg-3: #cbd5e1;
+  --rm-muted: #94a3b8;
+  --rm-muted-2: #8b95a5;
+
+  --rm-bordo: rgb(255 255 255 / 0.1);
+  --rm-bordo-2: rgb(255 255 255 / 0.15);
+  --rm-bordo-forte: rgb(255 255 255 / 0.3);
+
+  /* ── IL MARCHIO ──
+   * Identico nei due temi: il pulsante pieno è viola→fucsia con scritta bianca
+   * di giorno come di notte, esattamente come `--adm-on-accent` nella console.
+   * Sono ruoli lo stesso, e non `text-white` scritto a mano, perché così la
+   * regola «ogni colore passa da un ruolo» non ha eccezioni da ricordare. */
+  --rm-marchio-da: #7c3aed;
+  --rm-marchio-a: #c026d3;
+  --rm-su-marchio: #ffffff;
+
+  /* ── FATTO (verde) ── */
+  --rm-ok: #6ee7b7;
+  --rm-ok-2: #a7f3d0;
+  --rm-ok-pieno: #34d399;
+  --rm-ok-fondo: #022c22;
+  --rm-ok-fondo-tenue: rgb(2 44 34 / 0.3);
+  --rm-ok-bordo: #047857;
+  --rm-ok-bordo-2: #064e3b;
+
+  /* ── IN CORSO (viola) ── */
+  --rm-corso: #ddd6fe;
+  --rm-corso-2: #c4b5fd;
+  --rm-corso-scelto: #ffffff;
+  --rm-corso-fondo: #2e1065;
+  --rm-corso-fondo-tenue: rgb(46 16 101 / 0.25);
+  --rm-corso-pieno-tenue: rgb(124 58 237 / 0.25);
+  --rm-corso-bordo: #6d28d9;
+  --rm-corso-bordo-2: rgb(76 29 149 / 0.7);
+  --rm-corso-bordo-forte: #8b5cf6;
+
+  /* ── DA GUARDARE (ambra) ── */
+  --rm-nota: #fde68a;
+  --rm-nota-2: #fef3c7;
+  --rm-nota-3: #fcd34d;
+  --rm-nota-fondo: #451a03;
+  --rm-nota-fondo-tenue: rgb(69 26 3 / 0.3);
+  --rm-nota-fondo-medio: rgb(69 26 3 / 0.6);
+  --rm-nota-bordo: #b45309;
+  --rm-nota-bordo-2: #78350f;
+
+  /* ── INFORMAZIONE (cielo) ── */
+  --rm-info: #7dd3fc;
+  --rm-info-2: #bae6fd;
+  --rm-info-tenue: rgb(125 211 252 / 0.3);
+  --rm-info-fondo: #082f49;
+  --rm-info-fondo-tenue: rgb(8 47 73 / 0.3);
+  --rm-info-bordo: rgb(12 74 110 / 0.7);
+
+  /* ── PROGRAMMA CREATORI (fucsia) ── */
+  --rm-creator: #f0abfc;
+  --rm-creator-pieno: #e879f9;
+}
+
+/* ── IL GIORNO ──
+ * Ridefinisce SOLO ciò che cambia: le tinte degli stati restano riconoscibili
+ * (verde è fatto, ambra è da guardare) ma si scuriscono, perché lo stesso tono
+ * che si legge su fondo quasi nero è illeggibile su carta. I fondi tenui si
+ * ribaltano: da «un velo scuro sul nero» a «un velo del tono sul bianco». */
+:root[data-tema="giorno"] {
+  --rm-bg: #faf8f5;
+  --rm-superficie: #ffffff;
+  --rm-superficie-2: rgb(26 21 51 / 0.04);
+  --rm-superficie-3: rgb(26 21 51 / 0.07);
+  --rm-velo: rgb(26 21 51 / 0.06);
+
+  --rm-fg: #1a1533;
+  --rm-fg-2: #2c2545;
+  --rm-fg-3: #453d63;
+  --rm-muted: #5f5b78;
+  --rm-muted-2: #66627d;
+
+  --rm-bordo: rgb(26 21 51 / 0.12);
+  --rm-bordo-2: rgb(26 21 51 / 0.18);
+  --rm-bordo-forte: rgb(26 21 51 / 0.35);
+
+  --rm-ok: #046c4e;
+  --rm-ok-2: #065f46;
+  --rm-ok-pieno: #059669;
+  --rm-ok-fondo: #ecfdf5;
+  --rm-ok-fondo-tenue: rgb(4 108 78 / 0.08);
+  --rm-ok-bordo: #6ee7b7;
+  --rm-ok-bordo-2: #a7f3d0;
+
+  --rm-corso: #5b21b6;
+  --rm-corso-2: #6d28d9;
+  --rm-corso-scelto: #4c1d95;
+  --rm-corso-fondo: #f5f3ff;
+  --rm-corso-fondo-tenue: rgb(124 58 237 / 0.08);
+  --rm-corso-pieno-tenue: rgb(124 58 237 / 0.14);
+  --rm-corso-bordo: #c4b5fd;
+  --rm-corso-bordo-2: rgb(124 58 237 / 0.35);
+  --rm-corso-bordo-forte: #7c3aed;
+
+  --rm-nota: #8a4c07;
+  --rm-nota-2: #7c4308;
+  --rm-nota-3: #8f5308;
+  --rm-nota-fondo: #fffbeb;
+  --rm-nota-fondo-tenue: rgb(138 76 7 / 0.08);
+  --rm-nota-fondo-medio: rgb(138 76 7 / 0.16);
+  --rm-nota-bordo: #fcd34d;
+  --rm-nota-bordo-2: #fde68a;
+
+  --rm-info: #075985;
+  --rm-info-2: #0b4f75;
+  --rm-info-tenue: rgb(7 89 133 / 0.35);
+  --rm-info-fondo: #f0f9ff;
+  --rm-info-fondo-tenue: rgb(7 89 133 / 0.08);
+  --rm-info-bordo: rgb(7 89 133 / 0.3);
+
+  --rm-creator: #9d1bab;
+  --rm-creator-pieno: #c026d3;
+}

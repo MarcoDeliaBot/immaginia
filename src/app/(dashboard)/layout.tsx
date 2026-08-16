@@ -44,7 +44,11 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
               barra stessa, cosi' questo resta un componente server e non deve
               sapere se il pannello e' aperto. */}
           <div className="flex min-w-0 flex-1 flex-col lg:pl-[var(--sidebar-w,196px)]">
-            <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-7 lg:pb-12 lg:pt-6">
+            {/* ⚠️ `bg-background` e non `bg-white` (voce 132): il bianco fisso
+                restava bianco anche a tema notte, ed era il foglio piu' grande
+                della Dashboard — cioe' il modo piu' visibile in cui la scelta
+                dell'utente veniva ignorata. Il token vale in tutti e due i temi. */}
+            <main className="min-w-0 flex-1 overflow-x-clip bg-background px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-7 lg:pb-12 lg:pt-6">
               {children}
             </main>
           </div>

@@ -24,12 +24,19 @@ test("l'elenco delle chiavi e' chiuso, e una chiave inventata non passa", () => 
   // righe, e il database di produzione si riempie di roba che non abbiamo
   // scritto noi.
   assert.ok(eChiavePreferenza("barra-editor"));
+  assert.ok(eChiavePreferenza("tema"));
   for (const finta of ["", "altro", "barra-editor2", "BARRA-EDITOR", "../x", "__proto__"]) {
     assert.ok(!eChiavePreferenza(finta), `«${finta}» non doveva passare`);
   }
   assert.ok(!eChiavePreferenza(null));
   assert.ok(!eChiavePreferenza(42));
-  assert.equal(CHIAVI_PREFERENZA.length, 1);
+  // ⚠️ L'ELENCO PER INTERO, non la sua lunghezza. Contare diceva «sono
+  // cambiate»; cosi' si legge QUALI, e aggiungerne una resta una decisione da
+  // scrivere qui a mano invece di un numero da incrementare.
+  // `tema` e' entrata con la voce 132 (15/8): la scelta Giorno/Notte/Sistema
+  // deve seguire la persona da un computer all'altro, non restare chiusa nel
+  // browser in cui e' stata fatta.
+  assert.deepEqual([...CHIAVI_PREFERENZA], ["barra-editor", "tema"]);
 });
 
 test("il tetto sul valore c'e' ed e' abbondante per quello che serve davvero", () => {

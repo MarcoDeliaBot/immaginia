@@ -17,6 +17,7 @@ import { Providers } from "@/components/providers";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { ProductAnalytics } from "@/components/product-analytics";
 import { PATHNAME_HEADER, htmlDirFromPath, htmlLangDaCookie } from "@/lib/request-locale";
+import { CHIAVE_TEMA, SCRIPT_TEMA, attributiPerIlServer } from "@/lib/tema/nucleo";
 
 import "./fonts.css";
 import "./globals.css";
@@ -82,7 +83,17 @@ export default async function RootLayout({
   // Il cookie lo scrive il selettore di lingua insieme a localStorage: e' l'unico
   // modo perche' il SERVER sappia che lingua leggerai, e quindi perche' Chrome
   // non ti proponga di tradurre una pagina gia' nella tua lingua (29/7).
-  const scelta = (await cookies()).get("immaginia.lang")?.value;
+  const biscotti = await cookies();
+  const scelta = biscotti.get("immaginia.lang")?.value;
+  // ── IL TEMA, LETTO DAL SERVER (voce 132) ──
+  // Il cookie e' l'unica copia della scelta che il SERVER possa vedere:
+  // `localStorage` qui non esiste. Con una scelta esplicita l'HTML esce di
+  // gia' del colore giusto — anche a JavaScript disattivato — e lo script
+  // qui sotto diventa una conferma invece di una correzione. Con «Sistema»
+  // il server non inventa niente, perche' dal cookie non c'e' modo di sapere
+  // se il sistema operativo di chi legge e' al buio: quel caso lo chiude lo
+  // script, prima del primo disegno.
+  const attributiTema = attributiPerIlServer(biscotti.get(CHIAVE_TEMA)?.value);
   const pathname = requestHeaders.get(PATHNAME_HEADER);
   // ⚠️ In cache (cinque minuti): siamo nel layout radice, cioe' su ogni pagina.
   // Senza cache sarebbe una query per ogni visita — il modo esatto in cui il
@@ -94,9 +105,23 @@ export default async function RootLayout({
   const documentLang = htmlLangDaCookie(pathname, scelta);
   const documentDir = htmlDirFromPath(pathname, scelta);
 
+  // ⚠️ `suppressHydrationWarning` su `<html>` (qui sotto) NON e' un modo di
+  // zittire un avviso scomodo. Lo script del tema MODIFICA `<html>` prima che
+  // React idrati — e' tutto il suo mestiere — quindi server e browser hanno per
+  // forza attributi diversi su QUEL nodo. Senza la dichiarazione React avvisa a
+  // ogni caricamento e, in sviluppo, puo' riportare la radice a com'era: cioe'
+  // rimettere esattamente il lampo del tema sbagliato che la voce 132 toglie.
+  // Vale solo per quel nodo e non si propaga ai figli.
+  // (Sta qui e non come commento JSX sopra il tag perche' Next cerca `<html>` e
+  // `<body>` fra i figli del layout radice: non gli si mettono fratelli.)
   return (
     <SessionProvider session={session}>
-      <html lang={documentLang} dir={documentDir}>
+      <html
+        lang={documentLang}
+        dir={documentDir}
+        suppressHydrationWarning
+        {...attributiTema}
+      >
         {/* ── ⚠️ «C'È UNA SESSIONE?» SCRITTO NEL DOM, E NON È UN VEZZO (9/8) ──
             L'editor deve sapere se chi lo apre ha un account: senza, chiamava
             `/api/preferenze/barra-editor` anche su `/demo` — 401 all'apertura e
@@ -119,6 +144,20 @@ export default async function RootLayout({
           data-auth={session ? "1" : "0"}
           data-vendite={venditeAperteAlPubblico() ? "aperte" : "chiuse"}
         >
+          {/* ── ⚠️ PRIMA DI QUALUNQUE ALTRA COSA: IL TEMA (voce 132) ──
+              Poche righe in linea, senza rete da aspettare, in cima al corpo
+              della pagina — la stessa posizione che la console Admin usa dall'8/8
+              e l'unica che l'App Router garantisca prima del contenuto.
+              `next/script` con `beforeInteractive` non serve e non basterebbe:
+              e' pensato per i tag esterni.
+              Un tema applicato da React e' un tema applicato DOPO il montaggio,
+              e in quei millisecondi chi ha scelto Notte prende una lastra bianca
+              in faccia a ogni caricamento. Il contenuto e' una costante nostra
+              (`lib/tema/nucleo.ts`), non arriva da nessun dato: la CSP del sito
+              ha `script-src 'self' 'unsafe-inline'`, quindi passa.
+              Che giri DAVVERO prima del contenuto lo misura
+              `tests/tema-primo-disegno.test.ts`. */}
+          <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
           {/* PRIMA DI TUTTO IL RESTO, e nel layout RADICE: un sito di prova che
               si riconosce solo in alcune pagine non si riconosce. Rende `null`
               in produzione, quindi sul sito vero non arriva niente al browser. */}

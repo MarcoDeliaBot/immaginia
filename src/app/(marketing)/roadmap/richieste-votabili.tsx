@@ -27,9 +27,9 @@ import { ChevronUp, Loader } from "lucide-react";
 import { siPuoVotare, type RichiestaRoadmap, type StatoRichiesta } from "@/lib/roadmap-voti";
 
 const BADGE: Record<StatoRichiesta, { label: string; className: string }> = {
-  proposto: { label: "Proposto", className: "border-violet-700 bg-violet-950 text-violet-200" },
-  "in-arrivo": { label: "In arrivo", className: "border-amber-700 bg-amber-950 text-amber-200" },
-  fatto: { label: "Fatto", className: "border-emerald-700 bg-emerald-950 text-emerald-200" },
+  proposto: { label: "Proposto", className: "border-rm-corso-bordo bg-rm-corso-fondo text-rm-corso" },
+  "in-arrivo": { label: "In arrivo", className: "border-rm-nota-bordo bg-rm-nota-fondo text-rm-nota" },
+  fatto: { label: "Fatto", className: "border-rm-ok-bordo bg-rm-ok-fondo text-rm-ok-2" },
 };
 
 export const RichiesteVotabili = () => {
@@ -102,7 +102,7 @@ export const RichiesteVotabili = () => {
 
   if (richieste === null) {
     return (
-      <p className="mt-8 flex items-center gap-2 text-[16px] text-slate-400">
+      <p className="mt-8 flex items-center gap-2 text-[16px] text-rm-muted">
         <Loader className="size-4 animate-spin" aria-hidden="true" />
         Carico le richieste…
       </p>
@@ -111,7 +111,7 @@ export const RichiesteVotabili = () => {
 
   if (richieste.length === 0) {
     return (
-      <p className="mt-8 rounded-2xl border border-dashed border-white/15 bg-white/5 p-6 text-[16px] leading-7 text-slate-400">
+      <p className="mt-8 rounded-2xl border border-dashed border-rm-bordo-2 bg-rm-superficie-2 p-6 text-[16px] leading-7 text-rm-muted">
         Ancora nessuna richiesta approvata da mostrare. Inviaci un ticket con il
         tuo suggerimento: quelli che promuoviamo compariranno qui.
       </p>
@@ -123,7 +123,7 @@ export const RichiesteVotabili = () => {
       {messaggio && (
         <p
           data-testid="roadmap-voto-messaggio"
-          className="mt-6 rounded-xl border border-amber-700 bg-amber-950/60 px-4 py-3 text-[15px] text-amber-100"
+          className="mt-6 rounded-xl border border-rm-nota-bordo bg-rm-nota-fondo-medio px-4 py-3 text-[15px] text-rm-nota-2"
         >
           {messaggio}
         </p>
@@ -136,7 +136,7 @@ export const RichiesteVotabili = () => {
             <li
               key={r.id}
               data-testid={`roadmap-richiesta-${r.id}`}
-              className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[#171a21] p-5"
+              className="flex items-start gap-3 rounded-2xl border border-rm-bordo bg-rm-superficie p-5"
             >
               <button
                 type="button"
@@ -151,14 +151,14 @@ export const RichiesteVotabili = () => {
                 onClick={() => void vota(r)}
                 className={`flex min-h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl border transition ${
                   r.votata
-                    ? "border-violet-500 bg-violet-600/25 text-white"
-                    : "border-white/15 bg-white/5 text-slate-300 hover:border-white/30 hover:bg-white/10"
+                    ? "border-rm-corso-bordo-forte bg-rm-corso-pieno-tenue text-rm-corso-scelto"
+                    : "border-rm-bordo-2 bg-rm-superficie-2 text-rm-fg-3 hover:border-rm-bordo-forte hover:bg-rm-superficie-3"
                 } disabled:cursor-not-allowed disabled:opacity-45`}
               >
                 <ChevronUp className="size-4" aria-hidden="true" />
                 <span className="text-[15px] font-bold tabular-nums">{r.voti}</span>
               </button>
-              <span className="min-w-0 flex-1 text-[16px] leading-7 text-slate-200">
+              <span className="min-w-0 flex-1 text-[16px] leading-7 text-rm-fg-2">
                 {r.titolo}
               </span>
               <span
@@ -173,7 +173,7 @@ export const RichiesteVotabili = () => {
       {/* ⚠️ La riga che impedisce un fraintendimento: il voto ORDINA, non
           promuove. Senza, chi vota si aspetta che a cento voti la cosa venga
           fatta — cioè un impegno preso da un contatore. */}
-      <p className="mt-5 text-[15px] leading-7 text-slate-400">
+      <p className="mt-5 text-[15px] leading-7 text-rm-muted">
         I voti servono a capire <b>cosa vi interessa di più</b>, e ordinano
         questa lista. Non fanno partire il lavoro da soli: cosa entra in
         produzione lo decidiamo noi, e qui trovate scritto quando succede.
