@@ -25,6 +25,14 @@ import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 export * from "@/features/editor/utils/editor-command-schema";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaJsonSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaJsonSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaJsonSenzaCongelare(...a));
+
 interface ExecuteEditorCommandsOptions {
   canvas: fabric.Canvas;
   save: () => void;
@@ -161,18 +169,14 @@ const restoreSnapshot = async (
   json: string,
   activeObjectIds: string[],
 ) => {
-  await new Promise<void>((resolve) => {
-    canvas.loadFromJSON(JSON.parse(json), () => {
-      ensureCanvasObjectIds(canvas);
-      normalizeWatermarkStack(canvas);
-      const objects = activeObjectIds
-        .map((objectId) => findCanvasObjectById(canvas, objectId))
-        .filter((object): object is fabric.Object => Boolean(object));
-      selectObjects(canvas, objects);
-      canvas.renderAll();
-      resolve();
-    });
-  });
+  await caricaJsonSenzaCongelare(canvas, JSON.parse(json));
+  ensureCanvasObjectIds(canvas);
+  normalizeWatermarkStack(canvas);
+  const objects = activeObjectIds
+    .map((objectId) => findCanvasObjectById(canvas, objectId))
+    .filter((object): object is fabric.Object => Boolean(object));
+  selectObjects(canvas, objects);
+  canvas.renderAll();
 };
 
 export const executeEditorCommands = async (

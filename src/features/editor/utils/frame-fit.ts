@@ -180,3 +180,34 @@ export const refitPlacement = (
   image: Box,
   placement: FramePlacement,
 ): FramePlacement => clampFocus(frame, image, placement);
+
+/** Che cosa e' successo a una foto appena caricata dentro una cornice. */
+export type EsitoFotoNellaCornice =
+  | { entra: false }
+  | { entra: true; misura: Box; placement: FramePlacement };
+
+/**
+ * La foto appena caricata entra nella cornice, e con che posa?
+ *
+ * ⚠️ E' LA DECISIONE CHE `fillFrameWithImage` PRENDEVA E NON DICEVA A NESSUNO
+ * (voce 95). Quella funzione tornava `true` subito dopo aver messo in coda il
+ * caricamento, e davanti a un caricamento fallito il suo callback faceva un
+ * `return` nudo: la cornice restava vuota e chi aveva cliccato leggeva «fatto».
+ *
+ * Sta qui, nel file puro, perche' e' l'unico pezzo di quella strada che si puo'
+ * provare senza un browser: `fabric` non entra in questo file.
+ *
+ * ⚠️ SI GUARDANO ENTRAMBI I LATI. Il callback controllava solo `width`, ma
+ * `paint()` rifiutava anche altezza zero e quel rifiuto non lo leggeva
+ * nessuno: le guardie erano due e la risposta era una sola, il silenzio.
+ */
+export const fotoNellaCornice = (
+  immagine: { width?: number | null; height?: number | null } | null | undefined,
+  cornice: Box,
+): EsitoFotoNellaCornice => {
+  const width = immagine?.width ?? 0;
+  const height = immagine?.height ?? 0;
+  if (!width || !height) return { entra: false };
+  const misura: Box = { width, height };
+  return { entra: true, misura, placement: initialPlacement(cornice, misura) };
+};

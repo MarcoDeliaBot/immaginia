@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   SOGLIA_MOSTRA_MS,
   SOGLIA_RASSICURA_MS,
+  SOGLIA_COMPLETATA_MS,
+  completaElaborazione,
   avviaElaborazione,
   avviaSeLibero,
   chiudiErrore,
@@ -14,6 +16,7 @@ import {
   fineElaborazione,
   leggiElaborazione,
 } from "../src/features/editor/utils/editor-elaborazione";
+import { annunciaDopoInserimento } from "../src/features/editor/utils/editor-annuncio";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LO STATO DI ELABORAZIONE (5/8, voce 55 — chiesta da Marco).
@@ -336,3 +339,260 @@ test("due canvas diversi non si disturbano", () => {
   assert.equal(elaborazioneInCorso(b), false, "l'altro progetto non deve vedere niente");
   fineElaborazione(a);
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// L'ANNUNCIO ARRIVA DOPO L'INSERIMENTO, ANCHE DOVE NON C'È UN'ANCORA (voce 95)
+//
+// `corsaConImmagine` qui sopra copre le operazioni che lavorano SU un oggetto
+// già sul foglio: lì l'attesa ha un'ancora e l'effetto sta sull'immagine.
+// «Importa immagine» e «Apri PDF» stanno nella barra in alto, e il pannello
+// Immagini inserisce una foto remota: producono un'immagine che ancora non
+// esiste, quindi nessuna ancora — il loro segnale è un avviso, non un effetto.
+//
+// ⚠️ MA LA PARTE CHE MENTIVA È LA STESSA, ED ERA RIMASTA FUORI DALLA VOCE 95.
+// Quelle porte chiamavano `editor?.addImage(...)` SENZA aspettarla e poi
+// annunciavano: `toast.dismiss` sull'attesa dell'import, `toast.success("PDF
+// aggiunto al foglio")` sul PDF. Quindi:
+//  · l'attesa si spegneva — o il successo compariva — col foglio ancora vuoto,
+//    perché `addImage` rientra prima che Fabric abbia caricato l'URL;
+//  · un inserimento **non avvenuto** — caricamento fallito, oppure nessun
+//    foglio: i due casi in cui `addImage` risolve `false` — veniva comunque
+//    dichiarato riuscito.
+// È lo stesso difetto che la voce 95 aveva chiuso su «Rimuovi sfondo», sulle
+// due porte che non passavano da nessuna corsa condivisa. Queste erano la
+// terza, la quarta e la quinta.
+//
+// ⚠️ LE PROVE STANNO QUI E NON SU `navbar.tsx`: quel file è un componente React
+// con la sessione, i menu e i dialoghi dentro, e non si monta senza un browser.
+// Quello che si può sbagliare in silenzio è l'ORDINE — annunciare prima o dopo
+// — e l'ordine vive tutto in questa funzione. Che le porte ci passino davvero
+// lo prova il censimento in `elaborazione-manifesto.test.ts`, con la sua
+// mutazione: due livelli, come per il resto della voce.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("ANNUNCIO: «fatto» si dice solo DOPO che l'immagine è entrata davvero", async () => {
+  let sblocca: (entrata: boolean) => void = () => {};
+  const detto: string[] = [];
+  const corsa = annunciaDopoInserimento({
+    inserisci: () =>
+      new Promise<boolean>((r) => {
+        sblocca = r;
+      }),
+    riuscito: () => detto.push("fatto"),
+    fallito: () => detto.push("errore"),
+  });
+  // ⚠️ Si lasciano girare i turni, per la stessa ragione scritta nella prova
+  // «INSERIMENTO ANCORA APPESO»: guardare troppo presto vuol dire non guardare
+  // niente. Col difetto rimesso — l'annuncio prima dell'`await` — a questo
+  // punto «fatto» sarebbe già stato detto, col foglio ancora vuoto.
+  for (let giro = 0; giro < 10; giro += 1) await Promise.resolve();
+  assert.deepEqual(detto, [], "l'annuncio non può precedere l'inserimento");
+  sblocca(true);
+  assert.equal(await corsa, true);
+  assert.deepEqual(detto, ["fatto"], "e arriva solo quando l'immagine è entrata");
+});
+
+test("ANNUNCIO: un inserimento a vuoto è un errore, non un successo silenzioso", async () => {
+  const detto: string[] = [];
+  const esito = await annunciaDopoInserimento({
+    // `false` = Fabric ha richiamato il callback con un'immagine senza `width`,
+    // oppure non c'era un foglio. In tutti e due i casi sul foglio non è
+    // entrato niente, e dichiararlo inserito è la bugia della voce 95.
+    inserisci: async () => false,
+    riuscito: () => detto.push("fatto"),
+    fallito: () => detto.push("errore"),
+  });
+  assert.equal(esito, false);
+  assert.deepEqual(detto, ["errore"]);
+});
+
+test("ANNUNCIO: senza editor non si dichiara niente di riuscito", async () => {
+  const detto: string[] = [];
+  // `editor?.addImage(...)` con l'editor non ancora pronto torna `undefined`:
+  // è il caso «manca la tela», e non deve passare per riuscito.
+  const esito = await annunciaDopoInserimento({
+    inserisci: () => undefined,
+    riuscito: () => detto.push("fatto"),
+    fallito: () => detto.push("errore"),
+  });
+  assert.equal(esito, false);
+  assert.deepEqual(detto, ["errore"]);
+});
+
+test("ANNUNCIO: se l'inserimento solleva, l'errore vero arriva a chi deve scriverlo", async () => {
+  const detto: unknown[] = [];
+  const esito = await annunciaDopoInserimento({
+    inserisci: async () => {
+      throw new Error("rete caduta");
+    },
+    riuscito: () => detto.push("fatto"),
+    fallito: (err) => detto.push(err),
+  });
+  // ⚠️ Non risolleva: il chiamante è dentro un `input.onchange`, dove una
+  // promessa rifiutata non la raccoglie nessuno — la stessa ragione per cui
+  // `addImage` non rifiuta mai.
+  assert.equal(esito, false);
+  assert.equal((detto[0] as Error)?.message, "rete caduta");
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UN ANNUNCIO CHE ESPLODE NON E' UN INSERIMENTO FALLITO (voce 95)
+//
+// ⚠️ IL COMMENTO PROMETTEVA UNA COSA CHE IL CODICE NON FACEVA. Diceva: «
+// `riuscito()` sta FUORI dal `try`: se fosse dentro, un errore sollevato
+// dall'annuncio stesso finirebbe in `fallito()`, e la persona vedrebbe tutti e
+// due i messaggi». Stando fuori dal `try`, pero', quell'errore usciva dalla
+// funzione: la promessa veniva **rifiutata**. E i due chiamanti della barra in
+// alto avevano un `try/catch` intorno all'`await`, che il rifiuto lo
+// riprendeva e chiamava `fallito(errore)` — cioe' esattamente i due messaggi
+// insieme, per la strada opposta a quella descritta.
+//
+// E la seconda promessa — «NON RILANCIA … i chiamanti stanno dentro un
+// `onchange` o un `onClick`, dove una promessa rifiutata non la raccoglie
+// nessuno» — era falsa insieme alla prima: rilanciava, e i due chiamanti che
+// usano `void …` sarebbero finiti in un rifiuto non gestito. Reggeva solo
+// perche' quei due passavano un `riuscito` vuoto: una garanzia per combinazione
+// dei chiamanti, non per costruzione — che e' il contrario di cio' che il
+// commento affermava.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("NOTIFICATORE ROTTO: l'annuncio che esplode non chiama `fallito`", async () => {
+  const chiamate: string[] = [];
+  const rotture: unknown[] = [];
+  const esito = await annunciaDopoInserimento({
+    inserisci: async () => true,
+    riuscito: () => {
+      chiamate.push("riuscito");
+      throw new Error("toast esploso");
+    },
+    fallito: () => chiamate.push("fallito"),
+    avvisoRotto: (err) => rotture.push(err),
+  });
+  // L'immagine E' entrata: l'esito non puo' diventare falso perche' il toast
+  // che lo raccontava e' andato storto.
+  assert.equal(esito, true);
+  assert.deepEqual(chiamate, ["riuscito"], "`fallito` non deve entrare in gioco");
+  assert.equal(
+    (rotture[0] as Error)?.message,
+    "toast esploso",
+    "la rottura dell'annuncio si registra a parte, non come inserimento fallito",
+  );
+});
+
+test("NOTIFICATORE ROTTO: la promessa non viene MAI rifiutata", async () => {
+  let rifiutata = false;
+  await annunciaDopoInserimento({
+    inserisci: async () => true,
+    riuscito: () => {
+      throw new Error("toast esploso");
+    },
+    fallito: () => assert.fail("`fallito` non deve entrare in gioco"),
+    avvisoRotto: () => {},
+  }).catch(() => {
+    rifiutata = true;
+  });
+  assert.equal(
+    rifiutata,
+    false,
+    "un rifiuto qui diventa `fallito(errore)` nei chiamanti col catch, e un rifiuto non gestito negli altri",
+  );
+});
+
+test("NOTIFICATORE ROTTO: senza `avvisoRotto` la rottura si registra comunque", async () => {
+  const originale = console.error;
+  const righe: unknown[] = [];
+  console.error = (...a: unknown[]) => {
+    righe.push(a[0]);
+  };
+  try {
+    const esito = await annunciaDopoInserimento({
+      inserisci: async () => true,
+      riuscito: () => {
+        throw new Error("toast esploso");
+      },
+      fallito: () => assert.fail("`fallito` non deve entrare in gioco"),
+    });
+    assert.equal(esito, true);
+    assert.ok(righe.length >= 1, "una rottura silenziosa e' una rottura che nessuno correggera'");
+  } finally {
+    console.error = originale;
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// I FILTRI COMPLESSI, ORA FUORI DAL THREAD (voce 95, confine canonico ROADMAP:768)
+//
+// Marco chiedeva tre stati visibili — in corso, completata, errore — ANCHE per i
+// filtri complessi, e SENZA bloccare l'interfaccia. La vecchia corsa
+// «paint-then-freeze» (`corsaSincronaVisibile`, `avviaElaborazioneBloccante`) e'
+// stata RIMOSSA: i preset passano da `applicaFiltriFuoriThread`, che calcola nel
+// worker e usa la stessa macchina a stati qui sotto. Restano da provare, di
+// questo modulo, i due stati che i filtri usano: «completata» (il terzo stato,
+// che non e' un inserimento) e la fila che si libera appena il lavoro finisce.
+// Il comportamento del runner (mutex, tre stati, salvataggio, rollback) e'
+// provato in `filtri-runner*.test.ts`; il cablaggio in `filtri-cablaggio.test.ts`.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("FILTRI (off-thread): «completata» e' uno stato visibile, e si spegne da solo", () => {
+  const c = canvas();
+  avviaElaborazione(c, oggetto(), "elab.generico" as never, 1000);
+  completaElaborazione(c, 1200);
+  assert.equal(faseVisibile(leggiElaborazione(c), 1200), "completata");
+  assert.equal(
+    faseVisibile(leggiElaborazione(c), 1200 + SOGLIA_COMPLETATA_MS - 1),
+    "completata",
+    "e resta visibile abbastanza da essere letta",
+  );
+  assert.equal(
+    faseVisibile(leggiElaborazione(c), 1200 + SOGLIA_COMPLETATA_MS),
+    "niente",
+    "poi si spegne senza bisogno di un timer suo",
+  );
+  fineElaborazione(c);
+});
+
+test("FILTRI (off-thread): durante «completata» la fila e' libera, e un errore vince comunque", () => {
+  const c = canvas();
+  avviaElaborazione(c, oggetto(), "elab.generico" as never, 0);
+  completaElaborazione(c, 0);
+  assert.equal(elaborazioneInCorso(c), false, "un lavoro finito non blocca il successivo");
+  assert.equal(
+    avviaElaborazione(c, oggetto(), "elab.sfondo" as never, 10),
+    true,
+    "e infatti il successivo parte",
+  );
+  erroreElaborazione(c, "rotto");
+  assert.equal(faseVisibile(leggiElaborazione(c), 10), "errore");
+  chiudiErrore(c);
+});
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// «NON RIFIUTA MAI», ANCHE QUANDO ESPLODE PURE `avvisoRotto` (voce 95, audit).
+//
+// Controesempio reale: se il notificatore pertinente (`riuscito` a inserimento
+// avvenuto, `fallito` a inserimento mancato) solleva E ANCHE `avvisoRotto`
+// solleva, `annunciaDopoInserimento` non deve rifiutare, e deve conservare
+// l'esito VERO dell'inserimento (true se e' entrato, false se no). La
+// segnalazione secondaria ricade in console, senza toccare l'esito.
+// ─────────────────────────────────────────────────────────────────────────────
+for (const inserito of [true, false]) {
+  test(`annunciaDopoInserimento: doppio errore (${inserito ? "riuscito" : "fallito"} + avvisoRotto sollevano) non rifiuta e preserva l'esito`, async () => {
+    let esito: boolean | undefined;
+    await assert.doesNotReject(async () => {
+      esito = await annunciaDopoInserimento({
+        inserisci: () => Promise.resolve(inserito),
+        riuscito: () => {
+          throw new Error("riuscito rotto");
+        },
+        fallito: () => {
+          throw new Error("fallito rotto");
+        },
+        avvisoRotto: () => {
+          throw new Error("anche avvisoRotto rotto");
+        },
+      });
+    });
+    assert.equal(esito, inserito, "l'esito reale dell'inserimento resta quello vero");
+  });
+}

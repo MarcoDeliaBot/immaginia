@@ -10,11 +10,6 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
-import {
-  avviaElaborazione,
-  erroreElaborazione,
-  fineElaborazione,
-} from "@/features/editor/utils/editor-elaborazione";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { ImgSemplice } from "@/components/img-semplice";
@@ -73,42 +68,13 @@ export const FilterSidebar = ({
     onChangeActiveTool("select");
   };
 
-  // ── I TRE STATI SUGLI EFFETTI (voce 95 — nominati da Marco fra le lente) ──
-  // Prima di qui un effetto non diceva NIENTE: né attesa né errore. E il modo in
-  // cui fallisce davvero è descritto due riquadri più in basso, nel commento
-  // dell'anteprima — «le immagini che il browser non ci lascia leggere». Su
-  // quelle `applyFilters()` solleva, l'eccezione moriva in console e la foto
-  // restava com'era: chi aveva cliccato non poteva distinguere «questo effetto
-  // non si vede molto» da «è rotto».
-  //
-  // ⚠️ NON SI ASPETTA UN BEL NIENTE, E NON È UNA DIMENTICANZA.
-  // `changeImageFilter` è SINCRONO: fra `avvia` e `fine` il browser non ha un
-  // turno per dipingere, quindi la banda che scorre qui non comparirà mai —
-  // sotto la soglia dei 400 ms per gli effetti veloci, e dietro al blocco del
-  // thread per quelli lenti. Farla comparire vorrebbe dire spezzare
-  // `applyFilters` in pezzi asincroni, cioè **riscrivere** l'operazione, e la
-  // voce 95 dice l'opposto: «il meccanismo c'è, va collegato, non riscritto».
-  // Quello che il collegamento porta davvero è altro, ed è reale:
-  //  · l'ERRORE finisce sull'immagine col «Riprova», invece che in console;
-  //  · l'effetto entra nella fila unica del canvas, quindi non può più partire
-  //    MENTRE «Rimuovi sfondo» sta riscrivendo la stessa foto — due scritture
-  //    sullo stesso oggetto erano una corsa che nessuno guardava.
-  const applicaEffetto = (filter: string) => {
-    const canvas = editor?.canvas;
-    // `getActiveObject()` e non `getActiveObjects()`: con più foto selezionate
-    // Fabric torna il gruppo, che è l'oggetto giusto su cui posare l'attesa —
-    // `changeImageFilter` le tratta comunque tutte.
-    const oggetto = canvas?.getActiveObject();
-    if (!avviaElaborazione(canvas, oggetto, "elab.generico")) return;
-    try {
-      editor?.changeImageFilter(filter);
-      fineElaborazione(canvas);
-    } catch (err) {
-      console.error("[effetti]", err);
-      erroreElaborazione(canvas, t("toast.genericError"), () => {
-        applicaEffetto(filter);
-      });
-    }
+  // ── EFFETTI: SI INVOCA E BASTA IL METODO ASYNC DELL'EDITOR (voce 95) ─────────
+  // Il metodo `changeImageFilter` porta il lavoro FUORI dal thread e possiede,
+  // tramite il runner, i tre stati (in corso / completata / errore), il mutex,
+  // «Riprova», il worker, il render e UN salvataggio atteso. Qui NON si
+  // reimplementa niente di tutto questo: si chiama e si aspetta.
+  const applicaEffetto = async (filter: string) => {
+    await editor?.changeImageFilter(filter);
   };
 
   return (
@@ -130,7 +96,7 @@ export const FilterSidebar = ({
               variant="secondary"
               size="lg"
               className="w-full h-16 justify-start gap-3 text-left"
-              onClick={() => applicaEffetto(filter)}
+              onClick={() => void applicaEffetto(filter)}
             >
               {/* ── ANTEPRIMA DELL'EFFETTO (29/7, Marco: «negli effetti non ci
                   sono le anteprime») ──

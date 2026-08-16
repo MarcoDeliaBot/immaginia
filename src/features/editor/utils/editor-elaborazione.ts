@@ -49,6 +49,17 @@ export const SOGLIA_MOSTRA_MS = 400;
  */
 export const SOGLIA_RASSICURA_MS = 6000;
 
+/**
+ * Quanto resta visibile «completata».
+ *
+ * ⚠️ È una SOGLIA, non un'attesa: nessuno dorme per questo tempo. Il lavoro è
+ * già finito, la fila è già libera (`elaborazioneInCorso` torna `false`), e
+ * questo numero decide soltanto per quanto `faseVisibile` continua a
+ * rispondere «completata». Sta qui con le altre due per la stessa ragione
+ * scritta sopra: se ogni chiamante la ridichiarasse, divergerebbero.
+ */
+export const SOGLIA_COMPLETATA_MS = 1400;
+
 export interface StatoElaborazione {
   /** L'oggetto su cui si lavora: l'effetto sta lì, non su tutto l'editor. */
   oggetto: fabric.Object;
@@ -58,6 +69,12 @@ export interface StatoElaborazione {
   da: number;
   /** In errore, l'animazione lascia il posto al messaggio e a «Riprova». */
   errore?: string;
+  /**
+   * Quando il lavoro è finito BENE. Da qui parte la finestra in cui la fase è
+   * «completata» — il terzo stato che ROADMAP #95 chiede e che, per i filtri,
+   * non è mai esistito: `fineElaborazione` spegneva tutto nello stesso turno.
+   */
+  completataDa?: number;
   /** Che cosa rifà «Riprova». Assente = l'errore si può solo chiudere. */
   riprova?: () => void;
 }
@@ -70,6 +87,14 @@ const ascoltatoriPer = new WeakMap<fabric.Canvas, Set<() => void>>();
 
 const avvisa = (canvas: fabric.Canvas) => {
   ascoltatoriPer.get(canvas)?.forEach((fn) => fn());
+  // Sveglia leggera (voce 95, riduzione eager): un ascoltatore montato
+  // nell'editor PRIMA di ogni interazione monta `StatoElaborazione` solo dopo
+  // il primo stato, cosi' il suo chunk — e con esso il core co-bundlato col
+  // kernel dei filtri — non scende all'apertura. Nessun import in chi ascolta:
+  // usa `addEventListener("immaginia:elaborazione")`.
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("immaginia:elaborazione"));
+  }
 };
 
 /** Lo stato corrente, o `null`. Lo legge il livello che disegna l'effetto. */
@@ -98,18 +123,52 @@ export const ascoltaElaborazione = (
  *
  * Torna `false` se non è partita: il chiamante deve smettere lì.
  */
+const avviaCon = (
+  canvas: fabric.Canvas | null | undefined,
+  oggetto: fabric.Object | null | undefined,
+  messaggio: TranslationKey,
+  adesso: number,
+): boolean => {
+  if (!canvas || !oggetto) return false;
+  const corrente = statoPer.get(canvas);
+  // ⚠️ Un lavoro COMPLETATO non tiene la fila: la sua finestra serve solo a
+  // farsi leggere. Senza questa condizione, dopo un filtro riuscito il filtro
+  // successivo verrebbe rifiutato per 1,4 secondi senza dire perché.
+  if (corrente && !corrente.errore && corrente.completataDa === undefined) return false;
+  statoPer.set(canvas, { oggetto, messaggio, da: adesso });
+  avvisa(canvas);
+  return true;
+};
+
 export const avviaElaborazione = (
   canvas: fabric.Canvas | null | undefined,
   oggetto: fabric.Object | null | undefined,
   messaggio: TranslationKey,
   adesso: number = Date.now(),
-): boolean => {
-  if (!canvas || !oggetto) return false;
+): boolean => avviaCon(canvas, oggetto, messaggio, adesso);
+
+
+/**
+ * È andata, e **lo dice** invece di limitarsi a sparire.
+ *
+ * ⚠️ È IL TERZO STATO CHE MANCAVA AI FILTRI (ROADMAP.md:768). Per le
+ * operazioni asincrone `fineElaborazione` basta: il risultato compare al posto
+ * dell'attesa, e il risultato È il completamento. Per un filtro sincrono non
+ * c'era né l'una né l'altro — attesa mai dipinta, chiusura nello stesso turno —
+ * e restava osservabile solo l'errore: uno stato su tre.
+ *
+ * La fila resta libera per tutta la finestra: questo stato serve a farsi
+ * leggere, non a trattenere l'editor.
+ */
+export const completaElaborazione = (
+  canvas: fabric.Canvas | null | undefined,
+  adesso: number = Date.now(),
+): void => {
+  if (!canvas) return;
   const corrente = statoPer.get(canvas);
-  if (corrente && !corrente.errore) return false;
-  statoPer.set(canvas, { oggetto, messaggio, da: adesso });
+  if (!corrente) return;
+  statoPer.set(canvas, { ...corrente, completataDa: adesso });
   avvisa(canvas);
-  return true;
 };
 
 /** È andata: l'effetto sparisce e il risultato prende il suo posto. */
@@ -145,7 +204,7 @@ export const elaborazioneInCorso = (
   canvas: fabric.Canvas | null | undefined,
 ): boolean => {
   const s = leggiElaborazione(canvas);
-  return !!s && !s.errore;
+  return !!s && !s.errore && s.completataDa === undefined;
 };
 
 /**
@@ -250,10 +309,24 @@ export const corsaConImmagine = async (o: CorsaImmagine): Promise<EsitoCorsa> =>
 export const faseVisibile = (
   stato: StatoElaborazione | null,
   adesso: number,
-): "niente" | "in-corso" | "rassicura" | "errore" => {
+): "niente" | "in-corso" | "rassicura" | "completata" | "errore" => {
   if (!stato) return "niente";
   if (stato.errore) return "errore";
+  // Il completamento vince sul tempo trascorso, e si spegne da solo: non serve
+  // un timer suo, basta che qualcuno richieda la fase.
+  if (stato.completataDa !== undefined) {
+    return adesso - stato.completataDa < SOGLIA_COMPLETATA_MS ? "completata" : "niente";
+  }
   const passato = adesso - stato.da;
+  // ⚠️ La soglia esiste perché un lampo su un’operazione brevissima direbbe
+  // «guasto», non «sto lavorando». Ora che anche i filtri lavorano FUORI dal
+  // thread (voce 95), non c’è più il caso «un solo frame»: ogni operazione ha
+  // i suoi frame, e la stessa soglia vale per tutte.
   if (passato < SOGLIA_MOSTRA_MS) return "niente";
   return passato >= SOGLIA_RASSICURA_MS ? "rassicura" : "in-corso";
 };
+
+// ⚠️ Qui vivevano `cediUnFrame` e `corsaSincronaVisibile`: la corsa
+// «paint then freeze» dei filtri sincroni. Rimossi con la voce 95 — i filtri
+// ora lavorano fuori dal thread (`filtri-fuori-thread.ts`), quindi non c’è
+// più un lavoro bloccante da rendere «osservabile»: non blocca affatto.

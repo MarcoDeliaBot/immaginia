@@ -5,6 +5,14 @@ import { fabric } from "fabric";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 import { jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaJsonSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaJsonSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaJsonSenzaCongelare(...a));
+
 export const loadStaticPage = (
   json: string,
   fallbackW: number,
@@ -20,11 +28,13 @@ export const loadStaticPage = (
         resolve({ sc, ws: null });
         return;
       }
-      sc.loadFromJSON(JSON.parse(json), () => {
-        normalizeWatermarkStack(sc);
-        const ws = sc.getObjects().find((o) => o.name === "clip") ?? null;
-        resolve({ sc, ws });
-      });
+      void caricaJsonSenzaCongelare(sc, JSON.parse(json))
+        .then(() => {
+          normalizeWatermarkStack(sc);
+          const ws = sc.getObjects().find((o) => o.name === "clip") ?? null;
+          resolve({ sc, ws });
+        })
+        .catch((e) => { console.error("[render pagina]", e); resolve({ sc, ws: null }); });
     },
   );
 

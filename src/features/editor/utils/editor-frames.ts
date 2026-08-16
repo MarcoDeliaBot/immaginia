@@ -28,8 +28,8 @@ import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill"
 import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import {
   DEFAULT_PLACEMENT,
+  fotoNellaCornice,
   frameTransform,
-  initialPlacement,
   panPlacement,
   refitPlacement,
   zoomOf,
@@ -319,36 +319,49 @@ export const createFrameTools = ({
     /**
      * Mette una foto nella cornice indicata (o in quella selezionata).
      *
-     * Torna `false` se non c'è una cornice: chi chiama deve poterlo dire, non
-     * lasciare l'utente a chiedersi dov'è finita la foto.
+     * ⚠️ TORNA UNA PROMESSA, E `true` VUOL DIRE «LA FOTO E' DENTRO» (voce 95).
+     * Prima tornava `boolean` **subito dopo aver messo in coda** il
+     * caricamento: `true` significava «c'è una cornice e ho cominciato», ma il
+     * tipo diceva `boolean` e i due chiamanti lo leggevano come «fatto». Un
+     * caricamento fallito faceva un `return` nudo dentro il callback — niente
+     * disegno, niente salvataggio, nessun messaggio — e la cornice restava
+     * vuota in silenzio. È lo stesso difetto chiuso su `addImage`, sulla
+     * seconda strada con cui una foto entra nel documento.
+     *
+     * `false` = non è entrata, e i motivi sono tre: non c'è una cornice
+     * porta-foto, il caricamento è fallito, oppure la foto non ha misure
+     * utilizzabili. Non rifiuta mai: chi non l'aspetta non deve produrre
+     * rifiuti non gestiti.
      *
      * Sostituisce la versione che stava dentro `use-editor.ts`: faceva gli
      * stessi conti ma non salvava dove la foto era finita, quindi al primo
      * ridimensionamento della cornice si stirava e al ricaricamento tornava
      * centrata.
      */
-    fillFrameWithImage: (url: string, target?: fabric.Object): boolean => {
-      const frame = (target as FrameObject) ?? activeFrame();
-      if (!frame || !isPictureFrame(frame)) return false;
-      fabric.util.loadImage(
-        url,
-        (image: HTMLImageElement | null) => {
-          if (!image?.width) return;
-          const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
-          frame.framePlacement = initialPlacement(box, {
-            width: image.width,
-            height: image.height,
-          });
-          frame.frameImageSrc = url;
-          paint(frame, image);
-          canvas.requestRenderAll();
-          save();
-        },
-        null,
-        "anonymous",
-      );
-      return true;
-    },
+    fillFrameWithImage: (url: string, target?: fabric.Object): Promise<boolean> =>
+      new Promise<boolean>((resolve) => {
+        const frame = (target as FrameObject) ?? activeFrame();
+        if (!frame || !isPictureFrame(frame)) return resolve(false);
+        fabric.util.loadImage(
+          url,
+          (image: HTMLImageElement | null) => {
+            const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
+            const esito = fotoNellaCornice(image, box);
+            if (!esito.entra || !image) return resolve(false);
+            frame.framePlacement = esito.placement;
+            // ⚠️ `frameImageSrc` DOPO il disegno: se `paint` rifiutasse, una
+            // sorgente salvata su una cornice mai dipinta tornerebbe a
+            // ricaricare la stessa foto rotta a ogni riapertura.
+            if (!paint(frame, image)) return resolve(false);
+            frame.frameImageSrc = url;
+            canvas.requestRenderAll();
+            save();
+            resolve(true);
+          },
+          null,
+          "anonymous",
+        );
+      }),
 
     /** Sposta la foto DENTRO la cornice: il contenitore non si muove. */
     panFrameImage: (dx: number, dy: number): boolean => {
