@@ -60,9 +60,9 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   assert.doesNotMatch(src, /from\s*"fabric"/, "il modulo chiavi deve restare puro (niente fabric)");
   const mod = await import("../src/features/editor/serialization-keys");
   assert.ok(Array.isArray(mod.JSON_KEYS), "JSON_KEYS deve essere un array");
-  assert.equal(mod.JSON_KEYS.length, 55, "conteggio chiavi di serializzazione inatteso");
+  assert.equal(mod.JSON_KEYS.length, 56, "conteggio chiavi di serializzazione inatteso");
   assert.equal(new Set(mod.JSON_KEYS).size, mod.JSON_KEYS.length, "chiavi duplicate");
-  for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "isWatermark", "watermarkKind"]) {
+  for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "fitFontSize", "isWatermark", "watermarkKind"]) {
     assert.ok(mod.JSON_KEYS.includes(k), `manca la chiave ${k}`);
   }
 });
