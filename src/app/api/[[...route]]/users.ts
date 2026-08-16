@@ -16,6 +16,7 @@ import {
 import { createVerifyToken, verifyVerifyToken } from "@/lib/verify-token";
 import { controllaAvatar, valoreAvatar } from "@/lib/avatar-source";
 import { scollegaProvider } from "@/lib/server/scollega-provider";
+import { segnaBetaStorica } from "@/lib/server/abbonamento";
 import {
   consumeRateLimit,
   getClientIp,
@@ -245,11 +246,21 @@ const app = new Hono()
       }
 
       const hashedPassword = await bcrypt.hash(password, 12);
-      await db.insert(users).values({
-        email,
-        name: name.trim(),
-        password: hashedPassword,
-      });
+      const [creato] = await db
+        .insert(users)
+        .values({
+          email,
+          name: name.trim(),
+          password: hashedPassword,
+        })
+        .returning({ id: users.id });
+      // ── LA PROMESSA BETA (#92) ── chi si iscrive mentre la beta è aperta
+      // conserva il Pro dopo la chiusura; chi arriva dopo no. Best-effort: se la
+      // colonna raw non è ancora stata migrata la scrittura si ignora e la
+      // registrazione NON fallisce (l'account è già creato).
+      if (creato?.id) {
+        await segnaBetaStorica(creato.id);
+      }
       
       return c.json(null, 200);
     },

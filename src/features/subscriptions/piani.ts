@@ -55,6 +55,7 @@ export const pianoPiuAlto = (a: Piano, b: Piano): Piano =>
 /** Da dove viene il piano che una persona ha adesso. Serve a poterlo spiegare. */
 export type FontePiano =
   | "beta" // la beta aperta: tutti al massimo finché dura
+  | "beta-storica" // la promessa beta (#92): chi c'era resta Pro anche dopo la chiusura
   | "allowlist" // l'elenco di email del proprietario
   | "assegnato" // una decisione presa nel pannello, che resta scritta
   | "stripe" // un abbonamento comprato
@@ -132,6 +133,12 @@ export const risolviPiano = (
     beta?: boolean;
     /** `true` se l'email è nell'allowlist del proprietario. */
     allowlist?: boolean;
+    /**
+     * `true` se questa persona era presente durante la beta (voce #92): la
+     * promessa che chi c'era conserva il Pro anche dopo la chiusura. A
+     * differenza della beta aperta è DUREVOLE e vale «pro», non «ultra».
+     */
+    betaStorica?: boolean;
   },
   adesso: number = Date.now(),
 ): PianoRisolto => {
@@ -169,6 +176,21 @@ export const risolviPiano = (
   // il prodotto è tutto gratuito, e dare metà delle funzioni sarebbe una
   // promessa a metà. Il giorno che la beta si chiude, questa riga sparisce da
   // sola perché `beta` diventa falso.
+  // ── LA PROMESSA BETA (#92): chi c'era resta Pro anche dopo la chiusura ──
+  // È un PAVIMENTO durevole, non la beta aperta:
+  //  · per le FUNZIONI vale «pro». Finché la beta è aperta la beta dà di più
+  //    (ultra) e la scavalca, quindi non cambia niente; il giorno che si chiude,
+  //    questa riga è ciò che tiene su il Pro invece di farlo crollare a gratis —
+  //    esattamente il difetto che la voce 92 chiudeva.
+  //  · per le QUOTE che costano soldi subentra SOLO a beta chiusa (`!beta`):
+  //    finché è aperta le quote restano gratis per tutti, come oggi, e nessun
+  //    costo di storage si sposta prima del tempo; alla chiusura chi c'era
+  //    conserva le quote del Pro. Un abbonamento pagato più alto non viene mai
+  //    ridotto, perché qui si somma col massimo.
+  if (fonti.betaStorica) {
+    considera("pro", "beta-storica");
+    if (!fonti.beta) consideraPagante("pro");
+  }
   if (fonti.beta) considera("ultra", "beta");
   if (fonti.allowlist) {
     considera("ultra", "allowlist");
@@ -224,6 +246,8 @@ export const spiegaFonte = (r: PianoRisolto): string => {
   switch (r.fonte) {
     case "beta":
       return "beta aperta: tutti al massimo";
+    case "beta-storica":
+      return "beta storica: Pro conservato dalla promessa della beta";
     case "allowlist":
       return "email nell'elenco del proprietario";
     case "assegnato":

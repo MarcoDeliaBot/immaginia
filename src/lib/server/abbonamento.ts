@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { pianiAssegnati, projects, subscriptions, users } from "@/db/schema";
@@ -73,8 +73,48 @@ import {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Le scorciatoie che valgono PRIMA del database, nell'ordine in cui contano. */
+/**
+ * La beta aperta è ancora attiva?
+ *
+ * Un solo posto per la stessa domanda: la beta si chiude SOLO con la stringa
+ * esatta `"false"` (qualunque altro valore la lascia aperta). È anche la riga
+ * che, alla registrazione, decide chi è coperto dalla promessa beta storica
+ * (voce #92): legandola allo stesso interruttore, il giorno che la beta si
+ * chiude i nuovi iscritti smettono da soli di essere grandfathered — senza un
+ * secondo interruttore da ricordare né un default da cambiare a mano.
+ */
+export const betaAperta = (): boolean => process.env.BETA_OPEN_ACCESS !== "false";
+
+/**
+ * Scrive la copertura «beta storica» (#92) su un utente appena creato, SENZA
+ * mai far fallire chi la chiama.
+ *
+ * ── PERCHÉ BEST-EFFORT, E NON UNA UPDATE CHE PUÒ ESPLODERE ──
+ * `betaStorico` è una colonna raw, aggiunta da `/admin/migrate`. Fra il deploy
+ * del codice e la migrate esiste una finestra in cui la colonna NON esiste
+ * ancora: una UPDATE che la nomina lancerebbe «column does not exist», e lo
+ * farebbe DOPO che l'utente è già stato inserito — un 500 a chi si è appena
+ * registrato pur avendo l'account creato. È lo stesso motivo per cui il login
+ * non dipende mai da una colonna nuova (CLAUDE.md): la registrazione non deve
+ * dipenderne neppure. Nella finestra la copertura resta non scritta e la
+ * recupera il backfill della migrate, che marca l'intera coorte presente
+ * durante la beta. `exec` è iniettabile per poterne provare la resilienza.
+ */
+export const segnaBetaStorica = async (
+  userId: string,
+  exec: (query: SQL) => Promise<unknown> = (query) => db.execute(query),
+): Promise<void> => {
+  try {
+    await exec(
+      sql`UPDATE "user" SET "betaStorico" = ${betaAperta()} WHERE "id" = ${userId}`,
+    );
+  } catch {
+    // colonna non ancora migrata o database giù: best-effort, non si propaga.
+  }
+};
+
 export const proSenzaDatabase = (email?: string | null): "beta" | "owner" | null => {
-  if (process.env.BETA_OPEN_ACCESS !== "false") return "beta";
+  if (betaAperta()) return "beta";
   const allowlist = (process.env.OWNER_EMAILS ?? "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
@@ -95,7 +135,7 @@ export const puoUsareIlPro = async (
   email?: string | null,
 ): Promise<boolean> => {
   try {
-    if (process.env.BETA_OPEN_ACCESS !== "false") return true;
+    if (betaAperta()) return true;
 
     let mia = email;
     if (!mia && (process.env.OWNER_EMAILS ?? "").trim()) {
@@ -229,12 +269,30 @@ export const pianoDi = async (
     return { piano: "ultra", fonte: "beta", scadeIl: null, pagante: "gratis" };
   }
 
+  // ── LA PROMESSA BETA (#92) — colonna raw `user.betaStorico` ──
+  // Letta a parte e con la sua rete: la colonna vive FUORI dallo schema drizzle
+  // (come `role`, `usage`…), quindi nominarla dentro un `select()` la farebbe
+  // cadere finché la migrazione non è passata. Qui una colonna assente — o un
+  // database giù — significa «non storica», la risposta conservativa: nessuno
+  // diventa Pro per un errore, e nulla di ciò che è già stato letto sopra si
+  // perde.
+  let betaStorica = false;
+  try {
+    const r = await db.execute(
+      sql`SELECT "betaStorico" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
+    );
+    betaStorica = (r.rows as { betaStorico?: boolean }[])[0]?.betaStorico === true;
+  } catch {
+    // colonna non ancora migrata o database non raggiungibile: non storica.
+  }
+
   return risolviPiano(
     {
       assegnato,
       stripe,
       beta: scorciatoia === "beta",
       allowlist: scorciatoia === "owner",
+      betaStorica,
     },
     adesso,
   );
