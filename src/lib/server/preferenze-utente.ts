@@ -36,7 +36,7 @@ import { rowsOf } from "@/lib/server/sql-rows";
  * ⚠️ Aggiungerne una qui è una decisione, non una formalità: da quel momento il
  * browser può scriverla. Il limite di lunghezza sotto vale per tutte.
  */
-export const CHIAVI_PREFERENZA = ["barra-editor"] as const;
+export const CHIAVI_PREFERENZA = ["barra-editor", "tema"] as const;
 
 export type ChiavePreferenza = (typeof CHIAVI_PREFERENZA)[number];
 

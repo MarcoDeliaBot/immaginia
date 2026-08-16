@@ -218,13 +218,15 @@ try {
       nota_flag: su(".adm-flag-testo p"),
     });
     const controllo = { bianco: rat(px("#fff"), px("#000")), grigio: rat(px("#767676"), px("#fff")) };
-    delete document.documentElement.dataset.admTema;
+    // Voce 132: l'attributo e' quello GLOBALE del sito. Prima era
+    // `data-adm-tema`, che la sola console si scriveva da se'.
+    document.documentElement.dataset.tema = "notte";
     void document.body.offsetHeight;
     const scuro = misura();
-    document.documentElement.dataset.admTema = "chiaro";
+    document.documentElement.dataset.tema = "giorno";
     void document.body.offsetHeight;
     const chiaro = misura();
-    delete document.documentElement.dataset.admTema;
+    document.documentElement.dataset.tema = "notte";
     return { controllo, scuro, chiaro };
   });
 

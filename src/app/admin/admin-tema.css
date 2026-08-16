@@ -118,8 +118,21 @@
 
 /* Il tema chiaro ridefinisce SOLO i colori che cambiano: `--adm-on-accent` resta
  * il bianco di sopra, perché il pulsante pieno è viola in tutti e due i temi.
- * Le misure, i caratteri e i raggi non hanno un tema. */
-:root[data-adm-tema="chiaro"] {
+ * Le misure, i caratteri e i raggi non hanno un tema.
+ *
+ * ⚠️ L'ATTRIBUTO È QUELLO GLOBALE, DALLA VOCE 132. Prima qui c'era
+ * `[data-adm-tema="chiaro"]`, scritto da uno script tutto suo che ricordava la
+ * scelta in `imm.admin.tema`: la console poteva stare in chiaro con il resto
+ * del sito in scuro, ed era una delle isole che la voce 132 chiude. Adesso
+ * l'attributo lo scrive il nucleo del tema (`lib/tema/nucleo.ts`) sulla radice
+ * del documento, prima del primo disegno, per tutte le pagine del sito.
+ *
+ * ⚠️ E resta il blocco `:root` di sopra a fare da tema NOTTE, non una regola
+ * `[data-tema="notte"]`: lo script scrive sempre `data-tema`, quindi il caso
+ * «attributo assente» non esiste in una pagina viva — ma se un giorno lo
+ * script non girasse (JavaScript spento e nessun cookie), la console
+ * resterebbe scura come è sempre stata invece di restare senza colori. */
+:root[data-tema="giorno"] {
   --adm-bg: oklch(0.975 0.008 82);
   --adm-surface: oklch(1 0 0);
   --adm-surface-2: oklch(0.968 0.006 292);
@@ -731,8 +744,8 @@
  * il server non sa che tema ha scelto chi apre la pagina, quindi un'icona
  * scelta in JavaScript darebbe due alberi diversi fra server e browser — cioè
  * l'errore di idratazione. Il CSS legge l'attributo e nessuno se ne accorge. */
-:root[data-adm-tema="chiaro"] .adm-icona-scuro,
-:root:not([data-adm-tema="chiaro"]) .adm-icona-chiaro {
+:root[data-tema="giorno"] .adm-icona-scuro,
+:root:not([data-tema="giorno"]) .adm-icona-chiaro {
   display: none;
 }
 
