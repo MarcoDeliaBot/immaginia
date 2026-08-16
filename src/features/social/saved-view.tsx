@@ -81,7 +81,6 @@ export const SavedView = () => {
     if (!active) return;
     const col = cols.find((x) => x.id === active);
     if (!col) return;
-    // eslint-disable-next-line no-alert
     if (!window.confirm(t("collections.delete"))) return;
     try {
       await deleteCollection(active);

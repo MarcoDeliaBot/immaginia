@@ -2009,7 +2009,6 @@ export const useEditor = ({
         width: values.width,
       });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [saveCallback],
   );
 

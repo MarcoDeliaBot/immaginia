@@ -915,7 +915,7 @@ export default function VideoStudioPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clips, resId, modoInq, selId]);
 
-  useEffect(() => () => stop(), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => stop(), []);
 
   // ── aggiunta file (video e immagini, anche multipli) ──
   const addFiles = async (files: FileList | File[] | null) => {
