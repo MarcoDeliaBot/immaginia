@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 
 import { EDITOR_PLUGIN_MANIFEST } from "../src/features/editor/plugins/editor-plugin-manifest";
@@ -77,14 +77,26 @@ const fileDelPannello = (id: string): string | null => {
  * riscrivesse le tre espressioni, al primo rinominamento due resterebbero
  * indietro — e resterebbero **verdi**, che è il modo peggiore di sbagliare.
  */
+/**
+ * I corridoi condivisi. Chi ci passa ha i tre stati **per costruzione**, e non
+ * è uno sconto: sono corse intere scritte una volta sola in
+ * `editor-elaborazione.ts` e provate lì dal comportamento, non dal testo.
+ *
+ *  · `corsaConImmagine` — lavoro asincrono che finisce con un'immagine sul
+ *    foglio: avvio che rispetta la fila, completamento **dopo l'inserimento
+ *    vero**, errore col «Riprova».
+ *  · `changeImageFilter` — gli EFFETTI (preset): il pannello DELEGA a questo
+ *    metodo async dell'editor, che porta il lavoro FUORI dal thread
+ *    (`applicaFiltriFuoriThread`) e possiede i tre stati, il mutex, «Riprova»,
+ *    il worker, il render e UN salvataggio atteso. Il pannello lo chiama e basta.
+ */
+const RUNNER = ["corsaConImmagine", "changeImageFilter"] as const;
+
+const runnerDi = (src: string): string | null =>
+  RUNNER.find((r) => new RegExp(`${r}\\(`).test(src)) ?? null;
+
 const statiMancanti = (src: string): string[] => {
-  // ⚠️ `corsaConImmagine` VALE PER TUTTI E TRE, e non è uno sconto: è la corsa
-  // intera — avvio che rispetta la fila, completamento **dopo l'inserimento
-  // vero**, errore col «Riprova» — scritta una volta sola in
-  // `editor-elaborazione.ts` e provata lì dal comportamento, non dal testo.
-  // Chi ci passa ha i tre stati per costruzione; chi non ci passa deve
-  // scriverseli, e allora si cercano uno per uno qui sotto.
-  if (/corsaConImmagine\(/.test(src)) return [];
+  if (runnerDi(src)) return [];
   const manca: string[] = [];
   if (!/avviaElaborazione\(/.test(src)) manca.push("avviaElaborazione");
   if (!/fineElaborazione\(/.test(src)) manca.push("fineElaborazione");
@@ -99,10 +111,12 @@ const statiMancanti = (src: string): string[] => {
  * dalla corsa condivisa e non lo chiama mai, e la controprova fallirebbe per il
  * motivo sbagliato — o peggio, verrebbe ammorbidita fino a non provare niente.
  */
-const collegamentiDi = (src: string): string[] =>
-  /corsaConImmagine\(/.test(src)
-    ? ["corsaConImmagine"]
+const collegamentiDi = (src: string): string[] => {
+  const runner = runnerDi(src);
+  return runner
+    ? [runner]
     : ["avviaElaborazione", "fineElaborazione", "erroreElaborazione"];
+};
 
 /**
  * Il corpo di UNA funzione, non il file intero.
@@ -333,4 +347,189 @@ test("CONTROPROVA: togliendo un collegamento questo controllo diventa rosso", ()
       );
     }
   }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CENSIMENTO DELLE TRE PORTE CON CUI UNA FOTO ENTRA NEL DOCUMENTO (voce 95)
+//
+// ⚠️ IL CONTROLLO DERIVATO DAL MANIFESTO, PIU' SU, NON PUO' VEDERE QUESTE.
+// Guarda i pannelli degli strumenti; ma «Importa immagine» e «Apri PDF» stanno
+// nella barra in alto, e l'incolla non e' nemmeno un pulsante. Sono proprio i
+// posti in cui, il 13/8, la voce 95 NON era arrivata: `editor?.addImage(...)`
+// chiamata senza aspettarla e l'esito annunciato subito dopo — un'attesa che si
+// spegne, o un «PDF aggiunto al foglio», col foglio ancora vuoto.
+//
+// ⚠️ E LA PRIMA STESURA DI QUESTO CENSIMENTO GUARDAVA UNA SOLA API. Cercava
+// `addImage` e basta, e dichiarava «nessuna porta scoperta» mentre
+// `fillFrameWithImage` — la seconda strada, quella che il pannello Immagini
+// prende ogni volta che c'e' una cornice selezionata — faceva lo stesso difetto
+// e non veniva nemmeno contata. Un censimento che guarda una porta sola non
+// dice «e' tutto a posto»: dice «di quella porta so».
+//
+// Quindi qui l'elenco e' ESPLICITO e il nome della prova dice quali sono: non
+// «tutte le API di inserimento», che sarebbe una promessa che nessuno puo'
+// mantenere, ma le tre che `types.ts` dichiara come modi di far entrare
+// un'immagine. Una quarta che nascesse non sarebbe vista da qui — e per questo
+// c'e' il controllo positivo, che diventa rosso se una di queste tre sparisce
+// dalla ricerca invece di sparire dal codice.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Sorgente senza commenti, letto per percorso relativo alla radice del repo. */
+const sorgenteRepo = (relativo: string) => sorgente(`../${relativo}`);
+
+const fileDelRepo = (cartella: string): string[] =>
+  readdirSync(new URL(`../${cartella}`, import.meta.url), {
+    recursive: true,
+    encoding: "utf8",
+  })
+    .filter((f) => /\.tsx?$/.test(f))
+    .map((f) => `${cartella}/${f.split("\\").join("/")}`);
+
+/**
+ * Le tre porte. `addImage` mette una foto sul foglio, `fillFrameWithImage` la
+ * mette dentro una cornice, `fillEmptyFrames` ne mette tante in un collage.
+ */
+const PORTE_INSERIMENTO = ["addImage", "fillFrameWithImage", "fillEmptyFrames"] as const;
+
+/**
+ * Le chiamate che NON passano dal corridoio, e il motivo — vero, non di
+ * comodo.
+ *
+ * ⚠️ La chiave e' `file | api(argomento)`, non il solo file: `editor.tsx`
+ * inserisce da TRE punti — due data URL locali e una sorgente remota — e un
+ * permesso per file avrebbe coperto anche quella remota, che invece e' cablata.
+ */
+const INSERIMENTI_SENZA_ATTESA = new Map<string, string>([
+  [
+    "src/features/editor/components/qr-sidebar.tsx | addImage(dataUrl)",
+    "Il QR nasce in memoria: l'attesa del pannello copre la generazione, che e' la parte lenta, e finisce quando finisce quella. L'inserimento e' di un data URL gia' pronto.",
+  ],
+  [
+    "src/features/editor/components/editor.tsx | addImage(s)",
+    "Incolla di un'immagine che sta GIA' negli appunti: `shrinkDataUrl` produce un data URL locale, non c'e' rete di mezzo. La strada remota, nello stesso blocco, e' cablata.",
+  ],
+]);
+
+/** Ogni chiamata alle tre porte: file, api, argomento, e se passa dal corridoio. */
+const censimentoInserimenti = () => {
+  const trovate: { api: string; chiave: string; cablata: boolean }[] = [];
+  for (const file of fileDelRepo("src")) {
+    const src = sorgenteRepo(file);
+    for (const api of PORTE_INSERIMENTO) {
+      // ⚠️ Le parentesi si contano, non si cercano con `[^)]*`: l'argomento
+      // vero di una di queste chiamate e' `urls.filter(Boolean)`, e una ricerca
+      // che si ferma alla prima parentesi chiusa avrebbe prodotto una chiave
+      // monca — cioe' un permesso che non combacia mai con la chiamata che
+      // dovrebbe coprire.
+      const apertura = new RegExp(`editor\\??\\.${api}\\(`, "g");
+      let m: RegExpExecArray | null;
+      while ((m = apertura.exec(src))) {
+        const da = m.index + m[0].length;
+        let i = da;
+        let livello = 1;
+        while (i < src.length && livello > 0) {
+          if (src[i] === "(") livello += 1;
+          else if (src[i] === ")") livello -= 1;
+          i += 1;
+        }
+        const prima = src.slice(Math.max(0, m.index - 240), m.index);
+        trovate.push({
+          api,
+          chiave: `${file} | ${api}(${src.slice(da, i - 1).trim()})`,
+          // I corridoi che aspettano l'inserimento vero sono due, e sono due
+          // perche' le porte non tornano tutte la stessa cosa:
+          //  · `inserisci: (…) => …` — il runner condiviso, per chi torna un
+          //    `boolean` (`addImage`, `fillFrameWithImage`);
+          //  · `const x = await …` — per chi torna un CONTEGGIO
+          //    (`fillEmptyFrames`): li' il runner non serve, serve che l'esito
+          //    sia atteso e legato a un nome, cosi' l'annuncio non puo'
+          //    precederlo.
+          // ⚠️ `[^;]*` e non `\s*` nel primo: fra `inserisci:` e la chiamata
+          // puo' esserci una scelta — nel pannello Immagini «se c'e' una
+          // cornice, dentro la cornice; altrimenti sul foglio» — e pretendere
+          // la chiamata attaccata alla freccia avrebbe dichiarato scoperta una
+          // porta cablata, mandando a correggere cio' che e' gia' giusto.
+          cablata:
+            /inserisci:\s*\([^)]*\)\s*=>[^;]*$/.test(prima) || /=\s*await\s*$/.test(prima),
+        });
+      }
+    }
+  }
+  return trovate;
+};
+
+test("CENSIMENTO: le tre porte sono tutte davvero cercate (controllo positivo)", () => {
+  // ⚠️ Senza questo, restringere la ricerca a una sola API renderebbe tutto
+  // verde su un insieme piu' piccolo — che e' esattamente com'era nata la
+  // prima stesura, e nessuno se n'era accorto.
+  const trovate = censimentoInserimenti();
+  for (const api of PORTE_INSERIMENTO) {
+    assert.ok(
+      trovate.some((x) => x.api === api),
+      `il censimento non trova nessuna chiamata a \`${api}\`: la ricerca e' rotta, non il codice`,
+    );
+  }
+  assert.ok(
+    trovate.some((x) => x.cablata),
+    "nessuna chiamata risulta cablata: il riconoscimento del corridoio e' rotto",
+  );
+  assert.ok(trovate.length >= 8, `chiamate censite: ${trovate.length}`);
+});
+
+test("CENSIMENTO: nessuna delle tre porte inserisce e annuncia prima (voce 95)", () => {
+  const scoperte = censimentoInserimenti()
+    .filter((x) => !x.cablata && !INSERIMENTI_SENZA_ATTESA.has(x.chiave))
+    .map((x) => x.chiave);
+  assert.deepEqual(
+    [...new Set(scoperte)],
+    [],
+    "Una porta fa entrare un'immagine senza aspettare che ci sia davvero.\n" +
+      "O passa da `annunciaDopoInserimento`/`corsaConImmagine`, o la dichiari in\n" +
+      "`INSERIMENTI_SENZA_ATTESA` scrivendo la verita' sul perche':\n  " +
+      [...new Set(scoperte)].join("\n  "),
+  );
+});
+
+test("CENSIMENTO: i permessi dichiarati esistono ancora davvero", () => {
+  // Un permesso per una chiamata che non c'e' piu' e' un permesso che copre
+  // qualcosa che nessuno controlla piu': si toglie.
+  const chiavi = new Set(censimentoInserimenti().map((x) => x.chiave));
+  const morti = [...INSERIMENTI_SENZA_ATTESA.keys()].filter((k) => !chiavi.has(k));
+  assert.deepEqual(
+    morti,
+    [],
+    `permessi che non corrispondono a nessuna chiamata:\n  ${morti.join("\n  ")}`,
+  );
+});
+
+test("CONTROPROVA: il censimento si accorge di una porta che annuncia prima", () => {
+  // ⚠️ La prova della prova, come per i cablaggi: si rimette il difetto vero —
+  // la chiamata scritta di seguito, senza il corridoio — e la sonda deve
+  // vederla, per tutte e tre le porte.
+  for (const api of PORTE_INSERIMENTO) {
+    const finto = `const apri = () => { editor?.${api}(x); toast.dismiss(id); };`;
+    const m = new RegExp(`editor\\??\\.${api}\\(`).exec(finto);
+    assert.ok(m, `la ricerca non trova nemmeno la forma di \`${api}\``);
+    const prima = finto.slice(0, m!.index);
+    assert.equal(
+      /inserisci:\s*\([^)]*\)\s*=>[^;]*$/.test(prima) || /=\s*await\s*$/.test(prima),
+      false,
+      `la sonda considera cablata una chiamata a \`${api}\` che non passa da nessun corridoio`,
+    );
+  }
+  // E il verso opposto, per tutti e due i corridoi: dentro, la stessa
+  // chiamata e' cablata. Senza questo controllo, restringere una delle due
+  // espressioni renderebbe il censimento rosso su codice giusto.
+  const runner = `  inserisci: () => editor?.addImage(url)`;
+  assert.equal(
+    /inserisci:\s*\([^)]*\)\s*=>[^;]*$/.test(runner.slice(0, runner.indexOf("editor?."))),
+    true,
+    "la sonda non riconosce piu' il runner condiviso",
+  );
+  const atteso = `    const esito = await editor?.fillEmptyFrames(urls)`;
+  assert.equal(
+    /=\s*await\s*$/.test(atteso.slice(0, atteso.indexOf("editor?."))),
+    true,
+    "la sonda non riconosce piu' l'esito atteso e legato a un nome",
+  );
 });

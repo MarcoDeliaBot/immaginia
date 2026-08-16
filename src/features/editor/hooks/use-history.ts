@@ -5,6 +5,14 @@ import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaEProsegui = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaEProsegui"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaEProsegui(...a));
+
 interface UseHistoryProps {
   canvas: fabric.Canvas | null;
   saveCallback?: (values: {
@@ -114,19 +122,29 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
     canvas.clear().renderAll();
 
     const previousIndex = historyIndexRef.current - 1;
-    const previousState = JSON.parse(canvasHistory.current[previousIndex]);
+    const previousState = canvasHistory.current[previousIndex]; // stringa: parsata DENTRO il confine (in try)
 
-    canvas.loadFromJSON(previousState, () => {
-      ensureCanvasObjectIds(canvas);
-      normalizeWatermarkStack(canvas);
-      canvas.renderAll();
-      setHistoryIndex(previousIndex);
-      skipSave.current = false;
-      historyBusyRef.current = false;
-      // L'undo non crea un nuovo punto nella history, ma il suo risultato
-      // deve comunque essere persistito sul server.
-      save(true);
-    });
+    // ⚠️ Caricamento dal confine asincrono (voce 95): i filtri si ricalcolano
+    // FUORI dal thread, quindi l'undo non ri-congela. `skipSave`/`busy` si
+    // liberano SEMPRE nel `sempre`; il salvataggio solo a restore riuscito.
+    void caricaEProsegui(canvas, previousState, {
+      suSuccesso: () => {
+        ensureCanvasObjectIds(canvas);
+        normalizeWatermarkStack(canvas);
+        canvas.renderAll();
+        setHistoryIndex(previousIndex);
+        // ⚠️ ORDINE: prima si RILASCIA skipSave/busy, poi si salva — altrimenti
+        // `save(true)` girerebbe con `skipSave` ancora vero e non farebbe nulla.
+        skipSave.current = false;
+        historyBusyRef.current = false;
+        save(true);
+      },
+      // Fallback su fallimento (se `suSuccesso` non ha girato): niente save.
+      sempre: () => {
+        skipSave.current = false;
+        historyBusyRef.current = false;
+      },
+    }).catch((e) => console.error("[history] undo", e));
   }, [canUndo, canvas, save, setHistoryIndex]);
 
   const redo = useCallback(() => {
@@ -136,17 +154,23 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
     canvas.clear().renderAll();
 
     const nextIndex = historyIndexRef.current + 1;
-    const nextState = JSON.parse(canvasHistory.current[nextIndex]);
+    const nextState = canvasHistory.current[nextIndex]; // stringa: parsata DENTRO il confine (in try)
 
-    canvas.loadFromJSON(nextState, () => {
-      ensureCanvasObjectIds(canvas);
-      normalizeWatermarkStack(canvas);
-      canvas.renderAll();
-      setHistoryIndex(nextIndex);
-      skipSave.current = false;
-      historyBusyRef.current = false;
-      save(true);
-    });
+    void caricaEProsegui(canvas, nextState, {
+      suSuccesso: () => {
+        ensureCanvasObjectIds(canvas);
+        normalizeWatermarkStack(canvas);
+        canvas.renderAll();
+        setHistoryIndex(nextIndex);
+        skipSave.current = false;
+        historyBusyRef.current = false;
+        save(true);
+      },
+      sempre: () => {
+        skipSave.current = false;
+        historyBusyRef.current = false;
+      },
+    }).catch((e) => console.error("[history] redo", e));
   }, [canvas, canRedo, save, setHistoryIndex]);
 
   return {

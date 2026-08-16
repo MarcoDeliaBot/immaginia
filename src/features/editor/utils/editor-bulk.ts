@@ -36,6 +36,14 @@ import {
   type CsvTable,
 } from "@/features/editor/utils/csv-bulk";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaJsonSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaJsonSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaJsonSenzaCongelare(...a));
+
 /** I campi di un oggetto Fabric in cui può esserci un segnaposto. */
 const CAMPI_TESTO = ["text", "label", "altText", "frameName"] as const;
 
@@ -188,9 +196,7 @@ export const createBulkTools = ({
         for (let i = 0; i < table.rows.length; i++) {
           const row = table.rows[i];
           const json = jsonPerRiga(base, row, mapping);
-          await new Promise<void>((resolve) => {
-            scratch.loadFromJSON(json, () => resolve());
-          });
+          await caricaJsonSenzaCongelare(scratch, json);
           scratch.renderAll();
           const dataUrl = scratch.toDataURL({ format: "png", quality: 1 });
           const base64 = dataUrl.split(",")[1] ?? "";

@@ -36,7 +36,6 @@ import {
   apriModificaSfondo,
   chiudiModificaSfondo,
   impostaSfondoPagina,
-  normalizzaSfondoPagina,
   promuoviASfondoPagina,
   sfondoInModifica,
   togliSfondoPagina,
@@ -47,7 +46,6 @@ import {
   MAX_PAGES,
   newPageId,
   createWorkspace,
-  ensureWorkspace,
   normalizeProjectJson,
   serializePages,
   isAutoPageName,
@@ -62,10 +60,6 @@ import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import type { MagicLayersResult } from "@/lib/magic-layers";
 import { t } from "@/lib/i18n";
-import {
-  normalizzaFormeTesto,
-  senzaTracciatiDelTesto,
-} from "@/features/editor/utils/text-effects";
 import { createTextTools } from "@/features/editor/utils/editor-text-tools";
 import { createCreativeLibraryLazy } from "@/features/editor/utils/creative-library-lazy";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
@@ -96,6 +90,9 @@ import {
   getStyledLineColor,
   rebuildImageFilters,
 } from "@/features/editor/utils/editor-object-helpers";
+import { eseguiTransizionePagina } from "@/features/editor/utils/carica-pagina";
+// ⚠️ SOLO tipo: `EsitoFiltro` e' cancellato a compile, non tira dentro il worker.
+import type { EsitoFiltro } from "@/features/editor/utils/filtri-fuori-thread";
 import {
   alignObjects as alignObjectsUtil,
   distributeObjects as distributeObjectsUtil,
@@ -115,6 +112,7 @@ import { createCollageTools } from "@/features/editor/utils/editor-collage";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
+
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
 // ricostruzione della catena filtri immagine vivono ora in
@@ -475,24 +473,10 @@ const buildEditor = ({
     // loadFromJSON/createWorkspace scatenano object:added/object:removed
     // "spuri" (useCanvasEvents li ascolta per l'autosave): pageTransitionRef
     // li sospende finché finish() non ripristina activePageIdRef.
-    pageTransitionRef.current = true;
-    canvas.discardActiveObject();
-    canvas.clear();
-    if (target.json) {
-      // ⚠️ Stesso trattamento di `loadJson`, e non è una ripetizione per
-      // simmetria: questo è il percorso del CAMBIO PAGINA, quindi senza queste
-      // due righe un testo deformato sulla pagina 2 farebbe fallire il
-      // passaggio — con la pagina 1 che si è già svuotata.
-      canvas.loadFromJSON(senzaTracciatiDelTesto(JSON.parse(target.json)), () => {
-        ensureWorkspace(canvas, w, h); // paracadute pagina avvelenata (18/7)
-        normalizzaSfondoPagina(canvas); // vedi loadJson: i blocchi non sono nel JSON
-        normalizzaFormeTesto(canvas);
-        finish();
-      });
-    } else {
-      createWorkspace(canvas, w, h);
-      finish();
-    }
+    // L'orchestrazione (parse-PRIMA-di-svuotare, confine differito, i 3 esiti e
+    // il "mai finish su pagina vuota") vive in `carica-pagina`: qui `switchPage`
+    // resta un chiamante sottile.
+    eseguiTransizionePagina({ canvas, json: target.json, w, h, pageTransitionRef, finish });
   };
 
   // ── Griglia, guide e righelli (#55) ──────────────────────────────────────
@@ -832,16 +816,13 @@ const buildEditor = ({
     onRedo: () => redo(),
     onCopy: () => copy(),
     onPaste: () => paste(),
-    changeImageFilter: (value: string) => {
-      const objects = canvas.getActiveObjects();
-      objects.forEach((object) => {
-        if (object.type === "image") {
-          (object as FilterMark).filterName = value;
-          rebuildImageFilters(object as fabric.Image);
-        }
-      });
-      canvas.renderAll();
-    },
+    // ── EFFETTI (preset): PERCORSO SOTTILE, la logica sta in un modulo DIFFERITO
+    // (voce 95). `use-editor` lo raggiunge con import(); ritorna la Promise del
+    // runner (EsitoFiltro). Nessun `applyFilters` sul thread.
+    changeImageFilter: (value: string): Promise<EsitoFiltro> =>
+      import("@/features/editor/utils/effetto-preset").then((m) =>
+        m.applicaEffettoPreset(canvas, save, value),
+      ),
     changeImageAdjust: (patch: Partial<ImageAdjust>) => {
       canvas.getActiveObjects().forEach((object) => {
         if (object.type === "image") {

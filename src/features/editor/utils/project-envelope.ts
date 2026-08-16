@@ -18,6 +18,14 @@ import {
 import { normalizzaSfondoPagina } from "@/features/editor/utils/page-background";
 import { jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaEProsegui = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaEProsegui"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaEProsegui(...a));
+
 interface EsportaProgettoInteroArgs {
   canvas: fabric.Canvas;
   pages: readonly PageState[];
@@ -99,14 +107,20 @@ export const caricaJsonProgetto = (args: CaricaJsonProgettoArgs): void => {
   );
   const previousSkip = skipSave.current;
   skipSave.current = true;
-  canvas.loadFromJSON(data, () => {
-    ensureWorkspace(canvas);
-    ensureCanvasObjectIds(canvas);
-    normalizeWatermarkStack(canvas);
-    normalizzaSfondoPagina(canvas);
-    normalizzaFormeTesto(canvas);
-    skipSave.current = previousSkip;
-    save();
-    autoZoom();
-  });
+  void caricaEProsegui(canvas, data, {
+    suSuccesso: () => {
+      ensureWorkspace(canvas);
+      ensureCanvasObjectIds(canvas);
+      normalizeWatermarkStack(canvas);
+      normalizzaSfondoPagina(canvas);
+      normalizzaFormeTesto(canvas);
+      // ⚠️ ORDINE: si ripristina `skipSave` PRIMA di `save()`, altrimenti il
+      // salvataggio girerebbe soppresso.
+      skipSave.current = previousSkip;
+      save();
+      autoZoom();
+    },
+    // Fallback su fallimento: ripristina comunque lo skip (niente save).
+    sempre: () => { skipSave.current = previousSkip; },
+  }).catch((e) => console.error("[busta] carica", e));
 };

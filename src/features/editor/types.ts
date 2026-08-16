@@ -1,7 +1,9 @@
 import { fabric } from "fabric";
+import type { EsitoFiltro } from "@/features/editor/utils/filtri-fuori-thread";
 import { ITextboxOptions } from "fabric/fabric-impl";
 
 import type { GridState } from "@/features/editor/utils/grid-guides";
+import type { EsitoCollage } from "@/features/editor/utils/frame-fill-run";
 import type { EditorPluginId } from "@/features/editor/plugins/editor-plugin-manifest";
 import type {
   EditorCommand,
@@ -393,7 +395,7 @@ export interface Editor {
   disableDrawingMode: () => void;
   onCopy: () => void;
   onPaste: () => void;
-  changeImageFilter: (value: string) => void;
+  changeImageFilter: (value: string) => Promise<EsitoFiltro>;
   /**
    * Mette un'immagine sul foglio. ⚠️ **TORNA UNA PROMESSA, E ASPETTARLA CONTA**
    * (voce 95): `fabric.Image.fromURL` carica dalla rete, quindi la funzione
@@ -664,9 +666,28 @@ export interface Editor {
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;
-  fillFrameWithImage: (url: string, target?: fabric.Object) => boolean;
-  /** Riempie le celle vuote del collage in ordine di lettura. Torna quante. */
-  fillEmptyFrames: (urls: string[]) => number;
+  /**
+   * Mette una foto dentro una cornice porta-foto. ⚠️ **TORNA UNA PROMESSA, E
+   * ASPETTARLA CONTA** (voce 95), esattamente come `addImage`: il caricamento
+   * passa dalla rete, quindi la funzione rientrava prima che la foto esistesse.
+   *
+   * `true` = la foto è dentro la cornice ed è stata salvata. `false` = non
+   * c'è una cornice porta-foto, oppure il caricamento è fallito. Non rifiuta
+   * mai.
+   */
+  fillFrameWithImage: (url: string, target?: fabric.Object) => Promise<boolean>;
+  /**
+   * Riempie le celle vuote del collage in ordine di lettura.
+   *
+   * ⚠️ **TORNA UNA PROMESSA, E IL NUMERO È QUELLO VERO** (voce 95). Prima
+   * tornava `Math.min(celle, foto)` in modo sincrono — un conteggio deciso
+   * prima che partisse un caricamento — e il pannello lo mostrava come «{n} foto
+   * inserite» anche quando nessuna era entrata.
+   *
+   * `entrate` = quante sono davvero dentro una cella. `tentate` = quante ci
+   * si è provato: la differenza fra i due è ciò che va detto a chi guarda.
+   */
+  fillEmptyFrames: (urls: (string | null)[]) => Promise<EsitoCollage>;
   swapFrameImages: (a: fabric.Object, b: fabric.Object) => boolean;
   // ── Cornici in stile Adobe (26/7) ──
   isPictureFrame: (object: fabric.Object | null | undefined) => boolean;

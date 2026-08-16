@@ -138,6 +138,24 @@ export const AnteprimaGrande = ({
   // Distanza e scala di **inizio gesto**: il pizzico si misura da lì e non
   // dall'ultimo fotogramma — vedi `scalaDelPizzico`.
   const pizzico = useRef<{ distanza: number; scala: number } | null>(null);
+  // ── DOVE IL DITO SI È APPOGGIATO (15/8) ──
+  // Serve a misurare lo spostamento COMPLESSIVO dalla pressione, che è la
+  // domanda «questo gesto è un trascinamento?». `mosso` qui sotto guarda
+  // invece lo scarto fra un `pointermove` e il precedente, e un trascinamento
+  // molto lento non lo supererebbe mai: legare la cattura a quel conto la
+  // lascerebbe disarmata proprio nel gesto in cui serve.
+  const partenza = useRef<Punto | null>(null);
+
+  // ── PRENDERE E RENDERE LA CATTURA, UNA VOLTA SOLA ──
+  // Richiederla quando già la si ha non è un errore, ma fa ripartire
+  // `gotpointercapture`/`lostpointercapture`; renderla quando non la si ha
+  // solleva `NotFoundError`. Le due guardie costano meno di entrambe le cose.
+  const prendi = (n: Element, id: number) => {
+    if (!n.hasPointerCapture(id)) n.setPointerCapture(id);
+  };
+  const rendi = (n: Element, id: number) => {
+    if (n.hasPointerCapture(id)) n.releasePointerCapture(id);
+  };
 
   const poniScostamento = (v: Punto) => {
     scostamentoRef.current = v;
@@ -309,7 +327,18 @@ export const AnteprimaGrande = ({
         }}
         onPointerDown={(e) => {
           dita.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          e.currentTarget.setPointerCapture(e.pointerId);
+          // ⚠️ QUI NON SI CATTURA NIENTE (15/8). Fino a oggi c'era una riga
+          // `e.currentTarget.setPointerCapture(e.pointerId)` incondizionata,
+          // eseguita prima che il puntatore si fosse mosso di un pixel. La
+          // cattura RIBERSAGLIA sulla zona gli eventi del puntatore e con essi
+          // il `click` di compatibilità: un clic fermo al centro dell'immagine
+          // arrivava alla zona invece che all'`<img>`, lo `stopPropagation`
+          // dell'immagine non girava mai, `mosso` era falso perché nessuno si
+          // era mosso — e il visore si chiudeva sotto un clic del tutto
+          // normale. Misurato in un browser vero: 51 controlli su 52, con il
+          // controllo positivo (lo stesso clic sul fondo) verde accanto.
+          // Adesso la cattura si prende quando il gesto smette di poter essere
+          // un clic: al primo movimento vero, o all'arrivo del secondo dito.
           if (dita.current.size === 2) {
             const [a, b] = dita.current.values();
             pizzico.current = {
@@ -319,12 +348,19 @@ export const AnteprimaGrande = ({
             // Il secondo dito interrompe il trascinamento, e marca il gesto
             // come «mosso»: un pizzico non è un clic e non deve chiudere.
             presa.current = null;
+            partenza.current = null;
             mosso.current = true;
+            // Un pizzico è già un gesto, non un clic: non c'è nessun `click`
+            // da rovinare, quindi la cattura si prende SUBITO e su tutte e due
+            // le dita — così il gesto continua anche se un dito esce dalla
+            // zona, che su un telefono succede di continuo.
+            for (const id of dita.current.keys()) prendi(e.currentTarget, id);
           } else if (dita.current.size === 1) {
             presa.current = {
               x: e.clientX - scostamentoRef.current.x,
               y: e.clientY - scostamentoRef.current.y,
             };
+            partenza.current = { x: e.clientX, y: e.clientY };
             mosso.current = false;
           }
         }}
@@ -356,10 +392,26 @@ export const AnteprimaGrande = ({
           const y = e.clientY - p.y;
           const o = scostamentoRef.current;
           if (Math.abs(x - o.x) + Math.abs(y - o.y) > 3) mosso.current = true;
+          // ── ED È QUI CHE LA CATTURA SI ARMA ──
+          // Il conto è sulla distanza dal punto in cui il dito si è
+          // appoggiato: passata la stessa soglia di tre pixel il gesto è un
+          // trascinamento e non potrà più essere un clic, quindi tenersi il
+          // puntatore non toglie niente a nessuno. E lo si deve fare: da qui in
+          // poi il dito può uscire dalla zona, e un mouse senza cattura
+          // smetterebbe di consegnare i movimenti proprio sul bordo.
+          const d = partenza.current;
+          if (d && Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 3) {
+            prendi(e.currentTarget, e.pointerId);
+          }
           poniScostamento({ x, y });
         }}
         onPointerUp={(e) => {
           dita.current.delete(e.pointerId);
+          // Il dito che se ne va restituisce la sua cattura. Il browser la
+          // toglierebbe comunque al `pointerup`, ma dirlo qui tiene lo stato
+          // leggibile e non lascia appeso niente se il gesto finisce per altre
+          // vie.
+          rendi(e.currentTarget, e.pointerId);
           if (dita.current.size < 2) pizzico.current = null;
           if (dita.current.size === 1) {
             // Tolto un dito dal pizzico, quello rimasto riprende a trascinare
@@ -370,8 +422,13 @@ export const AnteprimaGrande = ({
               x: solo.x - scostamentoRef.current.x,
               y: solo.y - scostamentoRef.current.y,
             };
+            // La cattura il dito rimasto ce l'ha già dal pizzico; è il punto
+            // di partenza che va riportato su dove si trova adesso, o la soglia
+            // misurerebbe da un posto in cui non è mai stato.
+            partenza.current = { x: solo.x, y: solo.y };
           } else {
             presa.current = null;
+            partenza.current = null;
           }
         }}
         onPointerCancel={(e) => {
@@ -379,8 +436,12 @@ export const AnteprimaGrande = ({
           // sparisce senza `pointerup`. Senza questo la mappa resterebbe piena
           // e il visore penserebbe di avere ancora due dita appoggiate.
           dita.current.delete(e.pointerId);
+          rendi(e.currentTarget, e.pointerId);
           if (dita.current.size < 2) pizzico.current = null;
-          if (dita.current.size === 0) presa.current = null;
+          if (dita.current.size === 0) {
+            presa.current = null;
+            partenza.current = null;
+          }
         }}
         // Un clic a vuoto chiude, un trascinamento no: senza la distinzione
         // ogni spostamento dell'immagine chiuderebbe il visore.

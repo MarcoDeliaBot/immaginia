@@ -9,6 +9,14 @@ import {
   erroreElaborazione,
   fineElaborazione,
 } from "@/features/editor/utils/editor-elaborazione";
+import { enEditor } from "@/lib/i18n/en-editor";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// ⚠️ Da quando lo strato sa dire «completata» (voce 95) usa una chiave che vive
+// nel pezzo `en-editor`, non nel dizionario base. Dentro l'editor la
+// registrazione c'è già; qui no, e senza questa riga la conferma comparirebbe
+// come chiave grezza — che è il modo peggiore di mostrare uno stato nuovo.
+registraDizionarioExtra(enEditor);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // L'ATTESA SULL'IMMAGINE, GUARDATA DAVVERO (7/8, voce 55)

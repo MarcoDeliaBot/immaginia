@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { leggiTutti, riempiCelle } from "../src/features/editor/utils/frame-fill-run";
 import {
   clampFocus,
   coverScale,
+  fotoNellaCornice,
   frameTransform,
   initialPlacement,
   panPlacement,
@@ -170,5 +172,271 @@ describe("la cornice cambia misura: taglia, non tira", () => {
     const frame = { width: 200, height: 200 };
     const posata = initialPlacement(frame, image);
     assert.deepEqual(clampFocus(frame, image, posata), posata);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA FOTO E' DAVVERO ENTRATA NELLA CORNICE? (voce 95)
+//
+// ⚠️ E' LA DECISIONE CHE `fillFrameWithImage` PRENDEVA E NON DICEVA A NESSUNO.
+// Quella funzione tornava `true` **subito dopo aver messo in coda** il
+// caricamento (`fabric.util.loadImage`), e il suo callback, davanti a un
+// caricamento fallito, faceva un `return` nudo: niente disegno, niente
+// salvataggio, niente messaggio. `true` voleva dire «c'e' una cornice e ho
+// cominciato», ma il tipo diceva `boolean` e chi chiamava leggeva «fatto» —
+// lo stesso difetto che la voce 95 aveva chiuso su `addImage`.
+//
+// La parte che si puo' provare senza un browser e' questa: dato il risultato
+// del caricamento, la foto entra o no, e con che posa. `fabric` qui non c'e',
+// ed e' il motivo per cui questa decisione vive in `frame-fit.ts` — il file
+// puro — invece che dentro il callback.
+//
+// ⚠️ SI GUARDANO ENTRAMBI I LATI, non solo la larghezza: il callback
+// controllava `!image?.width`, ma `paint()` rifiutava anche altezza zero
+// (`if (!size.width || !size.height) return false`) e quel `false` non lo
+// leggeva nessuno. Le due guardie erano due, e la risposta era una sola:
+// silenzio.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("la foto caricata dentro la cornice (voce 95)", () => {
+  const cornice: Box = { width: 200, height: 100 };
+
+  it("un caricamento fallito non entra: `null` non e' una foto", () => {
+    assert.deepEqual(fotoNellaCornice(null, cornice), { entra: false });
+    assert.deepEqual(fotoNellaCornice(undefined, cornice), { entra: false });
+  });
+
+  it("larghezza zero non entra: era il ramo che tornava in silenzio", () => {
+    assert.deepEqual(fotoNellaCornice({ width: 0, height: 80 }, cornice), {
+      entra: false,
+    });
+  });
+
+  it("altezza zero non entra: `paint` la rifiutava e nessuno lo diceva", () => {
+    assert.deepEqual(fotoNellaCornice({ width: 120, height: 0 }, cornice), {
+      entra: false,
+    });
+  });
+
+  it("una foto vera entra, e porta con se' la misura e la posa iniziale", () => {
+    const esito = fotoNellaCornice({ width: 400, height: 400 }, cornice);
+    assert.equal(esito.entra, true);
+    if (!esito.entra) return;
+    assert.deepEqual(esito.misura, { width: 400, height: 400 });
+    // La posa e' quella di sempre: la decisione estratta non ne inventa una
+    // nuova, altrimenti le foto gia' dentro le cornici si sposterebbero.
+    assert.deepEqual(
+      esito.placement,
+      initialPlacement(cornice, { width: 400, height: 400 }),
+    );
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RIEMPIRE LE CELLE DI UN COLLAGE, E DIRE LA VERITA' SU QUANTE (voce 95)
+//
+// ⚠️ IL NUMERO ERA DECISO PRIMA CHE PARTISSE UN SOLO CARICAMENTO.
+// `fillEmptyFrames` calcolava `count = Math.min(celle, urls)` e tornava QUELLO,
+// subito, in modo sincrono. Il pannello lo stampava come «{n} foto inserite».
+// Dentro il callback, una foto illeggibile faceva `finish(); return;` — cioe'
+// contava lo stesso verso il salvataggio — quindi con tre foto di cui due rotte
+// si leggeva «3 foto inserite» davanti a un collage con una foto sola.
+//
+// Era stato dichiarato come permesso nel censimento, con un commento che
+// spiegava il difetto invece di chiuderlo: un permesso cosi' rende VERDE una
+// prova su un guasto noto, ed e' peggio del guasto — perche' toglie anche
+// l'unica cosa che lo avrebbe fatto ricomparire.
+//
+// Qui si prova la corsa, non la geometria: `dipingi` e' iniettabile, quindi il
+// comportamento — quante entrano, quando si salva, cosa succede se una solleva
+// — si guarda senza un browser. Il disegno vero e' provato in `e2e`.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("riempire le celle di un collage (voce 95)", () => {
+  it("torna quante foto sono ENTRATE, non quante ne ha cominciate", async () => {
+    const esito = await riempiCelle({
+      celle: ["a", "b", "c"],
+      urls: ["1", "2", "3"],
+      dipingi: async (_cella, url) => url !== "2",
+      salva: () => {},
+    });
+    assert.deepEqual(esito, { entrate: 2, tentate: 3 });
+  });
+
+  it("se non entra NESSUNA foto non si dichiara nessun successo", async () => {
+    let salvato = 0;
+    const esito = await riempiCelle({
+      celle: ["a"],
+      urls: ["1"],
+      dipingi: async () => false,
+      salva: () => {
+        salvato += 1;
+      },
+    });
+    assert.deepEqual(esito, { entrate: 0, tentate: 1 });
+    assert.equal(salvato, 0, "niente e' cambiato: non si scrive un passo di Annulla per nulla");
+  });
+
+  it("un caricamento che SOLLEVA conta come non entrata, e non ferma gli altri", async () => {
+    const esito = await riempiCelle({
+      celle: ["a", "b"],
+      urls: ["1", "2"],
+      dipingi: async (_cella, url) => {
+        if (url === "1") throw new Error("rete caduta");
+        return true;
+      },
+      salva: () => {},
+    });
+    assert.deepEqual(esito, { entrate: 1, tentate: 2 });
+  });
+
+  it("il salvataggio arriva DOPO che tutti i caricamenti sono rientrati", async () => {
+    const sblocca: ((entrata: boolean) => void)[] = [];
+    let salvato = 0;
+    const corsa = riempiCelle({
+      celle: ["a", "b"],
+      urls: ["1", "2"],
+      dipingi: () =>
+        new Promise<boolean>((r) => {
+          sblocca.push(r);
+        }),
+      salva: () => {
+        salvato += 1;
+      },
+    });
+    for (let giro = 0; giro < 10; giro += 1) await Promise.resolve();
+    assert.equal(sblocca.length, 2, "partono tutte e due");
+    sblocca[0](true);
+    for (let giro = 0; giro < 10; giro += 1) await Promise.resolve();
+    assert.equal(salvato, 0, "col secondo ancora per strada non si salva");
+    sblocca[1](true);
+    assert.deepEqual(await corsa, { entrate: 2, tentate: 2 });
+    assert.equal(salvato, 1, "e si salva UNA volta sola, non una per foto");
+  });
+
+  it("senza celle o senza foto non succede niente, e non si salva", async () => {
+    let salvato = 0;
+    const salva = () => {
+      salvato += 1;
+    };
+    assert.deepEqual(
+      await riempiCelle({ celle: [], urls: ["1"], dipingi: async () => true, salva }),
+      { entrate: 0, tentate: 0 },
+    );
+    assert.deepEqual(
+      await riempiCelle({ celle: ["a"], urls: [], dipingi: async () => true, salva }),
+      { entrate: 0, tentate: 0 },
+    );
+    assert.equal(salvato, 0);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA FASE DI LETTURA: UN CONTATORE CHE POTEVA NON ARRIVARE MAI A ZERO (voce 95)
+//
+// ⚠️ IL DIFETTO, TROVATO IN REVISIONE DA MARCO. `onPickMany` teneva
+// `let pending = files.length` e lo scalava **solo** dentro `reader.onload`;
+// `onerror` e `onabort` non esistevano in tutto il file. Bastava un file che
+// `FileReader` non riusciva a leggere e `pending` non arrivava a zero: il ramo
+// che riempie le celle non partiva, quindi non partiva NEMMENO lo stato «sto
+// lavorando» — che sta dentro quel ramo. Tre stati su tre assenti, e nessun
+// modo di distinguerlo dal non aver cliccato.
+//
+// ⚠️ E UN GUASTO DI `FileReader` NON E' UN GUASTO DI FABRIC. La prova in
+// browser che era verde usava un file «rotto» che si legge benissimo — un PNG
+// che non e' un PNG — e falliva piu' avanti, dentro `fabric.util.loadImage`.
+// Copriva la seconda fase e non la prima: due guasti diversi, e uno solo
+// provato.
+//
+// ── COSA SI PROVA QUI ──
+// Il contatore sparisce e al suo posto c'e' `Promise.all` su un lettore che
+// **non rifiuta mai**: non e' una guardia in piu' sullo stesso disegno, e' un
+// disegno in cui «non arrivare a zero» non e' rappresentabile. E un file
+// illeggibile diventa un `null` CONTATO — sta in `tentate`, non in `entrate` —
+// invece di sparire da un `filter(Boolean)` e far dire un numero piu' piccolo
+// di quello che la persona ha scelto.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("leggere i file scelti, comunque vada (voce 95)", () => {
+  it("un file che va in errore diventa `null`, e la fila si chiude lo stesso", async () => {
+    const letti = await leggiTutti(["a", "rotto", "c"], async (f) =>
+      f === "rotto" ? null : `dati:${f}`,
+    );
+    assert.deepEqual(letti, ["dati:a", null, "dati:c"]);
+  });
+
+  it("la lunghezza si conserva: un buco non e' un file in meno", async () => {
+    // ⚠️ È la differenza fra «tre file, uno non entrato» e «due file»: il
+    // secondo è il numero che il pannello diceva prima, ed era più piccolo di
+    // quello che la persona aveva scelto.
+    const letti = await leggiTutti([1, 2, 3, 4], async (n) => (n % 2 ? null : `d${n}`));
+    assert.equal(letti.length, 4);
+    assert.deepEqual(letti, [null, "d2", null, "d4"]);
+  });
+
+  it("un risultato che non e' una stringa e' un file non letto, non una stringa strana", async () => {
+    // `reader.result` può essere un ArrayBuffer: prima finiva in un buco muto.
+    const letti = await leggiTutti(["x"], async () => 42 as unknown as string);
+    assert.deepEqual(letti, [null]);
+  });
+
+  it("un lettore che SOLLEVA non blocca la fila, e non esce dalla funzione", async () => {
+    // ⚠️ È il cuore della controprova: col vecchio contatore un guasto qui non
+    // scalava niente e la corsa restava appesa per sempre. Se questa prova
+    // tornasse a bloccarsi, andrebbe in timeout — rossa, come deve.
+    const letti = await leggiTutti(["a", "b"], async (f) => {
+      if (f === "a") throw new Error("FileReader esploso");
+      return "dati:b";
+    });
+    assert.deepEqual(letti, [null, "dati:b"]);
+  });
+
+  it("se falliscono TUTTI si chiude comunque, con tutti i buchi al loro posto", async () => {
+    const letti = await leggiTutti(["a", "b", "c"], async () => null);
+    assert.deepEqual(letti, [null, null, null]);
+  });
+
+  it("nessun file, nessuna lettura", async () => {
+    let chiamate = 0;
+    const letti = await leggiTutti([], async () => {
+      chiamate += 1;
+      return "x";
+    });
+    assert.deepEqual(letti, []);
+    assert.equal(chiamate, 0);
+  });
+});
+
+describe("un file illeggibile viene CONTATO, non fatto sparire (voce 95)", () => {
+  it("il buco sta in `tentate` e non in `entrate`, e non si prova a disegnarlo", async () => {
+    const disegnate: string[] = [];
+    const esito = await riempiCelle({
+      celle: ["cellaA", "cellaB"],
+      urls: [null, "dati:b"],
+      dipingi: async (cella, url) => {
+        disegnate.push(`${cella}:${url}`);
+        return true;
+      },
+      salva: () => {},
+    });
+    assert.deepEqual(esito, { entrate: 1, tentate: 2 });
+    assert.deepEqual(
+      disegnate,
+      ["cellaB:dati:b"],
+      "su un file non letto non si chiama Fabric: non c'e' niente da caricare",
+    );
+  });
+
+  it("se non si legge NIENTE non si salva, e il conto lo dice", async () => {
+    let salvato = 0;
+    const esito = await riempiCelle({
+      celle: ["a", "b"],
+      urls: [null, null],
+      dipingi: async () => {
+        throw new Error("non deve essere chiamata");
+      },
+      salva: () => {
+        salvato += 1;
+      },
+    });
+    assert.deepEqual(esito, { entrate: 0, tentate: 2 });
+    assert.equal(salvato, 0, "niente e' cambiato sul foglio: nessun passo di Annulla");
   });
 });

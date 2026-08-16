@@ -32,6 +32,7 @@ const senzaCommenti = (s: string) =>
 const util = leggi("src/features/editor/utils/page-background.ts");
 const editor = leggi("src/features/editor/hooks/use-editor.ts");
 const bustaProgetto = leggi("src/features/editor/utils/project-envelope.ts");
+const cambioPagina = leggi("src/features/editor/utils/carica-pagina.ts");
 const pannello = leggi("src/features/editor/components/background-sidebar.tsx");
 const livelli = leggi("src/features/editor/components/layers-sidebar.tsx");
 const tipi = leggi("src/features/editor/types.ts");
@@ -54,22 +55,72 @@ test("i blocchi di movimento ci sono lo stesso", () => {
   }
 });
 
-test("OGNI percorso di caricamento rimette a posto lo sfondo", () => {
+test("OGNI percorso di caricamento rimette a posto lo sfondo (contratti per-percorso)", () => {
   // ⚠️ La prova che vale piu' di tutte. `selectable` e `evented` non stanno nel
   // JSON: Fabric ricostruisce l'immagine coi suoi valori predefiniti. Un
-  // `loadFromJSON` senza normalizzazione da' uno sfondo di nuovo trascinabile,
-  // e solo sui progetti RIAPERTI — cioe' mai mentre lo si prova.
-  // Il caricamento del progetto intero vive nel modulo differito della busta;
-  // il foglio corrente continua a essere caricato direttamente dall'editor.
-  // Entrambi devono applicare la stessa normalizzazione dello sfondo.
-  const nudo = senzaCommenti(`${editor}\n${bustaProgetto}`);
-  const caricamenti = [...nudo.matchAll(/loadFromJSON\(/g)].length;
-  assert.ok(caricamenti >= 2, `mi aspettavo almeno due caricamenti, trovati ${caricamenti}`);
-  const normalizzazioni = [...nudo.matchAll(/normalizzaSfondoPagina\(canvas\)/g)].length;
+  // caricamento senza normalizzazione da' uno sfondo di nuovo trascinabile, e
+  // solo sui progetti RIAPERTI — cioe' mai mentre lo si prova.
+  //
+  // NON un aggregato con soglia `>=` (mascherebbe un percorso che non normalizza,
+  // e non regge all'alias `load(` del cambio pagina), ma DUE contratti ESATTI,
+  // uno per percorso reale, piu' la delega dell'editor:
+  //  (A) la busta di progetto: 1 `caricaEProsegui(canvas,` e 1 normalizzazione
+  //      NEL SUO successo;
+  //  (B) il cambio pagina (`carica-pagina`): 1 `load(canvas,` e 1 normalizzazione
+  //      NEL SUO successo;
+  //  e `use-editor` delega ESATTAMENTE una volta a `eseguiTransizionePagina`.
+  const bustaNuda = senzaCommenti(bustaProgetto);
+  const cambioNudo = senzaCommenti(cambioPagina);
+  const editorNudo = senzaCommenti(editor);
+
+  // Il CORPO di `suSuccesso:` (arrow) che segue una data apertura di carico,
+  // isolato per bilanciamento delle graffe — cosi' non conta cio' che sta nei
+  // rami `suErrore`/`sempre`. (I commenti sono gia' stati tolti da senzaCommenti.)
+  const successo = (src: string, apertura: string): string => {
+    const iOpen = src.indexOf(apertura);
+    assert.ok(iOpen >= 0, `apertura non trovata: ${apertura}`);
+    const iSucc = src.indexOf("suSuccesso:", iOpen);
+    assert.ok(iSucc >= 0, "manca il ramo suSuccesso");
+    const iBrace = src.indexOf("{", iSucc);
+    assert.ok(iBrace >= 0, "manca il corpo di suSuccesso");
+    let depth = 0;
+    let i = iBrace;
+    for (; i < src.length; i++) {
+      if (src[i] === "{") depth += 1;
+      else if (src[i] === "}") {
+        depth -= 1;
+        if (depth === 0) { i += 1; break; }
+      }
+    }
+    assert.ok(depth === 0, "corpo di suSuccesso non bilanciato");
+    return src.slice(iBrace, i);
+  };
+  const conta = (src: string, re: RegExp): number => [...src.matchAll(re)].length;
+
+  // (A) busta di progetto: una sola chiamata reale, che normalizza una sola volta.
   assert.equal(
-    normalizzazioni,
-    caricamenti,
-    `${caricamenti} caricamenti ma ${normalizzazioni} normalizzazioni: un percorso non rimette a posto lo sfondo`,
+    conta(bustaNuda, /caricaEProsegui\(canvas,/g), 1,
+    "project-envelope: ESATTAMENTE una chiamata reale caricaEProsegui(canvas,",
+  );
+  assert.equal(
+    conta(successo(bustaNuda, "caricaEProsegui(canvas,"), /normalizzaSfondoPagina\(canvas\)/g), 1,
+    "project-envelope: il successo deve normalizzare lo sfondo ESATTAMENTE una volta",
+  );
+
+  // (B) cambio pagina: una sola chiamata reale (alias `load`), che normalizza una volta.
+  assert.equal(
+    conta(cambioNudo, /\bload\(canvas,/g), 1,
+    "carica-pagina: ESATTAMENTE una chiamata reale load(canvas,",
+  );
+  assert.equal(
+    conta(successo(cambioNudo, "load(canvas,"), /normalizzaSfondoPagina\(canvas\)/g), 1,
+    "carica-pagina: il successo deve normalizzare lo sfondo ESATTAMENTE una volta",
+  );
+
+  // use-editor non carica a mano: delega una volta sola al modulo del cambio pagina.
+  assert.equal(
+    conta(editorNudo, /eseguiTransizionePagina\(/g), 1,
+    "use-editor: delega ESATTAMENTE una volta a eseguiTransizionePagina",
   );
 });
 

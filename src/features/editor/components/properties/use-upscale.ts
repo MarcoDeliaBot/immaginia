@@ -3,11 +3,6 @@
 import { useCallback, useState } from "react";
 
 import { aiErrorDetail } from "@/lib/transformers-runtime";
-import {
-  avviaElaborazione,
-  erroreElaborazione,
-  fineElaborazione,
-} from "@/features/editor/utils/editor-elaborazione";
 import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
 import type { TranslationKey } from "@/lib/i18n";
 
@@ -62,6 +57,17 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
     // ⚠️ Prima del 7/8 questa era l'unica operazione lenta senza NESSUN segnale
     // sul foglio: lo spinner stava nel pulsante, e chi guardava l'immagine non
     // vedeva succedere niente per dieci secondi.
+    const nucleo = await import(
+      "@/features/editor/utils/editor-elaborazione"
+    ).catch((errore) => {
+      console.error("[elaborazione] core non caricato", errore);
+      return null;
+    });
+    if (!nucleo) {
+      setUpMsg(t("props.ai.failedRetryLater"));
+      return;
+    }
+    const { avviaElaborazione, erroreElaborazione, fineElaborazione } = nucleo;
     if (!avviaElaborazione(canvas, obj, "elab.ingrandisci")) return;
     setUpscaling(true);
     try {

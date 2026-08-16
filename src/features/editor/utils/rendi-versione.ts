@@ -23,6 +23,14 @@ import { fabric } from "fabric";
 // niente. E' la stessa scelta gia' fatta per i pannelli dell'editor.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Confine di caricamento DIFFERITO (voce 95): la reidratazione passa dal confine
+// asincrono (strip dei filtri + revival non congelante) invece del `loadFromJSON`
+// grezzo, raggiunto con import() a runtime — questo modulo e' gia' pigro, quindi
+// il confine scende con lui e non entra nel budget d'apertura dell'editor.
+const caricaJsonSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaJsonSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaJsonSenzaCongelare(...a));
+
 export interface RenderVersione {
   /** PNG come data URL. `""` quando non e' stato possibile disegnare. */
   url: string;
@@ -304,12 +312,17 @@ export async function rendiPaginaVersione(
     }, ATTESA_MS);
 
     try {
-      canvas!.loadFromJSON(JSON.parse(json), () => {
-        if (finito || !canvas) return;
-        canvas.renderAll();
-        const foglio = canvas.getObjects().find((o) => o.name === "clip");
-        finisci(disegna(foglio));
-      });
+      // Stesso ordine e stesse garanzie di prima (timeout 8s, font/immagini
+      // mancanti, cleanup, UN solo completamento nella gara timeout/Promise via
+      // `finisci`): cambia solo la strada, ora dal confine asincrono di #95.
+      void caricaJsonSenzaCongelare(canvas!, JSON.parse(json))
+        .then(() => {
+          if (finito || !canvas) return;
+          canvas.renderAll();
+          const foglio = canvas.getObjects().find((o) => o.name === "clip");
+          finisci(disegna(foglio));
+        })
+        .catch(() => finisci({ ...vuoto, fontiMancanti }));
     } catch {
       finisci({ ...vuoto, fontiMancanti });
     }
