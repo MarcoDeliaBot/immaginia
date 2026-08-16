@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-08-14
+> Aggiornato: 2026-08-16
 
 ## Legenda fissa
 
@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **96** | **17** | **61** | **1** | **17** | **60** | **36** |
+| **97** | **17** | **62** | **1** | **17** | **61** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -129,9 +129,10 @@
 | **94** | 🟡 **PARZIALE** | 🤖 Io | **113** | **Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*** | Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio. |
 | **95** | 🔴 **NON INIZIATA** | 🤖 Io | **114** | **Il confronto prima e dopo, dentro l'operazione — *proposta mia, dall'analisi di filerobot-image-editor chiesta da Marco il 12/8*** | Aggiungere un confronto prima/dopo trascinabile dentro le operazioni AI, accessibile da tastiera e gesto, senza duplicare il file né alterare l'undo. |
 | **96** | 🟡 **PARZIALE** | 🤖 Io | **115** | **Una diapositiva-immagine torna modificabile — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8*** | Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo. |
+| **97** | 🟡 **PARZIALE** | 🤖 Io | **143** | **Selettore del browser E2E: l'eseguibile esatto, non la cartella cache** | e2e/e2e-base.mjs sceglieva il browser dalla presenza della CARTELLA cache di Playwright; una cartella senza l'eseguibile atteso faceva fallire launch() con un errore sulla cache invece che sul browser. Ora la domanda è… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 96 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 97 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1112,6 +1113,16 @@
 **Prossimo passo:** Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo.
 
 **Confine completo:** ⚠️ C'e' un'asimmetria, e non era scritta da nessuna parte: con pptxgenjs esportiamo in PowerPoint, ma un PPTX o una diapositiva-immagine di qualcun altro non si importano. Chi arriva da un altro strumento porta i suoi file: e' la stessa leva per cui l'import PSD era stato definito «un differenziatore enorme» nel documento 05. La tassonomia da rubare e' la parte che oggi manca ai Livelli Magici: il testo leggibile torna casella di testo, la geometria semplice torna forma, e cio' che non si smonta resta un'immagine dichiarata invece di essere indovinata. ⛔ Il confine lo dettano gli autori stessi di quella skill: la ricostruzione a colpi di agente costa oltre dieci minuti a pagina, dieci pagine bruciano una quota di cinque ore, e loro scrivono di non usarla senza un bisogno forte. Qui si fa deterministico e istantaneo, come i Livelli Magici di oggi — e se una pagina non si smonta, lo si dice invece di inventarla.
+
+---
+
+### 97 · 143 · Selettore del browser E2E: l'eseguibile esatto, non la cartella cache
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** e2e/e2e-base.mjs sceglieva il browser dalla presenza della CARTELLA cache di Playwright; una cartella senza l'eseguibile atteso faceva fallire launch() con un errore sulla cache invece che sul browser. Ora la domanda è…
+
+**Confine completo:** e2e/e2e-base.mjs sceglieva il browser dalla presenza della CARTELLA cache di Playwright; una cartella senza l'eseguibile atteso faceva fallire launch() con un errore sulla cache invece che sul browser. Ora la domanda è una sola e sull'ESEGUIBILE: CHROMIUM_PATH se dichiarata vince; PLAYWRIGHT_BROWSERS_PATH=0 lascia decidere a Playwright; poi l'eseguibile esatto gestito (chromium.executablePath()) solo se c'è ed è eseguibile; infine il primo browser di sistema eseguibile, /opt/google/chrome/chrome compreso. Helper puro e iniettabile decidiBrowser per prove deterministiche, portabile e senza revisione indovinata. Prova standalone tests/browser-selector.test.mjs (rosso→verde, 9/9), node --check verde. Consegna solo locale: nessun commit su main, nessun push, nessun deploy, Vercel non usato. #142 è riservata/esclusa.
 
 ---
 

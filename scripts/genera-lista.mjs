@@ -91,6 +91,10 @@ const PARZIALI = new Set([
   // ⚠️ E il testo non nomina piu' l'assenza di commit: e' una frase che si
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
   "105",
+  // 16/8 — #143 selettore browser E2E: codice corretto e prova 9/9 verde in
+  // locale, ma non pubblicato (nessun push/deploy). «Parziale» come 105/136:
+  // il lavoro esiste, la consegna in produzione no. #142 e' riservata/esclusa.
+  "143",
 ]);
 const IN_LAVORAZIONE = new Set(["138"]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92"]);
