@@ -1000,6 +1000,202 @@ try {
   check(false, `eccezione (riprova del salvataggio): ${error?.message || error}`);
 }
 
+// ── 5) LO STESSO AVVISO, SU UN TELEFONO (voce 131, 17/8) ────────────────────
+//
+// ⚠️ PERCHE' UNA SEZIONE A PARTE E NON UN CONTROLLO IN PIU' SOPRA.
+// Tutto quello che sta qui sopra gira su 1400×1000, cioe' su uno schermo dove
+// non manca mai il posto. Ma «UX prima di tutto» e «testi GRANDI e leggibili»
+// non si verificano su un monitor: si verificano dove lo spazio finisce. Un
+// avviso che su desktop sta comodo dentro la figura, su 390 px puo' uscire dal
+// riquadro, finire sotto la piega o avere un pulsante che il pollice non
+// prende — e nessuna delle prove qui sopra se ne accorgerebbe.
+//
+// Le due cose che si misurano davvero, invece di guardarle:
+//   · il TESTO: la dimensione vera, letta con `getComputedStyle`, non la
+//     classe Tailwind che si spera valga quello. Una classe si puo' cambiare;
+//     il numero che esce dal browser e' quello che legge la persona.
+//   · il POSTO: il riquadro dell'avviso e il pulsante devono stare DENTRO la
+//     larghezza del telefono. Un elemento largo 420 px su uno schermo da 390
+//     non e' «un po' stretto»: e' testo tagliato via.
+//
+// ⚠️ E la riprova si prova COL TOCCO (`tap`), non con un clic sintetico: e' il
+// gesto vero di chi tiene il telefono in mano, ed e' l'unico che dimostra che
+// il pulsante e' raggiungibile e non coperto da qualcos'altro.
+const TELEFONO = { width: 390, height: 844 };
+const cel = await browser.newContext({
+  viewport: TELEFONO,
+  // Un telefono vero: densita', tocco, e la stringa che fa scattare i layout
+  // condizionali. Senza, si starebbe provando «una finestra stretta», che e'
+  // una cosa diversa.
+  deviceScaleFactor: 3,
+  hasTouch: true,
+  isMobile: true,
+});
+await cel.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.lang", "it");
+  } catch {}
+});
+const tel = await cel.newPage();
+
+let generazioniTel = 0;
+let riproveTel = 0;
+const RICEVUTA_TEL = "cmljZXZ1dGEtdGVsZWZvbm8.ZmlybWEtdGVsZWZvbm8";
+
+await tel.route("**/api/auth/session**", (r) =>
+  r.fulfill({ status: 200, contentType: "application/json", body: "{}" }),
+);
+await tel.route("**/api/ai/generate-image", (route) => {
+  generazioniTel += 1;
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      data: IMG_LARGA,
+      width: LARGA_VERA.width,
+      height: LARGA_VERA.height,
+      rapporto: 1.7907,
+      // Niente `tenuta`: la conservazione non e' riuscita, ed e' il caso della voce.
+      conservazione: {
+        stato: "fallita",
+        motivo: "spazio-non-risponde",
+        ricevuta: RICEVUTA_TEL,
+      },
+    }),
+  });
+});
+await tel.route("**/api/ai/immagini", (route) =>
+  route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ immagini: [] }),
+  }),
+);
+await tel.route("**/api/ai/immagini/riprova", (route) => {
+  riproveTel += 1;
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ ok: true, tenuta: "/api/files/generate/u1/tel.png" }),
+  });
+});
+
+try {
+  await tel.goto(`${BASE_URL}/dev/genera-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await tel.waitForSelector('[data-testid="genera-send"]', { timeout: 30_000 });
+  await tel.fill(
+    '[data-testid="genera-prompt"]',
+    "un faro sulla scogliera al tramonto, mare mosso, luce dorata",
+  );
+  // Come nella sezione (4): il finto server manda un 16:9, e senza scegliere
+  // l'orizzontale la pagina rifiuterebbe l'immagine per proporzioni sbagliate.
+  await tel.click('[data-testid="genera-ratio-orizzontale"]');
+  await tel.click('[data-testid="genera-send"]');
+
+  await tel.waitForSelector('[data-testid="genera-result-item"]', { timeout: 20_000 });
+  check(
+    (await tel.locator('[data-testid="genera-result-item"] img').count()) === 1,
+    "telefono · l'immagine generata c'e' anche qui, la conservazione fallita non la porta via",
+  );
+
+  // (a) L'AVVISO SI VEDE. `toBeVisible` non basta: un elemento puo' essere
+  // «visibile» per il DOM e stare fuori dallo schermo.
+  await tel.waitForSelector('[data-testid="genera-tenuta-avviso"]', { timeout: 20_000 });
+  const avvisoTel = tel.locator('[data-testid="genera-tenuta-avviso"]').first();
+  check(await avvisoTel.isVisible(), "telefono · l'avviso del salvataggio si vede");
+
+  const boxAvviso = await avvisoTel.boundingBox();
+  check(
+    boxAvviso !== null &&
+      boxAvviso.x >= 0 &&
+      boxAvviso.x + boxAvviso.width <= TELEFONO.width + 1,
+    `telefono · l'avviso sta DENTRO lo schermo, non tagliato (x=${Math.round(
+      boxAvviso?.x ?? -1,
+    )}, largo=${Math.round(boxAvviso?.width ?? -1)} su ${TELEFONO.width})`,
+  );
+
+  // (b) IL TESTO E' GRANDE DAVVERO. Si legge il numero dal browser, non la
+  // classe: la regola di progetto dice titoli >= 14px e righe >= 13px, e
+  // «micro-testo mai». Con un controllo positivo qui sotto.
+  const misuraTesto = await avvisoTel.evaluate((nodo) => {
+    const dim = (sel) => {
+      const el = nodo.querySelector(sel);
+      return el ? parseFloat(getComputedStyle(el).fontSize) : null;
+    };
+    return { titolo: dim("p"), tutti: [...nodo.querySelectorAll("p")].map((p) => parseFloat(getComputedStyle(p).fontSize)) };
+  });
+  check(
+    misuraTesto.titolo !== null && misuraTesto.titolo >= 14,
+    `telefono · il titolo dell'avviso e' >= 14px (${misuraTesto.titolo}px)`,
+  );
+  check(
+    misuraTesto.tutti.length > 0 && misuraTesto.tutti.every((v) => v >= 13),
+    `telefono · nessuna riga dell'avviso e' micro-testo (${misuraTesto.tutti.join(", ")}px)`,
+  );
+  // ⚠️ CONTROLLO POSITIVO della sonda: se `getComputedStyle` qui restituisse
+  // numeri inventati, i due controlli sopra passerebbero per il motivo
+  // sbagliato. Un elemento con una misura NOTA deve leggersi esattamente cosi'.
+  const sondaOk = await tel.evaluate(() => {
+    const p = document.createElement("p");
+    p.style.fontSize = "9px";
+    document.body.appendChild(p);
+    const letto = parseFloat(getComputedStyle(p).fontSize);
+    p.remove();
+    return letto;
+  });
+  check(
+    sondaOk === 9,
+    `telefono · controllo positivo della sonda sul testo (9px letti come ${sondaOk})`,
+  );
+
+  // (c) IL PULSANTE SI PRENDE COL POLLICE: dentro lo schermo, e con un'area di
+  // tocco che non sia una capocchia di spillo.
+  const bottoneTel = tel.locator('[data-testid="genera-tenuta-riprova"]').first();
+  check(await bottoneTel.isVisible(), "telefono · il pulsante «Riprova il salvataggio» si vede");
+  const boxBottone = await bottoneTel.boundingBox();
+  check(
+    boxBottone !== null &&
+      boxBottone.x >= 0 &&
+      boxBottone.x + boxBottone.width <= TELEFONO.width + 1,
+    `telefono · il pulsante sta dentro lo schermo (x=${Math.round(
+      boxBottone?.x ?? -1,
+    )}, largo=${Math.round(boxBottone?.width ?? -1)})`,
+  );
+  check(
+    boxBottone !== null && boxBottone.height >= 32,
+    `telefono · il pulsante e' abbastanza alto da prendersi col dito (${Math.round(
+      boxBottone?.height ?? -1,
+    )}px)`,
+  );
+
+  // (d) E FUNZIONA COL TOCCO, senza far partire una seconda generazione: e' il
+  // cuore della voce, verificato sulla superficie dove la gente lo fara' davvero.
+  const generazioniPrimaTel = generazioniTel;
+  await bottoneTel.tap();
+  await tel.waitForSelector('[data-testid="genera-tenuta-ok"]', { timeout: 20_000 });
+  check(riproveTel === 1, `telefono · il tocco manda UNA riprova (${riproveTel})`);
+  check(
+    generazioniTel === generazioniPrimaTel,
+    `telefono · e ZERO generazioni in piu': nessun secondo addebito (${generazioniTel} contro ${generazioniPrimaTel})`,
+  );
+  check(
+    (await tel.locator('[data-testid="genera-tenuta-avviso"]').count()) === 0,
+    "telefono · riuscita la riprova, l'avviso sparisce",
+  );
+  const boxOk = await tel.locator('[data-testid="genera-tenuta-ok"]').first().boundingBox();
+  check(
+    boxOk !== null && boxOk.x >= 0 && boxOk.x + boxOk.width <= TELEFONO.width + 1,
+    `telefono · anche la conferma sta dentro lo schermo (largo=${Math.round(
+      boxOk?.width ?? -1,
+    )})`,
+  );
+} catch (error) {
+  check(false, `eccezione (telefono): ${error?.message || error}`);
+}
+
 await browser.close();
 console.log(`\n═══ ${total - failures.length}/${total} verifiche superate ═══`);
 if (failures.length) {
