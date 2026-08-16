@@ -904,7 +904,7 @@
 
 **Prossimo passo:** Serve una data di taglio o un piano «beta storico».
 
-**Confine completo:** Marco: «*appena sarà uscita dalla fase alfa e andremo in beta, lo metteremo gratuito per tutti per un certo periodo. Poi chiederemo di farci pagare qualcosa ai nuovi utenti*». ⚠️ Il codice fa il contrario: abbonamento.ts legge solo BETA_OPEN_ACCESS, un interruttore globale senza data né campo per utente — il giorno in cui si spegne, tutti perdono il Pro insieme, compresi i primi che ci hanno creduto. Serve una data di taglio o un piano «beta storico». Da Marco: quanto dura il periodo e cosa esattamente conservano.
+**Confine completo:** Marco: «*appena sarà uscita dalla fase alfa e andremo in beta, lo metteremo gratuito per tutti per un certo periodo. Poi chiederemo di farci pagare qualcosa ai nuovi utenti*». ⚠️ Il codice fa il contrario: abbonamento.ts legge solo BETA_OPEN_ACCESS, un interruttore globale senza data né campo per utente — il giorno in cui si spegne, tutti perdono il Pro insieme, compresi i primi che ci hanno creduto. Serve una data di taglio o un piano «beta storico». Da Marco: quanto dura il periodo e cosa esattamente conservano. Fatto il 16/8 (22f8decf): piano «beta storico» con marcatore per-utente — la registrazione scrive betaStorico finché la beta è aperta, la migrate copre la coorte già presente, e risolviPiano conserva il Pro (funzioni subito, quote alla chiusura) senza mai ridurre un abbonamento pagato.
 
 ---
 
