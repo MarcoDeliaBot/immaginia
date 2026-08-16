@@ -353,7 +353,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **85 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **100 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -641,6 +641,26 @@ blocco»), con la **release 103**.
 | **85** | **115** — una diapositiva-immagine torna modificabile *(proposta mia, 12/8)* | Esportiamo in PowerPoint e non importiamo: chi arriva da un altro strumento porta i suoi file |
 | ✅ | ~~**98** — ogni consegna dice cosa posso fare da solo~~ | **Chiusa l'8/8 sera, ed è stata Marco a chiuderla chiedendola per la sesta volta.** Era «una riga in `CLAUDE.md`, non un lavoro» — e non essendo scritta veniva rispettata a intermittenza. Adesso è la **regola 21**, e pretende tre cose che prima si perdevano: due elenchi separati in ordine di priorità, ogni riga «serve Marco» con **URL, etichetta esatta del pulsante e tempo**, e l'**origine** di ogni voce che propongo io — perché molte voci di coda le hanno scritte sessioni Claude, non lui, e spacciarle per lavoro dovuto gli fa scegliere su premesse false |
 
+#### 6 · Le voci dimenticate recuperate e riconciliate (16/8)
+
+| | Voce | Perché in questa posizione |
+|---|---|---|
+| **86** | **142** — Template professionali, community e contributori *(recuperata e riconciliata il 16/8)* | Il programma completo del blocco integrale «Template professionali, community e contributori di Immaginia»; #141 ne è la tappa di prodotto e #125 ne condivide la moderazione. |
+| **87** | **143** — Rilevamento affidabile del browser per l'automazione *(recuperata e riconciliata il 16/8)* | Codice in un commit locale, non su main e non pubblicato: una cache Playwright stantia può far partire l automazione contro un eseguibile inesistente. |
+| **88** | **144** — Sei difetti di navigazione e scrittura nell'editor *(recuperata e riconciliata il 16/8)* | Diagnosi registrata, ma nessuno dei sei criteri di prodotto è ancora consegnato. |
+| **89** | **145** — Roadmap pubblica professionale, sintetica e riservata *(recuperata e riconciliata il 16/8)* | Candidato locale sul ramo codex/139-roadmap-professionale, non integrato né pubblicato; la pagina pubblica espone ancora troppo diario interno. |
+| **90** | **146** — Salvataggio affidabile e comando «Salva ora» *(recuperata e riconciliata il 16/8)* | Meccanismo presente ma non visibile, inutilizzabile su telefono e senza Riprova quando la mutazione fallisce. |
+| **91** | **147** — «2 mesi gratis» solo sul pagamento annuale *(recuperata e riconciliata il 16/8)* | Correzione integrata su main al commit 732a8c66; per la riconciliazione del 16/8 risulta pubblicata in produzione, verifica finale sul sito vivo. |
+| **92** | **148** — Magic Start *(recuperata e riconciliata il 16/8)* | Chi apre l editor parte da pagine bianche; manca un avvio guidato che proponga una prima composizione. |
+| **93** | **149** — Style/Remix *(recuperata e riconciliata il 16/8)* | Un buon risultato non diventa uno stile riusabile né un remix tracciato: manca il ponte fra creazione e famiglia controllata. |
+| **94** | **150** — Memories *(recuperata e riconciliata il 16/8)* | Le immagini e i progetti non hanno un luogo di raccolta per persona che rispetti privacy e consenso. |
+| **95** | **151** — Collaborative Book *(recuperata e riconciliata il 16/8)* | Un libro non si può ancora scrivere in più persone insieme con presenza, permessi e convergenza sicura. |
+| **96** | **152** — Riflusso intelligente del formato *(recuperata e riconciliata il 16/8)* | Cambiando formato o dimensione il contenuto non si ridispone in modo leggibile: testo tagliato e sovrapposizioni. |
+| **97** | **153** — AI canvas *(recuperata e riconciliata il 16/8)* | L AI genera immagini ma non aiuta a comporre sulla tela: manca un canvas che suggerisce e sistema mantenendo i livelli. |
+| **98** | **154** — Tabelle professionali *(recuperata e riconciliata il 16/8)* | Non esistono tabelle vere e modificabili con stile e accessibilità; oggi si ripiega su immagini o forme. |
+| **99** | **155** — Strumenti creativi strutturali *(recuperata e riconciliata il 16/8)* | Mancano strumenti strutturali — griglie, guide, allineamenti, componenti riusabili — che rendono la composizione precisa e piacevole. |
+| **100** | **156** — Traduzione completa dell'immagine *(recuperata e riconciliata il 16/8)* | Non si può tradurre tutto il testo dentro un immagine conservando posizione, stile e leggibilità. |
+
 ---
 
 ### Miei — li posso fare da solo, non aspettano nessuno
@@ -825,6 +845,21 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 139 | **Dati visuali completi e modificabili** — *chiesta da Marco il 14/8; prima tranche verificata localmente* | `ChartType` copre ora nove famiglie: barre, raggruppate, impilate, linea, area, torta, ciambella, dispersione e radar. Testo semplice, serie separate da `|`, CSV, TSV e JSON entrano nella stessa fonte; `chartType` e `chartData` viaggiano nel JSON del progetto. Il browser ha costruito tutti i nove grafici come gruppi da 9–18 livelli vettoriali, zero immagini, con due serie CSV conservate. **Resta aperta:** selezionare un grafico già inserito e modificarne dati, assi, legenda, etichette, colori/Brand Kit e testo accessibile; invalidi con riga/colonna; prove di riapertura, undo e tutti gli export. QR e barcode esistenti restano una capacità già consegnata. |
 | 140 | **Icone e adesivi animati con provenienza** — *chiesta da Marco il 14/8; prima tranche verificata localmente* | **Primo blocco consegnato senza importare un catalogo concorrente:** le 12.294 icone MIT già presenti possono nascere Ferme, Pulsa, Fluttua o Oscilla dalla stessa libreria. Restano gruppi SVG vettoriali e colorabili; prima di `object:added` ricevono un `objectId` e il modello temporale `anim`, quindi il primo autosalvataggio, undo e JSON del progetto conservano già ingresso, uscita e ciclo. La smoke ha selezionato Pulsa, inserito un risultato della ricerca differita, verificato gruppo/provenienza MIT, serializzazione e variazione reale della scala durante l'anteprima; tutti i controlli storici su colore, telefono e caricamento pigro restano verdi. Il motore esistente esporta animazioni in video/GIF, ma **la voce resta parziale**: servono collezioni di adesivi animati con licenza/provenienza leggibile, recenti/preferiti comuni, velocità, rispetto di «riduci movimento», fallback statico e una matrice esplicita che dica prima quali export mantengono il movimento. Formati esterni entrano solo dopo verifica commerciale; nessun pacchetto, asset o template HyCanvas viene copiato. |
 | 141 | **Template Studio e presentazioni ricche, senza pagine bianche** — *chiesta da Marco il 14/8; Presenton usato come benchmark funzionale* | **Base reale:** 14 template incorporati, presentazioni AI con 3 stili e 7 tipi di slide, più Brand Kit, pagine multiple e PPTX. **Divario reale:** catalogo piccolo, pochi layout riutilizzabili, ricerca/categorie deboli e nessun percorso per trasformare un buon layout in una famiglia controllata. Prima soglia: almeno 60 layout professionali e 200 template realmente modificabili, distribuiti fra social, presentazioni, marketing, eventi, istruzione, stampa e personale; quantità da fonte canonica, non scritte a mano. Ogni layout dichiara zone, contenuti ammessi, densità bassa/media/alta, limiti di testo, immagini e accessibilità; le prove riempiono i casi estremi per impedire sovrapposizioni e testo tagliato. Upload/import PPTX→layout si coordina con la voce 115; generazione continua con la 33; qualità con la 15 e Community con la 125. Presenton è Apache-2.0 ma non si importano automaticamente i suoi template: si implementa una grammatica nostra, con provenienza e revisione editoriale. |
+| 142 | **Template professionali, community e contributori** — *recuperata e riconciliata il 16/8* | **Stato: 🟡 PARZIALE.** **Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico · 🎨 miglioramento grafico/UX.** Questa voce è il programma completo dei template, della community e dei contributori: il testo integrale con obiettivo, fasi, modello dati, revisioni, tag, moderazione, idoneità a Contributore e SEO vive nel blocco «Template professionali, community e contributori di Immaginia» più in basso in questo file e resta la fonte di verità; questa riga lo riassume senza duplicarlo. **Cosa esiste:** editor esistente, primi template incorporati, base di tag e progetti. **Cosa manca:** modifica completa via editor, revisioni e pubblicazione sicura, tag strutturati, template pubblici derivati dai progetti degli utenti, moderazione, idoneità Contributore, pagine pubbliche e SEO. **Confine:** non costruire un secondo editor; ogni capacità si aggancia a quello esistente, e la bellezza e il piacere d uso dei modelli sono un requisito, non un di più. **Criteri di accettazione:** ogni punto del blocco integrale ha una prova; ecosistema creator con provenienza e attribuzione leggibili; nessuna regressione dell editor. **Dipendenze/licenze:** nessun asset o template di terzi importato senza verifica commerciale; grammatica e provenienza proprie; analytics dei modelli senza dati personali. **Prove:** i gate del blocco integrale e le suite editor esistenti. **Collegamenti:** #141 è la tappa di prodotto di questo programma; #125 ne condivide moderazione e attribuzione; #149 ne deriva le famiglie tramite Style/Remix; senza duplicare le funzioni già descritte in #136–#141. |
+| 143 | **Rilevamento affidabile del browser per l'automazione** — *recuperata e riconciliata il 16/8* | **Stato: 🟡 PARZIALE, commit locale non integrato su main né pubblicato.** **Tipi: 🐛 correzione bug · 🔧 miglioramento tecnico.** **Cosa esiste:** una precedenza deterministica — `CHROMIUM_PATH` esplicito e valido vince sempre; in sua assenza si usa l eseguibile esatto di Playwright solo se esiste ed è eseguibile; poi Chrome di sistema incluso `/opt/google/chrome/chrome`; un percorso esplicito ma non valido restituisce un errore chiaro invece di ripiegare in silenzio. La prova deterministica è già presente. **Cosa manca:** l integrazione coordinata su main e la pubblicazione. **Confine:** nessun ripiego silenzioso; l errore va reso visibile. **Criteri di accettazione:** i cinque casi di precedenza restano verdi dopo l integrazione; nessuna regressione dell automazione. **Dipendenze/licenze:** solo Playwright e Chrome di sistema, nessuna dipendenza nuova. **Prove:** la controprova deterministica esistente, mantenuta nel gruppo che gira in CI. **Collegamenti:** specifica storica integrale conservata nell appendice «Altre voci dimenticate recuperate». |
+| 144 | **Sei difetti di navigazione e scrittura nell'editor** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA; la diagnosi è registrata, nessuno dei sei criteri consegnato.** **Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX.** **A Blocchi di contenuto:** tenerli in Elementi è una scelta esplicita nel sorgente; la soluzione è una categoria «Blocchi», non un trasloco cieco. **B Persistenza sottocategorie:** il componente è fuori da ogni condizione `view` e compare in coda a Forme, Frecce e altre viste; rendere esplicita l appartenenza alla vista e provarne presenza/assenza. **C Cursore:** difetto visivo confermato, causa non provata; testare testo normale/grassetto, font caricato e lazy, zoom 25/50/100/200%, ridimensionamento e riapertura, confrontando il caret Fabric con il grafema reale. **D Anteprime template:** gli asset esistono ma il pannello non gestisce `onError`; distinguere asset mancante, URL guasto e caricamento, con fallback dignitoso. **E Correttore italiano:** `public/dict/it.txt` non contiene «elettricista»; costruire un corpus di parole comuni e forme flesse da fonti compatibili, misurando precisione e falsi positivi, mantenendo «Aggiungi al dizionario». **F Tutti i formati:** introdurre `all` come vista, non come sesta copia dei dati, mantenendo le cinque categorie, formato personalizzato, tastiera, lettore di schermo, telefono e 36 lingue. **Criteri di accettazione:** prima controprove rosse per ogni difetto, poi correzione minima; nessuna eccezione per la sola parola «elettricista» e nessun placeholder che nasconda un URL rotto. **Dipendenze/licenze:** dizionario da fonti compatibili con l uso commerciale. **Prove:** sei controprove indipendenti. **Collegamenti:** #138 (libreria creativa) e #142 (template) per anteprime e categorie, senza duplicarne le funzioni. |
+| 145 | **Roadmap pubblica professionale, sintetica e riservata** — *recuperata e riconciliata il 16/8* | **Stato: 🟡 PARZIALE, candidata locale non integrata né pubblicata.** **Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX.** **Difetto reale:** la pagina pubblica presenta ancora troppo diario tecnico e informazioni interne; dichiarare «i dettagli restano privati» non basta se il resto espone riferimenti operativi. **Tracciamento recuperato:** il ramo pulito `codex/139-roadmap-professionale` contiene il commit `9dfa02617d44a783d0495dfd54a8cb615476d7c9` che tocca pagina, controllo di coerenza e prova browser; il numero del ramo è sbagliato perché **139** sono i dati visuali, e l etichetta provvisoria **142** di un vecchio inventario non è il numero canonico — questa voce **145** elimina l ambiguità. **Soluzione:** mantenere ROADMAP.md completo come registro interno e costruire la pagina pubblica da un modello curato con soli risultati, vantaggi per chi usa Immaginia, priorità comprensibili e prossimi traguardi; escludere per progettazione nomi e contatti, costi e limiti interni, fornitori, infrastruttura, percorsi, credenziali, procedure di rilascio, incidenti e istruzioni operative. **Criteri di accettazione:** scansione dell HTML renderizzato; controprove che inserendo dati riservati fittizi rendano rosso il gate; pagina accessibile su telefono e desktop; nessun collegamento dalla superficie pubblica al registro interno. **Dipendenze/licenze:** nessuna dipendenza nuova; integrazione su un ramo fresco dalla main. **Prove:** gate anti-fuga e prova browser. **Confine:** pubblicazione solo dopo audit e autorizzazione esplicita. **Collegamenti:** privacy e sicurezza condivise con #129 (Gallery) e #130. |
+| 146 | **Salvataggio affidabile e comando manuale visibile «Salva ora»** — *recuperata e riconciliata il 16/8* | **Stato: 🟡 PARZIALE, meccanismo presente ma esperienza e affidabilità insufficienti.** **Tipi: 🐛 correzione bug · ✨ nuova implementazione · 🎨 miglioramento grafico/UX.** **Cosa esiste:** l editor autosalva e intercetta `Ctrl/Cmd+S` chiamando `save(true)`, quindi una via manuale tecnica c è. **Cosa manca:** non è visibile, su telefono non è utilizzabile e, quando la mutazione fallisce, la navbar mostra solo «Salvataggio non riuscito» senza pulsante Salva ora/Riprova; il messaggio ricorre e va trovata la causa, non nascosta. **Diagnosi:** riprodurre conservando risposta e categoria dell errore — rete, sessione/autorizzazione, 409, payload troppo grande, immagine non serializzabile, limite server o 5xx — senza dati sensibili nei log; lo stato distingue sporco, in coda, in salvataggio, salvato, fallito e ambiguo, e un errore non diventa mai «Salvato» finché il server non conferma. **Soluzione:** un comando accessibile Salva ora in barra e menu mobile che in errore diventa Riprova e usa la coda unica dell autosalvataggio con `flush`, senza PATCH parallele; mostra l ora dell ultimo salvataggio confermato, impedisce doppi clic e offre «Scarica una copia del progetto completo» se il server non risponde. **Criteri di accettazione:** controprove per rete, 401, 409, 413 e 500; un clic una sola richiesta; il successo rimuove l errore; ricaricando torna il JSON confermato; il fallimento non perde undo, pagine, immagini o titolo; desktop, telefono, tastiera e 36 lingue. **Dipendenze/licenze:** nessuna dipendenza nuova. **Prove:** cinque controprove di errore più il percorso felice. **Collegamenti:** privacy dei log condivisa con #135; nessuna duplicazione del motore di salvataggio. |
+| 147 | **«2 mesi gratis» solo sul pagamento annuale** — *recuperata e riconciliata il 16/8* | **Stato: 🟡 PARZIALE — correzione integrata su `main` al commit `732a8c66`, riportata pubblicata in produzione dalla riconciliazione del 16/8; resta la verifica finale sul sito vivo.** **Tipi: 🐛 correzione bug.** **Comportamento originale:** con `?periodo=mensile` il link Mensile riceveva `aria-current` e i prezzi passavano alla periodicità mensile, ma il contrassegno `prezzi-sconto-annuale` continuava a dire «2 mesi gratis». **Causa:** il paragrafo dello sconto veniva reso sempre, fuori da ogni condizione, e `mesiRegalati(proMese, proAnno)` descrive il confronto annuale, non il piano mensile. **Soluzione:** rendere il badge solo nel ramo annuale, rimuoverlo dal DOM e dall albero accessibile passando a Mensile, senza placeholder vuoto né salto delle schede, e ripristinarlo tornando ad Annuale con il valore derivato dal listino canonico. **Criteri di accettazione:** Annuale → un solo badge corretto; Mensile via URL e dopo clic → zero badge e zero annuncio per lettore di schermo; ritorno ad Annuale → badge ripristinato; prezzi Pro/Ultra e `aria-current` coerenti; desktop e telefono; nessuna regressione alla beta né duplicazione della formula. **Dipendenze/licenze:** nessuna dipendenza nuova; il valore viene dal listino canonico. **Prove:** controprove sui due periodi e sull albero accessibile. **Collegamenti:** la specifica storica e la nota di stato restano nell appendice «Altre voci dimenticate recuperate»; nessun prezzo scritto a mano. |
+| 148 | **Magic Start — dal foglio bianco a una prima proposta** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX.** **Cosa esiste:** l editor e i generatori sono presenti, ma l ingresso è un foglio bianco. **Cosa manca:** un Magic Start che da poche scelte o da un prompt propone una prima composizione già bella e modificabile a livelli, non un placeholder rasterizzato. **Confine:** ogni proposta deve nascere modificabile e piacevole; il piacere d uso è un requisito. **Criteri di accettazione:** dal prompt alla tela in un passo; livelli veri; nessuna anteprima che poi esce diversa; accessibile da tastiera, telefono e 36 lingue. **Dipendenze/licenze:** riusa i motori di generazione già collegati, con i loro tetti di spesa; nessuna dipendenza esterna nuova senza verifica commerciale. **Prove:** controprova che il risultato è a livelli e riapribile. **Collegamenti:** condivide l ingresso con #138 (libreria creativa unificata) e alimenta #142 (template) e #153 (AI canvas) senza duplicarne le funzioni. |
+| 149 | **Style/Remix — stile riusabile e remix con provenienza** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX.** **Cosa esiste:** progetti e template, ma nessun modo di catturare uno stile e riusarlo. **Cosa manca:** estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili. **Confine:** condivisione e remix sono permessi separati e opt-in, non una sola spunta; nessun addestramento implicito. **Criteri di accettazione:** stile estratto e riapplicato in modo deterministico; catena di attribuzione conservata; licenza d uso comprensibile; privacy dei progetti privati intatta. **Dipendenze/licenze:** licenze a strati per privato, remix e marketing; confini delle dipendenze verificati. **Prove:** controprova che il remix conserva provenienza e non tocca i progetti privati. **Collegamenti:** #125 (Community) fornisce autori, moderazione e attribuzione; #142 (template) ne riceve le famiglie; ecosistema creator condiviso, senza duplicare le funzioni di #129 (Gallery). |
+| 150 | **Memories — raccolte di ricordi private per impostazione** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX.** **Cosa esiste:** progetti e immagini generate restano dell utente, ma non c è un contenitore di ricordi. **Cosa manca:** raccolte di Memories private per impostazione predefinita, con condivisione opt-in, e un analytics che misura senza dati personali. **Confine:** privata all origine; nessuna pubblicazione o addestramento senza consenso separato; PhotoBook resta la voce **#136** e non si duplica il suo core né il suo renderer. **Criteri di accettazione:** creazione, ordinamento e ricerca delle raccolte; condivisione revocabile; nessun ricordo lascia la raccolta senza un sì esplicito. **Dipendenze/licenze:** riusa l archivio esistente; conservazione motivata come in #130. **Prove:** controprova che una raccolta nasce privata e che la condivisione è reversibile. **Collegamenti:** #136 (PhotoBook) trasforma i ricordi in un libro bello; #135 (rimozione e archivio) per privacy e cancellazione; senza duplicare le funzioni di #136–#141. |
+| 151 | **Collaborative Book — un libro a più mani in tempo reale** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico.** **Cosa esiste:** documenti e revisioni sul cloud, ma senza modifica simultanea di un libro. **Cosa manca:** un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. **Confine:** si appoggia al motore di collaborazione simultanea; non si costruisce un secondo trasporto. **Criteri di accettazione:** due sessioni sullo stesso libro convergono; permessi rispettati; riconnessione senza perdite; conflitti risolti in modo prevedibile; privacy e sicurezza dei contenuti. **Dipendenze/licenze:** confronto fra trasporto gestito e VPS su costi e affidabilità; confini delle dipendenze verificati. **Prove:** controprova di convergenza e di riconnessione. **Collegamenti:** #134 (collaborazione simultanea come Google Docs e Canva) è il motore condiviso; si integra con #136 (PhotoBook) e #150 (Memories) senza duplicarne le funzioni. |
+| 152 | **Riflusso intelligente del formato** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: 🔧 miglioramento tecnico · 🎨 miglioramento grafico/UX.** **Cosa esiste:** i formati e i preset ci sono, ma il cambio di formato non ridispone il contenuto. **Cosa manca:** un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. **Confine:** deterministico e reversibile; nessuna rasterizzazione. **Criteri di accettazione:** i casi estremi — testo lungo, molte immagini, formati verticali e orizzontali — restano leggibili; undo unico; accessibile. **Dipendenze/licenze:** nessuna dipendenza nuova. **Prove:** controprove che riempiono i casi estremi e verificano l assenza di sovrapposizioni. **Collegamenti:** condivide la grammatica di zone e densità con #142 (template) e #141; senza duplicarne le funzioni. |
+| 153 | **AI canvas — una tela che collabora alla composizione** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX.** **Cosa esiste:** generazione AI di immagini e strumenti di editing separati. **Cosa manca:** un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. **Confine:** l assistente propone, la persona conferma; bellezza e piacere d uso sono requisiti; nessuna anteprima che poi esce diversa. **Criteri di accettazione:** ogni suggerimento è modificabile e reversibile; confronto prima/dopo integrato; accessibile da tastiera e gesto; tetti di spesa rispettati. **Dipendenze/licenze:** riusa i motori già collegati con i loro costi; nessuna dipendenza nuova senza verifica commerciale. **Prove:** controprova che i livelli restano separati e che l undo è unico. **Collegamenti:** #114 (confronto prima e dopo) è il gesto condiviso; #148 (Magic Start) è l ingresso; #12 e #15 per hero a livelli; senza duplicarne le funzioni. |
+| 154 | **Tabelle professionali** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX.** **Cosa esiste:** i grafici sono passati a nove tipi e accettano dati testuali, ma non ci sono tabelle vere. **Cosa manca:** tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. **Confine:** nessuna rasterizzazione; accessibilità come requisito. **Criteri di accettazione:** creazione e modifica dopo l inserimento; intestazioni annunciate al lettore di schermo; riapertura, undo ed export verificati; telefono e 36 lingue. **Dipendenze/licenze:** nessuna dipendenza nuova. **Prove:** controprove su modifica, accessibilità e riapertura. **Collegamenti:** #139 (dati visuali completi e modificabili) condivide il modello dati e l import CSV/TSV/JSON; complementare ai grafici senza duplicarne le funzioni. |
+| 155 | **Strumenti creativi strutturali** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico.** **Cosa esiste:** una libreria creativa in crescita, ma senza strumenti strutturali. **Cosa manca:** griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. **Confine:** ogni strumento resta modificabile e reversibile; il piacere d uso è un requisito. **Criteri di accettazione:** allineamenti e distribuzione deterministici; componenti aggiornabili in un posto solo; undo unico; accessibile. **Dipendenze/licenze:** nessuna dipendenza nuova; provenienza degli asset verificata. **Prove:** controprove su allineamento, distribuzione e aggiornamento dei componenti. **Collegamenti:** #138 (libreria creativa unificata e piacevole) è la casa di questi strumenti; si coordina con #152 (riflusso) e #142 (template) senza duplicarne le funzioni. |
+| 156 | **Traduzione completa dell'immagine** — *recuperata e riconciliata il 16/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico.** **Cosa esiste:** OCR e resa del testo separati, ma nessuna traduzione integrale dell immagine. **Cosa manca:** rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni. **Confine:** se un passaggio fallisce si mostra l originale, mai una traduzione inventata; privacy dei contenuti rispettata. **Criteri di accettazione:** testo tradotto in caselle modificabili, non rasterizzato; nomi/numeri/negazioni conservati; copertura di più lingue; nessuna anteprima che poi esce diversa. **Dipendenze/licenze:** modello di traduzione con licenza commerciale verificata; confini delle dipendenze espliciti; costi a consumo con tetto. **Prove:** controprove su fedeltà, negazioni e ripiego all originale. **Collegamenti:** #107 (traduzione/ottimizzazione del prompt) condivide i principi di conservazione; #144-E (correttore) per la qualità linguistica; senza duplicarne le funzioni. |
 
 ### Non miei — aspettano qualcosa che non ho
 
@@ -13604,3 +13639,497 @@ anno intero. Dodici mesi e' generoso e resta un costo che si sa in anticipo.
 - ✅ Test automatici per 401, handshake MCP e presenza degli strumenti chiave.
 - ⬜ OAuth 2.1 per distribuzione pubblica; il primo collegamento resta privato
   e usa il PAT del proprietario.
+
+---
+
+# Template professionali, community e contributori di Immaginia
+
+## Obiettivo
+
+Completare e rendere realmente utilizzabile il sistema dei template di Immaginia:
+
+- modifica completa dei template tramite l’editor esistente;
+- revisioni e pubblicazione sicura;
+- tag strutturati;
+- template pubblici derivati dai progetti degli utenti;
+- moderazione;
+- idoneità allo status di Contributore;
+- eventuali pagine pubbliche e SEO.
+
+Non costruire un secondo editor.
+
+L’intero programma deve essere sviluppato in tranche autonome. Completa, verifica e registra una tranche prima di iniziare la successiva.
+
+---
+
+# Regole operative
+
+1. Prima di modificare il codice, ricostruisci il funzionamento reale esistente.
+2. Non inventare schema, route o comportamenti.
+3. Verifica database, API, storage, editor, frontend, pannello `/admin`, pagine pubbliche, sitemap e metadata.
+4. Riutilizza strutture esistenti quando sono solide.
+5. Non sovrascrivere interi file per comodità.
+6. Nessuna migrazione distruttiva.
+7. Nessuna perdita di template, progetti o asset esistenti.
+8. Ogni tranche deve avere test reali e un commit locale separato e veritiero.
+9. Non dichiarare verde una funzione verificata soltanto con ricerche testuali.
+10. Nessun push o deploy senza autorizzazione finale.
+11. Se una decisione è tecnica e reversibile, prendila autonomamente.
+12. Fermati soltanto davanti a una scelta legale, economica o di prodotto realmente irreversibile.
+
+---
+
+# Tranche 0 — Audit obbligatorio
+
+Prima del codice, documenta:
+
+- tabelle e modelli dei template;
+- relazione tra template e progetti;
+- formato del contenuto dell’editor;
+- sistema delle pagine;
+- gestione degli asset;
+- API amministrative;
+- autorizzazioni e ruoli;
+- categorie, tag, slug o tassonomie esistenti;
+- eventuale moderazione;
+- route pubbliche;
+- sitemap e metadata;
+- test già disponibili.
+
+Rispondi con prove basate su file e comportamento reale:
+
+1. Ogni template possiede una pagina o un URL pubblico?
+2. Le pagine sono statiche, dinamiche o inesistenti?
+3. Qual è il formato dell’URL?
+4. Sono indicizzabili?
+5. Esistono slug, canonical, metadata o sitemap?
+6. Quali API e componenti mostrano i template?
+7. Il contenuto è una copia indipendente oppure dipende da un progetto?
+8. Gli asset rimangono disponibili se il progetto originale viene eliminato?
+
+Non modificare l’architettura finché questa mappa non è completa.
+
+---
+
+# Tranche 1 — Editor amministrativo e revisioni
+
+Dal pannello `/admin` deve essere possibile:
+
+`Template → Modifica → Editor Immaginia → Salva bozza → Anteprima → Pubblica revisione`
+
+## Requisiti
+
+- Riutilizzare il vero editor di Immaginia.
+- Non creare un editor amministrativo separato.
+- Caricare immagini, testi, font, colori, sfondi, elementi, pagine, layout, dimensioni e proprietà supportate.
+- Conservare lo stesso ID e lo stesso URL del template.
+- Non modificare immediatamente la versione pubblica.
+- Ogni modifica amministrativa deve produrre una nuova revisione dello stesso template.
+- La versione pubblicata cambia soltanto dopo conferma esplicita.
+- Una bozza non deve essere visibile agli utenti.
+- Un errore durante il salvataggio non deve danneggiare la revisione pubblicata.
+- Gestire conflitti e aggiornamenti concorrenti senza sovrascrivere silenziosamente il lavoro.
+
+## Test obbligatori
+
+- apro un template esistente;
+- modifico un elemento;
+- salvo una bozza;
+- riapro e ritrovo la modifica;
+- la versione pubblica precedente non è cambiata;
+- pubblico la revisione;
+- riapro il template pubblico e vedo la nuova revisione;
+- non viene creato accidentalmente un progetto o un template duplicato;
+- due salvataggi concorrenti non si cancellano silenziosamente.
+
+---
+
+# Tranche 2 — Tag strutturati
+
+Prima verifica se esistono categorie, tag, slug o tassonomie riutilizzabili.
+
+Il sistema deve supportare:
+
+- più tag per template;
+- aggiunta, rimozione e modifica;
+- slug stabile;
+- nome visualizzato;
+- normalizzazione dei duplicati;
+- associazione molti-a-molti, se coerente con lo schema esistente.
+
+Esempi:
+
+- Instagram;
+- Compleanno;
+- Ristorante;
+- Fotografia;
+- Wedding;
+- Business;
+- Estate;
+- Minimal.
+
+I tag devono poter essere usati in futuro per ricerca, filtri, correlazioni e pagine SEO, ma non implementare ora funzioni non richieste.
+
+## Test obbligatori
+
+- aggiungo più tag;
+- salvo;
+- riapro;
+- i tag sono ancora presenti;
+- modifico e rimuovo un tag;
+- due varianti equivalenti non creano duplicati incoerenti;
+- i template esistenti senza tag continuano a funzionare.
+
+---
+
+# Tranche 3 — Snapshot indipendente dei progetti
+
+Flusso richiesto:
+
+`Progetto dell’utente`
+→ `consenso alla candidatura`
+→ `snapshot indipendente`
+→ `moderazione`
+→ `template pubblico`
+
+## Principi fondamentali
+
+- Non usare direttamente il progetto originale.
+- Il template deve avere una copia indipendente del contenuto.
+- Le modifiche successive al progetto non devono cambiare lo snapshot.
+- Le modifiche amministrative al template non devono cambiare il progetto.
+- Il template deve mantenere disponibili gli asset necessari.
+- La cancellazione del progetto o dell’account non deve rompere automaticamente il template già pubblicato.
+- Non copiare asset privi di diritto alla distribuzione.
+
+## Informazioni da conservare
+
+- autore originale interno;
+- progetto sorgente, quando appropriato;
+- data della candidatura;
+- data dello snapshot;
+- data di approvazione;
+- data di pubblicazione;
+- origine ufficiale oppure community;
+- stato;
+- Free/Pro;
+- tag;
+- revisione pubblicata;
+- consenso e versione delle condizioni accettate.
+
+## Privacy
+
+Pubblicamente possono apparire soltanto dati espressamente autorizzati:
+
+- nome pubblico;
+- handle pubblico;
+- oppure attribuzione anonima.
+
+Non esporre:
+
+- email;
+- ID interni;
+- dati dell’abbonamento;
+- percorsi di storage;
+- informazioni amministrative.
+
+## Test obbligatori
+
+- creo lo snapshot;
+- modifico il progetto originale;
+- lo snapshot non cambia;
+- modifico il template;
+- il progetto originale non cambia;
+- elimino o rendo indisponibile un asset sorgente;
+- il template pubblicato resta integro oppure la pubblicazione viene bloccata prima;
+- nessun dato personale non autorizzato compare pubblicamente.
+
+---
+
+# Tranche 4 — Moderazione
+
+Stati minimi consigliati:
+
+`bozza → proposto → in revisione → approvato → pubblicato`
+
+Stati alternativi:
+
+- rifiutato;
+- ritirato;
+- archiviato.
+
+## Regole
+
+- “Approvato” e “Pubblicato” non sono la stessa cosa.
+- Ogni decisione deve conservare autore, data, moderatore e motivazione.
+- Un template ritirato non deve essere offerto per nuovi utilizzi.
+- Le copie già create dagli utenti non devono essere cancellate.
+- Il pannello `/admin` deve distinguere chiaramente:
+  - template ufficiali;
+  - template community;
+  - autore;
+  - stato;
+  - revisione;
+  - Free/Pro;
+  - tag;
+  - eventuali problemi di licenza o qualità.
+
+## Qualità e duplicati
+
+La moderazione deve poter rifiutare:
+
+- contenuti quasi identici;
+- template incompleti;
+- asset non distribuibili;
+- contenuti offensivi o illegali;
+- template tecnicamente rotti;
+- tentativi di moltiplicare artificialmente il conteggio.
+
+Non costruire un workflow enorme: realizza il minimo solido e verificabile.
+
+---
+
+# Tranche 5 — Contributore Immaginia
+
+Un utente diventa **idoneo** allo status di Contributore quando possiede almeno:
+
+**10 template Free, approvati, pubblicati, ancora validi e non ritirati.**
+
+Non devono essere conteggiati:
+
+- bozze;
+- proposte;
+- template in revisione;
+- template rifiutati;
+- template Pro;
+- template ritirati o archiviati;
+- duplicati;
+- template non più validi.
+
+La soglia deve essere definita in un solo punto configurabile.
+
+## Modello consigliato
+
+Usare una combinazione:
+
+1. idoneità calcolata dinamicamente;
+2. status ufficiale assegnato e registrato separatamente.
+
+Il raggiungimento della soglia non deve concedere automaticamente nuovi permessi amministrativi.
+
+Il pannello deve mostrare:
+
+- template validi conteggiati;
+- soglia;
+- idoneità raggiunta o non raggiunta;
+- eventuale status ufficialmente assegnato.
+
+## Test obbligatori
+
+- 9 template validi → non idoneo;
+- 10 template validi → idoneo;
+- template Pro → non conta;
+- approvato ma non pubblicato → non conta;
+- pubblicato ma ritirato → non conta;
+- duplicato rifiutato → non conta;
+- il conteggio cambia correttamente quando cambia lo stato;
+- nessun privilegio viene assegnato automaticamente.
+
+---
+
+# Tranche 6 — Pagine pubbliche e SEO
+
+Implementare questa tranche soltanto dopo aver verificato cosa esiste già.
+
+Se esistono già pagine pubbliche:
+
+- preservarne URL e compatibilità;
+- aggiungere solo ciò che manca.
+
+Se non esistono:
+
+- creare pagine soltanto per template pubblicati;
+- usare slug stabili e URL canonici;
+- aggiungere metadata accurati;
+- includere nella sitemap soltanto template pubblicati e indicizzabili;
+- applicare `noindex` a bozze, anteprime, rifiutati e ritirati;
+- evitare pagine vuote o SEO di scarsa qualità;
+- non pubblicare automaticamente migliaia di pagine sottili.
+
+La pagina può mostrare:
+
+- anteprima;
+- titolo;
+- descrizione;
+- tag;
+- formato;
+- Free/Pro;
+- attribuzione autorizzata;
+- comando per utilizzare il template.
+
+Non deve mostrare dati interni o il progetto sorgente.
+
+---
+
+# Licenze e consenso
+
+Prima della candidatura, l’utente deve dichiarare di possedere i diritti necessari per distribuire:
+
+- immagini;
+- font;
+- loghi;
+- illustrazioni;
+- fotografie;
+- testi;
+- contenuti generati tramite servizi esterni.
+
+Registrare:
+
+- consenso;
+- data;
+- versione delle condizioni;
+- scelta di attribuzione.
+
+Non inventare testi legali definitivi. Se manca una politica approvata, predisponi il supporto tecnico e segnala la decisione legale ancora necessaria.
+
+---
+
+# UX
+
+L’esperienza deve essere semplice, curata e coerente:
+
+`Template → Modifica → Editor → Salva bozza → Anteprima → Pubblica`
+
+Separare visivamente:
+
+- contenuto;
+- metadata;
+- tag;
+- stato;
+- attribuzione;
+- moderazione.
+
+Usare componenti esistenti quando validi.
+
+Evitare:
+
+- pannelli tecnici difficili da leggere;
+- moduli enormi;
+- salvataggi ambigui;
+- controlli accessibili soltanto col colore;
+- finestre sovrapposte inutilmente;
+- pubblicazioni involontarie.
+
+Desktop e mobile devono essere entrambi verificati.
+
+---
+
+# Sicurezza
+
+Verificare obbligatoriamente:
+
+- autorizzazione amministrativa su caricamento e salvataggio;
+- proprietà del progetto sorgente;
+- impossibilità di modificare template altrui;
+- validazione del JSON dell’editor;
+- URL e asset non fidati;
+- separazione fra bozza e pubblicato;
+- protezione da richieste concorrenti;
+- assenza di dati personali nello snapshot pubblico;
+- impossibilità di ottenere privilegi attraverso il conteggio dei template;
+- sanitizzazione di titolo, descrizione, tag e attribution.
+
+---
+
+# Migrazioni
+
+Ogni modifica allo schema deve essere:
+
+- additiva;
+- compatibile con i dati esistenti;
+- provata su record vecchi;
+- reversibile quando possibile;
+- senza valori inventati per dati storici;
+- senza cancellazioni o trasformazioni irreversibili.
+
+I template esistenti devono continuare ad aprirsi e a essere utilizzabili.
+
+---
+
+# Metodo di verifica
+
+Per ogni tranche:
+
+1. scrivere prima le controprove rosse;
+2. applicare la modifica minima completa;
+3. eseguire test mirati;
+4. eseguire typecheck e lint;
+5. controllare compatibilità e migrazioni;
+6. eseguire prove reali nel browser dove richiesto;
+7. controllare desktop, mobile, tastiera e accessibilità;
+8. controllare salvataggio e riapertura;
+9. controllare assenza di artefatti;
+10. creare un commit locale separato e veritiero.
+
+Non usare:
+
+- `force`;
+- skip;
+- ritentativi nascosti;
+- test che cercano soltanto stringhe e fingono di provare il comportamento;
+- cast o `any` usati per nascondere errori;
+- timeout aumentati senza diagnosi.
+
+---
+
+# Consegna finale
+
+Per ogni tranche riferire:
+
+1. comportamento precedente;
+2. architettura realmente trovata;
+3. decisioni tecniche;
+4. file modificati;
+5. schema e migrazioni;
+6. prove rosse iniziali;
+7. prove verdi finali;
+8. risultati browser;
+9. compatibilità con i template esistenti;
+10. limiti residui;
+11. commit e parent;
+12. stato del worktree;
+13. conferma di nessun push o deploy.
+
+Alla conclusione del programma, fornire anche:
+
+- come modificare un template da `/admin`;
+- come funzionano revisioni e pubblicazione;
+- come vengono gestiti i tag;
+- come nasce un template community;
+- come vengono conservati gli asset;
+- come funziona la moderazione;
+- come viene calcolata l’idoneità del Contributore;
+- quali pagine pubbliche esistono;
+- quali decisioni legali o di prodotto restano aperte.
+
+## Principio fondamentale
+
+**Prima verifica il codice. Poi scegli l’architettura più semplice e coerente. Infine implementa e prova una tranche alla volta.**
+
+Non dichiarare completo ciò che non è stato misurato.
+
+---
+
+# Altre voci dimenticate recuperate
+
+| Numero | Voce completa |
+|---:|---|
+| 143 | **Rilevamento affidabile del browser per l'automazione** — *recuperata e riconciliata il 16/8; prova deterministica locale* | **Tipo: 🐛 correzione bug + 🔧 miglioramento tecnico. Stato: 🟡 PARZIALE, commit locale ma non integrato su main né pubblicato.** **Difetto reale:** una cache Playwright stantia poteva essere scambiata per un browser realmente installato, facendo partire l'automazione contro un eseguibile inesistente. **Soluzione:** una precedenza esplicita e verificabile — un `CHROMIUM_PATH` esplicito e valido vince sempre; in sua assenza si usa l'eseguibile esatto restituito da Playwright, ma soltanto se esiste ed è eseguibile; poi si cerca Chrome di sistema, incluso `/opt/google/chrome/chrome`; un percorso esplicito ma non valido non ripiega in silenzio, ma restituisce un errore chiaro. **Prova:** deterministica e focalizzata, già presente. **Resta:** l'integrazione coordinata — il codice vive in un commit locale, non è su `main` e non è pubblicato. |
+| 144 | **Sei difetti di navigazione e scrittura nell'editor** — *segnalati da Marco il 16/8 e verificati sul codice corrente* | **Tipo: 🐛 correzione bug + 🎨 miglioramento UX. Stato: 🔴 NON INIZIATA; la diagnosi è registrata, ma nessuno dei sei criteri di prodotto è ancora consegnato.** **A · Blocchi di contenuto:** la scelta corrente di tenerli in Elementi è esplicita nel sorgente e ha senso per CTA, citazioni e piè di pagina, che sono composizioni e non semplici preset di testo; la soluzione consigliata è una categoria «Blocchi», non un trasloco cieco. **B · Persistenza nelle sottocategorie:** il componente è fuori da ogni condizione `view`, quindi Forme, Frecce e le altre viste lo mostrano in coda; rendere l'appartenenza alla vista esplicita e provarne presenza/assenza. **C · Cursore:** difetto visivo confermato dalla schermata ma causa non ancora provata; testare almeno testo normale/grassetto, font già caricato e font lazy, zoom 25/50/100/200%, ridimensionamento e riapertura, confrontando la posizione del caret Fabric con il grafema reale. **D · Anteprime template:** gli asset built-in ci sono tutti; il pannello non gestisce `onError` e non dimostra che i quattordici URL siano serviti dalla build. Il fix deve distinguere asset mancante, URL remoto guasto e immagine in caricamento, mostrare un fallback dignitoso e impedire una griglia di icone rotte. **E · Correttore italiano:** `public/dict/it.txt` non contiene «elettricista», quindi il motore la segna davvero; costruire un corpus di parole comuni e forme flesse, misurare precisione e falsi positivi, scegliere solo fonti compatibili e mantenere «Aggiungi al dizionario». **F · Tutti i formati:** introdurre `all` come vista, non come sesta copia dei dati; mostrare gli stessi formati raggruppati per destinazione, mantenere le cinque categorie, formato personalizzato, tastiera, lettore di schermo, telefono e 36 lingue. **Criteri comuni:** prima controprove rosse che riproducono ogni difetto; poi correzione minima; nessuna eccezione per la sola parola «elettricista» e nessun placeholder che nasconda un URL rotto senza segnalarlo. |
+| 145 | **Roadmap pubblica professionale, sintetica e riservata** — *richiesta precedente di Marco recuperata e riconciliata il 16/8* | **Tipo: 🐛 correzione bug + 🎨 miglioramento UX. Stato: 🟡 PARZIALE, candidata locale ma non integrata né pubblicata.** **Difetto reale:** la pagina pubblica continua a presentare una quantità sproporzionata di diario tecnico e informazioni interne; il fatto che una parte del testo dichiari «i dettagli restano privati» non basta quando il resto della pagina espone riferimenti operativi che una persona esterna non deve conoscere. **Tracciamento recuperato:** il lavoro non era perduto: il ramo pulito `codex/139-roadmap-professionale` contiene il commit `9dfa02617d44a783d0495dfd54a8cb615476d7c9`, che modifica pagina, controllo di coerenza e prova browser. Il numero del ramo è però sbagliato perché **139** appartiene ai dati visuali; l'etichetta provvisoria **142** usata in un inventario non diventa il numero canonico. Questa voce **145** elimina l'ambiguità. **Soluzione:** mantenere `ROADMAP.md` completo come registro interno e costruire la pagina pubblica da un modello esplicitamente curato, con soli risultati, vantaggi per chi usa Immaginia, priorità comprensibili e prossimi traguardi. Escludere per progettazione — non con una fragile lista di parole — nomi e contatti personali, costi e limiti interni, fornitori, infrastruttura, percorsi, credenziali, procedure di rilascio, incidenti e istruzioni operative. Integrare semanticamente il candidato su un ramo fresco dalla `main`, conservando soltanto ciò che è ancora corretto. **Prove obbligatorie:** scansione dell'HTML realmente renderizzato, controprove che inseriscano dati riservati fittizi e rendano rosso il gate, pagina leggibile e accessibile su telefono e desktop, nessun collegamento dalla superficie pubblica al registro interno. Pubblicazione soltanto dopo audit e autorizzazione esplicita. |
+| 146 | **Salvataggio affidabile e comando manuale visibile «Salva ora»** — *bug grave segnalato da Marco il 16/8 con errore mostrato nell'editor* | **Tipo: 🐛 correzione bug + ✨ nuova implementazione + 🎨 miglioramento UX. Stato: 🟡 PARZIALE, meccanismo presente ma esperienza e affidabilità insufficienti.** **Comportamento reale verificato nel codice:** l'editor autosalva e intercetta `Ctrl/Cmd+S` chiamando `save(true)`, quindi una via manuale tecnica esiste; tuttavia non è visibile, su telefono non è utilizzabile e, quando la mutazione fallisce, la navbar mostra soltanto «Salvataggio non riuscito» senza pulsante **Salva ora / Riprova**. Marco vede inoltre il messaggio ripetutamente: non va nascosto con un toast diverso, va trovata la causa. **Prima fase diagnostica:** riprodurre conservando risposta e categoria dell'errore — rete, sessione/autorizzazione, conflitto 409, payload troppo grande, immagine non serializzabile, limite server o 5xx — senza mettere dati sensibili nei log. Lo stato deve distinguere sporco, in coda, in salvataggio, salvato, fallito e ambiguo; un errore non può mai trasformarsi in «Salvato» finché il server non conferma. **Soluzione di prodotto:** aggiungere nella barra e nel menu mobile un comando accessibile **Salva ora**, che in caso di errore diventa **Riprova** e usa esattamente la coda unica dell'autosalvataggio con `flush`, senza PATCH parallele né una seconda implementazione. Deve mostrare l'ora dell'ultimo salvataggio confermato, mantenere le modifiche sporche, impedire doppi clic concorrenti e offrire **Scarica una copia del progetto completo** se il server continua a non rispondere. `Ctrl/Cmd+S`, il pulsante e l'uscita sicura devono convergere sullo stesso motore. **Controprove obbligatorie:** errore di rete, 401/sessione scaduta, 409, 413/peso e 500; un clic produce una sola richiesta; successo successivo rimuove l'errore e aggiorna l'ultimo salvataggio; ricaricando torna esattamente il JSON confermato; fallimento non perde undo, pagine, immagini o titolo; desktop, telefono, tastiera e 36 lingue. |
+| 147 | **«2 mesi gratis» visibile esclusivamente sul pagamento annuale** — *bug della pagina Prezzi segnalato da Marco il 16/8 e verificato sul codice corrente* | **Tipo: 🐛 correzione bug. Stato: 🔴 NON INIZIATA; diagnosi registrata, prodotto non modificato.** **Comportamento reale:** con `?periodo=mensile` il link Mensile riceve correttamente `aria-current`, i prezzi passano alla periodicità mensile, ma il contrassegno `prezzi-sconto-annuale` continua a dire «2 mesi gratis». **Causa verificata:** la pagina calcola `const annuale = periodo === "annuale"`, però il paragrafo dello sconto viene renderizzato sempre, fuori da qualunque condizione. `mesiRegalati(proMese, proAnno)` calcola un vantaggio del confronto annuale e non descrive il piano mensile. **Soluzione minima:** rendere il badge soltanto nel ramo annuale; passando a Mensile deve essere rimosso dal DOM e dall'albero accessibile, senza placeholder vuoto né salto disarmonico delle schede. Tornando ad Annuale deve ricomparire con il valore derivato dal listino canonico, mai scritto a mano. **Controprove obbligatorie:** Annuale iniziale e selezionato → un solo badge, testo e associazione annuale corretti; Mensile iniziale tramite URL e dopo clic reale → zero badge e zero annuncio per lettore di schermo; ritorno ad Annuale → badge ripristinato; prezzi Pro/Ultra e `aria-current` coerenti; desktop e telefono; nessuna regressione alla beta e nessuna duplicazione della formula di calcolo. |
+
+> **Aggiornamento successivo della voce 147:** la correzione è ora integrata localmente su `main` nel commit `732a8c66e4670a883a1ec6a502223ce3731a8603`; non risulta ancora pubblicata. Il testo ricevuto sopra resta conservato integralmente come specifica e criteri di prova.
+
+> **Riconciliazione del 16/8 (voce canonica #147):** la correzione è ora tracciata come voce canonica **#147** nella tabella «Miei» e nell indice di priorità. Integrata su `main` al commit `732a8c66e4670a883a1ec6a502223ce3731a8603` e, per questa riconciliazione, riportata pubblicata in produzione; la verifica finale sul sito vivo resta il solo passo aperto. La specifica e i criteri di prova qui sopra restano conservati integralmente.
