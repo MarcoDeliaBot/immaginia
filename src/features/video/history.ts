@@ -20,6 +20,49 @@ import type { VideoProject } from "./types";
 /** Quanti passi indietro si possono fare. Oltre, i più vecchi cadono. */
 export const HISTORY_LIMIT = 60;
 
+// ──────────────────────────────────────────────────────────────────────────────────
+// E UN SECONDO TETTO, IN BYTE (15/8, voce 6).
+//
+// ── PERCHE' SESSANTA PASSI NON BASTANO PIU' COME LIMITE ──
+// Fino al 15/8 un'istantanea conteneva i soli TESTI: il documento nasceva con
+// una lista di clip VUOTA, scritta a mano. Adesso contiene anche le clip, coi
+// loro ritagli e keyframe, e il costo di UN passo dipende da quanto e' grande
+// il montaggio. Sessanta passi di un progetto leggero sono niente; sessanta
+// passi di un progetto pesante sono decine di megabyte in una scheda.
+//
+// ── I NUMERI SONO MISURATI, NON STIMATI ──
+// Su questa stessa serializzazione (documentoDa piu' serialize):
+//     documento vuoto                        112 B
+//     una clip senza keyframe                364 B
+//     un keyframe                           79,5 B
+//     un testo                               286 B
+//   · 5 clip, 3 testi                      2.796 B → 61 istantanee ≈  0,17 MB
+//   · 30 clip × 8 keyframe, 20 testi      37.290 B → 61 istantanee ≈  2,27 MB
+//   · 100 clip × 20 keyframe, 20 testi   201.520 B → 61 istantanee ≈ 12,29 MB
+//
+// ── DA DOVE VIENE IL TETTO ──
+// 8 MB e' l'unico valore, fra quelli misurati, che lascia INTATTO ogni progetto
+// plausibile e morde solo quello pesante: il caso medio sta a 2,27 MB e tiene
+// tutti e sessanta i passi; il pesante viene tagliato intorno al quarantesimo,
+// che e' ancora una cronologia vera. Un tetto a 4 MB avrebbe accorciato anche
+// il medio; uno a 16 MB non avrebbe protetto una scheda su un telefono.
+//
+// ── PERCHE' ANCHE UN PAVIMENTO ──
+// Un tetto in byte da solo, su un progetto enorme, lascerebbe due passi: una
+// cronologia che non annulla e' peggio di nessuna cronologia, perche' il
+// pulsante c'e' e non fa quello che promette. Sotto HISTORY_MIN_PASSI non si
+// scende — il costo resta comunque limitato a quel numero di istantanee.
+//
+// ⚠️ BASTA MISURARE ALLA SCRITTURA. Annulla e Ripeti non creano stringhe: le
+// spostano fra passato, presente e futuro. L'insieme e' lo stesso, permutato,
+// quindi il peso totale dopo qualunque sequenza e' quello dell'ultima scrittura
+// — che e' il punto in cui il tetto viene applicato.
+// ──────────────────────────────────────────────────────────────────────────────────
+export const HISTORY_BYTE_MAX = 8_000_000;
+
+/** Sotto questo numero di passi il tetto in byte non taglia piu'. */
+export const HISTORY_MIN_PASSI = 10;
+
 export interface HistoryState {
   past: string[];
   present: string;
@@ -74,12 +117,41 @@ export const pushHistory = (
   // Il ramo futuro muore appena si fa qualcosa di nuovo: ripetere un'azione
   // che appartiene a una storia abbandonata produce un risultato che l'utente
   // non ha mai chiesto.
+  const perNumero =
+    past.length > HISTORY_LIMIT ? past.slice(past.length - HISTORY_LIMIT) : past;
   return {
-    past: past.length > HISTORY_LIMIT ? past.slice(past.length - HISTORY_LIMIT) : past,
+    // I due tetti in fila: prima quello in passi, che e' il piu' vecchio e non
+    // e' cambiato, poi quello in byte.
+    past: sottoIlTetto(perNumero, next),
     present: next,
     future: [],
     lastKey: coalesceKey,
   };
+};
+
+/** Quanto pesa la cronologia intera, in byte di stringa. */
+export const peso = (s: HistoryState): number => {
+  let n = s.present.length;
+  for (const x of s.past) n += x.length;
+  for (const x of s.future) n += x.length;
+  return n;
+};
+
+/**
+ * Toglie le istantanee piu' VECCHIE finche' il peso non rientra.
+ *
+ * Dalla parte vecchia e non da quella nuova: togliere dal fondo farebbe
+ * saltare Annulla indietro di dieci gesti senza dirlo.
+ */
+const sottoIlTetto = (past: string[], present: string): string[] => {
+  let n = present.length;
+  for (const x of past) n += x.length;
+  let da = 0;
+  while (n > HISTORY_BYTE_MAX && past.length - da > HISTORY_MIN_PASSI) {
+    n -= past[da].length;
+    da++;
+  }
+  return da ? past.slice(da) : past;
 };
 
 export const canUndo = (s: HistoryState): boolean => s.past.length > 0;
