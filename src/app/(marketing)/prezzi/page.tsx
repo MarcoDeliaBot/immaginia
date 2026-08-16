@@ -38,6 +38,8 @@ import {
 } from "@/lib/page-content-react";
 import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
 
+import { BadgeScontoAnnuale } from "./badge-sconto-annuale";
+
 import "../immaginia-landing.css"; // sistema visivo condiviso
 import "./page.css";
 
@@ -360,10 +362,7 @@ export default async function PrezziPage({
                   Mensile
                 </Link>
               </nav>
-              <p className="pz-sconto" data-testid="prezzi-sconto-annuale">
-                {proRegalo} mesi gratis
-                <span className="sr-only"> scegliendo il pagamento annuale</span>
-              </p>
+              <BadgeScontoAnnuale annuale={annuale} mesiGratis={proRegalo} />
             </div>
 
             {/* ── LE TRE SCHEDE ──────────────────────────────────────────── */}
