@@ -29,6 +29,64 @@ const isTextT = (t?: string) => t === "textbox" || t === "text" || t === "i-text
  */
 export type Transazione = (azione: () => void) => void;
 
+const SUBITO: Transazione = (azione) => azione();
+
+/**
+ * La transazione dell'editor: alza la bandiera che sospende il salvataggio, e
+ * la rimette com'era.
+ *
+ * ⚠️ Serve alla voce 43: creare la casella di testo VUOTA non deve essere un
+ * passo di cronologia a sé. Senza, «ho scritto dentro una forma» — un gesto
+ * solo, per chi lo fa — diventa due Annulla, e il primo lascia sul foglio una
+ * casella invisibile che si seleziona per sbaglio. Le parole entrano poi con
+ * `object:modified`, che è il passo vero e che porta con sé la forma, la
+ * scritta e il loro legame.
+ *
+ * ⚠️ Il `finally` non è prudenza: se l'azione lancia, senza di lui la bandiera
+ * resta alzata e il progetto smette di salvare **in silenzio**, fino al
+ * ricaricamento della pagina.
+ *
+ * ⚠️ E rimette il valore PRECEDENTE, non `false`: annidata, la transazione
+ * interna riaprirebbe il salvataggio a metà di quella esterna.
+ */
+export const transazioneSenzaSalvare =
+  (bandiera: { current: boolean }): Transazione =>
+  (azione) => {
+    const precedente = bandiera.current;
+    bandiera.current = true;
+    try {
+      azione();
+    } finally {
+      bandiera.current = precedente;
+    }
+  };
+
+/**
+ * La transazione di OGNI canvas, non una variabile globale.
+ *
+ * ⚠️ Una `let` a livello di modulo sarebbe condivisa fra tutti i canvas della
+ * pagina — l'editor, l'anteprima, un secondo progetto aperto — e il gesto di
+ * uno finirebbe nella cronologia di un altro. Una `WeakMap` sulla chiave del
+ * canvas muore col canvas: niente da ripulire a mano, niente da dimenticare.
+ *
+ * ⚠️ Sta nell'INVOLUCRO, non nel runtime differito, perché non la usa solo il
+ * runtime: `applicaCorpoScelto` qui sotto parte dal pannello del corpo, che è
+ * un gesto sincrono e non può aspettare un `import()`. La WeakMap non pesa —
+ * è il codice dei gestori che si voleva rimandare, non questa riga.
+ */
+const TRANSAZIONI = new WeakMap<fabric.Canvas, Transazione>();
+
+export const transazioneDi = (canvas: fabric.Canvas): Transazione =>
+  TRANSAZIONI.get(canvas) ?? SUBITO;
+
+export const registraTransazione = (canvas: fabric.Canvas, transazione: Transazione) => {
+  TRANSAZIONI.set(canvas, transazione);
+};
+
+export const dimenticaTransazione = (canvas: fabric.Canvas) => {
+  TRANSAZIONI.delete(canvas);
+};
+
 export interface EsitoTestoNellaForma {
   /** Quanto sborda ancora in altezza al corpo minimo. 0 = ci sta. */
   sbordoAltezza: number;
@@ -60,6 +118,61 @@ export const puoAvereTestoDentro = (oggetto: unknown): boolean => {
   // scritta di forma, che è un'altra cosa e non seguiva la linea.
   if (t.name === "connector" || t.name === "connector-label") return false;
   if (t.locked) return false;
+  return true;
+};
+
+/**
+ * IL CORPO SCELTO A MANO DAL PANNELLO (voce 43, 15/8).
+ *
+ * ⚠️ Dentro una forma non basta scrivere `fontSize`. Il corpo lì si **cerca**
+ * a ogni gesto, e la ricerca riparte da `baseFontSize`: scrivendo solo
+ * `fontSize`, la scelta dell'utente viveva fino al primo `object:modified` e
+ * poi tornava indietro da sola — senza nessun errore che lo dicesse. Il tetto
+ * della ricerca è `baseFontSize`, quindi è QUELLO che il pannello deve
+ * spostare; `fontSize` è solo ciò che si vede adesso.
+ *
+ * ⚠️ Sta nell'involucro leggero e non nel runtime perché il pannello del corpo
+ * è un gesto sincrono: farlo aspettare un `import()` vorrebbe dire una scelta
+ * che si applica «fra un attimo», e il numero nel pannello che intanto dice
+ * un'altra cosa. L'adattamento vero lo fa poi il gestore `object:modified`
+ * del runtime, che a quel punto è già installato da un pezzo.
+ *
+ * ⚠️ Con più caselle selezionate solo l'ULTIMA passa fuori transazione: le altre
+ * si riadattano dentro la transazione del canvas, che non lascia passi di
+ * cronologia. Scegliere il corpo con due caselle selezionate resta UN Annulla,
+ * non due.
+ *
+ * Torna vero se almeno una scritta di forma è stata toccata.
+ */
+export const applicaCorpoScelto = (
+  canvas: fabric.Canvas,
+  oggetti: unknown[],
+  corpo: number,
+): boolean => {
+  // ⚠️ La porta si chiude QUI, non solo nel pannello. `fontSize: NaN` non alza
+  // nessun errore: si scrive, si adatta a vuoto, e nel JSON del progetto
+  // diventa `null` — una scritta senza corpo, che si scopre solo riaprendo.
+  // Chi chiamerà questa funzione domani non deve potercelo far arrivare.
+  if (!Number.isFinite(corpo) || corpo <= 0) return false;
+  const scritteDiForma: any[] = [];
+  for (const o of oggetti as any[]) {
+    if (!isTextT(o?.type)) continue;
+    o.set({ fontSize: corpo });
+    // Un testo libero non sta dentro nessuna forma: non ha un tetto da
+    // ricordare e salvava già per conto suo.
+    if (o.attachedTo) {
+      o.baseFontSize = corpo;
+      scritteDiForma.push(o);
+    }
+  }
+  const ultima = scritteDiForma.pop();
+  if (!ultima) return false;
+  if (scritteDiForma.length) {
+    transazioneDi(canvas)(() => {
+      for (const s of scritteDiForma) canvas.fire("object:modified", { target: s });
+    });
+  }
+  canvas.fire("object:modified", { target: ultima });
   return true;
 };
 
@@ -142,15 +255,7 @@ export const installShapeTextWhenReady = (
   canvas: fabric.Canvas,
   { skipSave, onReady, onError }: ShapeTextInstallOptions,
 ): (() => void) => {
-  const transazione: Transazione = (azione) => {
-    const precedente = skipSave.current;
-    skipSave.current = true;
-    try {
-      azione();
-    } finally {
-      skipSave.current = precedente;
-    }
-  };
+  const transazione = transazioneSenzaSalvare(skipSave);
 
   let cleanupShapeText: (() => void) | null = null;
   let annullato = false;

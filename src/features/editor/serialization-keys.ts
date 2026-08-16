@@ -97,6 +97,12 @@ export const JSON_KEYS = [
   // partenza il corpo rimpicciolito: la scritta non tornerebbe mai grande
   // com'era, e nessun errore lo direbbe.
   "baseFontSize",
+  // Il corpo che l'adattamento ha TROVATO (voce 43, 15/8). Non è lo stesso di
+  // `baseFontSize`: quello è il tetto che l'utente ha scelto, questo è dove la
+  // ricerca si è fermata perché più grande non ci stava. Senza questa chiave un
+  // progetto riaperto confonde i due in uno solo, e la prima modifica dopo la
+  // riapertura riscrive la scelta dell'utente.
+  "fitFontSize",
   // Quale forma del catalogo è (voce 43): decide quanta parte della forma è
   // scrivibile. Senza, un rombo riaperto tornerebbe a comportarsi come un
   // rettangolo e il testo uscirebbe dagli spigoli.

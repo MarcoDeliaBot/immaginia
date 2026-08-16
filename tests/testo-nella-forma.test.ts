@@ -126,6 +126,24 @@ describe("la ricerca del corpo", () => {
     assert.ok(esito.sbordoLarghezza > 0, "sborda di lato e nessuno se ne accorge");
   });
 
+  it("il corpo scelto ci sta anche in LARGHEZZA, non solo in altezza", () => {
+    // ⚠️ Questa riga nasce da un controllo di mutazione (15/8): togliendo la
+    // larghezza dalla condizione di «ci sta», TUTTE le prove qui sopra
+    // restavano verdi. Il motivo è che `sbordoLarghezza` è un RESOCONTO —
+    // lo si calcola alla fine, comunque — e nessuno guardava il corpo che la
+    // ricerca aveva scelto. In una casella alta e stretta la ricerca si deve
+    // fermare sulla larghezza, altrimenti sceglie un corpo che esce di lato.
+    const utile = { width: 60, height: 3000 };
+    const misura = misuratore("parole normali ma tante", utile.width);
+    const esito = adattaCorpo(misura, utile, { max: CORPO_MASSIMO });
+    assert.ok(esito.corpo < CORPO_MASSIMO, "non ha cercato: ha preso il massimo");
+    assert.ok(
+      misura(esito.corpo).larghezza <= utile.width,
+      `corpo ${esito.corpo}: la riga è larga ${misura(esito.corpo).larghezza} su ${utile.width}`,
+    );
+    assert.equal(esito.sbordoLarghezza, 0);
+  });
+
   it("la misura si chiede poche volte: a ogni tasto premuto, non 52", () => {
     // ⚠️ Non è una prova di stile. La misura la fa Fabric rimandando a capo
     // tutto il testo: provarli tutti farebbe scattare la scrittura.
