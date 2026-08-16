@@ -15,6 +15,10 @@
 | 106 · residuo | ZCode | 16/8 | LIBERATA la tranche principale: provati 3/5 preset nativi dal vivo, scoperto fal-ai 401. Restano: ritratto/cartolina quando la quota ZeroGPU torna (`scripts/prova-proporzioni-106.ts ritratto cartolina`) e la decisione di Marco sul primario |
 | 133 | ZCode | 16/8 | limiti dei piani in configurazione Admin versionata — area server/Admin, fonte unica |
 | 96 | ZCode | 16/8 | limiti veri sulla pagina di confronto — la bugia viva del limite giornaliero inesistente |
+| 132 | Claude Code | 16/8 | tema giorno/notte unico — worktree `132-theme-main-1cd575`, lavoro non committato da salvare |
+| 43 | Claude Code | 16/8 | rifiniture dei diagrammi — worktree `43-diagrammi-main-1cd575`, lavoro non committato da salvare |
+| 6 | Claude Code | 16/8 | Studio Video: ritaglio e keyframe — worktree `6-studio-video-main-1cd575`, lavoro non committato da salvare |
+| — | Claude Code | 16/8 | sblocco pubblicazione: SIGSEGV in `tests/planner.test.ts` — worktree `fix-planner-segv-7e837a` |
 
 
 > **Riconciliazione Windows/Linux e versione pubblicata leggibile — 14 agosto
