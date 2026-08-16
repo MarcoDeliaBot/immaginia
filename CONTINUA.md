@@ -24,6 +24,17 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (notte, seconda parte) — ZCode: il blocco due
+
+- **157** solo il superuser entra in /Admin; **158** convertire video in
+  audio per davvero (MP3/WAV, pagina pubblica in sitemap); **131** prima
+  tranche: la conservazione fallita si vede, si ritenta senza pagare due
+  volte; **63** Core Web Vitals misurati sul vivo (tutti verdi).
+- Riparate strada facendo: l'indice della graduatoria ricostruito senza
+  doppioni, la smoke della voce 6 registrata, cinque disattivazioni ESLint
+  inutili tolte, il PATH dei copioni sotto prova dentro il container, la
+  barra del tema che su telefono spingeva fuori schermo la testata dell'area.
+
 ## 16 agosto 2026 — la voce 132: il tema unico si accende, e due buchi che nessuno vedeva
 
 *(voce 132, chiesta da Marco il 13/8 — «modalità giorno/notte unica in tutto il
