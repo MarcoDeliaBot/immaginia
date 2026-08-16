@@ -57,6 +57,10 @@ export const GRUPPI_SUITE = {
     // pubbliche, e se un giorno diventasse rossa insieme a quelle si va a
     // leggere prima il telaio condiviso.
     "test:e2e:ricevuta",
+    // L'anteprima del prompt interpretato (voce 107): una pagina, due
+    // passaggi, API sostituita. Leggera per costruzione: guarda la stessa
+    // pagina della generazione e non genera niente.
+    "test:e2e:prompt-italiano",
   ],
 
   // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale

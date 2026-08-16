@@ -10,6 +10,8 @@ import {
   classificaFallimento,
   osservaSubmit,
 } from "@/lib/server/fallimento-fornitore";
+import { openrouterChat } from "@/lib/server/openrouter";
+import { preparaPrompt } from "@/lib/server/prompt-italiani";
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
 // dentro niente di quel modulo.
 import type { DipendenzeConsegna } from "@/lib/server/consegna-immagine";
@@ -240,56 +242,6 @@ async function fluxViaSpace(
 }
 
 // Modelli di testo GRATUITI su OpenRouter (solo :free, come richiesto).
-// La route prova in ordine finché uno risponde (auto-fallback).
-// Gli slug si verificano sul vivo: un modello che sparisce va tolto da qui.
-const OPENROUTER_FREE_MODELS = [
-  "google/gemma-4-31b-it:free",
-  "nvidia/nemotron-3-super-120b-a12b:free",
-  "qwen/qwen3-next-80b-a3b-instruct:free",
-  "openai/gpt-oss-20b:free",
-  "google/gemma-4-26b-a4b-it:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-];
-
-async function openrouterChat(
-  prompt: string,
-  system: string,
-): Promise<string | null> {
-  const key = process.env.OPENROUTER_API_KEY;
-  if (!key) return null;
-
-  for (const model of OPENROUTER_FREE_MODELS) {
-    try {
-      const res = await fetch(
-        "https://openrouter.ai/api/v1/chat/completions",
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${key}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            model,
-            messages: [
-              { role: "system", content: system },
-              { role: "user", content: prompt },
-            ],
-            max_tokens: 500,
-          }),
-        },
-      );
-      if (!res.ok) continue;
-      const json = await res.json();
-      const content: string | undefined =
-        json?.choices?.[0]?.message?.content;
-      if (content && content.trim()) return content.trim();
-    } catch {
-      // prova il modello successivo
-    }
-  }
-  return null;
-}
-
 const app = new Hono()
   .post(
     "/remove-bg",
@@ -534,6 +486,30 @@ const app = new Hono()
 
       const text = await openrouterChat(userPrompt, system);
       return c.json({ data: text ?? "" });
+    },
+  )
+  // Prepara il prompt italiano per la generazione (#107): inglese visivo
+  // conciso che conserva l'originale, con ripiego esplicito. Non consuma
+  // quota — non genera niente — ma è pur sempre una chiamata AI: limitata.
+  .post(
+    "/prompt-italiano",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        prompt: z.string().trim().min(2).max(2_000),
+      }),
+    ),
+    async (c) => {
+      const blocked = enforceAiRateLimit(c, "prompt-italiano", 30);
+      if (blocked) return blocked;
+      const { prompt } = c.req.valid("json");
+      const preparato = await preparaPrompt(prompt);
+      return c.json({
+        originale: preparato.originale,
+        preparato: preparato.preparato,
+        usatoOriginale: preparato.usatoOriginale,
+      });
     },
   )
   // Traduci (#29): testo → lingua scelta, via OpenRouter :free

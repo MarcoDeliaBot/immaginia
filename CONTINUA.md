@@ -24,6 +24,57 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la voce 107 entra nel codice: l'AI legge l'inglese, la persona vede quale
+
+*(voce 107, richiesta di Marco dell'11/8)*
+
+Chi scriveva in italiano mandava il suo testo a FLUX così com'era, con la sola
+coda inglese dello stile: lo stesso sforzo, un'immagine peggiore, e nessun modo
+di accorgersene. La voce chiedeva una preparazione sul server che conserva
+l'originale, produce un inglese visivo conciso senza cambiare nomi, numeri,
+colori o negazioni, e **mostra** il prompt interpretato perché la persona lo
+corregga.
+
+### Cosa gira adesso
+Sulla pagina /genera-immagini, accanto ai consigli, c'è **«Come lo legge
+l'AI (in inglese)»**: chi lo preme riceve dal nuovo endpoint
+`/api/ai/prompt-italiano` la versione preparata, con l'originale mai toccato
+accanto. Se la versione è buona si preme **«Usa questa versione»** e l'inglese
+entra nella casella — che resta il posto dove si corregge, come prima. Se il
+passaggio linguistico non risponde, il pannello **lo dice** («l'AI riceverà il
+tuo testo così com'è») invece di fingere una traduzione: il ripiego dichiarato,
+non travestito da risultato.
+
+### Le regole, e come sono tenute
+La traduzione la fa il passaggio OpenRouter già usato per i testi (estratto in
+`src/lib/server/openrouter.ts`, stessi sei modelli gratuiti nello stesso
+ordine). L'istruzione chiede di conservare nomi, numeri, colori e negazioni;
+**i numeri si verificano anche da soli** (`numeriRispettati`): se nell'originale
+ci sono «3 gatti» e nella risposta i gatti diventano due, la preparazione si
+rifiuta e si usa l'originale — non si riprova, perché una seconda risposta
+dello stesso modello che ha appena sbagliato un numero non è una seconda
+opinione. La pulizia scarta virgolette, prefissi da chat e risposte sterminate;
+la vista finale resta alla persona, che vede tutto prima di spenderci una
+generazione. L'endpoint è limitato (30 ogni 15 minuti) e **non consuma quota**:
+non genera niente.
+
+### Prove
+`tsc` pulito, eslint pulito. `tests/prompt-italiani.test.ts` **8/8**: le quattro
+regole della voce, una per gruppo, con il chiamante iniettato che decide anche
+il silenzio. `e2e/test-prompt-italiano.mjs` (gruppo `core`): due passaggi con
+l'API sostituita — il ripiego si dichiara e non offre «Usa questa versione»;
+la traduzione si mostra e si adotta, e la casella contiene esattamente quella.
+La suite `test-genera-immagini.mjs` esistente gira sulla pagina toccata come
+controllo di regresso. Verifica su build di produzione con
+`NEXT_PUBLIC_E2E=true`, porta 3107, albero isolato `107-prompt-italiani`.
+
+### Confini dichiarati
+⚠️ L'anteprima vive **solo sulla pagina /genera-immagini**: la barra AI
+dell'editor non ce l'ha ancora — è la superficie successiva, e la voce non si
+chiude prima. ⚠️ La generazione invia sempre ciò che sta nella casella: la
+preparazione non si intrufola nella richiesta senza farsi vedere, perché la
+voce vuole che la persona corregga, non che venga corretta a sua insaputa.
+
 ## 16 agosto 2026 — la voce 137 entra nel codice: la ricevuta di deploy che non può mentire
 
 *(voce 137, richiesta di Marco del 14/8 — «versione online e data dell'ultimo
