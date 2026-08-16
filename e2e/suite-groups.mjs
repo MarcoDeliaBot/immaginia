@@ -52,6 +52,10 @@ export const GRUPPI_SUITE = {
     "test:e2e:contrasto",
     "test:e2e:planner-calendar",
     "test:e2e:planner-mobile",
+    // L'anteprima del prompt interpretato (voce 107): una pagina, due
+    // passaggi, API sostituita. Leggera per costruzione: guarda la stessa
+    // pagina della generazione e non genera niente.
+    "test:e2e:prompt-italiano",
   ],
 
   // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale

@@ -260,6 +260,43 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   );
 
   const advice = useMemo(() => promptAdvice(prompt), [prompt]);
+
+  // L'anteprima del prompt interpretato (#107): il server prepara l'inglese
+  // visivo conservando l'originale, e la persona vede — e può correggere —
+  // prima di spenderci una generazione. Se il passaggio linguistico non
+  // risponde, il server risponde «usatoOriginale»: si dice, non si finge.
+  const [interpretazione, setInterpretazione] = useState<{
+    preparato: string;
+    usatoOriginale: boolean;
+  } | null>(null);
+  const [interpretando, setInterpretando] = useState(false);
+
+  const interpreta = async () => {
+    const testo = prompt.trim();
+    if (testo.length < 2 || interpretando) return;
+    setInterpretando(true);
+    try {
+      const response = await fetch("/api/ai/prompt-italiano", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: testo }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      const body: { preparato?: string; usatoOriginale?: boolean } =
+        await response.json();
+      setInterpretazione({
+        preparato: String(body.preparato ?? testo),
+        usatoOriginale: body.usatoOriginale !== false,
+      });
+    } catch {
+      // Il ripiego del client è lo stesso del server: il testo dell'utente,
+      // così com'è. Un'anteprima che non arriva non deve fermare la generazione.
+      setInterpretazione({ preparato: testo, usatoOriginale: true });
+    } finally {
+      setInterpretando(false);
+    }
+  };
+
   const size = ratioSize(ratio);
   const ready = canGenerate(prompt) && !busy;
 
@@ -492,6 +529,53 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             ))}
           </ul>
         )}
+
+        {/* L'anteprima di #107: si chiede prima di spendere la generazione. */}
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={() => void interpreta()}
+            disabled={prompt.trim().length < 2 || interpretando}
+            data-testid="genera-interpreta"
+            className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-slate-300 transition hover:bg-white/10 disabled:opacity-50"
+          >
+            {interpretando ? "Sto interpretando…" : "Come lo legge l'AI (in inglese)"}
+          </button>
+          {interpretazione ? (
+            <div
+              data-testid="genera-interpretazione"
+              className="mt-2 rounded-lg border border-white/15 bg-[#0f1115] px-4 py-3"
+            >
+              <p className="text-[14px] font-semibold text-slate-300">
+                {interpretazione.usatoOriginale
+                  ? "Il passaggio linguistico non ha risposto: l'AI riceverà il tuo testo così com'è."
+                  : "L'AI riceverà questa versione inglese (nomi, numeri e colori non cambiati):"}
+              </p>
+              <p className="mt-1 text-[15px] leading-6 text-white">
+                {interpretazione.preparato}
+              </p>
+              {!interpretazione.usatoOriginale && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPrompt(interpretazione.preparato);
+                    setInterpretazione(null);
+                  }}
+                  className="mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-slate-300 transition hover:bg-white/10"
+                >
+                  Usa questa versione
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setInterpretazione(null)}
+                className="ml-2 mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-slate-300 transition hover:bg-white/10"
+              >
+                Chiudi
+              </button>
+            </div>
+          ) : null}
+        </div>
 
         {/* ── Stile e proporzioni ── */}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
