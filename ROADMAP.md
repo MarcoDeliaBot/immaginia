@@ -1,5 +1,19 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v19)
 
+## 🔵 PRESE — chi sta lavorando a cosa ADESSO
+
+> Regola del 16/8 (CLAUDE.md, «Lavoro con più agenti»): prima di prendere una
+> voce si controlla questa tavola, si scrive la presa con un commit
+> solo-documento, e si lavora nel proprio worktree. La presa si libera quando
+> la voce è fusa o abbandonata. **Una voce presa non si tocca da nessun altro.**
+
+| Voce | Agente | Presa il | Note |
+|---|---|---|---|
+| 143 | Claude Code | 16/8 | selettore browser per l'automazione — cantiere aperto, file non committati |
+| 138 | Claude Code | 16/8 | libreria creativa unificata — 🔵 in lavorazione nella graduatoria |
+| 107 · tranche 2 | ZCode | 16/8 | anteprima prompt nella barra AI editor — parte quando la 143 si libera (stessa area) |
+
+
 > **Riconciliazione Windows/Linux e versione pubblicata leggibile — 14 agosto
 > 2026.** Il ROADMAP locale Windows da **13.350 righe** e **994.819 byte**
 > (SHA-256 `43c4b2d88d2ed133c37078379c4b8cb00e1ffc21f2f22cdad09e853d9c737dc8`)

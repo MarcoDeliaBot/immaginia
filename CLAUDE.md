@@ -136,6 +136,37 @@
     stargliela per dare per la settima volta, il difetto non è la risposta: è
     che qualcuno ha tolto queste righe.
 
+## Lavoro con più agenti (16/8, decisione di Marco)
+Sulla macchina lavorano agenti diversi da Claude Code — oggi **ZCode** — e sono
+lavoratori legittimi: seguono queste stesse regole, il pannello di pubblicazione
+e i cancelli. Il 16/8 due agenti hanno implementato la STESSA voce (#92) in
+parallelo senza vedersi: non è colpa di nessuno, è che la coda non aveva una
+lavagna. Da oggi ce l'ha, e le regole sono cinque:
+
+1. **La lavagna delle prese** sta in cima a `ROADMAP.md` («PRESE — chi sta
+   lavorando a cosa ADESSO»). Prima di prendere una voce: si CONTROLLA la
+   lavagna, si SCRIVE la presa (voce, agente, data) con un commit
+   solo-documento sul canonico, poi si lavora nel proprio worktree. La si
+   LIBERA con un altro commit piccolo quando la voce è fusa o abbandonata.
+   **Una voce presa non si tocca da nessun altro** — né codice, né test, né
+   documenti della voce.
+2. **Il canonico si tocca solo per due cose**: scrivere/liberare una presa, e
+   integrare. Con l'albero PULITO si fonde con `--no-ff`; con l'albero SPORCO
+   di un altro si usa la fusione in memoria (`merge-tree` + `commit-tree`,
+   già documentata più sotto) o si ASPETTA — mai merge, checkout o reset
+   sopra le modifiche non committate di un altro: è il 9/8, 184 righe perse.
+3. **I registri condivisi** — `package.json`, `e2e/suite-groups.mjs`,
+   `docs/STATO.html`, `scripts/genera-lista.mjs`, `src/lib/ambiente.ts`,
+   `ROADMAP.md`, `CONTINUA.md`, `.env.example` — si modificano SOLO dentro il
+   proprio ramo di lavoro. I conteggi derivati li riallinea chi integra, e se
+   scordasse qualcosa lo beccano i cancelli (consistenza roadmap, orfani,
+   suite-groups): sono lì per questo.
+4. **La pubblicazione è solo di Marco**: pannello Admin → PRONTO →
+   PUBBLICA MAIN. Nessun agente spinge main per conto suo, mai.
+5. **Chi è nuovo si presenta**: se un agente che non conosci compare nei
+   commit o nelle prese, non è un'intrusione — è la regola 1 che funziona.
+   Le sue integrazioni seguono la stessa coreografia delle tue.
+
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web
 facile + strumenti pro + AI integrata, con un layer **social** (profili pubblici,
