@@ -52,7 +52,7 @@ import {
 } from "@/features/editor/utils/pages";
 import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
 import { roundedPolygonPath, straightPathPoints } from "@/features/editor/utils/round-corners";
-import { installShapeTextWhenReady } from "@/features/editor/utils/shape-text";
+import { applicaCorpoScelto, installShapeTextWhenReady } from "@/features/editor/utils/shape-text";
 import { FxType } from "@/features/editor/utils/fx-core";
 import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
@@ -1479,13 +1479,7 @@ const buildEditor = ({
       return value;
     },
     changeFontSize: (value: number) => {
-      canvas.getActiveObjects().forEach((object) => {
-        if (isTextType(object.type)) {
-          // @ts-expect-error
-          // Faulty TS library, fontSize exists.
-          object.set({ fontSize: value });
-        }
-      });
+      applicaCorpoScelto(canvas, canvas.getActiveObjects(), value);
       canvas.renderAll();
     },
     getActiveFontSize: () => {

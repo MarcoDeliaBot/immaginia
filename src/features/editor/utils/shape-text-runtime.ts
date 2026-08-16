@@ -9,7 +9,10 @@ import {
   riquadroUtile,
 } from "@/features/editor/utils/testo-nella-forma";
 import {
+  dimenticaTransazione,
   puoAvereTestoDentro,
+  registraTransazione,
+  transazioneDi,
   type EsitoTestoNellaForma,
   type Transazione,
 } from "@/features/editor/utils/shape-text";
@@ -54,19 +57,11 @@ import {
 
 const uid = () => "st_" + Math.random().toString(36).slice(2, 10);
 
-const SUBITO: Transazione = (azione) => azione();
-
-/**
- * La transazione di OGNI canvas, non una variabile globale.
- *
- * ⚠️ Una `let` a livello di modulo sarebbe condivisa fra tutti i canvas della
- * pagina — l'editor, l'anteprima, un secondo progetto aperto — e il gesto di
- * uno finirebbe nella cronologia di un altro. Una `WeakMap` sulla chiave del
- * canvas muore col canvas: niente da ripulire a mano, niente da dimenticare.
- */
-const TRANSAZIONI = new WeakMap<fabric.Canvas, Transazione>();
-const transazioneDi = (canvas: fabric.Canvas): Transazione =>
-  TRANSAZIONI.get(canvas) ?? SUBITO;
+// La transazione del canvas vive nell'INVOLUCRO (`shape-text.ts`): la usa anche
+// `applicaCorpoScelto`, che parte dal pannello del corpo e non può aspettare il
+// caricamento di questo modulo. Tenerne una copia qui vorrebbe dire due mappe
+// diverse per lo stesso canvas — e il pannello lascerebbe passi di cronologia
+// che il doppio clic non lascia.
 
 /** Bianco o scuro, a contrasto con il riempimento della forma. */
 const autoColor = (fill: unknown): string => {
@@ -199,7 +194,7 @@ export const initShapeText = (
   canvas: fabric.Canvas,
   opzioni: { transazione?: Transazione } = {},
 ) => {
-  if (opzioni.transazione) TRANSAZIONI.set(canvas, opzioni.transazione);
+  if (opzioni.transazione) registraTransazione(canvas, opzioni.transazione);
   const findLabel = (shape: any): any =>
     shape.labelAnchor
       ? canvas.getObjects().find((o: any) => o.attachedTo === shape.labelAnchor)
@@ -307,13 +302,27 @@ export const initShapeText = (
       if (t.fitFontSize && t.fontSize !== t.fitFontSize) t.baseFontSize = t.fontSize;
       const shape = findShape(t);
       if (shape) {
-        const c = shape.getCenterPoint();
-        const lc = t.getCenterPoint();
-        const inv = rot(lc.x - c.x, lc.y - c.y, -(shape.angle || 0));
-        shape.labelOffset = {
-          x: inv.x / (shape.scaleX || 1),
-          y: inv.y / (shape.scaleY || 1) - scostamento(shape),
-        };
+        // ⚠️ SOLO se la scritta sta per conto suo. Dentro una selezione
+        // multipla Fabric riscrive `left`/`top` del figlio in coordinate del
+        // GRUPPO: `getCenterPoint()` della scritta e quello della forma
+        // stanno in due sistemi di riferimento diversi, e la loro differenza
+        // non è uno scostamento — è spazzatura. Scegliere il corpo con due
+        // caselle selezionate emette proprio questo evento sui figli, e senza
+        // questa riga la scritta partiva per la tangente al primo spostamento
+        // della forma. Il ramo serve alla scritta TRASCINATA A MANO, e una
+        // scritta dentro un gruppo non è stata trascinata da nessuno.
+        if (!t.group) {
+          const c = shape.getCenterPoint();
+          const lc = t.getCenterPoint();
+          const inv = rot(lc.x - c.x, lc.y - c.y, -(shape.angle || 0));
+          shape.labelOffset = {
+            x: inv.x / (shape.scaleX || 1),
+            y: inv.y / (shape.scaleY || 1) - scostamento(shape),
+          };
+        }
+        // Fuori dal guardiano: il riadattamento deve girare comunque, se no
+        // scegliere il corpo su più caselle spegnerebbe l'adattamento proprio
+        // là dove serve.
         adattaTesto(shape, t);
       }
     }
@@ -351,6 +360,6 @@ export const initShapeText = (
     canvas.off("object:removed", onRemoved);
     canvas.off("text:changed", onTextChanged);
     canvas.off("text:editing:exited", onEditExit);
-    TRANSAZIONI.delete(canvas);
+    dimenticaTransazione(canvas);
   };
 };
