@@ -66,6 +66,18 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // ── LA RICEVUTA DI DEPLOY COTTA NEL BUNDLE (voce 137, 16/8) ──
+  // Il commit e l'istante della costruzione entrano nel bundle NEL MOMENTO IN
+  // CUI SI COSTRUISCE: chi serve le richieste sa dire, da solo, che versione
+  // è. Su Vercel le due variabili VERCEL_* esistono solo durante il build di
+  // produzione; altrove restano vuote e la ricevuta risulta non disponibile,
+  // che è il comportamento voluto (vedi `src/lib/server/deploy-receipt.ts`).
+  // DEPLOY_BUILT_AT si valuta adesso, cioè all'avvio del build.
+  env: {
+    DEPLOY_COMMIT: process.env.VERCEL_GIT_COMMIT_SHA ?? "",
+    DEPLOY_ENV: process.env.VERCEL_ENV ?? "",
+    DEPLOY_BUILT_AT: new Date().toISOString(),
+  },
   // ── LA CARTELLA DI BUILD SI PUO' SPOSTARE (7/8) ──
   // Vuota, questa variabile non cambia niente: resta `.next`, quindi su Vercel
   // e per chiunque lavori da solo il comportamento e' identico.

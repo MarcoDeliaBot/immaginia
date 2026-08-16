@@ -32,6 +32,14 @@ interface Overview {
     completedAt: string;
     url?: string;
   } | null;
+  online: {
+    commit: string;
+    commitBreve: string;
+    versione: string;
+    distribuitoIl: string;
+    aggiornataTesto: string;
+  } | null;
+  inPreparazione: boolean | null;
 }
 
 const shortSha = (sha?: string) => (sha ? sha.slice(0, 8) : "—");
@@ -167,6 +175,30 @@ export const AdminPublishPanel = ({ adminKey }: { adminKey: string }) => {
         <Status label="Checkout" value={agent?.clean && agent.branch === "main" ? "pulito · main" : "da controllare"} ok={Boolean(agent?.clean && agent.branch === "main")} />
         <Status label="Commit Linux" value={`${shortSha(agent?.head)} · ${agent?.ahead ?? 0} avanti`} ok={Boolean(agent?.head)} />
         <Status label="Vercel Linux" value={agent?.vercelReady ? "pronto" : "da collegare"} ok={agent?.vercelReady === true} />
+        {/*
+          La ricevuta di deploy (voce 137): «Versione online» viene SOLO dalla
+          build che serve le richieste. Se la ricevuta manca si scrive «non
+          disponibile» — il commit del checkout Linux non può prendere il suo
+          posto, nemmeno quando coincide, perché il giorno in cui coincidesse
+          per caso sarebbe indistinguibile da un pannello che mente.
+        */}
+        <Status
+          label="Versione online"
+          value={data?.online ? `${data.online.versione} · ${data.online.commitBreve}` : "non disponibile"}
+          ok={Boolean(data?.online)}
+        />
+        <Status label="Ultimo aggiornamento" value={data?.online?.aggiornataTesto ?? "—"} ok={Boolean(data?.online)} />
+        <Status
+          label="In preparazione"
+          value={
+            data?.inPreparazione === null
+              ? "sconosciuto"
+              : data?.inPreparazione
+                ? "sì, modifiche non pubblicate"
+                : "no, tutto pubblicato"
+          }
+          ok={data?.inPreparazione === false}
+        />
       </div>
 
       <div className="mt-5 rounded-xl border p-4">
