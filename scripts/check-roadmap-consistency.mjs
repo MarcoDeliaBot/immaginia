@@ -2120,15 +2120,46 @@ check(
 // Il ripiego «sicuro» dell'export DEVE tenere la velocita': senza, il segmento
 // durerebbe quanto il taglio intero mentre il montaggio lo conta accorciato, e
 // da li' in poi ogni clip successiva scivolerebbe — col ripiego che passa per
-// un successo. Si guarda dentro il corpo di `vfPlainFor`, non nel file intero.
+// un successo.
+//
+// ⚠️ 15/8 — QUESTO CONTROLLO GUARDAVA NEL POSTO SBAGLIATO, e non per colpa sua:
+// la catena `-vf` viveva dentro una chiusura di `page.tsx` e l'unico modo di
+// sorvegliarla era cercare `sptsFor(c)` nel sorgente. Dal 15/8 sta in
+// `features/video/catena-filtri.ts`, cioe' in un modulo importabile, e
+// l'invariante non si cerca piu' in una stringa: lo **esegue**
+// `tests/video-catena-filtri.test.ts`, che pretende dal ripiego la riga esatta
+// `transpose=1,setpts=0.500000*PTS,…`. Qui restano i due ancoraggi che la prova
+// non puo' dare: che il ripiego non abbia perso la velocita' nel sorgente, e
+// che l'anteprima converta ancora l'istante locale in istante di sorgente.
 const paginaVideo = read("src/app/video/page.tsx");
-const corpoRipiego = paginaVideo.slice(
-  paginaVideo.indexOf("const vfPlainFor"),
-  paginaVideo.indexOf("const names: string[]"),
+const catenaFiltri = read("src/features/video/catena-filtri.ts");
+const corpoRipiego = catenaFiltri.slice(
+  catenaFiltri.indexOf("export const catenaVideoSemplice"),
 );
 check(
-  corpoRipiego.includes("sptsFor(c)") && paginaVideo.includes("sorgenteDaLocale(at.clip.start"),
+  corpoRipiego.includes("setptsDi(c)") &&
+    read("tests/video-catena-filtri.test.ts").includes("setpts=0.500000*PTS,${BASE_1080},${CODA}") &&
+    paginaVideo.includes("sorgenteDaLocale(at.clip.start"),
   "anche il ripiego dell'export tiene la velocita', e l'anteprima guarda nel punto giusto",
+);
+// ── IL RITAGLIO NON PUO' ENTRARE DALLA PORTA SBAGLIATA (15/8, voce 6) ────────
+// `crop` dopo `scale`+`pad` ritaglierebbe la cornice con le bande nere invece
+// dell'immagine, e prima di `transpose` userebbe le coordinate della sorgente
+// non ruotata. L'ordine lo prova `tests/video-catena-filtri.test.ts`; qui si
+// sorveglia che la pagina non si sia ricostruita una catena per conto suo.
+check(
+  !/const vfBase = /.test(paginaVideo) &&
+    paginaVideo.includes("catenaVideo(filtrabile(c)") &&
+    paginaVideo.includes("catenaVideoSemplice(filtrabile(c)"),
+  "l'esportazione legge la catena provata invece di ricostruirsela nella pagina",
+);
+// Il documento deve portarsi dietro le clip: con `clips: []` scritto a mano,
+// «Salva» salvava meta' e NESSUNA proprieta' di clip era annullabile.
+check(
+  paginaVideo.includes("documentoDa(\"video\"") &&
+    !/clips: \[\],/.test(paginaVideo) &&
+    read("tests/video-documento.test.ts").includes("UN trascinamento = UN passo"),
+  "il documento del video contiene le clip, e una prova conta i passi di Annulla",
 );
 // La prova in browser REGISTRA un filmato: un mp4 finto dura zero secondi, e
 // una barra lunga zero resta lunga zero a qualunque velocita'.

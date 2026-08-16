@@ -36,6 +36,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { durataConVelocita } from "./clip-speed";
+import type { Inquadratura } from "./inquadratura";
+import type { KeyframeInquadratura } from "./keyframe";
 import { durataMontaggio, type ClipTempo } from "./transizioni";
 
 /** Formati supportati. Le proporzioni sono quelle richieste dalle piattaforme. */
@@ -142,6 +144,25 @@ export interface VideoClip {
    * Facoltativa: i progetti salvati prima del 2/8 non ce l'hanno.
    */
   transition?: import("./transizioni").Transizione;
+  /**
+   * Il ritaglio dell'inquadratura (15/8, voce 6): un rettangolo in frazioni
+   * della sorgente. Facoltativo, e il motivo e' lo stesso di `speed` e
+   * `transition`: i progetti salvati prima non ce l'hanno, e un progetto
+   * vecchio deve riaprirsi, non rifiutarsi.
+   *
+   * Il fotogramma intero NON si scrive: `documento.ts` lo toglie, cosi' un
+   * progetto che non usa il ritaglio non cambia di un byte.
+   */
+  inquadratura?: Inquadratura;
+  /**
+   * L'inquadratura che si muove nel tempo. Quando ci sono, vincono sul
+   * ritaglio fermo — e ne esce **un solo** `crop`, perche' due di fila
+   * ritaglierebbero il risultato del primo.
+   *
+   * ⚠️ Animano DOVE si guarda, non QUANTO: ffmpeg valuta la dimensione del
+   * ritaglio una volta sola. Il limite e' scritto in `keyframe.ts`.
+   */
+  keyframes?: KeyframeInquadratura[];
 }
 
 /** Il documento del progetto: tutto ciò che serve per ricostruirlo. */

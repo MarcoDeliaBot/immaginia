@@ -33,6 +33,8 @@ import {
   ImagePlus,
   Loader2,
   Copy,
+  Crop,
+  Diamond,
   Pause,
   Play,
   Plus,
@@ -95,12 +97,39 @@ import {
   durataConVelocita,
   espressioneAtempo,
   etichettaVelocita,
-  filtroSetpts,
   normalizzaVelocita,
   sorgenteDaLocale,
   velocitaAlterata,
 } from "@/features/video/clip-speed";
-import { loadProjectDoc, saveProjectDoc } from "@/features/video/project-storage";
+import {
+  getAsset,
+  loadProjectDoc,
+  pruneAssets,
+  putAsset,
+  saveProjectDoc,
+} from "@/features/video/project-storage";
+import {
+  INQUADRATURA_PIENA,
+  normalizzaInquadratura,
+  rettangoloDisegno,
+  riquadroFotogramma,
+  type Inquadratura,
+} from "@/features/video/inquadratura";
+import {
+  EASING,
+  inquadraturaResaA,
+  spostaKeyframe,
+  type Easing,
+  type KeyframeInquadratura,
+} from "@/features/video/keyframe";
+import { avvisiEsportazione, bloccaEsportazione } from "@/features/video/avvisi";
+import {
+  catenaVideo,
+  catenaVideoSemplice,
+  ritaglioDi,
+  type ClipFiltrabile,
+} from "@/features/video/catena-filtri";
+import { documentoDa, type ClipSalvabile } from "@/features/video/documento";
 
 type FF = any;
 
@@ -114,6 +143,25 @@ interface Clip {
   end: number; // trim-out (video)
   imgDur: number; // durata immagine
   thumb: string | null;
+  /**
+   * La chiave dei byte in IndexedDB (15/8, voce 6). Il documento salva questa,
+   * non il `File`: un `File` non si serializza, e `JSON.stringify` lo riduce a
+   * `{}` — cioe' un progetto che SEMBRA salvato e non lo e'.
+   */
+  assetId: string;
+  /** Dimensioni del file sorgente in pixel, PRIMA della rotazione. */
+  sorgW: number;
+  sorgH: number;
+  /**
+   * Riaprendo, i byte non si sono ritrovati. La clip resta con tutti i suoi
+   * dati — chi ha montato non perde il lavoro — ma non si disegna e non si
+   * esporta, e la pagina lo DICE invece di far sparire una riga in silenzio.
+   */
+  mancante?: boolean;
+  /** Il ritaglio fermo, nelle coordinate della cornice RUOTATA. */
+  inquadratura?: Inquadratura;
+  /** Il ritaglio che si muove: quando c'e', vince su quello fermo. */
+  keyframes?: KeyframeInquadratura[];
   filter: string; // filtro colore per-clip (id in FILTERS)
   muted: boolean; // silenzia l'audio originale della clip (video)
   fade: boolean; // dissolvenza in entrata/uscita (dal nero)
@@ -129,9 +177,9 @@ interface Clip {
   transition?: import("@/features/video/transizioni").Transizione;
 }
 type CaptionPos = "top" | "center" | "bottom";
-// espressione ffmpeg per la rotazione (transpose è nel core)
-const rotFF = (r: number) =>
-  r === 90 ? "transpose=1" : r === 270 ? "transpose=2" : r === 180 ? "transpose=1,transpose=1" : "";
+// ⚠️ `rotFF` sta in `features/video/catena-filtri.ts` dal 15/8, insieme al
+// resto della catena `-vf`: era l'unico pezzo dell'esportazione che vivesse
+// fuori da una prova.
 const FADE_DUR = 0.5; // durata dissolvenza (s), limitata a metà clip
 
 // disegna il testo/titolo (stile CapCut: bianco con bordo scuro, a capo automatico)
@@ -309,6 +357,35 @@ export default function VideoStudioPage() {
   /** Trascinamento in corso: scostamento fra il punto preso e l'ancora. */
   const dragRef = useRef<{ id: string; dx: number; dy: number } | null>(null);
 
+  // ── RITAGLIO DELL'INQUADRATURA (15/8, voce 6) ───────────────────────────────
+  // Un solo ingresso nel pannello, e il lavoro avviene sul CANVAS: e' li' che
+  // si guarda. Il pannello della clip ha gia' undici controlli; un dodicesimo
+  // blocco lo avrebbe reso illeggibile invece che piu' capace.
+  const [modoInq, setModoInq] = useState(false);
+  const modoInqRef = useRef(false);
+  modoInqRef.current = modoInq;
+  const selIdRef = useRef<string | null>(null);
+  /**
+   * Le clip riaperte senza i loro byte.
+   *
+   * Restano nel montaggio con tutti i dati: il taglio, il filtro, il ritaglio e
+   * i keyframe sono lavoro di chi ha montato, e buttarli via perche' manca un
+   * file sarebbe la perdita piu' cara. Si dice a voce alta e si va avanti.
+   */
+  const [clipPerse, setClipPerse] = useState<string[]>([]);
+  const latoRef = useRef<string | null>(null);
+  const contenitoreRef = useRef<HTMLDivElement>(null);
+  /**
+   * I media vivi, per `assetId`.
+   *
+   * Serve ad «Annulla»: se una clip e' stata tolta, la cronologia la riporta
+   * indietro come DATI, e i byte devono poter tornare senza un giro asincrono
+   * in mezzo a un gesto sincrono.
+   */
+  const mediaVivi = useRef<Map<string, { file: File; url: string; thumb: string | null }>>(
+    new Map(),
+  );
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const musicRef = useRef<HTMLAudioElement | null>(null);
   const ffRef = useRef<FF | null>(null);
@@ -340,6 +417,7 @@ export default function VideoStudioPage() {
   );
   const res = RES.find((r) => r.id === resId) ?? RES[0];
   const sel = clips.find((c) => c.id === selId) ?? null;
+  selIdRef.current = selId;
   const selText = overlays.find((o) => o.id === selTextId) ?? null;
   const timelineEndRef = useRef(0);
   timelineEndRef.current = timelineEnd;
@@ -347,6 +425,80 @@ export default function VideoStudioPage() {
   useEffect(() => {
     setHydrated(true);
   }, []);
+
+  /**
+   * La clip come finisce nel documento.
+   *
+   * ⚠️ I campi si copiano a UNO A UNO: uno spread porterebbe dentro `file`,
+   * `url` e `thumb`, cioe' un `File` non serializzabile, un `blob:` che domani
+   * punta al nulla e una miniatura in base64 dentro `localStorage`.
+   */
+  const salvabile = (c: Clip): ClipSalvabile => ({
+    id: c.id,
+    kind: c.kind,
+    assetId: c.assetId,
+    name: c.file?.name ?? "",
+    mediaDur: c.mediaDur,
+    start: c.start,
+    end: c.end,
+    imgDur: c.imgDur,
+    filter: c.filter,
+    muted: c.muted,
+    fade: c.fade,
+    rotate: c.rotate,
+    volume: 1,
+    speed: c.speed,
+    transition: c.transition,
+    inquadratura: c.inquadratura,
+    keyframes: c.keyframes,
+  });
+
+  /** La clip ridotta a cio' che la catena `-vf` guarda. */
+  const filtrabile = (c: Clip): ClipFiltrabile => ({
+    kind: c.kind,
+    rotate: c.rotate,
+    speed: c.speed,
+    filter: c.filter,
+    fade: c.fade,
+    durata: clipDur(c),
+    sorgente: { larghezza: c.sorgW, altezza: c.sorgH },
+    inquadratura: c.inquadratura,
+    keyframes: c.keyframes,
+  });
+
+  /**
+   * L'inquadratura di una clip a un certo istante LOCALE.
+   *
+   * Un solo posto: l'anteprima la chiama a ogni fotogramma e il pannello per
+   * disegnare le maniglie. L'esportazione legge lo stesso modello attraverso
+   * `catena-filtri.ts`.
+   */
+  /** Le dimensioni su cui il ritaglio si misura: quelle DOPO la rotazione. */
+  const corniceDi = (c: Clip) =>
+    c.rotate === 90 || c.rotate === 270
+      ? { larghezza: c.sorgH, altezza: c.sorgW }
+      : { larghezza: c.sorgW, altezza: c.sorgH };
+
+  const inqDi = (c: Clip, locale: number): Inquadratura => {
+    if (c.keyframes?.length) {
+      const { larghezza, altezza } = corniceDi(c);
+      // ⚠️ inquadraturaResaA e non inquadraturaA: se i keyframe cambiassero
+      // MISURA — cosa che crop non sa fare, perche' valuta larghezza e altezza
+      // una volta sola — l'anteprima mostrerebbe uno zoom che il file non
+      // conterra'. Si disegna quello che si consegna.
+      return inquadraturaResaA(c.keyframes, locale, larghezza, altezza) ?? INQUADRATURA_PIENA;
+    }
+    return c.inquadratura ? normalizzaInquadratura(c.inquadratura) : INQUADRATURA_PIENA;
+  };
+
+  /** Il fotogramma intero della clip selezionata, dentro la cornice. */
+  const riquadroSel = () =>
+    sel
+      ? riquadroFotogramma({ larghezza: sel.sorgW, altezza: sel.sorgH }, sel.rotate, {
+          w: res.w,
+          h: res.h,
+        })
+      : null;
 
   // ── media element per clip (video nascosti / immagini precaricate) ──
   const getMedia = (c: Clip): HTMLVideoElement | HTMLImageElement => {
@@ -566,17 +718,32 @@ export default function VideoStudioPage() {
         if (!w || !h) return;
         const rot = c.rotate || 0;
         const swap = rot === 90 || rot === 270;
-        const cw = swap ? h : w; // dimensioni "in cornice" dopo la rotazione
-        const ch = swap ? w : h;
+        // ── IL RITAGLIO (15/8, voce 6) ──
+        // ⚠️ Mentre si sta INQUADRANDO si disegna il fotogramma INTERO: il
+        // rettangolo con le maniglie sta sopra, e mostrare gia' il ritagliato
+        // renderebbe il gesto impossibile — si trascinerebbe un bordo su
+        // un'immagine che lo ha gia' tagliato via.
+        const inquadrando = modoInqRef.current && c.id === selIdRef.current;
+        const inq = inquadrando ? INQUADRATURA_PIENA : inqDi(c, local);
+        const r = rettangoloDisegno(inq, rot, w, h);
+        const cw = swap ? r.sh : r.sw; // dimensioni "in cornice" dopo la rotazione
+        const ch = swap ? r.sw : r.sh;
         const s = Math.min(canvas.width / cw, canvas.height / ch);
-        const dw = w * s;
-        const dh = h * s;
+        const dw = r.sw * s;
+        const dh = r.sh * s;
+        // ⚠️ QUI NON SI RICORDA PIU' NIENTE (15/8). Prima la geometria del
+        // fotogramma finiva in un riferimento, scritto solo per la clip
+        // DISEGNATA: selezionando una seconda clip senza muovere la testina,
+        // quella non veniva disegnata e le maniglie del ritaglio restavano
+        // sulla geometria della prima — sulle bande nere, se le due avevano
+        // proporzioni diverse. Adesso chi ne ha bisogno chiama
+        // riquadroFotogramma, che dipende solo dalla sorgente.
         ctx.save();
         ctx.filter = cssFilter(c.filter);
         ctx.globalAlpha = alpha;
         ctx.translate(canvas.width / 2 + dx, canvas.height / 2);
         if (rot) ctx.rotate((rot * Math.PI) / 180);
-        ctx.drawImage(el as any, -dw / 2, -dh / 2, dw, dh);
+        ctx.drawImage(el as any, r.sx, r.sy, r.sw, r.sh, -dw / 2, -dh / 2, dw, dh);
         ctx.restore();
         // testo/titolo sovrimpresso: sempre dritto, sopra il frame. Segue la
         // sua clip anche nella transizione: è un testo DI quella clip.
@@ -749,11 +916,15 @@ export default function VideoStudioPage() {
       const isVideo = f.type.startsWith("video/");
       if (!isImage && !isVideo) continue;
       const url = URL.createObjectURL(f);
+      const assetId = uid();
       const clip: Clip = {
         id: uid(),
         kind: isImage ? "image" : "video",
         file: f,
         url,
+        assetId,
+        sorgW: 0,
+        sorgH: 0,
         mediaDur: 0,
         start: 0,
         end: 0,
@@ -783,6 +954,10 @@ export default function VideoStudioPage() {
           const conDurata = (durata: number) => {
             clip.mediaDur = durata;
             clip.end = durata;
+            // Le dimensioni servono al ritaglio: senza, `crop` non sa su che
+            // cornice misurare e il rettangolo cadrebbe altrove.
+            clip.sorgW = v.videoWidth;
+            clip.sorgH = v.videoHeight;
             // miniatura dal primo frame (se il codec è decodificabile)
             v.currentTime = Math.min(0.1, durata / 2);
           };
@@ -801,6 +976,10 @@ export default function VideoStudioPage() {
               // La cerca «oltre la fine» non e' quella della miniatura: si
               // aspetta che la durata sia nota prima di disegnare.
               if (!durataValida() || v.currentTime > clip.mediaDur) return;
+              if (v.videoWidth && v.videoHeight) {
+                clip.sorgW = v.videoWidth;
+                clip.sorgH = v.videoHeight;
+              }
               try {
                 const cv = document.createElement("canvas");
                 cv.width = 120;
@@ -823,6 +1002,8 @@ export default function VideoStudioPage() {
         await new Promise<void>((resolve) => {
           const img = new Image();
           img.onload = () => {
+            clip.sorgW = img.naturalWidth;
+            clip.sorgH = img.naturalHeight;
             const cv = document.createElement("canvas");
             cv.width = 120;
             cv.height = Math.max(1, Math.round((120 * img.naturalHeight) / (img.naturalWidth || 1)));
@@ -834,26 +1015,92 @@ export default function VideoStudioPage() {
           img.src = url;
         });
       }
-      setClips((prev) => [...prev, clip]);
-      setSelId(clip.id);
+      // ⚠️ I BYTE VANNO IN IndexedDB SUBITO (15/8, voce 6). Il documento porta
+      // solo `assetId`: senza i byte depositati qui, «Salva» scriverebbe un
+      // montaggio che, riaperto, non trova nessun filmato — e sarebbe peggio di
+      // non salvare, perche' sembrerebbe riuscito.
+      await putAsset(assetId, f);
+      mediaVivi.current.set(assetId, { file: f, url, thumb: clip.thumb });
+      commitClip([...clipsRef.current, clip], undefined, clip.id);
     }
   };
 
-  // ── AZIONI SUI TESTI + CRONOLOGIA ───────────────────────────────────────────
+  // ── AZIONI SUL DOCUMENTO + CRONOLOGIA ───────────────────────────────────────
   // La cronologia lavora sul DOCUMENTO serializzabile, non sull'interfaccia: uno
   // stato e' una fotografia completa, quindi ripristinarlo non puo' lasciare
-  // l'editor a meta'. Le clip non ci entrano ancora — tengono un `File` in
-  // memoria — ed e' scritto qui perche' e' un limite, non una dimenticanza.
-  const docOf = (ov: TextOverlay[]) => ({
-    version: 1 as const,
-    id: "corrente",
-    name: "video",
-    format: "16:9" as const,
-    clips: [],
-    overlays: ov,
-    music: null,
-    updatedAt: 0,
-  });
+  // l'editor a meta'.
+  //
+  // ⚠️ 15/8 — LE CLIP CI SONO ENTRATE. Prima qui c'era `clips: []` scritto a
+  // mano, e la conseguenza non era solo che «Salva» salvava meta': era che
+  // NESSUNA proprieta' di clip fosse annullabile — ne' filtro, ne' rotazione,
+  // ne' velocita', ne' taglio, ne' transizione. Due stati diversi producevano
+  // lo stesso documento, quindi `pushHistory` non registrava niente. Durava da
+  // luglio e non se n'era accorto nessuno perche' non c'era una prova che lo
+  // guardasse: adesso c'e', in `tests/video-documento.test.ts`.
+  const docOf = (ov: TextOverlay[], cl: Clip[] = clipsRef.current) =>
+    documentoDa("video", "16:9", cl.map(salvabile), ov, null);
+
+  /**
+   * Registra una modifica alle CLIP.
+   *
+   * `coalesceKey` identifica il GESTO: trascinando una maniglia arrivano
+   * decine di stati al secondo, e ognuno come passo separato renderebbe
+   * «Annulla» inutile. Due gesti diversi devono restare due passi — e' la
+   * lezione gia' pagata sui testi, dove il primo movimento di un trascinamento
+   * inghiottiva il passo precedente.
+   */
+  const commitClip = (next: Clip[], coalesceKey?: string, selezionaId?: string) => {
+    const prima = clipsRef.current;
+    clipsRef.current = next;
+    setClips(next);
+    if (selezionaId) setSelId(selezionaId);
+    setHistory((h) =>
+      pushHistory(
+        h ?? initHistory(docOf(overlaysRef.current, prima)),
+        docOf(overlaysRef.current, next),
+        coalesceKey,
+      ),
+    );
+    drawRef.current(curRef.current);
+  };
+
+  /**
+   * Le clip che tornano dalla cronologia, riattaccate ai loro byte.
+   *
+   * Il documento non porta i `File`: li ritrova per `assetId` fra i media
+   * ancora vivi in questa sessione. Una clip tolta e poi riportata indietro da
+   * «Annulla» deve rivedere il proprio filmato, non un buco.
+   */
+  const clipDaDocumento = (salvate: ClipSalvabile[]): Clip[] =>
+    salvate.map((s) => {
+      const vivo = mediaVivi.current.get(s.assetId);
+      const esistente = clipsRef.current.find((c) => c.id === s.id);
+      return {
+        id: s.id,
+        kind: s.kind,
+        file: vivo?.file ?? esistente?.file ?? (null as unknown as File),
+        url: vivo?.url ?? esistente?.url ?? "",
+        assetId: s.assetId,
+        sorgW: esistente?.sorgW ?? 0,
+        sorgH: esistente?.sorgH ?? 0,
+        mediaDur: s.mediaDur,
+        start: s.start,
+        end: s.end,
+        imgDur: s.imgDur,
+        thumb: vivo?.thumb ?? esistente?.thumb ?? null,
+        filter: s.filter,
+        muted: s.muted,
+        fade: s.fade,
+        caption: esistente?.caption ?? "",
+        captionPos: esistente?.captionPos ?? "bottom",
+        rotate: s.rotate,
+        speed: s.speed ?? 1,
+        transition: s.transition,
+        mancante: !(vivo || esistente?.file),
+        inquadratura: s.inquadratura,
+        keyframes: s.keyframes,
+      };
+    });
 
   const commit = (next: TextOverlay[], coalesceKey?: string) => {
     // Lo stato PRECEDENTE va letto prima di toccare il riferimento: leggendolo
@@ -900,11 +1147,14 @@ export default function VideoStudioPage() {
   };
 
   // ── SALVATAGGIO E RIAPERTURA ────────────────────────────────────────────────
-  // Salva i TESTI, non ancora i filmati: le clip tengono un `File` in memoria e
-  // non sono serializzabili finche' i byte non passano da IndexedDB (il modulo
-  // c'e', `features/video/project-storage.ts`, ma il cablaggio delle clip e' il
-  // prossimo passo). Dire «salvato» salvando meta' sarebbe peggio che non
-  // salvare: qui si salva cio' che si dichiara di salvare.
+  // 15/8: adesso si salvano anche le CLIP. Il documento (piccolo: metadati,
+  // testi, ritagli, keyframe) sta in `localStorage`; i BYTE dei filmati stanno
+  // in IndexedDB per `assetId`, depositati quando la clip entra. Il documento
+  // porta solo il gancio.
+  //
+  // ⚠️ Il limite che resta, e va detto: un progetto salvato cosi' vive su
+  // QUEL browser. Non segue chi lavora su un altro computer — per quello
+  // servono R2 e il database, che sono un lavoro a se'.
   const saveProject = () => {
     const ok = saveProjectDoc({
       ...docOf(overlaysRef.current),
@@ -939,12 +1189,89 @@ export default function VideoStudioPage() {
 
   useEffect(() => {
     const doc = loadProjectDoc();
-    if (doc?.overlays?.length) {
-      setOverlays(doc.overlays);
-      overlaysRef.current = doc.overlays;
-      setHistory(initHistory(docOf(doc.overlays)));
-    }
+    if (!doc) return;
+    let vivo = true;
+    void (async () => {
+      const salvate = (doc.clips ?? []) as unknown as ClipSalvabile[];
+      const perse: string[] = [];
+      for (const s of salvate) {
+        // ⚠️ Un asset che non si ritrova NON fa sparire la clip. I metadati —
+        // taglio, filtro, transizione, ritaglio, keyframe — sono lavoro di chi
+        // ha montato, e buttarli via perche' mancano dei byte sarebbe la
+        // perdita piu' cara di tutte. La clip resta, marcata `mancante`, e la
+        // pagina lo dice a voce alta.
+        const blob = await getAsset(s.assetId).catch(() => null);
+        if (!blob || !blob.size) {
+          perse.push(s.name || s.id);
+          continue;
+        }
+        try {
+          const file = new File([blob], s.name || "clip", {
+            type: blob.type || (s.kind === "image" ? "image/png" : "video/mp4"),
+          });
+          mediaVivi.current.set(s.assetId, {
+            file,
+            url: URL.createObjectURL(file),
+            thumb: null,
+          });
+        } catch {
+          // Byte illeggibili: stesso trattamento di quelli assenti.
+          perse.push(s.name || s.id);
+        }
+      }
+      if (!vivo) return;
+      const riaperte = clipDaDocumento(salvate);
+      // Le dimensioni della sorgente non stanno nel documento: si rileggono
+      // dal media, perche' un numero salvato e un file cambiato sotto sarebbero
+      // due verita' diverse.
+      await Promise.all(
+        riaperte.map(
+          (c) =>
+            new Promise<void>((res) => {
+              if (c.mancante || !c.url) return res();
+              if (c.kind === "image") {
+                const img = new Image();
+                img.onload = () => {
+                  c.sorgW = img.naturalWidth;
+                  c.sorgH = img.naturalHeight;
+                  c.thumb = c.url;
+                  res();
+                };
+                img.onerror = () => res();
+                img.src = c.url;
+              } else {
+                const v = document.createElement("video");
+                v.preload = "metadata";
+                v.onloadedmetadata = () => {
+                  c.sorgW = v.videoWidth;
+                  c.sorgH = v.videoHeight;
+                  res();
+                };
+                v.onerror = () => res();
+                v.src = c.url;
+                window.setTimeout(res, 4000);
+              }
+            }),
+        ),
+      );
+      if (!vivo) return;
+      const ov = doc.overlays ?? [];
+      setOverlays(ov);
+      overlaysRef.current = ov;
+      setClips(riaperte);
+      clipsRef.current = riaperte;
+      setClipPerse(perse);
+      setHistory(initHistory(docOf(ov, riaperte)));
+      // La pulizia degli asset orfani si fa SOLO qui, all'apertura: farla a
+      // ogni salvataggio cancellerebbe i byte di una clip appena tolta, e
+      // «Annulla» la riporterebbe indietro senza filmato.
+      void pruneAssets(docOf(ov, riaperte));
+    })();
+    return () => {
+      vivo = false;
+    };
     // Il disegno avviene dopo: al montaggio il canvas c'e' ma i media no.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── CONDIVIDI (28/7) ──
@@ -981,7 +1308,9 @@ export default function VideoStudioPage() {
       deltaSec: c.kind === "video" ? deltaSec * normalizzaVelocita(c.speed) : deltaSec,
       fps: 30,
     });
-    updateClip(id, { start: r.start, end: r.end, imgDur: r.imgDur });
+    // Un trascinamento del bordo e' UN gesto: senza la chiave servirebbero
+    // quaranta «Annulla» per disfare un taglio solo.
+    updateClip(id, { start: r.start, end: r.end, imgDur: r.imgDur }, `clip:${id}:taglio-${lato}`);
   };
 
   /** Riordino per trascinamento: la clip va nella posizione indicata. */
@@ -1010,6 +1339,9 @@ export default function VideoStudioPage() {
     const ov = r.project.overlays ?? [];
     setOverlays(ov);
     overlaysRef.current = ov;
+    const cl = clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]);
+    setClips(cl);
+    clipsRef.current = cl;
     if (!ov.some((o) => o.id === selTextRef.current)) {
       setSelTextId(null);
       selTextRef.current = null;
@@ -1025,18 +1357,114 @@ export default function VideoStudioPage() {
     const ov = r.project.overlays ?? [];
     setOverlays(ov);
     overlaysRef.current = ov;
+    const cl = clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]);
+    setClips(cl);
+    clipsRef.current = cl;
     drawFrame(curRef.current);
   };
 
-  const updateClip = (id: string, patch: Partial<Clip>) => {
-    setClips((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
+  // ── I QUATTRO LATI DEL RETTANGOLO ───────────────────────────────────────────
+  // Quattro maniglie sui lati, non otto agli angoli: due gesti (sposta un
+  // bordo, sposta il rettangolo) coprono tutto, e su un telefono otto bersagli
+  // da 44 px su un fotogramma non ci stanno.
+  const LATI = [
+    { id: "sx", asseX: true },
+    { id: "dx", asseX: true },
+    { id: "su", asseX: false },
+    { id: "giu", asseX: false },
+  ];
+
+  /** L'inquadratura della clip selezionata, all'istante in cui sta la testina. */
+  const inqSel = (): Inquadratura =>
+    sel ? inqDi(sel, localeSel()) : INQUADRATURA_PIENA;
+
+  /** Il tempo LOCALE della clip selezionata, che e' quello dei keyframe. */
+  const localeSel = (): number => {
+    if (!sel) return 0;
+    const i = clips.findIndex((c) => c.id === sel.id);
+    if (i < 0) return 0;
+    const voce = montaggio(tempiClip(clips))[i];
+    return Math.max(0, Math.min(clipDur(sel), curTime - (voce?.start ?? 0)));
+  };
+
+  /**
+   * Sposta un lato del rettangolo.
+   *
+   * ⚠️ Scrive sul KEYFRAME quando ce ne sono: altrimenti si muoverebbe il
+   * ritaglio fermo mentre l'anteprima mostra quello animato, e i due
+   * divergerebbero sotto le mani.
+   */
+  const muoviLato = (lato: string, fx: number, fy: number, coalesce = true) => {
+    if (!sel) return;
+    const i = normalizzaInquadratura(inqSel());
+    const prossima = { ...i };
+    if (lato === "sx") {
+      const nx = Math.min(Math.max(0, fx), i.x + i.w - 0.05);
+      prossima.w = i.x + i.w - nx;
+      prossima.x = nx;
+    } else if (lato === "dx") {
+      prossima.w = Math.max(0.05, Math.min(1 - i.x, fx - i.x));
+    } else if (lato === "su") {
+      const ny = Math.min(Math.max(0, fy), i.y + i.h - 0.05);
+      prossima.h = i.y + i.h - ny;
+      prossima.y = ny;
+    } else if (lato === "giu") {
+      prossima.h = Math.max(0.05, Math.min(1 - i.y, fy - i.y));
+    }
+    scriviInquadratura(normalizzaInquadratura(prossima), coalesce ? `clip:${sel.id}:inq-${lato}` : undefined);
+  };
+
+  /** Dove finisce il valore: sul keyframe all'istante corrente, o sul fermo. */
+  const scriviInquadratura = (valore: Inquadratura, coalesceKey?: string) => {
+    if (!sel) return;
+    if (sel.keyframes?.length) {
+      // ⚠️ Tutto passa da spostaKeyframe, che BLOCCA la misura. Comporre
+      // l'elenco qui vorrebbe dire poter scrivere una larghezza diversa, cioe'
+      // autorizzare un movimento che l'esportazione non sa consegnare.
+      updateClip(
+        sel.id,
+        { keyframes: spostaKeyframe(sel.keyframes, localeSel(), valore) },
+        coalesceKey,
+      );
+      return;
+    }
+    updateClip(sel.id, { inquadratura: valore }, coalesceKey);
+  };
+
+  /** Accende i keyframe posando il primo dov'e' la testina. */
+  const accendiKeyframe = () => {
+    if (!sel) return;
+    updateClip(sel.id, {
+      keyframes: [{ t: localeSel(), v: normalizzaInquadratura(inqSel()), easing: "lineare" }],
+    });
+    setModoInq(true);
+  };
+
+  const aggiungiKeyframe = () => {
+    if (!sel?.keyframes?.length) return;
+    updateClip(sel.id, {
+      keyframes: spostaKeyframe(sel.keyframes, localeSel(), normalizzaInquadratura(inqSel())),
+    });
+  };
+
+  const togliKeyframe = (istante: number) => {
+    if (!sel?.keyframes?.length) return;
+    const rimasti = sel.keyframes.filter((k) => Math.abs(k.t - istante) >= 1e-3);
+    updateClip(sel.id, { keyframes: rimasti.length ? rimasti : undefined });
+  };
+
+  const updateClip = (id: string, patch: Partial<Clip>, coalesceKey?: string) => {
+    commitClip(
+      clipsRef.current.map((c) => (c.id === id ? { ...c, ...patch } : c)),
+      coalesceKey,
+    );
   };
   // applica un filtro colore a TUTTE le clip (comodità stile CapCut)
   const applyFilterToAll = (filterId: string) => {
-    setClips((prev) => prev.map((c) => ({ ...c, filter: filterId })));
+    commitClip(clipsRef.current.map((c) => ({ ...c, filter: filterId })));
   };
   const removeClip = (id: string) => {
-    setClips((prev) => prev.filter((c) => c.id !== id));
+    commitClip(clipsRef.current.filter((c) => c.id !== id));
     mediaRef.current.delete(id);
     if (selId === id) setSelId(null);
     seek(0);
@@ -1063,25 +1491,25 @@ export default function VideoStudioPage() {
     if (musicRef.current) musicRef.current.volume = v;
   };
   const duplicateClip = (id: string) => {
-    setClips((prev) => {
-      const i = prev.findIndex((c) => c.id === id);
-      if (i === -1) return prev;
-      const copy: Clip = { ...prev[i], id: uid() };
-      const next = [...prev];
-      next.splice(i + 1, 0, copy);
-      return next;
-    });
+    const prev = clipsRef.current;
+    const i = prev.findIndex((c) => c.id === id);
+    if (i === -1) return;
+    // La copia condivide l'`assetId`: i byte sono gli stessi, e duplicarli in
+    // IndexedDB raddoppierebbe lo spazio per niente.
+    const copy: Clip = { ...prev[i], id: uid() };
+    const next = [...prev];
+    next.splice(i + 1, 0, copy);
+    commitClip(next);
   };
   const moveClip = (id: string, dir: -1 | 1) => {
-    setClips((prev) => {
-      const i = prev.findIndex((c) => c.id === id);
-      const j = i + dir;
-      if (i === -1 || j < 0 || j >= prev.length) return prev;
-      const next = [...prev];
-      const [m] = next.splice(i, 1);
-      next.splice(j, 0, m);
-      return next;
-    });
+    const prev = clipsRef.current;
+    const i = prev.findIndex((c) => c.id === id);
+    const j = i + dir;
+    if (i === -1 || j < 0 || j >= prev.length) return;
+    const next = [...prev];
+    const [m] = next.splice(i, 1);
+    next.splice(j, 0, m);
+    commitClip(next);
   };
 
   // ── SPLIT AL PLAYHEAD (stile CapCut): divide la clip corrente in due ──
@@ -1154,6 +1582,20 @@ export default function VideoStudioPage() {
   // ── EXPORT MP4 UNICO (concat con ricodifica uniforme) ──
   const exportMovie = async () => {
     if (!clips.length || busy) return;
+    // ⚠️ Una clip riaperta senza i suoi byte non ha niente da codificare.
+    // Fermarsi PRIMA e dirlo e' l'unica strada onesta: partire e morire a meta'
+    // lascerebbe l'utente con un errore che parla di ffmpeg e non del file che
+    // manca, e consegnare il montaggio saltandola sarebbe peggio ancora.
+    const senzaByte = clips.filter((c) => c.mancante || !c.file).map((c) => c.file?.name || c.id);
+    if (bloccaEsportazione(senzaByte)) {
+      const [a] = avvisiEsportazione({
+        transizioniFallite: false,
+        ritagliPersi: [],
+        clipSenzaFile: senzaByte,
+      });
+      setError(`${t(a.chiave as TranslationKey)} ${a.clip.join(", ")}`);
+      return;
+    }
     stop();
     setBusy(t("video.exporting"));
     setProgress(0);
@@ -1165,46 +1607,25 @@ export default function VideoStudioPage() {
       const { fetchFile } = await import("@ffmpeg/util");
       const W = res.w;
       const H = res.h;
-      const vfBase = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black`;
-      const vfTail = `fps=30,format=yuv420p`;
-      // La velocita' entra nella riga di ffmpeg subito dopo la rotazione e
-      // PRIMA della dissolvenza: `fade` conta gli istanti sui tempi in USCITA,
-      // e su una clip a 2× una dissolvenza calcolata prima di `setpts`
-      // durerebbe il doppio di quella che si vede nell'anteprima.
-      const sptsFor = (c: Clip) => (c.kind === "video" ? filtroSetpts(c.speed) : null);
+      // ⚠️ LA CATENA `-vf` NON SI COSTRUISCE PIU' QUI (15/8, voce 6).
+      // Viveva in questa chiusura, dentro un componente da 2.490 righe: non
+      // importabile, quindi non provata. Adesso sta in
+      // `features/video/catena-filtri.ts`, dove `tests/video-catena-filtri.test.ts`
+      // la fissa BYTE PER BYTE — ordine della rotazione, `setpts`, filtro
+      // colore, dissolvenza e ripiego compresi. Il ritaglio entra la' dentro, e
+      // un progetto che non lo usa esporta la riga identica a prima.
       const afFor = (c: Clip) => (c.kind === "video" ? espressioneAtempo(c.speed) : null);
-      const vfFor = (c: Clip) => {
-        const parts: string[] = [];
-        const rp = rotFF(c.rotate);
-        if (rp) parts.push(rp); // ruota PRIMA di scalare così la cornice combacia
-        const sp = sptsFor(c);
-        if (sp) parts.push(sp);
-        parts.push(vfBase);
-        const fx = FILTERS.find((f) => f.id === c.filter)?.ff;
-        if (fx) parts.push(fx);
-        if (c.fade) {
-          const d = clipDur(c);
-          const fd = Math.min(FADE_DUR, d / 2);
-          parts.push(`fade=t=in:st=0:d=${fd.toFixed(2)}`);
-          parts.push(`fade=t=out:st=${Math.max(0, d - fd).toFixed(2)}:d=${fd.toFixed(2)}`);
-        }
-        parts.push(vfTail);
-        return parts.join(",");
-      };
-      // versione "sicura" (solo rotazione + scala): fallback se un filtro fallisce
-      const vfPlainFor = (c: Clip) => {
-        const parts: string[] = [];
-        const rp = rotFF(c.rotate);
-        if (rp) parts.push(rp);
-        // La velocita' resta anche qui. Toglierla renderebbe il segmento lungo
-        // quanto il taglio intero mentre il montaggio lo conta accorciato: da
-        // li' in poi ogni clip successiva scivolerebbe, e il ripiego passerebbe
-        // per un successo.
-        const sp = sptsFor(c);
-        if (sp) parts.push(sp);
-        parts.push(vfBase, vfTail);
-        return parts.join(",");
-      };
+      const espressioneFiltro = (id: string) => FILTERS.find((f) => f.id === id)?.ff || null;
+      const vfFor = (c: Clip) => catenaVideo(filtrabile(c), { w: W, h: H }, espressioneFiltro);
+      const vfPlainFor = (c: Clip) => catenaVideoSemplice(filtrabile(c), { w: W, h: H });
+      // Cio' che non si e' potuto mettere nel file. Si dice, non si tace: un
+      // ritaglio perso in silenzio e' il difetto che questa voce sta chiudendo.
+      const ritagliPersi: string[] = [];
+      let transizioniFallite = false;
+      for (const c of clips) {
+        if (ritaglioDi(filtrabile(c)).esito === "animazione-non-esprimibile")
+          ritagliPersi.push(c.file?.name ?? c.id);
+      }
       const names: string[] = [];
       // ⚠️ DOVE CADE OGNI CLIP LO DECIDE IL MONTAGGIO, non un accumulatore.
       // Prima qui c'era `offset += dur`: con le transizioni accese ogni clip
@@ -1268,7 +1689,12 @@ export default function VideoStudioPage() {
 
         // prima col filtro scelto; se fallisce (filtro non supportato) → senza
         let ok = await encode(vfFor(c));
-        if (!ok && (c.filter !== "none" || c.fade)) ok = await encode(vfPlainFor(c));
+        if (!ok && (c.filter !== "none" || c.fade || ritaglioDi(filtrabile(c)).filtro)) {
+          ok = await encode(vfPlainFor(c));
+          // Il ripiego lascia cadere filtri e ritaglio: se c'era un'inquadratura,
+          // il file consegnato non e' quello dell'anteprima e va detto.
+          if (ok && ritaglioDi(filtrabile(c)).filtro) ritagliPersi.push(c.file?.name ?? c.id);
+        }
         if (!ok) {
           throw new Error(`clip ${i + 1}: conversione fallita`);
         }
@@ -1370,8 +1796,23 @@ export default function VideoStudioPage() {
         // l'anteprima mostrava le dissolvenze è il difetto che questo progetto
         // chiama «l'anteprima promette una cosa e il file ne consegna
         // un'altra»: senza avviso, chi esporta lo scopre guardando il file.
-        if (!unito) setNota(t("video.transJoinFailed"));
+        transizioniFallite = !unito;
       }
+      // ⚠️ QUALE FRASE ESCE LO DECIDE avvisi.ts, non questa pagina. Prima un
+      // ritaglio caduto mostrava la frase delle TRANSIZIONI: non generica,
+      // FALSA — chi perdeva l'inquadratura andava a cercare il guasto dalla
+      // parte sbagliata. E se capitavano insieme, la stessa frase usciva due
+      // volte attaccata a se stessa.
+      const avvisi = avvisiEsportazione({ transizioniFallite, ritagliPersi, clipSenzaFile: [] });
+      if (avvisi.length)
+        setNota(
+          avvisi
+            .map(
+              (a) =>
+                `${t(a.chiave as TranslationKey)}${a.clip.length ? ` ${a.clip.join(", ")}` : ""}`,
+            )
+            .join(" · "),
+        );
       if (!unito) {
         await ff.deleteFile("movie.mp4").catch(() => {});
         const listTxt = names.map((n) => `file '${n}'`).join("\n");
@@ -1755,6 +2196,7 @@ export default function VideoStudioPage() {
             <div
               className="relative w-full overflow-hidden rounded-2xl bg-black shadow-lg"
               style={{ aspectRatio: canvasAspect, maxHeight: 480 }}
+              ref={contenitoreRef}
             >
               <canvas
                 ref={canvasRef}
@@ -1770,6 +2212,86 @@ export default function VideoStudioPage() {
                 className="h-full w-full touch-none object-contain"
                 style={{ cursor: overlays.length ? "grab" : "default" }}
               />
+              {modoInq && sel && (() => {
+                // Il rettangolo si posiziona sul FOTOGRAMMA, non sul canvas: fra
+                // i due ci sono le bande nere, e ancorarlo al canvas metterebbe
+                // le maniglie sul nero invece che sull'immagine.
+                const q = riquadroSel();
+                if (!q || !q.w || !q.h) return null;
+                const i = inqSel();
+                const pct = (v: number) => `${v * 100}%`;
+                const sx = (q.x + i.x * q.w) / res.w;
+                const sy = (q.y + i.y * q.h) / res.h;
+                const sw = (i.w * q.w) / res.w;
+                const sh = (i.h * q.h) / res.h;
+                const posizione = {
+                  sx: [sx, sy + sh / 2],
+                  dx: [sx + sw, sy + sh / 2],
+                  su: [sx + sw / 2, sy],
+                  giu: [sx + sw / 2, sy + sh],
+                } as Record<string, number[]>;
+                return (
+                  <div className="pointer-events-none absolute inset-0">
+                    <div
+                      data-testid="inquadratura-rettangolo"
+                      data-inq={`${i.x.toFixed(4)},${i.y.toFixed(4)},${i.w.toFixed(4)},${i.h.toFixed(4)}`}
+                      className="absolute border-2 border-white/90 shadow-[0_0_0_9999px_rgba(15,23,42,0.5)]"
+                      style={{ left: pct(sx), top: pct(sy), width: pct(sw), height: pct(sh) }}
+                    />
+                    {LATI.map((l) => (
+                      <button
+                        key={l.id}
+                        type="button"
+                        data-testid={`inquadratura-maniglia-${l.id}`}
+                        aria-label={t("video.inquadraturaManiglia")}
+                        // `size-11` sono 44 px: la misura sotto la quale un
+                        // bersaglio non si prende col dito.
+                        className="pointer-events-auto absolute size-11 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full border-2 border-white bg-primary/80 outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-primary"
+                        style={{ left: pct(posizione[l.id][0]), top: pct(posizione[l.id][1]) }}
+                        onPointerDown={(e) => {
+                          e.preventDefault();
+                          e.currentTarget.setPointerCapture(e.pointerId);
+                          latoRef.current = l.id;
+                        }}
+                        onPointerMove={(e) => {
+                          if (latoRef.current !== l.id) return;
+                          const box = contenitoreRef.current?.getBoundingClientRect();
+                          const r = riquadroSel();
+                          if (!box || !r || !r.w || !r.h) return;
+                          // Dal pixel sullo schermo alla frazione del fotogramma:
+                          // passando per il riquadro, non per il canvas.
+                          const cx = ((e.clientX - box.left) / box.width) * res.w;
+                          const cy = ((e.clientY - box.top) / box.height) * res.h;
+                          muoviLato(l.id, (cx - r.x) / r.w, (cy - r.y) / r.h);
+                        }}
+                        onPointerUp={(e) => {
+                          e.currentTarget.releasePointerCapture(e.pointerId);
+                          latoRef.current = null;
+                        }}
+                        onKeyDown={(e) => {
+                          // La tastiera fa le stesse cose del mouse: una maniglia
+                          // che si muove solo trascinando esclude chi non lo usa.
+                          const passo = e.shiftKey ? 0.05 : 0.01;
+                          const i2 = inqSel();
+                          const mappa: Record<string, number> = {
+                            ArrowLeft: -passo,
+                            ArrowRight: passo,
+                            ArrowUp: -passo,
+                            ArrowDown: passo,
+                          };
+                          const d = mappa[e.key];
+                          if (d === undefined) return;
+                          e.preventDefault();
+                          const orizzontale = e.key === "ArrowLeft" || e.key === "ArrowRight";
+                          if (l.asseX !== orizzontale) return;
+                          const base = l.id === "sx" ? i2.x : l.id === "dx" ? i2.x + i2.w : l.id === "su" ? i2.y : i2.y + i2.h;
+                          muoviLato(l.id, l.asseX ? base + d : 0, l.asseX ? 0 : base + d, false);
+                        }}
+                      />
+                    ))}
+                  </div>
+                );
+              })()}
               {!clips.length && !overlays.length && (
                 // `pointer-events-none`: questo strato copre il canvas, e senza
                 // lasciava passare i clic soltanto dove non c'era. Un testo
@@ -1943,7 +2465,84 @@ export default function VideoStudioPage() {
               onReorderClip={riordinaClip}
               addLabel={t("video.addMedia")}
             />
+            {/* ── LA TRACCIA DEI KEYFRAME (15/8, voce 6) ──
+                Sta QUI, sotto la timeline, perche' qui vive il tempo: metterla
+                nel pannello avrebbe chiesto di leggere un istante in un posto e
+                vederlo in un altro. Compare solo quando i keyframe esistono. */}
+            {sel?.keyframes?.length ? (
+              <div
+                data-testid="keyframe-traccia"
+                className="mt-2 rounded-xl border bg-white p-2"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-[13px] font-medium text-slate-600">
+                    {t("video.keyframe")}
+                  </span>
+                  <button
+                    type="button"
+                    data-testid="keyframe-aggiungi"
+                    onClick={aggiungiKeyframe}
+                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[12px] font-medium text-slate-600 transition hover:border-primary/50"
+                  >
+                    <Plus className="size-3.5" />
+                    {t("video.keyframeAggiungi")}
+                  </button>
+                  <label className="ml-auto flex items-center gap-1 text-[12px] text-slate-500">
+                    {t("video.keyframeCurva")}
+                    <select
+                      data-testid="keyframe-curva"
+                      className="rounded-md border px-1.5 py-1 text-[12px]"
+                      value={
+                        sel.keyframes.find((k) => Math.abs(k.t - localeSel()) < 1e-3)?.easing ??
+                        "lineare"
+                      }
+                      onChange={(e) => {
+                        const scelta = e.target.value as Easing;
+                        const t0 = localeSel();
+                        updateClip(sel.id, {
+                          keyframes: (sel.keyframes ?? []).map((k) =>
+                            Math.abs(k.t - t0) < 1e-3 ? { ...k, easing: scelta } : k,
+                          ),
+                        });
+                      }}
+                    >
+                      {EASING.map((e2) => (
+                        <option key={e2} value={e2}>
+                          {t(`video.curva.${e2}` as TranslationKey)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <div className="relative mt-1.5 h-11 rounded-lg bg-slate-100">
+                  {sel.keyframes.map((k) => (
+                    <button
+                      key={k.t}
+                      type="button"
+                      data-testid={`keyframe-punto-${k.t.toFixed(2)}`}
+                      aria-label={`${t("video.keyframe")} ${k.t.toFixed(2)}s · ${t("video.keyframeTogli")}`}
+                      onClick={() => togliKeyframe(k.t)}
+                      className="absolute top-1/2 size-11 -translate-x-1/2 -translate-y-1/2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      style={{
+                        left: `${Math.min(100, (k.t / Math.max(0.001, clipDur(sel))) * 100)}%`,
+                      }}
+                    >
+                      <span className="mx-auto block size-3 rotate-45 bg-primary" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
+
+          {clipPerse.length > 0 && (
+            <div
+              role="alert"
+              className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-[13px] leading-5 text-amber-900"
+            >
+              {t("video.clipSenzaFile")} {clipPerse.join(", ")}
+            </div>
+          )}
 
           {/* ── pannello clip selezionata + export ── */}
           <div className="min-w-0 space-y-4">
@@ -2303,6 +2902,56 @@ export default function VideoStudioPage() {
                       </>
                     )}
                   </div>
+                )}
+
+                {/* ── INQUADRATURA E KEYFRAME (15/8, voce 6) ── */}
+                {/* Un solo ingresso: il lavoro avviene sul fotogramma, dove si
+                    guarda. Il rombo dei keyframe compare accanto, e la traccia
+                    del tempo solo dopo che qualcuno l'ha chiesta. */}
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-testid="clip-inquadratura"
+                    aria-pressed={modoInq}
+                    onClick={() => setModoInq((v) => !v)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
+                      modoInq
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "text-slate-600 hover:border-primary/50",
+                    )}
+                  >
+                    <Crop className="size-4" />
+                    {modoInq ? t("video.inquadraturaFatto") : t("video.inquadratura")}
+                  </button>
+                  {!sel.keyframes?.length && (
+                    <button
+                      type="button"
+                      data-testid="keyframe-attiva"
+                      onClick={accendiKeyframe}
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
+                    >
+                      <Diamond className="size-4" />
+                      {t("video.keyframe")}
+                    </button>
+                  )}
+                  {(sel.inquadratura || sel.keyframes?.length) && (
+                    <button
+                      type="button"
+                      data-testid="clip-inquadratura-intera"
+                      onClick={() =>
+                        updateClip(sel.id, { inquadratura: undefined, keyframes: undefined })
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
+                    >
+                      {t("video.inquadraturaIntera")}
+                    </button>
+                  )}
+                </div>
+                {modoInq && (
+                  <p className="mt-1.5 text-[13px] leading-5 text-slate-500">
+                    {t("video.inquadraturaAiuto")}
+                  </p>
                 )}
 
                 {/* ── ROTAZIONE 90° ── */}
