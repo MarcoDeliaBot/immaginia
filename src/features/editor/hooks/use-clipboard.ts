@@ -3,7 +3,7 @@ import { fabric } from "fabric";
 import { inDemo } from "@/features/editor/utils/demo-blocco";
 import { useCallback, useRef } from "react";
 
-import { JSON_KEYS } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 
 interface UseClipboardProps {
   canvas: fabric.Canvas | null;

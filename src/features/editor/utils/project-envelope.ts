@@ -1,7 +1,7 @@
 import type { fabric } from "fabric";
 import type { MutableRefObject } from "react";
 
-import { JSON_KEYS } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import {
   bustaProgetto,
   ensureWorkspace,

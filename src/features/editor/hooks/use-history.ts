@@ -1,7 +1,7 @@
 import { fabric } from "fabric";
 import { useCallback, useRef, useState } from "react";
 
-import { JSON_KEYS } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 

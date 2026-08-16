@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { fonts } from "../src/features/editor/types";
+import { fonts } from "../src/features/editor/catalogs/fonts";
 import {
   FONT_PAIRINGS,
   fontPairingById,
@@ -32,13 +32,14 @@ test("il pannello rende le coppie visibili e le inserisce con testo localizzato"
 });
 
 test("titolo e corpo restano oggetti indipendenti e serializzabili", () => {
-  const editor = readFileSync("src/features/editor/hooks/use-editor.ts", "utf8");
+  const editor = readFileSync("src/features/editor/utils/creative-library-tools.ts", "utf8");
   const tipi = readFileSync("src/features/editor/types.ts", "utf8");
+  const chiavi = readFileSync("src/features/editor/serialization-keys.ts", "utf8");
   assert.match(editor, /name: "font-pairing-title"/);
   assert.match(editor, /name: "font-pairing-body"/);
   assert.match(editor, /new fabric\.ActiveSelection\(\[title, body\]/);
-  assert.match(tipi, /"fontPairingId"/);
-  assert.match(tipi, /"fontPairingRole"/);
+  assert.match(chiavi, /"fontPairingId"/);
+  assert.match(chiavi, /"fontPairingRole"/);
   assert.match(tipi, /addTextPairing:/);
 });
 
@@ -176,7 +177,7 @@ test("la larghezza della coppia non esce mai dal foglio", () => {
 // sostituto.
 // ─────────────────────────────────────────────────────────────────────────────
 test("la coppia carica le facce esatte prima che Fabric misuri", () => {
-  const editor = readFileSync("src/features/editor/hooks/use-editor.ts", "utf8");
+  const editor = readFileSync("src/features/editor/utils/creative-library-tools.ts", "utf8");
   const blocco = editor.slice(
     editor.indexOf("addTextPairing:"),
     editor.indexOf("addTextPairing:") + 3_000,

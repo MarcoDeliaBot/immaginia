@@ -41,14 +41,15 @@ Object.defineProperty(CanvasElement.prototype, "getContext", {
   configurable: true,
 });
 
-let buildChart: typeof import("../src/features/editor/utils/charts").buildChart;
+let buildChart: typeof import("../src/features/editor/utils/chart-render").buildChart;
 let CHART_PALETTE: typeof import("../src/features/editor/utils/charts").CHART_PALETTE;
 let parseChartData: typeof import("../src/features/editor/utils/charts").parseChartData;
 
 before(async () => {
-  ({ buildChart, CHART_PALETTE, parseChartData } = await import(
+  ({ CHART_PALETTE, parseChartData } = await import(
     "../src/features/editor/utils/charts"
   ));
+  ({ buildChart } = await import("../src/features/editor/utils/chart-render"));
 });
 
 const multiSerie = {
@@ -246,8 +247,11 @@ describe("grafici dati completi #139", () => {
       "scatter",
       "radar",
     ];
+    // I nove costruttori e i metadati (chartType/chartData) sono usciti da
+    // charts.ts in chart-render.ts con lo split del disegno (#62): la stessa
+    // prova, sullo stesso wiring, letta dove il wiring ora vive.
     const sorgente = readFileSync(
-      new URL("../src/features/editor/utils/charts.ts", import.meta.url),
+      new URL("../src/features/editor/utils/chart-render.ts", import.meta.url),
       "utf8",
     );
     for (const tipo of tipi) {
@@ -258,7 +262,7 @@ describe("grafici dati completi #139", () => {
     assert.match(sorgente, /chartType = type/);
     assert.match(sorgente, /chartData = data/);
     const tipiEditor = readFileSync(
-      new URL("../src/features/editor/types.ts", import.meta.url),
+      new URL("../src/features/editor/serialization-keys.ts", import.meta.url),
       "utf8",
     );
     assert.match(tipiEditor, /"chartType"/);

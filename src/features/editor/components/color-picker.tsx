@@ -1,11 +1,19 @@
-import { useEffect, useState } from "react";
-import { ChromePicker, CirclePicker } from "react-color";
-import { Pipette } from "lucide-react";
+import { Suspense, lazy, useEffect, useState } from "react";
+import { Loader, Pipette } from "lucide-react";
 
-import { colors } from "@/features/editor/types";
-import { rgbaObjectToString } from "@/features/editor/utils";
+import { colors } from "@/features/editor/catalogs/colors";
 import { useBrandColors } from "@/features/brand/api/use-brand-colors";
 import { useI18n } from "@/lib/i18n";
+
+// I controlli pesanti (ChromePicker/CirclePicker, react-color + material-colors)
+// vivono in una foglia caricata con import() genuino: cosi finiscono in un chunk
+// async con chiave propria nel loadable-manifest, FUORI dal peso di apertura
+// dell editor. Vedi color-picker-controls.tsx per il perche in dettaglio.
+const ColorPickerControls = lazy(() =>
+  import("@/features/editor/components/color-picker-controls").then((m) => ({
+    default: m.ColorPickerControls,
+  })),
+);
 
 interface ColorPickerProps {
   value: string;
@@ -126,22 +134,25 @@ export const ColorPicker = ({
           </div>
         </div>
       )}
-      <ChromePicker
-        color={value}
-        onChange={(color) => {
-          const formattedValue = rgbaObjectToString(color.rgb);
-          onChange(formattedValue);
-        }}
-        className="border rounded-lg"
-      />
-      <CirclePicker
-        color={value}
-        colors={colors}
-        onChangeComplete={(color) => {
-          const formattedValue = rgbaObjectToString(color.rgb);
-          onChange(formattedValue);
-        }}
-      />
+      {/* I due controlli pesanti arrivano differiti. Il guscio di attesa e
+          annunciabile (role="status") e dice la verita con common.loading:
+          niente pannello muto mentre il chunk async carica. */}
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            aria-live="polite"
+            className="grid min-h-[220px] place-items-center rounded-lg border"
+          >
+            <span className="flex items-center gap-2 text-[13px] text-slate-500">
+              <Loader className="size-4 animate-spin" aria-hidden />
+              {t("common.loading")}
+            </span>
+          </div>
+        }
+      >
+        <ColorPickerControls value={value} onChange={onChange} colors={colors} />
+      </Suspense>
     </div>
   );
 };

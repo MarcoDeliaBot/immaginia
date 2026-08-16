@@ -1308,12 +1308,17 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
       preserveObjectStacking: true,
     });
 
-    init({
+    // `init` ora installa il testo-nella-forma in modo differito e restituisce
+    // il suo smontaggio: si chiama PRIMA di `canvas.dispose()` così i gestori
+    // (e la transazione del canvas) si staccano sul canvas ancora vivo, e
+    // l'installazione si annulla se il modulo arriva dopo lo smontaggio.
+    const smontaShapeText = init({
       initialCanvas: canvas,
       initialContainer: containerRef.current!,
     });
 
     return () => {
+      smontaShapeText?.();
       canvas.dispose();
     };
   }, [init]);

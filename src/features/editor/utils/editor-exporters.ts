@@ -5,7 +5,7 @@
 import { fabric } from "fabric";
 import type { MutableRefObject } from "react";
 
-import { JSON_KEYS } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { downloadFile, sanitizeFilename } from "@/features/editor/utils";
 import { isGuide } from "@/features/editor/utils/grid-guides";
 import type { PageState } from "@/features/editor/utils/pages";

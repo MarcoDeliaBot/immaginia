@@ -1,7 +1,7 @@
 import { fabric } from "fabric";
 import { t } from "@/lib/i18n";
 
-import { JSON_KEYS } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 export interface PageState {

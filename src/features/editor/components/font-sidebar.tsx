@@ -6,8 +6,8 @@ import { Search, Star } from "lucide-react";
 import {
   ActiveTool,
   Editor,
-  fonts,
 } from "@/features/editor/types";
+import { fonts } from "@/features/editor/catalogs/fonts";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 

@@ -13,12 +13,11 @@ import {
   FONT_FAMILY,
   FONT_WEIGHT,
   FONT_SIZE,
-  JSON_KEYS,
   ImageAdjust,
   DEFAULT_ADJUST,
   WatermarkConfig,
-  SvgAnimationOptions,
 } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
   downloadFile,
@@ -43,10 +42,6 @@ import {
   togliSfondoPagina,
   trovaSfondoPagina,
 } from "@/features/editor/utils/page-background";
-// I grafici (charts.ts, ~270 righe) servono solo all'azione "aggiungi grafico":
-// import dinamico, così escono dal bundle iniziale dell'editor. I tipi restano
-// import-only (costo zero a runtime). Marco 23/7.
-import type { ChartData, ChartLabels, ChartType } from "@/features/editor/utils/charts";
 import {
   PageState,
   MAX_PAGES,
@@ -59,14 +54,10 @@ import {
 } from "@/features/editor/utils/pages";
 import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
 import { roundedPolygonPath, straightPathPoints } from "@/features/editor/utils/round-corners";
-import { initShapeText } from "@/features/editor/utils/shape-text";
+import { installShapeTextWhenReady } from "@/features/editor/utils/shape-text";
 import { FxType } from "@/features/editor/utils/fx-core";
 import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
-import {
-  fontPairingById,
-  larghezzaCoppia,
-} from "@/features/editor/utils/font-pairings";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import type { MagicLayersResult } from "@/lib/magic-layers";
@@ -76,6 +67,7 @@ import {
   senzaTracciatiDelTesto,
 } from "@/features/editor/utils/text-effects";
 import { createTextTools } from "@/features/editor/utils/editor-text-tools";
+import { createCreativeLibraryLazy } from "@/features/editor/utils/creative-library-lazy";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
@@ -90,7 +82,6 @@ import {
   executeEditorCommands,
 } from "@/features/editor/utils/editor-commands";
 import {
-  ensureAddedObjectId,
   ensureCanvasObjectIds,
 } from "@/features/editor/utils/object-id";
 import {
@@ -982,16 +973,8 @@ const buildEditor = ({
     // forme (voce 62) hanno sfondato il tetto di righe di questo file, e un
     // tetto non si alza — si paga il posto. Vedi `editor-text-tools.ts`.
     ...createTextTools({ canvas, save, selectedObjects, isTextType, isLocked }),
-    // ── Grafici (#62): gruppo di forme vere, separabile e colorabile ──
-    addChart: async (type: ChartType, data: ChartData, labels?: ChartLabels) => {
-      const { buildChart } = await import("@/features/editor/utils/charts");
-      const group = buildChart(type, data, labels);
-      if (!group) return;
-      const ws = getWorkspace();
-      const target = Math.min(ws?.width ?? 800, ws?.height ?? 800) * 0.7;
-      group.scaleToWidth(target);
-      addToCanvas(group);
-    },
+    // ── Libreria creativa (#138): grafici, icone SVG, coppie tipografiche.
+    ...createCreativeLibraryLazy({ canvas, getWorkspace, addToCanvas, skipSave, save }),
     // ── Cornici mascheranti (#61) ──
     setImageFrame: (name: FrameName) => {
       canvas.getActiveObjects().forEach((o) => {
@@ -1266,42 +1249,6 @@ const buildEditor = ({
       });
       canvas.requestRenderAll();
       save();
-    },
-    // ── Elementi SVG (#63) ──
-    addSvg: (
-      svg: string,
-      svgOptions?: {
-        width?: number;
-        label?: string;
-        meta?: Record<string, unknown>;
-        animation?: SvgAnimationOptions;
-      },
-    ) => {
-      fabric.loadSVGFromString(svg, (objects, options) => {
-        if (!objects?.length) return;
-        const obj = fabric.util.groupSVGElements(objects, options);
-        obj.scaleToWidth(svgOptions?.width ?? 140);
-        Object.assign(obj, svgOptions?.label ? { label: svgOptions.label } : {}, svgOptions?.meta ?? {});
-
-        // Le icone animate non sono una GIF opaca: restano gruppi SVG
-        // colorabili. Il movimento entra nel documento prima di object:added,
-        // così il primo salvataggio contiene già identità e animazione.
-        if (svgOptions?.animation) {
-          const objectId = ensureAddedObjectId(canvas, obj);
-          const animation = svgOptions.animation;
-          Object.assign(obj, {
-            anim: {
-              objectId,
-              entry: animation.entry ?? "nessuna",
-              exit: animation.exit ?? "nessuna",
-              loop: animation.loop ?? "nessuno",
-              delay: Math.max(0, animation.delay ?? 0),
-              duration: Math.max(0.1, animation.duration ?? 0.6),
-            },
-          });
-        }
-        addToCanvas(obj);
-      });
     },
     // ── Vignetta (#66): overlay a gradiente radiale sul foglio ──
     addVignette: () => {
@@ -1888,104 +1835,6 @@ const buildEditor = ({
       });
       addToCanvas(object);
     },
-    // ── Abbinamenti tipografici (#138) ──────────────────────────────────
-    // Titolo e corpo sono due Textbox indipendenti: una coppia deve essere
-    // una buona partenza, non un gruppo sigillato impossibile da riscrivere.
-    addTextPairing: async (
-      pairingId: string,
-      copy: { heading: string; body: string },
-    ) => {
-      const pairing = fontPairingById(pairingId);
-      if (!pairing || !getWorkspace()) return;
-
-      // ⚠️ SI MISURA DOPO AVER CARICATO, NON PRIMA. Un Textbox decide dove
-      // andare a capo MISURANDO il testo con il contesto 2D, e lo fa
-      // nell'istante in cui nasce. I font di Immaginia sono self-hosted e si
-      // scaricano quando servono: se la coppia nascesse prima che la faccia sia
-      // pronta, Fabric misurerebbe il ripiego di sistema e fisserebbe altezza e
-      // andate a capo su metriche di un altro font — poi la faccia arriva, il
-      // testo cambia forma e il riquadro resta quello sbagliato.
-      // Si chiedono le facce ESATTE, peso compreso: `16px Fraunces` non
-      // promette il 500. E' la stessa cura che `changeFontFamily` fa piu' in
-      // basso in questo file.
-      if (typeof document !== "undefined" && document.fonts?.load) {
-        try {
-          await Promise.all([
-            document.fonts.load(
-              `${pairing.titleWeight} 16px "${pairing.titleFont}"`,
-            ),
-            document.fonts.load(
-              `${pairing.bodyWeight} 16px "${pairing.bodyFont}"`,
-            ),
-          ]);
-        } catch {
-          // Un font che non arriva non deve impedire l'inserimento: si va
-          // avanti col ripiego, che e' meglio di nessun testo.
-        }
-      }
-
-      // Il foglio si rilegge DOPO l'attesa: nel frattempo puo' essere cambiato
-      // (formato, pagina) o l'editor puo' essere stato chiuso.
-      const workspace = getWorkspace();
-      const point = workspace?.getCenterPoint();
-      if (!workspace || !point) return;
-
-      const width = larghezzaCoppia(workspace.width ?? 900);
-      const title = new fabric.Textbox(copy.heading, {
-        ...TEXT_OPTIONS,
-        left: point.x,
-        top: point.y - 82,
-        originX: "center",
-        originY: "center",
-        width,
-        fontFamily: pairing.titleFont,
-        fontWeight: pairing.titleWeight,
-        fontSize: 68,
-        fill: pairing.titleColor,
-        textAlign: pairing.align,
-        name: "font-pairing-title",
-      });
-      const body = new fabric.Textbox(copy.body, {
-        ...TEXT_OPTIONS,
-        left: point.x,
-        top: point.y + 36,
-        originX: "center",
-        originY: "center",
-        width,
-        fontFamily: pairing.bodyFont,
-        fontWeight: pairing.bodyWeight,
-        fontSize: 28,
-        lineHeight: 1.35,
-        fill: pairing.bodyColor,
-        textAlign: pairing.align,
-        name: "font-pairing-body",
-      });
-      Object.assign(title, {
-        fontPairingId: pairing.id,
-        fontPairingRole: "title",
-      });
-      Object.assign(body, {
-        fontPairingId: pairing.id,
-        fontPairingRole: "body",
-      });
-      ensureAddedObjectId(canvas, title);
-      ensureAddedObjectId(canvas, body);
-      // Una coppia e' UN gesto solo. Senza questa parentesi `object:added`
-      // salva una volta per testo: la cronologia registrerebbe prima il solo
-      // titolo e poi la coppia, e un Annulla lascerebbe il titolo sul foglio.
-      const previousSkip = skipSave.current;
-      skipSave.current = true;
-      try {
-        canvas.add(title, body);
-        canvas.setActiveObject(
-          new fabric.ActiveSelection([title, body], { canvas }),
-        );
-        canvas.requestRenderAll();
-      } finally {
-        skipSave.current = previousSkip;
-      }
-      save();
-    },
     // ── QR con cornice grafica (#78, parità LidoJS) ───────────────────────
     ...createQrCompositionTools({ addToCanvas }),
     canvas,
@@ -2352,34 +2201,24 @@ export const useEditor = ({
           initialCanvas.getObjects().find((o) => o.name === "clip"),
       });
 
-      // Testo dentro le forme col doppio click (Marco 19/7)
-      //
-      // ⚠️ La `transazione` è della voce 43: creare la casella di testo VUOTA
-      // non deve essere un passo di cronologia a sé. Senza, «ho scritto dentro
-      // una forma» — un gesto solo, per chi lo fa — diventa due Annulla, e il
-      // primo lascia sul foglio una casella invisibile che si seleziona per
-      // sbaglio. Le parole entrano poi con `object:modified`, che è il passo
-      // vero e che porta con sé la forma, la scritta e il loro legame.
-      initShapeText(initialCanvas, {
-        transazione: (azione) => {
-          const precedente = skipSave.current;
-          skipSave.current = true;
-          try {
-            azione();
-          } finally {
-            skipSave.current = precedente;
-          }
+      // Testo dentro le forme col doppio click (Marco 19/7). Il motore arriva
+      // differito ma il canvas NON diventa interattivo prima che i suoi otto
+      // gestori siano installati: `installShapeTextWhenReady` (shape-text.ts)
+      // aspetta il modulo, installa i gestori con la transazione della voce 43
+      // e SOLO ALLORA — via `onReady` — espone il canvas e semina la cronologia.
+      // Nessuna corsa sul primo gesto (doppio clic o F2); il ritorno è il
+      // cleanup dello smontaggio, eseguito una volta sola.
+      return installShapeTextWhenReady(initialCanvas, {
+        skipSave,
+        onReady: () => {
+          setCanvas(initialCanvas);
+          setContainer(initialContainer);
+
+          const currentState = JSON.stringify(initialCanvas.toJSON(JSON_KEYS));
+          canvasHistory.current = [currentState];
+          setHistoryIndex(0);
         },
       });
-
-      setCanvas(initialCanvas);
-      setContainer(initialContainer);
-
-      const currentState = JSON.stringify(
-        initialCanvas.toJSON(JSON_KEYS)
-      );
-      canvasHistory.current = [currentState];
-      setHistoryIndex(0);
     },
     [
       canvasHistory, // No need, this is from useRef

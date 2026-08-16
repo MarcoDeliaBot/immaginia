@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, Loader, Crown, X } from "lucide-react";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
@@ -14,7 +14,8 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { ResponseType, useGetTemplates } from "@/features/projects/api/use-get-templates";
-import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
+import type { BuiltinTemplate } from "@/features/editor/data/builtin-templates";
+import { loadBuiltinTemplates } from "@/features/editor/utils/builtin-templates-lazy";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -71,12 +72,42 @@ export const TemplateSidebar = ({
     page: "1",
   });
 
-  // Built-in prima (sempre disponibili, anche in demo/offline), poi quelli
-  // remoti dal DB — senza doppioni per id.
+  // CATALOGO BUILT-IN DIFFERITO (budget editor-open, chunk 8139): il payload
+  // serializzato dei design built-in non è più importato staticamente qui —
+  // altrimenti finiva in un chunk condiviso attribuito all'apertura editor.
+  // Lo carichiamo con import() al montaggio del pannello (questo componente è
+  // montato SOLO quando activeTool === "templates", cioè su gesto utente).
+  // `null` = ancora in caricamento; `[]` non sarebbe distinguibile da "vuoto".
+  const [builtins, setBuiltins] = useState<BuiltinTemplate[] | null>(null);
+  const [builtinsError, setBuiltinsError] = useState(false);
+
+  useEffect(() => {
+    // `alive` evita il set-state dopo lo smontaggio (l'utente chiude il
+    // pannello prima che l'import risolva): niente warning, niente leak.
+    let alive = true;
+    loadBuiltinTemplates()
+      .then((list) => {
+        if (alive) setBuiltins(list);
+      })
+      .catch(() => {
+        // L'errore NON è inghiottito: alza il flag così la coda della lista
+        // mostra il messaggio d'errore invece di un pannello muto.
+        if (alive) setBuiltinsError(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Built-in prima (una volta caricati), poi quelli remoti dal DB — senza
+  // doppioni per id. Finché `builtins` è null la lista built-in è vuota e in
+  // coda compare il loader: nessuna card built-in è cliccabile prima di essere
+  // caricata, quindi nessun "primo clic" può andare perso.
+  const loadedBuiltins = builtins ?? [];
   const templates = [
-    ...BUILTIN_TEMPLATES,
+    ...loadedBuiltins,
     ...(data ?? []).filter(
-      (remote) => !BUILTIN_TEMPLATES.some((b) => b.id === remote.id),
+      (remote) => !loadedBuiltins.some((b) => b.id === remote.id),
     ),
   ];
 
@@ -245,12 +276,12 @@ export const TemplateSidebar = ({
               )
             })}
           </div>
-          {isLoading && (
+          {(isLoading || builtins === null) && (
             <div className="flex items-center justify-center py-4">
               <Loader className="size-4 text-muted-foreground animate-spin" />
             </div>
           )}
-          {isError && (
+          {(isError || builtinsError) && (
             <div className="flex items-center justify-center gap-x-2 py-4">
               <AlertTriangle className="size-3.5 text-muted-foreground" />
               <p className="text-muted-foreground text-xs">

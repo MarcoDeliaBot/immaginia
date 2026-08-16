@@ -1,4 +1,4 @@
-import { JSON_KEYS } from "../src/features/editor/types";
+import { JSON_KEYS } from "../src/features/editor/serialization-keys";
 import {
   EDITOR_CONFIGURABLE_RAIL_PLUGINS,
   EDITOR_PLUGIN_MANIFEST,

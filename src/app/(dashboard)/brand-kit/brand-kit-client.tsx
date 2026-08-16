@@ -29,7 +29,7 @@ import { toast } from "sonner";
 
 import { UploadButton, indirizzoDelFile } from "@/lib/uploadthing";
 import { useI18n } from "@/lib/i18n";
-import { fonts } from "@/features/editor/types";
+import { fonts } from "@/features/editor/catalogs/fonts";
 import {
   MAX_COLORI,
   completezza,

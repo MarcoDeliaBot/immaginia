@@ -46,12 +46,13 @@ Object.defineProperty(CanvasElement.prototype, "getContext", {
 
 let parseChartData: typeof import("../src/features/editor/utils/charts").parseChartData;
 let parseChartInput: typeof import("../src/features/editor/utils/charts").parseChartInput;
-let buildChart: typeof import("../src/features/editor/utils/charts").buildChart;
+let buildChart: typeof import("../src/features/editor/utils/chart-render").buildChart;
 
 before(async () => {
-  ({ parseChartData, parseChartInput, buildChart } = await import(
+  ({ parseChartData, parseChartInput } = await import(
     "../src/features/editor/utils/charts"
   ));
+  ({ buildChart } = await import("../src/features/editor/utils/chart-render"));
 });
 
 const VUOTO = { labels: [], values: [] };

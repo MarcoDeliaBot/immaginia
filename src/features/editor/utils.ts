@@ -1,7 +1,12 @@
 import { fabric } from "fabric";
-import type { RGBColor } from "react-color";
-
 import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+
+// Tipo RGB strutturale locale, equivalente a react-color RGBColor ({ a?, r, g, b }).
+// rgbaObjectToString vive nel grafo INIZIALE dell editor: un import type dal pacchetto
+// react-color, pur cancellato a runtime, terrebbe react-color come dipendenza
+// nominata di utils e lo riporterebbe nel grafo dei moduli iniziali. Per gli usi
+// di questa funzione (.r/.g/.b/.a) i due tipi sono strutturalmente identici.
+type RGBColor = { r: number; g: number; b: number; a?: number };
 
 export function transformText(objects: any) {
   if (!objects) return;

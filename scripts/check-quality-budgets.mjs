@@ -102,6 +102,20 @@ const lines = (relativePath) =>
     // analisi statica può sapere quale chiave finisce in `t()`. Chi costruisce
     // un nome con un prefisso del pezzo viene trattato come se le usasse tutte,
     // che è l'unica ipotesi prudente.
+    //
+    // ⚠️ MA SOLO SE QUEL NOME È DAVVERO UN ARGOMENTO DI `t()`. La prima
+    // stesura agganciava qualunque `` `prefisso.${…}` ``, e ha preso una
+    // cantonata: i due motori dei temi del planner costruiscono
+    // `` `palette.${chiave}` `` come IDENTIFICATORE-DATO (finisce in
+    // `PlannerThemeChange.field`, che il pannello mostra grezzo e non traduce
+    // mai) — condivide il prefisso `palette.` di `en-editor` solo per caso.
+    // Pretendere che quei due file registrassero l'INTERO dizionario
+    // dell'editor era un falso positivo e novecento righe di stringhe UI nel
+    // bundle del planner. Ora il ramo aggancia `` t(`prefisso.${…}` ``: è
+    // ciò che distingue una chiave i18n irrisolvibile staticamente da una
+    // stringa di dati che ne ripete il prefisso. Un vero `t()` resta preso
+    // (lo Studio codici lo fa multilinea, e `\s*` lo copre); un dato
+    // che non tocca mai `t()` no.
     const chiaviPezzo = [...testo.matchAll(/^\s*"([^"]+)":/gm)].map((m) => m[1]);
     const usaUnaChiave = (s) =>
       chiaviPezzo.some((k) => s.includes(`"${k}"`) || s.includes(`\`${k}\``)) ||
@@ -113,7 +127,7 @@ const lines = (relativePath) =>
       // dei commenti, trovata due volte nella stessa ora — un controllo che
       // cerca testo non sa distinguere il codice dall'italiano. Una chiave
       // costruita non ha spazi e comincia dove comincia il template.
-      prefissi.some((p) => new RegExp("`" + p + "\\.[a-zA-Z0-9_.]*\\$\\{").test(s));
+      prefissi.some((p) => new RegExp("\\bt\\(\\s*`" + p + "\\.[a-zA-Z0-9_.]*\\$\\{").test(s));
     // ⚠️ LA REGISTRAZIONE È TRANSITIVA, e la prima stesura di questo controllo
     // non lo sapeva: pretendeva che OGNI file registrasse, e accusava quattro
     // file dello Studio Video che sono importati **solo** da `app/video/page.tsx`

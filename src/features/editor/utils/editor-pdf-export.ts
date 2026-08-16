@@ -1,7 +1,7 @@
 import { fabric } from "fabric";
 import { jsPDF } from "jspdf";
 
-import { JSON_KEYS } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { isGuide } from "@/features/editor/utils/grid-guides";
 import { createWorkspace, type PageState } from "@/features/editor/utils/pages";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";

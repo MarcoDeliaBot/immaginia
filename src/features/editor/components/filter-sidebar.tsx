@@ -3,8 +3,8 @@
 import {
   ActiveTool,
   Editor,
-  filters,
 } from "@/features/editor/types";
+import { filters } from "@/features/editor/catalogs/filters";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 

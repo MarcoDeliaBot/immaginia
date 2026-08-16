@@ -92,8 +92,9 @@ test("la libreria espone fermo, pulsa, fluttua e oscilla senza duplicare le icon
 });
 
 test("l'animazione entra nell'SVG prima del primo salvataggio", () => {
-  const editor = leggi("src/features/editor/hooks/use-editor.ts");
+  const editor = leggi("src/features/editor/utils/creative-library-tools.ts");
   const tipi = leggi("src/features/editor/types.ts");
+  const chiavi = leggi("src/features/editor/serialization-keys.ts");
   const identita = editor.indexOf("ensureAddedObjectId(canvas, obj)");
   const metadati = editor.indexOf("anim: {", identita);
   const aggiunta = editor.indexOf("addToCanvas(obj)", metadati);
@@ -102,5 +103,5 @@ test("l'animazione entra nell'SVG prima del primo salvataggio", () => {
   assert.ok(metadati > identita, "anim deve usare l'identita assegnata");
   assert.ok(aggiunta > metadati, "anim deve esistere prima di object:added/save");
   assert.match(tipi, /animation\?: SvgAnimationOptions/);
-  assert.match(tipi, /"anim"/);
+  assert.match(chiavi, /"anim"/);
 });

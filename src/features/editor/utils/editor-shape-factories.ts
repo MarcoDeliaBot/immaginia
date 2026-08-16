@@ -1,6 +1,6 @@
 import { fabric } from "fabric";
 
-import { JSON_KEYS } from "@/features/editor/types";
+import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { getContentBlock } from "@/features/editor/utils/content-blocks";
 import {
   barGeometry,

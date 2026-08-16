@@ -84,8 +84,14 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       // esiste, e una casella su cui si può scrivere solo col mouse non è una
       // casella su cui possono scrivere tutti.
       const attivo = canvas.getActiveObject();
-      if (puoAvereTestoDentro(attivo) && apriTestoDellaForma(canvas, attivo)) {
+      if (puoAvereTestoDentro(attivo)) {
         event.preventDefault();
+        // Il motore del testo-nella-forma arriva differito, ma quando il canvas
+        // e' interattivo `initShapeText` l'ha gia' caricato e messo in cache:
+        // `apriTestoDellaForma` torna una Promise che si risolve nello stesso
+        // giro. Il cancello `puoAvereTestoDentro` e' eager, quindi qui si decide
+        // (e si consuma il tasto) senza attendere alcun import.
+        void apriTestoDellaForma(canvas, attivo);
         return;
       }
     }

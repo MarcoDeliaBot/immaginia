@@ -67,11 +67,12 @@ Object.defineProperty(CanvasElement.prototype, "getContext", {
 let parseChartData: typeof import("../src/features/editor/utils/charts").parseChartData;
 let parseChartInput: typeof import("../src/features/editor/utils/charts").parseChartInput;
 let validateChartData: typeof import("../src/features/editor/utils/charts").validateChartData;
-let buildChart: typeof import("../src/features/editor/utils/charts").buildChart;
+let buildChart: typeof import("../src/features/editor/utils/chart-render").buildChart;
 
 before(async () => {
-  ({ parseChartData, parseChartInput, validateChartData, buildChart } =
+  ({ parseChartData, parseChartInput, validateChartData } =
     await import("../src/features/editor/utils/charts"));
+  ({ buildChart } = await import("../src/features/editor/utils/chart-render"));
 });
 
 // Un contratto completamente inglese: se una sola etichetta visibile arriva in
