@@ -93,6 +93,7 @@ export const FontSizeInput = ({
     <div className="flex items-center">
       <Button
         onClick={() => passo(-1)}
+        data-testid="font-size-minus"
         variant="outline"
         className="p-2 rounded-r-none border-r-0"
         size="icon"
@@ -100,6 +101,7 @@ export const FontSizeInput = ({
         <Minus className="size-4" />
       </Button>
       <Input
+        data-testid="font-size-input"
         onChange={(e) => setBozza(e.target.value)}
         onBlur={conferma}
         onKeyDown={(e) => {
@@ -117,6 +119,7 @@ export const FontSizeInput = ({
       />
       <Button
         onClick={() => passo(1)}
+        data-testid="font-size-plus"
         variant="outline"
         className="p-2 rounded-l-none border-l-0"
         size="icon"
