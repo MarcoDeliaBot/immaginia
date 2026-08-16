@@ -2,6 +2,7 @@ import { spawn, spawnSync } from "node:child_process";
 
 import { percorsoBrowser } from "../e2e/e2e-base.mjs";
 import { TUTTE_LE_SUITE } from "../e2e/suite-groups.mjs";
+import { attendiPubblicazione } from "./semaforo-pubblicazione.mjs";
 import { setTimeout as delay } from "node:timers/promises";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -114,6 +115,16 @@ const onlyBuild = process.argv.includes("--build-only");
 const skipBuild = process.argv.includes("--no-build");
 
 console.log(`\n▶ Staging Immaginia su ${BASE_URL} (come GitHub Quality)\n`);
+
+// ── SI ASPETTA LA PUBBLICAZIONE (16/8) ───────────────────────────────────────
+// Lo staging e' il lavoro piu' pesante della macchina: build completa piu'
+// tutte le suite del browser. Se parte mentre Marco sta pubblicando, i due si
+// contendono processori e memoria — ed e' cosi' che il 16/8 la pubblicazione e'
+// morta con un «Segmentation fault» a meta' delle prove unitarie. Qui si
+// aspetta, non si uccide nessuno, e si riparte da soli appena il semaforo si
+// spegne. Dentro il contenitore della pubblicazione il semaforo non e'
+// raggiungibile, quindi lo staging della pubblicazione stessa non si blocca.
+await attendiPubblicazione({ etichetta: "npm run staging" });
 
 if (!skipBuild) {
   console.log("· build di produzione con NEXT_PUBLIC_E2E=true");
