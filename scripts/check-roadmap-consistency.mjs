@@ -4646,6 +4646,13 @@ const CODA_CANONICA = [
   { voce: 139, nome: "dati visuali completi e modificabili", stato: "Dati visuali completi e modificabili", pubblica: null },
   { voce: 140, nome: "icone e adesivi animati con provenienza", stato: "Icone e adesivi animati con provenienza", pubblica: null },
   { voce: 141, nome: "Template Studio e presentazioni ricche", stato: "Template Studio e presentazioni ricche", pubblica: null },
+  // 16/8: segnalazioni registrate senza correggere il prodotto. Restano
+  // interne: pubblicare una lista di difetti aperti o i dettagli della
+  // bonifica della roadmap riprodurrebbe proprio il problema della voce 145.
+  { voce: 144, nome: "sei difetti UX dell editor", stato: "Sei difetti UX dell editor segnalati il 16 agosto", pubblica: null },
+  { voce: 145, nome: "roadmap pubblica professionale e riservata", stato: "Roadmap pubblica professionale e riservata", pubblica: null },
+  { voce: 146, nome: "salvataggio affidabile e comando Salva ora", stato: "Salvataggio affidabile e comando Salva ora", pubblica: null },
+  { voce: 147, nome: "due mesi gratis soltanto con l annuale", stato: "Due mesi gratis soltanto con il pagamento annuale", pubblica: null },
   // 12/8: quattro voci nate dall'analisi di ventuno repo chiesta da Marco.
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
