@@ -13,8 +13,8 @@
 | 138 | Claude Code | 16/8 | libreria creativa unificata — 🔵 in lavorazione nella graduatoria |
 | 107 · tranche 2 | ZCode | 16/8 | anteprima prompt nella barra AI editor — parte quando la 143 si libera (stessa area) |
 | 106 · residuo | ZCode | 16/8 | LIBERATA la tranche principale: provati 3/5 preset nativi dal vivo, scoperto fal-ai 401. Restano: ritratto/cartolina quando la quota ZeroGPU torna (`scripts/prova-proporzioni-106.ts ritratto cartolina`) e la decisione di Marco sul primario |
-| 133 | ZCode | 16/8 | limiti dei piani in configurazione Admin versionata — area server/Admin, fonte unica |
-| 96 | ZCode | 16/8 | limiti veri sulla pagina di confronto — la bugia viva del limite giornaliero inesistente |
+| 133 | ZCode | 16/8 | PRIMA TRANCHE FUSA (quota AI governata); continua: pannello visivo, vista client, spazio, Brand Kit, musica |
+| 96 · chiusa in codice | — | 16/8 | LIBERATA: la bugia «8 al minuto» spenta, tutto deriva da RITMO_GENERAZIONE; resta il verso lungo per-piano nella 133 |
 | 132 | Claude Code | 16/8 | tema giorno/notte unico — worktree `132-theme-main-1cd575`, lavoro non committato da salvare |
 | 43 | Claude Code | 16/8 | rifiniture dei diagrammi — worktree `43-diagrammi-main-1cd575`, lavoro non committato da salvare |
 | 6 | Claude Code | 16/8 | Studio Video: ritaglio e keyframe — worktree `6-studio-video-main-1cd575`, lavoro non committato da salvare |
