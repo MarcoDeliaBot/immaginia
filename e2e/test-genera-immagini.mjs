@@ -291,7 +291,7 @@ try {
     () =>
       document
         .querySelector('[data-testid="genera-error"]')
-        ?.textContent?.includes("8 immagini al minuto"),
+        ?.textContent?.includes("8 immagini ogni 15 minuti"),
     { timeout: 20_000 },
   );
   check(true, "superato il limite si dice qual è il limite e che basta aspettare");
