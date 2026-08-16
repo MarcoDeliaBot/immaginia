@@ -80,6 +80,7 @@ import {
   buildImagePrompt,
   canGenerate,
   promptAdvice,
+  RITMO_GENERAZIONE,
   ratioSize,
 } from "@/lib/image-prompt";
 // Il confronto fra proporzione chiesta e ricevuta: lo stesso modulo puro che
@@ -406,7 +407,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       }
       if (response.status === 429) {
         setError(
-          "Hai raggiunto il limite di 8 immagini al minuto: aspetta una manciata di secondi e riprova.",
+          `Hai raggiunto il limite di ${RITMO_GENERAZIONE.quante} immagini ogni ${RITMO_GENERAZIONE.ogniMinuti} minuti: la finestra si libera da sola, riprova tra poco.`,
         );
         return;
       }
