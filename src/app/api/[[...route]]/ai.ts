@@ -95,7 +95,10 @@ const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
       pianoPerLeQuote(userId),
       consumoDelMese(userId),
     ]);
-    const stato = statoQuota(usate, piano);
+    const { leggiLimiti } = await import("@/lib/server/limiti-piani");
+    const { statoQuota: conLimiti } = await import("@/features/ai/quota");
+    const limiti = await leggiLimiti().catch(() => null);
+    const stato = conLimiti(usate, piano, limiti?.effettivi[piano]?.aiMese);
     c.header("X-Quota-AI-Restanti", String(stato.restanti));
     if (!stato.esaurita) return null;
     // Il motivo arriva dritto all'interfaccia con i due numeri dentro:

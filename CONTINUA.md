@@ -24,6 +24,41 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la 133 inizia dal punto che costa: i limiti si governano, l'AI li applica subito
+
+*(voce 133, prima tranche)*
+
+### Cosa c'è adesso
+`lib/server/limiti-piani.ts`: il listino resta la **base** (ciò che la pagina
+prezzi promette), e sopra ci sono le **sovrascritture** — campo per campo,
+piano per piano — salvate nel registro delle impostazioni con **versione,
+autore e istante**. La regola è tutto-o-niente: un campo sconosciuto, un
+numero storto o un piano che non esiste rifiuta l'intero salvataggio; una
+configurazione a metà è peggio di nessuna. Se il registro non si legge, vale
+il listino: un pannello rotto non inventa limiti.
+
+La rotta `/api/admin/limiti-piani` (solo superuser): GET legge base,
+sovrascritture ed effettivi; PUT valida e salva avanzando la versione;
+DELETE riporta tutto al listino con la riga d'audit.
+
+### Dove morde già
+Il rispetto della quota AI — il limite che costa soldi veri — legge il limite
+**effettivo**: `statoQuota` accetta l'override e `quotaEsaurita` lo chiede al
+registro prima di decidere. Barra e blocco continuano a leggere lo stesso
+numero, perché passano dalla stessa funzione.
+
+### Il confine dichiarato di questa tranche
+⚠️ **Le barre lato client mostrano ancora il listino**: l'override si applica
+dove conta (il server che decide), e la lettura lato client arriverà con
+l'esposizione dei limiti effettivi all'account — nella prossima tranche,
+insieme allo spazio (upload) e ai Brand Kit. ⚠️ Il pannello visivo in /admin
+arriva con la stessa tranche: oggi si governa da API con la chiave superuser,
+come la migrate prima che avesse il pulsante.
+
+### Prove
+`tsc` pulito, eslint pulito, build di produzione verde, **4/4** unitari
+nuovi: tutto-o-niente, il listino intatto sotto ogni sovrascrittura, l'override
+che vale in `statoQuota` e quello storto che ricade sul listino.
 ## 16 agosto 2026 — la 106 provata dal vivo: il ripiego onora le misure, il fornitore primario è morto
 
 *(voce 106, riaperta dal collaudo di Marco del 13/8)*

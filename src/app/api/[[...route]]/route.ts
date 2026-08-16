@@ -47,6 +47,7 @@ import portfolio from "./portfolio";
 import misura from "./misura";
 import smtp from "./smtp";
 import adminPublish from "./admin-publish";
+import adminLimitiPiani from "./admin-limiti-piani";
 import publishAgent from "./publish-agent";
 import plannerStyles from "./planner-styles";
 import plannerCalendar from "./planner-calendar";
@@ -140,6 +141,7 @@ const routes = app
   .route("/admin/smtp", smtp)
   .route("/admin/misura", misura)
   .route("/admin/publish", adminPublish)
+  .route("/admin/limiti-piani", adminLimitiPiani)
   .route("/publish-agent", publishAgent)
   .route("/planner-styles", plannerStyles)
   .route("/planner-calendar", plannerCalendar)

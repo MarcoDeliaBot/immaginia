@@ -67,8 +67,17 @@ export interface StatoQuota {
  * il pulsante risponde «hai finito». Chi guarda non pensa «c'è un difetto»,
  * pensa che gli sia stato tolto qualcosa.
  */
-export const statoQuota = (usate: number, piano: Piano): StatoQuota => {
-  const quota = quotaMensile(piano);
+export const statoQuota = (
+  usate: number,
+  piano: Piano,
+  quotaOverride?: number,
+): StatoQuota => {
+  // 133: il limite effettivo può arrivare dal pannello (limiti-piani). Se
+  // arriva ed è un intero positivo vale lui; altrimenti il listino, come ieri.
+  const quota =
+    typeof quotaOverride === "number" && Number.isInteger(quotaOverride) && quotaOverride > 0
+      ? quotaOverride
+      : quotaMensile(piano);
   // Un contatore storto (negativo, con la virgola, assente) non deve produrre
   // una barra strana: produce il caso peggiore per noi e il migliore per chi
   // guarda — zero usate — perché sbagliare in favore dell'utente è l'unico
