@@ -740,13 +740,102 @@
   display: block;
 }
 
-/* Quale delle due icone si vede lo decide il CSS, non React. Non è un vezzo:
- * il server non sa che tema ha scelto chi apre la pagina, quindi un'icona
- * scelta in JavaScript darebbe due alberi diversi fra server e browser — cioè
- * l'errore di idratazione. Il CSS legge l'attributo e nessuno se ne accorge. */
-:root[data-tema="giorno"] .adm-icona-scuro,
-:root:not([data-tema="giorno"]) .adm-icona-chiaro {
-  display: none;
+/* ─────────────────────────────────────────────────────────────────────────────
+ * IL COMANDO DEL TEMA A TRE VIE — Chiaro / Scuro / Automatico (voce 132, 16/8)
+ *
+ * Qui c'erano due regole che nascondevano una delle due icone del vecchio
+ * interruttore. Sono sparite con lui: quel comando sapeva andare solo fra
+ * chiaro e scuro, e da lì non si poteva TORNARE ad «Automatico».
+ *
+ * ── ⚠️ LO STATO «SCELTO» LO DIPINGE IL CSS, NON REACT ──
+ * Ed è la stessa ragione per cui prima l'icona la sceglieva il CSS. Questa
+ * barra è nell'HTML della prima risposta, e React la idrata con l'istantanea
+ * del SERVER, che non sa quale tema hai scelto: con le classi di React la voce
+ * evidenziata sarebbe quella sbagliata per un fotogramma a ogni caricamento.
+ * `:root[data-scelta-tema]` invece lo scrive lo script d'avvio PRIMA del primo
+ * disegno, quindi il comando nasce già giusto. React tiene `aria-checked` e il
+ * `tabIndex`, che sono stato accessibile e non si «vedono» lampeggiare.
+ *
+ * ── PERCHÉ NON È UN PULSANTE PIENO ──
+ * La regola della console è **un solo pulsante pieno per schermata**, e quello
+ * è già speso dall'azione principale di ogni pagina. Questo è un selettore a
+ * segmenti: il gruppo è INCASSATO nel fondo, la voce scelta è SOLLEVATA sulla
+ * superficie. Si distingue per rilievo e per peso del testo, non per colore
+ * acceso — così dice «quale delle tre» senza gridare più forte del comando
+ * principale della pagina.
+ * ───────────────────────────────────────────────────────────────────────────── */
+.adm-tema-gruppo {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--adm-border);
+  border-radius: 999px;
+  /* Incassato: il gruppo sta SOTTO il piano della barra, la voce scelta sopra. */
+  background: var(--adm-bg);
+}
+
+.adm-tema-gruppo .sel-tema-voce {
+  /* ⚠️ 14px e non 12: la regola non negoziabile del progetto è testo ≥13-15px,
+   * e «Automatico» a 12px in una barra scura è esattamente il micro-testo che
+   * quella regola vieta.
+   * Proprietà separate e non la scorciatoia `font:`: quella pretende famiglia e
+   * dimensione insieme e azzera in silenzio tutto ciò che non si nomina. */
+  font-family: var(--adm-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0 14px;
+  /* 36px col mouse; più sotto diventano 44 dove si tocca davvero — stessa
+   * soglia e stessa ragione di `.adm-icon-btn`. */
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--adm-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+@media (max-width: 920px), (pointer: coarse) {
+  .adm-tema-gruppo .sel-tema-voce {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+}
+
+/* ⚠️ L'hover SCURISCE IL FONDO e non schiarisce il testo — regola della console,
+ * e qui il testo va anzi verso `--adm-fg`, cioè il contrasto SALE invece di
+ * scendere. Vale solo sulle voci non scelte: sulla voce attiva un hover che
+ * cambia fondo la farebbe sembrare un'altra cosa. */
+.adm-tema-gruppo .sel-tema-voce:hover:not([aria-checked="true"]) {
+  background: var(--adm-fg-soft);
+  color: var(--adm-fg);
+}
+
+/* Il fuoco si VEDE, ed è dentro il gruppo: `outline` con `offset` negativo,
+ * altrimenti il contorno finirebbe tagliato dal bordo arrotondato del gruppo. */
+.adm-tema-gruppo .sel-tema-voce:focus-visible {
+  outline: 2px solid var(--adm-accent-text);
+  outline-offset: -2px;
+}
+
+/* La voce scelta: sollevata sulla superficie, testo pieno, peso maggiore.
+ * Le tre regole sono scritte per esteso e non con un selettore costruito,
+ * perché il CSS non ha modo di legare l'attributo della radice al valore di
+ * `data-scelta` del figlio. */
+:root[data-scelta-tema="giorno"] .adm-tema-gruppo [data-scelta="giorno"],
+:root[data-scelta-tema="notte"] .adm-tema-gruppo [data-scelta="notte"],
+:root[data-scelta-tema="sistema"] .adm-tema-gruppo [data-scelta="sistema"] {
+  background: var(--adm-surface);
+  color: var(--adm-fg);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
 }
 
 /* Chi ha chiesto meno animazioni ne riceve meno. Vale per tutta la console. */

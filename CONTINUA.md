@@ -24,6 +24,98 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la voce 132: il tema unico si accende, e due buchi che nessuno vedeva
+
+*(voce 132, chiesta da Marco il 13/8 — «modalità giorno/notte unica in tutto il
+sito». Ramo `claude/132-theme-main-1cd575`, **non pubblicato**.)*
+
+**Fatto: il motore del tema. Non fatto: la migrazione delle pagine.** I due
+pezzi vanno detti separati, perché uno è finito e l'altro no.
+
+**Prima di tutto, il lavoro è stato messo al sicuro.** Il ramo conteneva
+**2.867 righe mai committate** — il nucleo del tema, il comando a tre vie, sette
+file di prova. Un `git restore` distratto le avrebbe cancellate. Primo commit,
+prima di guardare qualunque altra cosa; poi il rebase sul `main` corrente
+(`7e837a17`), con un solo conflitto — `tests/tipi-jsdom.d.ts`, che due
+lavorazioni stavano allargando insieme — risolto tenendo **entrambi** i
+contributi invece di scegliere una parte.
+
+**Il primo buco: `lib/tema/conto.ts` era codice ORFANO.** Scritto, commentato,
+completo, con la regola di riconciliazione pronta — e importato da **nessuno**.
+Nessuna prova lo esercitava. Quindi la scelta del tema viveva solo in
+`localStorage`: cambiavi computer e ricominciavi da capo, mentre la voce chiede
+per iscritto che la scelta sia ricordata **nell'account**. Un sorgente letto a
+occhio dice «c'è»; solo montando si scopre che non succede niente. Adesso è
+cablato in `FornitoreTema`, e `tests/tema-conto.test.ts` lo prova **montando**:
+account che dice «notte» e browser vergine → la pagina diventa scura davvero.
+La prova rossa, prima del cablaggio, diceva `'giorno' !== 'notte'`.
+
+**Il secondo buco: l'interruttore della console aveva due stati e il tema ne ha
+tre.** Era dichiarato nel codice come limite temporaneo — «servono tre etichette
+in 36 lingue». Il costo vero però non era la traduzione: chi premeva una volta
+restava con una scelta esplicita **per sempre**, e l'unico modo di riavere il
+sito che segue il computer era svuotare i dati del sito. Un comando che sa
+andare solo in una direzione non è un comando, è una trappola cortese. Ora è un
+gruppo a tre vie — **Chiaro / Scuro / Automatico**, le parole che chi legge ha
+già viste sul proprio telefono. Le etichette stanno **nel file e non nei
+dizionari**: la console non è tradotta, e quattro chiavi in 32 dizionari che
+nessuno legge sono debito, non i18n.
+
+**⚠️ E lo stato «scelto» lo dipinge il CSS, non React.** La barra della console
+è nell'HTML della prima risposta, e React la idrata con l'istantanea del
+*server*, che non sa quale tema hai scelto: con le classi di React la voce
+evidenziata sarebbe quella sbagliata per un fotogramma a ogni caricamento — lo
+stesso lampo che questa voce toglie dalla pagina, in piccolo e proprio sul
+comando che dovrebbe governarlo. Il foglio legge `:root[data-scelta-tema]`, che
+lo script d'avvio ha già scritto. È la stessa ragione per cui l'icona del
+vecchio pulsante la sceglieva il CSS.
+
+**Il contrasto è MISURATO, non dedotto.** `e2e/smoke-tema.mjs` (33 controlli,
+tutti verdi) dipinge i colori su una tela e legge i pixel, perché
+`getComputedStyle` restituisce `oklch(...)` come stringa e una sonda che la
+legge come RGB inventa i numeri — l'8/8 ne dava 1,00 fra testo e fondo. Ogni
+misura porta il **controllo positivo**: bianco su nero 21,00 e `#767676` su
+bianco 4,54. Nove coppie testo/fondo vere stanno sopra 4,5:1 in tutti e due i
+temi, e **sotto il mouse** la voce del comando sta a 4,65:1 — lo stato hover è
+quello che sfugge sempre, e si misura solo con un hover **vero** del browser
+(`dispatchEvent` non accende `:hover`, quindi una prova che lo usasse
+misurerebbe lo stato a riposo credendo di misurare l'altro).
+E c'è un controllo **in direzione negativa**: se il blocco `.dark` esistesse
+senza essere mai applicato — che è il difetto di partenza di questa voce — i
+numeri dei due temi sarebbero identici e **tutti e due verdi**. La prova pretende
+che siano diversi.
+
+**Provato anche il resto dell'effetto**, non l'esistenza: ricaricando, il buio
+c'è già a `domcontentloaded`, cioè prima dell'idratazione (niente lampo);
+«Automatico» segue il sistema operativo **senza ricaricare**; una scelta
+esplicita invece **resiste** — chi ha detto «Chiaro» non finisce al buio perché
+il portatile passa in notte alle 19; le frecce chiudono il giro e la messa a
+fuoco le segue; su telefono ogni voce è alta 44px.
+
+**⚠️ QUELLO CHE RESTA APERTO, ED È LA PARTE PIÙ GRANDE.** In `src/app` ci sono
+**234 `bg-white` fissi** e **nessuno** ha una variante `dark:` — misurato, non
+stimato. Sono Dashboard interna, editor, strumenti, account, bacheche: superfici
+quasi tutte **fuori dal perimetro di questo ramo**. Finché non sono migrate,
+quelle pagine restano bianche a tema notte, e la voce **non è chiusa** per
+quanto il motore funzioni. La migrazione va fatta a mano distinguendo il bianco
+*di sfondo* dal bianco *voluto* — il foglio dell'editor **deve** restare bianco,
+quindi rimappare il colore in blocco romperebbe l'editor: è proprio perché non è
+un cerca-e-sostituisci che è un lavoro a sé.
+Secondo punto aperto: il comando è raggiungibile **solo dalla console Admin**.
+Le barre di Dashboard e marketing sono fuori perimetro, quindi oggi chi non è
+Admin non ha dove cambiare il tema — il meccanismo lo seguirebbe, manca la
+maniglia.
+
+**Gate:** `tsc` pulito, `lint` pulito, **3.985 prove unitarie verdi** (con
+`--test-concurrency=4`, come in CI), `smoke-tema` 33/33, `smoke-admin-ui` e
+`smoke-migrate-contrasto` verdi, budget di qualità verdi, conteggio prove
+riallineato in `docs/STATO.html` (197).
+⚠️ Nota di macchina: la build di produzione è caduta due volte in
+**Segmentation fault** durante «Collecting page data», e l'involucro in
+background riportava lo stesso `exit 0` — si legge il numero, non la scatola.
+Non era il codice: erano altre sessioni sulla stessa macchina con lo swap quasi
+pieno. Con `NODE_OPTIONS=--max-old-space-size=6144` è passata pulita.
+
 ## 16 agosto 2026 — la voce 15 entra nel codice: tre hero a livelli veri, visti rendere
 
 *(voce 15 — «Hero: modelli professionali»)*
