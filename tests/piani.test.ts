@@ -145,7 +145,7 @@ describe("spiegare perché", () => {
   it("ogni fonte ha una frase, e la scadenza compare quando c'è", () => {
     // Il pannello mostra questa riga: se una fonte restasse senza frase,
     // l'admin vedrebbe un piano senza sapere da dove viene.
-    for (const fonte of ["beta", "allowlist", "stripe", "nessuna"] as const) {
+    for (const fonte of ["beta", "beta-storica", "allowlist", "stripe", "nessuna"] as const) {
       const testo = spiegaFonte({ piano: "pro", fonte, scadeIl: null, pagante: "pro" });
       assert.ok(testo.length > 0, `fonte senza spiegazione: ${fonte}`);
     }
@@ -251,5 +251,61 @@ describe("le quote che costano soldi", () => {
       assert.equal(quote({ stripe: piano }), piano, `pagante ${piano}`);
     }
     assert.equal(quote({}), "gratis", "nessuna fonte");
+  });
+});
+
+
+describe("la promessa beta (#92): chi c'era resta Pro anche dopo", () => {
+  it("a beta chiusa, chi c'era conserva il Pro — funzioni e quote", () => {
+    // Il cuore della voce 92: prima, alla chiusura della beta, questa persona
+    // sarebbe crollata a gratis. Adesso il pavimento durevole la tiene a Pro.
+    const r = risolviPiano({ betaStorica: true, beta: false }, ORA);
+    assert.equal(r.piano, "pro");
+    assert.equal(r.fonte, "beta-storica");
+    assert.equal(r.pagante, "pro");
+  });
+
+  it("⚠️ mentre la beta è APERTA non cambia niente: quote gratis come oggi", () => {
+    // La promessa storica non deve anticipare nessun costo: finché la beta è
+    // aperta le funzioni le dà la beta (ultra) e le quote restano gratis per
+    // tutti. Solo alla chiusura il Pro subentra per le quote.
+    const r = risolviPiano({ betaStorica: true, beta: true }, ORA);
+    assert.equal(r.piano, "ultra");
+    assert.equal(r.fonte, "beta");
+    assert.equal(r.pagante, "gratis");
+  });
+
+  it("non è mai «ultra»: la promessa è il Pro, non il massimo", () => {
+    assert.equal(risolviPiano({ betaStorica: true }, ORA).piano, "pro");
+  });
+
+  it("un abbonamento pagato più alto vince e non viene ridotto", () => {
+    const ultra = risolviPiano({ betaStorica: true, stripe: "ultra", beta: false }, ORA);
+    assert.equal(ultra.piano, "ultra");
+    assert.equal(ultra.fonte, "stripe");
+    assert.equal(ultra.pagante, "ultra");
+    // Un Pro pagante resta Pro, con la fonte leggibile del pagamento.
+    const pro = risolviPiano({ betaStorica: true, stripe: "pro", beta: false }, ORA);
+    assert.equal(pro.fonte, "stripe");
+    assert.equal(pro.pagante, "pro");
+  });
+
+  it("una decisione del pannello vince sulla promessa, anche verso il basso", () => {
+    // La beta storica è un regalo automatico; una decisione umana resta
+    // sovrana, come sopra ogni altra fonte.
+    const r = risolviPiano(
+      { assegnato: { piano: "gratis", scadeIl: null }, betaStorica: true, beta: false },
+      ORA,
+    );
+    assert.equal(r.piano, "gratis");
+    assert.equal(r.fonte, "assegnato");
+    assert.equal(r.pagante, "gratis");
+  });
+
+  it("chi NON c'era durante la beta non conserva niente", () => {
+    const r = risolviPiano({ betaStorica: false, beta: false }, ORA);
+    assert.equal(r.piano, "gratis");
+    assert.equal(r.fonte, "nessuna");
+    assert.equal(r.pagante, "gratis");
   });
 });

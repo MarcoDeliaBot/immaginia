@@ -24,6 +24,7 @@ export const MIGRATED_TABLES = [
   "activity_log",
   "user.createdAt",
   "user.role+seed",
+  "user.betaStorico",
   "project_note",
   "user.usage",
   "user.profile-v6",
@@ -165,6 +166,29 @@ export const runAdminMigrations = async (): Promise<void> => {
   await db.execute(sql`
     ALTER TABLE "user"
     ADD COLUMN IF NOT EXISTS "usage" text
+  `);
+  // #92 (16/8): LA BETA STORICA. Chi c'è durante la beta conserva il Pro dopo
+  // la chiusura. La colonna nasce a `false` (nessun grandfathering
+  // accidentale); il backfill una-tantum marca a `true` chi esiste ORA, cioè
+  // l'intera coorte presente durante la beta ancora aperta. Il blocco DO è
+  // guardato sull'esistenza della colonna: rilanciare la migrate NON
+  // ri-grandfathera nessuno — essenziale, perché la migrate rigira a ogni
+  // deploy, anche DOPO la chiusura della beta. Da lì in poi chi è coperto lo
+  // decide la REGISTRAZIONE (`betaAperta()`), legata allo stesso interruttore
+  // `BETA_OPEN_ACCESS`: nessun secondo default da cambiare a mano, nessuna
+  // finestra fragile. La colonna resta FUORI dallo schema drizzle come le
+  // altre di `user`, così il login non dipende mai da una colonna appena nata.
+  await db.execute(sql`
+    DO $$
+    BEGIN
+      IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_name = 'user' AND column_name = 'betaStorico'
+      ) THEN
+        ALTER TABLE "user" ADD COLUMN "betaStorico" boolean NOT NULL DEFAULT false;
+        UPDATE "user" SET "betaStorico" = true;
+      END IF;
+    END $$;
   `);
   // v6 (19/7): campi profilo social — Tranche 1 (studio in
   // docs/STUDIO-PROFILO-SOCIAL.md). Tutte raw, fuori dallo schema drizzle.

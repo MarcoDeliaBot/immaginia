@@ -30,7 +30,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 
-import { proSenzaDatabase } from "@/lib/server/abbonamento";
+import { betaAperta, proSenzaDatabase, segnaBetaStorica } from "@/lib/server/abbonamento";
 
 const originali = {
   beta: process.env.BETA_OPEN_ACCESS,
@@ -96,5 +96,58 @@ describe("chi può usare il Pro, senza passare dal database", () => {
     assert.equal(proSenzaDatabase(""), null);
     ambiente("false", " , , ");
     assert.equal(proSenzaDatabase(""), null);
+  });
+});
+
+
+describe("betaAperta: un solo interruttore per la promessa beta (#92)", () => {
+  it("è aperta con qualunque valore diverso dalla stringa esatta «false»", () => {
+    // Stessa semantica di `proSenzaDatabase`, un posto solo: legare la
+    // registrazione a questa riga fa sì che chiudere la beta smetta da solo di
+    // grandfatherare i nuovi iscritti.
+    ambiente(undefined, "");
+    assert.equal(betaAperta(), true);
+    ambiente("true", "");
+    assert.equal(betaAperta(), true);
+    ambiente("0", "");
+    assert.equal(betaAperta(), true);
+  });
+
+  it("si chiude SOLO con «false»", () => {
+    ambiente("false", "");
+    assert.equal(betaAperta(), false);
+  });
+});
+
+
+describe("segnaBetaStorica: rollout sicuro anche prima di /admin/migrate (#92)", () => {
+  it("non propaga l'errore se la colonna non esiste ancora (deploy prima della migrate)", async () => {
+    // La finestra deploy→migrate: la UPDATE lancerebbe «column does not exist»
+    // DOPO che l'utente è già stato creato. Best-effort: la registrazione non
+    // deve fallire, la copertura la recupera il backfill della migrate.
+    ambiente("true", "");
+    await assert.doesNotReject(
+      segnaBetaStorica("u1", () => {
+        throw new Error('column "betaStorico" does not exist');
+      }),
+    );
+  });
+
+  it("nemmeno se il database è giù (rifiuto asincrono)", async () => {
+    ambiente("true", "");
+    await assert.doesNotReject(
+      segnaBetaStorica("u1", async () => {
+        throw new Error("db down");
+      }),
+    );
+  });
+
+  it("in condizioni normali scrive una sola volta, legato a BETA_OPEN_ACCESS", async () => {
+    let scritte = 0;
+    ambiente("true", "");
+    await segnaBetaStorica("u1", async () => {
+      scritte += 1;
+    });
+    assert.equal(scritte, 1);
   });
 });

@@ -22,6 +22,7 @@ import { zValidator } from "@hono/zod-validator";
 import bcrypt from "bcryptjs";
 
 import { db } from "@/db/drizzle";
+import { segnaBetaStorica } from "@/lib/server/abbonamento";
 import feedbackRoutes from "./admin-feedback-rotte";
 import {
   activityLog,
@@ -766,6 +767,12 @@ const app = new Hono<{ Variables: AdminVariables }>()
         // ruolo iniziale (colonna raw "role"): solo user→admin
         if (id && role && role !== "user") {
           await db.execute(sql`UPDATE "user" SET "role" = ${role} WHERE "id" = ${id}`);
+        }
+        // beta storica (#92): un utente creato mentre la beta è aperta è
+        // coperto dalla promessa, come chi si iscrive da solo. Best-effort: una
+        // colonna non ancora migrata non fa fallire la creazione.
+        if (id) {
+          await segnaBetaStorica(id);
         }
         return c.json({ ok: true, id, email, role: role ?? "user" }, 201);
       } catch (e) {

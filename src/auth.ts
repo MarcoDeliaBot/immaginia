@@ -16,6 +16,7 @@ import {
   getClientIp,
 } from "@/lib/rate-limit";
 import { registraAccesso } from "@/lib/server/last-seen";
+import { segnaBetaStorica } from "@/lib/server/abbonamento";
 
 const CredentialsSchema = z.object({
   email: z.string().email(),
@@ -28,9 +29,26 @@ declare module "@auth/core/jwt" {
   }
 }
 
+// L'adapter Drizzle crea gli utenti OAuth (Google/GitHub) e NON conosce la
+// colonna raw `betaStorico`, quindi la scriviamo noi subito dopo la creazione:
+// chi si iscrive mentre la beta è aperta è coperto dalla promessa beta storica
+// (voce #92), chi arriva dopo no — stesso interruttore della registrazione con
+// password e della migrate.
+const adapterBase = DrizzleAdapter(db);
+const creaUtenteBase = adapterBase.createUser;
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   ...authConfig,
-  adapter: DrizzleAdapter(db),
+  adapter: {
+    ...adapterBase,
+    createUser: creaUtenteBase
+      ? async (data) => {
+          const utente = await creaUtenteBase(data);
+          await segnaBetaStorica(utente.id);
+          return utente;
+        }
+      : undefined,
+  },
   providers: [
     Credentials({
       credentials: {
