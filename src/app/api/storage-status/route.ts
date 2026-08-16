@@ -29,7 +29,8 @@ const eAmministratore = async (): Promise<boolean> => {
     const { auth } = await import("@/auth");
     const s = await auth();
     const ruolo = (s?.user as { role?: string } | undefined)?.role;
-    return ruolo === "admin" || ruolo === "superuser";
+    // voce 157: solo il superuser fa la prova che scrive su R2
+    return ruolo === "superuser";
   } catch {
     return false; // ⚠️ nel dubbio si chiude
   }

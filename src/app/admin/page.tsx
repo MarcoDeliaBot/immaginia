@@ -60,6 +60,8 @@ const AdminPage = () => {
   const [key, setKey] = useState(""); // "" con authed=true → dentro via SESSIONE
   const [authed, setAuthed] = useState(false);
   const [myRole, setMyRole] = useState<string | null>(null);
+  // voce 157: un admin con sessione non entra e non vede il modulo chiave
+  const [soloAdmin, setSoloAdmin] = useState(false);
   const [checking, setChecking] = useState(true); // primo giro: sessione/chiave
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
@@ -194,7 +196,15 @@ const AdminPage = () => {
       try {
         const me = await fetch("/api/admin/me").then((r) => r.json()).catch(() => null);
         setMyRole(me?.role ?? null);
-        if (me?.role === "admin" || me?.role === "superuser") {
+        // voce 157: solo il superuser entra con la sessione. Un admin vede
+        // il messaggio esplicito: niente dati, niente modulo della chiave,
+        // perché la chiave non è la sua via d'ingresso.
+        if (me?.role === "admin") {
+          setSoloAdmin(true);
+          setChecking(false);
+          return;
+        }
+        if (me?.role === "superuser") {
           if (await load("", true)) {
             setChecking(false);
             return;
@@ -334,6 +344,26 @@ const AdminPage = () => {
     return (
       <main className="min-h-[70vh] flex items-center justify-center p-6">
         <p className="text-[16px] text-adm-muted">Un attimo…</p>
+      </main>
+    );
+  }
+
+  if (soloAdmin) {
+    return (
+      <main className="min-h-[70vh] flex items-center justify-center p-6">
+        <div
+          data-testid="admin-solo-superuser"
+          className="w-full max-w-md rounded-2xl border bg-adm-surface p-8 shadow-sm space-y-4"
+        >
+          <h1 className="text-[22px] font-bold text-adm-fg">
+            Solo il superuser apre il pannello di controllo
+          </h1>
+          <p className="text-[15px] text-adm-muted">
+            Questo account ha il ruolo admin, che dal 17 agosto non entra
+            più nel pannello. I dati, i ruoli e le impostazioni restano al
+            superuser.
+          </p>
+        </div>
       </main>
     );
   }
