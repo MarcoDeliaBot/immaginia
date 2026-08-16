@@ -13,6 +13,7 @@
 // Uso: node e2e/run.mjs <file1> <file2> …
 import { spawn } from "child_process";
 
+import { attendiPubblicazione } from "../scripts/semaforo-pubblicazione.mjs";
 import { percorsoBrowser } from "./e2e-base.mjs";
 
 // IL BROWSER, PASSATO AI FIGLI (12/8). Un centinaio di prove legge
@@ -33,6 +34,11 @@ if (!files.length) {
   console.error("uso: node e2e/run.mjs <test1.mjs> [test2.mjs …]");
   process.exit(2);
 }
+
+// Le suite del browser aprono un Chromium per file: e' lavoro pesante, e mentre
+// si pubblica va messo in pausa (16/8). Si aspetta il semaforo e si riparte da
+// soli; nessun processo viene interrotto.
+await attendiPubblicazione({ etichetta: `suite del browser (${files.length} file)` });
 
 const CONCURRENCY = process.env.CI ? 2 : 1;
 const TEST_TIMEOUT_MS = Number(process.env.E2E_TEST_TIMEOUT_MS || 360_000);

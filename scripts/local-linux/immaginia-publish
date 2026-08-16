@@ -9,14 +9,33 @@ if [[ ${IMMAGINIA_PUBLISH_TEST_MODE:-} == 1 && "$script_path" != "$INSTALLED_PAT
   readonly STAGING=${IMMAGINIA_PUBLISH_STAGING:?}
   readonly BACKUP=${IMMAGINIA_PUBLISH_BACKUP:?}
   readonly STATE_DIR=${IMMAGINIA_PUBLISH_STATE_DIR:?}
+  readonly SEMAFORO=${IMMAGINIA_PUBLISH_SEMAFORO:?}
 else
   readonly REPO=/home/immaginia/workspace/immaginia
   readonly RUN=/home/immaginia/bin/immaginia-run
   readonly STAGING=/home/immaginia/bin/immaginia-staging
   readonly BACKUP=/home/immaginia/bin/immaginia-backup
   readonly STATE_DIR=/home/immaginia/.local/state/immaginia
+  readonly SEMAFORO=$REPO/scripts/semaforo-pubblicazione.mjs
 fi
 readonly DAILY_STATE="$STATE_DIR/last-daily-push"
+
+# ── IL SEMAFORO DELLA PUBBLICAZIONE (16/8, richiesta di Marco) ────────────────
+# «Quando si pubblica, le altre attivita' vanno in pausa; dopo la pubblicazione
+# si riprende.» Qui si accende un file solo, e lo si spegne SEMPRE — anche se la
+# pubblicazione fallisce, anche se viene interrotta con Ctrl-C. Il `trap` sotto
+# e' l'unica cosa che garantisce la seconda meta' della frase di Marco.
+export IMMAGINIA_STATE_DIR="$STATE_DIR"
+export IMMAGINIA_PUBBLICAZIONE_PID=$$
+semaforo_acceso=false
+
+spegni_semaforo() {
+  if [[ "$semaforo_acceso" == true ]]; then
+    semaforo_acceso=false
+    node "$SEMAFORO" spegni --pid $$ || true
+  fi
+}
+trap spegni_semaforo EXIT INT TERM
 
 die() {
   printf 'ERRORE: %s\n' "$*" >&2
@@ -93,6 +112,18 @@ if [[ "$ahead" -gt 0 ]]; then
 else
   printf '\nNessun commit locale da pubblicare; verifica del HEAD sincronizzato.\n'
 fi
+
+# Il semaforo si accende PRIMA di aspettare, non dopo: cosi' chi sta per
+# avviare un lavoro pesante in questo momento lo vede e si mette in coda,
+# invece di infilarsi nella finestra dell'attesa.
+node "$SEMAFORO" accendi --pid $$ --commit "$(git rev-parse HEAD)" --modo "$mode"
+semaforo_acceso=true
+
+# Poi si guarda chi stava gia' lavorando: gli altri agenti stanno sullo stesso
+# Linux, e sovrapporsi e' esattamente il difetto del 16/8. Si ASPETTA che
+# finiscano — non si uccide niente di altrui — con un limite, perche' un'attesa
+# senza fine sarebbe peggio del difetto.
+node "$SEMAFORO" attendi-lavori
 
 printf '\n[1/3] Controlli statici e unitari locali\n'
 "$RUN" npm run check
