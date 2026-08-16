@@ -51,6 +51,27 @@ export interface SelettoreTemaProps {
   onCambia: (scelta: SceltaTema) => void;
   etichette: EtichetteTema;
   className?: string;
+  /**
+   * Chi dipinge lo stato «scelto».
+   *
+   * ── ⚠️ PERCHÉ QUESTA SCELTA ESISTE, E NON È UN VEZZO ──
+   * `"tailwind"` (il difetto) colora la voce attiva con le classi del progetto,
+   * decise da React. Va benissimo dove il comando compare dopo l'idratazione.
+   *
+   * `"css"` non emette NESSUNA classe di colore: lo stato visivo lo dà il foglio
+   * di stile ospite leggendo `:root[data-scelta-tema="…"]`. Serve dove il
+   * comando è nell'HTML della prima risposta — come la barra della console —
+   * perché lì React idrata con l'istantanea del SERVER, che non può conoscere la
+   * scelta: per un fotogramma la voce evidenziata sarebbe quella sbagliata. È lo
+   * stesso lampo che la voce 132 toglie dalla pagina, in piccolo e sul comando
+   * che dovrebbe governarlo. Il CSS invece legge un attributo che lo script
+   * d'avvio ha già scritto prima del primo disegno, quindi nasce giusto.
+   *
+   * `aria-checked` e il `tabIndex` restano di React in tutti e due i casi: sono
+   * lo stato ACCESSIBILE, si assestano all'idratazione e nessuno li «vede»
+   * lampeggiare.
+   */
+  pittura?: "tailwind" | "css";
 }
 
 /** Le tre voci nell'ordine in cui si mostrano e in cui le frecce le percorrono. */
@@ -61,6 +82,7 @@ export const SelettoreTema = ({
   onCambia,
   etichette,
   className,
+  pittura = "tailwind",
 }: SelettoreTemaProps) => {
   const gruppo = useRef<HTMLDivElement>(null);
 
@@ -132,22 +154,29 @@ export const SelettoreTema = ({
             tabIndex={scelto ? 0 : -1}
             onClick={() => onCambia(scelta)}
             onKeyDown={(evento) => allaTastiera(evento, indice)}
+            // Un gancio stabile per il foglio ospite. È una classe e non un
+            // testo tradotto, quindi non si rompe cambiando lingua (27/7).
             className={[
-              // 44px pieni: è il minimo tocco comodo che il progetto si è dato
-              // il 4/8, e vale anche qui perché questo comando finirà in una
-              // barra su telefono.
-              "inline-flex min-h-[44px] min-w-[44px] items-center justify-center",
-              "rounded-full px-4 text-sm font-semibold",
-              // Il fuoco si VEDE: `focus-visible` e non `focus`, così il
-              // contorno compare a chi naviga da tastiera e non a chi clicca.
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-              // Niente animazioni decorative, e quel poco sparisce per chi ha
-              // chiesto meno movimento.
-              "transition-colors motion-reduce:transition-none",
-              scelto
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-superficie-2",
+              "sel-tema-voce",
+              ...(pittura === "tailwind"
+                ? [
+                    // 44px pieni: è il minimo tocco comodo che il progetto si è
+                    // dato il 4/8, e vale anche qui perché questo comando
+                    // finirà in una barra su telefono.
+                    "inline-flex min-h-[44px] min-w-[44px] items-center justify-center",
+                    "rounded-full px-4 text-sm font-semibold",
+                    // Il fuoco si VEDE: `focus-visible` e non `focus`, così il
+                    // contorno compare a chi naviga da tastiera e non a chi clicca.
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    // Niente animazioni decorative, e quel poco sparisce per chi
+                    // ha chiesto meno movimento.
+                    "transition-colors motion-reduce:transition-none",
+                    scelto
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-superficie-2",
+                  ]
+                : []),
             ].join(" ")}
           >
             {etichette[scelta]}

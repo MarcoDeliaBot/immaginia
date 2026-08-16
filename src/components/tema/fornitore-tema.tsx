@@ -4,6 +4,8 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import { SCELTA_PREDEFINITA, type SceltaTema, type TemaRisolto } from "@/lib/tema/nucleo";
 import { avviaMotoreTema } from "@/lib/tema/motore";
+import { leggiSceltaGrezzaDalBrowser } from "@/lib/tema/deposito";
+import { creaPonteAccount, haUnAccount, riconciliaTema } from "@/lib/tema/conto";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LA FASCETTA REACT SOPRA IL MOTORE DEL TEMA (voce 132)
@@ -58,7 +60,14 @@ export const useTema = (): TemaCorrente => {
   const [scelta, tema] = chiave.split(SEPARATORE) as [SceltaTema, TemaRisolto];
   const imposta = useCallback((nuova: SceltaTema) => {
     if (typeof window === "undefined") return;
+    // Prima il locale, che è immediato e non può fallire: il colore cambia nel
+    // fotogramma del clic. La rete viene dopo e non si aspetta — `scrivi` non
+    // restituisce niente da attendere, apposta.
     avviaMotoreTema(window).imposta(nuova);
+    // ⚠️ Solo con un account. Da una pagina anonima questa chiamata sarebbe un
+    // 401 a ogni tocco dell'interruttore: è lo stesso difetto già pagato
+    // dall'editor su `/demo` (9/8), e la difesa è la stessa.
+    if (haUnAccount()) creaPonteAccount(window).scrivi(nuova);
   }, []);
   return { scelta, tema, imposta };
 };
@@ -75,5 +84,31 @@ export const FornitoreTema = ({ children }: { children: React.ReactNode }) => {
     const motore = avviaMotoreTema(window);
     return () => motore.ferma();
   }, []);
+
+  // ── LA SCELTA SEGUE ANCHE L'ACCOUNT (voce 132) ──
+  // Una preferenza che vive solo in `localStorage` vive in QUEL browser, su
+  // QUEL computer: cambi macchina e l'hai persa. Qui si riconcilia una volta
+  // sola, all'avvio, con la regola pura di `lib/tema/conto.ts`.
+  //
+  // ⚠️ La semina passa dal MOTORE e non da `useTema().imposta`: il valore
+  // arriva dall'account, quindi riscriverlo sull'account sarebbe una chiamata
+  // di rete per dire a qualcuno ciò che ha appena detto lui.
+  useEffect(() => {
+    if (!haUnAccount()) return;
+    let vivo = true;
+    const ponte = creaPonteAccount(window);
+    void ponte.leggi().then((valoreAccount) => {
+      // Smontato nel frattempo: applicare adesso vorrebbe dire cambiare il
+      // colore sotto una pagina che non è più quella.
+      if (!vivo) return;
+      const esito = riconciliaTema(leggiSceltaGrezzaDalBrowser(window), valoreAccount);
+      if (esito.tipo === "carica") ponte.scrivi(esito.scelta);
+      else if (esito.tipo === "semina") avviaMotoreTema(window).imposta(esito.scelta);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
   return <>{children}</>;
 };

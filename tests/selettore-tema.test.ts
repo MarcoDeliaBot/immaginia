@@ -364,3 +364,72 @@ describe("collegato al tema vero", () => {
     smonta();
   });
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe("chi dipinge lo stato «scelto»", () => {
+  // ⚠️ PERCHÉ QUESTA DISTINZIONE ESISTE. Nella barra della console il comando
+  // è nell'HTML della PRIMA risposta, e React lo idrata con l'istantanea del
+  // server — che non sa quale tema è stato scelto. Con le classi di React la
+  // voce evidenziata sarebbe quella sbagliata per un fotogramma a ogni
+  // caricamento: lo stesso lampo che la voce 132 toglie dalla pagina, in
+  // piccolo e proprio sul comando che dovrebbe governarlo. Con `pittura="css"`
+  // il colore lo mette il foglio ospite leggendo `:root[data-scelta-tema]`, che
+  // lo script d'avvio ha già scritto prima del primo disegno.
+
+  it("di suo («tailwind») la voce scelta porta le classi del progetto", () => {
+    monta(
+      createElement(SelettoreTema, {
+        valore: "notte",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+      }),
+    );
+    assert.match(voce("notte").className, /bg-primary/);
+    assert.doesNotMatch(voce("giorno").className, /bg-primary/);
+    smonta();
+  });
+
+  it("con «css» NESSUNA voce porta classi di colore: le mette il foglio ospite", () => {
+    monta(
+      createElement(SelettoreTema, {
+        valore: "notte",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+        pittura: "css",
+      }),
+    );
+    for (const v of voci()) {
+      assert.doesNotMatch(
+        v.className,
+        /bg-|text-|hover:|ring-/,
+        `una classe di colore da React qui rimetterebbe il lampo: «${v.className}»`,
+      );
+    }
+    smonta();
+  });
+
+  it("ma il gancio per il foglio e lo stato ACCESSIBILE restano, in tutti e due i modi", () => {
+    for (const pittura of ["tailwind", "css"] as const) {
+      monta(
+        createElement(SelettoreTema, {
+          valore: "notte",
+          onCambia: () => {},
+          etichette: ETICHETTE,
+          pittura,
+        }),
+      );
+      // La classe-gancio: è per il CSS, e non è un testo tradotto — quindi non
+      // si rompe cambiando lingua (27/7).
+      assert.ok(
+        voci().every((v) => v.classList.contains("sel-tema-voce")),
+        `manca il gancio con pittura=${pittura}`,
+      );
+      // `aria-checked` è di React sempre: si assesta all'idratazione e nessuno
+      // lo «vede» lampeggiare.
+      assert.equal(voce("notte").getAttribute("aria-checked"), "true", `aria con ${pittura}`);
+      assert.equal(voce("giorno").getAttribute("aria-checked"), "false", `aria con ${pittura}`);
+      smonta();
+    }
+  });
+});

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTema } from "@/components/tema/fornitore-tema";
+import { SelettoreTema, type EtichetteTema } from "@/components/tema/selettore-tema";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // L'INTERRUTTORE DEL TEMA DELLA CONSOLE (fase 1, 8/8 — riportato sul tema
@@ -32,47 +33,49 @@ import { useTema } from "@/components/tema/fornitore-tema";
 //     dipende dallo stato ricade nel problema (2) e per giunta si legge sempre
 //     al contrario di quello che uno si aspetta.
 //
-// ── ⚠️ QUESTO PULSANTE HA DUE STATI, IL TEMA NE HA TRE ──
-// È un limite dichiarato, non una svista: da qui si passa fra Giorno e Notte,
-// e non si può tornare a «Sistema». Il comando a tre vie ha bisogno di tre
-// etichette visibili — cioè di testo nuovo in 36 lingue — e quel passo è fuori
-// dal perimetro di questo ciclo. Finché non esiste, «Sistema» resta la scelta
-// predefinita e si cambia dal comando che verrà; premere qui la sostituisce con
-// una scelta esplicita, che è esattamente ciò che l'utente sta chiedendo
-// premendo un interruttore chiaro/scuro.
+// ── ⚠️ IL PULSANTE AVEVA DUE STATI, IL TEMA NE HA TRE (chiuso il 16/8) ──
+// Fino a poche ore fa qui c'era un interruttore chiaro/scuro, e queste righe
+// dichiaravano il limite: da lì non si poteva TORNARE a «Sistema». Chi premeva
+// una volta restava con una scelta esplicita per sempre, e l'unico modo di
+// riavere il sito che segue il computer era svuotare i dati del sito.
+// Un comando che sa solo andare in una direzione non è un comando: è una
+// trappola cortese. Adesso le vie sono tre, come le scelte.
+//
+// ── ⚠️ PERCHÉ `pittura="css"` E NON LE CLASSI DI REACT ──
+// Questa barra è nell'HTML della PRIMA risposta, e React la idrata con
+// l'istantanea del server — che non sa quale tema hai scelto. Con le classi di
+// React la voce evidenziata sarebbe quella sbagliata per un fotogramma a ogni
+// caricamento: lo stesso lampo che la voce 132 toglie dalla pagina, in piccolo
+// e proprio sul comando che dovrebbe governarlo. Il foglio `admin-tema.css`
+// legge invece `:root[data-scelta-tema]`, che lo script d'avvio ha già scritto
+// prima del primo disegno. È la stessa ragione per cui l'icona del vecchio
+// pulsante la sceglieva il CSS.
+//
+// ── LE PAROLE SONO QUELLE DEL SISTEMA OPERATIVO, IN ITALIANO ──
+// «Chiaro», «Scuro», «Automatico»: è la terna che chi legge ha già visto sul
+// proprio telefono e sul proprio computer, quindi non c'è niente da imparare.
+// Sono scritte qui e non nei dizionari perché la console NON è tradotta — è
+// tutta in italiano, per una persona sola. Aggiungere quattro chiavi a 32
+// dizionari per una superficie che non le legge sarebbe debito, non i18n.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** Le tre parole della console. Vedi sopra: qui e non nei dizionari. */
+const ETICHETTE: EtichetteTema = {
+  gruppo: "Aspetto",
+  giorno: "Chiaro",
+  notte: "Scuro",
+  sistema: "Automatico",
+};
+
 export const InterruttoreTema = () => {
-  const { tema, imposta } = useTema();
+  const { scelta, imposta } = useTema();
   return (
-    <button
-      type="button"
-      className="adm-icon-btn"
-      data-testid="admin-tema"
-      aria-label="Cambia tema chiaro/scuro"
-      onClick={() => imposta(tema === "notte" ? "giorno" : "notte")}
-    >
-      {/* luna → si vede quando il tema è scuro, e porta al chiaro */}
-      <svg
-        className="adm-icona-scuro"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z" />
-      </svg>
-      {/* sole → si vede quando il tema è chiaro, e porta allo scuro */}
-      <svg
-        className="adm-icona-chiaro"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="4.2" />
-        <path d="M12 2.8v2.4M12 18.8v2.4M4.5 4.5l1.7 1.7M17.8 17.8l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.5 19.5l1.7-1.7M17.8 6.2l1.7-1.7" />
-      </svg>
-    </button>
+    <SelettoreTema
+      valore={scelta}
+      onCambia={imposta}
+      etichette={ETICHETTE}
+      pittura="css"
+      className="adm-tema-gruppo"
+    />
   );
 };
