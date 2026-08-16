@@ -45,11 +45,11 @@ check(
   "il titolo comunica il conteggio reale",
 );
 check(
-  (await section.locator(".tpl").count()) === 8,
-  "la vetrina mostra otto template reali",
+  (await section.locator(".tpl").count()) === 11,
+  "la vetrina mostra undici template reali",
 );
 check(
-  (await section.locator(".thumb.real img").count()) === 8,
+  (await section.locator(".thumb.real img").count()) === 11,
   "ogni card usa una vera miniatura, non un gradiente finto",
 );
 // ⚠️ L'ORDINE DI QUESTE DUE RIGHE È IL CONTROLLO (12/8). Le miniature nascono
@@ -69,10 +69,10 @@ check(
   await section.locator(".thumb.real img").evaluateAll((images) =>
     images.every((image) => image.naturalWidth > 0 && image.naturalHeight > 0),
   ),
-  "tutte le otto miniature sono caricate e leggibili",
+  "tutte le undici miniature sono caricate e leggibili",
 );
 check(
-  (await section.locator(".cap small").count()) === 8,
+  (await section.locator(".cap small").count()) === 11,
   "ogni template dichiara le dimensioni reali",
 );
 check(

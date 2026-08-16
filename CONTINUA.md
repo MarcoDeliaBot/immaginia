@@ -24,6 +24,53 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la voce 15 entra nel codice: tre hero a livelli veri, visti rendere
+
+*(voce 15 — «Hero: modelli professionali»)*
+
+Il criterio della voce era netto: «completamente modificabile» vuol dire
+**livelli veri** — un modello che è un'immagine sola è un placeholder col
+vestito buono. E il criterio del progetto per costruirli era altrettanto
+netto: mai coordinate che nessuno ha visto rendere.
+
+### I tre hero
+**Hero lancio prodotto** (1920×1080, tech scuro): gerarchia completa —
+kicker, titolo Anton su due righe, sottotitolo, pulsante pill, nota di
+garanzia, e due anelli decorativi che mostrano il colore d'accento.
+**Hero conferenza** (1920×1080): blocco verticale scuro a sinistra col
+titolo Playfair, data gigante Oswald a destra con filetto e dettagli,
+badge «BIGLIETTI» contornato. **Hero studio minimal** (1920×1080):
+carta chiara, segni d'angolo come una stampa tipografica, Montserrat maiuscolo
+spaziata e la parola d'accento in Caveat. Nessuna immagine: sopravvivono
+offline e in demo, e ogni parola resta un livello che si sposta.
+
+### Il metodo: costruiti e verificati nell'editor vero
+I JSON nascono da un generatore con i campi identici ai template esistenti,
+ma **la verità è il render**: `scripts/renders-hero.mjs` apre /demo, carica
+ogni hero con `window.__ed.loadJson` — cioè la normalizzazione vera che usano
+i progetti delle persone — conta gli oggetti vivi (11, 13, 15) e **ritaglia
+la miniatura dal render di fabric stesso** (`toDataURL` sull'area dell'oggetto
+`clip`): 960×540, sedicesimi esatti, come la convenzione del catalogo
+(506×632 per un 1080×1350). Nessuna miniatura disegnata a mano.
+
+⚠️ Due difetti trovati durante la costruzione, entrambi corretti: la prima
+ripresa ritagliava la finestra invece della pagina (il pulsante spariva), e
+la vetrina della landing tagliava a 8 — i tre hero, ultimi dell'elenco, non
+sarebbero MAI comparsi: un lavoro consegnato e invisibile. La vetrina passa a
+11 e la e2e che conta le card passa da 8 a 11 con lei.
+
+### Prove
+`tsc` pulito, eslint pulito. `tests/hero-templates.test.ts` 4/4: i tre id con
+nome e misure, **almeno 8 oggetti vivi e 4 testi** per dire «a livelli»
+(gerarchia tipografica, non un'immagine sola), le miniature esistono su
+disco (una card senza file è un gradiente finto), gli id unici.
+`tests/template-builtin-differito.test.ts` aggiornato ai 17 built-in.
+`e2e/test-landing-templates.mjs` a 11 card. `scripts/renders-hero.mjs`
+riuscito 3/3 sull'editor vero, build di produzione verde, suite completa
+verde. ⚠️ **Il giudizio estetico finale non è mio**: le miniature
+(`public/templates/hero-*.png`) sono lì da guardare — il render è provato,
+il gusto spetta a Marco.
+
 ## 16 agosto 2026 — la voce 107 entra nel codice: l'AI legge l'inglese, la persona vede quale
 
 *(voce 107, richiesta di Marco dell'11/8)*
