@@ -899,10 +899,21 @@ export default function VideoStudioPage() {
     }
   };
 
+  // ⚠️ `modoInq` e `selId` sono fra le dipendenze, e non e' pignoleria (15/8).
+  // Mentre si inquadra il fotogramma si disegna INTERO, apposta; uscendo dalla
+  // modalita' cambia solo `modoInq` — `clips` no, il ritaglio e' stato scritto
+  // durante il trascinamento — quindi senza queste due il canvas NON si
+  // ridisegnava: si premeva «Fatto» e l'anteprima continuava a mostrare il
+  // fotogramma intero, mentre il file esportato usciva ritagliato. Cioe'
+  // esattamente il difetto che questa voce e' nata per chiudere, «l'anteprima
+  // promette una cosa e il file ne consegna un'altra», ma al contrario.
+  // Misurato in browser: 3 secondi dopo «Fatto», zero pixel cambiati.
+  // `selId` per la stessa ragione: cambiando clip selezionata cambia QUALE
+  // clip va disegnata intera.
   useEffect(() => {
     drawFrame(curRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clips, resId]);
+  }, [clips, resId, modoInq, selId]);
 
   useEffect(() => () => stop(), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -2482,16 +2493,16 @@ export default function VideoStudioPage() {
                     type="button"
                     data-testid="keyframe-aggiungi"
                     onClick={aggiungiKeyframe}
-                    className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[12px] font-medium text-slate-600 transition hover:border-primary/50"
+                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
                   >
-                    <Plus className="size-3.5" />
+                    <Plus className="size-4" />
                     {t("video.keyframeAggiungi")}
                   </button>
-                  <label className="ml-auto flex items-center gap-1 text-[12px] text-slate-500">
+                  <label className="ml-auto flex items-center gap-1 text-[13px] text-slate-500">
                     {t("video.keyframeCurva")}
                     <select
                       data-testid="keyframe-curva"
-                      className="rounded-md border px-1.5 py-1 text-[12px]"
+                      className="rounded-md border px-2 py-1.5 text-[13px]"
                       value={
                         sel.keyframes.find((k) => Math.abs(k.t - localeSel()) < 1e-3)?.easing ??
                         "lineare"
