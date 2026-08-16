@@ -2454,4 +2454,6 @@ export const ro: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nu conține teme",
   "planner.temi.inCorso": "Se aplică alegerea ta…",
   "planner.temi.passoRemotoFatto": "Modificarea din contul tău este deja salvată. A rămas doar pasul de pe acest dispozitiv: reia aceeași alegere.",
+  "editor.panel.close": "Închide panoul",
+  "editor.panel.open": "Deschide panoul",
 };

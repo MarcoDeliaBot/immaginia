@@ -2454,4 +2454,6 @@ export const ca: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "no conté temes",
   "planner.temi.inCorso": "Aplicant la teva tria…",
   "planner.temi.passoRemotoFatto": "El canvi al teu compte ja està desat. Només queda el pas en aquest dispositiu: repeteix la mateixa tria.",
+  "editor.panel.close": "Tanca el tauler",
+  "editor.panel.open": "Obre el tauler",
 };

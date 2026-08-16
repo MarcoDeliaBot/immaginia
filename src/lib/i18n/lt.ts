@@ -2454,4 +2454,6 @@ export const lt: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nėra jokių temų",
   "planner.temi.inCorso": "Taikau tavo pasirinkimą…",
   "planner.temi.passoRemotoFatto": "Pakeitimas tavo paskyroje jau išsaugotas. Liko tik žingsnis šiame įrenginyje: pakartok tą patį pasirinkimą.",
+  "editor.panel.close": "Uždaryti skydelį",
+  "editor.panel.open": "Atidaryti skydelį",
 };

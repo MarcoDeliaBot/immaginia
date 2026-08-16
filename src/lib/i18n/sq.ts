@@ -2451,4 +2451,6 @@ export const sq: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nuk përmban tema",
   "planner.temi.inCorso": "Po zbatoj zgjedhjen tënde…",
   "planner.temi.passoRemotoFatto": "Ndryshimi në llogarinë tënde është ruajtur tashmë. Mbetet vetëm hapi në këtë pajisje: provo sërish të njëjtën zgjedhje.",
+  "editor.panel.close": "Mbyll panelin",
+  "editor.panel.open": "Hap panelin",
 };

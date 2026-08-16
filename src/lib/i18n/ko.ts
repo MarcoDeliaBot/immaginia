@@ -2366,4 +2366,6 @@ export const ko: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "테마가 없습니다",
   "planner.temi.inCorso": "선택을 적용하는 중…",
   "planner.temi.passoRemotoFatto": "계정의 변경 사항은 이미 저장되었습니다. 이 기기에서의 단계만 남았습니다. 같은 선택을 다시 시도하세요.",
+  "editor.panel.close": "패널 닫기",
+  "editor.panel.open": "패널 열기",
 };

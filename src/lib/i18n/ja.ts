@@ -2366,4 +2366,6 @@ export const ja: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "テーマが含まれていません",
   "planner.temi.inCorso": "選択を適用しています…",
   "planner.temi.passoRemotoFatto": "アカウント側の変更はすでに保存されています。残っているのはこの端末での手順だけです。同じ選択をもう一度お試しください。",
+  "editor.panel.close": "パネルを閉じる",
+  "editor.panel.open": "パネルを開く",
 };

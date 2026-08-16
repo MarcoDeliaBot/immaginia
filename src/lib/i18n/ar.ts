@@ -2366,4 +2366,6 @@ export const ar: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "لا يحتوي على سمات",
   "planner.temi.inCorso": "يجري تطبيق اختيارك…",
   "planner.temi.passoRemotoFatto": "تم بالفعل حفظ التغيير في حسابك. لم تبقَ سوى الخطوة على هذا الجهاز: أعد المحاولة بالاختيار نفسه.",
+  "editor.panel.close": "أغلق اللوحة",
+  "editor.panel.open": "افتح اللوحة",
 };

@@ -2454,4 +2454,6 @@ export const ga: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "níl aon téama ann",
   "planner.temi.inCorso": "Do rogha á cur i bhfeidhm…",
   "planner.temi.passoRemotoFatto": "Tá an t-athrú i do chuntas sábháilte cheana. Níl fágtha ach an chéim ar an ngléas seo: bain triail as an rogha chéanna arís.",
+  "editor.panel.close": "Dún an painéal",
+  "editor.panel.open": "Oscail an painéal",
 };

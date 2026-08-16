@@ -2454,4 +2454,6 @@ export const pl: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nie zawiera motywów",
   "planner.temi.inCorso": "Stosuję Twój wybór…",
   "planner.temi.passoRemotoFatto": "Zmiana na Twoim koncie jest już zapisana. Został tylko krok na tym urządzeniu: powtórz ten sam wybór.",
+  "editor.panel.close": "Zamknij panel",
+  "editor.panel.open": "Otwórz panel",
 };

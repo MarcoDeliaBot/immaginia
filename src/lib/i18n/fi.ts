@@ -2454,4 +2454,6 @@ export const fi: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ei sisällä teemoja",
   "planner.temi.inCorso": "Otetaan valintaasi käyttöön…",
   "planner.temi.passoRemotoFatto": "Muutos tililläsi on jo tallennettu. Vain tämän laitteen vaihe on jäljellä: toista sama valinta.",
+  "editor.panel.close": "Sulje paneeli",
+  "editor.panel.open": "Avaa paneeli",
 };

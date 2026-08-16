@@ -2454,4 +2454,6 @@ export const et: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ei sisalda teemasid",
   "planner.temi.inCorso": "Rakendan sinu valikut…",
   "planner.temi.passoRemotoFatto": "Muudatus sinu kontol on juba salvestatud. Jäänud on ainult samm selles seadmes: korda sama valikut.",
+  "editor.panel.close": "Sulge paneel",
+  "editor.panel.open": "Ava paneel",
 };

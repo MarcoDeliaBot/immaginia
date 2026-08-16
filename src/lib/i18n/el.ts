@@ -2454,4 +2454,6 @@ export const el: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "δεν περιέχει θέματα",
   "planner.temi.inCorso": "Εφαρμόζω την επιλογή σου…",
   "planner.temi.passoRemotoFatto": "Η αλλαγή στον λογαριασμό σου έχει ήδη αποθηκευτεί. Μένει μόνο το βήμα σε αυτή τη συσκευή: επανάλαβε την ίδια επιλογή.",
+  "editor.panel.close": "Κλείσιμο του πίνακα",
+  "editor.panel.open": "Άνοιγμα του πίνακα",
 };

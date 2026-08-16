@@ -2454,4 +2454,6 @@ export const no: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "inneholder ingen temaer",
   "planner.temi.inCorso": "Bruker valget ditt…",
   "planner.temi.passoRemotoFatto": "Endringen på kontoen din er allerede lagret. Bare steget på denne enheten gjenstår: gjenta det samme valget.",
+  "editor.panel.close": "Lukk panelet",
+  "editor.panel.open": "Åpne panelet",
 };

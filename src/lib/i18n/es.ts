@@ -2454,4 +2454,6 @@ export const es: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "no contiene temas",
   "planner.temi.inCorso": "Aplicando tu elección…",
   "planner.temi.passoRemotoFatto": "El cambio en tu cuenta ya está guardado. Solo queda el paso en este dispositivo: repite la misma elección.",
+  "editor.panel.close": "Cerrar el panel",
+  "editor.panel.open": "Abrir el panel",
 };

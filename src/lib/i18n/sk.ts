@@ -2454,4 +2454,6 @@ export const sk: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "neobsahuje žiadne motívy",
   "planner.temi.inCorso": "Uplatňujem tvoju voľbu…",
   "planner.temi.passoRemotoFatto": "Zmena vo tvojom účte je už uložená. Zostáva len krok v tomto zariadení: zopakuj rovnakú voľbu.",
+  "editor.panel.close": "Zavrieť panel",
+  "editor.panel.open": "Otvoriť panel",
 };

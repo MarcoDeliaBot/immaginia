@@ -2454,4 +2454,6 @@ export const sl: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ne vsebuje tem",
   "planner.temi.inCorso": "Uveljavljam tvojo izbiro…",
   "planner.temi.passoRemotoFatto": "Sprememba v tvojem računu je že shranjena. Ostane le korak v tej napravi: ponovi isto izbiro.",
+  "editor.panel.close": "Zapri ploščo",
+  "editor.panel.open": "Odpri ploščo",
 };

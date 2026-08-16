@@ -2454,4 +2454,6 @@ export const hr: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ne sadrži teme",
   "planner.temi.inCorso": "Primjenjujem tvoj odabir…",
   "planner.temi.passoRemotoFatto": "Promjena na tvom računu već je spremljena. Ostaje samo korak na ovom uređaju: ponovi isti odabir.",
+  "editor.panel.close": "Zatvori ploču",
+  "editor.panel.open": "Otvori ploču",
 };

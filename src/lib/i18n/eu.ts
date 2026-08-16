@@ -2454,4 +2454,6 @@ export const eu: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ez du gairik",
   "planner.temi.inCorso": "Zure aukera aplikatzen…",
   "planner.temi.passoRemotoFatto": "Zure kontuko aldaketa gordeta dago jada. Gailu honetako urratsa baino ez da geratzen: errepikatu aukera bera.",
+  "editor.panel.close": "Itxi panela",
+  "editor.panel.open": "Ireki panela",
 };

@@ -2454,4 +2454,6 @@ export const lv: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nesatur tēmas",
   "planner.temi.inCorso": "Piemēroju tavu izvēli…",
   "planner.temi.passoRemotoFatto": "Izmaiņas tavā kontā jau ir saglabātas. Atlicis tikai solis šajā ierīcē: atkārto to pašu izvēli.",
+  "editor.panel.close": "Aizvērt paneli",
+  "editor.panel.open": "Atvērt paneli",
 };

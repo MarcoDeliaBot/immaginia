@@ -2454,4 +2454,6 @@ export const mt: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ma fih ebda tema",
   "planner.temi.inCorso": "Qed napplika l-għażla tiegħek…",
   "planner.temi.passoRemotoFatto": "Il-bidla fil-kont tiegħek diġà ġiet issejvjata. Jibqa’ biss il-pass fuq dan l-apparat: erġa’ agħżel l-istess.",
+  "editor.panel.close": "Agħlaq il-pannell",
+  "editor.panel.open": "Iftaħ il-pannell",
 };

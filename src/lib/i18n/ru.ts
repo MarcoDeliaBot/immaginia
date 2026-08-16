@@ -2451,4 +2451,6 @@ export const ru: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "не содержит тем",
   "planner.temi.inCorso": "Применяю твой выбор…",
   "planner.temi.passoRemotoFatto": "Изменение в твоём аккаунте уже сохранено. Остался только шаг на этом устройстве: повтори тот же выбор.",
+  "editor.panel.close": "Закрыть панель",
+  "editor.panel.open": "Открыть панель",
 };

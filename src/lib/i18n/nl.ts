@@ -2454,4 +2454,6 @@ export const nl: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "bevat geen thema’s",
   "planner.temi.inCorso": "Je keuze wordt toegepast…",
   "planner.temi.passoRemotoFatto": "De wijziging in je account is al opgeslagen. Alleen de stap op dit apparaat blijft over: probeer dezelfde keuze opnieuw.",
+  "editor.panel.close": "Paneel sluiten",
+  "editor.panel.open": "Paneel openen",
 };

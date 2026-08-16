@@ -2454,4 +2454,6 @@ export const is: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "inniheldur engin þemu",
   "planner.temi.inCorso": "Beiti valinu þínu…",
   "planner.temi.passoRemotoFatto": "Breytingin á reikningnum þínum er þegar vistuð. Aðeins skrefið í þessu tæki er eftir: endurtaktu sama valið.",
+  "editor.panel.close": "Loka spjaldinu",
+  "editor.panel.open": "Opna spjaldið",
 };

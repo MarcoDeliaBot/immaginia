@@ -2366,4 +2366,6 @@ export const zh: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "不包含主题",
   "planner.temi.inCorso": "正在应用你的选择…",
   "planner.temi.passoRemotoFatto": "你账户中的更改已保存，只剩下本设备上的这一步：请重试相同的选择。",
+  "editor.panel.close": "关闭面板",
+  "editor.panel.open": "打开面板",
 };

@@ -2454,4 +2454,6 @@ export const be: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "не ўтрымлівае тэм",
   "planner.temi.inCorso": "Ужываю твой выбар…",
   "planner.temi.passoRemotoFatto": "Змена ў тваім уліковым запісе ўжо захавана. Застаўся толькі крок на гэтай прыладзе: паўтары той жа выбар.",
+  "editor.panel.close": "Закрыць панэль",
+  "editor.panel.open": "Адкрыць панэль",
 };

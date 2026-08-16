@@ -2454,4 +2454,6 @@ export const hu: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nem tartalmaz témát",
   "planner.temi.inCorso": "Alkalmazom a választásodat…",
   "planner.temi.passoRemotoFatto": "A fiókodban a módosítás már mentve van. Csak az ezen az eszközön lévő lépés maradt: ismételd meg ugyanazt a választást.",
+  "editor.panel.close": "Panel bezárása",
+  "editor.panel.open": "Panel megnyitása",
 };
