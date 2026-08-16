@@ -2366,4 +2366,8 @@ export const ar: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "لا يحتوي على سمات",
   "planner.temi.inCorso": "يجري تطبيق اختيارك…",
   "planner.temi.passoRemotoFatto": "تم بالفعل حفظ التغيير في حسابك. لم تبقَ سوى الخطوة على هذا الجهاز: أعد المحاولة بالاختيار نفسه.",
+  "ai.tenuta.titolo": "تم إنشاؤها، لكن لم يتم حفظها ضمن صورك.",
+  "ai.tenuta.spiega": "لم تفقدها: إنها بالفعل على لوحة العمل. إعادة المحاولة تحفظ الصورة نفسها، فهي لا تنشئ صورة جديدة ولا تستهلك عملية ثانية.",
+  "ai.tenuta.riprova": "أعد محاولة الحفظ",
+  "ai.tenuta.ok": "تم الحفظ. ستجدها ضمن صورك.",
 };

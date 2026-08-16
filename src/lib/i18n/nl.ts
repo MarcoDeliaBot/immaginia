@@ -2454,4 +2454,8 @@ export const nl: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "bevat geen thema’s",
   "planner.temi.inCorso": "Je keuze wordt toegepast…",
   "planner.temi.passoRemotoFatto": "De wijziging in je account is al opgeslagen. Alleen de stap op dit apparaat blijft over: probeer dezelfde keuze opnieuw.",
+  "ai.tenuta.titolo": "Gegenereerd, maar niet opgeslagen bij je afbeeldingen.",
+  "ai.tenuta.spiega": "Je bent hem niet kwijt: hij staat al op het canvas. Opnieuw proberen bewaart precies deze afbeelding — het maakt er geen nieuwe en gebruikt geen tweede bewerking.",
+  "ai.tenuta.riprova": "Opslaan opnieuw proberen",
+  "ai.tenuta.ok": "Opgeslagen. Je vindt hem bij je afbeeldingen.",
 };

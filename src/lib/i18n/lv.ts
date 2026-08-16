@@ -2454,4 +2454,8 @@ export const lv: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nesatur tēmas",
   "planner.temi.inCorso": "Piemēroju tavu izvēli…",
   "planner.temi.passoRemotoFatto": "Izmaiņas tavā kontā jau ir saglabātas. Atlicis tikai solis šajā ierīcē: atkārto to pašu izvēli.",
+  "ai.tenuta.titolo": "Izveidots, bet nav saglabāts tavos attēlos.",
+  "ai.tenuta.spiega": "Tu to neesi pazaudējis: tas jau ir uz audekla. Atkārtots mēģinājums saglabā to pašu attēlu — tas neizveido jaunu un nepatērē otru darbību.",
+  "ai.tenuta.riprova": "Mēģināt saglabāt vēlreiz",
+  "ai.tenuta.ok": "Saglabāts. Tu to atradīsi savos attēlos.",
 };

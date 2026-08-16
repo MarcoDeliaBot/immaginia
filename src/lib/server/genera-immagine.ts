@@ -165,7 +165,17 @@ export const misureDelloEsito = (esito: EsitoGenerazione): Misura | null => {
  */
 export const generaEConsegna = async (
   fonti: FontiImmagine,
-  richiesta: { readonly prompt: string; readonly chiesta: ProporzioneChiesta },
+  richiesta: {
+    readonly prompt: string;
+    readonly chiesta: ProporzioneChiesta;
+    /**
+     * La chiave con cui conservare l'immagine, e con cui **ripetere solo la
+     * conservazione** se non riesce (voce 131). Arriva da fuori perché deve
+     * esistere prima del tentativo: una chiave decisa dentro chi conserva
+     * sarebbe diversa a ogni giro, e la riprova produrrebbe un secondo file.
+     */
+    readonly chiaveConservazione: string;
+  },
   dipendenze: DipendenzeConsegna,
 ): Promise<EsitoGenerazione> => {
   const fonte = await ottieniImmagine(fonti);
@@ -183,6 +193,7 @@ export const generaEConsegna = async (
       contentType: fonte.type,
       prompt: richiesta.prompt,
       chiesta: richiesta.chiesta,
+      chiaveConservazione: richiesta.chiaveConservazione,
     },
     dipendenze,
   );

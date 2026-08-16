@@ -2454,4 +2454,8 @@ export const hu: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nem tartalmaz témát",
   "planner.temi.inCorso": "Alkalmazom a választásodat…",
   "planner.temi.passoRemotoFatto": "A fiókodban a módosítás már mentve van. Csak az ezen az eszközön lévő lépés maradt: ismételd meg ugyanazt a választást.",
+  "ai.tenuta.titolo": "Elkészült, de nem került a képeid közé.",
+  "ai.tenuta.spiega": "Nem veszett el: már a vásznon van. Az újrapróbálkozás ugyanezt a képet menti el — nem készít újat, és nem használ el egy második műveletet.",
+  "ai.tenuta.riprova": "Mentés újra",
+  "ai.tenuta.ok": "Elmentve. Megtalálod a képeid között.",
 };
