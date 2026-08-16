@@ -24,6 +24,60 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la voce 43 si chiude: il corpo scelto a mano resta quello scelto
+
+*(voce 43 — «rifiniture dei diagrammi»)*
+
+**FATTO.** La voce era già per metà su main (`e29f623c`, un'altra sessione): il
+testo che resta dentro la forma e la freccia che si cancella per intero c'erano
+già. Quello che mancava è **il corpo scelto a mano dal pannello**, ed è chiuso.
+
+**Il difetto, detto senza gergo.** Dentro una casella di diagramma la scritta si
+rimisura da sola a ogni gesto, e la misura riparte da un **tetto**. Il pannello
+del corpo spostava solo il numero che si *vede*, non il tetto: si sceglieva 44,
+si spostava la casella, e il 44 tornava indietro da solo. Nessun errore, nessun
+avviso — solo il lavoro che si disfa. Adesso il pannello sposta il tetto.
+
+**E la casella del corpo non consegna più spazzatura.** Chiamava la funzione a
+ogni tasto: scrivere «44» erano **due** scelte (4, poi 44), quindi due Annulla,
+col 4 che nel frattempo diventava pure il tetto; e svuotarla per riscriverla
+mandava giù `parseInt("") = NaN`, che nel progetto salvato diventa `null` — una
+scritta senza corpo, che si scopre solo riaprendo. Ora mentre si scrive c'è una
+**bozza** che vive solo nel pannello: il numero esce con Invio o uscendo dal
+campo, e solo se è un numero buono. `Esc` la butta via. Il «+» e il «−» non
+passano dalla bozza: un clic è già un gesto finito.
+
+**⚠️ Due cose che stavano per sparire in silenzio, ritrovate allineando il ramo
+a main.** La riscrittura che ha spezzato `shape-text.ts` in involucro +
+motore differito ha lasciato indietro: (a) la chiave `fitFontSize`, che senza
+essere salvata fa sì che alla riapertura del progetto la **prima** modifica
+riscriva la scelta dell'utente; (b) la guardia `if (!t.group)` in
+`object:modified`. Quest'ultima è una **regressione arrivata su main**: dentro
+una selezione multipla Fabric riscrive le coordinate dei figli in coordinate del
+gruppo, quindi la differenza fra il centro della scritta e quello della forma
+non è uno scostamento — è spazzatura, e al primo spostamento la scritta parte
+per la tangente. La prova unitaria l'ha colta subito (`la scritta è a 559px dal
+centro della sua forma`), e adesso è rimessa.
+
+**⚠️ E il controllo di mutazione ha detto una cosa che non sapevo.** Togliendo
+`o.baseFontSize = corpo` la suite in browser resta **verde**; togliendo la riga
+gemella in `onModified`, **pure**. Le due strade si coprono a vicenda: la prova
+morde solo togliendole **entrambe** (94/98, quattro rossi tutti nella sezione
+nuova). Non è una prova che passa per il motivo sbagliato — è un comportamento
+garantito due volte — ma senza provarlo non lo si sapeva, e ora è scritto.
+
+**Provato:** `tsc` pulito · `lint` pulito · unitari **3875/3876** · in browser
+**98/98** su `test-diagram.mjs` e il **gruppo intero** `editor-color` a 32 suite
+verdi, 0 rosse. Prova rossa e prova verde eseguite e lette, non dedotte.
+
+⚠️ **L'unico rosso degli unitari non è di questo lavoro**: `planner-font-pdf`
+cerca `NotoSansTC-Variable.ttf`, che uno **sparse-checkout** di questo worktree
+esclude dal disco (`!/public/planner-fonts/NotoSansTC-Variable.ttf`). Fallisce
+identico su main pulito, e questo ramo non tocca né `planner` né `public/`.
+
+⚠️ **La cache di Playwright su questa macchina è stantia** e le prove in browser
+non partono senza `CHROMIUM_PATH=/opt/google/chrome/chrome`. È esattamente il
+difetto della **voce 143**, che è di un altro agente: riportato, non corretto.
 ## 16 agosto 2026 — la voce 6 si chiude: il ritaglio si vede dove si guarda, e il file lo conferma
 
 *(voce 6 — «Studio Video: transizioni, ritaglio e keyframe»)*
