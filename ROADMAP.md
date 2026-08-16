@@ -12,6 +12,9 @@
 | 143 | Claude Code | 16/8 | selettore browser per l'automazione — cantiere aperto, file non committati |
 | 138 | Claude Code | 16/8 | libreria creativa unificata — 🔵 in lavorazione nella graduatoria |
 | 107 · tranche 2 | ZCode | 16/8 | anteprima prompt nella barra AI editor — parte quando la 143 si libera (stessa area) |
+| 106 | ZCode | 16/8 | proporzioni native: percorso server che dà 1024×1024 — area generazione, provata su tutti i rapporti |
+| 133 | ZCode | 16/8 | limiti dei piani in configurazione Admin versionata — area server/Admin, fonte unica |
+| 96 | ZCode | 16/8 | limiti veri sulla pagina di confronto — la bugia viva del limite giornaliero inesistente |
 
 
 > **Riconciliazione Windows/Linux e versione pubblicata leggibile — 14 agosto
