@@ -4653,6 +4653,21 @@ const CODA_CANONICA = [
   { voce: 113, nome: "il pennello dice cosa vuole, non solo dove", stato: "Il pennello dice cosa vuole, non solo dove", pubblica: null },
   { voce: 114, nome: "il confronto prima e dopo dentro una operazione", stato: "Il confronto prima e dopo dentro una operazione", pubblica: null },
   { voce: 115, nome: "una diapositiva-immagine torna modificabile", stato: "Una diapositiva-immagine torna modificabile", pubblica: null },
+  { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
+  { voce: 143, nome: "rilevamento affidabile del browser", stato: "Rilevamento affidabile del browser", pubblica: null },
+  { voce: 144, nome: "sei difetti navigazione e scrittura editor", stato: "Sei difetti di navigazione e scrittura", pubblica: null },
+  { voce: 145, nome: "roadmap pubblica professionale e riservata", stato: "Roadmap pubblica professionale, sintetica e riservata", pubblica: null },
+  { voce: 146, nome: "salvataggio affidabile e salva ora", stato: "Salvataggio affidabile e comando manuale visibile", pubblica: null },
+  { voce: 147, nome: "due mesi gratis solo sul pagamento annuale", stato: "Due mesi gratis solo sul pagamento annuale", pubblica: null },
+  { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
+  { voce: 149, nome: "style e remix", stato: "Style/Remix", pubblica: null },
+  { voce: 150, nome: "memories", stato: "Memories", pubblica: null },
+  { voce: 151, nome: "collaborative book", stato: "Collaborative Book", pubblica: null },
+  { voce: 152, nome: "riflusso intelligente del formato", stato: "Riflusso intelligente del formato", pubblica: null },
+  { voce: 153, nome: "ai canvas", stato: "AI canvas", pubblica: null },
+  { voce: 154, nome: "tabelle professionali", stato: "Tabelle professionali", pubblica: null },
+  { voce: 155, nome: "strumenti creativi strutturali", stato: "Strumenti creativi strutturali", pubblica: null },
+  { voce: 156, nome: "traduzione completa delle immagini", stato: "Traduzione completa delle immagini", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

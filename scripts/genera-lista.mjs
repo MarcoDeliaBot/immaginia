@@ -91,6 +91,7 @@ const PARZIALI = new Set([
   // ⚠️ E il testo non nomina piu' l'assenza di commit: e' una frase che si
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
   "105",
+  "142", "143", "145", "146", "147",
 ]);
 const IN_LAVORAZIONE = new Set(["138"]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92"]);
