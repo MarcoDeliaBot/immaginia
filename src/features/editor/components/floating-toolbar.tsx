@@ -28,12 +28,6 @@ import { isTextType } from "@/features/editor/utils";
 import { removeBackground } from "@/lib/remove-bg";
 import { eSfondoPagina } from "@/features/editor/utils/page-background";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
-import {
-  avviaElaborazione,
-  corsaConImmagine,
-  erroreElaborazione,
-  fineElaborazione,
-} from "@/features/editor/utils/editor-elaborazione";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
@@ -292,6 +286,18 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
     // Stesso identico giro del pannello, e ora **la stessa riga**: il
     // completamento aspetta l'inserimento vero, e l'errore sale sull'immagine
     // col «Riprova» invece di scivolare via in un angolo dello schermo.
+    const nucleo = await import(
+      "@/features/editor/utils/editor-elaborazione"
+    ).catch((errore) => {
+      console.error("[elaborazione] core non caricato", errore);
+      return null;
+    });
+    if (!nucleo) {
+      setBgLoading(false);
+      toast.error(t("removeBg.error"));
+      return;
+    }
+    const { corsaConImmagine } = nucleo;
     await corsaConImmagine({
       canvas: editor?.canvas,
       ancora: selectedObject,
@@ -321,6 +327,17 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
     const c = editor?.canvas;
     if (!c) return;
     const oggetto = c.getActiveObject() ?? undefined;
+    const nucleo = await import(
+      "@/features/editor/utils/editor-elaborazione"
+    ).catch((errore) => {
+      console.error("[elaborazione] core non caricato", errore);
+      return null;
+    });
+    if (!nucleo) {
+      toast.error(t("images.uploadFailed"));
+      return;
+    }
+    const { avviaElaborazione, erroreElaborazione, fineElaborazione } = nucleo;
     if (!avviaElaborazione(c, oggetto, "elab.generico")) return;
     try {
       const { adattaRiquadroAncheDalServer } = await import(

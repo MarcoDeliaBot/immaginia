@@ -8,6 +8,7 @@ import {
   ascoltaElaborazione,
   chiudiErrore,
   faseVisibile,
+  fineElaborazione,
   leggiElaborazione,
   SOGLIA_MOSTRA_MS,
 } from "@/features/editor/utils/editor-elaborazione";
@@ -70,6 +71,16 @@ export const StatoElaborazione = ({ canvas }: Props) => {
     return () => clearInterval(id);
   }, [stato, tick]);
 
+  // ── Il completamento si ritira da solo ──
+  // ⚠️ Nessun timer suo: il tick da mezzo secondo qui sopra continua a girare
+  // finché uno stato c'è, e quando la finestra di «completata» è passata lo
+  // stato esaurito viene tolto qui. Senza, resterebbe nella `WeakMap` a far
+  // ticchettare l'intervallo per sempre.
+  useEffect(() => {
+    if (!canvas || !stato || stato.completataDa === undefined) return;
+    if (faseVisibile(stato, Date.now()) === "niente") fineElaborazione(canvas);
+  }, [canvas, stato, tick]);
+
   // ── Insegue l'oggetto: al render, e a ogni cosa che muove la vista ──
   useEffect(() => {
     if (!canvas || !stato) {
@@ -91,6 +102,7 @@ export const StatoElaborazione = ({ canvas }: Props) => {
 
   const fase = faseVisibile(stato, Date.now());
   if (fase === "niente") return null;
+
 
   const stile = {
     left: riquadro.left,
@@ -134,18 +146,28 @@ export const StatoElaborazione = ({ canvas }: Props) => {
 
   return (
     <div
-      data-testid="elaborazione-strato"
+      // ⚠️ Un `data-testid` diverso per il completamento, e non è pedanteria:
+      // le prove che pretendono «a lavoro finito non resta lo strato» devono
+      // continuare a vedere sparire lo strato, non trovarne uno che dice
+      // «Fatto» e chiamarlo attesa.
+      data-testid={fase === "completata" ? "elaborazione-completata" : "elaborazione-strato"}
       data-fase={fase}
       className="elab-strato"
       style={stile}
       // Un lettore di schermo deve sapere che sta succedendo qualcosa: senza,
-      // l'attesa è silenziosa esattamente per chi non vede l'animazione.
+      // l'attesa è silenziosa esattamente per chi non vede l'animazione. E vale
+      // anche per la fine: «completata» è uno dei tre stati, non un dettaglio.
       role="status"
       aria-live="polite"
     >
-      <span className="elab-scansione" aria-hidden />
+      {/* Nessuna banda su «completata»: lì non sta più scorrendo niente. */}
+      {fase !== "completata" && <span className="elab-scansione" aria-hidden />}
       <span className="elab-messaggio">
-        {fase === "rassicura" ? t("elab.quasi") : t(stato.messaggio)}
+        {fase === "completata"
+          ? t("draw.done")
+          : fase === "rassicura"
+            ? t("elab.quasi")
+            : t(stato.messaggio)}
       </span>
     </div>
   );

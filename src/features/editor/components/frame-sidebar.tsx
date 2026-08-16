@@ -25,8 +25,12 @@ import {
   COLLAGE_RATIOS,
 } from "@/features/editor/utils/collage";
 
+import { toast } from "sonner";
+
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
+import { leggiTutti } from "@/features/editor/utils/frame-fill-run";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface FrameSidebarProps {
@@ -58,38 +62,70 @@ export const FrameSidebar = ({
   const [collageRatio, setCollageRatio] = useState<string>("square");
   const [collageGap, setCollageGap] = useState(12);
   const [collageMsg, setCollageMsg] = useState<string | null>(null);
+  const [collageStato, setCollageStato] = useState<
+    "fermo" | "in-corso" | "fatto" | "errore"
+  >("fermo");
   const multiRef = useRef<HTMLInputElement>(null);
+
+  /**
+   * Legge un file come data URL, e **non fallisce mai**: `null` vuol dire «non
+   * si e' potuto leggere», ed e' un esito come un altro.
+   *
+   * ⚠️ QUI C'ERA UN CONTATORE CHE POTEVA NON ARRIVARE MAI A ZERO (voce 95).
+   * `pending` si scalava solo dentro `onload`, e `onerror`/`onabort` non
+   * esistevano in questo file: un solo file illeggibile bloccava tutto in
+   * silenzio, stato di attesa compreso. Il difetto non era la guardia mancante,
+   * era il disegno — adesso la chiusura la garantisce `Promise.all`.
+   */
+  const leggiDataUrl = (file: File): Promise<string | null> =>
+    new Promise((risolvi) => {
+      const reader = new FileReader();
+      reader.onload = () =>
+        risolvi(typeof reader.result === "string" ? reader.result : null);
+      reader.onerror = () => risolvi(null);
+      reader.onabort = () => risolvi(null);
+      reader.readAsDataURL(file);
+    });
 
   // Riempimento in blocco (26/7): riempire otto celle una per una, ogni volta
   // selezionando e cercando il file, e il momento in cui si smette di usare un
   // collage.
-  const onPickMany = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const onPickMany = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []).filter((file) =>
       file.type.startsWith("image/"),
     );
     event.target.value = "";
     if (!files.length) return;
-    setCollageMsg(null);
-    let pending = files.length;
-    const urls: string[] = new Array(files.length);
-    files.forEach((file, index) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") urls[index] = reader.result;
-        pending -= 1;
-        // Si aspetta che TUTTE siano lette prima di piazzarle: altrimenti
-        // l'ordine dipenderebbe da quale file finisce di caricarsi per primo,
-        // cioe dalla dimensione, cioe dal caso.
-        if (pending === 0) {
-          const placed = editor?.fillEmptyFrames(urls.filter(Boolean)) ?? 0;
-          setCollageMsg(
-            placed > 0 ? t("collage.filled", { n: placed }) : t("collage.noEmpty"),
-          );
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+    // ── I TRE STATI, E DALLA PRIMA RIGA (voce 95) ──
+    // ⚠️ «Sto lavorando» comincia PRIMA della lettura, non dopo: la lettura fa
+    // parte dell'attesa, e nella stesura precedente stava dentro un ramo che
+    // un file illeggibile impediva di raggiungere.
+    setCollageStato("in-corso");
+    setCollageMsg(t("elab.generico"));
+    // Si aspettano TUTTE prima di piazzarle: altrimenti l'ordine dipenderebbe
+    // da quale file finisce di leggersi per primo, cioe dalla dimensione, cioe
+    // dal caso. I buchi restano al loro posto e li conta `fillEmptyFrames`.
+    const letti = await leggiTutti(files, leggiDataUrl);
+    const esito = await editor?.fillEmptyFrames(letti);
+    if (!esito || esito.tentate === 0) {
+      setCollageStato("fatto");
+      setCollageMsg(t("collage.noEmpty"));
+      return;
+    }
+    if (esito.entrate === 0) {
+      setCollageStato("errore");
+      setCollageMsg(t("toast.errorRetry"));
+      return;
+    }
+    const parziale = esito.entrate < esito.tentate;
+    setCollageStato(parziale ? "errore" : "fatto");
+    setCollageMsg(
+      parziale
+        ? `${t("collage.filled", { n: esito.entrate })} · ${t("toast.errorRetry")}`
+        : t("collage.filled", { n: esito.entrate }),
+    );
   };
+
   const fileRef = useRef<HTMLInputElement>(null);
 
   const { baseFrames, letterFrames, digitFrames } = useMemo(() => {
@@ -110,17 +146,24 @@ export const FrameSidebar = ({
   // poco da poter aggiustare. Chi vuole andare più veloce tiene premuto.
   const PASSO = 24;
 
-  const onPickImage = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // ⚠️ Stesso difetto della lettura in blocco, e stessa cura: se `FileReader`
+  // andava in errore, `onload` non partiva e non succedeva niente — nemmeno un
+  // messaggio. Adesso una lettura fallita e' un `null` che diventa un
+  // inserimento non riuscito, cioe' uno dei tre stati.
+  const onPickImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file || !file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        editor?.fillFrameWithImage(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    const dataUrl = await leggiDataUrl(file);
+    await annunciaDopoInserimento({
+      inserisci: () =>
+        dataUrl ? editor?.fillFrameWithImage(dataUrl) : Promise.resolve(false),
+      riuscito: () => {},
+      fallito: (errore) => {
+        console.error("[cornice]", errore);
+        toast.error(t("toast.errorRetry"));
+      },
+    });
   };
 
   return (
@@ -198,7 +241,16 @@ export const FrameSidebar = ({
           {collageMsg && (
             <p
               data-testid="collage-message"
-              className="mt-2 text-[13.5px] leading-6 text-slate-700"
+              data-stato={collageStato}
+              // Chi non guarda il pannello deve comunque sapere che si sta
+              // lavorando, e poi com'e' finita: e' lo stesso motivo per cui lo
+              // strato sull'immagine ha `role="status"`.
+              role="status"
+              aria-live="polite"
+              className={cn(
+                "mt-2 text-[13.5px] leading-6",
+                collageStato === "errore" ? "text-red-600" : "text-slate-700",
+              )}
             >
               {collageMsg}
             </p>

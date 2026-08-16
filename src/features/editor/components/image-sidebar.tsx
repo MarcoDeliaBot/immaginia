@@ -22,6 +22,7 @@ import { toast } from "sonner";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { caricaImmagine } from "@/features/storage/carica";
+import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
 // Attribuzione richiesta dalle linee guida Unsplash
@@ -96,10 +97,44 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   // Cornice selezionata sul foglio? Il click su una foto la riempie (#76)
   const hasActiveFrame = !!editor?.getActiveFrame();
 
-  const placeImage = (url: string) => {
-    if (hasActiveFrame && editor?.fillFrameWithImage(url)) return;
-    editor?.addImage(url);
-  };
+  // ── LA FOTO CHE NON ARRIVA (voce 95) ──
+  // Il pannello ha gia' uno stato di attesa, ma e' quello della RICERCA:
+  // l'inserimento e' un SECONDO caricamento — dalla rete al documento — e
+  // finora era muto in tutti e due gli esiti. Il successo resta senza avviso
+  // apposta: la foto che compare E' il segnale, e un avviso che lampeggia su un
+  // inserimento veloce direbbe «guasto» invece di «fatto» (e' la ragione della
+  // soglia dei 400 ms in `editor-elaborazione.ts`). Quello che mancava era il
+  // terzo stato: un caricamento fallito non lo diceva nessuno.
+  //
+  // ⚠️ TORNA L'ESITO, E LE DUE STRADE PASSANO DALLA STESSA PORTA. La prima
+  // stesura usciva di qui con `if (hasActiveFrame && editor?.fillFrameWithImage(url)) return;`,
+  // cioe' scavalcava tutto proprio quando c'e' una cornice selezionata — la
+  // strada che il pannello prende ogni volta che e' aperto un collage. E
+  // tornava `void`, quindi chi chiamava non poteva sapere com'era andata.
+  //
+  // ⚠️ LA CORNICE SI GUARDA AL MOMENTO DELL'INSERIMENTO, non con
+  // `hasActiveFrame` — che e' calcolato al disegno del pannello e serve al
+  // cartello qui sotto. Fra il disegno e il clic la selezione puo' cambiare, e
+  // il vecchio codice si reggeva proprio su quel ripiego: se non c'era piu' una
+  // cornice, `fillFrameWithImage` tornava `false` e si finiva sul foglio.
+  // `getActiveFrame()` e' la stessa domanda che si fa `fillFrameWithImage`
+  // dentro di se', quindi le due strade non possono piu' dissentire.
+  const placeImage = async (url: string): Promise<boolean> =>
+    annunciaDopoInserimento({
+      inserisci: () =>
+        editor?.getActiveFrame()
+          ? editor?.fillFrameWithImage(url)
+          : editor?.addImage(url),
+      riuscito: () => {},
+      fallito: (errore) => {
+        console.error("[immagini]", errore);
+        // ⚠️ `toast.errorRetry` e NON `images.uploadFailed`: qui il file sul
+        // nostro spazio c'e'; a non riuscire e' stato il piazzamento. Dire
+        // «caricamento non riuscito» manderebbe a ricaricare una foto che e'
+        // gia' caricata.
+        toast.error(t("toast.errorRetry"));
+      },
+    });
 
   return (
     <aside
@@ -165,8 +200,14 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
               // diventa ~800 kB, e il file grande non attraversa mai la rete.
               const esito = await caricaImmagine(file, !shouldBlock);
               if (esito.errore || !esito.url) throw new Error(esito.errore ?? "ko");
-              placeImage(esito.url);
-              if (esito.nota) toast.success(esito.nota);
+              // ⚠️ LA NOTA SOLO SE LA FOTO E' ENTRATA. `esito.nota` e' una sola
+              // frase — «Immagine alleggerita del N%» — e parla del
+              // CARICAMENTO, non del piazzamento (`features/storage/carica.ts`,
+              // dove in ogni ramo di errore vale `null`). Mostrarla dopo un
+              // piazzamento fallito accostava un successo all'errore appena
+              // comparso, sulla stessa azione.
+              const inserita = await placeImage(esito.url);
+              if (inserita && esito.nota) toast.success(esito.nota);
             } catch (errore) {
               console.error("upload", errore);
               toast.error(t("images.uploadFailed"));
@@ -234,7 +275,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
                 <button
                   data-testid="image-item"
                   onClick={() => {
-                    placeImage(image.urls.regular);
+                    void placeImage(image.urls.regular);
                     // Linee guida Unsplash: registra l'uso della foto
                     const dl = image.links?.download_location;
                     if (dl) {

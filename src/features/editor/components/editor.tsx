@@ -65,7 +65,7 @@ import { EditorContextMenu } from "@/features/editor/components/editor-context-m
 import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 import { CommandPaletteHost } from "@/features/editor/components/command-palette-host";
 import { useI18n } from "@/lib/i18n";
-import { StatoElaborazione } from "@/features/editor/components/stato-elaborazione";
+import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 import { enEditor } from "@/lib/i18n/en-editor";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -88,6 +88,42 @@ registraDizionarioExtra(enEditor);
 // La vede solo chi se ne va con del lavoro non salvato. Tenerla nel pacchetto
 // iniziale vorrebbe dire farla scaricare a chiunque apra un progetto per
 // spostare un testo — e il tetto dell'editor non si alza per una finestra.
+// -- STATO DI ELABORAZIONE: SCENDE SOLO A OPERAZIONE AVVIATA (voce 95) --------
+// Montarlo all'apertura scaricherebbe il suo chunk, e con esso il core
+// `editor-elaborazione` co-bundlato col kernel dei filtri (chunk contaminato).
+// Invece: un ascoltatore leggero, montato prima di ogni interazione, aspetta il
+// primo evento emesso da `avvisa` e SOLO allora monta il pannello via
+// next/dynamic. Un fallimento del caricamento non abbatte l'editor: si logga e
+// non si mostra nulla (l'operazione prosegue comunque).
+const StatoElaborazioneDinamico = dynamic(
+  () =>
+    import("@/features/editor/components/stato-elaborazione")
+      .then((m) => m.StatoElaborazione)
+      .catch((errore) => {
+        console.error("[elaborazione] pannello di stato non caricato", errore);
+        return (_props: { canvas: fabric.Canvas | null | undefined }) => null;
+      }),
+  { ssr: false, loading: () => null },
+);
+
+function StatoElaborazioneAllaBisogna({
+  canvas,
+}: {
+  canvas: fabric.Canvas | null | undefined;
+}) {
+  const [attivo, setAttivo] = useState(false);
+  // useLayoutEffect: il listener di risveglio va agganciato PRIMA del paint, cosi'
+  // e' gia' in ascolto quando la prima operazione emette `immaginia:elaborazione`.
+  useLayoutEffect(() => {
+    if (attivo) return;
+    const alPrimoStato = () => setAttivo(true);
+    window.addEventListener("immaginia:elaborazione", alPrimoStato);
+    return () =>
+      window.removeEventListener("immaginia:elaborazione", alPrimoStato);
+  }, [attivo]);
+  return attivo ? <StatoElaborazioneDinamico canvas={canvas} /> : null;
+}
+
 const UscitaSicuraDialog = dynamic(
   () =>
     import("@/features/editor/components/uscita-sicura-dialog").then(
@@ -1202,7 +1238,21 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
           if (src.startsWith("data:image/")) {
             shrinkDataUrl(src).then((s) => editor.addImage(s));
           } else {
-            editor.addImage(src);
+            // ⚠️ Sorgente REMOTA: e' un caricamento vero, non un dato che sta
+            // gia' negli appunti, e finora un fallimento non lo diceva nessuno
+            // (voce 95). Gli altri due rami qui accanto lavorano su un data URL
+            // — roba locale — e restano muti a ragione.
+            void annunciaDopoInserimento({
+              inserisci: () => editor.addImage(src),
+              riuscito: () => {},
+              fallito: async (errore) => {
+                console.error("[incolla]", errore);
+                const { toast } = await import("sonner");
+                // Non c'è stato nessun caricamento sul nostro spazio: a fallire
+                // è il piazzamento, e il messaggio deve dire quello.
+                toast.error(t("toast.errorRetry"));
+              },
+            });
           }
           return;
         }
@@ -1250,7 +1300,10 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
 
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  }, [editor]);
+    // `t` entra fra le dipendenze da quando l'incolla di una sorgente
+    // remota puo' dire che non e' arrivata (voce 95): e' memoizzato su
+    // lingua+dizionario, quindi l'ascoltatore si riaggancia solo li'.
+  }, [editor, t]);
 
   // Controllo ortografico (18/7, priorità Marco): motore lazy in chunk
   // separato, dizionari self-hostati. Onde rosse + correzioni nel menu.
@@ -1481,7 +1534,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
                 posiziona in assoluto sul rettangolo a schermo dell'oggetto —
                 lo stesso ancoraggio della barra flottante. Fuori da questo
                 contenitore le coordinate non tornerebbero. */}
-            <StatoElaborazione canvas={editor?.canvas} />
+            <StatoElaborazioneAllaBisogna canvas={editor?.canvas} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
             {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +

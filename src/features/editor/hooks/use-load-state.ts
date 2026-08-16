@@ -6,6 +6,14 @@ import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
 import { ensureWorkspace } from "@/features/editor/utils/pages";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaEProsegui = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaEProsegui"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaEProsegui(...a));
+
 interface UseLoadStateProps {
   autoZoom: () => void;
   canvas: fabric.Canvas | null;
@@ -49,28 +57,20 @@ export const useLoadState = ({
         return;
       }
 
-      canvas.loadFromJSON(data, () => {
-        // AUTO-RIPARAZIONE (18/7): se il json salvato non contiene il
-        // foglio (progetto salvato in uno stato anomalo → prima crashava
-        // con pagina bianca), lo ricreiamo con dimensioni sane e si
-        // continua a lavorare.
-        ensureWorkspace(
-          canvas,
-          fallbackWidth || 900,
-          fallbackHeight || 1200,
-        );
-        ensureCanvasObjectIds(canvas);
-        normalizeWatermarkStack(canvas);
-        canvas.renderAll();
-
-        const currentState = JSON.stringify(
-          canvas.toJSON(JSON_KEYS),
-        );
-
-        canvasHistory.current = [currentState];
-        setHistoryIndex(0);
-        autoZoom();
-      });
+      void caricaEProsegui(canvas, data, {
+        suSuccesso: () => {
+          // AUTO-RIPARAZIONE (18/7): se il json non contiene il foglio, lo
+          // ricreiamo con dimensioni sane e si continua a lavorare.
+          ensureWorkspace(canvas, fallbackWidth || 900, fallbackHeight || 1200);
+          ensureCanvasObjectIds(canvas);
+          normalizeWatermarkStack(canvas);
+          canvas.renderAll();
+          const currentState = JSON.stringify(canvas.toJSON(JSON_KEYS));
+          canvasHistory.current = [currentState];
+          setHistoryIndex(0);
+          autoZoom();
+        },
+      }).catch((e) => console.error("[carica progetto]", e));
       initialized.current = true;
     }
   },

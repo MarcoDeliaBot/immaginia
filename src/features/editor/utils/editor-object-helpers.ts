@@ -142,7 +142,7 @@ export const getStyledLineColor = (group: fabric.Group): string | null => {
 
 // Ricostruisce la catena filtri di un'immagine: preset + regolazioni live.
 // Persistenza gratis: Fabric serializza `filters` da solo nel JSON.
-export const rebuildImageFilters = (image: fabric.Image) => {
+export const costruisciCatenaFiltri = (image: fabric.Image) => {
   const name = (image as any).filterName as string | undefined;
   const adj: ImageAdjust = {
     ...DEFAULT_ADJUST,
@@ -172,5 +172,14 @@ export const rebuildImageFilters = (image: fabric.Image) => {
   }
 
   image.filters = filters as any;
+  // ⚠️ NIENTE applyFilters qui (voce 95): la matematica dei filtri gira FUORI dal
+  // thread. Chi vuole il risultato SINCRONO usa `rebuildImageFilters` qui sotto.
+};
+
+// Wrapper SINCRONO storico: costruisce la catena E applica i pixel sul thread.
+// Ancora usato da regolazioni/fx (changeImageAdjust/setImageFx); i PRESET invece
+// passano dal confine fuori-thread (`applicaFiltriFuoriThread`).
+export const rebuildImageFilters = (image: fabric.Image) => {
+  costruisciCatenaFiltri(image);
   image.applyFilters();
 };

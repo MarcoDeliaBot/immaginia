@@ -35,6 +35,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
+import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 
 import { UserButton } from "@/features/auth/components/user-button";
 import { useCreateProject } from "@/features/projects/api/use-create-project";
@@ -360,20 +361,48 @@ export const Navbar = ({
         );
         return;
       }
+      // ── DUE FASI, DUE ESITI, DUE MESSAGGI DIVERSI (voce 95) ──
+      // ⚠️ IL `try` NON AVVOLGE PIU' L'INSERIMENTO, ED E' STRUTTURALE. Prima
+      // caricamento e inserimento stavano nello stesso `try`, col `catch` che
+      // diceva «caricamento non riuscito»: qualunque cosa esplodesse dopo —
+      // compreso il `toast` che annunciava la riuscita — usciva di li' con la
+      // frase sbagliata. Adesso la fase 1 finisce col suo esito in mano; la
+      // fase 2 comincia fuori, e un guasto dell'una non puo' parlare per l'altra.
       const idAvviso = toast.loading(t("images.upload"));
-      try {
-        const corpo = new FormData();
-        corpo.append("file", file);
-        const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
-        const esito = await risposta.json().catch(() => null);
-        if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
-        editor?.addImage(esito.url);
-        toast.dismiss(idAvviso);
-      } catch (errore) {
-        console.error("upload", errore);
+      const indirizzo = await (async (): Promise<string | null> => {
+        try {
+          const corpo = new FormData();
+          corpo.append("file", file);
+          const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
+          const esito = await risposta.json().catch(() => null);
+          if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
+          return String(esito.url);
+        } catch (errore) {
+          console.error("upload", errore);
+          return null;
+        }
+      })();
+      // FASE 1 — il caricamento sul nostro spazio. Qui «caricamento non
+      // riuscito» è vero, e resta l'unico posto in cui viene detto.
+      if (!indirizzo) {
         toast.dismiss(idAvviso);
         toast.error(t("images.uploadFailed"));
+        return;
       }
+      // FASE 2 — l'inserimento. `addImage` rientra PRIMA che Fabric abbia
+      // caricato l'URL: qui c'era `addImage(...); toast.dismiss(...)`, quindi
+      // l'attesa si spegneva sul foglio ancora vuoto e un inserimento non
+      // avvenuto passava per riuscito. Il file c'era davvero; a mancare era la
+      // parte che la persona stava guardando.
+      await annunciaDopoInserimento({
+        inserisci: () => editor?.addImage(indirizzo),
+        riuscito: () => toast.dismiss(idAvviso),
+        fallito: () => {
+          toast.dismiss(idAvviso);
+          // Il caricamento è andato: a non riuscire è il piazzamento.
+          toast.error(t("toast.errorRetry"));
+        },
+      });
     };
     input.click();
   };
@@ -386,21 +415,38 @@ export const Navbar = ({
     input.onchange = async () => {
       const file = input.files?.[0];
       if (!file) return;
+      // Due fasi separate, per la stessa ragione scritta in «Importa immagine».
       const toastId = toast.loading(t("navbar.openPdf.loading"));
-      try {
-        const { pdfFirstPageToDataUrl } = await import("@/lib/pdf-import");
-        const { dataUrl, pages } = await pdfFirstPageToDataUrl(file);
-        editor?.addImage(dataUrl);
-        toast.success(
-          pages > 1
-            ? t("navbar.openPdf.pageAdded", { pages })
-            : t("navbar.openPdf.added"),
-          { id: toastId },
-        );
-      } catch (error) {
-        console.error("PDF import failed", error);
+      const letto = await (async (): Promise<{ dataUrl: string; pages: number } | null> => {
+        try {
+          const { pdfFirstPageToDataUrl } = await import("@/lib/pdf-import");
+          return await pdfFirstPageToDataUrl(file);
+        } catch (error) {
+          console.error("PDF import failed", error);
+          return null;
+        }
+      })();
+      // FASE 1 — leggere il PDF. `navbar.openPdf.error` («Non sono riuscito ad
+      // aprire questo PDF») è vero solo qui, e solo qui viene detto.
+      if (!letto) {
         toast.error(t("navbar.openPdf.error"), { id: toastId });
+        return;
       }
+      // FASE 2 — l'inserimento. «PDF aggiunto al foglio» si diceva PRIMA che ci
+      // fosse: il PDF si era aperto davvero, ma senza foglio — o con un
+      // caricamento fallito — la pagina non entrava e il successo compariva lo
+      // stesso. Un «fatto» su un foglio vuoto è ciò che questa voce toglie.
+      await annunciaDopoInserimento({
+        inserisci: () => editor?.addImage(letto.dataUrl),
+        riuscito: () =>
+          toast.success(
+            letto.pages > 1
+              ? t("navbar.openPdf.pageAdded", { pages: letto.pages })
+              : t("navbar.openPdf.added"),
+            { id: toastId },
+          ),
+        fallito: () => toast.error(t("toast.errorRetry"), { id: toastId }),
+      });
     };
     input.click();
   };

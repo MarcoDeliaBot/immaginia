@@ -6,6 +6,14 @@ import { isGuide } from "@/features/editor/utils/grid-guides";
 import { createWorkspace, type PageState } from "@/features/editor/utils/pages";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaJsonSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaJsonSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaJsonSenzaCongelare(...a));
+
 interface PdfLinkArea {
   x: number;
   y: number;
@@ -120,7 +128,9 @@ const rasterizeStoredPage = (page: PageState, multiplier: number, fallbackWidth:
       return;
     }
     try {
-      scratch.loadFromJSON(JSON.parse(page.json), finish);
+      void caricaJsonSenzaCongelare(scratch, JSON.parse(page.json))
+        .then(finish)
+        .catch((error) => { scratch.dispose(); reject(error); });
     } catch (error) {
       scratch.dispose();
       reject(error);

@@ -37,6 +37,14 @@ import {
   type LineMarker,
 } from "@/features/editor/utils/shapes";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const enliveniSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["enliveniSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.enliveniSenzaCongelare(...a));
+
 // ─────────────────────────────────────────────────────────────────────────────
 // FABBRICHE DI FORME DELL'EDITOR — estratte da `hooks/use-editor.ts` nel terzo
 // refactoring (24/7), sulla scia di editor-exporters.ts e
@@ -662,16 +670,14 @@ export const createShapeFactories = ({
   addContentBlock: (blockId: string) => {
     const def = getContentBlock(blockId);
     if (!def) return;
-    fabric.util.enlivenObjects(
-      def.objects as unknown as Record<string, unknown>[],
-      (oggetti: fabric.Object[]) => {
+    void enliveniSenzaCongelare(def.objects as unknown as unknown[])
+      .then((oggetti: any[]) => {
         if (!oggetti.length) return;
-        const gruppo = new fabric.Group(oggetti, { left: 120, top: 120 });
+        const gruppo = new fabric.Group(oggetti as fabric.Object[], { left: 120, top: 120 });
         Object.assign(gruppo, { label: def.label });
         addToCanvas(gruppo);
-      },
-      "fabric",
-    );
+      })
+      .catch((e) => console.error("[blocco]", e));
   },
 
   /** Rimette sul foglio un blocco salvato dall'utente. */
@@ -686,15 +692,13 @@ export const createShapeFactories = ({
       // saltare l'editor. Uno salvato male non deve rompere la sessione.
       return;
     }
-    fabric.util.enlivenObjects(
-      oggetti,
-      (vivi: fabric.Object[]) => {
+    void enliveniSenzaCongelare(oggetti as unknown[])
+      .then((vivi: any[]) => {
         if (!vivi.length) return;
-        const gruppo = new fabric.Group(vivi, { left: 140, top: 140 });
+        const gruppo = new fabric.Group(vivi as fabric.Object[], { left: 140, top: 140 });
         addToCanvas(gruppo);
-      },
-      "fabric",
-    );
+      })
+      .catch((e) => console.error("[blocco]", e));
   },
 
   /**

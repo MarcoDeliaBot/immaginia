@@ -4,6 +4,14 @@ import { t } from "@/lib/i18n";
 import { JSON_KEYS } from "@/features/editor/types";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const caricaJsonSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaJsonSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.caricaJsonSenzaCongelare(...a));
+
 export interface PageState {
   id: string;
   name: string;
@@ -284,15 +292,17 @@ export function renderPageThumbnail(
 
     try {
       const data = JSON.parse(json);
-      staticCanvas.loadFromJSON(data, () => {
-        if (!staticCanvas || settled) return;
-        normalizeWatermarkStack(staticCanvas);
-        staticCanvas.renderAll();
-        const ws = staticCanvas
-          .getObjects()
-          .find((o: any) => o.name === "clip") as fabric.Rect | undefined;
-        finish(ws);
-      });
+      void caricaJsonSenzaCongelare(staticCanvas, data)
+        .then(() => {
+          if (!staticCanvas || settled) return;
+          normalizeWatermarkStack(staticCanvas);
+          staticCanvas.renderAll();
+          const ws = staticCanvas
+            .getObjects()
+            .find((o: any) => o.name === "clip") as fabric.Rect | undefined;
+          finish(ws);
+        })
+        .catch((e) => { console.error("[miniatura] carica", e); finish(); });
     } catch {
       finish();
     }

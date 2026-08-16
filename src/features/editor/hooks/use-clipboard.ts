@@ -5,6 +5,14 @@ import { useCallback, useRef } from "react";
 
 import { JSON_KEYS } from "@/features/editor/types";
 
+// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
+// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
+// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
+// restano quelle del modulo.
+const enliveniSenzaCongelare = (
+  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["enliveniSenzaCongelare"]>
+) => import("@/features/editor/utils/carica-async").then((m) => m.enliveniSenzaCongelare(...a));
+
 interface UseClipboardProps {
   canvas: fabric.Canvas | null;
 };
@@ -141,16 +149,14 @@ export const useClipboard = ({
     }
     if (!stored || stored.v !== 1 || !stored.data) return;
 
-    (fabric.util as any).enlivenObjects(
-      [stored.data],
-      (objects: any[]) => {
+    void enliveniSenzaCongelare([stored.data])
+      .then((objects: any[]) => {
         const obj = objects?.[0];
         if (!obj) return;
         storeOffset.current += 10;
         place(obj, storeOffset.current);
-      },
-      "fabric",
-    );
+      })
+      .catch((e) => console.error("[incolla]", e));
   }, [place]);
 
   return { copy, paste };
