@@ -224,7 +224,25 @@ const TavolaStrumenti = ({
     };
   }, []);
 
-  const chiudi = useCallback(() => {
+  /**
+   * `accompagna` = fai uscire il foglio scivolando prima di smontarlo.
+   *
+   * ── ⚠️ PERCHE' IL PULSANTE NON LO FA, E IL DITO SI (misurato il 16/8) ──
+   * Accompagnare l'uscita vuol dire tenere lo strumento ancora aperto per due
+   * decimi di secondo: in quella finestra l'applicazione è in uno stato
+   * intermedio, e il re-render che arriva alla fine cade addosso a quello che
+   * la persona ha fatto NEL FRATTEMPO. Con l'animazione anche sul pulsante,
+   * `test-mobile-recovery` è diventata rossa: chiudeva il pannello, apriva
+   * subito il menu Esporta, e il menu gli si richiudeva sotto le dita —
+   * l'esportazione non partiva più. Il difetto non era della prova: era vero, e
+   * lo avrebbe visto chiunque chiuda e tocchi subito qualcos'altro.
+   *
+   * Chi preme il pulsante vuole che sparisca: sparisce, come ha sempre fatto.
+   * Chi la trascina la sta già muovendo col dito, e troncarle l'uscita a metà
+   * corsa sarebbe la cosa brutta — lì l'animazione resta, e in quel momento non
+   * c'è nient'altro da premere.
+   */
+  const chiudi = useCallback((accompagna = false) => {
     if (chiudendo) return;
     const congeda = () => {
       // Il focus si sposta PRIMA di smontare: dopo, l'elemento che lo teneva
@@ -233,7 +251,7 @@ const TavolaStrumenti = ({
       if (torna && document.body.contains(torna)) torna.focus();
       onChiudi();
     };
-    if (!suTelefono() || animazioneRidotta()) {
+    if (!accompagna || !suTelefono() || animazioneRidotta()) {
       congeda();
       return;
     }
@@ -290,7 +308,7 @@ const TavolaStrumenti = ({
       altezza: foglio.current?.getBoundingClientRect().height ?? 0,
       velocita,
     });
-    if (esito === "chiudi") chiudi();
+    if (esito === "chiudi") chiudi(true); // il foglio finisce la corsa che il dito ha cominciato
     else setSpostamento(0);
   };
 
@@ -310,7 +328,11 @@ const TavolaStrumenti = ({
   const contesto = useMemo(
     // Mentre scivola via non è più aperta: l'attributo `aria-expanded` e il
     // verso della freccia lo dicono prima che sparisca, non dopo.
-    () => ({ aperta: !chiudendo, chiudi }),
+    // ⚠️ `() => chiudi()` e non `chiudi`: il pulsante lo usa come `onClick`, e
+    // React gli passerebbe l'evento come primo argomento — cioè un oggetto al
+    // posto di `accompagna`, che è truthy. Il pulsante si ritroverebbe
+    // l'animazione, e con lei lo stato intermedio che questa correzione toglie.
+    () => ({ aperta: !chiudendo, chiudi: () => chiudi() }),
     [chiudendo, chiudi],
   );
 

@@ -350,7 +350,26 @@ try {
   await pg.waitForSelector(TAVOLA, { state: "detached", timeout: 5_000 }).catch(() => {});
   check(!(await tavolaAperta()), "la stessa tavola si trascina via anche col mouse");
 
-  // ── 13. CHI HA CHIESTO MENO MOVIMENTO NON LO SUBISCE ───────────────────────
+  // ── 13. IL PULSANTE CHIUDE SUBITO, SENZA LASCIARE L'APP A META' ────────────
+  //
+  // ⚠️ QUESTA PROVA NASCE DA UNA REGRESSIONE VERA, TROVATA IL 16/8 DA
+  // `test-mobile-recovery`. Accompagnare l'uscita anche quando si preme il
+  // pulsante teneva lo strumento aperto per due decimi di secondo: chi chiudeva
+  // e toccava SUBITO «Esporta» si vedeva richiudere il menu sotto le dita,
+  // perché il re-render dello smontaggio arrivava dopo. Il trascinamento
+  // l'animazione ce l'ha — lì il dito ha già mosso il foglio e non c'è
+  // nient'altro da premere; il pulsante no.
+  await apriTavola();
+  const inizioChiusura = Date.now();
+  await pg.locator('[data-testid="tool-sidebar-close"]').click();
+  await pg.waitForSelector(TAVOLA, { state: "detached", timeout: 5_000 });
+  const quantoCiHaMesso = Date.now() - inizioChiusura;
+  check(
+    quantoCiHaMesso < 150,
+    `il pulsante chiude SUBITO, senza stato intermedio (${quantoCiHaMesso} ms)`,
+  );
+
+  // ── 14. CHI HA CHIESTO MENO MOVIMENTO NON LO SUBISCE ───────────────────────
   const { ctx: ctxFermo, pg: pgFermo } = await apriTelefono({ reducedMotion: "reduce" });
   await pgFermo.locator('[data-testid="sidebar-frames"]').click();
   await pgFermo.waitForSelector(TAVOLA, { timeout: 15_000 });
