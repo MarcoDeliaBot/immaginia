@@ -1,7 +1,8 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull, sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { pianiAssegnati, projects, subscriptions, users } from "@/db/schema";
+import { rowsOf } from "@/lib/server/sql-rows";
 // ⚠️ Dal modulo PURO, non da `listino-server`: quest'ultimo comincia con
 // `import "server-only"`, che fuori da Next non si risolve — e due prove
 // esistenti (`abbonamento.test.ts`, `oauth-endpoint.test.ts`) sono cadute con
@@ -13,6 +14,8 @@ import { pianiAssegnati, projects, subscriptions, users } from "@/db/schema";
 import { pianoDaPrezzoIn } from "@/features/prezzi/listino-prezzi";
 import {
   ePiano,
+  iscrittoEntro,
+  leggiFineBetaStorica,
   pianoPagante,
   risolviPiano,
   type AssegnazioneLetta,
@@ -189,6 +192,11 @@ export const pianoDi = async (
   // precedenti restano scritte, con chi e perché.
   let assegnato: AssegnazioneLetta | null = null;
   let stripe: Piano | null = null;
+  // La beta storica (voce 92) conta SOLO a beta chiusa e con una data di
+  // taglio dichiarata: finché la beta è aperta la scorciatoia lassù dà già
+  // tutto a tutti, e leggerne la data sarebbe una query inutile.
+  let betaStorico = false;
+  const fineBetaStorica = leggiFineBetaStorica(process.env.BETA_STORICA_FINO_AL);
   try {
     const [riga] = await db
       .select({ piano: pianiAssegnati.piano, scadeIl: pianiAssegnati.scadeIl })
@@ -214,6 +222,24 @@ export const pianoDi = async (
       // per le righe scritte prima della correzione.
       if (statoAbbonamento(ab, adesso) === "attivo") stripe = pianoDaPrezzoIn(process.env, ab.priceId);
     }
+
+    if (scorciatoia !== "beta" && fineBetaStorica) {
+      // ⚠️ SQL GREZZO, NON DRIZZLE: `createdAt` sta su "user" ma FUORI dallo
+      // schema (migrazione v2 — la regola delle colonne su tabelle esistenti,
+      // perché il login non deve dipendere da una colonna appena aggiunta).
+      // Le righe di prima della migrazione prendono la data della migrazione
+      // stessa: per questa promessa è onesto, perché chi c'era prima della
+      // migrazione c'era comunque prima di qualunque chiusura della beta.
+      const righe = rowsOf<{ iscrittoIl: Date | string }>(
+        await db.execute(
+          sql`SELECT "createdAt" AS "iscrittoIl" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
+        ),
+      );
+      const iscrittoIl = righe[0]?.iscrittoIl;
+      betaStorico = iscrittoIl
+        ? iscrittoEntro(new Date(iscrittoIl), fineBetaStorica)
+        : false;
+    }
   } catch (error) {
     if (onUnavailable === "throw") {
       throw new PianoNonDisponibileError(error);
@@ -235,6 +261,7 @@ export const pianoDi = async (
       stripe,
       beta: scorciatoia === "beta",
       allowlist: scorciatoia === "owner",
+      betaStorico,
     },
     adesso,
   );

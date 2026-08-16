@@ -58,7 +58,83 @@ export type FontePiano =
   | "allowlist" // l'elenco di email del proprietario
   | "assegnato" // una decisione presa nel pannello, che resta scritta
   | "stripe" // un abbonamento comprato
+  | "beta-storica" // c'era prima della chiusura della beta: mantiene il Pro (voce 92)
   | "nessuna"; // gratis, e non perché qualcuno l'abbia deciso
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA BETA STORICA (voce 92, 16/8) — chi c'era, resta.
+//
+// La promessa di Marco del 28/7: beta gratis per un periodo, poi pagano i
+// NUOVI. Il codice faceva il contrario: `BETA_OPEN_ACCESS` è un interruttore
+// globale, e il giorno in cui si spegne TUTTI perdono il Pro insieme,
+// compresi i primi che ci hanno creduto. Qui vive la regola pura; la lettura
+// del database e della variabile sta in `pianoDi` (`abbonamento.ts`).
+//
+// ⚠️ QUANTO CONSERVANO È UNA DECISIONE APERTA DI MARCO, NON UN DETTAGLIO:
+// «il Pro pieno» (questo default) o «le funzioni ma le quote del gratuito».
+// Il cambio è la riga `pagante` qui sotto, e nessun altro posto. Finché Marco
+// non decide, il default è il più fedele alla promessa: il Pro, per intero.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Il piano che la beta storica conserva, e per quali quote. */
+export const CONSERVATO_DALLA_BETA = {
+  piano: "pro",
+  pagante: "pro",
+} as const satisfies { piano: Piano; pagante: Piano };
+
+/**
+ * Legge `BETA_STORICA_FINO_AL`: una data `AAAA-MM-GG`, o `null` se assente o
+ * scritta male. Una data scritta male NON ferma il prodotto: la beta storica
+ * risulta semplicemente spenta, che è il comportamento di prima di questa
+ * regola.
+ */
+export const leggiFineBetaStorica = (
+  raw: string | undefined,
+): string | null => {
+  if (!raw) return null;
+  const testo = raw.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(testo)) return null;
+  // La forma giusta non basta: «2026-13-40» la passa, e arrivata al confronto
+  // varrebbe più di qualunque data vera — la promessa aperta a tutti. Si
+  // verifica che il giorno esista in quel mese, Febbraio compreso.
+  const [anno, mese, giorno] = testo.split("-").map(Number);
+  const bisestile = (anno % 4 === 0 && anno % 100 !== 0) || anno % 400 === 0;
+  const giorniNelMese = [
+    31,
+    bisestile ? 29 : 28,
+    31,
+    30,
+    31,
+    30,
+    31,
+    31,
+    30,
+    31,
+    30,
+    31,
+  ];
+  if (mese < 1 || mese > 12) return null;
+  if (giorno < 1 || giorno > giorniNelMese[mese - 1]) return null;
+  return testo;
+};
+
+/**
+ * `true` se questa persona si è iscritta entro la fine della beta storica.
+ * Il confronto è sulla data italiana (Europa/Roma) dell'iscrizione, giorno
+ * per giorno: «iscritto entro il 31 dicembre» include tutto quel giorno,
+ * a qualunque ora — il confine lo capisce anche chi non sa che ore sono.
+ */
+export const iscrittoEntro = (iscrittoIl: Date, fine: string): boolean => {
+  const parti = fine.split("-").map(Number);
+  if (parti.length !== 3 || parti.some((n) => !Number.isFinite(n))) return false;
+  const comeTesto = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(iscrittoIl);
+  return comeTesto <= fine;
+};
 
 export interface PianoRisolto {
   piano: Piano;
@@ -132,6 +208,12 @@ export const risolviPiano = (
     beta?: boolean;
     /** `true` se l'email è nell'allowlist del proprietario. */
     allowlist?: boolean;
+    /**
+     * `true` se questa persona si è iscritta entro la fine della beta storica
+     * (voce 92). Si calcola in `pianoDi` leggendo la data di iscrizione:
+     * qui arriva già deciso, come ogni altra fonte.
+     */
+    betaStorico?: boolean;
   },
   adesso: number = Date.now(),
 ): PianoRisolto => {
@@ -173,6 +255,17 @@ export const risolviPiano = (
   if (fonti.allowlist) {
     considera("ultra", "allowlist");
     consideraPagante("ultra");
+  }
+  // La beta STORICA dà il piano conservato — non il massimo — perché la
+  // promessa (28/7) è «chi c'era continua gratis», non «chi c'era ha l'Ultra
+  // per sempre»: le quote dell'Ultra costano soldi veri, e la promessa va
+  // onorata senza regalarne una seconda che nessuno ha fatto. Non può
+  // scavalcare né l'assegnazione (una decisione umana) né un abbonamento
+  // pagato: la sposta solo verso l'alto da «gratis», e per le quote vale
+  // `CONSERVATO_DALLA_BETA.pagante` — la decisione di Marco, in un punto solo.
+  if (fonti.betaStorico) {
+    considera(CONSERVATO_DALLA_BETA.piano, "beta-storica");
+    consideraPagante(CONSERVATO_DALLA_BETA.pagante);
   }
 
   return { piano, fonte, scadeIl: null, pagante };
@@ -232,6 +325,8 @@ export const spiegaFonte = (r: PianoRisolto): string => {
         : "assegnato dal pannello, senza scadenza";
     case "stripe":
       return "abbonamento pagato";
+    case "beta-storica":
+      return "c'era prima della chiusura della beta: mantiene il Pro";
     case "nessuna":
       return "nessun abbonamento";
   }

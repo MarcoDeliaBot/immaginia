@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { Hono } from "hono";
 import { z } from "zod";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
@@ -20,6 +20,11 @@ import {
   permessiAbbonamento,
   statoAbbonamento,
 } from "@/features/subscriptions/lib";
+import {
+  iscrittoEntro,
+  leggiFineBetaStorica,
+} from "@/features/subscriptions/piani";
+import { rowsOf } from "@/lib/server/sql-rows";
 import { sendPaymentFailedEmail } from "@/lib/send-email";
 
 import { stripe } from "@/lib/stripe";
@@ -98,6 +103,28 @@ const app = new Hono()
 
     if (email && ownerEmails.includes(email)) {
       return c.json({ data: permessiAbbonamento("attivo") });
+    }
+
+    // La beta storica (voce 92): chi si è iscritto entro la data di taglio
+    // mantiene il Pro anche a beta chiusa. La regola e la data le decide il
+    // risolutore unico; qui si risponde al client con gli stessi permessi
+    // che vedrebbe un abbonato, più il contrassegno che dice PERCHÉ — così
+    // l'interfaccia può scriverlo invece di mostrare un Pro senza origine.
+    // ⚠️ `createdAt` si legge in SQL grezzo: sta su "user" ma fuori dallo
+    // schema drizzle (migrazione v2, regola delle colonne su tabelle esistenti).
+    const fineBetaStorica = leggiFineBetaStorica(process.env.BETA_STORICA_FINO_AL);
+    if (fineBetaStorica && auth.token.id) {
+      const righe = rowsOf<{ iscrittoIl: Date | string }>(
+        await db.execute(
+          sql`SELECT "createdAt" AS "iscrittoIl" FROM "user" WHERE "id" = ${auth.token.id} LIMIT 1`,
+        ),
+      );
+      const iscrittoIl = righe[0]?.iscrittoIl;
+      if (iscrittoIl && iscrittoEntro(new Date(iscrittoIl), fineBetaStorica)) {
+        return c.json({
+          data: { ...permessiAbbonamento("attivo"), betaStorica: true },
+        });
+      }
     }
 
     const [subscription] = await db

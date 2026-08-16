@@ -24,6 +24,60 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la voce 92 entra nel codice: la promessa della beta ha una data
+
+*(voce 92, detta da Marco il 28/7, ritrovata l'8/8 rileggendo 638 messaggi)*
+
+La promessa: beta gratis per un periodo, poi pagano i **nuovi**. Il codice
+faceva il contrario: `BETA_OPEN_ACCESS` è un interruttore globale, e il giorno
+in cui si spegne tutti perdono il Pro insieme — compresi i primi che ci avevano
+creduto. Chiudeva la voce: «Serve una data di taglio o un piano beta storico».
+
+### La data di taglio, non il quarto piano
+Arriva `BETA_STORICA_FINO_AL` (AAAA-MM-GG, ora di Roma, giorno incluso):
+chi si è iscritto entro quella data mantiene il Pro a beta chiusa. È la
+soluzione più fedele alla promessa e la più semplice — la data d'iscrizione
+esisteva già (colonna della migrazione v2, fuori dallo schema drizzle come
+comanda la regola delle colonne su tabelle esistenti: il login non deve mai
+dipendere da una colonna appena aggiunta), e si legge in SQL grezzo.
+
+La regola vive in `risolviPiano`, dove stanno tutte le altre: fonte nuova
+«beta-storica», che **mantiene ma non conquista** — non scavalca
+l'assegnazione di Marco (che vince in su e in giù), non cancella un
+abbonamento pagato, e non dà l'Ultra: la promessa era il Pro, non il
+massimo. La rotta `subscriptions` risponde ai beta-storici con i permessi
+del Pro e il contrassegno `betaStorica: true`, così l'interfaccia può dire
+PERCHÉ invece di mostrare un Pro senza origine.
+
+### Due difetti trovati scrivendo le prove, non leggendo il codice
+⚠️ La prima versione della lettura della data accettava «2026-13-40»: forma
+giusta, data impossibile — e al confronto vale più di qualunque data vera,
+cioè **la promessa aperta a tutti**. Adesso la data si verifica contro il
+calendario, Febbraio compreso. ⚠️ E la prima stesura leggeva `users.createdAt`
+da drizzle: la colonna sta fuori dallo schema, e il typecheck l'ha detto —
+la regola delle colonne non è estetica, è il login che non deve rompersi.
+
+### L'ordine che conta, scritto in tre posti
+Impostare `BETA_STORICA_FINO_AL` **prima** di `BETA_OPEN_ACCESS=false`:
+senza data, il giorno della chiusura tutti perdono il Pro insieme. Sta
+scritto nel `.env.example`, nel registro delle variabili e qui.
+
+### Prove
+`tsc` pulito, eslint pulito, **3.842/3.842** unitari (le 7 nuove incluse:
+mantieni-senza-conquistare, la data impossibile rifiutata, il confine
+orario di Roma collaudato su tre istanti attorno a mezzanotte), cancello
+delle variabili verde, build di produzione con `NEXT_PUBLIC_E2E=true` ok su
+albero isolato `92-beta-storica-main-54cc306`. ⚠️ Le righe esistenti di
+prima della migrazione v2 portano la data della migrazione: per questa
+promessa è onesto — chi c'era prima della migrazione c'era comunque prima
+di qualunque chiusura della beta.
+
+### Le due decisioni che restano a Marco
+La data stessa (da scrivere quando si decide di accendere i pagamenti) e
+**quanto conservano**: il nodo `CONSERVATO_DALLA_BETA` dice oggi **Pro
+pieno** ed è un punto solo del codice — cambiarlo in «funzioni ma quote
+del gratuito» è una riga, quando Marco risponde.
+
 ## 16 agosto 2026 — la voce 107 entra nel codice: l'AI legge l'inglese, la persona vede quale
 
 *(voce 107, richiesta di Marco dell'11/8)*

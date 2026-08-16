@@ -282,6 +282,14 @@ export const AMBIENTE: VoceAmbiente[] = [
     senza: "vale `true`: durante la beta il Pro è di tutti. Metterla a `false` chiude la beta",
     schema: z.enum(["true", "false"]),
   },
+  {
+    nome: "BETA_STORICA_FINO_AL",
+    classe: "funzione",
+    area: "pagamenti",
+    senza: "alla chiusura della beta, chi c'era da prima perde il Pro insieme a tutti: il contrario della promessa del 28/7 (voce 92)",
+    letta: "src/lib/server/abbonamento.ts e la rotta subscriptions: chi si è iscritto entro questa data mantiene il Pro. Formato AAAA-MM-GG, ora di Roma. Va impostata PRIMA di chiudere la beta",
+    schema: z.string(),
+  },
 
   // ── AI e immagini di repertorio ─────────────────────────────────────────
   { nome: "REPLICATE_API_TOKEN", classe: "funzione", area: "AI", senza: "generazione immagini e rimozione sfondo con i modelli a pagamento", schema: testo },
