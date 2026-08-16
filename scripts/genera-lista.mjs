@@ -92,6 +92,13 @@ const PARZIALI = new Set([
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
   "105",
   "142", "143", "145", "146", "147",
+  // 16/8: le tre richieste video/audio di Marco NON sono a zero, ed e' la cosa
+  // che la misura ha corretto. «Estrai audio» esiste gia' (158), un video si
+  // inserisce gia' nello Studio Video (159) e un audio entra gia' come musica
+  // di sottofondo (160): quello che manca e' scritto voce per voce. La 157
+  // resta fuori di proposito — li' non e' consegnato niente, perche' chiede di
+  // TOGLIERE un accesso che oggi c'e'.
+  "158", "159", "160",
 ]);
 const IN_LAVORAZIONE = new Set(["138"]);
 const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79"]);

@@ -4668,6 +4668,14 @@ const CODA_CANONICA = [
   { voce: 154, nome: "tabelle professionali", stato: "Tabelle professionali", pubblica: null },
   { voce: 155, nome: "strumenti creativi strutturali", stato: "Strumenti creativi strutturali", pubblica: null },
   { voce: 156, nome: "traduzione completa delle immagini", stato: "Traduzione completa delle immagini", pubblica: null },
+  // 16/8: quattro richieste dirette di Marco. `pubblica: null` per tutte e
+  // quattro, e non e' una dimenticanza: sono arrivate oggi, nessuna ha ancora
+  // un perimetro provato, e la 157 e' una RIDUZIONE di privilegio — annunciare
+  // su www.immaginia.com chi entra nel pannello non aiuta nessuno.
+  { voce: 157, nome: "solo il superuser entra nel pannello admin", stato: "Solo il superuser entra nel pannello /Admin", pubblica: null },
+  { voce: 158, nome: "convertire un video in audio", stato: "Convertire un video in audio", pubblica: null },
+  { voce: 159, nome: "inserire un video in un progetto grafico", stato: "Inserire un video in un progetto grafico", pubblica: null },
+  { voce: 160, nome: "importare un audio", stato: "Importare un audio", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
