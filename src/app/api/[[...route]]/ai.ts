@@ -4,7 +4,7 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
-import { ratioSize } from "@/lib/image-prompt";
+import { RITMO_GENERAZIONE, ratioSize } from "@/lib/image-prompt";
 import { FAL, SPACE, rigaDiEventoAmbiguo, rigaDiRegistro } from "@/lib/fornitori-immagine";
 import {
   classificaFallimento,
@@ -35,7 +35,11 @@ const enforceAiRateLimit = (
   limit: number,
 ) => {
   const ip = getClientIp(c.req.raw.headers);
-  const result = consumeRateLimit(`ai:${scope}:${ip}`, limit, 15 * 60_000);
+  const result = consumeRateLimit(
+    `ai:${scope}:${ip}`,
+    limit,
+    RITMO_GENERAZIONE.ogniMinuti * 60_000,
+  );
   c.header("X-RateLimit-Remaining", String(result.remaining));
   if (result.allowed) return null;
   c.header("Retry-After", String(result.retryAfter));
@@ -291,7 +295,7 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "generate-image", 8);
+      const blocked = enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "generate-image");
       if (fuoriQuota) return fuoriQuota;

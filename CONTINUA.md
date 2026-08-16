@@ -24,6 +24,31 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 16 agosto 2026 — la 96 si chiude dove era nata: il numero scritto e il numero applicato sono la stessa costante
+
+*(voce 96 — «i limiti scritti sulla pagina di confronto non sono quelli veri»)*
+
+La bugia viveva in tre posti e un test la certificava: «8 immagini al minuto»
+sul confronto con Canva, la stessa cifra sulla pagina della generazione,
+l'avviso «aspetta una manchiata di secondi» quando la finestra era di un
+quarto d'ora, e `image-prompt.test.ts` che pretendeva proprio quella frase.
+
+**La cura è una costante sola**: `RITMO_GENERAZIONE = { quante: 8, ogniMinuti:
+15 }` in `image-prompt.ts` — il modulo a zero import che quelle pagine già
+leggono, scelto per non portare niente di nuovo nei pacchetti. Da lei
+derivano: l'enforcement della rotta (limite e finestra), la riga del
+confronto, l'elenco «che cosa aspettarsi», l'avviso al limite, e la prova —
+che adesso pretende la frase costruita dalla costante, quindi il giorno in
+cui il ritmo cambia, o il testo o il test diventano rossi: non possono più
+divergere in silenzio.
+
+Il limite giornaliero «in arrivo» non si costruisce e non si promette: la
+riga ora dice ciò che c'è. Quando il ritmo diventerà per-piano (oggi è per
+indirizzo), entra fra i limiti governati della 133.
+
+Prove: `tsc` pulito, eslint pulito, **17/17** su image-prompt (con
+l'asserzione derivata), **3.857/3.857** unitari, build di produzione verde.
+
 ## 16 agosto 2026 — la 133 inizia dal punto che costa: i limiti si governano, l'AI li applica subito
 
 *(voce 133, prima tranche)*

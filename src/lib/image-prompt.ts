@@ -29,6 +29,16 @@ export type ImageRatioId = (typeof IMAGE_RATIOS)[number]["id"];
 export const isImageRatio = (value: unknown): value is ImageRatioId =>
   IMAGE_RATIOS.some((ratio) => ratio.id === value);
 
+/**
+ * Il ritmo VERO della generazione (voce 96): quante richieste in quali minuti
+ * l'enforcement della rotta applica. Sta qui — il modulo a zero import che
+ * già leggono la pagina, il client e l'enforcement — perché il numero scritto
+ * e il numero applicato non possano piu' divergere: e' la stessa costante.
+ * (Prima della 96 la pagina diceva «8 al minuto» mentre il codice faceva 8
+ * ogni quindici: una riga falsa su una pagina che vive di onestà.)
+ */
+export const RITMO_GENERAZIONE = { quante: 8, ogniMinuti: 15 } as const;
+
 /** Le misure di una proporzione; il quadrato se l'id non si riconosce. */
 export const ratioSize = (id: string) =>
   IMAGE_RATIOS.find((ratio) => ratio.id === id) ?? IMAGE_RATIOS[0];
@@ -111,7 +121,7 @@ export const canGenerate = (prompt: string): boolean =>
  */
 export const IMAGE_LIMITS = [
   "Il servizio è gratuito e a quota condivisa: nelle ore di punta la generazione può richiedere qualche decina di secondi, o non riuscire e chiedere di riprovare.",
-  "Massimo 8 immagini al minuto per account — un limite nostro, per non consumare la quota di tutti in pochi secondi.",
+  `Massimo ${RITMO_GENERAZIONE.quante} immagini ogni ${RITMO_GENERAZIONE.ogniMinuti} minuti — un limite nostro, per non consumare la quota di tutti in pochi secondi.`,
   "Il modello è FLUX.1-schnell: veloce, ma «schnell» significa pochi passi di calcolo. Mani, volti piccoli e scritte restano il suo punto debole.",
   // ⚠️ RISCRITTA IL 7/8 (voce 58), e la vecchia diceva il falso a meta'.
   // Era: «Le immagini generate non vengono salvate sui nostri server: se chiudi

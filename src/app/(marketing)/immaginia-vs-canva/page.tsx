@@ -4,6 +4,7 @@ import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
 import { EventoPagina } from "@/features/marketing/evento-pagina";
 import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
+import { RITMO_GENERAZIONE } from "@/lib/image-prompt";
 
 import { Briciole } from "@/components/briciole";
 import { JsonLd } from "@/components/json-ld";
@@ -193,7 +194,7 @@ const GRUPPI: { titolo: string; righe: Riga[] }[] = [
     righe: [
       {
         cosa: "Generare immagini con l'AI",
-        nostro: "Gratis. Fino a 8 al minuto, alta risoluzione in arrivo",
+        nostro: `Gratis. Fino a ${RITMO_GENERAZIONE.quante} ogni ${RITMO_GENERAZIONE.ogniMinuti} minuti, alta risoluzione in arrivo`,
         loro: "A crediti: finiti, si paga",
         esito: "noi",
         vantaggio: "Nessun credito da comprare",

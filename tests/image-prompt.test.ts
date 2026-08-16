@@ -11,6 +11,8 @@ import {
   isImageStyle,
   promptAdvice,
   ratioSize,
+
+  RITMO_GENERAZIONE,
 } from "../src/lib/image-prompt";
 import { TETTO_IMMAGINI_PRO } from "../src/lib/immagini-tenute";
 
@@ -115,7 +117,10 @@ describe("limiti dichiarati", () => {
     const text = IMAGE_LIMITS.join(" ").toLowerCase();
     assert.ok(IMAGE_LIMITS.length >= 3);
     assert.ok(text.includes("gratuito"));
-    assert.ok(text.includes("8 immagini al minuto"));
+    assert.ok(
+      text.includes(`${RITMO_GENERAZIONE.quante} immagini ogni ${RITMO_GENERAZIONE.ogniMinuti} minuti`),
+      "il ritmo dichiarato deve essere quello applicato",
+    );
   });
 
   // ── LA CONSERVAZIONE SI DICHIARA PER INTERO (voce 58, 7/8) ────────────────
