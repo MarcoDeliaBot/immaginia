@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import test, { after, before } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { buildPlannerPdf, buildPlannerPreviewPdf } from "../src/features/planner/planner-pdf";
@@ -132,26 +132,99 @@ test("planner: l'anteprima usa il renderer reale di una pagina interna", async (
   assert.ok(result.buffer.byteLength > 2_000);
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// pdfjs SI APRE UNA VOLTA SOLA E SI CHIUDE DAVVERO (16/8)
+//
+// La rilettura del PDF con pdfjs resta: e' il CUORE delle tre prove qui sotto —
+// dicono che cosa si LEGGE sulla pagina stampata, non che cosa c'e' nel codice.
+// Riscriverle senza pdfjs vorrebbe dire riscrivere un estrattore di testo PDF a
+// mano, cioe' indebolirle. Quello che cambia e' COME si apre e come si chiude.
+//
+// Prima: `await import("pdfjs-dist/...")` stava DENTRO la funzione, quindi a
+// ogni chiamata ricominciava il giro del caricatore di moduli, in mezzo a un
+// test. Adesso modulo e worker si caricano **una volta sola, fuori dai test**,
+// e si ASPETTA che siano pronti: quando il primo test parte non c'e' piu'
+// niente da caricare, e quando l'ultimo finisce il worker viene chiuso.
+//
+// ⚠️ ONESTA' SU COSA QUESTO NON RISOLVE (misurato il 16/8). Girava il sospetto
+// che il messaggio
+//
+//   # Error: A resource generated asynchronous activity after the test ended.
+//     This activity created the error "RangeError: WebAssembly.instantiate():
+//     Out of memory: Cannot allocate Wasm memory for new instance"
+//
+// venisse dal WebAssembly di pdfjs caricato qui. NON e' cosi', e si vede in tre
+// misure: (1) con lo spazio di indirizzamento stretto (`ulimit -v 8000000`) quel
+// messaggio esce **tre volte identiche** anche su un file di prova che importa
+// soltanto `node:test`; (2) lo stesso file con `node --test`, senza `tsx`, non
+// lo produce mai; (3) la sonda su `WebAssembly.*` lo pesca dentro
+// `node_modules/tsx/dist/lexer-*.mjs`. Il WebAssembly e' quello di
+// **es-module-lexer, che tsx istanzia sul thread del caricatore di moduli**, in
+// ogni processo figlio, qualunque cosa contenga il file. Quindi questa
+// riscrittura toglie lavoro inutile e chiude quello che apre, ma NON e' la cura
+// del «Segmentation fault»: quella e' non far girare la macchina al limite
+// mentre si verifica (vedi `scripts/semaforo-pubblicazione.mjs`).
+// ─────────────────────────────────────────────────────────────────────────────
+type ModuloPdfjs = typeof import("pdfjs-dist/legacy/build/pdf.mjs");
+let pdfjs!: ModuloPdfjs;
+let pdfWorker!: InstanceType<ModuloPdfjs["PDFWorker"]>;
+
+// `before` invece di un `await` in cima al file: questi test vengono compilati
+// in CommonJS, dove il top-level await non esiste. Il risultato pero' e' lo
+// stesso e anzi piu' forte — il runner ASPETTA questo blocco prima del primo
+// test, quindi quando il primo test parte non c'e' nessun modulo a meta'.
+before(async () => {
+  pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  // Il worker vero (in Node e' un "finto worker" nello stesso processo) viene
+  // creato QUI e atteso: `worker.promise` si risolve solo quando il modulo del
+  // worker e' stato importato ed e' pronto a rispondere. Passandolo poi a
+  // `getDocument` nessun documento se ne crea uno per conto suo.
+  // Senza argomenti: il nome del worker sarebbe solo un'etichetta, e nei tipi
+  // generati di pdfjs 5.4 `name` risulta `null | undefined` (viene dedotto dal
+  // valore predefinito), quindi passargli una stringa non compila.
+  pdfWorker = new pdfjs.PDFWorker();
+  await pdfWorker.promise;
+});
+
+// Chi apre chiude: il worker e' l'unica cosa condivisa fra i test, e muore qui.
+after(() => {
+  pdfWorker?.destroy();
+});
+
+const standardFontDataUrl = fileURLToPath(new URL(
+  "../node_modules/pdfjs-dist/standard_fonts/",
+  import.meta.url,
+)).replaceAll("\\", "/").replace(/\/?$/, "/");
+
 const plannerPageTexts = async (buffer: ArrayBuffer, pages: number[]) => {
-  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  const standardFontDataUrl = fileURLToPath(new URL(
-    "../node_modules/pdfjs-dist/standard_fonts/",
-    import.meta.url,
-  )).replaceAll("\\", "/").replace(/\/?$/, "/");
-  const document = await pdfjs.getDocument({
+  const loadingTask = pdfjs.getDocument({
     data: new Uint8Array(buffer),
     standardFontDataUrl,
-  }).promise;
+    worker: pdfWorker,
+    // Questi PDF li fa jsPDF: dentro non c'e' nessuna immagine JPEG2000 o
+    // JBIG2 e nessun profilo di colore ICC, cioe' le uniche cose per cui pdfjs
+    // accenderebbe il proprio WebAssembly. Chiederglielo lo stesso vorrebbe
+    // dire pagare un'istanziazione pigra e asincrona che non serve a niente.
+    useWasm: false,
+  });
+  const document = await loadingTask.promise;
   try {
-    return await Promise.all(pages.map(async (pageNumber) => {
+    // Una pagina alla volta invece di `Promise.all`: se una fallisce, non
+    // restano altre letture in volo mentre il test sta gia' morendo.
+    const testi: string[] = [];
+    for (const pageNumber of pages) {
       const page = await document.getPage(pageNumber);
       const content = await page.getTextContent();
-      return content.items
+      testi.push(content.items
         .map((item) => ("str" in item ? item.str : ""))
-        .join(" ");
-    }));
+        .join(" "));
+      page.cleanup();
+    }
+    return testi;
   } finally {
-    await document.destroy();
+    // `document.destroy()` E' questa stessa chiamata (il documento delega al
+    // suo loadingTask): si scrive quella vera, una volta, e si aspetta.
+    await loadingTask.destroy();
   }
 };
 
