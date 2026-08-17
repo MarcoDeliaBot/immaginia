@@ -14,6 +14,16 @@
 | 107 · tranche 2 | ZCode | 16/8 | anteprima prompt nella barra AI editor — parte quando la 143 si libera (stessa area) |
 | 106 | — | 17/8 | LIBERATA: lo Space ufficiale è la strada primaria, integrato nel main locale e verificato con i test.
 | 136 · t1 | — | 17/8 | LIBERATA da ZCode: curation (duplicati, piccole, ritmo, cronologico) e geometria (5 formati, bleed, safe area, gutter, dorso, DPI) — 9/9. Restano: famiglie estetiche, impaginazione, UI, PDF | ⚠️ **NON chiusa — resta 🟡 PARZIALE**: non è pubblicata, e la prova autenticata sui byte reali non è ancora stata fatta |
+
+> **DECISIONI DI MARCO, 17/8 pomeriggio** (registrate da ZCode):
+> 1. **Beta**: si chiude il giorno del primo annuncio (registra: `BETA_OPEN_ACCESS=false` a quel giorno).
+> 2. **#159/#160**: prima #160 (audio nell'editor), poi #159 (video).
+> 3. **#26 prezzi per nazione**: pannello Admin con prezzi per nazione, default 9,99 $, poi decide Marco manualmente.
+> 4. **#54 dominio**: immagin.ai NON preso. Marco vuole alternative al nome «Immaginia». Ricerca nomi in corso.
+> 5. **Ramo Neon per i test (#122, #79)**: via, si crea.
+> 6. **MERCATO**: il mondo, non l'Italia. Questo cambia la lingua di default, le valute, i template e le priorità.
+> 7. **yft-design**: si rubano gli algoritmi (tabelle, arco testo, comandi undo), non i template cinesi.
+> 8. **Template yft**: si convertono in inglese se entrano.
 | 102 · calcolo | — | 17/8 | LIBERATA da ZCode: modulo puro del preavviso (fascia→aumento, 30 giorni, centesimi del listino), 6/6. Restano: cablare checkout/account/email e l.aumento simulato |
 | 133 | — | 17/8 | CHIUSA da ZCode: tranche due fusa (pannello + registro effettivo su quota, spazio, brand e musica) |
 | 32 | — | 17/8 | LIBERATA da ZCode: 124 chiavi fuori dal pacco iniziale (planner, np, settings), scaffali registrati da chi li mostra |

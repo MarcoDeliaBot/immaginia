@@ -24,6 +24,18 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (pomeriggio, le decisioni) — Marco decide, ZCode registra
+
+- Beta: si chiude il giorno del primo annuncio.
+- #160 prima, #159 dopo.
+- #26: pannello Admin prezzi-per-nazione, default 9,99 $.
+- #54: immagin.ai NON preso; ricerca alternative al nome in corso.
+- Ramo Neon per i test: via.
+- **IL MERCATO È IL MONDO, NON L'ITALIA.** Questo è il principio guida di
+  tutto quello che seguirà: lingua di default, valute, template, esempio
+  del prodotto. Registrato come direzione di prodotto di Marco.
+- yft-design: si prendono gli algoritmi, non i template cinesi.
+
 ## 17 agosto (pomeriggio) — ZCode: la 133 chiusa
 
 - Tranche due: pannello visivo dei limiti in /admin (area Sistema, solo
