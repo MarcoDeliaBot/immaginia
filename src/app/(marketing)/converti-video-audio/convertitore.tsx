@@ -15,6 +15,12 @@ import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+// ⚠️ IMPORT PER EFFETTO, come la pagina del Studio Video: le chiavi video.*
+// e vva.* stanno in en-video.ts per non pesare sul pacco di ogni pagina.
+import { enVideo } from "@/lib/i18n/en-video";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+registraDizionarioExtra(enVideo);
 
 import {
   comandiConversioneAudio,

@@ -60,7 +60,6 @@ const AdminPage = () => {
   const [key, setKey] = useState(""); // "" con authed=true → dentro via SESSIONE
   const [authed, setAuthed] = useState(false);
   const [myRole, setMyRole] = useState<string | null>(null);
-  // voce 157: un admin con sessione non entra e non vede il modulo chiave
   const [soloAdmin, setSoloAdmin] = useState(false);
   const [checking, setChecking] = useState(true); // primo giro: sessione/chiave
   const [input, setInput] = useState("");
@@ -196,14 +195,9 @@ const AdminPage = () => {
       try {
         const me = await fetch("/api/admin/me").then((r) => r.json()).catch(() => null);
         setMyRole(me?.role ?? null);
-        // voce 157: solo il superuser entra con la sessione. Un admin vede
-        // il messaggio esplicito: niente dati, niente modulo della chiave,
-        // perché la chiave non è la sua via d'ingresso.
-        if (me?.role === "admin") {
-          setSoloAdmin(true);
-          setChecking(false);
-          return;
-        }
+        // voce 157: solo il superuser entra con la sessione; l'admin ha il
+        // messaggio suo, non il modulo della chiave
+        if (me?.role === "admin") { setSoloAdmin(true); setChecking(false); return; }
         if (me?.role === "superuser") {
           if (await load("", true)) {
             setChecking(false);
@@ -348,71 +342,18 @@ const AdminPage = () => {
     );
   }
 
-  if (soloAdmin) {
-    return (
-      <main className="min-h-[70vh] flex items-center justify-center p-6">
-        <div
-          data-testid="admin-solo-superuser"
-          className="w-full max-w-md rounded-2xl border bg-adm-surface p-8 shadow-sm space-y-4"
-        >
-          <h1 className="text-[22px] font-bold text-adm-fg">
-            Solo il superuser apre il pannello di controllo
-          </h1>
-          <p className="text-[15px] text-adm-muted">
-            Questo account ha il ruolo admin, che dal 17 agosto non entra
-            più nel pannello. I dati, i ruoli e le impostazioni restano al
-            superuser.
-          </p>
-        </div>
-      </main>
-    );
-  }
+  if (soloAdmin) return <VistaSoloSuperuser />;
 
-  if (!authed) {
+  if (!authed)
     return (
-      <main className="min-h-[70vh] flex items-center justify-center p-6">
-        <form
-          data-testid="admin-login"
-          className="w-full max-w-md rounded-2xl border bg-adm-surface p-8 shadow-sm space-y-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (input.trim()) void load(input.trim());
-          }}
-        >
-          <div className="flex items-center gap-3">
-            <KeyRound className="size-7 text-adm-accento-testo" />
-            <h1 className="text-[22px] font-bold text-adm-fg">
-              Pannello di controllo
-            </h1>
-          </div>
-          <p className="text-[15px] text-adm-muted">
-            Stanza privata di Immaginia. Serve la chiave di amministrazione.
-          </p>
-          <input
-            type="password"
-            data-testid="admin-key"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Chiave admin"
-            className="w-full rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-adm-accento-testo"
-          />
-          {error && (
-            <p data-testid="admin-error" className="text-[16px] text-adm-guasto">
-              {error}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={loading || !input.trim()}
-            data-testid="admin-enter"
-            className="w-full h-12 rounded-xl bg-adm-accento text-adm-su-accento text-[16px] font-semibold disabled:opacity-50"
-          >
-            {loading ? "Verifico…" : "Entra"}
-          </button>
-        </form>
-      </main>
+      <ModuloChiaveAdmin
+        valore={input}
+        scrivi={setInput}
+        errore={error}
+        carico={loading}
+        invia={load}
+      />
     );
-  }
 
   const CARDS: { id: Section; label: string; value: number | null }[] = [
     { id: "users", label: "Utenti registrati", value: stats?.users ?? null },
@@ -696,5 +637,8 @@ const AdminPage = () => {
     </main>
   );
 };
+
+import { VistaSoloSuperuser } from "./admin-solo-superuser";
+import { ModuloChiaveAdmin } from "./admin-modulo-chiave";
 
 export default AdminPage;
