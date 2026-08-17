@@ -627,8 +627,20 @@ export const createShapeFactories = ({
       layout,
       width: frame.width,
       height: frame.height,
-      originX: frame.left,
-      originY: frame.top,
+      // ── ⚠️ IL FOGLIO NON STA NELL'ORIGINE DEL CANVAS (16/8, misurato) ──
+      // `fitCollage` ragiona in coordinate DELLA PAGINA — torna un riquadro
+      // centrato in un foglio che comincia a (0,0). Il foglio vero non
+      // comincia lì: nasce da `canvas.centerObject(workspace)`, quindi il suo
+      // angolo dipende da quanto era grande la finestra al montaggio. Misurato
+      // il 16/8 su una finestra 1500×1000: foglio 1080×1080 all'angolo
+      // (13,5 · −128,5) e collage piazzato a (65 · 65) — cioè **193 px più in
+      // basso del dovuto, con il bordo inferiore fuori dal foglio**. E fuori
+      // dal foglio vuol dire invisibile nell'esportazione, che ritaglia sul
+      // `clipPath`: due celle tagliate a metà senza che niente lo dicesse.
+      // `makeCollage` in `editor-collage.ts` sommava già `ws.left`/`ws.top`:
+      // qui mancava, ed è tutta la differenza.
+      originX: frame.left + (workspace?.left ?? 0),
+      originY: frame.top + (workspace?.top ?? 0),
       gap,
     });
     if (!rects.length) return;
