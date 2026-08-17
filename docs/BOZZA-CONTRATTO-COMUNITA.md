@@ -674,3 +674,175 @@ la pagina pubblica, l'attribuzione, il numero di riusi.
 > frase come «potremmo introdurre forme di remunerazione» crea un'aspettativa che
 > poi costa. Se un programma di riconoscimento arriverà, sarà un accordo
 > separato, e questo Patto dirà solo che può esistere.
+
+---
+
+<a id="parte-iii"></a>
+# Parte III — Regole di comportamento
+
+> Queste regole valgono per **tutto ciò che è visibile ad altri**: Template della
+> Comunità, titoli, descrizioni, commenti, nome pubblico, immagine del profilo,
+> messaggi fra Utenti. Sui Progetti privati Immaginia non fa polizia, con le sole
+> eccezioni dell'art. 17.
+
+## Art. 15 — Il principio
+
+**15.1** La Comunità è uno spazio di lavoro condiviso. La regola generale è
+semplice: **non pubblicare ciò che non mostreresti a un cliente e a un ragazzo di
+quindici anni nella stessa stanza.**
+
+**15.2** Gli elenchi che seguono sono **esempi**, non un elenco chiuso. Un
+comportamento non elencato ma equivalente per gravità ricade nella stessa regola.
+Immaginia non può prevedere tutto, e un elenco chiuso sarebbe un invito a cercare
+la casella mancante.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: un elenco dichiaratamente aperto è più
+> utile alla piattaforma, ma verso un consumatore la clausola che sanziona deve
+> essere **prevedibile**. Fin dove si può spingere l'«eccetera»? Domanda **A8**.
+
+## Art. 16 — Che cosa non si pubblica nella Comunità
+
+**16.1 Illegale.** Contenuti che costituiscono reato o ne facilitano la
+commissione secondo la legge italiana o dell'Unione europea.
+
+**16.2 Materiale sessuale che coinvolge minori.** In qualunque forma, disegnata,
+fotografica o **generata artificialmente**, senza alcuna eccezione, senza alcuna
+attenuante e senza alcuna gradualità nella conseguenza (art. 19). Vale anche per
+materiale che ritrae adulti resi somiglianti a minori.
+
+**16.3 Materiale sessuale, nudità e oscenità.** Immaginia è uno strumento di
+grafica usato al lavoro, a scuola e da persone di ogni età: contenuti
+pornografici, sessualmente espliciti o osceni **non appartengono alla Comunità**.
+Restano ammessi il nudo artistico, medico o didattico quando è evidentemente tale
+e adeguatamente contrassegnato.
+
+> ⚠️ **DA DECIDERE (Marco)**: quanto stretta è questa riga? La proposta di Work è
+> la linea scritta sopra — **nessun contenuto per adulti nella Comunità**, che è
+> la scelta di Canva e della maggioranza degli strumenti generalisti — perché una
+> Comunità mista costringerebbe subito a costruire la verifica dell'età, i filtri
+> e una moderazione molto più cara. Alternativa: ammetterlo con un filtro e una
+> soglia d'età. Vedi decisione **M7**.
+
+**16.4 Immagini intime senza consenso**, vere o costruite, e materiale che
+sessualizza una persona reale senza che l'abbia voluto.
+
+**16.5 Odio e discriminazione.** Contenuti che attaccano, umiliano o incitano
+all'ostilità contro persone o gruppi per razza, origine etnica, nazionalità,
+religione, disabilità, età, sesso, orientamento sessuale o identità di genere.
+Vale anche per i simboli e i codici usati per fare la stessa cosa senza dirla.
+
+**16.6 Violenza.** Rappresentazioni gratuitamente cruente, esaltazione della
+violenza, contenuti che promuovono il terrorismo o l'estremismo violento,
+istruzioni per costruire armi o esplosivi.
+
+**16.7 Molestie e minacce.** Attacchi a una persona specifica, minacce credibili,
+incitamento altrui a colpirla, pubblicazione mirata a umiliarla, e contenuti che
+promuovono l'autolesionismo, il suicidio o i disturbi alimentari.
+
+**16.8 Dati personali altrui.** Nome, indirizzo, telefono, documenti, foto o dati
+sanitari di altre persone pubblicati senza il loro consenso, comprese le
+schermate di conversazioni private.
+
+**16.9 Materiale coperto da diritti altrui.** È l'art. 13 visto dal lato della
+regola: opere, marchi, personaggi, fotografie e tipi di carattere di altri usati
+senza permesso. Comprende l'imitazione di un marchio fatta per confondere.
+
+**16.10 Inganno e frode.** Fingersi un'altra persona o un'organizzazione, imitare
+Immaginia o le sue comunicazioni, truffe, false promesse, finti premi, contenuti
+che facilitano il riciclaggio o la vendita di prodotti vietati.
+
+**16.11 Spam e manipolazione del catalogo.** Caricamenti in massa senza contenuto
+reale, doppioni, Template pieni di parole chiave per salire nella ricerca,
+rimandi a servizi esterni non pertinenti, scambio o acquisto di apprezzamenti,
+account multipli per gonfiare i propri numeri.
+
+**16.12 Sicurezza tecnica.** Programmi dannosi, collegamenti a siti che rubano
+credenziali, tentativi di leggere o alterare dati altrui, prove di intrusione non
+autorizzate.
+
+## Art. 17 — Che cosa non si fa con il servizio
+
+Le regole di questo articolo valgono per **l'uso di Immaginia in generale**, non
+solo per la parte pubblica.
+
+**17.1 Elusione dei limiti.** Aggirare quote, contatori, limiti di generazione o
+funzioni riservate a un Piano: account multipli creati a questo scopo, programmi
+automatici che simulano l'uso umano, manomissione delle chiamate al servizio,
+condivisione di un account fra più persone per moltiplicarne i limiti.
+
+**17.2 Carico anomalo.** Uso automatizzato che degrada il servizio per gli altri,
+estrazione massiva del catalogo, copia sistematica dei Template della Comunità.
+
+**17.3 Rivendita del servizio.** Rivendere l'accesso a Immaginia, creare account
+per conto terzi a pagamento, presentare Immaginia come servizio proprio, salvo un
+accordo scritto.
+
+**17.4 Aggiramento delle misure di sicurezza dei contenuti**: tentativi ripetuti
+di far produrre al sistema di generazione materiale vietato dall'art. 16.
+
+**17.5** Immaginia **non esamina i Progetti privati** per farne la polizia. Può
+accedervi soltanto: su richiesta dell'Utente per l'assistenza; per un controllo
+automatico di sicurezza; a seguito di una segnalazione fondata; per un obbligo di
+legge o una richiesta valida di un'autorità (art. 30). Ogni accesso lascia una
+traccia nel registro dell'art. 27.
+
+## Art. 18 — Le conseguenze, in scala
+
+**18.1** Alla violazione corrisponde una misura **proporzionata** alla gravità,
+al fatto che sia la prima volta o l'ennesima, e al danno prodotto. La scala:
+
+| # | Misura | Quando |
+|---|---|---|
+| 1 | **Avviso** con indicazione di che cosa correggere | prima violazione lieve, errore in buona fede |
+| 2 | **Rimozione del contenuto** o ritiro del Template dalla Comunità | il contenuto viola l'art. 16 |
+| 3 | **Limitazione**: sospensione della possibilità di cedere Template, di commentare, di apparire nella ricerca | violazioni ripetute o comportamento che disturba la Comunità |
+| 4 | **Sospensione a tempo** dell'account, con durata dichiarata | violazioni gravi o reiterate dopo una limitazione |
+| 5 | **Chiusura** dell'account | violazione gravissima, oppure recidiva dopo una sospensione |
+
+**18.2** Prima delle misure 3, 4 e 5, e salvo l'art. 19, Immaginia **avvisa
+l'Utente e gli dà la possibilità di correggere** entro un termine ragionevole.
+
+**18.3** In ogni caso l'Utente riceve la motivazione scritta dell'art. 25 e può
+ricorrere secondo l'art. 26.
+
+**18.4 Accesso ai propri Contenuti.** Anche in caso di sospensione o chiusura,
+l'Utente ha diritto a **esportare i propri Progetti**, salvo che l'esportazione
+stessa crei un rischio (materiale illegale) o sia impedita da un obbligo di
+legge. Il termine proposto per esercitare questo diritto è **30 giorni** dalla
+comunicazione.
+
+**18.5 Se l'Utente ha un abbonamento in corso** e la chiusura non dipende da una
+sua violazione, il periodo pagato e non goduto gli viene rimborsato. Se dipende
+da una sua violazione grave, si applica quanto previsto dalle Condizioni
+generali.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: si può trattenere l'abbonamento già pagato
+> quando l'account viene chiuso per colpa dell'Utente? La bozza **non lo
+> afferma**, perché è esattamente il tipo di clausola che verso un consumatore
+> viene guardata con sospetto. Domanda **A10**.
+
+## Art. 19 — Quando si interviene subito, senza preavviso
+
+**19.1** Immaginia rimuove il contenuto, limita o sospende l'account
+**immediatamente e senza preavviso** soltanto quando ricorre uno di questi casi:
+
+1. **materiale sessuale che coinvolge minori** (art. 16.2), sempre;
+2. **contenuto manifestamente illegale** o che espone a responsabilità penale;
+3. **rischio imminente** per l'incolumità di una persona: minacce credibili,
+   istigazione al suicidio, contenuti che possono provocare un danno immediato;
+4. **sicurezza**: programmi dannosi, furto di credenziali, attacco
+   all'infrastruttura, account compromesso;
+5. **frode** in corso ai danni di altri Utenti o di Immaginia;
+6. **ordine di un'autorità** competente.
+
+**19.2** Anche nei casi dell'art. 19.1 l'Utente riceve **dopo** l'intervento la
+motivazione scritta e il diritto di ricorso, salvo che comunicarla sia vietato
+dalla legge o pregiudichi un'indagine in corso.
+
+**19.3 Sospensione cautelare.** In attesa di decidere un caso incerto, il
+Revisore può **nascondere in via cautelare** un Template (art. 22). La misura
+cautelare non è una sanzione, è temporanea e ha un termine massimo: la proposta è
+**7 giorni**, oltre i quali il Template torna visibile se nessuno ha deciso.
+
+**19.4** Chi segnala in malafede, ripetutamente e per danneggiare qualcuno viola
+a sua volta l'art. 16.7, e la sua facoltà di segnalare può essere limitata.
