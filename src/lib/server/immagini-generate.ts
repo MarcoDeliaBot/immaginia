@@ -134,7 +134,9 @@ export type EsitoTenuta =
  * usare un UUID: ogni immagine generata resta una immagine.
  */
 export const ridDeterministico = (dati: Buffer | Uint8Array): string =>
-  createHash("sha256").update(Buffer.from(dati)).digest("hex").slice(0, 32);
+  // il checksum INTERO: la regola del progetto (e il suo gate) vieta di
+  // troncare un checksum per costruire una chiave di storage
+  createHash("sha256").update(Buffer.from(dati)).digest("hex");
 
 /** Come `salvaImmagineGenerata`, ma dice COM'E' FINITA, non solo dove sta. */
 export const salvaImmagineGenerataConEsito = async (

@@ -36,7 +36,7 @@ test("131: la chiave deterministica è stabile per contenuto e diversa per file 
   const c = Buffer.from("byte diversi");
   assert.equal(ridDeterministico(a), ridDeterministico(b));
   assert.notEqual(ridDeterministico(a), ridDeterministico(c));
-  assert.match(ridDeterministico(a), /^[0-9a-f]{32}$/);
+  assert.match(ridDeterministico(a), /^[0-9a-f]{64}$/);
 });
 
 test("131: un errore di conservazione non fa perdere l'immagine, e si VEDE", async () => {
