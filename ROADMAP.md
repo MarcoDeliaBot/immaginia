@@ -22,6 +22,7 @@
 | 6 | — | 17/8 | LIBERATA: Studio Video chiuso, fuso e pubblicato con la pila B |
 | — | — | 17/8 | CHIUSO: pdfjs si apre una volta sola (cura del segfault) e semaforo di pubblicazione, fusi e pubblicati |
 | 157, 158, 131 · t1, 63 | — | 17/8 | LIBERATE da ZCode nella notte: ruoli del pannello /Admin (⚠️ la decisione «solo superuser» è stata CORRETTA da Marco il 17/8 — «157 entrambi»: entrano admin **e** superuser; integrata nel main locale, non pubblicata), video→audio vero, conservazione visibile con riprova, CWV misurati |
+| 161, 162, 163, 164 | Claude Code | 17/8 | REGISTRAZIONE di quattro decisioni di Marco del 17/8 — chi regala quota AI, i numeri dei limiti, la scala dei ruoli e la moderazione, il percorso progetto→template→comunità. Solo documenti e code (ROADMAP, graduatoria, CODA_CANONICA, STATO.html, DOVE-SIAMO): nessun codice di prodotto. Ramo `claude/roadmap-161-164` |
 
 
 > **Riconciliazione Windows/Linux e versione pubblicata leggibile — 14 agosto
