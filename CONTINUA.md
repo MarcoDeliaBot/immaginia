@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **16 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **17 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,79 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 17 agosto 2026 — la voce 131 era stata scritta DUE VOLTE, e la pagina aveva due pulsanti «Riprova»
+
+**Che cos'era.** Nel worktree `reconcile-15-131-e3e224ef` c'erano **92 file mai
+committati** — se qualcuno avesse fatto un `git restore` sarebbero spariti.
+Messi al sicuro **prima** di guardarli (commit `salva:`), come dice la regola 18.
+
+**Non era un avanzo superato, e questa è la parte che conta.** La voce 131
+risulta integrata su `main` il 17/8 col commit `d87b90d3` — 343 righe, 5 file.
+Ma quel lavoro e questo sono **due implementazioni parallele della stessa
+voce**, scritte da due sessioni che non si vedevano. Le prove:
+
+- I 25 file nuovi di questo ramo (~1.750 righe: modulo puro degli esiti,
+  ricevuta firmata, telemetria, rotta isolata, 16 file di prova) **non esistono
+  su `main`**.
+- Le righe aggiunte dai file modificati sono assenti da `main` quasi ovunque
+  (le poche presenti sono parentesi e righe di chiusura).
+
+**Le due versioni, in breve.** Quella su `main` decide la chiave dentro chi
+conserva (UUID, o il checksum dei byte quando `deterministica`) e distingue
+«non previsto / spazio / errore». Questa riceve la chiave di idempotenza **da
+fuori**, legge il tipo **sui byte** (l'estensione entra nel nome dell'oggetto:
+con un `contentType` diverso la stessa chiave produce un secondo file), e
+autorizza la riprova con una **ricevuta firmata** invece che con i byte
+rimandati dal browser. Distingue anche il piano **ignoto** — il registro dei
+piani che non risponde — che nell'altra ricade in «gratis», cioè nel silenzio
+riservato a chi non ha comprato la conservazione.
+
+**Che cosa ho fatto.** Rebase sul `main` corrente (`4ee7ca7a`), cinque
+conflitti risolti leggendo:
+
+- `immagini-generate.ts`: **convivono entrambe le funzioni**, perché hanno
+  chiamanti disgiunti e nessuna rompe l'altra. È scritto in cima al file che è
+  un **debito, non un disegno**.
+- `consegna-immagine.ts` e `ai.ts`: `consegnaImmagine` ha una forma sola, e i
+  due contratti non ci stavano insieme. È rimasta quella di questo ramo, che il
+  resto del file già pretendeva.
+- `ROADMAP.md` e `docs/DOVE-SIAMO.md`: tenuta la struttura di `main` (che ha
+  righe in più: la 63 misurata, la 43 chiusa, la voce 67) e innestata la riga
+  vera sulla voce 15. ⚠️ `main` scriveva che la vetrina «passa da 8 a 11 card»:
+  **è falso**, il codice taglia a 8 e la prova e2e verifica 8.
+
+**⚠️ Il difetto che la fusione automatica ha prodotto, e che nessuno aveva
+chiesto.** `genera-client.tsx` non dava conflitto — git ha fuso i due
+contributi senza lamentarsi — e il risultato erano **due avvisi e due pulsanti
+con lo stesso `data-testid="genera-tenuta-riprova"`**. Non l'ho visto a occhio:
+l'ha trovato `tests/riprova-annullamento.test.ts`, che conta i pulsanti e
+pretende che ce ne sia esattamente uno. È rimasto quello dentro la card della
+singola immagine (con più risultati in pagina, un avviso in cima non dice di
+quale immagine parla), e l'altro non si sarebbe più acceso comunque, perché il
+server non manda più il campo `tenutaErrore`.
+
+**Due file di prova di `main` riscritti sul contratto vigente, non
+indeboliti**: `tests/tenuta-immagini.test.ts` provava la prima forma di
+`consegnaImmagine`. Le asserzioni sono le stesse — l'immagine esce comunque, il
+guasto si vede, lo spazio finito si distingue da un errore generico — tradotte
+sui nomi nuovi.
+
+**Verifiche**: `tsc` pulito, `eslint` pulito, **4.345 prove unitarie verdi, 0
+rosse**.
+
+### ⛔ QUI SERVE UNA DECISIONE DI MARCO, E NON È MIA DA PRENDERE
+
+Oggi il prodotto ha **due strade di riprova** che convivono senza rompersi:
+`/api/generate-image/conserva` (di `main`) e `/api/immagini/riprova` (di questo
+ramo). Funzionano entrambe, ma **una delle due va scelta e l'altra va tolta**:
+tenerne due significa due superfici da mantenere per la stessa promessa.
+
+La differenza che pesa nella scelta: la rotta di `main` accetta un data URL
+fino a 14 MB e lo conserva **fidandosi di ciò che arriva dal browser**,
+protetta dal solo limite di frequenza; quella di questo ramo pretende una
+**ricevuta firmata dal server**, che lega persona, chiave, byte, tipo, misure e
+scadenza. Chi decide guardi soprattutto quello.
 
 ## 17 agosto (notte, seconda parte) — ZCode: il blocco due
 

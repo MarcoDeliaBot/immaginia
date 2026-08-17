@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-08-16
+> Aggiornato: 2026-08-17
 
 ## Legenda fissa
 
@@ -75,7 +75,7 @@
 | **40** | 🟡 **PARZIALE** | 🤖 Io | **61** | **Un ingresso solo per l'AI, dentro l'editor — *aperta il 6/8 dal confronto con Kittl*** | Abbiamo otto rotte AI (remove-bg, generate-image, write-text, translate, magic-design, deck-outline, diagramma, magic-eraser): piu' di quanto la gente creda, ma otto pulsanti che l'utente deve trovare e comporre. |
 | **41** | 🟡 **PARZIALE** | 🤖 Io | **9** | **SDK plugin interno (permessi e sandbox) e workflow n8n esportabili** | Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte. |
 | **42** | ⛔ **BLOCCATA** | 🌍 Marco + hosting | **X08** | **Decidere il cutover dell'app da Vercel Hobby al VPS ServerPlan** | Scegliere se avviare il passaggio. Il database resta Neon; sul VPS vanno verificati accesso SSH, container, backup, osservabilità e Cloudflare Tunnel. Questa decisione sblocca collaborazione in tempo reale e lavagna. |
-| **43** | 🟡 **PARZIALE** | 🤖 Io | **15** | **Hero: modelli professionali** | Resta: il giudizio estetico di Marco sulle tre miniature, **la vetrina della landing che taglia a 8 e quindi non li mostra** (sono gli ultimi tre dei 17 built-in; si vedono dal catalogo modelli, che non taglia), far crescere il catalogo verso il confronto con la 12, e il rilascio |
+| **43** | 🟡 **PARZIALE** | 🤖 Io | **15** | **Hero: modelli professionali** | Resta: il giudizio estetico di Marco sulle tre miniature, la vetrina della landing che taglia a 8 e non li mostra, far crescere il catalogo verso il confronto con la 12, e il rilascio |
 | **44** | 🟡 **PARZIALE** | 🤖 Io | **4** | **Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*** | Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo |
 | **45** | 🔴 **NON INIZIATA** | 🤖 Io | **12** | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo non si cuociono nell'immagine. Se escono rasterizzati la funzione è da buttare, non da correggere |
 | **46** | 🟡 **PARZIALE** | 🤖 Io | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo — *aperta il 5/8 dal lavoro sul collegamento*** | Il motivo del rinvio, che resta valido: scollegare può chiudere fuori di casa. |
@@ -590,9 +590,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Resta: il giudizio estetico di Marco sulle tre miniature, **la vetrina della landing che taglia a 8 e quindi non li mostra**, far crescere il catalogo verso il confronto con la 12, e il rilascio
+**Prossimo passo:** Resta: il giudizio estetico di Marco sulle tre miniature, la vetrina della landing che taglia a 8 e non li mostra, far crescere il catalogo verso il confronto con la 12, e il rilascio
 
-**Confine completo:** «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono. Primi tre hero consegnati il 16/8 (commit 02dd653a, nel lotto da pubblicare): lancio prodotto, conferenza e studio minimal, 1920×1080, 13-14 oggetti vivi, miniature 960×540 ritagliate dal render vero (`toDataURL` sul riquadro del foglio, l'oggetto `clip`). ⚠️ **La vetrina della landing resta a 8** e i tre hero sono gli ultimi tre dei 17 built-in: lì non compaiono, e alzare il taglio a 11 non basterebbe — servirebbe 17, o un ordinamento che li porti davanti. Si vedono dal catalogo modelli, che non taglia. Resta: il giudizio estetico di Marco sulle tre miniature, la vetrina, far crescere il catalogo verso il confronto con la 12, e il rilascio
+**Confine completo:** «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono. Primi tre hero consegnati il 16/8 (commit 9ae7e0c2, nel lotto da pubblicare): lancio prodotto, conferenza e studio minimal, 1920×1080, 13-14 oggetti vivi, miniature 960×540 ritagliate dal render vero. Resta: il giudizio estetico di Marco sulle tre miniature, la vetrina della landing che taglia a 8 e non li mostra, far crescere il catalogo verso il confronto con la 12, e il rilascio
 
 ---
 

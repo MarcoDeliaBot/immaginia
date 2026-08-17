@@ -265,18 +265,18 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const [ratio, setRatio] = useState<string>("quadrato");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // VOCE 131: l'immagine e' arrivata ma la conservazione no. Non si perde
-  // niente — il file e' gia' nelle mani di chi l'ha chiesta — ma il silenzio
-  // sarebbe una promessa rotta («le ritrovi qui anche domani»).
-  const [tenutaAvviso, setTenutaAvviso] = useState<{
-    stato: "spazio" | "errore";
-    motivo?: string;
-    immagine: string;
-    prompt: string;
-    width: number;
-    height: number;
-  } | null>(null);
-  const [tenutaRiprova, setTenutaRiprova] = useState(false);
+  // ⚠️ VOCE 131 — QUI C'ERANO DUE AVVISI, E DUE PULSANTI «RIPROVA»
+  // (riconciliazione del 17/8). La voce è stata scritta due volte in parallelo:
+  // una versione teneva un avviso solo per tutta la pagina (`tenutaAvviso`,
+  // alimentato da un campo `tenutaErrore` della risposta), l'altra lo mette
+  // **dentro la card della singola immagine**. Fuse insieme, la pagina mostrava
+  // due pulsanti con lo stesso `data-testid` — trovato da
+  // `tests/riprova-annullamento.test.ts`, non a occhio.
+  //
+  // È rimasta la seconda, per due motivi: il server non manda più
+  // `tenutaErrore` (manda `conservazione`), quindi il primo avviso non si
+  // sarebbe più acceso in nessun caso; e con più risultati in pagina un avviso
+  // in cima non dice **di quale** immagine parla.
   const [images, setImages] = useState<Generated[]>([]);
   // ⚠️ Correzione C2: gli id delle card nascono da un generatore STABILE, creato
   // una volta sola, non da «lista.length + prompt» (che collide dopo una
@@ -636,56 +636,14 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       // qui sotto e' gia' aggiornata prima che qualcuno chiuda la pagina, e
       // soprattutto e' aggiornata con quello che il SERVER dice di avere — non
       // con quello che il browser crede di aver mandato.
-      const tenutaCorpo = body as {
-        tenuta?: string;
-        tenutaErrore?: { stato: "spazio" | "errore"; motivo?: string };
-      };
-      if (tenutaCorpo.tenuta) {
-        void caricaTenute();
-        setTenutaAvviso(null);
-      } else if (tenutaCorpo.tenutaErrore) {
-        setTenutaAvviso({
-          ...tenutaCorpo.tenutaErrore,
-          immagine: body.data as string,
-          prompt,
-          width: misura.width,
-          height: misura.height,
-        });
-      }
+      // ⚠️ L'esito della conservazione è già stato letto più sopra, da
+      // `body.conservazione`: qui resta solo la rilettura dell'elenco quando
+      // l'immagine è stata messa via davvero.
+      if ((body as { tenuta?: string }).tenuta) void caricaTenute();
     } catch {
       setError("Non riuscita: rete non raggiungibile.");
     } finally {
       setBusy(false);
-    }
-  };
-
-  // VOCE 131 — la riprova non genera niente e non consuma niente: rimanda
-  // al server gli stessi byte che ha gia' ricevuto, e la chiave li deriva.
-  const riprovaTenuta = async () => {
-    if (!tenutaAvviso || tenutaRiprova) return;
-    setTenutaRiprova(true);
-    try {
-      const r = await fetch("/api/generate-image/conserva", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          immagine: tenutaAvviso.immagine,
-          prompt: tenutaAvviso.prompt,
-          width: tenutaAvviso.width,
-          height: tenutaAvviso.height,
-        }),
-      });
-      const body = (await r.json()) as { stato?: string };
-      if (r.ok && body.stato === "conservata") {
-        setTenutaAvviso(null);
-        void caricaTenute();
-      } else if (body.stato === "spazio") {
-        setTenutaAvviso({ ...tenutaAvviso, stato: "spazio" });
-      }
-    } catch {
-      // resta l'avviso: si puo' riprovare ancora, ogni tentativo e' gratis
-    } finally {
-      setTenutaRiprova(false);
     }
   };
 
@@ -885,25 +843,6 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           </p>
         )}
 
-        {tenutaAvviso && (
-          <div
-            data-testid="genera-tenuta-errore"
-            className="mt-4 rounded-lg border border-amber-700 bg-amber-950/40 px-4 py-3 text-[15px] leading-6 text-amber-200"
-          >
-            {tenutaAvviso.stato === "spazio"
-              ? "L'immagine e' tua e resta qui sotto da scaricare, ma lo spazio del piano e' pieno: per ritrovarla domani libera spazio o passa a Ultra."
-              : "L'immagine e' tua e resta qui sotto da scaricare, ma stavolta non sono riuscito a conservarla fra le tue immagini."}
-            <button
-              type="button"
-              data-testid="genera-tenuta-riprova"
-              onClick={riprovaTenuta}
-              disabled={tenutaRiprova}
-              className="ml-3 rounded-lg border border-amber-500 px-3 py-1 text-[14px] font-semibold text-amber-100 disabled:opacity-50"
-            >
-              {tenutaRiprova ? "Riprovo…" : "Riprova a conservarla"}
-            </button>
-          </div>
-        )}
       </section>
 
       {/* ── I risultati ── */}
