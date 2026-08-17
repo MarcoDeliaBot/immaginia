@@ -24,6 +24,14 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (pomeriggio) — ZCode: la 133 chiusa
+
+- Tranche due: pannello visivo dei limiti in /admin (area Sistema, solo
+  superuser, delta dal listino con ripristino); spazio, kit del brand e
+  canzoni passano dal registro effettivo in ogni punto di consumo; il
+  riquadro dell'account mostra lo spazio effettivo. Prove: 4 nuove + 52
+  delle aree toccate, tutte verdi.
+
 ## 17 agosto — la 157 si corregge: nel pannello /Admin entrano admin **e** superuser
 
 *(voce 157. Integrata nel `main` locale con il commit `9eec0330`. **Non
