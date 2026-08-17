@@ -137,8 +137,8 @@ const scaricaComeDataUrl = async (
 /**
  * La strada gratuita: lo Space ufficiale del modello, via API Gradio.
  *
- * È la stessa forma di `fluxViaSpace` in `api/ai.ts`, che fa da mesi
- * esattamente questo per le immagini. Il token si manda **se c'è**: lo Space
+ * È la stessa forma di `generaConSpace` in `src/lib/server/flux-space.ts`, che
+ * fa esattamente questo per le immagini. Il token si manda **se c'è**: lo Space
  * accetta anche le chiamate anonime (provato il 9/8), ma con un token gratuito
  * la quota è dell'account invece che dell'indirizzo di rete — cioè non la
  * consuma chiunque altro esca dallo stesso indirizzo.

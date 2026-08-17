@@ -36,8 +36,8 @@
 // Marco: «*io non devo spendere un centesimo di più*». Lo stesso modello gira
 // sullo **Space ufficiale di ACE-Step** su Hugging Face, che espone un'API
 // Gradio pubblica — la stessa forma che questo progetto già usa per le immagini
-// (`fluxViaSpace` in `api/ai.ts`). Provato davvero il 9/8, **senza nessuna
-// chiave**: una canzone di 20 secondi consegnata in **8,8 secondi** totali,
+// (`generaConSpace` in `src/lib/server/flux-space.ts`). Provato davvero il 9/8,
+// **senza nessuna chiave**: una canzone di 20 secondi in **8,8 secondi** totali,
 // **783 KB** di MP3 vero (intestazione `ID3`), e lo Space stesso ha dichiarato
 // **5,75 secondi di GPU** (0,26 preparazione + 4,46 diffusione + 1,04 audio).
 //

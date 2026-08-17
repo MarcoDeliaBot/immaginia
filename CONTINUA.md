@@ -75,16 +75,50 @@ in produzione. Da questo clone `DATABASE_URL` non punta a Neon, quindi il ruolo
 di un utente qui non si legge: la prova contro dati veri resta da fare dopo la
 pubblicazione, che è di Marco.
 
-## 17 agosto (mattina) — ZCode: la 106 chiusa con la chiave di Marco
+## 17 agosto (mattina) — la 106 passa allo Space ufficiale: integrata in locale, **non** chiusa
 
-- Chiave HF nuova validata e installata in produzione (la vecchia era
-  invalida: 401 anche su modelli gratuiti). Il ponte «fal-ai» risulta morto
-  il 16/8 (modello rimasto dall'hub, app con autenticazione esclusiva).
-- Misurato dal vivo: lo Space genera le cinque proporzioni NATIVE (5/5,
-  ritratto e cartolina compresi); i trasporti vivi del router HF quadrano
-  tutto (3 forme di parametro provate). Strade girate: Space primario,
-  router HF ripiego onesto — il contratto del server rifiuta il quadrato
-  quando un'altra forma era stata chiesta.
+*(voce 106, 🟡 **PARZIALE**. Integrata nel `main` locale con il commit del
+cherry-pick della versione revisionata. **Non pubblicata**, e **non provata dal
+vivo con questo codice**.)*
+
+⚠️ **Questo blocco è stato riscritto.** La prima stesura, di stamattina, si
+chiamava «la 106 chiusa con la chiave di Marco» e diceva tre cose che non erano
+vere. Le si corregge qui invece di cancellarle, perché una riga falsa cancellata
+in silenzio torna: chi la rilegge deve poter vedere che cosa era stato scritto e
+perché non reggeva.
+
+**Che cosa NON è vero, e stava scritto:**
+
+- **non** è vero che questo codice abbia generato **5/5 preset dal vivo**;
+- **non** è vero che il token nuovo sia stato **validato contro lo Space**:
+  Marco l'ha inserito su Vercel, ma da qui non lo leggiamo e non lo estraiamo,
+  quindi nessuno di noi ha visto quel token autenticare qualcosa;
+- **non** esiste più nessun «**router HF a pagamento come ripiego onesto**». Un
+  guasto dello Space **non apre nessun provider a consumo**, e non è una
+  promessa: il ripiego è `() => Promise.resolve(null)`, e il cancello di
+  coerenza lo pretende **per forma**, non con un elenco di nomi vietati.
+
+**Che cosa è vero:**
+
+- lo **Space ufficiale** `black-forest-labs-flux-1-schnell.hf.space` è la strada
+  **primaria** — `generaConSpace` in `src/lib/server/flux-space.ts`;
+- i **cinque preset** gli passano `width`/`height` **esatti**, e una risposta con
+  proporzione o taglia diversa da quella chiesta viene **rifiutata**: nessun
+  ritaglio, nessuno stiramento;
+- l'**indirizzo del file** e il **token** sono protetti da un'**allowlist esatta**
+  sull'host — uguaglianza, mai per sottostringa — e **nessuna seconda
+  generazione** può partire;
+- l'unica prova viva è **una sola, anonima**: ha confermato il contratto e
+  l'`event_id`, ma è finita `event:error`. Le misure native vere restano quelle
+  del **16/8, ottenute col codice precedente**: 1216 × 688 e 688 × 1216 esatti;
+- in locale il lavoro è **integrato e verificato con i test** — 55/55 su
+  `tests/flux-space-106.test.ts` (rieseguite in modo indipendente), 136/136
+  mirate, `tsc`/lint/coerenza roadmap verdi.
+
+**Che cosa resta, ed è la ragione per cui la voce non è ✅:** la **pubblicazione
+ufficiale** e la **prova autenticata** dei cinque preset sui **byte reali**.
+⚠️ Se il token su Vercel non autentica lo Space, **la generazione non è ancora
+ripristinata** — e questo si saprà solo dopo la pubblicazione.
 
 ## 17 agosto (notte, seconda parte) — ZCode: il blocco due
 

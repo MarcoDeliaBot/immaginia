@@ -22,13 +22,19 @@
 // corsa poteva finire con dieci immagini fatte da un motore e dieci dall'altro,
 // e il confronto avrebbe attribuito al preset una differenza che era del motore.
 //
-// ⚠️ **E la strada del fornitore adesso non c'è affatto.** Il main corrente
-// (voce 106) nomina il fornitore e scrive la misura nella sua lingua —
-// `provider: FAL.id`, `model: FAL.modello`, `...FAL.misuraIn(size)` — mentre di
-// qui partirebbero `width`/`height` generici, cioè proprio la richiesta che
-// quella voce ha smesso di fare. Misurarla vorrebbe dire misurare un prodotto
-// che non esiste più. Tornerà quando il banco importerà i contratti veri da
-// `@/lib/fornitori-immagine`, e sarà un'integrazione semantica, non una copia.
+// ⚠️ **E la strada del fornitore a consumo adesso non c'è affatto.** Dal 17/8
+// (voce 106) la produzione genera sullo **Space ufficiale** — `generaConSpace`
+// in `src/lib/server/flux-space.ts`, host `black-forest-labs-flux-1-schnell.hf.space`
+// — e la misura la scrive nella lingua di QUEL contratto: `SPACE.misuraIn(size)`
+// dà `{ width, height }`, che partono come parametri **posizionali** di
+// `/gradio_api/call/infer` (prompt, seed, randomize_seed, width, height, steps).
+// La rotta pretende poi che l'immagine tornata abbia esattamente quella
+// proporzione e quella taglia: una risposta diversa viene **rifiutata**, non
+// ritagliata né stirata, e non ne parte una seconda. Di qui partirebbero invece
+// `width`/`height` generici, senza quella verifica: misurarli vorrebbe dire
+// misurare un prodotto che non è quello in produzione. Tornerà quando il banco
+// importerà i contratti veri da `@/lib/fornitori-immagine`, e sarà
+// un'integrazione semantica, non una copia.
 //
 // ── CHE COSA CONDIVIDE CON LA PRODUZIONE, E CHE COSA NO ─────────────────────
 // Condivide il **contratto canonico** dei fornitori (`lib/fornitori-immagine.ts`,
