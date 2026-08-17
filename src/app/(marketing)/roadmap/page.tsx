@@ -649,6 +649,22 @@ const planned = [
     title: "Contatti fra chi crea e chi cerca",
     text: "Il portfolio, la reputazione costruita su fatti verificati e la critica strutturata (cinque assi, con l'obbligo di spiegare il voto) sono già attivi. Quello che manca è il passo dopo: dichiararsi disponibile al lavoro e ricevere contatti protetti da chi cerca. Non ci sono prezzi né pagamenti finché non sarà una decisione presa, e preferiamo dirlo.",
   },
+  // ── 17/8: tre decisioni prese, dette a chi usa Immaginia ──────────────────
+  // Scritte senza numeri interni e senza gergo: chi legge questa pagina vuole
+  // sapere quanto può generare, che cosa succede se gli tolgono qualcosa e se
+  // il suo lavoro può diventare un modello per gli altri.
+  {
+    title: "Quante immagini puoi generare al giorno",
+    text: "Oggi c'è solo un tetto al mese, e questo rende difficile capire quanto ti resta oggi. Aggiungeremo anche un tetto giornaliero, dichiarato: 40 al mese e circa 5 al giorno con l'account gratuito, 400 al mese e 25 al giorno con il Pro, 1.500 al mese senza tetto giornaliero con l'Ultra. Quando incontri il limite ti diremo quanto manca e quando si ricarica, invece di fermarti e basta. Stiamo studiando anche una ricarica singola — comprare qualche generazione in più senza cambiare piano — e il riporto di una parte di ciò che non hai usato al mese successivo.",
+  },
+  {
+    title: "Se togliamo un contenuto, ti diciamo perché",
+    text: "Con la galleria e la community serve chi controlla quello che viene pubblicato. Stiamo costruendo il modo giusto di farlo: se un tuo contenuto viene nascosto o rimosso ricevi una motivazione scritta — quale regola, chi ha deciso — e puoi chiedere che la decisione venga riesaminata da una persona diversa. Ogni decisione resta registrata e non si può cancellare. Nel frattempo diciamo anche il limite: di notte non c'è nessuno di turno, quindi una segnalazione urgente può aspettare fino al mattino.",
+  },
+  {
+    title: "Trasformare un tuo progetto in un modello per tutti",
+    text: "Un progetto potrà diventare un modello tuo, e un modello tuo potrai regalarlo alla community — ma solo se lo scegli tu, con un sì esplicito e separato, e potrai ritirarlo quando vuoi. Se lo ritiri, chi lo aveva già usato tiene il proprio lavoro: la copia è indipendente e non tocchiamo i progetti di nessuno a distanza. Resta da decidere se i modelli della community saranno liberi per tutti o riservati a Pro e Ultra; quando lo avremo deciso lo scriveremo qui, prima di accendere la funzione.",
+  },
 ];
 
 export const metadata: Metadata = {

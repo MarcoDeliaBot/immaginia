@@ -4741,6 +4741,20 @@ const CODA_CANONICA = [
   { voce: 158, nome: "convertire un video in audio", stato: "Convertire un video in audio", pubblica: null },
   { voce: 159, nome: "inserire un video in un progetto grafico", stato: "Inserire un video in un progetto grafico", pubblica: null },
   { voce: 160, nome: "importare un audio", stato: "Importare un audio", pubblica: null },
+  // 17/8: quattro DECISIONI di Marco registrate come voci. `pubblica` non e'
+  // null per tre di esse, e la scelta e' ragionata voce per voce invece che in
+  // blocco: la 162 (quanto si puo' generare), la 163 (che cosa succede se ti
+  // tolgono un contenuto) e la 164 (dare un proprio modello alla comunita')
+  // riguardano chi usa Immaginia e vanno dette a lui. La 161 no: chi dentro
+  // l'azienda puo' regalare quota e' governo interno, e annunciarlo su
+  // www.immaginia.com non aiuta nessuno — stessa ragione della 157.
+  // ⚠️ L'accento di «comunita'» e' scritto come entita' HTML perche' questa
+  // stringa viene cercata **dentro docs/STATO.html**, dove gli accenti stanno
+  // in quella forma: una stringa con l'accento vero non si troverebbe mai.
+  { voce: 161, nome: "chi puo' regalare quota AI", stato: "Regalare quota AI: soltanto il superuser", pubblica: null },
+  { voce: 162, nome: "i numeri dei limiti AI", stato: "Tetto mensile, tetto giornaliero e anti-raffica", pubblica: "Quante immagini puoi generare al giorno" },
+  { voce: 163, nome: "ruoli e moderazione dei contenuti pubblici", stato: "Revisore e moderatore, con appello e registro", pubblica: "Se togliamo un contenuto, ti diciamo perché" },
+  { voce: 164, nome: "dal progetto al template alla comunita'", stato: "Dal progetto al template, dal template alla comunit&agrave;", pubblica: "Trasformare un tuo progetto in un modello per tutti" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

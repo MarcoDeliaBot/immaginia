@@ -118,6 +118,11 @@ const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79"]);
 const CONDIVISE_CON_MARCO = new Set([
   "10", "22", "25", "26", "33", "54", "73", "79", "89", "92", "93",
   "100", "101", "102", "119", "120",
+  // 17/8: la 164 non e' mia fino in fondo. Il codice lo scrivo io, ma la
+  // visibilita' dei modelli dati alla comunita' — liberi per tutti oppure
+  // riservati a Pro e Ultra — e' una decisione commerciale di Marco, e finche'
+  // non la prende non si scrive una riga su quel pezzo.
+  "164",
 ]);
 const CONDIVISE_CON_ESTERNI = new Set([
   "53", "71", "94", "109", "112", "117", "129", "130", "135",
@@ -179,6 +184,16 @@ const PROSSIMI_ESPLICITI = new Map([
   ["139", "Aprire un grafico già inserito e modificarne dati, assi, legenda, etichette, palette/Brand Kit e riepilogo accessibile; poi provare riapertura, undo ed export. I 9 tipi e l'import testo/CSV/TSV/JSON sono già verdi localmente."],
   ["140", "Ampliare i preset già verdi con adesivi animati a provenienza verificata, preferiti, velocità, riduci movimento, fallback statico e una matrice chiara degli export. Le 12.294 icone MIT sono già animabili come SVG senza duplicare il catalogo."],
   ["141", "Costruire il Template Studio e portare il catalogo per tappe ad almeno 60 layout e 200 template modificabili, con categorie, densità, limiti di contenuto, Brand Kit e prove sui casi estremi."],
+  // 17/8: le quattro decisioni di Marco. Il riassunto automatico qui non
+  // funziona, e per una ragione di forma: queste voci si aprono con la
+  // DECISIONE — «regalare costa soldi veri», «i numeri sono questi» — e la
+  // prima frase che contiene «serve» o «manca» arriva molto dopo, dentro la
+  // misura di com'e' fatto il codice oggi. Senza queste righe la lista di
+  // Marco leggerebbe come prossimo passo una premessa.
+  ["161", "Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'."],
+  ["162", "Costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona, con il numero che cambia per piano. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%."],
+  ["163", "Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. Resta a Marco decidere chi risponde di notte: oggi nessuno."],
+  ["164", "Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. Prima serve la decisione di Marco sulla visibilita' (libero per tutti oppure riservato a Pro e Ultra): il lavoro consiglia libero per tutti."],
 ]);
 
 const profiloVoce = (voce) => {
