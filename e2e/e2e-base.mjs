@@ -1,6 +1,5 @@
-import { existsSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
+import { accessSync, constants, statSync } from "node:fs";
+import { createRequire } from "node:module";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // L'INDIRIZZO DEL SERVER, IN UN POSTO SOLO (29/7 — voce 2h).
@@ -19,55 +18,109 @@ export const BASE_URL =
   process.env.BASE_URL || process.env.E2E_BASE_URL || "http://localhost:3000";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// E IL BROWSER, NELLO STESSO POSTO (12/8).
+// E IL BROWSER, NELLO STESSO POSTO (12/8, corretto 16/8 — #143).
 //
 // `launchOptions` scriveva `executablePath` **solo se** qualcuno aveva
 // dichiarato `CHROMIUM_PATH` a mano. Su questa macchina il browser di
-// Playwright non e' installato — `~/.cache/ms-playwright` non esiste — quindi
-// chi lanciava `npm run staging` senza ricordarsi la variabile vedeva le suite
-// cadere tutte sul primo `launch()`, con un errore che parla di una cache
-// mancante e non del browser che invece c'e' (`/usr/bin/google-chrome`).
+// Playwright non e' installato — chi lanciava `npm run staging` senza ricordarsi
+// la variabile vedeva le suite cadere tutte sul primo `launch()`, con un errore
+// che parla di una cache mancante e non del browser che invece c'e'.
 // Un comando che funziona solo se ti ricordi una variabile e' un comando rotto.
 //
-// Adesso il percorso si risolve da solo, in quest'ordine:
-//   1. `CHROMIUM_PATH`, se dichiarata: vince sempre, anche sulla cache;
-//   2. **niente**, se la cache di Playwright esiste — e' il caso della CI, dove
-//      il browser lo installa il workflow e va usato QUELLO, alla versione
-//      fissata da `playwright`. Qui non si cambia niente di come gira oggi;
-//   3. il primo browser di sistema che esiste **davvero sul disco**.
-// Se non c'e' nessuno dei tre si torna `undefined`: meglio l'errore di
-// Playwright, che dice cosa manca, di un percorso inventato che non apre nulla.
+// La prima versione automatica pero' guardava se **la CARTELLA** cache di
+// Playwright esisteva. Ma una cartella che esiste non e' la prova che dentro ci
+// sia il browser giusto: puo' essere vuota, contenere una revisione vecchia, o
+// essere un residuo. Una cache che c'e' ma senza l'eseguibile atteso faceva
+// tornare `undefined` e poi morire lo stesso — cioe' il rosso di prima, con in
+// piu' la convinzione sbagliata di aver risolto.
+//
+// Adesso la domanda e' una sola, e sull'ESEGUIBILE, mai sulla cartella:
+//   1. `CHROMIUM_PATH`, se dichiarata: vince sempre — ma DEVE puntare a un
+//      eseguibile vero; se non lo e', si LANCIA nominando variabile e percorso,
+//      invece di scivolare di nascosto sui browser di sistema;
+//   2. l'eseguibile ESATTO gestito da Playwright, chiesto alla sua
+//      `chromium.executablePath()` pubblica (che assorbe da sola il caso
+//      speciale `PLAYWRIGHT_BROWSERS_PATH=0`), ma solo se quel file c'e' **ed e'
+//      eseguibile** — e' il caso della CI, e allora si usa QUEL percorso;
+//   3. altrimenti il primo browser di sistema che esiste **ed e' eseguibile**.
+// Se non c'e' nessuno si torna `undefined`: meglio l'errore di Playwright, che
+// dice cosa manca, di un percorso inventato che non apre nulla.
 // ─────────────────────────────────────────────────────────────────────────────
-const BROWSER_DI_SISTEMA = [
+export const BROWSER_DI_SISTEMA = [
   "/usr/bin/google-chrome",
   "/usr/bin/google-chrome-stable",
+  "/opt/google/chrome/chrome",
   "/usr/bin/chromium",
   "/usr/bin/chromium-browser",
 ];
 
-const cacheDiPlaywright = () => {
-  const dichiarata = process.env.PLAYWRIGHT_BROWSERS_PATH;
-  // "0" ha un significato suo in Playwright: i browser stanno dentro il
-  // pacchetto, non in una cache. Non e' un percorso, e trattarlo come tale
-  // farebbe passare il controllo per il motivo sbagliato.
-  if (dichiarata && dichiarata !== "0") return dichiarata;
-  if (process.platform === "win32")
-    return join(process.env.LOCALAPPDATA || homedir(), "ms-playwright");
-  if (process.platform === "darwin")
-    return join(homedir(), "Library", "Caches", "ms-playwright");
-  return join(homedir(), ".cache", "ms-playwright");
+// Un file c'e' DAVVERO come eseguibile: esiste, e' un file, ha il bit di
+// esecuzione. La sola esistenza di un percorso o di una cartella non basta mai.
+const eEseguibile = (percorso) => {
+  try {
+    accessSync(percorso, constants.X_OK);
+    return statSync(percorso).isFile();
+  } catch {
+    return false;
+  }
+};
+
+// L'eseguibile esatto atteso da Playwright per il chromium gestito, chiesto
+// alla sua API pubblica — niente revisione indovinata a mano. Portabile: se
+// `playwright` non e' risolvibile (es. worktree senza node_modules) si torna
+// `undefined` e si scende ai browser di sistema, senza far esplodere l'import.
+const require = createRequire(import.meta.url);
+const eseguibileGestitoDaPlaywright = () => {
+  try {
+    const { chromium } = require("playwright");
+    return chromium.executablePath();
+  } catch {
+    return undefined;
+  }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SEAM DETERMINISTICO PER LE PROVE (#143). Helper puro e iniettabile: nessun
+// accesso al disco o a Playwright qui dentro, tutto arriva dai parametri, cosi'
+// le prove decidono ogni ramo senza dipendere dalla macchina.
+// ─────────────────────────────────────────────────────────────────────────────
+export const decidiBrowser = ({
+  chromiumPath,
+  eseguibileGestito,
+  candidati = BROWSER_DI_SISTEMA,
+  eseguibile,
+} = {}) => {
+  // 1. CHROMIUM_PATH dichiarato: vince sempre, ma solo se punta a un eseguibile
+  //    vero. Un valore rotto qui non deve scivolare in silenzio sui browser di
+  //    sistema: meglio un errore che nomina la variabile e il percorso.
+  if (chromiumPath) {
+    if (!eseguibile(chromiumPath))
+      throw new Error(
+        `CHROMIUM_PATH non valido o non eseguibile: ${chromiumPath}`,
+      );
+    return chromiumPath;
+  }
+  // 2. l'eseguibile ESATTO gestito da Playwright, se c'e' ed e' eseguibile: e'
+  //    il caso della CI, e va usato QUELLO. Il valore speciale
+  //    `PLAYWRIGHT_BROWSERS_PATH=0` lo risolve gia' `chromium.executablePath()`
+  //    pubblica a monte, che in quel caso indica il browser dentro il pacchetto.
+  if (eseguibileGestito && eseguibile(eseguibileGestito))
+    return eseguibileGestito;
+  // 3. altrimenti il primo browser di sistema che esiste ED e' eseguibile.
+  return candidati.find((percorso) => eseguibile(percorso));
 };
 
 /** Il browser da usare, o `undefined` per lasciar decidere Playwright. */
-export const percorsoBrowser = () => {
-  if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH;
-  if (process.env.PLAYWRIGHT_BROWSERS_PATH === "0") return undefined;
-  if (existsSync(cacheDiPlaywright())) return undefined;
-  return BROWSER_DI_SISTEMA.find((percorso) => existsSync(percorso));
-};
+export const percorsoBrowser = () =>
+  decidiBrowser({
+    chromiumPath: process.env.CHROMIUM_PATH,
+    eseguibileGestito: eseguibileGestitoDaPlaywright(),
+    eseguibile: eEseguibile,
+  });
 
 /** Le opzioni di `chromium.launch()` comuni a tutte le prove. */
+const browserScelto = percorsoBrowser();
 export const launchOptions = {
-  ...(percorsoBrowser() ? { executablePath: percorsoBrowser() } : {}),
+  ...(browserScelto ? { executablePath: browserScelto } : {}),
   args: ["--no-sandbox"],
 };
