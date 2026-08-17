@@ -118,11 +118,13 @@ const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79"]);
 const CONDIVISE_CON_MARCO = new Set([
   "10", "22", "25", "26", "33", "54", "73", "79", "89", "92", "93",
   "100", "101", "102", "119", "120",
-  // 17/8: la 164 non e' mia fino in fondo. Il codice lo scrivo io, ma la
-  // visibilita' dei modelli dati alla comunita' — liberi per tutti oppure
-  // riservati a Pro e Ultra — e' una decisione commerciale di Marco, e finche'
-  // non la prende non si scrive una riga su quel pezzo.
-  "164",
+  // 17/8, POMERIGGIO: la 164 esce da qui. Ci era entrata la mattina perche' la
+  // visibilita' dei modelli dati alla comunita' era una decisione commerciale
+  // di Marco ancora da prendere; nel pomeriggio l'ha presa — approvato vuol
+  // dire Pro e Ultra, il libero per tutti e' un secondo gesto del superuser —
+  // e il codice adesso e' tutto mio. Resta suo il GESTO di rendere libero un
+  // singolo modello, ma quella e' una decisione dentro il prodotto finito, non
+  // un blocco sul lavoro: tenerla qui direbbe a Marco che sta aspettando lui.
 ]);
 const CONDIVISE_CON_ESTERNI = new Set([
   "53", "71", "94", "109", "112", "117", "129", "130", "135",
@@ -191,9 +193,9 @@ const PROSSIMI_ESPLICITI = new Map([
   // misura di com'e' fatto il codice oggi. Senza queste righe la lista di
   // Marco leggerebbe come prossimo passo una premessa.
   ["161", "Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'."],
-  ["162", "Costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona, con il numero che cambia per piano. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%."],
-  ["163", "Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. Resta a Marco decidere chi risponde di notte: oggi nessuno."],
-  ["164", "Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. Prima serve la decisione di Marco sulla visibilita' (libero per tutti oppure riservato a Pro e Ultra): il lavoro consiglia libero per tutti."],
+  ["162", "Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%."],
+  ["163", "Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi."],
+  ["164", "Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile."],
 ]);
 
 const profiloVoce = (voce) => {

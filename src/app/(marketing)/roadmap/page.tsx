@@ -653,17 +653,31 @@ const planned = [
   // Scritte senza numeri interni e senza gergo: chi legge questa pagina vuole
   // sapere quanto può generare, che cosa succede se gli tolgono qualcosa e se
   // il suo lavoro può diventare un modello per gli altri.
+  //
+  // ⚠️ **QUI SI DICHIARA SOLTANTO IL LIMITE MENSILE** (Marco, 17/8: «anche noi
+  // pubblichiamo solo i limiti mensili»). Il tetto GIORNALIERO esiste, ma è una
+  // difesa contro lo spam e non un argomento di vendita: su questa pagina non
+  // ci va, e la prima stesura — che scriveva «circa 5 al giorno», «25 al
+  // giorno» — è stata riscritta il 17/8 per questo.
+  // ⛔ Non è però un limite che si può tacere del tutto: un limite che l'utente
+  // non ha potuto conoscere prima è attaccabile in Europa, e un Pro che sbatte
+  // contro il muro senza sapere perché scrive una recensione brutta. Il numero
+  // giornaliero va scritto nelle **condizioni d'uso / FAQ** come limite di
+  // sicurezza contro gli abusi, e va detto **nel messaggio del blocco** quando
+  // scatta. Il posto dove NON va è questa vetrina. Sta registrato nella voce
+  // 162 di ROADMAP.md: chi accende i tetti chiude anche quelle due righe.
+  // ⚠️ E si scrive «fino a», non «hai»: è un tetto, non una dotazione.
   {
-    title: "Quante immagini puoi generare al giorno",
-    text: "Oggi c'è solo un tetto al mese, e questo rende difficile capire quanto ti resta oggi. Aggiungeremo anche un tetto giornaliero, dichiarato: 40 al mese e circa 5 al giorno con l'account gratuito, 400 al mese e 25 al giorno con il Pro, 1.500 al mese senza tetto giornaliero con l'Ultra. Quando incontri il limite ti diremo quanto manca e quando si ricarica, invece di fermarti e basta. Stiamo studiando anche una ricarica singola — comprare qualche generazione in più senza cambiare piano — e il riporto di una parte di ciò che non hai usato al mese successivo.",
+    title: "Quante immagini puoi generare ogni mese",
+    text: "Vogliamo che il numero sia chiaro prima di iscriverti, non scoperto dopo. Con l'account gratuito generi fino a 40 immagini al mese, con il Pro fino a 400, con l'Ultra fino a 1.200. Quando arrivi al limite non ti lasciamo davanti a un muro muto: ti diciamo quanto manca, quando si ricarica e che cosa puoi fare subito. Stiamo studiando anche una ricarica singola — comprare qualche generazione in più senza cambiare piano — e il riporto di una parte di ciò che non hai usato al mese successivo.",
   },
   {
     title: "Se togliamo un contenuto, ti diciamo perché",
-    text: "Con la galleria e la community serve chi controlla quello che viene pubblicato. Stiamo costruendo il modo giusto di farlo: se un tuo contenuto viene nascosto o rimosso ricevi una motivazione scritta — quale regola, chi ha deciso — e puoi chiedere che la decisione venga riesaminata da una persona diversa. Ogni decisione resta registrata e non si può cancellare. Nel frattempo diciamo anche il limite: di notte non c'è nessuno di turno, quindi una segnalazione urgente può aspettare fino al mattino.",
+    text: "Con la galleria e la community serve chi controlla quello che viene pubblicato. Stiamo costruendo il modo giusto di farlo: se un tuo contenuto viene nascosto o rimosso ricevi una motivazione scritta — quale regola, chi ha deciso — e puoi chiedere che la decisione venga riesaminata da una persona diversa. Ogni decisione resta registrata e non si può cancellare. Diciamo anche il limite, invece di lasciartelo scoprire: di notte non c'è nessuno di turno, quindi una segnalazione urgente può aspettare fino al mattino. Più avanti un sistema automatico ci aiuterà a smistare le segnalazioni e a proporre la decisione, ma la decisione, la motivazione e la risposta a un tuo ricorso restano di una persona: non ti risponde mai una macchina da sola.",
   },
   {
     title: "Trasformare un tuo progetto in un modello per tutti",
-    text: "Un progetto potrà diventare un modello tuo, e un modello tuo potrai regalarlo alla community — ma solo se lo scegli tu, con un sì esplicito e separato, e potrai ritirarlo quando vuoi. Se lo ritiri, chi lo aveva già usato tiene il proprio lavoro: la copia è indipendente e non tocchiamo i progetti di nessuno a distanza. Resta da decidere se i modelli della community saranno liberi per tutti o riservati a Pro e Ultra; quando lo avremo deciso lo scriveremo qui, prima di accendere la funzione.",
+    text: "Un progetto potrà diventare un modello tuo, e un modello tuo potrai regalarlo alla community — ma solo se lo scegli tu, con un sì esplicito e separato, e potrai ritirarlo quando vuoi. Se lo ritiri, chi lo aveva già usato tiene il proprio lavoro: la copia è indipendente e non tocchiamo i progetti di nessuno a distanza. Ogni modello proposto passa prima da noi, così chi lo apre sa che qualcuno l'ha guardato davvero: una volta approvato entra nel catalogo di chi ha Pro o Ultra, e i migliori possiamo aprirli a tutti — anche a chi usa Immaginia gratis.",
   },
 ];
 

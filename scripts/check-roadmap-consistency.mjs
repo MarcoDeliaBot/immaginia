@@ -4752,7 +4752,12 @@ const CODA_CANONICA = [
   // stringa viene cercata **dentro docs/STATO.html**, dove gli accenti stanno
   // in quella forma: una stringa con l'accento vero non si troverebbe mai.
   { voce: 161, nome: "chi puo' regalare quota AI", stato: "Regalare quota AI: soltanto il superuser", pubblica: null },
-  { voce: 162, nome: "i numeri dei limiti AI", stato: "Tetto mensile, tetto giornaliero e anti-raffica", pubblica: "Quante immagini puoi generare al giorno" },
+  // ⚠️ Il titolo pubblico della 162 e' cambiato il 17/8 — diceva «al giorno» e
+  // adesso dice «ogni mese» — perche' Marco ha deciso che in pubblico si
+  // dichiara SOLO il limite mensile. Un titolo che promette il numero
+  // giornaliero sopra un testo che non lo contiene piu' e' una promessa rotta
+  // nella prima riga: il titolo si sposta insieme al testo, non dopo.
+  { voce: 162, nome: "i numeri dei limiti AI", stato: "Tetto mensile, tetto giornaliero e anti-raffica", pubblica: "Quante immagini puoi generare ogni mese" },
   { voce: 163, nome: "ruoli e moderazione dei contenuti pubblici", stato: "Revisore e moderatore, con appello e registro", pubblica: "Se togliamo un contenuto, ti diciamo perché" },
   { voce: 164, nome: "dal progetto al template alla comunita'", stato: "Dal progetto al template, dal template alla comunit&agrave;", pubblica: "Trasformare un tuo progetto in un modello per tutti" },
 ];
