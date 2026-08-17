@@ -24,6 +24,62 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (sera) — ZCode: il gruppo di dieci si chiude
+
+Il pomeriggio aveva consegnato le prime quattro (154, 144-D, 146, 148); la
+sera ha chiuso il gruppo con le altre sette, tutte con lo stesso metodo:
+modulo puro, prove che parlano, un commit per voce.
+
+- **149 Style/Remix** — `stile-remix.ts`: lo stile si estrae MISURANDO
+  (palette per frequenza, corpo per testo più frequente, spaziature dai
+  vuoti fra gli oggetti) e si applica in modo deterministico; la catena di
+  attribuzione cresce a ogni remix, e condividere e remixare sono DUE
+  permessi separati che nascono spenti.
+- **150 Memories** — `modello-raccolte.ts`: la raccolta nasce privata per
+  costruzione (il tipo non ha un posto dove mettere un token), la
+  condivisione è un gesto esplicito del proprietario, e revocare UCCIDE il
+  token: riaprirne uno nuovo non fa rientrare chi aveva il vecchio link.
+- **151 Collaborative Book** — `libro-collaborativo.ts`: il nucleo di
+  convergenza. La fusione è UNIONE di storie in un ordine stabile, poi lo
+  stato si ricalcola: due sessioni arrivano allo stesso libro qualunque sia
+  l'ordine di arrivo, e la riconnessione non perde niente perché l'unione
+  tiene anche ciò che l'altra non ha ancora visto. I permessi respingono
+  le operazioni ALLA FONTE: ciò che il ruolo non può non entra nella
+  storia, quindi non può vincere una fusione per sbaglio.
+- **152 Riflusso del formato** — `riflusso-formato.ts`: il testo si
+  rimesta (mai stirato), le immagini si ripakkano a griglia, le forme
+  scalano come sfondi che stanno dietro per costruzione. Nessuna
+  sovrapposizione in nessuno dei formati provati, undo unico, e quando il
+  formato non basta nemmeno al minimo leggibile LO DICE negli avvisi.
+- **153 AI canvas** — `ai-canvas.ts`: l'assistente legge la tela e
+  propone (manca il titolo? qualcosa esce dal foglio?), la persona
+  conferma — o l'applicazione si rifiuta. Ogni suggerimento è a livelli
+  veri, costa zero per costruzione e porta con sé il proprio undo.
+- **155 Strumenti strutturali** — `griglie-guide.ts`: guide di margine,
+  colonne e righe con lo snap che aggancia il bordo più vicino, e
+  componenti riusabili che si aggiornano in UN posto solo: cambia la
+  definizione e ogni istanza segue, ma l'override di testo resta di chi
+  l'ha fatto. Allineamento e distribuzione esistevano già
+  (`align-distribute.ts`, voce 138) e non sono stati rifatti.
+- **156 Traduzione dell'immagine** — `traduzione-immagine.ts`: la fedeltà
+  si CONTROLLA — un numero che sparisce, un «non» perso, un nome proprio
+  dimenticato rendono la traduzione inammissibile e la casella mostra
+  l'originale; la traduzione buona entra in caselle modificabili con lo
+  stile suo, e il testo che cresce si stringe ma mai sotto i 13px.
+
+**Trovato per strada, e va detto:** un tipo troppo stretto in `conferma`
+della 153 e i `readonly` assegnati in 149/151 sono stati corretti dal
+commit `80d71698` di un altro agente attivo sul repository mentre le prove
+giravano — quel lavoro è suo, e i test dei tre moduli sono stati rieseguiti
+verdi dopo (18/18).
+
+**Prove:** unitarie **4.291/4.291**, typecheck, lint, tetti di qualità e
+coerenza roadmap **884/884** verdi. ⛔ Niente di questo è pubblicato: la
+pubblicazione passa dal pannello e dal PRONTO di Marco. Le sette tranche
+della sera sono moduli e prove: le interfacce vere, i motori esterni
+(OCR/traduzione, trasporto della collaborazione) e le prove in browser
+restano da fare, voce per voce.
+
 ## 17 agosto (pomeriggio, le decisioni definitive) — prezzi e marketing
 
 - **Prezzi confermati da Marco**: primi 500 → 5,99 $; primo anno → 9,99 $;
