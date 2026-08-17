@@ -120,6 +120,12 @@ export const PLANNER_CATALOG: readonly PlannerCatalogItem[] = [
   plannerPreset("planner-wellness", "Benessere quotidiano", "Abitudini, energia e riflessione personale.", "wellness"),
   plannerPreset("planner-study", "Studio organizzato", "Materie, progetti, scadenze e settimane.", "academic"),
   plannerPreset("planner-creator", "Creator Studio", "Contenuti, idee, campagne e calendario.", "creator"),
+  // VOCE 127, 17/8 — il catalogo cresce RIUSANDO i sistemi che il PDF sa già
+  // disegnare: focus per gli obiettivi di squadra, academic per le revisioni,
+  // creator per i contenuti stagionali. Licenza originale, provenienza intatta.
+  plannerPreset("planner-review", "Ciclo di revisione", "Ripasso settimanale con tracker e note per ogni materia.", "academic"),
+  plannerPreset("planner-seasonal", "Calendario stagionale", "Contenuti e campagne per la stagione in corso.", "creator"),
+  plannerPreset("planner-goals", "Obiettivi trimestrali", "Tre mesi, tre numeri, decisioni prese a inizio trimestre.", "focus"),
   ...(["finance", "meals", "mood", "routine"] as const).map((module): PlannerCatalogItem => ({
     id: `tracker-${module}`,
     version: 1,

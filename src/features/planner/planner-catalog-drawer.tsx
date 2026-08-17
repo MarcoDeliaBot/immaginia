@@ -38,7 +38,8 @@ export function PlannerCatalogDrawer({ spec, renderPolicy, entitlements, locale,
   const [query, setQuery] = useState("");
   const items = useMemo(() => PLANNER_CATALOG.filter((item) => {
     if (kind !== "all" && item.kind !== kind) return false;
-    const haystack = `${item.title} ${item.description} ${item.tags.join(" ")}`.toLowerCase();
+    // voce 127: la ricerca legge anche il tipo
+    const haystack = `${item.kind} ${item.title} ${item.description} ${item.tags.join(" ")}`.toLowerCase();
     return haystack.includes(query.trim().toLowerCase());
   }), [kind, query]);
   return (
