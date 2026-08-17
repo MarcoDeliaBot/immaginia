@@ -11,6 +11,7 @@ import {
 import { RotateCw, X } from "lucide-react";
 import type { fabric } from "fabric";
 
+import { ImgSemplice } from "@/components/img-semplice";
 import { useI18n } from "@/lib/i18n";
 import {
   applicaMatrice,
@@ -397,8 +398,7 @@ export const ConfrontoPrimaDopo = ({ canvas }: Props) => {
               pointerEvents: "none",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ImgSemplice
               src={stato.prima.url}
               alt=""
               draggable={false}
