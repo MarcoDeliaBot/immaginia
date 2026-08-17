@@ -2454,4 +2454,8 @@ export const pl: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nie zawiera motywów",
   "planner.temi.inCorso": "Stosuję Twój wybór…",
   "planner.temi.passoRemotoFatto": "Zmiana na Twoim koncie jest już zapisana. Został tylko krok na tym urządzeniu: powtórz ten sam wybór.",
+  "ai.tenuta.titolo": "Wygenerowano, ale nie zapisano wśród twoich obrazów.",
+  "ai.tenuta.spiega": "Nie zniknął: jest już na obszarze roboczym. Ponowna próba zapisuje ten sam obraz — nie tworzy nowego i nie zużywa drugiej operacji.",
+  "ai.tenuta.riprova": "Spróbuj zapisać ponownie",
+  "ai.tenuta.ok": "Zapisano. Znajdziesz go wśród swoich obrazów.",
 };

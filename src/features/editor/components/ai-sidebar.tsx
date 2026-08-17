@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fabric } from "fabric";
 import { toast } from "sonner";
 import {
@@ -34,6 +34,14 @@ import {
 import { buildDeck, fontForStyle, sanitizeDeck } from "@/features/editor/utils/deck";
 import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
+import {
+  applicaSeStessaTenuta,
+  creaGestoreRiprove,
+  creaScattoRiprove,
+  type FaseRiprova,
+  type GestoreRiprove,
+  type ScattoRiprove,
+} from "@/lib/riprova-tenuta-client";
 import { useBrandKit } from "@/features/brand/api/use-brand-kit";
 import {
   brandDeckApplicabile,
@@ -281,6 +289,120 @@ export const AiSidebar = ({
     return true;
   };
 
+  // ── IL SALVATAGGIO CHE NON È RIUSCITO (voce 131, 13/8) ────────────────────
+  //
+  // ⚠️ UN RIQUADRO, NON UN TOAST. Un avviso che sparisce dopo quattro secondi
+  // si porta via anche la riprova: chi stava disegnando lo vede con la coda
+  // dell'occhio e quando torna non c'è più niente da premere. Qui resta finché
+  // non è risolto, ed è l'unico modo in cui «offrire una riprova» vuol dire
+  // davvero offrirla.
+  //
+  // ⚠️ E l'immagine è già sulla tela, sempre: la generazione era riuscita, e
+  // quello che non è riuscito è solo il metterla via.
+  const [tenuta, setTenuta] = useState<{
+    // ⚠️ `non-ripetibile` (Correzione D): un rifiuto definitivo (400) toglie il
+    // pulsante ma NON l'avviso — l'immagine resta «generata ma non salvata».
+    fase: FaseRiprova;
+    /** Il gettone firmato dal server (15/8): opaco, si rimanda e basta. */
+    ricevuta: string;
+    data: string;
+    prompt: string;
+  } | null>(null);
+  // ⚠️ Correzione B: il fallimento SENZA ricevuta (nessun AUTH_SECRET) non è
+  // muto. Non ha una ricevuta da riprovare, quindi vive a parte da `tenuta`:
+  // si mostra l'avviso, senza pulsante.
+  const [nonSalvata, setNonSalvata] = useState(false);
+  /**
+   * ⚠️ IL MECCANISMO È CONDIVISO CON `/genera-immagini` (15/8).
+   *
+   * Qui c'era la seconda copia della stessa riprova, e il commento accanto
+   * all'altra avvertiva già che due copie divergono al primo difetto corretto
+   * in una sola: l'annullamento era quel difetto. Il contatore dei tentativi
+   * scartava la risposta tardiva, ma la richiesta precedente restava in volo, e
+   * chiudendo l'editor non la fermava nessuno — la risposta tornava a cercare
+   * uno stato smontato. Adesso la logica sta in `lib/riprova-tenuta-client.ts`,
+   * dove si può provare senza browser, e qui resta solo il cablaggio.
+   *
+   * ⚠️ E il doppio clic si ferma ancora prima di `disabled`, che diventa
+   * effettivo solo al render successivo. L'annullamento non basterebbe: chiude
+   * una richiesta **già partita**, e il server ne ha comunque viste due. La
+   * guardia sincrona vive in `creaScattoRiprove`, dentro il modulo condiviso.
+   */
+  /**
+   * ⚠️ L'IDENTIFICATORE È LA RICEVUTA, NON UNA COSTANTE (giro correttivo 15/8).
+   *
+   * Qui c'era scritto `const TENUTA_SOLA = "tenuta"`, col ragionamento che
+   * l'immagine in ballo è sempre una sola. È vero che è una sola, e non è vero
+   * che è sempre la stessa: se ne genera un'altra mentre la riprova della
+   * precedente è ancora in volo, e sotto una chiave costante il ritorno della
+   * prima si prendeva lo stato della seconda — «salvata» detto di un'immagine
+   * che non lo era. La ricevuta è firmata dal server e vale per QUELLA
+   * conservazione: è l'unica cosa che non può dire di sì a un'immagine diversa.
+   */
+  // ⚠️ Nasce col montaggio e non al primo render: in sviluppo React monta,
+  // smonta e rimonta apposta, e un gestore creato una volta sola resterebbe
+  // quello già smontato dal primo ciclo — riprova morta, e in silenzio.
+  const gestoreTenuta = useRef<GestoreRiprove | null>(null);
+  /** Il cancello del doppio clic: nasce da QUEL gestore, e muore con lui. */
+  const scattoTenuta = useRef<ScattoRiprove | null>(null);
+  useEffect(() => {
+    const attuale = creaGestoreRiprove({
+      // ⚠️ `fetch` grezzo e non il client tipizzato: questa rotta sta in catena
+      // ma il corpo porta un data URL da megabyte, e passare di qui la tiene
+      // accanto alla sua logica invece che dentro un hook che nessun altro usa.
+      invia: (richiesta, signal) =>
+        fetch("/api/ai/immagini/riprova", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(richiesta),
+          // ⚠️ È QUESTA RIGA: senza, `abort()` chiuderebbe soltanto una
+          // promessa nostra e la richiesta continuerebbe a viaggiare.
+          signal,
+        }).then(async (r) => ({
+          ok: r.ok,
+          stato: r.status,
+          corpo: (await r.json().catch(() => ({}))) as { ok?: boolean },
+        })),
+      // ⚠️ SOLO se lo schermo mostra ancora QUELLA conservazione: il ritorno
+      // della riprova di un'immagine non deve poter parlare di un'altra.
+      aggiorna: (id, fase) => setTenuta((corrente) => applicaSeStessaTenuta(corrente, id, fase)),
+    });
+    gestoreTenuta.current = attuale;
+    scattoTenuta.current = creaScattoRiprove(attuale);
+    // Chiudere l'editor chiude anche la richiesta: senza, sopravvive alla
+    // pagina che l'ha chiesta.
+    return () => {
+      gestoreTenuta.current?.smonta();
+      gestoreTenuta.current = null;
+      scattoTenuta.current = null;
+    };
+  }, []);
+
+  /** La conservazione che lo schermo mostra adesso. Cambia a ogni immagine nuova. */
+  const ricevutaMostrata = tenuta?.ricevuta ?? null;
+  useEffect(() => {
+    // ⚠️ QUANDO L'IMMAGINE CAMBIA, IL TENTATIVO DI PRIMA ESCE DI SCENA.
+    // Scartare il suo ritorno non basterebbe da solo: quella richiesta
+    // continuerebbe a salire — un data URL da megabyte — per uno schermo che
+    // nessuno guarda più. `interrompi` chiude la connessione **e** revoca la
+    // proprietà del tentativo, così anche un ritorno che sfugge all'annullamento
+    // non trova più niente da scrivere.
+    return () => {
+      if (ricevutaMostrata) gestoreTenuta.current?.interrompi(ricevutaMostrata);
+    };
+  }, [ricevutaMostrata]);
+
+  const riprovaTenuta = () => {
+    if (!tenuta || tenuta.fase !== "da-riprovare") return;
+    // ⚠️ `premi` e non `riprova`: il cancello si chiude adesso, nell'istante
+    // del clic, e la seconda pressione dello stesso fotogramma non manda niente.
+    scattoTenuta.current?.premi(tenuta.ricevuta, {
+      ricevuta: tenuta.ricevuta,
+      data: tenuta.data,
+      prompt: tenuta.prompt,
+    });
+  };
+
   // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──
   // Marco l'ha nominata per nome fra le operazioni che devono avere i tre stati.
   // Qui c'è però una differenza vera dalle altre, e va detta: l'immagine **non
@@ -309,6 +431,26 @@ export const AiSidebar = ({
         const res = (await generate.mutateAsync({ prompt: imgPrompt })) as any;
         // Risposta arrivata ma vuota: è un fallimento, e porta con sé il motivo.
         if (!res?.data) throw new Error(res?.error ? String(res.error) : "");
+        // ⚠️ LA RICEVUTA C'È **SOLO** QUANDO RIPROVARE HA SENSO (voce 131):
+        // piano che non conserva, sessione assente e firma non disponibile non
+        // producono nessun cartello. Sta qui dentro, e non dopo
+        // `corsaConImmagine`: è l'unico punto in cui la risposta del server è
+        // ancora in mano a qualcuno — `lavora` restituisce i byte, non il
+        // resto del corpo.
+        const ricevutaTenuta = res?.conservazione?.ricevuta;
+        if (ricevutaTenuta) {
+          setTenuta({
+            fase: "da-riprovare",
+            ricevuta: String(ricevutaTenuta),
+            data: res.data as string,
+            prompt: imgPrompt,
+          });
+          setNonSalvata(false);
+        } else {
+          setTenuta(null);
+          // ⚠️ Correzione B: fallita ma senza ricevuta → avviso, niente riprova.
+          setNonSalvata(res?.conservazione?.stato === "fallita");
+        }
         return res.data as string;
       },
       inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
@@ -359,6 +501,65 @@ export const AiSidebar = ({
         description={t("ai.hub.desc")}
       />
       <ScrollArea>
+        {/* ⚠️ FUORI DAI `mode`, E APPOSTA: chi ha appena generato spesso torna
+            al menu o passa a un altro strumento, e un avviso legato a una sola
+            schermata sparirebbe proprio mentre serve. Resta finché non è
+            risolto. */}
+        {((tenuta && tenuta.fase !== "recuperata") || nonSalvata) && (
+          // ⚠️ `role="alert"`: l'immagine è generata ma NON salvata, e va
+          // annunciato anche a chi non guarda lo schermo — con o senza riprova
+          // (Correzione B). Resta finché non è risolto: un toast che sparisce si
+          // porterebbe via anche la riprova.
+          <div
+            data-testid="ai-tenuta-avviso"
+            role="alert"
+            aria-live="assertive"
+            className="m-4 rounded-xl border border-amber-300 bg-amber-50 p-3"
+          >
+            <p className="text-[14px] font-semibold text-amber-900">
+              {t("ai.tenuta.titolo")}
+            </p>
+            {/* ⚠️ Il pulsante SOLO quando c'è una ricevuta e l'esito è ancora
+                ripetibile (Correzioni B e D). Senza ricevuta, o dopo un rifiuto
+                definitivo, l'avviso resta ma il pulsante — impossibile — no. */}
+            {tenuta && (tenuta.fase === "da-riprovare" || tenuta.fase === "in-corso") ? (
+              <>
+                <p className="mt-1 text-[13px] leading-snug text-amber-800">
+                  {t("ai.tenuta.spiega")}
+                </p>
+                <Button
+                  type="button"
+                  data-testid="ai-tenuta-riprova"
+                  disabled={tenuta.fase === "in-corso"}
+                  aria-busy={tenuta.fase === "in-corso"}
+                  onClick={() => void riprovaTenuta()}
+                  className="mt-3 h-10 w-full items-center justify-center gap-2 bg-amber-600 text-[14px] text-white hover:bg-amber-700"
+                >
+                  {/* Il testo resta anche mentre gira: la rotellina è decorazione
+                      (`aria-hidden`), lo stato lo porta `aria-busy`, e il nome
+                      accessibile non se ne va mai. */}
+                  {tenuta.fase === "in-corso" && (
+                    <Loader className="size-4 animate-spin" aria-hidden="true" />
+                  )}
+                  {t("ai.tenuta.riprova")}
+                </Button>
+              </>
+            ) : null}
+          </div>
+        )}
+        {tenuta?.fase === "recuperata" && (
+          // Anche il lieto fine si annuncia: chi ha premuto «Riprova» deve poter
+          // sapere com'è andata senza guardare lo schermo.
+          <p
+            data-testid="ai-tenuta-ok"
+            role="status"
+            aria-live="polite"
+            className="m-4 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-[13.5px] leading-snug text-emerald-900"
+          >
+            {t("ai.tenuta.ok")}
+          </p>
+        )}
+
         {mode === "menu" && (
           <div className="p-4 space-y-3">
             <div className="grad-magia text-white rounded-xl p-4">

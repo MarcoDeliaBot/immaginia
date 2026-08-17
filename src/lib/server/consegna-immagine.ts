@@ -23,6 +23,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import {
+  conservazionePubblica,
+  tipoImmagineReale,
+  type ConservazionePubblica,
+  type EsitoConservazione,
+} from "@/lib/conservazione-generata";
+import {
   confrontaMisure,
   rapportoArrotondato,
   spiegaProporzioneNonMisurabile,
@@ -41,27 +47,62 @@ export interface RichiestaConsegna {
   readonly contentType: string;
   readonly prompt: string;
   readonly chiesta: ProporzioneChiesta;
+  /**
+   * La chiave con cui **questa** immagine si conserva, decisa prima di provarci
+   * (voce 131).
+   *
+   * ⚠️ Nasce qui e non dentro chi conserva, perché deve valere anche per la
+   * riprova: è lei che rende il secondo tentativo la ripetizione del primo
+   * invece di una scrittura nuova. Da lei discende il nome dell'oggetto su R2,
+   * quindi riprovare due volte non produce due file, non prenota due volte i
+   * byte e non aggiunge una seconda riga.
+   */
+  readonly chiaveConservazione: string;
 }
 
 /**
  * Le tre cose che toccano il mondo, iniettate.
  *
- * `conserva` torna l'indirizzo con cui rileggere l'immagine, oppure `null` —
- * che non è un errore: vuol dire «questa persona non ha il Pro». Se invece
- * **solleva**, l'eccezione esce da qui e la richiesta fallisce: la politica
- * «una generazione riuscita non fallisce per colpa del salvataggio» vive
- * nell'implementazione (`lib/server/immagini-generate.ts`), non in questa
- * funzione, che non la indovina.
+ * `conserva` torna un **esito**, non un indirizzo (voce 131): «non l'ho
+ * conservata» aveva tre significati diversi — piano che non la prevede, nessuna
+ * sessione, guasto vero — e uno solo dei tre merita un avviso e una riprova.
+ * Chi legge non poteva distinguerli, quindi la pagina taceva anche quando
+ * avrebbe dovuto parlare.
+ *
+ * ⚠️ Se `conserva` **solleva**, l'eccezione esce da qui e la richiesta
+ * fallisce: la politica «una generazione riuscita non fallisce per colpa del
+ * salvataggio» vive nell'implementazione (`lib/server/immagini-generate.ts`),
+ * non in questa funzione, che non la indovina.
  */
 export interface DipendenzeConsegna {
   readonly misura: (dati: Buffer) => Promise<Misura | null>;
-  readonly conserva: (
-    dati: Buffer,
-    contentType: string,
-    prompt: string,
-    misura: Misura,
-  ) => Promise<string | null>;
+  readonly conserva: (richiesta: {
+    readonly dati: Buffer;
+    readonly contentType: string;
+    readonly prompt: string;
+    readonly misura: Misura;
+    readonly chiave: string;
+  }) => Promise<EsitoConservazione>;
   readonly conta: () => Promise<void>;
+  /**
+   * Firma la RICEVUTA con cui ripetere solo il salvataggio (15/8).
+   *
+   * ⚠️ Torna `null` quando non si puo' firmare — tipicamente perche' manca
+   * `AUTH_SECRET`. In quel caso l'immagine esce lo stesso e si dice che non e'
+   * stata messa via, ma non si offre nessuna riprova: una riprova che il
+   * server non saprebbe verificare sarebbe una porta aperta, non un servizio.
+   *
+   * ⚠️ E' obbligatoria nel tipo, non facoltativa con un valore predefinito: un
+   * predefinito vorrebbe dire che dimenticarla spegne la riprova in silenzio,
+   * e nessuna prova se ne accorgerebbe.
+   */
+  readonly firmaRicevuta: (info: {
+    readonly dati: Buffer;
+    readonly contentType: string;
+    readonly prompt: string;
+    readonly misura: Misura;
+    readonly chiave: string;
+  }) => string | null;
 }
 
 export type EsitoConsegna =
@@ -74,6 +115,12 @@ export type EsitoConsegna =
         height: number;
         rapporto: number;
         tenuta?: string;
+        /**
+         * C'è **solo quando c'è qualcosa da dire**: il piano non la prevede,
+         * non c'era nessuna sessione, oppure il salvataggio non è riuscito.
+         * Quando è andato tutto bene manca, e l'indirizzo sta in `tenuta`.
+         */
+        conservazione?: ConservazionePubblica;
       };
     }
   | {
@@ -91,8 +138,8 @@ export type EsitoConsegna =
     };
 
 export const consegnaImmagine = async (
-  { dati, contentType, prompt, chiesta }: RichiestaConsegna,
-  { misura, conserva, conta }: DipendenzeConsegna,
+  { dati, contentType, prompt, chiesta, chiaveConservazione }: RichiestaConsegna,
+  { misura, conserva, conta, firmaRicevuta }: DipendenzeConsegna,
 ): Promise<EsitoConsegna> => {
   // ⚠️ PRIMA DI OGNI USCITA. Essere qui vuol dire che il fornitore ha prodotto
   // un'immagine, e da quel momento il costo è nostro: il conteggio non dipende
@@ -145,16 +192,48 @@ export const consegnaImmagine = async (
   // ⚠️ `vera` e non `chiesta`: nel database finiscono le misure del file, così
   // l'elenco delle immagini conservate le riporta vere anche domani, quando il
   // preset non c'è più.
-  const tenuta = await conserva(dati, contentType, prompt, vera);
+  // ⚠️ IL TIPO CON CUI SI CONSERVA SI LEGGE SUI BYTE (voce 131, 15/8).
+  // Dall'estensione dipende il nome dell'oggetto su R2, e finché quel nome
+  // dipendeva dal tipo DICHIARATO la riprova poteva scrivere un SECONDO file:
+  // bastava che il data URL tornasse dal browser con un'etichetta diversa da
+  // quella con cui il fornitore l'aveva mandata. I byte, invece, sono gli
+  // stessi al primo tentativo e alla riprova.
+  const tipoVero = tipoImmagineReale(dati, contentType);
+  const tenuta = await conserva({
+    dati,
+    contentType: tipoVero,
+    prompt,
+    misura: vera,
+    chiave: chiaveConservazione,
+  });
+  // ⚠️ L'IMMAGINE ESCE COMUNQUE, E QUESTA È LA RIGA CHE LO GARANTISCE (voce 131).
+  // Il corpo si costruisce dopo aver saputo com'è andata la conservazione, ma
+  // **non dipende** da com'è andata: `data`, `width`, `height` e `rapporto` sono
+  // gli stessi in tutti e quattro gli esiti. Una generazione riuscita non si
+  // ritira perché il salvataggio non è riuscito — chi ha appena generato riceve
+  // il suo file, e semmai gli si dice anche che non è stato messo via.
+  // ⚠️ SI FIRMA SOLO QUANDO SI RIPROVA, e non e' un'ottimizzazione: una
+  // ricevuta emessa per una conservazione RIUSCITA sarebbe un permesso di
+  // scrittura regalato a chi non ne ha bisogno, valido quindici minuti.
+  const ricevuta =
+    tenuta.stato === "fallita"
+      ? firmaRicevuta({ dati, contentType: tipoVero, prompt, misura: vera, chiave: chiaveConservazione })
+      : null;
+  const conservazione = conservazionePubblica(tenuta, ricevuta);
   return {
     stato: "consegnata",
     codice: 200,
     corpo: {
-      data: `data:${contentType};base64,${dati.toString("base64")}`,
+      // ⚠️ E il tipo VERO anche qui: è QUESTO data URL che il browser rimanda
+      // indietro quando preme «Riprova», quindi deve dichiarare gli stessi
+      // byte che abbiamo scritto — o la riprova ripartirebbe da un'etichetta
+      // diversa e tornerebbe a produrre un secondo oggetto.
+      data: `data:${tipoVero};base64,${dati.toString("base64")}`,
       width: vera.width,
       height: vera.height,
       rapporto: rapportoArrotondato(vera),
-      ...(tenuta ? { tenuta } : {}),
+      ...(tenuta.stato === "conservata" ? { tenuta: tenuta.indirizzo } : {}),
+      ...(conservazione ? { conservazione } : {}),
     },
   };
 };

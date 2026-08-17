@@ -2454,4 +2454,8 @@ export const fi: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ei sisällä teemoja",
   "planner.temi.inCorso": "Otetaan valintaasi käyttöön…",
   "planner.temi.passoRemotoFatto": "Muutos tililläsi on jo tallennettu. Vain tämän laitteen vaihe on jäljellä: toista sama valinta.",
+  "ai.tenuta.titolo": "Luotiin, mutta ei tallennettu kuviisi.",
+  "ai.tenuta.spiega": "Et menettänyt sitä: se on jo työtasolla. Uusi yritys tallentaa saman kuvan – se ei luo uutta eikä kuluta toista toimintoa.",
+  "ai.tenuta.riprova": "Yritä tallennusta uudelleen",
+  "ai.tenuta.ok": "Tallennettu. Löydät sen kuvistasi.",
 };

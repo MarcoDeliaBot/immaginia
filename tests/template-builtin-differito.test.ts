@@ -6,7 +6,7 @@ import { test } from "node:test";
 // IL CATALOGO BUILT-IN ARRIVA DIFFERITO ALL'APERTURA DEL PANNELLO (peso editor).
 //
 // `builtin-templates.ts` porta con sé il payload serializzato di TUTTI i design
-// versionati nel repo (14 fabric JSON: builtin-mega-sale, builtin-summer-fest,
+// versionati nel repo (17 fabric JSON: builtin-mega-sale, builtin-summer-fest,
 // builtin-coffee-menu, builtin-menu-rilievo, ...). Prima `template-sidebar.tsx`
 // lo importava come VALORE, e — pur essendo il pannello a sua volta caricato
 // con `import()` — il bundler issava quel payload in un chunk condiviso
@@ -20,7 +20,7 @@ import { test } from "node:test";
 // è "comportamento del browser": la prima esercita il caricatore vero in-process,
 // la seconda ispeziona il sorgente):
 //  · [runtime] alla prima apertura il caricatore risolve il catalogo VERO,
-//    completo (tutti i 14 id, nessun doppione), e mette in cache la promise;
+//    completo (tutti i 17 id, nessun doppione), e mette in cache la promise;
 //  · [struttura] la sidebar non importa più il payload come valore: solo
 //    `import type` + il caricatore differito, così il payload resta fuori dal
 //    grafo statico della sidebar (l'effetto in byte lo prova il budget-gate);
@@ -41,13 +41,15 @@ const IDS_ATTESI = [
   "builtin-dv-car-sale",
   "builtin-dv-travel",
   "builtin-dv-coming-soon",
-  "builtin-hero-lancio",
-  "builtin-hero-conferenza",
-  "builtin-hero-studio",
   "builtin-saldi-blocco",
   "builtin-festival-arco",
   "builtin-citazione-onda",
   "builtin-menu-rilievo",
+  // I tre hero della voce 15 (16/8): il conteggio qui sotto è la prova che il
+  // differimento non ne perde per strada nessuno.
+  "builtin-hero-lancio",
+  "builtin-hero-conferenza",
+  "builtin-hero-studio",
 ];
 
 // ── 1) [runtime] La prima apertura risolve il catalogo vero, completo, in cache

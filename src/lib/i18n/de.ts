@@ -2454,4 +2454,8 @@ export const de: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "enthält keine Themes",
   "planner.temi.inCorso": "Deine Auswahl wird angewendet…",
   "planner.temi.passoRemotoFatto": "Die Änderung in deinem Konto ist bereits gespeichert. Es fehlt nur der Schritt auf diesem Gerät: wiederhole dieselbe Auswahl.",
+  "ai.tenuta.titolo": "Erzeugt, aber nicht in deinen Bildern gespeichert.",
+  "ai.tenuta.spiega": "Du hast es nicht verloren: Es liegt schon auf der Arbeitsfläche. Der neue Versuch speichert genau dieses Bild – er erzeugt kein neues und verbraucht keinen zweiten Vorgang.",
+  "ai.tenuta.riprova": "Speichern erneut versuchen",
+  "ai.tenuta.ok": "Gespeichert. Du findest es bei deinen Bildern.",
 };

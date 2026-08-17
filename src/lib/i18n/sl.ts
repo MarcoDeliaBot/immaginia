@@ -2454,4 +2454,8 @@ export const sl: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ne vsebuje tem",
   "planner.temi.inCorso": "Uveljavljam tvojo izbiro…",
   "planner.temi.passoRemotoFatto": "Sprememba v tvojem računu je že shranjena. Ostane le korak v tej napravi: ponovi isto izbiro.",
+  "ai.tenuta.titolo": "Ustvarjeno, a ni shranjeno med tvojimi slikami.",
+  "ai.tenuta.spiega": "Nisi je izgubil: že je na platnu. Ponovni poskus shrani isto sliko — ne ustvari nove in ne porabi druge operacije.",
+  "ai.tenuta.riprova": "Poskusi znova shraniti",
+  "ai.tenuta.ok": "Shranjeno. Našel jo boš med svojimi slikami.",
 };

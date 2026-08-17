@@ -21,6 +21,7 @@ import { describe, it } from "node:test";
 
 import sharp from "sharp";
 
+import type { EsitoConservazione } from "../src/lib/conservazione-generata";
 import { IMAGE_RATIOS } from "../src/lib/image-prompt";
 import type { Misura } from "../src/lib/proporzioni-immagine";
 import { misuraImmagine } from "../src/lib/server/misura-immagine";
@@ -29,6 +30,9 @@ import {
   type DipendenzeConsegna,
   type EsitoConsegna,
 } from "../src/lib/server/consegna-immagine";
+
+/** La chiave con cui questa immagine si conserva, e con cui si riprova. */
+const CHIAVE = "6c7f2f7a-5f5b-4a5e-9f1a-2b3c4d5e6f70";
 
 /**
  * Restringe il tipo a un rifiuto — e nel farlo **verifica** che lo sia.
@@ -56,18 +60,31 @@ const immagineVera = (width: number, height: number): Promise<Buffer> =>
     .toBuffer();
 
 /** Le due dipendenze che toccano il database, sostituite da testimoni. */
-const testimoni = (indirizzo: string | null = "/api/files/generate/u1/x.png") => {
-  const conservazioni: Array<{ misura: Misura; contentType: string; byte: number }> = [];
+const testimoni = (
+  esito: EsitoConservazione = {
+    stato: "conservata",
+    indirizzo: "/api/files/generate/u1/x.png",
+  },
+) => {
+  const conservazioni: Array<{
+    misura: Misura;
+    contentType: string;
+    byte: number;
+    chiave: string;
+  }> = [];
   let conteggi = 0;
   const dip: DipendenzeConsegna = {
     misura: misuraImmagine,
-    conserva: async (dati, contentType, _prompt, misura) => {
-      conservazioni.push({ misura, contentType, byte: dati.length });
-      return indirizzo;
+    conserva: async ({ dati, contentType, misura, chiave }) => {
+      conservazioni.push({ misura, contentType, byte: dati.length, chiave });
+      return esito;
     },
     conta: async () => {
       conteggi += 1;
     },
+    // Voce 131 (15/8): la firma della ricevuta. Qui basta una costante — che
+    // cosa viene firmato lo prova il blocco dedicato in fondo al file.
+    firmaRicevuta: () => "RICEVUTA-FINTA",
   };
   return { dip, conservazioni, conteggi: () => conteggi };
 };
@@ -84,7 +101,7 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
     const dati = await immagineVera(ORIZZONTALE.width, ORIZZONTALE.height);
     const { dip, conservazioni, conteggi } = testimoni();
     const esito = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE },
+      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE, chiaveConservazione: CHIAVE },
       dip,
     );
 
@@ -121,7 +138,13 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
     const dati = await immagineVera(1232, 688);
     const { dip, conservazioni, conteggi } = testimoni();
     const esito = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE },
+      {
+        dati,
+        contentType: "image/png",
+        prompt: "un faro",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
       dip,
     );
 
@@ -145,18 +168,50 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
   it("l'indirizzo della copia conservata esce solo se è stata conservata", async () => {
     const dati = await immagineVera(1216, 688);
     const conservata = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "x", chiesta: ORIZZONTALE },
-      testimoni("/api/files/k.png").dip,
+      {
+        dati,
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "conservata", indirizzo: "/api/files/k.png" }).dip,
     );
     assert.equal((conservata.corpo as { tenuta?: string }).tenuta, "/api/files/k.png");
 
-    // `null` non è un errore: vuol dire «questa persona non ha il Pro». Il
-    // campo sparisce invece di comparire vuoto.
+    // «Non prevista» non è un errore: vuol dire «questa persona non ha il Pro».
+    // Il campo sparisce invece di comparire vuoto.
     const senza = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "x", chiesta: ORIZZONTALE },
-      testimoni(null).dip,
+      {
+        dati,
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "non-prevista" }).dip,
     );
     assert.equal("tenuta" in senza.corpo, false);
+  });
+
+  it("⚠️ la chiave della conservazione arriva intatta a chi conserva", async () => {
+    // È da lei che discende il nome dell'oggetto su R2, ed è lei che rende una
+    // riprova la RIPETIZIONE dello stesso salvataggio invece di uno nuovo. Se
+    // qualcuno la rigenerasse qui in mezzo, riprovare produrrebbe un secondo
+    // file, prenoterebbe una seconda volta i byte e aggiungerebbe una seconda
+    // riga all'elenco.
+    const { dip, conservazioni } = testimoni();
+    await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      dip,
+    );
+    assert.equal(conservazioni[0].chiave, CHIAVE);
   });
 
   it("tutti i preset: quello che entra è quello che esce", async () => {
@@ -164,7 +219,7 @@ describe("un'immagine giusta arriva intera fino alla risposta", () => {
       const dati = await immagineVera(preset.width, preset.height);
       const { dip, conservazioni } = testimoni();
       const esito = await consegnaImmagine(
-        { dati, contentType: "image/png", prompt: "x", chiesta: preset },
+        { dati, contentType: "image/png", prompt: "x", chiesta: preset, chiaveConservazione: CHIAVE },
         dip,
       );
       assert.equal(esito.stato, "consegnata", preset.id);
@@ -183,7 +238,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
     const dati = await immagineVera(1024, 1024);
     const { dip, conservazioni, conteggi } = testimoni();
     const esito = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE },
+      { dati, contentType: "image/png", prompt: "un faro", chiesta: ORIZZONTALE, chiaveConservazione: CHIAVE },
       dip,
     );
 
@@ -205,7 +260,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
     const dati = await immagineVera(1216, 688);
     const { dip, conservazioni } = testimoni();
     const esito = await consegnaImmagine(
-      { dati, contentType: "image/png", prompt: "x", chiesta: QUADRATO },
+      { dati, contentType: "image/png", prompt: "x", chiesta: QUADRATO, chiaveConservazione: CHIAVE },
       dip,
     );
     assert.equal(esito.stato, "proporzione-sbagliata");
@@ -220,6 +275,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
         contentType: "image/png",
         prompt: "x",
         chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
       },
       dip,
     );
@@ -235,6 +291,7 @@ describe("un'immagine con la proporzione sbagliata si ferma qui", () => {
         contentType: "image/png",
         prompt: "x",
         chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
       },
       testimoni().dip,
     );
@@ -262,6 +319,7 @@ describe("il conteggio segue l'immagine ottenuta, non l'esito del controllo", ()
           contentType: "image/png",
           prompt: "x",
           chiesta: ORIZZONTALE,
+          chiaveConservazione: CHIAVE,
         },
         dip,
       );
@@ -279,16 +337,205 @@ describe("il conteggio segue l'immagine ottenuta, non l'esito del controllo", ()
         contentType: "image/png",
         prompt: "x",
         chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
       },
       {
         misura: misuraImmagine,
-        conserva: async () => null,
+        conserva: async () => ({ stato: "fallita", motivo: "spazio-pieno" }),
         conta: async () => {
           conteggi += 1;
         },
+        firmaRicevuta: () => "RICEVUTA-FINTA",
       },
     );
     assert.equal(esito.stato, "consegnata");
     assert.equal(conteggi, 1);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 131 — LA CONSEGNA NON DIPENDE DA COM'È ANDATA LA CONSERVAZIONE.
+//
+// Il requisito, testualmente: «la generazione riuscita va sempre consegnata
+// anche se la conservazione fallisce». Qui si verifica sul corpo della
+// risposta, non sull'intenzione: che i byte ci siano, che siano gli STESSI, e
+// che le misure non cambino — in tutti e quattro gli esiti.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("l'immagine esce comunque, e si dice che cosa è successo al salvataggio", () => {
+  const ESITI: EsitoConservazione[] = [
+    { stato: "conservata", indirizzo: "/api/files/k.png" },
+    { stato: "non-prevista" },
+    { stato: "non-autorizzata" },
+    { stato: "fallita", motivo: "spazio-pieno" },
+  ];
+
+  it("⚠️ i byte consegnati sono identici, qualunque cosa faccia la conservazione", async () => {
+    const dati = await immagineVera(1216, 688);
+    const corpi = [];
+    for (const esito of ESITI) {
+      const r = await consegnaImmagine(
+        {
+          dati,
+          contentType: "image/png",
+          prompt: "x",
+          chiesta: ORIZZONTALE,
+          chiaveConservazione: CHIAVE,
+        },
+        testimoni(esito).dip,
+      );
+      assert.equal(r.stato, "consegnata", esito.stato);
+      corpi.push(r.corpo as { data: string; width: number; height: number });
+    }
+    // Stessa immagine, stesse misure, in tutti e quattro i casi: se un giorno
+    // qualcuno facesse dipendere la consegna dal salvataggio, questa cade.
+    const primo = corpi[0];
+    for (const c of corpi) {
+      assert.equal(c.data, primo.data);
+      assert.equal(c.width, 1216);
+      assert.equal(c.height, 688);
+      assert.ok(c.data.startsWith("data:image/png;base64,"));
+    }
+  });
+
+  it("fallita: esce l'avviso con la RICEVUTA, e NON esce `tenuta`", async () => {
+    const esito = await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "fallita", motivo: "spazio-non-risponde" }).dip,
+    );
+    const corpo = esito.corpo as {
+      tenuta?: string;
+      conservazione?: { stato: string; motivo?: string; ricevuta?: string; riprova?: string };
+    };
+    assert.equal("tenuta" in corpo, false);
+    assert.equal(corpo.conservazione?.stato, "fallita");
+    assert.equal(corpo.conservazione?.motivo, "spazio-non-risponde");
+    // ⚠️ Una RICEVUTA firmata, e NON piu' la chiave in chiaro (15/8): quella
+    // chiave era l'autorizzazione, e bastava averne una della forma giusta.
+    assert.equal(corpo.conservazione?.ricevuta, "RICEVUTA-FINTA");
+    assert.equal(corpo.conservazione?.riprova, undefined);
+    assert.equal(JSON.stringify(corpo.conservazione).includes(CHIAVE), false);
+  });
+
+  it("⚠️ non prevista: si dice, ma senza ricevuta — nessun falso errore", async () => {
+    // Chi usa il piano gratuito non deve trovarsi un pulsante «riprova» che
+    // promette una cosa che non succederà mai.
+    const esito = await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "non-prevista" }).dip,
+    );
+    const corpo = esito.corpo as {
+      conservazione?: { stato: string; ricevuta?: string };
+    };
+    assert.equal(corpo.conservazione?.stato, "non-prevista");
+    assert.equal(corpo.conservazione?.ricevuta, undefined);
+  });
+
+  it("conservata: nessun avviso, solo l'indirizzo", async () => {
+    const esito = await consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      testimoni({ stato: "conservata", indirizzo: "/api/files/k.png" }).dip,
+    );
+    const corpo = esito.corpo as { tenuta?: string; conservazione?: unknown };
+    assert.equal(corpo.tenuta, "/api/files/k.png");
+    assert.equal("conservazione" in corpo, false);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 131, GIRO CORRETTIVO — LA RICEVUTA SI EMETTE SOLO QUANDO SERVE.
+//
+// La riprova non e' piu' offerta con una chiave in chiaro: e' offerta con una
+// RICEVUTA FIRMATA, e solo nel caso in cui riprovare abbia senso. Le altre tre
+// uscite non devono produrne nessuna — una ricevuta emessa per una
+// conservazione RIUSCITA sarebbe un permesso di scrittura regalato senza motivo.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("la ricevuta della riprova: quando si emette, e quando no", () => {
+  const conFirma = (esito: EsitoConservazione, ricevuta: string | null = "RICEVUTA-FINTA") => {
+    const firme: Array<{ chiave: string; contentType: string; misura: Misura }> = [];
+    const dip: DipendenzeConsegna = {
+      misura: misuraImmagine,
+      conserva: async () => esito,
+      conta: async () => {},
+      firmaRicevuta: (info) => {
+        firme.push({ chiave: info.chiave, contentType: info.contentType, misura: info.misura });
+        return ricevuta;
+      },
+    };
+    return { dip, firme };
+  };
+
+  const consegna = async (dip: DipendenzeConsegna) =>
+    consegnaImmagine(
+      {
+        dati: await immagineVera(1216, 688),
+        contentType: "image/png",
+        prompt: "x",
+        chiesta: ORIZZONTALE,
+        chiaveConservazione: CHIAVE,
+      },
+      dip,
+    );
+
+  it("⚠️ «fallita»: la ricevuta esce, e la chiave in chiaro NON esce piu'", async () => {
+    const { dip, firme } = conFirma({ stato: "fallita", motivo: "spazio-pieno" });
+    const esito = await consegna(dip);
+    const corpo = esito.corpo as {
+      conservazione?: { stato: string; ricevuta?: string; riprova?: string; chiave?: string };
+    };
+    assert.equal(corpo.conservazione?.stato, "fallita");
+    assert.equal(corpo.conservazione?.ricevuta, "RICEVUTA-FINTA");
+    assert.equal(corpo.conservazione?.riprova, undefined, "niente chiave in chiaro");
+    assert.equal(corpo.conservazione?.chiave, undefined, "niente chiave in chiaro");
+    assert.equal(firme.length, 1);
+    assert.equal(firme[0].chiave, CHIAVE);
+    assert.equal(firme[0].contentType, "image/png", "si firma il tipo VERO dei byte");
+    assert.deepEqual(firme[0].misura, { width: 1216, height: 688 });
+  });
+
+  for (const esito of [
+    { stato: "conservata", indirizzo: "/api/files/k.png" },
+    { stato: "non-prevista" },
+    { stato: "non-autorizzata" },
+  ] as EsitoConservazione[]) {
+    it(`⚠️ «${esito.stato}»: nessuna ricevuta, e non si firma nemmeno`, async () => {
+      const { dip, firme } = conFirma(esito);
+      const risposta = await consegna(dip);
+      const corpo = risposta.corpo as { conservazione?: { ricevuta?: string } };
+      assert.equal(corpo.conservazione?.ricevuta, undefined, esito.stato);
+      assert.equal(firme.length, 0, "firmare qui sarebbe regalare un permesso di scrittura");
+    });
+  }
+
+  it("⚠️ firma non disponibile: l'immagine esce lo stesso, senza riprova", async () => {
+    // Il segreto manca. La generazione e' gia' stata pagata: non si ritira
+    // l'immagine, e non si offre una riprova che nessuno saprebbe verificare.
+    const { dip } = conFirma({ stato: "fallita", motivo: "imprevisto" }, null);
+    const esito = await consegna(dip);
+    assert.equal(esito.stato, "consegnata");
+    const corpo = esito.corpo as {
+      data: string;
+      conservazione?: { stato: string; motivo?: string; ricevuta?: string };
+    };
+    assert.ok(corpo.data.startsWith("data:image/png;base64,"), "l'immagine c'e'");
+    assert.equal(corpo.conservazione?.stato, "fallita", "e si dice che non e' stata messa via");
+    assert.equal(corpo.conservazione?.ricevuta, undefined, "ma senza riprova offerta");
   });
 });
