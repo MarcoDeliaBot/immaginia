@@ -156,7 +156,7 @@ function blocca(v: number, min: number, max: number): number {
 }
 
 /** Il gesto della persona: confermare è suo, non dell'assistente. */
-export function conferma(s: DaConfermare): Confermato {
+export function conferma(s: SuggerimentoAI): Confermato {
   return { ...s, confermato: true };
 }
 

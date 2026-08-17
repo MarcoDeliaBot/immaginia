@@ -14,71 +14,71 @@
 /** I permessi nascono SPENTI: condividere e remixare si accendono, non si spengono. */
 export interface PermessiStile {
   /** Lo stile può essere applicato da altri sul proprio lavoro. */
-  readonly condivisibile: boolean;
+  condivisibile: boolean;
   /** Lo stile può essere modificato e ripubblicato come nuovo stile derivato. */
-  readonly remixabile: boolean;
+  remixabile: boolean;
 }
 
 /** Un anello della catena: chi ha messo mano, e da quale progetto. */
 export interface AnelloCatena {
-  readonly autore: string;
-  readonly daProgetto: string;
-  readonly il: number;
+  autore: string;
+  daProgetto: string;
+  il: number;
 }
 
 export type LicenzaStile = "privato" | "remix" | "marketing";
 
 export interface ProvenienzaStile {
-  readonly autore: string;
-  readonly progetto: string;
-  readonly licenza: LicenzaStile;
-  readonly catena: readonly AnelloCatena[];
+  autore: string;
+  progetto: string;
+  licenza: LicenzaStile;
+  catena: readonly AnelloCatena[];
 }
 
 export interface FonteStile {
-  readonly famiglia: string;
-  readonly dimensione: number;
-  readonly peso: number;
+  famiglia: string;
+  dimensione: number;
+  peso: number;
 }
 
 export interface TrattamentoImmagini {
-  readonly raggioAngoli: number;
-  readonly spessoreBordo: number;
-  readonly filtro: string;
+  raggioAngoli: number;
+  spessoreBordo: number;
+  filtro: string;
 }
 
 /** La definizione di stile: quello che si può portare da un progetto all'altro. */
 export interface StileProgetto {
-  readonly palette: readonly string[];
-  readonly tipografia: { readonly titolo: FonteStile; readonly corpo: FonteStile };
-  readonly spaziature: { readonly unita: number; readonly ritmo: number };
-  readonly trattamentoImmagini: TrattamentoImmagini;
-  readonly provenienza: ProvenienzaStile;
-  readonly permessi: PermessiStile;
+  palette: readonly string[];
+  tipografia: { titolo: FonteStile; corpo: FonteStile };
+  spaziature: { unita: number; ritmo: number };
+  trattamentoImmagini: TrattamentoImmagini;
+  provenienza: ProvenienzaStile;
+  permessi: PermessiStile;
 }
 
 /** Il progetto ridotto all'ossatura che serve qui: niente byte, niente privacy. */
 export interface ProgettoLeggero {
-  readonly sfondo: string;
-  readonly oggetti: readonly OggettoLeggero[];
+  sfondo: string;
+  oggetti: readonly OggettoLeggero[];
   /** La firma dello stile applicato, se questo progetto ne porta uno. */
-  readonly stileApplicato?: StileProgetto;
+  stileApplicato?: StileProgetto;
 }
 
 export interface OggettoLeggero {
-  readonly tipo: "titolo" | "sottotitolo" | "corpo" | "forma" | "immagine";
-  readonly testo?: string;
-  readonly fontFamily?: string;
-  readonly fontSize?: number;
-  readonly fontWeight?: number;
-  readonly fill?: string;
-  readonly raggio?: number;
-  readonly bordo?: number;
-  readonly filtro?: string;
+  tipo: "titolo" | "sottotitolo" | "corpo" | "forma" | "immagine";
+  testo?: string;
+  fontFamily?: string;
+  fontSize?: number;
+  fontWeight?: number;
+  fill?: string;
+  raggio?: number;
+  bordo?: number;
+  filtro?: string;
   /** Le posizioni servono solo a MISURARE le spaziature: chi non le ha, salta. */
-  readonly x?: number;
-  readonly y?: number;
-  readonly altezza?: number;
+  x?: number;
+  y?: number;
+  altezza?: number;
 }
 
 export const PERMESSI_CHIUSI: PermessiStile = { condivisibile: false, remixabile: false };

@@ -13,7 +13,7 @@ test("153: su una tela senza titolo il primo suggerimento è il titolo, a LIVELL
   const tela = {
     formato,
     oggetti: [
-      { id: "foto", tipo: "immagine", x: 100, y: 100, larghezza: 400, altezza: 300 },
+      { id: "foto", tipo: "immagine" as const, x: 100, y: 100, larghezza: 400, altezza: 300 },
     ],
   };
   const suggerimenti = suggerisciPer(tela);
@@ -34,8 +34,8 @@ test("153: ciò che esce dal formato viene RIPOSTO DENTRO, non tagliato", () => 
   const tela = {
     formato,
     oggetti: [
-      { id: "titolo", tipo: "titolo", x: 0, y: 0, larghezza: 800, altezza: 90, testo: "Titolo" },
-      { id: "fuori", tipo: "immagine", x: 900, y: 1000, larghezza: 400, altezza: 300 },
+      { id: "titolo", tipo: "titolo" as const, x: 0, y: 0, larghezza: 800, altezza: 90, testo: "Titolo" },
+      { id: "fuori", tipo: "immagine" as const, x: 900, y: 1000, larghezza: 400, altezza: 300 },
     ],
   };
   const dentro = suggerisciPer(tela).find((s) => s.id === "sug-dentro")!;
@@ -51,7 +51,7 @@ test("153: l'assistente propone, la persona conferma — o non si applica", () =
   const proposto = suggerisciPer(tela)[0]!;
   assert.equal(proposto.confermato, false, "un suggerimento nasce NON confermato");
   assert.throws(() => applica(tela, proposto), /non confermato/);
-  const esito = applica(tela, conferma(proposto));
+  const esito = applica(tela, conferma(proposto as typeof proposto & { confermato: false }));
   assert.ok(esito.tela.oggetti.length > 0, "confermato, si applica");
 });
 
@@ -59,8 +59,8 @@ test("153: l'undo è UNO e riporta la tela com'era", () => {
   const tela = {
     formato,
     oggetti: [
-      { id: "titolo", tipo: "titolo", x: 0, y: 0, larghezza: 800, altezza: 90, testo: "Titolo" },
-      { id: "fuori", tipo: "immagine", x: 900, y: 1000, larghezza: 400, altezza: 300 },
+      { id: "titolo", tipo: "titolo" as const, x: 0, y: 0, larghezza: 800, altezza: 90, testo: "Titolo" },
+      { id: "fuori", tipo: "immagine" as const, x: 900, y: 1000, larghezza: 400, altezza: 300 },
     ],
   };
   // un suggerimento di riposizionamento…
@@ -80,7 +80,7 @@ test("153: l'undo è UNO e riporta la tela com'era", () => {
 test("153: il confronto prima/dopo fa parte del gesto", () => {
   const tela = { formato, oggetti: [] };
   const proposto = suggerisciPer(tela)[0]!;
-  const esito = applica(tela, conferma(proposto));
+  const esito = applica(tela, conferma(proposto as typeof proposto & { confermato: false }));
   assert.deepEqual(esito.prima, []);
   assert.deepEqual(esito.dopo, ["ai-titolo"]);
   // e i livelli restano SEPARATI: nessun suggerimento cuoce più oggetti in uno
@@ -96,7 +96,7 @@ test("153: i suggerimenti sono deterministici — stessa tela, stessa lista", ()
   const tela = {
     formato,
     oggetti: [
-      { id: "a", tipo: "immagine", x: 1200, y: 1200, larghezza: 300, altezza: 200 },
+      { id: "a", tipo: "immagine" as const, x: 1200, y: 1200, larghezza: 300, altezza: 200 },
     ],
   };
   assert.deepEqual(suggerisciPer(tela), suggerisciPer(tela));

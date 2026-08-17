@@ -26,9 +26,9 @@ export interface OperazioneLibro {
 }
 
 export interface PaginaLibro {
-  readonly titolo: Registra<string>;
-  readonly testo: Registra<string>;
-  readonly immagini: Registra<readonly string[]>;
+  titolo: Registra<string>;
+  testo: Registra<string>;
+  immagini: Registra<readonly string[]>;
 }
 
 /** Un registro «ultima scrittura vince»: il valore, e chi l'ha scritto con che orologio. */
@@ -120,7 +120,7 @@ export function ricalcola(operazioni: readonly OperazioneLibro[]): Libro["pagine
     const corrente = p[op.campo];
     const giaScritto = corrente.clock > 0 || corrente.autore !== "";
     if (giaScritto) continue;
-    p[op.campo] = { valore: op.valore, clock: op.clock, autore: op.autore };
+    ;(p as unknown as Record<string, unknown>)[op.campo] = { valore: op.valore, clock: op.clock, autore: op.autore };
   }
   return pagine;
 }
@@ -138,9 +138,9 @@ export function daOperazioni(operazioni: readonly OperazioneLibro[]): Libro {
 // ── La vista che legge chi apre il libro ─────────────────────────────────────
 
 export interface VistaPagina {
-  readonly titolo: string;
-  readonly testo: string;
-  readonly immagini: readonly string[];
+  titolo: string;
+  testo: string;
+  immagini: readonly string[];
 }
 
 export function vista(libro: Libro, pagina: string): VistaPagina | null {
