@@ -135,8 +135,8 @@ export const createChartEditTools = ({
     //
     // Il prezzo, e va pagato nell'ordine giusto: per un istante i due grafici
     // coesistono, quindi `ensureAddedObjectId` vede l'identità del vecchio
-    // ancora in uso e ne inventa una nuova. Si rimette la vecchia SUBITO DOPO
-    // la rimozione, quando il conflitto non c'è più.
+    // ancora in uso e ne inventa una nuova. Si rimette la vecchia subito dopo,
+    // e il PUNTO ESATTO in cui rimetterla è spiegato più sotto.
     const identita = (vecchio as unknown as Record<string, unknown>).objectId;
     const precedente = skipSave.current;
     skipSave.current = true;
@@ -145,11 +145,24 @@ export const createChartEditTools = ({
       // ogni modifica coprirebbe quello che gli stava sopra.
       if (indice >= 0) canvas.insertAt(nuovo, indice, false);
       else canvas.add(nuovo);
-      canvas.setActiveObject(nuovo);
-      canvas.remove(vecchio);
+      // ⚠️ L'IDENTITA' SI RIMETTE QUI, PRIMA DI `setActiveObject`, E NON DOPO.
+      // `setActiveObject` fa scattare `selection:updated`, e chi ascolta quel
+      // momento — il pannello di modifica — riconosce «di quale grafico sto
+      // parlando» dall'`objectId`. Rimettendola dopo, in quell'istante
+      // l'oggetto porta ancora l'id provvisorio inventato da
+      // `ensureAddedObjectId`: il pannello legge un'identità che non conosce,
+      // crede di essere passato a un ALTRO grafico e RICARICA il campo dei
+      // dati dal foglio — buttando via quello che la persona stava scrivendo.
+      // È esattamente il difetto che la guardia del pannello esisteva per
+      // impedire (accendere la legenda dopo aver scritto tre righe se le
+      // portava via), e la guardia c'era: era questo ordine a disarmarla.
+      // Fra questa riga e `remove(vecchio)` nessun `object:added` può
+      // scattare, quindi il doppione non lo vede nessuno.
       if (typeof identita === "string") {
         (nuovo as unknown as Record<string, unknown>).objectId = identita;
       }
+      canvas.setActiveObject(nuovo);
+      canvas.remove(vecchio);
       canvas.requestRenderAll();
     } finally {
       skipSave.current = precedente;
