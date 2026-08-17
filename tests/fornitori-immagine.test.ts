@@ -246,15 +246,20 @@ const SORGENTE_ROTTA = readFileSync(
 );
 
 describe("la rotta chiede la misura nella lingua del fornitore", () => {
-  it("nomina il fornitore invece di lasciar scegliere «auto»", () => {
+  it("il modello è quello vero e nessun ponte morto è tornato", () => {
+    // 17/8: il fornitore non si inchioda più da nessuna parte. Il ponte
+    // fal-ai è morto il 16/8 e «auto» scritto a mano delega a un'impostazione
+    // fuori dal repository: entrambe le forme restano vietate. Quel che la
+    // rotta DEVE continuare a fare è nominare il modello VERO (quello del
+    // contratto) e passare i parametri del contratto, non i suoi.
     assert.ok(
-      SORGENTE_ROTTA.includes("provider: FAL.id"),
-      "la rotta deve nominare il fornitore",
+      SORGENTE_ROTTA.includes("model: FAL.modello"),
+      "la rotta deve usare il modello del contratto",
     );
     assert.equal(
-      SORGENTE_ROTTA.includes('provider: "auto"'),
+      SORGENTE_ROTTA.includes("provider:"),
       false,
-      "«auto» delega la scelta a un'impostazione fuori da questo repository",
+      "né il ponte fal-ai né «auto»: il router sceglie il trasporto VIVO",
     );
   });
 

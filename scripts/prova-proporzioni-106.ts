@@ -47,7 +47,6 @@ async function viaFal(
   const client = new InferenceClient(token);
   const blob = (await client.textToImage(
     {
-      provider: FAL.id,
       model: FAL.modello,
       inputs: PROMPT,
       parameters: { num_inference_steps: 4, ...parametri },

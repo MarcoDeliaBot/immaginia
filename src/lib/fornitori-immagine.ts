@@ -100,12 +100,16 @@ export const FAL: ContrattoFornitore<
       ? { image_size: { width: misura.width, height: misura.height } }
       : null,
   prova:
-    "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/flux/schnell " +
-    "— letto il 13/8/2026: `FluxSchnellInput` NON ha `width` né `height`. Ha " +
-    "`image_size`, che è o una parola fra sei (`square_hd`, `square`, " +
-    "`portrait_4_3`, `portrait_16_9`, `landscape_4_3`, `landscape_16_9`) o un " +
-    "oggetto {width, height} con lato massimo 14142. Il predefinito è " +
-    "`landscape_4_3`.",
+    "https://huggingface.co/black-forest-labs/FLUX.1-schnell — provato DAL " +
+    "VIVO il 17/8/2026 con chiave nuova tramite il router di Hugging Face: " +
+    "immagine orizzontale 640×352 arrivata in 5 s col trasporto scelto dal " +
+    "router. Il " +
+    "ponte vecchio (`provider: fal-ai`, e prima il modello `fal-ai/flux`) è " +
+    "morto il 16/8: l'app fal risponde «autenticazione richiesta» anche con " +
+    "chiave valida, e il modello non è più sull'hub. I PARAMETRI restano " +
+    "quelli dello schema letto il 13/8: `image_size` {width, height} con " +
+    "lato massimo 14142 — mai `width`/`height` nudi, che il fornitore " +
+    "scarta in silenzio.",
 };
 
 /**

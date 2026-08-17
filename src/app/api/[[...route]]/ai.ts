@@ -403,11 +403,17 @@ const app = new Hono()
           // sul primo attivo», ed era il difetto scritto come se fosse il
           // progetto: «il primo attivo» è il primo dell'ordine salvato su
           // hf.co/settings/inference-providers, cioè una scelta che non sta qui.
+          // ⚠️ VOCE 106, 17/8: lo SPACE è la strada PRIMARIA. Misurato dal
+          // vivo: è l'unica che genera le proporzioni NATIVE (5 preset su 5,
+          // compreso ritratto e cartolina), ed è gratis. La strada a pagamento
+          // del router HF quadra tutto (4 su 5 sbagliate, qualunque forma di
+          // parametro): tenerla prima voleva dire pagare quadrate che il
+          // contratto del server rifiuta, e poi rifare tutto sul gratuito.
           principale: async () => {
-            // ⚠️ IL FORNITORE SI NOMINA, E LA MISURA SI SCRIVE NELLA SUA LINGUA.
-            // Il perché — cioè perché «auto» e `width`/`height` sembravano una
+            // ⚠️ LA MISURA SI SCRIVE NELLA LINGUA DEL FORNITORE.
+            // Il perché — cioè perché i parametri sbagliati sembrano una
             // richiesta di misura senza esserlo — sta in `lib/fornitori-immagine.ts`.
-            const parametri = FAL.misuraIn(size);
+            const parametri = SPACE.misuraIn(size);
             if (!parametri) {
               // Non si prova nemmeno: una misura che il fornitore non sa
               // esprimere si ferma PRIMA di spendere, non si scopre misurando
@@ -431,39 +437,42 @@ const app = new Hono()
                   `il servizio sa generare, e non te la consegniamo ritagliata.`,
               );
             }
+            const dalloSpace = await fluxViaSpace(
+              prompt,
+              token,
+              parametri.width,
+              parametri.height,
+            );
+            // il principale non può tornare `null` (è il ripiego che può):
+            // uno Space zitto è un fallimento VERO, con la sua classificazione
+            if (!dalloSpace) throw new Error("lo Space non ha consegnato il file");
+            return dalloSpace;
+          },
+          // VOCE 106, 17/8: il ripiego è la strada a pagamento del router HF.
+          // Misurato: i trasporti vivi quadrano tutto (1024×1024 sempre), e il
+          // contratto del server RIFIUTA l'immagine quadrata quando la persona
+          // ha chiesto 16:9 — quindi questo ripiego serve ai casi in cui lo
+          // Space ha la quota finita e la persona accetta comunque un quadrato
+          // SOLO se lo ha chiesto quadrato. Se la misura era un'altra, il
+          // rifiuto è onesto: meglio «riprova più tardi» che un ritaglio
+          // spacciato per generazione.
+          ripiego: async () => {
+            const parametri = FAL.misuraIn(size);
+            if (!parametri) return null;
             const { InferenceClient } = await import("@huggingface/inference");
             const client = new InferenceClient(token);
             const blob = (await client.textToImage(
               {
-                provider: FAL.id,
                 model: FAL.modello,
                 inputs: prompt,
-                parameters: {
-                  num_inference_steps: 4,
-                  ...parametri,
-                },
+                parameters: { num_inference_steps: 4, ...parametri },
               },
-              // ⚠️ `fetch` iniettato: è l'unico modo per sapere se il lavoro è
-              // stato accettato. Senza, un'attesa scaduta dopo il submit
-              // sarebbe indistinguibile da «crediti finiti», e farebbe partire
-              // una seconda generazione su un lavoro già pagato.
               { outputType: "blob", fetch: osservatore.fetch },
             )) as Blob;
             return {
               dati: Buffer.from(await blob.arrayBuffer()),
               type: blob.type || "image/png",
             };
-          },
-          // Ripiego per quando i crediti Inference del token sono esauriti:
-          // lo Space ufficiale via API Gradio, che attinge alla quota ZeroGPU
-          // dell'account — separata dai crediti Inference Providers.
-          ripiego: () => {
-            // La stessa domanda fatta anche alla seconda strada: se non sa fare
-            // questa misura, «non ho niente da darti» — che è ciò che `null`
-            // vuol dire qui — invece di un'immagine della forma sbagliata.
-            const parametri = SPACE.misuraIn(size);
-            if (!parametri) return Promise.resolve(null);
-            return fluxViaSpace(prompt, token, parametri.width, parametri.height);
           },
           // Come lo sappiamo: dalla traccia del submit, non dall'eccezione.
           motivoDelFallimento: () => classificaFallimento(osservatore.traccia()),
@@ -485,7 +494,7 @@ const app = new Hono()
       // elenco aveva già dimenticato `taglia-sbagliata`, e un rifiuto con
       // misure verissime finiva nel registro come «non-misurabile».
       const ricevuta = misureDelloEsito(esito);
-      console.info(rigaDiRegistro(percorso === "ripiego" ? SPACE : FAL, size, ricevuta));
+      console.info(rigaDiRegistro(percorso === "ripiego" ? FAL : SPACE, size, ricevuta));
 
       // ⚠️ L'ESITO AMBIGUO LASCIA UNA TRACCIA, PERCHÉ NON LASCIA UN CONTEGGIO.
       // Il lavoro può essere stato accettato e pagato dalla nostra parte, ma la

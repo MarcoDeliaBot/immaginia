@@ -24,6 +24,17 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (mattina) — ZCode: la 106 chiusa con la chiave di Marco
+
+- Chiave HF nuova validata e installata in produzione (la vecchia era
+  invalida: 401 anche su modelli gratuiti). Il ponte «fal-ai» risulta morto
+  il 16/8 (modello rimasto dall'hub, app con autenticazione esclusiva).
+- Misurato dal vivo: lo Space genera le cinque proporzioni NATIVE (5/5,
+  ritratto e cartolina compresi); i trasporti vivi del router HF quadrano
+  tutto (3 forme di parametro provate). Strade girate: Space primario,
+  router HF ripiego onesto — il contratto del server rifiuta il quadrato
+  quando un'altra forma era stata chiesta.
+
 ## 17 agosto (notte, seconda parte) — ZCode: il blocco due
 
 - **157** solo il superuser entra in /Admin; **158** convertire video in
