@@ -24,6 +24,49 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto — la 157 si corregge: nel pannello /Admin entrano admin **e** superuser
+
+*(voce 157. Integrata nel `main` locale con il commit `9eec0330`. **Non
+pubblicata**, e non verificata contro il database di produzione.)*
+
+**La decisione è cambiata, ed è il fatto principale.** Il 16/8 Marco aveva
+chiesto «solo il super user»; la consegna della notte del 17/8 aveva chiuso la
+porta al ruolo admin; poi lui si è corretto — parole sue, «157 entrambi». Il
+codice integrato oggi è quello della decisione nuova.
+
+**Che cosa vale adesso, in quattro righe:**
+- **admin e superuser entrano tutti e due** in /Admin e nelle sue rotte di
+  lettura, con la sessione, come prima della voce 157;
+- **cambiare i ruoli e rivendicare il superuser restano del solo superuser**:
+  `GET /claim-superuser` è passata da `allowAdminRead` a `allowAdminSuper`,
+  cioè un admin non si dà più il grado di capo da solo. È l'unica cosa della
+  157 che non torna indietro;
+- **anonimo e utente senza ruolo non entrano nei dati**, col 401 vero dal
+  server;
+- **la chiave d'avvio apre solo a trono vuoto**. Un'eccezione sola e misurata:
+  lo SQLSTATE **42703** sulla colonna `role` prima della migrate v3 vuol dire
+  che la colonna non esiste ancora, quindi nessuno *può* essere superuser —
+  trono vuoto, la chiave apre. Qualunque altro guasto vale «non so» e tiene
+  chiuso. Senza quella distinzione la chiave si chiudeva davanti alla migrate
+  che avrebbe creato la colonna: stallo perfetto al primo avvio.
+
+La regola dei ruoli sta in un posto solo, `src/lib/server/admin-auth.ts`, e
+`src/app/api/storage-status/route.ts` non ne tiene più una copia per conto suo
+— la copia era già invecchiata nel giro di poche ore.
+
+**Prove reali, tutte locali:** contratto dei ruoli **13/13**, unitari
+**4.152/4.152**, gruppo `core` **21/21**, smoke **85/85 al primo colpo**, admin
+**22/22**; typecheck, lint, tetti di qualità e consistenza roadmap verdi.
+Trovato per strada: le prove in browser usavano `admin-topbar` come segnale
+d'ingresso, ma quell'elemento vive nel layout e c'è **anche** davanti al modulo
+della chiave — passavano per il motivo sbagliato; ora il segnale è
+`admin-stats`.
+
+⛔ **Verificata SOLO in locale**: nessun push, nessun deploy, nessuna verifica
+in produzione. Da questo clone `DATABASE_URL` non punta a Neon, quindi il ruolo
+di un utente qui non si legge: la prova contro dati veri resta da fare dopo la
+pubblicazione, che è di Marco.
+
 ## 17 agosto (mattina) — ZCode: la 106 chiusa con la chiave di Marco
 
 - Chiave HF nuova validata e installata in produzione (la vecchia era
@@ -37,7 +80,10 @@
 
 ## 17 agosto (notte, seconda parte) — ZCode: il blocco due
 
-- **157** solo il superuser entra in /Admin; **158** convertire video in
+- **157** i ruoli del pannello /Admin — ⚠️ **quella notte era «solo il
+  superuser», e non è più così**: il 17/8 Marco si è corretto («157
+  entrambi») e la voce è stata rifatta, vedi il blocco qui sopra;
+  **158** convertire video in
   audio per davvero (MP3/WAV, pagina pubblica in sitemap); **131** prima
   tranche: la conservazione fallita si vede, si ritenta senza pagare due
   volte; **63** Core Web Vitals misurati sul vivo (tutti verdi).
