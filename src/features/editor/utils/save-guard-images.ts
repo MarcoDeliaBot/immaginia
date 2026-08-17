@@ -28,7 +28,10 @@
 // permanente.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const TIPI_IMMAGINE = new Set(["image"]);
+// Il video della tela (voce 159) seriale lo stesso `src` di una foto: la
+// stessa modalita' di perdita vuole lo stesso rimedio, o il giorno in cui un
+// video perde l'indirizzo il salvataggio lo cementerebbe come fa con le foto.
+const TIPI_IMMAGINE = new Set(["image", "video"]);
 
 const analizza = (json: unknown): unknown => {
   if (typeof json !== "string" || !json.trim()) return null;

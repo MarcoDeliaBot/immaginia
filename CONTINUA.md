@@ -24,6 +24,93 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto 2026 (terzo blocco) — ZCode: la pubblicazione riparata, e il video arriva sulla tela (159)
+
+**Due cose in un blocco solo, perché la seconda nasce dalla prima.**
+
+### 1 · Perché la pubblicazione del 17/8 sera era fallita, e cosa c'era sotto
+
+Il pannello diceva «203 righe segnalate» e fermava tutto. Erano le sette
+chiavi audio della 160 (`video.music*`, `video.exportMuteFormat`) rimaste
+in inglese di ripiego in 29 dizionari: `i18n-controlla`, sonda 4, le conta
+come difetti a meno che la coppia non stia nell'elenco delle identità
+legittime — che è per «PDF» e i prestiti veri, non per le traduzioni
+mancate. Tradotte a mano nelle 29 lingue (registro informale, segnaposto
+intatti): **0 difetti**.
+
+La lezione vera è stata un'altra: **avevo fatto girare i cancelli che
+avevo toccato, non `npm run check` intero** — e `test:i18n` stava nella
+catena. Girata per intero, la catena ha trovato anche il secondo sasso:
+`docs/STATO.html` diceva 200 prove e2e, la smoke della 160 era la 201ª.
+Aggiornato il conteggio derivato.
+
+E poi il terzo, che nessun cancello vedeva: **la data della roadmap
+pubblica era ferma al 14 agosto** con tre giorni di consegne sopra. I due
+controlli esistenti legavano CONTINUA↔diario e ROADMAP↔pagina pubblica in
+due COPPIE SEPARATE, e ogni coppia invecchiava in silenzio per conto suo —
+ROADMAP.md dichiarava da settimane un legame col diario che non esisteva.
+Ora esiste (controllo 887), e le otto intestazioni del 17/8 del diario
+hanno preso l'anno che la regex della data vedeva: senza anno erano
+INVISIBILI al cancello, che continuava a dire «16 agosto» sopra otto
+blocchi del 17.
+
+⚠️ Durante la verifica la catena è morta DUE VOLTE di segmentation fault
+(una nel build, una in `planner-server-export`): la solita contesa di
+memoria quando più agenti lavorano. Al terzo giro, a macchina più quieta,
+verde per intero. Non era codice: era affollamento.
+
+### 2 · La voce 159: il video sulla tela dell'editor grafico
+
+Superficie decisa da Marco («prima la 160, poi la 159»: l'editor grafico,
+perché lo Studio Video il video ce l'ha già). **Prima tranche consegnata.**
+
+`fabric.Video`: una `fabric.Image` il cui elemento è un `<video>` muto in
+loop. Il disegno lo fa il `_render` di Image, quindi l'export FERMO
+(PNG/PDF/PPTX) esce col fotogramma visibile — dichiarato nel pannello
+proprietà, non scoperto dall'utente. `videoTime` viaggia nel documento:
+chiudi e riapri, il video riprende dallo stesso secondo. Il save-guard
+«un salvataggio non può cancellare un'immagine» ora protegge anche il
+video, stessa modalità di perdita. Upload: stessa porta `/api/upload`, due
+formati (mp4, webm), tetto SUO di 64 MB dichiarato nella barra. Sette
+chiavi i18n nuove, tradotte subito in tutte le 35 lingue — la multa della
+pubblicazione non si paga due volte. «Video» resta identico in 17 lingue:
+dichiarato nell'elenco delle identità legittime, una riga che si vede nel
+diff.
+
+**Quattro difetti trovati dalla prova a fuoco, nessuno dai cancelli:**
+1. `createClass` copia i GETTER invocandoli sul letterale: il prototipo
+   restava con un booleano fermo. → metodo `staGirando()`.
+2. Il `<video>` non ha `.width` né `naturalWidth`: fabric gli mette
+   addosso larghezza ZERO, `scaleToWidth` produce NaN, e nasce un riquadro
+   invisibile che non dà errori. → le misure da `videoWidth/videoHeight`.
+3. `objectCaching`: senza `dirty` a ogni fotogramma il video resta FERMO
+   AL PRIMO FRAME anche con l'elemento che gira. → il battito sporca la
+   cache a ogni tick.
+4. rAF può stare FERMO (scheda in secondo piano, browser di prova): il
+   foglio riaperto restava bianco finché qualcuno non guardava. → battito
+   di riserva sul `timeupdate` (un render sincrono ogni due tick): due al
+   secondo, e il foglio non dipende più da un ciclo d'animazione vivo.
+
+**La prova a fuoco** (`smoke-video-editor-159.mjs`, 11/11): un filmato
+VERO CC0 (il «flower.mp4» di MDN, committato in `e2e/materiali/`),
+caricamento dalla barra → oggetto sulla tela → anteprima muta che parte
+sola → il fotogramma DIPINGE il foglio → il bottone del pannello ferma →
+fermo il foglio è stabile → il secondo avanza e resta nell'oggetto → il
+documento salvato contiene il video con l'indirizzo → riapertura: il
+video c'è ancora, riparte e dipinge di nuovo.
+
+⚠️ I limiti dell'ambiente di prova, scritti nella smoke perché non
+diventino una caccia a fantasmi: nel Chromium di prova i fotogrammi di un
+`<video>` nascono solo un paio di secondi dopo un'interazione VERA, e
+`requestAnimationFrame` può stare fermo — per questo la registrazione da
+canvas (provata per prima) dava un file quasi vuoto, e per questo la
+risposta sincrona del battito di riserva non è un ornamento ma la cosa
+che rende il foglio vivo anche dove rAF non arriva.
+
+**Resta aperto** (per questo 🟡 e non 🟢): l'export ANIMATO che porti il
+movimento (oggi esce il fermo immagine), il poster scelto, i limiti per
+piano, la prova con un utente vero.
+
 ## 17 agosto 2026 (sera, secondo blocco) — ZCode: la 160, l'audio arriva in pari con Canva
 
 Perimetro deciso da Marco prima di iniziare: prima la parità con Canva, il

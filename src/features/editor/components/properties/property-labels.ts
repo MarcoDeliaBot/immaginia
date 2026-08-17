@@ -27,6 +27,7 @@ export const isText = (type?: string) =>
 export const typeLabel = (type?: string) => {
   if (isText(type)) return t("layers.type.text");
   if (type === "image") return t("layers.type.image");
+  if (type === "video") return t("layers.type.video");
   if (type === "group") return t("layers.type.group");
   if (type === "activeSelection") return t("layers.type.selection");
   return t("layers.type.shape");

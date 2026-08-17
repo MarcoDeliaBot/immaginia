@@ -1341,6 +1341,12 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     ) {
       (window as any).__ed = editor;
       (window as any).__fabric = fabric;
+      // ⚠️ SOLO E2E/dev: la diagnostica del video sulla tela (voce 159).
+      // Serve alle prove in browser, che altrimenti non possono leggere lo
+      // stato interno del battito di rendering.
+      import("@/features/editor/utils/editor-video")
+        .then((m) => ((window as any).__video159 = m.diagnosticaVideo))
+        .catch(() => {});
       (window as any).__shrink = shrinkDataUrl;
       // hook di test OCR (motore self-hostato, verificabile offline)
       import("@/lib/ocr-engine")

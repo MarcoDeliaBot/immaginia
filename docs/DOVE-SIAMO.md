@@ -146,7 +146,7 @@
 | **111** | 🔴 **NON INIZIATA** | 🤖 Io | **155** | **Strumenti creativi strutturali — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
 | **112** | 🔴 **NON INIZIATA** | 🤖 Io | **156** | **Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*** | Cosa manca: rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni. |
 | **113** | 🟡 **PARZIALE** | 🤖 Io | **158** | **Convertire un video in audio — *chiesta da Marco il 16/8*** | Cosa manca perché sia davvero «convertire»: (a) ⚠️ -acodec copy (page.tsx:1685) non converte niente: cambia solo il contenitore, quindi da mp4/mov/m4v esce .m4a (AAC) e da tutto il resto .ogg — niente MP3, niente WAV,… |
-| **114** | 🟡 **PARZIALE** | 🤖 Io | **159** | **Inserire un video in un progetto grafico — *chiesta da Marco il 16/8*** | La lettura che assumo, e che va confermata: il vuoto vero è (b), perché (a) è già consegnato — ma Marco non ha detto in quale superficie, e la differenza è fra «già fatto» e un lavoro grosso. |
+| **114** | 🟡 **PARZIALE** | 🤖 Io | **159** | **Inserire un video in un progetto grafico — *chiesta da Marco il 16/8, superficie decisa il 17/8: la tela dell'editor grafico*** | La lettura che assumo, e che va confermata: il vuoto vero è (b), perché (a) è già consegnato — ma Marco non ha detto in quale superficie, e la differenza è fra «già fatto» e un lavoro grosso. |
 | **115** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *chiesta da Marco il 16/8, e lui l'ha scritta col punto interrogativo*** | Cosa serve chiedere a Marco, prima di scrivere una riga di codice: dove — dentro lo Studio Video o anche nell'editor grafico? |
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
 
@@ -1305,7 +1305,7 @@
 
 ---
 
-### 114 · 159 · Inserire un video in un progetto grafico — *chiesta da Marco il 16/8*
+### 114 · 159 · Inserire un video in un progetto grafico — *chiesta da Marco il 16/8, superficie decisa il 17/8: la tela dell'editor grafico*
 
 **🟡 PARZIALE** · **🤖 Io**
 

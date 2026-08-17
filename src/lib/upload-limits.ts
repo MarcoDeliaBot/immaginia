@@ -23,3 +23,23 @@
  * non ha niente da fare in un volantino e occuperebbe lo spazio di dieci foto.
  */
 export const MAX_UPLOAD_MB = 16;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL VIDEO SULLA TELA (voce 159, 17/8): tetto e formati, nello stesso file
+// della foto per la stessa ragione — un numero condiviso fra browser e server
+// vive in un file senza dipendenze. Il tetto del video non e' quello della
+// foto: 16 MB fermano un filmato di telefono dopo pochi secondi, che e' il
+// caso normale di chi vuole un clip nel volantino. Il tetto resta un tetto:
+// chi carica byte li paga con la quota del suo piano, come le foto.
+export const MAX_VIDEO_MB = 64;
+
+/** I formati video che l'upload accetta: mp4 e webm, i due che i browser
+ *  sanno decodificare ovunque. Niente mov/avi: il rimando d'errore e' piu'
+ *  onesto di un file che poi sulla tela di meta' utenti non si vede. */
+export const FORMATI_VIDEO: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/webm": "webm",
+};
+
+/** Il tipo MIME e' un video che possiamo accettare? */
+export const eUnVideoAmmesso = (tipo: string): boolean => tipo in FORMATI_VIDEO;

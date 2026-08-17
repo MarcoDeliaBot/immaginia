@@ -21,9 +21,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "sonner";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
-import { caricaImmagine } from "@/features/storage/carica";
+import { caricaImmagine, caricaVideo } from "@/features/storage/carica";
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
-import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
+import { MAX_UPLOAD_MB, MAX_VIDEO_MB } from "@/lib/upload-limits";
 
 // Attribuzione richiesta dalle linee guida Unsplash
 const UTM = "?utm_source=immaginia&utm_medium=referral";
@@ -175,13 +175,50 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
         <input
           ref={campoFile}
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/gif"
+          accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"
           className="hidden"
           data-testid="image-upload-input"
           onChange={async (e) => {
             const file = e.target.files?.[0];
             e.target.value = ""; // così ricaricare LO STESSO file riparte
             if (!file) return;
+            // ── IL VIDEO DELLA TELA (159): stessa porta, tetto SUO ──────────
+            // Il controllo prima di spedire vale per la stessa ragione della
+            // foto, ma il numero e' un altro: fermare un filmato normale con
+            // il tetto delle foto avrebbe voluto dire «il video non si puo'».
+            if (file.type.startsWith("video/")) {
+              if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
+                toast.error(
+                  t("images.videoTooBig", {
+                    mb: String(Math.round(file.size / 1024 / 1024)),
+                    max: String(MAX_VIDEO_MB),
+                  }),
+                );
+                return;
+              }
+              setCaricando(true);
+              try {
+                const esito = await caricaVideo(file);
+                const urlVideo = esito.url;
+                if (esito.errore || !urlVideo) throw new Error(esito.errore ?? "ko");
+                await annunciaDopoInserimento({
+                  inserisci: () => editor?.addVideo(urlVideo),
+                  riuscito: () => {},
+                  fallito: (errore) => {
+                    console.error("[video]", errore);
+                    // Distinguerlo dall'upload delle foto: qui il file e' a
+                    // posto, a mancare e' stato il piazzamento sulla tela.
+                    toast.error(t("images.videoFailed"));
+                  },
+                });
+              } catch (errore) {
+                console.error("upload video", errore);
+                toast.error(t("images.videoFailed"));
+              } finally {
+                setCaricando(false);
+              }
+              return;
+            }
             // Il controllo del peso si fa prima di spedire: dire «troppo
             // pesante» dopo aver caricato 20 MB da telefono e' far aspettare
             // l'utente per poi dirgli di no.
@@ -225,7 +262,8 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
           {t("images.upload")}
         </Button>
         <p className="text-[13px] text-muted-foreground">
-          {t("images.uploadLimit", { max: String(MAX_UPLOAD_MB) })}
+          {t("images.uploadLimit", { max: String(MAX_UPLOAD_MB) })} ·{" "}
+          {t("images.videoLimit", { max: String(MAX_VIDEO_MB) })}
         </p>
         {hasActiveFrame && (
           <p
