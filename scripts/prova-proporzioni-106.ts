@@ -1,33 +1,41 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// LA PROVA VIVA DELLE PROPORZIONI (voce 106, 16/8) — cinque preset, due strade.
+// LA PROVA VIVA DELLE PROPORZIONI (voce 106) — cinque preset, UNA strada.
 //
 // La voce non si chiude con i mock: chiede che 1:1, 16:9, 9:16, 3:4 e 4:3
-// NASCANO davvero nel rapporto richiesto, dai fornitori veri, con file veri.
-// Questo script chiede una generazione reale per ogni preset su ENTRAMBE le
-// strade che la rotta usa — il fornitore nominato (fal-ai, con `image_size`
-// nella sua lingua) e il ripiego gratuito (lo Space, con width/height
-// posizionali) — e misura i byte tornati con lo stesso `misuraImmagine`
-// della consegna.
+// NASCANO davvero nel rapporto richiesto, da file veri.
 //
-// ⚠️ SPENDE: ogni immagine costa crediti fal (la prima strada) o quota
-// ZeroGPU (il ripiego). Non sta nei cancelli automatici per questo: si lancia
-// a mano, una volta per chiusura di voce, e il suo esito si registra nel
-// diario.
+// ── CHE COSA È CAMBIATO IL 17/8, E PERCHÉ CONTA ────────────────────────────
+// Questo script provava DUE strade — fal-ai e lo Space — e le chiamava con
+// codice SUO: costruiva il payload a mano, con parametri che il prodotto non
+// usava. Era il difetto peggiore che una prova viva possa avere: misurava
+// qualcosa che nessun utente incontrerà mai. Una prova che non descrive il
+// codice non prova il codice.
+//
+// Adesso chiama **`generaConSpace`**, cioè esattamente la funzione che gira in
+// produzione dentro `/api/ai/generate-image`, con gli stessi parametri
+// costruiti dallo stesso contratto (`SPACE.misuraIn`) e il `fetch` vero. Se
+// questo script dice verde, quel che è verde è il prodotto.
+//
+// ⚠️ CONSUMA QUOTA ZeroGPU (condivisa con tutto l'account) ma non spende soldi:
+// lo Space è la strada gratuita. Non sta nei cancelli automatici lo stesso —
+// dipende da un servizio di terzi e dalla quota — e si lancia a mano, una volta
+// per chiusura di voce, registrandone l'esito nel diario.
+//
+// ⚠️ NESSUNA RIPROVA. Un preset che fallisce si registra e si va avanti: una
+// riprova automatica consumerebbe due volte la quota per un lavoro che magari
+// è già stato disegnato.
 //
 // Uso: HF_TOKEN=… npx tsx scripts/prova-proporzioni-106.ts
+//      HF_TOKEN=… npx tsx scripts/prova-proporzioni-106.ts ritratto cartolina
 // ─────────────────────────────────────────────────────────────────────────────
 import { IMAGE_RATIOS, ratioSize } from "@/lib/image-prompt";
-import { FAL, SPACE } from "@/lib/fornitori-immagine";
+import { SPACE } from "@/lib/fornitori-immagine";
 import { confrontaProporzioni } from "@/lib/proporzioni-immagine";
-
-interface Misura {
-  width: number;
-  height: number;
-}
+import { generaConSpace, spiegaGuastoSpace } from "@/lib/server/flux-space";
 
 const PROMPT = "una piccola barca rossa su un lago calmo, luce del mattino";
 
-const misura = async (bytes: Buffer): Promise<Misura | null> => {
+const misura = async (bytes: Buffer) => {
   const { misuraImmagine } = await import("@/lib/server/misura-immagine");
   try {
     return await misuraImmagine(bytes);
@@ -36,137 +44,94 @@ const misura = async (bytes: Buffer): Promise<Misura | null> => {
   }
 };
 
-/** La prima strada: il fornitore nominato, la misura nella SUA lingua. */
-async function viaFal(
-  token: string,
-  size: Misura,
-): Promise<{ bytes: Buffer } | { errore: string }> {
-  const parametri = FAL.misuraIn(size);
-  if (!parametri) return { errore: "misura non esprimibile" };
-  const { InferenceClient } = await import("@huggingface/inference");
-  const client = new InferenceClient(token);
-  const blob = (await client.textToImage(
-    {
-      model: FAL.modello,
-      inputs: PROMPT,
-      parameters: { num_inference_steps: 4, ...parametri },
-    },
-    { outputType: "blob" },
-  )) as Blob;
-  return { bytes: Buffer.from(await blob.arrayBuffer()) };
-}
-
-/** Il ripiego: lo Space ufficiale, API Gradio, parametri posizionali. */
-async function viaSpace(
-  token: string,
-  size: Misura,
-): Promise<{ bytes: Buffer } | { errore: string }> {
-  const parametri = SPACE.misuraIn(size);
-  if (!parametri) return { errore: "misura non esprimibile" };
-  const base = `https://${SPACE.modello}`;
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${token}`,
-  };
-  const call = await fetch(`${base}/gradio_api/call/infer`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({
-      data: [PROMPT, 0, true, parametri.width, parametri.height, 4],
-    }),
-  });
-  if (!call.ok) return { errore: `call ${call.status}` };
-  const { event_id: eventId } = (await call.json()) as { event_id?: string };
-  if (!eventId) return { errore: "nessun evento" };
-  const stream = await fetch(`${base}/gradio_api/call/infer/${eventId}`, {
-    headers,
-  });
-  if (!stream.ok) return { errore: `stream ${stream.status}` };
-  const testo = await stream.text();
-  const righe = testo
-    .split("\n")
-    .filter((r) => r.startsWith("data:"))
-    .map((r) => r.slice(5).trim());
-  for (let i = righe.length - 1; i >= 0; i--) {
-    try {
-      const parsed = JSON.parse(righe[i]);
-      const file = Array.isArray(parsed) ? parsed[0] : null;
-      const url: string | undefined =
-        file?.url ??
-        (file?.path ? `${base}/gradio_api/file=${file.path}` : undefined);
-      if (!url) continue;
-      const img = await fetch(url, { headers });
-      if (!img.ok) continue;
-      return { bytes: Buffer.from(await img.arrayBuffer()) };
-    } catch {
-      /* riga non-JSON */
-    }
-  }
-  return { errore: "nessun file" };
-}
-
 const esegui = async () => {
-  const token = process.env.HF_TOKEN;
+  const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
   if (!token) {
-    console.error("PROVA-106: manca HF_TOKEN");
+    // ⚠️ Il token NON si va a cercare da nessuna parte: né da Vercel, né da un
+    // `.env` di produzione. Chi lancia questa prova lo passa a mano, e sa che
+    // sta consumando la quota di un account vero.
+    console.error("PROVA-106: manca HF_TOKEN (passalo a mano, non recuperarlo)");
     process.exit(2);
   }
-  const risultati: string[] = [];
-  let falliti = 0;
-  // Si può chiedere una sola parte: `npx tsx scripts/prova-proporzioni-106.ts
-  // ritratto cartolina` — per riprovare i preset rimasti quando la quota
-  // ZeroGPU torna, senza rifare anche gli altri.
+
   const richiesti = process.argv.slice(2).filter(Boolean);
   const daProvare = richiesti.length
     ? IMAGE_RATIOS.filter((p) => richiesti.includes(p.id))
     : [...IMAGE_RATIOS];
+  if (!daProvare.length) {
+    console.error(`PROVA-106: nessun preset di nome «${richiesti.join(", ")}»`);
+    process.exit(2);
+  }
+
+  const risultati: string[] = [];
+  let falliti = 0;
+
   for (const preset of daProvare) {
     const size = ratioSize(preset.id);
-    for (const [nome, strada] of [
-      ["fal", viaFal],
-      ["space", viaSpace],
-    ] as const) {
-      let esito: Awaited<ReturnType<typeof strada>>;
-      try {
-        esito = await strada(token, size);
-      } catch (errore) {
-        // Un fornitore che rifiuta (401, crediti, coda) è un DATO, non un
-        // inciampo: si registra e si continua — l'altra strada deve pur
-        // rispondere alla domanda della voce.
-        const dettaglio =
-          errore instanceof Error ? errore.message.slice(0, 120) : String(errore);
-        esito = { errore: dettaglio };
-      }
-      if ("errore" in esito) {
-        risultati.push(
-          `${preset.id} (${size.width}×${size.height}) · ${nome}: NON DISPONIBILE — ${esito.errore}`,
-        );
-        continue;
-      }
-      const misurata = await misura(esito.bytes);
-      if (!misurata) {
-        falliti++;
-        risultati.push(
-          `${preset.id} · ${nome}: ${esito.bytes.length} byte NON MISURABILI — rosso`,
-        );
-        continue;
-      }
-      const verdetto = confrontaProporzioni(size, misurata);
-      if (!verdetto.ok) falliti++;
-      risultati.push(
-        `${preset.id} (${size.width}×${size.height}) · ${nome}: nata ` +
-          `${misurata.width}×${misurata.height} — ` +
-          (verdetto.ok ? "rapporto GIUSTO" : "rapporto SBAGLIATO") +
-          ` (scarto ${verdetto.scarto.toFixed(3)})`,
-      );
+    const etichetta = `${preset.id} (${size.width}×${size.height})`;
+
+    // La stessa domanda che fa la rotta, prima di toccare la rete.
+    const parametri = SPACE.misuraIn(size);
+    if (!parametri) {
+      falliti++;
+      risultati.push(`${etichetta}: MISURA NON ESPRIMIBILE — rosso`);
+      continue;
     }
+
+    // ⚠️ LA FUNZIONE DEL PRODOTTO, col `fetch` vero. Nessuna riga di rete
+    // scritta qui dentro: se domani il contratto dello Space cambia, questa
+    // prova si rompe insieme al prodotto invece di continuare a dire verde.
+    const esito = await generaConSpace(
+      {
+        prompt: PROMPT,
+        token,
+        width: parametri.width,
+        height: parametri.height,
+      },
+      { fetch },
+    ).catch((errore: unknown) => ({
+      stato: "non-arrivata" as const,
+      motivo: "invio-rifiutato" as const,
+      dettaglio: errore instanceof Error ? errore.message.slice(0, 120) : "ignoto",
+    }));
+
+    if (esito.stato !== "arrivata") {
+      falliti++;
+      risultati.push(
+        `${etichetta}: NON ARRIVATA — ${spiegaGuastoSpace(esito.motivo, esito.dettaglio)}`,
+      );
+      continue;
+    }
+
+    const misurata = await misura(esito.dati);
+    if (!misurata) {
+      falliti++;
+      risultati.push(`${etichetta}: ${esito.dati.length} byte NON MISURABILI — rosso`);
+      continue;
+    }
+
+    // ⚠️ Due verdetti, non uno: la FORMA e la TAGLIA. Un'immagine 1024×768 per
+    // una richiesta 1184×896 ha il rapporto giusto e un terzo di pixel in meno,
+    // ed è il buco che ha riaperto la voce 106 la seconda volta.
+    const verdetto = confrontaProporzioni(size, misurata);
+    const esatta = misurata.width === size.width && misurata.height === size.height;
+    if (!verdetto.ok || !esatta) falliti++;
+    risultati.push(
+      `${etichetta}: nata ${misurata.width}×${misurata.height} — ` +
+        (esatta
+          ? "MISURA ESATTA"
+          : verdetto.ok
+            ? `forma giusta ma TAGLIA SBAGLIATA (scarto ${verdetto.scarto.toFixed(3)})`
+            : `RAPPORTO SBAGLIATO (scarto ${verdetto.scarto.toFixed(3)})`),
+    );
   }
-  console.log("═══ PROVA VIVA 106 — cinque preset, due strade ═══");
+
+  console.log("═══ PROVA VIVA 106 — Space ufficiale, la strada del prodotto ═══");
   for (const r of risultati) console.log(`  ${r}`);
   console.log(
     falliti === 0
-      ? "═══ NESSUN RAPPORTO SBAGLIATO ═══"
-      : `═══ ${falliti} RAPPORTI SBAGLIATI ═══`,
+      ? `═══ ${risultati.length}/${risultati.length} MISURE ESATTE ═══`
+      : `═══ ${falliti} PRESET NON A POSTO ═══`,
   );
   process.exit(falliti === 0 ? 0 : 1);
 };

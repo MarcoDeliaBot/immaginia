@@ -3463,11 +3463,36 @@ const motivoValido = (p) => {
   );
 };
 const ilMotivo = proprieta(fRotte, "motivoDelFallimento");
-// 17/8, voce 106: le strade sono girate — lo Space è il PRINCIPALE e il
-// router HF il ripiego. La garanzia geometrica resta: lo Space si invoca
-// una volta sola, dentro il callback del principale.
-const laCallback = proprieta(fRotte, "principale");
-const alloSpace = chiamateA(fRotte, "fluxViaSpace");
+const laCallback = proprieta(fRotte, "ripiego");
+// ⚠️ 17/8: LE DUE STRADE SI SONO SCAMBIATE DI POSTO, e questa sonda descriveva
+// quella vecchia. Fino al 16/8 il primario era fal-ai (a consumo) e lo Space era
+// il ripiego, quindi si pretendeva `fluxViaSpace` DENTRO la callback del
+// ripiego. Adesso lo Space e' il primario e il ripiego non genera piu' niente —
+// perche' l'unico secondo fornitore disponibile sarebbe a consumo, e un guasto
+// della strada gratuita non deve poter aprire una spesa che nessuno ha chiesto.
+// La sonda segue lo spostamento e ci AGGIUNGE la clausola nuova: dentro il
+// ripiego non ci deve essere nessuna generazione.
+const ilPrimario = proprieta(fRotte, "principale");
+const alloSpace = chiamateA(fRotte, "generaConSpace");
+// ⚠️ «IL RIPIEGO NON GENERA» SI VERIFICA SULLA FORMA, NON SU UN ELENCO DI NOMI.
+// La prima versione di questa sonda guardava se dentro `ripiego` ci fosse una
+// chiamata a `generaConSpace`, e diceva «il ripiego non genera niente»:
+// affermazione piu' larga della misura. Sarebbe rimasta VERDE con un
+// `client.textToImage({provider: FAL.id})` li' dentro, cioe' proprio con la
+// spesa che si vuole vietare — e nessun elenco di nomi vietati chiude il buco,
+// perche' il nome successivo non e' ancora stato inventato.
+// Qui si pretende invece che il corpo sia ESATTAMENTE `() => Promise.resolve(null)`:
+// una forma chiusa, dentro cui non c'e' posto per nessuna chiamata, di nessun
+// fornitore, ne' oggi ne' domani.
+const ripiegoNonGenera = (p) => {
+  if (!p || !ts.isArrowFunction(p.initializer)) return false;
+  if (p.initializer.parameters.length !== 0) return false;
+  const corpo = p.initializer.body;
+  if (!ts.isCallExpression(corpo) || nomeChiamato(corpo) !== "resolve") return false;
+  if (!ts.isPropertyAccessExpression(corpo.expression)) return false;
+  if (corpo.expression.expression.getText() !== "Promise") return false;
+  return corpo.arguments.length === 1 && corpo.arguments[0].getText() === "null";
+};
 check(
   Boolean(ottieni && consegnaFn && ilVaglio && ilMotivo && laCallback) &&
     // Il ripiego si invoca UNA volta in tutto il file — in qualunque forma, non
@@ -3485,10 +3510,15 @@ check(
     !rami(consegnaFn).some(ts.isTryStatement) &&
     // Il motivo si CALCOLA dalla traccia del submit, ed e' solo quello.
     motivoValido(ilMotivo) &&
-    // Lo Space si invoca una volta sola, dentro la callback del principale
-    // (dal 17/8; prima stava nel ripiego — vedi la voce 106 chiusa).
+    // Lo Space si invoca una volta sola, e dentro la callback del PRIMARIO.
+    Boolean(ilPrimario) &&
     alloSpace.length === 1 &&
-    dentro(alloSpace[0], laCallback),
+    dentro(alloSpace[0], ilPrimario) &&
+    // E il ripiego non genera NIENTE, per FORMA: `() => Promise.resolve(null)`
+    // e nient'altro. Dal 17/8 non esiste nessuna seconda strada, perche' l'unica
+    // disponibile sarebbe a consumo — e un guasto della strada gratuita non deve
+    // poter aprire una spesa che nessuno ha chiesto.
+    ripiegoNonGenera(laCallback),
   "ottenuti i byte, nessun errore puo' far partire una seconda generazione",
 );
 // IL LIMITE A RAFFICA RESTA: risponde a «quanto in fretta», la quota a «quanto
