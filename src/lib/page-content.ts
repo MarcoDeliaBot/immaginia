@@ -19,6 +19,12 @@
 // valori predefiniti. Il lato server sta in `lib/server/page-content-store.ts`.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import {
+  ripulisciSezioniHome,
+  sezioniHomeVuote,
+  type SezioniHome,
+} from "@/lib/home-sezioni";
+
 /**
  * Le pagine modificabili. Elenco chiuso: non si scrive su pagine arbitrarie.
  *
@@ -120,6 +126,23 @@ export interface PageContent {
   theme?: PageTheme;
   /** Chiave = `data-od-id` della sezione nella landing. */
   sections?: Record<string, SectionOverride>;
+  /**
+   * Le sezioni storiche della homepage in forma strutturata (voce 44, 13/8):
+   * testi per lingua, pulsanti, immagini, ordine e visibilità.
+   *
+   * ⚠️ **Non sostituisce `sections` qui sopra: la supera.** `sections` sa
+   * riscrivere titolo e primo paragrafo di cinque sezioni, per tutte le lingue
+   * insieme; questo sa riscrivere quarantacinque campi, lingua per lingua, e
+   * sa anche spostarle e nasconderle. Le due convivono perché un contenuto
+   * salvato prima del 13/8 deve continuare a comportarsi esattamente come
+   * prima finché qualcuno non lo migra dal pannello.
+   *
+   * ⚠️ **Solo sulla home**, e per la stessa ragione del tema qui sopra: le
+   * altre pagine modificabili non hanno le sette sezioni storiche descritte in
+   * `home-sezioni.ts`, quindi salvarci dentro questo modello vorrebbe dire
+   * scrivere nel database un valore che nessuno leggerà mai.
+   */
+  home?: SezioniHome;
 }
 
 /**
@@ -302,10 +325,17 @@ export const sanitizePageContent = (
   // sopravvive solo dove qualcuno lo applica: così non finisce nel
   // database un valore che nessuno leggerà mai.
   const tema = !page || paginaUsaTema(page) ? sanitizeTheme(value.theme) : undefined;
+  // Stessa regola del tema, e stesso motivo: solo la home ha le sezioni
+  // storiche descritte, quindi altrove questo modello non ha dove applicarsi.
+  // Un modello vuoto non si conserva: `undefined` vuol dire «la home è quella
+  // di sempre», ed è ciò che deve restare scritto finché nessuno tocca niente.
+  const home =
+    !page || page === "home" ? ripulisciSezioniHome(value.home) : undefined;
   return {
     blocks: blocks.slice(0, MAX_BLOCKS).map(sanitizeBlock),
     ...(tema ? { theme: tema } : {}),
     sections: sanitizeSections(value.sections, page),
+    home: !home || sezioniHomeVuote(home) ? undefined : home,
   };
 };
 
@@ -343,7 +373,14 @@ export const NIENTE_DA_SALVARE =
  * spedire drizzle-orm al browser per una riga di logica.
  */
 export const cSonoContenuti = (contenuto: PageContent): boolean =>
-  contenuto.blocks.some(bloccoVisibile) || !!contenuto.sections;
+  contenuto.blocks.some(bloccoVisibile) ||
+  !!contenuto.sections ||
+  // ⚠️ Senza questo terzo caso la voce 44 sarebbe **spenta in silenzio**: una
+  // home fatta di sole riscritture strutturate — nessun blocco nuovo, nessuna
+  // `sections` vecchia — verrebbe rifiutata dal salvataggio e scartata dalla
+  // rilettura, cioè esattamente la stessa famiglia di difetto che questa
+  // funzione è nata per chiudere.
+  !!contenuto.home;
 
 /** Rilegge il JSON salvato in colonna, tollerando qualunque schifezza. */
 export const parsePageContent = (

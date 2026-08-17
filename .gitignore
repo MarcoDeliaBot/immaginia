@@ -68,6 +68,11 @@ public/models/Xenova/whisper-tiny/onnx/
 # Terza (8/8, voce 82): il peso della Dashboard si misura confrontando build
 # successive, quindi ne servono di proprie che nessun altro sovrascriva.
 .next-peso
+# Quarta (13/8, voce 44): dal 12/8 ogni sessione ha il suo albero di lavoro, ma
+# la cartella di build resta un nome dentro il progetto — e il 13/8 sulla stessa
+# macchina lavoravano quattro sessioni insieme. Una cartella per voce e' l'unico
+# modo perche' due build non si cancellino a vicenda.
+.next-44
 
 # ── LE CORSE DEL BANCO «RENDER 3D» (voce 110) ────────────────────────────────
 # ⚠️ Metà cartella entra nel repository e metà no, ed è una scelta.

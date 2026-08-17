@@ -111,6 +111,7 @@ export const MIGRATED_TABLES = [
   "planner_calendar_source",
   "planner_calendar_snapshot",
   "planner_calendar_sync",
+  "page_content.stato",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -836,6 +837,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v57();
   await v58();
   await v59();
+  await v60();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2418,5 +2420,44 @@ const v59 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "feed_scorsa_scadenza_idx"
       ON "feed_scorsa" ("scadeIl")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v60 — BOZZA E PUBBLICATO SULLE PAGINE DEL SITO (13/8, voce 44)
+//
+// ⚠️ **Era `v59`, ed è diventata `v60` il 17/8**: mentre questo lavoro stava
+// fuori da un commit, su `main` è arrivata un'altra `v59` (la scorsa del feed,
+// voce 38). Due funzioni con lo stesso nome nello stesso file non compilano, e
+// il numero qui è solo l'ordine in cui le migrazioni girano: rinumerare la più
+// giovane non cambia niente per il database, che le esegue tutte comunque.
+//
+// Fino a oggi ogni salvataggio dell'editor pagine era **immediatamente
+// pubblico**: si premeva «Pubblica» e la homepage cambiava per tutti, senza
+// modo di preparare una versione e guardarla prima. Da qui in poi una riga
+// nasce `bozza` oppure `pubblicata`, e la pagina pubblica legge solo le
+// seconde.
+//
+// ⚠️ `DEFAULT 'pubblicata'` E' LA META' DEL LAVORO, ed e' la parte che rende
+// la migrazione invisibile: tutte le righe che esistono gia' erano pubbliche —
+// perche' non c'era altro modo di essere — e con questo valore restano
+// esattamente quello che erano. Nessun contenuto sparisce dalla home nel
+// momento in cui la migrazione gira.
+//
+// La storia resta in **sola aggiunta**: nessun UPDATE, nessuna cancellazione.
+// Il ripristino di una versione vecchia scrive una riga nuova, quindi anche un
+// ripristino sbagliato si annulla ripristinando quella di prima.
+// ─────────────────────────────────────────────────────────────────────────────
+const v60 = async () => {
+  await db.execute(sql`
+    ALTER TABLE "page_content"
+      ADD COLUMN IF NOT EXISTS "stato" text NOT NULL DEFAULT 'pubblicata'
+  `);
+  // L'indice serve alla lettura che sta sulla home: «l'ultima pubblicata di
+  // questa pagina». Senza, quella query legge tutta la storia per scartarne
+  // quasi tutta — e la fa a ogni visita.
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "page_content_pubblicate_idx"
+      ON "page_content" ("page", "stato", "createdAt")
   `);
 };

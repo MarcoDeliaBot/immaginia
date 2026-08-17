@@ -313,8 +313,13 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export function applicaEditorialeCompleto(html: string, locale: LandingLocale): string {
   if (locale === "it_it") return html;
   const c = COPY[locale];
-  const benefits = `<section class="benefits container" data-od-id="benefits">${c.value.map(([h, p]) => `<div class="benefit"><div><h4>${esc(h)}</h4><p>${esc(p)}</p></div></div>`).join("")}</section>`;
-  const feature = `<section class="sec container" id="gratis" data-od-id="gratis"><div class="sec-head"><span class="eyebrow">${esc(c.eyebrow)}</span><h2>${esc(c.title)}</h2><p class="lead">${esc(c.lead)}</p></div><div class="free-grid">${c.tools.map(([h, p]) => `<article class="card free-card"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("")}</div></section>`;
+  // ⚠️ Gli attributi `data-od-slot` sono i punti che il pannello Admin sa
+  // riscrivere (voce 44, 13/8). Queste due sezioni vengono ricostruite qui per
+  // tutte le lingue tranne l'italiano, quindi i segnaposti di `_landing.html`
+  // non arrivano mai al browser: toglierli da qui spegne la modifica di
+  // vantaggi e funzioni gratuite in 36 lingue su 37, in silenzio.
+  const benefits = `<section class="benefits container" data-od-id="benefits">${c.value.map(([h, p], i) => `<div class="benefit"><div><h4 data-od-slot="benefits.${i + 1}.title">${esc(h)}</h4><p data-od-slot="benefits.${i + 1}.body">${esc(p)}</p></div></div>`).join("")}</section>`;
+  const feature = `<section class="sec container" id="gratis" data-od-id="gratis"><div class="sec-head"><span class="eyebrow" data-od-slot="gratis.eyebrow">${esc(c.eyebrow)}</span><h2 data-od-slot="gratis.title">${esc(c.title)}</h2><p class="lead" data-od-slot="gratis.lead">${esc(c.lead)}</p></div><div class="free-grid">${c.tools.map(([h, p], i) => `<article class="card free-card"><h3 data-od-slot="gratis.${i + 1}.title">${esc(h)}</h3><p data-od-slot="gratis.${i + 1}.body">${esc(p)}</p></article>`).join("")}</div></section>`;
   html = html.replace(/<section class="benefits container"[\s\S]*?<section class="sec container" id="template"/, `${benefits}${feature}<section class="sec container" id="template"`);
   html = html.replace(/<footer class="pagefoot"[\s\S]*?<\/footer>/, `<footer class="pagefoot" data-od-id="footer"><div class="container foot-grid"><div><span class="wordmark wordmark--light">Immaginia</span><p>${esc(c.footer)}</p></div><div><h4>${esc(c.product)}</h4><a href="/demo">Editor</a><a href="/gallery">Community</a><a href="/prezzi">Pro</a></div><div><h4>${esc(c.company)}</h4><a href="/blog">Blog</a><a href="/roadmap">Roadmap</a><a href="mailto:info@immaginia.com">Contact</a></div><div><h4>${esc(c.legal)}</h4><a href="/privacy">Privacy</a><a href="/termini">Terms</a></div></div><div class="container"><p class="foot-legal">${esc(RIGA_SOCIETA_EN)}</p></div></footer>`);
   return html;

@@ -41,18 +41,13 @@ import {
 import { logActivity } from "@/lib/activity";
 import { describeRateLimitStore } from "@/lib/rate-limit-store";
 import { getAbuseQueue, recordAbuseReview } from "@/lib/server/abuse-queue";
+import { isEditablePage } from "@/lib/page-content";
+import { quadroPerLingua } from "@/lib/server/home-valori";
 import {
-  getPageContentHistory,
-  getPublishedPageContent,
-  savePageContent,
-} from "@/lib/server/page-content-store";
-import {
-  EDITABLE_PAGES,
-  SEZIONI_PER_PAGINA,
-  isEditablePage,
-  paginaUsaTema,
-  sanitizePageContent,
-} from "@/lib/page-content";
+  quadroPagina,
+  ripristinaPagina,
+  salvaPagina,
+} from "@/lib/server/admin-pagine";
 import {
   MIGRATED_TABLES,
   runAdminMigrations,
@@ -974,62 +969,66 @@ const app = new Hono<{ Variables: AdminVariables }>()
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const page = c.req.param("page");
     if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
-    const [content, history] = await Promise.all([
-      getPublishedPageContent(page),
-      getPageContentHistory(page),
-    ]);
-    return c.json({
-      ok: true,
-      page,
-      label: EDITABLE_PAGES[page].label,
-      path: EDITABLE_PAGES[page].path,
-      pages: Object.entries(EDITABLE_PAGES).map(([key, value]) => ({
-        key,
-        ...value,
-      })),
-      // Le sezioni riscrivibili sono quelle di QUESTA pagina. Il pannello
-      // non deve offrire campi che il server poi scarta: prima mostrava le
-      // cinque della home su ogni pagina, e su /prezzi quattro riscritture
-      // su cinque si salvavano per poi non applicarsi da nessuna parte.
-      sezioni: SEZIONI_PER_PAGINA[page] ?? [],
-      // Se questa pagina il tema non lo applica, il pannello non deve
-      // nemmeno mostrarne i comandi: un colore che si cambia e non si vede
-      // è una promessa falsa, e il server lo scarta comunque.
-      tema: paginaUsaTema(page),
-      // `null` = la pagina usa i suoi testi predefiniti: il pannello lo dice.
-      content,
-      history: history.map((version) => ({
-        id: version.id,
-        createdAt: version.createdAt,
-        blocks: version.content.blocks.length,
-      })),
-    });
+    return c.json(await quadroPagina(page));
+  })
+  // ── I TESTI ATTUALI DI UNA LINGUA (voce 44) ──
+  // Il pannello li chiede quando si sceglie una lingua, e li usa per riempire
+  // i campi. Si leggono rendendo la pagina vera: vedi `home-valori.ts` per il
+  // perché non esiste un elenco di testi copiati da qualche parte.
+  .get("/pages/:page/lingua/:lingua", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const page = c.req.param("page");
+    if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
+    if (page !== "home") {
+      // Modelli e Galleria non hanno (ancora) sezioni storiche descritte: è la
+      // voce 90, non questa. Meglio dirlo che restituire un quadro vuoto che
+      // sembrerebbe «questa lingua non ha niente».
+      return c.json({ ok: false, error: "solo la homepage, per ora" }, 400);
+    }
+    return c.json({ ok: true, ...quadroPerLingua(c.req.param("lingua")) });
   })
   .post(
     "/pages/:page",
-    zValidator("json", z.object({ content: z.unknown() })),
+    zValidator(
+      "json",
+      z.object({
+        content: z.unknown(),
+        // Assente = pubblica, che e' il comportamento di prima del 13/8: le
+        // chiamate gia' scritte continuano a fare quello che facevano.
+        stato: z.enum(["bozza", "pubblicata"]).optional(),
+      }),
+    ),
     async (c) => {
-      if (!(await allowSuper(c))) {
-        return c.json({ error: "Unauthorized" }, 401);
-      }
+      if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
       const page = c.req.param("page");
       if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
-      const authorId = authUserId(await authOf(c)) ?? null;
-      const result = await savePageContent({
+      const { content, stato } = c.req.valid("json");
+      const esito = await salvaPagina(
         page,
-        content: c.req.valid("json").content,
-        authorId,
-      });
-      if (!result.ok) return c.json({ ok: false, error: result.error }, 503);
-      await logActivity(authorId ?? "admin", "page_content_publish", page);
-      // Restituisce il contenuto ripulito: il pannello vede subito che cosa è
-      // stato davvero salvato, invece di credere di aver salvato altro.
-      return c.json({
-        ok: true,
-        // Ripulito **per questa pagina**: la risposta mostra ciò che è stato
-        // davvero conservato, riscritture scartate comprese.
-        content: sanitizePageContent(c.req.valid("json").content, page),
-      });
+        content,
+        stato ?? "pubblicata",
+        authUserId(await authOf(c)) ?? null,
+      );
+      return c.json(esito.corpo, esito.stato);
+    },
+  )
+  // ── RIPRISTINO DI UNA VERSIONE (voce 44) ──
+  // Non cancella e non riscrive: **pubblica una copia** di una versione
+  // vecchia. Quindi anche un ripristino sbagliato si annulla ripristinando la
+  // versione di prima, che e' ancora li'.
+  .post(
+    "/pages/:page/ripristina",
+    zValidator("json", z.object({ versionId: z.string().min(1).max(80) })),
+    async (c) => {
+      if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+      const page = c.req.param("page");
+      if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
+      const esito = await ripristinaPagina(
+        page,
+        c.req.valid("json").versionId,
+        authUserId(await authOf(c)) ?? null,
+      );
+      return c.json(esito.corpo, esito.stato);
     },
   );
 

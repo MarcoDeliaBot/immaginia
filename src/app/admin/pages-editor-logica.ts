@@ -24,11 +24,27 @@ import {
   type PageTheme,
   type SectionOverride,
 } from "@/lib/page-content";
+import type { SezioneStorica, SezioniHome } from "@/lib/home-sezioni";
+import type { AssetHome } from "@/lib/server/home-asset";
 
 export interface PageOption {
   key: string;
   label: string;
   path: string;
+}
+
+/** Una lingua fra le 37 home di marketing, come la nomina il pannello. */
+export interface LinguaHome {
+  codice: string;
+  etichetta: string;
+}
+
+/** Una riga della storia, con lo stato in cui è nata (voce 44). */
+export interface VersioneHome {
+  id: string;
+  createdAt: string;
+  blocks: number;
+  stato: "bozza" | "pubblicata";
 }
 
 export interface PagePayload {
@@ -49,7 +65,22 @@ export interface PagePayload {
   sezioni: { id: string; label: string }[];
   /** `true` solo dove il tema viene davvero applicato dalla pagina. */
   tema: boolean;
-  history: { id: string; createdAt: string; blocks: number }[];
+  /**
+   * La bozza in lavorazione (voce 44). Uguale a `content` se non ce n'è una: il
+   * pannello riparte da ciò che è pubblicato invece che da un foglio bianco.
+   */
+  bozza: PageContent | null;
+  /**
+   * ⚠️ **Non si deduce confrontando `bozza` e `content`**: due contenuti
+   * possono essere uguali e provenire da due righe diverse. Lo dice la storia,
+   * che è l'unica a sapere qual è l'ultima riga e com'è nata.
+   */
+  bozzaViva: boolean;
+  /** Il registro delle sezioni storiche: vuoto sulle pagine che non le hanno. */
+  sezioniHome: SezioneStorica[];
+  lingue: LinguaHome[];
+  immagini: AssetHome[];
+  history: VersioneHome[];
 }
 
 /**
@@ -85,6 +116,11 @@ export const normalizzaRisposta = (body: unknown, key: string): PagePayload => {
     // Prudente: senza risposta chiara si assume che il tema NON valga. Meglio
     // un comando in meno che un comando che non fa niente.
     tema: raw.tema === true,
+    bozza: raw.bozza ?? null,
+    bozzaViva: raw.bozzaViva === true,
+    sezioniHome: Array.isArray(raw.sezioniHome) ? raw.sezioniHome : [],
+    lingue: Array.isArray(raw.lingue) ? raw.lingue : [],
+    immagini: Array.isArray(raw.immagini) ? raw.immagini : [],
     history: Array.isArray(raw.history) ? raw.history : [],
   };
 };
@@ -107,22 +143,30 @@ export const temaVisibile = (
  * Il tema viaggia **solo** dove vale: il server lo scarterebbe comunque, e
  * mandarlo lo stesso vorrebbe dire che pannello e server raccontano due cose
  * diverse su che cosa è stato salvato.
+ *
+ * ⚠️ **Il corpo porta SEMPRE tutti i pezzi** — blocchi, tema, riscritture
+ * vecchie e sezioni storiche — anche quando se ne è toccato uno solo. Il
+ * salvataggio scrive una riga nuova **per intero**: mandarne metà vorrebbe dire
+ * cancellare l'altra metà senza averlo chiesto.
  */
 export const payloadDaPubblicare = ({
   blocks,
   sections,
   theme,
   tema,
+  home,
 }: {
   blocks: PageBlock[];
   sections: Record<string, SectionOverride>;
   theme: PageTheme;
   tema: boolean;
+  home?: SezioniHome | null;
 }): { content: Record<string, unknown> } => ({
   content: {
     blocks,
     sections,
     ...(tema ? { theme } : {}),
+    ...(home ? { home } : {}),
   },
 });
 
@@ -140,16 +184,18 @@ export const siPuoPubblicare = ({
   sections,
   theme,
   tema,
+  home,
 }: {
   page: EditablePage;
   blocks: PageBlock[];
   sections: Record<string, SectionOverride>;
   theme: PageTheme;
   tema: boolean;
+  home?: SezioniHome | null;
 }): boolean =>
   cSonoContenuti(
     sanitizePageContent(
-      payloadDaPubblicare({ blocks, sections, theme, tema }).content,
+      payloadDaPubblicare({ blocks, sections, theme, tema, home }).content,
       page,
     ),
   );

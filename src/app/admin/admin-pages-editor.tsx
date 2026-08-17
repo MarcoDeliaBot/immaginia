@@ -37,6 +37,7 @@ import {
   temaVisibile,
   type PagePayload,
 } from "./pages-editor-logica";
+import { AdminHomeSezioni } from "./admin-home-sezioni";
 import {
   DEFAULT_THEME,
   type EditablePage,
@@ -45,6 +46,8 @@ import {
   type PageTheme,
   type SectionOverride,
 } from "@/lib/page-content";
+import type { SezioneStorica, SezioniHome } from "@/lib/home-sezioni";
+import type { AssetHome } from "@/lib/server/home-asset";
 
 const emptyBlock = (index: number): PageBlock => ({
   id: `blocco-${index + 1}`,
@@ -99,9 +102,19 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
         }
         const body = normalizzaRisposta(await response.json(), key);
         setData(body);
-        setBlocks(body.content?.blocks ?? []);
-        setTheme(body.content?.theme ?? DEFAULT_THEME);
-        setSections(body.content?.sections ?? {});
+        // ⚠️ Si riparte dalla BOZZA, non da ciò che è pubblicato — e la bozza,
+        // quando non ce n'è una, **è** ciò che è pubblicato.
+        //
+        // Il motivo è che una riga di `page_content` contiene tutto insieme:
+        // blocchi, tema, riscritture e sezioni storiche. Se questi tre
+        // ripartissero dal pubblicato mentre le sezioni storiche ripartono
+        // dalla bozza, premere «Pubblica» scriverebbe una riga fatta di due
+        // metà di momenti diversi — e la bozza in lavorazione andrebbe persa
+        // senza che nessuno l'abbia chiesto.
+        const partenza = body.bozza ?? body.content;
+        setBlocks(partenza?.blocks ?? []);
+        setTheme(partenza?.theme ?? DEFAULT_THEME);
+        setSections(partenza?.sections ?? {});
         setDirty(false);
       } catch {
         setData(null);
@@ -116,10 +129,23 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
     void load(page);
   }, [load, page]);
 
+  /**
+   * Le sezioni storiche in lavorazione: quelle della bozza se c'è, altrimenti
+   * quelle pubblicate. Si legge dal payload e non da uno stato locale perché è
+   * il pannello delle sezioni (`AdminHomeSezioni`) a possederle, e ricopiarle
+   * qui vorrebbe dire tenere due verità che divergono al primo salvataggio.
+   */
+  const homeCorrente = data?.bozza?.home ?? data?.content?.home;
+
   // La regola di «si puo' pubblicare?» e' quella del server, non una sua
   // imitazione: `siPuoPubblicare` ripulisce con le stesse funzioni e per la
   // stessa pagina. Cosi' il pulsante non resta spento su un contenuto
   // valido, ne' acceso su uno che verrebbe rifiutato.
+  //
+  // ⚠️ `home` entra nel conto: senza, una homepage fatta di SOLE riscritture
+  // strutturate — nessun blocco nuovo — avrebbe il pulsante spento pur avendo
+  // qualcosa da salvare. È lo stesso difetto che la voce 90 ha tolto ai
+  // blocchi, e che la voce 44 ricreerebbe sulle sezioni.
   const qualcosaDaSalvare =
     !!data &&
     siPuoPubblicare({
@@ -128,6 +154,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
       sections,
       theme,
       tema: temaVisibile(data),
+      home: homeCorrente,
     });
 
   const update = (index: number, patch: Partial<PageBlock>) => {
@@ -150,6 +177,25 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
     setDirty(true);
   };
 
+  // ⚠️ Il corpo porta SEMPRE tutti e quattro i pezzi — blocchi, tema,
+  // riscritture vecchie e sezioni storiche — anche quando se ne è toccato uno
+  // solo. Il salvataggio scrive una riga nuova per intero: mandarne metà
+  // vorrebbe dire cancellare l'altra metà senza averlo chiesto.
+  //
+  // Passa da `payloadDaPubblicare` — la stessa funzione che decide se il
+  // pulsante si accende — perché è lei a sapere che il tema viaggia solo dove
+  // vale: due strade diverse per costruire lo stesso corpo divergono al primo
+  // campo aggiunto, e il pannello direbbe di aver salvato una cosa e ne
+  // salverebbe un'altra.
+  const corpoCompleto = (home: SezioniHome | null | undefined) =>
+    payloadDaPubblicare({
+      blocks,
+      sections,
+      theme,
+      tema: temaVisibile(data),
+      home: home ?? homeCorrente,
+    }).content;
+
   const publish = async () => {
     setSaving(true);
     setMessage(null);
@@ -157,14 +203,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
       const response = await fetch(`/api/admin/pages/${page}`, {
         method: "POST",
         headers: adminHeaders(adminKey, true),
-        body: JSON.stringify(
-          payloadDaPubblicare({
-            blocks,
-            sections,
-            theme,
-            tema: temaVisibile(data),
-          }),
-        ),
+        body: JSON.stringify({ content: corpoCompleto(undefined) }),
       });
       const body = await response.json().catch(() => ({ ok: false }));
       if (body?.ok) {
@@ -188,6 +227,69 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
       setMessage({ ok: false, text: "Errore di rete: riprova." });
     } finally {
       setSaving(false);
+    }
+  };
+
+  /** Salva o pubblica le sole sezioni storiche, senza toccare il resto. */
+  const salvaHome = async (
+    home: SezioniHome,
+    stato: "bozza" | "pubblicata",
+  ): Promise<boolean> => {
+    setMessage(null);
+    try {
+      const response = await fetch(`/api/admin/pages/${page}`, {
+        method: "POST",
+        headers: adminHeaders(adminKey, true),
+        body: JSON.stringify({ content: corpoCompleto(home), stato }),
+      });
+      const body = await response.json().catch(() => ({ ok: false }));
+      if (!body?.ok) {
+        setMessage({
+          ok: false,
+          text:
+            response.status === 401
+              ? "Serve un account superuser per salvare."
+              : body?.error ?? "Non è stato possibile salvare.",
+        });
+        return false;
+      }
+      setMessage({
+        ok: true,
+        text:
+          stato === "bozza"
+            ? "Bozza salvata. I visitatori non la vedono: guardala con «Anteprima»."
+            : "Pubblicato. La homepage è aggiornata.",
+      });
+      void load(page);
+      return true;
+    } catch {
+      setMessage({ ok: false, text: "Errore di rete: riprova." });
+      return false;
+    }
+  };
+
+  const ripristinaVersione = async (versionId: string): Promise<boolean> => {
+    setMessage(null);
+    try {
+      const response = await fetch(`/api/admin/pages/${page}/ripristina`, {
+        method: "POST",
+        headers: adminHeaders(adminKey, true),
+        body: JSON.stringify({ versionId }),
+      });
+      const body = await response.json().catch(() => ({ ok: false }));
+      if (!body?.ok) {
+        setMessage({
+          ok: false,
+          text: body?.error ?? "Non è stato possibile ripristinare.",
+        });
+        return false;
+      }
+      setMessage({ ok: true, text: "Versione ripristinata e pubblicata." });
+      void load(page);
+      return true;
+    } catch {
+      setMessage({ ok: false, text: "Errore di rete: riprova." });
+      return false;
     }
   };
 
@@ -269,6 +371,24 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
               >
                 {message.text}
               </p>
+            )}
+
+            {/* ── Le sezioni storiche, in forma strutturata (voce 44, 13/8) ──
+                Solo sulla homepage: Modelli e Galleria non hanno un registro
+                di sezioni, ed è la voce 90 — non questa. */}
+            {page === "home" && data.sezioniHome.length > 0 && (
+              <AdminHomeSezioni
+                adminKey={adminKey}
+                sezioni={data.sezioniHome}
+                lingue={data.lingue}
+                immagini={data.immagini}
+                versioni={data.history}
+                modello={data.bozza?.home ?? data.content?.home ?? null}
+                bozzaViva={data.bozzaViva}
+                riscrittureVecchie={sections}
+                onSalva={salvaHome}
+                onRipristina={ripristinaVersione}
+              />
             )}
 
             {/* ── Sezioni già esistenti (26/7) ──
@@ -546,6 +666,12 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 type="button"
                 data-testid="pages-publish"
                 onClick={() => void publish()}
+                // ⚠️ NON è `!blocks.length`. Quella condizione spegneva la
+                // riscrittura delle sezioni: chi voleva solo cambiare un titolo
+                // doveva prima **aggiungere una sezione che non gli serviva**
+                // per poter premere questo pulsante. `qualcosaDaSalvare` usa la
+                // regola del server, quindi basta che ci sia qualcosa da
+                // salvare — blocco, riscrittura o sezione storica.
                 disabled={saving || !qualcosaDaSalvare}
                 className="inline-flex h-12 items-center gap-2 rounded-xl bg-adm-accento px-5 text-[16px] font-semibold text-adm-su-accento disabled:opacity-50"
               >

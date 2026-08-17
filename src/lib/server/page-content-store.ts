@@ -22,7 +22,10 @@ import { db } from "@/db/drizzle";
 import { cachedPublicRead } from "@/lib/server/cached-read";
 import { creaStorePagine } from "@/lib/server/page-content-core";
 
-export type { PageContentVersion } from "@/lib/server/page-content-core";
+export type {
+  PageContentVersion,
+  StatoVersione,
+} from "@/lib/server/page-content-core";
 
 /** L'etichetta che invalida ogni lettura pubblica di contenuto di pagina. */
 export const TAG_CONTENUTO_PAGINE = "contenuto-pagine";
@@ -42,8 +45,32 @@ export const getPublishedPageContent = cachedPublicRead(
   { tags: [TAG_CONTENUTO_PAGINE] },
 );
 
+/**
+ * La bozza corrente: quello che il pannello sta preparando e che **nessun
+ * visitatore vede**. Se non c'è una bozza più recente dell'ultima
+ * pubblicazione, torna il pubblicato — così l'anteprima mostra sempre qualcosa
+ * di sensato invece di una pagina che non corrisponde a niente.
+ *
+ * ⚠️ **Non è in cache, ed è voluto.** La legge solo il pannello, che deve
+ * vedere quello che ha appena scritto: una lettura in cache mostrerebbe la
+ * versione di prima proprio a chi sta lavorando.
+ */
+export const getDraftPageContent = store.leggiBozza;
+
 /** Le ultime versioni di una pagina. */
 export const getPageContentHistory = store.cronologia;
 
+/** Una versione precisa, per ripristinarla. */
+export const getPageContentVersion = store.leggiVersione;
+
 /** Salva una nuova versione e fa comparire il contenuto sul sito. */
 export const savePageContent = store.salva;
+
+/**
+ * Ripristina una versione precedente **pubblicandone una copia**.
+ *
+ * Non si cancella niente e non si riscrive niente: la storia è in sola
+ * aggiunta, quindi anche un ripristino sbagliato si annulla ripristinando la
+ * versione di prima. Costa qualche kilobyte e vale un ripensamento.
+ */
+export const restorePageContent = store.ripristina;

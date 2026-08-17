@@ -1127,12 +1127,19 @@ export const localizeLandingHtml = (
     .replace("Vedi tutti i modelli", copy.allTemplates)
     .replace(
       /<section class="sec container" id="prezzi"[\s\S]*?<\/section>/,
+      // ⚠️ Gli attributi `data-od-slot` NON sono decorazione e non si tolgono:
+      // sono i punti che il pannello Admin sa riscrivere (voce 44, 13/8).
+      // Questa sezione viene ricostruita qui a ogni resa, quindi i segnaposti
+      // scritti in `_landing.html` non arrivano mai al browser: se spariscono
+      // da questa stringa, l'invito alla beta smette di essere modificabile in
+      // TUTTE le lingue, e nessun errore lo dice. Li verifica
+      // `tests/home-sezioni-html.test.ts`, lingua per lingua.
       `<section class="sec container" id="prezzi" data-od-id="prezzi">
         <div class="close-cta">
-          <span class="eyebrow" style="color:#fff">${copy.betaEyebrow}</span>
-          <h2 style="margin-top:18px">${copy.betaTitle}</h2>
-          <p class="lead">${copy.betaLead}</p>
-          <a href="/sign-up" class="btn btn-magia btn-lg">${copy.betaCta}</a>
+          <span class="eyebrow" style="color:#fff" data-od-slot="prezzi.eyebrow">${copy.betaEyebrow}</span>
+          <h2 style="margin-top:18px" data-od-slot="prezzi.title">${copy.betaTitle}</h2>
+          <p class="lead" data-od-slot="prezzi.lead">${copy.betaLead}</p>
+          <a href="/sign-up" class="btn btn-magia btn-lg" data-od-slot="prezzi.cta">${copy.betaCta}</a>
         </div>
       </section>`,
     )
