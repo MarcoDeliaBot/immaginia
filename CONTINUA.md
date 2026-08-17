@@ -161,6 +161,12 @@ deploy Vercel. Verificato sul vivo: la roadmap pubblica dice «Aggiornata
 17 agosto 2026». Con la pubblicazione, la **160 è CHIUSA** — e la **165
 (sorpasso audio) si può aprire**, com'era il patto.
 
+**18/8, l'alba — la seconda porta.** Marco: «non potevi metterlo anche da
+Importa?». Giusto: la foto stava in due porte e il video in una. Aggiunta
+la voce «Video» al menu Importa (stesso tetto di 64 MB, stesso spazio,
+stesso inserimento), prova a fuoco estesa a 12/12 col trucco del
+filechooser — l'input nasce al volo e non sta nel DOM.
+
 ## 17 agosto 2026 (terzo blocco) — ZCode: la pubblicazione riparata, e il video arriva sulla tela (159)
 
 **Due cose in un blocco solo, perché la seconda nasce dalla prima.**

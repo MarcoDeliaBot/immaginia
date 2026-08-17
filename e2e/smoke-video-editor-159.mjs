@@ -280,6 +280,24 @@ try {
     foglioRiaperto !== foglioVuoto,
     "e alla riapertura il fotogramma dipinge ancora il foglio, non un riquadro vuoto",
   );
+
+  // ── 8 · LA SECONDA PORTA: il menu «Importa» (18/8, richiesta di Marco) ───
+  // L'input nasce al volo e non sta nel DOM: si prende col filechooser di
+  // Playwright, che aggancia il dialogo nativo del browser vero.
+  await page.click('[data-testid="navbar-import"]');
+  await page.waitForSelector('[data-testid="navbar-import-video"]', { timeout: 10000 });
+  const [scegliFile] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    page.click('[data-testid="navbar-import-video"]'),
+  ]);
+  await scegliFile.setFiles({ name: "secondo.mp4", mimeType: "video/mp4", buffer: CLIP });
+  await page.waitForFunction(
+    () =>
+      (window.__ed?.canvas?.getObjects() ?? []).filter((o) => o.type === "video").length >= 2,
+    undefined,
+    { timeout: 20000 },
+  );
+  check(true, "e anche dal menu «Importa» un video entra sulla tela: due porte, una intenzione");
 } catch (errore) {
   console.error("💥", errore);
   ko.push(String(errore));

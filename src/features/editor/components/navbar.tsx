@@ -14,6 +14,7 @@ import {
   FileJson,
   FilePlus2,
   Image as ImageIcon,
+  Video,
   FileText,
   Globe,
   Home,
@@ -65,7 +66,7 @@ const NewDesignDialog = dynamic(
   { ssr: false },
 );
 import dynamic from "next/dynamic";
-import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
+import { MAX_UPLOAD_MB, MAX_VIDEO_MB } from "@/lib/upload-limits";
 import { FeedbackDialog } from "@/components/feedback-dialog";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -411,6 +412,63 @@ export const Navbar = ({
   };
 
 
+  // ── IL VIDEO ANCHE DA «IMPORTA» (18/8, richiesta di Marco) ──────────────
+  // La foto stava qui e nel pannello Immagini: due porte per la stessa
+  // intenzione. Il video merita le stesse due — chi cerca «importa» cerca
+  // importa, qualunque cosa abbia in mano. Tetto SUO (64 MB), stesso
+  // spazio, e l'inserimento passa da `addVideo`: l'anteprima muta parte
+  // da sola, come dalla barra Immagini.
+  const openVideoPicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "video/mp4,video/webm";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
+        toast.error(
+          t("images.videoTooBig", {
+            mb: String(Math.round(file.size / 1024 / 1024)),
+            max: String(MAX_VIDEO_MB),
+          }),
+        );
+        return;
+      }
+      // Le due fasi della foto, con gli stessi confini: il caricamento può
+      // dire «caricamento», l'inserimento può dire «inserimento», e un
+      // guasto dell'uno non parla per l'altro.
+      const idAvviso = toast.loading(t("images.upload"));
+      const indirizzo = await (async (): Promise<string | null> => {
+        try {
+          const corpo = new FormData();
+          corpo.append("file", file);
+          const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
+          const esito = await risposta.json().catch(() => null);
+          if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
+          return String(esito.url);
+        } catch (errore) {
+          console.error("upload video", errore);
+          return null;
+        }
+      })();
+      if (!indirizzo) {
+        toast.dismiss(idAvviso);
+        toast.error(t("images.uploadFailed"));
+        return;
+      }
+      await annunciaDopoInserimento({
+        inserisci: () => editor?.addVideo(indirizzo),
+        riuscito: () => toast.dismiss(idAvviso),
+        fallito: () => {
+          toast.dismiss(idAvviso);
+          // Il file e' a posto: a mancare e' il piazzamento sulla tela.
+          toast.error(t("images.videoFailed"));
+        },
+      });
+    };
+    input.click();
+  };
+
   const openPdfPicker = () => {
     const input = document.createElement("input");
     input.type = "file";
@@ -697,6 +755,15 @@ export const Navbar = ({
               title={t("images.upload")}
               description={t("images.uploadLimit", { max: String(MAX_UPLOAD_MB) })}
               onClick={() => openImagePicker()}
+            />
+            <MenuRow
+              testId="navbar-import-video"
+              icon={Video}
+              bg="bg-amber-100"
+              fg="text-amber-600"
+              title={t("layers.type.video")}
+              description={t("images.videoLimit", { max: String(MAX_VIDEO_MB) })}
+              onClick={() => openVideoPicker()}
             />
             <MenuRow
               icon={PenTool}
