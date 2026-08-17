@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import { fetchPlannerCountries, fetchPlannerHolidays } from "./planner-calendar-api";
-import { normalizePlannerDurationMonths, suggestedPlannerWeekStart, type PlannerCountryOption } from "./planner-calendar";
+import { fetchPlannerCountries, fetchPlannerHolidays, fetchPlannerSubdivisions } from "./planner-calendar-api";
+import { normalizePlannerDurationMonths, suggestedPlannerWeekStart, type PlannerCountryOption, type PlannerSubdivisionOption } from "./planner-calendar";
 import { PlannerCalendarSourcesPanel } from "./planner-calendar-sources-panel";
 import type { PlannerEntitlements } from "./planner-entitlements";
 import { buildPlannerPageMap, normalizePlannerSpec, type PlannerCustomHolidayV1, type PlannerSpec } from "./planner-spec";
@@ -33,6 +33,9 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
   const it = value.locale.toLowerCase().startsWith("it");
   const [countries, setCountries] = useState<PlannerCountryOption[]>([]);
   const [loadingCountries, setLoadingCountries] = useState(false);
+  // VOCE 123: le suddivisioni del paese scelto, per le feste regionali
+  const [subdivisions, setSubdivisions] = useState<PlannerSubdivisionOption[]>([]);
+  const [loadingSubdivisions, setLoadingSubdivisions] = useState(false);
   const [loadingHolidays, setLoadingHolidays] = useState(false);
   const [customName, setCustomName] = useState("");
   const [customDate, setCustomDate] = useState(`${value.startMonth}-01`);
@@ -68,6 +71,20 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
     ).finally(() => setLoadingCountries(false));
     return () => controller.abort();
   }, [value.locale]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    if (!countryCode) {
+      setSubdivisions([]);
+      return () => controller.abort();
+    }
+    setLoadingSubdivisions(true);
+    void fetchPlannerSubdivisions({ countryCode, locale: plannerLocale, signal: controller.signal }).then(
+      (result) => setSubdivisions(result.data),
+      () => setSubdivisions([]),
+    ).finally(() => setLoadingSubdivisions(false));
+    return () => controller.abort();
+  }, [countryCode, plannerLocale]);
 
   useEffect(() => {
     const nextQueryKey = currentHolidayQueryKey;
@@ -207,17 +224,30 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
           <Label htmlFor="planner-subdivision">{it ? "Regione / provincia" : "Region / subdivision"}</Label>
           <select
             id="planner-subdivision"
+            data-testid="planner-subdivision"
             value={value.subdivisionCode ?? ""}
-            disabled
+            disabled={!countryCode || loadingSubdivisions || subdivisions.length === 0}
             aria-describedby="planner-subdivision-help"
-            className="h-11 w-full rounded-xl border bg-muted px-3 text-sm text-muted-foreground"
+            onChange={(event) => update("subdivisionCode", event.target.value || undefined)}
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm disabled:text-muted-foreground"
           >
-            <option value="">{it ? "Non ancora disponibile nel selettore" : "Not yet available in the selector"}</option>
+            <option value="">
+              {!countryCode
+                ? it ? "Prima scegli il paese" : "Choose a country first"
+                : loadingSubdivisions
+                  ? it ? "Caricamento…" : "Loading…"
+                  : subdivisions.length === 0
+                    ? it ? "Nessuna suddivisione per questo paese" : "No subdivisions for this country"
+                    : it ? "Tutto il paese (solo nazionali)" : "Whole country (national only)"}
+            </option>
+            {subdivisions.map((subdivision) => (
+              <option key={subdivision.code} value={subdivision.code}>{subdivision.name}</option>
+            ))}
           </select>
           <p id="planner-subdivision-help" className="text-xs leading-relaxed text-muted-foreground">
             {it
-              ? "Le festività nazionali funzionano già. Le suddivisioni regionali non vengono promesse finché il provider non offre un elenco affidabile per il paese scelto."
-              : "National holidays already work. Regional subdivisions are not promised until the provider exposes a reliable list for the selected country."}
+              ? "Con una regione scelta entrano anche le sue feste regionali; senza, solo le nazionali."
+              : "With a region chosen its regional holidays come in too; without it, national only."}
           </p>
         </div>
         <fieldset className="space-y-2">

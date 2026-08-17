@@ -9,6 +9,48 @@ export interface PlannerCountryOption {
   name: string;
 }
 
+export interface PlannerSubdivisionOption {
+  code: string;
+  name: string;
+}
+
+interface OpenSubdivisionRecord {
+  code?: unknown;
+  shortName?: unknown;
+  name?: unknown;
+}
+
+/**
+ * L'elenco delle suddivisioni di un paese, dall'endpoint Subdivisions del
+ * provider. Il nome arriva nella lingua chiesta quando c'è, e altrimenti dal
+ * nome corto del provider: un elenco senza nomi leggibili non è un elenco.
+ * VOCE 123, 17/8: prima il selettore era spento con «non ancora disponibile».
+ */
+export function parseOpenHolidaysSubdivisions(
+  value: unknown,
+  locale: string,
+): PlannerSubdivisionOption[] {
+  if (!Array.isArray(value)) return [];
+  const language = locale.toLowerCase().slice(0, 2);
+  const result: PlannerSubdivisionOption[] = [];
+  const seen = new Set<string>();
+  for (const raw of value.slice(0, 200)) {
+    if (!raw || typeof raw !== "object") continue;
+    const item = raw as OpenSubdivisionRecord;
+    const code = typeof item.code === "string" ? item.code.toUpperCase() : "";
+    if (!/^[A-Z]{2}-[A-Z0-9-]{1,20}$/.test(code) || seen.has(code)) continue;
+    seen.add(code);
+    const names = translations(item.name);
+    const name =
+      names.find((entry) => entry.language === language)?.text
+      ?? names.find((entry) => entry.language === "en")?.text
+      ?? (typeof item.shortName === "string" && item.shortName.trim() ? item.shortName.trim().slice(0, 120) : "");
+    if (!name) continue;
+    result.push({ code, name });
+  }
+  return result.sort((a, b) => a.name.localeCompare(b.name, locale) || a.code.localeCompare(b.code));
+}
+
 interface OpenHolidayTranslation {
   language?: unknown;
   text?: unknown;

@@ -1,4 +1,8 @@
-import { plannerCalendarRange, type PlannerCountryOption } from "./planner-calendar";
+import {
+  plannerCalendarRange,
+  type PlannerCountryOption,
+  type PlannerSubdivisionOption,
+} from "./planner-calendar";
 import type { PlannerHolidayV1 } from "./planner-spec";
 
 const json = async <T>(response: Response): Promise<T> => {
@@ -30,4 +34,17 @@ export async function fetchPlannerHolidays(input: {
   if (input.subdivisionCode) query.set("subdivision", input.subdivisionCode);
   const response = await fetch(`/api/planner-calendar/holidays?${query}`, { signal: input.signal });
   return json<{ data: PlannerHolidayV1[]; source: string; license: string }>(response);
+}
+
+export async function fetchPlannerSubdivisions(input: {
+  countryCode: string;
+  locale: string;
+  signal?: AbortSignal;
+}) {
+  const query = new URLSearchParams({
+    country: input.countryCode,
+    locale: input.locale,
+  });
+  const response = await fetch(`/api/planner-calendar/subdivisions?${query}`, { signal: input.signal });
+  return json<{ data: PlannerSubdivisionOption[]; source: string; license: string }>(response);
 }

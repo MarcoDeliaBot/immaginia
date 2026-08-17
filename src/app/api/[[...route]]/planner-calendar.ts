@@ -7,6 +7,7 @@ import {
   OPEN_HOLIDAYS_SOURCE,
   displayCountryName,
   parseOpenHolidays,
+  parseOpenHolidaysSubdivisions,
 } from "@/features/planner/planner-calendar";
 
 const calendar = new Hono();
@@ -34,6 +35,26 @@ calendar.get(
       if (typeof code !== "string" || !/^[A-Za-z]{2}$/.test(code)) return [];
       return [{ code: code.toUpperCase(), name: displayCountryName(code, requestedLocale) }];
     }).sort((a, b) => a.name.localeCompare(b.name, requestedLocale));
+    return c.json({ data, source: OPEN_HOLIDAYS_SOURCE, license: OPEN_HOLIDAYS_DATA_LICENSE });
+  },
+);
+
+calendar.get(
+  "/subdivisions",
+  zValidator("query", z.object({
+    country: z.string().regex(/^[A-Za-z]{2}$/),
+    locale,
+  }), invalid),
+  async (c) => {
+    const query = c.req.valid("query");
+    const upstream = new URL(`${API}/Subdivisions`);
+    upstream.searchParams.set("countryIsoCode", query.country.toUpperCase());
+    const response = await fetch(upstream, {
+      headers: { accept: "text/json" }, cache: "force-cache", signal: AbortSignal.timeout(8_000),
+    }).catch(() => null);
+    if (!response?.ok) return c.json({ error: response?.status === 400 ? "subdivisions-not-supported" : "holiday-provider-unavailable" }, response?.status === 400 ? 400 : 503);
+    const body = await response.json() as unknown;
+    const data = parseOpenHolidaysSubdivisions(body, query.locale);
     return c.json({ data, source: OPEN_HOLIDAYS_SOURCE, license: OPEN_HOLIDAYS_DATA_LICENSE });
   },
 );
