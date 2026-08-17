@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 
 import type { PlannerCustomStyle } from "./planner-style";
 import {
@@ -10,6 +10,16 @@ import {
   type PlannerCloudStyle,
   type PlannerStylePublication,
 } from "./planner-style-api";
+import type {
+  PlannerCommunityLicense,
+  PlannerCommunityReportReason,
+} from "./planner-community-terms";
+import {
+  plannerCommunityFavoriteSnapshot,
+  plannerCommunityHasMore,
+  plannerCommunityInitialState,
+  plannerCommunityReducer,
+} from "./planner-community-state";
 import {
   createPlannerStyle,
   deletePlannerStyle,
@@ -42,10 +52,22 @@ export const isPlannerStyleDraftDirty = (
 ) => !saved || JSON.stringify(editableStyle(draft)) !== JSON.stringify(editableStyle(saved));
 
 export type PlannerStyleSyncState = "local" | "loading" | "cloud" | "offline";
-export type PlannerStyleAction = "save" | "duplicate" | "publish" | "withdraw" | "delete" | "copy";
+export type PlannerStyleAction = "save" | "duplicate" | "publish" | "withdraw" | "delete" | "copy" | "report" | "favorite";
+
+/**
+ * Gli stati della Community sono QUATTRO perche «sto caricando», «non c e
+ * niente» e «non lo so» sono tre frasi diverse, e una sola casella vuota le
+ * confonderebbe tutte e tre.
+ */
+export type PlannerCommunityState = "idle" | "loading" | "more" | "ready" | "error";
+
+/** La misura di pagina della Community: la stessa che il server accetta. */
+export const PLANNER_COMMUNITY_PAGE = 24;
 
 export interface PlannerStyleActionResult {
   ok: boolean;
+  /** Vero quando la segnalazione era gia stata inviata dalla stessa persona. */
+  duplicate?: boolean;
   style?: PlannerCustomStyle;
   cloud?: PlannerCloudStyle;
   publication?: PlannerStylePublication;
@@ -56,12 +78,25 @@ export interface PlannerStyleActionResult {
 export function usePlannerStyles(enabled = true, localLimit = 24) {
   const [library, setLibrary] = useState<PlannerStyleLibraryV1>(emptyPlannerStyleLibrary);
   const [cloudStyles, setCloudStyles] = useState<PlannerCloudStyle[]>([]);
-  const [community, setCommunity] = useState<PlannerStylePublication[]>([]);
+  // ⚠️ Uno stato solo, e puro: «c'e' dell'altro» lo decide il cursore del
+  // server, e il preferito ottimistico deve saper tornare indietro per intero.
+  // Vedi `planner-community-state.ts`.
+  const [communityUi, dispatchCommunity] = useReducer(
+    plannerCommunityReducer,
+    plannerCommunityInitialState,
+  );
   const [syncState, setSyncState] = useState<PlannerStyleSyncState>("local");
   const [error, setError] = useState<PlannerStyleLibraryErrorCode | PlannerStyleApiError["code"] | null>(null);
   const [pendingAction, setPendingAction] = useState<PlannerStyleAction | null>(null);
   const libraryRef = useRef(library);
   const cloudRef = useRef(cloudStyles);
+  const communityQueryRef = useRef("");
+  const communityCursorRef = useRef<string | null>(null);
+  const communityBusyRef = useRef(false);
+  /** Ogni richiesta ha un numero: quella superata non scrive piu niente. */
+  const communityRunRef = useRef(0);
+  const communityUiRef = useRef(communityUi);
+  useEffect(() => { communityUiRef.current = communityUi; }, [communityUi]);
 
   useEffect(() => { libraryRef.current = library; }, [library]);
   useEffect(() => { cloudRef.current = cloudStyles; }, [cloudStyles]);
@@ -92,14 +127,61 @@ export function usePlannerStyles(enabled = true, localLimit = 24) {
     }
   }, []);
 
-  const reloadCommunity = useCallback(async (signal?: AbortSignal) => {
+  const fetchCommunity = useCallback(async (
+    query: string,
+    cursor: string | null,
+    signal?: AbortSignal,
+  ) => {
+    // ⚠️ Due clic su «Mostra altri» prima che la prima risposta arrivi
+    // aggiungerebbero due volte le stesse schede. Il primo blocco vale solo
+    // per l aggiunta: una ricerca nuova deve poter sostituire quella in corso.
+    if (cursor && communityBusyRef.current) return;
+    const corsa = (communityRunRef.current += 1);
+    communityBusyRef.current = true;
+    dispatchCommunity(cursor ? { type: "more-start" } : { type: "search-start", query });
     try {
-      const result = await plannerStyleApi.listCommunity(1, 24, "", signal);
-      if (!signal?.aborted) setCommunity(result.data);
-    } catch {
-      if (!signal?.aborted) setCommunity([]);
+      const result = await plannerStyleApi.listCommunity({ query, cursor, signal });
+      if (signal?.aborted || corsa !== communityRunRef.current) return;
+      communityQueryRef.current = query;
+      communityCursorRef.current = result.nextCursor;
+      dispatchCommunity({
+        type: "page",
+        append: Boolean(cursor),
+        query,
+        items: result.data,
+        cursor: result.nextCursor,
+        skipped: result.skipped,
+      });
+    } catch (caught) {
+      if (signal?.aborted || corsa !== communityRunRef.current) return;
+      // ⚠️ L elenco precedente NON si svuota: «non lo so» e «non c e niente»
+      // sono due frasi diverse, e una galleria svuotata da un errore di rete
+      // racconterebbe la seconda senza averla mai misurata.
+      dispatchCommunity({
+        type: "failed",
+        error: caught instanceof PlannerStyleApiError ? caught.code : "network",
+      });
+    } finally {
+      if (corsa === communityRunRef.current) communityBusyRef.current = false;
     }
   }, []);
+
+  const reloadCommunity = useCallback(
+    (signal?: AbortSignal) => fetchCommunity(communityQueryRef.current, null, signal),
+    [fetchCommunity],
+  );
+
+  /** Una ricerca nuova riparte sempre dall inizio: il cursore vecchio non vale. */
+  const searchCommunity = useCallback(
+    (query: string) => fetchCommunity(query.trim().slice(0, 80), null),
+    [fetchCommunity],
+  );
+
+  const loadMoreCommunity = useCallback(() => {
+    const cursore = communityCursorRef.current;
+    if (!cursore) return Promise.resolve();
+    return fetchCommunity(communityQueryRef.current, cursore);
+  }, [fetchCommunity]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -284,12 +366,21 @@ export function usePlannerStyles(enabled = true, localLimit = 24) {
     return local.ok ? { ok: true } : { ok: false, error: local.error };
   }), [removeLocal, run]);
 
-  const publish = useCallback((style: PlannerCustomStyle) => run("publish", async () => {
+  const publish = useCallback((
+    style: PlannerCustomStyle,
+    dettagli: { description?: string | null; license?: PlannerCommunityLicense } = {},
+  ) => run("publish", async () => {
     if (!hasAccount()) return { ok: false, error: "unauthorized" };
     let saved: PlannerCloudStyle | undefined;
     try {
       saved = await persistCloudDraft(style);
-      const publication = await plannerStyleApi.publish(saved.id, saved.revision, saved.style.name);
+      const publication = await plannerStyleApi.publish(
+        saved.id,
+        saved.revision,
+        saved.style.name,
+        dettagli.description ?? null,
+        dettagli.license,
+      );
       const published = { ...saved, published: publication };
       replaceCloudStyle(published);
       await reloadCommunity();
@@ -341,6 +432,45 @@ export function usePlannerStyles(enabled = true, localLimit = 24) {
       : { ok: false, error: local.error };
   }), [duplicateLocal, replaceCloudStyle, run]);
 
+  /**
+   * ⚠️ Ottimistico con ritorno indietro COMPLETO. Il cuore si accende subito —
+   * un ritardo su un gesto piccolo si sente — ma se la scrittura fallisce si
+   * rimettono valore E conteggio: rimettere solo il primo lascerebbe sulla
+   * scheda un numero che nessun server ha mai detto.
+   */
+  const favoriteCommunity = useCallback((publicationId: string, favorite: boolean) =>
+    run("favorite", async () => {
+      if (!hasAccount()) return { ok: false, error: "unauthorized" as const };
+      const istantanea = plannerCommunityFavoriteSnapshot(communityUiRef.current, publicationId);
+      dispatchCommunity({ type: "favorite", publicationId, favorited: favorite });
+      try {
+        const esito = await plannerStyleApi.favoriteCommunity(publicationId, favorite);
+        dispatchCommunity({ type: "favorite-confirmed", publicationId, ...esito });
+        return { ok: true };
+      } catch (caught) {
+        if (istantanea) dispatchCommunity({ type: "favorite-rollback", snapshot: istantanea });
+        const code = caught instanceof PlannerStyleApiError ? caught.code : "network";
+        setError(code);
+        return { ok: false, error: code };
+      }
+    }), [run]);
+
+  const reportCommunity = useCallback((
+    publicationId: string,
+    reason: PlannerCommunityReportReason,
+    details?: string,
+  ) => run("report", async () => {
+    if (!hasAccount()) return { ok: false, error: "unauthorized" as const };
+    try {
+      const esito = await plannerStyleApi.reportCommunity(publicationId, reason, details);
+      return { ok: true, duplicate: esito.duplicate };
+    } catch (caught) {
+      const code = caught instanceof PlannerStyleApiError ? caught.code : "network";
+      setError(code);
+      return { ok: false, error: code };
+    }
+  }), [run]);
+
   // Alias compatibili con l'API precedente: i nuovi componenti usano le azioni asincrone.
   const create = useCallback((draft: PlannerCustomStyle) => createLocal(draft).style, [createLocal]);
   const update = useCallback((draft: PlannerCustomStyle) => updateLocal(draft).style, [updateLocal]);
@@ -348,7 +478,13 @@ export function usePlannerStyles(enabled = true, localLimit = 24) {
   return {
     library,
     cloudStyles,
-    community,
+    community: communityUi.items,
+    communityQuery: communityUi.query,
+    communityCursor: communityUi.cursor,
+    communityState: communityUi.status,
+    communityError: communityUi.error,
+    communitySkipped: communityUi.skipped,
+    communityHasMore: plannerCommunityHasMore(communityUi),
     syncState,
     error,
     pendingAction,
@@ -361,6 +497,10 @@ export function usePlannerStyles(enabled = true, localLimit = 24) {
     reload: reloadLocal,
     reloadCloud,
     reloadCommunity,
+    searchCommunity,
+    loadMoreCommunity,
+    reportCommunity,
+    favoriteCommunity,
     create,
     update,
   };

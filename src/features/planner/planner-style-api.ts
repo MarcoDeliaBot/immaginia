@@ -2,6 +2,11 @@ import {
   normalizePlannerCustomStyle,
   type PlannerCustomStyle,
 } from "./planner-style";
+import {
+  plannerCommunityLicense,
+  type PlannerCommunityLicense,
+  type PlannerCommunityReportReason,
+} from "./planner-community-terms";
 
 const ROOT = "/api/planner-styles";
 
@@ -17,20 +22,36 @@ export type PlannerStyleApiErrorCode =
   | "published-style"
   | "too-large"
   | "withdrawn"
+  | "invalid-cursor"
+  | "rate-limit"
   | "unavailable"
   | "network"
   | "invalid-response";
+
+/** L'autore come lo mostra una scheda: nome, handle e collegamento, o niente. */
+export interface PlannerPublicationAuthor {
+  id: string;
+  name: string | null;
+  handle: string | null;
+  profileHref: string | null;
+}
 
 export interface PlannerStylePublication {
   id: string;
   revision: number;
   sourceStyleId: string;
   authorId: string;
+  author: PlannerPublicationAuthor;
   title: string;
   description: string;
+  /** L'uso DICHIARATO dall'autore: una preferenza, non un contratto. */
+  license: PlannerCommunityLicense;
   style: PlannerCustomStyle;
   snapshotRevision: number;
   copyCount: number;
+  favoriteCount: number;
+  /** Solo di CHI GUARDA: senza sessione e' sempre falso. */
+  favorited: boolean;
   publishedAt: number;
 }
 
@@ -78,6 +99,26 @@ const timestamp = (value: unknown, fallback: number) => {
   return fallback;
 };
 
+/**
+ * ⚠️ Il collegamento al profilo NON si copia dalla risposta cosi com'e: si
+ * accetta solo se e esattamente quello che l'handle produce. Un
+ * `profileHref` assoluto arrivato da una risposta manomessa trasformerebbe
+ * l'attribuzione in un rimando fuori dal sito, dentro una scheda che il
+ * lettore legge come «di questa persona».
+ */
+const normalizeAuthor = (value: unknown, fallbackId: string): PlannerPublicationAuthor => {
+  const source = isRecord(value) ? value : {};
+  const handle = cleanString(source.handle) || null;
+  const href = cleanString(source.profileHref) || null;
+  const atteso = handle ? `/u/${encodeURIComponent(handle)}` : null;
+  return {
+    id: cleanString(source.id, fallbackId),
+    name: cleanString(source.name) || null,
+    handle,
+    profileHref: atteso && href === atteso ? atteso : null,
+  };
+};
+
 const normalizePublication = (value: unknown): PlannerStylePublication | undefined => {
   if (!isRecord(value)) return undefined;
   const id = cleanString(value.id);
@@ -89,11 +130,15 @@ const normalizePublication = (value: unknown): PlannerStylePublication | undefin
     revision: cleanInteger(value.revision, 1, 1),
     sourceStyleId,
     authorId: cleanString(value.authorId),
+    author: normalizeAuthor(value.author, cleanString(value.authorId)),
     title: cleanString(value.title, style.name),
     description: cleanString(value.description),
     style: { ...style, id: sourceStyleId },
+    license: plannerCommunityLicense(value.license),
     snapshotRevision: cleanInteger(value.snapshotRevision, style.revision, 1),
     copyCount: cleanInteger(value.copyCount, 0),
+    favoriteCount: cleanInteger(value.favoriteCount, 0),
+    favorited: value.favorited === true,
     publishedAt: timestamp(value.publishedAt, style.updatedAt),
   };
 };
@@ -130,7 +175,8 @@ const errorCode = (status: number, body: unknown): PlannerStyleApiErrorCode => {
   const reported = isRecord(body) ? cleanString(body.error).toLowerCase() : "";
   if (reported === "invalid-style" || reported === "invalid-name") return reported;
   if (reported === "revision-conflict" || reported === "limit-reached" || reported === "premium-required" || reported === "already-published" || reported === "published-style" || reported === "too-large") return reported;
-  if (reported === "not-found" || reported === "withdrawn") return reported;
+  if (reported === "not-found" || reported === "withdrawn" || reported === "invalid-cursor") return reported;
+  if (reported === "rate-limit" || status === 429) return "rate-limit";
   if (status === 400) return "invalid-style";
   if (status === 401 || status === 403) return "unauthorized";
   if (status === 404) return "not-found";
@@ -211,10 +257,16 @@ export const plannerStyleApi = {
     await request(`/${encodeURIComponent(id)}?expectedRevision=${encodeURIComponent(expectedRevision)}`, { method: "DELETE" });
   },
 
-  async publish(id: string, expectedRevision: number, title?: string, description?: string) {
+  async publish(
+    id: string,
+    expectedRevision: number,
+    title?: string,
+    description?: string | null,
+    license?: PlannerCommunityLicense,
+  ) {
     const body = await request(`/${encodeURIComponent(id)}/publish`, {
       method: "POST",
-      body: JSON.stringify({ expectedRevision, title, description }),
+      body: JSON.stringify({ expectedRevision, title, description, license }),
     });
     return requirePublication(body.data);
   },
@@ -223,19 +275,60 @@ export const plannerStyleApi = {
     await request(`/${encodeURIComponent(id)}/publish?expectedRevision=${encodeURIComponent(expectedPublicationRevision)}`, { method: "DELETE" });
   },
 
-  async listCommunity(page = 1, limit = 24, query = "", signal?: AbortSignal) {
-    const params = new URLSearchParams({ page: String(page), limit: String(limit) });
-    if (query.trim()) params.set("q", query.trim());
-    const body = await request(`/gallery?${params}`, { signal });
+  /**
+   * ⚠️ Si pagina con un CURSORE, non con un numero di pagina. Due temi
+   * pubblicati nello stesso istante non hanno un ordine definito sotto
+   * `OFFSET`: fra una pagina e l'altra si scambiano, e il lettore vede una
+   * scheda due volte e un'altra mai.
+   */
+  async listCommunity(options: {
+    query?: string;
+    limit?: number;
+    cursor?: string | null;
+    signal?: AbortSignal;
+  } = {}) {
+    const params = new URLSearchParams();
+    if (options.limit) params.set("limit", String(options.limit));
+    if (options.query?.trim()) params.set("q", options.query.trim());
+    if (options.cursor) params.set("cursor", options.cursor);
+    const coda = params.toString();
+    const body = await request(`/gallery${coda ? `?${coda}` : ""}`, { signal: options.signal });
     const data = Array.isArray(body.data)
       ? body.data.map(normalizePublication).filter((item): item is PlannerStylePublication => !!item)
       : [];
     return {
       data,
-      nextPage: typeof body.nextPage === "number" && Number.isSafeInteger(body.nextPage)
-        ? body.nextPage
-        : null,
+      nextCursor: typeof body.nextCursor === "string" && body.nextCursor ? body.nextCursor : null,
+      // Quante schede il server ha saltato perche' illeggibili: senza questo
+      // numero una pagina piu' corta sembra solo una galleria piu' piccola.
+      skipped: cleanInteger(body.skipped, 0),
     };
+  },
+
+  /** Idempotente sul server: premere due volte non conta due volte. */
+  async favoriteCommunity(publicationId: string, favorite: boolean) {
+    const body = await request(`/gallery/${encodeURIComponent(publicationId)}/favorite`, {
+      method: favorite ? "POST" : "DELETE",
+    });
+    return {
+      favorited: body.favorited === true,
+      favoriteCount: cleanInteger(body.favoriteCount, 0),
+    };
+  },
+
+  /** Segnalare due volte non e un errore: il server risponde `duplicate`. */
+  async reportCommunity(
+    publicationId: string,
+    reason: PlannerCommunityReportReason,
+    details?: string,
+  ) {
+    const body = await request(`/gallery/${encodeURIComponent(publicationId)}/report`, {
+      method: "POST",
+      body: JSON.stringify(
+        details?.trim() ? { reason, details: details.trim() } : { reason },
+      ),
+    });
+    return { duplicate: body.duplicate === true };
   },
 
   async copyCommunity(publicationId: string, name?: string) {

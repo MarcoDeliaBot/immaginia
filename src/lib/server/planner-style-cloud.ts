@@ -125,16 +125,6 @@ export const parsePlannerStyleCloudJson = (raw: string): PlannerCustomStyle | nu
   }
 };
 
-export const plannerGalleryPage = (input: unknown) => {
-  const page = Number(input);
-  return Number.isSafeInteger(page) && page > 0 ? Math.min(page, 10_000) : 1;
-};
-
-export const plannerGalleryLimit = (input: unknown) => {
-  const limit = Number(input);
-  return Number.isSafeInteger(limit) && limit > 0 ? Math.min(limit, 48) : 24;
-};
-
 export interface PlannerStyleOwnedRow {
   id: string;
   userId: string;

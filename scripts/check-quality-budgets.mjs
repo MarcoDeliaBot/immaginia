@@ -176,15 +176,97 @@ const lines = (relativePath) =>
       const r = barre(path.relative(path.dirname(f), senzaExt(g)));
       return r.startsWith(".") ? r : "./" + r;
     };
+    // ── GLI ARCHI CHE ESEGUONO DAVVERO ──────────────────────────────────
+    // ⚠️ `import type` NON e' un arco. TypeScript lo cancella: il modulo non
+    // viene eseguito, quindi nessun registratore parte. Contarlo qui
+    // renderebbe VERDE un consumatore che a runtime non ha nessuno che
+    // registri — cioe' chiavi grezze sullo schermo, esattamente il difetto che
+    // questo controllo esiste per prendere. In questo repo ci sono 382
+    // `import type`, quindi non e' un caso di scuola.
+    //
+    // Contano invece:
+    //  · `import … from "x"` con almeno un binding di VALORE;
+    //  · `import "x"` di solo effetto (non ha `from`: senza questa riga il
+    //    registratore montato cosi' era invisibile);
+    //  · `export … from "x"`, che riesporta e quindi esegue.
+    // NON conta `import("x")`: e' dinamico e non garantisce l'ordine.
+    //
+    // Le virgolette: oggi il prodotto e' interamente in `"` (3.589 import
+    // misurati, 0 in `'`), ma il riconoscimento accetta entrambe — un giorno
+    // che Prettier cambi stile, questo cancello non deve diventare cieco.
+    const soloTipi = (clausola) => {
+      const graffe = /\{([^}]*)\}/.exec(clausola);
+      if (!graffe) return false; // default o namespace: e' un valore
+      if (clausola.slice(0, graffe.index).replace(/,/g, "").trim()) return false;
+      const voci = graffe[1].split(",").map((v) => v.trim()).filter(Boolean);
+      return voci.length > 0 && voci.every((v) => /^type\s/.test(v));
+    };
+    const archiDiEsecuzione = (testo) => {
+      const fuori = new Set();
+      for (const m of testo.matchAll(
+        /(?:^|\n)\s*(?:import|export)\s+(?!type\s)([^;]*?)\s*from\s*["']([^"']+)["']/g,
+      )) {
+        if (!soloTipi(m[1])) fuori.add(m[2]);
+      }
+      for (const m of testo.matchAll(/(?:^|\n)\s*import\s*["']([^"']+)["']/g)) {
+        fuori.add(m[1]);
+      }
+      return fuori;
+    };
+    // ── CONTROPROVA DELLA REGOLA (15/8) ─────────────────────────────────
+    // Un riconoscitore che dicesse di si' a tutto renderebbe il cancello una
+    // decorazione. Le quattro righe qui sotto lo mettono alla prova sui casi
+    // che contano, e la terza e la quarta sono quelle che devono restare NO.
+    for (const [codice, atteso, nome] of [
+      ['import { x } from "./reg";', true, "import di valore"],
+      ["import { x } from './reg';", true, "import di valore, virgolette singole"],
+      ['import "./reg";', true, "import di solo effetto"],
+      ['export { x } from "./reg";', true, "riesportazione"],
+      ['import type { X } from "./reg";', false, "import di SOLO TIPO"],
+      ['import { type X } from "./reg";', false, "specificatori tutti di tipo"],
+      ['const p = import("./reg");', false, "import dinamico"],
+    ]) {
+      if (archiDiEsecuzione(codice).has("./reg") !== atteso) {
+        failures.push("archi di esecuzione: riconoscitore rotto");
+        report.push(`FAIL · archi di esecuzione: «${nome}» riconosciuto al contrario`);
+      }
+    }
+    // ── ⚠️ ANCHE IL GRAFO DEI GENITORI DEVE ESCLUDERE I TIPI (15/8) ──────
+    // `senzaTipi` toglie le istruzioni che COMINCIANO con `import type`, e
+    // misurato lo fa anche sulle multiriga. Ma non tocca `export type … from`
+    // ne' `import { type A } from`: quelle sopravvivono, e con la vecchia
+    // regex `from "…"` diventavano archi di parentela. Un arco di tipo non
+    // esegue niente, quindi non puo' portare copertura in nessuno dei due
+    // versi. Da qui si passa dallo stesso riconoscitore, piu' gli import
+    // dinamici — che per il verso dei GENITORI contano davvero: chi chiede un
+    // modulo ha gia' eseguito il proprio corpo, e con esso la registrazione.
+    const archiDiTrigger = (testo) =>
+      new Set([
+        ...archiDiEsecuzione(testo),
+        ...[...testo.matchAll(/import\(\s*["']([^"']+)["']/g)].map((m) => m[1]),
+      ]);
     const specificatori = new Map(
-      prodotto.map((f) => [
-        f,
-        new Set([
-          ...[...testi.get(f).matchAll(/from\s*"([^"]+)"/g)].map((m) => m[1]),
-          ...[...testi.get(f).matchAll(/import\(\s*"([^"]+)"/g)].map((m) => m[1]),
-        ]),
-      ]),
+      prodotto.map((f) => [f, archiDiTrigger(testi.get(f))]),
     );
+    // ── ⚠️ E ANCHE IL VERSO OPPOSTO (15/8, voce 125) ────────────────────
+    // Fin qui il punto fisso guardava solo i GENITORI: un file e' coperto se
+    // ogni file che lo importa e' coperto. Gli mancava la meta' piu' solida:
+    // **se un file importa staticamente il modulo che registra, la
+    // registrazione e' gia' avvenuta quando il suo corpo parte.** Non e'
+    // un'indulgenza, e' la regola di valutazione dei moduli ES: le dipendenze
+    // si eseguono prima del corpo di chi le importa. Renderizzare accade dopo.
+    //
+    // ⚠️ SOLO GLI IMPORT STATICI. Un `import("…")` risolve dopo, quindi non
+    // garantisce niente sull'ordine: per quello resta valido soltanto il
+    // ragionamento sui genitori, gia' scritto sopra.
+    //
+    // Senza questa meta' il cancello obbligava a scrivere la registrazione
+    // DENTRO ogni consumatore — cioe' a duplicarla — oppure a spargere il
+    // percorso del frammento in file che non c'entrano.
+    const staticiDi = new Map(
+      prodotto.map((f) => [f, archiDiEsecuzione(testi.get(f))]),
+    );
+    const importatiStatici = new Map(prodotto.map((f) => [f, []]));
     const importatori = new Map(prodotto.map((f) => [f, []]));
     for (const [f, s] of testi) {
       for (const g of prodotto) {
@@ -204,17 +286,130 @@ const lines = (relativePath) =>
         if (g === f) continue;
         const spec = specificatori.get(f);
         if (spec.has(alias(g)) || spec.has(relativo(f, g))) importatori.get(g).push(f);
+        const statici = staticiDi.get(f);
+        if (statici && (statici.has(alias(g)) || statici.has(relativo(f, g)))) {
+          importatiStatici.get(f).push(g);
+        }
       }
     }
-    const coperto = new Set(prodotto.filter((f) => registra(testi.get(f))));
-    for (let giro = 0; giro < 12; giro += 1) {
-      const prima = coperto.size;
-      for (const f of prodotto) {
-        const imp = importatori.get(f);
-        if (!coperto.has(f) && imp.length > 0 && imp.every((i) => coperto.has(i))) coperto.add(f);
+    /**
+     * Vero se da `partenza` si arriva a un registratore seguendo gli archi
+     * dati. E' la funzione di copertura VERA: la usa il cancello sui file del
+     * prodotto e la usa la controprova qui sotto su un grafo minuscolo, cosi'
+     * la proprieta' provata e quella applicata sono la stessa.
+     */
+    const raggiungeIn = (archi, registranoIn, partenza) => {
+      const visti = new Set();
+      const coda = [partenza];
+      while (coda.length) {
+        const corrente = coda.pop();
+        if (visti.has(corrente)) continue;
+        visti.add(corrente);
+        for (const figlio of archi.get(corrente) ?? []) {
+          if (registranoIn.has(figlio)) return true;
+          coda.push(figlio);
+        }
       }
-      if (coperto.size === prima) break;
+      return false;
+    };
+    // ── CONTROPROVA DI RAGGIUNGIBILITA' (15/8, voce 125) ─────────────────
+    // Non basta dire «la regex non ha visto quell'arco»: la proprieta' da
+    // provare e' che il CONSUMATORE non risulti coperto. Qui si costruisce un
+    // grafo di due nodi — un consumatore e un registratore — con lo stesso
+    // riconoscitore di archi e la stessa funzione di raggiungibilita' usati
+    // sul prodotto, e si pretende che un `import type` resti SCOPERTO mentre
+    // l'import di valore e quello di solo effetto coprano.
+    for (const [istruzione, atteso, nome] of [
+      ['import { reg } from "./registratore";', true, "import di valore"],
+      ["import { reg } from './registratore';", true, "valore, virgolette singole"],
+      ['import "./registratore";', true, "import di solo effetto"],
+      ['export { reg } from "./registratore";', true, "riesportazione"],
+      ['import type { Reg } from "./registratore";', false, "import di SOLO TIPO"],
+      ['import { type Reg } from "./registratore";', false, "specificatori tutti di tipo"],
+      ['const p = import("./registratore");', false, "import dinamico"],
+    ]) {
+      const consumatore = "/finto/consumatore.ts";
+      const registratore = "/finto/registratore.ts";
+      const archi = new Map([
+        [
+          consumatore,
+          archiDiEsecuzione(istruzione).has("./registratore") ? [registratore] : [],
+        ],
+        [registratore, []],
+      ]);
+      if (raggiungeIn(archi, new Set([registratore]), consumatore) !== atteso) {
+        failures.push("copertura: controprova di raggiungibilita' fallita");
+        report.push(
+          `FAIL · copertura: con «${nome}» il consumatore risulta ${atteso ? "scoperto" : "coperto"}`,
+        );
+      }
     }
+    const registrano = new Set(prodotto.filter((f) => registra(testi.get(f))));
+    const raggiungeRegistratore = (f) => raggiungeIn(importatiStatici, registrano, f);
+    // ⚠️ CONTROLLO POSITIVO DELLA REGOLA NUOVA. Se `raggiungeRegistratore`
+    // dicesse di si' a tutti, questo cancello diventerebbe una decorazione: un
+    // frammento che NESSUNO registra deve restare rosso. Si verifica su un file
+    // di prodotto scelto a caso che non nomina questo pezzo.
+    const estraneo = prodotto.find((f) => !registrano.has(f) && !raggiungeRegistratore(f));
+    if (!estraneo && registrano.size) {
+      failures.push(`pezzi di dizionario: ${modulo}, la regola copre TUTTO`);
+      report.push(
+        `FAIL · pezzi di dizionario: ${modulo} — «raggiunge un registratore» e' vera per ogni file: la sonda non discrimina piu'`,
+      );
+    }
+    /**
+     * La risalita: un file e' coperto se OGNI file che lo importa e' coperto.
+     * E' la funzione VERA, e la usa anche la controprova qui sotto.
+     */
+    const propagaDaiGenitori = (nodi, genitoriDi, iniziali) => {
+      const insieme = new Set(iniziali);
+      for (let giro = 0; giro < 12; giro += 1) {
+        const prima = insieme.size;
+        for (const f of nodi) {
+          const imp = genitoriDi.get(f) ?? [];
+          if (!insieme.has(f) && imp.length > 0 && imp.every((i) => insieme.has(i))) {
+            insieme.add(f);
+          }
+        }
+        if (insieme.size === prima) break;
+      }
+      return insieme;
+    };
+    // ── CONTROPROVA DEL PUNTO FISSO (15/8, voce 125) ─────────────────────
+    // Un genitore COPERTO che importa un figlio puo' coprirlo — ma solo se
+    // quell'arco esegue. Con un arco di solo tipo il figlio deve restare
+    // SCOPERTO: a runtime nessuno lo carica da li', e dichiararlo coperto
+    // significherebbe promettere una registrazione che non avviene.
+    for (const [istruzione, atteso, nome] of [
+      ['import { c } from "./figlio";', true, "import di valore"],
+      ["import { c } from './figlio';", true, "valore, virgolette singole"],
+      ['import "./figlio";', true, "import di solo effetto"],
+      ['const p = import("./figlio");', true, "import dinamico (il genitore ha gia' eseguito)"],
+      ['import type { C } from "./figlio";', false, "import type su una riga"],
+      ['import type {\n  C,\n  D,\n} from "./figlio";', false, "import type su piu' righe"],
+      ['export type { C } from "./figlio";', false, "export type"],
+      ['import { type C } from "./figlio";', false, "specificatori tutti di tipo"],
+    ]) {
+      const genitore = "/finto/genitore.ts";
+      const figlio = "/finto/figlio.ts";
+      const arco = archiDiTrigger(senzaTipi(istruzione)).has("./figlio");
+      const genitoriDi = new Map([
+        [figlio, arco ? [genitore] : []],
+        [genitore, []],
+      ]);
+      const coperti = propagaDaiGenitori([figlio, genitore], genitoriDi, [genitore]);
+      if (coperti.has(figlio) !== atteso) {
+        failures.push("copertura: controprova del punto fisso fallita");
+        report.push(
+          `FAIL · copertura: con «${nome}» il figlio risulta ${atteso ? "scoperto" : "coperto"}`,
+        );
+      }
+    }
+    const coperto = propagaDaiGenitori(
+      prodotto,
+      importatori,
+      prodotto.filter((f) => registrano.has(f) || raggiungeRegistratore(f)),
+    );
     const usaSenzaRegistrare = prodotto.filter(
       (f) => usaUnaChiave(testi.get(f)) && !coperto.has(f),
     );

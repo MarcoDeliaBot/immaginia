@@ -1277,6 +1277,13 @@
  "pages.page": [
   "fr"
  ],
+ "planner.community.copies": [
+  "fr"
+ ],
+ "planner.community.report.send": [
+  "da",
+  "no"
+ ],
  "props.distributeH.short": [
   "de",
   "es",
