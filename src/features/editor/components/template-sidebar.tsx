@@ -251,11 +251,9 @@ export const TemplateSidebar = ({
                   key={template.id}
                   className="relative w-full group hover:opacity-75 transition bg-muted rounded-sm overflow-hidden border disabled:cursor-wait"
                 >
-                  <Image
-                    fill
-                    src={template.thumbnailUrl || ""}
+                  <TemplateThumb
+                    url={template.thumbnailUrl}
                     alt={template.name || "Template"}
-                    className="object-cover"
                   />
                   {busyId === template.id && (
                     <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/30">
@@ -295,3 +293,31 @@ export const TemplateSidebar = ({
     </aside>
   );
 };
+
+
+/**
+ * VOCE 144-D — L'anteprima di un template che non arriva non deve rompere il
+ * pannello: dice «anteprima non disponibile» e il template resta cliccabile.
+ * Un'immagine rotta che nessuno vede è un template che nessuno apre.
+ */
+function TemplateThumb({ url, alt }: { url?: string; alt: string }) {
+  const [errore, setErrore] = useState(false);
+  if (!url || errore) {
+    return (
+      <div className="flex h-full items-center justify-center bg-muted/50">
+        <span className="text-center text-[11px] leading-tight text-muted-foreground px-2">
+          {errore ? "anteprima non disponibile" : "anteprima in preparazione"}
+        </span>
+      </div>
+    );
+  }
+  return (
+    <Image
+      fill
+      src={url}
+      alt={alt}
+      className="object-cover"
+      onError={() => setErrore(true)}
+    />
+  );
+}
