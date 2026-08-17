@@ -93,18 +93,15 @@ console.log("— B) UTENTE normale loggato: NON entra (form + messaggio) —");
   await page.close();
 }
 
-console.log("— C) ADMIN semplice: entra ma NON cambia i ruoli —");
+console.log("— C) ADMIN semplice: NON entra più, e lo capisce (voce 157) —");
 {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   await mockAdminApi(page, { meRole: "admin", sessionOk: true });
   await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector('[data-testid="admin-stats"]', { timeout: 20000 });
-  pass("admin semplice entra via sessione");
-  await page.click('[data-testid="stat-users"]');
-  await page.waitForSelector('[data-testid="users-table"]', { timeout: 8000 });
-  check(await page.locator('[data-testid="role-select-u2"]').count() === 0, "admin semplice: NIENTE select ruoli (solo lettura)");
-  const tableTxt = await page.textContent('[data-testid="users-table"]');
-  check(tableTxt.includes("user"), "il ruolo resta visibile come testo");
+  await page.waitForSelector('[data-testid="admin-solo-superuser"]', { timeout: 20_000 });
+  pass("admin semplice vede il messaggio, non i dati");
+  check((await page.locator('[data-testid="admin-stats"]').count()) === 0, "nessuna statistica per l'admin");
+  check((await page.locator('[data-testid="admin-key"]').count()) === 0, "nemmeno il modulo della chiave: non è la sua via d'ingresso");
   await page.close();
 }
 
