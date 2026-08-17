@@ -82,6 +82,30 @@ export interface StorePagine {
   }) => Promise<EsitoSalvataggio>;
 }
 
+/**
+ * L'errore che Postgres dà quando la colonna `stato` non esiste ancora.
+ *
+ * ⚠️ **Serve distinguerlo, e non è pedanteria.** Il ripiego «leggi l'ultima
+ * riga qualunque sia il suo stato» è sicuro per UNA sola ragione: prima della
+ * migrazione le bozze non possono esistere, perché `salva` si rifiuta di
+ * scriverne (vedi più sotto). Quella garanzia vale solo nello schema vecchio.
+ * Se invece la colonna c'è — quindi le bozze possono esistere — e la lettura
+ * filtrata fallisce per un motivo qualunque, un timeout o una connessione
+ * caduta, lo stesso ripiego consegnerebbe al pubblico **proprio la bozza**, che
+ * è l'ultima riga scritta.
+ *
+ * Perciò si ripiega solo sull'errore che dice «quella colonna non c'è»
+ * (SQLSTATE `42703`). Ogni altro guasto porta ai testi predefiniti, che sono
+ * sempre sicuri: è la regola non negoziabile di questo modulo — la pagina
+ * pubblica non deve mai dipendere da questa tabella per esistere.
+ */
+const colonnaStatoAssente = (errore: unknown): boolean => {
+  const e = errore as { code?: unknown; message?: unknown } | null;
+  if (e?.code === "42703") return true;
+  const messaggio = String(e?.message ?? "").toLowerCase();
+  return messaggio.includes("stato") && messaggio.includes("does not exist");
+};
+
 export const creaStorePagine = ({
   esegui,
   invalida,
@@ -121,7 +145,11 @@ export const creaStorePagine = ({
           LIMIT 1
         `);
         return parsePageContent(rowsOf(risultato)[0]?.content, page);
-      } catch {
+      } catch (errore) {
+        // ⚠️ Il ripiego vale SOLO per la colonna che non esiste ancora, non per
+        // un guasto qualsiasi: il perché sta su `colonnaStatoAssente`, e in una
+        // riga è che l'ultima riga di una tabella migrata può essere una bozza.
+        if (!colonnaStatoAssente(errore)) return null;
         try {
           return await ultimaRiga(page);
         } catch {
@@ -162,7 +190,13 @@ export const creaStorePagine = ({
         let risultato: unknown;
         try {
           risultato = await leggi(true);
-        } catch {
+        } catch (errore) {
+          // ⚠️ Stesso criterio della lettura pubblica: si ripiega SOLO se la
+          // colonna non esiste. Con la colonna presente, la seconda query
+          // scriverebbe `'pubblicata'` su ogni riga — e il pannello legge di qui
+          // se c'è una bozza aperta. Direbbe «nessuna bozza» mentre ce n'è una,
+          // e chi pubblica crederebbe di star pubblicando quella.
+          if (!colonnaStatoAssente(errore)) throw errore;
           risultato = await leggi(false);
         }
         return rowsOf(risultato).flatMap((riga) => {
@@ -222,12 +256,58 @@ export const creaStorePagine = ({
                   ${authorId}, ${stato})
         `);
         return fatto();
-      } catch {
-        // ⚠️ Secondo tentativo **senza** la colonna `stato`: se la migrazione
-        // non è ancora passata, una bozza non si può distinguere e viene salvata
-        // come pubblicata — che è il comportamento di prima del 13/8, non una
-        // perdita. Meglio questo che un pannello che dice «non migrata» a chi ha
-        // appena scritto venti righe.
+      } catch (errore) {
+        // ── ⛔ PRIMA SI CAPISCE PERCHÉ È FALLITO, POI SI DECIDE ──────────────
+        //
+        // Il ripiego qui sotto scrive una riga **senza** la colonna `stato`, e
+        // ha senso per una cosa sola: uno schema in cui quella colonna non
+        // esiste ancora. Su qualunque altro guasto è dannoso due volte.
+        //
+        //  · **Racconta una diagnosi falsa.** Un timeout verrebbe riferito come
+        //    «database non migrato», e chi legge va a premere il pulsante della
+        //    migrazione — già fatta — restando convinto di avere un problema di
+        //    schema mentre ha un problema di rete.
+        //  · **Può lasciare un doppione.** Un timeout non dice che la scrittura
+        //    non è avvenuta: dice che la risposta non è arrivata. Ogni
+        //    salvataggio INSERISCE una riga nuova invece di aggiornarne una, e
+        //    ritentare può quindi lasciare due versioni identiche nella storia
+        //    — la seconda per giunta priva di stato.
+        //
+        // Quindi: se non è la colonna assente, ci si ferma e basta.
+        if (!colonnaStatoAssente(errore)) {
+          // ⚠️ **Il messaggio del driver non esce da qui.** Contiene nomi di
+          // tabelle, di colonne, di host e pezzi di query: è materiale per i
+          // log, non per un pannello. All'utente serve sapere che non è stato
+          // salvato e che può riprovare — le due sole cose su cui può agire.
+          return {
+            ok: false,
+            error: "il database non ha risposto: non è stato salvato niente, riprova.",
+          };
+        }
+        // ── ⛔ DA QUI IN GIÙ LA COLONNA NON C'È. UNA BOZZA SI FERMA LO STESSO ─
+        //
+        // Per una pubblicazione il ripiego va benissimo: la riga nasce senza
+        // stato, la migrazione le darà `DEFAULT 'pubblicata'`, ed è esattamente
+        // ciò che l'utente ha chiesto.
+        //
+        // Per una **bozza** sarebbe un difetto grave: quella stessa riga
+        // verrebbe promossa a `pubblicata` dalla migrazione, e un contenuto che
+        // nessuno ha pubblicato comparirebbe sulla pagina più vista del sito.
+        // Chi salva una bozza sta dicendo **«questo non deve vedersi»**: è la
+        // sola cosa che il salvataggio non può tradire.
+        //
+        // ⚠️ E non è un compromesso fra due mali paragonabili. Il testo perso
+        // lo sa chi l'ha scritto, ce l'ha davanti e lo risalva un minuto dopo;
+        // una bozza pubblicata per sbaglio la vedono tutti e **non lo sa
+        // nessuno**. Quindi si fallisce, si dice perché, e il pannello lo
+        // racconta: la migrazione la si lancia da lì, con un pulsante.
+        if (stato === "bozza") {
+          return {
+            ok: false,
+            error:
+              "le bozze non sono ancora attive su questo database: esegui la migrazione dal pannello, poi risalva. Nel frattempo puoi pubblicare.",
+          };
+        }
         try {
           await esegui(sql`
             INSERT INTO "page_content" ("id", "page", "content", "authorId")

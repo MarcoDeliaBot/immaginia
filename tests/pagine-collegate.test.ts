@@ -997,6 +997,306 @@ test("col database guasto non esce nemmeno il contenuto ostile", async () => {
   assert.equal(rendi(letto), "", "e la pagina non rende niente");
 });
 
+// ═══ 11-ter. UNA BOZZA NON DIVENTA PUBBLICA DA SOLA (voce 44) ══════════════
+//
+// Il difetto che queste prove chiudono, trovato in revisione: nella finestra
+// fra il rilascio del codice e l'esecuzione della migrazione la colonna `stato`
+// non esiste, e il salvataggio **ritentava l'INSERT senza quella colonna** —
+// anche per una bozza. Quella riga nasceva priva di stato, e la migrazione le
+// assegnava `DEFAULT 'pubblicata'`: una bozza che nessuno aveva pubblicato
+// compariva sulla pagina più vista del sito.
+//
+// «Meglio salvare come pubblicata che perdere venti righe scritte» non è un
+// compromesso accettabile, perché le due cose non sono paragonabili: il testo
+// perso lo sa chi l'ha scritto e lo riscrive, una bozza pubblicata per sbaglio
+// la vedono tutti e non lo sa nessuno. Chi salva una bozza sta dicendo
+// «questo NON deve vedersi»: è l'unica cosa che il salvataggio non può tradire.
+
+/**
+ * Un database **prima della migrazione**: la colonna `stato` non c'è, quindi
+ * qualunque query che la nomini fallisce come farebbe Postgres.
+ */
+const databasePreMigrazione = () => {
+  const righe: { id: string; page: string; content: string; stato?: string }[] = [];
+  const query: string[] = [];
+  let invalidazioni = 0;
+  const store = creaStorePagine({
+    esegui: async (q) => {
+      const { testo, parametri } = pezziDi(q);
+      query.push(testo);
+      if (testo.includes('"stato"')) {
+        const errore = new Error('column "stato" does not exist');
+        (errore as { code?: string }).code = "42703";
+        throw errore;
+      }
+      if (testo.includes("INSERT INTO")) {
+        righe.push({ id: String(parametri[0]), page: String(parametri[1]), content: String(parametri[2]) });
+        return { rows: [] };
+      }
+      const page = String(parametri[0]);
+      const sue = righe.filter((r) => r.page === page).reverse();
+      return { rows: sue.slice(0, 1).map((r) => ({ content: r.content })) };
+    },
+    invalida: () => {
+      invalidazioni += 1;
+    },
+  });
+  return { store, righe, query, invalidazioni: () => invalidazioni };
+};
+
+const CONTENUTO = {
+  blocks: [{ id: "a", heading: "Titolo segreto", body: "Non ancora pubblico", visible: true }],
+};
+
+test("una bozza su schema pre-migrazione NON viene scritta come pubblicata", async () => {
+  const { store, righe, invalidazioni } = databasePreMigrazione();
+  const esito = await store.salva({
+    page: "home",
+    authorId: "marco",
+    content: CONTENUTO,
+    stato: "bozza",
+  });
+  // Nessuna riga: meglio niente che una riga che la migrazione promuove.
+  assert.equal(righe.length, 0, "la bozza e' finita nel database senza stato");
+  assert.equal(esito.ok, false, "il salvataggio deve fallire, non riuscire a meta'");
+  assert.ok(esito.error, "e deve dire perche', cosi' il pannello lo racconta");
+  assert.equal(invalidazioni(), 0, "una bozza non invalida mai la cache pubblica");
+});
+
+test("il secondo INSERT senza stato non parte nemmeno, per una bozza", async () => {
+  const { store, query } = databasePreMigrazione();
+  await store.salva({ page: "home", authorId: null, content: CONTENUTO, stato: "bozza" });
+  const inserimenti = query.filter((q) => q.includes("INSERT INTO"));
+  assert.equal(inserimenti.length, 1, "ha ritentato l'INSERT senza la colonna stato");
+  assert.ok(inserimenti[0].includes('"stato"'), "il solo tentativo deve essere quello con lo stato");
+});
+
+test("una PUBBLICAZIONE esplicita invece resta compatibile col vecchio schema", async () => {
+  const { store, righe, invalidazioni } = databasePreMigrazione();
+  const esito = await store.salva({ page: "home", authorId: null, content: CONTENUTO });
+  assert.equal(esito.ok, true, "pubblicare non deve rompersi durante la finestra");
+  assert.equal(righe.length, 1);
+  assert.equal(invalidazioni(), 1, "e il sito deve aggiornarsi");
+});
+
+test("nemmeno il ripristino puo' aggirare la regola", async () => {
+  // Il ripristino PUBBLICA una copia, quindi il ripiego gli spetta — ma deve
+  // restare una pubblicazione dichiarata, non una porta di servizio per far
+  // entrare una riga senza stato con l'intenzione di una bozza.
+  const { store, righe } = databasePreMigrazione();
+  await store.salva({ page: "home", authorId: null, content: CONTENUTO });
+  const esito = await store.ripristina({ page: "home", versionId: righe[0].id, authorId: null });
+  assert.equal(esito.ok, true);
+  assert.equal(righe.length, 2, "il ripristino aggiunge una riga, non ne riscrive una");
+});
+
+test("un guasto passeggero non fa uscire una bozza dalla porta di servizio", async () => {
+  // ⚠️ La colonna C'E', ed esiste una bozza piu' recente della pubblicata. Se
+  // la lettura filtrata fallisce per un motivo qualunque — un timeout — il
+  // ripiego «leggi l'ultima riga» consegnerebbe al pubblico proprio la bozza.
+  // Il ripiego vale per la finestra della migrazione, cioe' per la colonna che
+  // non c'e': qualunque altro guasto deve dare i testi predefiniti, che sono
+  // sempre sicuri.
+  let primaLettura = true;
+  const store = creaStorePagine({
+    esegui: async (q) => {
+      const { testo } = pezziDi(q);
+      if (testo.includes('"stato" = ') && primaLettura) {
+        primaLettura = false;
+        throw new Error("connessione interrotta");
+      }
+      // L'ultima riga della pagina e' una BOZZA.
+      return {
+        rows: [
+          {
+            content: JSON.stringify({
+              blocks: [{ id: "a", heading: "BOZZA RISERVATA", body: "", visible: true }],
+            }),
+          },
+        ],
+      };
+    },
+    invalida: () => {},
+  });
+  const letto = await store.leggiPubblicato("home");
+  assert.equal(
+    letto?.blocks[0]?.heading,
+    undefined,
+    "una bozza e' uscita al pubblico passando dal ripiego",
+  );
+  assert.equal(letto, null, "in dubbio si mostrano i testi predefiniti");
+});
+
+/**
+ * Un database in cui **l'INSERT con lo stato fallisce**, con l'errore che si
+ * vuole. Serve a separare due cose che il primo tentativo di correzione aveva
+ * confuso: «la colonna non esiste» e «il database non ha risposto».
+ */
+const databaseCheRifiutaLInsert = (errore: Error) => {
+  const inserimenti: string[] = [];
+  let invalidazioni = 0;
+  const store = creaStorePagine({
+    esegui: async (q) => {
+      const { testo } = pezziDi(q);
+      if (testo.includes("INSERT INTO")) {
+        inserimenti.push(testo);
+        // Solo quello CON lo stato fallisce: il legacy, se venisse tentato,
+        // riuscirebbe — così la prova vede se è stato tentato davvero.
+        if (testo.includes('"stato"')) throw errore;
+        return { rows: [] };
+      }
+      return { rows: [] };
+    },
+    invalida: () => {
+      invalidazioni += 1;
+    },
+  });
+  return { store, inserimenti, invalidazioni: () => invalidazioni };
+};
+
+const erroreDiRete = () => {
+  // Nessun `code`: è come si presenta un timeout o una connessione caduta.
+  const e = new Error("Connection terminated unexpectedly");
+  return e;
+};
+
+const CONTENUTO_2 = {
+  blocks: [{ id: "a", heading: "Qualcosa", body: "da salvare", visible: true }],
+};
+
+test("bozza + guasto di rete: nessun ripiego, e NON si racconta la migrazione", async () => {
+  const { store, inserimenti, invalidazioni } = databaseCheRifiutaLInsert(erroreDiRete());
+  const esito = await store.salva({
+    page: "home",
+    authorId: null,
+    content: CONTENUTO_2,
+    stato: "bozza",
+  });
+  assert.equal(inserimenti.length, 1, "ha ritentato l'INSERT legacy su un guasto di rete");
+  assert.equal(invalidazioni(), 0);
+  assert.equal(esito.ok, false);
+  // ⚠️ Il punto della prova: un guasto passeggero NON deve essere raccontato
+  // come «database non migrato». Chi legge quel messaggio va a premere il
+  // pulsante della migrazione — che è già stata fatta — e resta convinto di
+  // avere un problema di schema mentre ha un problema di rete.
+  const messaggio = String(esito.error ?? "").toLowerCase();
+  assert.equal(messaggio.includes("migrazione"), false, `diagnosi falsa: ${esito.error}`);
+  assert.equal(messaggio.includes("bozze non sono ancora attive"), false);
+  assert.equal(messaggio.includes("non ancora migrata"), false);
+  assert.ok(messaggio.length > 0, "e comunque deve dire qualcosa");
+});
+
+test("pubblicazione + guasto di rete: nessun secondo INSERT, niente doppioni", async () => {
+  // ⚠️ Un timeout non dice che la scrittura NON è avvenuta: dice che la
+  // risposta non è arrivata. Ritentare un INSERT — che aggiunge sempre una
+  // riga nuova, non aggiorna — può lasciare due versioni identiche nella
+  // storia, e la seconda senza stato.
+  const { store, inserimenti, invalidazioni } = databaseCheRifiutaLInsert(erroreDiRete());
+  const esito = await store.salva({ page: "home", authorId: null, content: CONTENUTO_2 });
+  assert.equal(inserimenti.length, 1, "ha ritentato l'INSERT legacy su un guasto di rete");
+  assert.equal(invalidazioni(), 0, "non si dichiara pubblicato ciò che non è stato scritto");
+  assert.equal(esito.ok, false);
+  assert.ok(esito.error, "e il fallimento deve essere esplicito");
+});
+
+test("il ripiego legacy vale SOLO per la colonna assente, e solo pubblicando", async () => {
+  const colonnaAssente = () => {
+    const e = new Error('column "stato" of relation "page_content" does not exist');
+    (e as { code?: string }).code = "42703";
+    return e;
+  };
+  // Pubblicazione + 42703: il ripiego è ammesso, ed è la compatibilità.
+  const pubblica = databaseCheRifiutaLInsert(colonnaAssente());
+  const esitoPubblica = await pubblica.store.salva({
+    page: "home",
+    authorId: null,
+    content: CONTENUTO_2,
+  });
+  assert.equal(esitoPubblica.ok, true);
+  assert.equal(pubblica.inserimenti.length, 2, "il ripiego legacy deve restare per la pubblicazione");
+  assert.equal(pubblica.invalidazioni(), 1);
+
+  // Bozza + 42703: niente ripiego, e QUI il messaggio della migrazione è quello giusto.
+  const bozza = databaseCheRifiutaLInsert(colonnaAssente());
+  const esitoBozza = await bozza.store.salva({
+    page: "home",
+    authorId: null,
+    content: CONTENUTO_2,
+    stato: "bozza",
+  });
+  assert.equal(esitoBozza.ok, false);
+  assert.equal(bozza.inserimenti.length, 1);
+  assert.equal(bozza.invalidazioni(), 0);
+  assert.ok(
+    String(esitoBozza.error).includes("migrazione"),
+    "con la colonna davvero assente il messaggio specifico serve",
+  );
+});
+
+test("all'utente non arriva mai il messaggio grezzo del database", async () => {
+  // Un messaggio del driver può contenere nomi di tabelle, di colonne, di host
+  // e frammenti della query: non è roba da mostrare in un pannello.
+  const parlante = new Error(
+    'relation "page_content" violates constraint on host db-prod-42.internal:5432',
+  );
+  for (const stato of ["bozza", "pubblicata"] as const) {
+    const { store } = databaseCheRifiutaLInsert(parlante);
+    const esito = await store.salva({
+      page: "home",
+      authorId: null,
+      content: CONTENUTO_2,
+      stato,
+    });
+    const messaggio = String(esito.error ?? "");
+    for (const spia of ["db-prod-42", "5432", "violates", "relation"]) {
+      assert.equal(
+        messaggio.includes(spia),
+        false,
+        `${stato}: il messaggio grezzo del database e' uscito («${spia}»)`,
+      );
+    }
+  }
+});
+
+test("la storia non spaccia una bozza per pubblicata quando il database tossisce", async () => {
+  // Stesso ripiego, stesso criterio: se la colonna C'E' e la lettura fallisce
+  // per un guasto passeggero, la seconda query scrive `'pubblicata'` su ogni
+  // riga — e il pannello legge `bozzaViva` da qui. Direbbe «nessuna bozza» con
+  // una bozza aperta, e chi pubblica crederebbe di pubblicare quella.
+  // ⚠️ Si distingue per ORDINE, non per testo: le due varianti della query si
+  // differenziano in un frammento `sql` annidato, che non compare nel testo
+  // ricostruito da `pezziDi`. Un finto che cercasse «COALESCE» non
+  // intercetterebbe niente e la prova passerebbe per il motivo sbagliato —
+  // verificato mentre la si scriveva.
+  let chiamate = 0;
+  const store = creaStorePagine({
+    esegui: async () => {
+      chiamate += 1;
+      if (chiamate === 1) throw new Error("connessione interrotta");
+      return {
+        rows: [
+          {
+            id: "v1",
+            page: "home",
+            content: JSON.stringify({
+              blocks: [{ id: "a", heading: "In lavorazione", body: "", visible: true }],
+            }),
+            authorId: null,
+            createdAt: "2026-08-17T10:00:00Z",
+            stato: "pubblicata",
+          },
+        ],
+      };
+    },
+    invalida: () => {},
+  });
+  assert.deepEqual(
+    await store.cronologia("home"),
+    [],
+    "meglio nessuna storia che una storia che dichiara stati inventati",
+  );
+});
+
 // ═══ 11-bis. IL METRO SI TARA PRIMA DI USARLO ══════════════════════════════
 //
 // `legatoAllaChiamata` e `secondoArgomentoDi` decidono se una pagina e'
