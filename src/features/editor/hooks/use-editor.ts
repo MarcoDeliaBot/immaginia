@@ -1393,12 +1393,8 @@ const buildEditor = ({
       firePagesChanged();
     },
     addImage: (value: string) =>
-      // ⚠️ Torna l'OGGETTO invece di `true` (voce 114): la tenda del confronto
-      // va posata sul livello appena creato, e questo è l'unico punto che lo
-      // conosce — Fabric lo costruisce dentro una callback asincrona.
-      // Il controllo su `image?.width` resta il guardiano di sempre: su
-      // fallimento Fabric chiama comunque la callback, con un'immagine senza
-      // niente dentro, e prima della voce 95 si tirava dritto scalandola a zero.
+      // Torna l'OGGETTO e non un `true`: il contratto e il perché stanno sopra
+      // `addImage` in `types.ts`. `image?.width` resta il guardiano della voce 95.
       new Promise<fabric.Image | null>((resolve) => {
         fabric.Image.fromURL(
           indirizzoInterno(value),
