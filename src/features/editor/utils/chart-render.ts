@@ -7,10 +7,13 @@ import {
   INK,
   contratto,
   etichetteSerie,
+  haTitoliAsse,
+  opzioniGrafico,
   serieDelGrafico,
   validateChartData,
   type ChartData,
   type ChartLabels,
+  type ChartOptions,
   type ChartType,
 } from "@/features/editor/utils/charts";
 
@@ -30,9 +33,19 @@ import {
 // comportamento: stesso disegno, stesse etichette, stesso gruppo separabile.
 // ---------------------------------------------------------------------------
 
-// Metadati che i livelli di un grafico portano con se (ruolo, valore, serie) e
-// che il gruppo conserva per salvataggio/undo/riapertura via JSON_KEYS. Sono
-// proprieta applicate a oggetti Fabric: prima erano as-any, ora hanno un tipo.
+// Metadati che i livelli di un grafico portano con se (ruolo, valore, serie).
+//
+// ⚠️ DUE VITE DIVERSE, E CONFONDERLE COSTA UNA PROVA CHE MENTE.
+// `chartType`, `chartData` e `chartOptions` stanno sul GRUPPO e sono in
+// JSON_KEYS: sopravvivono a salvataggio, annulla e riapertura, ed e' da li' che
+// il pannello ricostruisce tutto.
+// `chartRole`, `chartValue` e `chartSeriesIndex` stanno invece sui FIGLI e NON
+// sono serializzati: servono a decidere che cosa disegnare e che cosa
+// nascondere mentre il gruppo nasce, e vengono rifatti a ogni ricostruzione.
+// Dopo un Annulla — che ricarica il foglio da JSON — su quei figli non ci sono
+// piu'. Chi scrive una verifica leggendoli dopo un giro di salvataggio non
+// trova niente e crede di aver dimostrato qualcosa: e' successo davvero
+// scrivendo `smoke-modifica-grafici.mjs`.
 interface ChartObjectMeta {
   chartRole?: string;
   chartValue?: number;
@@ -40,7 +53,42 @@ interface ChartObjectMeta {
   label?: string;
   chartType?: ChartType;
   chartData?: ChartData;
+  chartOptions?: ChartOptions;
 }
+
+// ── I COLORI SONO UN PARAMETRO, NON UNA COSTANTE (#139, 2ª tranche) ─────────
+// Prima ogni costruttore leggeva `CHART_PALETTE` direttamente: cambiare i
+// colori voleva dire cancellare il grafico e rifarlo. Adesso la tavolozza
+// arriva dalle opzioni — la stessa strada per i colori del Brand Kit e per una
+// scelta a mano — e senza opzioni resta identica a ieri, byte per byte.
+const colore = (opzioni: ChartOptions, indice: number): string => {
+  const tavolozza = opzioni.palette?.length ? opzioni.palette : CHART_PALETTE;
+  return tavolozza[indice % tavolozza.length];
+};
+
+// Il riempimento tenue di aree e radar: lo stesso colore del tratto, appena
+// accennato. I due valori di alfa sono quelli storici (0,18 per la prima serie,
+// 0,14 per le altre) così il disegno di ieri resta il disegno di oggi.
+const conAlfa = (esadecimale: string, alfa: number): string => {
+  const pulito = esadecimale.replace("#", "");
+  const pieno =
+    pulito.length === 3
+      ? pulito
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : pulito;
+  if (!/^[0-9a-f]{6}/i.test(pieno)) return esadecimale;
+  // Si leggono le tre coppie di cifre, invece di spostare i bit di un numero
+  // unico: il colore E' scritto in coppie, e leggerlo com'è scritto risparmia
+  // anche una soppressione di ESLint — che in questo progetto ha un tetto.
+  const canale = (posizione: number) =>
+    Number.parseInt(pieno.slice(posizione, posizione + 2), 16);
+  return `rgba(${canale(0)},${canale(2)},${canale(4)},${alfa})`;
+};
+
+const velo = (opzioni: ChartOptions, indice: number): string =>
+  conAlfa(colore(opzioni, indice), indice === 0 ? 0.18 : 0.14);
 
 const txt = (
   s: string,
@@ -76,6 +124,7 @@ const aggiungiLegenda = (
   d: ChartData,
   left: number,
   nomi: ChartLabels = ETICHETTE_DEFAULT,
+  opzioni: ChartOptions = opzioniGrafico(),
   top = 26,
 ) => {
   etichetteSerie(d, nomi).forEach((label, index) => {
@@ -89,7 +138,7 @@ const aggiungiLegenda = (
           height: 16,
           rx: 5,
           ry: 5,
-          fill: CHART_PALETTE[index % CHART_PALETTE.length],
+          fill: colore(opzioni, index),
         }),
         "legend-swatch",
         undefined,
@@ -114,7 +163,7 @@ const scalaFirmata = (values: number[], top: number, height: number) => {
 };
 
 // ── BARRE ────────────────────────────────────────────────────────────────────
-const buildBar = (d: ChartData): fabric.Object[] => {
+const buildBar = (d: ChartData, _nomi: ChartLabels, opzioni: ChartOptions): fabric.Object[] => {
   const W = 640;
   const H = 420;
   const padB = 48;
@@ -145,29 +194,39 @@ const buildBar = (d: ChartData): fabric.Object[] => {
           height,
           rx: 8,
           ry: 8,
-          fill: CHART_PALETTE[index % CHART_PALETTE.length],
+          fill: colore(opzioni, index),
         }),
         "bar",
         value,
         0,
       ),
-      txt(String(value), left, value >= 0 ? top - 24 : top + height + 4, 16, {
-        fontWeight: "600",
-        width: barW,
-        textAlign: "center",
-      }),
-      txt(d.labels[index].slice(0, 10), index * slot, H - padB + 10, 14, {
-        fill: GRIGIO,
-        width: slot,
-        textAlign: "center",
-      }),
+      segna(
+        txt(String(value), left, value >= 0 ? top - 24 : top + height + 4, 16, {
+          fontWeight: "600",
+          width: barW,
+          textAlign: "center",
+        }),
+        "value-label",
+      ),
+      segna(
+        txt(d.labels[index].slice(0, 10), index * slot, H - padB + 10, 14, {
+          fill: GRIGIO,
+          width: slot,
+          textAlign: "center",
+        }),
+        "category-label",
+      ),
     );
   });
   return objs;
 };
 
 // ── BARRE RAGGRUPPATE ──────────────────────────────────────────────────────
-const buildGroupedBar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
+const buildGroupedBar = (
+  d: ChartData,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => {
   const PLOT_W = 500;
   const H = 420;
   const padB = 48;
@@ -200,7 +259,7 @@ const buildGroupedBar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
             height,
             rx: 5,
             ry: 5,
-            fill: CHART_PALETTE[seriesIndex % CHART_PALETTE.length],
+            fill: colore(opzioni, seriesIndex),
           }),
           "bar",
           value,
@@ -209,19 +268,26 @@ const buildGroupedBar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
       );
     });
     objs.push(
-      txt(label.slice(0, 10), index * slot, H - padB + 10, 14, {
-        fill: GRIGIO,
-        width: slot,
-        textAlign: "center",
-      }),
+      segna(
+        txt(label.slice(0, 10), index * slot, H - padB + 10, 14, {
+          fill: GRIGIO,
+          width: slot,
+          textAlign: "center",
+        }),
+        "category-label",
+      ),
     );
   });
-  aggiungiLegenda(objs, d, 520, nomi);
+  aggiungiLegenda(objs, d, 520, nomi, opzioni);
   return objs;
 };
 
 // ── BARRE IMPILATE ─────────────────────────────────────────────────────────
-const buildStackedBar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
+const buildStackedBar = (
+  d: ChartData,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => {
   const PLOT_W = 500;
   const H = 420;
   const padB = 48;
@@ -268,7 +334,7 @@ const buildStackedBar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
             top,
             width: barW,
             height: height + 0.5,
-            fill: CHART_PALETTE[seriesIndex % CHART_PALETTE.length],
+            fill: colore(opzioni, seriesIndex),
           }),
           "bar",
           value,
@@ -277,19 +343,26 @@ const buildStackedBar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
       );
     });
     objs.push(
-      txt(label.slice(0, 10), index * slot, H - padB + 10, 14, {
-        fill: GRIGIO,
-        width: slot,
-        textAlign: "center",
-      }),
+      segna(
+        txt(label.slice(0, 10), index * slot, H - padB + 10, 14, {
+          fill: GRIGIO,
+          width: slot,
+          textAlign: "center",
+        }),
+        "category-label",
+      ),
     );
   });
-  aggiungiLegenda(objs, d, 520, nomi);
+  aggiungiLegenda(objs, d, 520, nomi, opzioni);
   return objs;
 };
 
 // ── TORTA ────────────────────────────────────────────────────────────────────
-const buildPie = (d: ChartData): fabric.Object[] => {
+const buildPie = (
+  d: ChartData,
+  _nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => {
   const R = 170;
   const cx = R + 10;
   const cy = R + 10;
@@ -313,7 +386,7 @@ const buildPie = (d: ChartData): fabric.Object[] => {
     const path = new fabric.Path(
       `M ${cx} ${cy} L ${x0} ${y0} A ${R} ${R} 0 ${large} 1 ${x1} ${y1} Z`,
       {
-        fill: CHART_PALETTE[i % CHART_PALETTE.length],
+        fill: colore(opzioni, i),
         stroke: "#FFFFFF",
         strokeWidth: 3,
       },
@@ -326,26 +399,41 @@ const buildPie = (d: ChartData): fabric.Object[] => {
     const y = 24 + i * 34;
     const x = cx + R + 36;
     objs.push(
-      new fabric.Rect({
-        left: x,
-        top: y,
-        width: 18,
-        height: 18,
-        rx: 5,
-        ry: 5,
-        fill: CHART_PALETTE[i % CHART_PALETTE.length],
-      }),
+      segna(
+        new fabric.Rect({
+          left: x,
+          top: y,
+          width: 18,
+          height: 18,
+          rx: 5,
+          ry: 5,
+          fill: colore(opzioni, i),
+        }),
+        "legend-swatch",
+        undefined,
+        i,
+      ),
     );
+    // La percentuale è un NUMERO, quindi obbedisce all'interruttore dei
+    // valori: chi la spegne resta con l'elenco dei nomi, non con una legenda
+    // monca.
     const pct = Math.round((Math.max(0, d.values[i]) / total) * 100);
-    objs.push(txt(`${label.slice(0, 16)} · ${pct}%`, x + 26, y + 1, 16));
+    const testo = opzioni.valueLabels
+      ? `${label.slice(0, 16)} · ${pct}%`
+      : label.slice(0, 16);
+    objs.push(segna(txt(testo, x + 26, y + 1, 16), "legend-label", undefined, i));
   });
 
   return objs;
 };
 
 // ── CIAMBELLA ───────────────────────────────────────────────────────────────
-const buildDonut = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
-  const objs = buildPie(d);
+const buildDonut = (
+  d: ChartData,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => {
+  const objs = buildPie(d, nomi, opzioni);
   objs.push(
     new fabric.Circle({
       left: 180 - 88,
@@ -358,23 +446,34 @@ const buildDonut = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
   );
   const totale = d.values.reduce((s, v) => s + Math.max(0, v), 0);
   objs.push(
-    txt(String(totale), 124, 153, 30, {
-      fontWeight: "700",
-      width: 112,
-      textAlign: "center",
-    }),
+    segna(
+      txt(String(totale), 124, 153, 30, {
+        fontWeight: "700",
+        width: 112,
+        textAlign: "center",
+      }),
+      "value-label",
+    ),
   );
   objs.push(
-    txt(nomi.total, 124, 190, 14, {
-      fill: GRIGIO,
-      width: 112,
-      textAlign: "center",
-    }),
+    segna(
+      txt(nomi.total, 124, 190, 14, {
+        fill: GRIGIO,
+        width: 112,
+        textAlign: "center",
+      }),
+      "value-label",
+    ),
   );
   return objs;
 };
 
-const buildSeriesChart = (d: ChartData, area: boolean, nomi: ChartLabels): fabric.Object[] => {
+const buildSeriesChart = (
+  d: ChartData,
+  area: boolean,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => {
   const PLOT_W = 500;
   const H = 400;
   const padB = 46;
@@ -385,7 +484,12 @@ const buildSeriesChart = (d: ChartData, area: boolean, nomi: ChartLabels): fabri
   const objs: fabric.Object[] = [];
   for (let grid = 0; grid <= 3; grid += 1) {
     const y = padT + ((H - padB - padT) * grid) / 3;
-    objs.push(new fabric.Line([0, y, PLOT_W, y], { stroke: "#EBE6F5", strokeWidth: 1 }));
+    objs.push(
+      segna(
+        new fabric.Line([0, y, PLOT_W, y], { stroke: "#EBE6F5", strokeWidth: 1 }),
+        "grid",
+      ),
+    );
   }
 
   serie.forEach((values, seriesIndex) => {
@@ -404,11 +508,8 @@ const buildSeriesChart = (d: ChartData, area: boolean, nomi: ChartLabels): fabri
                 { x: points[0].x, y: scale.zero },
               ],
               {
-                fill:
-                  seriesIndex === 0
-                    ? "rgba(124,58,237,0.18)"
-                    : "rgba(192,38,211,0.14)",
-                stroke: CHART_PALETTE[seriesIndex % CHART_PALETTE.length],
+                fill: velo(opzioni, seriesIndex),
+                stroke: colore(opzioni, seriesIndex),
                 strokeWidth: 3,
               },
             ),
@@ -421,7 +522,7 @@ const buildSeriesChart = (d: ChartData, area: boolean, nomi: ChartLabels): fabri
         objs.push(
           segna(
             new fabric.Polyline(points, {
-              stroke: CHART_PALETTE[seriesIndex % CHART_PALETTE.length],
+              stroke: colore(opzioni, seriesIndex),
               strokeWidth: 4,
               fill: "",
               strokeLineJoin: "round",
@@ -442,7 +543,7 @@ const buildSeriesChart = (d: ChartData, area: boolean, nomi: ChartLabels): fabri
             top: point.y - 6,
             radius: 6,
             fill: "#FFFFFF",
-            stroke: CHART_PALETTE[seriesIndex % CHART_PALETTE.length],
+            stroke: colore(opzioni, seriesIndex),
             strokeWidth: 3,
           }),
           "series-point",
@@ -454,27 +555,39 @@ const buildSeriesChart = (d: ChartData, area: boolean, nomi: ChartLabels): fabri
   });
   d.labels.forEach((label, index) => {
     objs.push(
-      txt(label.slice(0, 8), index * stepX - 30, H - padB + 10, 14, {
-        fill: GRIGIO,
-        width: 60,
-        textAlign: "center",
-      }),
+      segna(
+        txt(label.slice(0, 8), index * stepX - 30, H - padB + 10, 14, {
+          fill: GRIGIO,
+          width: 60,
+          textAlign: "center",
+        }),
+        "category-label",
+      ),
     );
   });
-  aggiungiLegenda(objs, d, 520, nomi);
+  aggiungiLegenda(objs, d, 520, nomi, opzioni);
   return objs;
 };
 
-const buildLine = (d: ChartData, nomi: ChartLabels): fabric.Object[] =>
-  buildSeriesChart(d, false, nomi);
+const buildLine = (
+  d: ChartData,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => buildSeriesChart(d, false, nomi, opzioni);
 
 // ── AREA ────────────────────────────────────────────────────────────────────
-const buildArea = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
-  return buildSeriesChart(d, true, nomi);
-};
+const buildArea = (
+  d: ChartData,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => buildSeriesChart(d, true, nomi, opzioni);
 
 // ── DISPERSIONE ─────────────────────────────────────────────────────────────
-const buildScatter = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
+const buildScatter = (
+  d: ChartData,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => {
   const W = 640;
   const H = 400;
   const pad = 56;
@@ -485,11 +598,22 @@ const buildScatter = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
   const maxY = Math.max(...ys);
   const rangeX = maxX - minX || 1;
   const rangeY = maxY - minY || 1;
+  // ⚠️ I NOMI DEGLI ASSI VENGONO DALLE COLONNE, MA SI POSSONO RISCRIVERE.
+  // La dispersione è l'unico grafico che i titoli degli assi ce li ha già —
+  // sono i nomi delle due serie. Se chi modifica ne scrive uno suo, vince il
+  // suo: rimane un titolo solo per asse, invece di due sovrapposti.
+  const nomiSerie = etichetteSerie(d, nomi);
   const objs: fabric.Object[] = [
-    new fabric.Line([0, H - pad, W, H - pad], { stroke: "#D9D3EA", strokeWidth: 2 }),
-    new fabric.Line([pad, 0, pad, H], { stroke: "#D9D3EA", strokeWidth: 2 }),
     segna(
-      txt(etichetteSerie(d, nomi)[0], W / 2 - 60, H - 32, 15, {
+      new fabric.Line([0, H - pad, W, H - pad], { stroke: "#D9D3EA", strokeWidth: 2 }),
+      "axis-line",
+    ),
+    segna(
+      new fabric.Line([pad, 0, pad, H], { stroke: "#D9D3EA", strokeWidth: 2 }),
+      "axis-line",
+    ),
+    segna(
+      txt(opzioni.axisX?.trim() || nomiSerie[0], W / 2 - 60, H - 32, 15, {
         width: 120,
         textAlign: "center",
         fontWeight: "600",
@@ -497,7 +621,7 @@ const buildScatter = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
       "axis-x",
     ),
     segna(
-      txt(etichetteSerie(d, nomi)[1], 2, 2, 15, { fontWeight: "600" }),
+      txt(opzioni.axisY?.trim() || nomiSerie[1], 2, 2, 15, { fontWeight: "600" }),
       "axis-y",
     ),
   ];
@@ -509,22 +633,29 @@ const buildScatter = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
         left: left - 8,
         top: top - 8,
         radius: 8,
-        fill: CHART_PALETTE[index % CHART_PALETTE.length],
+        fill: colore(opzioni, index),
         stroke: "#FFFFFF",
         strokeWidth: 2,
       }),
-      txt(d.labels[index].slice(0, 10), left - 34, top + 13, 12, {
-        fill: GRIGIO,
-        width: 68,
-        textAlign: "center",
-      }),
+      segna(
+        txt(d.labels[index].slice(0, 10), left - 34, top + 13, 12, {
+          fill: GRIGIO,
+          width: 68,
+          textAlign: "center",
+        }),
+        "category-label",
+      ),
     );
   });
   return objs;
 };
 
 // ── RADAR ───────────────────────────────────────────────────────────────────
-const buildRadar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
+const buildRadar = (
+  d: ChartData,
+  nomi: ChartLabels,
+  opzioni: ChartOptions,
+): fabric.Object[] => {
   const R = 145;
   const cx = 170;
   const cy = 170;
@@ -539,9 +670,12 @@ const buildRadar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
 
   for (let level = 1; level <= 4; level += 1) {
     objs.push(
-      new fabric.Polygon(
-        Array.from({ length: n }, (_, index) => point(index, (R * level) / 4)),
-        { fill: "", stroke: "#DDD6EE", strokeWidth: 1 },
+      segna(
+        new fabric.Polygon(
+          Array.from({ length: n }, (_, index) => point(index, (R * level) / 4)),
+          { fill: "", stroke: "#DDD6EE", strokeWidth: 1 },
+        ),
+        "grid",
       ),
     );
   }
@@ -549,12 +683,21 @@ const buildRadar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
     const edge = point(index, R);
     const labelPoint = point(index, R + 24);
     objs.push(
-      new fabric.Line([cx, cy, edge.x, edge.y], { stroke: "#E9E4F3", strokeWidth: 1 }),
-      txt(label.slice(0, 12), labelPoint.x - 38, labelPoint.y - 9, 13, {
-        fill: GRIGIO,
-        width: 76,
-        textAlign: "center",
-      }),
+      segna(
+        new fabric.Line([cx, cy, edge.x, edge.y], {
+          stroke: "#E9E4F3",
+          strokeWidth: 1,
+        }),
+        "grid",
+      ),
+      segna(
+        txt(label.slice(0, 12), labelPoint.x - 38, labelPoint.y - 9, 13, {
+          fill: GRIGIO,
+          width: 76,
+          textAlign: "center",
+        }),
+        "category-label",
+      ),
     );
   });
   serie.forEach((values, seriesIndex) => {
@@ -563,11 +706,13 @@ const buildRadar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
         new fabric.Polygon(
           values.map((value, index) => point(index, (R * value) / max)),
           {
+            // Il radar ha sempre avuto 0,20 sulla prima serie invece di 0,18:
+            // resta com'era, il velo condiviso vale per le aree.
             fill:
               seriesIndex === 0
-                ? "rgba(124,58,237,0.20)"
-                : "rgba(192,38,211,0.14)",
-            stroke: CHART_PALETTE[seriesIndex % CHART_PALETTE.length],
+                ? conAlfa(colore(opzioni, 0), 0.2)
+                : velo(opzioni, seriesIndex),
+            stroke: colore(opzioni, seriesIndex),
             strokeWidth: 3,
           },
         ),
@@ -577,21 +722,95 @@ const buildRadar = (d: ChartData, nomi: ChartLabels): fabric.Object[] => {
       ),
     );
   });
-  aggiungiLegenda(objs, d, 390, nomi);
+  aggiungiLegenda(objs, d, 390, nomi, opzioni);
   return objs;
+};
+
+// Ruoli che ogni interruttore spegne. ⚠️ Le forme che PORTANO IL DATO — barre,
+// spicchi, linee, punti, poligoni — non compaiono in nessuna riga: un grafico
+// con tutto spento resta un grafico, non una tela bianca.
+const RUOLI_SPENTI: Record<string, readonly string[]> = {
+  axes: ["zero-axis", "grid", "axis-line"],
+  legend: ["legend-swatch", "legend-label"],
+  valueLabels: ["value-label"],
+  categoryLabels: ["category-label"],
+};
+
+const ruoloDi = (object: fabric.Object): string =>
+  (object as fabric.Object & ChartObjectMeta).chartRole ?? "";
+
+/** Il rettangolo che racchiude quel che è stato disegnato finora. */
+const estremi = (objs: fabric.Object[]) => {
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const object of objs) {
+    const sinistra = object.left ?? 0;
+    const alto = object.top ?? 0;
+    x0 = Math.min(x0, sinistra);
+    y0 = Math.min(y0, alto);
+    x1 = Math.max(x1, sinistra + (object.width ?? 0) * (object.scaleX ?? 1));
+    y1 = Math.max(y1, alto + (object.height ?? 0) * (object.scaleY ?? 1));
+  }
+  return { x0, y0, x1, y1 };
+};
+
+// I titoli degli assi si posano sul rettangolo REALE del disegno, non su
+// costanti copiate da ogni costruttore: le nove geometrie hanno larghezze
+// diverse (640, 500, 390…) e una costante sbagliata metterebbe il titolo fuori
+// dal grafico senza che niente lo segnali.
+const aggiungiTitoliAsse = (
+  objs: fabric.Object[],
+  opzioni: ChartOptions,
+): fabric.Object[] => {
+  const titoloX = opzioni.axisX?.trim();
+  const titoloY = opzioni.axisY?.trim();
+  if (!titoloX && !titoloY) return objs;
+  const { x0, y0, x1, y1 } = estremi(objs);
+  if (!Number.isFinite(x0) || !Number.isFinite(y1)) return objs;
+  const fuori: fabric.Object[] = [];
+  if (titoloX) {
+    fuori.push(
+      segna(
+        txt(titoloX, x0, y1 + 14, 16, {
+          width: Math.max(60, x1 - x0),
+          textAlign: "center",
+          fontWeight: "600",
+        }),
+        "axis-x",
+      ),
+    );
+  }
+  if (titoloY) {
+    fuori.push(
+      segna(
+        txt(titoloY, x0 - 34, y1, 16, {
+          width: Math.max(60, y1 - y0),
+          textAlign: "center",
+          fontWeight: "600",
+          angle: -90,
+        }),
+        "axis-y",
+      ),
+    );
+  }
+  return [...objs, ...fuori];
 };
 
 export const buildChart = (
   type: ChartType,
   input: ChartData,
   nomi: ChartLabels = ETICHETTE_DEFAULT,
+  opzioniParziali?: Partial<ChartOptions> | null,
 ): fabric.Group | null => {
   const validation = validateChartData(type, input, nomi);
   if (!validation.ok) return null;
   const data = validation.data;
+  const opzioni = opzioniGrafico(opzioniParziali);
   const builders: Record<
     ChartType,
-    (d: ChartData, nomi: ChartLabels) => fabric.Object[]
+    (d: ChartData, nomi: ChartLabels, opzioni: ChartOptions) => fabric.Object[]
   > = {
     bar: buildBar,
     "grouped-bar": buildGroupedBar,
@@ -603,16 +822,35 @@ export const buildChart = (
     scatter: buildScatter,
     radar: buildRadar,
   };
-  const objs = builders[type](data, nomi);
+  const disegnati = builders[type](data, nomi, opzioni);
+  // Si disegna tutto e poi si toglie ciò che è spento: un solo punto che decide
+  // la visibilità, invece di nove costruttori che se la ricordano ognuno a modo
+  // suo — che è il modo in cui un interruttore smette di funzionare su un tipo
+  // e nessuno se ne accorge.
+  const spenti = new Set(
+    Object.entries(RUOLI_SPENTI)
+      .filter(([chiave]) => !opzioni[chiave as keyof ChartOptions])
+      .flatMap(([, ruoli]) => ruoli),
+  );
+  const visibili = disegnati.filter((object) => !spenti.has(ruoloDi(object)));
+  // ⚠️ La dispersione è FUORI: i suoi due titoli li scrive già `buildScatter`,
+  // che li sa mettere sugli assi veri. Aggiungerne altri due qui vorrebbe dire
+  // vederli due volte.
+  const objs =
+    haTitoliAsse(type) && type !== "scatter"
+      ? aggiungiTitoliAsse(visibili, opzioni)
+      : visibili;
   const group = new fabric.Group(objs, { name: "chart" });
   const groupMeta = group as fabric.Group & ChartObjectMeta;
   // `name` e' l'identita' interna (riservata, vedi CLAUDE.md); `label` e' il
   // nome che la persona legge nel pannello Livelli, quindi viene dal contratto.
   groupMeta.label = nomi.chartName;
   // La sorgente resta accanto al gruppo: salvataggio, undo e riapertura la
-  // conservano tramite JSON_KEYS, così un futuro pannello può ridisegnare il
-  // grafico senza cercare di ricavare i numeri dai rettangoli e dai tracciati.
+  // conservano tramite JSON_KEYS, così il pannello di modifica può ridisegnare
+  // il grafico senza cercare di ricavare i numeri dai rettangoli e dai
+  // tracciati. `chartOptions` è la stessa idea per il COME si vede.
   groupMeta.chartType = type;
   groupMeta.chartData = data;
+  groupMeta.chartOptions = opzioni;
   return group;
 };

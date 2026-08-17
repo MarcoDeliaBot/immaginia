@@ -28,9 +28,12 @@ check(
   "il manifesto non contiene id, rail o lifecycle incoerenti",
 );
 // 32 dal 2/8: si aggiunge Hero (zone sicure, anteprima responsive, export SEO).
-check(EDITOR_PLUGIN_MANIFEST.length === 32, "tutti i 32 strumenti esistenti sono registrati");
+// 33 dal 17/8 (voce 139): la modifica di un grafico già inserito. Non ha una
+// voce nella barra — ci si arriva dal grafico selezionato — quindi i conteggi
+// della rail qui sotto NON cambiano, ed è proprio quello che devono dire.
+check(EDITOR_PLUGIN_MANIFEST.length === 33, "tutti i 33 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 31,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 32,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
@@ -63,8 +66,14 @@ const selectionTools = EDITOR_PLUGIN_MANIFEST
   .sort();
 check(
   selectionTools.join(",") ===
-    "clone-stamp,fill,filter,font,magic-eraser,magic-wand,mask,opacity,remove-bg,stroke-color,stroke-width",
+    "chart,clone-stamp,fill,filter,font,magic-eraser,magic-wand,mask,opacity,remove-bg,stroke-color,stroke-width",
   "i pannelli dipendenti dalla selezione conservano la chiusura automatica",
+);
+check(
+  // La chiave della vista sta accanto a quella dei dati: senza, un grafico
+  // riaperto tornerebbe alla vista predefinita e nessun errore lo direbbe.
+  (JSON_KEYS as readonly string[]).includes("chartOptions"),
+  "l'aspetto del grafico (assi, legenda, colori) viene serializzato nel progetto",
 );
 check(
   EDITOR_PLUGIN_MANIFEST.filter(({ id }) => getEditorPlugin(id)?.canvasMode === "draw")

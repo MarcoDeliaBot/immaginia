@@ -131,6 +131,9 @@ const EDITOR_PANEL_COMPONENTS = {
   animate: lazy(() =>
     import("@/features/editor/components/animate-sidebar").then((m) => m.AnimateSidebar),
   ),
+  chart: lazy(() =>
+    import("@/features/editor/components/chart-sidebar").then((m) => m.ChartSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 export const EditorToolPanels = (props: EditorToolPanelProps) => {

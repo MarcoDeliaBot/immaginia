@@ -331,6 +331,14 @@ export interface Editor {
     data: import("@/features/editor/utils/charts").ChartData,
     labels?: import("@/features/editor/utils/charts").ChartLabels,
   ) => Promise<void>;
+  /**
+   * Ridisegna il grafico SELEZIONATO con dati e aspetto nuovi (#139).
+   * `false` = non c'era un grafico selezionato, oppure la combinazione non è
+   * disegnabile: in nessuno dei due casi il foglio viene toccato.
+   */
+  updateChart: (
+    aggiornamento: import("@/features/editor/utils/editor-chart-tools").ChartUpdate,
+  ) => Promise<boolean>;
   setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
   getImageFrame: () => import("@/features/editor/utils/frames").FrameName;
   setImageRound: (pct: number) => void;
