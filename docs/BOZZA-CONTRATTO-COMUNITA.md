@@ -269,3 +269,408 @@ scritto di Immaginia.
 **4.4** L'Utente è responsabile di ciò che avviene attraverso il proprio account,
 salvo che dimostri di essere stato vittima di un accesso abusivo e lo abbia
 segnalato senza ritardo.
+
+---
+
+<a id="parte-ii"></a>
+# Parte II — Licenza sui contenuti della Comunità
+
+> Questa è la parte che conta davvero. Se un giorno ci sarà una lite, sarà quasi
+> certamente su uno degli articoli 5-14.
+
+## Art. 5 — Il Contenuto resta dell'Utente
+
+**5.1** **L'Utente resta titolare del proprio Contenuto.** Cedere un Template
+alla Comunità **non trasferisce a Immaginia la proprietà** di nulla: concede una
+licenza, cioè un permesso d'uso, con i limiti scritti negli articoli seguenti.
+
+**5.2** Immaginia **non rivendica** la titolarità dei Progetti, dei Template né
+delle immagini generate dall'Utente.
+
+**5.3** Per i Contenuti generati con l'intelligenza artificiale la promessa che
+Immaginia può fare è **necessariamente più prudente**, perché il diritto d'autore
+europeo protegge ciò che nasce da scelte creative di una persona, e su un
+risultato puramente automatico quel diritto potrebbe **non esistere affatto** —
+nel qual caso nessuna clausola può crearlo. La formula applicabile è quella già
+studiata in `docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md`, capitolo «Proprietà
+dell'immagine: che cosa si può promettere», che **qui non si riscrive**: nei
+rapporti fra l'Utente e Immaginia, l'Utente conserva i diritti sui propri
+elementi di partenza e riceve, nella misura consentita dalla legge, gli eventuali
+diritti che Immaginia possa vantare sul risultato; il risultato può non essere
+esclusivo e può assomigliare a quello di altre persone.
+
+**5.4** Ne segue una conseguenza pratica che va scritta e che l'Utente deve
+capire prima di cedere: **chi cede un Template generato con l'AI potrebbe non
+avere su di esso tutti i diritti che crede di avere**, e quindi la licenza che
+concede all'art. 7 vale nei limiti dei diritti che effettivamente ha. Questo non
+impedisce la cessione: impedisce di promettere agli altri Utenti un'esclusiva che
+nessuno può garantire.
+
+## Art. 6 — Come si cede un Template alla Comunità
+
+**6.1 Il Contenuto nasce privato.** Ogni Progetto è privato per impostazione
+predefinita. Nessuna azione ordinaria — salvare, esportare, condividere un
+collegamento, generare un'immagine — lo rende un Template della Comunità.
+
+**6.2 La cessione è un atto separato.** Diventa Template della Comunità solo il
+Progetto per cui l'Utente ha premuto il comando dedicato («Proponi alla
+Comunità») e ha confermato in una schermata che gli mostra, **prima** della
+conferma: che cosa diventerà visibile agli altri, quale licenza sta concedendo
+(art. 7 e 10), che potrà ritirarlo e con quali effetti (art. 12), e se il
+Template sarà accessibile a tutti o soltanto ad alcuni Piani (art. 11).
+
+**6.3 Nessuna casella preselezionata.** Le scelte facoltative (attribuzione,
+usi dell'art. 9) partono **spente**. Il silenzio non è consenso.
+
+**6.4 Tre stati, dichiarati.** Un Template della Comunità si trova sempre in uno
+di questi stati, e l'Utente lo vede scritto:
+
+| Stato | Che cosa significa | Chi lo decide |
+|---|---|---|
+| **Privato** | Nessuno lo vede tranne l'Utente | l'Utente (è lo stato iniziale) |
+| **Candidato** | Proposto, in attesa della decisione di Immaginia | l'Utente propone |
+| **Pubblicato** | Visibile e riutilizzabile nella Comunità | Immaginia accetta (art. 7.4) |
+
+**6.5 Il ritiro della candidatura** è sempre possibile finché il Template non è
+Pubblicato, e ha effetto immediato senza bisogno di motivazione.
+
+## Art. 7 — Che cosa l'Utente concede a Immaginia
+
+**7.1** Cedendo un Template alla Comunità, e **per il tempo in cui il Template
+resta pubblicato**, l'Utente concede a Immaginia una licenza:
+
+- **non esclusiva** — l'Utente può fare del proprio Template tutto ciò che vuole,
+  compreso pubblicarlo altrove o venderlo per conto suo;
+- **gratuita** — Immaginia non deve un compenso per questa licenza (ma vedi
+  l'art. 14 sul riconoscimento all'autore);
+- **mondiale** — perché il sito è raggiungibile da ovunque;
+- **sublicenziabile nei soli due modi scritti qui**: (a) ai fornitori tecnici
+  strettamente necessari a far funzionare il servizio — chi ospita i file, chi li
+  distribuisce, chi genera le anteprime; (b) **agli altri Utenti**, nei limiti
+  dell'art. 10, che è lo scopo stesso della cessione.
+
+**7.2 Per fare che cosa.** La licenza copre soltanto queste attività:
+
+1. **ospitare** il Template e le sue copie tecniche (anteprime, miniature,
+   formati diversi, copie di sicurezza);
+2. **mostrarlo** dentro Immaginia: nella Comunità, nella ricerca, nelle raccolte
+   tematiche, nella pagina pubblica dell'autore;
+3. **adattarlo tecnicamente** quando serve per mostrarlo o farlo funzionare —
+   ridimensionare, cambiare formato di file, generare l'anteprima, sostituire un
+   tipo di carattere non più disponibile con uno simile;
+4. **tradurne le parti testuali di servizio** (titolo, descrizione, categorie)
+   nelle lingue del sito;
+5. **permettere agli altri Utenti di aprirne una copia, modificarla e usarla**
+   secondo l'art. 10;
+6. **promuoverlo** nei limiti stretti dell'art. 8.
+
+**7.3 Che cosa la licenza NON copre.** Tutto il resto. In particolare **non**
+copre gli usi elencati all'art. 9, che richiedono una scelta separata, e non
+copre i Progetti che l'Utente **non** ha ceduto, che restano privati e coperti
+soltanto dalla licenza tecnica minima necessaria a erogare il servizio, descritta
+nelle Condizioni generali.
+
+**7.4 Candidare non è pubblicare.** Immaginia **non è obbligata a pubblicare** ciò
+che riceve. Può rifiutare una candidatura, e può ritirare un Template già
+pubblicato, per ragioni **editoriali** — qualità, doppioni, coerenza del
+catalogo, equilibrio delle categorie, opportunità — oltre che per i motivi
+disciplinari della Parte III. Il rifiuto o il ritiro editoriale:
+
+- **non è una sanzione**, non compare nella storia disciplinare dell'Utente e non
+  incide sull'account, sul Piano o sui Progetti privati;
+- **non richiede** la motivazione specifica dell'art. 25, che riguarda le
+  decisioni di moderazione; è però buona pratica dare almeno la categoria del
+  rifiuto, e la bozza propone di darla.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: la distinzione fra «rifiuto editoriale» e
+> «decisione di moderazione» è deliberata, ed è la stessa già scelta nel rapporto
+> esistente: dà a Immaginia un potere ampio dove costa poco (il catalogo) e la
+> vincola dove il costo per la persona è alto (l'account). **Ma va confermato che
+> un rifiuto editoriale non faccia scattare comunque gli obblighi di motivazione
+> del DSA**, se e nella misura in cui il DSA si applica: la linea di confine fra
+> «scelta di catalogo» e «restrizione di visibilità di un contenuto dell'utente»
+> non è ovvia. Domanda **A7**.
+
+**7.5 Durata.** La licenza dell'art. 7 **finisce** quando il Template è ritirato o
+rimosso, con la coda tecnica e le eccezioni dell'art. 12. Non è perpetua e non è
+irrevocabile: è una scelta consapevole, ed è diversa da quella di alcune
+piattaforme (vedi il cavillo scartato **S1**).
+
+## Art. 8 — Promozione: fin dove arriva
+
+**8.1** Immaginia può usare il Template pubblicato, il suo titolo e il nome
+pubblico dell'autore per **promuovere la Comunità e Immaginia**: pagine del sito,
+posta ai propri iscritti, profili social di Immaginia, materiali di presentazione
+del servizio.
+
+**8.2** La promozione riguarda **soltanto i Template effettivamente pubblicati**,
+non gli altri Contenuti dell'Utente e non il suo account.
+
+**8.3 Che cosa resta fuori** e richiede una scelta separata (art. 9): campagne
+pubblicitarie a pagamento presso terzi in cui l'Utente compare come
+**testimonial**, uso del suo volto, della sua voce o di una sua dichiarazione, e
+qualunque presentazione che faccia sembrare l'Utente un sostenitore o un partner
+commerciale di Immaginia.
+
+**8.4** Se l'Utente ritira il Template, Immaginia **interrompe subito nuovi usi
+promozionali**; i materiali già stampati, già distribuiti a terzi o già
+programmati possono esaurire il loro corso, per il tempo dichiarato all'art. 12.4.
+
+> ⚠️ **CONTRADDIZIONE DICHIARATA CON IL RAPPORTO ESISTENTE (1 di 2).**
+> `RAPPORTO-LEGALE-GENERAZIONI-AI.md`, capitolo «Licenza della candidatura
+> consigliata», elenca fra gli usi che la licenza **non deve inglobare**
+> l'«autorizzazione automatica al remix da parte di altri utenti». Questa bozza
+> fa **l'opposto** all'art. 7.2.5 e all'art. 10: il riuso da parte degli altri
+> Utenti è concesso automaticamente con la cessione.
+> **Perché non è un errore**: sono due superfici diverse. Là si parlava della
+> **Gallery delle generazioni AI**, dove si propone un'immagine finita e il remix
+> è un uso in più, non lo scopo. Qui si parla dei **Template**, dove il riuso
+> **è** lo scopo: un Template che nessuno può aprire e modificare non è un
+> Template. Rendere il remix facoltativo qui creerebbe un catalogo in cui metà
+> delle schede non si possono usare.
+> **Resta però un rischio di confusione per l'Utente**, che sulle due superfici
+> troverebbe due regole opposte, e la bozza non lo risolve: vedi la decisione
+> **M3** e la domanda **A5**.
+
+## Art. 9 — Usi che richiedono una scelta separata
+
+**9.1** I seguenti usi **non** sono compresi nella licenza dell'art. 7. Ognuno
+richiede un consenso **distinto, specifico, dato in un comando dedicato e
+revocabile in qualunque momento**:
+
+| Uso | Che cosa comporta |
+|---|---|
+| **Addestramento di modelli di intelligenza artificiale** | Usare il Template per addestrare o migliorare un modello, proprio o di terzi |
+| **Vendita o licenza del Template come contenuto a catalogo** | Distribuirlo fuori da Immaginia, ad esempio verso un archivio di immagini o un partner |
+| **Campagne pubblicitarie esterne con l'Utente come testimonial** | Volto, nome, voce o dichiarazione dell'Utente in una campagna a pagamento |
+
+**9.2** La revoca di uno di questi consensi vale per il futuro e non obbliga
+Immaginia a disfare ciò che è già stato fatto quando disfarlo è tecnicamente
+impossibile — in particolare, **un modello già addestrato non si può
+disaddestrare**, e questo va detto **prima** del consenso, non dopo.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: la frase «un modello già addestrato non si
+> può disaddestrare» è tecnicamente corretta ma giuridicamente delicata. Un
+> consenso revocabile solo per il futuro, su un uso i cui effetti sono
+> permanenti, **è un consenso valido**? E l'informativa preventiva basta a
+> renderlo tale? Domanda **A6**.
+
+**9.3** Alla data di questa bozza Immaginia **non** usa i Contenuti degli Utenti
+per addestrare modelli. Se un giorno lo farà, servirà il consenso di questo
+articolo: non basterà una modifica delle condizioni.
+
+## Art. 10 — Che cosa ricevono gli altri Utenti
+
+**10.1 La licenza sta scritta sulla scheda.** Ogni Template della Comunità porta,
+nella propria pagina, **la licenza che lo accompagna**, in forma leggibile.
+Immaginia può offrire più licenze tipo; l'autore sceglie fra quelle disponibili
+al momento della cessione.
+
+**10.2 Licenza tipo predefinita** (quella che si applica se non è indicato
+altro). Chi apre un Template della Comunità:
+
+- **può** aprirne una copia nel proprio spazio e modificarla liberamente;
+- **può** usare il risultato per scopi personali **e commerciali**: un volantino
+  per il proprio negozio, un post per un cliente, la copertina di un libro che
+  vende;
+- **può** stampare, esportare e distribuire il lavoro finito che ha realizzato
+  partendo dal Template.
+
+**10.3 Che cosa non può fare** (è il cavillo **C6**, ed è il confine che protegge
+la Comunità dal saccheggio):
+
+- **non può rivendere, cedere o ridistribuire il Template in quanto tale**, né
+  una sua versione poco modificata, come se fosse un prodotto proprio — né su
+  Immaginia né altrove, gratis o a pagamento;
+- **non può** estrarne le componenti (immagini, illustrazioni, tipi di carattere)
+  per costruirne un catalogo o una raccolta da distribuire;
+- **non può** registrarlo come proprio marchio o rivendicarne la paternità;
+- **non può** usarlo in un contesto che violi la Parte III.
+
+La differenza in una riga: **si può vendere ciò che si è fatto con il Template;
+non si può vendere il Template.**
+
+**10.4 La licenza segue il lavoro, e resta.** Quando l'Utente ha incorporato un
+Template in un proprio lavoro, la licenza su **quel lavoro** diventa
+**permanente**: continua a valere anche se il Template esce dalla Comunità (art.
+12), anche se l'Utente cambia Piano o chiude l'account, e anche se Immaginia
+chiude il servizio (art. 40). È il cavillo **C4**, e serve perché nessuno deve
+scoprire un anno dopo che il volantino stampato in cinquemila copie è diventato
+illecito.
+
+**10.5** Restano fuori dalla licenza **le componenti di terzi** eventualmente
+incluse nel Template e coperte da una propria licenza — per esempio un tipo di
+carattere fornito da Immaginia sotto una licenza aperta. Su quelle valgono le
+condizioni del terzo, che la scheda del Template deve indicare.
+
+## Art. 11 — La scelta commerciale: per tutti o solo per alcuni Piani
+
+**11.1** **Immaginia decide** se un Template della Comunità è accessibile a tutti
+gli Utenti oppure soltanto a quelli con Piano **Pro** o **Ultra**. È una scelta
+di Immaginia, che può cambiarla nel tempo.
+
+**11.2** Questa scelta **non cambia nulla dei diritti dell'autore**: non gli toglie
+la proprietà (art. 5), non allarga la licenza dell'art. 7, non gli impedisce di
+usare o vendere il proprio Template altrove, e non incide sul suo diritto di
+ritirarlo (art. 12).
+
+**11.3** L'autore **è informato** della collocazione del proprio Template e la
+vede sulla scheda. Se Immaginia sposta un Template dal livello aperto a quello
+riservato ai Piani a pagamento, o viceversa, l'autore riceve un avviso.
+
+**11.4** Chi ha già usato un Template quando era accessibile **conserva la
+licenza sul lavoro fatto** (art. 10.4), anche se il Template passa poi a un
+livello che il suo Piano non comprende.
+
+> ⚠️ **CONTRADDIZIONE DICHIARATA CON IL RAPPORTO ESISTENTE (2 di 2).**
+> Il rapporto colloca la «vendita o licenza dell'opera come contenuto stock» fra
+> gli usi che richiedono **un consenso separato** dell'autore. Mettere il
+> Template di un Utente dietro un abbonamento a pagamento **non è la stessa
+> cosa** — Immaginia non vende il Template, vende l'accesso a un servizio che lo
+> contiene — ma **le assomiglia abbastanza da meritare la domanda**, perché
+> l'effetto pratico per l'autore è che il suo lavoro gratuito contribuisce a un
+> ricavo di Immaginia senza compenso.
+> La bozza sceglie di **scriverlo apertamente** invece di nasconderlo, e di
+> renderlo visibile all'autore prima della cessione (art. 6.2). Ma è una scelta,
+> non una certezza: vedi la domanda **A3** e la decisione **M4**.
+
+> ⚠️ **DA DECIDERE (Marco)**: l'autore può **opporsi** a che il proprio Template
+> finisca nel livello a pagamento? La proposta di Work è **sì, con una spunta
+> alla cessione** («questo Template deve restare accessibile a tutti»), perché
+> costa poco, è una bella promessa da raccontare, e toglie di mezzo la parte più
+> attaccabile dell'art. 11. Alternativa: nessuna opzione, e la scelta resta tutta
+> di Immaginia. Vedi decisione **M4**.
+
+## Art. 12 — Il ritiro del Template da parte dell'autore
+
+**12.1 Diritto di ritiro.** L'autore può ritirare il proprio Template dalla
+Comunità **in qualunque momento e senza doverne dare il motivo**, con un comando
+nella pagina del Template.
+
+**12.2 Effetto sul catalogo.** Dal ritiro il Template **non è più proponibile a
+nuovi Utenti**: sparisce dalla ricerca, dalle raccolte e dalla pagina dell'autore.
+Immaginia interrompe ogni nuovo uso promozionale (art. 8.4).
+
+**12.3 Effetto su chi lo ha già usato — il punto più importante di tutta la
+Parte II.** Chi ha già aperto e usato il Template in un proprio lavoro **lo
+conserva**: la copia resta nel suo spazio, il lavoro finito resta lecito, e la
+licenza dell'art. 10.4 continua a valere. Il ritiro **non** rompe i lavori
+altrui.
+
+> ⚠️ **DA DECIDERE (Marco)** — questa è la decisione **M5**, e la bozza la
+> considera la più delicata del documento.
+> La proposta di Work è quella scritta qui sopra: **chi lo ha già usato lo
+> conserva**. Le ragioni: (a) l'alternativa costringerebbe a rincorrere lavori
+> già stampati, già consegnati a clienti, già pubblicati — cosa impossibile;
+> (b) è il modello di tutte le piattaforme serie (cavilli **C1** e **C4**); (c)
+> senza questa regola nessun professionista userebbe mai un Template della
+> Comunità, perché non potrebbe garantire nulla al proprio cliente.
+> Il costo di questa scelta va detto con onestà: **l'autore non può richiamare
+> del tutto la propria opera**, e questo va scritto nella schermata di cessione
+> (art. 6.2) a caratteri leggibili, non in fondo a una pagina di condizioni.
+> Alternativa possibile, se Marco preferisse: ritiro **con effetto pieno** e
+> obbligo per chi ha usato il Template di sostituirlo entro un termine. Work la
+> sconsiglia: sposta un problema di Immaginia sulle spalle dei suoi clienti.
+
+**12.4 Coda tecnica.** La rimozione dalle copie operative — anteprime, memorie
+temporanee, reti di distribuzione, copie di sicurezza — avviene entro **30
+giorni**. Le copie di sicurezza seguono il proprio ciclo di rotazione, dichiarato
+nell'Informativa privacy.
+
+**12.5 Che cosa Immaginia conserva dopo il ritiro, e perché.** Immaginia conserva
+in un archivio interno **non pubblico**, con accesso ristretto e registrato:
+
+- l'**anteprima** del Template e i suoi dati descrittivi;
+- la **data** della cessione e quella del ritiro;
+- le eventuali **segnalazioni e decisioni di moderazione** che lo riguardano.
+
+Lo scopo è dichiarato e limitato: poter ricostruire una decisione contestata,
+difendersi da una pretesa di terzi, riconoscere un Template già rifiutato che
+viene ricaricato. **Non** è un archivio pubblicitario e non è una copia di
+riserva del catalogo. Durata, base giuridica e accessi stanno nell'Informativa
+privacy e seguono la matrice delle durate del rapporto esistente (voce 135, art.
+29).
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: è il cavillo **C2**, preso da Canva ma
+> **ristretto**. Loro si tengono la miniatura a tempo indeterminato; qui c'è uno
+> scopo e servirà una durata. **Quale durata regge?** E l'anteprima di un'opera
+> ritirata è un dato che si può conservare per «difesa in giudizio» anche senza
+> una controversia in corso? Domanda **A2**.
+
+**12.6 Ritiro e chiusura dell'account sono due gesti distinti** (cavillo **C12**).
+Chi chiude l'account **non** ritira automaticamente i propri Template: vedi
+l'art. 41, che spiega perché e come si fa se si vuole l'una cosa e non l'altra.
+
+## Art. 13 — Che cosa l'Utente garantisce quando cede
+
+**13.1** Cedendo un Template alla Comunità l'Utente **dichiara e garantisce** che:
+
+1. **è l'autore** del Template, oppure ha da chi di dovere tutti i diritti
+   necessari per concedere le licenze degli articoli 7 e 10;
+2. il Template **non contiene materiale altrui** usato senza permesso: fotografie,
+   illustrazioni, icone, disegni, testi, musiche;
+3. i **tipi di carattere** inclusi o richiamati sono utilizzabili per l'uso
+   previsto — cioè anche per l'uso commerciale che l'art. 10.2 permette agli
+   altri Utenti;
+4. il Template **non viola** marchi, brevetti, segreti, diritti all'immagine, alla
+   riservatezza o alla reputazione di nessuno;
+5. se vi compaiono **persone riconoscibili**, ha il loro consenso all'uso previsto;
+6. il Template **rispetta la Parte III**;
+7. **nessun compenso è dovuto a terzi** — collecting society, agenzie, coautori —
+   per gli usi che questo Patto prevede.
+
+**13.2 Contenuto generato con l'AI.** Se il Template contiene, in tutto o in
+parte, materiale generato con l'intelligenza artificiale, l'Utente lo **dichiara**
+al momento della cessione, e Immaginia può indicarlo sulla scheda. La
+dichiarazione serve anche per gli obblighi di trasparenza dell'articolo 50
+dell'AI Act, di cui si occupa il rapporto esistente.
+
+**13.3** Se una di queste garanzie si rivela falsa, si applicano l'art. 19
+(rimozione immediata), l'art. 18 (misure sull'account, se il fatto è grave o
+ripetuto) e l'art. 36 (manleva).
+
+**13.4 Che cosa Immaginia NON garantisce, e va detto chiaro** (cavillo **C8**).
+Immaginia **non verifica** la provenienza e la titolarità di ogni Template
+ricevuto: non ne ha i mezzi e nessuna piattaforma ne ha. La revisione dell'art.
+7.4 è **editoriale e basata sui segnali** — qualità, coerenza, segnalazioni,
+somiglianze evidenti — e **non è un accertamento** che il Template sia libero da
+diritti di terzi. Chi usa un Template della Comunità lo prende con questo limite
+dichiarato. Il rimedio, se qualcosa va storto, è la procedura degli articoli 20
+e seguenti, non una garanzia che nessuno può dare.
+
+## Art. 14 — Attribuzione e riconoscimento all'autore
+
+**14.1 Attribuzione.** Ogni Template pubblicato mostra il **nome pubblico**
+dell'autore e rimanda alla sua pagina, salvo che l'autore scelga di restare
+anonimo al momento della cessione.
+
+**14.2 Chi usa il Template non deve citare l'autore** nel lavoro finito: sarebbe
+impraticabile su un biglietto da visita. L'attribuzione vive dentro Immaginia,
+sulla scheda del Template.
+
+**14.3 Diritti morali.** Resta fermo, nei limiti di legge, il diritto dell'autore
+di essere riconosciuto tale e di opporsi a modifiche che offendano il suo onore o
+la sua reputazione. **Questo Patto non chiede all'autore di rinunciarvi.**
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE** — è il cavillo scartato **S5**, e ha un
+> problema pratico serio. Molte piattaforme fanno firmare una rinuncia generale
+> ai diritti morali; in Italia il diritto morale d'autore è **indisponibile**, e
+> quella rinuncia probabilmente non varrebbe nulla. Ma senza qualcosa, **la
+> modifica di un Template da parte di un altro Utente — che è lo scopo del
+> servizio — potrebbe teoricamente essere contestata dall'autore**.
+> La bozza propone la via del **consenso specifico e informato** invece della
+> rinuncia: all'art. 6.2 l'autore vede scritto che il suo Template sarà
+> modificato da altri, e acconsente a quello. **Regge?** È la domanda **A4**, e
+> secondo Work è la domanda tecnicamente più difficile del documento.
+
+**14.4 Compenso.** Alla data di questa bozza la cessione di un Template alla
+Comunità **non prevede alcun compenso in denaro**. L'autore riceve visibilità:
+la pagina pubblica, l'attribuzione, il numero di riusi.
+
+> ⚠️ **DA DECIDERE (Marco)**: l'autore riceve qualcosa? Le tre strade sono nella
+> decisione **M6**. La proposta di Work: **restare a zero denaro oggi**, dirlo
+> senza giri di parole («cedere un Template è gratuito e volontario, non è un
+> lavoro retribuito»), e **non promettere nulla per il futuro** — perché una
+> frase come «potremmo introdurre forme di remunerazione» crea un'aspettativa che
+> poi costa. Se un programma di riconoscimento arriverà, sarà un accordo
+> separato, e questo Patto dirà solo che può esistere.
