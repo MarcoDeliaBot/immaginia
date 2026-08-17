@@ -66,6 +66,11 @@ import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 import { CommandPaletteHost } from "@/features/editor/components/command-palette-host";
 import { useI18n } from "@/lib/i18n";
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
+import {
+  depositaTrascinata,
+  sorgenteTrascinata,
+  trascinaUnImmagine,
+} from "@/features/editor/utils/editor-drop";
 import { enEditor } from "@/lib/i18n/en-editor";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -1520,6 +1525,39 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
             data-testid="editor-canvas-area"
             className="relative min-h-0 flex-1 touch-none overflow-hidden overscroll-contain bg-muted"
             ref={containerRef}
+            // ── TRASCINARE UNA FOTO DENTRO UNA CELLA (16/8, segnalazione) ──
+            // ⚠️ `preventDefault` sul SORVOLO non è una formalità: senza, il
+            // browser non emette nemmeno l'evento `drop`. Misurato il 16/8 su
+            // un trascinamento vero: `dragstart` 1, `drop` 0 — il gesto che il
+            // pannello Cornici promette («trascini una foto in ogni cella»)
+            // non arrivava a nessuno. La scelta di che cosa farne sta in
+            // `editor-drop.ts`.
+            onDragOver={(e) => {
+              if (!editor || !trascinaUnImmagine(e.dataTransfer?.types)) return;
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "copy";
+            }}
+            onDrop={(e) => {
+              if (!editor) return;
+              // Si legge PRIMA di fermare l'evento: se non è un'immagine, il
+              // rilascio resta di chi lo sa gestire.
+              const sorgente = sorgenteTrascinata(e.dataTransfer);
+              if (!sorgente) return;
+              e.preventDefault();
+              const nativo = e.nativeEvent;
+              void annunciaDopoInserimento({
+                inserisci: () =>
+                  depositaTrascinata(editor, nativo, sorgente, shrinkDataUrl).then(
+                    (esito) => esito.entrata,
+                  ),
+                riuscito: () => {},
+                fallito: async (errore) => {
+                  console.error("[trascina]", errore);
+                  const { toast } = await import("sonner");
+                  toast.error(t("toast.errorRetry"));
+                },
+              });
+            }}
             onContextMenu={(e) => {
               // Menu tasto destro (Fase 3): trova l'oggetto sotto il cursore
               // e apri il NOSTRO menu al posto di quello del browser.

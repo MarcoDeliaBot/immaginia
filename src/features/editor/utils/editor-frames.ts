@@ -146,6 +146,89 @@ export const bakeFrameResize = (
 };
 
 /**
+ * Una foto LASCIATA SOPRA UNA CELLA VUOTA ci entra (16/8, segnalazione Marco).
+ *
+ * È la seconda via del «trascino un'immagine nel box», ed è un meccanismo
+ * completamente diverso dalla prima: qui non c'è nessun trascinamento HTML5 —
+ * c'è Fabric che sposta un oggetto che sta già sul foglio. Rotte tutte e due,
+ * ma per motivi diversi: là mancava il bersaglio di rilascio, qui mancava
+ * proprio l'idea che una cornice potesse **prendersi** quello che le si lascia
+ * sopra. `swapFrameImages` esiste dal 26/7 con scritto in cima «è il trascina
+ * fra celle» e non l'ha mai chiamata nessuno: il gesto era immaginato, non
+ * costruito.
+ *
+ * ── LE TRE DECISIONI ──
+ * · **Solo le celle VUOTE si prendono la foto.** Una cella già piena la
+ *   sostituirebbe, e nessuno vuole perdere una foto per aver fatto passare
+ *   un'altra immagine sopra la cella sbagliata. Sostituire resta possibile dal
+ *   di fuori, dove il gesto è esplicito: si trascina la foto nuova dal
+ *   pannello, o si usa «Riempi la cornice».
+ * · **Conta il CENTRO della foto, non il suo bordo.** Con il bordo, una foto
+ *   grande appoggiata di fianco entrerebbe in una cella che sfiora appena.
+ * · **Si salva SEMPRE, anche se la foto non entra.** Se il caricamento
+ *   fallisce, lo spostamento è comunque avvenuto e va registrato: è la stessa
+ *   ragione per cui `bakeFrameResize` passa `done` al ridisegno invece di
+ *   salvare prima.
+ */
+export const assorbiFotoNellaCella = (
+  canvas: fabric.Canvas,
+  target: fabric.Object | undefined,
+  save: (skip?: boolean) => void,
+): boolean => {
+  const foto = target as
+    | (fabric.Image & { locked?: boolean; isPageBackground?: boolean })
+    | undefined;
+  if (!foto || foto.type !== "image" || foto.locked || foto.isPageBackground) {
+    return false;
+  }
+  const src = typeof foto.getSrc === "function" ? foto.getSrc() : "";
+  if (!src) return false;
+
+  foto.setCoords();
+  const centro = foto.getCenterPoint();
+  const cella = canvas.getObjects().find((oggetto) => {
+    if (oggetto === foto || !isPictureFrame(oggetto)) return false;
+    if ((oggetto as FrameObject).frameImageSrc) return false;
+    oggetto.setCoords();
+    // ⚠️ `absolute = true`, TERZO argomento. Senza, `containsPoint` confronta
+    // con `oCoords` — cioè le coordinate **a schermo**, zoom e scorrimento
+    // compresi — mentre `getCenterPoint()` torna quelle del foglio. Le due
+    // coincidono solo a zoom 1 e senza spostamenti: con lo zoom di partenza
+    // (0,5525, misurato il 16/8) il centro cadeva sempre fuori, e la cella non
+    // si prendeva mai la foto. Nessun errore, nessuna traccia: semplicemente
+    // non succedeva niente — lo stesso sintomo del difetto da cui si parte.
+    return oggetto.containsPoint(centro, null, true);
+  }) as FrameObject | undefined;
+  if (!cella) return false;
+
+  fabric.util.loadImage(
+    src,
+    (immagine: HTMLImageElement | null) => {
+      const dentro = Boolean(immagine?.width && immagine.height) && immagine !== null;
+      if (dentro && immagine) {
+        const box: Box = { width: cella.width ?? 1, height: cella.height ?? 1 };
+        const esito = fotoNellaCornice(immagine, box);
+        if (esito.entra) {
+          cella.framePlacement = esito.placement;
+          // `frameImageSrc` DOPO il disegno, come in `fillFrameWithImage`: una
+          // sorgente salvata su una cella mai dipinta tornerebbe a ricaricare
+          // la stessa foto rotta a ogni riapertura.
+          if (paint(cella, immagine)) {
+            cella.frameImageSrc = src;
+            canvas.remove(foto);
+          }
+        }
+      }
+      canvas.requestRenderAll();
+      save();
+    },
+    null,
+    "anonymous",
+  );
+  return true;
+};
+
+/**
  * Doppio clic sulla cornice e la foto si sposta col mouse, DENTRO.
  *
  * È il gesto vero: le frecce del pannello vanno bene per un aggiustamento
