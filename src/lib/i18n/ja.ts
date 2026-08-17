@@ -2387,4 +2387,8 @@ export const ja: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "テーマが含まれていません",
   "planner.temi.inCorso": "選択を適用しています…",
   "planner.temi.passoRemotoFatto": "アカウント側の変更はすでに保存されています。残っているのはこの端末での手順だけです。同じ選択をもう一度お試しください。",
+  "ai.tenuta.titolo": "生成しましたが、あなたの画像に保存できませんでした。",
+  "ai.tenuta.spiega": "失われてはいません。すでにキャンバス上にあります。再試行はこの同じ画像を保存するだけで、新しく生成せず、二回目の処理も消費しません。",
+  "ai.tenuta.riprova": "保存をやり直す",
+  "ai.tenuta.ok": "保存しました。あなたの画像の中で見つかります。",
 };

@@ -2475,4 +2475,8 @@ export const ro: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nu conține teme",
   "planner.temi.inCorso": "Se aplică alegerea ta…",
   "planner.temi.passoRemotoFatto": "Modificarea din contul tău este deja salvată. A rămas doar pasul de pe acest dispozitiv: reia aceeași alegere.",
+  "ai.tenuta.titolo": "Generată, dar nesalvată în imaginile tale.",
+  "ai.tenuta.spiega": "Nu ai pierdut-o: este deja pe planșă. Reîncercarea salvează exact această imagine — nu generează alta și nu consumă o a doua operație.",
+  "ai.tenuta.riprova": "Reîncearcă salvarea",
+  "ai.tenuta.ok": "Salvată. O găsești printre imaginile tale.",
 };

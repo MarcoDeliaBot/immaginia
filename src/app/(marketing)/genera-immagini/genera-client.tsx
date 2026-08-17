@@ -17,18 +17,27 @@
 //   non dopo che qualcuno ha chiuso la finestra.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  CheckCircle2,
   Download,
   History,
   ImageIcon,
   Loader2,
   PencilRuler,
   RotateCcw,
+  Save,
   Sparkles,
   ZoomIn,
 } from "lucide-react";
@@ -89,7 +98,33 @@ import {
   confrontaProporzioni,
   spiegaProporzioneSbagliata,
 } from "@/lib/proporzioni-immagine";
+import {
+  creaGestoreRiprove,
+  creaScattoRiprove,
+  type GestoreRiprove,
+  type ScattoRiprove,
+} from "@/lib/riprova-tenuta-client";
+import {
+  applicaFaseARicevuta,
+  creaGeneratoreId,
+  mostraAvvisoTenuta,
+  mostraRiprovaTenuta,
+  tenutaDaConservazione,
+  type StatoTenuta,
+} from "@/lib/tenuta-immagini-client";
 import { cn } from "@/lib/utils";
+
+/**
+ * Che fine ha fatto la copia conservata di UNA immagine (voce 131, 13/8).
+ *
+ * ⚠️ **Solo tre di questi stati si vedono**, e non è una svista: «conservata» e
+ * «non prevista» non mostrano niente. La prima perché è andato tutto bene, la
+ * seconda perché il piano gratuito non ha mai comprato la conservazione —
+ * mettere un cartello lì racconterebbe un guasto dove c'è solo un piano diverso,
+ * e manderebbe a riprovare una persona che non ha niente da riprovare.
+ */
+// ⚠️ `StatoTenuta` vive ora in `@/lib/tenuta-immagini-client`, condiviso con
+// la barra dell'editor: stessa decisione su avviso e pulsante, in un posto solo.
 
 interface Generated {
   id: string;
@@ -101,6 +136,8 @@ interface Generated {
   // manda il server dopo averle lette sul file.
   width: number;
   height: number;
+  /** Voce 131: se il salvataggio non è riuscito, qui c'è di che riprovare. */
+  tenuta: StatoTenuta;
 }
 
 /** Un'immagine conservata sul server: l'URL è nostro, non del bucket. */
@@ -241,6 +278,13 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   } | null>(null);
   const [tenutaRiprova, setTenutaRiprova] = useState(false);
   const [images, setImages] = useState<Generated[]>([]);
+  // ⚠️ Correzione C2: gli id delle card nascono da un generatore STABILE, creato
+  // una volta sola, non da «lista.length + prompt» (che collide dopo una
+  // rimozione o con prompt uguali, e fa riusare a React la card sbagliata).
+  // Init pigra: `useRef(creaGeneratoreId())` rieseguirebbe il generatore a ogni
+  // render, scartandolo — qui nasce una volta sola.
+  const generaId = useRef<() => string>();
+  if (!generaId.current) generaId.current = creaGeneratoreId();
   // Le immagini conservate sul server per chi ha il Pro: cosa DIVERSA da
   // `images`, che vive nella pagina e muore con lei. Queste esistono ancora
   // domani, ed e' tutto il punto.
@@ -399,6 +443,94 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     }
   };
 
+  // ── RIPROVA IL SALVATAGGIO, E BASTA (voce 131, 13/8) ──────────────────────
+  //
+  // ⚠️ Non rigenera niente: rimanda al server **la stessa immagine** che il
+  // server ci ha appena consegnato, insieme alla **ricevuta firmata** che il
+  // server aveva emesso per lei. La chiave del file sta dentro la ricevuta e da
+  // qui non si vede: due riprove non producono due immagini, non consumano una
+  // seconda operazione e non aggiungono una seconda riga.
+  //
+  // ⚠️ IL MECCANISMO STA IN `lib/riprova-tenuta-client.ts`, NON QUI (15/8).
+  // Era scritto due volte — la stessa riprova vive anche nella barra
+  // dell'editor — e il commento che stava proprio qui avvertiva già che due
+  // copie divergono al primo difetto corretto in una sola. L'annullamento era
+  // quel difetto: il contatore dei tentativi scartava sì la risposta tardiva,
+  // ma la richiesta precedente **restava in volo** — un data URL da megabyte
+  // che continua a salire — e su una pagina lasciata non la fermava nessuno.
+  // Adesso la sostituzione e l'uscita chiudono la connessione, il tentativo
+  // superato non può più riscrivere lo schermo, e un annullamento nostro non si
+  // traveste da guasto sotto gli occhi di chi guarda.
+  //
+  // ⚠️ E IL DOPPIO CLIC SI FERMA ANCORA QUI, NON CON `disabled` (13/8, tenuto
+  // il 15/8). Il pulsante diventa `disabled` al render **successivo**: due
+  // pressioni dentro lo stesso fotogramma leggono lo stesso `image`, vedono
+  // tutte e due «da riprovare» e partirebbero tutte e due. L'annullamento non
+  // basta a fermarle — chiude una richiesta che è già partita, e il server ne
+  // ha comunque viste due. La guardia sincrona vive adesso in
+  // `creaScattoRiprove`, insieme al resto, invece che riscritta qui.
+  const caricaTenuteRef = useRef(caricaTenute);
+  useEffect(() => {
+    caricaTenuteRef.current = caricaTenute;
+  }, [caricaTenute]);
+
+  // ⚠️ IL GESTORE NASCE E MUORE COL MONTAGGIO, non al primo render. In
+  // sviluppo React monta, smonta e rimonta apposta (`reactStrictMode`, acceso
+  // per impostazione predefinita): un gestore creato una volta sola sarebbe
+  // quello **già smontato** dal primo ciclo, e la riprova smetterebbe di
+  // partire senza che nessun errore lo dica. Crearlo qui lo lega al ciclo di
+  // vita vero, che è anche l'unico posto da cui si può chiudere davvero.
+  const gestore = useRef<GestoreRiprove | null>(null);
+  /** Il cancello del doppio clic: nasce da QUEL gestore, e muore con lui. */
+  const scatto = useRef<ScattoRiprove | null>(null);
+  useEffect(() => {
+    const attuale = creaGestoreRiprove({
+      invia: (richiesta, signal) =>
+        fetch("/api/ai/immagini/riprova", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(richiesta),
+          // ⚠️ È QUESTA RIGA. Senza, `abort()` chiuderebbe soltanto una
+          // promessa nostra e la richiesta continuerebbe a viaggiare lo stesso.
+          signal,
+        }).then(async (response) => ({
+          ok: response.ok,
+          stato: response.status,
+          corpo: (await response.json().catch(() => ({}))) as { ok?: boolean },
+        })),
+      // ⚠️ Correzione C: si applica alla SOLA immagine la cui tenuta mostra
+      // ancora QUELLA ricevuta — non a un `image.id` derivato da lista+prompt,
+      // che collide dopo una rimozione o con due prompt uguali. Una ricevuta
+      // obsoleta (nessuna immagine la mostra più) non aggiorna niente.
+      aggiorna: (ricevuta, fase) =>
+        setImages((current) => applicaFaseARicevuta(current, ricevuta, fase)),
+      // L'elenco si rilegge dal SERVER: è lui a sapere che cosa ha davvero, e
+      // la striscia qui sotto deve dire quello, non quello che il browser crede
+      // di aver mandato.
+      suRecupero: () => void caricaTenuteRef.current(),
+    });
+    gestore.current = attuale;
+    scatto.current = creaScattoRiprove(attuale);
+    // ⚠️ L'USCITA DI SCENA. Senza, la richiesta sopravvive alla pagina che
+    // l'ha chiesta e la sua risposta cerca uno stato che non c'è più.
+    return () => {
+      gestore.current?.smonta();
+      gestore.current = null;
+      scatto.current = null;
+    };
+  }, []);
+
+  const riprovaSalvataggio = useCallback((image: Generated) => {
+    if (image.tenuta.fase !== "da-riprovare") return;
+    // ⚠️ `premi` e non `riprova`: il cancello si chiude adesso, nell'istante
+    // del clic, e la seconda pressione dello stesso fotogramma non manda niente.
+    scatto.current?.premi(image.tenuta.ricevuta, {
+      ricevuta: image.tenuta.ricevuta,
+      data: image.url,
+      prompt: image.prompt,
+    });
+  }, []);
+
   const generate = async () => {
     setBusy(true);
     setError(null);
@@ -429,6 +561,12 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         messaggio?: string;
         width?: number;
         height?: number;
+        tenuta?: string;
+        conservazione?: {
+          stato?: string;
+          motivo?: string;
+          ricevuta?: string;
+        };
       };
       if (!body.data) {
         // Il messaggio del servizio, se c'è, vale più di un nostro generico:
@@ -468,14 +606,26 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         setError(`Non riuscita: ${spiegaProporzioneSbagliata(chiesta, misura)}`);
         return;
       }
+      // ⚠️ LA RIPROVA SI OFFRE **SOLO** SE IL SERVER MANDA LA RICEVUTA (131).
+      // La sua presenza è l'offerta: senza ricevuta non c'è niente da ripetere,
+      // e dedurla da uno stato vorrebbe dire poterla dedurre male — per esempio
+      // mostrando un cartello di guasto a chi usa il piano gratuito, che la
+      // conservazione non l'ha mai comprata. E manca anche quando il server non
+      // ha potuto firmarla: allora si dice che non è stata messa via, e non si
+      // offre una riprova che nessuno saprebbe verificare.
+      // ⚠️ Correzione B: un fallimento SENZA ricevuta non è muto. La ricevuta
+      // resta l'offerta della riprova, ma se manca e la conservazione è
+      // «fallita» si dice comunque «generata ma non salvata» — senza pulsante.
+      const id = generaId.current!();
       setImages((current) => [
         {
-          id: `${current.length}-${prompt.slice(0, 12)}`,
+          id,
           url: body.data as string,
           prompt,
           ratio,
           width: misura.width,
           height: misura.height,
+          tenuta: tenutaDaConservazione(body.conservazione),
         },
         ...current,
       ]);
@@ -825,6 +975,82 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     </button>
                   </span>
                 </figcaption>
+
+                {/* ── IL SALVATAGGIO NON È RIUSCITO (voce 131, 13/8) ────────
+                    ⚠️ AMBRA E NON ROSSO, e non è una scelta di gusto: la
+                    generazione **è riuscita** e l'immagine è lì sopra, intera
+                    e scaricabile. Un riquadro rosso direbbe «è andata male» di
+                    una cosa andata bene, e la prima reazione sarebbe
+                    rigenerare — cioè pagare una seconda operazione per un
+                    problema nostro.
+                    ⚠️ E sta DENTRO la figura, sotto la sua immagine: con più
+                    risultati in pagina un avviso in cima non direbbe di quale. */}
+                {mostraAvvisoTenuta(image.tenuta) ? (
+                  // ⚠️ `role="alert"`: l'immagine è generata ma NON salvata, e
+                  // va annunciato anche a chi non guarda lo schermo — con o
+                  // senza riprova (Correzione B). Il pulsante compare solo quando
+                  // c'è una ricevuta e l'esito è ancora ripetibile (Correzione D):
+                  // senza, una riprova fallirebbe comunque e non si offre.
+                  <div
+                    data-testid="genera-tenuta-avviso"
+                    role="alert"
+                    aria-live="assertive"
+                    className="border-t border-amber-800/60 bg-amber-950/40 px-4 py-3.5"
+                  >
+                    <p className="text-[15px] font-semibold leading-6 text-amber-100">
+                      Generata, ma non è finita fra le tue immagini.
+                    </p>
+                    {mostraRiprovaTenuta(image.tenuta) ? (
+                      <>
+                        <p className="mt-1 text-[14.5px] leading-6 text-amber-200/90">
+                          Non l&apos;hai persa: è qui sopra e la puoi scaricare
+                          adesso. Se ricarichi la pagina, però, sparisce. La
+                          riprova rimette via{" "}
+                          <strong className="font-semibold">questa</strong>{" "}
+                          immagine: non ne genera un&apos;altra e non consuma una
+                          seconda operazione.
+                        </p>
+                        <button
+                          type="button"
+                          data-testid="genera-tenuta-riprova"
+                          disabled={image.tenuta.fase === "in-corso"}
+                          aria-busy={image.tenuta.fase === "in-corso"}
+                          onClick={() => void riprovaSalvataggio(image)}
+                          className="mt-3 inline-flex items-center gap-2 rounded-lg border border-amber-500/60 bg-amber-500/15 px-4 py-2 text-[14.5px] font-semibold text-amber-100 transition hover:bg-amber-500/25 disabled:opacity-60"
+                        >
+                          {image.tenuta.fase === "in-corso" ? (
+                            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Save className="size-4" aria-hidden="true" />
+                          )}
+                          {image.tenuta.fase === "in-corso"
+                            ? "Sto salvando…"
+                            : "Riprova il salvataggio"}
+                        </button>
+                      </>
+                    ) : (
+                      // Senza ricevuta (o dopo un rifiuto definitivo) non si
+                      // offre una riprova che il server rifiuterebbe comunque:
+                      // si dice soltanto che l'immagine non è stata messa via.
+                      <p className="mt-1 text-[14.5px] leading-6 text-amber-200/90">
+                        Non l&apos;hai persa: è qui sopra e la puoi scaricare
+                        adesso, ma se ricarichi la pagina sparisce.
+                      </p>
+                    )}
+                  </div>
+                ) : null}
+
+                {image.tenuta.fase === "recuperata" && (
+                  <p
+                    data-testid="genera-tenuta-ok"
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-center gap-2 border-t border-emerald-800/60 bg-emerald-950/40 px-4 py-3 text-[14.5px] leading-6 text-emerald-200"
+                  >
+                    <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                    Salvata. La ritrovi qui sotto, fra le tue immagini.
+                  </p>
+                )}
               </figure>
             ))}
           </div>

@@ -379,38 +379,60 @@ vestito buono. E il criterio del progetto per costruirli era altrettanto
 netto: mai coordinate che nessuno ha visto rendere.
 
 ### I tre hero
-**Hero lancio prodotto** (1920×1080, tech scuro): gerarchia completa —
-kicker, titolo Anton su due righe, sottotitolo, pulsante pill, nota di
-garanzia, e due anelli decorativi che mostrano il colore d'accento.
-**Hero conferenza** (1920×1080): blocco verticale scuro a sinistra col
-titolo Playfair, data gigante Oswald a destra con filetto e dettagli,
-badge «BIGLIETTI» contornato. **Hero studio minimal** (1920×1080):
-carta chiara, segni d'angolo come una stampa tipografica, Montserrat maiuscolo
-spaziata e la parola d'accento in Caveat. Nessuna immagine: sopravvivono
-offline e in demo, e ogni parola resta un livello che si sposta.
+**Hero lancio prodotto** (1920×1080, fondo #0B1220): 13 livelli — segno e
+scritta del logo (segnaposto), etichetta, titolo Anton su tre righe
+(«Il futuro / del design, / oggi.»), sottotitolo, pulsante rettangolare ad
+angoli morbidi con la sua scritta, nota di garanzia, barra d'accento, due
+cerchi decorativi e una **cornice vuota** (`picture-frame`) da riempire con
+una propria fotografia. Font: Anton, Space Grotesk, Poppins.
+**Hero conferenza** (1920×1080): 13 livelli — pannello verticale scuro
+(#14213D) a sinistra col titolo Playfair Display, etichetta e filetto,
+sottotitolo Montserrat, badge «BIGLIETTI» contornato; a destra la data gigante
+Oswald («15» corpo 260 e «OTTOBRE 2026»), un filo e i dettagli, e in fondo un
+contatto in Caveat sul dominio riservato `example.com`.
+**Hero studio minimal** (1920×1080): 14 livelli — carta chiara (#FAFAF7),
+quattro segni d'angolo (due filetti ciascuno) come una stampa tipografica,
+«STUDIO» in Montserrat maiuscolo spaziato, la parola d'accento «creativo» in
+Caveat, filo, descrizione e piede in Poppins. **Nessuna immagine incorporata**
+in nessuno dei tre (solo rettangoli, cerchi e testo, coi font già self-hostati):
+sopravvivono offline e in demo, e ogni parola resta un livello che si sposta.
 
 ### Il metodo: costruiti e verificati nell'editor vero
 I JSON nascono da un generatore con i campi identici ai template esistenti,
 ma **la verità è il render**: `scripts/renders-hero.mjs` apre /demo, carica
 ogni hero con `window.__ed.loadJson` — cioè la normalizzazione vera che usano
-i progetti delle persone — conta gli oggetti vivi (11, 13, 15) e **ritaglia
-la miniatura dal render di fabric stesso** (`toDataURL` sull'area dell'oggetto
-`clip`): 960×540, sedicesimi esatti, come la convenzione del catalogo
-(506×632 per un 1080×1350). Nessuna miniatura disegnata a mano.
+i progetti delle persone — conta gli oggetti vivi (13, 13, 14) e **ritaglia
+la miniatura dal render di fabric stesso** (`toDataURL` sul riquadro
+dell'oggetto `clip`, cioè il foglio, non l'elemento canvas della pagina):
+960×540, cioè metà esatta del foglio (`SCALA_MINIATURA = 0.5`) e quindi le
+stesse proporzioni 16:9 del foglio. Nessuna miniatura disegnata a mano.
 
-⚠️ Due difetti trovati durante la costruzione, entrambi corretti: la prima
-ripresa ritagliava la finestra invece della pagina (il pulsante spariva), e
-la vetrina della landing tagliava a 8 — i tre hero, ultimi dell'elenco, non
-sarebbero MAI comparsi: un lavoro consegnato e invisibile. La vetrina passa a
-11 e la e2e che conta le card passa da 8 a 11 con lei.
+⚠️ Un difetto trovato durante la costruzione e corretto: la prima ripresa
+ritagliava la finestra invece del foglio (il pulsante spariva).
+⚠️ **Un secondo difetto resta APERTO.** La vetrina della landing
+(`src/app/(marketing)/localized-landing.tsx`) taglia a 8 e i tre hero sono gli
+ultimi tre dei 17 built-in: nella vetrina non compaiono. Alzare il taglio a 11
+— come era stato tentato — **non li fa comparire**, perché stanno in posizione
+15, 16 e 17; servirebbe 17, o un ordinamento che li porti davanti. Qui la
+vetrina resta a 8 e la e2e resta a 8 con lei: nessuna delle due finge una
+visibilità che non c'è. I tre hero sono comunque raggiungibili dal catalogo
+modelli, che parte da `BUILTIN_TEMPLATES` intero
+(`src/features/templates/catalog.ts`), senza tagli.
 
 ### Prove
-`tsc` pulito, eslint pulito. `tests/hero-templates.test.ts` 4/4: i tre id con
-nome e misure, **almeno 8 oggetti vivi e 4 testi** per dire «a livelli»
-(gerarchia tipografica, non un'immagine sola), le miniature esistono su
-disco (una card senza file è un gradiente finto), gli id unici.
-`tests/template-builtin-differito.test.ts` aggiornato ai 17 built-in.
-`e2e/test-landing-templates.mjs` a 11 card. `scripts/renders-hero.mjs`
+`tsc` pulito, eslint pulito. `tests/hero-templates.test.ts` è **otto prove**:
+i tre id con nome, misure e miniatura di convenzione (più gli id unici del
+catalogo); la misura dichiarata uguale al foglio dentro il JSON; il `clipPath`
+presente e coincidente col foglio; **almeno 8 oggetti vivi e 4 testi** e zero
+oggetti `image` per dire «a livelli» (gerarchia tipografica, non un'immagine
+sola), tutti nominati, selezionabili, non bloccati e non invisibili; nessun
+livello fuori dal foglio; il testo dentro la zona sicura «web» con contrasto e
+corpo misurati dalle funzioni vere del prodotto; le miniature PNG esistenti,
+con le proporzioni del foglio, lato ≥600 px e >10 kB (una card senza file è un
+gradiente finto); nessun recapito reale, nessun URL remoto, nessuna immagine
+incorporata. `tests/template-builtin-differito.test.ts` aggiornato ai 17
+built-in. `e2e/test-landing-templates.mjs` resta a 8 card (vedi sopra).
+`scripts/renders-hero.mjs`
 riuscito 3/3 sull'editor vero, build di produzione verde, suite completa
 verde. ⚠️ **Il giudizio estetico finale non è mio**: le miniature
 (`public/templates/hero-*.png`) sono lì da guardare — il render è provato,

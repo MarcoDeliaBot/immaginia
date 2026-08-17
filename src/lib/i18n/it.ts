@@ -2475,4 +2475,8 @@ export const it: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "non contiene temi",
   "planner.temi.inCorso": "Sto applicando la scelta…",
   "planner.temi.passoRemotoFatto": "La modifica nel tuo account è già salvata. Resta solo il passo su questo dispositivo: riprova la stessa scelta.",
+  "ai.tenuta.titolo": "Generata, ma non è finita fra le tue immagini.",
+  "ai.tenuta.spiega": "Non l'hai persa: è già sulla tela. La riprova salva questa stessa immagine — non ne genera un'altra e non consuma una seconda operazione.",
+  "ai.tenuta.riprova": "Riprova il salvataggio",
+  "ai.tenuta.ok": "Salvata. La ritrovi fra le tue immagini.",
 };

@@ -2475,4 +2475,8 @@ export const is: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "inniheldur engin þemu",
   "planner.temi.inCorso": "Beiti valinu þínu…",
   "planner.temi.passoRemotoFatto": "Breytingin á reikningnum þínum er þegar vistuð. Aðeins skrefið í þessu tæki er eftir: endurtaktu sama valið.",
+  "ai.tenuta.titolo": "Búið til en ekki vistað meðal myndanna þinna.",
+  "ai.tenuta.spiega": "Þú hefur ekki tapað henni: hún er þegar á vinnusvæðinu. Ný tilraun vistar sömu mynd – hún býr ekki til nýja og eyðir ekki annarri aðgerð.",
+  "ai.tenuta.riprova": "Reyna að vista aftur",
+  "ai.tenuta.ok": "Vistað. Þú finnur hana meðal myndanna þinna.",
 };

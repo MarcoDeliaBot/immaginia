@@ -2475,4 +2475,8 @@ export const lt: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nėra jokių temų",
   "planner.temi.inCorso": "Taikau tavo pasirinkimą…",
   "planner.temi.passoRemotoFatto": "Pakeitimas tavo paskyroje jau išsaugotas. Liko tik žingsnis šiame įrenginyje: pakartok tą patį pasirinkimą.",
+  "ai.tenuta.titolo": "Sukurta, bet neįrašyta tarp tavo vaizdų.",
+  "ai.tenuta.spiega": "Jo nepraradai: jis jau darbo srityje. Pakartotinis bandymas įrašo tą patį vaizdą — jis nesukuria naujo ir nesunaudoja antros operacijos.",
+  "ai.tenuta.riprova": "Bandyti įrašyti dar kartą",
+  "ai.tenuta.ok": "Įrašyta. Rasi jį tarp savo vaizdų.",
 };

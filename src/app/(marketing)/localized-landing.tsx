@@ -73,11 +73,11 @@ const getLandingTemplates = unstable_cache(
       }));
       return {
         count: builtins.length + Number(totals[0]?.count ?? 0),
-        items: [...dynamicItems, ...builtins].slice(0, 11),
+        items: [...dynamicItems, ...builtins].slice(0, 8),
       };
     } catch {
       // Landing sempre disponibile anche durante una manutenzione Neon.
-      return { count: builtins.length, items: builtins.slice(0, 11) };
+      return { count: builtins.length, items: builtins.slice(0, 8) };
     }
   },
   ["landing-real-templates-v1"],

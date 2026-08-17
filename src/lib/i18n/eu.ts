@@ -2475,4 +2475,8 @@ export const eu: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ez du gairik",
   "planner.temi.inCorso": "Zure aukera aplikatzen…",
   "planner.temi.passoRemotoFatto": "Zure kontuko aldaketa gordeta dago jada. Gailu honetako urratsa baino ez da geratzen: errepikatu aukera bera.",
+  "ai.tenuta.titolo": "Sortu da, baina ez da zure irudien artean gorde.",
+  "ai.tenuta.spiega": "Ez duzu galdu: oihalean dago jada. Berriro saiatzeak irudi bera gordetzen du: ez du beste bat sortzen, ez du bigarren eragiketarik kontsumitzen.",
+  "ai.tenuta.riprova": "Saiatu berriro gordetzen",
+  "ai.tenuta.ok": "Gordeta. Zure irudien artean aurkituko duzu.",
 };

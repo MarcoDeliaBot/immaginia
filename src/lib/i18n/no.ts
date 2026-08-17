@@ -2475,4 +2475,8 @@ export const no: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "inneholder ingen temaer",
   "planner.temi.inCorso": "Bruker valget ditt…",
   "planner.temi.passoRemotoFatto": "Endringen på kontoen din er allerede lagret. Bare steget på denne enheten gjenstår: gjenta det samme valget.",
+  "ai.tenuta.titolo": "Generert, men ikke lagret blant bildene dine.",
+  "ai.tenuta.spiega": "Du har ikke mistet det: det ligger allerede på arbeidsflaten. Et nytt forsøk lagrer det samme bildet – det lager ikke et nytt og bruker ikke en ny operasjon.",
+  "ai.tenuta.riprova": "Prøv å lagre igjen",
+  "ai.tenuta.ok": "Lagret. Du finner det blant bildene dine.",
 };

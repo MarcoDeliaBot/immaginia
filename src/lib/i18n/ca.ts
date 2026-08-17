@@ -2475,4 +2475,8 @@ export const ca: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "no conté temes",
   "planner.temi.inCorso": "Aplicant la teva tria…",
   "planner.temi.passoRemotoFatto": "El canvi al teu compte ja està desat. Només queda el pas en aquest dispositiu: repeteix la mateixa tria.",
+  "ai.tenuta.titolo": "Generada, però no desada a les teves imatges.",
+  "ai.tenuta.spiega": "No l'has perduda: ja és al llenç. Tornar-ho a provar desa aquesta mateixa imatge; no en genera una de nova ni consumeix una segona operació.",
+  "ai.tenuta.riprova": "Torna a provar el desament",
+  "ai.tenuta.ok": "Desada. La trobaràs entre les teves imatges.",
 };

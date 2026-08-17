@@ -2475,4 +2475,8 @@ export const et: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ei sisalda teemasid",
   "planner.temi.inCorso": "Rakendan sinu valikut…",
   "planner.temi.passoRemotoFatto": "Muudatus sinu kontol on juba salvestatud. Jäänud on ainult samm selles seadmes: korda sama valikut.",
+  "ai.tenuta.titolo": "Loodud, kuid pole sinu piltide hulka salvestatud.",
+  "ai.tenuta.spiega": "Sa pole seda kaotanud: see on juba lõuendil. Uus katse salvestab sama pildi — see ei loo uut ega kuluta teist toimingut.",
+  "ai.tenuta.riprova": "Proovi uuesti salvestada",
+  "ai.tenuta.ok": "Salvestatud. Leiad selle oma piltide hulgast.",
 };

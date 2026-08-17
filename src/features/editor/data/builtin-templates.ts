@@ -35,13 +35,33 @@ import saldiBlocco from "./templates/saldi-blocco.json";
 import festivalArco from "./templates/festival-arco.json";
 import citazioneOnda from "./templates/citazione-onda.json";
 import menuRilievo from "./templates/menu-rilievo.json";
-// ── I TRE HERO (voce 15, 16/8) ──────────────────────────────────────────────
-// Le dimensioni 1920x1080 sono la hero di una pagina web, e il catalogo le
-// classifica da solo (categorySlugOf deriva la categoria dalle misure).
-// Costruiti con livelli veri — testo, rettangoli, nessuna immagine piatta —
-// e verificati rendendoli nell'editor vero: le miniature non sono disegnate,
-// sono ritagli del render vero (il criterio della voce: mai coordinate che
-// nessuno ha visto rendere).
+// ── I TRE HERO (voce 15) ────────────────────────────────────────────────────
+// 1920×1080 è il formato «Hero Full HD» del registro dei formati
+// (`features/hero/formati-hero.ts`): la testata a tutta larghezza di una
+// pagina web. Il catalogo pubblico li classifica da solo — `categorySlugOf`
+// deduce la categoria dalle proporzioni, e 16:9 finisce fra «presentazioni e
+// banner».
+//
+// ⚠️ NON sono JSON scritti a mano, e la differenza è tutta la voce. Nascono da
+// `scripts/renders-hero.mjs`, che li COSTRUISCE dentro l'editor vero (`/demo`,
+// `window.__ed`) e li serializza con `canvas.toJSON(JSON_KEYS)`: le misure del
+// testo le calcola Fabric coi font veri caricati, il foglio è quello che crea
+// l'editor, e la miniatura è il ritaglio del foglio — non una fotografia della
+// finestra. Per cambiarne uno si cambia il layout NELLO SCRIPT e lo si
+// rilancia: modificare il JSON a mano rimetterebbe in circolo le coordinate
+// che nessuno ha mai visto rendere.
+//
+// «Completamente modificabile» è il criterio della voce, e qui vuol dire che
+// ogni pezzo è un livello suo, con un nome leggibile nel pannello livelli:
+// fondo, decorazioni, occhiello, titolo, sottotitolo, pulsante (rettangolo e
+// scritta SEPARATI, così il colore si cambia senza rifare il testo), note.
+// Niente immagini cotte dentro: l'unico spazio per una fotografia è una
+// cornice porta-foto VUOTA dentro «Hero lancio prodotto».
+//
+// I testi stanno tutti nella zona sicura di una hero web
+// (`features/hero/zone-sicure.ts`): è la parte che sopravvive a 16:9, 3:2 e
+// 4:3, cioè a come i temi ritagliano la stessa immagine su schermi diversi.
+// Lo pretende `tests/hero-templates.test.ts`, insieme al contrasto WCAG.
 import heroLancio from "./templates/hero-lancio.json";
 import heroConferenza from "./templates/hero-conferenza.json";
 import heroStudio from "./templates/hero-studio.json";
@@ -196,7 +216,7 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
   },
   {
     id: "builtin-hero-conferenza",
-    name: "Hero conferenza — web",
+    name: "Hero evento — web",
     json: asJson(heroConferenza),
     width: 1920,
     height: 1080,
@@ -205,7 +225,7 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
   },
   {
     id: "builtin-hero-studio",
-    name: "Hero studio minimal — web",
+    name: "Hero studio creativo — web",
     json: asJson(heroStudio),
     width: 1920,
     height: 1080,

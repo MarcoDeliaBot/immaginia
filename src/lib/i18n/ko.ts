@@ -2387,4 +2387,8 @@ export const ko: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "테마가 없습니다",
   "planner.temi.inCorso": "선택을 적용하는 중…",
   "planner.temi.passoRemotoFatto": "계정의 변경 사항은 이미 저장되었습니다. 이 기기에서의 단계만 남았습니다. 같은 선택을 다시 시도하세요.",
+  "ai.tenuta.titolo": "생성했지만 내 이미지에 저장하지 못했습니다.",
+  "ai.tenuta.spiega": "잃어버린 것은 아닙니다. 이미 캔버스에 있습니다. 다시 시도하면 같은 이미지를 저장할 뿐, 새로 생성하지 않고 두 번째 작업도 소모하지 않습니다.",
+  "ai.tenuta.riprova": "저장 다시 시도",
+  "ai.tenuta.ok": "저장했습니다. 내 이미지에서 찾을 수 있습니다.",
 };

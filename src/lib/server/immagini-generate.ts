@@ -30,9 +30,17 @@ import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import {
+  motivoDaErrore,
+  type EsitoConservazione,
+} from "@/lib/conservazione-generata";
 import { TETTO_IMMAGINI_PRO, daPotare } from "@/lib/immagini-tenute";
 import { dimenticaFile, registraFile } from "@/lib/server/spazio";
-import { pianoPerLeQuote } from "@/lib/server/abbonamento";
+import {
+  pianoPerLeQuote,
+  pianoPerLeQuoteConStato,
+  type StatoPiano,
+} from "@/lib/server/abbonamento";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage } from "@/lib/storage";
 import { scriviConTetto } from "@/lib/server/storage-guard";
@@ -108,11 +116,22 @@ const distruggi = async (chiave: string): Promise<void> => {
 };
 
 /**
- * Salva un'immagine appena generata, se questa persona ha diritto a tenerla.
+ * ⚠️ IN QUESTO FILE CI SONO **DUE** FUNZIONI CHE CONSERVANO, E NON È UN REFUSO
+ * (riconciliazione del 17/8). La voce 131 è stata scritta due volte, in
+ * parallelo, da due sessioni che non si vedevano:
  *
- * Torna l'indirizzo con cui rileggerla, oppure `null` — che NON e' un errore:
- * vuol dire «questa persona non ha il Pro», che e' il caso normale oggi.
+ *   - `salvaImmagineGenerataConEsito` — la versione integrata su `main` il
+ *     17/8. Decide da sé la chiave (UUID, oppure il checksum dei byte quando
+ *     `deterministica`), e distingue «non previsto / spazio / errore».
+ *   - `salvaImmagineGenerata` — la versione di questo ramo. Riceve la chiave
+ *     di idempotenza **da fuori**, e distingue anche il piano **ignoto** (il
+ *     database muto), che nell'altra ricade in «gratis» cioè nel silenzio.
+ *
+ * Le due non si chiamano fra loro e hanno chiamanti disgiunti, quindi
+ * convivono senza rompersi. **Ma una delle due va scelta**: tenerne due è un
+ * debito, non un disegno. La scelta è di Marco, ed è scritta in `CONTINUA.md`.
  */
+
 /**
  * VOCE 131 — l'esito della conservazione, DISTINTO: «non previsto» (piano
  * gratis, nessuna conservazione prevista), «spazio» (previsto anche lui:
@@ -206,27 +225,127 @@ export const salvaImmagineGenerataConEsito = async (
 };
 
 /**
- * Il nome storico: torna l'indirizzo oppure `null` — che NON e' un errore:
- * vuol dire «questa persona non ha il Pro» o «non e' riuscita», e i due
- * casi si distinguono col la funzione ConEsito.
+ * Salva un'immagine appena generata, se questa persona ha diritto a tenerla.
+ *
+ * ── ⚠️ TRE ESITI, NON DUE (voce 131, 13/8) ──
+ * Fino al 13/8 tornava `string | null`, e quel `null` diceva insieme «il piano
+ * non la prevede», «non c'e' nessuna sessione» e «ci ho provato e non ci sono
+ * riuscito». Chi chiamava non poteva distinguerli, quindi taceva anche nel
+ * terzo caso — che e' l'unico in cui qualcuno voleva sapere qualcosa, e
+ * l'unico in cui ha senso offrire una riprova.
+ *
+ * ── LA CHIAVE ARRIVA DA FUORI, E NON E' UN DETTAGLIO ──
+ * Prima era un `randomUUID()` fatto qui dentro. Adesso e' la **chiave di
+ * idempotenza** decisa da chi consegna: e' cio' che rende la riprova la
+ * ripetizione dello stesso salvataggio invece di uno nuovo. Due tentativi non
+ * producono due file, non prenotano due volte i byte (`scriviConTetto` trova la
+ * riga confermata e salta il `PUT`) e non aggiungono una seconda riga
+ * (`ON CONFLICT DO NOTHING`).
+ *
+ * ⚠️ **MA NON BASTA LA CHIAVE**, e per due giorni qui c'era scritto di si'. Il
+ * nome dell'oggetto e' `<chiave>.<estensione>`, e l'estensione la decide
+ * `estensione(contentType)`: con un `contentType` diverso la stessa chiave
+ * produce un nome diverso, cioe' un secondo oggetto. Chi chiama normalizza il
+ * tipo sui byte (`tipoImmagineReale`) prima di arrivare qui — e' li' che
+ * l'idempotenza si regge davvero.
+ *
+ * ⚠️ **La politica di conservazione non cambia**: si salva solo per chi ha il
+ * Pro secondo `pianoPerLeQuote`, dentro la quota del suo piano, con la potatura
+ * al tetto. Cambia soltanto che cosa si RACCONTA di com'e' andata.
+ *
+ * ⚠️ **E IL LIMITE CHE QUI C'ERA SCRITTO, ADESSO CHIUSO** (15/8). Fino a oggi
+ * questa riga diceva: quando il database non risponde, `pianoPerLeQuote`
+ * risponde «gratis» per scelta sua, quindi si esce con «non prevista» e nessun
+ * avviso — anche per un abbonato. Era vero, ed era il buco piu' grosso rimasto
+ * nella voce: proprio nel guasto che questa funzione esiste per raccontare, a
+ * chi paga si rispondeva col silenzio riservato a chi non ha comprato niente.
+ *
+ * Adesso il piano si chiede con `pianoPerLeQuoteConStato`, che ha un terzo
+ * esito — «non lo so» — e quel terzo esito esce come guasto vero, con la sua
+ * ricevuta e la sua riprova. La prudenza di `pianoDi` resta intatta dov'era
+ * giusta: per lo SPAZIO il ripiego continua a rispondere «gratis», e nessuna
+ * quota si apre per un database muto.
+ *
+ * ⚠️ E l'avviso non nomina nessun piano: e' la stessa frase per tutti. Il
+ * timore vecchio — «un cartello di guasto davanti a chi non ha mai comprato la
+ * conservazione» — non si avvera, perche' chi ha un piano leggibile e gratuito
+ * continua a passare per «non prevista», in silenzio. Il cartello lo vede solo
+ * chi si trova davanti un registro che non risponde, che e' una cosa vera per
+ * chiunque la incontri.
  */
 export const salvaImmagineGenerata = async (
   userId: string,
+  chiaveConservazione: string,
   dati: Buffer | Uint8Array,
   contentType: string,
   prompt: string,
   width: number,
   height: number,
-): Promise<string | null> => {
-  const esito = await salvaImmagineGenerataConEsito(
-    userId,
-    dati,
-    contentType,
-    prompt,
-    width,
-    height,
-  );
-  return esito.stato === "conservata" ? esito.url : null;
+  /** Iniettabile per le prove: e' l'unica cosa che tocca il mondo prima del rifiuto. */
+  leggiPiano: (userId: string) => Promise<StatoPiano> = pianoPerLeQuoteConStato,
+): Promise<EsitoConservazione> => {
+  try {
+    // Una lettura sola: la stessa risposta serve al permesso e alla quota, e
+    // chiederla due volte era un viaggio in piu' su Neon per lo stesso dato.
+    const piano = await leggiPiano(userId);
+
+    // ⚠️ L'IGNOTO PRIMA DI TUTTO, e non e' un ordine qualunque: se si guardasse
+    // prima «e' gratis?» si ricadrebbe esattamente nel difetto di ieri, perche'
+    // il ripiego di un database muto ha proprio la forma di un piano gratuito.
+    // Qui non c'e' nessun piano da guardare: non lo sappiamo, e lo si dice.
+    if (piano.stato === "ignoto") {
+      return { stato: "fallita", motivo: "stato-non-verificabile" };
+    }
+    if (piano.piano === "gratis") return { stato: "non-prevista" };
+
+    // ⚠️ Dal tetto (8/8): prima controllava il PIANO ma non lo SPAZIO, quindi
+    // un utente pagante poteva generare oltre la propria quota.
+    const chiave = chiaveGenerata(userId, chiaveConservazione, estensione(contentType));
+    await scriviConTetto({
+      chiave: chiave,
+      userId,
+      dati: Buffer.from(dati),
+      contentType,
+      quotaUtente: spazioDelPiano(piano.piano),
+    });
+
+    try {
+      // ⚠️ `ON CONFLICT DO NOTHING` E' CIO' CHE RENDE LA RIPROVA INNOCUA.
+      // La chiave e' la chiave primaria della tabella: una seconda riprova —
+      // o due clic partiti insieme — trovano la riga gia' scritta e non ne
+      // aggiungono un'altra. Senza, la stessa immagine comparirebbe due volte
+      // nell'elenco e mangerebbe due posti del tetto.
+      await db.execute(sql`
+        INSERT INTO "immagine_generata"
+          ("chiave", "userId", "prompt", "width", "height")
+        VALUES (${chiave}, ${userId}, ${prompt.slice(0, 500)}, ${width}, ${height})
+        ON CONFLICT ("chiave") DO NOTHING
+      `);
+    } catch (errore) {
+      // La riga non c'e': l'oggetto non deve restare orfano nel bucket.
+      console.error("[immagini] riga non scritta, ritiro l'oggetto", errore);
+      try {
+        await getStorage().delete(chiave);
+        // ⚠️ E ANCHE LA RIGA DI `user_file`, CHE PRIMA RESTAVA (8/8).
+        // `scriviConTetto` l'ha gia' scritta poco sopra: ritirare solo
+        // l'oggetto lasciava una riga che punta al nulla e che mangiava la
+        // quota di quella persona **per sempre**, senza nessun file dietro.
+        // Si chiama dopo la cancellazione, mai prima.
+        await dimenticaFile(chiave);
+      } catch {}
+      // ⚠️ Ritirare l'oggetto e' anche cio' che rende la riprova pulita: il
+      // prossimo tentativo riparte da zero sulla stessa chiave, invece di
+      // trovarsi davanti un file confermato senza riga che lo nomini.
+      return { stato: "fallita", motivo: "registro" };
+    }
+
+    await potaImmagini(userId);
+    return { stato: "conservata", indirizzo: indirizzo(chiave) };
+  } catch (errore) {
+    // Non si propaga MAI: l'immagine e' gia' stata generata e va consegnata.
+    console.error("[immagini] salvataggio fallito", errore);
+    return { stato: "fallita", motivo: motivoDaErrore(errore) };
+  }
 };
 
 /** Applica il tetto. Separata perche' la regola e' provata a parte. */

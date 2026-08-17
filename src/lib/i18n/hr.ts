@@ -2475,4 +2475,8 @@ export const hr: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "ne sadrži teme",
   "planner.temi.inCorso": "Primjenjujem tvoj odabir…",
   "planner.temi.passoRemotoFatto": "Promjena na tvom računu već je spremljena. Ostaje samo korak na ovom uređaju: ponovi isti odabir.",
+  "ai.tenuta.titolo": "Stvoreno, ali nije spremljeno među tvoje slike.",
+  "ai.tenuta.spiega": "Nisi je izgubio: već je na platnu. Ponovni pokušaj sprema istu sliku — ne stvara novu i ne troši drugu operaciju.",
+  "ai.tenuta.riprova": "Pokušaj ponovno spremiti",
+  "ai.tenuta.ok": "Spremljeno. Naći ćeš je među svojim slikama.",
 };

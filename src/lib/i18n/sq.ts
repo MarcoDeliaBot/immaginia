@@ -2472,4 +2472,8 @@ export const sq: Record<TranslationKey, string> = {
   "planner.temi.errore.nessunTema": "nuk përmban tema",
   "planner.temi.inCorso": "Po zbatoj zgjedhjen tënde…",
   "planner.temi.passoRemotoFatto": "Ndryshimi në llogarinë tënde është ruajtur tashmë. Mbetet vetëm hapi në këtë pajisje: provo sërish të njëjtën zgjedhje.",
+  "ai.tenuta.titolo": "U krijua, por nuk u ruajt te imazhet e tua.",
+  "ai.tenuta.spiega": "Nuk e ke humbur: është tashmë në tabelë. Riprovimi ruan pikërisht këtë imazh — nuk krijon një të ri dhe nuk harxhon një veprim të dytë.",
+  "ai.tenuta.riprova": "Riprovo ruajtjen",
+  "ai.tenuta.ok": "U ruajt. Do ta gjesh te imazhet e tua.",
 };
