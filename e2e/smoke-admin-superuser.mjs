@@ -77,10 +77,10 @@ async function scenario(ruoloMe) {
 // 2) superuser: il pannello si carica davvero
 {
   const { pg, errori } = await scenario("superuser");
-  await pg.waitForSelector('[data-testid="admin-authed"], table, main table', {
-    timeout: 10_000,
-  }).catch(() => {});
-  const dentro = (await pg.locator("table").count()) > 0;
+  // con i dati burattinati vuoti le tabelle non nascono: «dentro» lo dice
+  // la testata della console, che esiste solo da autenticati
+  await pg.waitForSelector('[data-testid="admin-topbar"]', { timeout: 10_000 });
+  const dentro = (await pg.locator('[data-testid="admin-topbar"]').count()) === 1;
   check(dentro, "il superuser vede il pannello con i dati");
   check(
     (await pg.locator('[data-testid="admin-key"]').count()) === 0,

@@ -65,6 +65,7 @@ const PAGINE = {
   support: ["/dev/support-preview"],
   rep: ["/dev/reputazione-preview"],
   video: ["/video"],
+  vva: ["/converti-video-audio"],
   cockpit: ["/dev/dashboard-preview"],
   dash: ["/dev/dashboard-preview"],
   social: ["/gallery", "/dev/dashboard-preview"],
