@@ -154,6 +154,13 @@ minuti con 202 potenziali colpevoli, PRIMA si legge la riga di comando
 che npm ha davvero eseguito — il colpevole stava lì, in testa alla
 riga, da due fusioni.
 
+**23:52, LA CORSA BUONA.** Riparato lo script, la pubblicazione ripartita
+da ZCode è passata per intero: check verde, staging con TUTTE le suite
+del browser verdi, backup riuscito, push `aee770df..6b381b93` su GitHub,
+deploy Vercel. Verificato sul vivo: la roadmap pubblica dice «Aggiornata
+17 agosto 2026». Con la pubblicazione, la **160 è CHIUSA** — e la **165
+(sorpasso audio) si può aprire**, com'era il patto.
+
 ## 17 agosto 2026 (terzo blocco) — ZCode: la pubblicazione riparata, e il video arriva sulla tela (159)
 
 **Due cose in un blocco solo, perché la seconda nasce dalla prima.**
