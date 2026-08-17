@@ -43,7 +43,12 @@ test("157: il menu utente mostra il pannello solo al superuser", () => {
 });
 
 test("157: la pagina /admin dà all'admin un messaggio, non il modulo della chiave", () => {
-  const sorgente = leggi("src/app/admin/page.tsx");
+  // la pagina e i suoi componenti estratti (il tetto di righe li ha spostati
+  // in file loro): la garanzia è dell'insieme, e l'insieme si legge insieme
+  const sorgente =
+    leggi("src/app/admin/page.tsx") +
+    leggi("src/app/admin/admin-solo-superuser.tsx") +
+    leggi("src/app/admin/admin-modulo-chiave.tsx");
   assert.match(sorgente, /if \(me\?\.role === "admin"\) \{ setSoloAdmin\(true\);/);
   assert.match(sorgente, /data-testid="admin-solo-superuser"/);
   assert.match(sorgente, /Solo il superuser apre il pannello di controllo/);
