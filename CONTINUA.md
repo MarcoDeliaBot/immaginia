@@ -77,6 +77,196 @@ gruppi delle suite verdi. ⚠️ La voce NON si chiude con il codice: il criteri
 di Marco è la prova a fuoco VERDE e la pubblicazione — quest'ultima è sua,
 dal pannello.
 
+## 17 agosto 2026 (sera, secondo giro) — i numeri finali, e le tre decisioni che restavano aperte
+
+*(ramo `claude/roadmap-161-164`, terzo commit. **Solo documenti e code**: nessun
+codice di prodotto, niente push, niente pubblicazione.)*
+
+**Marco ha chiuso in un pomeriggio le tre cose che la mattina erano ancora
+aperte, e ha abbassato un numero.** Il blocco di poche ore fa registrava le
+quattro decisioni; questo registra le correzioni e le chiusure, e sono la parte
+che conta davvero perché toccano ciò che il cliente legge.
+
+**1. I numeri, definitivi.** Free 40 al mese e circa 5 al giorno, Pro 400 e 25
+al giorno, **Ultra 1.200** al mese e nessun tetto giornaliero. Il 1.200 è
+**abbassato da Marco**: la voce diceva 1.500, ed è ancora 1.500 nel codice.
+⚠️ **Il listino NON è stato toccato oggi, ed è una scelta scritta**: `aiMese:
+1_500` sta in `src/features/prezzi/listino.ts` (riga 118) e la cifra è ripetuta
+in altri cinque punti, fra cui la riga di vendita «*1.500 operazioni AI al mese:
+quasi quattro volte il Pro*» in `src/features/prezzi/prezzi.ts` — che con 1.200
+diventa **tre** volte, quindi non basta sostituire il numero, cambia la frase.
+Quello è il listino che alimenta la pagina pubblica dei prezzi: farlo passare
+dentro un commit di documenti significherebbe cambiare i prezzi senza che
+nessuno lo veda nel messaggio del commit. Sta registrato dentro la voce 162 con
+i sei posti elencati per nome, e si fa quando la voce si apre.
+
+**2. In pubblico si dichiara SOLO il mese.** Parole di Marco: «*anche noi
+pubblichiamo solo i limiti mensili*». I tetti giornalieri restano **interni** —
+servono contro lo spam, non sono un argomento di vendita. Quindi la riga della
+roadmap pubblica è stata riscritta, **titolo compreso**: diceva «Quante immagini
+puoi generare **al giorno**» e adesso dice «**ogni mese**», perché un titolo che
+promette il numero giornaliero sopra un testo che non ce l'ha più è una promessa
+rotta nella prima riga. E si scrive **«fino a»**, non «hai»: è un tetto, non una
+dotazione che qualcuno ti deve.
+
+**3. ⚠️ Il fianco coperto: un limite che non è scritto da nessuna parte è un
+limite occulto.** Non pubblicizzare un limite è una scelta di vendita legittima;
+non *dirlo* è un contenzioso. In Europa una clausola che l'utente non ha potuto
+conoscere prima è attaccabile, e prima ancora della legge c'è il fatto concreto:
+un Pro che sbatte contro il muro al venticinquesimo tentativo senza sapere che
+esiste un muro non scrive un ticket, scrive una recensione. La decisione di
+Marco si esegue **così**, e le tre righe sono adesso criterio di chiusura della
+162: **(a)** il numero giornaliero **non** è un titolo della roadmap pubblica —
+corretto, come vuole lui; **(b)** ma è scritto nelle **condizioni d'uso e nelle
+FAQ, col numero**, dichiarato per quello che è, un **limite di sicurezza contro
+gli abusi**; **(c)** e il **messaggio del blocco, quando scatta, lo dice in
+chiaro**: quant'è, perché esiste, quando si sblocca. Il testo passa dalla 130,
+dove vive già il patto legale.
+
+**4. Si contano crediti, non generazioni.** Oggi «40 / 400 / 1.200» vuol dire
+immagini, e finché si genera solo quello la bugia non si vede. Il giorno del
+video si vede tutta: **una generazione video costa 10-20 volte un'immagine**,
+quindi o ci si rimangia il numero pubblicato — il modo più veloce di perdere chi
+ha appena pagato — o si regala capacità che costa denaro vero. Deciso: **dentro**
+si conta a **peso per funzione** (crediti, con il peso dichiarato in un posto
+solo), **fuori** si dichiara un numero di **immagini «fino a»**. È quello che fa
+Canva. ⚠️ E va costruito adesso: convertire all'indietro dei contatori già pieni
+di «generazioni» significa decidere **retroattivamente** quanto valeva ciò che la
+gente ha già consumato.
+
+**5. Modelli della comunità (164) — DECISO, e ribalta il consiglio del lavoro.**
+Marco: «*di default devono essere approvati, se li approviamo passano a pro e
+ultra, poi posso metterli free*». Tre stati in fila: **proposto** → **approvato**
+(e da lì visibile a **Pro e Ultra**: è il comportamento di partenza, non
+l'eccezione) → **reso libero per tutti**, che è una **decisione separata del solo
+superuser**, modello per modello. Chi approva non regala: due gesti, due autori,
+due momenti. Ogni passaggio registra chi, quando e perché, e la visibilità si
+riporta sempre indietro. Il consiglio del lavoro era l'opposto (tutto libero per
+tutti) e resta scritto nella voce, perché fra sei mesi si deve poter vedere che
+cosa era stato proposto e che cosa è stato deciso — non perché sia ancora
+aperto. **Il costo, registrato come condizione e non come lamentela: ogni modello
+passa da una persona.** Con tre persone regge, ed è anche il modo giusto di
+partire (le prime cento decisioni insegnano quali sono le regole vere). A cento
+proposte al giorno non regge, e il rimedio non è togliere l'approvazione: è
+avere pronto il **ruolo revisore della 163**. Quindi la porta 3 non si accende
+senza quella coda, e le proposte in attesa si contano dal primo giorno — è
+l'unico numero che dice *quando* la persona non basta più.
+
+**6. Moderazione di notte (163) — DECISO.** Marco: «*al momento rispondiamo la
+mattina, poi mettiamo un'AI che fa il nostro lavoro*». **Fase 1**: si risponde
+la mattina, e lo si **dichiara** dove l'utente lo legge *prima* di segnalare —
+di notte non c'è nessuno di turno, ed è una scelta legittima per un'azienda di
+tre persone che diventa un difetto solo se la si lascia indovinare. **Fase 2**:
+un sistema automatico che **propone** la decisione. ⚠️ **Il vincolo non è
+negoziabile: l'automatico propone, non decide.** Motivazione scritta e ricorso
+restano, e **una persona resta responsabile**, col suo nome nel registro accanto
+a quello della proposta. Una cosa automatica che decide da sola, esegue,
+archivia e non ammette appello è esattamente il punto su cui si perde una causa
+— il regolamento europeo pretende che l'uso di strumenti automatici sia
+dichiarato e che il ricorso arrivi a un essere umano — e anche senza la legge:
+un filtro che sbaglia da solo cancella il lavoro di un cliente pagante alle 3 di
+notte, e la mattina non c'è una decisione da spiegare, c'è un danno da rimediare.
+Conseguenza costruttiva registrata: il registro tiene **chi ha proposto** e **chi
+ha deciso** in due campi distinti **fin da subito**, anche quando il proponente è
+una persona — altrimenti la fase 2 obbliga a rifare la fase 1.
+
+**Che cosa è cambiato in ogni file.** `ROADMAP.md`: riscritte le voci **162**
+(numeri, solo-mese in pubblico, le tre righe del limite occulto, i crediti, sei
+criteri di accettazione nuovi e un cancello nuovo fra le prove), **163** (le due
+fasi della notte al posto della domanda aperta, più tre criteri e una prova) e
+**164** (i tre stati, il costo come condizione, cinque criteri riscritti), più le
+tre righe della graduatoria. `src/app/(marketing)/roadmap/page.tsx`: **solo** le
+tre schede aggiunte ieri da me — la 162 riscritta titolo e testo, la 163 con la
+frase sul sistema automatico che propone, la 164 con i tre stati al posto di «lo
+decideremo». Niente altro di quella pagina è stato toccato: c'è la **voce 145**
+aperta lì sopra. `scripts/check-roadmap-consistency.mjs`: `CODA_CANONICA`
+allineata al titolo pubblico nuovo. `scripts/genera-lista.mjs`: i tre prossimi
+passi riscritti, e la **164 è uscita da `CONDIVISE_CON_MARCO`** — ci era entrata
+la mattina perché aspettava una sua decisione, e adesso la decisione c'è.
+`docs/STATO.html`: le tre schede. `docs/DOVE-SIAMO.md`: rigenerato con
+`npm run lista`.
+
+**⚠️ Un difetto trovato di passaggio, e non è chiuso.** La riga «Aggiornato:» in
+cima a questo file diceva **16 agosto** sopra **tre** blocchi del 17, ed è
+esattamente il difetto che il controllo del 9/8 doveva impedire. Il controllo non
+lo ha visto perché cerca le intestazioni nella forma `## 17 agosto 2026`, e i tre
+blocchi del 17 sono scritti `## 17 agosto (sera)`, senza l'anno: **un blocco
+senza anno è invisibile al cancello**, quindi la data in cima può restare ferma
+in silenzio come prima. Ho messo l'anno nella mia intestazione e in quella del
+mio blocco precedente, e ho corretto la riga in cima; **restano senza anno i due
+blocchi di altri** (ZCode e la voce 157) e non li tocco. La correzione vera è
+rendere l'anno obbligatorio nel cancello: è lavoro di dieci minuti su
+`check-roadmap-consistency.mjs`, e lo faccio quando non sono dentro un lavoro
+altrui.
+
+**Prove:** consistenza roadmap **892/892**, `npx tsc --noEmit` pulito, variabili
+d'ambiente **7/7**.
+
+## 17 agosto 2026 (sera, primo giro) — quattro decisioni di Marco diventano voci: 161, 162, 163, 164
+
+> ⚠️ **Tre cose scritte qui sotto sono state SUPERATE poche ore dopo**, dal blocco
+> qui sopra: l'Ultra non è 1.500 ma **1.200**, la notte non è più «domanda
+> aperta» (fase 1 la mattina, fase 2 un automatico che *propone*) e la
+> visibilità dei modelli della comunità non è più «decide Marco» ma **decisa**
+> — approvato significa Pro e Ultra. Restano scritte perché un diario racconta
+> anche che cosa si credeva a metà giornata; per lo stato vero vale il blocco
+> più recente e ROADMAP.md.
+
+*(ramo `claude/roadmap-161-164`, commit `f5bd5558`. **Solo documenti e code**:
+nessun codice di prodotto, niente push, niente pubblicazione.)*
+
+**Che cosa è stato registrato, e perché come decisioni e non come proposte.**
+Marco ha deciso quattro cose il 17/8 e non erano scritte da nessuna parte. Una
+decisione che vive solo in una conversazione non sopravvive alla sessione — è
+la stessa ragione per cui esistono le regole 11-18 di `CLAUDE.md` — quindi
+sono entrate nella coda con lo stesso peso delle altre voci.
+
+- **161 — chi può regalare quota AI.** Regalare **costa soldi veri**, quindi
+  non è un potere amministrativo ma un potere di spesa: *frenare o sospendere*
+  resta dell'**admin**, *aumentare oltre il piano pagato* è del **solo
+  superuser**. Il pulsante che l'admin non può usare si mostra **disabilitato
+  con la spiegazione, non nascosto**. Ogni regalo entra nel registro effettivo
+  della 133 (già fusa) con chi, quando, quanto e perché.
+- **162 — i numeri, decisi.** Free 40 al mese e circa 5 al giorno, Pro 400 e
+  **25 al giorno** (il 25 è la leva verso l'Ultra, deciso da lui), Ultra 1.500
+  senza tetto giornaliero. Anti-raffica a 15 minuti, per **utente** e per
+  **piano**. ⚠️ **I rifiuti sono registrati col motivo**, perché fra sei mesi
+  si deve poter sapere perché una cosa NON si è fatta: i limiti **settimanali**
+  (una terza finestra non cambia il comportamento di nessuno e aggiunge un
+  numero da spiegare in tre posti) e la finestra da **5 ore** (difende da un
+  abuso che non abbiamo misurato; si riapre quando i dati lo mostreranno).
+  Dentro la voce anche le quattro leve commerciali: messaggio del blocco che
+  vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover
+  al massimo del 20% e solo sui piani a pagamento.
+- **163 — i ruoli e la moderazione.** Scala a cinque: utente → revisore →
+  moderatore → admin → superuser, e per ognuno è scritto anche **ciò che NON
+  può fare**, che è la metà che conta. Principio: chi modera i contenuti non
+  tocca i soldi, chi tocca i soldi non cancella le prove della moderazione. La
+  parte europea non è opzionale (segnalazione e azione, motivazione scritta,
+  appello interno, registro non riscrivibile) e si appoggia alla ricerca già
+  fatta dalla 130. Domanda aperta e scritta: **chi risponde alle 3 di notte** a
+  un contenuto illegale — oggi **nessuno**.
+- **164 — progetto → template → comunità.** Tre porte, ognuna con chi decide,
+  chi approva e come si torna indietro. Le due strade sulla visibilità sono
+  scritte coi pro e i contro; il lavoro consiglia **liberi per tutti**,
+  riservando a Pro/Ultra gli strumenti d'autore — ma **la decisione è di
+  Marco** e finché non arriva non si scrive codice su quel pezzo. Registrato
+  anche il caso brutto: se un modello popolare contiene materiale di terzi
+  esce dal catalogo, ma chi lo aveva già copiato **tiene il proprio progetto**.
+
+**Numerazione verificata in tre posti prima di scrivere** (corpo delle voci,
+indice di priorità, `CODA_CANONICA`): l'ultima registrata era davvero la
+**160** in tutti e tre, quindi i numeri usati sono 161-164.
+
+**Sulla roadmap pubblica sono entrate tre righe, non quattro**, e niente di
+esistente è stato riscritto o riordinato — c'è la voce 145 aperta su quella
+pagina. La 161 resta interna: chi dentro l'azienda può regalare quota non
+aiuta chi legge, stessa ragione per cui la 157 non è pubblica.
+
+**Prove:** consistenza roadmap **892/892**, `npx tsc --noEmit` pulito,
+variabili d'ambiente **7/7**. `docs/DOVE-SIAMO.md` rigenerato con
+`npm run lista` (119 attive).
+
 ## 17 agosto 2026 (sera) — ZCode: il gruppo di dieci si chiude
 
 Il pomeriggio aveva consegnato le prime quattro (154, 144-D, 146, 148); la
