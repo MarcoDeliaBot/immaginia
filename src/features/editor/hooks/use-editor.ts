@@ -56,7 +56,6 @@ import {
   serializePages,
   isAutoPageName,
 } from "@/features/editor/utils/pages";
-import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
 import { roundedPolygonPath, straightPathPoints } from "@/features/editor/utils/round-corners";
 import { applicaCorpoScelto, installShapeTextWhenReady } from "@/features/editor/utils/shape-text";
 import { FxType } from "@/features/editor/utils/fx-core";
@@ -965,17 +964,7 @@ const buildEditor = ({
     ...createCreativeLibraryLazy({ canvas, getWorkspace, addToCanvas, skipSave, save }),
     // ── Modifica di un grafico già inserito (#139) ──
     ...createChartEditTools({ canvas, skipSave, save }),
-    // ── Cornici mascheranti (#61) ──
-    setImageFrame: (name: FrameName) => {
-      canvas.getActiveObjects().forEach((o) => {
-        if (o.type === "image" && !isLocked(o)) {
-          applyFrame(o as fabric.Image, name);
-        }
-      });
-      canvas.requestRenderAll();
-      save();
-    },
-    getImageFrame: () => getFrameName(selectedObjects[0]),
+    // ── Cornici mascheranti (#61): scese in `editor-frames.ts` il 17/8 ──
     // ── Stile immagine (18/7, ispirato a ShadowImageView, Apache-2.0):
     // angoli arrotondati (clipPath in spazio-oggetto, si serializza da solo)
     // e OMBRA — morbida, intensa o COLORATA col colore dominante
@@ -1820,7 +1809,7 @@ const buildEditor = ({
     // Adobe e la foto che si sposta DENTRO la cornice. Il riempimento e lo
     // svuotamento stavano qui: ci facevano gli stessi conti ma senza salvare
     // dove la foto fosse finita, quindi al primo ridimensionamento si stirava.
-    ...createAllFrameTools({ canvas, save }),
+    ...createAllFrameTools({ canvas, save, selectedObjects, isLocked }),
     // ── Preset di testo stilizzati (#77) ──────────────────────────────────
     addTextPreset: (presetId: string) => {
       const preset = TEXT_PRESETS.find((p) => p.id === presetId);

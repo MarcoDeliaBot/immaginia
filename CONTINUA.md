@@ -83,9 +83,38 @@ e il controllo positivo — lo stesso comando su un worktree di `main` puro — 
 uscito **verde**, come la riprova sull'integrazione. Era la memoria, non il
 codice. Un rosso preso per buono avrebbe fatto «riparare» un test sano.
 
-**Prove:** `npm run check` **27 cancelli su 27, tutti verdi**; 4.339 test
-unitari, 0 falliti; coerenza roadmap **895/895**; prove e2e **203**, nessuna
-orfana; peso per aprire l'editor 470.589 B gzip su un tetto di 507.400.
+**Un tetto sfondato di due righe, pagato invece che alzato.** Con la 159 dentro,
+`use-editor.ts` arrivava a **2.247 righe contro un tetto di 2.245**: le tre
+righe in più sono della #139 (un import, un commento, l'aggancio di
+`createChartEditTools`) e il tetto non si alza mai. Pagato dove il codice stesso
+diceva di pagare: `editor-frames.ts` porta scritto «*il prossimo pezzo sulle
+cornici va aggiunto qui, non là*», e le **cornici mascheranti (#61)** erano
+rimaste agganciate a mano dentro il file grande. Sono scese nel modulo delle
+cornici come `createMaskFrameTools`, dentro la porta unica `createAllFrameTools`
+che `use-editor.ts` già chiamava. Comportamento invariato — `getImageFrame`
+continua a leggere la **prima delle selezionate** e non l'oggetto attivo del
+canvas, che nelle selezioni multiple non è la stessa cosa. Risultato:
+**2.236 righe**, nove sotto il tetto.
+
+⚠️ **Due budget restano rossi, e NON sono di questa integrazione: sono già rossi
+su `main`.** Misurati con il controllo positivo — lo stesso cancello eseguito su
+un worktree di `main` puro, senza una riga di questo lavoro: **`dimensione
+properties-panel.tsx` 1.136 righe contro 1.108** e **«pezzi di dizionario: chi
+usa "video, vva" registra en-video»**, che segnala lo stesso file. Vengono dalla
+prima tranche della **159** (il video sulla tela), fusa da ZCode poche ore fa.
+Nel confronto `main` → questo ramo `properties-panel.tsx` è **byte per byte
+identico**: questo lavoro non li ha causati e non li ha peggiorati, e
+`use-editor.ts` — che sarebbe stato il terzo — è tornato verde. **Non sono stati
+corretti qui**: la cura probabile è una riga di `registraDizionarioExtra` nella
+superficie e un'estrazione dal pannello, ma è area della 159 e la corregge chi
+l'ha scritta, come dice la regola del lavoro a più agenti. Sta scritto qui
+perché un rosso ereditato che nessuno nomina diventa, il giorno dopo, un rosso
+di chi passava di lì.
+
+**Prove:** `npm run check` **25 cancelli su 27 verdi**, e i due che mancano sono
+i due budget ereditati da `main` qui sopra; 4.344 test unitari, 0 falliti;
+coerenza roadmap **895/895**; prove e2e **203**, nessuna orfana; peso per aprire
+l'editor 471.814 B gzip su un tetto di 507.400.
 
 **Cosa NON è stato fatto, e va detto:** niente push, niente pubblicazione,
 nessuna verifica sul vivo. Le voci 161-164 sono **registrazioni**: nessun codice

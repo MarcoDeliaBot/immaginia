@@ -27,6 +27,11 @@ import { fabric } from "fabric";
 import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
 import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import {
+  applyFrame,
+  getFrameName,
+  type FrameName,
+} from "@/features/editor/utils/frames";
+import {
   DEFAULT_PLACEMENT,
   fotoNellaCornice,
   frameTransform,
@@ -446,10 +451,44 @@ export const createFrameTools = ({
  * ogni attrezzo agganciato direttamente gliene costa due. Il prossimo pezzo
  * sulle cornici va aggiunto qui, non là.
  */
+/**
+ * Cornici MASCHERANTI (#61): la maschera si applica alle immagini selezionate.
+ * Stavano agganciate a mano in `use-editor.ts` e sono scese qui il 17/8, quando
+ * la voce #139 ha portato il file grande a due righe sopra il suo tetto: il
+ * tetto non si alza, si paga il posto. Nessun comportamento è cambiato —
+ * `getImageFrame` continua a leggere la PRIMA delle selezionate, non l'oggetto
+ * attivo del canvas, che nelle selezioni multiple non è la stessa cosa.
+ */
+const createMaskFrameTools = ({
+  canvas,
+  save,
+  selectedObjects,
+  isLocked,
+}: {
+  canvas: fabric.Canvas;
+  save: (skip?: boolean) => void;
+  selectedObjects: fabric.Object[];
+  isLocked: (object: fabric.Object) => boolean;
+}) => ({
+  setImageFrame: (name: FrameName) => {
+    canvas.getActiveObjects().forEach((o) => {
+      if (o.type === "image" && !isLocked(o)) {
+        applyFrame(o as fabric.Image, name);
+      }
+    });
+    canvas.requestRenderAll();
+    save();
+  },
+  getImageFrame: () => getFrameName(selectedObjects[0]),
+});
+
 export const createAllFrameTools = (opts: {
   canvas: fabric.Canvas;
   save: (skip?: boolean) => void;
+  selectedObjects: fabric.Object[];
+  isLocked: (object: fabric.Object) => boolean;
 }) => ({
   ...createFrameFillTools(opts),
   ...createFrameTools(opts),
+  ...createMaskFrameTools(opts),
 });
