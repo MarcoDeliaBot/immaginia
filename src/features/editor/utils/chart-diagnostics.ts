@@ -423,9 +423,19 @@ const comeTsv = (dati: ChartData): string => {
   return righe.join("\n");
 };
 
+// Il separatore è il carattere NUL perché è l'unico che non può trovarsi dentro
+// un'etichetta scritta da una persona: con uno spazio, `["a b"]` e `["a", "b"]`
+// si unirebbero nella stessa stringa e il giro «scrivi e rileggi» direbbe
+// «identico» su due dati diversi.
+// ⚠️ SI SCRIVE CON L'ESCAPE, MAI COL BYTE VERO. Con il byte crudo nel sorgente
+// questo file diventa «binario» per gli strumenti che cercano nel testo: `grep`
+// e `ripgrep` lo SALTANO IN SILENZIO — nessun errore, zero risultati — e `file`
+// lo chiama «data». Non è teoria: cercare `chartDataToText` qui dentro non
+// trovava niente, e il file sembrava non contenere quello che contiene.
+// L'escape produce esattamente la stessa stringa a runtime.
 const stessiDati = (a: ChartData, b: ChartData): boolean =>
-  a.labels.join(" ") === b.labels.join(" ") &&
-  (a.seriesLabels ?? []).join(" ") === (b.seriesLabels ?? []).join(" ") &&
+  a.labels.join("\u0000") === b.labels.join("\u0000") &&
+  (a.seriesLabels ?? []).join("\u0000") === (b.seriesLabels ?? []).join("\u0000") &&
   JSON.stringify(serieDelGrafico(a)) === JSON.stringify(serieDelGrafico(b));
 
 /**
