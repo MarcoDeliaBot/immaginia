@@ -41,6 +41,7 @@
 | 160 | — | 17/8 | LIBERATA da ZCode: fusa nel main (`29126f7b`) — corsia vera, i quattro comandi di Canva, i tre difetti chiusi, prova a fuoco 16/16. ⚠️ La voce NON è chiusa: restano la pubblicazione dal pannello e la verifica sul vivo. La 91 non è stata toccata |
 | 161, 162, 163, 164 | Claude Code | 17/8 | REGISTRAZIONE di quattro decisioni di Marco del 17/8 — chi regala quota AI, i numeri dei limiti, la scala dei ruoli e la moderazione, il percorso progetto→template→comunità. Solo documenti e code (ROADMAP, graduatoria, CODA_CANONICA, STATO.html, DOVE-SIAMO): nessun codice di prodotto. Ramo `claude/roadmap-161-164` |
 | 144 · D | — | 17/8 | LIBERATA da ZCode: le anteprime gestiscono l'errore (`8333252a`); restano A, B, C, E, F — la voce resta 🟡 PARZIALE |
+| INTEGRAZIONE serale (161-164, contratto comunità, 139) | Claude Code | 17/8 sera | Fusione nel main locale dei tre rami già verificati: `claude/bozza-contratto-comunita` (19 commit, solo documenti), `claude/roadmap-161-164` (3), `claude/139-modifica-grafici` (4). Si lavora nel worktree `integra/17-8-sera`. Tocca i registri condivisi (ROADMAP, CONTINUA, STATO.html, check-roadmap-consistency, pagina pubblica roadmap): **nessun altro li modifichi finché questa riga è qui**. ⛔ Nessun push: la pubblicazione resta di Marco |
 
 
 > **Riconciliazione Windows/Linux e versione pubblicata leggibile — 14 agosto
