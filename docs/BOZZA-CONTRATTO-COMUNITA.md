@@ -125,3 +125,147 @@ sono state **scartate di proposito**.
 > sempre dal testo integrale della clausola. **Prima di fondare una scelta su una
 > di queste righe, va letto il documento originale.** I link stanno in
 > [Fonti consultate](#fonti).
+
+---
+
+<a id="parte-i"></a>
+# Parte I — Definizioni e struttura del rapporto
+
+## Art. 1 — Chi siamo e a cosa serve questo documento
+
+**1.1** **Immaginia** è il servizio di grafica online pubblicato all'indirizzo
+`www.immaginia.com`.
+
+> ⚠️ **DA DECIDERE (Marco)**: qui va il **soggetto giuridico** che firma il
+> contratto — nome, forma (persona fisica con partita IVA, ditta individuale,
+> S.r.l., S.r.l.s.), sede, partita IVA, indirizzo di posta elettronica per le
+> comunicazioni ufficiali. Non è un dettaglio formale: **è la persona o la
+> società che risponde** delle clausole di responsabilità della Parte VI, e
+> cambia radicalmente il rischio personale. Vedi decisione **M1**.
+
+**1.2** Questo documento («**Patto della Comunità**») regola **due cose**: che
+cosa accade quando un Utente **cede un proprio Template alla Comunità**, e quali
+regole di comportamento e di moderazione valgono nella Comunità.
+
+**1.3** Non regola l'uso generale di Immaginia, l'abbonamento, il trattamento dei
+dati personali e le generazioni con intelligenza artificiale: per quelli valgono
+i documenti richiamati all'art. 3.
+
+## Art. 2 — Definizioni
+
+In questo documento le parole che iniziano con la lettera maiuscola hanno il
+significato qui indicato, al singolare come al plurale.
+
+**2.1 Utente** — la persona fisica che ha creato un account su Immaginia e vi
+accede. Se l'account è stato creato per conto di un'organizzazione, «Utente»
+comprende anche quell'organizzazione, e chi ha accettato questo Patto dichiara di
+avere il potere di impegnarla.
+
+**2.2 Contenuto** — qualunque materiale che un Utente carica, crea, genera o
+salva usando Immaginia: immagini, testi, disegni, tipi di carattere, video,
+progetti, e le informazioni che li descrivono.
+
+**2.3 Progetto** — un Contenuto modificabile nell'editor di Immaginia, che resta
+nello spazio privato dell'Utente. Un Progetto è **privato per impostazione
+predefinita**.
+
+**2.4 Template** (in italiano: *modello*) — un Progetto reso **riutilizzabile da
+altri**: chi lo apre non modifica l'originale, ne riceve una copia indipendente
+da personalizzare. Un Template può essere:
+
+- **ufficiale**, quando è realizzato o commissionato da Immaginia;
+- **della Comunità**, quando un Utente lo ha ceduto secondo l'art. 6.
+
+Questo Patto riguarda i **Template della Comunità**. Ai Template ufficiali si
+applicano soltanto gli articoli 10, 11 e la Parte VI.
+
+**2.5 Comunità** — la parte pubblica di Immaginia in cui i Template della
+Comunità sono cercabili, visibili e riutilizzabili dagli altri Utenti, con le
+pagine degli autori e gli strumenti di segnalazione.
+
+**2.6 Cessione alla Comunità** — l'atto **volontario ed esplicito** con cui un
+Utente propone un proprio Progetto come Template della Comunità. Non è un effetto
+automatico di nessun'altra azione (art. 6).
+
+**2.7 Piano** — il livello di servizio dell'Utente. Oggi: **Gratis**, **Pro**,
+**Ultra**.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: al 17 agosto 2026 la fatturazione non è
+> attiva e Pro è di fatto aperto a tutti in beta. Un contratto che nomina piani
+> a pagamento **prima** che esistano è un problema? La proposta è nominarli
+> comunque, perché la struttura dell'art. 11 ne dipende, e aggiungere una riga
+> che dice quali piani sono effettivamente attivi alla data di pubblicazione.
+
+**2.8 Ruoli.** Le persone che operano su Immaginia hanno uno di questi ruoli. Un
+ruolo **si somma** ai diritti di Utente, non li sostituisce.
+
+| Ruolo | Che cosa può fare | Che cosa **non** può fare |
+|---|---|---|
+| **Utente** | Creare, cedere Template, segnalare, ricorrere | — |
+| **Revisore** | Smistare le segnalazioni, **nascondere in via cautelare** un Template in attesa di decisione, chiedere chiarimenti all'autore | Decidere in via definitiva, rimuovere, sospendere account |
+| **Moderatore** | **Decidere** su una segnalazione, rimuovere un Template, limitare funzioni, sospendere un account secondo l'art. 18 | Toccare piani, quote, fatture, rimborsi (art. 24) |
+| **Admin** | Amministrare il servizio: piani, quote, limiti tecnici, pubblicazione editoriale, dati aggregati | Decidere una moderazione, salvo che sia anche Moderatore e ne rispetti i vincoli (art. 24) |
+| **Superuser** | Assegnare e revocare i ruoli; le operazioni irreversibili | — (ma resta soggetto al registro dell'art. 27 e al conflitto d'interessi dell'art. 24.4) |
+
+**2.9** Alla data di questa bozza i ruoli di **Admin** sono attribuiti a Marco
+Delia, Gloria e Eva; il **Superuser** è Marco Delia
+(`marco.delia@gmail.com`).
+
+> ⚠️ **DA DECIDERE (Marco)**: i nomi vanno **nel contratto pubblico** o soltanto
+> nella procedura interna? La proposta di Work è **non metterli nel testo
+> pubblico** — un contratto va modificato ogni volta che una persona cambia — e
+> scrivere invece: «i ruoli sono attribuiti da Immaginia e l'elenco aggiornato è
+> disponibile su richiesta». Vedi decisione **M2**. Serve inoltre sapere se
+> Gloria e Eva operano come **collaboratrici, socie o dipendenti**, perché
+> cambia chi risponde dei loro atti (domanda **A9**).
+
+**2.10 Cessazione** — la fine del rapporto: per recesso dell'Utente, per chiusura
+dell'account da parte di Immaginia (art. 18-19), o per chiusura del servizio
+(art. 40).
+
+## Art. 3 — I documenti che compongono il rapporto, e quale vince
+
+**3.1** Il rapporto fra l'Utente e Immaginia è composto da:
+
+| Documento | Che cosa regola | Stato al 17/8/2026 |
+|---|---|---|
+| Condizioni generali del servizio | uso di Immaginia, account, abbonamento | esistenti, da rivedere |
+| Informativa privacy | dati personali, durate, diritti | esistente, da ampliare |
+| **Questo Patto della Comunità** | Template ceduti, comportamento, moderazione | **questa bozza** |
+| Regole delle generazioni AI e della Gallery | generazioni, candidatura, licenza Gallery | **da scrivere** — voci 129 e 130 |
+| Licenza del singolo Template | i limiti d'uso di quel Template | **da scrivere** — art. 10 |
+
+**3.2** In caso di contrasto vale, nell'ordine: la licenza del singolo Template →
+questo Patto → le Condizioni generali. Le norme di legge inderogabili prevalgono
+comunque su tutti.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: questa gerarchia è quella che sembra
+> sensata (la regola più specifica vince sulla più generale), ma **va confermata
+> nella forma**, e va verificato che non produca contraddizioni con il testo
+> delle Condizioni generali già online.
+
+## Art. 4 — Chi può partecipare alla Comunità
+
+**4.1** Cedere Template alla Comunità è possibile **solo agli Utenti registrati**.
+Chi usa la demo senza account può creare, ma non salvare, condividere o
+pubblicare.
+
+**4.2 Età.** L'Utente dichiara di avere almeno **14 anni** per avere un account e
+almeno **18 anni** per cedere un Template alla Comunità.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: le due soglie sono una **proposta**, non un
+> dato certo. In Italia il consenso digitale del minore è possibile dai **14
+> anni**; la capacità di concludere un contratto e di disporre dei propri diritti
+> d'autore è però questione diversa. Domanda **A1**: quali sono le due soglie
+> corrette, e serve il consenso verificabile di un genitore per la fascia
+> intermedia? Il rischio concreto: una licenza concessa da un minore incapace
+> **potrebbe essere annullabile**, e allora il Template andrebbe ritirato con
+> tutti i lavori che lo contengono.
+
+**4.3 Un account per persona.** L'account è personale. Non si condivide, non si
+presta, non si vende e non si trasferisce a un altro soggetto senza il consenso
+scritto di Immaginia.
+
+**4.4** L'Utente è responsabile di ciò che avviene attraverso il proprio account,
+salvo che dimostri di essere stato vittima di un accesso abusivo e lo abbia
+segnalato senza ritardo.
