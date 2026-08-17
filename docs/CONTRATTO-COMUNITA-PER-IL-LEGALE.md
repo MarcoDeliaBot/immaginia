@@ -495,7 +495,7 @@ contrattuali del servizio, indicati all'art. 3.
    normativa europea sull'intelligenza artificiale.
 
 3. In caso di non veridicità delle dichiarazioni di cui al comma 1 si applicano
-   gli articoli 18, 17 e 35.
+   gli articoli 17, 18 e 35.
 
 4. Immaginia non verifica la provenienza e la titolarità dei Template ricevuti. La
    valutazione di cui all'art. 7, comma 4, ha natura editoriale ed è fondata sugli
