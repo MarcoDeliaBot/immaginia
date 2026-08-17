@@ -1246,6 +1246,17 @@ check(
   `CONTINUA.md dichiara la data del suo blocco piu' recente (dice: ${DATA_CONTINUA ?? "niente"}, il blocco piu' recente e' del ${BLOCCO_PIU_RECENTE.testo || "nessuno"})`,
 );
 
+// ⚠️ 17/8, il buco che ha lasciato la roadmap pubblica al 14 agosto per tre
+// giorni nonostante due controlli verdi: i legami erano due COPPIE separate
+// (CONTINUA<->diario e ROADMAP<->pagina pubblica), e ogni coppia poteva
+// invecchiare da sola. ROADMAP.md dichiarava da settimane che la data era
+// legata al diario, ma il controllo non esisteva. Adesso si': la data che
+// legge chiunque passi dal sito non puo' restare indietro rispetto al diario.
+check(
+  Boolean(DATA_ROADMAP) && DATA_ROADMAP === BLOCCO_PIU_RECENTE.testo,
+  `la data di ROADMAP.md e della roadmap pubblica e' quella del blocco piu' recente del diario (ROADMAP dice: ${DATA_ROADMAP ?? "niente"}, il blocco e' del ${BLOCCO_PIU_RECENTE.testo || "nessuno"})`,
+);
+
 // ═══════════════════════════════════════════════════════════════════════════
 // /rimuovi-sfondo NON PUO' TORNARE A ESSERE UNA FINTA (9/8)
 // ═══════════════════════════════════════════════════════════════════════════

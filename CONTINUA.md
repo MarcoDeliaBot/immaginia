@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **16 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **17 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,7 +24,7 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
-## 17 agosto (sera, secondo blocco) — ZCode: la 160, l'audio arriva in pari con Canva
+## 17 agosto 2026 (sera, secondo blocco) — ZCode: la 160, l'audio arriva in pari con Canva
 
 Perimetro deciso da Marco prima di iniziare: prima la parità con Canva, il
 sorpasso è una voce a parte (la **165**, registrata e ⛔ chiusa finché la 160
@@ -77,7 +77,7 @@ gruppi delle suite verdi. ⚠️ La voce NON si chiude con il codice: il criteri
 di Marco è la prova a fuoco VERDE e la pubblicazione — quest'ultima è sua,
 dal pannello.
 
-## 17 agosto (sera) — ZCode: il gruppo di dieci si chiude
+## 17 agosto 2026 (sera) — ZCode: il gruppo di dieci si chiude
 
 Il pomeriggio aveva consegnato le prime quattro (154, 144-D, 146, 148); la
 sera ha chiuso il gruppo con le altre sette, tutte con lo stesso metodo:
@@ -133,7 +133,7 @@ della sera sono moduli e prove: le interfacce vere, i motori esterni
 (OCR/traduzione, trasporto della collaborazione) e le prove in browser
 restano da fare, voce per voce.
 
-## 17 agosto (pomeriggio, le decisioni definitive) — prezzi e marketing
+## 17 agosto 2026 (pomeriggio, le decisioni definitive) — prezzi e marketing
 
 - **Prezzi confermati da Marco**: primi 500 → 5,99 $; primo anno → 9,99 $;
   rinnovo → 11,99 $. Default per tutte le nazioni, override manuale dal
@@ -142,7 +142,7 @@ restano da fare, voce per voce.
   autofinanzia. Nessun tetto massimo se i clienti entrano.
 - **Legale**: nessun avvocato ancora. X02 resta bloccante per incassare.
 
-## 17 agosto (pomeriggio, le decisioni) — Marco decide, ZCode registra
+## 17 agosto 2026 (pomeriggio, le decisioni) — Marco decide, ZCode registra
 
 - Beta: si chiude il giorno del primo annuncio.
 - #160 prima, #159 dopo.
@@ -154,7 +154,7 @@ restano da fare, voce per voce.
   del prodotto. Registrato come direzione di prodotto di Marco.
 - yft-design: si prendono gli algoritmi, non i template cinesi.
 
-## 17 agosto (pomeriggio) — ZCode: la 133 chiusa
+## 17 agosto 2026 (pomeriggio) — ZCode: la 133 chiusa
 
 - Tranche due: pannello visivo dei limiti in /admin (area Sistema, solo
   superuser, delta dal listino con ripristino); spazio, kit del brand e
@@ -162,7 +162,7 @@ restano da fare, voce per voce.
   riquadro dell'account mostra lo spazio effettivo. Prove: 4 nuove + 52
   delle aree toccate, tutte verdi.
 
-## 17 agosto — la 157 si corregge: nel pannello /Admin entrano admin **e** superuser
+## 17 agosto 2026 — la 157 si corregge: nel pannello /Admin entrano admin **e** superuser
 
 *(voce 157. Integrata nel `main` locale con il commit `9eec0330`. **Non
 pubblicata**, e non verificata contro il database di produzione.)*
@@ -205,7 +205,7 @@ in produzione. Da questo clone `DATABASE_URL` non punta a Neon, quindi il ruolo
 di un utente qui non si legge: la prova contro dati veri resta da fare dopo la
 pubblicazione, che è di Marco.
 
-## 17 agosto (mattina) — la 106 passa allo Space ufficiale: integrata in locale, **non** chiusa
+## 17 agosto 2026 (mattina) — la 106 passa allo Space ufficiale: integrata in locale, **non** chiusa
 
 *(voce 106, 🟡 **PARZIALE**. Integrata nel `main` locale con il commit del
 cherry-pick della versione revisionata. **Non pubblicata**, e **non provata dal
@@ -250,7 +250,7 @@ ufficiale** e la **prova autenticata** dei cinque preset sui **byte reali**.
 ⚠️ Se il token su Vercel non autentica lo Space, **la generazione non è ancora
 ripristinata** — e questo si saprà solo dopo la pubblicazione.
 
-## 17 agosto (notte, seconda parte) — ZCode: il blocco due
+## 17 agosto 2026 (notte, seconda parte) — ZCode: il blocco due
 
 - **157** i ruoli del pannello /Admin — ⚠️ **quella notte era «solo il
   superuser», e non è più così.** Il 17/8 Marco si è corretto («157
