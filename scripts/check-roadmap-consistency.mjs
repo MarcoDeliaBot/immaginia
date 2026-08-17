@@ -4741,6 +4741,11 @@ const CODA_CANONICA = [
   { voce: 158, nome: "convertire un video in audio", stato: "Convertire un video in audio", pubblica: null },
   { voce: 159, nome: "inserire un video in un progetto grafico", stato: "Inserire un video in un progetto grafico", pubblica: null },
   { voce: 160, nome: "importare un audio", stato: "Importare un audio", pubblica: null },
+  // 17/8 sera, voce 165 (Marco: «il punto interrogativo si toglie, è deciso»):
+  // il sorpasso sull'audio. NON SI APRE prima che la 160 sia chiusa e
+  // pubblicata — una funzione da fenomeno sopra un audio che sparisce alla
+  // chiusura della pagina è una casa senza fondamenta.
+  { voce: 165, nome: "sorpasso audio", stato: "Superare Canva sull'audio", pubblica: "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

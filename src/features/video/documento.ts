@@ -25,6 +25,7 @@
 // `project-storage.ts`. Il documento porta solo il gancio.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { TracciaAudio } from "../durata/audio";
 import type { Inquadratura } from "./inquadratura";
 import { eInquadraturaPiena, normalizzaInquadratura } from "./inquadratura";
 import type { KeyframeInquadratura } from "./keyframe";
@@ -88,6 +89,7 @@ export const documentoDa = (
   overlays: TextOverlay[],
   music: VideoProject["music"],
   id = "corrente",
+  audioTracks: readonly TracciaAudio[] = [],
 ): VideoProject => ({
   version: 1,
   id,
@@ -96,6 +98,11 @@ export const documentoDa = (
   clips: clips.map((c) => clipSalvabile(c as ClipViva)),
   overlays,
   music: music ?? null,
+  // VOCE 160: le tracce audio si salvano. Sono già serializzabili — il
+  // gancio è `assetId`, i byte stanno nel deposito — quindi entrano intere:
+  // taglio, punto d'inizio, volume e dissolvenze attraversano la chiusura
+  // della pagina insieme al resto del progetto.
+  audioTracks: audioTracks.map((t) => ({ ...t })),
   // Lo stampa `saveProjectDoc`. Qui resta zero perche' la cronologia confronta
   // due documenti come stringhe: un orologio dentro li renderebbe sempre
   // diversi, e ogni ridisegno diventerebbe un passo di «Annulla».

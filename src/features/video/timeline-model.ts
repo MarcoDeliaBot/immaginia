@@ -163,11 +163,16 @@ export interface TrackDescriptor {
 export const describeTracks = (
   clips: VideoClip[],
   overlays: TextOverlay[],
-  hasMusic: boolean,
+  audioTracks: number,
 ): TrackDescriptor[] => [
   { kind: "video", labelKey: "video.trackVideo", count: clips.length },
   { kind: "text", labelKey: "video.trackText", count: overlays.length },
-  { kind: "audio", labelKey: "video.trackAudio", count: hasMusic ? 1 : 0 },
+  // VOCE 160: la corsia audio conta le TRACCE che ci sono. Era un booleano
+  // «c'è musica sì/no» — il modello di quando l'audio era uno e senza tempo.
+  // Adesso la traccia è un oggetto con il suo posto sulla timeline, e chi
+  // guardava il conteggio per capire che cosa si poteva fare ci vede la
+  // verità: quante ne stanno.
+  { kind: "audio", labelKey: "video.trackAudio", count: audioTracks },
 ];
 
 /**

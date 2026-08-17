@@ -91,7 +91,18 @@ export interface TimelineClip extends VideoClip {
 interface Props {
   clips: TimelineClip[];
   overlays: TextOverlay[];
-  music: { name: string } | null;
+  /**
+   * VOCE 160 — le tracce audio del progetto con durata, per la corsia.
+   * `durata` a zero vuol dire «file di cui non si è ancora letta la durata»:
+   * la barra si disegna alla larghezza minima e si allarga appena la sa.
+   */
+  audioTracks: readonly { id: string; name: string; start: number; durata: number }[];
+  selectedAudioId: string | null;
+  onSelectAudio: (id: string) => void;
+  /** Punto d'inizio: sposta la traccia sulla timeline (delta in secondi). */
+  onMoveAudio: (id: string, deltaSec: number, coalesce?: boolean) => void;
+  /** Taglio delle estremità: delta incrementale in secondi, come le clip. */
+  onTrimAudio: (id: string, bordo: "inizio" | "fine", deltaSec: number) => void;
   total: number;
   playhead: number;
   pxPerSec: number;
@@ -117,12 +128,18 @@ type Trascinamento =
   | { tipo: "sposta"; id: string; inizioX: number; startIniziale: number }
   | { tipo: "bordo"; id: string; edge: "start" | "end" }
   | { tipo: "clip"; id: string; lato: "inizio" | "fine" }
+  | { tipo: "audio"; id: string; inizioX: number; startIniziale: number }
+  | { tipo: "audio-bordo"; id: string; bordo: "inizio" | "fine" }
   | null;
 
 export const VideoTimeline = ({
   clips,
   overlays,
-  music,
+  audioTracks,
+  selectedAudioId,
+  onSelectAudio,
+  onMoveAudio,
+  onTrimAudio,
   total,
   playhead,
   pxPerSec,
@@ -200,6 +217,15 @@ export const VideoTimeline = ({
   onTrimRef.current = onTrimClip;
   const onPatchRef = useRef(onPatchText);
   onPatchRef.current = onPatchText;
+  // VOCE 160: stessa disciplina delle clip — i gestori audio in riferimenti,
+  // così il trascinamento di una barra audio non smonta l'ascolto a ogni
+  // ridisegno del genitore.
+  const onMoveAudioRef = useRef(onMoveAudio);
+  onMoveAudioRef.current = onMoveAudio;
+  const onTrimAudioRef = useRef(onTrimAudio);
+  onTrimAudioRef.current = onTrimAudio;
+  const audioRef = useRef(audioTracks);
+  audioRef.current = audioTracks;
 
   const larghezza = timelineWidth(total, pxPerSec);
   const spans = clipSpans(clips);
@@ -207,6 +233,12 @@ export const VideoTimeline = ({
   // Corsie: due testi che si sovrappongono nel tempo non stanno sulla stessa
   // riga, o si coprono a vicenda e non si capisce quale si sta afferrando.
   const corsie = assignLanes(overlays);
+  // VOCE 160: le tracce audio prendono le corsie con la stessa regola dei
+  // testi — due che suonano insieme non si coprono. Oggi l'interfaccio ne
+  // carica una; la regola c'è già, così la seconda non rompe niente.
+  const corsieAudio = assignLanes(
+    audioTracks.map((a) => ({ id: a.id, start: a.start, end: a.start + Math.max(a.durata, MIN_ELEMENT_DUR) })),
+  );
   // ── DOVE FINISCONO DAVVERO LE BARRE (28/7) ──
   // Non dove finisce il TEMPO: una clip cortissima viene disegnata alla
   // larghezza minima, quindi sporge oltre il proprio tempo. Mettendo il
@@ -227,6 +259,7 @@ export const VideoTimeline = ({
   const larghezzaPista = Math.max(larghezza, fineVisiva + 260);
   const nCorsie = laneCount(corsie);
   const altezzaTesti = ALTEZZA_TRACCIA * nCorsie;
+  const nCorsieAudio = Math.max(1, laneCount(corsieAudio));
 
   /** Dal punto del mouse al secondo, tenendo conto dello scorrimento. */
   const istanteDa = useCallback(
@@ -251,6 +284,29 @@ export const VideoTimeline = ({
           ultimaXRef.current = e.clientX;
           onTrimRef.current(drag.id, drag.lato, delta);
         }
+        return;
+      }
+      // VOCE 160 — le due mosse della barra audio: il punto d'inizio segue il
+      // mouse in modo assoluto (con l'aggancio ai punti notevoli), il taglio
+      // delle estremità lavora a delta incrementali come le clip.
+      if (drag.tipo === "audio-bordo") {
+        const delta = pxToTime(e.clientX - ultimaXRef.current, pxPerSec);
+        if (delta !== 0) {
+          ultimaXRef.current = e.clientX;
+          onTrimAudioRef.current(drag.id, drag.bordo, delta);
+        }
+        return;
+      }
+      if (drag.tipo === "audio") {
+        const a = audioRef.current.find((x) => x.id === drag.id);
+        if (!a) return;
+        const bersaglio = Math.max(
+          0,
+          drag.startIniziale + (istanteDa(e.clientX) - istanteDa(drag.inizioX)),
+        );
+        const s = snapTime(bersaglio, punti, pxPerSec);
+        setAggancio(s.snapped);
+        onMoveAudioRef.current(drag.id, s.time - a.start, true);
         return;
       }
       const o = overlays.find((x) => x.id === drag.id);
@@ -426,7 +482,7 @@ export const VideoTimeline = ({
           <div className="border-b border-r bg-muted/40" style={{ height: 26 }} />
           <Etichetta icona={VideoIcon} chiave={"video.trackVideo" as TranslationKey} quante={clips.length} />
           <Etichetta icona={TypeIcon} chiave={"video.trackText" as TranslationKey} quante={overlays.length} altezza={altezzaTesti} />
-          <Etichetta icona={Music2} chiave={"video.trackAudio" as TranslationKey} quante={music ? 1 : 0} />
+          <Etichetta icona={Music2} chiave={"video.trackAudio" as TranslationKey} quante={audioTracks.length} />
         </div>
 
         <div ref={pistaRef} className="relative min-w-0 flex-1 overflow-x-auto">
@@ -718,29 +774,94 @@ export const VideoTimeline = ({
               )}
             </div>
 
-            {/* ── traccia AUDIO ── */}
+            {/* ── traccia AUDIO (voce 160): barre col loro tempo ── */}
             <div
               data-testid="track-audio"
               className="relative"
-              style={{ height: ALTEZZA_TRACCIA }}
+              style={{ height: ALTEZZA_TRACCIA * nCorsieAudio }}
               onPointerDown={(e) => {
                 if (e.target === e.currentTarget) onSeek(istanteDa(e.clientX));
               }}
             >
-              {music ? (
-                <div
-                  data-testid="tl-music"
-                  className="absolute top-1 flex items-center truncate rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 text-[12px] font-medium text-emerald-800"
-                  style={{
-                    left: 0,
-                    width: Math.max(18, timeToPx(total, pxPerSec) - 2),
-                    height: ALTEZZA_TRACCIA - 8,
-                  }}
-                  title={music.name}
-                >
-                  {music.name}
-                </div>
-              ) : (
+              {audioTracks.map((a) => {
+                const sinistra = timeToPx(a.start, pxPerSec);
+                const largo = Math.max(
+                  18,
+                  timeToPx(a.durata > 0 ? a.durata : MIN_ELEMENT_DUR, pxPerSec) - 2,
+                );
+                const scelto = selectedAudioId === a.id;
+                return (
+                  <div
+                    key={a.id}
+                    data-testid={`tl-audio-${a.id}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={a.name}
+                    onClick={() => onSelectAudio(a.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onSelectAudio(a.id);
+                      }
+                      // Frecce: spostare nel tempo senza mouse, come i testi.
+                      const passoTastiera = e.shiftKey ? 1 : 0.1;
+                      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                        e.preventDefault();
+                        const verso = e.key === "ArrowLeft" ? -1 : 1;
+                        onMoveAudio(a.id, verso * passoTastiera);
+                      }
+                    }}
+                    onPointerDown={(e) => {
+                      if ((e.target as HTMLElement).dataset.edge) return;
+                      onSelectAudio(a.id);
+                      setDrag({
+                        tipo: "audio",
+                        id: a.id,
+                        inizioX: e.clientX,
+                        startIniziale: a.start,
+                      });
+                    }}
+                    className={cn(
+                      "absolute flex cursor-grab items-center overflow-hidden rounded-lg border text-[12px] font-medium transition-colors select-none",
+                      scelto
+                        ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
+                        : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100",
+                    )}
+                    style={{
+                      left: sinistra,
+                      width: largo,
+                      height: ALTEZZA_TRACCIA - 8,
+                      top: (corsieAudio.get(a.id) ?? 0) * ALTEZZA_TRACCIA + 4,
+                    }}
+                    title={a.name}
+                  >
+                    <span
+                      data-edge="inizio"
+                      data-testid={`tl-audio-${a.id}-start`}
+                      onPointerDown={(e) => {
+                        e.stopPropagation();
+                        onSelectAudio(a.id);
+                        ultimaXRef.current = e.clientX;
+                        setDrag({ tipo: "audio-bordo", id: a.id, bordo: "inizio" });
+                      }}
+                      className="absolute left-0 top-0 h-full w-2 cursor-ew-resize bg-black/10"
+                    />
+                    <span className="truncate px-2.5">🎵 {a.name}</span>
+                    <span
+                      data-edge="fine"
+                      data-testid={`tl-audio-${a.id}-end`}
+                      onPointerDown={(e) => {
+                        e.stopPropagation();
+                        onSelectAudio(a.id);
+                        ultimaXRef.current = e.clientX;
+                        setDrag({ tipo: "audio-bordo", id: a.id, bordo: "fine" });
+                      }}
+                      className="absolute right-0 top-0 h-full w-2 cursor-ew-resize bg-black/10"
+                    />
+                  </div>
+                );
+              })}
+              {audioTracks.length === 0 && (
                 <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12.5px] text-slate-400">
                   {t("video.trackAudioEmpty")}
                 </p>
@@ -754,7 +875,7 @@ export const VideoTimeline = ({
                 className="pointer-events-none absolute top-0 w-px bg-primary/70"
                 style={{
                   left: timeToPx(aggancio, pxPerSec),
-                  height: 26 + ALTEZZA_TRACCIA * 2 + altezzaTesti,
+                  height: 26 + ALTEZZA_TRACCIA * 2 + altezzaTesti + ALTEZZA_TRACCIA * nCorsieAudio,
                 }}
               />
             )}

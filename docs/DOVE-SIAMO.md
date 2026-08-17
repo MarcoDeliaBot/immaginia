@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **115** | **23** | **75** | **1** | **16** | **79** | **36** |
+| **116** | **24** | **75** | **1** | **16** | **80** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -148,9 +148,10 @@
 | **113** | 🟡 **PARZIALE** | 🤖 Io | **158** | **Convertire un video in audio — *chiesta da Marco il 16/8*** | Cosa manca perché sia davvero «convertire»: (a) ⚠️ -acodec copy (page.tsx:1685) non converte niente: cambia solo il contenitore, quindi da mp4/mov/m4v esce .m4a (AAC) e da tutto il resto .ogg — niente MP3, niente WAV,… |
 | **114** | 🟡 **PARZIALE** | 🤖 Io | **159** | **Inserire un video in un progetto grafico — *chiesta da Marco il 16/8*** | La lettura che assumo, e che va confermata: il vuoto vero è (b), perché (a) è già consegnato — ma Marco non ha detto in quale superficie, e la differenza è fra «già fatto» e un lavoro grosso. |
 | **115** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *chiesta da Marco il 16/8, e lui l'ha scritta col punto interrogativo*** | Cosa serve chiedere a Marco, prima di scrivere una riga di codice: dove — dentro lo Studio Video o anche nell'editor grafico? |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 115 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 116 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1321,6 +1322,16 @@
 **Prossimo passo:** Cosa serve chiedere a Marco, prima di scrivere una riga di codice: dove — dentro lo Studio Video o anche nell'editor grafico?
 
 **Confine completo:** Parole di Marco, punto interrogativo compreso: «Aggiungere la possibilità di importare audio?». ⚠️ Registrata come richiesta DA CONFERMARE sul perimetro, non come deciso: il punto interrogativo è suo e non si toglie leggendolo. Stato: 🟡 PARZIALE. Misurato il 16/8. Nello Studio Video un audio si importa già, ma soltanto come musica di sottofondo: addMusic in src/app/video/page.tsx:1046-1052, campo accept="audio/*" a src/app/video/page.tsx:2088-2092, e accanto il generatore di musica AI che consegna un file allo stesso comando (page.tsx:2103). Nell'editor grafico non c'è nessun ingresso audio. I limiti di quello che c'è, misurati: (a) un file solo — Array.from(files)[0] (page.tsx:1047) — e ogni nuovo caricamento sostituisce il precedente; (b) nessun taglio, nessuno spostamento nel tempo, nessuna dissolvenza: l'unico comando è il volume (page.tsx:1064-1067); (c) ⚠️ la traccia audio della timeline è un conteggio, non una corsia: vale 1 quando c'è musica e 0 quando non c'è (src/features/video/timeline-model.ts:170, TrackKind a :154) — quindi l'audio non si vede e non si trascina; (d) non sopravvive alla chiusura della pagina: il salvataggio scrive solo i testi e lo dichiara nel commento a src/app/video/page.tsx:902-908, mentre il supporto per la musica esiste già nel modulo di archiviazione ma non è cablato (src/features/video/project-storage.ts:100). Cosa serve chiedere a Marco, prima di scrivere una riga di codice: dove — dentro lo Studio Video o anche nell'editor grafico? che cosa deve poter fare l'audio importato — solo suonare sotto, o essere tagliato e spostato come una clip? quante tracce? Senza queste tre risposte il perimetro non c'è, ed è probabilmente il motivo per cui lui ha messo il punto interrogativo. Duplicato? In parte sì, e va collegata invece che rifatta: la 91 chiede tracce separate per video, audio e testo con il trascinamento, e che le clip sopravvivano alla chiusura della pagina — cioè copre già (b), (c) e (d). Se la risposta di Marco è «dentro lo Studio Video», questa voce si chiude dentro la 91 e non resta autonoma; se è «anche nell'editor», resta. Criteri per dirla chiusa: perimetro deciso e scritto qui; l'audio importato fa quello che il perimetro dice; sopravvive alla riapertura; una prova in browser che verifica l'effetto sul file esportato. Non verificato: la mescolata della musica in esportazione (page.tsx:1523-1534) è letta nel codice, non vista girare — nessuna prova automatica esegue ffmpeg.wasm.
+
+---
+
+### 116 · 165 · Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE di Canva — «per un vero controllo della timeline usa CapCut o DaVinci» — e le tre cose che gli mancano sono esattamente le tre che renderebbero Immaginia migliore: (1) tagliare l'audio IN MEZZO (split), che Canva non fa; (2) trascinare l'audio sulla corsia con precisione — nelle presentazioni Canva non ha nemmeno la corsia; (3) più di una traccia fuori dai video — voce sopra musica in una presentazione: Canva ne dà una sola. Il vincolo scritto nella voce: una funzione da fenomeno sopra un audio che sparisce quando chiudi la pagina non è un sorpasso, è una casa senza fondamenta — prima la #160 chiusa e pubblicata, poi questa. Criteri di accettazione: da decidersi all'apertura, con il modello a più tracce della #160 già in produzione come base. Dipendenze/licenze: nessuna nuova; il modello features/durata/audio.ts nasce lista apposta per questo. Prove: alla porta. Collegamenti: #160 è il prerequisito; #91 (timeline a più tracce) è la strada che questa completa; #141 (presentazioni) e #4 (reel) sono le superfici dove il sorpasso si vede.
 
 ---
 

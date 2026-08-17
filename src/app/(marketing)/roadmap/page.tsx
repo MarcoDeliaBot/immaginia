@@ -448,6 +448,11 @@ const delivered = [
 // questa lista ha promesso per nove release la casella «per il tuo brand», che
 // si ricorda dalla release 63.
 const autonomous = [
+  // 17/8 — voce 165: il sorpasso sull'audio. Registrata, non aperta: prima
+  // la 160 dev'essere chiusa e pubblicata. Le recensioni 2026 mandano chi
+  // vuole il controllo della timeline su CapCut o DaVinci: le tre cose che
+  // mancano a Canva sono la ragione di questa riga.
+  "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video",
   // ── 7/8, chiesta da Marco ────────────────────────────────────────────────
   // ⚠️ Scritta come un AVVISO, non come una funzione, e la differenza non e'
   // di stile: questa riga e' l'unico posto in cui una persona puo' leggere che
