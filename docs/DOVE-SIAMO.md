@@ -132,7 +132,7 @@
 | **97** | 🟡 **PARZIALE** | 🤖 Io | **115** | **Una diapositiva-immagine torna modificabile — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8*** | Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo. |
 | **98** | 🟡 **PARZIALE** | 🤖 Io | **142** | **Template professionali, community e contributori — *recuperata e riconciliata il 16/8*** | Questa voce è il programma completo dei template, della community e dei contributori: il testo integrale con obiettivo, fasi, modello dati, revisioni, tag, moderazione, idoneità a Contributore e SEO vive nel blocco… |
 | **99** | 🟡 **PARZIALE** | 🤖 Io | **143** | **Rilevamento affidabile del browser per l'automazione — *recuperata e riconciliata il 16/8*** | Cosa manca: l integrazione coordinata su main e la pubblicazione. |
-| **100** | 🔴 **NON INIZIATA** | 🤖 Io | **144** | **ZCode** | 17/8 | PRESA: sei difetti editor — prima tranche (anteprime onError, categoria Blocchi) |
+| **100** | 🔴 **NON INIZIATA** | 🤖 Io | **144** | **Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*** | Stato: 🔴 NON INIZIATA; la diagnosi è registrata, nessuno dei sei criteri consegnato. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. A Blocchi di contenuto: tenerli in Elementi è una scelta esplicita nel… |
 | **101** | 🟡 **PARZIALE** | 🤖 Io | **145** | **Roadmap pubblica professionale, sintetica e riservata — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE, candidata locale non integrata né pubblicata. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. Difetto reale: la pagina pubblica presenta ancora troppo diario tecnico e informazioni interne;… |
 | **102** | 🟡 **PARZIALE** | 🤖 Io | **146** | **Salvataggio affidabile e comando manuale visibile «Salva ora» — *recuperata e riconciliata il 16/8*** | Cosa manca: non è visibile, su telefono non è utilizzabile e, quando la mutazione fallisce, la navbar mostra solo «Salvataggio non riuscito» senza pulsante Salva ora/Riprova; il messaggio ricorre e va trovata la causa,… |
 | **103** | 🟡 **PARZIALE** | 🤖 Io | **147** | **«2 mesi gratis» solo sul pagamento annuale — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — correzione integrata su main al commit 732a8c66, riportata pubblicata in produzione dalla riconciliazione del 16/8; resta la verifica finale sul sito vivo. |
@@ -1164,13 +1164,13 @@
 
 ---
 
-### 100 · 144 · ZCode
+### 100 · 144 · Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** 17/8 | PRESA: sei difetti editor — prima tranche (anteprime onError, categoria Blocchi)
+**Prossimo passo:** Stato: 🔴 NON INIZIATA; la diagnosi è registrata, nessuno dei sei criteri consegnato. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. A Blocchi di contenuto: tenerli in Elementi è una scelta esplicita nel…
 
-**Confine completo:** 17/8 | PRESA: sei difetti editor — prima tranche (anteprime onError, categoria Blocchi)
+**Confine completo:** Stato: 🔴 NON INIZIATA; la diagnosi è registrata, nessuno dei sei criteri consegnato. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. A Blocchi di contenuto: tenerli in Elementi è una scelta esplicita nel sorgente; la soluzione è una categoria «Blocchi», non un trasloco cieco. B Persistenza sottocategorie: il componente è fuori da ogni condizione view e compare in coda a Forme, Frecce e altre viste; rendere esplicita l appartenenza alla vista e provarne presenza/assenza. C Cursore: difetto visivo confermato, causa non provata; testare testo normale/grassetto, font caricato e lazy, zoom 25/50/100/200%, ridimensionamento e riapertura, confrontando il caret Fabric con il grafema reale. D Anteprime template: gli asset esistono ma il pannello non gestisce onError; distinguere asset mancante, URL guasto e caricamento, con fallback dignitoso. E Correttore italiano: public/dict/it.txt non contiene «elettricista»; costruire un corpus di parole comuni e forme flesse da fonti compatibili, misurando precisione e falsi positivi, mantenendo «Aggiungi al dizionario». F Tutti i formati: introdurre all come vista, non come sesta copia dei dati, mantenendo le cinque categorie, formato personalizzato, tastiera, lettore di schermo, telefono e 36 lingue. Criteri di accettazione: prima controprove rosse per ogni difetto, poi correzione minima; nessuna eccezione per la sola parola «elettricista» e nessun placeholder che nasconda un URL rotto. Dipendenze/licenze: dizionario da fonti compatibili con l uso commerciale. Prove: sei controprove indipendenti. Collegamenti: #138 (libreria creativa) e #142 (template) per anteprime e categorie, senza duplicarne le funzioni.
 
 ---
 
