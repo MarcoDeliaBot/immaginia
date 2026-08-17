@@ -65,6 +65,7 @@ export const NOMI_PRIMO_LIVELLO: Record<string, string> = {
   "/immaginia-vs-canva": "Immaginia o Canva?",
   "/demo": "Editor",
   "/video": "Studio Video",
+  "/converti-video-audio": "Converti video in audio",
   "/sign-up": "Crea un account",
   "/privacy": "Privacy",
   "/termini": "Termini di servizio",

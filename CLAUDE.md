@@ -172,9 +172,9 @@ lavagna. Da oggi ce l'ha, e le regole sono cinque:
    configurata nel clone — e MAI con identità locali inventate
    (`ZCode <zcode@...>` e simili). Vercel blocca la build di qualunque
    deploy il cui committer GitHub non riesce ad associare a un utente
-   (`COMMIT_AUTHOR_REQUIRED`): è successo il 16/8 sera e ha tenuto il sito
-   fermo un'ora. Se serve un nome d'agente, sta nel MESSAGGIO del commit,
-   non nell'intestazione.
+   (il rifiuto si chiama «autore del commit richiesto»): è successo il
+   16/8 sera e ha tenuto il sito fermo un'ora. Se serve un nome d'agente,
+   sta nel MESSAGGIO del commit, non nell'intestazione.
 
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web
