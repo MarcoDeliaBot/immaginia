@@ -4714,6 +4714,8 @@ const CODA_CANONICA = [
   // quello realmente online. La ricevuta dell'ultimo deploy riuscito alimenta
   // Admin e footer; la preparazione compare soltanto quando i due stati divergono.
   { voce: 137, nome: "versione online e ultimo aggiornamento", stato: "Versione online e data dell ultimo aggiornamento", pubblica: "Versione online e ultimo aggiornamento" },
+  // 16/8 — #143 interna (infrastruttura di prova, fuori dalla roadmap pubblica): pubblica:null.
+  { voce: 143, nome: "selettore browser E2E", stato: "Selettore del browser E2E su eseguibile esatto", pubblica: null },
   // 14/8: confronto chiesto da Marco con HyCanvas e Presenton. La prima voce
   // rende finalmente visibile il valore gia' presente; le altre tre chiudono
   // assenze misurate. Restano fuori dalla promessa pubblica finche' non hanno

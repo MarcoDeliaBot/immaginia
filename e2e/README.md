@@ -12,8 +12,14 @@ npm install -D playwright        # o: npm i -D playwright
 npx playwright install chromium  # scarica il browser
 ```
 
-Il percorso del browser è portabile: di default usano il Chromium di
-Playwright. Per forzare un binario specifico (es. nel sandbox Cowork):
+Il percorso del browser è portabile e si risolve da solo (`e2e/e2e-base.mjs`),
+in quest'ordine: `CHROMIUM_PATH` se dichiarata vince sempre; con
+`PLAYWRIGHT_BROWSERS_PATH=0` si lascia decidere a Playwright; altrimenti si usa
+l'**eseguibile esatto** del Chromium gestito (`chromium.executablePath()`) ma
+solo se quel file c'è **ed è eseguibile** — la sola esistenza della cartella
+cache non è mai una prova; in ultima istanza il primo browser di sistema
+eseguibile fra cui `/opt/google/chrome/chrome` e `/usr/bin/google-chrome`. Per
+forzare un binario specifico (es. nel sandbox Cowork):
 
 ```bash
 export CHROMIUM_PATH=/opt/pw-browsers/chromium   # opzionale
