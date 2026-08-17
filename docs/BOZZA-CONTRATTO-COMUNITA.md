@@ -33,8 +33,10 @@
 - [Parte IV — Moderazione, ruoli e ricorso](#parte-iv) — art. 20-28
 - [Parte V — Rinvii](#parte-v) — art. 29-33
 - [Parte VI — Tutela della piattaforma](#parte-vi) — art. 34-43
-- [Elenco 1 — Domande per l'avvocato](#domande-avvocato)
-- [Elenco 2 — Decisioni che spettano a Marco](#decisioni-marco)
+- [Elenco 1 — Domande per l'avvocato](#domande-avvocato) — A1-A19
+- [Elenco 2 — Decisioni che spettano a Marco](#decisioni-marco) — M1-M12
+- [Fonti consultate](#fonti)
+- [Che cosa manca a questa bozza](#fonti) — in fondo, subito dopo le fonti
 
 ---
 
