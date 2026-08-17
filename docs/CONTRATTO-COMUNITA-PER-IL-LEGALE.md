@@ -879,3 +879,291 @@ suo complesso, compresi i Progetti privati.
    l'identificazione di una persona.
 
 ---
+
+# Parte V — Rinvii
+
+## Art. 28 — Dati personali e conservazione
+
+1. Il trattamento dei dati personali è disciplinato dall'Informativa sul
+   trattamento dei dati personali, che indica finalità, basi giuridiche,
+   destinatari, trasferimenti, durate di conservazione e diritti dell'interessato.
+
+2. L'Informativa disciplina in particolare: i dati generati dalla cessione di un
+   Template e dalla sua permanenza nell'area pubblica; il registro delle decisioni
+   di cui all'art. 26; l'archivio interno di cui all'art. 12, comma 5; gli accessi
+   degli amministratori ai contenuti; le richieste delle autorità di cui all'art.
+   29.
+
+3. Nessun archivio è costituito in mancanza di una finalità dichiarata, di una
+   durata determinata e dell'indicazione dei soggetti abilitati all'accesso.
+
+## Art. 29 — Richieste delle autorità
+
+1. Immaginia coopera con le autorità competenti nei casi e nei modi previsti dalla
+   legge.
+
+2. Immaginia dà seguito alle sole richieste che rispondono ai requisiti di legge,
+   trasmette i soli dati necessari a soddisfare la richiesta e ne dà annotazione
+   nel registro.
+
+3. Immaginia informa l'interessato della richiesta ricevuta, salvo che la legge lo
+   vieti o che ciò pregiudichi un'indagine in corso.
+
+## Art. 30 — Generazioni mediante sistemi di intelligenza artificiale
+
+1. La generazione di contenuti mediante sistemi di intelligenza artificiale, la
+   titolarità del risultato, la licenza applicabile alla candidatura nell'area
+   pubblica dedicata e gli obblighi di trasparenza sono disciplinati da un
+   documento separato. `[DA DEFINIRE: documento separato, non ancora redatto.]`
+
+2. Se il Template della Comunità contiene materiale generato mediante sistemi di
+   intelligenza artificiale, si applicano congiuntamente il presente Patto, quanto
+   alla cessione e al riutilizzo, e il documento di cui al comma 1, quanto alla
+   generazione. In caso di contrasto si applica l'art. 3, comma 2.
+
+3. Resta in ogni caso fermo quanto previsto dall'art. 5, commi 3 e 4.
+
+## Art. 31 — Legge applicabile, foro e risoluzione delle controversie
+
+1. Il presente Patto è regolato dalla legge italiana.
+
+2. Se l'Utente è un consumatore residente nell'Unione europea, resta ferma
+   l'applicazione delle disposizioni inderogabili dell'ordinamento del suo Paese
+   di residenza, delle quali non può essere privato.
+
+3. Per le controversie con un Utente consumatore è competente il giudice del luogo
+   di residenza o di domicilio elettivo del consumatore, se ubicato in Italia.
+
+4. Per le controversie con un Utente che agisce nell'esercizio della propria
+   attività imprenditoriale o professionale è competente in via esclusiva il foro
+   di `[sede legale di Immaginia]`.
+
+5. L'Utente consumatore può altresì rivolgersi agli organismi di risoluzione
+   alternativa delle controversie previsti dalla legge.
+
+6. `[DA DEFINIRE: disciplina applicabile agli Utenti residenti al di fuori
+   dell'Unione europea.]`
+
+## Art. 32 — Lingua
+
+1. Il testo di riferimento del presente Patto è quello italiano.
+
+2. Le traduzioni nelle altre lingue in cui il servizio è offerto sono fornite per
+   agevolare la comprensione; in caso di divergenza prevale il testo italiano.
+
+---
+
+# Parte VI — Tutela della piattaforma e clausole finali
+
+## Art. 33 — Posizione di Immaginia rispetto ai contenuti degli Utenti
+
+1. I Template della Comunità sono contenuti degli Utenti. Immaginia li ospita e li
+   organizza e non li fa propri.
+
+2. L'organizzazione editoriale del catalogo, consistente nella scelta dei contenuti
+   da pubblicare, nell'ordinamento, nell'evidenziazione e nel raggruppamento per
+   categorie, non attribuisce a Immaginia la qualità di autore di tali contenuti.
+
+3. Immaginia non esercita un controllo preventivo sui contenuti e non ne garantisce
+   la liceità. Immaginia interviene secondo la Parte IV quando riceve una
+   segnalazione o acquisisce comunque conoscenza di un contenuto illecito.
+
+## Art. 34 — Assenza di garanzia sui contenuti della Comunità
+
+1. I Template della Comunità sono forniti nello stato in cui si trovano. Immaginia
+   non garantisce che siano esenti da errori, idonei a uno scopo particolare,
+   conformi alla disciplina di uno specifico settore o utilizzabili in un
+   determinato Paese.
+
+2. Immaginia non garantisce che un Template sia libero da diritti di terzi, né che
+   i tipi di carattere e le immagini in esso contenuti siano utilizzabili per ogni
+   uso commerciale.
+
+3. L'Utente che utilizza un Template per la registrazione di un marchio, per una
+   campagna pubblicitaria o per un prodotto destinato alla vendita compie le
+   verifiche di propria competenza. L'avvertenza è riportata anche nella pagina del
+   Template.
+
+4. Restano ferme le garanzie che la legge riconosce al consumatore e che non
+   possono essere escluse.
+
+## Art. 35 — Manleva
+
+1. L'Utente che cede un Template alla Comunità tiene indenne Immaginia dalle
+   pretese di terzi che derivino direttamente dalla non veridicità di una
+   dichiarazione o garanzia di cui all'art. 13.
+
+2. La manleva ha ad oggetto le somme che Immaginia sia tenuta a corrispondere e le
+   spese legali ragionevoli e documentate. Essa non opera nella misura in cui il
+   danno derivi da un fatto imputabile a Immaginia, e in particolare dal
+   mantenimento della pubblicazione di un Template successivamente a una
+   segnalazione fondata.
+
+3. Immaginia informa senza ritardo l'Utente della pretesa ricevuta, gli consente di
+   partecipare alla difesa e non conclude transazioni senza il suo consenso, che
+   non può essere irragionevolmente negato.
+
+## Art. 36 — Limitazione di responsabilità
+
+1. Immaginia risponde dei danni cagionati con dolo o colpa grave, dei danni alla
+   persona e di ogni danno per il quale la legge non consente l'esclusione o la
+   limitazione della responsabilità.
+
+2. Nei limiti consentiti dalla legge, Immaginia non risponde dei danni indiretti,
+   compresi il mancato guadagno, la perdita di occasioni commerciali e il danno
+   reputazionale derivanti dall'uso di un Template della Comunità.
+
+3. Nei limiti consentiti dalla legge e salvo quanto previsto dal comma 1, la
+   responsabilità complessiva di Immaginia nei confronti di un Utente è limitata
+   all'importo dallo stesso corrisposto a Immaginia nei dodici mesi precedenti il
+   fatto. `[DA DEFINIRE: se prevedere un importo minimo di responsabilità
+   applicabile anche agli Utenti che non corrispondono alcun importo.]`
+
+4. Immaginia non risponde dei danni derivanti da cause a lei non imputabili,
+   compresi i guasti dei fornitori, le interruzioni di rete, gli attacchi
+   informatici subiti nonostante l'adozione di misure adeguate e i provvedimenti
+   dell'autorità.
+
+## Art. 37 — Disponibilità del servizio
+
+1. Immaginia non garantisce la disponibilità del servizio senza interruzioni e può
+   sospenderlo per manutenzione, dandone avviso quando la sospensione è programmata.
+
+2. Immaginia può modificare, limitare o interrompere singole funzioni. Se la
+   modifica pregiudica in modo apprezzabile la prestazione acquistata da un Utente
+   pagante, questi ne è informato in anticipo e può recedere.
+
+3. `[DA DEFINIRE: se dare atto nel testo pubblico che il servizio è in fase di
+   prova e che la Comunità non è ancora aperta, e fino a quando.]`
+
+## Art. 38 — Modifiche del Patto
+
+1. Immaginia può modificare il presente Patto per uno dei seguenti motivi, che sono
+   indicati nella comunicazione della modifica:
+
+   a) adeguamento a una disposizione di legge, a un provvedimento o a un
+   orientamento di un'autorità;
+
+   b) esigenze di sicurezza o di prevenzione degli abusi;
+
+   c) introduzione di nuove funzioni o modifica di funzioni esistenti;
+
+   d) ragioni tecniche o organizzative documentabili, compreso il mutamento di un
+   fornitore;
+
+   e) correzione di errori materiali e chiarimenti che non alterano l'equilibrio
+   contrattuale.
+
+2. Le modifiche sostanziali sono comunicate con almeno trenta giorni di preavviso,
+   mediante posta elettronica e avviso sul sito, con indicazione del contenuto
+   della modifica.
+
+3. Entro il termine di cui al comma 2 l'Utente che non intende accettare la
+   modifica può recedere senza oneri, esportare i propri Contenuti e ritirare i
+   propri Template ai sensi dell'art. 12.
+
+4. Le modifiche non si applicano retroattivamente alle licenze già concesse. Il
+   Template ceduto in vigenza di una versione precedente resta soggetto a tale
+   versione quanto agli usi in corso, e resta ferma la licenza di cui all'art. 10,
+   comma 4.
+
+5. Le modifiche imposte dalla legge o da esigenze di sicurezza possono avere
+   effetto immediato quando il preavviso è impossibile; ne è data comunicazione
+   appena possibile.
+
+6. Ogni versione del presente Patto reca un numero e una data. Le versioni
+   precedenti restano consultabili.
+
+## Art. 39 — Cessazione del servizio
+
+1. Se Immaginia decide di chiudere la Comunità o l'intero servizio, ne dà avviso
+   mediante posta elettronica e avviso sul sito con un preavviso di almeno novanta
+   giorni. `[DA DEFINIRE: durata del preavviso.]`
+
+2. Entro il termine di cui al comma 1 ogni Utente può esportare i propri Progetti e
+   i propri Template in un formato utilizzabile.
+
+3. Le licenze di cui all'art. 7 cessano con la chiusura del servizio.
+
+4. Le licenze di cui all'art. 10, comma 4, restano ferme: le opere già realizzate
+   restano lecite.
+
+5. I dati sono cancellati secondo l'Informativa sul trattamento dei dati personali,
+   salvi gli obblighi di legge.
+
+## Art. 40 — Cessazione del rapporto e sorte dei Template
+
+1. L'Utente può chiudere il proprio account in qualunque momento dalla propria
+   pagina del profilo.
+
+2. La chiusura dell'account non comporta il ritiro dei Template ceduti. L'Utente
+   che intenda ottenere entrambi gli effetti procede prima al ritiro dei Template
+   ai sensi dell'art. 12 e successivamente alla chiusura dell'account. La procedura
+   di chiusura avverte l'Utente e gli espone l'elenco dei Template ancora
+   pubblicati.
+
+3. A seguito della chiusura dell'account l'attribuzione di cui all'art. 14, comma
+   1, può essere resa in forma anonima.
+
+4. Alla chiusura dell'account disposta da Immaginia si applicano gli articoli 17,
+   18, 24 e 25.
+
+5. In ogni caso di Cessazione l'Utente conserva per trenta giorni la facoltà di
+   esportare i propri Contenuti.
+
+## Art. 41 — Clausole che sopravvivono alla cessazione
+
+1. Sopravvivono alla Cessazione, per qualunque causa essa avvenga, le sole
+   disposizioni seguenti:
+
+   a) l'art. 10, comma 4, relativo alla licenza dell'Utente che ha incorporato un
+   Template in una propria opera, senza limiti di tempo;
+
+   b) l'art. 12, commi da 3 a 5, relativo agli effetti del ritiro, alla rimozione
+   dalle copie operative e all'archivio interno, per la durata indicata
+   nell'Informativa sul trattamento dei dati personali;
+
+   c) l'art. 13, relativo alle dichiarazioni e garanzie prestate al momento della
+   cessione, per il tempo di prescrizione dei relativi diritti;
+
+   d) l'art. 26, relativo al registro delle decisioni, per la durata ivi indicata;
+
+   e) gli articoli 34, 35 e 36, relativi all'assenza di garanzia, alla manleva e
+   alla limitazione di responsabilità, per il tempo di prescrizione dei relativi
+   diritti;
+
+   f) gli articoli 31 e 32, relativi alla legge applicabile, al foro e alla lingua,
+   senza limiti di tempo.
+
+2. Ogni altra disposizione cessa di produrre effetti. In particolare cessa la
+   licenza di cui all'art. 7, fermo restando l'archivio interno di cui all'art. 12,
+   comma 5.
+
+## Art. 42 — Clausole finali
+
+1. **Accettazione.** L'Utente accetta il presente Patto mediante apposizione della
+   spunta nel campo dedicato e successiva conferma. L'accettazione è registrata con
+   indicazione della versione del Patto, della data e dell'ora.
+
+2. **Cessione del contratto.** L'Utente non può cedere la propria posizione
+   contrattuale senza il consenso scritto di Immaginia. Immaginia può cedere la
+   propria posizione al soggetto che le succeda nell'attività, dandone avviso;
+   l'Utente che non intenda accettare può recedere entro trenta giorni con le
+   tutele di cui all'art. 38, comma 3.
+
+3. **Tolleranza.** La mancata applicazione immediata di una disposizione non
+   costituisce rinuncia a farla valere in seguito.
+
+4. **Nullità parziale.** La nullità o l'inefficacia di una clausola non si estende
+   alle altre. La clausola nulla è sostituita dalla disposizione ammessa dalla
+   legge che ne realizza più da vicino lo scopo.
+
+5. **Comunicazioni.** Le comunicazioni si effettuano agli indirizzi indicati in
+   epigrafe e all'indirizzo di posta elettronica associato all'account dell'Utente,
+   che l'Utente si impegna a mantenere aggiornato.
+
+6. **Intero accordo.** Il presente Patto, unitamente ai documenti di cui all'art.
+   3, costituisce l'intero accordo fra le Parti quanto alla materia che disciplina
+   e sostituisce ogni precedente intesa relativa alla sola Comunità.
+
+---
