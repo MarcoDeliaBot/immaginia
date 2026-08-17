@@ -37,6 +37,7 @@
 | 6 | — | 17/8 | LIBERATA: Studio Video chiuso, fuso e pubblicato con la pila B |
 | — | — | 17/8 | CHIUSO: pdfjs si apre una volta sola (cura del segfault) e semaforo di pubblicazione, fusi e pubblicati |
 | 157, 158, 131 · t1, 63 | — | 17/8 | LIBERATE da ZCode nella notte: ruoli del pannello /Admin (⚠️ la decisione «solo superuser» è stata CORRETTA da Marco il 17/8 — «157 entrambi»: entrano admin **e** superuser; integrata nel main locale, non pubblicata), video→audio vero, conservazione visibile con riprova, CWV misurati |
+| 159 | ZCode | 17/8 | video nell'editor grafico — parte ora che la 160 è fusa: superficie decisa da Marco il 17/8 (editor, non Studio Video) |
 | 160 | — | 17/8 | LIBERATA da ZCode: fusa nel main (`29126f7b`) — corsia vera, i quattro comandi di Canva, i tre difetti chiusi, prova a fuoco 16/16. ⚠️ La voce NON è chiusa: restano la pubblicazione dal pannello e la verifica sul vivo. La 91 non è stata toccata |
 | 161, 162, 163, 164 | Claude Code | 17/8 | REGISTRAZIONE di quattro decisioni di Marco del 17/8 — chi regala quota AI, i numeri dei limiti, la scala dei ruoli e la moderazione, il percorso progetto→template→comunità. Solo documenti e code (ROADMAP, graduatoria, CODA_CANONICA, STATO.html, DOVE-SIAMO): nessun codice di prodotto. Ramo `claude/roadmap-161-164` |
 | 144 · D | — | 17/8 | LIBERATA da ZCode: le anteprime gestiscono l'errore (`8333252a`); restano A, B, C, E, F — la voce resta 🟡 PARZIALE |
