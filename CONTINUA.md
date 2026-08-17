@@ -24,6 +24,59 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (sera, secondo blocco) — ZCode: la 160, l'audio arriva in pari con Canva
+
+Perimetro deciso da Marco prima di iniziare: prima la parità con Canva, il
+sorpasso è una voce a parte (la **165**, registrata e ⛔ chiusa finché la 160
+non è chiusa e pubblicata). Quattro comandi, tre difetti, nessuno di più.
+
+- **Il modello si chiama «progetto con durata»** — `features/durata/audio.ts`,
+  puro e senza legami con lo Studio Video: l'audio esiste in tutto ciò che si
+  riproduce, e quando arriveranno le presentazioni (141) e i reel (4) entra
+  senza riscritture. Nei progetti statici il comando resta assente, come in
+  Canva. Il modello è una LISTA di tracce (l'interfaccia ne carica una):
+  il conteggio 0/1 di `describeTracks` è morto, la corsia conta le tracce
+  vere.
+- **I quattro comandi**: taglio delle estremità trascinando i bordi della
+  barra (il bordo iniziale sposta contenuto e ora insieme, come in Canva),
+  punto d'inizio sulla timeline (trascinare il corpo, o le frecce da
+  tastiera), volume, dissolvenza in entrata e in uscita. Fuori, come deciso:
+  taglio in mezzo, loop, velocità, tono — sono della 165.
+- **Difetto a, la sostituzione si conferma**: fino a ieri ogni caricamento
+  cancellava la traccia precedente senza chiedere. Adesso il file nuovo
+  aspetta il sì («Sostituire X con Y?»), e chi dice no non perde niente.
+- **Difetto b, il più grave — l'audio sopravvive alla chiusura**: i byte
+  partono per IndexedDB appena il file entra (`putAsset`), il documento porta
+  taglio, punto d'inizio, volume e dissolvenze. `pruneAssets` conta le tracce
+  come usate, e `loadProjectDoc` migra la musica vecchia di una volta sola a
+  traccia del modello nuovo — i progetti di ieri si riaprono, non si
+  ripartono da zero. La durata vera si guarisce alla riapertura, quando il
+  file è di nuovo in mano.
+- **Difetto c, il formato che non suona si dice PRIMA**: `serveAvvisoFormato`
+  ferma l'esportazione se il formato di uscita non porta audio e la traccia
+  c'è. Oggi l'uscita è una sola e suona; il controllo sta nel modello, così
+  il giorno in cui entra una GIF il muto non arriva in silenzio.
+- **Anteprima e file leggono lo stesso calcolo**: `volumeA` (dissolvenze
+  applicate) guida l'elemento audio dell'anteprima, `filtroUscita` cuoce
+  taglio, ritardo, volume e dissolvenze nell'`amix` di ffmpeg. Prima la
+  sorgente partiva sempre dall'inizio al volume fisso: l'anteprima
+  prometteva una cosa, il file ne consegnava un'altra.
+- **La 91 non è stata toccata**: le sue corsie separate per video, audio e
+  testo col trascinamento restano sue; la 160 le porta la corsia audio VERA
+  (barra, maniglie, tastiera, aggancio ai punti notevoli) come primo pezzo,
+  senza sconfinare.
+
+**Prova a fuoco vera** (`e2e/smoke-audio-160.mjs`, nel gruppo smoke): un WAV
+costruito byte per byte, caricato davvero, dissolvenze impostate davvero,
+barra spostata con la tastiera, accorciata trascinando la maniglia — poi
+SALVA, ricaricamento della pagina, e tutto ancora lì: nome, punto d'inizio,
+taglio, dissolvenze. Più la sostituzione confermata in entrambi i versi.
+
+**Prove:** unitarie **4.302/4.302** (11 nuove sulla voce), typecheck, lint,
+gruppi delle suite verdi. ⚠️ La voce NON si chiude con il codice: il criterio
+di Marco è la prova a fuoco VERDE e la pubblicazione — quest'ultima è sua,
+dal pannello.
+
 ## 17 agosto (sera) — ZCode: il gruppo di dieci si chiude
 
 Il pomeriggio aveva consegnato le prime quattro (154, 144-D, 146, 148); la

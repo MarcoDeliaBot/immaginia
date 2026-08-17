@@ -109,6 +109,7 @@ import {
   velocitaAlterata,
 } from "@/features/video/clip-speed";
 import {
+  deleteAsset,
   getAsset,
   loadProjectDoc,
   pruneAssets,
@@ -137,6 +138,17 @@ import {
   type ClipFiltrabile,
 } from "@/features/video/catena-filtri";
 import { documentoDa, type ClipSalvabile } from "@/features/video/documento";
+import {
+  fineTraccia,
+  filtroUscita,
+  nuovaTraccia,
+  serveAvvisoFormato,
+  spostaTraccia,
+  tagliaBordo,
+  volumeA,
+  type FormatoUscitaDurata,
+  type TracciaAudio,
+} from "@/features/durata/audio";
 
 type FF = any;
 
@@ -295,6 +307,17 @@ const FILTERS: { id: string; key: TranslationKey; css: string; ff: string }[] = 
 const cssFilter = (id: string) => FILTERS.find((f) => f.id === id)?.css ?? "none";
 
 const uid = () => "c" + Math.random().toString(36).slice(2, 9);
+
+/** Quanto dura davvero un file audio: i metadati, con un tetto d'attesa. */
+const leggiDurataAudio = (url: string): Promise<number> =>
+  new Promise((resolve) => {
+    const el = document.createElement("audio");
+    el.preload = "metadata";
+    el.onloadedmetadata = () => resolve(Number.isFinite(el.duration) ? el.duration : 0);
+    el.onerror = () => resolve(0);
+    el.src = url;
+    window.setTimeout(() => resolve(0), 4000);
+  });
 // La velocita' entra QUI, e da qui si propaga a tutto: righello, testina,
 // posizione dei sottotitoli, durata totale. E' il punto in cui una clip a 2×
 // smette di occupare dieci secondi di montaggio e ne occupa cinque.
@@ -320,6 +343,18 @@ const RES: { id: string; w: number; h: number; label: string }[] = [
   { id: "square", w: 1080, h: 1080, label: "1080×1080 · 1:1" },
 ];
 
+/** La traccia audio con i suoi byte vivi: quello che la pagina maneggia. */
+type AudioVivo = {
+  traccia: TracciaAudio;
+  file: File;
+  url: string;
+  /** Durata del file sorgente, letta dai metadati: chiude il taglio. */
+  durataSorgente: number;
+};
+
+/** L'uscita di oggi è una sola; il controllo del formato sta nel modello. */
+const FORMATO_USCITA: FormatoUscitaDurata = "mp4";
+
 export default function VideoStudioPage() {
   const { t, lang } = useI18n();
   const [hydrated, setHydrated] = useState(false);
@@ -342,7 +377,18 @@ export default function VideoStudioPage() {
   const outFileRef = useRef<File | null>(null);
   const [condivisibile, setCondivisibile] = useState(false);
   const [esitoShare, setEsitoShare] = useState<string | null>(null);
-  const [music, setMusic] = useState<{ file: File; url: string; name: string; volume: number } | null>(null);
+  // VOCE 160 — la traccia audio del progetto con durata. Il documento ne
+  // porta la LISTA (il modello accetta più corsie senza riscritture);
+  // l'interfaccia di oggi ne carica una e qui la tiene con i suoi byte vivi
+  // per l'anteprima e l'esportazione.
+  const [audio, setAudio] = useState<AudioVivo | null>(null);
+  const audioStatoRef = useRef<AudioVivo | null>(null);
+  audioStatoRef.current = audio;
+  const [selAudioId, setSelAudioId] = useState<string | null>(null);
+  // Difetto a: il file che aspetta il SÌ della persona prima di sostituire
+  // quello che c'è già. Fino al 17/8 ogni caricamento cancellava il precedente
+  // senza chiedere.
+  const [audioInAttesa, setAudioInAttesa] = useState<File | null>(null);
   // SOTTOTITOLI TEMPORIZZATI (25/7): vivono sul montaggio intero, non sulla
   // singola clip. `burnSubs` decide se finiscono impressi nel file esportato.
   const [subs, setSubs] = useState<SubtitleCue[]>([]);
@@ -856,7 +902,35 @@ export default function VideoStudioPage() {
       }
     }
     drawFrame(curRef.current);
+    sincronizzaAudio(curRef.current, true);
     if (playingRef.current) rafRef.current = requestAnimationFrame(tick);
+  };
+
+  // VOCE 160 — l'audio dell'anteprima segue la traccia: punto d'inizio,
+  // taglio e dissolvenze sono gli stessi calcoli che cuoce l'esportazione,
+  // letti dallo stesso modulo. Prima la sorgente partiva sempre dall'inizio e
+  // al volume fisso: l'anteprima prometteva una cosa, il file ne consegnava
+  // un'altra. Il drift si corregge solo oltre i 300ms, così il gesto di chi
+  // sposta la testina non fa scattare la sorgente a ogni fotogramma.
+  const sincronizzaAudio = (istante: number, riproduci: boolean) => {
+    const el = musicRef.current;
+    const a = audioStatoRef.current;
+    if (!el) return;
+    if (!a) {
+      el.pause();
+      return;
+    }
+    el.volume = volumeA(a.traccia, istante);
+    const inTraccia = istante >= a.traccia.start && istante <= fineTraccia(a.traccia);
+    if (!inTraccia || !riproduci) {
+      el.pause();
+      return;
+    }
+    const locale = a.traccia.trimIn + (istante - a.traccia.start);
+    try {
+      if (Math.abs(el.currentTime - locale) > 0.3) el.currentTime = locale;
+    } catch {}
+    if (el.paused) el.play().catch(() => {});
   };
 
   const play = () => {
@@ -873,14 +947,7 @@ export default function VideoStudioPage() {
       v.playbackRate = normalizzaVelocita(at.clip.speed);
       v.play().catch(() => {});
     }
-    const m = musicRef.current;
-    if (m && music) {
-      try {
-        m.currentTime = Math.min(curRef.current, m.duration || curRef.current);
-      } catch {}
-      m.volume = music.volume;
-      m.play().catch(() => {});
-    }
+    sincronizzaAudio(curRef.current, true);
     rafRef.current = requestAnimationFrame(tick);
   };
 
@@ -900,12 +967,7 @@ export default function VideoStudioPage() {
     curRef.current = Math.max(0, Math.min(timelineEndRef.current, time));
     setCurTime(curRef.current);
     drawFrame(curRef.current);
-    const m = musicRef.current;
-    if (m) {
-      try {
-        m.currentTime = Math.min(curRef.current, m.duration || curRef.current);
-      } catch {}
-    }
+    sincronizzaAudio(curRef.current, false);
   };
 
   // ⚠️ `modoInq` e `selId` sono fra le dipendenze, e non e' pignoleria (15/8).
@@ -1058,7 +1120,8 @@ export default function VideoStudioPage() {
   // luglio e non se n'era accorto nessuno perche' non c'era una prova che lo
   // guardasse: adesso c'e', in `tests/video-documento.test.ts`.
   const docOf = (ov: TextOverlay[], cl: Clip[] = clipsRef.current) =>
-    documentoDa("video", "16:9", cl.map(salvabile), ov, null);
+    documentoDa("video", "16:9", cl.map(salvabile), ov, null, "corrente",
+      audioStatoRef.current ? [audioStatoRef.current.traccia] : []);
 
   /**
    * Registra una modifica alle CLIP.
@@ -1281,11 +1344,41 @@ export default function VideoStudioPage() {
       setClips(riaperte);
       clipsRef.current = riaperte;
       setClipPerse(perse);
+      // VOCE 160, difetto b — LA TRACCIA AUDIO RIAPRE. I byte stavano nel
+      // deposito da quando il file era entrato; il documento porta taglio,
+      // punto d'inizio, volume e dissolvenze. Fino al 17/8 chiudevi la pagina
+      // e la musica spariva: era il difetto più grave dei tre, e chiudeva la
+      // voce. La durata vera si sa solo adesso che il file è in mano: i
+      // documenti di ieri, che non avevano il taglio, vengono guariti.
+      let tracciaRiaperta: TracciaAudio | null = null;
+      const salvata = doc.audioTracks?.[0] ?? null;
+      if (salvata) {
+        const blob = await getAsset(salvata.assetId).catch(() => null);
+        if (blob && blob.size) {
+          try {
+            const file = new File([blob], salvata.name || "audio", {
+              type: blob.type || "audio/mpeg",
+            });
+            const url = URL.createObjectURL(file);
+            const durataSorgente = await leggiDurataAudio(url);
+            tracciaRiaperta =
+              salvata.trimOut > salvata.trimIn
+                ? salvata
+                : { ...salvata, trimOut: durataSorgente };
+            setAudio({ traccia: tracciaRiaperta, file, url, durataSorgente });
+          } catch {}
+        }
+      }
       setHistory(initHistory(docOf(ov, riaperte)));
       // La pulizia degli asset orfani si fa SOLO qui, all'apertura: farla a
       // ogni salvataggio cancellerebbe i byte di una clip appena tolta, e
-      // «Annulla» la riporterebbe indietro senza filmato.
-      void pruneAssets(docOf(ov, riaperte));
+      // «Annulla» la riporterebbe indietro senza filmato. La traccia appena
+      // riaperta conta come USATA: lo stato React non è ancora arrivato al
+      // riferimento, quindi qui si dice esplicitamente chi si tiene.
+      void pruneAssets({
+        ...docOf(ov, riaperte),
+        audioTracks: tracciaRiaperta ? [tracciaRiaperta] : [],
+      });
     })();
     return () => {
       vivo = false;
@@ -1490,25 +1583,77 @@ export default function VideoStudioPage() {
     seek(0);
   };
 
-  // ── MUSICA DI SOTTOFONDO ──
+  // ── LA TRACCIA AUDIO (voce 160) ──
+  const patchTraccia = (patch: Partial<TracciaAudio>) => {
+    setAudio((prev) => (prev ? { ...prev, traccia: { ...prev.traccia, ...patch } } : prev));
+  };
+
   const addMusic = (files: FileList | File[] | null) => {
     const f = files && Array.from(files)[0];
     if (!f || !f.type.startsWith("audio/")) return;
-    setMusic((prev) => {
+    // Difetto a: se c'è già una traccia, la sostituzione SI CONFERMA. Il file
+    // nuovo aspetta: chi rifiuta non perde quello che aveva.
+    if (audioStatoRef.current) {
+      setAudioInAttesa(f);
+      return;
+    }
+    void applicaAudio(f);
+  };
+
+  const applicaAudio = async (f: File) => {
+    setAudioInAttesa(null);
+    const assetId = uid();
+    // Difetto b, prima metà: i byte partono SUBITO per il deposito. Il
+    // documento porta solo il gancio — senza i byte, un progetto salvato si
+    // riaprirebbe muto, e sembrerebbe riuscito.
+    try {
+      await putAsset(assetId, f);
+    } catch {}
+    const url = URL.createObjectURL(f);
+    const durataSorgente = await leggiDurataAudio(url);
+    setAudio((prev) => {
       if (prev) URL.revokeObjectURL(prev.url);
-      return { file: f, url: URL.createObjectURL(f), name: f.name, volume: 0.8 };
+      return {
+        traccia: { ...nuovaTraccia(assetId, f.name), trimOut: durataSorgente },
+        file: f,
+        url,
+        durataSorgente,
+      };
     });
   };
+
   const removeMusic = () => {
-    setMusic((prev) => {
-      if (prev) URL.revokeObjectURL(prev.url);
+    setAudioInAttesa(null);
+    setSelAudioId(null);
+    setAudio((prev) => {
+      if (prev) {
+        URL.revokeObjectURL(prev.url);
+        void deleteAsset(prev.traccia.assetId);
+      }
       return null;
     });
     musicRef.current?.pause();
   };
+
   const setMusicVolume = (v: number) => {
-    setMusic((prev) => (prev ? { ...prev, volume: v } : prev));
-    if (musicRef.current) musicRef.current.volume = v;
+    patchTraccia({ volume: v });
+    if (musicRef.current && audioStatoRef.current) {
+      musicRef.current.volume = volumeA({ ...audioStatoRef.current.traccia, volume: v }, curRef.current);
+    }
+  };
+
+  /** Punto d'inizio sulla timeline: il gesto della barra, dalla voce 160. */
+  const spostaAudio = (_id: string, deltaSec: number) => {
+    const a = audioStatoRef.current;
+    if (!a) return;
+    patchTraccia(spostaTraccia(a.traccia, deltaSec, totalDur));
+  };
+
+  /** Taglio delle estremità, trascinando i bordi della barra. */
+  const tagliaAudio = (_id: string, bordo: "inizio" | "fine", deltaSec: number) => {
+    const a = audioStatoRef.current;
+    if (!a) return;
+    patchTraccia(tagliaBordo(a.traccia, bordo, deltaSec, a.durataSorgente));
   };
   const duplicateClip = (id: string) => {
     const prev = clipsRef.current;
@@ -1601,6 +1746,14 @@ export default function VideoStudioPage() {
 
   // ── EXPORT MP4 UNICO (concat con ricodifica uniforme) ──
   const exportMovie = async () => {
+    // VOCE 160, difetto c: un formato di uscita che non suona, con dell'audio
+    // nel progetto, si dice PRIMA di esportare — non dopo, guardando un file
+    // muto. Oggi l'uscita è una sola e suona; il controllo sta qui perché il
+    // giorno in cui se ne aggiunge una muta, l'avviso c'è già.
+    if (serveAvvisoFormato(FORMATO_USCITA, audioStatoRef.current ? 1 : 0)) {
+      setError(t("video.exportMuteFormat"));
+      return;
+    }
     if (!clips.length || busy) return;
     // ⚠️ Una clip riaperta senza i suoi byte non ha niente da codificare.
     // Fermarsi PRIMA e dirlo e' l'unica strada onesta: partire e morire a meta'
@@ -1974,20 +2127,26 @@ export default function VideoStudioPage() {
         }
       }
 
-      // musica di sottofondo: mix con l'audio del montaggio (fallback: senza musica)
+      // VOCE 160 — la traccia audio entra nel file con TUTTO il suo stato:
+      // taglio, punto d'inizio, volume e dissolvenze, cotti dallo stesso
+      // filtro che le prove verificano (`filtroUscita`). Prima qui c'era un
+      // volume solo: l'anteprima prometteva una cosa, il file ne consegnava
+      // un'altra. Fallback: senza traccia, il montaggio esce com'è.
       let finalName = baseName;
       let musicName = "";
-      if (music) {
+      const traccia = audioStatoRef.current;
+      if (traccia) {
         try {
           setBusy(t("video.addingMusic"));
           setProgress(0);
-          musicName = "music" + (music.file.name.match(/\.\w+$/)?.[0] ?? ".mp3");
-          await ff.writeFile(musicName, await fetchFile(music.file));
+          musicName = "music" + (traccia.file.name.match(/\.\w+$/)?.[0] ?? ".mp3");
+          await ff.writeFile(musicName, await fetchFile(traccia.file));
+          const etichetta = "a" + traccia.traccia.id;
           await ff
             .exec([
               "-i", baseName, "-i", musicName,
               "-filter_complex",
-              `[1:a]volume=${music.volume.toFixed(2)}[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0[a]`,
+              `${filtroUscita(traccia.traccia, 1)};[0:a][${etichetta}]amix=inputs=2:duration=first:dropout_transition=0[a]`,
               "-map", "0:v", "-map", "[a]",
               "-c:v", "copy", "-c:a", "aac", "-shortest", "movie_m.mp4",
             ])
@@ -2494,7 +2653,23 @@ export default function VideoStudioPage() {
                 cssFilter: cssFilter(c.filter),
               }))}
               overlays={overlays}
-              music={music ? { name: music.name } : null}
+              audioTracks={
+                audio
+                  ? [{
+                      id: audio.traccia.id,
+                      name: audio.traccia.name,
+                      start: audio.traccia.start,
+                      durata:
+                        audio.traccia.trimOut > audio.traccia.trimIn
+                          ? audio.traccia.trimOut - audio.traccia.trimIn
+                          : 0,
+                    }]
+                  : []
+              }
+              selectedAudioId={selAudioId}
+              onSelectAudio={setSelAudioId}
+              onMoveAudio={spostaAudio}
+              onTrimAudio={tagliaAudio}
               total={timelineEnd}
               playhead={curTime}
               pxPerSec={pxPerSec}
@@ -2701,11 +2876,39 @@ export default function VideoStudioPage() {
             {/* ── MUSICA DI SOTTOFONDO ── */}
             <div className="rounded-2xl border bg-white p-4" data-testid="music-panel">
               <p className="text-[14px] font-semibold text-slate-700">{t("video.music")}</p>
-              {music ? (
+              {audioInAttesa ? (
+                /* Difetto a: la sostituzione chiede PRIMA. Chi dice «no» non
+                   perde la traccia che aveva; chi dice «sì» sa cosa sostituisce. */
+                <div className="mt-2 space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3" data-testid="music-replace">
+                  <p className="text-[13px] leading-snug text-amber-900">
+                    {t("video.musicReplaceAsk", {
+                      nuova: audioInAttesa.name.slice(0, 24),
+                      vecchia: audio?.traccia.name.slice(0, 24) ?? "",
+                    })}
+                  </p>
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      data-testid="music-replace-yes"
+                      onClick={() => void applicaAudio(audioInAttesa)}
+                    >
+                      {t("video.musicReplaceYes")}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      data-testid="music-replace-no"
+                      onClick={() => setAudioInAttesa(null)}
+                    >
+                      {t("video.musicReplaceNo")}
+                    </Button>
+                  </div>
+                </div>
+              ) : audio ? (
                 <div className="mt-2 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate text-[13.5px] text-slate-600" data-testid="music-name">
-                      🎵 {music.name.slice(0, 24)}
+                      🎵 {audio.traccia.name.slice(0, 24)}
                     </span>
                     <button
                       type="button"
@@ -2717,6 +2920,23 @@ export default function VideoStudioPage() {
                       <Trash2 className="size-3.5" />
                     </button>
                   </div>
+                  <label
+                    className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-[12.5px] text-slate-500 transition hover:border-primary/60 hover:text-primary"
+                    data-testid="music-add"
+                    title={t("video.musicAdd")}
+                  >
+                    <FileAudio className="size-3.5" />
+                    <span className="truncate">{t("video.musicChange")}</span>
+                    <input
+                      type="file"
+                      accept="audio/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        addMusic(e.target.files);
+                        e.currentTarget.value = "";
+                      }}
+                    />
+                  </label>
                   <label className="block">
                     <span className="text-[12.5px] text-slate-500">{t("video.musicVolume")}</span>
                     <input
@@ -2724,9 +2944,35 @@ export default function VideoStudioPage() {
                       min={0}
                       max={1}
                       step={0.05}
-                      value={music.volume}
+                      value={audio.traccia.volume}
                       data-testid="music-volume"
                       onChange={(e) => setMusicVolume(parseFloat(e.target.value))}
+                      className="mt-1 w-full accent-[#7C3AED]"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-[12.5px] text-slate-500">{t("video.musicFadeIn")}</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={5}
+                      step={0.5}
+                      value={audio.traccia.fadeIn}
+                      data-testid="music-fadein"
+                      onChange={(e) => patchTraccia({ fadeIn: parseFloat(e.target.value) })}
+                      className="mt-1 w-full accent-[#7C3AED]"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-[12.5px] text-slate-500">{t("video.musicFadeOut")}</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={5}
+                      step={0.5}
+                      value={audio.traccia.fadeOut}
+                      data-testid="music-fadeout"
+                      onChange={(e) => patchTraccia({ fadeOut: parseFloat(e.target.value) })}
                       className="mt-1 w-full accent-[#7C3AED]"
                     />
                   </label>
@@ -3226,7 +3472,7 @@ export default function VideoStudioPage() {
 
         {/* elemento audio nascosto per la musica di sottofondo (anteprima) */}
         {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-        <audio ref={musicRef} src={music?.url} preload="auto" className="hidden" />
+        <audio ref={musicRef} src={audio?.url} preload="auto" className="hidden" />
       </main>
     </div>
   );

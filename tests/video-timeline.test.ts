@@ -187,7 +187,7 @@ describe("cambiare la durata da un bordo", () => {
 
 describe("le tracce", () => {
   it("ci sono sempre tutte e tre, anche vuote", () => {
-    const t = describeTracks([], [], false);
+    const t = describeTracks([], [], 0);
     assert.deepEqual(
       t.map((x) => x.kind),
       ["video", "text", "audio"],
@@ -200,7 +200,7 @@ describe("le tracce", () => {
   });
 
   it("contano quello che contengono", () => {
-    const t = describeTracks([clip("a", 1)], [newTextOverlay(), newTextOverlay()], true);
+    const t = describeTracks([clip("a", 1)], [newTextOverlay(), newTextOverlay()], 1);
     assert.deepEqual(
       t.map((x) => x.count),
       [1, 2, 1],

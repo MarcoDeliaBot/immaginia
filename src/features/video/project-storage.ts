@@ -27,6 +27,7 @@
 // documento nel database, che è un lavoro a sé.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { daMusicaLegacy } from "../durata/audio";
 import type { VideoProject } from "./types";
 
 const DB_NAME = "immaginia-video";
@@ -97,6 +98,9 @@ export const deleteAsset = async (assetId: string): Promise<void> => {
 export const pruneAssets = async (project: VideoProject): Promise<void> => {
   try {
     const usati = new Set<string>(project.clips.map((c) => c.assetId));
+    // voce 160: le tracce audio sono byte come le clip — i loro asset non
+    // sono orfani, e cancellarli vorrebbe dire riaprire un progetto muto
+    for (const traccia of project.audioTracks ?? []) usati.add(traccia.assetId);
     if (project.music) usati.add(project.music.assetId);
     const chiavi = await tx<IDBValidKey[]>("readonly", (s) => s.getAllKeys());
     for (const k of chiavi) {
@@ -132,6 +136,15 @@ export const loadProjectDoc = (): VideoProject | null => {
     // che mostrare un progetto con pezzi mancanti e non dirlo.
     if (!doc || doc.version !== 1 || !Array.isArray(doc.clips)) return null;
     if (!Array.isArray(doc.overlays)) doc.overlays = [];
+    // VOCE 160 — la migrazione della musica: un documento salvato con la
+    // musica di una volta sola si riapre con la sua traccia, al posto giusto
+    // del modello nuovo. Senza questo passaggio chi ha lavorato ieri
+    // ritroverebbe oggi un progetto muto, e non saprebbe nemmeno perché.
+    if (!doc.audioTracks?.length && doc.music) {
+      doc.audioTracks = [daMusicaLegacy(doc.music)].filter(
+        (t): t is NonNullable<typeof t> => t !== null,
+      );
+    }
     return doc;
   } catch {
     return null;

@@ -174,7 +174,20 @@ export interface VideoProject {
   format: VideoFormatId;
   clips: VideoClip[];
   overlays: TextOverlay[];
+  /**
+   * ⚠️ LEGACY (voce 160): la musica di una volta sola. Si legge ancora per
+   * riaprire i progetti salvati prima del 17/8 — `loadProjectDoc` la migra in
+   * `audioTracks` — ma non si scrive più: chi salva nuovo scrive la lista.
+   */
   music: { assetId: string; name: string; volume: number } | null;
+  /**
+   * Le tracce audio del progetto con durata (voce 160). Lista, non traccia
+   * sola: l'interfaccia di oggi ne carica una, ma il modello non chiude la
+   * porta a quelle che verranno — presentazioni e reel devono entrare qui
+   * senza riscritture. Facoltativa per lo stesso motivo di `speed`: un
+   * documento vecchio deve riaprirsi, non rifiutarsi.
+   */
+  audioTracks?: import("../durata/audio").TracciaAudio[];
   updatedAt: number;
 }
 
