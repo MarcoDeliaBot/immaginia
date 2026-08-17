@@ -939,6 +939,8 @@ export const ja: Record<TranslationKey, string> = {
   "navbar.new": "新規プロジェクト",
   "navbar.newShort": "新規",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "保存済み",
   "navbar.saveFailed": "保存に失敗しました",
   "navbar.saving": "保存中…",

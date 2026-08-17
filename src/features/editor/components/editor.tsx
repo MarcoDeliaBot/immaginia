@@ -1456,6 +1456,8 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     // La regola e le sue eccezioni stanno in `globals.css`.
     <div data-tocco-comodo className="flex h-[100dvh] min-w-0 flex-col overflow-hidden">
       <Navbar
+
+          onSaveNow={() => editorRef.current?.save?.(true) ?? editor?.save?.(true)}
         id={initialData.id}
         editor={editor}
         activeTool={activeTool}

@@ -85,6 +85,8 @@ registraDizionarioExtra(enEditor);
 
 interface NavbarProps {
   id: string;
+  /** VOCE 146: il comando «Salva ora» / «Riprova», se l'editor lo offre */
+  onSaveNow?: () => void;
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
@@ -221,6 +223,7 @@ export const Navbar = ({
   activeTool,
   onChangeActiveTool,
   defaultName,
+  onSaveNow,
   onRename,
   onRenameDraft,
   onEsci,
@@ -793,11 +796,21 @@ export const Navbar = ({
               </div>
             )}
             {!isPending && isError && (
-              <div className="flex items-center gap-x-2">
+              <div className="flex items-center gap-x-2" data-testid="navbar-save-error">
                 <CloudOff className="size-[20px] text-muted-foreground" />
                 <div className="text-xs text-muted-foreground">
                   {t("navbar.saveFailed")}
                 </div>
+                {/* VOCE 146: l'errore diventa un pulsante Riprova, non un muro */}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => onSaveNow?.()}
+                  data-testid="navbar-save-retry"
+                  className="h-7 px-2 text-xs"
+                >
+                  {t("navbar.saveRetry")}
+                </Button>
               </div>
             )}
             {!isPending && !isError && (
@@ -806,6 +819,16 @@ export const Navbar = ({
                 <div className="text-xs text-muted-foreground">
                   {t("navbar.saved")}
                 </div>
+                {/* VOCE 146: Salva ora visibile e accessibile, non solo Ctrl+S */}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => onSaveNow?.()}
+                  data-testid="navbar-save-now"
+                  className="h-7 px-2 text-xs"
+                >
+                  {t("navbar.saveNow")}
+                </Button>
               </div>
             )}
           </>

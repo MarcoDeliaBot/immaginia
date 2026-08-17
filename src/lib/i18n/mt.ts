@@ -37,6 +37,8 @@ export const mt: Record<TranslationKey, string> = {
   "navbar.new": "Proġett ġdid",
   "navbar.newShort": "Ġdid",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Maħżun",
   "navbar.saveFailed": "Il-ħażna ma rnexxietx",
   "navbar.saving": "Qed jinħażen…",

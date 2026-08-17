@@ -37,6 +37,8 @@ export const eu: Record<TranslationKey, string> = {
   "navbar.new": "Proiektu berria",
   "navbar.newShort": "Berria",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Gordeta",
   "navbar.saveFailed": "Gordetzeak huts egin du",
   "navbar.saving": "Gordetzen…",

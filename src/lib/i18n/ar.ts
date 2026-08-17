@@ -939,6 +939,8 @@ export const ar: Record<TranslationKey, string> = {
   "navbar.new": "مشروع جديد",
   "navbar.newShort": "جديد",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "تم الحفظ",
   "navbar.saveFailed": "فشل الحفظ",
   "navbar.saving": "جارٍ الحفظ…",

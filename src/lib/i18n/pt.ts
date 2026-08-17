@@ -37,6 +37,8 @@ export const pt: Record<TranslationKey, string> = {
   "navbar.new": "Novo projeto",
   "navbar.newShort": "Novo",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Guardado",
   "navbar.saveFailed": "Falha ao guardar",
   "navbar.saving": "A guardar…",

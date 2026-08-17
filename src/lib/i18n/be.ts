@@ -37,6 +37,8 @@ export const be: Record<TranslationKey, string> = {
   "navbar.new": "Новы праект",
   "navbar.newShort": "Новы",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Захавана",
   "navbar.saveFailed": "Не ўдалося захаваць",
   "navbar.saving": "Захаванне…",

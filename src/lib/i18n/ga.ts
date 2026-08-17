@@ -37,6 +37,8 @@ export const ga: Record<TranslationKey, string> = {
   "navbar.new": "Tionscadal nua",
   "navbar.newShort": "Nua",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Sábháilte",
   "navbar.saveFailed": "Theip ar an sábháil",
   "navbar.saving": "Á shábháil…",

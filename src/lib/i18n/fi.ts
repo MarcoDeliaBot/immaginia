@@ -37,6 +37,8 @@ export const fi: Record<TranslationKey, string> = {
   "navbar.new": "Uusi projekti",
   "navbar.newShort": "Uusi",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Tallennettu",
   "navbar.saveFailed": "Tallennus epäonnistui",
   "navbar.saving": "Tallennetaan…",

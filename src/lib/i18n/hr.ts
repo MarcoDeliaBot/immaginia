@@ -37,6 +37,8 @@ export const hr: Record<TranslationKey, string> = {
   "navbar.new": "Novi projekt",
   "navbar.newShort": "Novo",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Spremljeno",
   "navbar.saveFailed": "Spremanje nije uspjelo",
   "navbar.saving": "Spremanje…",

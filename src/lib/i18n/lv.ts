@@ -37,6 +37,8 @@ export const lv: Record<TranslationKey, string> = {
   "navbar.new": "Jauns projekts",
   "navbar.newShort": "Jauns",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Saglabāts",
   "navbar.saveFailed": "Saglabāšana neizdevās",
   "navbar.saving": "Saglabā…",

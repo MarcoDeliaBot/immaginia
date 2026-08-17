@@ -939,6 +939,8 @@ export const ko: Record<TranslationKey, string> = {
   "navbar.new": "새 프로젝트",
   "navbar.newShort": "새로 만들기",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "저장됨",
   "navbar.saveFailed": "저장 실패",
   "navbar.saving": "저장 중…",

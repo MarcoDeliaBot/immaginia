@@ -34,6 +34,8 @@ export const enEditor = {
   "navbar.new": "New project",
   "navbar.newShort": "New",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Saved",
   "navbar.saveFailed": "Save failed",
   "navbar.saving": "Saving…",

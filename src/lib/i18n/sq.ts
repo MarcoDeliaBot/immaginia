@@ -34,6 +34,8 @@ export const sq: Record<TranslationKey, string> = {
   "navbar.new": "Projekt i ri",
   "navbar.newShort": "I ri",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "U ruajt",
   "navbar.saveFailed": "Ruajtja dështoi",
   "navbar.saving": "Duke ruajtur…",

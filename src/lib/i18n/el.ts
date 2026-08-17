@@ -37,6 +37,8 @@ export const el: Record<TranslationKey, string> = {
   "navbar.new": "Νέο έργο",
   "navbar.newShort": "Νέο",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Αποθηκεύτηκε",
   "navbar.saveFailed": "Η αποθήκευση απέτυχε",
   "navbar.saving": "Αποθήκευση…",

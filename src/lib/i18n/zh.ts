@@ -939,6 +939,8 @@ export const zh: Record<TranslationKey, string> = {
   "navbar.new": "新建项目",
   "navbar.newShort": "新建",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "已保存",
   "navbar.saveFailed": "保存失败",
   "navbar.saving": "正在保存…",

@@ -37,6 +37,8 @@ export const bg: Record<TranslationKey, string> = {
   "navbar.new": "Нов проект",
   "navbar.newShort": "Нов",
   "navbar.open": "JSON",
+  "navbar.saveNow": "Save now",
+  "navbar.saveRetry": "Retry",
   "navbar.saved": "Запазено",
   "navbar.saveFailed": "Неуспешно запазване",
   "navbar.saving": "Запазване…",
