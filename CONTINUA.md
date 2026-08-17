@@ -96,25 +96,25 @@ continua a leggere la **prima delle selezionate** e non l'oggetto attivo del
 canvas, che nelle selezioni multiple non è la stessa cosa. Risultato:
 **2.236 righe**, nove sotto il tetto.
 
-⚠️ **Due budget restano rossi, e NON sono di questa integrazione: sono già rossi
-su `main`.** Misurati con il controllo positivo — lo stesso cancello eseguito su
-un worktree di `main` puro, senza una riga di questo lavoro: **`dimensione
-properties-panel.tsx` 1.136 righe contro 1.108** e **«pezzi di dizionario: chi
-usa "video, vva" registra en-video»**, che segnala lo stesso file. Vengono dalla
-prima tranche della **159** (il video sulla tela), fusa da ZCode poche ore fa.
-Nel confronto `main` → questo ramo `properties-panel.tsx` è **byte per byte
-identico**: questo lavoro non li ha causati e non li ha peggiorati, e
-`use-editor.ts` — che sarebbe stato il terzo — è tornato verde. **Non sono stati
-corretti qui**: la cura probabile è una riga di `registraDizionarioExtra` nella
-superficie e un'estrazione dal pannello, ma è area della 159 e la corregge chi
-l'ha scritta, come dice la regola del lavoro a più agenti. Sta scritto qui
-perché un rosso ereditato che nessuno nomina diventa, il giorno dopo, un rosso
-di chi passava di lì.
+**Altri due budget erano rossi e NON erano di questa integrazione**, ed è utile
+che resti scritto come si è distinto: **`dimensione properties-panel.tsx` 1.136
+righe contro 1.108** e **«pezzi di dizionario: chi usa "video, vva" registra
+en-video»**, che segnalava lo stesso file. La prova non è stata un ragionamento
+ma un **controllo positivo**: lo stesso cancello eseguito su un worktree di
+`main` **puro**, senza una riga di questo lavoro, li dava rossi tutti e due,
+mentre `use-editor.ts` là non compariva — cioè quello sì era mio. E nel
+confronto `main` → questo ramo `properties-panel.tsx` era **byte per byte
+identico**. Non sono stati corretti qui perché erano area della **159**, e
+infatti li ha chiusi **ZCode** mentre questa integrazione finiva
+(`03d8603b`, la sezione video del pannello esce in un componente suo: 1.104
+righe su 1.108). `main` è stato rifuso una seconda volta per prenderli, ed è la
+ragione per cui si ricontrolla il canonico invece di fidarsi di com'era mezz'ora
+prima.
 
-**Prove:** `npm run check` **25 cancelli su 27 verdi**, e i due che mancano sono
-i due budget ereditati da `main` qui sopra; 4.344 test unitari, 0 falliti;
-coerenza roadmap **895/895**; prove e2e **203**, nessuna orfana; peso per aprire
-l'editor 471.814 B gzip su un tetto di 507.400.
+**Prove:** `npm run check` **27 cancelli su 27, tutti verdi**; 4.344 test
+unitari, 0 falliti; coerenza roadmap **895/895**; prove e2e **203**, nessuna
+orfana; `use-editor.ts` 2.236 righe su 2.245 e `properties-panel.tsx` 1.104 su
+1.108; peso per aprire l'editor 471.814 B gzip su un tetto di 507.400.
 
 **Cosa NON è stato fatto, e va detto:** niente push, niente pubblicazione,
 nessuna verifica sul vivo. Le voci 161-164 sono **registrazioni**: nessun codice
