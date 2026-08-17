@@ -1167,3 +1167,113 @@ suo complesso, compresi i Progetti privati.
    e sostituisce ogni precedente intesa relativa alla sola Comunità.
 
 ---
+
+# Allegati
+
+**Allegato A — Licenza tipo del Template della Comunità.** Testo breve della
+licenza predefinita di cui all'art. 10, comma 2, esposto nella pagina di ogni
+Template. `[DA DEFINIRE: testo da redigere.]`
+
+**Allegato B — Informativa esposta al momento della cessione.** Testo mostrato
+all'Utente prima della conferma della cessione, con il contenuto di cui all'art.
+6, comma 2. `[DA DEFINIRE: testo da redigere.]`
+
+**Allegato C — Categorie di segnalazione.** Elenco delle categorie fra le quali il
+segnalante sceglie ai sensi dell'art. 19, comma 2. `[DA DEFINIRE: elenco da
+redigere.]`
+
+---
+
+# Luogo, data e sottoscrizione
+
+Luogo: `[luogo]`
+
+Data: `[data]`
+
+**Immaginia** — `[ragione sociale]`, in persona del legale rappresentante pro
+tempore `[rappresentante legale]`
+
+Firma: ______________________________
+
+**L'Utente**
+
+Firma: ______________________________
+
+## Accettazione in forma elettronica
+
+Quando il presente Patto è accettato in rete, l'accettazione avviene ai sensi
+dell'art. 42, comma 1, mediante apposizione della spunta nel campo dedicato e
+successiva conferma. Immaginia conserva evidenza dell'accettazione con
+indicazione della versione del Patto accettata, della data e dell'ora, e ne
+rilascia copia all'Utente su richiesta.
+
+## Approvazione specifica di clausole
+
+Ai sensi e per gli effetti degli articoli 1341 e 1342 del codice civile, l'Utente
+che non riveste la qualità di consumatore approva specificamente le clausole
+seguenti: art. 7, comma 4 (facoltà di Immaginia di non pubblicare e di ritirare il
+Template per ragioni editoriali); art. 11 (determinazione del livello di accesso);
+art. 12, comma 3 (effetti del ritiro nei confronti degli altri Utenti); art. 17
+(misure applicabili); art. 18 (misure immediate senza preavviso); art. 31, comma 4
+(foro esclusivo); art. 34 (assenza di garanzia); art. 35 (manleva); art. 36
+(limitazione di responsabilità); art. 38 (modifiche del Patto); art. 39
+(cessazione del servizio); art. 42, comma 2 (cessione del contratto).
+
+Firma dell'Utente per approvazione specifica: ______________________________
+
+---
+
+# Domande al legale
+
+**1. Soglie di età** *(art. 4, comma 2)*. Quale età minima per la titolarità
+dell'account e quale per la cessione di un Template? È necessario il consenso
+verificabile di chi esercita la responsabilità genitoriale, e per quale fascia?
+
+**2. Diritti morali e modificazione del Template** *(art. 14, comma 3)*. Poiché il
+diritto morale d'autore è indisponibile, il consenso specifico e informato
+prestato ai sensi dell'art. 6, comma 2, è sufficiente a consentire agli altri
+Utenti la modificazione del Template? Se non lo è, con quale formulazione si
+ottiene lo stesso risultato?
+
+**3. Template ad accesso riservato ai Piani a pagamento** *(art. 11)*. Immaginia
+può riservare il Template ceduto a titolo gratuito ai soli Utenti paganti, senza
+compenso per l'autore e sulla base del solo consenso raccolto alla cessione? La
+risposta muta se l'autore è un consumatore?
+
+**4. Obblighi in materia di moderazione** *(Parte IV)*. Quali obblighi previsti dal
+regolamento europeo sui servizi digitali si applicano oggi a Immaginia, per tipo di
+servizio e per dimensione dell'impresa? Il rifiuto editoriale di cui all'art. 7,
+comma 4, fa sorgere l'obbligo di motivazione? È ammissibile che, in una struttura
+di piccole dimensioni, il reclamo di cui all'art. 25, comma 3, sia deciso dalla
+stessa persona che ha adottato la decisione?
+
+**5. Manleva** *(art. 35)*. La clausola è opponibile a un Utente consumatore, e in
+quale formulazione? È preferibile mantenerla integralmente per i soli Utenti che
+agiscono nell'esercizio di un'attività imprenditoriale o professionale?
+
+**6. Limite di responsabilità** *(art. 36, comma 3)*. Un limite pari agli importi
+corrisposti nei dodici mesi precedenti è pari a zero per l'Utente che non paga
+alcun corrispettivo. La clausola regge? È preferibile un importo minimo determinato?
+
+**7. Prestatore di hosting e attività editoriale** *(art. 33)*. Entro quali limiti
+Immaginia può selezionare, ordinare ed evidenziare i Template conservando il regime
+di responsabilità proprio del prestatore di servizi di memorizzazione?
+
+**8. Archivio successivo al ritiro** *(art. 12, comma 5)*. Per quanto tempo e con
+quale base giuridica è possibile conservare l'anteprima e i dati descrittivi di un
+Template ritirato? La finalità di difesa di un diritto in giudizio è invocabile in
+assenza di una controversia in corso?
+
+**9. Cancellazione dell'account e Template pubblicati** *(art. 40, comma 2)*. In
+caso di richiesta di cancellazione dei dati, i Template ceduti possono restare
+pubblicati? È sufficiente rendere anonima l'attribuzione, considerato che il nome
+dell'autore è dato personale mentre il contenuto del Template non lo è?
+
+**10. Clausole a rischio di vessatorietà** *(artt. 15 comma 2, 32, 38, 42 comma 6;
+approvazione specifica)*. Quali fra le clausole del presente Patto richiedono una
+diversa formulazione per resistere a un giudizio di vessatorietà nei confronti di
+un consumatore, con particolare riguardo all'elenco dichiaratamente esemplificativo
+delle condotte vietate, alla prevalenza del testo italiano, alla modifica
+unilaterale del Patto e alla clausola di intero accordo? L'approvazione specifica
+prevista in calce ha una funzione utile, o va limitata ai soli Utenti non
+consumatori come qui proposto?
