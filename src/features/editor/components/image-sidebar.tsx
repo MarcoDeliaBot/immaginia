@@ -312,6 +312,18 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
               return (
                 <button
                   data-testid="image-item"
+                  // ── TRASCINANDOLA, ENTRA LA FOTO GRANDE (16/8) ──
+                  // Senza questa riga il browser porta con sé l'indirizzo della
+                  // MINIATURA — è quella che sta nell'`<img>` — e nella cella
+                  // finirebbe un'immagine piccola, sgranata appena la cella è
+                  // più grande del francobollo. Il clic ha sempre inserito
+                  // `urls.regular`: il trascinamento deve inserire la stessa
+                  // foto, o due gesti che l'utente considera uguali darebbero
+                  // due risultati diversi.
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData("text/uri-list", image.urls.regular);
+                    e.dataTransfer.effectAllowed = "copy";
+                  }}
                   onClick={() => {
                     void placeImage(image.urls.regular);
                     // Linee guida Unsplash: registra l'uso della foto

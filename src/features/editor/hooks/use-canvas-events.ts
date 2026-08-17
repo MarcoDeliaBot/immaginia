@@ -3,7 +3,11 @@ import { useEffect } from "react";
 
 import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
-import { attachFramePan, bakeFrameResize } from "@/features/editor/utils/editor-frames";
+import {
+  assorbiFotoNellaCella,
+  attachFramePan,
+  bakeFrameResize,
+} from "@/features/editor/utils/editor-frames";
 import { attachRetouchSync } from "@/features/editor/utils/editor-stamp";
 import { attachSelezioneCad } from "@/features/editor/utils/editor-selezione-cad";
 import { attachSfondoModifica } from "@/features/editor/utils/page-background";
@@ -88,6 +92,12 @@ export const useCanvasEvents = ({
       // sempre, anche trascinando una maniglia senza aprire le cornici.
       const onObjectModified = (event: fabric.IEvent) => {
         if (bakeFrameResize(canvas, event.target, save)) return;
+        // CORNICI, seconda via (16/8): una foto lasciata sopra una cella vuota
+        // ci entra. Sta qui e non nel pannello per la stessa ragione delle due
+        // righe qui sopra — è il GESTO, e deve valere col pannello chiuso.
+        // Salva da sé dopo il ridisegno, esattamente come `bakeFrameResize`:
+        // per questo si esce invece di salvare due volte.
+        if (assorbiFotoNellaCella(canvas, event.target, save)) return;
         save();
       };
       const onSelectionCleared = () => {
