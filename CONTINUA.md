@@ -24,6 +24,63 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (sera) — quattro decisioni di Marco diventano voci: 161, 162, 163, 164
+
+*(ramo `claude/roadmap-161-164`, commit `f5bd5558`. **Solo documenti e code**:
+nessun codice di prodotto, niente push, niente pubblicazione.)*
+
+**Che cosa è stato registrato, e perché come decisioni e non come proposte.**
+Marco ha deciso quattro cose il 17/8 e non erano scritte da nessuna parte. Una
+decisione che vive solo in una conversazione non sopravvive alla sessione — è
+la stessa ragione per cui esistono le regole 11-18 di `CLAUDE.md` — quindi
+sono entrate nella coda con lo stesso peso delle altre voci.
+
+- **161 — chi può regalare quota AI.** Regalare **costa soldi veri**, quindi
+  non è un potere amministrativo ma un potere di spesa: *frenare o sospendere*
+  resta dell'**admin**, *aumentare oltre il piano pagato* è del **solo
+  superuser**. Il pulsante che l'admin non può usare si mostra **disabilitato
+  con la spiegazione, non nascosto**. Ogni regalo entra nel registro effettivo
+  della 133 (già fusa) con chi, quando, quanto e perché.
+- **162 — i numeri, decisi.** Free 40 al mese e circa 5 al giorno, Pro 400 e
+  **25 al giorno** (il 25 è la leva verso l'Ultra, deciso da lui), Ultra 1.500
+  senza tetto giornaliero. Anti-raffica a 15 minuti, per **utente** e per
+  **piano**. ⚠️ **I rifiuti sono registrati col motivo**, perché fra sei mesi
+  si deve poter sapere perché una cosa NON si è fatta: i limiti **settimanali**
+  (una terza finestra non cambia il comportamento di nessuno e aggiunge un
+  numero da spiegare in tre posti) e la finestra da **5 ore** (difende da un
+  abuso che non abbiamo misurato; si riapre quando i dati lo mostreranno).
+  Dentro la voce anche le quattro leve commerciali: messaggio del blocco che
+  vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover
+  al massimo del 20% e solo sui piani a pagamento.
+- **163 — i ruoli e la moderazione.** Scala a cinque: utente → revisore →
+  moderatore → admin → superuser, e per ognuno è scritto anche **ciò che NON
+  può fare**, che è la metà che conta. Principio: chi modera i contenuti non
+  tocca i soldi, chi tocca i soldi non cancella le prove della moderazione. La
+  parte europea non è opzionale (segnalazione e azione, motivazione scritta,
+  appello interno, registro non riscrivibile) e si appoggia alla ricerca già
+  fatta dalla 130. Domanda aperta e scritta: **chi risponde alle 3 di notte** a
+  un contenuto illegale — oggi **nessuno**.
+- **164 — progetto → template → comunità.** Tre porte, ognuna con chi decide,
+  chi approva e come si torna indietro. Le due strade sulla visibilità sono
+  scritte coi pro e i contro; il lavoro consiglia **liberi per tutti**,
+  riservando a Pro/Ultra gli strumenti d'autore — ma **la decisione è di
+  Marco** e finché non arriva non si scrive codice su quel pezzo. Registrato
+  anche il caso brutto: se un modello popolare contiene materiale di terzi
+  esce dal catalogo, ma chi lo aveva già copiato **tiene il proprio progetto**.
+
+**Numerazione verificata in tre posti prima di scrivere** (corpo delle voci,
+indice di priorità, `CODA_CANONICA`): l'ultima registrata era davvero la
+**160** in tutti e tre, quindi i numeri usati sono 161-164.
+
+**Sulla roadmap pubblica sono entrate tre righe, non quattro**, e niente di
+esistente è stato riscritto o riordinato — c'è la voce 145 aperta su quella
+pagina. La 161 resta interna: chi dentro l'azienda può regalare quota non
+aiuta chi legge, stessa ragione per cui la 157 non è pubblica.
+
+**Prove:** consistenza roadmap **892/892**, `npx tsc --noEmit` pulito,
+variabili d'ambiente **7/7**. `docs/DOVE-SIAMO.md` rigenerato con
+`npm run lista` (119 attive).
+
 ## 17 agosto (pomeriggio) — ZCode: la 133 chiusa
 
 - Tranche due: pannello visivo dei limiti in /admin (area Sistema, solo
