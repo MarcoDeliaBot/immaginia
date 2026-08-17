@@ -104,8 +104,13 @@ export interface StatoCanzoni {
  * il blocco e il conto mostrato divergessero, il caso in cui succede è quello
  * che fa pensare a qualcuno di essersi visto togliere qualcosa.
  */
-export const statoCanzoni = (usate: number, piano: Piano): StatoCanzoni => {
-  const { base, bonus } = canzoniDelPiano(piano);
+export const statoCanzoni = (
+  usate: number,
+  piano: Piano,
+  /** 133 t2: i limiti EFFETTIVI del pannello, se chi chiama li ha già risolti. */
+  limiti?: { base: number; bonus: number },
+): StatoCanzoni => {
+  const { base, bonus } = limiti ?? canzoniDelPiano(piano);
   const fatte = Number.isFinite(usate) ? Math.max(0, Math.floor(usate)) : 0;
   if (base <= 0) {
     return {

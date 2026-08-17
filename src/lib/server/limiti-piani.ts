@@ -117,6 +117,19 @@ export const baseDelListino = (): Record<Piano, QuotePiano> => ({
 });
 
 /** I limiti che contano adesso: il listino sotto, le sovrascritture sopra. */
+/**
+ * I limiti EFFETTIVI di un piano, come chi li consuma li deve leggere (voce
+ * 133, tranche due): listino più l'eventuale sovrascrittura del pannello.
+ * Mai lancia: se il registro non si legge, vale il listino — un guasto del
+ * pannello non diventa quote azzerate. Un piano sconosciuto ricade sul
+ * gratis, mai sul massimo: la stessa regola di `spazioDelPiano`.
+ */
+export const limitiEffettiviDi = async (piano: string): Promise<QuotePiano> => {
+  const salvati = await leggiLimiti().catch(() => null);
+  if (!salvati) return baseDelListino()[piano as Piano] ?? baseDelListino().gratis;
+  return limitiEffettivi(salvati.sovrascritture)[piano as Piano] ?? baseDelListino().gratis;
+};
+
 export const limitiEffettivi = (
   sovrascritture: LimitiSalvati["sovrascritture"],
 ): Record<Piano, QuotePiano> => {

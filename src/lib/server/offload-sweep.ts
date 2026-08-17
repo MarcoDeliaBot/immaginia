@@ -35,6 +35,8 @@ import { spazioDelPiano } from "@/features/storage/quota";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { chiaveAsset } from "@/features/storage/prenotazione-logica";
 import { scriviConTetto, sha256Di } from "@/lib/server/storage-guard";
+import { limitiEffettiviDi } from "@/lib/server/limiti-piani";
+import { MB } from "@/features/storage/quota";
 
 export interface SweepReport {
   /** Quanti progetti contengono ancora immagini in linea. */
@@ -73,7 +75,7 @@ const quoteViste = new Map<string, number>();
 const quotaDi = async (userId: string): Promise<number> => {
   const gia = quoteViste.get(userId);
   if (gia !== undefined) return gia;
-  const q = spazioDelPiano(await pianoPerLeQuote(userId));
+  const q = (await limitiEffettiviDi(await pianoPerLeQuote(userId))).spazioMB * MB;
   quoteViste.set(userId, q);
   return q;
 };

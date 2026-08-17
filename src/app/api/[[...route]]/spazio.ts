@@ -7,7 +7,8 @@
 import { Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 
-import { spazioDelPiano, statoSpazio } from "@/features/storage/quota";
+import { MB, statoSpazio } from "@/features/storage/quota";
+import { limitiEffettiviDi } from "@/lib/server/limiti-piani";
 import { dettaglioSpazio } from "@/lib/server/spazio";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
@@ -27,9 +28,13 @@ const app = new Hono().get("/", verifyAuth(), async (c) => {
   // per fare posto. Senza questo numero, il riquadro direbbe «usati X su 500»
   // e un rifiuto sembrerebbe arbitrario.
   const d = await dettaglioSpazio(me);
+  // 133 t2: il totale è quello EFFETTIVO — se il pannello ha dato più spazio
+  // a un piano, il riquadro dell'account deve mostrarlo, non promettere il
+  // listino e applicare altro.
+  const totale = (await limitiEffettiviDi(piano)).spazioMB * MB;
   return c.json({
     data: {
-      ...statoSpazio(d.usato, spazioDelPiano(piano)),
+      ...statoSpazio(d.usato, totale),
       confermati: d.confermati,
       impegnati: d.impegnati,
       pro: piano !== "gratis",

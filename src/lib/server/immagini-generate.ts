@@ -37,7 +37,8 @@ import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage } from "@/lib/storage";
 import { scriviConTetto } from "@/lib/server/storage-guard";
 import { chiaveGenerata } from "@/features/storage/prenotazione-logica";
-import { spazioDelPiano } from "@/features/storage/quota";
+import { MB } from "@/features/storage/quota";
+import { limitiEffettiviDi } from "@/lib/server/limiti-piani";
 
 export type ImmagineGenerata = {
   chiave: string;
@@ -164,7 +165,7 @@ export const salvaImmagineGenerataConEsito = async (
         userId,
         dati: Buffer.from(dati),
         contentType,
-        quotaUtente: spazioDelPiano(piano),
+        quotaUtente: (await limitiEffettiviDi(piano)).spazioMB * MB,
       });
     } catch {
       // il tetto dello spazio e' un esito PREVISTO, non un guasto: si dice

@@ -138,7 +138,9 @@ const app = new Hono()
         // raggiungibile da chiunque abbia una sessione. E' la stessa forma gia'
         // usata per i modelli riservati, che rispondono 402 dalla rotta.
         const { piano } = await pianoDi(auth.token.id, auth.token.email);
-        const max = kitDelPiano(piano);
+        // 133 t2: il tetto effettivo può arrivare dal pannello dei limiti
+        const { limitiEffettiviDi } = await import("@/lib/server/limiti-piani");
+        const max = (await limitiEffettiviDi(piano)).brandKit;
         if (!puoAggiungere(righe.length, max)) {
           return c.json({ error: "troppi-kit", max, piano }, 409);
         }

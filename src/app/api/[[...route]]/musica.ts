@@ -25,6 +25,7 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { descrizioneValida, statoCanzoni } from "@/features/musica/motore";
+import { limitiEffettiviDi } from "@/lib/server/limiti-piani";
 import { canzoniDelMese, generaCanzone, segnaCanzone } from "@/lib/server/musica";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
@@ -33,7 +34,16 @@ const app = new Hono()
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
     const piano = await pianoPerLeQuote(me, c.get("authUser").token?.email);
-    return c.json({ data: { ...statoCanzoni(await canzoniDelMese(me), piano), piano } });
+    const limiti = await limitiEffettiviDi(piano);
+    return c.json({
+      data: {
+        ...statoCanzoni(await canzoniDelMese(me), piano, {
+          base: limiti.canzoniMese,
+          bonus: limiti.canzoniBonus,
+        }),
+        piano,
+      },
+    });
   })
   .post(
     "/",
@@ -53,7 +63,11 @@ const app = new Hono()
       if (!descrizione) return c.json({ error: "descrizione-corta" }, 400);
 
       const piano = await pianoPerLeQuote(me, c.get("authUser").token?.email);
-      const prima = statoCanzoni(await canzoniDelMese(me), piano);
+      const limitiMusica = await limitiEffettiviDi(piano);
+      const prima = statoCanzoni(await canzoniDelMese(me), piano, {
+          base: limitiMusica.canzoniMese,
+          bonus: limitiMusica.canzoniBonus,
+        });
       if (prima.fuoriPiano) return c.json({ error: "fuori-piano", piano }, 402);
 
       // L'interruttore globale vale anche qui: una canzone costa dieci volte
@@ -93,7 +107,11 @@ const app = new Hono()
 
       // ⚠️ Si conta DOPO, e solo qui: una canzone non ricevuta non si paga.
       await segnaCanzone(me);
-      const dopo = statoCanzoni(await canzoniDelMese(me), piano);
+      const limitiMusicaDopo = limitiMusica;
+      const dopo = statoCanzoni(await canzoniDelMese(me), piano, {
+          base: limitiMusicaDopo.canzoniMese,
+          bonus: limitiMusica.canzoniBonus,
+        });
       return c.json({ data: { audio: esito.dataUrl, secondi: esito.secondi, quota: dopo } });
     },
   );

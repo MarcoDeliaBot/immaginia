@@ -37,6 +37,7 @@ import { AdminAbuseConsole } from "./admin-abuse-console";
 import { AdminProposte } from "./admin-proposte";
 import { useReportActions } from "./use-report-actions";
 import { AdminTicketBadge } from "./admin-ticket-badge";
+import { AdminLimitiSection } from "./admin-limiti-section";
 import { AdminMaintenanceSection } from "./admin-maintenance-section";
 import { AdminSystemSection } from "./admin-system-section";
 import { AdminTemplatesSection } from "./admin-templates-section";
@@ -525,6 +526,9 @@ const AdminPage = () => {
         {/* Migrazione database (24/7): la chiave viaggia solo nell'header,
             quindi il pulsante è l'unico modo comodo di lanciarla. */}
         {mostra("sistema") && <AdminMaintenanceSection adminKey={key} />}
+
+        {/* 133 t2: i limiti per piano, con sguardo e mano del superuser */}
+        {mostra("sistema") && <AdminLimitiSection adminKey={key} />}
 
         {/* ── CREA UTENTE (Marco 22/7) ── */}
         {canEditRoles && mostra("persone") && (

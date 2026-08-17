@@ -25,7 +25,7 @@
 // consuma: è la differenza fra un limite e una decisione informata.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const MB = 1024 * 1024;
+export const MB = 1024 * 1024;
 
 // ── ⚠️ I TRE NUMERI, E DA DOVE VENGONO DAVVERO (8/8, decisi da Marco) ────────
 //
