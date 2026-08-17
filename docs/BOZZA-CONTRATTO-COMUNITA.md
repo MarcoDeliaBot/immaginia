@@ -1070,3 +1070,375 @@ riconoscere una persona.
 > convengano — costano poco e sono ciò che un utente si aspetta — con
 > l'eccezione dei tempi rigidi dell'art. 20.4 e del rapporto annuale dell'art.
 > 28, che sono promesse misurabili da mantenere con tre persone.
+
+---
+
+<a id="parte-v"></a>
+# Parte V — Rinvii
+
+> Questa Parte non riscrive ciò che è già scritto altrove: **rimanda**, e dice
+> dove. Un documento che ripete un altro documento è un documento che prima o poi
+> lo contraddirà.
+
+## Art. 29 — Dati personali, conservazione e archivio
+
+**29.1** Il trattamento dei dati personali è descritto nell'**Informativa
+privacy**, che indica finalità, basi giuridiche, destinatari, trasferimenti,
+durate e diritti dell'interessato.
+
+**29.2** In particolare l'Informativa deve coprire — e alla data di questa bozza
+**non copre ancora** in modo sufficiente:
+
+- i dati generati dalla cessione di un Template e dalla sua vita pubblica;
+- il **registro delle decisioni** dell'art. 27;
+- l'**archivio interno** dell'art. 12.5, con la sua durata;
+- gli **accessi degli amministratori** ai contenuti, con motivo e registro;
+- le **richieste delle autorità** (art. 30).
+
+**29.3** Le durate applicabili sono quelle della matrice già elaborata in
+`docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md`, capitolo «Durata: il massimo controllo
+che ha uno scopo difendibile», **che questa bozza non riscrive**. Il lavoro di
+prodotto corrispondente è la **voce 135** della roadmap: «rimuovi dalla raccolta e
+conserva nell'archivio legale».
+
+**29.4** Il principio che tiene insieme tutto: **nessun archivio senza uno scopo
+dichiarato, una durata e un elenco di chi può aprirlo.** Un archivio eterno «che
+un giorno potrebbe servire» non è difendibile.
+
+## Art. 30 — Richieste delle autorità
+
+**30.1** Immaginia collabora con le autorità competenti secondo la legge.
+
+**30.2** Il procedimento — verifica della richiesta, minimizzazione della
+consegna, registro, avviso alla persona quando la legge lo permette, percorso
+d'urgenza limitato al pericolo imminente per la vita o l'incolumità — è già
+descritto in `docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md`, capitolo «Richieste della
+polizia e di altre autorità», **e non si riscrive qui**.
+
+**30.3** Nel contratto pubblico basta la regola in una riga, che vale come
+promessa verso l'Utente: **una richiesta informale non è un obbligo di legge**, e
+Immaginia consegna soltanto ciò che una richiesta valida impone, avvisando
+l'interessato quando può.
+
+## Art. 31 — Generazioni con intelligenza artificiale
+
+**31.1** Le regole delle generazioni AI — proprietà del risultato, licenza della
+candidatura, archivio, trasparenza dell'articolo 50 dell'AI Act, «Creato con AI»
+— sono oggetto di un **documento separato**, da scrivere (voci **129** e **130**
+della roadmap), fondato su `docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md`.
+
+**31.2** Quando un Template della Comunità contiene materiale generato con l'AI
+si applicano **entrambi** i documenti: questo Patto per la cessione e il riuso,
+quello per la generazione. In caso di contrasto vale l'art. 3.2.
+
+**31.3** L'unica regola che questa bozza anticipa è l'art. 5.3-5.4: **su un
+risultato automatico i diritti potrebbero non esistere**, e la licenza vale nei
+limiti dei diritti che l'autore ha davvero.
+
+## Art. 32 — Legge applicabile, foro e risoluzione delle controversie
+
+**32.1** Al presente Patto si applica la **legge italiana**.
+
+**32.2** Resta fermo che, se l'Utente è un consumatore residente nell'Unione
+europea, **non può essere privato della protezione** che gli danno le norme
+inderogabili del proprio Paese di residenza.
+
+**32.3** Per le controversie con un Utente consumatore è competente il **giudice
+del luogo di residenza o domicilio del consumatore**, se si trova in Italia.
+
+**32.4** Per le controversie con un Utente che non è consumatore — un'impresa, un
+professionista — la bozza propone il foro esclusivo del luogo in cui ha sede
+Immaginia.
+
+**32.5** L'Utente consumatore può inoltre rivolgersi agli organismi di
+risoluzione alternativa delle controversie previsti dalla legge.
+
+> ⚠️ **DA DECIDERE (Marco)** e **⚠️ DA VERIFICARE CON IL LEGALE**.
+> **Da decidere**: il foro dell'art. 32.4 dipende da dove avrà sede il soggetto
+> giuridico dell'art. 1.1, che non esiste ancora. Vedi decisione **M9**.
+> **Da verificare**: gli articoli 32.2 e 32.3 sono scritti così perché una
+> clausola che imponga a un consumatore europeo il foro dell'azienda è
+> normalmente **inefficace**, e Work preferisce scriverlo apertamente piuttosto
+> che inserire una clausola che non reggerebbe. Ma la formulazione esatta, e il
+> trattamento degli Utenti fuori dall'Unione europea, vanno confermati. Domanda
+> **A13**.
+
+## Art. 33 — Lingua del contratto
+
+**33.1** Il testo di riferimento è quello **italiano**. Le traduzioni nelle altre
+lingue del sito sono fornite per comodità; in caso di divergenza prevale
+l'italiano.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: verso un consumatore che ha usato il sito
+> in un'altra lingua, la clausola «prevale l'italiano» **potrebbe non reggere**.
+> È una clausola diffusissima e proprio per questo va guardata. Il sito ha 32
+> lingue: se la traduzione dev'essere vincolante, ogni modifica del Patto
+> richiede 32 traduzioni verificate prima della pubblicazione, e questo è un
+> costo ricorrente da conoscere prima. Domanda **A14**.
+
+---
+
+<a id="parte-vi"></a>
+# Parte VI — Tutela della piattaforma
+
+> Sono le clausole che nessuno legge finché non servono. Sono anche quelle in cui
+> le grandi piattaforme scrivono le cose più aggressive: qui alcune sono state
+> **volutamente attenuate**, perché verso un consumatore europeo una clausola
+> troppo larga non viene ridotta, viene **cancellata**, e lascia la piattaforma
+> con niente.
+
+## Art. 34 — Il ruolo di Immaginia rispetto ai contenuti degli Utenti
+
+**34.1** I Template della Comunità sono **contenuti degli Utenti**. Immaginia li
+ospita e li organizza; **non li fa propri** e non li adotta come proprie
+dichiarazioni.
+
+**34.2** L'organizzazione editoriale — scegliere che cosa pubblicare, ordinare,
+mettere in evidenza, raccogliere in categorie — è esercizio della cura del
+catalogo e **non** trasforma Immaginia nell'autore di quei contenuti.
+
+**34.3** Immaginia **non controlla preventivamente** i contenuti e non ne
+garantisce la legittimità (art. 13.4). Interviene quando riceve una segnalazione
+o acquisisce comunque conoscenza di un contenuto illecito, secondo la Parte IV.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: questo articolo tenta di descrivere la
+> posizione di **prestatore di servizi di hosting** e la relativa esenzione di
+> responsabilità. **La bozza non afferma che l'esenzione si applichi**: la cura
+> editoriale dell'art. 7.4 — scegliere, ordinare, mettere in evidenza — è
+> proprio l'elemento che in alcune decisioni fa perdere la neutralità.
+> È la domanda **A15**, ed è insieme all'**A4** la più tecnica del documento:
+> **fino a che punto Immaginia può curare il catalogo restando ospitante?**
+> Se la risposta fosse «non molto», va scelto consapevolmente **che cosa vale di
+> più**: il potere editoriale o lo scudo. Vedi decisione **M10**.
+
+## Art. 35 — Nessuna garanzia sui contenuti della Comunità
+
+**35.1** I Template della Comunità sono forniti **così come sono**. Immaginia non
+garantisce che siano privi di errori, adatti a uno scopo particolare, conformi
+alle regole di un settore, o utilizzabili in un determinato Paese.
+
+**35.2** In particolare Immaginia **non garantisce** che un Template sia libero da
+diritti di terzi (art. 13.4), né che i tipi di carattere e le immagini che
+contiene siano utilizzabili per ogni uso commerciale immaginabile.
+
+**35.3** L'Utente che usa un Template per un fine importante — un marchio, una
+campagna, un prodotto in vendita — **fa le proprie verifiche**. Questa
+raccomandazione va scritta anche sulla scheda del Template, non solo qui.
+
+**35.4** Restano ferme le garanzie che la legge riconosce al consumatore e che
+non possono essere escluse.
+
+## Art. 36 — Manleva dell'Utente
+
+**36.1** L'Utente che cede un Template alla Comunità **tiene indenne** Immaginia
+dalle pretese di terzi che derivano **direttamente dalla falsità di una garanzia
+dell'art. 13** — in sostanza: se ha ceduto materiale che non era suo, e il
+titolare si fa avanti, ne risponde lui.
+
+**36.2** La manleva copre le somme che Immaginia debba effettivamente pagare e le
+spese legali **ragionevoli e documentate**, e **non si applica** nella misura in
+cui il danno derivi da un fatto di Immaginia — per esempio dall'aver mantenuto
+pubblico un Template dopo una segnalazione fondata.
+
+**36.3** Immaginia **informa senza ritardo** l'Utente della pretesa, gli permette
+di partecipare alla difesa e **non transige** senza il suo consenso, che non può
+essere irragionevolmente negato.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE — clausola diffusa ma forse abusiva in UE.**
+> La manleva è **standard** presso tutte le piattaforme di contributi (cavillo
+> **C7**), ma verso un **consumatore** una clausola che gli addossa spese legali
+> illimitate è un candidato serio alla nullità. Per questo la bozza l'ha già
+> ristretta in tre modi (nesso diretto con l'art. 13, spese ragionevoli e
+> documentate, esclusione della colpa di Immaginia) e ha aggiunto le garanzie
+> procedurali del 36.3.
+> **Domanda A16**: (a) regge verso un consumatore, e in quale formulazione?
+> (b) conviene **distinguere** fra Utente consumatore e Utente professionista,
+> tenendo la manleva piena solo per il secondo? Work propone di sì.
+
+## Art. 37 — Limitazione della responsabilità di Immaginia
+
+**37.1** Immaginia risponde dei danni causati da **dolo o colpa grave** e di ogni
+danno di cui la legge non permette di escludere la responsabilità, compresi i
+danni alla persona.
+
+**37.2** Nei limiti consentiti dalla legge, Immaginia **non risponde** dei danni
+indiretti: mancato guadagno, perdita di occasioni commerciali, danno
+reputazionale derivante dall'uso di un Template della Comunità.
+
+**37.3 Tetto.** Nei limiti consentiti dalla legge, e salvo il 37.1, la
+responsabilità complessiva di Immaginia verso un Utente è limitata a quanto
+l'Utente ha pagato a Immaginia nei **dodici mesi** precedenti il fatto.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE — è il punto più fragile della Parte VI.**
+> Il tetto del 37.3, applicato a un Utente del Piano **Gratis**, vale **zero
+> euro**: cioè nessuna responsabilità. È così che lo scrivono quasi tutti, ed è
+> esattamente il tipo di clausola che un giudice italiano può considerare
+> **abusiva** verso un consumatore — con il risultato che, cancellata la
+> clausola, **non resta nessun tetto**. Domanda **A17**: qual è il tetto più alto
+> che regge davvero? Meglio un tetto minimo in euro (per esempio una somma fissa
+> anche per gli Utenti gratuiti) che un «zero» probabilmente nullo?
+
+**37.4** Immaginia non risponde dei danni causati da cause a lei non imputabili:
+guasti dei fornitori, interruzioni di rete, attacchi informatici subiti nonostante
+misure adeguate, provvedimenti di autorità.
+
+## Art. 38 — Disponibilità del servizio
+
+**38.1** Immaginia **non garantisce** che il servizio sia disponibile senza
+interruzioni. Può sospenderlo per manutenzione, dandone avviso quando la
+sospensione è programmata.
+
+**38.2** Immaginia può **modificare, limitare o interrompere singole funzioni**.
+Se la modifica peggiora in modo sensibile ciò che un Utente pagante ha acquistato,
+l'Utente è avvisato in anticipo e può recedere.
+
+**38.3** Alla data di questa bozza il servizio è in **beta**: alcune funzioni
+possono cambiare, e la Comunità dei Template non è ancora aperta. Questo va
+scritto nel testo pubblico finché resta vero.
+
+## Art. 39 — Modifiche a questo Patto
+
+**39.1** Immaginia può modificare questo Patto **soltanto per uno di questi
+motivi**, che vanno indicati nella comunicazione della modifica:
+
+1. adeguamento a una legge, a un provvedimento o a un orientamento di
+   un'autorità;
+2. esigenze di **sicurezza** o prevenzione di abusi;
+3. introduzione di **nuove funzioni** o modifica di funzioni esistenti;
+4. ragioni tecniche o organizzative **documentabili**, compreso il cambio di un
+   fornitore;
+5. correzione di errori materiali e chiarimenti che non alterano l'equilibrio del
+   contratto.
+
+**39.2 Preavviso.** Le modifiche sostanziali sono comunicate con **almeno 30
+giorni** di anticipo, per posta elettronica e con un avviso sul sito, indicando
+**che cosa cambia** — non solo che qualcosa è cambiato.
+
+**39.3 Recesso.** Entro quel termine l'Utente che non accetta può recedere senza
+costi, esportare i propri Contenuti e ritirare i propri Template (art. 12).
+
+**39.4** Le modifiche **non si applicano retroattivamente** alle licenze già
+concesse: un Template ceduto sotto la versione precedente resta regolato da
+quella versione per gli usi già in corso, e chi ha già usato un Template conserva
+la licenza dell'art. 10.4.
+
+**39.5** Le modifiche richieste da una legge o dalla sicurezza possono avere
+effetto immediato quando il preavviso è impossibile; ne è data comunicazione
+appena possibile.
+
+**39.6** Ogni versione porta un **numero e una data**, e le versioni precedenti
+restano consultabili.
+
+> Questo articolo è il cavillo **C13** applicato al contrario di come lo scrive la
+> maggioranza: l'elenco dei motivi, il preavviso e il recesso ci sono **perché**
+> senza di essi la clausola di modifica unilaterale sarebbe attaccabile come
+> abusiva, e cadrebbe insieme al potere che voleva dare.
+
+## Art. 40 — Se Immaginia chiude un servizio
+
+**40.1** Se Immaginia decide di chiudere la Comunità o l'intero servizio, ne dà
+avviso con un preavviso ragionevole — la proposta è **almeno 90 giorni** — per
+posta elettronica e sul sito.
+
+**40.2** Entro quel termine ogni Utente può **esportare i propri Progetti e i
+propri Template** in un formato utilizzabile.
+
+**40.3** Le licenze dell'art. 7 **cessano** con la chiusura del servizio.
+
+**40.4** Le licenze dell'art. 10.4 — quelle di chi ha già incorporato un Template
+in un proprio lavoro — **sopravvivono**: i lavori già fatti restano leciti. È la
+conseguenza necessaria dell'art. 10.4, e va detta qui perché è qui che qualcuno
+la cercherà.
+
+**40.5** I dati sono cancellati secondo l'Informativa privacy, salvi gli obblighi
+di legge.
+
+> ⚠️ **DA DECIDERE (Marco)**: **90 giorni** è una proposta. Un preavviso lungo è
+> una promessa forte e rassicurante da raccontare, ma vincola in un momento —
+> la chiusura di un servizio — in cui di solito le risorse mancano. Alternative:
+> 30 giorni (minimo praticabile) o 60. Vedi decisione **M11**.
+
+## Art. 41 — Cessazione del rapporto e sorte dei Template
+
+**41.1 Recesso dell'Utente.** L'Utente può chiudere il proprio account in
+qualunque momento, dal proprio profilo.
+
+**41.2 La chiusura dell'account NON ritira automaticamente i Template ceduti.**
+Chi vuole entrambe le cose deve fare **due gesti**: ritirare i Template (art. 12)
+**e poi** chiudere l'account. La procedura di chiusura glielo ricorda con un
+avviso esplicito, mostrando l'elenco dei Template ancora pubblicati.
+
+> ⚠️ **DA DECIDERE (Marco)** — decisione **M12**, ed è meno innocua di quanto
+> sembri.
+> Sono possibili tre comportamenti alla chiusura dell'account:
+> (a) **i Template restano pubblicati** (proposta di Work): il catalogo non si
+>     buca, i lavori altrui non si rompono, e chi vuole andarsene del tutto ha il
+>     comando dell'art. 12. L'attribuzione può passare a «autore non più
+>     iscritto».
+> (b) **i Template si ritirano tutti**: più rispettoso della volontà di andarsene,
+>     ma svuota il catalogo a ogni partenza e — soprattutto — è **una porta
+>     aperta**, perché chiudere l'account diventerebbe il modo rapido per far
+>     sparire un Template contestato.
+> (c) **si chiede all'Utente**, con una scelta esplicita nella procedura di
+>     chiusura. È la più corretta e la più costosa da costruire.
+> Work propone **(a) oggi, (c) appena la procedura di chiusura verrà rifatta**.
+> ⚠️ E va verificato con il legale se (a) regge davanti a una richiesta di
+> cancellazione fondata sul GDPR: il **contenuto** del Template non è un dato
+> personale, ma il **nome dell'autore** lo è. Domanda **A18**.
+
+**41.3 Chiusura da parte di Immaginia**: si applicano gli articoli 18, 19, 25 e
+26.
+
+**41.4** In ogni caso di cessazione l'Utente conserva per **30 giorni** la
+possibilità di esportare i propri Contenuti (art. 18.4).
+
+## Art. 42 — Che cosa sopravvive alla fine del rapporto
+
+**42.1** Sopravvivono alla cessazione, per qualunque causa avvenga, i seguenti
+articoli, **e soltanto questi**:
+
+| Articolo | Che cosa | Per quanto |
+|---|---|---|
+| **10.4** | Licenza di chi ha già incorporato un Template in un proprio lavoro | permanente |
+| **12.3-12.5** | Effetti del ritiro, coda tecnica, archivio interno | secondo l'art. 29 |
+| **13** | Garanzie prestate al momento della cessione | termini di prescrizione |
+| **27** | Registro delle decisioni | secondo l'art. 27.5 |
+| **35, 36, 37** | Assenza di garanzie, manleva, limiti di responsabilità | termini di prescrizione |
+| **32, 33** | Legge, foro, lingua | senza termine |
+
+**42.2** Tutto il resto **cessa**. In particolare **cessa la licenza dell'art.
+7**: Immaginia non conserva il diritto di usare e mostrare un Template ritirato,
+salvo l'archivio interno dell'art. 12.5, che ha uno scopo diverso e limitato.
+
+> Questo articolo è il cavillo **C3**: l'elenco per nome, invece della formula
+> «alcune clausole sopravvivono». È la tecnica che rende difendibile il punto più
+> contestabile di tutto il Patto — perché la licenza di chi ha già usato un
+> Template non muore quando l'autore se ne va — e insieme il modo di dimostrare
+> che Immaginia **non** si tiene più di quello che serve.
+
+## Art. 43 — Clausole finali
+
+**43.1 Cessione del contratto.** L'Utente non può cedere ad altri la propria
+posizione senza il consenso scritto di Immaginia. Immaginia può cederla a un
+soggetto che le succeda nell'attività, dandone avviso; se l'Utente non accetta,
+può recedere entro 30 giorni con le tutele dell'art. 39.3.
+
+**43.2 Tolleranza.** Il fatto che Immaginia non applichi subito una regola non
+significa che vi rinunci per il futuro.
+
+**43.3 Nullità parziale.** Se una clausola è nulla o inefficace, le altre restano
+valide, e la clausola nulla è sostituita da quella che più le si avvicina fra
+quelle ammesse dalla legge.
+
+**43.4 Contatti.** Le comunicazioni ufficiali si scambiano agli indirizzi indicati
+all'art. 1.1 e all'indirizzo di posta elettronica dell'account dell'Utente, che
+l'Utente si impegna a tenere aggiornato.
+
+**43.5 Intero accordo.** Questo Patto, insieme ai documenti dell'art. 3,
+costituisce l'accordo fra le parti sulla materia che regola, e sostituisce ogni
+intesa precedente **relativa alla sola Comunità**.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: la clausola «intero accordo» è di stile
+> anglosassone e in Italia ha un valore diverso; inoltre non può cancellare le
+> dichiarazioni promozionali fatte pubblicamente, che verso un consumatore
+> restano rilevanti. Va tenuta, riscritta o tolta? Domanda **A19**.
