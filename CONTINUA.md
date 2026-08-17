@@ -121,6 +121,39 @@ nessuna verifica sul vivo. Le voci 161-164 sono **registrazioni**: nessun codice
 di prodotto è cambiato, e il listino dice ancora `aiMese: 1_500` per l'Ultra —
 lo cambia la 162 quando si apre, in un commit che si chiama così.
 
+## 17 agosto 2026 (quarto blocco) — ZCode: la notte della pubblicazione, vinta a mano
+
+Tre tentativi caduti, il quarto portato a casa da ZCode per delega
+esplicita di Marco («se non riesce, intervieni tu e fallo funzionare»).
+
+**22:30, rifiuto giusto.** Il PRONTO di Marco era su `03d8603b`; sotto,
+il main è avanzato all'integrazione serale dell'altro agente
+(`5f68512d`). Il guardiano ha rifiutato: «Checkout Linux cambiato».
+Giusto così — non si pubblica un commit che chi ha premuto non ha visto.
+Nel log dell'agente c'erano pure raffiche di 401/402 «pannello non
+raggiungibile»: transitori (il panel ridistribuiva), perché l'heartbeat
+col token vero rispondeva 200.
+
+**23:04, staging rosso — e la causa era un fantasma.** La suite
+`test:e2e:smoke` cadeva in pochi minuti, troppo presto per 88 prove.
+Nel log: `node e2e/run.mjs e2e/run.mjs e2e/run.mjs …` — la fusione
+`6adffab6` aveva risolto il conflitto di package.json tenendo il
+prefisso TRE volte, e il runner si trovava «e2e/run.mjs» nella lista
+dei FILE DA PROVARE: lo eseguiva senza argomenti, quello rispondeva col
+suo errore di uso, due tentativi, suite rossa. Con TUTTE le 88 smoke
+vere già verdi nel container. Riparato in `6c31877a`.
+
+⚠️ **Il buco nei cancelli, da ricordare:** l'orfano-check verifica che i
+file CITATI esistano — ed  esiste. Un cancello che guarda
+l'esistenza non può vedere un ARGOMENTO che non è un test. Il candidato
+riparo: «il primo argomento di ogni script e2e/run.mjs non è run.mjs
+stesso», una riga. Da fare a mente fresca, non alle 23 di notte.
+
+**La lezione operativa della notte:** quando una suite muore in pochi
+minuti con 202 potenziali colpevoli, PRIMA si legge la riga di comando
+che npm ha davvero eseguito — il colpevole stava lì, in testa alla
+riga, da due fusioni.
+
 ## 17 agosto 2026 (terzo blocco) — ZCode: la pubblicazione riparata, e il video arriva sulla tela (159)
 
 **Due cose in un blocco solo, perché la seconda nasce dalla prima.**
