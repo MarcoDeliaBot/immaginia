@@ -24,6 +24,15 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto (pomeriggio, le decisioni definitive) — prezzi e marketing
+
+- **Prezzi confermati da Marco**: primi 500 → 5,99 $; primo anno → 9,99 $;
+  rinnovo → 11,99 $. Default per tutte le nazioni, override manuale dal
+  pannello Admin. Allineato con lo studio di Claude (Canva $15, Adobe $9,99).
+- **Marketing**: 300 €/mese per i primi 3 mesi, poi il progetto si
+  autofinanzia. Nessun tetto massimo se i clienti entrano.
+- **Legale**: nessun avvocato ancora. X02 resta bloccante per incassare.
+
 ## 17 agosto (pomeriggio, le decisioni) — Marco decide, ZCode registra
 
 - Beta: si chiude il giorno del primo annuncio.
