@@ -49,8 +49,21 @@ const moderationBody = z.object({
   reason: z.string().trim().min(1).max(280),
 });
 
+/**
+ * Chi puo' moderare. Iniettabile per lo stesso motivo del gateway, e dal 17/8
+ * (voce 157) il motivo e' diventato stringente: `allowAdminRead` interroga il
+ * database due volte — il ruolo di chi chiede e se un superuser esista gia' —
+ * e senza database risponde «no» a chiunque. In produzione e' giusto (non si
+ * apre una porta per un dubbio); dentro una prova senza Postgres rende la
+ * porta chiusa per tutti, e «l'estraneo non entra» passerebbe VERDE senza
+ * aver misurato niente. Iniettandola, le prove valutano la tavola di verita'
+ * vera — `puoEntrareNelPannello` — sui casi che contano.
+ */
+export type PlannerCommunityModerationGuard = (c: AdminContext) => Promise<boolean>;
+
 export const createPlannerCommunityApp = (
   gateway: PlannerCommunityGateway = plannerCommunityDbGateway,
+  puoModerare: PlannerCommunityModerationGuard = allowAdminRead,
 ) =>
   new Hono()
     .get("/", async (c) => {
@@ -167,7 +180,7 @@ export const createPlannerCommunityApp = (
           auth = null;
         }
         (c as unknown as { set(key: "authUser", value: unknown): void }).set("authUser", auth);
-        if (!(await allowAdminRead(c as unknown as AdminContext))) {
+        if (!(await puoModerare(c as unknown as AdminContext))) {
           return c.json({ error: "Unauthorized" }, 401);
         }
         await next();

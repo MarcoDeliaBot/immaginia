@@ -31,7 +31,16 @@ import {
   type PlannerCommunityReportInput,
   type PlannerCommunityRow,
 } from "@/lib/server/planner-community";
-import { createPlannerCommunityApp } from "@/app/api/[[...route]]/planner-community";
+import {
+  createPlannerCommunityApp,
+  type PlannerCommunityModerationGuard,
+} from "@/app/api/[[...route]]/planner-community";
+import {
+  adminAuthUserId,
+  hasAdminSetupKey,
+  puoEntrareNelPannello,
+  type AdminContext,
+} from "@/lib/server/admin-auth";
 import plannerStylesApp from "@/app/api/[[...route]]/planner-styles";
 import { consumeSocialMutation } from "@/lib/server/social-integrity";
 
@@ -190,7 +199,35 @@ const finta = (
   return { gateway, registro };
 };
 
-const applicazione = (gateway: PlannerCommunityGateway) =>
+/**
+ * La guardia della moderazione dentro le prove: NON una finta compiacente, ma
+ * la tavola di verita' vera della voce 157 — `puoEntrareNelPannello` — con i
+ * due fatti che qui il database non puo' dire: il ruolo di chi chiede e se un
+ * superuser esista gia'. La chiave d'avvio la legge davvero dall'intestazione.
+ *
+ * ⚠️ Senza questo, ogni prova della moderazione risponderebbe 401: la guardia
+ * di produzione interroga Postgres, e qui Postgres non c'e'. I casi «non
+ * entra» passerebbero tutti — per la porta chiusa, non per la regola.
+ */
+const guardiaDi = (
+  /** La tabella «user» in piccolo: id → ruolo. Chi non c'e' non ha ruolo. */
+  ruoli: Record<string, string>,
+  superuserEsistente: boolean | null,
+): PlannerCommunityModerationGuard =>
+  async (c: AdminContext) => {
+    // ⚠️ Il ruolo si legge da CHI CHIAMA, come fa `getAdminRole` interrogando
+    // il database: fissarlo a monte direbbe «chi chiede e' superuser» anche a
+    // una richiesta senza sessione, e i casi «non entra» tornerebbero verdi
+    // per il motivo sbagliato — che e' il difetto da cui nasce questa guardia.
+    const id = adminAuthUserId((c as unknown as { get(key: "authUser"): unknown }).get("authUser"));
+    const ruolo = id ? ruoli[id] ?? null : null;
+    return puoEntrareNelPannello(ruolo, hasAdminSetupKey(c), superuserEsistente);
+  };
+
+const applicazione = (
+  gateway: PlannerCommunityGateway,
+  puoModerare?: PlannerCommunityModerationGuard,
+) =>
   new Hono()
     .use(
       "*",
@@ -200,14 +237,15 @@ const applicazione = (gateway: PlannerCommunityGateway) =>
         session: { strategy: "jwt" as const },
       })),
     )
-    .route("/gallery", createPlannerCommunityApp(gateway));
+    .route("/gallery", createPlannerCommunityApp(gateway, puoModerare));
 
 const chiama = (
   gateway: PlannerCommunityGateway,
   percorso: string,
   init: RequestInit = {},
+  puoModerare?: PlannerCommunityModerationGuard,
 ) =>
-  applicazione(gateway).request(percorso, {
+  applicazione(gateway, puoModerare).request(percorso, {
     ...init,
     headers: { host: "localhost", ...(init.headers ?? {}) },
   });
@@ -725,6 +763,12 @@ describe("segnalazione: persiste, e' idempotente, e non parla con chi non e' ent
 
 describe("moderazione: solo chi puo', e in un colpo solo", () => {
   const conChiave = { "x-admin-key": CHIAVE_ADMIN, "content-type": "application/json" };
+  // Il mondo di oggi (voce 157, 17/8): un superuser esiste, ed e' l'unico che
+  // modera. E' lo stato in cui gira il prodotto vero, quindi e' il caso base.
+  const daSuperuser = guardiaDi({ "super-1": "superuser" }, true);
+  // Prima accensione, trono ancora vuoto: e' l'unica finestra in cui la chiave
+  // d'avvio apre, e serve perche' a database vergine nessun superuser esiste.
+  const alPrimoAvvio = guardiaDi({}, false);
 
   test("senza sessione ne' chiave e' 401 e non ritira niente", async () => {
     process.env.ADMIN_SETUP_KEY = CHIAVE_ADMIN;
@@ -733,7 +777,7 @@ describe("moderazione: solo chi puo', e in un colpo solo", () => {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
-    });
+    }, daSuperuser);
     assert.equal(risposta.status, 401);
     assert.equal(registro.moderate.length, 0);
   });
@@ -745,27 +789,67 @@ describe("moderazione: solo chi puo', e in un colpo solo", () => {
       method: "POST",
       headers: { cookie: await cookieDiSessione("u1"), "content-type": "application/json" },
       body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
-    });
+    }, guardiaDi({ "u1": "user" }, true));
     // ⚠️ L'autore stesso NON e' un moderatore: ritira dalla propria scheda,
     // con la rotta che controlla la revisione.
     assert.equal(risposta.status, 401);
     assert.equal(registro.moderate.length, 0);
   });
 
-  test("con la chiave admin il ritiro avviene in UNA chiamata sola", async () => {
-    // ⚠️ Stato e registro non sono piu' due passi: erano due, e un registro non
-    // scritto lasciava una scheda ritirata senza traccia.
+  test("157: il ruolo admin non modera piu'", async () => {
+    // Dal 17/8 l'admin non entra nel pannello, e la moderazione passa dalla
+    // stessa guardia: se un giorno tornasse ad aprire, questa riga lo dice.
+    process.env.ADMIN_SETUP_KEY = CHIAVE_ADMIN;
+    const { gateway, registro } = finta([scheda({ id: "p1" })]);
+    const risposta = await chiama(gateway, "/gallery/p1/moderate", {
+      method: "POST",
+      headers: { cookie: await cookieDiSessione("admin-1"), "content-type": "application/json" },
+      body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
+    }, guardiaDi({ "admin-1": "admin" }, true));
+    assert.equal(risposta.status, 401);
+    assert.equal(registro.moderate.length, 0);
+  });
+
+  test("157: con un superuser gia' insediato la chiave d'avvio non modera piu'", async () => {
+    // La chiave e' un bootstrap, non una scorciatoia permanente.
     process.env.ADMIN_SETUP_KEY = CHIAVE_ADMIN;
     const { gateway, registro } = finta([scheda({ id: "p1" })]);
     const risposta = await chiama(gateway, "/gallery/p1/moderate", {
       method: "POST",
       headers: conChiave,
       body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
-    });
+    }, daSuperuser);
+    assert.equal(risposta.status, 401);
+    assert.equal(registro.moderate.length, 0);
+  });
+
+  test("con la sessione del superuser il ritiro avviene in UNA chiamata sola", async () => {
+    // ⚠️ Stato e registro non sono piu' due passi: erano due, e un registro non
+    // scritto lasciava una scheda ritirata senza traccia.
+    process.env.ADMIN_SETUP_KEY = CHIAVE_ADMIN;
+    const { gateway, registro } = finta([scheda({ id: "p1" })]);
+    const risposta = await chiama(gateway, "/gallery/p1/moderate", {
+      method: "POST",
+      headers: { cookie: await cookieDiSessione("super-1"), "content-type": "application/json" },
+      body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
+    }, daSuperuser);
     assert.equal(risposta.status, 200);
     assert.equal(registro.moderate.length, 1);
     assert.equal(registro.moderate[0].withdrawn, true);
     assert.equal(registro.moderate[0].reason, "copyright");
+    assert.equal(registro.moderate[0].actorId, "super-1", "il registro nomina la persona che ha agito");
+  });
+
+  test("alla prima accensione la chiave d'avvio modera, e si registra come tale", async () => {
+    process.env.ADMIN_SETUP_KEY = CHIAVE_ADMIN;
+    const { gateway, registro } = finta([scheda({ id: "p1" })]);
+    const risposta = await chiama(gateway, "/gallery/p1/moderate", {
+      method: "POST",
+      headers: conChiave,
+      body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
+    }, alPrimoAvvio);
+    assert.equal(risposta.status, 200);
+    assert.equal(registro.moderate.length, 1);
     assert.equal(registro.moderate[0].actorId, "admin-key", "l'azione con la chiave si registra come tale");
   });
 
@@ -774,9 +858,9 @@ describe("moderazione: solo chi puo', e in un colpo solo", () => {
     const { gateway } = finta([scheda({ id: "p1" })]);
     await chiama(gateway, "/gallery/p1/moderate", {
       method: "POST",
-      headers: conChiave,
+      headers: { cookie: await cookieDiSessione("super-1"), "content-type": "application/json" },
       body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
-    });
+    }, daSuperuser);
     assert.deepEqual((await corpo(await chiama(gateway, "/gallery"))).data, []);
   });
 
@@ -785,9 +869,9 @@ describe("moderazione: solo chi puo', e in un colpo solo", () => {
     const { gateway, registro } = finta([scheda({ id: "p1", withdrawn: true })]);
     const risposta = await chiama(gateway, "/gallery/p1/moderate", {
       method: "POST",
-      headers: conChiave,
+      headers: { cookie: await cookieDiSessione("super-1"), "content-type": "application/json" },
       body: JSON.stringify({ action: "restore", reason: "falso allarme" }),
-    });
+    }, daSuperuser);
     assert.equal(risposta.status, 200);
     assert.equal(registro.moderate[0].withdrawn, false);
   });
@@ -795,11 +879,12 @@ describe("moderazione: solo chi puo', e in un colpo solo", () => {
   test("ripetere l'azione lo dichiara: «changed» resta falso", async () => {
     process.env.ADMIN_SETUP_KEY = CHIAVE_ADMIN;
     const { gateway } = finta([scheda({ id: "p1" })]);
+    const cookie = await cookieDiSessione("super-1");
     const invia = () => chiama(gateway, "/gallery/p1/moderate", {
       method: "POST",
-      headers: conChiave,
+      headers: { cookie, "content-type": "application/json" },
       body: JSON.stringify({ action: "withdraw", reason: "copyright" }),
-    });
+    }, daSuperuser);
     assert.equal(((await corpo(await invia())).data as { changed: boolean }).changed, true);
     assert.equal(((await corpo(await invia())).data as { changed: boolean }).changed, false);
   });
@@ -809,9 +894,9 @@ describe("moderazione: solo chi puo', e in un colpo solo", () => {
     const { gateway } = finta([]);
     const risposta = await chiama(gateway, "/gallery/mai-esistita/moderate", {
       method: "POST",
-      headers: conChiave,
+      headers: { cookie: await cookieDiSessione("super-1"), "content-type": "application/json" },
       body: JSON.stringify({ action: "withdraw", reason: "x" }),
-    });
+    }, daSuperuser);
     assert.equal(risposta.status, 404);
   });
 
@@ -820,9 +905,9 @@ describe("moderazione: solo chi puo', e in un colpo solo", () => {
     const { gateway, registro } = finta([scheda({ id: "p1" })]);
     const risposta = await chiama(gateway, "/gallery/p1/moderate", {
       method: "POST",
-      headers: conChiave,
+      headers: { cookie: await cookieDiSessione("super-1"), "content-type": "application/json" },
       body: JSON.stringify({ action: "cancella-tutto", reason: "x" }),
-    });
+    }, daSuperuser);
     assert.equal(risposta.status, 400);
     assert.equal(registro.moderate.length, 0);
   });
