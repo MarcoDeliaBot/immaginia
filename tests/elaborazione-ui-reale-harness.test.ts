@@ -81,9 +81,11 @@ describe("harness UI reale: solo interfaccia vera, niente API di prodotto (voce 
   });
 
   it("6. su mobile l'harness chiude il pannello Immagini col vero bottone close prima della barra flottante", () => {
+    // ⚠️ Dal 16/8 il nome accessibile di quel pulsante e' TRADOTTO e cambia
+    // con lo stato: l'aggancio stabile e' il data-testid (come l'harness).
     assert.ok(
-      /button\[aria-label="close"\]/.test(src),
-      "su mobile l'harness deve chiudere il bottom-sheet Immagini col vero bottone aria-label=close prima di ft-filters",
+      /\[data-testid="tool-sidebar-close"\]/.test(src),
+      "su mobile l'harness deve chiudere il bottom-sheet Immagini col vero bottone tool-sidebar-close prima di ft-filters",
     );
     assert.ok(/chiudiMobile/.test(src), "il passaggio di chiusura mobile e' attivato esplicitamente");
   });
