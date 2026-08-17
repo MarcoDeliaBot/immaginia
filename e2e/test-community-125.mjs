@@ -522,6 +522,17 @@ try {
     ["**/api/projects**", { data: [], nextPage: null }],
     ["**/api/images**", { data: [] }],
     ["**/api/quality**", { data: {} }],
+    // ⚠️ ARRIVATE DOPO (17/8, rebase su main). Il guscio della Dashboard oggi
+    // chiede due rotte che il 15/8 non chiedeva: `/api/preferenze/tema` nasce
+    // con la voce 132 («il tema unico si accende»), e `/api/brand` viene letta
+    // dal Brand Kit. Senza database rispondono 401, il browser scrive un
+    // `console.error` e questo driver lo conta come guasto — di nuovo la
+    // sandbox, non la voce 125.
+    // Le forme sono prese dai LETTORI del prodotto, non inventate:
+    // `src/lib/tema/conto.ts:102` legge `corpo.data` e accetta l'assenza di
+    // scelta; `src/features/brand/api/brand-query.ts:41` legge `data` e `kit`.
+    ["**/api/preferenze/tema**", { data: null }],
+    ["**/api/brand**", { data: null, kit: [] }],
     ["**/api/mcp/tokens**", { data: [] }],
     ["**/api/social/notifications**", { notifications: [], unread: 0 }],
     ["**/api/social/messages/unread-count**", { unread: 0 }],
