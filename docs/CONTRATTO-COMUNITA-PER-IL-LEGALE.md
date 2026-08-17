@@ -528,3 +528,174 @@ contrattuali del servizio, indicati all'art. 3.
    riutilizzi.
 
 ---
+
+# Parte III — Regole di condotta
+
+> Le regole della presente Parte si applicano a tutto ciò che è visibile agli
+> altri Utenti: Template della Comunità, titoli, descrizioni, commenti, nome
+> pubblico, immagine del profilo e messaggi fra Utenti. Ai Progetti privati si
+> applica il solo art. 16.
+
+## Art. 15 — Contenuti vietati nella Comunità
+
+1. L'Utente non pubblica nella Comunità contenuti che non siano compatibili con un
+   ambiente di lavoro accessibile a un pubblico di ogni età.
+
+2. Le fattispecie elencate ai commi seguenti sono esemplificative. Il
+   comportamento non elencato ma equivalente per natura e gravità è soggetto alla
+   medesima disciplina.
+
+3. **Contenuti illeciti.** Contenuti che costituiscono reato o ne agevolano la
+   commissione secondo la legge italiana o dell'Unione europea.
+
+4. **Materiale sessuale che coinvolge minori.** In qualunque forma, disegnata,
+   fotografica o generata artificialmente, senza eccezioni. Il divieto si applica
+   altresì al materiale che ritrae persone adulte rese somiglianti a minori.
+
+5. **Materiale sessuale, nudità e contenuti osceni.** Contenuti pornografici,
+   sessualmente espliciti od osceni. Sono ammessi il nudo artistico, medico o
+   didattico, quando tale carattere è manifesto e il contenuto è adeguatamente
+   contrassegnato.
+
+6. **Immagini intime diffuse senza consenso**, reali o artificialmente costruite,
+   e materiale che sessualizza una persona reale senza il suo consenso.
+
+7. **Odio e discriminazione.** Contenuti che attaccano, umiliano o incitano
+   all'ostilità nei confronti di persone o gruppi in ragione della razza,
+   dell'origine etnica, della nazionalità, della religione, della disabilità,
+   dell'età, del sesso, dell'orientamento sessuale o dell'identità di genere,
+   compresi i simboli e i codici impiegati al medesimo fine.
+
+8. **Violenza.** Rappresentazioni gratuitamente cruente, esaltazione della
+   violenza, contenuti che promuovono il terrorismo o l'estremismo violento,
+   istruzioni per la fabbricazione di armi o di esplosivi.
+
+9. **Molestie e minacce.** Attacchi rivolti a una persona determinata, minacce
+   credibili, istigazione di terzi a colpirla, contenuti diretti a umiliarla, e
+   contenuti che promuovono l'autolesionismo, il suicidio o i disturbi del
+   comportamento alimentare.
+
+10. **Dati personali di terzi.** Nome, indirizzo, recapito telefonico, documenti,
+    fotografie e dati relativi alla salute di altre persone, pubblicati senza il
+    loro consenso, comprese le riproduzioni di conversazioni private.
+
+11. **Materiale coperto da diritti di terzi.** Opere, marchi, personaggi,
+    fotografie e tipi di carattere di terzi utilizzati senza titolo, compresa
+    l'imitazione di un marchio idonea a generare confusione.
+
+12. **Inganno e frode.** Sostituzione di persona o di ente, imitazione di
+    Immaginia o delle sue comunicazioni, truffe, false promesse, concorsi
+    inesistenti, contenuti che agevolano il riciclaggio o la vendita di prodotti
+    vietati.
+
+13. **Manipolazione del catalogo.** Caricamenti massivi privi di contenuto reale,
+    duplicazioni, Template costruiti per il posizionamento nella ricerca, rimandi
+    a servizi esterni non pertinenti, scambio o acquisto di apprezzamenti,
+    creazione di account multipli per accrescere i propri indicatori.
+
+14. **Sicurezza informatica.** Programmi dannosi, collegamenti a siti destinati
+    alla sottrazione di credenziali, tentativi di accesso o alterazione di dati
+    altrui, prove di intrusione non autorizzate.
+
+## Art. 16 — Usi vietati del servizio
+
+1. Le disposizioni del presente articolo si applicano all'uso del servizio nel suo
+   complesso e non alla sola area pubblica.
+
+2. **Elusione dei limiti.** È vietato aggirare quote, contatori, limiti di
+   generazione e funzioni riservate a un Piano, anche mediante la creazione di
+   account multipli a tale fine, l'impiego di programmi automatici che simulano
+   l'uso umano, l'alterazione delle chiamate al servizio e la condivisione di un
+   account fra più persone.
+
+3. **Carico anomalo.** È vietato l'uso automatizzato che degrada il servizio per
+   gli altri Utenti, l'estrazione massiva del catalogo e la copia sistematica dei
+   Template della Comunità.
+
+4. **Rivendita del servizio.** È vietato rivendere l'accesso al servizio, creare
+   account per conto di terzi a titolo oneroso e presentare il servizio come
+   proprio, salvo accordo scritto con Immaginia.
+
+5. **Elusione delle misure di sicurezza sui contenuti.** Sono vietati i tentativi
+   reiterati di ottenere dai sistemi di generazione materiale vietato dall'art. 15.
+
+6. Immaginia non esamina i Progetti privati a fini di controllo. L'accesso ai
+   Progetti privati è consentito nei soli casi seguenti: richiesta dell'Utente ai
+   fini dell'assistenza; controllo automatico di sicurezza; segnalazione fondata;
+   obbligo di legge o richiesta legittima di un'autorità ai sensi dell'art. 29.
+   Ogni accesso è annotato nel registro di cui all'art. 26.
+
+## Art. 17 — Misure applicabili
+
+1. Alla violazione consegue una misura proporzionata alla gravità del fatto, alla
+   sua eventuale reiterazione e al danno prodotto. Le misure applicabili sono, in
+   ordine crescente:
+
+   a) **avviso**, con indicazione di quanto deve essere corretto, in caso di prima
+   violazione di lieve entità o di errore in buona fede;
+
+   b) **rimozione del contenuto** o ritiro del Template dalla Comunità, in caso di
+   violazione dell'art. 15;
+
+   c) **limitazione**, consistente nella sospensione della facoltà di cedere
+   Template, di commentare o di comparire nelle funzioni di ricerca, in caso di
+   violazioni reiterate o di comportamento pregiudizievole per la Comunità;
+
+   d) **sospensione a tempo determinato dell'account**, con indicazione della
+   durata, in caso di violazioni gravi o reiterate dopo una limitazione;
+
+   e) **chiusura dell'account**, in caso di violazione di particolare gravità o di
+   reiterazione dopo una sospensione.
+
+2. Prima dell'adozione delle misure di cui al comma 1, lettere c), d) ed e), e
+   salvo quanto previsto dall'art. 18, Immaginia avvisa l'Utente e gli assegna un
+   termine ragionevole per rimuovere la violazione.
+
+3. In ogni caso l'Utente riceve la motivazione scritta di cui all'art. 24 e può
+   proporre reclamo ai sensi dell'art. 25.
+
+4. Anche in caso di sospensione o di chiusura dell'account, l'Utente ha diritto di
+   esportare i propri Progetti entro trenta giorni dalla comunicazione della
+   misura, salvo che l'esportazione riguardi materiale illecito o sia impedita da
+   un obbligo di legge.
+
+5. Se la chiusura dell'account non dipende da una violazione dell'Utente, il
+   corrispettivo pagato e non goduto è rimborsato. Se dipende da una violazione,
+   si applicano le Condizioni generali del servizio.
+
+## Art. 18 — Misure immediate
+
+1. Immaginia rimuove il contenuto, limita o sospende l'account immediatamente e
+   senza preavviso nei soli casi seguenti:
+
+   a) materiale sessuale che coinvolge minori, di cui all'art. 15, comma 4;
+
+   b) contenuto manifestamente illecito o idoneo a fondare una responsabilità
+   penale;
+
+   c) rischio imminente per l'incolumità di una persona, comprese le minacce
+   credibili e l'istigazione al suicidio;
+
+   d) pregiudizio alla sicurezza, quale la diffusione di programmi dannosi, la
+   sottrazione di credenziali, l'attacco all'infrastruttura e la compromissione di
+   un account;
+
+   e) frode in corso ai danni di altri Utenti o di Immaginia;
+
+   f) ordine dell'autorità competente.
+
+2. Nei casi di cui al comma 1 l'Utente riceve successivamente all'intervento la
+   motivazione scritta e l'indicazione dei mezzi di reclamo, salvo che la
+   comunicazione sia vietata dalla legge o pregiudichi un'indagine in corso.
+
+3. In attesa della decisione su un caso di incerta qualificazione, il Revisore può
+   disporre l'oscuramento cautelare del Template ai sensi dell'art. 21. La misura
+   cautelare non costituisce sanzione, ha carattere temporaneo e non può eccedere
+   sette giorni, decorsi i quali il Template torna visibile in mancanza di
+   decisione.
+
+4. La segnalazione presentata in mala fede e in modo reiterato al fine di
+   pregiudicare altri Utenti costituisce violazione dell'art. 15, comma 9, e può
+   comportare la limitazione della facoltà di segnalare.
+
+---
