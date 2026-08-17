@@ -95,3 +95,17 @@ test("131: la pagina lo dice con parole chiare e offre la riprova", () => {
   assert.match(client, /Riprova a conservarla/);
   assert.match(client, /non sono riuscito a conservarla/);
 });
+
+test("131 residuo: la riprova chiama la rotta GIUSTA e dice l'esito dei suoi fallimenti", () => {
+  const client = leggi("src/app/(marketing)/genera-immagini/genera-client.tsx");
+  // il difetto vero, trovato dalla controprove in browser: la riprova
+  // puntava a /api/generate-image/conserva, che non esiste — la rotta sta
+  // sotto /api/ai, come la generazione. Con l'URL sbagliato la riprova
+  // partiva MAI: 404 nel silenzio.
+  assert.match(client, /fetch\(\"\/api\/ai\/generate-image\/conserva\"/);
+  assert.doesNotMatch(client, /fetch\(\"\/api\/generate-image\/conserva\"\)/);
+  // l'esito dell'ultima riprova, detto a parole: il silenzio faceva
+  // sembrare il clic inutile
+  assert.match(client, /genera-tenuta-riprova-esito/);
+  assert.match(client, /Ci ho riprovato e non è andata/);
+});

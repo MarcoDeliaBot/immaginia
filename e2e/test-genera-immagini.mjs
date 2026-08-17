@@ -146,6 +146,27 @@ const pg = await context.newPage();
 // L'ultima richiesta di generazione, per verificare che cosa è stato spedito.
 let lastBody = null;
 let mode = "ok";
+// VOCE 131, residuo: cosa risponde la RIPROVA della conservazione
+let esitoRiprova = "ok"; // ok | 401 | 422 | 500
+let richiesteRiprova = 0; // quante volte la pagina ha riprovato a conservare
+await pg.route("**/api/ai/generate-image/conserva", async (route) => {
+  richiesteRiprova++;
+  if (esitoRiprova === "401") {
+    return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "unauthorized" }) });
+  }
+  if (esitoRiprova === "422") {
+    return route.fulfill({ status: 422, contentType: "application/json", body: JSON.stringify({ stato: "errore", motivo: "immagine assente o troppo grande" }) });
+  }
+  if (esitoRiprova === "500") {
+    return route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ stato: "errore", motivo: "il registro non risponde" }) });
+  }
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ stato: "conservata", url: "/api/files/conservata-dalla-riprova" }),
+  });
+});
+
 await pg.route("**/api/ai/generate-image", async (route) => {
   lastBody = JSON.parse(route.request().postData() || "{}");
   if (mode === "error") {
@@ -153,6 +174,23 @@ await pg.route("**/api/ai/generate-image", async (route) => {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({ data: "", error: "quota esaurita sul provider" }),
+    });
+  }
+  // VOCE 131, residuo: la generazione riesce, la CONSERVAZIONE no. Il file
+  // si consegna lo stesso, e la pagina deve dirlo con la riprova accanto.
+  if (mode === "tenuta-errore") {
+    // 1024×1024: le ripartenze di questa sezione tornano al preset di
+    // fabbrica (quadrato), e il guardiano del cliente rifiuterebbe una
+    // risposta con le misure di un altro preset — giustamente.
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        data: IMG_LARGA,
+        width: 1024,
+        height: 1024,
+        tenutaErrore: { stato: "errore", motivo: "bucket irraggiungibile" },
+      }),
     });
   }
   if (mode === "429") {
@@ -616,6 +654,87 @@ try {
   }
 } catch (error) {
   check(false, `eccezione (immagini conservate): ${error?.message || error}`);
+}
+
+// ── VOCE 131, RESIDUO: la conservazione fallita si vede, non perde niente,
+// e la riprova ripete SOLO il salvataggio, con i suoi esiti detti a parole ──
+try {
+  // si riparte dalla pagina pulita: le sezioni prima di questa hanno
+  // navigato e lasciato stati che qui non c'entrano
+  await pg.goto(`${BASE_URL}/dev/genera-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="genera-send"]', { timeout: 30_000 });
+  await pg.fill('[data-testid="genera-prompt"]', "un gatto");
+  mode = "tenuta-errore";
+  await pg.click('[data-testid="genera-send"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-errore"]', { timeout: 20_000 });
+  check(true, "la conservazione fallita si VEDE: l'avviso compare");
+  const testoAvviso = await pg.textContent('[data-testid="genera-tenuta-errore"]');
+  check(testoAvviso.includes("non sono riuscito a conservarla"), "l'avviso dice le parole oneste, non un codice");
+  check(
+    (await pg.locator('[data-testid="genera-result-item"]').count()) >= 1,
+    "il capolinea: il fallimento NON perde l'immagine, che resta nei risultati",
+  );
+
+  // riuscita: una sola richiesta, l'avviso sparisce, l'immagine resta
+  await pg.click('[data-testid="genera-tenuta-riprova"]');
+  await pg.waitForTimeout(700);
+  check(richiesteRiprova === 1, `la riprova manda UNA sola richiesta di conservazione (mandate: ${richiesteRiprova})`);
+  await pg.waitForSelector('[data-testid="genera-tenuta-errore"]', { state: "detached", timeout: 10_000 });
+  check(true, "riuscita: l'avviso SPARISCE");
+  check(
+    (await pg.locator('[data-testid="genera-result-item"]').count()) >= 1,
+    "dopo la riuscita l'immagine è ancora lì: la riprova non tocca niente",
+  );
+
+  // controprova 401: la sessione muore durante la riprova
+  richiesteRiprova = 0;
+  esitoRiprova = "401";
+  await pg.goto(`${BASE_URL}/dev/genera-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="genera-send"]', { timeout: 30_000 });
+  await pg.fill('[data-testid="genera-prompt"]', "un gatto");
+  mode = "tenuta-errore";
+  await pg.click('[data-testid="genera-send"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-errore"]', { timeout: 20_000 });
+  await pg.click('[data-testid="genera-tenuta-riprova"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-riprova-esito"]', { timeout: 10_000 });
+  check(true, "401: la riprova fallita ha un ESITO detto, non un silenzio");
+  const testo401 = await pg.textContent('[data-testid="genera-tenuta-riprova-esito"]');
+  check(testo401.length > 10, "401: l'esito dice qualcosa di leggibile");
+  check(
+    (await pg.locator('[data-testid="genera-tenuta-errore"]').count()) === 1,
+    "401: l'avviso RESTA — il fallimento non finge successo",
+  );
+
+  // controprova 422: il carico rifiutato (assente o troppo grande)
+  richiesteRiprova = 0;
+  esitoRiprova = "422";
+  await pg.goto(`${BASE_URL}/dev/genera-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="genera-send"]', { timeout: 30_000 });
+  await pg.fill('[data-testid="genera-prompt"]', "un gatto");
+  mode = "tenuta-errore";
+  await pg.click('[data-testid="genera-send"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-errore"]', { timeout: 20_000 });
+  await pg.click('[data-testid="genera-tenuta-riprova"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-riprova-esito"]', { timeout: 10_000 });
+  check((await pg.locator('[data-testid="genera-tenuta-errore"]').count()) === 1, "422: l'avviso resta, l'esito si dice");
+
+  // controprova 500: il registro giù
+  esitoRiprova = "500";
+  await pg.goto(`${BASE_URL}/dev/genera-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="genera-send"]', { timeout: 30_000 });
+  await pg.fill('[data-testid="genera-prompt"]', "un gatto");
+  mode = "tenuta-errore";
+  await pg.click('[data-testid="genera-send"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-errore"]', { timeout: 20_000 });
+  await pg.click('[data-testid="genera-tenuta-riprova"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-riprova-esito"]', { timeout: 10_000 });
+  check((await pg.locator('[data-testid="genera-tenuta-errore"]').count()) === 1, "500: l'avviso resta, l'esito si dice");
+  check(
+    (await pg.locator('[data-testid="genera-result-item"]').count()) >= 1,
+    "500: e l'immagine consegnata resta comunque nei risultati",
+  );
+} catch (error) {
+  check(false, `eccezione (voce 131, residuo): ${error?.message || error}`);
 }
 
 await browser.close();

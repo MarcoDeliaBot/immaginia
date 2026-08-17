@@ -240,6 +240,10 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     height: number;
   } | null>(null);
   const [tenutaRiprova, setTenutaRiprova] = useState(false);
+  // VOCE 131, residuo: l'esito dell'ULTIMA riprova, detto a parole. Un clic
+  // che non cambia niente nell'avviso è un clic che sembra non aver fatto
+  // niente — e la persona ripreme a raffica.
+  const [riprovaEsito, setRiprovaEsito] = useState<string | null>(null);
   const [images, setImages] = useState<Generated[]>([]);
   // Le immagini conservate sul server per chi ha il Pro: cosa DIVERSA da
   // `images`, che vive nella pagina e muore con lei. Queste esistono ancora
@@ -515,7 +519,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     if (!tenutaAvviso || tenutaRiprova) return;
     setTenutaRiprova(true);
     try {
-      const r = await fetch("/api/generate-image/conserva", {
+      const r = await fetch("/api/ai/generate-image/conserva", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -528,12 +532,20 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       const body = (await r.json()) as { stato?: string };
       if (r.ok && body.stato === "conservata") {
         setTenutaAvviso(null);
+        setRiprovaEsito(null);
         void caricaTenute();
       } else if (body.stato === "spazio") {
         setTenutaAvviso({ ...tenutaAvviso, stato: "spazio" });
+        setRiprovaEsito("Ci ho riprovato: lo spazio del piano è ancora pieno.");
+      } else {
+        setRiprovaEsito(
+          "Ci ho riprovato e non è andata: il servizio non ha risposto. Puoi riprovare ancora quando vuoi.",
+        );
       }
     } catch {
-      // resta l'avviso: si puo' riprovare ancora, ogni tentativo e' gratis
+      setRiprovaEsito(
+        "Ci ho riprovato e non è andata: rete non raggiungibile. Puoi riprovare ancora quando vuoi.",
+      );
     } finally {
       setTenutaRiprova(false);
     }
@@ -752,6 +764,11 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             >
               {tenutaRiprova ? "Riprovo…" : "Riprova a conservarla"}
             </button>
+            {riprovaEsito && (
+              <p data-testid="genera-tenuta-riprova-esito" className="mt-2 text-[14px] text-amber-300">
+                {riprovaEsito}
+              </p>
+            )}
           </div>
         )}
       </section>
