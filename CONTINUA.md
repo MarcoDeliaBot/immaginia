@@ -25613,3 +25613,29 @@ avvisare senza far perdere l'immagine, registrarlo per l'Admin e poter ripetere
 
 ⚠️ **Consegna locale del controllo**: un commit, nessuna pubblicazione. La voce
 106 è stata riaperta dal collaudo di produzione e non va più dichiarata chiusa.
+
+## 17 agosto 2026 — la versione pulita del Patto della Comunità, per l'avvocato
+
+**Che cos'era.** `docs/BOZZA-CONTRATTO-COMUNITA.md` (1.758 righe) è una buona
+nota tecnica interna, ma non è un testo che si porta a un legale: contiene la
+nota metodologica, la tabella dei cavilli con i nomi delle altre piattaforme, i
+numeri delle voci di roadmap, i rimandi ai file del progetto e le spiegazioni
+rivolte a Marco. Marco l'ha letta e ha chiesto la bozza pulita.
+
+**Che cosa è stato fatto.** Nuovo file `docs/CONTRATTO-COMUNITA-PER-IL-LEGALE.md`
+(1.279 righe): solo il contratto — intestazione con le parti a campi vuoti,
+premesse, 42 articoli con commi numerati a due livelli, tre allegati richiamati,
+luogo/data/firme, accettazione in rete con marca temporale, approvazione
+specifica ex artt. 1341-1342 c.c., e in coda dieci domande al legale. Fuori la
+nota metodologica, i cavilli, i concorrenti, i numeri di voce, i rimandi ai file
+e ogni spiegazione. La nota tecnica **resta** dov'era, intatta.
+
+**Le differenze di sostanza rispetto alla nota.** Gli articoli della fonte sono
+43, non 35: uno solo è stato fuso (il vecchio art. 15, «Il principio», che non
+conteneva obblighi, è diventato i commi 1-2 dell'art. 15 nuovo). L'identità del
+soggetto giuridico è passata dall'art. 1 all'intestazione, come si aspetta un
+legale; i nomi delle persone che rivestono i ruoli sono usciti dal testo
+pubblico e sostituiti da «l'elenco aggiornato è comunicato su richiesta».
+Restano **15 punti `[DA DEFINIRE]`** e la numerazione del documento pulito
+**non coincide** con quella della nota: la corrispondenza è nel rapporto della
+sessione.
