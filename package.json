@@ -261,7 +261,6 @@
     "@fontsource/zilla-slab": "5.2.6",
     "@hono/auth-js": "1.1.0",
     "@hono/zod-validator": "^0.2.2",
-    "@huggingface/inference": "^4.13.23",
     "@huggingface/transformers": "^4.2.0",
     "@modelcontextprotocol/sdk": "1.29.0",
     "@neondatabase/serverless": "1.1.0",

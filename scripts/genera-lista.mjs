@@ -143,7 +143,13 @@ const PROSSIMI_ESPLICITI = new Map([
   ["101", "Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva."],
   ["102", "Completare email e procedura di preavviso, poi verificarle su un aumento simulato senza cambiare il prezzo di nessun cliente reale."],
   ["105", "Il codice esiste ed e' verificato in locale (build di produzione verde, prova anonima 60/60 in una sola esecuzione). Integrata localmente su main il 14/8 con i commit 215ae927 (prerequisito TypeScript) e 84937fb0 (la voce). Restano il push coordinato, il rilascio e la verifica in produzione: fino ad allora nulla e' pubblicato."],
-  ["106", "Fissare o sostituire il percorso di generazione che oggi restituisce 1024×1024; provare 1:1, 16:9, 9:16, 3:4 e 4:3 con file reali e chiudere solo quando tutti nascono nel rapporto richiesto."],
+  // 17/8: il passo che stava qui chiedeva di «fissare o sostituire il percorso
+  // di generazione che oggi restituisce 1024×1024». Era vero fino al 16/8 e non
+  // lo e' piu': lo Space ufficiale e' la strada primaria e unica, i cinque
+  // preset passano width/height esatti e una risposta fuori misura viene
+  // rifiutata. Un prossimo passo che descrive un difetto gia' chiuso manda a
+  // rifare un lavoro fatto, ed e' il motivo per cui questa riga si riscrive.
+  ["106", "Lo Space ufficiale e' integrato in locale e verificato con i test. Restano la pubblicazione ufficiale e la prova autenticata dei cinque preset sui byte reali: finche' quella prova non e' verde la voce resta parziale."],
   ["107", "Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce."],
   ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],
   ["110", "Costruire una raccolta fissa di scene e un confronto su geometria, materiali, luce, fedeltà e proporzioni, così ogni cambio di modello rende visibile un peggioramento."],
