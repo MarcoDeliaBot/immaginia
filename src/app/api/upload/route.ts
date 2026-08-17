@@ -28,7 +28,7 @@ import { scriviConTetto, sha256Di, StorageBloccato } from "@/lib/server/storage-
 import { chiaveCaricamento } from "@/features/storage/prenotazione-logica";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
-import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
+import { MAX_UPLOAD_MB, MAX_VIDEO_MB } from "@/lib/upload-limits";
 
 export const runtime = "nodejs";
 // Il caricamento non si può mettere in cache: ogni chiamata è un file diverso.
@@ -53,6 +53,12 @@ const TIPI: Record<string, string> = {
   "image/png": "png",
   "image/webp": "webp",
   "image/gif": "gif",
+  // Il video sulla tela (voce 159): mp4 e webm, non di piu'. La lista sta in
+  // un punto solo (upload-limits, condiviso col browser) e qui se ne legge la
+  // copia grezza: la rotta non deve importare il modulo per chiedersi cosa
+  // accetta — la stessa lista decide l'attributo accept della barra.
+  "video/mp4": "mp4",
+  "video/webm": "webm",
 };
 
 export async function POST(request: Request) {
@@ -76,7 +82,11 @@ export async function POST(request: Request) {
   if (!estensione) {
     return NextResponse.json({ error: "tipo-non-ammesso", tipo: file.type }, { status: 415 });
   }
-  if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+  // Il tetto segue il tipo: la foto e il video hanno limiti diversi, e
+  // dirlo con lo stesso numero avrebbe voluto dire o fermare i filmati
+  // normali o alzare il tetto anche alle foto.
+  const tettoMb = file.type.startsWith("video/") ? MAX_VIDEO_MB : MAX_UPLOAD_MB;
+  if (file.size > tettoMb * 1024 * 1024) {
     return NextResponse.json(
       { error: "troppo-grande", mb: Math.round(file.size / 1024 / 1024) },
       { status: 413 },

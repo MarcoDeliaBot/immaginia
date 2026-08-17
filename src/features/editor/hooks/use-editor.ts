@@ -18,6 +18,12 @@ import {
   WatermarkConfig,
 } from "@/features/editor/types";
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
+import { creaElementoVideo, registraVideoTela } from "@/features/editor/utils/editor-video";
+
+// La classe del video dev'essere registrata PRIMA del primo loadFromJSON: un
+// progetto salvato con un filmato si riapre anche in una sessione che oggi non
+// ne aggiunge nessuno, e senza registrazione l'oggetto resterebbe fuori.
+if (typeof window !== "undefined") registraVideoTela();
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
   downloadFile,
@@ -1418,6 +1424,38 @@ const buildEditor = ({
           { crossOrigin: "anonymous" },
         );
       }),
+    // ── IL VIDEO SULLA TELA (voce 159) ────────────────────────────────────
+    // Come addImage, ma l'elemento e' un <video>: le misure arrivano dal primo
+    // fotogramma decodificato (loadeddata), l'anteprima muta parte quando
+    // l'oggetto sta sul foglio. Falso se il decodificatore non da' misure: un
+    // video senza misure non si ne' scala ne' vede, e fingersi riusciti
+    // lascerebbe un riquadro vuoto senza spiegazione.
+    addVideo: (value: string) =>
+      new Promise<boolean>((resolve) => {
+        void creaElementoVideo(indirizzoInterno(value))
+          .then((elemento) => {
+            const foglio = getWorkspace();
+            if (!elemento.videoWidth || !foglio?.width || !foglio?.height) {
+              return resolve(false);
+            }
+            const ClasseVideo = (
+              fabric as unknown as {
+                Video: new (
+                  el: HTMLVideoElement,
+                  options?: Record<string, unknown>,
+                ) => fabric.Image;
+              }
+            ).Video;
+            const video = new ClasseVideo(elemento, { crossOrigin: "anonymous" });
+            video.scaleToWidth(foglio.width);
+            video.scaleToHeight(foglio.height);
+            addToCanvas(video);
+            void elemento.play().catch(() => {});
+            resolve(true);
+          })
+          .catch(() => resolve(false));
+      }),
+
     // ── LIVELLI MAGICI (auto): l'immagine attiva viene sostituita da DUE
     // livelli alla SUA stessa posizione/scala/rotazione — "Sfondo" (sotto,
     // ricostruito senza il soggetto) e "Soggetto" (sopra, scontornato). I due

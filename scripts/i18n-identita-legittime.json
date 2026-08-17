@@ -1930,6 +1930,25 @@
     "sk",
     "sv"
   ],
+  "layers.type.video": [
+    "cs",
+    "da",
+    "de",
+    "et",
+    "fi",
+    "hr",
+    "it",
+    "lt",
+    "lv",
+    "nl",
+    "no",
+    "pl",
+    "ro",
+    "sk",
+    "sl",
+    "sq",
+    "sv"
+  ],
   "magicLayers.tolerance": [
     "cs",
     "da"
