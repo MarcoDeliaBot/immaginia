@@ -60,7 +60,6 @@ const AdminPage = () => {
   const [key, setKey] = useState(""); // "" con authed=true → dentro via SESSIONE
   const [authed, setAuthed] = useState(false);
   const [myRole, setMyRole] = useState<string | null>(null);
-  const [soloAdmin, setSoloAdmin] = useState(false);
   const [checking, setChecking] = useState(true); // primo giro: sessione/chiave
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
@@ -195,10 +194,10 @@ const AdminPage = () => {
       try {
         const me = await fetch("/api/admin/me").then((r) => r.json()).catch(() => null);
         setMyRole(me?.role ?? null);
-        // voce 157: solo il superuser entra con la sessione; l'admin ha il
-        // messaggio suo, non il modulo della chiave
-        if (me?.role === "admin") { setSoloAdmin(true); setChecking(false); return; }
-        if (me?.role === "superuser") {
+        // Marco, 17/8: «157 entrambi» — admin e superuser entrano ENTRAMBI
+        // con la sessione, senza passare dal modulo della chiave. Che cosa
+        // poi possono FARE è un'altra domanda: `canEditRoles`, qui sotto.
+        if (me?.role === "admin" || me?.role === "superuser") {
           if (await load("", true)) {
             setChecking(false);
             return;
@@ -325,7 +324,9 @@ const AdminPage = () => {
       } else if (j.error === "no-session") {
         setClaimMsg("Accedi prima con il tuo account, poi riprova.");
       } else if (j.error === "Unauthorized") {
-        setClaimMsg("Serve almeno il ruolo admin per rivendicare.");
+        // dal 17/8 il ruolo admin NON basta più qui: nessuno si dà il grado
+        // di capo da solo (vedi la guardia di /api/admin/claim-superuser)
+        setClaimMsg("Rivendicare il superuser non è del ruolo admin: serve la chiave d'avvio a sistema nuovo.");
       } else {
         setClaimMsg("Non riuscito: riprova tra un attimo.");
       }
@@ -341,8 +342,6 @@ const AdminPage = () => {
       </main>
     );
   }
-
-  if (soloAdmin) return <VistaSoloSuperuser />;
 
   if (!authed)
     return (
@@ -638,7 +637,6 @@ const AdminPage = () => {
   );
 };
 
-import { VistaSoloSuperuser } from "./admin-solo-superuser";
 import { ModuloChiaveAdmin } from "./admin-modulo-chiave";
 
 export default AdminPage;

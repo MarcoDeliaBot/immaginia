@@ -23,14 +23,20 @@ export const dynamic = "force-dynamic";
  */
 let ultimaProva = { quando: 0, esito: null as Awaited<ReturnType<typeof runStorageSelfTest>> | null };
 
-/** Solo chi ha il ruolo puo' far scrivere su R2: la prova costa operazioni. */
+/**
+ * Solo chi ha il ruolo puo' far scrivere su R2: la prova costa operazioni.
+ * ⚠️ Quale ruolo lo decide `lib/server/admin-auth.ts`, e SOLO quello: qui
+ * dentro non si riscrive `ruolo === "..."`, perche' una copia della regola
+ * invecchia da sola. Il 17/8 e' successo esattamente questo — la copia diceva
+ * «solo superuser» mentre il pannello era gia' tornato ad aprire all'admin.
+ */
 const eAmministratore = async (): Promise<boolean> => {
   try {
     const { auth } = await import("@/auth");
+    const { ruoloApreIlPannello } = await import("@/lib/server/admin-auth");
     const s = await auth();
     const ruolo = (s?.user as { role?: string } | undefined)?.role;
-    // voce 157: solo il superuser fa la prova che scrive su R2
-    return ruolo === "superuser";
+    return ruoloApreIlPannello(ruolo ?? null);
   } catch {
     return false; // ⚠️ nel dubbio si chiude
   }
