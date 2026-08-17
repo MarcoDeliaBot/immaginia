@@ -24,6 +24,74 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 17 agosto 2026 (sera, integrazione) — i tre rami fermi entrano nel main locale
+
+*(ramo `integra/17-8-sera`, worktree dedicato. **Nessun push, nessuna
+pubblicazione**: la pubblicazione resta di Marco, dal pannello Admin.)*
+
+**Che cos'era fermo.** Ventisei commit finiti e verificati stavano fuori dal
+main: il **contratto della Comunità** (19 commit, due documenti nuovi —
+`docs/BOZZA-CONTRATTO-COMUNITA.md`, la nota tecnica con i cavilli studiati e le
+fonti, e `docs/CONTRATTO-COMUNITA-PER-IL-LEGALE.md`, la bozza pulita in 27
+articoli), le **voci 161-164** (3 commit, le quattro decisioni di Marco del 17/8
+registrate) e la **139** (4 commit, un grafico già sul foglio si modifica). Sono
+stati fusi in quest'ordine — dal meno rischioso al più rischioso.
+
+**Sette conflitti, tutti sui registri condivisi, e nessuno risolto
+sovrascrivendo.** ZCode ha lavorato sugli stessi file lo stesso giorno, quindi
+la regola è stata «tenere entrambe le verità»:
+
+- **`ROADMAP.md` (tre punti)** — il conteggio delle voci aperte: la base ne
+  aveva 104, ZCode ne ha aggiunta una (la 165, il sorpasso sull'audio) e questo
+  ramo quattro, quindi **109**, non 105 né 108. Nella graduatoria la 165 di
+  ZCode occupava il posto 105: le quattro nuove prendono 105-108 e **la 165 si
+  sposta al 109 senza che una parola del suo testo cambi** — è bloccata da un
+  prerequisito (la 160 chiusa E pubblicata), le altre no. Nella tabella di
+  dettaglio le cinque voci convivono in ordine: 161, 162, 163, 164, 165.
+- **`CONTINUA.md`** — i due blocchi di diario della stessa sera erano scritti
+  nello stesso punto del file. Tenuti tutti e due, in ordine: il blocco della
+  160 di ZCode resta in cima, i due di questo ramo lo seguono.
+- **`docs/STATO.html`** — ZCode aveva aggiornato la scheda della 160 e aggiunto
+  quella della 165; questo ramo riscriveva la 160 nella versione **vecchia**.
+  Tenuta la sua, aggiunte le quattro nuove, tenuta la 165.
+- **`scripts/check-roadmap-consistency.mjs`** — la coda canonica: le due parti
+  erano complementari, adesso ci sono tutte e cinque le voci.
+- **`package.json` e `scripts/i18n-identita-legittime.json`** — due registri che
+  non si fondono a colpi di riga: l'elenco delle prove smoke è stato unito per
+  **insieme** (nessuna suite persa da nessuna delle due parti) e il registro
+  delle identità i18n con una fusione a tre vie sul JSON — 214 chiavi di ZCode
+  più 32 dei grafici, zero sovrapposizioni, zero permessi cancellati.
+
+⚠️ **La pagina pubblica della roadmap è stata verificata a parte**, perché è la
+cosa che legge la gente: dice **«fino a 40 … fino a 400 … fino a 1.200»** e
+**nessun numero giornaliero**, che è ciò che Marco ha deciso il 17/8. La riga
+`UPDATED_AT = "17 agosto 2026"` di ZCode è intatta.
+
+⚠️ **`main` si è mosso mentre l'integrazione era in corso**, ed è la ragione per
+cui si ricontrolla invece di fidarsi: ZCode ha fuso la **159** (il video sulla
+tela dell'editor, prima tranche) in quattro commit. Il primo confronto mostrava
+`tests/video-editor-159.test.ts` con 88 righe **in meno**, che letto di fretta
+sembra una cancellazione del lavoro di qualcun altro — non lo era: era il ramo
+che non aveva ancora quei commit. Rifuso, altri due conflitti (le stesse due
+liste), risolti allo stesso modo.
+
+**Un rosso che non era un difetto, e come si è distinto.** `npm run check` è
+caduto una volta su `tests/board-order.test.ts` con **SIGSEGV** sotto `c8`,
+mentre ZCode costruiva in parallelo con 6 GB di memoria riservata. Il file non
+è toccato da nessuno dei tre rami, `test:unit` da solo era **4339/4339 verde**,
+e il controllo positivo — lo stesso comando su un worktree di `main` puro — è
+uscito **verde**, come la riprova sull'integrazione. Era la memoria, non il
+codice. Un rosso preso per buono avrebbe fatto «riparare» un test sano.
+
+**Prove:** `npm run check` **27 cancelli su 27, tutti verdi**; 4.339 test
+unitari, 0 falliti; coerenza roadmap **895/895**; prove e2e **203**, nessuna
+orfana; peso per aprire l'editor 470.589 B gzip su un tetto di 507.400.
+
+**Cosa NON è stato fatto, e va detto:** niente push, niente pubblicazione,
+nessuna verifica sul vivo. Le voci 161-164 sono **registrazioni**: nessun codice
+di prodotto è cambiato, e il listino dice ancora `aiMese: 1_500` per l'Ultra —
+lo cambia la 162 quando si apre, in un commit che si chiama così.
+
 ## 17 agosto 2026 (terzo blocco) — ZCode: la pubblicazione riparata, e il video arriva sulla tela (159)
 
 **Due cose in un blocco solo, perché la seconda nasce dalla prima.**
