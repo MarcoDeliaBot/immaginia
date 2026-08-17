@@ -237,6 +237,25 @@ export const TUTTE_LE_CHIAVI = [...CAMPO_PER_CHIAVE.keys()];
 // `lib/server/home-asset.ts`): qui sta solo la regola su **dove** può stare
 // un'immagine ammessa.
 
+/**
+ * Una voce del catalogo, come la vede il pannello.
+ *
+ * ⚠️ **Il tipo sta qui, nel modulo puro, e la funzione che lo riempie sta nel
+ * server.** Non è pignoleria: il pannello è `use client`, e un tipo dichiarato
+ * dentro `lib/server/` lo costringe a puntare là per leggerne la forma — un
+ * `import type` oggi, un import vero il giorno in cui a qualcuno serve una
+ * costante dello stesso file, e drizzle finisce nel pacchetto del browser.
+ * `tests/pagine-collegate.test.ts` sorveglia proprio quel confine.
+ */
+export interface AssetHome {
+  /** Il percorso pubblico, es. `/templates/mega-sale.png`. */
+  file: string;
+  /** Come si chiama nel pannello. */
+  etichetta: string;
+  /** Quanto pesa, in kilobyte: si sceglie sapendo che cosa si carica addosso. */
+  kb: number;
+}
+
 export const CARTELLE_IMMAGINI_AMMESSE = ["/templates/", "/stickers/"] as const;
 
 /** I file singoli ammessi fuori da quelle cartelle. */

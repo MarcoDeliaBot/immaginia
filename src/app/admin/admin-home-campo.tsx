@@ -16,8 +16,11 @@
 
 import { Eraser, ImageOff, Plus, Trash2 } from "lucide-react";
 
-import type { CampoSezione, RigaTitolo } from "@/lib/home-sezioni";
-import type { AssetHome } from "@/lib/server/home-asset";
+import type {
+  AssetHome,
+  CampoSezione,
+  RigaTitolo,
+} from "@/lib/home-sezioni";
 
 /** Che cosa c'è adesso in pagina, in questa lingua. */
 export interface ValoreAttuale {

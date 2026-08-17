@@ -432,8 +432,28 @@ test("il pannello non si trascina dietro il database nel browser", () => {
 });
 
 test("il modulo puro non importa il server, ed e' il core a dipendere da lui", () => {
+  // ⚠️ Diceva `deepEqual(puro, [])` — zero dipendenze — e con la voce 44
+  // `page-content.ts` ne ha una: `home-sezioni.ts`, il registro delle sezioni
+  // storiche della home. La regola che conta non era «zero import», era «niente
+  // server nel modulo puro», e qui si scrive quella: ogni dipendenza deve stare
+  // sotto `@/lib/` e **essere pura a sua volta**. È piu' stretta di prima, non
+  // piu' larga: adesso il divieto e' transitivo, e un `lib/server` nascosto un
+  // piano piu' sotto non passa.
   const puro = importazioni(albero("src/lib/page-content.ts"));
-  assert.deepEqual(puro, [], "page-content.ts deve restare senza dipendenze");
+  for (const modulo of puro) {
+    assert.ok(
+      modulo.startsWith("@/lib/") && !modulo.startsWith("@/lib/server"),
+      `page-content.ts importa ${modulo}, che non e' un modulo puro`,
+    );
+    const nonno = importazioni(albero(`src/${modulo.slice("@/".length)}.ts`));
+    for (const suo of nonno) {
+      assert.equal(
+        suo.includes("/lib/server") || suo.startsWith("drizzle-orm"),
+        false,
+        `${modulo} importa ${suo}: la purezza di page-content.ts non e' transitiva`,
+      );
+    }
+  }
   const core = importazioni(albero("src/lib/server/page-content-core.ts"));
   assert.ok(core.includes("@/lib/page-content"), "il core deve dipendere dal puro");
 });
@@ -1133,22 +1153,69 @@ test("leggere e' da admin, scrivere e' da superuser", () => {
 });
 
 test("le rotte rifiutano uno slug non dichiarato", () => {
-  assert.equal((codiceAdmin.match(/if \(!isEditablePage\(page\)\)/g) ?? []).length, 2);
+  // Una guardia **per gestore**: il numero non e' scritto a mano, si contano i
+  // gestori `/pages/*`. Cosi' una rotta aggiunta domani senza la sua guardia fa
+  // rosso da sola, invece di far rosso un numero da aggiornare a mano.
+  //
+  // ⚠️ Si contano le OCCORRENZE, non le stringhe distinte: `"/pages/:page"`
+  // compare due volte perche' la stessa strada ha un GET e un POST, e sono due
+  // gestori che devono avere due guardie.
+  const gestori = (codiceAdmin.match(/"\/pages\/[^"]*"/g) ?? []).length;
+  assert.equal(
+    (codiceAdmin.match(/if \(!isEditablePage\(page\)\)/g) ?? []).length,
+    gestori,
+    "c'e' un gestore /pages senza il controllo dello slug",
+  );
 });
 
 test("GET e POST dicono la stessa cosa su sezioni e tema", () => {
-  assert.ok(codiceAdmin.includes("sezioni: SEZIONI_PER_PAGINA[page] ?? []"));
-  assert.ok(codiceAdmin.includes("tema: paginaUsaTema(page)"));
-  assert.deepEqual(argomentiDi(ADMIN, "paginaUsaTema"), ["<page>"]);
-  assert.ok(codiceAdmin.includes('sanitizePageContent(c.req.valid("json").content, page)'));
+  // ⚠️ Queste due righe non stanno piu' in `admin.ts`: la voce 44 ha spostato
+  // la composizione della risposta in `admin-pagine.ts`, perche' `admin.ts` ha
+  // un tetto di righe in `check-quality-budgets.mjs` e le rotte nuove lo
+  // sforavano. La prova segue il codice — il punto era «GET e POST dicono la
+  // stessa cosa», non «lo dicono in questo file».
+  const PAGINE = albero("src/lib/server/admin-pagine.ts");
+  const codicePagine = PAGINE.statements.map((s) => s.getText(PAGINE)).join("\n");
+  assert.ok(codicePagine.includes("sezioni: SEZIONI_PER_PAGINA[page] ?? []"));
+  assert.ok(codicePagine.includes("tema: paginaUsaTema(page)"));
+  assert.deepEqual(argomentiDi(PAGINE, "paginaUsaTema"), ["<page>"]);
+  // La ripulitura della risposta conosce la pagina: senza, il pannello vedrebbe
+  // confermate riscritture che il server ha scartato.
+  assert.ok(codicePagine.includes("sanitizePageContent(contenuto, page)"));
 });
 
-test("sulle pagine esiste una sola rotta: il perimetro non si e' allargato", () => {
+test("sulle pagine il perimetro e' quello dichiarato, e non uno di piu'", () => {
+  // ⚠️ Diceva «una sola rotta», ed elencava `bozza` e `versionId` fra i campi
+  // vietati: era il perimetro di prima della voce 44, che main aveva lasciato
+  // fuori «per voci separate». Adesso quelle voci sono arrivate, e la prova
+  // torna a fare il suo mestiere — elencare cio' che c'e', per accorgersi di
+  // cio' che spunta senza che nessuno l'abbia deciso.
   const rotte = [...codiceAdmin.matchAll(/"\/pages\/[^"]*"/g)].map((m) => m[0]);
-  assert.deepEqual([...new Set(rotte)], ['"/pages/:page"']);
-  const post = codiceAdmin.slice(codiceAdmin.indexOf(".post(", codiceAdmin.indexOf('.get("/pages/:page"')), );
-  assert.ok(post.slice(0, 300).includes("z.object({ content: z.unknown() })"));
-  for (const campo of ["bozza", "versionId", "svuota"]) {
-    assert.equal(post.slice(0, 300).includes(campo), false, `fuori perimetro: ${campo}`);
+  assert.deepEqual([...new Set(rotte)].sort(), [
+    '"/pages/:page"',
+    '"/pages/:page/lingua/:lingua"',
+    '"/pages/:page/ripristina"',
+  ]);
+  // Scrivere resta da superuser, su OGNI rotta di scrittura **delle pagine**:
+  // una sola sfuggita e' un'intera pagina pubblica che si cambia da un account
+  // qualsiasi. Si guarda il pezzo che comincia a ogni `.post("/pages…`, non
+  // tutti i `.post(` di `admin.ts`, che sono un'altra tredicina di rotte.
+  const scritture = [
+    ...codiceAdmin.matchAll(/\.post\(\s*"(\/pages\/[^"]*)"/g),
+  ];
+  assert.equal(scritture.length, 2, "le rotte di scrittura sulle pagine sono due");
+  for (const trovata of scritture) {
+    const corpo = codiceAdmin.slice(trovata.index ?? 0, (trovata.index ?? 0) + 900);
+    assert.ok(
+      corpo.includes("if (!(await allowSuper(c)))"),
+      `${trovata[1]} non pretende il superuser`,
+    );
   }
+  // Il ripristino nomina una versione e basta: non accetta un contenuto, cosi'
+  // non diventa una seconda via per pubblicare aggirando la ripulitura.
+  const ripristina = codiceAdmin.slice(codiceAdmin.indexOf('"/pages/:page/ripristina"'));
+  assert.ok(
+    ripristina.slice(0, 300).includes("z.object({ versionId: z.string().min(1).max(80) })"),
+  );
+  assert.equal(ripristina.slice(0, 300).includes("content"), false);
 });

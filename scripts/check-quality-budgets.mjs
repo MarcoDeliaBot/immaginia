@@ -75,6 +75,31 @@ const lines = (relativePath) =>
   const dirI18n = path.join(root, "src", "lib", "i18n");
   const pezzi = readdirSync(dirI18n).filter((f) => /^en-.+\.ts$/.test(f));
   const prodotto = sourceFiles.filter((f) => !f.includes(path.join("src", "lib", "i18n")));
+  // ── ⚠️ UN IDENTIFICATORE-DATO OMONIMO NON È UNA CHIAVE (17/8, voce 44) ─────
+  // Stessa famiglia del `palette.${…}` spiegato più sotto, ma con un nome
+  // scritto per esteso invece che costruito. `home-sezioni.ts` dichiara i pezzi
+  // modificabili della homepage e li chiama con l'attributo `data-od-slot` che
+  // portano nel markup: uno di quelli si chiama `hero.title`, che è anche — per
+  // pura omonimia — una chiave di `en-hero`, il pezzo dello strumento
+  // «copertina» dell'editor.
+  //
+  // Quel file non importa l'i18n, non chiama `t()` e non rende niente: non può
+  // produrre una chiave grezza sullo schermo. Pretendere che registri il
+  // dizionario dell'editor vorrebbe dire spedirlo alla homepage per una stringa
+  // che è un nome di attributo HTML.
+  //
+  // ⚠️ **L'eccezione è per NOME, non per regola.** Una regola («esenta chi non
+  // nomina mai il dizionario») sembrava più pulita: misurata, esentava altri sei
+  // file che oggi sono verdi perché il grafo li copre davvero, e li avrebbe
+  // tolti dalla sorveglianza il giorno in cui quella copertura si rompe. Una
+  // riga qui si legge; un cancello allargato non si vede.
+  const DATI_NON_CHIAVI = new Map([
+    [
+      "src/lib/home-sezioni.ts",
+      "«hero.title» è un data-od-slot della homepage, non una chiave i18n",
+    ],
+  ]);
+  const serveAncora = new Set();
   for (const file of pezzi) {
     const modulo = file.replace(/\.ts$/, "");
     const testo = readFileSync(path.join(dirI18n, file), "utf8");
@@ -229,8 +254,21 @@ const lines = (relativePath) =>
       }
       if (coperto.size === prima) break;
     }
+    // ⚠️ Un'eccezione che sopravvive alla sua ragione è debito silenzioso: se il
+    // file smette di nominare una chiave — o sparisce — la riga qui sopra resta
+    // a coprire un caso che non esiste più, e il giorno in cui quel file
+    // ricomincia a usare il dizionario davvero nessuno se ne accorge. Quindi
+    // ogni eccezione deve **servire ancora**, e lo si verifica nel pezzo che
+    // l'ha resa necessaria.
+    for (const nome of DATI_NON_CHIAVI.keys()) {
+      const assoluto = prodotto.find((f) => barre(path.relative(root, f)) === nome);
+      if (assoluto && usaUnaChiave(testi.get(assoluto))) serveAncora.add(nome);
+    }
     const usaSenzaRegistrare = prodotto.filter(
-      (f) => usaUnaChiave(testi.get(f)) && !coperto.has(f),
+      (f) =>
+        usaUnaChiave(testi.get(f)) &&
+        !coperto.has(f) &&
+        !DATI_NON_CHIAVI.has(barre(path.relative(root, f))),
     );
     check(
       `pezzi di dizionario: chi usa «${prefissi.join(", ")}» registra ${modulo}`,
@@ -252,6 +290,18 @@ const lines = (relativePath) =>
       return s.includes(`registraDizionarioExtra`) && s.includes(`i18n/${modulo}`);
     }).length;
     check(`pezzi di dizionario: ${modulo} è registrato da almeno una superficie`, registrano >= 1 ? 0 : 1, 0);
+  }
+  // Nessuna eccezione sopravvive alla sua ragione: se il file non nomina più
+  // nessuna chiave di nessun pezzo — o non esiste più — la riga in
+  // `DATI_NON_CHIAVI` va tolta, altrimenti resta a coprire un caso che non c'è
+  // e nessuno se ne accorge il giorno in cui torna a servire davvero.
+  for (const [nome, motivo] of DATI_NON_CHIAVI) {
+    check(
+      `pezzi di dizionario: l'eccezione di ${nome} serve ancora`,
+      serveAncora.has(nome) ? 0 : 1,
+      0,
+      serveAncora.has(nome) ? "" : ` (${motivo} — non più vero: togli la riga)`,
+    );
   }
 }
 

@@ -44,11 +44,11 @@ import { AdminHomeCampo, type ValoreAttuale } from "./admin-home-campo";
 import {
   migraRiscrittureVecchie,
   risolviOrdine,
+  type AssetHome,
   type RigaTitolo,
   type SezioneStorica,
   type SezioniHome,
 } from "@/lib/home-sezioni";
-import type { AssetHome } from "@/lib/server/home-asset";
 
 export interface LinguaHome {
   codice: string;

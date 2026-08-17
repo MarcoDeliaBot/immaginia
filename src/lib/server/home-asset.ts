@@ -22,16 +22,13 @@ import {
   CARTELLE_IMMAGINI_AMMESSE,
   IMMAGINI_AMMESSE_SINGOLE,
   immagineAmmessa,
+  type AssetHome,
 } from "@/lib/home-sezioni";
 
-export interface AssetHome {
-  /** Il percorso pubblico, es. `/templates/mega-sale.png`. */
-  file: string;
-  /** Come si chiama nel pannello. */
-  etichetta: string;
-  /** Quanto pesa, in kilobyte: si sceglie sapendo che cosa si carica addosso. */
-  kb: number;
-}
+// Il tipo vive nel modulo puro (`home-sezioni.ts`) perché lo legge anche il
+// pannello, che è `use client`: qui si ri-esporta per comodità di chi lavora
+// sul catalogo, ma la fonte è là.
+export type { AssetHome };
 
 const ESTENSIONI = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif", ".svg"]);
 

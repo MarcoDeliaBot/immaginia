@@ -46,8 +46,11 @@ import {
   type PageTheme,
   type SectionOverride,
 } from "@/lib/page-content";
-import type { SezioneStorica, SezioniHome } from "@/lib/home-sezioni";
-import type { AssetHome } from "@/lib/server/home-asset";
+import type {
+  AssetHome,
+  SezioneStorica,
+  SezioniHome,
+} from "@/lib/home-sezioni";
 
 const emptyBlock = (index: number): PageBlock => ({
   id: `blocco-${index + 1}`,
