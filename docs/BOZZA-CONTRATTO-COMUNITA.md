@@ -846,3 +846,227 @@ cautelare non è una sanzione, è temporanea e ha un termine massimo: la propost
 
 **19.4** Chi segnala in malafede, ripetutamente e per danneggiare qualcuno viola
 a sua volta l'art. 16.7, e la sua facoltà di segnalare può essere limitata.
+
+---
+
+<a id="parte-iv"></a>
+# Parte IV — Moderazione, ruoli e ricorso
+
+## Art. 20 — Segnalare un contenuto
+
+**20.1 Chiunque può segnalare** un Template, un commento o un profilo che ritiene
+contrario alla Parte III o alla legge, anche senza avere un account.
+
+**20.2** La segnalazione si fa dal comando presente su ogni contenuto pubblico e
+chiede: **quale** contenuto, **quale** problema (scegliendo fra categorie
+comprensibili, non codici), e una spiegazione libera. Se la segnalazione riguarda
+una violazione di diritti d'autore o di marchio, chiede anche chi è il titolare e
+su che cosa si fonda il diritto.
+
+**20.3 Ricevuta.** Chi segnala riceve **una conferma** con un numero di
+riferimento. Se ha lasciato un recapito, riceve anche **l'esito** della
+decisione, in forma sintetica e senza dati personali di terzi.
+
+**20.4 Tempi.** Immaginia si impegna a esaminare ogni segnalazione **senza
+ritardo ingiustificato**, dando precedenza a quelle che riguardano l'art. 19.
+
+> ⚠️ **DA DECIDERE (Marco)**: si scrive **un tempo in giorni** oppure si resta su
+> «senza ritardo ingiustificato»? La proposta di Work: **dichiarare un tempo
+> obiettivo diverso per gravità** — 24 ore per i casi dell'art. 19, 7 giorni per
+> gli altri — presentandolo come **obiettivo dichiarato e non come garanzia**,
+> perché un tempo scritto è una promessa che qualcuno conterà. Con tre
+> amministratori e nessun moderatore a tempo pieno, promettere 24 ore su tutto
+> sarebbe una promessa che si rompe da sola. Vedi decisione **M8**.
+
+**20.5 Segnalazione abusiva.** Vedi l'art. 19.4.
+
+## Art. 21 — Come si decide
+
+**21.1** Ogni segnalazione segue lo stesso percorso: **ricezione → smistamento
+(Revisore) → decisione (Moderatore) → comunicazione motivata (art. 25) →
+eventuale ricorso (art. 26)**.
+
+**21.2 Contraddittorio.** Prima di una decisione che rimuove un contenuto o
+limita un account, e salvo i casi dell'art. 19, l'autore **viene sentito**:
+riceve la contestazione e può rispondere entro un termine ragionevole.
+
+**21.3 Strumenti automatici.** Immaginia può usare strumenti automatici per
+individuare contenuti vietati. **Una decisione che rimuove un contenuto o limita
+un account non è mai presa dal solo strumento automatico**, tranne che nei casi
+dell'art. 19.1.1 e 19.1.4, dove il blocco immediato è automatico ed è **rivisto
+da una persona** appena possibile.
+
+**21.4** L'uso di strumenti automatici è **dichiarato**: l'Utente che riceve una
+misura sa se all'origine c'è stato un rilevamento automatico.
+
+## Art. 22 — Il Revisore
+
+**22.1 Che cosa fa.** Riceve le segnalazioni, verifica che siano comprensibili e
+pertinenti, raccoglie il contesto, chiede chiarimenti all'autore o a chi ha
+segnalato, e propone al Moderatore una decisione.
+
+**22.2 Che cosa può fare da solo.** **Nascondere in via cautelare** un Template
+quando il caso sembra rientrare nell'art. 19 e serve tempo per decidere. La
+misura cautelare è temporanea (art. 19.3), è comunicata all'autore come tale, e
+**non è una sanzione**: non entra nella storia disciplinare.
+
+**22.3 Che cosa non può fare.** Decidere in via definitiva, rimuovere
+definitivamente, limitare o sospendere un account, toccare Piani e quote.
+
+## Art. 23 — Il Moderatore
+
+**23.1 Che cosa fa.** **Decide.** Applica o esclude le misure dell'art. 18,
+rimuove i contenuti, dispone limitazioni e sospensioni, e scrive la motivazione
+dell'art. 25.
+
+**23.2 Che cosa non può fare.** Toccare Piani, quote, prezzi, fatture, rimborsi,
+crediti e ogni altra leva economica. È l'art. 24.
+
+**23.3 Chiusura definitiva dell'account** (misura 5 dell'art. 18): la bozza
+propone che **non basti un solo Moderatore**, e che serva la conferma di un
+secondo Moderatore o dell'Admin. La ragione: è l'unica misura irreversibile per
+la persona, e un doppio sguardo costa pochi minuti.
+
+## Art. 24 — Separazione dei poteri
+
+> Questo articolo è scritto come regola contrattuale e non come procedura
+> interna, perché è ciò che rende credibile tutta la Parte IV.
+
+**24.1 Chi modera non tocca i soldi.** Chi decide su un contenuto o su un account
+**non ha il potere** di modificare Piano, quote, prezzo, fattura, rimborso o
+credito di quella persona.
+
+**24.2 Chi tocca i soldi non modera.** Chi amministra Piani, quote e pagamenti
+**non decide** le misure disciplinari.
+
+**24.3 Cumulo dei ruoli.** Se per necessità organizzativa una stessa persona ha
+entrambi i ruoli — con tre amministratori è probabile — **non può esercitarli
+sullo stesso caso e sullo stesso Utente**: passa il fascicolo a un altro. Il
+registro dell'art. 27 deve rendere visibile il passaggio.
+
+**24.4 Conflitto di interessi.** **Nessuno decide su un caso che lo riguarda**:
+non su una segnalazione che ha fatto, non su un contenuto proprio, non su un
+Utente con cui ha un rapporto personale o economico. Chi si trova in questa
+posizione **si astiene** e lo scrive nel registro.
+
+**24.5 Il Superuser** ha tutti i poteri tecnici, ma **non è esente**: le regole
+24.1-24.4 si applicano anche a lui, e i suoi atti sono registrati come tutti gli
+altri.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: scrivere questi vincoli **nel contratto**
+> (invece che in una procedura interna) è una scelta di Work, e ha un rovescio:
+> diventano **impegni azionabili**, e un Utente potrebbe contestare una decisione
+> sostenendo che la separazione non è stata rispettata. Il vantaggio — un
+> impegno che si può mostrare, e che vale molto in caso di reclamo o di
+> controllo — sembra superiore. **Ma è una scelta da confermare.** Domanda **A11**.
+
+## Art. 25 — La motivazione scritta
+
+**25.1** Quando rimuove un contenuto, limita, sospende o chiude, Immaginia
+comunica all'Utente, **in italiano piano e nella lingua del suo account quando
+possibile**:
+
+1. **che cosa** è stato deciso e su **quale** contenuto o account;
+2. **quale regola** è stata violata, citando l'articolo **e spiegandolo a
+   parole**;
+3. **perché quel contenuto viola quella regola** — cioè il fatto concreto, non la
+   categoria: «l'immagine riproduce il marchio X senza autorizzazione», non
+   «violazione di proprietà intellettuale»;
+4. se all'origine c'è stata una **segnalazione** o un **rilevamento automatico**;
+5. **quanto dura** la misura, se è a tempo;
+6. **come fare ricorso**, entro quando, e che cosa succede dopo.
+
+**25.2 Un codice non è una motivazione.** «Violazione delle linee guida» o
+«contenuto rimosso per policy» **non soddisfano** questo articolo.
+
+**25.3** La motivazione può essere limitata solo se comunicarla è vietato dalla
+legge, pregiudica un'indagine, o rivelerebbe dati personali di terzi o metodi di
+sicurezza che diventerebbero aggirabili. In tal caso l'Utente riceve **almeno**
+la categoria della decisione e le vie di ricorso.
+
+## Art. 26 — Il ricorso
+
+**26.1 Diritto di ricorso.** Ogni Utente destinatario di una misura può
+presentare **reclamo interno** entro **60 giorni** dalla comunicazione. Può farlo
+anche chi ha segnalato, se la segnalazione è stata respinta.
+
+**26.2 Come.** Da un modulo raggiungibile dalla comunicazione stessa e da una
+pagina del sito. Non serve una forma particolare: bastano il numero del caso e le
+ragioni.
+
+**26.3 Chi decide il ricorso.** **Una persona diversa** da quella che ha preso la
+decisione, con un ruolo pari o superiore. Se la struttura non lo consente — e con
+tre amministratori può accadere — il caso è **riesaminato integralmente** e il
+registro annota che il riesame è stato fatto dalla stessa persona.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: questa eccezione è **onesta ma debole**.
+> Un riesame fatto da chi ha deciso non è un secondo grado. Serve sapere se una
+> struttura piccola può cavarsela così, e se esiste un correttivo praticabile —
+> per esempio un revisore esterno per i soli casi di chiusura dell'account.
+> Domanda **A12**.
+
+**26.4 Tempi ed esito.** Immaginia decide il reclamo **senza ritardo
+ingiustificato** e comunica un esito **motivato** con lo stesso standard dell'art.
+25. Se il reclamo è accolto, la misura è revocata e, quando possibile, il
+contenuto è ripristinato **nello stato in cui era**, insieme ai numeri collegati
+(riusi, apprezzamenti).
+
+**26.5 Errore di Immaginia.** Se una misura si rivela infondata, ciò che è stato
+tolto per effetto di quella misura viene restituito: la posizione nel catalogo, il
+periodo di abbonamento perso, la storia disciplinare ripulita.
+
+**26.6 Fuori da Immaginia.** Il ricorso interno **non toglie** all'Utente la
+facoltà di rivolgersi a un giudice o a un organismo di risoluzione delle
+controversie (art. 32).
+
+## Art. 27 — Il registro delle decisioni
+
+**27.1** Ogni atto di moderazione lascia una traccia che riporta: **chi** ha
+agito (persona e ruolo), **che cosa** ha fatto, **quando**, **su quale**
+contenuto o account, **perché** (regola e fatto), **su quale impulso**
+(segnalazione, rilevamento automatico, iniziativa interna, ordine di
+un'autorità), e **l'esito dell'eventuale ricorso**.
+
+**27.2** Il registro comprende anche le **astensioni** dell'art. 24.4 e gli
+**accessi ai Progetti privati** dell'art. 17.5.
+
+**27.3** Il registro **non è modificabile** dopo la scrittura: una correzione si
+aggiunge, non sostituisce.
+
+**27.4** Il registro non è pubblico. L'Utente può chiedere le voci che lo
+riguardano; le voci relative a terzi non gli sono comunicate.
+
+**27.5 Durata.** Le voci del registro si conservano secondo la matrice delle
+durate richiamata all'art. 29 (proposta del rapporto esistente: **24 mesi** dalla
+decisione definitiva per le evidenze di abuso e di ricorso, 24 mesi per il
+registro degli accessi amministrativi).
+
+## Art. 28 — Trasparenza
+
+**28.1** Immaginia pubblica **almeno una volta l'anno** un rapporto sintetico in
+numeri: segnalazioni ricevute per categoria, misure adottate per tipo, reclami
+ricevuti e accolti, richieste di autorità ricevute ed evase.
+
+**28.2** Il rapporto è **aggregato** e non contiene dati che permettano di
+riconoscere una persona.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE**: è un impegno che Work propone come **buona
+> pratica**, non come obbligo accertato. Se il DSA lo impone davvero a Immaginia,
+> il contenuto e la periodicità sono stabiliti dalla norma e questo articolo va
+> riscritto di conseguenza; se non lo impone, resta una promessa da mantenere
+> — e una promessa scritta che non si mantiene è peggio di una non fatta.
+> Fa parte della domanda **A7**.
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE — la domanda più importante della Parte IV.**
+> Tutta questa Parte è scritta **come se** gli obblighi degli articoli 16, 17 e
+> 20 del **DSA** (segnalazione, motivazione, reclamo interno) si applicassero a
+> Immaginia. **Questa bozza non afferma che si applichino.** Il regolamento
+> distingue per tipo di servizio e per dimensione, e prevede **esenzioni per le
+> microimprese e le piccole imprese** su alcuni obblighi — ma non su tutti, e
+> l'esenzione può decadere. Immaginia oggi è sotto ogni soglia rilevante.
+> **La domanda per l'avvocato è duplice** (**A7**): (a) quali obblighi si
+> applicano davvero, oggi, a Immaginia; (b) di quelli che **non** si applicano,
+> quali conviene assumersi lo stesso. La posizione di Work è che quasi tutti
+> convengano — costano poco e sono ciò che un utente si aspetta — con
+> l'eccezione dei tempi rigidi dell'art. 20.4 e del rapporto annuale dell'art.
+> 28, che sono promesse misurabili da mantenere con tre persone.
