@@ -1,6 +1,11 @@
 "use client";
 
 import Image from "next/image";
+// voce 32: le chiavi del Planner stanno in un file loro
+import { enPlanner } from "@/lib/i18n/en-planner";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+registraDizionarioExtra(enPlanner);
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import {
   BookOpenCheck,
