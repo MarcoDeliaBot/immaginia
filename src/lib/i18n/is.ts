@@ -2040,6 +2040,8 @@ export const is: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Ekki vistað: þessi breyting hefði fjarlægt mynd sem hlóðst ekki. Endurhlaðið síðuna svo myndin geti komið aftur.",
   "video.clipActions": "Aðgerðir bútsins",
   "images.videoTooBig": "Þetta myndband er {mb} MB: markið er {max} MB. Prófaðu léttara.",
+  "images.videoShrinking": "Þjappa myndbandi…",
+  "images.videoReduced": "Myndband minnkað í {mb} MB og sent inn",
   "images.uploadTooBig": "Þessi mynd er {mb} MB: mörkin eru {max} MB. Veldu léttari, eða minnkaðu hana fyrst.",
   "images.videoFailed": "Myndbandið komst ekki á blaðið.",
   "images.uploadFailed": "Ekki tókst að hlaða myndinni upp. Athugaðu tenginguna og reyndu aftur.",

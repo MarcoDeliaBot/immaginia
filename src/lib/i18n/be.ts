@@ -2040,6 +2040,8 @@ export const be: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Не захавана: гэтая змена прыбрала б выяву, якая не загрузілася. Перазагрузі старонку, каб выява магла вярнуцца.",
   "video.clipActions": "Дзеянні з кліпам",
   "images.videoTooBig": "Гэта відэа важыць {mb} MB: мяжа {max} MB. Абяры лягчэйшае.",
+  "images.videoShrinking": "Сціскаем відэа…",
+  "images.videoReduced": "Відэа сціснута да {mb} MB і загружана",
   "images.uploadTooBig": "Гэтае фота важыць {mb} MB: мяжа {max} MB. Абяры лягчэйшае або спачатку паменшы яго.",
   "images.videoFailed": "Відэа не трапіла на старонку.",
   "images.uploadFailed": "Не атрымалася загрузіць фота. Правер злучэнне і паспрабуй яшчэ раз.",

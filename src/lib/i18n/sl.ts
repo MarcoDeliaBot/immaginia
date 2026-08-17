@@ -2040,6 +2040,8 @@ export const sl: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Ni shranjeno: ta sprememba bi odstranila sliko, ki se ni naložila. Znova naloži stran, da se slika lahko vrne.",
   "video.clipActions": "Dejanja za posnetek",
   "images.videoTooBig": "Ta video tehta {mb} MB: meja je {max} MB. Poskusi lažjega.",
+  "images.videoShrinking": "Stiskanje videa…",
+  "images.videoReduced": "Video pomanjšan na {mb} MB in naložen",
   "images.uploadTooBig": "Ta fotografija tehta {mb} MB: meja je {max} MB. Izberi lažjo ali jo najprej pomanjšaj.",
   "images.videoFailed": "Video ni prišel na list.",
   "images.uploadFailed": "Fotografije ni bilo mogoče naložiti. Preveri povezavo in poskusi znova.",

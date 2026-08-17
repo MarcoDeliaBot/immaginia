@@ -2040,6 +2040,8 @@ export const mt: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Mhux maħżun: din il-bidla kienet tneħħi stampa li ma tellgħetx. Erġa' tella' l-paġna, biex l-istampa tkun tista' terġa' lura.",
   "video.clipActions": "Azzjonijiet tal-clip",
   "images.videoTooBig": "Dan il-vidjo jiżen {mb} MB: il-limitu huwa {max} MB. Ipprova wieħed iktar ħafif.",
+  "images.videoShrinking": "Il-vidjo qed jitqassar…",
+  "images.videoReduced": "Il-vidjo tnaqqas għal {mb} MB u tgħolla",
   "images.uploadTooBig": "Dan ir-ritratt jiżen {mb} MB: il-limitu hu {max} MB. Agħżel wieħed eħfef, jew naqqsu qabel.",
   "images.videoFailed": "Il-vidjo ma tpoġġax fuq il-folja.",
   "images.uploadFailed": "Ma rnexxilekx ittella' r-ritratt. Iċċekkja l-konnessjoni u erġa' pprova.",

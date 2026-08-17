@@ -2040,6 +2040,8 @@ export const et: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Pole salvestatud: see muudatus oleks eemaldanud pildi, mis ei laadinud. Lae leht uuesti, et pilt saaks tagasi tulla.",
   "video.clipActions": "Klipi toimingud",
   "images.videoTooBig": "See video kaalub {mb} MB: piir on {max} MB. Proovi kergemat.",
+  "images.videoShrinking": "Videot tihendatakse…",
+  "images.videoReduced": "Video tihendati {mb} MB-ni ja laeti üles",
   "images.uploadTooBig": "See foto kaalub {mb} MB: piir on {max} MB. Vali kergem või vähenda see enne.",
   "images.videoFailed": "Videot ei õnnestunud lehele panna.",
   "images.uploadFailed": "Fotot ei õnnestunud üles laadida. Kontrolli ühendust ja proovi uuesti.",

@@ -2040,6 +2040,8 @@ export const ro: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Nesalvat: modificarea asta ar fi scos o imagine care nu s-a încărcat. Reîncarcă pagina, ca imaginea să poată reveni.",
   "video.clipActions": "Acțiuni pentru clip",
   "images.videoTooBig": "Acest videoclip cântărește {mb} MB: limita este {max} MB. Încearcă unul mai ușor.",
+  "images.videoShrinking": "Se comprimă videoclipul…",
+  "images.videoReduced": "Videoclip redus la {mb} MB și încărcat",
   "images.uploadTooBig": "Fotografia asta are {mb} MB: limita e {max} MB. Alege una mai ușoară sau redu-o întâi.",
   "images.videoFailed": "Videoclipul nu a ajuns pe foaie.",
   "images.uploadFailed": "Fotografia nu a putut fi încărcată. Verifică conexiunea și încearcă din nou.",

@@ -2040,6 +2040,8 @@ export const da: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Ikke gemt: denne ændring ville have fjernet et billede, der ikke blev indlæst. Genindlæs siden, så billedet kan komme tilbage.",
   "video.clipActions": "Handlinger for klippet",
   "images.videoTooBig": "Denne video fylder {mb} MB: grænsen er {max} MB. Prøv en lettere.",
+  "images.videoShrinking": "Komprimerer videoen…",
+  "images.videoReduced": "Videoen er formindsket til {mb} MB og uploadet",
   "images.uploadTooBig": "Dette billede vejer {mb} MB: grænsen er {max} MB. Vælg et lettere, eller formindsk det først.",
   "images.videoFailed": "Videoen kom ikke ind på arket.",
   "images.uploadFailed": "Billedet kunne ikke uploades. Tjek forbindelsen, og prøv igen.",

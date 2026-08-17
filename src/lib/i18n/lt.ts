@@ -2040,6 +2040,8 @@ export const lt: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Neišsaugota: šis pakeitimas būtų pašalinęs paveikslėlį, kuris neįsikėlė. Perkrauk puslapį, kad paveikslėlis galėtų grįžti.",
   "video.clipActions": "Klipo veiksmai",
   "images.videoTooBig": "Šis vaizdo įrašas sveria {mb} MB: riba {max} MB. Pabandyk lengvesnį.",
+  "images.videoShrinking": "Glaudžiamas vaizdo įrašas…",
+  "images.videoReduced": "Vaizdo įrašas sumažintas iki {mb} MB ir įkeltas",
   "images.uploadTooBig": "Ši nuotrauka sveria {mb} MB: riba yra {max} MB. Pasirink lengvesnę arba pirma ją sumažink.",
   "images.videoFailed": "Vaizdo įrašas nepateko į lapą.",
   "images.uploadFailed": "Nuotraukos įkelti nepavyko. Patikrink ryšį ir bandyk dar kartą.",

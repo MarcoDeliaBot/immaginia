@@ -67,6 +67,7 @@ const NewDesignDialog = dynamic(
 );
 import dynamic from "next/dynamic";
 import { MAX_UPLOAD_MB, MAX_VIDEO_MB } from "@/lib/upload-limits";
+import { caricaVideo, preparaVideo } from "@/features/storage/carica";
 import { FeedbackDialog } from "@/components/feedback-dialog";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -437,27 +438,35 @@ export const Navbar = ({
       // Le due fasi della foto, con gli stessi confini: il caricamento può
       // dire «caricamento», l'inserimento può dire «inserimento», e un
       // guasto dell'uno non parla per l'altro.
-      const idAvviso = toast.loading(t("images.upload"));
-      const indirizzo = await (async (): Promise<string | null> => {
-        try {
-          const corpo = new FormData();
-          corpo.append("file", file);
-          const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
-          const esito = await risposta.json().catch(() => null);
-          if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
-          return String(esito.url);
-        } catch (errore) {
-          console.error("upload video", errore);
-          return null;
-        }
-      })();
-      if (!indirizzo) {
+      const idAvviso = toast.loading(
+        file.size > MAX_VIDEO_MB * 1024 * 1024 ? t("images.videoShrinking") : t("images.upload"),
+      );
+      // Sopra la soglia si RIDUCE nel browser (come le foto): stessa porta,
+      // stessa attesa, e solo il file leggero attraversa la rete.
+      const pronto = await preparaVideo(file);
+      if ("errore" in pronto) {
+        toast.dismiss(idAvviso);
+        toast.error(
+          t("images.videoTooBig", { mb: String(pronto.mb), max: String(pronto.max) }),
+        );
+        return;
+      }
+      const esito = await caricaVideo(pronto.file);
+      const urlVideo = esito.url;
+      if (esito.errore || !urlVideo) {
         toast.dismiss(idAvviso);
         toast.error(t("images.uploadFailed"));
         return;
       }
+      if (pronto.ridotto) {
+        toast.success(
+          t("images.videoReduced", {
+            mb: String(Math.max(1, Math.round(pronto.file.size / 1024 / 1024))),
+          }),
+        );
+      }
       await annunciaDopoInserimento({
-        inserisci: () => editor?.addVideo(indirizzo),
+        inserisci: () => editor?.addVideo(urlVideo),
         riuscito: () => toast.dismiss(idAvviso),
         fallito: () => {
           toast.dismiss(idAvviso);

@@ -2040,6 +2040,8 @@ export const eu: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Ez da gorde: aldaketa honek kargatu ez den irudi bat kenduko zuen. Kargatu orria berriro, irudia itzul dadin.",
   "video.clipActions": "Klipeko ekintzak",
   "images.videoTooBig": "Bideo honek {mb} MB pisatzen ditu: muga {max} MB da. Saiatu arinago batekin.",
+  "images.videoShrinking": "Bideoa konprimatzen…",
+  "images.videoReduced": "Bideoa {mb} MB-ra txikituta eta kargatuta",
   "images.uploadTooBig": "Argazki honek {mb} MB ditu: muga {max} MB da. Aukeratu arinago bat edo txikitu lehenago.",
   "images.videoFailed": "Bideoa ez da orrian jarri.",
   "images.uploadFailed": "Ezin izan da argazkia igo. Egiaztatu konexioa eta saiatu berriro.",

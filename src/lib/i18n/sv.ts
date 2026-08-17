@@ -2040,6 +2040,8 @@ export const sv: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Inte sparat: den här ändringen hade tagit bort en bild som inte laddades. Ladda om sidan så att bilden kan komma tillbaka.",
   "video.clipActions": "Åtgärder för klippet",
   "images.videoTooBig": "Den här videon är {mb} MB: gränsen är {max} MB. Prova en lättare.",
+  "images.videoShrinking": "Komprimerar videon…",
+  "images.videoReduced": "Videon minskad till {mb} MB och uppladdad",
   "images.uploadTooBig": "Den här bilden väger {mb} MB: gränsen är {max} MB. Välj en lättare, eller minska den först.",
   "images.videoFailed": "Videon hamnade inte på bladet.",
   "images.uploadFailed": "Bilden kunde inte laddas upp. Kontrollera uppkopplingen och försök igen.",

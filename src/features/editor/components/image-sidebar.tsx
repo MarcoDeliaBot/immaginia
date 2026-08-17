@@ -21,7 +21,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "sonner";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
-import { caricaImmagine, caricaVideo } from "@/features/storage/carica";
+import { caricaImmagine, caricaVideo, preparaVideo } from "@/features/storage/carica";
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 import { MAX_UPLOAD_MB, MAX_VIDEO_MB } from "@/lib/upload-limits";
 
@@ -187,20 +187,35 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
             // foto, ma il numero e' un altro: fermare un filmato normale con
             // il tetto delle foto avrebbe voluto dire «il video non si puo'».
             if (file.type.startsWith("video/")) {
-              if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
-                toast.error(
-                  t("images.videoTooBig", {
-                    mb: String(Math.round(file.size / 1024 / 1024)),
-                    max: String(MAX_VIDEO_MB),
-                  }),
-                );
-                return;
-              }
               setCaricando(true);
               try {
-                const esito = await caricaVideo(file);
+                // Sopra la soglia non si rifiuta: si RIDUCE nel browser, e
+                // solo il file leggero attraversa la rete (come le foto).
+                const idRiduzione =
+                  file.size > MAX_VIDEO_MB * 1024 * 1024
+                    ? toast.loading(t("images.videoShrinking"))
+                    : null;
+                const pronto = await preparaVideo(file);
+                if (idRiduzione) toast.dismiss(idRiduzione);
+                if ("errore" in pronto) {
+                  toast.error(
+                    t("images.videoTooBig", {
+                      mb: String(pronto.mb),
+                      max: String(pronto.max),
+                    }),
+                  );
+                  return;
+                }
+                const esito = await caricaVideo(pronto.file);
                 const urlVideo = esito.url;
                 if (esito.errore || !urlVideo) throw new Error(esito.errore ?? "ko");
+                if (pronto.ridotto) {
+                  toast.success(
+                    t("images.videoReduced", {
+                      mb: String(Math.max(1, Math.round(pronto.file.size / 1024 / 1024))),
+                    }),
+                  );
+                }
                 await annunciaDopoInserimento({
                   inserisci: () => editor?.addVideo(urlVideo),
                   riuscito: () => {},

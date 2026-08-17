@@ -2040,6 +2040,8 @@ export const ga: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Gan sábháil: bhainfeadh an t-athrú seo íomhá nár lódáil. Athlódáil an leathanach le go dtiocfadh an íomhá ar ais.",
   "video.clipActions": "Gníomhartha an ghearrthóige",
   "images.videoTooBig": "Meáchan {mb} MB atá sa bhfíseán seo: is é {max} MB an teorainn. Bain triail as ceann níos éadroime.",
+  "images.videoShrinking": "An físeán á laghdú…",
+  "images.videoReduced": "Laghdadh an físeán go {mb} MB agus uaslódáladh é",
   "images.uploadTooBig": "Tá {mb} MB sa ghrianghraf seo: is é {max} MB an teorainn. Roghnaigh ceann níos éadroime, nó laghdaigh ar dtús é.",
   "images.videoFailed": "Níor cuireadh an físeán ar an leathanach.",
   "images.uploadFailed": "Níorbh fhéidir an grianghraf a uaslódáil. Seiceáil an nasc agus bain triail eile as.",

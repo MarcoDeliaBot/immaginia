@@ -2037,6 +2037,8 @@ export const sq: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Nuk u ruajt: ky ndryshim do të kishte hequr një imazh që nuk u ngarkua. Ringarko faqen, që imazhi të mund të kthehet.",
   "video.clipActions": "Veprime për klipin",
   "images.videoTooBig": "Kjo video peshon {mb} MB: kufiri është {max} MB. Provo një më të lehtë.",
+  "images.videoShrinking": "Po ngjeshet videoja…",
+  "images.videoReduced": "Videoja u zvogëlua në {mb} MB dhe u ngarkua",
   "images.uploadTooBig": "Kjo foto peshon {mb} MB: kufiri është {max} MB. Zgjidh një më të lehtë, ose zvogëloje më parë.",
   "images.videoFailed": "Videoja nuk u vendos në faqe.",
   "images.uploadFailed": "Fotoja nuk u ngarkua dot. Kontrollo lidhjen dhe provo sërish.",

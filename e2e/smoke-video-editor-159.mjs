@@ -298,6 +298,46 @@ try {
     { timeout: 20000 },
   );
   check(true, "e anche dal menu «Importa» un video entra sulla tela: due porte, una intenzione");
+
+  // ── 9 · IL RIDUTTORE: sopra la soglia si ricomprime NEL BROWSER (18/8) ────
+  // La soglia si abbassa a 100 kB SOLO in prova (l'appoggio e2e di
+  // sogliaVideoMb): cosi' il filmato da 1,1 MB la sfora, la riduzione scatta
+  // sul serio, e si misura la cosa che conta — i BYTE che attraversano la
+  // rete verso /api/upload devono essere meno del file originale.
+  await page.evaluate(() => {
+    try {
+      localStorage.setItem("immaginia.e2e.riduciVideoSoglia", "0.8");
+    } catch {}
+  });
+  let byteSpediti = 0;
+  await page.route("**/api/upload", (route) => {
+    byteSpediti = route.request().postDataBuffer()?.length ?? 0;
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ url: INDIRIZZO_CLIP, key: "e2e/ridotto" }),
+    });
+  });
+  await page.click('[data-testid="navbar-import"]');
+  await page.waitForSelector('[data-testid="navbar-import-video"]', { timeout: 10000 });
+  const [terzoFile] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    page.click('[data-testid="navbar-import-video"]'),
+  ]);
+  await terzoFile.setFiles({ name: "grossissimo.mp4", mimeType: "video/mp4", buffer: CLIP });
+  await page.waitForFunction(
+    () =>
+      (window.__ed?.canvas?.getObjects() ?? []).filter((o) => o.type === "video").length >= 3,
+    undefined,
+    { timeout: 120_000 },
+  );
+  console.log(
+    `  🔍 riduttore: originale ${CLIP.length} byte → spediti ${byteSpediti} byte`,
+  );
+  check(
+    byteSpediti > 0 && byteSpediti < CLIP.length,
+    `il filmato sfora e viene RIDOTTO nel browser prima di salire (${Math.round(byteSpediti / 1024)} kB spediti contro ${Math.round(CLIP.length / 1024)} kB)`,
+  );
 } catch (errore) {
   console.error("💥", errore);
   ko.push(String(errore));

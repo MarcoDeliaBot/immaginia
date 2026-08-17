@@ -2040,6 +2040,8 @@ export const uk: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Не збережено: ця зміна прибрала б зображення, яке не завантажилося. Перезавантаж сторінку, щоб зображення могло повернутися.",
   "video.clipActions": "Дії з кліпом",
   "images.videoTooBig": "Це відео важить {mb} МБ: межа — {max} МБ. Спробуйте легше.",
+  "images.videoShrinking": "Стискаємо відео…",
+  "images.videoReduced": "Відео стиснуто до {mb} МБ і завантажено",
   "images.uploadTooBig": "Це фото важить {mb} MB: межа {max} MB. Обери легше або спершу зменш його.",
   "images.videoFailed": "Відео не потрапило на аркуш.",
   "images.uploadFailed": "Не вдалося завантажити фото. Перевір з'єднання і спробуй ще раз.",

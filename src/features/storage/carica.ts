@@ -18,6 +18,7 @@
 // -----------------------------------------------------------------------------
 import { comprimiImmagine } from "./comprimi";
 import { pesoLeggibile, risparmio } from "./quota";
+import { sogliaVideoMb } from "@/lib/upload-limits";
 
 export const CHIAVE_COMPRESSIONE = "immaginia.comprimi";
 
@@ -110,6 +111,95 @@ export const caricaImmagine = async (
     // caricamento diventa rumore, e il rumore si smette di leggere.
     nota: esito.compressa && meno >= 20 ? `Immagine alleggerita del ${meno}%` : null,
     errore: null,
+  };
+};
+
+// ── RIDURRE IL VIDEO PRIMA CHE ATTRAVERSI LA RETE (18/8, richiesta di Marco)
+// ─────────────────────────────────────────────────────────────────────────────
+// La foto lo fa gia' dal 31/7 («una da 12 MB diventa ~800 kB, e il file grande
+// non attraversa mai la rete»): il video merita lo stesso rispetto, perche' un
+// filmato di telefono normale parte da 100-300 MB e il tetto e' 64. Si
+// ricomprime nel browser con lo STESSO motore che l'app gia' porta per
+// l'export (ffmpeg.wasm, self-hosted in public/ffmpeg): scala fino a 1280 di
+// larghezza, x264 veloce, audio leggero. Se anche ridotto sfora, l'errore
+// resta quello onesto coi numeri veri — non si spedisce un file che il server
+// rifiuterebbe comunque.
+/** I parametri della ricompressione, puri e provabili senza il wasm. */
+export const argomentiRiduzione = (ingresso: string): string[] => [
+  "-i",
+  ingresso,
+  // min(1280, iw): i filmati piccoli non vengono ingranditi; la virgola
+  // dentro min() va protetta perche' separa gli argomenti del filtro.
+  "-vf",
+  "scale=min(1280\\,iw):-2",
+  "-c:v",
+  "libx264",
+  "-preset",
+  "ultrafast",
+  "-crf",
+  "28",
+  "-c:a",
+  "aac",
+  "-b:a",
+  "96k",
+  "-movflags",
+  "+faststart",
+  "out.mp4",
+];
+
+const riduciVideo = async (
+  file: File,
+  avanzamento?: (frazione: number) => void,
+): Promise<File | null> => {
+  try {
+    const { FFmpeg } = await import("@ffmpeg/ffmpeg");
+    const ff = new FFmpeg();
+    if (avanzamento) {
+      ff.on("progress", ({ progress }: { progress: number }) => {
+        avanzamento(Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0)));
+      });
+    }
+    await ff.load({
+      classWorkerURL: `${window.location.origin}/ffmpeg/worker.js`,
+      coreURL: `${window.location.origin}/ffmpeg/ffmpeg-core.js`,
+      wasmURL: `${window.location.origin}/ffmpeg/ffmpeg-core.wasm`,
+    });
+    const { fetchFile } = await import("@ffmpeg/util");
+    const estensione = file.name.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase() ?? "mp4";
+    await ff.writeFile(`in.${estensione}`, await fetchFile(file));
+    await ff.exec(argomentiRiduzione(`in.${estensione}`));
+    const dati = await ff.readFile("out.mp4");
+    if (!(dati instanceof Uint8Array) || dati.length === 0) return null;
+    return new File([dati], file.name.replace(/\.[a-z0-9]+$/i, "") + "-ridotto.mp4", {
+      type: "video/mp4",
+    });
+  } catch (errore) {
+    // Il motore che non parte non deve diventare un file perso: si torna
+    // null e chi chiama dice la verita' col messaggio del limite.
+    console.error("riduzione video", errore);
+    return null;
+  }
+};
+
+/**
+ * Il video pronto da spedire: piccolo resta com'e', grande viene ridotto.
+ * L'esito dice anche SE e' stato ridotto, per poterlo dire a chi caricava.
+ */
+export const preparaVideo = async (
+  file: File,
+  avanzamento?: (frazione: number) => void,
+): Promise<
+  | { file: File; ridotto: boolean }
+  | { errore: "troppo-grande"; mb: number; max: number }
+> => {
+  const soglia = sogliaVideoMb() * 1024 * 1024;
+  if (file.size <= soglia) return { file, ridotto: false };
+  const ridotto = await riduciVideo(file, avanzamento);
+  if (ridotto && ridotto.size <= soglia) return { file: ridotto, ridotto: true };
+  return {
+    errore: "troppo-grande",
+    mb: Math.round(file.size / 1024 / 1024),
+    max: sogliaVideoMb(),
   };
 };
 

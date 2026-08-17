@@ -2040,6 +2040,8 @@ export const hu: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Nincs elmentve: ez a módosítás eltávolított volna egy képet, ami nem töltődött be. Töltsd újra az oldalt, hogy a kép visszatérhessen.",
   "video.clipActions": "Klipműveletek",
   "images.videoTooBig": "Ez a videó {mb} MB: a határ {max} MB. Próbálj egy könnyebbit.",
+  "images.videoShrinking": "A videó tömörítése…",
+  "images.videoReduced": "A videó {mb} MB-ra zsugorítva és feltöltve",
   "images.uploadTooBig": "Ez a fénykép {mb} MB: a határ {max} MB. Válassz könnyebbet, vagy kicsinyítsd le előbb.",
   "images.videoFailed": "A videó nem került a lapra.",
   "images.uploadFailed": "A fényképet nem sikerült feltölteni. Ellenőrizd a kapcsolatot, és próbáld újra.",

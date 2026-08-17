@@ -2040,6 +2040,8 @@ export const fi: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Ei tallennettu: tämä muutos olisi poistanut kuvan, joka ei latautunut. Lataa sivu uudelleen, jotta kuva voi palata.",
   "video.clipActions": "Leikkeen toiminnot",
   "images.videoTooBig": "Tämä video painaa {mb} MB: raja on {max} MB. Kokeile kevyempää.",
+  "images.videoShrinking": "Pakataan videota…",
+  "images.videoReduced": "Video pakattu {mb} MB:ksi ja ladattu",
   "images.uploadTooBig": "Tämä kuva painaa {mb} MB: raja on {max} MB. Valitse kevyempi tai pienennä se ensin.",
   "images.videoFailed": "Videota ei saatu arkille.",
   "images.uploadFailed": "Kuvaa ei voitu ladata. Tarkista yhteys ja yritä uudelleen.",

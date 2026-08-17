@@ -287,6 +287,8 @@ export const ja: Record<TranslationKey, string> = {
   "quality.check.colors": "バランスの取れた色",
   "quality.scoreLabel": "プロジェクトの品質",
   "images.videoTooBig": "この動画は {mb} MBです。上限は {max} MBです。もっと軽いものを試してください。",
+  "images.videoShrinking": "動画を圧縮しています…",
+  "images.videoReduced": "動画を{mb} MBに圧縮してアップロードしました",
   "images.uploadTooBig": "この写真は {mb} MB です。上限は {max} MB です。もっと軽いものを選ぶか、先に縮小してください。",
   "images.videoFailed": "動画をシートに配置できませんでした。",
   "images.uploadFailed": "写真をアップロードできませんでした。接続を確認して、もう一度お試しください。",

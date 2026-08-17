@@ -287,6 +287,8 @@ export const zh: Record<TranslationKey, string> = {
   "quality.check.colors": "色彩均衡",
   "quality.scoreLabel": "项目质量",
   "images.videoTooBig": "这个视频有 {mb} MB：上限是 {max} MB。请换一个更小的。",
+  "images.videoShrinking": "正在压缩视频…",
+  "images.videoReduced": "视频已压缩至{mb} MB并上传",
   "images.uploadTooBig": "这张照片有 {mb} MB，上限是 {max} MB。换一张更小的，或者先把它压缩一下。",
   "images.videoFailed": "视频未能放到画布上。",
   "images.uploadFailed": "照片上传失败。请检查网络连接后重试。",

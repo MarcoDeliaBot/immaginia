@@ -2040,6 +2040,8 @@ export const pl: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Nie zapisano: ta zmiana usunęłaby obraz, który się nie wczytał. Odśwież stronę, żeby obraz mógł wrócić.",
   "video.clipActions": "Działania na klipie",
   "images.videoTooBig": "Ten film ma {mb} MB: limit to {max} MB. Spróbuj lżejszego.",
+  "images.videoShrinking": "Kompresowanie wideo…",
+  "images.videoReduced": "Wideo zmniejszone do {mb} MB i przesłane",
   "images.uploadTooBig": "To zdjęcie waży {mb} MB: granica to {max} MB. Wybierz lżejsze albo najpierw je zmniejsz.",
   "images.videoFailed": "Film nie trafił na kartę.",
   "images.uploadFailed": "Nie udało się wgrać zdjęcia. Sprawdź połączenie i spróbuj ponownie.",

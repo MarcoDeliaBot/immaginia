@@ -2040,6 +2040,8 @@ export const sk: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Neuložené: táto zmena by odstránila obrázok, ktorý sa nenačítal. Načítaj stránku znova, aby sa obrázok mohol vrátiť.",
   "video.clipActions": "Akcie klipu",
   "images.videoTooBig": "Toto video má {mb} MB: limit je {max} MB. Skús ľahšie.",
+  "images.videoShrinking": "Komprimuje sa video…",
+  "images.videoReduced": "Video zmenšené na {mb} MB a nahrané",
   "images.uploadTooBig": "Táto fotka má {mb} MB: limit je {max} MB. Vyber ľahšiu alebo ju najprv zmenši.",
   "images.videoFailed": "Video sa nepodarilo umiestniť na list.",
   "images.uploadFailed": "Fotku sa nepodarilo nahrať. Skontroluj pripojenie a skús to znova.",

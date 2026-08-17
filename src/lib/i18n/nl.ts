@@ -2040,6 +2040,8 @@ export const nl: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Niet opgeslagen: deze wijziging zou een niet-geladen afbeelding verwijderen. Herlaad de pagina.",
   "video.clipActions": "Clipacties",
   "images.videoTooBig": "Deze video is {mb} MB: de limiet is {max} MB. Probeer een lichtere.",
+  "images.videoShrinking": "Video wordt verkleind…",
+  "images.videoReduced": "Video verkleind naar {mb} MB en geüpload",
   "images.uploadTooBig": "Deze foto is {mb} MB — de limiet is {max} MB. Kies een kleinere of verklein hem eerst.",
   "images.videoFailed": "De video is niet op het blad gezet.",
   "images.uploadFailed": "De foto kon niet worden geüpload. Controleer je verbinding en probeer opnieuw.",

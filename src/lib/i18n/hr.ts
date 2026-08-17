@@ -2040,6 +2040,8 @@ export const hr: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Nije spremljeno: ova bi promjena uklonila sliku koja se nije učitala. Ponovno učitaj stranicu da se slika može vratiti.",
   "video.clipActions": "Radnje za isječak",
   "images.videoTooBig": "Ovaj video teži {mb} MB: granica je {max} MB. Probaj lakši.",
+  "images.videoShrinking": "Sažimanje videa…",
+  "images.videoReduced": "Video smanjen na {mb} MB i poslan",
   "images.uploadTooBig": "Ova fotografija teži {mb} MB: granica je {max} MB. Odaberi lakšu ili je prvo smanji.",
   "images.videoFailed": "Video nije stavljen na list.",
   "images.uploadFailed": "Fotografiju nije bilo moguće učitati. Provjeri vezu i pokušaj ponovno.",

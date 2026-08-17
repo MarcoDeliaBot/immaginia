@@ -2040,6 +2040,8 @@ export const it: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Non salvato: questa modifica avrebbe tolto un'immagine che non si è caricata. Ricarica la pagina, così l'immagine può tornare.",
   "video.clipActions": "Azioni della clip",
   "images.videoTooBig": "Questo video pesa {mb} MB: il limite è {max} MB. Prova con uno più leggero.",
+  "images.videoShrinking": "Riduzione del video in corso…",
+  "images.videoReduced": "Video ridotto a {mb} MB e caricato",
   "images.uploadTooBig": "Questa foto pesa {mb} MB: il limite è {max} MB. Scegline una più leggera, o riducila prima.",
   "images.videoFailed": "Il video non è stato inserito nel foglio.",
   "images.uploadFailed": "Non è stato possibile caricare la foto. Controlla la connessione e riprova.",

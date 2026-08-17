@@ -2040,6 +2040,8 @@ export const no: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Ikke lagret: denne endringen ville ha fjernet et bilde som ikke ble lastet. Last inn siden på nytt, så bildet kan komme tilbake.",
   "video.clipActions": "Handlinger for klippet",
   "images.videoTooBig": "Denne videoen er {mb} MB: grensen er {max} MB. Prøv en lettere.",
+  "images.videoShrinking": "Komprimerer videoen…",
+  "images.videoReduced": "Video redusert til {mb} MB og lastet opp",
   "images.uploadTooBig": "Dette bildet veier {mb} MB: grensen er {max} MB. Velg et lettere, eller forminsk det først.",
   "images.videoFailed": "Videoen kom ikke på arket.",
   "images.uploadFailed": "Bildet kunne ikke lastes opp. Sjekk forbindelsen og prøv igjen.",

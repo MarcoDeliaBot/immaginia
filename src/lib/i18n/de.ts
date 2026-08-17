@@ -2040,6 +2040,8 @@ export const de: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Nicht gespeichert: diese Änderung hätte ein nicht geladenes Bild entfernt. Lade die Seite neu.",
   "video.clipActions": "Clip-Aktionen",
   "images.videoTooBig": "Dieses Video ist {mb} MB groß — das Limit ist {max} MB. Versuche ein leichteres.",
+  "images.videoShrinking": "Video wird verkleinert…",
+  "images.videoReduced": "Video auf {mb} MB verkleinert und hochgeladen",
   "images.uploadTooBig": "Dieses Foto ist {mb} MB groß — das Limit liegt bei {max} MB. Bitte ein kleineres wählen oder vorher verkleinern.",
   "images.videoFailed": "Das Video wurde nicht auf das Blatt gesetzt.",
   "images.uploadFailed": "Das Foto konnte nicht hochgeladen werden. Verbindung prüfen und erneut versuchen.",

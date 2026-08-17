@@ -2040,6 +2040,8 @@ export const ca: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "No desat: aquest canvi hauria tret una imatge que no s'ha carregat. Torna a carregar la pàgina perquè la imatge pugui tornar.",
   "video.clipActions": "Accions del clip",
   "images.videoTooBig": "Aquest vídeo pesa {mb} MB: el límit és {max} MB. Prova amb un de més lleuger.",
+  "images.videoShrinking": "S'està comprimint el vídeo…",
+  "images.videoReduced": "Vídeo reduït a {mb} MB i penjat",
   "images.uploadTooBig": "Aquesta foto pesa {mb} MB: el límit és {max} MB. Tria'n una de més lleugera o redueix-la abans.",
   "images.videoFailed": "El vídeo no s'ha posat al full.",
   "images.uploadFailed": "No s'ha pogut pujar la foto. Comprova la connexió i torna-ho a provar.",

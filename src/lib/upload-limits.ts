@@ -43,3 +43,20 @@ export const FORMATI_VIDEO: Record<string, string> = {
 
 /** Il tipo MIME e' un video che possiamo accettare? */
 export const eUnVideoAmmesso = (tipo: string): boolean => tipo in FORMATI_VIDEO;
+
+/**
+ * La soglia oltre la quale un video va ridotto prima di salire, in MB.
+ * Nelle prove in browser si puo' abbassarla (localStorage) per far scattare
+ * la riduzione anche su un filmato piccolo: senza questo appoggio, provare
+ * la riduzione vorrebbe creare un file da piu' di 64 MB, e la prova stessa
+ * costerebbe piu' della funzione.
+ */
+export const sogliaVideoMb = (): number => {
+  if (process.env.NEXT_PUBLIC_E2E === "true") {
+    try {
+      const forzata = Number(localStorage.getItem("immaginia.e2e.riduciVideoSoglia"));
+      if (Number.isFinite(forzata) && forzata > 0) return forzata;
+    } catch {}
+  }
+  return MAX_VIDEO_MB;
+};

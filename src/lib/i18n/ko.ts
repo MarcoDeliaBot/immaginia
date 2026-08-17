@@ -287,6 +287,8 @@ export const ko: Record<TranslationKey, string> = {
   "quality.check.colors": "균형 잡힌 색상",
   "quality.scoreLabel": "프로젝트 품질",
   "images.videoTooBig": "이 동영상은 {mb} MB이고 최대 한도는 {max} MB입니다. 더 가벼운 것을 시도해 보세요.",
+  "images.videoShrinking": "동영상 압축 중…",
+  "images.videoReduced": "동영상을 {mb} MB로 줄여 업로드했습니다",
   "images.uploadTooBig": "이 사진은 {mb} MB인데 한도는 {max} MB예요. 더 가벼운 사진을 고르거나 먼저 줄여 주세요.",
   "images.videoFailed": "동영상을 시트에 놓지 못했습니다.",
   "images.uploadFailed": "사진을 올리지 못했어요. 연결을 확인하고 다시 시도해 주세요.",

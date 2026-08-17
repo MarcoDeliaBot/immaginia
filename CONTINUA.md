@@ -167,6 +167,18 @@ la voce «Video» al menu Importa (stesso tetto di 64 MB, stesso spazio,
 stesso inserimento), prova a fuoco estesa a 12/12 col trucco del
 filechooser — l'input nasce al volo e non sta nel DOM.
 
+**Il riduttore.** Stessa mattina, seconda domanda di Marco: «puoi aggiungere
+un riduttore di grandezza del file mp4?». La foto lo faceva dal 31/7, il
+video no: sopra i 64 MB si rifiutava e basta. Ora si ricomprime NEL BROWSER
+con lo stesso ffmpeg.wasm self-hosted che l'export gia' porta (scala fino a
+1280, x264 ultrafast, CRF 28, audio a 96k): il file grande non attraversa
+mai la rete, e se anche ridotto sfora resta l'errore onesto coi numeri
+veri. Prova a fuoco estesa a 13/13 con la misura che conta: la soglia si
+abbassa solo in prova (l'appoggio e2e di `sogliaVideoMb`) e si contano i
+BYTE verso `/api/upload` — 1.102 kB di filmato diventano 511 kB spediti.
+Sul tetto per piano (oggi 64 MB uguale per tutti): e' una decisione di
+Marco, segnata nella voce.
+
 ## 17 agosto 2026 (terzo blocco) — ZCode: la pubblicazione riparata, e il video arriva sulla tela (159)
 
 **Due cose in un blocco solo, perché la seconda nasce dalla prima.**

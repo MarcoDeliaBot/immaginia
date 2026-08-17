@@ -287,6 +287,8 @@ export const ar: Record<TranslationKey, string> = {
   "quality.check.colors": "ألوان متوازنة",
   "quality.scoreLabel": "جودة المشروع",
   "images.videoTooBig": "حجم هذا الفيديو {mb} ميغابايت — والحدّ الأقصى {max} ميغابايت. جرّب فيديو أخف.",
+  "images.videoShrinking": "جارٍ تصغير الفيديو…",
+  "images.videoReduced": "تم تصغير الفيديو إلى {mb} ميغابايت ورفعه",
   "images.uploadTooBig": "حجم هذه الصورة {mb} ميغابايت — والحدّ الأقصى {max} ميغابايت. جرّب صورة أصغر، أو صغّرها أولًا.",
   "images.videoFailed": "لم يتم إدراج الفيديو في الصفحة.",
   "images.uploadFailed": "تعذّر رفع الصورة. تحقّق من اتصالك وأعد المحاولة.",

@@ -2040,6 +2040,8 @@ export const bg: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Не е запазено: тази промяна щеше да махне изображение, което не се зареди. Презареди страницата, за да може изображението да се върне.",
   "video.clipActions": "Действия за клипа",
   "images.videoTooBig": "Това видео тежи {mb} MB: границата е {max} MB. Избери по-леко.",
+  "images.videoShrinking": "Смаливаме видеото…",
+  "images.videoReduced": "Видеото е смалено на {mb} MB и качено",
   "images.uploadTooBig": "Тази снимка тежи {mb} MB: границата е {max} MB. Избери по-лека или първо я смали.",
   "images.videoFailed": "Видеото не влезе в листа.",
   "images.uploadFailed": "Снимката не можа да се качи. Провери връзката и опитай пак.",

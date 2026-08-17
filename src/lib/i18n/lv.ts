@@ -2040,6 +2040,8 @@ export const lv: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Nav saglabāts: šī izmaiņa būtu noņēmusi attēlu, kas neielādējās. Pārlādē lapu, lai attēls varētu atgriezties.",
   "video.clipActions": "Klipa darbības",
   "images.videoTooBig": "Šis video izmērs ir {mb} MB: robeža ir {max} MB. Pamēģini vieglāku.",
+  "images.videoShrinking": "Saspiež video…",
+  "images.videoReduced": "Video samazināts līdz {mb} MB un augšupielādēts",
   "images.uploadTooBig": "Šis fotoattēls sver {mb} MB: robeža ir {max} MB. Izvēlies vieglāku vai vispirms to samazini.",
   "images.videoFailed": "Video netika uzlikts uz lapas.",
   "images.uploadFailed": "Fotoattēlu neizdevās augšupielādēt. Pārbaudi savienojumu un mēģini vēlreiz.",

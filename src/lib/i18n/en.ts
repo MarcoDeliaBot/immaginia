@@ -325,6 +325,8 @@ export const en = {
   "quality.check.colors": "Balanced colours",
   "quality.scoreLabel": "Project quality",
   "images.videoTooBig": "This video is {mb} MB — the limit is {max} MB. Try a lighter one.",
+  "images.videoShrinking": "Shrinking the video so it fits…",
+  "images.videoReduced": "Video reduced to {mb} MB and uploaded",
   "images.uploadTooBig": "This photo is {mb} MB — the limit is {max} MB. Try a smaller one, or reduce it first.",
   "images.videoFailed": "The video could not be placed on the sheet.",
   "images.uploadFailed": "The photo could not be uploaded. Check your connection and try again.",

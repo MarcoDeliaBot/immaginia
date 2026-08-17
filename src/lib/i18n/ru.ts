@@ -2037,6 +2037,8 @@ export const ru: Record<TranslationKey, string> = {
   "editor.saveGuardImages": "Не сохранено: это изменение убрало бы изображение, которое не загрузилось. Перезагрузи страницу, чтобы изображение могло вернуться.",
   "video.clipActions": "Действия с клипом",
   "images.videoTooBig": "Это видео весит {mb} МБ: предел {max} МБ. Попробуйте полегче.",
+  "images.videoShrinking": "Сжимаем видео…",
+  "images.videoReduced": "Видео сжато до {mb} МБ и загружено",
   "images.uploadTooBig": "Это фото весит {mb} MB: предел {max} MB. Выбери полегче или сначала уменьши его.",
   "images.videoFailed": "Видео не попало на лист.",
   "images.uploadFailed": "Не удалось загрузить фото. Проверь соединение и попробуй ещё раз.",
