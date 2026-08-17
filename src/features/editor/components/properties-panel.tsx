@@ -21,6 +21,7 @@ import {
 } from "@/features/editor/types";
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { straightPathPoints } from "@/features/editor/utils/round-corners";
+import { comeVideo } from "@/features/editor/utils/editor-video";
 import { FRAMES, FrameName } from "@/features/editor/utils/frames";
 import { useUpscale } from "./properties/use-upscale";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
@@ -76,6 +77,11 @@ export const PropertiesPanel = ({
   onMobileClose,
 }: PropertiesPanelProps) => {
   const { t } = useI18n();
+  // L'anteprima del video e' viva di default (parte muta quando nasce):
+  // lo stato serve solo a tenere l'etichetta del bottone sincronata con cio'
+  // che l'utente ha appena premuto, perche' il pannello non ridisegna a ogni
+  // fotogramma.
+  const [anteprimaVideoFermata, setAnteprimaVideoFermata] = useState(false);
   const selected = editor?.selectedObjects[0];
 
   const [x, setX] = useState("0");
@@ -139,6 +145,9 @@ export const PropertiesPanel = ({
     setAlt(String((selected as any).altText ?? ""));
     setFillPickerOpen(false); // cambio oggetto → richiudi il picker
     setUpMsg("");
+    // A ogni cambio di selezione l'etichetta dice la verita' del video scelto,
+    // non quella del video precedente.
+    setAnteprimaVideoFermata(selected?.type === "video" && !comeVideo(selected)?.staGirando());
 
     if (
       editor &&
@@ -462,6 +471,34 @@ export const PropertiesPanel = ({
           <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
             {displayLabel(selected)}
           </span>
+
+          {comeVideo(selected) && (
+            <Section id="video" title={t("layers.type.video")}>
+              <Button
+                variant="outline"
+                className="w-full justify-center gap-2"
+                data-testid="video-anteprima"
+                onClick={() => {
+                  const video = comeVideo(selected);
+                  if (!video) return;
+                  if (video.staGirando()) {
+                    video.pause();
+                    setAnteprimaVideoFermata(true);
+                  } else {
+                    video.play();
+                    setAnteprimaVideoFermata(false);
+                  }
+                }}
+              >
+                {anteprimaVideoFermata ? t("video.playPreview") : t("video.pausePreview")}
+              </Button>
+              {/* La dichiarazione che la voce chiede, detta dove si guarda:
+                  nell'export FERMO esce il fotogramma che si vede adesso. */}
+              <p className="text-[12px] leading-5 text-muted-foreground">
+                {t("video.exportFrame")}
+              </p>
+            </Section>
+          )}
 
           <Section id="posSize" title={`${t("props.position")} & ${t("props.size")}`}>
             <div className="grid grid-cols-2 gap-2">

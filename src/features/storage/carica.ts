@@ -10,6 +10,11 @@
 // `localStorage`: non e' un dato che ha senso sul server, e' una preferenza di
 // chi sta lavorando adesso su questa macchina. Si legge in un effetto e mai
 // durante il disegno -- il difetto #418, pagato tre volte.
+//
+// -- LA PORTA E' UNA SOLA ANCHE PER IL VIDEO (voce 159, 17/8) --
+// Il video della tela passa dalla stessa `/api/upload` e dalla stessa
+// traduzione degli esiti: la mappa del 507 l'ha scritta il 10/8 per la foto,
+// e rifarla in una copia separata sarebbe una copia che invecchia da sola.
 // -----------------------------------------------------------------------------
 import { comprimiImmagine } from "./comprimi";
 import { pesoLeggibile, risparmio } from "./quota";
@@ -33,18 +38,14 @@ export interface EsitoCaricamento {
 }
 
 /**
- * Comprime e carica. Torna sempre un esito leggibile, mai un'eccezione.
+ * Spedisce un file all'unica porta dell'upload e traduce la risposta in un
+ * esito leggibile: 507 con causa e numeri veri, errore grezzo, rete caduta.
  */
-export const caricaImmagine = async (
+const spedisciFile = async (
   file: File,
-  pro: boolean,
-): Promise<EsitoCaricamento> => {
-  const esito = await comprimiImmagine(file, {
-    pro,
-    compressioneAttiva: compressioneAccesa(),
-  });
+): Promise<{ url: string | null; errore: string | null }> => {
   const corpo = new FormData();
-  corpo.append("file", esito.file);
+  corpo.append("file", file);
   try {
     const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
     const dati = await risposta.json().catch(() => null);
@@ -73,7 +74,6 @@ export const caricaImmagine = async (
       };
       return {
         url: null,
-        nota: null,
         errore:
           perCausa[String(dati?.motivo ?? "")] ??
           (typeof dati?.messaggio === "string" && dati.messaggio
@@ -82,17 +82,43 @@ export const caricaImmagine = async (
       };
     }
     if (!risposta.ok || !dati?.url) {
-      return { url: null, nota: null, errore: dati?.error ?? "ko" };
+      return { url: null, errore: dati?.error ?? "ko" };
     }
-    const meno = risparmio(esito.prima, esito.file.size);
-    return {
-      url: dati.url,
-      // Si dice solo quando e' servito a qualcosa: un avviso a ogni
-      // caricamento diventa rumore, e il rumore si smette di leggere.
-      nota: esito.compressa && meno >= 20 ? `Immagine alleggerita del ${meno}%` : null,
-      errore: null,
-    };
+    return { url: dati.url, errore: null };
   } catch {
-    return { url: null, nota: null, errore: "ko" };
+    return { url: null, errore: "ko" };
   }
+};
+
+/**
+ * Comprime e carica. Torna sempre un esito leggibile, mai un'eccezione.
+ */
+export const caricaImmagine = async (
+  file: File,
+  pro: boolean,
+): Promise<EsitoCaricamento> => {
+  const esito = await comprimiImmagine(file, {
+    pro,
+    compressioneAttiva: compressioneAccesa(),
+  });
+  const spedito = await spedisciFile(esito.file);
+  if (!spedito.url) return { url: null, nota: null, errore: spedito.errore };
+  const meno = risparmio(esito.prima, esito.file.size);
+  return {
+    url: spedito.url,
+    // Si dice solo quando e' servito a qualcosa: un avviso a ogni
+    // caricamento diventa rumore, e il rumore si smette di leggere.
+    nota: esito.compressa && meno >= 20 ? `Immagine alleggerita del ${meno}%` : null,
+    errore: null,
+  };
+};
+
+// ── IL VIDEO DELLA TELA (voce 159, 17/8) ─────────────────────────────────────
+// Stessa porta dell'immagine, senza compressione: nel browser non si trans-
+// codifica niente (costerebbe piu' del caricamento stesso), il tetto lo
+// decide la rotta per tipo, e la nota resta `null` perche' un filmato non si
+// alleggerisce — sarebbe un'altra cosa, non quella caricata.
+export const caricaVideo = async (file: File): Promise<EsitoCaricamento> => {
+  const spedito = await spedisciFile(file);
+  return { url: spedito.url, nota: null, errore: spedito.errore };
 };

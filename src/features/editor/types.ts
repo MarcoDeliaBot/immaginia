@@ -418,6 +418,8 @@ export interface Editor {
    * produrre rifiuti non gestiti.
    */
   addImage: (value: string) => Promise<boolean>;
+  /** Il video della tela (voce 159): un filmato muto che si muove sul foglio. */
+  addVideo: (value: string) => Promise<boolean>;
   /** Livelli Magici: sostituisce l'immagine indicata (o quella attiva) con
    *  Sfondo + Soggetto. `target` va passato dal chiamante e catturato PRIMA
    *  dell'elaborazione asincrona, così la selezione può cambiare senza danni. */

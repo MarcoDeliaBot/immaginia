@@ -381,6 +381,7 @@ export const enEditor = {
   "layers.rename": "Rename layer",
   "layers.type.text": "Text",
   "layers.type.image": "Image",
+  "layers.type.video": "Video",
   "layers.type.group": "Group",
   "layers.type.shape": "Shape",
   "layers.type.selection": "Selection",
