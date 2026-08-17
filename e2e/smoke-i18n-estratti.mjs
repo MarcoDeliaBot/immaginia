@@ -66,6 +66,10 @@ const PAGINE = {
   rep: ["/dev/reputazione-preview"],
   video: ["/video"],
   vva: ["/converti-video-audio"],
+  // voce 32, 17/8: i tre scaffali nuovi
+  np: ["/dashboard"],
+  planner: ["/planner"],
+  settings: ["/editor"],
   cockpit: ["/dev/dashboard-preview"],
   dash: ["/dev/dashboard-preview"],
   social: ["/gallery", "/dev/dashboard-preview"],
