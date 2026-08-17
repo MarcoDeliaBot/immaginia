@@ -264,6 +264,80 @@ try {
   );
   check(true, "correggendo il testo l'errore sparisce senza premere niente");
 
+  // ── 3b. UN INTERRUTTORE NON TOCCA QUEL CHE SI STA SCRIVENDO ───────────────
+  // Due difetti VERI, trovati provando a rompere la voce (17/8). Nessuno dei
+  // due si vedeva dalle sezioni qui sopra, perché tutte applicano i dati PRIMA
+  // di toccare l'aspetto — e il guaio sta proprio nel farlo mentre si scrive.
+  //
+  // (a) IL TESTO SPARIVA. `updateChart` rimetteva l'identità del grafico DOPO
+  //     `setActiveObject`: in quell'istante il pannello leggeva l'id
+  //     provvisorio, credeva di essere passato a un ALTRO grafico e ricaricava
+  //     il campo dal foglio — sopra a quello che la persona stava scrivendo.
+  // (b) IL CARTELLO ROSSO SI SPEGNEVA perché era andata bene un'ALTRA cosa,
+  //     lasciando «a posto» sopra un numero ancora sbagliato.
+  //
+  // La sezione si apre qui e si RICHIUDE alla fine: la 4 la riapre da sé.
+  console.log("\n── 3b. accendere un interruttore non tocca quel che si scrive ──");
+  await pg.locator('[data-testid="sec-chart-edit-etichette"]').click();
+  await pg.waitForSelector('[data-testid="chart-edit-categories"]', { timeout: 10_000 });
+
+  const categorie = pg.locator('[data-testid="chart-edit-categories"]');
+  const campo = pg.locator('[data-testid="chart-edit-data"]');
+  const attendiCategorie = (acceso) =>
+    pg.waitForFunction(
+      (atteso) =>
+        window.__ed.canvas.getObjects().find((o) => o.chartType)?.chartOptions
+          ?.categoryLabels === atteso,
+      acceso,
+      { timeout: 10_000 },
+    );
+
+  // (a) Una bozza NON ancora applicata deve sopravvivere all'interruttore.
+  const bozza = "Lug\t11\nAgo\t91\nSet\t51\nZulu\t71";
+  await scriviDati(pg, bozza);
+  await categorie.click();
+  await attendiCategorie(false);
+  check(
+    (await campo.inputValue()) === bozza,
+    "il testo scritto e non ancora applicato resta nel campo dopo un interruttore",
+  );
+  const dopoInterruttore = await leggiGrafico(pg);
+  check(
+    dopoInterruttore?.valori.join(",") === "10,90,50,70",
+    `e il foglio NON ha applicato la bozza da solo (${dopoInterruttore?.valori.join(",")})`,
+  );
+  await categorie.click();
+  await attendiCategorie(true);
+  check(
+    (await campo.inputValue()) === bozza,
+    "e resta anche dopo il secondo interruttore",
+  );
+
+  // (b) Un cartello rosso VERO non si spegne perché è riuscita un'altra cosa.
+  await scriviDati(pg, "Lug\t10\nAgo\t90\nSet\tcinquanta\nZulu\t70");
+  await pg.locator('[data-testid="chart-edit-apply"]').click();
+  await errore.waitFor({ state: "visible", timeout: 10_000 }).catch(() => {});
+  check((await errore.count()) === 1, "l'errore c'è prima di toccare l'interruttore");
+  await categorie.click();
+  await attendiCategorie(false);
+  check(
+    (await errore.count()) === 1 &&
+      (await errore.getAttribute("data-riga")) === "3",
+    "e resta dopo: il numero sbagliato è ancora nel campo, dirgli «a posto» sarebbe una bugia",
+  );
+  await categorie.click();
+  await attendiCategorie(true);
+
+  // Si rimette tutto com'era per la sezione 4: testo valido, applicato, e la
+  // sezione richiusa.
+  await scriviDati(pg, "Lug\t10\nAgo\t90\nSet\t50\nZulu\t70");
+  await pg.locator('[data-testid="chart-edit-apply"]').click();
+  await pg.waitForFunction(
+    () => !document.querySelector('[data-testid="chart-edit-error"]'),
+    { timeout: 10_000 },
+  );
+  await pg.locator('[data-testid="sec-chart-edit-etichette"]').click();
+
   // ── 4. ASPETTO: assi, legenda, etichette, titoli, colori, testo accessibile ─
   console.log("\n── 4. si modificano assi, legenda, etichette, colori, alt ──");
   await pg.locator('[data-testid="sec-chart-edit-etichette"]').click();

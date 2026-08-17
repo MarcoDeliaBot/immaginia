@@ -346,10 +346,40 @@ export const ChartSidebar = ({
     setAggiornato(false);
   };
 
+  /**
+   * Il cartello rosso dopo un gesto RIUSCITO che non era «Aggiorna».
+   *
+   * ⚠️ Non si spegne e basta. Il cartello parla del TESTO NEL CAMPO, e quel
+   * testo un interruttore non lo tocca: spegnerlo perché è andata bene un'altra
+   * cosa vuol dire dire «a posto» sopra un numero ancora sbagliato, che alla
+   * prossima «Aggiorna» ricompare. È il contratto scritto in `applicaAspetto`,
+   * e prima era il codice a non rispettarlo.
+   *
+   * E nemmeno si lascia lì com'era: se il cartello veniva da un TENTATIVO
+   * fallito (un radar con due categorie) e adesso il gesto è riuscito, quel
+   * motivo non esiste più. Quindi si RICHIEDE al campo com'è messo adesso.
+   *
+   * Quello che non fa mai è farlo COMPARIRE: chi sta ancora scrivendo non va
+   * sgridato: è la stessa regola di `scriviTesto`.
+   */
+  const riconsideraErrore = (prossimoTipo: ChartType) => {
+    if (!errore) return;
+    const letto = parseChartInput(prossimoTipo, testo, etichetteRef.current);
+    if (letto.ok) {
+      setErrore(null);
+      setCella(null);
+      return;
+    }
+    setErrore(letto.error);
+    setCella(trovaCellaInvalida(testo));
+  };
+
   const applica = async (
     prossimoTipo: ChartType,
     dati: ChartData,
     prossimeOpzioni: ChartOptions,
+    /** Solo «Aggiorna» ha appena letto il campo, quindi solo lui lo assolve. */
+    vieneDalCampo = false,
   ) => {
     // Si ricontrolla la combinazione PRIMA di chiamare: `updateChart` sa solo
     // dire di no, e un «no» senza motivo davanti a un pannello pieno di
@@ -370,8 +400,12 @@ export const ChartSidebar = ({
       mostraErrore("invalid");
       return false;
     }
-    setErrore(null);
-    setCella(null);
+    if (vieneDalCampo) {
+      setErrore(null);
+      setCella(null);
+    } else {
+      riconsideraErrore(prossimoTipo);
+    }
     setTipo(prossimoTipo);
     setOpzioni(prossimeOpzioni);
     setAggiornato(true);
@@ -385,7 +419,7 @@ export const ChartSidebar = ({
       mostraErrore(letto.error, testo);
       return;
     }
-    await applica(tipo, letto.data, opzioni);
+    await applica(tipo, letto.data, opzioni, true);
   };
 
   /**

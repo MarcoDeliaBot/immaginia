@@ -87,3 +87,7 @@ banco/**/*.webp
 banco/**/*.png
 banco/**/*.jpg
 banco/**/revisione.html
+
+# voce 139: build isolata per la prova in browser, mentre un altro
+# agente tiene `.next` e il server sulla 3000.
+.next-139
