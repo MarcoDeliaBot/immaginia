@@ -38,6 +38,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { TranslationKey } from "@/lib/i18n";
+// voce 32: questo modulo porta le chiavi np.*, quindi le registra:
+// chi importa i formati riceve anche il loro dizionario inglese
+import { enNp } from "@/lib/i18n/en-np";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+registraDizionarioExtra(enNp);
 
 /** Dove finirà l'immagine: cambia la nota e le zone sicure, non la misura. */
 export type PiattaformaHero = "web" | "social" | "shopify";

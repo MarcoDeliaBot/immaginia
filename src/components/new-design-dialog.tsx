@@ -19,11 +19,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { enSocial } from "@/lib/i18n/en-social";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+// voce 32: i formati e le impostazioni stanno in scaffali loro
+import { enNp } from "@/lib/i18n/en-np";
+import { enSettings } from "@/lib/i18n/en-settings";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
 // un caricamento pigro farebbe comparire le chiavi grezze per un istante.
 registraDizionarioExtra(enSocial);
+registraDizionarioExtra(enNp);
+registraDizionarioExtra(enSettings);
 
 type Cat = "hero" | "social" | "print" | "web" | "business";
 

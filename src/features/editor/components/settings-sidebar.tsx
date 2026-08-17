@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+// voce 32: le chiavi delle impostazioni stanno in un scaffold loro
+import { enSettings } from "@/lib/i18n/en-settings";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+registraDizionarioExtra(enSettings);
 import {
   Check,
   ChevronDown,
