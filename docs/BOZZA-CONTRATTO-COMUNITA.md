@@ -36,7 +36,7 @@
 - [Elenco 1 — Domande per l'avvocato](#domande-avvocato) — A1-A19
 - [Elenco 2 — Decisioni che spettano a Marco](#decisioni-marco) — M1-M12
 - [Fonti consultate](#fonti)
-- [Che cosa manca a questa bozza](#fonti) — in fondo, subito dopo le fonti
+- [Che cosa manca a questa bozza](#che-manca) — in fondo, subito dopo le fonti
 
 ---
 
@@ -1736,6 +1736,7 @@ diritto d'autore e AI, sentenza della Corte di giustizia sull'originalità.
 
 ---
 
+<a id="che-manca"></a>
 ## Che cosa manca a questa bozza
 
 Detto per intero, perché chi la legge deve saperlo:
