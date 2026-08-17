@@ -13,6 +13,7 @@
 | 138 | Claude Code | 16/8 | libreria creativa unificata — 🔵 in lavorazione nella graduatoria |
 | 107 · tranche 2 | ZCode | 16/8 | anteprima prompt nella barra AI editor — parte quando la 143 si libera (stessa area) |
 | 106 | — | 17/8 | CHIUSA: Space primario 5/5 nativo, chiave nuova installata, ponte fal tolto (ZCode) |
+| 133 · t2 | ZCode | 17/8 | PRESA: pannello visivo /admin, vista client, spazio, Brand Kit e musica sul registro limiti |
 | 133 | ZCode | 16/8 | PRIMA TRANCHE FUSA (quota AI governata); continua: pannello visivo, vista client, spazio, Brand Kit, musica |
 | 96 · chiusa in codice | — | 16/8 | LIBERATA: la bugia «8 al minuto» spenta, tutto deriva da RITMO_GENERAZIONE; resta il verso lungo per-piano nella 133 |
 | 132 | — | 17/8 | LIBERATA: tema unico fuso nel main (`e04f8041`) e pubblicato con la pila B |
