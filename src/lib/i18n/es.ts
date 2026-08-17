@@ -2525,4 +2525,6 @@ export const es: Record<TranslationKey, string> = {
   "chart.edit.err.emptyLabel": "Fila {row}, columna {col}: falta el nombre de la categoría.",
   "chart.edit.err.quote": "Fila {row}, columna {col}: hay unas comillas abiertas que nunca se cierran.",
   "chart.edit.err.json": "Fila {row}, columna {col}: el texto empieza como JSON pero se corta aquí.",
+  "editor.panel.close": "Cerrar el panel",
+  "editor.panel.open": "Abrir el panel",
 };

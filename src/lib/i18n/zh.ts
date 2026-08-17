@@ -2437,4 +2437,6 @@ export const zh: Record<TranslationKey, string> = {
   "chart.edit.err.emptyLabel": "Row {row}, column {col}: the category name is missing.",
   "chart.edit.err.quote": "Row {row}, column {col}: a quotation mark is opened and never closed.",
   "chart.edit.err.json": "Row {row}, column {col}: the text starts out as JSON but breaks off right here.",
+  "editor.panel.close": "关闭面板",
+  "editor.panel.open": "打开面板",
 };

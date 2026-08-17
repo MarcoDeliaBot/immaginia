@@ -2525,4 +2525,6 @@ export const pt: Record<TranslationKey, string> = {
   "chart.edit.err.emptyLabel": "Linha {row}, coluna {col}: falta o nome da categoria.",
   "chart.edit.err.quote": "Linha {row}, coluna {col}: há aspas abertas que nunca se fecham.",
   "chart.edit.err.json": "Linha {row}, coluna {col}: o texto começa como JSON mas interrompe-se aqui.",
+  "editor.panel.close": "Fechar o painel",
+  "editor.panel.open": "Abrir o painel",
 };

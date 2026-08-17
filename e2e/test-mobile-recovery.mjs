@@ -371,7 +371,11 @@ console.log("\n— Editor —");
     objectCount,
   );
   check(true, "Editor 320px: inserimento di un elemento dal bottom sheet funzionante");
-  await page.getByTestId("editor-tool-panel-layer").getByRole("button", { name: "close" }).click();
+  // ⚠️ L'aggancio è il `data-testid`, non il nome accessibile: dal 16/8 quel
+  // nome è tradotto e CAMBIA con lo stato («Chiudi il pannello» / «Apri il
+  // pannello»). Una prova appesa a una parola tradotta si rompe il giorno in
+  // cui qualcuno traduce, senza che nulla sia guasto.
+  await page.getByTestId("editor-tool-panel-layer").getByTestId("tool-sidebar-close").click();
   const downloadPromise = page.waitForEvent("download", { timeout: 15_000 });
   await page.getByTestId("navbar-export").click();
   await page.getByRole("menuitem").filter({ hasText: /^PNG/ }).first().click();

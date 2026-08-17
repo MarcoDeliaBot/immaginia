@@ -2525,4 +2525,6 @@ export const de: Record<TranslationKey, string> = {
   "chart.edit.err.emptyLabel": "Zeile {row}, Spalte {col}: Der Name der Kategorie fehlt.",
   "chart.edit.err.quote": "Zeile {row}, Spalte {col}: Ein Anführungszeichen wird geöffnet und nie geschlossen.",
   "chart.edit.err.json": "Zeile {row}, Spalte {col}: Der Text beginnt als JSON, bricht hier aber ab.",
+  "editor.panel.close": "Bedienfeld schließen",
+  "editor.panel.open": "Bedienfeld öffnen",
 };

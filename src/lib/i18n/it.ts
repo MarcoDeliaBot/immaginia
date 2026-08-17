@@ -2525,4 +2525,6 @@ export const it: Record<TranslationKey, string> = {
   "chart.edit.err.emptyLabel": "Riga {row}, colonna {col}: manca il nome della categoria.",
   "chart.edit.err.quote": "Riga {row}, colonna {col}: ci sono virgolette aperte e mai chiuse.",
   "chart.edit.err.json": "Riga {row}, colonna {col}: il testo comincia come JSON ma qui si interrompe.",
+  "editor.panel.close": "Chiudi il pannello",
+  "editor.panel.open": "Apri il pannello",
 };
