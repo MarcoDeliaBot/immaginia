@@ -2525,4 +2525,6 @@ export const nl: Record<TranslationKey, string> = {
   "chart.edit.err.emptyLabel": "Rij {row}, kolom {col}: de naam van de categorie ontbreekt.",
   "chart.edit.err.quote": "Rij {row}, kolom {col}: er staat een aanhalingsteken open dat nooit sluit.",
   "chart.edit.err.json": "Rij {row}, kolom {col}: de tekst begint als JSON maar breekt hier af.",
+  "editor.panel.close": "Paneel sluiten",
+  "editor.panel.open": "Paneel openen",
 };

@@ -92,9 +92,11 @@ async function caricaFoto(pg, nome, opts = {}) {
   if (opts.chiudiMobile) {
     // ⚠️ Su mobile il bottom-sheet «Immagini» (z-68) COPRE la barra flottante
     // (z-50): una persona lo chiude PRIMA. `ToolSidebarClose` e' un button
-    // visibile aria-label="close" che porta allo strumento «select» e smonta il
-    // pannello — solo allora `ft-filters` diventa cliccabile davvero.
-    const chiudi = pg.locator('button[aria-label="close"]').first();
+    // visibile che porta allo strumento «select» e smonta il pannello — solo
+    // allora `ft-filters` diventa cliccabile davvero.
+    // ⚠️ L'aggancio e' il `data-testid`: dal 16/8 il nome accessibile di quel
+    // pulsante e' TRADOTTO e cambia con lo stato.
+    const chiudi = pg.locator('[data-testid="tool-sidebar-close"]').first();
     await chiudi.waitFor({ state: "visible", timeout: 10_000 });
     await chiudi.scrollIntoViewIfNeeded();
     const bbC = await chiudi.boundingBox();

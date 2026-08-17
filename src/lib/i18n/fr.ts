@@ -2522,4 +2522,6 @@ export const fr: Record<TranslationKey, string> = {
   "chart.edit.err.emptyLabel": "Ligne {row}, colonne {col} : le nom de la catégorie manque.",
   "chart.edit.err.quote": "Ligne {row}, colonne {col} : un guillemet est ouvert et jamais refermé.",
   "chart.edit.err.json": "Ligne {row}, colonne {col} : le texte commence comme du JSON mais s'interrompt ici.",
+  "editor.panel.close": "Fermer le panneau",
+  "editor.panel.open": "Ouvrir le panneau",
 };

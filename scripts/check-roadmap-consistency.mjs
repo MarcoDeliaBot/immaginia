@@ -4714,6 +4714,8 @@ const CODA_CANONICA = [
   // quello realmente online. La ricevuta dell'ultimo deploy riuscito alimenta
   // Admin e footer; la preparazione compare soltanto quando i due stati divergono.
   { voce: 137, nome: "versione online e ultimo aggiornamento", stato: "Versione online e data dell ultimo aggiornamento", pubblica: "Versione online e ultimo aggiornamento" },
+  // 16/8 — #143 interna (infrastruttura di prova, fuori dalla roadmap pubblica): pubblica:null.
+  { voce: 143, nome: "selettore browser E2E", stato: "Selettore del browser E2E su eseguibile esatto", pubblica: null },
   // 14/8: confronto chiesto da Marco con HyCanvas e Presenton. La prima voce
   // rende finalmente visibile il valore gia' presente; le altre tre chiudono
   // assenze misurate. Restano fuori dalla promessa pubblica finche' non hanno
@@ -4730,7 +4732,6 @@ const CODA_CANONICA = [
   { voce: 114, nome: "il confronto prima e dopo dentro una operazione", stato: "Il confronto prima e dopo dentro una operazione", pubblica: null },
   { voce: 115, nome: "una diapositiva-immagine torna modificabile", stato: "Una diapositiva-immagine torna modificabile", pubblica: null },
   { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
-  { voce: 143, nome: "rilevamento affidabile del browser", stato: "Rilevamento affidabile del browser", pubblica: null },
   { voce: 144, nome: "sei difetti navigazione e scrittura editor", stato: "Sei difetti di navigazione e scrittura", pubblica: null },
   { voce: 145, nome: "roadmap pubblica professionale e riservata", stato: "Roadmap pubblica professionale, sintetica e riservata", pubblica: null },
   { voce: 146, nome: "salvataggio affidabile e salva ora", stato: "Salvataggio affidabile e comando manuale visibile", pubblica: null },

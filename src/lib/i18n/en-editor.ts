@@ -879,4 +879,6 @@ export const enEditor = {
   "editor.exit.downloaded": "Copy downloaded. Reopen it from the File menu.",
   "editor.exit.downloadFailed": "The copy could not be created.",
   "demo.stato": "Demo — not saved",
+  "editor.panel.close": "Close the panel",
+  "editor.panel.open": "Open the panel",
 } as const;
