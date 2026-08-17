@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   BookOpenCheck,
   Check,
@@ -33,6 +33,29 @@ import { cn } from "@/lib/utils";
 
 import { generatePlannerExportPdf, PlannerExportRequestError } from "./planner-client";
 import { getPlannerCopy } from "./planner-copy";
+// L'effetto collaterale sta in un modulo suo, dichiarato nel nome: questa
+// e' la RADICE della superficie, e importarlo qui e' cio che porta le 48
+// stringhe dentro il chunk che il cockpit carica con `dynamic()`.
+import "./planner-community-dictionary";
+import {
+  PLANNER_COMMUNITY_REPORT_REASONS,
+  type PlannerCommunityLicense,
+  type PlannerCommunityReportReason,
+} from "./planner-community-terms";
+import {
+  CommunityAuthorLine,
+  CommunityFavoriteButton,
+  CommunityLicenseBadge,
+  CommunityPublishFields,
+  type PlannerCommunityTesto,
+} from "./planner-community-parts";
+import {
+  plannerCommunityHasMore,
+  plannerPublicationFormErrors,
+  plannerPublicationFormValues,
+  plannerPublicationLicense,
+  type PlannerPublicationFormValues,
+} from "./planner-community-state";
 import { PlannerDocumentToolbar } from "./planner-document-toolbar";
 import { PlannerAiPanel } from "./planner-ai-panel";
 import { PlannerCommercePanel } from "./planner-commerce-panel";
@@ -151,9 +174,9 @@ const ToggleRow = ({ checked, onChange, label, disabled, testId }: { checked: bo
   </label>
 );
 
-const ThemeAction = ({ children, primary, danger, wide, disabled, onClick, testId }: { children: ReactNode; primary?: boolean; danger?: boolean; wide?: boolean; disabled?: boolean; onClick: () => void; testId?: string }) => (
+const ThemeAction = ({ children, primary, danger, wide, disabled, onClick, testId, type = "button" }: { children: ReactNode; primary?: boolean; danger?: boolean; wide?: boolean; disabled?: boolean; onClick?: () => void; testId?: string; type?: "button" | "submit" }) => (
   <button
-    type="button"
+    type={type}
     data-testid={testId}
     disabled={disabled}
     onClick={onClick}
@@ -225,6 +248,7 @@ function MyThemeCard({
   onEdit,
   onDuplicate,
   onPublish,
+  moduloPubblicazione,
   onWithdraw,
   onDelete,
   previewSpec,
@@ -239,6 +263,7 @@ function MyThemeCard({
   onEdit: () => void;
   onDuplicate: () => void;
   onPublish: () => void;
+  moduloPubblicazione?: ReactNode;
   onWithdraw: () => void;
   onDelete: () => void;
   previewSpec: PlannerSpec;
@@ -287,6 +312,7 @@ function MyThemeCard({
         {published ? <ThemeAction disabled={pending} onClick={onWithdraw}>{italian ? "Ritira" : "Withdraw"}</ThemeAction> : null}
         <ThemeAction danger disabled={pending || !!published} onClick={onDelete}>{italian ? "Elimina" : "Delete"}</ThemeAction>
       </div>
+      {moduloPubblicazione ? <div className="mt-2">{moduloPubblicazione}</div> : null}
     </article>
   );
 }
@@ -296,7 +322,10 @@ function CommunityThemeCard({
   profile,
   pending,
   italian,
+  testo,
   onCopy,
+  onReport,
+  onFavorite,
   previewSpec,
   renderPolicy,
 }: {
@@ -304,28 +333,81 @@ function CommunityThemeCard({
   profile: PlannerProfile;
   pending: boolean;
   italian: boolean;
+  testo: PlannerCommunityTesto;
   onCopy: () => void;
+  onReport: (reason: PlannerCommunityReportReason) => void;
+  onFavorite: () => void;
   previewSpec: PlannerSpec;
   renderPolicy: PlannerRenderPolicy;
 }) {
   const preview = usePlannerThemePreview(publication.style, previewSpec, renderPolicy);
   const compatible = PLANNER_FAMILIES[publication.style.baseFamily].profiles.includes(profile);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reason, setReason] = useState<PlannerCommunityReportReason>("inappropriate");
+  const reasonId = useId();
   return (
     <article ref={preview.targetRef} data-testid="planner-community-theme" data-publication-id={publication.id} className="rounded-2xl border border-border/70 bg-background p-3">
       <ThemePdfPreview urls={preview.urls} state={preview.state} name={publication.title} italian={italian} />
       <h4 className="truncate text-sm font-black">{publication.title}</h4>
-      <p className="mt-1 line-clamp-2 min-h-8 text-[11px] text-muted-foreground">
-        {publication.description || (italian ? "Tema condiviso dalla community Immaginia." : "A theme shared by the Immaginia community.")}
+      {publication.description ? (
+        <p className="mt-1 line-clamp-2 min-h-8 text-[11px] text-muted-foreground" data-testid="planner-community-description-text">
+          {publication.description}
+        </p>
+      ) : (
+        <p className="mt-1 line-clamp-2 min-h-8 text-[11px] text-muted-foreground">{testo.noDescription}</p>
+      )}
+      <CommunityAuthorLine author={publication.author} testo={testo} />
+      <CommunityLicenseBadge license={publication.license} testo={testo} />
+      <p className="mt-1 text-[10px] font-bold text-muted-foreground">
+        {getPlannerThemeName(publication.style.baseFamily)} · {publication.copyCount} {testo.copies}
       </p>
-      <p className="mt-2 text-[10px] font-bold text-muted-foreground">
-        {getPlannerThemeName(publication.style.baseFamily)} · {publication.copyCount} {italian ? "copie" : "copies"}
-      </p>
-      <div className="mt-3">
+      <div className="mt-3 flex flex-col gap-2">
         <ThemeAction wide primary disabled={!compatible || pending} onClick={onCopy}>
-          {compatible
-            ? (italian ? "Usa e salva copia" : "Use and save copy")
-            : (italian ? "Non compatibile" : "Not compatible")}
+          {compatible ? testo.use : testo.incompatible}
         </ThemeAction>
+        <CommunityFavoriteButton
+          favorited={publication.favorited}
+          favoriteCount={publication.favoriteCount}
+          pending={pending}
+          testo={testo}
+          onToggle={onFavorite}
+        />
+        {reportOpen ? (
+          <div className="rounded-xl border border-border/70 bg-muted/30 p-2">
+            <Label htmlFor={reasonId} className="mb-1 block text-[11px] font-bold">
+              {testo.reportReason}
+            </Label>
+            <select
+              id={reasonId}
+              value={reason}
+              onChange={(event) => setReason(event.target.value as PlannerCommunityReportReason)}
+              className="min-h-11 w-full rounded-xl border border-border bg-background px-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              data-testid="planner-community-report-reason"
+            >
+              {PLANNER_COMMUNITY_REPORT_REASONS.map((value) => (
+                <option key={value} value={value}>{testo.reasons[value]}</option>
+              ))}
+            </select>
+            <div className="mt-2 flex gap-2">
+              <ThemeAction
+                primary
+                disabled={pending}
+                onClick={() => {
+                  setReportOpen(false);
+                  onReport(reason);
+                }}
+                testId="planner-community-report-send"
+              >
+                {testo.reportSend}
+              </ThemeAction>
+              <ThemeAction disabled={pending} onClick={() => setReportOpen(false)}>{testo.reportCancel}</ThemeAction>
+            </div>
+          </div>
+        ) : (
+          <ThemeAction wide disabled={pending} onClick={() => setReportOpen(true)} testId="planner-community-report">
+            {testo.report}
+          </ThemeAction>
+        )}
       </div>
     </article>
   );
@@ -360,6 +442,58 @@ export function PlannerStudioDialog({
     [entitlements.attribution],
   );
   const styles = usePlannerStyles(open, entitlements.limits.cloudThemes);
+  const [communityInput, setCommunityInput] = useState("");
+  const communitySearchId = useId();
+  /** Quale tema sta compilando il modulo di pubblicazione, e con che valori. */
+  const [publishingId, setPublishingId] = useState<string | null>(null);
+  const [publishForm, setPublishForm] = useState<PlannerPublicationFormValues>({
+    description: "",
+    license: "non-dichiarata",
+  });
+  const [publishTouched, setPublishTouched] = useState(false);
+  const publishErrors = publishTouched ? plannerPublicationFormErrors(publishForm) : {};
+
+  // Il dizionario si consulta QUI, una volta: le parti restano pure e si
+  // possono rendere in una prova senza montare il motore i18n.
+  // ⚠️ Nessuna scappatoia: l'intersezione con `Record<string, string>` non
+  // era soddisfacibile — `licenses` e `reasons` sono mappe, non stringhe — e
+  // il cast la spegneva soltanto. Il tipo completo vive in
+  // `planner-community-parts.tsx`, e da li' `tsc` controlla che qui non
+  // manchi nessuna parola.
+  const testoCommunity: PlannerCommunityTesto = {
+    favoriteAdd: t("planner.community.favorite.add"),
+    favoriteRemove: t("planner.community.favorite.remove"),
+    favoriteCount: t("planner.community.favorites"),
+    by: t("planner.community.by"),
+    authorUnknown: t("planner.community.authorUnknown"),
+    licenseLabel: t("planner.community.license"),
+    licenseNote: t("planner.community.license.note"),
+    licenses: {
+      "non-dichiarata": t("planner.community.license.none"),
+      "uso-personale": t("planner.community.license.personal"),
+      "remix-attribuzione": t("planner.community.license.remix"),
+    },
+    descriptionLabel: t("planner.community.description"),
+    noDescription: t("planner.community.noDescription"),
+    copies: t("planner.community.copies"),
+    use: t("planner.community.use"),
+    incompatible: t("planner.community.incompatible"),
+    report: t("planner.community.report"),
+    reportReason: t("planner.community.report.reason"),
+    reportSend: t("planner.community.report.send"),
+    reportCancel: t("planner.community.report.cancel"),
+    reasons: {
+      spam: t("planner.community.reason.spam"),
+      inappropriate: t("planner.community.reason.inappropriate"),
+      copyright: t("planner.community.reason.copyright"),
+      impersonation: t("planner.community.reason.impersonation"),
+      other: t("planner.community.reason.other"),
+    },
+    errors: {
+      "planner.community.error.descriptionLong": t("planner.community.error.descriptionLong"),
+      "planner.community.error.license": t("planner.community.error.license"),
+    },
+  };
   const myThemes = useMemo(() => {
     const localById = new Map(styles.library.styles.map((item) => [item.id, item]));
     const cloudIds = new Set(styles.cloudStyles.map((item) => item.id));
@@ -718,9 +852,15 @@ export function PlannerStudioDialog({
     if (applySavedTheme(style)) setEditingStyle(true);
   };
 
-  const publishTheme = async (draft: PlannerCustomStyle) => {
+  const publishTheme = async (
+    draft: PlannerCustomStyle,
+    valori?: PlannerPublicationFormValues,
+  ) => {
     if (!canUseStyle(draft)) return;
-    const result = await styles.publish(draft);
+    const result = await styles.publish(draft, valori ? {
+      description: valori.description || null,
+      license: plannerPublicationLicense(valori),
+    } : {});
     setStyleSaveState(result.ok ? "saved" : "error");
     if (!result.ok && result.error === "unauthorized") toast.error(lang === "it" ? "Accedi per pubblicare nella community" : "Sign in to publish to the community");
     if (!result.ok && result.error === "limit-reached") {
@@ -759,6 +899,37 @@ export function PlannerStudioDialog({
       result.error === "published-style"
         ? (lang === "it" ? "Ritira il tema dalla community prima di eliminarlo." : "Withdraw the theme from the community before deleting it.")
         : (lang === "it" ? "Non è stato possibile eliminare il tema." : "The theme could not be deleted."),
+    );
+  };
+
+  const favoriteCommunityTheme = async (publication: PlannerStylePublication) => {
+    const result = await styles.favoriteCommunity(publication.id, !publication.favorited);
+    if (!result.ok && result.error === "unauthorized") {
+      toast.error(t("planner.community.favorite.signin"));
+    }
+  };
+
+  const reportCommunityTheme = async (
+    publication: PlannerStylePublication,
+    reason: PlannerCommunityReportReason,
+  ) => {
+    const result = await styles.reportCommunity(publication.id, reason);
+    if (!result.ok) {
+      toast.error(
+        result.error === "unauthorized"
+          ? t("planner.community.report.signin")
+          : result.error === "rate-limit"
+            ? t("planner.community.report.limit")
+            : result.error === "not-found"
+              ? t("planner.community.report.gone")
+              : t("planner.community.report.failed"),
+      );
+      return;
+    }
+    toast.success(
+      result.duplicate
+        ? t("planner.community.report.duplicate")
+        : t("planner.community.report.sent"),
     );
   };
 
@@ -1091,7 +1262,49 @@ export function PlannerStudioDialog({
                                 onUse={() => applySavedTheme(style)}
                                 onEdit={() => editSavedTheme(style)}
                                 onDuplicate={() => void styles.duplicate(style)}
-                                onPublish={() => void publishTheme(style)}
+                                onPublish={() => {
+                                  setPublishingId(style.id);
+                                  setPublishTouched(false);
+                                  setPublishForm({
+                                    description: cloud?.published?.description ?? "",
+                                    license: cloud?.published?.license ?? "non-dichiarata",
+                                  });
+                                }}
+                                moduloPubblicazione={publishingId === style.id ? (
+                                  <div>
+                                    <CommunityPublishFields
+                                      values={publishForm}
+                                      errors={publishErrors}
+                                      testo={testoCommunity}
+                                      onChange={setPublishForm}
+                                    />
+                                    <div className="mt-2 flex gap-2">
+                                      <ThemeAction
+                                        primary
+                                        disabled={styles.pendingAction !== null}
+                                        onClick={() => {
+                                          setPublishTouched(true);
+                                          const valori = plannerPublicationFormValues(publishForm);
+                                          if (Object.keys(plannerPublicationFormErrors(valori)).length) {
+                                            setPublishForm(valori);
+                                            return;
+                                          }
+                                          setPublishingId(null);
+                                          void publishTheme(style, valori);
+                                        }}
+                                        testId="planner-community-publish-confirm"
+                                      >
+                                        {t("planner.community.publish")}
+                                      </ThemeAction>
+                                      <ThemeAction
+                                        disabled={styles.pendingAction !== null}
+                                        onClick={() => setPublishingId(null)}
+                                      >
+                                        {t("planner.community.report.cancel")}
+                                      </ThemeAction>
+                                    </div>
+                                  </div>
+                                ) : undefined}
                                 onWithdraw={() => void withdrawTheme(style)}
                                 onDelete={() => void removeSavedTheme(style)}
                                 previewSpec={normalized}
@@ -1129,6 +1342,46 @@ export function PlannerStudioDialog({
                             <h3 className="text-base font-black">{lang === "it" ? "Temi di altri creator" : "Themes by other creators"}</h3>
                           </div>
                         </div>
+                        <form
+                          role="search"
+                          className="mb-3 flex flex-wrap items-end gap-2"
+                          onSubmit={(event) => {
+                            event.preventDefault();
+                            void styles.searchCommunity(communityInput);
+                          }}
+                        >
+                          <div className="min-w-[12rem] flex-1">
+                            <Label htmlFor={communitySearchId} className="mb-1 block text-[11px] font-bold">
+                              {t("planner.community.search.label")}
+                            </Label>
+                            <Input
+                              id={communitySearchId}
+                              type="search"
+                              value={communityInput}
+                              maxLength={80}
+                              onChange={(event) => setCommunityInput(event.target.value)}
+                              placeholder={t("planner.community.search.placeholder")}
+                              className="min-h-11 text-base"
+                              data-testid="planner-community-search"
+                            />
+                          </div>
+                          <ThemeAction type="submit" primary disabled={styles.communityState === "loading"} testId="planner-community-search-submit">
+                            {styles.communityState === "loading"
+                              ? t("planner.community.search.busy")
+                              : t("planner.community.search.submit")}
+                          </ThemeAction>
+                          {styles.communityQuery ? (
+                            <ThemeAction
+                              onClick={() => {
+                                setCommunityInput("");
+                                void styles.searchCommunity("");
+                              }}
+                              testId="planner-community-search-clear"
+                            >
+                              {t("planner.community.search.clear")}
+                            </ThemeAction>
+                          ) : null}
+                        </form>
                         {styles.community.length ? (
                           <div className="grid gap-3 sm:grid-cols-2">
                             {styles.community.map((publication) => (
@@ -1137,19 +1390,74 @@ export function PlannerStudioDialog({
                                 publication={publication}
                                 profile={normalized.profile}
                                 italian={lang === "it"}
+                                testo={testoCommunity}
                                 pending={styles.pendingAction !== null}
                                 onCopy={() => void copyCommunityTheme(publication)}
+                                onReport={(reason) => void reportCommunityTheme(publication, reason)}
+                                onFavorite={() => void favoriteCommunityTheme(publication)}
                                 previewSpec={normalized}
                                 renderPolicy={renderPolicy}
                               />
                             ))}
                           </div>
                         ) : (
-                          <div className="rounded-2xl border border-dashed bg-background/70 p-4 text-center">
-                            <p className="text-sm font-bold">{lang === "it" ? "La galleria crescerà con i temi pubblicati." : "The gallery will grow with published themes."}</p>
-                            <p className="mt-1 text-[11px] text-muted-foreground">{lang === "it" ? "Puoi continuare a creare e usare temi anche offline." : "You can keep creating and using themes offline."}</p>
+                          <div role="status" aria-live="polite" className="rounded-2xl border border-dashed bg-background/70 p-4 text-center" data-testid="planner-community-empty">
+                            <p className="text-sm font-bold">
+                              {styles.communityState === "loading"
+                                ? t("planner.community.search.busy")
+                                : styles.communityQuery
+                                  ? t("planner.community.none", { query: styles.communityQuery })
+                                  : t("planner.community.empty")}
+                            </p>
+                            <p className="mt-1 text-[11px] text-muted-foreground">
+                              {styles.communityQuery
+                                ? t("planner.community.none.hint")
+                                : t("planner.community.empty.hint")}
+                            </p>
                           </div>
                         )}
+                        {styles.communitySkipped > 0 ? (
+                          <p role="status" className="mt-2 text-center text-[11px] font-semibold text-muted-foreground" data-testid="planner-community-skipped">
+                            {t("planner.community.skipped", { n: styles.communitySkipped })}
+                          </p>
+                        ) : null}
+                        <div className="mt-3">
+                          {/* ⚠️ L'autorita' e' il cursore del server, non quante schede
+                              abbiamo in mano: una finestra di soli snapshot illeggibili
+                              torna vuota E con un seguito. Vedi `plannerCommunityHasMore`. */}
+                          {plannerCommunityHasMore({
+                            items: styles.community,
+                            query: styles.communityQuery,
+                            cursor: styles.communityCursor,
+                            skipped: styles.communitySkipped,
+                            status: styles.communityState,
+                            error: styles.communityError,
+                          }) ? (
+                            <ThemeAction
+                              wide
+                              disabled={styles.communityState === "more"}
+                              onClick={() => void styles.loadMoreCommunity()}
+                              testId="planner-community-more"
+                            >
+                              {styles.communityState === "more"
+                                ? t("planner.community.more.busy")
+                                : t("planner.community.more")}
+                            </ThemeAction>
+                          ) : (
+                            <p className="text-center text-[11px] font-semibold text-muted-foreground" data-testid="planner-community-end">
+                              {t("planner.community.end")}
+                            </p>
+                          )}
+                        </div>
+                        {styles.communityState === "error" ? (
+                          <p
+                            role="alert"
+                            className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] font-semibold text-amber-900"
+                            data-testid="planner-community-error"
+                          >
+                            {t("planner.community.error")}
+                          </p>
+                        ) : null}
                       </section>
                       {styles.error && styles.syncState === "offline" ? (
                         <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] font-semibold text-amber-900">
