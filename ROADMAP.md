@@ -9,7 +9,7 @@
 
 | Voce | Agente | Presa il | Note |
 |---|---|---|---|
-| collage · trascinamento nella cella | ZCode | 18/8 | difetto segnalato da Marco il 16/8, corretto il 17/8 sul ramo `claude/bug-collage-drop` (`4fb807fa`) e MAI entrato nel main. Integrazione in corso nel worktree `integra-collage`, ramo `integra/collage-drop`. Tocca `editor-drop.ts` (nuovo), `editor-frames.ts`, `editor.tsx`, `image-sidebar.tsx`, `use-canvas-events.ts`, `editor-shape-factories.ts` |
+| collage · trascinamento nella cella | — | 18/8 | LIBERATA da ZCode: l'integrazione e' nel main (rifusione a9cc0b54, perche' il main era avanzato di tre commit). Verificata senza perdite (le cornici #61 ci sono tutte: 0 righe perse verso ea085ab1), catena completa verde sul ramo E sul fuso, prova col mouse 16/16 | difetto segnalato da Marco il 16/8, corretto il 17/8 sul ramo `claude/bug-collage-drop` (`4fb807fa`) e MAI entrato nel main. Integrazione in corso nel worktree `integra-collage`, ramo `integra/collage-drop`. Tocca `editor-drop.ts` (nuovo), `editor-frames.ts`, `editor.tsx`, `image-sidebar.tsx`, `use-canvas-events.ts`, `editor-shape-factories.ts` |
 | 143 | Claude Code | 16/8 | selettore browser per l'automazione — cantiere aperto, file non committati |
 | 138 | Claude Code | 16/8 | libreria creativa unificata — 🔵 in lavorazione nella graduatoria |
 | 107 · tranche 2 | ZCode | 16/8 | anteprima prompt nella barra AI editor — parte quando la 143 si libera (stessa area) |
