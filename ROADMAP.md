@@ -16,6 +16,7 @@
 | 133 | — | 17/8 | CHIUSA da ZCode: tranche due fusa (pannello + registro effettivo su quota, spazio, brand e musica) |
 | 32 | — | 17/8 | LIBERATA da ZCode: 124 chiavi fuori dal pacco iniziale (planner, np, settings), scaffali registrati da chi li mostra |
 | 131 | — | 17/8 | CHIUSA da ZCode: controprove in browser 62/62, e la controprove ha trovato un difetto vero (la riprova puntava a un URL inesistente) |
+| 122 · raster | — | 17/8 | LIBERATA da ZCode: cancello raster permanente (4 superfici, controllo positivo rosso). Resta l.E2E con database e due account: vuole un ramo Neon, decisione di Marco |
 | 133 | ZCode | 16/8 | PRIMA TRANCHE FUSA (quota AI governata); continua: pannello visivo, vista client, spazio, Brand Kit, musica |
 | 96 · chiusa in codice | — | 16/8 | LIBERATA: la bugia «8 al minuto» spenta, tutto deriva da RITMO_GENERAZIONE; resta il verso lungo per-piano nella 133 |
 | 132 | — | 17/8 | LIBERATA: tema unico fuso nel main (`e04f8041`) e pubblicato con la pila B |
