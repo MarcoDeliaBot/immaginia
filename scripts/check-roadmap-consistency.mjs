@@ -3463,7 +3463,10 @@ const motivoValido = (p) => {
   );
 };
 const ilMotivo = proprieta(fRotte, "motivoDelFallimento");
-const laCallback = proprieta(fRotte, "ripiego");
+// 17/8, voce 106: le strade sono girate — lo Space è il PRINCIPALE e il
+// router HF il ripiego. La garanzia geometrica resta: lo Space si invoca
+// una volta sola, dentro il callback del principale.
+const laCallback = proprieta(fRotte, "principale");
 const alloSpace = chiamateA(fRotte, "fluxViaSpace");
 check(
   Boolean(ottieni && consegnaFn && ilVaglio && ilMotivo && laCallback) &&
@@ -3482,7 +3485,8 @@ check(
     !rami(consegnaFn).some(ts.isTryStatement) &&
     // Il motivo si CALCOLA dalla traccia del submit, ed e' solo quello.
     motivoValido(ilMotivo) &&
-    // Lo Space si invoca una volta sola, e dentro la callback del ripiego.
+    // Lo Space si invoca una volta sola, dentro la callback del principale
+    // (dal 17/8; prima stava nel ripiego — vedi la voce 106 chiusa).
     alloSpace.length === 1 &&
     dentro(alloSpace[0], laCallback),
   "ottenuti i byte, nessun errore puo' far partire una seconda generazione",
