@@ -1442,3 +1442,314 @@ intesa precedente **relativa alla sola Comunità**.
 > anglosassone e in Italia ha un valore diverso; inoltre non può cancellare le
 > dichiarazioni promozionali fatte pubblicamente, che verso un consumatore
 > restano rilevanti. Va tenuta, riscritta o tolta? Domanda **A19**.
+
+---
+
+<a id="domande-avvocato"></a>
+# Elenco 1 — Domande per l'avvocato
+
+> Diciannove domande. Ognuna dice **perché** serve la risposta, cioè che cosa
+> succede di concreto se si sbaglia. Non sono ordinate per importanza; le più
+> difficili, secondo chi ha scritto la bozza, sono **A4**, **A7** e **A15**.
+
+**A1 — Le due soglie di età.** *(art. 4.2)* Quale età minima per avere un account
+e quale per cedere un Template alla Comunità? Serve un consenso verificabile del
+genitore, e per quale fascia?
+**Perché serve**: una licenza concessa da un minore incapace potrebbe essere
+annullabile. Se accade, il Template va ritirato **insieme a tutti i lavori che lo
+contengono**, e l'art. 10.4 promette esattamente il contrario.
+
+**A2 — L'archivio dopo il ritiro.** *(art. 12.5)* Per quanto tempo si può
+conservare l'anteprima e i dati di un Template ritirato, e con quale base
+giuridica? La difesa in giudizio vale anche senza una controversia in corso?
+**Perché serve**: senza una durata scritta l'archivio è indifendibile; senza
+archivio non si può ricostruire una decisione contestata né riconoscere un
+Template già rifiutato che torna.
+
+**A3 — Il Template gratuito dietro l'abbonamento.** *(art. 11)* Immaginia può
+rendere il Template di un Utente accessibile ai soli Piani a pagamento, senza
+compenso per l'autore e con il solo consenso raccolto alla cessione? Cambia
+qualcosa se l'autore è un consumatore?
+**Perché serve**: è la leva commerciale che Marco ha chiesto. Se non regge così,
+va costruita diversamente **prima** di aprire la Comunità, non dopo.
+
+**A4 — Diritti morali e modifica del Template.** *(art. 14.3, cavillo S5)* Il
+diritto morale d'autore è indisponibile: come si ottiene allora l'effetto pratico
+di cui il servizio ha bisogno — che altri Utenti possano **modificare** un
+Template — senza scrivere una rinuncia nulla? Basta il consenso specifico e
+informato dell'art. 6.2? Serve altro?
+**Perché serve**: la modifica **è** il servizio. Se un autore potesse contestare
+ogni modifica del proprio Template, la Comunità non funzionerebbe.
+
+**A5 — Due regole opposte su due superfici.** *(art. 8, contraddizione 1)* Nella
+Comunità il riuso da parte di altri Utenti è automatico; nella Gallery delle
+generazioni AI il rapporto esistente lo vuole opzionale. Le due impostazioni
+possono convivere nello stesso servizio? Come si presenta la differenza
+all'Utente senza indurlo in errore?
+**Perché serve**: un Utente che impara una regola su una superficie la applicherà
+all'altra, e un consenso dato per equivoco è un consenso debole.
+
+**A6 — Consenso revocabile su un uso irreversibile.** *(art. 9.2)* Un consenso
+all'addestramento di modelli, revocabile solo per il futuro perché un modello non
+si può disaddestrare, è valido? L'informativa preventiva basta a renderlo tale?
+**Perché serve**: se un giorno Immaginia userà i contenuti per addestrare, questo
+è il punto su cui tutto poggia.
+
+**A7 — Che cosa impone davvero il DSA a Immaginia.** *(Parte IV, art. 7.4, 20.4,
+28)* Quali obblighi si applicano oggi, per tipo di servizio e per dimensione?
+Quali esenzioni valgono per una micro o piccola impresa, e quando decadono? Il
+rifiuto **editoriale** di una candidatura (art. 7.4) fa scattare gli obblighi di
+motivazione, o resta fuori perché è una scelta di catalogo?
+**Perché serve**: la Parte IV è scritta come se si applicassero quasi tutti. Se
+non è così, alcuni impegni — i tempi dell'art. 20.4, il rapporto annuale dell'art.
+28 — diventano promesse volontarie che tre persone dovranno mantenere.
+
+**A8 — Un elenco di divieti dichiaratamente aperto.** *(art. 15.2)* Fin dove può
+spingersi la formula «questi sono esempi» in una clausola che porta a sanzioni
+verso un consumatore?
+**Perché serve**: un elenco chiuso è un invito a cercare la casella mancante; un
+elenco troppo aperto rende la sanzione imprevedibile e quindi attaccabile.
+
+**A9 — La posizione di chi modera.** *(art. 2.9)* Gloria ed Eva operano come
+collaboratrici, socie, dipendenti o volontarie? Chi risponde dei loro atti verso
+gli Utenti e verso i terzi? Serve un incarico scritto, e serve la nomina a
+persona autorizzata al trattamento dei dati?
+**Perché serve**: oggi non c'è nulla di scritto, e i loro atti impegnano
+Immaginia.
+
+**A10 — L'abbonamento pagato quando l'account viene chiuso per colpa.** *(art.
+18.5)* Si può trattenere il periodo pagato e non goduto?
+**Perché serve**: la bozza non lo afferma perché è una clausola tipicamente
+sospetta. Serve sapere se si può scrivere, e come.
+
+**A11 — La separazione dei poteri nel contratto.** *(art. 24)* Scrivere nel
+contratto pubblico che chi modera non tocca i soldi trasforma un impegno interno
+in un impegno azionabile: conviene? Un Utente potrebbe usarlo per contestare una
+decisione sostenendo che la separazione non è stata rispettata.
+**Perché serve**: se la risposta è «tenetelo interno», l'art. 24 va spostato in
+una procedura e la Parte IV perde uno dei suoi punti più forti.
+
+**A12 — Il ricorso deciso da chi ha già deciso.** *(art. 26.3)* Con tre persone
+può accadere che il riesame lo faccia lo stesso soggetto. È accettabile? Esiste un
+correttivo praticabile — per esempio un revisore esterno per le sole chiusure di
+account?
+**Perché serve**: è la parte più debole della Parte IV, ed è dichiarata come tale
+invece di essere nascosta.
+
+**A13 — Legge, foro e Utenti extra-UE.** *(art. 32)* La formulazione degli
+articoli 32.2-32.4 è corretta? Come si tratta l'Utente residente fuori
+dall'Unione europea?
+**Perché serve**: il sito è raggiungibile ovunque e ha 32 lingue.
+
+**A14 — La lingua che prevale.** *(art. 33)* La clausola «prevale l'italiano»
+regge verso un consumatore che ha usato il sito in un'altra lingua? Se la
+traduzione dev'essere vincolante, ogni modifica del Patto richiede 32 traduzioni
+verificate prima della pubblicazione.
+**Perché serve**: è un costo ricorrente, e va conosciuto prima di prenderlo.
+
+**A15 — Hosting e cura editoriale.** *(art. 34)* Fino a che punto Immaginia può
+scegliere, ordinare e mettere in evidenza i Template restando prestatore di
+hosting con la relativa esenzione di responsabilità? Dove passa il confine oltre
+il quale la cura editoriale la fa rispondere dei contenuti?
+**Perché serve**: è il punto in cui il potere editoriale dell'art. 7.4 — che è
+quello che Immaginia usa ogni giorno — potrebbe costare lo scudo. Serve sapere
+**che cosa vale di più** (decisione **M10**).
+
+**A16 — La manleva verso un consumatore.** *(art. 36)* Regge, e in quale
+formulazione? Conviene distinguere fra Utente consumatore e Utente
+professionista, tenendo la manleva piena solo per il secondo?
+**Perché serve**: è la clausola che sposta su chi ha caricato il rischio del
+materiale altrui. Se cade del tutto, quel rischio torna su Immaginia.
+
+**A17 — Il tetto di responsabilità.** *(art. 37.3)* Un tetto pari a quanto
+l'Utente ha pagato negli ultimi dodici mesi vale **zero** per un Utente gratuito.
+Regge? È preferibile un importo minimo fisso, che sopravviva a un esame, rispetto
+a uno zero probabilmente nullo?
+**Perché serve**: se la clausola cade, non resta nessun tetto — e la maggioranza
+degli Utenti di Immaginia è sul Piano gratuito.
+
+**A18 — Cancellazione dell'account e Template pubblicati.** *(art. 41.2)* Se
+l'Utente chiede la cancellazione dei propri dati, i Template che ha ceduto possono
+restare pubblicati? Il contenuto non è un dato personale, ma il nome dell'autore
+lo è: basta rendere anonima l'attribuzione?
+**Perché serve**: è la collisione fra il diritto alla cancellazione e la promessa
+dell'art. 10.4 a chi ha già usato quei Template.
+
+**A19 — La clausola «intero accordo».** *(art. 43.5)* Ha senso in un contratto
+italiano con consumatori? Va tenuta, riscritta o tolta?
+**Perché serve**: è di stile anglosassone, e in Italia non può cancellare le
+dichiarazioni promozionali fatte pubblicamente.
+
+---
+
+<a id="decisioni-marco"></a>
+# Elenco 2 — Decisioni che spettano a Marco
+
+> Dodici decisioni. Nessun avvocato può prenderle al posto suo: sono scelte di
+> prodotto, commerciali o personali. Ognuna riporta la proposta di Work e le
+> alternative. **Le prime tre bloccano la pubblicazione del testo; le altre no.**
+
+**M1 — Chi firma il contratto.** *(art. 1.1)* ⛔ **Blocca tutto.**
+**Proposta**: nessuna, perché è una scelta che riguarda il rischio personale, i
+costi e le tasse di Marco, e Work non ha gli elementi per suggerirla.
+**Che cosa serve sapere**: nome e forma del soggetto (persona fisica con partita
+IVA, ditta individuale, S.r.l., S.r.l.s.), sede, partita IVA, indirizzo di posta
+elettronica ufficiale.
+**Perché blocca**: senza un soggetto, la Parte VI non ha un titolare, il foro
+dell'art. 32.4 non si può scrivere, e in caso di lite risponderebbe Marco con il
+proprio patrimonio. È anche la prima domanda che farà il commercialista.
+
+**M2 — I nomi dei ruoli nel testo pubblico.** *(art. 2.9)*
+**Proposta di Work**: **non** metterli. Scrivere «i ruoli sono attribuiti da
+Immaginia; l'elenco aggiornato è disponibile su richiesta», e tenere i nomi in una
+procedura interna.
+**Alternativa**: nominarli, il che dà un'impressione di trasparenza ma obbliga a
+modificare il contratto ogni volta che una persona entra o esce.
+
+**M3 — Come si spiega la differenza fra Comunità e Gallery.** *(art. 8,
+contraddizione 1)*
+**Proposta di Work**: due schermate di cessione **visibilmente diverse**, ognuna
+con la propria frase in grande — «chiunque potrà aprire e modificare questo
+Template» per la Comunità, «nessuno potrà rielaborare la tua immagine senza il tuo
+permesso» per la Gallery.
+**Alternativa**: uniformare le due regole, che però costringerebbe a rendere il
+riuso facoltativo anche sui Template — e un Template che non si può aprire non è
+un Template.
+
+**M4 — L'autore può rifiutare il livello a pagamento?** *(art. 11)*
+**Proposta di Work**: **sì**, con una spunta alla cessione («questo Template deve
+restare accessibile a tutti»). Costa poco, si racconta bene, e toglie di mezzo la
+parte più attaccabile dell'art. 11 (domanda **A3**).
+**Alternativa**: nessuna opzione, scelta interamente di Immaginia. Più semplice
+da costruire, ma è la versione che un legale guarderà con più attenzione.
+
+**M5 — Chi ha già usato un Template ritirato lo conserva?** *(art. 12.3)*
+⚠️ **È la decisione più importante del documento.**
+**Proposta di Work**: **sì, lo conserva.** Altrimenti si romperebbero lavori già
+stampati, già consegnati, già pubblicati, e nessun professionista userebbe mai un
+Template della Comunità.
+**Il costo, detto per intero**: l'autore **non può richiamare del tutto la propria
+opera**, e questo va scritto nella schermata di cessione a caratteri leggibili.
+**Alternativa**: ritiro con effetto pieno e obbligo di sostituzione entro un
+termine per chi lo ha usato. Work la sconsiglia: sposta un problema di Immaginia
+sulle spalle dei suoi clienti.
+
+**M6 — L'autore riceve qualcosa?** *(art. 14.4)*
+**Proposta di Work**: **niente denaro oggi**, detto senza giri di parole («cedere
+un Template è gratuito e volontario, non è un lavoro retribuito»), e **nessuna
+promessa per il futuro**.
+**Alternative**: (b) riconoscimento non monetario — badge, mesi di Pro gratuiti,
+posizione nel catalogo — che costa poco e motiva molto, ed è la strada che Work
+suggerirebbe **per seconda**; (c) compenso in denaro legato ai riusi, che richiede
+contabilità, fatture, ritenute e un contratto separato: non prima di avere
+volumi.
+**Attenzione**: una frase come «potremmo introdurre forme di remunerazione» crea
+un'aspettativa che poi costa. Meglio il silenzio.
+
+**M7 — Contenuti per adulti nella Comunità.** *(art. 16.3)*
+**Proposta di Work**: **no**, nessun contenuto pornografico o sessualmente
+esplicito, con l'eccezione del nudo artistico, medico o didattico chiaramente
+tale. È la scelta di Canva e degli strumenti generalisti.
+**Alternativa**: ammetterli dietro un filtro e una verifica dell'età — che
+significa costruire la verifica dell'età, il filtro, e una moderazione molto più
+cara, per un pubblico che non è quello di Immaginia.
+
+**M8 — Si dichiarano tempi di risposta alle segnalazioni?** *(art. 20.4)*
+**Proposta di Work**: **sì, ma come obiettivo e non come garanzia**, e diverso per
+gravità: 24 ore per i casi dell'art. 19, 7 giorni per gli altri.
+**Alternativa**: restare su «senza ritardo ingiustificato», che è più prudente ma
+comunica poco.
+**Attenzione**: un tempo scritto è una promessa che qualcuno conterà. Con tre
+amministratori e nessun moderatore a tempo pieno, promettere 24 ore su tutto
+sarebbe una promessa che si rompe da sola.
+
+**M9 — Il foro per gli Utenti professionisti.** *(art. 32.4)*
+**Proposta di Work**: il luogo in cui avrà sede il soggetto della decisione
+**M1**. Dipende da quella.
+
+**M10 — Potere editoriale o scudo dell'ospitante?** *(art. 34, domanda A15)*
+**Proposta di Work**: mantenere il potere editoriale pieno — scegliere, ordinare,
+mettere in evidenza — perché è ciò che rende un catalogo buono invece che un
+magazzino, e compensare il rischio con una moderazione rapida e documentata (Parte
+IV), che è il vero scudo pratico.
+**Alternativa**: catalogo neutro con ordinamenti automatici e nessuna scelta
+umana. Più sicuro sulla carta, molto peggiore come prodotto.
+**Da decidere dopo la risposta ad A15**, non prima.
+
+**M11 — Preavviso se si chiude un servizio.** *(art. 40.1)*
+**Proposta di Work**: **90 giorni**. È una promessa forte, e la chiusura di un
+servizio è il momento in cui la reputazione si gioca tutta.
+**Alternative**: 60 giorni, o 30 come minimo praticabile.
+**Attenzione**: vincola in un momento in cui, di solito, le risorse mancano.
+
+**M12 — Che ne è dei Template quando l'Utente chiude l'account.** *(art. 41.2)*
+**Proposta di Work**: **(a) oggi restano pubblicati**, con l'attribuzione che può
+diventare «autore non più iscritto», e **(c) si chiede all'Utente** appena la
+procedura di chiusura verrà rifatta.
+**Perché non (b) — ritiro automatico di tutto**: svuota il catalogo a ogni
+partenza, e soprattutto **apre una porta**, perché chiudere l'account diventerebbe
+il modo rapido per far sparire un Template contestato.
+**Da coordinare con la risposta ad A18**.
+
+---
+
+<a id="fonti"></a>
+# Fonti consultate
+
+**Per i cavilli della tabella C1-C14 e S1-S6** sono state consultate, il 17
+agosto 2026, le condizioni pubbliche di: **Canva** (Contributor Agreement e Terms
+of Use), **Envato Elements** (Author Terms e licenza degli abbonati), **Figma**
+(Community Terms e licenze delle risorse), **Shutterstock** (Contributor/Submitter
+Terms), **Adobe Stock**, **Freepik**, **Etsy** (Seller Policy, per la struttura
+delle regole di comportamento).
+
+> ⚠️ **DA VERIFICARE CON IL LEGALE — limite dichiarato della ricerca.** Parte di
+> queste informazioni proviene da riassunti e da pagine di aiuto, **non sempre
+> dal testo integrale della clausola**, e le condizioni cambiano spesso.
+> **Nessuna riga della tabella dei cavilli deve essere usata come prova di che
+> cosa scrive oggi quella piattaforma**: serve come traccia degli argomenti da
+> coprire. Prima di fondare una scelta su una di quelle righe, va letto il
+> documento originale alla data in cui si decide.
+
+**Per le norme europee e per le nove piattaforme di intelligenza artificiale** le
+fonti primarie, con i collegamenti, stanno già in
+`docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md`, capitolo «Fonti primarie consultate»
+(12 agosto 2026): GDPR e articolo 17, orientamenti dell'EDPB, direttiva 93/13/CEE
+sulle clausole abusive, direttiva 2019/770 sui contenuti digitali, Digital
+Services Act, articolo 50 dell'AI Act, documenti del Parlamento europeo sul
+diritto d'autore e AI, sentenza della Corte di giustizia sull'originalità.
+**Non sono state ricopiate qui**: si aggiornano in un posto solo.
+
+**Documenti interni richiamati da questa bozza**:
+
+| Documento | Che cosa se ne è preso |
+|---|---|
+| `docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md` | proprietà del risultato AI (art. 5.3), licenza a strati e usi che richiedono consenso separato (art. 9), potere editoriale contro potere disciplinare (art. 7.4 e 18), scala delle misure (art. 18.1), matrice delle durate (art. 29.3), procedura per le autorità (art. 30.2), cavilli S1-S4 dal capitolo «Confronto con il mercato» |
+| Roadmap, voce **129** | Gallery dei prompt migliori: gli stati privato/candidato/pubblicato dell'art. 6.4 |
+| Roadmap, voce **130** | Patto legale e conservazione: è la voce che questa bozza serve |
+| Roadmap, voce **135** | Archivio legale separato: art. 12.5 e art. 29 |
+| Roadmap, voce **125** | Community con ricerca, autori e moderazione: la Parte IV ne è la regola |
+| Roadmap, voce **142** | Template professionali, community e contributori: il programma di cui questa bozza è la parte legale |
+| Roadmap, voce **157** | Chi entra nel pannello: la distinzione admin/superuser dell'art. 2.8 |
+
+---
+
+## Che cosa manca a questa bozza
+
+Detto per intero, perché chi la legge deve saperlo:
+
+1. **Non c'è il soggetto giuridico** (decisione **M1**): senza, il contratto non
+   ha una parte.
+2. **Non è stato letto il testo attuale delle Condizioni generali già online**,
+   quindi la gerarchia dell'art. 3.2 potrebbe contraddirle. Va fatto prima di
+   portare la bozza all'avvocato.
+3. **Non c'è il testo della licenza tipo dell'art. 10.2** come documento a sé:
+   qui ne è descritto il contenuto, ma la scheda di ogni Template dovrà mostrarne
+   una versione breve e leggibile, che va scritta.
+4. **Non ci sono le schermate**: gli articoli 6.2, 12.3 e 41.2 rimandano a
+   informazioni che l'Utente deve vedere **prima** di decidere. Un contratto
+   corretto con una schermata che non dice le stesse cose vale poco.
+5. **Non è stata verificata la fattibilità tecnica** di alcune promesse — il
+   registro immodificabile dell'art. 27.3, il ripristino «nello stato in cui era»
+   dell'art. 26.4, l'esportazione dell'art. 18.4. Prima di pubblicarle, vanno
+   guardate dal lato del codice.
