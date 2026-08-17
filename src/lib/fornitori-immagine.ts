@@ -80,12 +80,23 @@ const misuraSensata = ({ width, height }: Misura): boolean =>
 export const FAL_LATO_MASSIMO = 14_142;
 
 /**
- * Il fornitore che usiamo, nominato.
+ * ⛔ NON È PIÙ IL FORNITORE CHE USIAMO, e dal 17/8 la rotta non lo chiama mai.
  *
- * ⚠️ `image_size` e NON `width` / `height`: nello schema di `fal-ai/flux/schnell`
- * quei due nomi **non esistono**. Passarli è esattamente il difetto di questa
- * voce — campi che il fornitore scarta senza dirlo, e una misura predefinita al
- * loro posto.
+ * Resta scritto qui per due ragioni, e nessuna delle due è «magari domani»:
+ *   1. il suo contratto è la MEMORIA del difetto della voce 106 — `image_size` e
+ *      non `width`/`height` — e `tests/fornitori-immagine.test.ts` la usa come
+ *      controllo positivo: un finto fornitore fedele a quello schema mostra che
+ *      il payload vecchio sbagliava la misura. Cancellarlo cancellerebbe la
+ *      prova che il difetto era reale;
+ *   2. se un giorno si decidesse di pagare un Inference Provider, questa è la
+ *      riga da rileggere, con l'indirizzo dello schema e la data.
+ *
+ * ⚠️ Perché non si usa: MISURATO il 17/8/2026 sull'API ufficiale (vedi
+ * `FORNITORI_SCARTATI`), `black-forest-labs/FLUX.1-schnell` non ha nessun
+ * mapping `hf-inference`. Tutti e cinque i fornitori vivi sono a consumo:
+ * chiamarne uno vuol dire spendere, e la voce 106 chiede una strada **diretta e
+ * gratuita**. Chi ricollegasse questo contratto alla rotta lo scoprirebbe da
+ * `tests/flux-space-106.test.ts`, che conta gli indirizzi contattati.
  */
 export const FAL: ContrattoFornitore<
   "fal-ai",
@@ -109,12 +120,13 @@ export const FAL: ContrattoFornitore<
 };
 
 /**
- * Il ripiego gratuito: lo Space ufficiale, via API Gradio.
+ * ✅ IL FORNITORE PRIMARIO dal 17/8: lo Space ufficiale, via API Gradio.
  *
  * Qui i parametri sono POSIZIONALI, quindi il contratto non è un oggetto ma
  * l'ordine: `infer(prompt, seed, randomize_seed, width, height, steps)`.
- * Questo modulo se ne occupa lo stesso — perché la domanda «questo fornitore sa
- * fare questa misura?» va fatta a **entrambe** le strade, non solo alla prima.
+ * La domanda «questo fornitore sa fare questa misura?» si fa comunque, e prima
+ * di toccare la rete: una misura che non si può chiedere si ferma **prima** di
+ * consumare la quota, non si scopre misurando il file tornato indietro.
  */
 export const SPACE: ContrattoFornitore<
   "space-flux-schnell",
@@ -125,26 +137,34 @@ export const SPACE: ContrattoFornitore<
   misuraIn: (misura) =>
     misuraSensata(misura) ? { width: misura.width, height: misura.height } : null,
   prova:
-    "https://black-forest-labs-flux-1-schnell.hf.space/gradio_api/info — letto " +
-    "il 13/8/2026: `/infer` prende (prompt: str, seed: float, randomize_seed: " +
-    "bool, width: float, height: float, num_inference_steps: float). La firma " +
-    "è quella su cui il ripiego era già scritto: quella strada non è mai stata " +
-    "rotta.",
+    "https://black-forest-labs-flux-1-schnell.hf.space/gradio_api/info — " +
+    "RILETTO il 17/8/2026 (prima lettura 13/8): `/infer` prende (prompt: str, " +
+    "seed: number [predefinito 0], randomize_seed: bool [true], width: number " +
+    "[1024], height: number [1024], num_inference_steps: number [4]) e " +
+    "restituisce (Result: ImageData con `path` e `url`, Seed: number). Le " +
+    "misure NASCONO native: provato dal vivo il 16/8 con generazioni reali " +
+    "(commit 83cfc4af) — 1216×688 e 688×1216 esatti, quadrato compreso.",
 };
 
 /**
- * Perché gli altri quattro fornitori vivi per questo modello non sono qui.
+ * Perché nessuno degli Inference Provider è la strada, e perché non lo è più
+ * nemmeno fal-ai.
  *
- * ⚠️ Le due voci dicono cose DIVERSE, e la differenza è tutta:
- *   · «misurato» = ho letto lo schema, e so che cosa succede;
- *   · «non verificato» = NON ho potuto leggerlo (serve una chiave che qui non
- *     c'è), quindi non so se accetta `width`/`height`. Non lo uso proprio per
- *     questo: un fornitore che *forse* capisce la misura è la stessa scommessa
- *     da cui nasce la voce 106.
+ * ⚠️ Le due etichette dicono cose DIVERSE, e la differenza è tutta:
+ *   · «MISURATO» = l'ho letto, e so che cosa succede;
+ *   · «NON VERIFICATO» = NON ho potuto leggerlo (serve una chiave che qui non
+ *     c'è), quindi non so se accetta la misura. Non lo uso proprio per questo:
+ *     un fornitore che *forse* capisce la misura è la stessa scommessa da cui
+ *     nasce la voce 106.
  *
- * L'elenco dei cinque viene da
- * https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell?expand[]=inferenceProviderMapping
- * letto il 13/8/2026.
+ * ⚠️ LA RIGA CHE DECIDE TUTTO, misurata il 17/8/2026 su
+ * https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell?expand[]=inferenceProviderMapping :
+ * la risposta elenca CINQUE mapping — `nscale`, `fal-ai`, `together`,
+ * `replicate`, `wavespeed`, tutti `"status":"live"` — e **nessuno si chiama
+ * `hf-inference`**. Cioè per questo modello non esiste nessuna strada
+ * «inclusa» sul router: ogni nome di quell'elenco è un fornitore a consumo.
+ * Da qui la decisione: si genera sullo Space ufficiale, che è ospitato da
+ * Hugging Face e attinge alla quota ZeroGPU dell'account.
  */
 export const FORNITORI_SCARTATI = [
   {
@@ -152,31 +172,71 @@ export const FORNITORI_SCARTATI = [
     perche:
       "MISURATO: non è un fornitore. È «il primo dell'ordine salvato su " +
       "hf.co/settings/inference-providers», cioè la scelta di chi genera " +
-      "l'immagine delegata a un'impostazione fuori da questo repository.",
+      "l'immagine delegata a un'impostazione fuori da questo repository. E " +
+      "siccome nessuno dei cinque è gratuito, «auto» non può nemmeno per caso " +
+      "scegliere una strada che non spende.",
+  },
+  {
+    id: "fal-ai",
+    perche:
+      "MISURATO: il 17/8/2026 è vivo (`\"status\":\"live\"`, providerId " +
+      "`fal-ai/flux/schnell`) e il suo schema lo conosciamo — è il contratto " +
+      "`FAL` qui sopra. Non si usa lo stesso perché è un Inference Provider a " +
+      "CONSUMO: la voce 106 chiede una generazione diretta e gratuita, e " +
+      "questa è una spesa. In più il 16/8 rispondeva 401 su tutto con il " +
+      "token di produzione (prova viva, commit 83cfc4af), quindi la strada " +
+      "era anche morta oltre che a pagamento.",
   },
   {
     id: "replicate",
     perche:
       "NON VERIFICATO: lo schema di `black-forest-labs/flux-schnell` su " +
       "api.replicate.com risponde 401 senza chiave, e una chiave qui non c'è. " +
-      "Non so se accetta `width`/`height`.",
+      "Non so se accetta `width`/`height`. È comunque a consumo.",
   },
   {
     id: "wavespeed",
     perche:
-      "NON VERIFICATO: schema non letto. Non so se accetta `width`/`height`.",
+      "NON VERIFICATO: schema non letto. Non so se accetta `width`/`height`. " +
+      "È comunque a consumo.",
   },
   {
     id: "together",
     perche:
-      "NON VERIFICATO: schema non letto. Non so se accetta `width`/`height`.",
+      "NON VERIFICATO: schema non letto. Non so se accetta `width`/`height`. " +
+      "È comunque a consumo.",
   },
   {
     id: "nscale",
     perche:
-      "NON VERIFICATO: schema non letto. Non so se accetta `width`/`height`.",
+      "NON VERIFICATO: schema non letto. Non so se accetta `width`/`height`. " +
+      "È comunque a consumo.",
   },
 ] as const;
+
+/**
+ * Gli indirizzi che una generazione «diretta e gratuita» non deve toccare.
+ *
+ * ⚠️ `huggingface.co` è nell'elenco, e non è zelo: è l'indirizzo da cui il
+ * client ufficiale SCARICA l'elenco dei fornitori a pagamento prima di
+ * sceglierne uno. Contattarlo vuol dire che la scelta di chi genera l'immagine
+ * è tornata fuori da questo repository — cioè il difetto della voce 106.
+ *
+ * Serve alle prove, che contano gli indirizzi contattati davvero: un elenco
+ * scritto qui e letto lì è l'unico modo perché la regola e la sua verifica non
+ * possano divergere.
+ */
+export const OSPITI_A_CONSUMO: readonly string[] = [
+  "huggingface.co",
+  "router.huggingface.co",
+  "fal.run",
+  "queue.fal.run",
+  "rest.alpha.fal.ai",
+  "api.replicate.com",
+  "api.together.xyz",
+  "inference.api.nscale.com",
+  "api.wavespeed.ai",
+];
 
 /**
  * La riga da scrivere nel registro quando un'immagine è arrivata: quale

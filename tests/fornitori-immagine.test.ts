@@ -14,9 +14,6 @@
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { IMAGE_RATIOS } from "@/lib/image-prompt";
 import { confrontaProporzioni } from "@/lib/proporzioni-immagine";
@@ -24,6 +21,7 @@ import {
   FAL,
   FAL_LATO_MASSIMO,
   FORNITORI_SCARTATI,
+  OSPITI_A_CONSUMO,
   SPACE,
   rigaDiRegistro,
   type ContrattoFornitore,
@@ -159,7 +157,11 @@ describe("il contratto di fal-ai", () => {
   });
 });
 
-describe("tutte e due le strade sanno fare tutti i preset", () => {
+describe("i cinque preset sono esprimibili da tutti e due i contratti scritti", () => {
+  // ⚠️ Dal 17/8 la STRADA è una sola (lo Space). `FAL` resta qui come contratto
+  // documentato e come controllo positivo del difetto: se un preset nuovo non
+  // fosse esprimibile nemmeno dalla strada viva, questa prova diventa rossa
+  // prima che qualcuno lo offra nell'interfaccia.
   const strade: ContrattoFornitore[] = [FAL, SPACE];
   for (const strada of strade) {
     for (const preset of IMAGE_RATIOS) {
@@ -223,59 +225,52 @@ describe("la riga di registro", () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// IL CANCELLO SULLA ROTTA.
+// IL CANCELLO SULLA ROTTA — DOV'È ANDATO, E PERCHÉ NON È PIÙ QUI (17/8).
 //
-// Tutto ciò che sta sopra prova un modulo puro, e resterebbe verde anche se
-// domani qualcuno riscrivesse la rotta com'era il 12/8: `provider: "auto"` e i
-// due parametri generici. È successo davvero, ed è il motivo per cui la voce
-// 106 è stata aperta due volte.
+// Fino al 17/8 questo file finiva leggendo il TESTO di `api/ai.ts` e cercandoci
+// dentro `provider: FAL.id`. Quella prova è stata tolta, e non per comodità:
+// una ricerca testuale non sa chi viene contattato. Restava verde con la riga
+// scritta giusta dentro una funzione che nessuno chiamava, e restava verde se
+// il router portava altrove — cioè non poteva accorgersi di nessuna delle due
+// riaperture della voce 106.
 //
-// Qui si guarda il sorgente della rotta. È una misura grossolana — legge del
-// testo, non esegue niente — ma è l'unica che vede *quel* ritorno indietro,
-// perché la prova in browser finge la rotta a livello di rete e quindi il
-// corpo mandato al fornitore non lo attraversa mai.
+// ⚠️ LA GARANZIA ADESSO È IN `tests/flux-space-106.test.ts`, e ha una forma
+// diversa: chiama la ROTTA VERA con un `fetch` sostituito e **conta gli
+// indirizzi contattati**. La regressione che questa prova non vedeva — la rotta
+// che torna a passare da un fornitore a consumo — lì è rossa per misura, non
+// per lettura. È stato verificato prima di togliere questa: col codice del 16/8
+// quel file falliva su 11 casi, e il primo indirizzo contattato era
+// `huggingface.co`.
 //
-// ⚠️ L'ultimo caso è il CONTROLLO POSITIVO: se il filtro smettesse di trovare
-// anche una stringa che c'è di sicuro, i due divieti qui sopra passerebbero per
-// il motivo sbagliato — «non l'ho trovata» invece di «non c'è».
+// Ciò che resta qui è quello che un modulo puro può davvero dire di sé.
 // ─────────────────────────────────────────────────────────────────────────────
-const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SORGENTE_ROTTA = readFileSync(
-  path.join(RADICE, "src", "app", "api", "[[...route]]", "ai.ts"),
-  "utf8",
-);
 
-describe("la rotta chiede la misura nella lingua del fornitore", () => {
-  it("nomina il fornitore invece di lasciar scegliere «auto»", () => {
-    assert.ok(
-      SORGENTE_ROTTA.includes("provider: FAL.id"),
-      "la rotta deve nominare il fornitore",
-    );
+describe("lo Space non è un fornitore a consumo travestito", () => {
+  it("il suo indirizzo non è nessuno di quelli a consumo", () => {
     assert.equal(
-      SORGENTE_ROTTA.includes('provider: "auto"'),
+      OSPITI_A_CONSUMO.includes(SPACE.modello),
       false,
-      "«auto» delega la scelta a un'impostazione fuori da questo repository",
+      `«${SPACE.modello}» è nell'elenco degli indirizzi a consumo: non è la strada gratuita`,
     );
   });
 
-  it("passa dal contratto, invece di costruire i parametri a mano", () => {
-    assert.ok(SORGENTE_ROTTA.includes("FAL.misuraIn"), "la misura viene dal contratto");
-    assert.ok(SORGENTE_ROTTA.includes("SPACE.misuraIn"), "anche il ripiego passa di lì");
-  });
-
-  it("non manda più width/height come parametri al modello", () => {
-    assert.equal(
-      SORGENTE_ROTTA.includes("width: size.width"),
-      false,
-      "`width` non esiste nello schema del fornitore: mandarlo è il difetto della voce 106",
-    );
-    assert.equal(SORGENTE_ROTTA.includes("height: size.height"), false);
-  });
-
-  it("il filtro sa vedere: una stringa che c'è di sicuro viene trovata", () => {
+  it("l'elenco degli indirizzi a consumo non è vuoto: se lo fosse, la prova di rotta non proverebbe niente", () => {
+    // ⚠️ CONTROLLO POSITIVO dell'elenco. `tests/flux-space-106.test.ts` afferma
+    // «nessuno di questi indirizzi è stato contattato»: con un elenco vuoto
+    // quell'affermazione sarebbe vera sempre, e per il motivo sbagliato.
+    assert.ok(OSPITI_A_CONSUMO.length >= 5);
     assert.ok(
-      SORGENTE_ROTTA.includes("generate-image"),
-      "se questo caso è rosso, i tre qui sopra non provano niente",
+      OSPITI_A_CONSUMO.includes("huggingface.co"),
+      "manca l'indirizzo da cui il client ufficiale scarica l'elenco dei fornitori",
     );
+    assert.ok(OSPITI_A_CONSUMO.includes("router.huggingface.co"));
+  });
+
+  it("ogni fornitore scartato ha una riga che dice da quale parte sta", () => {
+    // fal-ai è passato fra gli scartati il 17/8, ed è MISURATO: lo schema lo
+    // conosciamo, il motivo per cui non si usa è che si paga.
+    const fal = FORNITORI_SCARTATI.find((f) => f.id === "fal-ai");
+    assert.ok(fal, "fal-ai non è più il primario: deve stare fra gli scartati");
+    assert.match(fal.perche, /^MISURATO:/);
   });
 });
