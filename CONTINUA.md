@@ -89,8 +89,12 @@ pubblicazione, che è di Marco.
 ## 17 agosto (notte, seconda parte) — ZCode: il blocco due
 
 - **157** i ruoli del pannello /Admin — ⚠️ **quella notte era «solo il
-  superuser», e non è più così**: il 17/8 Marco si è corretto («157
-  entrambi») e la voce è stata rifatta, vedi il blocco qui sopra;
+  superuser», e non è più così.** Il 17/8 Marco si è corretto («157
+  entrambi») e la voce è stata rifatta: **admin e superuser entrano
+  entrambi** in /Admin, **solo il superuser cambia i ruoli e rivendica il
+  superuser** (`claim-superuser` chiuso all'admin), e la chiave d'avvio apre
+  soltanto a trono vuoto, cioè al primo avvio quando nessun superuser esiste
+  ancora. Integrata nel `main` locale con `9eec0330`, **non pubblicata**;
   **158** convertire video in
   audio per davvero (MP3/WAV, pagina pubblica in sitemap); **131** prima
   tranche: la conservazione fallita si vede, si ritenta senza pagare due
