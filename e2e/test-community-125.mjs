@@ -227,10 +227,67 @@ const abortiVoluti = new Set();
 const guasti = [];
 /** Le rotte del GUSCIO servite con una risposta dichiarata (stampate a fine corsa). */
 const guscioServito = [];
+/** Gli errori attesi effettivamente OSSERVATI, con la pagina che li ha visti. */
+const erroriAttesiOsservati = [];
 /** I prefetch annullati DOPO la scena: si classificano, non si perdonano in blocco. */
 const annullateAllaChiusura = [];
 /** I guasti PRODOTTI DI PROPOSITO da un controllo: si tolgono per indice e si stampano. */
 const guastiVoluti = [];
+
+// ── GLI ERRORI DI CONSOLE CHE QUESTA SCENA PRODUCE APPOSTA ──────────────────
+// ⚠️ NON E' UN FILTRO, ED E' IMPORTANTE CHE NON LO DIVENTI. Due risposte di
+// questa scena sono finte SBAGLIATE di proposito — un 401 per provare che il
+// cuore torna indietro, un 503 per provare che la segnalazione fallita si
+// vede — e il browser, davanti a una `fetch` che finisce male, scrive SEMPRE
+// un «Failed to load resource» in console. Quell'errore non e' un difetto del
+// prodotto: e' l'effetto voluto della finta, e senza di lui la scena non
+// starebbe provando niente.
+//
+// Perche' l'elenco e' fatto cosi':
+//   · PUNTUALE — si dichiara l'URL ESATTO e il CODICE ESATTO. Non «i 401»,
+//     non «le rotte della community»: quei due indirizzi, quei due numeri. Un
+//     401 su qualunque altra rotta resta un guasto, e la corsa diventa rossa.
+//   · VERIFICATO — ogni voce ha un minimo, e a fine corsa si controlla che sia
+//     stata OSSERVATA. Se domani la finta smettesse di rispondere male, o la
+//     pagina smettesse di chiamarla, la riga corrispondente diventa ROSSA
+//     invece di sparire in silenzio: e' la differenza fra un'eccezione
+//     dichiarata e un errore nascosto sotto il tappeto.
+//   · MOTIVATO — ogni voce dice chi produce l'errore e quale prova lo esige.
+const ERRORI_ATTESI = [
+  {
+    percorso: "/api/planner-styles/gallery/p2/favorite",
+    stato: 401,
+    minimo: 1,
+    perche:
+      "la TABELLA finge Unauthorized su p2 (riga «POST …/favorite»): serve a provare che il cuore " +
+      "torna indietro CON il conteggio quando la scrittura fallisce",
+    visto: 0,
+  },
+  {
+    percorso: "/api/planner-styles/gallery/p1/report",
+    stato: 503,
+    minimo: 1,
+    perche:
+      "la TABELLA finge 503 alla TERZA segnalazione: serve a provare che la segnalazione fallita " +
+      "si dichiara invece di sembrare riuscita",
+    visto: 0,
+  },
+];
+
+/**
+ * Riconosce UNA voce dell'elenco qui sopra, e solo per corrispondenza esatta
+ * di indirizzo e codice. Tutto il resto torna indietro come `null`, cioe'
+ * guasto.
+ */
+const erroreAtteso = (messaggio) => {
+  const url = messaggio.location() && messaggio.location().url ? messaggio.location().url : "";
+  const testo = messaggio.text();
+  return (
+    ERRORI_ATTESI.find(
+      (a) => url === `${BASE_URL}${a.percorso}` && testo.includes(`status of ${a.stato}`),
+    ) ?? null
+  );
+};
 // ── I PREFETCH SPECULATIVI DI NEXT: RICONOSCIUTI DALLE INTESTAZIONI ─────────
 // ORIGINE, LETTA NEL PACCHETTO INSTALLATO E NON DEDOTTA. In Next 15.5.21 il
 // prefetch dell'App Router NON e' un documento: lo manda `fetch()` da
@@ -533,6 +590,43 @@ try {
     // scelta; `src/features/brand/api/brand-query.ts:41` legge `data` e `kit`.
     ["**/api/preferenze/tema**", { data: null }],
     ["**/api/brand**", { data: null, kit: [] }],
+    // ⚠️ IL PROFILO DELL'AUTORE. La scena 11 preme il collegamento e ATTERRA
+    // su /u/ada: quella pagina legge `/api/social/profile/<handle>`
+    // (src/app/u/[handle]/profile-client.tsx:131) e senza database la rotta
+    // risponde 503 — di nuovo la sandbox, non la voce 125.
+    // Non si risponde 404: il client lo gestisce (`setState("notfound")`), ma
+    // il browser scriverebbe comunque un «Failed to load resource» in console,
+    // cioe' si sposterebbe il difetto invece di toglierlo.
+    // La forma viene dal LETTORE, non inventata: `json.profile` (obbligatorio,
+    // altrimenti la pagina si dichiara inesistente), `designs` e `attestati`.
+    // `isSelf: false` di proposito — con `true` la pagina chiederebbe anche le
+    // richieste di amicizia, cioe' una rotta in piu' che questa scena non
+    // vuole ne' finge.
+    [
+      "**/api/social/profile/**",
+      {
+        profile: {
+          handle: "ada",
+          name: "Ada",
+          image: null,
+          bio: null,
+          country: null,
+          website: null,
+          publicEmail: null,
+          links: [],
+          followerCount: 0,
+          followingCount: 0,
+          friendCount: 0,
+          isFollowing: false,
+          isSelf: false,
+          friendStatus: "none",
+          blockedByMe: false,
+          mutedByMe: false,
+        },
+        designs: [],
+        attestati: [],
+      },
+    ],
     ["**/api/mcp/tokens**", { data: [] }],
     ["**/api/social/notifications**", { notifications: [], unread: 0 }],
     ["**/api/social/messages/unread-count**", { unread: 0 }],
@@ -630,6 +724,16 @@ try {
       // e il 15/8 sono servite due corse per scoprire quali rotte fossero.
       if (m.type() === "error") {
         const dove = m.location() && m.location().url ? ` [${m.location().url}]` : "";
+        // ⚠️ L'ordine conta: si CONTA l'atteso e si esce, ma solo per la
+        // coppia esatta indirizzo+codice dichiarata in `ERRORI_ATTESI`. Ogni
+        // altro errore — compreso un 401 sulla stessa rotta con un altro
+        // codice, o lo stesso codice su un'altra rotta — resta un guasto.
+        const atteso = erroreAtteso(m);
+        if (atteso) {
+          atteso.visto += 1;
+          erroriAttesiOsservati.push(`${nome}: ${atteso.stato} su ${atteso.percorso}`);
+          return;
+        }
         guasti.push(`${nome}: console.error «${m.text()}»${dove}`);
       }
     });
@@ -1043,6 +1147,29 @@ try {
     await pagina.locator('[data-testid="planner-community-author-link"]').first().click();
     await arrivo;
     check(/\/u\/ada$/.test(pagina.url()), `il collegamento porta al profilo (${pagina.url()})`);
+    // ── CONTROLLO POSITIVO: IL SERVICE WORKER C'E' DAVVERO ──────────────────
+    // ⚠️ E' la premessa su cui poggia il contesto dedicato del controllo
+    // negativo qui sotto. Se un giorno il prodotto smettesse di registrare
+    // /sw.js, quel `serviceWorkers: "block"` resterebbe li' come una cautela
+    // senza ragione — e nessuno saprebbe piu' perche' c'era. Questa riga lo
+    // dice: diventa rossa il giorno in cui la premessa cade, e allora si
+    // rilegge la spiegazione invece di ereditarla.
+    let workerAlComando = false;
+    try {
+      await pagina.waitForFunction(
+        () => Boolean(navigator.serviceWorker && navigator.serviceWorker.controller),
+        null,
+        { timeout: 8000 },
+      );
+      workerAlComando = true;
+    } catch {
+      workerAlComando = false;
+    }
+    check(
+      workerAlComando,
+      "controllo positivo: il service worker prende il comando delle pagine del prodotto " +
+        "(e' il motivo per cui il controllo negativo qui sotto vuole un contesto suo)",
+    );
     await pagina.close();
   }
 
@@ -1062,8 +1189,29 @@ try {
   // stampa a fine corsa: nessuna riga sparisce in silenzio.
   // ⚠️ NON CARICA NESSUN DOCUMENTO: la navigazione e' annullata, quindi non
   // cambia il conto della telemetria di pagina piu' sopra.
+  // ⚠️ CONTESTO DEDICATO, E IL MOTIVO E' STATO MISURATO (17/8, non dedotto).
+  // Questo controllo girava nel contesto della scena e NON funzionava piu':
+  // `goto` non cadeva, il route non veniva colpito NEMMENO UNA VOLTA, e la
+  // pagina finiva tranquillamente su /sign-in. La causa e' il service worker:
+  // `src/components/service-worker-register.tsx:16` registra /sw.js, e appena
+  // una pagina del prodotto e' stata aperta il worker prende il controllo del
+  // contesto. Da quel momento le navigazioni passano da LUI, e le richieste di
+  // un service worker non attraversano i `page.route` — solo i `context.route`.
+  // Misurato su tre varianti, con questo stesso server:
+  //   A. page.route, worker attivo   → route colpito 0, `goto` non cade;
+  //   B. page.route, worker BLOCCATO → route colpito 1, `goto` cade;
+  //   C. ctx.route, worker attivo    → route colpito 1, ma il worker assorbe
+  //      l'annullamento e porta comunque la pagina a /sign-in: `goto` non cade.
+  // Quindi non basta spostare il route sul contesto (C): con un worker in
+  // mezzo, «una navigazione annullata fa cadere il goto» smette proprio di
+  // essere vera. Il controllo si fa dove la cosa che si vuole misurare esiste
+  // ancora — un contesto senza worker — e l'asserzione resta INTATTA, con lo
+  // stesso `sorveglia` e lo stesso elenco `guasti` di tutte le altre pagine.
+  // ⚠️ Non si tocca il prodotto: il service worker e' una funzione vera e le
+  // altre scene continuano a girare con lui acceso.
   {
-    const controllo = sorveglia(await ctx.newPage(), "controllo-navigazione");
+    const ctxControllo = await browser.newContext({ serviceWorkers: "block" });
+    const controllo = sorveglia(await ctxControllo.newPage(), "controllo-navigazione");
     await controllo.route(`${BASE_URL}/support`, (route) =>
       route.request().isNavigationRequest() ? route.abort("aborted") : route.fallback(),
     );
@@ -1075,6 +1223,7 @@ try {
       caduta = true;
     }
     await controllo.close();
+    await ctxControllo.close();
     check(caduta, "controllo negativo: la navigazione annullata fa cadere il «goto»");
     const nuovi = guasti.splice(primaDeiGuasti);
     const nostri = nuovi.filter(
@@ -1113,6 +1262,18 @@ try {
   }
 }
 check(guasti.length === 0, `nessun guasto di pagina (${guasti.join(" | ") || "nessuno"})`);
+// ⚠️ L'ALTRA META' DEL CASSETTO, E LA PIU' IMPORTANTE. Mettere da parte un
+// errore atteso vale solo se qualcuno controlla che sia arrivato davvero:
+// altrimenti il giorno in cui la finta smette di rispondere male — o la
+// pagina smette di chiamarla — la scena diventerebbe verde avendo provato una
+// cosa in meno. Qui l'assenza dell'errore atteso e' un FALLIMENTO.
+for (const atteso of ERRORI_ATTESI) {
+  check(
+    atteso.visto >= atteso.minimo,
+    `errore atteso e OSSERVATO: ${atteso.stato} su ${atteso.percorso} ` +
+      `(visto ${atteso.visto}, minimo ${atteso.minimo}) — ${atteso.perche}`,
+  );
+}
 check(impreviste.length === 0, `nessuna richiesta imprevista sotto /api/planner-styles (${impreviste.join(", ") || "nessuna"})`);
 check(scrittureFuori.length === 0, `nessuna scrittura fuori dal namespace (${scrittureFuori.join(", ") || "nessuna"})`);
 // Tetto SUPERIORE soltanto. Uno zero non e' un fallimento: la telemetria del
