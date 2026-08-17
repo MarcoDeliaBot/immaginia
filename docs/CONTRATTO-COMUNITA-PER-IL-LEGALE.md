@@ -531,10 +531,10 @@ contrattuali del servizio, indicati all'art. 3.
 
 # Parte III — Regole di condotta
 
-> Le regole della presente Parte si applicano a tutto ciò che è visibile agli
-> altri Utenti: Template della Comunità, titoli, descrizioni, commenti, nome
-> pubblico, immagine del profilo e messaggi fra Utenti. Ai Progetti privati si
-> applica il solo art. 16.
+*Ambito.* L'art. 15 si applica a tutto ciò che è visibile agli altri Utenti:
+Template della Comunità, titoli, descrizioni, commenti, nome pubblico, immagine
+del profilo e messaggi fra Utenti. L'art. 16 si applica all'uso del servizio nel
+suo complesso, compresi i Progetti privati.
 
 ## Art. 15 — Contenuti vietati nella Comunità
 
@@ -697,5 +697,185 @@ contrattuali del servizio, indicati all'art. 3.
 4. La segnalazione presentata in mala fede e in modo reiterato al fine di
    pregiudicare altri Utenti costituisce violazione dell'art. 15, comma 9, e può
    comportare la limitazione della facoltà di segnalare.
+
+---
+
+# Parte IV — Moderazione e reclamo
+
+## Art. 19 — Segnalazione di un contenuto
+
+1. Chiunque, anche in mancanza di un account, può segnalare un Template, un
+   commento o un profilo che ritenga contrario alla Parte III o alla legge.
+
+2. La segnalazione si effettua mediante il comando presente su ogni contenuto
+   pubblico e indica il contenuto interessato, la categoria della violazione,
+   scelta fra quelle di cui all'**Allegato C**, e le ragioni della segnalazione.
+   Se la segnalazione ha ad oggetto la violazione di un diritto d'autore o di un
+   marchio, essa indica altresì il titolare del diritto e il titolo su cui il
+   diritto si fonda.
+
+3. Il segnalante riceve conferma della ricezione con un numero di riferimento. Se
+   ha indicato un recapito, riceve altresì l'esito della decisione in forma
+   sintetica e priva di dati personali di terzi.
+
+4. Immaginia esamina le segnalazioni senza ritardo ingiustificato, con precedenza
+   per quelle relative ai casi di cui all'art. 18.
+   `[DA DEFINIRE: se dichiarare tempi obiettivo distinti per gravità, indicandoli
+   come obiettivo e non come garanzia.]`
+
+## Art. 20 — Procedimento
+
+1. Ogni segnalazione segue il procedimento seguente: ricezione, istruttoria del
+   Revisore, decisione del Moderatore, comunicazione motivata ai sensi dell'art.
+   24 ed eventuale reclamo ai sensi dell'art. 25.
+
+2. Prima di una decisione che comporti la rimozione di un contenuto o la
+   limitazione di un account, e salvi i casi di cui all'art. 18, l'autore riceve
+   la contestazione e può presentare le proprie osservazioni entro un termine
+   ragionevole.
+
+3. Immaginia può avvalersi di strumenti automatici per l'individuazione dei
+   contenuti vietati. La decisione che comporta la rimozione di un contenuto o la
+   limitazione di un account non è adottata sulla base del solo trattamento
+   automatizzato, salvi i casi di cui all'art. 18, comma 1, lettere a) e d), nei
+   quali il blocco immediato è automatico ed è riesaminato da una persona fisica
+   nel più breve tempo possibile.
+
+4. L'impiego di strumenti automatici è dichiarato. L'Utente destinatario di una
+   misura è informato dell'eventuale origine automatica del rilevamento.
+
+## Art. 21 — Revisore
+
+1. Il Revisore riceve le segnalazioni, ne verifica la comprensibilità e la
+   pertinenza, raccoglie gli elementi di contesto, chiede chiarimenti all'autore o
+   al segnalante e propone al Moderatore la decisione.
+
+2. Il Revisore può disporre autonomamente l'oscuramento cautelare di un Template
+   quando il caso sia riconducibile all'art. 18 e sia necessario un
+   approfondimento. La misura è temporanea ai sensi dell'art. 18, comma 3, è
+   comunicata all'autore come tale e non è annotata fra i precedenti disciplinari.
+
+3. Il Revisore non decide in via definitiva, non dispone rimozioni definitive, non
+   limita né sospende account e non ha poteri su Piani e quote.
+
+## Art. 22 — Moderatore
+
+1. Il Moderatore decide sulle segnalazioni, applica o esclude le misure di cui
+   all'art. 17, dispone la rimozione dei contenuti, le limitazioni e le
+   sospensioni, e redige la motivazione di cui all'art. 24.
+
+2. Il Moderatore non ha poteri su Piani, quote, prezzi, fatture, rimborsi, crediti
+   e ogni altra leva economica, ai sensi dell'art. 23.
+
+3. La chiusura dell'account di cui all'art. 17, comma 1, lettera e), è disposta
+   previa conferma di un secondo Moderatore o dell'Amministratore.
+
+## Art. 23 — Separazione delle funzioni
+
+1. Chi decide su un contenuto o su un account non ha il potere di modificare
+   Piano, quote, prezzo, fattura, rimborso o credito del medesimo Utente.
+
+2. Chi amministra Piani, quote e pagamenti non adotta misure di moderazione.
+
+3. Se per esigenze organizzative la medesima persona riveste entrambi i ruoli, non
+   può esercitarli sullo stesso caso e nei confronti dello stesso Utente e
+   trasmette il fascicolo ad altra persona. Il registro di cui all'art. 26 dà
+   conto della trasmissione.
+
+4. Nessuno decide su un caso che lo riguarda, e in particolare su una segnalazione
+   da lui presentata, su un contenuto proprio o su un Utente con il quale abbia un
+   rapporto personale o economico. In tali casi si astiene e ne dà atto nel
+   registro.
+
+5. L'Amministratore di sistema è soggetto ai commi che precedono e i suoi atti sono
+   annotati nel registro.
+
+## Art. 24 — Motivazione della decisione
+
+1. Quando rimuove un contenuto, limita, sospende o chiude un account, Immaginia
+   comunica all'Utente, in forma chiara e, ove possibile, nella lingua del suo
+   account:
+
+   a) la decisione adottata e il contenuto o l'account cui si riferisce;
+
+   b) la disposizione violata, con la sua illustrazione in forma comprensibile;
+
+   c) le ragioni per le quali quel contenuto viola quella disposizione, con
+   indicazione del fatto concreto e non della sola categoria;
+
+   d) se la decisione trae origine da una segnalazione o da un rilevamento
+   automatico;
+
+   e) la durata della misura, ove temporanea;
+
+   f) i mezzi di reclamo, il termine per proporlo e il procedimento successivo.
+
+2. Non soddisfano l'obbligo di cui al comma 1 le formule generiche prive di
+   riferimento al fatto concreto.
+
+3. La motivazione può essere limitata soltanto se la comunicazione è vietata dalla
+   legge, pregiudica un'indagine in corso, rivela dati personali di terzi o rende
+   eludibili misure di sicurezza. In tal caso l'Utente riceve almeno la categoria
+   della decisione e l'indicazione dei mezzi di reclamo.
+
+## Art. 25 — Reclamo interno
+
+1. L'Utente destinatario di una misura può proporre reclamo entro sessanta giorni
+   dalla comunicazione. Il medesimo diritto spetta al segnalante la cui
+   segnalazione sia stata respinta.
+
+2. Il reclamo si propone mediante il modulo raggiungibile dalla comunicazione
+   della decisione e da apposita pagina del sito. Non è richiesta alcuna forma
+   particolare: sono sufficienti il numero del caso e le ragioni del reclamo.
+
+3. Il reclamo è deciso da persona diversa da quella che ha adottato la decisione,
+   di ruolo pari o superiore. Ove ciò non sia possibile, il caso è riesaminato
+   integralmente e il registro dà atto che il riesame è stato compiuto dalla
+   medesima persona.
+
+4. Immaginia decide il reclamo senza ritardo ingiustificato e comunica un esito
+   motivato secondo i criteri di cui all'art. 24. In caso di accoglimento la
+   misura è revocata e, ove possibile, il contenuto è ripristinato nello stato
+   precedente, unitamente agli indicatori collegati.
+
+5. Se la misura si rivela infondata, è ripristinato quanto per suo effetto è stato
+   perduto, compresi la posizione nel catalogo, il periodo di abbonamento non
+   goduto e l'annotazione fra i precedenti disciplinari.
+
+6. Il reclamo interno non pregiudica il diritto dell'Utente di adire l'autorità
+   giudiziaria o un organismo di risoluzione alternativa delle controversie ai
+   sensi dell'art. 31.
+
+## Art. 26 — Registro delle decisioni
+
+1. Ogni atto di moderazione è annotato in un registro che indica: la persona e il
+   ruolo di chi ha agito, l'atto compiuto, la data, il contenuto o l'account
+   interessato, le ragioni dell'atto, l'impulso da cui è derivato, quale una
+   segnalazione, un rilevamento automatico, un'iniziativa interna o un ordine
+   dell'autorità, e l'esito dell'eventuale reclamo.
+
+2. Il registro comprende altresì le astensioni di cui all'art. 23, comma 4, e gli
+   accessi ai Progetti privati di cui all'art. 16, comma 6.
+
+3. Le annotazioni non sono modificabili dopo la scrittura. La correzione è
+   annotata in aggiunta e non in sostituzione.
+
+4. Il registro non è pubblico. L'Utente può chiedere le annotazioni che lo
+   riguardano; le annotazioni relative a terzi non gli sono comunicate.
+
+5. Le annotazioni sono conservate per il tempo indicato nell'Informativa sul
+   trattamento dei dati personali. `[DA DEFINIRE: durata della conservazione delle
+   annotazioni relative agli abusi e ai reclami e di quelle relative agli accessi
+   amministrativi.]`
+
+## Art. 27 — Trasparenza
+
+1. Immaginia pubblica con cadenza almeno annuale un rapporto sintetico contenente:
+   il numero delle segnalazioni ricevute per categoria, le misure adottate per
+   tipo, i reclami ricevuti e quelli accolti, le richieste ricevute dalle autorità
+   e quelle evase.
+
+2. Il rapporto è redatto in forma aggregata e non contiene dati che consentano
+   l'identificazione di una persona.
 
 ---
