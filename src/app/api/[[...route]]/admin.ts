@@ -239,16 +239,17 @@ const app = new Hono<{ Variables: AdminVariables }>()
     const { diagnosticaStorage } = await import("@/lib/server/storage-health");
     return c.json(await diagnosticaStorage());
   })
-  // AUTO-PROMOZIONE a superuser — SICURA, senza email nel codice:
-  //   • va già essere admin (allow): un utente qualunque non può tentare;
-  //   • se SUPERUSER_EMAIL è configurata, promuove SOLO chi ha quell'email
-  //     (la decisione di CHI è capo sta nella config, non in una lista che
-  //     scelgo io);
-  //   • se NON è configurata, funziona come BOOTSTRAP: promuove l'admin
-  //     richiedente SOLO finché nel sistema non esiste ancora ALCUN superuser,
-  //     poi si chiude da sé (409 "already-set").
+  // AUTO-PROMOZIONE a superuser — LA SCALA VERSO L'ALTO È CHIUSA (17/8):
+  //   • la guardia è `allowSuper`, NON `allow`: fino al 17/8 bastava il ruolo
+  //     admin, cioè un amministratore semplice si dava da solo il grado di
+  //     capo. Ora prende 401 qui, pur entrando in tutto il resto del pannello.
+  //     Il perché per esteso sta in `lib/server/admin-auth.ts`, fonte unica;
+  //   • resta aperta al BOOTSTRAP (chiave d'avvio finché nessun superuser
+  //     esiste): è l'unico modo di creare il primo;
+  //   • se SUPERUSER_EMAIL è configurata promuove SOLO quell'email; se non lo
+  //     è, si chiude da sé a trono occupato (409 "already-set").
   .get("/claim-superuser", async (c) => {
-    if (!(await allow(c))) return c.json({ ok: false, error: "Unauthorized" }, 401);
+    if (!(await allowSuper(c))) return c.json({ ok: false, error: "Unauthorized" }, 401);
     const envOwners = (process.env.SUPERUSER_EMAIL ?? "")
       .toLowerCase()
       .split(/[,\s]+/)

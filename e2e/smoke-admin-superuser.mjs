@@ -1,14 +1,17 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// VOCE 157 — solo il superuser entra in /Admin (17/8)
+// VOCE 157 «entrambi» — chi apre /Admin (17/8)
 //
-// Tre esiti DISTINTI, come chiede la voce: non basta un 401, perche' uscirebbe
-// uguale per motivi diversi.
-//   1. admin con sessione   → il messaggio esplicito, NESSUN dato, NESSUN
-//      modulo della chiave (la chiave non e' la sua via d'ingresso);
-//   2. superuser            → il pannello si carica davvero;
-//   3. anonimo              → il modulo della chiave (com'e' oggi).
-// Le API sono burattinate per isolare la PAGINA: la guardia vera (chi entra e
-// chi no) e' provata dalla tavola di verita' in tests/admin-superuser.test.ts.
+// Il 16/8 la voce aveva chiuso la porta all'admin; il 17/8 Marco si e'
+// corretto — «157 entrambi» — e questa suite segue la decisione nuova.
+// Quattro esiti DISTINTI: non basta guardare un 401, perche' lo stesso stato
+// esce per motivi diversi, quindi si guarda che cosa la pagina MOSTRA.
+//   1. admin con sessione      → entra nel pannello, senza modulo della chiave;
+//   2. superuser con sessione  → entra, e in piu' e' l'unico che cambia i ruoli;
+//   3. utente qualunque        → NON entra: gli resta il modulo della chiave;
+//   4. anonimo                 → il modulo della chiave (com'e' sempre stato).
+// Le API sono burattinate per isolare la PAGINA: la guardia vera (chi entra,
+// chi promuove) e' provata dalle tavole di verita' in
+// tests/admin-superuser.test.ts, database compreso.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
@@ -27,16 +30,20 @@ const browser = await chromium.launch({
 
 const json = (corpo) => (r) => r.fulfill({ json: corpo });
 
-async function scenario(ruoloMe) {
+// `autorizzato` false = il server rifiuta le letture (401), che e' quello che
+// succede davvero a un utente senza ruolo: la pagina deve ricadere sul modulo
+// della chiave invece di mostrare dati.
+async function scenario(ruoloMe, autorizzato = true) {
   const pg = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errori = [];
   pg.on("pageerror", (e) => errori.push(String(e).slice(0, 160)));
-  // per l'admin NON burattiniamo i dati: se la pagina li chiedesse, la
-  // richiesta cadrebbe e il test lo vedrebbe (non deve chiederli affatto)
   await pg.route("**/api/admin/**", (r) => {
     const url = r.request().url();
     if (url.includes("/api/admin/me")) {
       return json({ role: ruoloMe })(r);
+    }
+    if (!autorizzato) {
+      return r.fulfill({ status: 401, json: { error: "Unauthorized" } });
     }
     if (url.includes("/api/admin/stats")) {
       return json({
@@ -55,33 +62,34 @@ async function scenario(ruoloMe) {
   return { pg, errori };
 }
 
-// 1) admin: messaggio, niente dati, niente modulo chiave
+// 1) admin: entra, come prima della 157
 {
   const { pg, errori } = await scenario("admin");
-  const messaggio = await pg
-    .locator('[data-testid="admin-solo-superuser"]')
-    .count();
-  check(messaggio === 1, "l'admin vede il messaggio «solo il superuser» (1 trovato)");
+  // ⚠️ «dentro» lo dice `admin-stats`, non la testata della console:
+  // `admin-topbar` vive in `admin-shell.tsx`, cioè nel LAYOUT, e c'è anche
+  // davanti al modulo della chiave. Misurato il 17/8: usarla come prova
+  // d'ingresso fa passare la suite per il motivo sbagliato.
+  await pg.waitForSelector('[data-testid="admin-stats"]', { timeout: 10_000 });
   check(
-    (await pg.locator('[data-testid="admin-key"]').count()) === 0,
-    "l'admin NON vede il modulo della chiave",
+    (await pg.locator('[data-testid="admin-stats"]').count()) === 1,
+    "l'admin entra nel pannello (i numeri della console ci sono)",
   );
   check(
-    (await pg.locator('[data-testid="admin-enter"]').count()) === 0,
-    "l'admin non ha nessun pulsante Entra",
+    (await pg.locator('[data-testid="admin-key"]').count()) === 0,
+    "l'admin non passa dal modulo della chiave: entra con la sessione",
   );
   check(errori.length === 0, "nessun errore di pagina per l'admin");
   await pg.close();
 }
 
-// 2) superuser: il pannello si carica davvero
+// 2) superuser: entra anche lui
 {
   const { pg, errori } = await scenario("superuser");
-  // con i dati burattinati vuoti le tabelle non nascono: «dentro» lo dice
-  // la testata della console, che esiste solo da autenticati
-  await pg.waitForSelector('[data-testid="admin-topbar"]', { timeout: 10_000 });
-  const dentro = (await pg.locator('[data-testid="admin-topbar"]').count()) === 1;
-  check(dentro, "il superuser vede il pannello con i dati");
+  await pg.waitForSelector('[data-testid="admin-stats"]', { timeout: 10_000 });
+  check(
+    (await pg.locator('[data-testid="admin-stats"]').count()) === 1,
+    "il superuser vede il pannello",
+  );
   check(
     (await pg.locator('[data-testid="admin-key"]').count()) === 0,
     "il superuser non passa dal modulo della chiave",
@@ -90,14 +98,31 @@ async function scenario(ruoloMe) {
   await pg.close();
 }
 
-// 3) anonimo: il modulo della chiave, come sempre
+// 3) utente senza ruolo: NON entra — questa non si tocca
 {
-  const { pg } = await scenario(null);
-  const form = await pg.locator('[data-testid="admin-login"]').count();
-  check(form === 1, "l'anonimo vede il modulo della chiave (1 trovato)");
+  const { pg } = await scenario("user", false);
+  await pg.waitForSelector('[data-testid="admin-login"]', { timeout: 10_000 });
   check(
-    (await pg.locator('[data-testid="admin-solo-superuser"]').count()) === 0,
-    "l'anonimo NON vede il messaggio da admin",
+    (await pg.locator('[data-testid="admin-login"]').count()) === 1,
+    "l'utente senza ruolo resta davanti al modulo della chiave",
+  );
+  check(
+    (await pg.locator('[data-testid="admin-stats"]').count()) === 0,
+    "l'utente senza ruolo NON vede i numeri della console",
+  );
+  await pg.close();
+}
+
+// 4) anonimo: il modulo della chiave, come sempre — questa non si tocca
+{
+  const { pg } = await scenario(null, false);
+  check(
+    (await pg.locator('[data-testid="admin-login"]').count()) === 1,
+    "l'anonimo vede il modulo della chiave (1 trovato)",
+  );
+  check(
+    (await pg.locator('[data-testid="admin-stats"]').count()) === 0,
+    "l'anonimo NON vede i numeri della console",
   );
   await pg.close();
 }
@@ -105,8 +130,8 @@ async function scenario(ruoloMe) {
 await browser.close();
 console.log(
   fallite.length === 0
-    ? "\n═══ VOCE 157: tre esiti distinti, tutti verificati ═══"
-    : "\n═══ VOCE 157: FALLITE %d ═══".replace("%d", String(fallite.length)),
+    ? "\n═══ VOCE 157 «entrambi»: quattro esiti distinti, tutti verificati ═══"
+    : "\n═══ VOCE 157 «entrambi»: FALLITE %d ═══".replace("%d", String(fallite.length)),
 );
 if (fallite.length > 0) {
   console.log("FALLITE:", fallite.join(" · "));

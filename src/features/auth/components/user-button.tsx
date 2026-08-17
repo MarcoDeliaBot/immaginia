@@ -47,9 +47,13 @@ export const UserButton = ({ extra }: { extra?: React.ReactNode }) => {
     staleTime: 5 * 60_000,
     enabled: session.status === "authenticated",
   });
-  // voce 157: il pannello di controllo apre solo al superuser; il ruolo
-  // admin resta nel database ma non vede più la voce nel menu.
-  const isAdmin = me?.role === "superuser";
+  // Marco, 17/8: «157 entrambi» — admin E superuser vedono la voce del
+  // pannello, come prima della voce 157.
+  // ⚠️ La regola che DECIDE davvero è server-side, in
+  // `lib/server/admin-auth.ts` (`ruoloApreIlPannello`): questa riga governa
+  // solo la visibilità di una voce di menu, e non può importare quel modulo
+  // perché si tirerebbe dietro il database dentro un componente client.
+  const isAdmin = me?.role === "admin" || me?.role === "superuser";
 
   // L'avatar NON vive più nel cookie di sessione (una data-URL base64 lì
   // dentro faceva esplodere gli header → 494, incidente 22/7): lo si carica
