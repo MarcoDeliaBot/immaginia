@@ -11,6 +11,7 @@ import { RxTransparencyGrid } from "react-icons/rx";
 import {
   ArrowUp,
   ArrowDown,
+  BarChart3,
   ChevronDown,
   AlignLeft,
   AlignCenter,
@@ -30,6 +31,7 @@ import {
 } from "lucide-react";
 
 import { isTextType } from "@/features/editor/utils";
+import { eUnGrafico } from "@/features/editor/utils/chart-object";
 import { FontSizeInput } from "@/features/editor/components/font-size-input";
 import { 
   ActiveTool, 
@@ -89,6 +91,15 @@ export const Toolbar = ({
 
   const isText = isTextType(selectedObjectType);
   const isImage = selectedObjectType === "image";
+  // Un grafico è un gruppo di forme come tanti altri: l'unica cosa che lo
+  // distingue sono i dati che porta con sé. La domanda si fa in un posto solo
+  // (`chart-object.ts`), così il pulsante e il pannello non possono trovarsi in
+  // disaccordo su che cosa sia modificabile.
+  // ⚠️ SOLO con UN oggetto selezionato. Con due, `getActiveObject()` è la
+  // selezione multipla e non il grafico: il pannello si aprirebbe dicendo
+  // «seleziona un grafico» mentre la barra ne mostra uno — cioè un pulsante che
+  // si contraddice da solo.
+  const isChart = editor?.selectedObjects.length === 1 && eUnGrafico(selectedObject);
 
   // Scoperta progressiva delle tre magie contestuali: una sola per sessione,
   // nell'ordine più utile. Il primo coach mantiene la chiave storica usata dai
@@ -226,6 +237,27 @@ export const Toolbar = ({
 
   return (
     <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-white p-1.5 [scrollbar-width:none] [&_button]:min-h-11 [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2 sm:[&_button]:min-h-10">
+      {/* ── MODIFICA GRAFICO (#139) ──────────────────────────────────────────
+          Sta per PRIMO e porta la sua parola scritta, non solo un'icona: è
+          l'azione principale su quell'oggetto, e un grafico che si può solo
+          cancellare e rifare è esattamente il difetto che questa voce chiude.
+          «Se la vedi, la legge». */}
+      {isChart && (
+        <div className="flex items-center h-full justify-center">
+          <Button
+            onClick={() => onChangeActiveTool("chart")}
+            variant="ghost"
+            data-testid="toolbar-chart"
+            className={cn(
+              "gap-x-2 px-3 text-[14px] font-medium",
+              activeTool === "chart" && "bg-gray-100",
+            )}
+          >
+            <BarChart3 className="size-4" />
+            {t("chart.edit.title")}
+          </Button>
+        </div>
+      )}
       {!isImage && (
         <div className="flex items-center h-full justify-center">
           <Hint label={t("toolbar.fill")} side="bottom" sideOffset={5}>

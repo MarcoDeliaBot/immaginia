@@ -26,6 +26,89 @@ export interface ChartData {
   seriesLabels?: string[];
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// COME SI VEDE UN GRAFICO (#139, seconda tranche)
+//
+// I dati dicono COSA si disegna; queste opzioni dicono COME. Vivono accanto al
+// gruppo (chiave `chartOptions` in JSON_KEYS) per la stessa ragione di
+// `chartData`: senza, un grafico riaperto domani tornerebbe alla vista
+// predefinita e chi aveva spento la legenda la ritroverebbe accesa — lavoro
+// perso senza nessun errore che lo dica.
+//
+// ⚠️ Sono tutte a valore PIENO e non opzionali (tranne i titoli e la
+// tavolozza): `opzioniGrafico` fonde ciò che arriva sopra i valori di regola,
+// così un progetto salvato PRIMA di oggi — che questa chiave non ce l'ha —
+// si legge come «tutto acceso», cioè esattamente come si comportava ieri.
+// ─────────────────────────────────────────────────────────────────────────────
+export interface ChartOptions {
+  /** Assi, griglia e linea dello zero. */
+  axes: boolean;
+  /** La legenda delle serie (o l'elenco degli spicchi in torta/ciambella). */
+  legend: boolean;
+  /** I numeri: sopra le barre, al centro della ciambella, la % nella torta. */
+  valueLabels: boolean;
+  /** I nomi delle categorie disegnati lungo l'asse. */
+  categoryLabels: boolean;
+  /** Titolo dell'asse orizzontale (vuoto = nessun titolo). */
+  axisX?: string;
+  /** Titolo dell'asse verticale (vuoto = nessun titolo). */
+  axisY?: string;
+  /** Colori in uso. Assente = la tavolozza di casa. */
+  palette?: string[];
+}
+
+export const OPZIONI_GRAFICO_DEFAULT: ChartOptions = {
+  axes: true,
+  legend: true,
+  valueLabels: true,
+  categoryLabels: true,
+};
+
+/** Le opzioni in uso: quelle salvate sopra i valori di regola. */
+export const opzioniGrafico = (
+  parziali?: Partial<ChartOptions> | null,
+): ChartOptions => ({ ...OPZIONI_GRAFICO_DEFAULT, ...(parziali ?? {}) });
+
+// Quali comandi hanno senso per quale famiglia. Servono al pannello di
+// modifica, che mostra un controllo solo quando quel controllo fa qualcosa:
+// un interruttore che non muove niente insegna a ignorare il pannello.
+const CARTESIANI: ChartType[] = [
+  "bar",
+  "grouped-bar",
+  "stacked-bar",
+  "line",
+  "area",
+  "scatter",
+];
+const PER_SERIE: ChartType[] = [
+  "grouped-bar",
+  "stacked-bar",
+  "line",
+  "area",
+  "radar",
+];
+
+/** Ha due assi veri, quindi può avere due titoli. */
+export const haTitoliAsse = (type: ChartType): boolean =>
+  CARTESIANI.includes(type);
+/** Ha righe di griglia o assi da poter spegnere (tutti tranne i tondi). */
+export const haGriglia = (type: ChartType): boolean =>
+  type !== "pie" && type !== "donut";
+/** Disegna una legenda o l'elenco degli spicchi. */
+export const haLegenda = (type: ChartType): boolean =>
+  type === "pie" || type === "donut" || PER_SERIE.includes(type);
+/** Scrive i nomi delle categorie fuori dalla legenda. */
+export const haEtichetteCategoria = (type: ChartType): boolean =>
+  type !== "pie" && type !== "donut";
+/** Scrive dei numeri (valore, totale, percentuale). */
+export const haEtichetteValore = (type: ChartType): boolean =>
+  type === "bar" || type === "pie" || type === "donut";
+/** Quanti colori usa davvero: uno per serie, oppure uno per categoria. */
+export const slotColori = (type: ChartType, data: ChartData): number =>
+  PER_SERIE.includes(type)
+    ? (data.series?.length ? data.series.length : 1)
+    : data.labels.length;
+
 export type ChartDataError =
   | "empty"
   | "invalid"

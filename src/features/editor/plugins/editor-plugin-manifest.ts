@@ -247,6 +247,14 @@ export const EDITOR_PLUGIN_MANIFEST = [
       testId: "sidebar-hero",
     },
   },
+  // Modifica di un grafico già inserito (#139). ⚠️ NON ha una voce nella
+  // barra, e non è una dimenticanza: senza un grafico selezionato non avrebbe
+  // niente da mostrare, e una voce di barra che apre un pannello vuoto insegna
+  // a non premerla più. Ci si arriva dall'unico posto dove la domanda ha senso
+  // — il grafico selezionato — cioè dalla barra in alto, come per «Ritocco» e
+  // «Carattere». `requiresSelection` lo richiude da sé quando la selezione
+  // cade, che è ciò che deve succedere: il pannello parla di QUEL grafico.
+  { id: "chart", panel: true, requiresSelection: true },
   { id: "fill", panel: true, requiresSelection: true },
   { id: "stroke-color", panel: true, requiresSelection: true },
   { id: "stroke-width", panel: true, requiresSelection: true },
@@ -381,6 +389,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "mockup",
   "animate",
   "hero",
+  "chart",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

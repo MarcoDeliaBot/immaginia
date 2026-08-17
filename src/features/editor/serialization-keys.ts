@@ -49,6 +49,12 @@ export const JSON_KEYS = [
   // rettangoli/tracciati impossibili da ricostruire dopo salvataggio e undo.
   "chartType",
   "chartData",
+  // Come si VEDE il grafico (#139, 2ª tranche): assi, legenda, etichette,
+  // titoli e colori. Senza questa chiave un grafico riaperto tornerebbe alla
+  // vista predefinita — legenda riaccesa, colori del Brand Kit persi — e
+  // nessun errore lo direbbe. Assente vale «tutto acceso», cioè come si
+  // comportavano i grafici prima che questa chiave esistesse.
+  "chartOptions",
   "frameName",
   // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
   // il legame fra le due caselle si perderebbe e la linea tornerebbe un

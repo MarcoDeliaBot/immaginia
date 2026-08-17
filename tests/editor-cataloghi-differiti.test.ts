@@ -60,9 +60,12 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   assert.doesNotMatch(src, /from\s*"fabric"/, "il modulo chiavi deve restare puro (niente fabric)");
   const mod = await import("../src/features/editor/serialization-keys");
   assert.ok(Array.isArray(mod.JSON_KEYS), "JSON_KEYS deve essere un array");
-  assert.equal(mod.JSON_KEYS.length, 56, "conteggio chiavi di serializzazione inatteso");
+  // 57 dal 17/8 (voce 139): `chartOptions` — assi, legenda, etichette, titoli e
+  // colori di un grafico. Senza, un grafico riaperto tornerebbe alla vista
+  // predefinita e nessun errore lo direbbe.
+  assert.equal(mod.JSON_KEYS.length, 57, "conteggio chiavi di serializzazione inatteso");
   assert.equal(new Set(mod.JSON_KEYS).size, mod.JSON_KEYS.length, "chiavi duplicate");
-  for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "fitFontSize", "isWatermark", "watermarkKind"]) {
+  for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "fitFontSize", "isWatermark", "watermarkKind", "chartOptions"]) {
     assert.ok(mod.JSON_KEYS.includes(k), `manca la chiave ${k}`);
   }
 });

@@ -62,6 +62,7 @@ import type { MagicLayersResult } from "@/lib/magic-layers";
 import { t } from "@/lib/i18n";
 import { createTextTools } from "@/features/editor/utils/editor-text-tools";
 import { createCreativeLibraryLazy } from "@/features/editor/utils/creative-library-lazy";
+import { createChartEditTools } from "@/features/editor/utils/editor-chart-tools";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
@@ -956,6 +957,8 @@ const buildEditor = ({
     ...createTextTools({ canvas, save, selectedObjects, isTextType, isLocked }),
     // ── Libreria creativa (#138): grafici, icone SVG, coppie tipografiche.
     ...createCreativeLibraryLazy({ canvas, getWorkspace, addToCanvas, skipSave, save }),
+    // ── Modifica di un grafico già inserito (#139) ──
+    ...createChartEditTools({ canvas, skipSave, save }),
     // ── Cornici mascheranti (#61) ──
     setImageFrame: (name: FrameName) => {
       canvas.getActiveObjects().forEach((o) => {
