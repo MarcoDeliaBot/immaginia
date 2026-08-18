@@ -41,6 +41,7 @@ import type { enEditorExit } from "./en-editor-exit";
 import type { enPlanner } from "./en-planner";
 import type { enNp } from "./en-np";
 import type { enSettings } from "./en-settings";
+import type { enCommunity } from "./en-community";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
@@ -68,4 +69,5 @@ export type TranslationKey =
   | keyof typeof enEditorExit
   | keyof typeof enPlanner
   | keyof typeof enNp
-  | keyof typeof enSettings;
+  | keyof typeof enSettings
+  | keyof typeof enCommunity;

@@ -52,6 +52,12 @@ export const GRUPPI_SUITE = {
     "test:e2e:contrasto",
     "test:e2e:planner-calendar",
     "test:e2e:planner-mobile",
+    // La terza del Planner, per la stessa parentela delle due qui sopra: apre
+    // il dialogo dello Studio dalla Dashboard e guarda la galleria della
+    // Community. ⚠️ La durata NON e' stata misurata su una corsa vera: se
+    // questo gruppo diventasse il piu' lento, il posto giusto e' quello che
+    // pareggia i tempi, non questo.
+    "test:e2e:community",
     // La ricevuta di deploy (voce 137): tre pagine, sola lettura del footer.
     // Sta qui per parentela con contrasto/a11y: guarda le stesse pagine
     // pubbliche, e se un giorno diventasse rossa insieme a quelle si va a

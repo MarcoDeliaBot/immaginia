@@ -103,6 +103,8 @@ export const MIGRATED_TABLES = [
   "planner_style",
   "planner_style_publication",
   "planner_style_publication_copy",
+  "planner_style_publication_favorite",
+  "planner_style_publication.license",
   "planner_document",
   "planner_live_page",
   "planner_live_revision",
@@ -836,6 +838,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v57();
   await v58();
   await v59();
+  await v60();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2399,6 +2402,60 @@ const v48 = async () => {
 // e si pota da solo proprio per questo. Il cursore consegnato al browser,
 // invece, e' un id casuale piu' una firma: da quello non si ricava niente.
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// v60 — LICENZA DICHIARATA E PREFERITI DELLA COMMUNITY (15/8, voce 125)
+//
+// Due aggiunte e una tabella, tutte idempotenti.
+//
+// ⚠️ `license` NON è un contratto: è la dichiarazione d'uso dell'autore, con
+// «non-dichiarata» come valore predefinito e come verità di partenza per tutte
+// le pubblicazioni che esistevano prima di oggi. Il patto legale vero, con la
+// revisione di un legale italiano, resta materia delle voci 129 e 130: una
+// colonna non può fabbricarlo.
+//
+// ⚠️ `favoriteCount` è denormalizzato come `copyCount`, e per lo stesso motivo:
+// la galleria non deve contare le righe di un'altra tabella a ogni scheda. Il
+// vincolo di verità è la chiave composta di `planner_style_publication_favorite`
+// più il GREATEST(0, …) nell'aggiornamento — il contatore non può scendere
+// sotto zero nemmeno se qualcuno toglie un preferito che non aveva messo.
+// ─────────────────────────────────────────────────────────────────────────────
+const v60 = async () => {
+  await db.execute(sql`
+    ALTER TABLE "planner_style_publication"
+      ADD COLUMN IF NOT EXISTS "license" text NOT NULL DEFAULT 'non-dichiarata'
+  `);
+  await db.execute(sql`
+    ALTER TABLE "planner_style_publication"
+      ADD COLUMN IF NOT EXISTS "favoriteCount" integer NOT NULL DEFAULT 0
+  `);
+  await db.execute(sql`
+    DO $$
+    BEGIN
+      IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+         WHERE conname = 'planner_style_publication_favorite_count_nonnegative'
+      ) THEN
+        ALTER TABLE "planner_style_publication"
+          ADD CONSTRAINT "planner_style_publication_favorite_count_nonnegative"
+          CHECK ("favoriteCount" >= 0);
+      END IF;
+    END $$
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "planner_style_publication_favorite" (
+      "publicationId" text NOT NULL
+        REFERENCES "planner_style_publication"("id") ON DELETE CASCADE,
+      "userId" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("publicationId", "userId")
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "planner_style_publication_favorite_user_idx"
+      ON "planner_style_publication_favorite" ("userId")
+  `);
+};
+
 const v59 = async () => {
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS "feed_scorsa" (

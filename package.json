@@ -44,6 +44,8 @@
     "test:e2e:legal": "node e2e/test-legal.mjs",
     "test:e2e:security": "node e2e/test-security.mjs",
     "test:patch-guard": "tsx e2e/test-patch-guard.ts",
+    "test:community-db": "tsx --test e2e/test-planner-community-db.ts",
+    "test:e2e:community": "node e2e/test-community-125.mjs",
     "test:storage": "tsx e2e/test-storage.ts",
     "test:rotation": "tsx e2e/test-rotation-control.mjs",
     "test:warnings": "node scripts/check-build-warnings.mjs",
