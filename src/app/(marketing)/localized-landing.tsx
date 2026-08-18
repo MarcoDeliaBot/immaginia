@@ -152,9 +152,13 @@ export async function LocalizedLandingPage({
   }
 
   const templateDestination = session?.user ? "/dashboard" : "/sign-up";
+  // Forma a funzione: i nomi dei modelli arrivano dal database, cioè da chi
+  // crea i progetti. Come stringa, un nome con `$&` o `$'` dentro finirebbe
+  // interpretato da `String.replace` e si porterebbe in pagina pezzi di
+  // landing duplicati.
   html = html.replace(
     /<section class="sec container" id="template"[\s\S]*?<\/section>/,
-    renderTemplateSection(templates, templateDestination),
+    () => renderTemplateSection(templates, templateDestination),
   );
   html = html.replaceAll("4.000+ template", `${templates.count} template reali`);
   html = localizeLandingHtml(html, locale, templates.count);

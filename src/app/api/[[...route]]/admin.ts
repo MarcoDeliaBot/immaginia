@@ -41,18 +41,7 @@ import {
 import { logActivity } from "@/lib/activity";
 import { describeRateLimitStore } from "@/lib/rate-limit-store";
 import { getAbuseQueue, recordAbuseReview } from "@/lib/server/abuse-queue";
-import {
-  getPageContentHistory,
-  getPublishedPageContent,
-  savePageContent,
-} from "@/lib/server/page-content-store";
-import {
-  EDITABLE_PAGES,
-  SEZIONI_PER_PAGINA,
-  isEditablePage,
-  paginaUsaTema,
-  sanitizePageContent,
-} from "@/lib/page-content";
+import { creaRottePagine, storePagineReale } from "@/app/api/[[...route]]/admin-pagine";
 import {
   MIGRATED_TABLES,
   runAdminMigrations,
@@ -968,70 +957,10 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ ok: true, proposta: esito.proposta });
     },
   )
-  // ── PAGINE DEL SITO (25/7): contenuti a blocchi + tema, MAI markup libero.
-  // Il perché della scelta è in lib/page-content.ts. Sola lettura per admin,
-  // scrittura solo superuser. ──
-  .get("/pages/:page", async (c) => {
-    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-    const page = c.req.param("page");
-    if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
-    const [content, history] = await Promise.all([
-      getPublishedPageContent(page),
-      getPageContentHistory(page),
-    ]);
-    return c.json({
-      ok: true,
-      page,
-      label: EDITABLE_PAGES[page].label,
-      path: EDITABLE_PAGES[page].path,
-      pages: Object.entries(EDITABLE_PAGES).map(([key, value]) => ({
-        key,
-        ...value,
-      })),
-      // Le sezioni riscrivibili sono quelle di QUESTA pagina. Il pannello
-      // non deve offrire campi che il server poi scarta: prima mostrava le
-      // cinque della home su ogni pagina, e su /prezzi quattro riscritture
-      // su cinque si salvavano per poi non applicarsi da nessuna parte.
-      sezioni: SEZIONI_PER_PAGINA[page] ?? [],
-      // Se questa pagina il tema non lo applica, il pannello non deve
-      // nemmeno mostrarne i comandi: un colore che si cambia e non si vede
-      // è una promessa falsa, e il server lo scarta comunque.
-      tema: paginaUsaTema(page),
-      // `null` = la pagina usa i suoi testi predefiniti: il pannello lo dice.
-      content,
-      history: history.map((version) => ({
-        id: version.id,
-        createdAt: version.createdAt,
-        blocks: version.content.blocks.length,
-      })),
-    });
-  })
-  .post(
-    "/pages/:page",
-    zValidator("json", z.object({ content: z.unknown() })),
-    async (c) => {
-      if (!(await allowSuper(c))) {
-        return c.json({ error: "Unauthorized" }, 401);
-      }
-      const page = c.req.param("page");
-      if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
-      const authorId = authUserId(await authOf(c)) ?? null;
-      const result = await savePageContent({
-        page,
-        content: c.req.valid("json").content,
-        authorId,
-      });
-      if (!result.ok) return c.json({ ok: false, error: result.error }, 503);
-      await logActivity(authorId ?? "admin", "page_content_publish", page);
-      // Restituisce il contenuto ripulito: il pannello vede subito che cosa è
-      // stato davvero salvato, invece di credere di aver salvato altro.
-      return c.json({
-        ok: true,
-        // Ripulito **per questa pagina**: la risposta mostra ciò che è stato
-        // davvero conservato, riscritture scartate comprese.
-        content: sanitizePageContent(c.req.valid("json").content, page),
-      });
-    },
-  );
+  // ── PAGINE DEL SITO (25/7) ──
+  // I due gestori vivono in `admin-pagine.ts`, che li costruisce ricevendo
+  // lo store: è quello che li rende eseguibili in una prova senza database.
+  // Montati su "/" perché i percorsi restino esattamente `/pages/:page`.
+  .route("/", creaRottePagine(storePagineReale));
 
 export default app;

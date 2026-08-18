@@ -39,6 +39,11 @@ export interface PagePayload {
   pages: PageOption[];
   content: PageContent | null;
   /**
+   * L'id dell'ultima versione pubblicata quando il pannello ha letto.
+   * `null` = non c'era ancora niente. Torna al server con «Pubblica».
+   */
+  revisione: string | null;
+  /**
    * Le sezioni riscrivibili **di questa pagina**, dette dal server.
    *
    * Non è una costante importata di proposito: l'elenco che conta è quello che
@@ -76,6 +81,7 @@ export const normalizzaRisposta = (body: unknown, key: string): PagePayload => {
         typeof option.label === "string",
     ),
     content: raw.content ?? null,
+    revisione: typeof raw.revisione === "string" ? raw.revisione : null,
     sezioni: Array.isArray(raw.sezioni)
       ? raw.sezioni.filter(
           (s): s is { id: string; label: string } =>
@@ -113,17 +119,22 @@ export const payloadDaPubblicare = ({
   sections,
   theme,
   tema,
+  revisione,
 }: {
   blocks: PageBlock[];
   sections: Record<string, SectionOverride>;
   theme: PageTheme;
   tema: boolean;
-}): { content: Record<string, unknown> } => ({
+  revisione?: string | null;
+}): { content: Record<string, unknown>; revision: string | null } => ({
   content: {
     blocks,
     sections,
     ...(tema ? { theme } : {}),
   },
+  // Viaggia sempre, anche `null`: è la versione che l'utente aveva sotto gli
+  // occhi, e il server la confronta con l'ultima pubblicata.
+  revision: revisione ?? null,
 });
 
 /**

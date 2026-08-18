@@ -102,7 +102,11 @@ export const injectPageBlocks = (
   content: PageContent | null,
 ): string => {
   if (!html.includes(BLOCKS_MARKER)) return html;
-  return html.replace(BLOCKS_MARKER, renderPageBlocks(content));
+  // Forma a funzione, per la ragione spiegata su `riscriviTesta`: il markup
+  // dei blocchi contiene testo scritto dall'utente, e un `$&` là dentro
+  // rimetterebbe il segnaposto dentro la pagina — pronto a farsi riempire una
+  // seconda volta al giro dopo.
+  return html.replace(BLOCKS_MARKER, () => renderPageBlocks(content));
 };
 
 /**
@@ -116,6 +120,47 @@ export const injectPageBlocks = (
  * Se la sezione non c'è, o non ha quei tag, l'HTML torna **immutato**: meglio
  * una riscrittura che non si applica che una pagina rotta.
  */
+/**
+ * Riscrive il testo dentro il primo titolo della sezione: `<h1>` **oppure**
+ * `<h2>`, quello che viene prima.
+ *
+ * Due cose che prima non andavano.
+ *
+ * 1. Si riscrivevano **tutti e due**, con lo stesso testo. Oggi ognuna delle
+ *    cinque sezioni storiche ha un titolo solo, quindi non si vedeva; ma il
+ *    giorno che una ne avesse due si sarebbero scritti identici.
+ * 2. La sostituzione era una **stringa**, e `String.replace` dentro le
+ *    stringhe legge `$&`, `$\``, `$'` e `$1`. Il testo passa dall'escape
+ *    HTML, che trasforma l'apostrofo in `&#39;`: un titolo con un `$` prima
+ *    di un apostrofo diventava `$&#39;`, e `$&` rimetteva dentro il titolo
+ *    il pezzo di pagina appena trovato — tag sbilanciati compresi. Con la
+ *    forma a funzione il testo entra letterale, sempre.
+ */
+const riscriviTesta = (chunk: string, testo: string): string =>
+  chunk.replace(
+    /(<(h1|h2)(?![0-9a-z-])[^>]*>)[\s\S]*?(<\/\2>)/i,
+    (_tutto, apertura: string, _nome: string, chiusura: string) =>
+      `${apertura}${testo}${chiusura}`,
+  );
+
+/**
+ * Riscrive il testo dentro il primo paragrafo **vero** della sezione.
+ *
+ * `(?![0-9a-z-])` non è pedanteria: senza, `<p[^>]*>` combacia anche con
+ * `<path d="…"/>`. Nella sezione di chiusura, che ha un'icona SVG prima del
+ * testo, la riscrittura del corpo partiva dal `<path` e arrivava fino al primo
+ * `</p>`, cancellando per strada `</svg></span>`, l'etichetta della pillola e
+ * **l'intero `<h2>`** — cioè anche il titolo appena riscritto, che spariva
+ * senza un errore. Restava una homepage con un `<svg>` aperto e un `</p>`
+ * senza apertura.
+ */
+const riscriviCorpo = (chunk: string, testo: string): string =>
+  chunk.replace(
+    /(<p(?![0-9a-z-])[^>]*>)[\s\S]*?(<\/p>)/i,
+    (_tutto, apertura: string, chiusura: string) =>
+      `${apertura}${testo}${chiusura}`,
+  );
+
 export const applySectionOverrides = (
   html: string,
   content: PageContent | null,
@@ -136,13 +181,8 @@ export const applySectionOverrides = (
     if (end < 0) continue;
     let chunk = output.slice(start, end);
 
-    if (heading) {
-      chunk = chunk.replace(/(<h1[^>]*>)([\s\S]*?)(<\/h1>)/, `$1${heading}$3`);
-      chunk = chunk.replace(/(<h2[^>]*>)([\s\S]*?)(<\/h2>)/, `$1${heading}$3`);
-    }
-    if (body) {
-      chunk = chunk.replace(/(<p[^>]*>)([\s\S]*?)(<\/p>)/, `$1${body}$3`);
-    }
+    if (heading) chunk = riscriviTesta(chunk, heading);
+    if (body) chunk = riscriviCorpo(chunk, body);
     output = output.slice(0, start) + chunk + output.slice(end);
   }
   return output;

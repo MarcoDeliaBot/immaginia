@@ -20,6 +20,8 @@ import { useCallback, useEffect, useState } from "react";
 import {
   ChevronDown,
   ChevronUp,
+  CircleAlert,
+  CircleCheck,
   Eye,
   EyeOff,
   LayoutPanelTop,
@@ -78,6 +80,10 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
   // sezioni nuove; questo cambia il testo di quelle storiche, che prima si
   // potevano toccare solo modificando l'HTML a mano.
   const [sections, setSections] = useState<Record<string, SectionOverride>>({});
+  // La versione che stiamo modificando. Viaggia con «Pubblica»: se nel
+  // frattempo qualcun altro ha pubblicato, il server rifiuta invece di
+  // seppellirne il lavoro in silenzio.
+  const [revisione, setRevisione] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
@@ -102,6 +108,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
         setBlocks(body.content?.blocks ?? []);
         setTheme(body.content?.theme ?? DEFAULT_THEME);
         setSections(body.content?.sections ?? {});
+        setRevisione(body.revisione);
         setDirty(false);
       } catch {
         setData(null);
@@ -163,6 +170,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
             sections,
             theme,
             tema: temaVisibile(data),
+            revisione,
           }),
         ),
       });
@@ -172,6 +180,13 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
         // link è stato scartato perché esterno, si deve vedere subito.
         setBlocks(Array.isArray(body.content?.blocks) ? body.content.blocks : blocks);
         setTheme(body.content?.theme ?? theme);
+        // Anche le riscritture, per la stessa ragione dei blocchi: il server
+        // taglia i titoli troppo lunghi e scarta le sezioni che questa pagina
+        // non ha. Prima tornavano indietro solo blocchi e tema, e i campi
+        // delle sezioni continuavano a mostrare il testo digitato invece di
+        // quello davvero salvato.
+        setSections(body.content?.sections ?? {});
+        setRevisione(typeof body.revisione === "string" ? body.revisione : null);
         setDirty(false);
         setMessage({ ok: true, text: "Pubblicato. La pagina è aggiornata." });
         void load(page);
@@ -181,7 +196,9 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
           text:
             response.status === 401
               ? "Serve un account superuser per pubblicare."
-              : body?.error ?? "Non è stato possibile pubblicare.",
+              : response.status === 409
+                ? `${body?.error ?? "Qualcun altro ha pubblicato nel frattempo."} Il testo che hai scritto è ancora in questa pagina: ricarica per vedere la versione nuova prima di rifarlo.`
+                : body?.error ?? "Non è stato possibile pubblicare.",
         });
       }
     } catch {
@@ -259,15 +276,33 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
             )}
 
             {message && (
+              // `role="status"` perché questo testo compare **dopo** un click,
+              // lontano dal pulsante: senza, chi usa un lettore di schermo
+              // preme «Pubblica» e non sente succedere niente.
               <p
                 data-testid="pages-message"
-                className={`mt-4 rounded-xl border px-4 py-3 text-[14px] ${
+                data-esito={message.ok ? "ok" : "errore"}
+                role="status"
+                aria-live="polite"
+                className={`mt-4 flex items-start gap-2 rounded-xl border px-4 py-3 text-[14px] ${
                   message.ok
                     ? "border-adm-ok-bordo bg-adm-ok-soft text-adm-ok"
                     : "border-adm-guasto-bordo bg-adm-guasto-soft text-adm-guasto"
                 }`}
               >
-                {message.text}
+                {/* Riuscito o no lo dicevano solo il verde e il rosso. Un
+                    colore da solo non è un'informazione: non lo è per chi non
+                    li distingue, e non lo è affatto per chi ascolta. Qui
+                    l'esito ha una forma (l'icona) e una parola. */}
+                {message.ok ? (
+                  <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                )}
+                <span className="sr-only">
+                  {message.ok ? "Riuscito:" : "Non riuscito:"}
+                </span>
+                <span>{message.text}</span>
               </p>
             )}
 
@@ -283,6 +318,24 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 Riscrivi titolo e testo delle sezioni che ci sono già. Campo
                 vuoto = resta il testo originale.
               </p>
+              {/* Il limite si dice, non si scopre. La riscrittura viene
+                  applicata DOPO la traduzione della landing, quindi vince su
+                  tutte le lingue: è una conseguenza del come funziona oggi,
+                  non una svista da nascondere. Testi per lingua sono la voce
+                  25b, e finché non esiste il pannello deve dirlo. */}
+              <p
+                data-testid="pages-sezioni-lingua"
+                className="mt-2 text-[14px] leading-6 text-adm-muted"
+              >
+                <strong className="font-semibold text-adm-fg">
+                  Vale per tutte le lingue.
+                </strong>{" "}
+                La homepage si mostra tradotta in ogni lingua del sito, ma la
+                riscrittura è una sola: chi la apre in inglese o in arabo
+                vedrà queste parole così come le scrivi qui, non una loro
+                traduzione. Testi diversi per lingua sono una voce a parte
+                (25b) e oggi non ci sono.
+              </p>
               {!data.sezioni.length && (
                 <p
                   data-testid="pages-no-sections"
@@ -293,45 +346,66 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 </p>
               )}
               <div className="mt-3 flex flex-col gap-4">
-                {data.sezioni.map((section) => (
-                  <div key={section.id} data-testid={`pages-section-${section.id}`}>
-                    <p className="text-[14.5px] font-medium text-adm-fg">
-                      {section.label}
-                    </p>
-                    <input
-                      type="text"
-                      value={sections[section.id]?.heading ?? ""}
-                      placeholder="titolo (vuoto = originale)"
-                      data-testid={`section-heading-${section.id}`}
-                      onChange={(event) =>
-                        setSections({
-                          ...sections,
-                          [section.id]: {
-                            ...sections[section.id],
-                            heading: event.target.value,
-                          },
-                        })
-                      }
-                      className="mt-1 h-11 w-full rounded-lg border px-3 text-[16px]"
-                    />
-                    <textarea
-                      value={sections[section.id]?.body ?? ""}
-                      rows={2}
-                      placeholder="testo (vuoto = originale)"
-                      data-testid={`section-body-${section.id}`}
-                      onChange={(event) =>
-                        setSections({
-                          ...sections,
-                          [section.id]: {
-                            ...sections[section.id],
-                            body: event.target.value,
-                          },
-                        })
-                      }
-                      className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-[16px] leading-6"
-                    />
-                  </div>
-                ))}
+                {data.sezioni.map((section) => {
+                  const aggiorna = (patch: Partial<SectionOverride>) => {
+                    setSections({
+                      ...sections,
+                      [section.id]: { ...sections[section.id], ...patch },
+                    });
+                    // Senza questa riga «modifiche non pubblicate» non
+                    // compariva mai per una riscrittura: si cambiava un
+                    // titolo, si cambiava pagina, e spariva senza un avviso.
+                    setDirty(true);
+                  };
+                  return (
+                    <div
+                      key={section.id}
+                      data-testid={`pages-section-${section.id}`}
+                      role="group"
+                      aria-labelledby={`sezione-nome-${section.id}`}
+                    >
+                      <p
+                        id={`sezione-nome-${section.id}`}
+                        className="text-[14.5px] font-medium text-adm-fg"
+                      >
+                        {section.label}
+                      </p>
+                      {/* `Field` è un <label>, ed è il motivo per cui sta qui:
+                          prima i due campi non avevano nessun nome accessibile
+                          — solo un placeholder, che sparisce appena si scrive —
+                          e con un lettore di schermo si sentiva «casella di
+                          testo» dieci volte di fila, senza sapere quale. Di
+                          quale sezione si tratti lo dice `aria-labelledby` sul
+                          gruppo. */}
+                      <div className="mt-2">
+                        <Field label="Titolo" hint="vuoto = resta l'originale">
+                          <input
+                            type="text"
+                            value={sections[section.id]?.heading ?? ""}
+                            data-testid={`section-heading-${section.id}`}
+                            onChange={(event) =>
+                              aggiorna({ heading: event.target.value })
+                            }
+                            className="h-11 w-full rounded-lg border px-3 text-[16px]"
+                          />
+                        </Field>
+                      </div>
+                      <div className="mt-2">
+                        <Field label="Testo" hint="vuoto = resta l'originale">
+                          <textarea
+                            value={sections[section.id]?.body ?? ""}
+                            rows={2}
+                            data-testid={`section-body-${section.id}`}
+                            onChange={(event) =>
+                              aggiorna({ body: event.target.value })
+                            }
+                            className="min-h-11 w-full resize-y rounded-lg border px-3 py-2 text-[16px] leading-6"
+                          />
+                        </Field>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </fieldset>
 
