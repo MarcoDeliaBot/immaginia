@@ -64,14 +64,17 @@ const Action = ({
   title,
   subtitle,
   onClick,
+  testid,
 }: {
   icon: typeof Wand2;
   title: string;
   subtitle: string;
   onClick: () => void;
+  testid?: string;
 }) => (
   <button
     onClick={onClick}
+    data-testid={testid}
     className="w-full text-left flex items-center gap-3 rounded-xl border p-3 hover:border-primary/50 hover:bg-primary/[0.03] transition"
   >
     <span className="grid place-items-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
@@ -326,6 +329,42 @@ export const AiSidebar = ({
     void lanciaGenerazione();
   };
 
+  // ── L'ANTEPRIMA DEL PROMPT INTERPRETATO (#107, seconda superficie) ──────
+  // La stessa di /genera-immagini, nelle stesse parole: il server prepara
+  // l'inglese visivo conservando l'originale, la persona vede e può adottare
+  // PRIMA di spenderci una generazione. Se il passaggio linguistico non
+  // risponde, il ripiego si dichiara — l'AI riceverà il testo così com'è —
+  // e un'anteprima che non arriva non ferma la generazione.
+  const [interpretazione, setInterpretazione] = useState<{
+    preparato: string;
+    usatoOriginale: boolean;
+  } | null>(null);
+  const [interpretando, setInterpretando] = useState(false);
+
+  const interpreta = async () => {
+    const testo = imgPrompt.trim();
+    if (testo.length < 2 || interpretando) return;
+    setInterpretando(true);
+    try {
+      const response = await fetch("/api/ai/prompt-italiano", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: testo }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      const body: { preparato?: string; usatoOriginale?: boolean } =
+        await response.json();
+      setInterpretazione({
+        preparato: String(body.preparato ?? testo),
+        usatoOriginale: body.usatoOriginale !== false,
+      });
+    } catch {
+      setInterpretazione({ preparato: testo, usatoOriginale: true });
+    } finally {
+      setInterpretando(false);
+    }
+  };
+
   const onWrite = (e: React.FormEvent) => {
     e.preventDefault();
     // "Scrivi il testo" è GRATIS (niente paywall)
@@ -391,6 +430,7 @@ export const AiSidebar = ({
             <Action
               icon={ImagePlus}
               title={t("ai.generate")}
+              testid="ai-entra-genera"
               subtitle={t("ai.generate.subtitle")}
               onClick={() => setMode("genera")}
             />
@@ -618,10 +658,60 @@ export const AiSidebar = ({
                 minLength={3}
                 value={imgPrompt}
                 onChange={(e) => setImgPrompt(e.target.value)}
+                data-testid="ai-prompt"
               />
               <p className="text-[13px] text-muted-foreground -mt-1">
                 {t("ai.generate.hint")}
               </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="w-full"
+                disabled={imgPrompt.trim().length < 2 || interpretando}
+                onClick={() => void interpreta()}
+                data-testid="ai-interpreta"
+              >
+                {interpretando ? "Sto interpretando…" : "Come lo legge l'AI (in inglese)"}
+              </Button>
+              {interpretazione ? (
+                <div
+                  data-testid="ai-interpretazione"
+                  className="rounded-lg border bg-muted/50 px-3 py-2.5"
+                >
+                  <p className="text-[13px] font-semibold text-muted-foreground">
+                    {interpretazione.usatoOriginale
+                      ? "Il passaggio linguistico non ha risposto: l'AI riceverà il tuo testo così com'è."
+                      : "L'AI riceverà questa versione inglese (nomi, numeri e colori non cambiati):"}
+                  </p>
+                  <p className="mt-1 text-[14px] leading-6 text-foreground">
+                    {interpretazione.preparato}
+                  </p>
+                  {!interpretazione.usatoOriginale ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="mt-2"
+                      onClick={() => {
+                        setImgPrompt(interpretazione.preparato);
+                        setInterpretazione(null);
+                      }}
+                    >
+                      Usa questa versione
+                    </Button>
+                  ) : null}
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="mt-2 ml-2"
+                    onClick={() => setInterpretazione(null)}
+                  >
+                    Chiudi
+                  </Button>
+                </div>
+              ) : null}
               <Button
                 disabled={generate.isPending}
                 type="submit"
