@@ -4791,6 +4791,7 @@ const CODA_CANONICA = [
   { voce: 176, nome: "riordino elementi", stato: "Riordino del pannello Elementi", pubblica: "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro" },
   // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
   { voce: 177, nome: "video caricato invisibile", stato: "Il video caricato non si vede", pubblica: null },
+  { voce: 178, nome: "quarantena controllo negativo", stato: "Quarantena dichiarata: controllo negativo della community", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

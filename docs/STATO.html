@@ -842,6 +842,7 @@
       <li>🔴 <b>«Salva ora» diventa un'icona</b> <i>(richiesta di Marco il 18/8)</i>. Un'icona che dice lo stato: salvato, sto salvando, non salvato. Collegata alla 146.</li>
       <li>🔴 <b>Riordino del pannello Elementi</b> <i>(richiesta di Marco il 18/8, decisione già presa)</i>. Blocchi sotto i Testi; Numeri e statistiche con categoria e icona sua.</li>
       <li>🟡 <b>Il video caricato non si vede</b> <i>(difetto della voce 159, segnalato da Marco il 18/8)</i>. Servito come allegato (octet-stream + attachment + nosniff) invece che come filmato: aggiunti mp4/webm ai tipi serviti, e le richieste Range ora sono onorate (206/416). Il bottone diventa «Carica media». RIPARATO in codice, da pubblicare.</li>
+      <li>🟡 <b>Quarantena dichiarata: controllo negativo della community</b> <i>(debito registrato il 18/8)</i>. Playwright 1.61.1 non scatta route.abort su pagina dopo contesto saturo. La sentinella nel codice riapre il controllo quando Playwright cambia versione.</li>
     </ol>
   </div>
 

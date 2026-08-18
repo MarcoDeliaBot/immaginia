@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **132** | **40** | **75** | **1** | **16** | **96** | **36** |
+| **133** | **41** | **75** | **1** | **16** | **97** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -165,9 +165,10 @@
 | **130** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
 | **131** | 🔴 **NON INIZIATA** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
 | **132** | 🔴 **NON INIZIATA** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare. |
+| **133** | 🔴 **NON INIZIATA** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 132 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 133 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1508,6 +1509,16 @@
 **Prossimo passo:** Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare.
 
 **Confine completo:** Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare.
+
+---
+
+### 133 · 178 · Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina…
+
+**Confine completo:** Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina non scatta in modo affidabile dopo 10+ pagine e 15+ route. La sentinella riapre il controllo quando Playwright cambia versione. Criteri di chiusura: Playwright aggiornato e il controllo passa. Prove: la sentinella nel codice (e2e/test-community-125.mjs, cerca «QUARANTENA»). |  | 178 | Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8* | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina non scatta in modo affidabile dopo 10+ pagine e 15+ route. La sentinella riapre il controllo quando Playwright cambia versione. Criteri di chiusura: Playwright aggiornato e il controllo passa. Prove: la sentinella nel codice (e2e/test-community-125.mjs, cerca «QUARANTENA»).
 
 ---
 
