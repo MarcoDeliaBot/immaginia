@@ -84,6 +84,7 @@ export const enEditor = {
   "shapes.cat.decor": "Decorations",
   "shapes.cat.charts": "Charts",
   "shapes.cat.tables": "Tables",
+  "shapes.cat.blocks": "Blocks",
   "elements.recent": "Recently used",
   "elements.suggested": "Suggested for you",
   "elements.browse": "Browse categories",

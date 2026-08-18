@@ -86,6 +86,7 @@ export const ru: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Украшения",
   "shapes.cat.charts": "Диаграммы",
   "shapes.cat.tables": "Таблицы",
+  "shapes.cat.blocks": "Блоки",
   "elements.recent": "Недавно использованные",
   "elements.suggested": "Рекомендации для тебя",
   "elements.browse": "Просмотр категорий",

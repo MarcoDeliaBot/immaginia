@@ -77,6 +77,7 @@ import {
   ChevronLeft,
   Hexagon,
   Pentagon,
+  Blocks,
   Frame,
   LayoutGrid,
   QrCode,
@@ -476,7 +477,8 @@ type ElemView =
   | "stickers"
   | "frames"
   | "charts"
-  | "tables";
+  | "tables"
+  | "blocks";
 
 const ICON_MOTIONS: {
   value: LoopKind;
@@ -847,6 +849,10 @@ export const ShapeSidebar = ({
     { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700", count: String(FRAME_CATALOG.length) },
     { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "9" },
     { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
+    // Voce 144-A (18/8): i blocchi di contenuto hanno una categoria LORO.
+    // Stare in coda a ogni vista (144-B) li nascondeva esattamente dove
+    // nessuno li cerca: adesso c'e' una card, e la sezione vive solo qui.
+    { k: "blocks", label: "shapes.cat.blocks", icon: Blocks, tile: "bg-cyan-100 text-cyan-700" },
   ];
 
   const home = !qq && view === null;
@@ -1559,9 +1565,13 @@ export const ShapeSidebar = ({
           </div>
         )}
 
-        {/* Blocchi di contenuto e «i miei blocchi» (27/7, C2 e C3): sta qui
-            perche' e' dove si va a cercare «una cosa da mettere nel foglio». */}
-        <BlocksSection editor={editor} />
+        {/* Voce 144-B (18/8): la sezione sta SOLO nella sua vista. Fino a
+            ieri era fuori da ogni condizione e compariva in coda a Forme,
+            Frecce e compagnia: persistenza senza appartenenza, cioe' rumore
+            in ogni pannello e nessun posto dove cercarla. La card e' in home
+            (144-A); in ricerca globale (qq) resta visibile come ogni altra
+            sezione, perche' e' il modo in cui si cerca senza sapere dove sia. */}
+        {showSection("blocks") && <BlocksSection editor={editor} />}
 
         {/* ── NUMERI E STATISTICHE (27/7, voce C4) ──
             Un grafico confronta, una statistica dichiara. Sta qui perche' una

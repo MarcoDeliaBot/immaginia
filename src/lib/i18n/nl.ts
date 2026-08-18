@@ -89,6 +89,7 @@ export const nl: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Decoratie",
   "shapes.cat.charts": "Grafieken",
   "shapes.cat.tables": "Tabellen",
+  "shapes.cat.blocks": "Blokken",
   "elements.recent": "Recent gebruikt",
   "elements.suggested": "Voorgesteld voor jou",
   "elements.browse": "Categorieën verkennen",

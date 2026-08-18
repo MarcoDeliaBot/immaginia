@@ -89,6 +89,7 @@ export const lv: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Dekori",
   "shapes.cat.charts": "Diagrammas",
   "shapes.cat.tables": "Tabulas",
+  "shapes.cat.blocks": "Bloki",
   "elements.recent": "Nesen izmantotie",
   "elements.suggested": "Ieteikts tev",
   "elements.browse": "Pārlūkot kategorijas",

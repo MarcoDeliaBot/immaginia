@@ -89,6 +89,7 @@ export const hu: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Dekoráció",
   "shapes.cat.charts": "Diagramok",
   "shapes.cat.tables": "Táblázatok",
+  "shapes.cat.blocks": "Blokkok",
   "elements.recent": "Nemrég használt",
   "elements.suggested": "Neked ajánlott",
   "elements.browse": "Kategóriák böngészése",

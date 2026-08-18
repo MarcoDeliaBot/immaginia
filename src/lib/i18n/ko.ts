@@ -994,6 +994,7 @@ export const ko: Record<TranslationKey, string> = {
   "shapes.cat.decor": "장식",
   "shapes.cat.charts": "차트",
   "shapes.cat.tables": "표",
+  "shapes.cat.blocks": "블록",
   "elements.recent": "최근 사용",
   "elements.suggested": "추천 항목",
   "elements.browse": "카테고리 둘러보기",

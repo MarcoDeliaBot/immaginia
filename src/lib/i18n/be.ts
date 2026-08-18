@@ -89,6 +89,7 @@ export const be: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Дэкор",
   "shapes.cat.charts": "Дыяграмы",
   "shapes.cat.tables": "Табліцы",
+  "shapes.cat.blocks": "Блокі",
   "elements.recent": "Нядаўна выкарыстаныя",
   "elements.suggested": "Прапановы для цябе",
   "elements.browse": "Праглядзець катэгорыі",

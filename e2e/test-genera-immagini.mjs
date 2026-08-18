@@ -149,8 +149,10 @@ let mode = "ok";
 // VOCE 131, residuo: cosa risponde la RIPROVA della conservazione
 let esitoRiprova = "ok"; // ok | 401 | 422 | 500
 let richiesteRiprova = 0; // quante volte la pagina ha riprovato a conservare
+const corpiRiprova = []; // i CORPI spediti: per l'idempotenza (voce 131)
 await pg.route("**/api/ai/generate-image/conserva", async (route) => {
   richiesteRiprova++;
+  corpiRiprova.push(route.request().postData() ?? "");
   if (esitoRiprova === "401") {
     return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "unauthorized" }) });
   }
@@ -732,6 +734,29 @@ try {
   check(
     (await pg.locator('[data-testid="genera-result-item"]').count()) >= 1,
     "500: e l'immagine consegnata resta comunque nei risultati",
+  );
+
+  // ── CAPOLINEA (voce 131, 18/8): l'immagine non e' ostaggio della
+  // conservazione fallita. Con l'avviso ancora acceso, Scarica e Apri
+  // nell'editor restano vivi: il capolinea del risultato non passa dal
+  // registro. Il «409» della lista originale qui non esiste — la chiave
+  // deriva dai byte e il duplicato torna «conservata» — quindi si PROVA
+  // l'idempotenza dove vive davvero: la riprova rispedisce ESATTAMENTE
+  // gli stessi byte, e una riprova riuscita dopo una fallita non duplica.
+  const scaricaVivo = await pg.locator('[data-testid="genera-result-item"] a[download]').first().isEnabled();
+  check(scaricaVivo, "capolinea: Scarica resta vivo con la conservazione in errore");
+  const apriVivo = await pg.locator('[data-testid="genera-apri-editor"]').first().isEnabled();
+  check(apriVivo, "capolinea: Apri nell'editor resta vivo con la conservazione in errore");
+
+  const corpiPrima = [...corpiRiprova];
+  esitoRiprova = "ok";
+  await pg.click('[data-testid="genera-tenuta-riprova"]');
+  await pg.waitForSelector('[data-testid="genera-tenuta-errore"]', { state: "detached", timeout: 10_000 });
+  check(true, "idempotenza: la riprova dopo il fallimento riesce e l'avviso sparisce");
+  const corpiDopo = corpiRiprova.slice(corpiPrima.length);
+  check(
+    corpiDopo.length === 1 && corpiDopo[0] === corpiPrima[corpiPrima.length - 1],
+    "idempotenza: la riprova rispedisce ESATTAMENTE lo stesso corpo — stessa immagine, stessa chiave, niente di rigenerato",
   );
 } catch (error) {
   check(false, `eccezione (voce 131, residuo): ${error?.message || error}`);

@@ -89,6 +89,7 @@ export const el: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Διακοσμήσεις",
   "shapes.cat.charts": "Γραφήματα",
   "shapes.cat.tables": "Πίνακες",
+  "shapes.cat.blocks": "Μπλοκ",
   "elements.recent": "Πρόσφατα χρησιμοποιημένα",
   "elements.suggested": "Προτεινόμενα για εσένα",
   "elements.browse": "Περιήγηση κατηγοριών",

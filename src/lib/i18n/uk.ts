@@ -89,6 +89,7 @@ export const uk: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Декор",
   "shapes.cat.charts": "Діаграми",
   "shapes.cat.tables": "Таблиці",
+  "shapes.cat.blocks": "Блоки",
   "elements.recent": "Нещодавно використані",
   "elements.suggested": "Рекомендовано для тебе",
   "elements.browse": "Огляд категорій",

@@ -89,6 +89,7 @@ export const sl: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Okraski",
   "shapes.cat.charts": "Grafi",
   "shapes.cat.tables": "Tabele",
+  "shapes.cat.blocks": "Bloki",
   "elements.recent": "Nedavno uporabljeni",
   "elements.suggested": "Predlagano zate",
   "elements.browse": "Prebrskaj kategorije",

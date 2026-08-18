@@ -89,6 +89,7 @@ export const ro: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Decorațiuni",
   "shapes.cat.charts": "Grafice",
   "shapes.cat.tables": "Tabele",
+  "shapes.cat.blocks": "Blocuri",
   "elements.recent": "Utilizate recent",
   "elements.suggested": "Sugerate pentru tine",
   "elements.browse": "Răsfoiește categoriile",

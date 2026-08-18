@@ -994,6 +994,7 @@ export const ja: Record<TranslationKey, string> = {
   "shapes.cat.decor": "装飾",
   "shapes.cat.charts": "グラフ",
   "shapes.cat.tables": "表",
+  "shapes.cat.blocks": "ブロック",
   "elements.recent": "最近使ったもの",
   "elements.suggested": "あなたへのおすすめ",
   "elements.browse": "カテゴリーを見る",

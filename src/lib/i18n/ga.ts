@@ -89,6 +89,7 @@ export const ga: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Maisiúcháin",
   "shapes.cat.charts": "Cairteacha",
   "shapes.cat.tables": "Táblaí",
+  "shapes.cat.blocks": "Blocanna",
   "elements.recent": "Úsáidte le déanaí",
   "elements.suggested": "Molta duitse",
   "elements.browse": "Brabhsáil na catagóirí",

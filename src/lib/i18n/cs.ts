@@ -89,6 +89,7 @@ export const cs: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Dekorace",
   "shapes.cat.charts": "Grafy",
   "shapes.cat.tables": "Tabulky",
+  "shapes.cat.blocks": "Bloky",
   "elements.recent": "Naposledy použité",
   "elements.suggested": "Doporučené pro tebe",
   "elements.browse": "Procházet kategorie",

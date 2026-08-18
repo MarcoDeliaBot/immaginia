@@ -89,6 +89,7 @@ export const bg: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Декорации",
   "shapes.cat.charts": "Диаграми",
   "shapes.cat.tables": "Таблици",
+  "shapes.cat.blocks": "Блокове",
   "elements.recent": "Наскоро използвани",
   "elements.suggested": "Предложени за теб",
   "elements.browse": "Разгледай категориите",

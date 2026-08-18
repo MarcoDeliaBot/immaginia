@@ -89,6 +89,7 @@ export const lt: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Dekoracijos",
   "shapes.cat.charts": "Diagramos",
   "shapes.cat.tables": "Lentelės",
+  "shapes.cat.blocks": "Blokai",
   "elements.recent": "Neseniai naudoti",
   "elements.suggested": "Siūloma tau",
   "elements.browse": "Naršyti kategorijas",

@@ -994,6 +994,7 @@ export const ar: Record<TranslationKey, string> = {
   "shapes.cat.decor": "الزخارف",
   "shapes.cat.charts": "الرسوم البيانية",
   "shapes.cat.tables": "الجداول",
+  "shapes.cat.blocks": "كتل",
   "elements.recent": "المستخدمة مؤخرًا",
   "elements.suggested": "مقترحة لك",
   "elements.browse": "تصفّح الفئات",

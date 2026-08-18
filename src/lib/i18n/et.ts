@@ -89,6 +89,7 @@ export const et: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Dekoratsioonid",
   "shapes.cat.charts": "Diagrammid",
   "shapes.cat.tables": "Tabelid",
+  "shapes.cat.blocks": "Plokid",
   "elements.recent": "Hiljuti kasutatud",
   "elements.suggested": "Sulle soovitatud",
   "elements.browse": "Sirvi kategooriaid",

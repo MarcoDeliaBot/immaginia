@@ -302,11 +302,35 @@ export const TemplateSidebar = ({
  */
 function TemplateThumb({ url, alt }: { url?: string; alt: string }) {
   const [errore, setErrore] = useState(false);
-  if (!url || errore) {
+  if (!url) {
     return (
-      <div className="flex h-full items-center justify-center bg-muted/50">
+      <div
+        data-testid="template-thumb-mancante"
+        className="flex h-full items-center justify-center bg-muted/50"
+      >
         <span className="text-center text-[11px] leading-tight text-muted-foreground px-2">
-          {errore ? "anteprima non disponibile" : "anteprima in preparazione"}
+          anteprima in preparazione
+        </span>
+      </div>
+    );
+  }
+  if (errore) {
+    // Voce 144-D (18/8): il ripiego DISTINGUE e SEGNALA, non nasconde.
+    // Un asset nostro che manca («/templates/…») e' un fatto nostro e va
+    // riparato; un URL remoto guasto e' un fatto del mondo e la scheda lo
+    // dice col suo indirizzo, cosi' chi legge puo' verificarlo. In entrambi
+    // i casi il template resta cliccabile: l'anteprima non e' il template.
+    const nostro = url.startsWith("/");
+    return (
+      <div
+        data-testid="template-thumb-rotta"
+        className="flex h-full items-center justify-center bg-muted/50"
+      >
+        <span className="text-center text-[11px] leading-tight text-muted-foreground px-2">
+          {nostro ? "asset mancante: " : "URL remoto non raggiungibile: "}
+          <span className="break-all" data-testid="template-thumb-url">
+            {url.slice(0, 80)}
+          </span>
         </span>
       </div>
     );
@@ -317,7 +341,11 @@ function TemplateThumb({ url, alt }: { url?: string; alt: string }) {
       src={url}
       alt={alt}
       className="object-cover"
-      onError={() => setErrore(true)}
+      data-testid="template-thumb-img"
+      onError={() => {
+        console.warn("[template] anteprima non caricata:", url);
+        setErrore(true);
+      }}
     />
   );
 }

@@ -804,7 +804,7 @@ export default async function PublicRoadmapPage() {
       data-internal-history-count={
         delivered.length + active.length + autonomous.length + planned.length
       }
-      className="min-h-screen bg-[#0f1115] text-[#f3f5f9]"
+      className="min-h-screen bg-rm-bg text-rm-fg"
     >
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-rm-bordo pb-7">
@@ -851,7 +851,7 @@ export default async function PublicRoadmapPage() {
           <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">
             Un prodotto creativo più ricco, semplice e affidabile.
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-rm-muted sm:text-xl">
             Questa pagina mostra risultati, priorità e direzione del prodotto.
             Non pubblica persone, dati economici interni, credenziali, incidenti
             operativi o dettagli riservati dell’infrastruttura.
@@ -861,7 +861,7 @@ export default async function PublicRoadmapPage() {
             <span className="inline-flex size-3 rounded-full bg-rm-ok-pieno shadow-[0_0_18px_var(--rm-ok-pieno)]" />
             <span>
               Revisione servita:{" "}
-              <strong data-testid="roadmap-revision" className="font-mono text-white">
+              <strong data-testid="roadmap-revision" className="font-mono text-rm-fg">
                 {revision}
               </strong>
             </span>
@@ -895,13 +895,13 @@ export default async function PublicRoadmapPage() {
           data-testid="roadmap-next"
         >
           <div className="max-w-3xl">
-            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-sky-300">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-rm-info">
               Direzione prodotto
             </p>
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
               Prossimi lavori
             </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">
+            <p className="mt-4 text-lg leading-8 text-rm-muted">
               Affrontiamo questi blocchi in tranche verificabili, dando
               precedenza a qualità, sicurezza, accessibilità e coerenza
               dell’esperienza.
@@ -911,13 +911,13 @@ export default async function PublicRoadmapPage() {
             {publicNext.map((item, index) => (
               <li
                 key={item.title}
-                className="flex gap-4 rounded-2xl border border-sky-900/70 bg-sky-950/30 p-5 text-[16px] leading-7 text-slate-200"
+                className="flex gap-4 rounded-2xl border border-rm-info-fondo bg-rm-info-fondo p-5 text-[16px] leading-7 text-rm-fg-2"
               >
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-rm-info-fondo font-black text-rm-info-2">
                   {index + 1}
                 </span>
                 <span>
-                  <strong className="block text-white">{item.title}</strong>
+                  <strong className="block text-rm-fg">{item.title}</strong>
                   {item.text}
                 </span>
               </li>
@@ -933,7 +933,7 @@ export default async function PublicRoadmapPage() {
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
               Richiesto dalla comunità
             </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">
+            <p className="mt-4 text-lg leading-8 text-rm-muted">
               Le richieste pubblicate sono riscritte e moderate prima di
               comparire qui. Mostriamo il contenuto della proposta, mai chi
               l’ha inviata.

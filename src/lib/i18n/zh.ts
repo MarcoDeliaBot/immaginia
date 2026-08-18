@@ -994,6 +994,7 @@ export const zh: Record<TranslationKey, string> = {
   "shapes.cat.decor": "装饰",
   "shapes.cat.charts": "图表",
   "shapes.cat.tables": "表格",
+  "shapes.cat.blocks": "内容块",
   "elements.recent": "最近使用",
   "elements.suggested": "为你推荐",
   "elements.browse": "浏览分类",

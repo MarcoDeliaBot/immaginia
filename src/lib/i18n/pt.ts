@@ -89,6 +89,7 @@ export const pt: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Decoração",
   "shapes.cat.charts": "Gráficos",
   "shapes.cat.tables": "Tabelas",
+  "shapes.cat.blocks": "Blocos",
   "elements.recent": "Usados recentemente",
   "elements.suggested": "Sugeridos para si",
   "elements.browse": "Explorar categorias",

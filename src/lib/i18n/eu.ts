@@ -89,6 +89,7 @@ export const eu: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Apaingarriak",
   "shapes.cat.charts": "Grafikoak",
   "shapes.cat.tables": "Taulak",
+  "shapes.cat.blocks": "Blokeak",
   "elements.recent": "Duela gutxi erabiliak",
   "elements.suggested": "Zuretzat iradokiak",
   "elements.browse": "Arakatu kategoriak",
