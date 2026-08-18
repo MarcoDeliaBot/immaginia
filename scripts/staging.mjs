@@ -1,4 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
+import { mkdir, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
 
 import { percorsoBrowser } from "../e2e/e2e-base.mjs";
 import { TUTTE_LE_SUITE } from "../e2e/suite-groups.mjs";
@@ -78,6 +80,26 @@ const env = {
 // macchina sola, non la velocita'. `scripts/check-suite-groups.mjs` verifica che
 // i gruppi coprano tutte le suite e che ognuno sia nella matrice della CI.
 const SUITES = TUTTE_LE_SUITE;
+
+// ── LA SUITE CORRENTE, VISIBILE MENTRE GIRA (voce 182, 18/8) ───────────────
+// Un file piccolo in `.next` (git-ignorato, ricreato a ogni build) dice quale
+// suite sta girando e quante ne restano: la pubblicazione lo legge dal Linux e
+// lo porta al pannello. Se la scrittura fallisce non succede nulla — è un
+// servizio per chi guarda, non un obbligo per chi prova. Dentro il container
+// della pubblicazione `/workspace` è la repo bind-mountata, quindi il file si
+// vede anche da fuori; in CI e in locale la stessa riga scrive lo stesso file
+// e nessuno se ne accorge.
+const FILE_AVANZAMENTO = path.join(process.cwd(), ".next", "staging-progress.json");
+const scriviAvanzamento = async (suite) => {
+  try {
+    await mkdir(path.dirname(FILE_AVANZAMENTO), { recursive: true });
+    const temporaneo = `${FILE_AVANZAMENTO}.tmp`;
+    await writeFile(temporaneo, JSON.stringify({ suite }), "utf8");
+    await rename(temporaneo, FILE_AVANZAMENTO);
+  } catch {
+    /* l'avanzamento non può diventare il motivo per cui lo staging fallisce */
+  }
+};
 
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 
@@ -219,13 +241,20 @@ try {
   console.log("· server pronto\n");
 
   const failed = [];
-  for (const suite of SUITES) {
-    console.log(`\n──────── ${suite} ────────`);
+  for (let indice = 0; indice < SUITES.length; indice += 1) {
+    const suite = SUITES[indice];
+    console.log(`\n──────── ${suite} (${indice + 1}/${SUITES.length}) ────────`);
+    await scriviAvanzamento({ nome: suite, indice: indice + 1, totale: SUITES.length });
+    const inizioSuite = Date.now();
     try {
       await run(["run", suite]);
     } catch {
       failed.push(suite);
     }
+    // Voce 182: la durata di ogni suite finisce nel log con una riga che il
+    // report della pubblicazione sa leggere — «quanto ci ha messo» non si
+    // inventa dopo, si misura mentre gira.
+    console.log(`TEMPO_SUITE ${suite} ${Date.now() - inizioSuite}ms`);
   }
 
   console.log("\n════════ STAGING ════════");

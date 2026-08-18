@@ -4795,6 +4795,7 @@ const CODA_CANONICA = [
   { voce: 179, nome: "contratti diversi fillFrame addImage", stato: "fillFrameWithImage e addImage hanno due contratti diversi", pubblica: null },
   { voce: 180, nome: "trascinamento silenzioso", stato: "Il trascinamento nella cella fallisce in silenzio", pubblica: null },
   { voce: 181, nome: "client error senza tetto", stato: "ProductAnalytics spedisce client_error senza tetto né antirimbalzo", pubblica: null },
+  { voce: 182, nome: "registro corse pubblicazione", stato: "Il registro delle corse di pubblicazione", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

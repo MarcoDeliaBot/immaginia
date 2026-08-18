@@ -846,6 +846,7 @@
       <li>🔴 <b>fillFrameWithImage e addImage hanno due contratti diversi</b> <i>(difetto del 18/8, dall'analisi della pubblicazione fallita)</i>. addImage torna Image|null, fillFrame torna boolean: due gemelle con due contratti. Chiamanti da toccare elencati nella voce.</li>
       <li>🔴 <b>Il trascinamento nella cella fallisce in silenzio</b> <i>(difetto preesistente, 18/8)</i>. editor.tsx:1247 ignora il risultato di addImage: se l'immagine non entra, l'utente non vede niente. E' il trascinamento che Marco ha segnalato il 16/8.</li>
       <li>🔴 <b>ProductAnalytics spedisce client_error senza tetto né antirimbalzo</b> <i>(difetto di produzione, 18/8)</i>. Ogni errore genera un evento senza limite: con un endpoint 503 o rete lenta, il browser genera un flusso perpetuo. Mancano tetto per sessione, antirimbalzo e auto-esclusione.</li>
+      <li>🟡 <b>Il registro delle corse di pubblicazione</b> <i>(consegnato il 18/8 in locale, vivo col prossimo deploy)</i>. Ogni pubblicazione e anteprima lascia il log intero ripulito dalle credenziali (rotazione 20 corse), la scheda con passi, suite, prove fallite col messaggio esatto e lo stato della macchina, e il pannello distingue «prove rosse» da «macchina non in condizione di provare». Barra di avanzamento vera mentre gira, storico delle ultime 20 corse, «Apri il log completo» su richiesta. Strumento interno: fuori dalla pagina pubblica.</li>
     </ol>
   </div>
 

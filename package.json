@@ -24,7 +24,7 @@
     "mcp": "node scripts/immaginia-mcp.mjs",
     "typecheck": "tsc --noEmit",
     "precheck": "node scripts/semaforo-pubblicazione.mjs aspetta \"npm run check\"",
-    "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:env && npm run test:roadmap-consistency && npm run test:prove-tradotte && npm run test:i18n && npm run test:i18n-registro && npm run test:e2e-orphans && npm run test:suite-groups && npm run test:resilience && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:mcp-remote && npm run test:e2e:mcp && npm run test:n8n-workflow && npm run test:warnings && npm run test:budgets && npm run test:local-publish && npm run test:semaforo",
+    "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:env && npm run test:roadmap-consistency && npm run test:prove-tradotte && npm run test:i18n && npm run test:i18n-registro && npm run test:e2e-orphans && npm run test:suite-groups && npm run test:resilience && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:mcp-remote && npm run test:e2e:mcp && npm run test:n8n-workflow && npm run test:warnings && npm run test:budgets && npm run test:local-publish && npm run test:publish-report && npm run test:semaforo",
     "audit:runtime": "node scripts/check-audit.mjs",
     "test:unit": "tsx --test --test-concurrency=4 tests/*.test.ts",
     "test:contatti-politica": "node --import tsx --experimental-test-module-mocks --test tests/contatti-politica.mock-test.ts",
@@ -117,6 +117,7 @@
     "test:e2e:editoriale": "node e2e/smoke-editoriale-lingue.mjs e2e/smoke-misura-ga.mjs e2e/smoke-confronto.mjs e2e/admin-blocchi.mjs e2e/smoke-contatti.mjs",
     "test:suite-groups": "node scripts/check-suite-groups.mjs",
     "test:local-publish": "node --test scripts/test-local-publish.mjs",
+    "test:publish-report": "node --test scripts/test-publish-run-report.mjs",
     "test:semaforo": "node --test scripts/test-semaforo-pubblicazione.mjs",
     "prova:concorrenza": "tsx scripts/prova-concorrenza.ts",
     "prova:scollega": "tsx scripts/prova-scollega-concorrenza.ts"

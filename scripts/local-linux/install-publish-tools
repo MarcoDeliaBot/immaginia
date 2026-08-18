@@ -10,16 +10,21 @@ readonly SOURCE_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 readonly TARGET_DIR=/home/immaginia/bin
 readonly FILES=(
   immaginia-publish
-  immaginia-publish-daily
-  immaginia-publish-emergency
-  immaginia-preview
-  immaginia-vercel-configure
-  immaginia-publish-agent
-  immaginia-publish-agent-configure
+  imaginia-publish-daily
+  imaginia-publish-emergency
+  imaginia-preview
+  imaginia-vercel-configure
+  imaginia-publish-agent
+  imaginia-publish-agent-configure
+  publish-run-report.mjs
 )
 
 for file in "${FILES[@]}"; do
-  install -m 0750 -- "$SOURCE_DIR/$file" "$TARGET_DIR/$file"
+  # Voce 182: si installa passando da un nome temporaneo e poi si sposta con
+  # `mv` — il cron legge questi file ogni cinque minuti, e un `install` che
+  # tronca la destinazione può fargli vedere mezzo script.
+  install -m 0750 -- "$SOURCE_DIR/$file" "$TARGET_DIR/.installa.$file"
+  mv -f -- "$TARGET_DIR/.installa.$file" "$TARGET_DIR/$file"
   cmp -s -- "$SOURCE_DIR/$file" "$TARGET_DIR/$file" || {
     printf 'ERRORE: installazione non allineata per %s\n' "$file" >&2
     exit 1

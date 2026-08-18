@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **136** | **44** | **75** | **1** | **16** | **100** | **36** |
+| **137** | **45** | **75** | **1** | **16** | **101** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -169,9 +169,10 @@
 | **134** | 🔴 **NON INIZIATA** | 🤖 Io | **179** | **fillFrameWithImage e addImage hanno due contratti diversi — *difetto trovato il 18/8 dall'analisi della pubblicazione fallita*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. addImage torna Promise<fabric.Image \ | null> (dal commit 22bd2d1c, integrazione 114), fillFrameWithImage torna ancora Promise<boolean>. Due funzioni sorelle con due… |
 | **135** | 🔴 **NON INIZIATA** | 🤖 Io | **180** | **Il trascinamento nella cella fallisce in silenzio — *difetto preesistente trovato il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non… |
 | **136** | 🔴 **NON INIZIATA** | 🤖 Io | **181** | **ProductAnalytics spedisce client_error senza tetto né antirimbalzo — *difetto di produzione trovato il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Ogni errore JavaScript genera un evento client_error senza limite per sessione né al minuto. sendBeacon e i resource loading failures rientrano dal window.error anche… |
+| **137** | 🔴 **NON INIZIATA** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 136 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 137 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1552,6 +1553,16 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Ogni errore JavaScript genera un evento client_error senza limite per sessione né al minuto. sendBeacon e i resource loading failures rientrano dal window.error anche…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Ogni errore JavaScript genera un evento client_error senza limite per sessione né al minuto. sendBeacon e i resource loading failures rientrano dal window.error anche quando la spedizione stessa sta fallendo. Con un endpoint 503 o una rete lenta il browser genera un flusso perpetuo (non una valanga: il .catch() spezza il loop immediato — un gocciolio fino a quando l'utente tiene la pagina). Misure mancanti: tetto per sessione (es. 10 client_error), antirimbalzo su errori identici (es. stessa chiave per 30 secondi), esclusione degli errori generati dalla spedizione stessa. Criteri: un endpoint 503 genera al massimo N eventi, non un flusso perpetuo.
+
+---
+
+### 137 · 182 · Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione…
+
+**Confine completo:** Stato: 🟡 PARZIALE, consegnata il 18/8 sul main locale (nessun push). Tipi: 🔧 miglioramento tecnico + 🎨 miglioramento UX. Il difetto pagato: l'agente cancellava il log di ogni corsa con un trap e del 18/8 sopravvivevano dodici righe schiacciate e tagliate a 1000 caratteri; per sapere quale fosse la terza suite rossa abbiamo rilanciato trenta minuti di staging già fatti. E «le prove sono fallite» e «la macchina non era in condizione di provare» mostravano la stessa frase. Consegnato: ogni corsa — pannello, orario automatico o riga di comando — lascia in ~/.local/state/immaginia/runs/ il log intero, nome con data e commit, RIPULITO dalle credenziali prima di considerarsi conservato (le forme img_pat_/img_oat_ a 43 caratteri sono le stesse già difese da scripts/immaginia-mcp.mjs; più token GitHub, Bearer lunghi, connessioni postgres:// e simili, cookie, e i valori esatti che l'agente consegna al generatore), rotazione alle ultime 20 corse e comunque niente oltre 30 giorni. Accanto al log una scheda JSON: passi [1/3][2/3][3/3] con tempi, esito e durata di ogni suite, prove fallite con file-controllo-messaggio esatti, stato della macchina all'inizio e alla fine (memoria disponibile, swap, porte 3000 e 3100, processi node), chi ha avviato la corsa e in quale modalità. La classificazione «prove-rosse» contro «macchina» nasce solo da prove scritte nel report (uscita per segnale, «Segmentation fault», porte occupate prima di iniziare, memoria sotto soglia); senza prove è «ignoto», che è un'informazione, non un fallimento. Il pannello /admin mostra la barra di avanzamento VERA — passo corrente, «suite 14 di 21» dallo staging, tempo dalla partenza, stima come mediana delle ultime cinque corse riuscite — e quando il Linux non ha ancora parlato lo dice, senza barre che si muovono da sole; sotto l'esito, l'elenco delle prove fallite col messaggio vero, «Apri il log completo» (il Linux lo carica al ciclo dopo, entro ~5 minuti) e lo storico delle ultime 20 corse. Lo storico vive in una tabella publish_run dedicata, non in app_setting che viene letta sempre per intero. Il registro non è mai il motivo per cui non si pubblica: cartella non creabile o non scrivibile → la corsa prosegue identica e lo dice a voce (provato sul banco). Prove: scripts/test-publish-run-report.mjs 5/5; test:local-publish 13/13 con log conservato e redatto in punta a punta, rotazione a 20, corsa che riesce senza cartella, uscita 139 classificata «macchina», prove rosse con file e messaggio esatti; unitarie 4822/4822; banco a secco dell'agente con server di controllo finto: report, esito con runId e log richiesto arrivano tutti. Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione vera. Sulla pagina pubblica non compare: è uno strumento interno.
 
 ---
 

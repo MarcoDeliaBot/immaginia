@@ -114,6 +114,7 @@ export const MIGRATED_TABLES = [
   "planner_calendar_snapshot",
   "planner_calendar_sync",
   "richiesta_contatto",
+  "publish_run",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -841,6 +842,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v59();
   await v60();
   await v61();
+  await v62();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2530,5 +2532,48 @@ const v61 = async () => {
     CREATE UNIQUE INDEX IF NOT EXISTS "richiesta_contatto_aperta_unica"
     ON "richiesta_contatto" ("mittenteId", "destinatarioId")
     WHERE "stato" = 'in_attesa'
+  `);
+};
+
+// ── v62 (18/8, voce 182): LO STORICO DELLE CORSE DI PUBBLICAZIONE ────────────
+//
+// Ogni pubblicazione e ogni anteprima lascia qui la sua scheda: quando ha
+// iniziato e finito, chi l'ha voluta, l'esito passo per passo, le prove
+// fallite col messaggio esatto, e la distinzione che il 18/8 non si poteva
+// fare dal pannello — «le prove sono rosse» contro «la macchina non era in
+// condizione di provare». Il log intero resta sul Linux (con la sua
+// rotazione); qui arriva il testo soltanto quando il pannello lo chiede.
+//
+// ⚠️ UNA TABELLA A PARTE, NON `app_setting`: quella viene letta SEMPRE per
+// intero (nessuna WHERE, per scelta), e un log da centinaia di kilobyte
+// dentro quella tabella viaggerebbe a ogni heartbeat dell'agente. Questa
+// invece si legge per riga e solo quando il pannello la apre.
+//
+// Additiva e ripetibile: `IF NOT EXISTS`, nessuna riga toccata.
+const v62 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "publish_run" (
+      "runId" text PRIMARY KEY,
+      "kind" text NOT NULL,
+      "mode" text NOT NULL DEFAULT '',
+      "avviatoDa" text NOT NULL DEFAULT '',
+      "commandId" text,
+      "commit" text NOT NULL DEFAULT '',
+      "ok" boolean NOT NULL DEFAULT false,
+      "stato" integer,
+      "classifica" text NOT NULL DEFAULT 'ignoto',
+      "inizio" timestamptz,
+      "fine" timestamptz,
+      "durataMs" integer,
+      "logLocale" text NOT NULL DEFAULT '',
+      "logByte" integer NOT NULL DEFAULT 0,
+      "report" jsonb NOT NULL DEFAULT '{}',
+      "logTesto" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "publish_run_fine_idx"
+    ON "publish_run" ("fine" DESC)
   `);
 };

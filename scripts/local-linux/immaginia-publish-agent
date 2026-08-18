@@ -8,6 +8,12 @@ readonly LOCK_FILE=$STATE_DIR/publish-agent.lock
 readonly COMMAND_CACHE=$STATE_DIR/publish-agent-last-command.json
 readonly SCHEDULE_ATTEMPT=$STATE_DIR/publish-agent-schedule-attempt
 readonly VERCEL_READY_FILE=${IMMAGINIA_AGENT_VERCEL_READY:-/home/immaginia/.config/immaginia/vercel-ready}
+# Voce 182: i tre binari sono sovrascrivibili SOLO per le prove a secco — i
+# valori di default sono i binari veri, e chi non li tocca non si accorge di
+# niente. E' lo stesso criterio di IMMAGINIA_PUBLISH_TEST_MODE della pubblicazione.
+readonly PUBLISH_BIN=${IMMAGINIA_AGENT_PUBLISH_BIN:-/home/immaginia/bin/immaginia-publish}
+readonly PREVIEW_BIN=${IMMAGINIA_AGENT_PREVIEW_BIN:-/home/immaginia/bin/immaginia-preview}
+readonly REPORT_BIN=${IMMAGINIA_AGENT_REPORT_BIN:-/home/immaginia/bin/publish-run-report.mjs}
 
 die() {
   printf 'ERRORE: %s\n' "$*" >&2
@@ -80,22 +86,24 @@ ready_commit=$(json_value ready.commit)
 command_id=$(json_value command.id)
 command_kind=$(json_value command.kind)
 command_commit=$(json_value command.commit)
+log_request=$(json_value logRequest.runId)
 
 result_json() {
-  local kind=$1 commit=$2 ok=$3 message=$4 command_id_value=${5:-} url=${6:-}
+  local kind=$1 commit=$2 ok=$3 message=$4 command_id_value=${5:-} url=${6:-} run_id_value=${7:-}
   RESULT_KIND="$kind" RESULT_COMMIT="$commit" RESULT_OK="$ok" \
-    RESULT_MESSAGE="$message" RESULT_COMMAND_ID="$command_id_value" RESULT_URL="$url" \
-    node -e '
-      const body = {
-        kind: process.env.RESULT_KIND,
-        commit: process.env.RESULT_COMMIT,
-        ok: process.env.RESULT_OK === "true",
-        message: (process.env.RESULT_MESSAGE || "").slice(-1000)
-      };
-      if (process.env.RESULT_COMMAND_ID) body.commandId = process.env.RESULT_COMMAND_ID;
-      if (process.env.RESULT_URL) body.url = process.env.RESULT_URL;
-      process.stdout.write(JSON.stringify(body));
-    '
+  RESULT_MESSAGE="$message" RESULT_COMMAND_ID="$command_id_value" RESULT_URL="$url" RESULT_RUN_ID="$run_id_value" \
+  node -e '
+    const body = {
+      kind: process.env.RESULT_KIND,
+      commit: process.env.RESULT_COMMIT,
+      ok: process.env.RESULT_OK === "true",
+      message: (process.env.RESULT_MESSAGE || "").slice(-1000)
+    };
+    if (process.env.RESULT_COMMAND_ID) body.commandId = process.env.RESULT_COMMAND_ID;
+    if (process.env.RESULT_URL) body.url = process.env.RESULT_URL;
+    if (process.env.RESULT_RUN_ID) body.runId = process.env.RESULT_RUN_ID;
+    process.stdout.write(JSON.stringify(body));
+  '
 }
 
 report_result() {
@@ -108,32 +116,134 @@ report_result() {
     "$IMMAGINIA_CONTROL_URL/result" >/dev/null
 }
 
+# ── L'AVANZAMENTO VERO, MENTRE LA CORSA GIRA (voce 182) ───────────────────────
+# Un osservatore leggero legge il file del passo corrente e lo porta al
+# pannello ogni 20 secondi. NON è una barra che si muove da sola: ogni valore
+# mostrato arriva da una riga scritta dalla corsa vera. Se la spedizione
+# fallisce si tace e si riprova; se l'agente muore, l'osservatore se ne accorge
+# e si ferma da solo (al massimo dopo un giro di sonno).
+avvia_osservatore() {
+  local kind=$1 command_id_value=$2
+  (
+    # ⚠️ Il fd 9 e' il lucchetto dell'agente: un figlio che lo eredita e
+    # sopravvive anche solo per uno `sleep` tiene il lucchetto CHIUSO dopo
+    # la nostra morte, e il ciclo dopo esce in silenzio senza dire perché.
+    # Trovato sul banco di prova il 18/8: si chiude qui, prima di tutto.
+    exec 9>&-
+    for ((i = 0; i < 720; i++)); do
+      kill -0 $$ 2>/dev/null || exit 0
+      local payload=""
+      payload=$(node "$REPORT_BIN" progresso --state "$STATE_DIR" --repo "$REPO" \
+        --kind "$kind" --command-id "$command_id_value" 2>/dev/null || true)
+      if [[ -n "$payload" ]]; then
+        curl --silent --show-error --max-time 10 \
+          -H "Authorization: Bearer $IMMAGINIA_AGENT_TOKEN" \
+          -H 'Content-Type: application/json' \
+          --data "$payload" \
+          "$IMMAGINIA_CONTROL_URL/progress" >/dev/null 2>&1 || true
+      fi
+      sleep 20
+    done
+  ) &
+  OCCHIATORE_PID=$!
+}
+
+ferma_osservatore() {
+  if [[ -n "${OCCHIATORE_PID:-}" ]]; then
+    kill "$OCCHIATORE_PID" 2>/dev/null || true
+    wait "$OCCHIATORE_PID" 2>/dev/null || true
+    OCCHIATORE_PID=""
+  fi
+}
+
+# ── IL LOG CONSERVATO, QUANDO IL PANNELLO LO CHIEDE (voce 182) ────────────────
+# Il log intero resta su Linux; il pannello ne domanda un pezzo e l'agente lo
+# porta al ciclo successivo. Se il file non c'è più (rotazione) si svuota la
+# richiesta comunque, altrimenti resterebbe appesa per sempre.
+soddisfa_richiesta_log() {
+  local run_id_value=$1
+  [[ -n "$run_id_value" ]] || return 0
+  local file_log="$STATE_DIR/runs/$run_id_value.log"
+  local payload_file
+  payload_file=$(mktemp "$STATE_DIR/log-upload.XXXXXX")
+  if [[ -r "$file_log" ]] && \
+     node "$REPORT_BIN" log-payload --run-id "$run_id_value" --file "$file_log" \
+       > "$payload_file" 2>/dev/null && [[ -s "$payload_file" ]]; then
+    curl --silent --show-error --max-time 60 \
+      -H "Authorization: Bearer $IMMAGINIA_AGENT_TOKEN" \
+      -H 'Content-Type: application/json' \
+      --data-binary "@$payload_file" \
+      "$IMMAGINIA_CONTROL_URL/log" >/dev/null 2>&1 || true
+  else
+    printf '{"runId":"%s","contenuto":""}' "$run_id_value" > "$payload_file"
+    curl --silent --show-error --max-time 30 \
+      -H "Authorization: Bearer $IMMAGINIA_AGENT_TOKEN" \
+      -H 'Content-Type: application/json' \
+      --data-binary "@$payload_file" \
+      "$IMMAGINIA_CONTROL_URL/log" >/dev/null 2>&1 || true
+  fi
+  rm -f -- "$payload_file"
+}
+
 run_action() {
   local kind=$1 commit=$2 command=${3:-}
-  local output_file status message url body
+  local output_file status message url body run_id_value log_conservato avviato
   output_file=$(mktemp "$STATE_DIR/publish-agent.XXXXXX")
   trap 'rm -f -- "$output_file"' RETURN
+
+  if [[ -n "$command" ]]; then avviato=pannello; else avviato=orario; fi
+  # Il passo corrente di una corsa precedente non deve sopravvivere alla
+  # propria corsa: si parte puliti, altrimenti il pannello mostrerebbe
+  # l'avanzamento di ieri per i primi venti secondi.
+  rm -f -- "$STATE_DIR/publish-progress.json" 2>/dev/null || true
 
   if [[ "$commit" != "$head" || "$branch" != main || "$clean" != true ]]; then
     body=$(result_json "$kind" "$commit" false "Checkout Linux cambiato o non pulito: comando rifiutato." "$command")
   else
+    avvia_osservatore "$kind" "$command"
     set +e
     if [[ "$kind" == preview ]]; then
-      /home/immaginia/bin/immaginia-preview >"$output_file" 2>&1
+      IMMAGINIA_AVVIATO_DA="$avviato" \
+      IMMAGINIA_COMMAND_ID="$command" \
+      IMMAGINIA_REDACT_VALUES="$IMMAGINIA_AGENT_TOKEN" \
+        "$PREVIEW_BIN" >"$output_file" 2>&1
     else
-      printf 'PUBBLICA MAIN\n' | /home/immaginia/bin/immaginia-publish "${PUBLISH_MODE:-emergency}" >"$output_file" 2>&1
+      printf 'PUBBLICA MAIN\n' | \
+      IMMAGINIA_AVVIATO_DA="$avviato" \
+      IMMAGINIA_COMMAND_ID="$command" \
+      IMMAGINIA_REDACT_VALUES="$IMMAGINIA_AGENT_TOKEN" \
+      PUBLISH_MODE="${PUBLISH_MODE:-emergency}" \
+        "$PUBLISH_BIN" "${PUBLISH_MODE:-emergency}" >"$output_file" 2>&1
     fi
     status=$?
     set -e
+    ferma_osservatore
+
+    # Il report della corsa va al pannello SE c'è: la sua mancanza non cambia
+    # l'esito di nulla. La pubblicazione ha già parlato attraverso il result.
+    log_conservato=$(sed -n 's/^LOG_CONSERVATO=//p' "$output_file" | head -n 1 || true)
+    if [[ -n "$log_conservato" && -r "${log_conservato}.json" ]]; then
+      curl --silent --show-error --max-time 60 \
+        -H "Authorization: Bearer $IMMAGINIA_AGENT_TOKEN" \
+        -H 'Content-Type: application/json' \
+        --data-binary "@${log_conservato}.json" \
+        "$IMMAGINIA_CONTROL_URL/report" >/dev/null 2>&1 || true
+    fi
+    if [[ -n "$log_conservato" ]]; then
+      run_id_value=$(basename -- "$log_conservato" .log)
+    else
+      run_id_value=""
+    fi
+
     message=$(tail -n 12 "$output_file" | tr '\n' ' ' | sed 's/[[:space:]]\+/ /g' | cut -c1-1000)
     url=""
     if [[ "$kind" == preview && $status -eq 0 ]]; then
       url=$(grep -Eo 'https://[^[:space:]]+\.vercel\.app' "$output_file" | tail -n 1 || true)
     fi
     if [[ $status -eq 0 ]]; then
-      body=$(result_json "$kind" "$commit" true "${message:-Operazione completata.}" "$command" "$url")
+      body=$(result_json "$kind" "$commit" true "${message:-Operazione completata.}" "$command" "$url" "$run_id_value")
     else
-      body=$(result_json "$kind" "$commit" false "${message:-Operazione non riuscita.}" "$command")
+      body=$(result_json "$kind" "$commit" false "${message:-Operazione non riuscita.}" "$command" "" "$run_id_value")
     fi
   fi
   printf '%s\n' "$body" > "$COMMAND_CACHE"
@@ -154,7 +264,16 @@ if [[ -n "$command_id" ]]; then
   elif [[ "$command_kind" == preview || "$command_kind" == publish ]]; then
     run_action "$command_kind" "$command_commit" "$command_id"
   fi
+  # Il log richiesto si serve anche nel ciclo del comando: due cose
+  # indipendenti non si bloccano a vicenda.
+  if [[ -n "$log_request" ]]; then
+    soddisfa_richiesta_log "$log_request"
+  fi
   exit 0
+fi
+
+if [[ -n "$log_request" ]]; then
+  soddisfa_richiesta_log "$log_request"
 fi
 
 today=$(TZ=Europe/Rome date '+%F')

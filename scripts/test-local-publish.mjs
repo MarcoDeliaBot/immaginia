@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { chmod, mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -19,6 +19,9 @@ async function fixture({
   state = false,
   workflow = 'on:\n  workflow_dispatch:\n',
   stagingFallisce = false,
+  stagingSegnale = false,
+  stagingProveRosse = false,
+  stagingSegreti = false,
 } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), 'immaginia-publish-test-'));
   const repo = path.join(root, 'repo');
@@ -64,12 +67,29 @@ printf '%s\\n' "$FAKE_DATE"
   const helpers = {};
   for (const name of ['run', 'staging', 'backup']) {
     helpers[name] = path.join(root, name);
+    const extraStaging =
+      name === 'staging' && stagingSegnale
+        ? 'exit 139'
+        : name === 'staging' && stagingProveRosse
+          ? `printf '\\n──────── test:e2e:smoke (1/1) ────────\\n'
+printf '  FAIL addImage su un indirizzo irraggiungibile torna false\\n'
+printf '✗ e2e/smoke-elaborazione.mjs (riprovo dopo)\n'
+printf '\\n════════ STAGING ════════\\n'
+printf '✗ test:e2e:smoke\\n'
+printf '\\n✗ FALLITI:\\n'
+printf '   · e2e/smoke-elaborazione.mjs\\n'
+exit 1`
+          : name === 'staging' && stagingSegreti
+            ? `printf 'connessione: postgres://utente:password@db.example.com/neondb\\n'
+printf ' PAT img_pat_${'C'.repeat(43)} Bearer abcdefghijklmnopqrstuvwxyz12\\n'`
+            : '';
     await executable(helpers[name], `#!/usr/bin/env bash
 set -Eeuo pipefail
 printf '${name}\\n' >> "$FAKE_EVENTS"
 if [[ -e "$FAKE_SEMAFORO" ]]; then printf '${name}\\n' >> "$FAKE_SEMAFORO_EVENTS"; fi
 ${name === 'backup' ? "printf 'BACKUP_OK=finto\\n'" : ''}
 ${name === 'staging' && stagingFallisce ? 'exit 1' : ''}
+${extraStaging}
 `);
   }
 
@@ -91,6 +111,11 @@ ${name === 'staging' && stagingFallisce ? 'exit 1' : ''}
     IMMAGINIA_PUBLISH_BACKUP: helpers.backup,
     IMMAGINIA_PUBLISH_STATE_DIR: stateDir,
     IMMAGINIA_PUBLISH_SEMAFORO: new URL('./semaforo-pubblicazione.mjs', import.meta.url).pathname,
+    // Voce 182: il generatore di report VERO, quello che ripulisce il log e
+    // scrive la scheda della corsa. Le prove qui sotto ne verificano il lavoro
+    // attraverso la pubblicazione, come farebbe la macchina.
+    IMMAGINIA_PUBLISH_REPORT_BIN: new URL('./local-linux/publish-run-report.mjs', import.meta.url).pathname,
+    IMMAGINIA_REDACT_VALUES: 'valore-esatto-che-non-deve-restare-9999',
     // La macchina ha altri agenti al lavoro: senza questo, la prova aspetterebbe
     // davvero che i loro lavori pesanti finiscano. Qui si vuole provare lo
     // spegnimento del semaforo, non l'attesa (che ha una prova sua).
@@ -207,3 +232,104 @@ for (const trigger of ['push', 'pull_request']) {
     assert.doesNotMatch(await readFile(f.events, 'utf8'), /push/);
   });
 }
+
+// ── VOCE 182: IL LOG DELLA CORSA SI CONSERVA, SI RIPULISCE, SI CONTA ─────────
+// Il 18/8 l'agente cancellava ogni log con un `trap` e il pannello nominava
+// due suite rosse su tre. Qui si prova il contrario: il log intero resta,
+// le credenziali dentro non restano, e il registro si tiene in 20 corse.
+
+const leggeReport = async (dir) => {
+  const voci = (await readdir(dir)).filter((v) => v.endsWith('.json') && !v.endsWith('.inizio.json'));
+  assert.equal(voci.length, 1, `un solo report per corsa, trovati: ${voci.length}`);
+  return JSON.parse(await readFile(path.join(dir, voci[0]), 'utf8'));
+};
+
+test('il log intero si conserva e le credenziali dentro non sopravvivono', async (t) => {
+  const f = await fixture({ ahead: 1, stagingSegreti: true });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily', '--verify-only');
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /LOG_CONSERVATO=/);
+  const runsDir = path.join(f.root, 'state', 'runs');
+  const logFile = (await readdir(runsDir)).find((v) => v.endsWith('.log'));
+  assert.ok(logFile, 'il file di log deve esistere');
+  const conservato = await readFile(path.join(runsDir, logFile), 'utf8');
+  assert.match(conservato, /\[1\/3\] Controlli statici/, 'il log contiene il passo vero');
+  assert.doesNotMatch(conservato, /postgres:\/\/utente:password/, 'la connessione deve essere redatta');
+  assert.doesNotMatch(conservato, /img_pat_[A-Za-z0-9_-]{43}/, 'il PAT deve essere redatto');
+  assert.doesNotMatch(conservato, /Bearer abcdefghijklmnopqrstuvwxyz12/, 'il Bearer deve essere redatto');
+  assert.doesNotMatch(conservato, /valore-esatto-che-non-deve-restare-9999/, 'il valore esatto deve essere redatto');
+  assert.match(conservato, /\[NASCOSTO\]/);
+
+  const report = await leggeReport(runsDir);
+  assert.equal(report.ok, true);
+  assert.equal(report.kind, 'publish');
+  assert.equal(report.mode, 'daily');
+  assert.equal(report.avviatoDa, 'riga di comando');
+  assert.ok(report.redazioni >= 3, `redazioni: ${report.redazioni}`);
+  assert.equal(report.passi.length, 3);
+  assert.ok(report.macchina.inizio && report.macchina.fine, 'lo stato della macchina si registra a entrambe le estremità');
+});
+
+test('la rotazione tiene le ultime 20 corse e butta le più vecchie', async (t) => {
+  const f = await fixture({ ahead: 1, state: true });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const runsDir = path.join(f.root, 'state', 'runs');
+  await mkdir(runsDir, { recursive: true });
+  const { utimes } = await import('node:fs/promises');
+  const ora = Date.now();
+  for (let i = 0; i < 22; i += 1) {
+    const vecchio = path.join(runsDir, `20${String(10 + (i % 10))}010${i % 10}T000000+0200-aaaaaaa${i}-daily.log`);
+    await writeFile(vecchio, 'vecchia corsa\n', 'utf8');
+    await utimes(vecchio, new Date(ora - (40 - i) * 3_600_000), new Date(ora - (40 - i) * 3_600_000));
+  }
+  const result = f.run('daily', '--verify-only');
+
+  assert.equal(result.status, 0, result.stderr);
+  const rimasti = (await readdir(runsDir)).filter((v) => v.endsWith('.log'));
+  assert.equal(rimasti.length, 20, `rimasti ${rimasti.length}, dovevano essere 20`);
+});
+
+test('senza cartella scrivibile la pubblicazione va avanti lo stesso e lo dice', async (t) => {
+  const f = await fixture({ ahead: 1 });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  // Un FILE al posto della directory `runs`: `install -d` non può crearla e
+  // nemmeno aggirarla. Il registro non diventa il motivo per cui non si pubblica.
+  await writeFile(path.join(f.root, 'state', 'runs'), 'sono un file, non una directory\n', 'utf8');
+  const result = f.run('daily', '--verify-only');
+
+  assert.equal(result.status, 0, 'la verifica deve riuscire anche senza log conservato');
+  assert.match(result.stderr + result.stdout, /log non conservato/);
+  assert.doesNotMatch(result.stdout, /LOG_CONSERVATO=/);
+});
+
+test('un processo ucciso dalla macchina non viene raccontato come prova rossa', async (t) => {
+  const f = await fixture({ ahead: 1, stagingSegnale: true });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily', '--verify-only');
+
+  assert.notEqual(result.status, 0);
+  const runsDir = path.join(f.root, 'state', 'runs');
+  const report = await leggeReport(runsDir);
+  assert.equal(report.ok, false);
+  assert.equal(report.stato, 139);
+  assert.equal(report.classifica, 'macchina');
+  assert.match(report.motivi.join(' '), /segnale 11/);
+  assert.equal(report.passi.find((p) => p.numero === '2/3').esito, 'ko');
+});
+
+test('le prove rosse arrivano col file, il controllo e il messaggio esatti', async (t) => {
+  const f = await fixture({ ahead: 1, stagingProveRosse: true });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily', '--verify-only');
+
+  assert.notEqual(result.status, 0);
+  const runsDir = path.join(f.root, 'state', 'runs');
+  const report = await leggeReport(runsDir);
+  assert.equal(report.classifica, 'prove-rosse');
+  assert.equal(report.suiteRosse, 1);
+  const prova = report.proveFallite[0];
+  assert.equal(prova.file, 'e2e/smoke-elaborazione.mjs');
+  assert.match(prova.nome, /addImage su un indirizzo irraggiungibile torna false/);
+});
