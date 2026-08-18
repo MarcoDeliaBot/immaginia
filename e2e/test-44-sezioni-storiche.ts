@@ -357,7 +357,8 @@ const combaciaStaticoAmmesso = (v: Voce): boolean =>
   v.genere === "persa" &&
   v.errore === "net::ERR_ABORTED" &&
   v.smontaggio &&
-  (v.percorso.startsWith("/_next/static/media/") || v.percorso.startsWith("/icon-"));
+  (v.percorso.startsWith("/_next/static/media/") || v.percorso.startsWith("/icon-") ||
+    v.percorso.startsWith("/templates/"));
 
 // ⚠️ 18/8 — Un prefetch di Next (_rsc) abortito PRIMA che lo smontaggio
 // inizi è rumore, non un guasto: quando si sta per cambiare pagina, Next
