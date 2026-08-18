@@ -19,7 +19,11 @@ export interface AnnuncioInserimento {
    * `undefined` è previsto: `editor?.…` con l'editor non ancora pronto non
    * torna una promessa, e quel caso non è un successo.
    */
-  inserisci: () => Promise<boolean> | undefined;
+  // Dal 18/8 l'inserimento puo' anche tornare L'OGETTO creato (voce 114: il
+  // confronto prima/dopo ha bisogno di sapere che cosa e' entrato). Qui si
+  // guarda solo la VERIDICITA': true come prima, un oggetto come riuscito,
+  // null/false/undefined come fallito.
+  inserisci: () => Promise<boolean | unknown> | undefined;
   /** Si chiama SOLO a inserimento avvenuto. */
   riuscito: () => void;
   /** Inserimento non avvenuto: a vuoto, senza editor, o con un errore. */
@@ -97,7 +101,7 @@ export const annunciaDopoInserimento = async (
 ): Promise<boolean> => {
   let entrata = false;
   try {
-    entrata = (await o.inserisci()) === true;
+    entrata = Boolean(await o.inserisci());
   } catch (errore) {
     annuncia(o, () => o.fallito(errore));
     return false;

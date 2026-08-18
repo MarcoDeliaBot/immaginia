@@ -260,8 +260,19 @@ export interface CorsaImmagine {
   messaggio: TranslationKey;
   /** Il lavoro lento. **Solleva** quando va male, col suo messaggio. */
   lavora: () => Promise<string>;
-  /** L'inserimento vero: `true` solo a immagine DAVVERO sul foglio. */
-  inserisci: (src: string) => Promise<boolean>;
+  /**
+   * L'inserimento vero: qualcosa di VERO solo a immagine DAVVERO sul foglio.
+   *
+   * ⚠️ Il tipo si è allargato con la voce 114, e la riga che decide il successo
+   * qui sotto non è cambiata: `addImage` adesso torna il livello creato invece
+   * di un `true`, perché il confronto prima/dopo deve posare la tenda proprio
+   * su quello. Un oggetto è vero e `null` è falso, quindi `if (!(await
+   * inserisci(src)))` continua a voler dire esattamente ciò che diceva.
+   * ⚠️ Chi legge questo valore deve continuare a leggerlo come VERO/FALSO. Un
+   * `=== true` qui spegnerebbe in silenzio tutti i chiamanti, e c'è una prova
+   * che presidia proprio quella riga.
+   */
+  inserisci: (src: string) => Promise<fabric.Image | boolean | null>;
   /** Il testo da mostrare a chi ha aspettato. */
   testoErrore: (err: unknown) => string;
   /** Che cosa rifà «Riprova». */

@@ -125,7 +125,9 @@ export const cellaSotto = (
 
 /** Com'è finita: dove si è provato a mettere la foto, e se è entrata. */
 export interface EsitoDeposito {
-  entrata: boolean;
+  // Dal 18/8 l'inserimento puo' tornare l'oggetto creato (voce 114): la
+  // veridicita' resta quella di prima — l'oggetto e' dentro, null non e'.
+  entrata: boolean | object | null;
   dove: "cella" | "foglio";
 }
 

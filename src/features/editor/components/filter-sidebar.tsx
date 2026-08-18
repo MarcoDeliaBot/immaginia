@@ -10,6 +10,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { ImgSemplice } from "@/components/img-semplice";
@@ -96,6 +97,11 @@ export const FilterSidebar = ({
               variant="secondary"
               size="lg"
               className="w-full h-16 justify-start gap-3 text-left"
+              // ⚠️ La CHIAVE dell'effetto in un attributo suo: la prova in
+              // browser deve poter chiedere «premi invert» senza contare le
+              // posizioni nella lista (si rompe in silenzio al primo riordino)
+              // e senza leggere il testo, che in altre lingue è tradotto.
+              data-effetto={filter}
               onClick={() => void applicaEffetto(filter)}
             >
               {/* ── ANTEPRIMA DELL'EFFETTO (29/7, Marco: «negli effetti non ci

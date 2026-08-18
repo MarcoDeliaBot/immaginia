@@ -19,8 +19,11 @@ import sharp from "sharp";
 
 import { BASE_URL } from "./e2e-base.mjs";
 
-const WORKER_CHUNK = process.env.WORKER_CHUNK || "3429.e323636ec8b8fba4.js";
-const SHORTCUTS_CHUNK = process.env.SHORTCUTS_CHUNK || "6394.6958ec72ebadf8a3.js";
+// Il numero di chunk cambia a ogni rebuild (18/8: 3429, poi 428) e
+// l'iniezione d'errore mancava il bersaglio in silenzio: la corsa riusciva e
+// la prova aspettava un errore che non arrivava piu'. L'hash e' del
+// CONTENUTO del worker: cambia solo se cambia il worker.
+const WORKER_CHUNK = process.env.WORKER_CHUNK || "e323636ec8b8fba4.js";
 const SOGLIA_STALLO_MS = Number(process.env.SOGLIA_STALLO_MS || 150);
 
 // indici nell'array `filters` (types.ts): sepia=2, emboss=14.
@@ -74,7 +77,7 @@ async function nuovoContesto(opts, bytes) {
     route.fulfill({ status: 200, contentType: "image/png", body: bytes }),
   );
   // failure injection: aborta lo script del worker mentre bloccoWorker e' true.
-  await ctx.route(`**/${WORKER_CHUNK}`, (route) =>
+  await ctx.route(`**/*${WORKER_CHUNK}`, (route) =>
     bloccoWorker ? route.abort("failed") : route.continue(),
   );
   return { ctx, richieste, pageerrors };
@@ -206,11 +209,20 @@ console.log("\n=== DESKTOP ===");
   await pg.goto(`${BASE_URL}/demo?strumento=images`, { waitUntil: "domcontentloaded", timeout: 120_000 });
   await pg.waitForSelector('[data-testid="image-upload-button"]', { timeout: 60_000 });
 
-  // ── SCORCIATOIE: il chunk 6394 non e' richiesto prima del tasto ? ──
-  ok(!chiesto(richieste, SHORTCUTS_CHUNK), "chunk pannello ? (6394) NON richiesto all'apertura");
+  // ── SCORCIATOIE: il chunk del pannello non e' richiesto prima del tasto ? ──
+  // ⚠️ Si cattura la DIFFERENZA delle richieste chunk attorno alla pressione,
+  // non un nome scritto qui: il numero di chunk cambia a ogni rebuild e il
+  // 18/8 la prova è stata muta per un'ora per un nome invecchiato. L'intento
+  // — il pannello arriva PIGRO, solo quando lo si chiede — non ha bisogno di
+  // sapere come il bundler ha chiamato il file.
+  const chunkPrima = richieste.filter((u) => u.includes("/_next/static/chunks/"));
   await pg.keyboard.press("?");
   await pg.waitForSelector('[data-testid="shortcuts-panel"]', { state: "visible", timeout: 10_000 });
-  ok(chiesto(richieste, SHORTCUTS_CHUNK), "il tasto ? richiede il chunk 6394 (first-use)");
+  const chunkDopo = richieste.filter((u) => u.includes("/_next/static/chunks/"));
+  ok(
+    chunkDopo.length > chunkPrima.length,
+    `il tasto ? richiede un chunk nuovo, first-use (${chunkDopo.length - chunkPrima.length} in piu')`,
+  );
   const dlg = pg.locator('[data-testid="shortcuts-panel"]');
   ok((await dlg.getAttribute("role")) === "dialog", "il pannello ? ha role=dialog");
   ok((await dlg.getAttribute("aria-modal")) === "true", "il pannello ? ha aria-modal=true");

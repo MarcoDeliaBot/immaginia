@@ -512,3 +512,112 @@ html {
   .elab-strato { animation: none; }
   .elab-scansione { animation: none; opacity: 0.35; transform: none; width: 100%; }
 }
+
+/* ── IL CONFRONTO PRIMA/DOPO (voce 114) ────────────────────────────────────
+   La tenda e la sua maniglia. Il livello intero è `pointer-events: none` dal
+   componente: qui si riaccendono soltanto la maniglia e i pulsanti, che sono
+   le uniche cose da afferrare. Tutto il resto del foglio resta cliccabile. */
+
+/* La linea che divide. Bianca con un contorno scuro sotto: su una foto chiara
+   una linea bianca sparisce, su una scura sparisce quella nera — le due
+   insieme si vedono su qualunque immagine, che è il punto. */
+.confronto-linea {
+  stroke: #fff;
+  stroke-width: 2;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 2px rgb(15 23 42 / 0.75));
+}
+
+/* L'area di presa è 44px (il minimo per un dito), il pallino disegnato è più
+   piccolo: si afferra facile e si vede poco, che è quello che serve sopra
+   un'immagine da guardare. */
+.confronto-maniglia {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 999px;
+}
+.confronto-maniglia:active { cursor: grabbing; }
+.confronto-pallino {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid rgb(15 23 42 / 0.18);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 0.35);
+}
+/* Il fuoco da tastiera si vede DAVVERO: chi arriva con Tab deve capire di
+   avere in mano il cursore, e un anello tenue sopra una foto non si distingue. */
+.confronto-maniglia:focus-visible { outline: none; }
+.confronto-maniglia:focus-visible .confronto-pallino {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #7c3aed;
+}
+
+/* La barra: dice quale operazione si sta guardando e come uscirne. Testi ≥13px
+   come pretende la regola 4 — «se la vedi, la legge». */
+.confronto-barra {
+  position: absolute;
+  pointer-events: auto;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.9);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 0.3);
+  white-space: nowrap;
+  max-width: calc(100% - 16px);
+}
+.confronto-etichetta {
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.confronto-conta {
+  color: rgb(226 232 240);
+  font-size: 13px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── ⚠️ 44px ANCHE QUI, NON SOLO SULLA MANIGLIA (15/8) ──
+   La prima stesura dava 44px alla maniglia e ne lasciava 32 a questi tre
+   pulsanti — nello stesso file che cita i 44 come minimo per il dito. E la
+   prova in browser misurava **solo la maniglia**, quindi il difetto sarebbe
+   rimasto verde. «Al centro», «Gira» e «Chiudi» sono i comandi per uscire dal
+   confronto: su un telefono devono prendersi al primo tentativo.
+   Il RIEMPIMENTO resta stretto e il testo resta 13px: cresce l'area di presa,
+   non l'ingombro visibile. */
+.confronto-azione {
+  pointer-events: auto;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.confronto-azione:hover { background: rgb(255 255 255 / 0.26); }
+.confronto-azione:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.confronto-icona {
+  padding: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}

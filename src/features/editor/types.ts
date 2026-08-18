@@ -424,10 +424,22 @@ export interface Editor {
    *
    * Non rifiuta mai: i dieci chiamanti che non la aspettano non devono
    * produrre rifiuti non gestiti.
+   *
+   * ⚠️ TORNA L'OGGETTO, NON UN `true` (voce 114). Serve a chi deve fare
+   * qualcosa SU QUEL LIVELLO: «Rimuovi sfondo» non sostituisce l'immagine, ne
+   * crea una nuova, e il confronto prima/dopo posa la tenda sopra quella —
+   * sapere soltanto CHE è entrata non basta a sapere DOVE.
+   * ⚠️ La verità/falsità è identica a prima (un oggetto è vero, `null` è
+   * falso), quindi `corsaConImmagine` e i chiamanti che leggono solo «è
+   * andata?» restano validi parola per parola.
    */
-  addImage: (value: string) => Promise<boolean>;
+  // Il tipo del ramo 114: l'inserimento restituisce L'OGETTO creato (serve
+  // al confronto prima/dopo per sapere che cosa mostrare). null = fallito.
+  // I chiamanti che aspettavano un booleano continuano a funzionare: un
+  // oggetto e' veritiero e null no.
+  addImage: (value: string) => Promise<fabric.Image | null>;
   /** Il video della tela (voce 159): un filmato muto che si muove sul foglio. */
-  addVideo: (value: string) => Promise<boolean>;
+  addVideo: (value: string) => Promise<fabric.Image | null>;
   /** Livelli Magici: sostituisce l'immagine indicata (o quella attiva) con
    *  Sfondo + Soggetto. `target` va passato dal chiamante e catturato PRIMA
    *  dell'elaborazione asincrona, così la selezione può cambiare senza danni. */

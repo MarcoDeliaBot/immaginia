@@ -138,6 +138,18 @@ const DELEGATI: Record<string, { perche: string; catena: RegExp }> = {
       "`animate-sidebar`, che è guardata prima di far partire la registrazione",
     catena: /URL\.createObjectURL\(/,
   },
+  "features/editor/utils/editor-confronto.ts": {
+    perche:
+      "il `blob:` del «prima» non esce da questa pagina e non può uscirne: non " +
+      "c'è nessuna ancora, nessun `downloadFile`, nessun invio — l'unico " +
+      "consumatore è un `<img src>` dentro l'editor, e il livello è DOM apposta, " +
+      "quindi l'istantanea non entra nemmeno in un export del foglio. In demo " +
+      "non c'è niente da rifiutare, perché non c'è nessuna uscita. La catena " +
+      "che si sorveglia è dunque l'altra metà, quella che può davvero rompersi: " +
+      "la REVOCA. Senza, ogni operazione lascerebbe una copia dell'immagine in " +
+      "memoria per tutta la vita della scheda — e quella è la perdita vera",
+    catena: /URL\.revokeObjectURL\(/,
+  },
 };
 
 /** Preferenze dello strumento: restano libere, e qui c'è il perché. */

@@ -90,7 +90,9 @@ const fileDelPannello = (id: string): string | null => {
  *    (`applicaFiltriFuoriThread`) e possiede i tre stati, il mutex, «Riprova»,
  *    il worker, il render e UN salvataggio atteso. Il pannello lo chiama e basta.
  */
-const RUNNER = ["corsaConImmagine", "changeImageFilter"] as const;
+// corsaConConfronto (voce 114) e' un involucro sottile attorno alla corsa
+// condivisa: la delega e' provata piu' sotto, non dichiarata.
+const RUNNER = ["corsaConImmagine", "corsaConConfronto", "changeImageFilter"] as const;
 
 const runnerDi = (src: string): string | null =>
   RUNNER.find((r) => new RegExp(`${r}\\(`).test(src)) ?? null;
@@ -317,11 +319,42 @@ test("l'inserimento non scala mai su ZERO: senza foglio non entra, invece di ent
     !/scaleTo(Width|Height)\([^)]*\|\|\s*0\s*\)/.test(corpoAdd),
     "`addImage` scala di nuovo su un ripiego a ZERO: 0×0 è invisibile, e dichiararla inserita è una bugia",
   );
+  // ⚠️ Il rifiuto si chiede FALSO, non letteralmente `false` (voce 114).
+  // `addImage` adesso torna il livello creato invece di un `true`, perche' il
+  // confronto prima/dopo deve posare la tenda proprio su quello: il rifiuto e'
+  // diventato `resolve(null)`. Cio' che questa sonda difende non e' cambiato di
+  // una virgola — «senza foglio non entra, e lo dice» — e chi legge continua a
+  // leggere vero/falso.
   assert.ok(
     /!foglio\?\.width/.test(corpoAdd) &&
       /!foglio\?\.height/.test(corpoAdd) &&
-      /resolve\(false\)/.test(corpoAdd),
+      /resolve\((false|null)\)/.test(corpoAdd),
     "manca la guardia che, senza foglio, rifiuta l'inserimento invece di far finta",
+  );
+  assert.ok(
+    !/resolve\(true\)/.test(corpoAdd),
+    "`addImage` torna di nuovo un `true`: chi aspetta il livello creato non saprebbe QUALE",
+  );
+});
+
+test("`corsaConConfronto` delega davvero alla corsa condivisa", () => {
+  // ⚠️ E' il prezzo di averlo accettato qui sopra. Senza questo controllo,
+  // «passa da `corsaConConfronto`» sarebbe una parola magica: chiunque potrebbe
+  // scrivere una funzione con quel nome che non fa la fila, non chiude
+  // l'attesa e non mostra l'errore, e i quattro controlli qui sopra
+  // resterebbero verdi. Il comportamento dell'involucro — istantanea buttata
+  // quando la corsa non parte, tenda sul livello nuovo — sta in
+  // `confronto-integrazione.test.ts`, che lo esegue.
+  const src = sorgente("../src/features/editor/utils/editor-confronto.ts");
+  const corpoInvolucro = corpo(src, "export const corsaConConfronto", "\n};");
+  assert.ok(corpoInvolucro.trim(), "non trovo piu' `corsaConConfronto`: l'ancora e' cambiata");
+  assert.ok(
+    /corsaConImmagine\(/.test(corpoInvolucro),
+    "`corsaConConfronto` non chiama piu' `corsaConImmagine`: e' diventato una fila parallela",
+  );
+  assert.ok(
+    /conConfronto\(/.test(corpoInvolucro),
+    "`corsaConConfronto` non accende piu' il confronto: allora e' solo un alias inutile",
   );
 });
 

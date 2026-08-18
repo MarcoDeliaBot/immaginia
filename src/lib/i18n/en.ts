@@ -482,6 +482,39 @@ export const en = {
   "chart.edit.err.emptyLabel": "Row {row}, column {col}: the category name is missing.",
   "chart.edit.err.quote": "Row {row}, column {col}: a quotation mark is opened and never closed.",
   "chart.edit.err.json": "Row {row}, column {col}: the text starts out as JSON but breaks off right here.",
+  // Filigrana creativa volontaria (testo/logo, design o solo export)
+  "settings.spellcheck.title": "Spell check",
+  "settings.spellcheck.on": "Spell check on",
+  "settings.spellcheck.off": "Spell check off",
+  "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
+  "settings.sheet": "Sheet size",
+  "np.cat.hero": "Hero & web banners",
+  "np.hero.desc": "Professional images for articles, blogs, homepages and Shopify stores.",
+  "np.f.heroArticolo": "Article hero",
+  "np.f.heroFullHd": "Full HD hero",
+  "np.f.heroOpenGraph": "Social & Open Graph preview",
+  "np.f.heroShopifyDesktop": "Shopify hero, desktop",
+  "np.f.heroShopifyMobile": "Shopify hero, phone",
+  "np.hero.shopifyNote": "What you see can change with your Shopify theme: themes crop full-width banners differently on each screen. Keep the important part in the middle.",
+  // ⚠️ `rail.*` RESTA QUI, ed è una scelta misurata (voce 82). Sono le
+  // etichette degli strumenti dentro `editor-plugin-manifest.ts`, che la
+  // PAGINA dell'editor importa staticamente per leggere `?strumento=`.
+  // Estraendole, il controllo pretendeva che quella pagina registrasse il
+  // pezzo — e siccome la pagina è statica, i 44 KB delle stringhe dei
+  // pannelli finivano nel pacchetto INIZIALE dell'editor: misurato,
+  // 433.814 → 475.093 byte. Cioè il peso si spostava dalla Dashboard
+  // all'editor invece di sparire. 550 byte che restano sono il prezzo
+  // giusto per non pagarne 41.000 dall'altra parte.
+  "confronto.titolo": "Before and after",
+  "confronto.cursore": "Comparison slider — drag, or use the arrow keys",
+  "confronto.valore": "{n}% of the original",
+  "confronto.centro": "Center",
+  "confronto.gira": "Turn the slider",
+  "confronto.chiudi": "Close the comparison",
+  "confronto.op.sfondo": "Background removed",
+  "confronto.op.ingrandisci": "Enlarged",
+  "confronto.op.gomma": "Magic eraser",
+  "confronto.op.filtro": "Effect applied",
 } as const;
 
 export type TranslationKey = keyof typeof en;
