@@ -179,6 +179,21 @@ BYTE verso `/api/upload` — 1.102 kB di filmato diventano 511 kB spediti.
 Sul tetto per piano (oggi 64 MB uguale per tutti): e' una decisione di
 Marco, segnata nella voce.
 
+## 18 agosto 2026 (secondo blocco) — ZCode: le undici richieste di Marco registrate (166-176)
+
+Numerazione verificata nei tre posti (corpo, graduatoria, CODA_CANONICA):
+l'ultima era la 165, i numeri liberi erano esattamente undici. Prima di
+scrivere la 167 si e' guardato il QR che esiste: genera QR COME ELEMENTO DEL
+DISEGNO (motore qr-code-styling, caricato a richiesta) — la voce nuova
+RIUSA quel motore dal pannello Condividi, e lo dice dentro la voce. La 168
+e' un difetto con una pista gia' scritta (normalizzazione unidirezionale in
+editor-frames): da verificare, non da credere — e sulla pagina pubblica non
+c'e', perche' la vetrina non promette riparazioni. Le decisioni gia' prese
+restano scritte nelle voci: 170 (FREE campanella, Pro/Ultra email, leva
+commerciale), 176 (Blocchi sotto i Testi, categoria con icona sua). Il
+trascinamento nella cella NON e' una voce nuova: e' il lavoro del ramo
+bug-collage-drop, gia' integrato nel main.
+
 ## 18 agosto 2026 (archiviazione) — ZCode: sessanta rami ridotti a trentatre, senza perdere niente
 
 Il rumore dei rami ave­va nascosto per due giorni un lavoro vero (il collage).

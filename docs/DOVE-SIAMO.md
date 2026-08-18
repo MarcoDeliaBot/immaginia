@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-08-17
+> Aggiornato: 2026-08-18
 
 ## Legenda fissa
 
@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **120** | **28** | **75** | **1** | **16** | **84** | **36** |
+| **131** | **39** | **75** | **1** | **16** | **95** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -153,9 +153,20 @@
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **166** | **Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto… |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **167** | **Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella… |
+| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **168** | **BUG: la cornice inserita non si rimpicciolisce — *difetto segnalato da Marco il 18/8*** | Se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto, il primo è quello che si vede. |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **171** | **Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua… |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **172** | **Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*** | Va aggiunta lì, nella colonna delle proprietà della forma: la forma fa da sagoma alla foto. |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **173** | **Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*** | Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. |
+| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **174** | **Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di… |
+| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
+| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 120 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 131 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1376,6 +1387,116 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE di Canva — «per un vero controllo della timeline usa CapCut o DaVinci» — e le tre cose che gli mancano sono esattamente le tre che renderebbero Immaginia migliore: (1) tagliare l'audio IN MEZZO (split), che Canva non fa; (2) trascinare l'audio sulla corsia con precisione — nelle presentazioni Canva non ha nemmeno la corsia; (3) più di una traccia fuori dai video — voce sopra musica in una presentazione: Canva ne dà una sola. Il vincolo scritto nella voce: una funzione da fenomeno sopra un audio che sparisce quando chiudi la pagina non è un sorpasso, è una casa senza fondamenta — prima la #160 chiusa e pubblicata, poi questa. Criteri di accettazione: da decidersi all'apertura, con il modello a più tracce della #160 già in produzione come base. Dipendenze/licenze: nessuna nuova; il modello features/durata/audio.ts nasce lista apposta per questo. Prove: alla porta. Collegamenti: #160 è il prerequisito; #91 (timeline a più tracce) è la strada che questa completa; #141 (presentazioni) e #4 (reel) sono le superfici dove il sorpasso si vede.
+
+---
+
+### 121 · 166 · Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto condividi». Nel pannello «Condividi» si aggiunge WhatsApp: manda il LINK del progetto, non l'immagine. Criteri di accettazione: il pulsante porta WhatsApp col link pronto (condivisione del sistema se disponibile, altrimenti link negli appunti e avviso onesto); prova in browser. Collegamenti: #145 (condivisione pubblica).
+
+---
+
+### 122 · 167 · Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella colonna sinistra esiste già «QR» (qr-sidebar.tsx), che genera QR come elemento del disegno col motore qr-code-styling (caricato a richiesta). Questa voce riusa quel motore per generare il QR del link: cambia dove nasce (Condividi) e che cosa contiene (il link), non come si disegna. Criteri di accettazione: QR scaricabile dal pannello Condividi, motore condiviso non copiato. Collegamenti: #145; voce #78 (QR artistico).
+
+---
+
+### 123 · 168 · BUG: la cornice inserita non si rimpicciolisce — *difetto segnalato da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto, il primo è quello che si vede.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Parole di Marco: «vado in Elementi, prendo una cornice — cuore, tondo, quello che vuoi — la inserisco cliccandoci sopra, poi provo a renderla più piccola e questo non funziona». PISTA GIÀ TROVATA, da verificare non da credere (regola 8): in editor-frames.ts c'è scritto che Fabric non cambia larghezza e altezza ma la scala, e che il codice poi normalizza (larghezza × scala, poi scala a 1) e ricalcola il motivo. Se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto, il primo è quello che si vede. ⚠️ Sulla pagina pubblica NON ci va: è un difetto, non una promessa. Prove: controprova rossa prima della cura (inserire una cornice, rimpicciolire, misurare), poi la stessa verde. Collegamenti: #61 (cornici mascheranti); il collage integrato non c'entra (riempie celle, non ridimensiona).
+
+---
+
+### 124 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici).
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Se prendo due o più cornici o elementi e li raggruppo, devo poter mettere UNA sola immagine che si vede in sottofondo attraverso tutti i buchi — NON replicata in ognuna. La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). Criteri di accettazione: gruppo di N cornici + 1 foto sotto che attraversa tutti i buchi; spostare/ingrandire la foto dentro il gruppo; l'export la mostra com'è a schermo. Collegamenti: #61 (maschere); ≠ collage già integrato (quello riempie CELLE SINGOLE, questo attraversa il gruppo intero).
+
+---
+
+### 125 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito; PRO e ULTRA → anche email. È anche una leva commerciale (il salto di piano si vede su una cosa quotidiana): registrarla come tale. Criteri di accettazione: nota → notifica in campanella per tutti; email solo Pro/Ultra; una prova che il gratuito NON riceve email e il Pro sì. Collegamenti: #59 (collaborazione), #131 (avvisi).
+
+---
+
+### 126 · 171 · Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua a fare quello che fa oggi; prova con la clipboard vera del browser. Collegamenti: porte d'ingresso dell'upload (#159: barra Immagini e Importa).
+
+---
+
+### 127 · 172 · Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Va aggiunta lì, nella colonna delle proprietà della forma: la forma fa da sagoma alla foto.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Parole di Marco: «se prendo una forma, sulla destra c'è la colonna opzioni, lì vedo Colore riempimento ma non c'è la voce inserisci immagine». Va aggiunta lì, nella colonna delle proprietà della forma: la forma fa da sagoma alla foto. Criteri di accettazione: forma selezionata → «Inserisci immagine» accanto a Colore riempimento → la foto entra nella sagoma e si sposta/scala dentro. Collegamenti: #61 (maschere); l'analogo per le cornici esiste già (fillFrameWithImage).
+
+---
+
+### 128 · 173 · Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. Il numero è automatico, il nome lo scrive l'utente quando vuole. Criteri di accettazione: etichetta su ogni riga; doppio clic (o equivalente) per nominare; il nome viaggia nel documento e sopravvive alla riapertura.
+
+---
+
+### 129 · 174 · Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di accettazione: clic/shift-clic sulle righe → raggruppa → il gruppo compare come riga; separare torna come prima; prova in browser col mouse vero. Collegamenti: #173 (etichette), gruppo Fabric esistente.
+
+---
+
+### 130 · 175 · «Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Al posto della scritta, un'icona. Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. Collegata alla #146 (salvataggio affidabile): l'icona dice la stessa verità che la #146 ha reso affidabile. Criteri di accettazione: icona con tre stati distinguibili anche senza testo (forma/colore/movimento) + tooltip esplicito; il flusso #146 (riprova incluso) resta raggiungibile. Collegamenti: #146, navbar esistente.
+
+---
+
+### 131 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche».
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». DECISO DA MARCO: «Blocchi contenuto» va sotto i Testi; «Numeri e statistiche» va sotto una categoria propria — «gli elementi hanno delle icone di categoria, fai un'icona e metti lì la categoria». Criteri di accettazione: Elementi senza quelle due voci; Blocchi raggiungibile da Testi; categoria nuova con icona sua per Numeri e statistiche; prova che nessuna funzione resta orfana. Collegamenti: #144-A (difetto della categoria Blocchi: questa voce la completa e la orienta).
 
 ---
 

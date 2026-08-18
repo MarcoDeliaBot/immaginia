@@ -452,7 +452,19 @@ const autonomous = [
   // la 160 dev'essere chiusa e pubblicata. Le recensioni 2026 mandano chi
   // vuole il controllo della timeline su CapCut o DaVinci: le tre cose che
   // mancano a Canva sono la ragione di questa riga.
-  "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video",
+  "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video",  // ── Le richieste di Marco del 17-18/8, senza numeri interni e senza
+  // gergo. Il difetto della cornice (168) qui non c'e': la vetrina non
+  // promette riparazioni.
+  "Condividere il progetto su WhatsApp col link",
+  "Un QR del progetto, da inquadrare per aprirlo",
+  "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici",
+  "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro",
+  "Incollare un'immagine (screenshot compreso) con Ctrl+V",
+  "Inserire un'immagine dentro una forma: la forma fa da sagoma",
+  "Ogni livello del pannello mostra la sua etichetta",
+  "Raggruppare gli oggetti direttamente dal pannello dei livelli",
+  "Il salvataggio si vede da un'icona: salvato, in corso, non salvato",
+  "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro",
   // ── 7/8, chiesta da Marco ────────────────────────────────────────────────
   // ⚠️ Scritta come un AVVISO, non come una funzione, e la differenza non e'
   // di stile: questa riga e' l'unico posto in cui una persona puo' leggere che

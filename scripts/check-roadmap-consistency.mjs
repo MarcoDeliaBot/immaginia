@@ -4776,7 +4776,19 @@ const CODA_CANONICA = [
   // il sorpasso sull'audio. NON SI APRE prima che la 160 sia chiusa e
   // pubblicata — una funzione da fenomeno sopra un audio che sparisce alla
   // chiusura della pagina è una casa senza fondamenta.
-  { voce: 165, nome: "sorpasso audio", stato: "Superare Canva sull'audio", pubblica: "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video" },
+  { voce: 165, nome: "sorpasso audio", stato: "Superare Canva sull'audio", pubblica: "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video" },  // ── Le undici richieste di Marco del 17-18/8 (166-176). La 168 e' un
+  // DIFETTO: pubblica null, e sulla pagina pubblica non ci va.
+  { voce: 166, nome: "condividi su whatsapp", stato: "Condividere su WhatsApp", pubblica: "Condividere il progetto su WhatsApp col link" },
+  { voce: 167, nome: "qr nel condividi", stato: "Un QR del progetto nel pannello Condividi", pubblica: "Un QR del progetto, da inquadrare per aprirlo" },
+  { voce: 168, nome: "cornice non rimpicciolisce", stato: "La cornice inserita non si rimpicciolisce", pubblica: null },
+  { voce: 169, nome: "foto sotto gruppo cornici", stato: "Una foto sotto un gruppo di cornici", pubblica: "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici" },
+  { voce: 170, nome: "notifiche note condivise", stato: "Notifiche sulle note nei progetti condivisi", pubblica: "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro" },
+  { voce: 171, nome: "incolla immagine", stato: "Incolla immagine dagli appunti", pubblica: "Incollare un'immagine (screenshot compreso) con Ctrl+V" },
+  { voce: 172, nome: "immagine dentro forma", stato: "Inserisci immagine dentro una forma", pubblica: "Inserire un'immagine dentro una forma: la forma fa da sagoma" },
+  { voce: 173, nome: "nome dei livelli", stato: "Il nome dei livelli si deve vedere", pubblica: "Ogni livello del pannello mostra la sua etichetta" },
+  { voce: 174, nome: "raggruppare dai livelli", stato: "Raggruppare dal pannello Livelli", pubblica: "Raggruppare gli oggetti direttamente dal pannello dei livelli" },
+  { voce: 175, nome: "icona salva ora", stato: "«Salva ora» diventa un'icona", pubblica: "Il salvataggio si vede da un'icona: salvato, in corso, non salvato" },
+  { voce: 176, nome: "riordino elementi", stato: "Riordino del pannello Elementi", pubblica: "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro" },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
