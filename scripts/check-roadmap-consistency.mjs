@@ -1665,7 +1665,7 @@ check(
   read("src/lib/server/file-headers.ts").includes(
     `CSP_FILE_UTENTE = "default-src 'none'; sandbox"`,
   ) &&
-    read("src/app/api/files/[...chiave]/route.ts").includes("intestazioniFile") &&
+    read("src/app/api/files/[...chiave]/route.ts").includes("serveFile") &&
     read("tests/file-headers.test.ts").includes("sandbox non deve concedere l'origine"),
   "ogni file dell'utente porta una CSP propria, con sandbox e senza origine",
 );
@@ -4789,6 +4789,8 @@ const CODA_CANONICA = [
   { voce: 174, nome: "raggruppare dai livelli", stato: "Raggruppare dal pannello Livelli", pubblica: "Raggruppare gli oggetti direttamente dal pannello dei livelli" },
   { voce: 175, nome: "icona salva ora", stato: "«Salva ora» diventa un'icona", pubblica: "Il salvataggio si vede da un'icona: salvato, in corso, non salvato" },
   { voce: 176, nome: "riordino elementi", stato: "Riordino del pannello Elementi", pubblica: "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro" },
+  // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
+  { voce: 177, nome: "video caricato invisibile", stato: "Il video caricato non si vede", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

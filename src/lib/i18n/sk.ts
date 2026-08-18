@@ -277,7 +277,7 @@ export const sk: Record<TranslationKey, string> = {
   "images.desc": "Hľadaj bezplatné fotografie alebo nahraj vlastné",
   "images.search.placeholder": "Hľadať fotografie (more, jedlo, pozadia…)",
   "images.search.clear": "Vymazať hľadanie",
-  "images.upload": "Nahrať obrázok",
+  "images.upload": "Nahrať médiá",
   "images.unavailable": "Obrázky nie sú k dispozícii",
   "images.none": "Žiadne fotografie pre „{query}“. Skús iné slovo.",
   "images.results": "{count} fotografií pre „{query}“",

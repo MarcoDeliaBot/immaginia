@@ -38,7 +38,7 @@ export const en = {
   "images.desc": "Search free photos or upload yours",
   "images.search.placeholder": "Search photos (sea, food, backgrounds…)",
   "images.search.clear": "Clear search",
-  "images.upload": "Upload an image",
+  "images.upload": "Upload media",
   "images.unavailable": "Images unavailable",
   "images.none": "No photos for “{query}”. Try another word.",
   "images.results": "{count} photos for “{query}”",

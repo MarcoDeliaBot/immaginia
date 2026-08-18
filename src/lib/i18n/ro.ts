@@ -277,7 +277,7 @@ export const ro: Record<TranslationKey, string> = {
   "images.desc": "Caută fotografii gratuite sau încarcă-le pe ale tale",
   "images.search.placeholder": "Caută fotografii (mare, mâncare, fundaluri…)",
   "images.search.clear": "Șterge căutarea",
-  "images.upload": "Încarcă o imagine",
+  "images.upload": "Încarcă media",
   "images.unavailable": "Imagini indisponibile",
   "images.none": "Nicio fotografie pentru „{query}”. Încearcă alt cuvânt.",
   "images.results": "{count} fotografii pentru „{query}”",

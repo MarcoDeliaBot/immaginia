@@ -277,7 +277,7 @@ export const eu: Record<TranslationKey, string> = {
   "images.desc": "Bilatu doako argazkiak edo igo zureak",
   "images.search.placeholder": "Bilatu argazkiak (itsasoa, janaria, atzeko planoak…)",
   "images.search.clear": "Garbitu bilaketa",
-  "images.upload": "Igo irudi bat",
+  "images.upload": "Kargatu multimedia",
   "images.unavailable": "Irudiak ez daude erabilgarri",
   "images.none": "Ez dago argazkirik “{query}”(e)rako. Saiatu beste hitz batekin.",
   "images.results": "{count} argazki “{query}”(e)rako",

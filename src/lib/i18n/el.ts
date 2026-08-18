@@ -277,7 +277,7 @@ export const el: Record<TranslationKey, string> = {
   "images.desc": "Αναζήτησε δωρεάν φωτογραφίες ή μεταφόρτωσε τις δικές σου",
   "images.search.placeholder": "Αναζήτηση φωτογραφιών (θάλασσα, φαγητό, φόντα…)",
   "images.search.clear": "Εκκαθάριση αναζήτησης",
-  "images.upload": "Μεταφόρτωση εικόνας",
+  "images.upload": "Αποστολή πολυμέσων",
   "images.unavailable": "Οι εικόνες δεν είναι διαθέσιμες",
   "images.none": "Δεν υπάρχουν φωτογραφίες για «{query}». Δοκίμασε άλλη λέξη.",
   "images.results": "{count} φωτογραφίες για «{query}»",

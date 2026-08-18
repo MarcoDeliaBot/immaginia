@@ -277,7 +277,7 @@ export const lv: Record<TranslationKey, string> = {
   "images.desc": "Meklē bezmaksas fotoattēlus vai augšupielādē savus",
   "images.search.placeholder": "Meklēt fotoattēlus (jūra, ēdiens, foni…)",
   "images.search.clear": "Notīrīt meklēšanu",
-  "images.upload": "Augšupielādēt attēlu",
+  "images.upload": "Augšupielādēt multividi",
   "images.unavailable": "Attēli nav pieejami",
   "images.none": "Nav fotoattēlu vaicājumam „{query}”. Mēģini citu vārdu.",
   "images.results": "{count} fotoattēli vaicājumam „{query}”",

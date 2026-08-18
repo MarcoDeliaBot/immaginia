@@ -274,7 +274,7 @@ export const sq: Record<TranslationKey, string> = {
   "images.desc": "Kërko foto falas ose ngarko të tuat",
   "images.search.placeholder": "Kërko foto (det, ushqim, sfonde…)",
   "images.search.clear": "Pastro kërkimin",
-  "images.upload": "Ngarko një imazh",
+  "images.upload": "Ngarko media",
   "images.unavailable": "Imazhet nuk janë të disponueshme",
   "images.none": "S'ka foto për “{query}”. Provo një fjalë tjetër.",
   "images.results": "{count} foto për “{query}”",

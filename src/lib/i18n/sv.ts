@@ -277,7 +277,7 @@ export const sv: Record<TranslationKey, string> = {
   "images.desc": "Sök gratisfoton eller ladda upp dina egna",
   "images.search.placeholder": "Sök foton (hav, mat, bakgrunder…)",
   "images.search.clear": "Rensa sökningen",
-  "images.upload": "Ladda upp en bild",
+  "images.upload": "Ladda upp media",
   "images.unavailable": "Bilder är inte tillgängliga",
   "images.none": "Inga foton för ”{query}”. Prova ett annat ord.",
   "images.results": "{count} foton för ”{query}”",

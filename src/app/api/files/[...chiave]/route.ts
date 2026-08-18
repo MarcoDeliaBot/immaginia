@@ -32,14 +32,14 @@
 // col perche' scritto per esteso.
 import { NextResponse } from "next/server";
 
-import { intestazioniFile } from "@/lib/server/file-headers";
+import { serveFile } from "@/lib/server/file-headers";
 import { prenotaLettura, StorageBloccato } from "@/lib/server/storage-guard";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ chiave: string[] }> },
 ) {
   if (!isStorageConfigured()) {
@@ -104,5 +104,13 @@ export async function GET(
     .catch(() => null);
   if (!dati) return NextResponse.json({ error: "non-trovato" }, { status: 404 });
 
-  return new NextResponse(Buffer.from(dati), { headers: intestazioniFile(chiave) });
+  // Il video sulla tela (voce 159) si serve a FETTE: un <video> che cerca un
+  // punto del filmato chiede un intervallo, e senza il 206 il seek salta e
+  // Safari non parte (difetto del 18/8: «la forma esce, il video no»).
+  const { stato, corpo, intestazioni } = serveFile(
+    Buffer.from(dati),
+    chiave,
+    request.headers.get("range"),
+  );
+  return new NextResponse(Buffer.from(corpo), { status: stato, headers: intestazioni });
 }

@@ -179,6 +179,23 @@ BYTE verso `/api/upload` — 1.102 kB di filmato diventano 511 kB spediti.
 Sul tetto per piano (oggi 64 MB uguale per tutti): e' una decisione di
 Marco, segnata nella voce.
 
+## 18 agosto 2026 (terzo blocco) — ZCode: il video che non si vedeva, e «Carica media»
+
+Marco e' andato a dormire lasciando la segnalazione: «esce la forma ma il
+video non si vede». La causa era nel SERVIRE i file, non nell'editor:
+`TIPI_FILE` non conosceva mp4 ne' webm, quindi il filmato usciva come
+`application/octet-stream` + `attachment` + `nosniff` — un allegato da
+scaricare. Il riquadro nasceva perche' le misure arrivano dal caricamento,
+ma il `<video>` non decodifica niente di un allegato. E senza
+`Accept-Ranges` il seek salta e Safari non parte affatto.
+
+**Cura (voce 177):** mp4 e webm in `TIPI_FILE`; `serveFile` pura che onora
+`Range` con 206/416/200 (un header sbagliato si IGNORA, non si interpreta);
+`accept-ranges: bytes` su tutto. Prove esauste: 16/16 in
+`tests/file-headers.test.ts`. E il bottone «Carica un'immagine» e' diventato
+«Carica media» in tutte le 36 lingue: accetta foto E video, e l'etichetta
+non doveva mentire.
+
 ## 18 agosto 2026 (secondo blocco) — ZCode: le undici richieste di Marco registrate (166-176)
 
 Numerazione verificata nei tre posti (corpo, graduatoria, CODA_CANONICA):

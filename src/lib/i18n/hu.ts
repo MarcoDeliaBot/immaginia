@@ -277,7 +277,7 @@ export const hu: Record<TranslationKey, string> = {
   "images.desc": "Keress ingyenes fotókat, vagy töltsd fel a sajátjaidat",
   "images.search.placeholder": "Fotók keresése (tenger, étel, hátterek…)",
   "images.search.clear": "Keresés törlése",
-  "images.upload": "Kép feltöltése",
+  "images.upload": "Média feltöltése",
   "images.unavailable": "A képek nem érhetők el",
   "images.none": "Nincs fotó a következőhöz: „{query}”. Próbálj másik szót.",
   "images.results": "{count} fotó a következőhöz: „{query}”",

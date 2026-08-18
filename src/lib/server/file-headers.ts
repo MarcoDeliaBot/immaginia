@@ -47,6 +47,14 @@ export const TIPI_FILE: Record<string, string> = {
   // Resta servibile — i progetti esistenti lo referenziano — ma neutralizzato
   // dalla CSP qui sotto. Toglierlo romperebbe i disegni gia' fatti.
   svg: "image/svg+xml",
+  // ⚠️ I VIDEO DELLA TELA (voce 159) — il difetto del 18/8 segnalato da Marco:
+  // «esce la forma ma il video non si vede». Senza queste due righe un .mp4
+  // usciva come application/octet-stream + attachment + nosniff: il riquadro
+  // nasce (le misure le dà il caricamento) ma il <video> non decodifica niente
+  // di un «allegato da scaricare». Sono gli stessi due formati che l'upload
+  // accetta (FORMATI_VIDEO): niente di più, niente che il browser non sa fare.
+  mp4: "video/mp4",
+  webm: "video/webm",
 };
 
 /**
@@ -95,5 +103,75 @@ export const intestazioniFile = (chiave: string): IntestazioniFile => {
     // Solo per cio' che non sappiamo mostrare: li' «scarica» e' il
     // comportamento giusto, e impedisce al browser di provare a renderlo.
     ...(tipo ? {} : { "content-disposition": "attachment" }),
+    // I video (e in generale) si servono a FETTE: senza questa riga il browser
+    // non chiede nemmeno un intervallo, e Safari non fa partire un video che
+    // non sa leggere a pezzi (voce 177, 18/8).
+    "accept-ranges": "bytes",
+  };
+};
+
+// ── LA RICHIESTA DI INTERVALLO, PURA E PROVABILE (voce 177) ─────────────────
+//
+// Un <video> che cerca un punto del filmato manda «Range: bytes=500-», e
+// aspetta un 206 con Content-Range. Rispondere sempre 200 col file intero
+// fa giocare Chrome (scarica tutto), ma il seek salta e Safari non parte
+// affatto. La funzione e' pura — niente richiesta, niente risposta — cosi'
+// la si prova con una tabella di casi e non con un bucket.
+export interface EsitoServizio {
+  stato: number;
+  corpo: Uint8Array;
+  intestazioni: IntestazioniFile;
+}
+
+/**
+ * Serve `dati` per la `chiave`, onorando una richiesta «Range: bytes=…» se
+ * e' ben formata e sta dentro il file. Tutto cio' che non combacia (manca,
+ * e' scritta male, chiede intervalli multipli) si serve per intero: un 200
+ * onesto vale piu' di un 206 sbagliato.
+ */
+export const serveFile = (
+  dati: Uint8Array,
+  chiave: string,
+  richiestaRange: string | null,
+): EsitoServizio => {
+  const base = intestazioniFile(chiave);
+  const lunghezza = dati.length;
+  const m = richiestaRange?.match(/^bytes=(\d*)-(\d*)$/);
+  // Anche «5-1», fine prima dell'inizio: la sintassi dell'intervallo e' gia'
+  // sbagliata, e un header sbagliato si IGNORA (200 col file intero), non si
+  // interpreta. Il 416 e' per chi chiede oltre la fine del file.
+  if (
+    !m ||
+    (m[1] === "" && m[2] === "") ||
+    (m[1] !== "" && m[2] !== "" && Number(m[1]) > Number(m[2]))
+  ) {
+    return { stato: 200, corpo: dati, intestazioni: base };
+  }
+  let inizio: number;
+  let fine: number;
+  if (m[1] === "") {
+    // «bytes=-100»: gli ULTIMI 100 byte.
+    inizio = Math.max(0, lunghezza - Number(m[2]));
+    fine = lunghezza - 1;
+  } else {
+    inizio = Number(m[1]);
+    fine = m[2] === "" ? lunghezza - 1 : Math.min(Number(m[2]), lunghezza - 1);
+  }
+  if (inizio >= lunghezza || inizio > fine) {
+    // Fuori dal file: il 416 dice DOVE finisce, cosi' chi chiede smette di
+    // provare alla cieca. Il corpo e' vuoto: non c'e' niente da dire.
+    return {
+      stato: 416,
+      corpo: new Uint8Array(0),
+      intestazioni: { ...base, "content-range": `bytes */${lunghezza}` },
+    };
+  }
+  return {
+    stato: 206,
+    corpo: dati.slice(inizio, fine + 1),
+    intestazioni: {
+      ...base,
+      "content-range": `bytes ${inizio}-${fine}/${lunghezza}`,
+    },
   };
 };

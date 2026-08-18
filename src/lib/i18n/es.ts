@@ -277,7 +277,7 @@ export const es: Record<TranslationKey, string> = {
   "images.desc": "Busca fotos gratis o sube las tuyas",
   "images.search.placeholder": "Busca fotos (mar, comida, fondos…)",
   "images.search.clear": "Borrar búsqueda",
-  "images.upload": "Subir una imagen",
+  "images.upload": "Cargar multimedia",
   "images.unavailable": "Imágenes no disponibles",
   "images.none": "No hay fotos para «{query}». Prueba con otra palabra.",
   "images.results": "{count} fotos para «{query}»",

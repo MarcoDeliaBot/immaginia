@@ -277,7 +277,7 @@ export const bg: Record<TranslationKey, string> = {
   "images.desc": "Търси безплатни снимки или качи свои",
   "images.search.placeholder": "Търсене на снимки (море, храна, фонове…)",
   "images.search.clear": "Изчисти търсенето",
-  "images.upload": "Качи изображение",
+  "images.upload": "Качване на медия",
   "images.unavailable": "Изображенията не са налични",
   "images.none": "Няма снимки за „{query}“. Опитай друга дума.",
   "images.results": "{count} снимки за „{query}“",

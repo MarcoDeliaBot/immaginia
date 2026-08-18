@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **131** | **39** | **75** | **1** | **16** | **95** | **36** |
+| **132** | **40** | **75** | **1** | **16** | **96** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -164,9 +164,10 @@
 | **129** | 🔴 **NON INIZIATA** | 🤖 Io | **174** | **Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di… |
 | **130** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
 | **131** | 🔴 **NON INIZIATA** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 131 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 132 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1497,6 +1498,16 @@
 **Prossimo passo:** In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche».
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». DECISO DA MARCO: «Blocchi contenuto» va sotto i Testi; «Numeri e statistiche» va sotto una categoria propria — «gli elementi hanno delle icone di categoria, fai un'icona e metti lì la categoria». Criteri di accettazione: Elementi senza quelle due voci; Blocchi raggiungibile da Testi; categoria nuova con icona sua per Numeri e statistiche; prova che nessuna funzione resta orfana. Collegamenti: #144-A (difetto della categoria Blocchi: questa voce la completa e la orienta).
+
+---
+
+### 132 · 177 · BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare.
+
+**Confine completo:** Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare.
 
 ---
 

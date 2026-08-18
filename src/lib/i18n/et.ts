@@ -277,7 +277,7 @@ export const et: Record<TranslationKey, string> = {
   "images.desc": "Otsi tasuta fotosid või laadi üles enda omad",
   "images.search.placeholder": "Otsi fotosid (meri, toit, taustad…)",
   "images.search.clear": "Tühjenda otsing",
-  "images.upload": "Laadi pilt üles",
+  "images.upload": "Laadi meedia üles",
   "images.unavailable": "Pildid pole saadaval",
   "images.none": "Fotosid päringule „{query}“ ei leitud. Proovi teist sõna.",
   "images.results": "{count} fotot päringule „{query}“",

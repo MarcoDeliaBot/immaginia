@@ -277,7 +277,7 @@ export const is: Record<TranslationKey, string> = {
   "images.desc": "Leitaðu að ókeypis myndum eða hladdu upp þínum eigin",
   "images.search.placeholder": "Leita að myndum (haf, matur, bakgrunnar…)",
   "images.search.clear": "Hreinsa leit",
-  "images.upload": "Hlaða upp mynd",
+  "images.upload": "Hlaða upp miðlum",
   "images.unavailable": "Myndir ekki í boði",
   "images.none": "Engar myndir fyrir „{query}“. Prófaðu annað orð.",
   "images.results": "{count} myndir fyrir „{query}“",

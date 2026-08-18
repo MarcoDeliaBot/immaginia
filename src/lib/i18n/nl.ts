@@ -277,7 +277,7 @@ export const nl: Record<TranslationKey, string> = {
   "images.desc": "Zoek gratis foto's of upload de jouwe",
   "images.search.placeholder": "Zoek foto's (zee, eten, achtergronden…)",
   "images.search.clear": "Zoekopdracht wissen",
-  "images.upload": "Een afbeelding uploaden",
+  "images.upload": "Media uploaden",
   "images.unavailable": "Afbeeldingen niet beschikbaar",
   "images.none": "Geen foto's voor “{query}”. Probeer een ander woord.",
   "images.results": "{count} foto's voor “{query}”",

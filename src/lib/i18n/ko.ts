@@ -30,7 +30,7 @@ export const ko: Record<TranslationKey, string> = {
   "images.desc": "무료 사진을 검색하거나 직접 업로드하세요",
   "images.search.placeholder": "사진 검색 (바다, 음식, 배경…)",
   "images.search.clear": "검색 지우기",
-  "images.upload": "이미지 업로드",
+  "images.upload": "미디어 업로드",
   "images.unavailable": "이미지를 사용할 수 없음",
   "images.none": "“{query}”에 대한 사진이 없습니다. 다른 단어로 검색해 보세요.",
   "images.results": "“{query}” 사진 {count}장",

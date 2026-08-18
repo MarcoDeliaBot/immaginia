@@ -277,7 +277,7 @@ export const no: Record<TranslationKey, string> = {
   "images.desc": "Søk etter gratis bilder eller last opp dine egne",
   "images.search.placeholder": "Søk etter bilder (hav, mat, bakgrunner…)",
   "images.search.clear": "Tøm søket",
-  "images.upload": "Last opp et bilde",
+  "images.upload": "Last opp medier",
   "images.unavailable": "Bilder er utilgjengelige",
   "images.none": "Ingen bilder for «{query}». Prøv et annet ord.",
   "images.results": "{count} bilder for «{query}»",

@@ -30,7 +30,7 @@ export const zh: Record<TranslationKey, string> = {
   "images.desc": "搜索免费照片或上传自己的",
   "images.search.placeholder": "搜索照片（大海、美食、背景…）",
   "images.search.clear": "清除搜索",
-  "images.upload": "上传图片",
+  "images.upload": "上传媒体",
   "images.unavailable": "图片不可用",
   "images.none": "没有找到“{query}”的照片。换个词试试。",
   "images.results": "“{query}”的 {count} 张照片",

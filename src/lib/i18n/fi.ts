@@ -277,7 +277,7 @@ export const fi: Record<TranslationKey, string> = {
   "images.desc": "Hae ilmaisia valokuvia tai lataa omiasi",
   "images.search.placeholder": "Hae valokuvia (meri, ruoka, taustat…)",
   "images.search.clear": "Tyhjennä haku",
-  "images.upload": "Lataa kuva",
+  "images.upload": "Lataa mediaa",
   "images.unavailable": "Kuvat eivät ole käytettävissä",
   "images.none": "Ei valokuvia haulle “{query}”. Kokeile toista sanaa.",
   "images.results": "{count} valokuvaa haulle “{query}”",

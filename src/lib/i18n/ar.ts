@@ -30,7 +30,7 @@ export const ar: Record<TranslationKey, string> = {
   "images.desc": "ابحث عن صور مجانية أو ارفع صورك",
   "images.search.placeholder": "ابحث عن صور (بحر، طعام، خلفيات…)",
   "images.search.clear": "مسح البحث",
-  "images.upload": "رفع صورة",
+  "images.upload": "رفع وسائط",
   "images.unavailable": "الصور غير متاحة",
   "images.none": "لا توجد صور لـ «{query}». جرّب كلمة أخرى.",
   "images.results": "{count} صورة لـ «{query}»",

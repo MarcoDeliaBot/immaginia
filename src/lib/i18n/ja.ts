@@ -30,7 +30,7 @@ export const ja: Record<TranslationKey, string> = {
   "images.desc": "無料の写真を検索、または自分の写真をアップロード",
   "images.search.placeholder": "写真を検索（海、食べ物、背景…）",
   "images.search.clear": "検索をクリア",
-  "images.upload": "画像をアップロード",
+  "images.upload": "メディアをアップロード",
   "images.unavailable": "画像を利用できません",
   "images.none": "「{query}」に一致する写真がありません。別の言葉でお試しください。",
   "images.results": "「{query}」の写真 {count} 件",

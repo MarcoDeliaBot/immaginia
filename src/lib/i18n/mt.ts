@@ -277,7 +277,7 @@ export const mt: Record<TranslationKey, string> = {
   "images.desc": "Fittex ritratti bla ħlas jew tella' tiegħek",
   "images.search.placeholder": "Fittex ritratti (baħar, ikel, sfondi…)",
   "images.search.clear": "Ħassar it-tfittxija",
-  "images.upload": "Tella' immaġni",
+  "images.upload": "Tella' midja",
   "images.unavailable": "Immaġni mhux disponibbli",
   "images.none": "Ebda ritratt għal “{query}”. Ipprova kelma oħra.",
   "images.results": "{count} ritratti għal “{query}”",

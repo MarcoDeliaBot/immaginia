@@ -277,7 +277,7 @@ export const ca: Record<TranslationKey, string> = {
   "images.desc": "Cerca fotos gratuïtes o puja les teves",
   "images.search.placeholder": "Cerca fotos (mar, menjar, fons…)",
   "images.search.clear": "Esborrar la cerca",
-  "images.upload": "Pujar una imatge",
+  "images.upload": "Carrega multimèdia",
   "images.unavailable": "Imatges no disponibles",
   "images.none": "No hi ha fotos per a «{query}». Prova amb una altra paraula.",
   "images.results": "{count} fotos per a «{query}»",

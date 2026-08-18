@@ -277,7 +277,7 @@ export const ga: Record<TranslationKey, string> = {
   "images.desc": "Cuardaigh grianghraif saor in aisce nó uaslódáil do chuid féin",
   "images.search.placeholder": "Cuardaigh grianghraif (muir, bia, cúlraí…)",
   "images.search.clear": "Glan an cuardach",
-  "images.upload": "Uaslódáil íomhá",
+  "images.upload": "Uaslódáil meáin",
   "images.unavailable": "Níl íomhánna ar fáil",
   "images.none": "Gan grianghraif do “{query}”. Bain triail as focal eile.",
   "images.results": "{count} grianghraf do “{query}”",

@@ -403,7 +403,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **120 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **121 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -730,6 +730,7 @@ blocco»), con la **release 103**.
 | **118** | 🔴 **174** — raggruppare dal pannello Livelli *(nuova del 18/8)* | Selezione multipla e «raggruppa» senza passare dal foglio. |
 | **119** | 🔴 **175** — «Salva ora» diventa un'icona *(nuova del 18/8)* | Un'icona che dice lo stato: salvato, sto salvando, non salvato. |
 | **120** | 🔴 **176** — riordino del pannello Elementi *(nuova del 18/8)* | Blocchi sotto i Testi, Numeri e statistiche con categoria e icona sua. |
+| **121** | 🐛 **177** — il video caricato non si vede *(difetto della 159, 18/8)* | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare. |
 
 ---
 
@@ -950,6 +951,8 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 174 | **Raggruppare dal pannello Livelli** — *voce nuova richiesta da Marco il 18/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX.** Selezione multipla nel pannello Livelli e comando **«raggruppa»** da lì (e «separare», il contrario, stesso posto). **Criteri di accettazione:** clic/shift-clic sulle righe → raggruppa → il gruppo compare come riga; separare torna come prima; prova in browser col mouse vero. **Collegamenti:** #173 (etichette), gruppo Fabric esistente. |
 | 175 | **«Salva ora» diventa un'icona** — *voce nuova richiesta da Marco il 18/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: 🎨 miglioramento grafico/UX.** Al posto della scritta, **un'icona**. **Deve mostrare anche lo STATO: salvato, sto salvando, non salvato** — un'icona muta su un salvataggio spaventa più di una scritta. **Collegata alla #146 (salvataggio affidabile):** l'icona dice la stessa verità che la #146 ha reso affidabile. **Criteri di accettazione:** icona con tre stati distinguibili anche senza testo (forma/colore/movimento) + tooltip esplicito; il flusso #146 (riprova incluso) resta raggiungibile. **Collegamenti:** #146, navbar esistente. |
 | 176 | **Riordino del pannello Elementi** — *voce nuova richiesta da Marco il 18/8, con decisione già presa* | **Stato: 🔴 NON INIZIATA.** **Tipi: 🎨 miglioramento grafico/UX.** In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». **DECISO DA MARCO:** «Blocchi contenuto» va **sotto i Testi**; «Numeri e statistiche» va **sotto una categoria propria** — «gli elementi hanno delle icone di categoria, fai un'icona e metti lì la categoria». **Criteri di accettazione:** Elementi senza quelle due voci; Blocchi raggiungibile da Testi; categoria nuova con icona sua per Numeri e statistiche; prova che nessuna funzione resta orfana. **Collegamenti:** #144-A (difetto della categoria Blocchi: questa voce la completa e la orienta). |
+| 177 | **BUG: il video caricato non si vede** — *difetto segnalato da Marco il 18/8, voce 159* | **Stato: 🟡 RIPARATO in codice, da pubblicare.** **Tipi: 🐛 correzione bug.** **Parole di Marco:** «esce la forma ma il video non si vede». **CAUSA TROVATA E MISURATA:** `TIPI_FILE` in `file-headers.ts` non conosceva `mp4` né `webm` — il file del video veniva servito come `application/octet-stream` + `attachment` + `nosniff`: il riquadro nasce (le misure le dà il caricamento), ma il `<video>` non decodifica niente di un «allegato da scaricare». E senza `Accept-Ranges` il seek salta e Safari non parte affatto. **Cura:** mp4/webm in `TIPI_FILE`; `serveFile` pura che onora `Range` (206/416/200, prova esausta); `accept-ranges: bytes` su tutto. **Prove:** `tests/file-headers.test.ts` 16/16 (tipo video, non-allegato, Range esausto: 206, 416, suffisso, oltre-fine, malformati ignorati). ⚠️ Sulla pagina pubblica NON ci va: è un difetto. **Collegamenti:** #159 (il video sulla tela), #78 (QR artistico: stesso meccanismo di servire). **In più, richiesta di Marco:** il bottone «Carica un'immagine» diventa «Carica media» in tutte le 36 lingue — accetta foto E video, l'etichetta non doveva mentire.
+
 ### Non miei — aspettano qualcosa che non ho
 
 > **Questa è l'unica tabella operativa delle azioni di Marco e degli esterni.**

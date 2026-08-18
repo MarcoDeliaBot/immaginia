@@ -277,7 +277,7 @@ export const uk: Record<TranslationKey, string> = {
   "images.desc": "Шукай безкоштовні фото або завантаж свої",
   "images.search.placeholder": "Шукай фото (море, їжа, фони…)",
   "images.search.clear": "Очистити пошук",
-  "images.upload": "Завантажити зображення",
+  "images.upload": "Завантажити медіа",
   "images.unavailable": "Зображення недоступні",
   "images.none": "Немає фото за запитом «{query}». Спробуй інше слово.",
   "images.results": "{count} фото за запитом «{query}»",

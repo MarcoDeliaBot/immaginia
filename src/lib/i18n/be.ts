@@ -277,7 +277,7 @@ export const be: Record<TranslationKey, string> = {
   "images.desc": "Шукай бясплатныя фота ці загрузі свае",
   "images.search.placeholder": "Шукай фота (мора, ежа, фоны…)",
   "images.search.clear": "Ачысціць пошук",
-  "images.upload": "Загрузіць выяву",
+  "images.upload": "Загрузіць медыя",
   "images.unavailable": "Выявы недаступныя",
   "images.none": "Няма фота па запыце «{query}». Паспрабуй іншае слова.",
   "images.results": "{count} фота па запыце «{query}»",

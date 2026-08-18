@@ -277,7 +277,7 @@ export const lt: Record<TranslationKey, string> = {
   "images.desc": "Ieškok nemokamų nuotraukų arba įkelk savo",
   "images.search.placeholder": "Ieškoti nuotraukų (jūra, maistas, fonai…)",
   "images.search.clear": "Išvalyti paiešką",
-  "images.upload": "Įkelti vaizdą",
+  "images.upload": "Įkelti mediją",
   "images.unavailable": "Vaizdai nepasiekiami",
   "images.none": "Nėra nuotraukų pagal „{query}“. Pabandyk kitą žodį.",
   "images.results": "{count} nuotraukų pagal „{query}“",

@@ -274,7 +274,7 @@ export const ru: Record<TranslationKey, string> = {
   "images.desc": "Ищи бесплатные фото или загрузи свои",
   "images.search.placeholder": "Поиск фото (море, еда, фоны…)",
   "images.search.clear": "Очистить поиск",
-  "images.upload": "Загрузить изображение",
+  "images.upload": "Загрузить медиа",
   "images.unavailable": "Изображения недоступны",
   "images.none": "Нет фото по запросу «{query}». Попробуй другое слово.",
   "images.results": "{count} фото по запросу «{query}»",

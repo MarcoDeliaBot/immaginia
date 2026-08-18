@@ -277,7 +277,7 @@ export const sl: Record<TranslationKey, string> = {
   "images.desc": "Išči brezplačne fotografije ali naloži svoje",
   "images.search.placeholder": "Išči fotografije (morje, hrana, ozadja…)",
   "images.search.clear": "Počisti iskanje",
-  "images.upload": "Naloži sliko",
+  "images.upload": "Naloži predstavnost",
   "images.unavailable": "Slike niso na voljo",
   "images.none": "Ni fotografij za »{query}«. Poskusi z drugo besedo.",
   "images.results": "{count} fotografij za »{query}«",
