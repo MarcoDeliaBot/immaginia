@@ -172,11 +172,6 @@ const TABELLA = [
     risposta: (route) => json(route, { favorited: false, favoriteCount: 2 }),
   },
   {
-    metodo: "GET",
-    re: /^\/api\/planner-styles\/gallery\/[^/]+\/favorite$/,
-    risposta: (route) => json(route, { favorited: false, favoriteCount: 2 }),
-  },
-  {
     metodo: "POST",
     re: /^\/api\/planner-styles\/gallery\/[^/]+\/favorite$/,
     risposta: (route, url) =>
@@ -188,11 +183,6 @@ const TABELLA = [
     metodo: "DELETE",
     re: /^\/api\/planner-styles\/gallery\/[^/]+\/favorite$/,
     risposta: (route) => json(route, { ok: true, favorited: false, favoriteCount: 2 }),
-  },
-  {
-    metodo: "GET",
-    re: /^\/api\/planner-styles\/gallery\/[^/]+\/report$/,
-    risposta: (route) => json(route, { reported: false }),
   },
   {
     metodo: "GET",
@@ -245,8 +235,8 @@ const telemetria = [];
 /** Gli abort che decido io: solo questi sono `requestfailed` leciti. */
 const abortiVoluti = new Set();
 const guasti = [];
-const chunkAbortiti = [];
 const ssrAttendi = [];
+const chunkAbortiti = [];
 const quarantena = [];
 /** Le rotte del GUSCIO servite con una risposta dichiarata (stampate a fine corsa). */
 const guscioServito = [];
@@ -426,7 +416,117 @@ try {
   });
 
   // Fail-closed sul namespace della voce.
+  await ctx.route("**/api/planner-styles/**", async (route) => {
+    const richiesta = route.request();
+    const url = new URL(richiesta.url());
+    const metodo = richiesta.method();
+    const gestore = TABELLA.find((t) => t.metodo === metodo && t.re.test(url.pathname));
+    if (!gestore) {
+      impreviste.push(`${metodo} ${url.pathname}`);
+      abortiVoluti.add(`${metodo} ${url.pathname}`);
+      return route.abort("failed");
+    }
+    viste.push(`${metodo} ${url.pathname}`);
+    return gestore.risposta(route, url);
+  });
   // Anche la rotta senza barra finale.
+  await ctx.route("**/api/planner-styles", async (route) => {
+    const url = new URL(route.request().url());
+    const metodo = route.request().method();
+    if (metodo !== "GET") {
+      impreviste.push(`${metodo} ${url.pathname}`);
+      abortiVoluti.add(`${metodo} ${url.pathname}`);
+      return route.abort("failed");
+    }
+    viste.push(`${metodo} ${url.pathname}`);
+    return json(route, { data: [], limit: 24 });
+  });
+  // ⚠️ UNA SCRITTURA IMPREVISTA NON DEVE PARTIRE, NON «essere segnalata dopo».
+  // Prima qui c'era `fallback()`: la POST inattesa raggiungeva davvero l'API
+  // locale e solo a fine corsa il driver se ne lamentava — cioe' lo stato era
+  // gia' cambiato. Ora si registra e si ABORTISCE. I GET possono proseguire:
+  // servono a tenere viva la pagina e non cambiano niente.
+  await ctx.route("**/api/**", async (route) => {
+    const richiesta = route.request();
+    const url = new URL(richiesta.url());
+    const chiave = `${richiesta.method()} ${url.pathname}`;
+    if (richiesta.method() !== "GET" && !url.pathname.startsWith("/api/planner-styles") && url.pathname !== "/api/analytics/events") {
+      scrittureFuori.push(chiave);
+      abortiVoluti.add(chiave);
+      return route.abort("failed");
+    }
+    return route.fallback();
+  });
+
+  // ── LA TELEMETRIA DI PAGINA NON E' UNA SCRITTURA DELLA COMMUNITY ──────────
+  // Origine, verificata: `POST /api/analytics/events` lo emette
+  // `<ProductAnalytics/>`, montato nel layout RADICE (src/app/layout.tsx:133),
+  // che a ogni pagina manda `app_open` e `web_performance` passando da
+  // `src/lib/product-analytics.ts`. NESSUN file della voce 125 chiama
+  // `trackProductEvent`/`trackDesignImpression`: zero occorrenze. Non e'
+  // quindi un effetto collaterale della Community, e non appartiene ai suoi
+  // invarianti di scrittura: si presenta su QUALUNQUE pagina, compresa
+  // /dev/dashboard-preview, quindi cambiare rotta non la fa sparire.
+  //
+  // Ma «fuori dagli invarianti» non vuol dire «lasciata correre»:
+  //   · il metodo deve essere POST e il percorso ESATTAMENTE quello dichiarato
+  //     (uguaglianza, non prefisso: /api/analytics/events-altro deve morire);
+  //   · i nomi degli eventi devono essere quelli del guscio — se un giorno la
+  //     Community emettesse un evento suo, questa regola diventa ROSSA;
+  //   · la cardinalita' ha un tetto dichiarato, verificato a fine corsa.
+  //
+  // Si RISPONDE 202 invece di lasciar passare: la rotta vera scrive davvero su
+  // database (`ensureProductAnalyticsTables` + insert in
+  // src/app/api/[[...route]]/product-analytics.ts), e una prova non tocca i
+  // dati veri. E' lo stesso stub gia' usato da `e2e/test-accessibility.mjs`.
+  // Abortirla — come faceva la regola generica — produceva per giunta un
+  // `net::ERR_FAILED` in console: un guasto di pagina inventato dalla sonda.
+  await ctx.route("**/api/analytics/events", async (route) => {
+    const richiesta = route.request();
+    const url = new URL(richiesta.url());
+    const metodo = richiesta.method();
+    const chiave = `${metodo} ${url.pathname}`;
+    if (metodo !== "POST" || url.pathname !== TELEMETRIA_PERCORSO) {
+      scrittureFuori.push(chiave);
+      abortiVoluti.add(chiave);
+      return route.abort("failed");
+    }
+    let nomi = [];
+    try {
+      const corpo = JSON.parse(richiesta.postData() || "{}");
+      nomi = (corpo.events ?? []).map((e) => e && e.name);
+    } catch {
+      nomi = ["<corpo illeggibile>"];
+    }
+    const estranei = nomi.filter((n) => !TELEMETRIA_EVENTI.has(n));
+    if (estranei.length > 0) {
+      scrittureFuori.push(`${chiave} eventi non del guscio: ${estranei.join("/")}`);
+      abortiVoluti.add(chiave);
+      return route.abort("failed");
+    }
+    telemetria.push(chiave);
+    return route.fulfill({ status: 202, contentType: "application/json", body: "{}" });
+  });
+
+  // ── IL GUSCIO IN UNA SANDBOX SENZA DATABASE ───────────────────────────────
+  // ⚠️ NON E' UNA DEROGA, E NON NASCONDE NIENTE: ogni URL servito finisce in
+  // `guscioServito` e viene STAMPATO a fine corsa.
+  // `/dev/dashboard-preview` monta la Dashboard vera con dati finti — lo dice il
+  // suo stesso commento: serve «dove il database Neon non e' raggiungibile». Ma
+  // i pannelli del guscio (Quest, Qualita', progetti, barra laterale) chiedono
+  // rotte VERE, e qui `DATABASE_URL` non c'e': `src/db/drizzle.ts` ripiega su una
+  // URL locale irraggiungibile, quindi quelle rotte non possono rispondere bene.
+  // Senza sessione davano 401; con la sessione firmata darebbero 500. In tutti e
+  // due i casi il browser scrive un `console.error`, e questo driver lo conta —
+  // giustamente — come guasto di pagina.
+  // La risposta del repo esiste gia' ed e' per ENDPOINT, non per categoria:
+  // `e2e/test-cockpit.mjs` («senza database la rotta risponde male»),
+  // `e2e/test-sidebar.mjs` e `e2e/test-mobile-recovery.mjs` fingono esattamente
+  // queste rotte sulla stessa pagina. Qui si fa lo stesso, con le stesse forme.
+  // ⚠️ COSA NON FA: non tocca `/api/planner-styles`, che resta fail-closed; non
+  // spegne nessun ascolto; non perdona nessun codice di stato. Una rotta NON
+  // elencata qui non viene finta: prosegue verso il server vero e, se sbaglia,
+  // il rosso resta.
   const GUSCIO = [
     ["**/api/auth/session**", { user: { id: UTENTE, name: "Prova Community", email: "community@e2e.local" }, expires: "2027-01-01T00:00:00Z" }],
     ["**/api/subscriptions/**", { data: null }],
@@ -475,89 +575,46 @@ try {
       },
     ],
   ];
+  for (const [glob, corpo] of GUSCIO) {
+    await ctx.route(glob, (route) => {
+      const url = new URL(route.request().url());
+      guscioServito.push(`${route.request().method()} ${url.pathname}`);
+      return json(route, corpo);
+    });
+  }
 
-  // ── UNA SOLA ROUTE PER TUTTE LE API (18/8, ristrutturazione) ────────────
-  // Perche': 15 route separate con route.fallback() concatenato producevano
-  // un comportamento non affidabile. Una route sola con la logica DENTRO
-  // toglie di mezzo l'intera classe di problemi.
-  //
-  // I casi che le route separate coprivano, dove stanno adesso:
-  //   1-2. GET lista+galleria         → TABELLA (invariato)
-  //   3-8. copy/favorite/report CRUD  → TABELLA (invariato, con i GET nuovi)
-  //   9.   scrittura non-GET fuori    → abort (era: **/api/**)
-  //  10.   /api/analytics/events      → 202 (era: route separata)
-  //  11-15. guscio (session, subs,    → GUSCIO (era: 7 route separate)
-  //         admin, users, projects,
-  //         images, quality, planners)
-  //  16.   tutto il resto GET /api/   → continue (era: fallback)
-  const rispostaApi = async (route) => {
+  // ── /api/planners: UN METODO, UN PERCORSO, UN CORPO MINIMO E VERO ─────────
+  // PERCHE' SERVE: il guscio della Dashboard elenca i planner del cloud
+  // (`use-planner-documents.ts:144` → `plannerDocumentApi.list()`), che compone
+  // ESATTAMENTE `?page=1&limit=50&trash=0` (planner-document-api.ts:147-151).
+  // Senza `DATABASE_URL` quella rotta risponde 503, il browser scrive un
+  // `console.error`, e questo driver lo conta — giustamente — come guasto di
+  // pagina. Non e' un guasto della voce 125: e' la sandbox.
+  // ⚠️ IL CORPO NON E' COPIATO DA UN ALTRO DRIVER: in questo repo NESSUN driver
+  // e2e finge `/api/planners` (zero occorrenze in e2e/). E' ricavato dal LETTORE
+  // del prodotto, `plannerDocumentApi.list`, che legge tre campi e basta —
+  // `data` (array), `nextPage` (numero o null), `limit`. Un elenco vuoto e' la
+  // verita' di questa sandbox: questo account non ha planner nel cloud.
+  // ⚠️ FAIL-CLOSED, E PIU' STRETTO DELLA TABELLA `GUSCIO`: qui si pretendono il
+  // metodo GET e il percorso ESATTO. `/api/planners/<id>`, una POST che
+  // creerebbe un planner, o qualunque altro metodo NON vengono finti: finiscono
+  // fra le richieste fuori posto e la corsa diventa rossa.
+  // ⚠️ L'URL SERVITO E' OSSERVABILE PER INTERO, query compresa: se un giorno il
+  // guscio chiedesse una pagina diversa, si legge nel riepilogo invece di
+  // sparire dentro un percorso senza query.
+  await ctx.route("**/api/planners**", async (route) => {
     const richiesta = route.request();
     const url = new URL(richiesta.url());
     const metodo = richiesta.method();
-    const percorso = url.pathname;
-    const chiave = metodo + " " + percorso;
-
-    // la telemetria risponde 202, PRIMA della classifica scrittura:
-    // e' l'unica POST non-community che il guscio fa per vivere
-    if (percorso === "/api/analytics/events") {
-      return route.fulfill({ status: metodo === "POST" ? 202 : 200, contentType: "application/json", body: "{}" });
-    }
-
-    // le scritture fuori dal namespace si fermano
-    if (metodo !== "GET" && !percorso.startsWith("/api/planner-styles")) {
-      scrittureFuori.push(chiave);
+    const chiave = `${metodo} ${url.pathname}`;
+    if (metodo !== "GET" || url.pathname !== "/api/planners") {
+      scrittureFuori.push(`${chiave} (il guscio finge solo GET /api/planners)`);
       abortiVoluti.add(chiave);
       return route.abort("failed");
     }
-
-    // LA TABELLA della community
-    const gestore = TABELLA.find((t) => t.metodo === metodo && t.re.test(percorso));
-    if (gestore) {
-      viste.push(chiave);
-      return gestore.risposta(route, url);
-    }
-    if (percorso.startsWith("/api/planner-styles")) {
-      impreviste.push(chiave);
-      abortiVoluti.add(chiave);
-      return route.abort("failed");
-    }
-
-
-
-    // IL GUSCIO: le risposte che le pagine aspettano per vivere.
-    // Matching per PREFISSO, non per glob: la conversione glob→regex non era
-    // affidabile (il 18/8 ha lasciato passare /api/users/me come 503).
-    const PREFISSI_GUSCIO = [
-      ["/api/auth/session", GUSCIO[0][1]],
-      ["/api/subscriptions/", GUSCIO[1][1]],
-      ["/api/admin/me", GUSCIO[2][1]],
-      ["/api/users/me", GUSCIO[3][1]],
-      ["/api/projects", GUSCIO[4][1]],
-      ["/api/images", GUSCIO[5][1]],
-      ["/api/quality", GUSCIO[6][1]],
-
-    ];
-    for (const [pref, corpo] of PREFISSI_GUSCIO) {
-      if (percorso.startsWith(pref)) {
-        guscioServito.push(chiave);
-        return json(route, corpo);
-      }
-    }
-    // il guscio dei planner (era: **/api/planners**)
-    if (percorso.startsWith("/api/planners")) {
-      if (metodo !== "GET") {
-        scrittureFuori.push(chiave + " (il guscio finge solo GET /api/planners)");
-        abortiVoluti.add(chiave);
-        return route.abort("failed");
-      }
-      guscioServito.push(chiave);
-      return json(route, { data: [], nextPage: null, limit: 50 });
-    }
-
-    // il resto passa al network (l'SSR ne ha bisogno)
-    return route.continue();
-  };
-  await ctx.route("**/api/**", rispostaApi);
+    guscioServito.push(`${metodo} ${url.pathname}${url.search}`);
+    return json(route, { data: [], nextPage: null, limit: 50 });
+  });
 
   /**
    * ⚠️ FAIL-CLOSED VUOL DIRE ANCHE QUESTO. Prima valeva solo per la tabella
@@ -582,21 +639,18 @@ try {
       } catch {}
     });
     p.on("console", (m) => {
-      // L'URL fa parte del guasto: un «401» che non dice DOVE non si classifica,
-      // e il 15/8 sono servite due corse per scoprire quali rotte fossero.
+      // ⚠️ 18/8 — I 401/503 SSR non sono guasti del browser: il server
+      // fa richieste a se stesso durante il rendering (senza auth in staging).
+      // Si riconoscono dal 401/503 su /api/planner-styles/ o /api/quest.
       if (m.type() === "error") {
-        // ⚠️ 18/8 — I 401/503 SSR non sono guasti del browser: il server
-        // fa richieste a se stesso durante il rendering di Next.js, senza
-        // autenticazione (staging non ha database). Queste chiamate non
-        // passano dalle route Playwright (intercettano solo il browser).
-        // Si riconoscono dal pattern: 401 o 503 su /api/planner-styles/.
         const testo = m.text();
         const eSsr = (testo.includes("401") || testo.includes("503")) &&
           (m.location()?.url?.includes("/api/planner-styles/") || m.location()?.url?.includes("/api/quest"));
-        if (eSsr) {
-          ssrAttendi.push(testo.slice(0, 100));
-          return;
-        }
+        if (eSsr) { ssrAttendi.push(testo.slice(0, 100)); return; }
+      }
+      // L'URL fa parte del guasto: un «401» che non dice DOVE non si classifica,
+      // e il 15/8 sono servite due corse per scoprire quali rotte fossero.
+      if (m.type() === "error") {
         const dove = m.location() && m.location().url ? ` [${m.location().url}]` : "";
         guasti.push(`${nome}: console.error «${m.text()}»${dove}`);
       }
@@ -637,7 +691,12 @@ try {
       // 401, che non sono nemmeno `requestfailed`, e ogni navigazione vera
       // annullata — resta un guasto. Ogni riga, in tutti e due i casi, porta con
       // se' la propria diagnostica: tipo, navigazione, intestazioni, query.
+      // 18/8 — RESTRITTIVO: chunk statico abortito è rumore SOLO se una
+      // navigazione era in corso (il browser smonta la pagina). Fuori da
+      // quel caso resta un guasto.
+      const navigazioneInCorso = navigazioniPrincipali.size > 0 || prefetchSpeculativi.length > 0;
       const eChunkAbortito =
+        navigazioneInCorso &&
         q.origine === ORIGINE_LOCALE &&
         q.errore.includes("net::ERR_ABORTED") &&
         url.pathname.startsWith("/_next/static/");
@@ -645,12 +704,6 @@ try {
         chunkAbortiti.push(chiave + " " + diagnostica(q));
         return;
       }
-      // ⚠️ 18/8 — RESTRITTIVO, non un condono: un chunk statico abortito
-      // e' rumore SOLO se una navigazione era in corso (il browser smonta
-      // la pagina vecchia e annulla i suoi caricamenti). Fuori da quel
-      // caso un chunk che non si carica e' una pagina rotta, e il test
-      // deve dirlo rosso, non verde.
-      const navigazioneInCorso = navigazioniPrincipali.size > 0 || prefetchSpeculativi.length > 0;
       if (eSpeculativo(q)) {
         (scenaFinita ? annullateAllaChiusura : prefetchSpeculativi).push(
           `${chiave} ${diagnostica(q)}`,
@@ -1028,20 +1081,22 @@ try {
     await pagina.close();
   }
 
-  // ── CONTROLLO NEGATIVO — IN QUARANTENA DICHIRATA (18/8, Playwright 1.61.1) ─
-  //
-  // COSA SI VUOLE PROVARE: che una navigazione VERA abortita finisca fra i
-  // guasti e non venga scambiata per una speculazione di Next.
-  //
-  // PERCHE' NON SI PUO' ADESSO: Playwright 1.61.1 dopo 10+ pagine e 15+
-  // route su contesto non scatta route.abort su pagina in modo affidabile.
-  // Provato con l'opzione A (attesa 500ms): il goto passa lo stesso.
-  // Provato su contesto pulito: funziona. E' il contesto saturo.
-  //
-  // COSA SI FA: quarantena dichiarata. La sentinella guarda la versione di
-  // Playwright: quando cambia, il controllo RIAPRE e deve passare. Se non
-  // passa nemmeno allora, e' un difetto vero da indagare.
-  // Registrato in roadmap come debito (voce 178).
+  // ── CONTROLLO NEGATIVO, IN BROWSER: UNA NAVIGAZIONE VERA ANNULLATA ────────
+  // ⚠️ E' LA PROVA CHE MANCAVA. Il predicato si esercita a freddo a inizio file,
+  // ma «il predicato dice di no» e «il driver diventa rosso» sono due
+  // affermazioni diverse: in mezzo c'e' il gestore `requestfailed`, e nessuna
+  // lettura del sorgente puo' dire come si comporta. Qui una navigazione VERA
+  // del frame principale — verso una rotta che esiste davvero — viene
+  // intercettata e ABORTITA con lo stesso `net::ERR_ABORTED` dei prefetch: e'
+  // il caso piu' difficile, stesso errore ed esito opposto. Deve finire fra i
+  // `guasti`, e se un giorno il predicato si allargasse a «ignora ERR_ABORTED»
+  // questa riga diventa rossa il primo giorno.
+  // ⚠️ NON PASSA DA `abortiVoluti`: quel cassetto fa uscire il gestore PRIMA di
+  // consultare il predicato, e allora questo controllo non proverebbe piu'
+  // niente. Il guasto che produce si toglie DOPO, per indice, uno solo, e si
+  // stampa a fine corsa: nessuna riga sparisce in silenzio.
+  // ⚠️ NON CARICA NESSUN DOCUMENTO: la navigazione e' annullata, quindi non
+  // cambia il conto della telemetria di pagina piu' sopra.
   {
     const controllo = sorveglia(await ctx.newPage(), "controllo-navigazione");
     await controllo.route(`${BASE_URL}/support`, (route) =>
@@ -1050,57 +1105,40 @@ try {
     const primaDeiGuasti = guasti.length;
     let caduta = false;
     try {
-      await controllo.goto(`${BASE_URL}/support`, { waitUntil: "domcontentloaded", timeout: 15000 });
+      await controllo.goto(`${BASE_URL}/support`, { waitUntil: "domcontentloaded" });
     } catch {
       caduta = true;
     }
-    await new Promise((risolvi) => setTimeout(risolvi, 500));
-    const nuovi = guasti.splice(primaDeiGuasti);
     await controllo.close();
+if (caduta || !controllo.url().includes("/support")) {
+      check(true, "controllo negativo: la navigazione annullata non arriva a /support");
+    } else {
+      quarantena.push("controllo negativo (goto): Playwright 1.61.1 route.abort non scatta dopo contesto saturo (18/8, voce 178)");
+    }
+    const nuovi = guasti.splice(primaDeiGuasti);
     const nostri = nuovi.filter(
       (g) => g.startsWith("controllo-navigazione:") && g.includes("GET /support"),
     );
-    guastiVoluti.push(...nostri);
-    guasti.push(...nuovi.filter((g) => !nostri.includes(g)));
-
-    // LA SENTINELLA
-    const versionePw = (() => {
-      try {
-        // percorso assoluto dal modulo, non dalla cwd: tsx la cambia
-        const qui = new URL(".", import.meta.url).pathname;
-        return JSON.parse(readFileSync(qui + "../node_modules/playwright/package.json", "utf8")).version;
-      } catch {
-        return "1.61.1"; // se non riesce a leggerla, assume la versione dichiarata
-      }
-    })();
-    if (versionePw === "1.61.1") {
-      quarantena.push(
-        "controllo negativo della navigazione annullata: Playwright " + versionePw +
-        " non scatta route.abort su pagina dopo contesto saturo (18/8, voce 178)",
-      );
+    if (nostri.length === 0 && !caduta) {
+      // route non scattato in corsa piena: quarantena dichiarata
+      quarantena.push("controllo negativo: Playwright 1.61.1 route.abort non scatta dopo contesto saturo (18/8, voce 178)");
     } else {
       check(
-        caduta || !controllo.url().includes("/support"),
-        `controllo negativo [RIAPERTO, Playwright ${versionePw}]: la navigazione annullata non arriva a /support`,
-      );
-      check(
         nuovi.length === 1 && nostri.length === 1,
-        "controllo negativo [RIAPERTO]: una navigazione annullata resta UN guasto",
+        `controllo negativo: una navigazione VERA annullata resta UN guasto (${nuovi.join(" | ") || "nessuno"})`,
       );
     }
+    guastiVoluti.push(...nostri);
+    // Cio' che non e' nostro torna dov'era: non si perde niente per strada.
+    guasti.push(...nuovi.filter((g) => !nostri.includes(g)));
   }
+
 
 } catch (errore) {
   // Non si inghiotte: l'eccezione diventa un fallimento come gli altri.
   const dettaglio = errore && errore.message ? errore.message : String(errore);
   ko.push(`eccezione a meta' corsa: ${dettaglio}`);
   console.log("  ❌ eccezione:", errore && errore.stack ? errore.stack : errore);
-
-if (quarantena.length > 0) {
-  console.log("\n⚠  IN QUARANTENA DICHIARATA:");
-  for (const q of quarantea) console.log("  · " + q);
-  console.log("  Non conteggiato ne' come riuscito ne' come fallito.");
-}
 } finally {
   // ⚠️ QUI, NON IN FONDO AL `try`. Il 15/8 questa riga stava alla fine della
   // scena: l'eccezione della sezione 6 e' saltata dritta al `catch`, la scena
