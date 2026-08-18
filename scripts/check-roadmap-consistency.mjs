@@ -4792,6 +4792,8 @@ const CODA_CANONICA = [
   // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
   { voce: 177, nome: "video caricato invisibile", stato: "Il video caricato non si vede", pubblica: null },
   { voce: 178, nome: "quarantena controllo negativo", stato: "Quarantena dichiarata: controllo negativo della community", pubblica: null },
+  { voce: 179, nome: "contratti diversi fillFrame addImage", stato: "fillFrameWithImage e addImage hanno due contratti diversi", pubblica: null },
+  { voce: 180, nome: "trascinamento silenzioso", stato: "Il trascinamento nella cella fallisce in silenzio", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

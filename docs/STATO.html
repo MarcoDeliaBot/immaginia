@@ -843,6 +843,8 @@
       <li>🔴 <b>Riordino del pannello Elementi</b> <i>(richiesta di Marco il 18/8, decisione già presa)</i>. Blocchi sotto i Testi; Numeri e statistiche con categoria e icona sua.</li>
       <li>🟡 <b>Il video caricato non si vede</b> <i>(difetto della voce 159, segnalato da Marco il 18/8)</i>. Servito come allegato (octet-stream + attachment + nosniff) invece che come filmato: aggiunti mp4/webm ai tipi serviti, e le richieste Range ora sono onorate (206/416). Il bottone diventa «Carica media». RIPARATO in codice, da pubblicare.</li>
       <li>🟡 <b>Quarantena dichiarata: controllo negativo della community</b> <i>(debito registrato il 18/8)</i>. Playwright 1.61.1 non scatta route.abort su pagina dopo contesto saturo. La sentinella nel codice riapre il controllo quando Playwright cambia versione.</li>
+      <li>🔴 <b>fillFrameWithImage e addImage hanno due contratti diversi</b> <i>(difetto del 18/8, dall'analisi della pubblicazione fallita)</i>. addImage torna Image|null, fillFrame torna boolean: due gemelle con due contratti. Chiamanti da toccare elencati nella voce.</li>
+      <li>🔴 <b>Il trascinamento nella cella fallisce in silenzio</b> <i>(difetto preesistente, 18/8)</i>. editor.tsx:1247 ignora il risultato di addImage: se l'immagine non entra, l'utente non vede niente. E' il trascinamento che Marco ha segnalato il 16/8.</li>
     </ol>
   </div>
 
