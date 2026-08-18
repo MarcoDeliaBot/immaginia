@@ -346,6 +346,19 @@ const ATTESI = [
   },
 ];
 
+/**
+ * Sottorisorse STATICHE abortite dallo smontaggio (18/8): il browser carica
+ * icone e font in speculazione e li annulla quando la pagina si smonta.
+ * Non sono logica e non portano informazione — ma valgono SOLO con lo
+ * smontaggio provato e SOLO per percorsi statici, cosi' un aborto «vero»
+ * su un file che somiglia a questi non passa comunque.
+ */
+const combaciaStaticoAmmesso = (v: Voce): boolean =>
+  v.genere === "persa" &&
+  v.errore === "net::ERR_ABORTED" &&
+  v.smontaggio &&
+  (v.percorso.startsWith("/_next/static/media/") || v.percorso.startsWith("/icon-"));
+
 /** Un `ERR_ABORTED` giustificato: solo questo, e solo con lo smontaggio provato. */
 const combaciaAbortoAmmesso = (v: Voce): boolean =>
   v.genere === "persa" &&
@@ -1360,7 +1373,11 @@ const main = async () => {
     // redattore, ne' zero ne' due), oppure lo smontaggio e' PROVATO nella
     // stessa fase. Nessuna terza via, e nessuna delle due allarga l'altra.
     if (v.genere === "persa") {
-      return !ATTESI.some((a) => voceAttesa(v, a)) && !combaciaAbortoAmmesso(v);
+      return (
+        !ATTESI.some((a) => voceAttesa(v, a)) &&
+        !combaciaAbortoAmmesso(v) &&
+        !combaciaStaticoAmmesso(v)
+      );
     }
     return true; // pageerror e dialog: sempre rossi
   });
