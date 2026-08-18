@@ -42,6 +42,7 @@ import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { enDash } from "@/lib/i18n/en-dash";
 
+import { PreferenzaContatti } from "@/features/social/preferenza-contatti";
 registraDizionarioExtra(enDash);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
@@ -727,6 +728,12 @@ const AccountPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Voce 36: subito sotto il profilo pubblico, perche' e' la stessa
+          domanda vista dall'altro lato — «che cosa succede quando qualcuno mi
+          trova». Sta in un file suo: nel file grande entra solo la riga che la
+          richiama. */}
+      <PreferenzaContatti />
 
       <SpazioCard />
       {/* Accanto allo Spazio, perche' sono la stessa domanda: quanto me ne

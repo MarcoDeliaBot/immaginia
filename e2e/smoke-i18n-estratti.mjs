@@ -73,6 +73,12 @@ const PAGINE = {
   cockpit: ["/dev/dashboard-preview"],
   dash: ["/dev/dashboard-preview"],
   social: ["/gallery", "/dev/dashboard-preview"],
+  // ── Il gruppo nato il 13/8 con la voce 36 ──────────────────────────────
+  // ⚠️ Le chiavi `contatti.*` vivono dentro `en-social.ts`, ma qui i gruppi si
+  // derivano dal PREFISSO: «contatti» è un gruppo a sé e vuole la sua pagina.
+  // `/contatti` si apre SENZA account — da sloggato mostra titolo, descrizione
+  // e l'invito ad accedere — quindi le sue stringhe qualcuno le guarda davvero.
+  contatti: ["/contatti"],
   // ⚠️ Ha un segmento dinamico: `/dev/collaboration-preview` da solo è 404, e
   // il controllo sulle chiavi grezze passava perché non c'era niente da
   // leggere. È il motivo per cui accanto c'è sempre la misura dei caratteri.

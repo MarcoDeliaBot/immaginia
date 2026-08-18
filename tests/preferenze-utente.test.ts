@@ -36,7 +36,13 @@ test("l'elenco delle chiavi e' chiuso, e una chiave inventata non passa", () => 
   // `tema` e' entrata con la voce 132 (15/8): la scelta Giorno/Notte/Sistema
   // deve seguire la persona da un computer all'altro, non restare chiusa nel
   // browser in cui e' stata fatta.
-  assert.deepEqual([...CHIAVI_PREFERENZA], ["barra-editor", "tema"]);
+  assert.deepEqual([...CHIAVI_PREFERENZA], ["barra-editor", "contatti", "tema"]);
+  assert.ok(eChiavePreferenza("contatti"));
+  // ⚠️ Si confronta l'ELENCO, non la sua lunghezza. Un numero va ritoccato a
+  // ogni chiave nuova e non dice quali siano: resterebbe verde anche il giorno
+  // in cui una chiave sparisce e un'altra prende il suo posto — che e' il
+  // giorno in cui una preferenza smette di salvarsi senza che nessuno lo veda.
+  assert.deepEqual([...CHIAVI_PREFERENZA], ["barra-editor", "contatti", "tema"]);
 });
 
 test("il tetto sul valore c'e' ed e' abbondante per quello che serve davvero", () => {

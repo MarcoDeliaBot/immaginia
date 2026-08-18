@@ -135,9 +135,25 @@ check(
 const socialGraph = read("src/lib/server/social-graph.ts");
 const graphFunctions = socialGraph.match(/export const \w+ = async/g) ?? [];
 const graphCatches = socialGraph.match(/\} catch \{/g) ?? [];
+// ⚠️ Voce 36: `userIdByHandleStretto` PROPAGA di proposito. Con la versione
+// morbida un database muto diventa «questa persona non esiste», cioè un 404
+// che manda qualcuno a ricontrollare una @ che era giusta; la rotta dei
+// contatti deve poter rispondere 503. Un `catch` che rilancia farebbe salire
+// il conteggio senza cambiare una virgola del comportamento — quindi qui non
+// si concede il nome, si verifica la CATENA, come già si fa per
+// `page-content-store`: il fratello morbido deve avvolgerlo davvero.
+const corpoUserIdByHandle = (() => {
+  const inizio = socialGraph.indexOf("export const userIdByHandle = async");
+  if (inizio < 0) return "";
+  const fine = socialGraph.indexOf("\n};", inizio);
+  return fine > inizio ? socialGraph.slice(inizio, fine) : "";
+})();
+const strettoAvvolto = insideTry(corpoUserIdByHandle, "userIdByHandleStretto(");
 check(
-  graphCatches.length >= graphFunctions.length,
-  `il grafo social ha un fallback per ogni lettura (${graphCatches.length}/${graphFunctions.length})`,
+  graphCatches.length + (strettoAvvolto ? 1 : 0) >= graphFunctions.length,
+  `il grafo social ha un fallback per ogni lettura (${graphCatches.length}${
+    strettoAvvolto ? " +1 propagata ma avvolta" : ""
+  }/${graphFunctions.length})`,
 );
 
 const productKpis = read("src/lib/server/product-kpis.ts");

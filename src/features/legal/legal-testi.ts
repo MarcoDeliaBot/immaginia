@@ -29,8 +29,8 @@
 export type Section = { h: string; p: string[] };
 export type Doc = { title: string; updated: string; intro: string; sections: Section[] };
 
-export const UPDATED_IT = "Ultimo aggiornamento: 20 luglio 2026";
-export const UPDATED_EN = "Last updated: 20 July 2026";
+export const UPDATED_IT = "Ultimo aggiornamento: 13 agosto 2026";
+export const UPDATED_EN = "Last updated: 13 August 2026";
 // ⚠️ I Termini hanno la LORO data. Fino all’8/8 usavano quella della
 // Privacy, quindi riscrivere il contratto avrebbe fatto dichiarare
 // all’informativa una revisione che non c’e’ stata.
@@ -58,6 +58,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
             "Contenuti che crei: i progetti, i design e i file che carichi, per poterteli salvare e mostrare quando torni.",
             "Dati minimi di funzionamento: log tecnici e cookie strettamente necessari all’autenticazione e alla sicurezza.",
             "Statistiche di traffico aggregate e anonime tramite Vercel Analytics, senza cookie di profilazione e senza identificarti personalmente.",
+            "Richieste di contatto: se scrivi a chi crea, o se qualcuno scrive a te, conserviamo il motivo scelto, il testo che hai scritto, chi lo ha mandato e a chi, lo stato della richiesta e la data. Servono a recapitarla, a farla accettare o rifiutare e a fermare gli abusi. Nessun indirizzo email cambia di mano: chi scrive non vede il tuo e tu non vedi il suo. Puoi spegnere del tutto le richieste dalle impostazioni dell\u2019account.",
           ],
         },
         {
@@ -73,6 +74,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
             "Per autenticarti e mantenere sicuro il tuo account (legittimo interesse ed esecuzione del contratto).",
             "Per l’accesso con Google/GitHub e per i cookie tecnici, sulla base dell’uso del servizio e del tuo consenso.",
             "Per prevenire abusi, spam e attività fraudolente (legittimo interesse).",
+            "Per far arrivare le richieste di contatto fra chi cerca e chi crea, e per tenerle libere da spam: limiti di invio, riconoscimento dei messaggi ripetuti, blocco e segnalazione (esecuzione del contratto e legittimo interesse).",
           ],
         },
         {
@@ -162,6 +164,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
             "Content you create: the projects, designs and files you upload, so we can save and show them back to you.",
             "Minimal operational data: technical logs and cookies strictly necessary for authentication and security.",
             "Aggregated, anonymous traffic statistics via Vercel Analytics, with no profiling cookies and without identifying you personally.",
+            "Contact requests: if you write to a creator, or someone writes to you, we keep the reason you picked, the text you wrote, who sent it and to whom, the status of the request and the date. We need them to deliver it, to let it be accepted or declined, and to stop abuse. No email address changes hands: the sender does not see yours and you do not see theirs. You can switch requests off entirely in your account settings.",
           ],
         },
         {
@@ -177,6 +180,7 @@ export const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
             "To authenticate you and keep your account secure (legitimate interest and performance of the contract).",
             "For Google/GitHub sign-in and technical cookies, based on your use of the service and your consent.",
             "To prevent abuse, spam and fraudulent activity (legitimate interest).",
+            "To deliver contact requests between people looking for work and people who make it, and to keep them free of spam: sending limits, detection of repeated messages, blocking and reporting (performance of the contract and legitimate interest).",
           ],
         },
         {

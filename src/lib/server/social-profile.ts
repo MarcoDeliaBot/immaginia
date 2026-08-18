@@ -19,12 +19,17 @@ import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { attestatiPubblici } from "@/lib/server/public-certificates";
 import { nienteDemo } from "@/lib/server/demo-sql";
+import { politicaContatto, type PoliticaContatto } from "@/lib/server/contatti-store";
 
 export interface ProfiloGrezzo {
   utente: Record<string, unknown>;
   design: Record<string, unknown>[];
   links: string[];
   attestati: Awaited<ReturnType<typeof attestatiPubblici>>;
+  // Voce 36: «questa persona si puo' contattare, e io posso farlo adesso?».
+  // Sta qui e non nella rotta perche' e' parte di quello che serve per
+  // DISEGNARE un profilo, esattamente come gli attestati e i conteggi.
+  contatto: { contatti: PoliticaContatto };
 }
 
 /**
@@ -38,6 +43,7 @@ export interface ProfiloGrezzo {
  */
 export const profiloPerHandle = async (
   handle: string,
+  meId: string | null = null,
 ): Promise<ProfiloGrezzo | null> => {
   const ur = await db.execute(sql`
     SELECT "id", "name", "image", "handle", "bio",
@@ -63,15 +69,19 @@ export const profiloPerHandle = async (
     links = utente.links ? JSON.parse(String(utente.links)) : [];
   } catch {}
 
-  const attestati = await attestatiPubblici(
-    String(utente.id),
-    typeof utente.handle === "string" ? utente.handle : "",
-  );
+  const [attestati, contatti] = await Promise.all([
+    attestatiPubblici(
+      String(utente.id),
+      typeof utente.handle === "string" ? utente.handle : "",
+    ),
+    politicaContatto(String(utente.id), meId),
+  ]);
 
   return {
     utente,
     design: rowsOf(dr) as Record<string, unknown>[],
     links,
     attestati,
+    contatto: { contatti },
   };
 };
