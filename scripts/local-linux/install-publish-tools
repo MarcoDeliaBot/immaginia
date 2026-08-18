@@ -10,12 +10,12 @@ readonly SOURCE_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 readonly TARGET_DIR=/home/immaginia/bin
 readonly FILES=(
   immaginia-publish
-  imaginia-publish-daily
-  imaginia-publish-emergency
-  imaginia-preview
-  imaginia-vercel-configure
-  imaginia-publish-agent
-  imaginia-publish-agent-configure
+  immaginia-publish-daily
+  immaginia-publish-emergency
+  immaginia-preview
+  immaginia-vercel-configure
+  immaginia-publish-agent
+  immaginia-publish-agent-configure
   publish-run-report.mjs
 )
 
