@@ -49,7 +49,7 @@ import {
 } from "../src/lib/page-content";
 import { BlocchiPagina, riscrittura, testoSezione } from "../src/lib/page-content-react";
 import { applySectionOverrides, injectPageBlocks } from "../src/lib/page-content-html";
-import { creaStorePagine } from "../src/lib/server/page-content-core";
+import { creaStorePagine, type EsecutoreSql } from "../src/lib/server/page-content-core";
 import {
   normalizzaRisposta,
   payloadDaPubblicare,
@@ -846,18 +846,24 @@ const pezziDi = (query: unknown) => {
 const databaseFinto = ({ guasto = false } = {}) => {
   const righe: { id: string; page: string; content: string }[] = [];
   let invalidazioni = 0;
+  const esegui: EsecutoreSql = async (query) => {
+    if (guasto) throw new Error("database irraggiungibile");
+    const { testo, parametri } = pezziDi(query);
+    if (testo.includes("pg_advisory_xact_lock")) return { rows: [] };
+    if (testo.includes("INSERT INTO")) {
+      righe.push({ id: String(parametri[0]), page: String(parametri[1]), content: String(parametri[2]) });
+      return { rows: [{ id: String(parametri[0]) }] };
+    }
+    const page = String(parametri[0]);
+    const sue = righe.filter((r) => r.page === page).reverse();
+    return { rows: sue.slice(0, 1).map((r) => ({ id: r.id, content: r.content })) };
+  };
   const store = creaStorePagine({
-    esegui: async (query) => {
-      if (guasto) throw new Error("database irraggiungibile");
-      const { testo, parametri } = pezziDi(query);
-      if (testo.includes("INSERT INTO")) {
-        righe.push({ id: String(parametri[0]), page: String(parametri[1]), content: String(parametri[2]) });
-        return { rows: [] };
-      }
-      const page = String(parametri[0]);
-      const sue = righe.filter((r) => r.page === page).reverse();
-      return { rows: sue.slice(0, 1).map((r) => ({ content: r.content })) };
-    },
+    esegui,
+    // ⚠️ Esegue il corpo e basta: NON serializza niente. Queste prove guardano
+    // il giro «pubblica → rileggi», non la corsa fra due scritture — quella si
+    // prova in `page-content-core.test.ts`, con un modello di READ COMMITTED.
+    inTransazione: (corpo) => corpo(esegui),
     invalida: () => {
       invalidazioni += 1;
     },
@@ -875,6 +881,7 @@ test("pubblica -> rileggi: il contenuto torna indietro, per ogni slug", async ()
         blocks: [{ id: "b1", heading: `Titolo di ${slug}`, body: "Testo", ctaLabel: "Vai", ctaHref: "/sign-up", visible: true }],
         sections: { hero: { heading: `Apertura di ${slug}`, body: "" } },
       },
+      revisioneAttesa: null,
     });
     assert.equal(esito.ok, true, `${slug}: salvataggio rifiutato`);
     const letto = await store.leggiPubblicato(slug);
@@ -886,15 +893,15 @@ test("pubblica -> rileggi: il contenuto torna indietro, per ogni slug", async ()
 
 test("lo store inserisce e non sovrascrive: vince la piu' recente", async () => {
   const { store, righe } = databaseFinto();
-  await store.salva({ page: "beta", authorId: null, content: { blocks: [{ id: "a", heading: "Prima", body: "", visible: true }] } });
-  await store.salva({ page: "beta", authorId: null, content: { blocks: [{ id: "a", heading: "Seconda", body: "", visible: true }] } });
+  await store.salva({ page: "beta", authorId: null, content: { blocks: [{ id: "a", heading: "Prima", body: "", visible: true }] }, revisioneAttesa: null });
+  await store.salva({ page: "beta", authorId: null, content: { blocks: [{ id: "a", heading: "Seconda", body: "", visible: true }] }, revisioneAttesa: null });
   assert.equal(righe.filter((r) => r.page === "beta").length, 2);
   assert.equal((await store.leggiPubblicato("beta"))?.blocks[0]?.heading, "Seconda");
 });
 
 test("lo store non fa uscire il contenuto di un'altra pagina", async () => {
   const { store } = databaseFinto();
-  await store.salva({ page: "beta", authorId: null, content: { blocks: [{ id: "a", heading: "Solo beta", body: "", visible: true }] } });
+  await store.salva({ page: "beta", authorId: null, content: { blocks: [{ id: "a", heading: "Solo beta", body: "", visible: true }] }, revisioneAttesa: null });
   assert.equal(await store.leggiPubblicato("prezzi"), null);
 });
 
@@ -908,6 +915,7 @@ test("lo store ripulisce conoscendo la pagina, in scrittura e in lettura", async
       sections: { hero: { heading: "Buona", body: "" }, gratis: { heading: "Da scartare", body: "" } },
       theme: { accent: "#ff0000", background: "#ffffff", radius: 4, density: "ariosa" },
     },
+    revisioneAttesa: null,
   });
   const salvato = righe[0].content;
   assert.equal(salvato.includes("javascript:"), false, "destinazione pericolosa salvata");
@@ -925,10 +933,11 @@ test("si pubblica con le sole riscritture, e il vuoto viene rifiutato", async ()
     page: "prezzi",
     authorId: null,
     content: { blocks: [], sections: { hero: { heading: "L'editor e' gratis", body: "" } } },
+    revisioneAttesa: null,
   });
   assert.equal(soleSezioni.ok, true);
 
-  const vuoto = await store.salva({ page: "prezzi", authorId: null, content: { blocks: [], sections: {} } });
+  const vuoto = await store.salva({ page: "prezzi", authorId: null, content: { blocks: [], sections: {} }, revisioneAttesa: null });
   assert.equal(vuoto.ok, false);
   assert.equal(vuoto.error, NIENTE_DA_SALVARE);
   assert.equal(righe.length, 1, "il rifiuto non deve scrivere");
@@ -941,6 +950,7 @@ test("un blocco vuoto non basta a pubblicare: il server la pensa come il pannell
     page: "prezzi",
     authorId: null,
     content: { blocks: [{ id: "a", heading: "", body: "", visible: true }] },
+    revisioneAttesa: null,
   });
   assert.equal(esito.ok, false);
   assert.equal(righe.length, 0);
@@ -949,7 +959,7 @@ test("un blocco vuoto non basta a pubblicare: il server la pensa come il pannell
 test("pubblicare invalida la cache: senza, il sito resterebbe indietro", async () => {
   const { store, invalidazioni } = databaseFinto();
   assert.equal(invalidazioni(), 0);
-  await store.salva({ page: "modelli", authorId: null, content: { blocks: [{ id: "a", heading: "Ciao", body: "", visible: true }] } });
+  await store.salva({ page: "modelli", authorId: null, content: { blocks: [{ id: "a", heading: "Ciao", body: "", visible: true }] }, revisioneAttesa: null });
   assert.equal(invalidazioni(), 1);
 });
 
@@ -961,6 +971,7 @@ test("col database guasto non esce contenuto e non esplode niente", async () => 
     page: "modelli",
     authorId: null,
     content: { blocks: [{ id: "a", heading: "Ciao", body: "", visible: true }] },
+    revisioneAttesa: null,
   });
   assert.equal(esito.ok, false);
 });
@@ -971,6 +982,7 @@ test("col database guasto non esce nemmeno il contenuto ostile", async () => {
     page: "modelli",
     authorId: null,
     content: { blocks: [{ id: "a", heading: "<script>", body: "", ctaHref: "javascript:alert(1)", visible: true }] },
+    revisioneAttesa: null,
   });
   const letto = await store.leggiPubblicato("modelli");
   assert.equal(letto, null);
@@ -1115,7 +1127,15 @@ test("METRO: la prop di BlocchiPagina si legge, e `null` si distingue", () => {
 // una guardia. Si usa comunque l'AST, cosi' un `allowSuper` nominato in un
 // commento non basta a far passare la prova.
 
-const ADMIN = albero("src/app/api/[[...route]]/admin.ts");
+// ⚠️ DALLA VOCE 44 I DUE GESTORI NON STANNO PIÙ IN `admin.ts`: sono in
+// `admin-pagine.ts`, che li costruisce ricevendo lo store — è quello che li
+// rende eseguibili in una prova senza database. Le guardie che seguono non
+// cambiano perché i gestori si sono spostati identici **rispetto ad admin.ts
+// subito prima dell'estrazione**, a meno delle tre chiamate allo store; la
+// lettura coerente di contenuto e revisione, invece, è una modifica vera ed è
+// precedente. Che `admin.ts` monti davvero quella funzione, e non ne tenga
+// una copia, lo prova `pagine-rotta-admin.test.ts`.
+const ADMIN = albero("src/app/api/[[...route]]/admin-pagine.ts");
 
 /** Il testo del sorgente senza i commenti, ricostruito dall'albero. */
 const codiceAdmin = ADMIN.statements.map((s) => s.getText(ADMIN)).join("\n");
@@ -1147,8 +1167,13 @@ test("sulle pagine esiste una sola rotta: il perimetro non si e' allargato", () 
   const rotte = [...codiceAdmin.matchAll(/"\/pages\/[^"]*"/g)].map((m) => m[0]);
   assert.deepEqual([...new Set(rotte)], ['"/pages/:page"']);
   const post = codiceAdmin.slice(codiceAdmin.indexOf(".post(", codiceAdmin.indexOf('.get("/pages/:page"')), );
-  assert.ok(post.slice(0, 300).includes("z.object({ content: z.unknown() })"));
+  const intestazione = post.slice(0, 700);
+  assert.ok(intestazione.includes("content: z.unknown()"));
+  // `revision` è entrata con la voce 44 ed è l'**unico** campo in più: serve a
+  // rifiutare un salvataggio scritto sopra una versione ormai vecchia. Il
+  // perimetro si allarga di un campo dichiarato, non di una porta aperta.
+  assert.ok(intestazione.includes("revision: z.string().nullable().optional()"));
   for (const campo of ["bozza", "versionId", "svuota"]) {
-    assert.equal(post.slice(0, 300).includes(campo), false, `fuori perimetro: ${campo}`);
+    assert.equal(intestazione.includes(campo), false, `fuori perimetro: ${campo}`);
   }
 });

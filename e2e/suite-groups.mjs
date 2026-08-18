@@ -84,6 +84,14 @@ export const GRUPPI_SUITE = {
     "test:e2e:card-actions",
     "test:e2e:brand-kit",
     "test:e2e:analytics-mie",
+    // ⚠️ `pages-44` sta QUI per parentela: guida l'editor delle pagine del
+    // pannello (come `card-actions`/`brand-kit`/`analytics-mie`) e rende la landing
+    // pubblica in due lingue (come `editoriale`). E' il fratello di `test:e2e:pages`,
+    // che senza il gruppo `social` starebbe fra le pagine del pannello.
+    // ⚠️ La sua durata NON e' stata misurata su una corsa vera di `npm run
+    // staging`: se questo gruppo diventa il piu' lento, il posto giusto e' quello
+    // che pareggia i tempi, non questo commento.
+    "test:e2e:pages-44",
     "test:seo",
   ],
 };
