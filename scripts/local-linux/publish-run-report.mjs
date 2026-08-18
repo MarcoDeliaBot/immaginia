@@ -281,7 +281,7 @@ export const classificaCorsa = ({ stato, testo, macchinaInizio, analisi }) => {
   if (Number.isInteger(stato) && stato >= 128) {
     motivi.push(`comando terminato da segnale ${stato - 128} (uscita ${stato})`);
   }
-  if (/Segmentation fault \(core dumped\)|signal: SIGSEGV/.test(testo))
+  if (/\bSegmentation fault|core dumped\b|signal: SIGSEGV/.test(testo))
     motivi.push("il log contiene la firma del processo ucciso (Segmentation fault o SIGSEGV)");
   if (/\bKilled\b|out of memory|Cannot allocate memory/i.test(testo)) motivi.push("il log contiene la firma della memoria esaurita");
   if (/risponde già: c'è un altro server acceso/.test(testo)) motivi.push("la porta dello staging era già occupata: le prove avrebbero girato contro un server vecchio");
@@ -380,7 +380,12 @@ const genera = async (opzioni) => {
     .catch(() => null);
   const macchinaFine = await probe();
   const analisi = analizzaLog(testo);
-  const verdetto = classificaCorsa({ stato, testo, macchinaInizio, analisi });
+  // La classificazione legge solo la CORSA, mai l'intestazione: la testa
+  // del log contiene l'elenco dei commit da pubblicare, e un messaggio che
+  // DESCRIVE le firme ("riconosce SIGSEGV") le farebbe trovare a torto.
+  const inizioCorsaLog = testo.indexOf("PROGRESSO inizio 1/3");
+  const corpoCorsa = inizioCorsaLog >= 0 ? testo.slice(inizioCorsaLog) : testo;
+  const verdetto = classificaCorsa({ stato, testo: corpoCorsa, macchinaInizio, analisi });
 
   const primiPassi = analisi.passi.filter((p) => p.inizioAt && Number.isFinite(Date.parse(p.inizioAt)));
   const inizioCorsa = primiPassi.length ? primiPassi[0].inizioAt : null;
