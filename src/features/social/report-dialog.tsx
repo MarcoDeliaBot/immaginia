@@ -25,11 +25,23 @@ export const ReportDialog = ({
   onClose,
   targetType,
   targetId,
+  invia,
 }: {
   open: boolean;
   onClose: () => void;
   targetType: "profile" | "design";
   targetId: string;
+  /**
+   * Come spedire la segnalazione, quando non e' quella standard.
+   *
+   * ⚠️ Voce 36 (13/8): una richiesta di contatto si segnala a una rotta sua —
+   * che verifica che a segnalarla sia chi l'ha RICEVUTA, e la rifiuta nello
+   * stesso giro. I motivi, il campo dei dettagli, la finestra e le sue
+   * traduzioni sono gli stessi: copiarli in un secondo componente avrebbe
+   * prodotto due elenchi di motivi che il giorno dopo divergono.
+   * Torna `false` se non e' andata: il messaggio d'errore lo mostra qui.
+   */
+  invia?: (reason: string, details: string) => Promise<boolean>;
 }) => {
   const { t } = useI18n();
   const [reason, setReason] = useState("spam");
@@ -49,12 +61,16 @@ export const ReportDialog = ({
     event.preventDefault();
     setSending(true);
     try {
-      const response = await fetch("/api/social/report", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targetType, targetId, reason, details }),
-      });
-      if (!response.ok) throw new Error();
+      if (invia) {
+        if (!(await invia(reason, details))) throw new Error();
+      } else {
+        const response = await fetch("/api/social/report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targetType, targetId, reason, details }),
+        });
+        if (!response.ok) throw new Error();
+      }
       toast.success(t("social.safety.reported"));
       setDetails("");
       onClose();

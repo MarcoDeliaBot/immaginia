@@ -9,6 +9,7 @@ import {
   eChiavePreferenza,
   leggiPreferenza,
   scriviPreferenza,
+  valorePreferenzaValido,
 } from "@/lib/server/preferenze-utente";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -42,7 +43,16 @@ const app = new Hono()
       if (!eChiavePreferenza(chiave)) {
         return c.json({ error: "Chiave ignota", ammesse: CHIAVI_PREFERENZA }, 400);
       }
-      const fatto = await scriviPreferenza(me, chiave, c.req.valid("json").valore);
+      const valore = c.req.valid("json").valore;
+      // ⚠️ 400 e non 503: un valore che non esiste è un errore di chi chiama, e
+      // va detto così. Rispondere 503 (o peggio 200) a `nessunoo` vorrebbe dire
+      // lasciar credere a qualcuno di aver spento i contatti quando in lettura
+      // quel valore ripiega su `tutti`. Il motivo per cui il controllo è per
+      // chiave sta in `preferenze-utente.ts`.
+      if (!valorePreferenzaValido(chiave, valore)) {
+        return c.json({ error: "Valore non ammesso per questa chiave" }, 400);
+      }
+      const fatto = await scriviPreferenza(me, chiave, valore);
       // ⚠️ 503 e non 500: non è la richiesta a essere sbagliata, è il database a
       // non aver risposto. Il client non deve riprovare all'infinito con lo
       // stesso corpo credendo di aver sbagliato lui.

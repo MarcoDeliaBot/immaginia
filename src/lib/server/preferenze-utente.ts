@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { eChiPuoContattare } from "@/lib/contatti";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LE PREFERENZE DI UNA PERSONA, LEGATE ALL'ACCOUNT E NON AL BROWSER (9/8)
@@ -36,7 +37,13 @@ import { rowsOf } from "@/lib/server/sql-rows";
  * ⚠️ Aggiungerne una qui è una decisione, non una formalità: da quel momento il
  * browser può scriverla. Il limite di lunghezza sotto vale per tutte.
  */
-export const CHIAVI_PREFERENZA = ["barra-editor", "tema"] as const;
+// ⚠️ `contatti` (voce 36, 13/8) e' la seconda, e vale la pena dire perche' sta
+// qui invece che in una colonna sua: e' l'interruttore con cui una persona
+// spegne le richieste di contatto, cioe' una preferenza dell'ACCOUNT — deve
+// seguire chi la sceglie, non il browser da cui l'ha scelta. I valori ammessi
+// (`tutti` · `seguo` · `nessuno`) li conosce `lib/contatti.ts`, e chi legge
+// ripiega sul valore di partenza quando trova qualcosa che non riconosce.
+export const CHIAVI_PREFERENZA = ["barra-editor", "contatti", "tema"] as const;
 
 export type ChiavePreferenza = (typeof CHIAVI_PREFERENZA)[number];
 
@@ -52,6 +59,31 @@ export const eChiavePreferenza = (v: unknown): v is ChiavePreferenza =>
  * booleani ne occupano circa duecento — e restano abbondanti per le prossime.
  */
 export const MAX_VALORE = 1_000;
+
+/**
+ * Il VALORE è controllato per chiave, non tutto allo stesso modo.
+ *
+ * ⚠️ Questa funzione è nata da un difetto della voce 36 (15/8). La chiave
+ * `contatti` non è una preferenza di comodo: è l'interruttore con cui una
+ * persona spegne le richieste di contatto, e chi la LEGGE ripiega su `tutti`
+ * quando trova un valore che non riconosce. Le due cose insieme facevano un
+ * buco silenzioso: bastava che arrivasse `nessunoo`, o `NESSUNO`, o `off` —
+ * un client rifatto a mano, un vecchio browser, un errore di battitura in un
+ * futuro pannello — perché il database dicesse «salvato», lo schermo dicesse
+ * «salvato», e le richieste continuassero ad arrivare. Un opt-out che si
+ * accetta senza leggerlo non è un opt-out.
+ *
+ * `barra-editor` resta libera di proposito: il suo valore è un oggetto JSON
+ * serializzato dal client, e imporgli un elenco chiuso la spegnerebbe.
+ */
+export const valorePreferenzaValido = (
+  chiave: ChiavePreferenza,
+  valore: string,
+): boolean => {
+  if (valore.length > MAX_VALORE) return false;
+  if (chiave === "contatti") return eChiPuoContattare(valore);
+  return true;
+};
 
 /** La preferenza salvata, o `null` se non c'è. Non lancia mai. */
 export const leggiPreferenza = async (
@@ -84,7 +116,9 @@ export const scriviPreferenza = async (
   chiave: ChiavePreferenza,
   valore: string,
 ): Promise<boolean> => {
-  if (valore.length > MAX_VALORE) return false;
+  // ⚠️ La garanzia sta DOVE STA LA QUERY, non solo nella rotta: il giorno in cui
+  // questo modulo lo chiamerà qualcun altro, il controllo dev'essere già qui.
+  if (!valorePreferenzaValido(chiave, valore)) return false;
   try {
     await db.execute(sql`
       INSERT INTO "preferenza_utente" ("userId", "chiave", "valore", "updatedAt")

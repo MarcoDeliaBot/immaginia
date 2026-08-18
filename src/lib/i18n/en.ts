@@ -515,6 +515,19 @@ export const en = {
   "confronto.op.ingrandisci": "Enlarged",
   "confronto.op.gomma": "Magic eraser",
   "confronto.op.filtro": "Effect applied",
+  // Filigrana creativa volontaria (testo/logo, design o solo export)
+  // ⚠️ `rail.*` RESTA QUI, ed è una scelta misurata (voce 82). Sono le
+  // etichette degli strumenti dentro `editor-plugin-manifest.ts`, che la
+  // PAGINA dell'editor importa staticamente per leggere `?strumento=`.
+  // Estraendole, il controllo pretendeva che quella pagina registrasse il
+  // pezzo — e siccome la pagina è statica, i 44 KB delle stringhe dei
+  // pannelli finivano nel pacchetto INIZIALE dell'editor: misurato,
+  // 433.814 → 475.093 byte. Cioè il peso si spostava dalla Dashboard
+  // all'editor invece di sparire. 550 byte che restano sono il prezzo
+  // giusto per non pagarne 41.000 dall'altra parte.
+  "notif.contatto_richiesta": "{name} sent you a contact request",
+  "notif.contatto_accettato": "{name} accepted your contact request",
+  "nav.contatti": "Contact requests",
 } as const;
 
 export type TranslationKey = keyof typeof en;

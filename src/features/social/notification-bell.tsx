@@ -19,6 +19,7 @@ import {
   LifeBuoy,
   MessageCircle,
   MessageSquareQuote,
+  Send,
   UserPlus,
   Users,
 } from "lucide-react";
@@ -48,6 +49,11 @@ const ICON: Record<NotifType, typeof Bell> = {
   project_stage: ArrowRightLeft,
   // Voce 45: una critica non è un commento — si distingue senza leggere.
   critique: MessageSquareQuote,
+  // Voce 36: la richiesta e la sua accettazione condividono l'icona — sono la
+  // stessa cosa in due momenti — e si distinguono dal colore: ambra = c'e' una
+  // decisione da prendere, verde = e' andata.
+  contatto_richiesta: Send,
+  contatto_accettato: Check,
 };
 const ICON_COLOR: Record<NotifType, string> = {
   follow: "text-sky-500",
@@ -59,6 +65,8 @@ const ICON_COLOR: Record<NotifType, string> = {
   project_invite: "text-fuchsia-500",
   project_stage: "text-cyan-500",
   critique: "text-teal-500",
+  contatto_richiesta: "text-amber-500",
+  contatto_accettato: "text-emerald-500",
 };
 
 export const NotificationBell = () => {
@@ -147,6 +155,13 @@ export const NotificationBell = () => {
         // costringerebbe ad aprire per sapere di cosa si parla.
         case "critique":
           return t("notif.critique", { name, title });
+        // Voce 36: `meta` porta il MOTIVO della richiesta (una delle cinque
+        // parole chiuse), mai il testo — la campanella si legge in un elenco,
+        // e il messaggio si legge dopo aver accettato.
+        case "contatto_richiesta":
+          return t("notif.contatto_richiesta", { name });
+        case "contatto_accettato":
+          return t("notif.contatto_accettato", { name });
         default:
           return name;
       }

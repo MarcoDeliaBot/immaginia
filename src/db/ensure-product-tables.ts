@@ -8,6 +8,8 @@ let collaborationReady = false;
 let collaborationPending: Promise<void> | null = null;
 let socialSafetyReady = false;
 let socialSafetyPending: Promise<void> | null = null;
+let contattiReady = false;
+let contattiPending: Promise<void> | null = null;
 let mcpReady = false;
 let mcpPending: Promise<void> | null = null;
 let feedReady = false;
@@ -202,6 +204,75 @@ export const ensureSocialSafetyTables = async (): Promise<void> => {
     await socialSafetyPending;
   } finally {
     socialSafetyPending = null;
+  }
+};
+
+// ── VOCE 36: le richieste di contatto ───────────────────────────────────────
+// ⚠️ L'INDICE UNICO PARZIALE E' LA PARTE CHE CONTA, e non e' un ornamento del
+// controllo che sta nel codice: due richieste della stessa coppia possono
+// partire nello stesso istante, passare tutte e due il controllo «ce n'e' gia'
+// una in attesa?» — che a quel momento e' vero per nessuna delle due — e
+// arrivare insieme alla scrittura. Qui una delle due viene fermata dal
+// database, che e' l'unico punto in cui la corsa si decide davvero.
+// `user_safety` viene creata dal bootstrap del social; qui non si duplica.
+export const ensureContattiTables = async (): Promise<void> => {
+  if (contattiReady) return;
+  if (contattiPending) return contattiPending;
+  contattiPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "richiesta_contatto" (
+        "id" text PRIMARY KEY,
+        "mittenteId" text NOT NULL,
+        "destinatarioId" text NOT NULL,
+        "motivo" text NOT NULL,
+        "messaggio" text NOT NULL,
+        "stato" text NOT NULL DEFAULT 'in_attesa',
+        "letta" boolean NOT NULL DEFAULT false,
+        "impronta" text NOT NULL,
+        "createdAt" timestamp NOT NULL DEFAULT now(),
+        "updatedAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "richiesta_contatto_destinatario_idx" ON "richiesta_contatto" ("destinatarioId", "createdAt")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "richiesta_contatto_mittente_idx" ON "richiesta_contatto" ("mittenteId", "createdAt")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "richiesta_contatto_impronta_idx" ON "richiesta_contatto" ("mittenteId", "impronta")`);
+    await db.execute(sql`
+      CREATE UNIQUE INDEX IF NOT EXISTS "richiesta_contatto_aperta_unica"
+      ON "richiesta_contatto" ("mittenteId", "destinatarioId")
+      WHERE "stato" = 'in_attesa'
+    `);
+    // La tabella dei blocchi la usa anche il contatto: se il social non e'
+    // ancora passato di qui, la richiesta non deve morire.
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "user_safety" (
+        "id" text PRIMARY KEY, "userId" text NOT NULL,
+        "targetUserId" text NOT NULL, "kind" text NOT NULL,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    // ⚠️ E QUELLA DELLE PREFERENZE, per la stessa ragione ma con una
+    // conseguenza piu' seria. Da qui si legge «chi ti puo' contattare», e da
+    // quando quella lettura non inghiotte piu' gli errori (`contatti-store.ts`)
+    // una tabella mancante NON e' piu' innocua: senza questa riga, su un
+    // database in cui le migrazioni non sono ancora passate ogni richiesta di
+    // contatto verrebbe rifiutata. La lettura deve poter distinguere «non ha
+    // mai scelto» da «non ho potuto leggere», e per farlo la tabella deve
+    // esserci.
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "preferenza_utente" (
+        "userId" text NOT NULL,
+        "chiave" text NOT NULL,
+        "valore" text NOT NULL,
+        "updatedAt" timestamp NOT NULL DEFAULT now(),
+        PRIMARY KEY ("userId", "chiave")
+      )
+    `);
+    contattiReady = true;
+  })();
+  try {
+    await contattiPending;
+  } finally {
+    contattiPending = null;
   }
 };
 

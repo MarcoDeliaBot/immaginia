@@ -11,7 +11,9 @@ export type NotifType =
   | "support_reply"
   | "project_invite"
   | "project_stage"
-  | "critique";
+  | "critique"
+  | "contatto_richiesta"
+  | "contatto_accettato";
 
 export interface Notification {
   id: string;
@@ -73,6 +75,12 @@ export function notifLink(n: Notification): string {
   // inutile: da lì non si fa niente.
   if (n.type === "project_invite" || n.type === "project_stage") {
     return "/board";
+  }
+  // Voce 36: una richiesta si DECIDE, quindi porta dove ci sono i pulsanti;
+  // un si' porta dove si parla, cioe' nella conversazione.
+  if (n.type === "contatto_richiesta") return "/contatti";
+  if (n.type === "contatto_accettato") {
+    return n.actorHandle ? `/messages?to=${n.actorHandle}` : "/contatti";
   }
   return n.actorHandle ? `/u/${n.actorHandle}` : "/gallery";
 }

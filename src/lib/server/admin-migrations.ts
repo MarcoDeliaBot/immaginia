@@ -113,6 +113,7 @@ export const MIGRATED_TABLES = [
   "planner_calendar_source",
   "planner_calendar_snapshot",
   "planner_calendar_sync",
+  "richiesta_contatto",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -839,6 +840,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v58();
   await v59();
   await v60();
+  await v61();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2475,5 +2477,58 @@ const v59 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "feed_scorsa_scadenza_idx"
       ON "feed_scorsa" ("scadeIl")
+  `);
+};
+
+// ⚠️ NUMERATA v61, NON v59. La v59 e' la scorsa del feed (voce 38) ed e'
+// gia' su main; la v60 resta libera per l'integrazione in corso della
+// voce 125. Una migrazione non e' un nome: e' un POSTO nell'ordine di
+// esecuzione, e due voci nello stesso posto significa che una non gira.
+// ── v61 (15/8, voce 36): LE RICHIESTE DI CONTATTO ───────────────────────────
+//
+// Chi cerca qualcuno che disegni gli scrive da qui, e non da una casella di
+// posta: il canale sta dentro Immaginia, dove ci sono il blocco e la
+// segnalazione, e nessun indirizzo cambia di mano.
+//
+// ⚠️ L'INDICE UNICO E' PARZIALE, e la parola «parziale» e' tutta la
+// migrazione. Un vincolo su (mittente, destinatario) impedirebbe di
+// riscrivere a qualcuno DOPO un rifiuto o un ritiro — cioe' trasformerebbe un
+// «no» di oggi in un «no» per sempre. Con `WHERE "stato" = 'in_attesa'` il
+// vincolo vale solo sulle richieste APERTE: una per coppia, e le altre restano
+// nello storico.
+//
+// Additiva e ripetibile: `IF NOT EXISTS` ovunque, nessuna riga toccata,
+// nessuna colonna aggiunta a `user`.
+const v61 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "richiesta_contatto" (
+      "id" text PRIMARY KEY,
+      "mittenteId" text NOT NULL,
+      "destinatarioId" text NOT NULL,
+      "motivo" text NOT NULL,
+      "messaggio" text NOT NULL,
+      "stato" text NOT NULL DEFAULT 'in_attesa',
+      "letta" boolean NOT NULL DEFAULT false,
+      "impronta" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "richiesta_contatto_destinatario_idx"
+    ON "richiesta_contatto" ("destinatarioId", "createdAt")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "richiesta_contatto_mittente_idx"
+    ON "richiesta_contatto" ("mittenteId", "createdAt")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "richiesta_contatto_impronta_idx"
+    ON "richiesta_contatto" ("mittenteId", "impronta")
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "richiesta_contatto_aperta_unica"
+    ON "richiesta_contatto" ("mittenteId", "destinatarioId")
+    WHERE "stato" = 'in_attesa'
   `);
 };

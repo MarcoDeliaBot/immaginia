@@ -71,6 +71,62 @@ const controllo = (nome, visto) => {
   if (!visto) rotte++;
 };
 
+// ── 0. confini di riga ───────────────────────────────────────────────────────
+// ⚠️ QUESTA VA PER PRIMA PERCHE' INVALIDA TUTTE LE ALTRE. Le misure qui sotto
+// leggono i dizionari con `RIGA` applicata a `split("\n")`: una chiave che
+// finisce dalla parte sbagliata di un confine rotto non la legge NESSUNO, e
+// ogni «0 difetti» stampato dopo e' un silenzio, non una misura.
+//
+// ── IL DIFETTO VERO (15/8) ──
+// `en.ts` e' l'unico dizionario in CRLF. Fra `pro.beta.cta` e la riga seguente
+// c'era un CR nudo al posto del CRLF: per TypeScript e' un a capo valido e il
+// programma girava, ma `split("\n")` vedeva UNA riga sola con dentro due coppie
+// chiave/valore, e `RIGA` la rifiutava intera. Due chiavi sparite dai cancelli
+// senza che niente diventasse rosso: `pro.beta.cta`, ereditata da main, e
+// `notif.contatto_richiesta`, appena tradotta in 35 lingue.
+//
+// LA RETE: si rilegge lo stesso testo spezzandolo su TUTTI gli a capo (CRLF,
+// CR nudo, LF) e si confronta con quello che vede la produzione. Ogni chiave
+// che il confronto trova e la produzione no e' una chiave persa su un confine.
+// Non e' una regex sull'intero file: e' la stessa `RIGA` dei cancelli, letta
+// due volte con due tagli diversi, e dice il nome della chiave che manca.
+console.log("— 0) confini di riga —");
+const CAPO = /\r\n|\r|\n/;
+const chiaviCon = (testo, sep) => {
+  const s = new Set();
+  for (const r of testo.split(sep)) {
+    const x = RIGA.exec(r);
+    if (x) s.add(JSON.parse(x[1]));
+  }
+  return s;
+};
+/** Le chiavi che un confine di riga rotto nasconde ai cancelli. */
+const perseSuConfine = (testo) => {
+  const produzione = chiaviCon(testo, "\n");
+  return [...chiaviCon(testo, CAPO)].filter((k) => !produzione.has(k));
+};
+
+let confini = 0;
+for (const f of readdirSync(DIR)
+  .filter((f) => /\.ts$/.test(f))
+  .sort())
+  for (const k of perseSuConfine(readFileSync(join(DIR, f), "utf8"))) {
+    console.log(`   ✖ ${f} · ${k} · nel file ma invisibile ai cancelli: confine di riga rotto`);
+    confini++;
+  }
+console.log(`   ${confini} chiavi perse su un confine di riga`);
+// I due versi: la sonda deve VEDERE il difetto vero (un CR nudo che salda due
+// coppie) e NON deve vedere un file CRLF sano, o segnalerebbe tutto e non
+// varrebbe niente.
+controllo(
+  "un CR nudo che salda due chiavi sulla stessa riga",
+  perseSuConfine('  "a.uno": "x",\r  "a.due": "y",\r\n').includes("a.due"),
+);
+controllo(
+  "un dizionario CRLF sano NON viene segnalato",
+  perseSuConfine('  "a.uno": "x",\r\n  "a.due": "y",\r\n').length === 0,
+);
+
 // ── 1. alfabeto ──────────────────────────────────────────────────────────────
 // Chi scrive in cirillico, in greco o in nessuno dei due: un carattere fuori
 // dal proprio alfabeto e' quasi sempre un'omografa entrata per sbaglio.
@@ -267,6 +323,6 @@ controllo(
 
 // ── esito ────────────────────────────────────────────────────────────────────
 console.log(
-  `\n${alfabeto + persi + nuove + elenco} difetti · ${sospette.size} sospetti da leggere · ${rotte} sonde rotte`,
+  `\n${confini + alfabeto + persi + nuove + elenco} difetti · ${sospette.size} sospetti da leggere · ${rotte} sonde rotte`,
 );
-if (rotte || alfabeto || persi || nuove || elenco) process.exit(1);
+if (rotte || confini || alfabeto || persi || nuove || elenco) process.exit(1);

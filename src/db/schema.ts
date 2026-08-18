@@ -507,6 +507,56 @@ export const messages = pgTable("message", {
   index("message_sender_idx").on(table.senderId, table.createdAt),
 ]);
 
+// ── VOCE 36 (13/8): RICHIESTA DI CONTATTO — chi cerca scrive a chi crea.
+// NON e' un messaggio: e' una domanda che il destinatario accetta o rifiuta, e
+// solo dopo il si' nasce la conversazione (che vive nella tabella `message`
+// qui sopra, con il permesso allargato in `social-messages.ts`).
+// · `impronta` = motivo + testo normalizzato: serve a riconoscere lo stesso
+//   volantino spedito a persone diverse, che una coppia sola non vedrebbe mai.
+// · `letta` e' il pallino, NON la decisione: «vista» e «decisa» restano due
+//   cose diverse.
+// ⚠️ Nessuna colonna qui dentro contiene un indirizzo di posta, e non deve
+// averla mai: il canale esiste proprio per non farne circolare.
+// Tabella NUOVA → sicura nello schema drizzle.
+export const richiesteContatto = pgTable("richiesta_contatto", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  mittenteId: text("mittenteId").notNull(),
+  destinatarioId: text("destinatarioId").notNull(),
+  motivo: text("motivo").notNull(),
+  messaggio: text("messaggio").notNull(),
+  stato: text("stato").notNull().default("in_attesa"), // in_attesa | accettata | rifiutata | ritirata
+  letta: boolean("letta").notNull().default(false),
+  impronta: text("impronta").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("richiesta_contatto_destinatario_idx").on(table.destinatarioId, table.createdAt),
+  index("richiesta_contatto_mittente_idx").on(table.mittenteId, table.createdAt),
+  index("richiesta_contatto_impronta_idx").on(table.mittenteId, table.impronta),
+  // ── ⚠️ L'ARBITRO DELLA CONCORRENZA, E PRIMA NON ERA QUI ────────────────────
+  //
+  // «Una sola richiesta APERTA per coppia, anche quando due chiamate arrivano
+  // nello stesso istante»: il controllo applicativo le vede tutte e due libere,
+  // e a fermare la seconda è questo indice. `contatti-store.ts` gli attribuisce
+  // quella garanzia per iscritto.
+  //
+  // L'indice esisteva nella migrazione dell'admin (v61) e nel bootstrap a
+  // runtime, ma NON qui. Finché le tabelle nascono da quelle due strade la
+  // protezione c'è; ma questo file è la sorgente da cui si generano le
+  // migrazioni, e una migrazione generata da qui non l'avrebbe creato. La
+  // protezione sarebbe sparita senza che una riga di codice cambiasse, e
+  // nessuna prova guardava quella deriva.
+  //
+  // ⚠️ `where` è tutta la definizione: senza, il vincolo varrebbe su TUTTE le
+  // righe e dopo un rifiuto non si potrebbe più riscrivere a quella persona,
+  // mai. Con il `where` vale solo sulle richieste ancora aperte.
+  uniqueIndex("richiesta_contatto_aperta_unica")
+    .on(table.mittenteId, table.destinatarioId)
+    .where(sql`"stato" = 'in_attesa'`),
+]);
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.
