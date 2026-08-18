@@ -1244,7 +1244,19 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         const reader = new FileReader();
         reader.onload = () => {
           if (typeof reader.result === "string") {
-            shrinkDataUrl(reader.result).then((s) => editor.addImage(s));
+            // Voce 180: il file trascinato non puo' entrare in silenzio — lo
+            // stesso corridoio dell'incolla remoto, toast solo al fallimento.
+            void shrinkDataUrl(reader.result).then((s) =>
+              annunciaDopoInserimento({
+                inserisci: () => editor.addImage(s),
+                riuscito: () => {},
+                fallito: async (errore) => {
+                  console.error("[trascina-file]", errore);
+                  const { toast } = await import("sonner");
+                  toast.error(t("toast.errorRetry"));
+                },
+              }),
+            );
           }
         };
         reader.readAsDataURL(file);
@@ -1260,12 +1272,25 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
           e.preventDefault();
           const src = m[1];
           if (src.startsWith("data:image/")) {
-            shrinkDataUrl(src).then((s) => editor.addImage(s));
+            // Voce 180: anche l'HTML incollato con dentro un data URL passa
+            // dal corridoio — niente piu' inserimenti muti in questo blocco.
+            void shrinkDataUrl(src).then((s) =>
+              annunciaDopoInserimento({
+                inserisci: () => editor.addImage(s),
+                riuscito: () => {},
+                fallito: async (errore) => {
+                  console.error("[incolla-html]", errore);
+                  const { toast } = await import("sonner");
+                  toast.error(t("toast.errorRetry"));
+                },
+              }),
+            );
           } else {
             // ⚠️ Sorgente REMOTA: e' un caricamento vero, non un dato che sta
-            // gia' negli appunti, e finora un fallimento non lo diceva nessuno
-            // (voce 95). Gli altri due rami qui accanto lavorano su un data URL
-            // — roba locale — e restano muti a ragione.
+            // gia' negli appunti, e un fallimento non lo diceva nessuno
+            // (voce 95). Dal 18/8 anche i due rami locali accanto passano dal
+            // corridoio (voce 180): il silenzio andava bene finche' un
+            // trascinamento poteva sparire senza spiegazione.
             void annunciaDopoInserimento({
               inserisci: () => editor.addImage(src),
               riuscito: () => {},

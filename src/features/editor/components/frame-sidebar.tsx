@@ -157,7 +157,8 @@ export const FrameSidebar = ({
     const dataUrl = await leggiDataUrl(file);
     await annunciaDopoInserimento({
       inserisci: () =>
-        dataUrl ? editor?.fillFrameWithImage(dataUrl) : Promise.resolve(false),
+        // Voce 179: null come le porte vere — il corridoio guarda la verità.
+        dataUrl ? editor?.fillFrameWithImage(dataUrl) : Promise.resolve(null),
       riuscito: () => {},
       fallito: (errore) => {
         console.error("[cornice]", errore);

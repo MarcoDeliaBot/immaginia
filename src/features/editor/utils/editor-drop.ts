@@ -135,7 +135,9 @@ export interface EsitoDeposito {
  * Mette la foto trascinata dove è stata lasciata: **nella cella se il rilascio
  * è sopra una cella**, altrimenti sul foglio.
  *
- * ⚠️ `entrata` è `true` SOLO a foto davvero dentro: è il contratto di
+ * ⚠️ `entrata` è veritiera SOLO a foto davvero dentro: dal 18/8 (voce
+ * 179) entrambe le porte risolvono `fabric.Image | null`, e l'oggetto —
+ * come il `true` di prima — significa entrata. È il contratto di
  * `addImage` e di `fillFrameWithImage` (voce 95), e chi chiama lo usa per
  * decidere se dire che non è andata.
  *

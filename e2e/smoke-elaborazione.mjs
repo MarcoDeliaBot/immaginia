@@ -326,7 +326,7 @@ try {
 
   // ═══════════════════════════════════════════════════════════════════════════
   // 6. INSERIMENTI IRRAGGIUNGIBILI: nessun falso successo (voce 95)
-  //    `addImage` e `fillFrameWithImage` tornano `false` se la foto non entra.
+  //    `addImage` e `fillFrameWithImage` tornano `null` se la foto non entra (voce 179).
   //    Qui si esercita FABRIC DAVVERO — e' la parte che le prove unitarie non
   //    possono toccare, perche' senza DOM `fabric` non si carica nemmeno.
   // ═══════════════════════════════════════════════════════════════════════════
@@ -361,7 +361,7 @@ try {
     return { creata: true, esito, src: telaio.frameImageSrc ?? null };
   });
   check(cornice.creata, "la cornice di prova esiste");
-  check(cornice.esito === false, "fillFrameWithImage su un irraggiungibile torna `false`");
+  check(cornice.esito === null, "fillFrameWithImage su un irraggiungibile torna `null` (voce 179: stesso contratto di addImage)");
   check(cornice.src === null, "e la cornice resta VUOTA, senza una sorgente salvata a vuoto");
 
   // ═══════════════════════════════════════════════════════════════════════════

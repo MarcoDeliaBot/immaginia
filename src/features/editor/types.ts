@@ -697,7 +697,8 @@ export interface Editor {
    * c'è una cornice porta-foto, oppure il caricamento è fallito. Non rifiuta
    * mai.
    */
-  fillFrameWithImage: (url: string, target?: fabric.Object) => Promise<boolean>;
+  // Voce 179: lo stesso contratto di addImage — l'oggetto entrato o null.
+  fillFrameWithImage: (url: string, target?: fabric.Object) => Promise<fabric.Image | null>;
   /**
    * Riempie le celle vuote del collage in ordine di lettura.
    *

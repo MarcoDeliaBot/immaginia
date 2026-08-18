@@ -426,25 +426,32 @@ export const createFrameTools = ({
      * ridimensionamento della cornice si stirava e al ricaricamento tornava
      * centrata.
      */
-    fillFrameWithImage: (url: string, target?: fabric.Object): Promise<boolean> =>
-      new Promise<boolean>((resolve) => {
+    // Voce 179: STESSO CONTRATTO DI addImage — Promise<fabric.Image | null>.
+    // L'oggetto tornato e' il VALORE dell'immagine entrata, costruito
+    // dall'elemento caricato: NON sta sul foglio (il disegno e' il pattern
+    // della cornice) e serve a chi chiama per sapere che cosa e' entrato,
+    // esattamente come il livello che addImage consegna. Null in ogni altro
+    // caso: caricamento fallito, niente cornice, foto che non entra, disegno
+    // rifiutato.
+    fillFrameWithImage: (url: string, target?: fabric.Object): Promise<fabric.Image | null> =>
+      new Promise<fabric.Image | null>((resolve) => {
         const frame = (target as FrameObject) ?? activeFrame();
-        if (!frame || !isPictureFrame(frame)) return resolve(false);
+        if (!frame || !isPictureFrame(frame)) return resolve(null);
         fabric.util.loadImage(
           url,
           (image: HTMLImageElement | null) => {
             const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
             const esito = fotoNellaCornice(image, box);
-            if (!esito.entra || !image) return resolve(false);
+            if (!esito.entra || !image) return resolve(null);
             frame.framePlacement = esito.placement;
             // ⚠️ `frameImageSrc` DOPO il disegno: se `paint` rifiutasse, una
             // sorgente salvata su una cornice mai dipinta tornerebbe a
             // ricaricare la stessa foto rotta a ogni riapertura.
-            if (!paint(frame, image)) return resolve(false);
+            if (!paint(frame, image)) return resolve(null);
             frame.frameImageSrc = url;
             canvas.requestRenderAll();
             save();
-            resolve(true);
+            resolve(new fabric.Image(image));
           },
           null,
           "anonymous",

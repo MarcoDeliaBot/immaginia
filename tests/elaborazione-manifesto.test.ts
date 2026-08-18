@@ -432,16 +432,13 @@ const PORTE_INSERIMENTO = ["addImage", "fillFrameWithImage", "fillEmptyFrames"] 
  * inserisce da TRE punti — due data URL locali e una sorgente remota — e un
  * permesso per file avrebbe coperto anche quella remota, che invece e' cablata.
  */
-const INSERIMENTI_SENZA_ATTESA = new Map<string, string>([
-  [
-    "src/features/editor/components/qr-sidebar.tsx | addImage(dataUrl)",
-    "Il QR nasce in memoria: l'attesa del pannello copre la generazione, che e' la parte lenta, e finisce quando finisce quella. L'inserimento e' di un data URL gia' pronto.",
-  ],
-  [
-    "src/features/editor/components/editor.tsx | addImage(s)",
-    "Incolla di un'immagine che sta GIA' negli appunti: `shrinkDataUrl` produce un data URL locale, non c'e' rete di mezzo. La strada remota, nello stesso blocco, e' cablata.",
-  ],
-]);
+// Voce 180 (18/8): la mappa e' VUOTA e non e' un traguardo da festeggiare —
+// e' il riflesso di un fatto: gli ultimi due inserimenti silenziosi (il QR e
+// i due rami locali dell'incolla/trascinamento in editor.tsx) passano dal
+// corridoio. Se una nuova chiamata scoperta ha bisogno di un permesso, lo si
+// scrive qui con la verita' sul perche' — e il controllo qui sotto continua a
+// pretendere che ogni permesso corrisponda a una chiamata che esiste davvero.
+const INSERIMENTI_SENZA_ATTESA = new Map<string, string>([]);
 
 /** Ogni chiamata alle tre porte: file, api, argomento, e se passa dal corridoio. */
 const censimentoInserimenti = () => {
@@ -472,7 +469,7 @@ const censimentoInserimenti = () => {
           // I corridoi che aspettano l'inserimento vero sono due, e sono due
           // perche' le porte non tornano tutte la stessa cosa:
           //  · `inserisci: (…) => …` — il runner condiviso, per chi torna un
-          //    `boolean` (`addImage`, `fillFrameWithImage`);
+          //    un veritiero (`addImage`, `fillFrameWithImage`: oggetto o null);
           //  · `const x = await …` — per chi torna un CONTEGGIO
           //    (`fillEmptyFrames`): li' il runner non serve, serve che l'esito
           //    sia atteso e legato a un nome, cosi' l'annuncio non puo'

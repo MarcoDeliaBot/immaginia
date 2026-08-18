@@ -7,6 +7,7 @@ import type { fabric } from "fabric";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -343,7 +344,19 @@ export const QrSidebar = ({
         reader.onload = () => {
           const dataUrl = reader.result as string;
           if (frame === "none") {
-            editor?.addImage(dataUrl);
+            // Voce 180: nemmeno il QR entra in silenzio. Il corridoio mostra
+            // il toast SOLO se l'inserimento non riesce.
+            if (editor) {
+              void annunciaDopoInserimento({
+                inserisci: () => editor.addImage(dataUrl),
+                riuscito: () => {},
+                fallito: async (errore) => {
+                  console.error("[qr]", errore);
+                  const { toast } = await import("sonner");
+                  toast.error(t("toast.errorRetry"));
+                },
+              });
+            }
           } else {
             editor?.addQrComposition({
               qrDataUrl: dataUrl,

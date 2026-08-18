@@ -12,9 +12,9 @@
 export interface AnnuncioInserimento {
   /**
    * L'inserimento vero. Torna `true` **solo a immagine davvero entrata** — è
-   * il contratto di `addImage` e di `fillFrameWithImage`, che risolvono
-   * `false` sia quando il caricamento fallisce sia quando non c'è dove
-   * metterla.
+   * il contratto di `addImage` e di `fillFrameWithImage`, che dal 18/8
+   * (voce 179) risolvono LO STESSO tipo — l'oggetto entrato o `null` —
+   * sia quando il caricamento fallisce sia quando non c'è dove metterla.
    *
    * `undefined` è previsto: `editor?.…` con l'editor non ancora pronto non
    * torna una promessa, e quel caso non è un successo.
