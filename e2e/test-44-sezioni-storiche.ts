@@ -359,6 +359,17 @@ const combaciaStaticoAmmesso = (v: Voce): boolean =>
   v.smontaggio &&
   (v.percorso.startsWith("/_next/static/media/") || v.percorso.startsWith("/icon-"));
 
+// ⚠️ 18/8 — Un prefetch di Next (_rsc) abortito PRIMA che lo smontaggio
+// inizi è rumore, non un guasto: quando si sta per cambiare pagina, Next
+// annulla i prefetch pendenti della pagina corrente. Lo smontaggio non è
+// ancora cominciato (smontaggio=false), ma la navigazione è già partita.
+// Si riconosce dal _rsc nel percorso e dall'ERR_ABORTED.
+const combaciaPrefetchPreSmontaggio = (v: Voce): boolean =>
+  v.genere === "persa" &&
+  v.errore === "net::ERR_ABORTED" &&
+  v.percorso.includes("_rsc=") &&
+  !v.smontaggio;
+
 /** Un `ERR_ABORTED` giustificato: solo questo, e solo con lo smontaggio provato. */
 const combaciaAbortoAmmesso = (v: Voce): boolean =>
   v.genere === "persa" &&
@@ -1375,7 +1386,7 @@ const main = async () => {
     if (v.genere === "persa") {
       return (
         !ATTESI.some((a) => voceAttesa(v, a)) &&
-        !combaciaAbortoAmmesso(v) &&
+        !combaciaAbortoAmmesso(v) && !combaciaPrefetchPreSmontaggio(v) &&
         !combaciaStaticoAmmesso(v)
       );
     }
