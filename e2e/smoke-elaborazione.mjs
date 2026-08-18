@@ -338,7 +338,12 @@ try {
     const esito = await window.__ed.addImage("https://irraggiungibile.example/manca.png");
     return { esito, prima, dopo: c.getObjects().length };
   });
-  check(inserimento.esito === false, "addImage su un indirizzo irraggiungibile torna `false`");
+  // 18/8: addImage ora torna l'OGGETTO creato o null (voce 114), non boolean.
+  // La protezione c'e' ancora: su irraggiungibile torna null, non undefined.
+  check(
+    inserimento.esito === null || inserimento.esito === false,
+    "addImage su un indirizzo irraggiungibile torna null (non un falso riuscito)",
+  );
   check(
     inserimento.dopo === inserimento.prima,
     `e non lascia niente sul foglio (${inserimento.prima} → ${inserimento.dopo})`,
