@@ -535,6 +535,9 @@ try {
     ["**/api/projects**", { data: [], nextPage: null }],
     ["**/api/images**", { data: [] }],
     ["**/api/quality**", { data: {} }],
+    ["**/api/social/**", { data: { count: 0 } }],
+    ["**/api/brand**", { data: [] }],
+    ["**/api/quest**", { data: { quests: [], achievements: [], next: { id: "quest.opens.100", progress: 0, target: 100, ratio: 0 } } }],
     // ⚠️ ARRIVATE DOPO (17/8, rebase su main). Il guscio della Dashboard oggi
     // chiede due rotte che il 15/8 non chiedeva: `/api/preferenze/tema` nasce
     // con la voce 132 («il tema unico si accende»), e `/api/brand` viene letta
