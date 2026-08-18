@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **135** | **43** | **75** | **1** | **16** | **99** | **36** |
+| **136** | **44** | **75** | **1** | **16** | **100** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -168,9 +168,10 @@
 | **133** | 🔴 **NON INIZIATA** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina… |
 | **134** | 🔴 **NON INIZIATA** | 🤖 Io | **179** | **fillFrameWithImage e addImage hanno due contratti diversi — *difetto trovato il 18/8 dall'analisi della pubblicazione fallita*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. addImage torna Promise<fabric.Image \ | null> (dal commit 22bd2d1c, integrazione 114), fillFrameWithImage torna ancora Promise<boolean>. Due funzioni sorelle con due… |
 | **135** | 🔴 **NON INIZIATA** | 🤖 Io | **180** | **Il trascinamento nella cella fallisce in silenzio — *difetto preesistente trovato il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non… |
+| **136** | 🔴 **NON INIZIATA** | 🤖 Io | **181** | **ProductAnalytics spedisce client_error senza tetto né antirimbalzo — *difetto di produzione trovato il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Ogni errore JavaScript genera un evento client_error senza limite per sessione né al minuto. sendBeacon e i resource loading failures rientrano dal window.error anche… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 135 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 136 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1541,6 +1542,16 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non vede nessun errore. editor.tsx:1247 è il trascinamento nella cella — la funzione che Marco ha segnalato il 16/8. Un fallimento silenzioso lì è il difetto che Marco vedrebbe per primo. Cura: passare da annunciaDopoInserimento (che usa Boolean() e mostra il toast) invece di fire-and-forget. Criteri: immagine irraggiungibile trascinata → toast di errore visibile.
+
+---
+
+### 136 · 181 · ProductAnalytics spedisce client_error senza tetto né antirimbalzo — *difetto di produzione trovato il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Ogni errore JavaScript genera un evento client_error senza limite per sessione né al minuto. sendBeacon e i resource loading failures rientrano dal window.error anche…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Ogni errore JavaScript genera un evento client_error senza limite per sessione né al minuto. sendBeacon e i resource loading failures rientrano dal window.error anche quando la spedizione stessa sta fallendo. Con un endpoint 503 o una rete lenta il browser genera un flusso perpetuo (non una valanga: il .catch() spezza il loop immediato — un gocciolio fino a quando l'utente tiene la pagina). Misure mancanti: tetto per sessione (es. 10 client_error), antirimbalzo su errori identici (es. stessa chiave per 30 secondi), esclusione degli errori generati dalla spedizione stessa. Criteri: un endpoint 503 genera al massimo N eventi, non un flusso perpetuo.
 
 ---
 
