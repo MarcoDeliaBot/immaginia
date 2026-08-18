@@ -9,7 +9,7 @@
 
 | Voce | Agente | Presa il | Note |
 |---|---|---|---|
-| preflight pubblicazione | ZCode | 18/8 | il controllo prima del volo: orfani, memoria, porta. Costruito dopo il guasto delle 10:23 (25 ore di next-server orfano) |
+| preflight pubblicazione | — | 18/8 | LIBERATA da ZCode: costruito e cablato (84f03797). Semaforo indagato: protegge i lavori in corso, NON copre gli avanzi delle corse precedenti (era quello il buco). Preflight: orfani + memoria + porta, prove 10/10 | il controllo prima del volo: orfani, memoria, porta. Costruito dopo il guasto delle 10:23 (25 ore di next-server orfano) |
 
 | integrazione cinque lavori | — | 18/8 | LIBERATA da ZCode. FUSE E VERIFICATE: 114 (catena 27/27, browser 4/4), 44 (27/27, 77/77), 125 (27/27; la prova browser vuole il DATABASE — limite voce 122, detto aperto), 36 (27/27, 61 OK 0 KO). LA 131: DECISIONE — resta la versione del main, chiusa con 62/62 DOPO il congelamento di entrambi i rami; i due rami sono la STESSA implementazione (cuore identico, A più recente), fonderli resusciterebbe un duplicato accanto alla linea verificata. I rami restano sui loro ref: niente si butta. Cantiere 131 non committato: già salvo in salvataggio/143-runtime-worktree e i tre worktree 114/44/125 su rami salvataggio/* | 114 prima/dopo, 44 homepage, 125 community, 131 (decisione fra due versioni), 36 contatti (per ultima, 10.624 righe). Regola: i worktree con file non salvati (114, 44, 125) finiscono su rami di salvataggio PRIMA di tutto |
 
