@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 
 import { aiErrorDetail } from "@/lib/transformers-runtime";
+import { conConfronto } from "@/features/editor/utils/editor-confronto";
 import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
 import type { TranslationKey } from "@/lib/i18n";
 
@@ -70,18 +71,27 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
     const { avviaElaborazione, erroreElaborazione, fineElaborazione } = nucleo;
     if (!avviaElaborazione(canvas, obj, "elab.ingrandisci")) return;
     setUpscaling(true);
+    // Il «prima» dell'ingrandimento (voce 114): la stessa scena con metà dei
+    // pixel per lato. È il caso in cui il confronto conta di più, perché la
+    // differenza si vede solo guardando i due stati nello stesso punto.
     try {
-      // passa anche l'elemento GIÀ decodificato («se la vedi, ce l'hai»)
-      const dataUrl = await upscaleImage(img.getSrc(), setUpMsg, el);
-      await new Promise<void>((resolve) => {
-        img.setSrc(dataUrl, () => resolve(), { crossOrigin: "anonymous" });
+      // ⚠️ Il confronto si accende DOPO `commit()`, cioè su uno stato già
+      // registrato nella cronologia: così un Annulla lo trova e lo spegne da
+      // sé. È `conConfronto` a tenere l'ordine — cattura, esegue, mostra — e a
+      // revocare l'istantanea se qualcosa va storto.
+      await conConfronto(canvas, obj, "confronto.op.ingrandisci", async () => {
+        // passa anche l'elemento GIÀ decodificato («se la vedi, ce l'hai»)
+        const dataUrl = await upscaleImage(img.getSrc(), setUpMsg, el);
+        await new Promise<void>((resolve) => {
+          img.setSrc(dataUrl, () => resolve(), { crossOrigin: "anonymous" });
+        });
+        img.set({ scaleX: (img.scaleX ?? 1) / 2, scaleY: (img.scaleY ?? 1) / 2 });
+        img.setCoords();
+        canvas?.requestRenderAll();
+        commit();
+        setUpMsg(t("props.upscale.done"));
+        fineElaborazione(canvas);
       });
-      img.set({ scaleX: (img.scaleX ?? 1) / 2, scaleY: (img.scaleY ?? 1) / 2 });
-      img.setCoords();
-      canvas?.requestRenderAll();
-      commit();
-      setUpMsg(t("props.upscale.done"));
-      fineElaborazione(canvas);
     } catch (err) {
       console.error("[upscale]", err);
       const testo = t("props.ai.failedRetryLater") + aiErrorDetail(err);

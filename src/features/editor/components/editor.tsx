@@ -71,6 +71,9 @@ import {
   sorgenteTrascinata,
   trascinaUnImmagine,
 } from "@/features/editor/utils/editor-drop";
+// ⚠️ Solo il confronto: lo stato di elaborazione nel main e' quello DIFFERITO
+// (StatoElaborazioneAllaBisogna), che il ramo non conosceva.
+import { ConfrontoPrimaDopo } from "@/features/editor/components/confronto-prima-dopo";
 import { enEditor } from "@/lib/i18n/en-editor";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -1602,6 +1605,12 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
                 lo stesso ancoraggio della barra flottante. Fuori da questo
                 contenitore le coordinate non tornerebbero. */}
             <StatoElaborazioneAllaBisogna canvas={editor?.canvas} />
+            {/* ── IL CONFRONTO PRIMA/DOPO (voce 114) ──
+                Accanto allo stato di elaborazione, e per la stessa ragione: si
+                posiziona sulla trasformazione dell'oggetto a schermo, e fuori
+                da questo contenitore le coordinate non tornerebbero.
+                È l'operazione appena finita che lo accende, non un pannello. */}
+            <ConfrontoPrimaDopo canvas={editor?.canvas} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
             {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +

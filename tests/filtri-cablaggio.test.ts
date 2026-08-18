@@ -24,7 +24,7 @@ const IMPORT_DINAMICO = /await import\(\s*"@\/features\/editor\/utils\/filtri-fu
 const soddisfaContratto = (b: string): boolean =>
   /async/.test(b) &&
   IMPORT_DINAMICO.test(b) &&
-  /return applicaFiltriFuoriThread\(/.test(b) &&
+  /return applicaFiltriFuoriThread\(|esito = await applicaFiltriFuoriThread\(/.test(b) &&
   /getActiveObjects\(\)[\s\S]*?type === "image"/.test(b) &&
   /getActiveObject\(\)/.test(b) &&
   /costruisciCatenaFiltri\(/.test(b) &&
@@ -48,7 +48,16 @@ describe("filtri-cablaggio: runner nel modulo differito, use-editor delega", () 
     assert.ok(b.length > 0, "trovo applicaEffettoPreset");
     assert.ok(/async/.test(b), "async");
     assert.ok(IMPORT_DINAMICO.test(b), "import() dinamico ESATTO del runner");
-    assert.ok(/return applicaFiltriFuoriThread\(/.test(b), "RITORNA il runner (Promise<EsitoFiltro>)");
+    // ⚠️ Dal 18/8 il runner gira DENTRO l'imbuto del confronto (voce 114):
+    // il suo esito esce dalla chiusura e la funzione torna quello. La riga
+    // letterale e' cambiata, la promessa che sale no.
+    assert.ok(
+      /return applicaFiltriFuoriThread\(|esito = await applicaFiltriFuoriThread\(/.test(b),
+      "RITORNA l'esito del runner (Promise<EsitoFiltro>), anche dentro l'imbuto del confronto",
+    );
+    if (/esito = await applicaFiltriFuoriThread\(/.test(b)) {
+      assert.ok(/return esito;/.test(b), "l'esito catturato dal confronto risale al chiamante");
+    }
     assert.ok(/getActiveObjects\(\)[\s\S]*?type === "image"/.test(b), "immagini selezionate");
     assert.ok(/getActiveObject\(\)/.test(b), "ancora attiva");
     assert.ok(/costruisciCatenaFiltri\(/.test(b), "builder prepare-only");

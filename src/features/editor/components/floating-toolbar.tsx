@@ -27,6 +27,7 @@ import { ActiveTool, Editor } from "@/features/editor/types";
 import { isTextType } from "@/features/editor/utils";
 import { removeBackground } from "@/lib/remove-bg";
 import { eSfondoPagina } from "@/features/editor/utils/page-background";
+import { corsaConConfronto } from "@/features/editor/utils/editor-confronto";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -286,24 +287,17 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
     // Stesso identico giro del pannello, e ora **la stessa riga**: il
     // completamento aspetta l'inserimento vero, e l'errore sale sull'immagine
     // col «Riprova» invece di scivolare via in un angolo dello schermo.
-    const nucleo = await import(
-      "@/features/editor/utils/editor-elaborazione"
-    ).catch((errore) => {
-      console.error("[elaborazione] core non caricato", errore);
-      return null;
-    });
-    if (!nucleo) {
-      setBgLoading(false);
-      toast.error(t("removeBg.error"));
-      return;
-    }
-    const { corsaConImmagine } = nucleo;
-    await corsaConImmagine({
+    // Il confronto (voce 114) non dipende da DOVE si è premuto: lo scontorno
+    // si comanda anche di qui, e una funzione che compare solo passando dal
+    // pannello è una funzione che metà delle persone non vede mai. Stessa
+    // riga del pannello, come già per la corsa condivisa.
+    await corsaConConfronto({
       canvas: editor?.canvas,
       ancora: selectedObject,
       messaggio: "elab.sfondo",
+      operazione: "confronto.op.sfondo",
       lavora: () => removeBackground(imageSrc, originalEl),
-      inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
+      inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(null),
       testoErrore: (err) => {
         console.error("[rimuovi-sfondo]", err);
         return t("removeBg.error") + aiErrorDetail(err);
