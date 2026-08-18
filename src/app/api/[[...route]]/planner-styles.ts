@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { Hono, type Context } from "hono";
-import { and, desc, eq, ilike, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 import { bodyLimit } from "hono/body-limit";
 
 import { db } from "@/db/drizzle";
 import { getDbTx } from "@/db/drizzle-tx";
-import { plannerStylePublications, plannerStyles, users } from "@/db/schema";
+import { plannerStylePublications, plannerStyles } from "@/db/schema";
 import {
   PLANNER_LIMITS_BY_PAID_PLAN,
   type PlannerEntitlements,
@@ -17,6 +17,10 @@ import type { Piano } from "@/features/subscriptions/piani";
 import { plannerEntitlementsForUser } from "@/lib/server/planner-entitlements";
 import { rowsOf } from "@/lib/server/sql-rows";
 import {
+  PLANNER_COMMUNITY_LICENSES,
+  plannerCommunityLicense,
+} from "@/features/planner/planner-community-terms";
+import {
   PLANNER_STYLE_CLOUD_MAX_BYTES,
   PLANNER_STYLE_PUBLIC_DESCRIPTION_MAX,
   PLANNER_STYLE_PUBLIC_TITLE_MAX,
@@ -25,12 +29,11 @@ import {
   cleanPlannerStyleName,
   parsePlannerStyleCloudInput,
   parsePlannerStyleCloudJson,
-  plannerGalleryLimit,
-  plannerGalleryPage,
   plannerStyleCloudPayloadBytes,
   plannerStyleDeletionDecision,
 } from "@/lib/server/planner-style-cloud";
 import type { PlannerCustomStyle } from "@/features/planner/planner-style";
+import { createPlannerCommunityApp } from "./planner-community";
 
 type StyleRow = typeof plannerStyles.$inferSelect;
 type PublicationRow = typeof plannerStylePublications.$inferSelect;
@@ -98,6 +101,7 @@ const publicResponse = (row: PublicationRow, authorName?: string | null) => ({
   authorName: authorName?.trim() || null,
   title: row.title,
   description: row.description,
+  license: plannerCommunityLicense((row as { license?: unknown }).license),
   style: decodeStyle(row.style),
   snapshotRevision: row.snapshotRevision,
   revision: row.revision,
@@ -129,6 +133,9 @@ const publishBody = z.object({
   expectedRevision: z.number().int().positive(),
   title: z.string().max(PLANNER_STYLE_PUBLIC_TITLE_MAX).optional(),
   description: z.string().max(PLANNER_STYLE_PUBLIC_DESCRIPTION_MAX).nullable().optional(),
+  // Una licenza sconosciuta non diventa mai un permesso: `plannerCommunityLicense`
+  // la riporta a «non-dichiarata».
+  license: z.enum(PLANNER_COMMUNITY_LICENSES).optional(),
 });
 const copyBody = z.object({ name: z.string().max(48).optional() });
 
@@ -196,57 +203,6 @@ const app = new Hono()
       onError: (c) => c.json({ error: "too-large" }, 413),
     }),
   )
-  // La galleria è pubblica; tutte le altre superfici richiedono una sessione.
-  .get(
-    "/gallery",
-    zValidator("query", z.object({
-      page: z.coerce.number().optional(),
-      limit: z.coerce.number().optional(),
-      q: z.string().max(80).optional(),
-    })),
-    async (c) => {
-      const query = c.req.valid("query");
-      const page = plannerGalleryPage(query.page);
-      const limit = plannerGalleryLimit(query.limit);
-      const search = query.q?.replace(/\s+/g, " ").trim();
-      try {
-        const conditions = [isNull(plannerStylePublications.withdrawnAt)];
-        if (search) conditions.push(ilike(plannerStylePublications.title, `%${search}%`));
-        const rows = await db
-          .select({ publication: plannerStylePublications, authorName: users.name })
-          .from(plannerStylePublications)
-          .leftJoin(users, eq(users.id, plannerStylePublications.authorId))
-          .where(and(...conditions))
-          .orderBy(desc(plannerStylePublications.publishedAt))
-          .limit(limit + 1)
-          .offset((page - 1) * limit);
-        const more = rows.length > limit;
-        return c.json({
-          data: rows.slice(0, limit).map(({ publication, authorName }) => publicResponse(publication, authorName)),
-          nextPage: more ? page + 1 : null,
-        });
-      } catch {
-        return unavailable(c);
-      }
-    },
-  )
-  .get("/gallery/:publicationId", async (c) => {
-    try {
-      const row = (await db
-        .select({ publication: plannerStylePublications, authorName: users.name })
-        .from(plannerStylePublications)
-        .leftJoin(users, eq(users.id, plannerStylePublications.authorId))
-        .where(and(
-          eq(plannerStylePublications.id, c.req.param("publicationId")),
-          isNull(plannerStylePublications.withdrawnAt),
-        ))
-        .limit(1))[0];
-      if (!row) return c.json({ error: "not-found" }, 404);
-      return c.json({ data: publicResponse(row.publication, row.authorName) });
-    } catch {
-      return unavailable(c);
-    }
-  })
   .post(
     "/gallery/:publicationId/copy",
     verifyAuth(),
@@ -588,6 +544,7 @@ const app = new Hono()
         const title = cleanPlannerPublicationTitle(body.title ?? style.name);
         if (!title) return { kind: "invalid-name" } as const;
         const description = cleanPlannerPublicationDescription(body.description);
+        const license = plannerCommunityLicense(body.license);
         const existing = rowsOf<PublicationRow>(await tx.execute(sql`
           SELECT * FROM "planner_style_publication"
            WHERE "sourceStyleId" = ${styleId} AND "authorId" = ${userId}
@@ -612,6 +569,7 @@ const app = new Hono()
             UPDATE "planner_style_publication"
                SET "title" = ${title},
                    "description" = ${description},
+                   "license" = ${license},
                    "style" = ${JSON.stringify(snapshot)},
                    "snapshotRevision" = ${style.revision},
                    "revision" = ${existing.revision + 1},
@@ -628,10 +586,10 @@ const app = new Hono()
         }
         const created = rowsOf<PublicationRow>(await tx.execute(sql`
           INSERT INTO "planner_style_publication"
-            ("id", "sourceStyleId", "authorId", "title", "description", "style",
+            ("id", "sourceStyleId", "authorId", "title", "description", "license", "style",
              "snapshotRevision", "revision", "copyCount", "publishedAt", "updatedAt")
           VALUES
-            (${crypto.randomUUID()}, ${styleId}, ${userId}, ${title}, ${description},
+            (${crypto.randomUUID()}, ${styleId}, ${userId}, ${title}, ${description}, ${license},
              ${JSON.stringify(snapshot)}, ${style.revision}, 1, 0, ${now}, ${now})
           RETURNING *
         `))[0];
@@ -697,6 +655,13 @@ const app = new Hono()
         return unavailable(c);
       }
     },
-  );
+  )
+  // ── LA COMMUNITY (voce 125) ────────────────────────────────────────────
+  // Montata PER ULTIMA, e non e un dettaglio: `/gallery/:publicationId`
+  // intercetterebbe `/gallery/:id/copy` se passasse per prima, e la copia
+  // risponderebbe 404. La copia resta qui perche tocca quote, transazioni e
+  // il contatore idempotente; lettura, ricerca, segnalazione e moderazione
+  // vivono nel modulo dedicato, con il loro accesso ai dati iniettabile.
+  .route("/gallery", createPlannerCommunityApp());
 
 export default app;

@@ -799,10 +799,15 @@ export const plannerStylePublications = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
     description: text("description"),
+    // La licenza DICHIARATA dall'autore: una preferenza d'uso, non un contratto.
+    // Il patto legale vero è materia delle voci 129/130 e non si inventa qui;
+    // il silenzio si dichiara («non-dichiarata») invece di essere interpretato.
+    license: text("license").notNull().default("non-dichiarata"),
     style: text("style").notNull(),
     snapshotRevision: integer("snapshotRevision").notNull(),
     revision: integer("revision").notNull().default(1),
     copyCount: integer("copyCount").notNull().default(0),
+    favoriteCount: integer("favoriteCount").notNull().default(0),
     publishedAt: timestamp("publishedAt", { mode: "date" }).notNull().defaultNow(),
     updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
     withdrawnAt: timestamp("withdrawnAt", { mode: "date" }),
@@ -838,6 +843,28 @@ export const plannerStylePublicationCopies = pgTable(
     publicationUserPk: primaryKey({
       columns: [table.publicationId, table.userId],
     }),
+  }),
+);
+
+// Preferiti: stessa forma del registro delle copie, e per la stessa ragione.
+// La chiave composta È il vincolo di idempotenza — una persona può premere il
+// cuore quante volte vuole, il contatore si muove una volta sola.
+export const plannerStylePublicationFavorites = pgTable(
+  "planner_style_publication_favorite",
+  {
+    publicationId: text("publicationId")
+      .notNull()
+      .references(() => plannerStylePublications.id, { onDelete: "cascade" }),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => ({
+    publicationUserPk: primaryKey({
+      columns: [table.publicationId, table.userId],
+    }),
+    userIdx: index("planner_style_publication_favorite_user_idx").on(table.userId),
   }),
 );
 
