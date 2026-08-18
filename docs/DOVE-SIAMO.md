@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **133** | **41** | **75** | **1** | **16** | **97** | **36** |
+| **135** | **43** | **75** | **1** | **16** | **99** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -166,9 +166,11 @@
 | **131** | 🔴 **NON INIZIATA** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
 | **132** | 🔴 **NON INIZIATA** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare. |
 | **133** | 🔴 **NON INIZIATA** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina… |
+| **134** | 🔴 **NON INIZIATA** | 🤖 Io | **179** | **fillFrameWithImage e addImage hanno due contratti diversi — *difetto trovato il 18/8 dall'analisi della pubblicazione fallita*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. addImage torna Promise<fabric.Image \ | null> (dal commit 22bd2d1c, integrazione 114), fillFrameWithImage torna ancora Promise<boolean>. Due funzioni sorelle con due… |
+| **135** | 🔴 **NON INIZIATA** | 🤖 Io | **180** | **Il trascinamento nella cella fallisce in silenzio — *difetto preesistente trovato il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 133 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 135 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1519,6 +1521,26 @@
 **Prossimo passo:** Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina…
 
 **Confine completo:** Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina non scatta in modo affidabile dopo 10+ pagine e 15+ route. La sentinella riapre il controllo quando Playwright cambia versione. Criteri di chiusura: Playwright aggiornato e il controllo passa. Prove: la sentinella nel codice (e2e/test-community-125.mjs, cerca «QUARANTENA»). |  | 178 | Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8* | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina non scatta in modo affidabile dopo 10+ pagine e 15+ route. La sentinella riapre il controllo quando Playwright cambia versione. Criteri di chiusura: Playwright aggiornato e il controllo passa. Prove: la sentinella nel codice (e2e/test-community-125.mjs, cerca «QUARANTENA»).
+
+---
+
+### 134 · 179 · fillFrameWithImage e addImage hanno due contratti diversi — *difetto trovato il 18/8 dall'analisi della pubblicazione fallita*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. addImage torna Promise<fabric.Image \ | null> (dal commit 22bd2d1c, integrazione 114), fillFrameWithImage torna ancora Promise<boolean>. Due funzioni sorelle con due…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. addImage torna Promise<fabric.Image \ | null> (dal commit 22bd2d1c, integrazione 114), fillFrameWithImage torna ancora Promise<boolean>. Due funzioni sorelle con due contratti diversi sono un difetto a prescindere. Chiamanti da toccare: use-editor.ts (implementazione), editor-drop.ts:175 ( Usa il risultato come entrata), editor-frames.ts (frameImageSrc), frame-fill-run.ts. REGOLA NUOVA (18/8, da Marco): chi cambia il tipo di ritorno di una funzione, nello stesso commit allinea la gemella oppure scrive perché no. Criteri di accettazione: un solo tipo di ritorno per entrambe; tutte le prove che le usano aggiornate nello stesso commit.
+
+---
+
+### 135 · 180 · Il trascinamento nella cella fallisce in silenzio — *difetto preesistente trovato il 18/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non vede nessun errore. editor.tsx:1247 è il trascinamento nella cella — la funzione che Marco ha segnalato il 16/8. Un fallimento silenzioso lì è il difetto che Marco vedrebbe per primo. Cura: passare da annunciaDopoInserimento (che usa Boolean() e mostra il toast) invece di fire-and-forget. Criteri: immagine irraggiungibile trascinata → toast di errore visibile.
 
 ---
 
