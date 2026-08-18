@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **17 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **18 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -178,6 +178,43 @@ abbassa solo in prova (l'appoggio e2e di `sogliaVideoMb`) e si contano i
 BYTE verso `/api/upload` — 1.102 kB di filmato diventano 511 kB spediti.
 Sul tetto per piano (oggi 64 MB uguale per tutti): e' una decisione di
 Marco, segnata nella voce.
+
+## 18 agosto 2026 (archiviazione) — ZCode: sessanta rami ridotti a trentatre, senza perdere niente
+
+Il rumore dei rami ave­va nascosto per due giorni un lavoro vero (il collage).
+Su disposizione di Marco: si archivia quello che e' gia' nel main — con il TAG,
+non con la cancellazione.
+
+**VERIFICA A DUE FORZE.** Prima lista (17 rami): `git cherry` non trova NESSUN
+patch nuovo — dentro per contenuto, provato. Seconda lista (10 rami, piu'
+debole): l'albero dei file toccati da ogni ramo confrontato col main, riga per
+riga. Sette sono versioni STANTIE di cose che il main ha oltre (la voce 143
+doppia che la notte aveva tolto, gli agganci al chunk col numero del vecchio
+build, il ThemeAction senza il parametro type, il renders-hero pre-evoluzione):
+dentro. Tre NO: **110-render3d** (la prosa della misura «annotata e contata» e
+le bandiere --confronta/--varianti non sono nel main), **57-scollega**
+(l'asserzione «il doppio clic manda UNA sola cancellazione» non e' nel main),
+**138-editor-gap** (i controlli su vfPlainFor/fluxViaSpace non sono nel main).
+Restano rami vivi.
+
+**24 archiviati**, ognuno col suo tag `archivio/<nome>`:
+claude/106-proporzioni · claude/106-hf-diretto · claude/108-uscita ·
+claude/111-zoom · claude/111-visore-cattura-main-1cd575 ·
+claude/116-sign-in · claude/126-temi-main-1cd575 · claude/15-hero-main-732a8c66 ·
+claude/147-badge-annuale · claude/157-entrambi · claude/38-feed ·
+claude/41-versioni-main-1cd575 · claude/45-critica · claude/74-articolo ·
+claude/75-progetti · claude/90-pagine · claude/92-beta-storica-real ·
+claude/95-elaborazione · claude/fix-planner-segv ·
+claude/roadmap-reconcile-forgotten-148-156 · integra/110-banco ·
+integra/110-banco-86266fe · integra/batch-95-111-main-b3dd5de8 ·
+integra/95-elaborazione-main-1cd575.
+
+Dieci worktree tolti, tutti puliti tranne uno: fix-planner-segv aveva file non
+committati, salvati PRIMA su `salvataggio/archivio-fix-planner-segv`. I rami
+protetti (collage, mobile, 114, 125, 131x2, 36, 44, 143, 92-beta-storica,
+145, codex/139, e tutti salva*/salvataggio*/salvagente*/preserva*) sono
+intatti, verificati uno per uno. Da 56 avanti a 33 (32 di prima + il ramo di
+salvataggio nuovo).
 
 ## 17 agosto 2026 (terzo blocco) — ZCode: la pubblicazione riparata, e il video arriva sulla tela (159)
 
