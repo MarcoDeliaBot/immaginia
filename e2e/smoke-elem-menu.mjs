@@ -96,10 +96,7 @@ console.log(ok?"\n✅ ELEM MENU OK":"\n❌ ELEM MENU FALLITO"); process.exit(ok?
   await p.locator('[data-testid="sidebar-shapes"]').click();
   // home: la vista e' la home quando nessuna sezione e' aperta; la card Blocchi
   // e' un pulsante col solo nome della categoria
-  const cardBlocchi = p
-    .locator("button")
-    .filter({ hasText: /^(Blocchi|Blocks|كتل|Блокі|Блокове|Blocs|Bloky|Blokke|Blöcke|Μπλοκ|Bloques|Plokid|Blokeak|Lohkot|Blocanna|Blokovi|Blokkok|Blokkir|ブロック|블록|Blokai|Bloki|Blokok|Blokken|Blokker|Blocos|Blocuri|Блоки|Blloqe|Block|内容块)$/ })
-    .first();
+  const cardBlocchi = p.locator('[data-testid="cat-card-blocks"]').first();
   const cardVisibile = await cardBlocchi.isVisible().catch(() => false);
   esiti.push([cardVisibile, "144-A: la card Blocchi esiste nella home del pannello Elementi"]);
   if (cardVisibile) {

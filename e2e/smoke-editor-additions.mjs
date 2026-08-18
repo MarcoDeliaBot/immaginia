@@ -97,6 +97,8 @@ try {
   check(/\d+%/.test(testoAnello), `l'anello porta la percentuale scelta (${testoAnello})`);
 
   const primaBlocco = await quantiOggetti();
+  // Voce 144-B (18/8): la sezione sta solo nella sua vista — si entra dalla card
+  await pg.locator('[data-testid="cat-card-blocks"]').click();
   await pg.locator('[data-testid="blocks-section"]').scrollIntoViewIfNeeded();
   await pg.locator('[data-testid="block-header"]').click();
   await pg.waitForTimeout(400);

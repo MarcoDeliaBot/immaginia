@@ -371,7 +371,9 @@ try {
   check(!p.url().includes("/collaboration/"), "«Collabora» non naviga verso un progetto che non esiste");
 
   // ── 4. «I MIEI BLOCCHI»: IL SEME NON SI VEDE, E NON SI TOCCA ──────────────
-  if (await apriPannello("shapes", '[data-testid="blocks-section"]')) {
+  if (await apriPannello("shapes", '[data-testid="shapes-search"]')) {
+    // Voce 144-B (18/8): la sezione vive nella sua vista — si entra dalla card
+    await p.locator('[data-testid="cat-card-blocks"]').click();
     await p.waitForSelector('[data-testid="blocks-section"]', { timeout: 15_000 });
     const testoBlocchi = await p.locator('[data-testid="blocks-section"]').innerText();
     check(!testoBlocchi.includes("BLOCCO-STORICO"), "il blocco di una sessione vera NON compare in demo");

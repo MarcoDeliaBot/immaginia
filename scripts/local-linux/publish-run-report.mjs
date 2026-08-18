@@ -281,7 +281,7 @@ export const classificaCorsa = ({ stato, testo, macchinaInizio, analisi }) => {
   if (Number.isInteger(stato) && stato >= 128) {
     motivi.push(`comando terminato da segnale ${stato - 128} (uscita ${stato})`);
   }
-  if (/\bSegmentation fault|core dumped\b|signal: SIGSEGV/.test(testo))
+  if (/Segmentation fault \(core dumped\)|signal: SIGSEGV/.test(testo))
     motivi.push("il log contiene la firma del processo ucciso (Segmentation fault o SIGSEGV)");
   if (/\bKilled\b|out of memory|Cannot allocate memory/i.test(testo)) motivi.push("il log contiene la firma della memoria esaurita");
   if (/risponde già: c'è un altro server acceso/.test(testo)) motivi.push("la porta dello staging era già occupata: le prove avrebbero girato contro un server vecchio");
