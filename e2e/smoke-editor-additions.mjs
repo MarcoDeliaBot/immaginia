@@ -74,9 +74,12 @@ try {
 
   // ── ELEMENTI: statistiche e blocchi ──────────────────────────────────────
   await pg.locator('[data-testid="sidebar-shapes"]').click();
+  // Voce 176 (19/8): le statistiche hanno una categoria loro — si entra dalla
+  // card, non scorrendo il pannello fino in fondo.
+  await pg.locator('[data-testid="cat-card-numbers"]').click();
   const pannello = pg.locator('[data-testid="stats-section"]');
-  await pannello.scrollIntoViewIfNeeded();
-  check(await pannello.isVisible(), "il pannello Elementi contiene le statistiche");
+  await pannello.waitFor({ state: "visible", timeout: 10_000 });
+  check(await pannello.isVisible(), "la vista Numeri contiene le statistiche");
 
   const primaStat = await quantiOggetti();
   await pg.locator('[data-testid="stat-ring"]').click();
@@ -97,7 +100,11 @@ try {
   check(/\d+%/.test(testoAnello), `l'anello porta la percentuale scelta (${testoAnello})`);
 
   const primaBlocco = await quantiOggetti();
-  // Voce 144-B (18/8): la sezione sta solo nella sua vista — si entra dalla card
+  // Voce 144-B (18/8): la sezione sta solo nella sua vista — si entra dalla
+  // card, e prima SI TORNA alla home del pannello: la prova delle statistiche
+  // ha lasciato aperta la vista Numeri, dove le card non ci sono.
+  await pg.locator('[data-testid="elements-back"]').click();
+  await pg.waitForTimeout(400);
   await pg.locator('[data-testid="cat-card-blocks"]').click();
   await pg.locator('[data-testid="blocks-section"]').scrollIntoViewIfNeeded();
   await pg.locator('[data-testid="block-header"]').click();

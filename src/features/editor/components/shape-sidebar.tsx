@@ -79,6 +79,7 @@ import {
   Pentagon,
   Blocks,
   Frame,
+  Hash,
   LayoutGrid,
   QrCode,
   Shapes,
@@ -478,7 +479,8 @@ type ElemView =
   | "frames"
   | "charts"
   | "tables"
-  | "blocks";
+  | "blocks"
+  | "numbers";
 
 const ICON_MOTIONS: {
   value: LoopKind;
@@ -853,6 +855,9 @@ export const ShapeSidebar = ({
     // Stare in coda a ogni vista (144-B) li nascondeva esattamente dove
     // nessuno li cerca: adesso c'e' una card, e la sezione vive solo qui.
     { k: "blocks", label: "shapes.cat.blocks", icon: Blocks, tile: "bg-cyan-100 text-cyan-700" },
+    // Voce 176 (19/8): i numeri con una categoria loro — una statistica
+    // dichiara, un grafico confronta: posti diversi, come i blocchi.
+    { k: "numbers", label: "shapes.cat.numbers", icon: Hash, tile: "bg-lime-100 text-lime-700" },
   ];
 
   const home = !qq && view === null;
@@ -1573,11 +1578,10 @@ export const ShapeSidebar = ({
             sezione, perche' e' il modo in cui si cerca senza sapere dove sia. */}
         {showSection("blocks") && <BlocksSection editor={editor} />}
 
-        {/* ── NUMERI E STATISTICHE (27/7, voce C4) ──
-            Un grafico confronta, una statistica dichiara. Sta qui perche' una
-            statistica E' una forma composta, e perche' una funzione senza un
-            pulsante che la apra non esiste — lezione pagata con la bacchetta
-            magica, consegnata una volta e irraggiungibile. */}
+        {/* ── NUMERI E STATISTICHE (27/7, voce C4; categoria propria il 19/8,
+            voce 176) ── Un grafico confronta, una statistica dichiara. Sta
+            solo nella sua vista, raggiungibile dalla card in home. */}
+        {showSection("numbers") && (
         <section className="border-t px-4 py-4" data-testid="stats-section">
           <h3 className="text-[14.5px] font-semibold text-slate-800">{t("stats.title")}</h3>
           <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("stats.hint")}</p>
@@ -1626,6 +1630,7 @@ export const ShapeSidebar = ({
             ))}
           </div>
         </section>
+        )}
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

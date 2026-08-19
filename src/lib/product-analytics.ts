@@ -185,6 +185,11 @@ export const trackClientError = (errore: {
     name: "client_error",
     entityType: "app",
     source: window.location.pathname.slice(0, 60),
-    properties: { kind: errore.kind },
+    // kind+origine bastano a diagnosticare senza portarsi dietro testo della
+    // pagina: dove e' nato (JS, promessa, risorsa) e da quale indirizzo.
+    properties: {
+      kind: errore.kind,
+      ...(errore.origine ? { origine: errore.origine.slice(0, 120) } : {}),
+    },
   });
 };

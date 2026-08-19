@@ -41,9 +41,30 @@ import { UserButton } from "@/features/auth/components/user-button";
 import { VociMenuDashboard } from "./user-menu-analytics";
 import { NotificationBell } from "@/features/social/notification-bell";
 import { MessagesIcon } from "@/features/social/messages-icon";
+import { SelettoreTema } from "@/components/tema/selettore-tema";
+import { useTema } from "@/components/tema/fornitore-tema";
 import { useI18n } from "@/lib/i18n";
 
 import { useDashboardSearch } from "./dashboard-search";
+
+/** Il tema nella barra Dashboard: tre voci, memoria nel browser e account. */
+const TemaNellaBarra = () => {
+  const { scelta, imposta } = useTema();
+  const { t } = useI18n();
+  return (
+    <SelettoreTema
+      valore={scelta}
+      onCambia={imposta}
+      etichette={{
+        gruppo: t("tema.aspetto"),
+        giorno: t("tema.chiaro"),
+        notte: t("tema.scuro"),
+        sistema: t("tema.automatico"),
+      }}
+      className="hidden sm:flex"
+    />
+  );
+};
 import { enDash } from "@/lib/i18n/en-dash";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -204,6 +225,13 @@ export const DashboardHeader = () => {
           <span className="hidden sm:inline">{t("dash.header.create")}</span>
         </button>
 
+        {/*
+          Voce 132 (19/8): il comando tema esce dalla sola console Admin —
+          fin qui chi non e' Admin non aveva DOVE cambiarlo. Stesso motore
+          (SelettoreTema + useTema), etichette tradotte perche' questa barra
+          e' di tutti, non la console di una persona sola.
+        */}
+        <TemaNellaBarra />
         <MessagesIcon />
         <NotificationBell />
 

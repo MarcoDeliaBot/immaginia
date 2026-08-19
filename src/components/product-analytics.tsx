@@ -38,19 +38,18 @@ export const ProductAnalytics = () => {
     // cattura anche IL MESSAGGIO e l'eventuale risorsa che non si e' caricata:
     // servono all'antirimbalzo per distinguere due errori veri da uno ripetuto.
     const onError = (event: Event) => {
+      // ⚠️ Un CARICAMENTO DI RISORSA fallito non e' un errore JavaScript:
+      // l'evento ha un bersaglio elemento e nessun messaggio. Ha gia' la sua
+      // console, il suo network, e spesso la sua cura per superficie (144-D).
+      // Spedirlo come client_error - misurato sul guscio della community il
+      // 18/8 - inquina la telemetria con un grilletto che non lascia traccia
+      // di eccezione. Si tiene solo cio' che e' nato come JavaScript.
       const bersaglio = event.target as HTMLElement | null;
-      const origine =
-        bersaglio && bersaglio !== event.currentTarget
-          ? String(
-              (bersaglio as unknown as HTMLImageElement).src ??
-                (bersaglio as unknown as HTMLAnchorElement).href ??
-                "",
-            )
-          : "";
+      const eRisorsa = bersaglio !== null && bersaglio !== event.currentTarget;
+      if (eRisorsa) return;
       trackClientError({
         kind: "error",
         messaggio: (event as ErrorEvent).message,
-        origine,
       });
     };
     const onUnhandled = (event: PromiseRejectionEvent) => {

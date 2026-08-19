@@ -20,6 +20,10 @@
 // ──────────────────────────────────────────────────────────────────────────────
 export const enDash = {
   "dash.hello": "Hi",
+  "tema.aspetto": "Appearance",
+  "tema.chiaro": "Light",
+  "tema.scuro": "Dark",
+  "tema.automatico": "Automatic",
   "dash.subtitle": "What will you create today?",
   "dash.newProject": "Create a new design",
   "dash.newProject.desc": "Blank page, free size",
