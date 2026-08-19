@@ -70,9 +70,13 @@ check(
   testo.includes("non un programma aperto"),
   "porta il contrassegno «una direzione, non un programma aperto»",
 );
+// 19/8, Marco: al pubblico si racconta la FILOSOFIA, non il denaro — il
+// denaro e' privato e vive nella roadmap interna. Quindi il controllo non
+// chiede piu' la frase «nessun compenso oggi»: chiede che NESSUNA parola
+// di denaro compaia. E' piu' forte di prima, non piu' debole.
 check(
-  /nessun compenso oggi/i.test(testo),
-  "dice a chiare lettere che oggi non c'e' nessun compenso",
+  !/compenso|compensi|retribuit|ricavi|incassa|percentuale|pagament|denaro|guadagn/i.test(testo),
+  "nemmeno una parola di denaro nella sezione pubblica (compenso, ricavi, percentuale…)",
 );
 
 // ── 3. IL CONTRASTO DEL NODO CHE HA ROTTO IL RAMO ──────────────────────────
