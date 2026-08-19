@@ -26,6 +26,43 @@ export const middleware = auth((request) => {
   // Il percorso è sempre "roadmap" — cambia il prefisso della lingua,
   // che è lo stesso che usa la home page. Il middleware riscrive sulla
   // rotta vera e semina il cookie, così il client serve la lingua giusta.
+  // ── I 26 VECCHI PERCORSI TRADOTTI non muoiono: redirect 308 (19/8) ─────
+  // Erano dichiarati come hreflang in produzione e Google li ha indicizzati.
+  // Cancellarli senza redirect avrebbe fatto 26 × 404 in un colpo.
+const REDIRECT_PERCORSI = {
+  "/percorso": "/it_it/roadmap",
+  "/feuille-de-route": "/fr_fr/roadmap",
+  "/hoja-de-ruta": "/es_es/roadmap",
+  "/roteiro": "/pt_pt/roadmap",
+  "/full-de-ruta": "/ca_es/roadmap",
+  "/fahrplan": "/de_de/roadmap",
+  "/färdplan": "/sv_se/roadmap",
+  "/veikart": "/no_no/roadmap",
+  "/tiekartta": "/fi_fi/roadmap",
+  "/teekaart": "/et_ee/roadmap",
+  "/ceļa-karte": "/lv_lv/roadmap",
+  "/mapa-drogowa": "/pl_pl/roadmap",
+  "/harta-e-rrugës": "/sq_al/roadmap",
+  "/foaia-de-parcurs": "/ro_ro/roadmap",
+  "/пътна-карта": "/bg_bg/roadmap",
+  "/χάρτης-πορείας": "/el_gr/roadmap",
+  "/mappa-tal-triq": "/mt_mt/roadmap",
+  "/ütemterv": "/hu_hu/roadmap",
+  "/карта-шляху": "/uk_ua/roadmap",
+  "/дарожная-карта": "/be_by/roadmap",
+  "/дорожная-карта": "/ru_ru/roadmap",
+  "/bide-mapa": "/eu_es/roadmap",
+  "/خريطة-الطريق": "/ar_sa/roadmap",
+  "/ロードマップ": "/ja_jp/roadmap",
+  "/로드맵": "/ko_kr/roadmap",
+  "/路线图": "/zh_cn/roadmap",
+};
+
+  const redirect: string | undefined = (REDIRECT_PERCORSI as Record<string, string>)[percorso];
+  if (redirect) {
+    return NextResponse.redirect(new URL(redirect, request.nextUrl), 308);
+  }
+
   const parti = percorso.split("/").filter(Boolean);
   if (parti.length === 2 && parti[1] === "roadmap" && isLandingLocale(parti[0])) {
     const locale = parti[0];

@@ -127,15 +127,7 @@ try {
       'link[rel="alternate"][hreflang]',
       (nodi) => nodi.map((n) => n.getAttribute("hreflang")),
     );
-    check(alternati.length >= 30, `gli hreflang sono dichiarati (${alternati.length}, attesi >= 30)`);
-  } finally {
-    await paginaCanonica.close();
-  });
-    const alternati = await paginaCanonica.$$eval(
-      'link[rel="alternate"][hreflang]',
-      (nodi) => nodi.map((n) => n.getAttribute("hreflang")),
-    );
-    check(alternati.length >= 36, `gli hreflang sono dichiarati (${alternati.length}, attese >= 36)`);
+    check(alternati.length >= 74, `gli hreflang sono dichiarati (${alternati.length}, attesi >= 74)`);
   } finally {
     await paginaCanonica.close();
   }
