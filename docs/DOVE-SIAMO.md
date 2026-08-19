@@ -48,15 +48,15 @@
 | **13** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X03** | **Autorizzare e collaudare le vendite Pro, senza aprire Ultra** | Dopo X02 Marco autorizza un collaudo controllato. Oggi /prezzi dichiara correttamente «non si può comprare nulla» e mostra «Entra nella beta»: la migrazione non doveva cambiare quella pagina. Per il collaudo io abilito… |
 | **14** | 🟡 **PARZIALE** | 🤖 Io | **139** | **Dati visuali completi e modificabili — *chiesta da Marco il 14/8; prima tranche verificata localmente*** | Aprire un grafico già inserito e modificarne dati, assi, legenda, etichette, palette/Brand Kit e riepilogo accessibile; poi provare riapertura, undo ed export. I 9 tipi e l'import testo/CSV/TSV/JSON sono già verdi localmente. |
 | **15** | 🟡 **PARZIALE** | 🤖 Io | **140** | **Icone e adesivi animati con provenienza — *chiesta da Marco il 14/8; prima tranche verificata localmente*** | Ampliare i preset già verdi con adesivi animati a provenienza verificata, preferiti, velocità, riduci movimento, fallback statico e una matrice chiara degli export. Le 12.294 icone MIT sono già animabili come SVG senza duplicare il catalogo. |
-| **16** | 🔴 **NON INIZIATA** | 🤖 Io | **141** | **Template Studio e presentazioni ricche, senza pagine bianche — *chiesta da Marco il 14/8; Presenton usato come benchmark funzionale*** | Costruire il Template Studio e portare il catalogo per tappe ad almeno 60 layout e 200 template modificabili, con categorie, densità, limiti di contenuto, Brand Kit e prove sui casi estremi. |
-| **17** | 🟡 **PARZIALE** | 🤝 Io + Marco | **33** | **🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n — *trovata il 4/8 · decisa da Marco lo stesso giorno · avanzata l'8/8*** | Attivare davvero la Template Factory sul nostro n8n, programmarla e misurare che pubblichi nuovi modelli con continuità; la promessa «ogni giorno» si chiude solo con corse reali. |
+| **16** | 🔴 **NON INIZIATA** | 🤖 Io | **141** | **Template Studio — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».* e presentazioni ricche, senza pagine bianche — *chiesta da Marco il 14/8; Presenton usato come benchmark funzionale*** | Costruire il Template Studio e portare il catalogo per tappe ad almeno 60 layout e 200 template modificabili, con categorie, densità, limiti di contenuto, Brand Kit e prove sui casi estremi. |
+| **17** | 🟡 **PARZIALE** | 🤝 Io + Marco | **33** | **🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n — *DECISO da Marco il 4/8: «quando attiveremo n8n saranno decine al giorno». Tutto lavoro nostro: Template Factory, programmazione, misura.* — *trovata il 4/8 · decisa da Marco lo stesso giorno · avanzata l'8/8*** | Attivare davvero la Template Factory sul nostro n8n, programmarla e misurare che pubblichi nuovi modelli con continuità; la promessa «ogni giorno» si chiude solo con corse reali. |
 | **18** | 🟡 **PARZIALE** | 🤝 Marco + io | **X05** | **Ripulire GitHub usando lo stato vivo, non i numeri del 4 agosto** | Io preparo il verdetto finale; Marco decide i gesti pubblici. Stato misurato il 12/8: 6 rami di lavoro oltre main/staging, PR bozze #18 e #7, issue aperte #4, #5, #6, #9; la #3 è già chiusa. |
 | **19** | 🟡 **PARZIALE** | 🌍 Io + esterno | **53** | **Dossier sul marchio «Immaginia» — *chiesta da Marco il 5/8*** | Completare ricerca di anteriorità, classi e rischi del marchio; preparare costi e raccomandazione. Deposito e parere finale restano a Marco e a un professionista. |
-| **20** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **54** | **Dominio breve alternativo — *chiesta da Marco il 5/8* · ⚠️ misurato: la richiesta letterale è impossibile** | Marco sceglie se vuole davvero il dominio .ai dopo disponibilità e costo; io configuro il collegamento soltanto dopo acquisto. |
+| **20** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **54** | **Dominio breve alternativo — *CHIUSA: Marco tiene il nome «Immaginia» (19/8).*** | Marco sceglie se vuole davvero il dominio .ai dopo disponibilità e costo; io configuro il collegamento soltanto dopo acquisto. |
 | **21** | 🟡 **PARZIALE** | 🤖 Io | **78** | **Collocamento sul mercato: come ci facciamo conoscere — *chiesta da Marco il 6/8, misurata il 7/8*** | Chiudere il posizionamento scegliendo pubblico prioritario, problema ricorrente, messaggio, canali e prova di domanda; poi misurare una campagna piccola prima di spendere davvero. |
 | **22** | 🟡 **PARZIALE** | 🤖 Io | **32** | **🟡 Spezzare src/lib/i18n/en.ts — *aperta il 3/8, avanzata molto il 7/8, non chiusa*** | Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo… |
 | **23** | 🟡 **PARZIALE** | 🤖 Io | **82** | **🟡 La dashboard pesa il doppio dell'editor — *trovata il 7/8 inseguendo una pista falsa, primo colpo dato la sera stessa*** | Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana,… |
-| **24** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **79** | **Il cestino si svuota da solo dopo 60 giorni 🔶 — *chiesta da Marco il 7/8 · codice completo il 7/8. Mai visto cancellare una riga vera.*** | Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera. |
+| **24** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **79** | **Il cestino si svuota da solo dopo 60 giorni 🔶 — *ramo Neon AUTORIZZATO da Marco il 17/8: «Ramo Neon per i test: via, si crea». Restano il bucket isolato e la prova a fuoco.* — *chiesta da Marco il 7/8 · codice completo il 7/8. Mai visto cancellare una riga vera.*** | Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera. |
 | **25** | 🔴 **NON INIZIATA** | 🤖 Io | **39** | **Upscale V2 — *entrata in coda il 4/8*** | Il confine è il peso: gira nel browser solo se il modello sta in pochi decine di MB, come BiRefNet. |
 | **26** | 🟡 **PARZIALE** | 🤖 Io | **67** | **Le dieci schermate autenticate si verificano da telefono — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: dieci schermate montate col contenuto vero e guardate a 320, 375 e 414 px. |
 | **27** | 🟡 **PARZIALE** | 🤖 Io | **68** | **Il gemello si verifica senza aprire il browser — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: la prova d'isolamento del database gira da sola, senza che Marco apra niente. |
@@ -69,7 +69,7 @@
 | **34** | 🔴 **NON INIZIATA** | 🤖 Io | **60** | **Vettoriale AI, e da immagine a vettoriale — *aperta il 6/8 dal confronto con Kittl*** | (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine. |
 | **35** | 🟡 **PARZIALE** | 🤖 Io | **61** | **Un ingresso solo per l'AI, dentro l'editor — *aperta il 6/8 dal confronto con Kittl*** | Abbiamo otto rotte AI (remove-bg, generate-image, write-text, translate, magic-design, deck-outline, diagramma, magic-eraser): piu' di quanto la gente creda, ma otto pulsanti che l'utente deve trovare e comporre. |
 | **36** | 🟡 **PARZIALE** | 🤖 Io | **9** | **SDK plugin interno (permessi e sandbox) e workflow n8n esportabili** | Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte. |
-| **37** | 🟡 **PARZIALE** | 🤖 Io | **15** | **Hero: modelli professionali** | Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio |
+| **37** | 🟡 **PARZIALE** | 🤖 Io | **15** | **Hero — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».*: modelli professionali** | Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio |
 | **38** | 🟡 **PARZIALE** | 🤖 Io | **4** | **Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*** | Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo |
 | **39** | 🔴 **NON INIZIATA** | 🤖 Io | **12** | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo non si cuociono nell'immagine. Se escono rasterizzati la funzione è da buttare, non da correggere |
 | **40** | 🟡 **PARZIALE** | 🤖 Io | **57** | **«Scollega» un provider, col divieto di togliere l'ultimo — *aperta il 5/8 dal lavoro sul collegamento*** | Il motivo del rinvio, che resta valido: scollegare può chiudere fuori di casa. |
@@ -90,10 +90,10 @@
 | **55** | 🟡 **PARZIALE** | 🤖 Io | **42** | **Sesto split — *entrata in coda il 4/8*** | Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa… |
 | **56** | 🟡 **PARZIALE** | 🤖 Io | **40** | **Le lingue che la home promette e l'applicazione non parla — *entrata in coda il 4/8, riscritta il 7/8 perche' non nominava le lingue chieste da Marco*** | Il confine: aprire l'applicazione con la lingua del browser impostata su arabo e non vedere una parola d'inglese. |
 | **57** | ⛔ **BLOCCATA** | 🌍 Marco + Apple/Google | **X07** | **Aprire gli account sviluppatore per pubblicare le app** | Marco decide la spesa e crea gli account con la propria identità; io preparo build, schede, icone e controlli. Capacitor è già la base tecnica, ma senza account nessuno store accetta la pubblicazione. |
-| **58** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **26** | **Prezzi per mercato — *Marco: «in America 9,99 invece di 7,99»*** | Il difetto del singolo STRIPE_PRICE_ID va chiuso PRIMA. |
+| **58** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **26** | **Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*** | Il difetto del singolo STRIPE_PRICE_ID va chiuso PRIMA. |
 | **59** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **22** | **Anima una foto: da immagine ferma a video — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)*** | Scegliere il modello e aprire la spesa: qui ogni clic costa soldi veri |
 | **60** | 🔴 **NON INIZIATA** | 🤖 Io | **72** | **La fustella 3D si progetta e si stampa — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: un PDF che una tipografia accetta, con linee di taglio e di piega distinte. |
-| **61** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **73** | **Le pagine modello prendono il prefisso di lingua — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Non serve per forza il prefisso — serve una decisione scritta, e se la risposta e' no, il perche'. |
+| **61** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **73** | **Le pagine modello prendono il prefisso di lingua — *DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia». La decisione sblocca la scelta; la risposta tecnica va proposta con il perché e fermata lì.* — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Non serve per forza il prefisso — serve una decisione scritta, e se la risposta e' no, il perche'. |
 | **62** | 🟡 **PARZIALE** | 🤝 Io + Marco | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola — *dettata da Marco l'8/8, mai registrata*** | Eseguire un acquisto controllato e verificare che il prezzo del primo anno non torni dopo interruzione o riattivazione; il codice è pronto, manca la prova Stripe viva. |
 | **63** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X06** | **Rivedere consumo e carta Neon il 30 agosto** | Il 30/8 confrontare consumo con la base dell'8/8 (37,89 CU-ore, 0,07 GB spazio, 0,05 GB trasferimento). Se rientra nel gratuito, Marco può togliere la carta; altrimenti non cambia nulla e io analizzo la voce che sfora. |
 | **64** | 🟡 **PARZIALE** | 🤝 Io + Marco | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera — *dettata l'8/8, mai registrata*** | Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva. |
@@ -102,7 +102,7 @@
 | **67** | 🟡 **PARZIALE** | 🤖 Io | **90** | **L'editor delle pagine statiche funziona solo per la home — *chiesta il 24/7 e data per fatta il 25/7*** | Consegnata come «✅ Fatto», ma per un terzo. Misurato: src/lib/page-content.ts dichiara EDITABLE_PAGES = { home, modelli, gallery }, e cercando chi legge il contenuto pubblicato si trova una sola chiamata,… |
 | **68** | 🟡 **PARZIALE** | 🤖 Io | **91** | **La timeline dello Studio Video a più tracce — *chiesta il 28/7, mai risalita in roadmap*** | Tracce separate per video, audio e testo, con trascinamento; e le clip devono sopravvivere alla chiusura della pagina (oggi si salvano i testi, non i filmati). |
 | **69** | ⛔ **BLOCCATA** | 🌍 Utenti reali + io | **X09** | **Calibrare MUSA V2 solo dopo dati reali sufficienti** | Non alzare o abbassare soglie a intuito. Raccolgo le misure quando la beta ha volume sufficiente e propongo la taratura; fino ad allora la configurazione verificata resta ferma. |
-| **70** | 🟡 **PARZIALE** | 🤝 Io + Marco | **92** | **Chi c'è durante la beta resta gratis dopo — *detta il 28/7, mai registrata*** | Serve una data di taglio o un piano «beta storico». |
+| **70** | 🟡 **PARZIALE** | 🤝 Io + Marco | **92** | **Chi c'è in beta resta gratis — *data DECISA da Marco il 17/8: «si chiude il giorno del primo annuncio». Piano beta storico consegnato il 16/8.* — *detta il 28/7, mai registrata*** | Serve una data di taglio o un piano «beta storico». |
 | **71** | 🟡 **PARZIALE** | 🤝 Io + Marco | **93** | **I modelli AI commerciali dentro il Pro — *chiesta il 30/7, mai registrata*** | Serve il tetto di uso equo per utente, il conteggio, e il ripiego sul modello gratuito quando il tetto è raggiunto — altrimenti un solo utente può costare più di quanto paga. |
 | **72** | 🟡 **PARZIALE** | 🌍 Io + esterno | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia — *chiesta il 27/7, mai registrata*** | Marco: «*dobbiamo creare un agente che ogni giorno crei post per Immaginia… dobbiamo pubblicare dei post regolarmente sui social*». ⚠️ Da non confondere con la voce 78 (come ci facciamo conoscere), che è la strategia:… |
 | **73** | 🟡 **PARZIALE** | 🤖 Io | **95** | **Lo stato di elaborazione su TUTTE le operazioni lente — *criterio dettato da Marco il 5/8*** | Il confine originale resta più stretto di ciò che è stato consegnato: Marco aveva chiesto tre stati visibili — in corso, completata, errore — anche per i filtri complessi. |
@@ -145,11 +145,11 @@
 | **110** | 🔴 **NON INIZIATA** | 🤖 Io | **151** | **Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*** | Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. |
 | **111** | 🔴 **NON INIZIATA** | 🤖 Io | **152** | **Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*** | Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. |
 | **112** | 🔴 **NON INIZIATA** | 🤖 Io | **153** | **AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*** | Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. |
-| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **154** | **Tabelle professionali — *recuperata e riconciliata il 16/8*** | Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **155** | **Strumenti creativi strutturali — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
+| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **154** | **Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **155** | **Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
 | **115** | 🔴 **NON INIZIATA** | 🤖 Io | **156** | **Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*** | Cosa manca: rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni. |
 | **116** | 🟡 **PARZIALE** | 🤖 Io | **159** | **Inserire un video in un progetto grafico — *chiesta da Marco il 16/8, superficie decisa il 17/8: la tela dell'editor grafico*** | Prova a fuoco: smoke-video-editor-159.mjs, 11/11 — filmato VERO CC0 committato in e2e/materiali/, carica → oggetto sulla tela → dipinge il foglio → ferma dal pannello → il secondo avanza e resta → il documento salvato… |
-| **117** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *chiesta da Marco il 16/8, e lui l'ha scritta col punto interrogativo*** | Cosa serve chiedere a Marco, prima di scrivere una riga di codice: dove — dentro lo Studio Video o anche nell'editor grafico? |
+| **117** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*** | Con «anche nell'editor» la voce resta autonoma. |
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **162** | **I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*** | Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%. |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
@@ -329,7 +329,7 @@
 
 ---
 
-### 16 · 141 · Template Studio e presentazioni ricche, senza pagine bianche — *chiesta da Marco il 14/8; Presenton usato come benchmark funzionale*
+### 16 · 141 · Template Studio — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».* e presentazioni ricche, senza pagine bianche — *chiesta da Marco il 14/8; Presenton usato come benchmark funzionale*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -339,7 +339,7 @@
 
 ---
 
-### 17 · 33 · 🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n — *trovata il 4/8 · decisa da Marco lo stesso giorno · avanzata l'8/8*
+### 17 · 33 · 🟡 «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n — *DECISO da Marco il 4/8: «quando attiveremo n8n saranno decine al giorno». Tutto lavoro nostro: Template Factory, programmazione, misura.* — *trovata il 4/8 · decisa da Marco lo stesso giorno · avanzata l'8/8*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -371,13 +371,13 @@
 
 ---
 
-### 20 · 54 · Dominio breve alternativo — *chiesta da Marco il 5/8* · ⚠️ misurato: la richiesta letterale è impossibile
+### 20 · 54 · Dominio breve alternativo — *CHIUSA: Marco tiene il nome «Immaginia» (19/8).*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
 **Prossimo passo:** Marco sceglie se vuole davvero il dominio .ai dopo disponibilità e costo; io configuro il collegamento soltanto dopo acquisto.
 
-**Confine completo:** ⛔ Il dominio di primo livello chiesto da Marco NON ESISTE. Misurato e non dedotto: una richiesta NS per quel TLD ai server radice (via 8.8.8.8) torna NXDOMAIN, mentre la stessa richiesta per ai. restituisce i server di nic.ai. Non è un codice di paese ISO 3166-1 assegnato e non è delegato nella radice, quindi non esiste nessun registro a cui chiederlo: non c'è niente da verificare né da comprare. Chiederlo a un rivenditore darebbe «non disponibile», che è la risposta giusta per il motivo sbagliato. Che cosa resta da decidere, e questo è tuo: se prendere l'unica cosa vicina che esiste davvero, cioè lo stesso nome sotto .ai (Anguilla), il TLD che il settore usa come gioco di parole. ⚠️ Due cose prima di spendere: il .ai costa molto più di un .com (decine di euro l'anno, registrazione minima biennale) e non ha valore SEO — servirebbe come redirect verso www.immaginia.com e come difesa del nome, non come casa del prodotto. ⚠️ L'assenza di DNS non è la prova che un dominio sia libero: uno registrato e mai configurato si presenta identico. La verifica vera è un whois sul registro. Fuori dalla pagina pubblica, e il nome non si scrive in nessun file: sta nella richiesta di Marco del 5/8.
+**Confine completo:** Stato: ✅ CHIUSA. Nessun'altra voce dipendeva dal nome.
 
 ---
 
@@ -411,7 +411,7 @@
 
 ---
 
-### 24 · 79 · Il cestino si svuota da solo dopo 60 giorni 🔶 — *chiesta da Marco il 7/8 · codice completo il 7/8. Mai visto cancellare una riga vera.*
+### 24 · 79 · Il cestino si svuota da solo dopo 60 giorni 🔶 — *ramo Neon AUTORIZZATO da Marco il 17/8: «Ramo Neon per i test: via, si crea». Restano il bucket isolato e la prova a fuoco.* — *chiesta da Marco il 7/8 · codice completo il 7/8. Mai visto cancellare una riga vera.*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -545,7 +545,7 @@
 
 ---
 
-### 37 · 15 · Hero: modelli professionali
+### 37 · 15 · Hero — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».*: modelli professionali
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -759,7 +759,7 @@
 
 ---
 
-### 58 · 26 · Prezzi per mercato — *Marco: «in America 9,99 invece di 7,99»*
+### 58 · 26 · Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -789,7 +789,7 @@
 
 ---
 
-### 61 · 73 · Le pagine modello prendono il prefisso di lingua — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
+### 61 · 73 · Le pagine modello prendono il prefisso di lingua — *DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia». La decisione sblocca la scelta; la risposta tecnica va proposta con il perché e fermata lì.* — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -883,7 +883,7 @@
 
 ---
 
-### 70 · 92 · Chi c'è durante la beta resta gratis dopo — *detta il 28/7, mai registrata*
+### 70 · 92 · Chi c'è in beta resta gratis — *data DECISA da Marco il 17/8: «si chiude il giorno del primo annuncio». Piano beta storico consegnato il 16/8.* — *detta il 28/7, mai registrata*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -1331,7 +1331,7 @@
 
 ---
 
-### 113 · 154 · Tabelle professionali — *recuperata e riconciliata il 16/8*
+### 113 · 154 · Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1341,7 +1341,7 @@
 
 ---
 
-### 114 · 155 · Strumenti creativi strutturali — *recuperata e riconciliata il 16/8*
+### 114 · 155 · Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1371,13 +1371,13 @@
 
 ---
 
-### 117 · 160 · Importare un audio — *chiesta da Marco il 16/8, e lui l'ha scritta col punto interrogativo*
+### 117 · 160 · Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Cosa serve chiedere a Marco, prima di scrivere una riga di codice: dove — dentro lo Studio Video o anche nell'editor grafico?
+**Prossimo passo:** Con «anche nell'editor» la voce resta autonoma.
 
-**Confine completo:** Parole di Marco, punto interrogativo compreso: «Aggiungere la possibilità di importare audio?». ⚠️ Registrata come richiesta DA CONFERMARE sul perimetro, non come deciso: il punto interrogativo è suo e non si toglie leggendolo. Stato: 🟡 PARZIALE. Misurato il 16/8. Nello Studio Video un audio si importa già, ma soltanto come musica di sottofondo: addMusic in src/app/video/page.tsx:1046-1052, campo accept="audio/*" a src/app/video/page.tsx:2088-2092, e accanto il generatore di musica AI che consegna un file allo stesso comando (page.tsx:2103). Nell'editor grafico non c'è nessun ingresso audio. I limiti di quello che c'è, misurati: (a) un file solo — Array.from(files)[0] (page.tsx:1047) — e ogni nuovo caricamento sostituisce il precedente; (b) nessun taglio, nessuno spostamento nel tempo, nessuna dissolvenza: l'unico comando è il volume (page.tsx:1064-1067); (c) ⚠️ la traccia audio della timeline è un conteggio, non una corsia: vale 1 quando c'è musica e 0 quando non c'è (src/features/video/timeline-model.ts:170, TrackKind a :154) — quindi l'audio non si vede e non si trascina; (d) non sopravvive alla chiusura della pagina: il salvataggio scrive solo i testi e lo dichiara nel commento a src/app/video/page.tsx:902-908, mentre il supporto per la musica esiste già nel modulo di archiviazione ma non è cablato (src/features/video/project-storage.ts:100). Cosa serve chiedere a Marco, prima di scrivere una riga di codice: dove — dentro lo Studio Video o anche nell'editor grafico? che cosa deve poter fare l'audio importato — solo suonare sotto, o essere tagliato e spostato come una clip? quante tracce? Senza queste tre risposte il perimetro non c'è, ed è probabilmente il motivo per cui lui ha messo il punto interrogativo. Duplicato? In parte sì, e va collegata invece che rifatta: la 91 chiede tracce separate per video, audio e testo con il trascinamento, e che le clip sopravvivano alla chiusura della pagina — cioè copre già (b), (c) e (d). Se la risposta di Marco è «dentro lo Studio Video», questa voce si chiude dentro la 91 e non resta autonoma; se è «anche nell'editor», resta. Criteri per dirla chiusa: perimetro deciso e scritto qui; l'audio importato fa quello che il perimetro dice; sopravvive alla riapertura; una prova in browser che verifica l'effetto sul file esportato. Non verificato: la mescolata della musica in esportazione (page.tsx:1523-1534) è letta nel codice, non vista girare — nessuna prova automatica esegue ffmpeg.wasm.
+**Confine completo:** L'audio entra nell'editor grafico. Con «anche nell'editor» la voce resta autonoma. Superficie nuova: nessun ingresso audio nell'editor grafico oggi.
 
 ---
 
