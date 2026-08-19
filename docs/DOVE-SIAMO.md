@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-08-14
+> Aggiornato: 2026-08-16
 
 ## Legenda fissa
 
@@ -875,7 +875,7 @@
 
 **Prossimo passo:** Il confine originale resta più stretto di ciò che è stato consegnato: Marco aveva chiesto tre stati visibili — in corso, completata, errore — anche per i filtri complessi.
 
-**Confine completo:** Il meccanismo comune e la mutua esclusione sono pubblicati: generazione AI, rimozione sfondo, miglioramento e adattamento mostrano l'attesa, l'errore e poi il risultato. Il confine originale resta più stretto di ciò che è stato consegnato: Marco aveva chiesto tre stati visibili — in corso, completata, errore — anche per i filtri complessi. I filtri attuali sono sincroni: la banda «in corso» non può essere disegnata prima che il lavoro finisca e non compare una conferma esplicita «completata». La voce si chiude quando questo residuo è osservabile senza bloccare l'interfaccia, oppure se Marco approva esplicitamente che il risultato stesso valga come completamento.
+**Confine completo:** Il meccanismo comune e la mutua esclusione sono pubblicati: generazione AI, rimozione sfondo, miglioramento e adattamento mostrano l'attesa, l'errore e poi il risultato. Il confine originale resta più stretto di ciò che è stato consegnato: Marco aveva chiesto tre stati visibili — in corso, completata, errore — anche per i filtri complessi. I filtri attuali sono sincroni: la banda «in corso» non può essere disegnata prima che il lavoro finisca e non compare una conferma esplicita «completata». La voce si chiude quando questo residuo è osservabile senza bloccare l'interfaccia, oppure se Marco approva esplicitamente che il risultato stesso valga come completamento. Linea d'integrazione 2/2: implementazione locale (#95+#111) completa e verificata — i filtri complessi calcolano fuori dal thread, in un Web Worker, con i tre stati visibili (in corso, completata, errore) e la reattività provata (peggiore stallo 101 ms sotto il tetto di 150 ms; prove browser reali su desktop, mobile ed errore+riprova). La versione pubblica resta parziale fino alla pubblicazione ufficiale.
 
 ---
 
