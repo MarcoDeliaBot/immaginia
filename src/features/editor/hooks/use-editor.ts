@@ -1410,9 +1410,17 @@ const buildEditor = ({
           indirizzoInterno(value),
           (image) => {
             const foglio = getWorkspace();
-            if (!image?.width || !foglio?.width || !foglio?.height) return resolve(null);
-            image.scaleToWidth(foglio.width);
-            image.scaleToHeight(foglio.height);
+            if (!image?.width || !image?.height || !foglio?.width || !foglio?.height) {
+              return resolve(null);
+            }
+            // ⚠️ CONTENUTO NEL FOGLIO, non riempito (correttivo 19/8): la scala
+            // è la minima fra le due misure. Le due righe di prima — scaleToWidth
+            // e subito dopo scaleToHeight — si annullavano a vicenda e vinceva
+            // l'altezza: un 16:9 su un foglio quadrato usciva largo quasi il
+            // doppio, tagliato ai lati. Chi vuole una foto che riempia il foglio
+            // ha lo strumento adatto: le cornici mascheranti (editor-frames.ts,
+            // fillFrameWithImage).
+            image.scale(Math.min(foglio.width / image.width, foglio.height / image.height));
             addToCanvas(image);
             resolve(image);
           },
@@ -1442,8 +1450,13 @@ const buildEditor = ({
               }
             ).Video;
             const video = new ClasseVideo(elemento, { crossOrigin: "anonymous" });
-            video.scaleToWidth(foglio.width);
-            video.scaleToHeight(foglio.height);
+            if (!video.width || !video.height) return resolve(null);
+            // La STESSA regola della gemella addImage (voce 179): contenuto nel
+            // foglio, scala minima fra le due misure. Le due chiamate di prima
+            // si annullavano a vicenda e il video usciva tagliato ai lati — la
+            // scelta «contenuto» vale per l'inserimento; riempire è un gesto
+            // separato, quello delle cornici mascheranti.
+            video.scale(Math.min(foglio.width / video.width, foglio.height / video.height));
             addToCanvas(video);
             void elemento.play().catch(() => {});
             // Il livello creato, non un : il contratto degli inserimenti

@@ -1188,6 +1188,44 @@ for (const [nome, frase] of PROMESSE_GIA_CONSEGNATE) {
     `la coda pubblica non ripropone ${nome} (consegnato: la frase deve stare in delivered)`,
   );
 }
+// ── IL GUARDIANO DELLE CAPACITÀ NOMINATE (19/8) ────────────────────────────
+// Misurato sul vivo il 19/8: nella pagina pubblica «musica» compariva una
+// volta sola (dentro la frase dello Studio Video), «audio», «suoni» e
+// «sottotitoli» zero — mentre il motore musicale AI è gratuito e online
+// dal 9/8 e i sottotitoli dal parlato girano nel browser dal 25/7. Chi aveva
+// scritto i tre elenchi pubblici aveva dimenticato l'audio: un elenco scritto
+// a mano invecchia esattamente come un numero scritto a mano. Il guardiano
+// obbliga gli elenchi a tenere il passo, nelle due direzioni: una capacità
+// consegnata o in coda che la pagina non nomina diventa rossa, e una riga del
+// guardiano la cui voce non esiste più in ROADMAP.md diventa rossa anche lei
+// — così non può sopravvivere in silenzio a ciò che raccontava.
+// ⚠️ Il guardiano vede solo ciò che qualcuno ha pensato di dirgli: una
+// capacità consegnata DOMANI e non aggiunta qui resta invisibile. Il rimedio
+// è la regola scritta in ROADMAP (una consegna aggiorna la pagina pubblica
+// nello stesso commit), non un elenco più lungo.
+const CAPACITA_DA_NOMINARE = [
+  {
+    chiave: "musica generata",
+    voce: "L10",
+    perche: "il motore musicale AI, gratuito, è online dal 9/8",
+  },
+  {
+    chiave: "sottotitoli automatici",
+    voce: "2026.07.25-15",
+    perche: "i sottotitoli dal parlato, riconosciuti nel browser, dal 25/7",
+  },
+  {
+    chiave: "audio dentro i progetti",
+    voce: "160",
+    perche: "l'audio nei progetti grafici è in coda, decisione del 17/8",
+  },
+];
+for (const { chiave, voce, perche } of CAPACITA_DA_NOMINARE) {
+  check(
+    publicSurface.toLowerCase().includes(chiave.toLowerCase()) && roadmap.includes(voce),
+    `la pagina pubblica nomina «${chiave}» e la voce ${voce} esiste ancora in ROADMAP.md (${perche})`,
+  );
+}
 // Il documento per gli assistenti esterni: sotto «Cosa manca DAVVERO» elencava
 // cinque cose su sei gia' fatte. E' il danno peggiore in proporzione, perche'
 // quel file esiste APPOSTA perche' un assistente non riproponga il fatto.
@@ -1206,13 +1244,20 @@ check(
     /riverificato il \d{1,2}\/\d{1,2} contro il repository/.test(chatgpt),
   "«Cosa manca DAVVERO» non elenca piu' lavori consegnati",
 );
-// La data stampata accanto alla versione era ferma di due giorni: la versione e'
-// una costante controllata, la data era testo libero che nessuno guardava. Ora
-// deve coincidere con quella dichiarata in cima a ROADMAP.md.
+// La data stampata accanto alla versione era ferma di due giorni, e il 19/8
+// (voce 137) ha smesso di essere scritta a mano: la pagina la legge dalla
+// ricevuta della build che la serve — per costruzione, il giorno del deploy.
+// Il controllo cambia verso: non chiede piu' che una costante coincida con
+// ROADMAP.md — chiede che la costante NON torni, che la ricevuta sia
+// collegata e che il ripiego dichiari «non ancora online», cosi' un commit
+// solo locale non puo' piu' spacciarsi per pubblicato.
 const DATA_ROADMAP = roadmap.match(/> Aggiornata: \*\*([^*]+)\*\*/)?.[1]?.trim();
 check(
-  Boolean(DATA_ROADMAP) && publicPage.includes(`const UPDATED_AT = "${DATA_ROADMAP}"`),
-  `la roadmap pubblica dichiara la stessa data di ROADMAP.md (${DATA_ROADMAP})`,
+  Boolean(DATA_ROADMAP) &&
+    !publicPage.includes("const UPDATED_AT") &&
+    publicPage.includes("onlineReceipt") &&
+    publicPage.includes("In preparazione — non ancora online"),
+  `la data della roadmap pubblica nasce dalla ricevuta del deploy, non da una costante scritta a mano (ROADMAP.md dichiara: ${DATA_ROADMAP})`,
 );
 
 // ═══════════════════════════════════════════════════════════════════════════

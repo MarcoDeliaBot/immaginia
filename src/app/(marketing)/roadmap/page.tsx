@@ -6,13 +6,18 @@ import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
+import { onlineReceipt } from "@/lib/server/deploy-receipt";
 
 const ROADMAP_VERSION = "2026.08.03-103";
-// ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
-// Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
-// una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
-// pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "19 agosto 2026";
+// ⚠️ La DATA non si scrive più a mano qui (voce 137, 19/8): arriva dalla
+// ricevuta della build che sta servendo la pagina — stesso giorno del deploy,
+// per costruzione. Fino al 19/8 era una costante che nessun controllo riusciva
+// a tenere ferma con la verità: la pagina dichiarava «18 agosto» il giorno
+// dopo il deploy senza che nessuno se ne accorgesse. Fuori da Vercel la
+// ricevuta non esiste, e la pagina lo dice («in preparazione») invece di
+// mostrare una data che invecchia. La VERSIONE numerata resta una costante:
+// è l'ultima release numerata della serie (ferma al 3/8 per decisione), non
+// una misura di quanto il documento è aggiornato — per quello c'è la data.
 
 // ── LA ROADMAP ALIMENTATA DAI TICKET (Marco 23/7, votabile dal 2/8) ────────
 // L'elenco NON si legge piu' qui: sta in `richieste-votabili.tsx`, dal client.
@@ -708,6 +713,8 @@ const publicDelivered = [
   "Formati per social, stampa, presentazioni, documenti, hero web e campagne coordinate",
   "Esportazione in PNG, JPG, WebP, PDF, SVG, PPTX e JSON di progetto",
   "Generazione assistita di immagini e progetti, con strumenti di ritocco e controllo qualità",
+  "Musica generata con l'AI, gratis: descrivi la canzone che vuoi e diventa una traccia del tuo video, uguale a un file caricato — si taglia, si abbassa, si mescola nell'export",
+  "Sottotitoli automatici dal parlato, riconosciuti dentro il tuo browser: l'audio del tuo video non viene inviato a nessun fornitore. Con rumore forte, accenti marcati o più voci che parlano insieme il riconoscimento può sbagliare: rileggili sempre prima di pubblicare",
   "Brand Kit, tavolozze, font, modelli, cartelle, preferiti e raccolta personale",
   "Grafici, tabelle, codici QR e a barre, diagrammi e creazione in serie da dati",
   "Studio Video locale con timeline, testi, musica, filtri, velocità e transizioni",
@@ -767,6 +774,10 @@ const publicNext = [
     text: "Presenza, cursori e modifiche simultanee sullo stesso progetto, dopo il consolidamento della collaborazione asincrona.",
   },
   {
+    title: "L'audio dentro i progetti",
+    text: "Oggi l'audio vive nello Studio Video, come sottofondo del filmato. Vogliamo portarlo anche nei progetti grafici: importare un suono, tagliarlo e sentirlo dove lo metti, con la stessa semplicità del resto. La forma esatta la stiamo ancora decidendo, e la diciamo qui quando è decisa.",
+  },
+  {
     title: "Contatti professionali protetti",
     text: "Permettere a chi crea di dichiarare disponibilità e ricevere contatti pertinenti senza esporre dati personali.",
   },
@@ -801,6 +812,9 @@ export const metadata: Metadata = {
 export default async function PublicRoadmapPage() {
   const fullRevision = process.env.VERCEL_GIT_COMMIT_SHA;
   const revision = fullRevision?.slice(0, 7) ?? "sviluppo";
+  // La ricevuta del deploy (voce 137): che cosa è DAVVERO online, letto dalla
+  // build stessa. Un commit solo locale non si presenta mai come online.
+  const ricevuta = onlineReceipt();
 
   return (
     <main
@@ -851,7 +865,9 @@ export default async function PublicRoadmapPage() {
               Roadmap {ROADMAP_VERSION}
             </span>
             <span className="rounded-full border border-rm-bordo-2 bg-rm-superficie-2 px-3.5 py-1.5 text-rm-fg-3">
-              Aggiornata {UPDATED_AT}
+              {ricevuta
+                ? `Online ${ricevuta.commitBreve} · aggiornata il ${ricevuta.aggiornataTesto}`
+                : "In preparazione — non ancora online"}
             </span>
           </div>
 

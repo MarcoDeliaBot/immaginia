@@ -24,6 +24,51 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 19 agosto 2026 (tardo pomeriggio) — ZCode: musica e sottotitoli tornano sulla roadmap pubblica, la data nasce dalla ricevuta, l'inserimento sta nel foglio
+
+*(stesso ramo `zcode/simboli-genera-lista`: tre ricadute della sessione
+precedente, tutte e tre misurate prima di essere corrette.)*
+
+**Musica, audio e sottotitoli (ricaduta 1).** Misurato sul vivo: nella pagina
+pubblica «musica» compariva una volta sola — dentro la frase dello Studio
+Video — e «audio», «suoni» e «sottotitoli» zero, mentre il motore musicale
+AI è gratuito e online dal 9/8 e i sottotitoli dal parlato girano nel browser
+dal 25/7. La pagina ora li dice: due righe nuove in ciò che è già consegnato
+(la canzone generata diventa una traccia come le altre; i sottotitili non
+mandano l'audio a nessun fornitore) e una in ciò che verrà (l'audio dentro i
+progetti, in coda con la decisione del 17/8). Il limite dei sottotitoli è
+dichiarato con parole normali: rumore forte, accenti marcati o voci
+sovvrapposte possono far sbagliare il riconoscimento, rileggi sempre prima di
+pubblicare. Nessun numero interno: niente costi, modelli né fornitori.
+
+**Il guardiano.** I tre elenchi pubblici sono scritti a mano e invecchiano
+come ogni elenco scritto a mano: un controllo nuovo nel cancello di coerenza
+pretende che le capacità consegnate o in coda più importanti siano nominate
+— oggi musica generata, sottotitoli automatici, audio nei progetti — e che la
+voce interna che le possiede esista ancora. Il guardiano è entrato nello
+stesso commit della correzione: fosse entrato prima, sarebbe stato rosso e
+avrebbe bloccato la pubblicazione. Correzione e guardiano insieme: 930/930.
+
+**La data della pagina pubblica (ricaduta 2, voce 137).** La costante scritta
+a mano «UPDATED_AT = 18 agosto 2026» non esiste più: la pagina legge la
+stessa ricevuta del deploy che già alimenta il pannello Admin e il footer
+(«Online <commit> · aggiornata il <data e ora>»), e fuori produzione dice
+«in preparazione — non ancora online». Un commit solo locale non può più
+spacciarsi per online, e la data non può più restare ferma a ieri: nasce
+dalla build, per costruzione. Il controllo che pretendeva la coincidenza
+della costante con ROADMAP.md ora pretende il contrario: che la costante non
+torni.
+
+**L'inserimento che usciva dal foglio (ricaduta 3).** In `addImage` e
+`addVideo` c'erano due righe di fila — `scaleToWidth` e subito dopo
+`scaleToHeight` — e la seconda annullava la prima: vinceva l'altezza, e un
+16:9 su un foglio quadrato usciva largo quasi il doppio, tagliato ai lati.
+Ora la scala è la minima fra le due misure: ciò che inserisci si vede per
+intero. «Contenuto nel foglio» è la scelta di prodotto per l'INSERIMENTO;
+riempire è un gesto separato, quello delle cornici mascheranti
+(`fillFrameWithImage`), che di questa correzione non è toccato. Le due
+funzioni gemelle sono state cambiate insieme, come chiede la voce 179.
+
 ## 19 agosto 2026 (pomeriggio) — ZCode: l'estrattore dei simboli vede anche ciò che non conosce
 
 *(ramo `zcode/simboli-genera-lista`, worktree `simboli-genera-lista`. Correttivo
