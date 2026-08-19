@@ -88,6 +88,51 @@ try {
     sitemap?.status() === 200 && (await sitemap.text()).includes("/roadmap"),
     "la sitemap include /roadmap",
   );
+
+  // ── VOCE 183 (19/8): il percorso parla la lingua di chi legge ──────────
+  // /feuille-de-route, /hoja-de-ruta e /карта-шляху devono SERVIRE la
+  // pagina (riscrittura del middleware) e seminare il cookie della lingua,
+  // cosi' chi li apre vede la pagina gia' nella sua lingua.
+  for (const [percorso, lingua] of [
+    ["/feuille-de-route", "fr"],
+    ["/hoja-de-ruta", "es"],
+    [encodeURI("/карта-шляху"), "uk"],
+    ["/percorso", "it"],
+  ]) {
+    const pagina = await browser.newPage();
+    try {
+      const risposta = await pagina.goto(BASE_URL + percorso, {
+        waitUntil: "domcontentloaded",
+        timeout: 30_000,
+      });
+      const corpo = await pagina.textContent("main").catch(() => "");
+      check(
+        risposta?.status() === 200 && corpo !== "",
+        `il percorso localizzato ${percorso} serve la pagina (${risposta?.status()})`,
+      );
+      const cookie = await pagina.context().cookies();
+      const seminato = cookie.find((c) => c.name === "immaginia.lang");
+      check(
+        seminato?.value === lingua,
+        `il percorso ${percorso} semina la lingua (${seminato?.value ?? "nessuna"}, attesa ${lingua})`,
+      );
+    } finally {
+      await pagina.close();
+    }
+  }
+
+  // gli hreflang dichiarati ci sono tutti, uno per lingua
+  const paginaCanonica = await browser.newPage();
+  try {
+    await paginaCanonica.goto(BASE_URL + "/roadmap", { waitUntil: "domcontentloaded" });
+    const alternati = await paginaCanonica.$$eval(
+      'link[rel="alternate"][hreflang]',
+      (nodi) => nodi.map((n) => n.getAttribute("hreflang")),
+    );
+    check(alternati.length >= 36, `gli hreflang sono dichiarati (${alternati.length}, attese >= 36)`);
+  } finally {
+    await paginaCanonica.close();
+  }
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);
 }

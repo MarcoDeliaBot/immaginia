@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import authConfig from "@/auth.config";
 import { PATHNAME_HEADER } from "@/lib/request-locale";
+import { ROADMAP_LOCALIZZATI } from "@/lib/percorsi-locali";
 
 // Il middleware usa soltanto la configurazione edge-safe. Il setup completo
 // (adapter DB, bcrypt, Credentials) resta in auth.ts nel runtime Node.
@@ -17,8 +18,30 @@ const { auth } = NextAuth(authConfig);
 // eseguiva né esegue redirect: avvolgerlo aggiunge l'header senza toccare il
 // comportamento di autenticazione.
 export const middleware = auth((request) => {
+  // I PERCORSI PARLANO LA LINGUA DI CHI LEGGE (19/8, richiesta di Marco):
+  // /feuille-de-route, /percorso, /карта-шляху… riscrivono sulla rotta vera
+  // e seminano il cookie della lingua, cosi' la pagina si serve gia' nella
+  // lingua del percorso. Il percorso originale resta negli header.
+  let percorso = request.nextUrl.pathname;
+  try {
+    percorso = decodeURIComponent(percorso);
+  } catch {
+    /* percent-codifica rotta: si prosegue col percorso com'e' */
+  }
+  const linguaPercorso = ROADMAP_LOCALIZZATI[percorso];
   const headers = new Headers(request.headers);
   headers.set(PATHNAME_HEADER, request.nextUrl.pathname);
+  if (linguaPercorso && percorso !== "/roadmap") {
+    const risposta = NextResponse.rewrite(new URL("/roadmap", request.nextUrl), {
+      request: { headers },
+    });
+    risposta.cookies.set("immaginia.lang", linguaPercorso, {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+    return risposta;
+  }
   return NextResponse.next({ request: { headers } });
 });
 

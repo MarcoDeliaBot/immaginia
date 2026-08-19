@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **137** | **45** | **75** | **1** | **16** | **101** | **36** |
+| **139** | **47** | **75** | **1** | **16** | **103** | **36** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -170,9 +170,11 @@
 | **135** | 🔴 **NON INIZIATA** | 🤖 Io | **180** | **Il trascinamento nella cella fallisce in silenzio — *difetto preesistente trovato il 18/8*** | Diagnostica originale (resta valida come memoria): qr-sidebar.tsx:346 e editor.tsx:1247,1263 ignorano il risultato di addImage: se l'immagine non entra (irraggiungibile, formato sbagliato, foglio assente), l'utente non… |
 | **136** | 🔴 **NON INIZIATA** | 🤖 Io | **181** | **ProductAnalytics spedisce client_error senza tetto né antirimbalzo — *difetto di produzione trovato il 18/8*** | La mappa dei rimbalzi non ha pulizia perché non le serve: il tetto arriva prima di ogni sua crescita. |
 | **137** | 🔴 **NON INIZIATA** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
+| **138** | 🔴 **NON INIZIATA** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | La tabella src/lib/percorsi-locali.ts dichiara la parola «roadmap» nelle 36 lingue, grafia nativa (chi legge cirillico vede cirillico); il middleware riscrive i percorsi localizzati sulla rotta vera e semina il cookie… |
+| **139** | 🔴 **NON INIZIATA** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 137 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 139 attività</strong></summary>
 
 ### 1 · 105 · Demo senza salvataggio, condivisione o esportazione — *chiesta da Marco l'11/8, difetto verificato; implementata e verificata in locale il 14/8*
 
@@ -1563,6 +1565,26 @@
 **Prossimo passo:** Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione…
 
 **Confine completo:** Stato: 🟡 PARZIALE, consegnata il 18/8 sul main locale (nessun push). Tipi: 🔧 miglioramento tecnico + 🎨 miglioramento UX. Il difetto pagato: l'agente cancellava il log di ogni corsa con un trap e del 18/8 sopravvivevano dodici righe schiacciate e tagliate a 1000 caratteri; per sapere quale fosse la terza suite rossa abbiamo rilanciato trenta minuti di staging già fatti. E «le prove sono fallite» e «la macchina non era in condizione di provare» mostravano la stessa frase. Consegnato: ogni corsa — pannello, orario automatico o riga di comando — lascia in ~/.local/state/immaginia/runs/ il log intero, nome con data e commit, RIPULITO dalle credenziali prima di considerarsi conservato (le forme img_pat_/img_oat_ a 43 caratteri sono le stesse già difese da scripts/immaginia-mcp.mjs; più token GitHub, Bearer lunghi, connessioni postgres:// e simili, cookie, e i valori esatti che l'agente consegna al generatore), rotazione alle ultime 20 corse e comunque niente oltre 30 giorni. Accanto al log una scheda JSON: passi [1/3][2/3][3/3] con tempi, esito e durata di ogni suite, prove fallite con file-controllo-messaggio esatti, stato della macchina all'inizio e alla fine (memoria disponibile, swap, porte 3000 e 3100, processi node), chi ha avviato la corsa e in quale modalità. La classificazione «prove-rosse» contro «macchina» nasce solo da prove scritte nel report (uscita per segnale, «Segmentation fault», porte occupate prima di iniziare, memoria sotto soglia); senza prove è «ignoto», che è un'informazione, non un fallimento. Il pannello /admin mostra la barra di avanzamento VERA — passo corrente, «suite 14 di 21» dallo staging, tempo dalla partenza, stima come mediana delle ultime cinque corse riuscite — e quando il Linux non ha ancora parlato lo dice, senza barre che si muovono da sole; sotto l'esito, l'elenco delle prove fallite col messaggio vero, «Apri il log completo» (il Linux lo carica al ciclo dopo, entro ~5 minuti) e lo storico delle ultime 20 corse. Lo storico vive in una tabella publish_run dedicata, non in app_setting che viene letta sempre per intero. Il registro non è mai il motivo per cui non si pubblica: cartella non creabile o non scrivibile → la corsa prosegue identica e lo dice a voce (provato sul banco). Prove: scripts/test-publish-run-report.mjs 5/5; test:local-publish 13/13 con log conservato e redatto in punta a punta, rotazione a 20, corsa che riesce senza cartella, uscita 139 classificata «macchina», prove rosse con file e messaggio esatti; unitarie 4822/4822; banco a secco dell'agente con server di controllo finto: report, esito con runId e log richiesto arrivano tutti. Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione vera. Sulla pagina pubblica non compare: è uno strumento interno.
+
+---
+
+### 138 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** La tabella src/lib/percorsi-locali.ts dichiara la parola «roadmap» nelle 36 lingue, grafia nativa (chi legge cirillico vede cirillico); il middleware riscrive i percorsi localizzati sulla rotta vera e semina il cookie…
+
+**Confine completo:** Stato: 🟡 PARZIALE, tranche 1 consegnata e pubblicata il 19/8. Tipi: 🎨 miglioramento UX + 🔧 miglioramento tecnico. La tabella src/lib/percorsi-locali.ts dichiara la parola «roadmap» nelle 36 lingue, grafia nativa (chi legge cirillico vede cirillico); il middleware riscrive i percorsi localizzati sulla rotta vera e semina il cookie immaginia.lang, così la pagina si serve già nella lingua del percorso; i metadati dichiarano gli hreflang per ogni lingua. Dove la parola usata davvero è il prestito «roadmap» (olandese, danese…) il percorso resta quello: una traduzione forzata sarebbe un percorso che nessuno cerca. Le parole sono emendabili da una madrelingua in un colpo solo, nella tabella. Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. Criteri: ogni lingua raggiunge ogni pagina col suo percorso; hreflang sempre coerenti; nessun redirect che perda la lingua.
+
+---
+
+### 139 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si…
+
+**Confine completo:** Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si apre quando l'MRR ≥ 2.000 €/mese per tre mesi consecutivi, al 5% dell'MRR; sale al 10% a MRR ≥ 10.000 €. Ripartito col registro degli utilizzi (creato→personalizzato→esportato), tetto del 25% del fondo per creator per trimestre — niente winner-take-all — pagamento posticipato, soglia minima 25 € (sotto, accumula). B · Brief editoriali a slot: quattro al mese all'inizio, compenso fisso dichiarato PRIMA (80–250 € a complessità), budget max 3% MRR, scelta per reputazione più revisione, rifiuti motivati. C · Fasce di prezzo dei modelli Creator: prezzo libero dentro fasce (0–19 €) quando esisterà il marketplace; trattenuta del 30% solo sulle vendite a utenti Free; per Pro/Ultra il modello è incluso e il creator è pagato a fisso-per-utilizzo dal fondo A. D · Buoni piattaforma (ponte, da subito): mesi Pro e quota AI come micro-premi per traguardi verificati — costano a margine, non cassa, e permettono di partire prima della soglia MRR. E · Anticipi una tantum: ai contributor più solidi dopo due trimestri di registro, ~150 € riconoscibili sul fondo A futuro. Decisioni di Marco: soglie e percentuali; forma contrattuale (collaborazione occasionale vs partita IVA — nota del legale); paese fiscale di partenza.
 
 ---
 

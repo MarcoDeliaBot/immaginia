@@ -142,6 +142,23 @@ const detectInitial = (): Lang => {
   } catch {
     /* storage inaccessibile */
   }
+  // IL PERCORSO PARLA (voce 183, 19/8): il middleware semina questo cookie
+  // quando si arriva da un percorso localizzato (/percorso, /feuille-de-route…).
+  // La scelta esplicita di chi legge (localStorage) vince sempre; ma il
+  // percorso batte il sistema operativo: chi apre /percorso ha dichiarato la
+  // sua lingua con l'indirizzo, e ignorarla mostrerebbe la pagina sbagliata
+  // proprio a chi l'ha chiesta nella forma giusta.
+  try {
+    const seminata = document.cookie
+      .split("; ")
+      .find((c) => c.startsWith(`${STORAGE_KEY}=`))
+      ?.slice(STORAGE_KEY.length + 1);
+    if (seminata && (SUPPORTED as string[]).includes(seminata)) {
+      return seminata as Lang;
+    }
+  } catch {
+    /* cookie bloccati: si prosegue col browser */
+  }
   // autodetect: prima corrispondenza tra le lingue del browser e le nostre
   const prefs =
     typeof navigator !== "undefined"

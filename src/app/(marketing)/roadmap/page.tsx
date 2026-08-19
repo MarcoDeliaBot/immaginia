@@ -1,5 +1,7 @@
 import { RichiesteVotabili } from "./richieste-votabili";
 import type { Metadata } from "next";
+
+import { PAROLA_ROADMAP, percorsoRoadmap } from "@/lib/percorsi-locali";
 import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
@@ -778,7 +780,12 @@ export const metadata: Metadata = {
   title: "Roadmap pubblica · Immaginia",
   description:
     "Che cosa è già disponibile in Immaginia, che cosa stiamo consolidando e che cosa costruiremo: stato, priorità e prossime funzioni.",
-  alternates: { canonical: "/roadmap" },
+  alternates: {
+    canonical: "/roadmap",
+    languages: Object.fromEntries(
+      Object.keys(PAROLA_ROADMAP).map((lang) => [lang, percorsoRoadmap(lang)]),
+    ),
+  },
   openGraph: {
     title: "Roadmap pubblica · Immaginia",
     description:

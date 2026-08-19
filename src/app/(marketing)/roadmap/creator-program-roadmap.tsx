@@ -9,7 +9,10 @@
 // in mano una promessa, non un'ipotesi. E quel programma non era mai passato da
 // una decisione di Marco: né ROADMAP.md, né CONTINUA.md, né la coda canonica.
 //
-// ── LA DECISIONE VERA, PRESA DA MARCO IL 3/8 ──
+// ── LA DECISIONE VERA, PRESA DA MARCO IL 3/8; IL 19/8 AGGIUNTA: ──
+// al pubblico si racconta la FILOSOFIA — che cosa ci sarà e quando — e il
+// denaro resta privato (roadmap interna, dove Marco ha chiesto proposte
+// serie). Qui sotto resta il motivo per cui non si promette nulla.
 // **Prima la strada gratuita** — galleria, profili pubblici, «usa come
 // modello», reputazione e Quest, che esistono già e servono esattamente a far
 // crescere i modelli. La parte retribuita si riprende **quando ci saranno
@@ -24,23 +27,23 @@
 const phases = [
   {
     phase: "Adesso",
-    title: "La strada già aperta",
-    text: "Pubblichi i tuoi progetti nella galleria, chiunque può usarli come modello, e chi lo fa arriva al tuo profilo. La reputazione si costruisce su fatti verificabili, non su un punteggio deciso da noi. Non c'è nessuna candidatura da fare: è attivo e gratuito.",
+    title: "La vetrina che hai già",
+    text: "Pubblichi i tuoi progetti nella galleria, chiunque può usarli come modello, e chi lo fa arriva al tuo profilo. La reputazione si costruisce su fatti verificabili, non su un punteggio deciso da noi. Non c&apos;è nessuna candidatura da fare: è già attivo.",
   },
   {
-    phase: "Passo 1",
-    title: "Le regole, prima del denaro",
-    text: "Separare i progetti della community dai modelli ufficiali, e scrivere come funzionano candidature, revisioni, versioni, diritti e ricorsi. È lavoro di regole: non costa nulla a chi crea e va fatto comunque.",
+    phase: "Prossimo passo",
+    title: "Le regole, scritte prima",
+    text: "Separare i progetti della community dai modelli ufficiali, e pubblicare come funzionano candidature, revisioni, versioni, diritti e ricorsi. Un programma che si rispetta nasce dalle regole, non dalla fretta.",
   },
   {
-    phase: "Passo 2",
+    phase: "Poi",
     title: "Il registro degli utilizzi",
-    text: "Contare che cosa viene davvero usato — creato, personalizzato, esportato — e non quante volte una miniatura è passata in una lista. Senza questo registro qualunque compenso futuro sarebbe basato su numeri che non significano niente.",
+    text: "Sapere che cosa viene davvero usato — creato, personalizzato, esportato — e non quante volte una miniatura è passata in una lista. Chi crea ha diritto a numeri che significano qualcosa.",
   },
   {
-    phase: "Quando ci saranno ricavi",
-    title: "La parte retribuita",
-    text: "Immaginia oggi è interamente gratuita e non incassa nulla. Finché è così non apriamo brief e non promettiamo compensi: sarebbe una promessa che il conto non regge. Se e quando l'abbonamento genererà un incasso ricorrente, una parte tornerà a chi crea — e le condizioni saranno scritte prima, non dopo.",
+    phase: "Quando il programma parte",
+    title: "Il percorso Creator",
+    text: "Brief, incarichi e strumenti per chi crea professionalmente, con condizioni dichiarate prima di iniziare e mai cambiate a metà strada. Parte quando il programma di abbonamento sarà avviato e stabile: costruito su fondamenta vere, non su promesse.",
   },
   {
     phase: "Più avanti",
@@ -50,12 +53,11 @@ const phases = [
 ] as const;
 
 const safeguards = [
-  "Non c'è nessun compenso oggi, e questa pagina non ne promette nessuno.",
-  "Se e quando ci saranno brief, avranno slot limitati e compenso dichiarato prima del lavoro.",
-  "Nessun compenso legato a like, impression o aperture accidentali.",
-  "Il creator mantiene il copyright; l’esclusiva lunga non è la regola.",
-  "I contenuti non addestrano modelli AI senza consenso separato e remunerato.",
+  "Il creator mantiene il copyright; l&apos;esclusiva lunga non è la regola.",
+  "I contenuti non addestrano modelli AI senza un consenso separato e esplicito.",
   "Ogni rifiuto è motivato e può essere sottoposto a ricorso.",
+  "Le condizioni del programma saranno pubblicate prima di iniziare, mai dopo.",
+  "La visibilità nasce dagli utilizzi veri, non dai voti o dalle aperture accidentali.",
 ] as const;
 
 export function CreatorProgramRoadmap() {
@@ -79,15 +81,14 @@ export function CreatorProgramRoadmap() {
             id="creators-roadmap-title"
             className="mt-3 text-3xl font-black tracking-tight sm:text-5xl"
           >
-            Immaginia Creators: prima la reputazione, il denaro solo quando ci
-            sarà.
+            Immaginia Creators: prima la reputazione, poi il percorso.
           </h2>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-rm-fg-3">
-            Non apriremo un deposito incontrollato di modelli, e non apriremo
-            candidature retribuite finché Immaginia non incassa: promettere un
-            compenso che il conto non regge è il modo più rapido di bruciare la
-            fiducia di chi crea. Quello che c’è già — pubblicare, essere trovati,
-            costruire una reputazione verificabile — è gratuito e attivo adesso.
+            Non apriremo un deposito incontrollato di modelli: il programma
+            cresce nell&apos;ordine che vedi qui sotto, ogni passo quando quello
+            precedente è solido. Quello che c&apos;è già — pubblicare, essere
+            trovati, costruire una reputazione verificabile — è attivo adesso,
+            senza candidature da fare.
           </p>
         </div>
 
@@ -147,10 +148,11 @@ export function CreatorProgramRoadmap() {
             violazioni ed è già il colore usato dalle schede qui sopra: non è
             una scelta estetica nuova, è quella che il componente aveva già. */}
         <p className="mt-6 text-[14px] leading-6 text-rm-muted">
-          Nessuna percentuale, nessun compenso e nessun paese sono stati decisi,
-          e finché non lo saranno non troverai un numero scritto qui. Questa
-          sezione registra la direzione e le condizioni che dovrà rispettare, non
-          un programma a cui candidarsi.
+          Questa sezione racconta la direzione e le condizioni che il programma
+          dovrà rispettare: le condizioni concrete saranno pubblicate prima
+          dell&apos;apertura, in ogni lingua, e mai cambiate a metà strada. Non è
+          ancora un programma a cui candidarsi — quando lo sarà, lo sarà per
+          tutti allo stesso modo.
         </p>
       </div>
     </section>
