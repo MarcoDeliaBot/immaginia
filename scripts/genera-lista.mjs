@@ -59,6 +59,48 @@ const pulisci = (t) =>
     .replace(/`/g, "")
     .trim();
 
+// ───────────────────────────────────────────────────────────────────────────────────────
+// IL TIPO DI LAVORO NON SI INDOVINA DAL TITOLO (16/8)
+//
+// Dal 16/8 ogni voce ATTIVA dichiara il suo tipo con un marcatore esplicito
+// «**Tipo: <emoji> <etichetta>[ + …].**» dentro ROADMAP.md. Il vocabolario e'
+// CHIUSO: solo questi quattro simboli valgono. Qui si LEGGE il marcatore, non
+// si tiene una mappa ID->tipo in codice: se la roadmap non lo dichiara, o lo
+// dichiara con un simbolo fuori vocabolario, `analizzaTipo` lo segnala e il
+// controllo di coerenza diventa rosso.
+const TIPI_VALIDI = new Map([
+  ["✨", "Nuova implementazione"],
+  ["🐛", "Correzione di bug"],
+  ["🎨", "Miglioramento grafico/UX"],
+  ["🔧", "Miglioramento tecnico"],
+]);
+const analizzaTipo = (cella) => {
+  const m = (cella || "").match(/Tipo:\s*([^.]*)\./u);
+  if (!m) return { presente: false, tipi: [], validi: false, sconosciute: [] };
+  const parti = m[1].split("+").map((p) => p.trim()).filter(Boolean);
+  const tipi = [];
+  const sconosciute = [];
+  for (const p of parti) {
+    const e = [...TIPI_VALIDI.keys()].find((k) => p.startsWith(k));
+    if (e) tipi.push(e);
+    else sconosciute.push(p);
+  }
+  const uniq = [...new Set(tipi)];
+  return {
+    presente: true,
+    tipi: uniq,
+    validi: parti.length > 0 && sconosciute.length === 0 && uniq.length > 0,
+    sconosciute,
+  };
+};
+// Il marcatore e' metadato, non testo da mostrare: si toglie dalla cella prima
+// di comporre il titolo leggibile (serve agli X-item, che lo portano in coda
+// alla colonna «Cosa»).
+const rimuoviTipo = (t) => (t || "").replace(/\s*\*\*Tipo:[^*]*\*\*\s*/gu, " ").trim();
+const formattaTipiEmoji = (tipi) => (tipi || []).join(" ");
+const formattaTipiEsteso = (tipi) =>
+  (tipi || []).map((e) => `${e} ${TIPI_VALIDI.get(e)}`).join(" + ");
+
 // ─────────────────────────────────────────────────────────────────────────────
 // LO STATO NON SI INDOVINA DAL COLORE DELLA RIGA (12/8)
 //
@@ -90,10 +132,20 @@ const PARZIALI = new Set([
   // non iniziate avrebbe fatto dire alla stessa riga due cose opposte.
   // ⚠️ E il testo non nomina piu' l'assenza di commit: e' una frase che si
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
-  "105",
+  "105", "145", "146",
+  // 16/8: riclassificate PARZIALI riconciliando lo stato Git durabile (rami e
+  // commit locali, o prima tranche gia' su main), non un processo in corso.
+  // 15,107,114,131,137,147 avevano gia' una parte verificabile; 92 non e'
+  // bloccata (commit sorgente e worktree d'integrazione esistono, solo non
+  // pubblicati); 138 non e' «in lavorazione» (nessuno ci scrive adesso); 143 e'
+  // il rilevamento browser Playwright/Chromium, parziale e autonomo.
+  "15", "107", "114", "131", "137", "147", "92", "138", "143",
 ]);
-const IN_LAVORAZIONE = new Set(["138"]);
-const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79", "92"]);
+// 16/8: ZERO voci «in lavorazione». «In lavorazione» vuol dire che qualcuno ci
+// sta scrivendo ADESSO; una sessione di validazione concorrente non e' uno
+// stato durabile di prodotto. La 138 e' tornata fra le parziali.
+const IN_LAVORAZIONE = new Set([]);
+const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
 // accenderlo, spendere, firmare o approvarlo su un servizio di terzi.
@@ -222,7 +274,9 @@ export const costruisciLista = (roadmap, oggi) => {
   const POSIZIONI = [...ordine.matchAll(/^\| \*\*(\d+)\*\* \|([^|]*)\|([^|]*)\|/gm)].map((m) => {
     const voce = m[2].match(/\*\*(\d+[a-z]?)\*\*/)?.[1] ?? "?";
     const titolo = pulisci(m[2].replace(/^\s*[^*]*\*\*\d+[a-z]?\*\*\s*—\s*/, "").replace(/\*\([^)]*\)\*/g, ""));
-    return { pos: Number(m[1]), voce, titolo, perche: pulisci(m[3]) };
+    // Il tipo si legge dalla terza cella GREZZA dell'indice (prima di pulisci),
+    // perche' il tipo e' metadato e non deve dipendere dalla resa del testo.
+    return { pos: Number(m[1]), voce, titolo, perche: pulisci(m[3]), tipoInfo: analizzaTipo(m[3]) };
   });
 
   // Se una voce chiude, non può restare per mesi in un insieme di stato o di
@@ -274,7 +328,10 @@ export const costruisciLista = (roadmap, oggi) => {
       id: celle[1],
       stato,
       chi: pulisci(celle[3] ?? "🌍 Esterno"),
-      titolo: pulisci(celle[4] ?? ""),
+      // Gli X-item portano «**Tipo: … .**» in coda alla cella «Cosa»: si estrae
+      // il tipo dal grezzo e lo si toglie dal titolo mostrato.
+      titolo: pulisci(rimuoviTipo(celle[4] ?? "")),
+      tipoInfo: analizzaTipo(celle[4] ?? ""),
       prossimo: pulisci(celle[5] ?? ""),
       dove: pulisci(celle.slice(6).join(" | ")),
     });
@@ -312,6 +369,7 @@ export const costruisciLista = (roadmap, oggi) => {
       ordine: p.pos,
       id: p.voce,
       ...profilo,
+      tipoInfo: p.tipoInfo,
       titolo: dettaglio.titolo,
       prossimo:
         PROSSIMI_ESPLICITI.get(p.voce.replace(/[a-z]$/i, "")) ??
@@ -327,6 +385,7 @@ export const costruisciLista = (roadmap, oggi) => {
       id: e.id,
       stato: e.stato,
       chi: e.chi,
+      tipoInfo: e.tipoInfo,
       titolo: e.titolo,
       prossimo: riduci(e.prossimo),
       dettaglio: e.prossimo,
@@ -387,6 +446,14 @@ export const costruisciLista = (roadmap, oggi) => {
 | 🤖 **Io** | Posso portarla avanti autonomamente |
 | 🤝 **Io + Marco** | Posso fare il lavoro, ma una decisione o un accesso finale è di Marco |
 | 🌍 **Esterno** | Serve anche un legale, una piattaforma o un altro soggetto |
+| ✨ **Nuova implementazione** | Capacità o percorso che oggi non esiste |
+| 🐛 **Correzione di bug** | Comportamento esistente che perde dati, inganna o contraddice il requisito |
+| 🎨 **Miglioramento grafico/UX** | Funzione presente, da rendere più chiara, bella, accessibile o piacevole |
+| 🔧 **Miglioramento tecnico** | Affidabilità, prestazioni, test, architettura o sicurezza, senza nuova promessa |
+
+Ogni voce attiva dichiara anche il **tipo di lavoro** (uno o più fra i quattro
+qui sopra), letto dai marcatori espliciti di \`ROADMAP.md\`. Lo stato dice *a che
+punto siamo*; il tipo dice *che natura ha il lavoro*.
 
 ## Il quadro in 20 secondi
 
@@ -396,13 +463,14 @@ export const costruisciLista = (roadmap, oggi) => {
 
 ## Lista operativa completa, in ordine di priorità
 
-| # | Stato | Chi | ID | Cosa | Prossimo passo |
-|---:|---|---|---:|---|---|
+| # | Stato | Tipo | Chi | ID | Cosa | Prossimo passo |
+|---:|---|---|---|---:|---|---|
 `;
 
   for (const [indice, voce] of ATTIVE.entries()) {
     const stato = STATI[voce.stato];
-    out += `| **${indice + 1}** | ${stato.icona} **${stato.etichetta}** | ${voce.chi} | **${voce.id}** | **${voce.titolo}** | ${voce.prossimo || "Vedi il confine completo sotto"} |\n`;
+    const tipiCol = formattaTipiEmoji(voce.tipoInfo?.tipi ?? []);
+    out += `| **${indice + 1}** | ${stato.icona} **${stato.etichetta}** | ${tipiCol || "—"} | ${voce.chi} | **${voce.id}** | **${voce.titolo}** | ${voce.prossimo || "Vedi il confine completo sotto"} |\n`;
   }
 
   out += `
@@ -415,6 +483,8 @@ export const costruisciLista = (roadmap, oggi) => {
     out += `### ${indice + 1} · ${voce.id} · ${voce.titolo}
 
 **${stato.icona} ${stato.etichetta}** · **${voce.chi}**
+
+**Tipo:** ${formattaTipiEsteso(voce.tipoInfo?.tipi ?? []) || "—"}
 
 **Prossimo passo:** ${voce.prossimo || "Definito nel confine completo."}
 
@@ -462,6 +532,14 @@ recente alla più antica. Il dettaglio e le prove restano in \`ROADMAP.md\`.
     bloccate: conteggi.bloccata,
     completate: COMPLETATE.length,
     storico: STORICO_UNICO.length,
+    // Per il controllo di coerenza: ogni voce attiva col suo tipo dichiarato.
+    attive: ATTIVE.map((v) => ({
+      id: v.id,
+      tipi: v.tipoInfo?.tipi ?? [],
+      presente: v.tipoInfo?.presente ?? false,
+      validi: v.tipoInfo?.validi ?? false,
+      sconosciute: v.tipoInfo?.sconosciute ?? [],
+    })),
   };
 };
 
