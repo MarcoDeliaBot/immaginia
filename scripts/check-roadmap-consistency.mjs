@@ -926,11 +926,14 @@ check(
     !read("e2e/test-accessibility.mjs").includes('"/support"'),
   "l'audit fallisce sui rimandi, e /support non e' piu' spacciata per pagina da ospite",
 );
-// Il contrasto del messaggio d'errore: 41% non e' un numero a caso, e il
-// motivo per cui non e' 44% deve restare accanto al valore.
+// Il contrasto del messaggio d'errore: dal 19/8 (X13, approvato da Marco)
+// il colore sta nel TOKEN globale al 40% — misurato sulla superficie vera:
+// 4,32 -> 5,16. Il perche' del margine deve restare accanto al valore.
 check(
-  read("src/features/auth/components/auth-error.tsx").includes("337_74%_41%") &&
-    read("src/features/auth/components/auth-error.tsx").includes("PERCHÉ 41% E NON 44%") &&
+  read("src/features/auth/components/auth-error.tsx").includes("text-destructive") &&
+    !read("src/features/auth/components/auth-error.tsx").includes("337_74%_41%") &&
+    read("src/app/globals.css").includes("--destructive: 337 74% 40%") &&
+    read("src/features/auth/components/auth-error.tsx").includes("PERCHÉ 41% (E POI IL TOKEN AL 40%)") &&
     read("src/features/auth/components/auth-error.tsx").includes('role="alert"'),
   "il rosso del messaggio d'errore resta sopra soglia, col perche' scritto",
 );

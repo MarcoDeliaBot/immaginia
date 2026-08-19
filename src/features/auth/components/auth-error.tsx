@@ -17,12 +17,13 @@ import { cn } from "@/lib/utils";
 // riquadro volevano dire cinque occasioni di sbagliarlo di nuovo: adesso ce n'è
 // una, e il colore giusto sta scritto in un posto solo.
 //
-// ── PERCHÉ 41% E NON 44% ──
+// ── PERCHÉ 41% (E POI IL TOKEN AL 40%) ──
 // Il calcolo dà 44% di luminosità come primo valore che raggiunge 4,50 — cioè
 // **esattamente** la soglia. Un margine di zero significa che il prossimo
 // ritocco al colore del marchio la riporta sotto senza che nessuno se ne
-// accorga. A 41% il contrasto è 5,02: resta lo stesso rosso del prodotto, con
-// spazio davanti.
+// accorga. Il 19/8 (X13) Marco ha approvato il TOKEN globale al 40%: da quel
+// giorno questo riquadro usa `text-destructive` e il colore giusto sta di
+// nuovo in un posto solo, con tutte le altre superfici tinta allineate.
 //
 // ── COME È SALTATO FUORI ──
 // La suite di accessibilità diceva di controllare `/support`. Ma `/support` sta
@@ -49,7 +50,7 @@ export const AuthError = ({ children, className, testId }: AuthErrorProps) => (
     role="alert"
     data-testid={testId ?? "auth-error"}
     className={cn(
-      "flex items-center gap-x-2 rounded-md bg-destructive/15 p-3 text-sm text-[hsl(337_74%_41%)]",
+      "flex items-center gap-x-2 rounded-md bg-destructive/15 p-3 text-sm text-destructive",
       className,
     )}
   >

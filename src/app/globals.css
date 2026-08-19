@@ -31,7 +31,11 @@ body {
     --accent: 260 53% 97%;
     --accent-foreground: 262 83% 58%;
 
-    --destructive: 337 74% 45%;        /* rosso-magenta coerente */
+    /* X13, approvato da Marco il 19/8: 45% -> 40%. Misurato come TESTO sui
+       fondi tinta (destructive/10-15): ~4,3 -> ~5,0+; come FONDO pulsante
+       col bianco sopra sale pure lui. Cinque punti di luminosita', lo stesso
+       rosso: un avviso che non si legge e' un difetto di sicurezza. */
+    --destructive: 337 74% 40%;         /* rosso-magenta coerente, leggibile */
     --destructive-foreground: 0 0% 100%;
 
     --border: 265 33% 93%;             /* hairline calda #ECE7F3 */
