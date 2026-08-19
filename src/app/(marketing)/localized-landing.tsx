@@ -165,6 +165,23 @@ export async function LocalizedLandingPage({
   html = applicaEditorialeCompleto(html, locale as Parameters<typeof applicaEditorialeCompleto>[1]);
   html = applySectionOverrides(html, published);
   html = injectPageBlocks(html, published);
+  // ── IL LINK ALLA ROADMAP SEGUE LA LINGUA DELLA HOME (19/8, visto da Marco) ──
+  // Il template porta `href="/roadmap"`, e fino al 19/8 andava bene: quella
+  // pagina era in italiano, quindi dalla home italiana il clic arrivava nel
+  // posto giusto — e sbagliava per tutte le altre lingue senza che si vedesse.
+  // Dal 19/8 `/roadmap` e' la versione INGLESE (voce 186), e lo stesso link ha
+  // cominciato a portare un italiano su una pagina inglese. ⚠️ Il difetto e'
+  // nato SENZA CHE NESSUNO TOCCASSE QUESTA RIGA: e' cambiata la pagina in fondo
+  // al link. Per questo una prova deve seguire il PERCORSO che fa una persona,
+  // non guardare le pagine una per una.
+  //
+  // ⚠️ E STA QUI, IN FONDO, NON DENTRO `localizeLandingHtml`. Primo tentativo:
+  // era la', e funzionava soltanto per l'italiano — perche' subito dopo
+  // `applicaEditorialeCompleto` ricostruisce il footer tradotto per ogni lingua
+  // TRANNE l'italiano, che quell'elenco non ha, e cosi' cancellava la
+  // riscrittura proprio dove serviva. Messa dopo l'ultima trasformazione vale
+  // sempre, qualunque cosa succeda prima.
+  html = html.replaceAll('href="/roadmap"', `href="/${locale}/roadmap"`);
 
   // Foto campagna: se il file esiste, attiva il layer foto nel mockup editor
   // (classe `has-campaign`). Senza file, nessuna richiesta 404 e resta il

@@ -1100,17 +1100,6 @@ export const localizeLandingHtml = (
   // resta italiana promette una cosa che il clic non mantiene. Quando quelle
   // due pagine avranno una versione per lingua, questa riga sparisce e
   // l'attributo torna a non voler dire niente.
-  // ── IL LINK ALLA ROADMAP SEGUE LA LINGUA DELLA HOME (19/8, visto da Marco) ──
-  // Il template porta `href="/roadmap"`, e fino al 19/8 andava bene: quella
-  // pagina era in italiano, quindi dalla home italiana il clic arrivava nel
-  // posto giusto — e sbagliava per tutti gli altri, senza che si vedesse.
-  // Dal 19/8 `/roadmap` e' la versione INGLESE (voce 186), quindi lo stesso
-  // link ha cominciato a portare un italiano su una pagina inglese: il difetto
-  // e' nato non toccando questa riga, ma cambiando la pagina in fondo al link.
-  // ⚠️ Qui il link si RISCRIVE, non si toglie come i due `data-solo-it` qui
-  // sotto: quelli puntano a pagine che in altre lingue non esistono, la roadmap
-  // invece esiste in tutte — sta a `/{locale}/roadmap`.
-  html = html.replaceAll('href="/roadmap"', `href="/${code}/roadmap"`);
   html =
     code === "it_it"
       ? html.replaceAll(" data-solo-it", "")
