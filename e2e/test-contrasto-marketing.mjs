@@ -54,7 +54,9 @@ const PAGINE = [
   "/modelli",
   "/blog",
   "/changelog",
-  "/roadmap",
+  // Voce 183 (19/8): /roadmap -> /percorso quando la lingua e' italiana.
+  // Si dichiara il rimando e si misura dove si atterra.
+  { percorso: "/roadmap", rimando: true },
   "/beta",
   "/prova",
   "/collage",

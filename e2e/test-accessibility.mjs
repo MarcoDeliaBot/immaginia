@@ -35,7 +35,10 @@ const routes = [
   "/sign-in",
   "/sign-in?error=CredentialsSignin",
   "/sign-up",
-  "/roadmap",
+  // Voce 183 (19/8): /roadmap porta al percorso della lingua di chi legge
+  // (la prova e' italiana -> /percorso). Si dichiara il rimando e si audita
+  // dove si ATERRA: stessa pagina, indirizzo della lingua.
+  { path: "/roadmap", redirect: true },
   "/modelli",
   // ⚠️ AGGIUNTA L'8/8, ED È UN BUCO CHE C'ERA DA SEMPRE. `/prezzi` è la pagina
   // su cui si decide di pagare — la più importante del sito dopo la home — e
