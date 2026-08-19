@@ -34,7 +34,7 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.08.03-103 · aggiornata 18 agosto 2026 <span style="opacity:.75">(la versione è ferma al 3 agosto perché dal 3/8 le consegne escono senza numero di release: la data è quella che si muove)</span></p>
+    <p class="meta">ROADMAP 2026.08.03-103 · aggiornata 19 agosto 2026 <span style="opacity:.75">(la versione è ferma al 3 agosto perché dal 3/8 le consegne escono senza numero di release: la data è quella che si muove)</span></p>
     <h1>la pagina dei prezzi dice che non si può ancora comprare</h1>
     <p class="lead">Marco: &#171;fai il log dei conflitti in activity_log&#187;. La release 101 aveva insegnato al salvataggio a <b>rifiutare</b> chi arriva con un documento vecchio, ma il rifiuto non lasciava traccia da nessuna parte: la domanda &#171;chi ha sovrascritto il mio titolo?&#187; tornava a dipendere da quello che qualcuno si ricorda.</p>
   </header>
@@ -846,10 +846,12 @@
       <li>✅ <b>fillFrameWithImage e addImage hanno due contratti diversi</b> <i>(chiusa il 18/8)</i>. Le due gemelle risolvono entrambe la stessa promessa: l&apos;oggetto entrato oppure null. Chiamanti e censimento allineati nello stesso commit.</li>
       <li>✅ <b>Il trascinamento nella cella fallisce in silenzio</b> <i>(chiuso il 18/8)</i>. Trascinamento, incolla-HTML e QR passano dal corridoio dell&apos;annuncio: al fallimento arriva il toast, non il silenzio.</li>
       <li>✅ <b>ProductAnalytics spedisce client_error senza tetto né antirimbalzo</b> <i>(chiuso il 18/8)</i>. Tetto di dieci eventi per pagina, antirimbalzo di trenta secondi sull&apos;errore identico, auto-esclusione della spedizione stessa: un endpoint guasto genera al massimo dieci eventi, non un flusso perpetuo.</li>
-      <li>🟡 <b>URL localizzate per ogni pagina, funzione ed elemento</b> <i>(principio di Marco, 19/8)</i>. Tranche 1 online: la pagina roadmap risponde al percorso tradotto in 36 lingue, grafia nativa, hreflang coerenti. Resta l&apos;estensione a ogni pagina.</li>
+      <li>🟡 <b>URL localizzate per ogni pagina, funzione ed elemento</b> <i>(principio di Marco, 19/8)</i>. Ricostruita la sera del 19/8: il per-parola &egrave; stato eliminato e la logica &egrave; quella della home, <code>/{locale}/roadmap</code>, con hreflang per 74 locale. I 26 percorsi tradotti gi&agrave; pubblicati rispondono <b>308 permanente</b> invece di morire in 404. Resta l&apos;estensione a ogni pagina.</li>
       <li>🔴 <b>Programma Creator proposta economica INTERNA</b> <i>(19/8, decisione di Marco)</i>. Cinque strade nella roadmap interna: fondo a quota MRR, brief a slot, fasce di prezzo, buoni piattaforma, anticipi.</li>
-      <li>🟡 <b>Tradurre tutto in tutte le lingue partendo dall inglese</b> <i>(ordinato da Marco il 19/8)</i>. Routing pronto, contenuto da tradurre.</li>
-      <li>Il video importato non si vede</b> <i>(segnalato da Marco il 19/8, in attesa del file)</i>. Piste misurate: scala annullata, crossOrigin, 503.</li>
+      <li>🟡 <b>Tradurre tutto in tutte le lingue partendo dall inglese</b> <i>(ordinato da Marco il 19/8, tranche 1 la sera stessa)</i>. I contenuti pubblici vivono in <code>roadmap/contenuti.ts</code>, uno per lingua: l&apos;inglese &egrave; la base, l&apos;italiano la seconda lingua scritta a mano, le altre 72 locale appoggiano l&apos;inglese &mdash; mai l&apos;italiano. Titolo, descrizione e <code>lang</code> del documento seguono la lingua servita. Restano le altre 34 lingue e le altre pagine.</li>
+      <li>🔴 <b>Il segno che dice qui va una foto</b> <i>(ordinata da Marco il 19/8)</i>. Le cornici porta-immagine sono sagome grigie vuote: dentro non c&apos;&egrave; nulla, e una forma grigia e un contenitore per foto restano indistinguibili. Serve il pittogramma, ritagliato dalla sagoma, uguale nell&apos;anteprima e sul foglio.</li>
+      <li>🔴 <b>La libreria delle forme da 8 a molte</b> <i>(ordinata da Marco il 19/8)</i>. Oggi il catalogo &egrave; di 44 frame: 8 forme e 36 lettere. Bloccata da due cose: il difetto della cornice che non si rimpicciolisce, e la licenza della fonte proposta, che non ne dichiara nessuna.</li>
+      <li>🔴 <b>Il video importato non si vede</b> <i>(segnalato da Marco il 19/8, in attesa del file)</i>. Piste misurate: scala annullata, crossOrigin, 503.</li>
       <li>🟡 <b>Il registro delle corse di pubblicazione</b> <i>(consegnato il 18/8 in locale, vivo col prossimo deploy)</i>. Ogni pubblicazione e anteprima lascia il log intero ripulito dalle credenziali (rotazione 20 corse), la scheda con passi, suite, prove fallite col messaggio esatto e lo stato della macchina, e il pannello distingue «prove rosse» da «macchina non in condizione di provare». Barra di avanzamento vera mentre gira, storico delle ultime 20 corse, «Apri il log completo» su richiesta. Strumento interno: fuori dalla pagina pubblica.</li>
     </ol>
   </div>

@@ -6,13 +6,16 @@ import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
+import { cookies, headers } from "next/headers";
+import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
+import { contenutiPerLingua } from "./contenuti";
 
 const ROADMAP_VERSION = "2026.08.03-103";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "18 agosto 2026";
+const UPDATED_AT = "19 agosto 2026";
 
 // ── LA ROADMAP ALIMENTATA DAI TICKET (Marco 23/7, votabile dal 2/8) ────────
 // L'elenco NON si legge piu' qui: sta in `richieste-votabili.tsx`, dal client.
@@ -703,108 +706,62 @@ const planned = [
 // La cronologia dettagliata qui sopra resta disponibile ai controlli interni.
 // La pagina pubblica usa invece una sintesi professionale: niente nomi,
 // credenziali, conti economici interni o dettagli dell'infrastruttura.
-const publicDelivered = [
-  "Editor visuale multipagina con testi, immagini, forme, livelli, allineamento, cronologia e copia tra progetti",
-  "Formati per social, stampa, presentazioni, documenti, hero web e campagne coordinate",
-  "Esportazione in PNG, JPG, WebP, PDF, SVG, PPTX e JSON di progetto",
-  "Generazione assistita di immagini e progetti, con strumenti di ritocco e controllo qualità",
-  "Brand Kit, tavolozze, font, modelli, cartelle, preferiti e raccolta personale",
-  "Grafici, tabelle, codici QR e a barre, diagrammi e creazione in serie da dati",
-  "Studio Video locale con timeline, testi, musica, filtri, velocità e transizioni",
-  "Bacheche, commenti, revisioni, versioni e collegamenti protetti per collaborare",
-  "Galleria, portfolio, profili, critica strutturata e strumenti di scoperta",
-  "PWA installabile, interfaccia mobile, tema scuro e supporto multilingue",
-];
+// ⚠️ I tre elenchi pubblici NON stanno piu' qui: sono in `contenuti.ts`, uno
+// per lingua (voce 186, 19/8). Tenerli qui avrebbe voluto dire duplicare
+// l'intero blocco per ogni lingua nuova, dentro un file che e' gia' lungo
+// perche' ospita la cronologia interna.
 
-const publicActive = [
-  "Rendere la roadmap pubblica sintetica, professionale e priva di dati personali, economici interni o istruzioni operative riservate",
-  "Verificare le proporzioni native delle immagini generate dall'uscita del modello fino all'editor",
-  "Consolidare salvataggio, riapertura, uscita sicura e conflitti tra più modifiche",
-  "Uniformare modalità giorno, notte e sistema in tutte le aree del prodotto",
-  "Migliorare qualità, varietà e prestazioni dell'editor con controlli ripetibili",
-  "Rendere affidabili su desktop e mobile le funzioni creative più recenti prima di ampliarle",
-];
+// ⚠️ Da costante a funzione: titolo e descrizione devono parlare la lingua
+// della pagina servita, altrimenti Google indicizza un titolo italiano su una
+// pagina inglese. Gli hreflang restano su tutte le locale: dichiarano che la
+// versione esiste, non che sia gia' tradotta a mano — le non tradotte
+// appoggiano l'inglese, che e' esattamente cio' che il visitatore riceve.
+export async function generateMetadata(): Promise<Metadata> {
+  const t = contenutiPerLingua(await linguaRichiesta());
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: {
+      canonical: "/roadmap",
+      languages: Object.fromEntries(
+        Object.keys(LANDING_LOCALES).map((loc) => [loc, `/${loc}/roadmap`]),
+      ),
+    },
+    openGraph: {
+      title: t.metaTitle,
+      description: t.metaDescription,
+      url: "/roadmap",
+      // Next NON eredita le immagini del layout radice quando la pagina
+      // definisce il proprio openGraph: senza questa riga la condivisione
+      // resta senza anteprima (audit SEO 25/7).
+      images: ["/og.png"],
+    },
+  };
+}
 
-const publicNext = [
-  {
-    title: "Versione online e ultimo aggiornamento",
-    text: "Admin e footer leggeranno la stessa ricevuta dell'ultimo deploy riuscito. Un commit soltanto locale sarà indicato come versione in preparazione, mai come online.",
-  },
-  {
-    title: "Libreria creativa più ricca",
-    text: "Mosaici, grafici, icone animate, coppie tipografiche, pattern e forme curate, con licenze verificabili e un'esperienza coerente.",
-  },
-  {
-    title: "Tabelle professionali",
-    text: "Tabelle realmente modificabili, leggibili e adatte a presentazioni, report e contenuti social.",
-  },
-  {
-    title: "Mosaici modificabili",
-    text: "Griglie fotografiche flessibili con trascinamento, sostituzione, ritaglio e spaziatura controllata.",
-  },
-  {
-    title: "Sfondi e pattern",
-    text: "Una raccolta originale e ordinata di sfondi, texture e motivi parametrici, adattabili senza perdere qualità.",
-  },
-  {
-    title: "Traduzione completa delle immagini",
-    text: "Riconoscere, tradurre e ricomporre i testi visibili mantenendo gerarchia, stile e modificabilità.",
-  },
-  {
-    title: "Forme parametriche",
-    text: "Forme belle e personalizzabili con controlli semplici per geometria, riempimento, bordo, ombra e proporzioni.",
-  },
-  {
-    title: "Template Center",
-    text: "Catalogo ampio, ricercabile e curato per obiettivo, formato e settore, con anteprime coerenti e contenuti modificabili.",
-  },
-  {
-    title: "Confronto tra versioni",
-    text: "Affiancare due salvataggi dello stesso progetto e capire con chiarezza che cosa è cambiato.",
-  },
-  {
-    title: "Collaborazione in tempo reale",
-    text: "Presenza, cursori e modifiche simultanee sullo stesso progetto, dopo il consolidamento della collaborazione asincrona.",
-  },
-  {
-    title: "Contatti professionali protetti",
-    text: "Permettere a chi crea di dichiarare disponibilità e ricevere contatti pertinenti senza esporre dati personali.",
-  },
-  {
-    title: "Esperienza visiva premium",
-    text: "Gerarchie chiare, spaziatura, curve, animazioni sottili e controlli progressivi per un prodotto armonioso su ogni schermo.",
-  },
-];
-
-export const metadata: Metadata = {
-  title: "Roadmap pubblica · Immaginia",
-  description:
-    "Che cosa è già disponibile in Immaginia, che cosa stiamo consolidando e che cosa costruiremo: stato, priorità e prossime funzioni.",
-  alternates: {
-    canonical: "/roadmap",
-    languages: Object.fromEntries(
-      Object.keys(LANDING_LOCALES).map((loc) => [loc, `/${loc}/roadmap`]),
-    ),
-  },
-  openGraph: {
-    title: "Roadmap pubblica · Immaginia",
-    description:
-      "Cosa è disponibile, cosa stiamo consolidando e cosa costruiremo.",
-    url: "/roadmap",
-    // Next NON eredita le immagini del layout radice quando la pagina
-    // definisce il proprio openGraph: senza questa riga la condivisione
-    // resta senza anteprima (audit SEO 25/7).
-    images: ["/og.png"],
-  },
+// ⚠️ La lingua si legge dallo STESSO helper del layout radice
+// (`htmlLangDaCookie`), non da una copia: sul percorso con prefisso vince il
+// percorso, dove il percorso tace vince il cookie, altrimenti inglese. Due
+// letture diverse della stessa domanda finirebbero per divergere, e il
+// documento direbbe una lingua mentre il testo ne parla un'altra (WCAG 3.1.1).
+const linguaRichiesta = async () => {
+  const intestazioni = await headers();
+  const biscotti = await cookies();
+  return htmlLangDaCookie(
+    intestazioni.get(PATHNAME_HEADER),
+    biscotti.get("immaginia.lang")?.value,
+  );
 };
 
 export default async function PublicRoadmapPage() {
+  const lingua = await linguaRichiesta();
+  const t = contenutiPerLingua(lingua);
   const fullRevision = process.env.VERCEL_GIT_COMMIT_SHA;
   const revision = fullRevision?.slice(0, 7) ?? "sviluppo";
 
   return (
     <main
-      lang="it"
+      lang={lingua}
       data-testid="public-roadmap"
       data-roadmap-version={ROADMAP_VERSION}
       data-revision={revision}
@@ -821,19 +778,19 @@ export default async function PublicRoadmapPage() {
               href="/changelog"
               className="rounded-full border border-rm-bordo-2 px-5 py-2.5 transition hover:bg-rm-superficie-3"
             >
-              Novità
+              {t.navNovita}
             </Link>
             <Link
               href="/gallery"
               className="rounded-full border border-rm-bordo-2 px-5 py-2.5 transition hover:bg-rm-superficie-3"
             >
-              Esplora
+              {t.navEsplora}
             </Link>
             <Link
               href="/sign-up"
               className="rounded-full bg-gradient-to-r from-rm-marchio-da to-rm-marchio-a px-5 py-2.5 text-rm-su-marchio transition hover:brightness-110"
             >
-              Prova la beta
+              {t.navBeta}
             </Link>
           </nav>
         </header>
@@ -842,32 +799,30 @@ export default async function PublicRoadmapPage() {
         <section className="py-12 sm:py-16">
           <div className="mb-6 flex flex-wrap gap-2.5 text-[14px] font-bold">
             <span className="rounded-full border border-rm-ok-bordo bg-rm-ok-fondo px-3.5 py-1.5 text-rm-ok">
-              {fullRevision ? "Versione pubblicata" : "Anteprima locale"}
+              {fullRevision ? t.badgePubblicata : t.badgeAnteprima}
             </span>
             <span
               data-testid="roadmap-version"
               className="rounded-full border border-rm-corso-bordo bg-rm-corso-fondo px-3.5 py-1.5 text-rm-corso"
             >
-              Roadmap {ROADMAP_VERSION}
+              {t.badgeRoadmap} {ROADMAP_VERSION}
             </span>
             <span className="rounded-full border border-rm-bordo-2 bg-rm-superficie-2 px-3.5 py-1.5 text-rm-fg-3">
-              Aggiornata {UPDATED_AT}
+              {t.badgeAggiornata} {t.dataAggiornamento}
             </span>
           </div>
 
           <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">
-            Un prodotto creativo più ricco, semplice e affidabile.
+            {t.titolo}
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-rm-muted sm:text-xl">
-            Questa pagina mostra risultati, priorità e direzione del prodotto.
-            Non pubblica persone, dati economici interni, credenziali, incidenti
-            operativi o dettagli riservati dell’infrastruttura.
+{t.sottotitolo}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-rm-bordo bg-rm-superficie-2 p-4 text-[15px] text-rm-fg-3">
             <span className="inline-flex size-3 rounded-full bg-rm-ok-pieno shadow-[0_0_18px_var(--rm-ok-pieno)]" />
             <span>
-              Revisione servita:{" "}
+              {t.revisioneServita}{" "}
               <strong data-testid="roadmap-revision" className="font-mono text-rm-fg">
                 {revision}
               </strong>
@@ -877,23 +832,23 @@ export default async function PublicRoadmapPage() {
               href="/api/health"
               className="font-semibold text-rm-info underline decoration-rm-info-tenue underline-offset-4"
             >
-              Verifica produzione
+              {t.verificaProduzione}
             </Link>
           </div>
         </section>
 
         <section className="grid gap-5 md:grid-cols-2">
           <RoadmapColumn
-            title="Disponibile adesso"
-            eyebrow="Live"
+            title={t.colonnaLiveTitolo}
+            eyebrow={t.colonnaLiveEyebrow}
             tone="green"
-            items={publicDelivered}
+            items={t.disponibile}
           />
           <RoadmapColumn
-            title="Consolidamento in corso"
-            eyebrow="Priorità"
+            title={t.colonnaCorsoTitolo}
+            eyebrow={t.colonnaCorsoEyebrow}
             tone="amber"
-            items={publicActive}
+            items={t.inCorso}
           />
         </section>
 
@@ -903,19 +858,17 @@ export default async function PublicRoadmapPage() {
         >
           <div className="max-w-3xl">
             <p className="text-[14px] font-black uppercase tracking-[0.16em] text-rm-info">
-              Direzione prodotto
+              {t.direzioneEyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-              Prossimi lavori
+              {t.direzioneTitolo}
             </h2>
             <p className="mt-4 text-lg leading-8 text-rm-muted">
-              Affrontiamo questi blocchi in tranche verificabili, dando
-              precedenza a qualità, sicurezza, accessibilità e coerenza
-              dell’esperienza.
+{t.direzioneTesto}
             </p>
           </div>
           <ol className="mt-8 grid gap-3 md:grid-cols-2">
-            {publicNext.map((item, index) => (
+            {t.prossimi.map((item, index) => (
               <li
                 key={item.title}
                 className="flex gap-4 rounded-2xl border border-rm-info-fondo bg-rm-info-fondo p-5 text-[16px] leading-7 text-rm-fg-2"
@@ -935,15 +888,13 @@ export default async function PublicRoadmapPage() {
         <section className="pb-14 sm:pb-20" data-testid="roadmap-user-requests">
           <div className="max-w-3xl">
             <p className="text-[14px] font-black uppercase tracking-[0.16em] text-rm-ok">
-              Dai vostri ticket
+              {t.ticketEyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-              Richiesto dalla comunità
+              {t.ticketTitolo}
             </h2>
             <p className="mt-4 text-lg leading-8 text-rm-muted">
-              Le richieste pubblicate sono riscritte e moderate prima di
-              comparire qui. Mostriamo il contenuto della proposta, mai chi
-              l’ha inviata.
+{t.ticketTesto}
             </p>
           </div>
 
@@ -952,9 +903,7 @@ export default async function PublicRoadmapPage() {
 
         <footer className="border-t border-rm-bordo py-8 text-[15px] leading-7 text-rm-muted">
           <p>
-            Immaginia è in beta aperta. Audit tecnici, dati personali,
-            informazioni economiche interne e dettagli di sicurezza restano
-            fuori dalla roadmap pubblica.
+{t.piede}
           </p>
         </footer>
       </div>

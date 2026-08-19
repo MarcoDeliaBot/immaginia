@@ -13,6 +13,7 @@ const read = (path) => readFileSync(resolve(root, path), "utf8");
 const roadmap = read("ROADMAP.md");
 const continua = read("CONTINUA.md");
 const publicPage = read("src/app/(marketing)/roadmap/page.tsx");
+const publicContent = read("src/app/(marketing)/roadmap/contenuti.ts");
 const stato = read("docs/STATO.html");
 const legacy = read("docs/immaginia-roadmap.html");
 const progressi = read("docs/progressi.html");
@@ -39,11 +40,14 @@ const check = (condition, message) => {
 // ciò che viene renderizzato dalla pagina pubblica deve restare una sintesi di
 // prodotto. Controlliamo le nuove liste pubbliche e il componente, escludendo
 // deliberatamente gli array storici che non vengono più mostrati.
-const publicSummaryStart = publicPage.indexOf("const publicDelivered");
-const publicMetadataStart = publicPage.indexOf("export const metadata");
+// La superficie pubblica adesso e' il file dei contenuti INTERO — tutte le
+// lingue insieme, non solo l'italiano — piu' la parte di pagina che viene
+// renderizzata. E' piu' larga di prima: un dato riservato scritto nella
+// traduzione inglese prima non lo avrebbe visto nessuno.
+const publicMetadataStart = publicPage.indexOf("export async function generateMetadata");
 const publicSurface =
-  publicSummaryStart >= 0 && publicMetadataStart > publicSummaryStart
-    ? `${publicPage.slice(publicSummaryStart, publicMetadataStart)}\n${publicPage.slice(publicMetadataStart)}`
+  publicMetadataStart >= 0
+    ? `${publicContent}\n${publicPage.slice(publicMetadataStart)}`
     : "";
 const privateMarkers = [
   /\bMarco\b/i,
@@ -165,8 +169,8 @@ check(
     roadmap.includes("Editor delle pagine statiche in Admin") &&
     continua.includes("notifica ticket e piano editor pagine") &&
     stato.includes("Notifica sul link Ticket") &&
-    publicPage.includes("const publicDelivered") &&
-    e2e.includes("Consolidamento in corso"),
+    publicContent.includes("disponibile: [") &&
+    e2e.includes("Being consolidated"),
   "le due richieste del 24/7 restano nell'archivio interno; la pagina pubblica usa la sintesi professionale",
 );
 check(
@@ -265,8 +269,8 @@ check(
     // Dal 26/7 il quinto split è FATTO: esce dalla coda ed entra fra le cose
     // consegnate. Il controllo segue il fatto, non resta a guardare la coda.
     roadmap.includes("Quinto split e debito TypeScript") &&
-    publicPage.includes("const publicDelivered") &&
-    e2e.includes("Disponibile"),
+    publicContent.includes("disponibile: [") &&
+    e2e.includes("Disponibile adesso"),
   "i cinque blocchi 1-5 restano chiusi nell'archivio; il pubblico vede capacità, non il diario delle release",
 );
 check(
@@ -287,8 +291,8 @@ check(
 check(
   roadmap.includes("Regola permanente di consegna richiesta da Marco") &&
     continua.includes("regola di progetto permanente") &&
-    publicPage.includes("Prossimi lavori") &&
-    e2e.includes("Prossimi lavori"),
+    publicContent.includes("Prossimi lavori") &&
+    e2e.includes("What comes next"),
   "protocollo di consegna interno e prossimi lavori pubblici restano distinti",
 );
 
@@ -4822,6 +4826,8 @@ const CODA_CANONICA = [
   { voce: 184, nome: "creator proposta economica interna", stato: "Programma Creator proposta economica INTERNA", pubblica: null },
   { voce: 185, nome: "video importato invisibile nuovo", stato: "Il video importato non si vede", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
+  { voce: 187, nome: "segno distintivo dentro i frame", stato: "Il segno che dice qui va una foto", pubblica: null },
+  { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
@@ -6643,6 +6649,30 @@ check(
     continua.includes("2026.07.31-73") &&
     publicPage.includes("l'elenco dei lavori in corso vive in un posto solo"),
   "la release 73 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+const conta = (lingua, campo) => {
+  const iL = publicContent.indexOf(`const ${lingua}: ContenutiRoadmap`);
+  if (iL < 0) return -1;
+  const iC = publicContent.indexOf(`  ${campo}: [`, iL);
+  if (iC < 0) return -1;
+  const fine = publicContent.indexOf("\n  ],", iC);
+  const blocco = publicContent.slice(iC, fine);
+  return campo === "prossimi"
+    ? (blocco.match(/\n      title:/g) || []).length
+    : (blocco.match(/\n    "/g) || []).length;
+};
+for (const campo of ["disponibile", "inCorso", "prossimi"]) {
+  const nEn = conta("en", campo);
+  const nIt = conta("it", campo);
+  check(
+    nEn > 0 && nEn === nIt,
+    `le lingue della roadmap hanno lo stesso numero di voci in ${campo} (en ${nEn}, it ${nIt})`,
+  );
+}
+check(
+  publicContent.includes('CONTENUTI[LINGUA_BASE]') && publicContent.includes('LINGUA_BASE = "en"'),
+  "le lingue non tradotte appoggiano l'inglese, non l'italiano (voce 186)",
 );
 
 console.log(

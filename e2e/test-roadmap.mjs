@@ -26,8 +26,8 @@ try {
 
   check(response?.status() === 200, "/roadmap risponde 200");
   check(
-    (await page.locator("h1").textContent())?.includes("ricco, semplice e affidabile"),
-    "la pagina mostra il messaggio di prodotto",
+    (await page.locator("h1").textContent())?.includes("richer, simpler and more reliable"),
+    "la pagina canonica mostra il messaggio di prodotto in inglese",
   );
   // Una sola fonte per la versione attesa: l'etichetta stampata era rimasta a
   // «-14» mentre il controllo verificava «-16», e un log che dice il falso è
@@ -57,17 +57,17 @@ try {
   );
   const text = await page.locator("main").innerText();
   check(
-    text.includes("Disponibile") &&
-      text.includes("Consolidamento in corso") &&
-      text.includes("Prossimi lavori") &&
-      text.includes("Versione online e ultimo aggiornamento") &&
-      text.includes("Libreria creativa più ricca") &&
-      text.includes("Tabelle professionali") &&
-      text.includes("Mosaici modificabili") &&
-      text.includes("Traduzione completa delle immagini") &&
+    text.includes("Available now") &&
+      text.includes("Being consolidated") &&
+      text.includes("What comes next") &&
+      text.includes("Online version and last update") &&
+      text.includes("A richer creative library") &&
+      text.includes("Professional tables") &&
+      text.includes("Editable mosaics") &&
+      text.includes("Full image translation") &&
       text.includes("Template Center") &&
-      text.includes("Richiesto dalla comunità"),
-    "la roadmap pubblica espone capacità, priorità e prossimi lavori",
+      text.includes("Requested by the community"),
+    "la roadmap canonica espone capacità, priorità e prossimi lavori (in inglese)",
   );
   check(
     !text.includes("Marco") &&
@@ -92,10 +92,13 @@ try {
   // ── Percorsi localizzati: /{locale}/roadmap (19/8, ricostruito) ────────
   // La logica è quella della home: /it_it/roadmap, /pt_pt/roadmap.
   // Il percorso è sempre "roadmap", cambia il prefisso della lingua.
-  for (const [percorso, lingua] of [
-    ["/it_it/roadmap", "it"],
-    ["/pt_pt/roadmap", "pt"],
-    ["/ru_ru/roadmap", "ru"],
+  for (const [percorso, lingua, atteso, vietato] of [
+    // it_it ha un testo suo; pt_pt e ru_ru non ce l'hanno ancora e devono
+    // APPOGGIARE L'INGLESE — mai l'italiano, che sarebbe la lingua di un
+    // altro paese qualunque per chi legge in russo.
+    ["/it_it/roadmap", "it", "Disponibile adesso", "Available now"],
+    ["/pt_pt/roadmap", "pt", "Available now", "Disponibile adesso"],
+    ["/ru_ru/roadmap", "ru", "Available now", "Disponibile adesso"],
   ]) {
     const pagina = await browser.newPage();
     try {
@@ -108,6 +111,10 @@ try {
         risposta?.status() === 200 && corpo !== "",
         `il percorso localizzato ${percorso} serve la pagina (${risposta?.status()})`,
       );
+      check(
+        corpo.includes(atteso) && !corpo.includes(vietato),
+        `${percorso} serve la lingua giusta (deve contenere "${atteso}", non "${vietato}")`,
+      );
       const cookie = await pagina.context().cookies();
       const seminato = cookie.find((c) => c.name === "immaginia.lang");
       check(
@@ -117,6 +124,29 @@ try {
     } finally {
       await pagina.close();
     }
+  }
+
+  // ── Il ripiego visto dal cookie (voce 186) ────────────────────────────────
+  // Qui il percorso TACE, quindi decide il cookie: con una lingua non tradotta
+  // il visitatore deve ricevere l'inglese, non un errore e non l'italiano.
+  const paginaRipiego = await browser.newPage();
+  try {
+    await paginaRipiego.context().addCookies([
+      { name: "immaginia.lang", value: "pl", url: BASE_URL },
+    ]);
+    await paginaRipiego.goto(BASE_URL + "/roadmap", { waitUntil: "domcontentloaded" });
+    const corpoRipiego = await paginaRipiego.textContent("main").catch(() => "");
+    check(
+      corpoRipiego.includes("Available now") && !corpoRipiego.includes("Disponibile adesso"),
+      "una lingua non tradotta (pl) appoggia l'inglese, non l'italiano",
+    );
+    const linguaDoc = await paginaRipiego.getAttribute("main", "lang");
+    check(
+      linguaDoc === "pl",
+      `il documento dichiara la lingua chiesta (${linguaDoc})`,
+    );
+  } finally {
+    await paginaRipiego.close();
   }
 
   // gli hreflang dichiarati ci sono, uno per locale

@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **18 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **19 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -26140,3 +26140,75 @@ pubblico e sostituiti da «l'elenco aggiornato è comunicato su richiesta».
 Restano **15 punti `[DA DEFINIRE]`** e la numerazione del documento pulito
 **non coincide** con quella della nota: la corrispondenza è nel rapporto della
 sessione.
+
+## 19 agosto 2026 (sera) — la roadmap pubblica parla inglese, e le lingue non tradotte lo appoggiano
+
+**Chi ha scritto questo blocco:** la sessione di controllo, non ZCode. ZCode è
+fermo fino al 23/8 e Marco ha chiesto di chiudere il lavoro rimasto.
+
+**Il punto di partenza, misurato e non ricordato.** `main` era a `3c1ada77` con
+**due** commit non pubblicati e la produzione ferma a `2d2f827e`. Delle sei
+correzioni chieste nel pomeriggio ZCode ne aveva eseguite cinque; la sesta —
+«la voce 183 non deve più descrivere `percorsi-locali.ts`, che è cancellato» —
+era fatta **a un terzo**: riscritta la riga breve della lavagna, lasciate la
+scheda lunga e `docs/DOVE-SIAMO.md`, che si genera da lì.
+
+**Che cosa è stato fatto.**
+
+1. **La voce 186, tranche 1.** I contenuti pubblici della roadmap sono usciti da
+   `page.tsx` e vivono in `roadmap/contenuti.ts`, **uno per lingua**. L'inglese è
+   la base, l'italiano la seconda lingua scritta a mano, le altre **72 locale
+   appoggiano l'inglese**. La lingua si legge dallo **stesso helper del layout
+   radice** (`htmlLangDaCookie`), non da una copia: due letture diverse della
+   stessa domanda finiscono sempre per divergere, e il documento direbbe una
+   lingua mentre il testo ne parla un'altra (WCAG 3.1.1). `generateMetadata`
+   sostituisce la costante `metadata`, e `<main lang>` non è più fisso a `it`.
+
+2. ⚠️ **Il ripiego è su `en`, mai su `it`.** Servire italiano a chi ha chiesto il
+   polacco è peggio che servire inglese: l'inglese lo dichiariamo come lingua del
+   prodotto, l'italiano sarebbe la lingua di un paese qualunque scelta a caso.
+
+3. **Il gate ha fatto il suo mestiere, e va detto come.** Spostati i contenuti,
+   `check-roadmap-consistency` è passato da 921/921 a **916/921**: cinque
+   controlli rossi. Costruivano la «superficie pubblica» tagliando `page.tsx` fra
+   `const publicDelivered` e `export const metadata` — con i contenuti spostati la
+   fetta diventava **vuota**, e quei controlli passavano da «guardo e non trovo
+   niente di male» a «non guardo più niente». ⚠️ **Se ne sono accorti solo perché
+   uno di loro verificava `publicSurface.length > 0`.** Senza quella riga il commit
+   sarebbe passato verde con cinque guardie spente. La riparazione non li ha
+   indeboliti: adesso la superficie è il file dei contenuti **intero, tutte le
+   lingue insieme**, più la parte renderizzata — è più larga di prima, perché un
+   dato riservato scritto nella traduzione inglese prima non lo avrebbe visto
+   nessuno.
+
+4. **Quattro controlli nuovi**, e il gate sale a **925/925**: le tre liste devono
+   avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce
+   le **chiavi**, non le **lunghezze**, quindi `it` con undici voci ed `en` con
+   dieci compilerebbe benissimo e chi legge in inglese vedrebbe una capacità in
+   meno senza che nessuno se ne accorga — più il controllo che il ripiego punti a
+   `en`.
+
+5. **La prova browser è stata riscritta, non allentata.** Cercava il testo
+   italiano su `/roadmap` e sarebbe diventata rossa senza che niente fosse rotto.
+   Adesso prova: `/roadmap` in inglese, `/it_it/roadmap` in italiano, `/pt_pt` e
+   `/ru_ru` che **contengono l'inglese e NON contengono l'italiano**, e il ripiego
+   visto dal cookie con una lingua non tradotta (`pl`). Senza l'assert negativo un
+   ripiego rotto che serve italiano al russo sarebbe passato verde.
+
+6. **La sesta correzione, chiusa davvero:** la scheda lunga della 183 non descrive
+   più un file cancellato, e `docs/DOVE-SIAMO.md` è stato **rigenerato**, non
+   scritto a mano.
+
+7. **Registrate le voci 187 e 188**, i due ordini di Marco sui Frame.
+   ⚠️ La **188 non parte**: la blocca il bug #168 (quaranta forme sopra un difetto
+   che colpisce ogni cornice ne moltiplicano la superficie per cinque) e la
+   licenza — `github.com/lidojs/canva-clone` **non ha un file LICENSE**, e un
+   repository pubblico senza licenza è *tutti i diritti riservati*, contro la
+   **regola 7 di `CLAUDE.md`**. La deroga può darla solo Marco.
+
+**Metodo, perché conti anche fra un mese.** Ogni sostituzione nei file è passata
+da uno script che pretende **esattamente un'occorrenza** dell'ancora: se una sola
+fallisce non si scrive niente. È servito due volte — una patch si è fermata prima
+di toccare il file, e il file è rimasto intatto. Meglio un errore che un file
+mezzo modificato.
+
