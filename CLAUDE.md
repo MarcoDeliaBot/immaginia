@@ -161,8 +161,15 @@ lavagna. Da oggi ce l'ha, e le regole sono cinque:
    proprio ramo di lavoro. I conteggi derivati li riallinea chi integra, e se
    scordasse qualcosa lo beccano i cancelli (consistenza roadmap, orfani,
    suite-groups): sono lì per questo.
-4. **La pubblicazione è solo di Marco**: pannello Admin → PRONTO →
-   PUBBLICA MAIN. Nessun agente spinge main per conto suo, mai.
+4. **La pubblicazione la esegue ZCode** (19/8, decisione di Marco:
+   «devi pubblicare tu, mettitelo come regola»). Il comando di pubblicazione
+   (`/home/immaginia/bin/immaginia-publish`) è l'unico cancello: gira
+   controlli, staging e backup prima di spingere. Con l'albero sporco, col
+   lavoro non committato di un altro agente, o con i controlli rossi non si
+   pubblica — e un cancello rosso per un motivo che sembra sbagliato si
+   SEGNALA, non si aggira. Il PRONTO nel pannello resta il consenso di Marco
+   per la pubblicazione ORARIA automatica; quella manuale di ZCode segue la
+   stessa coreografia del comando.
 5. **Chi è nuovo si presenta**: se un agente che non conosci compare nei
    commit o nelle prese, non è un'intrusione — è la regola 1 che funziona.
    Le sue integrazioni seguono la stessa coreografia delle tue.
