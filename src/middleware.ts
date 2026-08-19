@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 import authConfig from "@/auth.config";
 import { PATHNAME_HEADER } from "@/lib/request-locale";
-import { ROADMAP_LOCALIZZATI } from "@/lib/percorsi-locali";
+import { PAROLA_ROADMAP as PAROLA, ROADMAP_LOCALIZZATI } from "@/lib/percorsi-locali";
 
 // Il middleware usa soltanto la configurazione edge-safe. Il setup completo
 // (adapter DB, bcrypt, Credentials) resta in auth.ts nel runtime Node.
@@ -31,6 +31,19 @@ export const middleware = auth((request) => {
   const linguaPercorso = ROADMAP_LOCALIZZATI[percorso];
   const headers = new Headers(request.headers);
   headers.set(PATHNAME_HEADER, request.nextUrl.pathname);
+  // Il CANONICO porta al SUO percorso (19/8, dopo la segnalazione di Marco:
+  // «la path non è cambiata»). Chi ha gia' scelto una lingua (cookie) e quella
+  // lingua ha un suo indirizzo, viene portato li': l'indirizzo cambia davanti
+  // agli occhi di chi lo legge. Senza cookie (motori, prima visita) resta il
+  // canonico inglese, con gli hreflang che dichiarano tutte le altre.
+  if (percorso === "/roadmap") {
+    const linguaCookie = request.cookies.get("immaginia.lang")?.value;
+    const suoPercorso = linguaCookie ? ROADMAP_LOCALIZZATI[`/${PAROLA[linguaCookie] ?? ""}`] : undefined;
+    if (linguaCookie && PAROLA[linguaCookie] && PAROLA[linguaCookie] !== PAROLA.en) {
+      const dest = new URL(`/${PAROLA[linguaCookie]}`, request.nextUrl);
+      return NextResponse.redirect(dest, 307);
+    }
+  }
   if (linguaPercorso && percorso !== "/roadmap") {
     const risposta = NextResponse.rewrite(new URL("/roadmap", request.nextUrl), {
       request: { headers },

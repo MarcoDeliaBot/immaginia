@@ -28,7 +28,7 @@ const phases = [
   {
     phase: "Adesso",
     title: "La vetrina che hai già",
-    text: "Pubblichi i tuoi progetti nella galleria, chiunque può usarli come modello, e chi lo fa arriva al tuo profilo. La reputazione si costruisce su fatti verificabili, non su un punteggio deciso da noi. Non c&apos;è nessuna candidatura da fare: è già attivo.",
+    text: "Pubblichi i tuoi progetti nella galleria, chiunque può usarli come modello, e chi lo fa arriva al tuo profilo. La reputazione si costruisce su fatti verificabili, non su un punteggio deciso da noi. Non c'è nessuna candidatura da fare: è già attivo.",
   },
   {
     phase: "Prossimo passo",
@@ -43,7 +43,7 @@ const phases = [
   {
     phase: "Quando il programma parte",
     title: "Il percorso Creator",
-    text: "Brief, incarichi e strumenti per chi crea professionalmente, con condizioni dichiarate prima di iniziare e mai cambiate a metà strada. Parte quando il programma di abbonamento sarà avviato e stabile: costruito su fondamenta vere, non su promesse.",
+    text: "Brief, incarichi e strumenti per chi crea professionalmente, con condizioni dichiarate prima di iniziare e mai cambiate a metà strada. Parte quando Immaginia sarà avviata e stabile: costruito su fondamenta vere, non su promesse.",
   },
   {
     phase: "Più avanti",
@@ -53,7 +53,7 @@ const phases = [
 ] as const;
 
 const safeguards = [
-  "Il creator mantiene il copyright; l&apos;esclusiva lunga non è la regola.",
+  "Il creator mantiene il copyright; l'esclusiva lunga non è la regola.",
   "I contenuti non addestrano modelli AI senza un consenso separato e esplicito.",
   "Ogni rifiuto è motivato e può essere sottoposto a ricorso.",
   "Le condizioni del programma saranno pubblicate prima di iniziare, mai dopo.",
