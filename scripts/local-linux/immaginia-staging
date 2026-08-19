@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+export HOME=/home/immaginia
+export XDG_RUNTIME_DIR=/run/user/1001
+
+# ── 19/8: HEAP V8 DA 8192 A 6144, DENTRO GLI STESSI 10 GIGA DI CGROUP ────────
+# Il build moriva con "Segmentation fault (core dumped)", uscita 139. Otto giga
+# di heap V8 piu' la memoria NATIVA di SWC e webpack — che sta FUORI dall'heap e
+# non la limita nessuno — sforano --memory=10g, e il kernel abbatte il processo
+# con SIGSEGV invece che con un OOM leggibile. Il margine era gia' sottile:
+# bastava un file in piu' per superarlo, e il primo commit che lo faceva
+# sembrava il colpevole. Sei giga di heap ne lasciano quattro al nativo.
+# Provato: a 8192 segfault, a 6144 build completo (138 pagine).
+# ⚠️ Questa nota sta QUI e non dentro il comando: un commento in mezzo alle
+# righe continuate con "\" spezza il comando, e podman riceve zero argomenti
+# ("requires at least 1 arg(s)"). Sbagliato una volta, il 19/8.
+exec /usr/bin/podman run --rm --init \
+  --userns=keep-id \
+  --cap-drop=all \
+  --security-opt=no-new-privileges \
+  --pids-limit=4096 \
+  --cpus=6 \
+  --memory=10g \
+  --tmpfs /tmp:rw,nodev,nosuid,size=2g \
+  --publish 127.0.0.1:3100:3100 \
+  --env HOME=/tmp \
+  --env PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+  --env NODE_OPTIONS=--max-old-space-size=6144 \
+  --env CI=true \
+  --env PORT=3100 \
+  --mount type=bind,src=/home/immaginia/workspace/immaginia,dst=/workspace,rw \
+  --workdir /workspace \
+  localhost/immaginia-dev:node22-pw1.61.1 \
+  npm run staging
