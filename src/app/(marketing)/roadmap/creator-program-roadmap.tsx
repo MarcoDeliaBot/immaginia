@@ -113,13 +113,12 @@ export function CreatorProgramRoadmap() {
               Regole non negoziabili
             </p>
             <h3 className="mt-3 text-2xl font-black text-rm-fg">
-              Quando arriverà, non scaricherà il rischio sui creator.
+              Come trattiamo chi crea.
             </h3>
             <p className="mt-4 text-[16px] leading-7 text-rm-fg-3">
-              Le regole si scrivono adesso, che non ci sono soldi in gioco:
-              scriverle dopo vorrebbe dire scriverle mentre qualcuno aspetta di
-              essere pagato. Queste valgono da subito come impegno, e nessuna di
-              esse richiede che il programma sia aperto.
+              Queste regole valgono da subito, come impegno verso chi decide
+              di pubblicare il proprio lavoro su Immaginia. Nessuna richiede
+              che il programma sia aperto.
             </p>
           </div>
 
