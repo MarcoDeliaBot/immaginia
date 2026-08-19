@@ -126,6 +126,32 @@ try {
     }
   }
 
+  // ── I 26 percorsi vecchi non devono morire (voce 183) ─────────────────────
+  // ⚠️ Questa prova mancava, ed e' il motivo per cui il difetto e' arrivato in
+  // produzione: la tabella dei redirect c'era, l'avevo CONTATA (26 voci) e
+  // avevo provato cinque percorsi — tutti ASCII, tutti verdi. I tredici non
+  // ASCII rispondevano 404 perche' il pathname arriva percent-encoded. Contare
+  // le righe di una tabella non e' provare che funzioni, e provare a campione
+  // significa provare i casi facili.
+  for (const [vecchio, atteso] of [
+    ["/percorso", "/it_it/roadmap"],
+    ["/feuille-de-route", "/fr_fr/roadmap"],
+    // I due qui sotto sono la ragione della prova: non ASCII.
+    [encodeURI("/дорожная-карта"), "/ru_ru/roadmap"],
+    [encodeURI("/路线图"), "/zh_cn/roadmap"],
+  ]) {
+    const r = await page.request.get(BASE_URL + vecchio, { maxRedirects: 0 });
+    check(
+      r.status() === 308,
+      `${decodeURI(vecchio)} risponde 308 permanente (ha risposto ${r.status()})`,
+    );
+    const dove = r.headers()["location"] || "";
+    check(
+      decodeURI(dove).endsWith(atteso),
+      `${decodeURI(vecchio)} porta a ${atteso} (porta a ${decodeURI(dove) || "nessun posto"})`,
+    );
+  }
+
   // ── Il ripiego visto dal cookie (voce 186) ────────────────────────────────
   // Qui il percorso TACE, quindi decide il cookie: con una lingua non tradotta
   // il visitatore deve ricevere l'inglese, non un errore e non l'italiano.

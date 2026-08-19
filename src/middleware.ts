@@ -58,7 +58,24 @@ const REDIRECT_PERCORSI = {
   "/路线图": "/zh_cn/roadmap",
 };
 
-  const redirect: string | undefined = (REDIRECT_PERCORSI as Record<string, string>)[percorso];
+  // ⚠️ `nextUrl.pathname` conserva la forma PERCENT-ENCODED per i caratteri non
+  // ASCII, mentre le chiavi della tabella qui sopra sono scritte in chiaro.
+  // Senza decodificare, tredici percorsi su ventisei — cirillico, greco, arabo,
+  // CJK e i latini accentati (`/färdplan`, `/ütemterv`, `/ceļa-karte`) — non
+  // combaciavano con niente e rispondevano 404: esattamente il danno che questi
+  // redirect esistono per evitare. Misurato in produzione il 19/8: 13 su 26.
+  // Il difetto era invisibile perche' la meta' ASCII funzionava, e provando
+  // qualche percorso a campione si finisce sempre per provare quelli.
+  let percorsoInChiaro = percorso;
+  try {
+    percorsoInChiaro = decodeURIComponent(percorso);
+  } catch {
+    // Una sequenza percent malformata non deve abbattere il middleware: si
+    // prosegue con la forma grezza, che semplicemente non combacera' con nulla.
+  }
+  const redirect: string | undefined =
+    (REDIRECT_PERCORSI as Record<string, string>)[percorso] ??
+    (REDIRECT_PERCORSI as Record<string, string>)[percorsoInChiaro];
   if (redirect) {
     return NextResponse.redirect(new URL(redirect, request.nextUrl), 308);
   }
