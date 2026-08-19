@@ -157,7 +157,31 @@ try {
       'link[rel="alternate"][hreflang]',
       (nodi) => nodi.map((n) => n.getAttribute("hreflang")),
     );
-    check(alternati.length >= 74, `gli hreflang sono dichiarati (${alternati.length}, attesi >= 74)`);
+    // ⚠️ NIENTE NUMERI SCRITTI A MANO. Il 19/8 questa riga diceva ">= 74"
+    // perche' qualcuno aveva contato le chiavi con un grep che ne prendeva due
+    // per locale: sono 37. Un numero copiato a mano in una prova non protegge
+    // niente — dice solo quello che credeva chi l'ha scritto. Adesso la pagina
+    // DICHIARA quante alternative emette e la prova verifica che siano tutte lì.
+    const attesi = Number(
+      await paginaCanonica.getAttribute("main", "data-alternate-attesi"),
+    );
+    check(
+      attesi > 0 && alternati.length === attesi,
+      `gli hreflang emessi sono quanti la pagina ne dichiara (${alternati.length} su ${attesi})`,
+    );
+    // ⚠️ E come sono scritti conta quanto quanti sono: un hreflang si scrive
+    // "en-US" col TRATTINO. "en_us" non e' valido e i motori lo ignorano —
+    // trentasette alternative non valide valgono zero, e una prova che conta
+    // soltanto non se ne accorge.
+    const malformati = alternati.filter((x) => !/^([a-z]{2}(-[A-Za-z0-9]{2,8})?|x-default)$/.test(String(x)));
+    check(
+      malformati.length === 0,
+      `ogni hreflang ha un codice lingua valido (malformati: ${malformati.join(", ") || "nessuno"})`,
+    );
+    check(
+      alternati.includes("x-default"),
+      "c'e' l'alternativa x-default per chi non combacia con nessuna lingua",
+    );
   } finally {
     await paginaCanonica.close();
   }

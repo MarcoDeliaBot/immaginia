@@ -1,7 +1,11 @@
 import { RichiesteVotabili } from "./richieste-votabili";
 import type { Metadata } from "next";
 
-import { LANDING_LOCALES } from "@/lib/landing-locales";
+import {
+  DEFAULT_LANDING_LOCALE,
+  LANDING_LOCALES,
+  LANDING_LOCALE_CODES,
+} from "@/lib/landing-locales";
 import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
@@ -9,6 +13,23 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { cookies, headers } from "next/headers";
 import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
 import { contenutiPerLingua } from "./contenuti";
+
+// ⚠️ GLI HREFLANG VOGLIONO IL CODICE LINGUA, NON LA CHIAVE DEL LOCALE.
+// Il 19/8 questa riga costruiva le alternative da `Object.keys(LANDING_LOCALES)`,
+// cioe' `en_us`, `pt_pt`, `ru_ru` — con l'UNDERSCORE. Un hreflang si scrive
+// `en-US` col trattino: `hreflang="en_us"` non e' valido e i motori lo ignorano,
+// quindi la pagina sembrava dichiarare 37 alternative e in pratica non ne
+// dichiarava nessuna. In produzione, prima, erano `en`/`it`/`fr` — validi:
+// il commit le avrebbe PEGGIORATE senza che nessuno se ne accorgesse, perche'
+// la prova contava quante erano e non come erano scritte.
+// Stessa forma della home (`landingLanguageAlternates`), col percorso roadmap.
+const ALTERNATE_ROADMAP = Object.fromEntries([
+  ...LANDING_LOCALE_CODES.map((code) => [
+    LANDING_LOCALES[code].language,
+    `/${code}/roadmap`,
+  ]),
+  ["x-default", `/${DEFAULT_LANDING_LOCALE}/roadmap`],
+]);
 
 const ROADMAP_VERSION = "2026.08.03-103";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
@@ -723,9 +744,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t.metaDescription,
     alternates: {
       canonical: "/roadmap",
-      languages: Object.fromEntries(
-        Object.keys(LANDING_LOCALES).map((loc) => [loc, `/${loc}/roadmap`]),
-      ),
+      languages: ALTERNATE_ROADMAP,
     },
     openGraph: {
       title: t.metaTitle,
@@ -764,6 +783,7 @@ export default async function PublicRoadmapPage() {
       lang={lingua}
       data-testid="public-roadmap"
       data-roadmap-version={ROADMAP_VERSION}
+      data-alternate-attesi={Object.keys(ALTERNATE_ROADMAP).length}
       data-revision={revision}
       data-internal-history-count={
         delivered.length + active.length + autonomous.length + planned.length

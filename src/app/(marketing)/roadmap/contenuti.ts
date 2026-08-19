@@ -8,7 +8,9 @@
 //   `request-locale.ts` dice gia' che l'applicazione e' inglese nativa;
 // · l'ITALIANO e' la seconda lingua scritta a mano, perche' era il testo
 //   originale e buttarlo via per ritradurlo dall'inglese sarebbe una perdita;
-// · le altre 72 locale APPOGGIANO L'INGLESE finche' non hanno un testo loro.
+// · le altre 35 locale APPOGGIANO L'INGLESE finche' non hanno un testo loro.
+//   (i locale sono 37, misurati eseguendo `Object.keys(LANDING_LOCALES)`:
+//   un grep ne contava 74 perche' il file dichiara le stesse chiavi due volte)
 //
 // ⚠️ Il ripiego e' su `en`, MAI su `it`: una pagina in italiano servita a chi
 // ha chiesto il polacco e' peggio di una pagina in inglese, perche' l'inglese
