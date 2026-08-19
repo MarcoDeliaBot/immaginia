@@ -1,7 +1,7 @@
 import { RichiesteVotabili } from "./richieste-votabili";
 import type { Metadata } from "next";
 
-import { PAROLA_ROADMAP, percorsoRoadmap } from "@/lib/percorsi-locali";
+import { LANDING_LOCALES } from "@/lib/landing-locales";
 import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
@@ -783,7 +783,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/roadmap",
     languages: Object.fromEntries(
-      Object.keys(PAROLA_ROADMAP).map((lang) => [lang, percorsoRoadmap(lang)]),
+      Object.keys(LANDING_LOCALES).map((loc) => [loc, `/${loc}/roadmap`]),
     ),
   },
   openGraph: {

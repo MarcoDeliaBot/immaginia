@@ -4821,6 +4821,7 @@ const CODA_CANONICA = [
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },
   { voce: 184, nome: "creator proposta economica interna", stato: "Programma Creator proposta economica INTERNA", pubblica: null },
   { voce: 185, nome: "video importato invisibile nuovo", stato: "Il video importato non si vede", pubblica: null },
+  { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **138** | **36** | **82** | **1** | **19** | **96** | **42** |
+| **139** | **37** | **82** | **1** | **19** | **97** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -171,9 +171,10 @@
 | **136** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | La tabella src/lib/percorsi-locali.ts dichiara la parola «roadmap» nelle 36 lingue, grafia nativa (chi legge cirillico vede cirillico); il middleware riscrive i percorsi localizzati sulla rotta vera e semina il cookie… |
 | **137** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
 | **138** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
+| **139** | 🔴 **NON INIZIATA** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il contenuto della roadmap è ancora in italiano e va tradotto in inglese prima, poi nelle altre lingue. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 138 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 139 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1588,6 +1589,16 @@
 **Prossimo passo:** Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo…
 
 **Confine completo:** Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo quasi il doppio, tagliato ai lati; (b) crossOrigin fragile se i file escono da un dominio diverso; (c) /api/files può 503 prima di leggere. ⛔ Regola 8: si indaga, non si corregge di slancio.
+
+---
+
+### 139 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il contenuto della roadmap è ancora in italiano e va tradotto in inglese prima, poi nelle altre lingue.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. La base è inglese; le lingue non tradotte appoggiano l'inglese. Vale per ogni pagina, funzione ed elemento. Il routing è pronto: /{locale}/roadmap. Il contenuto della roadmap è ancora in italiano e va tradotto in inglese prima, poi nelle altre lingue.
 
 ---
 

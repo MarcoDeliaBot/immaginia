@@ -89,15 +89,13 @@ try {
     "la sitemap include /roadmap",
   );
 
-  // ── VOCE 183 (19/8): il percorso parla la lingua di chi legge ──────────
-  // /feuille-de-route, /hoja-de-ruta e /карта-шляху devono SERVIRE la
-  // pagina (riscrittura del middleware) e seminare il cookie della lingua,
-  // cosi' chi li apre vede la pagina gia' nella sua lingua.
+  // ── Percorsi localizzati: /{locale}/roadmap (19/8, ricostruito) ────────
+  // La logica è quella della home: /it_it/roadmap, /pt_pt/roadmap.
+  // Il percorso è sempre "roadmap", cambia il prefisso della lingua.
   for (const [percorso, lingua] of [
-    ["/feuille-de-route", "fr"],
-    ["/hoja-de-ruta", "es"],
-    [encodeURI("/карта-шляху"), "uk"],
-    ["/percorso", "it"],
+    ["/it_it/roadmap", "it"],
+    ["/pt_pt/roadmap", "pt"],
+    ["/ru_ru/roadmap", "ru"],
   ]) {
     const pagina = await browser.newPage();
     try {
@@ -121,10 +119,18 @@ try {
     }
   }
 
-  // gli hreflang dichiarati ci sono tutti, uno per lingua
+  // gli hreflang dichiarati ci sono, uno per locale
   const paginaCanonica = await browser.newPage();
   try {
     await paginaCanonica.goto(BASE_URL + "/roadmap", { waitUntil: "domcontentloaded" });
+    const alternati = await paginaCanonica.$$eval(
+      'link[rel="alternate"][hreflang]',
+      (nodi) => nodi.map((n) => n.getAttribute("hreflang")),
+    );
+    check(alternati.length >= 30, `gli hreflang sono dichiarati (${alternati.length}, attesi >= 30)`);
+  } finally {
+    await paginaCanonica.close();
+  });
     const alternati = await paginaCanonica.$$eval(
       'link[rel="alternate"][hreflang]',
       (nodi) => nodi.map((n) => n.getAttribute("hreflang")),

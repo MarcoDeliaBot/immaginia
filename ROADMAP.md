@@ -421,7 +421,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **120 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **121 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -757,6 +757,7 @@ blocco»), con la **release 103**.
 | **118** | 🟡 **183** — URL localizzate per ogni pagina *(principio di Marco, 19/8; tranche 1 consegnata)* | **Tranche 1 online:** la pagina roadmap risponde al percorso tradotto nella lingua di chi legge — `/feuille-de-route`, `/hoja-de-ruta`, `/карта-шляху`, `/percorso`… 36 lingue, grafia nativa — middleware che riscrive e semina la lingua, hreflang dichiarati. Dove la parola usata davvero è «roadmap» in prestito, il percorso resta quello. **Resta:** estendere il principio a ogni pagina, funzione ed elemento. |
 | **119** | 🟡 **184** — Programma Creator: proposta economica *(INTERNA, 19/8 — decisione di Marco)* | Cinque proposte serie nel corpo della voce: fondo trimestrale a quota di MRR, brief a slot con compenso dichiarato prima, fasce di prezzo con trattenuta solo sugli utenti Free, buoni piattaforma come ponte, anticipi riconoscibili. Soglie e percentuali sono decisioni di Marco; al pubblico intanto filosofia, che cosa ci sarà e quando. |
 | **120** | 🐛 **185** — il video importato non si vede *(segnalato da Marco il 19/8)* | ⛔ Non si corregge di slancio: manca il file. Già misurato: la 177 è online; la prova ha un filmato solo; scaleToWidth annullato da scaleToHeight; crossOrigin fragile; /api/files può 503. |
+| **121** | 🔴 **186** — tradurre tutto in tutte le lingue *(ordinato da Marco il 19/8)* | La roadmap pubblica parte dall'inglese come base; le lingue non tradotte appoggiano l'inglese. Questo vale per OGNI pagina, funzione ed elemento di Immaginia. Il percorso è /{locale}/roadmap: stesso prefisso della home. |
 
 ---
 
@@ -978,6 +979,8 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 184 | **Programma Creator — proposta economica (INTERNA)** — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»* | **Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco.** **Tipi: 🔧 decisione di prodotto + economia.** La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. **A · Fondo Creator trimestrale:** si apre quando l'MRR ≥ 2.000 €/mese per tre mesi consecutivi, al 5% dell'MRR; sale al 10% a MRR ≥ 10.000 €. Ripartito col registro degli utilizzi (creato→personalizzato→esportato), tetto del 25% del fondo per creator per trimestre — niente winner-take-all — pagamento posticipato, soglia minima 25 € (sotto, accumula). **B · Brief editoriali a slot:** quattro al mese all'inizio, compenso fisso dichiarato PRIMA (80–250 € a complessità), budget max 3% MRR, scelta per reputazione più revisione, rifiuti motivati. **C · Fasce di prezzo dei modelli Creator:** prezzo libero dentro fasce (0–19 €) quando esisterà il marketplace; trattenuta del 30% solo sulle vendite a utenti Free; per Pro/Ultra il modello è incluso e il creator è pagato a fisso-per-utilizzo dal fondo A. **D · Buoni piattaforma (ponte, da subito):** mesi Pro e quota AI come micro-premi per traguardi verificati — costano a margine, non cassa, e permettono di partire prima della soglia MRR. **E · Anticipi una tantum:** ai contributor più solidi dopo due trimestri di registro, ~150 € riconoscibili sul fondo A futuro. **Decisioni di Marco:** soglie e percentuali; forma contrattuale (collaborazione occasionale vs partita IVA — nota del legale); paese fiscale di partenza. |
 
 | 185 | **Il video importato non si vede** — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»* | **Stato: 🔴 REGISTRATA, in attesa del file.** Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) `scaleToWidth` annullato da `scaleToHeight` — un 16:9 su foglio quadrato esce largo quasi il doppio, tagliato ai lati; (b) `crossOrigin` fragile se i file escono da un dominio diverso; (c) `/api/files` può 503 prima di leggere. ⛔ Regola 8: si indaga, non si corregge di slancio. |
+
+| 186 | **Tradurre tutto in tutte le lingue** — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»* | **Stato: 🔴 NON INIZIATA.** La base è inglese; le lingue non tradotte appoggiano l'inglese. Vale per ogni pagina, funzione ed elemento. Il routing è pronto: `/{locale}/roadmap`. Il contenuto della roadmap è ancora in italiano e va tradotto in inglese prima, poi nelle altre lingue. |
 
 ### Non miei — aspettano qualcosa che non ho
 
