@@ -82,7 +82,7 @@ const PARZIALI = new Set([
   "67", "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92", "107", "137",
   "95", "96", "97", "100", "101", "102", "110", "112", "113", "115",
   "117", "121", "122", "123", "125", "126", "127", "128",
-  "106", "119", "120", "130", "132", "133", "134", "136", "139", "140",
+  "106", "119", "120", "130", "132", "134", "136", "139", "140",
   // 14/8: la 105 e' implementata, verificata e integrata localmente su main
   // — build di produzione verde e prova anonima 60/60 — ma NON inviata e non
   // rilasciata: nessun deploy, nessuna verifica in produzione. «Parziale» e'
@@ -90,13 +90,12 @@ const PARZIALI = new Set([
   // non iniziate avrebbe fatto dire alla stessa riga due cose opposte.
   // ⚠️ E il testo non nomina piu' l'assenza di commit: e' una frase che si
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
-  "105",
   "142", "143", "145", "146", "147",
   // 16/8: le tre richieste video/audio di Marco NON sono a zero, ed e' la cosa
   // che la misura ha corretto. «Estrai audio» esiste gia' (158), un video si
   // inserisce gia' nello Studio Video (159) e un audio entra gia' come musica
   // di sottofondo (160): quello che manca e' scritto voce per voce.
-  "158", "159", "160",
+  "159", "160",
   // 17/8: la 157 entra qui. Il commento che stava in questa riga diceva che
   // restava fuori «perche' li' non e' consegnato niente, perche' chiede di
   // TOGLIERE un accesso»: era vero il 16/8 e non lo e' piu'. Marco si e'
@@ -149,7 +148,6 @@ const PROSSIMI_ESPLICITI = new Map([
   ["100", "Eseguire un acquisto controllato e verificare che il prezzo del primo anno non torni dopo interruzione o riattivazione; il codice è pronto, manca la prova Stripe viva."],
   ["101", "Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva."],
   ["102", "Completare email e procedura di preavviso, poi verificarle su un aumento simulato senza cambiare il prezzo di nessun cliente reale."],
-  ["105", "Il codice esiste ed e' verificato in locale (build di produzione verde, prova anonima 60/60 in una sola esecuzione). Integrata localmente su main il 14/8 con i commit 215ae927 (prerequisito TypeScript) e 84937fb0 (la voce). Restano il push coordinato, il rilascio e la verifica in produzione: fino ad allora nulla e' pubblicato."],
   // 17/8: il passo che stava qui chiedeva di «fissare o sostituire il percorso
   // di generazione che oggi restituisce 1024×1024». Era vero fino al 16/8 e non
   // lo e' piu': lo Space ufficiale e' la strada primaria e unica, i cinque
@@ -177,7 +175,6 @@ const PROSSIMI_ESPLICITI = new Map([
   ["129", "Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione."],
   ["130", "Usare il rapporto aggiornato per redigere Privacy, Condizioni, AUP, Gallery, archivio separato, ricorsi e procedura autorità; attivare solo dopo revisione di un legale italiano e traduzioni."],
   ["132", "Creare un provider globale Giorno/Notte/Sistema, migrare le superfici a token comuni, persistere la scelta e provare tutte le pagine chiave in entrambi i temi senza lampi o contrasti insufficienti."],
-  ["133", "Inventariare ogni limite per piano e spostarlo in una configurazione Admin server-side versionata; collegare API, account e prezzi alla stessa fonte con validazione, audit e ripristino."],
   ["134", "Prototipare due sessioni sullo stesso progetto con presenza e CRDT, confrontare trasporto gestito e VPS su costi/affidabilità, poi provare convergenza, permessi e riconnessione senza perdite."],
   ["135", "Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità."],
   ["136", "Completare il prototipo del core PhotoBook e della prima proposta intelligente: import robusto, curation, famiglie estetiche, geometria unica editor/PDF e prova di stampa. Non introdurre un secondo canvas o renderer senza una misura che lo giustifichi."],

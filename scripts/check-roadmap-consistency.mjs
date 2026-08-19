@@ -4642,7 +4642,6 @@ const CODA_CANONICA = [
   // 6/8: RITROVATA rileggendo due mesi di conversazioni. Chiesta il 25/7
   // insieme all'audit SEO e mai entrata in coda: delle cinque cose chieste
   // quel giorno, quattro consegnate e questa sparita.
-  { voce: 63, nome: "Core Web Vitals veri", stato: "Core Web Vitals veri del sito vivo", pubblica: null },
   // ── 6/8: LE TREDICI RITROVATE rileggendo 557 messaggi dal 18 giugno ─────
   // Marco: «hai gia' saltato almeno 10 funzionalita' da inserire nella roadmap,
   // e tu hai accesso solo a questa ultima chat». Le chat vecchie pero' sono su
@@ -4699,12 +4698,10 @@ const CODA_CANONICA = [
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
   // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
   // interne finche' non sono consegnate: un audit non diventa una promessa.
-  { voce: 105, nome: "demo senza salvataggio o condivisione", stato: "Demo senza salvataggio, condivisione o esportazione", pubblica: null },
   // 13/8: il collaudo vivo ha riaperto la 106. Misurare e rifiutare un file
   // quadrato e' corretto, ma non consegna il rapporto richiesto: in produzione
   // tutti e quattro i preset non quadrati sono tornati 1024x1024.
   { voce: 106, nome: "proporzioni native realmente generate", stato: "Proporzioni native realmente generate", pubblica: "Formati nativi verificati" },
-  { voce: 131, nome: "conservazione immagini generate: errore visibile e riprova", stato: "Conservazione delle immagini generate: errore visibile, telemetria e riprova", pubblica: null },
   { voce: 107, nome: "prompt italiani ottimizzati", stato: "Prompt italiani ottimizzati prima della generazione", pubblica: null },
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
   { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
@@ -4734,7 +4731,6 @@ const CODA_CANONICA = [
   // usa il prodotto; la matrice Admin resta interna. La rimozione e' pubblica,
   // mentre il dettaglio dell'archivio vive in Privacy e nelle procedure.
   { voce: 132, nome: "tema giorno notte globale", stato: "Modalita giorno e notte in tutto il sito", pubblica: "Modalita' giorno e notte in tutto il sito" },
-  { voce: 133, nome: "limiti dei piani governati dall Admin", stato: "Limiti Free Pro e Ultra governati dall Admin", pubblica: null },
   { voce: 134, nome: "collaborazione simultanea C4", stato: "Collaborazione simultanea come Google Docs e Canva", pubblica: "Modifica in tempo reale con più persone" },
   { voce: 135, nome: "rimozione cliente e archivio separato", stato: "Rimuovi dalla raccolta e conserva nell archivio legale", pubblica: "Rimuovere un'immagine dalla propria raccolta" },
   // 13/8: iniziativa PhotoBook chiesta direttamente da Marco. L'audit e' gia'
@@ -4781,7 +4777,6 @@ const CODA_CANONICA = [
   // un perimetro provato, e la 157 e' una RIDUZIONE di privilegio — annunciare
   // su www.immaginia.com chi entra nel pannello non aiuta nessuno.
   { voce: 157, nome: "solo il superuser entra nel pannello admin", stato: "Solo il superuser entra nel pannello /Admin", pubblica: null },
-  { voce: 158, nome: "convertire un video in audio", stato: "Convertire un video in audio", pubblica: null },
   { voce: 159, nome: "inserire un video in un progetto grafico", stato: "Inserire un video in un progetto grafico", pubblica: null },
   { voce: 160, nome: "importare un audio", stato: "Importare un audio", pubblica: null },
   // 17/8: quattro DECISIONI di Marco registrate come voci. `pubblica` non e'
@@ -4823,9 +4818,6 @@ const CODA_CANONICA = [
   // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
   { voce: 177, nome: "video caricato invisibile", stato: "Il video caricato non si vede", pubblica: null },
   { voce: 178, nome: "quarantena controllo negativo", stato: "Quarantena dichiarata: controllo negativo della community", pubblica: null },
-  { voce: 179, nome: "contratti diversi fillFrame addImage", stato: "fillFrameWithImage e addImage hanno due contratti diversi", pubblica: null },
-  { voce: 180, nome: "trascinamento silenzioso", stato: "Il trascinamento nella cella fallisce in silenzio", pubblica: null },
-  { voce: 181, nome: "client error senza tetto", stato: "ProductAnalytics spedisce client_error senza tetto né antirimbalzo", pubblica: null },
   { voce: 182, nome: "registro corse pubblicazione", stato: "Il registro delle corse di pubblicazione", pubblica: null },
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },
   { voce: 184, nome: "creator proposta economica interna", stato: "Programma Creator proposta economica INTERNA", pubblica: null },
