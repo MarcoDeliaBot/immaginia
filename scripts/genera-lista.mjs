@@ -110,12 +110,12 @@ const PARZIALI = new Set([
   "157",
 ]);
 const IN_LAVORAZIONE = new Set(["138"]);
-const BLOCCATE = new Set(["11", "22", "26", "54", "73", "79"]);
+const BLOCCATE = new Set(["11", "22", "26", "73", "79"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
 // accenderlo, spendere, firmare o approvarlo su un servizio di terzi.
 const CONDIVISE_CON_MARCO = new Set([
-  "10", "22", "25", "26", "33", "54", "73", "79", "89", "92", "93",
+  "10", "22", "25", "26", "33", "73", "79", "89", "92", "93",
   "100", "101", "102", "119", "120",
   // 17/8, POMERIGGIO: la 164 esce da qui. Ci era entrata la mattina perche' la
   // visibilita' dei modelli dati alla comunita' era una decisione commerciale
@@ -195,7 +195,25 @@ const PROSSIMI_ESPLICITI = new Map([
   ["164", "Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile."],
 ]);
 
+// ── LA GRAMMATICA DEI SIMBOLI (19/8, censita non indovinata) ─────────────────
+// Sei simboli in tutta la graduatoria: 🟡(33) 🔴(15) 🟠(5) 🔶(3) 🐛(2) 🔵(1).
+// Ognuno dice il suo stato. Un simbolo NUONO deve rompere il controllo, non
+// produrre silenziosamente «non iniziata» — è la lezione della 177.
+const SIMBOLI_STATO = {
+  "🟡": "parziale",
+  "🟠": "parziale",
+  "🔶": "parziale",
+  "🐛": "parziale",
+  "🔵": "in_lavorazione",
+  "⛔": "bloccata",
+  "🔴": "non_iniziata",
+};
+const SIMBOLI_NOTI = new Set([...Object.keys(SIMBOLI_STATO), ""]);
+
 const profiloVoce = (voce, simbolo = "") => {
+  if (!SIMBOLI_NOTI.has(simbolo)) {
+    throw new Error(`simbolo sconosciuto in graduatoria: «${simbolo}» (voce ${voce}) — aggiungilo a SIMBOLI_STATO o correggi la riga`);
+  }
   const id = String(voce).replace(/[a-z]$/i, "");
   // ⚠️ I TRE SET SONO OVERRIDE, NON FONTE (19/8). Prima la sola fonte:
   // chi non compariva in nessuno dei tre era «non iniziata» per esclusione.
@@ -208,13 +226,7 @@ const profiloVoce = (voce, simbolo = "") => {
       ? "in_lavorazione"
       : PARZIALI.has(id)
         ? "parziale"
-        : simbolo === "🔵"
-          ? "in_lavorazione"
-          : simbolo === "🟡" || simbolo === "🟠"
-            ? "parziale"
-            : simbolo === "⛔"
-              ? "bloccata"
-              : "non_iniziata";
+        : SIMBOLI_STATO[simbolo] ?? "non_iniziata";
   const chi = CONDIVISE_CON_MARCO.has(id)
     ? "🤝 Io + Marco"
     : CONDIVISE_CON_ESTERNI.has(id)

@@ -4613,7 +4613,6 @@ const CODA_CANONICA = [
   // indicizzata e' il modo piu' rapido per trovarlo gia' preso, a un prezzo
   // deciso da chi l'ha letto. Restano tracciate, e non pubblicate.
   { voce: 53, nome: "registrazione del marchio", stato: "Ricerca legale sul marchio Immaginia", pubblica: null },
-  { voce: 54, nome: "dominio breve alternativo", stato: "Dominio breve alternativo", pubblica: null },
   // ⚠️ LA 55 E' PUBBLICA, al contrario di 51 e 52 che sono riorganizzazioni di
   // menu: e' l'unica delle cinque che cambia cio' che una persona VEDE mentre
   // lavora, quindi e' l'unica che sia una notizia per chi usa Immaginia.
@@ -4821,6 +4820,7 @@ const CODA_CANONICA = [
   { voce: 182, nome: "registro corse pubblicazione", stato: "Il registro delle corse di pubblicazione", pubblica: null },
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },
   { voce: 184, nome: "creator proposta economica interna", stato: "Programma Creator proposta economica INTERNA", pubblica: null },
+  { voce: 185, nome: "video importato invisibile nuovo", stato: "Il video importato non si vede", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
