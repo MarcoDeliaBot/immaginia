@@ -5081,6 +5081,90 @@ check(
   "il comando che ripara la lista esiste (npm run lista)",
 );
 
+// ═══════════════════════════════════════════════════════════════════════════
+// L'ESTRATTORE DEI SIMBOLI VEDE ANCHE CIÒ CHE NON CONOSCE (19/8, correttivo)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// La guardia sui simboli stava a valle di un estrattore che cercava solo sei
+// simboli scritti a mano due volte: 🐛 e 🔶 uscivano dal filtro come stringa
+// vuota, e la stringa vuota risultava un simbolo noto. Così le voci 168, 177
+// e 185 aprivano come «NON INIZIATE» nei commit che le creavano, e un simbolo
+// nuovo (📎 su X11, ⚠️ su X20) attraversava tutto in silenzio. Dal 19/8
+// l'estrattore accetta qualunque pittografico ALL'INIZIO della cella e lo
+// convalida contro la tavola SIMBOLI_STATO: la guardia vede anche ciò che non
+// conosce. Misurato lo stesso giorno: 60 righe su 121 non portano simbolo,
+// quindi l'assenza è una REGOLA dichiarata (assenza = non iniziata, salvo
+// override dei tre Set), non un errore — romperebbe la generazione su metà
+// coda. Le prove qui sotto sono volutamente negative dove conta.
+const rilancia = (fn) => {
+  try {
+    fn();
+    return null;
+  } catch (errore) {
+    return errore;
+  }
+};
+{
+  const risultatoSimboli = costruisciLista(roadmap, "");
+  const statoIn = (risultato, id) =>
+    risultato.attive.find((v) => String(v.id) === String(id))?.stato ?? "(voce non trovata)";
+  check(
+    statoIn(risultatoSimboli, 168) === "parziale" &&
+      statoIn(risultatoSimboli, 177) === "parziale" &&
+      statoIn(risultatoSimboli, 185) === "parziale",
+    `i tre 🐛 (168, 177, 185) escono «parziale» dalla riga, non più «non iniziata» (168: ${statoIn(risultatoSimboli, 168)})`,
+  );
+  // Il simbolo è DAVVERO la fonte dello stato: toglierlo dalla riga della 185
+  // (che non sta in nessun override) deve farla scivolare su «non iniziata»
+  // — per la regola dichiarata, non per un incidente del filtro.
+  const senzaSimbolo = roadmap.replace("| 🐛 **185** —", "| **185** —");
+  let listaSenza = null;
+  if (senzaSimbolo !== roadmap) {
+    try {
+      listaSenza = costruisciLista(senzaSimbolo, "");
+    } catch {
+      listaSenza = null;
+    }
+  }
+  check(
+    listaSenza !== null && statoIn(listaSenza, 185) === "non_iniziata",
+    "una riga senza simbolo vale «non iniziata»: la regola dichiarata è il comportamento vero",
+  );
+  // E un simbolo che la tavola non conosce rompe la generazione invece di
+  // attraversarla in silenzio: è la prova che la guardia è DENTRO l'estrattore.
+  const simboloNuovo = roadmap.replace("| 🐛 **185** —", "| 📌 **185** —");
+  const erroreSimboloNuovo = simboloNuovo !== roadmap ? rilancia(() => costruisciLista(simboloNuovo, "")) : null;
+  check(
+    erroreSimboloNuovo !== null && String(erroreSimboloNuovo.message).includes("simbolo sconosciuto"),
+    "un simbolo nuovo in graduatoria rompe la generazione con un errore che lo nomina",
+  );
+  // La stessa guardia sulla colonna stato degli interventi esterni: 📎 era il
+  // caso reale di X11, che lesse «IN ATTESA DI UN FILE» come «non iniziata»
+  // senza che nessun controllo se ne accorgesse.
+  const xConGraffetta = roadmap.replace("⛔ **IN ATTESA DI UN FILE**", "📌 **IN ATTESA DI UN FILE**");
+  const erroreGraffetta = xConGraffetta !== roadmap ? rilancia(() => costruisciLista(xConGraffetta, "")) : null;
+  check(
+    erroreGraffetta !== null,
+    "un simbolo fuori tavola nella colonna stato degli «X» rompe la generazione",
+  );
+  // Il censimento dei simboli si CALCOLA a ogni corsa: copre tutte le righe
+  // numerate. Il conteggio scritto a mano in un commento invecchiava nel
+  // commit che lo scriveva («🐛(2)» ed erano 3, misurato il 19/8).
+  const sommaCensimento = Object.values(risultatoSimboli.censimentoSimboli).reduce((a, b) => a + b, 0);
+  check(
+    sommaCensimento === RIGHE_ORDINE.length,
+    `il censimento dei simboli copre tutte le righe numerate (${sommaCensimento} su ${RIGHE_ORDINE.length})`,
+  );
+  // Le DUE numerazioni di posizione sono dichiarate dove vivono: chi legge la
+  // graduatoria o la lista sa quale delle due sta contando.
+  check(
+    roadmap.includes("Come si contano le posizioni qui:") &&
+      risultatoSimboli.testo.includes("Come si contano le posizioni qui:"),
+    "le due numerazioni di posizione sono dichiarate, nella graduatoria e nella lista generata",
+  );
+}
+
 // La ricerca legale e le istruzioni di Marco non devono tornare a essere due
 // code invisibili. Il rapporto è una prova richiamata dalla voce 130; il file
 // operativo di Marco deve dichiarare che l'ordine vero vive in DOVE-SIAMO.

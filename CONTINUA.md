@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **18 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **19 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,51 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 19 agosto 2026 (pomeriggio) — ZCode: l'estrattore dei simboli vede anche ciò che non conosce
+
+*(ramo `zcode/simboli-genera-lista`, worktree `simboli-genera-lista`. Correttivo
+alle prime tre affermazioni false del rapporto della sessione precedente.)*
+
+**Il difetto, confermato misurandolo e non leggendolo.** La guardia sui simboli
+della graduatoria stava a valle di un estrattore che cercava solo sei simboli,
+scritti a mano due volte: 🐛 e 🔶 ne uscivano come stringa vuota, e la stringa
+vuota risultava un simbolo noto. Le voci 168, 177 e 185 nascevano «NON
+INIZIATE» nei commit che le aprivano; 📎 (X11) e ⚠️ (X20) attraversavano in
+silenzio la colonna stato degli interventi esterni e uscivano «non iniziata».
+
+**La cura.** L'estrattore accetta ora qualunque pittografico ALL'INIZIO della
+cella e lo convalida contro `SIMBOLI_STATO`. Misurato prima di scriverla: le 61
+righe con simbolo lo hanno TUTTE all'inizio della cella, e nessuna cella
+contiene pittografici fuori tavola — quindi l'ancoraggio è sicuro, e un
+simbolo nato domani rompe la generazione con un errore che lo nomina. Il
+censimento dei simboli non è più scritto in un commento (diceva «🐛(2)» ed
+erano 3, invecchiato nel commit che lo scriveva): si calcola e si stampa a ogni
+generazione. Le due numerazioni di posizione — la graduatoria numera solo le
+voci numerate, la lista mescola tutto da 1 a N — sono dichiarate entrambe
+nell'intestazione che le mostra.
+
+**L'assenza è dichiarata, non subita.** 60 righe su 121 non portano simbolo:
+renderle un errore romperebbe la generazione su metà della coda. La regola
+scritta in `genera-lista.mjs` dice che una riga senza simbolo vale «non
+iniziata», salvo override dei tre Set — e una prova nel cancello la verifica in
+entrambi i versi: tolta la 🐛 alla 185, la voce scivola su «non iniziata».
+
+**X11 e X20.** 📎 e ⚠️ spariscono: la colonna stato usa solo i simboli della
+legenda. X11 «IN ATTESA DI UN FILE» e X20 «IN PAUSA» diventano ⛔ con le parole
+intatte — «aspetta una decisione, un dato o un servizio esterno» è già la
+definizione della legenda per ⛔, quindi le parole portano la sfumatura e il
+simbolo lo stato. Guardati i 18 «X» aperti prima di decidere: uno aspetta un
+file (X11), uno una data (X06), uno dati (X09), uno account (X07), gli altri
+decisioni, legale o azioni esterne — la differenza la dicono le parole della
+cella, non serve un simbolo nuovo. Effetto sui numeri della lista: 168, 177 e
+185 da non iniziate a parziali; X11 e X20 da non iniziate a bloccate; 139
+attive invariate (32 non iniziate, 85 parziali, 1 in lavorazione, 21 bloccate).
+
+**Prove:** cancello di coerenza **927/927** con sei prove nuove — i tre 🐛
+escono parziali; l'assenza dichiarata è il comportamento vero; un simbolo
+nuovo rompe la generazione; un simbolo fuori tavola negli «X» la rompe; il
+censimento copre tutte le righe numerate; le due numerazioni sono dichiarate.
 
 ## 17 agosto 2026 (sera, integrazione) — i tre rami fermi entrano nel main locale
 

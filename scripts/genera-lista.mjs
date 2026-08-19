@@ -196,9 +196,12 @@ const PROSSIMI_ESPLICITI = new Map([
 ]);
 
 // ── LA GRAMMATICA DEI SIMBOLI (19/8, censita non indovinata) ─────────────────
-// Sei simboli in tutta la graduatoria: 🟡(33) 🔴(15) 🟠(5) 🔶(3) 🐛(2) 🔵(1).
-// Ognuno dice il suo stato. Un simbolo NUONO deve rompere il controllo, non
-// produrre silenziosamente «non iniziata» — è la lezione della 177.
+// Il censimento NON è scritto qui: si calcola a ogni generazione e lo stampa
+// l'esecuzione (19/8, correttivo: il commento diceva «🐛(2)» ed erano 3,
+// invecchiato nel commit che lo creava — un numero scritto a mano invecchia
+// come tutti i numeri scritti a mano). Ogni simbolo della tavola dice il suo
+// stato. Un simbolo NUOVO deve rompere la generazione, non produrre
+// silenziosamente «non iniziata» — è la lezione della 177.
 const SIMBOLI_STATO = {
   "🟡": "parziale",
   "🟠": "parziale",
@@ -208,6 +211,20 @@ const SIMBOLI_STATO = {
   "⛔": "bloccata",
   "🔴": "non_iniziata",
 };
+// L'estrattore nasce dalla TAVOLA, non da un secondo elenco scritto a mano
+// (19/8, correttivo): prima cercava solo 🔴🟡🟠🔵⛔✅, e 🐛/🔶 attraversavano
+// il filtro in silenzio — le voci 168, 177 e 185 risultavano «non iniziate»
+// nel commit che le creava. Qui sotto il simbolo si legge dalla POSIZIONE, non
+// dall'identità: qualunque pittografico all'inizio della cella viene estratto
+// e poi confrontato con la tavola, così la guardia vede anche il simbolo che
+// non conosce. Misurato il 19/8: le 61 righe con simbolo lo hanno TUTTE
+// all'inizio della cella, e nessuna cella contiene pittografici fuori tavola.
+const REGEX_SIMBOLO = /^\s*(\p{Extended_Pictographic})/u;
+// ⚠️ L'ASSENZA È DICHIARATA, NON SUBITA (19/8, misurato): 60 righe su 121
+// della graduatoria non portano simbolo. Renderle un errore romperebbe la
+// generazione su metà coda: la regola dichiara invece che una riga senza
+// simbolo vale «non iniziata», salvo override dei tre Set. È una scelta
+// scritta, non un incidente silenzioso: la prova sta nel cancello di coerenza.
 const SIMBOLI_NOTI = new Set([...Object.keys(SIMBOLI_STATO), ""]);
 
 const profiloVoce = (voce, simbolo = "") => {
@@ -255,12 +272,22 @@ const prossimoPasso = (dettaglio, motivo) => {
   return riduci(azione || dettaglio || motivo);
 };
 
+// La colonna stato degli interventi esterni usa la STESSA tavola dei simboli
+// (più ✅, che lì è frequente e qui non è uno stato della coda). Correttivo
+// 19/8: prima mappava quattro simboli con includes() e tutto il resto — 📎,
+// ⚠️, un simbolo nato domani — cadeva in silenzio su «non iniziata». La
+// riga X11 è stata l'ultimo caso: «IN ATTESA DI UN FILE» letto come non
+// iniziato. Ora il simbolo iniziale si convalida contro la tavola: se non lo
+// conosce, la generazione si ferma e lo dice.
+const SIMBOLI_STATO_ESTERNI = { ...SIMBOLI_STATO, "✅": "completata" };
 const statoDaCella = (cella) => {
-  if (cella.includes("✅")) return "completata";
-  if (cella.includes("🔵")) return "in_lavorazione";
-  if (cella.includes("🟡")) return "parziale";
-  if (cella.includes("⛔")) return "bloccata";
-  return "non_iniziata";
+  const simbolo = cella.match(REGEX_SIMBOLO)?.[1] ?? "";
+  if (!(simbolo in SIMBOLI_STATO_ESTERNI)) {
+    throw new Error(
+      `simbolo «${simbolo || "(nessuno)"}» non in tavola nella colonna stato degli interventi esterni: «${cella}» — usa un simbolo della legenda`,
+    );
+  }
+  return SIMBOLI_STATO_ESTERNI[simbolo];
 };
 
 /**
@@ -287,9 +314,21 @@ export const costruisciLista = (roadmap, oggi) => {
     // stato. Fino a ieri lo decidevano solo i tre Set scritti a mano, e una
     // voce che nessuno aveva aggiunto a un Set risultava «non iniziata» per
     // esclusione — anche quando la sua correzione era già online (la 177).
-    const simbolo = (m[2].match(/[🔴🟡🟠🔵⛔✅⚠️]/u)?.[1] ?? m[2].match(/🔴|🟡|🟠|🔵|⛔|✅/u)?.[0] ?? "").trim();
+    // Il simbolo sta all'inizio della cella e si estrae QUALSIASI pittografico
+    // iniziale: sarà profiloVoce a rifiutarlo se la tavola non lo conosce
+    // (correttivo 19/8: la vecchia regex cercava solo sei simboli noti e non
+    // vedeva né 🐛 né 🔶 — la guardia era a valle di un estrattore cieco).
+    const simbolo = (m[2].match(REGEX_SIMBOLO)?.[1] ?? "").trim();
     return { pos: Number(m[1]), voce, titolo, perche: pulisci(m[3]), simbolo };
   });
+  // IL CENSIMENTO SI CALCOLA E SI STAMPA, NON SI SCRIVE NEL COMMENTO
+  // (19/8): «🟡(33) 🔴(15) 🐛(2)…» era già sbagliato nel commit che
+  // lo scriveva. Qui è la fotografia di quest'esecuzione, niente di più.
+  const censimentoSimboli = POSIZIONI.reduce((contatori, p) => {
+    const chiave = p.simbolo || "(nessun simbolo)";
+    contatori[chiave] = (contatori[chiave] ?? 0) + 1;
+    return contatori;
+  }, {});
 
   // Se una voce chiude, non può restare per mesi in un insieme di stato o di
   // responsabilità. È la stessa protezione già usata per l'ordine canonico:
@@ -439,6 +478,13 @@ export const costruisciLista = (roadmap, oggi) => {
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
+> **Come si contano le posizioni qui:** le posizioni di questa lista numerano
+> TUTTE le attività aperte — voci numerate e interventi esterni «X» insieme,
+> da 1 a N senza salti. La graduatoria interna di \`ROADMAP.md\` numera invece
+> SOLO le voci numerate, e gli «X» vi si infilano con un ordine decimale: la
+> stessa voce può avere due posizioni diverse, e tutte e due sono giuste
+> (19/8: dichiarato dopo che l'ambiguità era già costata tempo una volta).
+>
 > Aggiornato: ${oggi}
 
 ## Legenda fissa
@@ -528,6 +574,8 @@ recente alla più antica. Il dettaglio e le prove restano in \`ROADMAP.md\`.
     bloccate: conteggi.bloccata,
     completate: COMPLETATE.length,
     storico: STORICO_UNICO.length,
+    censimentoSimboli,
+    attive: ATTIVE,
   };
 };
 
@@ -541,10 +589,14 @@ const eseguito = process.argv[1] && pathToFileURL(process.argv[1]).href === impo
 if (eseguito) {
   const roadmap = readFileSync(path.join(root, "ROADMAP.md"), "utf8");
   const oggi = process.env.DATA_LISTA || new Date().toISOString().slice(0, 10);
-  const { testo, aperte, bloccate, completate, storico } = costruisciLista(roadmap, oggi);
+  const { testo, aperte, bloccate, completate, storico, censimentoSimboli } = costruisciLista(roadmap, oggi);
   writeFileSync(path.join(root, PERCORSO_LISTA), testo, "utf8");
+  const censimento = Object.entries(censimentoSimboli)
+    .map(([simbolo, quante]) => `${simbolo}(${quante})`)
+    .join(" ");
   console.log(
     `✓ ${PERCORSO_LISTA} — ${aperte} attive, ${bloccate} bloccate, ` +
       `${completate} completate correnti, ${storico} consegne nello storico`,
   );
+  console.log(`  censimento simboli della graduatoria: ${censimento}`);
 }
