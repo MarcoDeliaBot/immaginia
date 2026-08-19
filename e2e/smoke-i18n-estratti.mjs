@@ -72,6 +72,8 @@ const PAGINE = {
   settings: ["/demo"],
   cockpit: ["/dev/dashboard-preview"],
   dash: ["/dev/dashboard-preview"],
+  // voce 132, 19/8: il selettore tema vive nella barra della Dashboard
+  tema: ["/dev/dashboard-preview"],
   social: ["/gallery", "/dev/dashboard-preview"],
   // ── Il gruppo nato il 13/8 con la voce 36 ──────────────────────────────
   // ⚠️ Le chiavi `contatti.*` vivono dentro `en-social.ts`, ma qui i gruppi si
