@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **130** | **42** | **72** | **1** | **15** | **95** | **35** |
+| **130** | **33** | **81** | **1** | **15** | **95** | **35** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -35,11 +35,11 @@
 |---:|---|---|---:|---|---|
 | **1** | 🟡 **PARZIALE** | 🤖 Io | **106** | **Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*** | Lo Space ufficiale e' integrato in locale e verificato con i test. Restano la pubblicazione ufficiale e la prova autenticata dei cinque preset sui byte reali: finche' quella prova non e' verde la voce resta parziale. |
 | **2** | 🟡 **PARZIALE** | 🤖 Io | **132** | **Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*** | Creare un provider globale Giorno/Notte/Sistema, migrare le superfici a token comuni, persistere la scelta e provare tutte le pagine chiave in entrambi i temi senza lampi o contrasti insufficienti. |
-| **3** | 🔴 **NON INIZIATA** | 🌍 Io + esterno | **135** | **Rimuovi dalla mia raccolta, conserva nell'archivio legale — *chiesta da Marco il 13/8*** | Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità. |
+| **3** | 🟡 **PARZIALE** | 🌍 Io + esterno | **135** | **Rimuovi dalla mia raccolta, conserva nell'archivio legale — *chiesta da Marco il 13/8*** | Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità. |
 | **4** | 🟡 **PARZIALE** | 🤖 Io | **134** | **Collaborazione simultanea come Google Docs e Canva — *richiesta precedente di Marco, riconfermata il 13/8*** | Prototipare due sessioni sullo stesso progetto con presenza e CRDT, confrontare trasporto gestito e VPS su costi/affidabilità, poi provare convergenza, permessi e riconnessione senza perdite. |
 | **5** | 🟡 **PARZIALE** | 🤖 Io | **157** | **Chi entra nel pannello /Admin: admin e superuser — *chiesta da Marco il 16/8, corretta da lui il 17/8*** | Resta la pubblicazione dal pannello Admin e la verifica contro il database vero: da questo clone DATABASE_URL non punta a Neon, quindi il ruolo di un utente qui non si può leggere. |
 | **6** | 🟡 **PARZIALE** | 🤖 Io | **107** | **Prompt italiani ottimizzati prima della generazione — *chiesta da Marco l'11/8, assenza verificata*** | Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce. |
-| **7** | 🔴 **NON INIZIATA** | 🌍 Io + esterno | **109** | **Salvataggio visibile su Google Drive — *chiesto da Marco l'11/8, non esiste ancora*** | Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google. |
+| **7** | 🟡 **PARZIALE** | 🌍 Io + esterno | **109** | **Salvataggio visibile su Google Drive — *chiesto da Marco l'11/8, non esiste ancora*** | Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google. |
 | **8** | 🟡 **PARZIALE** | 🤖 Io | **110** | **Qualità verificabile del preset Render 3D — *verifica chiesta da Marco l'11/8*** | Costruire una raccolta fissa di scene e un confronto su geometria, materiali, luce, fedeltà e proporzioni, così ogni cambio di modello rende visibile un peggioramento. |
 | **9** | 🟡 **PARZIALE** | 🤖 Io | **136** | **Immaginia PhotoBook: da fotografie a un libro già bello — *chiesta direttamente da Marco il 13/8; prima fase dell'audit completata*** | Completare il prototipo del core PhotoBook e della prima proposta intelligente: import robusto, curation, famiglie estetiche, geometria unica editor/PDF e prova di stampa. Non introdurre un secondo canvas o renderer senza una misura che lo giustifichi. |
 | **10** | 🟡 **PARZIALE** | 🤖 Io | **137** | **Versione online e data dell'ultimo aggiornamento nel pannello Admin e nel footer — *chiesta da Marco il 14/8 durante l'audit della pubblicazione*** | Definire una ricevuta canonica dell'ultimo deploy riuscito e far leggere la stessa sorgente ad Admin e footer; distinguere sempre versione online e checkout in preparazione, con prove su successo, fallimento e commit locale avanti. |
@@ -109,7 +109,7 @@
 | **74** | 🟡 **PARZIALE** | 🤖 Io | **96** | **I limiti scritti sulla pagina di confronto non sono quelli veri — *chiesta il 2/8*** | Due cose, tutte e due in casa: (a) un limite giornaliero non esiste nel codice, quindi o si costruisce o si smette di scriverlo; (b) il numero che sta sulla pagina non è quello che il codice applica — cioè una riga falsa… |
 | **75** | 🟡 **PARZIALE** | 🤖 Io | **97** | **La collezione «poster che dicono qualcosa» — *idea di Marco del 29/7*** | Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano modelli veri dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con il modello scaricabile di cui parla. ⚠️ Si… |
 | **76** | 🟡 **PARZIALE** | 🌍 Io + esterno | **117** | **Registro completo delle generazioni e console Admin — *chiesta da Marco il 12/8; ampliata dopo la sua precisazione «oltre al prompt voglio anche le opzioni che l'utente ha selezionato»*** | Creare schema/migrazione e pipeline con generationId, ricetta completa versionata, file ed esiti; poi una console Admin paginata, filtrabile e con registro di ogni apertura/esportazione. |
-| **77** | 🔴 **NON INIZIATA** | 🌍 Io + esterno | **129** | **Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*** | Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione. |
+| **77** | 🟡 **PARZIALE** | 🌍 Io + esterno | **129** | **Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*** | Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione. |
 | **78** | 🟡 **PARZIALE** | 🌍 Io + esterno | **130** | **Patto legale, conservazione e poteri sulle generazioni AI — *chiesta da Marco il 12/8; ampliata il 13/8 con archivio separato dopo la rimozione cliente*** | Usare il rapporto aggiornato per redigere Privacy, Condizioni, AUP, Gallery, archivio separato, ricorsi e procedura autorità; attivare solo dopo revisione di un legale italiano e traduzioni. |
 | **79** | 🟡 **PARZIALE** | 🤝 Io + Marco | **119** | **Collaudare account/Community dopo la migrazione Admin — *chiesta da Marco il 12/8; migrazione verificata il 13/8*** | Con la migrazione già applicata, provare in anteprima con due account ownership, salvataggio, nuova pubblicazione, ritiro, copia e revisioni; chiudere soltanto dopo il collaudo vivo. |
 | **80** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X10** | **Decidere se esiste davvero il programma Immaginia Creators** | Marco decide sì/no e budget. La pagina oggi non promette compensi. Il piano stimato storico è 14–18 mila euro, escluso sviluppo: non si riapre finché non esistono ricavi o un budget esplicito. |
@@ -127,7 +127,7 @@
 | **92** | 🟡 **PARZIALE** | 🤖 Io | **115** | **Una diapositiva-immagine torna modificabile — *proposta mia, dall'analisi di image-to-editable-ppt-skill chiesta da Marco il 12/8*** | Prototipare un import deterministico: OCR→caselle di testo, geometria semplice→forme, resto→immagine dichiarata; misurare fedeltà e tempo prima di promettere PPTX completo. |
 | **93** | 🟡 **PARZIALE** | 🤖 Io | **142** | **Template professionali, community e contributori — *recuperata e riconciliata il 16/8*** | Questa voce è il programma completo dei template, della community e dei contributori: il testo integrale con obiettivo, fasi, modello dati, revisioni, tag, moderazione, idoneità a Contributore e SEO vive nel blocco… |
 | **94** | 🟡 **PARZIALE** | 🤖 Io | **143** | **Rilevamento affidabile del browser per l'automazione — *recuperata e riconciliata il 16/8*** | Cosa manca: l integrazione coordinata su main e la pubblicazione. |
-| **95** | 🔴 **NON INIZIATA** | 🤖 Io | **144** | **Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i… |
+| **95** | 🟡 **PARZIALE** | 🤖 Io | **144** | **Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i… |
 | **96** | 🟡 **PARZIALE** | 🤖 Io | **145** | **Roadmap pubblica professionale, sintetica e riservata — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE, candidata locale non integrata né pubblicata. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. Difetto reale: la pagina pubblica presenta ancora troppo diario tecnico e informazioni interne;… |
 | **97** | 🟡 **PARZIALE** | 🤖 Io | **146** | **Salvataggio affidabile e comando manuale visibile «Salva ora» — *recuperata e riconciliata il 16/8*** | Cosa manca: non è visibile, su telefono non è utilizzabile e, quando la mutazione fallisce, la navbar mostra solo «Salvataggio non riuscito» senza pulsante Salva ora/Riprova; il messaggio ricorre e va trovata la causa,… |
 | **98** | 🟡 **PARZIALE** | 🤖 Io | **147** | **«2 mesi gratis» solo sul pagamento annuale — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — correzione integrata su main al commit 732a8c66, riportata pubblicata in produzione dalla riconciliazione del 16/8; resta la verifica finale sul sito vivo. |
@@ -157,12 +157,12 @@
 | **122** | 🔴 **NON INIZIATA** | 🤖 Io | **173** | **Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*** | Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. |
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **174** | **Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di… |
 | **124** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **125** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
 | **126** | 🔴 **NON INIZIATA** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO, da pubblicare. |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina… |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | La tabella src/lib/percorsi-locali.ts dichiara la parola «roadmap» nelle 36 lingue, grafia nativa (chi legge cirillico vede cirillico); il middleware riscrive i percorsi localizzati sulla rotta vera e semina il cookie… |
-| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
+| **127** | 🟡 **PARZIALE** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina… |
+| **128** | 🟡 **PARZIALE** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
+| **129** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | La tabella src/lib/percorsi-locali.ts dichiara la parola «roadmap» nelle 36 lingue, grafia nativa (chi legge cirillico vede cirillico); il middleware riscrive i percorsi localizzati sulla rotta vera e semina il cookie… |
+| **130** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
 
 <details>
 <summary><strong>Apri i dettagli completi delle 130 attività</strong></summary>
@@ -189,7 +189,7 @@
 
 ### 3 · 135 · Rimuovi dalla mia raccolta, conserva nell'archivio legale — *chiesta da Marco il 13/8*
 
-**🔴 NON INIZIATA** · **🌍 Io + esterno**
+**🟡 PARZIALE** · **🌍 Io + esterno**
 
 **Prossimo passo:** Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità.
 
@@ -229,7 +229,7 @@
 
 ### 7 · 109 · Salvataggio visibile su Google Drive — *chiesto da Marco l'11/8, non esiste ancora*
 
-**🔴 NON INIZIATA** · **🌍 Io + esterno**
+**🟡 PARZIALE** · **🌍 Io + esterno**
 
 **Prossimo passo:** Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google.
 
@@ -947,7 +947,7 @@
 
 ### 77 · 129 · Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*
 
-**🔴 NON INIZIATA** · **🌍 Io + esterno**
+**🟡 PARZIALE** · **🌍 Io + esterno**
 
 **Prossimo passo:** Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione.
 
@@ -1129,7 +1129,7 @@
 
 ### 95 · 144 · Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i…
 
@@ -1429,7 +1429,7 @@
 
 ### 125 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche».
 
@@ -1449,7 +1449,7 @@
 
 ### 127 · 178 · Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina…
 
@@ -1459,7 +1459,7 @@
 
 ### 128 · 182 · Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione…
 
@@ -1469,7 +1469,7 @@
 
 ### 129 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** La tabella src/lib/percorsi-locali.ts dichiara la parola «roadmap» nelle 36 lingue, grafia nativa (chi legge cirillico vede cirillico); il middleware riscrive i percorsi localizzati sulla rotta vera e semina il cookie…
 
@@ -1479,7 +1479,7 @@
 
 ### 130 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si…
 

@@ -195,15 +195,26 @@ const PROSSIMI_ESPLICITI = new Map([
   ["164", "Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile."],
 ]);
 
-const profiloVoce = (voce) => {
+const profiloVoce = (voce, simbolo = "") => {
   const id = String(voce).replace(/[a-z]$/i, "");
+  // ⚠️ I TRE SET SONO OVERRIDE, NON FONTE (19/8). Prima la sola fonte:
+  // chi non compariva in nessuno dei tre era «non iniziata» per esclusione.
+  // Il simbolo della riga — che chi ha chiuso o aperto la voce HA scritto —
+  // è la fonte primaria; il Set vince soltanto quando c'è, per i casi in cui
+  // la sfumatura è più fine del simbolo (una voce 🟡 che in realtà è 🔵).
   const stato = BLOCCATE.has(id)
     ? "bloccata"
     : IN_LAVORAZIONE.has(id)
       ? "in_lavorazione"
       : PARZIALI.has(id)
         ? "parziale"
-        : "non_iniziata";
+        : simbolo === "🔵"
+          ? "in_lavorazione"
+          : simbolo === "🟡" || simbolo === "🟠"
+            ? "parziale"
+            : simbolo === "⛔"
+              ? "bloccata"
+              : "non_iniziata";
   const chi = CONDIVISE_CON_MARCO.has(id)
     ? "🤝 Io + Marco"
     : CONDIVISE_CON_ESTERNI.has(id)
@@ -260,7 +271,12 @@ export const costruisciLista = (roadmap, oggi) => {
   const POSIZIONI = [...ordine.matchAll(/^\| \*\*(\d+)\*\* \|([^|]*)\|([^|]*)\|/gm)].map((m) => {
     const voce = m[2].match(/\*\*(\d+[a-z]?)\*\*/)?.[1] ?? "?";
     const titolo = pulisci(m[2].replace(/^\s*[^*]*\*\*\d+[a-z]?\*\*\s*—\s*/, "").replace(/\*\([^)]*\)\*/g, ""));
-    return { pos: Number(m[1]), voce, titolo, perche: pulisci(m[3]) };
+    // ⚠️ VOCE 2 DEL BLOCCO A (19/8): il SIMBOLO della riga è la FONTE dello
+    // stato. Fino a ieri lo decidevano solo i tre Set scritti a mano, e una
+    // voce che nessuno aveva aggiunto a un Set risultava «non iniziata» per
+    // esclusione — anche quando la sua correzione era già online (la 177).
+    const simbolo = (m[2].match(/[🔴🟡🟠🔵⛔✅⚠️]/u)?.[1] ?? m[2].match(/🔴|🟡|🟠|🔵|⛔|✅/u)?.[0] ?? "").trim();
+    return { pos: Number(m[1]), voce, titolo, perche: pulisci(m[3]), simbolo };
   });
 
   // Se una voce chiude, non può restare per mesi in un insieme di stato o di
@@ -345,7 +361,7 @@ export const costruisciLista = (roadmap, oggi) => {
       titolo: p.titolo,
       dettaglio: p.perche,
     };
-    const profilo = profiloVoce(p.voce);
+    const profilo = profiloVoce(p.voce, p.simbolo);
     return {
       ordine: p.pos,
       id: p.voce,
