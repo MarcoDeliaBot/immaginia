@@ -4831,7 +4831,7 @@ const CODA_CANONICA = [
   { voce: 190, nome: "traccia del salvataggio fallito", stato: "Salvataggio non riuscito senza traccia leggibile", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
-  { voce: 194, nome: "sigsegv nelle prove unitarie", stato: "Le prove unitarie si fermano con un SIGSEGV", pubblica: null },
+  { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
@@ -5234,6 +5234,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "il SIGSEGV che fermava le prove unitarie (20/8)", frase: "Le prove unitarie si fermano con un SIGSEGV" },
   { nome: "la miniatura si controlla dove si scrive (20/8)", frase: "miniatura si controlla solo dove si legge" },
   { nome: "la cornice che non si rimpicciolisce (20/8)", frase: "cornice inserita non si rimpicciolisce" },
   { nome: "Home esplicita e uscita sicura dall'editor (14/8)", frase: "Home esplicita e uscita sicura dall editor" },
@@ -5910,9 +5911,16 @@ check(
     pezzoCompleto.indexOf("caricaAssetProgetto(") < pezzoCompleto.indexOf(".insert(projects)"),
   "un asset che non sale non lascia un progetto a meta': il caricamento viene prima",
 );
+// ⚠️ 20/8, VOCE 194: qui c'era `pkg.includes("tests/*.test.ts")`. Quel glob non
+// sta piu' in package.json perche' `test:unit` passa da `scripts/prove-unita.mjs`,
+// che raccoglie da se' tutti i `*.test.ts` della cartella. Il fatto sorvegliato
+// e' identico -- che questa prova venga DAVVERO eseguita -- ma adesso va letto
+// dove sta: nel copione che raccoglie i file. Allentare il controllo invece di
+// spostarlo sarebbe stato il modo comodo, e sbagliato.
 check(
   read("tests/carica-asset.test.ts").includes("niente progetto se l'asset non sale") &&
-    pkg.includes("tests/*.test.ts"),
+    pkg.includes("scripts/prove-unita.mjs") &&
+    read("scripts/prove-unita.mjs").includes('.endsWith(".test.ts")'),
   "l'atomicita' ha una prova, e quella prova gira",
 );
 check(

@@ -10,6 +10,7 @@
 | Voce | Agente | Presa il | Note |
 |---|---|---|---|
 | 193 | — | 20/8 | **CHIUSA e PUBBLICATA** (`48f908f1`). La miniatura si controlla anche dove si SCRIVE: salvando si scarta il campo senza far fallire il salvataggio, pubblicando come template si rifiuta e si dice il motivo. La regola sta in `src/lib/miniatura.ts`, un posto solo invece di tre. `tests/miniatura.test.ts` 13/13, di cui sette controlli positivi; controprova: indebolita la funzione, 9 su 13 rosse |
+| 194 | — | 20/8 | **CHIUSA e PUBBLICATA.** Il crollo non era delle prove. Due rapporti di crollo di `node` conservati in `/var/crash` (17 e 19 agosto, **tutti e due da `next build`**) mostrano che a morire è il raccoglitore di rifiuti di V8 dentro un thread di sfondo: nella pila non c'è una riga nostra. L'ipotesi dei nove file di prova nativi è **smentita**. Prove rimesse a quattro per volta (**129 s → 50 s**, misurato oggi) e messa una guardia che separa una prova rossa da un processo ucciso, con controprova. Il difetto di node resta ed è la **voce 195**. |
 | 168 | — | 20/8 | **CHIUSA e LIBERATA.** La cornice del catalogo tornava alla misura naturale del tracciato al rilascio (misurato sui pixel dipinti: 268 → 200 durante il gesto → 220 dopo, sempre 220). Scala incorporata nei comandi del tracciato; la cornice tonda vuota diventa un'ellisse. Prova nuova `e2e/test-cornice-inchiostro.mjs`: 21/21, e 5/21 sul codice vecchio. Sblocca la #188 |
 | preflight pubblicazione | — | 18/8 | LIBERATA da ZCode: costruito e cablato (84f03797). Semaforo indagato: protegge i lavori in corso, NON copre gli avanzi delle corse precedenti (era quello il buco). Preflight: orfani + memoria + porta, prove 10/10 | il controllo prima del volo: orfani, memoria, porta. Costruito dopo il guasto delle 10:23 (25 ore di next-server orfano) |
 
@@ -766,7 +767,7 @@ blocco»), con la **release 103**.
 | **124** | 🐛 **190** — «salvataggio non riuscito» deve lasciare una traccia *(chiesta da Marco il 20/8)* | L'errore ce l'abbiamo in mano e lo buttiamo. Il canale `client_error` esiste già: basta farci passare il salvataggio fallito. |
 | **125** | 🐛 **191** — 28 miniature di template su 35 sono rotte in produzione *(misurata il 20/8)* | Sono SVG, e le due strade che le servono accettano solo foto. Le pagine pubbliche indicizzate mostrano il vuoto. |
 | **126** | ✨ **192** — i 17 template predefiniti vivono nel codice *(chiesta il 20/8)* | Non compaiono in Gestione template e non si possono modificare. Marco ha deciso di portarli nel database. |
-| **127** | 🐛 **194** — `npm run check` si ferma con un SIGSEGV e la vittima cambia ogni volta *(trovata il 20/8)* | Non e' il contenuto della prova nuova: e' dove il file cade nella fila. Con le prove in fila invece che a quattro, pulito. |
+| **127** | 🐛 **195** — `node` muore dentro la raccolta rifiuti di V8 su questo computer *(misurata il 20/8 sui due core dump)* | Due rapporti di crollo in tre giorni, tutti e due durante `next build`, cioe' dentro la pubblicazione. Non e' codice nostro: si tiene d'occhio col registro dei crolli. |
 
 ---
 
@@ -995,7 +996,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 190 | **«Salvataggio non riuscito» deve lasciare una traccia leggibile** — *chiesta da Marco il 20/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: 🐛 correzione bug · 🔧 miglioramento tecnico.** **Parole di Marco:** «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». **MISURATO NEL CODICE IL 20/8 — il difetto è che l'errore ce l'abbiamo IN MANO e lo buttiamo.** In `src/features/projects/api/use-update-project.ts:74` l'`onError` riceve `errore`, scarta i due casi che non sono guasti (`eConflitto`, `eAnnullato`) e poi fa soltanto `toast.error(t("toast.saveFailed"))`: **l'oggetto dell'errore non viene mai letto**. Stessa cosa alla riga 878 di `navbar.tsx`, dove compare `navbar.saveFailed`. Chi vede il messaggio non ha niente da riferire e noi non abbiamo niente da guardare: è un guasto che sparisce nel momento in cui succede. **⚠️ LA STRADA C'È GIÀ, e va riusata invece di aprirne una nuova.** Il canale dei guasti dal browser esiste: `client_error` è un evento dichiarato in `src/lib/product-events-shared.ts`, esce da **un'unica porta** — `src/lib/product-analytics.ts:175`, con il «cancellino» della voce 181 (tetto, antirimbalzo) messo lì apposta dopo un difetto di produzione del 18/8 — e finisce in un posto che si sa già interrogare (`src/lib/server/product-kpis.ts:76` conta proprio `WHERE "name" = 'client_error'`). **Quindi non serve un log nuovo: serve che il salvataggio fallito passi da quella porta.** **Criteri di accettazione:** un salvataggio fallito registra **stato HTTP, testo dell'errore, id del progetto e momento**; passa dal cancellino della 181, quindi un browser che fallisce in continuazione non inonda il database; ⚠️ **nessun dato personale e nessun contenuto del progetto nel messaggio** — solo il guasto; il conflitto e l'annullamento volontario **restano fuori**, come oggi, perché non sono guasti; quello che è stato registrato si legge dal pannello Admin senza aprire il database; il messaggio a schermo dice anche **cosa può fare la persona adesso** (riprova, oppure «la copia locale è al sicuro»), non solo che è andata male. **Prove:** controprova rossa prima della cura — simulare un 500 sul salvataggio e verificare che **oggi non resti traccia**; poi la stessa prova verde; e una prova che il cancellino regge (N fallimenti di fila producono un numero limitato di righe). **Collegamenti:** #146 (salvataggio affidabile e «Salva ora»), #175 (l'icona che dice lo stato del salvataggio), #181 (il cancellino), #182 (stessa idea, per le pubblicazioni: un guasto che non lascia traccia sembra sempre il primo). |
 | 191 | **Le miniature dei template: 28 su 35 sono rotte in produzione** — *trovata misurando il 20/8, decisa da Marco lo stesso giorno* | **Stato: 🔴 NON INIZIATA.** **Tipi: 🐛 correzione bug.** **MISURATO SUL SITO VIVO IL 20/8**, non dedotto: scaricata la sitemap (114 indirizzi, 52 pagine di modelli), estratti i 35 id dalle 4 pagine di categoria e provata **una per una** ogni miniatura. **7 rispondono 200, 28 rispondono `422 invalid-thumbnail`.** **La causa:** 23 delle 28 sono i template di `src/data/templates-seed.json`, e la loro miniatura è `data:image/svg+xml,%3Csvg…` — **SVG e non base64**. Le due strade che servono la miniatura (`src/app/api/img/template/[id]/route.ts` e `/template-previews/:id` in `projects.ts`, **due copie della stessa regola**) accettano solo `data:image/(png|jpeg|webp|gif);base64,`. Il browser l'SVG lo disegna — per questo nel pannello admin si vedono tutte, lì l'immagine passa diretta senza il controllo — ma la galleria e le **pagine pubbliche indicizzate** mostrano il vuoto. **Le 7 che funzionano sono tutte fatte nell'editor** (Pizzeria, Milano si scioglie, Domostaff, Festa della Mamma, Shampoo, Verde piante, Progetto Immaginia 1): l'editor genera un JPEG a 420 px, 25–55 KB. La correlazione è perfetta: **0 delle 7 buone sta nel seed, 23 delle 28 rotte sì.** **⚠️ 5 rotte NON sono nel codice** (Slide · Pitch 16:9, Menù del giorno · A4, Copertina · Podcast, Storia · Saldi -40%, Volantino · Grande apertura): sono nate direttamente nel database. Stesso stile di nome e stesso errore, ma **il loro valore non l'ho visto** — dal Linux non si arriva al database di produzione. **È un'ipotesi, non un fatto.** **LA STRADA SCELTA DA MARCO il 20/8:** i **23 del file diventano PNG veri**, come i 17 predefiniti che hanno `/templates/*.png` e **funzionano tutti** (misurato: 200, 37–55 KB). La strada esiste già: la rotta redirige quando il valore comincia con `/`. Le **5 fuori dal file** si rifanno dall'editor o si tolgono, dopo aver guardato che cosa contengono. **Criteri di accettazione:** tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura **resta stretto** (niente SVG); le due copie della regola diventano **una sola**, o un controllo dichiara che dicono la stessa cosa; nessun SVG resta nel database. **Prove:** ⚠️ **controprova prima della cura** — la stessa sonda che oggi conta 28 rotte deve contarne 28, non zero; poi la stessa a zero. **Collegamenti:** #192 (i 17 predefiniti), #193 (la porta in scrittura), voce 54 (pagine ingannevoli). |
 | 192 | **I 17 template predefiniti vivono nel codice e non si possono modificare** — *chiesta da Marco il 20/8* | **Stato: 🔴 NON INIZIATA.** **Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico.** **Da dove nasce:** Marco in `/admin` → Gestione template ne vede **35** e sa che sono di più. **Non è un limite del pannello:** la domanda al database chiede fino a 300 righe e filtra `isTemplate = true AND deletedAt IS NULL`. **35 è il numero vero dei template del database.** **I «più» sono 52** = 35 + i **17 di `src/features/editor/data/builtin-templates.ts`**, che non sono righe di database ma un file del programma. **Misurato:** la sitemap del sito vivo ha **52** pagine di modelli, e i **primi 17 indirizzi** corrispondono uno a uno agli id predefiniti (`mega-sale` … `hero-studio-minimal-web`). 52 − 17 = 35. **La conseguenza vera:** il pannello legge solo il database, quindi quei 17 **non compaiono e non si possono rinominare, riassegnare né togliere.** **DECISO DA MARCO il 20/8: si portano nel database.** **Criteri di accettazione:** i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ **le pagine pubbliche che già esistono non si sdoppiano** — gli indirizzi `/modelli/<categoria>/<slug>` devono restare quelli, o si perde quello che Google ha già indicizzato; le miniature restano i file `/templates/*.png` che già funzionano; il catalogo non conta due volte lo stesso modello. **Prove:** prima e dopo la migrazione la sitemap deve avere **le stesse 52 pagine**, con gli stessi indirizzi. **Collegamenti:** #191, #142 (template professionali). |
-| 194 | **`npm run check` si ferma con un SIGSEGV, e la vittima è sempre un file diverso** — *trovata il 20/8 aggiungendo una prova* | **Stato: 🔴 NON INIZIATA.** **Tipi: 🐛 correzione bug (debito di prova).** **COME È SALTATA FUORI:** aggiungendo `tests/miniatura.test.ts` (voce 193) i 29 controlli si sono fermati **tre volte di fila**, su **tre file diversi** — `separa-oggetti`, `video-i18n-avvisi`, `quest-v2` — sempre con `signal: 'SIGSEGV'` e mai con una verifica sbagliata (`not ok` = 1, sempre e solo il file morto). **Un processo ucciso, non una prova rossa.** **⚠️ LA PRIMA DIAGNOSI ERA MIA ED ERA SBAGLIATA, e va scritta.** Avevo detto: «è `--max-old-space-size=6144` che passo io da ieri: quattro lavoratori per sei giga su una macchina da quattordici». **Rifatta la corsa senza quell'opzione: si è fermata lo stesso, con 12 GB su 15 liberi.** L'ipotesi comoda era anche l'unica che avevo verificato a metà. **QUATTRO ESPERIMENTI, UNO ALLA VOLTA:** **(a)** con `tests/miniatura.test.ts` → **si ferma**; **(b)** senza quel file → **pulito**; **(c)** con un file **finto e banale** al suo posto, stesso numero di file → **pulito**; **(d)** **stesso identico contenuto, nome diverso** (`zz-miniatura.test.ts`) → **pulito**; **(e)** nome vero ma prove **in fila** (`--test-concurrency=1`) → **pulito, RC=0**. **LA CONCLUSIONE CHE NE ESCE:** non è il contenuto della prova nuova — è **dove il file cade nell'ordine alfabetico**, e quindi con chi finisce a girare insieme. `test:unit` gira con `--test-concurrency=4`: quattro file per volta. Il difetto **c'era già** e stava zitto perché nessuno aveva aggiunto una prova in quel punto della fila. **IPOTESI SUL PERCHÉ — dichiarata come ipotesi, non misurata:** **nove** file di prova tirano dentro moduli nativi pesanti (`@huggingface/transformers`, canvas, sharp, onnxruntime): `consegna-immagine`, `editor-cataloghi-differiti`, `elaborazione-ui-reale-harness`, `filtri-kernel`, `flux-space-106`, `genera-immagine`, `misura-immagine`, `render-3d-qualita`, `tenuta-immagini`. Se due di questi capitano nello stesso momento, a cadere è il processo — e il file **leggero** che condivideva il posto viene dichiarato colpevole. Le tre vittime sono infatti tutte e tre prove leggere che non importano niente di nativo. **Va verificato, non creduto.** **⚠️ IL RIMEDIO CHE NON VA PRESO:** rinominare il file. Sarebbe verde subito e il difetto tornerebbe sotto il tappeto, per ricomparire fra un mese addosso a qualcun altro che non sa niente di questa scheda. **Un controllo che si aggira cambiando il nome di un file non è un controllo.** **Criteri di accettazione:** si trova la coppia (o il gruppo) che fa cadere il processo, e si dice **quale**; il crollo non dipende più dal nome dei file; `npm run check` con `--test-concurrency=4` gira dieci volte di fila senza un solo SIGSEGV; se la strada scelta è abbassare la concorrenza, il **costo in tempo** va misurato e scritto, non stimato. **Prove:** una prova che lancia la suite più volte e pretende zero segnali; ⚠️ **controllo positivo**: la stessa prova deve saper diventare rossa. **Collegamenti:** #178 (l'altra fragilità delle prove), #182 (il registro delle corse: un guasto che non lascia traccia sembra sempre il primo). **🩹 MISURA DICHIARATA E TEMPORANEA, presa il 20/8 con Marco.** In attesa di sapere **perché** crolla, `test:unit` e `test:coverage` girano **in fila** (`--test-concurrency=1`) invece che a quattro. **Il costo è misurato, non stimato:** a quattro **48,5 secondi**, in fila **125,5** — **+77 secondi** a corsa, su una pubblicazione che ne dura oltre milleottocento. ⚠️ **Questa riga non chiude la voce: la tiene aperta con dentro il numero.** Rallentare di un minuto sapendo perché lo si fa è una scelta; rinominare un file per far sparire il rosso sarebbe stato nasconderlo. **Quando il difetto vero è trovato, la concorrenza torna a quattro e questa nota si cancella** — e il modo di accorgersene è proprio che è scritta qui. |
+| 195 | **`node` muore dentro la raccolta rifiuti di V8 su questo computer** — *misurata il 20/8 leggendo i due core dump* | **Stato: 🔴 NON INIZIATA.** **Tipi: 🐛 correzione bug (non nostra) · 🔭 sorveglianza.** **IL FATTO, MISURATO:** in `/var/crash` questo computer conserva **due rapporti di crollo di `node`**, del **17/8 alle 20:43** e del **19/8 alle 18:02**. Muoiono nella stessa famiglia di posti: `ScavengerCollector::JobTask::Run` il primo, `ConcurrentMarking::RunMajor` il secondo, tutti e due chiamati da `v8::platform::DefaultJobWorker::Run` → `node::PlatformWorkerThread`. Cioè: **muore il raccoglitore di rifiuti di V8 dentro un thread di sfondo**, e nella pila **non c'è una riga nostra**. **DA DOVE VENGONO:** tutti e due da **`next build`** — cioè da un passo della pubblicazione, non dalle prove. **PERCHÉ CONTA:** lo stesso crollo il 20/8 ha fermato `npm run check` cinque volte su file di prova diversi e innocenti (voce 194, chiusa); dentro `next build` invece **ferma la pubblicazione**. **COSA SI SA E COSA NO:** si sa **dove** muore, non si sa **perché**. È un difetto noto e ancora aperto a monte (nodejs/node #37553, #37106, #25814) e in almeno un caso pubblico è risultato dipendente dal kernel. **L'HARDWARE NON È ESCLUSO, e va detto:** questo è un i5-1135G7 con memoria **senza ECC**, quindi un errore di memoria silenzioso non lascerebbe traccia. Misurato il 20/8: il driver EDAC è caricato ma **non espone contatori**, nel giornale del kernel **nessun errore di memoria** dal 10/8, `oom_kill` **0**. **⚠️ NON SI RIPRODUCE A COMANDO:** 24 corse consecutive il 20/8 pomeriggio — a quattro e a otto per volta, anche con un `next build` che girava insieme — **zero segnali**. **LO STRUMENTO:** dal 20/8 `scripts/prove-unita.mjs` scrive ogni crollo in `~/.local/state/immaginia/crolli.log` con data, macchina, versione di node, quale file è morto e con quale segnale. **Criteri di accettazione:** il registro dei crolli si guarda prima di ogni pubblicazione; se si riempie si sa **quando** e **con quale programma**, e allora si sceglie fra le tre strade vere — aggiornare node, provare la memoria con un test al riavvio, spostare le corse su un'altra macchina. **⚠️ QUELLO CHE NON VA FATTO:** allargare le tolleranze delle prove o rinominare file per far sparire il rosso. **Collegamenti:** #194 (chiusa: la guardia), #182 (il registro delle corse), #178 (l'altra fragilità delle prove). |
 
 ### Non miei — aspettano qualcosa che non ho
 
@@ -1146,6 +1147,111 @@ La regola stava scritta a mano in **tre punti**, e i tre **non erano d'accordo**
 ### ⚠️ Quello che questa voce NON chiude
 
 Le 28 miniature rotte restano rotte: è la **voce 191**, e la strada l'ha scelta Marco. Questa voce chiude la porta perché non ne arrivino altre.
+
+## ✅ 20 AGOSTO — voce 194 chiusa: il crollo non era delle prove, era di node
+
+<!-- changelog: no · cancello interno, non cambia niente per chi usa Immaginia -->
+
+**⚠️ COMINCIO DALLA PARTE CHE MI FA FARE BRUTTA FIGURA.** Il criterio di accettazione che avevo scritto io diceva: «si trova la coppia (o il gruppo) di file che fa cadere il processo, e si dice **quale**». **Quella coppia non esiste.** Non è che non l'ho trovata: non c'è. E la prova che non c'è era su questo computer da tre giorni, dentro due file che nessuno aveva aperto.
+
+### 1 · I due rapporti di crollo che erano lì e nessuno leggeva
+
+Ubuntu conserva in `/var/crash` i rapporti dei programmi che muoiono male. Dentro c'erano **due crolli di `node`**:
+
+| quando | quale programma | dove muore, riga per riga |
+|---|---|---|
+| **17 agosto, 20:43** | `next build` | `ScavengerCollector::JobTask::Run` → `DefaultJobWorker::Run` → `PlatformWorkerThread` |
+| **19 agosto, 18:02** | `next build` (un lavoratore) | `ConcurrentMarking::RunMajor` → `DefaultJobWorker::Run` → `PlatformWorkerThread` |
+
+**In parole semplici:** node ha un addetto alle pulizie che gira in sottofondo e raccoglie la memoria che non serve più. È **lui** che muore, mentre cammina sulla memoria. Nella lista di chi lo ha chiamato **non c'è una sola riga scritta da noi**.
+
+E c'è la parte che ribalta la scheda: **nessuno dei due crolli viene dalle prove.** Vengono tutti e due da `next build`, che dei nove file di prova «pesanti» non ne apre nemmeno uno.
+
+### 2 · Le quattro ipotesi, e come sono cadute
+
+| # | l'ipotesi | come è caduta |
+|---|---|---|
+| 1 | «è la mia opzione `--max-old-space-size=6144`, quattro lavoratori per sei giga» | rifatta la corsa senza: cade lo stesso, con 12 GB liberi su 15 *(già scritto il 20/8)* |
+| 2 | «è il contenuto della prova nuova» → poi «è il nome del file» | stesso contenuto con un altro nome → pulito *(già scritto il 20/8)* |
+| 3 | «nove file di prova tirano dentro moduli nativi pesanti: se due si incontrano cade il processo» | **smentita dai core dump.** I due crolli non vengono dalle prove, e nella pila non c'è né `sharp` né `onnxruntime` né canvas: c'è **solo V8** |
+| 4 | «la macchina resta senza memoria» | **misurata:** durante una corsa la memoria libera non scende mai sotto **10 171 MB**, e il contatore `oom_kill` del kernel è **0** |
+
+**Tre ipotesi mie su quattro erano sbagliate.** Le lascio scritte tutte, con la misura che le ha uccise: una scheda che tiene solo l'ipotesi vincente insegna il contrario di quello che è successo davvero.
+
+### 3 · Una cura che ho provato e che NON ho messo
+
+`--v8-pool-size=2` doveva ridurre i thread di sfondo di V8 — cioè proprio quelli che muoiono. Misurato durante una corsa: i thread di node passano da **216** a **211**. **Cinque.** Non l'ho messo: una modifica che non sposta il numero che dovrebbe spostare non entra nel progetto solo perché suona bene.
+
+*(E quel 216 dice un'altra cosa: questo computer ha **quattro** processori veri, e durante le prove ci girano sopra più di duecento thread.)*
+
+### 4 · Ventiquattro corse pulite, e perché **non** sono una buona notizia
+
+| esperimento | corse | segnali |
+|---|---|---|
+| quattro per volta, macchina scarica | 5 | 0 |
+| otto per volta | 4 | 0 |
+| otto per volta con `--v8-pool-size=2` | 4 | 0 |
+| quattro per volta, misurando memoria e thread | 2 | 0 |
+| quattro per volta **mentre girava un `next build`** | 6 | 0 |
+| quattro per volta, dopo la correzione | 3 | 0 |
+| **totale** | **24** | **0** |
+
+Il criterio chiedeva «dieci corse di fila senza un solo SIGSEGV». Ne ho fatte ventiquattro. **E non dimostrano niente**, perché la mattina dello stesso giorno lo stesso identico comando era caduto **cinque volte**. Un criterio che si soddisfa da solo, senza toccare una riga di codice, non è un criterio: è un termometro rotto. Lo scrivo perché è esattamente la riga che potevo tenermi per me.
+
+### 5 · Cosa è stato fatto davvero
+
+**a · Le prove tornano a quattro per volta.** La misura temporanea del 20/8 (`--test-concurrency=1`) difendeva da un'ipotesi che oggi è smentita, e costava. Misurato oggi, stessa macchina, nella stessa ora, stesso codice:
+
+| | secondi | verifiche |
+|---|---|---|
+| **in fila** | **129** | 4842 |
+| **a quattro per volta** | **49 · 51 · 50** | 4842 |
+
+**Circa 79 secondi restituiti a ogni corsa**, e la nota temporanea è cancellata dalla scheda perché non serve più.
+
+**b · Una guardia che non confonde più le due cose.** `scripts/prove-unita.mjs`. Quando un processo di prova viene ucciso da un segnale, il TAP scrive `not ok — tests/planner.test.ts`, e chi guarda vede «la prova planner è rossa». **Non è vero: nessuna verifica ha fallito, è morta la macchina virtuale sotto ai piedi della prova.** Adesso:
+
+1. le due specie vengono separate: **verifica fallita ≠ processo ucciso**;
+2. se c'è **anche una sola** verifica fallita → rosso, e **non si ripete niente**;
+3. se sono soltanto processi uccisi → si scrive una riga nel **registro dei crolli** (`~/.local/state/immaginia/crolli.log`) e si ripetono **solo quei file, una volta sola, in fila**;
+4. se alla ripetizione passano → verde, ma con un avviso che non si può non vedere;
+5. se ricadono → rosso.
+
+Vale sia per `test:unit` sia per `test:coverage`, che leggono gli stessi 339 file.
+
+**⚠️ È UNA GUARDIA, NON UNA CURA.** Il difetto di node resta, ed è la **voce 195**.
+
+### 6 · Il difetto che ho trovato dentro la guardia stessa
+
+Scrivendo il controllo positivo, la guardia è uscita **verde senza aver provato niente**. Il motivo, misurato: se nell'ambiente resta la variabile `NODE_TEST_CONTEXT` — e ci finisce ogni volta che la guardia viene lanciata da dentro una prova — `node --test` stampa *«run() is being called recursively within a test file. skipping running files»* ed **esce con codice 0 senza eseguire un solo file**.
+
+Una guardia così sarebbe stata **un timbro verde automatico**: il difetto peggiore che si possa mettere in un progetto, perché più corre e più sembra che vada tutto bene. Adesso la variabile viene tolta a mano, e il controllo positivo la passa **apposta** per verificare che non serva più.
+
+### 7 · Le prove, e la controprova
+
+`tests/guardia-crolli.test.ts` — tre casi finti, scritti in una cartella temporanea e mai dentro `tests/`:
+
+| caso | cosa pretende |
+|---|---|
+| **A** | una **prova rossa** resta rossa e **non viene ripetuta nemmeno una volta** |
+| **B** | un processo che muore **sempre** resta rosso dopo la ripetizione, e la guardia **dice quale file** |
+| **C** | un processo che muore **una volta sola** torna verde, **ma** lascia l'avviso e la riga nel registro |
+
+⚠️ **La controprova, perché una prova che non sa diventare rossa non prova niente:**
+
+| guardia | esito |
+|---|---|
+| buona | **3 su 3 verdi** |
+| indebolita, ripete anche le prove rosse | **A diventa rossa** |
+| senza la pulizia di `NODE_TEST_CONTEXT` | **3 su 3 rosse** |
+| rimessa a posto | **3 su 3 verdi**, file identico all'originale |
+
+I finti si uccidono con `SIGKILL` e non con `SIGSEGV` di proposito: per la guardia è lo stesso ramo di codice, ma un SIGSEGV vero farebbe scrivere un core dump da centinaia di megabyte **a ogni corsa delle prove**.
+
+### 8 · Quello che questa voce NON chiude
+
+Node continua a poter morire dentro la raccolta rifiuti di V8 su questo computer: **due volte in tre giorni**, tutte e due durante `next build`, cioè **dentro la pubblicazione**. È un difetto noto e ancora aperto a monte, e non lo chiudiamo noi. Quello che possiamo fare è **accorgercene**: è la **voce 195**, e lo strumento è il registro dei crolli.
+
 
 ## 🟡 13 AGOSTO — voce 106 riaperta: il controllo è corretto, il fornitore no
 
