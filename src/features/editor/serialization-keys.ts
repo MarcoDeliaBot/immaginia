@@ -40,6 +40,12 @@ export const JSON_KEYS = [
   // La deformazione del disegno (mesh, voce 62). Come le altre due: si salva
   // il NOME, e la deformazione si rifà al rendering.
   "textMesh",
+  // La larghezza del riquadro PRIMA che la forma lo allargasse (voce 189).
+  // ⚠️ Senza questa chiave il ritorno indietro funzionerebbe solo finché non
+  // si salva: riaperto il progetto, la memoria sarebbe persa e togliere la
+  // forma lascerebbe il riquadro largo — cioè il difetto tornerebbe, ma solo
+  // il giorno dopo, che è il modo peggiore in cui può tornare.
+  "textWidthBeforeShape",
   "label",
   // Abbinamenti tipografici #138: i due testi restano indipendenti, ma la
   // provenienza permette di riconoscere titolo e corpo dopo riapertura/undo.

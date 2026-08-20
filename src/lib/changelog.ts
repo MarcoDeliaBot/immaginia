@@ -51,7 +51,7 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 export const RELEASES: Release[] = [
   {
     date: "2026-08-20",
-    title: "Le cornici si rimpiccioliscono davvero",
+    title: "Cornici e forme del testo: adesso si torna indietro",
     changes: [
       {
         kind: "corretto",
@@ -60,6 +60,14 @@ export const RELEASES: Release[] = [
       {
         kind: "migliorato",
         text: "La cornice tonda vuota adesso può diventare ovale. Tirando una maniglia di lato resta schiacciata, invece di tornare tonda appena lasci il mouse.",
+      },
+      {
+        kind: "corretto",
+        text: "Le forme del testo — Arco, Onda, Bandiera, Cerchio, Rise — adesso si tolgono: ripremi la forma accesa e la scritta torna dritta, come già facevano i motivi e le deformazioni. Prima ripremerla la riapplicava e non c'era nessun modo di tornare indietro.",
+      },
+      {
+        kind: "corretto",
+        text: "E una scritta su più righe torna su più righe. Applicando una forma il riquadro viene allargato per mettere tutto su una riga sola: adesso, togliendo la forma, il riquadro torna largo com'era. Prima restava largo per sempre.",
       },
     ],
   },

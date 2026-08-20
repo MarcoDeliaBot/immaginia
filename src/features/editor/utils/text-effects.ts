@@ -482,6 +482,9 @@ type TextboxInterno = Omit<fabric.Textbox, "path"> & {
   textShape?: TextShape;
   textTexture?: TextTexture;
   textMesh?: TextMesh;
+  // La larghezza del riquadro PRIMA che la forma lo allargasse (voce 189).
+  // Senza, togliere la forma lascia il riquadro largo per sempre.
+  textWidthBeforeShape?: number;
   calcTextWidth?: () => number;
   initDimensions?: () => void;
 };
@@ -628,6 +631,10 @@ export const getTextShape = (o?: fabric.Object | null): TextShape =>
  * prima: i progetti salvati quando esisteva solo l'arco si riaprono identici,
  * perché senza `textShape` la forma predefinita è «arco».
  */
+/** La larghezza della riga piu' lunga: quella che la forma impone al riquadro. */
+const larghezzaDellaRiga = (t: TextboxInterno) =>
+  Math.max(40, t.calcTextWidth ? Number(t.calcTextWidth()) : Number(t.width ?? 200));
+
 export const applyTextShape = (
   o: fabric.Object,
   shape: TextShape,
@@ -639,6 +646,27 @@ export const applyTextShape = (
 
   if (!amount) {
     t.set({ path: undefined } as Partial<fabric.Textbox>);
+    // ── ⚠️ E SI RIMETTE IL RIQUADRO COM'ERA (voce 189, difetto di Marco) ──
+    // Applicando la forma il riquadro viene allargato apposta, qui sotto, per
+    // togliere il ritorno a capo. Fino al 20/8 quell'allargamento NON tornava
+    // mai indietro: misurato in browser su «ONDA VERA» a corpo 56 dentro un
+    // riquadro da 180 — con la forma diventa 330 su una riga, e riportando
+    // l'intensità a zero restava **330 su una riga**. Due righe perse per
+    // sempre, senza un errore che lo dicesse: esattamente «non posso più
+    // tornare indietro».
+    //
+    // ⚠️ Si rimette SOLO se la larghezza è ancora quella che avevamo imposto
+    // noi. Se nel frattempo la persona ha ridimensionato il riquadro a mano,
+    // comanda lei: rimettere il numero vecchio le cancellerebbe il gesto.
+    const memoria = t.textWidthBeforeShape;
+    if (memoria !== undefined) {
+      const nostra = larghezzaDellaRiga(t);
+      if (Math.abs((t.width ?? 0) - nostra) < 1) {
+        t.set({ width: memoria });
+        t.initDimensions?.();
+      }
+      t.textWidthBeforeShape = undefined;
+    }
     t.set({ objectCaching: !needsUncachedRender(t) });
     t.dirty = true;
     return;
@@ -660,9 +688,13 @@ export const applyTextShape = (
   // Il rimedio è quello che fa Canva: curvando, la scritta diventa una riga.
   // Si allarga il riquadro fino a togliere il ritorno a capo — e ci si allarga
   // PRIMA di misurare, o si misurerebbe la larghezza vecchia.
-  const misura = () =>
-    t.calcTextWidth ? Number(t.calcTextWidth()) : Number(t.width ?? 200);
+  const misura = () => larghezzaDellaRiga(t);
   if ((t.textLines?.length ?? 1) > 1) {
+    // La larghezza vera si ricorda PRIMA di allargare, e una volta sola: se
+    // si riscrivesse a ogni cambio di forma, passare da «arco» a «onda»
+    // memorizzerebbe il riquadro gia' allargato e la memoria non servirebbe
+    // piu' a niente.
+    if (t.textWidthBeforeShape === undefined) t.textWidthBeforeShape = t.width;
     t.set({ width: 1e5 });
     t.initDimensions?.();
     t.set({ width: Math.max(40, misura()) });

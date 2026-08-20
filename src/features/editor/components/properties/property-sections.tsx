@@ -405,8 +405,13 @@ export const TextShapePicker = ({
           data-testid={`shape-${s.value}`}
           aria-pressed={attiva}
           onClick={() => {
-            editor?.setTextShape(s.value);
-            onChange(s.value, editor?.getTextCurve() ?? 50);
+            // ⚠️ A INTERRUTTORE, come le altre due file (voce 189, 20/8).
+            // Prima questo ramo non c'era: ripremere la voce attiva la
+            // RIAPPLICAVA, e non esisteva nessun modo di tornare a «nessuna
+            // forma». Misurato in browser il 20/8: secondo clic su «Onda» →
+            // stato identico al primo, stessa impronta di pixel.
+            editor?.setTextShape(attiva ? null : s.value);
+            onChange(s.value, attiva ? 0 : (editor?.getTextCurve() ?? 50));
           }}
           className={cn(
             "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",

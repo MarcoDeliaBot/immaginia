@@ -317,7 +317,7 @@ export interface Editor {
   getTextEffect: () => TextEffect;
   setTextCurve: (amount: number) => void;
   getTextCurve: () => number;
-  setTextShape: (shape: TextShape) => void;
+  setTextShape: (shape: TextShape | null) => void;
   getTextShape: () => TextShape;
   setTextTexture: (texture: TextTexture | null) => void;
   getTextTexture: () => TextTexture | null;

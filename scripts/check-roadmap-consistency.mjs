@@ -4827,7 +4827,6 @@ const CODA_CANONICA = [
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 187, nome: "segno distintivo dentro i frame", stato: "Il segno che dice qui va una foto", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
-  { voce: 189, nome: "effetti testo non si tolgono", stato: "Gli effetti del testo non si tolgono", pubblica: null },
   { voce: 190, nome: "traccia del salvataggio fallito", stato: "Salvataggio non riuscito senza traccia leggibile", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
@@ -5234,6 +5233,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "gli effetti del testo che non si toglievano (20/8)", frase: "Gli effetti del testo non si tolgono" },
   { nome: "il SIGSEGV che fermava le prove unitarie (20/8)", frase: "Le prove unitarie si fermano con un SIGSEGV" },
   { nome: "la miniatura si controlla dove si scrive (20/8)", frase: "miniatura si controlla solo dove si legge" },
   { nome: "la cornice che non si rimpicciolisce (20/8)", frase: "cornice inserita non si rimpicciolisce" },

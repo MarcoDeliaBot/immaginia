@@ -68,8 +68,16 @@ export const createTextTools = ({
     // ⚠️ Cambiare forma con intensità a zero non si vedrebbe: la deformazione
     // è spenta, quindi il pulsante sembrerebbe rotto. Qui si accende a metà
     // corsa, che è il gesto che l'utente si aspetta premendo «Onda».
-    setTextShape: (shape: TextShape) => {
-      suiTestiAttivi((o) => applyTextShape(o, shape, getCurve(o) || 50));
+    //
+    // ⚠️ `null` LA TOGLIE (voce 189, 20/8), esattamente come per la texture e
+    // per la mesh. Prima non esisteva nessuna strada per tornare a «nessuna
+    // forma»: ripremere «Onda» la riapplicava, e Marco lo ha segnalato con
+    // queste parole — «non posso più deselezionarle». Le tre file del pannello
+    // adesso rispondono allo stesso gesto.
+    setTextShape: (shape: TextShape | null) => {
+      suiTestiAttivi((o) =>
+        applyTextShape(o, shape ?? getTextShape(o), shape ? getCurve(o) || 50 : 0),
+      );
       save();
     },
     getTextShape: () => getTextShape(selectedObjects[0]),

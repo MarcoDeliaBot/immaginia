@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **145** | **42** | **83** | **1** | **19** | **103** | **42** |
+| **144** | **41** | **83** | **1** | **19** | **102** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -173,14 +173,13 @@
 | **138** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
 | **139** | 🔴 **NON INIZIATA** | 🤖 Io | **187** | **Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*** | Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno… |
 | **140** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
-| **141** | 🔴 **NON INIZIATA** | 🤖 Io | **189** | **BUG: gli effetti del testo non si tolgono — *difetto segnalato da Marco il 20/8, con schermata*** | Nella schermata: «Nessuno» resta acceso in viola mentre «Onda» ha solo l'anello del fuoco — cioè l'effetto è applicato (il cursore «Testo curvo» segna 50) ma il pulsante non si dichiara attivo. |
-| **142** | 🔴 **NON INIZIATA** | 🤖 Io | **190** | **«Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*** | Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». |
-| **143** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
-| **144** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **145** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
+| **141** | 🔴 **NON INIZIATA** | 🤖 Io | **190** | **«Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*** | Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». |
+| **142** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
+| **143** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **144** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 145 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 144 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1618,17 +1617,7 @@
 
 ---
 
-### 141 · 189 · BUG: gli effetti del testo non si tolgono — *difetto segnalato da Marco il 20/8, con schermata*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Nella schermata: «Nessuno» resta acceso in viola mentre «Onda» ha solo l'anello del fuoco — cioè l'effetto è applicato (il cursore «Testo curvo» segna 50) ma il pulsante non si dichiara attivo.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Parole di Marco: «negli effetti dei testi quando seleziono Arco Onda Quadri Grana Bombata Prospett. non posso più deselezionarle». Nella schermata: «Nessuno» resta acceso in viola mentre «Onda» ha solo l'anello del fuoco — cioè l'effetto è applicato (il cursore «Testo curvo» segna 50) ma il pulsante non si dichiara attivo. MISURATO NEL CODICE IL 20/8, e sono DUE cause diverse — non una. (a) Le forme (Arco, Onda, Bandiera, Cerchio, Rise) non hanno l'interruttore. In property-sections.tsx, TextShapePicker fa onClick={() => { editor?.setTextShape(s.value); onChange(s.value, editor?.getTextCurve() ?? 50); }}: ripremere la voce attiva la riapplica, non la toglie. Non esiste nessuna strada per tornare a «nessuna forma». Basta questo a spiegare Arco e Onda. (b) Texture e mesh (Righe, Punti, Quadri, Grana, Bombata, Prospett.) l'interruttore ce l'HANNO: FilaInterruttori, nello stesso file, fa onScegli(accesa ? null : x.value), e il commento sopra dichiara la regola — «ripremere la voce attiva la toglie». ⚠️ Quindi lì la causa è un'altra e va riprodotta in browser prima di toccare qualunque riga: o attiva (lo stato texture/mesh del pannello) non è in sincronia con l'oggetto — e allora accesa è falso e il clic riapplica invece di spegnere — oppure setTextTexture(null) e setTextMesh(null) non ripuliscono davvero l'oggetto. Sono due ipotesi, non una diagnosi. Un terzo indizio, misurato, che punta nella stessa direzione: in TextShapePicker l'accensione è shape === s.value && curve !== 0. Con la curva a 0 il pulsante non si accende mai, anche con la forma applicata: è esattamente quello che si vede nella schermata di Marco. Criteri di accettazione: da ogni fila si torna indietro (ripremendo la voce attiva, o con un «Nessuno» esplicito per fila — la scelta va fatta guardando le tre file insieme, non una per volta); il pulsante acceso corrisponde SEMPRE a quello che si vede sul foglio, curva 0 compresa; il ritorno indietro sopravvive al salva-e-riapri. Prove: ⚠️ controprova rossa PRIMA della cura, e deve misurare quello che si vede — il difetto della #168 era esattamente questo. Per le forme: applicare, ripremere, verificare che il testo sia tornato dritto. Per texture e mesh: riprodurre in browser prima di diagnosticare. Collegamenti: #62 (le forme del testo, da cui nascono queste file), #168 (stessa famiglia: il pannello diceva una cosa e il foglio un'altra).
-
----
-
-### 142 · 190 · «Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*
+### 141 · 190 · «Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1638,7 +1627,7 @@
 
 ---
 
-### 143 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
+### 142 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1648,7 +1637,7 @@
 
 ---
 
-### 144 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 143 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1658,7 +1647,7 @@
 
 ---
 
-### 145 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
+### 144 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1737,7 +1726,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 124 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 125 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
@@ -1745,6 +1734,7 @@ recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 - ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero
 - ✅ 20 AGOSTO — voce 193 chiusa: la miniatura si controlla anche dove si scrive
 - ✅ 20 AGOSTO — voce 194 chiusa: il crollo non era delle prove, era di node
+- ✅ 20 AGOSTO — voce 189 chiusa: gli effetti del testo si tolgono davvero
 - ✅ 7 AGOSTO — voci 80 e 81 chiuse, e la issue #3 completata
 - ✅ 7 AGOSTO — voce 70 chiusa: la home dice chi siamo, e c'è llms.txt
 - ✅ 7 AGOSTO — voce 58 chiusa: le immagini generate restano tue

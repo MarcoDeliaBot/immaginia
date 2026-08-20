@@ -19,6 +19,7 @@ import { strict as assert } from "node:assert";
 import { test, describe } from "node:test";
 
 import {
+  applyTextShape,
   parametriMotivo,
   pathDellaForma,
   scurisci,
@@ -214,5 +215,67 @@ describe("il cerchio si chiude", () => {
     assert.ok(d.endsWith("0 0"), `il cerchio non torna all'origine — «${d}»`);
     // due archi: uno solo non può chiudere un giro completo
     assert.equal((d.match(/A /g) ?? []).length, 2, `il cerchio non usa due archi — «${d}»`);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA MEMORIA DELLA LARGHEZZA (voce 189 — difetto segnalato da Marco il 20/8)
+//
+// Applicando una forma il riquadro viene allargato apposta, per togliere il
+// ritorno a capo. Fino al 20/8 quell'allargamento non tornava mai indietro:
+// «ONDA VERA» a corpo 56 dentro un riquadro da 180 diventava 330 su una riga,
+// e riportando l'intensità a zero restava 330 su una riga — due righe perse
+// per sempre, senza un errore che lo dicesse.
+//
+// Qui si prova la parte che si può provare senza browser: il ramo che TOGLIE.
+// Tocca quattro proprietà e nient'altro, quindi basta una casella finta. La
+// parte che ha bisogno di un canvas — che sullo schermo il testo torni a due
+// righe — la misura `e2e/smoke-forme-testo.mjs` contando i pixel dipinti.
+// ─────────────────────────────────────────────────────────────────────────────
+const cassettaFinta = (larghezza: number, rigaPiuLunga: number) => {
+  const o = {
+    width: larghezza,
+    textLines: ["una riga sola"],
+    dirty: false,
+    calcTextWidth: () => rigaPiuLunga,
+    initDimensions: () => {},
+    set(valori: Record<string, unknown>) {
+      Object.assign(o, valori);
+      return o;
+    },
+  } as unknown as Record<string, unknown> & { width: number };
+  return o;
+};
+
+describe("togliendo la forma il riquadro torna com'era (voce 189)", () => {
+  test("la larghezza vera viene rimessa, e la memoria si svuota", () => {
+    const t = cassettaFinta(330, 330);
+    t.textWidthBeforeShape = 180;
+    applyTextShape(t as never, "onda", 0);
+    assert.equal(t.width, 180, "il riquadro doveva tornare a 180");
+    assert.equal(t.textWidthBeforeShape, undefined, "e la memoria doveva svuotarsi");
+  });
+
+  // ⚠️ CONTROLLO POSITIVO. Se questa passasse per caso, la riga sopra non
+  // proverebbe niente: qui la larghezza NON deve tornare indietro.
+  test("ma se il riquadro è stato ridimensionato a mano, comanda la persona", () => {
+    const t = cassettaFinta(500, 330);
+    t.textWidthBeforeShape = 180;
+    applyTextShape(t as never, "onda", 0);
+    assert.equal(t.width, 500, "un riquadro spostato a mano non si rimette da solo");
+    assert.equal(t.textWidthBeforeShape, undefined, "ma la memoria si svuota lo stesso");
+  });
+
+  test("senza memoria non si inventa niente", () => {
+    const t = cassettaFinta(330, 330);
+    applyTextShape(t as never, "onda", 0);
+    assert.equal(t.width, 330, "nessuna memoria: la larghezza resta quella che è");
+  });
+
+  test("e il tracciato viene tolto in ogni caso", () => {
+    const t = cassettaFinta(330, 330);
+    t.path = { finto: true };
+    applyTextShape(t as never, "onda", 0);
+    assert.equal(t.path, undefined, "senza intensità il testo deve tornare dritto");
   });
 });

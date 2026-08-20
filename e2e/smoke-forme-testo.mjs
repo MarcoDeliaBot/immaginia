@@ -154,6 +154,141 @@ try {
   const spento = await leggi();
   check(!spento.haPath, "intensità a zero: il testo torna dritto");
 
+  // ── 4b · SI TOGLIE ANCHE RIPREMENDO IL PULSANTE (voce 189, 20/8) ─────────
+  // Segnalata da Marco: «negli effetti dei testi quando seleziono Arco Onda
+  // Quadri Grana Bombata Prospett. non posso più deselezionarle».
+  //
+  // ⚠️ RIPRODOTTO IN BROWSER PRIMA DI TOCCARE UNA RIGA, ed erano DUE difetti,
+  // non uno — e il secondo è il peggiore:
+  //   (a) la fila delle FORME non aveva l'interruttore che le altre due file
+  //       hanno da sempre: ripremere «Onda» la RIAPPLICAVA. Misurato il 20/8:
+  //       secondo clic → stato identico al primo, stessa impronta di pixel,
+  //       `aria-pressed` sempre `true`. Nessuna strada per tornare indietro.
+  //   (b) applicando una forma il riquadro viene allargato apposta (poco più
+  //       sotto, per togliere il ritorno a capo) e quell'allargamento non
+  //       tornava MAI indietro: «ONDA VERA» a corpo 56 in un riquadro da 180
+  //       diventava 330 su una riga, e riportando l'intensità a zero restava
+  //       330 su una riga. Due righe perse per sempre, in silenzio.
+  //
+  // ⚠️ Texture e mesh invece funzionavano già: misurate, non supposte, e sono
+  // qui sotto perché una correzione che le rompesse non deve passare.
+  //
+  // Si misura l'IMPRONTA DEI PIXEL DIPINTI e non le proprietà: è la lezione
+  // della voce 168 — il pannello sa mentire, l'inchiostro no.
+  const impronta = () =>
+    p.evaluate(() => {
+      const el = window.__ed.canvas.lowerCanvasEl;
+      const d = el
+        .getContext("2d", { willReadFrequently: true })
+        .getImageData(0, 0, el.width, el.height).data;
+      let dipinti = 0;
+      let somma = 0;
+      for (let i = 0; i < d.length; i += 4)
+        if (d[i + 3] > 10 && !(d[i] > 245 && d[i + 1] > 245 && d[i + 2] > 245)) {
+          dipinti += 1;
+          somma = (somma + d[i] * 3 + d[i + 1] * 5 + d[i + 2] * 7 + i) % 2147483647;
+        }
+      return { dipinti, somma };
+    });
+  const premi = async (testid) => {
+    await p.click(`[data-testid="${testid}"]`);
+    await p.waitForTimeout(500);
+  };
+  const acceso = (testid) => p.getAttribute(`[data-testid="${testid}"]`, "aria-pressed");
+  const riquadro = () =>
+    p.evaluate(() => {
+      const c = window.__ed.canvas;
+      const t = c.getObjects().filter((o) => o.type === "textbox").pop();
+      return {
+        righe: t?.textLines?.length ?? 0,
+        largh: Math.round(t?.width ?? 0),
+        memoria: t?.textWidthBeforeShape ?? null,
+      };
+    });
+
+  const dritto = await impronta();
+  for (const forma of ["arco", "onda", "bandiera", "cerchio", "salita"]) {
+    await premi(`shape-${forma}`);
+    const acceso1 = await acceso(`shape-${forma}`);
+    const conForma = await leggi();
+    await premi(`shape-${forma}`);
+    const acceso2 = await acceso(`shape-${forma}`);
+    const senzaForma = await leggi();
+    const adesso = await impronta();
+    check(
+      conForma.haPath && acceso1 === "true",
+      `«${forma}»: il primo clic applica e accende il pulsante`,
+    );
+    check(
+      !senzaForma.haPath && acceso2 === "false",
+      `«${forma}»: il secondo clic la TOGLIE e spegne il pulsante`,
+    );
+    check(
+      adesso.dipinti === dritto.dipinti && adesso.somma === dritto.somma,
+      `«${forma}»: il foglio torna identico (${dritto.dipinti} → ${adesso.dipinti} pixel dipinti)`,
+    );
+  }
+
+  // Il caso a DUE righe si fa su una scritta sua, e poi la si toglie di mezzo:
+  // le sezioni qui sotto lavorano sull'ultima casella di testo del foglio.
+  await p.evaluate(() =>
+    window.__ed.addText("ONDA VERA", { left: 60, top: 700, fontSize: 56, width: 180 }),
+  );
+  await p.waitForTimeout(800);
+  const dueRighePrima = await riquadro();
+  const dueRigheInchiostro = await impronta();
+  await premi("shape-onda");
+  const dueRigheConForma = await riquadro();
+  check(
+    dueRigheConForma.righe === 1 && dueRigheConForma.largh > dueRighePrima.largh,
+    `due righe: la forma allarga il riquadro e mette tutto su una riga (${dueRighePrima.largh} → ${dueRigheConForma.largh})`,
+  );
+  check(
+    dueRigheConForma.memoria === dueRighePrima.largh,
+    `e la larghezza vera viene ricordata (${dueRigheConForma.memoria})`,
+  );
+  await premi("shape-onda");
+  const dueRigheDopo = await riquadro();
+  const dueRigheDopoInchiostro = await impronta();
+  check(
+    dueRigheDopo.righe === dueRighePrima.righe && dueRigheDopo.largh === dueRighePrima.largh,
+    `due righe: togliendo la forma il riquadro torna com'era (${dueRigheDopo.largh}, ${dueRigheDopo.righe} righe)`,
+  );
+  check(
+    dueRigheDopoInchiostro.dipinti === dueRigheInchiostro.dipinti &&
+      dueRigheDopoInchiostro.somma === dueRigheInchiostro.somma,
+    `due righe: e il foglio torna identico (${dueRigheInchiostro.dipinti} → ${dueRigheDopoInchiostro.dipinti} pixel dipinti)`,
+  );
+
+  // Texture e mesh: funzionavano già, e devono continuare.
+  for (const [fila, voce] of [
+    ["texture", "quadretti"],
+    ["texture", "grana"],
+    ["mesh", "bombata"],
+    ["mesh", "prospettiva"],
+  ]) {
+    const prima = await impronta();
+    await premi(`${fila}-${voce}`);
+    const acceso1 = await acceso(`${fila}-${voce}`);
+    await premi(`${fila}-${voce}`);
+    const acceso2 = await acceso(`${fila}-${voce}`);
+    const dopo = await impronta();
+    check(
+      acceso1 === "true" && acceso2 === "false" && dopo.dipinti === prima.dipinti && dopo.somma === prima.somma,
+      `«${voce}»: si accende, si spegne, e il foglio torna identico`,
+    );
+  }
+
+  await p.evaluate(() => {
+    const c = window.__ed.canvas;
+    const finto = c.getObjects().filter((o) => o.type === "textbox").pop();
+    if (finto) c.remove(finto);
+    const prec = c.getObjects().filter((o) => o.type === "textbox").pop();
+    if (prec) c.setActiveObject(prec);
+    c.requestRenderAll();
+  });
+  await p.waitForTimeout(400);
+
   // ── 5 · LE OMBRE A BLOCCO E 3D (voce 62, 8/8) ────────────────────────────
   // ⚠️ Un'ombra si prova CONTANDO L'INCHIOSTRO, non leggendo una proprietà.
   // Queste due non passano da `fabric.Shadow`: sono copie della scritta
