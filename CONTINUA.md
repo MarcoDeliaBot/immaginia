@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **19 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **20 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,139 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 20 agosto 2026 (sera) - il fondamento della revisione grafica: le scale dichiarate e il cancello che le difende
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna
+pubblicazione.** Nessuna schermata cambia: **zero file `.tsx` toccati.**)*
+
+**Il problema.** Immaginia scriveva i numeri della grafica a mano, uno per uno,
+perche' `tailwind.config.ts` non li dichiarava: estendeva `colors`,
+`borderRadius`, `keyframes` e `animation`, e basta. Il risultato, misurato:
+**2094** misure del testo a pixel fisso, **486** mezzi pixel, **675** bottoni
+grezzi, **2123** colori che non seguono il tema, **17** raggi e **33** ombre
+arbitrarie. Questo blocco non tocca nessuna di quelle righe: **dichiara le
+scale** e **costruisce il controllo** che impedisce ai numeri di risalire.
+
+**Che cosa e' stato dichiarato.** In `tailwind.config.ts`, dentro `extend`:
+- `fontSize`: otto voci con la loro interlinea - `min` 14px/1.45, `nota`
+  15px/1.55, `forte` 18px/1.5, `sotto` 22px/1.35, `titolo` 30px/1.25,
+  `apertura` 42px/1.15, `vetrina` e `vetrina-max`. Le due da vetrina portano
+  **dentro di se'** la riduzione per il telefono con `clamp()`, cosi' nessuna
+  pagina deve ricordarsela: `vetrina` sale da 32px a 56px fra 640px e 1280px
+  di larghezza, `vetrina-max` da 40px a 72px. Sotto e sopra e' piatta.
+- `borderRadius`: i cinque raggi (`8` `12` `16` `22` `999`) **accanto** a
+  `lg`/`md`/`sm`, che restano legati a `--radius`.
+- `boxShadow`: le quattro ombre (`riposo` `sollevato` `finestra` `alone`).
+
+**Due cose che NON sono state dichiarate, e sono la scoperta di questo
+blocco.** Il piano di partenza ne chiedeva nove di misure e otto di
+spaziature: due voci non si potevano scrivere senza cambiare delle schermate,
+e non sono state scritte.
+- **`base` (16px / 1.6) non c'e'.** `base` **esiste gia'** nel listino di
+  Tailwind, come `1rem` con interlinea `1.5rem`, e il sorgente scrive
+  `text-base` in **23 punti su 10 file**. Dichiararla non sarebbe stata
+  un'aggiunta: sarebbe stata una **sostituzione**, e l'interlinea di quelle 23
+  righe sarebbe passata da 24px a 25,6px. Cioe' delle schermate sarebbero
+  cambiate. **Serve una decisione di Marco**: o si accetta il cambio in quei
+  23 punti, o la voce prende un nome che non collide (per esempio `testo`).
+- **Le spaziature non sono state toccate, e nessuna serviva.** Gli otto passi
+  decisi (4 8 12 16 24 32 48 64 px) **ci sono gia' tutti** nel listino di
+  Tailwind con un altro nome: `p-1` `p-2` `p-3` `p-4` `p-6` `p-8` `p-12`
+  `p-16`. Riscriverli come `spacing: { 4: "4px" }` non sarebbe stato un
+  doppione innocuo: `spacing.4` **vale gia' 16px**, e `p-4` sarebbe passato da
+  16px a 4px **su tutto il progetto**. La scala esiste: va usata, non
+  ridichiarata.
+
+**Le ombre e il tema.** Le quattro ombre dovevano reggere il tema chiaro e
+quello scuro. Nessun colore fisso, quindi: ma **nessuno** dei token del
+progetto e' scuro in tutti e due i temi. `--foreground` no - nel tema scuro
+e' chiaro, e un'ombra chiara e' un bagliore, non un'ombra. L'unico token che
+resta scuro sempre e' **`--sovrapposizione`** (il velo dietro le finestre:
+`rgb(26 21 51 / .45)` in chiaro, `rgb(0 0 0 / .65)` in scuro), ed e' quello
+che le ombre usano. L'intensita' si gradua con la geometria, non con la
+trasparenza, perche' nel token la trasparenza e' gia' fissata. `alone` invece
+e' colorata col marchio: `hsl(var(--primary) / 0.35)`.
+La strada pulita sarebbe una variabile `--ombra` dedicata, definita per i due
+temi in `globals.css`. Non e' stata presa: `globals.css` e' fuori dai file di
+questo blocco, e toccarlo avrebbe potuto cambiare delle schermate.
+
+**Il cancello.** `scripts/check-grafica.mjs`, in **sola segnalazione**: conta
+i sette difetti su tutti i `.tsx` sotto `src/`, li confronta con
+`scripts/grafica-riferimento.json` e stampa **PEGGIORATO** se un numero e'
+salito, **MIGLIORATO** se e' sceso. **Esce sempre con 0** e **non e' dentro
+`npm run check`**: finche' e' in sola segnalazione non deve poter fermare una
+pubblicazione. Si legge con `npm run check:grafica`.
+Il riferimento nasce da solo alla prima corsa e si riscrive con
+`node scripts/check-grafica.mjs --aggiorna-riferimento`.
+
+**I numeri di partenza, misurati il 20/8** (fra parentesi quelli attesi dal
+piano, quando erano diversi):
+| che cosa | quanti | in quanti file |
+|---|---|---|
+| misure del testo a pixel fisso `text-[..px]` | **2094** | 197 |
+| di cui misure diverse fra loro | **36** (il piano diceva 46) | - |
+| mezzi pixel | **486** occorrenze, **8** valori diversi | - |
+| colori scritti a mano `#rrggbb` / `rgb()` | **486** | 74 |
+| bottoni grezzi `<button` | **675** | 169 |
+| colori che non seguono il tema | **2123** (il piano diceva 1788) | 197 |
+| raggi arbitrari in pixel | **17** | - |
+| ombre arbitrarie | **33** | - |
+
+Due numeri del piano andavano corretti, e la correzione e' verificata:
+- **1788 era la somma di tre voci sole** (`text-grigi` 1034 + `bg-white` 432 +
+  `bg-grigi` 322). Le altre tre chieste - `text-white` 280, `bg-black` 53,
+  `text-black` 2 - portano il totale a **2123**. Il cancello le stampa tutte
+  e sei, voce per voce, cosi' il conto e' sempre leggibile.
+- **I raggi arbitrari sono 17 in pixel, ma 20 in tutto**: gli altri tre sono
+  `1.4rem`, `2rem` e `inherit`. Il cancello li tiene su due righe separate,
+  cosi' nessuno dei venti puo' risalire in silenzio.
+
+**Che cosa resta.**
+1. **La decisione su `base`** (sopra): e' l'unica cosa ferma in attesa di
+   Marco.
+2. **Applicare le scale.** Il fondamento c'e', ma nessuna schermata lo usa
+   ancora: e' voluto, questo blocco non doveva cambiare niente. Il primo passo
+   naturale sono gli **8 mezzi pixel** (8,5 10,5 11,5 12,5 13,5 14,5 15,5
+   16,5): sono il difetto peggiore e i piu' facili da togliere.
+3. **Stringere il cancello**, quando i numeri saranno scesi: oggi esce sempre
+   con 0 e sta fuori da `npm run check`. Il giorno che entra dentro, un numero
+   che sale ferma la pubblicazione.
+4. **La revisione grafica non ha ancora un numero di voce in ROADMAP.md**, e
+   nessuno gliene ha dato uno: va assegnato da chi tiene la graduatoria.
+
+**ATTENZIONE per chi fonde questo ramo: un controllo resta rosso, ed e'
+voluto.** `node scripts/check-roadmap-consistency.mjs` passa da **943/943** a
+**942/943**. La voce rossa e' una sola:
+> la data di ROADMAP.md e della roadmap pubblica e' quella del blocco piu'
+> recente del diario (ROADMAP dice: 19 agosto 2026, il blocco e' del 20
+> agosto 2026)
+
+E' la conseguenza diretta di aver aggiunto questo blocco. Per rimetterla verde
+servono **tre** righe allineate al 20 agosto, e la terza e' un file `.tsx`:
+1. `CONTINUA.md`, la riga `> Aggiornato:` - **gia' fatta qui**;
+2. `ROADMAP.md` riga 326, la riga `> Aggiornata:` - **non fatta**;
+3. `src/app/(marketing)/roadmap/page.tsx` riga 39, `const UPDATED_AT` -
+   **non fatta**.
+
+Le ultime due non sono state fatte di proposito, per due motivi. Il primo:
+questo blocco non deve toccare **nessun** file `.tsx`, ed e' il suo unico
+vincolo assoluto. Il secondo, che conta di piu': quella data e' **quella che
+legge il pubblico sul sito**, e spostarla al 20 agosto adesso sarebbe una
+bugia - la produzione e' ferma a `8f64f5e3` e questo lavoro non e' fuso.
+**Il momento giusto per muoverla e' la fusione**: chi porta questo ramo nel
+main allinea le righe 2 e 3 nello stesso commit, e il controllo torna verde da
+solo. Fino ad allora il rosso dice il vero: nel diario c'e' un giorno che il
+pubblico non vede ancora.
+
+**Una nota per chi passa di qui.** Il clone canonico non si lascia scrivere da
+`marco`: le sottocartelle di `.git/objects` sono `drwxr-sr-x` (nate con umask
+022 da corse precedenti), quindi il gruppo `immaginia-dev` non ci puo'
+scrivere e ogni `git commit` da `marco` muore con Â«permessi non sufficientiÂ».
+Si lavora con `sudo -n -u immaginia git ...`: l'identita' git di quell'utente
+e' **la stessa**, `MarcoDeliaBot`, quindi i commit restano firmati bene.
+Stessa cosa nei worktree nuovi, che nascono `immaginia:immaginia` senza
+scrittura di gruppo.
 
 ## 17 agosto 2026 (sera, integrazione) — i tre rami fermi entrano nel main locale
 
