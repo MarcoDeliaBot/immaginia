@@ -213,6 +213,15 @@ const config = {
         sollevato: "0 4px 12px var(--sovrapposizione)",
         finestra: "0 16px 48px var(--sovrapposizione)",
         alone: "0 0 0 3px hsl(var(--primary) / 0.35)",
+        // I due aloni del pulsante principale: l'unico pieno sfumato della
+        // schermata. Sono MORBIDI (hanno la sfocatura) e del colore del
+        // marchio, percio' non potevano essere ne' `alone` - che e' un anello
+        // netto - ne' `sollevato`, che e' neutro. Il secondo e' il primo
+        // cresciuto: e' cio' che fa l'alone quando il mouse passa sopra.
+        // Costo per il resto del progetto: zero, come per tutte le altre
+        // chiavi, perche' Tailwind emette una classe solo se la trova scritta.
+        "alone-marchio": "0 6px 18px -4px hsl(var(--primary) / 0.45)",
+        "alone-marchio-forte": "0 10px 26px -4px hsl(var(--primary) / 0.55)",
       },
       keyframes: {
         "accordion-down": {
