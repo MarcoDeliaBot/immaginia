@@ -4829,6 +4829,9 @@ const CODA_CANONICA = [
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 189, nome: "effetti testo non si tolgono", stato: "Gli effetti del testo non si tolgono", pubblica: null },
   { voce: 190, nome: "traccia del salvataggio fallito", stato: "Salvataggio non riuscito senza traccia leggibile", pubblica: null },
+  { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
+  { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
+  { voce: 193, nome: "controllo miniatura in scrittura", stato: "La miniatura si controlla solo dove si legge", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

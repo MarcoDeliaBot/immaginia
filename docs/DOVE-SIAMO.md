@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **142** | **39** | **83** | **1** | **19** | **100** | **42** |
+| **145** | **42** | **83** | **1** | **19** | **103** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -175,9 +175,12 @@
 | **140** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
 | **141** | 🔴 **NON INIZIATA** | 🤖 Io | **189** | **BUG: gli effetti del testo non si tolgono — *difetto segnalato da Marco il 20/8, con schermata*** | Nella schermata: «Nessuno» resta acceso in viola mentre «Onda» ha solo l'anello del fuoco — cioè l'effetto è applicato (il cursore «Testo curvo» segna 50) ma il pulsante non si dichiara attivo. |
 | **142** | 🔴 **NON INIZIATA** | 🤖 Io | **190** | **«Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*** | Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». |
+| **143** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
+| **144** | 🔴 **NON INIZIATA** | 🤖 Io | **193** | **La miniatura si controlla dove si legge, non dove si scrive — *decisa da Marco il 20/8, «sì e subito»*** | (3) Da quel momento quella miniatura la serve www.immaginia.com a tutti. |
+| **145** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 142 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 145 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1632,6 +1635,36 @@
 **Prossimo passo:** Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare».
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔧 miglioramento tecnico. Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». MISURATO NEL CODICE IL 20/8 — il difetto è che l'errore ce l'abbiamo IN MANO e lo buttiamo. In src/features/projects/api/use-update-project.ts:74 l'onError riceve errore, scarta i due casi che non sono guasti (eConflitto, eAnnullato) e poi fa soltanto toast.error(t("toast.saveFailed")): l'oggetto dell'errore non viene mai letto. Stessa cosa alla riga 878 di navbar.tsx, dove compare navbar.saveFailed. Chi vede il messaggio non ha niente da riferire e noi non abbiamo niente da guardare: è un guasto che sparisce nel momento in cui succede. ⚠️ LA STRADA C'È GIÀ, e va riusata invece di aprirne una nuova. Il canale dei guasti dal browser esiste: client_error è un evento dichiarato in src/lib/product-events-shared.ts, esce da un'unica porta — src/lib/product-analytics.ts:175, con il «cancellino» della voce 181 (tetto, antirimbalzo) messo lì apposta dopo un difetto di produzione del 18/8 — e finisce in un posto che si sa già interrogare (src/lib/server/product-kpis.ts:76 conta proprio WHERE "name" = 'client_error'). Quindi non serve un log nuovo: serve che il salvataggio fallito passi da quella porta. Criteri di accettazione: un salvataggio fallito registra stato HTTP, testo dell'errore, id del progetto e momento; passa dal cancellino della 181, quindi un browser che fallisce in continuazione non inonda il database; ⚠️ nessun dato personale e nessun contenuto del progetto nel messaggio — solo il guasto; il conflitto e l'annullamento volontario restano fuori, come oggi, perché non sono guasti; quello che è stato registrato si legge dal pannello Admin senza aprire il database; il messaggio a schermo dice anche cosa può fare la persona adesso (riprova, oppure «la copia locale è al sicuro»), non solo che è andata male. Prove: controprova rossa prima della cura — simulare un 500 sul salvataggio e verificare che oggi non resti traccia; poi la stessa prova verde; e una prova che il cancellino regge (N fallimenti di fila producono un numero limitato di righe). Collegamenti: #146 (salvataggio affidabile e «Salva ora»), #175 (l'icona che dice lo stato del salvataggio), #181 (il cancellino), #182 (stessa idea, per le pubblicazioni: un guasto che non lascia traccia sembra sempre il primo).
+
+---
+
+### 143 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. MISURATO SUL SITO VIVO IL 20/8, non dedotto: scaricata la sitemap (114 indirizzi, 52 pagine di modelli), estratti i 35 id dalle 4 pagine di categoria e provata una per una ogni miniatura. 7 rispondono 200, 28 rispondono 422 invalid-thumbnail. La causa: 23 delle 28 sono i template di src/data/templates-seed.json, e la loro miniatura è data:image/svg+xml,%3Csvg… — SVG e non base64. Le due strade che servono la miniatura (src/app/api/img/template/[id]/route.ts e /template-previews/:id in projects.ts, due copie della stessa regola) accettano solo data:image/(png | jpeg | webp | gif);base64,. Il browser l'SVG lo disegna — per questo nel pannello admin si vedono tutte, lì l'immagine passa diretta senza il controllo — ma la galleria e le pagine pubbliche indicizzate mostrano il vuoto. Le 7 che funzionano sono tutte fatte nell'editor (Pizzeria, Milano si scioglie, Domostaff, Festa della Mamma, Shampoo, Verde piante, Progetto Immaginia 1): l'editor genera un JPEG a 420 px, 25–55 KB. La correlazione è perfetta: 0 delle 7 buone sta nel seed, 23 delle 28 rotte sì. ⚠️ 5 rotte NON sono nel codice (Slide · Pitch 16:9, Menù del giorno · A4, Copertina · Podcast, Storia · Saldi -40%, Volantino · Grande apertura): sono nate direttamente nel database. Stesso stile di nome e stesso errore, ma il loro valore non l'ho visto — dal Linux non si arriva al database di produzione. È un'ipotesi, non un fatto. LA STRADA SCELTA DA MARCO il 20/8: i 23 del file diventano PNG veri, come i 17 predefiniti che hanno /templates/*.png e funzionano tutti (misurato: 200, 37–55 KB). La strada esiste già: la rotta redirige quando il valore comincia con /. Le 5 fuori dal file si rifanno dall'editor o si tolgono, dopo aver guardato che cosa contengono. Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa cosa; nessun SVG resta nel database. Prove: ⚠️ controprova prima della cura — la stessa sonda che oggi conta 28 rotte deve contarne 28, non zero; poi la stessa a zero. Collegamenti: #192 (i 17 predefiniti), #193 (la porta in scrittura), voce 54 (pagine ingannevoli).
+
+---
+
+### 144 · 193 · La miniatura si controlla dove si legge, non dove si scrive — *decisa da Marco il 20/8, «sì e subito»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** (3) Da quel momento quella miniatura la serve www.immaginia.com a tutti.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔒 sicurezza. LA CATENA, SEGUITA NEL CODICE IL 20/8 passo per passo. (1) La PATCH /api/projects/:id valida con projectsInsertSchema, dove thumbnailUrl è una stringa qualunque: nessun controllo di formato. Chi salva un progetto può scriverci dentro quello che vuole, SVG compreso. (2) La rotta admin che pubblica il template (admin.ts) controlla una cosa sola — che la miniatura non sia vuota (missing-thumbnail) — e poi accende isTemplate: true. Il formato non lo riguarda. (3) Da quel momento quella miniatura la serve www.immaginia.com a tutti. ⚠️ L'unica cosa che oggi interrompe la catena è il controllo in LETTURA — la riga che accetta solo png | jpeg | webp | gif in base64. È anche la ragione per cui la #191 esiste: quel 422 è insieme un difetto e una difesa. Una porta sola, e le porte sole prima o poi si aprono per sbaglio. Criteri di accettazione: la PATCH del progetto rifiuta una miniatura che non sia data:image/(png | jpeg | webp);base64,…, un https:// o un percorso nostro; la pubblicazione come template ricontrolla invece di fidarsi; il messaggio di rifiuto dice che cosa non va, non solo che non va; ⚠️ nessun progetto esistente si rompe: le miniature già salvate e valide continuano a funzionare. Prove: ⚠️ controllo positivo obbligatorio — una prova che manda un SVG e pretende il rifiuto, e una che manda un JPEG buono e pretende che passi. Senza la prima, questa correzione sarebbe una riga che nessuno vede fallire. Collegamenti: #191, voce 54 (pagine ingannevoli), #130 (patto legale).
+
+---
+
+### 145 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. Da dove nasce: Marco in /admin → Gestione template ne vede 35 e sa che sono di più. Non è un limite del pannello: la domanda al database chiede fino a 300 righe e filtra isTemplate = true AND deletedAt IS NULL. 35 è il numero vero dei template del database. I «più» sono 52 = 35 + i 17 di src/features/editor/data/builtin-templates.ts, che non sono righe di database ma un file del programma. Misurato: la sitemap del sito vivo ha 52 pagine di modelli, e i primi 17 indirizzi corrispondono uno a uno agli id predefiniti (mega-sale … hero-studio-minimal-web). 52 − 17 = 35. La conseguenza vera: il pannello legge solo il database, quindi quei 17 non compaiono e non si possono rinominare, riassegnare né togliere. DECISO DA MARCO il 20/8: si portano nel database. Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o si perde quello che Google ha già indicizzato; le miniature restano i file /templates/*.png che già funzionano; il catalogo non conta due volte lo stesso modello. Prove: prima e dopo la migrazione la sitemap deve avere le stesse 52 pagine, con gli stessi indirizzi. Collegamenti: #191, #142 (template professionali).
 
 ---
 

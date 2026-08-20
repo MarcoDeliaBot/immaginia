@@ -853,6 +853,9 @@
       <li>🔴 <b>Il video importato non si vede</b> <i>(segnalato da Marco il 19/8, in attesa del file)</i>. Piste misurate: scala annullata, crossOrigin, 503.</li>
       <li>🔴 <b>Gli effetti del testo non si tolgono</b> <i>(segnalato da Marco il 20/8, con schermata)</i>. Misurate due cause distinte: le forme non hanno l'interruttore, texture e mesh ce l'hanno e vanno riprodotte prima.</li>
       <li>🔴 <b>Salvataggio non riuscito senza traccia leggibile</b> <i>(chiesta da Marco il 20/8)</i>. L'errore arriva all'onError e viene scartato: il canale <code>client_error</code> esiste gia' e va riusato.</li>
+      <li>🔴 <b>Le miniature dei template non si vedono</b> <i>(misurata il 20/8 sul sito vivo)</i>. 28 su 35 rispondono 422: sono SVG, e le due strade che le servono accettano solo foto.</li>
+      <li>🔴 <b>I template predefiniti non si possono modificare</b> <i>(chiesta da Marco il 20/8)</i>. I 17 predefiniti vivono nel codice, non nel database: il pannello admin non li vede.</li>
+      <li>🔴 <b>La miniatura si controlla solo dove si legge</b> <i>(decisa da Marco il 20/8)</i>. Chi salva un progetto ci scrive quello che vuole e la pubblicazione come template non ricontrolla.</li>
       <li>🟡 <b>Il registro delle corse di pubblicazione</b> <i>(consegnato il 18/8 in locale, vivo col prossimo deploy)</i>. Ogni pubblicazione e anteprima lascia il log intero ripulito dalle credenziali (rotazione 20 corse), la scheda con passi, suite, prove fallite col messaggio esatto e lo stato della macchina, e il pannello distingue «prove rosse» da «macchina non in condizione di provare». Barra di avanzamento vera mentre gira, storico delle ultime 20 corse, «Apri il log completo» su richiesta. Strumento interno: fuori dalla pagina pubblica.</li>
     </ol>
   </div>
