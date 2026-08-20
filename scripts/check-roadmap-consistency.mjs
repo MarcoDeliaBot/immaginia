@@ -4809,7 +4809,6 @@ const CODA_CANONICA = [
   // DIFETTO: pubblica null, e sulla pagina pubblica non ci va.
   { voce: 166, nome: "condividi su whatsapp", stato: "Condividere su WhatsApp", pubblica: "Condividere il progetto su WhatsApp col link" },
   { voce: 167, nome: "qr nel condividi", stato: "Un QR del progetto nel pannello Condividi", pubblica: "Un QR del progetto, da inquadrare per aprirlo" },
-  { voce: 168, nome: "cornice non rimpicciolisce", stato: "La cornice inserita non si rimpicciolisce", pubblica: null },
   { voce: 169, nome: "foto sotto gruppo cornici", stato: "Una foto sotto un gruppo di cornici", pubblica: "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici" },
   { voce: 170, nome: "notifiche note condivise", stato: "Notifiche sulle note nei progetti condivisi", pubblica: "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro" },
   { voce: 171, nome: "incolla immagine", stato: "Incolla immagine dagli appunti", pubblica: "Incollare un'immagine (screenshot compreso) con Ctrl+V" },
@@ -5230,6 +5229,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "la cornice che non si rimpicciolisce (20/8)", frase: "cornice inserita non si rimpicciolisce" },
   { nome: "Home esplicita e uscita sicura dall'editor (14/8)", frase: "Home esplicita e uscita sicura dall editor" },
   { nome: "clic e zoom sull'immagine generata (13/8)", frase: "Clic e zoom sull immagine generata" },
   { nome: "critica pubblica con notifica (13/8)", frase: "Chiedo una critica&raquo; sulla pagina pubblica" },

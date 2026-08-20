@@ -50,6 +50,20 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    date: "2026-08-20",
+    title: "Le cornici si rimpiccioliscono davvero",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Prendevi una cornice — cuore, stella, esagono, quella che volevi — la stringevi trascinando una maniglia, e al rilascio tornava com'era. Adesso la sagoma resta esattamente dove la lasci: tutte le forme del catalogo, tutte le maniglie, in tutte e due le direzioni.",
+      },
+      {
+        kind: "migliorato",
+        text: "La cornice tonda vuota adesso può diventare ovale. Tirando una maniglia di lato resta schiacciata, invece di tornare tonda appena lasci il mouse.",
+      },
+    ],
+  },
+  {
     date: "2026-08-10",
     title: "Adesso puoi chiudere una richiesta di assistenza",
     changes: [

@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-08-19
+> Aggiornato: 2026-08-20
 
 ## Legenda fissa
 
@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **141** | **38** | **83** | **1** | **19** | **99** | **42** |
+| **140** | **37** | **83** | **1** | **19** | **98** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -156,27 +156,26 @@
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
 | **122** | 🔴 **NON INIZIATA** | 🤖 Io | **166** | **Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto… |
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **167** | **Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella… |
-| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **168** | **BUG: la cornice inserita non si rimpicciolisce — *difetto segnalato da Marco il 18/8*** | Se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto, il primo è quello che si vede. |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
-| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **171** | **Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua… |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **172** | **Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*** | Va aggiunta lì, nella colonna delle proprietà della forma: la forma fa da sagoma alla foto. |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **173** | **Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*** | Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. |
-| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **174** | **Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di… |
-| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
-| **132** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
-| **133** | 🔴 **NON INIZIATA** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO E PUBBLICATO (18ade350, online dal 18/8). |
-| **134** | 🟡 **PARZIALE** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina… |
-| **135** | 🟡 **PARZIALE** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
-| **136** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
-| **137** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
-| **138** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
-| **139** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
-| **140** | 🔴 **NON INIZIATA** | 🤖 Io | **187** | **Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*** | Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno… |
-| **141** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | DUE COSE LA BLOCCANO, e vanno sciolte in quest'ordine. |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **171** | **Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua… |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **172** | **Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*** | Va aggiunta lì, nella colonna delle proprietà della forma: la forma fa da sagoma alla foto. |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **173** | **Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*** | Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. |
+| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **174** | **Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di… |
+| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
+| **131** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO E PUBBLICATO (18ade350, online dal 18/8). |
+| **133** | 🟡 **PARZIALE** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Stato: 🟡 IN QUARANTENA. Tipi: 🐛 correzione bug (debito di prova). Il controllo negativo della navigazione annullata (community 125) non si può provare con Playwright 1.61.1 dopo contesto saturo: route.abort su pagina… |
+| **134** | 🟡 **PARZIALE** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
+| **135** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
+| **136** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
+| **137** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
+| **138** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
+| **139** | 🔴 **NON INIZIATA** | 🤖 Io | **187** | **Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*** | Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno… |
+| **140** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 141 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 140 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1444,17 +1443,7 @@
 
 ---
 
-### 124 · 168 · BUG: la cornice inserita non si rimpicciolisce — *difetto segnalato da Marco il 18/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto, il primo è quello che si vede.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Parole di Marco: «vado in Elementi, prendo una cornice — cuore, tondo, quello che vuoi — la inserisco cliccandoci sopra, poi provo a renderla più piccola e questo non funziona». PISTA GIÀ TROVATA, da verificare non da credere (regola 8): in editor-frames.ts c'è scritto che Fabric non cambia larghezza e altezza ma la scala, e che il codice poi normalizza (larghezza × scala, poi scala a 1) e ricalcola il motivo. Se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto, il primo è quello che si vede. ⚠️ Sulla pagina pubblica NON ci va: è un difetto, non una promessa. Prove: controprova rossa prima della cura (inserire una cornice, rimpicciolire, misurare), poi la stessa verde. Collegamenti: #61 (cornici mascheranti); il collage integrato non c'entra (riempie celle, non ridimensiona).
-
----
-
-### 125 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
+### 124 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1464,7 +1453,7 @@
 
 ---
 
-### 126 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 125 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1474,7 +1463,7 @@
 
 ---
 
-### 127 · 171 · Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*
+### 126 · 171 · Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1484,7 +1473,7 @@
 
 ---
 
-### 128 · 172 · Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*
+### 127 · 172 · Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1494,7 +1483,7 @@
 
 ---
 
-### 129 · 173 · Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*
+### 128 · 173 · Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1504,7 +1493,7 @@
 
 ---
 
-### 130 · 174 · Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*
+### 129 · 174 · Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1514,7 +1503,7 @@
 
 ---
 
-### 131 · 175 · «Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*
+### 130 · 175 · «Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1524,7 +1513,7 @@
 
 ---
 
-### 132 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 131 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1534,7 +1523,7 @@
 
 ---
 
-### 133 · 177 · BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*
+### 132 · 177 · BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1544,7 +1533,7 @@
 
 ---
 
-### 134 · 178 · Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*
+### 133 · 178 · Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1554,7 +1543,7 @@
 
 ---
 
-### 135 · 182 · Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*
+### 134 · 182 · Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1564,7 +1553,7 @@
 
 ---
 
-### 136 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
+### 135 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1574,7 +1563,7 @@
 
 ---
 
-### 137 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
+### 136 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1584,7 +1573,7 @@
 
 ---
 
-### 138 · 185 · Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*
+### 137 · 185 · Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1594,7 +1583,7 @@
 
 ---
 
-### 139 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
+### 138 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1604,7 +1593,7 @@
 
 ---
 
-### 140 · 187 · Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*
+### 139 · 187 · Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1614,13 +1603,13 @@
 
 ---
 
-### 141 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
+### 140 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** DUE COSE LA BLOCCANO, e vanno sciolte in quest'ordine.
+**Prossimo passo:** La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Misurato: il catalogo è di 44 frame — 8 forme (BASE_FRAMES: cerchio, arrotondato, blob, pennellata, arco, stella, cuore, esagono) più 36 lettere e cifre generate da Montserrat 900. ⛔ DUE COSE LA BLOCCANO, e vanno sciolte in quest'ordine. (a) Il bug #168 — «la cornice inserita non si rimpicciolisce», 18/8, ancora aperto — vive nella normalizzazione di editor-frames.ts e colpisce ogni cornice: aggiungere quaranta forme prima di chiuderlo moltiplica per cinque la superficie di un difetto noto, e rende impossibile capire se una forma nuova è rotta di suo. La 188 non parte finché la 168 non è verde. (b) La licenza. Verificato il 19/8: github.com/lidojs/canva-clone non ha un file LICENSE; il README dice solo che *loro* non hanno debiti verso terzi. Un repository pubblico senza licenza è, per impostazione predefinita, *tutti i diritti riservati*. Copiarne i path va contro la regola 7 di CLAUDE.md, scritta da Marco. ⚠️ La deroga può darla solo Marco, e finché non la dà si segue la strada qui sotto — che ottiene lo stesso risultato. La strada: la tassonomia si guarda liberamente (quali famiglie servono è un'idea, non un'espressione protetta): geometriche, organiche, pennellate, strappi, etichette, cornici fotografiche, archi, cuori e gocce. Metà delle nostre otto forme è già generata da funzioni — starPath calcola le punte con seno e coseno, hexPath idem: nessuna è stata copiata da nessuno, e la stessa strada copre tutte le geometriche e, con Bézier parametriche, blob e gocce. Per pennellate e strappi si attinge solo a raccolte con licenza esplicita CC0 o MIT. Criteri di accettazione: almeno 40 forme non-lettera (da 8 a 48, oltre 84 in tutto); ogni forma dichiara la sua origine — generata da noi, oppure fonte e licenza, scritte accanto alla definizione; un controllo automatico rifiuta una forma senza provenienza (la regola senza cancello non è una regola); categorie nel pannello, non un elenco piatto da 84 voci; ogni forma passa quattro prove — path chiuso e valido, riempimento in cover, si rimpicciolisce (#168), export vettoriale; il tetto sul peso dell'editor (rel. 75) deve dirlo se non ci stanno, non scoprirlo dopo. Confini: non cambia il motore delle maschere, non tocca le 12.294 icone né i 100 sticker. Collegamenti: 187, #168 ⛔ *blocca questa*, #169, #172, #138. ⚠️ Due cose storte trovate misurando: il commento in frame-shapes.ts rimanda alla voce «#76», che in ROADMAP.md non esiste; e «LidoJS» compare zero volte in ROADMAP.md, CLAUDE.md e DOVE-SIAMO.md pur essendo l'obiettivo dichiarato nei commenti del codice («parità LidoJS», grigio «stile LidoJS») — è il punto esatto in cui una questione di licenza passa inosservata. Bellezza: quaranta path importati e buttati in un elenco piatto sono tecnicamente completi e restano PARZIALE. Il limite non è quante ne abbiamo: è che una persona apra il pannello e in due gesti trovi la forma che aveva in testa.
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Misurato: il catalogo è di 44 frame — 8 forme (BASE_FRAMES: cerchio, arrotondato, blob, pennellata, arco, stella, cuore, esagono) più 36 lettere e cifre generate da Montserrat 900. ⛔ DUE COSE LA BLOCCAVANO: la prima è sciolta dal 20/8, la seconda no. (a) Il bug #168 — ✅ SCIOLTO il 20/8. Non era la normalizzazione a funzionare in un verso solo: per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie, e al rilascio la sagoma tornava alla misura naturale del tracciato. Corretto incorporando la scala nei comandi del tracciato, e coperto da e2e/test-cornice-inchiostro.mjs (21 verifiche sui pixel dipinti, 5/21 sul codice vecchio). ⚠️ Due conseguenze dirette per questa voce. La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. La seconda: il criterio «si rimpicciolisce» qui sotto ora ha un modo di essere verificato che non mente — si contano i pixel, non il riquadro. (b) La licenza. Verificato il 19/8: github.com/lidojs/canva-clone non ha un file LICENSE; il README dice solo che *loro* non hanno debiti verso terzi. Un repository pubblico senza licenza è, per impostazione predefinita, *tutti i diritti riservati*. Copiarne i path va contro la regola 7 di CLAUDE.md, scritta da Marco. ⚠️ La deroga può darla solo Marco, e finché non la dà si segue la strada qui sotto — che ottiene lo stesso risultato. La strada: la tassonomia si guarda liberamente (quali famiglie servono è un'idea, non un'espressione protetta): geometriche, organiche, pennellate, strappi, etichette, cornici fotografiche, archi, cuori e gocce. Metà delle nostre otto forme è già generata da funzioni — starPath calcola le punte con seno e coseno, hexPath idem: nessuna è stata copiata da nessuno, e la stessa strada copre tutte le geometriche e, con Bézier parametriche, blob e gocce. Per pennellate e strappi si attinge solo a raccolte con licenza esplicita CC0 o MIT. Criteri di accettazione: almeno 40 forme non-lettera (da 8 a 48, oltre 84 in tutto); ogni forma dichiara la sua origine — generata da noi, oppure fonte e licenza, scritte accanto alla definizione; un controllo automatico rifiuta una forma senza provenienza (la regola senza cancello non è una regola); categorie nel pannello, non un elenco piatto da 84 voci; ogni forma passa quattro prove — path chiuso e valido, riempimento in cover, si rimpicciolisce (#168), export vettoriale; il tetto sul peso dell'editor (rel. 75) deve dirlo se non ci stanno, non scoprirlo dopo. Confini: non cambia il motore delle maschere, non tocca le 12.294 icone né i 100 sticker. Collegamenti: 187, #168 ⛔ *blocca questa*, #169, #172, #138. ⚠️ Due cose storte trovate misurando, e una correzione del 20/8. (1) Il 19/8 avevo scritto che *il* commento in frame-shapes.ts rimanda alla voce «#76», che in ROADMAP.md non esiste. Rimisurato il 20/8: non e' un commento, sono undici, in otto file (frame-shapes.ts, editor-shape-factories.ts, shapes.ts, text-presets.ts, builtin-templates.ts, use-editor.ts, qr-sidebar.tsx, text-sidebar.tsx), che rimandano alle voci #75, #76, #77, #78, #79. Le prime tre non esistono; #78 e #79 esistono ma parlano d'altro (la 79 e' «il cestino si svuota da solo dopo 60 giorni»): un rimando che porta alla scheda sbagliata e' peggio di uno rotto, perche' sembra funzionare. ⚠️ Non sono stati corretti il 20/8: sistemarli dentro la correzione di un bug avrebbe mescolato otto file estranei a una riga di cura. Vanno fatti in un passaggio loro. (2) Scrivevo anche che «LidoJS» compare zero volte in ROADMAP.md: oggi ne compare 6, tutte in questa scheda — cioe' il buco si e' chiuso scrivendola. Resta vero il punto: era il posto esatto in cui una questione di licenza passava inosservata, dichiarata nei commenti del codice e in nessun documento. Bellezza: quaranta path importati e buttati in un elenco piatto sono tecnicamente completi e restano PARZIALE. Il limite non è quante ne abbiamo: è che una persona apra il pannello e in due gesti trovi la forma che aveva in testa.
 
 ---
 
@@ -1680,6 +1669,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **116** | **/sign-in parla con la voce di Immaginia** | Chiusa il 13/8. Il copy approvato ha sostituito il confronto con Canva in tutte le 36 lingue supportate, senza hardcode o chiavi grezze e senza cambiare accesso, Google o GitHub. Prove 6/6 e collaudo pubblico di Marco; pubblicata nella revisione 9a70d4a4. |
 | ✅ **COMPLETATA** | **124** | **completare il compositore fino alla singola occorrenza** | Chiusa il 12/8. Il documento conserva un pageOrder leggero: si seleziona qualunque pagina fisica — anche una settimana o giornata specifica — e la si porta prima, su, giù o ultima senza materializzare 456 tele. Anteprima, miniature, navigazione, PDF e firma… |
 | ✅ **COMPLETATA** | **98** | **ogni consegna dice cosa posso fare da solo** | Chiusa l'8/8 sera, ed è stata Marco a chiuderla chiedendola per la sesta volta. Era «una riga in CLAUDE.md, non un lavoro» — e non essendo scritta veniva rispettata a intermittenza. Adesso è la regola 21, e pretende tre cose che prima si perdevano: due elenchi… |
+| ✅ **COMPLETATA** | **168** | **la cornice inserita non si rimpicciolisce** | CHIUSA il 20/8. La pista era sbagliata: la normalizzazione non funzionava in un verso solo, non funzionava in nessuno dei due. Per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie: al rilascio la sagoma tornava alla misura naturale del… |
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |
@@ -1692,11 +1682,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 121 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 122 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero
 - ✅ 7 AGOSTO — voci 80 e 81 chiuse, e la issue #3 completata
 - ✅ 7 AGOSTO — voce 70 chiusa: la home dice chi siamo, e c'è llms.txt
 - ✅ 7 AGOSTO — voce 58 chiusa: le immagini generate restano tue

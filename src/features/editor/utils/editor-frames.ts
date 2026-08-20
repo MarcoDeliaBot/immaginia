@@ -108,6 +108,51 @@ const repaint = (canvas: fabric.Canvas, frame: FrameObject, then?: () => void) =
 };
 
 /**
+ * Un `fabric.Path` non ha davvero larghezza e altezza: ha una lista di comandi.
+ * Larghezza e altezza sono soltanto il riquadro che le contiene, quello dove
+ * Fabric appoggia le maniglie. Questi due tipi servono a raggiungere le due
+ * cose che Fabric non dichiara ma espone: la lista dei comandi e il metodo che
+ * la rimpiazza ricalcolando il riquadro.
+ */
+type TracciatoFabric = fabric.Object & {
+  path: unknown[];
+  _setPath: (path: unknown[], options?: Record<string, unknown>) => void;
+};
+
+const strumentiTracciato = fabric.util as unknown as {
+  transformPath: (path: unknown[], transform: number[]) => unknown[];
+};
+
+/**
+ * Incorpora la scala DOVE VIVE IL DISEGNO: moltiplica per (sx, sy) ogni
+ * coordinata dei comandi, poi lascia che Fabric ricalcoli misure e
+ * `pathOffset`. Per un tracciato e' l'equivalente esatto di `width *= scaleX`.
+ */
+const incorporaScalaNelTracciato = (
+  frame: fabric.Object,
+  sx: number,
+  sy: number,
+): void => {
+  const tracciato = frame as TracciatoFabric;
+  if (
+    !Array.isArray(tracciato.path) ||
+    typeof tracciato._setPath !== "function" ||
+    typeof strumentiTracciato.transformPath !== "function"
+  ) {
+    // Non e' il tracciato che ci aspettiamo: meglio la vecchia strada che
+    // un'eccezione in mano a chi sta solo trascinando una maniglia.
+    frame.set({
+      width: (frame.width ?? 1) * sx,
+      height: (frame.height ?? 1) * sy,
+    });
+    return;
+  }
+  tracciato._setPath(
+    strumentiTracciato.transformPath(tracciato.path, [sx, 0, 0, sy, 0, 0]),
+  );
+};
+
+/**
  * Ridimensionamento finito: si incorpora la scala nelle misure e si ricalcola
  * il motivo. È la riga che fa «tagliare» invece di «tirare».
  *
@@ -131,15 +176,49 @@ export const bakeFrameResize = (
   if (Math.abs(sx - 1) < 1e-6 && Math.abs(sy - 1) < 1e-6) return false;
 
   const box = frameBox(frame);
-  // Il cerchio non ha width/height propri: ha il raggio, e va trattato a parte
-  // o resterebbe scalato con la foto stirata dentro.
-  if (frame.type === "circle") {
+  // Il centro DOPO il trascinamento e' gia' quello giusto: si annota qui perche'
+  // rifondere le misure sposta l'oggetto, e va rimesso dove il dito l'ha lasciato.
+  const centro = frame.getCenterPoint();
+
+  if (frame.type === "path") {
+    // -- 20/8, MISURATO: il tracciato non ascolta width/height --------------
+    // Per un `fabric.Path` larghezza e altezza sono SOLO il riquadro delle
+    // maniglie: `_renderPathCommands` disegna i comandi cosi' come stanno,
+    // traslati di `-pathOffset`, senza scalarli mai. La vecchia riga
+    // `width *= scaleX` spostava dunque le maniglie e lasciava il disegno
+    // dov'era: al rilascio la sagoma tornava alla sua misura naturale -- 400
+    // unita' di tela per tutto il catalogo -- qualunque cosa avesse fatto il dito.
+    //
+    // Misurato contando i PIXEL DIPINTI, non il riquadro: cuore trascinato a
+    // 0,75 -> durante il gesto 200 px, dopo il rilascio 220 px, cioe' 400 unita'
+    // di tela: la misura del tracciato appena nato. Chi rimpiccioliva vedeva la
+    // cornice tornare indietro, e diceva giustamente «non si rimpicciolisce».
+    //
+    // Le prove precedenti erano verdi perche' misuravano `getScaledWidth()`,
+    // cioe' il riquadro invisibile: l'unico numero che si muoveva davvero.
+    // Da qui la prova nuova guarda l'inchiostro.
+    incorporaScalaNelTracciato(frame, sx, sy);
+  } else if (frame.type === "ellipse") {
+    // Due raggi, due assi: ognuno segue la sua maniglia. E' la strada delle
+    // cornici tonde nuove.
+    const ellisse = frame as unknown as fabric.Ellipse;
+    ellisse.set({ rx: (ellisse.rx ?? 1) * sx, ry: (ellisse.ry ?? 1) * sy });
+  } else if (frame.type === "circle") {
+    // I PROGETTI SALVATI PRIMA DEL 20/8. Le cornici tonde nuove nascono ellissi
+    // (vedi `addEmptyFrame`), ma nei file gia' salvati c'e' un `fabric.Circle`
+    // e va servito lo stesso: un raggio solo, che non puo' obbedire a due assi.
+    // Si segue quello che il dito ha mosso di piu'. La media dei due -- com'era
+    // prima -- dimezzava il gesto su una maniglia laterale, dove sy resta 1:
+    // chiesto 0,50, ottenuto 0,75.
     const circle = frame as unknown as fabric.Circle;
-    circle.set({ radius: ((circle.radius ?? 1) * (sx + sy)) / 2 });
+    const asse = Math.abs(sx - 1) >= Math.abs(sy - 1) ? sx : sy;
+    circle.set({ radius: (circle.radius ?? 1) * asse });
   } else {
+    // Rettangoli e celle di collage: qui width/height sono il disegno davvero.
     frame.set({ width: box.width, height: box.height });
   }
-  frame.set({ scaleX: 1, scaleY: 1 });
+  frame.set({ scaleX: 1, scaleY: 1, dirty: true });
+  frame.setPositionByOrigin(centro, "center", "center");
   frame.setCoords();
   if (!frame.frameImageSrc) {
     canvas.requestRenderAll();
@@ -384,7 +463,11 @@ export const createFrameTools = ({
       };
       const object =
         kind === "circle"
-          ? new fabric.Circle({ ...common, radius: size / 2 })
+          ? // Ellisse e non cerchio (20/8, misurato): un cerchio ha UN raggio,
+            // e con la maniglia laterale il rilascio lo riportava tondo --
+            // durante il gesto 137x229, dopo il rilascio 137x137: 92 px
+            // ripresi da soli. L'ellisse ha rx e ry, uno per maniglia.
+            new fabric.Ellipse({ ...common, rx: size / 2, ry: size / 2 })
           : new fabric.Rect({
               ...common,
               width: size,
