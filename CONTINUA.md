@@ -24,6 +24,140 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 20 agosto 2026 (notte) - i componenti condivisi: il pulsante, il campo, e un rosso che di notte non si leggeva
+
+*(ramo `grafica/fondamento`, worktree dedicato, quattro commit. **Nessun push,
+nessuna fusione nel main.** `/admin` NON toccata, e non per prudenza: e'
+stato verificato che non usa questi componenti - vedi sotto.)*
+
+Il fondamento di ieri sera aveva dichiarato le scale e piantato il cancello
+senza toccare una sola schermata. Questo blocco tocca i due componenti che le
+schermate usano davvero, e ne aggiunge uno nuovo.
+
+**Quante schermate cambiano senza essere state aperte.** `button.tsx` lo
+importano **50 file `.tsx`**, `input.tsx` **24**. Nessuno di quei 74 file e'
+stato toccato: cambiano aspetto perche' cambia il componente, ed e' il punto.
+
+**`/admin` e' fuori, ed e' stato MISURATO, non supposto.** La console ha la
+sua tavolozza (`--adm-*`) e il capitolato chiedeva di fermarsi se questi
+componenti la raggiungevano. Non la raggiungono: zero import diretti in
+`src/app/admin/` (41 file), e le tre sole cose che admin prende da
+`@/components` - `ui/dialog`, `tema/fornitore-tema`, `tema/selettore-tema` -
+non importano ne' Button ne' Input. Nessuna via indiretta.
+
+### Il pulsante (`button.tsx`, commit `3e90e151`)
+
+La sfumatura piena del marchio sta **solo sulla variante primaria**. E' la
+regola del dosaggio presa alla lettera: una schermata con quattro pulsanti non
+puo' rompere quattro volte la stessa regola. Scorre al passaggio del mouse
+perche' il fondo e' largo il doppio del pulsante e cambia POSIZIONE - la sola
+parte di un gradiente che si animi davvero - ha l'alone colorato che cresce, e
+alla pressione scende di 1px. Contorno e secondaria diventano quiete (fondo
+trasparente, bordo neutro 1,5px, testo del marchio). La messa a fuoco da
+tastiera adesso e' un `outline` vero, non un `outline: none` sostituito.
+
+### IL DIFETTO TROVATO: il rosso di notte non si legge
+
+La distruttiva era stata scritta **di contorno**, come chiedeva il capitolato:
+un pulsante che cancella non deve essere la cosa piu' vistosa della schermata.
+Scritta, e poi misurata nel browser sui due temi con un rapporto di contrasto
+vero, non a occhio:
+
+| variante | tema chiaro | tema scuro |
+|---|---|---|
+| distruttiva DI CONTORNO (testo rosso) | 6,28:1 ok | **1,85:1 NO** |
+| distruttiva PIENA (bianco sul rosso) | 6,66:1 ok | 9,58:1 ok |
+| contorno/secondaria (testo del marchio) | 5,35:1 ok | 3,88:1 **da leggere** |
+
+Ne servono 4,5. **A 1,85 il testo semplicemente non si vede.** Il motivo non
+e' nella variante ma nel token: nel tema scuro `--destructive` vale
+`0 62.8% 30.6%`, cioe' un rosso pensato per fare da FONDO con sopra il bianco,
+non per fare da inchiostro su un fondo scuro. Il capitolato dava per scontato
+che quel rosso reggesse come colore di testo. **Non regge.**
+
+Percio' la distruttiva **resta piena**, com'era, ed e' scritto nel file perche'
+non sembri una dimenticanza. Il senso del capitolato resta comunque in piedi:
+la cosa piu' vistosa della schermata adesso e' la primaria, che ha la sfumatura
+e l'alone. **Resta a Marco** decidere se si vuole la distruttiva di contorno:
+servirebbe un token nuovo per il rosso-inchiostro del tema scuro, e toccare la
+tavolozza non e' una decisione da prendere dentro un componente.
+
+**Da leggere anche il 3,88:1** di contorno/secondaria nel tema scuro: sopra il
+3:1 dei comandi, sotto il 4,5:1 del testo. E' l'ordine esplicito del capitolato
+(testo del colore del marchio) ed e' stato eseguito, ma il numero e' questo.
+
+### Il campo di testo (`input.tsx`, commit `59d4c738`)
+
+Bordo 1,5px; a fuoco diventa del marchio con dietro l'alone morbido. Il testo
+sale a **18px**: sotto i 16 il telefono ingrandisce la pagina da solo appena si
+tocca il campo. **Delle otto misure dichiarate ieri nessuna vale 16px** -
+`nota` e' 15 - quindi la prima buona e' `forte`, 18. L'altezza sale a 48px per
+contenerla, che e' anche la misura giusta per un dito. L'errore usa il rosso
+degli STATI e a fuoco l'alone viola NON si accende, se no il marchio direbbe
+anche "errore". Si comanda con `aria-invalid`: nessuna proprieta' nuova,
+nessun contratto cambiato per i 24 file.
+
+### Il campo completo (`campo.tsx`, commit `b3a7de3e`) - NUOVO, zero rischio
+
+Icona dentro che si accende, etichetta che sale, occhio per le password, testo
+di errore sotto. Si **appoggia** a `input.tsx`, non lo riscrive. L'occhio e' il
+Button condiviso in versione fantasma, non un bottone nudo. L'etichetta sale
+anche a campo pieno e non a fuoco (`:not(:placeholder-shown)`), se no al
+ricaricamento - o quando il browser riempie da solo posta e password - coprirebbe
+il testo gia' scritto; per questo l'input porta un segnaposto di un solo spazio.
+Le due etichette parlate dell'occhio sono **proprieta' con un valore
+predefinito**, non stringhe murate: la regola del progetto e' che il testo
+dell'interfaccia viva nei dizionari.
+
+### Due cose sul cancello della grafica, per chi lo usera' dopo
+
+1. **Conta anche dentro i commenti.** Scrivere `<button` in una riga di
+   commento ha fatto salire `bottoni_grezzi` da 675 a 676; citare quattro
+   colori misurati in notazione CSS ha fatto salire `colori_a_mano` da 486 a
+   490. Tutti e due i casi erano **falsi difetti**, e tutti e due sono stati
+   aggirati riscrivendo la frase - non allentando il cancello. Chi documenta un
+   colore dentro un file `.tsx` lo scriva `177/27/84`, non nella forma di CSS.
+2. **Il cancello guida le scelte, e va bene cosi'.** L'alone morbido del
+   pulsante non e' stato scritto a mano come ombra arbitraria (che il cancello
+   conta) ma **aggiunto** a `tailwind.config.ts` come `alone-marchio` e
+   `alone-marchio-forte`: due chiavi nuove, nessuna sostituita, costo zero per
+   chi non le usa. Sono l'unica modifica a un file condiviso oltre ai tre
+   componenti.
+
+**Numeri del cancello: identici a prima. `tutto fermo: nessun numero e'
+cambiato`**, su 372 file letti.
+
+### Le verifiche
+
+- `npx tsc --noEmit`: **pulito**.
+- `npm run build`: **138/138 pagine**, zero errori. Un tentativo intermedio e'
+  morto con **SIGSEGV** nel worker: e' il crollo di node gia' registrato come
+  **voce 195** (il raccoglitore di rifiuti di V8, nella pila non c'e' una riga
+  nostra). Rilanciato, e' passato. Non e' un difetto di questo lavoro.
+- `e2e/test-accessibility.mjs` - audit WCAG, focus da tastiera, nessun overflow
+  su 24 pagine fra cui `/sign-in` e `/sign-up`, che sono proprio quelle che
+  usano Button e Input: **24/24 PASS prima, 24/24 PASS dopo**.
+- `e2e/smoke-tema.mjs`: **verde prima, verde dopo**.
+- Il contrasto della tabella qui sopra e' stato letto dal browser sui colori
+  calcolati, in tutti e due i temi.
+
+**Attenzione, trappola trovata nel provare.** La prima corsa di `smoke-tema`
+sul worktree era rossa, e **non per il codice**: `/dev/tema` fa `notFound()` se
+`NEXT_PUBLIC_E2E` non vale `"true"`, e quella variabile viene **murata dentro
+il build**. Il worktree non ha `.env`, quindi il primo build l'aveva esclusa e
+la pagina rispondeva 404. Ricostruito con `NEXT_PUBLIC_E2E=true`, verde.
+**Chi prova un worktree se lo ricordi**: un rosso cosi' sembra un difetto e non
+lo e'.
+
+**E la trappola piu' grossa, per chi provera' dopo:** `immaginia-run` esegue
+tutto dentro un contenitore podman che monta **solo il clone canonico**
+(`--mount src=/home/immaginia/workspace/immaginia`) e **non pubblica porte**.
+Un server avviato cosi' da un worktree serve il codice del CANONICO, non il
+tuo: verde per il motivo sbagliato. Per provare un worktree bisogna rifare la
+stessa riga di comando cambiando `src=` con la cartella del worktree. E' cosi'
+che sono state fatte le prove di questo blocco.
+
+
 ## 20 agosto 2026 (sera) - il fondamento della revisione grafica: le scale dichiarate e il cancello che le difende
 
 *(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna
