@@ -4827,6 +4827,8 @@ const CODA_CANONICA = [
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 187, nome: "segno distintivo dentro i frame", stato: "Il segno che dice qui va una foto", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
+  { voce: 189, nome: "effetti testo non si tolgono", stato: "Gli effetti del testo non si tolgono", pubblica: null },
+  { voce: 190, nome: "traccia del salvataggio fallito", stato: "Salvataggio non riuscito senza traccia leggibile", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
