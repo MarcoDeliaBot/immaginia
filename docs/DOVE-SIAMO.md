@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **146** | **43** | **83** | **1** | **19** | **104** | **42** |
+| **145** | **42** | **83** | **1** | **19** | **103** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -176,12 +176,11 @@
 | **141** | 🔴 **NON INIZIATA** | 🤖 Io | **189** | **BUG: gli effetti del testo non si tolgono — *difetto segnalato da Marco il 20/8, con schermata*** | Nella schermata: «Nessuno» resta acceso in viola mentre «Onda» ha solo l'anello del fuoco — cioè l'effetto è applicato (il cursore «Testo curvo» segna 50) ma il pulsante non si dichiara attivo. |
 | **142** | 🔴 **NON INIZIATA** | 🤖 Io | **190** | **«Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*** | Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». |
 | **143** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
-| **144** | 🔴 **NON INIZIATA** | 🤖 Io | **193** | **La miniatura si controlla dove si legge, non dove si scrive — *decisa da Marco il 20/8, «sì e subito»*** | (3) Da quel momento quella miniatura la serve www.immaginia.com a tutti. |
-| **145** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **146** | 🔴 **NON INIZIATA** | 🤖 Io | **194** | **npm run check si ferma con un SIGSEGV, e la vittima è sempre un file diverso — *trovata il 20/8 aggiungendo una prova*** | LA PRIMA DIAGNOSI ERA MIA ED ERA SBAGLIATA, e va scritta. |
+| **144** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **145** | 🔴 **NON INIZIATA** | 🤖 Io | **194** | **npm run check si ferma con un SIGSEGV, e la vittima è sempre un file diverso — *trovata il 20/8 aggiungendo una prova*** | LA PRIMA DIAGNOSI ERA MIA ED ERA SBAGLIATA, e va scritta. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 146 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 145 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1649,17 +1648,7 @@
 
 ---
 
-### 144 · 193 · La miniatura si controlla dove si legge, non dove si scrive — *decisa da Marco il 20/8, «sì e subito»*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** (3) Da quel momento quella miniatura la serve www.immaginia.com a tutti.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔒 sicurezza. LA CATENA, SEGUITA NEL CODICE IL 20/8 passo per passo. (1) La PATCH /api/projects/:id valida con projectsInsertSchema, dove thumbnailUrl è una stringa qualunque: nessun controllo di formato. Chi salva un progetto può scriverci dentro quello che vuole, SVG compreso. (2) La rotta admin che pubblica il template (admin.ts) controlla una cosa sola — che la miniatura non sia vuota (missing-thumbnail) — e poi accende isTemplate: true. Il formato non lo riguarda. (3) Da quel momento quella miniatura la serve www.immaginia.com a tutti. ⚠️ L'unica cosa che oggi interrompe la catena è il controllo in LETTURA — la riga che accetta solo png | jpeg | webp | gif in base64. È anche la ragione per cui la #191 esiste: quel 422 è insieme un difetto e una difesa. Una porta sola, e le porte sole prima o poi si aprono per sbaglio. Criteri di accettazione: la PATCH del progetto rifiuta una miniatura che non sia data:image/(png | jpeg | webp);base64,…, un https:// o un percorso nostro; la pubblicazione come template ricontrolla invece di fidarsi; il messaggio di rifiuto dice che cosa non va, non solo che non va; ⚠️ nessun progetto esistente si rompe: le miniature già salvate e valide continuano a funzionare. Prove: ⚠️ controllo positivo obbligatorio — una prova che manda un SVG e pretende il rifiuto, e una che manda un JPEG buono e pretende che passi. Senza la prima, questa correzione sarebbe una riga che nessuno vede fallire. Collegamenti: #191, voce 54 (pagine ingannevoli), #130 (patto legale).
-
----
-
-### 145 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 144 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1669,7 +1658,7 @@
 
 ---
 
-### 146 · 194 · npm run check si ferma con un SIGSEGV, e la vittima è sempre un file diverso — *trovata il 20/8 aggiungendo una prova*
+### 145 · 194 · npm run check si ferma con un SIGSEGV, e la vittima è sempre un file diverso — *trovata il 20/8 aggiungendo una prova*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1748,12 +1737,13 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 122 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 123 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero
+- ✅ 20 AGOSTO — voce 193 chiusa: la miniatura si controlla anche dove si scrive
 - ✅ 7 AGOSTO — voci 80 e 81 chiuse, e la issue #3 completata
 - ✅ 7 AGOSTO — voce 70 chiusa: la home dice chi siamo, e c'è llms.txt
 - ✅ 7 AGOSTO — voce 58 chiusa: le immagini generate restano tue

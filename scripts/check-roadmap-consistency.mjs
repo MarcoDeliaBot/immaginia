@@ -4831,7 +4831,6 @@ const CODA_CANONICA = [
   { voce: 190, nome: "traccia del salvataggio fallito", stato: "Salvataggio non riuscito senza traccia leggibile", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
-  { voce: 193, nome: "controllo miniatura in scrittura", stato: "La miniatura si controlla solo dove si legge", pubblica: null },
   { voce: 194, nome: "sigsegv nelle prove unitarie", stato: "Le prove unitarie si fermano con un SIGSEGV", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
@@ -5235,6 +5234,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "la miniatura si controlla dove si scrive (20/8)", frase: "miniatura si controlla solo dove si legge" },
   { nome: "la cornice che non si rimpicciolisce (20/8)", frase: "cornice inserita non si rimpicciolisce" },
   { nome: "Home esplicita e uscita sicura dall'editor (14/8)", frase: "Home esplicita e uscita sicura dall editor" },
   { nome: "clic e zoom sull'immagine generata (13/8)", frase: "Clic e zoom sull immagine generata" },
