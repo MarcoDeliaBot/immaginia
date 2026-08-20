@@ -27,6 +27,7 @@ import {
   replaceInlineImages,
 } from "@/lib/inline-assets";
 import { recordProductEvent } from "@/lib/server/product-events";
+import { miniaturaAccettabile } from "@/lib/miniatura";
 
 // Miniatura → STORAGE A OGGETTI (Marco 23/7, taglio egress Neon). Se lo storage
 // è configurato e arriva una miniatura base64, la carichiamo su R2 e nel DB
@@ -794,6 +795,26 @@ const app = new Hono()
       const quotaStorage = spazioDelPiano(
         await pianoPerLeQuote(auth.token.id, auth.token.email as string | undefined),
       );
+
+      // ⚠️ VOCE 193 (20/8): la miniatura si controlla anche QUI, dove si SCRIVE.
+      // Fino a oggi questa strada accettava `thumbnailUrl` come stringa
+      // qualunque, e la pubblicazione come template non ricontrollava: l'unica
+      // difesa era il controllo in lettura, cioè una porta sola.
+      //
+      // ⚠️ SI SCARTA IL CAMPO, NON SI RIFIUTA IL SALVATAGGIO. È la stessa
+      // scelta presa il 18/7 per le dimensioni assurde: far fallire un
+      // salvataggio per un'anteprima vorrebbe dire perdere il disegno di una
+      // persona, e nessuna anteprima vale il lavoro di qualcuno. `null` resta
+      // `null`: è il modo con cui si TOGLIE una miniatura, non un valore rotto.
+      if (values.thumbnailUrl !== undefined && values.thumbnailUrl !== null) {
+        const esitoMiniatura = miniaturaAccettabile(values.thumbnailUrl);
+        if (!esitoMiniatura.ok) {
+          console.warn(
+            `[miniatura] scartata nel salvataggio di ${id}: ${esitoMiniatura.motivo}`,
+          );
+          delete (values as { thumbnailUrl?: unknown }).thumbnailUrl;
+        }
+      }
 
       // Miniatura fuori da Postgres → su R2 (se configurato). Fallback totale.
       if (typeof values.thumbnailUrl === "string" && values.thumbnailUrl) {

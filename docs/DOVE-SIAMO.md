@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **145** | **42** | **83** | **1** | **19** | **103** | **42** |
+| **146** | **43** | **83** | **1** | **19** | **104** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -178,9 +178,10 @@
 | **143** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
 | **144** | 🔴 **NON INIZIATA** | 🤖 Io | **193** | **La miniatura si controlla dove si legge, non dove si scrive — *decisa da Marco il 20/8, «sì e subito»*** | (3) Da quel momento quella miniatura la serve www.immaginia.com a tutti. |
 | **145** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **146** | 🔴 **NON INIZIATA** | 🤖 Io | **194** | **npm run check si ferma con un SIGSEGV, e la vittima è sempre un file diverso — *trovata il 20/8 aggiungendo una prova*** | LA PRIMA DIAGNOSI ERA MIA ED ERA SBAGLIATA, e va scritta. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 145 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 146 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1665,6 +1666,16 @@
 **Prossimo passo:** Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. Da dove nasce: Marco in /admin → Gestione template ne vede 35 e sa che sono di più. Non è un limite del pannello: la domanda al database chiede fino a 300 righe e filtra isTemplate = true AND deletedAt IS NULL. 35 è il numero vero dei template del database. I «più» sono 52 = 35 + i 17 di src/features/editor/data/builtin-templates.ts, che non sono righe di database ma un file del programma. Misurato: la sitemap del sito vivo ha 52 pagine di modelli, e i primi 17 indirizzi corrispondono uno a uno agli id predefiniti (mega-sale … hero-studio-minimal-web). 52 − 17 = 35. La conseguenza vera: il pannello legge solo il database, quindi quei 17 non compaiono e non si possono rinominare, riassegnare né togliere. DECISO DA MARCO il 20/8: si portano nel database. Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o si perde quello che Google ha già indicizzato; le miniature restano i file /templates/*.png che già funzionano; il catalogo non conta due volte lo stesso modello. Prove: prima e dopo la migrazione la sitemap deve avere le stesse 52 pagine, con gli stessi indirizzi. Collegamenti: #191, #142 (template professionali).
+
+---
+
+### 146 · 194 · npm run check si ferma con un SIGSEGV, e la vittima è sempre un file diverso — *trovata il 20/8 aggiungendo una prova*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** LA PRIMA DIAGNOSI ERA MIA ED ERA SBAGLIATA, e va scritta.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug (debito di prova). COME È SALTATA FUORI: aggiungendo tests/miniatura.test.ts (voce 193) i 29 controlli si sono fermati tre volte di fila, su tre file diversi — separa-oggetti, video-i18n-avvisi, quest-v2 — sempre con signal: 'SIGSEGV' e mai con una verifica sbagliata (not ok = 1, sempre e solo il file morto). Un processo ucciso, non una prova rossa. ⚠️ LA PRIMA DIAGNOSI ERA MIA ED ERA SBAGLIATA, e va scritta. Avevo detto: «è --max-old-space-size=6144 che passo io da ieri: quattro lavoratori per sei giga su una macchina da quattordici». Rifatta la corsa senza quell'opzione: si è fermata lo stesso, con 12 GB su 15 liberi. L'ipotesi comoda era anche l'unica che avevo verificato a metà. QUATTRO ESPERIMENTI, UNO ALLA VOLTA: (a) con tests/miniatura.test.ts → si ferma; (b) senza quel file → pulito; (c) con un file finto e banale al suo posto, stesso numero di file → pulito; (d) stesso identico contenuto, nome diverso (zz-miniatura.test.ts) → pulito; (e) nome vero ma prove in fila (--test-concurrency=1) → pulito, RC=0. LA CONCLUSIONE CHE NE ESCE: non è il contenuto della prova nuova — è dove il file cade nell'ordine alfabetico, e quindi con chi finisce a girare insieme. test:unit gira con --test-concurrency=4: quattro file per volta. Il difetto c'era già e stava zitto perché nessuno aveva aggiunto una prova in quel punto della fila. IPOTESI SUL PERCHÉ — dichiarata come ipotesi, non misurata: nove file di prova tirano dentro moduli nativi pesanti (@huggingface/transformers, canvas, sharp, onnxruntime): consegna-immagine, editor-cataloghi-differiti, elaborazione-ui-reale-harness, filtri-kernel, flux-space-106, genera-immagine, misura-immagine, render-3d-qualita, tenuta-immagini. Se due di questi capitano nello stesso momento, a cadere è il processo — e il file leggero che condivideva il posto viene dichiarato colpevole. Le tre vittime sono infatti tutte e tre prove leggere che non importano niente di nativo. Va verificato, non creduto. ⚠️ IL RIMEDIO CHE NON VA PRESO: rinominare il file. Sarebbe verde subito e il difetto tornerebbe sotto il tappeto, per ricomparire fra un mese addosso a qualcun altro che non sa niente di questa scheda. Un controllo che si aggira cambiando il nome di un file non è un controllo. Criteri di accettazione: si trova la coppia (o il gruppo) che fa cadere il processo, e si dice quale; il crollo non dipende più dal nome dei file; npm run check con --test-concurrency=4 gira dieci volte di fila senza un solo SIGSEGV; se la strada scelta è abbassare la concorrenza, il costo in tempo va misurato e scritto, non stimato. Prove: una prova che lancia la suite più volte e pretende zero segnali; ⚠️ controllo positivo: la stessa prova deve saper diventare rossa. Collegamenti: #178 (l'altra fragilità delle prove), #182 (il registro delle corse: un guasto che non lascia traccia sembra sempre il primo).
 
 ---
 

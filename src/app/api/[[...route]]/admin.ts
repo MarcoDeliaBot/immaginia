@@ -95,6 +95,7 @@ import {
   hasAdminSetupKey as hasSetupKey,
   type AdminVariables,
 } from "@/lib/server/admin-auth";
+import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
 
 // Identità dalla cache del middleware (catturata a body intatto). Il
 // fallback diretto resta per sicurezza, ma senza mai propagare l'eccezione.
@@ -302,8 +303,25 @@ const app = new Hono<{ Variables: AdminVariables }>()
         .limit(1);
       const project = found[0];
       if (!project) return c.json({ error: "not-found" }, 404);
-      if (!project.thumbnailUrl?.trim()) {
-        return c.json({ error: "missing-thumbnail" }, 422);
+      // ⚠️ VOCE 193 (20/8): qui si RICONTROLLA. Prima si guardava soltanto che
+      // la miniatura non fosse vuota, e il formato passava senza che nessuno lo
+      // leggesse: bastava un clic per far servire dal nostro dominio qualunque
+      // cosa un utente avesse scritto nel suo progetto. Qui il rifiuto è
+      // giusto — è un gesto esplicito, non un salvataggio automatico — e dice
+      // COSA non va, perché un no senza motivo si ripete uguale.
+      const esitoMiniatura = miniaturaAccettabile(project.thumbnailUrl);
+      if (!esitoMiniatura.ok) {
+        return c.json(
+          {
+            error:
+              esitoMiniatura.motivo === "vuota"
+                ? "missing-thumbnail"
+                : "invalid-thumbnail",
+            motivo: esitoMiniatura.motivo,
+            spiegazione: spiegaMiniatura(esitoMiniatura.motivo),
+          },
+          422,
+        );
       }
       const data = await db
         .update(projects)

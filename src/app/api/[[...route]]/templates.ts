@@ -18,6 +18,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { projects, users } from "@/db/schema";
+import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
 
 const hasSetupKey = (c: any): boolean => {
   const expected = process.env.ADMIN_SETUP_KEY?.trim();
@@ -71,12 +72,23 @@ const app = new Hono()
 
     // la miniatura è ciò che l'utente vede nelle gallerie: o è un'immagine
     // valida (data-URL o https) o niente — mai stringhe arbitrarie nel DB
-    if (
-      body.thumbnailUrl &&
-      !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(body.thumbnailUrl) &&
-      !/^https:\/\//.test(body.thumbnailUrl)
-    ) {
-      return c.json({ error: "invalid-thumbnail" }, 422);
+    // ⚠️ VOCE 193 (20/8): la regola sta in `@/lib/miniatura`, un posto solo.
+    // Qui c'era la stessa espressione scritta a mano, e ce n'erano altre due
+    // COPIE nelle due strade che leggono: tre copie della stessa regola, che si
+    // tenevano allineate a mano. Fra loro non erano nemmeno d'accordo — chi
+    // legge accetta anche i GIF, chi scriveva no.
+    if (body.thumbnailUrl) {
+      const esitoMiniatura = miniaturaAccettabile(body.thumbnailUrl);
+      if (!esitoMiniatura.ok) {
+        return c.json(
+          {
+            error: "invalid-thumbnail",
+            motivo: esitoMiniatura.motivo,
+            spiegazione: spiegaMiniatura(esitoMiniatura.motivo),
+          },
+          422,
+        );
+      }
     }
 
     // il JSON del progetto deve almeno essere JSON valido

@@ -4832,6 +4832,7 @@ const CODA_CANONICA = [
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 193, nome: "controllo miniatura in scrittura", stato: "La miniatura si controlla solo dove si legge", pubblica: null },
+  { voce: 194, nome: "sigsegv nelle prove unitarie", stato: "Le prove unitarie si fermano con un SIGSEGV", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
