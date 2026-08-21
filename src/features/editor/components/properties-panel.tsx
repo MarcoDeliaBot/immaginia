@@ -1,15 +1,5 @@
-﻿import { useEffect, useState } from "react";
-import {
-  ChevronDown,
-  Crop,
-  FlipHorizontal2,
-  FlipVertical2,
-  Layers,
-  MousePointer2,
-  Sparkles,
-  SquareSplitHorizontal,
-  X,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { Crop, MousePointer2, X } from "lucide-react";
 
 import {
   ActiveTool,
@@ -19,49 +9,27 @@ import {
   TextShape,
   TextTexture,
 } from "@/features/editor/types";
-import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { straightPathPoints } from "@/features/editor/utils/round-corners";
 import { VideoAnteprima } from "./properties/video-anteprima";
-import { FRAMES, FrameName } from "@/features/editor/utils/frames";
+import type { FrameName } from "@/features/editor/utils/frames";
 import { useUpscale } from "./properties/use-upscale";
-import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { decomposeFlatImage } from "@/lib/magic-layers";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useTranslateText } from "@/features/ai/api/use-translate-text";
-import { Hint } from "@/components/hint";
 
 import { cn } from "@/lib/utils";
-import { t, useI18n, type TranslationKey } from "@/lib/i18n";
-import { Input } from "@/components/ui/input";
+import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { SliderField } from "@/features/editor/components/slider-field";
-import { SizeFields } from "@/features/editor/components/properties/size-fields";
-import { ColorPicker } from "@/features/editor/components/color-picker";
 import {
-  FRAME_LABEL_KEYS,
-  SWATCHES,
   displayLabel,
   isText,
-  typeLabel,
 } from "@/features/editor/components/properties/property-labels";
-import {
-  hexToRgba,
-  useImageShadow,
-} from "@/features/editor/components/properties/use-image-shadow";
-import {
-  AdjustmentSlider as AdjSlider,
-  AlignSection,
-  BlendSection,
-  ContrastSection,
-  BorderSection,
-  FxSection,
-  NumericField as Field,
-  PropertySection as Section,
-  TextShapePicker,
-  TextTexturePicker,
-  TextMeshPicker,
-} from "@/features/editor/components/properties/property-sections";
-import { PageLinkField } from "@/features/editor/components/properties/page-link-field";
+import { useImageShadow } from "@/features/editor/components/properties/use-image-shadow";
+import { ContrastSection } from "@/features/editor/components/properties/property-sections";
+import { GruppoAspetto } from "@/features/editor/components/properties/gruppo-aspetto";
+import { GruppoDisposizione } from "@/features/editor/components/properties/gruppo-disposizione";
+import { GruppoComportamento } from "@/features/editor/components/properties/gruppo-comportamento";
+import { GruppoAiutoAi } from "@/features/editor/components/properties/gruppo-aiuto-ai";
 
 interface PropertiesPanelProps {
   editor: Editor | undefined;
@@ -466,623 +434,112 @@ export const PropertiesPanel = ({
             {displayLabel(selected)}
           </span>
 
-          <VideoAnteprima selected={selected} />
-
-          <Section id="posSize" title={`${t("props.position")} & ${t("props.size")}`}>
-            <div className="grid grid-cols-2 gap-2">
-              <Field label="X" value={x} onChange={setX} onCommit={applyPos} />
-              <Field label="Y" value={y} onChange={setY} onCommit={applyPos} />
-              <SizeFields selected={selected} w={w} h={h} setW={setW} setH={setH} onRender={render} />
-            </div>
-          </Section>
-
-          <AlignSection editor={editor} />
-
-          {/* ── Collage (#73): 2-4 foto selezionate → griglia automatica ── */}
-          {(editor?.selectedObjects.length ?? 0) >= 2 &&
-            editor?.selectedObjects.every((o) => o.type === "image") && (
-              <Button
-                variant="outline"
-                className="w-full justify-center gap-2"
-                onClick={() => editor?.makeCollage()}
-              >
-                <SquareSplitHorizontal className="size-4 text-primary" />
-                {t("props.collage", { count: Math.min(editor.selectedObjects.length, 4) })}
-              </Button>
-            )}
-
-          <Section id="rotation" title={t("props.rotation")}>
-            <div className="grid grid-cols-2 gap-2 items-center">
-              <Field
-                label="°"
-                value={angle}
-                onChange={setAngle}
-                onCommit={applyAngle}
-              />
-              <span className="text-[13px] text-muted-foreground px-1">
-                {t("props.rotation.hint")}
-              </span>
-            </div>
-          </Section>
-
-          {/* ── Colore riempimento: rispecchia lo stato REALE (tinta unita,
-              GRADIENTE o immagine) + color picker per qualsiasi tinta —
-              Marco 19/7 ── */}
-          <Section id="fill" title={t("fill.title")} testid="fill-section">
-            {/* riempimento ATTUALE */}
-            <button
-              type="button"
-              data-testid="fill-current"
-              data-kind={fillDisplay.kind}
-              onClick={() => setFillPickerOpen((o) => !o)}
-              className="flex w-full items-center gap-2.5 rounded-lg border p-2 text-left transition hover:border-primary/50"
-            >
-              <span
-                className="size-9 shrink-0 rounded-md ring-1 ring-inset ring-black/10"
-                style={
-                  fillDisplay.kind === "pattern"
-                    ? {
-                        backgroundImage:
-                          "linear-gradient(45deg,#ccc 25%,transparent 25%),linear-gradient(-45deg,#ccc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ccc 75%),linear-gradient(-45deg,transparent 75%,#ccc 75%)",
-                        backgroundSize: "10px 10px",
-                        backgroundPosition: "0 0,0 5px,5px -5px,-5px 0",
-                      }
-                    : { background: fillDisplay.css }
-                }
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-medium text-slate-700">
-                  {fillDisplay.kind === "gradient"
-                    ? t("fill.gradient")
-                    : fillDisplay.kind === "pattern"
-                    ? t("fill.image")
-                    : fillDisplay.kind === "none"
-                    ? t("fill.none")
-                    : t("fill.solid")}
-                </span>
-                <span className="block truncate text-[12px] text-muted-foreground">
-                  {fillDisplay.solid ?? t("fill.tapToChange")}
-                </span>
-              </span>
-              <ChevronDown
-                className={cn(
-                  "size-4 shrink-0 text-muted-foreground transition",
-                  fillPickerOpen && "rotate-180",
-                )}
-              />
-            </button>
-
-            {/* color picker completo (qualsiasi colore, con opacità) */}
-            {fillPickerOpen && (
-              <div data-testid="fill-picker">
-                <ColorPicker
-                  value={fillDisplay.solid ?? currentColor}
-                  onChange={(c) => applyFill(c)}
-                  onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
-                />
-              </div>
-            )}
-
-            {/* campioni rapidi: lo swatch attivo è evidenziato */}
-            <div className="flex flex-wrap gap-2">
-              {SWATCHES.map((c) => (
-                <button
-                  key={c}
-                  onClick={() => applyFill(c)}
-                  aria-label={c}
-                  data-testid={`fill-swatch-${c}`}
-                  style={{ background: c }}
-                  className={cn(
-                    "size-7 rounded-md ring-1 ring-inset ring-black/10 transition hover:scale-110",
-                    fillDisplay.solid?.toLowerCase() === c.toLowerCase() &&
-                      "ring-2 ring-primary",
-                  )}
-                />
-              ))}
-            </div>
-          </Section>
-
-          {/* ── Bordo (contorno): colore + spessore — forme e linee, mai
-              testo o immagini (Marco 19/7). Le forme nascono SENZA bordo:
-              qui se ne aggiunge uno a piacere ── */}
-          {!isText(selected.type) && selected.type !== "image" && (
-            <BorderSection editor={editor} selected={selected} />
-          )}
-
-          <Section id="linkA11y" title={t("props.linkA11y")}>
-            <div className="space-y-1.5">
-              <label className="text-[13px] font-medium text-slate-600">{t("props.link")}</label>
-              <Input
-                value={link}
-                onChange={(e) => setLink(e.target.value)}
-                onBlur={applyLink}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-                }}
-                placeholder="https://…"
-                data-testid="prop-link"
-              />
-            </div>
-            <PageLinkField editor={editor} selected={selected} label={t("pages.page")} />
-            <div className="space-y-1.5">
-              <label className="text-[13px] font-medium text-slate-600">{t("props.altText")}</label>
-              <Input
-                value={alt}
-                onChange={(e) => setAlt(e.target.value)}
-                onBlur={applyAlt}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-                }}
-                placeholder={t("props.altText.ph")}
-                data-testid="prop-alt"
-              />
-            </div>
-            <p className="text-[12px] leading-relaxed text-muted-foreground">
-              {t("props.linkA11y.help")}
-            </p>
-          </Section>
-
-          <Section id="opacity" title={t("toolbar.opacity")}>
-            <SliderField
-              label=""
-              value={opacity}
-              min={0}
-              max={100}
-              suffix="%"
-              testid="opacity-input"
-              onChange={(v) => {
-                setOpacity(v);
-                editor?.changeOpacity(v / 100);
-              }}
-            />
-          </Section>
-
-          <BlendSection editor={editor} selected={selected} />
+          {/* LA LEGGIBILITÀ, SUBITO SOTTO IL NOME (21/8): non è una sezione
+              da aprire, è un semaforo. Compare da sé solo quando ha
+              qualcosa da dire — testo, e fondo giudicabile. */}
           <ContrastSection editor={editor} selected={selected} />
 
-          {/* Vale per qualunque elemento, non soltanto per le immagini: può
-              restare sul canvas come variante/guida senza finire nel file. */}
-          <Section id="showExport" title={t("fx.showInExport")}>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={showInExport}
-              data-testid="fx-show-in-export"
-              onClick={() => {
-                const next = !showInExport;
-                setShowInExport(next);
-                editor?.setShowInExport(next);
-              }}
-              className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-left transition hover:border-primary/50"
-            >
-              <span className="block text-[13px] leading-4 text-muted-foreground">
-                {t("fx.showInExportHelp")}
-              </span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "relative h-6 w-11 shrink-0 rounded-full transition-colors",
-                  showInExport ? "bg-primary" : "bg-slate-300",
-                )}
-              >
-                <span
-                  className={cn(
-                    "absolute top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform",
-                    showInExport ? "translate-x-[22px]" : "translate-x-0.5",
-                  )}
-                />
-              </span>
-            </button>
-          </Section>
+          <VideoAnteprima selected={selected} />
 
-          {/* ── Specchia (immagini e forme) ── */}
-          {!isText(selected.type) && (
-            <Section id="flip" title={t("props.flip")}>
-              <div className={selected.type === "image" ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-2 gap-1.5"}>
-                <Hint label={t("props.flipH")} side="top" sideOffset={6}>
-                  <button
-                    type="button"
-                    onClick={() => editor?.flipHorizontal()}
-                    className="flex items-center justify-center rounded-md border h-8 hover:border-primary/60 hover:bg-primary/5 transition"
-                  >
-                    <FlipHorizontal2 className="size-4 text-[#453F5C]" />
-                  </button>
-                </Hint>
-                <Hint label={t("props.flipV")} side="top" sideOffset={6}>
-                  <button
-                    type="button"
-                    onClick={() => editor?.flipVertical()}
-                    className="flex items-center justify-center rounded-md border h-8 hover:border-primary/60 hover:bg-primary/5 transition"
-                  >
-                    <FlipVertical2 className="size-4 text-[#453F5C]" />
-                  </button>
-                </Hint>
-                {selected.type === "image" && (
-                  <Hint label={t("toolbar.crop")} side="top" sideOffset={6}>
-                    <button
-                      type="button"
-                      onClick={() => editor?.startCrop()}
-                      className="flex items-center justify-center gap-1 rounded-md border h-8 text-[13px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition"
-                    >
-                      <Crop className="size-4" />
-                      {t("toolbar.crop")}
-                    </button>
-                  </Hint>
-                )}
-              </div>
-            </Section>
-          )}
+          {/* ── I QUATTRO GRUPPI ──────────────────────────────────────────
+              Le stesse sezioni di prima, sotto quattro etichette: come si
+              vede, dove sta, che cosa fa, aiuto dall'AI. I titoli non si
+              cliccano; le sezioni dentro si aprono e si chiudono come
+              sempre, e ricordano da sole se erano aperte.
 
-          {/* ── Angoli arrotondati delle FORME (Marco 19/7 + A10 22/7):
-              rettangoli, triangoli, poligoni, polilinee e path a segmenti
-              retti (forme SVG importate) si smussano con lo slider ── */}
-          {(["rect", "polygon", "triangle", "polyline"].includes(selected.type ?? "") ||
-            (selected.type === "path" &&
-              !!straightPathPoints((selected as any).path ?? []))) && (
-            <div className="space-y-3" data-testid="shape-round">
-              <AdjSlider
-                label={t("props.imgStyle.round")}
-                value={shapeRound}
-                min={0}
-                max={100}
-                testid="shape-round-input"
-                onChange={(v) => {
-                  setShapeRound(v);
-                  editor?.setShapeRound(v);
-                }}
-                onCommit={() => editor?.setShapeRound(shapeRound)}
-              />
-            </div>
-          )}
+              ⚠️ Fatti per ESTRAZIONE, non aggiungendo righe qui: il tetto
+              di questo file è 1.108 righe e non si alza (regola 18). Ogni
+              gruppo vive in un file suo sotto `properties/`; qui restano lo
+              stato, i gestori e quattro montaggi. Il file si è ACCORCIATO.
+              ───────────────────────────────────────────────────────────── */}
+          <GruppoAspetto
+            editor={editor}
+            selected={selected}
+            onChangeActiveTool={onChangeActiveTool}
+            fillDisplay={fillDisplay}
+            currentColor={currentColor}
+            fillPickerOpen={fillPickerOpen}
+            setFillPickerOpen={setFillPickerOpen}
+            applyFill={applyFill}
+            opacity={opacity}
+            setOpacity={setOpacity}
+            shapeRound={shapeRound}
+            setShapeRound={setShapeRound}
+            adj={adj}
+            changeAdj={changeAdj}
+            commit={commit}
+            frame={frame}
+            setFrame={setFrame}
+            imgRound={imgRound}
+            setImgRound={setImgRound}
+            shadow={shadow}
+            effect={effect}
+            setEffect={setEffect}
+            curve={curve}
+            setCurve={setCurve}
+            shape={shape}
+            setShape={setShape}
+            texture={texture}
+            setTexture={setTexture}
+            mesh={mesh}
+            setMesh={setMesh}
+            charSpacing={charSpacing}
+            setCharSpacing={setCharSpacing}
+            lineHeight={lineHeight}
+            setLineHeight={setLineHeight}
+          />
 
-          {/* ── Ritocco foto: regolazioni live (#59) ── */}
-          {selected.type === "image" && (
-            <Section id="adjust" title={t("filters.adjust")}>
-              <AdjSlider label={t("filters.brightness")} value={adj.b} onChange={(v) => changeAdj("b", v)} onCommit={commit} />
-              <AdjSlider label={t("filters.contrast")} value={adj.c} onChange={(v) => changeAdj("c", v)} onCommit={commit} />
-              <AdjSlider label={t("filters.saturation")} value={adj.s} onChange={(v) => changeAdj("s", v)} onCommit={commit} />
-              <AdjSlider label={t("filters.hue")} value={adj.h} onChange={(v) => changeAdj("h", v)} onCommit={commit} />
-              <AdjSlider label={t("filters.blur")} value={adj.bl} min={0} onChange={(v) => changeAdj("bl", v)} onCommit={commit} />
-              <button
-                type="button"
-                className="text-[13px] text-primary hover:underline"
-                onClick={() => onChangeActiveTool("filter")}
-              >
-                {t("props.presetFilters")}
-              </button>
-            </Section>
-          )}
+          <GruppoDisposizione
+            editor={editor}
+            selected={selected}
+            x={x}
+            y={y}
+            w={w}
+            h={h}
+            setX={setX}
+            setY={setY}
+            setW={setW}
+            setH={setH}
+            applyPos={applyPos}
+            render={render}
+            angle={angle}
+            setAngle={setAngle}
+            applyAngle={applyAngle}
+          />
 
-          {/* ── Effetti immagine V2 (Marco 19/7): posterize, retino,
-              puntini, glitch — con anteprime dal vivo ── */}
-          {selected.type === "image" && (
-            <FxSection editor={editor} selected={selected} />
-          )}
+          <GruppoComportamento
+            editor={editor}
+            selected={selected}
+            link={link}
+            setLink={setLink}
+            applyLink={applyLink}
+            alt={alt}
+            setAlt={setAlt}
+            applyAlt={applyAlt}
+            showInExport={showInExport}
+            setShowInExport={setShowInExport}
+          />
 
-          {/* ── Cornice mascherante (#61) ── */}
-          {selected.type === "image" && (
-            <Section id="frame" title={t("props.frame")}>
-              <div className="grid grid-cols-4 gap-1">
-                {FRAMES.map((f) => (
-                  <button
-                    key={f.value}
-                    type="button"
-                    onClick={() => {
-                      setFrame(f.value);
-                      editor?.setImageFrame(f.value);
-                    }}
-                    className={cn(
-                      "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
-                      frame === f.value
-                        ? "border-primary bg-primary text-white"
-                        : "hover:border-primary/50",
-                    )}
-                  >
-                    {t(FRAME_LABEL_KEYS[f.value])}
-                  </button>
-                ))}
-              </div>
-            </Section>
-          )}
-
-          {/* ── Stile immagine (18/7, ispirato a ShadowImageView Apache-2.0):
-              angoli arrotondati + ombra morbida/colorata/intensa ── */}
-          {selected.type === "image" && (
-            <Section id="imgStyle" title={t("props.imgStyle")} testid="img-style">
-              <AdjSlider
-                label={t("props.imgStyle.round")}
-                value={imgRound}
-                min={0}
-                max={50}
-                onChange={(v) => {
-                  setImgRound(v);
-                  editor?.setImageRound(v);
-                }}
-                onCommit={() => editor?.setImageRound(imgRound)}
-              />
-              <div className="space-y-2">
-                <span className="text-[13px] text-muted-foreground">
-                  {t("props.imgStyle.shadow")}
-                </span>
-                <div className="grid grid-cols-4 gap-1">
-                  {(
-                    [
-                      ["none", t("props.imgStyle.shadow.none")],
-                      ["soft", t("props.imgStyle.shadow.soft")],
-                      ["auto", t("props.imgStyle.shadow.auto")],
-                      ["strong", t("props.imgStyle.shadow.strong")],
-                    ] as const
-                  ).map(([mode, label]) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      data-testid={`img-shadow-${mode}`}
-                      onClick={() => shadow.apply(mode)}
-                      className={cn(
-                        "text-[13.5px] rounded-md border px-1 py-2 transition leading-tight",
-                        shadow.mode === mode
-                          ? "border-primary bg-primary text-white"
-                          : "hover:border-primary/50",
-                      )}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                {shadow.mode !== "none" && (
-                  <>
-                    <AdjSlider
-                      label={t("props.imgStyle.shadow.blur")}
-                      value={shadow.blur}
-                      min={0}
-                      max={60}
-                      onChange={(v) => {
-                        shadow.setBlur(v);
-                        shadow.push(shadow.color, v, shadow.dist);
-                      }}
-                      onCommit={() => shadow.push(shadow.color, shadow.blur, shadow.dist)}
-                    />
-                    <AdjSlider
-                      label={t("props.imgStyle.shadow.dist")}
-                      value={shadow.dist}
-                      min={0}
-                      max={40}
-                      onChange={(v) => {
-                        shadow.setDist(v);
-                        shadow.push(shadow.color, shadow.blur, v);
-                      }}
-                      onCommit={() => shadow.push(shadow.color, shadow.blur, shadow.dist)}
-                    />
-                    <div className="flex items-center gap-2">
-                      <span className="text-[13px] text-muted-foreground flex-1">
-                        {t("props.imgStyle.shadow.color")}
-                      </span>
-                      <input
-                        type="color"
-                        data-testid="img-shadow-color"
-                        value={shadow.hex}
-                        onChange={(e) => {
-                          shadow.setHex(e.target.value);
-                          const c = hexToRgba(e.target.value, 0.55);
-                          shadow.setColor(c);
-                          shadow.push(c, shadow.blur, shadow.dist);
-                        }}
-                        className="size-8 rounded-md border cursor-pointer p-0.5"
-                      />
-                    </div>
-                  </>
-                )}
-              </div>
-            </Section>
-          )}
-
-          {/* ── Effetti testo (#57) ── */}
-          {isText(selected.type) && (
-            <Section id="textEffects" title={t("props.effects")}>
-              <div className="grid grid-cols-4 gap-1">
-                {TEXT_EFFECTS.map((e) => (
-                  <button
-                    key={e.value}
-                    type="button"
-                    onClick={() => {
-                      setEffect(e.value);
-                      editor?.setTextEffect(e.value);
-                    }}
-                    className={cn(
-                      "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
-                      effect === e.value
-                        ? "border-primary bg-primary text-white"
-                        : "hover:border-primary/50",
-                    )}
-                  >
-                    {["lift","neon","splice","glitch","blocco","rilievo"].includes(e.value) ? e.label : t(`effects.${e.value}` as Parameters<typeof t>[0])}
-                  </button>
-                ))}
-              </div>
-              {/* Le forme del testo (voce 62): vivono in property-sections
-                  perché questo file è al suo tetto di righe. */}
-              <TextShapePicker
-                editor={editor}
-                shape={shape}
-                curve={curve}
-                onChange={(s, c) => {
-                  setShape(s);
-                  setCurve(c);
-                }}
-              />
-              <TextTexturePicker editor={editor} texture={texture} onChange={setTexture} /><TextMeshPicker editor={editor} mesh={mesh} onChange={setMesh} />
-              <SliderField
-                label={t("props.curve")}
-                value={curve}
-                min={-100}
-                max={100}
-                testid="curve-input"
-                onChange={(v) => {
-                  setCurve(v);
-                  editor?.setTextCurve(v);
-                }}
-                onCommit={commit}
-              />
-            </Section>
-          )}
-
-          {/* ── Tipografia avanzata (#58) ── */}
-          {isText(selected.type) && (
-            <Section id="typography" title={t("props.typography")}>
-              <SliderField
-                label={t("props.letterSpacing")}
-                value={charSpacing}
-                min={-20}
-                max={80}
-                testid="spacing-input"
-                onChange={(v) => {
-                  setCharSpacing(v);
-                  editor?.changeCharSpacing(v * 10);
-                }}
-                onCommit={commit}
-              />
-              <SliderField
-                label={t("props.lineHeight")}
-                value={lineHeight / 100}
-                min={0.6}
-                max={2.5}
-                step={0.05}
-                decimals={2}
-                testid="lineheight-input"
-                onChange={(v) => {
-                  setLineHeight(Math.round(v * 100));
-                  editor?.changeLineHeight(v);
-                }}
-                onCommit={commit}
-              />
-              {/* AA / aa / Aa (aa e Aa: richiesta Marco 18/7) */}
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  className="flex-1 font-mono"
-                  title={t("toolbar.uppercase")}
-                  data-testid="case-upper"
-                  onClick={() => editor?.toggleUppercase()}
-                >
-                  AA
-                </Button>
-                <Button
-                  variant="outline"
-                  className="flex-1 font-mono"
-                  title={t("toolbar.lowercase")}
-                  data-testid="case-lower"
-                  onClick={() => editor?.changeTextCase("lower")}
-                >
-                  aa
-                </Button>
-                <Button
-                  variant="outline"
-                  className="flex-1 font-mono"
-                  title={t("toolbar.titlecase")}
-                  data-testid="case-title"
-                  onClick={() => editor?.changeTextCase("title")}
-                >
-                  Aa
-                </Button>
-              </div>
-            </Section>
-          )}
-
-          {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
-          {isText(selected.type) && (
-            <Section id="aiActionsText" title={t("props.aiActions")}>
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2"
-                disabled={rewrite.isPending}
-                onClick={onRewrite}
-              >
-                <Sparkles className="size-4 text-primary" />
-                {rewrite.isPending ? t("props.ai.rewriting") : t("props.ai.rewrite")}
-              </Button>
-              <div className="flex gap-1.5">
-                <select
-                  value={lang}
-                  onChange={(e) => setLang(e.target.value)}
-                  className="h-9 rounded-md border bg-transparent px-2 text-xs flex-1"
-                >
-                  <option value="inglese">{t("props.ai.lang.en")}</option>
-                  <option value="spagnolo">{t("props.ai.lang.es")}</option>
-                  <option value="francese">{t("props.ai.lang.fr")}</option>
-                  <option value="tedesco">{t("props.ai.lang.de")}</option>
-                  <option value="portoghese">{t("props.ai.lang.pt")}</option>
-                  <option value="italiano">{t("props.ai.lang.it")}</option>
-                </select>
-                <Button
-                  variant="outline"
-                  className="gap-1.5"
-                  disabled={translate.isPending}
-                  onClick={onTranslate}
-                >
-                  {translate.isPending ? "…" : t("props.ai.translate")}
-                </Button>
-              </div>
-              {aiMsg && (
-                <p className="text-[13px] text-muted-foreground leading-snug">{aiMsg}</p>
-              )}
-            </Section>
-          )}
-
-          {selected.type === "image" && (
-            <Section id="aiActionsImg" title={t("props.aiActions")}>
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2"
-                onClick={() => onChangeActiveTool("remove-bg")}
-              >
-                <SquareSplitHorizontal className="size-4 text-primary" />
-                {t("removeBg.action")}
-              </Button>
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2"
-                disabled={upscaling}
-                onClick={onUpscale}
-              >
-                <Sparkles className="size-4 text-primary" />
-                {upscaling ? t("props.upscale.enhancing") : t("props.upscale.action")}
-              </Button>
-              {upMsg && (
-                <p className="text-[13px] text-muted-foreground leading-snug">{upMsg}</p>
-              )}
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2"
-                disabled={ocrBusy}
-                onClick={onOcr}
-                data-testid="ocr-action"
-              >
-                <SquareSplitHorizontal className="size-4 text-primary rotate-90" />
-                {ocrBusy ? t("props.ocr.busy") : t("props.ocr.action")}
-              </Button>
-              {ocrMsg && (
-                <p className="text-[13px] text-muted-foreground leading-snug" data-testid="ocr-msg">{ocrMsg}</p>
-              )}
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2"
-                disabled={lmBusy}
-                onClick={onMagicLayers}
-                data-testid="magic-layers-action"
-              >
-                <Layers className="size-4 text-primary" />
-                {lmBusy ? t("props.magicLayers.busy") : t("props.magicLayers.action")}
-              </Button>
-              {lmMsg && (
-                <p className="text-[13px] text-muted-foreground leading-snug" data-testid="lm-msg">{lmMsg}</p>
-              )}
-              {!lmMsg && (
-                <p className="text-[13px] text-muted-foreground leading-snug">
-                  {t("props.magicLayers.desc")}
-                </p>
-              )}
-            </Section>
-          )}
+          <GruppoAiutoAi
+            selected={selected}
+            onChangeActiveTool={onChangeActiveTool}
+            rewritePending={rewrite.isPending}
+            translatePending={translate.isPending}
+            lang={lang}
+            setLang={setLang}
+            aiMsg={aiMsg}
+            onRewrite={onRewrite}
+            onTranslate={onTranslate}
+            upscaling={upscaling}
+            upMsg={upMsg}
+            onUpscale={onUpscale}
+            ocrBusy={ocrBusy}
+            ocrMsg={ocrMsg}
+            onOcr={onOcr}
+            lmBusy={lmBusy}
+            lmMsg={lmMsg}
+            onMagicLayers={onMagicLayers}
+          />
         </div>
       )}
     </aside>
