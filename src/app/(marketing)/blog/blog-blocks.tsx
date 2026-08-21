@@ -14,7 +14,7 @@ export const BloccoArticolo = ({ blocco }: { blocco: BlocoArticolo }) => {
   switch (blocco.tipo) {
     case "titolo":
       return (
-        <h2 className="mt-10 text-[26px] font-bold leading-tight text-slate-900">
+        <h2 className="mt-10 text-[26px] font-bold leading-tight text-foreground">
           {blocco.testo}
         </h2>
       );
@@ -22,11 +22,11 @@ export const BloccoArticolo = ({ blocco }: { blocco: BlocoArticolo }) => {
       // 18px e interlinea larga: è un testo lungo, e la regola del progetto sui
       // testi grandi vale a maggior ragione dove si legge per due minuti.
       return (
-        <p className="mt-4 text-[18px] leading-[1.75] text-slate-700">{blocco.testo}</p>
+        <p className="mt-4 text-[18px] leading-[1.75] text-foreground">{blocco.testo}</p>
       );
     case "elenco":
       return (
-        <ul className="mt-4 list-disc space-y-2 pl-6 text-[18px] leading-[1.7] text-slate-700">
+        <ul className="mt-4 list-disc space-y-2 pl-6 text-[18px] leading-[1.7] text-foreground">
           {blocco.voci.map((voce) => (
             <li key={voce}>{voce}</li>
           ))}
@@ -34,10 +34,10 @@ export const BloccoArticolo = ({ blocco }: { blocco: BlocoArticolo }) => {
       );
     case "citazione":
       return (
-        <blockquote className="mt-6 border-l-4 border-violet-300 bg-violet-50/60 px-5 py-4 text-[17px] leading-[1.7] text-slate-700">
+        <blockquote className="mt-6 border-l-4 border-violet-300 bg-muted px-5 py-4 text-[17px] leading-[1.7] text-foreground">
           {blocco.testo}
           {blocco.fonte && (
-            <span className="mt-2 block text-[14px] font-semibold text-slate-500">
+            <span className="mt-2 block text-[14px] font-semibold text-muted-foreground">
               — {blocco.fonte}
             </span>
           )}
@@ -48,12 +48,12 @@ export const BloccoArticolo = ({ blocco }: { blocco: BlocoArticolo }) => {
       // pagina: su telefono una tabella a due colonne ci sta, a quattro no, e
       // una pagina che scorre in orizzontale si legge come rotta.
       return (
-        <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+        <div className="mt-5 overflow-x-auto rounded-xl border border-border">
           <table className="w-full min-w-[380px] border-collapse text-[16px]">
             <thead>
-              <tr className="bg-slate-50 text-left">
+              <tr className="bg-muted text-left">
                 {blocco.intestazioni.map((h) => (
-                  <th key={h} className="px-4 py-3 font-bold text-slate-800">
+                  <th key={h} className="px-4 py-3 font-bold text-foreground">
                     {h}
                   </th>
                 ))}
@@ -61,14 +61,14 @@ export const BloccoArticolo = ({ blocco }: { blocco: BlocoArticolo }) => {
             </thead>
             <tbody>
               {blocco.righe.map((riga) => (
-                <tr key={riga.join("|")} className="border-t border-slate-200">
+                <tr key={riga.join("|")} className="border-t border-border">
                   {riga.map((cella, i) => (
                     <td
                       key={`${riga.join("|")}-${i}`}
                       className={
                         i === 0
-                          ? "px-4 py-3 text-slate-700"
-                          : "px-4 py-3 font-semibold tabular-nums text-slate-900"
+                          ? "px-4 py-3 text-foreground"
+                          : "px-4 py-3 font-semibold tabular-nums text-foreground"
                       }
                     >
                       {cella}

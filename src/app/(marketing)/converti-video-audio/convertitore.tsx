@@ -123,7 +123,7 @@ export function ConvertitoreAudio() {
             aria-pressed={formato === f}
             onClick={() => setFormato(f)}
             className={`rounded-lg border px-3 py-2 text-[14px] font-medium ${
-              formato === f ? "border-slate-900 bg-slate-900 text-white" : "text-slate-700"
+              formato === f ? "border-foreground bg-foreground text-background" : "text-foreground"
             }`}
           >
             {f === "mp3" ? t("video.audioMp3") : t("video.audioWav")}
@@ -150,7 +150,7 @@ export function ConvertitoreAudio() {
           data-testid="vva-pronto"
           href={pronto.url}
           download={pronto.name}
-          className="block rounded-xl bg-emerald-600 px-4 py-3 text-center text-[15px] font-semibold text-white"
+          className="block rounded-xl bg-emerald-600 px-4 py-3 text-center text-[15px] font-semibold text-primary-foreground"
         >
           {pronto.name} · {(pronto.size / 1_000_000).toFixed(1)} MB
         </a>

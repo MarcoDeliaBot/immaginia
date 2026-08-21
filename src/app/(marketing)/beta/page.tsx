@@ -53,11 +53,11 @@ export default async function BetaPage() {
   const contenuto = await contenutoPubblicatoDiPagina("beta");
   return (
     <main className="mx-auto max-w-3xl px-5 py-14" data-testid="pagina-beta">
-      <Briciole percorso="/beta" className="mt-0 mb-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
-      <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
+      <Briciole percorso="/beta" className="mt-0 mb-6 flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground" />
+      <h1 className="text-[38px] font-bold leading-tight tracking-tight text-foreground">
         {riscrittura(contenuto, "hero", "heading") ?? "Diventa beta tester"}
       </h1>
-      <p className="mt-3 text-[17px] leading-7 text-slate-600">
+      <p className="mt-3 text-[17px] leading-7 text-muted-foreground">
         {riscrittura(contenuto, "hero", "body") ?? (
           <>
             Immaginia è nuovo, e le cose che non funzionano le trova chi lo usa
@@ -77,31 +77,31 @@ export default async function BetaPage() {
             <p className="text-[40px] font-bold leading-none text-violet-700">
               {s.mesi}
             </p>
-            <p className="mt-1 text-[16px] font-semibold text-slate-900">
+            <p className="mt-1 text-[16px] font-semibold text-foreground">
               mesi di Pro gratis
             </p>
-            <p className="mt-2 text-[15px] text-slate-600">
+            <p className="mt-2 text-[15px] text-muted-foreground">
               con <strong>{s.segnalazioni} segnalazioni accettate</strong>
             </p>
           </div>
         ))}
       </div>
-      <p className="mt-3 text-[15px] text-slate-600">
+      <p className="mt-3 text-[15px] text-muted-foreground">
         Dodici mesi di Pro valgono {PREZZO_ANNO} €. Non è un buono sconto: è
         l&apos;abbonamento intero.
       </p>
 
       {/* ── IL CRITERIO. È la parte che conta di tutta la pagina. ── */}
-      <section className="mt-10 rounded-2xl border bg-white p-6" data-testid="beta-criterio">
-        <h2 className="text-[22px] font-bold text-slate-900">
+      <section className="mt-10 rounded-2xl border bg-card p-6" data-testid="beta-criterio">
+        <h2 className="text-[22px] font-bold text-foreground">
           Cosa vuol dire «accettata»
         </h2>
-        <p className="mt-2 text-[16px] leading-7 text-slate-700">
+        <p className="mt-2 text-[16px] leading-7 text-foreground">
           Una segnalazione è accolta quando soddisfa <strong>tutte e tre</strong>
           queste condizioni. Sono verificabili: non è un giudizio nostro, e se
           non la accogliamo ti diciamo <strong>quale delle tre manca</strong>.
         </p>
-        <ul className="mt-4 space-y-2.5 text-[16px] leading-7 text-slate-700">
+        <ul className="mt-4 space-y-2.5 text-[16px] leading-7 text-foreground">
           {CONDIZIONI_SEGNALAZIONE.map((c, i) => (
             <li key={c.id}>
               <strong>
@@ -115,7 +115,7 @@ export default async function BetaPage() {
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <div>
             <h3 className="text-base font-bold text-emerald-700">Conta</h3>
-            <ul className="mt-2 space-y-2 text-base leading-6 text-slate-700">
+            <ul className="mt-2 space-y-2 text-base leading-6 text-foreground">
               <li>«Il pulsante X non fa niente se prima faccio Y»</li>
               <li>«Su telefono questo testo esce dallo schermo»</li>
               <li>«Mi aspettavo che salvasse, e invece ho perso il lavoro»</li>
@@ -123,8 +123,8 @@ export default async function BetaPage() {
             </ul>
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-500">Non conta</h3>
-            <ul className="mt-2 space-y-2 text-base leading-6 text-slate-600">
+            <h3 className="text-base font-bold text-muted-foreground">Non conta</h3>
+            <ul className="mt-2 space-y-2 text-base leading-6 text-muted-foreground">
               <li>«Bello», «Bravi», «Continuate così»</li>
               <li>«Non mi piace il viola»</li>
               <li>La stessa cosa segnalata due volte</li>
@@ -140,7 +140,7 @@ export default async function BetaPage() {
             promettere una cosa che il contratto esclude. Tacerlo sarebbe
             peggio: chi ne manda cinque aspetterebbe dodici mesi che non
             arrivano. */}
-        <p className="mt-5 text-base leading-7 text-slate-700">
+        <p className="mt-5 text-base leading-7 text-foreground">
           <strong>E le idee?</strong> Le vogliamo, e le leggiamo tutte — ma non
           contano per i mesi: la terza condizione chiede una funzione che esista
           già. Per quelle c&apos;è la{" "}
@@ -149,7 +149,7 @@ export default async function BetaPage() {
           </Link>
           , dove si vota cosa costruiamo prima.
         </p>
-        <p className="mt-3 text-base leading-7 text-slate-700">
+        <p className="mt-3 text-base leading-7 text-foreground">
           Lo diciamo prima perché è giusto: senza un criterio scritto, «feedback
           vero» diventa una promessa che qualcuno si sente tradire — e avrebbe
           ragione.
@@ -157,8 +157,8 @@ export default async function BetaPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-[22px] font-bold text-slate-900">Come si fa</h2>
-        <ol className="mt-3 space-y-2.5 text-[16px] leading-7 text-slate-700">
+        <h2 className="text-[22px] font-bold text-foreground">Come si fa</h2>
+        <ol className="mt-3 space-y-2.5 text-[16px] leading-7 text-foreground">
           <li>
             <strong>1.</strong> Crea un account (è gratis) e usa Immaginia per
             quello che ti serve davvero — i difetti veri escono dall&apos;uso
@@ -180,19 +180,19 @@ export default async function BetaPage() {
         <Link
           href="/sign-up"
           data-testid="beta-cta"
-          className="rounded-xl bg-violet-600 px-5 py-3 text-base font-semibold text-white transition hover:brightness-110"
+          className="rounded-xl bg-violet-600 px-5 py-3 text-base font-semibold text-primary-foreground transition hover:brightness-110"
         >
           Crea un account gratis
         </Link>
         <Link
           href="/roadmap"
-          className="rounded-xl border px-5 py-3 text-base font-semibold text-slate-800 transition hover:border-primary/50"
+          className="rounded-xl border px-5 py-3 text-base font-semibold text-foreground transition hover:border-primary/50"
         >
           Guarda cosa stiamo costruendo
         </Link>
       </div>
 
-      <p className="mt-8 text-nota leading-6 text-slate-500">
+      <p className="mt-8 text-nota leading-6 text-muted-foreground">
         {/* ⚠️ Qui c'era `euro(SCALA_BETA[1].mesi)`: il formattatore di VALUTA
             applicato a un numero di MESI. Rendeva «12» per combinazione —
             `euro(12)` passa da `euroDaCentesimi(1200)` — quindi la pagina era

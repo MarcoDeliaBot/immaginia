@@ -61,12 +61,12 @@ export default async function ProvaPage() {
 
       {/* UNA PROMESSA. È la frase dell'annuncio, ripetuta identica: chi arriva
           deve riconoscere subito di essere nel posto giusto. */}
-      <h1 className="mt-3 text-[42px] font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[52px]">
+      <h1 className="mt-3 text-[42px] font-bold leading-[1.1] tracking-tight text-foreground sm:text-[52px]">
         {riscrittura(contenuto, "hero", "heading") ??
           "Togliere lo sfondo a una foto non dovrebbe costare un abbonamento."}
       </h1>
 
-      <p className="mt-5 max-w-2xl text-[19px] leading-8 text-slate-600">
+      <p className="mt-5 max-w-2xl text-[19px] leading-8 text-muted-foreground">
         {riscrittura(contenuto, "hero", "body") ?? (
           <>
             Su Immaginia lo fai gratis. Come ridimensionare un disegno, tenere il
@@ -81,11 +81,11 @@ export default async function ProvaPage() {
         <Link
           href="/sign-up"
           data-testid="prova-cta"
-          className="inline-block rounded-2xl bg-violet-600 px-8 py-4 text-[18px] font-bold text-white shadow-lg transition hover:brightness-110"
+          className="inline-block rounded-2xl bg-violet-600 px-8 py-4 text-[18px] font-bold text-primary-foreground shadow-lg transition hover:brightness-110"
         >
           Comincia gratis
         </Link>
-        <p className="mt-3 text-nota text-slate-500">
+        <p className="mt-3 text-nota text-muted-foreground">
           Nessuna carta, nessuna prova a tempo. Se poi ti serve il Pro costa{" "}
           {euro(PREZZO_MESE)} € al mese — contro i {CANVA_PRO_MESE} € al mese di
           Canva Pro.
@@ -99,7 +99,7 @@ export default async function ProvaPage() {
           "Genera immagini con l'AI",
           "Esporta senza filigrana",
         ].map((r) => (
-          <li key={r} className="flex gap-2 text-base leading-7 text-slate-700">
+          <li key={r} className="flex gap-2 text-base leading-7 text-foreground">
             <span aria-hidden="true" className="mt-0.5 text-emerald-600">
               ✓
             </span>

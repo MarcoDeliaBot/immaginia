@@ -1,3 +1,6 @@
+/* Pagina d'atterraggio a fondo scuro fisso: questo guscio resta scuro di giorno
+ * e di notte, per scelta. I colori chiari qui dentro NON passano dai token
+ * apposta: se prendessero il tema, di giorno diventerebbero scuri su scuro. */
 import type { Metadata } from "next";
 import { Briciole } from "@/components/briciole";
 import Link from "next/link";
