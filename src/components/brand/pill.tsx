@@ -10,7 +10,7 @@ export const Pill = ({ children, variant = "default", className }: Props) => (
   <span
     className={cn(
       "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs tracking-wide border",
-      variant === "default" && "bg-white border-border text-muted-foreground",
+      variant === "default" && "bg-card border-border text-muted-foreground",
       variant === "magia" && "border-transparent text-primary",
       variant === "scintilla" && "border-transparent",
       className,

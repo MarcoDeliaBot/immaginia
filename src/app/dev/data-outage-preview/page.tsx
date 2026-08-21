@@ -32,7 +32,7 @@ export default function DataOutagePreview() {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-white px-6 py-8">
+    <div className="min-h-[100dvh] bg-background px-6 py-8">
       <main className="mx-auto flex max-w-5xl flex-col gap-10">
         <TemplatesSection />
         <ProjectsSection search="" />

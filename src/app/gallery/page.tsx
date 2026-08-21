@@ -213,10 +213,10 @@ export default function GalleryPage() {
   const current = TABS.find((x) => x.id === tab)!;
 
   return (
-    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50">
+    <div className="min-h-[100dvh] overflow-x-clip bg-muted">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
+          <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
             <Sparkles className="size-5 text-primary" />
             immaginia
           </Link>
@@ -231,15 +231,15 @@ export default function GalleryPage() {
       </header>
 
       <main className="max-w-6xl mx-auto min-w-0 px-3 py-5 sm:px-4 sm:py-7">
-        <Briciole percorso="/gallery" className="mb-3 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
+        <Briciole percorso="/gallery" className="mb-3 flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground" />
         {/* Titolo della pagina. Serviva davvero: la galleria non ne aveva
             nessuno, quindi né i motori né chi naviga con uno screen reader
             sapevano di che pagina si trattasse (audit SEO 25/7). Visibile:
             un H1 nascosto sarebbe un trucco, non un'informazione. */}
-        <h1 className="mb-1 text-[26px] font-bold tracking-tight text-slate-900 sm:text-[30px]">
+        <h1 className="mb-1 text-[26px] font-bold tracking-tight text-foreground sm:text-[30px]">
           {t("social.gallery.title")}
         </h1>
-        <p className="mb-4 max-w-2xl text-[15px] leading-7 text-slate-600">
+        <p className="mb-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">
           {t("social.gallery.subtitle")}
         </p>
 
@@ -258,7 +258,7 @@ export default function GalleryPage() {
                 "h-11 shrink-0 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
                 tab === x.id
                   ? "grad-magia text-white shadow-sm"
-                  : "bg-white border text-slate-600 hover:text-foreground hover:border-primary/40",
+                  : "bg-card border text-muted-foreground hover:text-foreground hover:border-primary/40",
               )}
             >
               <x.icon className="size-4" />
@@ -280,14 +280,14 @@ export default function GalleryPage() {
                 value={qInput}
                 onChange={(e) => setQInput(e.target.value)}
                 placeholder={t("gallery.search.placeholder")}
-                className="w-full h-11 pl-10 pr-10 rounded-xl border bg-white text-nota outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition"
+                className="w-full h-11 pl-10 pr-10 rounded-xl border bg-card text-nota outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition"
               />
               {qInput && (
                 <button
                   type="button"
                   data-testid="gallery-search-clear"
                   onClick={() => setQInput("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 size-6 rounded-full grid place-items-center text-muted-foreground hover:bg-slate-100 transition"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 size-6 rounded-full grid place-items-center text-muted-foreground hover:bg-muted transition"
                 >
                   <X className="size-4" />
                 </button>
@@ -320,7 +320,7 @@ export default function GalleryPage() {
                     "h-9 px-3.5 rounded-full text-min font-medium border transition",
                     kind === cat.id
                       ? "grad-magia text-white border-transparent shadow-sm"
-                      : "bg-white text-slate-600 hover:border-primary/40",
+                      : "bg-card text-muted-foreground hover:border-primary/40",
                   )}
                 >
                   {t(cat.key)}
@@ -344,7 +344,7 @@ export default function GalleryPage() {
             <div className="size-20 rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 grid place-items-center text-4xl">
               🔒
             </div>
-            <p className="text-[17px] font-semibold text-slate-800">
+            <p className="text-[17px] font-semibold text-foreground">
               {t("gallery.following.login")}
             </p>
             <Link
@@ -362,7 +362,7 @@ export default function GalleryPage() {
             <div className="size-20 rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 grid place-items-center text-4xl rotate-3">
               {tab === "seguiti" ? "👥" : "🎨"}
             </div>
-            <p className="text-[17px] font-semibold text-slate-800">
+            <p className="text-[17px] font-semibold text-foreground">
               {tab === "seguiti" ? t("gallery.following.empty") : t("social.explore.empty")}
             </p>
             <p className="text-[14px] text-muted-foreground max-w-[380px]">
@@ -401,7 +401,7 @@ export default function GalleryPage() {
                   data-testid="feed-more"
                   disabled={loading}
                   onClick={() => load(tab, nextPage, q, kind, tag)}
-                  className="h-10 px-6 rounded-xl border bg-white text-[14px] font-medium text-slate-700 hover:border-primary/40 transition inline-flex items-center gap-2 disabled:opacity-60"
+                  className="h-10 px-6 rounded-xl border bg-card text-[14px] font-medium text-foreground hover:border-primary/40 transition inline-flex items-center gap-2 disabled:opacity-60"
                 >
                   {loading && <Loader2 className="size-4 animate-spin" />}
                   {t("social.loadMore")}

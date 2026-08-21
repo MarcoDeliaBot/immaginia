@@ -1,3 +1,8 @@
+/* Attenzione: guscio di pagina scritto a mano e CHIARO: finche' resta cosi', i colori
+ * qui dentro NON possono passare dai token. Se il testo prendesse il tema,
+ * di notte diventerebbe chiaro sopra un fondo che resta chiaro. Prima va
+ * deciso il fondo di questa pagina, poi si converte tutto insieme. */
+
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

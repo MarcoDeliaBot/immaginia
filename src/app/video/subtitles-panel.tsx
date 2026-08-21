@@ -1,5 +1,11 @@
 "use client";
 
+/* Attenzione: il guscio di questa pagina e' scritto a mano ed e' CHIARO.
+ * Finche' resta cosi', i colori qui dentro non possono passare dai token: se il
+ * testo prendesse il tema, di notte si schiarirebbe sopra un fondo che resta
+ * chiaro. Prima va deciso il fondo della pagina, poi si converte tutto insieme. */
+
+
 // ─────────────────────────────────────────────────────────────────────────────
 // PANNELLO SOTTOTITOLI (25/7) — parte dello Studio Video.
 //

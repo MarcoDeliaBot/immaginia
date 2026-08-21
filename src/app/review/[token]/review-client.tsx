@@ -140,13 +140,13 @@ export const ReviewClient = () => {
   };
 
   if (loading && !data) {
-    return <main className="grid min-h-screen place-items-center bg-slate-100"><Loader2 className="size-7 animate-spin" /></main>;
+    return <main className="grid min-h-screen place-items-center bg-muted"><Loader2 className="size-7 animate-spin" /></main>;
   }
 
   if (expired || !data) {
     return (
-      <main className="grid min-h-screen place-items-center bg-slate-100 p-6">
-        <div className="max-w-md rounded-2xl border bg-white p-8 text-center shadow-sm">
+      <main className="grid min-h-screen place-items-center bg-muted p-6">
+        <div className="max-w-md rounded-2xl border bg-card p-8 text-center shadow-sm">
           <Clock3 className="mx-auto mb-4 size-10 text-muted-foreground" />
           <h1 className="text-2xl font-bold">{t("review.expired")}</h1>
           <p className="mt-2 text-muted-foreground">{t("review.expiredDesc")}</p>
@@ -159,11 +159,11 @@ export const ReviewClient = () => {
   const date = (value: string) => new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
 
   return (
-    <main className="min-h-[100dvh] overflow-x-clip bg-slate-100">
-      <header className="sticky top-0 z-30 flex h-16 min-w-0 items-center gap-2 border-b bg-white px-3 sm:gap-4 sm:px-4 md:px-7">
+    <main className="min-h-[100dvh] overflow-x-clip bg-muted">
+      <header className="sticky top-0 z-30 flex h-16 min-w-0 items-center gap-2 border-b bg-card px-3 sm:gap-4 sm:px-4 md:px-7">
         <span className="hidden sm:inline-flex"><Logo /></span>
         <div className="min-w-0 flex-1 sm:border-l sm:pl-4">
-          <h1 className="truncate text-sm font-semibold text-slate-900">{data.project.name}</h1>
+          <h1 className="truncate text-sm font-semibold text-foreground">{data.project.name}</h1>
           <p className="text-xs text-muted-foreground">{t("review.private")}</p>
         </div>
         <span className={cn(
@@ -172,7 +172,7 @@ export const ReviewClient = () => {
         )}>
           {data.review.status === "approved" ? t("review.statusApproved") : data.review.status === "changes_requested" ? t("review.statusChanges") : t("review.statusReview")}
         </span>
-        <button type="button" onClick={() => void load()} aria-label={t("review.refresh")} className="grid size-10 place-items-center rounded-xl hover:bg-slate-100"><RefreshCw className="size-4" /></button>
+        <button type="button" onClick={() => void load()} aria-label={t("review.refresh")} className="grid size-10 place-items-center rounded-xl hover:bg-muted"><RefreshCw className="size-4" /></button>
       </header>
 
       <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[minmax(0,1fr)_380px]">
@@ -182,7 +182,7 @@ export const ReviewClient = () => {
             tabIndex={data.role === "viewer" ? undefined : 0}
             onClick={placePin}
             data-testid="review-canvas"
-            className={cn("relative w-full max-w-5xl overflow-hidden bg-white shadow-xl", data.role !== "viewer" && "cursor-crosshair")}
+            className={cn("relative w-full max-w-5xl overflow-hidden bg-card shadow-xl", data.role !== "viewer" && "cursor-crosshair")}
             style={{ aspectRatio: `${data.project.width}/${data.project.height}` }}
           >
             {data.project.thumbnailUrl ? (
@@ -191,20 +191,20 @@ export const ReviewClient = () => {
               <div className="grid h-full place-items-center p-8 text-center text-muted-foreground">{t("review.noPreview")}</div>
             )}
             {openComments.filter((comment) => comment.x !== null && comment.y !== null).map((comment, index) => (
-              <span key={comment.id} title={`${comment.guestName}: ${comment.text}`} className="absolute z-10 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-violet-600 text-xs font-bold text-white shadow ring-2 ring-white" style={{ left: `${comment.x! / 100}%`, top: `${comment.y! / 100}%` }}>{index + 1}</span>
+              <span key={comment.id} title={`${comment.guestName}: ${comment.text}`} className="absolute z-10 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-violet-600 text-xs font-bold text-primary-foreground shadow ring-2 ring-white" style={{ left: `${comment.x! / 100}%`, top: `${comment.y! / 100}%` }}>{index + 1}</span>
             ))}
-            {pin && <span className="absolute z-20 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-sm font-bold text-white shadow-lg ring-2 ring-white" style={{ left: `${pin.x / 100}%`, top: `${pin.y / 100}%` }}>+</span>}
+            {pin && <span className="absolute z-20 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-lg ring-2 ring-white" style={{ left: `${pin.x / 100}%`, top: `${pin.y / 100}%` }}>+</span>}
           </div>
         </section>
 
-        <aside className="min-w-0 border-l bg-white">
+        <aside className="min-w-0 border-l bg-card">
           <div className="space-y-4 border-b p-4 sm:p-5">
             <div className="flex items-center gap-2"><ShieldCheck className="size-5 text-primary" /><h2 className="font-semibold">{t("review.title")}</h2></div>
-            <label className="block text-xs font-medium text-muted-foreground">{t("review.yourName")}<input data-testid="review-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className="mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900" /></label>
+            <label className="block text-xs font-medium text-muted-foreground">{t("review.yourName")}<input data-testid="review-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className="mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-foreground" /></label>
             {data.role === "approver" && (
               <div className="grid grid-cols-2 gap-2">
                 <button data-testid="review-request-changes" type="button" disabled={sending} onClick={() => void decide("changes_requested")} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-red-200 text-sm font-medium text-red-700"><XCircle className="size-4" />{t("review.requestChanges")}</button>
-                <button data-testid="review-approve" type="button" disabled={sending} onClick={() => void decide("approved")} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-sm font-semibold text-white"><CheckCircle2 className="size-4" />{t("review.approve")}</button>
+                <button data-testid="review-approve" type="button" disabled={sending} onClick={() => void decide("approved")} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-sm font-semibold text-primary-foreground"><CheckCircle2 className="size-4" />{t("review.approve")}</button>
               </div>
             )}
           </div>
@@ -214,16 +214,16 @@ export const ReviewClient = () => {
             {openComments.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">{t("review.noComments")}</p> : openComments.map((comment, index) => (
               <article key={comment.id} data-testid="review-comment-item" className="rounded-xl border p-3 text-sm">
                 <div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-violet-100 text-xs font-bold text-violet-700">{comment.x !== null ? index + 1 : "·"}</span><strong className="flex-1">{comment.guestName || t("review.guest")}</strong><time className="text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div>
-                <p className="mt-2 whitespace-pre-wrap text-slate-700">{comment.text}</p>
+                <p className="mt-2 whitespace-pre-wrap text-foreground">{comment.text}</p>
               </article>
             ))}
           </div>
 
           {data.role !== "viewer" && (
-            <form onSubmit={sendComment} className="sticky bottom-0 space-y-2 border-t bg-white p-4 sm:p-5">
+            <form onSubmit={sendComment} className="sticky bottom-0 space-y-2 border-t bg-card p-4 sm:p-5">
               {pin ? <p className="flex items-center gap-1.5 text-xs font-medium text-primary"><MousePointerClick className="size-3.5" />{t("review.pinPlaced")}</p> : <p className="text-xs text-muted-foreground">{t("review.clickHint")}</p>}
               <textarea data-testid="review-comment-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} rows={3} placeholder={t("review.commentPlaceholder")} className="w-full resize-none rounded-xl border p-3 text-sm" />
-              <button data-testid="review-comment-send" disabled={sending || !name.trim() || !text.trim()} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-white disabled:opacity-40">{sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}{t("review.send")}</button>
+              <button data-testid="review-comment-send" disabled={sending || !name.trim() || !text.trim()} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-primary-foreground disabled:opacity-40">{sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}{t("review.send")}</button>
             </form>
           )}
         </aside>

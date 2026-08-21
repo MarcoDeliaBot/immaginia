@@ -26,17 +26,17 @@ export const RifiutoConsenso = ({ motivo }: { motivo: "client" | "redirect" }) =
       <div
         data-testid="consenso-fermato"
         data-motivo={motivo}
-        className="rounded-2xl border border-red-200 bg-white p-6 shadow-sm sm:p-8"
+        className="rounded-2xl border border-red-200 bg-card p-6 shadow-sm sm:p-8"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-600 text-white">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-600 text-destructive-foreground">
             <ShieldAlert className="h-5 w-5" aria-hidden />
           </span>
-          <h1 className="text-2xl font-semibold leading-tight text-neutral-900">
+          <h1 className="text-2xl font-semibold leading-tight text-foreground">
             {t("oauth.stopTitle")}
           </h1>
         </div>
-        <p className="mt-5 text-[17px] leading-relaxed text-neutral-800">
+        <p className="mt-5 text-[17px] leading-relaxed text-foreground">
           {motivo === "client" ? t("oauth.stopClient") : t("oauth.stopRedirect")}
         </p>
       </div>

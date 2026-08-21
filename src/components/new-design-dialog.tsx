@@ -90,14 +90,14 @@ const FormatoBottone = ({
   >
     <div className="flex h-16 items-center justify-center">
       <div
-        className="rounded-[4px] border-2 border-slate-300 bg-slate-50 transition group-hover:border-primary/70"
+        className="rounded-[4px] border-2 border-border bg-muted transition group-hover:border-primary/70"
         style={{
           aspectRatio: `${f.w} / ${f.h}`,
           ...(f.w >= f.h ? { width: 58 } : { height: 58 }),
         }}
       />
     </div>
-    <span className="text-[13px] font-medium leading-tight text-slate-700">{t(f.key)}</span>
+    <span className="text-[13px] font-medium leading-tight text-foreground">{t(f.key)}</span>
     <span className="text-min tabular-nums text-muted-foreground">
       {f.w} × {f.h} px
     </span>
@@ -201,21 +201,21 @@ export const NewDesignDialog = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/45 p-4">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[var(--sovrapposizione)] p-4">
       <div
         data-testid="newdesign-dialog"
-        className="flex max-h-[86vh] w-full max-w-[680px] flex-col rounded-2xl bg-white shadow-2xl"
+        className="flex max-h-[86vh] w-full max-w-[680px] flex-col rounded-2xl bg-card shadow-2xl"
       >
         {/* header */}
         <div className="flex items-start justify-between gap-3 p-5 pb-3">
-          <h3 className="text-[18px] font-semibold text-slate-800">
+          <h3 className="text-[18px] font-semibold text-foreground">
             {t("np.title")}
           </h3>
           <button
             type="button"
             aria-label="close"
             onClick={onClose}
-            className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+            className="rounded-md p-1 text-muted-foreground hover:bg-muted"
           >
             <X className="size-4" />
           </button>
@@ -232,8 +232,8 @@ export const NewDesignDialog = ({
               className={cn(
                 "rounded-full border px-3 py-1.5 text-[13px] font-medium transition",
                 cat === c.k
-                  ? "border-primary bg-primary text-white"
-                  : "text-slate-600 hover:border-primary/50",
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:border-primary/50",
               )}
             >
               {t(c.label)}
@@ -286,7 +286,7 @@ export const NewDesignDialog = ({
               >
                 <div className="flex h-16 items-center justify-center">
                   <div
-                    className="rounded-[4px] border-2 border-slate-300 bg-slate-50 transition group-hover:border-primary/70"
+                    className="rounded-[4px] border-2 border-border bg-muted transition group-hover:border-primary/70"
                     style={{
                       aspectRatio: `${f.w} / ${f.h}`,
                       ...(f.w >= f.h
@@ -295,7 +295,7 @@ export const NewDesignDialog = ({
                     }}
                   />
                 </div>
-                <span className="text-[13px] font-medium leading-tight text-slate-700">
+                <span className="text-[13px] font-medium leading-tight text-foreground">
                   {t(f.key)}
                 </span>
                 <span className="text-min tabular-nums text-muted-foreground">
@@ -307,7 +307,7 @@ export const NewDesignDialog = ({
 
           {/* formato personalizzato */}
           <div className="mt-5 rounded-xl border p-4">
-            <p className="text-[14px] font-semibold text-slate-700">
+            <p className="text-[14px] font-semibold text-foreground">
               {t("np.custom")}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -331,7 +331,7 @@ export const NewDesignDialog = ({
                   "rounded-md border p-2 transition",
                   locked
                     ? "border-primary/60 bg-primary/5 text-primary"
-                    : "text-slate-500 hover:border-primary/40",
+                    : "text-muted-foreground hover:border-primary/40",
                 )}
               >
                 {locked ? <Link2 className="size-4" /> : <Link2Off className="size-4" />}

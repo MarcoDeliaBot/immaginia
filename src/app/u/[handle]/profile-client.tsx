@@ -96,12 +96,12 @@ const FriendButton = ({
   const { t } = useI18n();
   const conf =
     status === "friends"
-      ? { Icon: UserCheck, label: t("social.friend.friends"), cls: "border bg-white text-emerald-700 hover:border-red-300 hover:text-red-600" }
+      ? { Icon: UserCheck, label: t("social.friend.friends"), cls: "border bg-card text-emerald-700 hover:border-red-300 hover:text-red-600" }
       : status === "pending_out"
-      ? { Icon: Clock, label: t("social.friend.pending"), cls: "border bg-slate-50 text-slate-500 hover:text-red-600 hover:border-red-300" }
+      ? { Icon: Clock, label: t("social.friend.pending"), cls: "border bg-muted text-muted-foreground hover:text-red-600 hover:border-red-300" }
       : status === "pending_in"
       ? { Icon: Check, label: t("social.friend.accept"), cls: "grad-magia text-white hover:brightness-105 shadow-sm" }
-      : { Icon: Users, label: t("social.friend.add"), cls: "border bg-white text-slate-700 hover:border-primary/40 hover:text-primary" };
+      : { Icon: Users, label: t("social.friend.add"), cls: "border bg-card text-foreground hover:border-primary/40 hover:text-primary" };
   const { Icon } = conf;
   return (
     <button
@@ -290,10 +290,10 @@ export function ProfileClient({
   }, [profile, t]);
 
   return (
-    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50">
+    <div className="min-h-[100dvh] overflow-x-clip bg-muted">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
+          <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
             <Sparkles className="size-5 text-primary" />
             immaginia
           </Link>
@@ -323,10 +323,10 @@ export function ProfileClient({
             data-testid="profile-notfound"
             className="flex flex-col items-center justify-center py-24 text-center gap-3"
           >
-            <div className="size-20 rounded-3xl bg-slate-100 grid place-items-center text-4xl">
+            <div className="size-20 rounded-3xl bg-muted grid place-items-center text-4xl">
               🔍
             </div>
-            <p className="text-[17px] font-semibold text-slate-800">
+            <p className="text-[17px] font-semibold text-foreground">
               {t("social.profile.notFound")}
             </p>
             <p className="text-[14px] text-muted-foreground">
@@ -334,7 +334,7 @@ export function ProfileClient({
             </p>
             <Link
               href="/gallery"
-              className="mt-2 h-10 px-5 rounded-xl border bg-white text-[14px] font-medium hover:border-primary/40 transition"
+              className="mt-2 h-10 px-5 rounded-xl border bg-card text-[14px] font-medium hover:border-primary/40 transition"
             >
               {t("social.explore.title")}
             </Link>
@@ -362,29 +362,29 @@ export function ProfileClient({
               )}
               <div className="min-w-0 space-y-1.5">
                 {profile.name && (
-                  <h1 className="text-[24px] font-bold text-slate-900 leading-tight">
+                  <h1 className="text-[24px] font-bold text-foreground leading-tight">
                     {profile.name}
                   </h1>
                 )}
                 <p className="text-[15px] text-primary font-medium" data-testid="profile-handle">
                   @{profile.handle}
                 </p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-min text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-min text-muted-foreground">
                   <span data-testid="follower-count">
-                    <b className="text-slate-900">{profile.followerCount ?? 0}</b>{" "}
+                    <b className="text-foreground">{profile.followerCount ?? 0}</b>{" "}
                     {t("social.followers")}
                   </span>
                   <span>
-                    <b className="text-slate-900">{profile.followingCount ?? 0}</b>{" "}
+                    <b className="text-foreground">{profile.followingCount ?? 0}</b>{" "}
                     {t("social.follows")}
                   </span>
                   <span data-testid="friend-count">
-                    <b className="text-slate-900">{profile.friendCount ?? 0}</b>{" "}
+                    <b className="text-foreground">{profile.friendCount ?? 0}</b>{" "}
                     {t("social.friends")}
                   </span>
                 </div>
                 {profile.bio && (
-                  <p className="text-nota text-slate-600 leading-relaxed max-w-[540px]">
+                  <p className="text-nota text-muted-foreground leading-relaxed max-w-[540px]">
                     {profile.bio}
                   </p>
                 )}
@@ -436,7 +436,7 @@ export function ProfileClient({
                     className={cn(
                       "h-10 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
                       profile.isFollowing
-                        ? "border bg-white text-slate-700 hover:border-red-300 hover:text-red-600"
+                        ? "border bg-card text-foreground hover:border-red-300 hover:text-red-600"
                         : "grad-magia text-white hover:brightness-105 shadow-sm",
                     )}
                   >
@@ -461,7 +461,7 @@ export function ProfileClient({
                       type="button"
                       data-testid="contact-btn"
                       onClick={() => setContactOpen(true)}
-                      className="h-10 px-4 rounded-full border bg-white text-[14px] font-medium text-slate-700 inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
+                      className="h-10 px-4 rounded-full border bg-card text-[14px] font-medium text-foreground inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
                     >
                       <Send className="size-4" /> {t("contatti.bottone")}
                     </button>
@@ -480,14 +480,14 @@ export function ProfileClient({
                     <Link
                       href={`/messages?to=${profile.handle}`}
                       data-testid="msg-btn"
-                      className="h-10 px-4 rounded-full border bg-white text-[14px] font-medium text-slate-700 inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
+                      className="h-10 px-4 rounded-full border bg-card text-[14px] font-medium text-foreground inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
                     >
                       <Mail className="size-4" /> {t("social.message")}
                     </Link>
                   )}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button type="button" data-testid="profile-safety-menu" aria-label={t("social.safety.actions")} className="grid size-10 place-items-center rounded-full border bg-white text-slate-600 hover:border-primary/40">
+                      <button type="button" data-testid="profile-safety-menu" aria-label={t("social.safety.actions")} className="grid size-10 place-items-center rounded-full border bg-card text-muted-foreground hover:border-primary/40">
                         <MoreHorizontal className="size-5" />
                       </button>
                     </DropdownMenuTrigger>
@@ -512,8 +512,8 @@ export function ProfileClient({
 
             {/* richieste di amicizia in arrivo (solo sul proprio profilo) */}
             {profile.isSelf && requests.length > 0 && (
-              <div className="mb-8 rounded-2xl border bg-white p-4" data-testid="friend-requests">
-                <h2 className="text-[15px] font-semibold text-slate-800 mb-3">
+              <div className="mb-8 rounded-2xl border bg-card p-4" data-testid="friend-requests">
+                <h2 className="text-[15px] font-semibold text-foreground mb-3">
                   {t("social.friend.requests")} ({requests.length})
                 </h2>
                 <div className="space-y-2">
@@ -528,7 +528,7 @@ export function ProfileClient({
                         </span>
                       )}
                       <div className="min-w-[130px] flex-1">
-                        {r.name && <p className="text-[14px] font-medium text-slate-800 truncate">{r.name}</p>}
+                        {r.name && <p className="text-[14px] font-medium text-foreground truncate">{r.name}</p>}
                         {r.handle && (
                           <Link href={`/u/${r.handle}`} className="text-[13px] text-muted-foreground hover:text-primary truncate">
                             @{r.handle}
@@ -547,7 +547,7 @@ export function ProfileClient({
                         type="button"
                         data-testid={`req-reject-${r.handle}`}
                         onClick={() => r.handle && respondRequest(r.handle, false)}
-                        className="h-9 px-3 rounded-full border text-slate-500 text-min hover:text-red-600 hover:border-red-300 inline-flex items-center gap-1.5"
+                        className="h-9 px-3 rounded-full border text-muted-foreground text-min hover:text-red-600 hover:border-red-300 inline-flex items-center gap-1.5"
                       >
                         <XIcon className="size-4" /> {t("social.friend.reject")}
                       </button>
@@ -564,7 +564,7 @@ export function ProfileClient({
                 titolo con niente sotto sembra che il contenuto sia sparito. */}
             {attestati.length > 0 && (
               <section data-testid="profile-attestati" className="mb-8">
-                <h2 className="mb-3 text-[16px] font-semibold text-slate-800">
+                <h2 className="mb-3 text-[16px] font-semibold text-foreground">
                   Traguardi verificabili
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -575,7 +575,7 @@ export function ProfileClient({
                       data-testid={`profile-attestato-${a.kind}`}
                       className="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 transition hover:border-emerald-300 hover:bg-emerald-100"
                     >
-                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-600 text-[15px] text-white">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-600 text-[15px] text-primary-foreground">
                         {a.kind === "level" ? "\u2605" : "\u2713"}
                       </span>
                       <span className="min-w-0">
@@ -593,7 +593,7 @@ export function ProfileClient({
             )}
 
             {/* design pubblicati */}
-            <h2 className="text-[16px] font-semibold text-slate-800 mb-4">
+            <h2 className="text-[16px] font-semibold text-foreground mb-4">
               {t("social.profile.designs")}
             </h2>
             {designs.length === 0 ? (
@@ -601,10 +601,10 @@ export function ProfileClient({
                 data-testid="profile-empty"
                 className="flex flex-col items-center justify-center py-16 text-center gap-2 text-muted-foreground"
               >
-                <div className="size-16 rounded-2xl bg-slate-100 grid place-items-center text-3xl">
+                <div className="size-16 rounded-2xl bg-muted grid place-items-center text-3xl">
                   🖼️
                 </div>
-                <p className="text-[15px] font-medium text-slate-700">
+                <p className="text-[15px] font-medium text-foreground">
                   {t("social.profile.empty")}
                 </p>
               </div>

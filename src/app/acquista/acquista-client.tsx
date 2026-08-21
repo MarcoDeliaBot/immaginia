@@ -31,7 +31,7 @@ export const AcquistaClient = (props: Props) => {
       props.stato === "non-attivo" ? t("ordine.nonAttivo") : t("ordine.senzaScelta");
     return (
       <main className="mx-auto max-w-2xl px-5 py-16" data-testid="pagina-acquista">
-        <h1 className="text-[30px] font-bold tracking-tight text-slate-900">
+        <h1 className="text-[30px] font-bold tracking-tight text-foreground">
           {t("ordine.titolo")}
         </h1>
         <p
@@ -88,10 +88,10 @@ export const AcquistaClient = (props: Props) => {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-12" data-testid="pagina-acquista">
-      <h1 className="text-[30px] font-bold leading-tight tracking-tight text-slate-900">
+      <h1 className="text-[30px] font-bold leading-tight tracking-tight text-foreground">
         {t("ordine.titolo")}
       </h1>
-      <p className="mt-2 text-[16px] leading-7 text-slate-600">{t("ordine.sottotitolo")}</p>
+      <p className="mt-2 text-[16px] leading-7 text-muted-foreground">{t("ordine.sottotitolo")}</p>
 
       {/* ── ⚠️ LE QUATTRO COSE, DIRETTAMENTE SOPRA IL PULSANTE ────────────────
           Sono quelle dell'art. 51 comma 2. «Chiaro ed evidente» esclude che
@@ -100,39 +100,39 @@ export const AcquistaClient = (props: Props) => {
           un altro passaggio. Per questo qui non c'è nessuna fisarmonica e il
           riquadro è attaccato al pulsante anche su un telefono. */}
       <dl
-        className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white"
+        className="mt-8 divide-y divide-slate-200 rounded-2xl border border-border bg-card"
         data-testid="acquista-riepilogo"
       >
         <div className="p-5">
-          <dt className="text-[13px] font-semibold uppercase tracking-wide text-slate-500">
+          <dt className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
             {t("ordine.cosa")}
           </dt>
-          <dd className="mt-1 text-[18px] font-semibold text-slate-900" data-testid="acquista-piano">
+          <dd className="mt-1 text-[18px] font-semibold text-foreground" data-testid="acquista-piano">
             Immaginia {NOME_PIANO[piano]}
           </dd>
         </div>
         <div className="p-5">
-          <dt className="text-[13px] font-semibold uppercase tracking-wide text-slate-500">
+          <dt className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
             {t("ordine.totale")}
           </dt>
           {/* ⚠️ Il TOTALE per periodo di fatturazione, IVA inclusa: sull'annuale
               si scrive il totale annuo, non l'equivalente mensile. È la voce che
               si sbaglia più spesso, ed è testuale nella lettera e). */}
-          <dd className="mt-1 text-[22px] font-bold text-slate-900" data-testid="acquista-totale">
+          <dd className="mt-1 text-[22px] font-bold text-foreground" data-testid="acquista-totale">
             {annuale
               ? t("ordine.totale.annuale", { importo })
               : t("ordine.totale.mensile", { importo })}
           </dd>
         </div>
         <div className="p-5">
-          <dt className="text-[13px] font-semibold uppercase tracking-wide text-slate-500">
+          <dt className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
             {t("ordine.durata")}
           </dt>
-          <dd className="mt-1 text-[16px] leading-7 text-slate-700" data-testid="acquista-durata">
+          <dd className="mt-1 text-[16px] leading-7 text-foreground" data-testid="acquista-durata">
             {annuale ? t("ordine.durata.annuale") : t("ordine.durata.mensile")}
           </dd>
-          <dd className="mt-2 text-[16px] leading-7 text-slate-700" data-testid="acquista-disdetta">{t("ordine.disdetta")}</dd>
-          <dd className="mt-2 text-[16px] leading-7 text-slate-700" data-testid="acquista-vincolo">
+          <dd className="mt-2 text-[16px] leading-7 text-foreground" data-testid="acquista-disdetta">{t("ordine.disdetta")}</dd>
+          <dd className="mt-2 text-[16px] leading-7 text-foreground" data-testid="acquista-vincolo">
             {t("ordine.nessunVincolo")}
           </dd>
         </div>
@@ -156,7 +156,7 @@ export const AcquistaClient = (props: Props) => {
             consumatore non è vincolato dal contratto. La seconda è la richiesta
             di partire subito, e porta con sé il riconoscimento che a servizio
             completamente fornito il recesso si perde. */}
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-4">
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4">
           <input
             type="checkbox"
             checked={pagare}
@@ -164,12 +164,12 @@ export const AcquistaClient = (props: Props) => {
             data-testid="acquista-spunta-pagare"
             className="mt-1 size-5 shrink-0 accent-primary"
           />
-          <span className="text-[16px] leading-7 text-slate-800">
+          <span className="text-[16px] leading-7 text-foreground">
             {t("ordine.spunta.pagare", { importo })}
           </span>
         </label>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-4">
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-4">
           <input
             type="checkbox"
             checked={subito}
@@ -177,14 +177,14 @@ export const AcquistaClient = (props: Props) => {
             data-testid="acquista-spunta-attivazione"
             className="mt-1 size-5 shrink-0 accent-primary"
           />
-          <span className="text-[16px] leading-7 text-slate-800">
+          <span className="text-[16px] leading-7 text-foreground">
             {t("ordine.spunta.attivazione")}
           </span>
         </label>
       </div>
 
       {!pagare && (
-        <p className="mt-4 text-[15px] leading-6 text-slate-600" data-testid="acquista-mancante">
+        <p className="mt-4 text-[15px] leading-6 text-muted-foreground" data-testid="acquista-mancante">
           {t("ordine.spunta.mancante")}
         </p>
       )}
@@ -203,7 +203,7 @@ export const AcquistaClient = (props: Props) => {
         onClick={ordina}
         disabled={!pagare || inCorso}
         data-testid="acquista-ordina"
-        className="mt-6 w-full rounded-xl bg-primary px-6 py-4 text-[17px] font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-6 w-full rounded-xl bg-primary px-6 py-4 text-[17px] font-bold text-primary-foreground transition disabled:cursor-not-allowed disabled:opacity-50"
       >
         {inCorso ? t("ordine.attesa") : t("ordine.pulsante")}
       </button>

@@ -37,23 +37,23 @@ export default function BlogCopertinaPreview() {
   }
 
   return (
-    <main data-testid="blog-copertina-preview" className="min-h-screen bg-white p-8">
-      <h1 className="text-2xl font-bold text-slate-900">Copertina — anteprima</h1>
+    <main data-testid="blog-copertina-preview" className="min-h-screen bg-background p-8">
+      <h1 className="text-2xl font-bold text-foreground">Copertina — anteprima</h1>
 
       <section className="mt-8 max-w-3xl">
-        <h2 className="text-[15px] font-semibold text-slate-500">Nell&apos;articolo</h2>
+        <h2 className="text-[15px] font-semibold text-muted-foreground">Nell&apos;articolo</h2>
         <BlogCopertina copertina={COPERTINA} variante="articolo" />
       </section>
 
       <section className="mt-10 max-w-3xl">
-        <h2 className="text-[15px] font-semibold text-slate-500">Nell&apos;indice</h2>
+        <h2 className="text-[15px] font-semibold text-muted-foreground">Nell&apos;indice</h2>
         <BlogCopertina copertina={COPERTINA} variante="indice" />
       </section>
 
       {/* Il caso «nessuna copertina» non deve rendere niente: un riquadro vuoto
           al posto dell'immagine sarebbe peggio dell'assenza. */}
       <section className="mt-10 max-w-3xl" data-testid="blog-copertina-assente">
-        <h2 className="text-[15px] font-semibold text-slate-500">
+        <h2 className="text-[15px] font-semibold text-muted-foreground">
           Senza copertina — qui sotto non deve esserci nulla
         </h2>
         <BlogCopertina copertina={undefined} variante="articolo" />

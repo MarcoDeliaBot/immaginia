@@ -87,7 +87,7 @@ export default function SchermataPreview() {
             una prova su «Analytics» resterebbe verde guardando la Home — ed è
             l'errore che ho fatto per tre giri. */}
         <div data-testid="dashboard-autenticata" data-schermata={nome}>
-          <h1 data-testid={`schermata-${nome}`} className="text-[22px] font-bold text-slate-900">
+          <h1 data-testid={`schermata-${nome}`} className="text-[22px] font-bold text-foreground">
             {nome}
           </h1>
           {nome === "home" && (
@@ -104,12 +104,12 @@ export default function SchermataPreview() {
               difetti che si vedono solo scorrendo. */}
           <div className="mt-4 space-y-3">
             {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="rounded-xl border border-slate-200 p-4">
-                <p className="truncate text-[15px] font-semibold text-slate-900">
+              <div key={i} className="rounded-xl border border-border p-4">
+                <p className="truncate text-[15px] font-semibold text-foreground">
                   Elemento di prova con un nome molto lungo che deve troncarsi
                   invece di uscire dal bordo dello schermo — {i + 1}
                 </p>
-                <p className="mt-1 text-min text-slate-600">
+                <p className="mt-1 text-min text-muted-foreground">
                   Riga secondaria, per misurare spaziature e densità.
                 </p>
               </div>

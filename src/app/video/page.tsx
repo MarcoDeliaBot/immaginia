@@ -1,5 +1,11 @@
 "use client";
 
+/* Attenzione: il guscio di questa pagina e' scritto a mano ed e' CHIARO.
+ * Finche' resta cosi', i colori qui dentro non possono passare dai token: se il
+ * testo prendesse il tema, di notte si schiarirebbe sopra un fondo che resta
+ * chiaro. Prima va deciso il fondo della pagina, poi si converte tutto insieme. */
+
+
 // ─────────────────────────────────────────────────────────────────────────────
 // STUDIO VIDEO V2 — TIMELINE (Marco 19/7: "non è affatto uguale a CapCut…
 // e devo poter mettere delle immagini"). Rotta verso CapCut/OpenCut:
