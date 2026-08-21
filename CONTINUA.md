@@ -24,6 +24,108 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 21 agosto 2026 - le cinque schermate d'ingresso, i collegamenti legali e i mezzi pixel
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
+nel main.** `/admin` non toccata, token `--adm-*` non toccati, nessun tetto
+alzato, nessuna funzione persa.)*
+
+### Le cinque schermate d'ingresso
+
+`campo.tsx` esisteva dal 20/8 e **non lo usava nessuno**. Adesso lo usano tutte
+e cinque le schermate d'ingresso: icona dentro il campo (busta per la posta,
+lucchetto per la password, persona per il nome), etichetta che sale a 14px
+quando si scrive - e anche quando il browser riempie da solo, che era la
+trappola - occhio che mostra e nasconde la password.
+
+La card sale al livello del bozzetto che Marco ha approvato: **bordo sfumato**
+viola-fucsia, fatto coi due sfondi sovrapposti (uno ritagliato sulla scatola
+interna, uno su quella col bordo: dove c'e' il bordo il primo non arriva e si
+vede il secondo); **due ombre**, la scura di profondita' e quella colorata del
+marchio; **titolo in sfumatura**; **divisore sfumato** dove ci sono GitHub e
+Google.
+
+**Il dosaggio si conta, e torna**: un solo pieno sfumato per schermata (il
+pulsante principale, che la variante `default` di `button.tsx` porta gia'),
+due bordi sfumati non accostati (la card e il divisore), un solo testo in
+sfumatura (il titolo, che non sta sulla fila del pulsante).
+
+### I collegamenti legali
+
+Privacy . Termini in fondo a **tutte e cinque**. Interni (`/privacy`,
+`/termini`), mai l'indirizzo assoluto: con quello si esce dall'applicazione e
+la lingua scelta si perde. Punto mediano, non una barra. 14px, non piu' 12.
+
+**Non e' servita nessuna chiave nuova**: `footer.privacy` e `footer.terms`
+esistono gia' in tutti e trentasei i dizionari (le usa il fondo pagina della
+vetrina). Quindi zero dizionari toccati e zero traduzioni inventate.
+`sign-in-card` e `sign-up-card` la coppia ce l'avevano gia': la prima cambia
+solo di posto, la seconda resta dentro la riga di consenso - che e' quella
+che `test-legal.mjs` va a cercare - e **non le si affianca una seconda
+coppia**.
+
+### I micro-testi: erano SEI, non quattro
+
+Tre `text-xs` su `sign-in`, uno su `sign-up` piu' il suo `text-[13px]`, uno su
+`forgot-password`. Tutti a 14px. Resta **fuori** il `text-[11px]` in cima a
+`pannello-valore`: quel pannello e' MISURATO - il commento del telaio dice che
+a 375x812 prende 340px esatti perche' il modulo resti sopra la piega - e
+allargargli il sopratitolo lo cambierebbe di altezza. Va deciso guardandolo,
+non di slancio.
+
+### I mezzi pixel: da 482 a 88
+
+Erano la firma di chi ha spostato un numero finche' Â«stava beneÂ». **393
+ricondotte alla scala** in 89 file: 13,5 e 12,5 -> `min` (14px), 14,5 ->
+`nota` (15px), 15,5 e 16,5 -> `text-base` (16px, quello di Tailwind: `base`
+non e' fra le otto misure del progetto e Marco non ha ancora deciso).
+
+**Sessantasei restano, ed e' voluto**: stanno sotto `src/app/admin/`, fuori
+dal confine. **Ventidue aspettano gli occhi**: 11,5px, 10,5px e un 8,5px che
+non e' leggibile da nessuno. Quasi tutte stanno dentro pastiglie tonde a
+misura fissa o interlinee dichiarate a mano: crescere di 2,5-5,5 pixel puo'
+farle traboccare, e un difetto si indaga.
+
+**Una prova e' cambiata insieme al sorgente.**
+`test-contrasto-marketing.mjs` riconosce il debito noto dalla firma Â«tag +
+prime due classiÂ»: due voci si chiamavano `p.mt-8.text-[14.5px]` e
+`p.mt-3.text-[14.5px]`. Senza cambiarle li', quei due debiti gia' misurati
+sarebbero spariti dall'elenco e sarebbero tornati come difetti nuovi.
+
+### Che cosa non e' stato deciso da solo
+
+- **Il divisore non porta la parola Â«OPPUREÂ»**: sarebbe una chiave nuova in
+  trentasei dizionari, con trentasei traduzioni inventate. C'e' la riga
+  sfumata; la parola aspetta Marco.
+- **Le due etichette parlate dell'occhio** (Â«mostra/nascondi la passwordÂ»)
+  restano quelle predefinite di `campo.tsx`, in italiano: stessa ragione.
+
+### Le prove
+
+Con un server di prova sulla **3313** (`.next-verifica`), per non toccare
+quello di Marco sulla 3212.
+
+- `test-legal` 24/24 - `test-verify-email` 8/8 - `test-accessibility` 24
+  pagine, zero violazioni serie/critiche (`/sign-in`, `/sign-in?error=`,
+  `/sign-up` su desktop e telefono) - `test-contrasto-marketing`: Â«nessun caso
+  nuovo e nessun peggioramentoÂ».
+- `check:grafica`: **sei misure migliorate, nessuna peggiorata.**
+- **Misurato a 375x812**: il campo e' cresciuto da 48 a 60px, quindi
+  `/sign-in` adesso e' alto 826px e scorre di 14 dove prima stava in 812
+  esatti. Il vincolo vero pero' regge: il pulsante Â«AccediÂ» finisce a **690px**,
+  dentro la prima schermata. `/forgot-password` sta in 812 esatti.
+
+### Due trappole pagate qui, per chi viene dopo
+
+1. **Il cancello della grafica legge anche i commenti.** Aver scritto la
+   notazione di un colore e quella di un'ombra arbitraria dentro un commento
+   per SPIEGARE che non si usano ha fatto salire due misure. La stessa
+   trappola e' gia' scritta in `button.tsx`.
+2. **`npm run build` e' morto una volta con Segmentation fault**, e non era
+   il codice: girava insieme a `eslint` mentre il server di sviluppo teneva
+   4,7 GB e lo swap era pieno per 3,5 GB su 4. Rilanciata da sola, la stessa
+   build passa.
+
 ## 21 agosto 2026 — il pannello proprietà: quattro gruppi, la leggibilità in cima, il valore su ogni riga e le anteprime «Aa»
 
 *(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
