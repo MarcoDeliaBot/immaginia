@@ -26842,3 +26842,86 @@ fallisce non si scrive niente. È servito due volte — una patch si è fermata 
 di toccare il file, e il file è rimasto intatto. Meglio un errore che un file
 mezzo modificato.
 
+
+---
+
+## 21 agosto 2026 · La Community era rossa a intermittenza. Trovata la causa, non il sintomo.
+
+**Il fatto.** `test:e2e:community` falliva **due corse su dodici**, sempre con le
+stesse due righe rosse, e sempre solo a macchina carica. Il cancello completo si
+fermava lì: 29/29 controlli verdi, 20 suite su 21.
+
+**Cosa si vedeva.**
+
+```
+❌ nessun guasto di pagina (console.error «Failed to load resource: net::ERR_FAILED»
+   [/api/analytics/events])
+❌ nessuna scrittura fuori dal namespace (POST /api/analytics/events
+   eventi non del guscio: client_error)
+```
+
+**Cosa NON era.** Non era il colore. La corsa di riferimento del 20/8 aveva già
+provato che la suite falliva **con tutti e due i valori** del token
+`--muted-foreground`, vecchio e nuovo. Non era nemmeno il pannello del Planner:
+`planner-studio-dialog.tsx` distingue già i tre stati della casella vuota — in
+caricamento, senza risultati per la parola, vuoto e basta. **L'applicazione non
+è stata toccata per questo.**
+
+**La catena vera, misurata.** Le due righe rosse sono **un fatto solo**, visto da
+due porte:
+
+1. La scena cambia pagina mentre un **Web Worker** sta ancora facendo
+   `importScripts` di un pezzo di `/_next/static/chunks/`.
+2. Il browser annulla quel pezzo → il worker lancia
+   `NetworkError: Failed to execute 'importScripts' … failed to load`.
+3. `window.onerror` scatta, e l'applicazione — **correttamente** — lo spedisce
+   come `client_error`.
+4. La prova non ha `client_error` in elenco: lo segna come scrittura fuori dal
+   namespace **e annulla il POST**.
+5. L'annullamento fa scrivere al browser `net::ERR_FAILED`, che la prova conta
+   come guasto di pagina. Seconda riga rossa, dalla stessa radice.
+
+**Come si è arrivati al messaggio.** Non a memoria: la prova non diceva *cosa*
+avesse lanciato la pagina. Sono state aggiunte due diagnostiche —
+l'evento estraneo ora porta `kind`, `source` e `origine`; e due ascoltatori
+passivi (`error`, `unhandledrejection`), installati **prima di ogni altro
+script**, raccontano per `console.warn` e finiscono in un elenco stampato a fine
+corsa. Alla corsa 6 su 12 il messaggio è comparso per intero, con file e riga.
+
+**La cura, nel posto giusto.** Il **quarto cerchio** del cancellino dei
+`client_error` (voce 181): un pezzo di codice che non arriva **non è un difetto
+del codice**, è un trasporto interrotto.
+`src/components/product-analytics.tsx` scartava già le risorse che non si
+caricano, ma le riconosce dal **bersaglio** dell'evento; quando a fallire è un
+`importScripts` dentro un worker quel bersaglio non c'è, e l'errore arriva su
+`window` indistinguibile da un'eccezione vera. Lo stesso fatto, da un'altra
+porta. In produzione riempiva la telemetria di rumore che non porta a nessuna
+correzione — è la stessa malattia che la 181 aveva curato a metà.
+
+⚠️ **Stretto di proposito:** solo `importScripts`, `ChunkLoadError` e
+`Loading chunk … failed`. Un `TypeError` qualunque continua a partire, e la
+prova lo dimostra.
+
+**Le due prove rese giuste (non allentate).**
+
+1. La casella «nessun risultato» si leggeva **mentre cercava**: `waitForSelector`
+   misurava l'arrivo della casella, non la fine della ricerca. Ora aspetta la
+   condizione vera. Se la parola non arriva mai, l'attesa scade, si legge lo
+   stesso e il controllo **resta rosso** — con il testo davvero letto nel
+   messaggio.
+2. La chiusura del browser **troncava** un invio di telemetria che la scena
+   stessa aveva provocato. Ora un contatore segue le chiamate in volo e la
+   chiusura le aspetta, al massimo `ATTESA_CHIUSURA`. Se scade, il residuo
+   diventa un **guasto dichiarato**: nessun silenzio.
+
+**Nessun controllo è stato tolto.** 56 controlli prima, 56 dopo.
+
+**Misura.** 34 corse della sola suite Community, di cui 12 con la macchina
+caricata apposta, più due cancelli completi.
+
+**Resta aperto (raro, non nostro):** una corsa su 22 ha visto
+`GET /pdfjs/pdf.worker.min.mjs → net::ERR_BLOCKED_BY_RESPONSE` sulla pagina del
+profilo. In **produzione quel file risponde 200** con
+`content-type: application/javascript` — verificato il 21/8 su
+`www.immaginia.com`. È lo stesso worker della catena qui sopra, visto dal lato
+della richiesta invece che dell'eccezione. Da guardare con calma.

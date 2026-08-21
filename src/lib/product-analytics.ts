@@ -116,20 +116,40 @@ export const trackDesignImpression = (event: ProductEventInput): void => {
 // Con un endpoint 503 o una rete lenta il browser genera un flusso perpetuo
 // di errori, e ognuno diventava un evento: nessun tetto, nessun antirimbalzo,
 // e gli errori della spedizione stessa rientravano dalla finestra. Il 18/8
-// l'ho registrato come difetto di produzione; qui si chiude con tre cerchi,
-// tutti decisi in UN posto solo:
+// l'ho registrato come difetto di produzione; qui si chiude con quattro
+// cerchi, tutti decisi in UN posto solo:
 //   · TETTO — al massimo MAX_CLIENT_ERROR_SESSIONE eventi per pagina caricata;
 //   · ANTIRIMBALZO — lo stesso errore identico non si rispedisce per
 //     ANTIRIMBALZO_MS;
 //   · AUTO-ESCLUSIONE — quello che riguarda la spedizione stessa (il nostro
 //     endpoint di analytics) non rientra: sarebbe il goccio che racconta la
 //     pioggia che lui stesso causa.
+//   · CARICAMENTO MANCATO (21/8) — un pezzo di codice che non arriva non e'
+//     un difetto del codice: e' un trasporto interrotto. Vedi
+//     `CARICAMENTO_MANCATO` qui sotto per il perche' non basta il filtro che
+//     sta gia' in `src/components/product-analytics.tsx`.
 //
 // La decisione e' una funzione PURA su uno stato esplicito, cosi' si prova
 // senza browser e senza orologio vero.
 export const MAX_CLIENT_ERROR_SESSIONE = 10;
 export const ANTIRIMBALZO_MS = 30_000;
 const FINESTRA_ANALYTICS = "/api/analytics/events";
+/**
+ * Un pezzo di codice che NON E' ARRIVATO.
+ * ⚠️ NON E' UN DIFETTO DEL CODICE, E' UN TRASPORTO INTERROTTO: succede quando
+ * si cambia pagina mentre un chunk sta ancora scendendo, quando la rete cade a
+ * meta', o quando un rilascio ha appena sostituito i file.
+ * `src/components/product-analytics.tsx` scarta gia' le risorse che non si
+ * caricano, ma le riconosce dal BERSAGLIO dell'evento. Quando a fallire e' un
+ * `importScripts` dentro un Web Worker quel bersaglio non c'e': il browser
+ * manda un ErrorEvent su `window`, indistinguibile da un'eccezione vera. E'
+ * lo stesso fatto visto da un'altra porta — e senza questo cerchio riempie la
+ * telemetria di rumore che non porta a nessuna correzione.
+ * ⚠️ STRETTO DI PROPOSITO: solo le due formule con cui il browser e webpack
+ * dicono ESATTAMENTE questo. Un `TypeError` qualunque continua a partire.
+ * Misurato il 21/8 sulla suite Community: due corse su dodici lo producevano.
+ */
+const CARICAMENTO_MANCATO = /importScripts|ChunkLoadError|Loading chunk .+ failed/i;
 
 export interface StatoClientError {
   spediti: number;
@@ -143,7 +163,7 @@ export const creaStatoClientError = (): StatoClientError => ({
 
 export interface DecisioneClientError {
   spedisci: boolean;
-  motivo?: "tetto" | "antirimbalzo" | "auto-esclusione";
+  motivo?: "tetto" | "antirimbalzo" | "auto-esclusione" | "caricamento-mancato";
 }
 
 export const decideClientError = (
@@ -154,6 +174,11 @@ export const decideClientError = (
   const testo = `${errore.messaggio ?? ""} ${errore.origine ?? ""}`;
   if (testo.includes(FINESTRA_ANALYTICS)) {
     return { spedisci: false, motivo: "auto-esclusione" };
+  }
+  // PRIMA del tetto, di proposito: un trasporto interrotto non deve rubare il
+  // posto a un'eccezione vera che arrivasse un istante dopo.
+  if (CARICAMENTO_MANCATO.test(testo)) {
+    return { spedisci: false, motivo: "caricamento-mancato" };
   }
   if (stato.spediti >= MAX_CLIENT_ERROR_SESSIONE) {
     return { spedisci: false, motivo: "tetto" };

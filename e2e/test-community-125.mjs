@@ -275,6 +275,16 @@ const guasti = [];
 const ssrAttendi = [];
 const chunkAbortiti = [];
 const quarantena = [];
+/**
+ * Cosa ha LANCIATO la pagina, con messaggio, file e riga.
+ * ⚠️ DIAGNOSTICA, NON VERDETTO. Un `client_error` nella telemetria dice che la
+ * pagina e' caduta e basta: ne' il messaggio, ne' il file, ne' la riga. Il
+ * guasto si presenta a intermittenza, quindi la corsa in cui capita e' l'unica
+ * occasione per sapere COSA e' successo — e senza questo cassetto quell'unica
+ * occasione si perde. Qui non si assolve niente: gli errori continuano ad
+ * arrivare ai gestori esattamente come prima.
+ */
+const eccezioniDiPagina = [];
 /** Le rotte del GUSCIO servite con una risposta dichiarata (stampate a fine corsa). */
 const guscioServito = [];
 /** I prefetch annullati DOPO la scena: si classificano, non si perdonano in blocco. */
@@ -415,6 +425,32 @@ try {
   // `launchOptions` porta gia' `--no-sandbox`: qui non si aggiunge nulla.
   browser = await chromium.launch(launchOptions);
   const ctx = await browser.newContext({ viewport: { width: 1300, height: 1000 } });
+  // ⚠️ PRIMA DI OGNI ALTRO SCRIPT, ALTRIMENTI L'ERRORE E' GIA' PASSATO.
+  // Due ascoltatori che si limitano a RACCONTARE: non chiamano
+  // `preventDefault`, non fermano niente, non cambiano nessun verdetto.
+  // Parlano con `console.warn` di proposito — il gestore piu' sotto conta solo
+  // gli `error`, quindi raccontare non puo' diventare un guasto in piu'.
+  // Il caricamento di risorsa fallito viene scartato qui come lo scarta
+  // l'applicazione (src/components/product-analytics.tsx): ha bersaglio
+  // elemento e nessun messaggio, non e' un'eccezione JavaScript.
+  await ctx.addInitScript(() => {
+    const racconta = (riga) => {
+      try {
+        console.warn(`[ECCEZIONE-DI-PAGINA] ${riga}`);
+      } catch {}
+    };
+    window.addEventListener("error", (e) => {
+      if (e.target && e.target !== window) return;
+      const pila = e.error && e.error.stack ? ` · ${String(e.error.stack).slice(0, 260)}` : "";
+      racconta(`error «${e.message}» ${e.filename}:${e.lineno}:${e.colno}${pila}`);
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      const m = e.reason;
+      const testo = m instanceof Error ? m.message : String(m);
+      const pila = m instanceof Error && m.stack ? ` · ${String(m.stack).slice(0, 260)}` : "";
+      racconta(`unhandledrejection «${testo}»${pila}`);
+    });
+  });
 
   // ── UNA SESSIONE VERA, FIRMATA COME LA FIRMA IL PRODOTTO (15/8) ───────────
   // `src/app/layout.tsx` scrive `<body data-auth>` dalla SESSIONE del server, e
@@ -681,6 +717,15 @@ try {
       } catch {}
     });
     p.on("console", (m) => {
+      // ⚠️ NON E' UN GUASTO IN PIU', E' LO STESSO GUASTO CON UN NOME. Arriva
+      // dagli ascoltatori installati sopra, parla per `warning` e finisce in un
+      // cassetto stampato a fine corsa. L'eccezione vera continua per la sua
+      // strada: se produce un `console.error`, quel `console.error` resta un
+      // guasto come prima.
+      if (m.type() === "warning" && m.text().includes("[ECCEZIONE-DI-PAGINA]")) {
+        eccezioniDiPagina.push(`${nome}: ${m.text()}`);
+        return;
+      }
       // ⚠️ 18/8 — I 401/503 SSR non sono guasti del browser: il server
       // fa richieste a se stesso durante il rendering (senza auth in staging).
       // Si riconoscono dal 401/503 su /api/planner-styles/ o /api/quest.
@@ -1296,6 +1341,12 @@ console.log(
 console.log(
   `\n  guasti prodotti di proposito da un controllo, tolti per indice (${guastiVoluti.length}):\n   - ` +
     (guastiVoluti.join("\n   - ") || "nessuno"),
+);
+// Quello che la PAGINA ha lanciato, per nome. Un elenco vuoto e' la notizia
+// buona; uno pieno spiega da solo un eventuale `client_error` nella telemetria.
+console.log(
+  `\n  eccezioni della pagina (${eccezioniDiPagina.length}):\n   - ` +
+    (eccezioniDiPagina.join("\n   - ") || "nessuna"),
 );
 console.log("\n  rotte viste:\n   - " + [...new Set(viste)].join("\n   - "));
 // Tutto cio' che e' stato FINTO o CLASSIFICATO si stampa: una sonda che mette

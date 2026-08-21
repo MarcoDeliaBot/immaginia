@@ -60,6 +60,37 @@ test("cio' che riguarda la spedizione stessa non rientra dalla finestra", () => 
   assert.equal(stato.spediti, 0);
 });
 
+test("un pezzo che non arriva non e' un difetto: non parte e non consuma il tetto", () => {
+  const stato = creaStatoClientError();
+  // Il messaggio VERO, copiato da una corsa della suite Community del 21/8.
+  const dalWorker = decideClientError(
+    stato,
+    {
+      kind: "error",
+      messaggio:
+        "Uncaught NetworkError: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://localhost:3100/_next/static/chunks/7246.e75561dffa7d2903.js' failed to load.",
+    },
+    T0,
+  );
+  assert.deepEqual(dalWorker, { spedisci: false, motivo: "caricamento-mancato" });
+  // E la formula di webpack, che dice lo stesso fatto con altre parole.
+  const dalChunk = decideClientError(
+    stato,
+    { kind: "error", messaggio: "ChunkLoadError: Loading chunk 5509 failed." },
+    T0 + 1,
+  );
+  assert.deepEqual(dalChunk, { spedisci: false, motivo: "caricamento-mancato" });
+  assert.equal(stato.spediti, 0, "un trasporto interrotto non consuma il tetto");
+  // ⚠️ IL CONTROLLO CHE CONTA: il cerchio e' STRETTO. Un'eccezione vera —
+  // quella che ha davvero bisogno di essere vista — continua a partire.
+  const vera = decideClientError(
+    stato,
+    { kind: "error", messaggio: "x is not a function" },
+    T0 + 2,
+  );
+  assert.equal(vera.spedisci, true, "un'eccezione VERA continua a partire");
+});
+
 test("il tetto precede la mappa: dieci chiavi al massimo, e restano contabili", () => {
   const stato = creaStatoClientError();
   for (let i = 0; i < 80; i += 1) {
