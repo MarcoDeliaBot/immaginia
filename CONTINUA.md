@@ -24,6 +24,66 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 21 agosto 2026 - i colori fuori tema: 2.120 -> 1.208, e il buio misurato
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
+nel main.** `/admin` non toccata, token `--adm-*` non toccati, nessun tetto
+alzato.)*
+
+**Che cos'era.** Il cancello contava 2.120 colori scritti a mano che non
+passano dai token, su 199 file. Non e' una questione di ordine: e' cio' che
+tiene ferma la voce 132. Finche' una schermata scrive il proprio fondo a mano,
+il tema scuro non la raggiunge, e nessun token puo' farci niente.
+
+**Che cos'e' adesso.** 2.120 -> **1.208** (-912, il 43%), in quattro commit, a
+ondate: la vetrina, il cruscotto, i componenti condivisi con le pagine
+restanti, e poi un quarto giro nato dalla prova in browser. Nessuna altra
+misura del cancello e' peggiorata.
+
+**Quello che il conteggio NON vede, e che si e' visto solo al buio.** Portare
+un testo sui token, sopra un fondo chiaro rimasto scritto a mano, non migliora
+niente: lo rompe. Di notte quel testo si schiarisce e il fondo no. Misurato:
+**1,01:1** su cinque schermate (beta, kit del marchio, analisi, assistenza,
+attivita'). Il rimedio non e' rimettere il colore fisso: e' rendere la velatura
+**trasparente** sopra la superficie del tema, cosi' si scurisce da sola. Stesso
+discorso per le barre appiccicate quasi bianche, che ora prendono la carta del
+tema, e per le voci del menu laterale, rimaste indietro e passate da 1,41:1 a
+oltre 9:1.
+
+**Il metodo della prova.** Costruzione separata in `.next-verifica` con
+`NEXT_PUBLIC_E2E`, server su una porta a parte, e una sonda che apre sedici
+schermate nei due temi e misura **dipingendo i colori su una tela**, con i due
+controlli positivi del progetto (bianco su nero 21,00, grigio su bianco 4,54).
+Attenzione a un dettaglio che fa dire bugie alla sonda: un fondo con
+trasparenza letto da solo restituisce il colore PIENO, non quello che l'occhio
+vede. Vanno raccolti tutti gli strati e dipinti dal basso verso l'alto,
+altrimenti una velatura del marchio finisce per misurare 1,01 quando in realta'
+sta a 3,56. `e2e/smoke-tema.mjs` resta tutto verde.
+
+**Quello che resta rosso di notte, ed e' UNA cosa sola.** Il viola del marchio
+usato come TESTO. Sul fondo scuro sta a **3,88:1**; sopra una velatura dello
+stesso viola scende a **2,69:1**. Sotto la soglia di 4,5. Non e' un difetto
+delle schermate: e' il set dei token che non ha un viola da testo per la notte.
+`/dev/tema` non lo vede perche' misura il viola come FONDO (con sopra il suo
+testo), non come testo. Alzare la luminosita' del token principale non si puo':
+romperebbe i pulsanti, dove oggi il bianco ci sta sopra e passa. **Serve una
+decisione di Marco** - un token nuovo per il marchio-come-testo - e finche' non
+c'e', quei collegamenti e quei numeri restano leggibili ma sotto soglia.
+
+**Lasciati fissi a posta, ognuno col suo commento accanto:** due pagine
+d'atterraggio a fondo scuro (generatore, novita') e due anteprime, che sono
+scure in tutti e due i temi; i pannelli sopra un gradiente del marchio (imprese,
+scheda "riprendi"); i veli sopra le immagini dell'utente; il riquadro chiaro
+sopra il gradiente. **Non convertite, e vanno decise prima:** `video` e
+`planner/live`, il cui guscio di pagina e' chiaro e scritto a mano - li' i
+colori non si possono spostare finche' non si sceglie il fondo della pagina.
+
+**Non fatto:** l'ondata dell'editor (`src/features/editor`, circa 646
+occorrenze) e le altre `features`. L'editor va fatto a mano piu' che altrove:
+le piastrelle delle forme, delle frecce e delle decorazioni sono ANTEPRIME DI
+PRODOTTO - fondo chiaro con il disegno in inchiostro scuro - e se il fondo
+prende il tema, di notte il disegno sparisce.
+
 ## 21 agosto 2026 - le cinque schermate d'ingresso, i collegamenti legali e i mezzi pixel
 
 *(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
