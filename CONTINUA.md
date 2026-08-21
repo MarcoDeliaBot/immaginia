@@ -26925,3 +26925,31 @@ profilo. In **produzione quel file risponde 200** con
 `content-type: application/javascript` — verificato il 21/8 su
 `www.immaginia.com`. È lo stesso worker della catena qui sopra, visto dal lato
 della richiesta invece che dell'eccezione. Da guardare con calma.
+
+### 22 agosto 2026 · La firma dei commit non si inventa
+
+**Il fatto.** Il cancello era verde — 29/29 controlli, 21/21 suite — e il push su
+`main` è riuscito (`8f64f5e3..cf9b65b0`). Il sito però è rimasto sulla revisione
+vecchia. Il motivo, letto dall'API dei deployment di GitHub:
+
+```
+2026-08-21T22:27:59Z  failure  Deployment was blocked
+```
+
+**La causa, mia.** I due commit del blocco erano firmati
+`Immaginia <dev@immaginia.com>` — un'identità **inventata**. Tutti gli altri
+commit del repository sono firmati
+`MarcoDeliaBot <185636011+MarcoDeliaBot@users.noreply.github.com>`, che è anche
+l'identità **già configurata** in `.git/config`. Vercel blocca i deploy che
+arrivano da un autore git che non riconosce, e lo dice con quelle tre parole.
+
+⚠️ **La regola, per non ripeterlo:** la firma dei commit **non si passa a mano**.
+`git commit` senza `-c user.name` / `-c user.email` usa quella del repository,
+che è già quella giusta. Se un giorno la firma cambia, il sintomo non sarà un
+errore di git — sarà il sito che non si aggiorna mentre tutto il resto è verde.
+
+**Il rimedio scelto: nessuna storia riscritta.** Un `--force` su `main` avrebbe
+sistemato i due commit ma avrebbe cancellato ciò che è successo. Si aggiunge
+invece questo commit, firmato correttamente: Vercel guarda l'autore del commit
+che deploya, quindi la pubblicazione riparte — e la traccia dell'errore resta
+scritta qui, dove serve.
