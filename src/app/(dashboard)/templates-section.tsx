@@ -188,12 +188,12 @@ export const TemplatesSection = () => {
           (nomi), i pulsanti dicono che cosa fanno (azioni). `templates.title`
           esiste già tradotta ovunque: nessuna chiave nuova. */}
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-[19px] font-bold text-slate-900">{t("templates.title")}</h2>
+        <h2 className="text-[19px] font-bold text-foreground">{t("templates.title")}</h2>
         <div className="flex items-center gap-4">
         {conBrandPossibile && (
           <label
             data-testid="templates-brand-toggle"
-            className="flex cursor-pointer items-center gap-2 text-[14px] font-medium text-slate-600"
+            className="flex cursor-pointer items-center gap-2 text-[14px] font-medium text-muted-foreground"
           >
             <input
               type="checkbox"

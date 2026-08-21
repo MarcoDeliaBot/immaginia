@@ -169,7 +169,7 @@ export const CardQuickActions = ({
         onClick={(event) => act(event, share)}
       />
       <span
-        className="ml-0.5 border-l border-slate-200 pl-0.5"
+        className="ml-0.5 border-l border-border pl-0.5"
         onClick={(event) => event.stopPropagation()}
       >
         {menu}
@@ -197,7 +197,7 @@ const QuickButton = ({
     // sono un rebus, e mettere le parole allargherebbe la barra oltre la card.
     title={label}
     aria-label={label}
-    className="flex size-8 shrink-0 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
+    className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
   >
     <Icon className="size-[17px]" />
   </button>

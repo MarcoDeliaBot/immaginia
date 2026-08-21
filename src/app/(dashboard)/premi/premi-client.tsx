@@ -130,14 +130,14 @@ export const PremiClient = () => {
   };
 
   if (caricando) {
-    return <p className="p-6 text-[15px] text-slate-600">Carico i tuoi premi…</p>;
+    return <p className="p-6 text-[15px] text-muted-foreground">Carico i tuoi premi…</p>;
   }
 
   return (
     <div className="space-y-6" data-testid="premi">
       <div>
-        <h1 className="text-[26px] font-bold tracking-tight text-slate-900">Premi</h1>
-        <p className="mt-1 text-[15px] text-slate-600">
+        <h1 className="text-[26px] font-bold tracking-tight text-foreground">Premi</h1>
+        <p className="mt-1 text-[15px] text-muted-foreground">
           Due modi di guadagnare mesi di Pro: portare qualcuno, o aiutarci a
           migliorare Immaginia.
         </p>
@@ -165,11 +165,11 @@ export const PremiClient = () => {
       </div>
 
       {/* ── PORTA UN AMICO ── */}
-      <section className="rounded-2xl border bg-white p-5">
-        <h2 className="flex items-center gap-2 text-[19px] font-bold text-slate-900">
+      <section className="rounded-2xl border bg-card p-5">
+        <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
           <Gift className="size-5 text-violet-600" /> Porta un amico
         </h2>
-        <p className="mt-1 text-[15px] leading-6 text-slate-600">
+        <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
           {/* ⚠️ DUE PROMESSE MORTE STAVANO QUI, sulla stessa riga (corrette il 9/8).
               «Lui paga 1 € il primo mese»: quella promozione e' stata TOLTA l'8/8 per
               ordine di Marco, e il checkout non la applica piu' — chi entra con un
@@ -188,11 +188,11 @@ export const PremiClient = () => {
 
         {dati?.codice ? (
           <div className="mt-4">
-            <p className="text-[14px] font-semibold text-slate-700">Il tuo codice</p>
+            <p className="text-[14px] font-semibold text-foreground">Il tuo codice</p>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
               <code
                 data-testid="premi-codice"
-                className="rounded-lg bg-slate-100 px-4 py-2 text-[20px] font-bold tracking-[0.2em] text-slate-900"
+                className="rounded-lg bg-muted px-4 py-2 text-[20px] font-bold tracking-[0.2em] text-foreground"
               >
                 {dati.codice}
               </code>
@@ -200,16 +200,16 @@ export const PremiClient = () => {
                 type="button"
                 data-testid="premi-copia"
                 onClick={() => void copia()}
-                className="flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[14px] font-semibold text-slate-700 hover:border-primary/50"
+                className="flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[14px] font-semibold text-foreground hover:border-primary/50"
               >
                 {copiato ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4" />}
                 {copiato ? "Copiato" : "Copia il link"}
               </button>
             </div>
             {invito && (
-              <p className="mt-1.5 break-all text-[13px] text-slate-500">{invito}</p>
+              <p className="mt-1.5 break-all text-[13px] text-muted-foreground">{invito}</p>
             )}
-            <p className="mt-3 text-nota text-slate-700" data-testid="premi-conteggio">
+            <p className="mt-3 text-nota text-foreground" data-testid="premi-conteggio">
               <strong>{dati.invitati}</strong> iscritti col tuo codice ·{" "}
               <strong>{dati.invitatiPaganti}</strong> si sono abbonati
             </p>
@@ -223,7 +223,7 @@ export const PremiClient = () => {
         {/* Chi non ha ancora usato un codice può inserirne uno. */}
         {!dati?.haUsatoUnCodice && (
           <div className="mt-5 border-t pt-4">
-            <p className="text-[14px] font-semibold text-slate-700">
+            <p className="text-[14px] font-semibold text-foreground">
               Ti ha invitato qualcuno?
             </p>
             <div className="mt-1.5 flex flex-wrap gap-2">
@@ -240,7 +240,7 @@ export const PremiClient = () => {
                 data-testid="premi-usa"
                 disabled={codiceScritto.trim().length < 5}
                 onClick={() => void usaCodice()}
-                className="rounded-lg bg-primary px-4 py-2 text-nota font-semibold text-white disabled:opacity-50"
+                className="rounded-lg bg-primary px-4 py-2 text-nota font-semibold text-primary-foreground disabled:opacity-50"
               >
                 Usa il codice
               </button>
@@ -249,15 +249,15 @@ export const PremiClient = () => {
         )}
 
         {esito && (
-          <p data-testid="premi-esito" className="mt-2 text-[14px] text-slate-700">
+          <p data-testid="premi-esito" className="mt-2 text-[14px] text-foreground">
             {esito}
           </p>
         )}
       </section>
 
       {/* ── BETA TESTER ── */}
-      <section className="rounded-2xl border bg-white p-5">
-        <h2 className="flex items-center gap-2 text-[19px] font-bold text-slate-900">
+      <section className="rounded-2xl border bg-card p-5">
+        <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
           <MessageSquareHeart className="size-5 text-violet-600" /> Segnalazioni
         </h2>
         {/* ⚠️ QUI C'ERA UN CRITERIO DIVERSO DA QUELLO DEL CONTRATTO (corretto il
@@ -267,13 +267,13 @@ export const PremiClient = () => {
             che il cliente accetta — se una pagina promette un criterio diverso,
             è la pagina la bugia. Le tre frasi arrivano adesso da un file solo,
             che leggono anche /beta e il pannello. */}
-        <p className="mt-1 text-[15px] leading-6 text-slate-600">
+        <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
           Una segnalazione è <strong>accolta</strong> quando soddisfa tutte e tre
           queste condizioni. Sono verificabili: non è un giudizio nostro.
         </p>
         <ul
           data-testid="premi-condizioni"
-          className="mt-3 space-y-2 text-[15px] leading-6 text-slate-700"
+          className="mt-3 space-y-2 text-[15px] leading-6 text-foreground"
         >
           {CONDIZIONI_SEGNALAZIONE.map((c) => (
             <li key={c.id}>
@@ -291,13 +291,13 @@ export const PremiClient = () => {
                 data-testid={`premi-scalino-${s.segnalazioni}`}
                 data-preso={preso ? "1" : "0"}
                 className={`rounded-xl border-2 px-4 py-3 ${
-                  preso ? "border-emerald-500 bg-emerald-50" : "border-slate-200"
+                  preso ? "border-emerald-500 bg-emerald-50" : "border-border"
                 }`}
               >
-                <p className="text-[15px] font-bold text-slate-900">
+                <p className="text-[15px] font-bold text-foreground">
                   {s.segnalazioni} accettate
                 </p>
-                <p className="text-[14px] text-slate-600">{s.mesi} mesi di Pro</p>
+                <p className="text-[14px] text-muted-foreground">{s.mesi} mesi di Pro</p>
                 {preso && (
                   <p className="mt-1 text-[13px] font-semibold text-emerald-700">Preso</p>
                 )}
@@ -306,7 +306,7 @@ export const PremiClient = () => {
           })}
         </div>
 
-        <p className="mt-3 text-nota text-slate-700" data-testid="premi-segnalazioni">
+        <p className="mt-3 text-nota text-foreground" data-testid="premi-segnalazioni">
           <strong>{dati?.segnalazioniAccettate ?? 0}</strong> segnalazioni accettate
           {dati?.prossimo && (
             <>
@@ -338,14 +338,14 @@ export const PremiClient = () => {
                   data-esito={esito}
                   className="text-nota leading-6"
                 >
-                  <span className="text-slate-500 tabular-nums">{s.quando}</span>{" "}
-                  <span className="text-slate-700">«{s.estratto}»</span>
+                  <span className="text-muted-foreground tabular-nums">{s.quando}</span>{" "}
+                  <span className="text-foreground">«{s.estratto}»</span>
                   <br />
                   <span
                     className={
                       esito === "accolta"
                         ? "font-semibold text-emerald-700"
-                        : "text-slate-600"
+                        : "text-muted-foreground"
                     }
                   >
                     {frasePerEsito(esito, cond)}

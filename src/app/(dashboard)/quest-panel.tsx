@@ -1,5 +1,9 @@
 "use client";
 
+/* Il pannello sta tutto sopra un gradiente del marchio, identico di giorno e di
+ * notte: i colori chiari e i veli qui dentro sono fissi a posta. Se prendessero
+ * il tema, di notte si schiarirebbero sopra un fondo che non cambia. */
+
 import Link from "next/link";
 import {
   Award,

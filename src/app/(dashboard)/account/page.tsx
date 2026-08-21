@@ -386,7 +386,7 @@ const AccountPage = () => {
     <div data-testid="account-root" className="mx-auto min-w-0 max-w-3xl space-y-5 sm:space-y-8">
       <header className="flex items-center gap-3">
         <UserCog className="size-7 text-primary" />
-        <h1 className="text-[23px] font-bold text-slate-900 sm:text-[26px]">{t("dash.account")}</h1>
+        <h1 className="text-[23px] font-bold text-foreground sm:text-[26px]">{t("dash.account")}</h1>
       </header>
 
       <MetodiAccesso
@@ -396,8 +396,8 @@ const AccountPage = () => {
       />
 
       {/* ── Profilo (Marco 19/7: nome+cognome, uso, avatar) ── */}
-      <section className="rounded-2xl border bg-white p-4 sm:p-6">
-        <h2 className="mb-4 text-[18px] font-semibold text-slate-800">
+      <section className="rounded-2xl border bg-card p-4 sm:p-6">
+        <h2 className="mb-4 text-[18px] font-semibold text-foreground">
           {t("account.profile")}
         </h2>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
@@ -409,7 +409,7 @@ const AccountPage = () => {
             title={t("account.changePhoto")}
             className="group relative shrink-0 self-center sm:self-start"
           >
-            <span className="flex size-24 items-center justify-center overflow-hidden rounded-full bg-blue-500 text-[34px] font-semibold text-white">
+            <span className="flex size-24 items-center justify-center overflow-hidden rounded-full bg-blue-500 text-[34px] font-semibold text-primary-foreground">
               {avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={avatar} alt="" className="size-full object-cover" />
@@ -429,9 +429,9 @@ const AccountPage = () => {
               )}
             >
               {caricandoAvatar ? (
-                <Loader2 className="size-7 animate-spin text-white" />
+                <Loader2 className="size-7 animate-spin text-primary-foreground" />
               ) : (
-                <Camera className="size-7 text-white" />
+                <Camera className="size-7 text-primary-foreground" />
               )}
             </span>
             <input
@@ -448,7 +448,7 @@ const AccountPage = () => {
           <div className="min-w-0 flex-1 space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-min font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-muted-foreground">
                   {t("account.firstName")}
                 </label>
                 <input
@@ -460,7 +460,7 @@ const AccountPage = () => {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-min font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-muted-foreground">
                   {t("account.lastName")}
                 </label>
                 <input
@@ -474,14 +474,14 @@ const AccountPage = () => {
             </div>
 
             <div>
-              <label className="mb-1 block text-min font-medium text-slate-600">
+              <label className="mb-1 block text-min font-medium text-muted-foreground">
                 {t("account.usageTitle")}
               </label>
               <select
                 data-testid="profile-usage"
                 value={usage}
                 onChange={(e) => setUsage(e.target.value)}
-                className="w-full rounded-xl border bg-white px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+                className="w-full rounded-xl border bg-card px-3 h-11 text-[15px] outline-none focus:border-primary/50"
               >
                 <option value="">{t("account.usage.none")}</option>
                 {USAGE_OPTIONS.map((o) => (
@@ -495,7 +495,7 @@ const AccountPage = () => {
             {/* dati PRIVATI: data di nascita + gender (Tranche 1) */}
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-min font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-muted-foreground">
                   {t("account.birthdate")}
                 </label>
                 <input
@@ -504,7 +504,7 @@ const AccountPage = () => {
                   value={birthdate}
                   max={new Date().toISOString().slice(0, 10)}
                   onChange={(e) => setBirthdate(e.target.value)}
-                  className="w-full rounded-xl border bg-white px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+                  className="w-full rounded-xl border bg-card px-3 h-11 text-[15px] outline-none focus:border-primary/50"
                 />
                 {age !== null && age < 14 && (
                   <p className="mt-1 text-[12px] leading-snug text-amber-600">
@@ -513,14 +513,14 @@ const AccountPage = () => {
                 )}
               </div>
               <div>
-                <label className="mb-1 block text-min font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-muted-foreground">
                   {t("account.genderTitle")}
                 </label>
                 <select
                   data-testid="profile-gender"
                   value={gender}
                   onChange={(e) => setGender(e.target.value)}
-                  className="w-full rounded-xl border bg-white px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+                  className="w-full rounded-xl border bg-card px-3 h-11 text-[15px] outline-none focus:border-primary/50"
                 >
                   <option value="">{t("account.gender.none")}</option>
                   {GENDER_OPTIONS.map((o) => (
@@ -546,7 +546,7 @@ const AccountPage = () => {
                 data-testid="profile-save"
                 disabled={saving || !loaded}
                 onClick={() => void saveProfile()}
-                className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-white disabled:opacity-50"
+                className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-primary-foreground disabled:opacity-50"
               >
                 {saving && <Loader2 className="size-4 animate-spin" />}
                 {t("account.save")}
@@ -557,10 +557,10 @@ const AccountPage = () => {
       </section>
 
       {/* ── Profilo PUBBLICO (Tranche 1 social, Marco 19/7) ── */}
-      <section className="rounded-2xl border bg-white p-4 sm:p-6">
+      <section className="rounded-2xl border bg-card p-4 sm:p-6">
         <div className="mb-1 flex items-center gap-2">
           <Globe2 className="size-5 text-primary" />
-          <h2 className="text-[18px] font-semibold text-slate-800">
+          <h2 className="text-[18px] font-semibold text-foreground">
             {t("account.publicTitle")}
           </h2>
         </div>
@@ -571,18 +571,18 @@ const AccountPage = () => {
         <div className="space-y-4">
           {/* @handle con check disponibilità live */}
           <div>
-            <label className="mb-1 block text-min font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-muted-foreground">
               {t("account.handle")}
             </label>
             <div
               className={cn(
-                "flex items-center rounded-xl border bg-white pl-3 pr-2 h-11 focus-within:border-primary/50",
+                "flex items-center rounded-xl border bg-card pl-3 pr-2 h-11 focus-within:border-primary/50",
                 handleState === "ok" && "border-green-400",
                 (handleState === "taken" || handleState === "format" || handleState === "reserved") &&
                   "border-red-400",
               )}
             >
-              <span className="text-[15px] text-slate-400">@</span>
+              <span className="text-[15px] text-muted-foreground">@</span>
               <input
                 data-testid="profile-handle"
                 value={handle}
@@ -591,7 +591,7 @@ const AccountPage = () => {
                 placeholder="tuonome"
                 className="min-w-0 flex-1 bg-transparent px-1 text-[15px] outline-none"
               />
-              {handleState === "checking" && <Loader2 className="size-4 animate-spin text-slate-400" />}
+              {handleState === "checking" && <Loader2 className="size-4 animate-spin text-muted-foreground" />}
               {handleState === "ok" && <Check className="size-4 text-green-500" />}
               {(handleState === "taken" || handleState === "reserved" || handleState === "format") && (
                 <span className="text-[16px] text-red-500">✕</span>
@@ -620,7 +620,7 @@ const AccountPage = () => {
 
           {/* bio */}
           <div>
-            <label className="mb-1 block text-min font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-muted-foreground">
               {t("account.bio")}
             </label>
             <textarea
@@ -638,7 +638,7 @@ const AccountPage = () => {
           <div className="grid gap-4 sm:grid-cols-2">
             {/* email pubblica (opt-in) */}
             <div>
-              <label className="mb-1 block text-min font-medium text-slate-600">
+              <label className="mb-1 block text-min font-medium text-muted-foreground">
                 {t("account.publicEmail")}
               </label>
               <input
@@ -656,14 +656,14 @@ const AccountPage = () => {
             </div>
             {/* paese */}
             <div>
-              <label className="mb-1 block text-min font-medium text-slate-600">
+              <label className="mb-1 block text-min font-medium text-muted-foreground">
                 {t("account.country")}
               </label>
               <select
                 data-testid="profile-country"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full rounded-xl border bg-white px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+                className="w-full rounded-xl border bg-card px-3 h-11 text-[15px] outline-none focus:border-primary/50"
               >
                 <option value="">{t("account.gender.none")}</option>
                 {COUNTRY_CODES.map((code) => ({ code, name: countryName(code, lang) }))
@@ -679,7 +679,7 @@ const AccountPage = () => {
 
           {/* sito + link social */}
           <div>
-            <label className="mb-1 block text-min font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-muted-foreground">
               {t("account.website")}
             </label>
             <input
@@ -692,7 +692,7 @@ const AccountPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-min font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-muted-foreground">
               {t("account.links")}
             </label>
             <div className="space-y-2">
@@ -720,7 +720,7 @@ const AccountPage = () => {
               data-testid="public-save"
               disabled={saving || !loaded}
               onClick={() => void saveProfile()}
-              className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-white disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-primary-foreground disabled:opacity-50"
             >
               {saving && <Loader2 className="size-4 animate-spin" />}
               {t("account.save")}
@@ -742,14 +742,14 @@ const AccountPage = () => {
 
 
       {/* ── Abbonamento (ex "Billing" della sidebar) ── */}
-      <section className="rounded-2xl border bg-white p-4 sm:p-6">
-        <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-slate-800">
-          <Crown className={cn("size-5", isPro ? "text-yellow-500 fill-yellow-500" : "text-slate-400")} />
+      <section className="rounded-2xl border bg-card p-4 sm:p-6">
+        <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-foreground">
+          <Crown className={cn("size-5", isPro ? "text-yellow-500 fill-yellow-500" : "text-muted-foreground")} />
           {t("account.subscription")}
         </h2>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[17px] font-semibold text-slate-900">
+            <p className="text-[17px] font-semibold text-foreground">
               {isPro ? t("account.planPro") : t("account.planFree")}
             </p>
             <p className="text-[14px] leading-snug text-muted-foreground">
@@ -773,7 +773,7 @@ const AccountPage = () => {
               data-testid="account-upgrade"
               disabled={checkout.isPending}
               onClick={() => checkout.mutate({ piano: "pro", periodicita: "mensile" })}
-              className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-white disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-primary-foreground disabled:opacity-50"
             >
               {checkout.isPending ? <Loader2 className="size-4 animate-spin" /> : <Crown className="size-4" />}
               {t("dash.upgrade")}
@@ -801,8 +801,8 @@ const AccountPage = () => {
       <McpAccessPanel />
 
       {/* ── Lingua ── */}
-      <section className="rounded-2xl border bg-white p-4 sm:p-6">
-        <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-slate-800">
+      <section className="rounded-2xl border bg-card p-4 sm:p-6">
+        <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-foreground">
           <Globe className="size-5 text-primary" />
           {t("account.language")}
         </h2>
@@ -813,7 +813,7 @@ const AccountPage = () => {
             type="button"
             data-testid="lang-dropdown"
             onClick={() => setLangOpen((o) => !o)}
-            className="flex w-full items-center gap-2.5 rounded-xl border bg-white px-3 h-11 text-[15px] transition hover:border-primary/50"
+            className="flex w-full items-center gap-2.5 rounded-xl border bg-card px-3 h-11 text-[15px] transition hover:border-primary/50"
           >
             {currentLang.flagSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -827,7 +827,7 @@ const AccountPage = () => {
           {langOpen && (
             <div
               data-testid="lang-menu"
-              className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[320px] overflow-y-auto rounded-xl border bg-white p-1.5 shadow-xl"
+              className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[320px] overflow-y-auto rounded-xl border bg-card p-1.5 shadow-xl"
             >
               {LANGUAGES.map((l) => (
                 <button
@@ -842,7 +842,7 @@ const AccountPage = () => {
                     "flex w-full items-center gap-2.5 rounded-lg px-2.5 h-10 text-[14px] text-left transition",
                     lang === l.code
                       ? "bg-primary/5 font-medium text-primary"
-                      : "hover:bg-slate-100",
+                      : "hover:bg-muted",
                   )}
                 >
                   {l.flagSrc ? (

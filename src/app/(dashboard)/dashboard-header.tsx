@@ -107,7 +107,7 @@ export const DashboardHeader = () => {
       // Due campi con lo stesso `data-testid` avrebbero risolto la grafica e
       // rotto i test (e confuso chi usa uno screen reader): meglio uno solo che
       // cambia posto.
-      className="sticky top-0 z-40 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 bg-white px-3 py-1.5 sm:px-4 sm:py-2 lg:h-[72px] lg:flex-nowrap lg:gap-4 lg:px-6 lg:py-0"
+      className="sticky top-0 z-40 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-border bg-card px-3 py-1.5 sm:px-4 sm:py-2 lg:h-[72px] lg:flex-nowrap lg:gap-4 lg:px-6 lg:py-0"
     >
       {/* Identità. Su desktop il logo era sparito del tutto. */}
       <Link
@@ -135,7 +135,7 @@ export const DashboardHeader = () => {
         <label className="relative block">
           <span className="sr-only">{t("dash.header.search")}</span>
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <input
@@ -159,12 +159,12 @@ export const DashboardHeader = () => {
             }}
             placeholder={t("dash.header.search")}
             data-testid="dash-search"
-            className="h-[40px] w-full rounded-[12px] border border-slate-200 bg-white pl-11 pr-4 sm:h-[42px] text-nota text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-[86px]"
+            className="h-[40px] w-full rounded-[12px] border border-border bg-card pl-11 pr-4 sm:h-[42px] text-nota text-foreground outline-none transition placeholder:text-muted-foreground focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-[86px]"
           />
           {/* La scorciatoia si mostra solo dove esiste una tastiera. */}
           <kbd
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[12px] font-medium text-slate-500 lg:block"
+            className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-border bg-muted px-2 py-1 text-[12px] font-medium text-muted-foreground lg:block"
           >
             Ctrl + K
           </kbd>
@@ -219,7 +219,7 @@ export const DashboardHeader = () => {
               creando.current = false;
             }
           }}
-          className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-violet-600 px-3.5 text-nota font-semibold text-white transition hover:bg-violet-500 lg:h-[42px] lg:px-5"
+          className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-violet-600 px-3.5 text-nota font-semibold text-primary-foreground transition hover:bg-violet-500 lg:h-[42px] lg:px-5"
         >
           <Plus className="size-[18px]" />
           <span className="hidden sm:inline">{t("dash.header.create")}</span>
@@ -240,7 +240,7 @@ export const DashboardHeader = () => {
           aria-label={t("dash.header.help")}
           title={t("dash.header.help")}
           data-testid="header-help"
-          className="hidden size-10 items-center justify-center rounded-[11px] text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 lg:inline-flex"
+          className="hidden size-10 items-center justify-center rounded-[11px] text-muted-foreground transition hover:bg-muted hover:text-foreground lg:inline-flex"
         >
           <CircleHelp className="size-[19px]" />
         </Link>

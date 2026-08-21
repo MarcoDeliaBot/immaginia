@@ -87,10 +87,10 @@ export const ProjectPicker = ({
   return (
     <div
       data-testid="picker-progetti"
-      className="mt-2 rounded-xl border bg-white p-2 shadow-lg"
+      className="mt-2 rounded-xl border bg-card p-2 shadow-lg"
     >
       <div className="mb-2 flex items-center gap-2">
-        <Search className="size-4 shrink-0 text-slate-400" aria-hidden />
+        <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <input
           autoFocus
           data-testid="picker-cerca"
@@ -104,7 +104,7 @@ export const ProjectPicker = ({
           data-testid="picker-chiudi"
           onClick={onChiudi}
           aria-label="Chiudi"
-          className="shrink-0 rounded p-1 text-slate-400 transition hover:bg-slate-100"
+          className="shrink-0 rounded p-1 text-muted-foreground transition hover:bg-muted"
         >
           <X className="size-3.5" />
         </button>
@@ -117,7 +117,7 @@ export const ProjectPicker = ({
             Carico i progetti…
           </p>
         ) : visibili.length === 0 ? (
-          <p data-testid="picker-vuoto" className="p-3 text-min text-slate-500">
+          <p data-testid="picker-vuoto" className="p-3 text-min text-muted-foreground">
             {progetti.length === 0
               ? "Non hai ancora progetti da aggiungere."
               : "Nessun progetto con questo nome."}
@@ -132,12 +132,12 @@ export const ProjectPicker = ({
                 data-testid={`picker-progetto-${p.id}`}
                 disabled={dentro}
                 onClick={() => onScegli(p)}
-                className="flex w-full items-baseline justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent"
+                className="flex w-full items-baseline justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent"
               >
-                <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-slate-800">
+                <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-foreground">
                   {p.name}
                 </span>
-                <span className="shrink-0 text-[12px] tabular-nums text-slate-400">
+                <span className="shrink-0 text-[12px] tabular-nums text-muted-foreground">
                   {dentro ? "già nella bacheca" : `${p.width}×${p.height}`}
                 </span>
               </button>

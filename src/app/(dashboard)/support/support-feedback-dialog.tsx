@@ -104,7 +104,7 @@ export const SupportFeedbackDialog = ({
             data-testid="support-feedback-submit"
             disabled={saving || (!voto && !commento.trim())}
             onClick={() => void invia()}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white disabled:opacity-40"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-40"
           >
             {saving && <Loader2 className="size-4 animate-spin" />}{t("support.feedbackSend")}
           </button>

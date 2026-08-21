@@ -89,13 +89,13 @@ export const SidebarItem = ({
         // nel tooltip — che pero' costringe a ricordarsi cosa fa ogni icona.
         expanded && "lg:h-[44px] lg:w-full lg:flex-row lg:justify-start lg:gap-2 lg:rounded-[11px] lg:px-2.5",
         expanded && isActive && "lg:bg-violet-100",
-        expanded && !isActive && !disabled && "lg:hover:bg-white",
+        expanded && !isActive && !disabled && "lg:hover:bg-card",
       )}
     >
       <div
         className={cn(
           "flex size-9 shrink-0 items-center justify-center rounded-xl bg-transparent transition lg:size-auto",
-          !expanded && "lg:size-11 hover:bg-white",
+          !expanded && "lg:size-11 hover:bg-card",
           // Riferimento approvato: la sezione attiva ha sfondo lilla chiaro e
           // icona viola, non un bianco che su sfondo chiaro quasi non si stacca.
           isActive && !expanded && "bg-violet-100 text-violet-700 shadow-sm",
@@ -128,21 +128,21 @@ export const SidebarItem = ({
         <span
           data-testid="sidebar-badge"
           className={cn(
-            "rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-[18px] text-white",
+            "rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-[18px] text-primary-foreground",
             !expanded && "absolute right-1 top-1 lg:right-2 lg:top-2",
           )}
         >
           {badge > 99 ? "99+" : badge}
         </span>
       )}
-      <span className="block max-w-full truncate px-0.5 text-[10px] font-medium leading-none text-slate-600 lg:hidden">
+      <span className="block max-w-full truncate px-0.5 text-[10px] font-medium leading-none text-muted-foreground lg:hidden">
         {label}
       </span>
       {/* tooltip a comparsa (solo desktop, la sidebar è hidden lg:flex) */}
       <span
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute left-full top-1/2 z-50 ml-2 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100",
+          "pointer-events-none absolute left-full top-1/2 z-50 ml-2 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-foreground px-2.5 py-1.5 text-[13px] font-medium text-background opacity-0 shadow-lg transition group-hover:opacity-100",
           // Col nome gia' scritto accanto, il tooltip ripeterebbe la stessa cosa
           // coprendo il contenuto: si spegne.
           expanded ? "lg:hidden" : "lg:block",

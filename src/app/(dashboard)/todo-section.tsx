@@ -105,7 +105,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
           e si raggiunge da «Vedi tutto». Quattro schede farebbero due righe, e
           una sezione che cresce da sola torna a essere una lista di lamentele. */}
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="flex items-center gap-2 text-[19px] font-bold text-slate-900">
+        <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
           <ListChecks className="size-5 text-violet-600" aria-hidden="true" />
           {t("todo.title")}
         </h2>
@@ -130,7 +130,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
             <article
               key={todo.kind}
               data-testid={`todo-${todo.kind}`}
-              className="flex min-h-[120px] gap-4 rounded-[16px] border border-slate-200 bg-white p-[18px]"
+              className="flex min-h-[120px] gap-4 rounded-[16px] border border-border bg-background p-[18px]"
             >
               <span
                 className={`flex size-[46px] shrink-0 items-center justify-center rounded-[12px] ${tone.box}`}
@@ -138,10 +138,10 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-nota font-bold text-slate-900">
+                <h3 className="text-nota font-bold text-foreground">
                   {t(TODO_HEAD_KEY[todo.kind] as TranslationKey)}
                 </h3>
-                <p className="mt-1 text-[13px] leading-[1.45] text-slate-600">
+                <p className="mt-1 text-[13px] leading-[1.45] text-muted-foreground">
                   {t(TODO_LABEL_KEY[todo.kind] as TranslationKey, {
                     n: String(todo.count),
                   })}

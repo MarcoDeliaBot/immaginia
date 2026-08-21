@@ -97,9 +97,9 @@ export const BrandKitClient = () => {
         data-testid="brand-skeleton"
         className="mx-auto max-w-[1000px] animate-pulse space-y-4"
       >
-        <div className="h-8 w-64 rounded bg-slate-100" />
-        <div className="h-44 rounded-2xl bg-slate-100" />
-        <div className="h-44 rounded-2xl bg-slate-100" />
+        <div className="h-8 w-64 rounded bg-muted" />
+        <div className="h-44 rounded-2xl bg-muted" />
+        <div className="h-44 rounded-2xl bg-muted" />
       </div>
     );
   }
@@ -144,17 +144,17 @@ export const BrandKitClient = () => {
           <span className="flex size-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
             <Palette className="size-5" />
           </span>
-          <h1 className="text-[26px] font-bold leading-tight text-slate-900">
+          <h1 className="text-[26px] font-bold leading-tight text-foreground">
             {t("brand.title")}
           </h1>
           <span
             data-testid="brand-completeness"
-            className="rounded-full bg-slate-100 px-3 py-1 text-[13px] font-semibold text-slate-600"
+            className="rounded-full bg-muted px-3 py-1 text-[13px] font-semibold text-muted-foreground"
           >
             {t("brand.completeness", { n: String(percentuale) })}
           </span>
         </div>
-        <p className="max-w-2xl text-[15px] leading-7 text-slate-600">
+        <p className="max-w-2xl text-[15px] leading-7 text-muted-foreground">
           {t("brand.subtitle")}
         </p>
       </header>
@@ -184,7 +184,7 @@ export const BrandKitClient = () => {
                 "flex items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-medium transition",
                 k.attivo
                   ? "border-violet-300 bg-violet-50 text-violet-800"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50",
+                  : "border-border text-muted-foreground hover:bg-muted",
               )}
             >
               <span
@@ -207,7 +207,7 @@ export const BrandKitClient = () => {
               setBozza(null);
               void queryClient.invalidateQueries({ queryKey: CHIAVE_BRAND_KIT });
             }}
-            className="flex items-center gap-1.5 rounded-full border border-dashed border-slate-300 px-4 py-2 text-[14px] font-medium text-slate-600 transition hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-full border border-dashed border-border px-4 py-2 text-[14px] font-medium text-muted-foreground transition hover:bg-muted"
           >
             <Plus className="size-4" /> {t("brand.addKit")}
           </button>
@@ -221,17 +221,17 @@ export const BrandKitClient = () => {
           data-testid="brand-empty"
           className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5"
         >
-          <h2 className="text-[17px] font-bold text-slate-900">
+          <h2 className="text-[17px] font-bold text-foreground">
             {t("brand.empty.title")}
           </h2>
-          <p className="mt-1 text-[14px] text-slate-600">{t("brand.empty.body")}</p>
+          <p className="mt-1 text-[14px] text-muted-foreground">{t("brand.empty.body")}</p>
         </div>
       )}
 
       {/* ── COLORI ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-[18px] font-bold text-slate-900">{t("brand.colors")}</h2>
-        <p className="mt-1 text-min text-slate-600">
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-[18px] font-bold text-foreground">{t("brand.colors")}</h2>
+        <p className="mt-1 text-min text-muted-foreground">
           {t("brand.colorsHint", { n: String(MAX_COLORI) })}
         </p>
 
@@ -240,13 +240,13 @@ export const BrandKitClient = () => {
             <div
               key={colore}
               data-brand-color={colore}
-              className="group relative flex items-center gap-2 rounded-xl border border-slate-200 py-1.5 pl-1.5 pr-2"
+              className="group relative flex items-center gap-2 rounded-xl border border-border py-1.5 pl-1.5 pr-2"
             >
               <span
                 className="size-8 rounded-lg border border-black/10"
                 style={{ background: colore }}
               />
-              <code className="text-[13px] tabular-nums text-slate-700">{colore}</code>
+              <code className="text-[13px] tabular-nums text-foreground">{colore}</code>
               <button
                 type="button"
                 aria-label={t("brand.colorRemove", { c: colore })}
@@ -254,7 +254,7 @@ export const BrandKitClient = () => {
                 onClick={() =>
                   aggiorna({ colori: kit.colori.filter((c) => c !== colore) })
                 }
-                className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-md p-1 text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
                 <X className="size-4" />
               </button>
@@ -272,7 +272,7 @@ export const BrandKitClient = () => {
             data-testid="brand-color-picker"
             value={normalizzaColore(nuovoColore) ?? "#7c3aed"}
             onChange={(e) => setNuovoColore(e.target.value)}
-            className="h-10 w-12 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
+            className="h-10 w-12 cursor-pointer rounded-lg border border-border bg-card p-1"
           />
           <input
             type="text"
@@ -286,14 +286,14 @@ export const BrandKitClient = () => {
               }
             }}
             placeholder="#7c3aed"
-            className="h-10 w-40 rounded-lg border border-slate-200 px-3 text-[14px] outline-none focus:border-violet-400"
+            className="h-10 w-40 rounded-lg border border-border px-3 text-[14px] outline-none focus:border-violet-400"
           />
           <button
             type="button"
             data-testid="brand-color-add"
             onClick={aggiungiColore}
             disabled={kit.colori.length >= MAX_COLORI}
-            className="flex h-10 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 text-[14px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+            className="flex h-10 items-center gap-1.5 rounded-lg bg-foreground px-3.5 text-[14px] font-semibold text-background transition hover:bg-foreground disabled:opacity-50"
           >
             <Plus className="size-4" />
             {t("brand.colorAdd")}
@@ -303,11 +303,11 @@ export const BrandKitClient = () => {
 
       {/* ── LOGO + NOME ────────────────────────────────────────────────────── */}
       <section className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="text-[18px] font-bold text-slate-900">{t("brand.logo")}</h2>
-          <p className="mt-1 text-min text-slate-600">{t("brand.logoHint")}</p>
+        <div className="rounded-2xl border border-border bg-card p-5">
+          <h2 className="text-[18px] font-bold text-foreground">{t("brand.logo")}</h2>
+          <p className="mt-1 text-min text-muted-foreground">{t("brand.logoHint")}</p>
           <div className="mt-4 flex items-center gap-4">
-            <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-[#f5f6fa]">
+            <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-[#f5f6fa]">
               {kit.logoUrl ? (
                 <ThumbImg
                   src={kit.logoUrl}
@@ -315,7 +315,7 @@ export const BrandKitClient = () => {
                   className="max-h-[86%] max-w-[86%] object-contain"
                 />
               ) : (
-                <Palette className="size-6 text-slate-300" />
+                <Palette className="size-6 text-muted-foreground" />
               )}
             </div>
             <div className="min-w-0 flex-1 space-y-2">
@@ -333,7 +333,7 @@ export const BrandKitClient = () => {
                   type="button"
                   data-testid="brand-logo-remove"
                   onClick={() => aggiorna({ logoUrl: null })}
-                  className="flex items-center gap-1.5 text-min font-medium text-slate-500 transition hover:text-slate-800"
+                  className="flex items-center gap-1.5 text-min font-medium text-muted-foreground transition hover:text-foreground"
                 >
                   <Trash2 className="size-4" />
                   {t("brand.logoRemove")}
@@ -342,7 +342,7 @@ export const BrandKitClient = () => {
             </div>
           </div>
 
-          <label className="mt-5 block text-min font-semibold text-slate-700">
+          <label className="mt-5 block text-min font-semibold text-foreground">
             {t("brand.name")}
             <input
               type="text"
@@ -350,14 +350,14 @@ export const BrandKitClient = () => {
               value={kit.nome}
               onChange={(e) => aggiorna({ nome: e.target.value })}
               placeholder={t("brand.namePlaceholder")}
-              className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 text-[14px] font-normal outline-none focus:border-violet-400"
+              className="mt-1.5 h-10 w-full rounded-lg border border-border px-3 text-[14px] font-normal outline-none focus:border-violet-400"
             />
           </label>
         </div>
 
         {/* ── CARATTERI ───────────────────────────────────────────────────── */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="text-[18px] font-bold text-slate-900">{t("brand.fonts")}</h2>
+        <div className="rounded-2xl border border-border bg-card p-5">
+          <h2 className="text-[18px] font-bold text-foreground">{t("brand.fonts")}</h2>
           <div className="mt-4 space-y-4">
             {(
               [
@@ -365,13 +365,13 @@ export const BrandKitClient = () => {
                 ["fontTesto", "brand.fontBody", "brand-font-body"],
               ] as const
             ).map(([campo, etichetta, testId]) => (
-              <label key={campo} className="block text-min font-semibold text-slate-700">
+              <label key={campo} className="block text-min font-semibold text-foreground">
                 {t(etichetta)}
                 <select
                   data-testid={testId}
                   value={kit[campo] ?? ""}
                   onChange={(e) => aggiorna({ [campo]: e.target.value || null })}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-[14px] font-normal outline-none focus:border-violet-400"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-border bg-card px-2.5 text-[14px] font-normal outline-none focus:border-violet-400"
                   style={kit[campo] ? { fontFamily: kit[campo] as string } : undefined}
                 >
                   <option value="">{t("brand.fontNone")}</option>
@@ -388,9 +388,9 @@ export const BrandKitClient = () => {
       </section>
 
       {/* ── CONTATTI ───────────────────────────────────────────────────────── */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-[18px] font-bold text-slate-900">{t("brand.contacts")}</h2>
-        <p className="mt-1 text-min text-slate-600">{t("brand.contactsHint")}</p>
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-[18px] font-bold text-foreground">{t("brand.contacts")}</h2>
+        <p className="mt-1 text-min text-muted-foreground">{t("brand.contactsHint")}</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {(
             [
@@ -399,14 +399,14 @@ export const BrandKitClient = () => {
               ["sito", "brand.site", "brand-site", "text"],
             ] as const
           ).map(([campo, etichetta, testId, tipo]) => (
-            <label key={campo} className="block text-min font-semibold text-slate-700">
+            <label key={campo} className="block text-min font-semibold text-foreground">
               {t(etichetta)}
               <input
                 type={tipo}
                 data-testid={testId}
                 value={(kit[campo] as string | null) ?? ""}
                 onChange={(e) => aggiorna({ [campo]: e.target.value || null })}
-                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 text-[14px] font-normal outline-none focus:border-violet-400"
+                className="mt-1.5 h-10 w-full rounded-lg border border-border px-3 text-[14px] font-normal outline-none focus:border-violet-400"
               />
             </label>
           ))}
@@ -421,7 +421,7 @@ export const BrandKitClient = () => {
           data-testid="brand-save"
           onClick={salvaKit}
           disabled={salva.isPending || !modificato}
-          className="flex h-11 items-center gap-2 rounded-xl bg-violet-600 px-5 text-[15px] font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
+          className="flex h-11 items-center gap-2 rounded-xl bg-violet-600 px-5 text-[15px] font-semibold text-primary-foreground transition hover:bg-violet-700 disabled:opacity-50"
         >
           {salva.isPending && <Loader2 className="size-4 animate-spin" />}
           {t("brand.save")}

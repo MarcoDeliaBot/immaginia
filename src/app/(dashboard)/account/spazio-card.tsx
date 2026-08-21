@@ -57,9 +57,9 @@ export const SpazioCard = () => {
   if (!dati) return null;
 
   return (
-    <section className="rounded-2xl border bg-white p-5" data-testid="spazio-card">
-      <h2 className="text-[19px] font-bold text-slate-900">Spazio</h2>
-      <p className="mt-1 text-[15px] text-slate-600" data-testid="spazio-testo">
+    <section className="rounded-2xl border bg-card p-5" data-testid="spazio-card">
+      <h2 className="text-[19px] font-bold text-foreground">Spazio</h2>
+      <p className="mt-1 text-[15px] text-muted-foreground" data-testid="spazio-testo">
         Stai usando <strong>{pesoLeggibile(dati.usato)}</strong> di{" "}
         {pesoLeggibile(dati.totale)}.
       </p>
@@ -69,14 +69,14 @@ export const SpazioCard = () => {
           «hai finito lo spazio» si contraddicevano, e non c'era modo di
           capire perche'. */}
       {typeof dati.impegnati === "number" && dati.impegnati > 0 && (
-        <p className="mt-1 text-[14px] leading-6 text-slate-600" data-testid="spazio-impegnati">
+        <p className="mt-1 text-[14px] leading-6 text-muted-foreground" data-testid="spazio-impegnati">
           Di questi, <strong>{pesoLeggibile(dati.impegnati)}</strong> sono
           caricamenti ancora in corso: si liberano da soli, e non si possono
           cancellare.
         </p>
       )}
 
-      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200">
+      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-border">
         <div
           data-testid="spazio-barra"
           data-perc={String(dati.perc)}
@@ -111,10 +111,10 @@ export const SpazioCard = () => {
             className="mt-1 size-4 accent-violet-600 disabled:opacity-50"
           />
           <span>
-            <span className="block text-[15px] font-semibold text-slate-900">
+            <span className="block text-[15px] font-semibold text-foreground">
               Alleggerisci le immagini che carico
             </span>
-            <span className="block text-[14px] leading-6 text-slate-600">
+            <span className="block text-[14px] leading-6 text-muted-foreground">
               Una foto da telefono passa da circa 12 MB a 800 kB, e in un
               volantino non si vede la differenza.{" "}
               {dati.pro ? (

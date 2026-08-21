@@ -78,15 +78,15 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
           Senza, scegliere un formato chiuderebbe il menu E creerebbe — e a
           volte solo la prima delle due cose, a seconda di dove si preme. */}
       <div
-        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[82vh] sm:rounded-3xl"
+        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-card shadow-2xl sm:max-h-[82vh] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <h2 className="text-[19px] font-bold text-slate-900">
+            <h2 className="text-[19px] font-bold text-foreground">
               {t("social.picker.title")}
             </h2>
-            <p className="mt-0.5 text-min text-slate-600">
+            <p className="mt-0.5 text-min text-muted-foreground">
               {t("social.picker.subtitle")}
             </p>
           </div>
@@ -95,7 +95,7 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
             onClick={onClose}
             data-testid="social-picker-close"
             aria-label={t("common.close")}
-            className="grid size-10 shrink-0 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100"
+            className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted"
           >
             <X className="size-5" />
           </button>
@@ -109,7 +109,7 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
             <section key={rete.id} className="mb-5 last:mb-1">
               <h3
                 data-testid={`social-rete-${rete.id}`}
-                className="mb-2 flex items-center gap-2 text-[15px] font-bold text-slate-900"
+                className="mb-2 flex items-center gap-2 text-[15px] font-bold text-foreground"
               >
                 <span className={`inline-block size-3 rounded-full ${rete.tinta}`} />
                 {rete.nome}
@@ -154,16 +154,16 @@ const FormatoBottone = ({
     data-forma={formaDi(f)}
     disabled={creating}
     onClick={() => onCreate(f.w, f.h)}
-    className="group flex min-h-[112px] flex-col items-center justify-end gap-2 rounded-2xl border border-slate-200 p-3 transition hover:border-violet-400 hover:bg-violet-50/50 disabled:opacity-60"
+    className="group flex min-h-[112px] flex-col items-center justify-end gap-2 rounded-2xl border border-border p-3 transition hover:border-violet-400 hover:bg-violet-50/50 disabled:opacity-60"
   >
     <span className="flex h-14 items-center justify-center">
       {creating ? (
-        <Loader2 className="size-5 animate-spin text-slate-400" />
+        <Loader2 className="size-5 animate-spin text-muted-foreground" />
       ) : (
         // La proporzione VERA, non un'icona generica: è il contenuto che fa da
         // interfaccia, regola d'oro del progetto.
         <span
-          className="rounded-[5px] border-2 border-slate-300 bg-slate-50 transition group-hover:border-violet-400"
+          className="rounded-[5px] border-2 border-border bg-muted transition group-hover:border-violet-400"
           style={{
             aspectRatio: `${f.w} / ${f.h}`,
             ...(f.w >= f.h ? { width: 52 } : { height: 52 }),
@@ -171,10 +171,10 @@ const FormatoBottone = ({
         />
       )}
     </span>
-    <span className="w-full break-words text-center text-[13px] font-semibold leading-tight text-slate-800">
+    <span className="w-full break-words text-center text-[13px] font-semibold leading-tight text-foreground">
       {etichetta}
     </span>
-    <span className="text-[11.5px] tabular-nums text-slate-500">
+    <span className="text-[11.5px] tabular-nums text-muted-foreground">
       {f.w} × {f.h}
     </span>
   </button>

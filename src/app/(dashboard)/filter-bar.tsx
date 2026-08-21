@@ -140,7 +140,7 @@ export const FilterBar = ({
               "inline-flex h-11 items-center gap-2 rounded-md border px-3 text-[13px] font-medium transition sm:h-9",
               quanti
                 ? "border-primary/40 bg-primary/10 text-primary"
-                : "bg-white text-muted-foreground hover:text-foreground",
+                : "bg-card text-muted-foreground hover:text-foreground",
             )}
           >
             <SlidersHorizontal className="size-4" />
@@ -148,7 +148,7 @@ export const FilterBar = ({
             {quanti > 0 && (
               <span
                 data-testid="filter-count"
-                className="rounded-full bg-primary px-1.5 text-[11px] font-semibold text-white"
+                className="rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground"
               >
                 {quanti}
               </span>
@@ -158,11 +158,11 @@ export const FilterBar = ({
           {apertoFiltri && (
             <div
               data-testid="filter-panel"
-              className="absolute left-0 z-30 mt-1 w-64 rounded-xl border bg-white p-3 shadow-lg"
+              className="absolute left-0 z-30 mt-1 w-64 rounded-xl border bg-card p-3 shadow-lg"
             >
               {onTabChange && (
                 <div className="mb-3 border-b pb-3">
-                  <p className="text-[13px] font-medium text-slate-600">
+                  <p className="text-[13px] font-medium text-muted-foreground">
                     {t("dash.filter.state")}
                   </p>
                   <div className="mt-1.5 flex gap-1">
@@ -176,7 +176,7 @@ export const FilterBar = ({
                           "rounded-full border px-2.5 py-1 text-min font-medium transition",
                           tab === stato
                             ? "border-violet-300 bg-violet-50 text-violet-700"
-                            : "border-slate-200 text-slate-600 hover:bg-slate-50",
+                            : "border-border text-muted-foreground hover:bg-muted",
                         )}
                       >
                         {t(
@@ -191,7 +191,7 @@ export const FilterBar = ({
                   </div>
                 </div>
               )}
-              <p className="text-[13px] font-medium text-slate-600">
+              <p className="text-[13px] font-medium text-muted-foreground">
                 {t("dash.filter.kind")}
               </p>
               <div className="mt-1.5 flex flex-wrap gap-1">
@@ -242,7 +242,7 @@ export const FilterBar = ({
 
               {folders.length > 0 && (
                 <>
-                  <p className="mt-3 text-[13px] font-medium text-slate-600">
+                  <p className="mt-3 text-[13px] font-medium text-muted-foreground">
                     {t("dash.filter.folder")}
                   </p>
                   <div className="mt-1.5 max-h-40 space-y-0.5 overflow-y-auto">
@@ -258,7 +258,7 @@ export const FilterBar = ({
                           })
                         }
                         className={cn(
-                          "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-min transition hover:bg-slate-50",
+                          "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-min transition hover:bg-muted",
                           filters.folder === f.id && "text-primary",
                         )}
                       >
@@ -270,7 +270,7 @@ export const FilterBar = ({
                 </>
               )}
 
-              <p className="mt-3 text-min leading-4 text-slate-500">
+              <p className="mt-3 text-min leading-4 text-muted-foreground">
                 {quanti === 0 ? t("dash.filter.none") : ""}
               </p>
             </div>
@@ -287,7 +287,7 @@ export const FilterBar = ({
               setApertoOrdine((v) => !v);
               setApertoFiltri(false);
             }}
-            className="inline-flex h-11 items-center gap-2 rounded-md border bg-white px-3 text-[13px] font-medium text-muted-foreground transition hover:text-foreground sm:h-9"
+            className="inline-flex h-11 items-center gap-2 rounded-md border bg-card px-3 text-[13px] font-medium text-muted-foreground transition hover:text-foreground sm:h-9"
           >
             <ArrowUpDown className="size-4" />
             {t("dash.sortedBy", { what: t(SORT_LABEL_KEY[sort] as TranslationKey) })}
@@ -296,7 +296,7 @@ export const FilterBar = ({
           {apertoOrdine && (
             <div
               data-testid="sort-panel"
-              className="absolute left-0 z-30 mt-1 w-52 rounded-xl border bg-white p-1 shadow-lg"
+              className="absolute left-0 z-30 mt-1 w-52 rounded-xl border bg-card p-1 shadow-lg"
             >
               {(["recent", "oldest", "name"] as SortMode[]).map((modo) => (
                 <button
@@ -308,7 +308,7 @@ export const FilterBar = ({
                     setApertoOrdine(false);
                   }}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-min transition hover:bg-slate-50",
+                    "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-min transition hover:bg-muted",
                     sort === modo && "text-primary",
                   )}
                 >

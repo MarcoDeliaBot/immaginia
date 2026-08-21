@@ -353,7 +353,7 @@ export const CardPanel = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 sm:p-8"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--sovrapposizione)] p-4 sm:p-8"
       data-testid="scheda-pannello"
       onPointerDown={(e) => {
         // Solo il velo chiude: un clic dentro il pannello che lo chiudesse
@@ -361,10 +361,10 @@ export const CardPanel = ({
         if (e.target === e.currentTarget) onChiudi();
       }}
     >
-      <div className="w-full max-w-3xl rounded-2xl bg-white shadow-2xl">
+      <div className="w-full max-w-3xl rounded-2xl bg-card shadow-2xl">
         {/* ── la copertina colorata, se c'è ── */}
         {copertina ? (
-          <div className="relative h-40 overflow-hidden rounded-t-2xl bg-slate-100">
+          <div className="relative h-40 overflow-hidden rounded-t-2xl bg-muted">
             <Image unoptimized fill src={copertina} alt="" className="object-cover" />
           </div>
         ) : (
@@ -392,8 +392,8 @@ export const CardPanel = ({
             className={cn(
               "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2 transition",
               completata
-                ? "border-emerald-600 bg-emerald-600 text-white"
-                : "border-slate-300 text-transparent hover:border-emerald-500",
+                ? "border-emerald-600 bg-emerald-600 text-primary-foreground"
+                : "border-border text-transparent hover:border-emerald-500",
             )}
           >
             <Check className="size-4" />
@@ -405,8 +405,8 @@ export const CardPanel = ({
             onChange={(e) => setTitolo(e.target.value)}
             onBlur={() => titolo.trim() && titolo !== carta.titolo && salva({ titolo })}
             className={cn(
-              "min-w-0 flex-1 rounded-lg border border-transparent px-2 py-1 text-[21px] font-bold text-slate-900 outline-none",
-              puoScrivere && "hover:border-slate-200 focus:border-primary",
+              "min-w-0 flex-1 rounded-lg border border-transparent px-2 py-1 text-[21px] font-bold text-foreground outline-none",
+              puoScrivere && "hover:border-border focus:border-primary",
               completata && "line-through decoration-2",
             )}
           />
@@ -415,7 +415,7 @@ export const CardPanel = ({
             data-testid="scheda-chiudi"
             onClick={onChiudi}
             aria-label="Chiudi"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted"
           >
             <X className="size-5" />
           </button>
@@ -452,7 +452,7 @@ export const CardPanel = ({
             )}
 
             <div>
-              <h3 className="mb-1.5 text-[15px] font-bold text-slate-900">Descrizione</h3>
+              <h3 className="mb-1.5 text-[15px] font-bold text-foreground">Descrizione</h3>
               <textarea
                 data-testid="scheda-descrizione"
                 rows={4}
@@ -462,21 +462,21 @@ export const CardPanel = ({
                 placeholder="Cosa c'è da fare, e cosa serve per farlo…"
                 onChange={(e) => setDescrizione(e.target.value)}
                 onBlur={() => descrizione !== carta.descrizione && salva({ descrizione })}
-                className="w-full rounded-xl border p-3 text-nota leading-6 text-slate-800 outline-none focus:border-primary"
+                className="w-full rounded-xl border p-3 text-nota leading-6 text-foreground outline-none focus:border-primary"
               />
             </div>
 
             <div>
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                <h3 className="text-[15px] font-bold text-slate-900">Da spuntare</h3>
+                <h3 className="text-[15px] font-bold text-foreground">Da spuntare</h3>
                 {barra.totale > 0 && (
-                  <span data-testid="scheda-avanzamento" className="text-[13px] text-slate-500">
+                  <span data-testid="scheda-avanzamento" className="text-[13px] text-muted-foreground">
                     {barra.fatte}/{barra.totale} · {barra.perc}%
                   </span>
                 )}
               </div>
               {barra.totale > 0 && (
-                <div className="mb-2 h-2 overflow-hidden rounded-full bg-slate-200">
+                <div className="mb-2 h-2 overflow-hidden rounded-full bg-border">
                   <div
                     className="h-full rounded-full bg-emerald-500 transition-all"
                     style={{ width: `${barra.perc}%` }}
@@ -536,7 +536,7 @@ export const CardPanel = ({
                       <span
                         className={cn(
                           "min-w-0 flex-1 text-nota",
-                          v.fatta ? "text-slate-400 line-through" : "text-slate-800",
+                          v.fatta ? "text-muted-foreground line-through" : "text-foreground",
                         )}
                       >
                         {v.testo}
@@ -548,7 +548,7 @@ export const CardPanel = ({
                         aria-label="Correggi"
                         data-testid={`scheda-voce-correggi-${v.id}`}
                         onClick={() => setInModifica(v.id)}
-                        className="rounded p-1 text-slate-400 opacity-100 transition hover:bg-primary/10 hover:text-primary group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
+                        className="rounded p-1 text-muted-foreground opacity-100 transition hover:bg-primary/10 hover:text-primary group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
                       >
                         <Pencil className="size-3.5" />
                       </button>
@@ -559,7 +559,7 @@ export const CardPanel = ({
                         aria-label="Togli"
                         data-testid={`scheda-voce-togli-${v.id}`}
                         onClick={() => void togliVoce(v)}
-                        className="rounded p-1 text-slate-400 opacity-100 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
+                        className="rounded p-1 text-muted-foreground opacity-100 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
                       >
                         <Trash2 className="size-3.5" />
                       </button>
@@ -582,7 +582,7 @@ export const CardPanel = ({
 
             {/* ── ALLEGATI (v32, 31/7) ── */}
             <div>
-              <h3 className="mb-1.5 flex items-center gap-1.5 text-[15px] font-bold text-slate-900">
+              <h3 className="mb-1.5 flex items-center gap-1.5 text-[15px] font-bold text-foreground">
                 <Paperclip className="size-4" /> Allegati
               </h3>
               <ul className="space-y-1.5" data-testid="scheda-allegati">
@@ -593,11 +593,11 @@ export const CardPanel = ({
                     className="group flex items-center gap-2 rounded-lg border p-1.5"
                   >
                     {eImmagine(a.nome) ? (
-                      <span className="relative size-10 shrink-0 overflow-hidden rounded bg-slate-100">
+                      <span className="relative size-10 shrink-0 overflow-hidden rounded bg-muted">
                         <Image unoptimized fill src={a.url} alt="" className="object-cover" />
                       </span>
                     ) : (
-                      <span className="grid size-10 shrink-0 place-items-center rounded bg-slate-100 text-slate-500">
+                      <span className="grid size-10 shrink-0 place-items-center rounded bg-muted text-muted-foreground">
                         <Paperclip className="size-4" />
                       </span>
                     )}
@@ -606,11 +606,11 @@ export const CardPanel = ({
                         href={a.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block truncate text-nota font-medium text-slate-800 hover:underline"
+                        className="block truncate text-nota font-medium text-foreground hover:underline"
                       >
                         {a.nome}
                       </a>
-                      <span className="block text-min text-slate-500">{peso(a.peso)}</span>
+                      <span className="block text-min text-muted-foreground">{peso(a.peso)}</span>
                     </span>
                     {/* La copertina si SCEGLIE fra gli allegati, come su Trello:
                         e' una cosa diversa da «quali file ci sono». */}
@@ -624,7 +624,7 @@ export const CardPanel = ({
                         className={`rounded-lg p-1.5 transition ${
                           copertina === a.url
                             ? "bg-violet-100 text-violet-700"
-                            : "text-slate-400 hover:bg-slate-100"
+                            : "text-muted-foreground hover:bg-muted"
                         }`}
                       >
                         <ImageIcon className="size-4" />
@@ -636,7 +636,7 @@ export const CardPanel = ({
                         aria-label="Togli l'allegato"
                         data-testid={`scheda-allegato-togli-${a.id}`}
                         onClick={() => void togliAllegato(a)}
-                        className="rounded-lg p-1.5 text-slate-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                        className="rounded-lg p-1.5 text-muted-foreground opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
                       >
                         <Trash2 className="size-4" />
                       </button>
@@ -650,8 +650,8 @@ export const CardPanel = ({
                     endpoint="imageUploader"
                     appearance={{
                       button:
-                        "h-9 w-full rounded-lg border bg-white text-[14px] font-semibold text-slate-700 hover:border-primary/50",
-                      allowedContent: "text-min text-slate-500",
+                        "h-9 w-full rounded-lg border bg-card text-[14px] font-semibold text-foreground hover:border-primary/50",
+                      allowedContent: "text-min text-muted-foreground",
                     }}
                     content={{ button: "Allega un file" }}
                     onClientUploadComplete={async (res) => {
@@ -680,7 +680,7 @@ export const CardPanel = ({
             </div>
 
             <div>
-              <h3 className="mb-1.5 flex items-center gap-1.5 text-[15px] font-bold text-slate-900">
+              <h3 className="mb-1.5 flex items-center gap-1.5 text-[15px] font-bold text-foreground">
                 <MessageSquare className="size-4" /> Commenti
               </h3>
               <textarea
@@ -697,7 +697,7 @@ export const CardPanel = ({
                   type="button"
                   data-testid="scheda-commento-invia"
                   onClick={() => void commenta()}
-                  className="mt-2 rounded-lg bg-primary px-3 py-1.5 text-[14px] font-semibold text-white"
+                  className="mt-2 rounded-lg bg-primary px-3 py-1.5 text-[14px] font-semibold text-primary-foreground"
                 >
                   Commenta
                 </button>
@@ -705,14 +705,14 @@ export const CardPanel = ({
               <ul className="mt-3 space-y-3" data-testid="scheda-commenti">
                 {commenti.map((m) => (
                   <li key={m.id} className="flex gap-2.5" data-testid={`scheda-commento-${m.id}`}>
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-violet-600 text-[13px] font-bold text-white">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-violet-600 text-[13px] font-bold text-primary-foreground">
                       {(m.autore || "?").slice(0, 1).toUpperCase()}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[14px] font-semibold text-slate-900">
+                      <span className="block text-[14px] font-semibold text-foreground">
                         {m.autore || "Qualcuno"}
                       </span>
-                      <span className="block whitespace-pre-wrap text-nota text-slate-700">
+                      <span className="block whitespace-pre-wrap text-nota text-foreground">
                         {m.testo}
                       </span>
                     </span>
@@ -730,7 +730,7 @@ export const CardPanel = ({
                 data-testid="scheda-etichette"
                 disabled={!puoScrivere}
                 onClick={() => setApreEtichette((v) => !v)}
-                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-slate-700 hover:bg-slate-50"
+                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-foreground hover:bg-muted"
               >
                 <Tag className="size-4" /> Etichette
               </button>
@@ -749,14 +749,14 @@ export const CardPanel = ({
                           setEtichette(next);
                           void salva({ etichette: next });
                         }}
-                        className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[14px] font-semibold hover:bg-slate-50"
+                        className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[14px] font-semibold hover:bg-muted"
                       >
                         <span
                           className="size-4 rounded"
                           style={{ background: e.bg }}
                           aria-hidden="true"
                         />
-                        <span className="flex-1 text-slate-700">{e.nome}</span>
+                        <span className="flex-1 text-foreground">{e.nome}</span>
                         {attiva && <Check className="size-4 text-emerald-600" />}
                       </button>
                     );
@@ -775,7 +775,7 @@ export const CardPanel = ({
                 data-testid="scheda-progetto"
                 disabled={!puoScrivere}
                 onClick={() => setApreProgetti((v) => !v)}
-                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-foreground hover:bg-muted disabled:opacity-50"
               >
                 <Layers className="size-4" />
                 {carta.projectId ? "Cambia progetto" : "Collega un progetto"}
@@ -795,7 +795,7 @@ export const CardPanel = ({
                   type="button"
                   data-testid="scheda-scollega"
                   onClick={() => void salva({ projectId: null })}
-                  className="mt-1.5 text-[13px] font-semibold text-slate-500 hover:text-rose-600"
+                  className="mt-1.5 text-[13px] font-semibold text-muted-foreground hover:text-rose-600"
                 >
                   Scollega il progetto
                 </button>
@@ -809,7 +809,7 @@ export const CardPanel = ({
                 data-testid="scheda-membri"
                 disabled={!puoScrivere || membri.length === 0}
                 onClick={() => setApreMembri((v) => !v)}
-                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-foreground hover:bg-muted disabled:opacity-50"
               >
                 <UserPlus className="size-4" /> Chi se ne occupa
               </button>
@@ -834,12 +834,12 @@ export const CardPanel = ({
                           setAssegnati(next);
                           void salva({ assegnati: next });
                         }}
-                        className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[14px] hover:bg-slate-50"
+                        className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[14px] hover:bg-muted"
                       >
-                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-violet-600 text-[11px] font-bold text-white">
+                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-violet-600 text-[11px] font-bold text-primary-foreground">
                           {iniziali(m.nome ?? "", m.email ?? "")}
                         </span>
-                        <span className="min-w-0 flex-1 truncate font-medium text-slate-700">
+                        <span className="min-w-0 flex-1 truncate font-medium text-foreground">
                           {m.nome || m.email || "Senza nome"}
                         </span>
                         {attivo && <Check className="size-4 text-emerald-600" />}
@@ -859,7 +859,7 @@ export const CardPanel = ({
                           key={idp}
                           data-testid={`scheda-assegnato-${idp}`}
                           title={m.nome || m.email || "Senza nome"}
-                          className="grid size-7 place-items-center rounded-full bg-violet-600 text-[11.5px] font-bold text-white"
+                          className="grid size-7 place-items-center rounded-full bg-violet-600 text-[11.5px] font-bold text-primary-foreground"
                         >
                           {iniziali(m.nome ?? "", m.email ?? "")}
                         </span>
@@ -872,7 +872,7 @@ export const CardPanel = ({
                       data-testid="scheda-avvisa"
                       disabled={mandando || !puoAvvisare(assegnati, avvisatoIl ? new Date(avvisatoIl) : null, adesso ?? 0)}
                       onClick={() => void avvisa()}
-                      className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[14px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+                      className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[14px] font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-50"
                     >
                       <Send className="size-4" />
                       {mandando ? "Mando…" : "Avvisa per email"}
@@ -881,14 +881,14 @@ export const CardPanel = ({
                 </>
               )}
               {esitoAvviso && (
-                <p data-testid="scheda-avviso-esito" className="mt-1.5 text-[13px] text-slate-600">
+                <p data-testid="scheda-avviso-esito" className="mt-1.5 text-[13px] text-muted-foreground">
                   {esitoAvviso}
                 </p>
               )}
             </div>
 
             <label className="block">
-              <span className="mb-1 flex items-center gap-2 text-[14px] font-semibold text-slate-700">
+              <span className="mb-1 flex items-center gap-2 text-[14px] font-semibold text-foreground">
                 <CalendarDays className="size-4" /> Scadenza
               </span>
               <input
@@ -905,7 +905,7 @@ export const CardPanel = ({
             </label>
 
             <div>
-              <span className="mb-1 block text-[14px] font-semibold text-slate-700">
+              <span className="mb-1 block text-[14px] font-semibold text-foreground">
                 Colore della scheda
               </span>
               <div className="flex flex-wrap gap-1.5" data-testid="scheda-colori">

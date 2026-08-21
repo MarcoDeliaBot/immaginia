@@ -95,11 +95,11 @@ export const AttivitaClient = () => {
   return (
     <div className="flex flex-col gap-6" data-testid="attivita-page">
       <header className="flex flex-col gap-1">
-        <h1 className="flex items-center gap-2 text-2xl font-semibold text-slate-900">
+        <h1 className="flex items-center gap-2 text-2xl font-semibold text-foreground">
           <History className="size-6 text-primary" aria-hidden />
           {t("attivita.title")}
         </h1>
-        <p className="max-w-3xl text-[15px] leading-6 text-slate-600">
+        <p className="max-w-3xl text-[15px] leading-6 text-muted-foreground">
           {t("attivita.subtitle")}
         </p>
       </header>
@@ -107,13 +107,13 @@ export const AttivitaClient = () => {
       {rows.length > 0 && (
         <section
           data-testid="attivita-riepilogo"
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-border bg-muted px-4 py-3"
         >
-          <span className="text-nota font-medium text-slate-800">
+          <span className="text-nota font-medium text-foreground">
             {t("attivita.total", { n: rows.length })}
           </span>
           {busiest && (
-            <span className="text-[14px] text-slate-600">
+            <span className="text-[14px] text-muted-foreground">
               {t("attivita.busiest", { day: dayLabel(busiest) })}
             </span>
           )}
@@ -121,7 +121,7 @@ export const AttivitaClient = () => {
             <span
               key={entry.action}
               data-testid={`attivita-conta-${entry.action}`}
-              className="rounded-full bg-white px-2.5 py-0.5 text-min text-slate-700 ring-1 ring-slate-200"
+              className="rounded-full bg-card px-2.5 py-0.5 text-min text-foreground ring-1 ring-slate-200"
             >
               {actionLabel(t, entry.action)} · {entry.count}
             </span>
@@ -130,31 +130,31 @@ export const AttivitaClient = () => {
       )}
 
       {isLoading ? (
-        <p className="text-[15px] text-slate-600">Caricamento…</p>
+        <p className="text-[15px] text-muted-foreground">Caricamento…</p>
       ) : groups.length === 0 ? (
-        <p data-testid="attivita-empty" className="text-[15px] leading-6 text-slate-600">
+        <p data-testid="attivita-empty" className="text-[15px] leading-6 text-muted-foreground">
           {t("attivita.empty")}
         </p>
       ) : (
         <div className="flex flex-col gap-6">
           {groups.map((group) => (
             <section key={group.day} data-testid={`attivita-giorno-${group.day}`}>
-              <h2 className="text-[15px] font-semibold capitalize text-slate-800">
+              <h2 className="text-[15px] font-semibold capitalize text-foreground">
                 {dayLabel(group)}
               </h2>
               <ul className="mt-2 flex flex-col gap-1.5">
                 {group.rows.map((row) => (
                   <li
                     key={row.id}
-                    className="flex items-baseline gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2"
+                    className="flex items-baseline gap-3 rounded-lg border border-border bg-card px-3 py-2"
                   >
-                    <span className="shrink-0 tabular-nums text-min text-slate-500">
+                    <span className="shrink-0 tabular-nums text-min text-muted-foreground">
                       {time(row.createdAt)}
                     </span>
-                    <span className="text-nota leading-6 text-slate-700">
+                    <span className="text-nota leading-6 text-foreground">
                       {actionLabel(t, row.action)}
                       {row.meta ? (
-                        <span className="font-medium text-slate-900"> · {row.meta}</span>
+                        <span className="font-medium text-foreground"> · {row.meta}</span>
                       ) : null}
                     </span>
                   </li>
@@ -167,7 +167,7 @@ export const AttivitaClient = () => {
 
       {/* Una cronologia delle proprie azioni va spiegata: chi la legge, a che
           serve. Dirlo dove sta il dato, non solo nell'informativa. */}
-      <p className="flex items-start gap-2 text-min leading-6 text-slate-500">
+      <p className="flex items-start gap-2 text-min leading-6 text-muted-foreground">
         <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
         {t("attivita.privacy")}
       </p>

@@ -75,7 +75,7 @@ const PASTIGLIE: Record<EsitoOggetto, string> = {
   rimosso: "bg-red-50 text-red-800 border-red-200",
   spostato: "bg-amber-50 text-amber-900 border-amber-200",
   modificato: "bg-violet-50 text-violet-800 border-violet-200",
-  uguale: "bg-slate-50 text-slate-700 border-slate-200",
+  uguale: "bg-muted text-foreground border-border",
 };
 
 const CHIAVI_ESITO = {
@@ -183,7 +183,7 @@ const Lato = ({
     (render ? { left: 0, top: 0, width: render.larghezza, height: render.altezza } : null);
   return (
     <figure className="min-w-0 space-y-2">
-      <figcaption className="text-sm font-semibold text-slate-700">{titolo}</figcaption>
+      <figcaption className="text-sm font-semibold text-foreground">{titolo}</figcaption>
       {/* Il disegno e' lo SFONDO di un riquadro con le proporzioni del foglio,
           non un `<img>`: cosi' i segni ci stanno sopra nello stesso sistema di
           coordinate, il riquadro tiene l'altezza anche mentre il disegno non
@@ -472,7 +472,7 @@ export const ConfrontoVersioniDialog = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/60 p-0 sm:p-6"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--sovrapposizione)] p-0 sm:p-6"
       onMouseDown={(evento) => {
         if (evento.target === evento.currentTarget) onClose();
       }}
@@ -485,7 +485,7 @@ export const ConfrontoVersioniDialog = ({
         aria-labelledby="confronto-titolo"
         tabIndex={-1}
         onKeyDown={suTasto}
-        className="min-h-full w-full max-w-6xl bg-white p-4 outline-none sm:min-h-0 sm:rounded-2xl sm:p-6"
+        className="min-h-full w-full max-w-6xl bg-card p-4 outline-none sm:min-h-0 sm:rounded-2xl sm:p-6"
       >
         {/* Niente `flex-wrap`: a 375 px il titolo prendeva tutta la riga e la
             chiusura scavalcava sotto la descrizione, 107 px piu' in basso e dal
@@ -504,7 +504,7 @@ export const ConfrontoVersioniDialog = ({
             data-testid="confronto-chiudi"
             onClick={onClose}
             aria-label={t("collab.compareClose")}
-            className="grid size-11 shrink-0 place-items-center rounded-xl border hover:bg-slate-50"
+            className="grid size-11 shrink-0 place-items-center rounded-xl border hover:bg-muted"
           >
             <X className="size-5" />
           </button>
@@ -517,7 +517,7 @@ export const ConfrontoVersioniDialog = ({
               data-testid="confronto-scelta-prima"
               value={idPrima}
               onChange={(evento) => scegli(evento.target.value, idDopo)}
-              className="h-11 rounded-xl border bg-white px-3 text-base font-normal"
+              className="h-11 rounded-xl border bg-card px-3 text-base font-normal"
             >
               {versioni.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -532,7 +532,7 @@ export const ConfrontoVersioniDialog = ({
               data-testid="confronto-scelta-dopo"
               value={idDopo}
               onChange={(evento) => scegli(idPrima, evento.target.value)}
-              className="h-11 rounded-xl border bg-white px-3 text-base font-normal"
+              className="h-11 rounded-xl border bg-card px-3 text-base font-normal"
             >
               {versioni.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -546,7 +546,7 @@ export const ConfrontoVersioniDialog = ({
             data-testid="confronto-avvia"
             onClick={() => void avvia()}
             disabled={!abbastanza || carico}
-            className="inline-flex h-11 items-center justify-center gap-2 self-end rounded-xl bg-primary px-4 font-semibold text-white disabled:opacity-50"
+            className="inline-flex h-11 items-center justify-center gap-2 self-end rounded-xl bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-50"
           >
             {carico ? <Loader2 className="size-4 animate-spin" /> : null}
             {t("collab.compareStart")}
@@ -582,7 +582,7 @@ export const ConfrontoVersioniDialog = ({
                 role="status"
                 aria-live="polite"
                 data-testid="confronto-identiche"
-                className="rounded-xl border bg-slate-50 p-4 text-base"
+                className="rounded-xl border bg-muted p-4 text-base"
               >
                 {t("collab.compareSame")}
               </p>
@@ -640,7 +640,7 @@ export const ConfrontoVersioniDialog = ({
                       onClick={() => setPagina(i)}
                       className={cn(
                         "h-11 shrink-0 rounded-xl border px-3 text-sm font-medium",
-                        i === pagina ? "border-primary bg-primary/10 text-primary" : "bg-white",
+                        i === pagina ? "border-primary bg-primary/10 text-primary" : "bg-card",
                       )}
                     >
                       {nomePagina(p)}
@@ -680,7 +680,7 @@ export const ConfrontoVersioniDialog = ({
                   {/* Il nome nuovo accanto al vecchio dice piu' di qualunque
                       etichetta, e non costa una chiave in trentasei lingue. */}
                   {attiva.nomeCambiato ? (
-                    <span data-testid="confronto-pagina-rinominata" className="text-sm text-slate-700">
+                    <span data-testid="confronto-pagina-rinominata" className="text-sm text-foreground">
                       {(attiva.nomePrima || "—").trim()} → {(attiva.nomeDopo || "—").trim()}
                     </span>
                   ) : null}
@@ -690,7 +690,7 @@ export const ConfrontoVersioniDialog = ({
                 </div>
 
                 {!attiva.perOggetti && attiva.motivo ? (
-                  <p data-testid="confronto-motivo" className="text-sm text-slate-700">
+                  <p data-testid="confronto-motivo" className="text-sm text-foreground">
                     {t(CHIAVI_MOTIVO[attiva.motivo])}
                   </p>
                 ) : null}

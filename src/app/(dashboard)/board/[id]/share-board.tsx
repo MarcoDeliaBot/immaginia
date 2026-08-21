@@ -97,7 +97,7 @@ export const ShareBoard = ({
         className={`flex h-10 items-center gap-2 rounded-xl border px-3.5 text-nota font-semibold transition ${
           suFondoScuro
             ? "border-white/50 text-white hover:bg-white/15"
-            : "border-slate-200 text-slate-700 hover:bg-slate-50"
+            : "border-border text-foreground hover:bg-muted"
         }`}
       >
         <UserPlus className="size-4" />
@@ -107,15 +107,15 @@ export const ShareBoard = ({
       {aperto && (
         <div
           data-testid="board-condivisione"
-          className="absolute right-0 z-20 mt-2 w-[340px] rounded-2xl border bg-white p-4 shadow-xl"
+          className="absolute right-0 z-20 mt-2 w-[340px] rounded-2xl border bg-card p-4 shadow-xl"
         >
           <div className="mb-3 flex items-start justify-between gap-2">
-            <p className="text-base font-bold text-slate-900">Chi vede questa bacheca</p>
+            <p className="text-base font-bold text-foreground">Chi vede questa bacheca</p>
             <button
               type="button"
               onClick={() => setAperto(false)}
               aria-label="Chiudi"
-              className="rounded p-1 text-slate-400 transition hover:bg-slate-100"
+              className="rounded p-1 text-muted-foreground transition hover:bg-muted"
             >
               <X className="size-3.5" />
             </button>
@@ -126,13 +126,13 @@ export const ShareBoard = ({
               <li
                 key={m.userId}
                 data-testid={`membro-${m.userId}`}
-                className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-medium text-slate-800">
+                  <span className="block truncate text-[14px] font-medium text-foreground">
                     {m.nome ?? m.handle ?? m.email ?? "senza nome"}
                   </span>
-                  <span className="block text-min text-slate-500">
+                  <span className="block text-min text-muted-foreground">
                     {m.ruolo === "proprietario"
                       ? "proprietario"
                       : m.ruolo === "lettore"
@@ -146,7 +146,7 @@ export const ShareBoard = ({
                     data-testid={`membro-togli-${m.userId}`}
                     onClick={() => void togli(m)}
                     aria-label="Togli dalla bacheca"
-                    className="shrink-0 rounded p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                    className="shrink-0 rounded p-1 text-muted-foreground transition hover:bg-rose-50 hover:text-rose-600"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -184,19 +184,19 @@ export const ShareBoard = ({
                 data-testid="condividi-aggiungi"
                 onClick={() => void invita()}
                 disabled={!email.trim() || invio}
-                className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-nota font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+                className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-nota font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50"
               >
                 {invio ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
                 Aggiungi alla bacheca
               </button>
-              <p className="mt-2.5 text-min leading-5 text-slate-500">
+              <p className="mt-2.5 text-min leading-5 text-muted-foreground">
                 Chi aggiungi la trova fra le sue bacheche. <b>Non si lavora
                 contemporaneamente</b>: se siete in due sulla stessa scheda vince
                 l&apos;ultima modifica, e ci si accorge ricaricando.
               </p>
             </>
           ) : (
-            <p className="text-[13px] leading-5 text-slate-500">
+            <p className="text-[13px] leading-5 text-muted-foreground">
               Solo chi ha creato la bacheca può aggiungere o togliere persone.
             </p>
           )}
