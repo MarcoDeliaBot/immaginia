@@ -134,7 +134,7 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
             }}
             className={cn(
               "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
-              kind === value ? "bg-white text-primary shadow-sm" : "text-muted-foreground",
+              kind === value ? "bg-white text-marchio-testo shadow-sm" : "text-muted-foreground",
             )}
           >
             {value === "text" ? <Type className="size-4" /> : <FileImage className="size-4" />}
@@ -216,7 +216,7 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
               className={cn(
                 "rounded-lg border px-2 py-2 text-[13px] font-medium transition",
                 mode === value
-                  ? "border-primary bg-primary/5 text-primary"
+                  ? "border-primary bg-primary/5 text-marchio-testo"
                   : "hover:border-primary/40",
               )}
             >
@@ -237,7 +237,7 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
         onClick={() => setRepeat((value) => !value)}
         className={cn(
           "flex w-full items-center gap-2 rounded-xl border p-3 text-[13px] font-medium transition",
-          repeat && "border-primary/50 bg-primary/5 text-primary",
+          repeat && "border-primary/50 bg-primary/5 text-marchio-testo",
         )}
       >
         <Repeat2 className="size-4" />

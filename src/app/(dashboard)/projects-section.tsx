@@ -311,7 +311,7 @@ export const ProjectsSection = ({ search, cestino = false }: ProjectsSectionProp
             data-testid="load-more"
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
-            className="h-[42px] rounded-[10px] border border-slate-200 px-6 text-[14px] font-semibold text-slate-700 transition hover:border-violet-300 hover:bg-violet-50/50 disabled:opacity-60"
+            className="h-[42px] rounded-[10px] border border-border px-6 text-[14px] font-semibold text-foreground transition hover:border-violet-300 hover:bg-primary/5 disabled:opacity-60"
           >
             {t("dash.loadMore")}
           </button>

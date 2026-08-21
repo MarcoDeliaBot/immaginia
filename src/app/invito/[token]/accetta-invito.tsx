@@ -62,14 +62,14 @@ export const AccettaInvito = ({
       className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-7"
     >
       <h1 className="text-2xl font-bold">Ti hanno invitato a collaborare</h1>
-      <p className="mt-3 text-[16.5px] leading-7 text-slate-300">
+      <p className="mt-3 text-base leading-7 text-slate-300">
         L&apos;invito è per <b data-testid="invito-email">{invitoEmail}</b>, con il
         ruolo di <b>{ROLE_LABELS[role]}</b>.
       </p>
 
       {!sessionEmail ? (
         <>
-          <p className="mt-4 text-[15.5px] leading-7 text-slate-400">
+          <p className="mt-4 text-base leading-7 text-slate-400">
             Per entrare serve un account: è gratuito. L&apos;indirizzo è già
             compilato — usa quello, o l&apos;invito non si applica.
           </p>
@@ -94,7 +94,7 @@ export const AccettaInvito = ({
       ) : !combacia ? (
         <div
           data-testid="invito-altra-email"
-          className="mt-5 rounded-xl border border-amber-700 bg-amber-950/40 p-5 text-[15.5px] leading-7 text-amber-100"
+          className="mt-5 rounded-xl border border-amber-700 bg-amber-950/40 p-5 text-base leading-7 text-amber-100"
         >
           Sei entrato come <b>{sessionEmail}</b>, ma questo invito è per{" "}
           <b>{invitoEmail}</b>. Esci e rientra con quell&apos;indirizzo, oppure

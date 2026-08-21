@@ -280,7 +280,7 @@ export const MagicEraserSidebar = ({
       {!imageSrc && (
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-6 text-center">
           <AlertTriangle className="size-5 text-muted-foreground" />
-          <p className="text-muted-foreground text-[13.5px]">
+          <p className="text-muted-foreground text-min">
             {t("removeBg.selectImage")}
           </p>
         </div>
@@ -384,16 +384,16 @@ export const MagicEraserSidebar = ({
               onClick={onGrab}
               disabled={!hasMask || working}
               data-testid="eraser-grab"
-              className="w-full justify-center gap-2 border-primary/40 text-primary hover:bg-primary/5 hover:text-primary h-11"
+              className="w-full justify-center gap-2 border-primary/40 text-marchio-testo hover:bg-primary/5 hover:text-marchio-testo h-11"
             >
               <Layers className="size-4" />
               {t("magicEraser.extract")}
             </Button>
-            <p className="text-[13.5px] leading-snug text-muted-foreground">
+            <p className="text-min leading-snug text-muted-foreground">
               {t("magicEraser.extract.hint")}
             </p>
 
-            <p className="text-[13.5px] leading-snug text-muted-foreground">
+            <p className="text-min leading-snug text-muted-foreground">
               {t("magicEraser.legal")}
             </p>
           </div>

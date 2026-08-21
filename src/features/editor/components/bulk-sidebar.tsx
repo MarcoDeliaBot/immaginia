@@ -123,10 +123,10 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
       <div className="flex-1 space-y-5 overflow-y-auto p-4">
         {/* ── Passo 1: i segnaposto ── */}
         <section>
-          <h3 className="text-[14.5px] font-semibold text-slate-800">{t("bulk.step1")}</h3>
-          <p className="mt-1 text-[13.5px] leading-6 text-slate-500">{t("bulk.step1.hint")}</p>
+          <h3 className="text-nota font-semibold text-slate-800">{t("bulk.step1")}</h3>
+          <p className="mt-1 text-min leading-6 text-slate-500">{t("bulk.step1.hint")}</p>
           {segnaposto.length ? (
-            <p className="mt-2 text-[13.5px] text-slate-700" data-testid="bulk-placeholders">
+            <p className="mt-2 text-min text-slate-700" data-testid="bulk-placeholders">
               {t("bulk.found")}{" "}
               {segnaposto.map((nome) => (
                 <code
@@ -139,7 +139,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
             </p>
           ) : (
             <p
-              className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[13.5px] leading-6 text-amber-900"
+              className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-min leading-6 text-amber-900"
               data-testid="bulk-no-placeholders"
             >
               {t("bulk.none")}
@@ -149,7 +149,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
 
         {/* ── Passo 2: il file ── */}
         <section>
-          <h3 className="text-[14.5px] font-semibold text-slate-800">{t("bulk.step2")}</h3>
+          <h3 className="text-nota font-semibold text-slate-800">{t("bulk.step2")}</h3>
           {/* ⚠️ Il testid sta sull'INPUT, non solo sul pulsante che lo apre:
               `bulk-pick` è un `<button>` che fa `fileRef.current.click()`, e
               una prova che gli mandasse un file non troverebbe nessun campo
@@ -169,7 +169,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
             onClick={() => fileRef.current?.click()}
             className="mt-2 flex w-full items-start gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:bg-slate-50"
           >
-            <FileSpreadsheet className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+            <FileSpreadsheet className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
             <span>
               <span className="block text-[15px] font-medium">{t("bulk.pick")}</span>
               <span className="text-[13px] leading-5 text-slate-500">{t("bulk.pick.hint")}</span>
@@ -178,21 +178,21 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
 
           {table && piano && (
             <div className="mt-2 space-y-2" data-testid="bulk-summary">
-              <p className="text-[13.5px] text-slate-700">
+              <p className="text-min text-slate-700">
                 {t("bulk.loaded", {
                   rows: String(table.rows.length),
                   cols: String(table.headers.length),
                 })}
               </p>
               {piano.skipped > 0 && (
-                <p className="text-[13.5px] leading-6 text-amber-800">
+                <p className="text-min leading-6 text-amber-800">
                   {t("bulk.limit", { rows: String(table.rows.length), max: String(BULK_MAX) })}
                 </p>
               )}
               {piano.missing.length > 0 && (
                 <p
                   data-testid="bulk-missing"
-                  className="rounded-lg bg-amber-50 px-3 py-2 text-[13.5px] leading-6 text-amber-900"
+                  className="rounded-lg bg-amber-50 px-3 py-2 text-min leading-6 text-amber-900"
                 >
                   {t("bulk.missing", { names: piano.missing.join(", ") })}
                 </p>
@@ -204,7 +204,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
         {/* ── Passo 3: come le vuoi ── */}
         {table && (
           <section>
-            <h3 className="text-[14.5px] font-semibold text-slate-800">{t("bulk.step3")}</h3>
+            <h3 className="text-nota font-semibold text-slate-800">{t("bulk.step3")}</h3>
             <button
               type="button"
               data-testid="bulk-as-pages"
@@ -212,7 +212,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
               onClick={creaPagine}
               className="mt-2 flex w-full items-start gap-3 rounded-xl border border-primary/50 bg-primary/5 p-3 text-left transition hover:bg-primary/10 disabled:opacity-50"
             >
-              <Copy className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <Copy className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
               <span>
                 <span className="block text-[15px] font-medium">{t("bulk.asPages")}</span>
                 <span className="text-[13px] leading-5 text-slate-500">
@@ -227,7 +227,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
               onClick={scaricaZip}
               className="mt-2 flex w-full items-start gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:bg-slate-50 disabled:opacity-50"
             >
-              <FileDown className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <FileDown className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
               <span>
                 <span className="block text-[15px] font-medium">{t("bulk.asZip")}</span>
                 <span className="text-[13px] leading-5 text-slate-500">{t("bulk.asZip.hint")}</span>
@@ -241,7 +241,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
             data-testid="bulk-progress"
             className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-[14px] text-slate-700"
           >
-            <Loader2 className="size-4 animate-spin text-primary" aria-hidden="true" />
+            <Loader2 className="size-4 animate-spin text-marchio-testo" aria-hidden="true" />
             {t("bulk.working", {
               done: String(avanzamento.fatte),
               total: String(avanzamento.totale),

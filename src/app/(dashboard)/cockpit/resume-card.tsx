@@ -122,14 +122,14 @@ export const ResumeCard = ({
     return (
       <div
         data-testid="cockpit-resume-skeleton"
-        className="min-h-[264px] animate-pulse rounded-2xl border border-slate-200 bg-white p-6"
+        className="min-h-[264px] animate-pulse rounded-2xl border border-border bg-background p-6"
       >
-        <div className="h-5 w-56 rounded bg-slate-100" />
+        <div className="h-5 w-56 rounded bg-muted" />
         <div className="mt-5 flex gap-5">
-          <div className="h-32 w-40 rounded-xl bg-slate-100" />
+          <div className="h-32 w-40 rounded-xl bg-muted" />
           <div className="flex-1 space-y-3 pt-2">
-            <div className="h-4 w-2/3 rounded bg-slate-100" />
-            <div className="h-4 w-1/2 rounded bg-slate-100" />
+            <div className="h-4 w-2/3 rounded bg-muted" />
+            <div className="h-4 w-1/2 rounded bg-muted" />
           </div>
         </div>
       </div>
@@ -141,15 +141,15 @@ export const ResumeCard = ({
     return (
       <div
         data-testid="cockpit-resume-empty"
-        className="flex min-h-[264px] flex-col justify-center rounded-2xl border border-slate-200 bg-white p-7"
+        className="flex min-h-[264px] flex-col justify-center rounded-2xl border border-border bg-background p-7"
       >
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/15 text-marchio-testo">
           <Sparkles className="size-6" />
         </span>
-        <h2 className="mt-4 text-[21px] font-bold text-slate-900">
+        <h2 className="mt-4 text-[21px] font-bold text-foreground">
           {t("cockpit.empty.title")}
         </h2>
-        <p className="mt-2 max-w-md text-[15px] leading-7 text-slate-600">
+        <p className="mt-2 max-w-md text-[15px] leading-7 text-muted-foreground">
           {t("cockpit.empty.body")}
         </p>
       </div>
@@ -176,6 +176,8 @@ export const ResumeCard = ({
       // È anche il motivo per cui il viola non serve altrove nella pagina —
       // un colore che evidenzia tutto non evidenzia niente.
       className="flex min-w-0 flex-col rounded-[20px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] p-4 text-white sm:p-6"
+      // Da qui in giu' la scheda sta sopra un gradiente del marchio, identico di
+      // giorno e di notte: i colori chiari qui dentro restano fissi a posta.
     >
       <h2 className="text-[15px] font-semibold uppercase tracking-wide text-violet-100 sm:text-[24px] sm:font-bold sm:normal-case sm:tracking-normal sm:text-white">
         {t("cockpit.resume.title")}
@@ -228,7 +230,7 @@ export const ResumeCard = ({
             {project.name?.trim() || t("dash.untitled")}
           </h3>
 
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-violet-100">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-min text-violet-100">
             {kind && <span className="font-semibold text-white">{t(kind)}</span>}
             {kind && <span aria-hidden>·</span>}
             <span className="tabular-nums">
@@ -239,14 +241,14 @@ export const ResumeCard = ({
           </p>
 
           {(project.pagesCount ?? 1) > 1 && (
-            <p className="mt-1 text-[13.5px] text-violet-100">
+            <p className="mt-1 text-min text-violet-100">
               {t("dash.card.pages", { n: project.pagesCount! })}
             </p>
           )}
 
           <p
             data-testid="cockpit-resume-state"
-            className="mt-3 flex items-center gap-2 text-[13.5px] font-medium text-violet-50"
+            className="mt-3 flex items-center gap-2 text-min font-medium text-violet-50"
           >
             {project.isPublic && <Globe className="size-4 shrink-0 text-emerald-300" />}
             {t(resumeStateKey(project, t("dash.untitled")))}
@@ -261,7 +263,7 @@ export const ResumeCard = ({
           type="button"
           data-testid="cockpit-resume-continue"
           onClick={() => router.push(`/editor/${project.id}`)}
-          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-white text-[14px] font-semibold text-violet-700 transition hover:bg-violet-50"
+          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-white text-[14px] font-semibold text-marchio-testo transition hover:bg-primary/10"
         >
           <Pencil className="size-4" />
           {t("cockpit.resume.continue")}

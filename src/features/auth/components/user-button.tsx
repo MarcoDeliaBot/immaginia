@@ -120,7 +120,7 @@ export const UserButton = ({ extra }: { extra?: React.ReactNode }) => {
               : "/account";
           }}
         >
-          <UserRound className="size-4 mr-2 text-primary" />
+          <UserRound className="size-4 mr-2 text-marchio-testo" />
           {t("dash.myProfile")}
         </DropdownMenuItem>
         {/* La tua attività (26/7): esce dalla Dashboard e vive qui, dove si
@@ -132,7 +132,7 @@ export const UserButton = ({ extra }: { extra?: React.ReactNode }) => {
             window.location.href = "/attivita";
           }}
         >
-          <History className="size-4 mr-2 text-primary" />
+          <History className="size-4 mr-2 text-marchio-testo" />
           {t("attivita.title")}
         </DropdownMenuItem>
         {/* ── ANALYTICS, ARRIVATA DALLA BARRA LATERALE (3/8, chiesta da Marco) ──
@@ -179,7 +179,7 @@ export const UserButton = ({ extra }: { extra?: React.ReactNode }) => {
                 window.location.href = "/admin";
               }}
             >
-              <ShieldCheck className="size-4 mr-2 text-primary" />
+              <ShieldCheck className="size-4 mr-2 text-marchio-testo" />
               {t("dash.adminPanel")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />

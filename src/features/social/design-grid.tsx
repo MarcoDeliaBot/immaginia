@@ -160,7 +160,7 @@ const DesignCard = ({
       {rank !== undefined && weekLikes > 0 && (
         <span
           data-testid="week-likes"
-          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 h-7 px-2 rounded-full bg-red-500/95 text-white text-[12.5px] font-semibold shadow-sm backdrop-blur"
+          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 h-7 px-2 rounded-full bg-red-500/95 text-white text-min font-semibold shadow-sm backdrop-blur"
           title={t("gallery.leaderboard.week", { n: weekLikes })}
         >
           <Flame className="size-3.5" /> {weekLikes}
@@ -197,7 +197,7 @@ const DesignCard = ({
         <Link href={`/d/${d.id}`}>
           <p
             onClick={trackOpen}
-            className="text-[14px] font-medium text-slate-800 truncate hover:text-primary transition"
+            className="text-[14px] font-medium text-slate-800 truncate hover:text-marchio-testo transition"
             title={d.title}
           >
             {d.title}
@@ -218,11 +218,11 @@ const DesignCard = ({
                   className="size-6 rounded-full object-cover shrink-0"
                 />
               ) : (
-                <span className="size-6 rounded-full bg-primary/15 text-primary text-[11px] font-semibold grid place-items-center shrink-0">
+                <span className="size-6 rounded-full bg-primary/15 text-marchio-testo text-[11px] font-semibold grid place-items-center shrink-0">
                   {(d.authorName ?? d.authorHandle ?? "?").slice(0, 1).toUpperCase()}
                 </span>
               )}
-              <span className="text-[13px] text-muted-foreground truncate group-hover:text-primary transition">
+              <span className="text-[13px] text-muted-foreground truncate group-hover:text-marchio-testo transition">
                 @{d.authorHandle}
               </span>
             </Link>

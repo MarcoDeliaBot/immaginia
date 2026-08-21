@@ -672,7 +672,7 @@ export const Navbar = ({
             <MenuRow
               icon={FilePlus2}
               bg="bg-primary/10"
-              fg="text-primary"
+              fg="text-marchio-testo"
               title={t("navbar.new")}
               description={t("navbar.new.desc")}
               onClick={onNewProject}
@@ -728,7 +728,7 @@ export const Navbar = ({
           <Button
             size="sm"
             variant="outline"
-            className="gap-x-1.5 border-primary/40 text-primary hover:bg-primary/10 hover:text-primary"
+            className="gap-x-1.5 border-primary/40 text-marchio-testo hover:bg-primary/10 hover:text-marchio-testo"
             onClick={onNewProject}
             disabled={createProject.isPending}
             data-testid="navbar-new"
@@ -969,7 +969,7 @@ export const Navbar = ({
                   publishDesign.mutate(id);
                 }}
               >
-                <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
+                <Globe className="size-4 mr-2 text-marchio-testo" /> {t("social.publish")}
               </DropdownMenuItem>
               {!eProgettoDemo(id) && (
                 <>

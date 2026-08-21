@@ -101,8 +101,8 @@ export const BoardsList = () => {
   return (
     <div className="space-y-6" data-testid="boards-list">
       <div>
-        <h1 className="text-[26px] font-bold tracking-tight text-slate-900">Bacheche</h1>
-        <p className="mt-1 text-[15px] text-slate-600">
+        <h1 className="text-[26px] font-bold tracking-tight text-foreground">Bacheche</h1>
+        <p className="mt-1 text-[15px] text-muted-foreground">
           Una bacheca è uno spazio che decidi tu: ci metti dentro solo i progetti che
           stai seguendo, con le colonne che servono a te.
         </p>
@@ -126,7 +126,7 @@ export const BoardsList = () => {
           data-testid="board-crea"
           onClick={() => void crea()}
           disabled={!nome.trim() || creando}
-          className="flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+          className="flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50"
         >
           {creando ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
           Crea bacheca
@@ -134,14 +134,14 @@ export const BoardsList = () => {
       </div>
 
       {caricando ? (
-        <p className="rounded-xl border bg-white p-6 text-[15px] text-muted-foreground">
+        <p className="rounded-xl border bg-card p-6 text-[15px] text-muted-foreground">
           <Loader2 className="mr-2 inline size-4 animate-spin" />
           Carico le bacheche…
         </p>
       ) : elenco.length === 0 ? (
         <p
           data-testid="boards-vuoto"
-          className="rounded-2xl border border-dashed bg-white p-8 text-center text-[15px] text-slate-600"
+          className="rounded-2xl border border-dashed bg-card p-8 text-center text-[15px] text-muted-foreground"
         >
           Non hai ancora bacheche tue. Creane una qui sopra: per esempio
           «Campagna di settembre», o «Volantini del negozio».
@@ -152,13 +152,13 @@ export const BoardsList = () => {
             <div
               key={b.id}
               data-testid={`board-riga-${b.id}`}
-              className="group flex items-center justify-between gap-3 rounded-2xl border bg-white p-5 transition hover:shadow-sm"
+              className="group flex items-center justify-between gap-3 rounded-2xl border bg-card p-5 transition hover:shadow-sm"
             >
               <Link href={`/board/${b.id}`} className="min-w-0 flex-1">
-                <span className="block truncate text-[16.5px] font-bold text-slate-900">
+                <span className="block truncate text-base font-bold text-foreground">
                   {b.nome}
                 </span>
-                <span className="mt-0.5 block text-[14px] text-slate-500">
+                <span className="mt-0.5 block text-[14px] text-muted-foreground">
                   {b.carte === 0
                     ? "ancora vuota"
                     : b.carte === 1
@@ -171,7 +171,7 @@ export const BoardsList = () => {
                 data-testid={`board-elimina-${b.id}`}
                 onClick={() => void elimina(b)}
                 aria-label={`Elimina «${b.nome}»`}
-                className="shrink-0 rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                className="shrink-0 rounded-lg p-2 text-muted-foreground transition hover:bg-rose-500/10 hover:text-rose-600"
               >
                 <Trash2 className="size-4" />
               </button>
@@ -198,16 +198,16 @@ export const BoardsList = () => {
       <Link
         href="/board/revisione"
         data-testid="board-revisione"
-        className="flex items-center gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-5 transition hover:bg-violet-100"
+        className="flex items-center gap-4 rounded-2xl border border-violet-200 bg-primary/10 p-5 transition hover:bg-primary/15"
       >
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-primary-foreground">
           <Workflow className="size-5" />
         </span>
         <span className="min-w-0">
-          <span className="block text-[16.5px] font-bold text-slate-900">
+          <span className="block text-base font-bold text-foreground">
             Flusso di revisione
           </span>
-          <span className="block text-[14.5px] text-slate-600">
+          <span className="block text-nota text-muted-foreground">
             Bozza, lavorazione, revisione, approvato — con i permessi e gli avvisi
             a chi deve muoversi. Questa non si crea e non si cancella.
           </span>

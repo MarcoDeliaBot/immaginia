@@ -89,7 +89,7 @@ export const TraguardiClient = () => {
   return (
     <div data-testid="pagina-traguardi" className="space-y-6">
       <header>
-        <h1 className="text-[30px] font-bold tracking-tight text-slate-900">
+        <h1 className="text-[30px] font-bold tracking-tight text-foreground">
           I tuoi traguardi
         </h1>
         <p className="mt-1 text-[15px] text-muted-foreground">
@@ -116,13 +116,13 @@ export const TraguardiClient = () => {
                 <div
                   key={etichetta as string}
                   data-testid={`traguardi-conto-${etichetta}`}
-                  className="rounded-2xl border bg-white p-4"
+                  className="rounded-2xl border bg-card p-4"
                 >
                   <p className="flex items-center gap-2 text-[14px] text-muted-foreground">
                     <I className="size-4" aria-hidden="true" />
                     {etichetta as string}
                   </p>
-                  <p className="mt-1 text-[26px] font-bold tabular-nums text-slate-900">
+                  <p className="mt-1 text-[26px] font-bold tabular-nums text-foreground">
                     {n as number}
                   </p>
                 </div>
@@ -131,8 +131,8 @@ export const TraguardiClient = () => {
           </div>
 
           {attestati.length > 0 && (
-            <section data-testid="traguardi-attestati" className="rounded-2xl border bg-white p-5">
-              <h2 className="flex items-center gap-2 text-[17px] font-semibold text-slate-900">
+            <section data-testid="traguardi-attestati" className="rounded-2xl border bg-card p-5">
+              <h2 className="flex items-center gap-2 text-[17px] font-semibold text-foreground">
                 <BadgeCheck className="size-5 text-emerald-600" aria-hidden="true" />
                 Attestati verificabili
               </h2>
@@ -145,7 +145,7 @@ export const TraguardiClient = () => {
                     <a
                       href={`/attestato/${encodeURIComponent(a.token)}`}
                       data-testid={`traguardi-attestato-${a.kind}`}
-                      className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-[14px] font-semibold text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-100"
+                      className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-500/10 px-4 text-[14px] font-semibold text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-500/15"
                     >
                       <span aria-hidden="true">{a.kind === "level" ? "★" : "✓"}</span>
                       {a.subject}
@@ -157,8 +157,8 @@ export const TraguardiClient = () => {
             </section>
           )}
 
-          <section data-testid="traguardi-cronologia" className="rounded-2xl border bg-white p-5">
-            <h2 className="text-[17px] font-semibold text-slate-900">Cronologia</h2>
+          <section data-testid="traguardi-cronologia" className="rounded-2xl border bg-card p-5">
+            <h2 className="text-[17px] font-semibold text-foreground">Cronologia</h2>
             {/* ⚠️ La riga che impedisce una bugia: la data è quella in cui il
                 traguardo è stato REGISTRATO, non raggiunto. */}
             <p className="mt-1 text-[14px] text-muted-foreground">
@@ -171,12 +171,12 @@ export const TraguardiClient = () => {
             {storia.length === 0 ? (
               <p
                 data-testid="traguardi-vuoto"
-                className="mt-4 rounded-xl border border-dashed bg-slate-50 px-4 py-6 text-center text-[15px] text-muted-foreground"
+                className="mt-4 rounded-xl border border-dashed bg-muted px-4 py-6 text-center text-[15px] text-muted-foreground"
               >
                 Non c&apos;è ancora niente da mostrare. Crea un progetto,
                 pubblicalo, commenta il lavoro di qualcuno: i traguardi arrivano
                 da soli.{" "}
-                <Link href="/" className="font-semibold text-violet-700 hover:underline">
+                <Link href="/" className="font-semibold text-marchio-testo hover:underline">
                   Torna alla Dashboard
                 </Link>
               </p>
@@ -190,11 +190,11 @@ export const TraguardiClient = () => {
                       data-testid={`traguardo-${tr.genere}`}
                       className="flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3"
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-violet-50 text-violet-700">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-marchio-testo">
                         <Icona className="size-4.5" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[15px] font-semibold text-slate-900">
+                        <span className="block text-[15px] font-semibold text-foreground">
                           {nomeDi(tr)}
                         </span>
                         {tr.settimana && (
@@ -203,7 +203,7 @@ export const TraguardiClient = () => {
                           </span>
                         )}
                       </span>
-                      <span className="shrink-0 text-[13.5px] tabular-nums text-muted-foreground">
+                      <span className="shrink-0 text-min tabular-nums text-muted-foreground">
                         {tr.registratoIl
                           ? GIORNO.format(new Date(tr.registratoIl))
                           : "data non registrata"}

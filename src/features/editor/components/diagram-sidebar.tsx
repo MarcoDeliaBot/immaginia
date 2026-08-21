@@ -244,7 +244,7 @@ export const DiagramSidebar = ({
       <ScrollArea>
         <div className="p-4 space-y-5">
           <h2 className="text-[14px] font-semibold text-slate-800">{t("diagram.hintTitle")}</h2>
-          <p className="text-[13.5px] leading-6 text-slate-600">{t("diagram.hintBody")}</p>
+          <p className="text-min leading-6 text-slate-600">{t("diagram.hintBody")}</p>
 
           {/* ── Dal testo al diagramma (2/8, voce 5) ──
               Sta in cima perché è la porta d'ingresso: chi apre questo pannello
@@ -253,10 +253,10 @@ export const DiagramSidebar = ({
               costruisce a mano — non sono state tolte. */}
           <section className="rounded-xl border border-primary/25 bg-primary/[0.04] p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Sparkles className="size-4 text-primary" aria-hidden />
+              <Sparkles className="size-4 text-marchio-testo" aria-hidden />
               {t("diagram.aiTitle")}
             </h3>
-            <p className="mt-1 text-[13.5px] leading-6 text-slate-600">
+            <p className="mt-1 text-min leading-6 text-slate-600">
               {t("diagram.aiHint")}
             </p>
             <textarea
@@ -284,7 +284,7 @@ export const DiagramSidebar = ({
               <p
                 data-testid="diagram-ai-message"
                 role="status"
-                className="mt-2 text-[13.5px] leading-6 text-slate-700"
+                className="mt-2 text-min leading-6 text-slate-700"
               >
                 {messaggioAi}
               </p>
@@ -341,7 +341,7 @@ export const DiagramSidebar = ({
             </div>
 
             <label className="mt-3 flex items-center justify-between gap-2">
-              <span className="text-[13.5px] font-medium text-slate-700">{t("diagram.arrow")}</span>
+              <span className="text-min font-medium text-slate-700">{t("diagram.arrow")}</span>
               <button
                 type="button"
                 role="switch"
@@ -375,7 +375,7 @@ export const DiagramSidebar = ({
             {/* Etichetta sul connettore (26/7): il «sì» e il «no» che escono
                 da una decisione. Senza, un diagramma con biforcazioni non si
                 legge — si vede la forma ma non la regola. */}
-            <label className="mt-4 block text-[13.5px] font-medium text-slate-700">
+            <label className="mt-4 block text-min font-medium text-slate-700">
               {t("diagram.label")}
               <input
                 type="text"
@@ -406,7 +406,7 @@ export const DiagramSidebar = ({
               type="button"
               data-testid="diagram-label-apply"
               onClick={applicaEtichetta}
-              className="mt-2 rounded-lg border px-3 py-2 text-[13.5px] font-medium text-slate-700 transition hover:border-primary/50"
+              className="mt-2 rounded-lg border px-3 py-2 text-min font-medium text-slate-700 transition hover:border-primary/50"
             >
               {t("diagram.labelApply")}
             </button>
@@ -418,7 +418,7 @@ export const DiagramSidebar = ({
               <p
                 role="status"
                 data-testid="diagram-message"
-                className="mt-2 text-[13.5px] leading-6 text-slate-700"
+                className="mt-2 text-min leading-6 text-slate-700"
               >
                 {message}
               </p>
@@ -483,7 +483,7 @@ export const DiagramSidebar = ({
                     : t("diagram.autoLayoutEmpty"),
                 );
               }}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50 hover:text-primary"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50 hover:text-marchio-testo"
             >
               <Waypoints className="size-4" aria-hidden />
               {t("diagram.autoLayout")}
@@ -498,7 +498,7 @@ export const DiagramSidebar = ({
               onClick={() => {
                 if (canvas) refreshConnectors(canvas);
               }}
-              className="mt-2 inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-[13.5px] font-medium text-slate-700 transition hover:border-primary/50"
+              className="mt-2 inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-min font-medium text-slate-700 transition hover:border-primary/50"
             >
               <Waypoints className="size-4" aria-hidden />
               {t("diagram.tidy")}

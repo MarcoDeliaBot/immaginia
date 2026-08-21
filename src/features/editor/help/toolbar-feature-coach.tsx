@@ -110,7 +110,7 @@ export const ToolbarFeatureCoach = ({
           <Sparkles className="size-4" />
         </span>
         <span>
-          <span className="block text-[11px] font-semibold uppercase tracking-wide text-primary">
+          <span className="block text-[11px] font-semibold uppercase tracking-wide text-marchio-testo">
             {lang === "it" ? "Scopri una magia" : "Discover a magic tool"}
           </span>
           <span className="mt-0.5 block text-sm font-semibold text-slate-800">

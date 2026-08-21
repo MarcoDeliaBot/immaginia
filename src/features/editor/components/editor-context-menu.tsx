@@ -242,7 +242,7 @@ export const EditorContextMenu = ({
                 aria-label={dir}
                 data-testid={`ctx-align-${dir}`}
                 onClick={() => run(() => editor?.alignObjects(dir as any))}
-                className="size-10 rounded-lg border flex items-center justify-center text-slate-600 hover:border-primary/50 hover:text-primary transition"
+                className="size-10 rounded-lg border flex items-center justify-center text-slate-600 hover:border-primary/50 hover:text-marchio-testo transition"
               >
                 <Icon className="size-[18px]" />
               </button>

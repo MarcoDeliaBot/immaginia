@@ -39,7 +39,7 @@ export const VoceMenuAnalytics = () => {
   return (
     <DropdownMenuItem className="h-10" data-testid="menu-analytics" asChild>
       <Link href="/analytics">
-        <BarChart3 className="size-4 mr-2 text-primary" />
+        <BarChart3 className="size-4 mr-2 text-marchio-testo" />
         {t("dash.nav.analytics")}
       </Link>
     </DropdownMenuItem>
@@ -94,19 +94,19 @@ export const VociMenuDashboard = () => {
       <VoceMenuAnalytics />
       <DropdownMenuItem className="h-10" data-testid="menu-comunita" asChild>
         <Link href="/reputazione">
-          <Users className="size-4 mr-2 text-primary" />
+          <Users className="size-4 mr-2 text-marchio-testo" />
           {t("dash.nav.community")}
         </Link>
       </DropdownMenuItem>
       <DropdownMenuItem className="h-10" data-testid="menu-premi" asChild>
         <Link href="/premi">
-          <Gift className="size-4 mr-2 text-primary" />
+          <Gift className="size-4 mr-2 text-marchio-testo" />
           {t("premi.title")}
         </Link>
       </DropdownMenuItem>
       <DropdownMenuItem className="h-10" data-testid="menu-impostazioni" asChild>
         <Link href="/account">
-          <Settings className="size-4 mr-2 text-primary" />
+          <Settings className="size-4 mr-2 text-marchio-testo" />
           {t("dash.nav.settings")}
         </Link>
       </DropdownMenuItem>

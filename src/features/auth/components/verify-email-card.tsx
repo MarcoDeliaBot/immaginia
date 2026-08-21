@@ -15,6 +15,7 @@ import {
   CardContent,
   CardDescription,
 } from "@/components/ui/card";
+import { CLASSI_CARD_ACCESSO, CLASSI_TITOLO_SFUMATO, PiedeLegale } from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -54,9 +55,9 @@ export const VerifyEmailCard = () => {
   }, [token]);
 
   return (
-    <Card className="w-full h-full p-8">
+    <Card className={`w-full h-full p-8 ${CLASSI_CARD_ACCESSO}`}>
       <CardHeader className="px-0 pt-0">
-        <CardTitle>{t("auth.verify.title")}</CardTitle>
+        <CardTitle className={CLASSI_TITOLO_SFUMATO}>{t("auth.verify.title")}</CardTitle>
         <CardDescription>
           {state === "loading"
             ? t("auth.verify.checking")
@@ -93,6 +94,8 @@ export const VerifyEmailCard = () => {
             </Button>
           </Link>
         )}
+
+        <PiedeLegale />
       </CardContent>
     </Card>
   );

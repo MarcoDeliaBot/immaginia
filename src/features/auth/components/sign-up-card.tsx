@@ -5,7 +5,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import { Loader2, TriangleAlert } from "lucide-react";
+import { Loader2, Lock, Mail, TriangleAlert, User } from "lucide-react";
 
 import { useSignUp } from "@/features/auth/hooks/use-sign-up";
 
@@ -14,10 +14,14 @@ import { useI18n } from "@/lib/i18n";
 import { AuthError } from "./auth-error";
 import { useOAuthProviders } from "@/features/auth/hooks/use-oauth-providers";
 
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { Card, CardHeader, CardContent, CardDescription } from "@/components/ui/card";
+import { Campo } from "@/components/ui/campo";
+import {
+  CLASSI_CARD_ACCESSO,
+  CLASSI_TITOLO_SFUMATO,
+  DivisoreAccesso,
+} from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -70,13 +74,15 @@ export const SignUpCard = () => {
   };
 
   return (
-    <Card className="h-full w-full p-5 sm:p-8">
+    <Card className={`h-full w-full p-5 sm:p-8 ${CLASSI_CARD_ACCESSO}`}>
       <CardHeader className="px-0 pt-0">
         {/* Il titolo della pagina di registrazione deve essere l'H1: senza,
             la pagina non dichiara il proprio argomento — né a Google né a chi
             naviga per intestazioni con uno screen reader. `CardTitle` rende un
             h3, quindi qui usiamo un h1 con le stesse classi (audit SEO 25/7). */}
-        <h1 className="text-2xl font-semibold leading-none tracking-tight">
+        <h1
+          className={`text-titolo font-semibold leading-tight tracking-tight ${CLASSI_TITOLO_SFUMATO}`}
+        >
           {t("auth.signup.title")}
         </h1>
         <CardDescription>{t("auth.signup.desc")}</CardDescription>
@@ -86,28 +92,31 @@ export const SignUpCard = () => {
       )}
       <CardContent className="space-y-5 px-0 pb-0">
         <form onSubmit={onCredentialSignUp} className="space-y-2.5">
-          <Input
+          <Campo
+            etichetta={t("auth.name")}
+            icona={<User />}
             disabled={mutation.isPending || loading}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder={t("auth.name")}
             type="text"
             required
           />
-          <Input
+          <Campo
+            etichetta={t("auth.email")}
+            icona={<Mail />}
             disabled={mutation.isPending || loading}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder={t("auth.email")}
             type="email"
             required
           />
-          <Input
+          <Campo
+            etichetta={t("auth.password")}
+            icona={<Lock />}
+            conOcchio
             disabled={mutation.isPending || loading}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder={t("auth.password")}
-            type="password"
             required
             minLength={8}
             maxLength={72}
@@ -128,20 +137,21 @@ export const SignUpCard = () => {
         {/* WCAG (24/7): dentro un paragrafo il colore da solo non basta a
             distinguere un link — chi non percepisce quel contrasto cromatico
             non vede che sono cliccabili. Sottolineati sempre, non solo al
-            passaggio del mouse. Testo portato a 13px: era 11px, sotto la
+            passaggio del mouse. Testo portato a 14px, la misura `min`: era 11px,
+            poi 13, tutte e due sotto la
             soglia di leggibilità che il progetto si è dato. */}
-        <p className="text-[13px] leading-relaxed text-muted-foreground">
+        <p className="text-min leading-relaxed text-muted-foreground">
           {t("auth.consent")}{" "}
           <Link
             href="/termini"
-            className="text-primary underline underline-offset-2"
+            className="text-marchio-testo underline underline-offset-2"
           >
             {t("footer.terms")}
           </Link>
           {" · "}
           <Link
             href="/privacy"
-            className="text-primary underline underline-offset-2"
+            className="text-marchio-testo underline underline-offset-2"
           >
             {t("footer.privacy")}
           </Link>
@@ -149,7 +159,7 @@ export const SignUpCard = () => {
         {/* Bottoni social solo se il provider è davvero configurato (#52) */}
         {oauth.any && (
           <>
-            <Separator />
+            <DivisoreAccesso />
             <div className="flex flex-col gap-y-2.5">
               {oauth.google && (
                 <Button
@@ -186,10 +196,10 @@ export const SignUpCard = () => {
             </div>
           </>
         )}
-        <p className="text-xs text-muted-foreground">
+        <p className="text-min text-muted-foreground">
           {t("auth.haveAccount")}{" "}
           <Link href="/sign-in" onClick={() => setLoading(true)}>
-            <span className="text-primary hover:underline">{t("auth.signin")}</span>
+            <span className="text-marchio-testo hover:underline">{t("auth.signin")}</span>
           </Link>
         </p>
       </CardContent>

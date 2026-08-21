@@ -294,14 +294,14 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                     if (e.key === "Escape") setEditingId(null);
                   }}
                   maxLength={40}
-                  className="mt-1 w-full text-[13.5px] text-center bg-white border border-primary/50 rounded px-1 py-0.5 outline-none"
+                  className="mt-1 w-full text-min text-center bg-white border border-primary/50 rounded px-1 py-0.5 outline-none"
                 />
               ) : (
                 <span
                   onDoubleClick={() => startRename(p.id, displayName)}
                   title={t("layers.renameHint")}
                   data-testid="page-name-label"
-                  className="mt-1 hidden max-w-full truncate text-[13.5px] text-muted-foreground sm:block"
+                  className="mt-1 hidden max-w-full truncate text-min text-muted-foreground sm:block"
                 >
                   {displayName}
                 </span>
@@ -312,7 +312,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   <button
                     type="button"
                     aria-label={t("pages.options", { n: i + 1 })}
-                    className="absolute -right-1.5 -top-1.5 grid size-8 place-items-center rounded-full border bg-white text-muted-foreground opacity-100 shadow-sm transition hover:text-primary sm:size-5 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="absolute -right-1.5 -top-1.5 grid size-8 place-items-center rounded-full border bg-white text-muted-foreground opacity-100 shadow-sm transition hover:text-marchio-testo sm:size-5 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <MoreVertical className="size-3" />
                   </button>

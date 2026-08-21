@@ -103,7 +103,7 @@ export default async function RimuoviSfondoPage() {
       <div className="mx-auto max-w-5xl px-5 pt-6">
         <Briciole
           percorso="/rimuovi-sfondo"
-          className="flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500"
+          className="flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground"
         />
       </div>
 

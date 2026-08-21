@@ -159,7 +159,7 @@ const Scheda = ({
         if ((e.target as HTMLElement).closest("button,a,input")) return;
         onApri(carta);
       }}
-      className={`group cursor-pointer rounded-xl border bg-white p-2.5 shadow-sm transition ${
+      className={`group cursor-pointer rounded-xl border bg-card p-2.5 shadow-sm transition ${
         presa ? "opacity-40" : "hover:shadow-md"
       }`}
     >
@@ -203,8 +203,8 @@ const Scheda = ({
         </div>
       )}
       <div className="flex items-start gap-1.5">
-        <GripVertical className="mt-0.5 size-4 shrink-0 cursor-grab text-slate-300" aria-hidden />
-        <p className="min-w-0 flex-1 text-[14.5px] font-medium leading-snug text-slate-800">
+        <GripVertical className="mt-0.5 size-4 shrink-0 cursor-grab text-muted-foreground" aria-hidden />
+        <p className="min-w-0 flex-1 text-nota font-medium leading-snug text-foreground">
           {carta.projectId ? (
             <Link href={`/editor/${carta.projectId}`} className="hover:underline">
               {carta.titolo}
@@ -218,7 +218,7 @@ const Scheda = ({
           data-testid={`carta-togli-${carta.id}`}
           onClick={() => onElimina(carta.id)}
           aria-label="Togli dalla bacheca"
-          className="shrink-0 rounded p-1 text-slate-300 opacity-0 transition hover:bg-rose-50 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
+          className="shrink-0 rounded p-1 text-muted-foreground opacity-0 transition hover:bg-rose-500/10 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
         >
           <X className="size-3.5" />
         </button>
@@ -239,7 +239,7 @@ const Scheda = ({
                 <span
                   key={idp}
                   title={m.nome || m.email || "Senza nome"}
-                  className="grid size-6 place-items-center rounded-full bg-violet-600 text-[10.5px] font-bold text-white"
+                  className="grid size-6 place-items-center rounded-full bg-violet-600 text-[10.5px] font-bold text-primary-foreground"
                 >
                   {iniziali(m.nome ?? "", m.email ?? "")}
                 </span>
@@ -269,7 +269,7 @@ const Scheda = ({
           {(carta.check ?? 0) > 0 && (
             <span
               data-testid={`carta-${carta.id}-check`}
-              className="rounded bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-600"
+              className="rounded bg-muted px-1.5 py-0.5 text-[11.5px] font-semibold text-muted-foreground"
             >
               &#9745; {carta.fatte ?? 0}/{carta.check}
             </span>
@@ -277,7 +277,7 @@ const Scheda = ({
           {(carta.allegati ?? 0) > 0 && (
             <span
               data-testid={`carta-${carta.id}-allegati`}
-              className="rounded bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-600"
+              className="rounded bg-muted px-1.5 py-0.5 text-[11.5px] font-semibold text-muted-foreground"
             >
               &#128206; {carta.allegati}
             </span>
@@ -285,7 +285,7 @@ const Scheda = ({
           {(carta.commenti ?? 0) > 0 && (
             <span
               data-testid={`carta-${carta.id}-commenti`}
-              className="rounded bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-600"
+              className="rounded bg-muted px-1.5 py-0.5 text-[11.5px] font-semibold text-muted-foreground"
             >
               &#128172; {carta.commenti}
             </span>
@@ -302,7 +302,7 @@ const Scheda = ({
               type="button"
               data-testid={`carta-${carta.id}-verso-${c.id}`}
               onClick={() => onSposta(carta.id, c.id, 9999)}
-              className="rounded-md bg-slate-100 px-2 py-1 text-[12px] font-medium text-slate-600 transition hover:bg-slate-200"
+              className="rounded-md bg-muted px-2 py-1 text-[12px] font-medium text-muted-foreground transition hover:bg-superficie-2"
             >
               → {c.nome}
             </button>
@@ -580,12 +580,12 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
 
   if (!dati) {
     return (
-      <div data-testid="board-non-trovata" className="rounded-2xl border bg-white p-8">
-        <p className="text-[16px] font-semibold text-slate-900">Questa bacheca non c&apos;è.</p>
-        <p className="mt-1 text-[15px] text-slate-600">
+      <div data-testid="board-non-trovata" className="rounded-2xl border bg-card p-8">
+        <p className="text-[16px] font-semibold text-foreground">Questa bacheca non c&apos;è.</p>
+        <p className="mt-1 text-[15px] text-muted-foreground">
           Potrebbe essere stata eliminata, oppure l&apos;indirizzo è incompleto.
         </p>
-        <Link href="/board" className="mt-4 inline-block text-[15px] font-semibold text-primary">
+        <Link href="/board" className="mt-4 inline-block text-[15px] font-semibold text-marchio-testo">
           Torna alle bacheche
         </Link>
       </div>
@@ -628,7 +628,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 setRinominando(false);
               }
             }}
-            className="min-w-0 flex-1 rounded-lg border-2 border-white/60 bg-white/95 px-3 py-1 text-[26px] font-bold tracking-tight text-slate-900 outline-none"
+            className="min-w-0 flex-1 rounded-lg border-2 border-white/60 bg-card/95 px-3 py-1 text-[26px] font-bold tracking-tight text-slate-900 outline-none"
           />
         ) : (
           <button
@@ -641,7 +641,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             }}
             title={dati.ruolo === "proprietario" ? "Clicca per rinominare" : undefined}
             className={`rounded-lg px-2 py-1 text-left text-[26px] font-bold tracking-tight transition ${
-              sfondo.scuro ? "text-white" : "text-slate-900"
+              sfondo.scuro ? "text-primary-foreground" : "text-foreground"
             } ${
               dati.ruolo === "proprietario"
                 ? sfondo.scuro
@@ -679,14 +679,14 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             sonoProprietario={dati.ruolo === "proprietario"}
             onCambiato={() => void ricarica()}
           />
-          {/* Su uno sfondo scuro `text-primary` e' invisibile: il colore del
+          {/* Su uno sfondo scuro `text-marchio-testo` e' invisibile: il colore del
               testo segue il fondo, come il titolo. Segnalato da Marco il 31/7
               con lo screenshot — si vedeva il vuoto dove c'erano due comandi. */}
           <Link
             href="/board"
             data-testid="board-tutte"
-            className={`text-[14.5px] font-semibold underline-offset-2 hover:underline ${
-              sfondo.scuro ? "text-white" : "text-primary"
+            className={`text-nota font-semibold underline-offset-2 hover:underline ${
+              sfondo.scuro ? "text-primary-foreground" : "text-marchio-testo"
             }`}
           >
             Tutte le bacheche
@@ -697,7 +697,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
       {/* ── LA BARRA DEI FILTRI ── */}
       <div
         data-testid="board-filtri"
-        className="flex flex-wrap items-center gap-2 rounded-xl bg-white/80 p-2.5 backdrop-blur"
+        className="flex flex-wrap items-center gap-2 rounded-xl bg-card/80 p-2.5 backdrop-blur"
       >
         <input
           data-testid="filtro-testo"
@@ -741,7 +741,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                   onClick={() =>
                     setFiltro((f) => ({ ...f, persone: commutaVoce(f.persone, m.userId) }))
                   }
-                  className={`grid size-7 place-items-center rounded-full text-[10.5px] font-bold text-white transition ${
+                  className={`grid size-7 place-items-center rounded-full text-[10.5px] font-bold text-primary-foreground transition ${
                     attivo ? "bg-violet-600 ring-2 ring-slate-900" : "bg-violet-400 hover:bg-violet-600"
                   }`}
                 >
@@ -756,8 +756,8 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           data-testid="filtro-scadenza"
           aria-pressed={filtro.soloScadenza}
           onClick={() => setFiltro((f) => ({ ...f, soloScadenza: !f.soloScadenza }))}
-          className={`rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold transition ${
-            filtro.soloScadenza ? "border-primary bg-primary text-white" : "text-slate-600"
+          className={`rounded-lg border px-2.5 py-1.5 text-min font-semibold transition ${
+            filtro.soloScadenza ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground"
           }`}
         >
           In scadenza
@@ -767,8 +767,8 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           data-testid="filtro-fatte"
           aria-pressed={filtro.nascondiFatte}
           onClick={() => setFiltro((f) => ({ ...f, nascondiFatte: !f.nascondiFatte }))}
-          className={`rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold transition ${
-            filtro.nascondiFatte ? "border-primary bg-primary text-white" : "text-slate-600"
+          className={`rounded-lg border px-2.5 py-1.5 text-min font-semibold transition ${
+            filtro.nascondiFatte ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground"
           }`}
         >
           Nascondi fatte
@@ -776,7 +776,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
         <a
           href={`/api/boards/${boardId}/calendario.ics`}
           data-testid="board-calendario"
-          className="rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold text-slate-600 transition hover:border-primary/50"
+          className="rounded-lg border px-2.5 py-1.5 text-min font-semibold text-muted-foreground transition hover:border-primary/50"
         >
           Calendario
         </a>
@@ -786,7 +786,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 il filtro acceso e concludere che il lavoro e' sparito. */}
             <span
               data-testid="filtro-nascoste"
-              className="rounded-lg bg-amber-100 px-2.5 py-1.5 text-[13.5px] font-semibold text-amber-800"
+              className="rounded-lg bg-amber-500/15 px-2.5 py-1.5 text-min font-semibold text-amber-800"
             >
               {quanteNascoste(dati.carte, filtro, adesso ?? 0)} nascoste
             </span>
@@ -794,7 +794,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
               type="button"
               data-testid="filtro-azzera"
               onClick={() => setFiltro(FILTRO_VUOTO)}
-              className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-semibold text-primary"
+              className="rounded-lg px-2.5 py-1.5 text-min font-semibold text-marchio-testo"
             >
               Togli i filtri
             </button>
@@ -838,14 +838,14 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             }}
             placeholder="Nome della colonna"
             maxLength={40}
-            className="h-10 w-full rounded-lg border px-3 text-[14.5px] outline-none focus:border-primary"
+            className="h-10 w-full rounded-lg border px-3 text-nota outline-none focus:border-primary"
           />
           <button
             type="button"
             data-testid="colonna-aggiungi"
             onClick={() => void aggiungiColonna()}
             disabled={!nuovaColonna.trim()}
-            className="mt-2 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-slate-100 text-[14.5px] font-semibold text-slate-700 transition hover:bg-slate-200 disabled:opacity-50"
+            className="mt-2 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-muted text-nota font-semibold text-foreground transition hover:bg-superficie-2 disabled:opacity-50"
           >
             <Plus className="size-4" /> Aggiungi colonna
           </button>
@@ -966,7 +966,7 @@ const ColonnaVista = ({
       data-testid={`colonna-${colonna.id}`}
       data-sopra={sopra ? "1" : "0"}
       className={`flex w-[272px] shrink-0 flex-col rounded-2xl border p-3 transition ${
-        sopra ? "border-primary bg-violet-50" : "bg-slate-50"
+        sopra ? "border-primary bg-primary/10" : "bg-muted"
       }`}
     >
       <div className="mb-2 flex items-center justify-between gap-2">
@@ -975,7 +975,7 @@ const ColonnaVista = ({
           type="button"
           data-testid={`colonna-maniglia-${colonna.id}`}
           aria-label={`Sposta la colonna «${colonna.nome}»`}
-          className="shrink-0 cursor-grab rounded p-0.5 text-slate-300 transition hover:text-slate-500"
+          className="shrink-0 cursor-grab rounded p-0.5 text-muted-foreground transition hover:text-muted-foreground"
         >
           <GripVertical className="size-4" />
         </button>
@@ -1008,19 +1008,19 @@ const ColonnaVista = ({
               setRinominando(true);
             }}
             title="Rinomina la colonna"
-            className="group/nome flex min-w-0 flex-1 items-center gap-1.5 rounded px-1 py-0.5 text-left transition hover:bg-white"
+            className="group/nome flex min-w-0 flex-1 items-center gap-1.5 rounded px-1 py-0.5 text-left transition hover:bg-card"
           >
-            <span className="truncate text-[15px] font-bold text-slate-900">
+            <span className="truncate text-[15px] font-bold text-foreground">
               {colonna.nome}
             </span>
-            <Pencil className="size-3 shrink-0 text-slate-300 opacity-0 transition group-hover/nome:opacity-100" />
+            <Pencil className="size-3 shrink-0 text-muted-foreground opacity-0 transition group-hover/nome:opacity-100" />
           </button>
         )}
 
         <div className="flex shrink-0 items-center gap-1">
           <span
             data-testid={`colonna-${colonna.id}-conta`}
-            className="rounded-full bg-white px-2 text-[13px] font-semibold tabular-nums text-slate-500"
+            className="rounded-full bg-card px-2 text-[13px] font-semibold tabular-nums text-muted-foreground"
           >
             {carte.length}
           </span>
@@ -1029,7 +1029,7 @@ const ColonnaVista = ({
             data-testid={`colonna-elimina-${colonna.id}`}
             onClick={onElimina}
             aria-label={`Elimina la colonna «${colonna.nome}»`}
-            className="rounded p-1 text-slate-300 transition hover:bg-rose-50 hover:text-rose-600"
+            className="rounded p-1 text-muted-foreground transition hover:bg-rose-500/10 hover:text-rose-600"
           >
             <Trash2 className="size-3.5" />
           </button>
@@ -1056,7 +1056,7 @@ const ColonnaVista = ({
         type="button"
         data-testid={`carta-da-progetto-${colonna.id}`}
         onClick={() => setPicker((v) => !v)}
-        className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-white/70 text-[13.5px] font-semibold text-slate-600 transition hover:bg-white"
+        className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-white/70 text-min font-semibold text-slate-600 transition hover:bg-white"
       >
         <Layers className="size-3.5" /> Aggiungi un progetto
       </button>

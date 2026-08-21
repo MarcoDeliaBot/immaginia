@@ -50,13 +50,13 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
 
   return (
     <section className="space-y-3 border-t px-4 py-4" data-testid="palette-section">
-      <h3 className="flex items-center gap-2 text-[14.5px] font-semibold text-slate-800">
-        <Palette className="size-4 text-primary" aria-hidden="true" />
+      <h3 className="flex items-center gap-2 text-nota font-semibold text-slate-800">
+        <Palette className="size-4 text-marchio-testo" aria-hidden="true" />
         {t("palette.title")}
       </h3>
 
       <div>
-        <p className="text-[13.5px] font-medium text-slate-600">{t("palette.current")}</p>
+        <p className="text-min font-medium text-slate-600">{t("palette.current")}</p>
         <p className="mt-0.5 text-[13px] leading-5 text-slate-500">
           {t("palette.current.hint")}
         </p>
@@ -84,14 +84,14 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
             ))}
           </div>
         ) : (
-          <p className="mt-2 text-[13.5px] text-slate-500" data-testid="palette-empty">
+          <p className="mt-2 text-min text-slate-500" data-testid="palette-empty">
             {t("palette.empty")}
           </p>
         )}
       </div>
 
       <div>
-        <p className="text-[13.5px] font-medium text-slate-600">{t("palette.themes")}</p>
+        <p className="text-min font-medium text-slate-600">{t("palette.themes")}</p>
         <p className="mt-0.5 text-[13px] leading-5 text-slate-500">{t("palette.themes.hint")}</p>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {TAVOLOZZE.map((tav) => (
@@ -120,7 +120,7 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
       {nota && (
         <p
           data-testid="palette-notice"
-          className="rounded-lg border border-slate-200 px-3 py-2 text-[13.5px] leading-6 text-slate-700"
+          className="rounded-lg border border-slate-200 px-3 py-2 text-min leading-6 text-slate-700"
         >
           {nota}
         </p>

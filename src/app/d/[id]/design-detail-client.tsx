@@ -213,11 +213,11 @@ export function DesignDetailClient({
   }, [design, using, router, t]);
 
   return (
-    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50">
-      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
+    <div className="min-h-[100dvh] overflow-x-clip bg-muted">
+      <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
-            <Sparkles className="size-5 text-primary" />
+          <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
@@ -240,9 +240,9 @@ export function DesignDetailClient({
 
         {state === "notfound" && (
           <div data-testid="design-notfound" className="flex flex-col items-center justify-center py-24 text-center gap-3">
-            <div className="size-20 rounded-3xl bg-slate-100 grid place-items-center text-4xl">🔍</div>
-            <p className="text-[17px] font-semibold text-slate-800">{t("social.design.notFound")}</p>
-            <Link href="/gallery" className="mt-2 h-10 px-5 rounded-xl border bg-white text-[14px] font-medium hover:border-primary/40 transition">
+            <div className="size-20 rounded-3xl bg-muted grid place-items-center text-4xl">🔍</div>
+            <p className="text-[17px] font-semibold text-foreground">{t("social.design.notFound")}</p>
+            <Link href="/gallery" className="mt-2 h-10 px-5 rounded-xl border bg-card text-[14px] font-medium hover:border-primary/40 transition">
               {t("social.explore.title")}
             </Link>
           </div>
@@ -252,7 +252,7 @@ export function DesignDetailClient({
           <>
           <div className="grid min-w-0 gap-5 items-start sm:gap-8 md:grid-cols-2">
             {/* anteprima grande */}
-            <div className="rounded-2xl border bg-white overflow-hidden shadow-sm">
+            <div className="rounded-2xl border bg-card overflow-hidden shadow-sm">
               {design.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={design.thumbnailUrl} alt={design.title} className="w-full object-contain" style={{ aspectRatio: `${design.width}/${design.height}` }} />
@@ -265,7 +265,7 @@ export function DesignDetailClient({
 
             {/* info + azioni */}
             <div className="space-y-5 md:pt-2">
-              <h1 className="text-[24px] font-bold text-slate-900 leading-tight" data-testid="design-title">
+              <h1 className="text-[24px] font-bold text-foreground leading-tight" data-testid="design-title">
                 {design.title}
               </h1>
 
@@ -275,11 +275,11 @@ export function DesignDetailClient({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={design.authorImage} alt="" className="size-8 rounded-full object-cover" />
                   ) : (
-                    <span className="size-8 rounded-full bg-primary/15 text-primary text-[13px] font-semibold grid place-items-center">
+                    <span className="size-8 rounded-full bg-primary/15 text-marchio-testo text-[13px] font-semibold grid place-items-center">
                       {(design.authorName ?? design.authorHandle).slice(0, 1).toUpperCase()}
                     </span>
                   )}
-                  <span className="text-[14px] text-slate-600 group-hover:text-primary transition">
+                  <span className="text-[14px] text-muted-foreground group-hover:text-marchio-testo transition">
                     {design.authorName ?? `@${design.authorHandle}`}
                   </span>
                 </Link>
@@ -290,7 +290,7 @@ export function DesignDetailClient({
                 <div className="space-y-2" data-testid="tags-section">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {tags.map((tg) => (
-                      <span key={tg} data-testid="tag-chip" className="inline-flex items-center rounded-full bg-primary/10 text-primary text-[12.5px] font-medium h-7 pl-2.5 pr-1 gap-0.5">
+                      <span key={tg} data-testid="tag-chip" className="inline-flex items-center rounded-full bg-primary/10 text-marchio-testo text-min font-medium h-7 pl-2.5 pr-1 gap-0.5">
                         <Link href={`/gallery?tag=${encodeURIComponent(tg)}`} className="hover:underline">
                           #{tg}
                         </Link>
@@ -322,7 +322,7 @@ export function DesignDetailClient({
                       }}
                       onBlur={() => tagInput.trim() && addTag(tagInput)}
                       placeholder={t("tags.add")}
-                      className="h-8 w-full max-w-xs px-3 rounded-lg border text-[13.5px] outline-none focus:border-primary/50 transition"
+                      className="h-8 w-full max-w-xs px-3 rounded-lg border text-min outline-none focus:border-primary/50 transition"
                     />
                   )}
                 </div>
@@ -344,7 +344,7 @@ export function DesignDetailClient({
                 <span className="inline-flex items-center gap-1.5" data-testid="use-count">
                   <Copy className="size-4" /> {t("social.usedTimes", { n: design.useCount ?? 0 })}
                 </span>
-                <span className="text-slate-400">{design.width} × {design.height}</span>
+                <span className="text-muted-foreground">{design.width} × {design.height}</span>
               </div>
 
               {/* IL bottone del social: usa come modello */}
@@ -379,14 +379,14 @@ export function DesignDetailClient({
                 data-testid="save-btn"
                 data-saved={saved ? "1" : "0"}
                 onClick={() => setSaveOpen((v) => !v)}
-                className="w-full h-11 rounded-xl border bg-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2 text-slate-700 hover:border-primary/50 hover:bg-slate-50 transition"
+                className="w-full h-11 rounded-xl border bg-card text-nota font-medium inline-flex items-center justify-center gap-2 text-foreground hover:border-primary/50 hover:bg-muted transition"
               >
-                <Bookmark className={cn("size-4", saved && "fill-primary text-primary")} />
+                <Bookmark className={cn("size-4", saved && "fill-primary text-marchio-testo")} />
                 {t("social.save")}
               </button>
               {saveOpen && (
-                <div data-testid="save-panel" className="rounded-xl border bg-white p-3 space-y-1.5">
-                  <p className="text-[13px] font-semibold text-slate-700 px-1 pb-1">
+                <div data-testid="save-panel" className="rounded-xl border bg-card p-3 space-y-1.5">
+                  <p className="text-[13px] font-semibold text-foreground px-1 pb-1">
                     {t("social.save.title")}
                   </p>
                   {cols.map((col) => (
@@ -395,9 +395,9 @@ export function DesignDetailClient({
                       type="button"
                       data-testid={`save-col-${col.id}`}
                       onClick={() => onToggleSave(col)}
-                      className="w-full h-10 px-3 rounded-lg text-left text-[14px] inline-flex items-center gap-2 hover:bg-slate-50 transition"
+                      className="w-full h-10 px-3 rounded-lg text-left text-[14px] inline-flex items-center gap-2 hover:bg-muted transition"
                     >
-                      <Bookmark className={cn("size-4 shrink-0", col.has ? "fill-primary text-primary" : "text-muted-foreground")} />
+                      <Bookmark className={cn("size-4 shrink-0", col.has ? "fill-primary text-marchio-testo" : "text-muted-foreground")} />
                       <span className="flex-1 truncate">{col.name}</span>
                       <span className="text-[12px] text-muted-foreground tabular-nums">{col.itemCount}</span>
                     </button>
@@ -419,7 +419,7 @@ export function DesignDetailClient({
                       data-testid="save-create"
                       disabled={savingNew || !newName.trim()}
                       onClick={onCreateAndSave}
-                      className="h-10 px-3.5 rounded-lg grad-magia text-white text-[13.5px] font-medium inline-flex items-center gap-1 hover:brightness-105 transition disabled:opacity-50"
+                      className="h-10 px-3.5 rounded-lg grad-magia text-white text-min font-medium inline-flex items-center gap-1 hover:brightness-105 transition disabled:opacity-50"
                     >
                       {savingNew ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
                       {t("social.save.create")}

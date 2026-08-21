@@ -110,19 +110,19 @@ export const TemplateCard = ({
           </div>
         )}
         <div className="opacity-0 group-hover:opacity-100 transition absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl backdrop-filter backdrop-blur-sm">
-          <p className="text-white font-medium">
+          <p className="text-primary-foreground font-medium">
             {t("dash.openInEditor")}
           </p>
         </div>
       </div>
       <div className="space-y-1">
-        <p className="text-[14.5px] font-semibold leading-tight text-slate-900">
+        <p className="text-nota font-semibold leading-tight text-foreground">
           {title}
         </p>
         {/* 13px, non 12: è il minimo della regola permanente sui testi. La
             misura sotto il nome era l'unica riga della Dashboard rimasta
             sotto la soglia — trovata misurando, non guardando. */}
-        <p className="text-[13px] text-slate-500 opacity-0 transition group-hover:opacity-100">
+        <p className="text-[13px] text-muted-foreground opacity-0 transition group-hover:opacity-100">
           {description}
         </p>
       </div>

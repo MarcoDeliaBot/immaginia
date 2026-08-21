@@ -202,7 +202,7 @@ export function PlannerThemeTransferPanel({
       data-testid="planner-theme-transfer"
       className={cx("rounded-[24px] border border-border/70 bg-background/90 p-4 shadow-sm sm:p-5", className)}
     >
-      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-primary">{copy.eyebrow}</p>
+      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-marchio-testo">{copy.eyebrow}</p>
       <h3 className="mt-1 text-base font-black tracking-tight text-foreground sm:text-lg">{copy.title}</h3>
       <p className="mt-1 max-w-2xl text-[12px] leading-relaxed text-muted-foreground">{copy.description}</p>
       <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">

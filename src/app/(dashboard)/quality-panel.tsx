@@ -65,9 +65,9 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
   return (
     <section
       data-testid="quality-panel"
-      className="flex flex-col rounded-[18px] border border-[#e7e8ef] bg-white p-[22px] shadow-[0_1px_2px_rgba(16,24,40,0.025)]"
+      className="flex flex-col rounded-[18px] border border-[#e7e8ef] bg-card p-[22px] shadow-[0_1px_2px_rgba(16,24,40,0.025)]"
     >
-      <h2 className="text-[21px] font-bold text-slate-900">{t("quality.title")}</h2>
+      <h2 className="text-[21px] font-bold text-foreground">{t("quality.title")}</h2>
 
       <div className="mt-3.5 flex flex-1 flex-col gap-4 sm:flex-row sm:items-start">
         <div className="flex shrink-0 items-center gap-4">
@@ -86,21 +86,21 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
               />
             </svg>
             <span className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-[27px] font-extrabold leading-none text-slate-900">
+              <span className="text-[27px] font-extrabold leading-none text-foreground">
                 {report.score ?? "—"}
               </span>
               {report.score !== null && (
-                <span className="text-[12px] font-semibold text-slate-400">/100</span>
+                <span className="text-[12px] font-semibold text-muted-foreground">/100</span>
               )}
             </span>
           </div>
           <div>
-            <p className="text-[14px] font-semibold text-slate-500">
+            <p className="text-[14px] font-semibold text-muted-foreground">
               {t("quality.scoreLabel")}
             </p>
             <p
               data-testid="quality-mood"
-              className="mt-0.5 text-[16px] font-bold text-slate-900"
+              className="mt-0.5 text-[16px] font-bold text-foreground"
             >
               {t(qualityMoodKey(report.score) as TranslationKey)}
             </p>
@@ -115,7 +115,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
               data-state={check.state}
               className="flex items-center justify-between gap-2 text-[13px]"
             >
-              <span className={cn("truncate", check.state === "nd" ? "text-slate-400" : "text-slate-700")}>
+              <span className={cn("truncate", check.state === "nd" ? "text-muted-foreground" : "text-foreground")}>
                 {t(QUALITY_LABEL_KEY[check.id] as TranslationKey)}
               </span>
               {check.state === "ok" && (
@@ -128,7 +128,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
                 />
               )}
               {check.state === "nd" && (
-                <span className="flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-slate-400">
+                <span className="flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-muted-foreground">
                   {t("quality.nv")}
                   <Clock3 className="size-4" aria-hidden="true" />
                 </span>
@@ -141,7 +141,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
       {/* Dichiarato dentro il widget, non in una nota di rilascio: chi guarda
           un punteggio deve sapere che cosa NON è stato guardato. */}
       {nd > 0 && (
-        <p data-testid="quality-nd-note" className="mt-auto pt-3 text-[12px] leading-[1.4] text-slate-500">
+        <p data-testid="quality-nd-note" className="mt-auto pt-3 text-[12px] leading-[1.4] text-muted-foreground">
           {t("quality.ndNote", { n: String(nd) })}
         </p>
       )}
@@ -149,7 +149,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
       <Link
         href="/attivita"
         data-testid="quality-open"
-        className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
+        className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-marchio-testo transition hover:text-marchio-testo"
       >
         {t("quality.open")}
         <ArrowRight className="size-4" aria-hidden="true" />

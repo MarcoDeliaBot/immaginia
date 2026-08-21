@@ -66,7 +66,7 @@ const Toggle = ({
       // di default del Button gonfiava il contenuto della sidebar oltre i
       // 360px — bug "box fuori misura" segnalato da Marco, 17/7)
       "w-full justify-start gap-2 font-normal whitespace-normal h-auto min-h-10 py-2 text-left",
-      on && "border-primary/60 bg-primary/5 text-primary",
+      on && "border-primary/60 bg-primary/5 text-marchio-testo",
     )}
   >
     <Icon className="size-4 shrink-0" />
@@ -220,7 +220,7 @@ export const SettingsSidebar = ({
           testid="settings-rail"
           className="p-4"
         >
-          <p className="text-[13.5px] text-muted-foreground leading-snug">
+          <p className="text-min text-muted-foreground leading-snug">
             {t("settings.rail.desc")}
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -391,7 +391,7 @@ export const SettingsSidebar = ({
           title={t("settings.language")}
           className="p-4 border-t"
         >
-          <p className="text-[13.5px] text-muted-foreground">
+          <p className="text-min text-muted-foreground">
             {t("settings.language.desc")}
           </p>
           <LanguageDropdown lang={lang} setLang={setLang} />
@@ -463,13 +463,13 @@ const LanguageDropdown = ({
               className={cn(
                 "w-full flex items-center gap-2.5 rounded-lg px-2.5 h-10 text-[14px] text-left transition",
                 lang === code
-                  ? "bg-primary/5 text-primary font-medium"
+                  ? "bg-primary/5 text-marchio-testo font-medium"
                   : "hover:bg-slate-100",
               )}
             >
               <FlagImg src={flagSrc} emoji={flag} />
               <span className="flex-1">{label}</span>
-              {lang === code && <Check className="size-4 text-primary" />}
+              {lang === code && <Check className="size-4 text-marchio-testo" />}
             </button>
           ))}
         </div>

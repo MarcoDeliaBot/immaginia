@@ -142,7 +142,7 @@ export const StickerSidebar = ({
                 className="relative aspect-square border rounded-lg p-2 hover:border-primary/60 hover:bg-primary/5 transition flex items-center justify-center disabled:opacity-60"
               >
                 {addingFile === s.file ? (
-                  <Loader className="size-5 animate-spin text-primary" />
+                  <Loader className="size-5 animate-spin text-marchio-testo" />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -156,7 +156,7 @@ export const StickerSidebar = ({
             ))}
           </div>
         )}
-        <p className="px-4 pb-4 text-[13.5px] text-muted-foreground">
+        <p className="px-4 pb-4 text-min text-muted-foreground">
           {t("stickers.count", { count: filtered.length })}
         </p>
       </ScrollArea>

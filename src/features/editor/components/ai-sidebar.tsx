@@ -77,7 +77,7 @@ const Action = ({
     data-testid={testid}
     className="w-full text-left flex items-center gap-3 rounded-xl border p-3 hover:border-primary/50 hover:bg-primary/[0.03] transition"
   >
-    <span className="grid place-items-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+    <span className="grid place-items-center size-10 rounded-lg bg-primary/10 text-marchio-testo shrink-0">
       <Icon className="size-5" />
     </span>
     <span className="flex-1 min-w-0">
@@ -483,7 +483,7 @@ export const AiSidebar = ({
             >
               <ChevronLeft className="size-4" /> {t("common.back")}
             </button>
-            <p className="text-[14.5px] font-semibold text-slate-800">
+            <p className="text-nota font-semibold text-slate-800">
               {t("ai.switch.title")}
             </p>
             <p className="text-[13px] text-muted-foreground leading-snug">
@@ -499,11 +499,11 @@ export const AiSidebar = ({
                   className={cn(
                     "rounded-xl border px-1 py-2.5 text-center transition",
                     swPreset?.k === p.k
-                      ? "border-primary bg-primary/5 text-primary"
+                      ? "border-primary bg-primary/5 text-marchio-testo"
                       : "hover:border-primary/50",
                   )}
                 >
-                  <span className="block text-[13.5px] font-medium">
+                  <span className="block text-min font-medium">
                     {t(("dash.preset." + p.k) as any)}
                   </span>
                   <span className="block text-[13px] text-muted-foreground">

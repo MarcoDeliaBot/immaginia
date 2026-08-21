@@ -123,8 +123,8 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
                   : "border-slate-200 hover:bg-slate-50",
               )}
             >
-              <Eraser className="size-5 text-primary" aria-hidden="true" />
-              <span className="text-[14.5px] font-medium">{t("wand.remove")}</span>
+              <Eraser className="size-5 text-marchio-testo" aria-hidden="true" />
+              <span className="text-nota font-medium">{t("wand.remove")}</span>
               <span className="text-[13px] leading-5 text-slate-500">
                 {t("wand.remove.hint")}
               </span>
@@ -141,8 +141,8 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
                   : "border-slate-200 hover:bg-slate-50",
               )}
             >
-              <Scissors className="size-5 text-primary" aria-hidden="true" />
-              <span className="text-[14.5px] font-medium">{t("wand.keep")}</span>
+              <Scissors className="size-5 text-marchio-testo" aria-hidden="true" />
+              <span className="text-nota font-medium">{t("wand.keep")}</span>
               <span className="text-[13px] leading-5 text-slate-500">
                 {t("wand.keep.hint")}
               </span>
@@ -160,7 +160,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
             testid="wand-tolerance"
             onChange={setTolerance}
           />
-          <p className="mt-1 text-[13.5px] leading-6 text-slate-500">
+          <p className="mt-1 text-min leading-6 text-slate-500">
             {t("wand.tolerance.hint")}
           </p>
         </div>
@@ -181,8 +181,8 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
           </span>
         </label>
 
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
-          <Wand2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+          <Wand2 className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("wand.howto")}
         </p>
 

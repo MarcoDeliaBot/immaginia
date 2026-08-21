@@ -57,13 +57,13 @@ export const QuotaAiCard = () => {
   const quasiFinita = dati.percentuale >= 80 && !dati.esaurita;
 
   return (
-    <section className="rounded-2xl border bg-white p-5" data-testid="quota-ai-card">
-      <h2 className="text-[19px] font-bold text-slate-900">Operazioni AI</h2>
-      <p className="mt-1 text-[15px] text-slate-600" data-testid="quota-ai-testo">
+    <section className="rounded-2xl border bg-card p-5" data-testid="quota-ai-card">
+      <h2 className="text-[19px] font-bold text-foreground">Operazioni AI</h2>
+      <p className="mt-1 text-[15px] text-muted-foreground" data-testid="quota-ai-testo">
         Questo mese ne hai usate <strong>{dati.usate}</strong> di {dati.quota}.
       </p>
 
-      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200">
+      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-border">
         <div
           data-testid="quota-ai-barra"
           data-perc={String(dati.percentuale)}
@@ -87,7 +87,7 @@ export const QuotaAiCard = () => {
         </p>
       )}
 
-      <p className="mt-4 border-t pt-4 text-[14px] leading-6 text-slate-600">
+      <p className="mt-4 border-t pt-4 text-[14px] leading-6 text-muted-foreground">
         Contano <strong>generare immagini</strong>, <strong>togliere lo sfondo</strong> e{" "}
         <strong>la gomma magica</strong>: sono le operazioni che passano da un
         fornitore a pagamento. Tradurre, scrivere testi e fare diagrammi{" "}

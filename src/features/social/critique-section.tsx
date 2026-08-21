@@ -123,7 +123,7 @@ export const CritiqueSection = ({
   return (
     <section className="mt-10" data-testid="critique-section">
       <h2 className="flex items-center gap-2 text-[19px] font-semibold text-slate-900">
-        <MessageSquareQuote className="size-5 text-primary" aria-hidden />
+        <MessageSquareQuote className="size-5 text-marchio-testo" aria-hidden />
         {t("critique.title")}
       </h2>
 
@@ -137,7 +137,7 @@ export const CritiqueSection = ({
             {t("critique.summary", { n: summary.count })} · {summary.average}/5
           </p>
           {!summary.reliable && (
-            <p className="mt-1 text-[13.5px] leading-5 text-slate-500">
+            <p className="mt-1 text-min leading-5 text-slate-500">
               {t("critique.unreliable")}
             </p>
           )}
@@ -145,7 +145,7 @@ export const CritiqueSection = ({
             {summary.perAxis.map((entry) => (
               <span
                 key={entry.axis}
-                className="rounded-full bg-white px-2.5 py-0.5 text-[13.5px] text-slate-700 ring-1 ring-slate-200"
+                className="rounded-full bg-white px-2.5 py-0.5 text-min text-slate-700 ring-1 ring-slate-200"
               >
                 {entry.label} {entry.average}/5
               </span>
@@ -156,17 +156,17 @@ export const CritiqueSection = ({
 
       {/* ── Il modulo ── */}
       {isOwner ? (
-        <p data-testid="critique-own" className="mt-3 text-[14.5px] leading-6 text-slate-600">
+        <p data-testid="critique-own" className="mt-3 text-nota leading-6 text-slate-600">
           {t("critique.own")}
         </p>
       ) : !isLoggedIn ? (
-        <p data-testid="critique-login" className="mt-3 text-[14.5px] leading-6 text-slate-600">
+        <p data-testid="critique-login" className="mt-3 text-nota leading-6 text-slate-600">
           {t("critique.login")}
         </p>
       ) : sent ? (
         <p
           data-testid="critique-sent"
-          className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14.5px] leading-6 text-emerald-800"
+          className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-nota leading-6 text-emerald-800"
         >
           {t("critique.sent")}
         </p>
@@ -177,7 +177,7 @@ export const CritiqueSection = ({
           <div className="mt-3 flex flex-col gap-2">
             {CRITIQUE_AXES.map((axis) => (
               <div key={axis} className="flex flex-wrap items-center gap-2">
-                <span className="min-w-32 text-[14.5px] text-slate-700">
+                <span className="min-w-32 text-nota text-slate-700">
                   {AXIS_LABELS[axis]}
                 </span>
                 <span className="flex gap-1" data-testid={`critique-axis-${axis}`}>
@@ -190,7 +190,7 @@ export const CritiqueSection = ({
                       data-testid={`critique-${axis}-${value}`}
                       onClick={() => setAxes({ ...axes, [axis]: value })}
                       className={cn(
-                        "size-10 rounded-lg border text-[14.5px] font-medium transition",
+                        "size-10 rounded-lg border text-nota font-medium transition",
                         axes[axis] === value
                           ? "border-primary bg-primary text-white"
                           : "border-slate-300 text-slate-700 hover:bg-slate-50",
@@ -205,7 +205,7 @@ export const CritiqueSection = ({
           </div>
 
           <label className="mt-4 block">
-            <span className="text-[14.5px] font-medium text-slate-700">
+            <span className="text-nota font-medium text-slate-700">
               {t("critique.strength")}
             </span>
             <textarea
@@ -214,12 +214,12 @@ export const CritiqueSection = ({
               maxLength={1200}
               data-testid="critique-strength"
               onChange={(event) => setStrength(event.target.value)}
-              className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-[14.5px] leading-6"
+              className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-nota leading-6"
             />
           </label>
 
           <label className="mt-3 block">
-            <span className="text-[14.5px] font-medium text-slate-700">
+            <span className="text-nota font-medium text-slate-700">
               {t("critique.suggestion")}
             </span>
             <textarea
@@ -228,7 +228,7 @@ export const CritiqueSection = ({
               maxLength={1200}
               data-testid="critique-suggestion"
               onChange={(event) => setSuggestion(event.target.value)}
-              className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-[14.5px] leading-6"
+              className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-nota leading-6"
             />
           </label>
 
@@ -247,7 +247,7 @@ export const CritiqueSection = ({
             disabled={busy}
             data-testid="critique-send"
             onClick={() => void send()}
-            className="mt-4 rounded-lg bg-slate-900 px-4 py-2.5 text-[14.5px] font-medium text-white disabled:opacity-50"
+            className="mt-4 rounded-lg bg-slate-900 px-4 py-2.5 text-nota font-medium text-white disabled:opacity-50"
           >
             {t("critique.send")}
           </button>
@@ -259,7 +259,7 @@ export const CritiqueSection = ({
         {t("critique.received")}
       </h3>
       {list.length === 0 ? (
-        <p data-testid="critique-none" className="mt-2 text-[14.5px] leading-6 text-slate-600">
+        <p data-testid="critique-none" className="mt-2 text-nota leading-6 text-slate-600">
           {t("critique.none")}
         </p>
       ) : (
@@ -271,23 +271,23 @@ export const CritiqueSection = ({
               className="rounded-xl border border-slate-200 p-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[14.5px] font-medium text-slate-800">
+                <span className="text-nota font-medium text-slate-800">
                   {entry.authorHandle ? `@${entry.authorHandle}` : entry.authorName || "—"}
                 </span>
-                <span className="text-[13.5px] text-slate-500">{entry.createdAt}</span>
+                <span className="text-min text-slate-500">{entry.createdAt}</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {CRITIQUE_AXES.map((axis) => (
                   <span
                     key={axis}
-                    className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[13.5px] text-slate-700"
+                    className="rounded-full bg-slate-100 px-2.5 py-0.5 text-min text-slate-700"
                   >
                     {AXIS_LABELS[axis]} {entry.axes?.[axis] ?? "—"}/5
                   </span>
                 ))}
               </div>
-              <p className="mt-2 text-[14.5px] leading-6 text-slate-800">{entry.strength}</p>
-              <p className="mt-1 text-[14.5px] leading-6 text-slate-600">{entry.suggestion}</p>
+              <p className="mt-2 text-nota leading-6 text-slate-800">{entry.strength}</p>
+              <p className="mt-1 text-nota leading-6 text-slate-600">{entry.suggestion}</p>
             </li>
           ))}
         </ul>

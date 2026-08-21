@@ -62,26 +62,26 @@ export const FeedbackDialog = ({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/45 p-4">
+    <div className="fixed inset-0 z-[95] flex items-center justify-center bg-[var(--sovrapposizione)] p-4">
       <div
         data-testid="feedback-dialog"
-        className="w-full max-w-[480px] max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[90vh] overflow-y-auto rounded-2xl bg-card p-5 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3">
-          <h3 className="flex items-center gap-2 text-[18px] font-semibold text-slate-800">
-            <MessageSquareHeart className="size-5 text-primary" />
+          <h3 className="flex items-center gap-2 text-[18px] font-semibold text-foreground">
+            <MessageSquareHeart className="size-5 text-marchio-testo" />
             {t("feedback.title")}
           </h3>
           <button
             type="button"
             aria-label="close"
             onClick={onClose}
-            className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+            className="rounded-md p-1 text-muted-foreground hover:bg-muted"
           >
             <X className="size-4" />
           </button>
         </div>
-        <p className="mt-1.5 text-[13.5px] leading-snug text-muted-foreground">
+        <p className="mt-1.5 text-min leading-snug text-muted-foreground">
           {t("feedback.desc")}
         </p>
         <textarea

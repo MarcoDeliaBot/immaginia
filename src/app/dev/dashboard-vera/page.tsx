@@ -73,7 +73,7 @@ export default function DashboardVeraPreview() {
             login questo non c'è, e l'asserzione fallisce invece di dichiarare
             «nessun difetto» su una schermata vuota. */}
         <div data-testid="dashboard-autenticata">
-          <h1 className="text-[22px] font-bold text-slate-900">
+          <h1 className="text-[22px] font-bold text-foreground">
             Buonasera, Persona.
           </h1>
           <div className="mt-4">

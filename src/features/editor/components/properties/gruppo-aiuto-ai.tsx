@@ -1,0 +1,170 @@
+"use client";
+
+import { fabric } from "fabric";
+import { Layers, Sparkles, SquareSplitHorizontal } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { isText } from "@/features/editor/components/properties/property-labels";
+import {
+  Gruppo,
+  PropertySection as Section,
+} from "@/features/editor/components/properties/property-sections";
+import type { ActiveTool } from "@/features/editor/types";
+import { useI18n } from "@/lib/i18n";
+
+// ──────────────────────────────────────────────────────────────────────────
+// AIUTO DALL'AI — riscrivi e traduci sul testo; rimuovi sfondo, ingrandisci,
+// leggi il testo e Livelli Magici sulle immagini.
+//
+// ⚠️ E' L'UNICO DEI QUATTRO GRUPPI CHE PUO' ESSERE VUOTO. Su un video, su un
+// gruppo, su una selezione multipla e su una forma qui sotto non c'e' niente
+// — e allora il titolo NON compare affatto. Un titolo con niente sotto e'
+// peggio di nessun titolo: promette un comando che non esiste.
+//
+// I gestori restano tutti in `properties-panel.tsx`, dove hanno sempre
+// abitato: qui arrivano gia' fatti. Delle due mutazioni dell'AI passa il
+// solo `isPending`, perche' e' l'unica cosa che questa schermata guarda.
+// ──────────────────────────────────────────────────────────────────────────
+export const GruppoAiutoAi = ({
+  selected,
+  onChangeActiveTool,
+  rewritePending,
+  translatePending,
+  lang,
+  setLang,
+  aiMsg,
+  onRewrite,
+  onTranslate,
+  upscaling,
+  upMsg,
+  onUpscale,
+  ocrBusy,
+  ocrMsg,
+  onOcr,
+  lmBusy,
+  lmMsg,
+  onMagicLayers,
+}: {
+  selected: fabric.Object;
+  onChangeActiveTool: (tool: ActiveTool) => void;
+  rewritePending: boolean;
+  translatePending: boolean;
+  lang: string;
+  setLang: (v: string) => void;
+  aiMsg: string;
+  onRewrite: () => void;
+  onTranslate: () => void;
+  upscaling: boolean;
+  upMsg: string | null;
+  onUpscale: () => void;
+  ocrBusy: boolean;
+  ocrMsg: string;
+  onOcr: () => void;
+  lmBusy: boolean;
+  lmMsg: string;
+  onMagicLayers: () => void;
+}) => {
+  const { t } = useI18n();
+  const testo = isText(selected.type);
+  const immagine = selected.type === "image";
+
+  return (
+    <Gruppo id="aiutoAi" titolo="Aiuto dall'AI" vuoto={!testo && !immagine}>
+      {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
+      {testo && (
+        <Section id="aiActionsText" title={t("props.aiActions")}>
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            disabled={rewritePending}
+            onClick={onRewrite}
+          >
+            <Sparkles className="size-4 text-marchio-testo" />
+            {rewritePending ? t("props.ai.rewriting") : t("props.ai.rewrite")}
+          </Button>
+          <div className="flex gap-1.5">
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value)}
+              className="h-9 rounded-md border bg-transparent px-2 text-xs flex-1"
+            >
+              <option value="inglese">{t("props.ai.lang.en")}</option>
+              <option value="spagnolo">{t("props.ai.lang.es")}</option>
+              <option value="francese">{t("props.ai.lang.fr")}</option>
+              <option value="tedesco">{t("props.ai.lang.de")}</option>
+              <option value="portoghese">{t("props.ai.lang.pt")}</option>
+              <option value="italiano">{t("props.ai.lang.it")}</option>
+            </select>
+            <Button
+              variant="outline"
+              className="gap-1.5"
+              disabled={translatePending}
+              onClick={onTranslate}
+            >
+              {translatePending ? "…" : t("props.ai.translate")}
+            </Button>
+          </div>
+          {aiMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug">{aiMsg}</p>
+          )}
+        </Section>
+      )}
+
+      {immagine && (
+        <Section id="aiActionsImg" title={t("props.aiActions")}>
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            onClick={() => onChangeActiveTool("remove-bg")}
+          >
+            <SquareSplitHorizontal className="size-4 text-marchio-testo" />
+            {t("removeBg.action")}
+          </Button>
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            disabled={upscaling}
+            onClick={onUpscale}
+          >
+            <Sparkles className="size-4 text-marchio-testo" />
+            {upscaling ? t("props.upscale.enhancing") : t("props.upscale.action")}
+          </Button>
+          {upMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug">{upMsg}</p>
+          )}
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            disabled={ocrBusy}
+            onClick={onOcr}
+            data-testid="ocr-action"
+          >
+            <SquareSplitHorizontal className="size-4 text-marchio-testo rotate-90" />
+            {ocrBusy ? t("props.ocr.busy") : t("props.ocr.action")}
+          </Button>
+          {ocrMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="ocr-msg">{ocrMsg}</p>
+          )}
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            disabled={lmBusy}
+            onClick={onMagicLayers}
+            data-testid="magic-layers-action"
+          >
+            <Layers className="size-4 text-marchio-testo" />
+            {lmBusy ? t("props.magicLayers.busy") : t("props.magicLayers.action")}
+          </Button>
+          {lmMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="lm-msg">{lmMsg}</p>
+          )}
+          {!lmMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug">
+              {t("props.magicLayers.desc")}
+            </p>
+          )}
+        </Section>
+      )}
+    </Gruppo>
+  );
+};

@@ -80,27 +80,27 @@ export default async function ArticoloPage({
   if (!a) notFound();
 
   return (
-    <main lang={a.lang} data-testid="blog-article" className="min-h-screen bg-white">
-      <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso={`/blog/${a.slug}`} foglia={a.titolo} className="flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" /></div>
+    <main lang={a.lang} data-testid="blog-article" className="min-h-screen bg-background">
+      <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso={`/blog/${a.slug}`} foglia={a.titolo} className="flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground" /></div>
       <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
           <Wordmark href="/" className="text-2xl" />
           <Link
             href="/blog"
-            className="text-[15px] font-semibold text-slate-600 hover:text-slate-900"
+            className="text-[15px] font-semibold text-muted-foreground hover:text-foreground"
           >
             ← Tutti gli articoli
           </Link>
         </header>
 
         <article className="mt-10">
-          <p className="text-[13.5px] font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-min font-semibold uppercase tracking-wide text-muted-foreground">
             {dataLeggibile(a.data, a.lang)}
           </p>
-          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-foreground sm:text-5xl">
             {a.titolo}
           </h1>
-          <p className="mt-5 text-[19px] leading-8 text-slate-600">{a.descrizione}</p>
+          <p className="mt-5 text-[19px] leading-8 text-muted-foreground">{a.descrizione}</p>
 
           {/* Il perché delle scelte (spazio riservato, `alt`, `eager`) sta nel
               componente: è condiviso con l'indice e con la pagina di anteprima. */}
@@ -116,7 +116,7 @@ export default async function ArticoloPage({
         {/* L'invito sta in FONDO, dopo la risposta. In cima sarebbe una
             richiesta prima di aver dato niente — e chi arriva da una ricerca e'
             venuto per la misura, non per iscriversi. */}
-        <aside className="mt-12 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 p-7 text-white">
+        <aside className="mt-12 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 p-7 text-primary-foreground">
           {/* ⚠️ IL TESTO E' GENERICO, E LO E' DIVENTATO IL 13/8 (voce 74).
               Diceva «Queste misure sono gia' dentro Immaginia / Scegli il
               social, non i pixel»: scritto quando di articoli ce n'era uno
@@ -133,9 +133,11 @@ export default async function ArticoloPage({
             Editor grafico completo, nel browser. Gratis, senza installare
             niente.
           </p>
+          {/* Riquadro chiaro sopra il gradiente del marchio: quel gradiente e' identico
+              di giorno e di notte, percio' qui il colore fisso e' quello giusto. */}
           <Link
             href="/demo"
-            className="mt-5 inline-block rounded-xl bg-white px-6 py-3 text-[16px] font-bold text-violet-700 transition hover:bg-white/90"
+            className="mt-5 inline-block rounded-xl bg-white px-6 py-3 text-[16px] font-bold text-marchio-testo transition hover:bg-card/90"
           >
             Provalo adesso
           </Link>

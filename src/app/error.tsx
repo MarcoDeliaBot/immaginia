@@ -81,7 +81,7 @@ export default function AppError({
       data-testid="app-error-boundary"
       className="grid min-h-screen place-items-center bg-gradient-to-br from-violet-50 via-white to-orange-50 p-5"
     >
-      <section className="w-full max-w-xl overflow-hidden rounded-3xl border bg-white shadow-2xl">
+      <section className="w-full max-w-xl overflow-hidden rounded-3xl border bg-card shadow-2xl">
         <div className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-400 px-7 py-8 text-white">
           <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-white/20">
             <AlertTriangle className="size-6" />
@@ -99,7 +99,7 @@ export default function AppError({
         </div>
 
         <div className="space-y-5 p-7">
-          <p className="rounded-xl bg-slate-50 px-3 py-2 font-mono text-xs text-slate-500">
+          <p className="rounded-xl bg-muted px-3 py-2 font-mono text-xs text-muted-foreground">
             Immaginia · {reference}
           </p>
 
@@ -126,7 +126,7 @@ export default function AppError({
               variant="ghost"
               disabled={reporting || reported}
               onClick={() => void report()}
-              className="gap-2 text-primary hover:bg-primary/10 hover:text-primary"
+              className="gap-2 text-marchio-testo hover:bg-primary/10 hover:text-marchio-testo"
             >
               {reporting ? (
                 <Loader2 className="size-4 animate-spin" />

@@ -222,7 +222,7 @@ export const FrameSidebar = ({
           </label>
 
           <label
-            className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-[13.5px] font-medium text-slate-600 transition hover:border-primary/60 hover:text-primary"
+            className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-min font-medium text-slate-600 transition hover:border-primary/60 hover:text-marchio-testo"
             data-testid="collage-fill-all"
           >
             <ImagePlus className="size-4" aria-hidden />
@@ -249,7 +249,7 @@ export const FrameSidebar = ({
               role="status"
               aria-live="polite"
               className={cn(
-                "mt-2 text-[13.5px] leading-6",
+                "mt-2 text-min leading-6",
                 collageStato === "errore" ? "text-red-600" : "text-slate-700",
               )}
             >
@@ -293,7 +293,7 @@ export const FrameSidebar = ({
                 <span className="mt-1 block text-[13px] leading-4 text-slate-700">
                   {layout.label}
                 </span>
-                <span className="text-[12.5px] text-slate-500">
+                <span className="text-min text-slate-500">
                   {t("collage.slots", { n: layout.slots })}
                 </span>
               </button>
@@ -389,7 +389,7 @@ export const FrameSidebar = ({
               <span />
             </div>
 
-            <label className="mt-4 block text-[13.5px] font-medium text-slate-600">
+            <label className="mt-4 block text-min font-medium text-slate-600">
               {t("frames.zoom")}
             </label>
             {/* La chiave è l'identità della cornice: cambiando cornice il
@@ -431,7 +431,7 @@ export const FrameSidebar = ({
             className={cn(
               "w-full flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs transition",
               hasActiveFrame
-                ? "border-primary/50 text-primary hover:bg-primary/5"
+                ? "border-primary/50 text-marchio-testo hover:bg-primary/5"
                 : "border-dashed text-muted-foreground",
             )}
           >
@@ -451,14 +451,14 @@ export const FrameSidebar = ({
               {t("frames.clear")}
             </button>
           )}
-          <p className="text-[13.5px] text-muted-foreground">
+          <p className="text-min text-muted-foreground">
             {t("frames.hint")}
           </p>
         </div>
 
         {/* Forme base */}
         <div className="px-4 pt-3 pb-1">
-          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-min font-mono uppercase tracking-wider text-muted-foreground">
             {t("frames.shapes")}
           </p>
         </div>
@@ -478,7 +478,7 @@ export const FrameSidebar = ({
 
         {/* Lettere A-Z */}
         <div className="px-4 pt-1 pb-1">
-          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-min font-mono uppercase tracking-wider text-muted-foreground">
             {t("frames.letters")}
           </p>
         </div>
@@ -498,7 +498,7 @@ export const FrameSidebar = ({
 
         {/* Cifre 0-9 */}
         <div className="px-4 pt-1 pb-1">
-          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-min font-mono uppercase tracking-wider text-muted-foreground">
             {t("frames.numbers")}
           </p>
         </div>

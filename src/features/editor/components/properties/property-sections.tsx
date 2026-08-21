@@ -38,16 +38,32 @@ import {
 import { isText as isTextObject } from "@/features/editor/components/properties/property-labels";
 import { cn } from "@/lib/utils";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
+import {
+  ANTEPRIME_EFFETTI,
+  FAMIGLIE_EFFETTI,
+  type AnteprimaEffetto,
+} from "@/features/editor/catalogs/anteprime-effetti";
 
 export const PropertySection = ({
   id,
   title,
   testid,
+  valore,
   children,
 }: {
   id: string;
   title: string;
   testid?: string;
+  /**
+   * IL VALORE, A DESTRA DEL TITOLO (21/8).
+   *
+   * ⚠️ Serve a sezione CHIUSA, ed è lì che si vede la differenza: prima, per
+   * sapere a che opacità si era, bisognava aprire «Opacità», guardare e
+   * richiudere. Tre gesti per leggere un numero. Ora il numero è già lì.
+   * In parole, mai in codice: «bianco», non il suo codice esadecimale (regola 11).
+   * Chi non ha un valore da dire non passa niente e la riga resta com'era.
+   */
+  valore?: string;
   children: React.ReactNode;
 }) => {
   const [open, setOpen] = useState(() => {
@@ -75,17 +91,132 @@ export const PropertySection = ({
         className="flex w-full items-center justify-between gap-2 text-left"
       >
         <h4 className="text-[15px] font-semibold text-slate-800">{title}</h4>
-        <ChevronDown
-          className={cn(
-            "size-4 shrink-0 text-slate-400 transition",
-            !open && "-rotate-90",
-          )}
-        />
+        <span className="flex min-w-0 items-center gap-1.5">
+          {valore ? (
+            <span
+              data-testid={`val-${id}`}
+              className="truncate text-min text-muted-foreground"
+            >
+              {valore}
+            </span>
+          ) : null}
+          <ChevronDown
+            className={cn(
+              "size-4 shrink-0 text-slate-400 transition",
+              !open && "-rotate-90",
+            )}
+          />
+        </span>
       </button>
       {open && <div className="space-y-3">{children}</div>}
     </div>
   );
 };
+
+/**
+ * IL TITOLO DI UN GRUPPO DI SEZIONI (21/8).
+ *
+ * ⚠️ NON È CLICCABILE, ed è voluto: è un'etichetta, non un comando. Le
+ * sezioni che stanno sotto restano apribili una per una come sempre. Un
+ * titolo che si apre avrebbe raddoppiato i gesti per arrivare a un cursore
+ * — due clic invece di uno — e il pannello esiste per toglierne.
+ *
+ * ⚠️ E un gruppo VUOTO non compare. Su un video, «Aiuto dall'AI» non ha
+ * niente sotto: mostrarne il titolo prometterebbe comandi che non ci sono.
+ */
+export const Gruppo = ({
+  id,
+  titolo,
+  vuoto,
+  children,
+}: {
+  id: string;
+  titolo: string;
+  vuoto?: boolean;
+  children: React.ReactNode;
+}) => {
+  if (vuoto) return null;
+  return (
+    <section className="space-y-5" data-testid={`gruppo-${id}`}>
+      <h3 className="text-min font-semibold uppercase tracking-wide text-muted-foreground">
+        {titolo}
+      </h3>
+      {children}
+    </section>
+  );
+};
+
+/** Il titolo di una famiglia di effetti, con sotto la sua griglia a quattro. */
+export const FamigliaEffetti = ({
+  titolo,
+  children,
+}: {
+  titolo: string;
+  children: React.ReactNode;
+}) => (
+  <div className="mt-2 space-y-1.5">
+    <span className="block text-min font-medium text-muted-foreground">
+      {titolo}
+    </span>
+    <div className="grid grid-cols-4 gap-1">{children}</div>
+  </div>
+);
+
+/**
+ * UN RIQUADRO DI EFFETTO: «Aa» con l'effetto addosso, il nome sotto.
+ *
+ * ⚠️ L'anteprima è SOLO un'anteprima — CSS statico preso da
+ * `catalogs/anteprime-effetti.ts`, non il motore che disegna sulla tela.
+ *
+ * ⚠️ Il selezionato si dice con fondo tenue del marchio, bordo del marchio e
+ * anello morbido, non col pieno: sopra un pieno viola l'anteprima non si
+ * vedrebbe più, e le trame — che si disegnano con `currentColor` —
+ * diventerebbero bianche su viola invece che scure su chiaro.
+ */
+export const TesseraEffetto = ({
+  nome,
+  anteprima,
+  attiva,
+  testid,
+  onClick,
+}: {
+  nome: string;
+  anteprima?: AnteprimaEffetto;
+  attiva: boolean;
+  testid?: string;
+  onClick: () => void;
+}) => (
+  <button
+    type="button"
+    data-testid={testid}
+    aria-pressed={attiva}
+    onClick={onClick}
+    className={cn(
+      "rounded-8 border px-1 pb-1 pt-1.5 text-foreground transition",
+      attiva
+        ? "border-primary bg-primary/10 shadow-alone"
+        : "hover:border-primary/50",
+    )}
+  >
+    <span className="mb-1 flex h-7 items-center justify-center overflow-hidden text-forte font-semibold leading-none">
+      <span className="inline-block" style={anteprima?.testo}>
+        {anteprima?.seconda ? (
+          <>
+            A
+            <span className="inline-block" style={anteprima.seconda}>
+              a
+            </span>
+          </>
+        ) : (
+          "Aa"
+        )}
+      </span>
+    </span>
+    <span className="block break-words text-min leading-tight text-muted-foreground">
+      {nome}
+    </span>
+  </button>
+);
 
 const BORDER_SWATCHES = [
   "#1A1533",
@@ -395,15 +526,16 @@ export const TextShapePicker = ({
   curve: number;
   onChange: (shape: TextShape, curve: number) => void;
 }) => (
-  <div className="mt-2 grid grid-cols-4 gap-1">
+  <FamigliaEffetti titolo={FAMIGLIE_EFFETTI.forme}>
     {TEXT_SHAPES.map((s) => {
       const attiva = shape === s.value && curve !== 0;
       return (
-        <button
+        <TesseraEffetto
           key={s.value}
-          type="button"
-          data-testid={`shape-${s.value}`}
-          aria-pressed={attiva}
+          testid={`shape-${s.value}`}
+          nome={s.label}
+          anteprima={ANTEPRIME_EFFETTI[s.value]}
+          attiva={attiva}
           onClick={() => {
             // ⚠️ A INTERRUTTORE, come le altre due file (voce 189, 20/8).
             // Prima questo ramo non c'era: ripremere la voce attiva la
@@ -413,16 +545,10 @@ export const TextShapePicker = ({
             editor?.setTextShape(attiva ? null : s.value);
             onChange(s.value, attiva ? 0 : (editor?.getTextCurve() ?? 50));
           }}
-          className={cn(
-            "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
-            attiva ? "border-primary bg-primary text-white" : "hover:border-primary/50",
-          )}
-        >
-          {s.label}
-        </button>
+        />
       );
     })}
-  </div>
+  </FamigliaEffetti>
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -442,33 +568,30 @@ export const FilaInterruttori = <T extends string>({
   voci,
   attiva,
   prefisso,
+  titolo,
   onScegli,
 }: {
   voci: readonly { value: T; label: string }[];
   attiva: T | null;
   prefisso: string;
+  titolo: string;
   onScegli: (v: T | null) => void;
 }) => (
-  <div className="mt-2 grid grid-cols-4 gap-1">
+  <FamigliaEffetti titolo={titolo}>
     {voci.map((x) => {
       const accesa = attiva === x.value;
       return (
-        <button
+        <TesseraEffetto
           key={x.value}
-          type="button"
-          data-testid={`${prefisso}-${x.value}`}
-          aria-pressed={accesa}
+          testid={`${prefisso}-${x.value}`}
+          nome={x.label}
+          anteprima={ANTEPRIME_EFFETTI[x.value]}
+          attiva={accesa}
           onClick={() => onScegli(accesa ? null : x.value)}
-          className={cn(
-            "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
-            accesa ? "border-primary bg-primary text-white" : "hover:border-primary/50",
-          )}
-        >
-          {x.label}
-        </button>
+        />
       );
     })}
-  </div>
+  </FamigliaEffetti>
 );
 
 export const TextTexturePicker = ({
@@ -484,6 +607,7 @@ export const TextTexturePicker = ({
     voci={TEXT_TEXTURES}
     attiva={texture}
     prefisso="texture"
+    titolo={FAMIGLIE_EFFETTI.trame}
     onScegli={(v) => {
       editor?.setTextTexture(v);
       onChange(v);
@@ -505,6 +629,7 @@ export const TextMeshPicker = ({
     voci={TEXT_MESHES}
     attiva={mesh}
     prefisso="mesh"
+    titolo={FAMIGLIE_EFFETTI.deformazioni}
     onScegli={(v) => {
       editor?.setTextMesh(v);
       onChange(v);
@@ -572,7 +697,7 @@ export const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
           </button>
         </Hint>
       </div>
-      <p className="text-[13.5px] text-muted-foreground">
+      <p className="text-min text-muted-foreground">
         {count <= 1
           ? t("props.align.one")
           : t("props.align.many", { count })}
@@ -644,7 +769,11 @@ export const BlendSection = ({
   }, [selected, editor]);
 
   return (
-  <PropertySection id="blend" title={t("toolbar.blend")}>
+  <PropertySection
+    id="blend"
+    title={t("toolbar.blend")}
+    valore={BLEND_MODES.find((mode) => mode.id === value)?.label}
+  >
     <div className="flex flex-wrap gap-2">
       {BLEND_MODES.map((mode) => (
         <button
@@ -668,13 +797,13 @@ export const BlendSection = ({
         </button>
       ))}
     </div>
-    <p className="mt-2 text-[13.5px] leading-6 text-slate-500">
+    <p className="mt-2 text-min leading-6 text-slate-500">
       {BLEND_MODES.find((mode) => mode.id === value)?.hint}
     </p>
     {notice && (
       <p
         data-testid="blend-notice"
-        className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13.5px] leading-6 text-amber-900"
+        className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-min leading-6 text-amber-900"
       >
         {notice}
       </p>
@@ -722,21 +851,25 @@ export const ContrastSection = ({
   if (!verdict) return null;
   const bad = verdict.level === "insufficiente";
 
+  // ⚠️ NIENTE PIÙ FISARMONICA (21/8). La leggibilità non è una sezione da
+  // aprire: è un semaforo. Stava in fondo, chiusa, e chi non la apriva non
+  // sapeva di avere un testo illeggibile — cioè proprio chi ne aveva
+  // bisogno. Ora è una striscia sempre in vista, subito sotto il nome
+  // dell'oggetto: non si apre, si guarda. Verde e rossa erano già i colori
+  // giusti, e il riquadro è quello di prima: qui cambia solo dove sta.
   return (
-    <PropertySection id="contrast" title="Leggibilità">
-      <p
-        data-testid="contrast-verdict"
-        data-level={verdict.level}
-        className={cn(
-          "rounded-lg border px-3 py-2 text-[13.5px] leading-6",
-          bad
-            ? "border-rose-300 bg-rose-50 text-rose-800"
-            : "border-emerald-300 bg-emerald-50 text-emerald-800",
-        )}
-      >
-        {bad ? "⚠️ " : "✅ "}
-        {verdict.messaggio}
-      </p>
-    </PropertySection>
+    <p
+      data-testid="contrast-verdict"
+      data-level={verdict.level}
+      className={cn(
+        "rounded-lg border px-3 py-2 text-min leading-6",
+        bad
+          ? "border-rose-300 bg-rose-50 text-rose-800"
+          : "border-emerald-300 bg-emerald-50 text-emerald-800",
+      )}
+    >
+      {bad ? "⚠️ " : "✅ "}
+      {verdict.messaggio}
+    </p>
   );
 };

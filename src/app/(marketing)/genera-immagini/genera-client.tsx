@@ -1,5 +1,9 @@
 "use client";
 
+/* Pagina d'atterraggio a fondo scuro fisso: questo guscio resta scuro di giorno
+ * e di notte, per scelta. I colori chiari qui dentro NON passano dai token
+ * apposta: se prendessero il tema, di giorno diventerebbero scuri su scuro. */
+
 // ─────────────────────────────────────────────────────────────────────────────
 // GENERATORE DI IMMAGINI — la pagina pubblica dello strumento.
 //
@@ -592,7 +596,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             {advice.map((line) => (
               <li
                 key={line}
-                className="rounded-lg border border-amber-800/60 bg-amber-950/40 px-4 py-2.5 text-[14.5px] leading-6 text-amber-200"
+                className="rounded-lg border border-amber-800/60 bg-amber-950/40 px-4 py-2.5 text-nota leading-6 text-amber-200"
               >
                 {line}
               </li>
@@ -651,7 +655,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
             <p className="text-[15px] font-semibold text-white">Stile</p>
-            <p className="mt-0.5 text-[13.5px] leading-5 text-slate-400">
+            <p className="mt-0.5 text-min leading-5 text-slate-400">
               È un suggerimento aggiunto alla descrizione, non un filtro
               applicato dopo.
             </p>
@@ -664,7 +668,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   data-testid={`genera-style-${entry.id}`}
                   onClick={() => setStyle(entry.id)}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-[14.5px] font-medium transition",
+                    "rounded-full border px-4 py-2 text-nota font-medium transition",
                     style === entry.id
                       ? "border-violet-400 bg-violet-600 text-white"
                       : "border-white/15 text-slate-300 hover:bg-white/10",
@@ -678,7 +682,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
 
           <div>
             <p className="text-[15px] font-semibold text-white">Proporzioni</p>
-            <p className="mt-0.5 text-[13.5px] leading-5 text-slate-400">
+            <p className="mt-0.5 text-min leading-5 text-slate-400">
               {size.width}×{size.height} pixel — la misura arriva al modello,
               non è un ritaglio successivo.
             </p>
@@ -691,7 +695,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   data-testid={`genera-ratio-${entry.id}`}
                   onClick={() => setRatio(entry.id)}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-[14.5px] font-medium transition",
+                    "rounded-full border px-4 py-2 text-nota font-medium transition",
                     ratio === entry.id
                       ? "border-violet-400 bg-violet-600 text-white"
                       : "border-white/15 text-slate-300 hover:bg-white/10",
@@ -732,7 +736,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             </button>
           )}
           {busy && (
-            <span className="text-[14.5px] text-slate-400">
+            <span className="text-nota text-slate-400">
               Di solito servono 10–30 secondi.
             </span>
           )}
@@ -779,7 +783,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           <h2 className="text-[22px] font-bold text-white">
             Immagini generate in questa sessione
           </h2>
-          <p className="mt-1 text-[14.5px] leading-6 text-slate-400">
+          <p className="mt-1 text-nota leading-6 text-slate-400">
             Non sono salvate da nessuna parte: scarica quelle che vuoi tenere
             prima di chiudere la pagina.
           </p>
@@ -821,7 +825,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     <a
                       href={image.url}
                       download={`immaginia-${image.ratio}.png`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-[14.5px] font-medium text-slate-200 transition hover:bg-white/10"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-slate-200 transition hover:bg-white/10"
                     >
                       <Download className="size-4" aria-hidden="true" />
                       Scarica
@@ -831,7 +835,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                       disabled={apertura === image.id}
                       data-testid="genera-apri-editor"
                       onClick={() => void apriNellEditor(image)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-[14.5px] font-medium text-white transition hover:bg-white/20 disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-nota font-medium text-white transition hover:bg-white/20 disabled:opacity-50"
                     >
                       {apertura === image.id ? (
                         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -859,7 +863,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             <History className="size-5 text-violet-300" aria-hidden="true" />
             Le tue ultime richieste
           </h2>
-          <p className="mt-1 text-[14.5px] leading-6 text-slate-400">
+          <p className="mt-1 text-nota leading-6 text-slate-400">
             Restano su questo computer, non sui nostri server. Le immagini no:
             solo il testo con cui le hai chieste.
           </p>
@@ -889,7 +893,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     setRatio(voce.ratio);
                     if (isLoggedIn) void generate();
                   }}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-[14.5px] font-medium text-slate-200 transition hover:bg-white/10"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-slate-200 transition hover:bg-white/10"
                 >
                   <RotateCcw className="size-4" aria-hidden="true" />
                   Rigenera
@@ -911,7 +915,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             <ImageIcon className="size-5 text-violet-300" aria-hidden="true" />
             Le tue immagini
           </h2>
-          <p className="mt-2 text-[15.5px] leading-7 text-slate-400">
+          <p className="mt-2 text-base leading-7 text-slate-400">
             Conservate per te: le ritrovi qui anche domani. Teniamo le ultime{" "}
             {TETTO_IMMAGINI_PRO} — quando ne generi una nuova, esce la più vecchia.
           </p>
@@ -956,7 +960,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   />
                 </Ingrandibile>
                 <p
-                  className="px-3 py-2 text-[13.5px] leading-5 text-slate-400"
+                  className="px-3 py-2 text-min leading-5 text-slate-400"
                   title={img.prompt}
                 >
                   {img.prompt.slice(0, 60) || "senza descrizione"}
@@ -977,13 +981,13 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           {IMAGE_LIMITS.map((limit) => (
             <li
               key={limit}
-              className="rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[15.5px] leading-7 text-slate-300"
+              className="rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-base leading-7 text-slate-300"
             >
               {limit}
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-[15.5px] leading-7 text-slate-400">
+        <p className="mt-6 text-base leading-7 text-slate-400">
           Vuoi ritoccare, ritagliare o comporre quello che hai generato?{" "}
           <Link href="/editor" className="font-semibold text-violet-300 underline">
             Apri l&apos;editor

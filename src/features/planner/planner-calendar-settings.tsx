@@ -172,12 +172,12 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
   return (
     <section data-testid="planner-calendar-settings" className="space-y-4 rounded-[24px] border bg-muted/20 p-4">
       <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><CalendarDays className="size-5" /></span>
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-marchio-testo"><CalendarDays className="size-5" /></span>
         <div className="min-w-0 flex-1">
           <h3 className="font-black">{it ? "Calendario e durata" : "Calendar and duration"}</h3>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{it ? "Lingua, paese e settimana sono scelte separate. Le festivita entrano davvero nelle pagine." : "Language, country and week start are separate choices. Holidays really appear on pages."}</p>
         </div>
-        <span className="rounded-full bg-background px-2.5 py-1 text-xs font-black text-primary shadow-sm">{pageCount}</span>
+        <span className="rounded-full bg-background px-2.5 py-1 text-xs font-black text-marchio-testo shadow-sm">{pageCount}</span>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -253,7 +253,7 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">{it ? "Primo giorno della settimana" : "First day of week"}</legend>
           <div className="grid grid-cols-2 gap-2">
-            {([1, 0] as const).map((day) => <button key={day} type="button" aria-pressed={value.weekStartsOn === day} onClick={() => update("weekStartsOn", day)} className={`min-h-11 rounded-xl border px-3 text-sm font-bold ${value.weekStartsOn === day ? "border-primary bg-primary/10 text-primary" : "bg-background"}`}>{day === 1 ? (it ? "Lunedi" : "Monday") : (it ? "Domenica" : "Sunday")}</button>)}
+            {([1, 0] as const).map((day) => <button key={day} type="button" aria-pressed={value.weekStartsOn === day} onClick={() => update("weekStartsOn", day)} className={`min-h-11 rounded-xl border px-3 text-sm font-bold ${value.weekStartsOn === day ? "border-primary bg-primary/10 text-marchio-testo" : "bg-background"}`}>{day === 1 ? (it ? "Lunedi" : "Monday") : (it ? "Domenica" : "Sunday")}</button>)}
           </div>
         </fieldset>
         <div className="flex items-end">

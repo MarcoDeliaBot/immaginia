@@ -137,11 +137,11 @@ export const MetodiAccesso = ({
   };
 
   return (
-    <section data-testid="metodi-accesso" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-      <h2 className="mb-1 text-[18px] font-semibold text-slate-800">
+    <section data-testid="metodi-accesso" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <h2 className="mb-1 text-[18px] font-semibold text-foreground">
         {t("account.linked.title")}
       </h2>
-      <p className="mb-4 text-[14px] leading-snug text-slate-600">
+      <p className="mb-4 text-[14px] leading-snug text-muted-foreground">
         {t("account.linked.desc")}
       </p>
 
@@ -160,7 +160,7 @@ export const MetodiAccesso = ({
                   // della pagina.
                   <p
                     data-testid={`collegato-${id}`}
-                    className="inline-flex flex-1 items-center gap-2 rounded-[11px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14.5px] font-medium text-emerald-800"
+                    className="inline-flex flex-1 items-center gap-2 rounded-[11px] border border-emerald-200 bg-emerald-500/10 px-4 py-3 text-nota font-medium text-emerald-800"
                   >
                     <Check className="size-4 shrink-0" aria-hidden />
                     {t("account.linked.done", { p: nome })}
@@ -174,7 +174,7 @@ export const MetodiAccesso = ({
                       setInCorso(id);
                       signIn(id, { callbackUrl: `/account?collegato=${id}` });
                     }}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-[11px] border border-slate-200 bg-white px-4 py-3 text-[14.5px] font-medium text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-[11px] border border-border bg-card px-4 py-3 text-nota font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {inCorso === id && <Loader className="size-4 animate-spin" aria-hidden />}
                     {t("account.linked.connect", { p: nome })}
@@ -192,7 +192,7 @@ export const MetodiAccesso = ({
                       setErrore("");
                       setAzione({ provider: id, passo: "conferma" });
                     }}
-                    className="inline-flex items-center justify-center gap-2 rounded-[11px] border border-slate-200 bg-white px-4 py-3 text-[14.5px] font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 rounded-[11px] border border-border bg-card px-4 py-3 text-nota font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   >
                     {azione?.provider === id && occupato ? (
                       <Loader className="size-4 animate-spin" aria-hidden />
@@ -210,7 +210,7 @@ export const MetodiAccesso = ({
               {gia && !togliibile && (
                 <p
                   data-testid={`ultimo-metodo-${id}`}
-                  className="rounded-[11px] bg-slate-50 px-4 py-2.5 text-[13.5px] leading-snug text-slate-600"
+                  className="rounded-[11px] bg-muted px-4 py-2.5 text-min leading-snug text-muted-foreground"
                 >
                   {t("account.linked.lastOne")}
                 </p>
@@ -224,15 +224,15 @@ export const MetodiAccesso = ({
                   onKeyDown={(e) => {
                     if (e.key === "Escape") setAzione(null);
                   }}
-                  className="rounded-[11px] border border-slate-200 bg-slate-50 p-4"
+                  className="rounded-[11px] border border-border bg-muted p-4"
                 >
                   <p
                     id={`scollega-domanda-${id}`}
-                    className="text-[14.5px] font-medium text-slate-800"
+                    className="text-nota font-medium text-foreground"
                   >
                     {t("account.linked.confirmQ", { p: nome })}
                   </p>
-                  <p className="mt-1 text-[13.5px] leading-snug text-slate-600">
+                  <p className="mt-1 text-min leading-snug text-muted-foreground">
                     {t("account.linked.confirmHint", { p: nome })}
                   </p>
                   <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -241,7 +241,7 @@ export const MetodiAccesso = ({
                       type="button"
                       data-testid={`annulla-scollega-${id}`}
                       onClick={() => setAzione(null)}
-                      className="inline-flex items-center justify-center rounded-[11px] border border-slate-300 bg-white px-4 py-3 text-[14.5px] font-medium text-slate-800 transition hover:bg-slate-100"
+                      className="inline-flex items-center justify-center rounded-[11px] border border-border bg-card px-4 py-3 text-nota font-medium text-foreground transition hover:bg-muted"
                     >
                       {t("common.cancel")}
                     </button>
@@ -256,7 +256,7 @@ export const MetodiAccesso = ({
                       disabled={occupato}
                       aria-busy={occupato}
                       onClick={() => void scollega(id, nome)}
-                      className="inline-flex items-center justify-center rounded-[11px] border border-rose-200 bg-rose-50 px-4 py-3 text-[14.5px] font-medium text-rose-800 transition hover:bg-rose-100"
+                      className="inline-flex items-center justify-center rounded-[11px] border border-rose-200 bg-rose-500/10 px-4 py-3 text-nota font-medium text-rose-800 transition hover:bg-rose-500/15"
                     >
                       {t("account.linked.confirmYes", { p: nome })}
                     </button>

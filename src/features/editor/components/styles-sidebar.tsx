@@ -216,7 +216,7 @@ export const StylesSidebar = ({
                 </span>
                 {appliedPal === pal.id && (
                   <span className="absolute right-1 top-1 rounded-full bg-white/90 p-0.5">
-                    <Check className="size-3.5 text-primary" />
+                    <Check className="size-3.5 text-marchio-testo" />
                   </span>
                 )}
               </button>
@@ -248,7 +248,7 @@ export const StylesSidebar = ({
                   {pair[0]}
                 </span>
                 <span
-                  className="block truncate text-[13.5px] text-muted-foreground"
+                  className="block truncate text-min text-muted-foreground"
                   style={{ fontFamily: pair[1] }}
                 >
                   {pair[1]}
@@ -256,7 +256,7 @@ export const StylesSidebar = ({
               </button>
             ))}
           </div>
-          <p className="mt-2 flex items-center gap-1.5 text-[13.5px] text-muted-foreground">
+          <p className="mt-2 flex items-center gap-1.5 text-min text-muted-foreground">
             <PaletteIcon className="size-3.5" />
             {t("styles.hint")}
           </p>

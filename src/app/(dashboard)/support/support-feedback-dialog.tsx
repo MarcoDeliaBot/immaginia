@@ -77,7 +77,7 @@ export const SupportFeedbackDialog = ({
               data-testid={`support-rating-${value}`}
               aria-pressed={voto === value}
               onClick={() => setVoto(value)}
-              className={cn("rounded-xl border p-3 text-center text-sm transition", voto === value && "border-primary bg-primary/5 text-primary")}
+              className={cn("rounded-xl border p-3 text-center text-sm transition", voto === value && "border-primary bg-primary/5 text-marchio-testo")}
             >
               <span className="block text-2xl" aria-hidden>{emoji}</span>{label}
             </button>
@@ -104,7 +104,7 @@ export const SupportFeedbackDialog = ({
             data-testid="support-feedback-submit"
             disabled={saving || (!voto && !commento.trim())}
             onClick={() => void invia()}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white disabled:opacity-40"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-40"
           >
             {saving && <Loader2 className="size-4 animate-spin" />}{t("support.feedbackSend")}
           </button>

@@ -526,7 +526,23 @@ check(
   // stato**: chi mostra un dato è anche chi sa quando rileggerlo. Qui restano
   // l'import e la riga che la monta. 1.108 (+2) con la sezione «Leggibilità»,
   // che vive anch'essa fuori e tiene il proprio stato: due righe sono il costo
-  // minimo perché una funzione esista, e non c'è altro da estrarre.
+  // minimo perché una funzione esista.
+  //
+  // ⚠️ «E NON C'È ALTRO DA ESTRARRE» ERA VERO FINO AL 21/8, E NON LO È PIÙ.
+  // Non mancava il posto: mancava l'idea. Le ventun sezioni sono state
+  // raccolte sotto quattro etichette — Aspetto (come si vede), Disposizione
+  // (dove sta), Comportamento (che cosa fa), Aiuto dall'AI — e IL
+  // RAGGRUPPAMENTO È LA COSA DA ESTRARRE: `gruppo-aspetto.tsx`,
+  // `gruppo-disposizione.tsx`, `gruppo-comportamento.tsx` e
+  // `gruppo-aiuto-ai.tsx`, sotto `properties/`. Qui restano lo stato, i
+  // gestori e quattro montaggi: da 1.103 a 560 righe. Settima estrazione di
+  // questo file, e la prima che invece di pagare un debito ne restituisce
+  // metà: i quattro titoli sono ARRIVATI mentre il file DIMAGRIVA.
+  //
+  // Il tetto resta 1.108 e per una volta non scende col file, di proposito:
+  // 560 righe sono il fondo di una casa appena svuotata, e un budget messo a
+  // quel numero verrebbe sfondato dalla prima sezione che torna a casa. Si
+  // stringe quando si sarà assestato — mai si alza.
   1_108,
   " righe",
 );

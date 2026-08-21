@@ -76,7 +76,7 @@ export const Footer = ({ editor }: FooterProps) => {
           onClick={() => editor?.setRulersVisible(!rulers)}
           size="icon"
           variant="ghost"
-          className={cn("h-full", rulers && "bg-primary/10 text-primary")}
+          className={cn("h-full", rulers && "bg-primary/10 text-marchio-testo")}
         >
           <Ruler className="size-4" />
         </Button>
@@ -86,7 +86,7 @@ export const Footer = ({ editor }: FooterProps) => {
           onClick={toggleGrid}
           size="icon"
           variant="ghost"
-          className={cn("h-full", gridOn && "bg-primary/10 text-primary")}
+          className={cn("h-full", gridOn && "bg-primary/10 text-marchio-testo")}
         >
           <Grid3x3 className="size-4" />
         </Button>
@@ -100,7 +100,7 @@ export const Footer = ({ editor }: FooterProps) => {
           onClick={() => editor?.setSmartGuides(!smart)}
           size="icon"
           variant="ghost"
-          className={cn("h-full", smart && "bg-primary/10 text-primary")}
+          className={cn("h-full", smart && "bg-primary/10 text-marchio-testo")}
         >
           <Magnet className="size-4" />
         </Button>

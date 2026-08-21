@@ -61,8 +61,8 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
       <ToolSidebarHeader title={t("mockup.title")} description={t("mockup.desc")} />
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
-          <Package className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+          <Package className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("mockup.hint")}
         </p>
 
@@ -87,7 +87,7 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
                   <path key={i} d={s.d} fill={s.fill} opacity={s.opacity ?? 1} />
                 ))}
               </svg>
-              <span className="text-[13.5px] font-medium text-slate-700">
+              <span className="text-min font-medium text-slate-700">
                 {inCorso === m.id ? (
                   <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
                 ) : (
@@ -101,13 +101,13 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
         {nota && (
           <p
             data-testid="mockup-note"
-            className="rounded-xl bg-amber-50 p-3 text-[13.5px] leading-6 text-amber-800"
+            className="rounded-xl bg-amber-50 p-3 text-min leading-6 text-amber-800"
           >
             {nota}
           </p>
         )}
 
-        <p className="rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
+        <p className="rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
           {t("mockup.tip")}
         </p>
       </div>

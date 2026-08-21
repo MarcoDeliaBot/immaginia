@@ -239,7 +239,7 @@ const CampoTesto = ({
   };
   return (
     <label className="block">
-      <span className="mb-1 block text-[13.5px] font-medium text-slate-700">
+      <span className="mb-1 block text-min font-medium text-slate-700">
         {etichetta}
       </span>
       <input
@@ -528,7 +528,7 @@ export const ChartSidebar = ({
                   data-colonna={cella ? String(cella.column) : undefined}
                   role="alert"
                   aria-live="polite"
-                  className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-[13.5px] font-medium leading-6 text-rose-800"
+                  className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-min font-medium leading-6 text-rose-800"
                 >
                   {messaggioCella ?? t(ERRORI[errore])}
                 </p>
@@ -566,7 +566,7 @@ export const ChartSidebar = ({
                     aria-pressed={tipo === value}
                     onClick={() => void applicaAspetto({}, value)}
                     className={cn(
-                      "min-h-12 rounded-xl border px-2 py-2 text-[12.5px] font-medium leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
+                      "min-h-12 rounded-xl border px-2 py-2 text-min font-medium leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                       tipo === value
                         ? "border-violet-600 bg-violet-600 font-bold text-white"
                         : "border-slate-300 bg-white text-slate-700 hover:border-violet-600 hover:bg-violet-50",
@@ -661,7 +661,7 @@ export const ChartSidebar = ({
                   aria-pressed={!opzioni.palette}
                   onClick={() => void applicaAspetto({ palette: undefined })}
                   className={cn(
-                    "min-h-11 rounded-xl border px-3 text-[13.5px] font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
+                    "min-h-11 rounded-xl border px-3 text-min font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                     !opzioni.palette
                       ? "border-violet-600 bg-violet-600 font-bold text-white"
                       : "border-slate-300 text-slate-700 hover:border-violet-600",
@@ -678,7 +678,7 @@ export const ChartSidebar = ({
                       void applicaAspetto({ palette: [...brandColors] })
                     }
                     className={cn(
-                      "min-h-11 rounded-xl border px-3 text-[13.5px] font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
+                      "min-h-11 rounded-xl border px-3 text-min font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                       brandAttivo
                         ? "border-violet-600 bg-violet-600 font-bold text-white"
                         : "border-slate-300 text-slate-700 hover:border-violet-600",
@@ -742,7 +742,7 @@ export const ChartSidebar = ({
                   editor?.save();
                 }}
                 aria-label={t("chart.edit.alt")}
-                className="w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-[13.5px] leading-6 text-slate-900 outline-none transition focus:border-violet-600 focus:ring-2 focus:ring-violet-200"
+                className="w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-min leading-6 text-slate-900 outline-none transition focus:border-violet-600 focus:ring-2 focus:ring-violet-200"
               />
               <p className="text-[13px] leading-5 text-slate-600">
                 {t("chart.edit.altHint")}
@@ -754,7 +754,7 @@ export const ChartSidebar = ({
               role="status"
               aria-live="polite"
               data-testid="chart-edit-done"
-              className="min-h-5 text-[13.5px] font-medium leading-5 text-emerald-800"
+              className="min-h-5 text-min font-medium leading-5 text-emerald-800"
             >
               {aggiornato ? t("chart.edit.done") : ""}
             </p>

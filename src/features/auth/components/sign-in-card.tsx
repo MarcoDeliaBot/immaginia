@@ -5,7 +5,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import { Loader2, TriangleAlert } from "lucide-react";
+import { Loader2, Lock, Mail, TriangleAlert } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 import { useI18n } from "@/lib/i18n";
@@ -14,10 +14,15 @@ import { AuthError } from "./auth-error";
 import { chiaveErroreAuth } from "@/features/auth/error-key";
 import { useOAuthProviders } from "@/features/auth/hooks/use-oauth-providers";
 
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from "@/components/ui/card";
+import { Campo } from "@/components/ui/campo";
+import {
+  CLASSI_CARD_ACCESSO,
+  CLASSI_TITOLO_SFUMATO,
+  DivisoreAccesso,
+  PiedeLegale,
+} from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -61,9 +66,9 @@ export const SignInCard = () => {
   };
 
   return (
-    <Card className="h-full w-full p-5 sm:p-8">
+    <Card className={`h-full w-full p-5 sm:p-8 ${CLASSI_CARD_ACCESSO}`}>
       <CardHeader className="px-0 pt-0">
-        <CardTitle>{t("auth.signin.title")}</CardTitle>
+        <CardTitle className={CLASSI_TITOLO_SFUMATO}>{t("auth.signin.title")}</CardTitle>
         <CardDescription>{t("auth.signin.desc")}</CardDescription>
       </CardHeader>
       {/* ⚠️ NON PIÙ UN MESSAGGIO SOLO PER TUTTI GLI ERRORI (5/8, Marco).
@@ -76,25 +81,27 @@ export const SignInCard = () => {
       )}
       <CardContent className="space-y-5 px-0 pb-0">
         <form onSubmit={onCredentialSignIn} className="space-y-2.5">
-          <Input
+          <Campo
+            etichetta={t("auth.email")}
+            icona={<Mail />}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder={t("auth.email")}
             type="email"
             disabled={loading || loadingLogin}
             required
           />
-          <Input
+          <Campo
+            etichetta={t("auth.password")}
+            icona={<Lock />}
+            conOcchio
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder={t("auth.password")}
-            type="password"
             disabled={loading || loadingLogin}
             required
           />
           <div className="flex justify-end -mt-0.5">
             <Link href="/forgot-password">
-              <span className="text-xs text-primary hover:underline">
+              <span className="text-min text-marchio-testo hover:underline">
                 {t("auth.forgot")}
               </span>
             </Link>
@@ -111,7 +118,7 @@ export const SignInCard = () => {
             niente pulsante morto che manderebbe in errore. */}
         {oauth.any && (
           <>
-            <Separator />
+            <DivisoreAccesso />
             <div className="flex flex-col gap-y-2.5">
               {oauth.google && (
                 <Button
@@ -148,23 +155,15 @@ export const SignInCard = () => {
             </div>
           </>
         )}
-        <p className="text-xs text-muted-foreground">
+        <p className="text-min text-muted-foreground">
           {t("auth.noAccount")}{" "}
           <Link href="/sign-up" onClick={() => setLoading(true)}>
-            <span className="text-primary hover:underline">{t("auth.signup")}</span>
+            <span className="text-marchio-testo hover:underline">{t("auth.signup")}</span>
           </Link>
         </p>
         {/* Trasparenza anche sulla pagina di ACCESSO (non solo registrazione):
             link a privacy e termini — segnali di legittimità del sito. */}
-        <p className="text-xs text-muted-foreground">
-          <Link href="/privacy" className="text-primary hover:underline">
-            {t("footer.privacy")}
-          </Link>
-          {" · "}
-          <Link href="/termini" className="text-primary hover:underline">
-            {t("footer.terms")}
-          </Link>
-        </p>
+        <PiedeLegale />
       </CardContent>
     </Card>
   );

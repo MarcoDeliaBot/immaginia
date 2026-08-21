@@ -158,7 +158,7 @@ export function CommentsSection({ designId }: { designId: string }) {
       className="mt-10 border-t pt-8 max-w-3xl"
     >
       <h2 className="text-[18px] font-bold text-slate-900 flex items-center gap-2 mb-5">
-        <MessageCircle className="size-5 text-primary" />
+        <MessageCircle className="size-5 text-marchio-testo" />
         {t("social.comments.title")}
         {comments.length > 0 && (
           <span className="text-[14px] font-normal text-muted-foreground tabular-nums">
@@ -218,7 +218,7 @@ export function CommentsSection({ designId }: { designId: string }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={c.authorImage} alt="" className="size-9 rounded-full object-cover shrink-0" />
               ) : (
-                <span className="size-9 rounded-full bg-primary/15 text-primary text-[14px] font-semibold grid place-items-center shrink-0">
+                <span className="size-9 rounded-full bg-primary/15 text-marchio-testo text-[14px] font-semibold grid place-items-center shrink-0">
                   {(c.authorName ?? c.authorHandle ?? "?").slice(0, 1).toUpperCase()}
                 </span>
               )}
@@ -227,7 +227,7 @@ export function CommentsSection({ designId }: { designId: string }) {
                   {c.authorHandle ? (
                     <Link
                       href={`/u/${c.authorHandle}`}
-                      className="text-[14px] font-semibold text-slate-800 hover:text-primary transition"
+                      className="text-[14px] font-semibold text-slate-800 hover:text-marchio-testo transition"
                     >
                       {c.authorName ?? `@${c.authorHandle}`}
                     </Link>

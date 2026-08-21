@@ -35,17 +35,17 @@ export const metadata: Metadata = {
 
 export default function ConvertiVideoAudioPage() {
   return (
-    <main className="min-h-[70vh] bg-white">
+    <main className="min-h-[70vh] bg-background">
       <div className="mx-auto max-w-3xl px-6 py-12">
         <Briciole
           percorso="/converti-video-audio"
           foglia="Converti video in audio"
-          className="text-[14px] text-slate-500"
+          className="text-[14px] text-muted-foreground"
         />
-        <h1 className="mt-4 text-[34px] font-bold leading-tight text-slate-900">
+        <h1 className="mt-4 text-[34px] font-bold leading-tight text-foreground">
           Convertire un video in audio
         </h1>
-        <p data-testid="vva-lead" className="mt-3 text-[17px] leading-relaxed text-slate-600">
+        <p data-testid="vva-lead" className="mt-3 text-[17px] leading-relaxed text-muted-foreground">
           MP3 a 192 kbps o WAV senza compressioni: la conversione avviene nel
           tuo browser e il video non viene caricato da nessuna parte, nostra o
           di altri — non perché lo promettiamo, ma perché non esce dal
@@ -56,7 +56,7 @@ export default function ConvertiVideoAudioPage() {
           <ConvertitoreAudio />
         </div>
 
-        <ul data-testid="vva-limiti" className="mt-10 list-disc space-y-2 pl-6 text-[15px] text-slate-600">
+        <ul data-testid="vva-limiti" className="mt-10 list-disc space-y-2 pl-6 text-[15px] text-muted-foreground">
           <li>La prima conversione scarica il motore (circa 30 MB), poi resta in cache.</li>
           <li>Un video senza traccia audio te lo diciamo a parole, non con un errore grezzo.</li>
           <li>Se il tuo browser non sa fare MP3, il file esce in WAV e te lo diciamo.</li>

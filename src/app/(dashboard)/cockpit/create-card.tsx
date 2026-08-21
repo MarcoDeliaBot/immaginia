@@ -136,12 +136,12 @@ export const CreateCard = ({
   return (
     <section
       data-testid="cockpit-create"
-      className="flex flex-col rounded-[20px] border border-slate-200 bg-white p-5 sm:p-5"
+      className="flex flex-col rounded-[20px] border border-border bg-card p-5 sm:p-5"
     >
-      <h2 className="text-[21px] font-bold text-slate-900">
+      <h2 className="text-[21px] font-bold text-foreground">
         {t("cockpit.create.title")}
       </h2>
-      <p className="mt-0.5 text-[13.5px] text-slate-600">{t("cockpit.create.subtitle")}</p>
+      <p className="mt-0.5 text-min text-muted-foreground">{t("cockpit.create.subtitle")}</p>
 
       {/* QUATTRO PERCORSI IN UNA GRIGLIA (12/8). I tre originali erano
           affiancati; Planner Studio si aggiunge senza comprimere i testi:
@@ -165,7 +165,7 @@ export const CreateCard = ({
             type="button"
             data-testid={`cockpit-path-${path.id}`}
             onClick={() => router.push(path.href)}
-            className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-slate-200 p-4 text-left transition hover:border-violet-300 hover:bg-violet-50/40 hover:shadow-sm"
+            className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-primary/5 hover:shadow-sm"
           >
             <span
               className={`flex size-10 shrink-0 items-center justify-center rounded-[11px] ${path.tone}`}
@@ -173,10 +173,10 @@ export const CreateCard = ({
               <path.icon className="size-5" />
             </span>
             <span className="min-w-0">
-              <span className="block text-[14.5px] font-bold leading-tight text-slate-900">
+              <span className="block text-nota font-bold leading-tight text-foreground">
                 {t(path.labelKey)}
               </span>
-              <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
+              <span className="mt-1 block text-min leading-[1.45] text-muted-foreground">
                 {t(path.hintKey)}
               </span>
             </span>
@@ -187,7 +187,7 @@ export const CreateCard = ({
           type="button"
           data-testid="cockpit-path-blank"
           onClick={onCreateBlank}
-          className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-slate-200 p-4 text-left transition hover:border-violet-300 hover:bg-violet-50/40 hover:shadow-sm"
+          className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-primary/5 hover:shadow-sm"
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-[#f0edff] text-[#6d4cf5]">
             {creating === "blank" ? (
@@ -197,10 +197,10 @@ export const CreateCard = ({
             )}
           </span>
           <span className="min-w-0">
-            <span className="block text-[14.5px] font-bold leading-tight text-slate-900">
+            <span className="block text-nota font-bold leading-tight text-foreground">
               {t("cockpit.create.blank")}
             </span>
-            <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
+            <span className="mt-1 block text-min leading-[1.45] text-muted-foreground">
               {t("cockpit.create.blankHint")}
             </span>
           </span>
@@ -216,14 +216,14 @@ export const CreateCard = ({
           onClick={() => setPlannerOpen(true)}
           className="group flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-emerald-200 bg-[linear-gradient(145deg,#ffffff_0%,#f0fdf7_100%)] p-4 text-left transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_12px_30px_rgba(16,185,129,.12)] motion-reduce:transform-none"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-emerald-100 text-emerald-700 transition group-hover:scale-105 motion-reduce:transform-none">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-emerald-500/15 text-emerald-700 transition group-hover:scale-105 motion-reduce:transform-none">
             <CalendarDays className="size-5" />
           </span>
           <span className="min-w-0">
-            <span className="block text-[14.5px] font-bold leading-tight text-slate-900">
+            <span className="block text-nota font-bold leading-tight text-foreground">
               {t("cockpit.create.planner")}
             </span>
-            <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
+            <span className="mt-1 block text-min leading-[1.45] text-muted-foreground">
               {t("cockpit.create.plannerHint")}
             </span>
           </span>
@@ -261,7 +261,7 @@ export const CreateCard = ({
                 <preset.icon className="size-[21px]" />
               )}
             </span>
-            <span className="mt-[7px] w-full hyphens-auto break-words text-center text-[11.5px] font-medium leading-[1.2] text-slate-700">
+            <span className="mt-[7px] w-full hyphens-auto break-words text-center text-[11.5px] font-medium leading-[1.2] text-foreground">
               {t(preset.key)}
             </span>
           </button>
@@ -276,7 +276,7 @@ export const CreateCard = ({
           <span className="flex size-[42px] items-center justify-center rounded-[10px] bg-[#ffe8f1] text-[#ec407a] transition group-hover:scale-105">
             <Clapperboard className="size-[21px]" />
           </span>
-          <span className="mt-[7px] w-full hyphens-auto break-words text-center text-[11.5px] font-medium leading-[1.2] text-slate-700">
+          <span className="mt-[7px] w-full hyphens-auto break-words text-center text-[11.5px] font-medium leading-[1.2] text-foreground">
             {t("dash.preset.video")}
           </span>
         </button>

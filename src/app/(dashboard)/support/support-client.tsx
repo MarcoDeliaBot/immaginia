@@ -61,10 +61,10 @@ const CATEGORY_KEY: Record<string, TranslationKey> = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  aperto: "bg-blue-50 text-blue-700",
-  in_lavorazione: "bg-amber-50 text-amber-700",
-  risolto: "bg-emerald-50 text-emerald-700",
-  chiuso: "bg-slate-100 text-slate-600",
+  aperto: "bg-blue-500/10 text-blue-700",
+  in_lavorazione: "bg-amber-500/10 text-amber-700",
+  risolto: "bg-emerald-500/10 text-emerald-700",
+  chiuso: "bg-muted text-muted-foreground",
 };
 
 export const SupportClient = () => {
@@ -203,21 +203,21 @@ export const SupportClient = () => {
     <div data-testid="support-root" className="mx-auto flex min-w-0 max-w-6xl flex-col gap-6 pb-12">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 sm:gap-3 sm:text-3xl">
-            <LifeBuoy className="size-7 text-primary sm:size-8" /> {t("support.title")}
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-foreground sm:gap-3 sm:text-3xl">
+            <LifeBuoy className="size-7 text-marchio-testo sm:size-8" /> {t("support.title")}
           </h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">{t("support.subtitle")}</p>
         </div>
         <button
           type="button"
           onClick={() => { setNewOpen(true); setSelected(null); }}
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 font-semibold text-primary-foreground"
         >
           <Plus className="size-4" /> {t("support.new")}
         </button>
       </header>
 
-      <div className="grid min-h-[calc(100dvh-13rem)] min-w-0 overflow-hidden rounded-2xl border bg-white lg:min-h-[560px] lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid min-h-[calc(100dvh-13rem)] min-w-0 overflow-hidden rounded-2xl border bg-background lg:min-h-[560px] lg:grid-cols-[340px_minmax(0,1fr)]">
         <aside className={cn("border-r", (selected || newOpen) && "hidden lg:block")}>
           <h2 className="border-b px-5 py-4 font-semibold">{t("support.myTickets")}</h2>
           {loading ? (
@@ -227,7 +227,7 @@ export const SupportClient = () => {
           ) : tickets.length === 0 ? (
             <div className="px-6 py-16 text-center text-muted-foreground">
               <MessageSquare className="mx-auto mb-3 size-8 opacity-50" />
-              <p className="font-medium text-slate-700">{t("support.empty")}</p>
+              <p className="font-medium text-foreground">{t("support.empty")}</p>
               <p className="mt-1 text-sm">{t("support.emptyDesc")}</p>
             </div>
           ) : (
@@ -237,10 +237,10 @@ export const SupportClient = () => {
                   <button
                     type="button"
                     onClick={() => { setNewOpen(false); setSelected(ticket.id); }}
-                    className={cn("w-full p-4 text-left transition hover:bg-slate-50", selected === ticket.id && "bg-primary/5")}
+                    className={cn("w-full p-4 text-left transition hover:bg-muted", selected === ticket.id && "bg-primary/5")}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="line-clamp-2 text-sm font-semibold text-slate-900">{ticket.subject}</span>
+                      <span className="line-clamp-2 text-sm font-semibold text-foreground">{ticket.subject}</span>
                       <span className={cn("shrink-0 rounded-full px-2 py-1 text-[11px] font-semibold", STATUS_STYLE[ticket.status])}>
                         {t(STATUS_KEY[ticket.status] ?? "support.status.open")}
                       </span>
@@ -268,7 +268,7 @@ export const SupportClient = () => {
               </label>
               <label className="block text-sm font-medium">
                 {t("support.category")}
-                <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-2 h-11 w-full rounded-xl border bg-white px-3">
+                <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-2 h-11 w-full rounded-xl border bg-card px-3">
                   {Object.entries(CATEGORY_KEY).map(([value, key]) => <option key={value} value={value}>{t(key)}</option>)}
                 </select>
               </label>
@@ -278,7 +278,7 @@ export const SupportClient = () => {
               </label>
               <div className="flex justify-end gap-2">
                 <button type="button" onClick={() => setNewOpen(false)} className="h-11 rounded-xl border px-4 font-medium">{t("support.cancel")}</button>
-                <button disabled={submitting} className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 font-semibold text-white disabled:opacity-50">
+                <button disabled={submitting} className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 font-semibold text-primary-foreground disabled:opacity-50">
                   {submitting && <Loader2 className="size-4 animate-spin" />} {t("support.create")}
                 </button>
               </div>
@@ -306,14 +306,14 @@ export const SupportClient = () => {
                       </button>
                     )}
                     <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", STATUS_STYLE[current.status])}>{t(STATUS_KEY[current.status] ?? "support.status.open")}</span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs">{t(CATEGORY_KEY[current.category] ?? "support.category.other")}</span>
+                    <span className="rounded-full bg-muted px-2.5 py-1 text-xs">{t(CATEGORY_KEY[current.category] ?? "support.category.other")}</span>
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">#{current.id.slice(0, 8)} · {date(current.createdAt)}</p>
                 </div>
-                <div className="flex-1 space-y-4 overflow-auto bg-slate-50/60 p-5">
+                <div className="flex-1 space-y-4 overflow-auto bg-muted/60 p-5">
                   {messages.map((item) => (
                     <div key={item.id} className={cn("flex", item.fromAdmin ? "justify-start" : "justify-end")}>
-                      <div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm", item.fromAdmin ? "bg-white" : "bg-primary text-white")}>
+                      <div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm", item.fromAdmin ? "bg-card" : "bg-primary text-primary-foreground")}>
                         <p className="whitespace-pre-wrap">{item.text}</p>
                         <p className={cn("mt-2 text-[11px]", item.fromAdmin ? "text-muted-foreground" : "text-white/70")}>{item.fromAdmin ? t("support.team") : t("support.you")} · {date(item.createdAt)}</p>
                       </div>
@@ -321,7 +321,7 @@ export const SupportClient = () => {
                   ))}
                 </div>
                 {current.status === "chiuso" ? (
-                  <div data-testid="support-ticket-closed" className="border-t bg-emerald-50/60 p-4 text-sm text-emerald-800">
+                  <div data-testid="support-ticket-closed" className="border-t bg-emerald-500/10/60 p-4 text-sm text-emerald-800">
                     <p className="font-semibold">{t("support.closedTitle")}</p>
                     <p>{current.feedbackRating || current.feedbackComment ? t("support.feedbackThanks") : t("support.closedDescription")}</p>
                     {!current.feedbackRating && !current.feedbackComment && (
@@ -333,7 +333,7 @@ export const SupportClient = () => {
                 ) : (
                   <form onSubmit={sendReply} className="flex min-w-0 gap-2 border-t p-3 sm:p-4">
                     <textarea value={reply} onChange={(e) => setReply(e.target.value)} maxLength={8000} rows={2} placeholder={t("support.replyPlaceholder")} className="min-h-12 min-w-0 flex-1 resize-none rounded-xl border p-3 text-sm outline-none focus:border-primary" />
-                    <button disabled={submitting || !reply.trim()} aria-label={t("support.send")} className="grid size-12 place-items-center self-end rounded-xl bg-primary text-white disabled:opacity-40"><Send className="size-5" /></button>
+                    <button disabled={submitting || !reply.trim()} aria-label={t("support.send")} className="grid size-12 place-items-center self-end rounded-xl bg-primary text-primary-foreground disabled:opacity-40"><Send className="size-5" /></button>
                   </form>
                 )}
                 <SupportFeedbackDialog

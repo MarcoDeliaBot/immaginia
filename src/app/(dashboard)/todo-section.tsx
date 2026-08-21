@@ -67,7 +67,7 @@ const TONE: Record<string, { icon: typeof Tag; box: string }> = {
   "senza-nome": { icon: Tag, box: "bg-[#f1eaff] text-[#7c3aed]" },
   "pubblico-senza-verticale": { icon: Smartphone, box: "bg-[#fff0dc] text-[#f59e0b]" },
   "bozza-ferma": { icon: FileQuestion, box: "bg-[#e8f0ff] text-[#3b82f6]" },
-  "senza-anteprima": { icon: ImageOff, box: "bg-rose-100 text-rose-600" },
+  "senza-anteprima": { icon: ImageOff, box: "bg-rose-500/15 text-rose-600" },
   "senza-copertina": { icon: ImageOff, box: "bg-[#e6f8f4] text-[#1aa785]" },
   "non-completati": { icon: FileQuestion, box: "bg-[#e8f0ff] text-[#3b82f6]" },
 };
@@ -105,8 +105,8 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
           e si raggiunge da «Vedi tutto». Quattro schede farebbero due righe, e
           una sezione che cresce da sola torna a essere una lista di lamentele. */}
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="flex items-center gap-2 text-[19px] font-bold text-slate-900">
-          <ListChecks className="size-5 text-violet-600" aria-hidden="true" />
+        <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
+          <ListChecks className="size-5 text-marchio-testo" aria-hidden="true" />
           {t("todo.title")}
         </h2>
         {todos.length > 3 && (
@@ -114,7 +114,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
             type="button"
             data-testid="todo-see-all"
             onClick={() => onShow(todos.flatMap((todo) => todo.ids))}
-            className="inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
+            className="inline-flex items-center gap-1 text-[14px] font-semibold text-marchio-testo transition hover:text-marchio-testo"
           >
             {t("todo.seeAll")}
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -130,7 +130,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
             <article
               key={todo.kind}
               data-testid={`todo-${todo.kind}`}
-              className="flex min-h-[120px] gap-4 rounded-[16px] border border-slate-200 bg-white p-[18px]"
+              className="flex min-h-[120px] gap-4 rounded-[16px] border border-border bg-background p-[18px]"
             >
               <span
                 className={`flex size-[46px] shrink-0 items-center justify-center rounded-[12px] ${tone.box}`}
@@ -138,10 +138,10 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14.5px] font-bold text-slate-900">
+                <h3 className="text-nota font-bold text-foreground">
                   {t(TODO_HEAD_KEY[todo.kind] as TranslationKey)}
                 </h3>
-                <p className="mt-1 text-[13px] leading-[1.45] text-slate-600">
+                <p className="mt-1 text-[13px] leading-[1.45] text-muted-foreground">
                   {t(TODO_LABEL_KEY[todo.kind] as TranslationKey, {
                     n: String(todo.count),
                   })}
@@ -150,7 +150,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
                   type="button"
                   data-testid={`todo-show-${todo.kind}`}
                   onClick={() => onShow(todo.ids)}
-                  className="mt-2.5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-violet-700 transition hover:text-violet-800"
+                  className="mt-2.5 inline-flex items-center gap-1 text-min font-semibold text-marchio-testo transition hover:text-marchio-testo"
                 >
                   {t(TODO_CTA_KEY[todo.kind] as TranslationKey)}
                   <ArrowRight className="size-4" aria-hidden="true" />

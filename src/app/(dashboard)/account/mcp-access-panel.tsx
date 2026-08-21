@@ -98,10 +98,10 @@ export const McpAccessPanel = () => {
   };
 
   return (
-    <section data-testid="mcp-access-panel" className="rounded-2xl border bg-white p-4 sm:p-6">
+    <section data-testid="mcp-access-panel" className="rounded-2xl border bg-card p-4 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
-        <KeyRound className="size-5 text-primary" />
-        <h2 className="text-[18px] font-semibold text-slate-800">
+        <KeyRound className="size-5 text-marchio-testo" />
+        <h2 className="text-[18px] font-semibold text-foreground">
           {t("account.mcpTitle")}
         </h2>
       </div>
@@ -123,7 +123,7 @@ export const McpAccessPanel = () => {
           data-testid="mcp-token-create"
           disabled={creating || !name.trim() || tokens.length >= 5}
           onClick={() => void create()}
-          className="flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[15px] font-semibold text-white disabled:opacity-50"
+          className="flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[15px] font-semibold text-primary-foreground disabled:opacity-50"
         >
           {creating ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
           {t("account.mcpCreate")}
@@ -131,7 +131,7 @@ export const McpAccessPanel = () => {
       </div>
 
       {secret && (
-        <div data-testid="mcp-token-secret" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3">
+        <div data-testid="mcp-token-secret" className="mt-4 rounded-xl border border-amber-300 bg-amber-500/10 p-3">
           <p className="mb-2 text-[13px] font-medium leading-snug text-amber-900">
             {t("account.mcpCopyOnce")}
           </p>
@@ -141,13 +141,13 @@ export const McpAccessPanel = () => {
               value={secret}
               spellCheck={false}
               autoComplete="off"
-              className="h-10 min-w-0 flex-1 rounded-lg border bg-white px-2 font-mono text-[13px]"
+              className="h-10 min-w-0 flex-1 rounded-lg border bg-card px-2 font-mono text-[13px]"
             />
             <button
               type="button"
               data-testid="mcp-token-copy"
               onClick={() => void copySecret()}
-              className="flex h-10 items-center gap-2 rounded-lg border bg-white px-3 text-[13px] font-medium"
+              className="flex h-10 items-center gap-2 rounded-lg border bg-card px-3 text-[13px] font-medium"
             >
               <Copy className="size-4" />
               {t("account.mcpCopy")}
@@ -158,14 +158,14 @@ export const McpAccessPanel = () => {
 
       <div className="mt-4 space-y-2">
         {loading ? (
-          <Loader2 className="size-5 animate-spin text-primary" />
+          <Loader2 className="size-5 animate-spin text-marchio-testo" />
         ) : tokens.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("account.mcpEmpty")}</p>
         ) : (
           tokens.map((token) => (
             <div key={token.id} className="flex items-center gap-3 rounded-xl border px-3 py-2.5">
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-semibold text-slate-800">{token.name}</p>
+                <p className="truncate text-[14px] font-semibold text-foreground">{token.name}</p>
                 <p className="truncate font-mono text-[12px] text-muted-foreground">{token.prefix}</p>
                 <p className="text-[12px] text-muted-foreground">
                   {t("account.mcpExpires", { date: formatDate(token.expiresAt) })}
@@ -175,7 +175,7 @@ export const McpAccessPanel = () => {
                 type="button"
                 data-testid={`mcp-token-revoke-${token.id}`}
                 onClick={() => void revoke(token.id)}
-                className="flex h-10 items-center gap-2 rounded-lg border px-3 text-[13px] font-medium text-red-600 hover:bg-red-50"
+                className="flex h-10 items-center gap-2 rounded-lg border px-3 text-[13px] font-medium text-red-600 hover:bg-red-500/10"
               >
                 <Trash2 className="size-4" />
                 {t("account.mcpRevoke")}

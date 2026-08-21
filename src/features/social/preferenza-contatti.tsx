@@ -89,7 +89,7 @@ export const PreferenzaContatti = () => {
       className="rounded-2xl border bg-white p-4 sm:p-6"
     >
       <h2 className="mb-1 flex items-center gap-2 text-[18px] font-semibold text-slate-800">
-        <MailCheck className="size-5 text-primary" />
+        <MailCheck className="size-5 text-marchio-testo" />
         {t("account.contatti.titolo")}
         {(caricando || salvando) && (
           <Loader2 className="size-4 animate-spin text-muted-foreground" />
@@ -112,7 +112,7 @@ export const PreferenzaContatti = () => {
             data-testid={`contatti-scelta-${valore}`}
             data-scelta={scelta === valore ? "1" : "0"}
             className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-[14.5px] transition",
+              "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-nota transition",
               scelta === valore
                 ? "border-primary/50 bg-primary/5 font-medium text-slate-900"
                 : "bg-white text-slate-700 hover:border-primary/30",

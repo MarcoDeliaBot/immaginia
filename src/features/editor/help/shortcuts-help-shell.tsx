@@ -53,12 +53,12 @@ export const ShortcutsHelpShell = ({ onClose }: { onClose: () => void }) => {
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary">
+            <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-marchio-testo">
               <Keyboard className="size-5" />
             </span>
             <div>
               <h2 className="text-[16px] font-semibold text-slate-800">{t("sc.title")}</h2>
-              <p className="text-[12.5px] text-slate-400">{t("sc.hint")}</p>
+              <p className="text-min text-slate-400">{t("sc.hint")}</p>
             </div>
           </div>
           <button
@@ -76,7 +76,7 @@ export const ShortcutsHelpShell = ({ onClose }: { onClose: () => void }) => {
           {rows.map((r) => (
             <div key={r.label} className="flex items-center justify-between gap-3 py-2">
               <span className="text-[14px] text-slate-600">{r.label}</span>
-              <kbd className="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[12.5px] font-medium tabular-nums text-slate-700">
+              <kbd className="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-min font-medium tabular-nums text-slate-700">
                 {r.keys}
               </kbd>
             </div>

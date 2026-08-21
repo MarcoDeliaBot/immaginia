@@ -289,7 +289,7 @@ export const HeroSidebar = ({
       <ToolSidebarHeader title={t("hero.title")} />
       <ScrollArea>
         <div className="p-4 space-y-5">
-          <p className="text-[13.5px] leading-6 text-slate-600">{t("hero.hint")}</p>
+          <p className="text-min leading-6 text-slate-600">{t("hero.hint")}</p>
 
           {/* ── Dove verrà pubblicata: cambia i ritagli attesi, non la misura ── */}
           <section>
@@ -321,10 +321,10 @@ export const HeroSidebar = ({
           {/* ── Zona sicura e punto focale (voce 13) ── */}
           <section className="rounded-xl border p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Crop className="size-4 text-primary" aria-hidden />
+              <Crop className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.zoneTitle")}
             </h3>
-            <p className="mt-1 text-[13.5px] leading-6 text-slate-700" data-testid="hero-zona-misura">
+            <p className="mt-1 text-min leading-6 text-slate-700" data-testid="hero-zona-misura">
               {t("hero.zoneMisura", { w: String(zona.width), h: String(zona.height) })}
             </p>
             <button
@@ -362,7 +362,7 @@ export const HeroSidebar = ({
             <p
               data-testid="hero-focale-esito"
               className={cn(
-                "mt-2 text-[13.5px] leading-6",
+                "mt-2 text-min leading-6",
                 focaleEsito.dentro ? "text-emerald-700" : "text-red-700",
               )}
             >
@@ -391,12 +391,12 @@ export const HeroSidebar = ({
             {osservazioni !== null && (
               <div data-testid="hero-osservazioni" className="mt-2 space-y-1.5">
                 {osservazioni.length === 0 ? (
-                  <p className="text-[13.5px] leading-6 text-emerald-700">
+                  <p className="text-min leading-6 text-emerald-700">
                     {t("hero.leggibilitaOk")}
                   </p>
                 ) : (
                   osservazioni.map((riga, i) => (
-                    <p key={i} className="text-[13.5px] leading-6 text-slate-700">
+                    <p key={i} className="text-min leading-6 text-slate-700">
                       · {riga}
                     </p>
                   ))
@@ -411,11 +411,11 @@ export const HeroSidebar = ({
               scorrimento orizzontale incontrollato (era scritto nel confine). */}
           <section className="rounded-xl border p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Eye className="size-4 text-primary" aria-hidden />
+              <Eye className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.anteprimaTitle")}
             </h3>
             <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.anteprimaHint")}</p>
-            <p className="mt-2 text-[13.5px] leading-6 text-slate-700" data-testid="hero-peggiore">
+            <p className="mt-2 text-min leading-6 text-slate-700" data-testid="hero-peggiore">
               {t("hero.anteprimaPeggiore", {
                 schermo: t(peggiore.schermo.key),
                 n: String(peggiore.persaPercento),
@@ -470,12 +470,12 @@ export const HeroSidebar = ({
           {/* ── Esportazione coi campi SEO (voce 16) ── */}
           <section className="rounded-xl border p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Download className="size-4 text-primary" aria-hidden />
+              <Download className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.exportTitle")}
             </h3>
             <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.exportHint")}</p>
 
-            <label className="mt-3 block text-[13.5px] font-medium text-slate-700">
+            <label className="mt-3 block text-min font-medium text-slate-700">
               {t("hero.nomeFile")}
               <input
                 type="text"
@@ -489,7 +489,7 @@ export const HeroSidebar = ({
                 className="mt-1 h-11 w-full rounded-lg border px-2.5 text-[16px]"
               />
             </label>
-            <label className="mt-3 block text-[13.5px] font-medium text-slate-700">
+            <label className="mt-3 block text-min font-medium text-slate-700">
               {t("hero.testoAlt")}
               <textarea
                 value={alt}
@@ -507,7 +507,7 @@ export const HeroSidebar = ({
             {avvisiSeo.length > 0 && (
               <div data-testid="hero-seo-avvisi" className="mt-2 space-y-1.5">
                 {avvisiSeo.map((a, i) => (
-                  <p key={i} className="text-[13.5px] leading-6 text-slate-700">
+                  <p key={i} className="text-min leading-6 text-slate-700">
                     · {t(CHIAVE_SEO[a.motivo], {
                       valore: String(a.valore ?? ""),
                       parola: a.parola ?? "",
@@ -534,7 +534,7 @@ export const HeroSidebar = ({
               {t("hero.exportZip")}
             </button>
             {esitoExport && (
-              <p data-testid="hero-export-esito" role="status" className="mt-2 text-[13.5px] leading-6 text-slate-700">
+              <p data-testid="hero-export-esito" role="status" className="mt-2 text-min leading-6 text-slate-700">
                 {esitoExport}
               </p>
             )}

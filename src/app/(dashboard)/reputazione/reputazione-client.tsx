@@ -159,7 +159,7 @@ export const ReputazioneClient = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 text-[15px] text-slate-600">
+      <div className="flex items-center gap-2 text-[15px] text-muted-foreground">
         <Loader2 className="size-5 animate-spin" aria-hidden />
         Caricamento…
       </div>
@@ -169,66 +169,66 @@ export const ReputazioneClient = () => {
   return (
     <div className="flex flex-col gap-6" data-testid="reputation-page">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-slate-900">{t("rep.title")}</h1>
-        <p className="max-w-3xl text-[15px] leading-6 text-slate-600">{t("rep.subtitle")}</p>
+        <h1 className="text-2xl font-semibold text-foreground">{t("rep.title")}</h1>
+        <p className="max-w-3xl text-[15px] leading-6 text-muted-foreground">{t("rep.subtitle")}</p>
       </header>
 
       {/* ── 1. Reputazione ── */}
       <section
         data-testid="reputation-card"
-        className="rounded-2xl border border-slate-200 bg-white p-5"
+        className="rounded-2xl border border-border bg-card p-5"
       >
         <div className="flex flex-wrap items-baseline gap-3">
-          <span data-testid="reputation-score" className="text-4xl font-semibold text-slate-900">
+          <span data-testid="reputation-score" className="text-4xl font-semibold text-foreground">
             {reputation?.score ?? 0}
           </span>
-          <span className="text-[15px] text-slate-500">/ 100</span>
+          <span className="text-[15px] text-muted-foreground">/ 100</span>
           <span
             data-testid="reputation-level"
-            className="rounded-full bg-slate-100 px-3 py-1 text-[14px] font-medium text-slate-700"
+            className="rounded-full bg-muted px-3 py-1 text-[14px] font-medium text-foreground"
           >
             {reputation?.levelLabel ?? "—"}
           </span>
         </div>
-        <p data-testid="reputation-note" className="mt-2 text-[14px] leading-6 text-slate-600">
+        <p data-testid="reputation-note" className="mt-2 text-[14px] leading-6 text-muted-foreground">
           {reputation?.note ?? t("rep.notEnough")}
         </p>
 
-        <h2 className="mt-4 text-[15px] font-semibold text-slate-800">{t("rep.how")}</h2>
+        <h2 className="mt-4 text-[15px] font-semibold text-foreground">{t("rep.how")}</h2>
         <ul className="mt-2 flex flex-col gap-1.5" data-testid="reputation-breakdown">
           {(reputation?.breakdown ?? []).map((entry) => (
             <li
               key={entry.label}
-              className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-1.5"
+              className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-1.5"
             >
-              <span className="text-[14px] font-medium text-slate-800">{entry.label}</span>
+              <span className="text-[14px] font-medium text-foreground">{entry.label}</span>
               <span
                 className={cn(
                   "text-[14px] font-semibold",
-                  entry.points < 0 ? "text-rose-700" : "text-slate-700",
+                  entry.points < 0 ? "text-rose-700" : "text-foreground",
                 )}
               >
                 {entry.points > 0 ? "+" : ""}
                 {entry.points}
               </span>
-              <span className="w-full text-[13.5px] leading-5 text-slate-500">{entry.why}</span>
+              <span className="w-full text-min leading-5 text-muted-foreground">{entry.why}</span>
             </li>
           ))}
         </ul>
       </section>
 
       {/* ── 2. Portfolio ── */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="portfolio">
-        <h2 className="text-[16px] font-semibold text-slate-900">{t("rep.portfolio")}</h2>
+      <section className="rounded-2xl border border-border bg-card p-5" data-testid="portfolio">
+        <h2 className="text-[16px] font-semibold text-foreground">{t("rep.portfolio")}</h2>
         {published.length === 0 ? (
-          <p className="mt-2 text-[14px] leading-6 text-slate-600">{t("rep.portfolioEmpty")}</p>
+          <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{t("rep.portfolioEmpty")}</p>
         ) : (
           <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {published.map((item) => (
               <li key={item.id} data-testid={`portfolio-item-${item.id}`}>
                 <Link
                   href={`/d/${item.id}`}
-                  className="block overflow-hidden rounded-xl border border-slate-200 transition hover:border-slate-400"
+                  className="block overflow-hidden rounded-xl border border-border transition hover:border-slate-400"
                 >
                   {item.thumbnailUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -238,11 +238,11 @@ export const ReputazioneClient = () => {
                       className="aspect-[4/3] w-full object-cover"
                     />
                   ) : (
-                    <span className="grid aspect-[4/3] w-full place-items-center bg-slate-50 text-[13px] text-slate-400">
+                    <span className="grid aspect-[4/3] w-full place-items-center bg-muted text-[13px] text-muted-foreground">
                       —
                     </span>
                   )}
-                  <span className="block px-3 py-2 text-[14px] leading-5 text-slate-800">
+                  <span className="block px-3 py-2 text-[14px] leading-5 text-foreground">
                     {item.title || item.name || "Senza titolo"}
                   </span>
                 </Link>
@@ -253,38 +253,38 @@ export const ReputazioneClient = () => {
       </section>
 
       {/* ── 3. Critiche ricevute ── */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="critiques">
-        <h2 className="text-[16px] font-semibold text-slate-900">{t("rep.critiques")}</h2>
+      <section className="rounded-2xl border border-border bg-card p-5" data-testid="critiques">
+        <h2 className="text-[16px] font-semibold text-foreground">{t("rep.critiques")}</h2>
         {critiques.length === 0 ? (
-          <p className="mt-2 text-[14px] leading-6 text-slate-600">{t("rep.critiquesEmpty")}</p>
+          <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{t("rep.critiquesEmpty")}</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-3">
             {critiques.map((critique) => (
               <li
                 key={critique.id}
                 data-testid={`critique-${critique.id}`}
-                className="rounded-xl border border-slate-200 p-3"
+                className="rounded-xl border border-border p-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[14px] font-medium text-slate-800">
+                  <span className="text-[14px] font-medium text-foreground">
                     {critique.authorHandle ? `@${critique.authorHandle}` : critique.authorName || "—"}
                   </span>
-                  <span className="text-[13px] text-slate-500">{critique.createdAt}</span>
+                  <span className="text-[13px] text-muted-foreground">{critique.createdAt}</span>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {(Object.keys(AXIS_LABELS) as CritiqueAxis[]).map((axis) => (
                     <span
                       key={axis}
-                      className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[13px] text-slate-700"
+                      className="rounded-full bg-muted px-2.5 py-0.5 text-[13px] text-foreground"
                     >
                       {AXIS_LABELS[axis]} {critique.axes?.[axis] ?? "—"}/5
                     </span>
                   ))}
                 </div>
-                <p className="mt-2 text-[14px] leading-6 text-slate-800">{critique.strength}</p>
-                <p className="mt-1 text-[14px] leading-6 text-slate-600">{critique.suggestion}</p>
+                <p className="mt-2 text-[14px] leading-6 text-foreground">{critique.strength}</p>
+                <p className="mt-1 text-[14px] leading-6 text-muted-foreground">{critique.suggestion}</p>
                 {critique.helpful ? (
-                  <p className="mt-2 text-[13.5px] font-medium text-emerald-700">
+                  <p className="mt-2 text-min font-medium text-emerald-700">
                     {t("rep.helpfulDone")}
                   </p>
                 ) : (
@@ -292,7 +292,7 @@ export const ReputazioneClient = () => {
                     type="button"
                     data-testid={`critique-helpful-${critique.id}`}
                     onClick={() => void markHelpful(critique.id)}
-                    className="mt-2 rounded-lg border border-slate-300 px-3 py-1.5 text-[13.5px] font-medium text-slate-700 hover:bg-slate-50"
+                    className="mt-2 rounded-lg border border-border px-3 py-1.5 text-min font-medium text-foreground hover:bg-muted"
                   >
                     {t("rep.helpful")}
                   </button>
@@ -305,10 +305,10 @@ export const ReputazioneClient = () => {
 
       {/* ── 4. Disponibilità ── */}
       <section
-        className="rounded-2xl border border-slate-200 bg-white p-5"
+        className="rounded-2xl border border-border bg-card p-5"
         data-testid="availability"
       >
-        <h2 className="text-[16px] font-semibold text-slate-900">{t("rep.availability")}</h2>
+        <h2 className="text-[16px] font-semibold text-foreground">{t("rep.availability")}</h2>
         <div className="mt-3 flex flex-wrap gap-2" data-testid="availability-options">
           {options.map((option) => (
             <button
@@ -320,8 +320,8 @@ export const ReputazioneClient = () => {
               className={cn(
                 "rounded-lg border px-3 py-2 text-[14px] font-medium transition",
                 availability === option.value
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-300 text-slate-700 hover:bg-slate-50",
+                  ? "border-slate-900 bg-foreground text-background"
+                  : "border-border text-foreground hover:bg-muted",
               )}
             >
               {option.label}
@@ -329,7 +329,7 @@ export const ReputazioneClient = () => {
           ))}
         </div>
 
-        <h3 className="mt-4 text-[14px] font-medium text-slate-700">{t("rep.skills")}</h3>
+        <h3 className="mt-4 text-[14px] font-medium text-foreground">{t("rep.skills")}</h3>
         <div className="mt-2 flex flex-wrap gap-2" data-testid="skills">
           {allSkills.map((skill) => {
             const active = skills.includes(skill);
@@ -345,10 +345,10 @@ export const ReputazioneClient = () => {
                   )
                 }
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-[13.5px] transition",
+                  "rounded-full border px-3 py-1.5 text-min transition",
                   active
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-50",
+                    ? "border-slate-900 bg-foreground text-background"
+                    : "border-border text-foreground hover:bg-muted",
                 )}
               >
                 {skill}
@@ -358,14 +358,14 @@ export const ReputazioneClient = () => {
         </div>
 
         <label className="mt-4 block max-w-xl">
-          <span className="text-[14px] font-medium text-slate-700">{t("rep.headline")}</span>
+          <span className="text-[14px] font-medium text-foreground">{t("rep.headline")}</span>
           <input
             type="text"
             value={headline}
             maxLength={140}
             data-testid="headline"
             onChange={(event) => setHeadline(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[14px]"
+            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-[14px]"
           />
         </label>
 
@@ -373,12 +373,12 @@ export const ReputazioneClient = () => {
           type="button"
           data-testid="availability-save"
           onClick={() => void saveAvailability()}
-          className="mt-3 rounded-lg bg-slate-900 px-4 py-2 text-[14px] font-medium text-white"
+          className="mt-3 rounded-lg bg-foreground px-4 py-2 text-[14px] font-medium text-background"
         >
           {t("rep.save")}
         </button>
         {message && (
-          <p data-testid="availability-message" className="mt-2 text-[14px] text-slate-700">
+          <p data-testid="availability-message" className="mt-2 text-[14px] text-foreground">
             {message}
           </p>
         )}
@@ -429,10 +429,10 @@ const BriefsSection = ({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="briefs">
-      <h2 className="text-[16px] font-semibold text-slate-900">{t("rep.briefs")}</h2>
+    <section className="rounded-2xl border border-border bg-card p-5" data-testid="briefs">
+      <h2 className="text-[16px] font-semibold text-foreground">{t("rep.briefs")}</h2>
       {briefs.length === 0 ? (
-        <p className="mt-2 text-[14px] leading-6 text-slate-600">{t("rep.briefsEmpty")}</p>
+        <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{t("rep.briefsEmpty")}</p>
       ) : (
         <ul className="mt-3 flex flex-col gap-3">
           {briefs.map((brief) => (
@@ -441,23 +441,23 @@ const BriefsSection = ({
               data-testid={`brief-${brief.id}`}
               className={cn(
                 "rounded-xl border p-3",
-                brief.fitsYou ? "border-emerald-300 bg-emerald-50/50" : "border-slate-200",
+                brief.fitsYou ? "border-emerald-300 bg-emerald-500/10/50" : "border-border",
               )}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[15px] font-medium text-slate-900">{brief.title}</span>
-                <span className="text-[13.5px] text-slate-600">
+                <span className="text-[15px] font-medium text-foreground">{brief.title}</span>
+                <span className="text-min text-muted-foreground">
                   {brief.deadlineDays} {t("rep.briefDeadline").toLowerCase()}
                 </span>
               </div>
               {brief.description && (
-                <p className="mt-1 text-[14px] leading-6 text-slate-700">{brief.description}</p>
+                <p className="mt-1 text-[14px] leading-6 text-foreground">{brief.description}</p>
               )}
-              <p className="mt-1 text-[13.5px] text-slate-600">{brief.skills.join(" · ")}</p>
+              <p className="mt-1 text-min text-muted-foreground">{brief.skills.join(" · ")}</p>
               {brief.fitsYou && (
                 <p
                   data-testid={`brief-fits-${brief.id}`}
-                  className="mt-1 text-[13.5px] font-medium text-emerald-800"
+                  className="mt-1 text-min font-medium text-emerald-800"
                 >
                   {t("rep.fitsYou")} — {brief.reasons[0]}
                 </p>
@@ -467,26 +467,26 @@ const BriefsSection = ({
         </ul>
       )}
 
-      <h3 className="mt-5 text-[15px] font-semibold text-slate-800">{t("rep.newBrief")}</h3>
+      <h3 className="mt-5 text-[15px] font-semibold text-foreground">{t("rep.newBrief")}</h3>
       <div className="mt-2 flex flex-col gap-2">
         <label className="block max-w-xl">
-          <span className="text-[14px] text-slate-700">{t("rep.briefTitle")}</span>
+          <span className="text-[14px] text-foreground">{t("rep.briefTitle")}</span>
           <input
             type="text"
             value={title}
             data-testid="brief-title"
             onChange={(event) => setTitle(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[14px]"
+            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-[14px]"
           />
         </label>
         <label className="block max-w-xl">
-          <span className="text-[14px] text-slate-700">{t("rep.briefDesc")}</span>
+          <span className="text-[14px] text-foreground">{t("rep.briefDesc")}</span>
           <textarea
             value={description}
             rows={3}
             data-testid="brief-description"
             onChange={(event) => setDescription(event.target.value)}
-            className="mt-1 w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-[14px] leading-6"
+            className="mt-1 w-full resize-y rounded-lg border border-border px-3 py-2 text-[14px] leading-6"
           />
         </label>
         <div className="flex flex-wrap gap-2" data-testid="brief-skills">
@@ -504,10 +504,10 @@ const BriefsSection = ({
                   )
                 }
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-[13.5px] transition",
+                  "rounded-full border px-3 py-1.5 text-min transition",
                   active
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-50",
+                    ? "border-slate-900 bg-foreground text-background"
+                    : "border-border text-foreground hover:bg-muted",
                 )}
               >
                 {skill}
@@ -516,7 +516,7 @@ const BriefsSection = ({
           })}
         </div>
         <label className="flex items-center gap-2">
-          <span className="text-[14px] text-slate-700">{t("rep.briefDeadline")}</span>
+          <span className="text-[14px] text-foreground">{t("rep.briefDeadline")}</span>
           <input
             type="number"
             min={1}
@@ -524,7 +524,7 @@ const BriefsSection = ({
             value={deadlineDays}
             data-testid="brief-deadline"
             onChange={(event) => setDeadlineDays(Math.max(1, Number(event.target.value) || 7))}
-            className="w-24 rounded-lg border border-slate-300 px-3 py-2 text-[14px]"
+            className="w-24 rounded-lg border border-border px-3 py-2 text-[14px]"
           />
         </label>
         <button
@@ -532,7 +532,7 @@ const BriefsSection = ({
           disabled={title.trim().length < 5 || skills.length === 0}
           data-testid="brief-publish"
           onClick={() => void publish()}
-          className="w-fit rounded-lg bg-slate-900 px-4 py-2 text-[14px] font-medium text-white disabled:opacity-50"
+          className="w-fit rounded-lg bg-foreground px-4 py-2 text-[14px] font-medium text-background disabled:opacity-50"
         >
           {t("rep.publish")}
         </button>

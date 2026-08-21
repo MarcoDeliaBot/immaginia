@@ -61,7 +61,7 @@ const ICON_COLOR: Record<NotifType, string> = {
   comment: "text-violet-500",
   friend_request: "text-amber-500",
   friend_accept: "text-emerald-500",
-  support_reply: "text-primary",
+  support_reply: "text-marchio-testo",
   project_invite: "text-fuchsia-500",
   project_stage: "text-cyan-500",
   critique: "text-teal-500",
@@ -203,7 +203,7 @@ export const NotificationBell = () => {
           className="absolute right-0 mt-2 w-[360px] max-w-[92vw] rounded-2xl border bg-white shadow-xl overflow-hidden z-50"
         >
           <div className="px-4 py-3 border-b flex items-center gap-2">
-            <Bell className="size-4 text-primary" />
+            <Bell className="size-4 text-marchio-testo" />
             <span className="text-[15px] font-semibold text-slate-900">
               {t("notif.title")}
             </span>
@@ -246,7 +246,7 @@ export const NotificationBell = () => {
                               className="size-9 rounded-full object-cover"
                             />
                           ) : (
-                            <span className="size-9 rounded-full bg-primary/15 text-primary text-[14px] font-semibold grid place-items-center">
+                            <span className="size-9 rounded-full bg-primary/15 text-marchio-testo text-[14px] font-semibold grid place-items-center">
                               {(n.actorName ?? n.actorHandle ?? "?")
                                 .slice(0, 1)
                                 .toUpperCase()}

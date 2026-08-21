@@ -46,7 +46,7 @@ export default function BachecaPreview() {
 
   return (
     <main className="min-h-[100dvh] bg-muted p-6">
-      <div className="mx-auto max-w-[1440px] rounded-2xl bg-white p-6">
+      <div className="mx-auto max-w-[1440px] rounded-2xl bg-card p-6">
         {id ? <BoardView boardId={id} /> : <BoardsList />}
       </div>
     </main>

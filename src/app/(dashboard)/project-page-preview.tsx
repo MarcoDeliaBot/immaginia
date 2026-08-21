@@ -199,7 +199,7 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
         onFocus={start}
       >
         {loading && !ready ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-500">
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
             <LoaderCircle className="size-5 animate-spin" />
             <span className="text-[11px] font-medium">
               {t("dash.card.pages", { n: count })}

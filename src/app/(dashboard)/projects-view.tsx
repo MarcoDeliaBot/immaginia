@@ -190,7 +190,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
       {p.isPublic && (
         <span
           data-testid="public-badge"
-          className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 h-6 px-2 rounded-full bg-emerald-500/95 text-white text-[11.5px] font-semibold shadow-sm backdrop-blur"
+          className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 h-6 px-2 rounded-full bg-emerald-500/95 text-primary-foreground text-[11.5px] font-semibold shadow-sm backdrop-blur"
         >
           <Globe className="size-3" />
           {t("dash.public")}
@@ -227,7 +227,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
           }}
         >
           <Sparkles className="size-6" />
-          <span className="text-[13.5px] font-medium">
+          <span className="text-min font-medium">
             {p.width} × {p.height}
           </span>
         </div>
@@ -368,7 +368,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
     if (giorni === null) return null;
     return (
       <p
-        className="text-[12.5px] leading-[1.4] font-medium text-amber-700"
+        className="text-min leading-[1.4] font-medium text-amber-700"
         data-testid="conto-cestino"
         // ⚠️ IL NUMERO ANCHE COME ATTRIBUTO, e non e' ridondanza (7/8).
         // La prima versione della prova leggeva il TESTO e cercava «si cancella
@@ -414,7 +414,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           // significa che tradurre una parola rompe quattro file di test senza
           // dare nessun errore — e' successo esattamente cosi' il 27/7.
           data-testid="card-menu"
-          className="size-8 rounded-full bg-white/90 shadow-sm hover:bg-white"
+          className="size-8 rounded-full bg-card/90 shadow-sm hover:bg-white"
           onClick={(e) => e.stopPropagation()}
         >
           <MoreHorizontal className="size-4" />
@@ -488,7 +488,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 onClick={() => props.onPublish!(p.id)}
                 data-testid="publish-design"
               >
-                <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
+                <Globe className="size-4 mr-2 text-marchio-testo" /> {t("social.publish")}
               </DropdownMenuItem>
             )}
             {p.isPublic && props.onUnpublish && (
@@ -508,7 +508,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               data-testid={p.isTemplate ? "remove-template" : "make-template"}
               onClick={() => props.onTemplateChange!(p.id, !p.isTemplate)}
             >
-              <LayoutTemplate className="size-4 mr-2 text-primary" />
+              <LayoutTemplate className="size-4 mr-2 text-marchio-testo" />
               {p.isTemplate
                 ? t("dash.action.removeTemplate")
                 : t("dash.action.makeTemplate")}
@@ -573,7 +573,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
       {/* barra controlli · appiccicata in alto (27/7, Cockpit 3): scorrendo un
           elenco lungo, i comandi restano raggiungibili invece di costringere a
           risalire fino in cima per cambiare una scheda. */}
-      <div className="sticky top-0 z-20 -mx-1 flex min-w-0 flex-wrap items-center gap-2 border-b border-transparent bg-white/95 px-1 py-2 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+      <div className="sticky top-0 z-20 -mx-1 flex min-w-0 flex-wrap items-center gap-2 border-b border-transparent bg-card/95 px-1 py-2 backdrop-blur supports-[backdrop-filter]:bg-card/80">
         <h3 className="mr-auto w-full font-semibold text-lg sm:w-auto">{t("dash.recent")}</h3>
         {/* TAB DEL RIFERIMENTO (27/7, correttivo): Tutti · Recenti · Preferiti ·
             Condivisi · Pubblicati. Prima erano Attivi/Archiviati/Cestino —
@@ -584,7 +584,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             appartengono. */}
         <div
           data-testid="project-tabs"
-          className="flex max-w-full overflow-x-auto rounded-full border bg-slate-50 p-0.5"
+          className="flex max-w-full overflow-x-auto rounded-full border bg-muted p-0.5"
         >
           {VISTE.map((vista) => {
             const attiva = props.view2 === vista.id;
@@ -600,7 +600,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 className={cn(
                   "h-9 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition",
                   attiva
-                    ? "bg-violet-100 text-violet-700 shadow-sm"
+                    ? "bg-primary/15 text-marchio-testo shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -645,8 +645,8 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           className={cn(
             "h-11 rounded-md border px-2.5 text-[13px] font-medium inline-flex items-center gap-1.5 transition sm:h-8 sm:text-xs",
             selecting
-              ? "bg-primary/10 border-primary/40 text-primary"
-              : "bg-white text-muted-foreground hover:text-foreground",
+              ? "bg-primary/10 border-primary/40 text-marchio-testo"
+              : "bg-card text-muted-foreground hover:text-foreground",
           )}
         >
           <CheckSquare className="size-3.5" />
@@ -669,8 +669,8 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               className={cn(
                 "flex size-11 items-center justify-center transition sm:size-8",
                 props.view === mode
-                  ? "bg-primary/10 text-primary"
-                  : "bg-white text-muted-foreground hover:text-foreground",
+                  ? "bg-primary/10 text-marchio-testo"
+                  : "bg-card text-muted-foreground hover:text-foreground",
               )}
             >
               <Icon className="size-4" />
@@ -695,8 +695,8 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           className={cn(
             "h-10 shrink-0 rounded-full border px-3 text-[13px] font-medium transition sm:h-7 sm:text-xs",
             props.activeFolder === null
-              ? "bg-primary/10 border-primary/30 text-primary"
-              : "bg-white text-muted-foreground hover:text-foreground",
+              ? "bg-primary/10 border-primary/30 text-marchio-testo"
+              : "bg-card text-muted-foreground hover:text-foreground",
           )}
         >
           {t("dash.folder.all")}
@@ -713,8 +713,8 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               className={cn(
                 "h-10 shrink-0 rounded-full border pl-2.5 text-[13px] font-medium transition inline-flex items-center gap-1.5 sm:h-7 sm:text-xs",
                 props.activeFolder === f.id
-                  ? "bg-primary/10 border-primary/30 text-primary pr-1.5"
-                  : "bg-white text-muted-foreground hover:text-foreground pr-2.5",
+                  ? "bg-primary/10 border-primary/30 text-marchio-testo pr-1.5"
+                  : "bg-card text-muted-foreground hover:text-foreground pr-2.5",
               )}
             >
               <FolderIcon className="size-3.5" />
@@ -753,7 +753,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           type="button"
           data-testid="folder-new"
           onClick={() => setNewFolderOpen(true)}
-          className="h-10 shrink-0 rounded-full border border-dashed px-2.5 text-[13px] font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition inline-flex items-center gap-1 sm:h-7 sm:text-xs"
+          className="h-10 shrink-0 rounded-full border border-dashed px-2.5 text-[13px] font-medium text-muted-foreground hover:text-marchio-testo hover:border-primary/40 transition inline-flex items-center gap-1 sm:h-7 sm:text-xs"
         >
           <FolderPlus className="size-3.5" /> {t("dash.folder.new")}
         </button>
@@ -790,7 +790,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
       {selecting && sel.size > 0 && (
         <div
           data-testid="bulk-bar"
-          className="flex items-center gap-2 flex-wrap rounded-xl border bg-white shadow-sm px-3 py-2"
+          className="flex items-center gap-2 flex-wrap rounded-xl border bg-card shadow-sm px-3 py-2"
         >
           <span className="text-sm font-medium mr-1">
             {t("dash.select.count", { n: sel.size })}
@@ -882,10 +882,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 min-[1052px]:grid-cols-3 min-[1240px]:grid-cols-4 min-[1400px]:grid-cols-5">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="rounded-xl border overflow-hidden">
-              <div className="aspect-[3/2] bg-slate-100 animate-pulse" />
+              <div className="aspect-[3/2] bg-muted animate-pulse" />
               <div className="p-3 space-y-2">
-                <div className="h-3.5 w-2/3 bg-slate-100 animate-pulse rounded" />
-                <div className="h-3 w-1/2 bg-slate-100 animate-pulse rounded" />
+                <div className="h-3.5 w-2/3 bg-muted animate-pulse rounded" />
+                <div className="h-3 w-1/2 bg-muted animate-pulse rounded" />
               </div>
             </div>
           ))}
@@ -907,17 +907,17 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           data-testid="dash-view-empty"
         >
           <span className="text-4xl">🗂️</span>
-          <p className="text-[15px] font-semibold text-slate-800">
+          <p className="text-[15px] font-semibold text-foreground">
             {t(VISTE.find((v) => v.id === props.view2)?.key ?? "dash.tab.all")}
           </p>
-          <p className="max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
+          <p className="max-w-sm text-min leading-relaxed text-muted-foreground">
             {t("dash.viewEmpty")}
           </p>
           <button
             type="button"
             data-testid="dash-view-empty-all"
             onClick={() => props.onView2Change("all")}
-            className="mt-1 h-10 rounded-xl border border-slate-300 px-5 text-[14px] font-medium text-slate-700 transition hover:bg-slate-50"
+            className="mt-1 h-10 rounded-xl border border-border px-5 text-[14px] font-medium text-foreground transition hover:bg-muted"
           >
             {t("dash.tab.all")}
           </button>
@@ -950,7 +950,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               <span className="absolute -right-3 -top-2 text-2xl animate-bounce">✨</span>
             )}
           </div>
-          <p className="text-[16px] font-semibold text-slate-800">
+          <p className="text-[16px] font-semibold text-foreground">
             {props.searchActive
               ? t("dash.empty.search")
               : props.starFilter
@@ -963,7 +963,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                       ? t("dash.empty.trash")
                       : t("dash.empty.title")}
           </p>
-          <p className="text-[13.5px] text-muted-foreground max-w-[340px] leading-relaxed">
+          <p className="text-min text-muted-foreground max-w-[340px] leading-relaxed">
             {props.searchActive
               ? t("dash.empty.search.desc")
               : props.tab === "trash"
@@ -977,7 +977,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               type="button"
               data-testid="dash-empty-cta"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium shadow-md hover:shadow-lg hover:brightness-105 transition"
+              className="h-11 px-6 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium shadow-md hover:shadow-lg hover:brightness-105 transition"
             >
               {t("dash.empty.cta")}
             </button>
@@ -1017,7 +1017,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               data-testid="project-card"
               onClick={() => (selecting ? toggleSel(p.id) : props.onOpen(p.id))}
               className={cn(
-                "group relative cursor-pointer overflow-hidden rounded-[14px] border border-[#e7e8ef] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.025)] transition-shadow duration-150 hover:shadow-[0_8px_24px_rgba(33,37,52,0.08)]",
+                "group relative cursor-pointer overflow-hidden rounded-[14px] border border-[#e7e8ef] bg-card shadow-[0_1px_2px_rgba(16,24,40,0.025)] transition-shadow duration-150 hover:shadow-[0_8px_24px_rgba(33,37,52,0.08)]",
                 selecting && sel.has(p.id) && "ring-2 ring-primary border-primary/50",
               )}
             >
@@ -1029,10 +1029,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                     // scheda multipagina, passando il mouse durante la
                     // selezione multipla spariva dietro le miniature e non si
                     // vedeva piu' se fosse selezionata.
-                    "absolute top-2 left-2 z-30 size-6 rounded-full border-2 flex items-center justify-center bg-white shadow-sm",
+                    "absolute top-2 left-2 z-30 size-6 rounded-full border-2 flex items-center justify-center bg-card shadow-sm",
                     sel.has(p.id)
-                      ? "border-primary bg-primary text-white"
-                      : "border-slate-300 text-transparent",
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border text-transparent",
                   )}
                 >
                   ✓
@@ -1077,7 +1077,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   // `z-30` per lo stesso motivo della barra rapida: l'anteprima
                   // delle pagine sale a `z-20` al passaggio del mouse, e su una
                   // scheda multipagina la stella non si poteva premere.
-                  "absolute top-2 left-2 z-30 size-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center transition hover:bg-white",
+                  "absolute top-2 left-2 z-30 size-7 rounded-full bg-card/90 shadow-sm flex items-center justify-center transition hover:bg-white",
                   selecting
                     ? "hidden"
                     : p.starred
@@ -1088,13 +1088,13 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 <Star
                   className={cn(
                     "size-4",
-                    p.starred ? "fill-amber-400 text-amber-400" : "text-slate-400",
+                    p.starred ? "fill-amber-400 text-amber-400" : "text-muted-foreground",
                   )}
                 />
               </button>
               <div className="space-y-1 p-[11px] pt-3">
                 <NameBlock p={p} />
-                <p className="text-[12.5px] leading-[1.4] text-muted-foreground">
+                <p className="text-min leading-[1.4] text-muted-foreground">
                   {p.width} × {p.height} px ·{" "}
                   {/* Marcata perché è l'UNICA stringa della scheda che deve
                       cambiare lingua da sola: la prova la legge da qui invece
@@ -1116,25 +1116,25 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   {!p.isPublic && !p.isTemplate && (
                     <span
                       data-testid="draft-badge"
-                      className="rounded-full bg-slate-100 px-[7px] py-[3px] text-[11.5px] font-semibold text-slate-500"
+                      className="rounded-full bg-muted px-[7px] py-[3px] text-[11.5px] font-semibold text-muted-foreground"
                     >
                       {t("dash.state.draft")}
                     </span>
                   )}
                   {projectKind(p.width, p.height) && (
-                    <span className="rounded-full bg-violet-50 px-[7px] py-[3px] text-[11.5px] font-semibold text-violet-700">
+                    <span className="rounded-full bg-primary/10 px-[7px] py-[3px] text-[11.5px] font-semibold text-marchio-testo">
                       {t(projectKind(p.width, p.height)!)}
                     </span>
                   )}
                   {(p.pagesCount ?? 1) > 1 && (
-                    <span className="rounded-full bg-slate-100 px-[7px] py-[3px] text-[11.5px] font-semibold text-slate-600" data-testid="pages-badge">
+                    <span className="rounded-full bg-muted px-[7px] py-[3px] text-[11.5px] font-semibold text-muted-foreground" data-testid="pages-badge">
                       {t("dash.card.pages", { n: p.pagesCount! })}
                     </span>
                   )}
                   {p.isTemplate && (
                     <span
                       data-testid="template-badge"
-                      className="inline-flex items-center gap-1 rounded-full bg-fuchsia-50 px-[7px] py-[3px] text-[11.5px] font-semibold text-fuchsia-700"
+                      className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-[7px] py-[3px] text-[11.5px] font-semibold text-fuchsia-700"
                     >
                       <LayoutTemplate className="size-3" />
                       {t("dash.template.badge")}
@@ -1155,7 +1155,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* LISTA */}
       {!props.loading && items.length > 0 && props.view === "list" && (
-        <div className="rounded-xl border divide-y bg-white overflow-hidden">
+        <div className="rounded-xl border divide-y bg-card overflow-hidden">
           {items.map((p) => (
             <div
               key={p.id}
@@ -1163,7 +1163,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               data-testid="project-row"
               onClick={() => (selecting ? toggleSel(p.id) : props.onOpen(p.id))}
               className={cn(
-                "group flex items-center gap-4 px-4 py-2.5 cursor-pointer hover:bg-slate-50 transition",
+                "group flex items-center gap-4 px-4 py-2.5 cursor-pointer hover:bg-muted transition",
                 selecting && sel.has(p.id) && "bg-primary/5 ring-1 ring-inset ring-primary/40",
               )}
             >
@@ -1171,16 +1171,16 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 <span
                   data-testid={sel.has(p.id) ? "row-checked" : "row-unchecked"}
                   className={cn(
-                    "size-6 shrink-0 rounded-full border-2 flex items-center justify-center bg-white",
+                    "size-6 shrink-0 rounded-full border-2 flex items-center justify-center bg-card",
                     sel.has(p.id)
-                      ? "border-primary bg-primary text-white"
-                      : "border-slate-300 text-transparent",
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border text-transparent",
                   )}
                 >
                   ✓
                 </span>
               )}
-              <div className="size-12 shrink-0 rounded-md border bg-slate-50 overflow-hidden flex items-center justify-center">
+              <div className="size-12 shrink-0 rounded-md border bg-muted overflow-hidden flex items-center justify-center">
                 {p.thumbnailUrl ? (
                   <ThumbImg
                     src={p.thumbnailUrl}

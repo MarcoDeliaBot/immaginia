@@ -139,8 +139,8 @@ export const FilterBar = ({
             className={cn(
               "inline-flex h-11 items-center gap-2 rounded-md border px-3 text-[13px] font-medium transition sm:h-9",
               quanti
-                ? "border-primary/40 bg-primary/10 text-primary"
-                : "bg-white text-muted-foreground hover:text-foreground",
+                ? "border-primary/40 bg-primary/10 text-marchio-testo"
+                : "bg-card text-muted-foreground hover:text-foreground",
             )}
           >
             <SlidersHorizontal className="size-4" />
@@ -148,7 +148,7 @@ export const FilterBar = ({
             {quanti > 0 && (
               <span
                 data-testid="filter-count"
-                className="rounded-full bg-primary px-1.5 text-[11px] font-semibold text-white"
+                className="rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground"
               >
                 {quanti}
               </span>
@@ -158,11 +158,11 @@ export const FilterBar = ({
           {apertoFiltri && (
             <div
               data-testid="filter-panel"
-              className="absolute left-0 z-30 mt-1 w-64 rounded-xl border bg-white p-3 shadow-lg"
+              className="absolute left-0 z-30 mt-1 w-64 rounded-xl border bg-card p-3 shadow-lg"
             >
               {onTabChange && (
                 <div className="mb-3 border-b pb-3">
-                  <p className="text-[13px] font-medium text-slate-600">
+                  <p className="text-[13px] font-medium text-muted-foreground">
                     {t("dash.filter.state")}
                   </p>
                   <div className="mt-1.5 flex gap-1">
@@ -173,10 +173,10 @@ export const FilterBar = ({
                         data-testid={`tab-${stato}`}
                         onClick={() => onTabChange(stato)}
                         className={cn(
-                          "rounded-full border px-2.5 py-1 text-[12.5px] font-medium transition",
+                          "rounded-full border px-2.5 py-1 text-min font-medium transition",
                           tab === stato
-                            ? "border-violet-300 bg-violet-50 text-violet-700"
-                            : "border-slate-200 text-slate-600 hover:bg-slate-50",
+                            ? "border-violet-300 bg-primary/10 text-marchio-testo"
+                            : "border-border text-muted-foreground hover:bg-muted",
                         )}
                       >
                         {t(
@@ -191,7 +191,7 @@ export const FilterBar = ({
                   </div>
                 </div>
               )}
-              <p className="text-[13px] font-medium text-slate-600">
+              <p className="text-[13px] font-medium text-muted-foreground">
                 {t("dash.filter.kind")}
               </p>
               <div className="mt-1.5 flex flex-wrap gap-1">
@@ -212,9 +212,9 @@ export const FilterBar = ({
                       })
                     }
                     className={cn(
-                      "rounded-full border px-2.5 py-1 text-[12.5px] transition",
+                      "rounded-full border px-2.5 py-1 text-min transition",
                       filters.kind === k
-                        ? "border-primary/40 bg-primary/10 text-primary"
+                        ? "border-primary/40 bg-primary/10 text-marchio-testo"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -228,9 +228,9 @@ export const FilterBar = ({
                 data-testid="filter-starred"
                 onClick={() => onFiltersChange({ ...filters, starred: !filters.starred })}
                 className={cn(
-                  "mt-3 flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-[13.5px] transition",
+                  "mt-3 flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-min transition",
                   filters.starred
-                    ? "border-amber-300 bg-amber-50 text-amber-700"
+                    ? "border-amber-300 bg-amber-500/10 text-amber-700"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -242,7 +242,7 @@ export const FilterBar = ({
 
               {folders.length > 0 && (
                 <>
-                  <p className="mt-3 text-[13px] font-medium text-slate-600">
+                  <p className="mt-3 text-[13px] font-medium text-muted-foreground">
                     {t("dash.filter.folder")}
                   </p>
                   <div className="mt-1.5 max-h-40 space-y-0.5 overflow-y-auto">
@@ -258,8 +258,8 @@ export const FilterBar = ({
                           })
                         }
                         className={cn(
-                          "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[13.5px] transition hover:bg-slate-50",
-                          filters.folder === f.id && "text-primary",
+                          "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-min transition hover:bg-muted",
+                          filters.folder === f.id && "text-marchio-testo",
                         )}
                       >
                         <span className="truncate">{f.name}</span>
@@ -270,7 +270,7 @@ export const FilterBar = ({
                 </>
               )}
 
-              <p className="mt-3 text-[12.5px] leading-4 text-slate-500">
+              <p className="mt-3 text-min leading-4 text-muted-foreground">
                 {quanti === 0 ? t("dash.filter.none") : ""}
               </p>
             </div>
@@ -287,7 +287,7 @@ export const FilterBar = ({
               setApertoOrdine((v) => !v);
               setApertoFiltri(false);
             }}
-            className="inline-flex h-11 items-center gap-2 rounded-md border bg-white px-3 text-[13px] font-medium text-muted-foreground transition hover:text-foreground sm:h-9"
+            className="inline-flex h-11 items-center gap-2 rounded-md border bg-card px-3 text-[13px] font-medium text-muted-foreground transition hover:text-foreground sm:h-9"
           >
             <ArrowUpDown className="size-4" />
             {t("dash.sortedBy", { what: t(SORT_LABEL_KEY[sort] as TranslationKey) })}
@@ -296,7 +296,7 @@ export const FilterBar = ({
           {apertoOrdine && (
             <div
               data-testid="sort-panel"
-              className="absolute left-0 z-30 mt-1 w-52 rounded-xl border bg-white p-1 shadow-lg"
+              className="absolute left-0 z-30 mt-1 w-52 rounded-xl border bg-card p-1 shadow-lg"
             >
               {(["recent", "oldest", "name"] as SortMode[]).map((modo) => (
                 <button
@@ -308,8 +308,8 @@ export const FilterBar = ({
                     setApertoOrdine(false);
                   }}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[13.5px] transition hover:bg-slate-50",
-                    sort === modo && "text-primary",
+                    "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-min transition hover:bg-muted",
+                    sort === modo && "text-marchio-testo",
                   )}
                 >
                   {t(SORT_LABEL_KEY[modo] as TranslationKey)}
@@ -327,7 +327,7 @@ export const FilterBar = ({
           {attivi.map((f) => (
             <span
               key={f.id}
-              className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 py-1 pl-2.5 pr-1 text-[12.5px] text-primary"
+              className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 py-1 pl-2.5 pr-1 text-min text-marchio-testo"
             >
               {t(ETICHETTA[f.id])}
               {f.value && (
@@ -354,7 +354,7 @@ export const FilterBar = ({
             onClick={() =>
               onFiltersChange({ kind: null, starred: false, folder: null, search: "" })
             }
-            className="rounded-full px-2 py-1 text-[12.5px] text-muted-foreground underline-offset-2 transition hover:text-foreground hover:underline"
+            className="rounded-full px-2 py-1 text-min text-muted-foreground underline-offset-2 transition hover:text-foreground hover:underline"
           >
             {t("dash.filter.clear")}
           </button>

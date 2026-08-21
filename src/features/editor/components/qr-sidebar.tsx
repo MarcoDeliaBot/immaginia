@@ -533,7 +533,7 @@ export const QrSidebar = ({
               onClick={() => setMode("qr")}
               className={cn(
                 "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
-                mode === "qr" ? "bg-white text-primary shadow-sm" : "text-muted-foreground",
+                mode === "qr" ? "bg-white text-marchio-testo shadow-sm" : "text-muted-foreground",
               )}
             >
               <QrCode className="size-4" />
@@ -548,7 +548,7 @@ export const QrSidebar = ({
               className={cn(
                 "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
                 mode === "barcode"
-                  ? "bg-white text-primary shadow-sm"
+                  ? "bg-white text-marchio-testo shadow-sm"
                   : "text-muted-foreground",
               )}
             >
@@ -580,7 +580,7 @@ export const QrSidebar = ({
                   className={cn(
                     "text-sm rounded-lg border px-3 py-2 transition text-left",
                     style === i
-                      ? "border-primary bg-primary/5 text-primary font-medium"
+                      ? "border-primary bg-primary/5 text-marchio-testo font-medium"
                       : "hover:border-primary/40",
                   )}
                 >
@@ -610,7 +610,7 @@ export const QrSidebar = ({
                   )}
                 >
                   <QrFramePreview value={f.value} />
-                  <span className="block text-[13.5px] mt-1 text-center text-muted-foreground">
+                  <span className="block text-min mt-1 text-center text-muted-foreground">
                     {t(f.labelKey)}
                   </span>
                 </button>
@@ -662,7 +662,7 @@ export const QrSidebar = ({
               <button
                 type="button"
                 onClick={() => logoInputRef.current?.click()}
-                className="w-full flex items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-3 text-xs text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-3 text-xs text-muted-foreground hover:border-primary/40 hover:text-marchio-testo transition"
               >
                 <ImagePlus className="size-4" />
                 {t("qr.logo.upload")}
@@ -718,7 +718,7 @@ export const QrSidebar = ({
                       className={cn(
                         "rounded-lg border px-3 py-2.5 text-left text-[13px] font-medium transition",
                         barcodeFormat === format.value
-                          ? "border-primary bg-primary/5 text-primary"
+                          ? "border-primary bg-primary/5 text-marchio-testo"
                           : "hover:border-primary/40",
                       )}
                     >

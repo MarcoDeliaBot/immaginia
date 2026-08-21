@@ -43,7 +43,7 @@ import type { ProjectLike } from "@/features/dashboard/project-health";
 // `e2e/smoke-peso-dashboard.mjs`, che apre l'anteprima con `?riga=1` — l'unico
 // posto dove questo componente viene montato davvero da una prova.
 const Scheletro = () => (
-  <div className="h-[300px] animate-pulse rounded-[14px] border border-slate-200 bg-slate-50" />
+  <div className="h-[300px] animate-pulse rounded-[14px] border border-border bg-muted" />
 );
 const QuestPanel = dynamic(() => import("./quest-panel").then((m) => m.QuestPanel), {
   ssr: false,

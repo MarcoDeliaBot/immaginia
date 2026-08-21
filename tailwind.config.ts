@@ -63,6 +63,15 @@ const config = {
         // scrive `var(--sovrapposizione)` dove serve.
         superficie: "hsl(var(--superficie))",
         "superficie-2": "hsl(var(--superficie-2))",
+        // X14. Il viola quando fa da TESTO o da ICONA: di notte `--primary`
+        // non arriva al 4,5 (3,85 sul fondo). I FONDI restano `primary`, che
+        // col bianco sopra passa gia'. Non e' un doppione: sono due mestieri.
+        "marchio-testo": "hsl(var(--marchio-testo))",
+        // Lo Studio Video. Valore `var(...)` e non `hsl(var(...))`: e' un
+        // colore intero, come il velo delle finestre. Fisso nei due temi
+        // apposta - il colore attorno tinge quello che gli sta dentro.
+        palcoscenico: "var(--palcoscenico)",
+        "su-palcoscenico": "var(--su-palcoscenico)",
         // ── I RUOLI DI /roadmap (voce 132) ──
         // Stesso mestiere degli `adm-` qui sopra, e stesso costo: ZERO per le
         // altre pagine, perche' Tailwind emette una classe solo se la trova
@@ -151,10 +160,87 @@ const config = {
           foreground: "hsl(var(--card-foreground))",
         },
       },
+      // == LE MISURE DEL TESTO (fondamento della revisione grafica) ==
+      // Nove misure decise da Marco, otto dichiarate qui. Ogni voce
+      // porta dentro di se' la propria interlinea, cosi' nessuna pagina
+      // deve ricordarsela. E' una AGGIUNTA: text-xs, text-sm, text-lg e
+      // le altre classi di sempre restano intatte.
+      //
+      // ATTENZIONE - la nona voce, `base` (16px / 1.6), NON e' qui.
+      // `base` esiste gia' nel listino di Tailwind come 1rem / 1.5rem e
+      // il sorgente scrive `text-base` in 23 punti su 10 file.
+      // Dichiararla qui non aggiungerebbe: SOSTITUIREBBE l'interlinea di
+      // quelle 23 righe (24px -> 25,6px), cioe' cambierebbe schermate.
+      // Questo blocco non cambia schermate: la voce resta da decidere.
+      //
+      // Le due misure da vetrina si riducono da sole sul telefono: la
+      // rampa sale fra 640px e 1280px, sotto e sopra e' piatta.
+      //   vetrina:     640px -> 32px,  1280px -> 56px
+      //   vetrina-max: 640px -> 40px,  1280px -> 72px
+      fontSize: {
+        min: ["14px", { lineHeight: "1.45" }],
+        nota: ["15px", { lineHeight: "1.55" }],
+        forte: ["18px", { lineHeight: "1.5" }],
+        sotto: ["22px", { lineHeight: "1.35" }],
+        titolo: ["30px", { lineHeight: "1.25" }],
+        apertura: ["42px", { lineHeight: "1.15" }],
+        vetrina: ["clamp(32px, 3.75vw + 8px, 56px)", { lineHeight: "1.1" }],
+        "vetrina-max": ["clamp(40px, 5vw + 8px, 72px)", { lineHeight: "1.05" }],
+      },
+      // == LE SPAZIATURE ==
+      // Nessuna chiave aggiunta, ed e' voluto. Gli otto passi decisi
+      // (4 8 12 16 24 32 48 64 px) ci sono GIA' TUTTI nel listino di
+      // Tailwind, con un altro nome: p-1 p-2 p-3 p-4 p-6 p-8 p-12 p-16.
+      // Riscriverli come `spacing: { 4: "4px" }` non sarebbe un doppione:
+      // sarebbe una SOSTITUZIONE, e p-4 passerebbe da 16px a 4px su tutto
+      // il progetto. La scala esiste: va usata, non ridichiarata.
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        // == I CINQUE RAGGI ==
+        // Accanto a lg/md/sm, che restano legati a --radius (12px).
+        // Nomi numerici: nessuno collide con il listino di Tailwind
+        // (none, sm, DEFAULT, md, lg, xl, 2xl, 3xl, full).
+        "8": "8px",
+        "12": "12px",
+        "16": "16px",
+        "22": "22px",
+        "999": "999px",
+      },
+      // == LE QUATTRO OMBRE ==
+      // Legate ai token, mai a un colore fisso, perche' devono reggere
+      // il tema chiaro e quello scuro.
+      // Il colore e' --sovrapposizione: il solo token del progetto che
+      // resta SCURO in tutti e due i temi (chiaro rgb(26 21 51 / .45),
+      // scuro rgb(0 0 0 / .65)). --foreground non andrebbe: nel tema
+      // scuro e' chiaro, e un'ombra chiara e' un bagliore, non un'ombra.
+      // L'intensita' si gradua con la geometria (distanza e sfocatura),
+      // non con la trasparenza, che nel token e' gia' fissata.
+      boxShadow: {
+        riposo: "0 1px 2px var(--sovrapposizione)",
+        sollevato: "0 4px 12px var(--sovrapposizione)",
+        finestra: "0 16px 48px var(--sovrapposizione)",
+        alone: "0 0 0 3px hsl(var(--primary) / 0.35)",
+        // I due aloni del pulsante principale: l'unico pieno sfumato della
+        // schermata. Sono MORBIDI (hanno la sfocatura) e del colore del
+        // marchio, percio' non potevano essere ne' `alone` - che e' un anello
+        // netto - ne' `sollevato`, che e' neutro. Il secondo e' il primo
+        // cresciuto: e' cio' che fa l'alone quando il mouse passa sopra.
+        // Costo per il resto del progetto: zero, come per tutte le altre
+        // chiavi, perche' Tailwind emette una classe solo se la trova scritta.
+        "alone-marchio": "0 6px 18px -4px hsl(var(--primary) / 0.45)",
+        "alone-marchio-forte": "0 10px 26px -4px hsl(var(--primary) / 0.55)",
+        // LE DUE OMBRE DELLA CARD D'INGRESSO, IN UN TOKEN SOLO.
+        // Due classi `shadow-*` non si sommano: scrivono la stessa
+        // proprieta', e la seconda cancella la prima. Le schermate
+        // d'ingresso ne vogliono due insieme - la scura che da' profondita'
+        // e quella colorata che fa luce - quindi la somma sta qui, non
+        // nella card. L'alternativa era un'ombra arbitraria scritta a mano
+        // nel sorgente, che il cancello della grafica conta come un
+        // difetto - per una cosa decisa apposta.
+        "finestra-marchio":
+          "0 16px 48px var(--sovrapposizione), 0 6px 18px -4px hsl(var(--primary) / 0.45)",
       },
       keyframes: {
         "accordion-down": {

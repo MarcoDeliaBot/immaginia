@@ -71,31 +71,31 @@ export const SchermataConsenso = ({
     <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col justify-center px-5 py-10">
       <div
         data-testid="consenso-oauth"
-        className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8"
+        className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-900 text-white">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-foreground text-background">
             <KeyRound className="h-5 w-5" aria-hidden />
           </span>
-          <h1 className="text-2xl font-semibold leading-tight text-neutral-900">
+          <h1 className="text-2xl font-semibold leading-tight text-foreground">
             {t("oauth.title")}
           </h1>
         </div>
 
         <p
           data-testid="consenso-chi"
-          className="mt-5 text-[17px] leading-relaxed text-neutral-800"
+          className="mt-5 text-[17px] leading-relaxed text-foreground"
         >
           {t("oauth.asking", { client: nomeClient })}
         </p>
 
         {email ? (
-          <p className="mt-2 text-[15px] text-neutral-600">
-            {t("oauth.account")} <strong className="text-neutral-900">{email}</strong>
+          <p className="mt-2 text-[15px] text-muted-foreground">
+            {t("oauth.account")} <strong className="text-foreground">{email}</strong>
           </p>
         ) : null}
 
-        <section className="mt-6 rounded-xl bg-emerald-50 p-4">
+        <section className="mt-6 rounded-xl bg-emerald-500/10 p-4">
           <h2 className="flex items-center gap-2 text-[15px] font-semibold text-emerald-900">
             <ShieldCheck className="h-4 w-4" aria-hidden />
             {t("oauth.willBeAble")}
@@ -117,23 +117,23 @@ export const SchermataConsenso = ({
         {/* ⚠️ Dire che cosa NON potrà fare non è cortesia: senza, «leggere i
             progetti» viene letto come «entrare nell'account», che è la cosa che
             fa dire di sì a tutto o di no a tutto. */}
-        <section className="mt-3 rounded-xl bg-neutral-50 p-4">
-          <h2 className="flex items-center gap-2 text-[15px] font-semibold text-neutral-800">
+        <section className="mt-3 rounded-xl bg-muted p-4">
+          <h2 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
             <ShieldX className="h-4 w-4" aria-hidden />
             {t("oauth.wontBeAble")}
           </h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">
+          <p className="mt-2 text-[15px] leading-relaxed text-foreground">
             {t("oauth.neverList")}
           </p>
         </section>
 
-        <p className="mt-4 text-[14px] text-neutral-600">{t("oauth.revokeNote")}</p>
+        <p className="mt-4 text-[14px] text-muted-foreground">{t("oauth.revokeNote")}</p>
 
         {fallito ? (
           <p
             data-testid="consenso-errore"
             role="alert"
-            className="mt-4 rounded-lg bg-red-50 p-3 text-[15px] leading-relaxed text-red-800"
+            className="mt-4 rounded-lg bg-red-500/10 p-3 text-[15px] leading-relaxed text-red-800"
           >
             {t("oauth.failed")}
           </p>
@@ -145,7 +145,7 @@ export const SchermataConsenso = ({
             data-testid="consenso-autorizzo"
             disabled={inCorso !== null}
             onClick={() => decidi("autorizzo")}
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 text-[16px] font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-60"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-foreground px-5 text-[16px] font-semibold text-background transition hover:bg-foreground disabled:opacity-60"
           >
             {inCorso === "autorizzo" ? (
               <>
@@ -161,7 +161,7 @@ export const SchermataConsenso = ({
             data-testid="consenso-rifiuto"
             disabled={inCorso !== null}
             onClick={() => decidi("rifiuto")}
-            className="inline-flex h-12 flex-1 items-center justify-center rounded-xl border border-neutral-300 px-5 text-[16px] font-semibold text-neutral-800 transition hover:bg-neutral-50 disabled:opacity-60"
+            className="inline-flex h-12 flex-1 items-center justify-center rounded-xl border border-border px-5 text-[16px] font-semibold text-foreground transition hover:bg-muted disabled:opacity-60"
           >
             {t("oauth.deny")}
           </button>

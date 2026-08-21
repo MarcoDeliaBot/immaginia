@@ -194,7 +194,7 @@ export const TemplateSidebar = ({
                 <X className="size-4" />
               </button>
             </div>
-            <p className="mt-1.5 text-[13.5px] leading-snug text-muted-foreground">
+            <p className="mt-1.5 text-min leading-snug text-muted-foreground">
               {t("templates.dialog.desc")}
             </p>
             <label className="mt-3 flex items-center gap-2 text-[13px] text-slate-600 select-none">
@@ -266,7 +266,7 @@ export const TemplateSidebar = ({
                     </div>
                   )}
                   <div
-                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-[13.5px] truncate text-white p-1 bg-black/50 text-left"
+                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-white p-1 bg-black/50 text-left"
                   >
                     {template.name}
                   </div>

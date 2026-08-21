@@ -76,10 +76,10 @@ export default function ModelliProPreviewPage() {
     // rifiutandosi di scegliere fra due elementi uguali. Un difetto che si
     // vede solo se qualcuno guarda il DOM invece dello schermo.
     <main className="mx-auto w-full max-w-screen-lg px-4 py-8">
-      <h1 className="text-[26px] font-bold text-slate-900">
+      <h1 className="text-[26px] font-bold text-foreground">
         Modelli riservati agli abbonati
       </h1>
-      <p className="mt-2 max-w-prose text-[15px] leading-6 text-slate-600">
+      <p className="mt-2 max-w-prose text-[15px] leading-6 text-muted-foreground">
         Questa pagina mostra cosa vede <b>chi non ha l&apos;abbonamento</b>. La
         corona sulla scheda e la finestra che compare cliccandola sono i
         componenti veri del sito; l&apos;unica cosa imposta a mano è lo stato
@@ -87,7 +87,7 @@ export default function ModelliProPreviewPage() {
       </p>
       <p
         data-testid="pro-preview-nota"
-        className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14px] leading-6 text-amber-900"
+        className="mt-3 rounded-xl border border-amber-200 bg-amber-500/10 px-4 py-3 text-[14px] leading-6 text-amber-900"
       >
         ⚠️ Qui non si vede se il <b>server</b> rifiuta davvero: quella è
         un&apos;altra prova, e chiama l&apos;API senza sessione. Un lucchetto

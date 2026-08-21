@@ -73,7 +73,7 @@ export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
         <div className="relative">
           <div className="w-[92px] h-[70px] rounded-md" style={{ background: "linear-gradient(135deg,#34d399,#22d3ee)" }} />
           {[[-6, -6], [88, 4], [40, 62]].map(([x, y], i) => (
-            <span key={i} className="absolute text-primary text-lg" style={{ left: x, top: y, animation: `imgd-twinkle 1.3s ease ${i * 0.3}s infinite` }}>
+            <span key={i} className="absolute text-marchio-testo text-lg" style={{ left: x, top: y, animation: `imgd-twinkle 1.3s ease ${i * 0.3}s infinite` }}>
               ✦
             </span>
           ))}
@@ -127,7 +127,7 @@ export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
       {scene === "download" && (
         <div className="flex flex-col items-center gap-2">
           <div className="w-[52px] h-[64px] rounded-md bg-white border shadow-sm flex items-end justify-center pb-1">
-            <span className="text-primary text-xl" style={{ animation: "imgd-bob 1.2s ease infinite" }}>
+            <span className="text-marchio-testo text-xl" style={{ animation: "imgd-bob 1.2s ease infinite" }}>
               ↓
             </span>
           </div>
@@ -143,7 +143,7 @@ export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
             className="absolute left-1 rounded-md shadow-sm"
             style={{ width: 44, height: 56, background: "linear-gradient(135deg,#a78bfa,#f0abfc)", animation: "imgd-fly 2.2s ease infinite" }}
           />
-          <span className="absolute right-2 w-[52px] h-[52px] rounded-full border-2 border-primary/50 flex items-center justify-center text-primary text-2xl">
+          <span className="absolute right-2 w-[52px] h-[52px] rounded-full border-2 border-primary/50 flex items-center justify-center text-marchio-testo text-2xl">
             🌐
           </span>
         </div>

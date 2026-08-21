@@ -67,7 +67,7 @@ export const FillColorSidebar = ({
 
           {/* ── GRADIENTI (per testi, forme, simboli) ── */}
           <div className="space-y-3" data-testid="gradient-section">
-            <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
+            <p className="text-min font-mono uppercase tracking-wider text-muted-foreground">
               {t("fill.gradient")}
             </p>
             <div className="grid grid-cols-6 gap-2">

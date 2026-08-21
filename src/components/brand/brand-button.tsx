@@ -6,15 +6,15 @@ const brandButton = cva(
   {
     variants: {
       variant: {
-        magia: "grad-magia text-white shadow-[0_8px_24px_hsl(var(--primary)/0.34)] hover:brightness-105",
-        solid: "bg-foreground text-white hover:bg-foreground/90",
-        ghost: "bg-white text-foreground border border-border shadow-sm hover:border-primary hover:text-primary",
+        magia: "grad-magia text-primary-foreground shadow-[0_8px_24px_hsl(var(--primary)/0.34)] hover:brightness-105",
+        solid: "bg-foreground text-background hover:bg-foreground/90",
+        ghost: "bg-card text-foreground border border-border shadow-sm hover:border-primary hover:text-marchio-testo",
         quiet: "text-muted-foreground hover:text-foreground",
       },
       size: {
         default: "px-5 py-3 text-[15px]",
         lg: "px-[26px] py-[15px] text-base rounded-[14px]",
-        sm: "px-3.5 py-2 text-[13.5px] rounded-[9px]",
+        sm: "px-3.5 py-2 text-min rounded-[9px]",
       },
     },
     defaultVariants: { variant: "magia", size: "default" },

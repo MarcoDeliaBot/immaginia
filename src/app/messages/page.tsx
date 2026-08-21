@@ -146,11 +146,11 @@ function MessagesInner() {
   }, [text, sending, sel, loadThreads, router, t]);
 
   return (
-    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50 flex flex-col">
-      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
+    <div className="min-h-[100dvh] overflow-x-clip bg-muted flex flex-col">
+      <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between w-full">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
-            <Sparkles className="size-5 text-primary" />
+          <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
@@ -165,21 +165,21 @@ function MessagesInner() {
       </header>
 
       <main className="max-w-6xl mx-auto min-w-0 px-3 py-4 sm:px-4 sm:py-6 w-full flex-1 flex flex-col">
-        <h1 className="text-[22px] font-bold text-slate-900 flex items-center gap-2 mb-4">
-          <Mail className="size-5 text-primary" />
+        <h1 className="text-[22px] font-bold text-foreground flex items-center gap-2 mb-4">
+          <Mail className="size-5 text-marchio-testo" />
           {t("messages.title")}
         </h1>
 
         {needLogin ? (
           <div data-testid="msg-needlogin" className="flex flex-col items-center justify-center py-20 text-center gap-3">
             <div className="size-20 rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 grid place-items-center text-4xl">🔒</div>
-            <p className="text-[17px] font-semibold text-slate-800">{t("messages.login")}</p>
+            <p className="text-[17px] font-semibold text-foreground">{t("messages.login")}</p>
             <Link href="/sign-in" className="mt-2 h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
               {t("gallery.signin")}
             </Link>
           </div>
         ) : (
-          <div className="flex-1 grid min-w-0 min-h-[calc(100dvh-8rem)] overflow-hidden rounded-2xl border bg-white md:min-h-[520px] md:grid-cols-[300px_minmax(0,1fr)]">
+          <div className="flex-1 grid min-w-0 min-h-[calc(100dvh-8rem)] overflow-hidden rounded-2xl border bg-background md:min-h-[520px] md:grid-cols-[300px_minmax(0,1fr)]">
             {/* conversazioni */}
             <aside className={cn("min-w-0 overflow-auto border-r", sel && "hidden md:block")} data-testid="msg-threads">
               {loadingThreads ? (
@@ -188,8 +188,8 @@ function MessagesInner() {
                 </div>
               ) : threads.length === 0 ? (
                 <div data-testid="msgs-empty" className="p-5 text-center space-y-2 pt-14">
-                  <p className="text-[15px] font-semibold text-slate-700">{t("messages.empty")}</p>
-                  <p className="text-[13.5px] text-muted-foreground">{t("messages.emptyDesc")}</p>
+                  <p className="text-[15px] font-semibold text-foreground">{t("messages.empty")}</p>
+                  <p className="text-min text-muted-foreground">{t("messages.emptyDesc")}</p>
                 </div>
               ) : (
                 threads.map((th) => (
@@ -199,7 +199,7 @@ function MessagesInner() {
                     data-testid="thread-item"
                     onClick={() => setSel(th.handle)}
                     className={cn(
-                      "w-full px-4 py-3 flex items-center gap-3 text-left border-b last:border-b-0 hover:bg-slate-50 transition",
+                      "w-full px-4 py-3 flex items-center gap-3 text-left border-b last:border-b-0 hover:bg-muted transition",
                       sel === th.handle && "bg-primary/5",
                     )}
                   >
@@ -207,12 +207,12 @@ function MessagesInner() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={th.image} alt="" className="size-10 rounded-full object-cover shrink-0" />
                     ) : (
-                      <span className="size-10 rounded-full bg-primary/15 text-primary text-[15px] font-semibold grid place-items-center shrink-0">
+                      <span className="size-10 rounded-full bg-primary/15 text-marchio-testo text-[15px] font-semibold grid place-items-center shrink-0">
                         {(th.name ?? th.handle).slice(0, 1).toUpperCase()}
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[14.5px] font-semibold text-slate-800 truncate">
+                      <span className="block text-nota font-semibold text-foreground truncate">
                         {th.name ?? `@${th.handle}`}
                       </span>
                       <span className="block text-[13px] text-muted-foreground truncate">
@@ -222,7 +222,7 @@ function MessagesInner() {
                     <span className="shrink-0 flex flex-col items-end gap-1">
                       <span className="text-[11.5px] text-muted-foreground">{timeAgo(th.lastAt, lang)}</span>
                       {th.unread > 0 && (
-                        <span data-testid="thread-unread" className="min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold grid place-items-center tabular-nums">
+                        <span data-testid="thread-unread" className="min-w-5 h-5 px-1 rounded-full bg-red-500 text-destructive-foreground text-[11px] font-bold grid place-items-center tabular-nums">
                           {th.unread > 9 ? "9+" : th.unread}
                         </span>
                       )}
@@ -235,7 +235,7 @@ function MessagesInner() {
             {/* chat */}
             <section className={cn("min-h-0 min-w-0 flex-col", sel ? "flex" : "hidden md:flex")}>
               {!sel ? (
-                <div className="flex-1 grid place-items-center text-[14.5px] text-muted-foreground p-6 text-center">
+                <div className="flex-1 grid place-items-center text-nota text-muted-foreground p-6 text-center">
                   {t("messages.select")}
                 </div>
               ) : loadingThread && !view ? (
@@ -253,15 +253,15 @@ function MessagesInner() {
                         setView(null);
                       }}
                       aria-label={t("common.back")}
-                      className="grid size-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 md:hidden"
+                      className="grid size-11 shrink-0 place-items-center rounded-xl text-muted-foreground hover:bg-muted md:hidden"
                     >
                       <ArrowLeft className="size-5" />
                     </button>
-                    <span className="text-[15px] font-semibold text-slate-800" data-testid="chat-title">
+                    <span className="text-[15px] font-semibold text-foreground" data-testid="chat-title">
                       {view?.other?.name ?? `@${sel}`}
                     </span>
                     {view?.other?.handle && (
-                      <Link href={`/u/${view.other.handle}`} className="text-[13px] text-muted-foreground hover:text-primary transition">
+                      <Link href={`/u/${view.other.handle}`} className="text-[13px] text-muted-foreground hover:text-marchio-testo transition">
                         @{view.other.handle}
                       </Link>
                     )}
@@ -269,7 +269,7 @@ function MessagesInner() {
 
                   <div className="flex-1 overflow-auto p-4 space-y-2.5" data-testid="msg-list">
                     {view?.friend === false ? (
-                      <div data-testid="msg-notfriends" className="mx-auto max-w-sm mt-10 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center space-y-2">
+                      <div data-testid="msg-notfriends" className="mx-auto max-w-sm mt-10 rounded-xl border border-amber-200 bg-amber-500/10 p-4 text-center space-y-2">
                         <Lock className="size-5 text-amber-600 mx-auto" />
                         <p className="text-[14px] text-amber-800 font-medium">{t("messages.notFriends")}</p>
                       </div>
@@ -280,10 +280,10 @@ function MessagesInner() {
                           data-testid="msg-item"
                           data-mine={m.mine ? "1" : "0"}
                           className={cn(
-                            "max-w-[75%] rounded-2xl px-3.5 py-2 text-[14.5px] leading-snug whitespace-pre-wrap break-words",
+                            "max-w-[75%] rounded-2xl px-3.5 py-2 text-nota leading-snug whitespace-pre-wrap break-words",
                             m.mine
                               ? "ml-auto grad-magia text-white rounded-br-md"
-                              : "bg-slate-100 text-slate-800 rounded-bl-md",
+                              : "bg-muted text-foreground rounded-bl-md",
                           )}
                         >
                           {m.text}
@@ -308,7 +308,7 @@ function MessagesInner() {
                       placeholder={t("messages.placeholder")}
                       rows={1}
                       maxLength={1000}
-                      className="min-w-0 flex-1 resize-none rounded-xl border bg-white px-3 py-2.5 text-[14.5px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition disabled:opacity-50 sm:px-3.5"
+                      className="min-w-0 flex-1 resize-none rounded-xl border bg-card px-3 py-2.5 text-nota outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition disabled:opacity-50 sm:px-3.5"
                     />
                     <button
                       type="button"

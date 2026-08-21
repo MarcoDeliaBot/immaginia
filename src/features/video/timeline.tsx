@@ -431,7 +431,7 @@ export const VideoTimeline = ({
       className="flex shrink-0 items-start gap-2 border-r bg-muted/40 px-3 pt-3"
       style={{ width: 132, height: altezza }}
     >
-      <Icona className={cn("size-4", quante ? "text-primary" : "text-slate-400")} />
+      <Icona className={cn("size-4", quante ? "text-marchio-testo" : "text-slate-400")} />
       <span className="truncate text-[13px] font-medium text-slate-700">
         {t(chiave)}
       </span>
@@ -549,7 +549,7 @@ export const VideoTimeline = ({
                   className={cn(
                     "group absolute top-1 flex items-center overflow-hidden rounded-lg border px-3 text-left text-[12px] font-medium transition-colors",
                     selectedClipId === clip.id
-                      ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
+                      ? "border-primary bg-primary/15 text-marchio-testo ring-2 ring-primary/25"
                       : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200",
                     "cursor-grab active:cursor-grabbing",
                   )}
@@ -660,7 +660,7 @@ export const VideoTimeline = ({
                   guarda per allungare il montaggio. */}
               <label
                 data-testid="video-add"
-                className="absolute top-1 flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-2.5 text-[12px] font-medium text-slate-500 transition-colors hover:border-primary hover:text-primary"
+                className="absolute top-1 flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-2.5 text-[12px] font-medium text-slate-500 transition-colors hover:border-primary hover:text-marchio-testo"
                 style={{
                   left: fineVisiva + 6,
                   height: ALTEZZA_TRACCIA - 8,
@@ -731,7 +731,7 @@ export const VideoTimeline = ({
                     className={cn(
                       "absolute flex cursor-grab items-center overflow-hidden rounded-lg border text-[12px] font-medium transition-colors select-none",
                       scelto
-                        ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
+                        ? "border-primary bg-primary/15 text-marchio-testo ring-2 ring-primary/25"
                         : "border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100",
                     )}
                     style={{
@@ -768,7 +768,7 @@ export const VideoTimeline = ({
                 );
               })}
               {!overlays.length && (
-                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12.5px] text-slate-400">
+                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-min text-slate-400">
                   {t("video.trackTextEmpty")}
                 </p>
               )}
@@ -824,7 +824,7 @@ export const VideoTimeline = ({
                     className={cn(
                       "absolute flex cursor-grab items-center overflow-hidden rounded-lg border text-[12px] font-medium transition-colors select-none",
                       scelto
-                        ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
+                        ? "border-primary bg-primary/15 text-marchio-testo ring-2 ring-primary/25"
                         : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100",
                     )}
                     style={{
@@ -862,7 +862,7 @@ export const VideoTimeline = ({
                 );
               })}
               {audioTracks.length === 0 && (
-                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12.5px] text-slate-400">
+                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-min text-slate-400">
                   {t("video.trackAudioEmpty")}
                 </p>
               )}
@@ -944,7 +944,7 @@ export const VideoTimeline = ({
                 setMenuClip(null);
               }}
               className={cn(
-                "flex h-10 w-full items-center gap-2.5 px-3 text-left text-[13.5px] transition-colors",
+                "flex h-10 w-full items-center gap-2.5 px-3 text-left text-min transition-colors",
                 voce.testid === "clip-remove"
                   ? "text-destructive hover:bg-destructive/5"
                   : "text-slate-700 hover:bg-slate-100",
@@ -958,7 +958,7 @@ export const VideoTimeline = ({
         </div>
       )}
 
-      <p className="border-t px-3 py-2 text-[12.5px] text-slate-500">
+      <p className="border-t px-3 py-2 text-min text-slate-500">
         {t("video.timelineHint", { min: String(MIN_ELEMENT_DUR) })}
       </p>
     </section>

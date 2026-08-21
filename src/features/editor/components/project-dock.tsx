@@ -179,7 +179,7 @@ export const ProjectDock = ({
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
-              <NotebookPen className="size-4 text-primary" />
+              <NotebookPen className="size-4 text-marchio-testo" />
               {t("dock.notesTitle")}
             </h4>
             <div className="flex items-center gap-1">
@@ -221,7 +221,7 @@ export const ProjectDock = ({
                   placeholder={t("dock.notesPlaceholder")}
                   rows={2}
                   maxLength={2000}
-                  className="w-full resize-y rounded-xl border p-2.5 text-[13.5px] outline-none focus:border-primary/50"
+                  className="w-full resize-y rounded-xl border p-2.5 text-min outline-none focus:border-primary/50"
                 />
                 <div className="mt-1.5 flex justify-end">
                   <button
@@ -263,7 +263,7 @@ export const ProjectDock = ({
                             onChange={(e) => setEditingText(e.target.value)}
                             rows={2}
                             maxLength={2000}
-                            className="w-full resize-y rounded-lg border p-2 text-[13.5px] outline-none focus:border-primary/50"
+                            className="w-full resize-y rounded-lg border p-2 text-min outline-none focus:border-primary/50"
                           />
                           <div className="mt-1 flex justify-end gap-1">
                             <button
@@ -280,7 +280,7 @@ export const ProjectDock = ({
                               onClick={() =>
                                 updateNote.mutate({ id: n.id, text: editingText.trim() })
                               }
-                              className="rounded-md p-1.5 text-primary hover:bg-primary/10 disabled:opacity-50"
+                              className="rounded-md p-1.5 text-marchio-testo hover:bg-primary/10 disabled:opacity-50"
                             >
                               <Check className="size-4" />
                             </button>
@@ -288,7 +288,7 @@ export const ProjectDock = ({
                         </div>
                       ) : (
                         <>
-                          <p className="whitespace-pre-wrap text-[13.5px] leading-snug text-slate-800">
+                          <p className="whitespace-pre-wrap text-min leading-snug text-slate-800">
                             {n.text}
                           </p>
                           <div className="mt-1 flex items-center justify-between">
@@ -336,7 +336,7 @@ export const ProjectDock = ({
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
-              <History className="size-4 text-primary" />
+              <History className="size-4 text-marchio-testo" />
               {t("dock.historyTitle")}
             </h4>
             <button
@@ -414,7 +414,7 @@ export const ProjectDock = ({
           className={cn(
             "flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
             panel === "log"
-              ? "bg-primary/10 text-primary"
+              ? "bg-primary/10 text-marchio-testo"
               : "text-slate-700 hover:bg-slate-100",
           )}
         >

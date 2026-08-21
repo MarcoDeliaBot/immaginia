@@ -67,10 +67,10 @@ registraDizionarioExtra(enSupport);
 registraDizionarioExtra(enGallery);
 
 const COLORE_STATO: Record<StatoContatto, string> = {
-  in_attesa: "bg-amber-50 text-amber-800 border-amber-200",
-  accettata: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  rifiutata: "bg-slate-100 text-slate-600 border-slate-200",
-  ritirata: "bg-slate-100 text-slate-600 border-slate-200",
+  in_attesa: "bg-amber-500/10 text-amber-800 border-amber-200",
+  accettata: "bg-emerald-500/10 text-emerald-800 border-emerald-200",
+  rifiutata: "bg-muted text-muted-foreground border-border",
+  ritirata: "bg-muted text-muted-foreground border-border",
 };
 
 export default function ContattiPage() {
@@ -118,11 +118,11 @@ export default function ContattiPage() {
   const elenco = scheda === "ricevute" ? ricevute : inviate;
 
   return (
-    <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-slate-50">
-      <header className="sticky top-0 z-10 border-b bg-white/90 backdrop-blur">
+    <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-muted">
+      <header className="sticky top-0 z-10 border-b bg-card/90 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between px-3 sm:px-4">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
-            <Sparkles className="size-5 text-primary" />
+          <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
@@ -146,8 +146,8 @@ export default function ContattiPage() {
         data-testid="contatti-page"
         className="mx-auto w-full max-w-4xl flex-1 px-3 py-4 sm:px-4 sm:py-6"
       >
-        <h1 className="mb-1 flex items-center gap-2 text-[22px] font-bold text-slate-900">
-          <Inbox className="size-5 text-primary" />
+        <h1 className="mb-1 flex items-center gap-2 text-[22px] font-bold text-foreground">
+          <Inbox className="size-5 text-marchio-testo" />
           {t("contatti.pagina.titolo")}
         </h1>
         <p className="mb-5 text-[14px] text-muted-foreground">
@@ -166,7 +166,7 @@ export default function ContattiPage() {
             <div className="grid size-20 place-items-center rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 text-4xl">
               🔒
             </div>
-            <p className="text-[17px] font-semibold text-slate-800">
+            <p className="text-[17px] font-semibold text-foreground">
               {t("contatti.accesso")}
             </p>
             <Link
@@ -206,9 +206,9 @@ export default function ContattiPage() {
             {elenco.length === 0 ? (
               <div
                 data-testid="contatti-vuoto"
-                className="space-y-2 rounded-2xl border bg-white p-8 text-center"
+                className="space-y-2 rounded-2xl border bg-card p-8 text-center"
               >
-                <p className="text-[15.5px] font-semibold text-slate-700">
+                <p className="text-base font-semibold text-foreground">
                   {t(`contatti.vuoto.${scheda}` as never)}
                 </p>
                 <p className="text-[14px] text-muted-foreground">
@@ -223,7 +223,7 @@ export default function ContattiPage() {
                     data-testid="contatto-item"
                     data-stato={richiesta.stato}
                     data-verso={richiesta.verso}
-                    className="rounded-2xl border bg-white p-4 sm:p-5"
+                    className="rounded-2xl border bg-card p-4 sm:p-5"
                   >
                     <div className="flex flex-wrap items-center gap-3">
                       {richiesta.persona.image ? (
@@ -233,14 +233,14 @@ export default function ContattiPage() {
                           className="size-11 shrink-0 rounded-full object-cover"
                         />
                       ) : (
-                        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-[16px] font-semibold text-primary">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-[16px] font-semibold text-marchio-testo">
                           {(richiesta.persona.name ?? richiesta.persona.handle ?? "?")
                             .slice(0, 1)
                             .toUpperCase()}
                         </span>
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[15px] font-semibold text-slate-800">
+                        <p className="truncate text-[15px] font-semibold text-foreground">
                           {richiesta.persona.name ??
                             `@${richiesta.persona.handle ?? ""}`}
                         </p>
@@ -248,7 +248,7 @@ export default function ContattiPage() {
                           {richiesta.persona.handle && (
                             <Link
                               href={`/u/${richiesta.persona.handle}`}
-                              className="transition hover:text-primary"
+                              className="transition hover:text-marchio-testo"
                             >
                               @{richiesta.persona.handle}
                             </Link>
@@ -270,7 +270,7 @@ export default function ContattiPage() {
                       </span>
                     </div>
 
-                    <p className="mt-3 whitespace-pre-wrap break-words text-[14.5px] leading-relaxed text-slate-700">
+                    <p className="mt-3 whitespace-pre-wrap break-words text-nota leading-relaxed text-foreground">
                       {richiesta.messaggio}
                     </p>
 
@@ -292,7 +292,7 @@ export default function ContattiPage() {
                               data-testid="contatto-rifiuta"
                               disabled={inCorso === richiesta.id}
                               onClick={() => void esegui(richiesta.id, "rifiuta")}
-                              className="inline-flex h-10 items-center gap-2 rounded-full border bg-white px-4 text-[14px] font-medium text-slate-700 transition hover:border-red-300 hover:text-red-600 disabled:opacity-50"
+                              className="inline-flex h-10 items-center gap-2 rounded-full border bg-card px-4 text-[14px] font-medium text-foreground transition hover:border-red-300 hover:text-red-600 disabled:opacity-50"
                             >
                               <X className="size-4" /> {t("contatti.rifiuta")}
                             </button>
@@ -300,7 +300,7 @@ export default function ContattiPage() {
                               type="button"
                               data-testid="contatto-segnala"
                               onClick={() => setSegnalando(richiesta.id)}
-                              className="inline-flex h-10 items-center gap-2 rounded-full border bg-white px-4 text-[14px] font-medium text-slate-600 transition hover:border-red-300 hover:text-red-600"
+                              className="inline-flex h-10 items-center gap-2 rounded-full border bg-card px-4 text-[14px] font-medium text-muted-foreground transition hover:border-red-300 hover:text-red-600"
                             >
                               <Flag className="size-4" /> {t("social.safety.report")}
                             </button>
@@ -308,7 +308,7 @@ export default function ContattiPage() {
                               <Link
                                 href={`/u/${richiesta.persona.handle}`}
                                 data-testid="contatto-blocca"
-                                className="inline-flex h-10 items-center gap-2 rounded-full border bg-white px-4 text-[14px] font-medium text-slate-600 transition hover:border-red-300 hover:text-red-600"
+                                className="inline-flex h-10 items-center gap-2 rounded-full border bg-card px-4 text-[14px] font-medium text-muted-foreground transition hover:border-red-300 hover:text-red-600"
                               >
                                 <Ban className="size-4" /> {t("social.safety.block")}
                               </Link>
@@ -323,7 +323,7 @@ export default function ContattiPage() {
                             data-testid="contatto-ritira"
                             disabled={inCorso === richiesta.id}
                             onClick={() => void esegui(richiesta.id, "ritira")}
-                            className="inline-flex h-10 items-center gap-2 rounded-full border bg-white px-4 text-[14px] font-medium text-slate-700 transition hover:border-primary/40 disabled:opacity-50"
+                            className="inline-flex h-10 items-center gap-2 rounded-full border bg-card px-4 text-[14px] font-medium text-foreground transition hover:border-primary/40 disabled:opacity-50"
                           >
                             <Undo2 className="size-4" /> {t("contatti.ritira")}
                           </button>
@@ -333,7 +333,7 @@ export default function ContattiPage() {
                         <Link
                           href={`/messages?to=${richiesta.persona.handle}`}
                           data-testid="contatto-chat"
-                          className="inline-flex h-10 items-center gap-2 rounded-full border bg-white px-4 text-[14px] font-medium text-slate-700 transition hover:border-primary/50 hover:text-primary"
+                          className="inline-flex h-10 items-center gap-2 rounded-full border bg-card px-4 text-[14px] font-medium text-foreground transition hover:border-primary/50 hover:text-marchio-testo"
                         >
                           <MessageSquare className="size-4" /> {t("contatti.apriChat")}
                         </Link>
@@ -341,7 +341,7 @@ export default function ContattiPage() {
 
                       {richiesta.stato === "in_attesa" &&
                         richiesta.verso === "inviata" && (
-                          <span className="inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground">
+                          <span className="inline-flex items-center gap-1.5 text-min text-muted-foreground">
                             <Clock className="size-4" /> {t("contatti.attesaRisposta")}
                           </span>
                         )}
@@ -352,8 +352,8 @@ export default function ContattiPage() {
             )}
             </div>
 
-            <p className="mt-6 flex items-start gap-2 rounded-2xl border bg-white p-4 text-[13.5px] leading-snug text-slate-600">
-              <Send className="mt-0.5 size-4 shrink-0 text-primary" />
+            <p className="mt-6 flex items-start gap-2 rounded-2xl border bg-card p-4 text-min leading-snug text-muted-foreground">
+              <Send className="mt-0.5 size-4 shrink-0 text-marchio-testo" />
               {t("contatti.pagina.nota")}
             </p>
           </>

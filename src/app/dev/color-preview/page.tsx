@@ -26,7 +26,7 @@ export default function ColorPreview() {
   }
   const [value, setValue] = useState("rgba(0,0,0,1)");
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-muted p-8">
       <div className="max-w-xs mx-auto space-y-4">
         <div
           data-testid="current-value"

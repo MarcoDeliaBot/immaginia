@@ -121,11 +121,11 @@ export const RecessoClient = () => {
   };
 
   return (
-    <main className="min-h-screen bg-white text-slate-900">
+    <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-2xl px-6 py-10 md:py-16">
         <Link
           href="/account"
-          className="inline-flex items-center gap-2 text-[15px] font-medium text-violet-700 hover:underline"
+          className="inline-flex items-center gap-2 text-[15px] font-medium text-marchio-testo hover:underline"
         >
           <ArrowLeft className="size-4" />
           {t.indietro}
@@ -136,7 +136,7 @@ export const RecessoClient = () => {
         {stato === "fatto" ? (
           <div
             data-testid="recesso-fatto"
-            className="mt-6 rounded-2xl border border-emerald-300 bg-emerald-50 p-5"
+            className="mt-6 rounded-2xl border border-emerald-300 bg-emerald-500/10 p-5"
           >
             <p className="flex items-center gap-2 text-[18px] font-semibold text-emerald-900">
               <Check className="size-5" />
@@ -146,12 +146,12 @@ export const RecessoClient = () => {
           </div>
         ) : (
           <>
-            <p className="mt-4 text-[16px] leading-relaxed text-slate-700">{t.intro}</p>
+            <p className="mt-4 text-[16px] leading-relaxed text-foreground">{t.intro}</p>
 
             {stato === "errore" && (
               <div
                 data-testid="recesso-errore"
-                className="mt-6 rounded-2xl border border-red-300 bg-red-50 p-5"
+                className="mt-6 rounded-2xl border border-red-300 bg-red-500/10 p-5"
               >
                 <p className="text-[18px] font-semibold text-red-900">{t.erroreTitolo}</p>
                 <p className="mt-2 text-[16px] leading-relaxed text-red-900">{t.erroreTesto}</p>
@@ -159,7 +159,7 @@ export const RecessoClient = () => {
             )}
 
             <fieldset className="mt-8">
-              <legend className="text-[17px] font-semibold text-slate-900">{t.tipo}</legend>
+              <legend className="text-[17px] font-semibold text-foreground">{t.tipo}</legend>
               <div className="mt-3 space-y-3">
                 {(["recesso", "rimborso"] as const).map((v) => (
                   <label
@@ -177,7 +177,7 @@ export const RecessoClient = () => {
                     />
                     <span>
                       <span className="block text-[16px] font-medium">{t[v]}</span>
-                      <span className="block text-[15px] leading-snug text-slate-600">
+                      <span className="block text-[15px] leading-snug text-muted-foreground">
                         {v === "recesso" ? t.recessoNota : t.rimborsoNota}
                       </span>
                     </span>
@@ -187,8 +187,8 @@ export const RecessoClient = () => {
             </fieldset>
 
             <label className="mt-8 block">
-              <span className="text-[17px] font-semibold text-slate-900">{t.motivo}</span>
-              <span className="mt-1 block text-[15px] leading-snug text-slate-600">
+              <span className="text-[17px] font-semibold text-foreground">{t.motivo}</span>
+              <span className="mt-1 block text-[15px] leading-snug text-muted-foreground">
                 {t.motivoAiuto}
               </span>
               <textarea
@@ -207,7 +207,7 @@ export const RecessoClient = () => {
               data-testid="recesso-invia"
               disabled={stato === "invio"}
               onClick={invia}
-              className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-violet-700 px-6 text-[16px] font-semibold text-white disabled:opacity-60"
+              className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-violet-700 px-6 text-[16px] font-semibold text-primary-foreground disabled:opacity-60"
             >
               {stato === "invio" && <Loader2 className="size-4 animate-spin" />}
               {stato === "invio" ? t.inCorso : t.invia}
@@ -215,12 +215,12 @@ export const RecessoClient = () => {
           </>
         )}
 
-        <p className="mt-8 text-[15px] text-slate-600">
-          <a className="text-violet-700 hover:underline" href="mailto:info@immaginia.com">
+        <p className="mt-8 text-[15px] text-muted-foreground">
+          <a className="text-marchio-testo hover:underline" href="mailto:info@immaginia.com">
             {t.email}
           </a>
           {" · "}
-          <Link className="text-violet-700 hover:underline" href="/termini">
+          <Link className="text-marchio-testo hover:underline" href="/termini">
             {t.termini}
           </Link>
         </p>

@@ -1,0 +1,16 @@
+{
+  "generato": "2026-08-20",
+  "nota": "Il punto di partenza della revisione grafica. Questi numeri devono SCENDERE. Chi li fa salire se ne accorge qui.",
+  "numeri": {
+    "testo_pixel_fissi": 2094,
+    "testo_pixel_fissi_valori": 36,
+    "mezzi_pixel": 486,
+    "mezzi_pixel_valori": 8,
+    "colori_a_mano": 486,
+    "bottoni_grezzi": 675,
+    "colori_fuori_tema": 2123,
+    "raggi_arbitrari_valori": 17,
+    "raggi_arbitrari_altre_unita": 3,
+    "ombre_arbitrarie_valori": 33
+  }
+}

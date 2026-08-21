@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **19 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **21 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,636 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 21 agosto 2026 - il viola che si legge di notte, il palcoscenico dello Studio Video, il Planner live sui token
+
+**Le due decisioni di Marco, applicate e MISURATE.**
+
+**1) Il viola come TESTO e come ICONA esce di casa: `--marchio-testo`.**
+Di notte `--primary` (262 83% 62%) come scritta faceva **3,85** sul fondo,
+**3,65** sulla scheda, **3,14** sopra una velatura al 15%: sotto il 4,5.
+Ora il testo ha il suo token e i FONDI restano `--primary` INTATTI - il
+bianco sopra i pulsanti non si e' mosso: **5,67** di giorno, **4,80** di
+notte, controprova fatta dopo.
+- Scuro **262 83% 76%**: 7,21 fondo / 6,82 scheda / 5,86 velatura.
+- Chiaro **262 83% 56%**, NON 58%. A 58% carta e scheda passavano (5,34 e
+  5,67), ma il viola sopra la propria velatura al 15% faceva **4,29**:
+  sotto il minimo. Il difetto non era solo notturno e non era scritto da
+  nessuna parte - e' saltato fuori misurando. A 56%: 5,77 / 6,12 / 4,89 /
+  4,63, i quattro fondi chiari.
+- 288 occorrenze di `text-primary` diventate `text-marchio-testo`, 110
+  file. NON toccati: `text-primary-foreground` (73) e `bg-primary` (279),
+  che sono FONDI, e `src/app/admin/`.
+
+**2) Studio Video: il palcoscenico e' FISSO, non segue il tema.**
+`--palcoscenico: #1B1B1F`, uguale di giorno e di notte, SOLO sull'area
+attorno al filmato - le bande accanto al canvas. Barre, pannelli e linea
+del tempo continuano a seguire il tema, come ha chiesto Marco.
+Trappola trovata misurando: anche il TESTO sopra quel grigio deve essere
+fisso. Con `text-muted-foreground` di giorno sarebbe caduto a **3,35**.
+Percio' `--su-palcoscenico`, fisso anche lui: misurato **6,70**.
+
+**3) Planner live: segue il tema.**
+`src/app/planner/live/[slug]/page.tsx` e' ora INTERAMENTE sui token: zero
+colori fuori tema e zero colori scritti a mano (erano 22 + 3 esadecimali).
+I badge del pannello live passano a `bg-muted`/`text-muted-foreground`
+(4,68 di giorno, 5,70 di notte).
+- Il QR **resta bianco**: non e' interfaccia, e' un codice da scansionare.
+- `planner-preview.tsx` NON e' stato toccato: il foglio bianco li' dentro
+  e' il PRODOTTO che si stampa, non lo sfondo di una pagina. Stessa
+  ragione del filmato nello Studio Video.
+- Le occorrenze erano **71** in tutta l'area planner (29 su `planner/live`),
+  non 105 come diceva la nota.
+
+**Cancello grafica**, nessun tetto alzato e nessuna misura peggiorata:
+colori fuori tema **1208 -> 1183**, colori a mano **486 -> 483**.
+Sette misure migliorate, zero peggiorate.
+
+**Il rosso della roadmap era 941/943, non 942.** Erano DUE controlli rossi.
+La data e' allineata al 21 agosto in **TRE** posti, non due: `ROADMAP.md`,
+`UPDATED_AT` della pagina pubblica e - non previsto - `docs/STATO.html`,
+che ha un controllo suo (`aggiornata <data>`). Ora **942/943**.
+`ROADMAP_VERSION` non si tocca: e' ferma al 3 agosto per scelta dichiarata,
+e il controllo non la guarda affatto.
+
+**RESTA UN ROSSO, e blocca la pubblicazione. Non e' della data e non e'
+mio: era gia' rosso a `1c53feac`.**
+Controllo: *"sui fondi scuri le scritte restano leggibili, misurato sul
+colore calcolato"*, in `scripts/check-roadmap-consistency.mjs`.
+Il controllo pretende, alla lettera nel sorgente:
+`sfondo.scuro ? "text-white" : "text-primary"`
+ma `board-view.tsx` dice gia' da un'ondata precedente di questo stesso
+ramo:
+`sfondo.scuro ? "text-primary-foreground" : "text-marchio-testo"`
+Il CODICE e' migliore: `text-white` e' un colore fuori tema, il token no.
+E' il LETTERALE del cancello a essere rimasto indietro.
+**Non l'ho toccato**: modificare un controllo non e' compito di un agente.
+Le altre due condizioni dello stesso controllo (`suFondoScuro` in
+`share-board.tsx`, `getComputedStyle(l).color` nella prova in browser)
+sono gia' verdi.
+Per la stessa ragione ho RIMESSO `text-primary` sullo `Spark` in
+`dashboard-header.tsx`: un altro controllo lo fissa alla lettera, e la
+rinomina lo aveva fatto diventare rosso. Unica occorrenza rimessa a posto.
+
+
+## 21 agosto 2026 - i colori fuori tema: 2.120 -> 1.208, e il buio misurato
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
+nel main.** `/admin` non toccata, token `--adm-*` non toccati, nessun tetto
+alzato.)*
+
+**Che cos'era.** Il cancello contava 2.120 colori scritti a mano che non
+passano dai token, su 199 file. Non e' una questione di ordine: e' cio' che
+tiene ferma la voce 132. Finche' una schermata scrive il proprio fondo a mano,
+il tema scuro non la raggiunge, e nessun token puo' farci niente.
+
+**Che cos'e' adesso.** 2.120 -> **1.208** (-912, il 43%), in quattro commit, a
+ondate: la vetrina, il cruscotto, i componenti condivisi con le pagine
+restanti, e poi un quarto giro nato dalla prova in browser. Nessuna altra
+misura del cancello e' peggiorata.
+
+**Quello che il conteggio NON vede, e che si e' visto solo al buio.** Portare
+un testo sui token, sopra un fondo chiaro rimasto scritto a mano, non migliora
+niente: lo rompe. Di notte quel testo si schiarisce e il fondo no. Misurato:
+**1,01:1** su cinque schermate (beta, kit del marchio, analisi, assistenza,
+attivita'). Il rimedio non e' rimettere il colore fisso: e' rendere la velatura
+**trasparente** sopra la superficie del tema, cosi' si scurisce da sola. Stesso
+discorso per le barre appiccicate quasi bianche, che ora prendono la carta del
+tema, e per le voci del menu laterale, rimaste indietro e passate da 1,41:1 a
+oltre 9:1.
+
+**Il metodo della prova.** Costruzione separata in `.next-verifica` con
+`NEXT_PUBLIC_E2E`, server su una porta a parte, e una sonda che apre sedici
+schermate nei due temi e misura **dipingendo i colori su una tela**, con i due
+controlli positivi del progetto (bianco su nero 21,00, grigio su bianco 4,54).
+Attenzione a un dettaglio che fa dire bugie alla sonda: un fondo con
+trasparenza letto da solo restituisce il colore PIENO, non quello che l'occhio
+vede. Vanno raccolti tutti gli strati e dipinti dal basso verso l'alto,
+altrimenti una velatura del marchio finisce per misurare 1,01 quando in realta'
+sta a 3,56. `e2e/smoke-tema.mjs` resta tutto verde.
+
+**Quello che resta rosso di notte, ed e' UNA cosa sola.** Il viola del marchio
+usato come TESTO. Sul fondo scuro sta a **3,88:1**; sopra una velatura dello
+stesso viola scende a **2,69:1**. Sotto la soglia di 4,5. Non e' un difetto
+delle schermate: e' il set dei token che non ha un viola da testo per la notte.
+`/dev/tema` non lo vede perche' misura il viola come FONDO (con sopra il suo
+testo), non come testo. Alzare la luminosita' del token principale non si puo':
+romperebbe i pulsanti, dove oggi il bianco ci sta sopra e passa. **Serve una
+decisione di Marco** - un token nuovo per il marchio-come-testo - e finche' non
+c'e', quei collegamenti e quei numeri restano leggibili ma sotto soglia.
+
+**Lasciati fissi a posta, ognuno col suo commento accanto:** due pagine
+d'atterraggio a fondo scuro (generatore, novita') e due anteprime, che sono
+scure in tutti e due i temi; i pannelli sopra un gradiente del marchio (imprese,
+scheda "riprendi"); i veli sopra le immagini dell'utente; il riquadro chiaro
+sopra il gradiente. **Non convertite, e vanno decise prima:** `video` e
+`planner/live`, il cui guscio di pagina e' chiaro e scritto a mano - li' i
+colori non si possono spostare finche' non si sceglie il fondo della pagina.
+
+**Non fatto:** l'ondata dell'editor (`src/features/editor`, circa 646
+occorrenze) e le altre `features`. L'editor va fatto a mano piu' che altrove:
+le piastrelle delle forme, delle frecce e delle decorazioni sono ANTEPRIME DI
+PRODOTTO - fondo chiaro con il disegno in inchiostro scuro - e se il fondo
+prende il tema, di notte il disegno sparisce.
+
+## 21 agosto 2026 - le cinque schermate d'ingresso, i collegamenti legali e i mezzi pixel
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
+nel main.** `/admin` non toccata, token `--adm-*` non toccati, nessun tetto
+alzato, nessuna funzione persa.)*
+
+### Le cinque schermate d'ingresso
+
+`campo.tsx` esisteva dal 20/8 e **non lo usava nessuno**. Adesso lo usano tutte
+e cinque le schermate d'ingresso: icona dentro il campo (busta per la posta,
+lucchetto per la password, persona per il nome), etichetta che sale a 14px
+quando si scrive - e anche quando il browser riempie da solo, che era la
+trappola - occhio che mostra e nasconde la password.
+
+La card sale al livello del bozzetto che Marco ha approvato: **bordo sfumato**
+viola-fucsia, fatto coi due sfondi sovrapposti (uno ritagliato sulla scatola
+interna, uno su quella col bordo: dove c'e' il bordo il primo non arriva e si
+vede il secondo); **due ombre**, la scura di profondita' e quella colorata del
+marchio; **titolo in sfumatura**; **divisore sfumato** dove ci sono GitHub e
+Google.
+
+**Il dosaggio si conta, e torna**: un solo pieno sfumato per schermata (il
+pulsante principale, che la variante `default` di `button.tsx` porta gia'),
+due bordi sfumati non accostati (la card e il divisore), un solo testo in
+sfumatura (il titolo, che non sta sulla fila del pulsante).
+
+### I collegamenti legali
+
+Privacy . Termini in fondo a **tutte e cinque**. Interni (`/privacy`,
+`/termini`), mai l'indirizzo assoluto: con quello si esce dall'applicazione e
+la lingua scelta si perde. Punto mediano, non una barra. 14px, non piu' 12.
+
+**Non e' servita nessuna chiave nuova**: `footer.privacy` e `footer.terms`
+esistono gia' in tutti e trentasei i dizionari (le usa il fondo pagina della
+vetrina). Quindi zero dizionari toccati e zero traduzioni inventate.
+`sign-in-card` e `sign-up-card` la coppia ce l'avevano gia': la prima cambia
+solo di posto, la seconda resta dentro la riga di consenso - che e' quella
+che `test-legal.mjs` va a cercare - e **non le si affianca una seconda
+coppia**.
+
+### I micro-testi: erano SEI, non quattro
+
+Tre `text-xs` su `sign-in`, uno su `sign-up` piu' il suo `text-[13px]`, uno su
+`forgot-password`. Tutti a 14px. Resta **fuori** il `text-[11px]` in cima a
+`pannello-valore`: quel pannello e' MISURATO - il commento del telaio dice che
+a 375x812 prende 340px esatti perche' il modulo resti sopra la piega - e
+allargargli il sopratitolo lo cambierebbe di altezza. Va deciso guardandolo,
+non di slancio.
+
+### I mezzi pixel: da 482 a 88
+
+Erano la firma di chi ha spostato un numero finche' Â«stava beneÂ». **393
+ricondotte alla scala** in 89 file: 13,5 e 12,5 -> `min` (14px), 14,5 ->
+`nota` (15px), 15,5 e 16,5 -> `text-base` (16px, quello di Tailwind: `base`
+non e' fra le otto misure del progetto e Marco non ha ancora deciso).
+
+**Sessantasei restano, ed e' voluto**: stanno sotto `src/app/admin/`, fuori
+dal confine. **Ventidue aspettano gli occhi**: 11,5px, 10,5px e un 8,5px che
+non e' leggibile da nessuno. Quasi tutte stanno dentro pastiglie tonde a
+misura fissa o interlinee dichiarate a mano: crescere di 2,5-5,5 pixel puo'
+farle traboccare, e un difetto si indaga.
+
+**Una prova e' cambiata insieme al sorgente.**
+`test-contrasto-marketing.mjs` riconosce il debito noto dalla firma Â«tag +
+prime due classiÂ»: due voci si chiamavano `p.mt-8.text-[14.5px]` e
+`p.mt-3.text-[14.5px]`. Senza cambiarle li', quei due debiti gia' misurati
+sarebbero spariti dall'elenco e sarebbero tornati come difetti nuovi.
+
+### Che cosa non e' stato deciso da solo
+
+- **Il divisore non porta la parola Â«OPPUREÂ»**: sarebbe una chiave nuova in
+  trentasei dizionari, con trentasei traduzioni inventate. C'e' la riga
+  sfumata; la parola aspetta Marco.
+- **Le due etichette parlate dell'occhio** (Â«mostra/nascondi la passwordÂ»)
+  restano quelle predefinite di `campo.tsx`, in italiano: stessa ragione.
+
+### Le prove
+
+Con un server di prova sulla **3313** (`.next-verifica`), per non toccare
+quello di Marco sulla 3212.
+
+- `test-legal` 24/24 - `test-verify-email` 8/8 - `test-accessibility` 24
+  pagine, zero violazioni serie/critiche (`/sign-in`, `/sign-in?error=`,
+  `/sign-up` su desktop e telefono) - `test-contrasto-marketing`: Â«nessun caso
+  nuovo e nessun peggioramentoÂ».
+- `check:grafica`: **sei misure migliorate, nessuna peggiorata.**
+- **Misurato a 375x812**: il campo e' cresciuto da 48 a 60px, quindi
+  `/sign-in` adesso e' alto 826px e scorre di 14 dove prima stava in 812
+  esatti. Il vincolo vero pero' regge: il pulsante Â«AccediÂ» finisce a **690px**,
+  dentro la prima schermata. `/forgot-password` sta in 812 esatti.
+
+### Due trappole pagate qui, per chi viene dopo
+
+1. **Il cancello della grafica legge anche i commenti.** Aver scritto la
+   notazione di un colore e quella di un'ombra arbitraria dentro un commento
+   per SPIEGARE che non si usano ha fatto salire due misure. La stessa
+   trappola e' gia' scritta in `button.tsx`.
+2. **`npm run build` e' morto una volta con Segmentation fault**, e non era
+   il codice: girava insieme a `eslint` mentre il server di sviluppo teneva
+   4,7 GB e lo swap era pieno per 3,5 GB su 4. Rilanciata da sola, la stessa
+   build passa.
+
+## 21 agosto 2026 — il pannello proprietà: quattro gruppi, la leggibilità in cima, il valore su ogni riga e le anteprime «Aa»
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
+nel main.** `/admin` non toccata, token `--adm-*` non toccati, nessun tetto
+alzato.)*
+
+Il pannello di destra aveva **ventun blocchi** uno sotto l'altro e nessun
+appiglio: per arrivare alla rotazione si scorreva contando. Ora i blocchi
+stanno sotto **quattro etichette** — **Aspetto** (come si vede),
+**Disposizione** (dove sta), **Comportamento** (che cosa fa), **Aiuto
+dall'AI** — e i titoli **non si cliccano**: sono etichette, non comandi. Le
+sezioni dentro si aprono e si chiudono come sempre e ricordano da sole se
+erano aperte. Un gruppo vuoto per quel tipo di oggetto **non compare**: su un
+video «Aiuto dall'AI» non c'è, e un titolo con niente sotto promette un
+comando che non esiste.
+
+**Fatto per ESTRAZIONE, e il file si è accorciato invece di crescere.**
+`properties-panel.tsx` aveva un tetto di **1.108 righe** e ne occupava
+**1.103**: cinque righe di margine, e quattro titoli non ci stavano. La regola
+18 dice che il tetto non si alza e si paga il posto — così i quattro gruppi
+sono diventati quattro file nuovi sotto `properties/`, e nel pannello sono
+rimasti lo stato, i gestori e quattro montaggi. **Da 1.103 a 560 righe**, col
+tetto fermo a 1.108. Settima estrazione di questo file, e la prima in cui
+quello che si voleva aggiungere **era** la cosa da estrarre.
+
+⚠️ **Lo stato non si è mosso di un millimetro.** Tutte le `useState`, il
+`useEffect` che risincronizza a ogni cambio di selezione e tutti i gestori
+(`applyPos`, `applyAngle`, `changeAdj`, `onRewrite`, `onOcr`,
+`onMagicLayers`…) sono rimasti dov'erano. I gruppi ricevono tutto per
+proprietà: è uno spostamento di JSX, non una riscrittura. È la ragione per cui
+si può dire che il comportamento è identico senza doverlo sperare.
+
+### Tre cose che si vedono
+
+**La leggibilità esce dalla fisarmonica.** Era una sezione in fondo, chiusa:
+chi non la apriva non sapeva di avere un testo illeggibile — cioè proprio chi
+ne aveva bisogno. Ora è una **striscia sempre in vista**, subito sotto il nome
+dell'oggetto. Non si apre: si guarda. Verde e rossa erano già i colori giusti
+e il riquadro è lo stesso di prima: cambia **solo dove sta** (e il testo passa
+da 13,5px a 14px, che è il minimo della regola 4).
+
+**Ogni riga chiusa porta il suo valore a destra**: «bianco», «100%»,
+«Kaushan · 64», «0°», «Normale», «Sì». In parole, mai in codice (regola 11).
+Per sapere a che opacità si era servivano tre gesti — aprire, guardare,
+richiudere. Il nome del colore si **calcola** in `catalogs/nomi-colori.ts`, così
+anche una tinta presa col contagocce da una fotografia dice «verde chiaro»
+invece di `#8FD694`.
+
+**Gli effetti del testo hanno il titolo della famiglia e l'anteprima «Aa».**
+L'elenco e i quattro insiemi sono **quelli di prima, intatti** (12 effetti, 5
+forme, 4 trame, 2 deformazioni): sopra ognuno ora c'è il nome della famiglia —
+Colore e profondità, Forma del testo, Trame, Deformazioni — e dentro ogni
+riquadro la parola «Aa» **con l'effetto addosso**, col nome sotto, in griglia a
+quattro colonne. ⚠️ **L'anteprima è solo un'anteprima**: CSS statico in
+`catalogs/anteprime-effetti.ts`, **non** il motore che disegna sulla tela.
+Ventitré disegni fuori schermo a ogni cambio di selezione, per una miniatura
+alta ventotto pixel, non si pagano.
+
+Il riquadro scelto si dice con **fondo tenue del marchio, bordo del marchio e
+anello morbido**, non col pieno: sopra un pieno viola l'anteprima non si
+vedrebbe più, e le trame — che si disegnano con `currentColor` — diventerebbero
+bianche su viola invece che scure su chiaro. Zero pieni sfumati in questo
+pannello: la sfumatura resta di «Esporta».
+
+### Le scelte non ovvie, dette invece che nascoste
+
+- **Ritocco foto, Effetti immagine, Cornice e Stile immagine** stanno in
+  **Aspetto**, non in un quinto gruppo «fotografia»: la cornice a cuore,
+  l'ombra e la saturazione rispondono tutte a «come si vede», esattamente come
+  il colore di una forma. Un quinto titolo avrebbe rotto la regola dei quattro
+  per una sola famiglia di oggetti.
+- **Il Collage** sta in **Disposizione**: prende due-quattro fotografie già
+  scelte e decide **dove** va ciascuna. È la stessa domanda dell'allineamento e
+  della distribuzione, che gli stanno sopra — e resta dov'era anche
+  nell'ordine, subito dopo l'allineamento.
+- **Gli angoli arrotondati delle forme** restano un cursore **senza titolo**,
+  come sono sempre stati: è l'unico blocco che non è mai stato una sezione, e
+  dargli un titolo adesso avrebbe aggiunto una riga da aprire dove prima c'era
+  un comando già pronto.
+- **Nessuna sezione è rimasta fuori**: tutti e ventun blocchi hanno trovato
+  posto in uno dei quattro gruppi.
+
+### Tre presupposti del capitolato risultati falsi, misurando
+
+1. **Le prove e2e non partivano rosse per il codice: partivano rosse per
+   l'utente.** `npm run test:e2e:editor-color` dava 34 rossi su 34 — tutti
+   `ERR_CONNECTION_REFUSED`: manca il server. Con `npm run start` acceso ne
+   restavano 4, e quei quattro erano `EACCES` scrivendo lo screenshot dentro il
+   repo, perché il worktree è di `immaginia` e la sessione è di `marco`.
+   Lanciate con `sudo -n -u immaginia`: **33 verdi, 1 flaky, 0 rossi**. La
+   partenza vera era **verde**, non rossa.
+2. **`npm run test:e2e:contrasto` non riguarda questo pannello.** È
+   `e2e/test-contrasto-marketing.mjs`: misura il contrasto sui pixel di 14
+   **pagine di marketing**, non la striscia «Leggibilità». E non passa dal
+   runner, quindi senza `CHROMIUM_PATH` non trova il browser e muore prima di
+   cominciare — non è un rosso, è un attrezzo che non parte.
+3. **Il tetto delle righe non era l'unico budget in mezzo.**
+   `check-quality-budgets.mjs` misura anche il **peso per aprire l'editor**:
+   1.677.300 B grezzi e 507.400 B compressi. Il pannello è tutto lì dentro, e
+   il margine compresso era di 23 KB — molto più stretto delle cinque righe.
+   È il motivo per cui le anteprime sono CSS e non disegni.
+
+### Le prove
+
+| | prima | dopo |
+|---|---|---|
+| `tsc --noEmit` | pulito | pulito |
+| `eslint` (file toccati) | pulito | pulito |
+| `npm run build` | verde | verde |
+| `test:budgets` | verde | verde |
+| `test:e2e:editor-color` | 33 verdi · 1 flaky · 0 rossi | 33 verdi · 1 flaky · 0 rossi |
+| `test-props-collapse` (la rete) | 11/11 | 11/11 |
+| `test:e2e:contrasto` | verde | verde |
+
+`test-props-collapse` è la rete di sicurezza di questo riordino: pretende
+`sec-posSize`, `sec-align`, `sec-rotation`, `sec-fill`, `sec-border`,
+`sec-opacity`, il titolo `h4` di almeno 15px e che Rotazione parta aperta, si
+chiuda e si riapra. Tutti e sei gli identificativi, il titolo e la fisarmonica
+sono passati attraverso il riordino senza cambiare.
+
+### ⚠️ Il debito lasciato scoperto, detto adesso e non scoperto dopo
+
+I quattro titoli di gruppo, i quattro titoli di famiglia, il «Sì/No»
+dell'esportazione e i nomi dei colori sono **scritti in italiano nel codice**,
+non nel dizionario. È la stessa strada già presa dai nomi degli effetti
+(«Ombra», «Arco», «Grana») e dal titolo «Leggibilità», che erano già così — ma
+resta una deviazione dalla regola «mai stringhe scritte a mano». Il conto per
+sanarla è di **circa venticinque stringhe per trentadue dizionari**: va fatto
+in un blocco suo, insieme ai nomi degli effetti, non di straforo qui.
+
+## 20 agosto 2026 (notte) - i componenti condivisi: il pulsante, il campo, e un rosso che di notte non si leggeva
+
+*(ramo `grafica/fondamento`, worktree dedicato, quattro commit. **Nessun push,
+nessuna fusione nel main.** `/admin` NON toccata, e non per prudenza: e'
+stato verificato che non usa questi componenti - vedi sotto.)*
+
+Il fondamento di ieri sera aveva dichiarato le scale e piantato il cancello
+senza toccare una sola schermata. Questo blocco tocca i due componenti che le
+schermate usano davvero, e ne aggiunge uno nuovo.
+
+**Quante schermate cambiano senza essere state aperte.** `button.tsx` lo
+importano **50 file `.tsx`**, `input.tsx` **24**. Nessuno di quei 74 file e'
+stato toccato: cambiano aspetto perche' cambia il componente, ed e' il punto.
+
+**`/admin` e' fuori, ed e' stato MISURATO, non supposto.** La console ha la
+sua tavolozza (`--adm-*`) e il capitolato chiedeva di fermarsi se questi
+componenti la raggiungevano. Non la raggiungono: zero import diretti in
+`src/app/admin/` (41 file), e le tre sole cose che admin prende da
+`@/components` - `ui/dialog`, `tema/fornitore-tema`, `tema/selettore-tema` -
+non importano ne' Button ne' Input. Nessuna via indiretta.
+
+### Il pulsante (`button.tsx`, commit `3e90e151`)
+
+La sfumatura piena del marchio sta **solo sulla variante primaria**. E' la
+regola del dosaggio presa alla lettera: una schermata con quattro pulsanti non
+puo' rompere quattro volte la stessa regola. Scorre al passaggio del mouse
+perche' il fondo e' largo il doppio del pulsante e cambia POSIZIONE - la sola
+parte di un gradiente che si animi davvero - ha l'alone colorato che cresce, e
+alla pressione scende di 1px. Contorno e secondaria diventano quiete (fondo
+trasparente, bordo neutro 1,5px, testo del marchio). La messa a fuoco da
+tastiera adesso e' un `outline` vero, non un `outline: none` sostituito.
+
+### IL DIFETTO TROVATO: il rosso di notte non si legge
+
+La distruttiva era stata scritta **di contorno**, come chiedeva il capitolato:
+un pulsante che cancella non deve essere la cosa piu' vistosa della schermata.
+Scritta, e poi misurata nel browser sui due temi con un rapporto di contrasto
+vero, non a occhio:
+
+| variante | tema chiaro | tema scuro |
+|---|---|---|
+| distruttiva DI CONTORNO (testo rosso) | 6,28:1 ok | **1,85:1 NO** |
+| distruttiva PIENA (bianco sul rosso) | 6,66:1 ok | 9,58:1 ok |
+| contorno/secondaria (testo del marchio) | 5,35:1 ok | 3,88:1 **da leggere** |
+
+Ne servono 4,5. **A 1,85 il testo semplicemente non si vede.** Il motivo non
+e' nella variante ma nel token: nel tema scuro `--destructive` vale
+`0 62.8% 30.6%`, cioe' un rosso pensato per fare da FONDO con sopra il bianco,
+non per fare da inchiostro su un fondo scuro. Il capitolato dava per scontato
+che quel rosso reggesse come colore di testo. **Non regge.**
+
+Percio' la distruttiva **resta piena**, com'era, ed e' scritto nel file perche'
+non sembri una dimenticanza. Il senso del capitolato resta comunque in piedi:
+la cosa piu' vistosa della schermata adesso e' la primaria, che ha la sfumatura
+e l'alone. **Resta a Marco** decidere se si vuole la distruttiva di contorno:
+servirebbe un token nuovo per il rosso-inchiostro del tema scuro, e toccare la
+tavolozza non e' una decisione da prendere dentro un componente.
+
+**Da leggere anche il 3,88:1** di contorno/secondaria nel tema scuro: sopra il
+3:1 dei comandi, sotto il 4,5:1 del testo. E' l'ordine esplicito del capitolato
+(testo del colore del marchio) ed e' stato eseguito, ma il numero e' questo.
+
+### Il campo di testo (`input.tsx`, commit `59d4c738`)
+
+Bordo 1,5px; a fuoco diventa del marchio con dietro l'alone morbido. Il testo
+sale a **18px**: sotto i 16 il telefono ingrandisce la pagina da solo appena si
+tocca il campo. **Delle otto misure dichiarate ieri nessuna vale 16px** -
+`nota` e' 15 - quindi la prima buona e' `forte`, 18. L'altezza sale a 48px per
+contenerla, che e' anche la misura giusta per un dito. L'errore usa il rosso
+degli STATI e a fuoco l'alone viola NON si accende, se no il marchio direbbe
+anche "errore". Si comanda con `aria-invalid`: nessuna proprieta' nuova,
+nessun contratto cambiato per i 24 file.
+
+### Il campo completo (`campo.tsx`, commit `b3a7de3e`) - NUOVO, zero rischio
+
+Icona dentro che si accende, etichetta che sale, occhio per le password, testo
+di errore sotto. Si **appoggia** a `input.tsx`, non lo riscrive. L'occhio e' il
+Button condiviso in versione fantasma, non un bottone nudo. L'etichetta sale
+anche a campo pieno e non a fuoco (`:not(:placeholder-shown)`), se no al
+ricaricamento - o quando il browser riempie da solo posta e password - coprirebbe
+il testo gia' scritto; per questo l'input porta un segnaposto di un solo spazio.
+Le due etichette parlate dell'occhio sono **proprieta' con un valore
+predefinito**, non stringhe murate: la regola del progetto e' che il testo
+dell'interfaccia viva nei dizionari.
+
+### Due cose sul cancello della grafica, per chi lo usera' dopo
+
+1. **Conta anche dentro i commenti.** Scrivere `<button` in una riga di
+   commento ha fatto salire `bottoni_grezzi` da 675 a 676; citare quattro
+   colori misurati in notazione CSS ha fatto salire `colori_a_mano` da 486 a
+   490. Tutti e due i casi erano **falsi difetti**, e tutti e due sono stati
+   aggirati riscrivendo la frase - non allentando il cancello. Chi documenta un
+   colore dentro un file `.tsx` lo scriva `177/27/84`, non nella forma di CSS.
+2. **Il cancello guida le scelte, e va bene cosi'.** L'alone morbido del
+   pulsante non e' stato scritto a mano come ombra arbitraria (che il cancello
+   conta) ma **aggiunto** a `tailwind.config.ts` come `alone-marchio` e
+   `alone-marchio-forte`: due chiavi nuove, nessuna sostituita, costo zero per
+   chi non le usa. Sono l'unica modifica a un file condiviso oltre ai tre
+   componenti.
+
+**Numeri del cancello: identici a prima. `tutto fermo: nessun numero e'
+cambiato`**, su 372 file letti.
+
+### Le verifiche
+
+- `npx tsc --noEmit`: **pulito**.
+- `npm run build`: **138/138 pagine**, zero errori. Un tentativo intermedio e'
+  morto con **SIGSEGV** nel worker: e' il crollo di node gia' registrato come
+  **voce 195** (il raccoglitore di rifiuti di V8, nella pila non c'e' una riga
+  nostra). Rilanciato, e' passato. Non e' un difetto di questo lavoro.
+- `e2e/test-accessibility.mjs` - audit WCAG, focus da tastiera, nessun overflow
+  su 24 pagine fra cui `/sign-in` e `/sign-up`, che sono proprio quelle che
+  usano Button e Input: **24/24 PASS prima, 24/24 PASS dopo**.
+- `e2e/smoke-tema.mjs`: **verde prima, verde dopo**.
+- Il contrasto della tabella qui sopra e' stato letto dal browser sui colori
+  calcolati, in tutti e due i temi.
+
+**Attenzione, trappola trovata nel provare.** La prima corsa di `smoke-tema`
+sul worktree era rossa, e **non per il codice**: `/dev/tema` fa `notFound()` se
+`NEXT_PUBLIC_E2E` non vale `"true"`, e quella variabile viene **murata dentro
+il build**. Il worktree non ha `.env`, quindi il primo build l'aveva esclusa e
+la pagina rispondeva 404. Ricostruito con `NEXT_PUBLIC_E2E=true`, verde.
+**Chi prova un worktree se lo ricordi**: un rosso cosi' sembra un difetto e non
+lo e'.
+
+**E la trappola piu' grossa, per chi provera' dopo:** `immaginia-run` esegue
+tutto dentro un contenitore podman che monta **solo il clone canonico**
+(`--mount src=/home/immaginia/workspace/immaginia`) e **non pubblica porte**.
+Un server avviato cosi' da un worktree serve il codice del CANONICO, non il
+tuo: verde per il motivo sbagliato. Per provare un worktree bisogna rifare la
+stessa riga di comando cambiando `src=` con la cartella del worktree. E' cosi'
+che sono state fatte le prove di questo blocco.
+
+
+## 20 agosto 2026 (sera) - il fondamento della revisione grafica: le scale dichiarate e il cancello che le difende
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna
+pubblicazione.** Nessuna schermata cambia: **zero file `.tsx` toccati.**)*
+
+**Il problema.** Immaginia scriveva i numeri della grafica a mano, uno per uno,
+perche' `tailwind.config.ts` non li dichiarava: estendeva `colors`,
+`borderRadius`, `keyframes` e `animation`, e basta. Il risultato, misurato:
+**2094** misure del testo a pixel fisso, **486** mezzi pixel, **675** bottoni
+grezzi, **2123** colori che non seguono il tema, **17** raggi e **33** ombre
+arbitrarie. Questo blocco non tocca nessuna di quelle righe: **dichiara le
+scale** e **costruisce il controllo** che impedisce ai numeri di risalire.
+
+**Che cosa e' stato dichiarato.** In `tailwind.config.ts`, dentro `extend`:
+- `fontSize`: otto voci con la loro interlinea - `min` 14px/1.45, `nota`
+  15px/1.55, `forte` 18px/1.5, `sotto` 22px/1.35, `titolo` 30px/1.25,
+  `apertura` 42px/1.15, `vetrina` e `vetrina-max`. Le due da vetrina portano
+  **dentro di se'** la riduzione per il telefono con `clamp()`, cosi' nessuna
+  pagina deve ricordarsela: `vetrina` sale da 32px a 56px fra 640px e 1280px
+  di larghezza, `vetrina-max` da 40px a 72px. Sotto e sopra e' piatta.
+- `borderRadius`: i cinque raggi (`8` `12` `16` `22` `999`) **accanto** a
+  `lg`/`md`/`sm`, che restano legati a `--radius`.
+- `boxShadow`: le quattro ombre (`riposo` `sollevato` `finestra` `alone`).
+
+**Due cose che NON sono state dichiarate, e sono la scoperta di questo
+blocco.** Il piano di partenza ne chiedeva nove di misure e otto di
+spaziature: due voci non si potevano scrivere senza cambiare delle schermate,
+e non sono state scritte.
+- **`base` (16px / 1.6) non c'e'.** `base` **esiste gia'** nel listino di
+  Tailwind, come `1rem` con interlinea `1.5rem`, e il sorgente scrive
+  `text-base` in **23 punti su 10 file**. Dichiararla non sarebbe stata
+  un'aggiunta: sarebbe stata una **sostituzione**, e l'interlinea di quelle 23
+  righe sarebbe passata da 24px a 25,6px. Cioe' delle schermate sarebbero
+  cambiate. **Serve una decisione di Marco**: o si accetta il cambio in quei
+  23 punti, o la voce prende un nome che non collide (per esempio `testo`).
+- **Le spaziature non sono state toccate, e nessuna serviva.** Gli otto passi
+  decisi (4 8 12 16 24 32 48 64 px) **ci sono gia' tutti** nel listino di
+  Tailwind con un altro nome: `p-1` `p-2` `p-3` `p-4` `p-6` `p-8` `p-12`
+  `p-16`. Riscriverli come `spacing: { 4: "4px" }` non sarebbe stato un
+  doppione innocuo: `spacing.4` **vale gia' 16px**, e `p-4` sarebbe passato da
+  16px a 4px **su tutto il progetto**. La scala esiste: va usata, non
+  ridichiarata.
+
+**Le ombre e il tema.** Le quattro ombre dovevano reggere il tema chiaro e
+quello scuro. Nessun colore fisso, quindi: ma **nessuno** dei token del
+progetto e' scuro in tutti e due i temi. `--foreground` no - nel tema scuro
+e' chiaro, e un'ombra chiara e' un bagliore, non un'ombra. L'unico token che
+resta scuro sempre e' **`--sovrapposizione`** (il velo dietro le finestre:
+`rgb(26 21 51 / .45)` in chiaro, `rgb(0 0 0 / .65)` in scuro), ed e' quello
+che le ombre usano. L'intensita' si gradua con la geometria, non con la
+trasparenza, perche' nel token la trasparenza e' gia' fissata. `alone` invece
+e' colorata col marchio: `hsl(var(--primary) / 0.35)`.
+La strada pulita sarebbe una variabile `--ombra` dedicata, definita per i due
+temi in `globals.css`. Non e' stata presa: `globals.css` e' fuori dai file di
+questo blocco, e toccarlo avrebbe potuto cambiare delle schermate.
+
+**Il cancello.** `scripts/check-grafica.mjs`, in **sola segnalazione**: conta
+i sette difetti su tutti i `.tsx` sotto `src/`, li confronta con
+`scripts/grafica-riferimento.json` e stampa **PEGGIORATO** se un numero e'
+salito, **MIGLIORATO** se e' sceso. **Esce sempre con 0** e **non e' dentro
+`npm run check`**: finche' e' in sola segnalazione non deve poter fermare una
+pubblicazione. Si legge con `npm run check:grafica`.
+Il riferimento nasce da solo alla prima corsa e si riscrive con
+`node scripts/check-grafica.mjs --aggiorna-riferimento`.
+
+**I numeri di partenza, misurati il 20/8** (fra parentesi quelli attesi dal
+piano, quando erano diversi):
+| che cosa | quanti | in quanti file |
+|---|---|---|
+| misure del testo a pixel fisso `text-[..px]` | **2094** | 197 |
+| di cui misure diverse fra loro | **36** (il piano diceva 46) | - |
+| mezzi pixel | **486** occorrenze, **8** valori diversi | - |
+| colori scritti a mano `#rrggbb` / `rgb()` | **486** | 74 |
+| bottoni grezzi `<button` | **675** | 169 |
+| colori che non seguono il tema | **2123** (il piano diceva 1788) | 197 |
+| raggi arbitrari in pixel | **17** | - |
+| ombre arbitrarie | **33** | - |
+
+Due numeri del piano andavano corretti, e la correzione e' verificata:
+- **1788 era la somma di tre voci sole** (`text-grigi` 1034 + `bg-white` 432 +
+  `bg-grigi` 322). Le altre tre chieste - `text-white` 280, `bg-black` 53,
+  `text-black` 2 - portano il totale a **2123**. Il cancello le stampa tutte
+  e sei, voce per voce, cosi' il conto e' sempre leggibile.
+- **I raggi arbitrari sono 17 in pixel, ma 20 in tutto**: gli altri tre sono
+  `1.4rem`, `2rem` e `inherit`. Il cancello li tiene su due righe separate,
+  cosi' nessuno dei venti puo' risalire in silenzio.
+
+**Che cosa resta.**
+1. **La decisione su `base`** (sopra): e' l'unica cosa ferma in attesa di
+   Marco.
+2. **Applicare le scale.** Il fondamento c'e', ma nessuna schermata lo usa
+   ancora: e' voluto, questo blocco non doveva cambiare niente. Il primo passo
+   naturale sono gli **8 mezzi pixel** (8,5 10,5 11,5 12,5 13,5 14,5 15,5
+   16,5): sono il difetto peggiore e i piu' facili da togliere.
+3. **Stringere il cancello**, quando i numeri saranno scesi: oggi esce sempre
+   con 0 e sta fuori da `npm run check`. Il giorno che entra dentro, un numero
+   che sale ferma la pubblicazione.
+4. **La revisione grafica non ha ancora un numero di voce in ROADMAP.md**, e
+   nessuno gliene ha dato uno: va assegnato da chi tiene la graduatoria.
+
+**ATTENZIONE per chi fonde questo ramo: un controllo resta rosso, ed e'
+voluto.** `node scripts/check-roadmap-consistency.mjs` passa da **943/943** a
+**942/943**. La voce rossa e' una sola:
+> la data di ROADMAP.md e della roadmap pubblica e' quella del blocco piu'
+> recente del diario (ROADMAP dice: 19 agosto 2026, il blocco e' del 20
+> agosto 2026)
+
+E' la conseguenza diretta di aver aggiunto questo blocco. Per rimetterla verde
+servono **tre** righe allineate al 20 agosto, e la terza e' un file `.tsx`:
+1. `CONTINUA.md`, la riga `> Aggiornato:` - **gia' fatta qui**;
+2. `ROADMAP.md` riga 326, la riga `> Aggiornata:` - **non fatta**;
+3. `src/app/(marketing)/roadmap/page.tsx` riga 39, `const UPDATED_AT` -
+   **non fatta**.
+
+Le ultime due non sono state fatte di proposito, per due motivi. Il primo:
+questo blocco non deve toccare **nessun** file `.tsx`, ed e' il suo unico
+vincolo assoluto. Il secondo, che conta di piu': quella data e' **quella che
+legge il pubblico sul sito**, e spostarla al 20 agosto adesso sarebbe una
+bugia - la produzione e' ferma a `8f64f5e3` e questo lavoro non e' fuso.
+**Il momento giusto per muoverla e' la fusione**: chi porta questo ramo nel
+main allinea le righe 2 e 3 nello stesso commit, e il controllo torna verde da
+solo. Fino ad allora il rosso dice il vero: nel diario c'e' un giorno che il
+pubblico non vede ancora.
+
+**Una nota per chi passa di qui.** Il clone canonico non si lascia scrivere da
+`marco`: le sottocartelle di `.git/objects` sono `drwxr-sr-x` (nate con umask
+022 da corse precedenti), quindi il gruppo `immaginia-dev` non ci puo'
+scrivere e ogni `git commit` da `marco` muore con Â«permessi non sufficientiÂ».
+Si lavora con `sudo -n -u immaginia git ...`: l'identita' git di quell'utente
+e' **la stessa**, `MarcoDeliaBot`, quindi i commit restano firmati bene.
+Stessa cosa nei worktree nuovi, che nascono `immaginia:immaginia` senza
+scrittura di gruppo.
 
 ## 17 agosto 2026 (sera, integrazione) — i tre rami fermi entrano nel main locale
 

@@ -333,7 +333,7 @@ export function PlannerStyleGallery({
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {text.tags.map((tag) => <span key={tag} className="rounded-full border border-border/65 bg-muted/45 px-2 py-1 text-[10px] font-bold text-muted-foreground">{tag}</span>)}
               {familyId === "studio" ? <span className="rounded-full bg-foreground px-2 py-1 text-[10px] font-black text-background">{copy.officialBadge}</span> : null}
-              {selected ? <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-black text-primary">{copy.selected}</span> : null}
+              {selected ? <span className="rounded-full bg-primary/10 px-2 py-1 text-[10px] font-black text-marchio-testo">{copy.selected}</span> : null}
             </div>
             {selected ? (
               <div className="relative z-20 mt-3 flex gap-2 border-t border-border/60 pt-3">
@@ -356,7 +356,7 @@ export function PlannerStyleGallery({
       )}
     >
       <div className="border-b border-border/60 px-4 py-4 sm:px-5">
-        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-primary">{copy.eyebrow}</p>
+        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-marchio-testo">{copy.eyebrow}</p>
         <h3 className="mt-1 text-lg font-black tracking-tight text-foreground sm:text-xl">{copy.title}</h3>
         <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-muted-foreground">{copy.description}</p>
       </div>
@@ -379,12 +379,12 @@ export function PlannerStyleGallery({
               {selectedFamily ? <FamilyFallbackPreview familyId={selectedFamily} /> : null}
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-primary">{copy.createEyebrow}</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-marchio-testo">{copy.createEyebrow}</p>
               <h4 className="mt-1 text-lg font-black tracking-tight text-foreground">{copy.createTitle}</h4>
               <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{copy.createDescription}</p>
               {selectedText ? (
                 <p className="mt-2 text-[11px] font-bold text-foreground">
-                  {copy.basedOn}: <span className="text-primary">{selectedText.name}</span>
+                  {copy.basedOn}: <span className="text-marchio-testo">{selectedText.name}</span>
                 </p>
               ) : null}
             </div>

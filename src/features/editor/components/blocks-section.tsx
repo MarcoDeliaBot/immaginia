@@ -102,8 +102,8 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
 
   return (
     <section className="space-y-3 border-t px-4 py-4" data-testid="blocks-section">
-      <h3 className="flex items-center gap-2 text-[14.5px] font-semibold text-slate-800">
-        <Blocks className="size-4 text-primary" aria-hidden="true" />
+      <h3 className="flex items-center gap-2 text-nota font-semibold text-slate-800">
+        <Blocks className="size-4 text-marchio-testo" aria-hidden="true" />
         {t("blocks.title")}
       </h3>
       <p className="text-[13px] leading-5 text-slate-500">{t("blocks.hint")}</p>
@@ -118,7 +118,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
             className="rounded-lg border border-slate-200 p-2.5 text-left transition hover:border-primary/60 hover:bg-primary/5"
           >
             <span className="block text-[14px] font-medium text-slate-800">{b.label}</span>
-            <span className="mt-0.5 block text-[12.5px] leading-4 text-slate-500">
+            <span className="mt-0.5 block text-min leading-4 text-slate-500">
               {b.hint}
             </span>
           </button>
@@ -127,7 +127,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
 
       <div className="rounded-xl border border-slate-200 p-3">
         <p className="text-[14px] font-semibold text-slate-800">{t("blocks.mine")}</p>
-        <p className="mt-0.5 text-[12.5px] leading-4 text-slate-500">
+        <p className="mt-0.5 text-min leading-4 text-slate-500">
           {t("blocks.mine.hint")}
         </p>
 
@@ -138,13 +138,13 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
             placeholder={t("blocks.save.name")}
             data-testid="block-save-name"
             onChange={(e) => setNome(e.target.value)}
-            className="min-w-0 flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-[13.5px]"
+            className="min-w-0 flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-min"
           />
           <button
             type="button"
             data-testid="block-save"
             onClick={salva}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/50 px-2.5 py-1.5 text-[13.5px] text-primary transition hover:bg-primary/5"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/50 px-2.5 py-1.5 text-min text-marchio-testo transition hover:bg-primary/5"
           >
             <BookmarkPlus className="size-4" aria-hidden="true" />
             {t("blocks.save")}
@@ -159,7 +159,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
                   type="button"
                   data-testid={`my-block-${b.id}`}
                   onClick={() => editor?.addSavedBlock(b.json)}
-                  className="min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-[13.5px] text-slate-700 transition hover:bg-slate-50"
+                  className="min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-min text-slate-700 transition hover:bg-slate-50"
                 >
                   {b.name}
                 </button>

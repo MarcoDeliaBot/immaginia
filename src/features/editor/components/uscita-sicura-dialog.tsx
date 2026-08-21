@@ -84,7 +84,7 @@ const Riga = ({
         "grid size-9 shrink-0 place-items-center rounded-lg",
         tone === "pericolo"
           ? "bg-destructive/10 text-destructive"
-          : "bg-primary/10 text-primary",
+          : "bg-primary/10 text-marchio-testo",
       )}
     >
       <Icon className="size-[18px]" strokeWidth={2} />
@@ -167,7 +167,7 @@ export const UscitaSicuraDialog = ({
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-x-2">
-                <Loader className="size-5 animate-spin text-primary" />
+                <Loader className="size-5 animate-spin text-marchio-testo" />
                 {t("editor.exit.saving")}
               </DialogTitle>
               <DialogDescription>{t("editor.exit.savingBody")}</DialogDescription>

@@ -46,17 +46,17 @@ export const LatePaymentBanner = () => {
     >
       <AlertTriangle className="size-5 shrink-0 text-amber-600" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-[15.5px] font-bold text-amber-900">
+        <p className="text-base font-bold text-amber-900">
           {t("billing.late.title")}
         </p>
-        <p className="mt-0.5 text-[14.5px] leading-6 text-amber-800">
+        <p className="mt-0.5 text-nota leading-6 text-amber-800">
           {t("billing.late.body", { n: String(GIORNI_TOLLERANZA) })}
         </p>
       </div>
       <Link
         href="/account"
         data-testid="late-payment-action"
-        className="shrink-0 rounded-xl bg-amber-600 px-4 py-2 text-[14.5px] font-semibold text-white transition hover:bg-amber-700"
+        className="shrink-0 rounded-xl bg-amber-600 px-4 py-2 text-nota font-semibold text-white transition hover:bg-amber-700"
       >
         {t("billing.late.action")}
       </Link>

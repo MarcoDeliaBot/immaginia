@@ -28,7 +28,7 @@ export const SidebarItem = ({
       className={cn(
         "flex h-[64px] w-[72px] shrink-0 flex-col items-center justify-center gap-y-1 rounded-none p-2 transition lg:aspect-video lg:h-auto lg:w-full lg:p-3 lg:py-4 lg:gap-y-2",
         "text-muted-foreground hover:text-foreground hover:bg-muted",
-        isActive && "bg-primary/10 text-primary",
+        isActive && "bg-primary/10 text-marchio-testo",
       )}
     >
       <span

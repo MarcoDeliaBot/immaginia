@@ -35,7 +35,7 @@ export default function ErrorPreviewPage() {
         type="button"
         data-testid="trigger-app-error"
         onClick={() => setCrash(true)}
-        className="rounded-xl bg-primary px-5 py-3 font-semibold text-white"
+        className="rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground"
       >
         Trigger controlled error
       </button>

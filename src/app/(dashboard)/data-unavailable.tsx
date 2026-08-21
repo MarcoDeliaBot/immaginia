@@ -42,14 +42,14 @@ export const DataUnavailable = ({ error, onRetry }: Props) => {
       className="flex flex-col items-center justify-center gap-y-3 py-8 text-center"
     >
       {giu ? (
-        <CloudOff className="size-7 text-slate-400" aria-hidden="true" />
+        <CloudOff className="size-7 text-muted-foreground" aria-hidden="true" />
       ) : (
-        <TriangleAlert className="size-7 text-slate-400" aria-hidden="true" />
+        <TriangleAlert className="size-7 text-muted-foreground" aria-hidden="true" />
       )}
-      <p className="max-w-md text-[14.5px] leading-6 text-slate-700">
+      <p className="max-w-md text-nota leading-6 text-foreground">
         {giu ? t("data.down.title") : t("data.failed.title")}
       </p>
-      <p className="max-w-md text-[13.5px] leading-6 text-slate-500">
+      <p className="max-w-md text-min leading-6 text-muted-foreground">
         {giu ? t("data.down.body") : t("data.failed.body")}
       </p>
       {!giu && onRetry && (
@@ -57,7 +57,7 @@ export const DataUnavailable = ({ error, onRetry }: Props) => {
           type="button"
           data-testid="data-retry"
           onClick={onRetry}
-          className="mt-1 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3.5 py-2 text-[14px] font-medium transition hover:bg-slate-50"
+          className="mt-1 inline-flex items-center gap-2 rounded-xl border border-border px-3.5 py-2 text-[14px] font-medium transition hover:bg-muted"
         >
           <RefreshCw className="size-4" aria-hidden="true" /> {t("data.retry")}
         </button>

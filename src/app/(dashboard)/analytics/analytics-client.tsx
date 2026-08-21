@@ -75,15 +75,15 @@ export const AnalyticsClient = () => {
     <div data-testid="analytics" className="mx-auto max-w-[1100px] space-y-6 pb-10">
       <header className="space-y-1.5">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-sky-100 text-sky-600">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-600">
             <BarChart3 className="size-5" />
           </span>
-          <h1 className="text-[26px] font-bold leading-tight text-slate-900">
+          <h1 className="text-[26px] font-bold leading-tight text-foreground">
             {t("an.title")}
           </h1>
           <div
             data-testid="analytics-periodo"
-            className="ml-auto flex rounded-full border bg-slate-50 p-0.5"
+            className="ml-auto flex rounded-full border bg-muted p-0.5"
           >
             {PERIODI.map((p) => (
               <button
@@ -91,10 +91,10 @@ export const AnalyticsClient = () => {
                 type="button"
                 data-testid={`analytics-periodo-${p}`}
                 onClick={() => setPeriodo(p)}
-                className={`rounded-full px-3.5 py-1.5 text-[13.5px] font-semibold transition ${
+                className={`rounded-full px-3.5 py-1.5 text-min font-semibold transition ${
                   periodo === p
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-500 hover:text-slate-800"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {t(p === 7 ? "an.period7" : "an.period30")}
@@ -102,26 +102,26 @@ export const AnalyticsClient = () => {
             ))}
           </div>
         </div>
-        <p className="max-w-2xl text-[15px] leading-7 text-slate-600">
+        <p className="max-w-2xl text-[15px] leading-7 text-muted-foreground">
           {t("an.subtitle")}
         </p>
       </header>
 
       {isLoading ? (
         <div data-testid="analytics-skeleton" className="animate-pulse space-y-4">
-          <div className="h-28 rounded-2xl bg-slate-100" />
-          <div className="h-64 rounded-2xl bg-slate-100" />
+          <div className="h-28 rounded-2xl bg-muted" />
+          <div className="h-64 rounded-2xl bg-muted" />
         </div>
       ) : !analisi.disponibile ? (
         /* NON una pagina di zeri: si dichiara che i numeri non ci sono. */
         <div
           data-testid="analytics-unavailable"
-          className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5"
+          className="rounded-2xl border border-amber-200 bg-amber-500/10/70 p-5"
         >
-          <h2 className="text-[17px] font-bold text-slate-900">
+          <h2 className="text-[17px] font-bold text-foreground">
             {t("an.unavailableTitle")}
           </h2>
-          <p className="mt-1 max-w-2xl text-[14px] leading-6 text-slate-700">
+          <p className="mt-1 max-w-2xl text-[14px] leading-6 text-foreground">
             {t("an.unavailableBody")}
           </p>
         </div>
@@ -130,44 +130,44 @@ export const AnalyticsClient = () => {
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
-                ["an.impressions", analisi.totali.impressioni, Eye, "text-sky-600 bg-sky-50"],
-                ["an.opens", analisi.totali.aperture, Sparkles, "text-violet-600 bg-violet-50"],
-                ["an.remixes", analisi.totali.riusi, Repeat2, "text-emerald-600 bg-emerald-50"],
-                ["an.hearts", analisi.totali.cuori, Heart, "text-rose-600 bg-rose-50"],
+                ["an.impressions", analisi.totali.impressioni, Eye, "text-sky-600 bg-sky-500/10"],
+                ["an.opens", analisi.totali.aperture, Sparkles, "text-marchio-testo bg-primary/10"],
+                ["an.remixes", analisi.totali.riusi, Repeat2, "text-emerald-600 bg-emerald-500/10"],
+                ["an.hearts", analisi.totali.cuori, Heart, "text-rose-600 bg-rose-500/10"],
               ] as const
             ).map(([chiave, valore, Icona, tono]) => (
               <div
                 key={chiave}
                 data-testid={`analytics-${chiave.replace("an.", "")}`}
-                className="rounded-2xl border border-slate-200 bg-white p-4"
+                className="rounded-2xl border border-border bg-card p-4"
               >
                 <span
                   className={`flex size-9 items-center justify-center rounded-xl ${tono}`}
                 >
                   <Icona className="size-[18px]" />
                 </span>
-                <p className="mt-3 text-[28px] font-bold leading-none tabular-nums text-slate-900">
+                <p className="mt-3 text-[28px] font-bold leading-none tabular-nums text-foreground">
                   {valore}
                 </p>
-                <p className="mt-1.5 text-[13.5px] text-slate-600">{t(chiave)}</p>
+                <p className="mt-1.5 text-min text-muted-foreground">{t(chiave)}</p>
               </div>
             ))}
           </section>
 
           <section className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-[13.5px] font-semibold text-slate-600">
+            <div className="rounded-2xl border border-border bg-card p-5">
+              <p className="text-min font-semibold text-muted-foreground">
                 {t("an.openRate")}
               </p>
               <p
                 data-testid="analytics-tasso"
-                className="mt-1 text-[28px] font-bold leading-none tabular-nums text-slate-900"
+                className="mt-1 text-[28px] font-bold leading-none tabular-nums text-foreground"
               >
                 {/* `null` non è zero: senza impressioni la frase dice che
                     nessuno l'ha visto passare, che è un problema diverso da
                     «lo vedono e non lo aprono». */}
                 {tasso === null ? (
-                  <span className="text-[15px] font-medium text-slate-500">
+                  <span className="text-[15px] font-medium text-muted-foreground">
                     {t("an.openRateNone")}
                   </span>
                 ) : (
@@ -175,18 +175,18 @@ export const AnalyticsClient = () => {
                 )}
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+            <div className="rounded-2xl border border-border bg-card p-5">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-muted text-muted-foreground">
                 <Download className="size-[18px]" />
               </span>
               <p
                 data-testid="analytics-esportazioni"
-                className="mt-3 text-[28px] font-bold leading-none tabular-nums text-slate-900"
+                className="mt-3 text-[28px] font-bold leading-none tabular-nums text-foreground"
               >
                 {analisi.totali.esportazioni}
               </p>
-              <p className="mt-1.5 text-[13.5px] text-slate-600">{t("an.exports")}</p>
-              <p className="mt-1 text-[13px] text-slate-500">{t("an.exportsHint")}</p>
+              <p className="mt-1.5 text-min text-muted-foreground">{t("an.exports")}</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">{t("an.exportsHint")}</p>
             </div>
           </section>
 
@@ -195,12 +195,12 @@ export const AnalyticsClient = () => {
           {senzaAperture.length > 0 && (
             <section
               data-testid="analytics-mai-aperti"
-              className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5"
+              className="rounded-2xl border border-amber-200 bg-amber-500/10/60 p-5"
             >
-              <h2 className="text-[16px] font-bold text-slate-900">
+              <h2 className="text-[16px] font-bold text-foreground">
                 {t("an.neverOpened", { n: String(senzaAperture.length) })}
               </h2>
-              <p className="mt-1 text-[13.5px] leading-6 text-slate-700">
+              <p className="mt-1 text-min leading-6 text-foreground">
                 {t("an.neverOpenedWhy")}
               </p>
             </section>
@@ -209,23 +209,23 @@ export const AnalyticsClient = () => {
           {analisi.perDesign.length === 0 ? (
             <section
               data-testid="analytics-empty"
-              className="rounded-2xl border border-slate-200 bg-white p-6"
+              className="rounded-2xl border border-border bg-card p-6"
             >
-              <h2 className="text-[17px] font-bold text-slate-900">
+              <h2 className="text-[17px] font-bold text-foreground">
                 {t("an.emptyTitle")}
               </h2>
-              <p className="mt-1.5 max-w-2xl text-[14px] leading-6 text-slate-600">
+              <p className="mt-1.5 max-w-2xl text-[14px] leading-6 text-muted-foreground">
                 {t("an.emptyBody")}
               </p>
             </section>
           ) : (
-            <section className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-[18px] font-bold text-slate-900">{t("an.table")}</h2>
-              <p className="mt-1 text-[13px] text-slate-500">{t("an.privateNote")}</p>
+            <section className="rounded-2xl border border-border bg-card p-5">
+              <h2 className="text-[18px] font-bold text-foreground">{t("an.table")}</h2>
+              <p className="mt-1 text-[13px] text-muted-foreground">{t("an.privateNote")}</p>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[620px] border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 text-left text-[13px] font-semibold text-slate-500">
+                    <tr className="border-b border-border text-left text-[13px] font-semibold text-muted-foreground">
                       <th className="pb-2 pr-3">{t("an.table")}</th>
                       <th className="pb-2 px-3 text-right">{t("an.impressions")}</th>
                       <th className="pb-2 px-3 text-right">{t("an.opens")}</th>
@@ -239,11 +239,11 @@ export const AnalyticsClient = () => {
                         key={riga.id}
                         data-testid="analytics-riga"
                         data-design={riga.id}
-                        className="border-b border-slate-100 last:border-0"
+                        className="border-b border-border last:border-0"
                       >
                         <td className="py-2.5 pr-3">
                           <div className="flex items-center gap-3">
-                            <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-[#f5f6fa]">
+                            <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-[#f5f6fa]">
                               {riga.thumbnailUrl ? (
                                 <ThumbImg
                                   src={riga.thumbnailUrl}
@@ -251,31 +251,31 @@ export const AnalyticsClient = () => {
                                   className="max-h-full max-w-full object-contain"
                                 />
                               ) : (
-                                <Sparkles className="size-4 text-slate-300" />
+                                <Sparkles className="size-4 text-muted-foreground" />
                               )}
                             </span>
                             <span className="min-w-0">
-                              <span className="block truncate text-[14.5px] font-semibold text-slate-900">
+                              <span className="block truncate text-nota font-semibold text-foreground">
                                 {riga.titolo}
                               </span>
                               {riga.pubblicatoIl && (
-                                <span className="block text-[12.5px] text-slate-500">
+                                <span className="block text-min text-muted-foreground">
                                   {t("an.published")} · {riga.pubblicatoIl}
                                 </span>
                               )}
                             </span>
                           </div>
                         </td>
-                        <td className="px-3 text-right text-[14px] tabular-nums text-slate-700">
+                        <td className="px-3 text-right text-[14px] tabular-nums text-foreground">
                           {riga.impressioni}
                         </td>
-                        <td className="px-3 text-right text-[14px] font-semibold tabular-nums text-slate-900">
+                        <td className="px-3 text-right text-[14px] font-semibold tabular-nums text-foreground">
                           {riga.aperture}
                         </td>
-                        <td className="px-3 text-right text-[14px] tabular-nums text-slate-700">
+                        <td className="px-3 text-right text-[14px] tabular-nums text-foreground">
                           {riga.riusi}
                         </td>
-                        <td className="pl-3 text-right text-[14px] tabular-nums text-slate-700">
+                        <td className="pl-3 text-right text-[14px] tabular-nums text-foreground">
                           {riga.cuori}
                         </td>
                       </tr>
