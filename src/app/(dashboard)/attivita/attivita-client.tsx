@@ -96,7 +96,7 @@ export const AttivitaClient = () => {
     <div className="flex flex-col gap-6" data-testid="attivita-page">
       <header className="flex flex-col gap-1">
         <h1 className="flex items-center gap-2 text-2xl font-semibold text-foreground">
-          <History className="size-6 text-primary" aria-hidden />
+          <History className="size-6 text-marchio-testo" aria-hidden />
           {t("attivita.title")}
         </h1>
         <p className="max-w-3xl text-[15px] leading-6 text-muted-foreground">

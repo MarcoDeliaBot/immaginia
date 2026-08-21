@@ -199,7 +199,7 @@ export const ReviewClient = () => {
 
         <aside className="min-w-0 border-l bg-card">
           <div className="space-y-4 border-b p-4 sm:p-5">
-            <div className="flex items-center gap-2"><ShieldCheck className="size-5 text-primary" /><h2 className="font-semibold">{t("review.title")}</h2></div>
+            <div className="flex items-center gap-2"><ShieldCheck className="size-5 text-marchio-testo" /><h2 className="font-semibold">{t("review.title")}</h2></div>
             <label className="block text-xs font-medium text-muted-foreground">{t("review.yourName")}<input data-testid="review-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className="mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-foreground" /></label>
             {data.role === "approver" && (
               <div className="grid grid-cols-2 gap-2">
@@ -213,7 +213,7 @@ export const ReviewClient = () => {
             <h3 className="flex items-center gap-2 text-sm font-semibold"><MessageSquarePlus className="size-4" />{t("review.comments")} ({openComments.length})</h3>
             {openComments.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">{t("review.noComments")}</p> : openComments.map((comment, index) => (
               <article key={comment.id} data-testid="review-comment-item" className="rounded-xl border p-3 text-sm">
-                <div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-primary/15 text-xs font-bold text-primary">{comment.x !== null ? index + 1 : "·"}</span><strong className="flex-1">{comment.guestName || t("review.guest")}</strong><time className="text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div>
+                <div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-primary/15 text-xs font-bold text-marchio-testo">{comment.x !== null ? index + 1 : "·"}</span><strong className="flex-1">{comment.guestName || t("review.guest")}</strong><time className="text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div>
                 <p className="mt-2 whitespace-pre-wrap text-foreground">{comment.text}</p>
               </article>
             ))}
@@ -221,7 +221,7 @@ export const ReviewClient = () => {
 
           {data.role !== "viewer" && (
             <form onSubmit={sendComment} className="sticky bottom-0 space-y-2 border-t bg-card p-4 sm:p-5">
-              {pin ? <p className="flex items-center gap-1.5 text-xs font-medium text-primary"><MousePointerClick className="size-3.5" />{t("review.pinPlaced")}</p> : <p className="text-xs text-muted-foreground">{t("review.clickHint")}</p>}
+              {pin ? <p className="flex items-center gap-1.5 text-xs font-medium text-marchio-testo"><MousePointerClick className="size-3.5" />{t("review.pinPlaced")}</p> : <p className="text-xs text-muted-foreground">{t("review.clickHint")}</p>}
               <textarea data-testid="review-comment-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} rows={3} placeholder={t("review.commentPlaceholder")} className="w-full resize-none rounded-xl border p-3 text-sm" />
               <button data-testid="review-comment-send" disabled={sending || !name.trim() || !text.trim()} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-primary-foreground disabled:opacity-40">{sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}{t("review.send")}</button>
             </form>

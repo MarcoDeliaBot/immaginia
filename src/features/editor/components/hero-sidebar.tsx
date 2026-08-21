@@ -321,7 +321,7 @@ export const HeroSidebar = ({
           {/* ── Zona sicura e punto focale (voce 13) ── */}
           <section className="rounded-xl border p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Crop className="size-4 text-primary" aria-hidden />
+              <Crop className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.zoneTitle")}
             </h3>
             <p className="mt-1 text-min leading-6 text-slate-700" data-testid="hero-zona-misura">
@@ -411,7 +411,7 @@ export const HeroSidebar = ({
               scorrimento orizzontale incontrollato (era scritto nel confine). */}
           <section className="rounded-xl border p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Eye className="size-4 text-primary" aria-hidden />
+              <Eye className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.anteprimaTitle")}
             </h3>
             <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.anteprimaHint")}</p>
@@ -470,7 +470,7 @@ export const HeroSidebar = ({
           {/* ── Esportazione coi campi SEO (voce 16) ── */}
           <section className="rounded-xl border p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Download className="size-4 text-primary" aria-hidden />
+              <Download className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.exportTitle")}
             </h3>
             <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.exportHint")}</p>

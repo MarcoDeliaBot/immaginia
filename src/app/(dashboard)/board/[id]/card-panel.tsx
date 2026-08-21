@@ -548,7 +548,7 @@ export const CardPanel = ({
                         aria-label="Correggi"
                         data-testid={`scheda-voce-correggi-${v.id}`}
                         onClick={() => setInModifica(v.id)}
-                        className="rounded p-1 text-muted-foreground opacity-100 transition hover:bg-primary/10 hover:text-primary group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
+                        className="rounded p-1 text-muted-foreground opacity-100 transition hover:bg-primary/10 hover:text-marchio-testo group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
                       >
                         <Pencil className="size-3.5" />
                       </button>
@@ -623,7 +623,7 @@ export const CardPanel = ({
                         onClick={() => void scegliCopertina(a.url)}
                         className={`rounded-lg p-1.5 transition ${
                           copertina === a.url
-                            ? "bg-primary/15 text-primary"
+                            ? "bg-primary/15 text-marchio-testo"
                             : "text-muted-foreground hover:bg-muted"
                         }`}
                       >
@@ -937,7 +937,7 @@ export const CardPanel = ({
               <a
                 href={`/editor/${carta.projectId}`}
                 data-testid="scheda-apri-progetto"
-                className="block rounded-lg border px-3 py-2 text-center text-[14px] font-semibold text-primary hover:bg-primary/5"
+                className="block rounded-lg border px-3 py-2 text-center text-[14px] font-semibold text-marchio-testo hover:bg-primary/5"
               >
                 Apri il progetto
               </a>

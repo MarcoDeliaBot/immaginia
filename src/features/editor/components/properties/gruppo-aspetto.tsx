@@ -287,7 +287,7 @@ export const GruppoAspetto = ({
           <AdjSlider label={t("filters.blur")} value={adj.bl} min={0} onChange={(v) => changeAdj("bl", v)} onCommit={commit} />
           <button
             type="button"
-            className="text-[13px] text-primary hover:underline"
+            className="text-[13px] text-marchio-testo hover:underline"
             onClick={() => onChangeActiveTool("filter")}
           >
             {t("props.presetFilters")}

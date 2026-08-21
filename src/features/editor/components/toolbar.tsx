@@ -223,7 +223,7 @@ export const Toolbar = ({
             onClick={() => editor?.toggleLock()}
             size="icon"
             variant="ghost"
-            className="bg-primary/10 text-primary"
+            className="bg-primary/10 text-marchio-testo"
           >
             <Lock className="size-4" />
           </Button>

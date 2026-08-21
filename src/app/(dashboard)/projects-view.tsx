@@ -488,7 +488,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 onClick={() => props.onPublish!(p.id)}
                 data-testid="publish-design"
               >
-                <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
+                <Globe className="size-4 mr-2 text-marchio-testo" /> {t("social.publish")}
               </DropdownMenuItem>
             )}
             {p.isPublic && props.onUnpublish && (
@@ -508,7 +508,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               data-testid={p.isTemplate ? "remove-template" : "make-template"}
               onClick={() => props.onTemplateChange!(p.id, !p.isTemplate)}
             >
-              <LayoutTemplate className="size-4 mr-2 text-primary" />
+              <LayoutTemplate className="size-4 mr-2 text-marchio-testo" />
               {p.isTemplate
                 ? t("dash.action.removeTemplate")
                 : t("dash.action.makeTemplate")}
@@ -600,7 +600,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 className={cn(
                   "h-9 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition",
                   attiva
-                    ? "bg-primary/15 text-primary shadow-sm"
+                    ? "bg-primary/15 text-marchio-testo shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -645,7 +645,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           className={cn(
             "h-11 rounded-md border px-2.5 text-[13px] font-medium inline-flex items-center gap-1.5 transition sm:h-8 sm:text-xs",
             selecting
-              ? "bg-primary/10 border-primary/40 text-primary"
+              ? "bg-primary/10 border-primary/40 text-marchio-testo"
               : "bg-card text-muted-foreground hover:text-foreground",
           )}
         >
@@ -669,7 +669,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               className={cn(
                 "flex size-11 items-center justify-center transition sm:size-8",
                 props.view === mode
-                  ? "bg-primary/10 text-primary"
+                  ? "bg-primary/10 text-marchio-testo"
                   : "bg-card text-muted-foreground hover:text-foreground",
               )}
             >
@@ -695,7 +695,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           className={cn(
             "h-10 shrink-0 rounded-full border px-3 text-[13px] font-medium transition sm:h-7 sm:text-xs",
             props.activeFolder === null
-              ? "bg-primary/10 border-primary/30 text-primary"
+              ? "bg-primary/10 border-primary/30 text-marchio-testo"
               : "bg-card text-muted-foreground hover:text-foreground",
           )}
         >
@@ -713,7 +713,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               className={cn(
                 "h-10 shrink-0 rounded-full border pl-2.5 text-[13px] font-medium transition inline-flex items-center gap-1.5 sm:h-7 sm:text-xs",
                 props.activeFolder === f.id
-                  ? "bg-primary/10 border-primary/30 text-primary pr-1.5"
+                  ? "bg-primary/10 border-primary/30 text-marchio-testo pr-1.5"
                   : "bg-card text-muted-foreground hover:text-foreground pr-2.5",
               )}
             >
@@ -753,7 +753,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           type="button"
           data-testid="folder-new"
           onClick={() => setNewFolderOpen(true)}
-          className="h-10 shrink-0 rounded-full border border-dashed px-2.5 text-[13px] font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition inline-flex items-center gap-1 sm:h-7 sm:text-xs"
+          className="h-10 shrink-0 rounded-full border border-dashed px-2.5 text-[13px] font-medium text-muted-foreground hover:text-marchio-testo hover:border-primary/40 transition inline-flex items-center gap-1 sm:h-7 sm:text-xs"
         >
           <FolderPlus className="size-3.5" /> {t("dash.folder.new")}
         </button>
@@ -1122,7 +1122,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                     </span>
                   )}
                   {projectKind(p.width, p.height) && (
-                    <span className="rounded-full bg-primary/10 px-[7px] py-[3px] text-[11.5px] font-semibold text-primary">
+                    <span className="rounded-full bg-primary/10 px-[7px] py-[3px] text-[11.5px] font-semibold text-marchio-testo">
                       {t(projectKind(p.width, p.height)!)}
                     </span>
                   )}

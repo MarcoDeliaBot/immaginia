@@ -50,7 +50,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
     <div data-testid="video-text-panel" className="space-y-4 rounded-2xl border bg-white p-4">
       <div className="flex items-center justify-between">
         <h3 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
-          <Type className="size-4 text-primary" />
+          <Type className="size-4 text-marchio-testo" />
           {t("video.textPanelTitle")}
         </h3>
         <Button
@@ -166,7 +166,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
               className={cn(
                 "h-10 flex-1 rounded-lg border text-[13px] font-medium transition",
                 overlay.align === a.id
-                  ? "border-primary bg-primary/5 text-primary"
+                  ? "border-primary bg-primary/5 text-marchio-testo"
                   : "border-slate-200 text-slate-600 hover:bg-slate-50",
               )}
             >
@@ -188,7 +188,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
               className={cn(
                 "h-10 rounded-lg border text-[13px] font-medium transition",
                 overlay.animation === a.id
-                  ? "border-primary bg-primary/5 text-primary"
+                  ? "border-primary bg-primary/5 text-marchio-testo"
                   : "border-slate-200 text-slate-600 hover:bg-slate-50",
               )}
             >

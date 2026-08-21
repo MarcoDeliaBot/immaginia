@@ -205,7 +205,7 @@ export const HelpAssistant = () => {
                       onClick={() => setTopicId(x.id)}
                       className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-slate-50 transition"
                     >
-                      <span className="size-9 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                      <span className="size-9 shrink-0 rounded-lg bg-primary/10 text-marchio-testo flex items-center justify-center">
                         <x.icon className="size-[18px]" />
                       </span>
                       <span className="text-[14px] font-medium text-slate-700">
@@ -222,7 +222,7 @@ export const HelpAssistant = () => {
               <ol className="space-y-2.5">
                 {topic.steps.map((s, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="size-6 shrink-0 rounded-full bg-primary/10 text-primary text-min font-semibold flex items-center justify-center">
+                    <span className="size-6 shrink-0 rounded-full bg-primary/10 text-marchio-testo text-min font-semibold flex items-center justify-center">
                       {i + 1}
                     </span>
                     <span className="text-[14px] text-slate-700 leading-relaxed">
@@ -239,7 +239,7 @@ export const HelpAssistant = () => {
                   className={cn(
                     "w-full h-11 rounded-xl text-[14px] font-medium inline-flex items-center justify-center gap-2 transition",
                     speakingId === topic.id
-                      ? "bg-primary/10 text-primary"
+                      ? "bg-primary/10 text-marchio-testo"
                       : "grad-magia text-white hover:brightness-105",
                   )}
                 >

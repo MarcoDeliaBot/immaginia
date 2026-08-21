@@ -167,7 +167,7 @@ export const PremiClient = () => {
       {/* ── PORTA UN AMICO ── */}
       <section className="rounded-2xl border bg-card p-5">
         <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
-          <Gift className="size-5 text-primary" /> Porta un amico
+          <Gift className="size-5 text-marchio-testo" /> Porta un amico
         </h2>
         <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
           {/* ⚠️ DUE PROMESSE MORTE STAVANO QUI, sulla stessa riga (corrette il 9/8).
@@ -258,7 +258,7 @@ export const PremiClient = () => {
       {/* ── BETA TESTER ── */}
       <section className="rounded-2xl border bg-card p-5">
         <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
-          <MessageSquareHeart className="size-5 text-primary" /> Segnalazioni
+          <MessageSquareHeart className="size-5 text-marchio-testo" /> Segnalazioni
         </h2>
         {/* ⚠️ QUI C'ERA UN CRITERIO DIVERSO DA QUELLO DEL CONTRATTO (corretto il
             9/8). Diceva «quando ha prodotto una correzione o è entrata nella

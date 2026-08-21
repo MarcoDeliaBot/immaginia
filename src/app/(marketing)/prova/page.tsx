@@ -55,7 +55,7 @@ export default async function ProvaPage() {
       data-testid="pagina-prova"
     >
       <EventoPagina evento={EVENTI.prezzi} />
-      <p className="text-[15px] font-semibold uppercase tracking-wide text-primary">
+      <p className="text-[15px] font-semibold uppercase tracking-wide text-marchio-testo">
         Gratis, senza carta di credito
       </p>
 

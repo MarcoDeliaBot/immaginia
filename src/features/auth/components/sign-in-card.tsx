@@ -101,7 +101,7 @@ export const SignInCard = () => {
           />
           <div className="flex justify-end -mt-0.5">
             <Link href="/forgot-password">
-              <span className="text-min text-primary hover:underline">
+              <span className="text-min text-marchio-testo hover:underline">
                 {t("auth.forgot")}
               </span>
             </Link>
@@ -158,7 +158,7 @@ export const SignInCard = () => {
         <p className="text-min text-muted-foreground">
           {t("auth.noAccount")}{" "}
           <Link href="/sign-up" onClick={() => setLoading(true)}>
-            <span className="text-primary hover:underline">{t("auth.signup")}</span>
+            <span className="text-marchio-testo hover:underline">{t("auth.signup")}</span>
           </Link>
         </p>
         {/* Trasparenza anche sulla pagina di ACCESSO (non solo registrazione):

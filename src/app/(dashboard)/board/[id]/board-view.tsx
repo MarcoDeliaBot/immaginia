@@ -585,7 +585,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
         <p className="mt-1 text-[15px] text-muted-foreground">
           Potrebbe essere stata eliminata, oppure l&apos;indirizzo è incompleto.
         </p>
-        <Link href="/board" className="mt-4 inline-block text-[15px] font-semibold text-primary">
+        <Link href="/board" className="mt-4 inline-block text-[15px] font-semibold text-marchio-testo">
           Torna alle bacheche
         </Link>
       </div>
@@ -679,14 +679,14 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             sonoProprietario={dati.ruolo === "proprietario"}
             onCambiato={() => void ricarica()}
           />
-          {/* Su uno sfondo scuro `text-primary` e' invisibile: il colore del
+          {/* Su uno sfondo scuro `text-marchio-testo` e' invisibile: il colore del
               testo segue il fondo, come il titolo. Segnalato da Marco il 31/7
               con lo screenshot — si vedeva il vuoto dove c'erano due comandi. */}
           <Link
             href="/board"
             data-testid="board-tutte"
             className={`text-nota font-semibold underline-offset-2 hover:underline ${
-              sfondo.scuro ? "text-primary-foreground" : "text-primary"
+              sfondo.scuro ? "text-primary-foreground" : "text-marchio-testo"
             }`}
           >
             Tutte le bacheche
@@ -794,7 +794,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
               type="button"
               data-testid="filtro-azzera"
               onClick={() => setFiltro(FILTRO_VUOTO)}
-              className="rounded-lg px-2.5 py-1.5 text-min font-semibold text-primary"
+              className="rounded-lg px-2.5 py-1.5 text-min font-semibold text-marchio-testo"
             >
               Togli i filtri
             </button>

@@ -79,7 +79,7 @@ export const GruppoAiutoAi = ({
             disabled={rewritePending}
             onClick={onRewrite}
           >
-            <Sparkles className="size-4 text-primary" />
+            <Sparkles className="size-4 text-marchio-testo" />
             {rewritePending ? t("props.ai.rewriting") : t("props.ai.rewrite")}
           </Button>
           <div className="flex gap-1.5">
@@ -117,7 +117,7 @@ export const GruppoAiutoAi = ({
             className="w-full justify-start gap-2"
             onClick={() => onChangeActiveTool("remove-bg")}
           >
-            <SquareSplitHorizontal className="size-4 text-primary" />
+            <SquareSplitHorizontal className="size-4 text-marchio-testo" />
             {t("removeBg.action")}
           </Button>
           <Button
@@ -126,7 +126,7 @@ export const GruppoAiutoAi = ({
             disabled={upscaling}
             onClick={onUpscale}
           >
-            <Sparkles className="size-4 text-primary" />
+            <Sparkles className="size-4 text-marchio-testo" />
             {upscaling ? t("props.upscale.enhancing") : t("props.upscale.action")}
           </Button>
           {upMsg && (
@@ -139,7 +139,7 @@ export const GruppoAiutoAi = ({
             onClick={onOcr}
             data-testid="ocr-action"
           >
-            <SquareSplitHorizontal className="size-4 text-primary rotate-90" />
+            <SquareSplitHorizontal className="size-4 text-marchio-testo rotate-90" />
             {ocrBusy ? t("props.ocr.busy") : t("props.ocr.action")}
           </Button>
           {ocrMsg && (
@@ -152,7 +152,7 @@ export const GruppoAiutoAi = ({
             onClick={onMagicLayers}
             data-testid="magic-layers-action"
           >
-            <Layers className="size-4 text-primary" />
+            <Layers className="size-4 text-marchio-testo" />
             {lmBusy ? t("props.magicLayers.busy") : t("props.magicLayers.action")}
           </Button>
           {lmMsg && (

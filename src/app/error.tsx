@@ -126,7 +126,7 @@ export default function AppError({
               variant="ghost"
               disabled={reporting || reported}
               onClick={() => void report()}
-              className="gap-2 text-primary hover:bg-primary/10 hover:text-primary"
+              className="gap-2 text-marchio-testo hover:bg-primary/10 hover:text-marchio-testo"
             >
               {reporting ? (
                 <Loader2 className="size-4 animate-spin" />

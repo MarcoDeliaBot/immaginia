@@ -135,7 +135,7 @@ export const SubtitlesPanel = ({
           )}
         </p>
         <label
-          className="cursor-pointer rounded-lg border px-2 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/60 hover:text-primary"
+          className="cursor-pointer rounded-lg border px-2 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/60 hover:text-marchio-testo"
           data-testid="subs-import"
         >
           <Upload className="mr-1 inline size-3.5" aria-hidden />
@@ -157,7 +157,7 @@ export const SubtitlesPanel = ({
         type="button"
         data-testid="subs-add"
         onClick={addAtPlayhead}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-primary"
+        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo"
       >
         <Plus className="size-4" aria-hidden />
         {t("video.subsAdd")}
@@ -295,7 +295,7 @@ export const SubtitlesPanel = ({
         data-testid="subs-distribute"
         disabled={!script.trim() || totalDur <= 0}
         onClick={distribute}
-        className="mt-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-primary disabled:opacity-50"
+        className="mt-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
       >
         {t("video.subsDistribute")}
       </button>
@@ -332,7 +332,7 @@ export const SubtitlesPanel = ({
           data-testid="subs-export-srt"
           disabled={ordered.length === 0}
           onClick={() => download("sottotitoli.srt", toSrt(cues))}
-          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-primary disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
         >
           <Download className="size-4" aria-hidden />
           {t("video.subsExport")} .srt
@@ -342,7 +342,7 @@ export const SubtitlesPanel = ({
           data-testid="subs-export-vtt"
           disabled={ordered.length === 0}
           onClick={() => download("sottotitoli.vtt", toVtt(cues))}
-          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-primary disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
         >
           <Download className="size-4" aria-hidden />
           {t("video.subsExport")} .vtt

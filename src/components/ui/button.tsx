@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils"
 // decisione dice "fondo trasparente, bordo sottile neutro, testo del marchio"
 // per tutte e due. Restano due nomi perche' sono due nomi nel contratto.
 const QUIETO =
-  "border-[1.5px] border-border bg-transparent text-primary hover:border-primary hover:bg-primary/5 active:translate-y-px"
+  "border-[1.5px] border-border bg-transparent text-marchio-testo hover:border-primary hover:bg-primary/5 active:translate-y-px"
 
 const buttonVariants = cva(
   [
@@ -96,7 +96,7 @@ const buttonVariants = cva(
         // Il colore del testo NON e' dichiarato apposta, cosi' resta quello
         // del contenitore: e' l'uso che se ne fa nelle barre e nei menu.
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-marchio-testo underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2 text-nota",

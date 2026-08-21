@@ -122,7 +122,7 @@ export default function ContattiPage() {
       <header className="sticky top-0 z-10 border-b bg-card/90 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between px-3 sm:px-4">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
-            <Sparkles className="size-5 text-primary" />
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
@@ -147,7 +147,7 @@ export default function ContattiPage() {
         className="mx-auto w-full max-w-4xl flex-1 px-3 py-4 sm:px-4 sm:py-6"
       >
         <h1 className="mb-1 flex items-center gap-2 text-[22px] font-bold text-foreground">
-          <Inbox className="size-5 text-primary" />
+          <Inbox className="size-5 text-marchio-testo" />
           {t("contatti.pagina.titolo")}
         </h1>
         <p className="mb-5 text-[14px] text-muted-foreground">
@@ -233,7 +233,7 @@ export default function ContattiPage() {
                           className="size-11 shrink-0 rounded-full object-cover"
                         />
                       ) : (
-                        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-[16px] font-semibold text-primary">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-[16px] font-semibold text-marchio-testo">
                           {(richiesta.persona.name ?? richiesta.persona.handle ?? "?")
                             .slice(0, 1)
                             .toUpperCase()}
@@ -248,7 +248,7 @@ export default function ContattiPage() {
                           {richiesta.persona.handle && (
                             <Link
                               href={`/u/${richiesta.persona.handle}`}
-                              className="transition hover:text-primary"
+                              className="transition hover:text-marchio-testo"
                             >
                               @{richiesta.persona.handle}
                             </Link>
@@ -333,7 +333,7 @@ export default function ContattiPage() {
                         <Link
                           href={`/messages?to=${richiesta.persona.handle}`}
                           data-testid="contatto-chat"
-                          className="inline-flex h-10 items-center gap-2 rounded-full border bg-card px-4 text-[14px] font-medium text-foreground transition hover:border-primary/50 hover:text-primary"
+                          className="inline-flex h-10 items-center gap-2 rounded-full border bg-card px-4 text-[14px] font-medium text-foreground transition hover:border-primary/50 hover:text-marchio-testo"
                         >
                           <MessageSquare className="size-4" /> {t("contatti.apriChat")}
                         </Link>
@@ -353,7 +353,7 @@ export default function ContattiPage() {
             </div>
 
             <p className="mt-6 flex items-start gap-2 rounded-2xl border bg-card p-4 text-min leading-snug text-muted-foreground">
-              <Send className="mt-0.5 size-4 shrink-0 text-primary" />
+              <Send className="mt-0.5 size-4 shrink-0 text-marchio-testo" />
               {t("contatti.pagina.nota")}
             </p>
           </>

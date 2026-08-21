@@ -44,7 +44,7 @@ export const Logo = ({ onNavigate }: LogoProps) => {
         aria-label="Immaginia"
         data-testid="editor-back-dashboard"
         onClick={intercetta}
-        className="grid size-11 shrink-0 place-items-center rounded-xl text-primary hover:bg-primary/10 sm:hidden [@media(max-height:500px)]:grid"
+        className="grid size-11 shrink-0 place-items-center rounded-xl text-marchio-testo hover:bg-primary/10 sm:hidden [@media(max-height:500px)]:grid"
       >
         <Spark className="size-6" />
       </Link>

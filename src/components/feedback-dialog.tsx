@@ -69,7 +69,7 @@ export const FeedbackDialog = ({
       >
         <div className="flex items-start justify-between gap-3">
           <h3 className="flex items-center gap-2 text-[18px] font-semibold text-foreground">
-            <MessageSquareHeart className="size-5 text-primary" />
+            <MessageSquareHeart className="size-5 text-marchio-testo" />
             {t("feedback.title")}
           </h3>
           <button

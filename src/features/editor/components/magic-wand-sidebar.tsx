@@ -123,7 +123,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
                   : "border-slate-200 hover:bg-slate-50",
               )}
             >
-              <Eraser className="size-5 text-primary" aria-hidden="true" />
+              <Eraser className="size-5 text-marchio-testo" aria-hidden="true" />
               <span className="text-nota font-medium">{t("wand.remove")}</span>
               <span className="text-[13px] leading-5 text-slate-500">
                 {t("wand.remove.hint")}
@@ -141,7 +141,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
                   : "border-slate-200 hover:bg-slate-50",
               )}
             >
-              <Scissors className="size-5 text-primary" aria-hidden="true" />
+              <Scissors className="size-5 text-marchio-testo" aria-hidden="true" />
               <span className="text-nota font-medium">{t("wand.keep")}</span>
               <span className="text-[13px] leading-5 text-slate-500">
                 {t("wand.keep.hint")}
@@ -182,7 +182,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
         </label>
 
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
-          <Wand2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Wand2 className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("wand.howto")}
         </p>
 

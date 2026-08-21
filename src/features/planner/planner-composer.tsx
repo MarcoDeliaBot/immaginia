@@ -111,7 +111,7 @@ export function PlannerComposer({ value, pages, pageCount, locale, onChange, onO
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-base font-black tracking-tight">{copy.title}</h3>
-            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-black text-primary">{pageCount} {copy.pages}</span>
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-black text-marchio-testo">{pageCount} {copy.pages}</span>
           </div>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
         </div>
@@ -170,7 +170,7 @@ export function PlannerComposer({ value, pages, pageCount, locale, onChange, onO
             <ol className="mt-3 space-y-2">
               {group.items.map((recipe, recipeIndex) => (
                 <li key={recipe.id} data-testid="planner-composer-recipe" data-recipe-id={recipe.id} className={cn("flex flex-wrap items-center gap-2 rounded-xl border border-border/70 bg-muted/20 p-2", !recipe.enabled && "opacity-50")}>
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background text-xs font-black text-primary shadow-sm">{recipeIndex + 1}</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background text-xs font-black text-marchio-testo shadow-sm">{recipeIndex + 1}</span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold capitalize">{recipe.title || recipe.module || recipe.paper || recipe.kind}</p>
                     <p className="truncate text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{recipe.kind} · {recipe.id}</p>
@@ -240,7 +240,7 @@ function ExpandedPageOrder({ value, pages, locale, onChange }: {
   return (
     <section data-testid="planner-expanded-page-order" className="rounded-2xl border border-primary/20 bg-background p-3 shadow-sm">
       <div className="flex flex-wrap items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-marchio-testo">
           <ListOrdered aria-hidden="true" className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -288,7 +288,7 @@ function ExpandedPageOrder({ value, pages, locale, onChange }: {
         </Button>
       </div>
 
-      <p data-testid="planner-expanded-page-position" aria-live="polite" className="mt-3 text-center text-xs font-black text-primary">
+      <p data-testid="planner-expanded-page-position" aria-live="polite" className="mt-3 text-center text-xs font-black text-marchio-testo">
         {selectedIndex >= 0 ? `${selectedIndex + 1} / ${pages.length}` : `0 / ${pages.length}`}
       </p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">

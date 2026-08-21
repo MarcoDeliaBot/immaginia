@@ -63,6 +63,15 @@ const config = {
         // scrive `var(--sovrapposizione)` dove serve.
         superficie: "hsl(var(--superficie))",
         "superficie-2": "hsl(var(--superficie-2))",
+        // X14. Il viola quando fa da TESTO o da ICONA: di notte `--primary`
+        // non arriva al 4,5 (3,85 sul fondo). I FONDI restano `primary`, che
+        // col bianco sopra passa gia'. Non e' un doppione: sono due mestieri.
+        "marchio-testo": "hsl(var(--marchio-testo))",
+        // Lo Studio Video. Valore `var(...)` e non `hsl(var(...))`: e' un
+        // colore intero, come il velo delle finestre. Fisso nei due temi
+        // apposta - il colore attorno tinge quello che gli sta dentro.
+        palcoscenico: "var(--palcoscenico)",
+        "su-palcoscenico": "var(--su-palcoscenico)",
         // ── I RUOLI DI /roadmap (voce 132) ──
         // Stesso mestiere degli `adm-` qui sopra, e stesso costo: ZERO per le
         // altre pagine, perche' Tailwind emette una classe solo se la trova

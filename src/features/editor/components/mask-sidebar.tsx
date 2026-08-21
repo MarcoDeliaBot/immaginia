@@ -62,7 +62,7 @@ const Riga = ({
       tono === "toglie" && "border-slate-200 text-slate-600 hover:border-destructive/40 hover:text-destructive",
     )}
   >
-    <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+    <Icon className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
     <span>
       <span className="block text-[15px] font-medium">{label}</span>
       {hint && <span className="text-[13px] leading-5 text-slate-500">{hint}</span>}

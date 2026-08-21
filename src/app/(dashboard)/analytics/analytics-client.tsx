@@ -131,7 +131,7 @@ export const AnalyticsClient = () => {
             {(
               [
                 ["an.impressions", analisi.totali.impressioni, Eye, "text-sky-600 bg-sky-500/10"],
-                ["an.opens", analisi.totali.aperture, Sparkles, "text-primary bg-primary/10"],
+                ["an.opens", analisi.totali.aperture, Sparkles, "text-marchio-testo bg-primary/10"],
                 ["an.remixes", analisi.totali.riusi, Repeat2, "text-emerald-600 bg-emerald-500/10"],
                 ["an.hearts", analisi.totali.cuori, Heart, "text-rose-600 bg-rose-500/10"],
               ] as const

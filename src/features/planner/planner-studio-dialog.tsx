@@ -161,7 +161,7 @@ const OptionCard = ({
         {description && <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{description}</span>}
       </span>
     </div>
-    {selected && <Check className="absolute right-3 top-3 size-4 text-primary" />}
+    {selected && <Check className="absolute right-3 top-3 size-4 text-marchio-testo" />}
   </button>
 );
 
@@ -1055,7 +1055,7 @@ export function PlannerStudioDialog({
           <div className="grid min-h-0 min-w-0 flex-1 overflow-hidden lg:grid-cols-[1.08fr_0.92fr]">
           <div className={cn("min-h-0 min-w-0 flex-col bg-background lg:flex lg:border-r", mobileView === "settings" ? "flex" : "hidden")}>
             <DialogHeader className="border-b px-6 py-5 pr-14">
-              <div className="mb-1 flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-primary">
+              <div className="mb-1 flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-marchio-testo">
                 <Sparkles className="size-3.5" /> {copy.eyebrow}
                 <span
                   data-testid="planner-plan-badge"
@@ -1171,7 +1171,7 @@ export function PlannerStudioDialog({
                             onClick={() => update("orientation", orientation)}
                             className={cn(
                               "h-10 rounded-md border text-[13px] font-medium",
-                              normalized.orientation === orientation ? "border-primary bg-primary/5 text-primary" : "border-input",
+                              normalized.orientation === orientation ? "border-primary bg-primary/5 text-marchio-testo" : "border-input",
                             )}
                           >
                             {copy[orientation]}
@@ -1204,7 +1204,7 @@ export function PlannerStudioDialog({
                         <div className="relative flex items-center gap-3">
                           <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm"><Sparkles className="size-5" /></span>
                           <div className="min-w-0 flex-1">
-                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-primary">{lang === "it" ? "Tema in uso" : "Theme in use"}</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-marchio-testo">{lang === "it" ? "Tema in uso" : "Theme in use"}</p>
                             <p className="truncate text-base font-black text-foreground">{currentThemeName}</p>
                             <p className="text-[11px] font-semibold text-muted-foreground">
                               {themeOriginLabel} · {lang === "it" ? "snapshot completo nel planner" : "complete snapshot in the planner"}
@@ -1242,7 +1242,7 @@ export function PlannerStudioDialog({
                       <section className="rounded-[24px] border border-border/70 bg-background p-4 shadow-sm">
                         <div className="mb-3 flex items-center justify-between gap-3">
                           <div>
-                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-primary">{lang === "it" ? "Libreria personale" : "Personal library"}</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-marchio-testo">{lang === "it" ? "Libreria personale" : "Personal library"}</p>
                             <h3 className="text-base font-black">{lang === "it" ? "I miei temi" : "My themes"}</h3>
                           </div>
                           <div className="flex flex-wrap justify-end gap-1.5">
@@ -1343,7 +1343,7 @@ export function PlannerStudioDialog({
                         <div className="mb-3 flex items-center gap-3">
                           <span className="flex size-10 items-center justify-center rounded-2xl bg-foreground text-background"><Users className="size-4.5" /></span>
                           <div>
-                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-primary">{lang === "it" ? "Dalla community" : "From the community"}</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.17em] text-marchio-testo">{lang === "it" ? "Dalla community" : "From the community"}</p>
                             <h3 className="text-base font-black">{lang === "it" ? "Temi di altri creator" : "Themes by other creators"}</h3>
                           </div>
                         </div>

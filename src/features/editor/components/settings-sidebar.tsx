@@ -66,7 +66,7 @@ const Toggle = ({
       // di default del Button gonfiava il contenuto della sidebar oltre i
       // 360px — bug "box fuori misura" segnalato da Marco, 17/7)
       "w-full justify-start gap-2 font-normal whitespace-normal h-auto min-h-10 py-2 text-left",
-      on && "border-primary/60 bg-primary/5 text-primary",
+      on && "border-primary/60 bg-primary/5 text-marchio-testo",
     )}
   >
     <Icon className="size-4 shrink-0" />
@@ -463,13 +463,13 @@ const LanguageDropdown = ({
               className={cn(
                 "w-full flex items-center gap-2.5 rounded-lg px-2.5 h-10 text-[14px] text-left transition",
                 lang === code
-                  ? "bg-primary/5 text-primary font-medium"
+                  ? "bg-primary/5 text-marchio-testo font-medium"
                   : "hover:bg-slate-100",
               )}
             >
               <FlagImg src={flagSrc} emoji={flag} />
               <span className="flex-1">{label}</span>
-              {lang === code && <Check className="size-4 text-primary" />}
+              {lang === code && <Check className="size-4 text-marchio-testo" />}
             </button>
           ))}
         </div>

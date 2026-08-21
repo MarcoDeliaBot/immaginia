@@ -125,7 +125,7 @@ export const RecessoClient = () => {
       <div className="mx-auto max-w-2xl px-6 py-10 md:py-16">
         <Link
           href="/account"
-          className="inline-flex items-center gap-2 text-[15px] font-medium text-primary hover:underline"
+          className="inline-flex items-center gap-2 text-[15px] font-medium text-marchio-testo hover:underline"
         >
           <ArrowLeft className="size-4" />
           {t.indietro}
@@ -216,11 +216,11 @@ export const RecessoClient = () => {
         )}
 
         <p className="mt-8 text-[15px] text-muted-foreground">
-          <a className="text-primary hover:underline" href="mailto:info@immaginia.com">
+          <a className="text-marchio-testo hover:underline" href="mailto:info@immaginia.com">
             {t.email}
           </a>
           {" · "}
-          <Link className="text-primary hover:underline" href="/termini">
+          <Link className="text-marchio-testo hover:underline" href="/termini">
             {t.termini}
           </Link>
         </p>

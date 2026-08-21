@@ -101,7 +101,7 @@ const FriendButton = ({
       ? { Icon: Clock, label: t("social.friend.pending"), cls: "border bg-muted text-muted-foreground hover:text-red-600 hover:border-red-300" }
       : status === "pending_in"
       ? { Icon: Check, label: t("social.friend.accept"), cls: "grad-magia text-white hover:brightness-105 shadow-sm" }
-      : { Icon: Users, label: t("social.friend.add"), cls: "border bg-card text-foreground hover:border-primary/40 hover:text-primary" };
+      : { Icon: Users, label: t("social.friend.add"), cls: "border bg-card text-foreground hover:border-primary/40 hover:text-marchio-testo" };
   const { Icon } = conf;
   return (
     <button
@@ -294,7 +294,7 @@ export function ProfileClient({
       <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
-            <Sparkles className="size-5 text-primary" />
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
@@ -356,7 +356,7 @@ export function ProfileClient({
                   className="size-24 rounded-full object-cover ring-4 ring-white shadow-md shrink-0"
                 />
               ) : (
-                <span className="size-24 rounded-full bg-primary/15 text-primary text-3xl font-bold grid place-items-center ring-4 ring-white shadow-md shrink-0">
+                <span className="size-24 rounded-full bg-primary/15 text-marchio-testo text-3xl font-bold grid place-items-center ring-4 ring-white shadow-md shrink-0">
                   {(profile.name ?? profile.handle).slice(0, 1).toUpperCase()}
                 </span>
               )}
@@ -366,7 +366,7 @@ export function ProfileClient({
                     {profile.name}
                   </h1>
                 )}
-                <p className="text-[15px] text-primary font-medium" data-testid="profile-handle">
+                <p className="text-[15px] text-marchio-testo font-medium" data-testid="profile-handle">
                   @{profile.handle}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-min text-muted-foreground">
@@ -399,7 +399,7 @@ export function ProfileClient({
                       href={profile.website}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="inline-flex items-center gap-1 hover:text-primary transition"
+                      className="inline-flex items-center gap-1 hover:text-marchio-testo transition"
                     >
                       <Globe className="size-3.5" /> {hostOf(profile.website)}
                     </a>
@@ -407,7 +407,7 @@ export function ProfileClient({
                   {profile.publicEmail && (
                     <a
                       href={`mailto:${profile.publicEmail}`}
-                      className="inline-flex items-center gap-1 hover:text-primary transition"
+                      className="inline-flex items-center gap-1 hover:text-marchio-testo transition"
                     >
                       <Mail className="size-3.5" /> {profile.publicEmail}
                     </a>
@@ -418,7 +418,7 @@ export function ProfileClient({
                       href={l}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="inline-flex items-center gap-1 hover:text-primary transition"
+                      className="inline-flex items-center gap-1 hover:text-marchio-testo transition"
                     >
                       <Link2 className="size-3.5" /> {hostOf(l)}
                     </a>
@@ -461,7 +461,7 @@ export function ProfileClient({
                       type="button"
                       data-testid="contact-btn"
                       onClick={() => setContactOpen(true)}
-                      className="h-10 px-4 rounded-full border bg-card text-[14px] font-medium text-foreground inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
+                      className="h-10 px-4 rounded-full border bg-card text-[14px] font-medium text-foreground inline-flex items-center gap-2 hover:border-primary/50 hover:text-marchio-testo transition"
                     >
                       <Send className="size-4" /> {t("contatti.bottone")}
                     </button>
@@ -480,7 +480,7 @@ export function ProfileClient({
                     <Link
                       href={`/messages?to=${profile.handle}`}
                       data-testid="msg-btn"
-                      className="h-10 px-4 rounded-full border bg-card text-[14px] font-medium text-foreground inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
+                      className="h-10 px-4 rounded-full border bg-card text-[14px] font-medium text-foreground inline-flex items-center gap-2 hover:border-primary/50 hover:text-marchio-testo transition"
                     >
                       <Mail className="size-4" /> {t("social.message")}
                     </Link>
@@ -523,14 +523,14 @@ export function ProfileClient({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={r.image} alt="" className="size-9 rounded-full object-cover shrink-0" />
                       ) : (
-                        <span className="size-9 rounded-full bg-primary/15 text-primary text-[13px] font-semibold grid place-items-center shrink-0">
+                        <span className="size-9 rounded-full bg-primary/15 text-marchio-testo text-[13px] font-semibold grid place-items-center shrink-0">
                           {(r.name ?? r.handle ?? "?").slice(0, 1).toUpperCase()}
                         </span>
                       )}
                       <div className="min-w-[130px] flex-1">
                         {r.name && <p className="text-[14px] font-medium text-foreground truncate">{r.name}</p>}
                         {r.handle && (
-                          <Link href={`/u/${r.handle}`} className="text-[13px] text-muted-foreground hover:text-primary truncate">
+                          <Link href={`/u/${r.handle}`} className="text-[13px] text-muted-foreground hover:text-marchio-testo truncate">
                             @{r.handle}
                           </Link>
                         )}

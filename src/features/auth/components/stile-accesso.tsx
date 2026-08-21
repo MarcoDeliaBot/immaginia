@@ -99,11 +99,11 @@ export const PiedeLegale = ({ className }: { className?: string }) => {
   const { t } = useI18n();
   return (
     <p className={cn("text-min text-muted-foreground", className)}>
-      <Link href="/privacy" className="text-primary hover:underline">
+      <Link href="/privacy" className="text-marchio-testo hover:underline">
         {t("footer.privacy")}
       </Link>
       {" · "}
-      <Link href="/termini" className="text-primary hover:underline">
+      <Link href="/termini" className="text-marchio-testo hover:underline">
         {t("footer.terms")}
       </Link>
     </p>

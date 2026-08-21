@@ -176,7 +176,7 @@ export const TraguardiClient = () => {
                 Non c&apos;è ancora niente da mostrare. Crea un progetto,
                 pubblicalo, commenta il lavoro di qualcuno: i traguardi arrivano
                 da soli.{" "}
-                <Link href="/" className="font-semibold text-primary hover:underline">
+                <Link href="/" className="font-semibold text-marchio-testo hover:underline">
                   Torna alla Dashboard
                 </Link>
               </p>
@@ -190,7 +190,7 @@ export const TraguardiClient = () => {
                       data-testid={`traguardo-${tr.genere}`}
                       className="flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3"
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-marchio-testo">
                         <Icona className="size-4.5" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">

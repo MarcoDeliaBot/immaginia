@@ -60,7 +60,7 @@ const human = (value: string) => value.replaceAll("-", " ").replace(/\b\w/g, (le
 function Group({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
   return (
     <details open={open} className="group rounded-2xl border border-border/70 bg-background/80">
-      <summary className="cursor-pointer list-none px-4 py-3 text-[13px] font-black text-foreground marker:hidden">{title}<span className="float-right text-primary transition group-open:rotate-45 motion-reduce:transform-none">+</span></summary>
+      <summary className="cursor-pointer list-none px-4 py-3 text-[13px] font-black text-foreground marker:hidden">{title}<span className="float-right text-marchio-testo transition group-open:rotate-45 motion-reduce:transform-none">+</span></summary>
       <div className="grid gap-3 border-t border-border/60 p-4 sm:grid-cols-2">{children}</div>
     </details>
   );
@@ -106,7 +106,7 @@ export function PlannerStyleEditor({
       className="overflow-hidden rounded-[26px] border border-primary/20 bg-[linear-gradient(145deg,hsl(var(--background)),hsl(var(--muted)/.35))] shadow-[0_18px_55px_rgba(44,33,74,.1)]"
     >
       <header className="flex items-start justify-between gap-3 border-b border-border/60 px-4 py-4">
-        <div><p className="text-[11px] font-black uppercase tracking-[.16em] text-primary">ATELIER IMMAGINIA</p><h3 className="mt-1 text-lg font-black">{copy.title}</h3><p className="mt-1 text-[12px] text-muted-foreground">{copy.subtitle}</p><span className={published ? "mt-2 inline-flex rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black text-emerald-800" : "mt-2 inline-flex rounded-full bg-muted px-2 py-1 text-[10px] font-black text-muted-foreground"}>{updateAvailable ? copy.updateReady : published ? copy.published : copy.privateDraft}</span></div>
+        <div><p className="text-[11px] font-black uppercase tracking-[.16em] text-marchio-testo">ATELIER IMMAGINIA</p><h3 className="mt-1 text-lg font-black">{copy.title}</h3><p className="mt-1 text-[12px] text-muted-foreground">{copy.subtitle}</p><span className={published ? "mt-2 inline-flex rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black text-emerald-800" : "mt-2 inline-flex rounded-full bg-muted px-2 py-1 text-[10px] font-black text-muted-foreground"}>{updateAvailable ? copy.updateReady : published ? copy.published : copy.privateDraft}</span></div>
         <button type="button" data-testid="planner-style-close" disabled={actionPending} onClick={onClose} className="min-h-11 rounded-xl border px-3 text-[12px] font-bold disabled:cursor-wait disabled:opacity-50">{copy.close}</button>
       </header>
       <fieldset disabled={actionPending} className="max-h-[58vh] space-y-3 overflow-y-auto p-4 disabled:cursor-wait disabled:opacity-70">
@@ -135,7 +135,7 @@ export function PlannerStyleEditor({
       <footer className="flex flex-wrap items-center gap-2 border-t border-border/60 px-4 py-3">
         <button type="button" data-testid="planner-style-save" disabled={actionPending} onClick={onSave} className="min-h-11 rounded-xl bg-primary px-4 text-[13px] font-black text-primary-foreground disabled:opacity-50">{dirty ? (locale.toLowerCase().startsWith("it") ? "Aggiorna" : "Update") : copy.save}</button>
         <button type="button" data-testid="planner-style-duplicate" disabled={actionPending} onClick={onDuplicate} className="min-h-11 rounded-xl border px-3 text-[12px] font-bold disabled:opacity-50">{copy.duplicate}</button>
-        {!published || updateAvailable ? <button type="button" data-testid="planner-style-publish" disabled={actionPending || !onPublish} onClick={onPublish} className="min-h-11 rounded-xl border border-primary/30 bg-primary/5 px-3 text-[12px] font-bold text-primary disabled:opacity-50">{updateAvailable ? copy.updatePublish : copy.publish}</button> : null}
+        {!published || updateAvailable ? <button type="button" data-testid="planner-style-publish" disabled={actionPending || !onPublish} onClick={onPublish} className="min-h-11 rounded-xl border border-primary/30 bg-primary/5 px-3 text-[12px] font-bold text-marchio-testo disabled:opacity-50">{updateAvailable ? copy.updatePublish : copy.publish}</button> : null}
         {published ? <button type="button" data-testid="planner-style-withdraw" disabled={actionPending || !onWithdraw} onClick={onWithdraw} className="min-h-11 rounded-xl border border-amber-200 bg-amber-50 px-3 text-[12px] font-bold text-amber-900 disabled:opacity-50">{copy.withdraw}</button> : null}
         <button type="button" data-testid="planner-style-delete" disabled={actionPending || published} title={published ? copy.withdraw : undefined} onClick={onDelete} className="min-h-11 rounded-xl border border-red-200 px-3 text-[12px] font-bold text-red-700 disabled:opacity-50">{copy.remove}</button>
         <span data-testid="planner-style-status" role="status" aria-live="polite" className="ml-auto text-[11px] font-bold text-muted-foreground">{saveState === "saved" ? copy.saved : saveState === "error" ? copy.saveError : ""}</span>

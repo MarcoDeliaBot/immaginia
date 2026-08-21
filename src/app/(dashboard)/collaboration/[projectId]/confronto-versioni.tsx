@@ -74,7 +74,7 @@ const PASTIGLIE: Record<EsitoOggetto, string> = {
   aggiunto: "bg-emerald-500/10 text-emerald-800 border-emerald-200",
   rimosso: "bg-red-500/10 text-red-800 border-red-200",
   spostato: "bg-amber-500/10 text-amber-900 border-amber-200",
-  modificato: "bg-primary/10 text-primary border-violet-200",
+  modificato: "bg-primary/10 text-marchio-testo border-violet-200",
   uguale: "bg-muted text-foreground border-border",
 };
 
@@ -640,7 +640,7 @@ export const ConfrontoVersioniDialog = ({
                       onClick={() => setPagina(i)}
                       className={cn(
                         "h-11 shrink-0 rounded-xl border px-3 text-sm font-medium",
-                        i === pagina ? "border-primary bg-primary/10 text-primary" : "bg-card",
+                        i === pagina ? "border-primary bg-primary/10 text-marchio-testo" : "bg-card",
                       )}
                     >
                       {nomePagina(p)}

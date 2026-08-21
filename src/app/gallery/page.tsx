@@ -217,7 +217,7 @@ export default function GalleryPage() {
       <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
-            <Sparkles className="size-5 text-primary" />
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <Link

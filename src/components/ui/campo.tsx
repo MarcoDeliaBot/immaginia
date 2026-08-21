@@ -104,7 +104,7 @@ const Campo = React.forwardRef<HTMLInputElement, CampoProps>(
           {icona ? (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors duration-200 peer-focus:text-primary [&_svg]:size-5"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors duration-200 peer-focus:text-marchio-testo [&_svg]:size-5"
             >
               {icona}
             </span>
@@ -116,7 +116,7 @@ const Campo = React.forwardRef<HTMLInputElement, CampoProps>(
               "pointer-events-none absolute top-6 text-forte text-muted-foreground",
               "transition-all duration-200 ease-out",
               icona ? "left-12" : "left-4",
-              "peer-focus:top-1.5 peer-focus:text-min peer-focus:text-primary",
+              "peer-focus:top-1.5 peer-focus:text-min peer-focus:text-marchio-testo",
               "peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-min",
               errore && "text-destructive peer-focus:text-destructive"
             )}
@@ -134,7 +134,7 @@ const Campo = React.forwardRef<HTMLInputElement, CampoProps>(
                 aria-label={mostra ? etichettaNascondi : etichettaMostra}
                 aria-pressed={mostra}
                 aria-controls={idCampo}
-                className="text-muted-foreground hover:text-primary [&_svg]:size-5"
+                className="text-muted-foreground hover:text-marchio-testo [&_svg]:size-5"
               >
                 {mostra ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
               </Button>

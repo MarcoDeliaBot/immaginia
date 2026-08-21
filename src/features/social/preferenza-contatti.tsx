@@ -89,7 +89,7 @@ export const PreferenzaContatti = () => {
       className="rounded-2xl border bg-white p-4 sm:p-6"
     >
       <h2 className="mb-1 flex items-center gap-2 text-[18px] font-semibold text-slate-800">
-        <MailCheck className="size-5 text-primary" />
+        <MailCheck className="size-5 text-marchio-testo" />
         {t("account.contatti.titolo")}
         {(caricando || salvando) && (
           <Loader2 className="size-4 animate-spin text-muted-foreground" />

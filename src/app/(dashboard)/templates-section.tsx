@@ -208,7 +208,7 @@ export const TemplatesSection = () => {
         <Link
           href="/modelli"
           data-testid="templates-see-all"
-          className="inline-flex items-center gap-1 text-[14px] font-semibold text-primary transition hover:text-primary"
+          className="inline-flex items-center gap-1 text-[14px] font-semibold text-marchio-testo transition hover:text-marchio-testo"
         >
           {t("dash.templates.seeAll")}
           <ArrowRight className="size-4" aria-hidden="true" />

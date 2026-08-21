@@ -22,6 +22,30 @@ body {
     --primary: 262 83% 58%;            /* magia  #7C3AED */
     --primary-foreground: 0 0% 100%;
 
+    /* X14, deciso da Marco il 21/8. Il viola come TESTO e come ICONA non
+       passa il 4,5 di notte: era 3,85 sul fondo, 3,65 sulla scheda, 3,14
+       sopra una velatura al 15%. Percio' il testo esce di casa per conto
+       suo: `--marchio-testo`. I FONDI restano `--primary`, identici, e il
+       bianco sopra i pulsanti non si muove (5,67 di giorno, 4,80 di notte).
+       Di giorno: misurato 56%, non 58%. A 58% la carta faceva 5,34 e la
+       scheda 5,67 - passavano - ma il viola sopra la propria velatura al
+       15% faceva 4,29: sotto il minimo. A 56% i quattro fondi fanno
+       5,77 carta / 6,12 scheda / 4,89 velatura-su-scheda / 4,63
+       velatura-su-carta. Due punti di luminosita', e si legge ovunque. */
+    --marchio-testo: 262 83% 56%;
+
+    /* Lo Studio Video: il palcoscenico attorno al filmato. Non e' una terna
+       HSL e non passa da `hsl(var(...))`: si usa con `var(--palcoscenico)`,
+       come `--sovrapposizione` qui sotto. Sta FUORI dai due temi apposta -
+       lo stesso grigio di giorno e di notte - perche' il colore attorno
+       cambia come si percepiscono i colori del filmato, e un grigio senza
+       tinta non tinge quello che gli sta dentro. Vale SOLO per l'area
+       attorno al filmato: barre, pannelli e linea del tempo seguono il tema.
+       Il testo sopra deve essere fisso anche lui, o di giorno prenderebbe
+       il grigio chiaro del tema e cadrebbe a 3,35. Misurato: 6,70. */
+    --palcoscenico: #1B1B1F;
+    --su-palcoscenico: #94A3B8;
+
     --secondary: 260 53% 97%;          /* surface-2 #F5F2FB */
     --secondary-foreground: 250 42% 14%;
 
@@ -79,6 +103,11 @@ body {
 
     --primary: 262 83% 62%;            /* magia (dark) */
     --primary-foreground: 0 0% 100%;
+
+    /* X14: il viola che si legge di notte. Misurato: 7,21 sul fondo, 6,82
+       sulla scheda, 5,86 sopra la velatura al 15%. Il fondo dei pulsanti
+       resta `--primary`: li' il bianco sopra fa 4,80 e passa gia'. */
+    --marchio-testo: 262 83% 76%;
 
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;

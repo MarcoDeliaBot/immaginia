@@ -330,7 +330,7 @@ export const NewDesignDialog = ({
                 className={cn(
                   "rounded-md border p-2 transition",
                   locked
-                    ? "border-primary/60 bg-primary/5 text-primary"
+                    ? "border-primary/60 bg-primary/5 text-marchio-testo"
                     : "text-muted-foreground hover:border-primary/40",
                 )}
               >

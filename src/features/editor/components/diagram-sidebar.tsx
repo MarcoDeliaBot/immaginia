@@ -253,7 +253,7 @@ export const DiagramSidebar = ({
               costruisce a mano — non sono state tolte. */}
           <section className="rounded-xl border border-primary/25 bg-primary/[0.04] p-3">
             <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-              <Sparkles className="size-4 text-primary" aria-hidden />
+              <Sparkles className="size-4 text-marchio-testo" aria-hidden />
               {t("diagram.aiTitle")}
             </h3>
             <p className="mt-1 text-min leading-6 text-slate-600">
@@ -483,7 +483,7 @@ export const DiagramSidebar = ({
                     : t("diagram.autoLayoutEmpty"),
                 );
               }}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50 hover:text-primary"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50 hover:text-marchio-testo"
             >
               <Waypoints className="size-4" aria-hidden />
               {t("diagram.autoLayout")}

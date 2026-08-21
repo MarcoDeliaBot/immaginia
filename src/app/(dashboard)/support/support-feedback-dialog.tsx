@@ -77,7 +77,7 @@ export const SupportFeedbackDialog = ({
               data-testid={`support-rating-${value}`}
               aria-pressed={voto === value}
               onClick={() => setVoto(value)}
-              className={cn("rounded-xl border p-3 text-center text-sm transition", voto === value && "border-primary bg-primary/5 text-primary")}
+              className={cn("rounded-xl border p-3 text-center text-sm transition", voto === value && "border-primary bg-primary/5 text-marchio-testo")}
             >
               <span className="block text-2xl" aria-hidden>{emoji}</span>{label}
             </button>

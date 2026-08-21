@@ -123,7 +123,7 @@ export const CritiqueSection = ({
   return (
     <section className="mt-10" data-testid="critique-section">
       <h2 className="flex items-center gap-2 text-[19px] font-semibold text-slate-900">
-        <MessageSquareQuote className="size-5 text-primary" aria-hidden />
+        <MessageSquareQuote className="size-5 text-marchio-testo" aria-hidden />
         {t("critique.title")}
       </h2>
 

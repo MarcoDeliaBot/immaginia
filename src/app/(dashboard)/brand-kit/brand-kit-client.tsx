@@ -141,7 +141,7 @@ export const BrandKitClient = () => {
     <div data-testid="brand-kit" className="mx-auto max-w-[1000px] space-y-6 pb-10">
       <header className="space-y-1.5">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/15 text-marchio-testo">
             <Palette className="size-5" />
           </span>
           <h1 className="text-[26px] font-bold leading-tight text-foreground">
@@ -183,7 +183,7 @@ export const BrandKitClient = () => {
               className={cn(
                 "flex items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-medium transition",
                 k.attivo
-                  ? "border-violet-300 bg-primary/10 text-primary"
+                  ? "border-violet-300 bg-primary/10 text-marchio-testo"
                   : "border-border text-muted-foreground hover:bg-muted",
               )}
             >

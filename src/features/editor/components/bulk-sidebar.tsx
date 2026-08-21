@@ -169,7 +169,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
             onClick={() => fileRef.current?.click()}
             className="mt-2 flex w-full items-start gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:bg-slate-50"
           >
-            <FileSpreadsheet className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+            <FileSpreadsheet className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
             <span>
               <span className="block text-[15px] font-medium">{t("bulk.pick")}</span>
               <span className="text-[13px] leading-5 text-slate-500">{t("bulk.pick.hint")}</span>
@@ -212,7 +212,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
               onClick={creaPagine}
               className="mt-2 flex w-full items-start gap-3 rounded-xl border border-primary/50 bg-primary/5 p-3 text-left transition hover:bg-primary/10 disabled:opacity-50"
             >
-              <Copy className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <Copy className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
               <span>
                 <span className="block text-[15px] font-medium">{t("bulk.asPages")}</span>
                 <span className="text-[13px] leading-5 text-slate-500">
@@ -227,7 +227,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
               onClick={scaricaZip}
               className="mt-2 flex w-full items-start gap-3 rounded-xl border border-slate-200 p-3 text-left transition hover:bg-slate-50 disabled:opacity-50"
             >
-              <FileDown className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <FileDown className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
               <span>
                 <span className="block text-[15px] font-medium">{t("bulk.asZip")}</span>
                 <span className="text-[13px] leading-5 text-slate-500">{t("bulk.asZip.hint")}</span>
@@ -241,7 +241,7 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
             data-testid="bulk-progress"
             className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-[14px] text-slate-700"
           >
-            <Loader2 className="size-4 animate-spin text-primary" aria-hidden="true" />
+            <Loader2 className="size-4 animate-spin text-marchio-testo" aria-hidden="true" />
             {t("bulk.working", {
               done: String(avanzamento.fatte),
               total: String(avanzamento.totale),

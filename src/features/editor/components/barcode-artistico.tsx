@@ -345,7 +345,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                     "flex flex-col items-center gap-1 rounded-xl border p-2 transition",
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary",
                     attiva
-                      ? "border-primary bg-primary/10 text-primary"
+                      ? "border-primary bg-primary/10 text-marchio-testo"
                       : "text-slate-700 hover:border-primary/50",
                   )}
                 >

@@ -62,7 +62,7 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
-          <Package className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Package className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("mockup.hint")}
         </p>
 

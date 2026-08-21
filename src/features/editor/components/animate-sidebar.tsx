@@ -195,7 +195,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
             type="button"
             data-testid="animate-play"
             onClick={() => void editor?.animPlay(durata)}
-            className="flex items-center justify-center gap-2 rounded-xl border border-primary/50 bg-primary/5 p-2.5 text-[14px] font-medium text-primary transition hover:bg-primary/10"
+            className="flex items-center justify-center gap-2 rounded-xl border border-primary/50 bg-primary/5 p-2.5 text-[14px] font-medium text-marchio-testo transition hover:bg-primary/10"
           >
             <Play className="size-4" aria-hidden="true" /> {t("animate.play")}
           </button>
@@ -214,7 +214,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
             data-testid="animate-noselection"
             className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600"
           >
-            <Clapperboard className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+            <Clapperboard className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
             {t("animate.select")}
           </p>
         ) : (

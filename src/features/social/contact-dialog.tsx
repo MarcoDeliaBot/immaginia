@@ -163,7 +163,7 @@ export const ContactDialog = ({
         aria-labelledby="contact-title"
       >
         <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-marchio-testo">
             <Send className="size-5" />
           </span>
           <div className="min-w-0 flex-1">

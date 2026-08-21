@@ -312,7 +312,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   <button
                     type="button"
                     aria-label={t("pages.options", { n: i + 1 })}
-                    className="absolute -right-1.5 -top-1.5 grid size-8 place-items-center rounded-full border bg-white text-muted-foreground opacity-100 shadow-sm transition hover:text-primary sm:size-5 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="absolute -right-1.5 -top-1.5 grid size-8 place-items-center rounded-full border bg-white text-muted-foreground opacity-100 shadow-sm transition hover:text-marchio-testo sm:size-5 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <MoreVertical className="size-3" />
                   </button>

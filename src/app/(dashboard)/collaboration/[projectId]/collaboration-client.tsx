@@ -233,7 +233,7 @@ export const CollaborationClient = () => {
     <div data-testid="collaboration-root" className="mx-auto min-w-0 max-w-6xl space-y-5 pb-12 sm:space-y-7">
       <header className="flex flex-wrap items-start gap-4">
         <div className="mr-auto">
-          <h1 className="flex items-center gap-2 text-2xl font-bold sm:gap-3 sm:text-3xl"><Users className="size-7 text-primary sm:size-8" />{t("collab.title")}</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-bold sm:gap-3 sm:text-3xl"><Users className="size-7 text-marchio-testo sm:size-8" />{t("collab.title")}</h1>
           <p className="mt-2 text-muted-foreground">{data.project.name} · {t("collab.subtitle")}</p>
         </div>
         <button onClick={() => void load()} className="grid size-11 place-items-center rounded-xl border bg-card" aria-label={t("review.refresh")}><RefreshCw className="size-4" /></button>
@@ -241,13 +241,13 @@ export const CollaborationClient = () => {
       </header>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border bg-card p-5"><ShieldCheck className="mb-3 size-5 text-primary" /><p className="text-sm text-muted-foreground">{t("collab.reviewState")}</p><p className="mt-1 text-lg font-bold">{data.review.status.replaceAll("_", " ")}</p>{data.review.actorName && <p className="text-xs text-muted-foreground">{data.review.actorName}</p>}</div>
-        <div className="rounded-2xl border bg-card p-5"><Link2 className="mb-3 size-5 text-primary" /><p className="text-sm text-muted-foreground">{t("collab.activeLinks")}</p><p className="mt-1 text-2xl font-bold">{activeLinks.length}</p></div>
-        <div className="rounded-2xl border bg-card p-5"><MessageSquare className="mb-3 size-5 text-primary" /><p className="text-sm text-muted-foreground">{t("collab.openComments")}</p><p className="mt-1 text-2xl font-bold">{openComments}</p></div>
+        <div className="rounded-2xl border bg-card p-5"><ShieldCheck className="mb-3 size-5 text-marchio-testo" /><p className="text-sm text-muted-foreground">{t("collab.reviewState")}</p><p className="mt-1 text-lg font-bold">{data.review.status.replaceAll("_", " ")}</p>{data.review.actorName && <p className="text-xs text-muted-foreground">{data.review.actorName}</p>}</div>
+        <div className="rounded-2xl border bg-card p-5"><Link2 className="mb-3 size-5 text-marchio-testo" /><p className="text-sm text-muted-foreground">{t("collab.activeLinks")}</p><p className="mt-1 text-2xl font-bold">{activeLinks.length}</p></div>
+        <div className="rounded-2xl border bg-card p-5"><MessageSquare className="mb-3 size-5 text-marchio-testo" /><p className="text-sm text-muted-foreground">{t("collab.openComments")}</p><p className="mt-1 text-2xl font-bold">{openComments}</p></div>
       </section>
 
       <section className="space-y-4 rounded-2xl border bg-card p-5 md:p-6">
-        <div><h2 className="flex items-center gap-2 text-xl font-bold"><Link2 className="size-5 text-primary" />{t("collab.privateLinks")}</h2><p className="mt-1 text-sm text-muted-foreground">{t("collab.privateLinksDesc")}</p></div>
+        <div><h2 className="flex items-center gap-2 text-xl font-bold"><Link2 className="size-5 text-marchio-testo" />{t("collab.privateLinks")}</h2><p className="mt-1 text-sm text-muted-foreground">{t("collab.privateLinksDesc")}</p></div>
         <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
           <select value={role} onChange={(e) => setRole(e.target.value)} className="h-11 rounded-xl border bg-card px-3"><option value="viewer">{t("collab.role.viewer")}</option><option value="commenter">{t("collab.role.commenter")}</option><option value="approver">{t("collab.role.approver")}</option></select>
           <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="h-11 rounded-xl border bg-card px-3"><option value={7}>7 {t("collab.days")}</option><option value={14}>14 {t("collab.days")}</option><option value={30}>30 {t("collab.days")}</option><option value={90}>90 {t("collab.days")}</option></select>
@@ -261,14 +261,14 @@ export const CollaborationClient = () => {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-4 rounded-2xl border bg-card p-5 md:p-6">
-          <h2 className="flex items-center gap-2 text-xl font-bold"><MessageSquare className="size-5 text-primary" />{t("collab.comments")}</h2>
-          {data.comments.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">{t("review.noComments")}</p> : <ul className="space-y-2">{data.comments.map((comment) => <li key={comment.id} className={cn("rounded-xl border p-3", comment.status === "resolved" && "opacity-60")}><div className="flex items-center gap-2"><strong className="text-sm">{comment.guestName || t("review.guest")}</strong>{comment.x !== null && <span className="text-xs text-primary">● {t("collab.pinned")}</span>}<time className="ml-auto text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div><p className="mt-2 whitespace-pre-wrap text-sm text-slate-700">{comment.text}</p><button disabled={busy === comment.id} onClick={() => void toggleComment(comment)} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">{comment.status === "open" ? <Check className="size-3.5" /> : <RotateCcw className="size-3.5" />}{t(comment.status === "open" ? "collab.resolve" : "collab.reopen")}</button></li>)}</ul>}
+          <h2 className="flex items-center gap-2 text-xl font-bold"><MessageSquare className="size-5 text-marchio-testo" />{t("collab.comments")}</h2>
+          {data.comments.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">{t("review.noComments")}</p> : <ul className="space-y-2">{data.comments.map((comment) => <li key={comment.id} className={cn("rounded-xl border p-3", comment.status === "resolved" && "opacity-60")}><div className="flex items-center gap-2"><strong className="text-sm">{comment.guestName || t("review.guest")}</strong>{comment.x !== null && <span className="text-xs text-marchio-testo">● {t("collab.pinned")}</span>}<time className="ml-auto text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div><p className="mt-2 whitespace-pre-wrap text-sm text-slate-700">{comment.text}</p><button disabled={busy === comment.id} onClick={() => void toggleComment(comment)} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-marchio-testo">{comment.status === "open" ? <Check className="size-3.5" /> : <RotateCcw className="size-3.5" />}{t(comment.status === "open" ? "collab.resolve" : "collab.reopen")}</button></li>)}</ul>}
         </section>
 
         <section className="space-y-4 rounded-2xl border bg-card p-5 md:p-6">
           <div className="flex flex-wrap items-start gap-3">
             <h2 className="mr-auto flex items-center gap-2 text-xl font-bold">
-              <History className="size-5 text-primary" />
+              <History className="size-5 text-marchio-testo" />
               {t("collab.versions")}
             </h2>
             <button

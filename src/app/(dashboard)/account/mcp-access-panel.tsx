@@ -100,7 +100,7 @@ export const McpAccessPanel = () => {
   return (
     <section data-testid="mcp-access-panel" className="rounded-2xl border bg-card p-4 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
-        <KeyRound className="size-5 text-primary" />
+        <KeyRound className="size-5 text-marchio-testo" />
         <h2 className="text-[18px] font-semibold text-foreground">
           {t("account.mcpTitle")}
         </h2>
@@ -158,7 +158,7 @@ export const McpAccessPanel = () => {
 
       <div className="mt-4 space-y-2">
         {loading ? (
-          <Loader2 className="size-5 animate-spin text-primary" />
+          <Loader2 className="size-5 animate-spin text-marchio-testo" />
         ) : tokens.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("account.mcpEmpty")}</p>
         ) : (

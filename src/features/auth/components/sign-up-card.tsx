@@ -144,14 +144,14 @@ export const SignUpCard = () => {
           {t("auth.consent")}{" "}
           <Link
             href="/termini"
-            className="text-primary underline underline-offset-2"
+            className="text-marchio-testo underline underline-offset-2"
           >
             {t("footer.terms")}
           </Link>
           {" · "}
           <Link
             href="/privacy"
-            className="text-primary underline underline-offset-2"
+            className="text-marchio-testo underline underline-offset-2"
           >
             {t("footer.privacy")}
           </Link>
@@ -199,7 +199,7 @@ export const SignUpCard = () => {
         <p className="text-min text-muted-foreground">
           {t("auth.haveAccount")}{" "}
           <Link href="/sign-in" onClick={() => setLoading(true)}>
-            <span className="text-primary hover:underline">{t("auth.signin")}</span>
+            <span className="text-marchio-testo hover:underline">{t("auth.signin")}</span>
           </Link>
         </p>
       </CardContent>

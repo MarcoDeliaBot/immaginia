@@ -222,7 +222,7 @@ export const FrameSidebar = ({
           </label>
 
           <label
-            className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-min font-medium text-slate-600 transition hover:border-primary/60 hover:text-primary"
+            className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-min font-medium text-slate-600 transition hover:border-primary/60 hover:text-marchio-testo"
             data-testid="collage-fill-all"
           >
             <ImagePlus className="size-4" aria-hidden />
@@ -431,7 +431,7 @@ export const FrameSidebar = ({
             className={cn(
               "w-full flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs transition",
               hasActiveFrame
-                ? "border-primary/50 text-primary hover:bg-primary/5"
+                ? "border-primary/50 text-marchio-testo hover:bg-primary/5"
                 : "border-dashed text-muted-foreground",
             )}
           >

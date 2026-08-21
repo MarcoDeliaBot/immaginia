@@ -283,7 +283,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
         {hasActiveFrame && (
           <p
             data-testid="frame-hint"
-            className="text-[13px] rounded-md border border-primary/40 bg-primary/5 text-primary px-2.5 py-1.5"
+            className="text-[13px] rounded-md border border-primary/40 bg-primary/5 text-marchio-testo px-2.5 py-1.5"
           >
             {t("images.frameHint")}
           </p>

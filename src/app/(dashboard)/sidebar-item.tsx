@@ -69,7 +69,7 @@ export const SidebarItem = ({
           ? { href, onClick }
           : { type: "button", onClick })}
       // ⚠️ LO STATO ATTIVO NON PUÒ ESSERE SOLO COLORE (5/8). Fino a oggi la
-      // voce corrente si riconosceva unicamente da `text-primary` /
+      // voce corrente si riconosceva unicamente da `text-marchio-testo` /
       // `bg-primary/15`: chi usa un lettore di schermo non aveva **nessun**
       // modo di sapere in quale sezione si trovava. E le prove, non avendo
       // altro a cui aggrapparsi, leggevano quelle classi — lo stesso legame
@@ -98,8 +98,8 @@ export const SidebarItem = ({
           !expanded && "lg:size-11 hover:bg-card",
           // Riferimento approvato: la sezione attiva ha sfondo lilla chiaro e
           // icona viola, non un bianco che su sfondo chiaro quasi non si stacca.
-          isActive && !expanded && "bg-primary/15 text-primary shadow-sm",
-          isActive && expanded && "text-primary",
+          isActive && !expanded && "bg-primary/15 text-marchio-testo shadow-sm",
+          isActive && expanded && "text-marchio-testo",
           accent && "text-yellow-500 hover:bg-yellow-500/10",
         )}
       >
@@ -113,14 +113,14 @@ export const SidebarItem = ({
             // viola e' il secondo segnale, e servono entrambi (una sezione
             // attiva riconoscibile solo dal colore sparisce a chi non lo
             // distingue).
-            isActive ? "font-semibold text-primary" : "text-foreground",
+            isActive ? "font-semibold text-marchio-testo" : "text-foreground",
           )}
         >
           {label}
         </span>
       )}
       {expanded && badgeText && (
-        <span className="hidden shrink-0 rounded-full bg-primary/15 px-1 py-px text-[8.5px] font-bold uppercase leading-[13px] tracking-tight text-primary lg:block">
+        <span className="hidden shrink-0 rounded-full bg-primary/15 px-1 py-px text-[8.5px] font-bold uppercase leading-[13px] tracking-tight text-marchio-testo lg:block">
           {badgeText}
         </span>
       )}

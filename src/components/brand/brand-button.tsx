@@ -8,7 +8,7 @@ const brandButton = cva(
       variant: {
         magia: "grad-magia text-primary-foreground shadow-[0_8px_24px_hsl(var(--primary)/0.34)] hover:brightness-105",
         solid: "bg-foreground text-background hover:bg-foreground/90",
-        ghost: "bg-card text-foreground border border-border shadow-sm hover:border-primary hover:text-primary",
+        ghost: "bg-card text-foreground border border-border shadow-sm hover:border-primary hover:text-marchio-testo",
         quiet: "text-muted-foreground hover:text-foreground",
       },
       size: {

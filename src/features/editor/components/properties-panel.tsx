@@ -380,7 +380,7 @@ export const PropertiesPanel = ({
       </div>
       {cropping && (
         <div className="p-4 space-y-4">
-          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-marchio-testo bg-primary/10 px-2.5 py-1 rounded-full">
             <Crop className="size-3.5" /> {t("toolbar.crop")}
           </span>
           <p className="text-xs text-muted-foreground leading-relaxed">
@@ -412,7 +412,7 @@ export const PropertiesPanel = ({
 
       {!cropping && selected && !!(selected as any).locked && (
         <div className="p-4 space-y-4">
-          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-marchio-testo bg-primary/10 px-2.5 py-1 rounded-full">
             🔒 {t("props.locked.badge", { label: displayLabel(selected) })}
           </span>
           <p className="text-xs text-muted-foreground leading-relaxed">
@@ -430,7 +430,7 @@ export const PropertiesPanel = ({
 
       {!cropping && selected && !(selected as any).locked && (
         <div className="p-4 space-y-5">
-          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-marchio-testo bg-primary/10 px-2.5 py-1 rounded-full">
             {displayLabel(selected)}
           </span>
 

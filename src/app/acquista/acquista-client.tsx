@@ -42,7 +42,7 @@ export const AcquistaClient = (props: Props) => {
         </p>
         <Link
           href="/prezzi"
-          className="mt-6 inline-block text-[16px] font-semibold text-primary underline"
+          className="mt-6 inline-block text-[16px] font-semibold text-marchio-testo underline"
         >
           {t("ordine.cambia")}
         </Link>
@@ -142,10 +142,10 @@ export const AcquistaClient = (props: Props) => {
           gentilezza: lo pretende l'art. 13 del decreto sul commercio
           elettronico, e verso un consumatore non si può derogare. */}
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-        <Link href="/prezzi" className="font-semibold text-primary underline" data-testid="acquista-cambia">
+        <Link href="/prezzi" className="font-semibold text-marchio-testo underline" data-testid="acquista-cambia">
           {t("ordine.cambia")}
         </Link>
-        <Link href="/termini" target="_blank" className="font-semibold text-primary underline">
+        <Link href="/termini" target="_blank" className="font-semibold text-marchio-testo underline">
           {t("ordine.termini")}
         </Link>
       </div>

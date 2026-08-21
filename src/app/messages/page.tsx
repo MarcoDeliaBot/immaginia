@@ -150,7 +150,7 @@ function MessagesInner() {
       <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between w-full">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
-            <Sparkles className="size-5 text-primary" />
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
@@ -166,7 +166,7 @@ function MessagesInner() {
 
       <main className="max-w-6xl mx-auto min-w-0 px-3 py-4 sm:px-4 sm:py-6 w-full flex-1 flex flex-col">
         <h1 className="text-[22px] font-bold text-foreground flex items-center gap-2 mb-4">
-          <Mail className="size-5 text-primary" />
+          <Mail className="size-5 text-marchio-testo" />
           {t("messages.title")}
         </h1>
 
@@ -207,7 +207,7 @@ function MessagesInner() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={th.image} alt="" className="size-10 rounded-full object-cover shrink-0" />
                     ) : (
-                      <span className="size-10 rounded-full bg-primary/15 text-primary text-[15px] font-semibold grid place-items-center shrink-0">
+                      <span className="size-10 rounded-full bg-primary/15 text-marchio-testo text-[15px] font-semibold grid place-items-center shrink-0">
                         {(th.name ?? th.handle).slice(0, 1).toUpperCase()}
                       </span>
                     )}
@@ -261,7 +261,7 @@ function MessagesInner() {
                       {view?.other?.name ?? `@${sel}`}
                     </span>
                     {view?.other?.handle && (
-                      <Link href={`/u/${view.other.handle}`} className="text-[13px] text-muted-foreground hover:text-primary transition">
+                      <Link href={`/u/${view.other.handle}`} className="text-[13px] text-muted-foreground hover:text-marchio-testo transition">
                         @{view.other.handle}
                       </Link>
                     )}

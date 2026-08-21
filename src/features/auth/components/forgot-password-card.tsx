@@ -107,7 +107,7 @@ export const ForgotPasswordCard = () => {
         <p className="text-min text-muted-foreground">
           {t("auth.forgot.remembered")}{" "}
           <Link href="/sign-in">
-            <span className="text-primary hover:underline">{t("auth.backToSignin")}</span>
+            <span className="text-marchio-testo hover:underline">{t("auth.backToSignin")}</span>
           </Link>
         </p>
 

@@ -384,7 +384,7 @@ export const MagicEraserSidebar = ({
               onClick={onGrab}
               disabled={!hasMask || working}
               data-testid="eraser-grab"
-              className="w-full justify-center gap-2 border-primary/40 text-primary hover:bg-primary/5 hover:text-primary h-11"
+              className="w-full justify-center gap-2 border-primary/40 text-marchio-testo hover:bg-primary/5 hover:text-marchio-testo h-11"
             >
               <Layers className="size-4" />
               {t("magicEraser.extract")}

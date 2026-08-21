@@ -261,7 +261,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           )}
         >
           <Crosshair
-            className={cn("size-5", hasAnchor ? "text-emerald-600" : "text-primary")}
+            className={cn("size-5", hasAnchor ? "text-emerald-600" : "text-marchio-testo")}
             aria-hidden="true"
           />
           <span>
@@ -291,7 +291,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
               className={cn(
                 "flex items-center gap-2 rounded-xl border p-2.5 text-left text-[14px] transition",
                 modo === valore
-                  ? "border-primary bg-primary/10 text-primary"
+                  ? "border-primary bg-primary/10 text-marchio-testo"
                   : "border-slate-200 hover:bg-slate-50",
               )}
             >
@@ -322,7 +322,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
         </label>
 
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
-          <Link2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Link2 className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("stamp.preview")}
         </p>
 
@@ -361,11 +361,11 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
         </p>
 
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
-          <Stamp className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Stamp className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("stamp.undo")}
         </p>
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
-          <Keyboard className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Keyboard className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           <span>
             {t("stamp.keys")}
             <br />

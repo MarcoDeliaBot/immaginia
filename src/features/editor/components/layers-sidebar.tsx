@@ -496,7 +496,7 @@ export const LayersSidebar = ({
                 </span>
               )}
               {locked && (
-                <span className="absolute right-1 top-1 text-primary">
+                <span className="absolute right-1 top-1 text-marchio-testo">
                   <Lock className="size-3" />
                 </span>
               )}

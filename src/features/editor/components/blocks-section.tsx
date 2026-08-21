@@ -103,7 +103,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
   return (
     <section className="space-y-3 border-t px-4 py-4" data-testid="blocks-section">
       <h3 className="flex items-center gap-2 text-nota font-semibold text-slate-800">
-        <Blocks className="size-4 text-primary" aria-hidden="true" />
+        <Blocks className="size-4 text-marchio-testo" aria-hidden="true" />
         {t("blocks.title")}
       </h3>
       <p className="text-[13px] leading-5 text-slate-500">{t("blocks.hint")}</p>
@@ -144,7 +144,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
             type="button"
             data-testid="block-save"
             onClick={salva}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/50 px-2.5 py-1.5 text-min text-primary transition hover:bg-primary/5"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/50 px-2.5 py-1.5 text-min text-marchio-testo transition hover:bg-primary/5"
           >
             <BookmarkPlus className="size-4" aria-hidden="true" />
             {t("blocks.save")}

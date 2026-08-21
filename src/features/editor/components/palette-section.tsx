@@ -51,7 +51,7 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
   return (
     <section className="space-y-3 border-t px-4 py-4" data-testid="palette-section">
       <h3 className="flex items-center gap-2 text-nota font-semibold text-slate-800">
-        <Palette className="size-4 text-primary" aria-hidden="true" />
+        <Palette className="size-4 text-marchio-testo" aria-hidden="true" />
         {t("palette.title")}
       </h3>
 

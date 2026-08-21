@@ -137,7 +137,7 @@ export default async function ArticoloPage({
               di giorno e di notte, percio' qui il colore fisso e' quello giusto. */}
           <Link
             href="/demo"
-            className="mt-5 inline-block rounded-xl bg-white px-6 py-3 text-[16px] font-bold text-primary transition hover:bg-card/90"
+            className="mt-5 inline-block rounded-xl bg-white px-6 py-3 text-[16px] font-bold text-marchio-testo transition hover:bg-card/90"
           >
             Provalo adesso
           </Link>

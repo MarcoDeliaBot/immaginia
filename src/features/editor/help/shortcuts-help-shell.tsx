@@ -53,7 +53,7 @@ export const ShortcutsHelpShell = ({ onClose }: { onClose: () => void }) => {
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary">
+            <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-marchio-testo">
               <Keyboard className="size-5" />
             </span>
             <div>

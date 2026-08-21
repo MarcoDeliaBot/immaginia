@@ -283,21 +283,21 @@ export function PlannerLivePanel({
         onClick={() => setExpanded((current) => !current)}
         className="flex w-full items-center gap-3 p-3 text-left sm:p-4"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-700 text-white shadow-sm">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-700 text-primary-foreground shadow-sm">
           <RadioTower className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
             <span className="font-black">{italian ? "Pagina viva + QR" : "Live Page + QR"}</span>
-            <span className="rounded-full bg-violet-700 px-2 py-0.5 text-[9px] font-black tracking-[0.12em] text-white">ULTRA</span>
+            <span className="rounded-full bg-violet-700 px-2 py-0.5 text-[9px] font-black tracking-[0.12em] text-primary-foreground">ULTRA</span>
             {reference ? (
               <span className={cn(
                 "rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.1em]",
-                status === "retired" ? "bg-slate-200 text-slate-700" : "bg-emerald-100 text-emerald-800",
+                status === "retired" ? "bg-muted text-muted-foreground" : "bg-emerald-100 text-emerald-800",
               )}>{activeLabel}</span>
             ) : null}
             {reference ? (
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.1em] text-slate-700">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.1em] text-muted-foreground">
                 Rev. {page?.currentRevision ?? reference.revision}
               </span>
             ) : null}

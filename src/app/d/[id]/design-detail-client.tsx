@@ -217,7 +217,7 @@ export function DesignDetailClient({
       <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
-            <Sparkles className="size-5 text-primary" />
+            <Sparkles className="size-5 text-marchio-testo" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
@@ -275,11 +275,11 @@ export function DesignDetailClient({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={design.authorImage} alt="" className="size-8 rounded-full object-cover" />
                   ) : (
-                    <span className="size-8 rounded-full bg-primary/15 text-primary text-[13px] font-semibold grid place-items-center">
+                    <span className="size-8 rounded-full bg-primary/15 text-marchio-testo text-[13px] font-semibold grid place-items-center">
                       {(design.authorName ?? design.authorHandle).slice(0, 1).toUpperCase()}
                     </span>
                   )}
-                  <span className="text-[14px] text-muted-foreground group-hover:text-primary transition">
+                  <span className="text-[14px] text-muted-foreground group-hover:text-marchio-testo transition">
                     {design.authorName ?? `@${design.authorHandle}`}
                   </span>
                 </Link>
@@ -290,7 +290,7 @@ export function DesignDetailClient({
                 <div className="space-y-2" data-testid="tags-section">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {tags.map((tg) => (
-                      <span key={tg} data-testid="tag-chip" className="inline-flex items-center rounded-full bg-primary/10 text-primary text-min font-medium h-7 pl-2.5 pr-1 gap-0.5">
+                      <span key={tg} data-testid="tag-chip" className="inline-flex items-center rounded-full bg-primary/10 text-marchio-testo text-min font-medium h-7 pl-2.5 pr-1 gap-0.5">
                         <Link href={`/gallery?tag=${encodeURIComponent(tg)}`} className="hover:underline">
                           #{tg}
                         </Link>
@@ -381,7 +381,7 @@ export function DesignDetailClient({
                 onClick={() => setSaveOpen((v) => !v)}
                 className="w-full h-11 rounded-xl border bg-card text-nota font-medium inline-flex items-center justify-center gap-2 text-foreground hover:border-primary/50 hover:bg-muted transition"
               >
-                <Bookmark className={cn("size-4", saved && "fill-primary text-primary")} />
+                <Bookmark className={cn("size-4", saved && "fill-primary text-marchio-testo")} />
                 {t("social.save")}
               </button>
               {saveOpen && (
@@ -397,7 +397,7 @@ export function DesignDetailClient({
                       onClick={() => onToggleSave(col)}
                       className="w-full h-10 px-3 rounded-lg text-left text-[14px] inline-flex items-center gap-2 hover:bg-muted transition"
                     >
-                      <Bookmark className={cn("size-4 shrink-0", col.has ? "fill-primary text-primary" : "text-muted-foreground")} />
+                      <Bookmark className={cn("size-4 shrink-0", col.has ? "fill-primary text-marchio-testo" : "text-muted-foreground")} />
                       <span className="flex-1 truncate">{col.name}</span>
                       <span className="text-[12px] text-muted-foreground tabular-nums">{col.itemCount}</span>
                     </button>

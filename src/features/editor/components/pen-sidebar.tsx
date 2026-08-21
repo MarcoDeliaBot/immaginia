@@ -122,7 +122,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
-          <PenTool className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <PenTool className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           <span>
             {t("pen.how.click")}
             <br />
@@ -224,13 +224,13 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
           data-testid="pen-commit"
           disabled={!stato.confermabile}
           onClick={crea}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-primary/50 bg-primary/5 p-3 text-nota font-medium text-primary transition enabled:hover:bg-primary/10 disabled:opacity-40"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-primary/50 bg-primary/5 p-3 text-nota font-medium text-marchio-testo transition enabled:hover:bg-primary/10 disabled:opacity-40"
         >
           <Check className="size-4" aria-hidden="true" /> {t("pen.commit")}
         </button>
 
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
-          <Spline className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Spline className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           <span>
             {t("pen.tip.toggle")}
             <br />

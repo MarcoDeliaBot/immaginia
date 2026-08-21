@@ -98,7 +98,7 @@ export const GruppoDisposizione = ({
             className="w-full justify-center gap-2"
             onClick={() => editor?.makeCollage()}
           >
-            <SquareSplitHorizontal className="size-4 text-primary" />
+            <SquareSplitHorizontal className="size-4 text-marchio-testo" />
             {t("props.collage", { count: Math.min(editor.selectedObjects.length, 4) })}
           </Button>
         )}

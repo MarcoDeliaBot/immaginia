@@ -216,7 +216,7 @@ export const StylesSidebar = ({
                 </span>
                 {appliedPal === pal.id && (
                   <span className="absolute right-1 top-1 rounded-full bg-white/90 p-0.5">
-                    <Check className="size-3.5 text-primary" />
+                    <Check className="size-3.5 text-marchio-testo" />
                   </span>
                 )}
               </button>

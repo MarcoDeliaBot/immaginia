@@ -149,7 +149,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
       <Link
         href="/attivita"
         data-testid="quality-open"
-        className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-primary transition hover:text-primary"
+        className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-marchio-testo transition hover:text-marchio-testo"
       >
         {t("quality.open")}
         <ArrowRight className="size-4" aria-hidden="true" />

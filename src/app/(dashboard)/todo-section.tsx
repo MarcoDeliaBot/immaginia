@@ -106,7 +106,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
           una sezione che cresce da sola torna a essere una lista di lamentele. */}
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
-          <ListChecks className="size-5 text-primary" aria-hidden="true" />
+          <ListChecks className="size-5 text-marchio-testo" aria-hidden="true" />
           {t("todo.title")}
         </h2>
         {todos.length > 3 && (
@@ -114,7 +114,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
             type="button"
             data-testid="todo-see-all"
             onClick={() => onShow(todos.flatMap((todo) => todo.ids))}
-            className="inline-flex items-center gap-1 text-[14px] font-semibold text-primary transition hover:text-primary"
+            className="inline-flex items-center gap-1 text-[14px] font-semibold text-marchio-testo transition hover:text-marchio-testo"
           >
             {t("todo.seeAll")}
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -150,7 +150,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
                   type="button"
                   data-testid={`todo-show-${todo.kind}`}
                   onClick={() => onShow(todo.ids)}
-                  className="mt-2.5 inline-flex items-center gap-1 text-min font-semibold text-primary transition hover:text-primary"
+                  className="mt-2.5 inline-flex items-center gap-1 text-min font-semibold text-marchio-testo transition hover:text-marchio-testo"
                 >
                   {t(TODO_CTA_KEY[todo.kind] as TranslationKey)}
                   <ArrowRight className="size-4" aria-hidden="true" />

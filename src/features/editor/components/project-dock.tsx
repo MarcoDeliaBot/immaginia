@@ -179,7 +179,7 @@ export const ProjectDock = ({
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
-              <NotebookPen className="size-4 text-primary" />
+              <NotebookPen className="size-4 text-marchio-testo" />
               {t("dock.notesTitle")}
             </h4>
             <div className="flex items-center gap-1">
@@ -280,7 +280,7 @@ export const ProjectDock = ({
                               onClick={() =>
                                 updateNote.mutate({ id: n.id, text: editingText.trim() })
                               }
-                              className="rounded-md p-1.5 text-primary hover:bg-primary/10 disabled:opacity-50"
+                              className="rounded-md p-1.5 text-marchio-testo hover:bg-primary/10 disabled:opacity-50"
                             >
                               <Check className="size-4" />
                             </button>
@@ -336,7 +336,7 @@ export const ProjectDock = ({
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
-              <History className="size-4 text-primary" />
+              <History className="size-4 text-marchio-testo" />
               {t("dock.historyTitle")}
             </h4>
             <button
@@ -414,7 +414,7 @@ export const ProjectDock = ({
           className={cn(
             "flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
             panel === "log"
-              ? "bg-primary/10 text-primary"
+              ? "bg-primary/10 text-marchio-testo"
               : "text-slate-700 hover:bg-slate-100",
           )}
         >

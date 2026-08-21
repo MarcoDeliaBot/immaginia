@@ -2392,13 +2392,13 @@ export default function VideoStudioPage() {
         <div className="mx-auto flex h-16 max-w-6xl min-w-0 items-center justify-between gap-2 px-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <span className="hidden sm:inline-flex"><Wordmark beta /></span>
-            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[13px] font-semibold text-primary">
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[13px] font-semibold text-marchio-testo">
               {t("video.title")}
             </span>
           </div>
           <Link
             href="/dashboard"
-            className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-2 text-[13px] text-slate-600 hover:bg-white hover:text-primary sm:px-0 sm:text-[14px]"
+            className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-2 text-[13px] text-slate-600 hover:bg-white hover:text-marchio-testo sm:px-0 sm:text-[14px]"
           >
             <ArrowLeft className="size-4" />
             <span className="hidden min-[380px]:inline">{t("video.backToDashboard")}</span>
@@ -2415,7 +2415,7 @@ export default function VideoStudioPage() {
         <div className="mt-5 grid min-w-0 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
             <div
-              className="relative w-full overflow-hidden rounded-2xl bg-black shadow-lg"
+              className="relative w-full overflow-hidden rounded-2xl bg-palcoscenico shadow-lg"
               style={{ aspectRatio: canvasAspect, maxHeight: 480 }}
               ref={contenitoreRef}
             >
@@ -2519,7 +2519,7 @@ export default function VideoStudioPage() {
                 // aggiunto prima di importare un filmato non si poteva
                 // afferrare — il difetto sembrava del trascinamento, era di un
                 // <div> invisibile davanti.
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400">
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-su-palcoscenico">
                   <Clapperboard className="size-10" />
                   <p className="text-[14px]">{t("video.empty")}</p>
                 </div>
@@ -2927,7 +2927,7 @@ export default function VideoStudioPage() {
                     </button>
                   </div>
                   <label
-                    className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-min text-slate-500 transition hover:border-primary/60 hover:text-primary"
+                    className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-min text-slate-500 transition hover:border-primary/60 hover:text-marchio-testo"
                     data-testid="music-add"
                     title={t("video.musicAdd")}
                   >
@@ -2985,7 +2985,7 @@ export default function VideoStudioPage() {
                 </div>
               ) : (
                 <label
-                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2 text-min text-slate-500 transition hover:border-primary/60 hover:text-primary"
+                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2 text-min text-slate-500 transition hover:border-primary/60 hover:text-marchio-testo"
                   data-testid="music-add"
                 >
                   <FileAudio className="size-4" />
@@ -3071,7 +3071,7 @@ export default function VideoStudioPage() {
                       type="button"
                       data-testid="fx-apply-all"
                       onClick={() => applyFilterToAll(sel.filter)}
-                      className="mt-1.5 text-[12px] font-medium text-primary hover:underline"
+                      className="mt-1.5 text-[12px] font-medium text-marchio-testo hover:underline"
                     >
                       {t("video.applyAll")}
                     </button>
@@ -3158,7 +3158,7 @@ export default function VideoStudioPage() {
                               className={cn(
                                 "rounded-lg border px-2 py-1.5 text-[13px] transition",
                                 sel.transition?.tipo === tipo
-                                  ? "border-primary bg-primary/10 font-bold text-primary"
+                                  ? "border-primary bg-primary/10 font-bold text-marchio-testo"
                                   : "text-slate-600 hover:border-primary/50",
                               )}
                             >
@@ -3225,7 +3225,7 @@ export default function VideoStudioPage() {
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
                       modoInq
-                        ? "border-primary bg-primary/10 text-primary"
+                        ? "border-primary bg-primary/10 text-marchio-testo"
                         : "text-slate-600 hover:border-primary/50",
                     )}
                   >

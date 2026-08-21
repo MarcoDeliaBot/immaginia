@@ -139,7 +139,7 @@ export const FilterBar = ({
             className={cn(
               "inline-flex h-11 items-center gap-2 rounded-md border px-3 text-[13px] font-medium transition sm:h-9",
               quanti
-                ? "border-primary/40 bg-primary/10 text-primary"
+                ? "border-primary/40 bg-primary/10 text-marchio-testo"
                 : "bg-card text-muted-foreground hover:text-foreground",
             )}
           >
@@ -175,7 +175,7 @@ export const FilterBar = ({
                         className={cn(
                           "rounded-full border px-2.5 py-1 text-min font-medium transition",
                           tab === stato
-                            ? "border-violet-300 bg-primary/10 text-primary"
+                            ? "border-violet-300 bg-primary/10 text-marchio-testo"
                             : "border-border text-muted-foreground hover:bg-muted",
                         )}
                       >
@@ -214,7 +214,7 @@ export const FilterBar = ({
                     className={cn(
                       "rounded-full border px-2.5 py-1 text-min transition",
                       filters.kind === k
-                        ? "border-primary/40 bg-primary/10 text-primary"
+                        ? "border-primary/40 bg-primary/10 text-marchio-testo"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -259,7 +259,7 @@ export const FilterBar = ({
                         }
                         className={cn(
                           "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-min transition hover:bg-muted",
-                          filters.folder === f.id && "text-primary",
+                          filters.folder === f.id && "text-marchio-testo",
                         )}
                       >
                         <span className="truncate">{f.name}</span>
@@ -309,7 +309,7 @@ export const FilterBar = ({
                   }}
                   className={cn(
                     "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-min transition hover:bg-muted",
-                    sort === modo && "text-primary",
+                    sort === modo && "text-marchio-testo",
                   )}
                 >
                   {t(SORT_LABEL_KEY[modo] as TranslationKey)}
@@ -327,7 +327,7 @@ export const FilterBar = ({
           {attivi.map((f) => (
             <span
               key={f.id}
-              className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 py-1 pl-2.5 pr-1 text-min text-primary"
+              className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 py-1 pl-2.5 pr-1 text-min text-marchio-testo"
             >
               {t(ETICHETTA[f.id])}
               {f.value && (

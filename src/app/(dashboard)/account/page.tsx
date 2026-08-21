@@ -385,7 +385,7 @@ const AccountPage = () => {
   return (
     <div data-testid="account-root" className="mx-auto min-w-0 max-w-3xl space-y-5 sm:space-y-8">
       <header className="flex items-center gap-3">
-        <UserCog className="size-7 text-primary" />
+        <UserCog className="size-7 text-marchio-testo" />
         <h1 className="text-[23px] font-bold text-foreground sm:text-[26px]">{t("dash.account")}</h1>
       </header>
 
@@ -559,7 +559,7 @@ const AccountPage = () => {
       {/* ── Profilo PUBBLICO (Tranche 1 social, Marco 19/7) ── */}
       <section className="rounded-2xl border bg-card p-4 sm:p-6">
         <div className="mb-1 flex items-center gap-2">
-          <Globe2 className="size-5 text-primary" />
+          <Globe2 className="size-5 text-marchio-testo" />
           <h2 className="text-[18px] font-semibold text-foreground">
             {t("account.publicTitle")}
           </h2>
@@ -791,7 +791,7 @@ const AccountPage = () => {
           <Link
             href="/recesso"
             data-testid="account-recesso"
-            className="font-medium text-primary hover:underline"
+            className="font-medium text-marchio-testo hover:underline"
           >
             {t("account.recesso")}
           </Link>
@@ -803,7 +803,7 @@ const AccountPage = () => {
       {/* ── Lingua ── */}
       <section className="rounded-2xl border bg-card p-4 sm:p-6">
         <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-foreground">
-          <Globe className="size-5 text-primary" />
+          <Globe className="size-5 text-marchio-testo" />
           {t("account.language")}
         </h2>
         {/* menu a tendina (Marco 19/7): mostra la lingua corrente, si apre
@@ -841,7 +841,7 @@ const AccountPage = () => {
                   className={cn(
                     "flex w-full items-center gap-2.5 rounded-lg px-2.5 h-10 text-[14px] text-left transition",
                     lang === l.code
-                      ? "bg-primary/5 font-medium text-primary"
+                      ? "bg-primary/5 font-medium text-marchio-testo"
                       : "hover:bg-muted",
                   )}
                 >
@@ -852,7 +852,7 @@ const AccountPage = () => {
                     <span aria-hidden className="h-4 w-6 shrink-0 text-center text-[15px] leading-4">{l.flag}</span>
                   )}
                   <span className="flex-1 truncate">{l.label}</span>
-                  {lang === l.code && <Check className="size-4 text-primary" />}
+                  {lang === l.code && <Check className="size-4 text-marchio-testo" />}
                 </button>
               ))}
             </div>

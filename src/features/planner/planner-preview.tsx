@@ -244,7 +244,7 @@ export function PlannerPreviewNavigator({
 
       <header className="relative z-10 flex items-start justify-between gap-3 px-1 pb-3">
         <div className="min-w-0">
-          <div className="mb-1 flex items-center gap-2 text-[13px] font-black uppercase tracking-[0.14em] text-primary">
+          <div className="mb-1 flex items-center gap-2 text-[13px] font-black uppercase tracking-[0.14em] text-marchio-testo">
             <span className="relative flex size-2.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-45 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
@@ -257,7 +257,7 @@ export function PlannerPreviewNavigator({
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-white/90 bg-white/75 px-3 py-2 shadow-sm backdrop-blur">
-          <CurrentIcon className="size-4 text-primary" />
+          <CurrentIcon className="size-4 text-marchio-testo" />
           <div className="text-right leading-tight">
             <p data-testid="planner-preview-kind" className="text-[13px] font-bold text-foreground">{pageKindLabel(currentPage.kind, copy)}</p>
             <p className="text-[12px] font-semibold text-muted-foreground">{currentIndex + 1} / {pages.length}</p>
@@ -337,7 +337,7 @@ export function PlannerPreviewNavigator({
           )}
           {previewState === "updating" ? (
             <div className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/90 px-3 py-2 text-[12px] font-bold text-foreground shadow-lg backdrop-blur">
-              <Loader2 className="size-4 animate-spin text-primary motion-reduce:animate-none" /> {copy.previewUpdating}
+              <Loader2 className="size-4 animate-spin text-marchio-testo motion-reduce:animate-none" /> {copy.previewUpdating}
             </div>
           ) : null}
           {previewState === "error" ? (
