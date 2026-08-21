@@ -100,7 +100,7 @@ export const SizeFields = ({
         aria-pressed={legato}
         onClick={() => setLegatoUtente(!legato)}
         className={cn(
-          "col-span-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-[13.5px] transition",
+          "col-span-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-min transition",
           legato
             ? "border-violet-500 bg-violet-50 text-violet-700 hover:bg-violet-100"
             : "border-slate-300 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900",

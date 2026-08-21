@@ -173,7 +173,7 @@ export const FilterBar = ({
                         data-testid={`tab-${stato}`}
                         onClick={() => onTabChange(stato)}
                         className={cn(
-                          "rounded-full border px-2.5 py-1 text-[12.5px] font-medium transition",
+                          "rounded-full border px-2.5 py-1 text-min font-medium transition",
                           tab === stato
                             ? "border-violet-300 bg-violet-50 text-violet-700"
                             : "border-slate-200 text-slate-600 hover:bg-slate-50",
@@ -212,7 +212,7 @@ export const FilterBar = ({
                       })
                     }
                     className={cn(
-                      "rounded-full border px-2.5 py-1 text-[12.5px] transition",
+                      "rounded-full border px-2.5 py-1 text-min transition",
                       filters.kind === k
                         ? "border-primary/40 bg-primary/10 text-primary"
                         : "text-muted-foreground hover:text-foreground",
@@ -228,7 +228,7 @@ export const FilterBar = ({
                 data-testid="filter-starred"
                 onClick={() => onFiltersChange({ ...filters, starred: !filters.starred })}
                 className={cn(
-                  "mt-3 flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-[13.5px] transition",
+                  "mt-3 flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-min transition",
                   filters.starred
                     ? "border-amber-300 bg-amber-50 text-amber-700"
                     : "text-muted-foreground hover:text-foreground",
@@ -258,7 +258,7 @@ export const FilterBar = ({
                           })
                         }
                         className={cn(
-                          "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[13.5px] transition hover:bg-slate-50",
+                          "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-min transition hover:bg-slate-50",
                           filters.folder === f.id && "text-primary",
                         )}
                       >
@@ -270,7 +270,7 @@ export const FilterBar = ({
                 </>
               )}
 
-              <p className="mt-3 text-[12.5px] leading-4 text-slate-500">
+              <p className="mt-3 text-min leading-4 text-slate-500">
                 {quanti === 0 ? t("dash.filter.none") : ""}
               </p>
             </div>
@@ -308,7 +308,7 @@ export const FilterBar = ({
                     setApertoOrdine(false);
                   }}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[13.5px] transition hover:bg-slate-50",
+                    "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-min transition hover:bg-slate-50",
                     sort === modo && "text-primary",
                   )}
                 >
@@ -327,7 +327,7 @@ export const FilterBar = ({
           {attivi.map((f) => (
             <span
               key={f.id}
-              className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 py-1 pl-2.5 pr-1 text-[12.5px] text-primary"
+              className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 py-1 pl-2.5 pr-1 text-min text-primary"
             >
               {t(ETICHETTA[f.id])}
               {f.value && (
@@ -354,7 +354,7 @@ export const FilterBar = ({
             onClick={() =>
               onFiltersChange({ kind: null, starred: false, folder: null, search: "" })
             }
-            className="rounded-full px-2 py-1 text-[12.5px] text-muted-foreground underline-offset-2 transition hover:text-foreground hover:underline"
+            className="rounded-full px-2 py-1 text-min text-muted-foreground underline-offset-2 transition hover:text-foreground hover:underline"
           >
             {t("dash.filter.clear")}
           </button>

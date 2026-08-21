@@ -221,7 +221,7 @@ export const ProjectDock = ({
                   placeholder={t("dock.notesPlaceholder")}
                   rows={2}
                   maxLength={2000}
-                  className="w-full resize-y rounded-xl border p-2.5 text-[13.5px] outline-none focus:border-primary/50"
+                  className="w-full resize-y rounded-xl border p-2.5 text-min outline-none focus:border-primary/50"
                 />
                 <div className="mt-1.5 flex justify-end">
                   <button
@@ -263,7 +263,7 @@ export const ProjectDock = ({
                             onChange={(e) => setEditingText(e.target.value)}
                             rows={2}
                             maxLength={2000}
-                            className="w-full resize-y rounded-lg border p-2 text-[13.5px] outline-none focus:border-primary/50"
+                            className="w-full resize-y rounded-lg border p-2 text-min outline-none focus:border-primary/50"
                           />
                           <div className="mt-1 flex justify-end gap-1">
                             <button
@@ -288,7 +288,7 @@ export const ProjectDock = ({
                         </div>
                       ) : (
                         <>
-                          <p className="whitespace-pre-wrap text-[13.5px] leading-snug text-slate-800">
+                          <p className="whitespace-pre-wrap text-min leading-snug text-slate-800">
                             {n.text}
                           </p>
                           <div className="mt-1 flex items-center justify-between">

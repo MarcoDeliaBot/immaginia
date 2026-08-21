@@ -98,7 +98,7 @@ const FormatoBottone = ({
       />
     </div>
     <span className="text-[13px] font-medium leading-tight text-slate-700">{t(f.key)}</span>
-    <span className="text-[13.5px] tabular-nums text-muted-foreground">
+    <span className="text-min tabular-nums text-muted-foreground">
       {f.w} × {f.h} px
     </span>
   </button>
@@ -260,7 +260,7 @@ export const NewDesignDialog = ({
             ))}
           {cat === "hero" && (
             <>
-              <p className="mb-3 text-[13.5px] leading-snug text-muted-foreground">
+              <p className="mb-3 text-min leading-snug text-muted-foreground">
                 {t("np.hero.desc")}
               </p>
               {/* La nota Shopify sta QUI, sopra i formati, e non dentro il
@@ -298,7 +298,7 @@ export const NewDesignDialog = ({
                 <span className="text-[13px] font-medium leading-tight text-slate-700">
                   {t(f.key)}
                 </span>
-                <span className="text-[13.5px] tabular-nums text-muted-foreground">
+                <span className="text-min tabular-nums text-muted-foreground">
                   {f.w} × {f.h} px
                 </span>
               </button>

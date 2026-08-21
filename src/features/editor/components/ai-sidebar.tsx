@@ -483,7 +483,7 @@ export const AiSidebar = ({
             >
               <ChevronLeft className="size-4" /> {t("common.back")}
             </button>
-            <p className="text-[14.5px] font-semibold text-slate-800">
+            <p className="text-nota font-semibold text-slate-800">
               {t("ai.switch.title")}
             </p>
             <p className="text-[13px] text-muted-foreground leading-snug">
@@ -503,7 +503,7 @@ export const AiSidebar = ({
                       : "hover:border-primary/50",
                   )}
                 >
-                  <span className="block text-[13.5px] font-medium">
+                  <span className="block text-min font-medium">
                     {t(("dash.preset." + p.k) as any)}
                   </span>
                   <span className="block text-[13px] text-muted-foreground">

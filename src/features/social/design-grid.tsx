@@ -160,7 +160,7 @@ const DesignCard = ({
       {rank !== undefined && weekLikes > 0 && (
         <span
           data-testid="week-likes"
-          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 h-7 px-2 rounded-full bg-red-500/95 text-white text-[12.5px] font-semibold shadow-sm backdrop-blur"
+          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 h-7 px-2 rounded-full bg-red-500/95 text-white text-min font-semibold shadow-sm backdrop-blur"
           title={t("gallery.leaderboard.week", { n: weekLikes })}
         >
           <Flame className="size-3.5" /> {weekLikes}

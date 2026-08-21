@@ -128,7 +128,7 @@ export const SchedeContatti = ({
             data-attiva={selezionata ? "1" : "0"}
             onClick={() => onCambia(valore)}
             className={cn(
-              "h-11 rounded-full px-5 text-[14.5px] font-medium transition",
+              "h-11 rounded-full px-5 text-nota font-medium transition",
               selezionata
                 ? "grad-magia text-white shadow-sm"
                 : "border bg-white text-slate-700 hover:border-primary/40",

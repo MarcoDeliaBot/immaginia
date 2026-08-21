@@ -102,7 +102,7 @@ export default async function BlogIndexPage() {
                   className="block rounded-2xl border border-slate-200 p-6 transition hover:border-violet-300 hover:shadow-[0_8px_24px_rgba(33,37,52,0.06)]"
                 >
                   <BlogCopertina copertina={a.copertina} variante="indice" />
-                  <p className="text-[13.5px] font-semibold uppercase tracking-wide text-slate-500">
+                  <p className="text-min font-semibold uppercase tracking-wide text-slate-500">
                     {dataItaliana(a.data)}
                   </p>
                   <h2 className="mt-2 text-[24px] font-bold leading-tight text-slate-900">

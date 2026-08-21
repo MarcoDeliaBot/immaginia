@@ -213,7 +213,7 @@ export const QuestPanel = () => {
               key={stat.k}
               className="rounded-[11px] border border-white/15 bg-black/15 px-3 py-2"
             >
-              <p className="truncate text-[11.5px] font-medium text-violet-200">
+              <p className="truncate text-min font-medium text-violet-200">
                 {t(stat.k as TranslationKey)}
               </p>
               <p className="text-[16px] font-bold tabular-nums text-white">{stat.v}</p>
@@ -226,7 +226,7 @@ export const QuestPanel = () => {
           data-testid="quest-toggle"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="mt-auto h-[38px] self-start rounded-[10px] bg-white px-5 text-[13.5px] font-semibold text-violet-700 transition hover:bg-violet-50"
+          className="mt-auto h-[38px] self-start rounded-[10px] bg-white px-5 text-min font-semibold text-violet-700 transition hover:bg-violet-50"
         >
           {open ? t("quest.compact.close") : t("quest.compact.open")}
         </button>
@@ -314,7 +314,7 @@ export const QuestPanel = () => {
         <Link
           href="/traguardi"
           data-testid="quest-vai-traguardi"
-          className="inline-flex min-h-11 items-center gap-2 text-[14.5px] font-semibold text-violet-100 underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center gap-2 text-nota font-semibold text-violet-100 underline-offset-4 hover:underline"
         >
           <Award className="size-4.5 text-amber-300" aria-hidden="true" />
           Vedi tutti i tuoi traguardi, in ordine di tempo

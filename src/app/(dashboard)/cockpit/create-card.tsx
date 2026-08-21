@@ -141,7 +141,7 @@ export const CreateCard = ({
       <h2 className="text-[21px] font-bold text-slate-900">
         {t("cockpit.create.title")}
       </h2>
-      <p className="mt-0.5 text-[13.5px] text-slate-600">{t("cockpit.create.subtitle")}</p>
+      <p className="mt-0.5 text-min text-slate-600">{t("cockpit.create.subtitle")}</p>
 
       {/* QUATTRO PERCORSI IN UNA GRIGLIA (12/8). I tre originali erano
           affiancati; Planner Studio si aggiunge senza comprimere i testi:
@@ -173,10 +173,10 @@ export const CreateCard = ({
               <path.icon className="size-5" />
             </span>
             <span className="min-w-0">
-              <span className="block text-[14.5px] font-bold leading-tight text-slate-900">
+              <span className="block text-nota font-bold leading-tight text-slate-900">
                 {t(path.labelKey)}
               </span>
-              <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
+              <span className="mt-1 block text-min leading-[1.45] text-slate-600">
                 {t(path.hintKey)}
               </span>
             </span>
@@ -197,10 +197,10 @@ export const CreateCard = ({
             )}
           </span>
           <span className="min-w-0">
-            <span className="block text-[14.5px] font-bold leading-tight text-slate-900">
+            <span className="block text-nota font-bold leading-tight text-slate-900">
               {t("cockpit.create.blank")}
             </span>
-            <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
+            <span className="mt-1 block text-min leading-[1.45] text-slate-600">
               {t("cockpit.create.blankHint")}
             </span>
           </span>
@@ -220,10 +220,10 @@ export const CreateCard = ({
             <CalendarDays className="size-5" />
           </span>
           <span className="min-w-0">
-            <span className="block text-[14.5px] font-bold leading-tight text-slate-900">
+            <span className="block text-nota font-bold leading-tight text-slate-900">
               {t("cockpit.create.planner")}
             </span>
-            <span className="mt-1 block text-[12.5px] leading-[1.45] text-slate-600">
+            <span className="mt-1 block text-min leading-[1.45] text-slate-600">
               {t("cockpit.create.plannerHint")}
             </span>
           </span>

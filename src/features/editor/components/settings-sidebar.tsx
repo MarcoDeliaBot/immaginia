@@ -220,7 +220,7 @@ export const SettingsSidebar = ({
           testid="settings-rail"
           className="p-4"
         >
-          <p className="text-[13.5px] text-muted-foreground leading-snug">
+          <p className="text-min text-muted-foreground leading-snug">
             {t("settings.rail.desc")}
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -391,7 +391,7 @@ export const SettingsSidebar = ({
           title={t("settings.language")}
           className="p-4 border-t"
         >
-          <p className="text-[13.5px] text-muted-foreground">
+          <p className="text-min text-muted-foreground">
             {t("settings.language.desc")}
           </p>
           <LanguageDropdown lang={lang} setLang={setLang} />

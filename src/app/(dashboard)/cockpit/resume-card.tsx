@@ -228,7 +228,7 @@ export const ResumeCard = ({
             {project.name?.trim() || t("dash.untitled")}
           </h3>
 
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-violet-100">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-min text-violet-100">
             {kind && <span className="font-semibold text-white">{t(kind)}</span>}
             {kind && <span aria-hidden>·</span>}
             <span className="tabular-nums">
@@ -239,14 +239,14 @@ export const ResumeCard = ({
           </p>
 
           {(project.pagesCount ?? 1) > 1 && (
-            <p className="mt-1 text-[13.5px] text-violet-100">
+            <p className="mt-1 text-min text-violet-100">
               {t("dash.card.pages", { n: project.pagesCount! })}
             </p>
           )}
 
           <p
             data-testid="cockpit-resume-state"
-            className="mt-3 flex items-center gap-2 text-[13.5px] font-medium text-violet-50"
+            className="mt-3 flex items-center gap-2 text-min font-medium text-violet-50"
           >
             {project.isPublic && <Globe className="size-4 shrink-0 text-emerald-300" />}
             {t(resumeStateKey(project, t("dash.untitled")))}

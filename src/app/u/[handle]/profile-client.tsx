@@ -369,7 +369,7 @@ export function ProfileClient({
                 <p className="text-[15px] text-primary font-medium" data-testid="profile-handle">
                   @{profile.handle}
                 </p>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-min text-slate-600">
                   <span data-testid="follower-count">
                     <b className="text-slate-900">{profile.followerCount ?? 0}</b>{" "}
                     {t("social.followers")}
@@ -384,11 +384,11 @@ export function ProfileClient({
                   </span>
                 </div>
                 {profile.bio && (
-                  <p className="text-[14.5px] text-slate-600 leading-relaxed max-w-[540px]">
+                  <p className="text-nota text-slate-600 leading-relaxed max-w-[540px]">
                     {profile.bio}
                   </p>
                 )}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[13.5px] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-min text-muted-foreground">
                   {profile.country && (
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="size-3.5" /> {countryName(profile.country, lang)}
@@ -539,7 +539,7 @@ export function ProfileClient({
                         type="button"
                         data-testid={`req-accept-${r.handle}`}
                         onClick={() => r.handle && respondRequest(r.handle, true)}
-                        className="h-9 px-3.5 rounded-full grad-magia text-white text-[13.5px] font-medium inline-flex items-center gap-1.5 hover:brightness-105"
+                        className="h-9 px-3.5 rounded-full grad-magia text-white text-min font-medium inline-flex items-center gap-1.5 hover:brightness-105"
                       >
                         <Check className="size-4" /> {t("social.friend.accept")}
                       </button>
@@ -547,7 +547,7 @@ export function ProfileClient({
                         type="button"
                         data-testid={`req-reject-${r.handle}`}
                         onClick={() => r.handle && respondRequest(r.handle, false)}
-                        className="h-9 px-3 rounded-full border text-slate-500 text-[13.5px] hover:text-red-600 hover:border-red-300 inline-flex items-center gap-1.5"
+                        className="h-9 px-3 rounded-full border text-slate-500 text-min hover:text-red-600 hover:border-red-300 inline-flex items-center gap-1.5"
                       >
                         <XIcon className="size-4" /> {t("social.friend.reject")}
                       </button>
@@ -579,10 +579,10 @@ export function ProfileClient({
                         {a.kind === "level" ? "\u2605" : "\u2713"}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[14.5px] font-bold leading-tight text-emerald-900">
+                        <span className="block text-nota font-bold leading-tight text-emerald-900">
                           {a.subject}
                         </span>
-                        <span className="block text-[12.5px] text-emerald-700">
+                        <span className="block text-min text-emerald-700">
                           {a.xp} XP &middot; verifica
                         </span>
                       </span>

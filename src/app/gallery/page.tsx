@@ -266,7 +266,7 @@ export default function GalleryPage() {
             </button>
           ))}
         </div>
-        <p className="text-[14.5px] text-muted-foreground mb-4 ml-1">
+        <p className="text-nota text-muted-foreground mb-4 ml-1">
           {current.subtitle}
         </p>
 
@@ -280,7 +280,7 @@ export default function GalleryPage() {
                 value={qInput}
                 onChange={(e) => setQInput(e.target.value)}
                 placeholder={t("gallery.search.placeholder")}
-                className="w-full h-11 pl-10 pr-10 rounded-xl border bg-white text-[14.5px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition"
+                className="w-full h-11 pl-10 pr-10 rounded-xl border bg-white text-nota outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition"
               />
               {qInput && (
                 <button
@@ -295,7 +295,7 @@ export default function GalleryPage() {
             </div>
             {tag && (
               <div className="flex items-center gap-2">
-                <span data-testid="tag-filter" className="inline-flex items-center gap-1 h-9 pl-3 pr-1.5 rounded-full grad-magia text-white text-[13.5px] font-medium">
+                <span data-testid="tag-filter" className="inline-flex items-center gap-1 h-9 pl-3 pr-1.5 rounded-full grad-magia text-white text-min font-medium">
                   #{tag}
                   <button
                     type="button"
@@ -317,7 +317,7 @@ export default function GalleryPage() {
                   data-testid={`cat-${cat.id ?? "all"}`}
                   onClick={() => setKind(cat.id)}
                   className={cn(
-                    "h-9 px-3.5 rounded-full text-[13.5px] font-medium border transition",
+                    "h-9 px-3.5 rounded-full text-min font-medium border transition",
                     kind === cat.id
                       ? "grad-magia text-white border-transparent shadow-sm"
                       : "bg-white text-slate-600 hover:border-primary/40",

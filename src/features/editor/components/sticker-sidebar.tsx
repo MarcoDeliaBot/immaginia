@@ -156,7 +156,7 @@ export const StickerSidebar = ({
             ))}
           </div>
         )}
-        <p className="px-4 pb-4 text-[13.5px] text-muted-foreground">
+        <p className="px-4 pb-4 text-min text-muted-foreground">
           {t("stickers.count", { count: filtered.length })}
         </p>
       </ScrollArea>

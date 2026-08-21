@@ -768,7 +768,7 @@ export const VideoTimeline = ({
                 );
               })}
               {!overlays.length && (
-                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12.5px] text-slate-400">
+                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-min text-slate-400">
                   {t("video.trackTextEmpty")}
                 </p>
               )}
@@ -862,7 +862,7 @@ export const VideoTimeline = ({
                 );
               })}
               {audioTracks.length === 0 && (
-                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12.5px] text-slate-400">
+                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-min text-slate-400">
                   {t("video.trackAudioEmpty")}
                 </p>
               )}
@@ -944,7 +944,7 @@ export const VideoTimeline = ({
                 setMenuClip(null);
               }}
               className={cn(
-                "flex h-10 w-full items-center gap-2.5 px-3 text-left text-[13.5px] transition-colors",
+                "flex h-10 w-full items-center gap-2.5 px-3 text-left text-min transition-colors",
                 voce.testid === "clip-remove"
                   ? "text-destructive hover:bg-destructive/5"
                   : "text-slate-700 hover:bg-slate-100",
@@ -958,7 +958,7 @@ export const VideoTimeline = ({
         </div>
       )}
 
-      <p className="border-t px-3 py-2 text-[12.5px] text-slate-500">
+      <p className="border-t px-3 py-2 text-min text-slate-500">
         {t("video.timelineHint", { min: String(MIN_ELEMENT_DUR) })}
       </p>
     </section>

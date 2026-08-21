@@ -155,7 +155,7 @@ export const BoardsList = () => {
               className="group flex items-center justify-between gap-3 rounded-2xl border bg-white p-5 transition hover:shadow-sm"
             >
               <Link href={`/board/${b.id}`} className="min-w-0 flex-1">
-                <span className="block truncate text-[16.5px] font-bold text-slate-900">
+                <span className="block truncate text-base font-bold text-slate-900">
                   {b.nome}
                 </span>
                 <span className="mt-0.5 block text-[14px] text-slate-500">
@@ -204,10 +204,10 @@ export const BoardsList = () => {
           <Workflow className="size-5" />
         </span>
         <span className="min-w-0">
-          <span className="block text-[16.5px] font-bold text-slate-900">
+          <span className="block text-base font-bold text-slate-900">
             Flusso di revisione
           </span>
-          <span className="block text-[14.5px] text-slate-600">
+          <span className="block text-nota text-slate-600">
             Bozza, lavorazione, revisione, approvato — con i permessi e gli avvisi
             a chi deve muoversi. Questa non si crea e non si cancella.
           </span>

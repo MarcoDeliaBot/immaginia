@@ -155,7 +155,7 @@ export const TextSidebar = ({
                   {t("text.heading")}
                 </span>
                 <span
-                  className="mt-1.5 block truncate text-[12.5px]"
+                  className="mt-1.5 block truncate text-min"
                   style={{
                     color: pairing.bodyColor,
                     fontFamily: pairing.bodyFont,

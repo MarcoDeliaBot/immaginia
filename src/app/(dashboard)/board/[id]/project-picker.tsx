@@ -112,12 +112,12 @@ export const ProjectPicker = ({
 
       <div className="max-h-64 overflow-y-auto">
         {caricando ? (
-          <p className="p-3 text-[13.5px] text-muted-foreground">
+          <p className="p-3 text-min text-muted-foreground">
             <Loader2 className="mr-1.5 inline size-3.5 animate-spin" />
             Carico i progetti…
           </p>
         ) : visibili.length === 0 ? (
-          <p data-testid="picker-vuoto" className="p-3 text-[13.5px] text-slate-500">
+          <p data-testid="picker-vuoto" className="p-3 text-min text-slate-500">
             {progetti.length === 0
               ? "Non hai ancora progetti da aggiungere."
               : "Nessun progetto con questo nome."}

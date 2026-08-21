@@ -227,7 +227,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
           }}
         >
           <Sparkles className="size-6" />
-          <span className="text-[13.5px] font-medium">
+          <span className="text-min font-medium">
             {p.width} × {p.height}
           </span>
         </div>
@@ -368,7 +368,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
     if (giorni === null) return null;
     return (
       <p
-        className="text-[12.5px] leading-[1.4] font-medium text-amber-700"
+        className="text-min leading-[1.4] font-medium text-amber-700"
         data-testid="conto-cestino"
         // ⚠️ IL NUMERO ANCHE COME ATTRIBUTO, e non e' ridondanza (7/8).
         // La prima versione della prova leggeva il TESTO e cercava «si cancella
@@ -910,7 +910,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           <p className="text-[15px] font-semibold text-slate-800">
             {t(VISTE.find((v) => v.id === props.view2)?.key ?? "dash.tab.all")}
           </p>
-          <p className="max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
+          <p className="max-w-sm text-min leading-relaxed text-muted-foreground">
             {t("dash.viewEmpty")}
           </p>
           <button
@@ -963,7 +963,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                       ? t("dash.empty.trash")
                       : t("dash.empty.title")}
           </p>
-          <p className="text-[13.5px] text-muted-foreground max-w-[340px] leading-relaxed">
+          <p className="text-min text-muted-foreground max-w-[340px] leading-relaxed">
             {props.searchActive
               ? t("dash.empty.search.desc")
               : props.tab === "trash"
@@ -1094,7 +1094,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               </button>
               <div className="space-y-1 p-[11px] pt-3">
                 <NameBlock p={p} />
-                <p className="text-[12.5px] leading-[1.4] text-muted-foreground">
+                <p className="text-min leading-[1.4] text-muted-foreground">
                   {p.width} × {p.height} px ·{" "}
                   {/* Marcata perché è l'UNICA stringa della scheda che deve
                       cambiare lingua da sola: la prova la legge da qui invece

@@ -138,7 +138,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14.5px] font-bold text-slate-900">
+                <h3 className="text-nota font-bold text-slate-900">
                   {t(TODO_HEAD_KEY[todo.kind] as TranslationKey)}
                 </h3>
                 <p className="mt-1 text-[13px] leading-[1.45] text-slate-600">
@@ -150,7 +150,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
                   type="button"
                   data-testid={`todo-show-${todo.kind}`}
                   onClick={() => onShow(todo.ids)}
-                  className="mt-2.5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-violet-700 transition hover:text-violet-800"
+                  className="mt-2.5 inline-flex items-center gap-1 text-min font-semibold text-violet-700 transition hover:text-violet-800"
                 >
                   {t(TODO_CTA_KEY[todo.kind] as TranslationKey)}
                   <ArrowRight className="size-4" aria-hidden="true" />

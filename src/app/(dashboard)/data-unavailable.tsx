@@ -46,10 +46,10 @@ export const DataUnavailable = ({ error, onRetry }: Props) => {
       ) : (
         <TriangleAlert className="size-7 text-slate-400" aria-hidden="true" />
       )}
-      <p className="max-w-md text-[14.5px] leading-6 text-slate-700">
+      <p className="max-w-md text-nota leading-6 text-slate-700">
         {giu ? t("data.down.title") : t("data.failed.title")}
       </p>
-      <p className="max-w-md text-[13.5px] leading-6 text-slate-500">
+      <p className="max-w-md text-min leading-6 text-slate-500">
         {giu ? t("data.down.body") : t("data.failed.body")}
       </p>
       {!giu && onRetry && (

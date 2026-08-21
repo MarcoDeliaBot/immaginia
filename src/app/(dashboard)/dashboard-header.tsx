@@ -159,7 +159,7 @@ export const DashboardHeader = () => {
             }}
             placeholder={t("dash.header.search")}
             data-testid="dash-search"
-            className="h-[40px] w-full rounded-[12px] border border-slate-200 bg-white pl-11 pr-4 sm:h-[42px] text-[14.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-[86px]"
+            className="h-[40px] w-full rounded-[12px] border border-slate-200 bg-white pl-11 pr-4 sm:h-[42px] text-nota text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-[86px]"
           />
           {/* La scorciatoia si mostra solo dove esiste una tastiera. */}
           <kbd
@@ -219,7 +219,7 @@ export const DashboardHeader = () => {
               creando.current = false;
             }
           }}
-          className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-violet-600 px-3.5 text-[14.5px] font-semibold text-white transition hover:bg-violet-500 lg:h-[42px] lg:px-5"
+          className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-violet-600 px-3.5 text-nota font-semibold text-white transition hover:bg-violet-500 lg:h-[42px] lg:px-5"
         >
           <Plus className="size-[18px]" />
           <span className="hidden sm:inline">{t("dash.header.create")}</span>

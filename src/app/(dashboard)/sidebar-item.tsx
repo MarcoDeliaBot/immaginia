@@ -108,7 +108,7 @@ export const SidebarItem = ({
       {expanded && (
         <span
           className={cn(
-            "hidden min-w-0 flex-1 truncate text-[13.5px] font-medium lg:block",
+            "hidden min-w-0 flex-1 truncate text-min font-medium lg:block",
             // Lo stato attivo si legge anche senza colore di sfondo: il testo
             // viola e' il secondo segnale, e servono entrambi (una sezione
             // attiva riconoscibile solo dal colore sparisce a chi non lo

@@ -2603,7 +2603,7 @@ export default function VideoStudioPage() {
                 onChange={(e) => seek(parseFloat(e.target.value))}
                 className="order-last h-11 w-full flex-none accent-[#7C3AED] sm:order-none sm:w-auto sm:min-w-0 sm:flex-1"
               />
-              <span className="ml-auto shrink-0 text-right text-[12.5px] tabular-nums text-slate-600 sm:ml-0 sm:w-28 sm:text-[13.5px]">
+              <span className="ml-auto shrink-0 text-right text-min tabular-nums text-slate-600 sm:ml-0 sm:w-28 sm:text-min">
                 {fmtT(curTime)} / {fmtT(timelineEnd)}
               </span>
               <Button
@@ -2816,7 +2816,7 @@ export default function VideoStudioPage() {
                   </>
                 )}
               </Button>
-              <p className="mt-2 text-[12.5px] text-slate-400">{t("video.privacy")}</p>
+              <p className="mt-2 text-min text-slate-400">{t("video.privacy")}</p>
               {error && (
                 <p className="mt-2 break-all text-[13px] text-rose-600">{error}</p>
               )}
@@ -2861,7 +2861,7 @@ export default function VideoStudioPage() {
                 // una risposta migliore del silenzio.
                 <p
                   data-testid="video-share-unavailable"
-                  className="mt-2 text-[12.5px] leading-4 text-slate-400"
+                  className="mt-2 text-min leading-4 text-slate-400"
                 >
                   {t("video.shareOnlyMobile")}
                 </p>
@@ -2907,7 +2907,7 @@ export default function VideoStudioPage() {
               ) : audio ? (
                 <div className="mt-2 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-[13.5px] text-slate-600" data-testid="music-name">
+                    <span className="truncate text-min text-slate-600" data-testid="music-name">
                       🎵 {audio.traccia.name.slice(0, 24)}
                     </span>
                     <button
@@ -2921,7 +2921,7 @@ export default function VideoStudioPage() {
                     </button>
                   </div>
                   <label
-                    className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-[12.5px] text-slate-500 transition hover:border-primary/60 hover:text-primary"
+                    className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-min text-slate-500 transition hover:border-primary/60 hover:text-primary"
                     data-testid="music-add"
                     title={t("video.musicAdd")}
                   >
@@ -2938,7 +2938,7 @@ export default function VideoStudioPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[12.5px] text-slate-500">{t("video.musicVolume")}</span>
+                    <span className="text-min text-slate-500">{t("video.musicVolume")}</span>
                     <input
                       type="range"
                       min={0}
@@ -2951,7 +2951,7 @@ export default function VideoStudioPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[12.5px] text-slate-500">{t("video.musicFadeIn")}</span>
+                    <span className="text-min text-slate-500">{t("video.musicFadeIn")}</span>
                     <input
                       type="range"
                       min={0}
@@ -2964,7 +2964,7 @@ export default function VideoStudioPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[12.5px] text-slate-500">{t("video.musicFadeOut")}</span>
+                    <span className="text-min text-slate-500">{t("video.musicFadeOut")}</span>
                     <input
                       type="range"
                       min={0}
@@ -2979,7 +2979,7 @@ export default function VideoStudioPage() {
                 </div>
               ) : (
                 <label
-                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2 text-[13.5px] text-slate-500 transition hover:border-primary/60 hover:text-primary"
+                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2 text-min text-slate-500 transition hover:border-primary/60 hover:text-primary"
                   data-testid="music-add"
                 >
                   <FileAudio className="size-4" />
@@ -3304,7 +3304,7 @@ export default function VideoStudioPage() {
 
                 {sel.kind === "image" ? (
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="text-[13.5px] text-slate-600">{t("video.imgDur")}</span>
+                    <span className="text-min text-slate-600">{t("video.imgDur")}</span>
                     <Input
                       type="number"
                       min={0.5}
@@ -3319,12 +3319,12 @@ export default function VideoStudioPage() {
                       }
                       className="w-24 text-[14px]"
                     />
-                    <span className="text-[13.5px] text-slate-500">s</span>
+                    <span className="text-min text-slate-500">s</span>
                   </div>
                 ) : (
                   <div className="mt-2 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="w-8 text-[13.5px] text-slate-600">{t("video.from")}</span>
+                      <span className="w-8 text-min text-slate-600">{t("video.from")}</span>
                       <Input
                         type="number"
                         min={0}
@@ -3339,7 +3339,7 @@ export default function VideoStudioPage() {
                         }
                         className="w-24 text-[14px]"
                       />
-                      <span className="w-8 text-[13.5px] text-slate-600">{t("video.to")}</span>
+                      <span className="w-8 text-min text-slate-600">{t("video.to")}</span>
                       <Input
                         type="number"
                         min={sel.start}
@@ -3354,7 +3354,7 @@ export default function VideoStudioPage() {
                         }
                         className="w-24 text-[14px]"
                       />
-                      <span className="text-[13.5px] text-slate-500">s</span>
+                      <span className="text-min text-slate-500">s</span>
                     </div>
                     {/* ── VELOCITÀ (30/7) ──
                         Solo per i video: un'immagine ferma non ha una velocità,
@@ -3362,7 +3362,7 @@ export default function VideoStudioPage() {
                         non uno slider perché i valori che servono davvero sono
                         sei, e centrarne uno preciso trascinando è una lotta. */}
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[13.5px] text-slate-600">{t("video.speed")}</span>
+                      <span className="text-min text-slate-600">{t("video.speed")}</span>
                       <div className="flex flex-wrap gap-1.5" data-testid="clip-speed">
                         {VELOCITA.map((v) => (
                           <button

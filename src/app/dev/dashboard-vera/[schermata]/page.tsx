@@ -109,7 +109,7 @@ export default function SchermataPreview() {
                   Elemento di prova con un nome molto lungo che deve troncarsi
                   invece di uscire dal bordo dello schermo — {i + 1}
                 </p>
-                <p className="mt-1 text-[13.5px] text-slate-600">
+                <p className="mt-1 text-min text-slate-600">
                   Riga secondaria, per misurare spaziature e densità.
                 </p>
               </div>

@@ -86,7 +86,7 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
             <h2 className="text-[19px] font-bold text-slate-900">
               {t("social.picker.title")}
             </h2>
-            <p className="mt-0.5 text-[13.5px] text-slate-600">
+            <p className="mt-0.5 text-min text-slate-600">
               {t("social.picker.subtitle")}
             </p>
           </div>

@@ -204,7 +204,7 @@ const Scheda = ({
       )}
       <div className="flex items-start gap-1.5">
         <GripVertical className="mt-0.5 size-4 shrink-0 cursor-grab text-slate-300" aria-hidden />
-        <p className="min-w-0 flex-1 text-[14.5px] font-medium leading-snug text-slate-800">
+        <p className="min-w-0 flex-1 text-nota font-medium leading-snug text-slate-800">
           {carta.projectId ? (
             <Link href={`/editor/${carta.projectId}`} className="hover:underline">
               {carta.titolo}
@@ -685,7 +685,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           <Link
             href="/board"
             data-testid="board-tutte"
-            className={`text-[14.5px] font-semibold underline-offset-2 hover:underline ${
+            className={`text-nota font-semibold underline-offset-2 hover:underline ${
               sfondo.scuro ? "text-white" : "text-primary"
             }`}
           >
@@ -756,7 +756,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           data-testid="filtro-scadenza"
           aria-pressed={filtro.soloScadenza}
           onClick={() => setFiltro((f) => ({ ...f, soloScadenza: !f.soloScadenza }))}
-          className={`rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold transition ${
+          className={`rounded-lg border px-2.5 py-1.5 text-min font-semibold transition ${
             filtro.soloScadenza ? "border-primary bg-primary text-white" : "text-slate-600"
           }`}
         >
@@ -767,7 +767,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           data-testid="filtro-fatte"
           aria-pressed={filtro.nascondiFatte}
           onClick={() => setFiltro((f) => ({ ...f, nascondiFatte: !f.nascondiFatte }))}
-          className={`rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold transition ${
+          className={`rounded-lg border px-2.5 py-1.5 text-min font-semibold transition ${
             filtro.nascondiFatte ? "border-primary bg-primary text-white" : "text-slate-600"
           }`}
         >
@@ -776,7 +776,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
         <a
           href={`/api/boards/${boardId}/calendario.ics`}
           data-testid="board-calendario"
-          className="rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold text-slate-600 transition hover:border-primary/50"
+          className="rounded-lg border px-2.5 py-1.5 text-min font-semibold text-slate-600 transition hover:border-primary/50"
         >
           Calendario
         </a>
@@ -786,7 +786,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 il filtro acceso e concludere che il lavoro e' sparito. */}
             <span
               data-testid="filtro-nascoste"
-              className="rounded-lg bg-amber-100 px-2.5 py-1.5 text-[13.5px] font-semibold text-amber-800"
+              className="rounded-lg bg-amber-100 px-2.5 py-1.5 text-min font-semibold text-amber-800"
             >
               {quanteNascoste(dati.carte, filtro, adesso ?? 0)} nascoste
             </span>
@@ -794,7 +794,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
               type="button"
               data-testid="filtro-azzera"
               onClick={() => setFiltro(FILTRO_VUOTO)}
-              className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-semibold text-primary"
+              className="rounded-lg px-2.5 py-1.5 text-min font-semibold text-primary"
             >
               Togli i filtri
             </button>
@@ -838,14 +838,14 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             }}
             placeholder="Nome della colonna"
             maxLength={40}
-            className="h-10 w-full rounded-lg border px-3 text-[14.5px] outline-none focus:border-primary"
+            className="h-10 w-full rounded-lg border px-3 text-nota outline-none focus:border-primary"
           />
           <button
             type="button"
             data-testid="colonna-aggiungi"
             onClick={() => void aggiungiColonna()}
             disabled={!nuovaColonna.trim()}
-            className="mt-2 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-slate-100 text-[14.5px] font-semibold text-slate-700 transition hover:bg-slate-200 disabled:opacity-50"
+            className="mt-2 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-slate-100 text-nota font-semibold text-slate-700 transition hover:bg-slate-200 disabled:opacity-50"
           >
             <Plus className="size-4" /> Aggiungi colonna
           </button>
@@ -1056,7 +1056,7 @@ const ColonnaVista = ({
         type="button"
         data-testid={`carta-da-progetto-${colonna.id}`}
         onClick={() => setPicker((v) => !v)}
-        className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-white/70 text-[13.5px] font-semibold text-slate-600 transition hover:bg-white"
+        className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-white/70 text-min font-semibold text-slate-600 transition hover:bg-white"
       >
         <Layers className="size-3.5" /> Aggiungi un progetto
       </button>

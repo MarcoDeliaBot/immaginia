@@ -253,7 +253,7 @@ export const SidebarRoutes = ({
               <div className="hidden lg:block">
                 <div className="nav-promo">
                   <p className="text-[13px] font-bold">✨ {t("dash.promo.title")}</p>
-                  <p className="mt-1 text-[12.5px] leading-4 text-violet-100">{t("dash.promo.body")}</p>
+                  <p className="mt-1 text-min leading-4 text-violet-100">{t("dash.promo.body")}</p>
                   <Link href="/genera-immagini" data-testid="sidebar-promo" className="nav-promo-cta">
                     {t("dash.promo.cta")}
                   </Link>

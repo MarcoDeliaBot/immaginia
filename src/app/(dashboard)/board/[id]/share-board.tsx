@@ -94,7 +94,7 @@ export const ShareBoard = ({
         type="button"
         data-testid="board-condividi"
         onClick={() => setAperto((v) => !v)}
-        className={`flex h-10 items-center gap-2 rounded-xl border px-3.5 text-[14.5px] font-semibold transition ${
+        className={`flex h-10 items-center gap-2 rounded-xl border px-3.5 text-nota font-semibold transition ${
           suFondoScuro
             ? "border-white/50 text-white hover:bg-white/15"
             : "border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -110,7 +110,7 @@ export const ShareBoard = ({
           className="absolute right-0 z-20 mt-2 w-[340px] rounded-2xl border bg-white p-4 shadow-xl"
         >
           <div className="mb-3 flex items-start justify-between gap-2">
-            <p className="text-[15.5px] font-bold text-slate-900">Chi vede questa bacheca</p>
+            <p className="text-base font-bold text-slate-900">Chi vede questa bacheca</p>
             <button
               type="button"
               onClick={() => setAperto(false)}
@@ -132,7 +132,7 @@ export const ShareBoard = ({
                   <span className="block truncate text-[14px] font-medium text-slate-800">
                     {m.nome ?? m.handle ?? m.email ?? "senza nome"}
                   </span>
-                  <span className="block text-[12.5px] text-slate-500">
+                  <span className="block text-min text-slate-500">
                     {m.ruolo === "proprietario"
                       ? "proprietario"
                       : m.ruolo === "lettore"
@@ -173,7 +173,7 @@ export const ShareBoard = ({
                   data-testid="condividi-ruolo"
                   value={ruolo}
                   onChange={(e) => setRuolo(e.target.value as "editor" | "lettore")}
-                  className="h-10 shrink-0 rounded-lg border px-2 text-[13.5px] outline-none"
+                  className="h-10 shrink-0 rounded-lg border px-2 text-min outline-none"
                 >
                   <option value="editor">modifica</option>
                   <option value="lettore">guarda</option>
@@ -184,12 +184,12 @@ export const ShareBoard = ({
                 data-testid="condividi-aggiungi"
                 onClick={() => void invita()}
                 disabled={!email.trim() || invio}
-                className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-[14.5px] font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+                className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary text-nota font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
               >
                 {invio ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
                 Aggiungi alla bacheca
               </button>
-              <p className="mt-2.5 text-[12.5px] leading-5 text-slate-500">
+              <p className="mt-2.5 text-min leading-5 text-slate-500">
                 Chi aggiungi la trova fra le sue bacheche. <b>Non si lavora
                 contemporaneamente</b>: se siete in due sulla stessa scheda vince
                 l&apos;ultima modifica, e ci si accorge ricaricando.

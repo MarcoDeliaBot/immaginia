@@ -208,7 +208,7 @@ export default function ContattiPage() {
                 data-testid="contatti-vuoto"
                 className="space-y-2 rounded-2xl border bg-white p-8 text-center"
               >
-                <p className="text-[15.5px] font-semibold text-slate-700">
+                <p className="text-base font-semibold text-slate-700">
                   {t(`contatti.vuoto.${scheda}` as never)}
                 </p>
                 <p className="text-[14px] text-muted-foreground">
@@ -270,7 +270,7 @@ export default function ContattiPage() {
                       </span>
                     </div>
 
-                    <p className="mt-3 whitespace-pre-wrap break-words text-[14.5px] leading-relaxed text-slate-700">
+                    <p className="mt-3 whitespace-pre-wrap break-words text-nota leading-relaxed text-slate-700">
                       {richiesta.messaggio}
                     </p>
 
@@ -341,7 +341,7 @@ export default function ContattiPage() {
 
                       {richiesta.stato === "in_attesa" &&
                         richiesta.verso === "inviata" && (
-                          <span className="inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground">
+                          <span className="inline-flex items-center gap-1.5 text-min text-muted-foreground">
                             <Clock className="size-4" /> {t("contatti.attesaRisposta")}
                           </span>
                         )}
@@ -352,7 +352,7 @@ export default function ContattiPage() {
             )}
             </div>
 
-            <p className="mt-6 flex items-start gap-2 rounded-2xl border bg-white p-4 text-[13.5px] leading-snug text-slate-600">
+            <p className="mt-6 flex items-start gap-2 rounded-2xl border bg-white p-4 text-min leading-snug text-slate-600">
               <Send className="mt-0.5 size-4 shrink-0 text-primary" />
               {t("contatti.pagina.nota")}
             </p>

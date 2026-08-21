@@ -122,11 +122,16 @@ const DEBITO_NOTO = [
   { pagina: "/rimuovi-sfondo", elemento: "span.crumb", colori: "#9A96AE su #FBF8F6", rapporto: 2.7, cosa: "briciola della pagina-strumento" },
 
   // Il grigio-ardesia di Tailwind (#64748B) sulla carta calda: 4,49 contro 4,5.
+  // Le due voci con `text-nota` si chiamavano `text-[14.5px]` fino al 21/8:
+  // la firma del debito e' il tag piu' le sue PRIME DUE classi, quindi
+  // ricondurre il mezzo pixel alla scala cambia anche la firma. Cambiata
+  // qui insieme al sorgente: se no il debito noto sparisce dall'elenco e
+  // torna a segnalarsi come una novita'.
   { pagina: "/beta", elemento: "a", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "collegamenti delle briciole" },
   { pagina: "/beta", elemento: "span", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "ultima briciola" },
   { pagina: "/beta", elemento: "span.sep", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "separatore delle briciole" },
-  { pagina: "/beta", elemento: "p.mt-8.text-[14.5px]", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "nota sui mesi guadagnati" },
-  { pagina: "/prova", elemento: "p.mt-3.text-[14.5px]", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "«nessuna carta, nessuna prova a tempo»" },
+  { pagina: "/beta", elemento: "p.mt-8.text-nota", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "nota sui mesi guadagnati" },
+  { pagina: "/prova", elemento: "p.mt-3.text-nota", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "«nessuna carta, nessuna prova a tempo»" },
   { pagina: "/rimuovi-sfondo", elemento: "a", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "collegamenti delle briciole" },
   { pagina: "/rimuovi-sfondo", elemento: "span", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "ultima briciola" },
   { pagina: "/rimuovi-sfondo", elemento: "span.sep", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "separatore delle briciole" },

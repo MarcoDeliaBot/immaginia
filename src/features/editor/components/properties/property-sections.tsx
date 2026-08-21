@@ -697,7 +697,7 @@ export const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
           </button>
         </Hint>
       </div>
-      <p className="text-[13.5px] text-muted-foreground">
+      <p className="text-min text-muted-foreground">
         {count <= 1
           ? t("props.align.one")
           : t("props.align.many", { count })}
@@ -797,13 +797,13 @@ export const BlendSection = ({
         </button>
       ))}
     </div>
-    <p className="mt-2 text-[13.5px] leading-6 text-slate-500">
+    <p className="mt-2 text-min leading-6 text-slate-500">
       {BLEND_MODES.find((mode) => mode.id === value)?.hint}
     </p>
     {notice && (
       <p
         data-testid="blend-notice"
-        className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13.5px] leading-6 text-amber-900"
+        className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-min leading-6 text-amber-900"
       >
         {notice}
       </p>

@@ -116,7 +116,7 @@ export const TemplateCard = ({
         </div>
       </div>
       <div className="space-y-1">
-        <p className="text-[14.5px] font-semibold leading-tight text-slate-900">
+        <p className="text-nota font-semibold leading-tight text-slate-900">
           {title}
         </p>
         {/* 13px, non 12: è il minimo della regola permanente sui testi. La

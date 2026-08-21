@@ -85,7 +85,7 @@ export default async function ProvaPage() {
         >
           Comincia gratis
         </Link>
-        <p className="mt-3 text-[14.5px] text-slate-500">
+        <p className="mt-3 text-nota text-slate-500">
           Nessuna carta, nessuna prova a tempo. Se poi ti serve il Pro costa{" "}
           {euro(PREZZO_MESE)} € al mese — contro i {CANVA_PRO_MESE} € al mese di
           Canva Pro.
@@ -99,7 +99,7 @@ export default async function ProvaPage() {
           "Genera immagini con l'AI",
           "Esporta senza filigrana",
         ].map((r) => (
-          <li key={r} className="flex gap-2 text-[16.5px] leading-7 text-slate-700">
+          <li key={r} className="flex gap-2 text-base leading-7 text-slate-700">
             <span aria-hidden="true" className="mt-0.5 text-emerald-600">
               ✓
             </span>

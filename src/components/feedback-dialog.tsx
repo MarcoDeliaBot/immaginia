@@ -81,7 +81,7 @@ export const FeedbackDialog = ({
             <X className="size-4" />
           </button>
         </div>
-        <p className="mt-1.5 text-[13.5px] leading-snug text-muted-foreground">
+        <p className="mt-1.5 text-min leading-snug text-muted-foreground">
           {t("feedback.desc")}
         </p>
         <textarea

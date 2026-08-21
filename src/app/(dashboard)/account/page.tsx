@@ -448,7 +448,7 @@ const AccountPage = () => {
           <div className="min-w-0 flex-1 space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-slate-600">
                   {t("account.firstName")}
                 </label>
                 <input
@@ -460,7 +460,7 @@ const AccountPage = () => {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-slate-600">
                   {t("account.lastName")}
                 </label>
                 <input
@@ -474,7 +474,7 @@ const AccountPage = () => {
             </div>
 
             <div>
-              <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              <label className="mb-1 block text-min font-medium text-slate-600">
                 {t("account.usageTitle")}
               </label>
               <select
@@ -495,7 +495,7 @@ const AccountPage = () => {
             {/* dati PRIVATI: data di nascita + gender (Tranche 1) */}
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-slate-600">
                   {t("account.birthdate")}
                 </label>
                 <input
@@ -513,7 +513,7 @@ const AccountPage = () => {
                 )}
               </div>
               <div>
-                <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                <label className="mb-1 block text-min font-medium text-slate-600">
                   {t("account.genderTitle")}
                 </label>
                 <select
@@ -571,7 +571,7 @@ const AccountPage = () => {
         <div className="space-y-4">
           {/* @handle con check disponibilità live */}
           <div>
-            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-slate-600">
               {t("account.handle")}
             </label>
             <div
@@ -620,7 +620,7 @@ const AccountPage = () => {
 
           {/* bio */}
           <div>
-            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-slate-600">
               {t("account.bio")}
             </label>
             <textarea
@@ -638,7 +638,7 @@ const AccountPage = () => {
           <div className="grid gap-4 sm:grid-cols-2">
             {/* email pubblica (opt-in) */}
             <div>
-              <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              <label className="mb-1 block text-min font-medium text-slate-600">
                 {t("account.publicEmail")}
               </label>
               <input
@@ -656,7 +656,7 @@ const AccountPage = () => {
             </div>
             {/* paese */}
             <div>
-              <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              <label className="mb-1 block text-min font-medium text-slate-600">
                 {t("account.country")}
               </label>
               <select
@@ -679,7 +679,7 @@ const AccountPage = () => {
 
           {/* sito + link social */}
           <div>
-            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-slate-600">
               {t("account.website")}
             </label>
             <input
@@ -692,7 +692,7 @@ const AccountPage = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+            <label className="mb-1 block text-min font-medium text-slate-600">
               {t("account.links")}
             </label>
             <div className="space-y-2">

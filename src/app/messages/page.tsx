@@ -189,7 +189,7 @@ function MessagesInner() {
               ) : threads.length === 0 ? (
                 <div data-testid="msgs-empty" className="p-5 text-center space-y-2 pt-14">
                   <p className="text-[15px] font-semibold text-slate-700">{t("messages.empty")}</p>
-                  <p className="text-[13.5px] text-muted-foreground">{t("messages.emptyDesc")}</p>
+                  <p className="text-min text-muted-foreground">{t("messages.emptyDesc")}</p>
                 </div>
               ) : (
                 threads.map((th) => (
@@ -212,7 +212,7 @@ function MessagesInner() {
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[14.5px] font-semibold text-slate-800 truncate">
+                      <span className="block text-nota font-semibold text-slate-800 truncate">
                         {th.name ?? `@${th.handle}`}
                       </span>
                       <span className="block text-[13px] text-muted-foreground truncate">
@@ -235,7 +235,7 @@ function MessagesInner() {
             {/* chat */}
             <section className={cn("min-h-0 min-w-0 flex-col", sel ? "flex" : "hidden md:flex")}>
               {!sel ? (
-                <div className="flex-1 grid place-items-center text-[14.5px] text-muted-foreground p-6 text-center">
+                <div className="flex-1 grid place-items-center text-nota text-muted-foreground p-6 text-center">
                   {t("messages.select")}
                 </div>
               ) : loadingThread && !view ? (
@@ -280,7 +280,7 @@ function MessagesInner() {
                           data-testid="msg-item"
                           data-mine={m.mine ? "1" : "0"}
                           className={cn(
-                            "max-w-[75%] rounded-2xl px-3.5 py-2 text-[14.5px] leading-snug whitespace-pre-wrap break-words",
+                            "max-w-[75%] rounded-2xl px-3.5 py-2 text-nota leading-snug whitespace-pre-wrap break-words",
                             m.mine
                               ? "ml-auto grad-magia text-white rounded-br-md"
                               : "bg-slate-100 text-slate-800 rounded-bl-md",
@@ -308,7 +308,7 @@ function MessagesInner() {
                       placeholder={t("messages.placeholder")}
                       rows={1}
                       maxLength={1000}
-                      className="min-w-0 flex-1 resize-none rounded-xl border bg-white px-3 py-2.5 text-[14.5px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition disabled:opacity-50 sm:px-3.5"
+                      className="min-w-0 flex-1 resize-none rounded-xl border bg-white px-3 py-2.5 text-nota outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition disabled:opacity-50 sm:px-3.5"
                     />
                     <button
                       type="button"

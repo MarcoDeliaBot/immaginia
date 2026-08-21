@@ -122,7 +122,7 @@ export const SubscriptionModal = () => {
         {!PIANI_A_PAGAMENTO_ATTIVI && (
           <p
             data-testid="paywall-non-acquistabile"
-            className="mx-auto rounded-full bg-amber-100 px-3 py-1 text-[12.5px] font-semibold text-amber-900"
+            className="mx-auto rounded-full bg-amber-100 px-3 py-1 text-min font-semibold text-amber-900"
           >
             {t("pro.beta.pill")}
           </p>
@@ -153,7 +153,7 @@ export const SubscriptionModal = () => {
               // peggio. Incolonnati, la riga non si spezza e le due linguette
               // restano alte uguali.
               className={cn(
-                "flex flex-1 flex-col items-center justify-center rounded-full px-2 py-1.5 text-[13.5px] font-semibold leading-tight transition",
+                "flex flex-1 flex-col items-center justify-center rounded-full px-2 py-1.5 text-min font-semibold leading-tight transition",
                 periodo === quale
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-500 hover:text-slate-700",
@@ -188,7 +188,7 @@ export const SubscriptionModal = () => {
               {t("pro.prezzo.alMese")}
             </span>
           </p>
-          <p className="mt-1 text-[13.5px] text-slate-600" data-testid="paywall-nota">
+          <p className="mt-1 text-min text-slate-600" data-testid="paywall-nota">
             {annuale
               ? t("pro.prezzo.notaAnnuale", {
                   totale: euro(PREZZO_ANNO),

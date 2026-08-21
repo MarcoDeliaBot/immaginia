@@ -312,7 +312,7 @@ export const GruppoAspetto = ({
                   editor?.setImageFrame(f.value);
                 }}
                 className={cn(
-                  "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
+                  "text-min rounded-md border px-1 py-1.5 transition leading-tight",
                   frame === f.value
                     ? "border-primary bg-primary text-white"
                     : "hover:border-primary/50",
@@ -359,7 +359,7 @@ export const GruppoAspetto = ({
                   data-testid={`img-shadow-${mode}`}
                   onClick={() => shadow.apply(mode)}
                   className={cn(
-                    "text-[13.5px] rounded-md border px-1 py-2 transition leading-tight",
+                    "text-min rounded-md border px-1 py-2 transition leading-tight",
                     shadow.mode === mode
                       ? "border-primary bg-primary text-white"
                       : "hover:border-primary/50",

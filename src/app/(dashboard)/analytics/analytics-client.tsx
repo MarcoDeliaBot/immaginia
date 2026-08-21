@@ -91,7 +91,7 @@ export const AnalyticsClient = () => {
                 type="button"
                 data-testid={`analytics-periodo-${p}`}
                 onClick={() => setPeriodo(p)}
-                className={`rounded-full px-3.5 py-1.5 text-[13.5px] font-semibold transition ${
+                className={`rounded-full px-3.5 py-1.5 text-min font-semibold transition ${
                   periodo === p
                     ? "bg-white text-slate-900 shadow-sm"
                     : "text-slate-500 hover:text-slate-800"
@@ -149,14 +149,14 @@ export const AnalyticsClient = () => {
                 <p className="mt-3 text-[28px] font-bold leading-none tabular-nums text-slate-900">
                   {valore}
                 </p>
-                <p className="mt-1.5 text-[13.5px] text-slate-600">{t(chiave)}</p>
+                <p className="mt-1.5 text-min text-slate-600">{t(chiave)}</p>
               </div>
             ))}
           </section>
 
           <section className="grid gap-4 lg:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="text-[13.5px] font-semibold text-slate-600">
+              <p className="text-min font-semibold text-slate-600">
                 {t("an.openRate")}
               </p>
               <p
@@ -185,7 +185,7 @@ export const AnalyticsClient = () => {
               >
                 {analisi.totali.esportazioni}
               </p>
-              <p className="mt-1.5 text-[13.5px] text-slate-600">{t("an.exports")}</p>
+              <p className="mt-1.5 text-min text-slate-600">{t("an.exports")}</p>
               <p className="mt-1 text-[13px] text-slate-500">{t("an.exportsHint")}</p>
             </div>
           </section>
@@ -200,7 +200,7 @@ export const AnalyticsClient = () => {
               <h2 className="text-[16px] font-bold text-slate-900">
                 {t("an.neverOpened", { n: String(senzaAperture.length) })}
               </h2>
-              <p className="mt-1 text-[13.5px] leading-6 text-slate-700">
+              <p className="mt-1 text-min leading-6 text-slate-700">
                 {t("an.neverOpenedWhy")}
               </p>
             </section>
@@ -255,11 +255,11 @@ export const AnalyticsClient = () => {
                               )}
                             </span>
                             <span className="min-w-0">
-                              <span className="block truncate text-[14.5px] font-semibold text-slate-900">
+                              <span className="block truncate text-nota font-semibold text-slate-900">
                                 {riga.titolo}
                               </span>
                               {riga.pubblicatoIl && (
-                                <span className="block text-[12.5px] text-slate-500">
+                                <span className="block text-min text-slate-500">
                                   {t("an.published")} · {riga.pubblicatoIl}
                                 </span>
                               )}

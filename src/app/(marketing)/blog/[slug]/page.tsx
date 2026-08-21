@@ -94,7 +94,7 @@ export default async function ArticoloPage({
         </header>
 
         <article className="mt-10">
-          <p className="text-[13.5px] font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-min font-semibold uppercase tracking-wide text-slate-500">
             {dataLeggibile(a.data, a.lang)}
           </p>
           <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">

@@ -170,7 +170,7 @@ export const ContactDialog = ({
             <h2 id="contact-title" className="text-[18px] font-bold text-slate-900">
               {t("contatti.titolo", { nome: nome || `@${handle}` })}
             </h2>
-            <p className="text-[13.5px] text-muted-foreground">
+            <p className="text-min text-muted-foreground">
               {t("contatti.sottotitolo")}
             </p>
           </div>
@@ -237,7 +237,7 @@ export const ContactDialog = ({
 
         <p
           data-testid="contact-privacy"
-          className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-[13.5px] leading-snug text-emerald-800"
+          className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-min leading-snug text-emerald-800"
         >
           <ShieldCheck className="mt-0.5 size-4 shrink-0" />
           {t("contatti.privacy")}
@@ -247,7 +247,7 @@ export const ContactDialog = ({
           <p
             data-testid="contact-error"
             role="alert"
-            className="rounded-xl bg-red-50 p-3 text-[13.5px] leading-snug text-red-700"
+            className="rounded-xl bg-red-50 p-3 text-min leading-snug text-red-700"
           >
             {errore}
           </p>

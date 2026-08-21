@@ -144,7 +144,7 @@ export const CockpitHeader = ({
       {hour !== null && name && (
         <p
           data-testid="cockpit-greeting"
-          className="mb-3 text-[14.5px] font-medium text-slate-500"
+          className="mb-3 text-nota font-medium text-slate-500"
         >
           {t(greetingKey(hour), { name })}
         </p>
@@ -156,7 +156,7 @@ export const CockpitHeader = ({
           className="mt-4 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm"
           data-testid="format-results"
         >
-          <p className="px-2 pb-2 text-[13.5px] font-semibold text-slate-500">
+          <p className="px-2 pb-2 text-min font-semibold text-slate-500">
             {t("dash.formats.title")}
           </p>
           <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -179,7 +179,7 @@ export const CockpitHeader = ({
                   <span className="block truncate text-[15px] font-semibold text-slate-800">
                     {t(format.key)}
                   </span>
-                  <span className="block text-[13.5px] tabular-nums text-slate-500">
+                  <span className="block text-min tabular-nums text-slate-500">
                     {format.w} × {format.h} px
                   </span>
                 </span>

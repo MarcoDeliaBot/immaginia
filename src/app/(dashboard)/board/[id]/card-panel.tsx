@@ -462,7 +462,7 @@ export const CardPanel = ({
                 placeholder="Cosa c'è da fare, e cosa serve per farlo…"
                 onChange={(e) => setDescrizione(e.target.value)}
                 onBlur={() => descrizione !== carta.descrizione && salva({ descrizione })}
-                className="w-full rounded-xl border p-3 text-[14.5px] leading-6 text-slate-800 outline-none focus:border-primary"
+                className="w-full rounded-xl border p-3 text-nota leading-6 text-slate-800 outline-none focus:border-primary"
               />
             </div>
 
@@ -530,12 +530,12 @@ export const CardPanel = ({
                             (e.target as HTMLInputElement).blur();
                           }
                         }}
-                        className="min-w-0 flex-1 rounded-md border border-primary/60 px-2 py-0.5 text-[14.5px] outline-none"
+                        className="min-w-0 flex-1 rounded-md border border-primary/60 px-2 py-0.5 text-nota outline-none"
                       />
                     ) : (
                       <span
                         className={cn(
-                          "min-w-0 flex-1 text-[14.5px]",
+                          "min-w-0 flex-1 text-nota",
                           v.fatta ? "text-slate-400 line-through" : "text-slate-800",
                         )}
                       >
@@ -575,7 +575,7 @@ export const CardPanel = ({
                   placeholder="Aggiungi una cosa da fare e premi Invio"
                   onChange={(e) => setNuovaVoce(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && void aggiungiVoce()}
-                  className="mt-2 w-full rounded-lg border px-3 py-2 text-[14.5px] outline-none focus:border-primary"
+                  className="mt-2 w-full rounded-lg border px-3 py-2 text-nota outline-none focus:border-primary"
                 />
               )}
             </div>
@@ -606,11 +606,11 @@ export const CardPanel = ({
                         href={a.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block truncate text-[14.5px] font-medium text-slate-800 hover:underline"
+                        className="block truncate text-nota font-medium text-slate-800 hover:underline"
                       >
                         {a.nome}
                       </a>
-                      <span className="block text-[12.5px] text-slate-500">{peso(a.peso)}</span>
+                      <span className="block text-min text-slate-500">{peso(a.peso)}</span>
                     </span>
                     {/* La copertina si SCEGLIE fra gli allegati, come su Trello:
                         e' una cosa diversa da «quali file ci sono». */}
@@ -651,7 +651,7 @@ export const CardPanel = ({
                     appearance={{
                       button:
                         "h-9 w-full rounded-lg border bg-white text-[14px] font-semibold text-slate-700 hover:border-primary/50",
-                      allowedContent: "text-[12.5px] text-slate-500",
+                      allowedContent: "text-min text-slate-500",
                     }}
                     content={{ button: "Allega un file" }}
                     onClientUploadComplete={async (res) => {
@@ -690,7 +690,7 @@ export const CardPanel = ({
                 value={nuovoCommento}
                 placeholder="Scrivi un commento…"
                 onChange={(e) => setNuovoCommento(e.target.value)}
-                className="w-full rounded-xl border p-3 text-[14.5px] outline-none focus:border-primary"
+                className="w-full rounded-xl border p-3 text-nota outline-none focus:border-primary"
               />
               {nuovoCommento.trim() && (
                 <button
@@ -712,7 +712,7 @@ export const CardPanel = ({
                       <span className="block text-[14px] font-semibold text-slate-900">
                         {m.autore || "Qualcuno"}
                       </span>
-                      <span className="block whitespace-pre-wrap text-[14.5px] text-slate-700">
+                      <span className="block whitespace-pre-wrap text-nota text-slate-700">
                         {m.testo}
                       </span>
                     </span>

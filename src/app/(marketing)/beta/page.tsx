@@ -114,8 +114,8 @@ export default async function BetaPage() {
 
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <div>
-            <h3 className="text-[15.5px] font-bold text-emerald-700">Conta</h3>
-            <ul className="mt-2 space-y-2 text-[15.5px] leading-6 text-slate-700">
+            <h3 className="text-base font-bold text-emerald-700">Conta</h3>
+            <ul className="mt-2 space-y-2 text-base leading-6 text-slate-700">
               <li>«Il pulsante X non fa niente se prima faccio Y»</li>
               <li>«Su telefono questo testo esce dallo schermo»</li>
               <li>«Mi aspettavo che salvasse, e invece ho perso il lavoro»</li>
@@ -123,8 +123,8 @@ export default async function BetaPage() {
             </ul>
           </div>
           <div>
-            <h3 className="text-[15.5px] font-bold text-slate-500">Non conta</h3>
-            <ul className="mt-2 space-y-2 text-[15.5px] leading-6 text-slate-600">
+            <h3 className="text-base font-bold text-slate-500">Non conta</h3>
+            <ul className="mt-2 space-y-2 text-base leading-6 text-slate-600">
               <li>«Bello», «Bravi», «Continuate così»</li>
               <li>«Non mi piace il viola»</li>
               <li>La stessa cosa segnalata due volte</li>
@@ -140,7 +140,7 @@ export default async function BetaPage() {
             promettere una cosa che il contratto esclude. Tacerlo sarebbe
             peggio: chi ne manda cinque aspetterebbe dodici mesi che non
             arrivano. */}
-        <p className="mt-5 text-[15.5px] leading-7 text-slate-700">
+        <p className="mt-5 text-base leading-7 text-slate-700">
           <strong>E le idee?</strong> Le vogliamo, e le leggiamo tutte — ma non
           contano per i mesi: la terza condizione chiede una funzione che esista
           già. Per quelle c&apos;è la{" "}
@@ -149,7 +149,7 @@ export default async function BetaPage() {
           </Link>
           , dove si vota cosa costruiamo prima.
         </p>
-        <p className="mt-3 text-[15.5px] leading-7 text-slate-700">
+        <p className="mt-3 text-base leading-7 text-slate-700">
           Lo diciamo prima perché è giusto: senza un criterio scritto, «feedback
           vero» diventa una promessa che qualcuno si sente tradire — e avrebbe
           ragione.
@@ -180,19 +180,19 @@ export default async function BetaPage() {
         <Link
           href="/sign-up"
           data-testid="beta-cta"
-          className="rounded-xl bg-violet-600 px-5 py-3 text-[15.5px] font-semibold text-white transition hover:brightness-110"
+          className="rounded-xl bg-violet-600 px-5 py-3 text-base font-semibold text-white transition hover:brightness-110"
         >
           Crea un account gratis
         </Link>
         <Link
           href="/roadmap"
-          className="rounded-xl border px-5 py-3 text-[15.5px] font-semibold text-slate-800 transition hover:border-primary/50"
+          className="rounded-xl border px-5 py-3 text-base font-semibold text-slate-800 transition hover:border-primary/50"
         >
           Guarda cosa stiamo costruendo
         </Link>
       </div>
 
-      <p className="mt-8 text-[14.5px] leading-6 text-slate-500">
+      <p className="mt-8 text-nota leading-6 text-slate-500">
         {/* ⚠️ Qui c'era `euro(SCALA_BETA[1].mesi)`: il formattatore di VALUTA
             applicato a un numero di MESI. Rendeva «12» per combinazione —
             `euro(12)` passa da `euroDaCentesimi(1200)` — quindi la pagina era

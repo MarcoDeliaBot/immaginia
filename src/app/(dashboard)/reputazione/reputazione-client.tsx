@@ -211,7 +211,7 @@ export const ReputazioneClient = () => {
                 {entry.points > 0 ? "+" : ""}
                 {entry.points}
               </span>
-              <span className="w-full text-[13.5px] leading-5 text-slate-500">{entry.why}</span>
+              <span className="w-full text-min leading-5 text-slate-500">{entry.why}</span>
             </li>
           ))}
         </ul>
@@ -284,7 +284,7 @@ export const ReputazioneClient = () => {
                 <p className="mt-2 text-[14px] leading-6 text-slate-800">{critique.strength}</p>
                 <p className="mt-1 text-[14px] leading-6 text-slate-600">{critique.suggestion}</p>
                 {critique.helpful ? (
-                  <p className="mt-2 text-[13.5px] font-medium text-emerald-700">
+                  <p className="mt-2 text-min font-medium text-emerald-700">
                     {t("rep.helpfulDone")}
                   </p>
                 ) : (
@@ -292,7 +292,7 @@ export const ReputazioneClient = () => {
                     type="button"
                     data-testid={`critique-helpful-${critique.id}`}
                     onClick={() => void markHelpful(critique.id)}
-                    className="mt-2 rounded-lg border border-slate-300 px-3 py-1.5 text-[13.5px] font-medium text-slate-700 hover:bg-slate-50"
+                    className="mt-2 rounded-lg border border-slate-300 px-3 py-1.5 text-min font-medium text-slate-700 hover:bg-slate-50"
                   >
                     {t("rep.helpful")}
                   </button>
@@ -345,7 +345,7 @@ export const ReputazioneClient = () => {
                   )
                 }
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-[13.5px] transition",
+                  "rounded-full border px-3 py-1.5 text-min transition",
                   active
                     ? "border-slate-900 bg-slate-900 text-white"
                     : "border-slate-300 text-slate-700 hover:bg-slate-50",
@@ -446,18 +446,18 @@ const BriefsSection = ({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[15px] font-medium text-slate-900">{brief.title}</span>
-                <span className="text-[13.5px] text-slate-600">
+                <span className="text-min text-slate-600">
                   {brief.deadlineDays} {t("rep.briefDeadline").toLowerCase()}
                 </span>
               </div>
               {brief.description && (
                 <p className="mt-1 text-[14px] leading-6 text-slate-700">{brief.description}</p>
               )}
-              <p className="mt-1 text-[13.5px] text-slate-600">{brief.skills.join(" · ")}</p>
+              <p className="mt-1 text-min text-slate-600">{brief.skills.join(" · ")}</p>
               {brief.fitsYou && (
                 <p
                   data-testid={`brief-fits-${brief.id}`}
-                  className="mt-1 text-[13.5px] font-medium text-emerald-800"
+                  className="mt-1 text-min font-medium text-emerald-800"
                 >
                   {t("rep.fitsYou")} — {brief.reasons[0]}
                 </p>
@@ -504,7 +504,7 @@ const BriefsSection = ({
                   )
                 }
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-[13.5px] transition",
+                  "rounded-full border px-3 py-1.5 text-min transition",
                   active
                     ? "border-slate-900 bg-slate-900 text-white"
                     : "border-slate-300 text-slate-700 hover:bg-slate-50",

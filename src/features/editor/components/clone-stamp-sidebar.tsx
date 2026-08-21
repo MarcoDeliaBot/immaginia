@@ -301,7 +301,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           ))}
         </div>
         {modo === "cancella" && (
-          <p className="-mt-1 text-[13.5px] leading-6 text-slate-500">
+          <p className="-mt-1 text-min leading-6 text-slate-500">
             {t("stamp.mode.erase.hint")}
           </p>
         )}
@@ -321,7 +321,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           </span>
         </label>
 
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
           <Link2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           {t("stamp.preview")}
         </p>
@@ -344,7 +344,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           testid="stamp-hardness"
           onChange={setHardness}
         />
-        <p className="-mt-3 text-[13.5px] leading-6 text-slate-500">
+        <p className="-mt-3 text-min leading-6 text-slate-500">
           {t("stamp.hardness.hint")}
         </p>
         <SliderField
@@ -356,15 +356,15 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           testid="stamp-flow"
           onChange={setFlow}
         />
-        <p className="-mt-3 text-[13.5px] leading-6 text-slate-500">
+        <p className="-mt-3 text-min leading-6 text-slate-500">
           {t("stamp.flow.hint")}
         </p>
 
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
           <Stamp className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           {t("stamp.undo")}
         </p>
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
           <Keyboard className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <span>
             {t("stamp.keys")}
@@ -378,8 +378,8 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
             data-testid="stamp-retouch"
             className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3"
           >
-            <p className="text-[14.5px] font-semibold text-slate-800">{t("stamp.layer")}</p>
-            <p className="text-[13.5px] leading-6 text-slate-600">{t("stamp.layer.hint")}</p>
+            <p className="text-nota font-semibold text-slate-800">{t("stamp.layer")}</p>
+            <p className="text-min leading-6 text-slate-600">{t("stamp.layer.hint")}</p>
             <SliderField
               label={t("stamp.layer.opacity")}
               value={Math.round(ritocco.opacity * 100)}

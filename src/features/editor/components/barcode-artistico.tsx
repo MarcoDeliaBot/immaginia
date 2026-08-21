@@ -108,7 +108,7 @@ const Cursore = ({
   formatta?: (v: number) => string;
 }) => (
   <label className="mt-3 block">
-    <span className="flex items-baseline justify-between text-[13.5px] font-medium text-slate-700">
+    <span className="flex items-baseline justify-between text-min font-medium text-slate-700">
       {etichetta}
       <span className="text-[13px] text-slate-500">{formatta ? formatta(valore) : valore}</span>
     </span>
@@ -138,7 +138,7 @@ const Interruttore = ({
   onChange: (v: boolean) => void;
 }) => (
   <label className="mt-3 flex items-center justify-between gap-2">
-    <span className="text-[13.5px] font-medium text-slate-700">{etichetta}</span>
+    <span className="text-min font-medium text-slate-700">{etichetta}</span>
     <button
       type="button"
       role="switch"
@@ -352,7 +352,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                   <Miniatura sagoma={s} />
                   {/* Lo stato scelto non è solo un colore: c'è anche il grassetto,
                       perché chi non distingue i colori deve poterlo vedere. */}
-                  <span className={cn("text-[12.5px] leading-4", attiva && "font-bold")}>
+                  <span className={cn("text-min leading-4", attiva && "font-bold")}>
                     {t(s.labelKey)}
                   </span>
                 </button>
@@ -417,7 +417,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
           <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("bc.logoHint")}</p>
 
           {erroreFile && (
-            <p data-testid="bc-logo-errore" role="alert" className="mt-2 text-[13.5px] leading-6 text-rose-600">
+            <p data-testid="bc-logo-errore" role="alert" className="mt-2 text-min leading-6 text-rose-600">
               {erroreFile}
             </p>
           )}
@@ -429,7 +429,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
 
           {forma?.originalFileName && (
             <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2">
-              <span className="truncate text-[13.5px] text-slate-700" data-testid="bc-logo-nome">
+              <span className="truncate text-min text-slate-700" data-testid="bc-logo-nome">
                 {forma.originalFileName}
               </span>
               <button

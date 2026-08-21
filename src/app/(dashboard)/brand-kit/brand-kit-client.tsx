@@ -231,7 +231,7 @@ export const BrandKitClient = () => {
       {/* ── COLORI ─────────────────────────────────────────────────────────── */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <h2 className="text-[18px] font-bold text-slate-900">{t("brand.colors")}</h2>
-        <p className="mt-1 text-[13.5px] text-slate-600">
+        <p className="mt-1 text-min text-slate-600">
           {t("brand.colorsHint", { n: String(MAX_COLORI) })}
         </p>
 
@@ -305,7 +305,7 @@ export const BrandKitClient = () => {
       <section className="grid gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="text-[18px] font-bold text-slate-900">{t("brand.logo")}</h2>
-          <p className="mt-1 text-[13.5px] text-slate-600">{t("brand.logoHint")}</p>
+          <p className="mt-1 text-min text-slate-600">{t("brand.logoHint")}</p>
           <div className="mt-4 flex items-center gap-4">
             <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-[#f5f6fa]">
               {kit.logoUrl ? (
@@ -333,7 +333,7 @@ export const BrandKitClient = () => {
                   type="button"
                   data-testid="brand-logo-remove"
                   onClick={() => aggiorna({ logoUrl: null })}
-                  className="flex items-center gap-1.5 text-[13.5px] font-medium text-slate-500 transition hover:text-slate-800"
+                  className="flex items-center gap-1.5 text-min font-medium text-slate-500 transition hover:text-slate-800"
                 >
                   <Trash2 className="size-4" />
                   {t("brand.logoRemove")}
@@ -342,7 +342,7 @@ export const BrandKitClient = () => {
             </div>
           </div>
 
-          <label className="mt-5 block text-[13.5px] font-semibold text-slate-700">
+          <label className="mt-5 block text-min font-semibold text-slate-700">
             {t("brand.name")}
             <input
               type="text"
@@ -365,7 +365,7 @@ export const BrandKitClient = () => {
                 ["fontTesto", "brand.fontBody", "brand-font-body"],
               ] as const
             ).map(([campo, etichetta, testId]) => (
-              <label key={campo} className="block text-[13.5px] font-semibold text-slate-700">
+              <label key={campo} className="block text-min font-semibold text-slate-700">
                 {t(etichetta)}
                 <select
                   data-testid={testId}
@@ -390,7 +390,7 @@ export const BrandKitClient = () => {
       {/* ── CONTATTI ───────────────────────────────────────────────────────── */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <h2 className="text-[18px] font-bold text-slate-900">{t("brand.contacts")}</h2>
-        <p className="mt-1 text-[13.5px] text-slate-600">{t("brand.contactsHint")}</p>
+        <p className="mt-1 text-min text-slate-600">{t("brand.contactsHint")}</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {(
             [
@@ -399,7 +399,7 @@ export const BrandKitClient = () => {
               ["sito", "brand.site", "brand-site", "text"],
             ] as const
           ).map(([campo, etichetta, testId, tipo]) => (
-            <label key={campo} className="block text-[13.5px] font-semibold text-slate-700">
+            <label key={campo} className="block text-min font-semibold text-slate-700">
               {t(etichetta)}
               <input
                 type={tipo}

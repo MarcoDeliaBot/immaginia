@@ -21,7 +21,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { TextAlign, TextAnimation, TextOverlay } from "./types";
 
-const CAMPI = "text-[13.5px] font-medium text-slate-600";
+const CAMPI = "text-min font-medium text-slate-600";
 
 const COLORI = ["#ffffff", "#000000", "#FDE047", "#F97316", "#EF4444", "#22C55E", "#3B82F6"];
 
@@ -237,7 +237,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
         </div>
       </div>
 
-      <label className="flex h-11 cursor-pointer items-center gap-2 text-[13.5px] text-slate-600">
+      <label className="flex h-11 cursor-pointer items-center gap-2 text-min text-slate-600">
         <input
           type="checkbox"
           data-testid="video-text-outline"
@@ -248,7 +248,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
         {t("video.textOutline")}
       </label>
 
-      <p className="text-[12.5px] leading-4 text-slate-500">
+      <p className="text-min leading-4 text-slate-500">
         {t("video.textHint")}
         {duration > 0 && overlay.end > duration && (
           <span className="mt-1 block text-amber-600">

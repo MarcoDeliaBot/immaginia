@@ -209,13 +209,13 @@ export const PremiClient = () => {
             {invito && (
               <p className="mt-1.5 break-all text-[13px] text-slate-500">{invito}</p>
             )}
-            <p className="mt-3 text-[14.5px] text-slate-700" data-testid="premi-conteggio">
+            <p className="mt-3 text-nota text-slate-700" data-testid="premi-conteggio">
               <strong>{dati.invitati}</strong> iscritti col tuo codice ·{" "}
               <strong>{dati.invitatiPaganti}</strong> si sono abbonati
             </p>
           </div>
         ) : (
-          <p className="mt-4 rounded-lg bg-amber-50 p-3 text-[14.5px] text-amber-800">
+          <p className="mt-4 rounded-lg bg-amber-50 p-3 text-nota text-amber-800">
             Il programma non è ancora attivo su questo account.
           </p>
         )}
@@ -240,7 +240,7 @@ export const PremiClient = () => {
                 data-testid="premi-usa"
                 disabled={codiceScritto.trim().length < 5}
                 onClick={() => void usaCodice()}
-                className="rounded-lg bg-primary px-4 py-2 text-[14.5px] font-semibold text-white disabled:opacity-50"
+                className="rounded-lg bg-primary px-4 py-2 text-nota font-semibold text-white disabled:opacity-50"
               >
                 Usa il codice
               </button>
@@ -306,7 +306,7 @@ export const PremiClient = () => {
           })}
         </div>
 
-        <p className="mt-3 text-[14.5px] text-slate-700" data-testid="premi-segnalazioni">
+        <p className="mt-3 text-nota text-slate-700" data-testid="premi-segnalazioni">
           <strong>{dati?.segnalazioniAccettate ?? 0}</strong> segnalazioni accettate
           {dati?.prossimo && (
             <>
@@ -336,7 +336,7 @@ export const PremiClient = () => {
                   key={s.id}
                   data-testid="premi-mia-segnalazione"
                   data-esito={esito}
-                  className="text-[14.5px] leading-6"
+                  className="text-nota leading-6"
                 >
                   <span className="text-slate-500 tabular-nums">{s.quando}</span>{" "}
                   <span className="text-slate-700">«{s.estratto}»</span>

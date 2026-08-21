@@ -112,7 +112,7 @@ export const PreferenzaContatti = () => {
             data-testid={`contatti-scelta-${valore}`}
             data-scelta={scelta === valore ? "1" : "0"}
             className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-[14.5px] transition",
+              "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-nota transition",
               scelta === valore
                 ? "border-primary/50 bg-primary/5 font-medium text-slate-900"
                 : "bg-white text-slate-700 hover:border-primary/30",

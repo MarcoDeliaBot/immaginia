@@ -137,7 +137,7 @@ export const GeneraMusica = ({ onCanzone }: Props) => {
       <p className="text-[13px] font-semibold text-slate-700">Oppure generala con l&apos;AI</p>
 
       {quota && (
-        <p className="mt-1 text-[12.5px] text-slate-500" data-testid="musica-quota">
+        <p className="mt-1 text-min text-slate-500" data-testid="musica-quota">
           Te ne restano <strong>{quota.restanti}</strong> di {quota.disponibili} questo mese
           {!quota.bonusSbloccato && quota.restanti > 0
             ? ", e finendole ne arrivano altre 10"
@@ -155,7 +155,7 @@ export const GeneraMusica = ({ onCanzone }: Props) => {
         className="mt-2 h-11 w-full rounded-lg border px-3 text-[16px]"
       />
 
-      <label className="mt-2 block text-[12.5px] text-slate-500">
+      <label className="mt-2 block text-min text-slate-500">
         Durata: <strong>{secondi}s</strong>
         <input
           type="range"

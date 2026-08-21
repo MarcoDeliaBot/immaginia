@@ -181,7 +181,7 @@ export const SavedView = () => {
             data-testid="col-chip"
             onClick={() => setActive(col.id)}
             className={cn(
-              "h-9 px-3.5 rounded-full text-[13.5px] font-medium inline-flex items-center gap-1.5 transition border",
+              "h-9 px-3.5 rounded-full text-min font-medium inline-flex items-center gap-1.5 transition border",
               active === col.id
                 ? "grad-magia text-white border-transparent shadow-sm"
                 : "bg-white text-slate-600 hover:border-primary/40",
@@ -212,7 +212,7 @@ export const SavedView = () => {
           <Loader2 className="size-6 animate-spin" />
         </div>
       ) : items.length === 0 ? (
-        <p data-testid="saved-col-empty" className="text-[14.5px] text-muted-foreground py-10 text-center">
+        <p data-testid="saved-col-empty" className="text-nota text-muted-foreground py-10 text-center">
           {t("gallery.saved.emptyDesc")}
         </p>
       ) : (

@@ -228,7 +228,7 @@ export const BackgroundSidebar = ({
       {conFoto && (
         <div className="px-4 pt-3" data-testid="bg-photo-set">
           <div className="rounded-xl bg-slate-100 px-3 py-2.5">
-            <p className="flex items-start gap-2 text-[13.5px] leading-5 text-slate-700">
+            <p className="flex items-start gap-2 text-min leading-5 text-slate-700">
               <Lock className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden="true" />
               {inModifica ? t("bg.photo.editing") : t("bg.photo.locked")}
             </p>
@@ -449,7 +449,7 @@ export const BackgroundSidebar = ({
                     target="_blank"
                     href={`${image.user?.links?.html || image.links.html}${UTM}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-[13.5px] truncate text-white hover:underline p-1 bg-black/50 text-left"
+                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-white hover:underline p-1 bg-black/50 text-left"
                   >
                     {image.user.name}
                   </Link>

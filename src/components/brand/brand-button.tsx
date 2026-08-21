@@ -14,7 +14,7 @@ const brandButton = cva(
       size: {
         default: "px-5 py-3 text-[15px]",
         lg: "px-[26px] py-[15px] text-base rounded-[14px]",
-        sm: "px-3.5 py-2 text-[13.5px] rounded-[9px]",
+        sm: "px-3.5 py-2 text-min rounded-[9px]",
       },
     },
     defaultVariants: { variant: "magia", size: "default" },

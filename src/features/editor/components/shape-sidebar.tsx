@@ -465,7 +465,7 @@ const LinePreview = ({ def }: { def: LineStyle }) => {
 
 // Titolo di sezione — GRANDE (regola permanente di Marco)
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[14.5px] font-semibold text-slate-800">{children}</p>
+  <p className="text-nota font-semibold text-slate-800">{children}</p>
 );
 
 type ElemView =
@@ -1218,7 +1218,7 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.icons")}</SectionTitle>
               {!qq && (
-                <p className="text-[13.5px] text-muted-foreground mt-0.5">
+                <p className="text-min text-muted-foreground mt-0.5">
                   {t("shapes.icons.desc")}
                 </p>
               )}
@@ -1252,7 +1252,7 @@ export const ShapeSidebar = ({
           <div data-testid="library-section">
             <div className="px-4 pt-2 pb-1">
               <SectionTitle>{t("shapes.library")}</SectionTitle>
-              <p className="text-[13.5px] text-muted-foreground mt-0.5">
+              <p className="text-min text-muted-foreground mt-0.5">
                 {!iconLib
                   ? t("shapes.library.loading")
                   : libTutte.length > libMatches.length
@@ -1300,7 +1300,7 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.buttons")}</SectionTitle>
               {!qq && (
-                <p className="text-[13.5px] text-muted-foreground mt-0.5">
+                <p className="text-min text-muted-foreground mt-0.5">
                   {t("buttons.desc")}
                 </p>
               )}
@@ -1339,7 +1339,7 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.decor")}</SectionTitle>
               {!qq && (
-                <p className="text-[13.5px] text-muted-foreground mt-0.5">
+                <p className="text-min text-muted-foreground mt-0.5">
                   {t("decor.desc")}
                 </p>
               )}
@@ -1410,7 +1410,7 @@ export const ShapeSidebar = ({
           <div data-testid="frames-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("elements.cat.frames")}</SectionTitle>
-              <p className="text-[13.5px] text-muted-foreground mt-0.5">
+              <p className="text-min text-muted-foreground mt-0.5">
                 {t("elements.frames.desc")}
               </p>
             </div>
@@ -1458,7 +1458,7 @@ export const ShapeSidebar = ({
                 <h3 id="chart-builder-title" className="text-[14px] font-semibold text-slate-900">
                   {t("shapes.cat.charts")}
                 </h3>
-                <p className="mt-0.5 text-[12.5px] leading-5 text-slate-500">
+                <p className="mt-0.5 text-min leading-5 text-slate-500">
                   {t(CHART_HINT_KEYS[chartType])}
                 </p>
               </div>
@@ -1474,7 +1474,7 @@ export const ShapeSidebar = ({
                       aggiornaErroreGrafico(value, chartText);
                     }}
                     className={cn(
-                      "min-h-12 rounded-xl border px-2 py-2 text-[12.5px] font-medium leading-tight transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
+                      "min-h-12 rounded-xl border px-2 py-2 text-min font-medium leading-tight transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
                       chartType === value
                         ? "border-violet-600 bg-violet-600 text-white shadow-sm"
                         : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
@@ -1506,7 +1506,7 @@ export const ShapeSidebar = ({
                   data-testid="chart-error"
                   role="alert"
                   aria-live="polite"
-                  className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[12.5px] font-medium leading-5 text-rose-800"
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-min font-medium leading-5 text-rose-800"
                 >
                   {t(CHART_ERROR_KEYS[chartError])}
                 </p>
@@ -1529,7 +1529,7 @@ export const ShapeSidebar = ({
               >
                 {t("shapes.charts.add")}
               </button>
-              <p className="text-[12.5px] leading-5 text-slate-500">
+              <p className="text-min leading-5 text-slate-500">
                 {t("shapes.charts.hint")}
               </p>
             </section>
@@ -1583,7 +1583,7 @@ export const ShapeSidebar = ({
             solo nella sua vista, raggiungibile dalla card in home. */}
         {showSection("numbers") && (
         <section className="border-t px-4 py-4" data-testid="stats-section">
-          <h3 className="text-[14.5px] font-semibold text-slate-800">{t("stats.title")}</h3>
+          <h3 className="text-nota font-semibold text-slate-800">{t("stats.title")}</h3>
           <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("stats.hint")}</p>
 
           <label className="mt-3 block text-[13px] font-medium text-slate-600">

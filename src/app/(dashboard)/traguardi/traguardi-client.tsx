@@ -203,7 +203,7 @@ export const TraguardiClient = () => {
                           </span>
                         )}
                       </span>
-                      <span className="shrink-0 text-[13.5px] tabular-nums text-muted-foreground">
+                      <span className="shrink-0 text-min tabular-nums text-muted-foreground">
                         {tr.registratoIl
                           ? GIORNO.format(new Date(tr.registratoIl))
                           : "data non registrata"}

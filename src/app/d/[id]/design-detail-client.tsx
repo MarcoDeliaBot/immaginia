@@ -290,7 +290,7 @@ export function DesignDetailClient({
                 <div className="space-y-2" data-testid="tags-section">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {tags.map((tg) => (
-                      <span key={tg} data-testid="tag-chip" className="inline-flex items-center rounded-full bg-primary/10 text-primary text-[12.5px] font-medium h-7 pl-2.5 pr-1 gap-0.5">
+                      <span key={tg} data-testid="tag-chip" className="inline-flex items-center rounded-full bg-primary/10 text-primary text-min font-medium h-7 pl-2.5 pr-1 gap-0.5">
                         <Link href={`/gallery?tag=${encodeURIComponent(tg)}`} className="hover:underline">
                           #{tg}
                         </Link>
@@ -322,7 +322,7 @@ export function DesignDetailClient({
                       }}
                       onBlur={() => tagInput.trim() && addTag(tagInput)}
                       placeholder={t("tags.add")}
-                      className="h-8 w-full max-w-xs px-3 rounded-lg border text-[13.5px] outline-none focus:border-primary/50 transition"
+                      className="h-8 w-full max-w-xs px-3 rounded-lg border text-min outline-none focus:border-primary/50 transition"
                     />
                   )}
                 </div>
@@ -379,7 +379,7 @@ export function DesignDetailClient({
                 data-testid="save-btn"
                 data-saved={saved ? "1" : "0"}
                 onClick={() => setSaveOpen((v) => !v)}
-                className="w-full h-11 rounded-xl border bg-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2 text-slate-700 hover:border-primary/50 hover:bg-slate-50 transition"
+                className="w-full h-11 rounded-xl border bg-white text-nota font-medium inline-flex items-center justify-center gap-2 text-slate-700 hover:border-primary/50 hover:bg-slate-50 transition"
               >
                 <Bookmark className={cn("size-4", saved && "fill-primary text-primary")} />
                 {t("social.save")}
@@ -419,7 +419,7 @@ export function DesignDetailClient({
                       data-testid="save-create"
                       disabled={savingNew || !newName.trim()}
                       onClick={onCreateAndSave}
-                      className="h-10 px-3.5 rounded-lg grad-magia text-white text-[13.5px] font-medium inline-flex items-center gap-1 hover:brightness-105 transition disabled:opacity-50"
+                      className="h-10 px-3.5 rounded-lg grad-magia text-white text-min font-medium inline-flex items-center gap-1 hover:brightness-105 transition disabled:opacity-50"
                     >
                       {savingNew ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
                       {t("social.save.create")}

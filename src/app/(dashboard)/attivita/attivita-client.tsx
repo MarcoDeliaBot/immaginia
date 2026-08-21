@@ -109,7 +109,7 @@ export const AttivitaClient = () => {
           data-testid="attivita-riepilogo"
           className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
         >
-          <span className="text-[14.5px] font-medium text-slate-800">
+          <span className="text-nota font-medium text-slate-800">
             {t("attivita.total", { n: rows.length })}
           </span>
           {busiest && (
@@ -121,7 +121,7 @@ export const AttivitaClient = () => {
             <span
               key={entry.action}
               data-testid={`attivita-conta-${entry.action}`}
-              className="rounded-full bg-white px-2.5 py-0.5 text-[13.5px] text-slate-700 ring-1 ring-slate-200"
+              className="rounded-full bg-white px-2.5 py-0.5 text-min text-slate-700 ring-1 ring-slate-200"
             >
               {actionLabel(t, entry.action)} · {entry.count}
             </span>
@@ -148,10 +148,10 @@ export const AttivitaClient = () => {
                     key={row.id}
                     className="flex items-baseline gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2"
                   >
-                    <span className="shrink-0 tabular-nums text-[13.5px] text-slate-500">
+                    <span className="shrink-0 tabular-nums text-min text-slate-500">
                       {time(row.createdAt)}
                     </span>
-                    <span className="text-[14.5px] leading-6 text-slate-700">
+                    <span className="text-nota leading-6 text-slate-700">
                       {actionLabel(t, row.action)}
                       {row.meta ? (
                         <span className="font-medium text-slate-900"> · {row.meta}</span>
@@ -167,7 +167,7 @@ export const AttivitaClient = () => {
 
       {/* Una cronologia delle proprie azioni va spiegata: chi la legge, a che
           serve. Dirlo dove sta il dato, non solo nell'informativa. */}
-      <p className="flex items-start gap-2 text-[13.5px] leading-6 text-slate-500">
+      <p className="flex items-start gap-2 text-min leading-6 text-slate-500">
         <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
         {t("attivita.privacy")}
       </p>

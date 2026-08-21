@@ -307,7 +307,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
             <span>{copy(step.hint, lang)}</span>
           </div>
 
-          <label className="flex cursor-pointer select-none items-center gap-2.5 text-[13.5px] font-medium text-slate-600">
+          <label className="flex cursor-pointer select-none items-center gap-2.5 text-min font-medium text-slate-600">
             <input
               type="checkbox"
               data-testid="onboarding-dont-show"
