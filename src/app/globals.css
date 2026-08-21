@@ -50,7 +50,24 @@ body {
     --secondary-foreground: 250 42% 14%;
 
     --muted: 260 53% 97%;
-    --muted-foreground: 249 11% 47%;   /* #6E6A85 */
+    /* X15, 21/8. Scurito 47% -> 43%. Il difetto NON era di /beta: era di
+       questo token, che non aveva margine. Misurato sui pixel, dipingendo
+       i colori su una tela (non con getComputedStyle, che restituisce
+       oklch/color-mix come stringhe e fa inventare i numeri): sulla carta
+       faceva 4,81 e sul bianco 5,10 - passavano - ma sotto una velatura
+       QUALSIASI cadeva: 4,13 sopra il marchio al 10% su carta (e' il rosso
+       di /beta), 4,39 sullo stesso al 10% su bianco, 4,01 sopra la
+       velatura su --secondary. Le velature adesso ci sono in tutto il
+       prodotto: correggere solo /beta avrebbe lasciato lo stesso difetto
+       su ogni altra superficie velata. A 43% gli stessi quattro fanno
+       5,51 carta / 5,84 bianco / 4,73 velatura-su-carta / 5,03
+       velatura-su-bianco. Quattro punti di luminosita', e il testo di
+       servizio si legge anche quando sotto c'e' un velo.
+       Il tema scuro NON si tocca: li' il token e' un altro valore, e sopra
+       un fondo scuro scurire peggiora (misurato: -0,43). Nel tema chiaro
+       non esiste una superficie scura che porti questo token - il
+       palcoscenico ha il suo `--su-palcoscenico`, fisso apposta. */
+    --muted-foreground: 250 11% 43%;   /* #66627A */
 
     --accent: 260 53% 97%;
     --accent-foreground: 262 83% 58%;
