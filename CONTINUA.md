@@ -24,6 +24,77 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 21 agosto 2026 - il viola che si legge di notte, il palcoscenico dello Studio Video, il Planner live sui token
+
+**Le due decisioni di Marco, applicate e MISURATE.**
+
+**1) Il viola come TESTO e come ICONA esce di casa: `--marchio-testo`.**
+Di notte `--primary` (262 83% 62%) come scritta faceva **3,85** sul fondo,
+**3,65** sulla scheda, **3,14** sopra una velatura al 15%: sotto il 4,5.
+Ora il testo ha il suo token e i FONDI restano `--primary` INTATTI - il
+bianco sopra i pulsanti non si e' mosso: **5,67** di giorno, **4,80** di
+notte, controprova fatta dopo.
+- Scuro **262 83% 76%**: 7,21 fondo / 6,82 scheda / 5,86 velatura.
+- Chiaro **262 83% 56%**, NON 58%. A 58% carta e scheda passavano (5,34 e
+  5,67), ma il viola sopra la propria velatura al 15% faceva **4,29**:
+  sotto il minimo. Il difetto non era solo notturno e non era scritto da
+  nessuna parte - e' saltato fuori misurando. A 56%: 5,77 / 6,12 / 4,89 /
+  4,63, i quattro fondi chiari.
+- 288 occorrenze di `text-primary` diventate `text-marchio-testo`, 110
+  file. NON toccati: `text-primary-foreground` (73) e `bg-primary` (279),
+  che sono FONDI, e `src/app/admin/`.
+
+**2) Studio Video: il palcoscenico e' FISSO, non segue il tema.**
+`--palcoscenico: #1B1B1F`, uguale di giorno e di notte, SOLO sull'area
+attorno al filmato - le bande accanto al canvas. Barre, pannelli e linea
+del tempo continuano a seguire il tema, come ha chiesto Marco.
+Trappola trovata misurando: anche il TESTO sopra quel grigio deve essere
+fisso. Con `text-muted-foreground` di giorno sarebbe caduto a **3,35**.
+Percio' `--su-palcoscenico`, fisso anche lui: misurato **6,70**.
+
+**3) Planner live: segue il tema.**
+`src/app/planner/live/[slug]/page.tsx` e' ora INTERAMENTE sui token: zero
+colori fuori tema e zero colori scritti a mano (erano 22 + 3 esadecimali).
+I badge del pannello live passano a `bg-muted`/`text-muted-foreground`
+(4,68 di giorno, 5,70 di notte).
+- Il QR **resta bianco**: non e' interfaccia, e' un codice da scansionare.
+- `planner-preview.tsx` NON e' stato toccato: il foglio bianco li' dentro
+  e' il PRODOTTO che si stampa, non lo sfondo di una pagina. Stessa
+  ragione del filmato nello Studio Video.
+- Le occorrenze erano **71** in tutta l'area planner (29 su `planner/live`),
+  non 105 come diceva la nota.
+
+**Cancello grafica**, nessun tetto alzato e nessuna misura peggiorata:
+colori fuori tema **1208 -> 1183**, colori a mano **486 -> 483**.
+Sette misure migliorate, zero peggiorate.
+
+**Il rosso della roadmap era 941/943, non 942.** Erano DUE controlli rossi.
+La data e' allineata al 21 agosto in **TRE** posti, non due: `ROADMAP.md`,
+`UPDATED_AT` della pagina pubblica e - non previsto - `docs/STATO.html`,
+che ha un controllo suo (`aggiornata <data>`). Ora **942/943**.
+`ROADMAP_VERSION` non si tocca: e' ferma al 3 agosto per scelta dichiarata,
+e il controllo non la guarda affatto.
+
+**RESTA UN ROSSO, e blocca la pubblicazione. Non e' della data e non e'
+mio: era gia' rosso a `1c53feac`.**
+Controllo: *"sui fondi scuri le scritte restano leggibili, misurato sul
+colore calcolato"*, in `scripts/check-roadmap-consistency.mjs`.
+Il controllo pretende, alla lettera nel sorgente:
+`sfondo.scuro ? "text-white" : "text-primary"`
+ma `board-view.tsx` dice gia' da un'ondata precedente di questo stesso
+ramo:
+`sfondo.scuro ? "text-primary-foreground" : "text-marchio-testo"`
+Il CODICE e' migliore: `text-white` e' un colore fuori tema, il token no.
+E' il LETTERALE del cancello a essere rimasto indietro.
+**Non l'ho toccato**: modificare un controllo non e' compito di un agente.
+Le altre due condizioni dello stesso controllo (`suFondoScuro` in
+`share-board.tsx`, `getComputedStyle(l).color` nella prova in browser)
+sono gia' verdi.
+Per la stessa ragione ho RIMESSO `text-primary` sullo `Spark` in
+`dashboard-header.tsx`: un altro controllo lo fissa alla lettera, e la
+rinomina lo aveva fatto diventare rosso. Unica occorrenza rimessa a posto.
+
+
 ## 21 agosto 2026 - i colori fuori tema: 2.120 -> 1.208, e il buio misurato
 
 *(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
