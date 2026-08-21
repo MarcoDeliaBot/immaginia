@@ -178,6 +178,14 @@ test("l'ingrandimento è cablato, anche se non ha un pannello suo", () => {
   // si alza (regola 18). Questa prova ha PRESO quello spostamento — era rossa
   // finché puntava al vecchio file — ed è la dimostrazione che guarda il codice
   // e non un elenco scritto a mano.
+  // ⚠️ 21/8 — SECONDO spostamento, stessa lezione: il PULSANTE ora vive in
+  // `properties/gruppo-aiuto-ai.tsx` (riga ~127), portato lì dal riordino del
+  // pannello in quattro gruppi; il gancio `useUpscale` resta invece in
+  // `properties-panel.tsx` (riga ~224). La prova era rossa di nuovo perché
+  // cercava `onClick={onUpscale}` nel vecchio file. Controlla ESATTAMENTE la
+  // stessa cosa — che l'ingrandimento sia collegato a un click — solo al
+  // nuovo indirizzo, e sempre dentro UN file preciso: cercare in tutta la
+  // cartella la renderebbe più debole.
   const src = sorgente("../src/features/editor/components/properties/use-upscale.ts");
   assert.ok(/avviaElaborazione\(/.test(src), "l'ingrandimento non avvia nessuno stato");
   assert.ok(/fineElaborazione\(/.test(src), "l'ingrandimento non chiude lo stato");
@@ -186,7 +194,8 @@ test("l'ingrandimento è cablato, anche se non ha un pannello suo", () => {
   // niente, e la prova sopra sarebbe verde su codice morto.
   const pannello = sorgente("../src/features/editor/components/properties-panel.tsx");
   assert.ok(/useUpscale\(/.test(pannello), "il pannello non usa più il gancio dell'ingrandimento");
-  assert.ok(/onClick=\{onUpscale\}/.test(pannello), "il pulsante non è collegato all'ingrandimento");
+  const gruppo = sorgente("../src/features/editor/components/properties/gruppo-aiuto-ai.tsx");
+  assert.ok(/onClick=\{onUpscale\}/.test(gruppo), "il pulsante non è collegato all'ingrandimento");
 });
 
 test("gli strumenti «lento: pannello» hanno almeno un segnale, e si sa perché non è sull'oggetto", () => {

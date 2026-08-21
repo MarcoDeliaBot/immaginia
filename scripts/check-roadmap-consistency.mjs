@@ -4341,8 +4341,15 @@ check(
 );
 // IL COLORE DELLE SCRITTE SEGUE LO SFONDO, e la prova legge il colore
 // CALCOLATO: una classe giusta con un fondo diverso resterebbe invisibile.
+// 21/8: il letterale atteso cambia da `text-white` / `text-primary` a
+// `text-primary-foreground` / `text-marchio-testo`. NON e' un controllo
+// indebolito: e' il codice che e' migliorato. `text-white` era un bianco
+// fisso, fuori dal tema; i token no. Stesso file, stesso elemento (il link
+// `board-tutte` in board-view.tsx, riga ~689), stessa precisione: il
+// letterale resta esatto e NON combacia con l'altro `sfondo.scuro ?` dello
+// stesso file (il titolo, riga ~644, che usa `text-foreground`).
 check(
-  /sfondo\.scuro \? "text-white" : "text-primary"/.test(vista) &&
+  /sfondo\.scuro \? "text-primary-foreground" : "text-marchio-testo"/.test(vista) &&
     read("src/app/(dashboard)/board/[id]/share-board.tsx").includes("suFondoScuro") &&
     read("e2e/smoke-scheda-bacheca.mjs").includes("getComputedStyle(l).color"),
   "sui fondi scuri le scritte restano leggibili, misurato sul colore calcolato",
