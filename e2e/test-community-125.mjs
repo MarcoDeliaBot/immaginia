@@ -37,6 +37,11 @@ const check = (c, m) => {
 };
 
 const ATTESA = 10_000; // unico timeout, non gonfiato
+// ⚠️ NON E' UN SECONDO TIMEOUT DI PROVA: e' quanto si concede alla telemetria
+// gia' partita per RIENTRARE prima che il browser si chiuda. Sta separato
+// perche' misura una cosa diversa — lo smontaggio, non l'attesa di un gesto —
+// e perche' se scade NON viene perdonato: diventa un guasto dichiarato.
+const ATTESA_CHIUSURA = 2_000;
 
 // ── LE RISPOSTE FINTE ───────────────────────────────────────────────────────
 const stile = (id, nome, famiglia = "botanical") => ({
@@ -232,6 +237,38 @@ const TELEMETRIA_EVENTI = new Set(["app_open", "web_performance"]);
 // quattro, i documenti caricati restano TRE, e il tetto non si allarga.
 const TELEMETRIA_MAX = 6;
 const telemetria = [];
+/**
+ * Quante chiamate di telemetria sono IN VOLO adesso.
+ * ⚠️ SERVE ALLA CHIUSURA, NON AL CONTEGGIO. Il guscio manda la telemetria da
+ * solo e l'ultimo invio puo' partire un istante prima della chiusura: chiudere
+ * in quel momento lo TRONCA, e il troncamento arriva ai gestori come un
+ * `console.error` e una richiesta fallita — due guasti che la prova ha
+ * fabbricato da se', smontando il palco con l'ultimo attore ancora in scena.
+ * Con questo contatore si ASPETTA che rientri; non lo si perdona dopo.
+ */
+let telemetriaInVolo = 0;
+const eTelemetria = (r) => r.url().includes(TELEMETRIA_PERCORSO);
+/**
+ * Il contenuto utile di un lotto di telemetria, in una riga sola: per ogni
+ * evento il nome, il `kind` e la `source`.
+ * ⚠️ SERVE QUANDO ARRIVA UN EVENTO ESTRANEO. In quel momento la domanda non e'
+ * «quale nome», ma «cos'e' successo»: `client_error` dice che la pagina ha
+ * lanciato, non SE era un errore JavaScript o una promessa non gestita, ne' su
+ * quale indirizzo. Senza questi due campi servono altre corse per scoprirlo —
+ * e il guasto si presenta a intermittenza, quindi ogni corsa persa costa cara.
+ */
+const diagnosticaEventi = (corpoGrezzo) => {
+  try {
+    const corpo = JSON.parse(corpoGrezzo || "{}");
+    const righe = (corpo.events ?? []).map((e) => {
+      const p = (e && e.properties) || {};
+      return `${e && e.name}(kind=${p.kind ?? "?"} source=${e && e.source} origine=${p.origine ?? "-"})`;
+    });
+    return `[${righe.join(" · ") || "lotto vuoto"}]`;
+  } catch {
+    return "[corpo illeggibile]";
+  }
+};
 /** Gli abort che decido io: solo questi sono `requestfailed` leciti. */
 const abortiVoluti = new Set();
 const guasti = [];
@@ -500,7 +537,9 @@ try {
     }
     const estranei = nomi.filter((n) => !TELEMETRIA_EVENTI.has(n));
     if (estranei.length > 0) {
-      scrittureFuori.push(`${chiave} eventi non del guscio: ${estranei.join("/")}`);
+      scrittureFuori.push(
+        `${chiave} eventi non del guscio: ${estranei.join("/")} ${diagnosticaEventi(richiesta.postData())}`,
+      );
       abortiVoluti.add(chiave);
       return route.abort("failed");
     }
@@ -671,7 +710,18 @@ try {
       if (r.headers()[NEXT_INTESTAZIONE_PREFETCH] === "1") {
         prefetchVisti.push(`${r.method()} ${new URL(r.url()).pathname} [${r.resourceType()}]`);
       }
+      if (eTelemetria(r)) telemetriaInVolo += 1;
     });
+    // ⚠️ IL CONTATORE SCENDE IN TUTTI E DUE I MODI IN CUI UNA RICHIESTA
+    // FINISCE — riuscita o fallita — altrimenti resterebbe alto per sempre e
+    // l'attesa di chiusura scadrebbe SEMPRE, trasformando la cura in un ritardo
+    // fisso di due secondi a ogni corsa. Si aggancia agli eventi del browser,
+    // non alla rotta: cosi' vale per OGNI pagina sorvegliata.
+    const telemetriaRientrata = (r) => {
+      if (eTelemetria(r)) telemetriaInVolo -= 1;
+    };
+    p.on("requestfinished", telemetriaRientrata);
+    p.on("requestfailed", telemetriaRientrata);
     p.on("requestfailed", (r) => {
       const url = new URL(r.url());
       const chiave = `${r.method()} ${url.pathname}`;
@@ -778,8 +828,33 @@ try {
     await page.fill('[data-testid="planner-community-search"]', "zzz-nessuno");
     await page.click('[data-testid="planner-community-search-submit"]');
     await page.waitForSelector('[data-testid="planner-community-empty"]', { timeout: ATTESA });
+    // ⚠️ IL RIQUADRO ESISTE ANCHE MENTRE CERCA, E IN QUEL MOMENTO DICE «Cerco…».
+    // Lo dichiara `planner-studio-dialog.tsx`: lo stesso `data-testid` copre
+    // tre testi diversi — in caricamento, senza risultati per la parola, vuoto
+    // e basta. Aspettare il solo selettore misurava dunque L'ARRIVO DELLA
+    // CASELLA, non la fine della ricerca: su una macchina carica si leggeva il
+    // testo di attesa e il controllo diventava rosso senza che nulla fosse
+    // rotto. Qui si aspetta la condizione VERA — la casella cita la parola —
+    // con lo stesso unico timeout. NON E' UN PERDONO: se la parola non arriva
+    // mai, l'attesa scade, si legge lo stesso e il `check` qui sotto resta
+    // rosso, ora con il testo davvero letto scritto nel messaggio.
+    try {
+      await page.waitForFunction(
+        (parola) => {
+          const n = document.querySelector('[data-testid="planner-community-empty"]');
+          return Boolean(n) && (n.textContent || "").includes(parola);
+        },
+        "zzz-nessuno",
+        { timeout: ATTESA },
+      );
+    } catch {
+      // Lo scadere non e' il verdetto: il verdetto lo da' il `check` qui sotto.
+    }
     const vuoto = await page.textContent('[data-testid="planner-community-empty"]');
-    check(vuoto.includes("zzz-nessuno"), "zero risultati: il messaggio cita la parola cercata");
+    check(
+      vuoto.includes("zzz-nessuno"),
+      `zero risultati: il messaggio cita la parola cercata (letto: «${(vuoto || "").trim().slice(0, 90)}»)`,
+    );
     check((await schede.count()) === 0, "zero risultati: nessuna scheda resta sullo schermo");
 
     await page.click('[data-testid="planner-community-search-clear"]');
@@ -1149,6 +1224,23 @@ if (caduta || !controllo.url().includes("/support")) {
   // sono diventati guasti. Nel `finally` ci si arriva sempre, da ogni uscita —
   // e prima della chiusura, che e' proprio cio' che li produce.
   scenaFinita = true;
+  // ⚠️ SI ASPETTA CHI E' ANCORA IN VOLO — NON SI PERDONA CHI CADE. Questa e'
+  // la differenza fra rendere giusta una prova e indebolirla: qui non si
+  // toglie nessun controllo e non si mette da parte nessun errore; si smette
+  // soltanto di TAGLIARE con la chiusura una chiamata che la scena stessa ha
+  // provocato. L'attesa e' limitata (`ATTESA_CHIUSURA`) e, se scade, il
+  // residuo diventa un guasto dichiarato: nessun silenzio.
+  {
+    const scadenza = Date.now() + ATTESA_CHIUSURA;
+    while (telemetriaInVolo > 0 && Date.now() < scadenza) {
+      await new Promise((r) => setTimeout(r, 25));
+    }
+    if (telemetriaInVolo > 0) {
+      ko.push(
+        `telemetria ancora in volo dopo ${ATTESA_CHIUSURA} ms di attesa alla chiusura (${telemetriaInVolo})`,
+      );
+    }
+  }
   // La chiusura non deve mai mascherare l'errore primario: se fallisce a
   // sua volta, si aggiunge all'elenco invece di sostituirlo.
   if (browser) {
