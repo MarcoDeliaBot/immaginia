@@ -222,6 +222,16 @@ const config = {
         // chiavi, perche' Tailwind emette una classe solo se la trova scritta.
         "alone-marchio": "0 6px 18px -4px hsl(var(--primary) / 0.45)",
         "alone-marchio-forte": "0 10px 26px -4px hsl(var(--primary) / 0.55)",
+        // LE DUE OMBRE DELLA CARD D'INGRESSO, IN UN TOKEN SOLO.
+        // Due classi `shadow-*` non si sommano: scrivono la stessa
+        // proprieta', e la seconda cancella la prima. Le schermate
+        // d'ingresso ne vogliono due insieme - la scura che da' profondita'
+        // e quella colorata che fa luce - quindi la somma sta qui, non
+        // nella card. L'alternativa era un'ombra arbitraria scritta a mano
+        // nel sorgente, che il cancello della grafica conta come un
+        // difetto - per una cosa decisa apposta.
+        "finestra-marchio":
+          "0 16px 48px var(--sovrapposizione), 0 6px 18px -4px hsl(var(--primary) / 0.45)",
       },
       keyframes: {
         "accordion-down": {

@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { KeyRound, Loader2, TriangleAlert } from "lucide-react";
+import { KeyRound, Loader2, Lock, TriangleAlert } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 
 import { AuthError } from "./auth-error";
 
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -18,6 +17,11 @@ import {
   CardContent,
   CardDescription,
 } from "@/components/ui/card";
+import { Campo } from "@/components/ui/campo";
+import {
+  CLASSI_CARD_ACCESSO,
+  CLASSI_TITOLO_SFUMATO,
+} from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -72,9 +76,9 @@ export const ResetPasswordCard = () => {
 
   if (!token) {
     return (
-      <Card className="w-full h-full p-8">
+      <Card className={`w-full h-full p-8 ${CLASSI_CARD_ACCESSO}`}>
         <CardHeader className="px-0 pt-0">
-          <CardTitle>{t("auth.reset.invalidTitle")}</CardTitle>
+          <CardTitle className={CLASSI_TITOLO_SFUMATO}>{t("auth.reset.invalidTitle")}</CardTitle>
           <CardDescription>{t("auth.reset.invalidDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="px-0 pb-0">
@@ -89,9 +93,9 @@ export const ResetPasswordCard = () => {
   }
 
   return (
-    <Card className="w-full h-full p-8">
+    <Card className={`w-full h-full p-8 ${CLASSI_CARD_ACCESSO}`}>
       <CardHeader className="px-0 pt-0">
-        <CardTitle>{t("auth.reset.title")}</CardTitle>
+        <CardTitle className={CLASSI_TITOLO_SFUMATO}>{t("auth.reset.title")}</CardTitle>
         <CardDescription>{t("auth.reset.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5 px-0 pb-0">
@@ -107,21 +111,23 @@ export const ResetPasswordCard = () => {
 
         {!done && (
           <form onSubmit={onSubmit} className="space-y-2.5">
-            <Input
+            <Campo
+              etichetta={t("auth.reset.newPassword")}
+              icona={<Lock />}
+              conOcchio
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={t("auth.reset.newPassword")}
-              type="password"
               disabled={loading}
               required
               minLength={8}
               maxLength={72}
             />
-            <Input
+            <Campo
+              etichetta={t("auth.reset.confirmPassword")}
+              icona={<Lock />}
+              conOcchio
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              placeholder={t("auth.reset.confirmPassword")}
-              type="password"
               disabled={loading}
               required
               minLength={8}
