@@ -866,7 +866,7 @@ const AccountPage = () => {
           type="button"
           data-testid="account-logout"
           onClick={() => signOut()}
-          className="flex items-center gap-2 rounded-xl border px-4 h-11 text-[15px] font-medium text-red-600 hover:border-red-300 hover:bg-red-50"
+          className="flex items-center gap-2 rounded-xl border px-4 h-11 text-[15px] font-medium text-red-600 hover:border-red-300 hover:bg-red-500/10"
         >
           <LogOut className="size-4" />
           {t("dash.logout")}

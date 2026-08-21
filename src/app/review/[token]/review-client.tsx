@@ -168,7 +168,7 @@ export const ReviewClient = () => {
         </div>
         <span className={cn(
           "hidden rounded-full px-3 py-1.5 text-xs font-semibold sm:inline-flex",
-          data.review.status === "approved" ? "bg-emerald-50 text-emerald-700" : data.review.status === "changes_requested" ? "bg-red-50 text-red-700" : "bg-blue-50 text-blue-700",
+          data.review.status === "approved" ? "bg-emerald-500/10 text-emerald-700" : data.review.status === "changes_requested" ? "bg-red-500/10 text-red-700" : "bg-blue-500/10 text-blue-700",
         )}>
           {data.review.status === "approved" ? t("review.statusApproved") : data.review.status === "changes_requested" ? t("review.statusChanges") : t("review.statusReview")}
         </span>
@@ -213,7 +213,7 @@ export const ReviewClient = () => {
             <h3 className="flex items-center gap-2 text-sm font-semibold"><MessageSquarePlus className="size-4" />{t("review.comments")} ({openComments.length})</h3>
             {openComments.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">{t("review.noComments")}</p> : openComments.map((comment, index) => (
               <article key={comment.id} data-testid="review-comment-item" className="rounded-xl border p-3 text-sm">
-                <div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-violet-100 text-xs font-bold text-violet-700">{comment.x !== null ? index + 1 : "·"}</span><strong className="flex-1">{comment.guestName || t("review.guest")}</strong><time className="text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div>
+                <div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-primary/15 text-xs font-bold text-primary">{comment.x !== null ? index + 1 : "·"}</span><strong className="flex-1">{comment.guestName || t("review.guest")}</strong><time className="text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div>
                 <p className="mt-2 whitespace-pre-wrap text-foreground">{comment.text}</p>
               </article>
             ))}

@@ -63,7 +63,7 @@ export default async function PlannerLivePublicPage({
     return (
       <main className="min-h-dvh bg-[#f7f5fb] px-5 py-12 text-slate-900 sm:px-8 sm:py-20">
         <section className="mx-auto max-w-2xl rounded-[2rem] border border-violet-100 bg-white p-7 shadow-[0_24px_80px_rgba(76,29,149,.10)] sm:p-12">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-violet-700">Immaginia · Pagina viva</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">Immaginia · Pagina viva</p>
           <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Torno tra pochissimo.</h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
             Gli aggiornamenti del Planner sono temporaneamente non disponibili. Lo stesso QR continuera a funzionare: riprova fra qualche minuto.
@@ -78,7 +78,7 @@ export default async function PlannerLivePublicPage({
     return (
       <main className="min-h-dvh bg-[#f7f5fb] px-5 py-12 text-slate-900 sm:px-8 sm:py-20">
         <section className="mx-auto max-w-2xl rounded-[2rem] border border-slate-200 bg-white p-7 shadow-[0_24px_80px_rgba(15,23,42,.08)] sm:p-12">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-violet-700">Immaginia · Pagina viva</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">Immaginia · Pagina viva</p>
           <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Questa pagina non è più attiva.</h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
             Il suo autore l’ha ritirata. L’indirizzo resta stabile per non trasformare il QR stampato in un collegamento verso qualcos’altro.

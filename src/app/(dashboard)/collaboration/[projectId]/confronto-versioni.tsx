@@ -71,10 +71,10 @@ const COLORI: Record<EsitoOggetto, string> = {
 };
 
 const PASTIGLIE: Record<EsitoOggetto, string> = {
-  aggiunto: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  rimosso: "bg-red-50 text-red-800 border-red-200",
-  spostato: "bg-amber-50 text-amber-900 border-amber-200",
-  modificato: "bg-violet-50 text-violet-800 border-violet-200",
+  aggiunto: "bg-emerald-500/10 text-emerald-800 border-emerald-200",
+  rimosso: "bg-red-500/10 text-red-800 border-red-200",
+  spostato: "bg-amber-500/10 text-amber-900 border-amber-200",
+  modificato: "bg-primary/10 text-primary border-violet-200",
   uguale: "bg-muted text-foreground border-border",
 };
 

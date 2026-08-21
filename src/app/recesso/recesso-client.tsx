@@ -125,7 +125,7 @@ export const RecessoClient = () => {
       <div className="mx-auto max-w-2xl px-6 py-10 md:py-16">
         <Link
           href="/account"
-          className="inline-flex items-center gap-2 text-[15px] font-medium text-violet-700 hover:underline"
+          className="inline-flex items-center gap-2 text-[15px] font-medium text-primary hover:underline"
         >
           <ArrowLeft className="size-4" />
           {t.indietro}
@@ -136,7 +136,7 @@ export const RecessoClient = () => {
         {stato === "fatto" ? (
           <div
             data-testid="recesso-fatto"
-            className="mt-6 rounded-2xl border border-emerald-300 bg-emerald-50 p-5"
+            className="mt-6 rounded-2xl border border-emerald-300 bg-emerald-500/10 p-5"
           >
             <p className="flex items-center gap-2 text-[18px] font-semibold text-emerald-900">
               <Check className="size-5" />
@@ -151,7 +151,7 @@ export const RecessoClient = () => {
             {stato === "errore" && (
               <div
                 data-testid="recesso-errore"
-                className="mt-6 rounded-2xl border border-red-300 bg-red-50 p-5"
+                className="mt-6 rounded-2xl border border-red-300 bg-red-500/10 p-5"
               >
                 <p className="text-[18px] font-semibold text-red-900">{t.erroreTitolo}</p>
                 <p className="mt-2 text-[16px] leading-relaxed text-red-900">{t.erroreTesto}</p>
@@ -216,11 +216,11 @@ export const RecessoClient = () => {
         )}
 
         <p className="mt-8 text-[15px] text-muted-foreground">
-          <a className="text-violet-700 hover:underline" href="mailto:info@immaginia.com">
+          <a className="text-primary hover:underline" href="mailto:info@immaginia.com">
             {t.email}
           </a>
           {" · "}
-          <Link className="text-violet-700 hover:underline" href="/termini">
+          <Link className="text-primary hover:underline" href="/termini">
             {t.termini}
           </Link>
         </p>

@@ -67,8 +67,8 @@ registraDizionarioExtra(enSupport);
 registraDizionarioExtra(enGallery);
 
 const COLORE_STATO: Record<StatoContatto, string> = {
-  in_attesa: "bg-amber-50 text-amber-800 border-amber-200",
-  accettata: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  in_attesa: "bg-amber-500/10 text-amber-800 border-amber-200",
+  accettata: "bg-emerald-500/10 text-emerald-800 border-emerald-200",
   rifiutata: "bg-muted text-muted-foreground border-border",
   ritirata: "bg-muted text-muted-foreground border-border",
 };
@@ -119,7 +119,7 @@ export default function ContattiPage() {
 
   return (
     <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-muted">
-      <header className="sticky top-0 z-10 border-b bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b bg-card/90 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between px-3 sm:px-4">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
             <Sparkles className="size-5 text-primary" />

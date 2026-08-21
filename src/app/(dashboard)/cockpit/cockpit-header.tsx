@@ -168,7 +168,7 @@ export const CockpitHeader = ({
                 onClick={() => onCreateFormat(format)}
                 className="flex items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-muted"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
                   {creating === format.key ? (
                     <Loader2 className="size-4 animate-spin" />
                   ) : (

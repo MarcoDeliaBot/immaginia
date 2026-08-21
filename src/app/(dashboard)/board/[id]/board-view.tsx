@@ -218,7 +218,7 @@ const Scheda = ({
           data-testid={`carta-togli-${carta.id}`}
           onClick={() => onElimina(carta.id)}
           aria-label="Togli dalla bacheca"
-          className="shrink-0 rounded p-1 text-muted-foreground opacity-0 transition hover:bg-rose-50 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
+          className="shrink-0 rounded p-1 text-muted-foreground opacity-0 transition hover:bg-rose-500/10 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
         >
           <X className="size-3.5" />
         </button>
@@ -628,7 +628,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 setRinominando(false);
               }
             }}
-            className="min-w-0 flex-1 rounded-lg border-2 border-white/60 bg-white/95 px-3 py-1 text-[26px] font-bold tracking-tight text-slate-900 outline-none"
+            className="min-w-0 flex-1 rounded-lg border-2 border-white/60 bg-card/95 px-3 py-1 text-[26px] font-bold tracking-tight text-slate-900 outline-none"
           />
         ) : (
           <button
@@ -697,7 +697,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
       {/* ── LA BARRA DEI FILTRI ── */}
       <div
         data-testid="board-filtri"
-        className="flex flex-wrap items-center gap-2 rounded-xl bg-white/80 p-2.5 backdrop-blur"
+        className="flex flex-wrap items-center gap-2 rounded-xl bg-card/80 p-2.5 backdrop-blur"
       >
         <input
           data-testid="filtro-testo"
@@ -786,7 +786,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 il filtro acceso e concludere che il lavoro e' sparito. */}
             <span
               data-testid="filtro-nascoste"
-              className="rounded-lg bg-amber-100 px-2.5 py-1.5 text-min font-semibold text-amber-800"
+              className="rounded-lg bg-amber-500/15 px-2.5 py-1.5 text-min font-semibold text-amber-800"
             >
               {quanteNascoste(dati.carte, filtro, adesso ?? 0)} nascoste
             </span>
@@ -966,7 +966,7 @@ const ColonnaVista = ({
       data-testid={`colonna-${colonna.id}`}
       data-sopra={sopra ? "1" : "0"}
       className={`flex w-[272px] shrink-0 flex-col rounded-2xl border p-3 transition ${
-        sopra ? "border-primary bg-violet-50" : "bg-muted"
+        sopra ? "border-primary bg-primary/10" : "bg-muted"
       }`}
     >
       <div className="mb-2 flex items-center justify-between gap-2">
@@ -1029,7 +1029,7 @@ const ColonnaVista = ({
             data-testid={`colonna-elimina-${colonna.id}`}
             onClick={onElimina}
             aria-label={`Elimina la colonna «${colonna.nome}»`}
-            className="rounded p-1 text-muted-foreground transition hover:bg-rose-50 hover:text-rose-600"
+            className="rounded p-1 text-muted-foreground transition hover:bg-rose-500/10 hover:text-rose-600"
           >
             <Trash2 className="size-3.5" />
           </button>

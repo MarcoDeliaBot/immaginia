@@ -160,7 +160,7 @@ export const MetodiAccesso = ({
                   // della pagina.
                   <p
                     data-testid={`collegato-${id}`}
-                    className="inline-flex flex-1 items-center gap-2 rounded-[11px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-nota font-medium text-emerald-800"
+                    className="inline-flex flex-1 items-center gap-2 rounded-[11px] border border-emerald-200 bg-emerald-500/10 px-4 py-3 text-nota font-medium text-emerald-800"
                   >
                     <Check className="size-4 shrink-0" aria-hidden />
                     {t("account.linked.done", { p: nome })}
@@ -256,7 +256,7 @@ export const MetodiAccesso = ({
                       disabled={occupato}
                       aria-busy={occupato}
                       onClick={() => void scollega(id, nome)}
-                      className="inline-flex items-center justify-center rounded-[11px] border border-rose-200 bg-rose-50 px-4 py-3 text-nota font-medium text-rose-800 transition hover:bg-rose-100"
+                      className="inline-flex items-center justify-center rounded-[11px] border border-rose-200 bg-rose-500/10 px-4 py-3 text-nota font-medium text-rose-800 transition hover:bg-rose-500/15"
                     >
                       {t("account.linked.confirmYes", { p: nome })}
                     </button>

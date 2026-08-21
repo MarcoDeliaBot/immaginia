@@ -131,7 +131,7 @@ export const McpAccessPanel = () => {
       </div>
 
       {secret && (
-        <div data-testid="mcp-token-secret" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3">
+        <div data-testid="mcp-token-secret" className="mt-4 rounded-xl border border-amber-300 bg-amber-500/10 p-3">
           <p className="mb-2 text-[13px] font-medium leading-snug text-amber-900">
             {t("account.mcpCopyOnce")}
           </p>
@@ -175,7 +175,7 @@ export const McpAccessPanel = () => {
                 type="button"
                 data-testid={`mcp-token-revoke-${token.id}`}
                 onClick={() => void revoke(token.id)}
-                className="flex h-10 items-center gap-2 rounded-lg border px-3 text-[13px] font-medium text-red-600 hover:bg-red-50"
+                className="flex h-10 items-center gap-2 rounded-lg border px-3 text-[13px] font-medium text-red-600 hover:bg-red-500/10"
               >
                 <Trash2 className="size-4" />
                 {t("account.mcpRevoke")}

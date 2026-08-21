@@ -145,7 +145,7 @@ export const TraguardiClient = () => {
                     <a
                       href={`/attestato/${encodeURIComponent(a.token)}`}
                       data-testid={`traguardi-attestato-${a.kind}`}
-                      className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-[14px] font-semibold text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-100"
+                      className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-500/10 px-4 text-[14px] font-semibold text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-500/15"
                     >
                       <span aria-hidden="true">{a.kind === "level" ? "★" : "✓"}</span>
                       {a.subject}
@@ -176,7 +176,7 @@ export const TraguardiClient = () => {
                 Non c&apos;è ancora niente da mostrare. Crea un progetto,
                 pubblicalo, commenta il lavoro di qualcuno: i traguardi arrivano
                 da soli.{" "}
-                <Link href="/" className="font-semibold text-violet-700 hover:underline">
+                <Link href="/" className="font-semibold text-primary hover:underline">
                   Torna alla Dashboard
                 </Link>
               </p>
@@ -190,7 +190,7 @@ export const TraguardiClient = () => {
                       data-testid={`traguardo-${tr.genere}`}
                       className="flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3"
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-violet-50 text-violet-700">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
                         <Icona className="size-4.5" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">

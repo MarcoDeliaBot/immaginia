@@ -441,7 +441,7 @@ const BriefsSection = ({
               data-testid={`brief-${brief.id}`}
               className={cn(
                 "rounded-xl border p-3",
-                brief.fitsYou ? "border-emerald-300 bg-emerald-50/50" : "border-border",
+                brief.fitsYou ? "border-emerald-300 bg-emerald-500/10/50" : "border-border",
               )}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">

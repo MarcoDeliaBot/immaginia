@@ -7,7 +7,7 @@ export default function DashboardLoading() {
       <div className="rounded-2xl overflow-hidden bg-gradient-to-r from-violet-200 via-fuchsia-100 to-sky-100 animate-pulse">
         <div className="px-6 pt-12 pb-10 flex flex-col items-center gap-6">
           <div className="h-8 w-72 rounded-lg bg-white/60" />
-          <div className="h-11 w-full max-w-xl rounded-full bg-white/80" />
+          <div className="h-11 w-full max-w-xl rounded-full bg-card/80" />
           <div className="flex gap-6">
             {Array.from({ length: 7 }).map((_, i) => (
               <div key={i} className="flex flex-col items-center gap-2">

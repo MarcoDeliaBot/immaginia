@@ -128,7 +128,7 @@ export const CardQuickActions = ({
       // in alto a destra, dove non contende lo spazio a nessuno.
       // (Prima il conflitto era all'inverso: la barra copriva il badge e
       // l'anteprima multipagina non si caricava. Stesso angolo, terzo giro.)
-      className="pointer-events-none absolute inset-x-1.5 bottom-1.5 z-30 flex items-center justify-center gap-0.5 rounded-[11px] bg-white/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
+      className="pointer-events-none absolute inset-x-1.5 bottom-1.5 z-30 flex items-center justify-center gap-0.5 rounded-[11px] bg-card/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
     >
       <QuickButton
         testId="quick-edit"

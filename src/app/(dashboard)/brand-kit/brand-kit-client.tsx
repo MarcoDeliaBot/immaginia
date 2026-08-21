@@ -141,7 +141,7 @@ export const BrandKitClient = () => {
     <div data-testid="brand-kit" className="mx-auto max-w-[1000px] space-y-6 pb-10">
       <header className="space-y-1.5">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
             <Palette className="size-5" />
           </span>
           <h1 className="text-[26px] font-bold leading-tight text-foreground">
@@ -183,7 +183,7 @@ export const BrandKitClient = () => {
               className={cn(
                 "flex items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-medium transition",
                 k.attivo
-                  ? "border-violet-300 bg-violet-50 text-violet-800"
+                  ? "border-violet-300 bg-primary/10 text-primary"
                   : "border-border text-muted-foreground hover:bg-muted",
               )}
             >
@@ -219,7 +219,7 @@ export const BrandKitClient = () => {
       {kitVuoto(kit) && (
         <div
           data-testid="brand-empty"
-          className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5"
+          className="rounded-2xl border border-violet-200 bg-primary/5 p-5"
         >
           <h2 className="text-[17px] font-bold text-foreground">
             {t("brand.empty.title")}
@@ -415,7 +415,7 @@ export const BrandKitClient = () => {
 
       {/* Sticky: con cinque riquadri, il pulsante in fondo alla pagina si perde
           — e un salvataggio che non si vede è un salvataggio che non si fa. */}
-      <div className="sticky bottom-0 flex justify-end border-t border-slate-200 bg-white/95 py-3 backdrop-blur">
+      <div className="sticky bottom-0 flex justify-end border-t border-slate-200 bg-card/95 py-3 backdrop-blur">
         <button
           type="button"
           data-testid="brand-save"

@@ -89,7 +89,7 @@ export default async function BlogIndexPage() {
             className="mt-10 rounded-2xl border border-border bg-muted p-6 text-[17px] leading-7 text-muted-foreground"
           >
             Il primo articolo sta arrivando. Nel frattempo, le novita&apos; del
-            prodotto sono su <Link href="/changelog" className="font-semibold text-violet-700 underline">Novita&apos;</Link>.
+            prodotto sono su <Link href="/changelog" className="font-semibold text-primary underline">Novita&apos;</Link>.
           </p>
         ) : (
           <ul className="mt-10 space-y-5">

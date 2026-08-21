@@ -167,7 +167,7 @@ export const PremiClient = () => {
       {/* ── PORTA UN AMICO ── */}
       <section className="rounded-2xl border bg-card p-5">
         <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
-          <Gift className="size-5 text-violet-600" /> Porta un amico
+          <Gift className="size-5 text-primary" /> Porta un amico
         </h2>
         <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
           {/* ⚠️ DUE PROMESSE MORTE STAVANO QUI, sulla stessa riga (corrette il 9/8).
@@ -215,7 +215,7 @@ export const PremiClient = () => {
             </p>
           </div>
         ) : (
-          <p className="mt-4 rounded-lg bg-amber-50 p-3 text-nota text-amber-800">
+          <p className="mt-4 rounded-lg bg-amber-500/10 p-3 text-nota text-amber-800">
             Il programma non è ancora attivo su questo account.
           </p>
         )}
@@ -258,7 +258,7 @@ export const PremiClient = () => {
       {/* ── BETA TESTER ── */}
       <section className="rounded-2xl border bg-card p-5">
         <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
-          <MessageSquareHeart className="size-5 text-violet-600" /> Segnalazioni
+          <MessageSquareHeart className="size-5 text-primary" /> Segnalazioni
         </h2>
         {/* ⚠️ QUI C'ERA UN CRITERIO DIVERSO DA QUELLO DEL CONTRATTO (corretto il
             9/8). Diceva «quando ha prodotto una correzione o è entrata nella
@@ -291,7 +291,7 @@ export const PremiClient = () => {
                 data-testid={`premi-scalino-${s.segnalazioni}`}
                 data-preso={preso ? "1" : "0"}
                 className={`rounded-xl border-2 px-4 py-3 ${
-                  preso ? "border-emerald-500 bg-emerald-50" : "border-border"
+                  preso ? "border-emerald-500 bg-emerald-500/10" : "border-border"
                 }`}
               >
                 <p className="text-[15px] font-bold text-foreground">

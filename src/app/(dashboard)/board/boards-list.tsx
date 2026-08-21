@@ -171,7 +171,7 @@ export const BoardsList = () => {
                 data-testid={`board-elimina-${b.id}`}
                 onClick={() => void elimina(b)}
                 aria-label={`Elimina «${b.nome}»`}
-                className="shrink-0 rounded-lg p-2 text-muted-foreground transition hover:bg-rose-50 hover:text-rose-600"
+                className="shrink-0 rounded-lg p-2 text-muted-foreground transition hover:bg-rose-500/10 hover:text-rose-600"
               >
                 <Trash2 className="size-4" />
               </button>
@@ -198,7 +198,7 @@ export const BoardsList = () => {
       <Link
         href="/board/revisione"
         data-testid="board-revisione"
-        className="flex items-center gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-5 transition hover:bg-violet-100"
+        className="flex items-center gap-4 rounded-2xl border border-violet-200 bg-primary/10 p-5 transition hover:bg-primary/15"
       >
         <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-primary-foreground">
           <Workflow className="size-5" />

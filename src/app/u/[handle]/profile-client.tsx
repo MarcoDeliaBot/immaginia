@@ -291,7 +291,7 @@ export function ProfileClient({
 
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-muted">
-      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
+      <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
             <Sparkles className="size-5 text-primary" />
@@ -469,7 +469,7 @@ export function ProfileClient({
                   {!profile.blockedByMe && profile.contatti?.inAttesa && (
                     <span
                       data-testid="contact-pending"
-                      className="h-10 px-4 rounded-full border border-amber-200 bg-amber-50 text-[14px] font-medium text-amber-800 inline-flex items-center gap-2"
+                      className="h-10 px-4 rounded-full border border-amber-200 bg-amber-500/10 text-[14px] font-medium text-amber-800 inline-flex items-center gap-2"
                     >
                       <Clock className="size-4" /> {t("contatti.inAttesa")}
                     </span>
@@ -573,7 +573,7 @@ export function ProfileClient({
                       key={a.token}
                       href={`/attestato/${encodeURIComponent(a.token)}`}
                       data-testid={`profile-attestato-${a.kind}`}
-                      className="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 transition hover:border-emerald-300 hover:bg-emerald-100"
+                      className="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-500/10 px-3.5 py-2.5 transition hover:border-emerald-300 hover:bg-emerald-500/15"
                     >
                       <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-600 text-[15px] text-primary-foreground">
                         {a.kind === "level" ? "\u2605" : "\u2713"}

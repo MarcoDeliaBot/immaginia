@@ -147,7 +147,7 @@ function MessagesInner() {
 
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-muted flex flex-col">
-      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
+      <header className="sticky top-0 z-10 bg-card/90 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between w-full">
           <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
             <Sparkles className="size-5 text-primary" />
@@ -269,7 +269,7 @@ function MessagesInner() {
 
                   <div className="flex-1 overflow-auto p-4 space-y-2.5" data-testid="msg-list">
                     {view?.friend === false ? (
-                      <div data-testid="msg-notfriends" className="mx-auto max-w-sm mt-10 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center space-y-2">
+                      <div data-testid="msg-notfriends" className="mx-auto max-w-sm mt-10 rounded-xl border border-amber-200 bg-amber-500/10 p-4 text-center space-y-2">
                         <Lock className="size-5 text-amber-600 mx-auto" />
                         <p className="text-[14px] text-amber-800 font-medium">{t("messages.notFriends")}</p>
                       </div>

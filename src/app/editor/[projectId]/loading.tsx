@@ -7,13 +7,13 @@ export default function EditorLoading() {
     <div className="h-screen flex flex-col bg-muted">
       {/* navbar */}
       <div className="h-[68px] border-b bg-card flex items-center gap-4 px-4">
-        <div className="size-9 rounded-xl bg-violet-100 animate-pulse" />
+        <div className="size-9 rounded-xl bg-primary/15 animate-pulse" />
         <div className="h-8 w-44 rounded-md bg-muted animate-pulse" />
         <div className="h-8 w-16 rounded-md bg-muted animate-pulse" />
         <div className="h-8 w-24 rounded-md bg-muted animate-pulse" />
         <div className="ml-auto flex items-center gap-3">
           <div className="h-8 w-24 rounded-md bg-muted animate-pulse" />
-          <div className="h-8 w-28 rounded-md bg-violet-100 animate-pulse" />
+          <div className="h-8 w-28 rounded-md bg-primary/15 animate-pulse" />
           <div className="size-9 rounded-full bg-muted animate-pulse" />
         </div>
       </div>

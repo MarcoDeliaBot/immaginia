@@ -87,7 +87,7 @@ export default function ModelliProPreviewPage() {
       </p>
       <p
         data-testid="pro-preview-nota"
-        className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14px] leading-6 text-amber-900"
+        className="mt-3 rounded-xl border border-amber-200 bg-amber-500/10 px-4 py-3 text-[14px] leading-6 text-amber-900"
       >
         ⚠️ Qui non si vede se il <b>server</b> rifiuta davvero: quella è
         un&apos;altra prova, e chiama l&apos;API senza sessione. Un lucchetto

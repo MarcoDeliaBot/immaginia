@@ -154,7 +154,7 @@ const FormatoBottone = ({
     data-forma={formaDi(f)}
     disabled={creating}
     onClick={() => onCreate(f.w, f.h)}
-    className="group flex min-h-[112px] flex-col items-center justify-end gap-2 rounded-2xl border border-border p-3 transition hover:border-violet-400 hover:bg-violet-50/50 disabled:opacity-60"
+    className="group flex min-h-[112px] flex-col items-center justify-end gap-2 rounded-2xl border border-border p-3 transition hover:border-violet-400 hover:bg-primary/5 disabled:opacity-60"
   >
     <span className="flex h-14 items-center justify-center">
       {creating ? (

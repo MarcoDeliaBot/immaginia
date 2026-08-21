@@ -414,7 +414,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           // significa che tradurre una parola rompe quattro file di test senza
           // dare nessun errore — e' successo esattamente cosi' il 27/7.
           data-testid="card-menu"
-          className="size-8 rounded-full bg-white/90 shadow-sm hover:bg-white"
+          className="size-8 rounded-full bg-card/90 shadow-sm hover:bg-white"
           onClick={(e) => e.stopPropagation()}
         >
           <MoreHorizontal className="size-4" />
@@ -573,7 +573,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
       {/* barra controlli · appiccicata in alto (27/7, Cockpit 3): scorrendo un
           elenco lungo, i comandi restano raggiungibili invece di costringere a
           risalire fino in cima per cambiare una scheda. */}
-      <div className="sticky top-0 z-20 -mx-1 flex min-w-0 flex-wrap items-center gap-2 border-b border-transparent bg-white/95 px-1 py-2 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+      <div className="sticky top-0 z-20 -mx-1 flex min-w-0 flex-wrap items-center gap-2 border-b border-transparent bg-card/95 px-1 py-2 backdrop-blur supports-[backdrop-filter]:bg-card/80">
         <h3 className="mr-auto w-full font-semibold text-lg sm:w-auto">{t("dash.recent")}</h3>
         {/* TAB DEL RIFERIMENTO (27/7, correttivo): Tutti · Recenti · Preferiti ·
             Condivisi · Pubblicati. Prima erano Attivi/Archiviati/Cestino —
@@ -600,7 +600,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 className={cn(
                   "h-9 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition",
                   attiva
-                    ? "bg-violet-100 text-violet-700 shadow-sm"
+                    ? "bg-primary/15 text-primary shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -1077,7 +1077,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   // `z-30` per lo stesso motivo della barra rapida: l'anteprima
                   // delle pagine sale a `z-20` al passaggio del mouse, e su una
                   // scheda multipagina la stella non si poteva premere.
-                  "absolute top-2 left-2 z-30 size-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center transition hover:bg-white",
+                  "absolute top-2 left-2 z-30 size-7 rounded-full bg-card/90 shadow-sm flex items-center justify-center transition hover:bg-white",
                   selecting
                     ? "hidden"
                     : p.starred
@@ -1122,7 +1122,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                     </span>
                   )}
                   {projectKind(p.width, p.height) && (
-                    <span className="rounded-full bg-violet-50 px-[7px] py-[3px] text-[11.5px] font-semibold text-violet-700">
+                    <span className="rounded-full bg-primary/10 px-[7px] py-[3px] text-[11.5px] font-semibold text-primary">
                       {t(projectKind(p.width, p.height)!)}
                     </span>
                   )}
@@ -1134,7 +1134,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   {p.isTemplate && (
                     <span
                       data-testid="template-badge"
-                      className="inline-flex items-center gap-1 rounded-full bg-fuchsia-50 px-[7px] py-[3px] text-[11.5px] font-semibold text-fuchsia-700"
+                      className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-[7px] py-[3px] text-[11.5px] font-semibold text-fuchsia-700"
                     >
                       <LayoutTemplate className="size-3" />
                       {t("dash.template.badge")}

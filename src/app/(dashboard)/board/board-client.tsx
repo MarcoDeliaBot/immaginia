@@ -169,7 +169,7 @@ export const BoardClient = () => {
         <p
           data-testid="board-error"
           role="alert"
-          className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-[14px] leading-6 text-rose-800"
+          className="rounded-lg border border-rose-200 bg-rose-500/10 px-4 py-3 text-[14px] leading-6 text-rose-800"
         >
           {error}
         </p>

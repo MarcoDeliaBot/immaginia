@@ -61,9 +61,9 @@ const CATEGORY_KEY: Record<string, TranslationKey> = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  aperto: "bg-blue-50 text-blue-700",
-  in_lavorazione: "bg-amber-50 text-amber-700",
-  risolto: "bg-emerald-50 text-emerald-700",
+  aperto: "bg-blue-500/10 text-blue-700",
+  in_lavorazione: "bg-amber-500/10 text-amber-700",
+  risolto: "bg-emerald-500/10 text-emerald-700",
   chiuso: "bg-muted text-muted-foreground",
 };
 
@@ -321,7 +321,7 @@ export const SupportClient = () => {
                   ))}
                 </div>
                 {current.status === "chiuso" ? (
-                  <div data-testid="support-ticket-closed" className="border-t bg-emerald-50/60 p-4 text-sm text-emerald-800">
+                  <div data-testid="support-ticket-closed" className="border-t bg-emerald-500/10/60 p-4 text-sm text-emerald-800">
                     <p className="font-semibold">{t("support.closedTitle")}</p>
                     <p>{current.feedbackRating || current.feedbackComment ? t("support.feedbackThanks") : t("support.closedDescription")}</p>
                     {!current.feedbackRating && !current.feedbackComment && (

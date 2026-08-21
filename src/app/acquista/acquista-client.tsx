@@ -35,7 +35,7 @@ export const AcquistaClient = (props: Props) => {
           {t("ordine.titolo")}
         </h1>
         <p
-          className="mt-4 rounded-xl bg-amber-50 p-4 text-[16px] leading-7 text-amber-900"
+          className="mt-4 rounded-xl bg-amber-500/10 p-4 text-[16px] leading-7 text-amber-900"
           data-testid="acquista-non-disponibile"
         >
           {messaggio}

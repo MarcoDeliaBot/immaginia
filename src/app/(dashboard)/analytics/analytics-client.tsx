@@ -75,7 +75,7 @@ export const AnalyticsClient = () => {
     <div data-testid="analytics" className="mx-auto max-w-[1100px] space-y-6 pb-10">
       <header className="space-y-1.5">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-sky-100 text-sky-600">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-600">
             <BarChart3 className="size-5" />
           </span>
           <h1 className="text-[26px] font-bold leading-tight text-foreground">
@@ -116,7 +116,7 @@ export const AnalyticsClient = () => {
         /* NON una pagina di zeri: si dichiara che i numeri non ci sono. */
         <div
           data-testid="analytics-unavailable"
-          className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5"
+          className="rounded-2xl border border-amber-200 bg-amber-500/10/70 p-5"
         >
           <h2 className="text-[17px] font-bold text-foreground">
             {t("an.unavailableTitle")}
@@ -130,10 +130,10 @@ export const AnalyticsClient = () => {
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
-                ["an.impressions", analisi.totali.impressioni, Eye, "text-sky-600 bg-sky-50"],
-                ["an.opens", analisi.totali.aperture, Sparkles, "text-violet-600 bg-violet-50"],
-                ["an.remixes", analisi.totali.riusi, Repeat2, "text-emerald-600 bg-emerald-50"],
-                ["an.hearts", analisi.totali.cuori, Heart, "text-rose-600 bg-rose-50"],
+                ["an.impressions", analisi.totali.impressioni, Eye, "text-sky-600 bg-sky-500/10"],
+                ["an.opens", analisi.totali.aperture, Sparkles, "text-primary bg-primary/10"],
+                ["an.remixes", analisi.totali.riusi, Repeat2, "text-emerald-600 bg-emerald-500/10"],
+                ["an.hearts", analisi.totali.cuori, Heart, "text-rose-600 bg-rose-500/10"],
               ] as const
             ).map(([chiave, valore, Icona, tono]) => (
               <div
@@ -195,7 +195,7 @@ export const AnalyticsClient = () => {
           {senzaAperture.length > 0 && (
             <section
               data-testid="analytics-mai-aperti"
-              className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5"
+              className="rounded-2xl border border-amber-200 bg-amber-500/10/60 p-5"
             >
               <h2 className="text-[16px] font-bold text-foreground">
                 {t("an.neverOpened", { n: String(senzaAperture.length) })}

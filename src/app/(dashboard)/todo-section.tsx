@@ -67,7 +67,7 @@ const TONE: Record<string, { icon: typeof Tag; box: string }> = {
   "senza-nome": { icon: Tag, box: "bg-[#f1eaff] text-[#7c3aed]" },
   "pubblico-senza-verticale": { icon: Smartphone, box: "bg-[#fff0dc] text-[#f59e0b]" },
   "bozza-ferma": { icon: FileQuestion, box: "bg-[#e8f0ff] text-[#3b82f6]" },
-  "senza-anteprima": { icon: ImageOff, box: "bg-rose-100 text-rose-600" },
+  "senza-anteprima": { icon: ImageOff, box: "bg-rose-500/15 text-rose-600" },
   "senza-copertina": { icon: ImageOff, box: "bg-[#e6f8f4] text-[#1aa785]" },
   "non-completati": { icon: FileQuestion, box: "bg-[#e8f0ff] text-[#3b82f6]" },
 };
@@ -106,7 +106,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
           una sezione che cresce da sola torna a essere una lista di lamentele. */}
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="flex items-center gap-2 text-[19px] font-bold text-foreground">
-          <ListChecks className="size-5 text-violet-600" aria-hidden="true" />
+          <ListChecks className="size-5 text-primary" aria-hidden="true" />
           {t("todo.title")}
         </h2>
         {todos.length > 3 && (
@@ -114,7 +114,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
             type="button"
             data-testid="todo-see-all"
             onClick={() => onShow(todos.flatMap((todo) => todo.ids))}
-            className="inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
+            className="inline-flex items-center gap-1 text-[14px] font-semibold text-primary transition hover:text-primary"
           >
             {t("todo.seeAll")}
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -150,7 +150,7 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
                   type="button"
                   data-testid={`todo-show-${todo.kind}`}
                   onClick={() => onShow(todo.ids)}
-                  className="mt-2.5 inline-flex items-center gap-1 text-min font-semibold text-violet-700 transition hover:text-violet-800"
+                  className="mt-2.5 inline-flex items-center gap-1 text-min font-semibold text-primary transition hover:text-primary"
                 >
                   {t(TODO_CTA_KEY[todo.kind] as TranslationKey)}
                   <ArrowRight className="size-4" aria-hidden="true" />

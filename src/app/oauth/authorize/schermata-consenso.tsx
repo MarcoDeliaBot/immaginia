@@ -95,7 +95,7 @@ export const SchermataConsenso = ({
           </p>
         ) : null}
 
-        <section className="mt-6 rounded-xl bg-emerald-50 p-4">
+        <section className="mt-6 rounded-xl bg-emerald-500/10 p-4">
           <h2 className="flex items-center gap-2 text-[15px] font-semibold text-emerald-900">
             <ShieldCheck className="h-4 w-4" aria-hidden />
             {t("oauth.willBeAble")}
@@ -133,7 +133,7 @@ export const SchermataConsenso = ({
           <p
             data-testid="consenso-errore"
             role="alert"
-            className="mt-4 rounded-lg bg-red-50 p-3 text-[15px] leading-relaxed text-red-800"
+            className="mt-4 rounded-lg bg-red-500/10 p-3 text-[15px] leading-relaxed text-red-800"
           >
             {t("oauth.failed")}
           </p>

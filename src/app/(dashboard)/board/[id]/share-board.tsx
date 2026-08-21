@@ -146,7 +146,7 @@ export const ShareBoard = ({
                     data-testid={`membro-togli-${m.userId}`}
                     onClick={() => void togli(m)}
                     aria-label="Togli dalla bacheca"
-                    className="shrink-0 rounded p-1 text-muted-foreground transition hover:bg-rose-50 hover:text-rose-600"
+                    className="shrink-0 rounded p-1 text-muted-foreground transition hover:bg-rose-500/10 hover:text-rose-600"
                   >
                     <X className="size-3.5" />
                   </button>

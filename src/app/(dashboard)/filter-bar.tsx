@@ -175,7 +175,7 @@ export const FilterBar = ({
                         className={cn(
                           "rounded-full border px-2.5 py-1 text-min font-medium transition",
                           tab === stato
-                            ? "border-violet-300 bg-violet-50 text-violet-700"
+                            ? "border-violet-300 bg-primary/10 text-primary"
                             : "border-border text-muted-foreground hover:bg-muted",
                         )}
                       >
@@ -230,7 +230,7 @@ export const FilterBar = ({
                 className={cn(
                   "mt-3 flex w-full items-center gap-2 rounded-lg border px-2.5 py-2 text-min transition",
                   filters.starred
-                    ? "border-amber-300 bg-amber-50 text-amber-700"
+                    ? "border-amber-300 bg-amber-500/10 text-amber-700"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >

@@ -72,9 +72,9 @@ export default async function BetaPage() {
           <div
             key={s.segnalazioni}
             data-testid={`beta-scalino-${s.segnalazioni}`}
-            className="rounded-2xl border-2 border-violet-200 bg-violet-50 p-6"
+            className="rounded-2xl border-2 border-violet-200 bg-primary/10 p-6"
           >
-            <p className="text-[40px] font-bold leading-none text-violet-700">
+            <p className="text-[40px] font-bold leading-none text-primary">
               {s.mesi}
             </p>
             <p className="mt-1 text-[16px] font-semibold text-foreground">

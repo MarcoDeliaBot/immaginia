@@ -230,7 +230,7 @@ export const QuestPanel = () => {
           data-testid="quest-toggle"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="mt-auto h-[38px] self-start rounded-[10px] bg-white px-5 text-min font-semibold text-violet-700 transition hover:bg-violet-50"
+          className="mt-auto h-[38px] self-start rounded-[10px] bg-white px-5 text-min font-semibold text-primary transition hover:bg-primary/10"
         >
           {open ? t("quest.compact.close") : t("quest.compact.open")}
         </button>

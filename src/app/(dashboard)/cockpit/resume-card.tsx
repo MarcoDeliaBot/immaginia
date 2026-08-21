@@ -143,7 +143,7 @@ export const ResumeCard = ({
         data-testid="cockpit-resume-empty"
         className="flex min-h-[264px] flex-col justify-center rounded-2xl border border-border bg-background p-7"
       >
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/15 text-primary">
           <Sparkles className="size-6" />
         </span>
         <h2 className="mt-4 text-[21px] font-bold text-foreground">
@@ -263,7 +263,7 @@ export const ResumeCard = ({
           type="button"
           data-testid="cockpit-resume-continue"
           onClick={() => router.push(`/editor/${project.id}`)}
-          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-white text-[14px] font-semibold text-violet-700 transition hover:bg-violet-50"
+          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-white text-[14px] font-semibold text-primary transition hover:bg-primary/10"
         >
           <Pencil className="size-4" />
           {t("cockpit.resume.continue")}

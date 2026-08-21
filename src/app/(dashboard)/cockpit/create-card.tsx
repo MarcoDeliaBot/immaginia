@@ -165,7 +165,7 @@ export const CreateCard = ({
             type="button"
             data-testid={`cockpit-path-${path.id}`}
             onClick={() => router.push(path.href)}
-            className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-violet-50/40 hover:shadow-sm"
+            className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-primary/5 hover:shadow-sm"
           >
             <span
               className={`flex size-10 shrink-0 items-center justify-center rounded-[11px] ${path.tone}`}
@@ -187,7 +187,7 @@ export const CreateCard = ({
           type="button"
           data-testid="cockpit-path-blank"
           onClick={onCreateBlank}
-          className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-violet-50/40 hover:shadow-sm"
+          className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-primary/5 hover:shadow-sm"
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-[#f0edff] text-[#6d4cf5]">
             {creating === "blank" ? (
@@ -216,7 +216,7 @@ export const CreateCard = ({
           onClick={() => setPlannerOpen(true)}
           className="group flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-emerald-200 bg-[linear-gradient(145deg,#ffffff_0%,#f0fdf7_100%)] p-4 text-left transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_12px_30px_rgba(16,185,129,.12)] motion-reduce:transform-none"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-emerald-100 text-emerald-700 transition group-hover:scale-105 motion-reduce:transform-none">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-emerald-500/15 text-emerald-700 transition group-hover:scale-105 motion-reduce:transform-none">
             <CalendarDays className="size-5" />
           </span>
           <span className="min-w-0">

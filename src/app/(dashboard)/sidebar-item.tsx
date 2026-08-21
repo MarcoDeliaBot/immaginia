@@ -69,8 +69,8 @@ export const SidebarItem = ({
           ? { href, onClick }
           : { type: "button", onClick })}
       // ⚠️ LO STATO ATTIVO NON PUÒ ESSERE SOLO COLORE (5/8). Fino a oggi la
-      // voce corrente si riconosceva unicamente da `text-violet-700` /
-      // `bg-violet-100`: chi usa un lettore di schermo non aveva **nessun**
+      // voce corrente si riconosceva unicamente da `text-primary` /
+      // `bg-primary/15`: chi usa un lettore di schermo non aveva **nessun**
       // modo di sapere in quale sezione si trovava. E le prove, non avendo
       // altro a cui aggrapparsi, leggevano quelle classi — lo stesso legame
       // fragile già pagato il 27/7 con le parole tradotte, perché una classe
@@ -88,7 +88,7 @@ export const SidebarItem = ({
         // Aperta: icona e parola in riga. Chiusa: come prima, e il nome resta
         // nel tooltip — che pero' costringe a ricordarsi cosa fa ogni icona.
         expanded && "lg:h-[44px] lg:w-full lg:flex-row lg:justify-start lg:gap-2 lg:rounded-[11px] lg:px-2.5",
-        expanded && isActive && "lg:bg-violet-100",
+        expanded && isActive && "lg:bg-primary/15",
         expanded && !isActive && !disabled && "lg:hover:bg-card",
       )}
     >
@@ -98,9 +98,9 @@ export const SidebarItem = ({
           !expanded && "lg:size-11 hover:bg-card",
           // Riferimento approvato: la sezione attiva ha sfondo lilla chiaro e
           // icona viola, non un bianco che su sfondo chiaro quasi non si stacca.
-          isActive && !expanded && "bg-violet-100 text-violet-700 shadow-sm",
-          isActive && expanded && "text-violet-700",
-          accent && "text-yellow-500 hover:bg-yellow-50",
+          isActive && !expanded && "bg-primary/15 text-primary shadow-sm",
+          isActive && expanded && "text-primary",
+          accent && "text-yellow-500 hover:bg-yellow-500/10",
         )}
       >
         <Icon className={cn("size-[19px] stroke-2", accent && "fill-yellow-500")} />
@@ -113,14 +113,14 @@ export const SidebarItem = ({
             // viola e' il secondo segnale, e servono entrambi (una sezione
             // attiva riconoscibile solo dal colore sparisce a chi non lo
             // distingue).
-            isActive ? "font-semibold text-violet-700" : "text-slate-700",
+            isActive ? "font-semibold text-primary" : "text-foreground",
           )}
         >
           {label}
         </span>
       )}
       {expanded && badgeText && (
-        <span className="hidden shrink-0 rounded-full bg-violet-100 px-1 py-px text-[8.5px] font-bold uppercase leading-[13px] tracking-tight text-violet-700 lg:block">
+        <span className="hidden shrink-0 rounded-full bg-primary/15 px-1 py-px text-[8.5px] font-bold uppercase leading-[13px] tracking-tight text-primary lg:block">
           {badgeText}
         </span>
       )}

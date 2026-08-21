@@ -559,7 +559,7 @@ export const CardPanel = ({
                         aria-label="Togli"
                         data-testid={`scheda-voce-togli-${v.id}`}
                         onClick={() => void togliVoce(v)}
-                        className="rounded p-1 text-muted-foreground opacity-100 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
+                        className="rounded p-1 text-muted-foreground opacity-100 transition hover:bg-red-500/10 hover:text-red-600 group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
                       >
                         <Trash2 className="size-3.5" />
                       </button>
@@ -623,7 +623,7 @@ export const CardPanel = ({
                         onClick={() => void scegliCopertina(a.url)}
                         className={`rounded-lg p-1.5 transition ${
                           copertina === a.url
-                            ? "bg-violet-100 text-violet-700"
+                            ? "bg-primary/15 text-primary"
                             : "text-muted-foreground hover:bg-muted"
                         }`}
                       >
@@ -636,7 +636,7 @@ export const CardPanel = ({
                         aria-label="Togli l'allegato"
                         data-testid={`scheda-allegato-togli-${a.id}`}
                         onClick={() => void togliAllegato(a)}
-                        className="rounded-lg p-1.5 text-muted-foreground opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                        className="rounded-lg p-1.5 text-muted-foreground opacity-0 transition hover:bg-red-500/10 hover:text-red-600 group-hover:opacity-100"
                       >
                         <Trash2 className="size-4" />
                       </button>

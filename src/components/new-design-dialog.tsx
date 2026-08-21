@@ -268,7 +268,7 @@ export const NewDesignDialog = ({
                   riguarda come si compone l'immagine, non cosa si clicca. */}
               <p
                 data-testid="np-hero-shopify-note"
-                className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] leading-snug text-amber-900"
+                className="mb-4 rounded-lg border border-amber-200 bg-amber-500/10 px-3 py-2 text-[13px] leading-snug text-amber-900"
               >
                 {t("np.hero.shopifyNote")}
               </p>
