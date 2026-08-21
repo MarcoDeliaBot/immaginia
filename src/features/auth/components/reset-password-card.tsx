@@ -21,6 +21,7 @@ import { Campo } from "@/components/ui/campo";
 import {
   CLASSI_CARD_ACCESSO,
   CLASSI_TITOLO_SFUMATO,
+  PiedeLegale,
 } from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
@@ -87,6 +88,8 @@ export const ResetPasswordCard = () => {
               {t("auth.reset.requestNew")}
             </Button>
           </Link>
+
+          <PiedeLegale className="mt-5" />
         </CardContent>
       </Card>
     );
@@ -142,6 +145,8 @@ export const ResetPasswordCard = () => {
             </Button>
           </form>
         )}
+
+        <PiedeLegale />
       </CardContent>
     </Card>
   );

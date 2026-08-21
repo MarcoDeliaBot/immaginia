@@ -20,6 +20,7 @@ import { Campo } from "@/components/ui/campo";
 import {
   CLASSI_CARD_ACCESSO,
   CLASSI_TITOLO_SFUMATO,
+  PiedeLegale,
 } from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
@@ -109,6 +110,8 @@ export const ForgotPasswordCard = () => {
             <span className="text-primary hover:underline">{t("auth.backToSignin")}</span>
           </Link>
         </p>
+
+        <PiedeLegale />
       </CardContent>
     </Card>
   );

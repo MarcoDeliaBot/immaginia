@@ -21,6 +21,7 @@ import {
   CLASSI_CARD_ACCESSO,
   CLASSI_TITOLO_SFUMATO,
   DivisoreAccesso,
+  PiedeLegale,
 } from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
@@ -162,15 +163,7 @@ export const SignInCard = () => {
         </p>
         {/* Trasparenza anche sulla pagina di ACCESSO (non solo registrazione):
             link a privacy e termini — segnali di legittimità del sito. */}
-        <p className="text-min text-muted-foreground">
-          <Link href="/privacy" className="text-primary hover:underline">
-            {t("footer.privacy")}
-          </Link>
-          {" · "}
-          <Link href="/termini" className="text-primary hover:underline">
-            {t("footer.terms")}
-          </Link>
-        </p>
+        <PiedeLegale />
       </CardContent>
     </Card>
   );

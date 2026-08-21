@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+
+import { useI18n } from "@/lib/i18n";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -78,3 +81,31 @@ export const DivisoreAccesso = () => (
     )}
   />
 );
+
+// -- I COLLEGAMENTI LEGALI -------------------------------------------------
+// Privacy . Termini, in fondo a ogni schermata d'ingresso.
+//
+// ⛔ INTERNI, `/privacy` e `/termini`, mai l'indirizzo assoluto: con quello
+// si esce dall'applicazione e la lingua scelta si perde. Il cancello
+// `test-legal.mjs` cerca esattamente `a[href="/termini"]`.
+//
+// Le due stringhe ESISTONO GIA' in tutti i dizionari (`footer.privacy` e
+// `footer.terms`, usate dal fondo pagina della vetrina): nessuna chiave
+// nuova, nessun dizionario toccato.
+//
+// La misura e' `min` (14px), il pavimento del progetto: era `text-xs`,
+// cioe' 12px.
+export const PiedeLegale = ({ className }: { className?: string }) => {
+  const { t } = useI18n();
+  return (
+    <p className={cn("text-min text-muted-foreground", className)}>
+      <Link href="/privacy" className="text-primary hover:underline">
+        {t("footer.privacy")}
+      </Link>
+      {" · "}
+      <Link href="/termini" className="text-primary hover:underline">
+        {t("footer.terms")}
+      </Link>
+    </p>
+  );
+};

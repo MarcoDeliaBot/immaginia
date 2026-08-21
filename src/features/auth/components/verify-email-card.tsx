@@ -15,7 +15,7 @@ import {
   CardContent,
   CardDescription,
 } from "@/components/ui/card";
-import { CLASSI_CARD_ACCESSO, CLASSI_TITOLO_SFUMATO } from "./stile-accesso";
+import { CLASSI_CARD_ACCESSO, CLASSI_TITOLO_SFUMATO, PiedeLegale } from "./stile-accesso";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -94,6 +94,8 @@ export const VerifyEmailCard = () => {
             </Button>
           </Link>
         )}
+
+        <PiedeLegale />
       </CardContent>
     </Card>
   );
