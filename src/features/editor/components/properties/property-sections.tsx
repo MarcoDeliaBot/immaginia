@@ -60,7 +60,7 @@ export const PropertySection = ({
    * ⚠️ Serve a sezione CHIUSA, ed è lì che si vede la differenza: prima, per
    * sapere a che opacità si era, bisognava aprire «Opacità», guardare e
    * richiudere. Tre gesti per leggere un numero. Ora il numero è già lì.
-   * In parole, mai in codice: «bianco», non «#FFFFFF» (regola 11).
+   * In parole, mai in codice: «bianco», non il suo codice esadecimale (regola 11).
    * Chi non ha un valore da dire non passa niente e la riga resta com'era.
    */
   valore?: string;
