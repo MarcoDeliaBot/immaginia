@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **20 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **21 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,136 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 21 agosto 2026 — il pannello proprietà: quattro gruppi, la leggibilità in cima, il valore su ogni riga e le anteprime «Aa»
+
+*(ramo `grafica/fondamento`, worktree dedicato. **Nessun push, nessuna fusione
+nel main.** `/admin` non toccata, token `--adm-*` non toccati, nessun tetto
+alzato.)*
+
+Il pannello di destra aveva **ventun blocchi** uno sotto l'altro e nessun
+appiglio: per arrivare alla rotazione si scorreva contando. Ora i blocchi
+stanno sotto **quattro etichette** — **Aspetto** (come si vede),
+**Disposizione** (dove sta), **Comportamento** (che cosa fa), **Aiuto
+dall'AI** — e i titoli **non si cliccano**: sono etichette, non comandi. Le
+sezioni dentro si aprono e si chiudono come sempre e ricordano da sole se
+erano aperte. Un gruppo vuoto per quel tipo di oggetto **non compare**: su un
+video «Aiuto dall'AI» non c'è, e un titolo con niente sotto promette un
+comando che non esiste.
+
+**Fatto per ESTRAZIONE, e il file si è accorciato invece di crescere.**
+`properties-panel.tsx` aveva un tetto di **1.108 righe** e ne occupava
+**1.103**: cinque righe di margine, e quattro titoli non ci stavano. La regola
+18 dice che il tetto non si alza e si paga il posto — così i quattro gruppi
+sono diventati quattro file nuovi sotto `properties/`, e nel pannello sono
+rimasti lo stato, i gestori e quattro montaggi. **Da 1.103 a 560 righe**, col
+tetto fermo a 1.108. Settima estrazione di questo file, e la prima in cui
+quello che si voleva aggiungere **era** la cosa da estrarre.
+
+⚠️ **Lo stato non si è mosso di un millimetro.** Tutte le `useState`, il
+`useEffect` che risincronizza a ogni cambio di selezione e tutti i gestori
+(`applyPos`, `applyAngle`, `changeAdj`, `onRewrite`, `onOcr`,
+`onMagicLayers`…) sono rimasti dov'erano. I gruppi ricevono tutto per
+proprietà: è uno spostamento di JSX, non una riscrittura. È la ragione per cui
+si può dire che il comportamento è identico senza doverlo sperare.
+
+### Tre cose che si vedono
+
+**La leggibilità esce dalla fisarmonica.** Era una sezione in fondo, chiusa:
+chi non la apriva non sapeva di avere un testo illeggibile — cioè proprio chi
+ne aveva bisogno. Ora è una **striscia sempre in vista**, subito sotto il nome
+dell'oggetto. Non si apre: si guarda. Verde e rossa erano già i colori giusti
+e il riquadro è lo stesso di prima: cambia **solo dove sta** (e il testo passa
+da 13,5px a 14px, che è il minimo della regola 4).
+
+**Ogni riga chiusa porta il suo valore a destra**: «bianco», «100%»,
+«Kaushan · 64», «0°», «Normale», «Sì». In parole, mai in codice (regola 11).
+Per sapere a che opacità si era servivano tre gesti — aprire, guardare,
+richiudere. Il nome del colore si **calcola** in `catalogs/nomi-colori.ts`, così
+anche una tinta presa col contagocce da una fotografia dice «verde chiaro»
+invece di `#8FD694`.
+
+**Gli effetti del testo hanno il titolo della famiglia e l'anteprima «Aa».**
+L'elenco e i quattro insiemi sono **quelli di prima, intatti** (12 effetti, 5
+forme, 4 trame, 2 deformazioni): sopra ognuno ora c'è il nome della famiglia —
+Colore e profondità, Forma del testo, Trame, Deformazioni — e dentro ogni
+riquadro la parola «Aa» **con l'effetto addosso**, col nome sotto, in griglia a
+quattro colonne. ⚠️ **L'anteprima è solo un'anteprima**: CSS statico in
+`catalogs/anteprime-effetti.ts`, **non** il motore che disegna sulla tela.
+Ventitré disegni fuori schermo a ogni cambio di selezione, per una miniatura
+alta ventotto pixel, non si pagano.
+
+Il riquadro scelto si dice con **fondo tenue del marchio, bordo del marchio e
+anello morbido**, non col pieno: sopra un pieno viola l'anteprima non si
+vedrebbe più, e le trame — che si disegnano con `currentColor` — diventerebbero
+bianche su viola invece che scure su chiaro. Zero pieni sfumati in questo
+pannello: la sfumatura resta di «Esporta».
+
+### Le scelte non ovvie, dette invece che nascoste
+
+- **Ritocco foto, Effetti immagine, Cornice e Stile immagine** stanno in
+  **Aspetto**, non in un quinto gruppo «fotografia»: la cornice a cuore,
+  l'ombra e la saturazione rispondono tutte a «come si vede», esattamente come
+  il colore di una forma. Un quinto titolo avrebbe rotto la regola dei quattro
+  per una sola famiglia di oggetti.
+- **Il Collage** sta in **Disposizione**: prende due-quattro fotografie già
+  scelte e decide **dove** va ciascuna. È la stessa domanda dell'allineamento e
+  della distribuzione, che gli stanno sopra — e resta dov'era anche
+  nell'ordine, subito dopo l'allineamento.
+- **Gli angoli arrotondati delle forme** restano un cursore **senza titolo**,
+  come sono sempre stati: è l'unico blocco che non è mai stato una sezione, e
+  dargli un titolo adesso avrebbe aggiunto una riga da aprire dove prima c'era
+  un comando già pronto.
+- **Nessuna sezione è rimasta fuori**: tutti e ventun blocchi hanno trovato
+  posto in uno dei quattro gruppi.
+
+### Tre presupposti del capitolato risultati falsi, misurando
+
+1. **Le prove e2e non partivano rosse per il codice: partivano rosse per
+   l'utente.** `npm run test:e2e:editor-color` dava 34 rossi su 34 — tutti
+   `ERR_CONNECTION_REFUSED`: manca il server. Con `npm run start` acceso ne
+   restavano 4, e quei quattro erano `EACCES` scrivendo lo screenshot dentro il
+   repo, perché il worktree è di `immaginia` e la sessione è di `marco`.
+   Lanciate con `sudo -n -u immaginia`: **33 verdi, 1 flaky, 0 rossi**. La
+   partenza vera era **verde**, non rossa.
+2. **`npm run test:e2e:contrasto` non riguarda questo pannello.** È
+   `e2e/test-contrasto-marketing.mjs`: misura il contrasto sui pixel di 14
+   **pagine di marketing**, non la striscia «Leggibilità». E non passa dal
+   runner, quindi senza `CHROMIUM_PATH` non trova il browser e muore prima di
+   cominciare — non è un rosso, è un attrezzo che non parte.
+3. **Il tetto delle righe non era l'unico budget in mezzo.**
+   `check-quality-budgets.mjs` misura anche il **peso per aprire l'editor**:
+   1.677.300 B grezzi e 507.400 B compressi. Il pannello è tutto lì dentro, e
+   il margine compresso era di 23 KB — molto più stretto delle cinque righe.
+   È il motivo per cui le anteprime sono CSS e non disegni.
+
+### Le prove
+
+| | prima | dopo |
+|---|---|---|
+| `tsc --noEmit` | pulito | pulito |
+| `eslint` (file toccati) | pulito | pulito |
+| `npm run build` | verde | verde |
+| `test:budgets` | verde | verde |
+| `test:e2e:editor-color` | 33 verdi · 1 flaky · 0 rossi | 33 verdi · 1 flaky · 0 rossi |
+| `test-props-collapse` (la rete) | 11/11 | 11/11 |
+| `test:e2e:contrasto` | verde | verde |
+
+`test-props-collapse` è la rete di sicurezza di questo riordino: pretende
+`sec-posSize`, `sec-align`, `sec-rotation`, `sec-fill`, `sec-border`,
+`sec-opacity`, il titolo `h4` di almeno 15px e che Rotazione parta aperta, si
+chiuda e si riapra. Tutti e sei gli identificativi, il titolo e la fisarmonica
+sono passati attraverso il riordino senza cambiare.
+
+### ⚠️ Il debito lasciato scoperto, detto adesso e non scoperto dopo
+
+I quattro titoli di gruppo, i quattro titoli di famiglia, il «Sì/No»
+dell'esportazione e i nomi dei colori sono **scritti in italiano nel codice**,
+non nel dizionario. È la stessa strada già presa dai nomi degli effetti
+(«Ombra», «Arco», «Grana») e dal titolo «Leggibilità», che erano già così — ma
+resta una deviazione dalla regola «mai stringhe scritte a mano». Il conto per
+sanarla è di **circa venticinque stringhe per trentadue dizionari**: va fatto
+in un blocco suo, insieme ai nomi degli effetti, non di straforo qui.
 
 ## 20 agosto 2026 (notte) - i componenti condivisi: il pulsante, il campo, e un rosso che di notte non si leggeva
 
