@@ -105,6 +105,21 @@ body {
     --superficie-2: 260 53% 97%;       /* il gradino dopo: barre, intestazioni */
     --sovrapposizione: rgb(26 21 51 / 0.45); /* il velo dietro le finestre */
 
+    /* Il velo FORTE, per la finestra modale di sistema (`ui/dialog.tsx`).
+     * Serve un secondo nome perche' il prodotto ha due densita' vere, non una:
+     * i dialoghi scritti a mano nascevano a `bg-black/45`-`/60`, ed e' su
+     * quelli che `--sovrapposizione` e' stato calibrato; la finestra di
+     * shadcn nasceva invece a `bg-black/80`. Appiattire la seconda sulla
+     * prima l'ha schiarita di giorno da 0,80 a 0,45, e la misura dice quanto
+     * costa: dietro il velo la pagina restava leggibile a 5,74 di contrasto,
+     * cioe' il velo non velava piu' niente. Alzare il token condiviso avrebbe
+     * pero' scurito dodici veli gia' approvati. Due ruoli, due nomi.
+     * Misurato (residuo della pagina dietro / stacco della finestra dal velo):
+     * giorno 1,55 / 11,34 - notte 1,57 / 1,17. Il riferimento, `bg-black/80`,
+     * faceva 1,58 / 12,89 e 1,57 / 1,17: gli stessi pixel, con la tinta calda
+     * del tema al posto del nero puro. */
+    --sovrapposizione-forte: rgb(26 21 51 / 0.85);
+
     --radius: 0.75rem;                 /* 12px */
   }
 
@@ -152,6 +167,9 @@ body {
     --superficie: 250 40% 16%;
     --superficie-2: 250 34% 21%;
     --sovrapposizione: rgb(0 0 0 / 0.65);
+    /* Di notte il velo forte resta il nero pieno all'80%, identico a com'era:
+     * su un fondo gia' scuro la tinta calda non si vedrebbe. */
+    --sovrapposizione-forte: rgb(0 0 0 / 0.8);
   }
 }
 
