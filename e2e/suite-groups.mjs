@@ -89,6 +89,13 @@ export const GRUPPI_SUITE = {
     // sposta il gruppo piu' lento, che e' quello che decide il tempo di tutti
     // i controlli automatici.
     "test:e2e:trame-pixel",
+    // E la sorella che guarda la TELA (22/8): la stessa lente, ma sulla
+    // lettera disegnata da Fabric con l'effetto e la trama addosso — cioe' il
+    // file che il cliente esporta, dove un difetto costa piu' che in
+    // un'anteprima. Sta qui accanto per la stessa parentela: pixel veri in un
+    // browser, nessun server e nessuna porta. Durata misurata su questa
+    // macchina: **tre secondi**.
+    "test:e2e:tela-pixel",
   ],
 
   // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
