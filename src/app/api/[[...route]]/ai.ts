@@ -12,7 +12,10 @@ import {
 } from "@/lib/server/fallimento-fornitore";
 // Solo la frase del guasto: `generaConSpace` entra con un `import()` dentro il
 // gestore, come le altre dipendenze pesanti di questo file.
-import { spiegaGuastoSpace } from "@/lib/server/flux-space";
+import { rigaDeiTempi, spiegaGuastoSpace } from "@/lib/server/flux-space";
+// Solo il tipo: serve a tenere da parte l'esito dello Space per poterne
+// scrivere i tempi DOPO, quando la generazione è finita in un modo o nell'altro.
+import type { EsitoSpace } from "@/lib/server/flux-space";
 import { openrouterChat } from "@/lib/server/openrouter";
 import { preparaPrompt } from "@/lib/server/prompt-italiani";
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
@@ -351,6 +354,13 @@ const app = new Hono()
       // qualcosa si è rotto» resta una cosa diversa da «non è mai partito».
       const osservatore = osservaSubmit(fetch);
 
+      // ⚠️ L'ESITO DELLO SPACE SI TIENE DA PARTE, e non è una comodità.
+      // Quando la generazione fallisce, `principale` SOLLEVA: da quel momento
+      // l'oggetto con i tempi non esiste più da nessuna parte, perché
+      // `generaEConsegna` cattura l'eccezione e conserva solo la frase. È lo
+      // stesso motivo per cui esiste `osservatore`, ed è la stessa forma.
+      let ultimoDelloSpace: EsitoSpace | null = null;
+
       const esito = await generaEConsegna(
         {
           // ⚠️ SI GENERA SULLO SPACE UFFICIALE, E BASTA (voce 106, 17/8).
@@ -403,6 +413,7 @@ const app = new Hono()
               // ed è anche ciò che fa vedere all'osservatore l'invio.
               { fetch: osservatore.fetch },
             );
+            ultimoDelloSpace = arrivo;
             if (arrivo.stato === "arrivata") {
               return { dati: arrivo.dati, type: arrivo.type };
             }
@@ -447,6 +458,19 @@ const app = new Hono()
       // misure verissime finiva nel registro come «non-misurabile».
       const ricevuta = misureDelloEsito(esito);
       console.info(rigaDiRegistro(SPACE, size, ricevuta));
+
+      // ⚠️ DOVE SONO FINITI I SECONDI (22/8/2026). Si scrive SEMPRE, riuscita o
+      // no, e le riuscite contano quanto i fallimenti: senza un tempo di
+      // riferimento, «48 secondi» non dice se sia tanto o normale.
+      //
+      // Fino a oggi questa riga non poteva esistere: a 60 secondi Vercel
+      // spegneva la funzione e non girava NESSUN nostro codice — dieci
+      // fallimenti in dodici ore hanno lasciato zero informazioni. Adesso le
+      // scadenze in `flux-space.ts` sommano 50 s, quindi si torna sempre
+      // dentro il muro e questa riga si scrive davvero.
+      //
+      // Si cerca nei registri di Vercel per `[immagini] tempi`.
+      if (ultimoDelloSpace) console.info(rigaDeiTempi(ultimoDelloSpace));
 
       // ⚠️ L'ESITO AMBIGUO LASCIA UNA TRACCIA, PERCHÉ NON LASCIA UN CONTEGGIO.
       // Il lavoro può essere stato accettato e poi essersi rotto: la persona non

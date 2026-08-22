@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { Hono } from "hono";
@@ -34,9 +35,12 @@ import { OSPITI_A_CONSUMO } from "@/lib/fornitori-immagine";
 import {
   generaConSpace,
   leggiFlusso,
+  rigaDeiTempi,
   spiegaGuastoSpace,
+  MOTIVI_SPACE,
+  SCADENZA_TOTALE_MS,
+  SCADENZE_SPACE,
   SPACE_HOST as SPACE_HOST_DEL_MODULO,
-  type MotivoSpace,
 } from "@/lib/server/flux-space";
 
 const SEGRETO = "prova-locale-voce-106-non-per-produzione";
@@ -400,16 +404,22 @@ describe("il modulo dello Space, preso da solo", () => {
   });
 
   it("ogni motivo ha una frase propria, e la parola in codice in coda", () => {
-    const motivi: MotivoSpace[] = [
-      "senza-token",
-      "misura-non-esprimibile",
-      "invio-rifiutato",
-      "senza-evento",
-      "flusso-rifiutato",
-      "errore-nel-flusso",
-      "senza-file",
-      "scaricamento-fallito",
-    ];
+    // ⚠️ L'ELENCO NON SI RICOPIA PIÙ QUI DENTRO (22/8/2026). La versione
+    // precedente lo teneva scritto a mano e ne aveva dimenticato uno —
+    // `file-non-attendibile`, che è il motivo che protegge la credenziale:
+    // la sua frase non è mai stata verificata da nessuno, per giorni. Adesso
+    // si gira sull'elenco del modulo, quindi un motivo nuovo entra qui il
+    // giorno in cui nasce.
+    const motivi = MOTIVI_SPACE;
+    // CONTROLLO POSITIVO dell'elenco: girare su un array svuotato darebbe zero
+    // casi e verde pieno.
+    assert.ok(motivi.length >= 12, "l'elenco dei motivi si è accorciato da solo");
+    for (const atteso of ["invio-scaduto", "flusso-scaduto", "scaricamento-scaduto"]) {
+      assert.ok(
+        (motivi as readonly string[]).includes(atteso),
+        `«${atteso}» è sparito: i tempi scaduti tornano a essere un unico silenzio`,
+      );
+    }
     const frasi = motivi.map((m) => spiegaGuastoSpace(m));
     assert.equal(
       new Set(frasi).size,
@@ -1044,5 +1054,289 @@ describe("la rete che si rompe diventa un esito, non un'eccezione", () => {
       if (tokenPrima === undefined) delete process.env.HF_TOKEN;
       else process.env.HF_TOKEN = tokenPrima;
     }
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DOVE FINISCONO I SECONDI, E CHI MOLLA PER PRIMO (voce dei tempi, 22/8/2026).
+//
+// ── IL FATTO CHE HA FATTO NASCERE QUESTE PROVE ──
+// Il 22 agosto la generazione ha fallito DIECI volte su dieci in dodici ore,
+// sempre allo stesso modo: `504 FUNCTION_INVOCATION_TIMEOUT`, `1m / 1m`. In
+// questo modulo non c'era **nessun** `AbortSignal` e **nessun** limite di
+// tempo: si aspettava finché Vercel non spegneva la funzione. Quando è la
+// piattaforma a spegnerci non gira nessun nostro `catch`, quindi quei dieci
+// fallimenti hanno prodotto **zero** informazioni su quale delle tre tappe si
+// stesse mangiando i secondi.
+//
+// ── COSA PRETENDONO QUESTE PROVE ──
+// Che le tappe siano cronometrate SEPARATAMENTE, che la scadenza sia NOSTRA e
+// stia sotto il muro della piattaforma, e che quando molliamo il registro dica
+// che il lavoro dall'altra parte può essere ancora in corso — perché lo è.
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe("le tre tappe si cronometrano una per una", () => {
+  /**
+   * L'orologio lo muove la RETE, non il contatore delle chiamate.
+   *
+   * ⚠️ È l'unico modo perché i numeri attesi siano leggibili. Un `adesso()` che
+   * avanza a ogni chiamata darebbe millisecondi veri ma senza significato, e la
+   * prova affermerebbe «7» senza sapere che cosa sono sette. Qui ogni tappa
+   * costa quello che le si dice che costi, e i numeri attesi si leggono da soli.
+   */
+  const bancoCronometrato = (costi: {
+    invio: number;
+    flusso: number;
+    scaricamento: number;
+  }) => {
+    let orologio = 0;
+    const fetchFinto = (async (input: string | URL | Request, init?: RequestInit) => {
+      const href = typeof input === "string" ? input : String(input);
+      if ((init?.method ?? "GET").toUpperCase() === "POST") {
+        orologio += costi.invio;
+        return new Response(JSON.stringify({ event_id: "ev" }), { status: 200 });
+      }
+      if (href.includes("/call/infer/")) {
+        orologio += costi.flusso;
+        return new Response(
+          [
+            "event: complete",
+            `data: [{"url":"https://${SPACE_HOST}/gradio_api/file=/tmp/finale.png"},7]`,
+            "",
+          ].join("\n"),
+          { status: 200 },
+        );
+      }
+      orologio += costi.scaricamento;
+      return new Response(new Uint8Array([137, 80, 78, 71]), {
+        status: 200,
+        headers: { "content-type": "image/png" },
+      });
+    }) as unknown as typeof fetch;
+    return { fetch: fetchFinto, adesso: () => orologio };
+  };
+
+  it("invio, flusso e scaricamento hanno tre numeri distinti, e il totale li somma", async () => {
+    const banco = bancoCronometrato({ invio: 1_100, flusso: 41_000, scaricamento: 700 });
+    const esito = await generaConSpace(
+      { prompt: "una barca", token: TOKEN_FINTO, width: 1024, height: 1024 },
+      banco,
+    );
+
+    assert.equal(esito.stato, "arrivata");
+    assert.equal(esito.tempi.invioMs, 1_100);
+    assert.equal(esito.tempi.flussoMs, 41_000);
+    assert.equal(esito.tempi.scaricamentoMs, 700);
+    assert.equal(esito.tempi.totaleMs, 42_800);
+    assert.equal(esito.tempi.mollatoDaNoi, false);
+  });
+
+  it("⚠️ i tempi ci sono anche quando VA BENE: senza, non c'è un metro", async () => {
+    // Un fallimento a 48 secondi non dice niente finché non si sa che le
+    // riuscite ne prendono 3. È metà della misura, e la metà che si dimentica.
+    const banco = bancoCronometrato({ invio: 200, flusso: 2_800, scaricamento: 150 });
+    const esito = await generaConSpace(
+      { prompt: "una barca", token: TOKEN_FINTO, width: 1024, height: 1024 },
+      banco,
+    );
+    assert.equal(esito.stato, "arrivata");
+    assert.match(rigaDeiTempi(esito), /invio=200ms flusso=2800ms scaricamento=150ms/);
+  });
+
+  it("la riga di registro è cercabile, e dice l'esito senza il dettaglio", async () => {
+    const banco = bancoCronometrato({ invio: 1_100, flusso: 41_000, scaricamento: 700 });
+    const riga = rigaDeiTempi(
+      await generaConSpace(
+        { prompt: "una barca", token: TOKEN_FINTO, width: 1024, height: 1024 },
+        banco,
+      ),
+    );
+    // Le parole con cui si cerca nei registri di Vercel. Se cambiano qui e non
+    // in `docs`/`ai.ts`, chi legge il registro cerca una riga che non esiste.
+    assert.match(riga, /^\[immagini\] tempi /);
+    assert.match(riga, /fornitore=space-flux-schnell/);
+    assert.match(riga, /totale=42800ms/);
+    assert.match(riga, /esito=arrivata motivo=nessuno/);
+    assert.match(riga, /lavoro-dall-altra-parte=non-mollato-da-noi/);
+  });
+
+  it("una tappa mai raggiunta è «non-raggiunta», non zero", async () => {
+    // ⚠️ `0ms` direbbe «è partita ed è stata istantanea». Sono due letture
+    // opposte dello stesso registro, e chi indaga parte da qui.
+    const esito = await generaConSpace(
+      { prompt: "una barca", token: "", width: 1024, height: 1024 },
+      { fetch: (async () => new Response("")) as unknown as typeof fetch },
+    );
+    assert.equal(esito.tempi.invioMs, null);
+    assert.match(rigaDeiTempi(esito), /invio=non-raggiunta/);
+    assert.match(rigaDeiTempi(esito), /flusso=non-raggiunta/);
+    assert.match(rigaDeiTempi(esito), /scaricamento=non-raggiunta/);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+describe("la scadenza è NOSTRA, e sta sotto quella della piattaforma", () => {
+  it("le tre scadenze sommate stanno comodamente sotto il muro di `maxDuration`", () => {
+    // ⚠️ IL MURO SI LEGGE DAL SORGENTE, non si ricopia qui. È l'unico modo
+    // perché abbassare `maxDuration` faccia diventare rossa questa prova invece
+    // di lasciare due numeri che si contraddicono in silenzio.
+    const rotta = readFileSync(
+      new URL("../src/app/api/[[...route]]/route.ts", import.meta.url),
+      "utf8",
+    );
+    const trovato = /export const maxDuration = (\d+)/.exec(rotta);
+    assert.ok(trovato, "non trovo più `maxDuration` nella rotta: il muro è altrove");
+    const muroMs = Number(trovato[1]) * 1_000;
+
+    assert.equal(SCADENZA_TOTALE_MS, 50_000);
+    assert.ok(
+      SCADENZA_TOTALE_MS < muroMs,
+      `le nostre scadenze (${SCADENZA_TOTALE_MS} ms) non stanno sotto il muro (${muroMs} ms)`,
+    );
+    // «Comodamente» è un numero: dopo che i byte sono arrivati restano da fare
+    // la misura con sharp, la conservazione, il conteggio e la risposta.
+    assert.ok(
+      muroMs - SCADENZA_TOTALE_MS >= 10_000,
+      "meno di dieci secondi per consegnare l'immagine dopo averla ottenuta",
+    );
+  });
+
+  /**
+   * Una rete che non risponde MAI, ma che ascolta il segnale.
+   *
+   * ⚠️ È il punto della prova: se il finto `fetch` ignorasse `init.signal`,
+   * questa prova andrebbe in timeout e sembrerebbe rotta — che è esattamente
+   * ciò che faceva il codice vero prima di oggi.
+   */
+  const reteMuta = (async (_input: unknown, init?: RequestInit) =>
+    new Promise<Response>((_risolvi, rifiuta) => {
+      // ⚠️ IL TIMER FINTO CHE TIENE SVEGLIO IL CICLO DEGLI EVENTI, e non è un
+      // trucco: `AbortSignal.timeout` usa in Node un timer **unref**, cioè che
+      // di proposito NON impedisce al processo di considerare finito il lavoro.
+      // Senza questa riga la prova moriva con «Promise resolution is still
+      // pending but the event loop has already resolved» prima che la sveglia
+      // suonasse — un rosso che sembra un difetto del codice e non lo è.
+      // In produzione il problema non esiste: c'è una connessione di rete
+      // aperta che tiene sveglio il ciclo da sé.
+      const tenutoSveglio = setTimeout(
+        () => rifiuta(new Error("nessuna risposta, e nessuna sveglia ha suonato")),
+        5_000,
+      );
+      init?.signal?.addEventListener("abort", () => {
+        clearTimeout(tenutoSveglio);
+        rifiuta(new Error("interrotta dal segnale"));
+      });
+    })) as unknown as typeof fetch;
+
+  /** Millisecondi veri, ma pochissimi: la prova non deve durare cinquanta secondi. */
+  const SCADENZE_LAMPO = { invioMs: 30, flussoMs: 30, scaricamentoMs: 30 };
+
+  it("l'invio che non risponde scade come «invio-scaduto», non come rete rotta", async () => {
+    const esito = await generaConSpace(
+      { prompt: "una barca", token: TOKEN_FINTO, width: 1024, height: 1024 },
+      { fetch: reteMuta, scadenze: SCADENZE_LAMPO },
+    );
+    assert.equal(esito.stato, "non-arrivata");
+    // ⚠️ La distinzione vale tutta la modifica: «rete-interrotta» manderebbe a
+    // guardare la connessione, «invio-scaduto» manda a guardare la fila.
+    assert.equal(esito.stato === "non-arrivata" ? esito.motivo : null, "invio-scaduto");
+    assert.equal(esito.tempi.mollatoDaNoi, true);
+    assert.equal(esito.tempi.flussoMs, null, "il flusso non è mai partito");
+    assert.match(rigaDeiTempi(esito), /lavoro-dall-altra-parte=forse-ancora-in-corso/);
+  });
+
+  it("il FLUSSO che non finisce scade come «flusso-scaduto» — è il caso del 22/8", async () => {
+    const fetchFinto = (async (input: string | URL | Request, init?: RequestInit) => {
+      if ((init?.method ?? "GET").toUpperCase() === "POST") {
+        return new Response(JSON.stringify({ event_id: "ev" }), { status: 200 });
+      }
+      return reteMuta(input as string, init);
+    }) as unknown as typeof fetch;
+
+    const esito = await generaConSpace(
+      { prompt: "una barca", token: TOKEN_FINTO, width: 1024, height: 1024 },
+      { fetch: fetchFinto, scadenze: SCADENZE_LAMPO },
+    );
+    assert.equal(esito.stato === "non-arrivata" ? esito.motivo : null, "flusso-scaduto");
+    assert.ok(
+      (esito.tempi.invioMs ?? -1) >= 0,
+      "l'invio è avvenuto e deve avere il suo numero",
+    );
+    assert.ok((esito.tempi.flussoMs ?? -1) >= 0);
+    assert.equal(esito.tempi.scaricamentoMs, null);
+    assert.equal(esito.tempi.mollatoDaNoi, true);
+  });
+
+  it("⚠️ mollare NON è annullare: il registro non dice che il lavoro è finito", async () => {
+    // Lo Space non ha nessuna rotta per disdire un `event_id` già accettato:
+    // smettiamo di ascoltare, e la quota ZeroGPU può essere consumata lo
+    // stesso. Scrivere «annullato» farebbe dedurre il contrario a chi legge.
+    const fetchFinto = (async (input: string | URL | Request, init?: RequestInit) => {
+      if ((init?.method ?? "GET").toUpperCase() === "POST") {
+        return new Response(JSON.stringify({ event_id: "ev" }), { status: 200 });
+      }
+      return reteMuta(input as string, init);
+    }) as unknown as typeof fetch;
+    const riga = rigaDeiTempi(
+      await generaConSpace(
+        { prompt: "una barca", token: TOKEN_FINTO, width: 1024, height: 1024 },
+        { fetch: fetchFinto, scadenze: SCADENZE_LAMPO },
+      ),
+    );
+    assert.match(riga, /lavoro-dall-altra-parte=forse-ancora-in-corso/);
+    assert.ok(
+      !/annullat/i.test(riga),
+      "il registro dichiara annullato un lavoro che può essere ancora in corso",
+    );
+  });
+
+  it("le scadenze predefinite sono quelle scritte, non quelle di una prova", () => {
+    // Una prova che passa scadenze finte non dice niente su ciò che gira in
+    // produzione: qui si afferma il numero vero.
+    assert.deepEqual(SCADENZE_SPACE, {
+      invioMs: 10_000,
+      flussoMs: 32_000,
+      scaricamentoMs: 8_000,
+    });
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+describe("CONTROLLO POSITIVO: la credenziale non entra nella riga dei tempi", () => {
+  it("anche con lo Space che ci rimanda indietro il token, la riga resta pulita", async () => {
+    // La rete ostile: il flusso dichiara un errore che CONTIENE la credenziale.
+    // È il caso realistico — un servizio che cita l'intestazione ricevuta.
+    const fetchOstile = (async (input: string | URL | Request, init?: RequestInit) => {
+      if ((init?.method ?? "GET").toUpperCase() === "POST") {
+        return new Response(JSON.stringify({ event_id: "ev" }), { status: 200 });
+      }
+      return new Response(
+        ["event: error", `data: "rifiutato: Bearer ${TOKEN_FINTO}"`, ""].join("\n"),
+        { status: 200 },
+      );
+    }) as unknown as typeof fetch;
+
+    const esito = await generaConSpace(
+      { prompt: "una barca", token: TOKEN_FINTO, width: 1024, height: 1024 },
+      { fetch: fetchOstile },
+    );
+    assert.equal(esito.stato === "non-arrivata" ? esito.motivo : null, "errore-nel-flusso");
+
+    const riga = rigaDeiTempi(esito);
+    assert.ok(!riga.includes(TOKEN_FINTO), "il TOKEN è finito nella riga dei tempi");
+
+    // ⚠️ CONTROLLO POSITIVO DEL CONTROLLO. Senza questo, la prova sopra
+    // resterebbe verde anche se `rigaDeiTempi` restituisse la stringa vuota o
+    // se il token non fosse mai arrivato fin lì: si starebbe verificando il
+    // nulla. Qui si afferma che il token c'era davvero, nel dettaglio, e che
+    // solo la riga dei tempi non lo porta.
+    assert.ok(riga.length > 60, "la riga dei tempi è vuota: non stavo verificando niente");
+    const dettaglio = esito.stato === "non-arrivata" ? (esito.dettaglio ?? "") : "";
+    assert.ok(dettaglio.length > 0, "il dettaglio è vuoto: il token non è mai arrivato");
+    assert.ok(
+      !dettaglio.includes(TOKEN_FINTO),
+      "e nemmeno il dettaglio deve portarselo dietro",
+    );
+    assert.match(dettaglio, /credenziale rimossa/);
   });
 });

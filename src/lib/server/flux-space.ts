@@ -52,10 +52,67 @@ export const SPACE_BASE = `https://${SPACE_HOST}`;
 /** I passi di diffusione: quattro, come il predefinito dello Space. */
 export const PASSI_PREDEFINITI = 4;
 
+// ────────────────────────────────────────────────────────────────────────────────
+// UNA SCADENZA NOSTRA, SOTTO QUELLA DELLA PIATTAFORMA (22/8/2026).
+//
+// ── IL FATTO, MISURATO ──
+// Il 22 agosto la generazione ha fallito DIECI volte su dieci in dodici ore.
+// Dal registro di Vercel: `504 FUNCTION_INVOCATION_TIMEOUT`, ogni volta
+// `Execution Duration 1m / Maximum 1m`. Dal browser: 62,8 · 63,1 · 63,3 · 64,2 ·
+// 69,5 secondi. Nessuna sotto i sessanta.
+//
+// ── PERCHÉ NON SAPEVAMO NIENTE ──
+// In questo modulo non c'era **nessun** limite di tempo: le due attese —
+// l'invio e la lettura del flusso — duravano finché Vercel non spegneva la
+// funzione a 60 secondi. Quando la piattaforma ci spegne non gira nessun
+// nostro `catch`, non si scrive nessuna riga di registro, non torna nessun
+// motivo. Dieci fallimenti hanno prodotto **zero** informazioni su dove
+// fossero finiti i secondi.
+//
+// ── IL PUNTO NON È FALLIRE PRIMA: È FALLIRE NOI, POTENDO PARLARE ──
+// Con una scadenza nostra il guasto torna indietro come esito dichiarato, con
+// il suo motivo e i suoi millisecondi. Ogni fallimento futuro insegna qualcosa.
+//
+// ── I NUMERI, E PERCHÉ QUESTI ──
+// Il muro è `maxDuration = 60` in `app/api/[[...route]]/route.ts`. Sotto ci
+// stanno TRE tappe di rete più il lavoro che viene dopo — misurare il file con
+// sharp, conservarlo, contare la quota, comporre la risposta — e quel lavoro
+// oggi non è mai partito, quindi non è mai stato cronometrato.
+//   · invio 10 s: è un POST che mette in coda un lavoro. Se non risponde in
+//     dieci secondi lo Space è addormentato o sta rifiutando, e aspettare di
+//     più non compra niente.
+//   · flusso 32 s: è l'attesa vera. FLUX.1-schnell a quattro passi disegna in
+//     pochi secondi; tutto il resto è fila su hardware condiviso.
+//   · scaricamento 8 s: un webp di qualche centinaio di kB.
+// Somma nel caso peggiore: **50 s**, che lascia **10 s** alla parte che deve
+// ancora avvenire e alla risposta. Non è un margine largo per eleganza: è la
+// misura di ciò che resta da fare dopo che i byte sono arrivati.
+//
+// ⛔ E NON si alza `maxDuration`: si potrebbe (il piano è Pro, fino a 300) ma
+// vorrebbe dire far aspettare cinque minuti prima di dire che è andata male.
+// ────────────────────────────────────────────────────────────────────────────────
+
+export interface ScadenzeSpace {
+  readonly invioMs: number;
+  readonly flussoMs: number;
+  readonly scaricamentoMs: number;
+}
+
+/** 10 + 32 + 8 = 50 secondi nel caso peggiore, contro un muro a 60. */
+export const SCADENZE_SPACE: ScadenzeSpace = {
+  invioMs: 10_000,
+  flussoMs: 32_000,
+  scaricamentoMs: 8_000,
+};
+
+/** La somma, esposta perché una prova possa confrontarla col muro invece di fidarsi. */
+export const SCADENZA_TOTALE_MS =
+  SCADENZE_SPACE.invioMs + SCADENZE_SPACE.flussoMs + SCADENZE_SPACE.scaricamentoMs;
+
 /**
  * Perché una generazione non ha prodotto byte. Parole nostre, elenco chiuso.
  *
- * ⚠️ Sono NOVE e non una sola, e la differenza si paga in assistenza: «l'invio
+ * ⚠️ Sono DODICI e non una sola, e la differenza si paga in assistenza: «l'invio
  * è stato rifiutato» (quota ZeroGPU finita, Space addormentato) e «lo
  * scaricamento è fallito» mandano a fare due cose diverse. Un unico «non ha
  * funzionato» le appiattirebbe, e i registri non saprebbero distinguerle.
@@ -65,22 +122,72 @@ export const PASSI_PREDEFINITI = 4;
  * scritte qui — e non composte con testo che arriva da fuori — un motivo non
  * può contenere una credenziale, un prompt o l'identità di nessuno.
  */
-export type MotivoSpace =
-  | "senza-token"
-  | "misura-non-esprimibile"
-  | "invio-rifiutato"
-  | "senza-evento"
-  | "flusso-rifiutato"
-  | "errore-nel-flusso"
-  | "senza-file"
-  | "file-non-attendibile"
-  | "scaricamento-fallito";
+/**
+ * ⚠️ È UN ELENCO PRIMA CHE UN TIPO, e non è un vezzo. La prova che pretende
+ * «ogni motivo ha la sua frase» aveva l'elenco RICOPIATO a mano dentro di sé, e
+ * ne aveva già dimenticato uno (`file-non-attendibile`): quel motivo non è mai
+ * stato verificato da nessuno. Scritto qui una volta sola, un motivo nuovo
+ * entra nella prova da sé il giorno in cui nasce.
+ */
+export const MOTIVI_SPACE = [
+  "senza-token",
+  "misura-non-esprimibile",
+  "invio-rifiutato",
+  // ⚠️ I TRE «SCADUTO» SONO DISTINTI PER TAPPA, e non uno solo, perché è
+  // esattamente la domanda a cui il 22/8 nessuno sapeva rispondere: sapevamo di
+  // morire a 60 secondi, non sapevamo DOVE li passavamo. Un unico
+  // «tempo-scaduto» rimetterebbe le tre tappe nello stesso silenzio.
+  "invio-scaduto",
+  "senza-evento",
+  "flusso-rifiutato",
+  "flusso-scaduto",
+  "errore-nel-flusso",
+  "senza-file",
+  "file-non-attendibile",
+  "scaricamento-fallito",
+  "scaricamento-scaduto",
+] as const;
+
+export type MotivoSpace = (typeof MOTIVI_SPACE)[number];
+
+/**
+ * QUANTO È DURATA OGNI TAPPA. `null` = non ci siamo mai arrivati.
+ *
+ * ⚠️ `null` e `0` sono due cose diverse e il registro le scrive diverse:
+ * «non-raggiunta» dice che la tappa non è mai partita, `0ms` direbbe che è
+ * partita ed è stata istantanea. Confonderle vorrebbe dire leggere un flusso
+ * mai aperto come un flusso velocissimo.
+ */
+export interface TempiSpace {
+  readonly invioMs: number | null;
+  readonly flussoMs: number | null;
+  readonly scaricamentoMs: number | null;
+  readonly totaleMs: number;
+  /**
+   * L'abbiamo mollata NOI per scadenza.
+   *
+   * ⚠️ Quando è vero, il lavoro dall'altra parte può essere **ancora in
+   * corso**: abbiamo smesso di ascoltare, non abbiamo annullato niente. Lo Space
+   * non ha nessuna rotta per disdire un `event_id` già accettato. Scriverlo nel
+   * registro come «annullato» sarebbe una bugia che costa: chi legge dedurrebbe
+   * che la quota ZeroGPU non è stata consumata.
+   */
+  readonly mollatoDaNoi: boolean;
+}
 
 export type EsitoSpace =
-  | { readonly stato: "arrivata"; readonly dati: Buffer; readonly type: string }
+  | {
+      readonly stato: "arrivata";
+      readonly dati: Buffer;
+      readonly type: string;
+      /** ⚠️ Anche quando va BENE: senza i tempi delle riuscite non esiste un
+       * termine di paragone, e «48 secondi» da solo non dice se è tanto. */
+      readonly tempi: TempiSpace;
+    }
   | {
       readonly stato: "non-arrivata";
       readonly motivo: MotivoSpace;
+      readonly tempi: TempiSpace;
       /**
        * Un numero o una frase brevissima che aiuta a leggere il registro: il
        * codice HTTP, o il testo d'errore dello Space troncato. Mai il token —
@@ -102,6 +209,18 @@ export interface RichiestaSpace {
 export interface DipendenzeSpace {
   /** La rete. Entra come parametro apposta: è ciò che rende misurabile tutto. */
   readonly fetch: typeof fetch;
+  /**
+   * L'orologio. Entra come parametro per la stessa ragione della rete: una
+   * prova che vuole affermare «questa tappa è durata 1234 ms» non può
+   * aspettare 1234 ms veri, e una misura che si può solo guardare passare non
+   * è una misura verificabile.
+   */
+  readonly adesso?: () => number;
+  /**
+   * Le scadenze. Si possono abbassare a millisecondi in una prova: è ciò che
+   * permette di far scattare davvero il tempo scaduto invece di simularlo.
+   */
+  readonly scadenze?: ScadenzeSpace;
 }
 
 /** Le frasi che una persona può leggere. In italiano, come il resto della pagina. */
@@ -112,10 +231,14 @@ const FRASI: Record<MotivoSpace, string> = {
     "quella proporzione non è fra quelle che il servizio sa generare, e non te la consegniamo ritagliata.",
   "invio-rifiutato":
     "il generatore gratuito non ha accettato la richiesta: di solito è la quota condivisa esaurita. Riprova fra qualche minuto.",
+  "invio-scaduto":
+    "il generatore non ha nemmeno preso in carico la richiesta entro il tempo che gli diamo: di solito il servizio gratuito è addormentato. Riprova fra qualche minuto.",
   "senza-evento":
     "il generatore ha risposto senza aprire il lavoro: riprova fra qualche minuto.",
   "flusso-rifiutato":
     "il generatore ha aperto il lavoro ma non ne ha dato notizia: riprova fra qualche minuto.",
+  "flusso-scaduto":
+    "il generatore ha preso in carico il disegno e non l'ha finito nel tempo che possiamo aspettare: è la fila del servizio gratuito. Il lavoro può essere ancora in corso dall'altra parte, quindi aspetta un minuto prima di riprovare.",
   "errore-nel-flusso":
     "il generatore si è interrotto durante il disegno: riprova fra qualche minuto.",
   "senza-file":
@@ -124,6 +247,8 @@ const FRASI: Record<MotivoSpace, string> = {
     "il generatore ha indicato l'immagine in un posto che non è il suo: non l'abbiamo scaricata, e non ti consegniamo un file di cui non sappiamo la provenienza.",
   "scaricamento-fallito":
     "l'immagine è stata prodotta ma non siamo riusciti a scaricarla: riprova fra qualche minuto.",
+  "scaricamento-scaduto":
+    "l'immagine è stata disegnata ma lo scaricamento non è finito nel tempo che possiamo aspettare: riprova fra qualche minuto.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -183,6 +308,38 @@ export const spiegaGuastoSpace = (
   // contenere caratteri che riscrivono il terminale, chiunque l'abbia composta.
   const pulito = dettaglio ? senzaControlli(dettaglio) : "";
   return `${FRASI[motivo]} (${motivo}${pulito ? `: ${pulito}` : ""})`;
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA RIGA CHE DICE DOVE SONO FINITI I SECONDI (22/8/2026).
+//
+// Estende la famiglia `[immagini] …` che il progetto già scrive e che sappiamo
+// leggere nei registri di esecuzione di Vercel — accanto a `[immagini]
+// fornitore=…` e `[immagini] esito=ambiguo`. Si cerca per `[immagini] tempi`.
+//
+// ⚠️ NON PUÒ CONTENERE LA CREDENZIALE, e non per disciplina: prende un
+// `EsitoSpace` e ne legge SOLO numeri e parole dell'unione chiusa. Il campo
+// `dettaglio` — l'unico che porta testo scritto da altri — non entra qui
+// dentro. Non è che ci si ricorda di ripulirlo: non lo si tocca proprio.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const rigaDeiTempi = (esito: EsitoSpace): string => {
+  // ⚠️ `null` non diventa `0`: vedi `TempiSpace`. Una tappa mai raggiunta e una
+  // tappa istantanea sono due letture opposte dello stesso registro.
+  const ms = (v: number | null): string => (v === null ? "non-raggiunta" : `${v}ms`);
+  const { tempi } = esito;
+  return (
+    `[immagini] tempi fornitore=${SPACE.id} modello=${SPACE_HOST} ` +
+    `invio=${ms(tempi.invioMs)} flusso=${ms(tempi.flussoMs)} ` +
+    `scaricamento=${ms(tempi.scaricamentoMs)} totale=${tempi.totaleMs}ms ` +
+    `esito=${esito.stato} ` +
+    `motivo=${esito.stato === "arrivata" ? "nessuno" : esito.motivo} ` +
+    // ⚠️ «forse-ancora-in-corso» e non «annullato»: mollare l'ascolto non
+    // disdice niente, e la quota ZeroGPU può essere stata consumata lo stesso.
+    `lavoro-dall-altra-parte=${
+      tempi.mollatoDaNoi ? "forse-ancora-in-corso" : "non-mollato-da-noi"
+    }`
+  );
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -339,12 +496,35 @@ const dettaglioDiErrore = (
  */
 export const generaConSpace = async (
   richiesta: RichiestaSpace,
-  { fetch: rete }: DipendenzeSpace,
+  {
+    fetch: rete,
+    adesso = () => Date.now(),
+    scadenze = SCADENZE_SPACE,
+  }: DipendenzeSpace,
 ): Promise<EsitoSpace> => {
+  // ── IL CRONOMETRO ─────────────────────────────────────────────────────────
+  // Parte PRIMA di qualunque controllo: anche «senza token» ha un totale, e un
+  // totale di 0 ms è già un'informazione (dice che non abbiamo aspettato).
+  const partenza = adesso();
+  let invioMs: number | null = null;
+  let flussoMs: number | null = null;
+  let scaricamentoMs: number | null = null;
+  let mollatoDaNoi = false;
+
+  const tempi = (): TempiSpace => ({
+    invioMs,
+    flussoMs,
+    scaricamentoMs,
+    totaleMs: adesso() - partenza,
+    mollatoDaNoi,
+  });
+
   // ⚠️ PRIMA DI TOCCARE LA RETE. Senza credenziale non si parte: una chiamata
   // anonima allo Space non è «un tentativo in più», è una richiesta che finisce
   // nella coda pubblica a nome di nessuno.
-  if (!richiesta.token) return { stato: "non-arrivata", motivo: "senza-token" };
+  if (!richiesta.token) {
+    return { stato: "non-arrivata", motivo: "senza-token", tempi: tempi() };
+  }
 
   const intestazioni = {
     "Content-Type": "application/json",
@@ -363,16 +543,41 @@ export const generaConSpace = async (
     stato: "non-arrivata",
     motivo,
     dettaglio: dettaglio ? ripulisci(dettaglio, richiesta.token) : undefined,
+    tempi: tempi(),
   });
+
+  /**
+   * L'abbiamo mollata noi.
+   *
+   * ⚠️ `mollatoDaNoi` si alza PRIMA di costruire l'esito, perché `guasto`
+   * fotografa i tempi nell'istante in cui viene chiamato: invertire le due
+   * righe scriverebbe nel registro «non-mollato-da-noi» proprio nel caso in
+   * cui l'abbiamo mollata.
+   */
+  const scaduto = (motivo: MotivoSpace, limite: number): EsitoSpace => {
+    mollatoDaNoi = true;
+    return guasto(motivo, `mollata da noi dopo ${limite} ms`);
+  };
 
   // ── 1. L'INVIO ────────────────────────────────────────────────────────────
   // I parametri sono POSIZIONALI, e l'ordine è il contratto:
   // infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
+  //
+  // ⚠️ LA SVEGLIA SI CHIEDE A SÉ STESSA SE HA SUONATO, e non si indovina dal
+  // testo dell'errore. `fetch` interrotto solleva un oggetto la cui forma
+  // dipende dalla libreria, dalla versione e — qui — dal `fetch` che ci è stato
+  // iniettato: leggere `err.name === "TimeoutError"` sarebbe una diagnosi
+  // fondata su una stringa che nessuno ci garantisce. `sveglia.aborted` è
+  // invece il nostro stesso segnale, e risponde alla domanda esatta: «sono
+  // stato io a mollare?».
+  const inizioInvio = adesso();
+  const svegliaInvio = AbortSignal.timeout(scadenze.invioMs);
   let invio: Response;
   try {
     invio = await rete(`${SPACE_BASE}/gradio_api/call/infer`, {
       method: "POST",
       headers: intestazioni,
+      signal: svegliaInvio,
       body: JSON.stringify({
         data: [
           richiesta.prompt,
@@ -385,29 +590,54 @@ export const generaConSpace = async (
       }),
     });
   } catch {
+    invioMs = adesso() - inizioInvio;
+    if (svegliaInvio.aborted) return scaduto("invio-scaduto", scadenze.invioMs);
     return guasto("invio-rifiutato", "rete-interrotta");
   }
-  if (!invio.ok) return guasto("invio-rifiutato", String(invio.status));
+  if (!invio.ok) {
+    invioMs = adesso() - inizioInvio;
+    return guasto("invio-rifiutato", String(invio.status));
+  }
 
   let evento: string | undefined;
   try {
     ({ event_id: evento } = (await invio.json()) as { event_id?: string });
   } catch {
+    invioMs = adesso() - inizioInvio;
+    // Anche la lettura del corpo sta sotto la stessa sveglia: se è scaduta lì,
+    // la notizia è il tempo, non il JSON illeggibile.
+    if (svegliaInvio.aborted) return scaduto("invio-scaduto", scadenze.invioMs);
     // Una risposta che non è JSON è indistinguibile da una senza lavoro aperto:
     // in tutti e due i casi non abbiamo un evento da seguire.
     return guasto("senza-evento", "risposta-illeggibile");
   }
+  invioMs = adesso() - inizioInvio;
   if (!evento) return guasto("senza-evento");
 
   // ── 2. IL FLUSSO ──────────────────────────────────────────────────────────
+  //
+  // ⚠️ È LA TAPPA CHE CI AMMAZZAVA, e `.text()` è il punto: aspetta che il
+  // flusso FINISCA. La sveglia copre anche quella lettura, perché copre la
+  // richiesta intera — corpo compreso — e non solo l'apertura della
+  // connessione. Metterla solo sull'apertura avrebbe lasciato l'attesa vera
+  // esattamente dove stava: senza limite.
+  const inizioFlusso = adesso();
+  const svegliaFlusso = AbortSignal.timeout(scadenze.flussoMs);
   let testoDelFlusso: string;
   try {
     const flusso = await rete(`${SPACE_BASE}/gradio_api/call/infer/${evento}`, {
       headers: { Authorization: intestazioni.Authorization },
+      signal: svegliaFlusso,
     });
-    if (!flusso.ok) return guasto("flusso-rifiutato", String(flusso.status));
+    if (!flusso.ok) {
+      flussoMs = adesso() - inizioFlusso;
+      return guasto("flusso-rifiutato", String(flusso.status));
+    }
     testoDelFlusso = await flusso.text();
+    flussoMs = adesso() - inizioFlusso;
   } catch {
+    flussoMs = adesso() - inizioFlusso;
+    if (svegliaFlusso.aborted) return scaduto("flusso-scaduto", scadenze.flussoMs);
     return guasto("flusso-rifiutato", "rete-interrotta");
   }
 
@@ -430,8 +660,9 @@ export const generaConSpace = async (
           stato: "non-arrivata",
           motivo: "errore-nel-flusso",
           dettaglio: dettaglioDiErrore(rotto, richiesta.token),
+          tempi: tempi(),
         }
-      : { stato: "non-arrivata", motivo: "senza-file" };
+      : { stato: "non-arrivata", motivo: "senza-file", tempi: tempi() };
   }
 
   // ⚠️ QUI, PRIMA DI ALLEGARE LA CREDENZIALE. Il perché sta sopra
@@ -452,19 +683,32 @@ export const generaConSpace = async (
   }
 
   // ── 3. LO SCARICAMENTO ────────────────────────────────────────────────────
+  const inizioScaricamento = adesso();
+  const svegliaFile = AbortSignal.timeout(scadenze.scaricamentoMs);
   try {
     const file = await rete(indirizzo, {
       headers: { Authorization: intestazioni.Authorization },
+      signal: svegliaFile,
     });
-    if (!file.ok) return guasto("scaricamento-fallito", String(file.status));
+    if (!file.ok) {
+      scaricamentoMs = adesso() - inizioScaricamento;
+      return guasto("scaricamento-fallito", String(file.status));
+    }
+    // ⚠️ I BYTE, non un data URL: la consegna deve poter MISURARE il file. È
+    // l'invariante da cui nasce tutta la voce 106.
+    const dati = Buffer.from(await file.arrayBuffer());
+    scaricamentoMs = adesso() - inizioScaricamento;
     return {
       stato: "arrivata",
-      // ⚠️ I BYTE, non un data URL: la consegna deve poter MISURARE il file. È
-      // l'invariante da cui nasce tutta la voce 106.
-      dati: Buffer.from(await file.arrayBuffer()),
+      dati,
       type: file.headers.get("content-type") || "image/webp",
+      tempi: tempi(),
     };
   } catch {
+    scaricamentoMs = adesso() - inizioScaricamento;
+    if (svegliaFile.aborted) {
+      return scaduto("scaricamento-scaduto", scadenze.scaricamentoMs);
+    }
     return guasto("scaricamento-fallito", "rete-interrotta");
   }
 };

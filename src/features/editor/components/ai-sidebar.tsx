@@ -23,7 +23,10 @@ import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
-import { useGenerateImage } from "@/features/ai/api/use-generate-image";
+import {
+  dettaglioDelGuasto,
+  useGenerateImage,
+} from "@/features/ai/api/use-generate-image";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useMagicDesign } from "@/features/ai/api/use-magic-design";
 import { useGenerateDeck } from "@/features/ai/api/use-generate-deck";
@@ -33,7 +36,6 @@ import {
 } from "@/features/editor/utils/magic-design";
 import { buildDeck, fontForStyle, sanitizeDeck } from "@/features/editor/utils/deck";
 import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
-import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { useBrandKit } from "@/features/brand/api/use-brand-kit";
 import {
   brandDeckApplicabile,
@@ -309,13 +311,21 @@ export const AiSidebar = ({
       ancora: editor?.getWorkspace(),
       messaggio: "elab.generico",
       lavora: async () => {
+        // ⚠️ Qui non si controlla più `res.data`, e non è una svista: adesso è
+        // `useGenerateImage` a decidere se è riuscita, perché è l'unico posto
+        // che vede lo stato HTTP e il corpo grezzo. Se arriviamo qui, i dati
+        // ci sono. Il controllo di prima costruiva un `new Error("")` senza
+        // frase proprio quando il server aveva spiegato tutto.
         const res = (await generate.mutateAsync({ prompt: imgPrompt })) as any;
-        // Risposta arrivata ma vuota: è un fallimento, e porta con sé il motivo.
-        if (!res?.data) throw new Error(res?.error ? String(res.error) : "");
         return res.data as string;
       },
       inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
-      testoErrore: (err) => t("ai.error") + aiErrorDetail(err),
+      // ⚠️ MAI PIÙ IL MESSAGGIO GREZZO DI UN'ECCEZIONE. Il 22/8 questa riga
+      // mostrava a una persona `Unexpected token 'A', "An error o"...`, cioè le
+      // parole del parser JSON che inciampava nella pagina d'errore della
+      // piattaforma. Adesso `dettaglioDelGuasto` aggiunge qualcosa **solo** se è
+      // una frase scritta da noi; tutto il resto va nel registro del browser.
+      testoErrore: (err) => t("ai.error") + dettaglioDelGuasto(err),
       riprova: () => void lanciaGenerazione(),
     });
     // Non è partito niente, e va detto: un pulsante che tace è un pulsante

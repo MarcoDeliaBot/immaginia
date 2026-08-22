@@ -72,6 +72,8 @@ import {
   type GenerationEntry,
 } from "@/lib/generation-history";
 import { buildImageProject } from "@/lib/image-to-project";
+// La mappa motivo -> frase, condivisa con la barra AI dell'editor.
+import { spiegaRisposta } from "@/lib/frasi-generazione";
 // Il tetto si legge da dove e' definito: scriverlo «100» qui sarebbe la
 // seconda copia di un numero, e la prima a diventare falsa.
 import { TETTO_IMMAGINI_PRO } from "@/lib/immagini-tenute";
@@ -421,36 +423,51 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: buildImagePrompt(prompt, style), ratio }),
       });
-      if (response.status === 401) {
-        setError("Per generare serve un account: è gratuito e ci vuole un minuto.");
-        return;
-      }
-      if (response.status === 429) {
-        setError(
-          `Hai raggiunto il limite di ${RITMO_GENERAZIONE.quante} immagini ogni ${RITMO_GENERAZIONE.ogniMinuti} minuti: la finestra si libera da sola, riprova tra poco.`,
-        );
-        return;
-      }
-      const body = (await response.json().catch(() => ({}))) as {
+      // ⚠️ IL CORPO SI LEGGE COME TESTO, POI SI PROVA A CAPIRLO (22/8/2026).
+      //
+      // Qui c'era `response.json().catch(() => ({}))`. Sembra prudente e
+      // invece cancella l'informazione che conta: quando la piattaforma spegne
+      // la funzione a 60 secondi manda la SUA pagina d'errore, che non è JSON,
+      // e quel `catch` la trasformava in un oggetto vuoto — indistinguibile da
+      // una risposta nostra senza contenuto. Senza `data`, senza `messaggio` e
+      // senza `error` restava l'ultima frase scritta a mano, che AFFERMAVA una
+      // causa mai verificata: «il servizio gratuito è occupato». Il 22 agosto
+      // era falsa dieci volte su dieci.
+      //
+      // `text()` non solleva mai. `JSON.parse` che fallisce non è più un
+      // incidente da ingoiare: è il dato — «questa risposta non è nostra».
+      const testo = await response.text().catch(() => "");
+      let body: {
         data?: string;
         error?: string;
         messaggio?: string;
         width?: number;
         height?: number;
-      };
-      if (!body.data) {
-        // Il messaggio del servizio, se c'è, vale più di un nostro generico:
-        // «quota esaurita» e «modello occupato» richiedono risposte diverse.
-        // ⚠️ `messaggio` viene prima di `error`: quando il rifiuto è nostro il
-        // server manda una frase scritta per chi la legge, mentre `error` è la
-        // parola in codice per i registri. Mostrare quella vorrebbe dire
-        // scrivere «proporzione-sbagliata» in faccia a una persona.
+      } | null = null;
+      try {
+        body = JSON.parse(testo);
+      } catch {
+        /* non è una risposta nostra: `nostro: false` qui sotto lo dice */
+      }
+      if (!body?.data) {
+        // ⚠️ La mappa motivo → frase sta in `lib/frasi-generazione.ts`, ed è la
+        // STESSA che usa la barra dell'editor: due superfici che raccontano lo
+        // stesso guasto in due modi diversi erano metà del difetto di oggi.
+        // Le sue prove stanno in `tests/frasi-generazione.test.ts`.
         setError(
-          body.messaggio
-            ? `Non riuscita: ${body.messaggio}`
-            : body.error
-              ? `Non riuscita: ${body.error}`
-              : "Non riuscita: il servizio gratuito è occupato. Riprova fra qualche secondo.",
+          spiegaRisposta(
+            {
+              codice: response.status,
+              nostro: body !== null,
+              messaggio: body?.messaggio,
+              error: body?.error,
+            },
+            {
+              limite:
+                `${RITMO_GENERAZIONE.quante} immagini ogni ` +
+                `${RITMO_GENERAZIONE.ogniMinuti} minuti`,
+            },
+          ),
         );
         return;
       }
@@ -511,7 +528,9 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         });
       }
     } catch {
-      setError("Non riuscita: rete non raggiungibile.");
+      // `0` = la richiesta non è tornata affatto. La frase esce dalla stessa
+      // mappa delle altre, quindi non può divergere da sola.
+      setError(spiegaRisposta({ codice: 0, nostro: false }));
     } finally {
       setBusy(false);
     }
