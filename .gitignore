@@ -91,3 +91,10 @@ banco/**/revisione.html
 # voce 139: build isolata per la prova in browser, mentre un altro
 # agente tiene `.next` e il server sulla 3000.
 .next-139
+
+# caccia 108 (22-23/8): la sonda del contrasto INTERNO va provata contro un
+# server di produzione suo, sulla 3104, mentre gli altri tengono `.next` e le
+# porte basse. Senza questa riga la cartella resta fuori dal controllo di
+# versione ma DENTRO l'albero, e prima o poi qualcuno la raccoglie con un
+# `git add -A` — che su questo clone è già costato un ramo rosso due volte.
+.next-108

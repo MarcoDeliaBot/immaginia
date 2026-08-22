@@ -89,6 +89,19 @@ export const GRUPPI_SUITE = {
     // sposta il gruppo piu' lento, che e' quello che decide il tempo di tutti
     // i controlli automatici.
     "test:e2e:trame-pixel",
+    // Il contrasto delle superfici INTERNE (22/8): l'editor, il cruscotto, lo
+    // Studio Video, gli articoli del blog — cioe' le pagine che
+    // `test:e2e:contrasto` (marketing) e `test:e2e:a11y` non aprono mai.
+    // ⚠️ STA QUI, e non accanto a `contrasto` nel gruppo `core`, per la
+    // DURATA. La sonda di marketing dura sei secondi; questa apre l'editor su
+    // due schermi e due temi e fotografa i punti ciechi uno per uno: la corsa
+    // misurata su questa macchina e' scritta nel commento in cima al file.
+    // Metterla in `core` avrebbe raddoppiato il gruppo che oggi decide il
+    // tempo di tutti i controlli automatici. Qui sta col gruppo che gia' apre
+    // l'editor, che e' anche la sua parentela vera.
+    // ⚠️ Se un giorno `editor` diventasse il gruppo piu' lento, il posto
+    // giusto e' quello che pareggia i tempi, non questo commento.
+    "test:e2e:contrasto-interno",
   ],
 
   // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
