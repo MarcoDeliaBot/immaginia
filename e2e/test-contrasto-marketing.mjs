@@ -35,6 +35,40 @@
 // sano. Si confrontano rapporti dentro una fascia, e dove serve una certezza si
 // confrontano **due misure fra loro** invece che con una costante.
 //
+// ── I DUE TEMI, E PERCHÉ È STATO UN PUNTO CIECO SILENZIOSO (22/8) ──
+// Fino al 22/8 questa sonda misurava **solo di giorno**: nessuna riga accendeva
+// il tema notte, quindi centinaia di elementi venivano letti alla luce e zero
+// al buio. Non era dichiarato da nessuna parte — ed è la differenza che conta:
+// i punti ciechi qui sotto sono scritti, questo taceva. Tre difetti notturni
+// sono passati verdi per questo, uno a **1,08** di contrasto, cioè invisibile,
+// e li ha trovati una persona a mano.
+// Adesso ogni pagina si misura due volte, `giorno` e `notte`, e la scelta si
+// impone come la impone una persona vera: il ricordo in `localStorage` più il
+// cookie `immaginia.tema` (i due posti che legge `src/lib/tema/nucleo.ts`).
+//
+// ⚠️ E SI CONTROLLA CHE SIA ARRIVATA, prima di misurare. Chiedere il buio e
+// leggere una pagina chiara sarebbe il difetto di oggi con parole nuove: un
+// «zero casi di notte» guadagnato non guardando la notte. La controprova è
+// doppia perché i due segnali possono rompersi separatamente:
+//   · sul DOCUMENTO — `data-tema`, la classe `dark`, `color-scheme`;
+//   · sul CSS — il token `--background` risolto deve essere DIVERSO da quello
+//     letto di giorno sulla stessa pagina. È la direzione negativa: se il
+//     blocco `.dark` di `globals.css` smettesse di essere applicato, il primo
+//     controllo resterebbe verde (la classe c'è) e i colori sarebbero quelli
+//     del giorno. Due misure confrontate fra loro, non con una costante.
+// Se una delle due non torna, la pagina si dichiara FALLITA e non si stampa
+// nessun numero suo.
+//
+// ⚠️ E LA CONTROPROVA NON PRETENDE CHE LA PAGINA SIA SCURA, di proposito. Il
+// 22/8 si e' misurato che `immaginia-landing.css` tiene la carta chiara anche
+// in tema notte (`body{background:var(--bg)}` fuori da `@layer`, senza
+// corrispettivo scuro): sulle pagine di marketing il tema arriva ai TESTI e non
+// al FONDO, ed e' proprio da li' che nascono i casi peggiori — testo notturno
+// su carta diurna. Una controprova che pretendesse un fondo scuro fallirebbe
+// esattamente sulle pagine piu' rotte e ne nasconderebbe le misure. Quindi si
+// verifica che il SEGNALE del tema sia arrivato; che cosa il prodotto ne faccia
+// e' il difetto da misurare, non un guasto della sonda.
+//
 // ── COSA NON PUÒ VEDERE, E LO DICHIARA ──
 // Il modello «dipingo la catena degli sfondi» non vale quando in mezzo c'è un
 // gradiente, un'immagine, un `opacity` o uno pseudo-elemento sovrapposto. Quei
@@ -77,6 +111,26 @@ const PAGINE = [
 const SCHERMI = [
   { nome: "desktop", width: 1280, height: 900 },
   { nome: "telefono", width: 390, height: 844 },
+];
+
+/**
+ * ⚠️ DUE TEMI, E NON È UN DOPPIONE (22/8). Le due tavolozze sono due CSS
+ * diversi: `globals.css` ha un blocco `.dark` con altri valori per ogni token.
+ * Un colore verde di giorno non dice niente sul suo gemello notturno — e il
+ * 22/8 tre difetti notturni erano vivi mentre questa sonda stampava PASS.
+ *
+ * La scelta si scrive dove la scriverebbe una persona: `localStorage` (che lo
+ * script d'avvio legge per primo) e il cookie omonimo (l'unica copia che vede
+ * il SERVER, così la pagina esce già del colore giusto e non c'è un fotogramma
+ * chiaro da cui la sonda potrebbe leggere).
+ */
+const TEMI = [
+  // ⚠️ IL GIORNO RESTA LA CHIAVE NUDA. La firma del debito è
+  // `pagina · elemento · colori`: aggiungere « [giorno]» qui staccherebbe di
+  // colpo tutte e 19 le voci già registrate, che tornerebbero a segnalarsi
+  // come novità. La notte prende un suffisso suo, il giorno non ne prende.
+  { nome: "giorno", suffisso: "", schema: "light" },
+  { nome: "notte", suffisso: " [notte]", schema: "dark" },
 ];
 
 /** Quante volte si rimisura la stessa pagina per escludere una misura ballerina. */
@@ -140,21 +194,85 @@ const DEBITO_NOTO = [
   // 10/8: resta qui la storia, non l'eccezione. Il debito scende quindi a 19.
   { pagina: "/prova", elemento: "span.mt-0.5.text-emerald-600", colori: "#059669 su #FAF8F5", rapporto: 3.55, cosa: "le spunte verdi dell'elenco" },
   { pagina: "/roadmap", elemento: "span.text-slate-500", colori: "#64748B su #1B1D20", rapporto: 3.55, cosa: "il puntino separatore sulla striscia scura" },
+  // ───────────────────────────────────────────────────────────────────────────
+  // IL DEBITO DELLA NOTTE, MISURATO IL 22/8 ALLA PRIMA ACCENSIONE.
+  //
+  // Stesso cricchetto, stessa regola, e la stessa ragione di allora: la sonda
+  // entra ADESSO e il debito e' scritto, invece di aspettare che qualcuno
+  // ripari sei pagine — perche' una prova che arriva «quando avremo tempo» non
+  // arriva, e nel frattempo il buio resta senza nessuno che lo guardi.
+  // ⚠️ NESSUNO DI QUESTI E' STATO RIPARATO QUI DENTRO, ed e' voluto: questa
+  // consegna doveva MISURARE. Correggerli vuol dire toccare il colore di sei
+  // pagine pubbliche, cioe' una decisione di prodotto, non una riga di prova.
+  //
+  // ── LA CAUSA COMUNE DI NOVE VOCI SU TREDICI ──
+  // `src/app/(marketing)/immaginia-landing.css` dichiara `body { background:
+  // var(--bg) }` con `--bg: #FAF8F5` su `:root` e NESSUN corrispettivo nel
+  // blocco scuro. E' una regola fuori da `@layer`, quindi batte il
+  // `body { @apply bg-background }` di `globals.css`: sulle pagine di
+  // marketing la CARTA RESTA CHIARA anche in tema notte, mentre i testi che
+  // usano i token (`text-muted-foreground` e compagnia) passano alla tavolozza
+  // scura. Le tre voci di `/rimuovi-sfondo` a 2,42 sono esattamente questo:
+  // #94A3B8 (lo slate-400 della notte) sopra #FAF8F5 (la carta del giorno).
+  // Gli altri sei casi sono colori scritti a mano nello stesso foglio
+  // (`--faint: #9A96AE`), che non cambiano affatto: sono gli stessi difetti del
+  // giorno, contati a parte perche' hanno una firma propria e perche' il giorno
+  // che la carta diventera' scura quei numeri cambieranno tutti.
+  //
+  // ── LE DUE VOCI CHE ESISTONO SOLO DI NOTTE ──
+  // `/beta` a 3,20 e' il caso pulito: `text-emerald-700` scritto a mano dentro
+  // una scheda `bg-card`, che di giorno e' bianca (5,2 — verde) e di notte
+  // diventa #1A1532. Nessuno l'aveva mai visto, perche' nessuno guardava.
+  // ───────────────────────────────────────────────────────────────────────────
+
+  // Il verde di Tailwind fisso dentro una scheda che invece segue il tema.
+  { pagina: "/beta", tema: "notte", elemento: "h3.text-base.font-bold", colori: "#047857 su #1A1532", rapporto: 3.2, cosa: "il titolo «Conta» dell'elenco delle segnalazioni utili, 17px grassetto — di giorno fa 5,2 su bianco" },
+
+  // Le briciole passano alla tavolozza notturna, la carta sotto no.
+  { pagina: "/rimuovi-sfondo", tema: "notte", elemento: "a", colori: "#94A3B8 su #FAF8F5", rapporto: 2.42, cosa: "collegamenti delle briciole: testo di notte, carta di giorno" },
+  { pagina: "/rimuovi-sfondo", tema: "notte", elemento: "span", colori: "#94A3B8 su #FAF8F5", rapporto: 2.42, cosa: "ultima briciola, stessa causa" },
+  { pagina: "/rimuovi-sfondo", tema: "notte", elemento: "span.sep", colori: "#94A3B8 su #FAF8F5", rapporto: 2.42, cosa: "separatore delle briciole, stessa causa" },
+
+  // Il grigio `--faint` (#9A96AE) del foglio di marketing: fisso, quindi
+  // identico al giorno. Sono le stesse parole, su una pagina che di notte
+  // nessuno aveva mai misurato.
+  { pagina: "/", tema: "notte", elemento: "span.ep-lbl", colori: "#9A96AE su #FFFFFF", rapporto: 2.86, cosa: "etichette «Prima/Dopo» del finto editor in vetrina, 10px" },
+  { pagina: "/immaginia-vs-canva", tema: "notte", elemento: "caption.vs-caption", colori: "#9A96AE su #FAF8F5", rapporto: 2.7, cosa: "didascalia della tabella (telefono)" },
+  { pagina: "/immaginia-vs-canva", tema: "notte", elemento: "caption.vs-caption", colori: "#9A96AE su #FFFFFF", rapporto: 2.86, cosa: "didascalia della tabella, sull'altro fondo (desktop)" },
+  { pagina: "/immaginia-vs-canva", tema: "notte", elemento: "p.vs-nota", colori: "#9A96AE su #FAF8F5", rapporto: 2.7, cosa: "note sotto le tabelle" },
+  { pagina: "/immaginia-vs-canva", tema: "notte", elemento: "span.vs-segno.vs-segno--pari", colori: "#9A96AE su #F5F2FB", rapporto: 2.58, cosa: "il segno «=» delle righe in pareggio" },
+  { pagina: "/immaginia-vs-canva", tema: "notte", elemento: "td.vs-esito.vs-esito--pari", colori: "#9A96AE su #FFFFFF", rapporto: 2.86, cosa: "la parola «Pari» — e' testo vero, non un ornamento" },
+  { pagina: "/modelli", tema: "notte", elemento: "span.sep", colori: "#9A96AE su #FAF8F5", rapporto: 2.7, cosa: "separatore delle briciole" },
+  { pagina: "/rimuovi-sfondo", tema: "notte", elemento: "div.dz-foot", colori: "#9A96AE su #FFFFFF", rapporto: 2.86, cosa: "«l'immagine non lascia il tuo computer», 11,5px" },
+  { pagina: "/rimuovi-sfondo", tema: "notte", elemento: "span.crumb", colori: "#9A96AE su #FBF8F6", rapporto: 2.7, cosa: "briciola della pagina-strumento" },
 ];
 
 /** Quanto può scendere un rapporto noto prima di essere «peggiorato». */
 const TOLLERANZA = 0.05;
 
-const firmaDi = (pagina, m) =>
-  `${pagina} · ${m.percorso.split(" > ").at(-1)} · ${m.coloreTesto} su ${m.coloreFondo}`;
-const DEBITO_PER_FIRMA = new Map(
-  DEBITO_NOTO.map((d) => [`${d.pagina} · ${d.elemento} · ${d.colori}`, d]),
-);
+// ⚠️ IL TEMA ENTRA NELLA FIRMA, MA SOLO DI NOTTE. Una voce senza `tema` è una
+// voce del giorno e conserva la chiave che aveva prima del 22/8: è la sola
+// forma che non stacca le 19 registrazioni del 10/8. Le voci notturne portano
+// `tema: "notte"` e finiscono su una chiave separata, perché lo stesso
+// elemento ha due colori diversi nei due temi e sono due difetti diversi.
+const suffissoTema = (tema) => (tema === "notte" ? " [notte]" : "");
+const firmaDi = (pagina, tema, m) =>
+  `${pagina}${suffissoTema(tema)} · ${m.percorso.split(" > ").at(-1)} · ${m.coloreTesto} su ${m.coloreFondo}`;
+const chiaveDebito = (d) => `${d.pagina}${suffissoTema(d.tema)} · ${d.elemento} · ${d.colori}`;
+const DEBITO_PER_FIRMA = new Map(DEBITO_NOTO.map((d) => [chiaveDebito(d), d]));
 const debitoVisto = new Set();
 
 const fallite = [];
 const daGuardare = [];
 let elementiMisurati = 0;
+/** Quanti elementi ha misurato ogni tema: prima del 22/8 la notte era zero. */
+const misuratiPerTema = new Map(TEMI.map((t) => [t.nome, 0]));
+/**
+ * Il token `--background` letto di giorno, pagina per pagina e schermo per
+ * schermo. Serve alla controprova della notte: due misure confrontate fra
+ * loro, non con una costante scritta a mano.
+ */
+const fondoDiGiorno = new Map();
 
 /**
  * Tutto il lavoro vive dentro il browser: la tela, la catena degli sfondi e il
@@ -351,6 +469,22 @@ const SONDA = () => {
   return { tarature, misure };
 };
 
+/**
+ * I segnali del tema come li vede il documento, più il token `--background`
+ * risolto dal CSS. I primi dicono che lo script d'avvio ha fatto il suo lavoro;
+ * l'ultimo dice che il blocco `.dark` di `globals.css` è arrivato davvero ai
+ * colori — e sono due cose che si rompono separatamente.
+ */
+const STATO_TEMA = () => ({
+  tema: document.documentElement.dataset.tema,
+  scelta: document.documentElement.dataset.sceltaTema,
+  dark: document.documentElement.classList.contains("dark"),
+  schema: document.documentElement.style.colorScheme,
+  fondoToken: getComputedStyle(document.documentElement)
+    .getPropertyValue("--background")
+    .trim(),
+});
+
 // ── LE SOGLIE DEI CONTROLLI ───────────────────────────────────────────────────
 // ⚠️ FASCE, NON UGUAGLIANZE. Il nero al 50% sopra il bianco vale 127 o 128 a
 // seconda di come il browser arrotonda 127,5, e il rapporto che ne esce cambia
@@ -371,145 +505,219 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 
+// ⚠️ IL GIORNO PRIMA DELLA NOTTE, e l'ordine non è estetico: la controprova
+// notturna confronta il token `--background` con quello letto di giorno sulla
+// STESSA pagina e sullo STESSO schermo. Se la notte girasse per prima non
+// avrebbe niente con cui confrontarsi.
 for (const schermo of SCHERMI) {
-  const contesto = await browser.newContext({
-    viewport: { width: schermo.width, height: schermo.height },
-  });
-  await contesto.addInitScript(() => localStorage.setItem("immaginia.lang", "it"));
-  await contesto.route("**/api/analytics/events", (r) =>
-    r.fulfill({ status: 202, contentType: "application/json", body: "{}" }),
-  );
+  for (const tema of TEMI) {
+    const contesto = await browser.newContext({
+      viewport: { width: schermo.width, height: schermo.height },
+      // Il sistema operativo finto va d'accordo con la scelta: una scelta
+      // esplicita comanda comunque (`risolviTema` in `lib/tema/nucleo.ts`), ma
+      // se un giorno il cookie non arrivasse, con questo la pagina finirebbe
+      // lo stesso nel tema atteso invece di scivolare nell'altro in silenzio.
+      colorScheme: tema.schema,
+    });
+    // ⚠️ SI SCRIVE DOVE LEGGE IL PRODOTTO, non si simula. Lo script in cima al
+    // `<body>` legge PRIMA `localStorage`, poi il cookie; il cookie è anche
+    // l'unica copia che vede il server, quindi l'HTML esce già del colore
+    // giusto e non esiste un fotogramma chiaro da cui sbagliare la misura.
+    await contesto.addInitScript(
+      ([lang, scelta]) => {
+        localStorage.setItem("immaginia.lang", lang);
+        localStorage.setItem("immaginia.tema", scelta);
+      },
+      ["it", tema.nome],
+    );
+    await contesto.addCookies([
+      { name: "immaginia.tema", value: tema.nome, url: BASE_URL },
+    ]);
+    await contesto.route("**/api/analytics/events", (r) =>
+      r.fulfill({ status: 202, contentType: "application/json", body: "{}" }),
+    );
 
-  for (const voce of PAGINE) {
-    const percorso = typeof voce === "string" ? voce : voce.percorso;
-    const rimandoAtteso = typeof voce === "string" ? false : !!voce.rimando;
-    const pagina = await contesto.newPage();
-    await pagina.goto(`${BASE_URL}${percorso}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    for (const voce of PAGINE) {
+      const percorso = typeof voce === "string" ? voce : voce.percorso;
+      const rimandoAtteso = typeof voce === "string" ? false : !!voce.rimando;
+      const pagina = await contesto.newPage();
+      await pagina.goto(`${BASE_URL}${percorso}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
 
-    let etichetta = `${percorso} [${schermo.nome}]`;
-    const arrivo = new URL(pagina.url()).pathname;
-    if (arrivo !== new URL(percorso, BASE_URL).pathname) {
-      if (!rimandoAtteso) {
-        // La lezione del 28/7: un verde guadagnato su una pagina mai vista vale
-        // meno di un rosso. Se reindirizza senza che sia dichiarato, si dice.
-        fallite.push(`${etichetta}: reindirizza a ${arrivo} — non è la pagina che credevo di misurare`);
-        console.log(`FAIL · ${etichetta}: reindirizza a ${arrivo}`);
+      // ⚠️ L'etichetta del giorno resta LETTERALMENTE quella di prima del 22/8:
+      // è quella che compare nei rapporti e nei registri, e cambiarla per
+      // simmetria vorrebbe dire rendere illeggibile ogni confronto con ieri.
+      let etichetta = `${percorso} [${schermo.nome}${tema.nome === "notte" ? " · notte" : ""}]`;
+      const arrivo = new URL(pagina.url()).pathname;
+      if (arrivo !== new URL(percorso, BASE_URL).pathname) {
+        if (!rimandoAtteso) {
+          // La lezione del 28/7: un verde guadagnato su una pagina mai vista vale
+          // meno di un rosso. Se reindirizza senza che sia dichiarato, si dice.
+          fallite.push(`${etichetta}: reindirizza a ${arrivo} — non è la pagina che credevo di misurare`);
+          console.log(`FAIL · ${etichetta}: reindirizza a ${arrivo}`);
+          await pagina.close();
+          continue;
+        }
+        etichetta = `${percorso} → ${arrivo} [${schermo.nome}${tema.nome === "notte" ? " · notte" : ""}]`;
+      }
+
+      // I caratteri cambiano la METRICA del testo, quindi la soglia «testo
+      // grande»: misurare prima che siano pronti vuol dire misurare un'altra
+      // pagina. Il fotogramma in più lascia finire le transizioni d'ingresso.
+      await pagina.evaluate(() => document.fonts.ready);
+      await pagina.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+
+      // ── LA CONTROPROVA DEL TEMA ─────────────────────────────────────────────
+      // ⚠️ Prima di leggere un solo pixel: il tema chiesto è ARRIVATO? Misurare
+      // una pagina chiara credendo di misurarla al buio sarebbe esattamente il
+      // difetto che questa aggiunta esiste per chiudere, con parole nuove — e
+      // stamperebbe «di notte è tutto verde», che è la peggiore delle bugie
+      // perché somiglia a una buona notizia.
+      const stato = await pagina.evaluate(STATO_TEMA);
+      const chiaveFondo = `${percorso}|${schermo.nome}`;
+      const sbagliati = [];
+      if (stato.tema !== tema.nome) sbagliati.push(`data-tema=${stato.tema} invece di ${tema.nome}`);
+      if (stato.scelta !== tema.nome) sbagliati.push(`data-scelta-tema=${stato.scelta} invece di ${tema.nome}`);
+      if (stato.dark !== (tema.nome === "notte")) {
+        sbagliati.push(`classe dark=${stato.dark} (di ${tema.nome} deve essere ${tema.nome === "notte"})`);
+      }
+      if (stato.schema !== tema.schema) sbagliati.push(`color-scheme=${stato.schema} invece di ${tema.schema}`);
+      if (!stato.fondoToken) sbagliati.push("il token --background non è risolto: il CSS del tema non c'è");
+      // La direzione negativa, e serve: i quattro segnali qui sopra possono
+      // essere tutti verdi mentre `globals.css` dipinge la tavolozza del giorno
+      // — basta che il blocco `.dark` smetta di essere applicato. In quel caso i
+      // due token coincidono, ed è l'unico modo per accorgersene da qui.
+      if (tema.nome === "giorno") {
+        fondoDiGiorno.set(chiaveFondo, stato.fondoToken);
+      } else {
+        const diGiorno = fondoDiGiorno.get(chiaveFondo);
+        if (diGiorno === undefined) {
+          sbagliati.push("manca la misura del giorno con cui confrontare (la pagina di giorno è fallita?)");
+        } else if (diGiorno === stato.fondoToken) {
+          sbagliati.push(
+            `--background identico al giorno (${stato.fondoToken}): la classe c'è ma la tavolozza notturna non è arrivata al CSS`,
+          );
+        }
+      }
+      if (sbagliati.length) {
+        fallite.push(`${etichetta}: TEMA NON APPLICATO — ${sbagliati.join(" · ")}`);
+        console.log(`FAIL · ${etichetta}: il tema ${tema.nome} non è sulla pagina, nessun numero è affidabile`);
+        for (const riga of sbagliati) console.log(`         ${riga}`);
         await pagina.close();
         continue;
       }
-      etichetta = `${percorso} → ${arrivo} [${schermo.nome}]`;
-    }
 
-    // I caratteri cambiano la METRICA del testo, quindi la soglia «testo
-    // grande»: misurare prima che siano pronti vuol dire misurare un'altra
-    // pagina. Il fotogramma in più lascia finire le transizioni d'ingresso.
-    await pagina.evaluate(() => document.fonts.ready);
-    await pagina.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      // ⚠️ TRE PASSATE, E DEVONO COINCIDERE. Una sonda che dà due numeri diversi
+      // sulla stessa pagina non ha trovato un difetto: è lei il difetto, e ogni
+      // suo verde varrebbe quanto un lancio di dadi.
+      const passate = [];
+      for (let i = 0; i < PASSATE; i += 1) passate.push(await pagina.evaluate(SONDA));
 
-    // ⚠️ TRE PASSATE, E DEVONO COINCIDERE. Una sonda che dà due numeri diversi
-    // sulla stessa pagina non ha trovato un difetto: è lei il difetto, e ogni
-    // suo verde varrebbe quanto un lancio di dadi.
-    const passate = [];
-    for (let i = 0; i < PASSATE; i += 1) passate.push(await pagina.evaluate(SONDA));
+      const taratureRotte = TARATURE.filter(({ nome, min, max }) => {
+        const v = passate[0].tarature[nome];
+        return v === null || v === undefined || v < min || v > max;
+      });
+      // Il controllo che non ha una costante: due misure che DEVONO coincidere.
+      // Strati vuoti in mezzo alla catena non possono cambiare il fondo — e se lo
+      // cambiano, la composizione è sbagliata proprio dove serve di più.
+      const vuotiCoerenti =
+        passate[0].tarature["strati vuoti in mezzo"] === passate[0].tarature["uno strato al 50%"];
 
-    const taratureRotte = TARATURE.filter(({ nome, min, max }) => {
-      const v = passate[0].tarature[nome];
-      return v === null || v === undefined || v < min || v > max;
-    });
-    // Il controllo che non ha una costante: due misure che DEVONO coincidere.
-    // Strati vuoti in mezzo alla catena non possono cambiare il fondo — e se lo
-    // cambiano, la composizione è sbagliata proprio dove serve di più.
-    const vuotiCoerenti =
-      passate[0].tarature["strati vuoti in mezzo"] === passate[0].tarature["uno strato al 50%"];
-
-    if (taratureRotte.length || !vuotiCoerenti) {
-      const dettaglio = [
-        ...taratureRotte.map(
-          ({ nome, min, max }) => `${nome}: ${passate[0].tarature[nome]} (atteso fra ${min} e ${max})`,
-        ),
-        ...(vuotiCoerenti
-          ? []
-          : [
-              `strati vuoti in mezzo: ${passate[0].tarature["strati vuoti in mezzo"]} ≠ uno strato al 50%: ${passate[0].tarature["uno strato al 50%"]}`,
-            ]),
-      ];
-      fallite.push(`${etichetta}: SONDA NON TARATA — ${dettaglio.join(" · ")}`);
-      console.log(`FAIL · ${etichetta}: sonda non tarata, nessun numero di questa pagina è affidabile`);
-      for (const riga of dettaglio) console.log(`         ${riga}`);
-      await pagina.close();
-      continue;
-    }
-
-    // Le passate si confrontano una per una, sullo stesso elemento.
-    const chiave = (m) => `${m.percorso}|${m.testo}`;
-    const primaMappa = new Map(passate[0].misure.map((m) => [chiave(m), m]));
-    const ballerini = [];
-    for (let i = 1; i < passate.length; i += 1) {
-      for (const m of passate[i].misure) {
-        const p = primaMappa.get(chiave(m));
-        if (!p) continue;
-        if (p.rapporto !== undefined && m.rapporto !== undefined && Math.abs(p.rapporto - m.rapporto) > 0.05) {
-          ballerini.push(`${m.percorso} «${m.testo}»: ${p.rapporto} alla 1ª passata, ${m.rapporto} alla ${i + 1}ª`);
-        }
-      }
-    }
-    if (ballerini.length) {
-      fallite.push(`${etichetta}: misura instabile su ${ballerini.length} elementi`);
-      console.log(`FAIL · ${etichetta}: la misura non si ripete uguale`);
-      for (const riga of [...new Set(ballerini)].slice(0, 5)) console.log(`         ${riga}`);
-    }
-
-    const misure = passate[0].misure;
-    const misurabili = misure.filter((m) => m.rapporto !== undefined && !m.nonMisurabile);
-    const cieche = misure.filter((m) => m.nonMisurabile);
-    elementiMisurati += misurabili.length;
-
-    const bassi = misurabili.filter((m) => m.rapporto < m.minimo);
-    let noti = 0;
-    const daSegnalare = [];
-    for (const m of bassi) {
-      const firma = firmaDi(percorso, m);
-      const noto = DEBITO_PER_FIRMA.get(firma);
-      if (noto) {
-        debitoVisto.add(firma);
-        // ⚠️ «È in elenco» non vuol dire «fate quello che volete»: se scende
-        // ancora, è un peggioramento e va fermato come una novità.
-        if (m.rapporto >= noto.rapporto - TOLLERANZA) {
-          noti += 1;
-          continue;
-        }
-        daSegnalare.push({ m, motivo: `PEGGIORATO: era ${noto.rapporto} il 10/8, adesso ${m.rapporto}` });
+      if (taratureRotte.length || !vuotiCoerenti) {
+        const dettaglio = [
+          ...taratureRotte.map(
+            ({ nome, min, max }) => `${nome}: ${passate[0].tarature[nome]} (atteso fra ${min} e ${max})`,
+          ),
+          ...(vuotiCoerenti
+            ? []
+            : [
+                `strati vuoti in mezzo: ${passate[0].tarature["strati vuoti in mezzo"]} ≠ uno strato al 50%: ${passate[0].tarature["uno strato al 50%"]}`,
+              ]),
+        ];
+        fallite.push(`${etichetta}: SONDA NON TARATA — ${dettaglio.join(" · ")}`);
+        console.log(`FAIL · ${etichetta}: sonda non tarata, nessun numero di questa pagina è affidabile`);
+        for (const riga of dettaglio) console.log(`         ${riga}`);
+        await pagina.close();
         continue;
       }
-      daSegnalare.push({ m, motivo: "NUOVO: non era in pagina il 10/8" });
+
+      // Le passate si confrontano una per una, sullo stesso elemento.
+      const chiave = (m) => `${m.percorso}|${m.testo}`;
+      const primaMappa = new Map(passate[0].misure.map((m) => [chiave(m), m]));
+      const ballerini = [];
+      for (let i = 1; i < passate.length; i += 1) {
+        for (const m of passate[i].misure) {
+          const p = primaMappa.get(chiave(m));
+          if (!p) continue;
+          if (p.rapporto !== undefined && m.rapporto !== undefined && Math.abs(p.rapporto - m.rapporto) > 0.05) {
+            ballerini.push(`${m.percorso} «${m.testo}»: ${p.rapporto} alla 1ª passata, ${m.rapporto} alla ${i + 1}ª`);
+          }
+        }
+      }
+      if (ballerini.length) {
+        fallite.push(`${etichetta}: misura instabile su ${ballerini.length} elementi`);
+        console.log(`FAIL · ${etichetta}: la misura non si ripete uguale`);
+        for (const riga of [...new Set(ballerini)].slice(0, 5)) console.log(`         ${riga}`);
+      }
+
+      const misure = passate[0].misure;
+      const misurabili = misure.filter((m) => m.rapporto !== undefined && !m.nonMisurabile);
+      const cieche = misure.filter((m) => m.nonMisurabile);
+      elementiMisurati += misurabili.length;
+      misuratiPerTema.set(tema.nome, misuratiPerTema.get(tema.nome) + misurabili.length);
+
+      const bassi = misurabili.filter((m) => m.rapporto < m.minimo);
+      let noti = 0;
+      const daSegnalare = [];
+      for (const m of bassi) {
+        const firma = firmaDi(percorso, tema.nome, m);
+        const noto = DEBITO_PER_FIRMA.get(firma);
+        if (noto) {
+          debitoVisto.add(firma);
+          // ⚠️ «È in elenco» non vuol dire «fate quello che volete»: se scende
+          // ancora, è un peggioramento e va fermato come una novità.
+          if (m.rapporto >= noto.rapporto - TOLLERANZA) {
+            noti += 1;
+            continue;
+          }
+          daSegnalare.push({
+            m,
+            motivo: `PEGGIORATO: era ${noto.rapporto} il ${noto.tema === "notte" ? "22/8" : "10/8"}, adesso ${m.rapporto}`,
+          });
+          continue;
+        }
+        daSegnalare.push({
+          m,
+          motivo: `NUOVO: non era in pagina il ${tema.nome === "notte" ? "22/8" : "10/8"} (tema ${tema.nome})`,
+        });
+      }
+
+      for (const { m, motivo } of daSegnalare) {
+        // ⚠️ IL RAPPORTO DA SOLO NON SI SA CORREGGERE. Chi legge questa riga deve
+        // poter aprire il file giusto senza rimisurare niente: quale elemento,
+        // che testo c'è dentro, quale colore è finito sopra quale fondo DOPO la
+        // composizione, quanto è venuto e quanto serviva — e perché serviva
+        // quello, cioè il corpo e il peso che decidono la soglia.
+        fallite.push(`${etichetta}: ${m.percorso} — ${m.rapporto} (serve ${m.minimo}) · ${motivo}`);
+        console.log(`  ${motivo}`);
+        console.log(`     ${m.percorso}`);
+        console.log(`     testo «${m.testo}» · ${m.corpo}px peso ${m.peso}${m.grande ? " (testo grande)" : ""}`);
+        console.log(`     ${m.coloreTesto} sopra il fondo composto ${m.coloreFondo}`);
+        console.log(`     rapporto ${m.rapporto} — il minimo è ${m.minimo}`);
+      }
+
+      for (const m of cieche) {
+        daGuardare.push(`${etichetta}: ${m.percorso} — ${m.nonMisurabile.join(", ")}`);
+      }
+
+      console.log(
+        `${daSegnalare.length ? "FAIL" : "PASS"} · ${etichetta}: ${misurabili.length} misurati, ` +
+          `${daSegnalare.length} da correggere, ${noti} debito noto, ${cieche.length} non misurabili`,
+      );
+      await pagina.close();
     }
 
-    for (const { m, motivo } of daSegnalare) {
-      // ⚠️ IL RAPPORTO DA SOLO NON SI SA CORREGGERE. Chi legge questa riga deve
-      // poter aprire il file giusto senza rimisurare niente: quale elemento,
-      // che testo c'è dentro, quale colore è finito sopra quale fondo DOPO la
-      // composizione, quanto è venuto e quanto serviva — e perché serviva
-      // quello, cioè il corpo e il peso che decidono la soglia.
-      fallite.push(`${etichetta}: ${m.percorso} — ${m.rapporto} (serve ${m.minimo}) · ${motivo}`);
-      console.log(`  ${motivo}`);
-      console.log(`     ${m.percorso}`);
-      console.log(`     testo «${m.testo}» · ${m.corpo}px peso ${m.peso}${m.grande ? " (testo grande)" : ""}`);
-      console.log(`     ${m.coloreTesto} sopra il fondo composto ${m.coloreFondo}`);
-      console.log(`     rapporto ${m.rapporto} — il minimo è ${m.minimo}`);
-    }
-
-    for (const m of cieche) {
-      daGuardare.push(`${etichetta}: ${m.percorso} — ${m.nonMisurabile.join(", ")}`);
-    }
-
-    console.log(
-      `${daSegnalare.length ? "FAIL" : "PASS"} · ${etichetta}: ${misurabili.length} misurati, ` +
-        `${daSegnalare.length} da correggere, ${noti} debito noto, ${cieche.length} non misurabili`,
-    );
-    await pagina.close();
+    await contesto.close();
   }
-
-  await contesto.close();
 }
 
 await browser.close();
@@ -533,9 +741,27 @@ if (daGuardare.length) {
 // Un elenco di eccezioni che nessuno rilegge diventa il posto dove i difetti
 // vanno a vivere: scritto in fondo a ogni esecuzione, invece, è la prima cosa
 // che vede chi passa di qui.
-const spariti = DEBITO_NOTO.filter((d) => !debitoVisto.has(`${d.pagina} · ${d.elemento} · ${d.colori}`));
+// ⚠️ QUANTO SI MISURA PER TEMA, SCRITTO A OGNI CORSA. Prima del 22/8 la riga
+// della notte avrebbe detto «0», e nessuno se ne era accorto perché il numero
+// non c'era. Un conteggio per tema è la difesa contro il ritorno dello stesso
+// punto cieco: se un giorno la notte torna a zero, si legge qui.
+console.log("\nElementi misurati per tema:");
+for (const [nome, quanti] of misuratiPerTema) {
+  console.log(`  ${String(quanti).padStart(5)} · tema ${nome}`);
+}
+const temiVuoti = [...misuratiPerTema].filter(([, q]) => q === 0);
+if (temiVuoti.length) {
+  // Zero elementi su un tema intero non è «tutto verde»: è «non ho guardato».
+  for (const [nome] of temiVuoti) {
+    fallite.push(`tema ${nome}: ZERO elementi misurati — la sonda non ha guardato questo tema`);
+  }
+}
+
+const spariti = DEBITO_NOTO.filter((d) => !debitoVisto.has(chiaveDebito(d)));
+const debitoDiNotte = DEBITO_NOTO.filter((d) => d.tema === "notte").length;
 console.log(
-  `\nDebito noto del 10/8: ${DEBITO_NOTO.length} casi, ${DEBITO_NOTO.length - spariti.length} ancora in pagina.`,
+  `\nDebito noto: ${DEBITO_NOTO.length} casi (${DEBITO_NOTO.length - debitoDiNotte} del 10/8 di giorno, ` +
+    `${debitoDiNotte} del 22/8 di notte), ${DEBITO_NOTO.length - spariti.length} ancora in pagina.`,
 );
 if (spariti.length) {
   // Non è rosso, ed è una scelta: chi corregge un contrasto non deve trovarsi
@@ -549,7 +775,8 @@ if (fallite.length) {
   process.exit(1);
 }
 console.log(
-  `\nContrasto: ${elementiMisurati} elementi misurati sui pixel su ${PAGINE.length} pagine × ${SCHERMI.length} schermi, ` +
-    `${PASSATE} passate ciascuna, sonda tarata su ${TARATURE.length + 1} controlli positivi. ` +
+  `\nContrasto: ${elementiMisurati} elementi misurati sui pixel su ${PAGINE.length} pagine × ${SCHERMI.length} schermi ` +
+    `× ${TEMI.length} temi (${TEMI.map((t) => t.nome).join(" e ")}), ${PASSATE} passate ciascuna, ` +
+    `sonda tarata su ${TARATURE.length + 1} controlli positivi e tema verificato sul documento e sul CSS. ` +
     `Nessun caso nuovo e nessun peggioramento.`,
 );
