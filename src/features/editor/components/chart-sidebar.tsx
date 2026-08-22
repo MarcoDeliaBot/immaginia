@@ -537,7 +537,7 @@ export const ChartSidebar = ({
                 type="button"
                 data-testid="chart-edit-apply"
                 onClick={() => void applicaDati()}
-                className="min-h-11 w-full rounded-xl bg-primary px-4 text-[14px] font-semibold text-primary-foreground transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+                className="min-h-11 w-full rounded-xl bg-primary px-4 text-[14px] font-semibold text-primary-foreground transition hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
               >
                 {t("chart.edit.apply")}
               </button>

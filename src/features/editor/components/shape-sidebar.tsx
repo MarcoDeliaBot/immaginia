@@ -1525,7 +1525,7 @@ export const ShapeSidebar = ({
                 type="button"
                 data-testid="chart-add"
                 onClick={addChart}
-                className="min-h-11 w-full rounded-xl bg-primary px-4 py-2.5 text-[14px] font-semibold text-primary-foreground shadow-sm transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                className="min-h-11 w-full rounded-xl bg-primary px-4 py-2.5 text-[14px] font-semibold text-primary-foreground shadow-sm transition hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
               >
                 {t("shapes.charts.add")}
               </button>

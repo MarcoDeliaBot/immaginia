@@ -421,7 +421,7 @@ export const BrandKitClient = () => {
           data-testid="brand-save"
           onClick={salvaKit}
           disabled={salva.isPending || !modificato}
-          className="flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-50"
+          className="flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition hover:brightness-90 disabled:opacity-50"
         >
           {salva.isPending && <Loader2 className="size-4 animate-spin" />}
           {t("brand.save")}
