@@ -640,7 +640,18 @@ export const VideoTimeline = ({
                       );
                       onSelectClip(clip.id);
                     }}
-                    className="ml-auto flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-primary-foreground/70 hover:text-foreground group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
+                    // ⚠️ `bg-foreground/10`, non `bg-primary-foreground/70` (22/8). Il
+                    // secondo è il token del TESTO sopra il viola, bianco puro nei due
+                    // temi: qui faceva da fondo dell’hover sopra una clip `bg-muted`.
+                    // Di notte la clip è scura, il velo bianco al 70% la ribaltava in
+                    // chiaro e `text-foreground` — che di notte è quasi bianco —
+                    // restava sopra a 1,67. Di giorno il velo bianco su un fondo già
+                    // quasi bianco non si vedeva (stacco 1,06): un hover senza
+                    // risposta. `--foreground` è l’inchiostro del tema, quindi il velo
+                    // scurisce di giorno e schiarisce di notte — sempre in contrasto
+                    // col proprio fondo. È anche l’idioma di questo file: le maniglie
+                    // di taglio e la targhetta della durata usano già lo stesso velo.
+                    className="ml-auto flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-foreground/10 hover:text-foreground group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
                   >
                     <MoreHorizontal className="size-4" />
                   </button>
