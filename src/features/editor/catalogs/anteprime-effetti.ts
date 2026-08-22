@@ -93,14 +93,29 @@ export const ANTEPRIME_EFFETTI: Record<string, AnteprimaEffetto> = {
   salita: { seconda: { transform: "translateY(-4px) scale(1.15)" } },
 
   // — TEXT_TEXTURES: trame. Usano `currentColor`, cosi' la trama e' del
-  //   colore del testo del riquadro e non di una tinta decisa qui. —
+  //   colore del testo del riquadro e non di una tinta decisa qui.
+  //
+  //   ⚠️ E PER QUESTO SI SVUOTA `-webkit-text-fill-color`, NON `color`
+  //   (22/8). Fino a oggi tutte e quattro scrivevano `color: "transparent"`,
+  //   copiando la riga di «gradiente» — dove pero' funziona, perche' li' le
+  //   due tinte sono scritte a mano. Qui no: `currentColor` E' il valore
+  //   calcolato di `color` sullo stesso elemento, quindi valeva
+  //   `transparent`, e il gradiente dipingeva trasparente ritagliato dentro
+  //   lettere trasparenti. Misurato in Chromium, riquadro 120x60: **zero**
+  //   pixel dipinti su 7.200, tutte e quattro. Nessun errore, nessuna
+  //   console rossa — solo quattro riquadri vuoti che sembravano «effetti
+  //   che non fanno niente».
+  //   `WebkitTextFillColor` svuota il riempimento del glifo e lascia `color`
+  //   intatto, cosi' `currentColor` torna a valere il colore vero del testo:
+  //   che e' esattamente l'intenzione scritta qui sopra, e regge anche di
+  //   notte, dove una tinta fissa dipingerebbe scuro su scuro. —
   righe: {
     testo: {
       background:
         "repeating-linear-gradient(0deg,currentColor 0 2px,transparent 2px 4px)",
       WebkitBackgroundClip: "text",
       backgroundClip: "text",
-      color: "transparent",
+      WebkitTextFillColor: "transparent",
     },
   },
   puntini: {
@@ -108,7 +123,7 @@ export const ANTEPRIME_EFFETTI: Record<string, AnteprimaEffetto> = {
       background: "radial-gradient(currentColor 1px,transparent 1.2px) 0 0/4px 4px",
       WebkitBackgroundClip: "text",
       backgroundClip: "text",
-      color: "transparent",
+      WebkitTextFillColor: "transparent",
     },
   },
   quadretti: {
@@ -117,7 +132,7 @@ export const ANTEPRIME_EFFETTI: Record<string, AnteprimaEffetto> = {
         "repeating-conic-gradient(currentColor 0 25%,transparent 0 50%) 0 0/6px 6px",
       WebkitBackgroundClip: "text",
       backgroundClip: "text",
-      color: "transparent",
+      WebkitTextFillColor: "transparent",
     },
   },
   grana: {
@@ -126,7 +141,7 @@ export const ANTEPRIME_EFFETTI: Record<string, AnteprimaEffetto> = {
         "repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 3px)",
       WebkitBackgroundClip: "text",
       backgroundClip: "text",
-      color: "transparent",
+      WebkitTextFillColor: "transparent",
     },
   },
 

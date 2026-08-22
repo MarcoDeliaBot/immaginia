@@ -27,6 +27,7 @@ import {
   TEXT_SHAPES,
   TEXT_TEXTURES,
 } from "../src/features/editor/utils/text-effects";
+import { ANTEPRIME_EFFETTI } from "../src/features/editor/catalogs/anteprime-effetti";
 
 /** I numeri veri dentro una stringa di path, in ordine. */
 const numeri = (d: string): number[] =>
@@ -277,5 +278,62 @@ describe("togliendo la forma il riquadro torna com'era (voce 189)", () => {
     t.path = { finto: true };
     applyTextShape(t as never, "onda", 0);
     assert.equal(t.path, undefined, "senza intensità il testo deve tornare dritto");
+  });
+});
+
+
+// ── Le ANTEPRIME «Aa» delle trame (22/8) ────────────────────────────────────
+// Il difetto che questa prova chiude: le quattro trame chiedevano la tinta a
+// `currentColor` e nella STESSA regola scrivevano `color: "transparent"`. Ma
+// `currentColor` E' il valore calcolato di `color` su quell'elemento, quindi
+// valeva `transparent`: il gradiente dipingeva trasparente dentro lettere
+// trasparenti. Misurato in Chromium su un riquadro 120x60: **zero** pixel su
+// 7.200, tutte e quattro, senza un errore in console.
+//
+// ⚠️ Perche' la prova sta qui e non in un browser: il difetto NON e' nel
+// disegno, e' nella regola — due proprieta' che si annullano a vicenda. Si
+// legge dai dati, e leggerla dai dati costa un millesimo di un editor aperto.
+// La conferma in browser c'e' stata (0 → 45..94 pixel dipinti sulle quattro),
+// ma non e' lei a fare la guardia: e' questa riga.
+describe("le anteprime delle trame dipingono davvero", () => {
+  for (const { value } of TEXT_TEXTURES) {
+    test(`«${value}»: la tinta non si annulla da sola`, () => {
+      const stile = ANTEPRIME_EFFETTI[value]?.testo as
+        | Record<string, string | undefined>
+        | undefined;
+      assert.ok(stile, `${value}: manca l'anteprima nel catalogo`);
+      const sfondo = String(stile!.background ?? "");
+      assert.ok(
+        sfondo.includes("currentColor"),
+        `${value}: l'anteprima non usa piu' currentColor — «${sfondo}»`,
+      );
+      // ⚠️ IL CONTROLLO CHE CONTA: con `currentColor` nel gradiente, svuotare
+      // `color` svuota anche il gradiente. Si svuota il riempimento del
+      // glifo, che lascia `color` intatto.
+      assert.notEqual(
+        stile!.color,
+        "transparent",
+        `${value}: color trasparente insieme a currentColor = riquadro vuoto`,
+      );
+      assert.equal(
+        stile!.WebkitTextFillColor,
+        "transparent",
+        `${value}: senza -webkit-text-fill-color il glifo copre la trama`,
+      );
+      assert.equal(
+        stile!.backgroundClip ?? stile!.WebkitBackgroundClip,
+        "text",
+        `${value}: senza background-clip:text la trama esce dalle lettere`,
+      );
+    });
+  }
+
+  test("«gradiente» resta com'e': le sue tinte sono scritte a mano", () => {
+    // Controllo negativo della sezione. Se un domani qualcuno «uniformasse»
+    // anche questa voce, la prova sopra continuerebbe a passare e nessuno si
+    // accorgerebbe che il caso sano e quello malato sono stati confusi.
+    const g = ANTEPRIME_EFFETTI.gradiente?.testo as Record<string, string>;
+    assert.ok(!String(g.background).includes("currentColor"));
+    assert.equal(g.color, "transparent");
   });
 });
