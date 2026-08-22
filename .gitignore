@@ -91,3 +91,7 @@ banco/**/revisione.html
 # voce 139: build isolata per la prova in browser, mentre un altro
 # agente tiene `.next` e il server sulla 3000.
 .next-139
+
+# Notte del 22/8: la build isolata di questo cantiere, mentre altri due
+# agenti tengono le proprie su altre porte.
+.next-notte4
