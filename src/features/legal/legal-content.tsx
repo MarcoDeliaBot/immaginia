@@ -35,9 +35,13 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso={`/${doc === "privacy" ? "privacy" : "termini"}`} className="flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground" /></div>
       <div className="mx-auto max-w-3xl px-6 py-10 md:py-16">
+        {/* Contrasto di notte (22/8): il fondo passa alla tavolozza scura e
+            il viola scritto a mano resta il 700 — 2,60. violet-400 fa 6,80 ed
+            e' sempre viola. Vale anche per il rimando in fondo alla pagina.
+            Di giorno il 700 fa 6,70 sulla carta chiara: non si tocca. */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[15px] font-medium text-violet-700 hover:underline"
+          className="inline-flex items-center gap-2 text-[15px] font-medium text-violet-700 hover:underline dark:text-violet-400"
         >
           <ArrowLeft className="size-4" />
           {backLabel}
@@ -78,7 +82,7 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
         <p className="mt-12 text-[14px] leading-6 text-muted-foreground">{authNote}</p>
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-[15px]">
-          <Link href={otherHref} className="text-violet-700 hover:underline">
+          <Link href={otherHref} className="text-violet-700 hover:underline dark:text-violet-400">
             {otherLabel}
           </Link>
           <Link href="/" className="text-muted-foreground hover:underline">

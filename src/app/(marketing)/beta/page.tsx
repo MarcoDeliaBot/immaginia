@@ -114,7 +114,11 @@ export default async function BetaPage() {
 
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <div>
-            <h3 className="text-base font-bold text-emerald-700">Conta</h3>
+            {/* Contrasto di notte (22/8): la scheda `bg-card` segue il tema e
+                si fa scura, lo smeraldo scritto a mano no — 3,20. Lo smeraldo
+                resta smeraldo, cambia la tonalita': emerald-400 fa 9,12.
+                Di giorno la carta e' bianca e il 700 fa 5,48: non si tocca. */}
+            <h3 className="text-base font-bold text-emerald-700 dark:text-emerald-400">Conta</h3>
             <ul className="mt-2 space-y-2 text-base leading-6 text-foreground">
               <li>«Il pulsante X non fa niente se prima faccio Y»</li>
               <li>«Su telefono questo testo esce dallo schermo»</li>

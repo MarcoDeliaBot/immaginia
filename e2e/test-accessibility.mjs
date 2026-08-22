@@ -110,69 +110,29 @@ const TEMI = [
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
-// IL DEBITO DELLA NOTTE, MISURATO IL 22/8 ALLA PRIMA ACCENSIONE DELL'AUDIT.
+// IL DEBITO DELLA NOTTE: MISURATO IL 22/8, E CHIUSO LA NOTTE STESSA.
 //
-// ⚠️ NON E' UN PERDONO: E' UN CRICCHETTO, lo stesso di
-// `test-contrasto-marketing.mjs`. Accendendo il tema notte axe ha trovato
-// **cinque nodi su tre pagine**, tutti preesistenti e nessuno introdotto qui.
-// Sono scritti invece di essere riparati per due motivi, tutti e due misurati:
-//  · questa consegna doveva MISURARE, e correggerli vuol dire scegliere un
-//    colore nuovo su tre pagine pubbliche — una decisione di prodotto;
-//  · l'alternativa, tenere l'audit spento finche' non e' tutto verde, e' quella
-//    che ha lasciato il buio senza sorveglianza per settimane. Una prova che
-//    arriva «quando avremo tempo» non arriva.
-// Da oggi il debito non puo' crescere: un nodo NUOVO e' rosso, un nodo noto che
-// PEGGIORA e' rosso, un nodo noto che sparisce si stampa «toglila» e basta —
-// chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo.
+// Alla prima accensione del tema notte axe aveva trovato **cinque nodi su tre
+// pagine**, tutti `color-contrast`, tutti preesistenti: `/acquista` a 1,76,
+// `/termini` e `/privacy` a 2,60. La causa era una sola — tre colori Tailwind
+// scritti a mano (`text-amber-900`, `text-violet-700`) dentro superfici che
+// invece seguono i token del tema: di giorno il fondo e' chiaro e passano, di
+// notte diventa #2B1E25 / #141028 e il testo resta quello di prima. Nessuna di
+// quelle righe aveva una variante `dark:`.
 //
-// ── LA CAUSA, ED E' UNA SOLA ──
-// Tre colori di Tailwind scritti a mano (`text-amber-900`, `text-violet-700`)
-// dentro superfici che invece seguono i token del tema. Di giorno il fondo e'
-// chiaro e passano; di notte il fondo diventa #2B1E25 / #141028 e il testo
-// resta quello di prima. Nessuna di queste righe ha una variante `dark:`.
+// Sono stati riparati tutti e cinque nella stessa notte, dando a ognuno la
+// variante che gli mancava e restando nella stessa famiglia di tinta — l'ambra
+// resta ambra (amber-200: 12,88), il viola resta viola (violet-400: 6,80).
+// Il giorno non e' stato toccato e le righe PASS diurne sono identiche.
+//
+// ⚠️ L'ELENCO RESTA, VUOTO, E NON E' UN AVANZO. E' il cricchetto: un nodo NUOVO
+// e' rosso, un nodo noto che PEGGIORA e' rosso, un nodo noto che sparisce si
+// stampa «toglila» e basta — chi corregge un contrasto non deve trovarsi i
+// controlli rossi per il disturbo. A zero il cricchetto dice una cosa precisa:
+// di notte non si accetta piu' niente. Cancellare l'impianto insieme all'ultima
+// voce vorrebbe dire riaprire la porta al primo che scrive un colore a mano.
 // ─────────────────────────────────────────────────────────────────────────────
-const DEBITO_NOTO = [
-  {
-    pagina: "/acquista?piano=pro&periodicita=mensile",
-    tema: "notte",
-    regola: "color-contrast",
-    bersaglio: "p",
-    rapporto: 1.76,
-    cosa: "l'avviso «i piani a pagamento non sono ancora attivi»: #78350F (text-amber-900) sopra #2B1E25 — la carta d'avviso ambra segue il tema, il testo no",
-  },
-  {
-    pagina: "/termini",
-    tema: "notte",
-    regola: "color-contrast",
-    bersaglio: ".inline-flex",
-    rapporto: 2.6,
-    cosa: "il collegamento di ritorno alla home: #6D28D9 (text-violet-700) sopra #141028",
-  },
-  {
-    pagina: "/termini",
-    tema: "notte",
-    regola: "color-contrast",
-    bersaglio: 'a[href$="privacy"]',
-    rapporto: 2.6,
-    cosa: "il rimando all'informativa sulla privacy in fondo alla pagina, stesso viola",
-  },
-  {
-    pagina: "/privacy",
-    tema: "notte",
-    regola: "color-contrast",
-    bersaglio: ".inline-flex",
-    rapporto: 2.6,
-    cosa: "il collegamento di ritorno alla home: #6D28D9 (text-violet-700) sopra #141028",
-  },
-  {
-    pagina: "/privacy",
-    tema: "notte",
-    regola: "color-contrast",
-    bersaglio: 'a[href$="termini"]',
-    rapporto: 2.6,
-    cosa: "il rimando ai termini di servizio in fondo alla pagina, stesso viola",
-  },
-];
+const DEBITO_NOTO = [];
 
 /** Quanto puo' scendere un rapporto noto prima di essere «peggiorato». */
 const TOLLERANZA = 0.05;
@@ -413,8 +373,10 @@ for (const [nome, quante] of auditatePerTema) {
 // vanno a vivere.
 const spariti = DEBITO_NOTO.filter((d) => !debitoVisto.has(chiaveDebito(d)));
 console.log(
-  `\nDebito noto: ${DEBITO_NOTO.length} nodi (tutti del 22/8, tema notte), ` +
-    `${DEBITO_NOTO.length - spariti.length} ancora in pagina.`,
+  DEBITO_NOTO.length === 0
+    ? "\nDebito noto: nessuno — il cricchetto e' a zero, di notte come di giorno."
+    : `\nDebito noto: ${DEBITO_NOTO.length} nodi (tutti del 22/8, tema notte), ` +
+      `${DEBITO_NOTO.length - spariti.length} ancora in pagina.`,
 );
 if (spariti.length) {
   // Non e' rosso, ed e' una scelta: chi corregge non deve trovarsi i controlli

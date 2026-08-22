@@ -34,8 +34,12 @@ export const AcquistaClient = (props: Props) => {
         <h1 className="text-[30px] font-bold tracking-tight text-foreground">
           {t("ordine.titolo")}
         </h1>
+        {/* Contrasto di notte (22/8): la carta d'avviso segue il tema e si fa
+            scura, l'ambra del testo no — 1,76, cioe' illeggibile proprio sulla
+            schermata dove si compra. amber-200 fa 12,88 e resta ambra.
+            Di giorno il fondo e' chiaro e il 900 fa 7,91: non si tocca. */}
         <p
-          className="mt-4 rounded-xl bg-amber-500/10 p-4 text-[16px] leading-7 text-amber-900"
+          className="mt-4 rounded-xl bg-amber-500/10 p-4 text-[16px] leading-7 text-amber-900 dark:text-amber-200"
           data-testid="acquista-non-disponibile"
         >
           {messaggio}

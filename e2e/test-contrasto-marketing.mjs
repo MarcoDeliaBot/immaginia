@@ -201,9 +201,13 @@ const DEBITO_NOTO = [
   // entra ADESSO e il debito e' scritto, invece di aspettare che qualcuno
   // ripari sei pagine — perche' una prova che arriva «quando avremo tempo» non
   // arriva, e nel frattempo il buio resta senza nessuno che lo guardi.
-  // ⚠️ NESSUNO DI QUESTI E' STATO RIPARATO QUI DENTRO, ed e' voluto: questa
-  // consegna doveva MISURARE. Correggerli vuol dire toccare il colore di sei
-  // pagine pubbliche, cioe' una decisione di prodotto, non una riga di prova.
+  // ⚠️ ALLA MISURA NON NE ERA STATO RIPARATO NESSUNO, ed era voluto: quella
+  // consegna doveva MISURARE. **Uno e' stato riparato la notte stessa**, il
+  // titolo «Conta» di /beta (vedi piu' sotto): era l'unico che non dipendesse
+  // da una decisione di grafica, perche' bastava dare a un colore Tailwind
+  // scritto a mano la variante `dark:` che gli mancava. Gli altri dodici no —
+  // vivono tutti sulla carta chiara di `immaginia-landing.css`, e cambiarla e'
+  // una scelta di prodotto che Marco non ha ancora fatto.
   //
   // ── LA CAUSA COMUNE DI NOVE VOCI SU TREDICI ──
   // `src/app/(marketing)/immaginia-landing.css` dichiara `body { background:
@@ -219,14 +223,21 @@ const DEBITO_NOTO = [
   // giorno, contati a parte perche' hanno una firma propria e perche' il giorno
   // che la carta diventera' scura quei numeri cambieranno tutti.
   //
-  // ── LE DUE VOCI CHE ESISTONO SOLO DI NOTTE ──
-  // `/beta` a 3,20 e' il caso pulito: `text-emerald-700` scritto a mano dentro
-  // una scheda `bg-card`, che di giorno e' bianca (5,2 — verde) e di notte
-  // diventa #1A1532. Nessuno l'aveva mai visto, perche' nessuno guardava.
+  // ── LA VOCE CHE ESISTEVA SOLO DI NOTTE, ED E' GIA' CHIUSA ──
+  // `/beta` a 3,20 era il caso pulito: `text-emerald-700` scritto a mano dentro
+  // una scheda `bg-card`, che di giorno e' bianca (5,48 — verde) e di notte
+  // diventa #1A1532. Nessuno l'aveva mai visto, perche' nessuno guardava — e
+  // una volta guardato e' bastata una variante `dark:` per chiuderlo.
   // ───────────────────────────────────────────────────────────────────────────
 
-  // Il verde di Tailwind fisso dentro una scheda che invece segue il tema.
-  { pagina: "/beta", tema: "notte", elemento: "h3.text-base.font-bold", colori: "#047857 su #1A1532", rapporto: 3.2, cosa: "il titolo «Conta» dell'elenco delle segnalazioni utili, 17px grassetto — di giorno fa 5,2 su bianco" },
+  // ⚠️ QUI C'ERA IL TITOLO «Conta» DI /beta a 3,20, ED E' STATO RIPARATO (22/8,
+  // notte): `text-emerald-700` scritto a mano dentro una scheda `bg-card` che
+  // di notte diventa #1A1532. Adesso ha la variante che gli mancava,
+  // `dark:text-emerald-400`, e misura **9,12** — lo smeraldo e' rimasto
+  // smeraldo, e' cambiata la tonalita'. Di giorno la carta e' bianca e il 700
+  // fa 5,48: non e' stato toccato, e le righe PASS diurne sono identiche.
+  // La riga resta come storia, non come eccezione — come il trattino di
+  // /prezzi qui sopra. Il debito notturno scende quindi da 13 a 12.
 
   // Le briciole passano alla tavolozza notturna, la carta sotto no.
   { pagina: "/rimuovi-sfondo", tema: "notte", elemento: "a", colori: "#94A3B8 su #FAF8F5", rapporto: 2.42, cosa: "collegamenti delle briciole: testo di notte, carta di giorno" },
