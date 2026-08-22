@@ -216,7 +216,7 @@ const Ingrandibile = ({
     {children}
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute right-2 top-2 rounded-full bg-black/55 p-2 text-white shadow-sm backdrop-blur-sm"
+      className="pointer-events-none absolute right-2 top-2 rounded-full bg-palcoscenico/55 p-2 text-primary-foreground shadow-sm backdrop-blur-sm"
     >
       <ZoomIn className="size-4" />
     </span>
@@ -560,10 +560,10 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       {/* ── Il modulo ── */}
       <section
         data-testid="genera-form"
-        className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+        className="rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-6 sm:p-8"
       >
         <label className="block">
-          <span className="text-[16px] font-semibold text-white">
+          <span className="text-[16px] font-semibold text-primary-foreground">
             Descrivi l&apos;immagine che vuoi
           </span>
           <textarea
@@ -573,18 +573,18 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             data-testid="genera-prompt"
             placeholder="Per esempio: un faro sulla scogliera al tramonto, mare mosso, luce dorata"
             onChange={(event) => setPrompt(event.target.value)}
-            className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-[#0f1115] px-4 py-3 text-[16px] leading-7 text-white placeholder:text-slate-500"
+            className="mt-2 w-full resize-y rounded-xl border border-white/15 bg-[#0f1115] px-4 py-3 text-[16px] leading-7 text-primary-foreground placeholder:text-su-palcoscenico"
           />
         </label>
 
         <div className="mt-3 flex flex-wrap gap-2">
-          <span className="self-center text-[14px] text-slate-400">Esempi:</span>
+          <span className="self-center text-[14px] text-su-palcoscenico">Esempi:</span>
           {ESEMPI.map((esempio) => (
             <button
               key={esempio}
               type="button"
               onClick={() => setPrompt(esempio)}
-              className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-slate-300 transition hover:bg-white/10"
+              className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10"
             >
               {esempio.split(",")[0]}
             </button>
@@ -611,7 +611,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             onClick={() => void interpreta()}
             disabled={prompt.trim().length < 2 || interpretando}
             data-testid="genera-interpreta"
-            className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-slate-300 transition hover:bg-white/10 disabled:opacity-50"
+            className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10 disabled:opacity-50"
           >
             {interpretando ? "Sto interpretando…" : "Come lo legge l'AI (in inglese)"}
           </button>
@@ -620,12 +620,12 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               data-testid="genera-interpretazione"
               className="mt-2 rounded-lg border border-white/15 bg-[#0f1115] px-4 py-3"
             >
-              <p className="text-[14px] font-semibold text-slate-300">
+              <p className="text-[14px] font-semibold text-su-palcoscenico">
                 {interpretazione.usatoOriginale
                   ? "Il passaggio linguistico non ha risposto: l'AI riceverà il tuo testo così com'è."
                   : "L'AI riceverà questa versione inglese (nomi, numeri e colori non cambiati):"}
               </p>
-              <p className="mt-1 text-[15px] leading-6 text-white">
+              <p className="mt-1 text-[15px] leading-6 text-primary-foreground">
                 {interpretazione.preparato}
               </p>
               {!interpretazione.usatoOriginale && (
@@ -635,7 +635,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     setPrompt(interpretazione.preparato);
                     setInterpretazione(null);
                   }}
-                  className="mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-slate-300 transition hover:bg-white/10"
+                  className="mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10"
                 >
                   Usa questa versione
                 </button>
@@ -643,7 +643,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               <button
                 type="button"
                 onClick={() => setInterpretazione(null)}
-                className="ml-2 mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-slate-300 transition hover:bg-white/10"
+                className="ml-2 mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10"
               >
                 Chiudi
               </button>
@@ -654,8 +654,8 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         {/* ── Stile e proporzioni ── */}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
-            <p className="text-[15px] font-semibold text-white">Stile</p>
-            <p className="mt-0.5 text-min leading-5 text-slate-400">
+            <p className="text-[15px] font-semibold text-primary-foreground">Stile</p>
+            <p className="mt-0.5 text-min leading-5 text-su-palcoscenico">
               È un suggerimento aggiunto alla descrizione, non un filtro
               applicato dopo.
             </p>
@@ -670,8 +670,8 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   className={cn(
                     "rounded-full border px-4 py-2 text-nota font-medium transition",
                     style === entry.id
-                      ? "border-violet-400 bg-violet-600 text-white"
-                      : "border-white/15 text-slate-300 hover:bg-white/10",
+                      ? "border-violet-400 bg-violet-600 text-primary-foreground"
+                      : "border-white/15 text-su-palcoscenico hover:bg-primary-foreground/10",
                   )}
                 >
                   {entry.label}
@@ -681,8 +681,8 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           </div>
 
           <div>
-            <p className="text-[15px] font-semibold text-white">Proporzioni</p>
-            <p className="mt-0.5 text-min leading-5 text-slate-400">
+            <p className="text-[15px] font-semibold text-primary-foreground">Proporzioni</p>
+            <p className="mt-0.5 text-min leading-5 text-su-palcoscenico">
               {size.width}×{size.height} pixel — la misura arriva al modello,
               non è un ritaglio successivo.
             </p>
@@ -697,8 +697,8 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   className={cn(
                     "rounded-full border px-4 py-2 text-nota font-medium transition",
                     ratio === entry.id
-                      ? "border-violet-400 bg-violet-600 text-white"
-                      : "border-white/15 text-slate-300 hover:bg-white/10",
+                      ? "border-violet-400 bg-violet-600 text-primary-foreground"
+                      : "border-white/15 text-su-palcoscenico hover:bg-primary-foreground/10",
                   )}
                 >
                   {entry.label}
@@ -714,7 +714,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             <Link
               href="/sign-up"
               data-testid="genera-signup"
-              className="inline-flex h-13 items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-white transition hover:brightness-110"
+              className="inline-flex h-13 items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-primary-foreground transition hover:brightness-110"
             >
               <Sparkles className="size-5" aria-hidden="true" />
               Crea un account gratuito per generare
@@ -725,7 +725,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               disabled={!ready}
               onClick={() => void generate()}
               data-testid="genera-send"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-white transition hover:brightness-110 disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-40"
             >
               {busy ? (
                 <Loader2 className="size-5 animate-spin" aria-hidden="true" />
@@ -736,7 +736,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             </button>
           )}
           {busy && (
-            <span className="text-nota text-slate-400">
+            <span className="text-nota text-su-palcoscenico">
               Di solito servono 10–30 secondi.
             </span>
           )}
@@ -780,10 +780,10 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       {/* ── I risultati ── */}
       {images.length > 0 && (
         <section className="mt-10" data-testid="genera-results">
-          <h2 className="text-[22px] font-bold text-white">
+          <h2 className="text-[22px] font-bold text-primary-foreground">
             Immagini generate in questa sessione
           </h2>
-          <p className="mt-1 text-nota leading-6 text-slate-400">
+          <p className="mt-1 text-nota leading-6 text-su-palcoscenico">
             Non sono salvate da nessuna parte: scarica quelle che vuoi tenere
             prima di chiudere la pagina.
           </p>
@@ -792,7 +792,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               <figure
                 key={image.id}
                 data-testid="genera-result-item"
-                className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-primary-foreground/[0.03]"
               >
                 {/* `unoptimized`: l'immagine è un data URL già pronto, non un
                     file su disco — passarla all'ottimizzatore di Next non
@@ -814,18 +814,18 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     width={image.width}
                     height={image.height}
                     unoptimized
-                    className="h-auto w-full bg-black object-contain"
+                    className="h-auto w-full bg-palcoscenico object-contain"
                   />
                 </Ingrandibile>
                 <figcaption className="flex flex-wrap items-center justify-between gap-3 p-4">
-                  <span className="max-w-[60%] truncate text-[14px] text-slate-400">
+                  <span className="max-w-[60%] truncate text-[14px] text-su-palcoscenico">
                     {image.prompt}
                   </span>
                   <span className="flex flex-wrap items-center gap-2">
                     <a
                       href={image.url}
                       download={`immaginia-${image.ratio}.png`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-slate-200 transition hover:bg-white/10"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-su-palcoscenico transition hover:bg-primary-foreground/10"
                     >
                       <Download className="size-4" aria-hidden="true" />
                       Scarica
@@ -835,7 +835,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                       disabled={apertura === image.id}
                       data-testid="genera-apri-editor"
                       onClick={() => void apriNellEditor(image)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-nota font-medium text-white transition hover:bg-white/20 disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-lg bg-primary-foreground/10 px-4 py-2 text-nota font-medium text-primary-foreground transition hover:bg-primary-foreground/20 disabled:opacity-50"
                     >
                       {apertura === image.id ? (
                         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -859,11 +859,11 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           parola, o si rigenera perché il primo risultato era sfortunato. */}
       {storico.length > 0 && (
         <section className="mt-10" data-testid="genera-storico">
-          <h2 className="flex items-center gap-2 text-[20px] font-bold text-white">
+          <h2 className="flex items-center gap-2 text-[20px] font-bold text-primary-foreground">
             <History className="size-5 text-violet-300" aria-hidden="true" />
             Le tue ultime richieste
           </h2>
-          <p className="mt-1 text-nota leading-6 text-slate-400">
+          <p className="mt-1 text-nota leading-6 text-su-palcoscenico">
             Restano su questo computer, non sui nostri server. Le immagini no:
             solo il testo con cui le hai chieste.
           </p>
@@ -872,13 +872,13 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               <li
                 key={`${voce.at}-${voce.prompt}`}
                 data-testid="genera-storico-voce"
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-primary-foreground/[0.03] px-4 py-3"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15px] text-slate-200">
+                  <span className="block truncate text-[15px] text-su-palcoscenico">
                     {voce.prompt}
                   </span>
-                  <span className="text-[13px] text-slate-500">
+                  <span className="text-[13px] text-su-palcoscenico">
                     {IMAGE_STYLES.find((s) => s.id === voce.style)?.label ??
                       voce.style}{" "}
                     · {ratioSize(voce.ratio).label} · {timeAgo(voce.at, Date.now())}
@@ -893,7 +893,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     setRatio(voce.ratio);
                     if (isLoggedIn) void generate();
                   }}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-slate-200 transition hover:bg-white/10"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-su-palcoscenico transition hover:bg-primary-foreground/10"
                 >
                   <RotateCcw className="size-4" aria-hidden="true" />
                   Rigenera
@@ -911,11 +911,11 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           promessa la fa /prezzi; questa pagina la mantiene e basta. */}
       {tenute.length > 0 && (
         <section className="mt-12" data-testid="genera-tenute">
-          <h2 className="flex items-center gap-2 text-[20px] font-bold text-white">
+          <h2 className="flex items-center gap-2 text-[20px] font-bold text-primary-foreground">
             <ImageIcon className="size-5 text-violet-300" aria-hidden="true" />
             Le tue immagini
           </h2>
-          <p className="mt-2 text-base leading-7 text-slate-400">
+          <p className="mt-2 text-base leading-7 text-su-palcoscenico">
             Conservate per te: le ritrovi qui anche domani. Teniamo le ultime{" "}
             {TETTO_IMMAGINI_PRO} — quando ne generi una nuova, esce la più vecchia.
           </p>
@@ -926,7 +926,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             {tenute.map((img) => (
               <li
                 key={img.chiave}
-                className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]"
+                className="overflow-hidden rounded-xl border border-white/10 bg-primary-foreground/[0.03]"
               >
                 {/* `ThumbImg` e non un `<img>` qui: sono file nostri serviti
                     da /api/files, di misure arbitrarie, quindi `next/image`
@@ -951,7 +951,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   <ThumbImg
                     src={img.url}
                     alt={img.prompt || "Immagine generata"}
-                    className="h-auto w-full bg-black/30 object-contain"
+                    className="h-auto w-full bg-palcoscenico/30 object-contain"
                     style={
                       img.width > 0 && img.height > 0
                         ? { aspectRatio: `${img.width} / ${img.height}` }
@@ -960,7 +960,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   />
                 </Ingrandibile>
                 <p
-                  className="px-3 py-2 text-min leading-5 text-slate-400"
+                  className="px-3 py-2 text-min leading-5 text-su-palcoscenico"
                   title={img.prompt}
                 >
                   {img.prompt.slice(0, 60) || "senza descrizione"}
@@ -973,7 +973,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
 
       {/* ── I limiti, dichiarati ── */}
       <section className="mt-12" data-testid="genera-limits">
-        <h2 className="flex items-center gap-2 text-[20px] font-bold text-white">
+        <h2 className="flex items-center gap-2 text-[20px] font-bold text-primary-foreground">
           <ImageIcon className="size-5 text-violet-300" aria-hidden="true" />
           Che cosa aspettarsi, onestamente
         </h2>
@@ -981,13 +981,13 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           {IMAGE_LIMITS.map((limit) => (
             <li
               key={limit}
-              className="rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 text-base leading-7 text-slate-300"
+              className="rounded-xl border border-white/10 bg-primary-foreground/[0.03] px-5 py-4 text-base leading-7 text-su-palcoscenico"
             >
               {limit}
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-base leading-7 text-slate-400">
+        <p className="mt-6 text-base leading-7 text-su-palcoscenico">
           Vuoi ritoccare, ritagliare o comporre quello che hai generato?{" "}
           <Link href="/editor" className="font-semibold text-violet-300 underline">
             Apri l&apos;editor

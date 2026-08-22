@@ -121,7 +121,7 @@ export const AttivitaClient = () => {
             <span
               key={entry.action}
               data-testid={`attivita-conta-${entry.action}`}
-              className="rounded-full bg-card px-2.5 py-0.5 text-min text-foreground ring-1 ring-slate-200"
+              className="rounded-full bg-card px-2.5 py-0.5 text-min text-foreground ring-1 ring-border"
             >
               {actionLabel(t, entry.action)} · {entry.count}
             </span>

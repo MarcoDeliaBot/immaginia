@@ -59,17 +59,17 @@ export const AccettaInvito = ({
   return (
     <section
       data-testid="invito-valido"
-      className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-7"
+      className="mt-8 rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-7"
     >
       <h1 className="text-2xl font-bold">Ti hanno invitato a collaborare</h1>
-      <p className="mt-3 text-base leading-7 text-slate-300">
+      <p className="mt-3 text-base leading-7 text-su-palcoscenico">
         L&apos;invito è per <b data-testid="invito-email">{invitoEmail}</b>, con il
         ruolo di <b>{ROLE_LABELS[role]}</b>.
       </p>
 
       {!sessionEmail ? (
         <>
-          <p className="mt-4 text-base leading-7 text-slate-400">
+          <p className="mt-4 text-base leading-7 text-su-palcoscenico">
             Per entrare serve un account: è gratuito. L&apos;indirizzo è già
             compilato — usa quello, o l&apos;invito non si applica.
           </p>
@@ -77,7 +77,7 @@ export const AccettaInvito = ({
             <Link
               href={`/sign-up?email=${encodeURIComponent(invitoEmail)}&next=${encodeURIComponent(`/invito/${token}`)}`}
               data-testid="invito-registrati"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-white transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-primary-foreground transition hover:brightness-110"
             >
               <UserPlus className="size-5" aria-hidden="true" />
               Crea un account e accetta
@@ -85,7 +85,7 @@ export const AccettaInvito = ({
             <Link
               href={`/sign-in?next=${encodeURIComponent(`/invito/${token}`)}`}
               data-testid="invito-accedi"
-              className="inline-flex items-center rounded-xl border border-white/20 px-6 py-3.5 text-[16px] font-semibold transition hover:bg-white/10"
+              className="inline-flex items-center rounded-xl border border-white/20 px-6 py-3.5 text-[16px] font-semibold transition hover:bg-primary-foreground/10"
             >
               Ho già un account
             </Link>
@@ -115,7 +115,7 @@ export const AccettaInvito = ({
             disabled={busy}
             onClick={() => void accetta()}
             data-testid="invito-accetta"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-[16px] font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-50"
           >
             {busy ? (
               <Loader2 className="size-5 animate-spin" aria-hidden="true" />
@@ -124,7 +124,7 @@ export const AccettaInvito = ({
             )}
             {busy ? "Entro…" : "Entra nel progetto"}
           </button>
-          <p className="mt-3 text-[14px] text-slate-500">
+          <p className="mt-3 text-[14px] text-su-palcoscenico">
             Ti porta alla bacheca dei progetti.
           </p>
         </>

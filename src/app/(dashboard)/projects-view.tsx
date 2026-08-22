@@ -414,7 +414,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           // significa che tradurre una parola rompe quattro file di test senza
           // dare nessun errore — e' successo esattamente cosi' il 27/7.
           data-testid="card-menu"
-          className="size-8 rounded-full bg-card/90 shadow-sm hover:bg-white"
+          className="size-8 rounded-full bg-card/90 shadow-sm hover:bg-card"
           onClick={(e) => e.stopPropagation()}
         >
           <MoreHorizontal className="size-4" />
@@ -1077,7 +1077,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   // `z-30` per lo stesso motivo della barra rapida: l'anteprima
                   // delle pagine sale a `z-20` al passaggio del mouse, e su una
                   // scheda multipagina la stella non si poteva premere.
-                  "absolute top-2 left-2 z-30 size-7 rounded-full bg-card/90 shadow-sm flex items-center justify-center transition hover:bg-white",
+                  "absolute top-2 left-2 z-30 size-7 rounded-full bg-card/90 shadow-sm flex items-center justify-center transition hover:bg-card",
                   selecting
                     ? "hidden"
                     : p.starred

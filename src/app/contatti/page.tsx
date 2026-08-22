@@ -134,7 +134,7 @@ export default function ContattiPage() {
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex h-10 items-center rounded-full grad-magia px-3 text-[13px] font-medium text-white transition hover:brightness-105 sm:px-4 sm:text-[14px]"
+              className="inline-flex h-10 items-center rounded-full grad-magia px-3 text-[13px] font-medium text-primary-foreground transition hover:brightness-105 sm:px-4 sm:text-[14px]"
             >
               {t("social.openApp")}
             </Link>
@@ -171,7 +171,7 @@ export default function ContattiPage() {
             </p>
             <Link
               href="/sign-in"
-              className="mt-2 inline-flex h-11 items-center rounded-xl grad-magia px-6 text-[14px] font-medium text-white transition hover:brightness-105"
+              className="mt-2 inline-flex h-11 items-center rounded-xl grad-magia px-6 text-[14px] font-medium text-primary-foreground transition hover:brightness-105"
             >
               {t("gallery.signin")}
             </Link>
@@ -283,7 +283,7 @@ export default function ContattiPage() {
                               data-testid="contatto-accetta"
                               disabled={inCorso === richiesta.id}
                               onClick={() => void esegui(richiesta.id, "accetta")}
-                              className="inline-flex h-10 items-center gap-2 rounded-full grad-magia px-4 text-[14px] font-medium text-white transition hover:brightness-105 disabled:opacity-50"
+                              className="inline-flex h-10 items-center gap-2 rounded-full grad-magia px-4 text-[14px] font-medium text-primary-foreground transition hover:brightness-105 disabled:opacity-50"
                             >
                               <Check className="size-4" /> {t("contatti.accetta")}
                             </button>

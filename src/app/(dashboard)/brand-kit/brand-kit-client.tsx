@@ -415,13 +415,13 @@ export const BrandKitClient = () => {
 
       {/* Sticky: con cinque riquadri, il pulsante in fondo alla pagina si perde
           — e un salvataggio che non si vede è un salvataggio che non si fa. */}
-      <div className="sticky bottom-0 flex justify-end border-t border-slate-200 bg-card/95 py-3 backdrop-blur">
+      <div className="sticky bottom-0 flex justify-end border-t border-border bg-card/95 py-3 backdrop-blur">
         <button
           type="button"
           data-testid="brand-save"
           onClick={salvaKit}
           disabled={salva.isPending || !modificato}
-          className="flex h-11 items-center gap-2 rounded-xl bg-violet-600 px-5 text-[15px] font-semibold text-primary-foreground transition hover:bg-violet-700 disabled:opacity-50"
+          className="flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-50"
         >
           {salva.isPending && <Loader2 className="size-4 animate-spin" />}
           {t("brand.save")}

@@ -58,7 +58,7 @@ export default async function InvitoPage({
       className="grid min-h-screen place-items-center bg-[#0f1115] px-5 py-12 text-[#f3f5f9]"
     >
       <div className="w-full max-w-xl">
-        <Wordmark href="/" className="text-3xl text-white" />
+        <Wordmark href="/" className="text-3xl text-primary-foreground" />
 
         {!read.ok ? (
           <section
@@ -78,7 +78,7 @@ export default async function InvitoPage({
             </p>
             <Link
               href="/"
-              className="mt-6 inline-flex rounded-xl border border-white/20 px-5 py-3 text-[15px] font-semibold transition hover:bg-white/10"
+              className="mt-6 inline-flex rounded-xl border border-white/20 px-5 py-3 text-[15px] font-semibold transition hover:bg-primary-foreground/10"
             >
               Torna alla home
             </Link>

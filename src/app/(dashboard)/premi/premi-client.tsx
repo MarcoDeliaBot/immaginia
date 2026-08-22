@@ -144,7 +144,7 @@ export const PremiClient = () => {
       </div>
 
       {/* ── IL SALDO, PRIMA DELLA PROMESSA ── */}
-      <div className="rounded-2xl border bg-gradient-to-br from-violet-600 to-violet-800 p-6 text-white">
+      <div className="rounded-2xl border bg-gradient-to-br from-violet-600 to-violet-800 p-6 text-primary-foreground">
         <p className="text-[15px] opacity-90">Mesi di Pro da usare</p>
         <p data-testid="premi-totale" className="text-[44px] font-bold leading-none">
           {dati?.mesiDisponibili ?? 0}

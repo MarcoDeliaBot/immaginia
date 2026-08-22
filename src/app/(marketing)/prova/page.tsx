@@ -81,7 +81,7 @@ export default async function ProvaPage() {
         <Link
           href="/sign-up"
           data-testid="prova-cta"
-          className="inline-block rounded-2xl bg-violet-600 px-8 py-4 text-[18px] font-bold text-primary-foreground shadow-lg transition hover:brightness-110"
+          className="inline-block rounded-2xl bg-primary px-8 py-4 text-[18px] font-bold text-primary-foreground shadow-lg transition hover:brightness-110"
         >
           Comincia gratis
         </Link>

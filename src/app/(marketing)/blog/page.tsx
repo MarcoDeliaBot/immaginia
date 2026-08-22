@@ -99,7 +99,7 @@ export default async function BlogIndexPage() {
                   href={`/blog/${a.slug}`}
                   lang={a.lang}
                   data-testid="blog-card"
-                  className="block rounded-2xl border border-border p-6 transition hover:border-violet-300 hover:shadow-[0_8px_24px_rgba(33,37,52,0.06)]"
+                  className="block rounded-2xl border border-border p-6 transition hover:border-primary/50 hover:shadow-[0_8px_24px_rgba(33,37,52,0.06)]"
                 >
                   <BlogCopertina copertina={a.copertina} variante="indice" />
                   <p className="text-min font-semibold uppercase tracking-wide text-muted-foreground">

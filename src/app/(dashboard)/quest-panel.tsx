@@ -126,7 +126,7 @@ export const QuestPanel = () => {
     return (
       <section
         aria-label={t("quest.title")}
-        className="flex min-h-20 items-center justify-center rounded-2xl border bg-white"
+        className="flex min-h-20 items-center justify-center rounded-2xl border bg-primary-foreground"
       >
         <LoaderCircle className="size-6 animate-spin text-violet-500" />
       </section>
@@ -154,7 +154,7 @@ export const QuestPanel = () => {
       // al Controllo qualita', che e' bianco. Due schede bianche affiancate si
       // leggono come una sola cosa divisa in due; il colore le separa e da' a
       // Quest il peso che il riferimento le assegna — compatta, ma non spenta.
-      className="overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] text-white shadow-sm"
+      className="overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] text-primary-foreground shadow-sm"
     >
       {/* CARD VERA, non una barra (27/7, correttivo di Marco).
           Era una striscia alta un centinaio di pixel con «291 XP · 1 traguardi
@@ -169,10 +169,10 @@ export const QuestPanel = () => {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-white/15 text-white">
+            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-primary-foreground/15 text-primary-foreground">
               <Sparkles className="size-5" />
             </span>
-            <p className="text-[17px] font-bold text-white">{t("quest.title")}</p>
+            <p className="text-[17px] font-bold text-primary-foreground">{t("quest.title")}</p>
           </div>
           <p className="shrink-0 text-[20px] font-extrabold tabular-nums text-amber-200">
             {quest.xp} XP
@@ -183,10 +183,10 @@ export const QuestPanel = () => {
           <p className="text-[13px] font-medium uppercase tracking-wide text-violet-200">
             {t("quest.level")}
           </p>
-          <p className="text-[19px] font-bold text-white">
+          <p className="text-[19px] font-bold text-primary-foreground">
             {t(quest.level.name as TranslationKey)}
           </p>
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-black/25">
+          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-palcoscenico/25">
             <div
               className="h-full rounded-full bg-amber-300 transition-all"
               style={{ width: `${nextLevelProgress}%` }}
@@ -215,12 +215,12 @@ export const QuestPanel = () => {
           ].map((stat) => (
             <div
               key={stat.k}
-              className="rounded-[11px] border border-white/15 bg-black/15 px-3 py-2"
+              className="rounded-[11px] border border-white/15 bg-palcoscenico/15 px-3 py-2"
             >
               <p className="truncate text-min font-medium text-violet-200">
                 {t(stat.k as TranslationKey)}
               </p>
-              <p className="text-[16px] font-bold tabular-nums text-white">{stat.v}</p>
+              <p className="text-[16px] font-bold tabular-nums text-primary-foreground">{stat.v}</p>
             </div>
           ))}
         </div>
@@ -230,7 +230,7 @@ export const QuestPanel = () => {
           data-testid="quest-toggle"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="mt-auto h-[38px] self-start rounded-[10px] bg-white px-5 text-min font-semibold text-marchio-testo transition hover:bg-primary/10"
+          className="mt-auto h-[38px] self-start rounded-[10px] bg-primary-foreground px-5 text-min font-semibold text-marchio-testo transition hover:bg-primary/10"
         >
           {open ? t("quest.compact.close") : t("quest.compact.open")}
         </button>
@@ -238,11 +238,11 @@ export const QuestPanel = () => {
 
       {/* ── Tutto il resto, invariato, dietro un clic ──────────────────────── */}
       {!open ? null : (
-      <div data-testid="quest-details" className="border-t border-white/20 bg-black/15 text-white">
+      <div data-testid="quest-details" className="border-t border-white/20 bg-palcoscenico/15 text-primary-foreground">
       <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid size-12 place-items-center rounded-2xl bg-white/15">
+            <span className="grid size-12 place-items-center rounded-2xl bg-primary-foreground/15">
               <Sparkles className="size-6" />
             </span>
             <div>
@@ -261,14 +261,14 @@ export const QuestPanel = () => {
             </div>
             <p className="text-[18px] font-bold tabular-nums">{quest.xp} XP</p>
           </div>
-          <div className="mt-3 h-3 overflow-hidden rounded-full bg-black/25">
+          <div className="mt-3 h-3 overflow-hidden rounded-full bg-palcoscenico/25">
             <div
               className="h-full rounded-full bg-amber-300 transition-all"
               style={{ width: `${nextLevelProgress}%` }}
             />
           </div>
           {quest.next && (
-            <div className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-4">
+            <div className="mt-5 rounded-2xl border border-white/15 bg-primary-foreground/10 p-4">
               <p className="text-[13px] font-semibold uppercase tracking-wide text-violet-200">
                 {t("quest.next")}
               </p>
@@ -291,7 +291,7 @@ export const QuestPanel = () => {
             return (
               <div
                 key={path.path}
-                className="rounded-2xl border border-white/15 bg-black/15 p-4"
+                className="rounded-2xl border border-white/15 bg-palcoscenico/15 p-4"
               >
                 <Icon className="size-5 text-amber-300" />
                 <p className="mt-3 text-[15px] font-semibold">
@@ -314,7 +314,7 @@ export const QuestPanel = () => {
           successo e quando. Senza un collegamento sarebbe una pagina che
           nessuno trova, cioe' il difetto della «funzione senza porta» che in
           questo progetto e' gia' costato tre volte. */}
-      <div className="border-t border-white/15 bg-black/20 px-5 py-3 sm:px-7">
+      <div className="border-t border-white/15 bg-palcoscenico/20 px-5 py-3 sm:px-7">
         <Link
           href="/traguardi"
           data-testid="quest-vai-traguardi"
@@ -328,7 +328,7 @@ export const QuestPanel = () => {
       {weekly && weekly.challenges.length > 0 && (
         <div
           data-testid="quest-challenges"
-          className="border-t border-white/15 bg-black/20 px-5 py-5 sm:px-7"
+          className="border-t border-white/15 bg-palcoscenico/20 px-5 py-5 sm:px-7"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="flex items-center gap-2 text-[17px] font-semibold">
@@ -355,14 +355,14 @@ export const QuestPanel = () => {
                 className={`rounded-2xl border p-4 ${
                   challenge.achieved
                     ? "border-amber-300/50 bg-amber-300/10"
-                    : "border-white/15 bg-black/15"
+                    : "border-white/15 bg-palcoscenico/15"
                 }`}
               >
                 <p className="text-[15px] font-semibold">
                   {challenge.achieved ? "✓ " : ""}
                   {t(challenge.titleKey as TranslationKey)}
                 </p>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/30">
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-palcoscenico/30">
                   <div
                     className="h-full rounded-full bg-amber-300 transition-all"
                     style={{ width: `${Math.round(challenge.ratio * 100)}%` }}
@@ -384,7 +384,7 @@ export const QuestPanel = () => {
       {certificates && certificates.length > 0 && (
         <div
           data-testid="quest-certificates"
-          className="border-t border-white/15 bg-black/25 px-5 py-5 sm:px-7"
+          className="border-t border-white/15 bg-palcoscenico/25 px-5 py-5 sm:px-7"
         >
           <h3 className="flex items-center gap-2 text-[17px] font-semibold">
             <BadgeCheck className="size-5 text-emerald-300" aria-hidden="true" />
@@ -414,7 +414,7 @@ export const QuestPanel = () => {
         </div>
       )}
 
-      <details className="border-t border-white/15 bg-black/15 px-5 py-4 sm:px-7">
+      <details className="border-t border-white/15 bg-palcoscenico/15 px-5 py-4 sm:px-7">
         <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] font-semibold">
           <Award className="size-5 text-amber-300" />
           {t("quest.trophyRoom")} ({trophies.length}/{quest.achievements.length})
@@ -425,8 +425,8 @@ export const QuestPanel = () => {
               key={achievement.id}
               className={`rounded-xl border px-3 py-2 text-[13px] ${
                 achievement.achieved
-                  ? "border-amber-300/40 bg-amber-300/10 text-white"
-                  : "border-white/10 bg-black/10 text-violet-200"
+                  ? "border-amber-300/40 bg-amber-300/10 text-primary-foreground"
+                  : "border-white/10 bg-palcoscenico/10 text-violet-200"
               }`}
             >
               {achievement.achieved ? "✓ " : ""}

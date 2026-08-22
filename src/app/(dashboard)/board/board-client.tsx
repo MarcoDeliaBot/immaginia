@@ -196,7 +196,7 @@ export const BoardClient = () => {
                 {stageLabel(column.stage)}
                 <span
                   data-testid={`board-count-${column.stage}`}
-                  className="rounded-full bg-card px-2.5 py-0.5 text-[13px] font-medium text-muted-foreground ring-1 ring-slate-200"
+                  className="rounded-full bg-card px-2.5 py-0.5 text-[13px] font-medium text-muted-foreground ring-1 ring-border"
                 >
                   {column.projects.length}
                 </span>

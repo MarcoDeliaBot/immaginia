@@ -70,7 +70,7 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
       // famiglia del difetto di «Specchia» (rel. 47), dove Playwright passava
       // sopra un menu che un dito non poteva raggiungere.
       // 80 sta sotto il selettore completo (`z-[90]`), che resta il piu' alto.
-      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6"
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-[var(--sovrapposizione)] p-0 sm:items-center sm:p-6"
       onClick={onClose}
       role="presentation"
     >

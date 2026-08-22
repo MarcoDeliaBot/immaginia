@@ -223,7 +223,7 @@ export default function GalleryPage() {
           <Link
             href="/dashboard"
             data-testid="open-app"
-            className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
+            className="h-10 px-3 sm:px-4 rounded-full grad-magia text-primary-foreground text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
           >
             {t("social.openApp")}
           </Link>
@@ -257,7 +257,7 @@ export default function GalleryPage() {
               className={cn(
                 "h-11 shrink-0 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
                 tab === x.id
-                  ? "grad-magia text-white shadow-sm"
+                  ? "grad-magia text-primary-foreground shadow-sm"
                   : "bg-card border text-muted-foreground hover:text-foreground hover:border-primary/40",
               )}
             >
@@ -295,14 +295,14 @@ export default function GalleryPage() {
             </div>
             {tag && (
               <div className="flex items-center gap-2">
-                <span data-testid="tag-filter" className="inline-flex items-center gap-1 h-9 pl-3 pr-1.5 rounded-full grad-magia text-white text-min font-medium">
+                <span data-testid="tag-filter" className="inline-flex items-center gap-1 h-9 pl-3 pr-1.5 rounded-full grad-magia text-primary-foreground text-min font-medium">
                   #{tag}
                   <button
                     type="button"
                     data-testid="tag-filter-clear"
                     onClick={() => setTag(null)}
                     aria-label="x"
-                    className="size-6 rounded-full grid place-items-center hover:bg-white/20 transition"
+                    className="size-6 rounded-full grid place-items-center hover:bg-card/20 transition"
                   >
                     <X className="size-3.5" />
                   </button>
@@ -319,7 +319,7 @@ export default function GalleryPage() {
                   className={cn(
                     "h-9 px-3.5 rounded-full text-min font-medium border transition",
                     kind === cat.id
-                      ? "grad-magia text-white border-transparent shadow-sm"
+                      ? "grad-magia text-primary-foreground border-transparent shadow-sm"
                       : "bg-card text-muted-foreground hover:border-primary/40",
                   )}
                 >
@@ -349,7 +349,7 @@ export default function GalleryPage() {
             </p>
             <Link
               href="/sign-in"
-              className="mt-2 h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
+              className="mt-2 h-11 px-6 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
             >
               {t("gallery.signin")}
             </Link>
@@ -372,14 +372,14 @@ export default function GalleryPage() {
               <button
                 type="button"
                 onClick={() => setTab("esplora")}
-                className="mt-2 h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center gap-2 hover:brightness-105 transition"
+                className="mt-2 h-11 px-6 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium inline-flex items-center gap-2 hover:brightness-105 transition"
               >
                 <Compass className="size-4" /> {t("social.explore.title")}
               </button>
             ) : (
               <Link
                 href="/dashboard"
-                className="mt-2 h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
+                className="mt-2 h-11 px-6 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
               >
                 {t("social.openApp")}
               </Link>

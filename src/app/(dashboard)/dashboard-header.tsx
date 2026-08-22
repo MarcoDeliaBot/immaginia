@@ -219,7 +219,7 @@ export const DashboardHeader = () => {
               creando.current = false;
             }
           }}
-          className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-violet-600 px-3.5 text-nota font-semibold text-primary-foreground transition hover:bg-violet-500 lg:h-[42px] lg:px-5"
+          className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-nota font-semibold text-primary-foreground transition hover:bg-violet-500 lg:h-[42px] lg:px-5"
         >
           <Plus className="size-[18px]" />
           <span className="hidden sm:inline">{t("dash.header.create")}</span>

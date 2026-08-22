@@ -82,12 +82,12 @@ export default function AppError({
       className="grid min-h-screen place-items-center bg-gradient-to-br from-violet-50 via-white to-orange-50 p-5"
     >
       <section className="w-full max-w-xl overflow-hidden rounded-3xl border bg-card shadow-2xl">
-        <div className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-400 px-7 py-8 text-white">
-          <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-white/20">
+        <div className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-400 px-7 py-8 text-primary-foreground">
+          <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-card/20">
             <AlertTriangle className="size-6" />
           </span>
           <h1 className="text-2xl font-bold">{t("toast.genericError")}</h1>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-primary-foreground/85">
             {/* ⚠️ Fino al 7/8 qui c'era `auth.error.generic`, la stringa della
                 schermata di accesso, presa in prestito da una pagina d'errore
                 che con l'accesso non c'entra. Oltre a essere sbagliato di suo,

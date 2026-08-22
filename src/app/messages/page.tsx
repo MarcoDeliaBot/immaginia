@@ -157,7 +157,7 @@ function MessagesInner() {
             <Link href="/gallery" className="hidden text-[14px] text-muted-foreground hover:text-foreground transition sm:inline">
               {t("social.explore.title")}
             </Link>
-            <Link href="/dashboard" className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+            <Link href="/dashboard" className="h-10 px-3 sm:px-4 rounded-full grad-magia text-primary-foreground text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
               {t("social.openApp")}
             </Link>
           </div>
@@ -174,7 +174,7 @@ function MessagesInner() {
           <div data-testid="msg-needlogin" className="flex flex-col items-center justify-center py-20 text-center gap-3">
             <div className="size-20 rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 grid place-items-center text-4xl">🔒</div>
             <p className="text-[17px] font-semibold text-foreground">{t("messages.login")}</p>
-            <Link href="/sign-in" className="mt-2 h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+            <Link href="/sign-in" className="mt-2 h-11 px-6 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
               {t("gallery.signin")}
             </Link>
           </div>
@@ -282,7 +282,7 @@ function MessagesInner() {
                           className={cn(
                             "max-w-[75%] rounded-2xl px-3.5 py-2 text-nota leading-snug whitespace-pre-wrap break-words",
                             m.mine
-                              ? "ml-auto grad-magia text-white rounded-br-md"
+                              ? "ml-auto grad-magia text-primary-foreground rounded-br-md"
                               : "bg-muted text-foreground rounded-bl-md",
                           )}
                         >
@@ -315,7 +315,7 @@ function MessagesInner() {
                       data-testid="msg-send"
                       disabled={sending || !text.trim() || view?.friend === false}
                       onClick={onSend}
-                      className="h-11 px-3 sm:px-4 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center gap-1.5 hover:brightness-105 shadow-sm transition disabled:opacity-50 shrink-0"
+                      className="h-11 px-3 sm:px-4 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium inline-flex items-center gap-1.5 hover:brightness-105 shadow-sm transition disabled:opacity-50 shrink-0"
                     >
                       {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
                       <span className="hidden min-[380px]:inline">{t("messages.send")}</span>

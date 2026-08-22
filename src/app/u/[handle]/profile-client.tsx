@@ -100,7 +100,7 @@ const FriendButton = ({
       : status === "pending_out"
       ? { Icon: Clock, label: t("social.friend.pending"), cls: "border bg-muted text-muted-foreground hover:text-red-600 hover:border-red-300" }
       : status === "pending_in"
-      ? { Icon: Check, label: t("social.friend.accept"), cls: "grad-magia text-white hover:brightness-105 shadow-sm" }
+      ? { Icon: Check, label: t("social.friend.accept"), cls: "grad-magia text-primary-foreground hover:brightness-105 shadow-sm" }
       : { Icon: Users, label: t("social.friend.add"), cls: "border bg-card text-foreground hover:border-primary/40 hover:text-marchio-testo" };
   const { Icon } = conf;
   return (
@@ -303,7 +303,7 @@ export function ProfileClient({
             </Link>
             <Link
               href="/dashboard"
-              className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
+              className="h-10 px-3 sm:px-4 rounded-full grad-magia text-primary-foreground text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
             >
               {t("social.openApp")}
             </Link>
@@ -437,7 +437,7 @@ export function ProfileClient({
                       "h-10 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
                       profile.isFollowing
                         ? "border bg-card text-foreground hover:border-red-300 hover:text-red-600"
-                        : "grad-magia text-white hover:brightness-105 shadow-sm",
+                        : "grad-magia text-primary-foreground hover:brightness-105 shadow-sm",
                     )}
                   >
                     {profile.isFollowing ? (
@@ -539,7 +539,7 @@ export function ProfileClient({
                         type="button"
                         data-testid={`req-accept-${r.handle}`}
                         onClick={() => r.handle && respondRequest(r.handle, true)}
-                        className="h-9 px-3.5 rounded-full grad-magia text-white text-min font-medium inline-flex items-center gap-1.5 hover:brightness-105"
+                        className="h-9 px-3.5 rounded-full grad-magia text-primary-foreground text-min font-medium inline-flex items-center gap-1.5 hover:brightness-105"
                       >
                         <Check className="size-4" /> {t("social.friend.accept")}
                       </button>

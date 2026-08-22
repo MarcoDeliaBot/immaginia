@@ -165,7 +165,7 @@ export const CreateCard = ({
             type="button"
             data-testid={`cockpit-path-${path.id}`}
             onClick={() => router.push(path.href)}
-            className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-primary/5 hover:shadow-sm"
+            className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-primary/50 hover:bg-primary/5 hover:shadow-sm"
           >
             <span
               className={`flex size-10 shrink-0 items-center justify-center rounded-[11px] ${path.tone}`}
@@ -187,7 +187,7 @@ export const CreateCard = ({
           type="button"
           data-testid="cockpit-path-blank"
           onClick={onCreateBlank}
-          className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-violet-300 hover:bg-primary/5 hover:shadow-sm"
+          className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-border p-4 text-left transition hover:border-primary/50 hover:bg-primary/5 hover:shadow-sm"
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-[#f0edff] text-[#6d4cf5]">
             {creating === "blank" ? (

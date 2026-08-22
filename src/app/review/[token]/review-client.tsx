@@ -191,7 +191,7 @@ export const ReviewClient = () => {
               <div className="grid h-full place-items-center p-8 text-center text-muted-foreground">{t("review.noPreview")}</div>
             )}
             {openComments.filter((comment) => comment.x !== null && comment.y !== null).map((comment, index) => (
-              <span key={comment.id} title={`${comment.guestName}: ${comment.text}`} className="absolute z-10 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-violet-600 text-xs font-bold text-primary-foreground shadow ring-2 ring-white" style={{ left: `${comment.x! / 100}%`, top: `${comment.y! / 100}%` }}>{index + 1}</span>
+              <span key={comment.id} title={`${comment.guestName}: ${comment.text}`} className="absolute z-10 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground shadow ring-2 ring-white" style={{ left: `${comment.x! / 100}%`, top: `${comment.y! / 100}%` }}>{index + 1}</span>
             ))}
             {pin && <span className="absolute z-20 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-lg ring-2 ring-white" style={{ left: `${pin.x / 100}%`, top: `${pin.y / 100}%` }}>+</span>}
           </div>

@@ -200,7 +200,7 @@ export const BoardsList = () => {
         data-testid="board-revisione"
         className="flex items-center gap-4 rounded-2xl border border-violet-200 bg-primary/10 p-5 transition hover:bg-primary/15"
       >
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-primary-foreground">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
           <Workflow className="size-5" />
         </span>
         <span className="min-w-0">

@@ -315,7 +315,7 @@ export const SupportClient = () => {
                     <div key={item.id} className={cn("flex", item.fromAdmin ? "justify-start" : "justify-end")}>
                       <div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm", item.fromAdmin ? "bg-card" : "bg-primary text-primary-foreground")}>
                         <p className="whitespace-pre-wrap">{item.text}</p>
-                        <p className={cn("mt-2 text-[11px]", item.fromAdmin ? "text-muted-foreground" : "text-white/70")}>{item.fromAdmin ? t("support.team") : t("support.you")} · {date(item.createdAt)}</p>
+                        <p className={cn("mt-2 text-[11px]", item.fromAdmin ? "text-muted-foreground" : "text-primary-foreground/70")}>{item.fromAdmin ? t("support.team") : t("support.you")} · {date(item.createdAt)}</p>
                       </div>
                     </div>
                   ))}

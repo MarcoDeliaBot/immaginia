@@ -171,7 +171,7 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
         data-testid="page-preview-toggle"
         aria-label={t("dash.card.pages", { n: count })}
         title={t("dash.card.pages", { n: count })}
-        className="absolute right-2 top-2 z-30 inline-flex h-7 items-center gap-1 rounded-full border border-white/40 bg-slate-950/75 px-2 text-[11px] font-semibold text-white shadow-sm backdrop-blur transition hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute right-2 top-2 z-30 inline-flex h-7 items-center gap-1 rounded-full border border-white/40 bg-palcoscenico/75 px-2 text-[11px] font-semibold text-background shadow-sm backdrop-blur transition hover:bg-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         onPointerEnter={start}
         onFocus={start}
         onClick={(event) => {
@@ -229,9 +229,9 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
                       className="max-h-full max-w-full object-contain rounded-sm shadow-lg"
                     />
                   ) : (
-                    <span className="size-6 animate-pulse rounded bg-white/15" />
+                    <span className="size-6 animate-pulse rounded bg-card/15" />
                   )}
-                  <figcaption className="absolute bottom-2 left-2 rounded bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white shadow">
+                  <figcaption className="absolute bottom-2 left-2 rounded bg-palcoscenico/80 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-primary-foreground shadow">
                     {index + 1}
                   </figcaption>
                 </figure>
@@ -245,8 +245,8 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
                   <span
                     key={i}
                     className={cn(
-                      "h-1.5 rounded-full bg-slate-400/60 transition-all duration-300",
-                      i === idx ? "w-3.5 bg-slate-600" : "w-1.5",
+                      "h-1.5 rounded-full bg-muted-foreground/60 transition-all duration-300",
+                      i === idx ? "w-3.5 bg-muted-foreground" : "w-1.5",
                     )}
                   />
                 ))}

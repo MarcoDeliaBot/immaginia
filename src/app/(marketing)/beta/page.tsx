@@ -180,7 +180,7 @@ export default async function BetaPage() {
         <Link
           href="/sign-up"
           data-testid="beta-cta"
-          className="rounded-xl bg-violet-600 px-5 py-3 text-base font-semibold text-primary-foreground transition hover:brightness-110"
+          className="rounded-xl bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition hover:brightness-110"
         >
           Crea un account gratis
         </Link>

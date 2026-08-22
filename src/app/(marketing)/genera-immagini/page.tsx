@@ -54,29 +54,29 @@ export default async function GeneraImmaginiPage() {
     >
       <div className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
-          <Wordmark href="/" className="text-3xl text-white" />
+          <Wordmark href="/" className="text-3xl text-primary-foreground" />
           <nav className="flex flex-wrap items-center gap-3 text-[15px] font-semibold">
             <Link
               href="/rimuovi-sfondo"
-              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
             >
               Rimuovi sfondo
             </Link>
             <Link
               href="/editor"
-              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
             >
               Editor
             </Link>
           </nav>
         </header>
-        <Briciole percorso="/genera-immagini" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
+        <Briciole percorso="/genera-immagini" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-palcoscenico" />
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
             Generatore di immagini
           </h1>
-          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate-300">
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-palcoscenico">
             Descrivi quello che hai in mente e ottieni un&apos;immagine. Gratis,
             senza filigrana, e con i limiti scritti in chiaro qui sotto invece
             che scoperti al terzo tentativo.

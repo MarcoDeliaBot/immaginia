@@ -424,7 +424,7 @@ const AccountPage = () => {
             <span
               data-testid="avatar-busy"
               className={cn(
-                "absolute inset-0 flex items-center justify-center rounded-full bg-black/45 transition",
+                "absolute inset-0 flex items-center justify-center rounded-full bg-palcoscenico/45 transition",
                 caricandoAvatar ? "opacity-100" : "opacity-0 group-hover:opacity-100",
               )}
             >

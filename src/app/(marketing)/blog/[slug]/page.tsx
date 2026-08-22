@@ -129,7 +129,7 @@ export default async function ArticoloPage({
           <p className="text-[21px] font-bold leading-tight">
             Tutto questo si fa dentro Immaginia
           </p>
-          <p className="mt-2 text-[16px] leading-7 text-white/90">
+          <p className="mt-2 text-[16px] leading-7 text-primary-foreground/90">
             Editor grafico completo, nel browser. Gratis, senza installare
             niente.
           </p>
@@ -137,7 +137,7 @@ export default async function ArticoloPage({
               di giorno e di notte, percio' qui il colore fisso e' quello giusto. */}
           <Link
             href="/demo"
-            className="mt-5 inline-block rounded-xl bg-white px-6 py-3 text-[16px] font-bold text-marchio-testo transition hover:bg-card/90"
+            className="mt-5 inline-block rounded-xl bg-card px-6 py-3 text-[16px] font-bold text-marchio-testo transition hover:bg-card/90"
           >
             Provalo adesso
           </Link>

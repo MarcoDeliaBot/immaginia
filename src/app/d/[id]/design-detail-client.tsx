@@ -224,7 +224,7 @@ export function DesignDetailClient({
             <Link href="/gallery" className="hidden text-[14px] text-muted-foreground hover:text-foreground transition sm:inline">
               {t("social.explore.title")}
             </Link>
-            <Link href="/dashboard" className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+            <Link href="/dashboard" className="h-10 px-3 sm:px-4 rounded-full grad-magia text-primary-foreground text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
               {t("social.openApp")}
             </Link>
           </div>
@@ -353,7 +353,7 @@ export function DesignDetailClient({
                 data-testid="use-template"
                 disabled={using}
                 onClick={onUse}
-                className="w-full h-12 rounded-xl grad-magia text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 hover:brightness-105 shadow-sm transition disabled:opacity-70"
+                className="w-full h-12 rounded-xl grad-magia text-primary-foreground text-[15px] font-semibold inline-flex items-center justify-center gap-2 hover:brightness-105 shadow-sm transition disabled:opacity-70"
               >
                 {using ? <Loader2 className="size-5 animate-spin" /> : <Wand2 className="size-5" />}
                 {t("social.use")}
@@ -419,7 +419,7 @@ export function DesignDetailClient({
                       data-testid="save-create"
                       disabled={savingNew || !newName.trim()}
                       onClick={onCreateAndSave}
-                      className="h-10 px-3.5 rounded-lg grad-magia text-white text-min font-medium inline-flex items-center gap-1 hover:brightness-105 transition disabled:opacity-50"
+                      className="h-10 px-3.5 rounded-lg grad-magia text-primary-foreground text-min font-medium inline-flex items-center gap-1 hover:brightness-105 transition disabled:opacity-50"
                     >
                       {savingNew ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
                       {t("social.save.create")}

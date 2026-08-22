@@ -705,7 +705,7 @@ export const CardPanel = ({
               <ul className="mt-3 space-y-3" data-testid="scheda-commenti">
                 {commenti.map((m) => (
                   <li key={m.id} className="flex gap-2.5" data-testid={`scheda-commento-${m.id}`}>
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-violet-600 text-[13px] font-bold text-primary-foreground">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-[13px] font-bold text-primary-foreground">
                       {(m.autore || "?").slice(0, 1).toUpperCase()}
                     </span>
                     <span className="min-w-0">
@@ -836,7 +836,7 @@ export const CardPanel = ({
                         }}
                         className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[14px] hover:bg-muted"
                       >
-                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-violet-600 text-[11px] font-bold text-primary-foreground">
+                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
                           {iniziali(m.nome ?? "", m.email ?? "")}
                         </span>
                         <span className="min-w-0 flex-1 truncate font-medium text-foreground">
@@ -859,7 +859,7 @@ export const CardPanel = ({
                           key={idp}
                           data-testid={`scheda-assegnato-${idp}`}
                           title={m.nome || m.email || "Senza nome"}
-                          className="grid size-7 place-items-center rounded-full bg-violet-600 text-[11.5px] font-bold text-primary-foreground"
+                          className="grid size-7 place-items-center rounded-full bg-primary text-[11.5px] font-bold text-primary-foreground"
                         >
                           {iniziali(m.nome ?? "", m.email ?? "")}
                         </span>

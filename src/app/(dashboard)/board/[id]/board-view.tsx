@@ -239,7 +239,7 @@ const Scheda = ({
                 <span
                   key={idp}
                   title={m.nome || m.email || "Senza nome"}
-                  className="grid size-6 place-items-center rounded-full bg-violet-600 text-[10.5px] font-bold text-primary-foreground"
+                  className="grid size-6 place-items-center rounded-full bg-primary text-[10.5px] font-bold text-primary-foreground"
                 >
                   {iniziali(m.nome ?? "", m.email ?? "")}
                 </span>
@@ -628,7 +628,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 setRinominando(false);
               }
             }}
-            className="min-w-0 flex-1 rounded-lg border-2 border-white/60 bg-card/95 px-3 py-1 text-[26px] font-bold tracking-tight text-slate-900 outline-none"
+            className="min-w-0 flex-1 rounded-lg border-2 border-white/60 bg-card/95 px-3 py-1 text-[26px] font-bold tracking-tight text-foreground outline-none"
           />
         ) : (
           <button
@@ -645,8 +645,8 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             } ${
               dati.ruolo === "proprietario"
                 ? sfondo.scuro
-                  ? "hover:bg-white/15"
-                  : "hover:bg-black/5"
+                  ? "hover:bg-card/15"
+                  : "hover:bg-foreground/5"
                 : "cursor-default"
             }`}
           >
@@ -742,7 +742,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                     setFiltro((f) => ({ ...f, persone: commutaVoce(f.persone, m.userId) }))
                   }
                   className={`grid size-7 place-items-center rounded-full text-[10.5px] font-bold text-primary-foreground transition ${
-                    attivo ? "bg-violet-600 ring-2 ring-slate-900" : "bg-violet-400 hover:bg-violet-600"
+                    attivo ? "bg-primary ring-2 ring-slate-900" : "bg-violet-400 hover:bg-primary"
                   }`}
                 >
                   {iniziali(m.nome ?? "", m.email ?? "")}
@@ -828,7 +828,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           />
         ))}
 
-        <div className="w-[272px] shrink-0 rounded-2xl border border-dashed bg-white/60 p-3">
+        <div className="w-[272px] shrink-0 rounded-2xl border border-dashed bg-card/60 p-3">
           <input
             data-testid="colonna-nuova-nome"
             value={nuovaColonna}
@@ -1056,7 +1056,7 @@ const ColonnaVista = ({
         type="button"
         data-testid={`carta-da-progetto-${colonna.id}`}
         onClick={() => setPicker((v) => !v)}
-        className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-white/70 text-min font-semibold text-slate-600 transition hover:bg-white"
+        className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-card/70 text-min font-semibold text-muted-foreground transition hover:bg-card"
       >
         <Layers className="size-3.5" /> Aggiungi un progetto
       </button>
@@ -1081,7 +1081,7 @@ const ColonnaVista = ({
         }}
         placeholder="+ Aggiungi una scheda"
         maxLength={140}
-        className="mt-2 h-9 w-full rounded-lg border border-transparent bg-white/70 px-2.5 text-[14px] outline-none transition focus:border-primary focus:bg-white"
+        className="mt-2 h-9 w-full rounded-lg border border-transparent bg-card/70 px-2.5 text-[14px] outline-none transition focus:border-primary focus:bg-card"
       />
     </div>
   );

@@ -2388,7 +2388,7 @@ export default function VideoStudioPage() {
       className="min-h-[100dvh] overflow-x-clip bg-[#F6F4FF]"
     >
       {/* header */}
-      <div className="bg-white border-b">
+      <div className="bg-card border-b">
         <div className="mx-auto flex h-16 max-w-6xl min-w-0 items-center justify-between gap-2 px-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <span className="hidden sm:inline-flex"><Wordmark beta /></span>
@@ -2398,7 +2398,7 @@ export default function VideoStudioPage() {
           </div>
           <Link
             href="/dashboard"
-            className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-2 text-[13px] text-slate-600 hover:bg-white hover:text-marchio-testo sm:px-0 sm:text-[14px]"
+            className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-2 text-[13px] text-muted-foreground hover:bg-card hover:text-marchio-testo sm:px-0 sm:text-[14px]"
           >
             <ArrowLeft className="size-4" />
             <span className="hidden min-[380px]:inline">{t("video.backToDashboard")}</span>
@@ -2407,9 +2407,9 @@ export default function VideoStudioPage() {
       </div>
 
       <main className="mx-auto max-w-6xl min-w-0 px-3 py-5 sm:px-4 sm:py-8">
-        <Briciole percorso="/video" className="mb-3 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
-        <h1 className="text-2xl font-semibold text-slate-800 sm:text-3xl">{t("video.h1")}</h1>
-        <p className="mt-2 text-[15px] text-slate-500">{t("video.sub2")}</p>
+        <Briciole percorso="/video" className="mb-3 flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground" />
+        <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">{t("video.h1")}</h1>
+        <p className="mt-2 text-[15px] text-muted-foreground">{t("video.sub2")}</p>
 
         {/* ── ANTEPRIMA ── */}
         <div className="mt-5 grid min-w-0 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -2609,7 +2609,7 @@ export default function VideoStudioPage() {
                 onChange={(e) => seek(parseFloat(e.target.value))}
                 className="order-last h-11 w-full flex-none accent-[#7C3AED] sm:order-none sm:w-auto sm:min-w-0 sm:flex-1"
               />
-              <span className="ml-auto shrink-0 text-right text-min tabular-nums text-slate-600 sm:ml-0 sm:w-28 sm:text-min">
+              <span className="ml-auto shrink-0 text-right text-min tabular-nums text-muted-foreground sm:ml-0 sm:w-28 sm:text-min">
                 {fmtT(curTime)} / {fmtT(timelineEnd)}
               </span>
               <Button
@@ -2709,22 +2709,22 @@ export default function VideoStudioPage() {
             {sel?.keyframes?.length ? (
               <div
                 data-testid="keyframe-traccia"
-                className="mt-2 rounded-xl border bg-white p-2"
+                className="mt-2 rounded-xl border bg-card p-2"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-medium text-slate-600">
+                  <span className="text-[13px] font-medium text-muted-foreground">
                     {t("video.keyframe")}
                   </span>
                   <button
                     type="button"
                     data-testid="keyframe-aggiungi"
                     onClick={aggiungiKeyframe}
-                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
+                    className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-muted-foreground transition hover:border-primary/50"
                   >
                     <Plus className="size-4" />
                     {t("video.keyframeAggiungi")}
                   </button>
-                  <label className="ml-auto flex items-center gap-1 text-[13px] text-slate-500">
+                  <label className="ml-auto flex items-center gap-1 text-[13px] text-muted-foreground">
                     {t("video.keyframeCurva")}
                     <select
                       data-testid="keyframe-curva"
@@ -2751,7 +2751,7 @@ export default function VideoStudioPage() {
                     </select>
                   </label>
                 </div>
-                <div className="relative mt-1.5 h-11 rounded-lg bg-slate-100">
+                <div className="relative mt-1.5 h-11 rounded-lg bg-muted">
                   {sel.keyframes.map((k) => (
                     <button
                       key={k.t}
@@ -2783,8 +2783,8 @@ export default function VideoStudioPage() {
 
           {/* ── pannello clip selezionata + export ── */}
           <div className="min-w-0 space-y-4">
-            <div className="rounded-2xl border bg-white p-4">
-              <p className="text-[14px] font-semibold text-slate-700">
+            <div className="rounded-2xl border bg-card p-4">
+              <p className="text-[14px] font-semibold text-foreground">
                 {t("video.res")}
               </p>
               <div className="mt-2 grid grid-cols-2 gap-1.5">
@@ -2796,8 +2796,8 @@ export default function VideoStudioPage() {
                     className={cn(
                       "min-h-10 rounded-lg border px-2 py-1.5 text-[13px] transition",
                       resId === r.id
-                        ? "border-primary bg-primary text-white"
-                        : "text-slate-600 hover:border-primary/50",
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:border-primary/50",
                     )}
                   >
                     {r.label}
@@ -2822,7 +2822,7 @@ export default function VideoStudioPage() {
                   </>
                 )}
               </Button>
-              <p className="mt-2 text-min text-slate-400">{t("video.privacy")}</p>
+              <p className="mt-2 text-min text-muted-foreground">{t("video.privacy")}</p>
               {error && (
                 <p className="mt-2 break-all text-[13px] text-rose-600">{error}</p>
               )}
@@ -2867,21 +2867,21 @@ export default function VideoStudioPage() {
                 // una risposta migliore del silenzio.
                 <p
                   data-testid="video-share-unavailable"
-                  className="mt-2 text-min leading-4 text-slate-400"
+                  className="mt-2 text-min leading-4 text-muted-foreground"
                 >
                   {t("video.shareOnlyMobile")}
                 </p>
               )}
               {esitoShare && (
-                <p data-testid="video-share-state" className="mt-1.5 text-[13px] text-slate-600">
+                <p data-testid="video-share-state" className="mt-1.5 text-[13px] text-muted-foreground">
                   {esitoShare}
                 </p>
               )}
             </div>
 
             {/* ── MUSICA DI SOTTOFONDO ── */}
-            <div className="rounded-2xl border bg-white p-4" data-testid="music-panel">
-              <p className="text-[14px] font-semibold text-slate-700">{t("video.music")}</p>
+            <div className="rounded-2xl border bg-card p-4" data-testid="music-panel">
+              <p className="text-[14px] font-semibold text-foreground">{t("video.music")}</p>
               {audioInAttesa ? (
                 /* Difetto a: la sostituzione chiede PRIMA. Chi dice «no» non
                    perde la traccia che aveva; chi dice «sì» sa cosa sostituisce. */
@@ -2913,7 +2913,7 @@ export default function VideoStudioPage() {
               ) : audio ? (
                 <div className="mt-2 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-min text-slate-600" data-testid="music-name">
+                    <span className="truncate text-min text-muted-foreground" data-testid="music-name">
                       🎵 {audio.traccia.name.slice(0, 24)}
                     </span>
                     <button
@@ -2927,7 +2927,7 @@ export default function VideoStudioPage() {
                     </button>
                   </div>
                   <label
-                    className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-min text-slate-500 transition hover:border-primary/60 hover:text-marchio-testo"
+                    className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-min text-muted-foreground transition hover:border-primary/60 hover:text-marchio-testo"
                     data-testid="music-add"
                     title={t("video.musicAdd")}
                   >
@@ -2944,7 +2944,7 @@ export default function VideoStudioPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-min text-slate-500">{t("video.musicVolume")}</span>
+                    <span className="text-min text-muted-foreground">{t("video.musicVolume")}</span>
                     <input
                       type="range"
                       min={0}
@@ -2957,7 +2957,7 @@ export default function VideoStudioPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-min text-slate-500">{t("video.musicFadeIn")}</span>
+                    <span className="text-min text-muted-foreground">{t("video.musicFadeIn")}</span>
                     <input
                       type="range"
                       min={0}
@@ -2970,7 +2970,7 @@ export default function VideoStudioPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-min text-slate-500">{t("video.musicFadeOut")}</span>
+                    <span className="text-min text-muted-foreground">{t("video.musicFadeOut")}</span>
                     <input
                       type="range"
                       min={0}
@@ -2985,7 +2985,7 @@ export default function VideoStudioPage() {
                 </div>
               ) : (
                 <label
-                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2 text-min text-slate-500 transition hover:border-primary/60 hover:text-marchio-testo"
+                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2 text-min text-muted-foreground transition hover:border-primary/60 hover:text-marchio-testo"
                   data-testid="music-add"
                 >
                   <FileAudio className="size-4" />
@@ -3038,15 +3038,15 @@ export default function VideoStudioPage() {
             />
 
             {sel && (
-              <div className="rounded-2xl border bg-white p-4" data-testid="clip-panel">
-                <p className="text-[14px] font-semibold text-slate-700">
+              <div className="rounded-2xl border bg-card p-4" data-testid="clip-panel">
+                <p className="text-[14px] font-semibold text-foreground">
                   {sel.kind === "image" ? t("video.image") : t("video.clip")} ·{" "}
                   {sel.file.name.slice(0, 26)}
                 </p>
 
                 {/* ── FILTRI COLORE (stile CapCut) ── */}
                 <div className="mt-3">
-                  <p className="text-[13px] font-medium text-slate-600">{t("video.filter")}</p>
+                  <p className="text-[13px] font-medium text-muted-foreground">{t("video.filter")}</p>
                   <div className="mt-1.5 grid grid-cols-4 gap-1.5" data-testid="clip-filters">
                     {FILTERS.map((f) => (
                       <button
@@ -3058,8 +3058,8 @@ export default function VideoStudioPage() {
                         className={cn(
                           "min-h-10 rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
                           sel.filter === f.id
-                            ? "border-primary bg-primary text-white"
-                            : "text-slate-600 hover:border-primary/50",
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:border-primary/50",
                         )}
                       >
                         {t(f.key)}
@@ -3080,7 +3080,7 @@ export default function VideoStudioPage() {
 
                 {/* ── DISSOLVENZA (fade in/out) ── */}
                 <label className="mt-3 flex cursor-pointer items-center justify-between">
-                  <span className="text-[13px] font-medium text-slate-600" title={t("video.fadeTip")}>
+                  <span className="text-[13px] font-medium text-muted-foreground" title={t("video.fadeTip")}>
                     {t("video.fade")}
                   </span>
                   <button
@@ -3092,12 +3092,12 @@ export default function VideoStudioPage() {
                     onClick={() => updateClip(sel.id, { fade: !sel.fade })}
                     className={cn(
                       "relative h-6 w-11 shrink-0 rounded-full transition",
-                      sel.fade ? "bg-primary" : "bg-slate-300",
+                      sel.fade ? "bg-primary" : "bg-muted-foreground/30",
                     )}
                   >
                     <span
                       className={cn(
-                        "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+                        "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
                         sel.fade ? "left-[22px]" : "left-0.5",
                       )}
                     />
@@ -3112,7 +3112,7 @@ export default function VideoStudioPage() {
                 {clips.findIndex((c) => c.id === sel.id) > 0 && (
                   <div className="mt-3 rounded-lg border p-2.5">
                     <label className="flex cursor-pointer items-center justify-between">
-                      <span className="text-[13px] font-medium text-slate-600">
+                      <span className="text-[13px] font-medium text-muted-foreground">
                         {t("video.transition")}
                       </span>
                       <button
@@ -3127,12 +3127,12 @@ export default function VideoStudioPage() {
                         }
                         className={cn(
                           "relative h-6 w-11 shrink-0 rounded-full transition",
-                          sel.transition ? "bg-primary" : "bg-slate-300",
+                          sel.transition ? "bg-primary" : "bg-muted-foreground/30",
                         )}
                       >
                         <span
                           className={cn(
-                            "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+                            "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
                             sel.transition ? "left-[22px]" : "left-0.5",
                           )}
                         />
@@ -3159,7 +3159,7 @@ export default function VideoStudioPage() {
                                 "rounded-lg border px-2 py-1.5 text-[13px] transition",
                                 sel.transition?.tipo === tipo
                                   ? "border-primary bg-primary/10 font-bold text-marchio-testo"
-                                  : "text-slate-600 hover:border-primary/50",
+                                  : "text-muted-foreground hover:border-primary/50",
                               )}
                             >
                               {t(`video.trans.${tipo}` as TranslationKey)}
@@ -3191,7 +3191,7 @@ export default function VideoStudioPage() {
                               ne fa 0,4 — e nessuno capirebbe perché. */}
                           <span
                             data-testid="clip-trans-effettiva"
-                            className="w-16 shrink-0 text-right text-[13px] tabular-nums text-slate-600"
+                            className="w-16 shrink-0 text-right text-[13px] tabular-nums text-muted-foreground"
                           >
                             {durataEffettiva(
                               { durata: clipDur(sel), transition: sel.transition },
@@ -3204,7 +3204,7 @@ export default function VideoStudioPage() {
                             s
                           </span>
                         </div>
-                        <p className="mt-1.5 text-[13px] leading-5 text-slate-500">
+                        <p className="mt-1.5 text-[13px] leading-5 text-muted-foreground">
                           {t("video.transHint")}
                         </p>
                       </>
@@ -3226,7 +3226,7 @@ export default function VideoStudioPage() {
                       "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
                       modoInq
                         ? "border-primary bg-primary/10 text-marchio-testo"
-                        : "text-slate-600 hover:border-primary/50",
+                        : "text-muted-foreground hover:border-primary/50",
                     )}
                   >
                     <Crop className="size-4" />
@@ -3237,7 +3237,7 @@ export default function VideoStudioPage() {
                       type="button"
                       data-testid="keyframe-attiva"
                       onClick={accendiKeyframe}
-                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-muted-foreground transition hover:border-primary/50"
                     >
                       <Diamond className="size-4" />
                       {t("video.keyframe")}
@@ -3250,14 +3250,14 @@ export default function VideoStudioPage() {
                       onClick={() =>
                         updateClip(sel.id, { inquadratura: undefined, keyframes: undefined })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
+                      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-muted-foreground transition hover:border-primary/50"
                     >
                       {t("video.inquadraturaIntera")}
                     </button>
                   )}
                 </div>
                 {modoInq && (
-                  <p className="mt-1.5 text-[13px] leading-5 text-slate-500">
+                  <p className="mt-1.5 text-[13px] leading-5 text-muted-foreground">
                     {t("video.inquadraturaAiuto")}
                   </p>
                 )}
@@ -3267,7 +3267,7 @@ export default function VideoStudioPage() {
                   type="button"
                   data-testid="clip-rotate"
                   onClick={() => updateClip(sel.id, { rotate: (sel.rotate + 90) % 360 })}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-muted-foreground transition hover:border-primary/50"
                 >
                   <RotateCw className="size-4" />
                   {t("video.rotate")}
@@ -3276,7 +3276,7 @@ export default function VideoStudioPage() {
 
                 {/* ── TESTO / TITOLO sovrimpresso ── */}
                 <div className="mt-3">
-                  <p className="text-[13px] font-medium text-slate-600">{t("video.caption")}</p>
+                  <p className="text-[13px] font-medium text-muted-foreground">{t("video.caption")}</p>
                   <Input
                     type="text"
                     value={sel.caption}
@@ -3297,8 +3297,8 @@ export default function VideoStudioPage() {
                           className={cn(
                             "min-h-10 rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
                             sel.captionPos === p
-                              ? "border-primary bg-primary text-white"
-                              : "text-slate-600 hover:border-primary/50",
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "text-muted-foreground hover:border-primary/50",
                           )}
                         >
                           {t(p === "top" ? "video.capTop" : p === "center" ? "video.capCenter" : "video.capBottom")}
@@ -3310,7 +3310,7 @@ export default function VideoStudioPage() {
 
                 {sel.kind === "image" ? (
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="text-min text-slate-600">{t("video.imgDur")}</span>
+                    <span className="text-min text-muted-foreground">{t("video.imgDur")}</span>
                     <Input
                       type="number"
                       min={0.5}
@@ -3325,12 +3325,12 @@ export default function VideoStudioPage() {
                       }
                       className="w-24 text-[14px]"
                     />
-                    <span className="text-min text-slate-500">s</span>
+                    <span className="text-min text-muted-foreground">s</span>
                   </div>
                 ) : (
                   <div className="mt-2 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="w-8 text-min text-slate-600">{t("video.from")}</span>
+                      <span className="w-8 text-min text-muted-foreground">{t("video.from")}</span>
                       <Input
                         type="number"
                         min={0}
@@ -3345,7 +3345,7 @@ export default function VideoStudioPage() {
                         }
                         className="w-24 text-[14px]"
                       />
-                      <span className="w-8 text-min text-slate-600">{t("video.to")}</span>
+                      <span className="w-8 text-min text-muted-foreground">{t("video.to")}</span>
                       <Input
                         type="number"
                         min={sel.start}
@@ -3360,7 +3360,7 @@ export default function VideoStudioPage() {
                         }
                         className="w-24 text-[14px]"
                       />
-                      <span className="text-min text-slate-500">s</span>
+                      <span className="text-min text-muted-foreground">s</span>
                     </div>
                     {/* ── VELOCITÀ (30/7) ──
                         Solo per i video: un'immagine ferma non ha una velocità,
@@ -3368,7 +3368,7 @@ export default function VideoStudioPage() {
                         non uno slider perché i valori che servono davvero sono
                         sei, e centrarne uno preciso trascinando è una lotta. */}
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-min text-slate-600">{t("video.speed")}</span>
+                      <span className="text-min text-muted-foreground">{t("video.speed")}</span>
                       <div className="flex flex-wrap gap-1.5" data-testid="clip-speed">
                         {VELOCITA.map((v) => (
                           <button
@@ -3380,8 +3380,8 @@ export default function VideoStudioPage() {
                             className={cn(
                               "rounded-lg border px-2.5 py-1.5 text-[13px] font-medium tabular-nums transition",
                               normalizzaVelocita(sel.speed) === v
-                                ? "border-primary bg-primary text-white"
-                                : "text-slate-600 hover:border-primary/50",
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "text-muted-foreground hover:border-primary/50",
                             )}
                           >
                             {etichettaVelocita(v)}
@@ -3391,7 +3391,7 @@ export default function VideoStudioPage() {
                       {velocitaAlterata(sel.speed) && (
                         <span
                           data-testid="clip-speed-durata"
-                          className="text-[13px] tabular-nums text-slate-500"
+                          className="text-[13px] tabular-nums text-muted-foreground"
                         >
                           {fmtT(clipDur(sel))}
                         </span>
@@ -3412,8 +3412,8 @@ export default function VideoStudioPage() {
                             className={cn(
                               "rounded-md px-2 py-1 text-[12px] font-medium transition",
                               formatoAudio === f
-                                ? "bg-slate-900 text-white"
-                                : "text-slate-600 hover:bg-slate-100",
+                                ? "bg-foreground text-background"
+                                : "text-muted-foreground hover:bg-muted",
                             )}
                           >
                             {f === "mp3" ? t("video.audioMp3") : t("video.audioWav")}
@@ -3449,8 +3449,8 @@ export default function VideoStudioPage() {
                         className={cn(
                           "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
                           sel.muted
-                            ? "border-primary bg-primary text-white"
-                            : "text-slate-600 hover:border-primary/50",
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:border-primary/50",
                         )}
                       >
                         {sel.muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}

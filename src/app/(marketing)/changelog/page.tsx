@@ -78,29 +78,29 @@ export default async function ChangelogPage() {
     >
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12">
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
-          <Wordmark href="/" className="text-3xl text-white" />
+          <Wordmark href="/" className="text-3xl text-primary-foreground" />
           <nav className="flex flex-wrap items-center gap-3 text-[15px] font-semibold">
             <Link
               href="/roadmap"
-              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
             >
               Roadmap
             </Link>
             <Link
               href="/sign-up"
-              className="rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 text-white transition hover:brightness-110"
+              className="rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 text-primary-foreground transition hover:brightness-110"
             >
               Prova la beta
             </Link>
           </nav>
         </header>
-        <Briciole percorso="/changelog" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
+        <Briciole percorso="/changelog" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-palcoscenico" />
 
         <section className="py-12 sm:py-16">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
             {riscrittura(contenuto, "hero", "heading") ?? "Novità e versioni"}
           </h1>
-          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate-300">
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-palcoscenico">
             {riscrittura(contenuto, "hero", "body") ?? (
               <>
                 Tutto quello che è cambiato, versione per versione. Scritto per
@@ -108,7 +108,7 @@ export default async function ChangelogPage() {
               </>
             )}
           </p>
-          <p className="mt-3 text-[15px] text-slate-400">
+          <p className="mt-3 text-[15px] text-su-palcoscenico">
             <span data-testid="changelog-count">{countChanges()}</span> voci ·
             ultima versione{" "}
             <span className="font-semibold text-violet-300">{latest.version}</span>{" "}
@@ -121,7 +121,7 @@ export default async function ChangelogPage() {
             <section
               key={releaseKey(release)}
               data-testid={`release-${releaseKey(release)}`}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+              className="rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-6 sm:p-8"
             >
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 {/* ⚠️ Una consegna senza numero si presenta per quello che è
@@ -129,12 +129,12 @@ export default async function ChangelogPage() {
                     sarebbe stata una versione che non esiste in nessun altro
                     posto — né in ROADMAP.md né su /roadmap — cioè un dato falso
                     messo lì per far tornare un'impaginazione. */}
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-primary-foreground">
                   {release.version ?? "Consegna"}
                 </h2>
                 <time
                   dateTime={release.date}
-                  className="text-[15px] text-slate-400"
+                  className="text-[15px] text-su-palcoscenico"
                 >
                   {formatDate(release.date)}
                 </time>
@@ -151,7 +151,7 @@ export default async function ChangelogPage() {
                     >
                       {KIND_LABELS[change.kind]}
                     </span>
-                    <span className="min-w-[240px] flex-1 text-[16px] leading-7 text-slate-200">
+                    <span className="min-w-[240px] flex-1 text-[16px] leading-7 text-su-palcoscenico">
                       {change.text}
                     </span>
                   </li>
@@ -161,7 +161,7 @@ export default async function ChangelogPage() {
           ))}
         </div>
 
-        <footer className="border-t border-white/10 py-8 text-[15px] text-slate-400">
+        <footer className="border-t border-white/10 py-8 text-[15px] text-su-palcoscenico">
           Le versioni precedenti alla beta pubblica non sono elencate qui.{" "}
           <Link href="/roadmap" className="font-semibold text-violet-300 underline">
             La roadmap

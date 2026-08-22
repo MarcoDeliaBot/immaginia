@@ -175,11 +175,11 @@ export const ResumeCard = ({
       // quello: «riprendi» è la proposta, «crea» è l'alternativa.
       // È anche il motivo per cui il viola non serve altrove nella pagina —
       // un colore che evidenzia tutto non evidenzia niente.
-      className="flex min-w-0 flex-col rounded-[20px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] p-4 text-white sm:p-6"
+      className="flex min-w-0 flex-col rounded-[20px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] p-4 text-primary-foreground sm:p-6"
       // Da qui in giu' la scheda sta sopra un gradiente del marchio, identico di
       // giorno e di notte: i colori chiari qui dentro restano fissi a posta.
     >
-      <h2 className="text-[15px] font-semibold uppercase tracking-wide text-violet-100 sm:text-[24px] sm:font-bold sm:normal-case sm:tracking-normal sm:text-white">
+      <h2 className="text-[15px] font-semibold uppercase tracking-wide text-violet-100 sm:text-[24px] sm:font-bold sm:normal-case sm:tracking-normal sm:text-primary-foreground">
         {t("cockpit.resume.title")}
       </h2>
 
@@ -198,7 +198,7 @@ export const ResumeCard = ({
           data-testid="cockpit-resume-thumb"
           onClick={() => router.push(`/editor/${project.id}`)}
           aria-label={t("cockpit.resume.continue")}
-          className="group relative flex h-[104px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-white/20 bg-white/10 sm:h-[182px] sm:w-[150px]"
+          className="group relative flex h-[104px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-white/20 bg-primary-foreground/10 sm:h-[182px] sm:w-[150px]"
         >
           {project.thumbnailUrl ? (
             <ThumbImg
@@ -225,13 +225,13 @@ export const ResumeCard = ({
         <div className="min-w-0 flex-1">
           <h3
             data-testid="cockpit-resume-name"
-            className="truncate text-[20px] font-bold leading-tight text-white sm:text-[19px]"
+            className="truncate text-[20px] font-bold leading-tight text-primary-foreground sm:text-[19px]"
           >
             {project.name?.trim() || t("dash.untitled")}
           </h3>
 
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-min text-violet-100">
-            {kind && <span className="font-semibold text-white">{t(kind)}</span>}
+            {kind && <span className="font-semibold text-primary-foreground">{t(kind)}</span>}
             {kind && <span aria-hidden>·</span>}
             <span className="tabular-nums">
               {project.width} × {project.height} px
@@ -263,7 +263,7 @@ export const ResumeCard = ({
           type="button"
           data-testid="cockpit-resume-continue"
           onClick={() => router.push(`/editor/${project.id}`)}
-          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-white text-[14px] font-semibold text-marchio-testo transition hover:bg-primary/10"
+          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-primary-foreground text-[14px] font-semibold text-marchio-testo transition hover:bg-primary/10"
         >
           <Pencil className="size-4" />
           {t("cockpit.resume.continue")}
@@ -274,7 +274,7 @@ export const ResumeCard = ({
           <a
             href={`/d/${project.id}`}
             data-testid="cockpit-resume-preview"
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-primary-foreground/10 text-[14px] font-semibold text-primary-foreground transition hover:bg-primary-foreground/20"
           >
             <Eye className="size-4" />
             {t("cockpit.resume.preview")}
@@ -288,7 +288,7 @@ export const ResumeCard = ({
             // aveva dato lo stile quadrato pensato per «Pubblica», e il testo
             // «Duplica» usciva dal riquadro senza sfondo. Visibile a occhio
             // nello screenshot, invisibile a `tsc` e a eslint.
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-primary-foreground/10 text-[14px] font-semibold text-primary-foreground transition hover:bg-primary-foreground/20 disabled:opacity-60"
           >
             {duplicating ? (
               <Loader2 className="size-4 animate-spin" />
@@ -314,7 +314,7 @@ export const ResumeCard = ({
             }
             disabled={publishing || Boolean(project.isPublic)}
             onClick={() => onPublish(project.id)}
-            className="flex h-[41px] w-[41px] shrink-0 items-center justify-center rounded-[11px] border border-white/25 bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-60"
+            className="flex h-[41px] w-[41px] shrink-0 items-center justify-center rounded-[11px] border border-white/25 bg-primary-foreground/10 text-primary-foreground transition hover:bg-primary-foreground/20 disabled:opacity-60"
           >
             {publishing ? (
               <Loader2 className="size-4 animate-spin" />

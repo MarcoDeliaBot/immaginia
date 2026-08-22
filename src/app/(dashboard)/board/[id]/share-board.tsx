@@ -96,7 +96,7 @@ export const ShareBoard = ({
         onClick={() => setAperto((v) => !v)}
         className={`flex h-10 items-center gap-2 rounded-xl border px-3.5 text-nota font-semibold transition ${
           suFondoScuro
-            ? "border-white/50 text-white hover:bg-white/15"
+            ? "border-white/50 text-primary-foreground hover:bg-card/15"
             : "border-border text-foreground hover:bg-muted"
         }`}
       >

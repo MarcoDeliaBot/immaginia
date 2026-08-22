@@ -123,19 +123,19 @@ export const SubtitlesPanel = ({
   const ordered = normalizeCues(cues);
 
   return (
-    <div className="rounded-2xl border bg-white p-4" data-testid="subs-panel">
+    <div className="rounded-2xl border bg-card p-4" data-testid="subs-panel">
       <div className="flex items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-[14px] font-semibold text-slate-700">
+        <p className="flex items-center gap-1.5 text-[14px] font-semibold text-foreground">
           <Captions className="size-4" aria-hidden />
           {t("video.subs")}
           {ordered.length > 0 && (
-            <span data-testid="subs-count" className="text-[13px] font-normal text-slate-500">
+            <span data-testid="subs-count" className="text-[13px] font-normal text-muted-foreground">
               · {ordered.length}
             </span>
           )}
         </p>
         <label
-          className="cursor-pointer rounded-lg border px-2 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/60 hover:text-marchio-testo"
+          className="cursor-pointer rounded-lg border px-2 py-1.5 text-[13px] font-medium text-muted-foreground transition hover:border-primary/60 hover:text-marchio-testo"
           data-testid="subs-import"
         >
           <Upload className="mr-1 inline size-3.5" aria-hidden />
@@ -157,14 +157,14 @@ export const SubtitlesPanel = ({
         type="button"
         data-testid="subs-add"
         onClick={addAtPlayhead}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo"
+        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-muted-foreground transition hover:border-primary/50 hover:text-marchio-testo"
       >
         <Plus className="size-4" aria-hidden />
         {t("video.subsAdd")}
       </button>
 
       {ordered.length === 0 ? (
-        <p data-testid="subs-empty" className="mt-3 text-min leading-6 text-slate-500">
+        <p data-testid="subs-empty" className="mt-3 text-min leading-6 text-muted-foreground">
           {t("video.subsEmpty")}
         </p>
       ) : (
@@ -177,7 +177,7 @@ export const SubtitlesPanel = ({
                 data-testid={`sub-${cue.id}`}
                 className={cn(
                   "rounded-xl border p-2.5",
-                  problems.length ? "border-amber-300 bg-amber-50/60" : "border-slate-200",
+                  problems.length ? "border-amber-300 bg-amber-50/60" : "border-border",
                 )}
               >
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -193,7 +193,7 @@ export const SubtitlesPanel = ({
                     }
                     className="w-20 text-min"
                   />
-                  <span className="text-[13px] text-slate-400">→</span>
+                  <span className="text-[13px] text-muted-foreground">→</span>
                   <Input
                     type="number"
                     min={0}
@@ -210,7 +210,7 @@ export const SubtitlesPanel = ({
                     type="button"
                     data-testid={`sub-seek-${cue.id}`}
                     onClick={() => onSeek(cue.start)}
-                    className="rounded-md border px-2 py-1 text-[13px] font-medium text-slate-600 hover:border-primary/50"
+                    className="rounded-md border px-2 py-1 text-[13px] font-medium text-muted-foreground hover:border-primary/50"
                   >
                     {t("video.subsSeek")}
                   </button>
@@ -251,18 +251,18 @@ export const SubtitlesPanel = ({
           Gira nel browser: l'audio non esce dal computer. È il motivo per cui
           esiste questa funzione invece di una chiamata a un servizio. */}
       {onTranscribe && (
-        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <div className="mt-4 rounded-xl border border-border bg-muted p-3">
           <button
             type="button"
             data-testid="subs-transcribe"
             disabled={transcribing || totalDur <= 0}
             onClick={onTranscribe}
-            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-[14px] font-medium text-white disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-3 py-2 text-[14px] font-medium text-background disabled:opacity-50"
           >
             <Mic className="size-4" aria-hidden />
             {transcribing ? t("video.subsAutoWorking") : t("video.subsAuto")}
           </button>
-          <p className="mt-2 text-[13px] leading-5 text-slate-600">
+          <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
             {t("video.subsAutoHint", { mb: transcriptionEstimate(totalDur).downloadMB })}
           </p>
           <p className="mt-1 text-[13px] leading-5 text-amber-800">
@@ -271,7 +271,7 @@ export const SubtitlesPanel = ({
           {transcribeStatus && (
             <p
               data-testid="subs-transcribe-status"
-              className="mt-2 text-min leading-6 text-slate-700"
+              className="mt-2 text-min leading-6 text-foreground"
             >
               {transcribeStatus}
             </p>
@@ -281,7 +281,7 @@ export const SubtitlesPanel = ({
 
       {/* ── Copione già scritto → sottotitoli distribuiti ── */}
       <label className="mt-4 block">
-        <span className="text-[13px] font-medium text-slate-600">{t("video.subsScript")}</span>
+        <span className="text-[13px] font-medium text-muted-foreground">{t("video.subsScript")}</span>
         <textarea
           value={script}
           rows={3}
@@ -295,14 +295,14 @@ export const SubtitlesPanel = ({
         data-testid="subs-distribute"
         disabled={!script.trim() || totalDur <= 0}
         onClick={distribute}
-        className="mt-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
+        className="mt-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-muted-foreground transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
       >
         {t("video.subsDistribute")}
       </button>
 
       {/* ── Burn-in ── */}
       <label className="mt-4 flex items-center justify-between gap-2">
-        <span className="text-min font-medium text-slate-600">{t("video.subsBurn")}</span>
+        <span className="text-min font-medium text-muted-foreground">{t("video.subsBurn")}</span>
         <button
           type="button"
           role="switch"
@@ -312,18 +312,18 @@ export const SubtitlesPanel = ({
           onClick={() => setBurn(!burn)}
           className={cn(
             "relative h-6 w-11 shrink-0 rounded-full transition",
-            burn ? "bg-primary" : "bg-slate-300",
+            burn ? "bg-primary" : "bg-muted-foreground/30",
           )}
         >
           <span
             className={cn(
-              "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+              "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
               burn ? "left-[22px]" : "left-0.5",
             )}
           />
         </button>
       </label>
-      <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("video.subsBurnTip")}</p>
+      <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("video.subsBurnTip")}</p>
 
       {/* ── Esportazione ── */}
       <div className="mt-3 flex flex-wrap gap-2">
@@ -332,7 +332,7 @@ export const SubtitlesPanel = ({
           data-testid="subs-export-srt"
           disabled={ordered.length === 0}
           onClick={() => download("sottotitoli.srt", toSrt(cues))}
-          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-muted-foreground transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
         >
           <Download className="size-4" aria-hidden />
           {t("video.subsExport")} .srt
@@ -342,7 +342,7 @@ export const SubtitlesPanel = ({
           data-testid="subs-export-vtt"
           disabled={ordered.length === 0}
           onClick={() => download("sottotitoli.vtt", toVtt(cues))}
-          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-slate-600 transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-min font-medium text-muted-foreground transition hover:border-primary/50 hover:text-marchio-testo disabled:opacity-50"
         >
           <Download className="size-4" aria-hidden />
           {t("video.subsExport")} .vtt
@@ -355,7 +355,7 @@ export const SubtitlesPanel = ({
         </p>
       )}
       {message && (
-        <p data-testid="subs-message" className="mt-2 text-min leading-6 text-slate-700">
+        <p data-testid="subs-message" className="mt-2 text-min leading-6 text-foreground">
           {message}
         </p>
       )}

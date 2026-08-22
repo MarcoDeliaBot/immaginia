@@ -105,11 +105,11 @@ export const TemplateCard = ({
           </div>
         )}
         {isPro && (
-          <div className="absolute top-2 right-2 h-10 w-10 flex items-center justify-center bg-black/50 rounded-full -z[10]">
+          <div className="absolute top-2 right-2 h-10 w-10 flex items-center justify-center bg-palcoscenico/50 rounded-full -z[10]">
             <Crown className="size-5 fill-yellow-500 text-yellow-500" />
           </div>
         )}
-        <div className="opacity-0 group-hover:opacity-100 transition absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl backdrop-filter backdrop-blur-sm">
+        <div className="opacity-0 group-hover:opacity-100 transition absolute inset-0 bg-palcoscenico/50 flex items-center justify-center rounded-xl backdrop-filter backdrop-blur-sm">
           <p className="text-primary-foreground font-medium">
             {t("dash.openInEditor")}
           </p>

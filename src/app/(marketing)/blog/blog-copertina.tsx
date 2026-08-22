@@ -62,7 +62,7 @@ export const BlogCopertina = ({
         height={ALTEZZA}
         loading="lazy"
         data-testid="blog-card-copertina"
-        className="mb-4 aspect-[1200/630] w-full rounded-xl border border-slate-200 object-cover"
+        className="mb-4 aspect-[1200/630] w-full rounded-xl border border-border object-cover"
       />
     );
   }
@@ -75,7 +75,7 @@ export const BlogCopertina = ({
         width={LARGHEZZA}
         height={ALTEZZA}
         loading="eager"
-        className="aspect-[1200/630] w-full rounded-2xl border border-slate-200 object-cover"
+        className="aspect-[1200/630] w-full rounded-2xl border border-border object-cover"
       />
     </figure>
   );
