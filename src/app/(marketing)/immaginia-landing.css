@@ -21,7 +21,18 @@
   --surface-2: #F5F2FB;                                  /* pannelli tenui violacei */
   --fg:        var(--ink);
   --muted:     #6E6A85;                                  /* testo secondario violaceo-neutro */
-  --faint:     #9A96AE;
+  /* ⚠️ ERA #9A96AE FINO AL 22/8, E SU CARTA NON SI LEGGEVA (ramo B).
+     Dovunque finisse come TESTO stava sotto 2,9: 2,86 sul bianco, 2,70 sulla
+     carta, 2,58 sulla pista violacea. Erano nove delle firme di contrasto
+     registrate, di giorno e — identiche — di notte.
+     ⚠️ E QUI SI PERDE UN GRADINO DELLA SCALA, va detto: su carta chiara non
+     c'è spazio per un terzo livello di grigio più tenue di `--muted` che
+     passi comunque il 4,5. Il valore più chiaro che ce la fa su TUTTI e
+     quattro i fondi che questo grigio incontra (#FFFFFF 5,41 · #FAF8F5 5,10 ·
+     #FBF8F6 5,12 · #F5F2FB 4,89) è già più scuro di `--muted` (#6E6A85).
+     Da oggi «tenue» vuol dire quasi la stessa cosa di «secondario»: la
+     gerarchia fra i due la fanno il corpo e il peso, non più il colore. */
+  --faint:     #6B6781;
   --border:    #ECE7F3;                                  /* hairline calda */
   --border-2:  #DED7EC;
 
@@ -554,3 +565,93 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 @media (min-width: 900px) {
   .page-blocks { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   IL MARKETING È CHIARO SEMPRE (22/8) — RAMO B.
+   ═══════════════════════════════════════════════════════════════════════
+
+   ── IL DIFETTO CHE QUESTO BLOCCO CHIUDE ──
+   Questo foglio dichiara `body { background: var(--bg) }` con `--bg:
+   var(--carta)` (#FAF8F5) su `:root`, e la regola sta fuori da `@layer`,
+   quindi batte il `body { @apply bg-background }` di `globals.css`. In tema
+   notte il token `--background` diventava `250 42% 11%` ma
+   `getComputedStyle(document.body).backgroundColor` restava
+   `rgb(250, 248, 245)`: sulle cinque pagine che caricano questo foglio — `/`,
+   `/prezzi`, `/immaginia-vs-canva`, `/modelli`, `/rimuovi-sfondo` — il tema
+   arrivava ai TESTI e non al FONDO. Testo notturno su carta diurna: le tre
+   voci di `/rimuovi-sfondo` misuravano **2,42**.
+
+   ── LA SCELTA DI QUESTO RAMO, DETTA IN CHIARO ──
+   La carta chiara non è una dimenticanza: è il vestito con cui questo sistema
+   visivo è stato disegnato — gradiente firma, ombre basse, la scacchiera della
+   trasparenza, l'editor in vetrina che è bianco perché è una fotografia di un
+   foglio. Invece di dare a tutto questo un secondo vestito, il ramo B
+   DICHIARA che le pagine pubbliche sono chiare sempre, e toglie di mezzo la
+   metà del difetto che restava incoerente: i testi che passavano alla
+   tavolozza notturna mentre la carta sotto non si muoveva.
+   ⚠️ IL PREZZO È SCRITTO, NON NASCOSTO: chi ha scelto «notte» nel prodotto
+   vede il prodotto scuro e le pagine pubbliche chiare. La sua scelta, su
+   queste cinque pagine, non viene rispettata.
+
+   ── COSA SI RIPIANTA E COSA NO ──
+   Misurato sul sito vero: su queste cinque pagine l'UNICO colore di testo che
+   cambiava col tema era `--muted-foreground` (#66627A di giorno, #94A3B8 di
+   notte), su sei elementi — le briciole di `/rimuovi-sfondo`. Gli altri
+   token del tema si ripiantano lo stesso, ma non per riparare qualcosa che si
+   vede oggi: perché il giorno in cui un componente nuovo scriverà `bg-card`
+   dentro una pagina di marketing, quel giorno non nasca lo stesso difetto una
+   seconda volta.
+
+   ⚠️ QUATTRO NOMI NON SI TOCCANO — `--muted`, `--border`, `--scintilla`,
+   `--fucsia`. Questo foglio li dichiara già su `:root` come esadecimali,
+   mentre `globals.css` li dichiara come terne HSL da dare in pasto a
+   `hsl(var(...))`. Riscriverli qui in HSL vorrebbe dire che `color:
+   var(--muted)`, che in questo foglio compare decine di volte, diventerebbe
+   `color: 260 53% 97%`, cioè niente. È la stessa trappola che `CLAUDE.md`
+   racconta per la console `/admin`: `hsl(oklch(...))` sono bordi che
+   spariscono senza un errore.
+
+   ⚠️ E `--background` NON SI RIPIANTA, che è la riga più importante di questo
+   cappello. La sonda del contrasto ha un controllo negativo: legge
+   `--background` di giorno e di notte sulla stessa pagina e pretende che
+   siano DIVERSI, perché è l'unico modo che ha per accorgersi se il blocco
+   `.dark` di `globals.css` smettesse di essere applicato. Ripiantare qui
+   quel token lo renderebbe identico nei due temi e la sonda direbbe «il tema
+   non è arrivato al CSS» — avrebbe ragione a dirlo, perché da fuori le due
+   cose sono indistinguibili. Il ramo B non ne ha bisogno (il fondo di queste
+   pagine lo dà `--bg`, non `bg-background`), ma il fatto che un cancello e
+   questa strada si tocchino va scritto, non scoperto fra sei mesi.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+html.dark {
+  /* i colori del giorno, ripiantati: sono copiati dal `:root` di
+     `globals.css`, non riscritti a occhio. */
+  --foreground: 250 42% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 250 42% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 250 42% 14%;
+  --primary: 262 83% 58%;
+  --primary-foreground: 0 0% 100%;
+  --marchio-testo: 262 83% 56%;
+  --secondary: 260 53% 97%;
+  --secondary-foreground: 250 42% 14%;
+  /* il colpevole vero delle tre firme a 2,42 */
+  --muted-foreground: 250 11% 43%;
+  --accent: 260 53% 97%;
+  --accent-foreground: 262 83% 58%;
+  --destructive: 337 74% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 265 33% 93%;
+  --ring: 262 83% 58%;
+  --superficie: 0 0% 100%;
+  --superficie-2: 260 53% 97%;
+  --sovrapposizione: rgb(26 21 51 / 0.45);
+  --sovrapposizione-forte: rgb(26 21 51 / 0.85);
+}
+
+/* Le barre di scorrimento e i controlli di sistema seguono `color-scheme`.
+   Lo script d'avvio lo scrive INLINE su `<html>`, e una regola CSS non batte
+   uno stile inline: si dichiara qui sul `<body>`, che è la superficie di
+   queste pagine e quella che i controlli hanno sotto. */
+html.dark body { color-scheme: light; }
