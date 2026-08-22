@@ -4838,9 +4838,18 @@ const CODA_CANONICA = [
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
-  { voce: 196, nome: "le trame senza anteprima", stato: "Le trame non mostrano la loro anteprima", pubblica: null },
   { voce: 197, nome: "la generazione muore nel muro dei 60 secondi", stato: "La generazione non arriva mai in tempo", pubblica: null },
   { voce: 198, nome: "la gerarchia del testo appiattita", stato: "La gerarchia del testo appiattita su cinque pagine", pubblica: null },
+  // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
+  // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
+  // nome, non promesse a chi usa Immaginia.
+  { voce: 199, nome: "la carta del marketing non si spegne di notte", stato: "La carta delle pagine pubbliche resta chiara anche di notte", pubblica: null },
+  { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
+  { voce: 201, nome: "l intestazione del pannello d aiuto e cieca al tema", stato: "L'intestazione del pannello d'aiuto non segue il tema", pubblica: null },
+  { voce: 202, nome: "48 righe col nome in prestito", stato: "Manca il ruolo «velo chiaro su superficie scura»", pubblica: null },
+  { voce: 203, nome: "il difetto notturno a 1,08 non e stato trovato", stato: "Il contrasto notturno a 1,08 non e' stato trovato", pubblica: null },
+  { voce: 204, nome: "la trama sulla tela vera non e misurata", stato: "Nessuno misura la trama sulla tela vera", pubblica: null },
+  { voce: 205, nome: "nove voci di debito gia corrette da togliere", stato: "Nove voci di debito gia' corrette da togliere", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
@@ -5243,6 +5252,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "le trame senza anteprima (22/8)", frase: "Le trame non mostrano la loro anteprima" },
   { nome: "gli effetti del testo che non si toglievano (20/8)", frase: "Gli effetti del testo non si tolgono" },
   { nome: "il SIGSEGV che fermava le prove unitarie (20/8)", frase: "Le prove unitarie si fermano con un SIGSEGV" },
   { nome: "la miniatura si controlla dove si scrive (20/8)", frase: "miniatura si controlla solo dove si legge" },
