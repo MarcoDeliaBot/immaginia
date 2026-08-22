@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **147** | **44** | **83** | **1** | **19** | **105** | **42** |
+| **153** | **47** | **83** | **1** | **22** | **108** | **45** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -177,12 +177,18 @@
 | **142** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
 | **143** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
 | **144** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **145** | 🔴 **NON INIZIATA** | 🤖 Io | **196** | **BUG: nelle Trame l'anteprima «Aa» non si vede — *segnalato da Marco il 22/8 con due schermate; causa trovata e misurata lo stesso giorno*** | NON È «MANCA»: C'È E DIPINGE ZERO PIXEL. |
-| **146** | 🔴 **NON INIZIATA** | 🤖 Io | **197** | **La generazione fallisce sempre: aspettiamo dentro un muro di 60 secondi — *misurata dal vivo il 22/8, cinque tentativi su cinque*** | LA CATENA, per intero: (1) src/lib/server/flux-space.ts non si dà nessun limite di tempo — 470 righe, zero AbortSignal, zero timeout — e legge il flusso con .text(), cioè aspetta fino alla fine; (2)… |
-| **147** | 🔴 **NON INIZIATA** | 🤖 Io | **198** | **La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*** | Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). |
+| **145** | 🔴 **NON INIZIATA** | 🤖 Io | **197** | **La generazione fallisce sempre: aspettiamo dentro un muro di 60 secondi — *misurata dal vivo il 22/8, cinque tentativi su cinque*** | LA CATENA, per intero: (1) src/lib/server/flux-space.ts non si dà nessun limite di tempo — 470 righe, zero AbortSignal, zero timeout — e legge il flusso con .text(), cioè aspetta fino alla fine; (2)… |
+| **146** | 🔴 **NON INIZIATA** | 🤖 Io | **198** | **La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*** | Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). |
+| **147** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
+| **148** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **149** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **150** | 🔴 **NON INIZIATA** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
+| **151** | 🔴 **NON INIZIATA** | 🤖 Io | **203** | **Il contrasto notturno a 1,08 non e' stato trovato — *cercato il 22/8 dalle due sonde, che non lo vedono*** | Serve una passata di misura su quelle superfici, che riporti senza correggere. |
+| **152** | 🔴 **NON INIZIATA** | 🤖 Io | **204** | **Nessuno misura la trama sulla tela vera — *rilevato il 22/8 costruendo il cancello dei pixel*** | IL CONFINE DI QUELLO CHE C'E': e2e/smoke-trame-pixel.ts conta i pixel dipinti delle 23 anteprime del pannello, di giorno e di notte, e riesegue la funzione vera del motivo (creaMotivo) su un canvas di Chromium per… |
+| **153** | 🔴 **NON INIZIATA** | 🤖 Io | **205** | **Nove voci di debito gia' corrette da togliere — *segnalate dalla sonda del contrasto, che le stampa «da togliere» da tempo*** | La sonda le segnala a ogni corsa con «toglila» e non e' rossa — di proposito: chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 147 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 153 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1660,17 +1666,7 @@
 
 ---
 
-### 145 · 196 · BUG: nelle Trame l'anteprima «Aa» non si vede — *segnalato da Marco il 22/8 con due schermate; causa trovata e misurata lo stesso giorno*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** NON È «MANCA»: C'È E DIPINGE ZERO PIXEL.
-
-**Confine completo:** Stato: 🔴 DA FARE — causa trovata, cura provata in browser, non ancora applicata. Tipi: 🐛 correzione bug. Parole di Marco: «nelle trame non c'è l'anteprima». NON È «MANCA»: C'È E DIPINGE ZERO PIXEL. Le quattro trame in catalogs/anteprime-effetti.ts (righe, puntini, quadretti, grana) chiedono la tinta a currentColor — apposta, dice il commento del file, «cosi' la trama e' del colore del testo del riquadro e non di una tinta decisa qui» — e nella stessa regola scrivono color: "transparent". Ma currentColor è il valore calcolato di color su quell'elemento: quindi vale transparent, e il gradiente dipinge trasparente su trasparente. MISURATO in Chromium (pagina isolata, riquadro 120×60, pixel non bianchi contati): com'è adesso 0 su 7.200; con la cura 236; controllo positivo «gradiente», che usa colori scritti a mano invece di currentColor, 501; testo normale senza effetti 568. Il browser stesso lo dichiara: background-image risolve in repeating-linear-gradient(0deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, …). PERCHÉ FORME E DEFORMAZIONI SI VEDONO E LE TRAME NO: passano tutte dallo stesso componente (FilaInterruttori → TesseraEffetto in properties/property-sections.tsx), con gli stessi parametri, e ricevono tutte anteprima={ANTEPRIME_EFFETTI[x.value]} — non è un cablaggio sbagliato. «Arco», «Onda», «Rise», «Bombata» usano transform, che non dipende da color. Le quattro trame sono le uniche a mescolare currentColor con color: transparent. CURA — una parola per effetto: WebkitTextFillColor: "transparent" al posto di color: "transparent", che lascia color intatto e restituisce a currentColor il colore vero del testo. Conserva l'intenzione di chi l'ha scritta invece di cambiarla. CONFINI — verificati, e servono a non allarmarsi: ⚠️ l'effetto vero sulla tela NON è rotto: lo disegna utils/text-texture-motivi.ts, un file diverso, e questo catalogo è dichiaratamente «SOLO LA FACCIATA» — è rotta solo la miniatura. ⚠️ scripts/check-grafica.mjs non poteva accorgersene: salta apposta la cartella catalogs/, e per un motivo giusto (i colori lì dentro sono il contenuto dell'effetto, non lo stile della pagina). Criteri di accettazione: i quattro riquadri mostrano «Aa» con la trama addosso, del colore del testo, in tema chiaro e scuro; una prova conta i pixel dipinti di ogni riquadro e pretende che non siano zero — così il difetto non può tornare in silenzio. ⚠️ QUELLO CHE NON VA FATTO: scrivere una tinta fissa dentro le quattro trame. Spegnerebbe l'intenzione («del colore del testo») e in tema scuro dipingerebbe scuro su scuro: si passerebbe da un difetto visibile a uno nascosto. Collegamenti: #132 (giorno/notte unica: la cura deve reggere tutti e due i temi), la revisione grafica in corso sul ramo grafica/editor-colori.
-
----
-
-### 146 · 197 · La generazione fallisce sempre: aspettiamo dentro un muro di 60 secondi — *misurata dal vivo il 22/8, cinque tentativi su cinque*
+### 145 · 197 · La generazione fallisce sempre: aspettiamo dentro un muro di 60 secondi — *misurata dal vivo il 22/8, cinque tentativi su cinque*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1680,13 +1676,83 @@
 
 ---
 
-### 147 · 198 · La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*
+### 146 · 198 · La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82).
 
 **Confine completo:** Stato: 🟡 REGISTRATA, NON RIPARATA — decisione di Marco il 22/8: si pubblica lo stesso. Tipi: 🎨 miglioramento UX · 🔧 miglioramento tecnico. IL FATTO, misurato due volte da due parti indipendenti (l'agente di riparazione e la sessione Cowork, tutte e due con i controlli positivi bianco-su-nero 21,00 e #767676 su bianco 4,54): il ramo grafica/editor-colori ha portato text-slate-300 e text-slate-200 a text-su-palcoscenico su /changelog, /genera-immagini, /attestato, /invito e la landing degli strumenti. Su quel fondo scuro scritto a mano (#0f1115) i contrasti passano così: secondario 12,73 → 7,37 e terziario 15,33 → 7,37. ⚠️ Non è un difetto di leggibilità: nessuno dei due è sotto il minimo. È che i due livelli sono diventati lo stesso identico grigio (#94A3B8): chi legge non distingue più cosa conta di più. La gerarchia è informazione, e questa è stata persa. PERCHÉ È SUCCESSO: globals.css scrive nero su bianco che --su-palcoscenico *«vale SOLO per l'area attorno al filmato»*, e qui è finito su cinque pagine di marketing. Quindi c'è anche un secondo danno, differito: chi domani ritocca il grigio dello Studio Video cambierà quelle cinque pagine senza saperlo. PERCHÉ SI PUBBLICA LO STESSO: Marco l'ha guardata e ha scelto — nel ramo ci sono riparazioni che la gente vera vede adesso (le quattro trame invisibili, la pastiglia illeggibile di notte, due carte col ruolo sbagliato), e questo è marketing che non è rotto. Registrata invece che dimenticata: è la differenza fra un debito e una svista. Criteri di accettazione: sulle cinque pagine secondario e terziario tornano due grigi diversi, con uno stacco che si vede; e il token che si usa lì dentro ha un nome che dice il suo ruolo, non preso in prestito dallo Studio Video. ⚠️ Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). Serve il ruolo mancante, non il colore di prima. Collegamenti: il debito di nomi gemello sulle 39 righe bg-primary-foreground/NN usate come velo bianco (stessa famiglia: pixel giusti, nome in prestito), #132 (giorno/notte unica).
+
+---
+
+### 147 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
+
+**⛔ BLOCCATA** · **🤝 Io + Marco**
+
+**Prossimo passo:** Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245).
+
+**Confine completo:** Stato: ⛔ BLOCCATA — aspetta una scelta di Marco fra due strade opposte. Tipi: 🎨 miglioramento grafico/UX · 🔧 miglioramento tecnico. IL FATTO, MISURATO: src/app/(marketing)/immaginia-landing.css:58 dichiara body { background: var(--bg); color: var(--fg); } con --bg: #FAF8F5 su :root e nessun corrispettivo nel blocco scuro. La regola sta fuori da @layer, quindi batte il body { @apply bg-background } di globals.css. Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). Sulle pagine di marketing il tema arriva ai TESTI e non al FONDO. QUANTE FIRME: delle 13 firme notturne trovate dalla sonda, 12 hanno sotto la carta chiara del giorno — tutte tranne /beta, che sta su una scheda scura; il rapporto delle sonde e il messaggio del commit 7ef3df88 ne attribuiscono 9 a questa causa. ⚠️ La differenza fra 12 e 9 e' dichiarata e non risolta: chi ripara la conta prima di toccare. Il caso piu' netto: le tre voci di /rimuovi-sfondo a 2,42 sono #94A3B8 (lo slate-400 della notte, cioe' --muted-foreground del blocco .dark) sopra #FAF8F5, cioe' la carta del giorno. LE DUE STRADE, e sono opposte: (a) dare a --bg/--fg/--surface di quel foglio un blocco scuro — le pagine pubbliche diventano davvero scure; (b) dichiarare che il marketing e' chiaro sempre e togliere ai suoi testi i token che seguono il tema. Cambiano l'aspetto del sito, quindi non si scelgono dentro un ticket. Criteri di accettazione: dopo la scelta, nessuna delle firme notturne di quella causa resta sotto 4,5, misurato dipingendo i pixel con i controlli positivi della sonda (bianco su nero 21,00 e #767676 su bianco 4,54); e la scelta viene scritta in testa al foglio, perche' la prossima persona non la deve indovinare. Collegamenti: #132 (tema unico), #198 (la gerarchia appiattita, stessa famiglia).
+
+---
+
+### 148 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+
+**⛔ BLOCCATA** · **🤝 Io + Marco**
+
+**Prossimo passo:** Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della…
+
+**Confine completo:** Stato: ⛔ BLOCCATA — aspetta una scelta di colore di Marco. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. IL FATTO, MISURATO: src/app/(dashboard)/cockpit/resume-card.tsx:266 e src/app/(dashboard)/quest-panel.tsx:238 hanno la stessa riga: bg-primary-foreground … text-marchio-testo … hover:bg-primary/10. A riposo e' una pastiglia bianca con la scritta viola sopra la carta viola. Sull'hover il fondo bianco sparisce e diventa un velo viola al 10% sopra la carta viola — cioe' viola su viola. Contrasto della scritta: riposo 6,11 di giorno e 2,56 di notte; hover 1,09 di giorno e 2,15 di notte. 1,09 vuol dire che passando il mouse la scritta del pulsante d'azione principale del cruscotto sparisce. PERCHE' NON E' STATA RIPARATA CON I TRE GEMELLI DEL 22/8: li' il ruolo sbagliato era del token della famiglia; qui e' dell'hover — una superficie semitrasparente dove serviva un bianco piu' caldo — e il colore di un pulsante d'azione lo decide Marco (regola 8). La riparazione naturale, da confermare: hover:bg-primary-foreground/90, oppure una pastiglia leggermente ombreggiata. Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della console. Collegamenti: #202 (la stessa carta viola a gradiente), il blocco del 22/8 in CONTINUA.md.
+
+---
+
+### 149 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+
+**⛔ BLOCCATA** · **🤝 Io + Marco**
+
+**Prossimo passo:** E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'.
+
+**Confine completo:** Stato: ⛔ BLOCCATA — aspetta una decisione sull'idioma, che vive in otto file. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. IL FATTO, MISURATO: src/features/editor/help/help-assistant.tsx:121 e' bg-gradient-to-r from-violet-50 to-fuchsia-50 — due colori Tailwind fissi, senza variante scura — dentro un pannello bg-card che di notte e' scuro. Sopra ci stanno un text-foreground e due text-muted-foreground, che il tema lo seguono. A riposo, tema scuro: il titolo esce a 1,01 e il testo secondario a 2,34. 1,01 e' il titolo del pannello d'aiuto, di notte, praticamente invisibile. PERCHE' NON SI TOCCA DI SLANCIO: la coppia from-violet-50 to-fuchsia-50 compare in 8 file (error.tsx, design-detail-client, projects-view, design-grid, template-card, resume-card, planner-calendar-sources-panel e questo). In sette e' il riempimento di un'anteprima mancante — nessuno ci legge sopra niente, ed e' legittimo; qui e' una fascia con del testo sopra. Ripararlo vuol dire decidere il trattamento notturno di un idioma condiviso, non cambiare una riga. ⚠️ E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. Criteri di accettazione: deciso l'idioma, il titolo e il testo secondario di quella fascia restano sopra 4,5 nei due temi; e la decisione vale per tutti e otto i punti o dice esplicitamente perche' no. Collegamenti: #132 (tema unico), #200 (l'altra decisione di colore aperta).
+
+---
+
+### 150 · 202 · Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** I pixel sono giusti; manca il nome.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 miglioramento tecnico. NON E' UN DIFETTO A SCHERMO, ed e' importante dirlo: sono 48 righe che usano un token di testo (--primary-foreground, bianco puro nei due temi) come velo chiaro sopra fondi scuri e fissi. I pixel sono giusti; manca il nome. Tre gruppi, censiti riga per riga nel rapporto dei gemelli, §4a: le pagine pubbliche su bg-[#0f1115] (attestato, invito, changelog, genera-immagini, tool-landing), le due carte a gradiente viola del cruscotto (resume-card, quest-panel, editor-onboarding) dove il gradiente e' scritto in chiaro e il commento del codice dice che resta identico nei due temi apposta, e il pomello dei sette interruttori. ⚠️ Il ruolo «giusto» di oggi sarebbe un peggioramento: mettere bg-background al pomello lo farebbe diventare un dischetto scuro su una pista grigia, perche' di notte --background e' inchiostro. Quindi non si tocca finche' il ruolo nuovo non esiste. Criteri di accettazione: un token dichiarato in globals.css per «velo chiaro su superficie scura», con il suo valore nei due temi; le 48 righe passate a quel nome; check:grafica fermo o migliore. Collegamenti: i tre gemelli riparati il 22/8, la revisione grafica.
+
+---
+
+### 151 · 203 · Il contrasto notturno a 1,08 non e' stato trovato — *cercato il 22/8 dalle due sonde, che non lo vedono*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Serve una passata di misura su quelle superfici, che riporti senza correggere.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔭 sorveglianza · 🐛 correzione bug. IL FATTO: l'incarico del 22/8 parlava di un difetto notturno a 1,08. Sulle pagine che le due sonde visitano non c'e': il peggiore misurato e' 1,76, sull'avviso di /acquista che dice «i piani a pagamento non sono ancora attivi» (#78350F su #2B1E25). LE TRE POSSIBILITA', nessuna scartata: (a) sta su una superficie che nessuna delle due sonde guarda — editor, cruscotto, /video, gli articoli del blog; (b) sta dietro uno dei punti ciechi dichiarati della sonda (304 elementi «non misurabili» per gradienti, veline e opacity); (c) e' uno stato che nessuna delle due apre. Serve una passata di misura su quelle superfici, che riporti senza correggere. ⚠️ Non si chiude dicendo «non esiste»: si chiude dicendo dove si e' guardato. Criteri di accettazione: l'elenco delle superfici visitate, il peggiore trovato su ognuna, e o il difetto con nome e colori o la dichiarazione scritta di che cosa resta fuori portata. Collegamenti: #199 (l'altra cosa che le sonde hanno visto solo accendendo la notte), le due sonde e2e/test-contrasto-marketing.mjs e e2e/test-accessibility.mjs.
+
+---
+
+### 152 · 204 · Nessuno misura la trama sulla tela vera — *rilevato il 22/8 costruendo il cancello dei pixel*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** IL CONFINE DI QUELLO CHE C'E': e2e/smoke-trame-pixel.ts conta i pixel dipinti delle 23 anteprime del pannello, di giorno e di notte, e riesegue la funzione vera del motivo (creaMotivo) su un canvas di Chromium per…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔭 sorveglianza. IL CONFINE DI QUELLO CHE C'E': e2e/smoke-trame-pixel.ts conta i pixel dipinti delle 23 anteprime del pannello, di giorno e di notte, e riesegue la funzione vera del motivo (creaMotivo) su un canvas di Chromium per misurare lo stacco dal colore del testo. Sono i riquadri. QUELLO CHE NON GUARDA NESSUNO e' la lettera disegnata da Fabric con la trama addosso: cioe' l'oggetto che finisce nel documento e nel file che l'utente esporta. E' il posto dove un difetto costa di piu', perche' esce di casa. ⚠️ Il 22/8 lo ha ricordato due volte: il difetto delle quattro trame stava solo nella facciata, e quello del testo nero stava solo nel motivo vero. Due file diversi, due difetti diversi, un solo pannello. Serve una prova che renda un testo con trama sulla tela e conti i pixel del risultato, con lo stesso controllo negativo gia' in uso (difetto ricostruito dalla regola vera → zero). Criteri di accettazione: la prova gira senza server, ha un controllo positivo e uno negativo, e sta in un gruppo che gira nei controlli automatici. Collegamenti: #196 (chiusa il 22/8, e' la meta' che si vede nel pannello).
+
+---
+
+### 153 · 205 · Nove voci di debito gia' corrette da togliere — *segnalate dalla sonda del contrasto, che le stampa «da togliere» da tempo*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** La sonda le segnala a ogni corsa con «toglila» e non e' rossa — di proposito: chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 miglioramento tecnico. IL FATTO: in DEBITO_NOTO dentro e2e/test-contrasto-marketing.mjs restano 9 voci diurne del 10/8 gia' riparate: /beta ×4, /prova ×1, /rimuovi-sfondo ×3, /roadmap ×1. La sonda le segnala a ogni corsa con «toglila» e non e' rossa — di proposito: chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo. Perche' sono ancora li': il 22/8 l'incarico delle sonde chiedeva di lasciare ferma la parte diurna del file, e toglierle l'avrebbe cambiata proprio nella consegna che doveva dimostrare che il giorno non si era mosso. Lavoro piccolo, rischio zero, e va fatto in un commit suo. Criteri di accettazione: le nove righe tolte; la corsa non stampa piu' nessun «toglila»; il numero delle firme diurne restanti scritto nel commit. Collegamenti: il blocco del 22/8 in CONTINUA.md.
 
 ---
 
@@ -1747,6 +1813,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **124** | **completare il compositore fino alla singola occorrenza** | Chiusa il 12/8. Il documento conserva un pageOrder leggero: si seleziona qualunque pagina fisica — anche una settimana o giornata specifica — e la si porta prima, su, giù o ultima senza materializzare 456 tele. Anteprima, miniature, navigazione, PDF e firma… |
 | ✅ **COMPLETATA** | **98** | **ogni consegna dice cosa posso fare da solo** | Chiusa l'8/8 sera, ed è stata Marco a chiuderla chiedendola per la sesta volta. Era «una riga in CLAUDE.md, non un lavoro» — e non essendo scritta veniva rispettata a intermittenza. Adesso è la regola 21, e pretende tre cose che prima si perdevano: due elenchi… |
 | ✅ **COMPLETATA** | **168** | **la cornice inserita non si rimpicciolisce** | CHIUSA il 20/8. La pista era sbagliata: la normalizzazione non funzionava in un verso solo, non funzionava in nessuno dei due. Per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie: al rilascio la sagoma tornava alla misura naturale del… |
+| ✅ **COMPLETATA** | **196** | **nelle Trame l'anteprima «Aa» non si vede** | CHIUSA il 22/8, in tre commit: 26160621 le quattro trame, 1b1c2d7e il testo nero, a475f884 il cancello che impedisce il ritorno. I quattro riquadri dipingono di nuovo (righe 247, puntini 133, quadretti 250, grana 177 pixel su 7.200, di giorno) e npm run… |
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |

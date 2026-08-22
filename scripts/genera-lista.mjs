@@ -117,6 +117,13 @@ const BLOCCATE = new Set(["11", "22", "26", "73", "79"]);
 const CONDIVISE_CON_MARCO = new Set([
   "10", "22", "25", "26", "33", "73", "79", "89", "92", "93",
   "100", "101", "102", "119", "120",
+  // 22/8, notte: le tre voci di grafica misurate e non riparate. Non sono
+  // «mie» perche' il prossimo gesto e' una SCELTA di Marco, non una riga di
+  // codice: che cosa fa la carta del marketing di notte (199), di che colore
+  // diventa l'hover del pulsante d'azione del cruscotto (200), e come si tratta
+  // di notte un idioma di grafica che vive in otto file (201). Scritte «mie»
+  // gli direbbero che non sta aspettando nessuno, e non e' vero.
+  "199", "200", "201",
   // 17/8, POMERIGGIO: la 164 esce da qui. Ci era entrata la mattina perche' la
   // visibilita' dei modelli dati alla comunita' era una decisione commerciale
   // di Marco ancora da prendere; nel pomeriggio l'ha presa — approvato vuol

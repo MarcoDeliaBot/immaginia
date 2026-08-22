@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **21 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **22 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,290 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 22 agosto 2026 — la notte dei tre cantieri: le sonde aprono gli occhi al buio, i pixel diventano un cancello, tre gemelli dei ruoli
+
+**Chi legge questa voce e non c'era deve sapere prima di tutto una cosa: questo
+blocco è stato scritto DOPO, da un quarto agente, e non è un vezzo.** La sera del
+22 agosto hanno lavorato **tre agenti in parallelo**, ognuno nel suo cantiere, e a
+tutti e tre era **vietato toccare `ROADMAP.md` e `CONTINUA.md`**. Il divieto era
+giusto — tre mani sullo stesso diario si pestano i piedi, e il 9/8 quella lezione
+è costata 184 righe — ma il prezzo è che per qualche ora **sei commit e diciotto
+difetti misurati non erano scritti da nessuna parte**. Il diario è arrivato dopo
+apposta, con un agente solo autorizzato a scriverlo.
+
+I sei commit sono già fusi in `main` **in locale**, con i cancelli verdi:
+
+| commit | cantiere | che cosa |
+|---|---|---|
+| `7ef3df88` → `2e37b982` | `sonde/occhio-notturno` | le due sonde misurano anche il tema notte |
+| `a475f884` → `660be506` | `prove/pixel-trame` | la misura dei pixel delle anteprime diventa un cancello |
+| `816ebb2c` → `c37eda6b` | `grafica/gemelli-ruoli` | tre righe con un token di TESTO usato come fondo |
+
+⚠️ **Nessuno di questi è pubblicato.** «Fuso nel main locale» e «online» sono due
+cose diverse, e più sotto c'è la ragione per cui stavolta la differenza si vede a
+occhio nudo.
+
+### 1 · Le due sonde misuravano 3.528 elementi di giorno e ZERO di notte
+
+`e2e/test-contrasto-marketing.mjs` e `e2e/test-accessibility.mjs` non accendevano
+**mai** il tema notte. Non era un difetto nascosto in fondo a una funzione: era un
+punto cieco **non dichiarato**, mentre i punti ciechi noti — gradienti, immagini,
+opacità, pseudo-elementi — stanno scritti in testa al file. Il file stesso ha una
+parola per questa cosa, e la usa: «un verde falso».
+
+|  | prima (`486a676a`) | adesso |
+|---|---|---|
+| contrasto sui pixel — giorno | 3.528 | 3.528 |
+| **contrasto sui pixel — notte** | **0** | **3.528** |
+| totale | 3.528 | **7.056** |
+| axe — pagine di giorno | 24 | 24 |
+| **axe — pagine di notte** | **0** | **24** |
+
+I 3.528 notturni sono 14 pagine × 2 schermi × 3 passate. **Il giorno non si è
+mosso di una virgola, ed è verificato e non sperato**: la revisione `486a676a` è
+stata estratta fuori dal repository, fatta girare contro lo stesso server, e le
+righe `PASS`/`FAIL` diurne confrontate con `diff` — identiche su tutte e due le
+sonde. Il tempo raddoppia e va detto perché finisce nei controlli automatici su
+GitHub: contrasto **19 s** (era ~10), accessibilità **69 s** (era ~35).
+
+**La controprova ha due braccia, perché i due segnali si rompono separatamente.**
+Sul **documento**: `data-tema`, `data-scelta-tema`, la classe `dark`,
+`color-scheme`. Sul **CSS**: il token `--background` risolto dev'essere *diverso*
+da quello letto di giorno sulla stessa pagina e sullo stesso schermo — la
+direzione negativa, perché se il blocco `.dark` smettesse di dipingere i primi
+quattro segnali resterebbero tutti verdi. Tutte e due collaudate col sabotaggio,
+su copie tenute fuori dal repository: senza cookie escono `FAIL` e «0 elementi
+misurati»; con `.dark{--background:…!important}` neutralizzato esce «identico al
+giorno».
+
+⚠️ **La controprova NON pretende che la pagina sia scura, ed è voluto.** Le pagine
+di marketing la carta chiara ce l'hanno *davvero* anche di notte (§4): pretendere
+un fondo scuro avrebbe fatto fallire la sonda **esattamente sulle pagine più
+rotte**, nascondendone le misure. Si verifica che il **segnale** del tema sia
+arrivato; che cosa il prodotto ne faccia è il difetto da misurare, non un guasto
+della sonda.
+
+E c'è una difesa contro il ritorno esatto di questo punto cieco: il conteggio
+`misuratiPerTema` si stampa a ogni corsa, e **un tema a zero elementi è rosso**.
+Prima del 22/8 quella riga avrebbe detto «0» — e nessuno se n'era accorto perché
+il numero non c'era.
+
+**MISURATO, e nessuno riparato: questa consegna doveva misurare.** 13 firme di
+contrasto su 6 pagine (da **3,20** a **2,42**) e 5 nodi axe su 3 pagine, il
+peggiore a **1,76**. Diciotto casi, tutti registrati come debito dichiarato con lo
+stesso cricchetto del 10/8: firma **nuova** → rosso, firma nota che **peggiora**
+oltre 0,05 → rosso, firma che **sparisce** → si stampa «toglila» e basta, perché
+chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo.
+
+I due che vale la pena leggere per nome: `/beta`, dove un `text-emerald-700`
+scritto a mano dentro una scheda `bg-card` fa **5,2 di giorno e 3,20 di notte**
+(la scheda diventa `#1A1532`); e l'avviso di `/acquista` a **1,76** — cioè la
+schermata su cui si compra, dove il testo che dice «i piani a pagamento non sono
+ancora attivi» di notte è praticamente illeggibile.
+
+### 2 · La misura dei pixel delle anteprime diventa un cancello — e trova subito «contorno» a zero
+
+La riparazione delle quattro trame della mattina (`26160621`) era stata misurata
+**una volta, a mano**: 0 pixel su 7.200 prima, 45–94 dopo. Niente impediva al
+difetto di tornare domani in silenzio — `check-grafica.mjs` salta apposta
+`catalogs/`, per una ragione giusta, e nessuna prova guardava quei riquadri.
+
+Adesso c'è `e2e/smoke-trame-pixel.ts` (`npm run test:e2e:trame-pixel`, **4,8
+secondi**, gruppo `editor`): rende tutte e **23** le anteprime «Aa» in una pagina
+vuota — **nessun server, nessuna porta occupata** — e conta i pixel dipinti, di
+giorno e di notte. L'elenco lo legge dal modulo vero e lo confronta con i quattro
+elenchi degli effetti: nessun effetto senza anteprima, nessuna anteprima senza
+effetto.
+
+**Alla prima corsa ha trovato altri due riquadri vuoti, stessa causa esatta:**
+
+- **«contorno» dipingeva 0 pixel su 7.200.** Il bordo è disegnato con
+  `WebkitTextStroke: currentColor` e la stessa regola scriveva
+  `color: transparent`: quindi `currentColor` valeva `transparent`. Non lasciava
+  le lettere vuote — **le cancellava**. Curato: **0 → 691** (giorno), **0 → 713**
+  (notte).
+- **«splice» mostrava la sola ombra magenta**, 569 pixel di ombra e zero di
+  lettere. Curato: **569 → 838** (giorno), **569 → 853** (notte).
+
+Curati con la stessa riga già approvata la mattina (`WebkitTextFillColor` al posto
+di `color`), nello stesso file, sullo stesso difetto: un bordo disegnato con un
+colore invisibile è un bordo che non c'è, e non esiste una lettura in cui
+scriverlo fosse voluto.
+
+**I controlli che impediscono un verde bugiardo** stanno dentro la prova, così non
+serve romperla per sapere se mente: «gradiente» e il testo normale devono restare
+ai **501** e **568** pixel misurati a mano (banda ±15%, misurati **498** e
+**563**); il difetto **ricostruito dalla regola vera** di «righe» deve dare zero;
+il fondo è il pixel dell'angolo e dev'essere quello dichiarato; il carattere Inter
+arriva dal disco del progetto e non dal sistema, se no i conteggi cambiano da
+macchina a macchina.
+
+E il caso del **nero sulla tela**: il quadratino del motivo lo disegna la funzione
+vera (registrata in Node e rieseguita mossa per mossa su un canvas di Chromium), e
+si misura lo **stacco** dal colore del testo, non il numero di colori distinti —
+quelli dipendono dalla *forma* del motivo, e i quadretti ne fanno cinque anche
+quando funzionano, quindi una soglia sul conteggio avrebbe bocciato i quadretti
+sani. Sul nero lo stacco è **115** su tutte e quattro le trame, a corpo piccolo e
+grande; col difetto rimesso apposta esce **0**.
+
+Controprove fatte tutte e due: rimettendo `color: transparent` su «righe» la prova
+esce **15/19**; rimettendo il vecchio `scurisci` sul nero esce **18/19**.
+
+### 3 · Tre gemelli dei ruoli — un token di TESTO usato come fondo dell'hover
+
+La famiglia era stata trovata la mattina su `quest-panel` e `editor-onboarding`
+(`57fd3d98`): un token che nomina un **testo** — `--primary-foreground`, bianco
+puro in tutti e due i temi — messo a fare da **fondo** o da **bordo**. Di giorno
+non si vede, perché lì coincide con `--card`; di notte no.
+
+Cercata in tutto `src`, in tre passate: **111 righe candidate** — 57 usi di
+`primary-foreground`/`su-palcoscenico` fuori dal ruolo di testo, 22 di
+`text-background`, 32 di `bg-palcoscenico`. Di tutte queste, **tre** hanno il
+ruolo sbagliato *con una conseguenza a schermo*. Le altre hanno i pixel giusti e
+il nome in prestito, e sono rimaste com'erano (§4, voce 202).
+
+Contrasto misurato compositando l'alfa **a mano** — mai con `getComputedStyle`, che
+restituisce `oklch(...)` come stringa e fa scrivere numeri inventati — con le
+controprove della formula a ogni corsa: bianco su nero **21,00**, `#767676` su
+bianco **4,54**.
+
+**1) `features/video/timeline.tsx:643` — il `⋯` della clip.**
+`hover:bg-primary-foreground/70` sopra una clip `bg-muted`, con
+`hover:text-foreground`. Di **notte** il velo bianco al 70% *ribaltava in chiaro*
+una clip scura, e il testo — che di notte è quasi bianco — restava sopra a
+**1,67** (1,72 sulla clip selezionata). Di **giorno** il velo era invisibile:
+stacco **1,06** dal proprio fondo, cioè un hover senza risposta, e per giunta
+schiariva. Con `hover:bg-foreground/10` — il velo d'inchiostro del tema, che è
+già l'idioma di questo file per le maniglie di taglio e la targhetta:
+
+|  | prima | dopo |
+|---|---|---|
+| notte, clip normale | **1,67** | **9,91** |
+| notte, clip selezionata | **1,72** | **10,97** |
+| giorno, clip normale | 16,99 | 13,07 |
+| si vede l'hover? (giorno) | 1,06 *schiarisce* | **1,22 scurisce** |
+
+Lo stacco di 7,93 che l'hover vecchio aveva di notte non era una virtù: era la
+misura del ribaltamento.
+
+**2) e 3) `features/editor/help/help-assistant.tsx:128` e `:152`** — il `‹` e il
+`✕` dell'intestazione del pannello d'aiuto. Stesso `hover:bg-primary-foreground/70`,
+stavolta sopra un'intestazione già quasi bianca: hover invisibile (stacco 1,06 e
+1,05) che schiarisce. Con `hover:bg-accent`, che è il ruolo fatto apposta per la
+superficie di ciò che si sta puntando e segue il tema: di **notte 2,49 / 2,51 →
+5,71**, con lo stacco da 1,06 a **13,34** e da 1,05 a **13,63**; di giorno da
+5,67 / 5,73 a **5,32**.
+
+⚠️ **Il calo di giorno da 5,67 a 5,32 è dichiarato, non nascosto.** Resta sopra il
+4,5 richiesto al testo, e l'hover passa da schiarire a scurire, che è la regola.
+Ma la ragione per cui non poteva salire è più importante del numero: **il difetto
+è a monte dell'hover** — l'intestazione è `from-violet-50 to-fuchsia-50`, due
+colori fissi che non seguono il tema, e sopra ci sta un'icona che invece lo segue.
+È la voce 201 qui sotto, e non è stata toccata perché è una decisione di grafica
+su un idioma usato in otto punti, non una riparazione.
+
+### 4 · Due riquadri VUOTI su www.immaginia.com, adesso
+
+Questa riga non è un dettaglio tecnico: è la differenza fra un commit e una
+pubblicazione, e va letta come tale. **«Contorno» e «splice» sono, mentre si
+scrive, due riquadri vuoti sul sito vivo** — il primo dipinge zero pixel, il
+secondo mostra la sola ombra magenta senza lettere. La cura esiste, è verificata,
+è fusa nel `main` locale, e **non è online**. Chi passa dal pannello Trame oggi
+vede due caselle senza «Aa».
+
+È lo stesso ragionamento della regola 6 di `CLAUDE.md`: un ramo verde non vuol
+dire «il difetto aspetta», vuol dire che il difetto è **ONLINE** finché qualcuno
+non pubblica.
+
+### 5 · Che cosa è stato MISURATO e NON riparato — sette voci nuove
+
+Nessuno dei tre cantieri ha corretto ciò che non era suo, ed è la regola 8
+applicata: un difetto si indaga, si misura e si **scrive**; la correzione la
+autorizza Marco. Le sette voci sono in coda, dichiarate nelle quattro code che il
+cancello sorveglia:
+
+- **199 · La carta delle pagine pubbliche resta chiara anche di notte.**
+  `immaginia-landing.css:58` dichiara `body{background:var(--bg)}` **fuori da
+  `@layer`**, con `--bg: #FAF8F5` e nessun corrispettivo scuro: batte il
+  `body{@apply bg-background}` di `globals.css`. Misurato in un browser vero: di
+  notte `--background` diventa `250 42% 11%`, ma il fondo del `body` resta
+  `rgb(250, 248, 245)`. **Sulle pagine di marketing il tema arriva ai TESTI e non
+  al FONDO** — le tre voci di `/rimuovi-sfondo` a 2,42 sono `#94A3B8` (lo
+  slate-400 della notte) sopra la carta del giorno. ⚠️ Delle 13 firme notturne,
+  **12 hanno sotto la carta chiara** (tutte tranne `/beta`); il rapporto delle
+  sonde e il messaggio di `7ef3df88` ne attribuiscono **9** a questa causa. La
+  differenza è **scritta e non risolta**: chi ripara la conta prima di toccare.
+  Bloccata da una scelta di Marco fra due strade opposte — o le pagine pubbliche
+  diventano davvero scure, o si dichiara che il marketing è chiaro sempre.
+- **200 · Il pulsante «Continua» si cancella sotto il mouse.**
+  `cockpit/resume-card.tsx:266` e `quest-panel.tsx:238`: a riposo una pastiglia
+  bianca con la scritta viola sopra la carta viola; sull'hover il fondo bianco
+  sparisce e resta viola su viola. Di giorno **6,11 → 1,09**. È il pulsante
+  d'azione principale del cruscotto: aspetta una scelta di colore.
+- **201 · L'intestazione del pannello d'aiuto non segue il tema.**
+  `help-assistant.tsx:121`, `from-violet-50 to-fuchsia-50` senza variante scura:
+  di notte il titolo esce a **1,01** e il testo secondario a 2,34. Quella coppia
+  di colori sta in **8 file**: in sette è il riempimento di un'anteprima mancante
+  e nessuno ci legge sopra — è legittimo; qui è una fascia **con del testo
+  sopra**. Aspetta una decisione sull'idioma.
+- **202 · Manca il ruolo «velo chiaro su superficie scura».** 48 righe usano un
+  token di testo come velo chiaro sopra fondi scuri e **fissi**. I pixel sono
+  giusti: manca un nome che oggi non esiste. ⚠️ E il ruolo «giusto» di oggi
+  sarebbe un **peggioramento** — dare `bg-background` al pomello degli
+  interruttori lo farebbe diventare un dischetto scuro su una pista grigia,
+  perché di notte `--background` è inchiostro. Debito di nomi, non difetto a
+  schermo. Elenco completo nel rapporto dei gemelli, §4a.
+- **203 · Il contrasto notturno a 1,08 non è stato trovato.** Le due sonde
+  arrivano al peggiore a **1,76**. Può stare sulle superfici che non guardano
+  (editor, cruscotto, `/video`, gli articoli del blog), dietro uno dei punti
+  ciechi dichiarati, o in uno stato che nessuna delle due apre. Si chiude dicendo
+  **dove si è guardato**, non «non esiste».
+- **204 · Nessuno misura la trama sulla tela vera.** Il cancello nuovo conta i
+  pixel dei **riquadri d'anteprima**. La lettera **disegnata da Fabric** con la
+  trama addosso — quella che l'utente esporta davvero — non la guarda nessuno. Il
+  22/8 l'ha ricordato due volte: il difetto delle quattro trame stava solo nella
+  facciata, quello del testo nero solo nel motivo vero.
+- **205 · Nove voci di debito già corrette da togliere.** `DEBITO_NOTO` tiene 9
+  firme diurne del 10/8 già riparate (`/beta` ×4, `/prova` ×1, `/rimuovi-sfondo`
+  ×3, `/roadmap` ×1) e stampa «toglila» a ogni corsa. Erano già stantie su
+  `486a676a`; toglierle avrebbe cambiato la parte diurna del file proprio nella
+  consegna che doveva dimostrare che il giorno non si era mosso. Lavoro piccolo,
+  rischio zero, in un commit suo.
+
+### 6 · La voce 196 si chiude
+
+**196 — «nelle Trame l'anteprima "Aa" non si vede» è CHIUSA**, in tre commit:
+`26160621` (le quattro trame), `1b1c2d7e` (il testo nero, dove `scurisci` è
+diventato `inchiostroDelMotivo`) e `a475f884` (il cancello). I criteri della voce
+erano due e sono verdi tutti e due: i quattro riquadri mostrano «Aa» con la trama
+addosso **in tutti e due i temi** (righe 247, puntini 133, quadretti 250, grana
+177 pixel su 7.200 di giorno), e **una prova conta i pixel e pretende che non
+siano zero**, così il difetto non può tornare in silenzio. ⚠️ Chiusa **non vuol
+dire pubblicata**: vedi §4.
+
+**E i tre gemelli di stasera NON aprono una voce nuova.** Sono la stessa famiglia
+già registrata la mattina con `57fd3d98`, e sono **riparati**: aprirla adesso
+vorrebbe dire mettere in coda un lavoro fatto, che è il difetto più caro di una
+tabella di priorità — manda a lavorare su qualcosa che non c'è più.
+
+### 7 · I cancelli
+
+`npx tsc --noEmit` pulito e `npm run lint` (`--max-warnings=0`) pulito su tutti e
+tre i cantieri. `npm run test:roadmap-consistency` verde. `check:grafica` con
+uscita **identica byte per byte** prima e dopo i gemelli, `colori_fuori_tema`
+fermo a **62** e nessuna misura peggiorata. `test:budgets` verde **dopo una build
+vera** — peso dell'editor **487.185 / 507.400** compressi, cioè venti kilobyte di
+margine: nessun tetto alzato. Due numeri derivati sono stati riallineati perché
+due cancelli li pretendono, e in tutti e due i casi il numero lo deriva lo script:
+le prove e2e **211 → 212** e le suite **21 → 22** in `docs/STATO.html`.
+
+⚠️ Una nota per chi riprende: durante il lavoro delle sonde `next build` ha
+**riscritto `tsconfig.json` da solo**, aggiungendo la cartella di build sua e
+riformattandolo. È stato ripristinato con `git checkout` e `tsc` è stato rifatto
+girare **dopo** il ripristino. Non è nel commit — ma se un giorno compare un
+`tsconfig.json` modificato che nessuno ha toccato, la causa è quella.
+
 
 ## 21 agosto 2026 - il viola che si legge di notte, il palcoscenico dello Studio Video, il Planner live sui token
 
