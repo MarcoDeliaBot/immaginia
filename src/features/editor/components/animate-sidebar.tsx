@@ -167,7 +167,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
     <aside
       data-testid="animate-sidebar"
       className={cn(
-        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-white",
+        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-card",
         !attivo && "hidden",
       )}
     >
@@ -175,7 +175,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
         <label className="block">
-          <span className="text-min font-medium text-slate-700">
+          <span className="text-min font-medium text-foreground">
             {t("animate.seconds")}: {durata}s
           </span>
           <input
@@ -203,7 +203,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
             type="button"
             data-testid="animate-stop"
             onClick={() => editor?.animStop()}
-            className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 p-2.5 text-[14px] transition hover:bg-slate-50"
+            className="flex items-center justify-center gap-2 rounded-xl border border-border p-2.5 text-[14px] transition hover:bg-muted"
           >
             <Square className="size-4" aria-hidden="true" /> {t("animate.stop")}
           </button>
@@ -212,7 +212,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
         {!objectId ? (
           <p
             data-testid="animate-noselection"
-            className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600"
+            className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground"
           >
             <Clapperboard className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
             {t("animate.select")}
@@ -226,12 +226,12 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
               ] as const
             ).map(([campo, etichetta, elenco, valore]) => (
               <label key={campo} className="block">
-                <span className="text-min font-medium text-slate-700">{etichetta}</span>
+                <span className="text-min font-medium text-foreground">{etichetta}</span>
                 <select
                   data-testid={`animate-${campo}`}
                   value={valore ?? "nessuna"}
                   onChange={(e) => void cambia({ [campo]: e.target.value as AnimKind })}
-                  className="mt-1 w-full rounded-xl border border-slate-200 p-2.5 text-[14px]"
+                  className="mt-1 w-full rounded-xl border border-border p-2.5 text-[14px]"
                 >
                   {elenco.map((k) => (
                     <option key={k} value={k}>
@@ -243,12 +243,12 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
             ))}
 
             <label className="block">
-              <span className="text-min font-medium text-slate-700">{t("animate.loop")}</span>
+              <span className="text-min font-medium text-foreground">{t("animate.loop")}</span>
               <select
                 data-testid="animate-loop"
                 value={anim?.loop ?? "nessuno"}
                 onChange={(e) => void cambia({ loop: e.target.value as LoopKind })}
-                className="mt-1 w-full rounded-xl border border-slate-200 p-2.5 text-[14px]"
+                className="mt-1 w-full rounded-xl border border-border p-2.5 text-[14px]"
               >
                 {CICLI.map((k) => (
                   <option key={k} value={k}>
@@ -259,7 +259,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
             </label>
 
             <label className="block">
-              <span className="text-min font-medium text-slate-700">
+              <span className="text-min font-medium text-foreground">
                 {t("animate.delay")}: {anim?.delay ?? 0}s
               </span>
               <input
@@ -281,7 +281,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
           data-testid="animate-export"
           disabled={inCorso}
           onClick={() => void scarica()}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 p-3 text-nota font-medium transition enabled:hover:bg-slate-50 disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-border p-3 text-nota font-medium transition enabled:hover:bg-muted disabled:opacity-50"
         >
           {inCorso ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -305,7 +305,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
           data-testid="animate-export-gif"
           disabled={inCorso}
           onClick={() => void scaricaGif()}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 p-3 text-nota font-medium transition enabled:hover:bg-slate-50 disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-border p-3 text-nota font-medium transition enabled:hover:bg-muted disabled:opacity-50"
         >
           {inCorso ? (
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -324,7 +324,7 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
           </p>
         )}
 
-        <p className="rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           {t("animate.tip")}
         </p>
       </div>

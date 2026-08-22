@@ -108,7 +108,7 @@ export const HelpAssistant = () => {
         onClick={() => setOpen((o) => !o)}
         title={t("help.button")}
         aria-label={t("help.button")}
-        className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-3 z-[67] grid size-12 place-items-center rounded-full grad-magia text-white shadow-lg transition hover:brightness-105 lg:bottom-4 lg:right-4 lg:z-[45]"
+        className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-3 z-[67] grid size-12 place-items-center rounded-full grad-magia text-primary-foreground shadow-lg transition hover:brightness-105 lg:bottom-4 lg:right-4 lg:z-[45]"
       >
         <Sparkles className="size-5" />
       </button>
@@ -116,7 +116,7 @@ export const HelpAssistant = () => {
       {open && (
         <div
           data-testid="help-panel"
-          className="fixed bottom-[calc(144px+env(safe-area-inset-bottom))] right-3 z-[67] flex max-h-[64vh] w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl lg:bottom-20 lg:right-4 lg:z-[46] lg:max-h-[74vh] lg:max-w-[calc(100vw-2rem)]"
+          className="fixed bottom-[calc(144px+env(safe-area-inset-bottom))] right-3 z-[67] flex max-h-[64vh] w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl lg:bottom-20 lg:right-4 lg:z-[46] lg:max-h-[74vh] lg:max-w-[calc(100vw-2rem)]"
         >
           {/* header */}
           <div className="flex items-center gap-2 px-4 py-3 border-b bg-gradient-to-r from-violet-50 to-fuchsia-50">
@@ -125,18 +125,18 @@ export const HelpAssistant = () => {
                 type="button"
                 data-testid="help-back"
                 onClick={back}
-                className="size-8 -ml-1 rounded-full hover:bg-white/70 flex items-center justify-center text-slate-600"
+                className="size-8 -ml-1 rounded-full hover:bg-primary-foreground/70 flex items-center justify-center text-muted-foreground"
                 aria-label={t("help.back")}
               >
                 <ChevronLeft className="size-5" />
               </button>
             ) : (
-              <span className="size-8 rounded-full grad-magia text-white flex items-center justify-center">
+              <span className="size-8 rounded-full grad-magia text-primary-foreground flex items-center justify-center">
                 <Sparkles className="size-4" />
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-[15px] font-semibold text-slate-800 leading-tight truncate">
+              <p className="text-[15px] font-semibold text-foreground leading-tight truncate">
                 {topic ? loc(topic.title, lang) : t("help.title")}
               </p>
               {!topic && (
@@ -149,7 +149,7 @@ export const HelpAssistant = () => {
               type="button"
               data-testid="help-close"
               onClick={() => setOpen(false)}
-              className="size-8 rounded-full hover:bg-white/70 flex items-center justify-center text-slate-500"
+              className="size-8 rounded-full hover:bg-primary-foreground/70 flex items-center justify-center text-muted-foreground"
               aria-label={t("common.close")}
             >
               <X className="size-4" />
@@ -160,7 +160,7 @@ export const HelpAssistant = () => {
           {!topic ? (
             <>
               <div className="p-3 border-b">
-                <div className="flex items-center gap-2 rounded-xl border bg-slate-50 px-3 h-10 focus-within:bg-white focus-within:border-primary/40 transition">
+                <div className="flex items-center gap-2 rounded-xl border bg-muted px-3 h-10 focus-within:bg-card focus-within:border-primary/40 transition">
                   <Search className="size-4 text-muted-foreground shrink-0" />
                   <input
                     data-testid="help-search"
@@ -179,11 +179,11 @@ export const HelpAssistant = () => {
                     onClick={startTour}
                     className="mb-1 w-full flex items-center gap-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-left transition hover:bg-primary/10"
                   >
-                    <span className="size-9 shrink-0 rounded-lg grad-magia text-white flex items-center justify-center">
+                    <span className="size-9 shrink-0 rounded-lg grad-magia text-primary-foreground flex items-center justify-center">
                       <PlayCircle className="size-[18px]" />
                     </span>
                     <span>
-                      <span className="block text-[14px] font-semibold text-slate-800">
+                      <span className="block text-[14px] font-semibold text-foreground">
                         {lang === "it" ? "Tour rapido di 30 secondi" : "30-second quick tour"}
                       </span>
                       <span className="block text-min text-muted-foreground">
@@ -203,12 +203,12 @@ export const HelpAssistant = () => {
                       type="button"
                       data-testid={`help-topic-${x.id}`}
                       onClick={() => setTopicId(x.id)}
-                      className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-slate-50 transition"
+                      className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-muted transition"
                     >
                       <span className="size-9 shrink-0 rounded-lg bg-primary/10 text-marchio-testo flex items-center justify-center">
                         <x.icon className="size-[18px]" />
                       </span>
-                      <span className="text-[14px] font-medium text-slate-700">
+                      <span className="text-[14px] font-medium text-foreground">
                         {loc(x.title, lang)}
                       </span>
                     </button>
@@ -225,7 +225,7 @@ export const HelpAssistant = () => {
                     <span className="size-6 shrink-0 rounded-full bg-primary/10 text-marchio-testo text-min font-semibold flex items-center justify-center">
                       {i + 1}
                     </span>
-                    <span className="text-[14px] text-slate-700 leading-relaxed">
+                    <span className="text-[14px] text-foreground leading-relaxed">
                       {loc(s, lang)}
                     </span>
                   </li>
@@ -240,7 +240,7 @@ export const HelpAssistant = () => {
                     "w-full h-11 rounded-xl text-[14px] font-medium inline-flex items-center justify-center gap-2 transition",
                     speakingId === topic.id
                       ? "bg-primary/10 text-marchio-testo"
-                      : "grad-magia text-white hover:brightness-105",
+                      : "grad-magia text-primary-foreground hover:brightness-105",
                   )}
                 >
                   {speakingId === topic.id ? (

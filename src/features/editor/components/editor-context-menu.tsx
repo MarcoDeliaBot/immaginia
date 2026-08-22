@@ -99,15 +99,15 @@ export const EditorContextMenu = ({
       type="button"
       data-testid={testid}
       onClick={() => run(onClick)}
-      className="w-full flex items-center gap-3 px-3.5 h-11 text-[15px] rounded-lg hover:bg-slate-100 transition text-left"
+      className="w-full flex items-center gap-3 px-3.5 h-11 text-[15px] rounded-lg hover:bg-muted transition text-left"
     >
-      <Icon className="size-[18px] text-slate-600 shrink-0" />
+      <Icon className="size-[18px] text-muted-foreground shrink-0" />
       <span className="flex-1 truncate">{label}</span>
       {kbd && <span className="text-xs text-muted-foreground">{kbd}</span>}
     </button>
   );
 
-  const Sep = () => <div className="my-1.5 h-px bg-slate-100" />;
+  const Sep = () => <div className="my-1.5 h-px bg-muted" />;
 
   // POSIZIONAMENTO INTELLIGENTE (UX, richiesta Marco 18/7): misura il menu
   // reale e, se sotto non c'è spazio, si APRE VERSO L'ALTO; se comunque non
@@ -138,7 +138,7 @@ export const EditorContextMenu = ({
     <div
       ref={ref}
       data-testid="canvas-context-menu"
-      className="fixed z-[90] w-[292px] rounded-2xl border bg-white shadow-xl p-2 max-h-[calc(100vh-16px)] overflow-y-auto overscroll-contain"
+      className="fixed z-[90] w-[292px] rounded-2xl border bg-card shadow-xl p-2 max-h-[calc(100vh-16px)] overflow-y-auto overscroll-contain"
       style={style}
       onContextMenu={(e) => e.preventDefault()}
     >
@@ -163,11 +163,11 @@ export const EditorContextMenu = ({
                   }
                   className="w-full flex items-center gap-3 px-3.5 h-11 text-[15px] rounded-lg hover:bg-rose-50 transition text-left"
                 >
-                  <span className="line-through decoration-rose-400 text-slate-400 shrink-0">
+                  <span className="line-through decoration-rose-400 text-muted-foreground shrink-0">
                     {f.word}
                   </span>
-                  <span className="text-slate-400">→</span>
-                  <span className="font-medium text-slate-800 truncate">
+                  <span className="text-muted-foreground">→</span>
+                  <span className="font-medium text-foreground truncate">
                     {f.suggestion}
                   </span>
                 </button>
@@ -182,10 +182,10 @@ export const EditorContextMenu = ({
                       if (editor?.canvas) addCustomWord(editor.canvas, w);
                     })
                   }
-                  className="w-full flex items-center gap-2.5 px-3.5 h-11 text-[15px] rounded-lg hover:bg-slate-100 transition text-left"
+                  className="w-full flex items-center gap-2.5 px-3.5 h-11 text-[15px] rounded-lg hover:bg-muted transition text-left"
                 >
-                  <BookPlus className="size-4 shrink-0 text-slate-500" />
-                  <span className="truncate text-slate-700">
+                  <BookPlus className="size-4 shrink-0 text-muted-foreground" />
+                  <span className="truncate text-foreground">
                     {t("ctx.addWord", { word: w })}
                   </span>
                 </button>
@@ -242,7 +242,7 @@ export const EditorContextMenu = ({
                 aria-label={dir}
                 data-testid={`ctx-align-${dir}`}
                 onClick={() => run(() => editor?.alignObjects(dir as any))}
-                className="size-10 rounded-lg border flex items-center justify-center text-slate-600 hover:border-primary/50 hover:text-marchio-testo transition"
+                className="size-10 rounded-lg border flex items-center justify-center text-muted-foreground hover:border-primary/50 hover:text-marchio-testo transition"
               >
                 <Icon className="size-[18px]" />
               </button>

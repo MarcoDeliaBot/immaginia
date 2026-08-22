@@ -175,10 +175,10 @@ export const ProjectDock = ({
       {panel === "notes" && (
         <div
           data-testid="notes-panel"
-          className="max-h-[52vh] w-[calc(100vw-24px)] max-w-[340px] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
+          className="max-h-[52vh] w-[calc(100vw-24px)] max-w-[340px] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
-            <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
+            <h4 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
               <NotebookPen className="size-4 text-marchio-testo" />
               {t("dock.notesTitle")}
             </h4>
@@ -196,7 +196,7 @@ export const ProjectDock = ({
                 type="button"
                 aria-label="close"
                 onClick={() => setPanel(null)}
-                className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+                className="rounded-md p-1 text-muted-foreground hover:bg-muted"
               >
                 <X className="size-4" />
               </button>
@@ -229,7 +229,7 @@ export const ProjectDock = ({
                     data-testid="notes-add"
                     disabled={!draft.trim() || addNote.isPending}
                     onClick={submitDraft}
-                    className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-[13px] font-medium text-white disabled:opacity-50"
+                    className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-[13px] font-medium text-primary-foreground disabled:opacity-50"
                   >
                     {addNote.isPending ? (
                       <Loader2 className="size-3.5 animate-spin" />
@@ -269,7 +269,7 @@ export const ProjectDock = ({
                             <button
                               type="button"
                               onClick={() => setEditingId(null)}
-                              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
+                              className="rounded-md p-1.5 text-muted-foreground hover:bg-muted"
                             >
                               <X className="size-4" />
                             </button>
@@ -288,7 +288,7 @@ export const ProjectDock = ({
                         </div>
                       ) : (
                         <>
-                          <p className="whitespace-pre-wrap text-min leading-snug text-slate-800">
+                          <p className="whitespace-pre-wrap text-min leading-snug text-foreground">
                             {n.text}
                           </p>
                           <div className="mt-1 flex items-center justify-between">
@@ -303,7 +303,7 @@ export const ProjectDock = ({
                                   setEditingId(n.id);
                                   setEditingText(n.text);
                                 }}
-                                className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+                                className="rounded-md p-1 text-muted-foreground hover:bg-muted"
                               >
                                 <Pencil className="size-3.5" />
                               </button>
@@ -311,7 +311,7 @@ export const ProjectDock = ({
                                 type="button"
                                 data-testid={`note-del-${n.id}`}
                                 onClick={() => deleteNote.mutate(n.id)}
-                                className="rounded-md p-1 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                                className="rounded-md p-1 text-muted-foreground hover:bg-red-50 hover:text-red-600"
                               >
                                 <Trash2 className="size-3.5" />
                               </button>
@@ -332,10 +332,10 @@ export const ProjectDock = ({
       {panel === "log" && (
         <div
           data-testid="project-log"
-          className="max-h-[46vh] w-[calc(100vw-24px)] max-w-[320px] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
+          className="max-h-[46vh] w-[calc(100vw-24px)] max-w-[320px] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
-            <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
+            <h4 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
               <History className="size-4 text-marchio-testo" />
               {t("dock.historyTitle")}
             </h4>
@@ -343,7 +343,7 @@ export const ProjectDock = ({
               type="button"
               aria-label="close"
               onClick={() => setPanel(null)}
-              className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+              className="rounded-md p-1 text-muted-foreground hover:bg-muted"
             >
               <X className="size-4" />
             </button>
@@ -363,15 +363,15 @@ export const ProjectDock = ({
               {rows.map((r) => (
                 <li
                   key={r.id}
-                  className="flex items-baseline gap-2.5 rounded-lg px-2 py-1.5 hover:bg-slate-50"
+                  className="flex items-baseline gap-2.5 rounded-lg px-2 py-1.5 hover:bg-muted"
                 >
                   <span className="shrink-0 tabular-nums text-[12px] text-muted-foreground">
                     {fmt(r.createdAt)}
                   </span>
-                  <span className="text-[13px] text-slate-700">
+                  <span className="text-[13px] text-foreground">
                     {label(r.action)}
                     {r.meta ? (
-                      <span className="font-medium text-slate-900"> · {r.meta}</span>
+                      <span className="font-medium text-foreground"> · {r.meta}</span>
                     ) : null}
                   </span>
                 </li>
@@ -382,7 +382,7 @@ export const ProjectDock = ({
       )}
 
       {/* ── barretta strumenti ── */}
-      <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border bg-white p-1 shadow-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border bg-card p-1 shadow-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           data-testid="dock-note"
@@ -391,7 +391,7 @@ export const ProjectDock = ({
             "relative flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
             panel === "notes"
               ? "bg-amber-100 text-amber-800"
-              : "text-slate-700 hover:bg-amber-50 hover:text-amber-700",
+              : "text-foreground hover:bg-amber-50 hover:text-amber-700",
           )}
           title={t("dock.notesTitle")}
         >
@@ -400,13 +400,13 @@ export const ProjectDock = ({
           {!demo && notes.length > 0 && (
             <span
               data-testid="notes-badge"
-              className="ml-0.5 rounded-full bg-amber-500 px-1.5 text-[11px] font-bold leading-[18px] text-white"
+              className="ml-0.5 rounded-full bg-amber-500 px-1.5 text-[11px] font-bold leading-[18px] text-primary-foreground"
             >
               {notes.length}
             </span>
           )}
         </button>
-        <div className="h-6 w-px bg-slate-200" />
+        <div className="h-6 w-px bg-muted" />
         <button
           type="button"
           data-testid="dock-history"
@@ -415,7 +415,7 @@ export const ProjectDock = ({
             "flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
             panel === "log"
               ? "bg-primary/10 text-marchio-testo"
-              : "text-slate-700 hover:bg-slate-100",
+              : "text-foreground hover:bg-muted",
           )}
         >
           <History className="size-[18px]" />

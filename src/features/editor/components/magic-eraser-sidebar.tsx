@@ -268,7 +268,7 @@ export const MagicEraserSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "magic-eraser" ? "visible" : "hidden",
       )}
     >
@@ -290,7 +290,7 @@ export const MagicEraserSidebar = ({
         <ScrollArea>
           <div className="p-4 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="bg-emerald-500 text-white text-[13px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
+              <span className="bg-emerald-500 text-primary-foreground text-[13px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
                 {t("magicEraser.freeBadge")}
               </span>
               <span className="text-[13px] text-muted-foreground">
@@ -365,7 +365,7 @@ export const MagicEraserSidebar = ({
                 onClick={onErase}
                 disabled={!hasMask || working}
                 data-testid="eraser-apply"
-                className="flex-1 grad-magia text-white hover:brightness-105"
+                className="flex-1 grad-magia text-primary-foreground hover:brightness-105"
               >
                 {working ? (
                   <Loader className="size-4 animate-spin" />

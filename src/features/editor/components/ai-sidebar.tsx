@@ -389,7 +389,7 @@ export const AiSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "ai" ? "visible" : "hidden",
       )}
     >
@@ -400,11 +400,11 @@ export const AiSidebar = ({
       <ScrollArea>
         {mode === "menu" && (
           <div className="p-4 space-y-3">
-            <div className="grad-magia text-white rounded-xl p-4">
+            <div className="grad-magia text-primary-foreground rounded-xl p-4">
               <div className="flex items-center gap-2 font-semibold">
                 <Sparkles className="size-4" /> {t("ai.hub.title")}
               </div>
-              <p className="text-xs text-white/85 mt-1">
+              <p className="text-xs text-primary-foreground/85 mt-1">
                 {t("ai.hub.pick")}
               </p>
             </div>
@@ -483,7 +483,7 @@ export const AiSidebar = ({
             >
               <ChevronLeft className="size-4" /> {t("common.back")}
             </button>
-            <p className="text-nota font-semibold text-slate-800">
+            <p className="text-nota font-semibold text-foreground">
               {t("ai.switch.title")}
             </p>
             <p className="text-[13px] text-muted-foreground leading-snug">
@@ -520,7 +520,7 @@ export const AiSidebar = ({
                 value={swLang}
                 onChange={(e) => setSwLang(e.target.value)}
                 data-testid="msw-lang"
-                className="w-full h-10 rounded-xl border px-3 text-[14px] bg-white outline-none focus:border-primary/50"
+                className="w-full h-10 rounded-xl border px-3 text-[14px] bg-card outline-none focus:border-primary/50"
               >
                 <option value="">{t("ai.switch.none")}</option>
                 <option value="italiano">Italiano</option>
@@ -531,7 +531,7 @@ export const AiSidebar = ({
               </select>
             </div>
             <Button
-              className="w-full grad-magia text-white hover:brightness-105 h-11 text-[14px]"
+              className="w-full grad-magia text-primary-foreground hover:brightness-105 h-11 text-[14px]"
               disabled={!swPreset || swBusy}
               data-testid="magic-switch-apply"
               onClick={runMagicSwitch}
@@ -572,7 +572,7 @@ export const AiSidebar = ({
               <Button
                 disabled={magic.isPending}
                 type="submit"
-                className="w-full grad-magia text-white hover:brightness-105"
+                className="w-full grad-magia text-primary-foreground hover:brightness-105"
               >
                 {magic.isPending ? (
                   <Loader className="size-4 animate-spin" />
@@ -629,7 +629,7 @@ export const AiSidebar = ({
                 disabled={deck.isPending}
                 type="submit"
                 data-testid="deck-generate"
-                className="w-full grad-magia text-white hover:brightness-105"
+                className="w-full grad-magia text-primary-foreground hover:brightness-105"
               >
                 {deck.isPending ? (
                   <Loader className="size-4 animate-spin" />
@@ -715,7 +715,7 @@ export const AiSidebar = ({
               <Button
                 disabled={generate.isPending}
                 type="submit"
-                className="w-full grad-magia text-white hover:brightness-105"
+                className="w-full grad-magia text-primary-foreground hover:brightness-105"
               >
                 {generate.isPending ? (
                   <Loader className="size-4 animate-spin" />
@@ -751,7 +751,7 @@ export const AiSidebar = ({
               <Button
                 disabled={write.isPending}
                 type="submit"
-                className="w-full grad-magia text-white hover:brightness-105"
+                className="w-full grad-magia text-primary-foreground hover:brightness-105"
               >
                 {write.isPending ? (
                   <Loader className="size-4 animate-spin" />

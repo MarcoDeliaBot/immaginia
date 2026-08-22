@@ -66,7 +66,7 @@ export const CollapsibleSection = ({
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-2 text-left"
       >
-        <h4 className="text-[15px] font-semibold text-slate-800">{title}</h4>
+        <h4 className="text-[15px] font-semibold text-foreground">{title}</h4>
         <span className="flex min-w-0 shrink items-center gap-1.5">
           {/* Il sommario si vede solo da chiusa: da aperta il valore è lì
               sotto, e ripeterlo due volte a mezzo centimetro di distanza è
@@ -74,13 +74,13 @@ export const CollapsibleSection = ({
           {!open && sommario && (
             <span
               data-testid={`sec-${id}-sommario`}
-              className="truncate text-[13px] text-slate-500"
+              className="truncate text-[13px] text-muted-foreground"
             >
               {sommario}
             </span>
           )}
           <ChevronDown
-            className={cn("size-4 shrink-0 text-slate-400 transition", !open && "-rotate-90")}
+            className={cn("size-4 shrink-0 text-muted-foreground transition", !open && "-rotate-90")}
           />
         </span>
       </button>

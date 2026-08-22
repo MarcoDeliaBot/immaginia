@@ -114,14 +114,14 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
     <aside
       data-testid="pen-sidebar"
       className={cn(
-        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-white",
+        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-card",
         !attivo && "hidden",
       )}
     >
       <ToolSidebarHeader title={t("pen.title")} description={t("pen.desc")} />
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           <PenTool className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           <span>
             {t("pen.how.click")}
@@ -133,7 +133,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
         </p>
 
         <div>
-          <p className="mb-1.5 text-min font-medium text-slate-700">{t("pen.color")}</p>
+          <p className="mb-1.5 text-min font-medium text-foreground">{t("pen.color")}</p>
           <div className="flex flex-wrap gap-2">
             {COLORI.map((c) => (
               <button
@@ -146,7 +146,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
                 style={{ backgroundColor: c }}
                 className={cn(
                   "size-8 rounded-full border-2 transition",
-                  colore === c ? "border-primary ring-2 ring-primary/30" : "border-slate-200",
+                  colore === c ? "border-primary ring-2 ring-primary/30" : "border-border",
                 )}
               />
             ))}
@@ -154,7 +154,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
         </div>
 
         <label className="block">
-          <span className="text-min font-medium text-slate-700">
+          <span className="text-min font-medium text-foreground">
             {t("pen.width")}: {spessore}
           </span>
           <input
@@ -168,7 +168,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
           />
         </label>
 
-        <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3">
+        <label className="flex items-start gap-3 rounded-xl border border-border p-3">
           <input
             type="checkbox"
             checked={riempi}
@@ -176,17 +176,17 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
             onChange={(e) => setRiempi(e.target.checked)}
             className="mt-0.5 size-4"
           />
-          <span className="text-min leading-6 text-slate-700">
+          <span className="text-min leading-6 text-foreground">
             {t("pen.fill")}
             {/* Il riempimento vale solo sui tracciati chiusi: uno aperto
                 riempito «taglia» da solo l'apertura e sembra un errore. */}
-            <span className="block text-min text-slate-500">{t("pen.fill.hint")}</span>
+            <span className="block text-min text-muted-foreground">{t("pen.fill.hint")}</span>
           </span>
         </label>
 
         <p
           data-testid="pen-count"
-          className="rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600"
+          className="rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground"
         >
           {stato.chiuso
             ? t("pen.state.closed", { n: String(stato.punti) })
@@ -199,7 +199,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
             data-testid="pen-undo"
             disabled={!stato.punti}
             onClick={() => editorRef.current?.penUndoNode()}
-            className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 p-2.5 text-[14px] transition enabled:hover:bg-slate-50 disabled:opacity-40"
+            className="flex items-center justify-center gap-2 rounded-xl border border-border p-2.5 text-[14px] transition enabled:hover:bg-muted disabled:opacity-40"
           >
             <CornerUpLeft className="size-4" aria-hidden="true" /> {t("pen.undo")}
           </button>
@@ -213,7 +213,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
               ed.penEnd();
               ed.penBegin(stileRef.current);
             }}
-            className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 p-2.5 text-[14px] transition enabled:hover:bg-slate-50 disabled:opacity-40"
+            className="flex items-center justify-center gap-2 rounded-xl border border-border p-2.5 text-[14px] transition enabled:hover:bg-muted disabled:opacity-40"
           >
             <X className="size-4" aria-hidden="true" /> {t("pen.clear")}
           </button>
@@ -229,7 +229,7 @@ export const PenSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =>
           <Check className="size-4" aria-hidden="true" /> {t("pen.commit")}
         </button>
 
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           <Spline className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           <span>
             {t("pen.tip.toggle")}

@@ -42,7 +42,7 @@ export const PresenterMode = ({ images, onClose }: PresenterModeProps) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black flex items-center justify-center select-none"
+      className="fixed inset-0 z-[100] bg-palcoscenico flex items-center justify-center select-none"
       data-testid="presenter-mode"
       onClick={next}
     >
@@ -56,7 +56,7 @@ export const PresenterMode = ({ images, onClose }: PresenterModeProps) => {
       <button
         type="button"
         aria-label={t("presenter.exit")}
-        className="absolute top-4 right-4 text-white/60 hover:text-white transition"
+        className="absolute top-4 right-4 text-su-palcoscenico hover:text-primary-foreground transition"
         onClick={(e) => {
           e.stopPropagation();
           onClose();
@@ -64,10 +64,10 @@ export const PresenterMode = ({ images, onClose }: PresenterModeProps) => {
       >
         <X className="size-7" />
       </button>
-      <div className="absolute bottom-4 right-6 text-white/70 text-sm tabular-nums">
+      <div className="absolute bottom-4 right-6 text-su-palcoscenico text-sm tabular-nums">
         {index + 1} / {images.length}
       </div>
-      <div className="absolute bottom-4 left-6 text-white/40 text-xs">
+      <div className="absolute bottom-4 left-6 text-su-palcoscenico text-xs">
         {t("presenter.hint")}
       </div>
     </div>

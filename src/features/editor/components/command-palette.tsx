@@ -77,11 +77,11 @@ export const CommandPalette = ({ comandi, onClose }: Props) => {
   return (
     <div
       data-testid="command-palette"
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/40 p-4 pt-[12vh]"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-[var(--sovrapposizione)] p-4 pt-[12vh]"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <input
@@ -108,7 +108,7 @@ export const CommandPalette = ({ comandi, onClose }: Props) => {
             }
           }}
           placeholder={t("common.search")}
-          className="w-full border-b border-slate-200 px-5 py-4 text-[16px] outline-none placeholder:text-slate-400"
+          className="w-full border-b border-border px-5 py-4 text-[16px] outline-none placeholder:text-muted-foreground"
         />
         <ul className="max-h-[52vh] overflow-y-auto py-1.5">
           {trovati.map((c, i) => (
@@ -120,18 +120,18 @@ export const CommandPalette = ({ comandi, onClose }: Props) => {
                 onMouseEnter={() => setScelto(i)}
                 onClick={() => esegui(c)}
                 className={`flex w-full flex-col items-start gap-0.5 px-5 py-2.5 text-left transition ${
-                  i === indice ? "bg-primary/10" : "hover:bg-slate-50"
+                  i === indice ? "bg-primary/10" : "hover:bg-muted"
                 }`}
               >
-                <span className="text-[15px] font-medium text-slate-900">{c.etichetta}</span>
-                {c.nota && <span className="text-[13px] text-slate-500">{c.nota}</span>}
+                <span className="text-[15px] font-medium text-foreground">{c.etichetta}</span>
+                {c.nota && <span className="text-[13px] text-muted-foreground">{c.nota}</span>}
               </button>
             </li>
           ))}
           {trovati.length === 0 && (
             // Un elenco vuoto senza parole sembra un guasto. Si riusa
             // l'etichetta della ricerca: nessuna chiave nuova, e il senso c'è.
-            <li className="px-5 py-6 text-center text-[14px] text-slate-500">
+            <li className="px-5 py-6 text-center text-[14px] text-muted-foreground">
               {t("common.search")} — 0
             </li>
           )}

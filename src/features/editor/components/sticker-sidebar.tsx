@@ -78,7 +78,7 @@ export const StickerSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "stickers" ? "visible" : "hidden",
       )}
     >
@@ -114,7 +114,7 @@ export const StickerSidebar = ({
               className={cn(
                 "text-[13px] rounded-full border px-2.5 py-1 transition",
                 category === c.value
-                  ? "border-primary bg-primary text-white"
+                  ? "border-primary bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
               )}
             >

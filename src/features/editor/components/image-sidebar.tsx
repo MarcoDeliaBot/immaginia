@@ -139,7 +139,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "images" ? "visible" : "hidden"
       )}
     >
@@ -363,7 +363,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
                     target="_blank"
                     href={`${image.user?.links?.html || image.links.html}${UTM}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-white hover:underline p-1 bg-black/50 text-left"
+                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-primary-foreground hover:underline p-1 bg-palcoscenico/50 text-left"
                   >
                     {image.user.name}
                   </Link>

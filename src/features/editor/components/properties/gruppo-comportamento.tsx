@@ -56,7 +56,7 @@ export const GruppoComportamento = ({
 
       <Section id="linkA11y" title={t("props.linkA11y")}>
         <div className="space-y-1.5">
-          <label className="text-[13px] font-medium text-slate-600">{t("props.link")}</label>
+          <label className="text-[13px] font-medium text-muted-foreground">{t("props.link")}</label>
           <Input
             value={link}
             onChange={(e) => setLink(e.target.value)}
@@ -75,7 +75,7 @@ export const GruppoComportamento = ({
           <PageLinkField editor={editor} selected={selected} label={t("pages.page")} />
         )}
         <div className="space-y-1.5">
-          <label className="text-[13px] font-medium text-slate-600">{t("props.altText")}</label>
+          <label className="text-[13px] font-medium text-muted-foreground">{t("props.altText")}</label>
           <Input
             value={alt}
             onChange={(e) => setAlt(e.target.value)}
@@ -109,7 +109,7 @@ export const GruppoComportamento = ({
             setShowInExport(next);
             editor?.setShowInExport(next);
           }}
-          className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-left transition hover:border-primary/50"
+          className="flex w-full items-center justify-between gap-3 rounded-lg border border-border px-3 py-2.5 text-left transition hover:border-primary/50"
         >
           <span className="block text-[13px] leading-4 text-muted-foreground">
             {t("fx.showInExportHelp")}
@@ -118,12 +118,12 @@ export const GruppoComportamento = ({
             aria-hidden="true"
             className={cn(
               "relative h-6 w-11 shrink-0 rounded-full transition-colors",
-              showInExport ? "bg-primary" : "bg-slate-300",
+              showInExport ? "bg-primary" : "bg-muted-foreground/30",
             )}
           >
             <span
               className={cn(
-                "absolute top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform",
+                "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow-sm transition-transform",
                 showInExport ? "translate-x-[22px]" : "translate-x-0.5",
               )}
             />

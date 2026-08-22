@@ -108,9 +108,9 @@ const Cursore = ({
   formatta?: (v: number) => string;
 }) => (
   <label className="mt-3 block">
-    <span className="flex items-baseline justify-between text-min font-medium text-slate-700">
+    <span className="flex items-baseline justify-between text-min font-medium text-foreground">
       {etichetta}
-      <span className="text-[13px] text-slate-500">{formatta ? formatta(valore) : valore}</span>
+      <span className="text-[13px] text-muted-foreground">{formatta ? formatta(valore) : valore}</span>
     </span>
     <input
       type="range"
@@ -138,7 +138,7 @@ const Interruttore = ({
   onChange: (v: boolean) => void;
 }) => (
   <label className="mt-3 flex items-center justify-between gap-2">
-    <span className="text-min font-medium text-slate-700">{etichetta}</span>
+    <span className="text-min font-medium text-foreground">{etichetta}</span>
     <button
       type="button"
       role="switch"
@@ -148,12 +148,12 @@ const Interruttore = ({
       onClick={() => onChange(!attivo)}
       className={cn(
         "relative h-6 w-11 shrink-0 rounded-full transition",
-        attivo ? "bg-primary" : "bg-slate-300",
+        attivo ? "bg-primary" : "bg-muted-foreground/30",
       )}
     >
       <span
         className={cn(
-          "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+          "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
           attivo ? "left-[22px]" : "left-0.5",
         )}
       />
@@ -293,7 +293,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                 }
                 className={cn(
                   "min-h-11 rounded-lg border px-3 text-[14px] font-medium transition",
-                  attivo ? "border-primary bg-primary text-white" : "text-slate-700 hover:border-primary/50",
+                  attivo ? "border-primary bg-primary text-primary-foreground" : "text-foreground hover:border-primary/50",
                 )}
               >
                 {t(chiave)}
@@ -322,8 +322,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                 className={cn(
                   "rounded-full border px-2.5 py-1 text-[13px] font-medium transition",
                   categoria === c
-                    ? "border-primary bg-primary text-white"
-                    : "text-slate-600 hover:border-primary/50",
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:border-primary/50",
                 )}
               >
                 {t(c === "all" ? "bc.cat.all" : CHIAVE_CATEGORIA[c])}
@@ -346,7 +346,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary",
                     attiva
                       ? "border-primary bg-primary/10 text-marchio-testo"
-                      : "text-slate-700 hover:border-primary/50",
+                      : "text-foreground hover:border-primary/50",
                   )}
                 >
                   <Miniatura sagoma={s} />
@@ -365,7 +365,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
       {/* ── Logo personalizzato ── */}
       {usaLogo && (
         <section className="rounded-xl border p-3">
-          <p className="text-[13px] leading-5 text-slate-600">{t("bc.logoNote")}</p>
+          <p className="text-[13px] leading-5 text-muted-foreground">{t("bc.logoNote")}</p>
           <input
             ref={fileRef}
             type="file"
@@ -398,23 +398,23 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
             }}
             className={cn(
               "mt-2 rounded-lg border-2 border-dashed p-2 transition",
-              sopra ? "border-slate-900 bg-slate-50" : "border-transparent",
+              sopra ? "border-slate-900 bg-muted" : "border-transparent",
             )}
           >
             <button
               type="button"
               data-testid="bc-logo-carica"
               onClick={() => fileRef.current?.click()}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2.5 text-[14px] font-medium text-white"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-3 py-2.5 text-[14px] font-medium text-background"
             >
               {caricando ? <Loader className="size-4 animate-spin" aria-hidden /> : <ImageUp className="size-4" aria-hidden />}
               {forma?.originalFileName ? t("bc.logoReplace") : t("bc.logoUpload")}
             </button>
-            <p className="mt-1 text-center text-[13px] leading-5 text-slate-500">
+            <p className="mt-1 text-center text-[13px] leading-5 text-muted-foreground">
               {t("bc.logoDrop")}
             </p>
           </div>
-          <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("bc.logoHint")}</p>
+          <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("bc.logoHint")}</p>
 
           {erroreFile && (
             <p data-testid="bc-logo-errore" role="alert" className="mt-2 text-min leading-6 text-rose-600">
@@ -429,7 +429,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
 
           {forma?.originalFileName && (
             <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2">
-              <span className="truncate text-min text-slate-700" data-testid="bc-logo-nome">
+              <span className="truncate text-min text-foreground" data-testid="bc-logo-nome">
                 {forma.originalFileName}
               </span>
               <button
@@ -437,7 +437,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                 aria-label={t("bc.logoRemove")}
                 data-testid="bc-logo-rimuovi"
                 onClick={() => onChange({ styleId: "onda", category: "geometric", customShape: undefined })}
-                className="shrink-0 rounded-md border p-1.5 text-slate-600 transition hover:border-rose-400 hover:text-rose-600"
+                className="shrink-0 rounded-md border p-1.5 text-muted-foreground transition hover:border-rose-400 hover:text-rose-600"
               >
                 <Trash2 className="size-4" aria-hidden />
               </button>
@@ -455,7 +455,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
               )}`}
               className="mt-4"
             >
-              <h4 className="text-[14px] font-semibold text-slate-800">{t("bc.applyMode")}</h4>
+              <h4 className="text-[14px] font-semibold text-foreground">{t("bc.applyMode")}</h4>
               <div className="grid grid-cols-2 gap-2">
                 {([
                   ["silhouette", "bc.apply.silhouette"],
@@ -470,8 +470,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                     className={cn(
                       "min-h-10 rounded-lg border px-2 text-[13px] font-medium transition",
                       forma.applicationMode === id
-                        ? "border-primary bg-primary text-white"
-                        : "text-slate-700 hover:border-primary/50",
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "text-foreground hover:border-primary/50",
                     )}
                   >
                     {t(chiave)}
@@ -479,7 +479,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                 ))}
               </div>
 
-              <h4 className="pt-2 text-[14px] font-semibold text-slate-800">{t("bc.fit")}</h4>
+              <h4 className="pt-2 text-[14px] font-semibold text-foreground">{t("bc.fit")}</h4>
               <div className="grid grid-cols-3 gap-2">
                 {([
                   ["contain", "bc.fit.contain"],
@@ -495,8 +495,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                     className={cn(
                       "min-h-10 rounded-lg border px-2 text-[13px] font-medium transition",
                       forma.fit === id
-                        ? "border-primary bg-primary text-white"
-                        : "text-slate-700 hover:border-primary/50",
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "text-foreground hover:border-primary/50",
                     )}
                   >
                     {t(chiave)}
@@ -596,7 +596,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
           formatta={(v) => `${(v / 10).toFixed(1)}×`}
           onChange={(v) => onChange({ artHeight: v / 10 })}
         />
-        <p className="text-[13px] leading-5 text-slate-500">{t("bc.artHeightNote")}</p>
+        <p className="text-[13px] leading-5 text-muted-foreground">{t("bc.artHeightNote")}</p>
         {/* ⚠️ LA DISTANZA STA QUI, accanto all'altezza, e non fra le
             «Regolazioni del logo»: sono le due misure che decidono come sta il
             disegno sopra il codice, e separarle vorrebbe dire cercarle in due
@@ -651,8 +651,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
               className={cn(
                 "min-h-10 rounded-lg border px-2 text-[13px] font-medium transition",
                 Math.abs(config.protectedZoneRatio - p.ratio) < 0.001
-                  ? "border-primary bg-primary text-white"
-                  : "text-slate-700 hover:border-primary/50",
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "text-foreground hover:border-primary/50",
               )}
             >
               {t(`bc.zone.${p.id}` as TranslationKey)}
@@ -660,8 +660,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
             </button>
           ))}
         </div>
-        <p className="text-[13px] leading-5 text-slate-500">{t("bc.zoneNote")}</p>
-        <p className="text-[13px] leading-5 text-slate-500">{t("bc.printNote")}</p>
+        <p className="text-[13px] leading-5 text-muted-foreground">{t("bc.zoneNote")}</p>
+        <p className="text-[13px] leading-5 text-muted-foreground">{t("bc.printNote")}</p>
       </CollapsibleSection>
 
       {/* ── Colori e sfondo ── */}
@@ -693,7 +693,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                     <span key={c} className="flex-1" style={{ backgroundColor: c }} />
                   ))}
                 </span>
-                <span className="mt-1 block truncate text-[12px] leading-4 text-slate-600">
+                <span className="mt-1 block truncate text-[12px] leading-4 text-muted-foreground">
                   {t(p.labelKey)}
                 </span>
               </button>
@@ -701,7 +701,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
           })}
         </div>
 
-        <h4 className="pt-2 text-[14px] font-semibold text-slate-800">{t("bc.background")}</h4>
+        <h4 className="pt-2 text-[14px] font-semibold text-foreground">{t("bc.background")}</h4>
         <div className="grid grid-cols-2 gap-2" data-testid="bc-sfondo">
           {([
             ["#ffffff", "bc.bgWhite"],
@@ -716,8 +716,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
               className={cn(
                 "min-h-10 rounded-lg border px-2 text-[13px] font-medium transition",
                 config.backgroundColor === valore
-                  ? "border-primary bg-primary text-white"
-                  : "text-slate-700 hover:border-primary/50",
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "text-foreground hover:border-primary/50",
               )}
             >
               {t(chiave)}

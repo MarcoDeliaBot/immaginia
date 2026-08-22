@@ -376,7 +376,7 @@ export const LayersSidebar = ({
             "group relative flex items-center gap-1 rounded-xl py-1.5 pl-1 pr-1.5 transition",
             isActive
               ? "bg-primary/10 ring-2 ring-primary/60"
-              : "bg-slate-100 hover:bg-slate-200/70",
+              : "bg-muted hover:bg-primary/10",
             draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
             !o.visible && "opacity-60",
             dragIdx === index && index !== null && "opacity-50",
@@ -398,7 +398,7 @@ export const LayersSidebar = ({
           <span
             data-testid="layer-grip"
             style={{ touchAction: "none" }}
-            className="-my-1 shrink-0 cursor-grab px-1 py-2 text-slate-400 group-hover:text-slate-500 active:cursor-grabbing"
+            className="-my-1 shrink-0 cursor-grab px-1 py-2 text-muted-foreground group-hover:text-muted-foreground active:cursor-grabbing"
           onPointerDown={(e) => {
             // Il mouse ha gia' il trascinamento HTML5: qui si copre cio' che
             // quello non raggiunge — dito e penna.
@@ -442,7 +442,7 @@ export const LayersSidebar = ({
             <button
               onClick={(e) => { e.stopPropagation(); toggleExpand(o); }}
               data-testid="layer-expand"
-              className="grid size-5 shrink-0 place-items-center rounded text-slate-500 hover:text-slate-800"
+              className="grid size-5 shrink-0 place-items-center rounded text-muted-foreground hover:text-foreground"
               aria-label={isOpen ? t("layers.up") : t("layers.down")}
             >
               {isOpen ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
@@ -462,7 +462,7 @@ export const LayersSidebar = ({
                 if (e.key === "Escape") setEditing(null);
               }}
               maxLength={40}
-              className="min-w-0 flex-1 rounded border border-primary/50 bg-white px-1.5 py-1 text-[13px] outline-none"
+              className="min-w-0 flex-1 rounded border border-primary/50 bg-card px-1.5 py-1 text-[13px] outline-none"
             />
           ) : (
             /* ANTEPRIMA GRANDE e leggibile: sfondo grigio medio (regge testo bianco) */
@@ -478,20 +478,20 @@ export const LayersSidebar = ({
                    e resta nitido a qualunque zoom del browser. */
                 <span
                   data-testid="layer-text"
-                  className="max-w-[92%] truncate px-2 text-[15px] font-semibold leading-none text-slate-900"
+                  className="max-w-[92%] truncate px-2 text-[15px] font-semibold leading-none text-foreground"
                 >
                   {layerPreviewText((o as { text?: string }).text ?? "")}
                 </span>
               ) : thumb ? (
                 <ImgSemplice src={thumb} className="max-h-[38px] max-w-[88%] object-contain" />
               ) : (
-                <span className="flex items-center gap-1.5 text-slate-700">
+                <span className="flex items-center gap-1.5 text-foreground">
                   <Icon className="size-4" />
                   <span className="truncate text-[13px] font-medium">{labelFor(o)}</span>
                 </span>
               )}
               {customName && (
-                <span className="absolute left-1 top-1 max-w-[70%] truncate rounded bg-white/85 px-1 text-[10px] font-medium text-slate-600">
+                <span className="absolute left-1 top-1 max-w-[70%] truncate rounded bg-card/85 px-1 text-[10px] font-medium text-muted-foreground">
                   {customName}
                 </span>
               )}
@@ -504,19 +504,19 @@ export const LayersSidebar = ({
           )}
 
           {/* azioni su hover (chip bianca per restare leggibili sopra l'anteprima) */}
-          <div className="absolute right-1.5 flex items-center gap-0.5 rounded-lg bg-white/95 px-0.5 opacity-0 shadow-sm ring-1 ring-slate-200 transition group-hover:opacity-100">
-            <button onClick={(e) => { e.stopPropagation(); startRename(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={t("layers.rename")}><Pencil className="size-3.5" /></button>
-            <button onClick={(e) => { e.stopPropagation(); toggleLockRow(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={locked ? t("layers.unlock") : t("layers.lock")}>{locked ? <Lock className="size-3.5" /> : <LockOpen className="size-3.5" />}</button>
-            <button onClick={(e) => { e.stopPropagation(); moveUp(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={t("layers.up")}><ChevronUp className="size-3.5" /></button>
-            <button onClick={(e) => { e.stopPropagation(); moveDown(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={t("layers.down")}><ChevronDown className="size-3.5" /></button>
-            <button onClick={(e) => { e.stopPropagation(); toggleVisible(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={o.visible ? t("layers.hide") : t("layers.show")}>{o.visible ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}</button>
+          <div className="absolute right-1.5 flex items-center gap-0.5 rounded-lg bg-card/95 px-0.5 opacity-0 shadow-sm ring-1 ring-border transition group-hover:opacity-100">
+            <button onClick={(e) => { e.stopPropagation(); startRename(o); }} className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t("layers.rename")}><Pencil className="size-3.5" /></button>
+            <button onClick={(e) => { e.stopPropagation(); toggleLockRow(o); }} className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={locked ? t("layers.unlock") : t("layers.lock")}>{locked ? <Lock className="size-3.5" /> : <LockOpen className="size-3.5" />}</button>
+            <button onClick={(e) => { e.stopPropagation(); moveUp(o); }} className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t("layers.up")}><ChevronUp className="size-3.5" /></button>
+            <button onClick={(e) => { e.stopPropagation(); moveDown(o); }} className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={t("layers.down")}><ChevronDown className="size-3.5" /></button>
+            <button onClick={(e) => { e.stopPropagation(); toggleVisible(o); }} className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={o.visible ? t("layers.hide") : t("layers.show")}>{o.visible ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}</button>
           </div>
         </div>
 
         {/* sottogruppi: figli del gruppo (ricorsivo). L'indent si accumula
             perché i wrapper si annidano (gruppo dentro gruppo). */}
         {isGroup && isOpen && (
-          <div className="ml-4 mt-1 space-y-1 border-l border-dashed border-slate-300 pl-2">
+          <div className="ml-4 mt-1 space-y-1 border-l border-dashed border-border pl-2">
             {children.length ? (
               children.map((child) => renderRow(child, depth + 1, null))
             ) : (
@@ -531,7 +531,7 @@ export const LayersSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "layers" ? "visible" : "hidden",
       )}
     >
@@ -547,7 +547,7 @@ export const LayersSidebar = ({
             onClick={() => setTab("all")}
             className={cn(
               "rounded-lg py-1.5 text-[13px] font-medium transition",
-              tab === "all" ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700",
+              tab === "all" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t("layers.tab.all")}
@@ -559,7 +559,7 @@ export const LayersSidebar = ({
             onClick={() => setTab("overlap")}
             className={cn(
               "rounded-lg py-1.5 text-[13px] font-medium transition",
-              tab === "overlap" ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700",
+              tab === "overlap" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t("layers.tab.overlap")}
@@ -600,7 +600,7 @@ export const LayersSidebar = ({
                 title={t("layers.backgroundHint")}
                 className={cn(
                   "group relative flex cursor-pointer items-center gap-1 rounded-xl py-1.5 pl-1 pr-1.5 transition",
-                  "mt-1 border-t border-dashed border-slate-300 bg-slate-100 hover:bg-slate-200/70",
+                  "mt-1 border-t border-dashed border-border bg-muted hover:bg-primary/10",
                 )}
               >
                 {/* spazio per allinearsi alla maniglia delle altre righe */}
@@ -610,7 +610,7 @@ export const LayersSidebar = ({
                   className="relative grid h-11 min-w-0 flex-1 place-items-start overflow-hidden rounded-lg ring-1 ring-inset ring-black/10"
                   style={style}
                 >
-                  <span className="m-1.5 rounded bg-white/85 px-1.5 py-0.5 text-[12px] font-medium text-slate-700">
+                  <span className="m-1.5 rounded bg-card/85 px-1.5 py-0.5 text-[12px] font-medium text-foreground">
                     {t("layers.background")}
                     {hasImage ? ` · ${t("layers.type.image")}` : ""}
                   </span>
@@ -639,7 +639,7 @@ export const LayersSidebar = ({
                       "grid size-9 shrink-0 place-items-center rounded-lg border transition",
                       inModifica
                         ? "border-violet-500 bg-violet-100 text-violet-700 hover:bg-violet-200"
-                        : "border-slate-300 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+                        : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >
                     {inModifica ? <Lock className="size-4" /> : <Pencil className="size-4" />}
@@ -647,7 +647,7 @@ export const LayersSidebar = ({
                 ) : (
                   /* icona tratteggiata a destra (come Canva) */
                   <span
-                    className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-300"
+                    className="grid size-9 shrink-0 place-items-center rounded-lg border border-border"
                     style={{
                       backgroundImage:
                         "repeating-linear-gradient(45deg,#94a3b8 0 1.5px,transparent 1.5px 5px)",

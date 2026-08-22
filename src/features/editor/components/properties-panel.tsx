@@ -360,20 +360,20 @@ export const PropertiesPanel = ({
     <aside
       data-testid="properties-panel"
       className={cn(
-        "flex-col overflow-y-auto border-l bg-white",
+        "flex-col overflow-y-auto border-l bg-card",
         mobileOpen
           ? "fixed inset-x-0 bottom-[calc(72px+env(safe-area-inset-bottom))] z-[69] flex max-h-[72dvh] w-full rounded-t-2xl border-t shadow-2xl"
           : "hidden",
         "lg:static lg:flex lg:max-h-none lg:w-[300px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:shadow-none",
       )}
     >
-      <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b bg-white px-4 lg:hidden">
+      <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b bg-card px-4 lg:hidden">
         <span className="text-[15px] font-semibold">{t("rail.settings")}</span>
         <button
           type="button"
           aria-label={t("common.close")}
           onClick={onMobileClose}
-          className="grid size-10 place-items-center rounded-full hover:bg-slate-100"
+          className="grid size-10 place-items-center rounded-full hover:bg-muted"
         >
           <X className="size-5" />
         </button>

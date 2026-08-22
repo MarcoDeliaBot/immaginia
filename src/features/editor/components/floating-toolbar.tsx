@@ -385,7 +385,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
         pos.placement === "above" && "-translate-y-full",
       )}
     >
-      <div className="flex items-center gap-0.5 overflow-x-auto rounded-lg border bg-white p-1 shadow-[0_4px_14px_rgba(26,21,51,0.12)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex items-center gap-0.5 overflow-x-auto rounded-lg border bg-card p-1 shadow-[0_4px_14px_rgba(26,21,51,0.12)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {pos.locked ? (
         <Btn label={t("toolbar.unlock")} onClick={() => editor?.toggleLock()} active>
           <Lock className="size-3.5" />
@@ -397,7 +397,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               type="button"
               aria-label={t("toolbar.applyCrop")}
               onClick={() => editor?.applyCrop()}
-              className="h-7 px-2.5 flex items-center gap-1 rounded-md bg-primary text-white text-xs font-medium hover:brightness-110 transition"
+              className="h-7 px-2.5 flex items-center gap-1 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:brightness-110 transition"
             >
               <Check className="size-3.5" />
               {t("common.apply")}
@@ -553,7 +553,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
           decine di pixel la differenza non si vede, e in cambio il menu si
           apre sempre per intero. */}
 {openPopover === "flip" && (
-                <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex gap-0.5 z-[51]", popSide)}>
+                <div className={cn("absolute left-1/2 -translate-x-1/2 bg-card border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex gap-0.5 z-[51]", popSide)}>
                   <Hint label={t("props.flipH")} side="bottom" sideOffset={4}>
                     <button
                       type="button"
@@ -586,7 +586,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               )}
 
 {openPopover === "opacity" && (
-              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-3 w-48 z-[51]", popSide)}>
+              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-card border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-3 w-48 z-[51]", popSide)}>
                 {/* percentuale digitabile anche qui (Marco 19/7) */}
                 <SliderField
                   label={t("toolbar.opacity")}
@@ -603,7 +603,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
             )}
 
 {openPopover === "position" && (
-              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex flex-col gap-0.5 z-[51] w-max", popSide)}>
+              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-card border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex flex-col gap-0.5 z-[51] w-max", popSide)}>
                 <button
                   type="button"
                   data-testid="ft-show-layers"

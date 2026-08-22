@@ -22,7 +22,7 @@ export function PageLinkField({ editor, selected, label }: { editor: Editor; sel
 
   return (
     <div className="space-y-1.5">
-      <label className="text-[13px] font-medium text-slate-600">{label}</label>
+      <label className="text-[13px] font-medium text-muted-foreground">{label}</label>
       <select
         value={pageId}
         onChange={(event) => changePage(event.target.value)}

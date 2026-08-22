@@ -25,7 +25,7 @@ const CSS = `
 .imgd-stage{position:relative;height:132px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#faf5ff,#eef2ff)}
 `;
 
-const chip = "rounded-md bg-white shadow-sm border flex items-center justify-center";
+const chip = "rounded-md bg-card shadow-sm border flex items-center justify-center";
 
 export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
   return (
@@ -33,7 +33,7 @@ export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
       <style>{CSS}</style>
       {scene === "text" && (
         <div className="flex items-center gap-1">
-          <span className="text-[40px] font-bold text-slate-800" style={{ animation: "imgd-pop .8s ease" }}>
+          <span className="text-[40px] font-bold text-foreground" style={{ animation: "imgd-pop .8s ease" }}>
             Aa
           </span>
           <span className="w-[3px] h-9 bg-primary" style={{ animation: "imgd-caret 1s steps(1) infinite" }} />
@@ -89,7 +89,7 @@ export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
           ].map(([f, i]) => (
             <span
               key={f as string}
-              className="absolute text-[38px] text-slate-800"
+              className="absolute text-[38px] text-foreground"
               style={{ fontFamily: f as string, animation: `imgd-fadeeach 3s ease ${(i as number) * 1}s infinite` }}
             >
               Aa
@@ -126,7 +126,7 @@ export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
 
       {scene === "download" && (
         <div className="flex flex-col items-center gap-2">
-          <div className="w-[52px] h-[64px] rounded-md bg-white border shadow-sm flex items-end justify-center pb-1">
+          <div className="w-[52px] h-[64px] rounded-md bg-card border shadow-sm flex items-end justify-center pb-1">
             <span className="text-marchio-testo text-xl" style={{ animation: "imgd-bob 1.2s ease infinite" }}>
               ↓
             </span>
@@ -154,7 +154,7 @@ export const AssistDemo = ({ scene }: { scene: DemoScene }) => {
           {["Ctrl", "Z"].map((k, i) => (
             <span
               key={k}
-              className="px-2.5 py-1.5 rounded-md bg-white border text-[13px] font-semibold text-slate-700"
+              className="px-2.5 py-1.5 rounded-md bg-card border text-[13px] font-semibold text-foreground"
               style={{ animation: `imgd-press 1.1s ease ${i * 0.15}s infinite` }}
             >
               {k}

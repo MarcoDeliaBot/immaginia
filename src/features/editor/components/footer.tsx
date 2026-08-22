@@ -37,7 +37,7 @@ export const Footer = ({ editor }: FooterProps) => {
   };
 
   return (
-    <footer className="z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-white px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
+    <footer className="z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
       <Hint label={t("footer.zoomFit")} side="top" sideOffset={10}>
         <Button
           onClick={() => editor?.autoZoom()}

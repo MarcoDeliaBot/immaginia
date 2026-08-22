@@ -34,7 +34,7 @@ export const SidebarItem = ({
       <span
         className={cn(
           "grid place-items-center size-6 rounded-md transition",
-          magic && "grad-magia text-white shadow-[0_2px_10px_hsl(var(--primary)/0.5)]",
+          magic && "grad-magia text-primary-foreground shadow-[0_2px_10px_hsl(var(--primary)/0.5)]",
           magic && "size-7",
         )}
       >

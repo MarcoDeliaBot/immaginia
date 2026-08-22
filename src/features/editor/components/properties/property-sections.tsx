@@ -90,7 +90,7 @@ export const PropertySection = ({
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-2 text-left"
       >
-        <h4 className="text-[15px] font-semibold text-slate-800">{title}</h4>
+        <h4 className="text-[15px] font-semibold text-foreground">{title}</h4>
         <span className="flex min-w-0 items-center gap-1.5">
           {valore ? (
             <span
@@ -102,7 +102,7 @@ export const PropertySection = ({
           ) : null}
           <ChevronDown
             className={cn(
-              "size-4 shrink-0 text-slate-400 transition",
+              "size-4 shrink-0 text-muted-foreground transition",
               !open && "-rotate-90",
             )}
           />
@@ -284,7 +284,7 @@ export const BorderSection = ({
               style={{ background: color }}
             />
             <span className="min-w-0 flex-1">
-              <span className="block text-[13px] font-medium text-slate-700">
+              <span className="block text-[13px] font-medium text-foreground">
                 {t("props.border.color")}
               </span>
               <span className="block truncate text-[12px] text-muted-foreground">
@@ -438,12 +438,12 @@ export const FxSection = ({
               <img
                 src={thumbs[item.id]}
                 alt=""
-                className="h-14 w-full bg-slate-100 object-contain"
+                className="h-14 w-full bg-muted object-contain"
               />
             ) : (
-              <div className="h-14 w-full bg-slate-100" />
+              <div className="h-14 w-full bg-muted" />
             )}
-            <span className="flex min-h-9 items-center break-words px-1.5 py-1 text-[13px] font-medium leading-4 text-slate-600">
+            <span className="flex min-h-9 items-center break-words px-1.5 py-1 text-[13px] font-medium leading-4 text-muted-foreground">
               {t(item.labelKey)}
             </span>
           </button>
@@ -789,15 +789,15 @@ export const BlendSection = ({
           className={cn(
             "rounded-lg border px-3 py-2 text-[14px] font-medium transition",
             value === mode.id
-              ? "border-primary bg-primary text-white"
-              : "border-slate-300 text-slate-700 hover:bg-slate-50",
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border text-foreground hover:bg-muted",
           )}
         >
           {mode.label}
         </button>
       ))}
     </div>
-    <p className="mt-2 text-min leading-6 text-slate-500">
+    <p className="mt-2 text-min leading-6 text-muted-foreground">
       {BLEND_MODES.find((mode) => mode.id === value)?.hint}
     </p>
     {notice && (

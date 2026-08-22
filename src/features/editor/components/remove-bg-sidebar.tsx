@@ -95,7 +95,7 @@ export const RemoveBgSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "remove-bg" ? "visible" : "hidden",
       )}
     >
@@ -120,7 +120,7 @@ export const RemoveBgSidebar = ({
             <Button
               disabled={loading}
               onClick={onClick}
-              className="w-full grad-magia text-white hover:brightness-105"
+              className="w-full grad-magia text-primary-foreground hover:brightness-105"
             >
               {loading ? (
                 <Loader className="size-4 animate-spin" />

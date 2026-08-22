@@ -182,7 +182,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
           type="button"
           onClick={() => setCollapsedPersist(false)}
           aria-label={t("pages.show")}
-          className="z-[41] flex h-8 w-full shrink-0 items-center justify-center gap-1.5 border-t bg-white/90 text-xs font-medium text-muted-foreground backdrop-blur lg:hidden"
+          className="z-[41] flex h-8 w-full shrink-0 items-center justify-center gap-1.5 border-t bg-card/90 text-xs font-medium text-muted-foreground backdrop-blur lg:hidden"
         >
           <ChevronUp className="size-4" />
           {t("pages.show")}
@@ -190,7 +190,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
       )}
     <div
       className={cn(
-        "z-[41] flex h-[76px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-t bg-white px-2 [--page-thumb-max:48px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-auto sm:min-h-20 sm:gap-x-3 sm:px-4 sm:[--page-thumb-max:116px] [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:[--page-thumb-max:34px]",
+        "z-[41] flex h-[76px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-t bg-card px-2 [--page-thumb-max:48px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-auto sm:min-h-20 sm:gap-x-3 sm:px-4 sm:[--page-thumb-max:116px] [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:[--page-thumb-max:34px]",
         collapsed && "max-lg:hidden",
       )}
       onDragOver={(e) => {
@@ -207,7 +207,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
         type="button"
         onClick={() => setCollapsedPersist(true)}
         aria-label={t("pages.hide")}
-        className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-black/5 lg:hidden"
+        className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-foreground/5 lg:hidden"
       >
         <ChevronDown className="size-4" />
       </button>
@@ -257,7 +257,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 className={cn(
                   // altezza FISSA via style (non h-full): dentro un
                   // flex-col, h-full schiaccerebbe l'etichetta sotto.
-                  "rounded-md border-2 bg-white overflow-hidden relative transition shrink-0 cursor-grab active:cursor-grabbing",
+                  "rounded-md border-2 bg-card overflow-hidden relative transition shrink-0 cursor-grab active:cursor-grabbing",
                   isActive
                     ? "border-primary shadow-[0_0_0_2px_hsl(var(--primary)/0.25)]"
                     : "border-transparent hover:border-primary/40",
@@ -276,7 +276,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 <span
                   className={cn(
                     "absolute bottom-0 left-0 right-0 text-[13px] leading-tight text-center py-0.5 truncate px-1",
-                    isActive ? "bg-primary text-white" : "bg-black/40 text-white opacity-0 group-hover:opacity-100",
+                    isActive ? "bg-primary text-primary-foreground" : "bg-palcoscenico/40 text-primary-foreground opacity-0 group-hover:opacity-100",
                   )}
                 >
                   {i + 1}
@@ -294,7 +294,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                     if (e.key === "Escape") setEditingId(null);
                   }}
                   maxLength={40}
-                  className="mt-1 w-full text-min text-center bg-white border border-primary/50 rounded px-1 py-0.5 outline-none"
+                  className="mt-1 w-full text-min text-center bg-card border border-primary/50 rounded px-1 py-0.5 outline-none"
                 />
               ) : (
                 <span
@@ -312,7 +312,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   <button
                     type="button"
                     aria-label={t("pages.options", { n: i + 1 })}
-                    className="absolute -right-1.5 -top-1.5 grid size-8 place-items-center rounded-full border bg-white text-muted-foreground opacity-100 shadow-sm transition hover:text-marchio-testo sm:size-5 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="absolute -right-1.5 -top-1.5 grid size-8 place-items-center rounded-full border bg-card text-muted-foreground opacity-100 shadow-sm transition hover:text-marchio-testo sm:size-5 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <MoreVertical className="size-3" />
                   </button>

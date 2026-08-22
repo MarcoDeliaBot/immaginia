@@ -282,18 +282,18 @@ export const HeroSidebar = ({
     <aside
       data-testid="hero-sidebar"
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "hero" ? "visible" : "hidden",
       )}
     >
       <ToolSidebarHeader title={t("hero.title")} />
       <ScrollArea>
         <div className="p-4 space-y-5">
-          <p className="text-min leading-6 text-slate-600">{t("hero.hint")}</p>
+          <p className="text-min leading-6 text-muted-foreground">{t("hero.hint")}</p>
 
           {/* ── Dove verrà pubblicata: cambia i ritagli attesi, non la misura ── */}
           <section>
-            <h3 className="text-[14px] font-semibold text-slate-800">{t("hero.dove")}</h3>
+            <h3 className="text-[14px] font-semibold text-foreground">{t("hero.dove")}</h3>
             <div className="mt-2 grid gap-2" data-testid="hero-piattaforme">
               {PIATTAFORME.map((p) => (
                 <button
@@ -308,8 +308,8 @@ export const HeroSidebar = ({
                   className={cn(
                     "min-h-11 rounded-lg border px-3 py-2 text-left text-[14px] font-medium transition",
                     piattaforma === p.id
-                      ? "border-primary bg-primary text-white"
-                      : "text-slate-700 hover:border-primary/50",
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "text-foreground hover:border-primary/50",
                   )}
                 >
                   {t(p.key)}
@@ -320,25 +320,25 @@ export const HeroSidebar = ({
 
           {/* ── Zona sicura e punto focale (voce 13) ── */}
           <section className="rounded-xl border p-3">
-            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-foreground">
               <Crop className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.zoneTitle")}
             </h3>
-            <p className="mt-1 text-min leading-6 text-slate-700" data-testid="hero-zona-misura">
+            <p className="mt-1 text-min leading-6 text-foreground" data-testid="hero-zona-misura">
               {t("hero.zoneMisura", { w: String(zona.width), h: String(zona.height) })}
             </p>
             <button
               type="button"
               data-testid="hero-guide-toggle"
               onClick={alternaGuide}
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2.5 text-[14px] font-medium text-white"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-3 py-2.5 text-[14px] font-medium text-background"
             >
               <ScanEye className="size-4" aria-hidden />
               {guideAccese ? t("hero.zoneHide") : t("hero.zoneShow")}
             </button>
 
-            <h4 className="mt-4 text-[14px] font-semibold text-slate-800">{t("hero.focale")}</h4>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.focaleHint")}</p>
+            <h4 className="mt-4 text-[14px] font-semibold text-foreground">{t("hero.focale")}</h4>
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("hero.focaleHint")}</p>
             {(["x", "y"] as const).map((asse) => (
               <input
                 key={asse}
@@ -373,18 +373,18 @@ export const HeroSidebar = ({
                     dy: String(Math.abs(focaleEsito.scostamentoY)),
                   })}
             </p>
-            <p className="mt-2 text-[13px] leading-5 text-slate-500">{t("hero.zoneAvviso")}</p>
+            <p className="mt-2 text-[13px] leading-5 text-muted-foreground">{t("hero.zoneAvviso")}</p>
           </section>
 
           {/* ── Controllo di leggibilità: PROPONE, non corregge ── */}
           <section className="rounded-xl border p-3">
-            <h3 className="text-[14px] font-semibold text-slate-800">{t("hero.leggibilita")}</h3>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.leggibilitaHint")}</p>
+            <h3 className="text-[14px] font-semibold text-foreground">{t("hero.leggibilita")}</h3>
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("hero.leggibilitaHint")}</p>
             <button
               type="button"
               data-testid="hero-controlla"
               onClick={controlla}
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-foreground transition hover:border-primary/50"
             >
               {t("hero.leggibilitaRun")}
             </button>
@@ -396,7 +396,7 @@ export const HeroSidebar = ({
                   </p>
                 ) : (
                   osservazioni.map((riga, i) => (
-                    <p key={i} className="text-min leading-6 text-slate-700">
+                    <p key={i} className="text-min leading-6 text-foreground">
                       · {riga}
                     </p>
                   ))
@@ -410,12 +410,12 @@ export const HeroSidebar = ({
               sopra: su telefono il confronto va in verticale, o diventa uno
               scorrimento orizzontale incontrollato (era scritto nel confine). */}
           <section className="rounded-xl border p-3">
-            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-foreground">
               <Eye className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.anteprimaTitle")}
             </h3>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.anteprimaHint")}</p>
-            <p className="mt-2 text-min leading-6 text-slate-700" data-testid="hero-peggiore">
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("hero.anteprimaHint")}</p>
+            <p className="mt-2 text-min leading-6 text-foreground" data-testid="hero-peggiore">
               {t("hero.anteprimaPeggiore", {
                 schermo: t(peggiore.schermo.key),
                 n: String(peggiore.persaPercento),
@@ -425,7 +425,7 @@ export const HeroSidebar = ({
               type="button"
               data-testid="hero-anteprima"
               onClick={scatta}
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-foreground transition hover:border-primary/50"
             >
               {t("hero.anteprimaRun")}
             </button>
@@ -453,9 +453,9 @@ export const HeroSidebar = ({
                         ...stileRiquadro(r.schermo.rapporto),
                         backgroundImage: `url(${scatto})`,
                       }}
-                      className="w-full overflow-hidden rounded-md border bg-slate-100 bg-cover bg-center"
+                      className="w-full overflow-hidden rounded-md border bg-muted bg-cover bg-center"
                     />
-                    <figcaption className="mt-1 flex items-baseline justify-between text-[13px] text-slate-600">
+                    <figcaption className="mt-1 flex items-baseline justify-between text-[13px] text-muted-foreground">
                       <span>{t(r.schermo.key)}</span>
                       <span className={cn(r.persaPercento >= 40 && "font-semibold text-red-700")}>
                         {t("hero.persa", { n: String(r.persaPercento) })}
@@ -469,13 +469,13 @@ export const HeroSidebar = ({
 
           {/* ── Esportazione coi campi SEO (voce 16) ── */}
           <section className="rounded-xl border p-3">
-            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-foreground">
               <Download className="size-4 text-marchio-testo" aria-hidden />
               {t("hero.exportTitle")}
             </h3>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.exportHint")}</p>
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("hero.exportHint")}</p>
 
-            <label className="mt-3 block text-min font-medium text-slate-700">
+            <label className="mt-3 block text-min font-medium text-foreground">
               {t("hero.nomeFile")}
               <input
                 type="text"
@@ -489,7 +489,7 @@ export const HeroSidebar = ({
                 className="mt-1 h-11 w-full rounded-lg border px-2.5 text-[16px]"
               />
             </label>
-            <label className="mt-3 block text-min font-medium text-slate-700">
+            <label className="mt-3 block text-min font-medium text-foreground">
               {t("hero.testoAlt")}
               <textarea
                 value={alt}
@@ -507,7 +507,7 @@ export const HeroSidebar = ({
             {avvisiSeo.length > 0 && (
               <div data-testid="hero-seo-avvisi" className="mt-2 space-y-1.5">
                 {avvisiSeo.map((a, i) => (
-                  <p key={i} className="text-min leading-6 text-slate-700">
+                  <p key={i} className="text-min leading-6 text-foreground">
                     · {t(CHIAVE_SEO[a.motivo], {
                       valore: String(a.valore ?? ""),
                       parola: a.parola ?? "",
@@ -521,7 +521,7 @@ export const HeroSidebar = ({
               type="button"
               data-testid="hero-export-webp"
               onClick={scaricaWebp}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-[14px] font-medium text-white"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-[14px] font-medium text-primary-foreground"
             >
               {t("hero.exportWebp")}
             </button>
@@ -529,12 +529,12 @@ export const HeroSidebar = ({
               type="button"
               data-testid="hero-export-zip"
               onClick={scaricaZip}
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-foreground transition hover:border-primary/50"
             >
               {t("hero.exportZip")}
             </button>
             {esitoExport && (
-              <p data-testid="hero-export-esito" role="status" className="mt-2 text-min leading-6 text-slate-700">
+              <p data-testid="hero-export-esito" role="status" className="mt-2 text-min leading-6 text-foreground">
                 {esitoExport}
               </p>
             )}

@@ -61,7 +61,7 @@ export const TextSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "text" ? "visible" : "hidden",
       )}
     >
@@ -72,7 +72,7 @@ export const TextSidebar = ({
       <ScrollArea>
         <div className="p-4 space-y-4 border-b">
           <Button
-            className="w-full grad-magia text-white hover:brightness-105"
+            className="w-full grad-magia text-primary-foreground hover:brightness-105"
             onClick={() => addText(t("text.textbox"))}
           >
             {t("text.addTextbox")}
@@ -118,10 +118,10 @@ export const TextSidebar = ({
         {/* Coppie curate #138: due testi veri, indipendenti e modificabili. */}
         <section className="border-t border-slate-100 px-4 py-5" aria-labelledby="font-pairings-title">
           <div>
-            <h2 id="font-pairings-title" className="text-[14px] font-semibold text-slate-900">
+            <h2 id="font-pairings-title" className="text-[14px] font-semibold text-foreground">
               {t("font.title")} × {t("text.styles")}
             </h2>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
               {t("text.styles.desc")}
             </p>
           </div>
@@ -136,7 +136,7 @@ export const TextSidebar = ({
                 data-testid={`font-pairing-${pairing.id}`}
                 aria-label={`${pairing.titleFont} + ${pairing.bodyFont}`}
                 onClick={() => addPairing(pairing.id)}
-                className="group relative min-h-[116px] overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 p-3.5 text-left shadow-[0_10px_24px_-22px_rgba(15,23,42,0.75)] transition duration-150 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                className="group relative min-h-[116px] overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 p-3.5 text-left shadow-[0_10px_24px_-22px_rgba(15,23,42,0.75)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
               >
                 <span
                   className="absolute inset-x-3 top-0 h-1 rounded-b-full"
@@ -165,7 +165,7 @@ export const TextSidebar = ({
                 >
                   {t("text.body")}
                 </span>
-                <span className="mt-2.5 block truncate text-[11px] font-medium text-slate-400">
+                <span className="mt-2.5 block truncate text-[11px] font-medium text-muted-foreground">
                   {pairing.titleFont} + {pairing.bodyFont}
                 </span>
               </button>
@@ -176,10 +176,10 @@ export const TextSidebar = ({
         {/* ── Stili pronti (#77, parità LidoJS) ── */}
         <section className="border-t border-slate-100 px-4 py-5" aria-labelledby="text-presets-title">
           <div>
-            <h2 id="text-presets-title" className="text-[14px] font-semibold text-slate-900">
+            <h2 id="text-presets-title" className="text-[14px] font-semibold text-foreground">
               {t("text.styles")}
             </h2>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
               {t("text.styles.desc")}
             </p>
           </div>
@@ -190,7 +190,7 @@ export const TextSidebar = ({
                 type="button"
                 onClick={() => addPreset(p.id)}
                 data-testid={`text-preset-${p.id}`}
-                className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 px-3 py-4 shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 px-3 py-4 shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
               >
                 <span style={p.previewCss} className="whitespace-nowrap leading-none">
                   {p.text}

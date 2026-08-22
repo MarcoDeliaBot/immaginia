@@ -398,7 +398,7 @@ export const MagicLayersSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "magic-layers" ? "visible" : "hidden",
       )}
     >
@@ -422,7 +422,7 @@ export const MagicLayersSidebar = ({
             <AnteprimaImmagine src={imageSrc} attenua={loading}>
               {loading && (
                 <div className="pointer-events-none absolute inset-0 grid place-items-center">
-                  <div className="flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-medium shadow-sm">
+                  <div className="flex items-center gap-2 rounded-full bg-card/90 px-3 py-1.5 text-[13px] font-medium shadow-sm">
                     <Loader className="size-4 animate-spin" />
                     {step === "background"
                       ? t("magicLayers.step.background")
@@ -437,7 +437,7 @@ export const MagicLayersSidebar = ({
               data-testid="magic-layers-run"
               disabled={loading}
               onClick={onSplit}
-              className="w-full grad-magia text-white hover:brightness-105"
+              className="w-full grad-magia text-primary-foreground hover:brightness-105"
             >
               {loading ? (
                 <Loader className="size-4 animate-spin" />

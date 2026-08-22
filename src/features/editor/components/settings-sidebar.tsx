@@ -167,7 +167,7 @@ export const SettingsSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "settings" ? "visible" : "hidden",
       )}
     >
@@ -251,7 +251,7 @@ export const SettingsSidebar = ({
                 className={cn(
                   "text-[13px] rounded-md border px-1 py-1.5 transition",
                   grid.mode === m.value
-                    ? "border-primary bg-primary text-white"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "hover:border-primary/50",
                 )}
               >
@@ -449,7 +449,7 @@ const LanguageDropdown = ({
       {open && (
         <div
           data-testid="lang-menu"
-          className="absolute z-50 left-0 right-0 bottom-full mb-2 max-h-[320px] overflow-y-auto rounded-xl border bg-white shadow-xl p-1.5"
+          className="absolute z-50 left-0 right-0 bottom-full mb-2 max-h-[320px] overflow-y-auto rounded-xl border bg-card shadow-xl p-1.5"
         >
           {LANGUAGES.map(({ code, label, flag, flagSrc }) => (
             <button
@@ -464,7 +464,7 @@ const LanguageDropdown = ({
                 "w-full flex items-center gap-2.5 rounded-lg px-2.5 h-10 text-[14px] text-left transition",
                 lang === code
                   ? "bg-primary/5 text-marchio-testo font-medium"
-                  : "hover:bg-slate-100",
+                  : "hover:bg-muted",
               )}
             >
               <FlagImg src={flagSrc} emoji={flag} />

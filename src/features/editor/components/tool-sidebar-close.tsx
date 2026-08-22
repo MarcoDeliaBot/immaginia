@@ -38,10 +38,10 @@ export const ToolSidebarClose = ({
       data-testid="tool-sidebar-close"
       aria-expanded={aperta}
       aria-label={t(aperta ? "editor.panel.close" : "editor.panel.open")}
-      className="group absolute right-2 top-2 z-10 flex size-11 items-center justify-center rounded-full border bg-white shadow-sm lg:-right-[1.80rem] lg:top-1/2 lg:h-[70px] lg:w-auto lg:-translate-y-1/2 lg:rounded-l-none lg:rounded-r-xl lg:border-l-0 lg:px-1 lg:pr-2 lg:shadow-none"
+      className="group absolute right-2 top-2 z-10 flex size-11 items-center justify-center rounded-full border bg-card shadow-sm lg:-right-[1.80rem] lg:top-1/2 lg:h-[70px] lg:w-auto lg:-translate-y-1/2 lg:rounded-l-none lg:rounded-r-xl lg:border-l-0 lg:px-1 lg:pr-2 lg:shadow-none"
     >
-      <Freccia className="size-6 text-black transition group-hover:opacity-75 lg:hidden" />
-      <ChevronsLeft className="hidden size-4 text-black transition group-hover:opacity-75 lg:block" />
+      <Freccia className="size-6 text-foreground transition group-hover:opacity-75 lg:hidden" />
+      <ChevronsLeft className="hidden size-4 text-foreground transition group-hover:opacity-75 lg:block" />
     </button>
   );
 };

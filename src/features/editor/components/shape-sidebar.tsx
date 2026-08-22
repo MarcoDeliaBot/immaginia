@@ -465,7 +465,7 @@ const LinePreview = ({ def }: { def: LineStyle }) => {
 
 // Titolo di sezione — GRANDE (regola permanente di Marco)
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-nota font-semibold text-slate-800">{children}</p>
+  <p className="text-nota font-semibold text-foreground">{children}</p>
 );
 
 type ElemView =
@@ -527,7 +527,7 @@ const IconMotionPicker = ({
   >
     <div className="mb-3 flex items-center justify-between gap-3">
       <div>
-        <h3 id="icon-motion-title" className="text-[14px] font-semibold text-slate-900">
+        <h3 id="icon-motion-title" className="text-[14px] font-semibold text-foreground">
           {translate("animate.loop")}
         </h3>
         {/* ── IL TOTALE VIENE DAL MANIFEST, E SI LEGGE NELLA LINGUA ATTIVA ──
@@ -538,7 +538,7 @@ const IconMotionPicker = ({
             ⚠️ Il numero NON si riscrive qui, nemmeno in un commento: la guardia
             in `tests/icone-animate.test.ts` cerca il testo nel sorgente e non
             sa distinguere il codice dalla prosa. */}
-        <p className="mt-0.5 text-[12px] text-slate-500">
+        <p className="mt-0.5 text-[12px] text-muted-foreground">
           {TOTALE_ICONE.toLocaleString(locale)} · SVG
         </p>
       </div>
@@ -557,8 +557,8 @@ const IconMotionPicker = ({
           className={cn(
             "min-h-11 rounded-xl border px-3 py-2 text-[13px] font-medium transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
             value === motion.value
-              ? "border-violet-600 bg-violet-600 text-white shadow-sm"
-              : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
+              ? "border-primary bg-primary text-primary-foreground shadow-sm"
+              : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/10",
           )}
         >
           {translate(motion.label)}
@@ -936,7 +936,7 @@ export const ShapeSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "shapes" ? "visible" : "hidden",
       )}
     >
@@ -954,7 +954,7 @@ export const ShapeSidebar = ({
           // 36 lingue, nessuna stringa nuova.
           aria-label={t("shapes.search")}
           data-testid="shapes-search"
-          className="w-full h-10 rounded-xl border px-3.5 text-[14px] outline-none focus:border-primary/50 bg-slate-50 focus:bg-white transition"
+          className="w-full h-10 rounded-xl border px-3.5 text-[14px] outline-none focus:border-primary/50 bg-muted focus:bg-card transition"
         />
       </div>
 
@@ -965,12 +965,12 @@ export const ShapeSidebar = ({
             type="button"
             data-testid="elements-back"
             onClick={() => setView(null)}
-            className="size-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition"
+            className="size-9 rounded-full hover:bg-muted flex items-center justify-center text-muted-foreground transition"
             aria-label={t("elements.back")}
           >
             <ChevronLeft className="size-5" />
           </button>
-          <p className="text-[16px] font-semibold text-slate-800">
+          <p className="text-[16px] font-semibold text-foreground">
             {t(CATS.find((c) => c.k === view)!.label)}
           </p>
         </div>
@@ -1064,12 +1064,12 @@ export const ShapeSidebar = ({
                   >
                     <c.icon className="size-8" />
                     {c.count && (
-                      <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-700 shadow-sm">
+                      <span className="absolute right-1.5 top-1.5 rounded-full bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground shadow-sm">
                         {c.count}
                       </span>
                     )}
                   </span>
-                  <span className="text-[13px] font-medium text-slate-700 leading-tight">
+                  <span className="text-[13px] font-medium text-foreground leading-tight">
                     {t(c.label)}
                   </span>
                 </button>
@@ -1086,11 +1086,11 @@ export const ShapeSidebar = ({
               >
                 <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
                   <LayoutGrid className="size-8" />
-                  <span className="absolute right-1.5 top-1.5 rounded-full bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-700 shadow-sm">
+                  <span className="absolute right-1.5 top-1.5 rounded-full bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground shadow-sm">
                     8
                   </span>
                 </span>
-                <span className="text-[13px] font-medium leading-tight text-slate-700">
+                <span className="text-[13px] font-medium leading-tight text-foreground">
                   {t("collage.title")}
                 </span>
               </button>
@@ -1102,10 +1102,10 @@ export const ShapeSidebar = ({
                 onClick={() => onChangeActiveTool("qr")}
                 className="group flex flex-col items-center gap-1.5"
               >
-                <span className="w-full aspect-square max-w-[84px] rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
+                <span className="w-full aspect-square max-w-[84px] rounded-2xl bg-muted text-foreground flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
                   <QrCode className="size-8" />
                 </span>
-                <span className="text-[13px] font-medium text-slate-700 leading-tight">
+                <span className="text-[13px] font-medium text-foreground leading-tight">
                   {t("rail.qr")}
                 </span>
               </button>
@@ -1169,7 +1169,7 @@ export const ShapeSidebar = ({
                   aria-label={def.id}
                   data-arrow-id={def.id}
                   onClick={() => addArrowEl(def.id)}
-                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2.5 text-[#1A1533] flex items-center"
+                  className="aspect-square rounded-md border bg-card hover:bg-muted hover:border-primary/40 transition p-2.5 text-[#1A1533] flex items-center"
                 >
                   <ArrowPrev def={def} />
                 </button>
@@ -1272,7 +1272,7 @@ export const ShapeSidebar = ({
                 data-testid="icon-library-licenses"
                 role="note"
                 aria-label={t("shapes.library.licenses.aria")}
-                className="mt-1 text-[11px] leading-4 text-slate-400"
+                className="mt-1 text-[11px] leading-4 text-muted-foreground"
               >
                 {t("shapes.library.licenses", { famiglie: ELENCO_LICENZE_ICONE })}
               </p>
@@ -1313,7 +1313,7 @@ export const ShapeSidebar = ({
                     aria-label={def.id}
                     data-button-id={def.id}
                     onClick={() => addButton(def.id)}
-                    className="grid h-16 w-full place-items-center rounded-md border bg-white p-2 transition hover:border-primary/40 hover:bg-slate-50"
+                    className="grid h-16 w-full place-items-center rounded-md border bg-card p-2 transition hover:border-primary/40 hover:bg-muted"
                   >
                     <ButtonPrev def={def} />
                   </button>
@@ -1354,7 +1354,7 @@ export const ShapeSidebar = ({
                       aria-label={def.id}
                       data-decor-id={def.id}
                       onClick={() => addDecor(def.id)}
-                      className="aspect-square w-full rounded-md border bg-white p-2 transition hover:border-primary/40 hover:bg-slate-50"
+                      className="aspect-square w-full rounded-md border bg-card p-2 transition hover:border-primary/40 hover:bg-muted"
                     >
                       <DecorPrev def={def} />
                     </button>
@@ -1384,7 +1384,7 @@ export const ShapeSidebar = ({
                     aria-label={s.label}
                     title={s.label}
                     onClick={() => addSticker(s.file)}
-                    className="aspect-square w-full rounded-md border bg-white p-1.5 transition hover:border-primary/40 hover:bg-slate-50"
+                    className="aspect-square w-full rounded-md border bg-card p-1.5 transition hover:border-primary/40 hover:bg-muted"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -1423,7 +1423,7 @@ export const ShapeSidebar = ({
                   type="button"
                   aria-label={f.id}
                   onClick={() => editor?.addPictureFrame(f.id)}
-                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2"
+                  className="aspect-square rounded-md border bg-card hover:bg-muted hover:border-primary/40 transition p-2"
                 >
                   <FramePrev id={f.id} />
                 </button>
@@ -1438,7 +1438,7 @@ export const ShapeSidebar = ({
                   type="button"
                   aria-label={f.id}
                   onClick={() => editor?.addPictureFrame(f.id)}
-                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-1"
+                  className="aspect-square rounded-md border bg-card hover:bg-muted hover:border-primary/40 transition p-1"
                 >
                   <FramePrev id={f.id} />
                 </button>
@@ -1455,10 +1455,10 @@ export const ShapeSidebar = ({
               className="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 p-3.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.65)]"
             >
               <div>
-                <h3 id="chart-builder-title" className="text-[14px] font-semibold text-slate-900">
+                <h3 id="chart-builder-title" className="text-[14px] font-semibold text-foreground">
                   {t("shapes.cat.charts")}
                 </h3>
-                <p className="mt-0.5 text-min leading-5 text-slate-500">
+                <p className="mt-0.5 text-min leading-5 text-muted-foreground">
                   {t(CHART_HINT_KEYS[chartType])}
                 </p>
               </div>
@@ -1476,8 +1476,8 @@ export const ShapeSidebar = ({
                     className={cn(
                       "min-h-12 rounded-xl border px-2 py-2 text-min font-medium leading-tight transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
                       chartType === value
-                        ? "border-violet-600 bg-violet-600 text-white shadow-sm"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50",
+                        ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                        : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/10",
                     )}
                   >
                     {t(label)}
@@ -1496,7 +1496,7 @@ export const ShapeSidebar = ({
                   aria-invalid={chartError ? true : undefined}
                   aria-describedby={chartError ? "chart-error" : undefined}
                   rows={5}
-                  className="w-full resize-y rounded-xl border border-slate-200 bg-white p-3 font-mono text-[13px] leading-5 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
+                  className="w-full resize-y rounded-xl border border-border bg-card p-3 font-mono text-[13px] leading-5 outline-none transition placeholder:text-muted-foreground focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
                   placeholder={t("shapes.charts.placeholder")}
                 />
               </label>
@@ -1525,11 +1525,11 @@ export const ShapeSidebar = ({
                 type="button"
                 data-testid="chart-add"
                 onClick={addChart}
-                className="min-h-11 w-full rounded-xl bg-violet-600 px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                className="min-h-11 w-full rounded-xl bg-primary px-4 py-2.5 text-[14px] font-semibold text-primary-foreground shadow-sm transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
               >
                 {t("shapes.charts.add")}
               </button>
-              <p className="text-min leading-5 text-slate-500">
+              <p className="text-min leading-5 text-muted-foreground">
                 {t("shapes.charts.hint")}
               </p>
             </section>
@@ -1563,7 +1563,7 @@ export const ShapeSidebar = ({
             <button
               type="button"
               onClick={() => editor?.addTable(tRows, tCols)}
-              className="w-full rounded-md bg-primary text-white text-[14px] py-2.5 hover:brightness-105 transition"
+              className="w-full rounded-md bg-primary text-primary-foreground text-[14px] py-2.5 hover:brightness-105 transition"
             >
               {t("shapes.table.add")}
             </button>
@@ -1583,10 +1583,10 @@ export const ShapeSidebar = ({
             solo nella sua vista, raggiungibile dalla card in home. */}
         {showSection("numbers") && (
         <section className="border-t px-4 py-4" data-testid="stats-section">
-          <h3 className="text-nota font-semibold text-slate-800">{t("stats.title")}</h3>
-          <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("stats.hint")}</p>
+          <h3 className="text-nota font-semibold text-foreground">{t("stats.title")}</h3>
+          <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("stats.hint")}</p>
 
-          <label className="mt-3 block text-[13px] font-medium text-slate-600">
+          <label className="mt-3 block text-[13px] font-medium text-muted-foreground">
             {t("stats.percent")}: {statPercent}%
           </label>
           <input
@@ -1599,7 +1599,7 @@ export const ShapeSidebar = ({
             className="mt-1 w-full accent-primary"
           />
 
-          <label className="mt-2 block text-[13px] font-medium text-slate-600">
+          <label className="mt-2 block text-[13px] font-medium text-muted-foreground">
             {t("stats.label")}
           </label>
           <input
@@ -1607,7 +1607,7 @@ export const ShapeSidebar = ({
             value={statLabel}
             data-testid="stat-label"
             onChange={(e) => setStatLabel(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-[14px]"
+            className="mt-1 w-full rounded-lg border border-border px-2.5 py-1.5 text-[14px]"
           />
 
           <div className="mt-3 grid grid-cols-3 gap-2">
@@ -1623,7 +1623,7 @@ export const ShapeSidebar = ({
                 onClick={() =>
                   editor?.addStatWidget({ kind, percent: statPercent, label: statLabel })
                 }
-                className="rounded-lg border border-slate-200 px-2 py-2.5 text-[13px] transition hover:border-primary/60 hover:bg-primary/5"
+                className="rounded-lg border border-border px-2 py-2.5 text-[13px] transition hover:border-primary/60 hover:bg-primary/5"
               >
                 {t(chiave)}
               </button>

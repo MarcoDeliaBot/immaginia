@@ -234,7 +234,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
     <aside
       data-testid="clone-stamp-sidebar"
       className={cn(
-        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-white",
+        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-card",
         !attivo && "hidden",
       )}
     >
@@ -257,7 +257,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
               ? "border-primary bg-primary/10"
               : hasAnchor
                 ? "border-emerald-300 bg-emerald-50"
-                : "border-slate-200 hover:bg-slate-50",
+                : "border-border hover:bg-muted",
           )}
         >
           <Crosshair
@@ -268,7 +268,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
             <span className="block text-[15px] font-medium">
               {t(picking ? "stamp.picking" : hasAnchor ? "stamp.picked" : "stamp.pick")}
             </span>
-            <span className="text-[13px] leading-5 text-slate-500">
+            <span className="text-[13px] leading-5 text-muted-foreground">
               {t("stamp.alt")}
             </span>
           </span>
@@ -292,7 +292,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
                 "flex items-center gap-2 rounded-xl border p-2.5 text-left text-[14px] transition",
                 modo === valore
                   ? "border-primary bg-primary/10 text-marchio-testo"
-                  : "border-slate-200 hover:bg-slate-50",
+                  : "border-border hover:bg-muted",
               )}
             >
               <Icon className="size-4 shrink-0" aria-hidden="true" />
@@ -301,12 +301,12 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           ))}
         </div>
         {modo === "cancella" && (
-          <p className="-mt-1 text-min leading-6 text-slate-500">
+          <p className="-mt-1 text-min leading-6 text-muted-foreground">
             {t("stamp.mode.erase.hint")}
           </p>
         )}
 
-        <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3">
+        <label className="flex items-start gap-3 rounded-xl border border-border p-3">
           <input
             type="checkbox"
             checked={allineato}
@@ -314,14 +314,14 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
             onChange={(event) => editor?.setStampAligned(event.target.checked)}
             className="mt-1 size-5 shrink-0 accent-primary"
           />
-          <span className="text-[14px] leading-6 text-slate-700">
+          <span className="text-[14px] leading-6 text-foreground">
             <b>{t("stamp.aligned")}</b>
             <br />
             {t("stamp.aligned.hint")}
           </span>
         </label>
 
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           <Link2 className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("stamp.preview")}
         </p>
@@ -344,7 +344,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           testid="stamp-hardness"
           onChange={setHardness}
         />
-        <p className="-mt-3 text-min leading-6 text-slate-500">
+        <p className="-mt-3 text-min leading-6 text-muted-foreground">
           {t("stamp.hardness.hint")}
         </p>
         <SliderField
@@ -356,15 +356,15 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           testid="stamp-flow"
           onChange={setFlow}
         />
-        <p className="-mt-3 text-min leading-6 text-slate-500">
+        <p className="-mt-3 text-min leading-6 text-muted-foreground">
           {t("stamp.flow.hint")}
         </p>
 
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           <Stamp className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("stamp.undo")}
         </p>
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           <Keyboard className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           <span>
             {t("stamp.keys")}
@@ -378,8 +378,8 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
             data-testid="stamp-retouch"
             className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3"
           >
-            <p className="text-nota font-semibold text-slate-800">{t("stamp.layer")}</p>
-            <p className="text-min leading-6 text-slate-600">{t("stamp.layer.hint")}</p>
+            <p className="text-nota font-semibold text-foreground">{t("stamp.layer")}</p>
+            <p className="text-min leading-6 text-muted-foreground">{t("stamp.layer.hint")}</p>
             <SliderField
               label={t("stamp.layer.opacity")}
               value={Math.round(ritocco.opacity * 100)}
@@ -393,7 +393,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
               type="button"
               data-testid="stamp-retouch-clear"
               onClick={() => editor?.clearRetouch()}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-[14px] text-slate-600 transition hover:border-destructive/40 hover:text-destructive"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-border px-3 py-2 text-[14px] text-muted-foreground transition hover:border-destructive/40 hover:text-destructive"
             >
               <Trash2 className="size-4" aria-hidden="true" />
               {t("stamp.layer.clear")}
@@ -404,7 +404,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
         {nota && (
           <p
             data-testid="stamp-notice"
-            className="rounded-lg border border-slate-200 px-3 py-2 text-[14px] leading-6 text-slate-700"
+            className="rounded-lg border border-border px-3 py-2 text-[14px] leading-6 text-foreground"
           >
             {nota}
           </p>

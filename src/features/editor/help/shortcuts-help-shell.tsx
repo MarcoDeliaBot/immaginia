@@ -47,18 +47,18 @@ export const ShortcutsHelpShell = ({ onClose }: { onClose: () => void }) => {
       className="fixed inset-0 z-[75] flex items-center justify-center p-4"
     >
       <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-[var(--sovrapposizione)] backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-marchio-testo">
               <Keyboard className="size-5" />
             </span>
             <div>
-              <h2 className="text-[16px] font-semibold text-slate-800">{t("sc.title")}</h2>
-              <p className="text-min text-slate-400">{t("sc.hint")}</p>
+              <h2 className="text-[16px] font-semibold text-foreground">{t("sc.title")}</h2>
+              <p className="text-min text-muted-foreground">{t("sc.hint")}</p>
             </div>
           </div>
           <button
@@ -66,7 +66,7 @@ export const ShortcutsHelpShell = ({ onClose }: { onClose: () => void }) => {
             data-testid="shortcuts-close"
             onClick={onClose}
             aria-label="Close"
-            className="grid size-8 place-items-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="grid size-8 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
             <X className="size-4" />
           </button>
@@ -75,8 +75,8 @@ export const ShortcutsHelpShell = ({ onClose }: { onClose: () => void }) => {
         <div className="mt-4 divide-y divide-slate-100">
           {rows.map((r) => (
             <div key={r.label} className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[14px] text-slate-600">{r.label}</span>
-              <kbd className="shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-min font-medium tabular-nums text-slate-700">
+              <span className="text-[14px] text-muted-foreground">{r.label}</span>
+              <kbd className="shrink-0 rounded-md border border-border bg-muted px-2 py-1 text-min font-medium tabular-nums text-foreground">
                 {r.keys}
               </kbd>
             </div>

@@ -182,7 +182,7 @@ export const GruppoAspetto = ({
             }
           />
           <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-medium text-slate-700">
+            <span className="block text-[13px] font-medium text-foreground">
               {fillDisplay.kind === "gradient"
                 ? t("fill.gradient")
                 : fillDisplay.kind === "pattern"
@@ -314,7 +314,7 @@ export const GruppoAspetto = ({
                 className={cn(
                   "text-min rounded-md border px-1 py-1.5 transition leading-tight",
                   frame === f.value
-                    ? "border-primary bg-primary text-white"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "hover:border-primary/50",
                 )}
               >
@@ -361,7 +361,7 @@ export const GruppoAspetto = ({
                   className={cn(
                     "text-min rounded-md border px-1 py-2 transition leading-tight",
                     shadow.mode === mode
-                      ? "border-primary bg-primary text-white"
+                      ? "border-primary bg-primary text-primary-foreground"
                       : "hover:border-primary/50",
                   )}
                 >

@@ -275,8 +275,8 @@ export const AnteprimaGrande = ({
   };
 
   const bottone =
-    "rounded-full px-3 py-1.5 text-[14px] font-medium text-slate-700 hover:bg-slate-100";
-  const tondo = "rounded-full p-1.5 text-slate-700 hover:bg-slate-100";
+    "rounded-full px-3 py-1.5 text-[14px] font-medium text-foreground hover:bg-muted";
+  const tondo = "rounded-full p-1.5 text-foreground hover:bg-muted";
 
   return createPortal(
     <div
@@ -291,12 +291,12 @@ export const AnteprimaGrande = ({
       // `touch-none` su TUTTO il visore e non solo sulla zona dell'immagine:
       // su iOS il trascinamento partito dalla barra dei pulsanti scorreva
       // comunque la pagina sotto.
-      className="fixed inset-0 z-[100] flex touch-none flex-col bg-black/80"
+      className="fixed inset-0 z-[100] flex touch-none flex-col bg-palcoscenico/80"
     >
       <div className="flex shrink-0 items-center justify-between px-4 py-3">
         <span
           data-testid="anteprima-misure-vere"
-          className="text-[14px] font-medium tabular-nums text-white/85"
+          className="text-[14px] font-medium tabular-nums text-primary-foreground/85"
         >
           {larghezza} × {altezza} px
         </span>
@@ -307,7 +307,7 @@ export const AnteprimaGrande = ({
           aria-label={t("common.close")}
           title={`${t("common.close")} · Esc`}
           onClick={onChiudi}
-          className="rounded-full p-1.5 text-white/70 hover:bg-white/10 hover:text-white"
+          className="rounded-full p-1.5 text-primary-foreground/70 hover:bg-primary-foreground/10 hover:text-primary-foreground"
         >
           <X className="size-6" />
         </button>
@@ -467,7 +467,7 @@ export const AnteprimaGrande = ({
       </div>
 
       <div className="flex shrink-0 flex-col items-center px-4 pb-4">
-        <div className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full bg-white/95 px-2 py-1.5">
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full bg-card/95 px-2 py-1.5">
           <button
             type="button"
             data-testid="anteprima-zoom-meno"
@@ -480,7 +480,7 @@ export const AnteprimaGrande = ({
           </button>
           <span
             data-testid="anteprima-percentuale"
-            className="w-16 text-center text-[14px] font-semibold tabular-nums text-slate-900"
+            className="w-16 text-center text-[14px] font-semibold tabular-nums text-foreground"
           >
             {Math.round(scala * 100)}%
           </span>
@@ -494,7 +494,7 @@ export const AnteprimaGrande = ({
           >
             <Plus className="size-4" />
           </button>
-          <span className="mx-1 h-5 w-px bg-slate-200" />
+          <span className="mx-1 h-5 w-px bg-muted" />
           <button
             type="button"
             data-testid="anteprima-adatta"

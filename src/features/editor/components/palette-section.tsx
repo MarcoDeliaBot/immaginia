@@ -50,14 +50,14 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
 
   return (
     <section className="space-y-3 border-t px-4 py-4" data-testid="palette-section">
-      <h3 className="flex items-center gap-2 text-nota font-semibold text-slate-800">
+      <h3 className="flex items-center gap-2 text-nota font-semibold text-foreground">
         <Palette className="size-4 text-marchio-testo" aria-hidden="true" />
         {t("palette.title")}
       </h3>
 
       <div>
-        <p className="text-min font-medium text-slate-600">{t("palette.current")}</p>
-        <p className="mt-0.5 text-[13px] leading-5 text-slate-500">
+        <p className="text-min font-medium text-muted-foreground">{t("palette.current")}</p>
+        <p className="mt-0.5 text-[13px] leading-5 text-muted-foreground">
           {t("palette.current.hint")}
         </p>
         {attuale.length ? (
@@ -66,7 +66,7 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
               <label
                 key={color}
                 title={`${color} · ${count}`}
-                className="relative size-8 cursor-pointer rounded-md border border-slate-200"
+                className="relative size-8 cursor-pointer rounded-md border border-border"
                 style={{ backgroundColor: color }}
               >
                 <input
@@ -84,15 +84,15 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
             ))}
           </div>
         ) : (
-          <p className="mt-2 text-min text-slate-500" data-testid="palette-empty">
+          <p className="mt-2 text-min text-muted-foreground" data-testid="palette-empty">
             {t("palette.empty")}
           </p>
         )}
       </div>
 
       <div>
-        <p className="text-min font-medium text-slate-600">{t("palette.themes")}</p>
-        <p className="mt-0.5 text-[13px] leading-5 text-slate-500">{t("palette.themes.hint")}</p>
+        <p className="text-min font-medium text-muted-foreground">{t("palette.themes")}</p>
+        <p className="mt-0.5 text-[13px] leading-5 text-muted-foreground">{t("palette.themes.hint")}</p>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {TAVOLOZZE.map((tav) => (
             <button
@@ -100,7 +100,7 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
               type="button"
               data-testid={`palette-theme-${tav.id}`}
               onClick={() => applica(tav.colori)}
-              className="rounded-lg border border-slate-200 p-2 text-left transition hover:border-primary/60 hover:bg-primary/5"
+              className="rounded-lg border border-border p-2 text-left transition hover:border-primary/60 hover:bg-primary/5"
             >
               <span className="flex gap-0.5">
                 {tav.colori.map((c) => (
@@ -111,7 +111,7 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
                   />
                 ))}
               </span>
-              <span className="mt-1 block text-[13px] text-slate-600">{tav.label}</span>
+              <span className="mt-1 block text-[13px] text-muted-foreground">{tav.label}</span>
             </button>
           ))}
         </div>
@@ -120,7 +120,7 @@ export const PaletteSection = ({ editor }: { editor: Editor | undefined }) => {
       {nota && (
         <p
           data-testid="palette-notice"
-          className="rounded-lg border border-slate-200 px-3 py-2 text-min leading-6 text-slate-700"
+          className="rounded-lg border border-border px-3 py-2 text-min leading-6 text-foreground"
         >
           {nota}
         </p>

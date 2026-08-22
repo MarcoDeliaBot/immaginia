@@ -97,7 +97,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
     <aside
       data-testid="magic-wand-sidebar"
       className={cn(
-        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-white",
+        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-card",
         !attivo && "hidden",
       )}
     >
@@ -109,7 +109,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
       <div className="flex-1 space-y-5 overflow-y-auto p-4">
         {/* ── Che cosa farne ── */}
         <div>
-          <p className="text-[15px] font-semibold text-slate-800">{t("wand.what")}</p>
+          <p className="text-[15px] font-semibold text-foreground">{t("wand.what")}</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -120,12 +120,12 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
                 "flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition",
                 mode === "cancella"
                   ? "border-primary bg-primary/5"
-                  : "border-slate-200 hover:bg-slate-50",
+                  : "border-border hover:bg-muted",
               )}
             >
               <Eraser className="size-5 text-marchio-testo" aria-hidden="true" />
               <span className="text-nota font-medium">{t("wand.remove")}</span>
-              <span className="text-[13px] leading-5 text-slate-500">
+              <span className="text-[13px] leading-5 text-muted-foreground">
                 {t("wand.remove.hint")}
               </span>
             </button>
@@ -138,12 +138,12 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
                 "flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition",
                 mode === "tieni"
                   ? "border-primary bg-primary/5"
-                  : "border-slate-200 hover:bg-slate-50",
+                  : "border-border hover:bg-muted",
               )}
             >
               <Scissors className="size-5 text-marchio-testo" aria-hidden="true" />
               <span className="text-nota font-medium">{t("wand.keep")}</span>
-              <span className="text-[13px] leading-5 text-slate-500">
+              <span className="text-[13px] leading-5 text-muted-foreground">
                 {t("wand.keep.hint")}
               </span>
             </button>
@@ -160,13 +160,13 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
             testid="wand-tolerance"
             onChange={setTolerance}
           />
-          <p className="mt-1 text-min leading-6 text-slate-500">
+          <p className="mt-1 text-min leading-6 text-muted-foreground">
             {t("wand.tolerance.hint")}
           </p>
         </div>
 
         {/* ── Attaccato o ovunque ── */}
-        <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3">
+        <label className="flex items-start gap-3 rounded-xl border border-border p-3">
           <input
             type="checkbox"
             checked={!contiguous}
@@ -174,14 +174,14 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
             onChange={(event) => setContiguous(!event.target.checked)}
             className="mt-1 size-5 shrink-0 accent-primary"
           />
-          <span className="text-[14px] leading-6 text-slate-700">
+          <span className="text-[14px] leading-6 text-foreground">
             <b>{t("wand.everywhere")}</b>
             <br />
             {t("wand.everywhere.hint")}
           </span>
         </label>
 
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           <Wand2 className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("wand.howto")}
         </p>
@@ -189,7 +189,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
         {nota && (
           <p
             data-testid="wand-notice"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[14px] leading-6 text-slate-700"
+            className="rounded-lg border border-border bg-card px-3 py-2 text-[14px] leading-6 text-foreground"
           >
             {nota}
           </p>

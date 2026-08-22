@@ -251,7 +251,7 @@ export const Rulers = ({ editor }: RulersProps) => {
       />
       <div
         style={{ width: THICK, height: THICK }}
-        className="absolute top-0 left-0 bg-white/95 border-b border-r border-[#E7E2F3] z-[46]"
+        className="absolute top-0 left-0 bg-card/95 border-b border-r border-[#E7E2F3] z-[46]"
       />
     </>
   );

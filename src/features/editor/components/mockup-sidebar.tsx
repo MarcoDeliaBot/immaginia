@@ -54,14 +54,14 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
     <aside
       data-testid="mockup-sidebar"
       className={cn(
-        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-white",
+        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-card",
         !attivo && "hidden",
       )}
     >
       <ToolSidebarHeader title={t("mockup.title")} description={t("mockup.desc")} />
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="flex items-start gap-2 rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           <Package className="mt-0.5 size-4 shrink-0 text-marchio-testo" aria-hidden="true" />
           {t("mockup.hint")}
         </p>
@@ -74,7 +74,7 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
               data-testid={`mockup-${m.id}`}
               disabled={Boolean(inCorso)}
               onClick={() => void applica(m.id)}
-              className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 p-3 transition enabled:hover:border-primary/50 enabled:hover:bg-primary/5 disabled:opacity-50"
+              className="flex flex-col items-center gap-2 rounded-xl border border-border p-3 transition enabled:hover:border-primary/50 enabled:hover:bg-primary/5 disabled:opacity-50"
             >
               {/* La sagoma vera, dallo stesso catalogo che verrà applicato. */}
               <svg
@@ -87,7 +87,7 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
                   <path key={i} d={s.d} fill={s.fill} opacity={s.opacity ?? 1} />
                 ))}
               </svg>
-              <span className="text-min font-medium text-slate-700">
+              <span className="text-min font-medium text-foreground">
                 {inCorso === m.id ? (
                   <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
                 ) : (
@@ -107,7 +107,7 @@ export const MockupSidebar = ({ editor, activeTool, onChangeActiveTool }: Props)
           </p>
         )}
 
-        <p className="rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           {t("mockup.tip")}
         </p>
       </div>

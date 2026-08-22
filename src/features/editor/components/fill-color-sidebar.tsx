@@ -48,7 +48,7 @@ export const FillColorSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "fill" ? "visible" : "hidden",
       )}
     >
@@ -124,7 +124,7 @@ export const FillColorSidebar = ({
               type="button"
               data-testid="gradient-apply"
               onClick={() => editor?.applyGradientFill([gradFrom, gradTo], gradAngle)}
-              className="w-full h-9 rounded-md text-white text-sm font-medium grad-magia hover:brightness-105 transition"
+              className="w-full h-9 rounded-md text-primary-foreground text-sm font-medium grad-magia hover:brightness-105 transition"
             >
               {t("fill.gradient.apply")}
             </button>

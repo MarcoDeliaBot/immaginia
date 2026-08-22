@@ -102,11 +102,11 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
 
   return (
     <section className="space-y-3 border-t px-4 py-4" data-testid="blocks-section">
-      <h3 className="flex items-center gap-2 text-nota font-semibold text-slate-800">
+      <h3 className="flex items-center gap-2 text-nota font-semibold text-foreground">
         <Blocks className="size-4 text-marchio-testo" aria-hidden="true" />
         {t("blocks.title")}
       </h3>
-      <p className="text-[13px] leading-5 text-slate-500">{t("blocks.hint")}</p>
+      <p className="text-[13px] leading-5 text-muted-foreground">{t("blocks.hint")}</p>
 
       <div className="grid grid-cols-2 gap-2">
         {CONTENT_BLOCKS.map((b) => (
@@ -115,19 +115,19 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
             type="button"
             data-testid={`block-${b.id}`}
             onClick={() => editor?.addContentBlock(b.id)}
-            className="rounded-lg border border-slate-200 p-2.5 text-left transition hover:border-primary/60 hover:bg-primary/5"
+            className="rounded-lg border border-border p-2.5 text-left transition hover:border-primary/60 hover:bg-primary/5"
           >
-            <span className="block text-[14px] font-medium text-slate-800">{b.label}</span>
-            <span className="mt-0.5 block text-min leading-4 text-slate-500">
+            <span className="block text-[14px] font-medium text-foreground">{b.label}</span>
+            <span className="mt-0.5 block text-min leading-4 text-muted-foreground">
               {b.hint}
             </span>
           </button>
         ))}
       </div>
 
-      <div className="rounded-xl border border-slate-200 p-3">
-        <p className="text-[14px] font-semibold text-slate-800">{t("blocks.mine")}</p>
-        <p className="mt-0.5 text-min leading-4 text-slate-500">
+      <div className="rounded-xl border border-border p-3">
+        <p className="text-[14px] font-semibold text-foreground">{t("blocks.mine")}</p>
+        <p className="mt-0.5 text-min leading-4 text-muted-foreground">
           {t("blocks.mine.hint")}
         </p>
 
@@ -138,7 +138,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
             placeholder={t("blocks.save.name")}
             data-testid="block-save-name"
             onChange={(e) => setNome(e.target.value)}
-            className="min-w-0 flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-min"
+            className="min-w-0 flex-1 rounded-lg border border-border px-2.5 py-1.5 text-min"
           />
           <button
             type="button"
@@ -159,7 +159,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
                   type="button"
                   data-testid={`my-block-${b.id}`}
                   onClick={() => editor?.addSavedBlock(b.json)}
-                  className="min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-min text-slate-700 transition hover:bg-slate-50"
+                  className="min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-min text-foreground transition hover:bg-muted"
                 >
                   {b.name}
                 </button>
@@ -168,7 +168,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
                   aria-label={t("blocks.mine.remove")}
                   title={t("blocks.mine.remove")}
                   onClick={() => scrivi(removeMyBlock(miei, b.id))}
-                  className="shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:text-destructive"
+                  className="shrink-0 rounded-lg p-1.5 text-muted-foreground transition hover:text-destructive"
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
                 </button>
@@ -176,7 +176,7 @@ export const BlocksSection = ({ editor }: { editor: Editor | undefined }) => {
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-[13px] text-slate-500" data-testid="my-blocks-empty">
+          <p className="mt-2 text-[13px] text-muted-foreground" data-testid="my-blocks-empty">
             {t("blocks.mine.none")}
           </p>
         )}

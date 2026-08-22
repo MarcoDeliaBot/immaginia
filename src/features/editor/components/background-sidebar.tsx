@@ -182,7 +182,7 @@ export const BackgroundSidebar = ({
     <aside
       data-testid="background-panel"
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "background" ? "visible" : "hidden",
       )}
     >
@@ -197,7 +197,7 @@ export const BackgroundSidebar = ({
             onClick={() => setTab("colors")}
             className={cn(
               "flex items-center justify-center gap-2 rounded-md py-2 text-[14px] font-medium transition",
-              tab === "colors" ? "bg-white shadow-sm text-slate-900" : "text-muted-foreground",
+              tab === "colors" ? "bg-card shadow-sm text-foreground" : "text-muted-foreground",
             )}
           >
             <Palette className="size-4" />
@@ -209,7 +209,7 @@ export const BackgroundSidebar = ({
             onClick={() => setTab("photos")}
             className={cn(
               "flex items-center justify-center gap-2 rounded-md py-2 text-[14px] font-medium transition",
-              tab === "photos" ? "bg-white shadow-sm text-slate-900" : "text-muted-foreground",
+              tab === "photos" ? "bg-card shadow-sm text-foreground" : "text-muted-foreground",
             )}
           >
             <ImageIcon className="size-4" />
@@ -227,9 +227,9 @@ export const BackgroundSidebar = ({
           guasto. */}
       {conFoto && (
         <div className="px-4 pt-3" data-testid="bg-photo-set">
-          <div className="rounded-xl bg-slate-100 px-3 py-2.5">
-            <p className="flex items-start gap-2 text-min leading-5 text-slate-700">
-              <Lock className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden="true" />
+          <div className="rounded-xl bg-muted px-3 py-2.5">
+            <p className="flex items-start gap-2 text-min leading-5 text-foreground">
+              <Lock className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               {inModifica ? t("bg.photo.editing") : t("bg.photo.locked")}
             </p>
             {/* ⚠️ MODIFICA PRIMA DI TOGLI (9/8). Marco: «voglio poterla
@@ -248,7 +248,7 @@ export const BackgroundSidebar = ({
                 else editor?.modificaSfondoPagina();
                 setGiri((n) => n + 1);
               }}
-              className="mt-2 h-auto min-h-[44px] w-full gap-2 bg-white text-[14px]"
+              className="mt-2 h-auto min-h-[44px] w-full gap-2 bg-card text-[14px]"
             >
               {inModifica ? (
                 <Lock className="size-4" aria-hidden="true" />
@@ -266,7 +266,7 @@ export const BackgroundSidebar = ({
                 editor?.removeBackgroundImage();
                 setGiri((n) => n + 1);
               }}
-              className="mt-2 h-auto min-h-[44px] w-full gap-2 bg-white text-[14px]"
+              className="mt-2 h-auto min-h-[44px] w-full gap-2 bg-card text-[14px]"
             >
               <Trash2 className="size-4" aria-hidden="true" />
               {t("bg.photo.remove")}
@@ -449,7 +449,7 @@ export const BackgroundSidebar = ({
                     target="_blank"
                     href={`${image.user?.links?.html || image.links.html}${UTM}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-white hover:underline p-1 bg-black/50 text-left"
+                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-primary-foreground hover:underline p-1 bg-palcoscenico/50 text-left"
                   >
                     {image.user.name}
                   </Link>

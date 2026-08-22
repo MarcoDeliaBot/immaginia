@@ -90,7 +90,7 @@ export const ToolbarFeatureCoach = ({
       data-testid="toolbar-feature-coach"
       data-feature={feature}
       role="status"
-      className="pointer-events-none fixed z-[80] w-[220px] -translate-x-1/2 rounded-2xl border border-violet-200 bg-white px-3.5 py-3 text-left shadow-2xl"
+      className="pointer-events-none fixed z-[80] w-[220px] -translate-x-1/2 rounded-2xl border border-violet-200 bg-card px-3.5 py-3 text-left shadow-2xl"
       style={position}
     >
       {onDismiss && (
@@ -99,21 +99,21 @@ export const ToolbarFeatureCoach = ({
           data-testid="coach-dismiss"
           aria-label={lang === "it" ? "Chiudi" : "Dismiss"}
           onClick={onDismiss}
-          className="pointer-events-auto absolute -right-2 -top-2 grid size-6 place-items-center rounded-full border border-violet-200 bg-white text-slate-500 shadow-md transition hover:bg-violet-50 hover:text-slate-700"
+          className="pointer-events-auto absolute -right-2 -top-2 grid size-6 place-items-center rounded-full border border-violet-200 bg-card text-muted-foreground shadow-md transition hover:bg-primary/10 hover:text-foreground"
         >
           <X className="size-3.5" />
         </button>
       )}
-      <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-l border-t border-violet-200 bg-white" />
+      <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-l border-t border-violet-200 bg-card" />
       <span className="flex items-start gap-2.5">
-        <span className="grid size-8 shrink-0 place-items-center rounded-xl grad-magia text-white">
+        <span className="grid size-8 shrink-0 place-items-center rounded-xl grad-magia text-primary-foreground">
           <Sparkles className="size-4" />
         </span>
         <span>
           <span className="block text-[11px] font-semibold uppercase tracking-wide text-marchio-testo">
             {lang === "it" ? "Scopri una magia" : "Discover a magic tool"}
           </span>
-          <span className="mt-0.5 block text-sm font-semibold text-slate-800">
+          <span className="mt-0.5 block text-sm font-semibold text-foreground">
             {title}
           </span>
         </span>

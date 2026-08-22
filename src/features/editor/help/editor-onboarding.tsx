@@ -267,7 +267,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
           }}
         />
       ) : (
-        <div className="absolute inset-0 bg-slate-950/65" />
+        <div className="absolute inset-0 bg-[var(--sovrapposizione)]" />
       )}
 
       <section
@@ -275,22 +275,22 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
         tabIndex={-1}
         data-testid="onboarding-card"
         style={cardStyle}
-        className="fixed max-h-[calc(100vh-2rem)] w-[min(400px,calc(100vw-2rem))] overflow-y-auto rounded-3xl border border-white/50 bg-white shadow-2xl outline-none"
+        className="fixed max-h-[calc(100vh-2rem)] w-[min(400px,calc(100vw-2rem))] overflow-y-auto rounded-3xl border border-primary-foreground/50 bg-card shadow-2xl outline-none"
       >
-        <div className="relative bg-gradient-to-br from-violet-600 via-fuchsia-600 to-orange-400 px-6 pb-7 pt-6 text-white">
+        <div className="relative bg-gradient-to-br from-violet-600 via-fuchsia-600 to-orange-400 px-6 pb-7 pt-6 text-primary-foreground">
           <button
             type="button"
             onClick={closeAndRemember}
             aria-label={lang === "it" ? "Chiudi il tour" : "Close tour"}
             data-testid="onboarding-close"
-            className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
+            className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-primary-foreground/15 transition hover:bg-primary-foreground/25"
           >
             <X className="size-4" />
           </button>
-          <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-white/20 shadow-inner">
+          <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary-foreground/20 shadow-inner">
             <StepIcon className="size-6" />
           </span>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground/75">
             {lang === "it" ? "Tour rapido" : "Quick tour"} · {stepIndex + 1}/{STEPS.length}
           </p>
           <h2 id="editor-onboarding-title" className="text-2xl font-bold leading-tight">
@@ -299,7 +299,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
         </div>
 
         <div className="space-y-5 p-6">
-          <p className="text-[15px] leading-relaxed text-slate-700">
+          <p className="text-[15px] leading-relaxed text-foreground">
             {copy(step.body, lang)}
           </p>
           <div className="flex gap-2.5 rounded-2xl bg-violet-50 px-3.5 py-3 text-[13px] leading-relaxed text-violet-800">
@@ -307,7 +307,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
             <span>{copy(step.hint, lang)}</span>
           </div>
 
-          <label className="flex cursor-pointer select-none items-center gap-2.5 text-min font-medium text-slate-600">
+          <label className="flex cursor-pointer select-none items-center gap-2.5 text-min font-medium text-muted-foreground">
             <input
               type="checkbox"
               data-testid="onboarding-dont-show"
@@ -325,7 +325,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
               <span
                 key={item.id}
                 className={`h-1.5 flex-1 rounded-full transition ${
-                  index <= stepIndex ? "bg-primary" : "bg-slate-200"
+                  index <= stepIndex ? "bg-primary" : "bg-muted"
                 }`}
               />
             ))}
@@ -337,7 +337,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
                 type="button"
                 data-testid="onboarding-back"
                 onClick={() => setStepIndex((current) => current - 1)}
-                className="inline-flex h-10 items-center gap-1 rounded-xl px-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100"
+                className="inline-flex h-10 items-center gap-1 rounded-xl px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted"
               >
                 <ChevronLeft className="size-4" />
                 {lang === "it" ? "Indietro" : "Back"}
@@ -347,7 +347,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
                 type="button"
                 data-testid="onboarding-skip"
                 onClick={closeAndRemember}
-                className="h-10 rounded-xl px-3 text-sm font-medium text-slate-500 transition hover:bg-slate-100"
+                className="h-10 rounded-xl px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted"
               >
                 {lang === "it" ? "Salta" : "Skip"}
               </button>
@@ -360,7 +360,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
                   ? closeAndRemember()
                   : setStepIndex((current) => current + 1)
               }
-              className="inline-flex h-11 items-center gap-1.5 rounded-xl grad-magia px-5 text-sm font-semibold text-white shadow-lg transition hover:brightness-105"
+              className="inline-flex h-11 items-center gap-1.5 rounded-xl grad-magia px-5 text-sm font-semibold text-primary-foreground shadow-lg transition hover:brightness-105"
             >
               {isLast
                 ? lang === "it"

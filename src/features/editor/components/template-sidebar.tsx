@@ -170,26 +170,26 @@ export const TemplateSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "templates" ? "visible" : "hidden",
       )}
     >
       {/* Dialog Sostituisci / Aggiungi come pagina (stile VistaCreate) */}
       {pendingJson && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[var(--sovrapposizione)] p-4">
           <div
             data-testid="tpl-dialog"
-            className="w-full max-w-[440px] rounded-2xl bg-white p-5 shadow-2xl"
+            className="w-full max-w-[440px] rounded-2xl bg-card p-5 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-3">
-              <h3 className="text-[17px] font-semibold text-slate-800">
+              <h3 className="text-[17px] font-semibold text-foreground">
                 {t("templates.dialog.title")}
               </h3>
               <button
                 type="button"
                 aria-label="close"
                 onClick={() => setPendingJson(null)}
-                className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+                className="rounded-md p-1 text-muted-foreground hover:bg-muted"
               >
                 <X className="size-4" />
               </button>
@@ -197,7 +197,7 @@ export const TemplateSidebar = ({
             <p className="mt-1.5 text-min leading-snug text-muted-foreground">
               {t("templates.dialog.desc")}
             </p>
-            <label className="mt-3 flex items-center gap-2 text-[13px] text-slate-600 select-none">
+            <label className="mt-3 flex items-center gap-2 text-[13px] text-muted-foreground select-none">
               <input
                 type="checkbox"
                 data-testid="tpl-remember"
@@ -256,17 +256,17 @@ export const TemplateSidebar = ({
                     alt={template.name || "Template"}
                   />
                   {busyId === template.id && (
-                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/30">
-                      <Loader className="size-5 text-white animate-spin" />
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-palcoscenico/40">
+                      <Loader className="size-5 text-primary-foreground animate-spin" />
                     </div>
                   )}
                   {template.isPro && (
-                    <div className="absolute top-2 right-2 size-8 items-center flex justify-center bg-black/50 rounded-full">
+                    <div className="absolute top-2 right-2 size-8 items-center flex justify-center bg-palcoscenico/50 rounded-full">
                       <Crown className="size-4 fill-yellow-500 text-yellow-500" />
                     </div>
                   )}
                   <div
-                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-white p-1 bg-black/50 text-left"
+                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-primary-foreground p-1 bg-palcoscenico/50 text-left"
                   >
                     {template.name}
                   </div>

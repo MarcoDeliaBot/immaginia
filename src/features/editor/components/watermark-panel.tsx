@@ -134,7 +134,7 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
             }}
             className={cn(
               "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
-              kind === value ? "bg-white text-marchio-testo shadow-sm" : "text-muted-foreground",
+              kind === value ? "bg-card text-marchio-testo shadow-sm" : "text-muted-foreground",
             )}
           >
             {value === "text" ? <Type className="size-4" /> : <FileImage className="size-4" />}
@@ -164,7 +164,7 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
               type="color"
               value={color}
               onChange={(event) => setColor(event.target.value)}
-              className="h-9 w-12 cursor-pointer rounded border bg-white p-1"
+              className="h-9 w-12 cursor-pointer rounded border bg-card p-1"
             />
           </div>
         </div>
@@ -242,8 +242,8 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
       >
         <Repeat2 className="size-4" />
         <span className="flex-1 text-left">{t("watermark.repeat")}</span>
-        <span className={cn("h-5 w-9 rounded-full p-0.5 transition", repeat ? "bg-primary" : "bg-slate-300")}>
-          <span className={cn("block size-4 rounded-full bg-white transition", repeat && "translate-x-4")} />
+        <span className={cn("h-5 w-9 rounded-full p-0.5 transition", repeat ? "bg-primary" : "bg-muted-foreground/30")}>
+          <span className={cn("block size-4 rounded-full bg-primary-foreground transition", repeat && "translate-x-4")} />
         </span>
       </button>
 

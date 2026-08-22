@@ -58,14 +58,14 @@ const Riga = ({
     className={cn(
       "flex w-full items-start gap-3 rounded-xl border p-3 text-left transition",
       tono === "principale" && "border-primary/50 bg-primary/5 hover:bg-primary/10",
-      tono === "normale" && "border-slate-200 hover:bg-slate-50",
-      tono === "toglie" && "border-slate-200 text-slate-600 hover:border-destructive/40 hover:text-destructive",
+      tono === "normale" && "border-border hover:bg-muted",
+      tono === "toglie" && "border-border text-muted-foreground hover:border-destructive/40 hover:text-destructive",
     )}
   >
     <Icon className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
     <span>
       <span className="block text-[15px] font-medium">{label}</span>
-      {hint && <span className="text-[13px] leading-5 text-slate-500">{hint}</span>}
+      {hint && <span className="text-[13px] leading-5 text-muted-foreground">{hint}</span>}
     </span>
   </button>
 );
@@ -85,14 +85,14 @@ export const MaskSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
     <aside
       data-testid="mask-sidebar"
       className={cn(
-        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-white",
+        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-card",
         !attivo && "hidden",
       )}
     >
       <ToolSidebarHeader title={t("mask.title")} description={t("mask.desc")} />
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
-        <p className="rounded-xl bg-slate-50 p-3 text-min leading-6 text-slate-600">
+        <p className="rounded-xl bg-muted p-3 text-min leading-6 text-muted-foreground">
           {t("mask.explain")}
         </p>
 
@@ -100,7 +100,7 @@ export const MaskSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
           <>
             <p
               data-testid="mask-editing-notice"
-              className="rounded-xl border border-primary/40 bg-primary/5 p-3 text-[14px] leading-6 text-slate-700"
+              className="rounded-xl border border-primary/40 bg-primary/5 p-3 text-[14px] leading-6 text-foreground"
             >
               {t("mask.editing")}
             </p>
@@ -116,7 +116,7 @@ export const MaskSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
 
         {stato === "senza" && (
           <>
-            <p className="text-min text-slate-500" data-testid="mask-state">
+            <p className="text-min text-muted-foreground" data-testid="mask-state">
               {t("mask.state.none")}
             </p>
             <Riga
@@ -142,10 +142,10 @@ export const MaskSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
                 L'anteprima e' il tracciato VERO, in miniatura: un'icona
                 generica costringerebbe a provarle una per una. */}
             <section data-testid="mask-shapes">
-              <p className="mt-1 text-nota font-semibold text-slate-800">
+              <p className="mt-1 text-nota font-semibold text-foreground">
                 {t("mask.shapes")}
               </p>
-              <p className="mt-1 text-[13px] leading-5 text-slate-500">
+              <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
                 {t("mask.shapes.hint")}
               </p>
               <div className="mt-2 grid grid-cols-4 gap-2">
@@ -157,7 +157,7 @@ export const MaskSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
                     title={forma.label}
                     aria-label={forma.label}
                     onClick={() => esito(editor?.maskWithShape(forma.id) ?? { ok: false })}
-                    className="aspect-square rounded-lg border border-slate-200 p-1.5 transition hover:border-primary/60 hover:bg-primary/5"
+                    className="aspect-square rounded-lg border border-border p-1.5 transition hover:border-primary/60 hover:bg-primary/5"
                   >
                     <svg
                       viewBox={`-6 -6 ${forma.w + 12} ${forma.h + 12}`}

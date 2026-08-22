@@ -76,7 +76,7 @@ export const ElementActionMenu = ({
           setOpen((o) => !o);
         }}
         className={cn(
-          "grid size-6 place-items-center rounded-md bg-white/95 text-slate-500 shadow-sm ring-1 ring-slate-200 transition hover:text-slate-800",
+          "grid size-6 place-items-center rounded-md bg-card/95 text-muted-foreground shadow-sm ring-1 ring-border transition hover:text-foreground",
           !open && "opacity-0 group-hover:opacity-100",
         )}
       >
@@ -96,14 +96,14 @@ export const ElementActionMenu = ({
           <div
             data-testid="element-menu-popover"
             onClick={stop}
-            className="absolute right-0 top-7 z-50 w-56 rounded-xl border bg-white p-2 shadow-[0_10px_30px_rgba(26,21,51,0.16)]"
+            className="absolute right-0 top-7 z-50 w-56 rounded-xl border bg-card p-2 shadow-[0_10px_30px_rgba(26,21,51,0.16)]"
           >
             {shownTags.length > 0 && (
               <div className="mb-1 flex flex-wrap gap-1 px-1 pb-1">
                 {shownTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                    className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
                   >
                     {tag}
                   </span>
@@ -114,9 +114,9 @@ export const ElementActionMenu = ({
               type="button"
               data-testid="element-menu-similar"
               onClick={findSimilar}
-              className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm text-slate-700 hover:bg-slate-100"
+              className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm text-foreground hover:bg-muted"
             >
-              <Search className="size-4 text-slate-500" />
+              <Search className="size-4 text-muted-foreground" />
               {t("elements.findSimilar")}
             </button>
             <button
@@ -124,9 +124,9 @@ export const ElementActionMenu = ({
               data-testid="element-menu-report"
               onClick={report}
               disabled={reporting}
-              className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+              className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm text-foreground hover:bg-muted disabled:opacity-50"
             >
-              <Flag className="size-4 text-slate-500" />
+              <Flag className="size-4 text-muted-foreground" />
               {t("elements.report")}
             </button>
           </div>

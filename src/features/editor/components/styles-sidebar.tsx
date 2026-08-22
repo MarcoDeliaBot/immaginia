@@ -167,7 +167,7 @@ export const StylesSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "styles" ? "visible" : "hidden",
       )}
     >
@@ -176,7 +176,7 @@ export const StylesSidebar = ({
         {/* ── colori in uso ── */}
         {inUse.length > 0 && (
           <div className="p-4 pb-2">
-            <p className="text-[14px] font-semibold text-slate-700 mb-2">
+            <p className="text-[14px] font-semibold text-foreground mb-2">
               {t("styles.inUse")}
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -194,7 +194,7 @@ export const StylesSidebar = ({
 
         {/* ── palette ── */}
         <div className="p-4 pb-2" data-testid="styles-palettes">
-          <p className="text-[14px] font-semibold text-slate-700 mb-2">
+          <p className="text-[14px] font-semibold text-foreground mb-2">
             {t("styles.palettes")}
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -215,7 +215,7 @@ export const StylesSidebar = ({
                   ))}
                 </span>
                 {appliedPal === pal.id && (
-                  <span className="absolute right-1 top-1 rounded-full bg-white/90 p-0.5">
+                  <span className="absolute right-1 top-1 rounded-full bg-card/90 p-0.5">
                     <Check className="size-3.5 text-marchio-testo" />
                   </span>
                 )}
@@ -226,7 +226,7 @@ export const StylesSidebar = ({
 
         {/* ── combinazioni di font ── */}
         <div className="p-4" data-testid="styles-fonts">
-          <p className="text-[14px] font-semibold text-slate-700 mb-2">
+          <p className="text-[14px] font-semibold text-foreground mb-2">
             {t("styles.fonts")}
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -242,7 +242,7 @@ export const StylesSidebar = ({
                 )}
               >
                 <span
-                  className="block truncate text-[19px] leading-tight text-slate-800"
+                  className="block truncate text-[19px] leading-tight text-foreground"
                   style={{ fontFamily: pair[0] }}
                 >
                   {pair[0]}

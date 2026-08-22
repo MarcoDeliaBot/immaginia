@@ -129,7 +129,7 @@ const Interruttore = ({
   onChange: (v: boolean) => void;
 }) => (
   <label className="flex items-center justify-between gap-3">
-    <span className="text-[14px] font-medium text-slate-700">{etichetta}</span>
+    <span className="text-[14px] font-medium text-foreground">{etichetta}</span>
     <button
       type="button"
       role="switch"
@@ -139,12 +139,12 @@ const Interruttore = ({
       onClick={() => onChange(!attivo)}
       className={cn(
         "relative h-6 w-11 shrink-0 rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
-        attivo ? "bg-violet-600" : "bg-slate-400",
+        attivo ? "bg-primary" : "bg-muted-foreground/30",
       )}
     >
       <span
         className={cn(
-          "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+          "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
           attivo ? "left-[22px]" : "left-0.5",
         )}
       />
@@ -207,7 +207,7 @@ const SceltaColore = ({
       title={etichetta}
       data-testid={testId}
       onChange={(e) => setAnteprima(e.target.value)}
-      className="size-11 cursor-pointer rounded-lg border border-slate-300 bg-white p-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+      className="size-11 cursor-pointer rounded-lg border border-border bg-card p-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
     />
   );
 };
@@ -239,7 +239,7 @@ const CampoTesto = ({
   };
   return (
     <label className="block">
-      <span className="mb-1 block text-min font-medium text-slate-700">
+      <span className="mb-1 block text-min font-medium text-foreground">
         {etichetta}
       </span>
       <input
@@ -253,7 +253,7 @@ const CampoTesto = ({
           e.preventDefault();
           conferma();
         }}
-        className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-[14px] text-slate-900 outline-none transition focus:border-violet-600 focus:ring-2 focus:ring-violet-200"
+        className="min-h-11 w-full rounded-xl border border-border bg-card px-3 text-[14px] text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-violet-200"
       />
     </label>
   );
@@ -475,7 +475,7 @@ export const ChartSidebar = ({
   return (
     <aside
       className={cn(
-        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-white",
+        "relative z-[40] flex h-full w-[360px] flex-col border-r bg-card",
         activeTool === "chart" ? "visible" : "hidden",
       )}
       data-testid="chart-edit-panel"
@@ -488,7 +488,7 @@ export const ChartSidebar = ({
         {!presente && (
           <p
             data-testid="chart-edit-empty"
-            className="p-4 text-[14px] leading-6 text-slate-600"
+            className="p-4 text-[14px] leading-6 text-muted-foreground"
           >
             {t("chart.edit.none")}
           </p>
@@ -517,7 +517,7 @@ export const ChartSidebar = ({
                   aria-invalid={errore ? true : undefined}
                   aria-describedby={errore ? "chart-edit-error" : undefined}
                   rows={7}
-                  className="w-full resize-y rounded-xl border border-slate-300 bg-white p-3 font-mono text-[13px] leading-5 text-slate-900 outline-none transition focus:border-violet-600 focus:ring-2 focus:ring-violet-200"
+                  className="w-full resize-y rounded-xl border border-border bg-card p-3 font-mono text-[13px] leading-5 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-violet-200"
                 />
               </label>
               {errore && (
@@ -537,11 +537,11 @@ export const ChartSidebar = ({
                 type="button"
                 data-testid="chart-edit-apply"
                 onClick={() => void applicaDati()}
-                className="min-h-11 w-full rounded-xl bg-violet-600 px-4 text-[14px] font-semibold text-white transition hover:bg-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+                className="min-h-11 w-full rounded-xl bg-primary px-4 text-[14px] font-semibold text-primary-foreground transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
               >
                 {t("chart.edit.apply")}
               </button>
-              <p className="text-[13px] leading-5 text-slate-600">
+              <p className="text-[13px] leading-5 text-muted-foreground">
                 {t("chart.edit.dataHint")}
               </p>
             </CollapsibleSection>
@@ -568,8 +568,8 @@ export const ChartSidebar = ({
                     className={cn(
                       "min-h-12 rounded-xl border px-2 py-2 text-min font-medium leading-tight transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                       tipo === value
-                        ? "border-violet-600 bg-violet-600 font-bold text-white"
-                        : "border-slate-300 bg-white text-slate-700 hover:border-violet-600 hover:bg-violet-50",
+                        ? "border-primary bg-primary font-bold text-primary-foreground"
+                        : "border-border bg-card text-foreground hover:border-primary hover:bg-primary/10",
                     )}
                   >
                     {t(label)}
@@ -663,8 +663,8 @@ export const ChartSidebar = ({
                   className={cn(
                     "min-h-11 rounded-xl border px-3 text-min font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                     !opzioni.palette
-                      ? "border-violet-600 bg-violet-600 font-bold text-white"
-                      : "border-slate-300 text-slate-700 hover:border-violet-600",
+                      ? "border-primary bg-primary font-bold text-primary-foreground"
+                      : "border-border text-foreground hover:border-primary",
                   )}
                 >
                   {t("chart.edit.paletteDefault")}
@@ -680,8 +680,8 @@ export const ChartSidebar = ({
                     className={cn(
                       "min-h-11 rounded-xl border px-3 text-min font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                       brandAttivo
-                        ? "border-violet-600 bg-violet-600 font-bold text-white"
-                        : "border-slate-300 text-slate-700 hover:border-violet-600",
+                        ? "border-primary bg-primary font-bold text-primary-foreground"
+                        : "border-border text-foreground hover:border-primary",
                     )}
                   >
                     {t("chart.edit.paletteBrand")}
@@ -689,7 +689,7 @@ export const ChartSidebar = ({
                 )}
               </div>
               {brandColors.length === 0 && (
-                <p className="text-[13px] leading-5 text-slate-600">
+                <p className="text-[13px] leading-5 text-muted-foreground">
                   {t("chart.edit.noBrand")}
                 </p>
               )}
@@ -712,7 +712,7 @@ export const ChartSidebar = ({
                 ))}
               </div>
               {datiCorrenti && slotColori(tipo, datiCorrenti) > MAX_COLORI && (
-                <p className="text-[13px] leading-5 text-slate-600">
+                <p className="text-[13px] leading-5 text-muted-foreground">
                   {t("chart.edit.colorsMore", { n: String(MAX_COLORI) })}
                 </p>
               )}
@@ -742,9 +742,9 @@ export const ChartSidebar = ({
                   editor?.save();
                 }}
                 aria-label={t("chart.edit.alt")}
-                className="w-full resize-y rounded-xl border border-slate-300 bg-white p-3 text-min leading-6 text-slate-900 outline-none transition focus:border-violet-600 focus:ring-2 focus:ring-violet-200"
+                className="w-full resize-y rounded-xl border border-border bg-card p-3 text-min leading-6 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-violet-200"
               />
-              <p className="text-[13px] leading-5 text-slate-600">
+              <p className="text-[13px] leading-5 text-muted-foreground">
                 {t("chart.edit.altHint")}
               </p>
             </CollapsibleSection>

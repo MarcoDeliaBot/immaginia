@@ -128,8 +128,8 @@ interface NavbarProps {
 type BadgeTone = "recommended" | "free";
 
 const BADGE_STYLES: Record<BadgeTone, string> = {
-  recommended: "bg-primary text-white",
-  free: "bg-emerald-500 text-white",
+  recommended: "bg-primary text-primary-foreground",
+  free: "bg-emerald-500 text-primary-foreground",
 };
 
 // motivo classico "a scacchiera" per indicare la trasparenza — lo stesso
@@ -611,7 +611,7 @@ export const Navbar = ({
   return (
     <nav
       data-testid="editor-navbar"
-      className="flex min-h-[104px] w-full min-w-0 flex-wrap items-center gap-x-2 border-b bg-white px-2 py-2 sm:gap-x-3 lg:h-[68px] lg:min-h-0 lg:flex-nowrap lg:gap-x-4 lg:p-4 lg:pl-[34px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:500px)]:flex-nowrap [@media(max-height:500px)]:py-1"
+      className="flex min-h-[104px] w-full min-w-0 flex-wrap items-center gap-x-2 border-b bg-card px-2 py-2 sm:gap-x-3 lg:h-[68px] lg:min-h-0 lg:flex-nowrap lg:gap-x-4 lg:p-4 lg:pl-[34px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:500px)]:flex-nowrap [@media(max-height:500px)]:py-1"
     >
       <NewDesignDialog
         open={newDesignOpen}
@@ -680,8 +680,8 @@ export const Navbar = ({
             <DropdownMenuSeparator />
             <MenuRow
               icon={FileJson}
-              bg="bg-slate-100"
-              fg="text-slate-600"
+              bg="bg-muted"
+              fg="text-muted-foreground"
               title={t("navbar.open")}
               description={t("navbar.open.desc")}
               onClick={() => openFilePicker()}
@@ -802,8 +802,8 @@ export const Navbar = ({
             />
             <MenuRow
               icon={FileJson}
-              bg="bg-slate-100"
-              fg="text-slate-600"
+              bg="bg-muted"
+              fg="text-muted-foreground"
               title={t("navbar.open")}
               description={t("navbar.open.desc")}
               onClick={() => openFilePicker()}
@@ -1016,7 +1016,7 @@ export const Navbar = ({
                 data-onboarding="export"
                 data-testid="navbar-export"
                 size="sm"
-                className="grad-magia text-white hover:brightness-105 shadow-[0_4px_14px_hsl(var(--primary)/0.3)]"
+                className="grad-magia text-primary-foreground hover:brightness-105 shadow-[0_4px_14px_hsl(var(--primary)/0.3)]"
               >
                 {t("navbar.export")}
                 <Download className="size-4 ml-4" />
@@ -1035,7 +1035,7 @@ export const Navbar = ({
               <MenuRow
                 icon={FileImage}
                 checkered
-                fg="text-slate-700"
+                fg="text-foreground"
                 bg=""
                 title={t("navbar.download.pngTransparent")}
                 badge={{ label: t("navbar.download.freeHere"), tone: "free" }}
@@ -1114,8 +1114,8 @@ export const Navbar = ({
               <DropdownMenuSeparator className="my-1" />
               <MenuRow
                 icon={FileJson}
-                bg="bg-slate-100"
-                fg="text-slate-600"
+                bg="bg-muted"
+                fg="text-muted-foreground"
                 title={t("navbar.download.json")}
                 description={t("navbar.download.json.desc")}
                 onClick={() => editor?.saveJson(name)}

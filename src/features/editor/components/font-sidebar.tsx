@@ -113,7 +113,7 @@ export const FontSidebar = ({
           aria-label={isFav ? t("font.unfavorite") : t("font.favorite")}
           data-testid={`font-fav-${font}`}
           onClick={(e) => toggleFav(font, e)}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition hover:bg-black/5"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition hover:bg-foreground/5"
         >
           <Star className={cn("size-4", isFav && "fill-yellow-400 text-yellow-400")} />
         </button>
@@ -142,7 +142,7 @@ export const FontSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "font" ? "visible" : "hidden",
       )}
     >

@@ -1651,7 +1651,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
               aria-label={t("rail.settings")}
               title={t("rail.settings")}
               onClick={() => setMobilePropertiesOpen(true)}
-              className="absolute right-3 top-3 z-[60] grid size-11 place-items-center rounded-full border bg-white text-slate-700 shadow-lg lg:hidden"
+              className="absolute right-3 top-3 z-[60] grid size-11 place-items-center rounded-full border bg-card text-foreground shadow-lg lg:hidden"
             >
               <SlidersHorizontal className="size-5" />
             </button>

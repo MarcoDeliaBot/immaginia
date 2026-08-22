@@ -28,7 +28,7 @@ export const Sidebar = ({
     <aside
       data-onboarding="sidebar"
       data-testid="editor-sidebar"
-      className="fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] min-w-0 flex-row overflow-x-auto border-t bg-white pb-[env(safe-area-inset-bottom)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:static lg:h-full lg:w-[92px] lg:flex-col lg:overflow-y-auto lg:border-r lg:border-t-0 lg:pb-0"
+      className="fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] min-w-0 flex-row overflow-x-auto border-t bg-card pb-[env(safe-area-inset-bottom)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:static lg:h-full lg:w-[92px] lg:flex-col lg:overflow-y-auto lg:border-r lg:border-t-0 lg:pb-0"
     >
       <ul className="flex min-w-max flex-row lg:min-w-0 lg:flex-col">
         {EDITOR_RAIL_PLUGINS.map(({ id, rail }) => {

@@ -75,7 +75,7 @@ export const ColorPicker = ({
           type="button"
           data-testid="eyedropper-btn"
           onClick={pickWithEyedropper}
-          className="w-full h-10 rounded-lg border bg-white flex items-center justify-center gap-2 text-[14px] font-medium text-slate-700 hover:border-primary/50 hover:bg-slate-50 transition"
+          className="w-full h-10 rounded-lg border bg-card flex items-center justify-center gap-2 text-[14px] font-medium text-foreground hover:border-primary/50 hover:bg-muted transition"
           title={t("editor.eyedropper")}
         >
           <Pipette className="size-4" />
@@ -92,7 +92,7 @@ export const ColorPicker = ({
           punto in cui serve. */}
       {brandColors.length > 0 && (
         <div data-testid="brand-colors-picker">
-          <p className="mb-1.5 text-[13px] font-medium text-slate-600">
+          <p className="mb-1.5 text-[13px] font-medium text-muted-foreground">
             {t("color.brandColors")}
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -115,7 +115,7 @@ export const ColorPicker = ({
           già usati, proposti in cima per riusarli con un clic. */}
       {projectColors && projectColors.length > 0 && (
         <div data-testid="project-colors">
-          <p className="mb-1.5 text-[13px] font-medium text-slate-600">
+          <p className="mb-1.5 text-[13px] font-medium text-muted-foreground">
             {t("color.projectColors")}
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -144,7 +144,7 @@ export const ColorPicker = ({
             aria-live="polite"
             className="grid min-h-[220px] place-items-center rounded-lg border"
           >
-            <span className="flex items-center gap-2 text-[13px] text-slate-500">
+            <span className="flex items-center gap-2 text-[13px] text-muted-foreground">
               <Loader className="size-4 animate-spin" aria-hidden />
               {t("common.loading")}
             </span>

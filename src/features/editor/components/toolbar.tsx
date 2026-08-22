@@ -210,14 +210,14 @@ export const Toolbar = ({
 
   if (editor?.selectedObjects.length === 0) {
     return (
-      <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-white p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2" />
+      <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-card p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2" />
     );
   }
 
   // Elemento bloccato: si mostra SOLO il lucchetto (stile Canva)
   if (editor?.isSelectionLocked()) {
     return (
-      <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-white p-1.5 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2 sm:[&_button]:size-10">
+      <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-card p-1.5 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2 sm:[&_button]:size-10">
         <Hint label={t("toolbar.unlock")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.toggleLock()}
@@ -236,7 +236,7 @@ export const Toolbar = ({
   }
 
   return (
-    <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-white p-1.5 [scrollbar-width:none] [&_button]:min-h-11 [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2 sm:[&_button]:min-h-10">
+    <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-card p-1.5 [scrollbar-width:none] [&_button]:min-h-11 [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2 sm:[&_button]:min-h-10">
       {/* ── MODIFICA GRAFICO (#139) ──────────────────────────────────────────
           Sta per PRIMO e porta la sua parola scritta, non solo un'icona: è
           l'azione principale su quell'oggetto, e un grafico che si può solo
@@ -250,7 +250,7 @@ export const Toolbar = ({
             data-testid="toolbar-chart"
             className={cn(
               "gap-x-2 px-3 text-[14px] font-medium",
-              activeTool === "chart" && "bg-gray-100",
+              activeTool === "chart" && "bg-muted",
             )}
           >
             <BarChart3 className="size-4" />
@@ -267,7 +267,7 @@ export const Toolbar = ({
               variant="ghost"
               data-testid="toolbar-fill"
               className={cn(
-                activeTool === "fill" && "bg-gray-100"
+                activeTool === "fill" && "bg-muted"
               )}
             >
               <div
@@ -286,11 +286,11 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                activeTool === "stroke-color" && "bg-gray-100"
+                activeTool === "stroke-color" && "bg-muted"
               )}
             >
               <div
-                className="rounded-sm size-4 border-2 bg-white"
+                className="rounded-sm size-4 border-2 bg-card"
                 style={{ borderColor: properties.strokeColor }}
               />
             </Button>
@@ -305,7 +305,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                activeTool === "stroke-width" && "bg-gray-100"
+                activeTool === "stroke-width" && "bg-muted"
               )}
             >
               <AlignJustify className="size-4" />
@@ -323,7 +323,7 @@ export const Toolbar = ({
               data-testid="toolbar-font"
               className={cn(
                 "w-auto px-2 text-sm",
-                activeTool === "font" && "bg-gray-100"
+                activeTool === "font" && "bg-muted"
               )}
             >
               <div className="max-w-[100px] truncate">
@@ -342,7 +342,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                properties.fontWeight > 500 && "bg-gray-100"
+                properties.fontWeight > 500 && "bg-muted"
               )}
             >
               <FaBold className="size-4" />
@@ -358,7 +358,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                properties.fontStyle === "italic" && "bg-gray-100"
+                properties.fontStyle === "italic" && "bg-muted"
               )}
             >
               <FaItalic className="size-4" />
@@ -374,7 +374,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                properties.fontUnderline && "bg-gray-100"
+                properties.fontUnderline && "bg-muted"
               )}
             >
               <FaUnderline className="size-4" />
@@ -390,7 +390,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                properties.fontLinethrough && "bg-gray-100"
+                properties.fontLinethrough && "bg-muted"
               )}
             >
               <FaStrikethrough className="size-4" />
@@ -406,7 +406,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                properties.textAlign === "left" && "bg-gray-100"
+                properties.textAlign === "left" && "bg-muted"
               )}
             >
               <AlignLeft className="size-4" />
@@ -422,7 +422,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                properties.textAlign === "center" && "bg-gray-100"
+                properties.textAlign === "center" && "bg-muted"
               )}
             >
               <AlignCenter className="size-4" />
@@ -438,7 +438,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               className={cn(
-                properties.textAlign === "right" && "bg-gray-100"
+                properties.textAlign === "right" && "bg-muted"
               )}
             >
               <AlignRight className="size-4" />
@@ -469,7 +469,7 @@ export const Toolbar = ({
               variant="ghost"
               data-testid="toolbar-filter"
               className={cn(
-                activeTool === "filter" && "bg-gray-100"
+                activeTool === "filter" && "bg-muted"
               )}
             >
               <TbColorFilter className="size-4" />
@@ -499,7 +499,7 @@ export const Toolbar = ({
               data-coach={showRemoveBgCoach ? "1" : "0"}
               className={cn(
                 "relative",
-                activeTool === "remove-bg" && "bg-gray-100"
+                activeTool === "remove-bg" && "bg-muted"
               )}
             >
               <SquareSplitHorizontal className="size-4" />
@@ -535,14 +535,14 @@ export const Toolbar = ({
               data-coach={showMlCoach ? "1" : "0"}
               className={cn(
                 "relative",
-                activeTool === "magic-layers" && "bg-gray-100",
+                activeTool === "magic-layers" && "bg-muted",
               )}
             >
               <Layers className="size-4" />
               {showMlCoach && (
                 <span className="absolute -top-0.5 -right-0.5 flex size-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
-                  <span className="relative inline-flex size-2.5 rounded-full bg-violet-600" />
+                  <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
                 </span>
               )}
             </Button>
@@ -571,7 +571,7 @@ export const Toolbar = ({
               data-coach={showMagicEraserCoach ? "1" : "0"}
               className={cn(
                 "relative",
-                activeTool === "magic-eraser" && "bg-gray-100"
+                activeTool === "magic-eraser" && "bg-muted"
               )}
             >
               <Wand2 className="size-4" />
@@ -605,7 +605,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               data-testid="toolbar-magic-wand"
-              className={cn("relative", activeTool === "magic-wand" && "bg-gray-100")}
+              className={cn("relative", activeTool === "magic-wand" && "bg-muted")}
             >
               <Sparkles className="size-4" />
             </Button>
@@ -620,7 +620,7 @@ export const Toolbar = ({
               size="icon"
               variant="ghost"
               data-testid="toolbar-clone-stamp"
-              className={cn("relative", activeTool === "clone-stamp" && "bg-gray-100")}
+              className={cn("relative", activeTool === "clone-stamp" && "bg-muted")}
             >
               <Stamp className="size-4" />
             </Button>
@@ -637,7 +637,7 @@ export const Toolbar = ({
             size="icon"
             variant="ghost"
             data-testid="toolbar-mask"
-            className={cn("relative", activeTool === "mask" && "bg-gray-100")}
+            className={cn("relative", activeTool === "mask" && "bg-muted")}
           >
             <Layers2 className="size-4" />
           </Button>
@@ -708,7 +708,7 @@ export const Toolbar = ({
             onClick={() => onChangeActiveTool("opacity")}
             size="icon"
             variant="ghost"
-            className={cn(activeTool === "opacity" && "bg-gray-100")}
+            className={cn(activeTool === "opacity" && "bg-muted")}
           >
             <RxTransparencyGrid className="size-4" />
           </Button>

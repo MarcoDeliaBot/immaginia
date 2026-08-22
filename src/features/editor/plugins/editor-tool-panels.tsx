@@ -36,7 +36,7 @@ export interface EditorToolPanelProps {
 // Skeleton mostrato per la frazione di secondo in cui il chunk del pannello si
 // carica alla PRIMA apertura (poi resta in cache del browser).
 const PanelSkeleton = () => (
-  <aside className="relative z-[40] flex h-full w-[360px] flex-col border-r bg-white">
+  <aside className="relative z-[40] flex h-full w-[360px] flex-col border-r bg-card">
     <div className="animate-pulse space-y-3 p-4">
       <div className="h-5 w-1/2 rounded bg-muted" />
       <div className="h-16 rounded bg-muted" />
@@ -369,7 +369,7 @@ const TavolaStrumenti = ({
         onPointerCancel={finePresa}
         onKeyDown={tastiera}
         className={cn(
-          "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] max-lg:z-[68] max-lg:flex max-lg:h-[min(50dvh,460px)] max-lg:flex-col max-lg:overflow-hidden max-lg:rounded-t-2xl max-lg:bg-white/90 max-lg:shadow-2xl max-lg:backdrop-blur-xl",
+          "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] max-lg:z-[68] max-lg:flex max-lg:h-[min(50dvh,460px)] max-lg:flex-col max-lg:overflow-hidden max-lg:rounded-t-2xl max-lg:bg-card/90 max-lg:shadow-2xl max-lg:backdrop-blur-xl",
           "max-lg:[&>aside]:!flex max-lg:[&>aside]:!min-h-0 max-lg:[&>aside]:!flex-1 max-lg:[&>aside]:!w-full max-lg:[&>aside]:!rounded-none max-lg:[&>aside]:!border-r-0 max-lg:[&>aside]:!bg-transparent",
           // Mentre il dito è sul vetro nessuna transizione: la tavola deve
           // stare SOTTO il dito, non inseguirlo con un ritardo.
@@ -384,7 +384,7 @@ const TavolaStrumenti = ({
           aria-hidden="true"
           className="flex h-7 shrink-0 cursor-grab touch-none select-none items-center justify-center active:cursor-grabbing lg:hidden"
         >
-          <span className="h-1.5 w-12 rounded-full bg-slate-300" />
+          <span className="h-1.5 w-12 rounded-full bg-muted-foreground/30" />
         </div>
         {children}
       </div>

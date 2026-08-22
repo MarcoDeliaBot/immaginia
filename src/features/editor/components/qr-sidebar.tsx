@@ -510,7 +510,7 @@ export const QrSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "qr" ? "visible" : "hidden",
       )}
     >
@@ -533,7 +533,7 @@ export const QrSidebar = ({
               onClick={() => setMode("qr")}
               className={cn(
                 "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
-                mode === "qr" ? "bg-white text-marchio-testo shadow-sm" : "text-muted-foreground",
+                mode === "qr" ? "bg-card text-marchio-testo shadow-sm" : "text-muted-foreground",
               )}
             >
               <QrCode className="size-4" />
@@ -548,7 +548,7 @@ export const QrSidebar = ({
               className={cn(
                 "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
                 mode === "barcode"
-                  ? "bg-white text-marchio-testo shadow-sm"
+                  ? "bg-card text-marchio-testo shadow-sm"
                   : "text-muted-foreground",
               )}
             >
@@ -673,7 +673,7 @@ export const QrSidebar = ({
           <Button
             onClick={onGenerate}
             disabled={loading}
-            className="w-full grad-magia text-white hover:brightness-105"
+            className="w-full grad-magia text-primary-foreground hover:brightness-105"
           >
             {loading ? (
               <Loader className="size-4 animate-spin" />
@@ -771,7 +771,7 @@ export const QrSidebar = ({
                         dangerouslySetInnerHTML={{ __html: artSvg }}
                       />
                     ) : (
-                      <span className="text-[13px] text-slate-400">{t("barcode.preview")}</span>
+                      <span className="text-[13px] text-muted-foreground">{t("barcode.preview")}</span>
                     )
                   ) : (
                     <svg
@@ -783,7 +783,7 @@ export const QrSidebar = ({
                   )}
                 </div>
                 {bcMode === "artistic" && artCompletato && (
-                  <p data-testid="barcode-completato" className="text-[13px] leading-5 text-slate-500">
+                  <p data-testid="barcode-completato" className="text-[13px] leading-5 text-muted-foreground">
                     {t("bc.completed", { valore: artCompletato })}
                   </p>
                 )}
@@ -818,7 +818,7 @@ export const QrSidebar = ({
                     className={cn(
                       "min-h-11 rounded-lg border px-3 text-[14px] font-medium transition",
                       bcMode === valore
-                        ? "border-primary bg-primary text-white"
+                        ? "border-primary bg-primary text-primary-foreground"
                         : "hover:border-primary/40",
                     )}
                   >
@@ -831,7 +831,7 @@ export const QrSidebar = ({
                 <Suspense
                   fallback={
                     <div className="grid min-h-24 place-items-center">
-                      <Loader className="size-4 animate-spin text-slate-400" aria-hidden />
+                      <Loader className="size-4 animate-spin text-muted-foreground" aria-hidden />
                     </div>
                   }
                 >
@@ -866,7 +866,7 @@ export const QrSidebar = ({
                         type="color"
                         value={barcodeColor}
                         onChange={(event) => setBarcodeColor(event.target.value)}
-                        className="h-9 w-12 cursor-pointer rounded border bg-white p-1"
+                        className="h-9 w-12 cursor-pointer rounded border bg-card p-1"
                       />
                     </>
                   )}
@@ -891,7 +891,7 @@ export const QrSidebar = ({
                     data-testid="barcode-copia-svg"
                     onClick={onCopiaSvg}
                     disabled={!artSvg}
-                    className="min-h-10 rounded-lg border px-2 text-[13px] font-medium text-slate-700 transition hover:border-primary/50 disabled:opacity-50"
+                    className="min-h-10 rounded-lg border px-2 text-[13px] font-medium text-foreground transition hover:border-primary/50 disabled:opacity-50"
                   >
                     {copiato ? t("bc.copied") : t("bc.copySvg")}
                   </button>
@@ -900,7 +900,7 @@ export const QrSidebar = ({
                     data-testid="barcode-scarica-svg"
                     onClick={onScaricaSvg}
                     disabled={!artSvg}
-                    className="min-h-10 rounded-lg border px-2 text-[13px] font-medium text-slate-700 transition hover:border-primary/50 disabled:opacity-50"
+                    className="min-h-10 rounded-lg border px-2 text-[13px] font-medium text-foreground transition hover:border-primary/50 disabled:opacity-50"
                   >
                     {t("bc.downloadSvg")}
                   </button>
@@ -911,7 +911,7 @@ export const QrSidebar = ({
                 data-testid="barcode-add"
                 onClick={bcMode === "artistic" ? onArtistico : onGenerateBarcode}
                 disabled={loading || barcodeError || (bcMode === "artistic" && artBloccante)}
-                className="w-full grad-magia text-white hover:brightness-105"
+                className="w-full grad-magia text-primary-foreground hover:brightness-105"
               >
                 {loading ? (
                   <Loader className="size-4 animate-spin" />

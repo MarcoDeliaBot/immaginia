@@ -86,9 +86,9 @@ export const AnteprimaImmagine = ({
           // `cursor-zoom-in` su TUTTA l'immagine: la lente in un angolo dice
           // che si può fare, il cursore dice dove — ed è la convenzione che chi
           // lavora con le foto conosce già da altri programmi.
-          className="absolute inset-0 flex cursor-zoom-in items-start justify-end p-2 transition hover:bg-black/10 focus-visible:bg-black/10"
+          className="absolute inset-0 flex cursor-zoom-in items-start justify-end p-2 transition hover:bg-foreground/10 focus-visible:bg-foreground/10"
         >
-          <span className="rounded-full bg-white/90 p-2 text-slate-700 shadow-sm">
+          <span className="rounded-full bg-card/90 p-2 text-foreground shadow-sm">
             <Maximize2 className="size-4" />
           </span>
         </button>

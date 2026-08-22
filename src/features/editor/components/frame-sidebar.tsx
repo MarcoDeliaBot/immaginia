@@ -170,7 +170,7 @@ export const FrameSidebar = ({
   return (
     <aside
       className={cn(
-        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
         activeTool === "frames" ? "visible" : "hidden",
       )}
     >
@@ -184,14 +184,14 @@ export const FrameSidebar = ({
             porta-immagine: la si riempie e la si sposta come le altre. Un
             oggetto in meno da mantenere, e nulla di nuovo da imparare. */}
         <div className="border-b px-4 pb-4 pt-3" data-testid="collage-section">
-          <h3 className="text-[14px] font-semibold text-slate-800">
+          <h3 className="text-[14px] font-semibold text-foreground">
             {t("collage.title")}
           </h3>
-          <p className="mt-1 text-[13px] leading-5 text-slate-500">
+          <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
             {t("collage.hint")}
           </p>
 
-          <label className="mt-3 block text-[13px] font-medium text-slate-600">
+          <label className="mt-3 block text-[13px] font-medium text-muted-foreground">
             {t("collage.shape")}
             <select
               value={collageRatio}
@@ -207,7 +207,7 @@ export const FrameSidebar = ({
             </select>
           </label>
 
-          <label className="mt-3 block text-[13px] font-medium text-slate-600">
+          <label className="mt-3 block text-[13px] font-medium text-muted-foreground">
             {t("collage.gap")}: {collageGap}px
             <input
               type="range"
@@ -222,7 +222,7 @@ export const FrameSidebar = ({
           </label>
 
           <label
-            className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-min font-medium text-slate-600 transition hover:border-primary/60 hover:text-marchio-testo"
+            className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-min font-medium text-muted-foreground transition hover:border-primary/60 hover:text-marchio-testo"
             data-testid="collage-fill-all"
           >
             <ImagePlus className="size-4" aria-hidden />
@@ -236,7 +236,7 @@ export const FrameSidebar = ({
               onChange={onPickMany}
             />
           </label>
-          <p className="mt-1 text-[13px] leading-5 text-slate-500">
+          <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
             {t("collage.fillAllHint")}
           </p>
           {collageMsg && (
@@ -250,7 +250,7 @@ export const FrameSidebar = ({
               aria-live="polite"
               className={cn(
                 "mt-2 text-min leading-6",
-                collageStato === "errore" ? "text-red-600" : "text-slate-700",
+                collageStato === "errore" ? "text-red-600" : "text-foreground",
               )}
             >
               {collageMsg}
@@ -290,10 +290,10 @@ export const FrameSidebar = ({
                     />
                   ))}
                 </svg>
-                <span className="mt-1 block text-[13px] leading-4 text-slate-700">
+                <span className="mt-1 block text-[13px] leading-4 text-foreground">
                   {layout.label}
                 </span>
-                <span className="text-min text-slate-500">
+                <span className="text-min text-muted-foreground">
                   {t("collage.slots", { n: layout.slots })}
                 </span>
               </button>
@@ -307,10 +307,10 @@ export const FrameSidebar = ({
             mette dentro la foto. Il catalogo di sagome qui sotto resta: serve
             a chi vuole una forma pronta, non a chi vuole un riquadro suo. */}
         <div className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
-          <h3 className="text-[14px] font-semibold text-slate-800">
+          <h3 className="text-[14px] font-semibold text-foreground">
             {t("frames.empty")}
           </h3>
-          <p className="mt-1 text-[13px] leading-5 text-slate-500">
+          <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
             {t("frames.empty.hint")}
           </p>
           <div className="mt-3 grid grid-cols-3 gap-2">
@@ -326,7 +326,7 @@ export const FrameSidebar = ({
                 onClick={() => editor?.addEmptyFrame(kind)}
                 className="flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-[13px] transition hover:border-primary/60 hover:bg-primary/5"
               >
-                <Icon className="size-6 text-slate-500" aria-hidden="true" />
+                <Icon className="size-6 text-muted-foreground" aria-hidden="true" />
                 {t(label)}
               </button>
             ))}
@@ -338,10 +338,10 @@ export const FrameSidebar = ({
             su una cornice vuota non insegna niente a nessuno. */}
         {framePhoto && (
           <div className="border-b px-4 pb-4 pt-3" data-testid="frame-inside-section">
-            <h3 className="text-[14px] font-semibold text-slate-800">
+            <h3 className="text-[14px] font-semibold text-foreground">
               {t("frames.inside")}
             </h3>
-            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
               {t("frames.inside.hint")}
             </p>
 
@@ -389,7 +389,7 @@ export const FrameSidebar = ({
               <span />
             </div>
 
-            <label className="mt-4 block text-min font-medium text-slate-600">
+            <label className="mt-4 block text-min font-medium text-muted-foreground">
               {t("frames.zoom")}
             </label>
             {/* La chiave è l'identità della cornice: cambiando cornice il
@@ -408,7 +408,7 @@ export const FrameSidebar = ({
               }
               className="mt-1 w-full accent-primary"
             />
-            <p className="mt-2 text-[13px] leading-5 text-slate-500">
+            <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
               {t("frames.crops")}
             </p>
           </div>
