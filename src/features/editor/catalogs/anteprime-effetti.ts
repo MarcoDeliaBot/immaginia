@@ -39,8 +39,18 @@ export const ANTEPRIME_EFFETTI: Record<string, AnteprimaEffetto> = {
   none: {},
   ombra: { testo: { textShadow: "2px 3px 0 rgba(120,120,140,.55)" } },
   lift: { testo: { textShadow: "0 6px 9px rgba(60,60,90,.45)" } },
+  // ⚠️ ANCHE QUI SI SVUOTA IL RIEMPIMENTO, NON `color` (22/8, seconda volta).
+  //   Il bordo e' disegnato con `currentColor`, quindi `color: transparent`
+  //   non lasciava le lettere vuote: le CANCELLAVA. Misurato in Chromium,
+  //   riquadro 120x60: **zero** pixel dipinti su 7.200 — il riquadro
+  //   «Contorno» era vuoto tanto quanto le quattro trame, e per la stessa
+  //   ragione esatta. Lo stesso vale per «Splice» qui sotto, dove restava
+  //   visibile la sola ombra magenta: le lettere non c'erano.
   contorno: {
-    testo: { WebkitTextStroke: "1.4px currentColor", color: "transparent" },
+    testo: {
+      WebkitTextStroke: "1.4px currentColor",
+      WebkitTextFillColor: "transparent",
+    },
   },
   neon: {
     testo: {
@@ -51,7 +61,7 @@ export const ANTEPRIME_EFFETTI: Record<string, AnteprimaEffetto> = {
   splice: {
     testo: {
       WebkitTextStroke: "1.2px currentColor",
-      color: "transparent",
+      WebkitTextFillColor: "transparent",
       textShadow: "3px 3px 0 #c026d3",
     },
   },

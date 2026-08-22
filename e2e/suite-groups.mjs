@@ -80,6 +80,15 @@ export const GRUPPI_SUITE = {
     "test:e2e:tool-pages",
     "test:e2e:cockpit",
     "test:mcp-grafici",
+    // Le anteprime «Aa» degli effetti del testo (22/8). Sta QUI per parentela
+    // con `mcp-grafici`: e' l'altra prova che guarda i PIXEL veri in un
+    // browser senza chiedere niente al server — apre una pagina vuota, dipinge
+    // e conta. Se un giorno diventassero rosse insieme, la prima cosa da
+    // sospettare e' il browser della macchina, non due difetti scollegati.
+    // Durata misurata su questa macchina: **cinque secondi**, quindi non
+    // sposta il gruppo piu' lento, che e' quello che decide il tempo di tutti
+    // i controlli automatici.
+    "test:e2e:trame-pixel",
   ],
 
   // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
