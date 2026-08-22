@@ -125,7 +125,9 @@ export const HelpAssistant = () => {
                 type="button"
                 data-testid="help-back"
                 onClick={back}
-                className="size-8 -ml-1 rounded-full hover:bg-primary-foreground/70 flex items-center justify-center text-muted-foreground"
+                // ⚠️ `hover:bg-accent`, non `hover:bg-primary-foreground/70` (22/8):
+                // vedi la nota sul pulsante di chiusura qui sotto.
+                className="size-8 -ml-1 rounded-full hover:bg-accent flex items-center justify-center text-muted-foreground"
                 aria-label={t("help.back")}
               >
                 <ChevronLeft className="size-5" />
@@ -149,7 +151,14 @@ export const HelpAssistant = () => {
               type="button"
               data-testid="help-close"
               onClick={() => setOpen(false)}
-              className="size-8 rounded-full hover:bg-primary-foreground/70 flex items-center justify-center text-muted-foreground"
+              // ⚠️ `hover:bg-accent`, non `hover:bg-primary-foreground/70` (22/8).
+              // Il secondo è il token del TESTO sopra il viola, bianco puro nei due
+              // temi, e qui faceva da fondo dell’hover: un velo bianco al 70% sopra
+              // un’intestazione già quasi bianca, cioè un hover invisibile (stacco
+              // 1,05) che per giunta SCHIARISCE. `--accent` è il ruolo fatto per
+              // questo — la superficie di ciò che si sta puntando — e segue il tema:
+              // di notte l’icona passa da 2,39 a 5,71.
+              className="size-8 rounded-full hover:bg-accent flex items-center justify-center text-muted-foreground"
               aria-label={t("common.close")}
             >
               <X className="size-4" />
