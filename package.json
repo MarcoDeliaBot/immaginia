@@ -82,6 +82,7 @@
     "test:mcp-remote": "tsx --test e2e/test-mcp-remote.ts",
     "test:mcp-grafici": "tsx e2e/smoke-mcp-grafici.ts",
     "test:e2e:trame-pixel": "tsx e2e/smoke-trame-pixel.ts",
+    "test:e2e:tela-pixel": "tsx e2e/smoke-tela-effetti-pixel.ts",
     "musa:calibra": "tsx scripts/musa-calibrazione.mjs",
     "modelli:verifica": "tsx scripts/verifica-modelli.mjs",
     "test:e2e:save-guard": "node e2e/test-save-guard.mjs",
