@@ -171,7 +171,7 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
         data-testid="page-preview-toggle"
         aria-label={t("dash.card.pages", { n: count })}
         title={t("dash.card.pages", { n: count })}
-        className="absolute right-2 top-2 z-30 inline-flex h-7 items-center gap-1 rounded-full border border-white/40 bg-palcoscenico/75 px-2 text-[11px] font-semibold text-background shadow-sm backdrop-blur transition hover:bg-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute right-2 top-2 z-30 inline-flex h-7 items-center gap-1 rounded-full border border-white/40 bg-palcoscenico/75 px-2 text-[11px] font-semibold text-primary-foreground shadow-sm backdrop-blur transition hover:bg-palcoscenico focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         onPointerEnter={start}
         onFocus={start}
         onClick={(event) => {
