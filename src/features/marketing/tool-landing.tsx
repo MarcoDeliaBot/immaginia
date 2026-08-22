@@ -80,7 +80,7 @@ export const ToolLanding = async ({
     >
       <div className="mx-auto max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
-          <Wordmark href="/" className="text-3xl text-white" />
+          <Wordmark href="/" className="text-3xl text-primary-foreground" />
           <nav
             aria-label="Altri strumenti"
             className="flex flex-wrap items-center gap-3 text-[15px] font-semibold"
@@ -89,7 +89,7 @@ export const ToolLanding = async ({
               <Link
                 key={page.href}
                 href={page.href}
-                className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"
+                className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
               >
                 {page.label}
               </Link>
@@ -101,13 +101,13 @@ export const ToolLanding = async ({
             in cui una persona la cerca, ed e' anche l'ordine di lettura di uno
             screen reader. Le pagine-strumento stanno a un livello solo perche'
             `/strumenti` non esiste — il perche' e' in `lib/briciole.ts`. */}
-        <Briciole percorso={current} className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
+        <Briciole percorso={current} className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-palcoscenico" />
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
             {testoSezione(contenuto, "hero", "heading", h1)}
           </h1>
-          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate-300">
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-palcoscenico">
             {testoSezione(contenuto, "hero", "body", lead)}
           </p>
 
@@ -115,11 +115,11 @@ export const ToolLanding = async ({
             <Link
               href={cta.href}
               data-testid="tool-cta"
-              className="rounded-full bg-violet-600 px-8 py-4 text-[17px] font-bold text-white transition hover:bg-violet-500"
+              className="rounded-full bg-violet-600 px-8 py-4 text-[17px] font-bold text-primary-foreground transition hover:bg-violet-500"
             >
               {cta.label}
             </Link>
-            <p className="text-[15px] text-slate-400">{cta.note}</p>
+            <p className="text-[15px] text-su-palcoscenico">{cta.note}</p>
           </div>
         </section>
 
@@ -131,10 +131,10 @@ export const ToolLanding = async ({
             {features.map((feature) => (
               <article
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                className="rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-6"
               >
                 <h3 className="text-[17px] font-bold">{feature.title}</h3>
-                <p className="mt-2 text-[15px] leading-7 text-slate-300">{feature.text}</p>
+                <p className="mt-2 text-[15px] leading-7 text-su-palcoscenico">{feature.text}</p>
               </article>
             ))}
           </div>
@@ -144,14 +144,14 @@ export const ToolLanding = async ({
           <h2 id="limiti" className="text-2xl font-bold sm:text-3xl">
             I limiti, scritti qui
           </h2>
-          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-400">
+          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-su-palcoscenico">
             Dichiarati prima, non scoperti dopo.
           </p>
           <ul data-testid="tool-limits" className="mt-6 grid gap-3">
             {limits.map((limit) => (
               <li
                 key={limit}
-                className="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-[15px] leading-7 text-slate-300"
+                className="rounded-xl border border-white/10 bg-primary-foreground/[0.02] px-5 py-4 text-[15px] leading-7 text-su-palcoscenico"
               >
                 {limit}
               </li>
@@ -161,24 +161,24 @@ export const ToolLanding = async ({
 
         <BlocchiPagina contenuto={contenuto} />
 
-        <footer className="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-8 text-[15px] font-semibold text-slate-400">
-          <Link href="/" className="transition hover:text-white">
+        <footer className="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-8 text-[15px] font-semibold text-su-palcoscenico">
+          <Link href="/" className="transition hover:text-primary-foreground">
             Immaginia
           </Link>
-          <Link href="/modelli" className="transition hover:text-white">
+          <Link href="/modelli" className="transition hover:text-primary-foreground">
             Modelli
           </Link>
-          <Link href="/roadmap" className="transition hover:text-white">
+          <Link href="/roadmap" className="transition hover:text-primary-foreground">
             Roadmap
           </Link>
           {/* Vedi il commento nel footer della home: il blog era raggiungibile
               solo conoscendone l'indirizzo. Le pagine-strumento sono la porta
               d'ingresso dai motori di ricerca, quindi e' proprio da qui che ha
               senso poter passare a una guida. */}
-          <Link href="/blog" className="transition hover:text-white">
+          <Link href="/blog" className="transition hover:text-primary-foreground">
             Blog
           </Link>
-          <Link href="/changelog" className="transition hover:text-white">
+          <Link href="/changelog" className="transition hover:text-primary-foreground">
             Novità
           </Link>
         </footer>

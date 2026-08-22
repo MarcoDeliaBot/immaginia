@@ -152,7 +152,7 @@ const OptionCard = ({
   >
     <div className="flex items-start gap-3">
       {Icon && (
-        <span className={cn("mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl", selected ? "bg-primary text-white" : "bg-muted text-muted-foreground")}>
+        <span className={cn("mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl", selected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
           <Icon className="size-4.5" />
         </span>
       )}
@@ -218,7 +218,7 @@ function ThemePdfPreview({
       {urls.length ? (
         <div className="absolute inset-2 grid grid-cols-3 gap-1.5">
           {urls.slice(0, 3).map((url, index) => (
-            <span key={url} className="relative overflow-hidden rounded-md border border-black/10 bg-white shadow-sm">
+            <span key={url} className="relative overflow-hidden rounded-md border border-black/10 bg-card shadow-sm">
               <Image
                 src={url}
                 alt={index === 0 ? `${italian ? "Copertina" : "Cover"} ${name}` : `${italian ? "Pagina interna" : "Inside page"} ${index}`}
@@ -1038,7 +1038,7 @@ export function PlannerStudioDialog({
               data-testid="planner-mobile-settings"
               aria-pressed={mobileView === "settings"}
               onClick={() => setMobileView("settings")}
-              className={cn("min-h-11 rounded-xl px-3 text-sm font-bold transition-colors", mobileView === "settings" ? "bg-primary text-white shadow-sm" : "text-muted-foreground hover:bg-muted")}
+              className={cn("min-h-11 rounded-xl px-3 text-sm font-bold transition-colors", mobileView === "settings" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted")}
             >
               {copy.settingsTab}
             </button>
@@ -1047,7 +1047,7 @@ export function PlannerStudioDialog({
               data-testid="planner-mobile-preview"
               aria-pressed={mobileView === "preview"}
               onClick={() => setMobileView("preview")}
-              className={cn("min-h-11 rounded-xl px-3 text-sm font-bold transition-colors", mobileView === "preview" ? "bg-primary text-white shadow-sm" : "text-muted-foreground hover:bg-muted")}
+              className={cn("min-h-11 rounded-xl px-3 text-sm font-bold transition-colors", mobileView === "preview" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted")}
             >
               {copy.previewTab}
             </button>
@@ -1100,7 +1100,7 @@ export function PlannerStudioDialog({
             <div className="flex items-center gap-2 border-b px-6 py-3" role="group" aria-label="Progress">
               {[copy.step1, copy.step2, copy.step3].map((label, index) => (
                 <div key={label} className="flex flex-1 items-center gap-2">
-                  <span className={cn("flex size-6 items-center justify-center rounded-full text-xs font-bold", index <= step ? "bg-primary text-white" : "bg-muted text-muted-foreground")}>{index < step ? <Check className="size-3.5" /> : index + 1}</span>
+                  <span className={cn("flex size-6 items-center justify-center rounded-full text-xs font-bold", index <= step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>{index < step ? <Check className="size-3.5" /> : index + 1}</span>
                   <span className={cn("hidden text-[12px] font-semibold sm:inline", index <= step ? "text-foreground" : "text-muted-foreground")}>{label}</span>
                   {index < 2 && <span className="ml-auto h-px flex-1 bg-border" />}
                 </div>
@@ -1577,7 +1577,7 @@ export function PlannerStudioDialog({
               ) : generating ? (
                 <Button variant="destructive" onClick={() => abortRef.current?.abort()}>{copy.cancel}</Button>
               ) : (
-                <Button data-testid="planner-generate" onClick={onGenerate} disabled={hasErrors} aria-describedby={exceedsPageLimit ? "planner-page-limit-alert" : undefined} className="grad-magia text-white"><Download className="mr-2 size-4" />{copy.generate}</Button>
+                <Button data-testid="planner-generate" onClick={onGenerate} disabled={hasErrors} aria-describedby={exceedsPageLimit ? "planner-page-limit-alert" : undefined} className="grad-magia text-primary-foreground"><Download className="mr-2 size-4" />{copy.generate}</Button>
               )}
             </div>
           </div>

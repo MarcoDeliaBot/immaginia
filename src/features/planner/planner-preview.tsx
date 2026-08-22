@@ -256,7 +256,7 @@ export function PlannerPreviewNavigator({
             <FileCheck2 className="size-3.5 text-emerald-600" /> {copy.previewExact}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-white/90 bg-white/75 px-3 py-2 shadow-sm backdrop-blur">
+        <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-white/90 bg-card/75 px-3 py-2 shadow-sm backdrop-blur">
           <CurrentIcon className="size-4 text-marchio-testo" />
           <div className="text-right leading-tight">
             <p data-testid="planner-preview-kind" className="text-[13px] font-bold text-foreground">{pageKindLabel(currentPage.kind, copy)}</p>
@@ -273,7 +273,7 @@ export function PlannerPreviewNavigator({
           disabled={currentIndex === 0}
           onClick={() => goTo(currentIndex - 1)}
           style={{ width: 44, height: 44, minWidth: 44, minHeight: 44, flexShrink: 0 }}
-          className="flex size-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-white/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
+          className="flex size-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-card/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-card hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -283,7 +283,7 @@ export function PlannerPreviewNavigator({
             data-testid="planner-preview-select"
             value={currentPage.id}
             onChange={(event) => setActiveId(event.target.value)}
-            className="h-11 w-full truncate rounded-2xl border border-white/90 bg-white/80 px-3 text-[13px] font-bold text-foreground shadow-sm outline-none transition focus:border-primary/40 focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full truncate rounded-2xl border border-white/90 bg-card/80 px-3 text-[13px] font-bold text-foreground shadow-sm outline-none transition focus:border-primary/40 focus:ring-2 focus:ring-primary/20"
           >
             {pages.map((page, index) => (
               <option key={page.id} value={page.id}>{index + 1}. {pageKindLabel(page.kind, copy)} - {page.title}</option>
@@ -297,7 +297,7 @@ export function PlannerPreviewNavigator({
           disabled={currentIndex === pages.length - 1}
           onClick={() => goTo(currentIndex + 1)}
           style={{ width: 44, height: 44, minWidth: 44, minHeight: 44, flexShrink: 0 }}
-          className="flex size-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-white/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
+          className="flex size-[44px] shrink-0 items-center justify-center rounded-2xl border border-white/90 bg-card/80 text-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-card hover:shadow-md disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transform-none"
         >
           <ChevronRight className="size-5" />
         </button>
@@ -336,7 +336,7 @@ export function PlannerPreviewNavigator({
             </div>
           )}
           {previewState === "updating" ? (
-            <div className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/90 px-3 py-2 text-[12px] font-bold text-foreground shadow-lg backdrop-blur">
+            <div className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-card/90 px-3 py-2 text-[12px] font-bold text-foreground shadow-lg backdrop-blur">
               <Loader2 className="size-4 animate-spin text-marchio-testo motion-reduce:animate-none" /> {copy.previewUpdating}
             </div>
           ) : null}
@@ -351,7 +351,7 @@ export function PlannerPreviewNavigator({
       <div className="relative z-10 min-h-0">
         <div className="mb-2 flex items-center justify-between gap-3 px-1">
           <p className="truncate text-[13px] font-semibold text-muted-foreground">{copy.previewHint}</p>
-          <span className="shrink-0 rounded-full bg-white/75 px-2.5 py-1 text-[12px] font-bold text-muted-foreground shadow-sm">{format.label}</span>
+          <span className="shrink-0 rounded-full bg-card/75 px-2.5 py-1 text-[12px] font-bold text-muted-foreground shadow-sm">{format.label}</span>
         </div>
         <div
           data-testid="planner-preview-thumbnails"
@@ -372,14 +372,14 @@ export function PlannerPreviewNavigator({
                 aria-current={active ? "page" : undefined}
                 onClick={() => setActiveId(page.id)}
                 className={cn(
-                  "group relative flex h-[86px] min-w-[112px] snap-center items-end overflow-hidden rounded-xl border bg-white/70 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md motion-reduce:transform-none",
+                  "group relative flex h-[86px] min-w-[112px] snap-center items-end overflow-hidden rounded-xl border bg-card/70 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md motion-reduce:transform-none",
                   active ? "border-primary ring-2 ring-primary/15" : "border-white/80",
                 )}
               >
                 {thumbUrl ? <Image src={thumbUrl} alt="" fill unoptimized sizes="112px" className="object-contain p-1.5 pb-6" /> : (
                   <span className="absolute inset-1.5 bottom-6 animate-pulse rounded-lg motion-reduce:animate-none" style={{ backgroundColor: palette.accentSoft }} />
                 )}
-                <span className="relative z-10 flex w-full min-w-0 items-center gap-1 bg-white/95 px-2 py-1 shadow-[0_-4px_12px_rgba(0,0,0,.05)]">
+                <span className="relative z-10 flex w-full min-w-0 items-center gap-1 bg-card/95 px-2 py-1 shadow-[0_-4px_12px_rgba(0,0,0,.05)]">
                   <span className="text-[10px] font-black text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
                   <span className="truncate text-[11px] font-bold text-foreground">{pageKindLabel(page.kind, copy)}</span>
                 </span>

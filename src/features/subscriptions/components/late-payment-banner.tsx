@@ -56,7 +56,7 @@ export const LatePaymentBanner = () => {
       <Link
         href="/account"
         data-testid="late-payment-action"
-        className="shrink-0 rounded-xl bg-amber-600 px-4 py-2 text-nota font-semibold text-white transition hover:bg-amber-700"
+        className="shrink-0 rounded-xl bg-amber-600 px-4 py-2 text-nota font-semibold text-primary-foreground transition hover:bg-amber-700"
       >
         {t("billing.late.action")}
       </Link>

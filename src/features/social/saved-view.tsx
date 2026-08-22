@@ -138,12 +138,12 @@ export const SavedView = () => {
         <div className="size-20 rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 grid place-items-center text-4xl">
           🔒
         </div>
-        <p className="text-[17px] font-semibold text-slate-800">
+        <p className="text-[17px] font-semibold text-foreground">
           {t("social.save.login")}
         </p>
         <Link
           href="/sign-in"
-          className="mt-2 h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
+          className="mt-2 h-11 px-6 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
         >
           {t("gallery.signin")}
         </Link>
@@ -160,7 +160,7 @@ export const SavedView = () => {
         <div className="size-20 rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 grid place-items-center rotate-3">
           <Bookmark className="size-9 text-violet-400" />
         </div>
-        <p className="text-[17px] font-semibold text-slate-800">
+        <p className="text-[17px] font-semibold text-foreground">
           {t("gallery.saved.empty")}
         </p>
         <p className="text-[14px] text-muted-foreground max-w-[400px]">
@@ -183,13 +183,13 @@ export const SavedView = () => {
             className={cn(
               "h-9 px-3.5 rounded-full text-min font-medium inline-flex items-center gap-1.5 transition border",
               active === col.id
-                ? "grad-magia text-white border-transparent shadow-sm"
-                : "bg-white text-slate-600 hover:border-primary/40",
+                ? "grad-magia text-primary-foreground border-transparent shadow-sm"
+                : "bg-card text-muted-foreground hover:border-primary/40",
             )}
           >
             <Bookmark className="size-3.5" />
             {col.name}
-            <span className={cn("tabular-nums text-[12px]", active === col.id ? "text-white/85" : "text-muted-foreground")}>
+            <span className={cn("tabular-nums text-[12px]", active === col.id ? "text-primary-foreground/85" : "text-muted-foreground")}>
               {col.itemCount}
             </span>
           </button>
@@ -200,7 +200,7 @@ export const SavedView = () => {
             data-testid="col-delete"
             onClick={onDeleteCollection}
             title={t("collections.delete")}
-            className="size-9 rounded-full border bg-white grid place-items-center text-muted-foreground hover:text-red-500 hover:bg-red-50 transition"
+            className="size-9 rounded-full border bg-card grid place-items-center text-muted-foreground hover:text-red-500 hover:bg-red-50 transition"
           >
             <Trash2 className="size-4" />
           </button>

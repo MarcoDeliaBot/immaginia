@@ -21,7 +21,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { TextAlign, TextAnimation, TextOverlay } from "./types";
 
-const CAMPI = "text-min font-medium text-slate-600";
+const CAMPI = "text-min font-medium text-muted-foreground";
 
 const COLORI = ["#ffffff", "#000000", "#FDE047", "#F97316", "#EF4444", "#22C55E", "#3B82F6"];
 
@@ -47,9 +47,9 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
   ];
 
   return (
-    <div data-testid="video-text-panel" className="space-y-4 rounded-2xl border bg-white p-4">
+    <div data-testid="video-text-panel" className="space-y-4 rounded-2xl border bg-card p-4">
       <div className="flex items-center justify-between">
-        <h3 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
+        <h3 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
           <Type className="size-4 text-marchio-testo" />
           {t("video.textPanelTitle")}
         </h3>
@@ -59,7 +59,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
           data-testid="video-text-delete"
           aria-label={t("video.textDelete")}
           onClick={onDelete}
-          className="text-slate-500 hover:text-destructive"
+          className="text-muted-foreground hover:text-destructive"
         >
           <Trash2 className="size-4" />
         </Button>
@@ -129,7 +129,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
                 "size-8 rounded-lg border-2 transition",
                 overlay.color.toLowerCase() === c.toLowerCase()
                   ? "border-primary ring-2 ring-primary/25"
-                  : "border-slate-200 hover:border-slate-300",
+                  : "border-border hover:border-border",
               )}
               style={{ backgroundColor: c }}
             />
@@ -167,7 +167,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
                 "h-10 flex-1 rounded-lg border text-[13px] font-medium transition",
                 overlay.align === a.id
                   ? "border-primary bg-primary/5 text-marchio-testo"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50",
+                  : "border-border text-muted-foreground hover:bg-muted",
               )}
             >
               {a.label}
@@ -189,7 +189,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
                 "h-10 rounded-lg border text-[13px] font-medium transition",
                 overlay.animation === a.id
                   ? "border-primary bg-primary/5 text-marchio-testo"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50",
+                  : "border-border text-muted-foreground hover:bg-muted",
               )}
             >
               {a.label}
@@ -237,7 +237,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
         </div>
       </div>
 
-      <label className="flex h-11 cursor-pointer items-center gap-2 text-min text-slate-600">
+      <label className="flex h-11 cursor-pointer items-center gap-2 text-min text-muted-foreground">
         <input
           type="checkbox"
           data-testid="video-text-outline"
@@ -248,7 +248,7 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
         {t("video.textOutline")}
       </label>
 
-      <p className="text-min leading-4 text-slate-500">
+      <p className="text-min leading-4 text-muted-foreground">
         {t("video.textHint")}
         {duration > 0 && overlay.end > duration && (
           <span className="mt-1 block text-amber-600">

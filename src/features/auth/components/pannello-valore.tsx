@@ -67,18 +67,18 @@ export const PannelloValore = () => {
         className="absolute inset-0 bg-[linear-gradient(155deg,rgba(14,10,32,0.90),rgba(14,10,32,0.82))]"
       />
       <div className="relative z-[2] mx-auto w-full max-w-[420px] lg:mx-0 lg:max-w-[30rem]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/75">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary-foreground/75">
           Immaginia
         </p>
-        <h1 className="mt-2 text-balance font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[30px] lg:text-[38px]">
+        <h1 className="mt-2 text-balance font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-primary-foreground sm:text-[30px] lg:text-[38px]">
           {t("auth.valore.titolo")}
         </h1>
-        <p className="mt-2.5 text-pretty text-[14px] leading-snug text-white/80 lg:mt-3.5 lg:text-[16px]">
+        <p className="mt-2.5 text-pretty text-[14px] leading-snug text-primary-foreground/80 lg:mt-3.5 lg:text-[16px]">
           {t("auth.valore.sottotitolo")}
         </p>
         <ul className="mt-4 space-y-2.5 lg:mt-6 lg:space-y-3.5">
           {righe.map((k) => (
-            <li key={k} className="flex gap-2.5 text-[14px] leading-snug text-white/90 lg:text-[15px]">
+            <li key={k} className="flex gap-2.5 text-[14px] leading-snug text-primary-foreground/90 lg:text-[15px]">
               <Spunta />
               <span>{t(k)}</span>
             </li>

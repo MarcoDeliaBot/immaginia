@@ -86,9 +86,9 @@ export const PreferenzaContatti = () => {
   return (
     <section
       data-testid="account-contatti"
-      className="rounded-2xl border bg-white p-4 sm:p-6"
+      className="rounded-2xl border bg-card p-4 sm:p-6"
     >
-      <h2 className="mb-1 flex items-center gap-2 text-[18px] font-semibold text-slate-800">
+      <h2 className="mb-1 flex items-center gap-2 text-[18px] font-semibold text-foreground">
         <MailCheck className="size-5 text-marchio-testo" />
         {t("account.contatti.titolo")}
         {(caricando || salvando) && (
@@ -114,8 +114,8 @@ export const PreferenzaContatti = () => {
             className={cn(
               "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-nota transition",
               scelta === valore
-                ? "border-primary/50 bg-primary/5 font-medium text-slate-900"
-                : "bg-white text-slate-700 hover:border-primary/30",
+                ? "border-primary/50 bg-primary/5 font-medium text-foreground"
+                : "bg-card text-foreground hover:border-primary/30",
             )}
           >
             <input

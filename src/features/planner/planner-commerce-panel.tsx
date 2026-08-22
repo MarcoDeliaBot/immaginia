@@ -31,7 +31,7 @@ export function PlannerCommercePanel({
     return (
       <section className="rounded-3xl border border-amber-300/70 bg-amber-50/70 p-5 dark:bg-amber-950/20">
         <div className="flex items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-700 text-white"><LockKeyhole className="size-5" /></span>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-700 text-primary-foreground"><LockKeyhole className="size-5" /></span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-black uppercase tracking-[0.16em] text-amber-700">Seller kit · Ultra</p>
             <h3 className="text-lg font-black">{italian ? "Pacchetto Etsy controllato" : "Checked Etsy package"}</h3>
@@ -68,7 +68,7 @@ export function PlannerCommercePanel({
   return (
     <section className="rounded-3xl border border-amber-300/70 bg-amber-50/70 p-5 dark:bg-amber-950/20">
       <div className="flex items-start gap-3">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-700 text-white"><PackageCheck className="size-5" /></span>
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-700 text-primary-foreground"><PackageCheck className="size-5" /></span>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-black uppercase tracking-[0.16em] text-amber-700">Seller kit · Ultra</p>
           <h3 className="text-lg font-black">{italian ? "Prepara una bozza Etsy" : "Prepare an Etsy draft"}</h3>

@@ -141,7 +141,7 @@ const DesignCard = ({
     <div
       ref={cardRef}
       data-testid="public-design"
-      className="relative mb-3 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow sm:mb-4"
+      className="relative mb-3 break-inside-avoid rounded-2xl border bg-card overflow-hidden shadow-sm hover:shadow-md transition-shadow sm:mb-4"
     >
       {rank !== undefined && (
         <span
@@ -149,8 +149,8 @@ const DesignCard = ({
           className={cn(
             "absolute top-2 left-2 z-10 inline-flex items-center justify-center min-w-8 h-8 px-2 rounded-full text-[15px] font-bold shadow-sm",
             rank <= 3
-              ? "bg-white/95 backdrop-blur"
-              : "bg-slate-900/80 text-white text-[13px] tabular-nums backdrop-blur",
+              ? "bg-card/95 backdrop-blur"
+              : "bg-palcoscenico/80 text-primary-foreground text-[13px] tabular-nums backdrop-blur",
           )}
           title={t("gallery.leaderboard.rank", { n: rank })}
         >
@@ -160,7 +160,7 @@ const DesignCard = ({
       {rank !== undefined && weekLikes > 0 && (
         <span
           data-testid="week-likes"
-          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 h-7 px-2 rounded-full bg-red-500/95 text-white text-min font-semibold shadow-sm backdrop-blur"
+          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 h-7 px-2 rounded-full bg-red-500/95 text-primary-foreground text-min font-semibold shadow-sm backdrop-blur"
           title={t("gallery.leaderboard.week", { n: weekLikes })}
         >
           <Flame className="size-3.5" /> {weekLikes}
@@ -170,7 +170,7 @@ const DesignCard = ({
         href={`/d/${d.id}`}
         data-testid="design-open"
         onClick={trackOpen}
-        className="block w-full bg-slate-50 flex items-center justify-center overflow-hidden"
+        className="block w-full bg-muted flex items-center justify-center overflow-hidden"
       >
         {d.thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -197,7 +197,7 @@ const DesignCard = ({
         <Link href={`/d/${d.id}`}>
           <p
             onClick={trackOpen}
-            className="text-[14px] font-medium text-slate-800 truncate hover:text-marchio-testo transition"
+            className="text-[14px] font-medium text-foreground truncate hover:text-marchio-testo transition"
             title={d.title}
           >
             {d.title}

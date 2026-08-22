@@ -82,15 +82,15 @@ export const ReportDialog = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center bg-black/40 p-4" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <form onSubmit={submit} className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div className="fixed inset-0 z-[100] grid place-items-center bg-[var(--sovrapposizione)] p-4" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <form onSubmit={submit} className="w-full max-w-md space-y-4 rounded-2xl bg-card p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="report-title">
         <div className="flex items-center gap-3">
           <span className="grid size-10 place-items-center rounded-xl bg-red-50 text-red-600"><Flag className="size-5" /></span>
           <div className="flex-1"><h2 id="report-title" className="text-lg font-bold">{t("social.safety.report")}</h2><p className="text-sm text-muted-foreground">{t("social.safety.reportDesc")}</p></div>
-          <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-lg hover:bg-slate-100"><X className="size-4" /></button>
+          <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-lg hover:bg-muted"><X className="size-4" /></button>
         </div>
         <label className="block text-sm font-medium">{t("social.safety.reason")}
-          <select value={reason} onChange={(event) => setReason(event.target.value)} className="mt-2 h-11 w-full rounded-xl border bg-white px-3">
+          <select value={reason} onChange={(event) => setReason(event.target.value)} className="mt-2 h-11 w-full rounded-xl border bg-card px-3">
             <option value="spam">{t("social.safety.reason.spam")}</option>
             <option value="harassment">{t("social.safety.reason.harassment")}</option>
             <option value="inappropriate">{t("social.safety.reason.inappropriate")}</option>
@@ -104,7 +104,7 @@ export const ReportDialog = ({
         </label>
         <div className="flex justify-end gap-2">
           <button type="button" onClick={onClose} className="h-10 rounded-xl border px-4 font-medium">{t("support.cancel")}</button>
-          <button disabled={sending} className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 font-semibold text-white disabled:opacity-50">{sending && <Loader2 className="size-4 animate-spin" />}{t("social.safety.sendReport")}</button>
+          <button disabled={sending} className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 font-semibold text-primary-foreground disabled:opacity-50">{sending && <Loader2 className="size-4 animate-spin" />}{t("social.safety.sendReport")}</button>
         </div>
       </form>
     </div>

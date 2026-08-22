@@ -35,7 +35,7 @@ export function PlannerAiPanel({ spec, plan, renderPolicy, locale, onApply, onUp
     return (
       <section className="rounded-3xl border border-violet-300/60 bg-violet-50/60 p-5 dark:bg-violet-950/20">
         <div className="flex items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-violet-700 text-white"><LockKeyhole className="size-5" /></span>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-violet-700 text-primary-foreground"><LockKeyhole className="size-5" /></span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-black uppercase tracking-[0.16em] text-violet-700">Ultra</p>
             <h3 className="text-lg font-black">{italian ? "AI Planner, con conferma" : "AI Planner, with confirmation"}</h3>
@@ -100,7 +100,7 @@ export function PlannerAiPanel({ spec, plan, renderPolicy, locale, onApply, onUp
   return (
     <section className="rounded-3xl border border-violet-300/60 bg-[linear-gradient(145deg,hsl(var(--background)),hsl(var(--primary)/.08))] p-5">
       <div className="flex items-start gap-3">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-violet-700 text-white"><Bot className="size-5" /></span>
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-violet-700 text-primary-foreground"><Bot className="size-5" /></span>
         <div>
           <p className="text-xs font-black uppercase tracking-[0.16em] text-violet-700">AI Planner · Ultra</p>
           <h3 className="text-lg font-black">{italian ? "Descrivi ciò che vuoi" : "Describe what you want"}</h3>

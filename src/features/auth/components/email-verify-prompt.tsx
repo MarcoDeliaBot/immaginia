@@ -68,7 +68,7 @@ export const EmailVerifyPrompt = () => {
         data-testid="email-verify-send"
         onClick={() => void send()}
         disabled={sending}
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-3 h-9 text-[14px] font-semibold text-white disabled:opacity-50"
+        className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-3 h-9 text-[14px] font-semibold text-primary-foreground disabled:opacity-50"
       >
         {sending && <Loader2 className="size-4 animate-spin" />}
         {t("account.email.verifyCta")}

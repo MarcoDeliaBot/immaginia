@@ -98,7 +98,7 @@ function CatalogCard({ item, spec, policy, entitlements, locale, onApply, onUpgr
     >
       <div className="relative aspect-[16/9] bg-muted/40 p-3" data-preview-state={preview.state}>
         {preview.state === "loading" && <div className="flex h-full items-center justify-center"><Loader2 className="size-5 animate-spin text-marchio-testo" /></div>}
-        {preview.urls.length > 0 && <div className="grid h-full grid-cols-3 gap-2">{preview.urls.map((url, index) => <div key={url} className="relative overflow-hidden rounded-lg border bg-white shadow-sm"><Image src={url} alt={`${item.title} ${index + 1}`} fill unoptimized className="object-contain" /></div>)}</div>}
+        {preview.urls.length > 0 && <div className="grid h-full grid-cols-3 gap-2">{preview.urls.map((url, index) => <div key={url} className="relative overflow-hidden rounded-lg border bg-card shadow-sm"><Image src={url} alt={`${item.title} ${index + 1}`} fill unoptimized className="object-contain" /></div>)}</div>}
         {!compatible ? (
           <div className="absolute inset-0 flex items-center justify-center bg-background/55 p-3 backdrop-blur-[2px]">
             <span className="flex items-center gap-1.5 rounded-full bg-amber-950 px-3 py-1.5 text-center text-xs font-black text-amber-50 shadow-lg">

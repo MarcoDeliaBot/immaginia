@@ -157,7 +157,7 @@ export function CommentsSection({ designId }: { designId: string }) {
       data-testid="comments-section"
       className="mt-10 border-t pt-8 max-w-3xl"
     >
-      <h2 className="text-[18px] font-bold text-slate-900 flex items-center gap-2 mb-5">
+      <h2 className="text-[18px] font-bold text-foreground flex items-center gap-2 mb-5">
         <MessageCircle className="size-5 text-marchio-testo" />
         {t("social.comments.title")}
         {comments.length > 0 && (
@@ -176,7 +176,7 @@ export function CommentsSection({ designId }: { designId: string }) {
           placeholder={t("social.comment.placeholder")}
           maxLength={500}
           rows={2}
-          className="flex-1 resize-none rounded-xl border bg-white px-3.5 py-2.5 text-[14px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition"
+          className="flex-1 resize-none rounded-xl border bg-card px-3.5 py-2.5 text-[14px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition"
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
               onSubmit(e as any);
@@ -187,7 +187,7 @@ export function CommentsSection({ designId }: { designId: string }) {
           type="submit"
           data-testid="comment-add"
           disabled={sending || !text.trim()}
-          className="h-11 px-4 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center gap-1.5 hover:brightness-105 shadow-sm transition disabled:opacity-50 shrink-0"
+          className="h-11 px-4 rounded-xl grad-magia text-primary-foreground text-[14px] font-medium inline-flex items-center gap-1.5 hover:brightness-105 shadow-sm transition disabled:opacity-50 shrink-0"
         >
           {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
           {t("social.comment.send")}
@@ -227,12 +227,12 @@ export function CommentsSection({ designId }: { designId: string }) {
                   {c.authorHandle ? (
                     <Link
                       href={`/u/${c.authorHandle}`}
-                      className="text-[14px] font-semibold text-slate-800 hover:text-marchio-testo transition"
+                      className="text-[14px] font-semibold text-foreground hover:text-marchio-testo transition"
                     >
                       {c.authorName ?? `@${c.authorHandle}`}
                     </Link>
                   ) : (
-                    <span className="text-[14px] font-semibold text-slate-800">
+                    <span className="text-[14px] font-semibold text-foreground">
                       {c.authorName ?? "?"}
                     </span>
                   )}
@@ -240,7 +240,7 @@ export function CommentsSection({ designId }: { designId: string }) {
                     {timeAgo(c.createdAt, lang)}
                   </span>
                 </div>
-                <p className="text-[14px] text-slate-700 whitespace-pre-wrap break-words mt-0.5">
+                <p className="text-[14px] text-foreground whitespace-pre-wrap break-words mt-0.5">
                   {c.text}
                 </p>
               </div>

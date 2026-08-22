@@ -126,7 +126,7 @@ export const GeneraMusica = ({ onCanzone }: Props) => {
   // Chi non ha il piano non vede un modulo che non può usare: vede perché.
   if (quota?.fuoriPiano) {
     return (
-      <p className="mt-2 text-[13px] leading-5 text-slate-500" data-testid="musica-fuori-piano">
+      <p className="mt-2 text-[13px] leading-5 text-muted-foreground" data-testid="musica-fuori-piano">
         Le canzoni generate con l&apos;AI sono del piano <strong>Ultra</strong>.
       </p>
     );
@@ -134,10 +134,10 @@ export const GeneraMusica = ({ onCanzone }: Props) => {
 
   return (
     <div className="mt-3 border-t pt-3" data-testid="musica-genera">
-      <p className="text-[13px] font-semibold text-slate-700">Oppure generala con l&apos;AI</p>
+      <p className="text-[13px] font-semibold text-foreground">Oppure generala con l&apos;AI</p>
 
       {quota && (
-        <p className="mt-1 text-min text-slate-500" data-testid="musica-quota">
+        <p className="mt-1 text-min text-muted-foreground" data-testid="musica-quota">
           Te ne restano <strong>{quota.restanti}</strong> di {quota.disponibili} questo mese
           {!quota.bonusSbloccato && quota.restanti > 0
             ? ", e finendole ne arrivano altre 10"
@@ -155,7 +155,7 @@ export const GeneraMusica = ({ onCanzone }: Props) => {
         className="mt-2 h-11 w-full rounded-lg border px-3 text-[16px]"
       />
 
-      <label className="mt-2 block text-min text-slate-500">
+      <label className="mt-2 block text-min text-muted-foreground">
         Durata: <strong>{secondi}s</strong>
         <input
           type="range"
@@ -174,7 +174,7 @@ export const GeneraMusica = ({ onCanzone }: Props) => {
         data-testid="musica-genera-bottone"
         disabled={occupato || descrizione.trim().length < 3 || !!quota?.esaurite}
         onClick={() => void genera()}
-        className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#7C3AED] px-3 py-2 text-[14px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+        className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#7C3AED] px-3 py-2 text-[14px] font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-50"
       >
         {occupato ? <Loader2 className="size-4 animate-spin" /> : <Music4 className="size-4" />}
         {occupato ? "Sto componendo…" : "Genera la canzone"}

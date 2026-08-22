@@ -96,14 +96,14 @@ export const UserButton = ({ extra }: { extra?: React.ReactNode }) => {
       <DropdownMenuTrigger className="outline-none relative" data-testid="menu-avatar">
         {!shouldBlock && !isLoading && (
           <div className="absolute -top-1 -left-1 z-10 flex items-center justify-center">
-            <div className="rounded-full bg-white flex items-center justify-center p-1 drop-shadow-sm">
+            <div className="rounded-full bg-card flex items-center justify-center p-1 drop-shadow-sm">
               <Crown className="size-3 text-yellow-500 fill-yellow-500" />
             </div>
           </div>
         )}
         <Avatar className="size-10 transition">
           <AvatarImage alt={name} src={imageUrl || ""} />
-          <AvatarFallback className="bg-blue-500 font-medium text-white flex items-center justify-center">
+          <AvatarFallback className="bg-blue-500 font-medium text-primary-foreground flex items-center justify-center">
             {name.charAt(0).toUpperCase()}
           </AvatarFallback>
         </Avatar>

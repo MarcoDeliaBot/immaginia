@@ -148,7 +148,7 @@ export const ContactDialog = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] grid place-items-center bg-black/40 p-4"
+      className="fixed inset-0 z-[100] grid place-items-center bg-[var(--sovrapposizione)] p-4"
       onMouseDown={(evento) =>
         evento.target === evento.currentTarget && onClose()
       }
@@ -157,7 +157,7 @@ export const ContactDialog = ({
         ref={finestra}
         onSubmit={invia}
         data-testid="contact-dialog"
-        className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl"
+        className="w-full max-w-md space-y-4 rounded-2xl bg-card p-6 shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-title"
@@ -167,7 +167,7 @@ export const ContactDialog = ({
             <Send className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="contact-title" className="text-[18px] font-bold text-slate-900">
+            <h2 id="contact-title" className="text-[18px] font-bold text-foreground">
               {t("contatti.titolo", { nome: nome || `@${handle}` })}
             </h2>
             <p className="text-min text-muted-foreground">
@@ -178,7 +178,7 @@ export const ContactDialog = ({
             type="button"
             onClick={onClose}
             aria-label={t("common.close")}
-            className="grid size-9 shrink-0 place-items-center rounded-lg hover:bg-slate-100"
+            className="grid size-9 shrink-0 place-items-center rounded-lg hover:bg-muted"
           >
             <X className="size-4" />
           </button>
@@ -190,13 +190,13 @@ export const ContactDialog = ({
             i pulsanti «Invia» e «Annulla» finiscono fuori, e chi sta scrivendo
             si trova a trascinare la pagina per ritrovarli. Erano a 14.5, cioè
             la misura che quel comportamento lo fa scattare. */}
-        <label className="block text-[14px] font-medium text-slate-800">
+        <label className="block text-[14px] font-medium text-foreground">
           {t("contatti.motivo")}
           <select
             data-testid="contact-motivo"
             value={motivo}
             onChange={(evento) => setMotivo(evento.target.value as MotivoContatto)}
-            className="mt-2 h-11 w-full rounded-xl border bg-white px-3 text-[16px]"
+            className="mt-2 h-11 w-full rounded-xl border bg-card px-3 text-[16px]"
           >
             {MOTIVI_CONTATTO.map((valore) => (
               <option key={valore} value={valore}>
@@ -206,7 +206,7 @@ export const ContactDialog = ({
           </select>
         </label>
 
-        <label className="block text-[14px] font-medium text-slate-800">
+        <label className="block text-[14px] font-medium text-foreground">
           {t("contatti.messaggio")}
           <textarea
             ref={testo}
@@ -264,7 +264,7 @@ export const ContactDialog = ({
           <button
             data-testid="contact-send"
             disabled={invio || !abbastanza}
-            className="inline-flex h-11 items-center gap-2 rounded-xl grad-magia px-5 text-[14px] font-semibold text-white transition hover:brightness-105 disabled:opacity-50"
+            className="inline-flex h-11 items-center gap-2 rounded-xl grad-magia px-5 text-[14px] font-semibold text-primary-foreground transition hover:brightness-105 disabled:opacity-50"
           >
             {invio && <Loader2 className="size-4 animate-spin" />}
             {t("contatti.invia")}

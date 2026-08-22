@@ -295,7 +295,7 @@ export function PlannerStyleGallery({
             {previewUrl?.length ? (
               <div className="absolute inset-2 grid grid-cols-3 gap-1.5">
                 {previewUrl.map((url, index) => (
-                  <span key={url} className="relative overflow-hidden rounded-md border border-black/10 bg-white shadow-sm">
+                  <span key={url} className="relative overflow-hidden rounded-md border border-black/10 bg-card shadow-sm">
                     <Image
                       src={url}
                       alt={index === 0 ? `${copy.previewAlt} ${text.name}` : ""}
@@ -312,11 +312,11 @@ export function PlannerStyleGallery({
             )}
             <div className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-2">
               {previewState === "loading" ? (
-                <span className="rounded-full border border-white/80 bg-white/90 px-2 py-1 text-[10px] font-bold text-slate-700 shadow-sm backdrop-blur motion-safe:animate-pulse">{copy.previewLoading}</span>
+                <span className="rounded-full border border-white/80 bg-card/90 px-2 py-1 text-[10px] font-bold text-foreground shadow-sm backdrop-blur motion-safe:animate-pulse">{copy.previewLoading}</span>
               ) : previewState === "error" ? (
                 <span className="rounded-full border border-amber-200 bg-amber-50/95 px-2 py-1 text-[10px] font-bold text-amber-900 shadow-sm">{copy.previewUnavailable}</span>
               ) : <span />}
-              {!available ? <span className="ml-auto rounded-full bg-slate-950/85 px-2 py-1 text-[10px] font-bold text-white shadow-sm">{copy.digitalOnly}</span> : null}
+              {!available ? <span className="ml-auto rounded-full bg-palcoscenico/85 px-2 py-1 text-[10px] font-bold text-primary-foreground shadow-sm">{copy.digitalOnly}</span> : null}
             </div>
           </div>
 

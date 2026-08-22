@@ -137,10 +137,10 @@ fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
           // ⚠️ Lo z-index NON è qui: sta in `.consenso-banner` dentro
           // `globals.css`, col perché accanto. Rimetterlo qui riporterebbe il
           // difetto del 5/8 e renderebbe di nuovo cieca la prova.
-          className="consenso-banner fixed inset-x-0 bottom-0 border-t bg-white p-4 shadow-[0_-4px_24px_rgba(0,0,0,.08)]"
+          className="consenso-banner fixed inset-x-0 bottom-0 border-t bg-card p-4 shadow-[0_-4px_24px_rgba(0,0,0,.08)]"
         >
           <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-4">
-            <p className="min-w-[16rem] flex-1 text-nota leading-6 text-slate-700">
+            <p className="min-w-[16rem] flex-1 text-nota leading-6 text-foreground">
               Usiamo un cookie di <strong>misurazione</strong> per capire quali
               annunci funzionano. Non serve a farti funzionare il sito, e senza
               non cambia niente di quello che puoi fare.
@@ -152,7 +152,7 @@ fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
                 type="button"
                 data-testid="consenso-no"
                 onClick={() => scegli("no")}
-                className="rounded-xl border px-4 py-2.5 text-nota font-semibold text-slate-800 transition hover:border-slate-400"
+                className="rounded-xl border px-4 py-2.5 text-nota font-semibold text-foreground transition hover:border-slate-400"
               >
                 Rifiuta
               </button>
@@ -160,7 +160,7 @@ fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
                 type="button"
                 data-testid="consenso-si"
                 onClick={() => scegli("si")}
-                className="rounded-xl border border-violet-600 bg-violet-600 px-4 py-2.5 text-nota font-semibold text-white transition hover:brightness-110"
+                className="rounded-xl border border-primary bg-primary px-4 py-2.5 text-nota font-semibold text-primary-foreground transition hover:brightness-110"
               >
                 Accetta
               </button>

@@ -60,13 +60,13 @@ export const ContattiIcon = () => {
       href="/contatti"
       data-testid="contatti-icon"
       aria-label={t("nav.contatti")}
-      className="relative size-10 rounded-full grid place-items-center text-slate-600 hover:bg-slate-100 transition"
+      className="relative size-10 rounded-full grid place-items-center text-muted-foreground hover:bg-muted transition"
     >
       <Inbox className="size-5" />
       {daLeggere > 0 && (
         <span
           data-testid="contatti-badge"
-          className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold grid place-items-center tabular-nums ring-2 ring-white"
+          className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-red-500 text-primary-foreground text-[11px] font-bold grid place-items-center tabular-nums ring-2 ring-white"
         >
           {daLeggere > 9 ? "9+" : daLeggere}
         </span>

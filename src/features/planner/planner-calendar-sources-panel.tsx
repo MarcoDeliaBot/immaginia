@@ -353,9 +353,9 @@ export function PlannerCalendarSourcesPanel({ value, entitlements, onChange, onU
   return (
     <section data-testid="planner-calendar-sources" className="rounded-[24px] border border-violet-200 bg-gradient-to-br from-violet-50 via-background to-fuchsia-50 p-4">
       <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} className="flex min-h-12 w-full items-center gap-3 text-left">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-violet-600 text-white"><CalendarClock className="size-5" /></span>
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground"><CalendarClock className="size-5" /></span>
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-2 font-black"><span>{it ? "Fonti calendario Pro" : "Pro calendar sources"}</span><span className="rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-black text-white">PRO</span></span>
+          <span className="flex flex-wrap items-center gap-2 font-black"><span>{it ? "Fonti calendario Pro" : "Pro calendar sources"}</span><span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-black text-primary-foreground">PRO</span></span>
           <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{it ? "Google e calendari ICS entrano davvero nelle pagine e nel PDF." : "Google and ICS calendars really appear on pages and in the PDF."}</span>
         </span>
         <span className="rounded-full bg-background px-2.5 py-1 text-xs font-black text-violet-700 shadow-sm">{currentSources} · {currentEvents}</span>

@@ -184,13 +184,13 @@ export const NotificationBell = () => {
         data-testid="notif-bell"
         onClick={toggle}
         aria-label={t("notif.title")}
-        className="relative size-10 rounded-full grid place-items-center text-slate-600 hover:bg-slate-100 transition"
+        className="relative size-10 rounded-full grid place-items-center text-muted-foreground hover:bg-muted transition"
       >
         <Bell className="size-5" />
         {unread > 0 && (
           <span
             data-testid="notif-badge"
-            className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold grid place-items-center tabular-nums ring-2 ring-white"
+            className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-red-500 text-primary-foreground text-[11px] font-bold grid place-items-center tabular-nums ring-2 ring-white"
           >
             {unread > 9 ? "9+" : unread}
           </span>
@@ -200,11 +200,11 @@ export const NotificationBell = () => {
       {open && (
         <div
           data-testid="notif-panel"
-          className="absolute right-0 mt-2 w-[360px] max-w-[92vw] rounded-2xl border bg-white shadow-xl overflow-hidden z-50"
+          className="absolute right-0 mt-2 w-[360px] max-w-[92vw] rounded-2xl border bg-card shadow-xl overflow-hidden z-50"
         >
           <div className="px-4 py-3 border-b flex items-center gap-2">
             <Bell className="size-4 text-marchio-testo" />
-            <span className="text-[15px] font-semibold text-slate-900">
+            <span className="text-[15px] font-semibold text-foreground">
               {t("notif.title")}
             </span>
           </div>
@@ -233,7 +233,7 @@ export const NotificationBell = () => {
                         data-read={n.read ? "1" : "0"}
                         onClick={() => openItem(n)}
                         className={cn(
-                          "w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-slate-50 transition border-b last:border-b-0",
+                          "w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-muted transition border-b last:border-b-0",
                           !n.read && "bg-primary/5",
                         )}
                       >
@@ -254,7 +254,7 @@ export const NotificationBell = () => {
                           )}
                           <span
                             className={cn(
-                              "absolute -bottom-0.5 -right-0.5 size-4 rounded-full bg-white grid place-items-center",
+                              "absolute -bottom-0.5 -right-0.5 size-4 rounded-full bg-card grid place-items-center",
                               ICON_COLOR[n.type],
                             )}
                           >
@@ -262,7 +262,7 @@ export const NotificationBell = () => {
                           </span>
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[14px] text-slate-800 leading-snug">
+                          <span className="block text-[14px] text-foreground leading-snug">
                             {label(n)}
                           </span>
                           <span className="block text-[12px] text-muted-foreground mt-0.5">

@@ -137,7 +137,7 @@ export const SubscriptionModal = () => {
           role="group"
           aria-label={t("pro.title")}
           data-testid="paywall-periodo"
-          className="mx-auto flex w-full max-w-[320px] rounded-full bg-slate-100 p-1"
+          className="mx-auto flex w-full max-w-[320px] rounded-full bg-muted p-1"
         >
           {(["annuale", "mensile"] as const).map((quale) => (
             <button
@@ -155,8 +155,8 @@ export const SubscriptionModal = () => {
               className={cn(
                 "flex flex-1 flex-col items-center justify-center rounded-full px-2 py-1.5 text-min font-semibold leading-tight transition",
                 periodo === quale
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-500 hover:text-slate-700",
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               <span>
@@ -181,14 +181,14 @@ export const SubscriptionModal = () => {
             chiude. Il numero si legge da `features/prezzi`, l'unico posto dove
             è scritto: qui una copia diventerebbe un secondo prezzo. */}
         <div className="rounded-xl bg-violet-50 p-4 text-center">
-          <p className="text-[30px] font-bold leading-none text-slate-900">
+          <p className="text-[30px] font-bold leading-none text-foreground">
             <span data-testid="paywall-prezzo">{euro(alMese)} €</span>
-            <span className="text-[15px] font-medium text-slate-500">
+            <span className="text-[15px] font-medium text-muted-foreground">
               {" "}
               {t("pro.prezzo.alMese")}
             </span>
           </p>
-          <p className="mt-1 text-min text-slate-600" data-testid="paywall-nota">
+          <p className="mt-1 text-min text-muted-foreground" data-testid="paywall-nota">
             {annuale
               ? t("pro.prezzo.notaAnnuale", {
                   totale: euro(PREZZO_ANNO),
@@ -227,7 +227,7 @@ export const SubscriptionModal = () => {
         <ul className="space-y-2">
           {VANTAGGI.map((chiave) => (
             <li key={chiave} className="flex items-center">
-              <CheckCircle2 className="size-5 mr-2 shrink-0 fill-[#7C3AED] text-white" />
+              <CheckCircle2 className="size-5 mr-2 shrink-0 fill-[#7C3AED] text-primary-foreground" />
               <p className="text-sm text-muted-foreground">{t(chiave)}</p>
             </li>
           ))}
@@ -236,7 +236,7 @@ export const SubscriptionModal = () => {
         <DialogFooter className="pt-2 mt-4 gap-y-2">
           {PIANI_A_PAGAMENTO_ATTIVI ? (
             <Button
-              className="w-full grad-magia text-white hover:brightness-105"
+              className="w-full grad-magia text-primary-foreground hover:brightness-105"
               data-testid="paywall-compra"
               onClick={() => {
                 // «Ha cominciato il pagamento»: qui, non dopo — dopo si è già
@@ -254,7 +254,7 @@ export const SubscriptionModal = () => {
             <div className="w-full space-y-3">
               <p
                 data-testid="paywall-avviso-beta"
-                className="text-[13px] leading-[1.45] text-slate-600"
+                className="text-[13px] leading-[1.45] text-muted-foreground"
               >
                 {t("pro.beta.avviso")}
               </p>

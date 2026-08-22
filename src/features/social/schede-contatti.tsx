@@ -130,8 +130,8 @@ export const SchedeContatti = ({
             className={cn(
               "h-11 rounded-full px-5 text-nota font-medium transition",
               selezionata
-                ? "grad-magia text-white shadow-sm"
-                : "border bg-white text-slate-700 hover:border-primary/40",
+                ? "grad-magia text-primary-foreground shadow-sm"
+                : "border bg-card text-foreground hover:border-primary/40",
             )}
           >
             {etichette[valore]}{" "}

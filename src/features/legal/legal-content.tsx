@@ -32,8 +32,8 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
       : "Authoritative version: Italian. Other languages are provided for convenience.";
 
   return (
-    <main className="min-h-screen bg-white text-slate-900">
-      <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso={`/${doc === "privacy" ? "privacy" : "termini"}`} className="flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" /></div>
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso={`/${doc === "privacy" ? "privacy" : "termini"}`} className="flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground" /></div>
       <div className="mx-auto max-w-3xl px-6 py-10 md:py-16">
         <Link
           href="/"
@@ -46,9 +46,9 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
         <h1 className="mt-8 text-3xl md:text-4xl font-bold tracking-tight">
           {data.title}
         </h1>
-        <p className="mt-2 text-[15px] text-slate-500">{data.updated}</p>
+        <p className="mt-2 text-[15px] text-muted-foreground">{data.updated}</p>
 
-        <p className="mt-8 text-[17px] md:text-lg leading-relaxed text-slate-700">
+        <p className="mt-8 text-[17px] md:text-lg leading-relaxed text-foreground">
           {data.intro}
         </p>
 
@@ -62,7 +62,7 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
                 {section.p.map((paragraph, i) => (
                   <p
                     key={i}
-                    className="text-[17px] md:text-lg leading-relaxed text-slate-700"
+                    className="text-[17px] md:text-lg leading-relaxed text-foreground"
                   >
                     {paragraph}
                   </p>
@@ -75,18 +75,18 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
         {/* Contrasto WCAG (24/7): era slate-400 a 13px — sotto 4.5:1 e al limite
             della regola "mai micro-testo". Trovato dall'audit esteso a dieci
             pagine: prima /termini e /privacy non erano controllate affatto. */}
-        <p className="mt-12 text-[14px] leading-6 text-slate-600">{authNote}</p>
+        <p className="mt-12 text-[14px] leading-6 text-muted-foreground">{authNote}</p>
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-[15px]">
           <Link href={otherHref} className="text-violet-700 hover:underline">
             {otherLabel}
           </Link>
-          <Link href="/" className="text-slate-500 hover:underline">
+          <Link href="/" className="text-muted-foreground hover:underline">
             {backLabel}
           </Link>
           <a
             href="mailto:info@immaginia.com"
-            className="text-slate-500 hover:underline"
+            className="text-muted-foreground hover:underline"
           >
             info@immaginia.com
           </a>

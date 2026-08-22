@@ -47,7 +47,7 @@ const PlannerQrPreview = ({ value, label }: { value: string; label: string }) =>
       viewBox="0 0 112 112"
       role="img"
       aria-label={label}
-      className="size-28 rounded-xl border bg-white p-1 shadow-sm"
+      className="size-28 rounded-xl border bg-card p-1 shadow-sm"
       shapeRendering="crispEdges"
     >
       <rect width="112" height="112" fill="#FFFFFF" />
