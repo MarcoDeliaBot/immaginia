@@ -275,7 +275,13 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
         tabIndex={-1}
         data-testid="onboarding-card"
         style={cardStyle}
-        className="fixed max-h-[calc(100vh-2rem)] w-[min(400px,calc(100vw-2rem))] overflow-y-auto rounded-3xl border border-primary-foreground/50 bg-card shadow-2xl outline-none"
+        // ⚠️ `border-border`, non `border-primary-foreground/50` (22/8): quello è
+        // il token del testo sopra il viola, bianco puro nei due temi. Su una
+        // carta `bg-card` significava un bordo bianco su carta bianca — di
+        // giorno spariva nel proprio fondo (contrasto 1,00), di notte diventava
+        // un anello marcato che nessun'altra carta ha. `--border` è il token
+        // fatto per questo, e segue il tema invece di ignorarlo.
+        className="fixed max-h-[calc(100vh-2rem)] w-[min(400px,calc(100vw-2rem))] overflow-y-auto rounded-3xl border border-border bg-card shadow-2xl outline-none"
       >
         <div className="relative bg-gradient-to-br from-violet-600 via-fuchsia-600 to-orange-400 px-6 pb-7 pt-6 text-primary-foreground">
           <button

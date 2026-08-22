@@ -124,9 +124,14 @@ export const QuestPanel = () => {
   if (failed) return null;
   if (!data) {
     return (
+      // ⚠️ `bg-card`, non `bg-primary-foreground` (22/8). Il secondo è il token
+      // del TESTO sopra il viola, ed è bianco puro in tutti e due i temi: di
+      // notte questa carta d'attesa restava l'unica cosa bianca del cruscotto,
+      // in mezzo a carte col fondo `--card`, che di notte e' scuro. Di giorno i
+      // due token coincidono, quindi il difetto non si vedeva mai di giorno.
       <section
         aria-label={t("quest.title")}
-        className="flex min-h-20 items-center justify-center rounded-2xl border bg-primary-foreground"
+        className="flex min-h-20 items-center justify-center rounded-2xl border bg-card"
       >
         <LoaderCircle className="size-6 animate-spin text-violet-500" />
       </section>
