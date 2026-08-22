@@ -547,21 +547,60 @@ export const scalaMotivo = (fontSize: number): number =>
   Math.max(1, Math.min(4, (fontSize || 32) / 34));
 
 /**
- * Scurisce un colore `#rrggbb` della frazione data. Pura, e provata: è il
- * pezzo che decide se la texture si VEDE — un motivo troppo vicino al colore
- * di fondo produce lettere che sembrano piatte, cioè un effetto che non c'è.
+ * Lo STACCO minimo, su 255, che l'inchiostro del motivo deve avere dal colore
+ * del testo. Sotto questa soglia il motivo c'è ma non si distingue: è
+ * esattamente la lettera «piatta» che la texture dovrebbe evitare.
+ *
+ * ⚠️ Il numero non è tondo per caso, è il piu' alto che NON cambia i colori
+ * dove oggi la trama funziona. Il piu' scuro fra quelli è il blu della
+ * palette, `#1A1533`: scurendolo lo stacco vale 22,95, quindi qualunque
+ * soglia fino a 22 lo lascerebbe dov'è — ma 22 significa deciderlo per
+ * novantacinque centesimi di punto, cioè un arrotondamento. 16 lascia il
+ * margine e garantisce comunque il 6,3% di stacco.
+ */
+const STACCO_MINIMO = 16;
+
+/**
+ * L'INCHIOSTRO DEL MOTIVO: dato il colore del testo, il colore con cui si
+ * disegna la trama dentro le lettere. Pura, e provata: è il pezzo che decide
+ * se la texture si VEDE — un motivo troppo vicino al colore di fondo produce
+ * lettere che sembrano piatte, cioè un effetto che non c'è.
+ *
+ * ⚠️ SI CHIAMAVA `scurisci`, E IL NOME ERA IL DIFETTO (22/8). Scuriva sempre,
+ * moltiplicando per 0,55 — e `0 x 0,55 = 0`. Su un testo NERO il motivo
+ * usciva nero su nero: il quadratino conteneva **un solo colore**, misurato,
+ * contro i 21-35 di ogni altra tinta. Cioè il nero — il colore di testo piu'
+ * comune che esista — applicava la trama e non succedeva niente, senza un
+ * avviso. Il commento di allora il rischio lo conosceva gia' e scriveva
+ * proprio questa frase; quello che mancava era il controllo.
+ *
+ * La regola nuova sta in una riga: **il verso conta meno dello stacco**.
+ * Finche' c'è qualcosa da togliere si scurisce, come sempre — quindi viola,
+ * arancione, blu e bianco restano identici a prima. Quando il colore è cosi'
+ * scuro che scurirlo non stacca, si SCHIARISCE della stessa frazione, misurata
+ * sullo spazio che resta verso il bianco. Il nero esce cosi' con lo stacco
+ * esatto del bianco, 115 su 255: i due estremi sono l'uno lo specchio
+ * dell'altro, e non c'è un capo della scala che vale meno dell'altro.
  *
  * Un colore che non si sa leggere torna scuro invece di lanciare: qui dentro
  * arrivano anche gradienti e motivi, e un'eccezione fermerebbe il disegno.
  */
-export const scurisci = (colore: string, quanto = 0.45): string => {
+export const inchiostroDelMotivo = (colore: string, quanto = 0.45): string => {
   const m = /^#([0-9a-f]{6})$/i.exec(colore.trim());
   if (!m) return "#1A1533";
   const n = parseInt(m[1], 16);
-  const canale = (spostamento: number) =>
-    Math.max(0, Math.round(((n >> spostamento) & 255) * (1 - quanto)));
+  const canale = (spostamento: number) => (n >> spostamento) & 255;
+  // Il canale piu' alto decide il verso: è quello che ha piu' da perdere, e
+  // se non stacca lui non stacca niente.
+  const piuAlto = Math.max(canale(16), canale(8), canale(0));
+  const schiarisce = piuAlto * quanto < STACCO_MINIMO;
+  const tinto = (spostamento: number) => {
+    const v = canale(spostamento);
+    const t = schiarisce ? v + (255 - v) * quanto : v * (1 - quanto);
+    return Math.min(255, Math.max(0, Math.round(t)));
+  };
   const hex = (v: number) => v.toString(16).padStart(2, "0");
-  return `#${hex(canale(16))}${hex(canale(8))}${hex(canale(0))}`;
+  return `#${hex(tinto(16))}${hex(tinto(8))}${hex(tinto(0))}`;
 };
 
 export const getTextTexture = (o?: fabric.Object | null): TextTexture | null =>
@@ -609,7 +648,12 @@ export const applyTextTexture = async (
   const { creaMotivo } = await import(
     "@/features/editor/utils/text-texture-motivi"
   );
-  const tela = creaMotivo(tipo, base, scurisci(base), scalaMotivo(t.fontSize ?? 32));
+  const tela = creaMotivo(
+    tipo,
+    base,
+    inchiostroDelMotivo(base),
+    scalaMotivo(t.fontSize ?? 32),
+  );
   if (!tela) return;
   t.set({
     fill: new fabric.Pattern({

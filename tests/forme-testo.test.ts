@@ -20,9 +20,9 @@ import { test, describe } from "node:test";
 
 import {
   applyTextShape,
+  inchiostroDelMotivo,
   parametriMotivo,
   pathDellaForma,
-  scurisci,
   senzaTracciatiDelTesto,
   TEXT_SHAPES,
   TEXT_TEXTURES,
@@ -168,10 +168,36 @@ describe("i tracciati escono dal progetto prima di riaprirlo", () => {
 // troppo vicino al colore di fondo produce lettere che sembrano piatte — cioè
 // un effetto acceso che non si distingue da uno spento, il difetto peggiore
 // perché nessuno lo chiama guasto.
+
+/** I tre canali di un `#rrggbb`. */
+const canali = (c: string): [number, number, number] => {
+  const n = parseInt(c.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+/** Lo stacco fra due colori: la distanza piu' larga fra canali omologhi. */
+const stacco = (a: string, b: string): number => {
+  const [ar, ag, ab] = canali(a);
+  const [br, bg, bb] = canali(b);
+  return Math.max(Math.abs(ar - br), Math.abs(ag - bg), Math.abs(ab - bb));
+};
+
+/**
+ * ⚠️ LA SOGLIA E' RICOPIATA QUI DI PROPOSITO, non importata. Se domani
+ * qualcuno abbassasse `STACCO_MINIMO` nel sorgente per far passare un caso
+ * scomodo, una prova che importa la costante scenderebbe insieme a lui e
+ * resterebbe verde: sarebbe un metro che si adatta a cio' che misura. Questo
+ * 16 e' il patto, e cambiarlo deve costare due modifiche e una discussione.
+ */
+const STACCO_PRETESO = 16;
+
 describe("il colore del motivo si stacca dal fondo", () => {
-  test("scurisce davvero, e resta un colore leggibile", () => {
-    for (const c of ["#ffffff", "#FFB13D", "#7C3AED", "#123456"]) {
-      const s = scurisci(c);
+  test("sui colori chiari scurisce, come ha sempre fatto", () => {
+    // ⚠️ Questi quattro NON devono cambiare aspetto: la cura del 22/8 riguarda
+    // solo il fondo della scala. Se il verso cambiasse anche qui, ogni
+    // progetto gia' salvato con una trama si riaprirebbe diverso.
+    for (const c of ["#ffffff", "#FFB13D", "#7C3AED", "#123456", "#1A1533"]) {
+      const s = inchiostroDelMotivo(c);
       assert.match(s, /^#[0-9a-f]{6}$/i, `${c} → «${s}» non è un colore`);
       assert.notEqual(s.toLowerCase(), c.toLowerCase(), `${c} non è cambiato`);
       const val = (x: string) => parseInt(x.slice(1), 16);
@@ -179,18 +205,75 @@ describe("il colore del motivo si stacca dal fondo", () => {
     }
   });
 
-  test("il nero non diventa un colore impossibile", () => {
-    // ⚠️ Scurire il nero deve restare nero, non produrre canali negativi che
-    // uscirebbero dalla stringa come «#-1-1-1».
-    assert.equal(scurisci("#000000"), "#000000");
+  // ── IL DIFETTO DEL 22/8, E LA PROVA CHE LO TIENE CHIUSO ──────────────────
+  // La funzione si chiamava `scurisci` e scuriva sempre, moltiplicando per
+  // 0,55. Ma `0 x 0,55 = 0`: su un testo NERO il motivo veniva disegnato nero
+  // su nero, e il quadratino usciva con UN SOLO colore dentro invece dei 21-35
+  // di ogni altra tinta. Misurato nel browser. Il nero è il colore di testo
+  // piu' comune che esista: chi lo usava applicava la trama e non succedeva
+  // niente, senza un avviso.
+  //
+  // ⚠️ La prova di prima diceva `assert.equal(scurisci("#000000"), "#000000")`.
+  // Era verde, ed era la fotografia del difetto: proteggeva la cosa sbagliata
+  // — che il nero restasse nero — invece della cosa giusta, che il motivo si
+  // veda. Al suo posto c'è la pretesa vera, e vale per OGNI colore.
+  test("qualunque colore riceve un inchiostro che si vede — nero compreso", () => {
+    const scarsi: string[] = [];
+    // tutta la scala dei grigi, un capo all'altro: è li' che il difetto viveva
+    for (let v = 0; v <= 255; v++) {
+      const c = `#${v.toString(16).padStart(2, "0").repeat(3)}`;
+      if (stacco(c, inchiostroDelMotivo(c)) < STACCO_PRETESO) scarsi.push(c);
+    }
+    // e un giro di tinte vere, per non provare solo i grigi
+    for (const c of [
+      "#7C3AED", "#FFB13D", "#1A1533", "#c026d3", "#22d3ee", "#ef4444",
+      "#010203", "#0a0a14", "#170000", "#001700", "#000017", "#123456",
+      "#fdfdfd", "#020202",
+    ]) {
+      if (stacco(c, inchiostroDelMotivo(c)) < STACCO_PRETESO) scarsi.push(c);
+    }
+    assert.deepEqual(
+      scarsi,
+      [],
+      `inchiostro indistinguibile dal testo su ${scarsi.length} colori: ${scarsi
+        .slice(0, 8)
+        .map((c) => `${c}→${inchiostroDelMotivo(c)}`)
+        .join(", ")}`,
+    );
+  });
+
+  test("i due estremi, scritti a mano: il nero e il bianco", () => {
+    // ⚠️ Espliciti e non dentro il ciclo, perché sono i due casi che un
+    // conto proporzionale sbaglia per costruzione: sul nero non c'è niente da
+    // togliere, sul bianco non c'è niente da aggiungere. Escono specchiati —
+    // stesso stacco, verso opposto — e questo è il patto, non un caso.
+    const nero = inchiostroDelMotivo("#000000");
+    const bianco = inchiostroDelMotivo("#FFFFFF");
+    assert.notEqual(nero, "#000000", "sul nero il motivo tornerebbe invisibile");
+    assert.equal(stacco("#000000", nero), 115, `nero → ${nero}`);
+    assert.equal(stacco("#ffffff", bianco), 115, `bianco → ${bianco}`);
+    assert.equal(
+      stacco("#000000", nero),
+      stacco("#ffffff", bianco),
+      "i due estremi non ricevono lo stesso trattamento",
+    );
+  });
+
+  test("nessun canale esce dalla stringa", () => {
+    // ⚠️ Un canale negativo o oltre 255 uscirebbe come «#-1-1-1» o «#1ff…»:
+    // il canvas lo rifiuterebbe e il motivo sparirebbe, senza errore.
+    for (let v = 0; v <= 255; v += 1) {
+      const c = `#${v.toString(16).padStart(2, "0").repeat(3)}`;
+      assert.match(inchiostroDelMotivo(c), /^#[0-9a-f]{6}$/, `${c}`);
+    }
   });
 
   test("un riempimento che non è un colore non fa esplodere il disegno", () => {
     // Qui arrivano anche gradienti e motivi: `fill` non è sempre una stringa
     // esadecimale. Un'eccezione fermerebbe il rendering dell'intero canvas.
     for (const strano of ["", "rgb(1,2,3)", "url(#x)", "trasparente", "#fff"]) {
-      assert.doesNotThrow(() => scurisci(strano));
-      assert.match(scurisci(strano), /^#[0-9a-f]{6}$/i);
+      assert.doesNotThrow(() => inchiostroDelMotivo(strano));
+      assert.match(inchiostroDelMotivo(strano), /^#[0-9a-f]{6}$/i);
     }
   });
 });
