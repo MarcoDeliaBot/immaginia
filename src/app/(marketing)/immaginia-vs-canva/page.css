@@ -575,3 +575,30 @@
     padding-block: 26px 34px;
   }
 }
+
+/* ═══ LA NOTTE (22/8, ramo A) ═══════════════════════════════════════════
+   I token li porta `immaginia-landing.css`. Qui restano i colori scritti a
+   mano di questa pagina, che al buio non si spostano da soli: l'inchiostro
+   usato come TESTO (su carta chiara si legge, su carta scura sparisce) e i
+   tre colori dell'esito — verde «noi», ambra «loro» — calibrati sul bianco.
+   Il verde #067647 sopra la scheda notturna #1A1532 misura 2,73: è la stessa
+   famiglia del difetto di `/beta`, un colore di Tailwind fissato a mano
+   dentro una superficie che invece segue il tema. ═════════════════════════ */
+
+html.dark .vs-hero h1 { color: var(--fg); }
+html.dark .vs-lead { color: var(--muted); }
+html.dark .vs-lead strong,
+html.dark .vs-prova strong,
+html.dark .vs-tabella th[scope="row"],
+html.dark .vs-noi,
+html.dark .vs-onesta-riga strong,
+html.dark .vs-onesta-chiusa,
+html.dark .vs-piano-prezzo,
+html.dark .vs-faq-voce summary { color: var(--fg); }
+
+html.dark .vs-tabella thead .vs-col-esito,
+html.dark .vs-noi--noi,
+html.dark .vs-esito--noi { color: #6EE7B7; }
+html.dark .vs-esito--loro { color: #F0BE7A; }
+html.dark .vs-segno--noi { background: #0C2E22; color: #6EE7B7; }
+html.dark .vs-segno--loro { background: #33210A; color: #F0BE7A; }

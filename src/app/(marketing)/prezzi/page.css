@@ -908,3 +908,38 @@
 @media (max-width: 620px) {
   .pz-hero .pz-briciole { margin-bottom: 10px; font-size: 13px; }
 }
+
+/* ═══ LA NOTTE (22/8, ramo A) ═══════════════════════════════════════════
+   ⚠️ QUESTA PAGINA È CHIUSA ALLE MODIFICHE (decisione di Marco), e qui non si
+   cambia nulla del giorno: sotto c'è SOLO un blocco `html.dark`, che prima
+   del 22/8 non aveva alcun effetto perché la pagina di notte restava chiara.
+   Il motivo per cui esiste è che `/prezzi` carica `immaginia-landing.css`, e
+   il ramo A dà a quel foglio una carta scura: `--ink` usato come TESTO — qui
+   è il colore di dodici punti diversi, dal titolo del riquadro beta alle
+   intestazioni di riga della tabella — diventerebbe inchiostro su inchiostro.
+   ═══════════════════════════════════════════════════════════════════════ */
+/* La scheda della domanda frequente era bianca scritta a mano: al buio
+   restava un foglio acceso in mezzo alla pagina, e sopra ci finivano il
+   titolo chiaro (1,10) e la risposta (2,23). Prima la carta, poi l'inchiostro. */
+html.dark .pz-faq details {
+  background: var(--surface);
+  border-color: var(--border-2);
+}
+
+html.dark .pz-beta-titolo,
+html.dark .pz-beta-riga strong,
+html.dark .pz-periodo a:hover,
+html.dark .pz-garanzia strong,
+html.dark .pz-tabella tbody th,
+html.dark .pz-faq summary { color: var(--fg); }
+html.dark .pz-beta-riga,
+/* ⚠️ NON il periodo SCELTO: quello ha la sua pillola bianca e sopra ci va
+   l'inchiostro. Senza il `:not()` questa riga vincerebbe per specificità e
+   metterebbe il grigio chiaro sul bianco — misurato 2,23. */
+html.dark .pz-periodo a:not([aria-current="true"]),
+html.dark .pz-briciole .sep,
+html.dark .pz-tabella .pz-no { color: var(--muted); }
+
+/* ⚠️ `.pz-sconto` NON è in nessuno dei due elenchi, di proposito: il suo fondo
+   è l'ambra `--scintilla`, che non cambia col tema. Lì l'inchiostro è la
+   scelta giusta in tutti e due i temi — schiarirlo fa 1,64. */

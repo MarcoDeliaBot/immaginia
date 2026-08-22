@@ -86,3 +86,10 @@
   .faq p { color: var(--muted); margin: 12px 0 0; font-size: 15px; }
 
   @media (max-width: 780px){ .steps { grid-template-columns: 1fr; } }
+
+/* ═══ LA NOTTE (22/8, ramo A) ═══════════════════════════════════════════
+   La scacchiera del confronto dice «qui non c'è niente»: al buio lo dice con
+   due grigi scuri, altrimenti è un riquadro bianco in mezzo alla pagina.
+   ⚠️ `.cmp-before` resta bianco di proposito: sotto ci va la FOTO di chi usa
+   la pagina, e un fondo scuro racconterebbe una trasparenza che non c'è. */
+html.dark .compare { background: repeating-conic-gradient(#262046 0% 25%, #1A1532 0% 50%) 50%/26px 26px; }

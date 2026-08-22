@@ -226,3 +226,11 @@
     grid-template-columns: repeat(2, 1fr) !important;
   }
 }
+
+/* ═══ LA NOTTE (22/8, ramo A) ═══════════════════════════════════════════
+   La lastra su cui si posa l'anteprima di un modello era #f8f7fc — carta
+   chiara scritta a mano — e il verde della spunta #23a55a è calibrato sul
+   bianco. Sul fondo notturno la lastra accecava e la spunta scendeva a 2,9.
+   ═══════════════════════════════════════════════════════════════════════ */
+html.dark .tpl-preview { background: #1E1839; }
+html.dark .tpl-why .ok { color: #55D98A; }

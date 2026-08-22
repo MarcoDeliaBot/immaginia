@@ -554,3 +554,125 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 @media (min-width: 900px) {
   .page-blocks { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LA NOTTE DELLE PAGINE PUBBLICHE (22/8) — RAMO A.
+   ═══════════════════════════════════════════════════════════════════════
+
+   ── IL DIFETTO CHE QUESTO BLOCCO CHIUDE ──
+   Fino a oggi questo foglio dichiarava `body { background: var(--bg) }` con
+   `--bg: var(--carta)` (#FAF8F5) su `:root` e NESSUN corrispettivo scuro. La
+   regola sta fuori da `@layer`, quindi batte il `body { @apply bg-background }`
+   di `globals.css`: in tema notte il token `--background` diventava
+   `250 42% 11%` e `getComputedStyle(document.body).backgroundColor` restava
+   `rgb(250, 248, 245)`. Sulle cinque pagine che caricano questo foglio — `/`,
+   `/prezzi`, `/immaginia-vs-canva`, `/modelli`, `/rimuovi-sfondo` — il tema
+   arrivava ai TESTI e non al FONDO.
+   Il risultato misurato sui pixel: 12 firme di contrasto su 13, e le tre di
+   `/rimuovi-sfondo` a **2,42** erano #94A3B8 (lo slate-400 della notte) sopra
+   #FAF8F5 (la carta del giorno). Testo notturno su carta diurna.
+
+   ── PERCHÉ `html.dark` E NON `.dark` ──
+   `:root` e `.dark` hanno la STESSA specificità (0,1,0): fra i due decide
+   l'ordine dei fogli, che non è una cosa che questo file controlla —
+   `globals.css` dichiara `--grad-magia` su un `:root` suo, anche lui fuori da
+   `@layer`. `html.dark` vale (0,1,1) e vince comunque, qualunque sia l'ordine
+   con cui Next monta i due fogli. Una regola che funziona «se il bundler li
+   mette nell'ordine giusto» è una regola che un giorno smette di funzionare
+   senza che nessuno abbia toccato i colori.
+
+   ── I VALORI VENGONO DAL `.dark` DI `globals.css`, NON DA UN GUSTO ──
+   `--bg` = `--background` (250 42% 11% = #141028) · `--surface` = `--card`
+   (250 40% 14% = #1A1532) · `--surface-2` = `--superficie-2` (250 34% 21% =
+   #292348) · `--fg` = `--foreground` (260 20% 96% = #F4F3F7). Così una scheda
+   di marketing e una scheda del prodotto sono lo stesso colore, che è tutto il
+   punto di far seguire il tema alle pagine pubbliche.
+
+   ── IL VIOLA SI SDOPPIA, E LA LEZIONE È GIÀ SCRITTA (X14, 21/8) ──
+   `--magia` fa due mestieri: è il colore del TESTO (`.eyebrow`, `.text-magia`,
+   `.free-card .lnk`, le intestazioni delle tabelle) ed è il FONDO dei pulsanti
+   pieni, dove sopra ci va il bianco. Al buio le due cose vogliono l'opposto:
+   il testo deve schiarirsi (#7C3AED sul fondo notturno non arriva a 4,5), il
+   fondo deve restare scuro o il bianco sopra cade. È esattamente il motivo per
+   cui `globals.css` ha `--marchio-testo` separato da `--primary`.
+   Qui la separazione costa due righe invece di trenta: al buio `--magia`
+   diventa il viola che si LEGGE (#B48FF5, misurato 7,22 sul fondo e 6,84 sulla
+   scheda) e `--grad-magia` — l'unico posto in cui quel viola fa da fondo sotto
+   del bianco — si riscrive con i valori pieni del marchio.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+html.dark {
+  /* superfici */
+  --carta:     #141028;   /* il nome resta «carta»: cambia di che cosa è fatta */
+  --bg:        #141028;
+  --surface:   #1A1532;
+  --surface-2: #292348;
+  /* `--ink` NON si tocca: al buio è già una superficie, ed è quella su cui
+     stanno footer, CTA di chiusura e piano Pro. Cambiarlo li smonterebbe. */
+
+  /* testo */
+  --fg:    #F4F3F7;
+  --muted: #B0AAC8;   /* 8,31 sul fondo · 7,88 sulla scheda · 6,60 sul pannello */
+  --faint: #9A96AE;   /* invariato: sul buio lo stesso grigio fa 6,48 / 6,14 / 5,14 */
+
+  /* cornici: al buio si sale di luminosità per staccare, non si scende */
+  --border:   #2C2547;
+  --border-2: #3F3660;
+
+  /* marchio: testo chiaro, fondi pieni (vedi il cappello) */
+  --magia: #B48FF5;
+  --grad-magia: linear-gradient(120deg, #7C3AED 0%, #C026D3 100%);
+  --grad-magia-soft: linear-gradient(120deg,
+      color-mix(in oklab, #7C3AED 22%, transparent),
+      color-mix(in oklab, #C026D3 22%, transparent));
+
+  /* le ombre nate per la carta chiara al buio non si vedono: al loro posto
+     una cornice appena più chiara, che è come si stacca un pannello di notte */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .5), 0 2px 8px rgb(0 0 0 / .4);
+  --shadow-2: 0 4px 14px rgb(0 0 0 / .55), 0 12px 34px rgb(0 0 0 / .5);
+}
+
+/* ── i colori scritti a mano, quelli che i token non raggiungono ────────────
+   Ogni riga qui sotto è un esadecimale calibrato sulla carta chiara: al buio
+   non si sposta da solo. Sono elencati uno per uno di proposito — un `*` che
+   li prendesse tutti insieme spegnerebbe anche le illustrazioni, che al buio
+   devono restare accese. */
+
+/* Il wordmark è inchiostro su carta; al buio è il contrario. Quello del
+   piede porta già `--wordmark--light` e va lasciato in pace. */
+html.dark .wordmark:not(.wordmark--light) { color: var(--fg); }
+
+/* ── hero ── */
+html.dark .hero h1 { color: var(--fg); }
+html.dark .hero .lead { color: var(--muted); }
+html.dark .hero-note { color: var(--muted); }
+html.dark .hero-badge { background: #2A1F52; color: #D8C9FF; }
+html.dark .btn-play { border-color: var(--border-2); color: var(--fg); }
+
+/* ── l'editor in vetrina: al buio l'editor vero è scuro, e questa è la sua
+      fotografia. Lasciarlo bianco vorrebbe dire mostrare un altro prodotto. ── */
+html.dark .ed { background: var(--surface); border-color: var(--border-2); }
+html.dark .ed-rail { background: var(--surface); }
+html.dark .ed-item { color: var(--muted); }
+html.dark .ed-dots i { background: var(--border-2); }
+html.dark .ed-stage { background: repeating-conic-gradient(#221C40 0% 25%, #1A1532 0% 50%) 50%/20px 20px; }
+html.dark .ed-toast,
+html.dark .ed-panel,
+html.dark .ed-resize { background: var(--surface); }
+
+/* la scacchiera «trasparenza»: due grigi scuri al posto dei due chiari */
+html.dark .checker { background: repeating-conic-gradient(#262046 0% 25%, #1A1532 0% 50%) 50%/18px 18px; }
+html.dark .ep-thumb.after { background: repeating-conic-gradient(#262046 0% 25%, #1A1532 0% 50%) 50%/12px 12px; }
+
+/* ── striscia vantaggi e vetrina modelli ── */
+html.dark .benefits-strip { background: var(--surface); border-color: var(--border); }
+html.dark .tpl .thumb.real { background: #1E1839; }
+html.dark .tpl .cap span { color: var(--fg); }
+
+/* ── pillole e targhette ── */
+html.dark .pill-scintilla { color: var(--scintilla); }
+html.dark .tag-vs .no { color: #FFA6C6; background: #3A1027; }
+html.dark .tag-vs .si { color: #6EE7B7; background: #0C2E22; }
+
+/* ── i blocchi pubblicati dall'editor pagine ── */
+html.dark .page-block__title { color: var(--page-accent, var(--fg)); }
