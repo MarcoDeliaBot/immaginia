@@ -4839,6 +4839,7 @@ const CODA_CANONICA = [
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 196, nome: "le trame senza anteprima", stato: "Le trame non mostrano la loro anteprima", pubblica: null },
+  { voce: 197, nome: "la generazione muore nel muro dei 60 secondi", stato: "La generazione non arriva mai in tempo", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
