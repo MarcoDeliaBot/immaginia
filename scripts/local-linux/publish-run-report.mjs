@@ -149,7 +149,16 @@ export const probe = async () => {
 };
 
 // ── IL LOG DIVENTA DATI ──────────────────────────────────────────────────────
-const NOMI_PASSI = { "1/3": "controlli", "2/3": "staging", "3/3": "backup", push: "push" };
+const NOMI_PASSI = {
+  "1/3": "controlli",
+  "2/3": "staging",
+  "3/3": "backup",
+  push: "push",
+  // 23/8: il passo che chiede al sito quale commit sta servendo. Senza questa
+  // riga il report lo chiamerebbe comunque "verifica" (il `?? numero` sotto),
+  // ma un passo che esiste va scritto dove si leggono i nomi dei passi.
+  verifica: "verifica",
+};
 
 export const analizzaLog = (testo) => {
   const righe = String(testo).split("\n");
