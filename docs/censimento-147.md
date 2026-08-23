@@ -1,10 +1,11 @@
 # Censimento 147 voci — verificato contro il codice
 
 Voci esaminate : 80 su 147
-Pila A (fatte) : 7
-Pila B (metà)  : 41
-Pila C (no)    : 32
-Discrepanze    : 1
+Pila A (fatte) : 8
+Pila B (metà)  : 38
+Pila C (no)    : 34
+Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114)
+Discrepanze in peggio  : 7   (pila C ma dichiarate 🟡 — dichiarate iniziate, non lo sono: 109, 68, 119, 120, 121, 122, 128)
 
 ---
 
