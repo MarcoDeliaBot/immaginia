@@ -1,5 +1,5 @@
 {
-  "nota": "Le righe che check-ruoli-colore.mjs NON deve segnalare, ognuna col suo motivo. Non e' un elenco di perdoni: e' l'elenco dei posti dove il nome del token e' in PRESTITO ma il pixel e' giusto — un velo chiaro sopra una superficie scura FISSA, che il tema non tocca. Il ruolo «velo chiaro su superficie scura» oggi non esiste fra i token: finche' non esiste, il nome in prestito e' la scelta meno peggio, e sta scritta qui invece che in nessun posto.",
+  "nota": "Le righe che check-ruoli-colore.mjs NON deve segnalare, ognuna col suo motivo. Non e' un elenco di perdoni: e' l'elenco dei posti dove il pixel e' giusto — un velo chiaro sopra una superficie scura FISSA, che il tema non tocca. ⚠️ AGGIORNATO il 23/8, alla fusione: il ruolo «velo chiaro su superficie scura» ORA ESISTE, si chiama --su-scuro, e l'ha creato il cantiere grafica/ruolo-velo la notte prima che questo cancello nascesse. I due non si sono visti: il cancello e' stato scritto quando quelle 42 occorrenze si chiamavano ancora bg-primary-foreground, e alla fusione le ha trovate col nome nuovo e le ha segnalate tutte. Stessi file, stessi conteggi, stessi pixel (--su-scuro e' bianco puro fisso, esattamente il valore che --primary-foreground aveva li'): e' cambiato solo il nome, ed e' cambiato in MEGLIO — «su scuro» porta la sua condizione nel nome. Restano dichiarate qui perche' il cancello sorveglia per costruzione OGNI token di testo senza versione notturna, e --su-scuro lo e' per progetto: la premessa continua a essere ricontrollata a ogni corsa, quindi se una di queste pagine smettesse di dipingersi il fondo scuro fisso l'eccezione cadrebbe da sola.",
   "comeSiLegge": {
     "id": "il nome del gruppo, quello che compare nel tabulato",
     "motivo": "perche' quella riga NON e' un difetto a schermo. Se non si riesce a scriverlo, non e' un'eccezione: e' un difetto",
@@ -11,9 +11,15 @@
   "eccezioni": [
     {
       "id": "pagina-su-fondo-nero-fisso",
-      "motivo": "la pagina si dipinge il fondo da sola con il nero fisso #0f1115, uguale di giorno e di notte: un velo bianco sopra e' il pixel giusto, e un token che seguisse il tema sarebbe il difetto. Manca il nome di un ruolo, non il colore.",
+      "motivo": "la pagina si dipinge il fondo da sola con il nero fisso #0f1115, uguale di giorno e di notte: un velo bianco sopra e' il pixel giusto, e un token che seguisse il tema sarebbe il difetto. ⚠️ Dal 23/8 il nome NON e' piu' in prestito: --su-scuro e' il ruolo vero, e dice la sua condizione al punto di chiamata.",
       "premessa": "#0f1115",
-      "classi": ["bg-primary-foreground", "border-primary-foreground", "bg-su-palcoscenico", "border-su-palcoscenico"],
+      "classi": [
+        "bg-primary-foreground",
+        "border-primary-foreground",
+        "bg-su-palcoscenico",
+        "border-su-palcoscenico",
+        "bg-su-scuro"
+      ],
       "file": {
         "src/app/attestato/[token]/page.tsx": 2,
         "src/app/invito/[token]/page.tsx": 1,
@@ -28,16 +34,24 @@
       "motivo": "stesso motivo di sopra, ma il nero non lo dipinge questo file: lo dipinge la pagina che lo contiene. La premessa si controlla LI', cosi' se un giorno la pagina cambia fondo, questa eccezione cade da sola.",
       "premessa": "#0f1115",
       "premessaFile": "src/app/invito/[token]/page.tsx",
-      "classi": ["bg-primary-foreground", "border-primary-foreground"],
+      "classi": [
+        "bg-primary-foreground",
+        "border-primary-foreground",
+        "bg-su-scuro"
+      ],
       "file": {
         "src/app/invito/[token]/accetta-invito.tsx": 2
       }
     },
     {
       "id": "carta-a-gradiente-viola-fisso",
-      "motivo": "la carta ha un gradiente viola scritto in chiaro nel codice (#7738f4 -> #942be7 -> #c520c5), identico di giorno e di notte apposta: sopra ci va il bianco, ed e' proprio il mestiere di --primary-foreground. Qui il nome e' pure corretto.",
+      "motivo": "la carta ha un gradiente viola scritto in chiaro nel codice (#7738f4 -> #942be7 -> #c520c5), identico di giorno e di notte apposta: sopra ci va il bianco. Dal 23/8 il token e' --su-scuro, che nomina esattamente questo — un velo chiaro su una superficie scura fissa.",
       "premessa": "linear-gradient(135deg,#7738f4",
-      "classi": ["bg-primary-foreground", "border-primary-foreground"],
+      "classi": [
+        "bg-primary-foreground",
+        "border-primary-foreground",
+        "bg-su-scuro"
+      ],
       "file": {
         "src/app/(dashboard)/cockpit/resume-card.tsx": 8,
         "src/app/(dashboard)/quest-panel.tsx": 4
@@ -45,9 +59,13 @@
     },
     {
       "id": "intestazione-a-gradiente-viola-fisso",
-      "motivo": "stessa famiglia della precedente: l'intestazione della carta del tour e' un gradiente Tailwind saturo e fisso (violet-600 -> fuchsia-600 -> orange-400), che il tema non tocca. ⚠️ Il BORDO della stessa carta era invece un difetto vero, riparato il 22/8 (riga 278, border-primary-foreground/50 -> border-border): quello stava sulla carta bg-card, questi due stanno sul gradiente. Stessa carta, due ruoli diversi.",
+      "motivo": "stessa famiglia della precedente: l'intestazione della carta del tour e' un gradiente Tailwind saturo e fisso (violet-600 -> fuchsia-600 -> orange-400), che il tema non tocca. ⚠️ Il BORDO della stessa carta era invece un difetto vero, riparato il 22/8 (border-primary-foreground/50 -> border-border): quello stava sulla carta bg-card, questi stanno sul gradiente. Stessa carta, due ruoli diversi.",
       "premessa": "from-violet-600 via-fuchsia-600",
-      "classi": ["bg-primary-foreground", "border-primary-foreground"],
+      "classi": [
+        "bg-primary-foreground",
+        "border-primary-foreground",
+        "bg-su-scuro"
+      ],
       "file": {
         "src/features/editor/help/editor-onboarding.tsx": 3
       }
@@ -56,7 +74,9 @@
       "id": "pomello-dell-interruttore",
       "motivo": "il dischetto bianco che scorre dentro un interruttore. Da acceso sta DAVVERO sopra --primary, quindi il nome e' corretto; da spento sta sopra bg-muted-foreground/30, che di notte e' un grigio chiaro — e il bianco sopra si vede lo stesso. ⚠️ Il ruolo apparentemente «giusto», bg-background, sarebbe un PEGGIORAMENTO: di notte --background e' inchiostro, e il pomello diventerebbe un dischetto scuro su una pista grigia. Non si tocca finche' non esiste un ruolo per «il pomello di un interruttore».",
       "premessa": "bg-muted-foreground/30",
-      "classi": ["bg-primary-foreground"],
+      "classi": [
+        "bg-primary-foreground"
+      ],
       "file": {
         "src/app/video/page.tsx": 2,
         "src/app/video/subtitles-panel.tsx": 1,
@@ -71,7 +91,9 @@
       "id": "ternario-che-dice-sono-su-fondo-scuro",
       "motivo": "FALSO POSITIVO. Il bianco esce solo dal ramo di un ternario governato da una proprieta' che dice «sto su un fondo scuro» (light); l'altro ramo usa i token che seguono il tema. Il ruolo e' corretto, e lo decide chi rende il componente — che il fondo lo sa, mentre il componente da solo no.",
       "premessa": "light ? \"bg-primary-foreground/25",
-      "classi": ["bg-primary-foreground"],
+      "classi": [
+        "bg-primary-foreground"
+      ],
       "file": {
         "src/components/brand/wordmark.tsx": 1
       }
@@ -80,7 +102,9 @@
       "id": "dentro-il-velo-del-palcoscenico",
       "motivo": "FALSO POSITIVO. Il pulsante sta dentro un velo a tutto schermo bg-palcoscenico/80: --palcoscenico sta FUORI dai due temi apposta (il colore attorno tinge quello che gli sta dentro), quindi sotto c'e' una superficie scura fissa e il velo chiaro dell'hover e' il pixel giusto.",
       "premessa": "bg-palcoscenico/80",
-      "classi": ["bg-primary-foreground"],
+      "classi": [
+        "bg-primary-foreground"
+      ],
       "file": {
         "src/features/editor/components/anteprima-grande.tsx": 1
       }
