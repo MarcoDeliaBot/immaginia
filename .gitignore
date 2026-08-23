@@ -119,3 +119,11 @@ banco/**/revisione.html
 # 23/8: il censimento delle sonde cieche di notte gira sulla 3106 con la sua
 # cartella, mentre gli altri cantieri tengono le loro. Tre lavori, tre cartelle.
 .next-q2
+
+# «Riempi con immagine» (23/8): questo cantiere gira sulla 3129 con la sua
+# cartella di build, e `npm run check` ne fa una seconda. Senza queste due
+# righe finiscono DENTRO l'albero ma fuori dal controllo di versione, e prima
+# o poi qualcuno le raccoglie: il 23/8 sono entrate davvero in un commit,
+# seicento file di roba rigenerabile intorno a 478 righe di lavoro vero.
+.next-riempi
+.next-riempi-check

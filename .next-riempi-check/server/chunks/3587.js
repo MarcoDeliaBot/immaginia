@@ -1,1 +1,0 @@
-"use strict";exports.id=3587,exports.ids=[3587],exports.modules={33587:(a,b,c)=>{c.d(b,{logActivity:()=>f});var d=c(14213),e=c(32680);let f=async(a,b,c,f)=>{try{await d.db.insert(e.cK).values({userId:a,action:b,targetId:c??null,meta:f?f.slice(0,300):null,createdAt:new Date})}catch{}}}};
