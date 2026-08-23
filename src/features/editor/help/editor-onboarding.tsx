@@ -289,11 +289,11 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
             onClick={closeAndRemember}
             aria-label={lang === "it" ? "Chiudi il tour" : "Close tour"}
             data-testid="onboarding-close"
-            className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-primary-foreground/15 transition hover:bg-primary-foreground/25"
+            className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-su-scuro/15 transition hover:bg-su-scuro/25"
           >
             <X className="size-4" />
           </button>
-          <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary-foreground/20 shadow-inner">
+          <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-su-scuro/20 shadow-inner">
             <StepIcon className="size-6" />
           </span>
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground/75">

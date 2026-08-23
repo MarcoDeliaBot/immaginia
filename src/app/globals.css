@@ -120,6 +120,36 @@ body {
      * del tema al posto del nero puro. */
     --sovrapposizione-forte: rgb(26 21 51 / 0.85);
 
+    /* ── IL RUOLO CHE MANCAVA: «quello che va SU una superficie scura» ──
+     * Il prodotto ha superfici che NON seguono il tema perche' non possono:
+     * le pagine pubbliche `bg-[#0f1115]`, le due carte a gradiente del marchio
+     * del cruscotto (`#7738f4 → #942be7 → #c520c5`), l'intestazione a gradiente
+     * del tour dell'editor. Sopra quelle, i veli e le pastiglie chiare sono il
+     * pixel GIUSTO: se prendessero il tema, di notte si schiarirebbero sopra un
+     * fondo che non cambia.
+     * Finora quel bianco lo prestava `--primary-foreground` — cioe' il token
+     * del TESTO sopra il viola. Il valore era esatto (bianco puro nei due temi)
+     * ma il nome mentiva: non diceva ne' che e' una superficie, ne' che il
+     * fondo sotto dev'essere scuro e fisso. Un nome che non dice la sua
+     * condizione non puo' far vedere quando viene violata — ed e' cosi' che
+     * `bg-primary-foreground/70` e' finito su una clip `bg-muted` (contrasto
+     * 1,67 di notte) senza che nessuno se ne accorgesse di giorno.
+     * `--su-scuro` porta la sua condizione nel nome: al punto di chiamata si
+     * legge «su scuro», e su una carta `bg-card` si vede subito che e' falso.
+     * E' la stessa famiglia di `--su-palcoscenico`, con lo stesso prefisso e
+     * la stessa proprieta': sta FUORI dai due temi apposta, quindi si dichiara
+     * qui e NON si ridichiara in `.dark`.
+     *
+     * ⚠️ E' una TERNA HSL e si consuma con `hsl(var(--su-scuro))`, come
+     * `--primary-foreground` che sostituisce — NON come `--palcoscenico`, che
+     * e' un colore intero. La forma non e' un dettaglio: misurato con Tailwind
+     * 3.4.19, un token dichiarato come colore intero e consumato con
+     * `var(...)` PERDE tutte le classi con l'alfa — `bg-X/10`, `bg-X/[0.03]`,
+     * `border-X/40` non vengono emesse affatto, in silenzio, e il velo
+     * sparisce. Con la terna, `bg-su-scuro/[0.03]` emette
+     * `hsl(var(--su-scuro) / 0.03)`: gli stessi identici pixel di prima. */
+    --su-scuro: 0 0% 100%;            /* bianco puro, fisso nei due temi */
+
     --radius: 0.75rem;                 /* 12px */
   }
 

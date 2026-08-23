@@ -102,7 +102,7 @@ export default async function CertificatePage({
               .
             </p>
             <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-primary-foreground/5 p-5">
+              <div className="rounded-2xl border border-white/10 bg-su-scuro/5 p-5">
                 <dt className="text-[13px] text-su-palcoscenico">Esperienza maturata</dt>
                 <dd
                   data-testid="certificate-xp"
@@ -111,7 +111,7 @@ export default async function CertificatePage({
                   {certificate.xp} XP
                 </dd>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-primary-foreground/5 p-5">
+              <div className="rounded-2xl border border-white/10 bg-su-scuro/5 p-5">
                 <dt className="text-[13px] text-su-palcoscenico">Firma</dt>
                 <dd className="mt-1 text-[16px] font-semibold text-emerald-300">
                   Valida

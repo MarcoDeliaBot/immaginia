@@ -89,7 +89,7 @@ export const ToolLanding = async ({
               <Link
                 key={page.href}
                 href={page.href}
-                className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
+                className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-su-scuro/10"
               >
                 {page.label}
               </Link>
@@ -131,7 +131,7 @@ export const ToolLanding = async ({
             {features.map((feature) => (
               <article
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-6"
+                className="rounded-2xl border border-white/10 bg-su-scuro/[0.03] p-6"
               >
                 <h3 className="text-[17px] font-bold">{feature.title}</h3>
                 <p className="mt-2 text-[15px] leading-7 text-su-palcoscenico">{feature.text}</p>
@@ -151,7 +151,7 @@ export const ToolLanding = async ({
             {limits.map((limit) => (
               <li
                 key={limit}
-                className="rounded-xl border border-white/10 bg-primary-foreground/[0.02] px-5 py-4 text-[15px] leading-7 text-su-palcoscenico"
+                className="rounded-xl border border-white/10 bg-su-scuro/[0.02] px-5 py-4 text-[15px] leading-7 text-su-palcoscenico"
               >
                 {limit}
               </li>

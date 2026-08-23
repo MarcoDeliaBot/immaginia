@@ -59,7 +59,7 @@ export const AccettaInvito = ({
   return (
     <section
       data-testid="invito-valido"
-      className="mt-8 rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-7"
+      className="mt-8 rounded-2xl border border-white/10 bg-su-scuro/[0.03] p-7"
     >
       <h1 className="text-2xl font-bold">Ti hanno invitato a collaborare</h1>
       <p className="mt-3 text-base leading-7 text-su-palcoscenico">
@@ -85,7 +85,7 @@ export const AccettaInvito = ({
             <Link
               href={`/sign-in?next=${encodeURIComponent(`/invito/${token}`)}`}
               data-testid="invito-accedi"
-              className="inline-flex items-center rounded-xl border border-white/20 px-6 py-3.5 text-[16px] font-semibold transition hover:bg-primary-foreground/10"
+              className="inline-flex items-center rounded-xl border border-white/20 px-6 py-3.5 text-[16px] font-semibold transition hover:bg-su-scuro/10"
             >
               Ho già un account
             </Link>

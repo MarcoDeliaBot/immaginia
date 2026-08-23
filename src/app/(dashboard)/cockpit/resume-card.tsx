@@ -198,7 +198,7 @@ export const ResumeCard = ({
           data-testid="cockpit-resume-thumb"
           onClick={() => router.push(`/editor/${project.id}`)}
           aria-label={t("cockpit.resume.continue")}
-          className="group relative flex h-[104px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-white/20 bg-primary-foreground/10 sm:h-[182px] sm:w-[150px]"
+          className="group relative flex h-[104px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-white/20 bg-su-scuro/10 sm:h-[182px] sm:w-[150px]"
         >
           {project.thumbnailUrl ? (
             <ThumbImg
@@ -263,7 +263,7 @@ export const ResumeCard = ({
           type="button"
           data-testid="cockpit-resume-continue"
           onClick={() => router.push(`/editor/${project.id}`)}
-          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-primary-foreground text-[14px] font-semibold text-marchio-testo transition hover:bg-primary/10"
+          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-su-scuro text-[14px] font-semibold text-marchio-testo transition hover:bg-primary/10"
         >
           <Pencil className="size-4" />
           {t("cockpit.resume.continue")}
@@ -274,7 +274,7 @@ export const ResumeCard = ({
           <a
             href={`/d/${project.id}`}
             data-testid="cockpit-resume-preview"
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-primary-foreground/10 text-[14px] font-semibold text-primary-foreground transition hover:bg-primary-foreground/20"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-su-scuro/10 text-[14px] font-semibold text-primary-foreground transition hover:bg-su-scuro/20"
           >
             <Eye className="size-4" />
             {t("cockpit.resume.preview")}
@@ -288,7 +288,7 @@ export const ResumeCard = ({
             // aveva dato lo stile quadrato pensato per «Pubblica», e il testo
             // «Duplica» usciva dal riquadro senza sfondo. Visibile a occhio
             // nello screenshot, invisibile a `tsc` e a eslint.
-            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-primary-foreground/10 text-[14px] font-semibold text-primary-foreground transition hover:bg-primary-foreground/20 disabled:opacity-60"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-su-scuro/10 text-[14px] font-semibold text-primary-foreground transition hover:bg-su-scuro/20 disabled:opacity-60"
           >
             {duplicating ? (
               <Loader2 className="size-4 animate-spin" />
@@ -314,7 +314,7 @@ export const ResumeCard = ({
             }
             disabled={publishing || Boolean(project.isPublic)}
             onClick={() => onPublish(project.id)}
-            className="flex h-[41px] w-[41px] shrink-0 items-center justify-center rounded-[11px] border border-white/25 bg-primary-foreground/10 text-primary-foreground transition hover:bg-primary-foreground/20 disabled:opacity-60"
+            className="flex h-[41px] w-[41px] shrink-0 items-center justify-center rounded-[11px] border border-white/25 bg-su-scuro/10 text-primary-foreground transition hover:bg-su-scuro/20 disabled:opacity-60"
           >
             {publishing ? (
               <Loader2 className="size-4 animate-spin" />
