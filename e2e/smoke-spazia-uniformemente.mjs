@@ -27,7 +27,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 const fallite = [];
 const check = (c, m) => {
@@ -35,10 +35,12 @@ const check = (c, m) => {
   if (!c) fallite.push(m);
 };
 
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  args: ["--no-sandbox"],
-});
+// ⚠️ `launchOptions` e non un `executablePath` scritto a mano: su questa
+// macchina il browser gestito da Playwright non c'e', e chi lancia senza
+// ricordarsi `CHROMIUM_PATH` vedrebbe un errore che parla di una cache
+// mancante invece del browser di sistema che invece esiste. La scelta sta in
+// un posto solo, `e2e-base.mjs`, ed e' li' che va chiesta.
+const browser = await chromium.launch(launchOptions);
 const ctx = await browser.newContext({ viewport: { width: 1400, height: 950 } });
 await ctx.addInitScript(() => {
   try {
@@ -206,6 +208,50 @@ try {
   await pg.waitForTimeout(400);
   const dopoV = await spazi("v");
   check(uguali(dopoV), `colonna verticale: spazi tutti uguali dopo il clic ${JSON.stringify(dopoV)}`);
+
+  // ── 3b. UNA COLONNA DI CASELLE LARGHE RESTA UNA COLONNA ───────────────────
+  // ⚠️ QUESTO CASO ERA ROTTO, E LO ERA IN SILENZIO. La prima stesura della
+  // regola (23/8) consultava il riquadro complessivo subito dopo la griglia:
+  // qui il riquadro e' 400 largo per 290 alto — piu' LARGO che alto — quindi
+  // diceva «orizzontale» su quella che a occhio e' una colonna.
+  //
+  // Il danno misurato: spargendo in orizzontale tre oggetti tutti a x=100, la
+  // casella in mezzo (piu' stretta) veniva spostata di 50 px di lato, cioe' il
+  // comando ROMPEVA l'allineamento invece di sistemare le distanze. Con
+  // larghezze tutte uguali era anche peggio: non muoveva niente e il messaggio
+  // annunciava lo stesso di aver spaziato.
+  //
+  // Le larghezze qui sono DIVERSE apposta (400, 300, 400): con larghezze uguali
+  // il difetto non muoveva nulla, e una prova che guarda solo le distanze
+  // verticali sarebbe stata verde lo stesso — la trappola del 27/7.
+  const caselleLarghe = [
+    [100, 150, 400, 40],
+    [100, 250, 300, 40],
+    [100, 400, 400, 40],
+  ];
+  await disponi(caselleLarghe);
+  await pg.waitForTimeout(400);
+  check((await visibile()) === 1, "colonna di caselle larghe: il pulsante c'e'");
+  await pg.locator('[data-testid="ft-spazia"]').click();
+  await pg.waitForTimeout(400);
+
+  const dopoLarghe = await spazi("v");
+  check(
+    uguali(dopoLarghe),
+    `caselle larghe: spazi verticali uguali ${JSON.stringify(dopoLarghe)}`,
+  );
+  // E l'asserzione che il difetto NON superava: le x non si sono mosse.
+  const bordiSinistri = await pg.evaluate(() => {
+    const c = window.__ed.canvas;
+    return c
+      .getObjects()
+      .filter((o) => o.type === "rect" && o.name !== "clip")
+      .map((o) => Math.round(o.getBoundingRect(true, true).left));
+  });
+  check(
+    new Set(bordiSinistri).size === 1,
+    `caselle larghe: l'allineamento a sinistra REGGE ${JSON.stringify(bordiSinistri)}`,
+  );
 
   // ── 4. UNA GRIGLIA VERA RESTA UNA GRIGLIA ─────────────────────────────────
   // ⚠️ QUESTO CASO HA GIA' MENTITO UNA VOLTA, IL 23/8, e vale la pena scriverlo.

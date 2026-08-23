@@ -267,3 +267,25 @@ export const spaziaUniformemente = (
   // un lavoro che non e' successo.
   return fattoH && fattoV ? "hv" : fattoH ? "h" : "v";
 };
+
+// ── LA FABBRICA DEI TRE COMANDI (23/8) ───────────────────────────────────────
+// Stessa forma di `createExportBridge` e `createImportBridge`: `use-editor.ts`
+// ha un tetto di righe in `check-quality-budgets.mjs` — era a 2245 su 2245, cioe'
+// pieno — e tre involucri di una riga l'uno lo sfondavano. Il posto si PAGA
+// spostando codice, non alzando il tetto: gli involucri vengono qui, accanto a
+// cio' che involucrano, e di la' resta una riga sola.
+//
+// ⚠️ Nessuno stato qui dentro, ed e' obbligatorio: `buildEditor` viene
+// RICOSTRUITO a ogni salvataggio (`canUndo`/`canRedo` sono fra le dipendenze
+// del suo `useMemo`), quindi qualunque variabile viva in questa chiusura si
+// azzererebbe al primo `save()`. Sono tre funzioni pure sui parametri, e devono
+// restare tali — e' il difetto che il timbro clone ha pagato tre volte il 26/7.
+export const createAlignTools = (
+  canvas: fabric.Canvas,
+  getWorkspace: () => fabric.Object | undefined,
+  save: () => void,
+) => ({
+  alignObjects: (dir: AlignDir) => alignObjects(canvas, getWorkspace, save, dir),
+  distributeObjects: (axis: "h" | "v") => distributeObjects(canvas, save, axis),
+  spaziaUniformemente: () => spaziaUniformemente(canvas, save),
+});

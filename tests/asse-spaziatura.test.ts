@@ -86,12 +86,31 @@ test("sotto i tre elementi non c'e' nessuno spazio interno da rendere uguale", (
   );
 });
 
-test("il pareggio esatto va a orizzontale invece di tacere", () => {
-  // Riquadro complessivo perfettamente quadrato, e nessuna griglia: tre oggetti
-  // in diagonale su una sola colonna e una sola riga non esistono, quindi si
-  // costruisce il pareggio con una fila che occupa 100×100.
-  const quadrato = [r(0, 0, 100, 20), r(0, 40, 100, 20), r(0, 80, 100, 20)];
-  const asse = asseSpaziatura(quadrato);
+// ── LE DUE FORME CHE HANNO SMASCHERATO LA PRIMA REGOLA (23/8) ───────────────
+// La prima stesura consultava il riquadro complessivo subito dopo la griglia, e
+// su queste due sbagliava l'asse. Non sono casi di laboratorio: sono la pila di
+// caselle di testo e il gruppo di barre di un grafico.
+test("tre caselle LARGHE impilate restano una colonna, non una fila", () => {
+  // Il riquadro che le contiene e' piu' largo che alto — 300×100 — e la vecchia
+  // regola diceva «orizzontale». Misurato: con larghezze uguali non si muoveva
+  // niente mentre il messaggio annunciava di aver spaziato; con larghezze
+  // diverse spostava di lato quella in mezzo e rompeva l'allineamento.
+  const pila = [r(0, 0, 300, 20), r(0, 40, 300, 20), r(0, 80, 300, 20)];
+  assert.equal(asseSpaziatura(pila), "v");
+});
+
+test("tre barre ALTE affiancate restano una fila, non una colonna", () => {
+  // Lo specchio del caso sopra: riquadro 220×400, piu' alto che largo.
+  const barre = [r(0, 0, 20, 400), r(100, 0, 20, 400), r(200, 0, 20, 400)];
+  assert.equal(asseSpaziatura(barre), "h");
+});
+
+test("solo il mucchio indeciso finisce a orizzontale, e non tace", () => {
+  // Tre oggetti sovrapposti in TUTTI E DUE i versi: una riga sola e una colonna
+  // sola. Qui non c'e' nessuna disposizione da leggere, quindi decide il
+  // riquadro complessivo — quadrato, e il pareggio va a orizzontale.
+  const mucchio = [r(0, 0, 100, 100), r(10, 10, 90, 90), r(20, 20, 80, 80)];
+  const asse = asseSpaziatura(mucchio);
   assert.equal(asse, "h");
   assert.notEqual(asse, null, "un pulsante che tace e' un pulsante rotto");
 });
