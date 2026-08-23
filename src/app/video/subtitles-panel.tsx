@@ -1,9 +1,13 @@
 "use client";
 
-/* Attenzione: il guscio di questa pagina e' scritto a mano ed e' CHIARO.
- * Finche' resta cosi', i colori qui dentro non possono passare dai token: se il
- * testo prendesse il tema, di notte si schiarirebbe sopra un fondo che resta
- * chiaro. Prima va deciso il fondo della pagina, poi si converte tutto insieme. */
+/* 23/8 — quell'attesa e' finita, e la nota di prima non vale piu'.
+ * Diceva: «il guscio di questa pagina e' scritto a mano ed e' CHIARO, quindi i
+ * colori qui dentro non possono passare dai token; prima va deciso il fondo
+ * della pagina». Il fondo e' deciso: in `page.tsx` il guscio ha adesso la sua
+ * variante scura, quindi di notte la pagina e' scura davvero e i token qui
+ * dentro atterrano dove devono. Restano scritti a mano solo i colori d'AMBRA
+ * dell'avviso, che sono un ruolo e non un tema: quelli portano la loro
+ * variante `dark:` accanto, dell'ambra piu' chiara sul fondo d'ambra scuro. */
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -177,7 +181,13 @@ export const SubtitlesPanel = ({
                 data-testid={`sub-${cue.id}`}
                 className={cn(
                   "rounded-xl border p-2.5",
-                  problems.length ? "border-amber-300 bg-amber-50/60" : "border-border",
+                  // L'ambra resta ambra: di notte scende al fondo scuro della
+                  // stessa famiglia invece di restare la velina chiara, che
+                  // sopra la scheda dava un grigio caldo (#A39FA1) con l'ambra
+                  // scura del testo sopra a 2,71.
+                  problems.length
+                    ? "border-amber-300 bg-amber-50/60 dark:border-amber-700 dark:bg-amber-950/40"
+                    : "border-border",
                 )}
               >
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -236,7 +246,7 @@ export const SubtitlesPanel = ({
                   <p
                     key={problem.kind}
                     data-testid={`sub-warn-${cue.id}`}
-                    className="mt-1 text-[13px] leading-5 text-amber-800"
+                    className="mt-1 text-[13px] leading-5 text-amber-800 dark:text-amber-200"
                   >
                     {problem.message}
                   </p>
@@ -265,7 +275,7 @@ export const SubtitlesPanel = ({
           <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
             {t("video.subsAutoHint", { mb: transcriptionEstimate(totalDur).downloadMB })}
           </p>
-          <p className="mt-1 text-[13px] leading-5 text-amber-800">
+          <p className="mt-1 text-[13px] leading-5 text-amber-800 dark:text-amber-200">
             {t("video.subsAutoWarn")}
           </p>
           {transcribeStatus && (
@@ -350,7 +360,7 @@ export const SubtitlesPanel = ({
       </div>
 
       {warnings.length > 0 && (
-        <p data-testid="subs-warnings" className="mt-3 text-[13px] leading-5 text-amber-800">
+        <p data-testid="subs-warnings" className="mt-3 text-[13px] leading-5 text-amber-800 dark:text-amber-200">
           {t("video.subsWarnings")}: {warnings.length}
         </p>
       )}
