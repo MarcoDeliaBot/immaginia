@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 40 su 147
-Pila A (fatte) : 4
-Pila B (metà)  : 23
-Pila C (no)    : 13
+Voci esaminate : 50 su 147
+Pila A (fatte) : 5
+Pila B (metà)  : 28
+Pila C (no)    : 17
 Discrepanze    : 1
 
 ---
@@ -322,3 +322,80 @@ Fiducia          : ALTA
 Prove            : NESSUNA — cercato: PSD, photoshop, DXF, autocad in src/
                    Solo riferimenti in activity-client e traduzioni
 Cosa manca       : tutto — nessun parser PSD o DXF
+
+### Voce 25b — page_content non ha una dimensione lingua
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/page-content.ts:52 — EDITABLE_PAGES esiste
+                   src/lib/page-content.ts:99 — densità del testo come parametro, ma non dimensione per lingua
+Cosa manca       : la dimensione (formato) per pagina in base alla lingua — il sistema c'è ma non è per-lingua
+
+### Voce 11 — Hero: coppia desktop+mobile
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: desktop+mobile nei template hero JSON
+Cosa manca       : la coppia desktop+mobile come unità — i template hero esistono ma non in coppia
+
+### Voce 38 — feed per qualità e diversità
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/social-ranking.ts — ranking esiste
+                   src/lib/opportunities.ts — opportunità esiste
+Cosa manca       : verificare se il ranking misura qualità e diversità come chiede la voce — i moduli ci sono, i criteri vanno letti
+
+### Voce 10 — adapter distribuito del rate-limit
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: adapter distribuito, rate-limit distribuito in src/
+Cosa manca       : l'adapter distribuito — il rate-limit attuale è locale
+
+### Voce 37 — font gratuiti in crescita
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : La voce dice «lavoro continuo» — i font esistono nell'editor (verificabile dal pannello)
+Cosa manca       : non ho contato quanti font ci sono oggi vs quanti ne servono
+
+### Voce 44 — sezioni storiche della homepage
+Stato dichiarato : (senza simbolo)
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/lib/page-content.ts:6 — «testi, immagini, ordine e visibilità delle sezioni»
+                   src/lib/page-content.ts:52 — EDITABLE_PAGES con multiple pagine
+                   La 44-sezioni-storiche.mjs browser test esiste (e2e)
+Nota            : la prova browser e2e/44-sezioni-storiche.ts è nel gruppo core e passa
+
+### Voce 46 — valutare WebCodecs
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : src/features/editor/utils/animation.ts, editor-animation.ts — ma sono per ANIMAZIONE, non WebCodecs
+                   NESSUNO per VideoDecoder/VideoEncoder/VideoFrame
+Cosa manca       : la valutazione stessa — è una ricerca, non un'implementazione
+
+### Voce 42 — sesto split e i ~260 as any
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : Conteggio grep: **225** `as any` in src/ (erano ~260)
+Cosa manca       : 225 da togliere — sono scesi ma restano
+
+### Voce 40 — le lingue che la home promette e l'app non parla
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA per RTL/arabo — src/lib/i18n/index.ts:204 carica dizionari ma non gestisce direzione
+Cosa manca       : il supporto RTL per arabo e la verifica che nessuna superficie resti in inglese per omissione
+
+### Voce 26 — prezzi per mercato
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : .env.example:107,110 — STRIPE_PRICE_ID e STRIPE_PRICE_ID_ULTRA dichiarati
+                   .env.example:120 — STRIPE_PRICE_PRO_MESE_PROMO
+                   Le decisioni sulle cifre (9,99/5,99/11,99) sono registrate nella voce
+Cosa manca       : il pannello Admin per nazione con override, e il difetto del singolo STRIPE_PRICE_ID
