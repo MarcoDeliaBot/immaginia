@@ -82,7 +82,7 @@ export default async function ChangelogPage() {
           <nav className="flex flex-wrap items-center gap-3 text-[15px] font-semibold">
             <Link
               href="/roadmap"
-              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-su-scuro/10"
             >
               Roadmap
             </Link>
@@ -121,7 +121,7 @@ export default async function ChangelogPage() {
             <section
               key={releaseKey(release)}
               data-testid={`release-${releaseKey(release)}`}
-              className="rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-6 sm:p-8"
+              className="rounded-2xl border border-white/10 bg-su-scuro/[0.03] p-6 sm:p-8"
             >
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 {/* ⚠️ Una consegna senza numero si presenta per quello che è

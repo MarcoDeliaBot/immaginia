@@ -72,6 +72,14 @@ const config = {
         // apposta - il colore attorno tinge quello che gli sta dentro.
         palcoscenico: "var(--palcoscenico)",
         "su-palcoscenico": "var(--su-palcoscenico)",
+        // Il ruolo «quello che va SU una superficie scura»: i veli e le
+        // pastiglie chiare sopra i fondi che NON seguono il tema (le pagine
+        // pubbliche `#0f1115`, le carte a gradiente del marchio). Prima lo
+        // prestava `primary-foreground`, che nomina il TESTO sopra il viola.
+        // ⚠️ `hsl(var(...))`, NON `var(...)`: serve la terna, o Tailwind non
+        // emette nessuna classe con l'alfa (`bg-su-scuro/10` sparirebbe in
+        // silenzio, come succede oggi a `bg-palcoscenico/15`).
+        "su-scuro": "hsl(var(--su-scuro))",
         // ── I RUOLI DI /roadmap (voce 132) ──
         // Stesso mestiere degli `adm-` qui sopra, e stesso costo: ZERO per le
         // altre pagine, perche' Tailwind emette una classe solo se la trova

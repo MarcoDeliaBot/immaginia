@@ -579,7 +579,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       {/* ── Il modulo ── */}
       <section
         data-testid="genera-form"
-        className="rounded-2xl border border-white/10 bg-primary-foreground/[0.03] p-6 sm:p-8"
+        className="rounded-2xl border border-white/10 bg-su-scuro/[0.03] p-6 sm:p-8"
       >
         <label className="block">
           <span className="text-[16px] font-semibold text-primary-foreground">
@@ -603,7 +603,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               key={esempio}
               type="button"
               onClick={() => setPrompt(esempio)}
-              className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10"
+              className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-su-scuro/10"
             >
               {esempio.split(",")[0]}
             </button>
@@ -630,7 +630,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             onClick={() => void interpreta()}
             disabled={prompt.trim().length < 2 || interpretando}
             data-testid="genera-interpreta"
-            className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10 disabled:opacity-50"
+            className="rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-su-scuro/10 disabled:opacity-50"
           >
             {interpretando ? "Sto interpretando…" : "Come lo legge l'AI (in inglese)"}
           </button>
@@ -654,7 +654,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     setPrompt(interpretazione.preparato);
                     setInterpretazione(null);
                   }}
-                  className="mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10"
+                  className="mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-su-scuro/10"
                 >
                   Usa questa versione
                 </button>
@@ -662,7 +662,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               <button
                 type="button"
                 onClick={() => setInterpretazione(null)}
-                className="ml-2 mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-primary-foreground/10"
+                className="ml-2 mt-2 rounded-full border border-white/15 px-3 py-1.5 text-[14px] text-su-palcoscenico transition hover:bg-su-scuro/10"
               >
                 Chiudi
               </button>
@@ -690,7 +690,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     "rounded-full border px-4 py-2 text-nota font-medium transition",
                     style === entry.id
                       ? "border-violet-400 bg-violet-600 text-primary-foreground"
-                      : "border-white/15 text-su-palcoscenico hover:bg-primary-foreground/10",
+                      : "border-white/15 text-su-palcoscenico hover:bg-su-scuro/10",
                   )}
                 >
                   {entry.label}
@@ -717,7 +717,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     "rounded-full border px-4 py-2 text-nota font-medium transition",
                     ratio === entry.id
                       ? "border-violet-400 bg-violet-600 text-primary-foreground"
-                      : "border-white/15 text-su-palcoscenico hover:bg-primary-foreground/10",
+                      : "border-white/15 text-su-palcoscenico hover:bg-su-scuro/10",
                   )}
                 >
                   {entry.label}
@@ -811,7 +811,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               <figure
                 key={image.id}
                 data-testid="genera-result-item"
-                className="overflow-hidden rounded-2xl border border-white/10 bg-primary-foreground/[0.03]"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-su-scuro/[0.03]"
               >
                 {/* `unoptimized`: l'immagine è un data URL già pronto, non un
                     file su disco — passarla all'ottimizzatore di Next non
@@ -844,7 +844,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     <a
                       href={image.url}
                       download={`immaginia-${image.ratio}.png`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-su-palcoscenico transition hover:bg-primary-foreground/10"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-su-palcoscenico transition hover:bg-su-scuro/10"
                     >
                       <Download className="size-4" aria-hidden="true" />
                       Scarica
@@ -854,7 +854,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                       disabled={apertura === image.id}
                       data-testid="genera-apri-editor"
                       onClick={() => void apriNellEditor(image)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-primary-foreground/10 px-4 py-2 text-nota font-medium text-primary-foreground transition hover:bg-primary-foreground/20 disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-lg bg-su-scuro/10 px-4 py-2 text-nota font-medium text-primary-foreground transition hover:bg-su-scuro/20 disabled:opacity-50"
                     >
                       {apertura === image.id ? (
                         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -891,7 +891,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               <li
                 key={`${voce.at}-${voce.prompt}`}
                 data-testid="genera-storico-voce"
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-primary-foreground/[0.03] px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-su-scuro/[0.03] px-4 py-3"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] text-su-palcoscenico">
@@ -912,7 +912,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                     setRatio(voce.ratio);
                     if (isLoggedIn) void generate();
                   }}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-su-palcoscenico transition hover:bg-primary-foreground/10"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-nota font-medium text-su-palcoscenico transition hover:bg-su-scuro/10"
                 >
                   <RotateCcw className="size-4" aria-hidden="true" />
                   Rigenera
@@ -945,7 +945,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             {tenute.map((img) => (
               <li
                 key={img.chiave}
-                className="overflow-hidden rounded-xl border border-white/10 bg-primary-foreground/[0.03]"
+                className="overflow-hidden rounded-xl border border-white/10 bg-su-scuro/[0.03]"
               >
                 {/* `ThumbImg` e non un `<img>` qui: sono file nostri serviti
                     da /api/files, di misure arbitrarie, quindi `next/image`
@@ -1000,7 +1000,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           {IMAGE_LIMITS.map((limit) => (
             <li
               key={limit}
-              className="rounded-xl border border-white/10 bg-primary-foreground/[0.03] px-5 py-4 text-base leading-7 text-su-palcoscenico"
+              className="rounded-xl border border-white/10 bg-su-scuro/[0.03] px-5 py-4 text-base leading-7 text-su-palcoscenico"
             >
               {limit}
             </li>

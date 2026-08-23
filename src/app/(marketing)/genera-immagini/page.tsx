@@ -58,13 +58,13 @@ export default async function GeneraImmaginiPage() {
           <nav className="flex flex-wrap items-center gap-3 text-[15px] font-semibold">
             <Link
               href="/rimuovi-sfondo"
-              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-su-scuro/10"
             >
               Rimuovi sfondo
             </Link>
             <Link
               href="/editor"
-              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-primary-foreground/10"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-su-scuro/10"
             >
               Editor
             </Link>

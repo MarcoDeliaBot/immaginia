@@ -78,7 +78,7 @@ export default async function InvitoPage({
             </p>
             <Link
               href="/"
-              className="mt-6 inline-flex rounded-xl border border-white/20 px-5 py-3 text-[15px] font-semibold transition hover:bg-primary-foreground/10"
+              className="mt-6 inline-flex rounded-xl border border-white/20 px-5 py-3 text-[15px] font-semibold transition hover:bg-su-scuro/10"
             >
               Torna alla home
             </Link>

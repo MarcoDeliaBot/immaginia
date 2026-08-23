@@ -174,7 +174,7 @@ export const QuestPanel = () => {
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-primary-foreground/15 text-primary-foreground">
+            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-su-scuro/15 text-primary-foreground">
               <Sparkles className="size-5" />
             </span>
             <p className="text-[17px] font-bold text-primary-foreground">{t("quest.title")}</p>
@@ -235,7 +235,7 @@ export const QuestPanel = () => {
           data-testid="quest-toggle"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="mt-auto h-[38px] self-start rounded-[10px] bg-primary-foreground px-5 text-min font-semibold text-marchio-testo transition hover:bg-primary/10"
+          className="mt-auto h-[38px] self-start rounded-[10px] bg-su-scuro px-5 text-min font-semibold text-marchio-testo transition hover:bg-primary/10"
         >
           {open ? t("quest.compact.close") : t("quest.compact.open")}
         </button>
@@ -247,7 +247,7 @@ export const QuestPanel = () => {
       <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid size-12 place-items-center rounded-2xl bg-primary-foreground/15">
+            <span className="grid size-12 place-items-center rounded-2xl bg-su-scuro/15">
               <Sparkles className="size-6" />
             </span>
             <div>
@@ -273,7 +273,7 @@ export const QuestPanel = () => {
             />
           </div>
           {quest.next && (
-            <div className="mt-5 rounded-2xl border border-white/15 bg-primary-foreground/10 p-4">
+            <div className="mt-5 rounded-2xl border border-white/15 bg-su-scuro/10 p-4">
               <p className="text-[13px] font-semibold uppercase tracking-wide text-violet-200">
                 {t("quest.next")}
               </p>
