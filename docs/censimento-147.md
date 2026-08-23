@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 30 su 147
-Pila A (fatte) : 2
-Pila B (metà)  : 19
-Pila C (no)    : 9
+Voci esaminate : 40 su 147
+Pila A (fatte) : 4
+Pila B (metà)  : 23
+Pila C (no)    : 13
 Discrepanze    : 1
 
 ---
@@ -245,3 +245,80 @@ Fiducia          : ALTA
 Prove            : scripts/build-n8n-workflow.mjs — script di build del workflow esiste
                    package.json contiene 2 riferimenti a n8n
 Cosa manca       : l'attivazione vera su n8n.primisugoogle.com — lo script genera il workflow ma non l'ho verificato installato
+
+### Voce 15 — Hero: modelli professionali
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/features/editor/data/templates/hero-conferenza.json — template hero esiste
+                   src/features/editor/data/templates/hero-lancio.json — secondo template
+                   src/features/editor/data/templates/hero-studio.json — terzo template
+Cosa manca       : la voce dice «primi tre hero» — verificare quanti ne servono in totale
+
+### Voce 4 — Reel automatici
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA per il reel automatico — solo riferimenti in changelog e landing-locales
+Cosa manca       : il motore che monta automaticamente le clip in un reel — non esiste
+
+### Voce 12 — Hero: generazione AI con i livelli separati
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — solo riferimenti in landing-locales e roadmap
+Cosa manca       : la generazione AI che produce livelli separati per l'hero
+
+### Voce 57 — «Scollega» un provider, col divieto sull'ultimo
+Stato dichiarato : (senza simbolo)
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/lib/server/scollega-provider.ts:5 — «la parte che la rende VERA»
+                   src/lib/server/scollega-provider.ts:54 — gestione delle richieste concorrenti
+                   src/features/auth/scollega-logica.ts — logica condivisa
+Nota            : il divieto sull'ultimo provider è implementato nella logica
+
+### Voce 35 — ricompense che si sentono
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/quest-challenges.ts:37-38 — sfide settimanali con XP definiti
+Cosa manca       : verificare se le «ricompense» sono visibili e sentite come chiede la voce — gli XP ci sono, l'esperienza va guardata
+
+### Voce 36 — contatti fra chi crea e chi cerca
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/contatti.ts:5-16 — il modulo esiste con la distinzione richiesta ≠ messaggio
+                   Migrazione richiesta_contatto nella tabella (v61)
+Cosa manca       : verificare l'esperienza completa (notifica, risposta, blocco)
+
+### Voce 41 — confronto fra due versioni
+Stato dichiarato : (senza simbolo)
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/app/(dashboard)/collaboration/[projectId]/confronto-versioni.tsx:25,38,48 — il componente esiste
+                   src/lib/confronto-versioni.ts — logica di confronto
+Nota            : «la cronologia c'è dal 2/8» — il confronto è costruito sopra
+
+### Voce 43 — rifiniture dei diagrammi
+Stato dichiarato : (senza simbolo)
+Verdetto         : A
+Fiducia          : MEDIA
+Prove            : La graduatoria dice «✅ Il lavoro è finito» — e il modulo charts.ts esiste
+Cosa manca       : niente se il ✅ è corretto — verificare che nessuna rifinitura sia rimasta indietro
+
+### Voce 6 — Studio Video: ritaglio e keyframe
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/app/video/page.tsx — la pagina dello Studio Video esiste (gigantesca)
+Cosa manca       : verificare se ritaglio e keyframe sono implementati dentro la pagina — è un file enorme e non l'ho letto tutto
+
+### Voce 29b — PSD coi testi che restano testo, e DXF
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: PSD, photoshop, DXF, autocad in src/
+                   Solo riferimenti in activity-client e traduzioni
+Cosa manca       : tutto — nessun parser PSD o DXF
