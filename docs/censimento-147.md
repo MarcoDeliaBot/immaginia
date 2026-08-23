@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 50 su 147
+Voci esaminate : 60 su 147
 Pila A (fatte) : 5
-Pila B (metà)  : 28
-Pila C (no)    : 17
+Pila B (metà)  : 33
+Pila C (no)    : 22
 Discrepanze    : 1
 
 ---
@@ -399,3 +399,75 @@ Prove            : .env.example:107,110 — STRIPE_PRICE_ID e STRIPE_PRICE_ID_UL
                    .env.example:120 — STRIPE_PRICE_PRO_MESE_PROMO
                    Le decisioni sulle cifre (9,99/5,99/11,99) sono registrate nella voce
 Cosa manca       : il pannello Admin per nazione con override, e il difetto del singolo STRIPE_PRICE_ID
+
+### Voce 22 — anima una foto
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — solo traduzioni (pt, eu) contengono la parola; nessun modulo di animazione foto in src/
+Cosa manca       : tutto — il modello che anima una foto statica non esiste
+
+### Voce 72 — la fustella 3D si progetta e si stampa
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: fustella, 3d dye cut in src/
+Cosa manca       : tutto
+
+### Voce 73 — le pagine modello prendono il prefisso di lingua
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/middleware.ts — gestisce /{locale}/roadmap; LANDING_LOCALES esiste con 74 locale
+Cosa manca       : esteso SOLO alla roadmap, non alle altre pagine modello — il meccanismo c'è per una pagina
+
+### Voce 100 — i prezzi salgono dal secondo anno
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/legal/conferma-testi/it.ts — menzione del rinnovo nei testi legali
+Cosa manca       : verificare se il codice applichi davvero l'aumento al rinnovo — i testi ci sono, la logica va letta
+
+### Voce 101 — i primi 500 valgono anche in annuale
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : src/lib/changelog.ts — menzione storica; src/lib/ambiente.ts — variabile d'ambiente
+Cosa manca       : verificare se il piano «primi 500» è cablato nel codice o solo dichiarato
+
+### Voce 102 — avviso 30 giorni prima di ogni aumento
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/subscriptions/components/late-payment-banner.tsx — banner di pagamento esiste
+Cosa manca       : verificare se esiste l'avviso PROATTIVO 30 giorni prima dell'aumento, non solo il banner di ritardo
+
+### Voce 89 — misurare la pubblicità prima di pagarla
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — solo riferimenti in admin-migrations (altro contesto) e traduzioni
+Cosa manca       : tutto — nessun sistema di misurazione pubblicitaria
+
+### Voce 90 — l'editor delle pagine funziona solo per la home
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/page-content.ts:52 — EDITABLE_PAGES dichiara più pagine
+                   src/lib/server/contenuto-pagina.ts — rotta server esiste
+Cosa manca       : la voce dice che per un terzo delle pagine dichiarate l'editor non funziona davvero — verificare quali
+
+### Voce 91 — la timeline video a più tracce
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: timeline tracce, multi track in src/
+Cosa manca       : tutto — lo Studio Video non ha timeline a più tracce
+
+### Voce 92 — chi c'è in beta resta gratis
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/ambiente.ts — BETA_OPEN_ACCESS
+                   Piano beta storico consegnato il 16/8 (marcatore per-utente, migrazione coorte)
+Cosa manca       : la prova a fuoco alla chiusura vera della beta
