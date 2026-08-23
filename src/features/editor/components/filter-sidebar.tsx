@@ -5,6 +5,7 @@ import {
   Editor,
 } from "@/features/editor/types";
 import { filters } from "@/features/editor/catalogs/filters";
+import { CSS_EFFETTI } from "@/features/editor/catalogs/anteprime-filtri";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -19,36 +20,6 @@ interface FilterSidebarProps {
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
-};
-
-// Ogni effetto, tradotto nel filtro corrispondente del browser. Non e' la
-// stessa matematica di Fabric — «brownie» e «technicolor» sono matrici di
-// colore che il CSS non ha — ma per capire DOVE va a parare un effetto basta e
-// avanza: caldo, freddo, spento, contrastato.
-const CSS_EFFETTI: Record<string, string> = {
-  none: "none",
-  polaroid: "contrast(1.1) saturate(1.3) sepia(0.2)",
-  sepia: "sepia(1)",
-  kodachrome: "saturate(1.6) contrast(1.15) hue-rotate(-8deg)",
-  contrast: "contrast(1.45)",
-  brightness: "brightness(1.3)",
-  greyscale: "grayscale(1)",
-  brownie: "sepia(0.6) saturate(1.3) hue-rotate(-15deg)",
-  vintage: "sepia(0.45) contrast(0.9) brightness(1.05)",
-  technicolor: "saturate(2.2) contrast(1.2)",
-  pixelate: "blur(1.5px) contrast(1.1)",
-  invert: "invert(1)",
-  blur: "blur(3px)",
-  sharpen: "contrast(1.35) saturate(1.1)",
-  emboss: "grayscale(1) contrast(2.2) brightness(1.2)",
-  removecolor: "saturate(0.2)",
-  blacknwhite: "grayscale(1) contrast(1.6)",
-  vibrance: "saturate(1.6)",
-  blendcolor: "hue-rotate(30deg) saturate(1.2)",
-  huerotate: "hue-rotate(90deg)",
-  resize: "none",
-  saturation: "saturate(1.8)",
-  gamma: "brightness(1.15) contrast(1.1)",
 };
 
 export const FilterSidebar = ({
