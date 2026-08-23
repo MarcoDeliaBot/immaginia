@@ -2654,4 +2654,10 @@ export const eu: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} erabiltzaileak zure kontaktu-eskaera onartu du",
   "nav.contatti": "Kontaktu-eskaerak",
   "account.contatti.errore": "Ez du funtzionatu. Saiatu berriro.",
+  "props.group.look": "Itxura",
+  "props.group.arrange": "Kokapena",
+  "props.group.behavior": "Portaera",
+  "props.group.aiHelp": "AAren laguntza",
+  "props.spaceEvenly": "Banatu uniformeki",
+  "props.spaceEvenly.already": "Jada tarte berdinetan zeuden",
 };

@@ -2,6 +2,7 @@ import { fabric } from "fabric";
 import type { EsitoFiltro } from "@/features/editor/utils/filtri-fuori-thread";
 import { ITextboxOptions } from "fabric/fabric-impl";
 
+import type { EsitoSpaziatura } from "@/features/editor/utils/align-distribute";
 import type { GridState } from "@/features/editor/utils/grid-guides";
 import type { EsitoCollage } from "@/features/editor/utils/frame-fill-run";
 import type { EditorPluginId } from "@/features/editor/plugins/editor-plugin-manifest";
@@ -296,6 +297,9 @@ export interface Editor {
   // Allinea & distribuisci (#56)
   alignObjects: (dir: AlignDirection) => void;
   distributeObjects: (axis: "h" | "v") => void;
+  // Un pulsante solo, asse dedotto dalla forma della selezione (23/8). Torna
+  // l'asse usato, cosi' chi lo preme puo' sapere che cosa e' successo.
+  spaziaUniformemente: () => EsitoSpaziatura | null;
   // Raggruppa / separa + Blocca (#60)
   groupSelection: () => void;
   ungroupSelection: () => void;

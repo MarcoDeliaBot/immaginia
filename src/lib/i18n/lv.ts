@@ -2654,4 +2654,10 @@ export const lv: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} pieņēma tavu saziņas pieprasījumu",
   "nav.contatti": "Saziņas pieprasījumi",
   "account.contatti.errore": "Neizdevās. Mēģini vēlreiz.",
+  "props.group.look": "Izskats",
+  "props.group.arrange": "Izvietojums",
+  "props.group.behavior": "Uzvedība",
+  "props.group.aiHelp": "MI palīdzība",
+  "props.spaceEvenly": "Izvietot vienmērīgi",
+  "props.spaceEvenly.already": "Tie jau bija vienmērīgi izvietoti",
 };

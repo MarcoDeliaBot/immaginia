@@ -2654,4 +2654,10 @@ export const lt: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} priėmė tavo kontakto prašymą",
   "nav.contatti": "Kontakto prašymai",
   "account.contatti.errore": "Nepavyko. Bandyk dar kartą.",
+  "props.group.look": "Išvaizda",
+  "props.group.arrange": "Išdėstymas",
+  "props.group.behavior": "Elgsena",
+  "props.group.aiHelp": "DI pagalba",
+  "props.spaceEvenly": "Paskirstyti tolygiai",
+  "props.spaceEvenly.already": "Jie jau buvo vienodais tarpais",
 };

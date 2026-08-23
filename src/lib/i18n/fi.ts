@@ -2654,4 +2654,10 @@ export const fi: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} hyväksyi yhteydenottopyyntösi",
   "nav.contatti": "Yhteydenottopyynnöt",
   "account.contatti.errore": "Ei onnistunut. Yritä uudelleen.",
+  "props.group.look": "Ulkoasu",
+  "props.group.arrange": "Sijoittelu",
+  "props.group.behavior": "Toiminta",
+  "props.group.aiHelp": "Tekoälyn apu",
+  "props.spaceEvenly": "Jaa tasaisesti",
+  "props.spaceEvenly.already": "Ne olivat jo tasaisin välein",
 };

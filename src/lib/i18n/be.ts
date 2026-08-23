@@ -2654,4 +2654,10 @@ export const be: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} прыняў твой запыт на кантакт",
   "nav.contatti": "Запыты на кантакт",
   "account.contatti.errore": "Не атрымалася. Паспрабуй яшчэ раз.",
+  "props.group.look": "Выгляд",
+  "props.group.arrange": "Размяшчэнне",
+  "props.group.behavior": "Паводзіны",
+  "props.group.aiHelp": "Дапамога ШІ",
+  "props.spaceEvenly": "Размеркаваць раўнамерна",
+  "props.spaceEvenly.already": "Яны ўжо былі на роўнай адлегласці",
 };

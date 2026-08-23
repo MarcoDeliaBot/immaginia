@@ -2654,4 +2654,10 @@ export const bg: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} прие твоята заявка за контакт",
   "nav.contatti": "Заявки за контакт",
   "account.contatti.errore": "Не се получи. Опитай пак.",
+  "props.group.look": "Вид",
+  "props.group.arrange": "Разположение",
+  "props.group.behavior": "Поведение",
+  "props.group.aiHelp": "Помощ от ИИ",
+  "props.spaceEvenly": "Разпредели равномерно",
+  "props.spaceEvenly.already": "Вече бяха на равни разстояния",
 };

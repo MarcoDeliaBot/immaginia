@@ -2654,4 +2654,10 @@ export const is: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} samþykkti tengslabeiðnina þína",
   "nav.contatti": "Tengslabeiðnir",
   "account.contatti.errore": "Það tókst ekki. Reyndu aftur.",
+  "props.group.look": "Útlit",
+  "props.group.arrange": "Staðsetning",
+  "props.group.behavior": "Hegðun",
+  "props.group.aiHelp": "Aðstoð gervigreindar",
+  "props.spaceEvenly": "Dreifa jafnt",
+  "props.spaceEvenly.already": "Þau voru þegar jafndreifð",
 };

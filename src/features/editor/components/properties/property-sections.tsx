@@ -504,6 +504,19 @@ const ALIGN_ACTIONS: {
   { dir: "bottom", labelKey: "props.alignBottom", icon: AlignEndHorizontal },
 ];
 
+// ⚠️ Le chiavi sono quelle LUNGHE, non le `.short`: vedi la nota dentro
+// `AlignSection`. Stanno in una tabella accanto ad `ALIGN_ACTIONS` perche' i
+// due pulsanti erano copiati e incollati riga per riga, e una copia si
+// aggiorna sempre a meta'.
+const DISTRIBUTE_ACTIONS: {
+  axis: "h" | "v";
+  labelKey: TranslationKey;
+  icon: React.ElementType;
+}[] = [
+  { axis: "h", labelKey: "props.distributeH", icon: AlignHorizontalDistributeCenter },
+  { axis: "v", labelKey: "props.distributeV", icon: AlignVerticalDistributeCenter },
+];
+
 // ─────────────────────────────────────────────────────────────────────────────
 // LE FORME DEL TESTO (voce 62, 8/8) — arco, onda, bandiera, cerchio.
 //
@@ -657,45 +670,46 @@ export const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
           </Hint>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-1.5">
-        <Hint
-          label={
-            canDistribute
-              ? t("props.distributeH")
-              : t("props.distribute.needThree")
-          }
-          side="top"
-          sideOffset={6}
-        >
-          <button
-            type="button"
-            disabled={!canDistribute}
-            onClick={() => editor?.distributeObjects("h")}
-            className="flex h-8 items-center justify-center gap-1.5 rounded-md border text-[13px] text-[#453F5C] transition hover:border-primary/60 hover:bg-primary/5 disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
+      {/* ── I PULSANTI DICONO QUELLO CHE FANNO (23/8) ────────────────────────
+          Marco ha aperto l'editor con sei rettangoli a distanze diverse ed e'
+          andato a cercare il «distribuisci in modo uniforme» di Canva. Non
+          l'ha trovato — e c'era, proprio qui. Si chiamava «Orizz.» e «Vert.».
+
+          Le chiavi `.short` esistevano solo per far stare due pulsanti su una
+          riga sola: un vincolo di IMPAGINAZIONE che si era mangiato le PAROLE.
+          E «Orizz.» non e' la stessa cosa detta piu' corta, e' un'altra cosa:
+          dice l'asse e tace il verbo, cioe' tace esattamente cio' che uno sta
+          cercando. La frase intera — «Spazia uniformemente in orizzontale» —
+          era gia' tradotta in tutte e trentasei le lingue: non e' costata una
+          parola nuova, e' costata solo lo spazio per dirla.
+
+          Quindi si paga in ALTEZZA, non in lettere: una riga per pulsante,
+          testo a sinistra accanto all'icona, e `leading-tight` perche' nelle
+          lingue lunghe (il tedesco, il finlandese) la frase va a capo invece
+          di venire tagliata. `min-h-8` e non `h-8`: il riquadro cresce col
+          testo. Le chiavi `.short` restano nei dizionari — non le cancello di
+          slancio in trentasei file — ma qui non le usa piu' nessuno. */}
+      <div className="grid gap-1.5">
+        {DISTRIBUTE_ACTIONS.map(({ axis, labelKey, icon: Icon }) => (
+          <Hint
+            key={axis}
+            label={
+              canDistribute ? t(labelKey) : t("props.distribute.needThree")
+            }
+            side="top"
+            sideOffset={6}
           >
-            <AlignHorizontalDistributeCenter className="size-4" />
-            {t("props.distributeH.short")}
-          </button>
-        </Hint>
-        <Hint
-          label={
-            canDistribute
-              ? t("props.distributeV")
-              : t("props.distribute.needThree")
-          }
-          side="top"
-          sideOffset={6}
-        >
-          <button
-            type="button"
-            disabled={!canDistribute}
-            onClick={() => editor?.distributeObjects("v")}
-            className="flex h-8 items-center justify-center gap-1.5 rounded-md border text-[13px] text-[#453F5C] transition hover:border-primary/60 hover:bg-primary/5 disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
-          >
-            <AlignVerticalDistributeCenter className="size-4" />
-            {t("props.distributeV.short")}
-          </button>
-        </Hint>
+            <button
+              type="button"
+              disabled={!canDistribute}
+              onClick={() => editor?.distributeObjects(axis)}
+              className="flex min-h-8 w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left text-[13px] leading-tight text-[#453F5C] transition hover:border-primary/60 hover:bg-primary/5 disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
+            >
+              <Icon className="size-4 shrink-0" />
+              {t(labelKey)}
+            </button>
+          </Hint>
+        ))}
       </div>
       <p className="text-min text-muted-foreground">
         {count <= 1

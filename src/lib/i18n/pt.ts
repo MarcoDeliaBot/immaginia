@@ -2654,4 +2654,10 @@ export const pt: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} aceitou o teu pedido de contacto",
   "nav.contatti": "Pedidos de contacto",
   "account.contatti.errore": "Não resultou. Tenta outra vez.",
+  "props.group.look": "Aparência",
+  "props.group.arrange": "Posicionamento",
+  "props.group.behavior": "Comportamento",
+  "props.group.aiHelp": "Ajuda da IA",
+  "props.spaceEvenly": "Espaçar uniformemente",
+  "props.spaceEvenly.already": "Já estavam à mesma distância",
 };

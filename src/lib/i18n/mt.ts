@@ -2654,4 +2654,10 @@ export const mt: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} aċċetta t-talba ta' kuntatt tiegħek",
   "nav.contatti": "Talbiet ta' kuntatt",
   "account.contatti.errore": "Ma rnexxiex. Erġa' pprova.",
+  "props.group.look": "Dehra",
+  "props.group.arrange": "Tqegħid",
+  "props.group.behavior": "Imġiba",
+  "props.group.aiHelp": "Għajnuna mill-IA",
+  "props.spaceEvenly": "Qassam indaqs",
+  "props.spaceEvenly.already": "Kienu diġà mqassmin indaqs",
 };

@@ -102,6 +102,7 @@ import type { EsitoFiltro } from "@/features/editor/utils/filtri-fuori-thread";
 import {
   alignObjects as alignObjectsUtil,
   distributeObjects as distributeObjectsUtil,
+  spaziaUniformemente as spaziaUniformementeUtil,
   type AlignDir,
 } from "@/features/editor/utils/align-distribute";
 import { createExportBridge } from "@/features/editor/utils/editor-export-bridge";
@@ -609,6 +610,10 @@ const buildEditor = ({
   const distributeObjects = (axis: "h" | "v") =>
     distributeObjectsUtil(canvas, save, axis);
 
+  // La via veloce della barra sopra la selezione (23/8): un comando solo, che
+  // sceglie l'asse dalla forma di cio' che e' selezionato.
+  const spaziaUniformemente = () => spaziaUniformementeUtil(canvas, save);
+
   const executeCommands = (batch: EditorCommandBatch) =>
     executeEditorCommands(
       { canvas, save, autoZoom, skipSave, journal: commandJournalRef },
@@ -716,6 +721,7 @@ const buildEditor = ({
     ...gridGuides,
     alignObjects,
     distributeObjects,
+    spaziaUniformemente,
     groupSelection,
     ungroupSelection,
     toggleLock,

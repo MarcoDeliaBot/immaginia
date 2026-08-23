@@ -2566,4 +2566,10 @@ export const ja: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} があなたの連絡リクエストを承諾しました",
   "nav.contatti": "連絡のリクエスト",
   "account.contatti.errore": "うまくいきませんでした。もう一度お試しください。",
+  "props.group.look": "見た目",
+  "props.group.arrange": "配置",
+  "props.group.behavior": "動き",
+  "props.group.aiHelp": "AIのサポート",
+  "props.spaceEvenly": "均等に配置",
+  "props.spaceEvenly.already": "すでに等間隔でした",
 };

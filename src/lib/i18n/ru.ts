@@ -2651,4 +2651,10 @@ export const ru: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} принял твой запрос на контакт",
   "nav.contatti": "Запросы на контакт",
   "account.contatti.errore": "Не получилось. Попробуй ещё раз.",
+  "props.group.look": "Вид",
+  "props.group.arrange": "Расположение",
+  "props.group.behavior": "Поведение",
+  "props.group.aiHelp": "Помощь ИИ",
+  "props.spaceEvenly": "Распределить равномерно",
+  "props.spaceEvenly.already": "Они уже были на равном расстоянии",
 };

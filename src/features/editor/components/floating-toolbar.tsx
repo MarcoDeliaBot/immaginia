@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   Shrink,
+  AlignHorizontalDistributeCenter,
   ArrowDown,
   ArrowUp,
   Check,
@@ -25,6 +26,7 @@ import { RxTransparencyGrid } from "react-icons/rx";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { isTextType } from "@/features/editor/utils";
+import { isGuide } from "@/features/editor/utils/grid-guides";
 import { removeBackground } from "@/lib/remove-bg";
 import { eSfondoPagina } from "@/features/editor/utils/page-background";
 import { corsaConConfronto } from "@/features/editor/utils/editor-confronto";
@@ -252,6 +254,15 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   // regola già applicata in properties-panel.tsx.
   const isText = isTextType(selectedType);
 
+  // ── QUANTI ELEMENTI CI SONO DAVVERO IN MANO (23/8) ──
+  // Le guide non sono roba di chi disegna: sono righelli. Contarle farebbe
+  // comparire «Spazia uniformemente» con due rettangoli e una guida, e il
+  // comando poi non farebbe niente — un pulsante che mente sul proprio
+  // presupposto e' peggio di un pulsante assente.
+  const quantiSelezionati = (editor?.selectedObjects ?? []).filter(
+    (o) => !isGuide(o),
+  ).length;
+
   // I popover (Specchia/Opacità/Posizione) si aprono sempre VERSO l'oggetto,
   // mai verso il bordo del canvas: se la barra sta sopra l'oggetto il
   // popover scende, se sta sotto risale. Altrimenti quando la barra finisce
@@ -359,6 +370,33 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
         void onFitBox();
       });
     }
+  };
+
+  // ── SPAZIA UNIFORMEMENTE: OGNI ESITO DICE QUALE ASSE (23/8) ──
+  // Il comando sceglie l'asse da solo (la regola sta in `asse-spaziatura.ts`),
+  // e un comando che decide al posto tuo deve raccontarti che cosa ha deciso —
+  // altrimenti la volta dopo non sai prevederlo e smetti di usarlo. Le tre
+  // frasi esistono gia' in tutte e trentasei le lingue: due dicono l'asse, la
+  // terza — quella generale — copre la griglia, dove gli assi sono entrambi.
+  const onSpazia = () => {
+    const asse = editor?.spaziaUniformemente();
+    if (!asse) return;
+    // «nulla» capita davvero: una griglia 2×2 ha un solo spazio per verso, e un
+    // solo spazio e' gia' uniforme. Non e' un guasto, quindi resta un avviso
+    // neutro e non un errore — ma va detto, o chi preme non distingue «non
+    // serviva» da «non funziona». E' la regola del 29/7, ogni esito dice
+    // qualcosa.
+    if (asse === "nulla") {
+      toast.message(t("props.spaceEvenly.already"));
+      return;
+    }
+    toast.success(
+      asse === "h"
+        ? t("props.distributeH")
+        : asse === "v"
+          ? t("props.distributeV")
+          : t("props.spaceEvenly"),
+    );
   };
 
   return (
@@ -518,6 +556,32 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
           {isImage && (
             <Btn label={t("toolbar.crop")} onClick={() => editor?.startCrop()}>
               <Crop className="size-3.5" />
+            </Btn>
+          )}
+
+          {/* ── SPAZIA UNIFORMEMENTE (23/8) ─────────────────────────────────
+              Marco ha messo sei rettangoli a distanze diverse ed e' andato a
+              cercare il comando di Canva. C'era gia', in tre posti su quattro
+              del percorso: il calcolo, il cablaggio, i due pulsanti nel
+              pannello. Mancava il quarto — che si vedesse.
+
+              ⚠️ COMPARE SOLO DA TRE ELEMENTI IN SU, e non sta qui spento
+              quando sono meno. Un pulsante quasi sempre morto insegna a non
+              guardare in quella zona della barra, ed e' esattamente il motivo
+              per cui quelli del pannello — che sono grigi il 99% del tempo —
+              non li ha mai notati nessuno.
+
+              ⚠️ ED E' UNO SOLO, non due. Nel pannello a destra restano i due
+              precisi, orizzontale e verticale, perche' li' si lavora di
+              fino. Qui e' la via veloce: l'asse lo deduce dalla forma della
+              selezione. Il veloce e l'esatto, non tre copie della stessa cosa. */}
+          {quantiSelezionati >= 3 && (
+            <Btn
+              testid="ft-spazia"
+              label={t("props.spaceEvenly")}
+              onClick={onSpazia}
+            >
+              <AlignHorizontalDistributeCenter className="size-3.5" />
             </Btn>
           )}
 

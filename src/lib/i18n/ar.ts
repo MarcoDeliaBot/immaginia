@@ -2566,4 +2566,10 @@ export const ar: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "قبل {name} طلب التواصل الخاص بك",
   "nav.contatti": "طلبات التواصل",
   "account.contatti.errore": "لم ينجح. حاول مرة أخرى.",
+  "props.group.look": "المظهر",
+  "props.group.arrange": "الترتيب",
+  "props.group.behavior": "السلوك",
+  "props.group.aiHelp": "مساعدة الذكاء الاصطناعي",
+  "props.spaceEvenly": "توزيع متساوٍ",
+  "props.spaceEvenly.already": "كانت متباعدة بالتساوي بالفعل",
 };

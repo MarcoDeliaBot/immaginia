@@ -2654,4 +2654,10 @@ export const hr: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} je prihvatio tvoj zahtjev za kontakt",
   "nav.contatti": "Zahtjevi za kontakt",
   "account.contatti.errore": "Nije uspjelo. Pokušaj ponovno.",
+  "props.group.look": "Izgled",
+  "props.group.arrange": "Raspored",
+  "props.group.behavior": "Ponašanje",
+  "props.group.aiHelp": "Pomoć AI-ja",
+  "props.spaceEvenly": "Rasporedi ravnomjerno",
+  "props.spaceEvenly.already": "Već su bili jednako razmaknuti",
 };

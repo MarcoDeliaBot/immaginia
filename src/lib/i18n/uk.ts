@@ -2654,4 +2654,10 @@ export const uk: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} прийняв твій запит на контакт",
   "nav.contatti": "Запити на контакт",
   "account.contatti.errore": "Не вийшло. Спробуй ще раз.",
+  "props.group.look": "Вигляд",
+  "props.group.arrange": "Розташування",
+  "props.group.behavior": "Поведінка",
+  "props.group.aiHelp": "Допомога ШІ",
+  "props.spaceEvenly": "Розподілити рівномірно",
+  "props.spaceEvenly.already": "Вони вже були на однаковій відстані",
 };

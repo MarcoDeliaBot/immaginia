@@ -2654,4 +2654,10 @@ export const nl: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} heeft je contactverzoek geaccepteerd",
   "nav.contatti": "Contactverzoeken",
   "account.contatti.errore": "Het is niet gelukt. Probeer opnieuw.",
+  "props.group.look": "Uiterlijk",
+  "props.group.arrange": "Plaatsing",
+  "props.group.behavior": "Gedrag",
+  "props.group.aiHelp": "AI-hulp",
+  "props.spaceEvenly": "Gelijkmatig verdelen",
+  "props.spaceEvenly.already": "Ze stonden al gelijkmatig verdeeld",
 };

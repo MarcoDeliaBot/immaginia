@@ -155,7 +155,7 @@ export const GruppoAspetto = ({
     : "";
 
   return (
-    <Gruppo id="aspetto" titolo="Aspetto">
+    <Gruppo id="aspetto" titolo={t("props.group.look")}>
       {/* ── Colore riempimento: rispecchia lo stato REALE (tinta unita,
           GRADIENTE o immagine) + color picker per qualsiasi tinta —
           Marco 19/7 ── */}

@@ -2654,4 +2654,10 @@ export const hu: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} elfogadta a kapcsolatfelvételi kérésedet",
   "nav.contatti": "Kapcsolatfelvételi kérések",
   "account.contatti.errore": "Nem sikerült. Próbáld újra.",
+  "props.group.look": "Megjelenés",
+  "props.group.arrange": "Elhelyezés",
+  "props.group.behavior": "Viselkedés",
+  "props.group.aiHelp": "MI-segítség",
+  "props.spaceEvenly": "Egyenletes elosztás",
+  "props.spaceEvenly.already": "Már egyenletesen voltak elosztva",
 };

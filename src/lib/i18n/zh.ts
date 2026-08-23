@@ -2566,4 +2566,10 @@ export const zh: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} 接受了你的联系请求",
   "nav.contatti": "联系请求",
   "account.contatti.errore": "没有成功。再试一次。",
+  "props.group.look": "外观",
+  "props.group.arrange": "排布",
+  "props.group.behavior": "行为",
+  "props.group.aiHelp": "AI 帮助",
+  "props.spaceEvenly": "均匀分布",
+  "props.spaceEvenly.already": "它们本来就是均匀分布的",
 };

@@ -2654,4 +2654,10 @@ export const ga: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "Ghlac {name} le d'iarratas teagmhála",
   "nav.contatti": "Iarratais teagmhála",
   "account.contatti.errore": "Níor oibrigh sé. Bain triail eile as.",
+  "props.group.look": "Cuma",
+  "props.group.arrange": "Suíomh",
+  "props.group.behavior": "Iompar",
+  "props.group.aiHelp": "Cabhair IS",
+  "props.spaceEvenly": "Spásáil go cothrom",
+  "props.spaceEvenly.already": "Bhí siad spásáilte go cothrom cheana féin",
 };

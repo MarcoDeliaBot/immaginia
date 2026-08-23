@@ -2654,4 +2654,10 @@ export const no: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} har tatt imot kontaktforespørselen din",
   "nav.contatti": "Kontaktforespørsler",
   "account.contatti.errore": "Det gikk ikke. Prøv igjen.",
+  "props.group.look": "Utseende",
+  "props.group.arrange": "Plassering",
+  "props.group.behavior": "Oppførsel",
+  "props.group.aiHelp": "AI-hjelp",
+  "props.spaceEvenly": "Fordel jevnt",
+  "props.spaceEvenly.already": "De var allerede jevnt fordelt",
 };

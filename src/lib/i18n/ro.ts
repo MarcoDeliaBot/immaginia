@@ -2654,4 +2654,10 @@ export const ro: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} ți-a acceptat cererea de contact",
   "nav.contatti": "Cereri de contact",
   "account.contatti.errore": "Nu a mers. Încearcă din nou.",
+  "props.group.look": "Aspect",
+  "props.group.arrange": "Așezare",
+  "props.group.behavior": "Comportament",
+  "props.group.aiHelp": "Ajutor de la IA",
+  "props.spaceEvenly": "Distanțare uniformă",
+  "props.spaceEvenly.already": "Erau deja la distanțe egale",
 };

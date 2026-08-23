@@ -2651,4 +2651,10 @@ export const sq: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} pranoi kërkesën tënde të kontaktit",
   "nav.contatti": "Kërkesa kontakti",
   "account.contatti.errore": "Nuk funksionoi. Provo përsëri.",
+  "props.group.look": "Pamja",
+  "props.group.arrange": "Vendosja",
+  "props.group.behavior": "Sjellja",
+  "props.group.aiHelp": "Ndihmë nga IA",
+  "props.spaceEvenly": "Ndaj njësoj",
+  "props.spaceEvenly.already": "Ishin tashmë në distanca të barabarta",
 };

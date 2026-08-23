@@ -2654,4 +2654,10 @@ export const el: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "Ο/Η {name} δέχτηκε το αίτημα επικοινωνίας σου",
   "nav.contatti": "Αιτήματα επικοινωνίας",
   "account.contatti.errore": "Δεν δούλεψε. Δοκίμασε ξανά.",
+  "props.group.look": "Εμφάνιση",
+  "props.group.arrange": "Τοποθέτηση",
+  "props.group.behavior": "Συμπεριφορά",
+  "props.group.aiHelp": "Βοήθεια AI",
+  "props.spaceEvenly": "Ισοκατανομή",
+  "props.spaceEvenly.already": "Ήταν ήδη σε ίσες αποστάσεις",
 };

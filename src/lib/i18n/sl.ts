@@ -2654,4 +2654,10 @@ export const sl: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} je sprejel tvojo prošnjo za stik",
   "nav.contatti": "Prošnje za stik",
   "account.contatti.errore": "Ni uspelo. Poskusi znova.",
+  "props.group.look": "Videz",
+  "props.group.arrange": "Postavitev",
+  "props.group.behavior": "Vedenje",
+  "props.group.aiHelp": "Pomoč UI",
+  "props.spaceEvenly": "Porazdeli enakomerno",
+  "props.spaceEvenly.already": "Že so bili enakomerno razmaknjeni",
 };

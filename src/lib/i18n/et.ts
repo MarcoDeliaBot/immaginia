@@ -2654,4 +2654,10 @@ export const et: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} võttis sinu kontaktitaotluse vastu",
   "nav.contatti": "Kontaktitaotlused",
   "account.contatti.errore": "Ei õnnestunud. Proovi uuesti.",
+  "props.group.look": "Välimus",
+  "props.group.arrange": "Paigutus",
+  "props.group.behavior": "Käitumine",
+  "props.group.aiHelp": "Tehisintellekti abi",
+  "props.spaceEvenly": "Jaota ühtlaselt",
+  "props.spaceEvenly.already": "Need olid juba ühtlaste vahedega",
 };

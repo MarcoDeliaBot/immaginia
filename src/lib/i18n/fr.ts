@@ -2651,4 +2651,10 @@ export const fr: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} a accepté ta demande de contact",
   "nav.contatti": "Demandes de contact",
   "account.contatti.errore": "Ça n'a pas marché. Réessaie.",
+  "props.group.look": "Apparence",
+  "props.group.arrange": "Disposition",
+  "props.group.behavior": "Comportement",
+  "props.group.aiHelp": "Aide de l'IA",
+  "props.spaceEvenly": "Espacer uniformément",
+  "props.spaceEvenly.already": "Ils étaient déjà régulièrement espacés",
 };

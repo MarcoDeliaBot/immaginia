@@ -2566,4 +2566,10 @@ export const ko: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} 님이 네 연락 요청을 수락했어",
   "nav.contatti": "연락 요청",
   "account.contatti.errore": "실패했어. 다시 시도해 봐.",
+  "props.group.look": "모양",
+  "props.group.arrange": "배치",
+  "props.group.behavior": "동작",
+  "props.group.aiHelp": "AI 도움",
+  "props.spaceEvenly": "균등하게 배치",
+  "props.spaceEvenly.already": "이미 균등하게 배치되어 있었습니다",
 };
