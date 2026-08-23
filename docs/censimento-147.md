@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 20 su 147
+Voci esaminate : 30 su 147
 Pila A (fatte) : 2
-Pila B (metà)  : 13
-Pila C (no)    : 5
+Pila B (metà)  : 19
+Pila C (no)    : 9
 Discrepanze    : 1
 
 ---
@@ -171,3 +171,77 @@ Prove            : src/lib/cestino.ts — regola pura, 9 unitarie
                    src/lib/cestino-pota.ts — cancellazione vera (rotta POST, pulsante admin)
                    Cron notturno in vercel.json → /api/cron/cestino
 Cosa manca       : la prova a fuoco su dati veri — serve il bucket R2 isolato; nessun progetto può scadere prima del 6/10/2026 per costruzione
+
+### Voce 39 — upscale V2 (Real-ESRGAN)
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/upscale.ts — modulo upscale esiste
+                   src/lib/transformers-runtime.ts — runtime per il modello
+Cosa manca       : non ho verificato se il modello Real-ESRGAN è caricato e funzionante in produzione
+
+### Voce 67 — dieci schermate autenticate da telefono
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/app/dev/dashboard-vera/[schermata]/page.tsx — la pagina dinamica esiste
+Cosa manca       : solo una schermata (home) è montata col contenuto vero — le altre no
+
+### Voce 68 — il gemello si verifica senza aprire il browser
+Stato dichiarato : 🟡 parziale
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: bypass secret, VERCEL_AUTOMATION in src/
+Cosa manca       : il bypass per far passare le prove automatiche attraverso la protezione del sito di prova
+
+### Voce 64 — l'OCR riconosce anche il font originale
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/ocr-engine.ts — motore OCR esiste
+Cosa manca       : il riconoscimento del FONT (non solo del testo) — non l'ho verificato nel codice
+
+### Voce 69 — il bilancio previsionale copre i primi dodici mesi
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: docs/BILANCIO*.md
+Cosa manca       : il documento del bilancio
+
+### Voce 71 — il video si pubblica direttamente sulle reti
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : src/lib/social-formats.ts:72-75 — formati social (tiktok, youtube) esistono per l'EXPORT
+Cosa manca       : la PUBBLICAZIONE automatica sulle reti — i formati ci sono, l'upload no
+
+### Voce 56 — carta e griglie stampabili
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — cercato: dlToPdfOps, graphpaper, incompetech, carta+stamp in src/lib/
+                   Solo riferimenti in admin-migrations.ts (altro contesto) e it.ts (traduzione)
+Cosa manca       : i 77 generatori di carte/griglie — il rapporto diceva che la funzione gemella dlToPdfOps esisteva ma non l'ho trovata in src/lib/
+
+### Voce 60 — vettoriale AI, e da immagine a vettoriale
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: vector AI, svg generate, image to vector in src/
+Cosa manca       : tutto — nessuna generazione vettoriale AI
+
+### Voce 61 — un ingresso solo per l'AI, dentro l'editor
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/features/editor/components/ai-sidebar.tsx:62 — Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch"
+                   L'hub AI con tutte le funzioni esiste come pannello unico
+Cosa manca       : verificare se è «un ingresso solo» nel senso che Marco intendeva — l'hub c'è, la domanda è se è completo
+
+### Voce 9 — SDK plugin e workflow n8n
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : scripts/build-n8n-workflow.mjs — script di build del workflow esiste
+                   package.json contiene 2 riferimenti a n8n
+Cosa manca       : l'attivazione vera su n8n.primisugoogle.com — lo script genera il workflow ma non l'ho verificato installato
