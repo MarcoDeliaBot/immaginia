@@ -117,6 +117,16 @@ export const GRUPPI_SUITE = {
     // ⚠️ Se un giorno `editor` diventasse il gruppo piu' lento, il posto
     // giusto e' quello che pareggia i tempi, non questo commento.
     "test:e2e:contrasto-interno",
+
+    // E la terza della famiglia (23/8): la stessa lente sul FILE che l'utente
+    // scarica davvero — esporta per davvero nei sette formati, riapre i file e
+    // conta i pixel. Sta qui per la stessa parentela delle due sopra: pixel
+    // veri in un browser, nessun server e nessuna porta. E' la piu' lenta
+    // delle tre perche' scarica ventitre' file e ricarica la pagina ogni otto
+    // (Chromium non ne concede di piu' a una pagina sola): durata misurata su
+    // questa macchina **nove secondi**, quindi non sposta il gruppo piu'
+    // lento, che e' quello che decide il tempo di tutti i controlli.
+    "test:e2e:file-esportato",
   ],
 
   // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
