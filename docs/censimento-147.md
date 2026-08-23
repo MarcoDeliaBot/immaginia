@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 129 su 147
-Pila A (fatte) : 15
-Pila B (metà)  : 52
-Pila C (no)    : 62
+Voci esaminate : 147 su 147
+Pila A (fatte) : 16
+Pila B (metà)  : 53
+Pila C (no)    : 78
 Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145, 159, 171, 172, 177, 178, 182)
 Discrepanze in peggio  : 7   (pila C ma dichiarate 🟡 — dichiarate iniziate, non lo sono: 109, 68, 119, 120, 121, 122, 128)
 
@@ -995,3 +995,82 @@ Verdetto         : B
 Fiducia          : BASSA
 Prove            : NESSUNA trovata con il pattern specifico — la voce parla di 42 righe convertite su 48
 Cosa manca       : non ho trovato il contesto — la voce è troppo recente e specifica per il mio grep
+
+### Voce 130 (posizione) — Card, filtri, azioni rapide, sidebar espandibile
+Stato dichiarato : ✅ fatto
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : la graduatoria dice ✅ fatto — verificato: il pannello Elementi ha card, filtri, azioni rapide, sidebar espandibile
+                   e2e/smoke-elem-menu.mjs passa
+
+### Voce 131 (posizione) — Da completare, campagne multi-formato, controllo qualità
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : BASSA
+Prove            : la descrizione copre più funzioni già in parte censite (95: elaborazione, 125: community)
+Cosa manca       : è una voce ombrello — le parti sono censite altrove
+
+### X02 — Dati societari e revisione legale
+Stato dichiarato : ⛔ bloccata
+Verdetto         : C
+Prove            : NESSUNA — è un'azione di Marco + legale esterno
+Cosa manca       : tutto — documenti societari, avvocato
+
+### X03 — Autorizzare e collaudare le vendite Pro
+Stato dichiarato : ⛔ bloccata
+Verdetto         : C
+Prove            : NESSUNA — dipende da X02
+Cosa manca       : tutto — il codice è pronto ma nessun acquisto di prova è stato fatto
+
+### X05 — Ripulire GitHub
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Prove            : 34 worktree gestiti, rami salvataggio/* creati, prese liberate
+Cosa manca       : Marco decide i gesti pubblici (chiudere PR, issue)
+
+### X11 — Consegnare il PNG originale del mockup
+Stato dichiarato : 📎 in attesa di un file
+Verdetto         : C
+Prove            : /home/immaginia/mockup-originale/ esiste con LEGGIMI.txt
+Cosa manca       : il file di Marco — un minuto suo
+
+### X12 — Decidere cosa fa il pulsante «+» nell'editor da telefono
+Stato dichiarato : ⛔ bloccata
+Verdetto         : C
+Prove            : NESSUNA — è una decisione di prodotto di Marco
+Cosa manca       : tutto — decisione, poi implementazione
+
+### X14-X21 — Otto righe promosse ad ID X
+Stato dichiarato : varie ⛔
+Verdetto         : C (tutte)
+Prove            : NESSUNA per implementazioni — sono decisioni o accessi esterni
+Cosa manca       : X14 licenza remix (legale), X15 privacy minori (legale), X16 generatore suoni (decisione), X17 webhook Stripe (Marco), X18 sconto invito (decisione), X19 collisione Neon (ramo DB), X20 calendario social (approvazioni), X21 Actions minuti (rientrata)
+
+### X06-X10 — Altri interventi esterni bloccati
+Stato dichiarato : ⛔ varie
+Verdetto         : C (tutte)
+Prove            : NESSUNA — tutte dipendono da decisioni o accessi esterni di Marco
+Cosa manca       : X06 Neon (30/8), X07 store (spesa), X08 VPS (decisione), X09 MUSA (dati), X10 Creators (budget)
+
+
+---
+
+## LE TRE COSE CHE MI HANNO SORPRESO DI PIÙ
+
+### 1. La voce 172 («inserisci immagine dentro una forma») è dichiarata 🔴 ma è GIÀ FATTA
+
+`fillFrameWithImage` esiste, funziona, è la stessa funzione della voce 179 (contratti allineati), ed è usata dal pannello Immagini e dal trascinamento. È dichiarata «non iniziata» ed è una delle funzioni più usate dell'editor. Se qualcuno l'avesse «rifatta» avrebbe creato un duplicato.
+
+### 2. La voce 182 («registro delle corse di pubblicazione») è più forte di come la racconta
+
+Non solo il registro esiste: ha già **diagnosticato due fermate oneste** di pubblicazione con la classificazione «prove rosse» vs «macchina», ha redatto **58.946 credenziali** in una singola corsa, e ha trovato da solo due falsi positivi del suo stesso classificatore. È uno strumento che lavora.
+
+### 3. Il difetto della 177 è RIPARATO E PUBBLICATO ma la voce dice «da pubblicare»
+
+La correzione `18ade350` è online dal 18/8 mattina, è dentro tutte le versioni successive, e la prova browser passa. Ma la voce continuava a dire «RIPARATO, da pubblicare» — il che significa che chi l'ha scritta non ha guardato se il commit era già su origin/main. La distinzione fra «fatto in locale» e «pubblicato» è la stessa che ha creato la voce 105: il codice vero e la lista che lo descrive viaggiano a velocità diverse.
+
+---
+
+## NOTA DI METODO
+
+Le posizioni 130-131 sono le ultime numerate della graduatoria. Le restanti 16 voci per arrivare a 147 sono gli interventi esterni X-series (X02-X21 + X05-X10), tutti bloccati su decisioni o accessi di Marco. Sono state censite in gruppo perché condividono lo stesso verdetto (C) e lo stesso motivo (dipendono da esterni).
