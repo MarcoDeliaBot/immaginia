@@ -9,54 +9,124 @@ import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { risorsaMcp } from "@/lib/oauth/indirizzi";
 import { rileggiAmbiti } from "@/lib/oauth/protocollo";
 import { esitoAccesso } from "@/lib/oauth/decisioni";
+import { ruoloApreIlPannello } from "@/lib/server/admin-auth";
+import { ruoloDiUtente } from "@/lib/server/ruolo-utente";
 
 export const API_TOKEN_PREFIX = "img_pat_";
-// ── GLI AMBITI DI UN TOKEN ───────────────────────────────────────────────────
-// `projects:write` (31/7) permette di CREARE progetti e template. Aggiungerlo
-// qui **non lo regala ai token già emessi**, ed è voluto: gli ambiti si
-// salvano dentro la riga del token al momento della creazione, e
-// `parseApiTokenScopes` filtra ciò che trova contro questo elenco. Un token
-// vecchio continua a portare i suoi due ambiti e basta.
+// ── GLI AMBITI DI UN TOKEN, IN DUE FAMIGLIE (23/8) ───────────────────────────
+// Gli ambiti erano un elenco solo, e questo ha prodotto una fuga di dati: la
+// rotta che crea un token personale li concedeva TUTTI a chiunque avesse fatto
+// il login, compresi quelli che leggono le cose degli altri. Un elenco unico
+// non permette di dire «questi cinque sono diversi», quindi qui ce ne sono due.
 //
-// La conseguenza va detta perché sembra un difetto e non lo è: per far creare
-// progetti a un'automazione serve **un token nuovo**. Il contrario — allargare
-// i poteri di una chiave già in giro senza che nessuno l'abbia deciso — è il
-// modo in cui si scopre troppo tardi chi ce l'aveva.
-export const API_TOKEN_SCOPES = [
+// ⚠️ IL CRITERIO E' UNO SOLO, E SI GUARDA DALLA PARTE DEI DATI, NON DEI VERBI:
+// **di chi sono le cose che l'ambito tocca.** Se toccano soltanto la roba di
+// chi chiede, l'ambito e' personale; se toccano la roba di ALTRE persone, e'
+// amministrativo — anche quando il verbo sembra innocuo. `users:read` legge e
+// basta, ma legge l'anagrafica di duecento persone che non sono il chiamante:
+// sta di la'.
+//
+// ⚠️ Un ambito che non stia in NESSUNA delle due famiglie non deve poter
+// esistere: `tests/ambiti-famiglie.test.ts` pretende che l'unione sia esatta e
+// che le due non si sovrappongano. Chi aggiunge un ambito e si scorda di
+// classificarlo trova il rosso subito, non dopo la fuga.
+
+/**
+ * PERSONALI — riguardano SOLO le cose di chi chiede il token.
+ *
+ * `projects:write` (31/7) permette di CREARE progetti e template. Aggiungere un
+ * ambito qui **non lo regala ai token gia' emessi**, ed e' voluto: gli ambiti
+ * si salvano dentro la riga del token al momento della creazione, e
+ * `parseApiTokenScopes` filtra cio' che trova contro questo elenco. Un token
+ * vecchio continua a portare i suoi ambiti e basta.
+ *
+ * La conseguenza va detta perche' sembra un difetto e non lo e': per far creare
+ * progetti a un'automazione serve **un token nuovo**. Il contrario — allargare
+ * i poteri di una chiave gia' in giro senza che nessuno l'abbia deciso — e' il
+ * modo in cui si scopre troppo tardi chi ce l'aveva.
+ *
+ * ── GLI ASSET (issue #3, 7/8) ──
+ * `assets:write` serve solo alle chiamate che caricano DAVVERO delle immagini
+ * (`/projects/completo` con `asset`). Separato da `projects:write` perche' sono
+ * due poteri diversi: creare un foglio non costa niente, caricare file occupa
+ * spazio che si paga. ⚠️ I token creati prima del 7/8 NON ce l'hanno — gli
+ * ambiti si congelano alla creazione — e per questo la rotta lo pretende
+ * soltanto quando gli asset ci sono.
+ */
+export const AMBITI_PERSONALI = [
   "projects:read",
   "projects:write",
   "commands:write",
-  // ── GLI ASSET (issue #3, 7/8) ──
-  // Serve solo alle chiamate che caricano DAVVERO delle immagini
-  // (`/projects/completo` con `asset`). Separato da `projects:write`
-  // perche' sono due poteri diversi: creare un foglio non costa niente,
-  // caricare file occupa spazio che si paga. ⚠️ I token creati prima di
-  // oggi NON ce l'hanno — gli scope si congelano alla creazione — e per
-  // questo la rotta lo pretende soltanto quando gli asset ci sono.
   "assets:write",
-  // ── I TICKET (31/7, voce 19) ──
-  // Due ambiti distinti, e la distinzione e' il punto: `tickets:read` fa
-  // leggere le conversazioni, `tickets:draft` fa scrivere BOZZE. Non esiste un
-  // ambito che manda una risposta, perche' non esiste una rotta che lo faccia:
-  // la decisione di Marco e' «prepara, io confermo», e un permesso che non c'e'
-  // e' l'unico che non si puo' usare per sbaglio.
+] as const;
+
+/**
+ * AMMINISTRATIVI — riguardano le cose DEGLI ALTRI, e per questo non bastano da
+ * soli: dal 23/8 chiedono anche che chi li usa **sia** un amministratore, e il
+ * controllo sta in `authenticateApiToken` qui sotto. L'ambito dice cosa puo'
+ * fare la chiave, il ruolo dice chi e' la persona: sono due domande diverse, e
+ * finche' se ne faceva una sola un errore sulla prima diventava una fuga.
+ *
+ * ⚠️ Che questi cinque fossero speciali si sapeva gia': `concedibileViaOauth`
+ * li esclude tutti dalla via OAuth fin dal 2/8. Quello che mancava era dirlo
+ * anche alla rotta dei token personali.
+ *
+ * ── I TICKET (31/7, voce 19) ──
+ * Due ambiti distinti, e la distinzione e' il punto: `tickets:read` fa leggere
+ * le conversazioni, `tickets:draft` fa scrivere BOZZE. Non esiste un ambito che
+ * manda una risposta, perche' non esiste una rotta che lo faccia: la decisione
+ * di Marco e' «prepara, io confermo», e un permesso che non c'e' e' l'unico che
+ * non si puo' usare per sbaglio.
+ *
+ * ── GLI UTENTI E LA MODERAZIONE (1/8, voci 21 e 20) ──
+ * Stessa forma dei ticket, e per lo stesso motivo. `users:read` e' il piu'
+ * mite dei cinque — legge gli account SENZA gli indirizzi email, perche' un
+ * indirizzo che esce di li' e' uscito per sempre — ma resta di qua: legge
+ * duecento account che non sono quello di chi chiede.
+ *
+ * Gli altri due dicono `propose` e non `write`, ed e' una promessa mantenuta
+ * dalle rotte: non esiste nessuna via per cui un token applichi da solo una
+ * limitazione, un cambio di ruolo o una mail. Scrivono una riga «in attesa» e
+ * si fermano li'. Un ambito chiamato `users:write` avrebbe fatto credere il
+ * contrario a chiunque lo legga fra sei mesi.
+ */
+export const AMBITI_AMMINISTRATIVI = [
   "tickets:read",
   "tickets:draft",
-  // ── GLI UTENTI E LA MODERAZIONE (1/8, voci 21 e 20) ──
-  // Stessa forma dei ticket, e per lo stesso motivo. `users:read` e' l'unico
-  // innocuo: legge gli account SENZA gli indirizzi email, perche' un indirizzo
-  // che esce di li' e' uscito per sempre.
-  //
-  // Gli altri due dicono `propose` e non `write`, ed e' una promessa
-  // mantenuta dalle rotte: non esiste nessuna via per cui un token applichi da
-  // solo una limitazione, un cambio di ruolo o una mail. Scrivono una riga «in
-  // attesa» e si fermano li'. Un ambito chiamato `users:write` avrebbe fatto
-  // credere il contrario a chiunque lo legga fra sei mesi.
   "users:read",
   "users:propose",
   "moderation:propose",
 ] as const;
+
+/**
+ * L'unione delle due famiglie, e nient'altro. Resta il nome storico perche' e'
+ * quello che tutto il resto del progetto importa — le prove, il filtro di
+ * `parseApiTokenScopes`, i documenti di scoperta OAuth — e cambiarlo avrebbe
+ * spostato il rischio invece di toglierlo.
+ */
+export const API_TOKEN_SCOPES = [
+  ...AMBITI_PERSONALI,
+  ...AMBITI_AMMINISTRATIVI,
+] as const;
 export type ApiTokenScope = (typeof API_TOKEN_SCOPES)[number];
+
+/**
+ * Questo ambito tocca le cose di ALTRE persone? Si chiede qui, in un posto
+ * solo, cosi' nessuno deve ricordarsi a memoria quali sono i cinque.
+ */
+export const eAmbitoAmministrativo = (scope: string): boolean =>
+  (AMBITI_AMMINISTRATIVI as readonly string[]).includes(scope);
+
+/**
+ * Gli ambiti che una persona con QUESTO ruolo puo' ricevere in una chiave nuova.
+ *
+ * ⚠️ Fail-closed: un ruolo `null` — utente senza ruolo, oppure database che non
+ * risponde (`ruoloDiUtente` torna `null` anche in caso di guasto) — riceve i
+ * soli personali. Un guasto che concedesse i poteri amministrativi li
+ * concederebbe proprio nel momento in cui nessuno sta guardando.
+ */
+export const ambitiPerRuolo = (ruolo: string | null): ApiTokenScope[] =>
+  ruoloApreIlPannello(ruolo) ? [...API_TOKEN_SCOPES] : [...AMBITI_PERSONALI];
 
 export const hashApiToken = (token: string) =>
   createHash("sha256").update(token, "utf8").digest("hex");
@@ -160,6 +230,33 @@ export const authenticateApiToken = async (
   // sbaglio.
   if (!risolto.scopes.includes(requiredScope)) {
     return { ok: false, status: 403, error: "insufficient_scope" };
+  }
+
+  // ⚠️ E IL RUOLO SI CONTROLLA QUI, PER LO STESSO IDENTICO MOTIVO (23/8).
+  //
+  // L'ambito dice **cosa puo' fare questa chiave**; il ruolo dice **chi e' la
+  // persona**. Sono due domande diverse, e fino al 23/8 se ne faceva una sola:
+  // bastava un errore sulla prima — la rotta dei token concedeva tutti e nove
+  // gli ambiti a chiunque si fosse iscritto — perche' l'anagrafica degli utenti
+  // e il testo dei ticket uscissero da una chiave qualunque.
+  //
+  // Sta nella STESSA funzione degli ambiti e non nelle rotte, e non e' una
+  // comodita': le rotte amministrative sono nove, e una decima che nascesse
+  // domani chiamerebbe `bearerError` senza sapere niente di tutto questo. Qui
+  // e' protetta per costruzione; copiato in nove punti, il buco sarebbe il
+  // decimo.
+  //
+  // ⚠️ Vale anche per gli ambiti CONGELATI nelle chiavi gia' emesse: una chiave
+  // vecchia continua a portarsi dietro i cinque ambiti amministrativi, ma se
+  // chi l'ha creata non e' amministratore non le servono piu' a niente. E' la
+  // ragione per cui il controllo sta sulla porta d'ingresso e non sulla
+  // concessione: la concessione ripara le chiavi future, questo ripara anche
+  // quelle che sono gia' in giro.
+  if (eAmbitoAmministrativo(requiredScope)) {
+    const ruolo = await ruoloDiUtente(risolto.userId);
+    if (!ruoloApreIlPannello(ruolo)) {
+      return { ok: false, status: 403, error: "insufficient_role" };
+    }
   }
 
   const limit = requiredScope === "commands:write" ? 30 : 120;

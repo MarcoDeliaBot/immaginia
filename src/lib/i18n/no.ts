@@ -956,7 +956,7 @@ export const no: Record<TranslationKey, string> = {
   "account.subscription": "Abonnement",
   "account.language": "Språk",
   "account.mcpTitle": "AI- og MCP-tilgang",
-  "account.mcpDesc": "Opprett en 90-dagers nøkkel for Immaginias lokale MCP-server. Den kan lese prosjektene dine og legge validerte redigeringskommandoer i kø; du kan tilbakekalle den når som helst.",
+  "account.mcpDesc": "Opprett en 90-dagers nøkkel for den lokale Immaginia MCP-serveren. Den jobber bare med dine egne ting: den leser og oppretter prosjektene dine, laster opp bildene dine og setter validerte editorkommandoer i kø. Den leser ikke andre personers data. Hvis du er administrator, inneholder den også verktøyene i panelet. Du kan trekke den tilbake når som helst.",
   "account.mcpName": "Nøkkelnavn",
   "account.mcpCreate": "Opprett nøkkel",
   "account.mcpCopyOnce": "Kopier nøkkelen nå: den vises ikke igjen.",

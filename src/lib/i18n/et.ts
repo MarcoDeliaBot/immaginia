@@ -956,7 +956,7 @@ export const et: Record<TranslationKey, string> = {
   "account.subscription": "Tellimus",
   "account.language": "Keel",
   "account.mcpTitle": "AI ja MCP juurdepääs",
-  "account.mcpDesc": "Loo Immaginia kohaliku MCP-serveri jaoks 90-päevane võti. See saab lugeda sinu projekte ja panna kontrollitud käske järjekorda; võtme võib igal ajal tühistada.",
+  "account.mcpDesc": "Loo 90-päevane võti kohaliku Immaginia MCP-serveri jaoks. See töötab ainult sinu enda asjadega: loeb ja loob sinu projekte, laadib üles sinu pilte ja lisab järjekorda kinnitatud redaktorikäske. See ei loe teiste inimeste andmeid. Kui oled administraator, sisaldab see ka paneeli tööriistu. Saad selle igal ajal tühistada.",
   "account.mcpName": "Võtme nimi",
   "account.mcpCreate": "Loo võti",
   "account.mcpCopyOnce": "Kopeeri võti kohe: seda enam ei näidata.",

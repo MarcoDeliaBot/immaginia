@@ -956,7 +956,7 @@ export const eu: Record<TranslationKey, string> = {
   "account.subscription": "Harpidetza",
   "account.language": "Hizkuntza",
   "account.mcpTitle": "AI eta MCP sarbidea",
-  "account.mcpDesc": "Sortu 90 eguneko gakoa Immaginiaren tokiko MCP zerbitzarirako. Zure proiektuak irakurri eta balioztatutako komandoak ilaran jar ditzake; edozein unetan ezezta dezakezu.",
+  "account.mcpDesc": "Sortu 90 eguneko gako bat Immaginia MCP zerbitzari lokalerako. Zure gauzekin bakarrik egiten du lan: zure proiektuak irakurri eta sortzen ditu, zure irudiak igotzen ditu eta balioztatutako editore-komandoak ilaran jartzen ditu. Ez ditu beste pertsonen datuak irakurtzen. Administratzailea bazara, panelaren tresnak ere baditu. Edonoiz baliogabetu dezakezu.",
   "account.mcpName": "Gakoaren izena",
   "account.mcpCreate": "Sortu gakoa",
   "account.mcpCopyOnce": "Kopiatu gakoa orain: ez da berriro erakutsiko.",

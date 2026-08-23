@@ -22,7 +22,7 @@ export const enAccount = {
   "account.subscription": "Subscription",
   "account.language": "Language",
   "account.mcpTitle": "AI and MCP access",
-  "account.mcpDesc": "Create a 90-day key for the local Immaginia MCP server. The key can read your projects and queue validated editor commands; you can revoke it at any time.",
+  "account.mcpDesc": "Create a 90-day key for the local Immaginia MCP server. It only works on your own things: it reads and creates your projects, uploads your images and queues validated editor commands. It cannot read other people's data. If you are an administrator, it also carries the console tools. You can revoke it at any time.",
   "account.mcpName": "Key name",
   "account.mcpCreate": "Create key",
   "account.mcpCopyOnce": "Copy this key now: it will not be shown again.",

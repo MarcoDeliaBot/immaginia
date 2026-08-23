@@ -159,8 +159,33 @@ export const sfidaAutenticazione = (
   );
   if (annunciabili.length) parti.push(`scope="${annunciabili.join(" ")}"`);
   parti.push(`resource_metadata="${indirizziOauth().metadatiRisorsa}"`);
-  return parti.join(", ");
+  return soloLatin1(parti.join(", "));
 };
+
+/**
+ * ⚠️ UN HEADER HTTP NON PUO' CONTENERE UNA FRECCIA, E IL PREZZO E' UN 500 (23/8).
+ *
+ * `Headers.set` converte il valore in ByteString: un carattere oltre 255 fa
+ * lanciare `TypeError: Cannot convert argument to a ByteString`. Non e' un
+ * header storto, e' un'eccezione — quindi la rotta che voleva rispondere
+ * **403** risponde **500**, e il client legge «il server e' rotto» invece di
+ * «non hai il permesso».
+ *
+ * Era vivo in produzione: la descrizione del 403 per gli ambiti non concedibili
+ * via OAuth conteneva «Account → accesso MCP». Sei ambiti su nove passano di
+ * li' (`tickets:*`, `users:*`, `moderation:propose`, `commands:write`), quindi
+ * ogni rifiuto per ambito mancante su quelle rotte era un 500. L'ha trovato la
+ * prova delle rotte del 23/8, non una persona: dal browser non si vede, perche'
+ * ci si arriva solo con un token in mano.
+ *
+ * La frase e' stata riscritta in ASCII, ma la frase e' il sintomo: qui c'e' la
+ * causa. Chi scrivera' la prossima descrizione — magari con un trattino lungo,
+ * o le virgolette curve che un editor mette da solo — non deve poter rompere
+ * una risposta di errore. Si sostituisce, non si tronca: un header monco si
+ * legge male, ma almeno esce.
+ */
+const soloLatin1 = (testo: string): string =>
+  testo.replace(/[^\u0000-\u00ff]/g, "?");
 
 /** Se `true`, un giro di OAuth può ottenere questo ambito. */
 export const concedibileViaOauth = (ambito: string): boolean =>

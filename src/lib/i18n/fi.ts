@@ -956,7 +956,7 @@ export const fi: Record<TranslationKey, string> = {
   "account.subscription": "Tilaus",
   "account.language": "Kieli",
   "account.mcpTitle": "AI- ja MCP-käyttö",
-  "account.mcpDesc": "Luo 90 päivän avain Immaginian paikalliselle MCP-palvelimelle. Se voi lukea projektejasi ja jonottaa validoituja editorikomentoja; voit perua sen milloin tahansa.",
+  "account.mcpDesc": "Luo 90 päivän avain paikalliselle Immaginia MCP -palvelimelle. Se toimii vain omien asioidesi kanssa: se lukee ja luo projektisi, lataa kuvasi ja asettaa jonoon vahvistetut editorikomennot. Se ei lue muiden ihmisten tietoja. Jos olet ylläpitäjä, se sisältää myös paneelin työkalut. Voit perua sen milloin tahansa.",
   "account.mcpName": "Avaimen nimi",
   "account.mcpCreate": "Luo avain",
   "account.mcpCopyOnce": "Kopioi avain nyt: sitä ei näytetä uudelleen.",

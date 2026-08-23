@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **22 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **23 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,105 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 23 agosto 2026 — la chiave personale regalava i poteri da amministratore
+
+**Chi si iscriveva poteva leggere l'anagrafica di tutti e il testo integrale dei
+ticket di assistenza di chiunque.** Non serviva un attacco: bastava il pulsante
+«crea una chiave» nella pagina Account. La catena era di tre anelli, e nessuno
+dei tre era un difetto vistoso.
+
+1. `POST /api/mcp/tokens` chiedeva solo `verifyAuth()` — cioè «hai fatto il
+   login» — e scriveva `scopes: JSON.stringify(API_TOKEN_SCOPES)`: **tutti e
+   nove** gli ambiti, a chiunque.
+2. Fra quei nove ce n'erano cinque che toccano le cose **degli altri**:
+   `tickets:read`, `tickets:draft`, `users:read`, `users:propose`,
+   `moderation:propose`.
+3. Le rotte che li usano **non filtrano per proprietario** — `GET /users` fa
+   `SELECT … FROM "user" … LIMIT 200` senza nessun `WHERE`, `GET /tickets/:id`
+   legge i messaggi di un ticket qualunque — e in tutto `mcp.ts` **non esisteva
+   un solo controllo di ruolo**. L'ambito era l'unica guardia, e l'ambito veniva
+   regalato.
+
+**Che l'intenzione fosse un'altra si vedeva già nel codice**: `concedibileViaOauth()`
+escludeva quei cinque dalla via OAuth fin dal 2/8, con un commento che spiega
+perché. Chi ha scritto quel pezzo lo sapeva. La rotta dei token personali se
+n'era dimenticata. Questo blocco **completa** una decisione già presa, non ne
+prende una nuova.
+
+### Che cosa c'è adesso
+
+**Gli ambiti si dividono in due famiglie**, e il criterio si guarda dalla parte
+dei dati e non dei verbi: *di chi sono le cose che l'ambito tocca*. `users:read`
+legge e basta, ma legge duecento account che non sono il chiamante, quindi sta
+fra gli amministrativi. `API_TOKEN_SCOPES` non è più scritto a mano: **è
+l'unione**, e `tests/ambiti-famiglie.test.ts` la pretende esatta nei due versi.
+Un ambito nuovo che finisse fuori da entrambe renderebbe la domanda «è
+amministrativo?» un **no silenzioso**, che è la risposta sbagliata e anche quella
+che non fa rumore.
+
+**Il ruolo si controlla in `authenticateApiToken`, un posto solo**, accanto al
+controllo degli ambiti. E la ragione per cui sta sulla porta d'ingresso invece
+che nella concessione è la sola che conta davvero: **gli ambiti si congelano alla
+creazione**, quindi tutte le chiavi già in giro continuano a portarsi dietro i
+cinque poteri. Riparare solo la concessione avrebbe messo in salvo le chiavi
+future e lasciato aperte quelle di ieri. Nessuna chiave è stata revocata — quella
+è una decisione di Marco — ma da oggi quei cinque ambiti non aprono più niente a
+chi non è amministratore.
+
+Il 403 dice **quale** delle due guardie ha chiuso: `insufficient_role`, non
+`insufficient_scope`. Un client che legge il secondo va a richiedere un ambito
+che ha già, e gira in tondo davanti a una porta che non è sua.
+
+«Amministratore» non l'ho definito qui: si importa `ruoloApreIlPannello()` da
+`admin-auth.ts` (`admin` **o** `superuser`), che è già la fonte unica di chi apre
+`/admin`. Il campo è `role` sulla tabella `user`, aggiunto dalla migrazione v3 e
+tenuto **fuori** dallo schema drizzle di proposito. ⚠️ Il `role` che si vede in
+`schema.ts:239` **è di un'altra tabella** (`project_share_link`, valori
+`commenter`…): chi ripara qui non usi quello.
+
+### Il difetto che è saltato fuori scrivendo la prova
+
+Una freccia. `mcp.ts:114` costruiva la descrizione del 403 con «Account →
+accesso MCP», e quel `→` finiva in un header HTTP. `Headers.set` converte in
+ByteString: un carattere oltre 255 **lancia**, quindi la rotta che voleva
+rispondere **403 rispondeva 500**. Ci passavano **sei ambiti su nove**. Era vivo
+in produzione e dal browser non si vede: ci si arriva solo con un token in mano e
+l'ambito sbagliato. Riparata la frase (in ASCII) **e** la causa: `sfidaAutenticazione`
+ora ripulisce qualunque carattere fuori Latin1, perché la prossima descrizione la
+scriverà qualcun altro, magari con le virgolette curve che un editor mette da solo.
+
+### Le prove, e il rosso che hanno visto
+
+`tests/chiavi-ambiti-ruolo.mock-test.ts` chiama le **rotte vere** con database e
+sessione finti. Sul codice del 22/8 (`git stash`): **8 rosse su 16** — la chiave
+nasceva con nove ambiti, e `/users`, `/tickets`, `/tickets/:id`,
+`/moderazione/proposte` rispondevano **200 con i dati dentro**. Sul codice nuovo
+16/16, più 13/13 di `ambiti-famiglie`. Agganciate a `npm run check`
+(`test:chiavi-ambiti`), quindi girano anche su GitHub.
+
+Due difetti del **banco di prova**, corretti, che vale la pena conoscere: (a) un
+finto database nuovo per ogni caso non funziona, perché `ruolo-utente.ts` cattura
+il suo `db` all'import e resta in cache — dal secondo caso in poi si legge il
+database del primo, e ogni amministratore si vede rispondere 403 con la
+riparazione giusta sotto; (b) mockare `"@hono/auth-js"` per nome non basta: `tsx`
+compila in CommonJS e il file caricato è `dist/index.cjs`.
+
+### La scritta della card diceva il falso
+
+«La chiave può leggere i tuoi progetti e accodare comandi editor validati»: ne
+dava nove. Riscritta in **tutte e 36 le lingue** che hanno la chiave — non con
+l'inglese di ripiego, che `i18n-controlla` conta giustamente come copia. Il
+cancello del registro linguistico ha beccato un «lei» in bielorusso: corretto.
+
+### Che cosa NON è stato fatto, e perché
+
+**Il censimento delle chiavi attive.** Su questa macchina **non esiste nessuna
+`DATABASE_URL`**: `.env.local` del canonico, letto come `immaginia`, contiene
+solo `VERCEL_OIDC_TOKEN`. Non c'è nemmeno una vista del pannello che elenchi le
+chiavi. Nel rapporto ci sono le due query pronte per la console Neon. Una cosa
+però si sa senza database: **ogni chiave attiva emessa prima di oggi porta tutti
+e nove gli ambiti**, perché la rotta li scriveva senza condizioni.
 
 ## 22 agosto 2026 — la notte dei tre cantieri: le sonde aprono gli occhi al buio, i pixel diventano un cancello, tre gemelli dei ruoli
 

@@ -521,7 +521,7 @@ export const ko: Record<TranslationKey, string> = {
   "account.subscription": "구독",
   "account.language": "언어",
   "account.mcpTitle": "AI 및 MCP 접근",
-  "account.mcpDesc": "로컬 Immaginia MCP 서버용 90일 키를 만듭니다. 이 키는 회원님의 프로젝트를 읽고 검증된 편집기 명령을 대기열에 넣을 수 있으며, 언제든지 해지할 수 있습니다.",
+  "account.mcpDesc": "Immaginia 로컬 MCP 서버용 90일 키를 만듭니다. 자신의 항목에서만 작동합니다. 자신의 프로젝트를 읽고 만들며, 자신의 이미지를 올리고, 검증된 편집기 명령을 대기열에 넣습니다. 다른 사람의 데이터는 읽지 않습니다. 관리자라면 콘솔 도구도 포함됩니다. 언제든지 취소할 수 있습니다.",
   "account.mcpName": "키 이름",
   "account.mcpCreate": "키 만들기",
   "account.mcpCopyOnce": "지금 이 키를 복사하세요. 다시 표시되지 않습니다.",

@@ -68,6 +68,11 @@ public/models/Xenova/whisper-tiny/onnx/
 # Terza (8/8, voce 82): il peso della Dashboard si misura confrontando build
 # successive, quindi ne servono di proprie che nessun altro sovrascriva.
 .next-peso
+# Quarta (23/8, sicurezza degli ambiti): il cantiere delle chiavi costruisce su
+# `.next-chiavi` mentre un altro agente tiene `.next` per lo staging. Senza
+# questa riga la cartella di build resta non tracciata sotto il naso di chi
+# committa, ed e' il modo in cui un file di uscita finisce nel repository.
+.next-chiavi
 # Quarta (23/8): il cantiere delle due fasi della generazione costruisce qui e
 # serve sulla 3108, mentre gli altri cantieri tengono le loro. Stessa ragione
 # delle tre sopra: nessuno riscrive la build sotto al server di un altro.

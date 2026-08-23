@@ -956,7 +956,7 @@ export const sk: Record<TranslationKey, string> = {
   "account.subscription": "Predplatné",
   "account.language": "Jazyk",
   "account.mcpTitle": "Prístup AI a MCP",
-  "account.mcpDesc": "Vytvor 90-dňový kľúč pre lokálny MCP server Immaginia. Môže čítať tvoje projekty a zaradiť overené príkazy; kedykoľvek ho môžeš odvolať.",
+  "account.mcpDesc": "Vytvor 90-dňový kľúč pre lokálny server MCP Immaginia. Pracuje len s tvojimi vecami: číta a vytvára tvoje projekty, nahráva tvoje obrázky a radí overené príkazy editora. Nečíta údaje iných ľudí. Ak si správca, obsahuje aj nástroje panela. Môžeš ho kedykoľvek zrušiť.",
   "account.mcpName": "Názov kľúča",
   "account.mcpCreate": "Vytvoriť kľúč",
   "account.mcpCopyOnce": "Skopíruj kľúč teraz: znova sa nezobrazí.",

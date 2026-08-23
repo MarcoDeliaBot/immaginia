@@ -956,7 +956,7 @@ export const hu: Record<TranslationKey, string> = {
   "account.subscription": "Előfizetés",
   "account.language": "Nyelv",
   "account.mcpTitle": "AI- és MCP-hozzáférés",
-  "account.mcpDesc": "Hozzon létre 90 napos kulcsot az Immaginia helyi MCP-kiszolgálójához. Olvashatja projektjeit és sorba állíthat ellenőrzött parancsokat; bármikor visszavonható.",
+  "account.mcpDesc": "Hozz létre egy 90 napos kulcsot a helyi Immaginia MCP-kiszolgálóhoz. Csak a saját dolgaiddal működik: olvassa és létrehozza a projektjeidet, feltölti a képeidet és sorba állítja az ellenőrzött szerkesztőparancsokat. Nem olvassa mások adatait. Ha rendszergazda vagy, a panel eszközeit is tartalmazza. Bármikor visszavonhatod.",
   "account.mcpName": "Kulcs neve",
   "account.mcpCreate": "Kulcs létrehozása",
   "account.mcpCopyOnce": "Másolja ki most a kulcsot: többé nem jelenik meg.",

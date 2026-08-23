@@ -953,7 +953,7 @@ export const fr: Record<TranslationKey, string> = {
   "account.subscription": "Abonnement",
   "account.language": "Langue",
   "account.mcpTitle": "Accès IA et MCP",
-  "account.mcpDesc": "Créez une clé de 90 jours pour le serveur MCP local d’Immaginia. Elle peut lire vos projets et mettre en file des commandes validées ; vous pouvez la révoquer à tout moment.",
+  "account.mcpDesc": "Créez une clé de 90 jours pour le serveur MCP local d’Immaginia. Elle ne touche que vos propres éléments : elle lit et crée vos projets, téléverse vos images et met en file des commandes d’éditeur validées. Elle ne lit pas les données des autres personnes. Si vous êtes administrateur, elle inclut aussi les outils du panneau. Vous pouvez la révoquer à tout moment.",
   "account.mcpName": "Nom de la clé",
   "account.mcpCreate": "Créer une clé",
   "account.mcpCopyOnce": "Copiez cette clé maintenant : elle ne sera plus affichée.",
