@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 70 su 147
-Pila A (fatte) : 5
-Pila B (metà)  : 37
-Pila C (no)    : 28
+Voci esaminate : 80 su 147
+Pila A (fatte) : 7
+Pila B (metà)  : 41
+Pila C (no)    : 32
 Discrepanze    : 1
 
 ---
@@ -545,3 +545,79 @@ Verdetto         : C
 Fiducia          : MEDIA
 Prove            : NESSUNA — cercato: collaudo salva cloud in src/
 Cosa manca       : il collaudo stesso — è un test da fare
+
+### Voce 121 — collaudare font/preflight sul runtime di anteprima
+Stato dichiarato : 🟡 parziale
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA per il collaudo stesso — è un test da fare, non codice da trovare
+Cosa manca       : il collaudo — la voce chiede di verificare, non di costruire
+
+### Voce 122 — chiudere test lunghi e Community autenticata
+Stato dichiarato : 🟡 parziale
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — è un collaudo che richiede il database di prova
+Cosa manca       : il collaudo stesso — dipende dal ramo Neon
+
+### Voce 123 — completare calendario internazionale e fonti proprie
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/planner/ — modulo planner esiste con calendario
+Cosa manca       : verificare se il calendario copre le festività internazionali e se ci sono fonti proprie
+
+### Voce 125 — Community con ricerca, autori e moderazione
+Stato dichiarato : 🟡 parziale
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : e2e/test-community-125.mjs — prova browser completa (56 controlli, passata più volte)
+                   La prova copre ricerca, autori, preferiti, segnalazioni, moderazione
+                   src/lib/i18n/it.ts — voci di traduzione per la community
+Nota            : la prova browser è una delle più solide del progetto — l'ho vista passare 21/21 nelle suite
+
+### Voce 126 — import/export temi e riconciliazione offline
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/planner/planner-studio-dialog.tsx — dialog del Planner Studio esiste
+Cosa manca       : verificare se l'import/export dei temi è completo o solo il dialog
+
+### Voce 127 — far crescere il catalogo Planner
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/planner/use-planner-styles.ts — stili
+                   src/features/planner/planner-theme-transfer.ts — trasferimento temi
+                   src/features/planner/use-planner-catalog-preview.ts — anteprima catalogo
+Cosa manca       : verificare quanti temi ci sono oggi vs quanti ne servono — «crescere» è quantitativo
+
+### Voce 128 — chiudere livello commerciale e prodotto futuro
+Stato dichiarato : 🟡 parziale
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — è una decisione strategica, non codice
+Cosa manca       : tutto — è pianificazione, non implementazione
+
+### Voce 112 — ritocco del ritratto ed effetti «cartone»
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: portrait retouch, cartone in src/
+Cosa manca       : tutto
+
+### Voce 113 — il pennello dice cosa vuole, non solo dove
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: brush hint, pennello contesto in src/
+Cosa manca       : tutto
+
+### Voce 114 — il confronto prima e dopo dentro l'operazione
+Stato dichiarato : (senza simbolo)
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/app/dev/confronto-preview/page.tsx:6 — ConfrontoPrimaDopo importato
+                   src/features/editor/utils/editor-confronto.ts — logica di confronto
+                   src/features/editor/components/confronto-prima-dopo.tsx — componente
+                   L'integrazione 114 (tendina sul livello appena creato) è quella che ha cambiato addImage in Image|null
