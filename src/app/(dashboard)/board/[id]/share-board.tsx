@@ -94,10 +94,17 @@ export const ShareBoard = ({
         type="button"
         data-testid="board-condividi"
         onClick={() => setAperto((v) => !v)}
+        // ⚠️ Il ramo CHIARO non prende i token del tema (23/8). Il pulsante
+        // vive dentro la bacheca, sopra una sfumatura scelta dall'utente che
+        // non segue il tema: `text-foreground` di notte diventava quasi bianco
+        // sopra un fondo rimasto chiaro e la scritta spariva dentro il bordo —
+        // «un riquadro vuoto», misurato 1,03. Bordo e velo dell'hover seguono
+        // lo stesso inchiostro fisso, cosi' l'hover SCURISCE il fondo invece di
+        // schiarire il testo, che e' la regola della grafica.
         className={`flex h-10 items-center gap-2 rounded-xl border px-3.5 text-nota font-semibold transition ${
           suFondoScuro
             ? "border-white/50 text-primary-foreground hover:bg-card/15"
-            : "border-border text-foreground hover:bg-muted"
+            : "border-su-chiaro/25 text-su-chiaro hover:bg-su-chiaro/10"
         }`}
       >
         <UserPlus className="size-4" />

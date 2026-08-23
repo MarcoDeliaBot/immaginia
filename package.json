@@ -47,6 +47,8 @@
     "test:e2e:a11y": "node e2e/test-accessibility.mjs",
     "test:e2e:contrasto": "node e2e/test-contrasto-marketing.mjs",
     "test:e2e:contrasto-interno": "node e2e/test-contrasto-interno.mjs",
+    "test:e2e:chiavi-a-schermo": "node e2e/test-chiavi-a-schermo.mjs",
+    "test:e2e:contrasto-identificativo": "node e2e/test-contrasto-identificativo.mjs",
     "test:e2e:ricevuta": "node e2e/test-ricevuta-deploy.mjs",
     "test:e2e:legal": "node e2e/test-legal.mjs",
     "test:e2e:security": "node e2e/test-security.mjs",

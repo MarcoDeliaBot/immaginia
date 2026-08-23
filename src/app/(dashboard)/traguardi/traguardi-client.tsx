@@ -28,6 +28,7 @@ import { Award, BadgeCheck, Loader, Sparkles, Trophy } from "lucide-react";
 
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { REGISTRA_DA, conta, cronologia, type Traguardo } from "@/lib/traguardi";
+import { descriviAttestato } from "@/lib/quest-certificate-labels";
 
 interface Attestato {
   token: string;
@@ -145,11 +146,17 @@ export const TraguardiClient = () => {
                     <a
                       href={`/attestato/${encodeURIComponent(a.token)}`}
                       data-testid={`traguardi-attestato-${a.kind}`}
-                      className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-500/10 px-4 text-[14px] font-semibold text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-500/15"
+                      className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-500/10 px-4 text-[14px] font-semibold text-emerald-900 transition hover:border-emerald-300 hover:bg-emerald-500/15 dark:border-emerald-800 dark:text-emerald-100 dark:hover:border-emerald-700"
                     >
                       <span aria-hidden="true">{a.kind === "level" ? "★" : "✓"}</span>
-                      {a.subject}
-                      <span className="font-normal text-emerald-700">{a.xp} XP</span>
+                      {/* Stesso difetto del profilo pubblico, stessa cura (23/8):
+                          `a.subject` e' il dato grezzo che ha firmato il token,
+                          cioe' `quest.level.artisan` o `create`. Qui lo vedeva
+                          solo chi ha un account, ma e' lo stesso difetto — ed e'
+                          il motivo per cui la prova nuova apre TUTTE e quattro le
+                          superfici degli attestati, non solo quella segnalata. */}
+                      {descriviAttestato(a.kind === "level" ? "level" : "path", a.subject)}
+                      <span className="font-normal text-emerald-700 dark:text-emerald-300">{a.xp} XP</span>
                     </a>
                   </li>
                 ))}

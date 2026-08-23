@@ -80,6 +80,14 @@ const config = {
         // emette nessuna classe con l'alfa (`bg-su-scuro/10` sparirebbe in
         // silenzio, come succede oggi a `bg-palcoscenico/15`).
         "su-scuro": "hsl(var(--su-scuro))",
+        // E lo specchio (23/8): «quello che va SU una superficie CHIARA e
+        // fissa» — la sfumatura «Grigio» della bacheca, che l'utente sceglie e
+        // che non segue il tema. Li' `text-foreground` diventava quasi bianco
+        // di notte sopra un fondo rimasto chiaro (misurato: 1,05 il titolo,
+        // 1,03 il pulsante «Condividi»). Stessa forma `hsl(var(...))` e stessa
+        // ragione dell'alfa di `su-scuro`.
+        "su-chiaro": "hsl(var(--su-chiaro))",
+        "su-chiaro-marchio": "hsl(var(--su-chiaro-marchio))",
         // ── I RUOLI DI /roadmap (voce 132) ──
         // Stesso mestiere degli `adm-` qui sopra, e stesso costo: ZERO per le
         // altre pagine, perche' Tailwind emette una classe solo se la trova

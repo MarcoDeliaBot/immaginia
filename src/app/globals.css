@@ -150,6 +150,34 @@ body {
      * `hsl(var(--su-scuro) / 0.03)`: gli stessi identici pixel di prima. */
     --su-scuro: 0 0% 100%;            /* bianco puro, fisso nei due temi */
 
+    /* ── E IL SUO SPECCHIO: «quello che va SU una superficie CHIARA» (23/8) ──
+     * `--su-scuro` copre le superfici fisse SCURE. Mancava l'altra meta', e la
+     * mancanza si e' vista in pubblico: la bacheca disegna il pannello con uno
+     * sfondo scelto dall'utente (`SFONDI` in `features/board/board-card.ts`),
+     * cioe' una sfumatura LETTERALE che non segue il tema. Cinque delle sei
+     * sono scure e il testo sopra prendeva gia' un bianco fisso; la sesta —
+     * «Grigio», che e' anche la predefinita — e' chiara, e li' il testo
+     * prendeva `text-foreground`. Di giorno tornava; di notte `--foreground`
+     * diventa quasi bianco mentre la sfumatura resta chiara, e il titolo della
+     * bacheca e il pulsante «Condividi» sparivano. Misurato sui pixel il 23/8:
+     * 1,05 e 1,03 di notte, contro 16,61 e 15,61 di giorno.
+     * Il difetto NON era il boolean `sfondo.scuro`, che e' giusto: era che uno
+     * dei suoi due rami usava un token che segue il tema sopra un fondo che non
+     * lo segue. Sopra un fondo fisso l'inchiostro dev'essere fisso, sempre.
+     * Stessa famiglia, stesso prefisso e stessa proprieta' di `--su-scuro`: si
+     * dichiara QUI e NON si ridichiara in `.dark`.
+     * Misurato dopo: 16,61 il titolo, 15,61 il pulsante — cioe' i numeri del
+     * giorno, adesso identici anche di notte.
+     * ⚠️ Anche questa e' una TERNA HSL, per la stessa ragione dell'alfa. */
+    --su-chiaro: 250 42% 14%;         /* l'inchiostro del giorno, fisso */
+
+    /* Il marchio come TESTO sopra una superficie fissa e chiara. `--marchio-testo`
+     * schiarisce di notte (56% -> 76%) apposta, perche' li' il fondo si scurisce:
+     * su un fondo che NON si scurisce quella stessa schiaritura fa cadere il
+     * link «Tutte le bacheche» a 2,28 (misurato). Qui resta il valore del
+     * giorno, che sopra il chiaro misura 5,43 in tutti e due i temi. */
+    --su-chiaro-marchio: 262 83% 56%;
+
     --radius: 0.75rem;                 /* 12px */
   }
 

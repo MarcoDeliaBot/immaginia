@@ -4380,8 +4380,20 @@ check(
 // `board-tutte` in board-view.tsx, riga ~689), stessa precisione: il
 // letterale resta esatto e NON combacia con l'altro `sfondo.scuro ?` dello
 // stesso file (il titolo, riga ~644, che usa `text-foreground`).
+// 23/8: il letterale del ramo CHIARO cambia ancora, da `text-marchio-testo` a
+// `text-su-chiaro-marchio`, e per la stessa ragione del 21/8 — il codice e'
+// migliorato. Lo sfondo della bacheca e' una sfumatura LETTERALE scelta
+// dall'utente: non segue il tema. `--marchio-testo` invece si', e di notte
+// schiarisce (56% -> 76%) aspettandosi un fondo che si scurisce; sopra
+// «Grigio», la sfumatura chiara predefinita, il fondo non si scurisce mai e il
+// link misurava 2,28. `--su-chiaro-marchio` e' dichiarato FUORI dai due temi,
+// cioe' e' fisso come il fondo su cui sta: dopo, 5,43 sia di giorno sia di
+// notte. Il ramo scuro non si tocca. La precisione resta la stessa: il
+// letterale e' esatto e continua a NON combaciare con l'altro `sfondo.scuro ?`
+// dello stesso file, che ora usa `text-su-chiaro` (il titolo, per lo stesso
+// motivo: misurava 1,05).
 check(
-  /sfondo\.scuro \? "text-primary-foreground" : "text-marchio-testo"/.test(vista) &&
+  /sfondo\.scuro \? "text-primary-foreground" : "text-su-chiaro-marchio"/.test(vista) &&
     read("src/app/(dashboard)/board/[id]/share-board.tsx").includes("suFondoScuro") &&
     read("e2e/smoke-scheda-bacheca.mjs").includes("getComputedStyle(l).color"),
   "sui fondi scuri le scritte restano leggibili, misurato sul colore calcolato",
