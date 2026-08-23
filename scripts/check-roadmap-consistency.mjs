@@ -7,6 +7,14 @@ import ts from "typescript";
 // Se scrivesse all'import, il controllo piu' in basso riscriverebbe il file che
 // sta per confrontare e sarebbe verde per costruzione (8/8).
 import { costruisciLista, PERCORSO_LISTA } from "./genera-lista.mjs";
+// Stessa guardia, stesso motivo: `numeri-stato.mjs` riscrive `docs/STATO.html`
+// SOLO se lo si esegue, mai all'import. Qui si rigenerano le cifre in memoria e
+// si confrontano con quelle sul disco (23/8).
+import {
+  applicaNumeri,
+  numeriDerivati,
+  PERCORSO_STATO,
+} from "./numeri-stato.mjs";
 
 const root = process.cwd();
 const read = (path) => readFileSync(resolve(root, path), "utf8");
@@ -5131,6 +5139,67 @@ check(
 check(
   read("package.json").includes('"lista":'),
   "il comando che ripara la lista esiste (npm run lista)",
+);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LE CIFRE DI docs/STATO.html NON SI RICOPIANO PIU' A MANO (23/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// Nella notte fra il 22 e il 23 agosto TRE agenti diversi hanno aggiornato a
+// mano gli stessi numeri di `docs/STATO.html` — le prove e2e da 211 a 212 a
+// 213, le suite del browser da 21 a 22 a 23 — e uno di loro ha dovuto
+// risolvere un conflitto proprio su quel file. Ogni volta il numero era gia'
+// DERIVATO da un cancello, e poi ricopiato da una persona.
+//
+// Il documento porta scritta la sua regola: «un numero che nessuno deriva non
+// si scrive». Era rispettata dalla mano, non dalla macchina — cioe' era una
+// buona intenzione senza esecutore, esattamente come `docs/DOVE-SIAMO.md`
+// prima dell'8/8. La differenza con la lista e' che STATO.html non si puo'
+// rigenerare intero: e' prosa scritta per una persona. Quindi si rigenerano le
+// CIFRE, ognuna agganciata al testo che la circonda, e la prosa non si tocca.
+//
+// ── PERCHE' UNA VOCE PER NUMERO E NON UN CONFRONTO SOLO ──
+// Il confronto del file intero (come per DOVE-SIAMO) direbbe «diverso» e non
+// «dove»: su un documento di novecento righe e' un rosso che costa mezz'ora
+// per capire cosa correggere. Qui ogni cifra ha il suo rigo, con quello che
+// c'e' scritto, quello che dovrebbe esserci e il comando che lo deriva.
+//
+// ⚠️ E se un'ancora smette di agganciare, `applicaNumeri` LANCIA invece di
+// tacere: e' il difetto di famiglia di questi strumenti — la prosa cambia, il
+// `replace` non trova niente, non succede niente, e il gate resta verde su un
+// numero che nessuno aggiorna piu'. Una sonda che dichiara di non vedere vale
+// piu' di una che tace.
+// ⚠️ Una cifra per volta, ognuna nel suo try: un'ancora rotta e' un rosso, non
+// un interruttore che spegne gli altri otto controlli. La prima stesura
+// avvolgeva tutto il ciclo e una sola prosa cambiata faceva sparire dal
+// rapporto le altre cifre — cioe' un difetto ne nascondeva altri, che e' il
+// difetto che si sta cercando di togliere da questo documento.
+const statoSuDisco = read(PERCORSO_STATO);
+for (const voce of numeriDerivati()) {
+  let numero;
+  try {
+    [numero] = applicaNumeri(statoSuDisco, [voce]).esiti;
+  } catch (errore) {
+    check(
+      false,
+      `${PERCORSO_STATO} · ${voce.chiave} (${voce.dove}): ${errore.message.split("\n")[0]}`,
+    );
+    continue;
+  }
+  check(
+    numero.ok,
+    `${PERCORSO_STATO} · ${numero.chiave} (${numero.dove}): ` +
+      (numero.ok
+        ? `${numero.valore}, derivato`
+        : `dice ${numero.scritto}, e' ${numero.valore} — lo deriva ${numero.comando}; si ripara con «npm run lista»`),
+  );
+}
+// E il comando che ripara esiste davvero, come per la lista: un'istruzione
+// sbagliata dentro un errore costa piu' dell'errore.
+check(
+  read("package.json").includes("node scripts/numeri-stato.mjs"),
+  "il comando che ripara le cifre di STATO.html esiste (npm run lista)",
 );
 
 // La ricerca legale e le istruzioni di Marco non devono tornare a essere due
