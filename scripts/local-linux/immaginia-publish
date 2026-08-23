@@ -13,6 +13,7 @@ if [[ ${IMMAGINIA_PUBLISH_TEST_MODE:-} == 1 && "$script_path" != "$INSTALLED_PAT
   # Nei test il generatore di report è facoltativo: senza di lui il log si
   # conserva lo stesso e la corsa non cambia di una virgola.
   readonly REPORT_BIN=${IMMAGINIA_PUBLISH_REPORT_BIN:-}
+  readonly VERIFICA=${IMMAGINIA_PUBLISH_VERIFICA:-$(dirname -- "$script_path")/verifica-deploy.mjs}
 else
   readonly REPO=/home/immaginia/workspace/immaginia
   readonly RUN=/home/immaginia/bin/immaginia-run
@@ -21,6 +22,7 @@ else
   readonly STATE_DIR=/home/immaginia/.local/state/immaginia
   readonly SEMAFORO=$REPO/scripts/semaforo-pubblicazione.mjs
   readonly REPORT_BIN=/home/immaginia/bin/publish-run-report.mjs
+  readonly VERIFICA=/home/immaginia/bin/verifica-deploy.mjs
 fi
 readonly DAILY_STATE="$STATE_DIR/last-daily-push"
 readonly RUNS_DIR="$STATE_DIR/runs"
@@ -72,6 +74,12 @@ cd "$REPO"
 [[ $(git branch --show-current) == main ]] || die "il branch corrente non e main"
 [[ -z $(git status --porcelain) ]] || die "working tree non pulito; creare prima i commit locali"
 [[ $(git remote get-url origin) == git@github.com:MarcoDeliaBot/immaginia.git ]] || die "origin inatteso"
+
+# Il passo [4/4] vive in un file a parte, e se manca (installazione a meta',
+# copia vecchia in ~/bin) e' meglio scoprirlo ADESSO che dopo il push: un push
+# gia' fatto non si ritira, e la corsa finirebbe rossa per un motivo che non
+# ha niente a che vedere con la pubblicazione.
+[[ -r "$VERIFICA" ]] || die "manca il passo di verifica ($VERIFICA); reinstallare con install-publish-tools"
 
 today=$(date '+%F')
 if [[ "$verify_only" == false && "$mode" == daily && -r "$DAILY_STATE" && $(<"$DAILY_STATE") == "$today" ]]; then
@@ -257,8 +265,30 @@ segnala_passo push
 printf 'PROGRESSO inizio push %s\n' "$(adesso)"
 git push origin HEAD:main
 printf 'PROGRESSO fine push %s esito=0\n' "$(adesso)"
+commit_spinto=$(git rev-parse HEAD)
 if [[ "$mode" == daily ]]; then
   mkdir -p -- "$STATE_DIR"
   printf '%s\n' "$today" > "$DAILY_STATE"
 fi
-printf 'PUSH_OK=%s\n' "$(git rev-parse HEAD)"
+printf 'PUSH_OK=%s\n' "$commit_spinto"
+
+# ── [4/4] SPINGERE NON E' PUBBLICARE (23/8) ───────────────────────────────────
+# Fino a oggi il comando finiva qui e dichiarava vittoria. Il 23 agosto alle
+# 00:39 una spinta e' arrivata su GitHub — chiesto a GitHub, non dedotto — e
+# Vercel non ha costruito niente: nessun deploy riuscito, nessuno fallito,
+# nessuno in coda. Il sito ha continuato a servire il codice di quattordici ore
+# prima, e nessuno se n'e' accorto, perche' il silenzio somigliava al successo.
+#
+# PUBBLICARE E' QUANDO IL SITO SERVE QUEL COMMIT, e adesso il numero lo deriva
+# il cancello: si chiede a `/api/health` quale commit sta rispondendo, e se non
+# e' il nostro si chiama il salvagente; se non lo e' nemmeno dopo, si esce
+# ROSSO. Il push resta fatto e il marker giornaliero pure — il push e' davvero
+# avvenuto, e fingere il contrario aprirebbe la porta a un secondo push.
+# Quello che cambia e' che il comando non dice piu' «fatto» quando non lo e'.
+segnala_passo verifica
+printf 'PROGRESSO inizio verifica %s\n' "$(adesso)"
+stato_passo=0
+node "$VERIFICA" --commit "$commit_spinto" || stato_passo=$?
+printf 'PROGRESSO fine verifica %s esito=%s\n' "$(adesso)" "$stato_passo"
+[[ "$stato_passo" -eq 0 ]] || exit "$stato_passo"
+printf 'PUBBLICATO_ONLINE=%s\n' "$commit_spinto"

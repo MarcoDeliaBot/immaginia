@@ -82,6 +82,61 @@ sudo -n -u immaginia /home/immaginia/bin/immaginia-run \
 La suite usa solo fixture temporanee e comandi finti: non accede a GitHub e non
 puo' scrivere il marker operativo o eseguire un push reale.
 
+### Il passo [4/4]: spingere non e' pubblicare
+
+Il 23 agosto 2026, alle 00:39, una spinta e' arrivata su GitHub — chiesto a
+GitHub, non dedotto: `git ls-remote` rispondeva col commit nuovo. Vercel non ha
+costruito niente: nessun deploy riuscito, nessuno fallito, nessuno in coda. Il
+sito ha continuato a servire il codice di quattordici ore prima, e nessuno se
+n'e' accorto. E' un avviso perso fra GitHub e Vercel: capita, e non lascia
+traccia.
+
+Il difetto pero' era nostro: `immaginia-publish` finiva a `git push` e
+dichiarava vittoria. **Pubblicare e' quando il sito serve quel commit**, e ora
+il numero lo deriva il comando invece di darlo per scontato. Dopo il push:
+
+1. chiede a `https://www.immaginia.com/api/health` quale commit sta servendo —
+   il campo si chiama `revision` e nasce da `VERCEL_GIT_COMMIT_SHA`, cioe' la
+   build che ha risposto a quella richiesta;
+2. se dopo sei minuti non e' ancora il nostro, chiama **una volta sola** il
+   salvagente: l'indirizzo di deploy di Vercel, che avvia una costruzione da
+   `main`;
+3. se dopo altri sei minuti non lo e' ancora, **esce con codice diverso da zero
+   e un riquadro a tutta larghezza**. Un'uscita `0` con scritto «attenzione» in
+   mezzo al log e' silenzio, ed e' il silenzio ad aver causato il guasto.
+
+A verifica riuscita il log porta `PUBBLICATO_ONLINE=<commit>`; il push e il
+marker giornaliero restano fatti anche se la verifica fallisce, perche' il push
+e' davvero avvenuto e fingere il contrario aprirebbe la porta a un secondo push.
+
+⚠️ **`revision` porta 12 caratteri, `git rev-parse HEAD` ne da' 40.** Il
+confronto e' sulle prime 12 di entrambi; una prova esiste apposta per questo
+caso, perche' un confronto fra stringhe intere direbbe «non e' arrivato» per
+sempre, anche a pubblicazione perfettamente riuscita.
+
+**Il salvagente e' un segreto e sta fuori dal repository.** Il file e' in
+formato `git config`:
+
+```bash
+git config --file /home/immaginia/.immaginia-deploy-hook --get vercel.hook
+```
+
+Deve essere leggibile dall'utente **`immaginia`** (permessi `600`, proprietario
+`immaginia`): il publisher gira come lui, e una copia in `/home/marco` con
+permessi `600` di `marco` per lui non esiste. Se il file manca o e' vuoto la
+verifica funziona lo stesso e si limita a gridare piu' forte: un salvagente
+assente non deve mai impedire una pubblicazione. L'indirizzo non va scritto nel
+codice, nel log, nel rapporto o in una conversazione.
+
+Le prove del passo — sito che risponde subito, sito svegliato dal salvagente,
+sito che non cambia mai, sito che non risponde affatto, file del salvagente
+assente, e i 40 caratteri contro i 12 — fingono il sito con un server HTTP
+locale e non chiamano mai Vercel:
+
+```bash
+npm run test:verifica-deploy
+```
+
 ### Pannello Admin, anteprime e orario automatico
 
 Il pannello **Pubblicazione da Linux** e' il punto di comando leggibile. Mostra

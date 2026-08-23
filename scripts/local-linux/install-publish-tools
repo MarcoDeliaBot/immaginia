@@ -17,6 +17,7 @@ readonly FILES=(
   immaginia-publish-agent
   immaginia-publish-agent-configure
   publish-run-report.mjs
+  verifica-deploy.mjs
 )
 
 for file in "${FILES[@]}"; do
