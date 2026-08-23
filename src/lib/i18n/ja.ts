@@ -2566,4 +2566,10 @@ export const ja: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} があなたの連絡リクエストを承諾しました",
   "nav.contatti": "連絡のリクエスト",
   "account.contatti.errore": "うまくいきませんでした。もう一度お試しください。",
+  "ctx.fillImage.clipboard": "クリップボードから",
+  "ctx.fillImage.file": "パソコンのファイルから",
+  "ctx.fillImage.project": "プロジェクトにある写真から",
+  "ctx.fillImage.clipboardAsk": "今すぐ Ctrl+V（または ⌘V） を押してください。コピーした画像が図形の中に入ります。",
+  "ctx.fillImage.clipboardEmpty": "クリップボードに画像がありません。1枚コピーしてからもう一度試してください。",
+  "ctx.fillImage.failed": "この写真を図形の中に入れられませんでした。",
 };

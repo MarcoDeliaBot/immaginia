@@ -2654,4 +2654,10 @@ export const et: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} võttis sinu kontaktitaotluse vastu",
   "nav.contatti": "Kontaktitaotlused",
   "account.contatti.errore": "Ei õnnestunud. Proovi uuesti.",
+  "ctx.fillImage.clipboard": "Lõikelaualt",
+  "ctx.fillImage.file": "Fail sinu arvutist",
+  "ctx.fillImage.project": "Foto, mis on juba projektis",
+  "ctx.fillImage.clipboardAsk": "Vajuta kohe Ctrl+V (või ⌘V): kopeeritud pilt läheb kujundi sisse.",
+  "ctx.fillImage.clipboardEmpty": "Lõikelaual pole pilti: kopeeri üks ja proovi uuesti.",
+  "ctx.fillImage.failed": "Ma ei saanud seda fotot kujundi sisse panna.",
 };

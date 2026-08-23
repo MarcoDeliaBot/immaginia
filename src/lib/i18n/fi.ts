@@ -2654,4 +2654,10 @@ export const fi: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} hyväksyi yhteydenottopyyntösi",
   "nav.contatti": "Yhteydenottopyynnöt",
   "account.contatti.errore": "Ei onnistunut. Yritä uudelleen.",
+  "ctx.fillImage.clipboard": "Leikepöydältä",
+  "ctx.fillImage.file": "Tiedosto tietokoneeltasi",
+  "ctx.fillImage.project": "Kuva, joka on jo projektissa",
+  "ctx.fillImage.clipboardAsk": "Paina nyt Ctrl+V (tai ⌘V): kopioitu kuva menee muodon sisään.",
+  "ctx.fillImage.clipboardEmpty": "Leikepöydällä ei ole kuvaa: kopioi jokin ja yritä uudelleen.",
+  "ctx.fillImage.failed": "En saanut tätä kuvaa muodon sisään.",
 };

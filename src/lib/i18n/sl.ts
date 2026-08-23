@@ -2654,4 +2654,10 @@ export const sl: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} je sprejel tvojo prošnjo za stik",
   "nav.contatti": "Prošnje za stik",
   "account.contatti.errore": "Ni uspelo. Poskusi znova.",
+  "ctx.fillImage.clipboard": "Iz odložišča",
+  "ctx.fillImage.file": "Datoteka iz tvojega računalnika",
+  "ctx.fillImage.project": "Fotografija, ki je že v projektu",
+  "ctx.fillImage.clipboardAsk": "Zdaj pritisni Ctrl+V (ali ⌘V): kopirana slika gre v obliko.",
+  "ctx.fillImage.clipboardEmpty": "V odložišču ni slike: kopiraj jo in poskusi znova.",
+  "ctx.fillImage.failed": "Te fotografije mi ni uspelo dati v obliko.",
 };

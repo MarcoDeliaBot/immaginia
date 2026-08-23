@@ -2654,4 +2654,10 @@ export const ga: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "Ghlac {name} le d'iarratas teagmhála",
   "nav.contatti": "Iarratais teagmhála",
   "account.contatti.errore": "Níor oibrigh sé. Bain triail eile as.",
+  "ctx.fillImage.clipboard": "Ón ngearrthaisce",
+  "ctx.fillImage.file": "Comhad ó do ríomhaire",
+  "ctx.fillImage.project": "Grianghraf atá sa tionscadal cheana",
+  "ctx.fillImage.clipboardAsk": "Brúigh Ctrl+V (nó ⌘V) anois: rachaidh an íomhá chóipeáilte isteach sa chruth.",
+  "ctx.fillImage.clipboardEmpty": "Níl aon íomhá sa ghearrthaisce: cóipeáil ceann agus bain triail eile as.",
+  "ctx.fillImage.failed": "Níorbh fhéidir liom an grianghraf seo a chur isteach sa chruth.",
 };

@@ -2566,4 +2566,10 @@ export const ar: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "قبل {name} طلب التواصل الخاص بك",
   "nav.contatti": "طلبات التواصل",
   "account.contatti.errore": "لم ينجح. حاول مرة أخرى.",
+  "ctx.fillImage.clipboard": "من الحافظة",
+  "ctx.fillImage.file": "ملف من جهازك",
+  "ctx.fillImage.project": "صورة موجودة في المشروع",
+  "ctx.fillImage.clipboardAsk": "اضغط Ctrl+V (أو ⌘V) الآن: الصورة المنسوخة تدخل داخل الشكل.",
+  "ctx.fillImage.clipboardEmpty": "لا توجد صورة في الحافظة: انسخ واحدة وحاول مرة أخرى.",
+  "ctx.fillImage.failed": "لم أتمكّن من وضع هذه الصورة داخل الشكل.",
 };

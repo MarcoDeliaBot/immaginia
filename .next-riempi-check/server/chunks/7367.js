@@ -1,0 +1,1 @@
+"use strict";exports.id=7367,exports.ids=[7367],exports.modules={97367:(a,b,c)=>{c.d(b,{ruoloDiUtente:()=>f});var d=c(83062),e=c(14213);let f=async a=>{try{let b=(await e.db.execute((0,d.ll)`SELECT "role" FROM "user" WHERE "id" = ${a} LIMIT 1`)).rows;return b[0]?.role??null}catch(a){return console.error("[vendite] ruolo non leggibile",a),null}}}};

@@ -727,7 +727,13 @@ export interface Editor {
   /** Toglie la foto e lascia il contenitore: non cancella la cornice. */
   clearFrameImage: () => boolean;
   bakeFrameResize: (target: fabric.Object | undefined) => boolean;
-  fillShapeWithImage: (url: string) => boolean;
+  /**
+   * Mette la foto dentro la forma (o dentro i figli del gruppo). Torna `false`
+   * subito se la selezione non e' riempibile; `opzioni.fallito` scatta invece
+   * **dopo**, se la foto non si e' caricata — sono due guasti diversi e
+   * fino al 23/8 il secondo non lo diceva nessuno.
+   */
+  fillShapeWithImage: (url: string, opzioni?: { fallito?: () => void }) => boolean;
   clearShapeImageFill: () => void;
   startImageShift: () => boolean;
   zoomShapeImage: (factor: number) => void;

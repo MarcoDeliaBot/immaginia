@@ -1,0 +1,1 @@
+"use strict";exports.id=6056,exports.ids=[6056],exports.modules={66056:(a,b,c)=>{c.d(b,{scontoAllaCassa:()=>d});let d=({mesiMaturati:a,periodicita:b})=>{let c=Number.isFinite(a)?Math.floor(a):0;return c>0&&"mensile"===b?{tipo:"premio",mesi:c}:{tipo:"campo"}}}};

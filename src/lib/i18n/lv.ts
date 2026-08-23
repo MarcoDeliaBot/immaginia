@@ -2654,4 +2654,10 @@ export const lv: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} pieņēma tavu saziņas pieprasījumu",
   "nav.contatti": "Saziņas pieprasījumi",
   "account.contatti.errore": "Neizdevās. Mēģini vēlreiz.",
+  "ctx.fillImage.clipboard": "No starpliktuves",
+  "ctx.fillImage.file": "Fails no tava datora",
+  "ctx.fillImage.project": "Fotoattēls, kas jau ir projektā",
+  "ctx.fillImage.clipboardAsk": "Nospied Ctrl+V (vai ⌘V) tagad: kopētais attēls nonāks figūras iekšpusē.",
+  "ctx.fillImage.clipboardEmpty": "Starpliktuvē nav neviena attēla: nokopē kādu un mēģini vēlreiz.",
+  "ctx.fillImage.failed": "Neizdevās ievietot šo fotoattēlu figūrā.",
 };
