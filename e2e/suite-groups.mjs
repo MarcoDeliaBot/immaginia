@@ -96,6 +96,14 @@ export const GRUPPI_SUITE = {
     // browser, nessun server e nessuna porta. Durata misurata su questa
     // macchina: **tre secondi**.
     "test:e2e:tela-pixel",
+    // E il resto di `catalogs/` (23/8): le pastiglie di colore, le miniature
+    // dei filtri e le 155 righe dei caratteri — le altre tessere di quella
+    // cartella che MOSTRANO un effetto, e che `check-grafica.mjs` salta
+    // apposta perche' li' dentro i colori sono contenuto. Stessa parentela
+    // delle due qui sopra: pixel veri in un browser, nessun server e nessuna
+    // porta (i caratteri arrivano da `node_modules` via `page.route`, non
+    // dalla rete). Durata misurata su questa macchina: **otto secondi**.
+    "test:e2e:cataloghi-pixel",
   ],
 
   // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
