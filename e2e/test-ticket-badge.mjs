@@ -2,6 +2,7 @@
 // porta il numero di ticket aperti e si aggiorna da solo. API mockate.
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
+import { TEMI, controllaTema, preparaTema, schemaDi } from "./tema-sonda.mjs";
 
 const ok = [];
 const ko = [];
@@ -17,8 +18,21 @@ const browser = await chromium.launch({
 });
 
 /** Apre /admin con un conteggio ticket mockato e ritorna la pagina. */
-const openAdmin = async (counts) => {
-  const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+/**
+ * ⚠️ `tema` e' arrivato il 23/8. Prima non c'era, quindi ogni corsa apriva la
+ * console senza dichiarare niente («sistema» -> giorno) e il colore del pallino
+ * veniva confrontato col token **solo alla luce**. Il valore predefinito e'
+ * `null`, cioe' «come prima»: i blocchi nati di giorno continuano a girare
+ * esattamente com'erano.
+ */
+const openAdmin = async (counts, tema = null) => {
+  const page = await browser.newPage({
+    viewport: { width: 1400, height: 1000 },
+    ...(tema ? { colorScheme: schemaDi(tema) } : {}),
+  });
+  // Il tema si scrive PRIMA della navigazione, dove lo legge il prodotto: a
+  // pagina aperta e' una corsa contro l'idratazione, e si perde sotto carico.
+  if (tema) await preparaTema(page, tema, BASE_URL);
   const state = { counts, calls: 0 };
   await page.route("**/api/admin/**", (route) => {
     const url = new URL(route.request().url());
@@ -79,12 +93,32 @@ try {
     await page.close();
   }
 
-  // ── 3. Priorità alta → rosso, senza aggiungere un secondo numero ──
-  {
-    const { page } = await openAdmin({ open: 4, working: 0, urgent: 2 });
+  // ── 3. Priorità alta → rosso, senza aggiungere un secondo numero, NEI DUE TEMI ──
+  //
+  // ⚠️ FINO AL 23/8 QUESTO CONFRONTO GIRAVA SOLO DI GIORNO, e non era scritto.
+  // Il pallino si confronta col token `--adm-danger-pieno`, che nei due temi ha
+  // due valori diversi: guardarne uno solo vuol dire non sapere niente
+  // dell'altro. Il difetto che questo blocco esiste per prendere — «la classe
+  // c'e' ma non arriva a dipingere niente» — puo' benissimo capitare in un tema
+  // e non nell'altro, ed e' proprio il caso che sarebbe passato liscio.
+  //
+  // Il giorno gira per primo: la controprova notturna confronta `--background`
+  // con quello letto di giorno sulla stessa pagina.
+  const fondiDiGiorno = new Map();
+  for (const tema of TEMI) {
+    const { page } = await openAdmin({ open: 4, working: 0, urgent: 2 }, tema.nome);
     await page.waitForSelector('[data-testid="admin-ticket-badge"]', { timeout: 10_000 });
+
+    const { sbagliati } = await controllaTema(page, tema.nome, fondiDiGiorno, "/admin");
+    if (sbagliati.length) {
+      // Nessun colore e' affidabile: si dice, e non si misura.
+      check(false, `[${tema.nome}] TEMA NON APPLICATO — ${sbagliati.join(" · ")}`);
+      await page.close();
+      continue;
+    }
+
     const badge = page.locator('[data-testid="admin-ticket-badge"]');
-    check((await badge.getAttribute("data-urgent")) === "true", "la priorità alta è segnalata");
+    check((await badge.getAttribute("data-urgent")) === "true", `[${tema.nome}] la priorità alta è segnalata`);
     // ⚠️ RISCRITTA L'8/8, con la conversione della console ai token.
     // Cercava «bg-red-600» dentro l'attributo class, cioe' il NOME di un
     // colore: quel nome non esiste piu' e la prova e' diventata rossa senza che
@@ -110,11 +144,11 @@ try {
     });
     check(
       dipinto.sfondo === dipinto.atteso,
-      `e si vede: il pallino e' dipinto col rosso del tema (${dipinto.sfondo})`,
+      `[${tema.nome}] e si vede: il pallino e' dipinto col rosso del tema (${dipinto.sfondo})`,
     );
     check(
       (await badge.textContent()).includes("4"),
-      "il numero resta quello degli aperti, non si somma",
+      `[${tema.nome}] il numero resta quello degli aperti, non si somma`,
     );
     await page.close();
   }

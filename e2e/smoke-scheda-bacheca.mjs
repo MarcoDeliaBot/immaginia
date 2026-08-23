@@ -20,6 +20,7 @@
 import { chromium } from "playwright";
 
 import { BASE_URL } from "./e2e-base.mjs";
+import { TEMI, cambiaTema, controllaTema } from "./tema-sonda.mjs";
 
 const fallite = [];
 const check = (c, m) => {
@@ -348,17 +349,59 @@ try {
     "e si vede subito",
   );
 
-  // ═══ IL CONTRASTO SUL FONDO SCURO ════════════════════════════════════════
+  // ═══ IL CONTRASTO SUL FONDO SCURO, NEI DUE TEMI ══════════════════════════
   // Marco: «le scritte condividi e tutte le bacheche non si vedono». Su viola
   // `text-primary` e `text-slate-700` sono invisibili.
-  const colore = await pg.evaluate(() => {
-    const l = document.querySelector('[data-testid="board-tutte"]');
-    return l ? getComputedStyle(l).color : "";
-  });
-  check(
-    /255,\s*255,\s*255/.test(colore),
-    `su sfondo scuro «Tutte le bacheche» e' bianco, non viola su viola (${colore})`,
-  );
+  //
+  // ⚠️ FINO AL 23/8 SI GUARDAVA UN TEMA SOLO, e non era scritto da nessuna
+  // parte. Questa prova apre la pagina senza dichiarare niente, quindi prende
+  // «sistema» -> GIORNO: il bianco su viola veniva verificato alla luce e mai
+  // al buio. La fascia e' viola in tutti e due i temi, ma il colore del TESTO
+  // no — basta una variante `dark:` scritta a mano perche' di notte diventi
+  // un'altra cosa, ed e' esattamente la famiglia di difetto che questo blocco
+  // esiste per prendere.
+  //
+  // Il giorno gira per primo: la controprova notturna confronta `--background`
+  // con quello letto di giorno sulla stessa pagina. Le due braccia della
+  // controprova sono spiegate in `e2e/tema-sonda.mjs`.
+  //
+  // ⚠️ QUESTA PASSATA E' PIU' STRETTA DELLO SCENARIO CHE LA OSPITA, E VA DETTO:
+  // la pagina viene riaperta a riposo, senza i passi che qui sopra la portano
+  // negli stati avanzati (righe spuntate, matitina aperta, condivisione). Quegli
+  // stati, di notte, restano non misurati.
+  // ⚠️ SI RIUSA LA STESSA PAGINA, e non se ne apre una nuova: le finte risposte
+  // del server stanno su `pg` (`pg.route(...)`), quindi un contesto nuovo
+  // vedrebbe una bacheca che non arriva mai — provato il 23/8, trenta secondi
+  // di attesa e un TimeoutError. Una ricarica invece tiene le rotte e rifa'
+  // girare lo script d'avvio del tema, che e' l'unica cosa che serve.
+  const fondiDiGiorno = new Map();
+  for (const tema of TEMI) {
+    await cambiaTema(pg, tema.nome, BASE_URL);
+    await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+    await pg.waitForSelector('[data-testid="board-tutte"]', { timeout: 30_000 });
+
+    const { sbagliati } = await controllaTema(pg, tema.nome, fondiDiGiorno, "/dev/bacheca-preview");
+    if (sbagliati.length) {
+      // Nessun colore e' affidabile: si dice, e non si misura.
+      check(false, `[${tema.nome}] TEMA NON APPLICATO — ${sbagliati.join(" · ")}`);
+      continue;
+    }
+
+    const colore = await pg.evaluate(() => {
+      const l = document.querySelector('[data-testid="board-tutte"]');
+      return l ? getComputedStyle(l).color : "";
+    });
+    check(
+      /255,\s*255,\s*255/.test(colore),
+      `[${tema.nome}] su sfondo scuro «Tutte le bacheche» e' bianco, non viola su viola (${colore})`,
+    );
+  }
+
+  // ⚠️ E si torna al giorno prima di proseguire: tutto il resto di questa prova
+  // e' nato di giorno e deve continuare a girare esattamente com'era.
+  await cambiaTema(pg, "giorno", BASE_URL);
+  await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="board-tutte"]', { timeout: 30_000 });
 
 
   // ═══ LA MATITINA: correggere una riga di «Da spuntare» (31/7) ═══════════

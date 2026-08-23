@@ -20,6 +20,25 @@
 // ⚠️ LE TRANSIZIONI SI SPENGONO PRIMA DI MISURARE. Una transizione da 0,14s
 // congelata a meta' restituisce un colore che non e' ne' quello di partenza ne'
 // quello di arrivo (gia' pagato l'8/8 sulla console).
+//
+// ── I PUNTI CIECHI DI QUESTA SONDA, DICHIARATI (23/8) ──
+// Il censimento del 23/8 ha trovato nove sonde dei colori cieche di notte, e
+// questa e' l'unica nata gia' con tutti e due i temi e con la sua controprova
+// in direzione negativa (punto 8: le due tavolozze devono dare numeri DIVERSI).
+// Quello che pero' non era scritto e' fin dove arriva:
+//
+// · SI MISURA UNA PAGINA-ARNESE, NON IL PRODOTTO. `/dev/tema` dipinge le coppie
+//   testo/fondo dichiarate con `data-coppia`: sono i token del tema messi uno
+//   accanto all'altro apposta. Che i token siano leggibili NON dice che lo siano
+//   le pagine — un colore Tailwind scritto a mano dentro una scheda scavalca il
+//   token e questa sonda non lo vede mai. Le pagine vere le guardano
+//   `test-contrasto-marketing.mjs` e `test-accessibility.mjs`.
+// · SI MISURA UNA SOLA LARGHEZZA (1280px). Le soglie WCAG dipendono dal corpo
+//   del testo, e i corpi scritti con `clamp()` cambiano con lo schermo.
+// · LE COPPIE SONO UN ELENCO SCRITTO A MANO. Un token nuovo che nessuno aggiunge
+//   a `/dev/tema` non entra in nessuna misura, e la sonda resta verde: e' la
+//   lezione del 27/7 sul gate SEO puntato alla sitemap — un controllo vede solo
+//   dove lo si punta.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 

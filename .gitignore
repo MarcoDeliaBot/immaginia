@@ -106,3 +106,7 @@ banco/**/revisione.html
 # Incarico 7 (23/8): la build isolata di questo cantiere sulla 3110, mentre
 # gli altri due agenti tengono le proprie cartelle e porte.
 .next-q7
+
+# 23/8: il censimento delle sonde cieche di notte gira sulla 3106 con la sua
+# cartella, mentre gli altri cantieri tengono le loro. Tre lavori, tre cartelle.
+.next-q2

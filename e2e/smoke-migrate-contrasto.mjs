@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 
 import { BASE_URL, launchOptions } from "./e2e-base.mjs";
+import { TEMI, cambiaTema, controllaTema } from "./tema-sonda.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // I RIQUADRI COLORATI DELLA CONSOLE SI LEGGONO, E HANNO IL COLORE GIUSTO (9/8)
@@ -31,6 +32,46 @@ import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 // ⚠️ E SI MISURA L'ELEMENTO RESO, non le variabili del tema. La prima stesura
 // leggeva i token da una pagina che il pannello **non conteneva**: sarebbe
 // rimasta verde con qualunque classe scritta nel componente.
+//
+// ── I DUE TEMI, E PERCHE' FINO AL 23/8 LA NOTTE ERA A META' (23/8) ──
+// Il giro sui temi c'era gia', ma scriveva `data-tema` a mano sul documento.
+// E' l'attributo giusto — la voce 132 lo ha reso globale — ma da solo fa girare
+// **solo** i token `--adm-*` di `admin-tema.css`. Misurato il 23/8 su questa
+// stessa pagina: con `data-tema="notte"` scritto a mano `--adm-bg` diventa
+// `oklch(0.168 …)`, ma `--background` resta `36 33% 97%` (il valore del GIORNO)
+// e la classe `dark` non c'e', quindi ogni `dark:` di Tailwind resta muto. Il
+// riquadro colorato era in tema notte; la pagina intorno no.
+//
+// ⚠️ E C'ERA UN SECONDO GUASTO, PEGGIORE PERCHE' INTERMITTENTE. Scrivere
+// l'attributo a mano e' una CORSA contro l'idratazione, e la si perde quando la
+// macchina e' carica. Misurato il 23/8: scritto `data-tema="notte"` subito dopo
+// `domcontentloaded`, tre secondi dopo il documento e' tornato a
+// `data-tema="giorno"` da solo — `TemaProvider` idrata e riapplica la scelta
+// ricordata («sistema» -> giorno), cancellando la scrittura senza un errore da
+// nessuna parte. Su macchina scarica l'idratazione finisce prima e la scrittura
+// regge; sotto carico no. La prova: nella corsa di riferimento del 23/8, con
+// sette sonde insieme sullo stesso server, il giro «scuro» ha misurato
+// rgb 221 235 226 — il VERDE CHIARO DEL GIORNO — e ha stampato OK; da sola, la
+// stessa identica revisione misurava rgb 36 46 55. Una sonda che dice il vero
+// solo quando nessuno la disturba non e' una sonda: e' un dado.
+// Il cookie piu' la ricarica non hanno questa corsa, perche' il tema c'e' gia'
+// nell'HTML che arriva dal server.
+//
+// Adesso il tema si scrive dove lo scrive il prodotto — `localStorage` piu' il
+// cookie `immaginia.tema`, gli unici due posti che legge
+// `src/lib/tema/nucleo.ts` — e si RICARICA, perche' lo script d'avvio gira una
+// volta sola in cima al `<body>`. Prima di leggere un numero si controlla che
+// il tema sia arrivato, sul documento E sul CSS: le due braccia sono spiegate
+// in `e2e/tema-sonda.mjs`, e non si ricopiano qui perche' una copia invecchia.
+//
+// ── I PUNTI CIECHI CHE RESTANO, DICHIARATI ──
+// · si guarda **un solo riquadro**, quello della migrazione: gli altri pannelli
+//   della console hanno la loro sonda in `smoke-admin-ui.mjs`;
+// · si guarda **una sola larghezza** (1200px): le soglie WCAG dipendono dal
+//   corpo del testo, e i corpi scritti con `clamp()` cambiano con lo schermo;
+// · il fondo si prende dal primo antenato opaco, quindi un gradiente o
+//   un'immagine sotto il testo non vengono composti — si legge il colore
+//   piatto, non il pixel sotto la lettera.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const fallite = [];
@@ -156,6 +197,32 @@ const misura = () =>
 
 const r2 = (n) => Math.round(n * 100) / 100;
 
+/**
+ * Il token `--background` letto di giorno: e' il metro con cui la notte
+ * dimostra di essere un'altra tavolozza. Per questo il giorno gira PRIMA.
+ */
+const fondiDiGiorno = new Map();
+/** Quali temi sono stati misurati davvero: se ne manca uno, e' rosso in fondo. */
+const temiVisti = new Set();
+
+/**
+ * ⚠️ IL PULSANTE C'E' MOLTO PRIMA DI FUNZIONARE, e non basta aspettarlo.
+ * `waitForSelector` torna sull'HTML che arriva dal server; se React non ha
+ * ancora idratato, il clic parte, non fa niente, e la prova aspetta per venti
+ * secondi un riquadro che non nascera' mai. Sotto carico succede davvero: il
+ * 23/8, con undici sonde insieme sullo stesso server, questa prova e' caduta
+ * proprio qui — ed e' una caduta che il ricarico del tema ha reso possibile,
+ * perche' prima la pagina restava idratata da inizio corsa.
+ * Si aspetta quindi il GESTORE, non l'elemento.
+ */
+const attendiPulsanteVivo = () =>
+  pg.waitForFunction(() => {
+    const b = document.querySelector('[data-testid="demo-migrazione"] button');
+    if (!b) return false;
+    const props = Object.keys(b).find((k) => k.startsWith("__reactProps$"));
+    return Boolean(props && typeof b[props]?.onClick === "function");
+  }, null, { timeout: 45_000 });
+
 try {
   await pg.goto(`${BASE_URL}/dev/admin-ui`, {
     waitUntil: "domcontentloaded",
@@ -163,12 +230,22 @@ try {
   });
   await pg.waitForSelector('[data-testid="demo-migrazione"]', { timeout: 30_000 });
 
-  for (const tema of ["scuro", "chiaro"]) {
-    await pg.evaluate((t) => {
-      // Voce 132: l'attributo del tema e' globale (`data-tema`), non piu' della
-      // sola console; e i suoi valori sono «giorno» e «notte».
-      document.documentElement.setAttribute("data-tema", t === "chiaro" ? "giorno" : "notte");
-    }, tema);
+  for (const tema of TEMI) {
+    // ⚠️ Il tema si scrive e POI si ricarica: a pagina aperta lo script d'avvio
+    // ha gia' girato, e scrivere il cookie dopo non fa niente.
+    await cambiaTema(pg, tema.nome, BASE_URL);
+    await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+    await pg.waitForSelector('[data-testid="demo-migrazione"]', { timeout: 30_000 });
+    await attendiPulsanteVivo();
+
+    const { sbagliati } = await controllaTema(pg, tema.nome, fondiDiGiorno, "/dev/admin-ui");
+    if (sbagliati.length) {
+      // Nessun numero e' affidabile: si dice, e non si misura. «Di notte e'
+      // tutto verde» detto da una pagina chiara e' la peggiore delle bugie.
+      check(false, `tema ${tema.nome}: NON APPLICATO — ${sbagliati.join(" · ")}`);
+      continue;
+    }
+    temiVisti.add(tema.nome);
 
     for (const s of STATI) {
       stato = s;
@@ -181,21 +258,21 @@ try {
       // token, e proprio per questo dicono se la sonda funziona ancora.
       check(
         r2(m.biancoSuNero) === 21 && Math.abs(m.grigioSuBianco - 4.54) < 0.02,
-        `[${tema}/${s.nome}] controlli positivi: 21,00 e ${r2(m.grigioSuBianco)}`,
+        `[${tema.nome}/${s.nome}] controlli positivi: 21,00 e ${r2(m.grigioSuBianco)}`,
       );
 
       const [r, g, b] = m.sfondoRgb;
       check(
         m.vicini[0].nome === s.accento,
-        `[${tema}/${s.nome}] il fondo assomiglia al ${s.descrizione} e non ad altro ` +
+        `[${tema.nome}/${s.nome}] il fondo assomiglia al ${s.descrizione} e non ad altro ` +
           `(rgb ${r} ${g} ${b} → ${m.vicini.map((v) => v.nome.replace("--adm-", "") + " " + r2(v.coseno)).join(", ")})`,
       );
 
-      check(m.testi.length > 0, `[${tema}/${s.nome}] c'e' del testo da misurare (${m.testi.length})`);
+      check(m.testi.length > 0, `[${tema.nome}/${s.nome}] c'e' del testo da misurare (${m.testi.length})`);
       const illeggibili = m.testi.filter((t) => t.contrasto < 4.5);
       check(
         illeggibili.length === 0,
-        `[${tema}/${s.nome}] tutto il testo si legge (peggiore: ${r2(Math.min(...m.testi.map((t) => t.contrasto)))})${
+        `[${tema.nome}/${s.nome}] tutto il testo si legge (peggiore: ${r2(Math.min(...m.testi.map((t) => t.contrasto)))})${
           illeggibili.length ? " — " + illeggibili.map((t) => `«${t.testo}» ${r2(t.contrasto)}`).join(", ") : ""
         }`,
       );
@@ -205,7 +282,11 @@ try {
   // La riga che spiega il numero: e' quella che risponde a «la migrazione ha
   // funzionato?» quando il conto non cambia, e si vede solo nello stato buono.
   stato = STATI[0];
-  await pg.evaluate(() => document.documentElement.setAttribute("data-tema", "notte"));
+  // ⚠️ Qui il tema non c'entra: si guardano due FRASI, non due colori. Prima si
+  // rimetteva `data-tema="notte"` a mano, e quella riga faceva credere che
+  // questo blocco misurasse la notte — non e' mai stato cosi'. Si resta nel
+  // tema in cui il giro ha lasciato la pagina, e non si scrive niente.
+  await attendiPulsanteVivo();
   await pg.locator('[data-testid="demo-migrazione"] button').first().click();
   await pg.waitForSelector('[data-testid="migrate-nota"]', { timeout: 20_000 });
   const verdetto = await pg.locator('[data-testid="migrate-verdetto"]').innerText();
@@ -219,6 +300,14 @@ try {
   );
 } finally {
   await browser.close();
+}
+
+// ⚠️ QUALI TEMI SONO STATI GUARDATI, SCRITTO A OGNI CORSA. Un tema che manca
+// non e' «tutto verde»: e' «non ho guardato», ed e' il modo in cui il punto
+// cieco del 22-23/8 e' rimasto invisibile per mesi.
+console.log(`\nTemi misurati davvero: ${[...temiVisti].join(", ") || "NESSUNO"}`);
+for (const t of TEMI) {
+  if (!temiVisti.has(t.nome)) fallite.push(`tema ${t.nome}: mai misurato — la sonda non ha guardato questo tema`);
 }
 
 console.log(

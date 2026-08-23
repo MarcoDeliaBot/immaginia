@@ -2,6 +2,7 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 
 import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { auditaPlannerDiNotte } from "./planner-notte.mjs";
 
 const VIEWPORTS = [
   { label: "telefono 320x568", width: 320, height: 568 },
@@ -178,6 +179,29 @@ for (const viewport of VIEWPORTS) {
       `${viewport.label}: nessuna violazione accessibilita grave`,
       blocking.map((violation) => violation.id).join(", "),
     );
+
+    // ── ⚠️ E LO STESSO AUDIT DI NOTTE (23/8) ────────────────────────────────
+    // Fino al 23/8 axe guardava lo Studio solo alla luce: la regola
+    // `color-contrast` non aveva mai visto la tavolozza scura, e non era scritto
+    // da nessuna parte. La passata notturna sta in `e2e/planner-notte.mjs`
+    // insieme ai suoi limiti dichiarati.
+    const notte = await auditaPlannerDiNotte(browser, BASE_URL, {
+      viewport: { width: viewport.width, height: viewport.height },
+    });
+    if (!notte.arrivato) {
+      // Nessun esito e' affidabile: si dice. «Di notte e' tutto verde» detto da
+      // una pagina chiara e' la peggiore delle bugie, perche' somiglia a una
+      // buona notizia.
+      check(false, `${viewport.label} · notte: TEMA NON APPLICATO`, notte.motivi.join(" · "));
+    } else {
+      // Zero nodi non e' «tutto verde»: e' «non ho guardato».
+      check(notte.nodi > 0, `${viewport.label} · notte: axe ha guardato lo Studio`, `${notte.nodi} nodi`);
+      check(
+        notte.bloccanti.length === 0,
+        `${viewport.label} · notte: nessuna violazione accessibilita grave`,
+        notte.bloccanti.map((v) => `${v.id} (${v.nodes.length})`).join(", "),
+      );
+    }
     check(pageErrors.length === 0, `${viewport.label}: nessun errore JavaScript`, pageErrors.join(" | "));
   } catch (error) {
     check(false, `${viewport.label}: prova completata`, String(error).slice(0, 220));

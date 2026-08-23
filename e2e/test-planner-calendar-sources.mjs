@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { auditaPlannerDiNotte } from "./planner-notte.mjs";
 
 const browser = await chromium.launch(launchOptions);
 const context = await browser.newContext({ viewport: { width: 1440, height: 960 } });
@@ -183,6 +184,25 @@ try {
   const blocking = accessibility.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical");
   if (blocking.length) console.error(JSON.stringify(blocking, null, 2));
   check(blocking.length === 0, "il pannello calendario non introduce problemi gravi di accessibilita");
+
+  // ── ⚠️ E LO STESSO AUDIT DI NOTTE (23/8) ────────────────────────────────
+  // Fino al 23/8 axe guardava lo Studio solo alla luce: la regola
+  // `color-contrast` non aveva mai visto la tavolozza scura, e non era scritto
+  // da nessuna parte. La passata notturna sta in `e2e/planner-notte.mjs`
+  // insieme ai suoi limiti dichiarati.
+  const notte = await auditaPlannerDiNotte(browser, BASE_URL, {
+    viewport: { width: 1440, height: 960 },
+    percorso: "/dev/dashboard-preview?plannerPlan=pro",
+  });
+  if (!notte.arrivato) {
+    check(false, `notte: TEMA NON APPLICATO — ${notte.motivi.join(" · ")}`);
+  } else {
+    check(notte.nodi > 0, `notte: axe ha guardato lo Studio (${notte.nodi} nodi)`);
+    check(
+      notte.bloccanti.length === 0,
+      `notte: lo Studio non introduce problemi gravi di accessibilita${notte.bloccanti.length ? " -> " + notte.bloccanti.map((v) => `${v.id} (${v.nodes.length})`).join(", ") : ""}`,
+    );
+  }
 
   const mobile = await context.newPage();
   await mobile.setViewportSize({ width: 390, height: 844 });
