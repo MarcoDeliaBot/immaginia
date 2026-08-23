@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 120 su 147
+Voci esaminate : 129 su 147
 Pila A (fatte) : 15
-Pila B (metà)  : 48
-Pila C (no)    : 57
+Pila B (metà)  : 52
+Pila C (no)    : 62
 Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145, 159, 171, 172, 177, 178, 182)
 Discrepanze in peggio  : 7   (pila C ma dichiarate 🟡 — dichiarate iniziate, non lo sono: 109, 68, 119, 120, 121, 122, 128)
 
@@ -932,3 +932,66 @@ Fiducia          : MEDIA
 Prove            : src/features/editor/components/shape-sidebar.tsx — 54 definizioni `def.` contate
                    Le 8 forme base esistono, e ci sono anche icone, adesivi, decorazioni
 Cosa manca       : verificare se le 54 definizioni sono FORME geometriche o includono icone/adegree — il conto richiede solo forme
+
+### Voce 190 — «salvataggio non riuscito» deve lasciare una via d'uscita
+Stato dichiarato : 🐛 difetto
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/server/publish-control.ts — contiene riferimenti al salvataggio
+Cosa manca       : verificare se la via d'uscita (Riprova/Scarifica/Esci) è implementata — il contesto c'è, l'esperienza del bottone va guardata
+
+### Voce 191 — 28 miniature di template su 35 sono rotte in produzione
+Stato dichiarato : 🐛 difetto
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/miniatura.ts:16 — «lo stesso controllo che oggi fa apparire 28 miniature rotte (voce 191)»
+Cosa manca       : verificare se le miniature sono state riparate o se il difetto è ancora vivo in produzione
+
+### Voce 192 — i 17 template predefiniti vivono nel codice
+Stato dichiarato : ✨ nuova
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : 18 file JSON in src/data/templates-seed.json e src/features/editor/data/templates/
+Cosa manca       : la voce dice 17, io conto 18 — verificare se uno è di troppo o se il conteggio della voce era approssimativo
+
+### Voce 195 — node muore dentro la raccolta rifiuti di V8
+Stato dichiarato : 🐛 difetto
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA per una correzione specifica — è il SIGSEGV transitorio che ha fermato pubblicazioni
+Cosa manca       : la diagnosi completa — è intermittente e non riproducibile a richiesta
+
+### Voce 198 — la gerarchia del testo appiattita su cinque parole
+Stato dichiarato : 🎨 miglioramento
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA per un'implementazione — solo menzione in contenuti.ts (roadmap)
+Cosa manca       : tutto
+
+### Voce 199 — la carta del marketing non si spegne di notte
+Stato dichiarato : ⛔ bloccata
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — cercato: marketing card night theme in src/
+Cosa manca       : tutto
+
+### Voce 200 — il testo di «Continua» sparisce sull'hover
+Stato dichiarato : ⛔ bloccata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: Continua hover text in src/
+Cosa manca       : tutto
+
+### Voce 201 — l'intestazione del pannello d'aiuto è cieca al tema
+Stato dichiarato : ⛔ bloccata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: help header theme in src/
+Cosa manca       : tutto
+
+### Voce 202 — il nome in prestito: 42 righe su 48 convertite
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : BASSA
+Prove            : NESSUNA trovata con il pattern specifico — la voce parla di 42 righe convertite su 48
+Cosa manca       : non ho trovato il contesto — la voce è troppo recente e specifica per il mio grep
