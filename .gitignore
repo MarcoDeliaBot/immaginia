@@ -95,3 +95,10 @@ banco/**/revisione.html
 # Notte del 22/8: la build isolata di questo cantiere, mentre altri due
 # agenti tengono le proprie su altre porte.
 .next-notte4
+
+# caccia 108 (22-23/8): la sonda del contrasto INTERNO va provata contro un
+# server di produzione suo, sulla 3104, mentre gli altri tengono `.next` e le
+# porte basse. Senza questa riga la cartella resta fuori dal controllo di
+# versione ma DENTRO l'albero, e prima o poi qualcuno la raccoglie con un
+# `git add -A` — che su questo clone è già costato un ramo rosso due volte.
+.next-108
