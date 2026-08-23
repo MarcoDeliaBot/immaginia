@@ -2566,4 +2566,10 @@ export const zh: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} 接受了你的联系请求",
   "nav.contatti": "联系请求",
   "account.contatti.errore": "没有成功。再试一次。",
+  "ctx.fillImage.clipboard": "从剪贴板",
+  "ctx.fillImage.file": "电脑里的文件",
+  "ctx.fillImage.project": "项目里已有的照片",
+  "ctx.fillImage.clipboardAsk": "现在按 Ctrl+V（或 ⌘V）：复制的图片会进入形状里。",
+  "ctx.fillImage.clipboardEmpty": "剪贴板里没有图片：先复制一张再试一次。",
+  "ctx.fillImage.failed": "没能把这张照片放进形状里。",
 };

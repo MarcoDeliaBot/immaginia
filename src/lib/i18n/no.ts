@@ -2654,4 +2654,10 @@ export const no: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} har tatt imot kontaktforespørselen din",
   "nav.contatti": "Kontaktforespørsler",
   "account.contatti.errore": "Det gikk ikke. Prøv igjen.",
+  "ctx.fillImage.clipboard": "Fra utklippstavlen",
+  "ctx.fillImage.file": "En fil fra datamaskinen din",
+  "ctx.fillImage.project": "Et bilde som allerede er i prosjektet",
+  "ctx.fillImage.clipboardAsk": "Trykk Ctrl+V (eller ⌘V) nå: det kopierte bildet havner inni formen.",
+  "ctx.fillImage.clipboardEmpty": "Det er ingen bilder på utklippstavlen: kopier ett og prøv igjen.",
+  "ctx.fillImage.failed": "Jeg klarte ikke å legge dette bildet inni formen.",
 };

@@ -2654,4 +2654,10 @@ export const hu: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} elfogadta a kapcsolatfelvételi kérésedet",
   "nav.contatti": "Kapcsolatfelvételi kérések",
   "account.contatti.errore": "Nem sikerült. Próbáld újra.",
+  "ctx.fillImage.clipboard": "A vágólapról",
+  "ctx.fillImage.file": "Fájl a számítógépedről",
+  "ctx.fillImage.project": "Egy kép, ami már a projektben van",
+  "ctx.fillImage.clipboardAsk": "Nyomj most Ctrl+V-t (vagy ⌘V-t): a másolt kép bekerül az alakzatba.",
+  "ctx.fillImage.clipboardEmpty": "A vágólapon nincs kép: másolj egyet, és próbáld újra.",
+  "ctx.fillImage.failed": "Nem sikerült betennem ezt a képet az alakzatba.",
 };

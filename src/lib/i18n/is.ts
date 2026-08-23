@@ -2654,4 +2654,10 @@ export const is: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} samþykkti tengslabeiðnina þína",
   "nav.contatti": "Tengslabeiðnir",
   "account.contatti.errore": "Það tókst ekki. Reyndu aftur.",
+  "ctx.fillImage.clipboard": "Af klippiborðinu",
+  "ctx.fillImage.file": "Skrá úr tölvunni þinni",
+  "ctx.fillImage.project": "Mynd sem er þegar í verkefninu",
+  "ctx.fillImage.clipboardAsk": "Ýttu á Ctrl+V (eða ⌘V) núna: afritaða myndin fer inn í formið.",
+  "ctx.fillImage.clipboardEmpty": "Það er engin mynd á klippiborðinu: afritaðu eina og reyndu aftur.",
+  "ctx.fillImage.failed": "Mér tókst ekki að setja þessa mynd inn í formið.",
 };

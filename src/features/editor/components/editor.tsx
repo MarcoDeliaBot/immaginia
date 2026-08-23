@@ -62,6 +62,10 @@ import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { Rulers } from "@/features/editor/components/rulers";
 import { EditorContextMenu } from "@/features/editor/components/editor-context-menu";
+import {
+  attesaIncollaInCorso,
+  consegnaIncolla,
+} from "@/features/editor/utils/editor-riempi-sorgenti";
 import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 import { CommandPaletteHost } from "@/features/editor/components/command-palette-host";
 import { useI18n } from "@/lib/i18n";
@@ -1232,6 +1236,43 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
       }
       const dt = e.clipboardData;
       if (!dt) return;
+
+      // ── ⚠️ L'INCOLLA ASPETTATO VIENE PRIMA, E SOLO SE QUALCUNO L'HA CHIESTO ──
+      // Chi ha scelto «Riempi con immagine… → Dagli appunti» in un browser che
+      // non concede il permesso di lettura sta aspettando proprio questo tasto:
+      // qui la foto entra DENTRO la forma invece di finirci sopra.
+      //
+      // ⚠️ E CTRL+V DA SOLO NON CAMBIA. `attesaIncollaInCorso()` e' falso in
+      // ogni altro istante — l'attesa si accende solo dal menu, dura trenta
+      // secondi e si spegne con Esc — quindi sotto questo blocco resta intatto
+      // il comportamento che la gente conosce: una foto NUOVA sul foglio.
+      // Dirottare una scorciatoia conosciuta sarebbe stato il modo piu' veloce
+      // e il piu' sbagliato di aggiungere una sorgente.
+      if (attesaIncollaInCorso()) {
+        e.preventDefault();
+        const aspettati = Array.from(dt.items ?? []);
+        const elemento = aspettati.find((i) => i.type.startsWith("image/"));
+        const foto =
+          elemento?.getAsFile() ??
+          Array.from(dt.files ?? []).find((f) => f.type.startsWith("image/"));
+        if (foto) {
+          const lettore = new FileReader();
+          lettore.onload = () =>
+            consegnaIncolla(
+              typeof lettore.result === "string" ? lettore.result : null,
+            );
+          lettore.onerror = () => consegnaIncolla(null);
+          lettore.readAsDataURL(foto);
+          return;
+        }
+        // Stessa cortesia del ramo normale: certi programmi mettono la foto
+        // solo dentro un `text/html`. Un `blob:` di un'altra pagina invece non
+        // si carica mai, e vale come «niente foto».
+        const marcato = dt.getData("text/html");
+        const trovato = marcato?.match(/<img[^>]+src=["']([^"']+)["']/i)?.[1];
+        consegnaIncolla(trovato && !trovato.startsWith("blob:") ? trovato : null);
+        return;
+      }
 
       // 1) immagine copiata (screenshot, "copia immagine" dal web, file)
       const items = Array.from(dt.items ?? []);

@@ -17,6 +17,8 @@ import {
   ArrowUp,
   ArrowUpToLine,
   BookPlus,
+  ChevronDown,
+  ChevronRight,
   Clipboard,
   Copy,
   Crop,
@@ -30,13 +32,22 @@ import {
   StickyNote,
   Trash,
   Ungroup,
+  Upload,
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { fabric } from "fabric";
 
 import { Editor } from "@/features/editor/types";
 import { useI18n } from "@/lib/i18n";
 import { getSpellFixes, applySpellFix, getMisspelledWords, addCustomWord } from "@/lib/spell-engine";
+import {
+  attendiIncolla,
+  DURATA_ATTESA_INCOLLA_MS,
+  fotoDelProgetto,
+  leggiFotoDagliAppunti,
+  sorgenteAppuntiDisponibile,
+} from "@/features/editor/utils/editor-riempi-sorgenti";
 
 interface EditorContextMenuProps {
   editor: Editor | undefined;
@@ -108,6 +119,106 @@ export const EditorContextMenu = ({
   );
 
   const Sep = () => <div className="my-1.5 h-px bg-muted" />;
+
+  // ── ⚠️ «RIEMPI CON IMMAGINE…» CONOSCEVA UNA STRADA SOLA (23/8) ────────────
+  // Fino a oggi questa voce apriva il selettore file del sistema e nient'altro.
+  // Misurato in browser: chi aveva appena fatto uno screenshot, o aveva gia' la
+  // foto sul foglio, doveva salvarla su disco per poterla usare. Marco l'ha
+  // provato e ha detto «non va bene».
+  //
+  // Adesso la voce CHIEDE DA DOVE. La strada del file resta dov'era — e' quella
+  // che la gente conosce — e accanto ci sono le due che mancavano. La logica
+  // sta in `utils/editor-riempi-sorgenti.ts`: qui c'e' solo il disegno.
+  const [sorgentiAperte, setSorgentiAperte] = useState(false);
+  // Una volta sola, alla comparsa del menu: la risposta non cambia fra un
+  // fotogramma e l'altro, e ricalcolarla a ogni render farebbe interrogare
+  // `matchMedia` per niente.
+  const [appuntiInMenu] = useState(() => sorgenteAppuntiDisponibile());
+  const fotoRiusabili = hasTarget && !targetIsImage ? fotoDelProgetto(editor?.canvas) : [];
+
+  /**
+   * L'unica porta verso il riempimento: tutte e tre le sorgenti passano di qui,
+   * cosi' non possono dissentire su come si annuncia un fallimento.
+   *
+   * ⚠️ I guasti sono DUE e arrivano in momenti diversi: `false` subito (la
+   * selezione non e' riempibile) e `fallito` dopo (la foto non si e' caricata —
+   * CORS, file sparito, appunti con dentro un `blob:` di un'altra pagina). Fino
+   * al 23/8 il secondo non lo diceva nessuno: non succedeva niente, e basta.
+   */
+  const riempiCon = (url: string) => {
+    const partito = editor?.fillShapeWithImage(url, {
+      fallito: () => toast.error(t("ctx.fillImage.failed")),
+    });
+    if (!partito) toast.error(t("ctx.fillImage.failed"));
+  };
+
+  /**
+   * Riempie tenendo conto che fra il clic e l'arrivo della foto puo' passare
+   * del tempo (un incolla aspettato dura fino a trenta secondi). Se nel
+   * frattempo la selezione e' cambiata, si rimette quella di partenza: la
+   * forma che l'utente aveva scelto e' quella su cui aveva aperto il menu, non
+   * quella che si trova selezionata mezzo minuto dopo.
+   */
+  const riempiLaFormaScelta =
+    (forma: fabric.Object | null | undefined) =>
+    (url: string) => {
+    const tela = editor?.canvas;
+    if (tela && forma && tela.getActiveObject() !== forma && tela.getObjects().includes(forma)) {
+      tela.setActiveObject(forma);
+    }
+    riempiCon(url);
+  };
+
+  const riempiDaFile = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.onchange = () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const lettore = new FileReader();
+      lettore.onload = () => riempiCon(String(lettore.result));
+      lettore.onerror = () => toast.error(t("ctx.fillImage.failed"));
+      lettore.readAsDataURL(file);
+    };
+    input.click();
+  };
+
+  // ── ⚠️ GLI APPUNTI HANNO DUE STRADE, E LA SECONDA NON CHIEDE PERMESSI ─────
+  // `navigator.clipboard.read()` c'e' ma vuole un permesso, e senza permesso
+  // esce `NotAllowedError` (misurato in Chromium il 23/8). Dentro un evento
+  // `paste` VERO, invece, gli appunti si leggono e basta. Quindi: si prova la
+  // via diretta, e se il browser dice di no si chiede di premere Ctrl+V —
+  // dicendolo a schermo, non lasciando un pulsante che non fa niente.
+  // ⚠️ Ctrl+V DA SOLO NON CAMBIA: l'attesa si accende solo da qui, dura trenta
+  // secondi e si spegne con Esc. Fuori da quella finestra l'incolla continua ad
+  // aggiungere una foto nuova sul foglio, come ha sempre fatto.
+  const riempiDagliAppunti = () => {
+    const scelta = riempiLaFormaScelta(editor?.canvas.getActiveObject());
+    void leggiFotoDagliAppunti().then((esito) => {
+      if (esito.esito === "foto") {
+        scelta(esito.url);
+        return;
+      }
+      if (esito.esito === "vuoto") {
+        toast.error(t("ctx.fillImage.clipboardEmpty"));
+        return;
+      }
+      const avviso = toast(t("ctx.fillImage.clipboardAsk"), {
+        duration: DURATA_ATTESA_INCOLLA_MS,
+      });
+      attendiIncolla({
+        usa: (url) => {
+          toast.dismiss(avviso);
+          scelta(url);
+        },
+        chiudi: (motivo) => {
+          toast.dismiss(avviso);
+          if (motivo === "senzaFoto") toast.error(t("ctx.fillImage.clipboardEmpty"));
+        },
+      });
+    });
+  };
 
   // POSIZIONAMENTO INTELLIGENTE (UX, richiesta Marco 18/7): misura il menu
   // reale e, se sotto non c'è spazio, si APRE VERSO L'ALTO; se comunque non
@@ -318,25 +429,74 @@ export const EditorContextMenu = ({
           <Row icon={Lock} label={t("ctx.lock")} onClick={() => editor?.toggleLock()} />
           {!targetIsImage && (
             <>
-              <Row
-                icon={ImageIcon}
-                label={t("ctx.fillImage")}
-                testid="ctx-fill-image"
-                onClick={() => {
-                  const input = document.createElement("input");
-                  input.type = "file";
-                  input.accept = "image/*";
-                  input.onchange = () => {
-                    const file = input.files?.[0];
-                    if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = () =>
-                      editor?.fillShapeWithImage(reader.result as string);
-                    reader.readAsDataURL(file);
-                  };
-                  input.click();
-                }}
-              />
+              <button
+                type="button"
+                data-testid="ctx-fill-image"
+                aria-expanded={sorgentiAperte}
+                onClick={() => setSorgentiAperte((aperte) => !aperte)}
+                className="w-full flex items-center gap-3 px-3.5 h-11 text-[15px] rounded-lg hover:bg-muted transition text-left"
+              >
+                <ImageIcon className="size-[18px] text-muted-foreground shrink-0" />
+                <span className="flex-1 truncate">{t("ctx.fillImage")}</span>
+                {sorgentiAperte ? (
+                  <ChevronDown className="size-[18px] text-muted-foreground shrink-0" />
+                ) : (
+                  <ChevronRight className="size-[18px] text-muted-foreground shrink-0" />
+                )}
+              </button>
+              {sorgentiAperte && (
+                <div
+                  data-testid="ctx-fill-image-sorgenti"
+                  className="ml-3 pl-1 border-l-2 border-muted"
+                >
+                  {appuntiInMenu && (
+                    <Row
+                      icon={Clipboard}
+                      label={t("ctx.fillImage.clipboard")}
+                      testid="ctx-fill-image-clipboard"
+                      onClick={riempiDagliAppunti}
+                    />
+                  )}
+                  <Row
+                    icon={Upload}
+                    label={t("ctx.fillImage.file")}
+                    testid="ctx-fill-image-file"
+                    onClick={riempiDaFile}
+                  />
+                  {fotoRiusabili.length > 0 && (
+                    <>
+                      <div className="px-3.5 pt-1.5 pb-1 text-[13px] font-medium text-muted-foreground">
+                        {t("ctx.fillImage.project")}
+                      </div>
+                      <div className="grid grid-cols-3 gap-1.5 px-2 pb-2">
+                        {fotoRiusabili.map((foto) => (
+                          <button
+                            key={foto.id}
+                            type="button"
+                            data-testid="ctx-fill-image-project-item"
+                            title={t("ctx.fillImage.project")}
+                            aria-label={t("ctx.fillImage.project")}
+                            onClick={() => run(() => riempiCon(foto.src))}
+                            className="aspect-square overflow-hidden rounded-md border bg-muted hover:ring-2 hover:ring-primary transition"
+                          >
+                            {/* Gli indirizzi qui sono `data:` o lo spazio nostro,
+                                decisi a tempo di esecuzione: `next/image` vorrebbe
+                                un elenco di host, e questo non e' un elenco che si
+                                puo' scrivere in anticipo. */}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={foto.src}
+                              alt=""
+                              className="size-full object-cover"
+                              draggable={false}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
               {(() => {
                 // c'è un'immagine dentro? Vale per la forma singola (fill
                 // pattern) E per il GRUPPO (pattern sui figli — Marco 19/7)

@@ -114,15 +114,26 @@ export const createShapeImageTools = ({
      * riempibili, se è un gruppo). Torna `false` se la selezione non è una
      * forma: chi chiama lo usa per dire perché non è successo niente.
      */
-    fillShapeWithImage: (url: string) => {
+    fillShapeWithImage: (url: string, opzioni?: { fallito?: () => void }) => {
       const target = canvas.getActiveObject() as FillableObject | undefined;
       if (!target || target.type === "image" || target.name === "clip") {
         return false;
       }
+      // ── ⚠️ IL SILENZIO ERA IL DIFETTO PIU' GRAVE (23/8) ──────────────────
+      // `loadImage` non solleva niente: se l'indirizzo non si carica — CORS
+      // mancante, file sparito, appunti con dentro un `blob:` di un'altra
+      // pagina — arrivava `null`, si usciva, e **non succedeva assolutamente
+      // nulla**. Il valore di ritorno diceva gia' `true`, perche' parla della
+      // selezione e non del caricamento, quindi nemmeno chi chiamava poteva
+      // accorgersene. Con tre sorgenti invece di una i modi di fallire si
+      // moltiplicano: da qui in poi un fallimento si annuncia.
       fabric.util.loadImage(
         url,
         (img: HTMLImageElement | null) => {
-          if (!img || !img.width) return;
+          if (!img || !img.width) {
+            opzioni?.fallito?.();
+            return;
+          }
 
           // ── GRUPPO: una foto sola, ogni figlio la sua porzione ──
           // I figli hanno coordinate relative al CENTRO del gruppo, mentre il
@@ -154,7 +165,12 @@ export const createShapeImageTools = ({
               child.set({ fill: pattern as unknown as string, dirty: true });
               applied += 1;
             });
-            if (!applied) return;
+            // Un gruppo di sole foto non ha niente da riempire: e' un «non
+            // e' successo niente» a tutti gli effetti, e va detto.
+            if (!applied) {
+              opzioni?.fallito?.();
+              return;
+            }
             target.dirty = true;
             canvas.requestRenderAll();
             save();

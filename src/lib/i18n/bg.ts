@@ -2654,4 +2654,10 @@ export const bg: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} прие твоята заявка за контакт",
   "nav.contatti": "Заявки за контакт",
   "account.contatti.errore": "Не се получи. Опитай пак.",
+  "ctx.fillImage.clipboard": "От клипборда",
+  "ctx.fillImage.file": "Файл от твоя компютър",
+  "ctx.fillImage.project": "Снимка, която вече е в проекта",
+  "ctx.fillImage.clipboardAsk": "Натисни Ctrl+V (или ⌘V) сега: копираното изображение влиза във формата.",
+  "ctx.fillImage.clipboardEmpty": "В клипборда няма изображение: копирай едно и опитай пак.",
+  "ctx.fillImage.failed": "Не успях да сложа тази снимка във формата.",
 };
