@@ -956,7 +956,7 @@ export const hr: Record<TranslationKey, string> = {
   "account.subscription": "Pretplata",
   "account.language": "Jezik",
   "account.mcpTitle": "AI i MCP pristup",
-  "account.mcpDesc": "Izradi ključ na 90 dana za lokalni MCP poslužitelj Immaginije. Može čitati tvoje projekte i stavljati provjerene naredbe u red; možeš ga opozvati u bilo kojem trenutku.",
+  "account.mcpDesc": "Stvori ključ od 90 dana za lokalni Immaginia MCP poslužitelj. Radi samo s tvojim stvarima: čita i stvara tvoje projekte, učitava tvoje slike i stavlja u red provjerene naredbe uređivača. Ne čita podatke drugih ljudi. Ako si administrator, sadrži i alate ploče. Možeš ga opozvati bilo kada.",
   "account.mcpName": "Naziv ključa",
   "account.mcpCreate": "Izradi ključ",
   "account.mcpCopyOnce": "Kopiraj ključ sada: neće se ponovno prikazati.",

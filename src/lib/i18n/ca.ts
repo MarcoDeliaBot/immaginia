@@ -956,7 +956,7 @@ export const ca: Record<TranslationKey, string> = {
   "account.subscription": "Subscripció",
   "account.language": "Idioma",
   "account.mcpTitle": "Accés d’IA i MCP",
-  "account.mcpDesc": "Crea una clau de 90 dies per al servidor MCP local d’Immaginia. Pot llegir els teus projectes i posar en cua ordres validades; la pots revocar quan vulguis.",
+  "account.mcpDesc": "Crea una clau de 90 dies per al servidor MCP local d’Immaginia. Només treballa amb les teves coses: llegeix i crea els teus projectes, puja les teves imatges i encua ordres d’editor validades. No llegeix les dades d’altres persones. Si ets administrador, també inclou les eines del tauler. Pots revocar-la quan vulguis.",
   "account.mcpName": "Nom de la clau",
   "account.mcpCreate": "Crea una clau",
   "account.mcpCopyOnce": "Copia la clau ara: no es tornarà a mostrar.",

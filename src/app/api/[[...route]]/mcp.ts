@@ -23,7 +23,7 @@ import { ensureMcpTables, ensureSupportTables } from "@/db/ensure-product-tables
 import { apiTokens, projectCommandQueue, projects } from "@/db/schema";
 import { editorCommandBatchSchema } from "@/features/editor/utils/editor-command-schema";
 import {
-  API_TOKEN_SCOPES,
+  ambitiPerRuolo,
   authenticateApiToken,
   createApiTokenSecret,
   parseApiTokenScopes,
@@ -42,6 +42,7 @@ import { risolviIcona } from "@/features/mcp/icone-mcp";
 import { summarizeProjectDocument } from "@/lib/project-command-summary";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { creaProposta } from "@/lib/server/proposte";
+import { ruoloDiUtente } from "@/lib/server/ruolo-utente";
 import { concedibileViaOauth, sfidaAutenticazione } from "@/lib/oauth/scoperta";
 
 /**
@@ -81,6 +82,19 @@ const bearerError = async (
   // È la differenza fra un client che rifà il consenso chiedendo il permesso
   // giusto e uno che si ferma davanti a un «403» e basta — e la persona vede
   // uno strumento che non funziona, senza che nulla spieghi perché.
+  // ⚠️ IL RUOLO CHE MANCA NON SI RISOLVE RIAUTORIZZANDO, E VA DETTO (23/8).
+  // `insufficient_role` vuol dire che la chiave ha l'ambito giusto ma la
+  // persona dietro non e' un'amministratrice: nessun consenso nuovo, nessun
+  // token nuovo e nessun ambito in piu' cambiano la risposta. Mandarlo nel ramo
+  // di `insufficient_scope` direbbe a un client «richiedi l'ambito X», e lui
+  // girerebbe in tondo davanti a una porta che non e' sua.
+  if (auth.error === "insufficient_role") {
+    c.header(
+      "WWW-Authenticate",
+      `Bearer realm="Immaginia MCP", error="insufficient_role", error_description="questo strumento e' riservato agli amministratori del sito"`,
+    );
+    return c.json({ error: auth.error }, auth.status);
+  }
   if (auth.error === "insufficient_scope" || auth.error === "invalid_token") {
     c.header(
       "WWW-Authenticate",
@@ -97,7 +111,7 @@ const bearerError = async (
                 // «serve l'ambito X» manderebbe il client a richiederlo, e a
                 // sbattere contro `invalid_scope`. Qui si dice l'unica cosa
                 // che risolve davvero.
-                `l'ambito ${scope} non si ottiene via OAuth: serve un token personale (Account → accesso MCP)`,
+                `l'ambito ${scope} non si ottiene via OAuth: serve un token personale (dal proprio Account, sezione "accesso MCP")`,
       }),
     );
   } else {
@@ -197,6 +211,15 @@ const app = new Hono()
         return c.json({ error: "token-limit" }, 409);
       }
 
+      // ⚠️ UNA CHIAVE PORTA SOLO QUELLO CHE SPETTA A CHI LA CHIEDE (23/8).
+      // Fino a oggi qui c'era `JSON.stringify(API_TOKEN_SCOPES)`, cioe' tutti e
+      // nove gli ambiti a chiunque avesse fatto il login — compresi i cinque
+      // che leggono l'anagrafica e i ticket di ALTRE persone. Non era una
+      // decisione: era una dimenticanza, e si vede dal fatto che
+      // `concedibileViaOauth` quei cinque li escludeva gia' dal 2/8.
+      // `ambitiPerRuolo` e' fail-closed: se il database non risponde il ruolo
+      // e' `null` e si concedono i soli personali.
+      const ambiti = ambitiPerRuolo(await ruoloDiUtente(auth.token.id));
       const secret = createApiTokenSecret();
       const expiresAt = new Date(Date.now() + 90 * 24 * 60 * 60_000);
       const inserted = await db
@@ -206,7 +229,7 @@ const app = new Hono()
           name: c.req.valid("json").name,
           prefix: secret.prefix,
           tokenHash: secret.tokenHash,
-          scopes: JSON.stringify(API_TOKEN_SCOPES),
+          scopes: JSON.stringify(ambiti),
           expiresAt,
           createdAt: new Date(),
         })
@@ -217,7 +240,7 @@ const app = new Hono()
           id: inserted[0]?.id,
           token: secret.token,
           prefix: secret.prefix,
-          scopes: API_TOKEN_SCOPES,
+          scopes: ambiti,
           expiresAt,
         },
       });

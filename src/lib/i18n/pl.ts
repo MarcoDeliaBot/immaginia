@@ -956,7 +956,7 @@ export const pl: Record<TranslationKey, string> = {
   "account.subscription": "Subskrypcja",
   "account.language": "Język",
   "account.mcpTitle": "Dostęp AI i MCP",
-  "account.mcpDesc": "Utwórz 90-dniowy klucz do lokalnego serwera MCP Immaginia. Może odczytywać projekty i kolejkować zweryfikowane polecenia edytora; możesz go w każdej chwili unieważnić.",
+  "account.mcpDesc": "Utwórz 90-dniowy klucz do lokalnego serwera MCP Immaginia. Działa tylko na twoich rzeczach: czyta i tworzy twoje projekty, przesyła twoje obrazy i kolejkuje zweryfikowane polecenia edytora. Nie czyta danych innych osób. Jeśli jesteś administratorem, zawiera także narzędzia panelu. Możesz go odwołać w dowolnej chwili.",
   "account.mcpName": "Nazwa klucza",
   "account.mcpCreate": "Utwórz klucz",
   "account.mcpCopyOnce": "Skopiuj ten klucz teraz: nie zostanie pokazany ponownie.",

@@ -521,7 +521,7 @@ export const ja: Record<TranslationKey, string> = {
   "account.subscription": "サブスクリプション",
   "account.language": "言語",
   "account.mcpTitle": "AI と MCP のアクセス",
-  "account.mcpDesc": "ローカルの Immaginia MCP サーバー用に、有効期間 90 日のキーを作成します。このキーはあなたのプロジェクトを読み取り、検証済みのエディターコマンドをキューに入れることができます。いつでも失効させられます。",
+  "account.mcpDesc": "Immaginia のローカル MCP サーバー用に 90 日間有効なキーを作成します。自分のものだけを扱います。自分のプロジェクトを読み取って作成し、自分の画像をアップロードし、検証済みのエディターコマンドをキューに追加します。他の人のデータは読み取りません。管理者の場合は、コンソールのツールも含まれます。いつでも取り消せます。",
   "account.mcpName": "キーの名前",
   "account.mcpCreate": "キーを作成",
   "account.mcpCopyOnce": "このキーを今すぐコピーしてください。二度と表示されません。",

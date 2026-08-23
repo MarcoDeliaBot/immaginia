@@ -956,7 +956,7 @@ export const lt: Record<TranslationKey, string> = {
   "account.subscription": "Prenumerata",
   "account.language": "Kalba",
   "account.mcpTitle": "AI ir MCP prieiga",
-  "account.mcpDesc": "Sukurk 90 dienų raktą vietiniam „Immaginia“ MCP serveriui. Jis gali skaityti projektus ir į eilę dėti patvirtintas komandas; raktą bet kada gali atšaukti.",
+  "account.mcpDesc": "Sukurk 90 dienų raktą vietiniam Immaginia MCP serveriui. Jis dirba tik su tavo dalykais: skaito ir kuria tavo projektus, įkelia tavo vaizdus ir įtraukia į eilę patvirtintas redaktoriaus komandas. Jis neskaito kitų žmonių duomenų. Jei esi administratorius, jame yra ir skydelio įrankiai. Gali jį atšaukti bet kada.",
   "account.mcpName": "Rakto pavadinimas",
   "account.mcpCreate": "Sukurti raktą",
   "account.mcpCopyOnce": "Nukopijuok raktą dabar: jis daugiau nebus rodomas.",

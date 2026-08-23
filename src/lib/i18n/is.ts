@@ -956,7 +956,7 @@ export const is: Record<TranslationKey, string> = {
   "account.subscription": "Áskrift",
   "account.language": "Tungumál",
   "account.mcpTitle": "AI- og MCP-aðgangur",
-  "account.mcpDesc": "Búðu til 90 daga lykil fyrir staðbundinn MCP-þjón Immaginia. Hann getur lesið verkefnin þín og sett staðfestar skipanir í biðröð; þú getur afturkallað hann hvenær sem er.",
+  "account.mcpDesc": "Búðu til 90 daga lykil fyrir staðbundna Immaginia MCP-þjóninn. Hann vinnur aðeins með þínum eigin hlutum: hann les og býr til verkefnin þín, hleður upp myndunum þínum og raðar staðfestum ritilskipunum í biðröð. Hann les ekki gögn annarra. Ef þú ert stjórnandi inniheldur hann einnig verkfæri stjórnborðsins. Þú getur afturkallað hann hvenær sem er.",
   "account.mcpName": "Heiti lykils",
   "account.mcpCreate": "Búa til lykil",
   "account.mcpCopyOnce": "Afritaðu lykilinn núna: hann verður ekki sýndur aftur.",

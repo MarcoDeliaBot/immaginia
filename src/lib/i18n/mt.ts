@@ -956,7 +956,7 @@ export const mt: Record<TranslationKey, string> = {
   "account.subscription": "Abbonament",
   "account.language": "Lingwa",
   "account.mcpTitle": "Aċċess AI u MCP",
-  "account.mcpDesc": "Oħloq ċavetta ta’ 90 jum għas-server MCP lokali ta’ Immaginia. Tista’ taqra l-proġetti u tqiegħed kmandi vvalidati fil-kju; tista’ tirrevokaha fi kwalunkwe ħin.",
+  "account.mcpDesc": "Oħloq ċavetta ta’ 90 jum għas-server MCP lokali ta’ Immaginia. Taħdem biss mal-affarijiet tiegħek: taqra u toħloq il-proġetti tiegħek, ittella’ r-ritratti tiegħek u tqiegħed fil-kju kmandi tal-editur validati. Ma taqrax id-data ta’ nies oħra. Jekk int amministratur, fiha wkoll l-għodod tal-pannell. Tista’ tirrevokaha meta trid.",
   "account.mcpName": "Isem taċ-ċavetta",
   "account.mcpCreate": "Oħloq ċavetta",
   "account.mcpCopyOnce": "Ikkopja ċ-ċavetta issa: mhux se terġa’ tintwera.",

@@ -953,7 +953,7 @@ export const sq: Record<TranslationKey, string> = {
   "account.subscription": "Abonimi",
   "account.language": "Gjuha",
   "account.mcpTitle": "Qasje AI dhe MCP",
-  "account.mcpDesc": "Krijoni një çelës 90-ditor për serverin lokal MCP të Immaginia. Mund të lexojë projektet dhe të vendosë në radhë komanda të verifikuara; mund ta anuloni kurdo.",
+  "account.mcpDesc": "Krijo një çelës 90-ditor për serverin lokal MCP të Immaginia. Punon vetëm me gjërat e tua: lexon dhe krijon projektet e tua, ngarkon imazhet e tua dhe vendos në radhë komanda të vlefshme të redaktuesit. Nuk lexon të dhënat e personave të tjerë. Nëse je administrator, përmban edhe mjetet e panelit. Mund ta revokosh në çdo moment.",
   "account.mcpName": "Emri i çelësit",
   "account.mcpCreate": "Krijo çelës",
   "account.mcpCopyOnce": "Kopjojeni çelësin tani: nuk do të shfaqet përsëri.",

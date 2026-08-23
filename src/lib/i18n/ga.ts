@@ -956,7 +956,7 @@ export const ga: Record<TranslationKey, string> = {
   "account.subscription": "Síntiús",
   "account.language": "Teanga",
   "account.mcpTitle": "Rochtain AI agus MCP",
-  "account.mcpDesc": "Cruthaigh eochair 90 lá do fhreastalaí MCP áitiúil Immaginia. Is féidir léi do thionscadail a léamh agus orduithe bailíochtaithe a chur i scuaine; is féidir í a chúlghairm am ar bith.",
+  "account.mcpDesc": "Cruthaigh eochair 90 lá don fhreastalaí MCP áitiúil Immaginia. Ní oibríonn sí ach le do chuid rudaí féin: léann sí agus cruthaíonn sí do thionscadail, uaslódálann sí do chuid íomhánna agus cuireann sí orduithe eagarthóra bailíochtaithe i scuaine. Ní léann sí sonraí daoine eile. Más riarthóir thú, tá uirlisí an phainéil inti freisin. Is féidir leat í a chúlghairm am ar bith.",
   "account.mcpName": "Ainm na heochrach",
   "account.mcpCreate": "Cruthaigh eochair",
   "account.mcpCopyOnce": "Cóipeáil an eochair anois: ní thaispeánfar arís í.",

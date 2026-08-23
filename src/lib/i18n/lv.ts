@@ -956,7 +956,7 @@ export const lv: Record<TranslationKey, string> = {
   "account.subscription": "Abonements",
   "account.language": "Valoda",
   "account.mcpTitle": "AI un MCP piekļuve",
-  "account.mcpDesc": "Izveido 90 dienu atslēgu Immaginia lokālajam MCP serverim. Tā var lasīt projektus un ievietot rindā pārbaudītas komandas; atslēgu var atsaukt jebkurā laikā.",
+  "account.mcpDesc": "Izveido 90 dienu atslēgu vietējam Immaginia MCP serverim. Tā strādā tikai ar tavām lietām: lasa un veido tavus projektus, augšupielādē tavus attēlus un ierindo apstiprinātas redaktora komandas. Tā nelasa citu cilvēku datus. Ja esi administrators, tā ietver arī paneļa rīkus. Vari to atsaukt jebkurā brīdī.",
   "account.mcpName": "Atslēgas nosaukums",
   "account.mcpCreate": "Izveidot atslēgu",
   "account.mcpCopyOnce": "Nokopē atslēgu tagad: tā vairs netiks parādīta.",

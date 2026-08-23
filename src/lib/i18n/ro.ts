@@ -956,7 +956,7 @@ export const ro: Record<TranslationKey, string> = {
   "account.subscription": "Abonament",
   "account.language": "Limbă",
   "account.mcpTitle": "Acces AI și MCP",
-  "account.mcpDesc": "Creează o cheie valabilă 90 de zile pentru serverul MCP local Immaginia. Poate citi proiectele și pune în coadă comenzi validate; o poți revoca oricând.",
+  "account.mcpDesc": "Creează o cheie de 90 de zile pentru serverul MCP local Immaginia. Lucrează doar cu lucrurile tale: citește și creează proiectele tale, încarcă imaginile tale și pune în coadă comenzi de editor validate. Nu citește datele altor persoane. Dacă ești administrator, include și instrumentele panoului. O poți revoca oricând.",
   "account.mcpName": "Numele cheii",
   "account.mcpCreate": "Creează cheia",
   "account.mcpCopyOnce": "Copiază cheia acum: nu va mai fi afișată.",

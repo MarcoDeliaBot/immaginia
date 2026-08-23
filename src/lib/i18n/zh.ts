@@ -521,7 +521,7 @@ export const zh: Record<TranslationKey, string> = {
   "account.subscription": "订阅",
   "account.language": "语言",
   "account.mcpTitle": "AI 与 MCP 访问",
-  "account.mcpDesc": "为本地的 Immaginia MCP 服务器创建一把有效期 90 天的密钥。这把密钥可以读取你的项目，并把校验过的编辑器命令排入队列；你随时可以撤销它。",
+  "account.mcpDesc": "为 Immaginia 本地 MCP 服务器创建一个 90 天的密钥。它只处理你自己的内容：读取并创建你的项目、上传你的图片、把已验证的编辑器命令加入队列。它不会读取其他人的数据。如果你是管理员，它还包含控制台工具。你可以随时撤销它。",
   "account.mcpName": "密钥名称",
   "account.mcpCreate": "创建密钥",
   "account.mcpCopyOnce": "现在就复制这把密钥：它不会再次显示。",

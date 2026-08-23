@@ -956,7 +956,7 @@ export const nl: Record<TranslationKey, string> = {
   "account.subscription": "Abonnement",
   "account.language": "Taal",
   "account.mcpTitle": "AI- en MCP-toegang",
-  "account.mcpDesc": "Maak een sleutel van 90 dagen voor de lokale MCP-server van Immaginia. Deze kan je projecten lezen en gevalideerde editoropdrachten in de wachtrij zetten; je kunt hem altijd intrekken.",
+  "account.mcpDesc": "Maak een sleutel van 90 dagen voor de lokale MCP-server van Immaginia. Hij werkt alleen met jouw eigen spullen: hij leest en maakt je projecten, uploadt je afbeeldingen en zet gevalideerde editoropdrachten in de wachtrij. Hij leest geen gegevens van andere mensen. Ben je beheerder, dan bevat hij ook de tools van het paneel. Je kunt hem altijd intrekken.",
   "account.mcpName": "Sleutelnaam",
   "account.mcpCreate": "Sleutel maken",
   "account.mcpCopyOnce": "Kopieer deze sleutel nu: hij wordt niet opnieuw getoond.",
