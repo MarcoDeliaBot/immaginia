@@ -158,9 +158,10 @@ const PASSATE = 3;
 //    corregge un contrasto non deve trovarsi la CI rossa per il disturbo: si
 //    svaluterebbe il colore che conta.
 //
-// I quattro casi a **4,49** meritano una parola: mancano 0,01 al minimo. Non
-// sono un errore di misura — 4,49 vuol dire che il rapporto vero sta sotto
-// 4,495, quindi sotto 4,5 — ma sono i più facili da chiudere di tutto l'elenco.
+// I casi a **4,49** che stavano qui erano i più facili da chiudere di tutto
+// l'elenco — e infatti sono stati chiusi tutti (23/8: la storia è più sotto,
+// nel blocco delle nove voci tolte). Non erano un errore di misura: 4,49 vuol
+// dire che il rapporto vero sta sotto 4,495, quindi sotto 4,5.
 // ─────────────────────────────────────────────────────────────────────────────
 const DEBITO_NOTO = [
   // Il grigio `--faint` (#9A96AE) usato come colore di TESTO. È calibrato per
@@ -175,25 +176,41 @@ const DEBITO_NOTO = [
   { pagina: "/rimuovi-sfondo", elemento: "div.dz-foot", colori: "#9A96AE su #FFFFFF", rapporto: 2.86, cosa: "«l'immagine non lascia il tuo computer», 11,5px" },
   { pagina: "/rimuovi-sfondo", elemento: "span.crumb", colori: "#9A96AE su #FBF8F6", rapporto: 2.7, cosa: "briciola della pagina-strumento" },
 
-  // Il grigio-ardesia di Tailwind (#64748B) sulla carta calda: 4,49 contro 4,5.
-  // Le due voci con `text-nota` si chiamavano `text-[14.5px]` fino al 21/8:
-  // la firma del debito e' il tag piu' le sue PRIME DUE classi, quindi
-  // ricondurre il mezzo pixel alla scala cambia anche la firma. Cambiata
-  // qui insieme al sorgente: se no il debito noto sparisce dall'elenco e
-  // torna a segnalarsi come una novita'.
-  { pagina: "/beta", elemento: "a", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "collegamenti delle briciole" },
-  { pagina: "/beta", elemento: "span", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "ultima briciola" },
-  { pagina: "/beta", elemento: "span.sep", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "separatore delle briciole" },
-  { pagina: "/beta", elemento: "p.mt-8.text-nota", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "nota sui mesi guadagnati" },
-  { pagina: "/prova", elemento: "p.mt-3.text-nota", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "«nessuna carta, nessuna prova a tempo»" },
-  { pagina: "/rimuovi-sfondo", elemento: "a", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "collegamenti delle briciole" },
-  { pagina: "/rimuovi-sfondo", elemento: "span", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "ultima briciola" },
-  { pagina: "/rimuovi-sfondo", elemento: "span.sep", colori: "#64748B su #FAF8F5", rapporto: 4.49, cosa: "separatore delle briciole" },
+  // ────────────────────────────────────────────────────────────────────────────
+  // ⚠️ QUI C'ERANO LE NOVE VOCI DIURNE DEL 10/8 CHE OGGI NON SONO PIU' IN
+  // PAGINA. Tolte il 23/8, dopo averle verificate una per una nel browser.
+  //
+  // Erano il grigio-ardesia di Tailwind (#64748B) sulla carta calda: otto casi
+  // a 4,49 contro 4,5 — le briciole di `/beta` e `/rimuovi-sfondo` (`a`, `span`,
+  // `span.sep`) e le due note `text-nota` di `/beta` e `/prova` — piu' il
+  // puntino separatore di `/roadmap`, 3,55 sulla striscia scura.
+  //
+  // Non le ha chiuse una correzione di contrasto: le ha chiuse il passaggio
+  // alle tinte del tema. Le briciole e le note prendono ora
+  // `text-muted-foreground`, che di giorno vale **#66627A** e sulla carta
+  // #FAF8F5 misura **5,51** (il minimo e' 4,5). Il puntino di `/roadmap` e'
+  // diventato `span.text-rm-muted-2`, #66627D su #F1EFED, **5,07**.
+  //
+  // ⚠️ SPARITA E CAMBIATA SONO DUE COSE DIVERSE, e la differenza e' stata
+  // MISURATA invece di essere data per buona. Per ognuna delle nove si e'
+  // cercato in pagina **l'elemento**, non la firma — le briciole dentro
+  // `nav[data-testid="briciole"]`, le note dal loro testo, il puntino dal suo
+  // carattere. Ci sono tutti e nove, con un colore nuovo e sopra soglia: e'
+  // una riparazione, non una sparizione. Una firma cambiata rimasta SOTTO
+  // soglia sarebbe uscita come NUOVA, cioe' rossa — e non e' uscita.
+  //
+  // ⚠️ E LE PAGINE SONO STATE RAGGIUNTE DAVVERO: 200 tutte e quattro, e la
+  // sonda misura 51 elementi su /beta, 13 su /prova, 40 su /rimuovi-sfondo,
+  // 108 su /roadmap. Nessuna di queste voci e' «sparita» perche' la sonda non
+  // ci arrivava piu' — che sarebbe un buco, non un lavoro fatto.
+  //
+  // Il conteggio dei difetti veri non si e' mosso: 86 occorrenze di debito
+  // noto viste in pagina prima e dopo, zero casi nuovi e zero peggiorati.
+  // ────────────────────────────────────────────────────────────────────────────
 
   // Il trattino «non incluso» di `/prezzi` è stato corretto col redesign del
-  // 10/8: resta qui la storia, non l'eccezione. Il debito scende quindi a 19.
+  // 10/8: resta qui la storia, non l'eccezione.
   { pagina: "/prova", elemento: "span.mt-0.5.text-emerald-600", colori: "#059669 su #FAF8F5", rapporto: 3.55, cosa: "le spunte verdi dell'elenco" },
-  { pagina: "/roadmap", elemento: "span.text-slate-500", colori: "#64748B su #1B1D20", rapporto: 3.55, cosa: "il puntino separatore sulla striscia scura" },
   // ───────────────────────────────────────────────────────────────────────────
   // IL DEBITO DELLA NOTTE, MISURATO IL 22/8 ALLA PRIMA ACCENSIONE.
   //
