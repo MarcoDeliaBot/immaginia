@@ -838,6 +838,15 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           {busy && fase && (
             <span
               data-testid="genera-attesa"
+              // ⚠️ LA FASE E' SCRITTA NEL DOM APPOSTA (23/8, alla fusione).
+              // Senza, l'unico modo di sapere in quale delle due fasi siamo e'
+              // LEGGERE LA FRASE — e una prova che aspetta un elemento che
+              // esiste gia' nella fase 1 legge la frase sbagliata appena la
+              // macchina e' carica. E' successo davvero: `test-genera-immagini`
+              // dava 72/72 a macchina scarica e 70/72 dentro `npm run staging`,
+              // con tredici suite in parallelo. Lo stato non e' cambiato: e'
+              // diventato osservabile.
+              data-fase={fase}
               className="max-w-md text-[14px] leading-6 text-su-palcoscenico"
             >
               {fraseDiAttesa(

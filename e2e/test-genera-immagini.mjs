@@ -827,7 +827,20 @@ try {
   await attesa.fill('[data-testid="genera-prompt"]', "un molo di legno al tramonto");
   await attesa.click('[data-testid="genera-send"]');
 
-  await attesa.waitForSelector('[data-testid="genera-attesa"]', { timeout: 10_000 });
+  // ⚠️ SI ASPETTA LA FASE, NON L'ELEMENTO (riparato il 23/8, alla fusione).
+  // `genera-attesa` esiste GIA' nella fase 1 — quella che dice «sto mettendo la
+  // richiesta in coda» — quindi aspettare il selettore e leggere subito il testo
+  // e' una corsa: si vince a macchina scarica e si perde a macchina carica. E'
+  // esattamente quello che e' successo dentro `npm run staging`, con tredici
+  // suite in parallelo: 70/72, e le due rosse erano queste, che leggevano la
+  // frase dell'accodamento e la trovavano — giustamente — senza «non lo
+  // sappiamo» e senza il numero. Da sola la prova dava 72/72 tre volte su tre.
+  // Il filtro `[data-fase="in-attesa"]` toglie la corsa senza toccare le
+  // asserzioni: se il prodotto non arrivasse mai alla fase 2, questo va in
+  // timeout ed e' rosso, che e' il comportamento che si vuole.
+  await attesa.waitForSelector('[data-testid="genera-attesa"][data-fase="in-attesa"]', {
+    timeout: 10_000,
+  });
   const testoAttesa = (await attesa.textContent('[data-testid="genera-attesa"]')) || "";
   check(
     testoAttesa.includes("non lo sappiamo"),
