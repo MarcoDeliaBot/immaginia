@@ -1,10 +1,10 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 110 su 147
-Pila A (fatte) : 12
-Pila B (metà)  : 46
-Pila C (no)    : 52
-Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145, 159, 171, 172)
+Voci esaminate : 120 su 147
+Pila A (fatte) : 15
+Pila B (metà)  : 48
+Pila C (no)    : 57
+Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145, 159, 171, 172, 177, 178, 182)
 Discrepanze in peggio  : 7   (pila C ma dichiarate 🟡 — dichiarate iniziate, non lo sono: 109, 68, 119, 120, 121, 122, 128)
 
 ---
@@ -851,3 +851,84 @@ Verdetto         : C
 Fiducia          : ALTA
 Prove            : NESSUNA per un'icona dedicata — il comando Salva esiste nella navbar ma come testo, non come icona di stato
 Cosa manca       : l'icona con i tre stati (salvato, in corso, non salvato)
+
+### Voce 176 — riordino del pannello Elementi
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/features/editor/components/shape-sidebar.tsx:860 — categoria Numeri con icona Hash
+                   Blocchi in categoria propria (riga 857, verificata nella 144)
+Cosa manca       : «i blocchi sotto i Testi» — la 144-A li ha messi in categoria propria nel pannello Elementi, non sotto i Testi
+
+### Voce 177 — il video caricato non si vede (difetto della 159)
+Stato dichiarato : 🐛 difetto
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/lib/server/file-headers.ts:108,113 — Range request onorate (voce 177)
+                   src/features/editor/utils/editor-video.ts:2,226 — video sulla tela (voce 159)
+                   RIPARATO E PUBBLICATO (18ade350, online dal 18/8)
+
+### Voce 178 — quarantena del controllo negativo community
+Stato dichiarato : 🟡 parziale
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : e2e/test-community-125.mjs:277 — array quarantena
+                   e2e/test-community-125.mjs:1239 — quarantena dichiarata: Playwright 1.61.1 route.abort dopo contesto saturo
+                   La sentinella riapre il controllo quando Playwright cambia versione
+
+### Voce 182 — il registro delle corse di pubblicazione
+Stato dichiarato : 🟡 parziale
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : /home/immaginia/.local/state/immaginia/runs/ — directory con log+report JSON per corsa
+                   src/middleware.ts — 26 redirect 308 per i percorsi vecchi
+                   Pannello Admin con barra avanzamento, storico, «Apri il log completo»
+                   Classificazione prove-rosse vs macchina, redazione credenziali (58.946 in una corsa)
+Nota            : il registro esiste, è pubblicato, e ha già diagnosticato due fermate oneste
+
+### Voce 183 — URL localizzate per ogni pagina
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/middleware.ts:24 — /{locale}/roadmap → /roadmap con cookie
+                   26 redirect 308 per i vecchi percorsi
+                   hreflang per 74 locale
+Cosa manca       : esteso SOLO alla roadmap — le altre pagine no
+
+### Voce 184 — Programma Creator: proposta economica (INTERNA)
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : ROADMAP.md — cinque proposte (fondo MRR, brief, fasce, buoni, anticipi) registrate
+                   Pagina pubblica dice filosofia e tempi, zero denaro
+Cosa manca       : le decisioni di Marco su soglie, percentuali, forma contrattuale
+
+### Voce 185 — il video importato non si vede (segnalato da Marco il 19/8)
+Stato dichiarato : 🐛 difetto
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA per una correzione — ⛔ è in attesa del file di Marco per indagare
+                   Le piste sono misurate: scala annullata, crossOrigin, 503
+Cosa manca       : il file di Marco per riprodurre e correggere — regola 8
+
+### Voce 186 — tradurre tutto in tutte le lingue
+Stato dichiarato : 🟡 parziale
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA per la traduzione — il routing è pronto ma il contenuto è ancora in italiano
+Cosa manca       : tutto il contenuto: inglese base, poi italiano, poi le altre lingue
+
+### Voce 187 — il segno «qui va una foto» dentro i frame
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA per un placeholder visivo nei frame vuoti
+Cosa manca       : tutto
+
+### Voce 188 — la libreria delle forme, da 8 a oltre 40
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/editor/components/shape-sidebar.tsx — 54 definizioni `def.` contate
+                   Le 8 forme base esistono, e ci sono anche icone, adesivi, decorazioni
+Cosa manca       : verificare se le 54 definizioni sono FORME geometriche o includono icone/adegree — il conto richiede solo forme
