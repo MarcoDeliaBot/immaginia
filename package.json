@@ -97,7 +97,7 @@
     "test:e2e:shapes": "node e2e/test-shapes.mjs",
     "test:resilience": "node scripts/check-resilience.mjs",
     "staging": "node scripts/staging.mjs",
-    "lista": "node scripts/genera-lista.mjs",
+    "lista": "node scripts/genera-lista.mjs && node scripts/numeri-stato.mjs",
     "test:e2e:abuse": "node e2e/test-abuse-console.mjs",
     "test:e2e:quest": "node e2e/test-quest-v2.mjs",
     "test:e2e:ticket-badge": "node e2e/test-ticket-badge.mjs",
