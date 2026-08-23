@@ -640,8 +640,15 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
               setRinominando(true);
             }}
             title={dati.ruolo === "proprietario" ? "Clicca per rinominare" : undefined}
+            // ⚠️ `text-su-chiaro`, NON `text-foreground` (23/8). Lo sfondo qui
+            // sotto e' una sfumatura LETTERALE scelta dall'utente: non segue il
+            // tema. `--foreground` invece si': di notte diventava quasi bianco
+            // sopra la sfumatura «Grigio», rimasta chiara, e il titolo spariva
+            // (misurato sui pixel: 1,05 di notte contro 16,61 di giorno).
+            // Sopra un fondo fisso l'inchiostro dev'essere fisso: e' lo stesso
+            // ruolo che il ramo `scuro` usa gia' dall'altra parte.
             className={`rounded-lg px-2 py-1 text-left text-[26px] font-bold tracking-tight transition ${
-              sfondo.scuro ? "text-primary-foreground" : "text-foreground"
+              sfondo.scuro ? "text-primary-foreground" : "text-su-chiaro"
             } ${
               dati.ruolo === "proprietario"
                 ? sfondo.scuro
@@ -681,12 +688,16 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           />
           {/* Su uno sfondo scuro `text-marchio-testo` e' invisibile: il colore del
               testo segue il fondo, come il titolo. Segnalato da Marco il 31/7
-              con lo screenshot — si vedeva il vuoto dove c'erano due comandi. */}
+              con lo screenshot — si vedeva il vuoto dove c'erano due comandi.
+              ⚠️ E sull'altro ramo (23/8) serve `su-chiaro-marchio`, non
+              `marchio-testo`: quest'ultimo schiarisce di notte (56% -> 76%)
+              perche' si aspetta un fondo che si scurisce, e qui il fondo non
+              si scurisce mai. Misurato di notte sopra «Grigio»: 2,28. */}
           <Link
             href="/board"
             data-testid="board-tutte"
             className={`text-nota font-semibold underline-offset-2 hover:underline ${
-              sfondo.scuro ? "text-primary-foreground" : "text-marchio-testo"
+              sfondo.scuro ? "text-primary-foreground" : "text-su-chiaro-marchio"
             }`}
           >
             Tutte le bacheche

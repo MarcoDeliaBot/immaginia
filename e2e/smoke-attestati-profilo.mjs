@@ -98,6 +98,25 @@ try {
     /120/.test(con.testo) && /40/.test(con.testo),
     "con gli XP di ciascuno, non un totale generico",
   );
+  // ⚠️ AGGIUNTO IL 23/8, E QUESTA PROVA E' IL MOTIVO PER CUI SERVIVA.
+  // Dal 30 luglio questo file passava `subject: "quest.level.artisan"` nel suo
+  // finto e poi contava i riquadri e controllava i link — mai che cosa ci
+  // fosse SCRITTO dentro. Il profilo pubblico disegnava `{a.subject}` grezzo, e
+  // per tre settimane e mezza chiunque aprisse quel profilo leggeva
+  // «quest.level.artisan». Verde, per il motivo sbagliato, finche' non l'ha
+  // visto Marco con gli occhi. Contare gli elementi non e' leggere la pagina.
+  check(
+    /Livello Artigiano/.test(con.testo),
+    `il livello porta il suo NOME, non la chiave i18n (${con.testo.slice(0, 60)})`,
+  );
+  check(
+    /Percorso Crea/.test(con.testo),
+    "e il percorso porta il suo nome, non l'identificativo interno",
+  );
+  check(
+    !/quest\.level\./.test(con.testo),
+    "nessuna chiave grezza a schermo su una pagina che legge chiunque",
+  );
   check(con.errori.length === 0, `nessun errore JS (${con.errori.length}${con.errori.length ? ": " + con.errori[0] : ""})`);
 } finally {
   await browser.close();

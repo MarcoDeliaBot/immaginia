@@ -108,6 +108,18 @@
       "file": {
         "src/features/editor/components/anteprima-grande.tsx": 1
       }
+    },
+    {
+      "id": "velo-su-sfumatura-chiara-fissa-della-bacheca",
+      "motivo": "LO SPECCHIO ESATTO delle eccezioni qui sopra, che tutte dichiarano un velo CHIARO su un fondo SCURO fisso. Qui il fondo fisso e' CHIARO: la bacheca si dipinge lo sfondo con una sfumatura scelta dall'utente (`SFONDI` in features/board/board-card.ts), e «Grigio» — la predefinita — e' `linear-gradient(160deg,#f8fafc,#e2e8f0)`, che il tema non tocca mai. Sopra un fondo chiaro e fisso l'inchiostro dev'essere scuro e fisso, e il velo dell'hover dev'essere SCURO: e' la regola della grafica («negli hover si scurisce lo sfondo, non si schiarisce il testo»). Un token che seguisse il tema sarebbe il difetto — ed era esattamente il difetto del 23/8, misurato 1,03 di notte sul pulsante «Condividi». `--su-chiaro` porta la sua condizione nel nome, come `--su-scuro`; qui fa da bordo e da velo sulla superficie che quel nome dichiara, cioe' la stessa su cui fa da testo nella riga accanto.",
+      "premessa": "text-su-chiaro",
+      "classi": [
+        "bg-su-chiaro",
+        "border-su-chiaro"
+      ],
+      "file": {
+        "src/app/(dashboard)/board/[id]/share-board.tsx": 2
+      }
     }
   ]
 }

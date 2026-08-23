@@ -67,6 +67,19 @@ export const GRUPPI_SUITE = {
     // passaggi, API sostituita. Leggera per costruzione: guarda la stessa
     // pagina della generazione e non genera niente.
     "test:e2e:prompt-italiano",
+    // Nessuna chiave di traduzione a schermo (23/8). Sta QUI per parentela con
+    // `contrasto` e `a11y`: e' la terza sonda che LEGGE una pagina resa invece
+    // di guidarla, e apre due delle stesse superfici pubbliche. Durata misurata
+    // su questa macchina: **sei secondi**, cioe' non sposta il gruppo piu'
+    // lento, che e' quello che decide il tempo di tutti i controlli.
+    "test:e2e:chiavi-a-schermo",
+    // E la sonda del contrasto sulle tre pagine che `contrasto-interno`
+    // dichiara di NON aprire (`/u/[handle]`, `/board/[id]`, `/attestato/[token]`).
+    // Sta QUI e non nel gruppo `editor` accanto a `contrasto-interno` per la
+    // durata: tre superfici per due temi, **nove secondi** misurati su questa
+    // macchina, contro i minuti dell'altra che apre anche l'editor. La sua
+    // parentela vera resta `contrasto`/`a11y`, che stanno gia' in questo gruppo.
+    "test:e2e:contrasto-identificativo",
   ],
 
   // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale
