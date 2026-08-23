@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 60 su 147
+Voci esaminate : 70 su 147
 Pila A (fatte) : 5
-Pila B (metà)  : 33
-Pila C (no)    : 22
+Pila B (metà)  : 37
+Pila C (no)    : 28
 Discrepanze    : 1
 
 ---
@@ -471,3 +471,77 @@ Fiducia          : ALTA
 Prove            : src/lib/ambiente.ts — BETA_OPEN_ACCESS
                    Piano beta storico consegnato il 16/8 (marcatore per-utente, migrazione coorte)
 Cosa manca       : la prova a fuoco alla chiusura vera della beta
+
+### Voce 93 — l'AI a pagamento dentro il Pro
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : src/lib/ambiente.ts:310 — MUSICA_PAGA dichiarata ma «senza: le canzoni si fanno solo con lo Space gratuito»
+Cosa manca       : l'attivazione di modelli a pagamento — la variabile esiste per SPENDERLI, non per usarli
+
+### Voce 94 — un agente che pubblica sui social ogni giorno
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: agente social, social publish auto in src/
+Cosa manca       : tutto — l'agente esiste come concetto, non come codice
+
+### Voce 95 — lo stato di elaborazione su tutte le operazioni lente
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/app/dev/elaborazione-preview/page.tsx — anteprima esiste
+                   src/features/editor/utils/filtri-fuori-thread.ts:41 — elaborazioneInCorso importato
+                   src/features/editor/utils/editor-elaborazione.ts — stato condiviso
+Cosa manca       : verificare se i TRE stati (in corso, completata, errore) sono visibili per OGNI operazione lenta
+
+### Voce 96 — i limiti veri sulla pagina di confronto
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/server/limiti-piani.ts:5-23 — CHIAVE_LIMITI = "limiti.piani.v1", limiti nel listino
+Cosa manca       : verificare che la pagina di confronto (/prezzi) mostri i limiti VERI dal registro, non numeri scritti a mano
+
+### Voce 97 — i poster che dicono qualcosa
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: poster in src/
+Cosa manca       : tutto
+
+### Voce 117 — registro completo delle generazioni e console Admin
+Stato dichiarato : 🟠 parziale
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/server/immagini-generate.ts — tabella immagine_generata esiste
+Cosa manca       : verificare se esiste la CONSOLE Admin che le mostra — la tabella c'è, il pannello va verificato
+
+### Voce 129 — Gallery dei prompt migliori, privata all'origine
+Stato dichiarato : 🟠 parziale
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: gallery prompt, prompt gallery in src/
+                   La /gallery esiste ma è per i progetti, non per i prompt
+Cosa manca       : tutto — stati Privata→Candidata→Pubblicata, coda editoriale, ritiro
+
+### Voce 130 — patto legale e conservazione delle generazioni
+Stato dichiarato : 🟠 parziale
+Verdetto         : B
+Fiducia          : BASSA
+Prove            : src/lib/server/admin-migrations.ts — migrazione per il patto
+                   src/features/planner/planner-community-terms.ts — termini della community
+Cosa manca       : verificare se il patto legale è completo o solo abbozzato — la struttura c'è, il contenuto va letto
+
+### Voce 119 — collaudare account/Community dopo la migrazione
+Stato dichiarato : 🟡 parziale
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — cercato: collaudo post-migrazione in src/
+Cosa manca       : il collaudo stesso — è un test da fare, non codice da trovare
+
+### Voce 120 — collaudare Salva, riapri e correggi sul cloud
+Stato dichiarato : 🟡 parziale
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — cercato: collaudo salva cloud in src/
+Cosa manca       : il collaudo stesso — è un test da fare
