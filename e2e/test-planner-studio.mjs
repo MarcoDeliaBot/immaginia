@@ -6,6 +6,7 @@
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { auditaPlannerDiNotte } from "./planner-notte.mjs";
 import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 
 const browser = await chromium.launch(launchOptions);
@@ -205,6 +206,23 @@ try {
   const blockingAccessibility = accessibility.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical");
   if (blockingAccessibility.length > 0) console.error(JSON.stringify(blockingAccessibility, null, 2));
   check(blockingAccessibility.length === 0, `accessibilità del Planner senza violazioni gravi (${blockingAccessibility.length})`);
+
+  // ── ⚠️ E LO STESSO AUDIT DI NOTTE (23/8) ────────────────────────────────
+  // Fino al 23/8 axe guardava lo Studio solo alla luce: la regola
+  // `color-contrast` non aveva mai visto la tavolozza scura, e non era scritto
+  // da nessuna parte. La passata notturna sta in `e2e/planner-notte.mjs`
+  // insieme ai suoi limiti dichiarati.
+  const notte = await auditaPlannerDiNotte(browser, BASE_URL, { viewport: { width: 1600, height: 950 } });
+  if (!notte.arrivato) {
+    check(false, `notte: TEMA NON APPLICATO — ${notte.motivi.join(" · ")}`);
+  } else {
+    check(notte.nodi > 0, `notte: axe ha guardato lo Studio (${notte.nodi} nodi)`);
+    if (notte.bloccanti.length) console.error(JSON.stringify(notte.bloccanti, null, 2));
+    check(
+      notte.bloccanti.length === 0,
+      `notte: accessibilità del Planner senza violazioni gravi (${notte.bloccanti.length}${notte.bloccanti.length ? ": " + notte.bloccanti.map((v) => v.id).join(", ") : ""})`,
+    );
+  }
 
 
   // -- voce 126 - trasferimento dei temi --------------------------------

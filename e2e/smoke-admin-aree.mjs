@@ -16,12 +16,53 @@ import { chromium } from "playwright";
 
 import { BASE_URL } from "./e2e-base.mjs";
 import { apriBlocco } from "./admin-blocchi.mjs";
+import { TEMI, cambiaTema, controllaTema } from "./tema-sonda.mjs";
 
 const fallite = [];
 const check = (c, m) => {
   console.log(c ? "  OK" : "  FAIL", m);
   if (!c) fallite.push(m);
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL DEBITO DELLA CONSOLE DI NOTTE, MISURATO IL 23/8.
+//
+// ⚠️ QUESTO ELENCO NON E' UN PERDONO: E' UN CRICCHETTO. Fino al 23/8 il blocco
+// del contrasto qui sotto scriveva un attributo morto (`data-adm-tema`, vedi il
+// commento accanto al blocco) e misurava la console di giorno due volte. Alla
+// prima accensione vera del tema notte quello che e' uscito era li' da prima —
+// nessuno di questi difetti nasce da questa modifica, e nessuno viene corretto
+// qui: la correzione della grafica e' una decisione di Marco, e stasera ce ne
+// sono gia' tre aperte.
+//
+// Le regole del cricchetto sono tre, e sono quelle delle altre sonde:
+//   · una firma NUOVA e' rossa;
+//   · una firma nota che PEGGIORA e' rossa;
+//   · una firma che sparisce non e' rossa — si stampa «toglila», e basta,
+//     perche' chi corregge non deve trovarsi i controlli rossi per il disturbo.
+// ─────────────────────────────────────────────────────────────────────────────
+const DEBITO_CONSOLE = [];
+
+/** Quanto puo' scendere un rapporto noto prima di essere «peggiorato». */
+const TOLLERANZA_CONSOLE = 0.05;
+
+// ⚠️ IL TEMA ENTRA NELLA FIRMA, MA SOLO DI NOTTE — cosi' una voce del giorno
+// conserva la chiave che aveva prima del 23/8. Il perche' sta in
+// `e2e/tema-sonda.mjs`, in fondo all'intestazione.
+const firmaConsole = (tema, elemento, testo) =>
+  `${tema === "notte" ? "[notte] " : ""}${elemento} · ${testo}`;
+const DEBITO_PER_FIRMA = new Map(
+  DEBITO_CONSOLE.map((d) => [firmaConsole(d.tema, d.elemento, d.testo), d]),
+);
+const debitoVisto = new Set();
+
+/**
+ * Il token `--background` letto di giorno: e' il metro con cui la notte
+ * dimostra di essere un'altra tavolozza. Per questo il giorno gira PRIMA.
+ */
+const fondiDiGiorno = new Map();
+/** Quanti elementi ha misurato ogni tema. Prima del 23/8 uno dei due era il giorno travestito. */
+const misuratiPerTema = new Map();
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -157,21 +198,55 @@ try {
     const tutte = await visibili();
     check(tutte.length >= 3, `in «Tutto» si vedono le sezioni (${tutte.join(", ")})`);
 
-    // ── IL CONTRASTO DI TUTTA LA CONSOLE, NEI DUE TEMI (8/8) ──
+    // ── IL CONTRASTO DI TUTTA LA CONSOLE, NEI DUE TEMI (8/8 — RIPARATO IL 23/8) ──
     // In «Tutto» il pannello mostra tutte le sezioni insieme: e' l'unico momento
     // in cui si puo' misurare l'intera console in un colpo solo. Serve perche'
     // la conversione ai token ha toccato 594 punti in 22 file, e un grigio
     // tradotto male non si vede finche' qualcuno non apre quel pannello in
     // quel tema. Qui si misura ogni testo contro il suo fondo VERO (composito).
+    //
+    // ⚠️ FINO AL 23/8 I DUE TEMI ERANO LO STESSO TEMA MISURATO DUE VOLTE.
+    // Il blocco scriveva `doc.dataset.admTema = "chiaro"` — l'attributo
+    // `data-adm-tema` della vecchia isola della console, che la voce 132 (13/8)
+    // ha sostituito col `data-tema` globale del sito. Misurato il 23/8 su questa
+    // stessa pagina: con `data-adm-tema` scritto, tolto o mai messo, `--adm-bg`
+    // vale sempre `oklch(0.975 0.008 82)`. Quell'attributo non cambia **un solo
+    // pixel**. Quindi «tema scuro: OK» e «tema chiaro: OK» erano la stessa
+    // misura, fatta di giorno, stampata due volte con due nomi diversi — cioe'
+    // meta' della copertura dichiarata non esisteva, e in silenzio.
+    //
+    // ⚠️ E C'ERA UN SECONDO GUASTO, PEGGIORE PERCHE' INTERMITTENTE. Scrivere
+    // l'attributo a mano e' una CORSA contro l'idratazione, e la si perde quando la
+    // macchina e' carica. Misurato il 23/8: scritto `data-tema="notte"` subito dopo
+    // `domcontentloaded`, tre secondi dopo il documento e' tornato a
+    // `data-tema="giorno"` da solo — `TemaProvider` idrata e riapplica la scelta
+    // ricordata («sistema» -> giorno), cancellando la scrittura senza un errore da
+    // nessuna parte. Su macchina scarica l'idratazione finisce prima e la scrittura
+    // regge; sotto carico no. La prova: nella corsa di riferimento del 23/8, con
+    // sette sonde insieme sullo stesso server, il giro «scuro» ha misurato
+    // rgb 221 235 226 — il VERDE CHIARO DEL GIORNO — e ha stampato OK; da sola, la
+    // stessa identica revisione misurava rgb 36 46 55. Una sonda che dice il vero
+    // solo quando nessuno la disturba non e' una sonda: e' un dado.
+    // Il cookie piu' la ricarica non hanno questa corsa, perche' il tema c'e' gia'
+    // nell'HTML che arriva dal server.
+    //
+    // Adesso il tema si scrive dove lo scrive il prodotto (`localStorage` piu'
+    // il cookie `immaginia.tema`, gli unici due posti che legge
+    // `src/lib/tema/nucleo.ts`) e si RICARICA la pagina, perche' lo script
+    // d'avvio gira una volta sola in cima al `<body>`. E prima di leggere un
+    // numero si controlla che il tema sia arrivato — sul documento e sul CSS —
+    // con `controllaTema`: la spiegazione delle due braccia sta in
+    // `e2e/tema-sonda.mjs`, e non si ricopia qui perche' una copia invecchia.
+    //
     // ⚠️ Le transizioni si spengono prima: una transizione a meta' restituisce
     // un colore che non e' ne' quello di partenza ne' quello di arrivo.
     // ⚠️ E c'e' un CONTROLLO POSITIVO: se la sonda si scalibra, i suoi numeri
     // sono inventati e questo blocco direbbe «tutto a posto» per sempre.
-    const contrasti = await pg.evaluate(() => {
-      const doc = document.documentElement;
+    const SONDA_CONSOLE = () => {
       const s = document.createElement("style");
       s.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}";
       document.head.appendChild(s);
+      void document.body.offsetHeight;
       const cv = document.createElement("canvas");
       cv.width = cv.height = 8;
       const ctx = cv.getContext("2d", { willReadFrequently: true });
@@ -206,44 +281,97 @@ try {
         for (const c of pila) base = hex(px(c, base));
         return base;
       };
-      const misura = (tema) => {
-        if (tema === "chiaro") doc.dataset.admTema = "chiaro";
-        else delete doc.dataset.admTema;
-        void document.body.offsetHeight;
-        const bassi = [];
-        for (const e of document.querySelectorAll(".adm *")) {
-          const t = e.textContent?.trim();
-          if (!t || e.children.length) continue;
-          const r = e.getBoundingClientRect();
-          if (r.width < 2 || r.height < 2) continue;
-          const cs = getComputedStyle(e);
-          const dim = parseFloat(cs.fontSize);
-          const soglia = dim >= 24 || (dim >= 18.66 && +cs.fontWeight >= 700) ? 3 : 4.5;
-          const bg = sfondo(e);
-          const c = rat(px(cs.color, bg), px(bg));
-          if (c < soglia) bassi.push(`${t.slice(0, 18)} ${c}<${soglia}`);
+      const bassi = [];
+      let guardati = 0;
+      for (const e of document.querySelectorAll(".adm *")) {
+        const t = e.textContent?.trim();
+        if (!t || e.children.length) continue;
+        const r = e.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        const cs = getComputedStyle(e);
+        const dim = parseFloat(cs.fontSize);
+        const soglia = dim >= 24 || (dim >= 18.66 && +cs.fontWeight >= 700) ? 3 : 4.5;
+        const bg = sfondo(e);
+        const c = rat(px(cs.color, bg), px(bg));
+        guardati += 1;
+        if (c < soglia) {
+          bassi.push({
+            testo: t.slice(0, 24),
+            elemento: e.tagName.toLowerCase() + (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""),
+            rapporto: c,
+            soglia,
+          });
         }
-        return bassi;
-      };
-      const scuro = misura("scuro");
-      const chiaro = misura("chiaro");
-      delete doc.dataset.admTema;
+      }
       return {
         controllo: { bianco: rat(px("#fff"), px("#000")), grigio: rat(px("#767676"), px("#fff")) },
-        scuro, chiaro,
+        bassi,
+        guardati,
       };
-    });
-    check(
-      contrasti.controllo.bianco === 21 && contrasti.controllo.grigio === 4.54,
-      `la sonda del contrasto e' tarata (${contrasti.controllo.bianco} / ${contrasti.controllo.grigio})`,
-    );
-    for (const tema of ["scuro", "chiaro"]) {
-      const b = contrasti[tema];
+    };
+
+    const bassiPerTema = new Map();
+    for (const tema of TEMI) {
+      // ⚠️ Il tema si scrive e POI si ricarica: a pagina aperta lo script
+      // d'avvio ha gia' girato, e scrivere il cookie dopo non fa niente.
+      await cambiaTema(pg, tema.nome, BASE_URL);
+      await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+      await pg.waitForSelector('[data-testid="admin-templates"]', { timeout: 30_000 });
+
+      const { sbagliati } = await controllaTema(pg, tema.nome, fondiDiGiorno, "/admin");
+      if (sbagliati.length) {
+        // Nessun numero e' affidabile: si dice, e non si misura. Un rosso onesto
+        // vale piu' di un verde preso su un tema che non c'era.
+        check(false, `tema ${tema.nome}: NON APPLICATO — ${sbagliati.join(" · ")}`);
+        continue;
+      }
+
+      const m = await pg.evaluate(SONDA_CONSOLE);
       check(
-        b.length === 0,
-        `tema ${tema}: ogni testo della console sta sopra la soglia${b.length ? " -> " + b.slice(0, 5).join(", ") : ""}`,
+        m.controllo.bianco === 21 && m.controllo.grigio === 4.54,
+        `[${tema.nome}] la sonda del contrasto e' tarata (${m.controllo.bianco} / ${m.controllo.grigio})`,
+      );
+      // ⚠️ Zero elementi guardati non e' «tutto verde»: e' «non ho guardato».
+      // E' il numero che, se ci fosse stato prima del 23/8, avrebbe detto subito
+      // che uno dei due temi non stava succedendo.
+      check(m.guardati > 0, `[${tema.nome}] c'e' del testo da misurare (${m.guardati} elementi)`);
+      misuratiPerTema.set(tema.nome, m.guardati);
+      bassiPerTema.set(tema.nome, m.bassi);
+    }
+
+    // ── IL CRICCHETTO ──────────────────────────────────────────────────────
+    // Le voci gia' in `DEBITO_CONSOLE` sono difetti PREESISTENTI, misurati il
+    // 23/8 alla prima accensione vera del tema notte. Non si correggono qui:
+    // erano vivi da prima e correggerli di slancio dentro una prova sarebbe il
+    // modo sbagliato di consegnarli. Ma non sono un perdono — una firma nuova e'
+    // rossa, e una firma nota che PEGGIORA e' rossa uguale.
+    for (const tema of TEMI) {
+      const bassi = bassiPerTema.get(tema.nome) ?? [];
+      const daSegnalare = [];
+      for (const b of bassi) {
+        const firma = firmaConsole(tema.nome, b.elemento, b.testo);
+        const noto = DEBITO_PER_FIRMA.get(firma);
+        if (noto) {
+          debitoVisto.add(firma);
+          if (b.rapporto >= noto.rapporto - TOLLERANZA_CONSOLE) continue;
+          daSegnalare.push(`${firma} PEGGIORATO: era ${noto.rapporto} il 23/8, adesso ${b.rapporto}`);
+          continue;
+        }
+        daSegnalare.push(`${firma} NUOVO (${b.rapporto} < ${b.soglia})`);
+      }
+      check(
+        daSegnalare.length === 0,
+        `tema ${tema.nome}: ogni testo della console sta sopra la soglia` +
+          `${daSegnalare.length ? " -> " + daSegnalare.slice(0, 5).join(", ") : ""}` +
+          `${bassi.length - daSegnalare.length ? ` (${bassi.length - daSegnalare.length} a debito noto)` : ""}`,
       );
     }
+
+    // ⚠️ E si torna al giorno prima di proseguire: tutto il resto di questa
+    // prova e' nato di giorno, e deve continuare a girare esattamente com'era.
+    await cambiaTema(pg, "giorno", BASE_URL);
+    await pg.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+    await pg.waitForSelector('[data-testid="admin-templates"]', { timeout: 30_000 });
 
     // ── IL CONTROLLO CHE LA RELEASE 50 AVEVA MANCATO ──
     // Non «la voce si accende»: «le altre sezioni SPARISCONO».
@@ -466,6 +594,33 @@ try {
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
 } finally {
   await browser.close();
+}
+
+// ⚠️ QUANTI ELEMENTI PER TEMA, SCRITTO A OGNI CORSA. Prima del 23/8 questa riga
+// avrebbe detto lo stesso numero due volte, ed e' esattamente il modo in cui il
+// punto cieco si sarebbe fatto vedere. Se un giorno un tema torna a zero — o i
+// due numeri tornano a essere lo stesso numero — si legge qui.
+console.log("\nElementi della console misurati per tema:");
+for (const t of TEMI) {
+  const quanti = misuratiPerTema.get(t.nome);
+  console.log(`  ${String(quanti ?? 0).padStart(4)} · tema ${t.nome}`);
+  if (!quanti) fallite.push(`tema ${t.nome}: ZERO elementi misurati — la sonda non ha guardato questo tema`);
+}
+
+// ⚠️ IL DEBITO SI STAMPA PER INTERO A OGNI CORSA, anche quando e' tutto verde:
+// un elenco di eccezioni che nessuno rilegge diventa il posto dove i difetti
+// vanno a vivere.
+const spariti = DEBITO_CONSOLE.filter(
+  (d) => !debitoVisto.has(firmaConsole(d.tema, d.elemento, d.testo)),
+);
+console.log(
+  DEBITO_CONSOLE.length === 0
+    ? "\nDebito noto della console: nessuno — il cricchetto e' a zero, di notte come di giorno."
+    : `\nDebito noto della console: ${DEBITO_CONSOLE.length} voci, ${DEBITO_CONSOLE.length - spariti.length} ancora in pagina.`,
+);
+if (spariti.length) {
+  console.log(`\n${spariti.length} voci non si vedono piu' — CORRETTE: vanno tolte da DEBITO_CONSOLE in questo file:`);
+  for (const d of spariti) console.log(`  · [${d.tema}] ${d.elemento} · ${d.testo} (${d.cosa})`);
 }
 
 console.log(

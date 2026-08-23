@@ -33,7 +33,9 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 import { launchOptions } from "./smoke-env.mjs";
+import { BASE_URL } from "./e2e-base.mjs";
 import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
+import { controllaTema, preparaTema, schemaDi } from "./tema-sonda.mjs";
 
 const fallite = [];
 const check = (condizione, messaggio) => {
@@ -47,9 +49,27 @@ const rumore = (testo) =>
     testo,
   );
 
-/** Un editor vero, in italiano, su un progetto finto ma completo. */
-const apri = async (viewport, persisti = false) => {
-  const ctx = await browser.newContext({ viewport, acceptDownloads: true });
+/**
+ * Un editor vero, in italiano, su un progetto finto ma completo.
+ *
+ * ⚠️ `tema` e' arrivato il 23/8. Prima non esisteva, quindi ogni corsa di questa
+ * suite apriva l'editor senza dichiarare niente: «sistema» -> GIORNO. La sonda
+ * del contrasto del punto 9 ha quindi misurato il pannello **solo alla luce**
+ * da quando esiste, e non era scritto da nessuna parte.
+ * Il valore predefinito e' `null`, cioe' «come prima»: le nove sezioni nate di
+ * giorno continuano a girare esattamente com'erano, e la notte e' una passata
+ * in piu' (punto 11), non una riscrittura di quelle.
+ */
+const apri = async (viewport, persisti = false, tema = null) => {
+  const ctx = await browser.newContext({
+    viewport,
+    acceptDownloads: true,
+    ...(tema ? { colorScheme: schemaDi(tema) } : {}),
+  });
+  // ⚠️ Il tema si scrive PRIMA della navigazione, dove lo legge il prodotto
+  // (`localStorage` piu' il cookie `immaginia.tema`): scriverlo a pagina aperta
+  // e' una corsa contro l'idratazione, e il 23/8 si e' misurato che si perde.
+  if (tema) await preparaTema(ctx, tema, BASE_URL);
   const pg = await ctx.newPage();
   const errori = [];
   pg.on("pageerror", (e) => errori.push(String(e).slice(0, 200)));
@@ -150,6 +170,72 @@ const scriviDati = async (pg, testo) => {
 // `persisti: true`: la finta del progetto CONSERVA ciò che riceve, altrimenti
 // la sezione 7 ricaricherebbe il documento di partenza e la riapertura non
 // proverebbe niente.
+/**
+ * LA SONDA DEL CONTRASTO DEL PANNELLO, in un posto solo (23/8).
+ *
+ * ⚠️ Si misura dipingendo i colori su una tela e leggendo i pixel:
+ * `getComputedStyle` restituisce stringhe che una sonda ingenua legge male.
+ * Due controlli positivi dicono se la sonda funziona ancora: bianco su nero
+ * deve dare 21,00 e #767676 su bianco 4,54.
+ *
+ * Era scritta in linea dentro il punto 9. E' stata tirata fuori il 23/8 perche'
+ * il punto 11 la rifa' in tema notte, e due copie della stessa sonda sono due
+ * sonde che divergono.
+ */
+const r2 = (n) => Math.round(n * 100) / 100;
+
+const SONDA_PANNELLO = () => {
+  const tela = document.createElement("canvas");
+  tela.width = tela.height = 1;
+  const c = tela.getContext("2d", { willReadFrequently: true });
+  const pixel = (colore) => {
+    c.clearRect(0, 0, 1, 1);
+    c.fillStyle = colore;
+    c.fillRect(0, 0, 1, 1);
+    return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  };
+  const lum = ([r, g, b]) => {
+    const f = (v) => {
+      const x = v / 255;
+      return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const rapporto = (a, b) => {
+    const [x, y] = [lum(pixel(a)), lum(pixel(b))].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+  const sfondoDi = (nodo) => {
+    let dietro = nodo;
+    while (
+      dietro &&
+      /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(dietro).backgroundColor)
+    ) {
+      dietro = dietro.parentElement;
+    }
+    return dietro ? getComputedStyle(dietro).backgroundColor : "rgb(255,255,255)";
+  };
+  const pannello = document.querySelector('[data-testid="chart-edit-panel"]');
+  const testi = [...pannello.querySelectorAll("p, span, h4, label, button")]
+    .filter((n) => {
+      const testo = (n.textContent ?? "").trim();
+      if (testo.length < 3) return false;
+      const stile = getComputedStyle(n);
+      if (stile.display === "none" || stile.visibility === "hidden") return false;
+      return n.getClientRects().length > 0;
+    })
+    .map((n) => ({
+      testo: (n.textContent ?? "").trim().slice(0, 34),
+      corpo: Number.parseFloat(getComputedStyle(n).fontSize),
+      contrasto: rapporto(getComputedStyle(n).color, sfondoDi(n)),
+    }));
+  return {
+    biancoSuNero: rapporto("#ffffff", "#000000"),
+    grigioSuBianco: rapporto("#767676", "#ffffff"),
+    testi,
+  };
+};
+
 const { ctx, pg, errori, registro } = await apri({ width: 1500, height: 1000 }, true);
 
 try {
@@ -695,58 +781,7 @@ try {
   // Due controlli positivi dicono se la sonda funziona ancora: bianco su nero
   // deve dare 21,00 e #767676 su bianco 4,54.
   console.log("\n── 9. il pannello si legge (contrasto ≥ 4,5) ──");
-  const misura = await pg.evaluate(() => {
-    const tela = document.createElement("canvas");
-    tela.width = tela.height = 1;
-    const c = tela.getContext("2d", { willReadFrequently: true });
-    const pixel = (colore) => {
-      c.clearRect(0, 0, 1, 1);
-      c.fillStyle = colore;
-      c.fillRect(0, 0, 1, 1);
-      return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
-    };
-    const lum = ([r, g, b]) => {
-      const f = (v) => {
-        const x = v / 255;
-        return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
-      };
-      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-    };
-    const rapporto = (a, b) => {
-      const [x, y] = [lum(pixel(a)), lum(pixel(b))].sort((p, q) => q - p);
-      return (x + 0.05) / (y + 0.05);
-    };
-    const sfondoDi = (nodo) => {
-      let dietro = nodo;
-      while (
-        dietro &&
-        /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(dietro).backgroundColor)
-      ) {
-        dietro = dietro.parentElement;
-      }
-      return dietro ? getComputedStyle(dietro).backgroundColor : "rgb(255,255,255)";
-    };
-    const pannello = document.querySelector('[data-testid="chart-edit-panel"]');
-    const testi = [...pannello.querySelectorAll("p, span, h4, label, button")]
-      .filter((n) => {
-        const testo = (n.textContent ?? "").trim();
-        if (testo.length < 3) return false;
-        const stile = getComputedStyle(n);
-        if (stile.display === "none" || stile.visibility === "hidden") return false;
-        return n.getClientRects().length > 0;
-      })
-      .map((n) => ({
-        testo: (n.textContent ?? "").trim().slice(0, 34),
-        corpo: Number.parseFloat(getComputedStyle(n).fontSize),
-        contrasto: rapporto(getComputedStyle(n).color, sfondoDi(n)),
-      }));
-    return {
-      biancoSuNero: rapporto("#ffffff", "#000000"),
-      grigioSuBianco: rapporto("#767676", "#ffffff"),
-      testi,
-    };
-  });
-  const r2 = (n) => Math.round(n * 100) / 100;
+  const misura = await pg.evaluate(SONDA_PANNELLO);
   check(
     r2(misura.biancoSuNero) === 21 && Math.abs(misura.grigioSuBianco - 4.54) < 0.02,
     `controlli positivi della sonda: 21,00 e ${r2(misura.grigioSuBianco)}`,
@@ -843,6 +878,69 @@ try {
   check(false, `[telefono] la sezione si è interrotta: ${String(e).slice(0, 250)}`);
 } finally {
   await telefono.ctx.close();
+}
+
+// ── 11. LO STESSO PANNELLO, DI NOTTE (23/8) ─────────────────────────────────
+// ⚠️ FINO AL 23/8 IL PUNTO 9 NON AVEVA MAI VISTO IL TEMA NOTTE. Nessuna riga di
+// questa suite dichiarava un tema, quindi l'editor si apriva con «sistema» ->
+// giorno e la sonda misurava il pannello **solo alla luce**. Il difetto non era
+// che mancasse un controllo: era che il controllo c'era, diceva verde, e
+// nessuno sapeva che meta' della tavolozza non l'aveva mai guardata.
+//
+// Qui si riapre l'editor in tema notte e si rifa' la misura del punto 9 — la
+// STESSA sonda, non una copia — sul pannello aperto allo stesso modo.
+//
+// ⚠️ QUESTA PASSATA E' PIU' STRETTA DEL PUNTO 9, E VA DETTO: il pannello viene
+// aperto e misurato a riposo, senza i passi che nei punti 2-8 lo portano negli
+// stati piu' avanzati (errore di riga e colonna, assi spenti, tipo cambiato).
+// Quegli stati, di notte, restano non misurati. E' un punto cieco dichiarato,
+// non una copertura che si finge intera.
+console.log("\n── 11. lo stesso pannello, in tema notte ──");
+const fondiDiGiorno = new Map();
+const notte = { ctx: null };
+try {
+  // Il giorno per primo, e non e' un ordine estetico: la controprova notturna
+  // confronta `--background` con quello letto di giorno sulla STESSA pagina.
+  const giorno = await apri({ width: 1500, height: 1000 }, false, "giorno");
+  try {
+    const g = await controllaTema(giorno.pg, "giorno", fondiDiGiorno, "editor");
+    check(g.sbagliati.length === 0, `[giorno] il tema e' sulla pagina${g.sbagliati.length ? " -> " + g.sbagliati.join(" · ") : ""}`);
+  } finally {
+    await giorno.ctx.close();
+  }
+
+  const n = await apri({ width: 1500, height: 1000 }, false, "notte");
+  notte.ctx = n.ctx;
+  const { sbagliati } = await controllaTema(n.pg, "notte", fondiDiGiorno, "editor");
+  if (sbagliati.length) {
+    // Nessun numero e' affidabile: si dice, e non si misura.
+    check(false, `[notte] TEMA NON APPLICATO — ${sbagliati.join(" · ")}`);
+  } else {
+    await inserisciGrafico(n.pg);
+    check(await selezionaGrafico(n.pg), "[notte] il grafico si seleziona");
+    await n.pg.locator('[data-testid="toolbar-chart"]').click({ timeout: 15_000 });
+    await n.pg.waitForSelector('[data-testid="chart-edit-data"]', { timeout: 15_000 });
+
+    const m = await n.pg.evaluate(SONDA_PANNELLO);
+    check(
+      r2(m.biancoSuNero) === 21 && Math.abs(m.grigioSuBianco - 4.54) < 0.02,
+      `[notte] controlli positivi della sonda: 21,00 e ${r2(m.grigioSuBianco)}`,
+    );
+    // Zero testi non e' «tutto verde»: e' «non ho guardato».
+    check(m.testi.length >= 8, `[notte] c'è del testo da misurare (${m.testi.length})`);
+    const bassi = m.testi.filter((t) => t.contrasto < 4.5);
+    check(
+      bassi.length === 0,
+      `[notte] tutto il testo del pannello si legge (peggiore ${r2(Math.min(...m.testi.map((t) => t.contrasto)))})${
+        bassi.length ? " — " + bassi.map((t) => `«${t.testo}» ${r2(t.contrasto)}`).join(", ") : ""
+      }`,
+    );
+    check(n.errori.length === 0, `[notte] nessun errore JS (${n.errori.slice(0, 2).join(" · ")})`);
+  }
+} catch (e) {
+  check(false, `[notte] la sezione si è interrotta: ${String(e).slice(0, 250)}`);
+} finally {
+  if (notte.ctx) await notte.ctx.close();
 }
 
 await browser.close();

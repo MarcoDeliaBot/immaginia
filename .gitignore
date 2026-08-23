@@ -95,3 +95,7 @@ banco/**/revisione.html
 # Notte del 22/8: la build isolata di questo cantiere, mentre altri due
 # agenti tengono le proprie su altre porte.
 .next-notte4
+
+# 23/8: il censimento delle sonde cieche di notte gira sulla 3106 con la sua
+# cartella, mentre gli altri cantieri tengono le loro. Tre lavori, tre cartelle.
+.next-q2
