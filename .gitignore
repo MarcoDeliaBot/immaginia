@@ -102,3 +102,7 @@ banco/**/revisione.html
 # versione ma DENTRO l'albero, e prima o poi qualcuno la raccoglie con un
 # `git add -A` — che su questo clone è già costato un ramo rosso due volte.
 .next-108
+
+# Incarico 7 (23/8): la build isolata di questo cantiere sulla 3110, mentre
+# gli altri due agenti tengono le proprie cartelle e porte.
+.next-q7

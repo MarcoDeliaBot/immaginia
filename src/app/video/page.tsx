@@ -2381,11 +2381,19 @@ export default function VideoStudioPage() {
 
   const canvasAspect = `${res.w} / ${res.h}`;
 
+  // Il guscio era `bg-[#F6F4FF]` e basta: un viola chiarissimo scritto a mano,
+  // che il tema non tocca. Di notte il testo dentro passa ai token
+  // (`--foreground` diventa #F4F3F7) e finiva bianco su bianco — 1,02 misurato
+  // sul titolone e sui pulsanti, cioe' invisibile. Il fondo della notte e' il
+  // token, non un viola nuovo: cosi' `text-foreground` (16,76) e
+  // `text-muted-foreground` (7,22) atterrano al contrasto per cui sono stati
+  // scelti, e le schede `bg-card` restano piu' CHIARE del fondo, che di notte
+  // e' il verso giusto del gradino.
   return (
     <div
       data-testid="video-root"
       data-hydrated={hydrated ? "true" : "false"}
-      className="min-h-[100dvh] overflow-x-clip bg-[#F6F4FF]"
+      className="min-h-[100dvh] overflow-x-clip bg-[#F6F4FF] dark:bg-background"
     >
       {/* header */}
       <div className="bg-card border-b">
