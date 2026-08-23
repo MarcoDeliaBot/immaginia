@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { enSocial } from "@/lib/i18n/en-social";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { descriviAttestato } from "@/lib/quest-certificate-labels";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
@@ -573,16 +574,29 @@ export function ProfileClient({
                       key={a.token}
                       href={`/attestato/${encodeURIComponent(a.token)}`}
                       data-testid={`profile-attestato-${a.kind}`}
-                      className="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-500/10 px-3.5 py-2.5 transition hover:border-emerald-300 hover:bg-emerald-500/15"
+                      className="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-500/10 px-3.5 py-2.5 transition hover:border-emerald-300 hover:bg-emerald-500/15 dark:border-emerald-800 dark:hover:border-emerald-700"
                     >
                       <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-600 text-[15px] text-primary-foreground">
                         {a.kind === "level" ? "\u2605" : "\u2713"}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-nota font-bold leading-tight text-emerald-900">
-                          {a.subject}
+                        {/* \u26a0\ufe0f `descriviAttestato`, NON `a.subject` (23/8). Il
+                            soggetto e' il dato GREZZO che ha firmato il token:
+                            per un livello e' la chiave i18n `quest.level.*`,
+                            per un percorso l'identificativo `create`. Qui
+                            finiva a schermo tale e quale, su una pagina che
+                            legge chiunque senza account: Marco ha visto
+                            \u00abquest.level.artisan\u00bb sul sito vero. La pagina di
+                            verifica e l'immagine dell'anteprima passavano gia'
+                            da questa funzione \u2014 mancava solo la terza
+                            superficie, che e' anche la piu' esposta. */}
+                        <span className="block text-nota font-bold leading-tight text-emerald-900 dark:text-emerald-100">
+                          {descriviAttestato(a.kind === "level" ? "level" : "path", a.subject)}
                         </span>
-                        <span className="block text-min text-emerald-700">
+                        {/* Verde scuro su fondo scuro: di notte questa riga
+                            misurava 2,29 e il nome sopra 1,29. La velatura
+                            `bg-emerald-500/10` segue il tema, l'inchiostro no. */}
+                        <span className="block text-min text-emerald-700 dark:text-emerald-300">
                           {a.xp} XP &middot; verifica
                         </span>
                       </span>
