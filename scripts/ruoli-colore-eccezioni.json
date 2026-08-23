@@ -1,0 +1,89 @@
+{
+  "nota": "Le righe che check-ruoli-colore.mjs NON deve segnalare, ognuna col suo motivo. Non e' un elenco di perdoni: e' l'elenco dei posti dove il nome del token e' in PRESTITO ma il pixel e' giusto — un velo chiaro sopra una superficie scura FISSA, che il tema non tocca. Il ruolo «velo chiaro su superficie scura» oggi non esiste fra i token: finche' non esiste, il nome in prestito e' la scelta meno peggio, e sta scritta qui invece che in nessun posto.",
+  "comeSiLegge": {
+    "id": "il nome del gruppo, quello che compare nel tabulato",
+    "motivo": "perche' quella riga NON e' un difetto a schermo. Se non si riesce a scriverlo, non e' un'eccezione: e' un difetto",
+    "premessa": "il pezzo di codice che rende vero il motivo. Il cancello lo RICONTROLLA a ogni corsa: se sparisce, l'eccezione non vale piu' e il cancello diventa rosso. Serve a questo — un'eccezione scritta una volta e mai piu' riletta e' un buco",
+    "premessaFile": "opzionale: dove cercare la premessa, quando il fondo lo dipinge il genitore e non il file stesso",
+    "classi": "quali classi copre",
+    "file": "percorso -> quante OCCORRENZE sono dichiarate. Si contano le occorrenze, non le righe: `bg-primary-foreground/15 ... hover:bg-primary-foreground/25` sulla stessa riga sono DUE stati visibili, e vanno contati due volte. E' un TETTO: una in piu' nello stesso file fa rosso, perche' e' esattamente la riga nuova che nessuno guarderebbe"
+  },
+  "eccezioni": [
+    {
+      "id": "pagina-su-fondo-nero-fisso",
+      "motivo": "la pagina si dipinge il fondo da sola con il nero fisso #0f1115, uguale di giorno e di notte: un velo bianco sopra e' il pixel giusto, e un token che seguisse il tema sarebbe il difetto. Manca il nome di un ruolo, non il colore.",
+      "premessa": "#0f1115",
+      "classi": ["bg-primary-foreground", "border-primary-foreground", "bg-su-palcoscenico", "border-su-palcoscenico"],
+      "file": {
+        "src/app/attestato/[token]/page.tsx": 2,
+        "src/app/invito/[token]/page.tsx": 1,
+        "src/app/(marketing)/changelog/page.tsx": 2,
+        "src/app/(marketing)/genera-immagini/page.tsx": 2,
+        "src/app/(marketing)/genera-immagini/genera-client.tsx": 15,
+        "src/features/marketing/tool-landing.tsx": 3
+      }
+    },
+    {
+      "id": "figlio-di-una-pagina-su-fondo-nero-fisso",
+      "motivo": "stesso motivo di sopra, ma il nero non lo dipinge questo file: lo dipinge la pagina che lo contiene. La premessa si controlla LI', cosi' se un giorno la pagina cambia fondo, questa eccezione cade da sola.",
+      "premessa": "#0f1115",
+      "premessaFile": "src/app/invito/[token]/page.tsx",
+      "classi": ["bg-primary-foreground", "border-primary-foreground"],
+      "file": {
+        "src/app/invito/[token]/accetta-invito.tsx": 2
+      }
+    },
+    {
+      "id": "carta-a-gradiente-viola-fisso",
+      "motivo": "la carta ha un gradiente viola scritto in chiaro nel codice (#7738f4 -> #942be7 -> #c520c5), identico di giorno e di notte apposta: sopra ci va il bianco, ed e' proprio il mestiere di --primary-foreground. Qui il nome e' pure corretto.",
+      "premessa": "linear-gradient(135deg,#7738f4",
+      "classi": ["bg-primary-foreground", "border-primary-foreground"],
+      "file": {
+        "src/app/(dashboard)/cockpit/resume-card.tsx": 8,
+        "src/app/(dashboard)/quest-panel.tsx": 4
+      }
+    },
+    {
+      "id": "intestazione-a-gradiente-viola-fisso",
+      "motivo": "stessa famiglia della precedente: l'intestazione della carta del tour e' un gradiente Tailwind saturo e fisso (violet-600 -> fuchsia-600 -> orange-400), che il tema non tocca. ⚠️ Il BORDO della stessa carta era invece un difetto vero, riparato il 22/8 (riga 278, border-primary-foreground/50 -> border-border): quello stava sulla carta bg-card, questi due stanno sul gradiente. Stessa carta, due ruoli diversi.",
+      "premessa": "from-violet-600 via-fuchsia-600",
+      "classi": ["bg-primary-foreground", "border-primary-foreground"],
+      "file": {
+        "src/features/editor/help/editor-onboarding.tsx": 3
+      }
+    },
+    {
+      "id": "pomello-dell-interruttore",
+      "motivo": "il dischetto bianco che scorre dentro un interruttore. Da acceso sta DAVVERO sopra --primary, quindi il nome e' corretto; da spento sta sopra bg-muted-foreground/30, che di notte e' un grigio chiaro — e il bianco sopra si vede lo stesso. ⚠️ Il ruolo apparentemente «giusto», bg-background, sarebbe un PEGGIORAMENTO: di notte --background e' inchiostro, e il pomello diventerebbe un dischetto scuro su una pista grigia. Non si tocca finche' non esiste un ruolo per «il pomello di un interruttore».",
+      "premessa": "bg-muted-foreground/30",
+      "classi": ["bg-primary-foreground"],
+      "file": {
+        "src/app/video/page.tsx": 2,
+        "src/app/video/subtitles-panel.tsx": 1,
+        "src/features/editor/components/barcode-artistico.tsx": 1,
+        "src/features/editor/components/chart-sidebar.tsx": 1,
+        "src/features/editor/components/diagram-sidebar.tsx": 1,
+        "src/features/editor/components/properties/gruppo-comportamento.tsx": 1,
+        "src/features/editor/components/watermark-panel.tsx": 1
+      }
+    },
+    {
+      "id": "ternario-che-dice-sono-su-fondo-scuro",
+      "motivo": "FALSO POSITIVO. Il bianco esce solo dal ramo di un ternario governato da una proprieta' che dice «sto su un fondo scuro» (light); l'altro ramo usa i token che seguono il tema. Il ruolo e' corretto, e lo decide chi rende il componente — che il fondo lo sa, mentre il componente da solo no.",
+      "premessa": "light ? \"bg-primary-foreground/25",
+      "classi": ["bg-primary-foreground"],
+      "file": {
+        "src/components/brand/wordmark.tsx": 1
+      }
+    },
+    {
+      "id": "dentro-il-velo-del-palcoscenico",
+      "motivo": "FALSO POSITIVO. Il pulsante sta dentro un velo a tutto schermo bg-palcoscenico/80: --palcoscenico sta FUORI dai due temi apposta (il colore attorno tinge quello che gli sta dentro), quindi sotto c'e' una superficie scura fissa e il velo chiaro dell'hover e' il pixel giusto.",
+      "premessa": "bg-palcoscenico/80",
+      "classi": ["bg-primary-foreground"],
+      "file": {
+        "src/features/editor/components/anteprima-grande.tsx": 1
+      }
+    }
+  ]
+}
