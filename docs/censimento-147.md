@@ -1,9 +1,9 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 10 su 147
+Voci esaminate : 20 su 147
 Pila A (fatte) : 2
-Pila B (metà)  : 5
-Pila C (no)    : 3
+Pila B (metà)  : 13
+Pila C (no)    : 5
 Discrepanze    : 1
 
 ---
@@ -93,3 +93,81 @@ Fiducia          : ALTA
 Prove            : src/app/(marketing)/roadmap/page.tsx:39 — UPDATED_AT = "23 agosto 2026" (aggiornata a mano)
                    src/app/(marketing)/roadmap/page.tsx:778 — VERCEL_GIT_COMMIT_SHA letto dalla build
 Cosa manca       : UPDATED_AT è ancora scritto a mano — dovrebbe arrivare dalla ricevuta del deploy
+
+### Voce 138 — libreria creativa unificata e piacevole
+Stato dichiarato : 🔵 in lavorazione
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/editor/components/shape-sidebar.tsx — SINONIMI e CATEGORIES presenti
+                   Il pannello Elementi esiste con categorie, icone, ricerca con sinonimi
+Cosa manca       : non ho verificato se è «unificata e piacevole» nel senso della regola 0.1 — il codice c'è, la qualità visiva va guardata in browser
+
+### Voce 139 — dati visuali completi e modificabili
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/features/editor/utils/charts.ts — modulo grafici esiste
+                   La «prima tranche verificata» dichiarata: 3 tipi (barre, torta, linea) + modifica sul foglio
+Cosa manca       : i sei tipi che mancano (area, dispersione, radar, imbuto, bolle, cascata)
+
+### Voce 140 — icone e adesivi animati con provenienza
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/features/editor/components/shape-sidebar.tsx:97 — LoopKind importato
+                   src/features/editor/components/shape-sidebar.tsx:486,508 — valori LoopKind nei preset
+Cosa manca       : la «provenienza» (licenza per ogni icona animata) non l'ho verificata
+
+### Voce 141 — Template Studio e presentazioni ricche
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : MEDIA
+Prove            : NESSUNA — cercato: TemplateStudio in src/ (solo un riferimento in dashboard-vera)
+                   I template JSON esistono in src/features/editor/data/templates/ ma sono i modelli incorporati, non uno «Studio»
+Cosa manca       : l'interfaccia di creazione/gestione template — esistono solo i JSON dei modelli
+
+### Voce 33 — «e ne nascono ogni giorno»
+Stato dichiarato : 🔶 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/data/templates-seed.json — esiste il seed dei template
+                   src/features/editor/data/templates/ — 14+ template JSON (Saldi, Festival, Citazione, Menu...)
+Cosa manca       : la fabbrica n8n (voce 9) che genera decine di modelli al giorno — il meccanismo manuale c'è, quello automatico no
+
+### Voce 53 — dossier sul marchio
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: docs/MARCO*.md, docs/marchio*.md
+Cosa manca       : il dossier stesso — è una ricerca esterna, non codice
+
+### Voce 78 — collocamento sul mercato
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: docs/MERCATO*.md, docs/MARKETING*.md, docs/STRATEGIA*.md
+Cosa manca       : tutto — è strategia, non codice
+
+### Voce 32 — spezzare en.ts
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/i18n/en.ts — 24.158 byte (era 99.608)
+                   25 file en-*.ts già estratti
+Cosa manca       : altri ~70 gruppi piccoli da estrarre — la parte grossa è fatta
+
+### Voce 82 — la dashboard pesa il doppio dell'editor
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : Misurazioni dettagliate in DOVE-SIAMO.md — dashboard 798→707 kB dopo l'8/8, il lavoro è in corso
+Cosa manca       : il calo finale — la dashboard è ancora più pesante dell'editor ma il divario si è ridotto
+
+### Voce 79 — il cestino si svuota da solo dopo 60 giorni
+Stato dichiarato : 🔶 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/lib/cestino.ts — regola pura, 9 unitarie
+                   src/lib/cestino-pota.ts — cancellazione vera (rotta POST, pulsante admin)
+                   Cron notturno in vercel.json → /api/cron/cestino
+Cosa manca       : la prova a fuoco su dati veri — serve il bucket R2 isolato; nessun progetto può scadere prima del 6/10/2026 per costruzione
