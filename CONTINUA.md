@@ -24,6 +24,110 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+## 23 agosto 2026 — lo scrivano: la lista smette di dire «da fare» per roba fatta
+
+**Il fatto misurato.** Il censimento del 23/8 ha verificato **venti voci della
+lista contro il codice**, e **sette dichiarate «da fare» erano già fatte**. La
+direzione dell'errore è sempre la stessa: la lista dice «aperto» per lavoro
+chiuso. Il motivo è strutturale e non è la distrazione di qualcuno — chi chiude
+una voce lavora in un cantiere suo, fonde, e la riga della roadmap la aggiorna
+solo se se ne ricorda. `test:roadmap-consistency` era **973/973 verde** mentre
+succedeva, perché confronta i **documenti fra loro**, non i documenti col
+**codice**: resta verde per costruzione. Questo blocco allinea le carte al
+codice, con la prova in mano, e non ripara nessun difetto di prodotto.
+
+**Sei voci chiuse, ognuna riletta contro il codice e non contro il censimento.**
+La **143** diceva «commit locale non integrato su main»: il commit è `facc038a`,
+in `main` dal **16/8**, e `e2e/e2e-base.mjs` chiede a `chromium.executablePath()`
+l'eseguibile esatto. La **147** aspettava la sola verifica sul vivo, fatta con
+controllo positivo e negativo nella stessa corsa (`/prezzi` contiene
+`prezzi-sconto-annuale` una volta, `/prezzi?periodo=mensile` zero). La **197**
+è curata da `20c3706f` + `787d4417`: la generazione si accoda e poi si ritira,
+e la prova conta gli indirizzi toccati dalla prima chiamata, non i secondi. La
+**203** si chiude perché **il 1,08 è stato trovato** — `#FFFFFF` su `#F5F6FA`
+su `/dev/dashboard-preview`, giorno e notte allo stesso modo, perché
+`bg-palcoscenico/NN` è una classe che Tailwind non emette affatto. La **204**
+era chiusa dal 22/8 sera (`f8ddf09f`) e nessuno l'aveva segnata. La **205** è
+`9a12178f`, con le nove voci rimisurate una per una nel browser prima di
+toglierle.
+
+**Due voci NON chiuse pur essendo tentante.** La **171** (incolla dagli appunti)
+ha il codice completo in `editor.tsx:1222-1290` e **zero** prove in browser:
+per la regola del 27/7 non è consegnata, quindi resta aperta *per la prova*, non
+per il codice. La **202** è a 42 righe su 48: il ruolo `--su-scuro` esiste, e
+restano due usi di `primary-foreground` come fondo da censire. Chiudere una voce
+per sbaglio è peggio che lasciarla aperta, perché nessuno la riaprirà mai.
+
+**Undici fusioni del 23/8 entrano nelle carte.** Sette non avevano una voce e
+sono state **aperte e chiuse nella stessa riga** (206-212): `/video` bianco su
+bianco di notte, il cancello dei ruoli di colore, le nove sonde cieche al buio,
+la lente dei pixel sui cataloghi, la lente sul file esportato, le cifre di
+`STATO.html` che si derivano, gli ambiti delle chiavi API. Le altre quattro
+avevano già una voce (197, 202, 203, 205).
+
+### Il difetto del generatore: era peggio di come l'aveva descritto il censimento
+
+Il censimento aveva trovato che `scripts/genera-lista.mjs` dichiarava sei
+simboli di stato ma ne leggeva quattro, e concludeva che la tabella dovesse dire
+**41 non iniziate / 89 parziali** invece di 47/83. **La conclusione era
+sbagliata, e applicarla avrebbe peggiorato la lista.**
+
+⚠️ **`🐛` non è uno stato: è un TIPO.** La legenda di `ROADMAP.md` lo dice —
+«solo queste icone indicano lo stato», e il ragnetto non è fra quelle — ed è la
+stessa icona che le righe di dettaglio usano nel campo «**Tipi:**». Misurato:
+delle sei voci col ragnetto, **cinque** hanno la riga di dettaglio che dichiara
+«🔴 NON INIZIATA». Chiamarle parziali avrebbe fatto dire alla lista il contrario
+di quello che la roadmap scrive due tabelle più sotto. È la regola 15 applicata
+a una diagnosi scritta: verificarla prima di eseguirla.
+
+**Tre difetti nel lettore, non uno.** (a) `match(/[🔴🟡…]/u)?.[1]` — una classe
+di caratteri non ha gruppi di cattura, quindi `[1]` è **sempre** `undefined`:
+quel ramo non è mai stato eseguito da quando è stato scritto. (b) Il ramo di
+ripiego portava un elenco **ricopiato a mano** da `SIMBOLI_STATO`, e aveva già
+smesso di combaciare. (c) Cercava «da qualche parte nella cella», dove un'emoji
+del titolo poteva farsi leggere come stato. Adesso i vocabolari sono due
+(`SIMBOLI_STATO` e `SIMBOLI_TIPO`), l'elenco si **deriva** invece di essere
+ricopiato, e il simbolo si legge **in testa** alla cella.
+
+**La guardia, che era il vero lavoro.** Il commento prometteva che «un simbolo
+NUOVO deve rompere il controllo»: il commento c'era, la guardia no — non poteva
+scattare, perché tutto ciò che non era in elenco arrivava come stringa vuota,
+cioè come «nota». Adesso un'icona sconosciuta ferma la corsa, e una riga che
+porta un simbolo di TIPO **deve** avere il campo «Stato:» nel dettaglio, o
+rompe: «non iniziata per esclusione» non è più un esito raggiungibile.
+
+**Un quarto difetto, trovato per strada.** Il lettore della tabella «Miei»
+faceva `slice(1, -1)`, che **presume** la barra di chiusura. Cinque righe non ce
+l'avevano (22, 32, 78, 82, 177): su quelle buttava via proprio la cella del
+confine, in silenzio, e la lista mostrava il motivo sintetico al posto del testo
+lungo. Il documento diceva **meno** di quanto la roadmap sapesse, senza che
+niente diventasse rosso. Barre rimesse, e una riga senza cella del confine
+adesso ferma la corsa.
+
+**Lo scarto vero: undici voci, non sei.** Con il generatore riparato, undici
+voci passano da «non iniziata» a «parziale» — 148-156, 177 e 198 — e per nessuna
+di loro era una decisione: erano «non iniziate per esclusione» mentre le loro
+righe di dettaglio dichiaravano «🟡 PARZIALE» con il commit e il conteggio delle
+prove. Verificate: i nove file di 148-156 esistono (`magic-start.ts`,
+`stile-remix.ts`, `modello-raccolte.ts`, `libro-collaborativo.ts`,
+`riflusso-formato.ts`, `ai-canvas.ts`, `tables-modello.ts`, `griglie-guide.ts`,
+`traduzione-immagine.ts`) e i nove commit del 17/8 sono tutti in `main`.
+
+**I numeri, prima e dopo.**
+
+| | prima | dopo |
+|---|---:|---:|
+| voci attive | 153 | **147** |
+| non iniziate | 47 | **29** |
+| parziali | 83 | **95** |
+| in lavorazione | 1 | 1 |
+| bloccate | 22 | 22 |
+| completate elencate | 58 | **71** |
+
+Il calo delle «non iniziate» da 47 a 29 non è ottimismo: **sei** sono voci
+chiuse con la prova, **undici** erano descritte male dal generatore, e una
+(la 202) è passata a parziale perché 42 righe su 48 sono convertite.
+
 ## 23 agosto 2026 — la chiave personale regalava i poteri da amministratore
 
 **Chi si iscriveva poteva leggere l'anagrafica di tutti e il testo integrale dei

@@ -90,7 +90,12 @@ const PARZIALI = new Set([
   // non iniziate avrebbe fatto dire alla stessa riga due cose opposte.
   // ⚠️ E il testo non nomina piu' l'assenza di commit: e' una frase che si
   // invalida da sola appena un commit esiste, ed e' successo lo stesso giorno.
-  "142", "143", "145", "146", "147",
+  // 23/8: la 143 e la 147 escono da qui perche' sono CHIUSE. La 143 diceva
+  // «commit locale non integrato»: il commit e' `facc038a`, in main dal 16/8.
+  // La 147 aspettava la sola verifica sul vivo, fatta il 23/8 con controllo
+  // positivo e negativo. Nessuna delle due e' stata riaperta: nessuno aveva
+  // aggiornato la riga, ed e' il difetto che il censimento del 23/8 misura.
+  "142", "145", "146",
   // 16/8: le tre richieste video/audio di Marco NON sono a zero, ed e' la cosa
   // che la misura ha corretto. «Estrai audio» esiste gia' (158), un video si
   // inserisce gia' nello Studio Video (159) e un audio entra gia' come musica
@@ -202,24 +207,74 @@ const PROSSIMI_ESPLICITI = new Map([
   ["164", "Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile."],
 ]);
 
-// ── LA GRAMMATICA DEI SIMBOLI (19/8, censita non indovinata) ─────────────────
-// Sei simboli in tutta la graduatoria: 🟡(33) 🔴(15) 🟠(5) 🔶(3) 🐛(2) 🔵(1).
-// Ognuno dice il suo stato. Un simbolo NUONO deve rompere il controllo, non
-// produrre silenziosamente «non iniziata» — è la lezione della 177.
+// ── LA GRAMMATICA DEI SIMBOLI ───────────────────────────────────────────────
+// ⚠️ RIFATTA IL 23/8, e la versione del 19/8 diceva una cosa falsa.
+//
+// La riga della graduatoria comincia con un'emoji, ma quell'emoji non dice
+// sempre la stessa cosa: a volte è lo STATO della voce, a volte è il TIPO di
+// lavoro. La legenda di ROADMAP.md è esplicita — «solo queste icone indicano
+// lo stato» — e 🐛 non è fra quelle: 🐛 vuol dire «correzione bug», ed è la
+// stessa icona che le righe di dettaglio usano nel campo «**Tipi:**». Il
+// censimento del 19/8 contò le emoji della graduatoria senza distinguere i due
+// vocabolari, e scrisse `🐛 → parziale`.
+//
+// MISURATO il 23/8, ed è la prova che quella riga mentiva: delle sei voci col
+// ragnetto, CINQUE hanno la riga di dettaglio che dichiara «🔴 NON INIZIATA»
+// (185, 190, 191, 195, 197). Chiamarle «parziali» avrebbe fatto dire alla
+// lista il contrario di quello che la roadmap scrive due tabelle più sotto.
+//
+// Quindi i vocabolari sono DUE e non si mescolano:
+//   · SIMBOLI_STATO — le icone che la legenda ammette come stato;
+//   · SIMBOLI_TIPO  — le icone che dicono che LAVORO è, e sullo stato tacciono.
+// Quando in testa alla riga c'è un TIPO, lo stato non è dichiarato lì: si va a
+// prenderlo nel campo «Stato:» della riga di dettaglio, dove chi ha aperto la
+// voce l'ha scritto per esteso. Se non c'è nemmeno lì si ROMPE, perché «non
+// iniziata per esclusione» è il difetto della 177 — e il 23/8 aveva già colpito
+// la 198, che nel dettaglio dice 🟡 e nella lista usciva «non iniziata».
 const SIMBOLI_STATO = {
   "🟡": "parziale",
   "🟠": "parziale",
   "🔶": "parziale",
-  "🐛": "parziale",
   "🔵": "in_lavorazione",
   "⛔": "bloccata",
   "🔴": "non_iniziata",
 };
-const SIMBOLI_NOTI = new Set([...Object.keys(SIMBOLI_STATO), ""]);
+/** Icone del campo «Tipi:» che compaiono anche in testa alla graduatoria.
+ *  NON sono stati: dicono che genere di lavoro è la voce, e tacciono su
+ *  quanto ne sia fatto. */
+const SIMBOLI_TIPO = new Set(["🐛", "✨", "🎨", "🔧", "🔭"]);
+const SIMBOLI_NOTI = new Set([...Object.keys(SIMBOLI_STATO), ...SIMBOLI_TIPO, ""]);
 
-const profiloVoce = (voce, simbolo = "") => {
+/** Lo stato scritto per esteso nella riga di dettaglio: «**Stato: 🟡 …**».
+ *  `pulisci()` ha già tolto il grassetto, quindi si cerca il testo nudo. */
+const statoDelDettaglio = (dettaglio, voce) => {
+  const campo = String(dettaglio).match(/Stato:\s*(\P{ASCII})/u);
+  if (!campo) return null;
+  const stato = SIMBOLI_STATO[campo[1]];
+  if (!stato) {
+    throw new Error(
+      `la voce ${voce} dichiara «Stato: ${campo[1]}», che non è uno stato conosciuto — ` +
+        `aggiungilo a SIMBOLI_STATO o correggi la riga di dettaglio`,
+    );
+  }
+  return stato;
+};
+
+const profiloVoce = (voce, simbolo = "", statoDichiarato = null) => {
+  // ── LA GUARDIA (23/8) ──────────────────────────────────────────────────────
+  // Fino a ieri questa riga non poteva scattare: chi leggeva il simbolo lo
+  // cercava con un elenco chiuso, quindi tutto ciò che non era in elenco
+  // arrivava qui come stringa vuota — cioè «nota». Adesso il lettore consegna
+  // il simbolo VERO, e un'icona che nessuno ha dichiarato ferma la corsa.
   if (!SIMBOLI_NOTI.has(simbolo)) {
-    throw new Error(`simbolo sconosciuto in graduatoria: «${simbolo}» (voce ${voce}) — aggiungilo a SIMBOLI_STATO o correggi la riga`);
+    throw new Error(`simbolo sconosciuto in graduatoria: «${simbolo}» (voce ${voce}) — aggiungilo a SIMBOLI_STATO (se è uno stato) o a SIMBOLI_TIPO (se dice che lavoro è), oppure correggi la riga`);
+  }
+  if (SIMBOLI_TIPO.has(simbolo) && !statoDichiarato) {
+    throw new Error(
+      `la voce ${voce} porta in graduatoria «${simbolo}», che è un simbolo di TIPO e non dichiara nessuno stato, ` +
+        `e la sua riga di dettaglio non ha il campo «**Stato: <icona> …**». Scrivilo lì: senza, la voce ` +
+        `scivolerebbe in «non iniziata» per esclusione, che è il difetto della 177 e della 198`,
+    );
   }
   const id = String(voce).replace(/[a-z]$/i, "");
   // ⚠️ I TRE SET SONO OVERRIDE, NON FONTE (19/8). Prima la sola fonte:
@@ -233,7 +288,7 @@ const profiloVoce = (voce, simbolo = "") => {
       ? "in_lavorazione"
       : PARZIALI.has(id)
         ? "parziale"
-        : SIMBOLI_STATO[simbolo] ?? "non_iniziata";
+        : (SIMBOLI_STATO[simbolo] ?? statoDichiarato ?? "non_iniziata");
   const chi = CONDIVISE_CON_MARCO.has(id)
     ? "🤝 Io + Marco"
     : CONDIVISE_CON_ESTERNI.has(id)
@@ -291,10 +346,25 @@ export const costruisciLista = (roadmap, oggi) => {
     const voce = m[2].match(/\*\*(\d+[a-z]?)\*\*/)?.[1] ?? "?";
     const titolo = pulisci(m[2].replace(/^\s*[^*]*\*\*\d+[a-z]?\*\*\s*—\s*/, "").replace(/\*\([^)]*\)\*/g, ""));
     // ⚠️ VOCE 2 DEL BLOCCO A (19/8): il SIMBOLO della riga è la FONTE dello
-    // stato. Fino a ieri lo decidevano solo i tre Set scritti a mano, e una
+    // stato. Fino ad allora lo decidevano solo i tre Set scritti a mano, e una
     // voce che nessuno aveva aggiunto a un Set risultava «non iniziata» per
     // esclusione — anche quando la sua correzione era già online (la 177).
-    const simbolo = (m[2].match(/[🔴🟡🟠🔵⛔✅⚠️]/u)?.[1] ?? m[2].match(/🔴|🟡|🟠|🔵|⛔|✅/u)?.[0] ?? "").trim();
+    //
+    // ⚠️ E LA RIGA CHE LO LEGGEVA ERA ROTTA IN TRE MODI (misurato il 23/8):
+    //   · `match(/[🔴🟡🟠🔵⛔✅⚠️]/u)?.[1]` — una classe di caratteri non ha
+    //     gruppi di cattura, quindi `[1]` è SEMPRE `undefined`: quel ramo non è
+    //     mai stato eseguito in nessuna corsa, da quando è stato scritto;
+    //   · il ramo di ripiego portava un elenco RICOPIATO A MANO da
+    //     SIMBOLI_STATO, e aveva già smesso di combaciare — senza 🐛 e senza
+    //     🔶 — così sei voci uscivano «non iniziata» per esclusione;
+    //   · cercava «da qualche parte nella cella», dove un'emoji del titolo
+    //     poteva farsi leggere come stato.
+    // Adesso l'elenco non si ricopia — non c'è proprio più un elenco qui — e si
+    // legge il primo carattere non-ASCII IN TESTA alla cella, prima del numero
+    // in grassetto, che è dove la grammatica lo mette. Quello che si trova va
+    // in `profiloVoce`, che lo confronta coi due vocabolari e rompe se non lo
+    // conosce: è lì la guardia che il commento del 19/8 prometteva.
+    const simbolo = /^\s*(\P{ASCII})\uFE0F?\s*\*\*/u.exec(m[2])?.[1] ?? "";
     return { pos: Number(m[1]), voce, titolo, perche: pulisci(m[3]), simbolo };
   });
 
@@ -325,11 +395,25 @@ export const costruisciLista = (roadmap, oggi) => {
   // ── La tabella «Miei»: nome intero e confine completo della voce ───────────
   const DETTAGLI = new Map();
   for (const riga of miei.split(/\r?\n/)) {
-    const celle = riga.split("|").slice(1, -1).map((c) => c.trim());
+    // ⚠️ NON `slice(1, -1)` (23/8): quella forma PRESUME la barra di chiusura, e
+    // cinque righe di ROADMAP.md non ce l'avevano (22, 32, 78, 82, 177). Su
+    // quelle buttava via proprio la cella del confine, in silenzio, e la voce
+    // finiva nella lista col motivo sintetico della graduatoria al posto del
+    // testo lungo — cioè il documento diceva MENO di quanto la roadmap sapesse,
+    // senza che niente diventasse rosso. Qui la barra finale si toglie solo se
+    // c'è davvero, e una riga senza cella del confine ferma la corsa.
+    if (!riga.startsWith("|")) continue;
+    const grezze = riga.split("|").slice(1);
+    if (grezze.at(-1)?.trim() === "") grezze.pop();
+    const celle = grezze.map((c) => c.trim());
     if (!/^\d+[a-z]?$/.test(celle[0] ?? "") || !celle[1]) continue;
     const voce = celle[0];
+    if (celle.length < 3) {
+      throw new Error(`la riga di dettaglio della voce ${voce} non ha la cella del confine: la tabella «Miei» vuole tre colonne`);
+    }
     const titolo = pulisci(celle[1].replace(/\*\([^)]*\)\*/g, "").replace(/—\s*$/, ""));
-    DETTAGLI.set(voce, { titolo, dettaglio: pulisci(celle.slice(2).join(" | ")) });
+    const dettaglio = pulisci(celle.slice(2).join(" | "));
+    DETTAGLI.set(voce, { titolo, dettaglio, stato: statoDelDettaglio(dettaglio, voce) });
   }
 
   // ── Interventi esterni strutturati ─────────────────────────────────────────
@@ -380,7 +464,7 @@ export const costruisciLista = (roadmap, oggi) => {
       titolo: p.titolo,
       dettaglio: p.perche,
     };
-    const profilo = profiloVoce(p.voce, p.simbolo);
+    const profilo = profiloVoce(p.voce, p.simbolo, dettaglio.stato ?? null);
     return {
       ordine: p.pos,
       id: p.voce,

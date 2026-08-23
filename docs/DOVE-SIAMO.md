@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **153** | **47** | **83** | **1** | **22** | **108** | **45** |
+| **147** | **29** | **95** | **1** | **22** | **102** | **45** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -53,8 +53,8 @@
 | **18** | 🟡 **PARZIALE** | 🤝 Marco + io | **X05** | **Ripulire GitHub usando lo stato vivo, non i numeri del 4 agosto** | Io preparo il verdetto finale; Marco decide i gesti pubblici. Stato misurato il 12/8: 6 rami di lavoro oltre main/staging, PR bozze #18 e #7, issue aperte #4, #5, #6, #9; la #3 è già chiusa. |
 | **19** | 🟡 **PARZIALE** | 🌍 Io + esterno | **53** | **Dossier sul marchio «Immaginia» — *chiesta da Marco il 5/8*** | Completare ricerca di anteriorità, classi e rischi del marchio; preparare costi e raccomandazione. Deposito e parere finale restano a Marco e a un professionista. |
 | **20** | 🟡 **PARZIALE** | 🤖 Io | **78** | **Collocamento sul mercato: come ci facciamo conoscere — *chiesta da Marco il 6/8, misurata il 7/8*** | Chiudere il posizionamento scegliendo pubblico prioritario, problema ricorrente, messaggio, canali e prova di domanda; poi misurare una campagna piccola prima di spendere davvero. |
-| **21** | 🟡 **PARZIALE** | 🤖 Io | **32** | **🟡 Spezzare src/lib/i18n/en.ts — *aperta il 3/8, avanzata molto il 7/8, non chiusa*** | Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo… |
-| **22** | 🟡 **PARZIALE** | 🤖 Io | **82** | **🟡 La dashboard pesa il doppio dell'editor — *trovata il 7/8 inseguendo una pista falsa, primo colpo dato la sera stessa*** | Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana,… |
+| **21** | 🟡 **PARZIALE** | 🤖 Io | **32** | **🟡 Spezzare src/lib/i18n/en.ts — *aperta il 3/8, avanzata molto il 7/8, non chiusa*** | Il confine: TranslationKey = keyof typeof en lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o tsc si rompe — quindi non si tolgono chiavi, si divide il caricamento per superficie. |
+| **22** | 🟡 **PARZIALE** | 🤖 Io | **82** | **🟡 La dashboard pesa il doppio dell'editor — *trovata il 7/8 inseguendo una pista falsa, primo colpo dato la sera stessa*** | Come è saltata fuori: cercavo la conferma che «l'editor si porta dietro la dashboard», frase mia e falsa (nessun import fra i due, zero occorrenze cercando 50 stringhe uniche nei chunk dell'editor, dashboard-client nel… |
 | **23** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **79** | **Il cestino si svuota da solo dopo 60 giorni 🔶 — *ramo Neon AUTORIZZATO da Marco il 17/8: «Ramo Neon per i test: via, si crea». Restano il bucket isolato e la prova a fuoco.* — *chiesta da Marco il 7/8 · codice completo il 7/8. Mai visto cancellare una riga vera.*** | Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera. |
 | **24** | 🔴 **NON INIZIATA** | 🤖 Io | **39** | **Upscale V2 — *entrata in coda il 4/8*** | Il confine è il peso: gira nel browser solo se il modello sta in pochi decine di MB, come BiRefNet. |
 | **25** | 🟡 **PARZIALE** | 🤖 Io | **67** | **Le dieci schermate autenticate si verificano da telefono — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: dieci schermate montate col contenuto vero e guardate a 320, 375 e 414 px. |
@@ -90,7 +90,7 @@
 | **55** | 🟡 **PARZIALE** | 🤖 Io | **40** | **Le lingue che la home promette e l'applicazione non parla — *entrata in coda il 4/8, riscritta il 7/8 perche' non nominava le lingue chieste da Marco*** | Il confine: aprire l'applicazione con la lingua del browser impostata su arabo e non vedere una parola d'inglese. |
 | **56** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **26** | **Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*** | Il difetto del singolo STRIPE_PRICE_ID va chiuso PRIMA. |
 | **57** | ⛔ **BLOCCATA** | 🌍 Marco + Apple/Google | **X07** | **Aprire gli account sviluppatore per pubblicare le app** | Marco decide la spesa e crea gli account con la propria identità; io preparo build, schede, icone e controlli. Capacitor è già la base tecnica, ma senza account nessuno store accetta la pubblicazione. |
-| **58** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **22** | **Anima una foto: da immagine ferma a video — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)*** | Scegliere il modello e aprire la spesa: qui ogni clic costa soldi veri |
+| **58** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **22** | **Anima una foto: da immagine ferma a video — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)*** | Sei confini: (1) il modello si sceglie sul prezzo per secondo di video e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; (2) un video richiede minuti, quindi serve una coda,… |
 | **59** | 🔴 **NON INIZIATA** | 🤖 Io | **72** | **La fustella 3D si progetta e si stampa — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: un PDF che una tipografia accetta, con linee di taglio e di piega distinte. |
 | **60** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **73** | **Le pagine modello prendono il prefisso di lingua — *DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia». La decisione sblocca la scelta; la risposta tecnica va proposta con il perché e fermata lì.* — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Non serve per forza il prefisso — serve una decisione scritta, e se la risposta e' no, il perche'. |
 | **61** | 🟡 **PARZIALE** | 🤝 Io + Marco | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola — *dettata da Marco l'8/8, mai registrata*** | Eseguire un acquisto controllato e verificare che il prezzo del primo anno non torni dopo interruzione o riattivazione; il codice è pronto, manca la prova Stripe viva. |
@@ -132,63 +132,57 @@
 | **97** | ⛔ **BLOCCATA** | 🤝 Marco + ramo Neon | **X19** | **La collisione concorrente sul collegamento** | L'integrità è garantita dalla chiave primaria composta, l'esperienza no: che cosa vede una persona quando due linkAccount corrono insieme non è stato misurato. Serve un ramo di database su Neon per provarlo. |
 | **98** | 🟡 **PARZIALE** | 🤖 Io | **142** | **Template professionali, community e contributori — *recuperata e riconciliata il 16/8*** | Questa voce è il programma completo dei template, della community e dei contributori: il testo integrale con obiettivo, fasi, modello dati, revisioni, tag, moderazione, idoneità a Contributore e SEO vive nel blocco… |
 | **99** | 🔴 **NON INIZIATA** | 🤝 Marco + io | **X20** | **Calendario editoriale e social** | Calendario ed esportazione sono lavoro mio; la pubblicazione automatica no: richiede approvazioni delle piattaforme e, in alcuni casi, una società verificata. |
-| **100** | 🟡 **PARZIALE** | 🤖 Io | **143** | **Rilevamento affidabile del browser per l'automazione — *recuperata e riconciliata il 16/8*** | Cosa manca: l integrazione coordinata su main e la pubblicazione. |
+| **100** | 🟡 **PARZIALE** | 🤖 Io | **144** | **Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i… |
 | **101** | 🟡 **PARZIALE** | 🤝 Marco + io | **X21** | **I minuti di GitHub Actions** | Rientrata il 10/8: il workflow Quality è attivo ma con solo workflow_dispatch (manuale) come trigger — nessuna corsa automatica dal 10/8, quindi nessun minuto consumato. L'allarme era reale al 3/8 (2.028 minuti su 2.000… |
-| **102** | 🟡 **PARZIALE** | 🤖 Io | **144** | **Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i… |
-| **103** | 🟡 **PARZIALE** | 🤖 Io | **145** | **Roadmap pubblica professionale, sintetica e riservata — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE, candidata locale non integrata né pubblicata. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. Difetto reale: la pagina pubblica presenta ancora troppo diario tecnico e informazioni interne;… |
-| **104** | 🟡 **PARZIALE** | 🤖 Io | **146** | **Salvataggio affidabile e comando manuale visibile «Salva ora» — *recuperata e riconciliata il 16/8*** | Cosa manca: non è visibile, su telefono non è utilizzabile e, quando la mutazione fallisce, la navbar mostra solo «Salvataggio non riuscito» senza pulsante Salva ora/Riprova; il messaggio ricorre e va trovata la causa,… |
-| **105** | 🟡 **PARZIALE** | 🤖 Io | **147** | **«2 mesi gratis» solo sul pagamento annuale — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — correzione integrata su main al commit 732a8c66, riportata pubblicata in produzione dalla riconciliazione del 16/8; resta la verifica finale sul sito vivo. |
-| **106** | 🔴 **NON INIZIATA** | 🤖 Io | **148** | **Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*** | Cosa manca: un Magic Start che da poche scelte o da un prompt propone una prima composizione già bella e modificabile a livelli, non un placeholder rasterizzato. |
-| **107** | 🔴 **NON INIZIATA** | 🤖 Io | **149** | **Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*** | Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili. |
-| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **150** | **Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*** | Cosa manca: raccolte di Memories private per impostazione predefinita, con condivisione opt-in, e un analytics che misura senza dati personali. |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **151** | **Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*** | Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **152** | **Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*** | Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. |
-| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **153** | **AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*** | Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. |
-| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **154** | **Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. |
-| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **155** | **Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **156** | **Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*** | Cosa manca: rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni. |
-| **115** | 🟡 **PARZIALE** | 🤖 Io | **159** | **Inserire un video in un progetto grafico — *chiesta da Marco il 16/8, superficie decisa il 17/8: la tela dell'editor grafico*** | Prova a fuoco: smoke-video-editor-159.mjs, 11/11 — filmato VERO CC0 committato in e2e/materiali/, carica → oggetto sulla tela → dipinge il foglio → ferma dal pannello → il secondo avanza e resta → il documento salvato… |
-| **116** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*** | Con «anche nell'editor» la voce resta autonoma. |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **162** | **I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*** | Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%. |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
-| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
-| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
-| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
-| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **166** | **Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto… |
-| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **167** | **Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella… |
-| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
-| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **171** | **Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua… |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **172** | **Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*** | Va aggiunta lì, nella colonna delle proprietà della forma: la forma fa da sagoma alla foto. |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **173** | **Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*** | Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **174** | **Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di… |
-| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
-| **131** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
-| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO E PUBBLICATO (18ade350, online dal 18/8). |
-| **133** | 🟡 **PARZIALE** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Non è stato corretto il 20/8, e la ragione va scritta: allargare la tolleranza di una prova mentre si pubblica una correzione diversa è il modo migliore per far passare in silenzio un difetto vero. |
-| **134** | 🟡 **PARZIALE** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
-| **135** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
-| **136** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
-| **137** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
-| **138** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
-| **139** | 🔴 **NON INIZIATA** | 🤖 Io | **187** | **Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*** | Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno… |
-| **140** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
-| **141** | 🔴 **NON INIZIATA** | 🤖 Io | **190** | **«Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*** | Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». |
-| **142** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
-| **143** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **144** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **145** | 🔴 **NON INIZIATA** | 🤖 Io | **197** | **La generazione fallisce sempre: aspettiamo dentro un muro di 60 secondi — *misurata dal vivo il 22/8, cinque tentativi su cinque*** | LA CATENA, per intero: (1) src/lib/server/flux-space.ts non si dà nessun limite di tempo — 470 righe, zero AbortSignal, zero timeout — e legge il flusso con .text(), cioè aspetta fino alla fine; (2)… |
-| **146** | 🔴 **NON INIZIATA** | 🤖 Io | **198** | **La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*** | Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). |
-| **147** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
-| **148** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **149** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **150** | 🔴 **NON INIZIATA** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
-| **151** | 🔴 **NON INIZIATA** | 🤖 Io | **203** | **Il contrasto notturno a 1,08 non e' stato trovato — *cercato il 22/8 dalle due sonde, che non lo vedono*** | Serve una passata di misura su quelle superfici, che riporti senza correggere. |
-| **152** | 🔴 **NON INIZIATA** | 🤖 Io | **204** | **Nessuno misura la trama sulla tela vera — *rilevato il 22/8 costruendo il cancello dei pixel*** | IL CONFINE DI QUELLO CHE C'E': e2e/smoke-trame-pixel.ts conta i pixel dipinti delle 23 anteprime del pannello, di giorno e di notte, e riesegue la funzione vera del motivo (creaMotivo) su un canvas di Chromium per… |
-| **153** | 🔴 **NON INIZIATA** | 🤖 Io | **205** | **Nove voci di debito gia' corrette da togliere — *segnalate dalla sonda del contrasto, che le stampa «da togliere» da tempo*** | La sonda le segnala a ogni corsa con «toglila» e non e' rossa — di proposito: chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo. |
+| **102** | 🟡 **PARZIALE** | 🤖 Io | **145** | **Roadmap pubblica professionale, sintetica e riservata — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE, candidata locale non integrata né pubblicata. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. Difetto reale: la pagina pubblica presenta ancora troppo diario tecnico e informazioni interne;… |
+| **103** | 🟡 **PARZIALE** | 🤖 Io | **146** | **Salvataggio affidabile e comando manuale visibile «Salva ora» — *recuperata e riconciliata il 16/8*** | Cosa manca: non è visibile, su telefono non è utilizzabile e, quando la mutazione fallisce, la navbar mostra solo «Salvataggio non riuscito» senza pulsante Salva ora/Riprova; il messaggio ricorre e va trovata la causa,… |
+| **104** | 🟡 **PARZIALE** | 🤖 Io | **148** | **Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*** | Cosa manca: un Magic Start che da poche scelte o da un prompt propone una prima composizione già bella e modificabile a livelli, non un placeholder rasterizzato. |
+| **105** | 🟡 **PARZIALE** | 🤖 Io | **149** | **Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*** | Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili. |
+| **106** | 🟡 **PARZIALE** | 🤖 Io | **150** | **Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*** | Cosa manca: raccolte di Memories private per impostazione predefinita, con condivisione opt-in, e un analytics che misura senza dati personali. |
+| **107** | 🟡 **PARZIALE** | 🤖 Io | **151** | **Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*** | Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. |
+| **108** | 🟡 **PARZIALE** | 🤖 Io | **152** | **Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*** | Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. |
+| **109** | 🟡 **PARZIALE** | 🤖 Io | **153** | **AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*** | Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. |
+| **110** | 🟡 **PARZIALE** | 🤖 Io | **154** | **Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. |
+| **111** | 🟡 **PARZIALE** | 🤖 Io | **155** | **Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
+| **112** | 🟡 **PARZIALE** | 🤖 Io | **156** | **Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*** | Cosa manca: rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni. |
+| **113** | 🟡 **PARZIALE** | 🤖 Io | **159** | **Inserire un video in un progetto grafico — *chiesta da Marco il 16/8, superficie decisa il 17/8: la tela dell'editor grafico*** | Prova a fuoco: smoke-video-editor-159.mjs, 11/11 — filmato VERO CC0 committato in e2e/materiali/, carica → oggetto sulla tela → dipinge il foglio → ferma dal pannello → il secondo avanza e resta → il documento salvato… |
+| **114** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*** | Con «anche nell'editor» la voce resta autonoma. |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **162** | **I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*** | Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%. |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
+| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
+| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **166** | **Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto… |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **167** | **Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella… |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
+| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
+| **124** | 🟡 **PARZIALE** | 🤖 Io | **171** | **Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*** | Stato: 🟡 PARZIALE — il codice c'è e funziona dal 18/8, misurato il 23/8; manca solo la prova in browser. |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **172** | **Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*** | Va aggiunta lì, nella colonna delle proprietà della forma: la forma fa da sagoma alla foto. |
+| **126** | 🟡 **PARZIALE** | 🤖 Io | **173** | **Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*** | Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **174** | **Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Selezione multipla nel pannello Livelli e comando «raggruppa» da lì (e «separare», il contrario, stesso posto). Criteri di… |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **175** | **«Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*** | Deve mostrare anche lo STATO: salvato, sto salvando, non salvato — un'icona muta su un salvataggio spaventa più di una scritta. |
+| **129** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **130** | 🟡 **PARZIALE** | 🤖 Io | **177** | **BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*** | Stato: 🟡 RIPARATO in codice, da pubblicare. Tipi: 🐛 correzione bug. Parole di Marco: «esce la forma ma il video non si vede». CAUSA TROVATA E MISURATA: TIPI_FILE in file-headers.ts non conosceva mp4 né webm — il file… |
+| **131** | 🟡 **PARZIALE** | 🤖 Io | **178** | **Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*** | Non è stato corretto il 20/8, e la ragione va scritta: allargare la tolleranza di una prova mentre si pubblica una correzione diversa è il modo migliore per far passare in silenzio un difetto vero. |
+| **132** | 🟡 **PARZIALE** | 🤖 Io | **182** | **Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*** | Resta: il deploy di endpoint e pannello (col prossimo push), GET /api/admin/migrate per la tabella publish_run, l'installazione dei binari aggiornati sul Linux, e gli occhi di Marco sulla barra durante una pubblicazione… |
+| **133** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
+| **134** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
+| **135** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
+| **136** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
+| **137** | 🔴 **NON INIZIATA** | 🤖 Io | **187** | **Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*** | Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno… |
+| **138** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
+| **139** | 🔴 **NON INIZIATA** | 🤖 Io | **190** | **«Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*** | Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». |
+| **140** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
+| **141** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **142** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
+| **143** | 🟡 **PARZIALE** | 🤖 Io | **198** | **La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*** | Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). |
+| **144** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
+| **145** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **146** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **147** | 🟡 **PARZIALE** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 153 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 147 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -392,7 +386,7 @@
 
 **Prossimo passo:** Chiudere il posizionamento scegliendo pubblico prioritario, problema ricorrente, messaggio, canali e prova di domanda; poi misurare una campagna piccola prima di spendere davvero.
 
-**Confine completo:** ⚠️ Misurato il 7/8: abbiamo 77 pagine pubbliche, Canva ne ha 103.797 (3.926 solo in italiano) e Kittl 683. Sul volume non si vince. Ma nessuno dei concorrenti e' partito dalla SEO — Canva parti' da blogger identificati, Kittl dai clienti di un negozio di font, Photopea da commenti scritti a mano per cinque anni. La domanda giusta non e' «quali pagine scriviamo», e' chi in Italia deve fare grafiche ogni settimana e oggi non ha uno strumento
+**Confine completo:** I numeri, misurati: 77 pagine pubbliche nostre (9 home per lingua, 50 di /modelli, 6 pagine-strumento, 1 articolo di blog, 1 confronto) contro 103.797 di Canva — di cui 3.926 solo in italiano — e 683 di Kittl. Le nostre sei pagine-strumento hanno 223-444 parole e nessuna FAQPage; quella equivalente di Kittl ne ha 1.313 con FAQ. E /immaginia-vs-canva, che ne ha 1.567 con FAQ e briciole, e' il formato che funziona e ce l'abbiamo gia' scritto: va replicato, non inventato.
 
 ---
 
@@ -400,9 +394,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo…
+**Prossimo passo:** Il confine: TranslationKey = keyof typeof en lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o tsc si rompe — quindi non si tolgono chiavi, si divide il caricamento per superficie.
 
-**Confine completo:** Non è più il tappo, ma non è chiusa. Il 7/8 sono usciti sei gruppi — accesso, account, social, dashboard, collaborazione, bacheche: 295 chiavi. en.ts da 99.608 a 79.342 byte, e lo scarica *ogni* pagina, non solo l'editor: è il fallback sincrono, quindi il risparmio lo incassano anche home, prezzi e blog. Il pacchetto iniziale dell'editor da 418.996 a 408.163, e il tetto è sceso due volte senza essere mai alzato: da 423.500 a 410.500. Era il criterio scritto qui: «la prova non è compila, è che il numero scenda e che il tetto scenda con lui». Restano 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga: il più grosso è quest (3.921 B, intrecciato con gli attestati pubblici), gli altri ~70 sono piccoli. Tutto il resto (bc, props, hero, navbar, ai, diagram) è roba dell'editor e non si sposta. ⚠️ Qui c'era una pista, ed era FALSA: ritirata il 7/8 sera (dettaglio nella riga lunga). L'editor non si porta dietro la dashboard. Inseguendola però è saltato fuori che il budget saltava il chunk della pagina editor e che la dashboard pesa 365 KB più dell'editor: voce 82
+**Confine completo:** Il confine: TranslationKey = keyof typeof en lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o tsc si rompe — quindi non si tolgono chiavi, si divide il caricamento per superficie. Le chiavi estratte vivono in un en-<gruppo>.ts che la superficie registra all'import; il tipo si compone in chiavi.ts, un file di soli tipi che a runtime non esiste — se en.ts toccasse il modulo estratto anche solo con import type, webpack li terrebbe insieme e il risparmio sparirebbe (misurato due volte il 4/8). ⚠️ Fatto il 7/8, e i numeri sono questi: fuori sei gruppi (accesso, account, social, dashboard, collaborazione, bacheche) per 295 chiavi; en.ts 99.608 → 79.342 byte; pacchetto iniziale dell'editor 418.996 → 408.163; tetto 423.500 → 410.500, sceso due volte e mai alzato; peso totale per aprire l'editor 1.680.859 → 1.670.144 (tetto 1.694.000 → 1.673.000). Due cose andate storte e corrette: il cancello delle registrazioni leggeva i commenti (settima volta che quella trappola costa) e ragionava per prefisso, cosa che rendeva impossibile estrarre social e dash — di cui l'editor usa 2 chiavi su 93 e 3 su 139; ora guarda le chiavi esatte. Nuova prova permanente e2e/smoke-i18n-estratti.mjs: l'elenco dei gruppi si deriva da src/lib/i18n/en-*.ts, quindi un'estrazione futura senza una pagina dove guardarla diventa rossa. Cosa resta: 37.891 byte in gruppi che l'editor non usa, ma è una coda lunga — quest 3.921 B (intrecciato con lib/quest.ts, che costruisce le chiavi a runtime ed è importato da tre moduli server, compresi gli attestati pubblici), poi ~70 gruppi piccoli. Il peso restante (bc 4.508, props 4.415, hero 3.561, navbar 3.529, ai, diagram, stamp, settings) è dell'editor: non si sposta, si può solo caricare pigramente. ⚠️ QUI C'ERA UNA PISTA, ED ERA FALSA — ritirata il 7/8 sera, sei ore dopo averla scritta. Diceva che la rotta dell'editor si porta dietro dashboard-client e la testata della dashboard. Non è vero, e smentirlo è costato tre misure indipendenti: nessun percorso di import fra i due (499 file raggiungibili dall'albero della rotta, zero sotto app/(dashboard)/); zero occorrenze cercando 50 stringhe uniche di quelle superfici dentro i 17 chunk iniziali dell'editor; e dashboard-client sì compare nel manifesto dell'editor, ma con chunks: [], cioè zero byte. L'errore di lettura era mio: clientModules elenca tutte le frontiere client dell'app, identiche su tutte e 77 le rotte — vederci dentro un nome non dice niente sulla rotta. Il seguito sta nella voce 82, che è quello che la pista falsa ha fatto trovare per davvero.
 
 ---
 
@@ -410,9 +404,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana,…
+**Prossimo passo:** Come è saltata fuori: cercavo la conferma che «l'editor si porta dietro la dashboard», frase mia e falsa (nessun import fra i due, zero occorrenze cercando 50 stringhe uniche nei chunk dell'editor, dashboard-client nel…
 
-**Confine completo:** Primo colpo dato, e vale per tutto il sito. Misurato: en.ts — il dizionario che l'editor non scarica e le altre pagine sì — conteneva 860 chiavi che solo l'editor cita (barcode, maschere, timbro, diagrammi, filigrana, penna, livelli…). Uscite in en-editor.ts, registrate dalla radice dell'editor che arriva già differita. Risultato dal browser: /dashboard da 837 a 798 kB, la home da 709 a 670, /gallery da 744 a 705 — ~39 kB in meno su ogni pagina; l'editor paga 3 kB. ✅ 8/8 sera — altri 40.025 byte, e un difetto vero trovato per strada. 747.545 → 707.520, tre mosse pesate una per una: (1) date-fns fuori (−16.135) — e portava con sé un difetto che nessuno aveva segnalato: caricava una lingua sola, quindi trentuno lingue su trentadue leggevano le date in inglese in mezzo a un'interfaccia tradotta. Adesso lo fa Intl.RelativeTimeFormat, che sta già nel browser e le conosce tutte; (2) Quest e Controllo qualità caricati dopo (−15.773) — sono l'ultima riga della pagina, dove Marco stesso li ha messi. ⚠️ La nota di ieri qui sotto era sbagliata: diceva +1.745 byte. Rimisurata con ssr:false: −15.773; (3) il menu dei formati social caricato al clic (−8.168) — la sua prima riga è if (!open) return null. Costo dichiarato: gli import differiti allargano il runtime di webpack di ~122 byte su ogni rotta, editor compreso, e il tetto dell'editor non è stato alzato. Il codice proprio della Dashboard (351.944) è ora più leggero del pavimento condiviso (355.576)
+**Confine completo:** Come è saltata fuori: cercavo la conferma che «l'editor si porta dietro la dashboard», frase mia e falsa (nessun import fra i due, zero occorrenze cercando 50 stringhe uniche nei chunk dell'editor, dashboard-client nel manifesto dell'editor pesa chunks: []). ⚠️ La ricerca ha trovato tre cose vere: il budget saltava in silenzio il chunk della pagina editor (12.476 byte, manifesto percent-encoded — corretto, e ora un file dichiarato e non trovato è rosso); nessun controllo guardava il CSS (365.628 byte, 852 regole @font-face — ora c'è un tetto, sul compresso perché fa 10:1); e la dashboard pesava 798.770 byte contro i 433.814 dell'editor. ✅ COSA È STATO FATTO il 7/8 sera: en.ts è il fallback SINCRONO di t() — l'editor non lo scarica (il suo guscio è differito), lo scaricano le ALTRE pagine. Dentro c'erano 860 chiavi in 50 gruppi citati solo da file dell'editor. Estratte in en-editor.ts, registrate da features/editor/components/editor.tsx (la radice sempre montata, già differita). Misurato in browser con npm run misura:editor: /dashboard 837→798 kB, home 709→670, /gallery 744→705 — ~39 kB in meno su ogni pagina, l'editor +3. ⚠️ rail.* (550 byte) è rimasto in en.ts di proposito: sono le etichette dentro editor-plugin-manifest.ts, che la pagina dell'editor importa staticamente — estraendole i 44 kB finivano nel pacchetto iniziale dell'editor (433.814 → 475.093 misurati). 550 byte per non pagarne 41.000 dall'altra parte. ✅ COSA È STATO FATTO L'8/8 SERA — 40.025 byte, misurati uno per uno: 747.545 → 707.520, ogni mossa pesata da sola su una build sua (.next-peso, così la sessione accanto non veniva sovrascritta). I tre deltà qui sotto fanno 40.076: i 51 byte di differenza sono il marcatore della data e l'aggancio dell'anteprima, cioè il costo della prova, e stanno scritti perché un totale che non torna è il modo più veloce per non essere creduti.
 
 ---
 
@@ -778,9 +772,9 @@
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
-**Prossimo passo:** Scegliere il modello e aprire la spesa: qui ogni clic costa soldi veri
+**Prossimo passo:** Sei confini: (1) il modello si sceglie sul prezzo per secondo di video e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; (2) un video richiede minuti, quindi serve una coda,…
 
-**Confine completo:** Scegliere il modello e aprire la spesa: qui ogni clic costa soldi veri
+**Confine completo:** ⚠️ Il modello NON si ospita: si compra a secondi. LongCat-Video è MIT e fa esattamente questo, ma sono 13,6 miliardi di parametri: il paper dichiara 116,5 s per 93 fotogrammi 720p su una singola H800, e la VRAM non la dichiara nessuno — né il paper né la scheda su Hugging Face. Nel browser non entra per un ordine di grandezza, non per una mancata ottimizzazione (BiRefNet Lite, che gira davvero da noi, pesa 98 MB). Quindi si passa da Replicate, che è già collegato per FLUX. Sei confini: (1) il modello si sceglie sul prezzo per secondo di video e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; (2) un video richiede minuti, quindi serve una coda, non un'attesa: chiudere la scheda non deve perdere il lavoro; (3) il costo si vede prima, e c'è un tetto per persona — senza, una persona sola brucia il budget di tutti; (4) se il fornitore fallisce a metà non si consuma la quota: un video che non arriva non si paga; (5) solo Pro, perché a differenza della rimozione sfondo qui ogni clic costa soldi veri a Marco; (6) nessuna anteprima che poi esce diversa — o si mostra il risultato vero o non si mostra niente. ⛔ Accenderla è di Marco: scegliere il modello e aprire la spesa non sono decisioni mie. Il resto lo scrivo io, spento.
 
 ---
 
@@ -1214,13 +1208,13 @@
 
 ---
 
-### 100 · 143 · Rilevamento affidabile del browser per l'automazione — *recuperata e riconciliata il 16/8*
+### 100 · 144 · Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Cosa manca: l integrazione coordinata su main e la pubblicazione.
+**Prossimo passo:** Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i…
 
-**Confine completo:** Stato: 🟡 PARZIALE, commit locale non integrato su main né pubblicato. Tipi: 🐛 correzione bug · 🔧 miglioramento tecnico. Cosa esiste: una precedenza deterministica — CHROMIUM_PATH esplicito e valido vince sempre; in sua assenza si usa l eseguibile esatto di Playwright solo se esiste ed è eseguibile; poi Chrome di sistema incluso /opt/google/chrome/chrome; un percorso esplicito ma non valido restituisce un errore chiaro invece di ripiegare in silenzio. La prova deterministica è già presente. Cosa manca: l integrazione coordinata su main e la pubblicazione. Confine: nessun ripiego silenzioso; l errore va reso visibile. Criteri di accettazione: i cinque casi di precedenza restano verdi dopo l integrazione; nessuna regressione dell automazione. Dipendenze/licenze: solo Playwright e Chrome di sistema, nessuna dipendenza nuova. Prove: la controprova deterministica esistente, mantenuta nel gruppo che gira in CI. Collegamenti: specifica storica integrale conservata nell appendice «Altre voci dimenticate recuperate».
+**Confine completo:** Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i formati). Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. A Blocchi di contenuto: tenerli in Elementi è una scelta esplicita nel sorgente; la soluzione è una categoria «Blocchi», non un trasloco cieco. B Persistenza sottocategorie: il componente è fuori da ogni condizione view e compare in coda a Forme, Frecce e altre viste; rendere esplicita l appartenenza alla vista e provarne presenza/assenza. C Cursore: difetto visivo confermato, causa non provata; testare testo normale/grassetto, font caricato e lazy, zoom 25/50/100/200%, ridimensionamento e riapertura, confrontando il caret Fabric con il grafema reale. D Anteprime template: gli asset esistono ma il pannello non gestisce onError; distinguere asset mancante, URL guasto e caricamento, con fallback dignitoso. E Correttore italiano: public/dict/it.txt non contiene «elettricista»; costruire un corpus di parole comuni e forme flesse da fonti compatibili, misurando precisione e falsi positivi, mantenendo «Aggiungi al dizionario». F Tutti i formati: introdurre all come vista, non come sesta copia dei dati, mantenendo le cinque categorie, formato personalizzato, tastiera, lettore di schermo, telefono e 36 lingue. Criteri di accettazione: prima controprove rosse per ogni difetto, poi correzione minima; nessuna eccezione per la sola parola «elettricista» e nessun placeholder che nasconda un URL rotto. Dipendenze/licenze: dizionario da fonti compatibili con l uso commerciale. Prove: sei controprove indipendenti. Collegamenti: #138 (libreria creativa) e #142 (template) per anteprime e categorie, senza duplicarne le funzioni.
 
 ---
 
@@ -1236,17 +1230,7 @@
 
 ---
 
-### 102 · 144 · Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i…
-
-**Confine completo:** Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i formati). Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. A Blocchi di contenuto: tenerli in Elementi è una scelta esplicita nel sorgente; la soluzione è una categoria «Blocchi», non un trasloco cieco. B Persistenza sottocategorie: il componente è fuori da ogni condizione view e compare in coda a Forme, Frecce e altre viste; rendere esplicita l appartenenza alla vista e provarne presenza/assenza. C Cursore: difetto visivo confermato, causa non provata; testare testo normale/grassetto, font caricato e lazy, zoom 25/50/100/200%, ridimensionamento e riapertura, confrontando il caret Fabric con il grafema reale. D Anteprime template: gli asset esistono ma il pannello non gestisce onError; distinguere asset mancante, URL guasto e caricamento, con fallback dignitoso. E Correttore italiano: public/dict/it.txt non contiene «elettricista»; costruire un corpus di parole comuni e forme flesse da fonti compatibili, misurando precisione e falsi positivi, mantenendo «Aggiungi al dizionario». F Tutti i formati: introdurre all come vista, non come sesta copia dei dati, mantenendo le cinque categorie, formato personalizzato, tastiera, lettore di schermo, telefono e 36 lingue. Criteri di accettazione: prima controprove rosse per ogni difetto, poi correzione minima; nessuna eccezione per la sola parola «elettricista» e nessun placeholder che nasconda un URL rotto. Dipendenze/licenze: dizionario da fonti compatibili con l uso commerciale. Prove: sei controprove indipendenti. Collegamenti: #138 (libreria creativa) e #142 (template) per anteprime e categorie, senza duplicarne le funzioni.
-
----
-
-### 103 · 145 · Roadmap pubblica professionale, sintetica e riservata — *recuperata e riconciliata il 16/8*
+### 102 · 145 · Roadmap pubblica professionale, sintetica e riservata — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1256,7 +1240,7 @@
 
 ---
 
-### 104 · 146 · Salvataggio affidabile e comando manuale visibile «Salva ora» — *recuperata e riconciliata il 16/8*
+### 103 · 146 · Salvataggio affidabile e comando manuale visibile «Salva ora» — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1266,19 +1250,9 @@
 
 ---
 
-### 105 · 147 · «2 mesi gratis» solo sul pagamento annuale — *recuperata e riconciliata il 16/8*
+### 104 · 148 · Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🟡 PARZIALE — correzione integrata su main al commit 732a8c66, riportata pubblicata in produzione dalla riconciliazione del 16/8; resta la verifica finale sul sito vivo.
-
-**Confine completo:** Stato: 🟡 PARZIALE — correzione integrata su main al commit 732a8c66, riportata pubblicata in produzione dalla riconciliazione del 16/8; resta la verifica finale sul sito vivo. Tipi: 🐛 correzione bug. Comportamento originale: con ?periodo=mensile il link Mensile riceveva aria-current e i prezzi passavano alla periodicità mensile, ma il contrassegno prezzi-sconto-annuale continuava a dire «2 mesi gratis». Causa: il paragrafo dello sconto veniva reso sempre, fuori da ogni condizione, e mesiRegalati(proMese, proAnno) descrive il confronto annuale, non il piano mensile. Soluzione: rendere il badge solo nel ramo annuale, rimuoverlo dal DOM e dall albero accessibile passando a Mensile, senza placeholder vuoto né salto delle schede, e ripristinarlo tornando ad Annuale con il valore derivato dal listino canonico. Criteri di accettazione: Annuale → un solo badge corretto; Mensile via URL e dopo clic → zero badge e zero annuncio per lettore di schermo; ritorno ad Annuale → badge ripristinato; prezzi Pro/Ultra e aria-current coerenti; desktop e telefono; nessuna regressione alla beta né duplicazione della formula. Dipendenze/licenze: nessuna dipendenza nuova; il valore viene dal listino canonico. Prove: controprove sui due periodi e sull albero accessibile. Collegamenti: la specifica storica e la nota di stato restano nell appendice «Altre voci dimenticate recuperate»; nessun prezzo scritto a mano.
-
----
-
-### 106 · 148 · Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: un Magic Start che da poche scelte o da un prompt propone una prima composizione già bella e modificabile a livelli, non un placeholder rasterizzato.
 
@@ -1286,9 +1260,9 @@
 
 ---
 
-### 107 · 149 · Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*
+### 105 · 149 · Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili.
 
@@ -1296,9 +1270,9 @@
 
 ---
 
-### 108 · 150 · Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*
+### 106 · 150 · Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: raccolte di Memories private per impostazione predefinita, con condivisione opt-in, e un analytics che misura senza dati personali.
 
@@ -1306,9 +1280,9 @@
 
 ---
 
-### 109 · 151 · Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*
+### 107 · 151 · Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini.
 
@@ -1316,9 +1290,9 @@
 
 ---
 
-### 110 · 152 · Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*
+### 108 · 152 · Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato.
 
@@ -1326,9 +1300,9 @@
 
 ---
 
-### 111 · 153 · AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*
+### 109 · 153 · AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine.
 
@@ -1336,9 +1310,9 @@
 
 ---
 
-### 112 · 154 · Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
+### 110 · 154 · Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini.
 
@@ -1346,9 +1320,9 @@
 
 ---
 
-### 113 · 155 · Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
+### 111 · 155 · Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica.
 
@@ -1356,9 +1330,9 @@
 
 ---
 
-### 114 · 156 · Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*
+### 112 · 156 · Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni.
 
@@ -1366,7 +1340,7 @@
 
 ---
 
-### 115 · 159 · Inserire un video in un progetto grafico — *chiesta da Marco il 16/8, superficie decisa il 17/8: la tela dell'editor grafico*
+### 113 · 159 · Inserire un video in un progetto grafico — *chiesta da Marco il 16/8, superficie decisa il 17/8: la tela dell'editor grafico*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1376,7 +1350,7 @@
 
 ---
 
-### 116 · 160 · Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*
+### 114 · 160 · Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1386,7 +1360,7 @@
 
 ---
 
-### 117 · 162 · I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*
+### 115 · 162 · I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1396,7 +1370,7 @@
 
 ---
 
-### 118 · 161 · Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*
+### 116 · 161 · Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1406,7 +1380,7 @@
 
 ---
 
-### 119 · 163 · La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*
+### 117 · 163 · La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1416,7 +1390,7 @@
 
 ---
 
-### 120 · 164 · Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*
+### 118 · 164 · Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1426,7 +1400,7 @@
 
 ---
 
-### 121 · 165 · Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*
+### 119 · 165 · Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1436,7 +1410,7 @@
 
 ---
 
-### 122 · 166 · Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*
+### 120 · 166 · Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1446,7 +1420,7 @@
 
 ---
 
-### 123 · 167 · Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*
+### 121 · 167 · Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1456,7 +1430,7 @@
 
 ---
 
-### 124 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
+### 122 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1466,7 +1440,7 @@
 
 ---
 
-### 125 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 123 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1476,17 +1450,17 @@
 
 ---
 
-### 126 · 171 · Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*
+### 124 · 171 · Incolla immagine dagli appunti — *voce nuova richiesta da Marco il 18/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua…
+**Prossimo passo:** Stato: 🟡 PARZIALE — il codice c'è e funziona dal 18/8, misurato il 23/8; manca solo la prova in browser.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua a fare quello che fa oggi; prova con la clipboard vera del browser. Collegamenti: porte d'ingresso dell'upload (#159: barra Immagini e Importa).
+**Confine completo:** Stato: 🟡 PARZIALE — il codice c'è e funziona dal 18/8, misurato il 23/8; manca solo la prova in browser. Tipi: ✨ nuova implementazione. Ctrl+V incolla nell'editor un'immagine copiata (screenshot compreso). Criteri di accettazione: screenshot → Ctrl+V → l'immagine sul foglio; il testo copiato continua a fare quello che fa oggi; prova con la clipboard vera del browser. Collegamenti: porte d'ingresso dell'upload (#159: barra Immagini e Importa). ⚠️ MISURATO IL 23/8, e la riga diceva il falso: il lettore degli appunti c'è da tempo in src/features/editor/components/editor.tsx:1222-1290 — paste sulla finestra, nessuna intromissione mentre si scrive in un campo, getAsFile() sul primo image/*, editor.addImage, più il ramo dell'HTML con dentro un <img> (compreso data:image/) e il passaggio dal corridoio annunciaDopoInserimento della voce 180. Quello che manca è UNA cosa sola: nessuna suite di e2e/ preme Ctrl+V sull'editor, quindi per la regola del 27/7 la funzione non è consegnata. La voce resta aperta per la prova, non per il codice.
 
 ---
 
-### 127 · 172 · Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*
+### 125 · 172 · Inserisci immagine dentro una forma — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1496,17 +1470,17 @@
 
 ---
 
-### 128 · 173 · Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*
+### 126 · 173 · Il nome dei livelli si deve vedere — *voce nuova richiesta da Marco il 18/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. Il numero è automatico, il nome lo scrive l'utente quando vuole. Criteri di accettazione: etichetta su ogni riga; doppio clic (o equivalente) per nominare; il nome viaggia nel documento e sopravvive alla riapertura.
+**Confine completo:** Stato: 🟡 PARZIALE — etichetta, rinomina col doppio clic e matita consegnate; misurato il 23/8. Tipi: 🎨 miglioramento grafico/UX. Nel pannello Livelli ogni livello deve mostrare un'etichetta: anche solo 1, 2, 3, 4, 5, oppure un nome corto. Il numero è automatico, il nome lo scrive l'utente quando vuole. Criteri di accettazione: etichetta su ogni riga; doppio clic (o equivalente) per nominare; il nome viaggia nel documento e sopravvive alla riapertura. ⚠️ MISURATO IL 23/8: src/features/editor/components/layers-sidebar.tsx ha già labelFor (42), la rinomina col doppio clic (472), l'etichetta a 13px (490) e il pulsante matita (508), e la label viaggia nel documento tramite JSON_KEYS in serialization-keys.ts. Restano la prova che il nome sopravviva a salvataggio e riapertura, e il numero automatico 1, 2, 3 per i livelli senza nome.
 
 ---
 
-### 129 · 174 · Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*
+### 127 · 174 · Raggruppare dal pannello Livelli — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1516,7 +1490,7 @@
 
 ---
 
-### 130 · 175 · «Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*
+### 128 · 175 · «Salva ora» diventa un'icona — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1526,7 +1500,7 @@
 
 ---
 
-### 131 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 129 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1536,17 +1510,17 @@
 
 ---
 
-### 132 · 177 · BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*
+### 130 · 177 · BUG: il video caricato non si vede — *difetto segnalato da Marco il 18/8, voce 159*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO E PUBBLICATO (18ade350, online dal 18/8).
+**Prossimo passo:** Stato: 🟡 RIPARATO in codice, da pubblicare. Tipi: 🐛 correzione bug. Parole di Marco: «esce la forma ma il video non si vede». CAUSA TROVATA E MISURATA: TIPI_FILE in file-headers.ts non conosceva mp4 né webm — il file…
 
-**Confine completo:** Servito come allegato invece che come filmato: tipi e Range nel servire i file. RIPARATO E PUBBLICATO (18ade350, online dal 18/8).
+**Confine completo:** Stato: 🟡 RIPARATO in codice, da pubblicare. Tipi: 🐛 correzione bug. Parole di Marco: «esce la forma ma il video non si vede». CAUSA TROVATA E MISURATA: TIPI_FILE in file-headers.ts non conosceva mp4 né webm — il file del video veniva servito come application/octet-stream + attachment + nosniff: il riquadro nasce (le misure le dà il caricamento), ma il <video> non decodifica niente di un «allegato da scaricare». E senza Accept-Ranges il seek salta e Safari non parte affatto. Cura: mp4/webm in TIPI_FILE; serveFile pura che onora Range (206/416/200, prova esausta); accept-ranges: bytes su tutto. Prove: tests/file-headers.test.ts 16/16 (tipo video, non-allegato, Range esausto: 206, 416, suffisso, oltre-fine, malformati ignorati). ⚠️ Sulla pagina pubblica NON ci va: è un difetto. Collegamenti: #159 (il video sulla tela), #78 (QR artistico: stesso meccanismo di servire). In più, richiesta di Marco: il bottone «Carica un'immagine» diventa «Carica media» in tutte le 36 lingue — accetta foto E video, l'etichetta non doveva mentire.
 
 ---
 
-### 133 · 178 · Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*
+### 131 · 178 · Quarantena dichiarata: controllo negativo della community su Playwright 1.61.1 — *debito registrato il 18/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1556,7 +1530,7 @@
 
 ---
 
-### 134 · 182 · Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*
+### 132 · 182 · Il registro delle corse di pubblicazione: log conservato, report strutturato e pannello onesto — *richiesta di Marco il 18/8, dopo la pubblicazione con tre suite rosse di cui il pannello ne nominava due*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1566,7 +1540,7 @@
 
 ---
 
-### 135 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
+### 133 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1576,7 +1550,7 @@
 
 ---
 
-### 136 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
+### 134 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1586,7 +1560,7 @@
 
 ---
 
-### 137 · 185 · Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*
+### 135 · 185 · Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1596,7 +1570,7 @@
 
 ---
 
-### 138 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
+### 136 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1606,7 +1580,7 @@
 
 ---
 
-### 139 · 187 · Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*
+### 137 · 187 · Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1616,7 +1590,7 @@
 
 ---
 
-### 140 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
+### 138 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1626,7 +1600,7 @@
 
 ---
 
-### 141 · 190 · «Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*
+### 139 · 190 · «Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1636,7 +1610,7 @@
 
 ---
 
-### 142 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
+### 140 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1646,7 +1620,7 @@
 
 ---
 
-### 143 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 141 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1656,7 +1630,7 @@
 
 ---
 
-### 144 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
+### 142 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1666,19 +1640,9 @@
 
 ---
 
-### 145 · 197 · La generazione fallisce sempre: aspettiamo dentro un muro di 60 secondi — *misurata dal vivo il 22/8, cinque tentativi su cinque*
+### 143 · 198 · La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** LA CATENA, per intero: (1) src/lib/server/flux-space.ts non si dà nessun limite di tempo — 470 righe, zero AbortSignal, zero timeout — e legge il flusso con .text(), cioè aspetta fino alla fine; (2)…
-
-**Confine completo:** Stato: 🔴 DA FARE — causa trovata e misurata, cura non applicata. Tipi: 🐛 correzione bug · 🔧 miglioramento tecnico. LA MISURA, dal browser, su cinque preset con lo stesso testo: *Quadrato 1:1*, *Orizzontale 16:9*, *Verticale 9:16*, *Ritratto 3:4*, *Cartolina 4:3* — nessuna immagine, 0 su 5, e lo stesso messaggio parola per parola: «Non riuscita: il servizio gratuito è occupato. Riprova fra qualche secondo». I tempi: 63,079 · 62,783 · 63,330 · 64,226 secondi. ⚠️ Quattro fallimenti dentro 1,4 secondi l'uno dall'altro non sono una coda affollata: sono un limite fisso. Un servizio davvero occupato fallisce a tempi sparsi. LO SPACE NON C'ENTRA, ed è stato verificato: black-forest-labs/FLUX.1-schnell risulta RUNNING, pubblico, non protetto, 1 replica attiva, hardware zero-a10g. Non dorme e non è rotto. Ma zero-a10g è ZeroGPU: la scheda non è nostra, è una sola condivisa fra tutti gli utenti gratuiti del mondo, con una coda davanti. Il disegno vero dura pochi secondi (PASSI_PREDEFINITI = 4): ad aspettare non è il disegno, è la fila, che non ha una durata dichiarata. LA CATENA, per intero: (1) src/lib/server/flux-space.ts non si dà nessun limite di tempo — 470 righe, zero AbortSignal, zero timeout — e legge il flusso con .text(), cioè aspetta fino alla fine; (2) src/app/api/[[...route]]/route.ts:66 dichiara maxDuration = 60, quindi a 60 secondi Vercel spegne la funzione; (3) il browser riceve una pagina d'errore della piattaforma, che non è JSON; (4) genera-client.tsx fa .json().catch(() => ({})), quindi resta con un oggetto vuoto; (5) senza data, senza messaggio e senza error cade nell'ultima frase scritta a mano, riga 453, che afferma una causa che nessuno ha verificato. PERCHÉ SIAMO SICURI CHE SIA QUESTA E NON LA RETE: se la rete cadesse, il catch della stessa funzione direbbe «rete non raggiungibile» — una frase diversa. E ogni rifiuto vero della rotta porta con sé il suo error o messaggio. Quella frase esce soltanto quando arriva una risposta illeggibile: cioè la pagina di Vercel a tempo scaduto. I DUE DIFETTI, separati: (a) non ci diamo un limite nostro, quindi non facciamo mai in tempo a dire cosa è successo; (b) quando non sappiamo, affermiamo lo stesso — «occupato» può anche essere vero, ma è la frase di riserva travestita da diagnosi, ed è la stessa famiglia del difetto che il progetto caccia da mesi: *un messaggio che incolpa la cosa sbagliata*. ⚠️ LA CURA NON È UN NUMERO DI SECONDI. Nessun timeout sistema questo: più corto fallisce prima, più lungo viene spento lo stesso. La cura è di forma, e l'API di Gradio la offre già: POST /gradio_api/call/infer risponde subito con un event_id, e GET /gradio_api/call/infer/<id> è la lunga attesa. Oggi facciamo tutte e due dentro la stessa funzione. Separandole — la rotta consegna lo scontrino, il browser torna a chiedere, il server fa attese brevi — il muro dei 60 secondi sparisce, perché nessuna singola chiamata ci si avvicina. ⚠️ Il confine da non superare: la credenziale resta sul server. Il browser non deve mai vedere il Bearer, quindi la seconda tappa passa da una nostra rotta di attesa, non dallo Space diretto. Criteri di accettazione: i cinque preset generano dal vivo e i byte tornano alle misure dichiarate; quando non riesce, il messaggio dice quale delle cause è (tempo scaduto, coda, quota, credenziale) e non ne inventa una; una prova pretende che nessuna singola chiamata superi i 60 secondi. ⚠️ QUELLO CHE NON VA FATTO: alzare maxDuration sperando che basti — la fila di ZeroGPU non ha un tetto, quindi si sposterebbe soltanto il muro; e non far vedere la chiave al browser per accorciare la strada. Collegamenti: #106 (la prova autenticata dei cinque preset: è questa voce a sbloccarla, non il contrario), #131 (la riprova che non consuma), #181 (un pezzo che non arriva non è un difetto: stessa disciplina).
-
----
-
-### 146 · 198 · La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82).
 
@@ -1686,7 +1650,7 @@
 
 ---
 
-### 147 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
+### 144 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1696,7 +1660,7 @@
 
 ---
 
-### 148 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 145 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1706,7 +1670,7 @@
 
 ---
 
-### 149 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 146 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1716,43 +1680,13 @@
 
 ---
 
-### 150 · 202 · Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*
+### 147 · 202 · Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** I pixel sono giusti; manca il nome.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 miglioramento tecnico. NON E' UN DIFETTO A SCHERMO, ed e' importante dirlo: sono 48 righe che usano un token di testo (--primary-foreground, bianco puro nei due temi) come velo chiaro sopra fondi scuri e fissi. I pixel sono giusti; manca il nome. Tre gruppi, censiti riga per riga nel rapporto dei gemelli, §4a: le pagine pubbliche su bg-[#0f1115] (attestato, invito, changelog, genera-immagini, tool-landing), le due carte a gradiente viola del cruscotto (resume-card, quest-panel, editor-onboarding) dove il gradiente e' scritto in chiaro e il commento del codice dice che resta identico nei due temi apposta, e il pomello dei sette interruttori. ⚠️ Il ruolo «giusto» di oggi sarebbe un peggioramento: mettere bg-background al pomello lo farebbe diventare un dischetto scuro su una pista grigia, perche' di notte --background e' inchiostro. Quindi non si tocca finche' il ruolo nuovo non esiste. Criteri di accettazione: un token dichiarato in globals.css per «velo chiaro su superficie scura», con il suo valore nei due temi; le 48 righe passate a quel nome; check:grafica fermo o migliore. Collegamenti: i tre gemelli riparati il 22/8, la revisione grafica.
-
----
-
-### 151 · 203 · Il contrasto notturno a 1,08 non e' stato trovato — *cercato il 22/8 dalle due sonde, che non lo vedono*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Serve una passata di misura su quelle superfici, che riporti senza correggere.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔭 sorveglianza · 🐛 correzione bug. IL FATTO: l'incarico del 22/8 parlava di un difetto notturno a 1,08. Sulle pagine che le due sonde visitano non c'e': il peggiore misurato e' 1,76, sull'avviso di /acquista che dice «i piani a pagamento non sono ancora attivi» (#78350F su #2B1E25). LE TRE POSSIBILITA', nessuna scartata: (a) sta su una superficie che nessuna delle due sonde guarda — editor, cruscotto, /video, gli articoli del blog; (b) sta dietro uno dei punti ciechi dichiarati della sonda (304 elementi «non misurabili» per gradienti, veline e opacity); (c) e' uno stato che nessuna delle due apre. Serve una passata di misura su quelle superfici, che riporti senza correggere. ⚠️ Non si chiude dicendo «non esiste»: si chiude dicendo dove si e' guardato. Criteri di accettazione: l'elenco delle superfici visitate, il peggiore trovato su ognuna, e o il difetto con nome e colori o la dichiarazione scritta di che cosa resta fuori portata. Collegamenti: #199 (l'altra cosa che le sonde hanno visto solo accendendo la notte), le due sonde e2e/test-contrasto-marketing.mjs e e2e/test-accessibility.mjs.
-
----
-
-### 152 · 204 · Nessuno misura la trama sulla tela vera — *rilevato il 22/8 costruendo il cancello dei pixel*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** IL CONFINE DI QUELLO CHE C'E': e2e/smoke-trame-pixel.ts conta i pixel dipinti delle 23 anteprime del pannello, di giorno e di notte, e riesegue la funzione vera del motivo (creaMotivo) su un canvas di Chromium per…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔭 sorveglianza. IL CONFINE DI QUELLO CHE C'E': e2e/smoke-trame-pixel.ts conta i pixel dipinti delle 23 anteprime del pannello, di giorno e di notte, e riesegue la funzione vera del motivo (creaMotivo) su un canvas di Chromium per misurare lo stacco dal colore del testo. Sono i riquadri. QUELLO CHE NON GUARDA NESSUNO e' la lettera disegnata da Fabric con la trama addosso: cioe' l'oggetto che finisce nel documento e nel file che l'utente esporta. E' il posto dove un difetto costa di piu', perche' esce di casa. ⚠️ Il 22/8 lo ha ricordato due volte: il difetto delle quattro trame stava solo nella facciata, e quello del testo nero stava solo nel motivo vero. Due file diversi, due difetti diversi, un solo pannello. Serve una prova che renda un testo con trama sulla tela e conti i pixel del risultato, con lo stesso controllo negativo gia' in uso (difetto ricostruito dalla regola vera → zero). Criteri di accettazione: la prova gira senza server, ha un controllo positivo e uno negativo, e sta in un gruppo che gira nei controlli automatici. Collegamenti: #196 (chiusa il 22/8, e' la meta' che si vede nel pannello).
-
----
-
-### 153 · 205 · Nove voci di debito gia' corrette da togliere — *segnalate dalla sonda del contrasto, che le stampa «da togliere» da tempo*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** La sonda le segnala a ogni corsa con «toglila» e non e' rossa — di proposito: chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 miglioramento tecnico. IL FATTO: in DEBITO_NOTO dentro e2e/test-contrasto-marketing.mjs restano 9 voci diurne del 10/8 gia' riparate: /beta ×4, /prova ×1, /rimuovi-sfondo ×3, /roadmap ×1. La sonda le segnala a ogni corsa con «toglila» e non e' rossa — di proposito: chi corregge un contrasto non deve trovarsi i controlli rossi per il disturbo. Perche' sono ancora li': il 22/8 l'incarico delle sonde chiedeva di lasciare ferma la parte diurna del file, e toglierle l'avrebbe cambiata proprio nella consegna che doveva dimostrare che il giorno non si era mosso. Lavoro piccolo, rischio zero, e va fatto in un commit suo. Criteri di accettazione: le nove righe tolte; la corsa non stampa piu' nessun «toglila»; il numero delle firme diurne restanti scritto nel commit. Collegamenti: il blocco del 22/8 in CONTINUA.md.
+**Confine completo:** Stato: 🟡 PARZIALE — 42 righe su 48 convertite il 23/8 (9e373cb7 → 084353df → 3e94ba81); il ruolo --su-scuro esiste. Tipi: 🔧 miglioramento tecnico. NON E' UN DIFETTO A SCHERMO, ed e' importante dirlo: sono 48 righe che usano un token di testo (--primary-foreground, bianco puro nei due temi) come velo chiaro sopra fondi scuri e fissi. I pixel sono giusti; manca il nome. Tre gruppi, censiti riga per riga nel rapporto dei gemelli, §4a: le pagine pubbliche su bg-[#0f1115] (attestato, invito, changelog, genera-immagini, tool-landing), le due carte a gradiente viola del cruscotto (resume-card, quest-panel, editor-onboarding) dove il gradiente e' scritto in chiaro e il commento del codice dice che resta identico nei due temi apposta, e il pomello dei sette interruttori. ⚠️ Il ruolo «giusto» di oggi sarebbe un peggioramento: mettere bg-background al pomello lo farebbe diventare un dischetto scuro su una pista grigia, perche' di notte --background e' inchiostro. Quindi non si tocca finche' il ruolo nuovo non esiste. Criteri di accettazione: un token dichiarato in globals.css per «velo chiaro su superficie scura», con il suo valore nei due temi; le 48 righe passate a quel nome; check:grafica fermo o migliore. Collegamenti: i tre gemelli riparati il 22/8, la revisione grafica. ⚠️ AGGIORNATA IL 23/8: il ruolo esiste. --su-scuro è in src/app/globals.css:151 (terna HSL, fuori dai due temi apposta) ed è esposto in tailwind.config.ts:82; 42 classi in 10 file sono migrate. ⚠️ La forma non è un dettaglio: dichiararlo come colore intero e consumarlo con var(...) gli farebbe perdere tutte le classi con l'alfa, in silenzio — misurato con Tailwind 3.4.19. Residuo misurato il 23/8: due soli usi di primary-foreground come fondo, anteprima-grande.tsx:310 e wordmark.tsx:34, da censire contro la premessa «fondo scuro fisso»; gli altri undici sono text-primary-foreground, cioè l'uso proprio del token.
 
 ---
 
@@ -1812,8 +1746,21 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **116** | **/sign-in parla con la voce di Immaginia** | Chiusa il 13/8. Il copy approvato ha sostituito il confronto con Canva in tutte le 36 lingue supportate, senza hardcode o chiavi grezze e senza cambiare accesso, Google o GitHub. Prove 6/6 e collaudo pubblico di Marco; pubblicata nella revisione 9a70d4a4. |
 | ✅ **COMPLETATA** | **124** | **completare il compositore fino alla singola occorrenza** | Chiusa il 12/8. Il documento conserva un pageOrder leggero: si seleziona qualunque pagina fisica — anche una settimana o giornata specifica — e la si porta prima, su, giù o ultima senza materializzare 456 tele. Anteprima, miniature, navigazione, PDF e firma… |
 | ✅ **COMPLETATA** | **98** | **ogni consegna dice cosa posso fare da solo** | Chiusa l'8/8 sera, ed è stata Marco a chiuderla chiedendola per la sesta volta. Era «una riga in CLAUDE.md, non un lavoro» — e non essendo scritta veniva rispettata a intermittenza. Adesso è la regola 21, e pretende tre cose che prima si perdevano: due elenchi… |
+| ✅ **COMPLETATA** | **143** | **Rilevamento affidabile del browser per l'automazione** | CHIUSA il 23/8, e la riga diceva il falso da una settimana. Dichiarava «codice in un commit locale, non su main e non pubblicato»: il commit è facc038a, è del 16/8, ed è in main da allora — verificato con git merge-base --is-ancestor facc038a main. La prova:… |
+| ✅ **COMPLETATA** | **147** | **«2 mesi gratis» solo sul pagamento annuale** | CHIUSA il 23/8, con la verifica sul sito VIVO che era l'unico residuo. Il codice è 732a8c66; il contrassegno vive in src/app/(marketing)/prezzi/badge-sconto-annuale.tsx, esiste solo se annuale è vero — sul mensile la funzione torna null, quindi non resta né… |
 | ✅ **COMPLETATA** | **168** | **la cornice inserita non si rimpicciolisce** | CHIUSA il 20/8. La pista era sbagliata: la normalizzazione non funzionava in un verso solo, non funzionava in nessuno dei due. Per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie: al rilascio la sagoma tornava alla misura naturale del… |
 | ✅ **COMPLETATA** | **196** | **nelle Trame l'anteprima «Aa» non si vede** | CHIUSA il 22/8, in tre commit: 26160621 le quattro trame, 1b1c2d7e il testo nero, a475f884 il cancello che impedisce il ritorno. I quattro riquadri dipingono di nuovo (righe 247, puntini 133, quadretti 250, grana 177 pixel su 7.200, di giorno) e npm run… |
+| ✅ **COMPLETATA** | **197** | **la generazione fallisce sempre: il muro dei 60 secondi** | CHIUSA il 23/8, in due commit fusi con a6bcc931: 20c3706f — si molla a 50 s cronometrati invece di morire a 60 — e 787d4417, che spezza il lavoro in due tempi. La prova: src/app/api/[[...route]]/ai.ts:556 monta POST /generate-image/avvia, che accoda e torna… |
+| ✅ **COMPLETATA** | **203** | **il contrasto notturno a 1,08 non era stato trovato** | CHIUSA il 23/8: il 1,08 È STATO TROVATO, ed era esattamente quello che la voce chiedeva. È #FFFFFF su #F5F6FA su /dev/dashboard-preview, su due elementi, di giorno e di notte allo stesso modo — e quel «allo stesso modo» è la firma della causa: non è un difetto… |
+| ✅ **COMPLETATA** | **204** | **nessuno misurava la trama sulla tela vera** | CHIUSA il 22/8 sera, e nessuno l'aveva segnata: commit f8ddf09f, fuso con 5d0b6716. La prova: e2e/smoke-tela-effetti-pixel.ts (27.459 byte) esiste e si lancia con npm run test:e2e:tela-pixel. La lettera disegnata da Fabric con la trama addosso — l'oggetto che… |
+| ✅ **COMPLETATA** | **205** | **nove voci di debito già corrette da togliere** | CHIUSA il 23/8, commit 9a12178f fuso con 66b9f4ed. La prova: e2e/test-contrasto-marketing.mjs:179-191 — dove c'erano le nove righe ora c'è il commento «Tolte il 23/8, dopo averle verificate una per una nel browser», e il DEBITO_NOTO passa da 31 voci a 22, con… |
+| ✅ **COMPLETATA** | **206** | **/video era bianco su bianco di notte** | APERTA E CHIUSA il 23/8 — ramo grafica/pagine-utente, commit a3c7c2b9 fuso con aaefc5f7. Trovata dalla sonda del contrasto interno della voce 203, ed è il peggiore contrasto misurato in tutto il prodotto: 1,02. Il guscio di /video era un viola chiarissimo… |
+| ✅ **COMPLETATA** | **207** | **la caccia ai gemelli dei ruoli diventa un cancello** | APERTA E CHIUSA il 23/8 — ramo grafica/cancello-ruoli, commit a5f24304 fuso con 006551d4. Fino a ieri «un token che nomina un TESTO messo a fare da fondo» si trovava a mano, una caccia per volta, e tornava. Adesso è una regola permanente:… |
+| ✅ **COMPLETATA** | **208** | **le sonde cieche di notte erano nove, non due** | APERTA E CHIUSA il 23/8 — ramo sonde/censimento-notte, commit 44961120 fuso con ca961205. Il 22/8 se n'erano trovate due; il censimento le ha contate tutte: nove, e insieme misuravano 1.747 elementi in meno a ogni corsa. Adesso zero in meno. ⚠️ Due di quelle… |
+| ✅ **COMPLETATA** | **209** | **la lente dei pixel sul resto dei cataloghi** | APERTA E CHIUSA il 23/8 — ramo prove/cataloghi-pixel, commit 095584bc fuso con cc82e7f0. Censite le cinque famiglie di src/features/editor/catalogs/ e portata la misura in pixel alle tre che si vedono e non l'avevano: 155 caratteri, 26 filtri, 19 pastiglie.… |
+| ✅ **COMPLETATA** | **210** | **la terza lente, sul FILE che l'utente scarica** | APERTA E CHIUSA il 23/8 — ramo prove/file-esportato, commit db3747b3 fuso con 96a6e85c. Le due lenti esistenti guardavano i riquadri del pannello e la tela; nessuna guardava il posto dove un difetto costa di più, cioè il file che esce di casa.… |
+| ✅ **COMPLETATA** | **211** | **le cifre di docs/STATO.html si derivano, nessuno le ricopia più** | APERTA E CHIUSA il 23/8 — ramo qualita/numeri-derivati, commit 38acef86 fuso con 0fac51a7. Nove numeri di docs/STATO.html erano ricopiati a mano da chi passava, e invecchiavano in silenzio: un documento che dichiara una misura e la porta vecchia mente con… |
+| ✅ **COMPLETATA** | **212** | **la chiave personale non regala più i poteri da amministratore** | APERTA E CHIUSA il 23/8 — ramo sicurezza/ambiti-chiave, commit eb845f93 fuso con 813ccc89. La chiave personale riceveva tutti e nove gli ambiti a chiunque avesse fatto il login, e in src/app/api/[[...route]]/mcp.ts non esisteva nessun controllo che li… |
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |
