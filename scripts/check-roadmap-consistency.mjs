@@ -3494,21 +3494,32 @@ const ilVaglio = ottieni ? rami(ottieni).find(vaglioValido) : undefined;
 // ⚠️ E il motivo dev'essere QUEL calcolo e nient'altro: un corpo come
 // `(classificaFallimento(...), "mai-partita")` contiene la chiamata giusta e
 // butta via il risultato, restituendo la costante che riapre la spesa doppia.
-const motivoValido = (p) => {
-  if (!p || !ts.isArrowFunction(p.initializer) || p.initializer.parameters.length !== 0) return false;
-  const corpo = p.initializer.body;
-  if (!ts.isCallExpression(corpo) || nomeChiamato(corpo) !== "classificaFallimento") return false;
-  if (corpo.arguments.length !== 1) return false;
-  const argomento = corpo.arguments[0];
+//
+// ⚠️ 23/8: LA SONDA SEGUE LA SEPARAZIONE IN DUE FASI, e ci guadagna. Fino a
+// ieri il motivo era una proprieta' scritta in linea nell'unica rotta, e questa
+// sonda ne guardava UNA. Adesso le strade che producono byte sono due — la
+// generazione tutta in una volta (barra dell'editor) e il ritiro della seconda
+// fase (pagina `/genera-immagini`) — e attraversano una porta sola,
+// `consegnaGenerazione`, a cui il motivo arriva come PARAMETRO. Quindi non si
+// guarda piu' una proprieta': si guardano TUTTI i passaggi da quella porta, e
+// si pretende che ognuno calcoli il motivo invece di affermarlo. Una strada
+// nuova che scrivesse `() => "mai-partita"` — cioe' che riaprisse la spesa
+// doppia — cadrebbe qui, e prima non l'avrebbe vista nessuno.
+const motivoCalcolato = (arg) => {
+  if (!arg || !ts.isArrowFunction(arg) || arg.parameters.length !== 0) return false;
+  const corpo = arg.body;
   return (
-    ts.isCallExpression(argomento) &&
-    argomento.arguments.length === 0 &&
-    nomeChiamato(argomento) === "traccia" &&
-    ts.isPropertyAccessExpression(argomento.expression) &&
-    argomento.expression.expression.getText() === "osservatore"
+    ts.isCallExpression(corpo) &&
+    nomeChiamato(corpo) === "classificaFallimento" &&
+    corpo.arguments.length === 1
   );
 };
-const ilMotivo = proprieta(fRotte, "motivoDelFallimento");
+// La porta unica, e tutti i suoi passaggi. `consegnaGenerazione(c, principale,
+// motivoDelFallimento, richiesta)`: gli indici sono il contratto.
+const laPorta = funzione(fRotte, "consegnaGenerazione");
+const passaggi = chiamateA(fRotte, "consegnaGenerazione").filter(
+  (x) => !laPorta || !dentro(x, laPorta),
+);
 const laCallback = proprieta(fRotte, "ripiego");
 // ⚠️ 17/8: LE DUE STRADE SI SONO SCAMBIATE DI POSTO, e questa sonda descriveva
 // quella vecchia. Fino al 16/8 il primario era fal-ai (a consumo) e lo Space era
@@ -3518,8 +3529,13 @@ const laCallback = proprieta(fRotte, "ripiego");
 // della strada gratuita non deve poter aprire una spesa che nessuno ha chiesto.
 // La sonda segue lo spostamento e ci AGGIUNGE la clausola nuova: dentro il
 // ripiego non ci deve essere nessuna generazione.
-const ilPrimario = proprieta(fRotte, "principale");
+// Le due strade che producono byte, una per fase. Ognuna deve stare DENTRO il
+// «principale» di un passaggio dalla porta: una generazione fuori di li'
+// sarebbe una strada che consegna senza contare la quota.
 const alloSpace = chiamateA(fRotte, "generaConSpace");
+const alRitiro = chiamateA(fRotte, "ritiraDaSpace");
+const dentroUnPrimario = (chiamata) =>
+  passaggi.some((p) => p.arguments[1] && dentro(chiamata, p.arguments[1]));
 // ⚠️ «IL RIPIEGO NON GENERA» SI VERIFICA SULLA FORMA, NON SU UN ELENCO DI NOMI.
 // La prima versione di questa sonda guardava se dentro `ripiego` ci fosse una
 // chiamata a `generaConSpace`, e diceva «il ripiego non genera niente»:
@@ -3540,7 +3556,10 @@ const ripiegoNonGenera = (p) => {
   return corpo.arguments.length === 1 && corpo.arguments[0].getText() === "null";
 };
 check(
-  Boolean(ottieni && consegnaFn && ilVaglio && ilMotivo && laCallback) &&
+  Boolean(ottieni && consegnaFn && ilVaglio && laPorta && laCallback) &&
+    // La porta e' UNA e la attraversano tutti: almeno un passaggio, e la
+    // chiamata che genera-e-consegna sta dentro la porta, non nelle rotte.
+    passaggi.length >= 1 &&
     // Il ripiego si invoca UNA volta in tutto il file — in qualunque forma, non
     // solo `await` — dentro `ottieniImmagine` e dopo il vaglio che separa «ha
     // rifiutato» da «non so com'e' andata». Senza quel vaglio, un lavoro gia'
@@ -3554,12 +3573,17 @@ check(
     laConsegna.length === 1 &&
     laFonte[0].getStart() < laConsegna[0].getStart() &&
     !rami(consegnaFn).some(ts.isTryStatement) &&
-    // Il motivo si CALCOLA dalla traccia del submit, ed e' solo quello.
-    motivoValido(ilMotivo) &&
-    // Lo Space si invoca una volta sola, e dentro la callback del PRIMARIO.
-    Boolean(ilPrimario) &&
+    // Il motivo si CALCOLA, in OGNI passaggio: mai una costante.
+    passaggi.every((p) => motivoCalcolato(p.arguments[2])) &&
+    // Le due strade si invocano una volta ciascuna, e ognuna dentro il
+    // «principale» di un passaggio.
     alloSpace.length === 1 &&
-    dentro(alloSpace[0], ilPrimario) &&
+    alRitiro.length === 1 &&
+    dentroUnPrimario(alloSpace[0]) &&
+    dentroUnPrimario(alRitiro[0]) &&
+    // E il ripiego vive DENTRO la porta, non nelle rotte: se ogni rotta
+    // portasse il suo, una potrebbe portarne uno che genera.
+    dentro(laCallback, laPorta) &&
     // E il ripiego non genera NIENTE, per FORMA: `() => Promise.resolve(null)`
     // e nient'altro. Dal 17/8 non esiste nessuna seconda strada, perche' l'unica
     // disponibile sarebbe a consumo — e un guasto della strada gratuita non deve

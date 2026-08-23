@@ -73,7 +73,7 @@ import {
 } from "@/lib/generation-history";
 import { buildImageProject } from "@/lib/image-to-project";
 // La mappa motivo -> frase, condivisa con la barra AI dell'editor.
-import { spiegaRisposta } from "@/lib/frasi-generazione";
+import { fraseDiAttesa, spiegaRisposta, type FaseAttesa } from "@/lib/frasi-generazione";
 // Il tetto si legge da dove e' definito: scriverlo «100» qui sarebbe la
 // seconda copia di un numero, e la prima a diventare falsa.
 import { TETTO_IMMAGINI_PRO } from "@/lib/immagini-tenute";
@@ -233,6 +233,15 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const [style, setStyle] = useState<string>("nessuno");
   const [ratio, setRatio] = useState<string>("quadrato");
   const [busy, setBusy] = useState(false);
+  // ── LE DUE FASI, VISTE DA CHI ASPETTA (23/8/2026) ────────────────────────
+  // `fase` non è cosmetica: mentre si accoda e mentre si aspetta stanno
+  // succedendo due cose diverse, e una sola scritta le confonderebbe. Le frasi
+  // stanno in `lib/frasi-generazione.ts` — le stesse regole dei guasti: non si
+  // indovina, non si promette, e i numeri arrivano da chi li conosce.
+  const [fase, setFase] = useState<FaseAttesa | null>(null);
+  // Quanto il servitore resta in ascolto. Lo dice LUI, derivandolo dalle sue
+  // scadenze: `null` finché non l'ha detto, e allora la frase non lo nomina.
+  const [ascoltoMs, setAscoltoMs] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   // VOCE 131: l'immagine e' arrivata ma la conservazione no. Non si perde
   // niente — il file e' gia' nelle mani di chi l'ha chiesta — ma il silenzio
@@ -409,66 +418,131 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     }
   };
 
+  // ⚠️ IL CORPO SI LEGGE COME TESTO, POI SI PROVA A CAPIRLO (22/8/2026).
+  //
+  // Qui c'era `response.json().catch(() => ({}))`. Sembra prudente e invece
+  // cancella l'informazione che conta: quando la piattaforma spegne la funzione
+  // a 60 secondi manda la SUA pagina d'errore, che non è JSON, e quel `catch`
+  // la trasformava in un oggetto vuoto — indistinguibile da una risposta nostra
+  // senza contenuto. Senza `data`, senza `messaggio` e senza `error` restava
+  // l'ultima frase scritta a mano, che AFFERMAVA una causa mai verificata: «il
+  // servizio gratuito è occupato». Il 22 agosto era falsa dieci volte su dieci.
+  //
+  // `text()` non solleva mai. `JSON.parse` che fallisce non è più un incidente
+  // da ingoiare: è il dato — «questa risposta non è nostra».
+  //
+  // ⚠️ Adesso è una funzione invece di due righe in linea perché le fasi sono
+  // DUE, e la seconda non deve poter leggere la risposta in un modo diverso
+  // dalla prima: una delle due imparerebbe a ingoiare, e sarebbe di nuovo il
+  // difetto di partenza.
+  const leggiCorpo = async (
+    response: Response,
+  ): Promise<Record<string, unknown> | null> => {
+    const testo = await response.text().catch(() => "");
+    try {
+      return JSON.parse(testo) as Record<string, unknown>;
+    } catch {
+      return null;
+    }
+  };
+
+  /** La frase giusta per una risposta senza immagine. Una sola volta, qui. */
+  const nonRiuscita = (
+    codice: number,
+    corpo: Record<string, unknown> | null,
+  ): string =>
+    spiegaRisposta(
+      {
+        codice,
+        nostro: corpo !== null,
+        messaggio: typeof corpo?.messaggio === "string" ? corpo.messaggio : undefined,
+        error: typeof corpo?.error === "string" ? corpo.error : undefined,
+      },
+      {
+        limite:
+          `${RITMO_GENERAZIONE.quante} immagini ogni ` +
+          `${RITMO_GENERAZIONE.ogniMinuti} minuti`,
+      },
+    );
+
+  // ────────────────────────────────────────────────────────────────────────
+  // LA GENERAZIONE IN DUE TEMPI (23/8/2026).
+  //
+  // ── PERCHÉ ──
+  // Fin qui era una chiamata sola, e quella chiamata doveva finire entro i 60
+  // secondi che la piattaforma concede a una funzione. Il 22 agosto ha fallito
+  // dieci volte su dieci proprio lì: 62,8 · 63,1 · 63,3 · 64,2 · 69,5 secondi,
+  // sempre contro lo stesso muro. Una risposta che deve arrivare entro sessanta
+  // secondi non arriverà mai, se il lavoro dietro ne dura di più.
+  //
+  // ── COME ──
+  //   1. `/avvia` mette il disegno in coda dal generatore e torna **subito** un
+  //      biglietto firmato. È un invio: risponde in un attimo.
+  //   2. `/ritira` aspetta il risultato. È un'altra richiesta HTTP, quindi ha i
+  //      suoi sessanta secondi interi, e l'attesa vera ne guadagna dieci.
+  //
+  // ── ⚠️ E PERCHÉ IL RITIRO SI CHIAMA UNA VOLTA SOLA ──
+  // Verrebbe naturale interrogarlo finché non è pronto. Non si può: quando
+  // smettiamo di ascoltare il flusso, il generatore **chiude il lavoro** — è
+  // scritto nel codice di Gradio, e il perché per esteso sta in cima alle due
+  // fasi di `lib/server/flux-space.ts`. Un secondo giro non aspetterebbe di
+  // più: farebbe aspettare per niente, e la frase che mostrerebbe alla fine
+  // sarebbe una speranza, non una notizia.
+  // ────────────────────────────────────────────────────────────────────────
   const generate = async () => {
     setBusy(true);
     setError(null);
+    setFase("accodo");
+    setAscoltoMs(null);
     // Le misure chieste si fissano adesso, non dopo la risposta: in mezzo
     // passano decine di secondi e la persona può aver premuto un'altra
     // proporzione. Confrontare con quella nuova direbbe «sbagliata» a
     // un'immagine giusta per ciò che era stato chiesto.
     const chiesta = ratioSize(ratio);
     try {
-      const response = await fetch("/api/ai/generate-image", {
+      // ── FASE 1: si accoda ──────────────────────────────────────────────
+      const avvio = await fetch("/api/ai/generate-image/avvia", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: buildImagePrompt(prompt, style), ratio }),
       });
-      // ⚠️ IL CORPO SI LEGGE COME TESTO, POI SI PROVA A CAPIRLO (22/8/2026).
-      //
-      // Qui c'era `response.json().catch(() => ({}))`. Sembra prudente e
-      // invece cancella l'informazione che conta: quando la piattaforma spegne
-      // la funzione a 60 secondi manda la SUA pagina d'errore, che non è JSON,
-      // e quel `catch` la trasformava in un oggetto vuoto — indistinguibile da
-      // una risposta nostra senza contenuto. Senza `data`, senza `messaggio` e
-      // senza `error` restava l'ultima frase scritta a mano, che AFFERMAVA una
-      // causa mai verificata: «il servizio gratuito è occupato». Il 22 agosto
-      // era falsa dieci volte su dieci.
-      //
-      // `text()` non solleva mai. `JSON.parse` che fallisce non è più un
-      // incidente da ingoiare: è il dato — «questa risposta non è nostra».
-      const testo = await response.text().catch(() => "");
-      let body: {
+      const corpoAvvio = await leggiCorpo(avvio);
+      const lavoro =
+        typeof corpoAvvio?.lavoro === "string" ? corpoAvvio.lavoro : "";
+      if (!lavoro) {
+        setError(nonRiuscita(avvio.status, corpoAvvio));
+        return;
+      }
+      // ⚠️ Il numero viene da chi lo conosce. Al suo posto c'era «di solito
+      // servono 10–30 secondi», scritto a mano in questo file: il 22 agosto
+      // era falso dieci volte su dieci, e nessuna prova poteva accorgersene.
+      if (typeof corpoAvvio?.attesaMassimaMs === "number") {
+        setAscoltoMs(corpoAvvio.attesaMassimaMs);
+      }
+      setFase("in-attesa");
+
+      // ── FASE 2: si ritira ──────────────────────────────────────────────
+      const response = await fetch("/api/ai/generate-image/ritira", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lavoro }),
+      });
+      // Il corpo si legge come TESTO e poi si prova a capirlo: il perché — e il
+      // difetto del 22/8 da cui nasce — sta sopra `leggiCorpo`.
+      const corpo = await leggiCorpo(response);
+      const body = corpo as {
         data?: string;
         error?: string;
         messaggio?: string;
         width?: number;
         height?: number;
-      } | null = null;
-      try {
-        body = JSON.parse(testo);
-      } catch {
-        /* non è una risposta nostra: `nostro: false` qui sotto lo dice */
-      }
+      } | null;
       if (!body?.data) {
         // ⚠️ La mappa motivo → frase sta in `lib/frasi-generazione.ts`, ed è la
         // STESSA che usa la barra dell'editor: due superfici che raccontano lo
-        // stesso guasto in due modi diversi erano metà del difetto di oggi.
+        // stesso guasto in due modi diversi erano metà del difetto del 22/8.
         // Le sue prove stanno in `tests/frasi-generazione.test.ts`.
-        setError(
-          spiegaRisposta(
-            {
-              codice: response.status,
-              nostro: body !== null,
-              messaggio: body?.messaggio,
-              error: body?.error,
-            },
-            {
-              limite:
-                `${RITMO_GENERAZIONE.quante} immagini ogni ` +
-                `${RITMO_GENERAZIONE.ogniMinuti} minuti`,
-            },
-          ),
-        );
+        setError(nonRiuscita(response.status, corpo));
         return;
       }
       // Le misure vere: dal server, che le ha lette sul file. Se mancassero si
@@ -533,6 +607,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       setError(spiegaRisposta({ codice: 0, nostro: false }));
     } finally {
       setBusy(false);
+      setFase(null);
     }
   };
 
@@ -754,9 +829,21 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
               {busy ? "Sto generando…" : "Genera l'immagine"}
             </button>
           )}
-          {busy && (
-            <span className="text-nota text-su-palcoscenico">
-              Di solito servono 10–30 secondi.
+          {/* ⚠️ QUI C'ERA «Di solito servono 10–30 secondi.» Era un numero
+              scritto a mano, e il 22 agosto era falso dieci volte su dieci: le
+              generazioni morivano a 62,8 · 63,1 · 63,3 · 64,2 · 69,5 secondi.
+              Adesso la frase la scrive `lib/frasi-generazione.ts` e il numero
+              che contiene — per quanto restiamo in ascolto — lo manda il
+              servitore, che lo deriva dalle proprie scadenze. */}
+          {busy && fase && (
+            <span
+              data-testid="genera-attesa"
+              className="max-w-md text-[14px] leading-6 text-su-palcoscenico"
+            >
+              {fraseDiAttesa(
+                fase,
+                ascoltoMs ? Math.round(ascoltoMs / 1000) : undefined,
+              )}
             </span>
           )}
         </div>

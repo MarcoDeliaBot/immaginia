@@ -166,11 +166,18 @@ export interface TempiSpace {
   /**
    * L'abbiamo mollata NOI per scadenza.
    *
-   * ⚠️ Quando è vero, il lavoro dall'altra parte può essere **ancora in
-   * corso**: abbiamo smesso di ascoltare, non abbiamo annullato niente. Lo Space
-   * non ha nessuna rotta per disdire un `event_id` già accettato. Scriverlo nel
-   * registro come «annullato» sarebbe una bugia che costa: chi legge dedurrebbe
-   * che la quota ZeroGPU non è stata consumata.
+   * ⚠️ **CORRETTO IL 23/8, leggendo il codice di Gradio 5.43.1 invece di
+   * dedurlo.** Qui c'era scritto che il lavoro «può essere ancora in corso»
+   * perché «lo Space non ha nessuna rotta per disdire un `event_id` già
+   * accettato». La rotta non c'è, ma la disdetta sì, e non serve chiederla:
+   * `routes.py` (`queue_data_helper`) chiama `clean_events` appena il client si
+   * scollega, e `queueing.py` (`clean_events`, `send_message`) mette
+   * `alive = False` sul lavoro e smette di consegnarne i messaggi. Cioè
+   * **smettere di ascoltare È annullare**, dal punto di vista del risultato.
+   *
+   * Quello che resta vero è l'altra metà, ed è la ragione per cui il registro
+   * non deve dire «annullato» e basta: la GPU può aver già lavorato, quindi la
+   * quota ZeroGPU condivisa può essere stata consumata comunque.
    */
   readonly mollatoDaNoi: boolean;
 }
@@ -237,8 +244,17 @@ const FRASI: Record<MotivoSpace, string> = {
     "il generatore ha risposto senza aprire il lavoro: riprova fra qualche minuto.",
   "flusso-rifiutato":
     "il generatore ha aperto il lavoro ma non ne ha dato notizia: riprova fra qualche minuto.",
+  // ⚠️ QUESTA FRASE È STATA CORRETTA IL 23/8, e la correzione toglie una
+  // promessa che il codice di Gradio smentisce. Diceva «il lavoro può essere
+  // ancora in corso dall'altra parte»: non è così. Quando smettiamo di
+  // ascoltare, il servitore esegue `clean_events`, che mette `alive = False`
+  // sul lavoro — e da quel momento nessun messaggio di quel lavoro viene più
+  // consegnato a nessuno (`queueing.py`, `send_message`). Quello che stava
+  // disegnando, se stava disegnando, va perso. La quota condivisa invece può
+  // essere già stata spesa: le due cose non si annullano, e si dicono
+  // tutt'e due.
   "flusso-scaduto":
-    "il generatore ha preso in carico il disegno e non l'ha finito nel tempo che possiamo aspettare: è la fila del servizio gratuito. Il lavoro può essere ancora in corso dall'altra parte, quindi aspetta un minuto prima di riprovare.",
+    "il generatore ha preso in carico il disegno e non l'ha finito nel tempo in cui possiamo restare in ascolto: è la fila del servizio gratuito. Quando smettiamo di ascoltare, il generatore chiude il lavoro — quindi quel disegno è perso, anche se la quota condivisa può essere stata spesa lo stesso. Riprova fra un minuto.",
   "errore-nel-flusso":
     "il generatore si è interrotto durante il disegno: riprova fra qualche minuto.",
   "senza-file":
@@ -323,17 +339,35 @@ export const spiegaGuastoSpace = (
 // dentro. Non è che ci si ricorda di ripulirlo: non lo si tocca proprio.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const rigaDeiTempi = (esito: EsitoSpace): string => {
+/**
+ * In quale delle due fasi è stata scritta questa riga.
+ *
+ * ⚠️ Serve perché `invio=non-raggiunta` vuol dire due cose opposte a seconda di
+ * chi scrive: in una generazione tutta in una volta vuol dire «non siamo
+ * nemmeno partiti»; in un ritiro vuol dire «l'invio è avvenuto prima, in
+ * un'altra chiamata, ed è cronometrato in un'altra riga». Senza questa parola
+ * chi legge il registro non può distinguerle.
+ */
+export type FaseSpace = "unica" | "accodamento" | "ritiro";
+
+export const rigaDeiTempi = (
+  esito: EsitoSpace | EsitoAccodamento,
+  fase: FaseSpace = "unica",
+): string => {
   // ⚠️ `null` non diventa `0`: vedi `TempiSpace`. Una tappa mai raggiunta e una
   // tappa istantanea sono due letture opposte dello stesso registro.
   const ms = (v: number | null): string => (v === null ? "non-raggiunta" : `${v}ms`);
   const { tempi } = esito;
   return (
-    `[immagini] tempi fornitore=${SPACE.id} modello=${SPACE_HOST} ` +
+    `[immagini] tempi fase=${fase} fornitore=${SPACE.id} modello=${SPACE_HOST} ` +
     `invio=${ms(tempi.invioMs)} flusso=${ms(tempi.flussoMs)} ` +
     `scaricamento=${ms(tempi.scaricamentoMs)} totale=${tempi.totaleMs}ms ` +
     `esito=${esito.stato} ` +
-    `motivo=${esito.stato === "arrivata" ? "nessuno" : esito.motivo} ` +
+    `motivo=${
+      esito.stato === "arrivata" || esito.stato === "accodato"
+        ? "nessuno"
+        : esito.motivo
+    } ` +
     // ⚠️ «forse-ancora-in-corso» e non «annullato»: mollare l'ascolto non
     // disdice niente, e la quota ZeroGPU può essere stata consumata lo stesso.
     `lavoro-dall-altra-parte=${
@@ -485,84 +519,183 @@ const dettaglioDiErrore = (
   return pulito || undefined;
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LE DUE FASI — ACCODARE, POI RITIRARE (23/8/2026, voce del muro dei 60 s).
+//
+// ── IL FATTO ──
+// La piattaforma spegne una funzione a 60 secondi (`maxDuration` in
+// `app/api/[[...route]]/route.ts`). Finché invio, attesa, scaricamento e
+// consegna stavano in UNA sola chiamata, quei 60 secondi si dividevano fra
+// tutte e quattro: la scadenza dell'attesa era 32 s, e ogni disegno più lento
+// di così non poteva essere consegnato nemmeno in linea di principio.
+//
+// ── LA FORMA ──
+// Gradio ha già due passi separati, e sono questi:
+//   1. `POST /gradio_api/call/infer` → risponde con un `event_id`. È un invio,
+//      non un'attesa: torna in un attimo. → `accodaSuSpace`
+//   2. `GET  /gradio_api/call/infer/<event_id>` → il flusso con il risultato.
+//      È l'attesa vera, e adesso ha una chiamata tutta sua. → `ritiraDaSpace`
+// Ognuna delle due entra in una richiesta HTTP diversa, quindi ognuna ha i suoi
+// 60 secondi interi: l'attesa passa da 32 s a 42 s, e l'invio non le toglie più
+// niente.
+//
+// ── ⚠️ E PERCHÉ NON SI PUÒ INTERROGARE PIÙ VOLTE ──
+// Verrebbe naturale spezzare ancora: chiedere «è pronto?» ogni dieci secondi
+// finché non lo è, e superare così i 60 secondi in totale. **Non funziona, ed è
+// una cosa MISURATA sul codice di Gradio 5.43.1** — la versione che lo Space
+// dichiara nel suo `/config` — non una supposizione:
+//
+//   · `routes.py`, `queue_data_helper`: appena il client si scollega, il
+//     servitore esegue `await blocks._queue.clean_events(session_hash=…)`;
+//   · `queueing.py`, `clean_events`: quella funzione mette `job.alive = False`
+//     sui lavori attivi e toglie dalla coda quelli non ancora partiti;
+//   · `queueing.py`, `send_message`: `if not event.alive: return` — dopo di
+//     che, **nessun messaggio di quel lavoro viene più consegnato a nessuno.**
+//
+// Cioè: **smettere di ascoltare non è una pausa, è una disdetta.** Riaprire il
+// flusso sullo stesso `event_id` non ritroverebbe il lavoro; resterebbe in
+// ascolto di una coda in cui non arriverà mai più niente, fino alla propria
+// scadenza. Un giro di interrogazioni ripetute non sarebbe «aspettare di più»:
+// sarebbe far aspettare la persona una seconda volta per niente.
+//
+// Perciò il ritiro è UNO, ed è lungo. Se scade, la frase lo dice com'è —
+// vedi `flusso-scaduto` fra le `FRASI`.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Le scadenze quando le due fasi sono due chiamate diverse. */
+export const SCADENZE_RITIRO: ScadenzeSpace = {
+  // L'accodamento sta da solo dentro i suoi 60 s: dieci bastano e avanzano.
+  invioMs: 10_000,
+  // ⚠️ I NUMERI DEL RITIRO, E PERCHÉ QUESTI. Il muro è 60 s. Dentro la stessa
+  // chiamata devono starci l'attesa, lo scaricamento del file, la misura con
+  // sharp, la conservazione e la risposta. 42 + 7 = 49 s lasciano **11 s** a
+  // ciò che viene dopo i byte. Non è margine per eleganza: la conservazione
+  // scrive su uno spazio remoto e sul database, e nessuno l'ha mai cronometrata
+  // in produzione perché fin qui non ci si arrivava mai.
+  flussoMs: 42_000,
+  scaricamentoMs: 7_000,
+};
+
+/** Quanto può durare al massimo una chiamata di ritiro, prima della consegna. */
+export const SCADENZA_RITIRO_MS =
+  SCADENZE_RITIRO.flussoMs + SCADENZE_RITIRO.scaricamentoMs;
+
 /**
- * Le tre tappe dello Space: invio, flusso, scaricamento.
+ * L'esito della PRIMA fase: il lavoro è stato accettato, oppure no.
  *
- * ⚠️ UNA SOLA GENERAZIONE, SEMPRE. Non c'è nessun ciclo di tentativi qui
- * dentro: un guasto torna indietro con il suo motivo e chi chiama decide. Una
- * riprova automatica consumerebbe due volte la quota ZeroGPU — che è condivisa
- * con tutti gli altri utenti dell'account — per un lavoro che magari è già
- * stato disegnato.
+ * ⚠️ «Accodato» non vuol dire «riuscito»: vuol dire che lo Space ha aperto un
+ * lavoro e ci ha dato il suo nome. Quello che ne esce si sa solo dopo, e da
+ * un'altra chiamata.
  */
-export const generaConSpace = async (
+export type EsitoAccodamento =
+  | {
+      readonly stato: "accodato";
+      /** Il nome del lavoro dall'altra parte. Serve a ritirarlo. */
+      readonly evento: string;
+      /**
+       * Il codice con cui lo Space ha ACCETTATO il lavoro.
+       *
+       * ⚠️ Viaggia fino alla seconda fase perché lì serve a scrivere la riga
+       * dell'esito ambiguo (`rigaDiEventoAmbiguo`), che esiste per riconciliare
+       * la spesa: un lavoro accettato e mai arrivato non viene conteggiato alla
+       * persona ma può essere costato lo stesso. Senza questo numero quella
+       * riga direbbe «nessuna-risposta» di un invio che una risposta l'ha
+       * avuta, cioè scriverebbe nel registro una cosa falsa.
+       */
+      readonly codice: number;
+      readonly tempi: TempiSpace;
+    }
+  | {
+      readonly stato: "non-accodato";
+      readonly motivo: MotivoSpace;
+      readonly tempi: TempiSpace;
+      readonly dettaglio?: string;
+    };
+
+/** Che cosa serve per ritirare: il nome del lavoro e la credenziale. */
+export interface RichiestaRitiro {
+  readonly evento: string;
+  readonly token: string;
+}
+
+/**
+ * IL CRONOMETRO, condiviso dalle due fasi.
+ *
+ * ⚠️ `stato` è mutabile apposta: `tempi()` lo fotografa nell'istante in cui
+ * viene chiamato, ed è la ragione per cui `mollata()` alza il suo bit **prima**
+ * di costruire l'esito. Invertire le due cose scriverebbe nel registro
+ * «non-mollato-da-noi» proprio nel caso in cui l'abbiamo mollata.
+ */
+interface StatoDeiTempi {
+  invioMs: number | null;
+  flussoMs: number | null;
+  scaricamentoMs: number | null;
+  mollatoDaNoi: boolean;
+}
+
+interface Cronometro {
+  readonly stato: StatoDeiTempi;
+  readonly tempi: () => TempiSpace;
+  /** Il dettaglio ripulito. **Ogni** testo di terzi passa di qui. */
+  readonly detto: (dettaglio?: string) => string | undefined;
+  /** Alza `mollatoDaNoi` e restituisce la frase da mettere nel dettaglio. */
+  readonly mollata: (limite: number) => string;
+}
+
+const creaCronometro = (adesso: () => number, token: string): Cronometro => {
+  // Parte PRIMA di qualunque controllo: anche «senza token» ha un totale, e un
+  // totale di 0 ms è già un'informazione (dice che non abbiamo aspettato).
+  const partenza = adesso();
+  const stato: StatoDeiTempi = {
+    invioMs: null,
+    flussoMs: null,
+    scaricamentoMs: null,
+    mollatoDaNoi: false,
+  };
+  return {
+    stato,
+    tempi: () => ({ ...stato, totaleMs: adesso() - partenza }),
+    detto: (dettaglio) => (dettaglio ? ripulisci(dettaglio, token) : undefined),
+    mollata: (limite) => {
+      stato.mollatoDaNoi = true;
+      return `mollata da noi dopo ${limite} ms`;
+    },
+  };
+};
+
+/**
+ * FASE 1 — l'invio. Mette in coda il lavoro e torna il suo nome.
+ *
+ * I parametri sono POSIZIONALI, e l'ordine è il contratto:
+ * infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
+ *
+ * ⚠️ UNA SOLA VOLTA, SEMPRE. Non c'è nessun ciclo di tentativi qui dentro: un
+ * guasto torna indietro con il suo motivo e chi chiama decide. Una riprova
+ * automatica consumerebbe due volte la quota ZeroGPU — che è condivisa con
+ * tutti gli altri utenti dell'account — per un lavoro che magari è già stato
+ * accettato.
+ */
+export const accodaSuSpace = async (
   richiesta: RichiestaSpace,
   {
     fetch: rete,
     adesso = () => Date.now(),
     scadenze = SCADENZE_SPACE,
   }: DipendenzeSpace,
-): Promise<EsitoSpace> => {
-  // ── IL CRONOMETRO ─────────────────────────────────────────────────────────
-  // Parte PRIMA di qualunque controllo: anche «senza token» ha un totale, e un
-  // totale di 0 ms è già un'informazione (dice che non abbiamo aspettato).
-  const partenza = adesso();
-  let invioMs: number | null = null;
-  let flussoMs: number | null = null;
-  let scaricamentoMs: number | null = null;
-  let mollatoDaNoi = false;
-
-  const tempi = (): TempiSpace => ({
-    invioMs,
-    flussoMs,
-    scaricamentoMs,
-    totaleMs: adesso() - partenza,
-    mollatoDaNoi,
+): Promise<EsitoAccodamento> => {
+  const cron = creaCronometro(adesso, richiesta.token);
+  const no = (motivo: MotivoSpace, dettaglio?: string): EsitoAccodamento => ({
+    stato: "non-accodato",
+    motivo,
+    dettaglio: cron.detto(dettaglio),
+    tempi: cron.tempi(),
   });
 
   // ⚠️ PRIMA DI TOCCARE LA RETE. Senza credenziale non si parte: una chiamata
   // anonima allo Space non è «un tentativo in più», è una richiesta che finisce
   // nella coda pubblica a nome di nessuno.
-  if (!richiesta.token) {
-    return { stato: "non-arrivata", motivo: "senza-token", tempi: tempi() };
-  }
+  if (!richiesta.token) return no("senza-token");
 
-  const intestazioni = {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${richiesta.token}`,
-  };
-
-  // ⚠️ OGNI TAPPA È AVVOLTA, E NON PER PRUDENZA GENERICA. `fetch` non torna
-  // sempre una risposta: SOLLEVA se la rete cade, se il DNS non risolve, se il
-  // certificato non torna. Lo stesso vale per `.json()` su un corpo che non è
-  // JSON e per `.arrayBuffer()` su una connessione interrotta a metà.
-  // Lasciandole passare, un'eccezione risalirebbe fin nella rotta portandosi
-  // dietro il messaggio grezzo della libreria — che finisce nella risposta e
-  // nei registri **senza essere ripulito**. Qui ogni guasto diventa invece un
-  // esito dichiarato, con un motivo che sappiamo leggere.
-  const guasto = (motivo: MotivoSpace, dettaglio?: string): EsitoSpace => ({
-    stato: "non-arrivata",
-    motivo,
-    dettaglio: dettaglio ? ripulisci(dettaglio, richiesta.token) : undefined,
-    tempi: tempi(),
-  });
-
-  /**
-   * L'abbiamo mollata noi.
-   *
-   * ⚠️ `mollatoDaNoi` si alza PRIMA di costruire l'esito, perché `guasto`
-   * fotografa i tempi nell'istante in cui viene chiamato: invertire le due
-   * righe scriverebbe nel registro «non-mollato-da-noi» proprio nel caso in
-   * cui l'abbiamo mollata.
-   */
-  const scaduto = (motivo: MotivoSpace, limite: number): EsitoSpace => {
-    mollatoDaNoi = true;
-    return guasto(motivo, `mollata da noi dopo ${limite} ms`);
-  };
-
-  // ── 1. L'INVIO ────────────────────────────────────────────────────────────
-  // I parametri sono POSIZIONALI, e l'ordine è il contratto:
-  // infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
-  //
   // ⚠️ LA SVEGLIA SI CHIEDE A SÉ STESSA SE HA SUONATO, e non si indovina dal
   // testo dell'errore. `fetch` interrotto solleva un oggetto la cui forma
   // dipende dalla libreria, dalla versione e — qui — dal `fetch` che ci è stato
@@ -570,14 +703,17 @@ export const generaConSpace = async (
   // fondata su una stringa che nessuno ci garantisce. `sveglia.aborted` è
   // invece il nostro stesso segnale, e risponde alla domanda esatta: «sono
   // stato io a mollare?».
-  const inizioInvio = adesso();
-  const svegliaInvio = AbortSignal.timeout(scadenze.invioMs);
+  const inizio = adesso();
+  const sveglia = AbortSignal.timeout(scadenze.invioMs);
   let invio: Response;
   try {
     invio = await rete(`${SPACE_BASE}/gradio_api/call/infer`, {
       method: "POST",
-      headers: intestazioni,
-      signal: svegliaInvio,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${richiesta.token}`,
+      },
+      signal: sveglia,
       body: JSON.stringify({
         data: [
           richiesta.prompt,
@@ -590,54 +726,88 @@ export const generaConSpace = async (
       }),
     });
   } catch {
-    invioMs = adesso() - inizioInvio;
-    if (svegliaInvio.aborted) return scaduto("invio-scaduto", scadenze.invioMs);
-    return guasto("invio-rifiutato", "rete-interrotta");
+    cron.stato.invioMs = adesso() - inizio;
+    if (sveglia.aborted) {
+      return no("invio-scaduto", cron.mollata(scadenze.invioMs));
+    }
+    return no("invio-rifiutato", "rete-interrotta");
   }
   if (!invio.ok) {
-    invioMs = adesso() - inizioInvio;
-    return guasto("invio-rifiutato", String(invio.status));
+    cron.stato.invioMs = adesso() - inizio;
+    return no("invio-rifiutato", String(invio.status));
   }
 
   let evento: string | undefined;
   try {
     ({ event_id: evento } = (await invio.json()) as { event_id?: string });
   } catch {
-    invioMs = adesso() - inizioInvio;
+    cron.stato.invioMs = adesso() - inizio;
     // Anche la lettura del corpo sta sotto la stessa sveglia: se è scaduta lì,
     // la notizia è il tempo, non il JSON illeggibile.
-    if (svegliaInvio.aborted) return scaduto("invio-scaduto", scadenze.invioMs);
+    if (sveglia.aborted) {
+      return no("invio-scaduto", cron.mollata(scadenze.invioMs));
+    }
     // Una risposta che non è JSON è indistinguibile da una senza lavoro aperto:
     // in tutti e due i casi non abbiamo un evento da seguire.
-    return guasto("senza-evento", "risposta-illeggibile");
+    return no("senza-evento", "risposta-illeggibile");
   }
-  invioMs = adesso() - inizioInvio;
-  if (!evento) return guasto("senza-evento");
+  cron.stato.invioMs = adesso() - inizio;
+  if (!evento) return no("senza-evento");
+  return { stato: "accodato", evento, codice: invio.status, tempi: cron.tempi() };
+};
 
-  // ── 2. IL FLUSSO ──────────────────────────────────────────────────────────
-  //
-  // ⚠️ È LA TAPPA CHE CI AMMAZZAVA, e `.text()` è il punto: aspetta che il
-  // flusso FINISCA. La sveglia copre anche quella lettura, perché copre la
-  // richiesta intera — corpo compreso — e non solo l'apertura della
-  // connessione. Metterla solo sull'apertura avrebbe lasciato l'attesa vera
-  // esattamente dove stava: senza limite.
+/**
+ * FASE 2 — l'attesa e lo scaricamento. **È la tappa che ci ammazzava.**
+ *
+ * ⚠️ `.text()` è il punto: aspetta che il flusso FINISCA. La sveglia copre
+ * anche quella lettura, perché copre la richiesta intera — corpo compreso — e
+ * non solo l'apertura della connessione. Metterla solo sull'apertura avrebbe
+ * lasciato l'attesa vera esattamente dove stava: senza limite.
+ */
+export const ritiraDaSpace = async (
+  { evento, token }: RichiestaRitiro,
+  {
+    fetch: rete,
+    adesso = () => Date.now(),
+    scadenze = SCADENZE_SPACE,
+  }: DipendenzeSpace,
+): Promise<EsitoSpace> => {
+  const cron = creaCronometro(adesso, token);
+  const guasto = (motivo: MotivoSpace, dettaglio?: string): EsitoSpace => ({
+    stato: "non-arrivata",
+    motivo,
+    dettaglio: cron.detto(dettaglio),
+    tempi: cron.tempi(),
+  });
+
+  if (!token) return guasto("senza-token");
+  // Un ritiro senza nome del lavoro non è un ritiro: è la stessa mancanza che
+  // l'invio chiama «senza-evento», e si chiama allo stesso modo perché chi
+  // legge il registro non deve imparare due parole per la stessa cosa.
+  if (!evento) return guasto("senza-evento", "lavoro-senza-nome");
+
+  const autorizzazione = `Bearer ${token}`;
+
+  // ── L'ATTESA ──────────────────────────────────────────────────────────────
   const inizioFlusso = adesso();
   const svegliaFlusso = AbortSignal.timeout(scadenze.flussoMs);
   let testoDelFlusso: string;
   try {
     const flusso = await rete(`${SPACE_BASE}/gradio_api/call/infer/${evento}`, {
-      headers: { Authorization: intestazioni.Authorization },
+      headers: { Authorization: autorizzazione },
       signal: svegliaFlusso,
     });
     if (!flusso.ok) {
-      flussoMs = adesso() - inizioFlusso;
+      cron.stato.flussoMs = adesso() - inizioFlusso;
       return guasto("flusso-rifiutato", String(flusso.status));
     }
     testoDelFlusso = await flusso.text();
-    flussoMs = adesso() - inizioFlusso;
+    cron.stato.flussoMs = adesso() - inizioFlusso;
   } catch {
-    flussoMs = adesso() - inizioFlusso;
-    if (svegliaFlusso.aborted) return scaduto("flusso-scaduto", scadenze.flussoMs);
+    cron.stato.flussoMs = adesso() - inizioFlusso;
+    if (svegliaFlusso.aborted) {
+      return guasto("flusso-scaduto", cron.mollata(scadenze.flussoMs));
+    }
     return guasto("flusso-rifiutato", "rete-interrotta");
   }
 
@@ -659,10 +829,10 @@ export const generaConSpace = async (
       ? {
           stato: "non-arrivata",
           motivo: "errore-nel-flusso",
-          dettaglio: dettaglioDiErrore(rotto, richiesta.token),
-          tempi: tempi(),
+          dettaglio: dettaglioDiErrore(rotto, token),
+          tempi: cron.tempi(),
         }
-      : { stato: "non-arrivata", motivo: "senza-file", tempi: tempi() };
+      : { stato: "non-arrivata", motivo: "senza-file", tempi: cron.tempi() };
   }
 
   // ⚠️ QUI, PRIMA DI ALLEGARE LA CREDENZIALE. Il perché sta sopra
@@ -682,33 +852,72 @@ export const generaConSpace = async (
     return guasto("file-non-attendibile", dove);
   }
 
-  // ── 3. LO SCARICAMENTO ────────────────────────────────────────────────────
+  // ── LO SCARICAMENTO ───────────────────────────────────────────────────────
   const inizioScaricamento = adesso();
   const svegliaFile = AbortSignal.timeout(scadenze.scaricamentoMs);
   try {
     const file = await rete(indirizzo, {
-      headers: { Authorization: intestazioni.Authorization },
+      headers: { Authorization: autorizzazione },
       signal: svegliaFile,
     });
     if (!file.ok) {
-      scaricamentoMs = adesso() - inizioScaricamento;
+      cron.stato.scaricamentoMs = adesso() - inizioScaricamento;
       return guasto("scaricamento-fallito", String(file.status));
     }
     // ⚠️ I BYTE, non un data URL: la consegna deve poter MISURARE il file. È
     // l'invariante da cui nasce tutta la voce 106.
     const dati = Buffer.from(await file.arrayBuffer());
-    scaricamentoMs = adesso() - inizioScaricamento;
+    cron.stato.scaricamentoMs = adesso() - inizioScaricamento;
     return {
       stato: "arrivata",
       dati,
       type: file.headers.get("content-type") || "image/webp",
-      tempi: tempi(),
+      tempi: cron.tempi(),
     };
   } catch {
-    scaricamentoMs = adesso() - inizioScaricamento;
+    cron.stato.scaricamentoMs = adesso() - inizioScaricamento;
     if (svegliaFile.aborted) {
-      return scaduto("scaricamento-scaduto", scadenze.scaricamentoMs);
+      return guasto("scaricamento-scaduto", cron.mollata(scadenze.scaricamentoMs));
     }
     return guasto("scaricamento-fallito", "rete-interrotta");
   }
+};
+
+/**
+ * Le due fasi UNA DIETRO L'ALTRA, dentro la stessa chiamata.
+ *
+ * ⚠️ Resta perché la barra dell'editor genera ancora così, e perché è la forma
+ * su cui sta il banco di prova delle proporzioni. **Non è la strada consigliata
+ * per una superficie nuova**: dentro una sola richiesta HTTP le due attese si
+ * dividono gli stessi 60 secondi, che è il difetto da cui nasce la separazione.
+ *
+ * I tempi delle due fasi si RICUCIONO in un oggetto solo: chi legge il registro
+ * deve vedere le tre tappe come le ha sempre viste.
+ */
+export const generaConSpace = async (
+  richiesta: RichiestaSpace,
+  dipendenze: DipendenzeSpace,
+): Promise<EsitoSpace> => {
+  const accodato = await accodaSuSpace(richiesta, dipendenze);
+  if (accodato.stato === "non-accodato") {
+    return {
+      stato: "non-arrivata",
+      motivo: accodato.motivo,
+      dettaglio: accodato.dettaglio,
+      tempi: accodato.tempi,
+    };
+  }
+  const ritirato = await ritiraDaSpace(
+    { evento: accodato.evento, token: richiesta.token },
+    dipendenze,
+  );
+  const tempi: TempiSpace = {
+    ...ritirato.tempi,
+    // L'invio è avvenuto nella prima fase: è lì che è stato cronometrato.
+    invioMs: accodato.tempi.invioMs,
+    totaleMs: accodato.tempi.totaleMs + ritirato.tempi.totaleMs,
+  };
+  return ritirato.stato === "arrivata"
+    ? { ...ritirato, tempi }
+    : { ...ritirato, tempi };
 };

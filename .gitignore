@@ -68,6 +68,10 @@ public/models/Xenova/whisper-tiny/onnx/
 # Terza (8/8, voce 82): il peso della Dashboard si misura confrontando build
 # successive, quindi ne servono di proprie che nessun altro sovrascriva.
 .next-peso
+# Quarta (23/8): il cantiere delle due fasi della generazione costruisce qui e
+# serve sulla 3108, mentre gli altri cantieri tengono le loro. Stessa ragione
+# delle tre sopra: nessuno riscrive la build sotto al server di un altro.
+.next-q4
 
 # ── LE CORSE DEL BANCO «RENDER 3D» (voce 110) ────────────────────────────────
 # ⚠️ Metà cartella entra nel repository e metà no, ed è una scelta.
