@@ -1,10 +1,10 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 80 su 147
-Pila A (fatte) : 8
-Pila B (metà)  : 38
-Pila C (no)    : 34
-Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114)
+Voci esaminate : 90 su 147
+Pila A (fatte) : 9
+Pila B (metà)  : 41
+Pila C (no)    : 40
+Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145)
 Discrepanze in peggio  : 7   (pila C ma dichiarate 🟡 — dichiarate iniziate, non lo sono: 109, 68, 119, 120, 121, 122, 128)
 
 ---
@@ -622,3 +622,82 @@ Prove            : src/app/dev/confronto-preview/page.tsx:6 — ConfrontoPrimaDo
                    src/features/editor/utils/editor-confronto.ts — logica di confronto
                    src/features/editor/components/confronto-prima-dopo.tsx — componente
                    L'integrazione 114 (tendina sul livello appena creato) è quella che ha cambiato addImage in Image|null
+
+### Voce 115 — una diapositiva-immagine torna modificabile
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: slide image edit, diapositiva modificabile in src/
+Cosa manca       : tutto
+
+### Voce 142 — Template professionali, community e contributori
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: template professional community contributor in src/
+                   I template incorporati esistono (voce 33) ma non il programma completo
+Cosa manca       : il programma: contributori, revisione, pubblicazione, moderazione
+
+### Voce 144 — Sei difetti di navigazione e scrittura nell'editor
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : A · categoria Blocchi: src/features/editor/components/shape-sidebar.tsx:857 — card + chiave i18n
+                   B · sottocategorie: showSection("blocks") nella stessa riga
+                   D · anteprime template: template-sidebar.tsx con onError distinto
+Cosa manca       : C · cursore (diagnosi avviata, non riprodotto al pixel); E · correttore (tranche 1: +2.524 voci); F · vista «tutti i formati»
+
+### Voce 145 — Roadmap pubblica professionale, sintetica e riservata
+Stato dichiarato : 🟡 parziale
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/app/(marketing)/roadmap/page.tsx — pagina ricostruita (merge del ramo 145)
+                   src/app/(marketing)/roadmap/contenuti.ts — contenuti curati
+                   Zero parole di denaro nel testo visibile (verificato sul vivo il 19/8)
+                   Percorsi localizzati /{locale}/roadmap funzionanti
+                   Il Creator dice filosofia e tempi, non denaro
+Nota            : la voce era dichiarata 🟡 parziale ma tutto ciò che chiede è consegnato e pubblicato
+
+### Voce 146 — Salvataggio affidabile e comando «Salva ora»
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/editor/components/navbar.tsx — comando Salva presente
+                   src/lib/server/storage-guard.ts — guardia sullo storage
+Cosa manca       : verificare se il comando «Salva ora» con Riprova esiste come chiede la voce — il salvataggio c'è, l'esperienza del bottone dedicato va guardata in browser
+
+### Voce 148 — Magic Start
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/editor/utils/ai-canvas.ts:13 — importa estraiTitolo da magic-start
+                   Il modulo magic-start esiste
+Cosa manca       : verificare se l'esperienza completa di avvio guidato (presets, scelte, primo disegno) è finita o solo il modulo
+
+### Voce 149 — Style/Remix
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: style remix in src/
+Cosa manca       : tutto — il ponte fra un risultato e uno stile riusabile
+
+### Voce 150 — Memories
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA per un modulo «Memories» — solo riferimenti in traduzioni
+Cosa manca       : tutto — il luogo di raccolta per persona
+
+### Voce 151 — Collaborative Book
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: collaborative book, libro insieme in src/
+Cosa manca       : tutto
+
+### Voce 152 — Riflusso intelligente del formato
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: reflow, resize content, formato ridisponi in src/
+Cosa manca       : tutto — il contenuto non si ridispone quando cambia il formato
