@@ -169,8 +169,35 @@ await pg.route("**/api/ai/generate-image/conserva", async (route) => {
   });
 });
 
-await pg.route("**/api/ai/generate-image", async (route) => {
+// ── LE DUE FASI (23/8/2026) ──────────────────────────────────────────────────
+// La pagina non chiama più una rotta sola. Prima ACCODA — e quella risposta è
+// un attimo, sempre dentro il muro dei 60 secondi della piattaforma — poi
+// RITIRA. Le finte seguono la stessa forma, perché una prova che intercetta una
+// rotta che nessuno chiama più non prova niente: passa, e passa per sbaglio.
+//
+// ⚠️ `lastBody` si legge dall'ACCODAMENTO: è lì che viaggiano il testo e la
+// proporzione. Il ritiro porta solo il biglietto.
+await pg.route("**/api/ai/generate-image/avvia", async (route) => {
   lastBody = JSON.parse(route.request().postData() || "{}");
+  // Il limite a raffica sta sulla prima fase, perché è la fase che COSTA:
+  // mettere un disegno in coda sulla GPU condivisa. Il ritiro non accoda.
+  if (mode === "429") {
+    return route.fulfill({
+      status: 429,
+      contentType: "application/json",
+      body: JSON.stringify({ error: "rate limit" }),
+    });
+  }
+  return route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    // `attesaMassimaMs` lo manda il servitore, che lo deriva dalle proprie
+    // scadenze: la pagina non deve scrivere nessun numero a mano.
+    body: JSON.stringify({ lavoro: "biglietto-finto-di-prova", attesaMassimaMs: 49_000 }),
+  });
+});
+
+await pg.route("**/api/ai/generate-image/ritira", async (route) => {
   if (mode === "error") {
     return route.fulfill({
       status: 200,
@@ -193,13 +220,6 @@ await pg.route("**/api/ai/generate-image", async (route) => {
         height: 1024,
         tenutaErrore: { stato: "errore", motivo: "bucket irraggiungibile" },
       }),
-    });
-  }
-  if (mode === "429") {
-    return route.fulfill({
-      status: 429,
-      contentType: "application/json",
-      body: JSON.stringify({ error: "rate limit" }),
     });
   }
   // Il rifiuto del server quando il fornitore manda un'altra proporzione
@@ -476,7 +496,14 @@ try {
 // perché una difesa che dice sempre «no» non è una difesa, è un guasto.
 const legacy = await context.newPage();
 let corpoLegacy = { data: IMG_QUADRATA };
-await legacy.route("**/api/ai/generate-image", (route) =>
+await legacy.route("**/api/ai/generate-image/avvia", (route) =>
+  route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ lavoro: "biglietto-finto-legacy", attesaMassimaMs: 49_000 }),
+  }),
+);
+await legacy.route("**/api/ai/generate-image/ritira", (route) =>
   route.fulfill({
     status: 200,
     contentType: "application/json",
@@ -760,6 +787,74 @@ try {
   );
 } catch (error) {
   check(false, `eccezione (voce 131, residuo): ${error?.message || error}`);
+}
+
+// ── CHE COSA SI LEGGE MENTRE SI ASPETTA (23/8/2026, le due fasi) ────────────
+//
+// ⚠️ È LA PARTE VISIBILE DELLA CURA, e fin qui non la provava niente. Sotto il
+// pulsante c'era scritto «Di solito servono 10–30 secondi»: un numero a mano,
+// che il 22 agosto era falso dieci volte su dieci mentre le generazioni
+// morivano a 62,8 · 63,1 · 63,3 · 64,2 · 69,5 secondi. Adesso la frase la
+// scrive `lib/frasi-generazione.ts` e il numero che contiene — per quanto
+// restiamo in ascolto — arriva dal servitore.
+//
+// Il ritiro qui è LENTO apposta: senza un ritardo la fase d'attesa esiste per
+// pochi millisecondi e nessuno può guardarla.
+try {
+  const attesa = await context.newPage();
+  await attesa.route("**/api/ai/generate-image/avvia", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ lavoro: "biglietto-attesa", attesaMassimaMs: 49_000 }),
+    }),
+  );
+  await attesa.route("**/api/ai/generate-image/ritira", async (route) => {
+    await new Promise((r) => setTimeout(r, 2_500));
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      // Quadrata: questa pagina parte dal preset di fabbrica, e il guardiano
+      // del cliente rifiuterebbe — giustamente — un'immagine di un'altra forma.
+      body: JSON.stringify({ data: IMG_QUADRATA, width: 1024, height: 1024 }),
+    });
+  });
+  await attesa.goto(`${BASE_URL}/dev/genera-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await attesa.waitForSelector('[data-testid="genera-form"]', { timeout: 20_000 });
+  await attesa.fill('[data-testid="genera-prompt"]', "un molo di legno al tramonto");
+  await attesa.click('[data-testid="genera-send"]');
+
+  await attesa.waitForSelector('[data-testid="genera-attesa"]', { timeout: 10_000 });
+  const testoAttesa = (await attesa.textContent('[data-testid="genera-attesa"]')) || "";
+  check(
+    testoAttesa.includes("non lo sappiamo"),
+    `l'attesa AMMETTE di non sapere quanto durerà (letto: ${testoAttesa.slice(0, 60)}…)`,
+  );
+  check(
+    testoAttesa.includes("49 secondi"),
+    "e dice per quanto restiamo in ascolto, col numero che manda il servitore",
+  );
+  check(
+    !/10\s*[–-]\s*30/.test(testoAttesa),
+    "⛔ la promessa vecchia «10–30 secondi» non c'è più",
+  );
+  check(
+    !/ci siamo quasi|quasi pront/i.test(testoAttesa),
+    "⛔ e non promette un avanzamento che nessuno ci dice",
+  );
+
+  // E finisce davvero: la fase d'attesa non è un vicolo cieco.
+  await attesa.waitForSelector('[data-testid="genera-result-item"]', { timeout: 20_000 });
+  check(true, "dopo l'attesa l'immagine arriva, e la scritta sparisce");
+  check(
+    (await attesa.locator('[data-testid="genera-attesa"]').count()) === 0,
+    "la frase d'attesa se ne va quando non si aspetta più",
+  );
+} catch (error) {
+  check(false, `eccezione (attesa in due fasi): ${error?.message || error}`);
 }
 
 await browser.close();

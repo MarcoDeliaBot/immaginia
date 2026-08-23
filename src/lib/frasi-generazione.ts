@@ -185,3 +185,57 @@ export const spiegaRisposta = (
   }
   return fraseDiGenerazione(motivo);
 };
+
+
+// ──────────────────────────────────────────────────────────────────────────────
+// CHE COSA SI DICE MENTRE SI ASPETTA (23/8/2026, le due fasi).
+//
+// ── IL FATTO ──
+// Sotto il pulsante c'era scritto «Di solito servono 10–30 secondi.» Il 22
+// agosto quella frase era falsa **dieci volte su dieci**: nessuna generazione
+// è finita, e quelle che ci hanno provato hanno impiegato 62,8 · 63,1 · 63,3 ·
+// 64,2 · 69,5 secondi prima di morire. Non era una bugia detta apposta: era un
+// numero scritto a mano dentro un componente, che nessuno rileggeva.
+//
+// ── LA REGOLA, LA STESSA DI TUTTO IL MODULO ──
+// **Non si indovina.** Di un'attesa sappiamo con certezza due cose sole: che il
+// generatore ha preso in carico il lavoro, e **per quanto tempo noi restiamo in
+// ascolto** — quel secondo numero lo decide il servitore con le sue scadenze e
+// lo manda alla pagina, che quindi non lo ricopia. Quanto ci metterà il disegno
+// non lo sappiamo, e la frase lo dice invece di far finta.
+//
+// ⚠️ Non si dice nemmeno «ci siamo quasi»: non abbiamo nessun modo di saperlo.
+// Lo Space non ci manda nessun avanzamento, e la fila delle GPU condivise è
+// invisibile da fuori (misurato la notte del 22/8: la coda che Gradio dichiara
+// è a zero anche mentre si aspetta, perché l'attesa vera avviene **dentro** la
+// funzione già partita).
+// ──────────────────────────────────────────────────────────────────────────────
+
+/** I due momenti di un'attesa, adesso che le fasi sono due. */
+export const FASI_ATTESA = ["accodo", "in-attesa"] as const;
+
+export type FaseAttesa = (typeof FASI_ATTESA)[number];
+
+/**
+ * La frase da mostrare mentre si aspetta.
+ *
+ * `secondiInAscolto` arriva dal servitore, che lo deriva dalle proprie
+ * scadenze. Quando non c'è — una risposta più vecchia — la frase **non
+ * inventa un numero**: dice che si aspetta, e basta.
+ */
+export const fraseDiAttesa = (
+  fase: FaseAttesa,
+  secondiInAscolto?: number,
+): string => {
+  if (fase === "accodo") {
+    return "Sto mettendo la richiesta in coda dal generatore.";
+  }
+  const quanto = secondiInAscolto
+    ? ` Restiamo in ascolto fino a ${secondiInAscolto} secondi.`
+    : "";
+  return (
+    "Il generatore ha preso in carico il disegno. Quanto ci metterà non lo " +
+    "sappiamo: il servizio è gratuito e condiviso, e non ci dice a che punto " +
+    `è la fila.${quanto}`
+  );
+};

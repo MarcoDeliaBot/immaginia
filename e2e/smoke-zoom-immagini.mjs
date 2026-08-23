@@ -57,7 +57,16 @@ const browser = await chromium.launch(launchOptions);
 
 /** Le rotte finte: la generazione vera è un servizio esterno. */
 const montaRotte = async (pagina) => {
-  await pagina.route("**/api/ai/generate-image", (route) =>
+  // Le due fasi (23/8): la pagina accoda e poi ritira. Intercettare la rotta
+  // unica di prima non fallirebbe — non farebbe niente, che è peggio.
+  await pagina.route("**/api/ai/generate-image/avvia", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ lavoro: "biglietto-finto-zoom", attesaMassimaMs: 49_000 }),
+    }),
+  );
+  await pagina.route("**/api/ai/generate-image/ritira", (route) =>
     route.fulfill({
       status: 200,
       contentType: "application/json",

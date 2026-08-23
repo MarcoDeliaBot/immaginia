@@ -12,10 +12,17 @@ import {
 } from "@/lib/server/fallimento-fornitore";
 // Solo la frase del guasto: `generaConSpace` entra con un `import()` dentro il
 // gestore, come le altre dipendenze pesanti di questo file.
-import { rigaDeiTempi, spiegaGuastoSpace } from "@/lib/server/flux-space";
+import {
+  rigaDeiTempi,
+  spiegaGuastoSpace,
+  SCADENZA_RITIRO_MS,
+} from "@/lib/server/flux-space";
 // Solo il tipo: serve a tenere da parte l'esito dello Space per poterne
 // scrivere i tempi DOPO, quando la generazione è finita in un modo o nell'altro.
 import type { EsitoSpace } from "@/lib/server/flux-space";
+// Solo i tipi: la traccia del submit si RICOSTRUISCE nella seconda fase, dove
+// il submit non passa (è avvenuto nella prima) — il perché sta sulla rotta.
+import type { TracciaSubmit } from "@/lib/server/fallimento-fornitore";
 import { openrouterChat } from "@/lib/server/openrouter";
 import { preparaPrompt } from "@/lib/server/prompt-italiani";
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
@@ -214,6 +221,64 @@ const dipendenzeConsegna = (c: Context): DipendenzeConsegna => ({
   conta: () => segnaOperazione(c, "generate-image"),
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LA PORTA UNICA DELLA CONSEGNA (23/8/2026).
+//
+// Le strade che portano dei byte adesso sono DUE — la generazione tutta in una
+// volta (barra dell'editor) e il ritiro della seconda fase (pagina
+// `/genera-immagini`) — e devono attraversare **lo stesso** varco: misurare,
+// conservare, contare, e l'ordine fra le due fasi di `genera-immagine.ts`.
+//
+// ⚠️ Non è una comodità, è la cosa che il cancello di coerenza pretende:
+// `check-roadmap-consistency.mjs` conta quante volte questo file invoca la
+// funzione che genera-e-consegna, e ne vuole **una sola** — perché quel
+// conteggio è ciò che garantisce che nessuna strada nuova possa saltare il
+// conteggio della quota. Aggiungerne una seconda avrebbe spento quella
+// garanzia proprio mentre si aggiungeva la strada nuova.
+// (Il nome non si scrive per esteso qui accanto: il cancello conta le
+// occorrenze del testo, e una citazione dentro un commento gli farebbe
+// contare due volte una chiamata sola. Successo, ed è servito.)
+//
+// ⚠️ `motivoDelFallimento` entra come PARAMETRO e non si calcola qui dentro,
+// perché le due strade lo sanno in due modi diversi: la prima lo osserva
+// (`osservaSubmit` vede passare il submit), la seconda lo sa per costruzione —
+// se c'è un biglietto, il submit è stato accettato.
+// ─────────────────────────────────────────────────────────────────────────────
+const consegnaGenerazione = async (
+  c: Context,
+  principale: () => Promise<{ dati: Buffer; type: string }>,
+  motivoDelFallimento: () => "mai-partita" | "esito-ambiguo",
+  richiesta: {
+    prompt: string;
+    chiesta: { width: number; height: number; label: string };
+  },
+) => {
+  const { generaEConsegna } = await import("@/lib/server/genera-immagine");
+  return generaEConsegna(
+    {
+      principale,
+      // ⛔ NESSUNA SECONDA STRADA, ED È LA DECISIONE DELLA VOCE 106.
+      //
+      // Prima qui c'era fal-ai come primario e lo Space come ripiego. La coppia
+      // è stata sciolta perché l'unico ripiego disponibile sarebbe un Inference
+      // Provider a consumo: un guasto della strada gratuita aprirebbe una spesa
+      // **senza che nessuno l'abbia chiesta**, che è l'esatto contrario di
+      // «diretto e gratis».
+      //
+      // Torna `null`, che qui vuol dire «non ho niente da darti»: la rotta
+      // riporta l'errore vero del generatore, con il suo motivo.
+      ripiego: () => Promise.resolve(null),
+      motivoDelFallimento,
+    },
+    richiesta,
+    // ⚠️ Misurare, conservare e contare stanno DOPO e FUORI: una volta che i
+    // byte ci sono, nessun errore di questa fase può far ripartire una
+    // generazione. L'ordine è garantito da `lib/server/genera-immagine.ts`,
+    // che è anche dove si prova.
+    dipendenzeConsegna(c),
+  );
+};
+
 // ⚠️ LA GENERAZIONE VERA SI È SPOSTATA IN `lib/server/flux-space.ts` (17/8).
 // Qui c'era una funzione che chiudeva sul `fetch` globale, e finché ci stava
 // non era misurabile: nessuna prova poteva chiedere «quali indirizzi hai
@@ -341,9 +406,7 @@ const app = new Hono()
       // principale restituisce un'immagine illeggibile o con la proporzione
       // sbagliata **si rifiuta e basta**, invece di tentare la seconda strada
       // sperando che vada meglio. Un'immagine, un costo.
-      const { generaEConsegna, misureDelloEsito } = await import(
-        "@/lib/server/genera-immagine"
-      );
+      const { misureDelloEsito } = await import("@/lib/server/genera-immagine");
 
       // ⚠️ IL BIT CHE DICE SE IL LAVORO È STATO ACCETTATO.
       // Avvolge il `fetch` che la generazione userà per l'invio, e registra
@@ -361,87 +424,59 @@ const app = new Hono()
       // stesso motivo per cui esiste `osservatore`, ed è la stessa forma.
       let ultimoDelloSpace: EsitoSpace | null = null;
 
-      const esito = await generaEConsegna(
-        {
-          // ⚠️ SI GENERA SULLO SPACE UFFICIALE, E BASTA (voce 106, 17/8).
+      const esito = await consegnaGenerazione(
+        c,
+        // ⚠️ SI GENERA SULLO SPACE UFFICIALE, E BASTA (voce 106, 17/8).
+        //
+        // MISURATO il 17/8/2026 sull'API ufficiale di Hugging Face:
+        // `black-forest-labs/FLUX.1-schnell` NON ha nessun mapping
+        // `hf-inference`. I cinque fornitori vivi — nscale, fal-ai, together,
+        // replicate, wavespeed — sono tutti Inference Provider a CONSUMO.
+        // Quindi non esiste nessuna variante di questa riga che passi dal
+        // client ufficiale e resti gratuita: né un fornitore nominato, né
+        // «auto», che sceglierebbe comunque uno dei cinque.
+        async () => {
+          // La domanda si fa PRIMA di toccare la rete: una misura che il
+          // fornitore non sa esprimere si ferma qui, non si scopre misurando
+          // il file tornato indietro.
           //
-          // MISURATO il 17/8/2026 sull'API ufficiale di Hugging Face:
-          // `black-forest-labs/FLUX.1-schnell` NON ha nessun mapping
-          // `hf-inference`. I cinque fornitori vivi — nscale, fal-ai, together,
-          // replicate, wavespeed — sono tutti Inference Provider a CONSUMO.
-          // Quindi non esiste nessuna variante di questa riga che passi dal
-          // client ufficiale e resti gratuita: né un fornitore nominato, né
-          // «auto», che sceglierebbe comunque uno dei cinque.
-          //
-          // Lo Space è ospitato da Hugging Face, attinge alla quota ZeroGPU
-          // dell'account, e il 16/8 ha generato misure NATIVE vere: 1216 × 688
-          // e 688 × 1216 esatti (prova viva, commit 83cfc4af).
-          principale: async () => {
-            // La domanda si fa PRIMA di toccare la rete: una misura che il
-            // fornitore non sa esprimere si ferma qui, non si scopre misurando
-            // il file tornato indietro.
-            //
-            // ⚠️ QUESTA FRASE PUÒ ARRIVARE A UNA PERSONA. Il client mostra
-            // `error` quando non c'è `messaggio` («Non riuscita: …»), quindi
-            // è scritta per chi la legge e non per i registri — il nome del
-            // fornitore sta nella riga di registro, non qui.
-            //
-            // In italiano come tutto il resto di questa pagina, che non ha
-            // una versione tradotta: le sue frasi stanno nel componente, non
-            // nei 36 dizionari.
-            const parametri = SPACE.misuraIn(size);
-            if (!parametri) {
-              // Le misure entrano come dettaglio: «quella proporzione» senza i
-              // due numeri non dice a chi legge quale delle sue scelte rifare.
-              throw new Error(
-                spiegaGuastoSpace(
-                  "misura-non-esprimibile",
-                  `${size.width}×${size.height}`,
-                ),
-              );
-            }
-            const { generaConSpace } = await import("@/lib/server/flux-space");
-            const arrivo = await generaConSpace(
-              {
-                prompt,
-                token,
-                width: parametri.width,
-                height: parametri.height,
-              },
-              // ⚠️ `fetch` iniettato, e non quello globale preso di nascosto:
-              // è ciò che rende misurabile «quali indirizzi hai contattato»,
-              // ed è anche ciò che fa vedere all'osservatore l'invio.
-              { fetch: osservatore.fetch },
+          // ⚠️ QUESTA FRASE PUÒ ARRIVARE A UNA PERSONA. Il client mostra
+          // `error` quando non c'è `messaggio` («Non riuscita: …»), quindi
+          // è scritta per chi la legge e non per i registri.
+          const parametri = SPACE.misuraIn(size);
+          if (!parametri) {
+            throw new Error(
+              spiegaGuastoSpace(
+                "misura-non-esprimibile",
+                `${size.width}×${size.height}`,
+              ),
             );
-            ultimoDelloSpace = arrivo;
-            if (arrivo.stato === "arrivata") {
-              return { dati: arrivo.dati, type: arrivo.type };
-            }
-            // ⚠️ Il motivo esce in chiaro perché è una parola di un'unione
-            // chiusa scritta da noi: non può contenere il token, il prompt o
-            // l'identità di chi ha chiesto.
-            throw new Error(spiegaGuastoSpace(arrivo.motivo, arrivo.dettaglio));
-          },
-          // ⛔ NESSUNA SECONDA STRADA, ED È LA DECISIONE DELLA VOCE.
-          //
-          // Prima qui c'era fal-ai come primario e lo Space come ripiego. La
-          // coppia è stata sciolta perché l'unico ripiego disponibile sarebbe
-          // un Inference Provider a consumo: un guasto della strada gratuita
-          // aprirebbe una spesa **senza che nessuno l'abbia chiesta**, che è
-          // l'esatto contrario di «diretto e gratis».
-          //
-          // Torna `null`, che qui vuol dire «non ho niente da darti»: la rotta
-          // riporta l'errore vero del generatore, con il suo motivo.
-          ripiego: () => Promise.resolve(null),
-          // Come lo sappiamo: dalla traccia dell'invio, non dall'eccezione.
-          motivoDelFallimento: () => classificaFallimento(osservatore.traccia()),
+          }
+          const { generaConSpace } = await import("@/lib/server/flux-space");
+          const arrivo = await generaConSpace(
+            {
+              prompt,
+              token,
+              width: parametri.width,
+              height: parametri.height,
+            },
+            // ⚠️ `fetch` iniettato, e non quello globale preso di nascosto:
+            // è ciò che rende misurabile «quali indirizzi hai contattato»,
+            // ed è anche ciò che fa vedere all'osservatore l'invio.
+            { fetch: osservatore.fetch },
+          );
+          ultimoDelloSpace = arrivo;
+          if (arrivo.stato === "arrivata") {
+            return { dati: arrivo.dati, type: arrivo.type };
+          }
+          // ⚠️ Il motivo esce in chiaro perché è una parola di un'unione
+          // chiusa scritta da noi: non può contenere il token, il prompt o
+          // l'identità di chi ha chiesto.
+          throw new Error(spiegaGuastoSpace(arrivo.motivo, arrivo.dettaglio));
         },
+        // Come lo sappiamo: dalla traccia dell'invio, non dall'eccezione.
+        () => classificaFallimento(osservatore.traccia()),
         { prompt, chiesta: size },
-        // ⚠️ Misurare, conservare e contare stanno DOPO e FUORI: una volta che i
-        // byte ci sono, nessun errore di questa fase può far ripartire una
-        // generazione. L'ordine è garantito da `lib/server/genera-immagine.ts`,
-        // che è anche dove si prova.
-        dipendenzeConsegna(c),
       );
       // ⚠️ CHI HA RISPOSTO, NON SOLO CHE COSA. La voce 106 è nata due volte
       // perché la prima ci si era fermati a «una prova viva aveva dato
@@ -481,6 +516,234 @@ const app = new Hono()
       // chiave: quei tre non entrano nemmeno come parametri.
       if (esito.stato === "nessuna-immagine" && esito.motivo === "esito-ambiguo") {
         console.warn(rigaDiEventoAmbiguo(SPACE, size, osservatore.traccia()));
+      }
+      return c.json(esito.corpo, esito.codice);
+    },
+  )
+  // ══ LE DUE FASI — ACCODARE, POI RITIRARE (23/8/2026) ═══════════════════════
+  //
+  // ── IL FATTO CHE LE HA FATTE NASCERE ──
+  // Il 22 agosto la generazione ha fallito DIECI volte su dieci in dodici ore,
+  // sempre con `504 FUNCTION_INVOCATION_TIMEOUT` a 60,1 secondi. Il muro è
+  // `maxDuration = 60` in `app/api/[[...route]]/route.ts`: dentro quei sessanta
+  // secondi la rotta qui sopra deve fare TUTTO — mandare la richiesta allo
+  // Space, aspettare che il disegno finisca, scaricare il file, misurarlo,
+  // conservarlo, contarlo e rispondere. La scadenza che restava all'attesa vera
+  // era **32 secondi**, e un disegno più lento di così non poteva essere
+  // consegnato nemmeno in linea di principio.
+  //
+  // ── LA FORMA NUOVA ──
+  // Le due rotte qui sotto sono i due passi che **Gradio ha già**:
+  //   1. `/generate-image/avvia` accoda il lavoro e torna il suo biglietto. È
+  //      un invio, non un'attesa: risponde in un attimo, sempre dentro il muro.
+  //   2. `/generate-image/ritira` aspetta il risultato, lo scarica e lo
+  //      consegna. È una richiesta HTTP diversa, quindi ha **i suoi** sessanta
+  //      secondi interi: l'attesa passa da 32 a 42 secondi.
+  //
+  // ── ⚠️ E PERCHÉ IL RITIRO SI CHIAMA UNA VOLTA SOLA ──
+  // Verrebbe naturale interrogare il ritiro finché non è pronto, e superare
+  // così i 60 secondi in totale. **Non si può**, e non è una supposizione: è
+  // scritto nel codice di Gradio 5.43.1, la versione che lo Space dichiara. Il
+  // ragionamento per esteso, con i tre punti del sorgente, sta in cima alle due
+  // fasi di `lib/server/flux-space.ts`. In due parole: quando smettiamo di
+  // ascoltare, il servitore **chiude il lavoro**. Riaprire il flusso non lo
+  // ritroverebbe; farebbe solo aspettare una seconda volta per niente.
+  //
+  // Quindi le due fasi non comprano attesa infinita: comprano dieci secondi di
+  // attesa in più e — soprattutto — **una risposta che arriva sempre**, con il
+  // suo motivo, invece di una pagina d'errore della piattaforma.
+  .post(
+    "/generate-image/avvia",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        prompt: z.string().trim().min(2).max(2_000),
+        ratio: z.string().max(40).optional(),
+      }),
+    ),
+    async (c) => {
+      // ⚠️ IL LIMITE A RAFFICA E LA QUOTA STANNO QUI, NON NEL RITIRO. Sono le
+      // domande «quanto in fretta» e «quanto in tutto» su ciò che **costa**, e
+      // ciò che costa è mettere in coda un disegno sulla GPU condivisa. Il
+      // ritiro non accoda niente: chiederglielo una seconda volta conterebbe
+      // due volte lo stesso lavoro.
+      const blocked = enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
+      if (blocked) return blocked;
+      const fuoriQuota = await quotaEsaurita(c, "generate-image");
+      if (fuoriQuota) return fuoriQuota;
+
+      const userId = c.get("authUser")?.token?.id;
+      if (!userId) return c.json({ data: "", error: "no-session" }, 401);
+
+      const { prompt, ratio } = c.req.valid("json");
+      const size = ratioSize(ratio ?? "quadrato");
+
+      const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
+      // ⚠️ Con una frase, non con un silenzio. La rotta vecchia rispondeva
+      // `{ data: "" }` e basta: chi la riceveva non aveva nessun modo di sapere
+      // se il servizio fosse spento o rotto, e la pagina cadeva su
+      // «non lo so». Qui la parola c'è, ed è dell'unione chiusa.
+      if (!token) {
+        return c.json({ data: "", error: spiegaGuastoSpace("senza-token") });
+      }
+
+      // La domanda si fa PRIMA di toccare la rete: una misura che il fornitore
+      // non sa esprimere si ferma qui, non si scopre misurando il file.
+      const parametri = SPACE.misuraIn(size);
+      if (!parametri) {
+        return c.json({
+          data: "",
+          error: spiegaGuastoSpace(
+            "misura-non-esprimibile",
+            `${size.width}×${size.height}`,
+          ),
+        });
+      }
+
+      const { accodaSuSpace, SCADENZE_RITIRO } = await import(
+        "@/lib/server/flux-space"
+      );
+      const accodato = await accodaSuSpace(
+        { prompt, token, width: parametri.width, height: parametri.height },
+        { fetch, scadenze: SCADENZE_RITIRO },
+      );
+      // ⚠️ SI SCRIVE SEMPRE, riuscita o no, e con la FASE dentro: senza quella
+      // parola `invio=…` di un accodamento e `invio=non-raggiunta` di un ritiro
+      // sarebbero indistinguibili nel registro. Si cerca per `[immagini] tempi`.
+      console.info(rigaDeiTempi(accodato, "accodamento"));
+
+      if (accodato.stato === "non-accodato") {
+        return c.json({
+          data: "",
+          error: spiegaGuastoSpace(accodato.motivo, accodato.dettaglio),
+        });
+      }
+
+      const { creaBigliettoLavoro } = await import("@/lib/server/lavoro-immagine");
+      return c.json({
+        // Il biglietto è firmato: il perché — e i tre campi che deciderebbero
+        // qualcosa se fossero riscrivibili — stanno in `lavoro-immagine.ts`.
+        lavoro: creaBigliettoLavoro({
+          utente: String(userId),
+          evento: accodato.evento,
+          width: size.width,
+          height: size.height,
+          label: size.label,
+          prompt,
+          codice: accodato.codice,
+        }),
+        // ⚠️ Il numero lo DERIVA il servitore dalle sue scadenze e lo dice alla
+        // pagina, invece di lasciarglielo scrivere a mano. Una promessa
+        // ricopiata in un componente invecchia da sola il giorno in cui la
+        // scadenza cambia — ed è esattamente com'era nata la frase «di solito
+        // servono 10–30 secondi», che il 22 agosto era falsa dieci volte su
+        // dieci.
+        attesaMassimaMs: SCADENZA_RITIRO_MS,
+      });
+    },
+  )
+  .post(
+    "/generate-image/ritira",
+    verifyAuth(),
+    zValidator(
+      "json",
+      // Il biglietto porta dentro il testo della richiesta (fino a 2 000
+      // caratteri), quindi il tetto è largo: è codificato, non compresso.
+      z.object({ lavoro: z.string().min(1).max(8_000) }),
+    ),
+    async (c) => {
+      // ⚠️ UN LIMITE C'È LO STESSO, ma è un'altra domanda. Ritirare non accoda
+      // niente e non consuma quota, però tiene aperta una connessione per
+      // quarantadue secondi: chiamarlo a raffica è un modo di occupare le
+      // nostre funzioni, non le GPU di nessuno. Il tetto è largo — un ritiro
+      // legittimo per ogni generazione, più margine per chi ricarica la pagina.
+      const blocked = enforceAiRateLimit(c, "ritira-immagine", RITMO_GENERAZIONE.quante * 3);
+      if (blocked) return blocked;
+
+      const userId = c.get("authUser")?.token?.id;
+      if (!userId) return c.json({ data: "", error: "no-session" }, 401);
+
+      const { leggiBigliettoLavoro } = await import("@/lib/server/lavoro-immagine");
+      const lavoro = leggiBigliettoLavoro(
+        c.req.valid("json").lavoro,
+        String(userId),
+      );
+      if (!lavoro) {
+        // ⚠️ NON SI INDOVINA QUALE DELLE TRE COSE SIA. Firma che non torna,
+        // biglietto scaduto e biglietto di un'altra persona escono tutti da qui
+        // con la stessa parola, e la frase lo dice: distinguerle a voce alta
+        // direbbe a chi prova un biglietto altrui quale pezzo ha sbagliato.
+        return c.json(
+          {
+            data: "",
+            error: "biglietto-non-valido",
+            messaggio:
+              "Questo ritiro non è più valido: il biglietto della generazione " +
+              "è scaduto o non è di questa sessione. Rilancia la generazione.",
+          },
+          422,
+        );
+      }
+
+      const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
+      if (!token) {
+        return c.json({ data: "", error: spiegaGuastoSpace("senza-token") });
+      }
+
+      const chiesta = {
+        width: lavoro.width,
+        height: lavoro.height,
+        label: lavoro.label,
+      };
+
+      // ⚠️ LA TRACCIA SI RICOSTRUISCE, E NON SI OSSERVA. Nella seconda fase non
+      // passa nessun submit — è avvenuto nell'altra chiamata — quindi un
+      // `osservaSubmit` qui vedrebbe zero POST e `classificaFallimento`
+      // direbbe «mai-partita»: cioè scriverebbe nel registro che il lavoro non
+      // è mai partito **proprio nei casi in cui era partito di sicuro**. Se
+      // siamo qui, un biglietto esiste; se un biglietto esiste, lo Space aveva
+      // accettato, e il codice con cui l'aveva fatto viaggia dentro la firma.
+      const traccia: TracciaSubmit = {
+        submitPartiti: 1,
+        codiceDelPrimoSubmit: lavoro.codice,
+      };
+
+      let ultimoDelloSpace: EsitoSpace | null = null;
+      const esito = await consegnaGenerazione(
+        c,
+        async () => {
+          const { ritiraDaSpace, SCADENZE_RITIRO } = await import(
+            "@/lib/server/flux-space"
+          );
+          const arrivo = await ritiraDaSpace(
+            { evento: lavoro.evento, token },
+            { fetch, scadenze: SCADENZE_RITIRO },
+          );
+          ultimoDelloSpace = arrivo;
+          if (arrivo.stato === "arrivata") {
+            return { dati: arrivo.dati, type: arrivo.type };
+          }
+          throw new Error(spiegaGuastoSpace(arrivo.motivo, arrivo.dettaglio));
+        },
+        () => classificaFallimento(traccia),
+        { prompt: lavoro.prompt, chiesta },
+      );
+
+      const { misureDelloEsito: misure } = await import(
+        "@/lib/server/genera-immagine"
+      );
+      console.info(rigaDiRegistro(SPACE, chiesta, misure(esito)));
+      if (ultimoDelloSpace) console.info(rigaDeiTempi(ultimoDelloSpace, "ritiro"));
+
+      // ⚠️ QUI L'ESITO AMBIGUO È LA REGOLA, NON L'ECCEZIONE, e la riga vale
+      // ancora di più che nella rotta vecchia: essere arrivati al ritiro vuol
+      // dire che lo Space aveva accettato, quindi ogni fallimento da qui in poi
+      // è una GPU che può essere stata spesa senza che nessuno riceva niente.
+      // La riga non può contenere il testo della richiesta, chi l'ha fatta o la
+      // chiave: quei tre non entrano nemmeno come parametri.
+      if (esito.stato === "nessuna-immagine" && esito.motivo === "esito-ambiguo") {
+        console.warn(rigaDiEventoAmbiguo(SPACE, chiesta, traccia));
       }
       return c.json(esito.corpo, esito.codice);
     },
