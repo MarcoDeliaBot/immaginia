@@ -168,9 +168,30 @@ const BACHECA = {
   },
 };
 
-const TOKEN_LIVELLO =
-  "bGV2ZWx8cXVlc3QubGV2ZWwuYXJ0aXNhbnxhZGF8NTkzfDE3NTU5MDAwMDAwMDA" +
-  ".j_DquyYdh-1FdqpNf0Zkg-I40eXzPyy05YUn7WnzI3Q";
+// ⚠️ IL TOKEN LO FIRMA IL SERVER, NON QUESTO FILE (corretto il 23/8, in
+// staging). Qui c'era la firma SCRITTA A MANO, calcolata una volta sola sul
+// cantiere di chi ha scritto la prova. Verde li', rossa ovunque altro: un
+// attestato e' firmato con `AUTH_SECRET`, e su un'altra macchina quella chiave
+// e' un'altra, quindi la firma non combacia e la pagina risponde «non valido».
+// Il rosso arrivava come `TimeoutError` su `[data-valid="true"]` dopo trenta
+// secondi, cioe' nella forma che sembra un difetto del prodotto e non lo e'.
+// `/dev/attestato-token` lo fa firmare al server con la funzione vera: il
+// motivo per esteso e' scritto li' dentro, ed e' lo stesso di `/dev/invito-token`.
+const tokenAttestato = async () => {
+  const pg = await browser.newPage();
+  try {
+    await pg.goto(`${BASE_URL}/dev/attestato-token?subject=quest.level.artisan&handle=ada&xp=593`, {
+      waitUntil: "domcontentloaded", timeout: 60_000,
+    });
+    const t = (await pg.textContent('[data-testid="token"]', { timeout: 30_000 }))?.trim();
+    if (!t) throw new Error("/dev/attestato-token non ha prodotto nessun token");
+    return t;
+  } finally {
+    await pg.close();
+  }
+};
+
+let tokenInCorso = null;
 
 const SUPERFICI = [
   {
@@ -207,7 +228,11 @@ const SUPERFICI = [
   {
     che: "/attestato/<token firmato vero> — l'attestato",
     apri: async (pg) => {
-      await pg.goto(`${BASE_URL}/attestato/${TOKEN_LIVELLO}`, {
+      // Una volta sola: la superficie si apre due volte (giorno e notte) e
+      // deve misurare lo STESSO attestato, altrimenti il confronto fra i due
+      // temi — che e' il punto della prova — confronterebbe due cose diverse.
+      tokenInCorso ??= await tokenAttestato();
+      await pg.goto(`${BASE_URL}/attestato/${tokenInCorso}`, {
         waitUntil: "domcontentloaded", timeout: 60_000,
       });
       await pg.waitForSelector('[data-testid="quest-certificate"][data-valid="true"]', {
