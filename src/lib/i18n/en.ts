@@ -528,6 +528,12 @@ export const en = {
   "notif.contatto_richiesta": "{name} sent you a contact request",
   "notif.contatto_accettato": "{name} accepted your contact request",
   "nav.contatti": "Contact requests",
+  "ctx.fillImage.clipboard": "From the clipboard",
+  "ctx.fillImage.file": "A file from your computer",
+  "ctx.fillImage.project": "A photo already in the project",
+  "ctx.fillImage.clipboardAsk": "Press Ctrl+V (or ⌘V) now: the copied image goes inside the shape.",
+  "ctx.fillImage.clipboardEmpty": "There is no image in the clipboard: copy one and try again.",
+  "ctx.fillImage.failed": "I couldn't put this photo inside the shape.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

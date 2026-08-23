@@ -2654,4 +2654,10 @@ export const eu: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} erabiltzaileak zure kontaktu-eskaera onartu du",
   "nav.contatti": "Kontaktu-eskaerak",
   "account.contatti.errore": "Ez du funtzionatu. Saiatu berriro.",
+  "ctx.fillImage.clipboard": "Arbeletik",
+  "ctx.fillImage.file": "Zure ordenagailuko fitxategi bat",
+  "ctx.fillImage.project": "Proiektuan dagoen argazki bat",
+  "ctx.fillImage.clipboardAsk": "Sakatu Ctrl+V (edo ⌘V) orain: kopiatutako irudia formaren barrura joango da.",
+  "ctx.fillImage.clipboardEmpty": "Arbelean ez dago irudirik: kopiatu bat eta saiatu berriro.",
+  "ctx.fillImage.failed": "Ezin izan dut argazki hau formaren barruan jarri.",
 };

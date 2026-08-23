@@ -2654,4 +2654,10 @@ export const ca: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} ha acceptat la teva sol·licitud de contacte",
   "nav.contatti": "Sol·licituds de contacte",
   "account.contatti.errore": "No ha funcionat. Torna-ho a provar.",
+  "ctx.fillImage.clipboard": "Des del porta-retalls",
+  "ctx.fillImage.file": "Un fitxer del teu ordinador",
+  "ctx.fillImage.project": "Una foto que ja és al projecte",
+  "ctx.fillImage.clipboardAsk": "Prem Ctrl+V (o ⌘V) ara: la imatge copiada entra dins la forma.",
+  "ctx.fillImage.clipboardEmpty": "Al porta-retalls no hi ha cap imatge: copia'n una i torna-ho a provar.",
+  "ctx.fillImage.failed": "No he pogut posar aquesta foto dins la forma.",
 };

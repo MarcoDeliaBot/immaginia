@@ -2654,4 +2654,10 @@ export const pl: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} przyjął twoją prośbę o kontakt",
   "nav.contatti": "Prośby o kontakt",
   "account.contatti.errore": "Nie zadziałało. Spróbuj ponownie.",
+  "ctx.fillImage.clipboard": "Ze schowka",
+  "ctx.fillImage.file": "Plik z twojego komputera",
+  "ctx.fillImage.project": "Zdjęcie, które jest już w projekcie",
+  "ctx.fillImage.clipboardAsk": "Naciśnij teraz Ctrl+V (lub ⌘V): skopiowany obraz trafi do środka kształtu.",
+  "ctx.fillImage.clipboardEmpty": "W schowku nie ma obrazu: skopiuj jakiś i spróbuj ponownie.",
+  "ctx.fillImage.failed": "Nie udało mi się umieścić tego zdjęcia w kształcie.",
 };

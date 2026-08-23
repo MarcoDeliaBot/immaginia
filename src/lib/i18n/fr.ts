@@ -2651,4 +2651,10 @@ export const fr: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} a accepté ta demande de contact",
   "nav.contatti": "Demandes de contact",
   "account.contatti.errore": "Ça n'a pas marché. Réessaie.",
+  "ctx.fillImage.clipboard": "Depuis le presse-papiers",
+  "ctx.fillImage.file": "Un fichier de ton ordinateur",
+  "ctx.fillImage.project": "Une photo déjà dans le projet",
+  "ctx.fillImage.clipboardAsk": "Appuie sur Ctrl+V (ou ⌘V) maintenant : l'image copiée entre dans la forme.",
+  "ctx.fillImage.clipboardEmpty": "Il n'y a pas d'image dans le presse-papiers : copies-en une et réessaie.",
+  "ctx.fillImage.failed": "Je n'ai pas réussi à mettre cette photo dans la forme.",
 };

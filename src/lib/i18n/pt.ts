@@ -2654,4 +2654,10 @@ export const pt: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} aceitou o teu pedido de contacto",
   "nav.contatti": "Pedidos de contacto",
   "account.contatti.errore": "Não resultou. Tenta outra vez.",
+  "ctx.fillImage.clipboard": "Da área de transferência",
+  "ctx.fillImage.file": "Um ficheiro do teu computador",
+  "ctx.fillImage.project": "Uma foto que já está no projeto",
+  "ctx.fillImage.clipboardAsk": "Carrega em Ctrl+V (ou ⌘V) agora: a imagem copiada entra na forma.",
+  "ctx.fillImage.clipboardEmpty": "Não há nenhuma imagem na área de transferência: copia uma e tenta outra vez.",
+  "ctx.fillImage.failed": "Não consegui pôr esta foto dentro da forma.",
 };

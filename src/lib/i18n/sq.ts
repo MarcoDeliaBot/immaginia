@@ -2651,4 +2651,10 @@ export const sq: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} pranoi kërkesën tënde të kontaktit",
   "nav.contatti": "Kërkesa kontakti",
   "account.contatti.errore": "Nuk funksionoi. Provo përsëri.",
+  "ctx.fillImage.clipboard": "Nga kujtesa e fragmenteve",
+  "ctx.fillImage.file": "Një skedar nga kompjuteri yt",
+  "ctx.fillImage.project": "Një foto që është tashmë në projekt",
+  "ctx.fillImage.clipboardAsk": "Shtyp Ctrl+V (ose ⌘V) tani: imazhi i kopjuar hyn brenda formës.",
+  "ctx.fillImage.clipboardEmpty": "Në kujtesën e fragmenteve nuk ka asnjë imazh: kopjo një dhe provo përsëri.",
+  "ctx.fillImage.failed": "Nuk arrita ta vendos këtë foto brenda formës.",
 };

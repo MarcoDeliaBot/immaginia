@@ -2651,4 +2651,10 @@ export const ru: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} принял твой запрос на контакт",
   "nav.contatti": "Запросы на контакт",
   "account.contatti.errore": "Не получилось. Попробуй ещё раз.",
+  "ctx.fillImage.clipboard": "Из буфера обмена",
+  "ctx.fillImage.file": "Файл с твоего компьютера",
+  "ctx.fillImage.project": "Фото, которое уже есть в проекте",
+  "ctx.fillImage.clipboardAsk": "Нажми Ctrl+V (или ⌘V) сейчас: скопированное изображение попадёт внутрь фигуры.",
+  "ctx.fillImage.clipboardEmpty": "В буфере обмена нет изображения: скопируй его и попробуй ещё раз.",
+  "ctx.fillImage.failed": "Не получилось поместить это фото внутрь фигуры.",
 };

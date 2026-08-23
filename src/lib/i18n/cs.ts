@@ -2654,4 +2654,10 @@ export const cs: Record<TranslationKey, string> = {
   "notif.contatto_accettato": "{name} přijal tvoji žádost o kontakt",
   "nav.contatti": "Žádosti o kontakt",
   "account.contatti.errore": "Nepovedlo se. Zkus to znovu.",
+  "ctx.fillImage.clipboard": "Ze schránky",
+  "ctx.fillImage.file": "Soubor z tvého počítače",
+  "ctx.fillImage.project": "Fotka, která už je v projektu",
+  "ctx.fillImage.clipboardAsk": "Stiskni teď Ctrl+V (nebo ⌘V): zkopírovaný obrázek půjde dovnitř tvaru.",
+  "ctx.fillImage.clipboardEmpty": "Ve schránce není žádný obrázek: zkopíruj nějaký a zkus to znovu.",
+  "ctx.fillImage.failed": "Nepodařilo se mi dát tuhle fotku dovnitř tvaru.",
 };
