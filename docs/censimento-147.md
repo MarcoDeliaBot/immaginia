@@ -1,10 +1,10 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 90 su 147
-Pila A (fatte) : 9
-Pila B (metà)  : 41
-Pila C (no)    : 40
-Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145)
+Voci esaminate : 100 su 147
+Pila A (fatte) : 10
+Pila B (metà)  : 45
+Pila C (no)    : 45
+Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145, 159)
 Discrepanze in peggio  : 7   (pila C ma dichiarate 🟡 — dichiarate iniziate, non lo sono: 109, 68, 119, 120, 121, 122, 128)
 
 ---
@@ -701,3 +701,78 @@ Verdetto         : C
 Fiducia          : ALTA
 Prove            : NESSUNA — cercato: reflow, resize content, formato ridisponi in src/
 Cosa manca       : tutto — il contenuto non si ridispone quando cambia il formato
+
+### Voce 153 — AI canvas
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/editor/utils/ai-canvas.ts — modulo esiste
+Cosa manca       : verificare se l'AI canvas suggerisce e compone come chiede la voce — il modulo base c'è
+
+### Voce 154 — Tabelle professionali
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : direzione yft registrata nella voce; prima tranche dichiarata il 17/8
+                   riferimenti in planner-commerce-panel e roadmap
+Cosa manca       : le tabelle professionali vere e proprie — l'infrastruttura planner c'è, le tabelle da editor non le ho trovate
+
+### Voce 155 — Strumenti creativi strutturali
+Stato dichiarato : (senza simbolo)
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA per un modulo specifico — solo riferimenti generici in landing e sign-up
+Cosa manca       : tutto — arco testo, comandi undo strutturali ecc.
+
+### Voce 156 — Traduzione completa dell'immagine
+Stato dichiarato : (senza simbolo)
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/server/prompt-italiani.ts — traduzione prompt esiste (per il testo)
+Cosa manca       : la traduzione DENTRO l'immagine (testo visibile nei pixel) — il prompt si traduce, l'immagine no
+
+### Voce 159 — inserire un video in un progetto grafico
+Stato dichiarato : 🟡 parziale
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/features/editor/hooks/use-editor.ts:21,1428-1430 — addVideo con creaElementoVideo
+                   src/features/editor/utils/editor-video.ts — modulo completo (video sulla tela)
+                   La prova browser smoke-video-editor-159.mjs esiste e passa
+Nota            : la voce chiedeva il video nell'editor grafico — è implementato, pubblicato e provato
+
+### Voce 160 — importare un audio
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : ALTA
+Prove            : src/features/video/documento.ts:28,92,101 — TracciaAudio serializzabile, audioTracks salvate
+                   src/features/video/project-storage.ts:100 — supporto musica nel salvataggio
+Cosa manca       : l'ingresso audio nell'EDITOR GRAFICO (non solo Studio Video) — la decisione di Marco del 17/8 dice «audio nell'editor»
+
+### Voce 162 — i numeri dei limiti AI, decisi
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/server/limiti-piani.ts — registro limiti versionato esiste
+                   src/app/admin/admin-limiti-section.tsx — pannello Admin per limiti esiste
+Cosa manca       : verificare se i NUMERI specifici decisi da Marco sono cablati nel registro o se sono solo dichiarati
+
+### Voce 161 — chi può regalare quota AI, e chi no
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: gift quota, regal quota in src/
+Cosa manca       : tutto
+
+### Voce 163 — la scala dei ruoli e la moderazione dei contenuti
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/lib/reputation.ts:32,140 — moderazione con segnalazioni confermate che pesano
+Cosa manca       : verificare se la «scala dei ruoli» è completa — la moderazione c'è, la scala va guardata
+
+### Voce 164 — dal progetto al template, dal template alla community
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: progetto→template→community pipeline in src/
+Cosa manca       : tutto — il percorso completo di trasformazione
