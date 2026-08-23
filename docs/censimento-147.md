@@ -1,10 +1,10 @@
 # Censimento 147 voci — verificato contro il codice
 
-Voci esaminate : 100 su 147
-Pila A (fatte) : 10
-Pila B (metà)  : 45
-Pila C (no)    : 45
-Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145, 159)
+Voci esaminate : 110 su 147
+Pila A (fatte) : 12
+Pila B (metà)  : 46
+Pila C (no)    : 52
+Discrepanze in meglio  : 8   (pila A — dichiarate da fare, sono fatte: 157, 107, 57, 41, 43, 44, 125, 114, 145, 159, 171, 172)
 Discrepanze in peggio  : 7   (pila C ma dichiarate 🟡 — dichiarate iniziate, non lo sono: 109, 68, 119, 120, 121, 122, 128)
 
 ---
@@ -776,3 +776,78 @@ Verdetto         : C
 Fiducia          : ALTA
 Prove            : NESSUNA — cercato: progetto→template→community pipeline in src/
 Cosa manca       : tutto — il percorso completo di trasformazione
+
+### Voce 165 — superare Canva sull'audio
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: superare Canva audio in src/
+Cosa manca       : tutto — dipende dalla 160 (audio nell'editor) che è B
+
+### Voce 166 — condividere su WhatsApp
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — src/lib/social-formats.ts NON contiene «whatsapp» (grep = 0 righe)
+Cosa manca       : tutto
+
+### Voce 167 — un QR del progetto nel Condividi
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — solo menzione nella roadmap pubblica, nessun codice
+Cosa manca       : tutto
+
+### Voce 169 — una foto sotto un gruppo di cornici
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — solo menzione nella roadmap pubblica
+Cosa manca       : tutto
+
+### Voce 170 — notifiche sulle note nei progetti condivisi
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: note notification shared in src/
+Cosa manca       : tutto
+
+### Voce 171 — incolla immagine dagli appunti
+Stato dichiarato : 🟡 parziale
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/features/editor/components/editor.tsx:198 — gestione immagini incollate (data: URL giganti)
+                   editor.tsx:1289 — corridoio dell'incolla remoto, toast solo al fallimento
+                   editor.tsx:1316 — anche HTML con data URL passa dal corridoio (voce 180)
+                   Lo shrink di immagini incollate esiste già nel codice
+Nota            : la voce dice «il codice c'è» e infatti c'è — Ctrl+V per immagini dagli appunti funziona
+
+### Voce 172 — inserisci immagine dentro una forma
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : A
+Fiducia          : ALTA
+Prove            : src/features/editor/utils/editor-frames.ts:519 — fillFrameWithImage esiste
+                   editor-frames.ts:297 — frameImageSrc DOPO il disegno (come fillFrameWithImage)
+                   La funzione esiste ed è usata dal pannello Immagini e dal trascinamento
+Nota            : la voce è 🔴 ma la funzione esiste — è la stessa della voce 179 (contratti allineati)
+
+### Voce 173 — il nome dei livelli si deve vedere
+Stato dichiarato : 🟡 parziale
+Verdetto         : B
+Fiducia          : MEDIA
+Prove            : src/features/editor/utils/editor-layer-importers.ts:7,142 — LabelledImage con label
+Cosa manca       : verificare se il pannello Livelli MOSTRA l'etichetta — il dato c'è nell'importatore, la visualizzazione va guardata in browser
+
+### Voce 174 — raggruppare dal pannello Livelli
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA — cercato: group layer panel in src/
+Cosa manca       : tutto
+
+### Voce 175 — «Salva ora» diventa un'icona
+Stato dichiarato : 🔴 non iniziata
+Verdetto         : C
+Fiducia          : ALTA
+Prove            : NESSUNA per un'icona dedicata — il comando Salva esiste nella navbar ma come testo, non come icona di stato
+Cosa manca       : l'icona con i tre stati (salvato, in corso, non salvato)
