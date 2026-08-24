@@ -38,6 +38,8 @@ import { AdminProposte } from "./admin-proposte";
 import { useReportActions } from "./use-report-actions";
 import { AdminTicketBadge } from "./admin-ticket-badge";
 import { AdminLimitiSection } from "./admin-limiti-section";
+import { AdminMcpPanel } from "./admin-mcp-panel";
+import { AdminMcpRegistro } from "./admin-mcp-registro";
 import { AdminMaintenanceSection } from "./admin-maintenance-section";
 import { AdminSystemSection } from "./admin-system-section";
 import { AdminTemplatesSection } from "./admin-templates-section";
@@ -529,6 +531,11 @@ const AdminPage = () => {
 
         {/* 133 t2: i limiti per piano, con sguardo e mano del superuser */}
         {mostra("sistema") && <AdminLimitiSection adminKey={key} />}
+
+        {/* Le chiavi MCP (24/8): la scheda uscita da /account, piu' il
+            registro in sola lettura di tutte le chiavi emesse. */}
+        {mostra("sistema") && <AdminMcpPanel />}
+        {mostra("sistema") && <AdminMcpRegistro adminKey={key} />}
 
         {/* ── CREA UTENTE (Marco 22/7) ── */}
         {canEditRoles && mostra("persone") && (

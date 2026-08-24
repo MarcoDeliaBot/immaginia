@@ -550,7 +550,7 @@ export const RELEASES: Release[] = [
     changes: [
       {
         kind: "nuovo",
-        text: "Se colleghi un assistente AI a Immaginia (da Account -> Accesso MCP), adesso puo' creare progetti e modelli da solo: prima poteva soltanto guardare quelli che avevi gia' e proporti delle modifiche. Il permesso di creare glielo dai tu, e puoi ritirarlo quando vuoi.",
+        text: "Se colleghi un assistente AI a Immaginia (oggi dal pannello di controllo, blocco «Chiavi di accesso MCP»), adesso puo' creare progetti e modelli da solo: prima poteva soltanto guardare quelli che avevi gia' e proporti delle modifiche. Il permesso di creare glielo dai tu, e puoi ritirarlo quando vuoi.",
       },
       {
         kind: "migliorato",

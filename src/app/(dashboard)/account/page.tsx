@@ -36,7 +36,6 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
 import { EmailVerifyPrompt } from "@/features/auth/components/email-verify-prompt";
-import { McpAccessPanel } from "./mcp-access-panel";
 import { enAccount } from "@/lib/i18n/en-account";
 import { enAuth } from "@/lib/i18n/en-auth";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
@@ -798,7 +797,9 @@ const AccountPage = () => {
         </p>
       </section>
 
-      <McpAccessPanel />
+      {/* La scheda «Accesso AI e MCP» che stava qui e' entrata in /admin il
+          24/8 (decisione di Marco): la vede solo chi apre il pannello di
+          controllo. Vedi `app/admin/admin-mcp-panel.tsx`. */}
 
       {/* ── Lingua ── */}
       <section className="rounded-2xl border bg-card p-4 sm:p-6">
