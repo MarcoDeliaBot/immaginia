@@ -21,10 +21,12 @@ import {
   Link2,
   Layers3,
   Loader,
+  MessageCircle,
   MessageSquareHeart,
   MousePointerClick,
   PenTool,
   Presentation,
+  QrCode,
   Printer,
   Redo2,
   Play,
@@ -274,6 +276,72 @@ export const Navbar = ({
       setSharing(false);
     }
   };
+  // ── VOCE 166: condividi su WhatsApp ─────────────────────────────────────────
+  const shareWhatsApp = async () => {
+    if (bloccaInDemo("condividi")) return;
+    setSharing(true);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(id)}/links`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role: "approver", expiresDays: 14 }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      const json = await response.json();
+      window.open(
+        `https://wa.me/?text=${encodeURIComponent(json.url)}`,
+        "_blank",
+        "noopener",
+      );
+      toast.success(t("navbar.shareWhatsAppOk"));
+    } catch {
+      toast.error(t("navbar.shareError"));
+    } finally {
+      setSharing(false);
+    }
+  };
+
+  // ── VOCE 167: QR del link del progetto ──────────────────────────────────────
+  const shareQR = async () => {
+    if (bloccaInDemo("condividi")) return;
+    setSharing(true);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(id)}/links`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role: "approver", expiresDays: 14 }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      const json = await response.json();
+      const { default: QRCodeStyling } = await import("qr-code-styling");
+      const qr = new QRCodeStyling({
+        width: 512,
+        height: 512,
+        data: json.url,
+        dotsOptions: { color: "#000000", type: "square" as const },
+        backgroundOptions: { color: "#ffffff" },
+      });
+      const blob = (await qr.getRawData("png")) as Blob;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "immaginia-progetto-qr.png";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(t("navbar.shareQROk"));
+    } catch {
+      toast.error(t("navbar.shareError"));
+    } finally {
+      setSharing(false);
+    }
+  };
+
 
   const onPresent = async () => {
     if (!editor) return;
@@ -935,6 +1003,20 @@ export const Navbar = ({
                 onClick={() => void copyReviewLink()}
               >
                 {sharing ? <Loader className="size-4 mr-2 animate-spin" /> : <Link2 className="size-4 mr-2" />} {t("navbar.copyLink")}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                data-testid="share-whatsapp"
+                disabled={sharing}
+                onClick={() => void shareWhatsApp()}
+              >
+                <MessageCircle className="size-4 mr-2" /> {t("navbar.shareWhatsApp")}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                data-testid="share-qr"
+                disabled={sharing}
+                onClick={() => void shareQR()}
+              >
+                <QrCode className="size-4 mr-2" /> {t("navbar.shareQR")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               {/* ⚠️ VISIBILE ANCHE IN DEMO, come «Pubblica»: nascondere non è
