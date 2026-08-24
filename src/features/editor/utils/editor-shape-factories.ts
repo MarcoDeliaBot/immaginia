@@ -593,7 +593,13 @@ export const createShapeFactories = ({
     const ws = getWorkspace();
     const target =
       Math.min(ws?.width ?? 900, ws?.height ?? 1200) * 0.45;
-    const s = target / Math.max(def.w, def.h);
+    // BUG 24/8 (Marco): la W non e' coerente con le altre lettere. Col scaling
+    // sul lato lungo, la W — larga quasi il doppio — nasceva piu' BASSA delle
+    // altre. Lettere e cifre sono TIPOGRAFIA: si dimensionano sull'altezza,
+    // che e' quello che l'occhio confronta; la larghezza resta quella del
+    // glifo, come in ogni composizione di tipo.
+    const eTipografia = def.id.startsWith("letter-") || def.id.startsWith("digit-");
+    const s = eTipografia ? target / def.h : target / Math.max(def.w, def.h);
     object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
     Object.assign(object, { isFrame: true, frameId } satisfies FrameMarks);
     addToCanvas(object);

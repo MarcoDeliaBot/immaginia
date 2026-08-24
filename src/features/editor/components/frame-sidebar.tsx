@@ -39,11 +39,30 @@ interface FrameSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
+// Il glifo piu' largo di ogni sezione: la scala comune delle anteprime.
+const RIFERIMENTO_LETTERE = Math.max(...FRAME_CATALOG
+  .filter((f) => f.id.startsWith("letter-"))
+  .map((f) => f.w));
+const RIFERIMENTO_CIFRE = Math.max(...FRAME_CATALOG
+  .filter((f) => f.id.startsWith("digit-"))
+  .map((f) => f.w));
+
 // Anteprima: stesso path dell'oggetto fabric, in miniatura, col pittogramma
 // «qui va una foto» (voce 187): identico a quello che cadrà sul foglio.
-const FramePreview = ({ path, w, h }: { path: string; w: number; h: number }) => (
-  <SegnapostoSvg path={path} w={w} h={h} />
-);
+// BUG 24/8 (Marco, «la W non è coerente»): nelle sezioni di lettere e cifre
+// ogni glifo si confronta col più largo della sua sezione, così tutti
+// appaiono alla stessa scala — la W smette di sembrare più grande.
+const FramePreview = ({
+  path,
+  w,
+  h,
+  riferimento,
+}: {
+  path: string;
+  w: number;
+  h: number;
+  riferimento?: number;
+}) => <SegnapostoSvg path={path} w={w} h={h} riferimento={riferimento} />;
 
 export const FrameSidebar = ({
   editor,
@@ -486,7 +505,12 @@ export const FrameSidebar = ({
               aria-label={`${t("frames.letter")} ${f.label}`}
               data-testid={`frame-${f.id}`}
             >
-              <FramePreview path={f.path} w={f.w} h={f.h} />
+              <FramePreview
+                path={f.path}
+                w={f.w}
+                h={f.h}
+                riferimento={RIFERIMENTO_LETTERE}
+              />
             </button>
           ))}
         </div>
@@ -506,7 +530,12 @@ export const FrameSidebar = ({
               aria-label={`${t("frames.number")} ${f.label}`}
               data-testid={`frame-${f.id}`}
             >
-              <FramePreview path={f.path} w={f.w} h={f.h} />
+              <FramePreview
+                path={f.path}
+                w={f.w}
+                h={f.h}
+                riferimento={RIFERIMENTO_CIFRE}
+              />
             </button>
           ))}
         </div>

@@ -19,34 +19,45 @@ export const SegnapostoSvg = ({
   path,
   w,
   h,
+  riferimento,
 }: {
   path: string;
   w: number;
   h: number;
+  /** BUG 24/8: nei gruppi di lettere e cifre, la larghezza del glifo piu'
+      largo della sezione. Confrontandosi tutti sulla stessa larghezza di
+      riferimento, ogni glifo appare alla STESSA scala nella sua cella —
+      la W non sembra piu' grande delle altre. */
+  riferimento?: number;
 }) => {
+  const larghezza = riferimento && riferimento >= w ? riferimento : w;
   // l'id della clip deve essere unico per istanza: due anteprime nella stessa
   // pagina condividerebbero il riferimento e la prima sagoma ritaglierebbe tutti.
   const idClip = `segnaposto-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
   const lato = Math.max(24, Math.min(w, h) * 0.5);
-  const x0 = (w - lato) / 2;
+  const x0 = (larghezza - lato) / 2;
   const y0 = (h - lato) / 2;
   const spessore = Math.max(2, lato / 24);
   const raggio = Math.max(2, lato / 12);
 
   return (
     <svg
-      viewBox={`-6 -6 ${w + 12} ${h + 12}`}
+      viewBox={`-6 -6 ${larghezza + 12} ${h + 12}`}
       className="h-full w-full"
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
       <defs>
         <clipPath id={idClip}>
-          <path d={path} />
+          <path d={path} transform={`translate(${(larghezza - w) / 2} 0)`} />
         </clipPath>
       </defs>
-      <path d={path} fill={SEGNAPOSTO_SFONDO} />
+      <path
+        d={path}
+        fill={SEGNAPOSTO_SFONDO}
+        transform={`translate(${(larghezza - w) / 2} 0)`}
+      />
       <g
         clipPath={`url(#${idClip})`}
         stroke={SEGNAPOSTO_INCHIOSTRO}
