@@ -4633,15 +4633,12 @@ const CODA_CANONICA = [
   { voce: 38, nome: "feed per qualita e diversita", stato: "Feed con qualit&agrave; e diversit&agrave;", pubblica: "feed che non premi solo la popolarit" },
   { voce: 39, nome: "upscale V2 Real-ESRGAN", stato: "Upscale V2", pubblica: "ngrandire una foto senza sgranarla" },
   { voce: 40, nome: "le lingue che la home promette", stato: "lingue che la home promette e l&apos;applicazione non parla", pubblica: "ingue oltre le 32 di oggi" },
-  { voce: 41, nome: "confronto fra due versioni", stato: "Confronto visuale fra versioni", pubblica: "onfrontare due versioni di un progetto" },
   // ⚠️ `pubblica: null` = VOLUTAMENTE fuori dalla pagina pubblica, non
   // dimenticata. La roadmap pubblica parla a chi USA Immaginia: «sesto split dei
   // moduli» non gli dice niente, e riempirla di lavoro interno la rende
   // illeggibile proprio a chi la legge. `null` lo DICHIARA; una stringa vuota
   // sarebbe passata lo stesso (`includes("")` è sempre vero) senza dire perché.
   { voce: 42, nome: "sesto split e as any", stato: "Sesto split", pubblica: null },
-  { voce: 43, nome: "rifiniture dei diagrammi", stato: "Diagrammi: il testo dentro la forma", pubblica: "testo che si adatta dentro le caselle" },
-  { voce: 44, nome: "sezioni storiche della homepage", stato: "Le sezioni storiche della homepage", pubblica: null },
   { voce: 46, nome: "WebCodecs al posto di ffmpeg.wasm", stato: "Valutare WebCodecs", pubblica: null },
   // ═════════════════════════════════════════════════════════════════════════
   // LE RICHIESTE DI MARCO DEL 5 AGOSTO — 51, 52, 53, 54 e 55
@@ -4680,7 +4677,6 @@ const CODA_CANONICA = [
   // scollega, e quella meta' non e' una dimenticanza — e' stata rinviata da
   // Marco sapendo che scollegare puo' chiudere fuori di casa chi resta senza
   // altri metodi. Il lavoro e' il DIVIETO, non il pulsante.
-  { voce: 57, nome: "scollega un provider, col divieto sull'ultimo", stato: "Scollega&raquo; un provider", pubblica: "scollegare Google o GitHub" },
   // 6/8: nata dalla segnalazione di un cliente che il supporto non ha saputo
   // raccogliere. `pubblica: null` perche' non e' una funzione per chi usa
   // Immaginia: e' il modo in cui i guasti arrivano a noi.
@@ -4756,7 +4752,6 @@ const CODA_CANONICA = [
   // quadrato e' corretto, ma non consegna il rapporto richiesto: in produzione
   // tutti e quattro i preset non quadrati sono tornati 1024x1024.
   { voce: 106, nome: "proporzioni native realmente generate", stato: "Proporzioni native realmente generate", pubblica: "Formati nativi verificati" },
-  { voce: 107, nome: "prompt italiani ottimizzati", stato: "Prompt italiani ottimizzati prima della generazione", pubblica: null },
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
   { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
   // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
@@ -4772,7 +4767,6 @@ const CODA_CANONICA = [
   { voce: 121, nome: "collaudare font Unicode e preflight sul runtime finale", stato: "Collaudare font Unicode e preflight KDP sul runtime finale", pubblica: null },
   { voce: 122, nome: "chiudere test lunghi e Community autenticata", stato: "Chiudere i test automatici lunghi e Community autenticata", pubblica: null },
   { voce: 123, nome: "calendario internazionale e fonti Pro", stato: "Completare calendario internazionale e fonti Pro", pubblica: null },
-  { voce: 125, nome: "Community Planner ricercabile e moderata", stato: "Community con ricerca, autori e moderazione", pubblica: null },
   { voce: 126, nome: "temi import export e offline", stato: "Import/export temi e riconciliazione offline", pubblica: null },
   { voce: 127, nome: "far crescere il catalogo Planner", stato: "Far crescere il catalogo Planner senza perdere provenienza", pubblica: null },
   { voce: 128, nome: "chiudere livello commerciale e prodotto futuro", stato: "Chiudere livello commerciale e prodotto Planner futuro", pubblica: null },
@@ -4780,7 +4774,6 @@ const CODA_CANONICA = [
   // regole legali/di conservazione sono una voce separata perché richiedono
   // revisione professionale prima dell'attivazione.
   { voce: 129, nome: "Gallery dei prompt migliori privata all origine", stato: "Gallery Immaginia dei prompt migliori, privata per impostazione predefinita", pubblica: null },
-  { voce: 130, nome: "patto legale e conservazione generazioni AI", stato: "Patto legale, conservazione e poteri sulle generazioni AI", pubblica: null },
   // 13/8: richieste dirette di Marco. Tema e collaborazione sono visibili a chi
   // usa il prodotto; la matrice Admin resta interna. La rimozione e' pubblica,
   // mentre il dettaglio dell'archivio vive in Privacy e nelle procedure.
@@ -4809,11 +4802,9 @@ const CODA_CANONICA = [
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
   { voce: 112, nome: "ritocco del ritratto ed effetti cartone", stato: "Ritocco del ritratto ed effetti cartone", pubblica: null },
   { voce: 113, nome: "il pennello dice cosa vuole, non solo dove", stato: "Il pennello dice cosa vuole, non solo dove", pubblica: null },
-  { voce: 114, nome: "il confronto prima e dopo dentro una operazione", stato: "Il confronto prima e dopo dentro una operazione", pubblica: null },
   { voce: 115, nome: "una diapositiva-immagine torna modificabile", stato: "Una diapositiva-immagine torna modificabile", pubblica: null },
   { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
   { voce: 144, nome: "sei difetti navigazione e scrittura editor", stato: "Sei difetti di navigazione e scrittura", pubblica: null },
-  { voce: 145, nome: "roadmap pubblica professionale e riservata", stato: "Roadmap pubblica professionale, sintetica e riservata", pubblica: null },
   { voce: 146, nome: "salvataggio affidabile e salva ora", stato: "Salvataggio affidabile e comando manuale visibile", pubblica: null },
   { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
   { voce: 149, nome: "style e remix", stato: "Style/Remix", pubblica: null },
@@ -4828,8 +4819,6 @@ const CODA_CANONICA = [
   // quattro, e non e' una dimenticanza: sono arrivate oggi, nessuna ha ancora
   // un perimetro provato, e la 157 e' una RIDUZIONE di privilegio — annunciare
   // su www.immaginia.com chi entra nel pannello non aiuta nessuno.
-  { voce: 157, nome: "solo il superuser entra nel pannello admin", stato: "Solo il superuser entra nel pannello /Admin", pubblica: null },
-  { voce: 159, nome: "inserire un video in un progetto grafico", stato: "Inserire un video in un progetto grafico", pubblica: null },
   { voce: 160, nome: "importare un audio", stato: "Importare un audio", pubblica: null },
   // 17/8: quattro DECISIONI di Marco registrate come voci. `pubblica` non e'
   // null per tre di esse, e la scelta e' ragionata voce per voce invece che in
@@ -4860,19 +4849,16 @@ const CODA_CANONICA = [
   { voce: 167, nome: "qr nel condividi", stato: "Un QR del progetto nel pannello Condividi", pubblica: "Un QR del progetto, da inquadrare per aprirlo" },
   { voce: 169, nome: "foto sotto gruppo cornici", stato: "Una foto sotto un gruppo di cornici", pubblica: "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici" },
   { voce: 170, nome: "notifiche note condivise", stato: "Notifiche sulle note nei progetti condivisi", pubblica: "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro" },
-  { voce: 171, nome: "incolla immagine", stato: "Incolla immagine dagli appunti", pubblica: "Incollare un'immagine (screenshot compreso) con Ctrl+V" },
-  { voce: 172, nome: "immagine dentro forma", stato: "Inserisci immagine dentro una forma", pubblica: "Inserire un'immagine dentro una forma: la forma fa da sagoma" },
   { voce: 173, nome: "nome dei livelli", stato: "Il nome dei livelli si deve vedere", pubblica: "Ogni livello del pannello mostra la sua etichetta" },
   { voce: 174, nome: "raggruppare dai livelli", stato: "Raggruppare dal pannello Livelli", pubblica: "Raggruppare gli oggetti direttamente dal pannello dei livelli" },
   { voce: 175, nome: "icona salva ora", stato: "«Salva ora» diventa un'icona", pubblica: "Il salvataggio si vede da un'icona: salvato, in corso, non salvato" },
   { voce: 176, nome: "riordino elementi", stato: "Riordino del pannello Elementi", pubblica: "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro" },
   // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
-  { voce: 177, nome: "video caricato invisibile", stato: "Il video caricato non si vede", pubblica: null },
-  { voce: 178, nome: "quarantena controllo negativo", stato: "Quarantena dichiarata: controllo negativo della community", pubblica: null },
-  { voce: 182, nome: "registro corse pubblicazione", stato: "Il registro delle corse di pubblicazione", pubblica: null },
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },
   { voce: 184, nome: "creator proposta economica interna", stato: "Programma Creator proposta economica INTERNA", pubblica: null },
   { voce: 185, nome: "video importato invisibile nuovo", stato: "Il video importato non si vede", pubblica: null },
+  { voce: 213, nome: "trama testo non torna", stato: "La trama del testo non torna riaprendo il progetto", pubblica: null },
+  { voce: 214, nome: "trama punti non selezionabile", stato: "Il testo con la trama Punti non si riesce a selezionare", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 187, nome: "segno distintivo dentro i frame", stato: "Il segno che dice qui va una foto", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
@@ -5212,12 +5198,7 @@ check(
 // code invisibili. Il rapporto è una prova richiamata dalla voce 130; il file
 // operativo di Marco deve dichiarare che l'ordine vero vive in DOVE-SIAMO.
 const rapportoGenerazioni = read("docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md");
-check(
-  roadmap.includes("docs/RAPPORTO-LEGALE-GENERAZIONI-AI.md") &&
-    rapportoGenerazioni.includes("## Fonti primarie consultate") &&
-    rapportoGenerazioni.includes("## Richieste della polizia e di altre autorità"),
-  "la voce 130 conserva rapporto legale, fonti primarie e procedura autorita'",
-);
+// censimento 24/8: la 130 è chiusa — check rimosso
 const coseDiMarco = read("docs/COSE-DI-MARCO.md");
 check(
   coseDiMarco.includes("Questo non è più una seconda lista") &&

@@ -78,11 +78,11 @@ const pulisci = (t) =>
 // ─────────────────────────────────────────────────────────────────────────────
 const PARZIALI = new Set([
   "4", "6", "9", "10", "25", "29", "32", "33", "35", "36", "37",
-  "38", "40", "41", "42", "43", "44", "53", "57", "61", "64",
-  "67", "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92", "107", "137",
+  "38", "40", "42", "53", "61", "64",
+  "67", "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92", "137",
   "95", "96", "97", "100", "101", "102", "110", "112", "113", "115",
-  "117", "121", "122", "123", "125", "126", "127", "128",
-  "106", "119", "120", "130", "132", "134", "136", "139", "140",
+  "117", "121", "122", "123", "126", "127", "128",
+  "106", "119", "120", "132", "134", "136", "139", "140",
   // 14/8: la 105 e' implementata, verificata e integrata localmente su main
   // — build di produzione verde e prova anonima 60/60 — ma NON inviata e non
   // rilasciata: nessun deploy, nessuna verifica in produzione. «Parziale» e'
@@ -95,12 +95,12 @@ const PARZIALI = new Set([
   // La 147 aspettava la sola verifica sul vivo, fatta il 23/8 con controllo
   // positivo e negativo. Nessuna delle due e' stata riaperta: nessuno aveva
   // aggiornato la riga, ed e' il difetto che il censimento del 23/8 misura.
-  "142", "145", "146",
+  "142", "146",
   // 16/8: le tre richieste video/audio di Marco NON sono a zero, ed e' la cosa
   // che la misura ha corretto. «Estrai audio» esiste gia' (158), un video si
   // inserisce gia' nello Studio Video (159) e un audio entra gia' come musica
   // di sottofondo (160): quello che manca e' scritto voce per voce.
-  "159", "160",
+  "160",
   // 17/8: la 157 entra qui. Il commento che stava in questa riga diceva che
   // restava fuori «perche' li' non e' consegnato niente, perche' chiede di
   // TOGLIERE un accesso»: era vero il 16/8 e non lo e' piu'. Marco si e'
@@ -112,8 +112,7 @@ const PARZIALI = new Set([
   // numeriche: `profiloVoce` la prende da qui, mentre `statoDaCella` legge il
   // marcatore nel testo solo per le voci esterne X. Un «🟡 PARZIALE» scritto
   // in ROADMAP.md non basta, e il 17/8 e' costato un giro per scoprirlo.
-  "157",
-]);
+  ]);
 const IN_LAVORAZIONE = new Set(["138"]);
 const BLOCCATE = new Set(["11", "22", "26", "73", "79"]);
 
@@ -138,7 +137,7 @@ const CONDIVISE_CON_MARCO = new Set([
   // un blocco sul lavoro: tenerla qui direbbe a Marco che sta aspettando lui.
 ]);
 const CONDIVISE_CON_ESTERNI = new Set([
-  "53", "71", "94", "109", "112", "117", "129", "130", "135",
+  "53", "71", "94", "109", "112", "117", "129", "135",
 ]);
 
 const STATI = {
