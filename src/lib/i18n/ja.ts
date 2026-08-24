@@ -538,6 +538,8 @@ export const ja: Record<TranslationKey, string> = {
   "account.recesso": "解約と返金",
   "account.freeDesc": "無料プランをご利用中です。Pro にアップグレードするとすべてが使えます。",
   "account.proDesc": "あなたは Pro メンバーです。ありがとうございます！",
+  "account.planProBeta": "Pro plan (open beta)",
+  "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
   "account.firstName": "名",
   "account.lastName": "姓",
   "account.usageTitle": "Immaginia を何にお使いですか？",

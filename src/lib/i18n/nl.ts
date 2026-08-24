@@ -975,6 +975,8 @@ export const nl: Record<TranslationKey, string> = {
   "account.recesso": "Herroeping en terugbetaling",
   "account.freeDesc": "Je gebruikt het gratis abonnement. Word Pro om alles te ontgrendelen.",
   "account.proDesc": "Je bent Pro-lid. Bedankt!",
+  "account.planProBeta": "Pro plan (open beta)",
+  "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 
   // Profilo account: nome, uso, avatar (19/7)
   "account.firstName": "Voornaam",
