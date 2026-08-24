@@ -202,6 +202,9 @@ export const trackClientError = (errore: {
   kind: string;
   messaggio?: string;
   origine?: string;
+  /** VOCE 190: fatti diagnostici brevi (stato HTTP, id progetto). Mai testo
+      della pagina ne' contenuto: e' un contesto, non un messaggio utente. */
+  contesto?: string;
 }): void => {
   if (typeof window === "undefined") return;
   const decisione = decideClientError(statoClientError, errore);
@@ -215,6 +218,7 @@ export const trackClientError = (errore: {
     properties: {
       kind: errore.kind,
       ...(errore.origine ? { origine: errore.origine.slice(0, 120) } : {}),
+      ...(errore.contesto ? { contesto: errore.contesto.slice(0, 120) } : {}),
     },
   });
 };

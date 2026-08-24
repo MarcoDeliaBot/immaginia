@@ -75,6 +75,9 @@ export const JSON_KEYS = [
   "isFrame",
   "frameId",
   "frameImageSrc",
+  // Voce 187: la cornice vuota mostra il segnaposto — il flag viaggia col
+  // progetto cosi' al ridimensionamento si rigenera alla misura giusta.
+  "framePlaceholder",
   // Dove sta la foto dentro la cornice (26/7): ingrandimento e punto a fuoco.
   // Senza questa chiave, al ricaricamento ogni foto tornerebbe centrata e chi
   // aveva inquadrato un viso ritroverebbe il centro della fotografia — cioè il

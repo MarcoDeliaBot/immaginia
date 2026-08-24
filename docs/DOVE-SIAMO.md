@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **130** | **28** | **79** | **1** | **22** | **86** | **44** |
+| **126** | **24** | **79** | **1** | **22** | **82** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -141,31 +141,27 @@
 | **106** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
 | **107** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
 | **108** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **166** | **Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto… |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **167** | **Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella… |
-| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
-| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
-| **113** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
-| **114** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
-| **115** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
-| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
-| **117** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **187** | **Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*** | Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno… |
-| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
-| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **190** | **«Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*** | Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». |
-| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
-| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **124** | 🟡 **PARZIALE** | 🤖 Io | **198** | **La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*** | Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). |
-| **125** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
-| **126** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **127** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **128** | 🟡 **PARZIALE** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **213** | **La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*** | Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla. |
-| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **214** | **Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*** | QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. |
+| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
+| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
+| **111** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **112** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
+| **113** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
+| **115** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
+| **120** | 🟡 **PARZIALE** | 🤖 Io | **198** | **La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*** | Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). |
+| **121** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
+| **122** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **123** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **124** | 🟡 **PARZIALE** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **213** | **La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*** | Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla. |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **214** | **Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*** | QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 130 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 126 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1283,27 +1279,7 @@
 
 ---
 
-### 109 · 166 · Condividere su WhatsApp — *voce nuova richiesta da Marco il 18/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Parole di Marco: «se ho un progetto e lo voglio condividere, copio il link e lo mando tramite WhatsApp e lo faccio manualmente: aggiungi l'opzione al tasto condividi». Nel pannello «Condividi» si aggiunge WhatsApp: manda il LINK del progetto, non l'immagine. Criteri di accettazione: il pulsante porta WhatsApp col link pronto (condivisione del sistema se disponibile, altrimenti link negli appunti e avviso onesto); prova in browser. Collegamenti: #145 (condivisione pubblica).
-
----
-
-### 110 · 167 · Un QR del progetto nel pannello Condividi — *voce nuova richiesta da Marco il 18/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Sempre dal pannello «Condividi»: un comando che genera un QR del link del progetto — lo inquadri e apri il progetto. ⚠️ NON DUPLICA LA VOCE QR DELL'EDITOR: nella colonna sinistra esiste già «QR» (qr-sidebar.tsx), che genera QR come elemento del disegno col motore qr-code-styling (caricato a richiesta). Questa voce riusa quel motore per generare il QR del link: cambia dove nasce (Condividi) e che cosa contiene (il link), non come si disegna. Criteri di accettazione: QR scaricabile dal pannello Condividi, motore condiviso non copiato. Collegamenti: #145; voce #78 (QR artistico).
-
----
-
-### 111 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
+### 109 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1313,7 +1289,7 @@
 
 ---
 
-### 112 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 110 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1323,7 +1299,7 @@
 
 ---
 
-### 113 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 111 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1333,7 +1309,7 @@
 
 ---
 
-### 114 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
+### 112 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1343,7 +1319,7 @@
 
 ---
 
-### 115 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
+### 113 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1353,7 +1329,7 @@
 
 ---
 
-### 116 · 185 · Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*
+### 114 · 185 · Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1363,7 +1339,7 @@
 
 ---
 
-### 117 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
+### 115 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1373,17 +1349,7 @@
 
 ---
 
-### 118 · 187 · Il segno che dice «qui va una foto» — *ordinata da Marco il 19/8: «per convenzione le immagini Frame hanno dentro un elemento distintivo, lo aggiungi anche alle nostre? (noi non abbiamo nulla)»*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Misurato, non creduto: frame-sidebar.tsx righe 43-50 disegna un solo <path> in tinta unita #dbe1e6, e sul foglio editor-frames.ts riga 381 fa lo stesso. Marco ha ragione: non c'è nulla dentro. Oggi una sagoma grigia vuota e una forma grigia sono indistinguibili, e chi apre il pannello Frames non sa che cosa sta prendendo. Criteri di accettazione: (1) pittogramma dell'immagine — cerchio-sole e profilo di collina — in un grigio più chiaro, ritagliato dalla sagoma (su una stella non deve sbordare dalle punte); (2) stesso disegno nell'anteprima e sul foglio: se vale in un posto solo è peggio di non averlo; (3) si accende e si spegne in un punto solo — il frame torna vuoto in editor-frames.ts riga 525, il segno nasce e muore lì; (4) scala in percentuale, mai in pixel fissi; (5) regge le sagome sottili — brush è 400×114 e le lettere strette peggio: sotto una soglia solo il cerchio, sotto la seconda niente, meglio nudo che illeggibile; (6) nell'export non ci va, ed è un comportamento nuovo da provare; (7) aria-hidden. Prove: controprova rossa (frame vuoto, dentro non c'è nulla), poi verde su tre forme diverse; riempi → sparisce, svuota → torna; export senza pittogramma. Confini: non cambia il riempimento grigio, non tocca le maschere di utils/frames.ts. Collegamenti: #61, #138, #172. Bellezza: un pittogramma piantato nel centro geometrico di ogni sagoma è tecnicamente completo e mediocre — su una pennellata schiacciata e su un cuore il centro giusto non è lo stesso. Finché non è bello su tutte e 44, resta PARZIALE.
-
----
-
-### 119 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
+### 116 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1393,17 +1359,7 @@
 
 ---
 
-### 120 · 190 · «Salvataggio non riuscito» deve lasciare una traccia leggibile — *chiesta da Marco il 20/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare».
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔧 miglioramento tecnico. Parole di Marco: «quando scrive salvataggio non riuscito deve scrivere in un log l'errore in modo che tu lo possa analizzare». MISURATO NEL CODICE IL 20/8 — il difetto è che l'errore ce l'abbiamo IN MANO e lo buttiamo. In src/features/projects/api/use-update-project.ts:74 l'onError riceve errore, scarta i due casi che non sono guasti (eConflitto, eAnnullato) e poi fa soltanto toast.error(t("toast.saveFailed")): l'oggetto dell'errore non viene mai letto. Stessa cosa alla riga 878 di navbar.tsx, dove compare navbar.saveFailed. Chi vede il messaggio non ha niente da riferire e noi non abbiamo niente da guardare: è un guasto che sparisce nel momento in cui succede. ⚠️ LA STRADA C'È GIÀ, e va riusata invece di aprirne una nuova. Il canale dei guasti dal browser esiste: client_error è un evento dichiarato in src/lib/product-events-shared.ts, esce da un'unica porta — src/lib/product-analytics.ts:175, con il «cancellino» della voce 181 (tetto, antirimbalzo) messo lì apposta dopo un difetto di produzione del 18/8 — e finisce in un posto che si sa già interrogare (src/lib/server/product-kpis.ts:76 conta proprio WHERE "name" = 'client_error'). Quindi non serve un log nuovo: serve che il salvataggio fallito passi da quella porta. Criteri di accettazione: un salvataggio fallito registra stato HTTP, testo dell'errore, id del progetto e momento; passa dal cancellino della 181, quindi un browser che fallisce in continuazione non inonda il database; ⚠️ nessun dato personale e nessun contenuto del progetto nel messaggio — solo il guasto; il conflitto e l'annullamento volontario restano fuori, come oggi, perché non sono guasti; quello che è stato registrato si legge dal pannello Admin senza aprire il database; il messaggio a schermo dice anche cosa può fare la persona adesso (riprova, oppure «la copia locale è al sicuro»), non solo che è andata male. Prove: controprova rossa prima della cura — simulare un 500 sul salvataggio e verificare che oggi non resti traccia; poi la stessa prova verde; e una prova che il cancellino regge (N fallimenti di fila producono un numero limitato di righe). Collegamenti: #146 (salvataggio affidabile e «Salva ora»), #175 (l'icona che dice lo stato del salvataggio), #181 (il cancellino), #182 (stessa idea, per le pubblicazioni: un guasto che non lascia traccia sembra sempre il primo).
-
----
-
-### 121 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
+### 117 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1413,7 +1369,7 @@
 
 ---
 
-### 122 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 118 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1423,7 +1379,7 @@
 
 ---
 
-### 123 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
+### 119 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1433,7 +1389,7 @@
 
 ---
 
-### 124 · 198 · La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*
+### 120 · 198 · La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1443,7 +1399,7 @@
 
 ---
 
-### 125 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
+### 121 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1453,7 +1409,7 @@
 
 ---
 
-### 126 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 122 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1463,7 +1419,7 @@
 
 ---
 
-### 127 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 123 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1473,7 +1429,7 @@
 
 ---
 
-### 128 · 202 · Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*
+### 124 · 202 · Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1483,7 +1439,7 @@
 
 ---
 
-### 129 · 213 · La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*
+### 125 · 213 · La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1493,7 +1449,7 @@
 
 ---
 
-### 130 · 214 · Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*
+### 126 · 214 · Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1513,6 +1469,10 @@ posizione a ciò che resta da fare.
 
 | Stato | ID | Cosa | Prova sintetica |
 |---|---:|---|---|
+| ✅ **COMPLETATA** | **166** | **condividere su WhatsApp** | Chiusa il 24/8, pubblicata (d3f9de96). «Condividi» → WhatsApp col link di revisione già scritto nel messaggio (wa.me); in demo si rifiuta come «Copia link»; tradotta in 36 lingue. |
+| ✅ **COMPLETATA** | **167** | **un QR del progetto nel Condividi** | Chiusa il 24/8, poi rifatta su richiesta di Marco («non si doveva scaricare il png: a schermo, magari con un popup», b57d0b37): il QR si apre in un popup col link scritto sotto; il PNG resta azione seconda DENTRO il popup, con guardia demo davanti al download. |
+| ✅ **COMPLETATA** | **187** | **il pittogramma nelle cornici vuote** | Chiusa il 24/8 (b57d0b37) dopo il rifiuto del grigio piatto (Marco: «come da convenzione mondiale»). Pittogramma universale — riquadro, sole, onda di collina — dipinto su canvas (la via SVG cadeva in un trabocchetto di fabric: le immagini SVG da data-URL… |
+| ✅ **COMPLETATA** | **190** | **la traccia del salvataggio che non riesce** | Chiusa il 24/8 (b57d0b37). Il guasto passa da trackClientError — l'unica porta, col cancellino della 181 (tetto e antirimbalzo) — con kind salvataggio_non_riuscito, origine use-update-project e contesto (progetto, stato HTTP, che ora viaggia con l'errore); il… |
 | ✅ **COMPLETATA** | **173** | **il nome dei livelli si vede** | Chiusa il 24/8. labelFor in layers-sidebar.tsx:490 mostra l'etichetta di ogni livello (testo, tipo o nome custom). |
 | ✅ **COMPLETATA** | **174** | **raggruppare dal pannello Livelli** | Chiusa il 24/8. Bottoni «Raggruppa» e «Separa» nel pannello, collegati alle funzioni esistenti groupSelection/ungroupSelection. |
 | ✅ **COMPLETATA** | **175** | **«Salva ora» diventa un'icona** | Chiusa il 24/8. Icona compatta a tre stati (salvato/sto salvando/non riuscito) con aria-label per i lettori di schermo; «Riprova» resta sull'errore. |

@@ -2,6 +2,7 @@
 // moduli i gruppi coesi come le funzioni di export"). Factory con dipendenze
 // esplicite (canvas, workspace, autoZoom, ref delle pagine): niente closure sul
 // file gigante, tutto testabile. jsPDF e pptxgenjs restano import dinamici.
+import { haSegnaposto } from "@/features/editor/utils/frame-placeholder";
 import { fabric } from "fabric";
 import type { MutableRefObject } from "react";
 
@@ -120,10 +121,20 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
         : [];
     });
     changed.forEach(({ object, target }) => object.set({ visible: target }));
+
+    // VOCE 187: il segnaposto «qui va una foto» dice un lavoro da fare, non un
+    // contenuto: nell'export non ci va. La cornice resta, il segno no.
+    const segnaposto = canvas
+      .getObjects()
+      .filter(haSegnaposto)
+      .map((object) => ({ object, fill: object.fill }));
+    segnaposto.forEach(({ object }) => object.set({ fill: "" }));
+
     canvas.renderAll();
     try {
       return fn();
     } finally {
+      segnaposto.forEach(({ object, fill }) => object.set({ fill }));
       changed.forEach(({ object, visible }) => object.set({ visible }));
       canvas.renderAll();
     }

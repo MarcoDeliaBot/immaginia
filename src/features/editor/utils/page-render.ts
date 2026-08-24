@@ -31,6 +31,14 @@ export const loadStaticPage = (
       void caricaJsonSenzaCongelare(sc, JSON.parse(json))
         .then(() => {
           normalizeWatermarkStack(sc);
+          // VOCE 187: il segnaposto «qui va una foto» dice un lavoro da fare,
+          // non un contenuto: nelle immagini di pagina (presentazioni, stampa,
+          // miniature) non ci va. La cornice resta, il segno no.
+          sc.getObjects().forEach((o) => {
+            if ((o as { framePlaceholder?: boolean }).framePlaceholder) {
+              o.set({ fill: "", dirty: true });
+            }
+          });
           const ws = sc.getObjects().find((o) => o.name === "clip") ?? null;
           resolve({ sc, ws });
         })

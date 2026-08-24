@@ -3,6 +3,7 @@ import { InferRequestType, InferResponseType } from "hono";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { client } from "@/lib/hono";
+import { trackClientError } from "@/lib/product-analytics";
 import { t } from "@/lib/i18n";
 import {
   ConflittoDiSalvataggio,
@@ -55,7 +56,11 @@ export const useUpdateProject = (id: string) => {
       }
 
       if (!response.ok) {
-        throw new Error("Failed to update project");
+        // VOCE 190: lo stato HTTP viaggia con l'errore, cosi' la traccia che
+        // parte dal browser dice CHE COSA e' andato storto, non solo che.
+        throw Object.assign(new Error("Failed to update project"), {
+          status: response.status,
+        });
       }
 
       return await response.json();
@@ -71,6 +76,18 @@ export const useUpdateProject = (id: string) => {
       // E un salvataggio annullato da chi sta uscendo senza salvare non e' un
       // guasto: e' esattamente quello che ha chiesto.
       if (eAnnullato(errore)) return;
+      // VOCE 190: il guasto lascia una traccia analizzabile. Unica porta
+      // `trackClientError`, col cancellino della 181: un browser che fallisce
+      // in continuazione non inonda il database. Nel messaggio niente dati
+      // personali e niente contenuto: stato HTTP, progetto e origine.
+      trackClientError({
+        kind: "salvataggio_non_riuscito",
+        messaggio: `salvataggio progetto ${id} non riuscito`,
+        origine: "use-update-project",
+        contesto: `progetto ${id.slice(0, 24)}, stato ${
+          "status" in (errore ?? {}) ? (errore as { status?: number }).status : "?"
+        }`,
+      });
       toast.error(t("toast.saveFailed"));
     }
   });

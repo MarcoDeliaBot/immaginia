@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { SegnapostoSvg } from "@/features/editor/components/segnaposto-svg";
 import {
   FRAME_CATALOG,
-  FRAME_PLACEHOLDER_FILL,
 } from "@/features/editor/utils/frame-shapes";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
@@ -39,15 +39,10 @@ interface FrameSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-// Anteprima: stesso path dell'oggetto fabric, in miniatura
+// Anteprima: stesso path dell'oggetto fabric, in miniatura, col pittogramma
+// «qui va una foto» (voce 187): identico a quello che cadrà sul foglio.
 const FramePreview = ({ path, w, h }: { path: string; w: number; h: number }) => (
-  <svg
-    viewBox={`-6 -6 ${w + 12} ${h + 12}`}
-    className="h-full w-full"
-    preserveAspectRatio="xMidYMid meet"
-  >
-    <path d={path} fill={FRAME_PLACEHOLDER_FILL} />
-  </svg>
+  <SegnapostoSvg path={path} w={w} h={h} />
 );
 
 export const FrameSidebar = ({

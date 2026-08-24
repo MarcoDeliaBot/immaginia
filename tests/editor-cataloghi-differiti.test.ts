@@ -63,6 +63,8 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   // 57 dal 17/8 (voce 139): `chartOptions` — assi, legenda, etichette, titoli e
   // colori di un grafico. Senza, un grafico riaperto tornerebbe alla vista
   // predefinita e nessun errore lo direbbe.
+  // 59 dal 24/8 (voce 187): `framePlaceholder` — il segnaposto rigenera al
+  // resize anche dopo la riapertura del progetto.
   // 58 dal 20/8 (voce 189): `textWidthBeforeShape` — la larghezza del riquadro
   // prima che la forma del testo lo allargasse. Senza, togliendo la forma dopo
   // un salvataggio il riquadro resterebbe largo per sempre, e la scritta non
@@ -70,7 +72,7 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   // ⚠️ Questo numero è una TRAPPOLA VOLUTA: aggiungere una chiave deve
   // costringere qualcuno a scrivere perché. Alzarlo senza la riga di sopra
   // sarebbe zittire il controllo invece di rispondergli.
-  assert.equal(mod.JSON_KEYS.length, 58, "conteggio chiavi di serializzazione inatteso");
+  assert.equal(mod.JSON_KEYS.length, 59, "conteggio chiavi di serializzazione inatteso");
   assert.equal(new Set(mod.JSON_KEYS).size, mod.JSON_KEYS.length, "chiavi duplicate");
   for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "fitFontSize", "isWatermark", "watermarkKind", "chartOptions"]) {
     assert.ok(mod.JSON_KEYS.includes(k), `manca la chiave ${k}`);

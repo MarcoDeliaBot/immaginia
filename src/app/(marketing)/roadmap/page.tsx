@@ -46,6 +46,13 @@ const UPDATED_AT = "23 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // ── 24/8: le cinque richieste dell'editor di Marco, consegnate. Uscite da
+  // `autonomous` nello stesso commit in cui entrano qui.
+  "Un progetto si condivide anche su WhatsApp, dal menu «Condividi»: il link di revisione è già scritto nel messaggio, e chi lo riceve apre e commenta senza registrarsi",
+  "Il QR del progetto si mostra a schermo, dal menu «Condividi»: chi lo inquadra apre il progetto, e se serve il PNG si scarica dallo stesso riquadro",
+  "Ogni livello del pannello Livelli porta il suo nome sotto la miniatura: il testo che contiene, «Immagine», «Gruppo», «Forma», o il nome che gli hai dato tu",
+  "Nel pannello Livelli ci sono «Raggruppa» e «Separa»: funzionano sulla selezione, senza lasciare il pannello",
+  "Lo stato del salvataggio si legge da un'icona sola accanto al nome del progetto: salvato, in corso, non riuscito — e quando non riesce resta il pulsante per riprovare",
   // ── 7 agosto: la promessa del 5/8 mantenuta. Esce da `autonomous` nello
   // stesso commit in cui entra qui: una pagina che promette in fondo cio' che
   // dichiara disponibile in cima si smentisce da sola.
@@ -481,15 +488,10 @@ const autonomous = [
   "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video",  // ── Le richieste di Marco del 17-18/8, senza numeri interni e senza
   // gergo. Il difetto della cornice (168) qui non c'e': la vetrina non
   // promette riparazioni.
-  "Condividere il progetto su WhatsApp col link",
-  "Un QR del progetto, da inquadrare per aprirlo",
   "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici",
   "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro",
   "Incollare un'immagine (screenshot compreso) con Ctrl+V",
   "Inserire un'immagine dentro una forma: la forma fa da sagoma",
-  "Ogni livello del pannello mostra la sua etichetta",
-  "Raggruppare gli oggetti direttamente dal pannello dei livelli",
-  "Il salvataggio si vede da un'icona: salvato, in corso, non salvato",
   "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro",
   // ── 7/8, chiesta da Marco ────────────────────────────────────────────────
   // ⚠️ Scritta come un AVVISO, non come una funzione, e la differenza non e'

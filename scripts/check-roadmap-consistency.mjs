@@ -4845,8 +4845,6 @@ const CODA_CANONICA = [
   // chiusura della pagina è una casa senza fondamenta.
   { voce: 165, nome: "sorpasso audio", stato: "Superare Canva sull'audio", pubblica: "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video" },  // ── Le undici richieste di Marco del 17-18/8 (166-176). La 168 e' un
   // DIFETTO: pubblica null, e sulla pagina pubblica non ci va.
-  { voce: 166, nome: "condividi su whatsapp", stato: "Condividere su WhatsApp", pubblica: "Condividere il progetto su WhatsApp col link" },
-  { voce: 167, nome: "qr nel condividi", stato: "Un QR del progetto nel pannello Condividi", pubblica: "Un QR del progetto, da inquadrare per aprirlo" },
   { voce: 169, nome: "foto sotto gruppo cornici", stato: "Una foto sotto un gruppo di cornici", pubblica: "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici" },
   { voce: 170, nome: "notifiche note condivise", stato: "Notifiche sulle note nei progetti condivisi", pubblica: "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro" },
   { voce: 176, nome: "riordino elementi", stato: "Riordino del pannello Elementi", pubblica: "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro" },
@@ -4857,9 +4855,7 @@ const CODA_CANONICA = [
   { voce: 213, nome: "trama testo non torna", stato: "La trama del testo non torna riaprendo il progetto", pubblica: null },
   { voce: 214, nome: "trama punti non selezionabile", stato: "Il testo con la trama Punti non si riesce a selezionare", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
-  { voce: 187, nome: "segno distintivo dentro i frame", stato: "Il segno che dice qui va una foto", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
-  { voce: 190, nome: "traccia del salvataggio fallito", stato: "Salvataggio non riuscito senza traccia leggibile", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
@@ -5402,6 +5398,16 @@ const CHIUSE = [
   // lavoro fatto il 5 agosto. Le voci erano `pubblica: null` — spostare una
   // voce di menu non e' una notizia per chi usa Immaginia — quindi qui basta
   // sorvegliare `docs/STATO.html`.
+  // ── 24/8: le sette voci dell'editor consegnate e pubblicate (fino a b57d0b37).
+  // Le prime cinque sono sulla pagina pubblica; le ultime due sono interne
+  // (pubblica null) e si sorvegliano qui per nome tecnico.
+  { nome: "condividere su WhatsApp (24/8)", frase: "Condividere il progetto su WhatsApp col link" },
+  { nome: "QR del progetto nel Condividi (24/8)", frase: "Un QR del progetto, da inquadrare per aprirlo" },
+  { nome: "etichette dei livelli (24/8)", frase: "Ogni livello del pannello mostra la sua etichetta" },
+  { nome: "raggruppare dal pannello dei livelli (24/8)", frase: "Raggruppare gli oggetti direttamente dal pannello dei livelli" },
+  { nome: "icona del salvataggio (24/8)", frase: "Il salvataggio si vede da un'icona: salvato, in corso, non salvato" },
+  { nome: "segnaposto nelle cornici vuote (24/8)", frase: "dice qui va una foto" },
+  { nome: "traccia del salvataggio fallito (24/8)", frase: "senza traccia leggibile" },
   { nome: "«Impostazioni» sotto l'avatar (5/8)", frase: "Impostazioni nel menu dell'avatar" },
   { nome: "«Premi» sotto l'avatar (5/8)", frase: "Premi nel menu dell'avatar" },
 ];

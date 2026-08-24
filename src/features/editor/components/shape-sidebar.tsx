@@ -94,6 +94,7 @@ import { useEffect, useState } from "react";
 import type { IconType } from "react-icons";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { SegnapostoSvg } from "@/features/editor/components/segnaposto-svg";
 import type { LoopKind } from "@/features/editor/utils/animation";
 import {
   parseChartInput,
@@ -130,7 +131,6 @@ import {
 } from "@/features/editor/utils/icone-licenze";
 import {
   FRAME_CATALOG,
-  FRAME_PLACEHOLDER_FILL,
 } from "@/features/editor/utils/frame-shapes";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -362,13 +362,7 @@ const FramePrev = ({ id }: { id: string }) => {
   const f = FRAME_CATALOG.find((x) => x.id === id);
   if (!f) return null;
   return (
-    <svg
-      viewBox={`-6 -6 ${f.w + 12} ${f.h + 12}`}
-      className="h-full w-full"
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <path d={f.path} fill={FRAME_PLACEHOLDER_FILL} />
-    </svg>
+    <SegnapostoSvg path={f.path} w={f.w} h={f.h} />
   );
 };
 
