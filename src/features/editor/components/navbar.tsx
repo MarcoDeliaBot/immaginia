@@ -932,15 +932,12 @@ export const Navbar = ({
         ) : (
           <>
             {isPending && (
-              <div className="flex items-center gap-x-2">
-                <Loader className="size-4 animate-spin text-muted-foreground" />
-                <div className="text-xs text-muted-foreground">
-                  {t("navbar.saving")}
-                </div>
+              <div className="flex items-center" data-testid="navbar-save-icon" title={t("navbar.saving")} aria-label={t("navbar.saving")}>
+                <Loader className="size-[20px] animate-spin text-muted-foreground" />
               </div>
             )}
             {!isPending && isError && (
-              <div className="flex items-center gap-x-2" data-testid="navbar-save-error">
+              <div className="flex items-center gap-x-2" data-testid="navbar-save-error" role="alert" aria-label={t("navbar.saveFailed")}>
                 {/* VOCE 190: l'errore di salvataggio lascia una traccia
                     leggibile in console con il dettaglio che il server ha
                     dato, non solo il fatto che è fallito. Chi guarda
@@ -951,9 +948,6 @@ export const Navbar = ({
                   return null;
                 })()}
                 <CloudOff className="size-[20px] text-muted-foreground" />
-                <div className="text-xs text-muted-foreground">
-                  {t("navbar.saveFailed")}
-                </div>
                 {/* VOCE 146: l'errore diventa un pulsante Riprova, non un muro */}
                 <Button
                   size="sm"
@@ -967,11 +961,8 @@ export const Navbar = ({
               </div>
             )}
             {!isPending && !isError && (
-              <div className="flex items-center gap-x-2">
+              <div className="flex items-center" data-testid="navbar-save-icon">
                 <Cloud className="size-[20px] text-muted-foreground" />
-                <div className="text-xs text-muted-foreground">
-                  {t("navbar.saved")}
-                </div>
                 {/* VOCE 146: Salva ora visibile e accessibile, non solo Ctrl+S */}
                 <Button
                   size="sm"

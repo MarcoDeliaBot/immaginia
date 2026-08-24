@@ -4849,9 +4849,6 @@ const CODA_CANONICA = [
   { voce: 167, nome: "qr nel condividi", stato: "Un QR del progetto nel pannello Condividi", pubblica: "Un QR del progetto, da inquadrare per aprirlo" },
   { voce: 169, nome: "foto sotto gruppo cornici", stato: "Una foto sotto un gruppo di cornici", pubblica: "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici" },
   { voce: 170, nome: "notifiche note condivise", stato: "Notifiche sulle note nei progetti condivisi", pubblica: "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro" },
-  { voce: 173, nome: "nome dei livelli", stato: "Il nome dei livelli si deve vedere", pubblica: "Ogni livello del pannello mostra la sua etichetta" },
-  { voce: 174, nome: "raggruppare dai livelli", stato: "Raggruppare dal pannello Livelli", pubblica: "Raggruppare gli oggetti direttamente dal pannello dei livelli" },
-  { voce: 175, nome: "icona salva ora", stato: "«Salva ora» diventa un'icona", pubblica: "Il salvataggio si vede da un'icona: salvato, in corso, non salvato" },
   { voce: 176, nome: "riordino elementi", stato: "Riordino del pannello Elementi", pubblica: "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro" },
   // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },

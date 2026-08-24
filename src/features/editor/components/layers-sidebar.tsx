@@ -31,6 +31,11 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ImgSemplice } from "@/components/img-semplice";
 
 interface LayersSidebarProps {
+  /** VOCE 174: raggruppa la selezione corrente dal pannello Livelli */
+  onGroup?: () => void;
+  onUngroup?: () => void;
+  canGroup?: boolean;
+  canUngroup?: boolean;
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
