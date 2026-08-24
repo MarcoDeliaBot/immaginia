@@ -566,12 +566,19 @@ try {
   await vero.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await vero.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
 
-  // ── ⚠️ L'IMPRONTA DEL FOGLIO, PRESA PRIMA DELL'IMMAGINE (16/8) ──────────
-  // Serve a provare la PROFONDITA' della cronologia senza indovinare: è lo
-  // stato esatto a cui un solo Annulla deve tornare. `getHistoryIndex()` non è
-  // sul contratto pubblico `Editor` — sta in `BuildEditorProps`, cioè dentro —
-  // quindi il conteggio dei passi si misura per quello che si vede sul foglio,
-  // che è comunque la domanda vera.
+  // ── ⚠️ L'IMPRONTA DEL FOGLIO, PRESA PRIMA DELL'IMMAGINE (16/8, corretta 25/8)
+  // Serve a provare la PROFONDITA' della cronologia senza indovinare.
+  // `getHistoryIndex()` non è sul contratto pubblico `Editor` — sta in
+  // `BuildEditorProps`, cioè dentro — quindi i passi si misurano per quello che
+  // si vede sul foglio, che è comunque la domanda vera.
+  // ⚠️ La prima stesura (dal ramo salvato il 18/8) pretendeva che UN solo
+  // Annulla dal filtro riportasse a PRIMA dell'immagine. È una premessa falsa:
+  // `object:added` salva (use-canvas-events), quindi aggiungere l'immagine è un
+  // passo SUO, com'è giusto — due gesti, due passi. E l'impronta sola non
+  // vedeva i filtri, cioè era cieca proprio sulla profondità che dichiarava di
+  // misurare. Ora i filtri si contano a parte: un Annulla toglie IL FILTRO,
+  // il secondo l'immagine — se il confronto infilasse un passo suo, il primo
+  // Annulla lascerebbe il filtro acceso e si vedrebbe qui.
   const impronta = () =>
     vero.evaluate(() =>
       JSON.stringify({
@@ -579,6 +586,13 @@ try {
         tipi: window.__ed.canvas.getObjects().map((o) => o.type),
         immagini: window.__ed.canvas.getObjects().filter((o) => o.type === "image").length,
       }),
+    );
+  const filtriAttivi = () =>
+    vero.evaluate(() =>
+      window.__ed.canvas
+        .getObjects()
+        .filter((o) => o.type === "image")
+        .reduce((n, o) => n + (o.filters || []).length, 0),
     );
   const improntaVuota = await impronta();
   // Immagine disegnata in casa: il foglio resta "pulito", che e' la condizione
@@ -693,31 +707,46 @@ try {
       `e chiudere non applica una seconda modifica (${improntaChiusa})`,
     );
 
-    // ── ⚠️ E UN ANNULLA SOLO DEVE BASTARE ───────────────────────────────────
+    // ── ⚠️ E OGNI GESTO VALE UN ANNULLA, NÉ UNO DI PIÙ NÉ UNO DI MENO ──────
     // È la prova di PROFONDITA', e non si può fare coi booleani: `canUndo()` è
     // già `true` prima del filtro, quindi un passo in più darebbe `true → true`
-    // e resterebbe verde proprio sul difetto da trovare. Qui si pretende che UN
-    // solo Annulla riporti allo stato ESATTO di prima dell'immagine: se il
-    // confronto (o la sua chiusura) avesse infilato un passo, il primo Annulla
-    // finirebbe su uno stato che l'immagine ce l'ha ancora, e le due impronte
-    // non combacerebbero. Un solo Rifai deve poi rimettere le cose com'erano.
+    // e resterebbe verde proprio sul difetto da trovare. Due gesti (immagine,
+    // filtro), due passi: il PRIMO Annulla deve togliere il filtro e lasciare
+    // l'immagine, il SECONDO l'immagine. Se il confronto (o la sua chiusura)
+    // avesse infilato un passo suo, il primo Annulla lascerebbe il filtro
+    // acceso — ed è il controllo sui filtri a vederlo, non l'impronta, che i
+    // filtri non li conta.
+    check((await filtriAttivi()) >= 1, "controllo positivo: il filtro è acceso prima dell'Annulla");
     await vero.evaluate(() => window.__ed.onUndo());
     await vero.waitForTimeout(700);
     const improntaAnnullata = await impronta();
     check(
-      improntaAnnullata === improntaVuota,
-      `un solo Annulla riporta allo stato esatto di prima dell'immagine (${improntaAnnullata} atteso ${improntaVuota})`,
+      improntaAnnullata === improntaConImmagine && (await filtriAttivi()) === 0,
+      `il primo Annulla toglie il filtro e lascia l'immagine (${improntaAnnullata}, filtri ${await filtriAttivi()})`,
     );
     check(
       (await vero.locator('[data-testid="confronto-prima"]').count()) === 0,
       "e nell'editor vero l'Annulla non lascia una tenda appesa nel vuoto",
     );
+    await vero.evaluate(() => window.__ed.onUndo());
+    await vero.waitForTimeout(700);
+    const improntaAnnullata2 = await impronta();
+    check(
+      improntaAnnullata2 === improntaVuota,
+      `il secondo Annulla riporta allo stato esatto di prima dell'immagine (${improntaAnnullata2} atteso ${improntaVuota})`,
+    );
     await vero.evaluate(() => window.__ed.onRedo());
     await vero.waitForTimeout(700);
     const improntaRifatta = await impronta();
     check(
-      improntaRifatta === improntaConImmagine,
-      `e un solo Rifai rimette tutto com'era (${improntaRifatta})`,
+      improntaRifatta === improntaConImmagine && (await filtriAttivi()) === 0,
+      `un Rifai rimette l'immagine, ancora senza filtro (${improntaRifatta})`,
+    );
+    await vero.evaluate(() => window.__ed.onRedo());
+    await vero.waitForTimeout(700);
+    check(
+      (await impronta()) === improntaConImmagine && (await filtriAttivi()) >= 1,
+      "e il secondo Rifai riaccende il filtro: la cronologia è tutta lì",
     );
   }
   check(errori.length === 0, `nessun errore nell'editor vero (${errori.join(" · ") || "nessuno"})`);
