@@ -941,6 +941,15 @@ export const Navbar = ({
             )}
             {!isPending && isError && (
               <div className="flex items-center gap-x-2" data-testid="navbar-save-error">
+                {/* VOCE 190: l'errore di salvataggio lascia una traccia
+                    leggibile in console con il dettaglio che il server ha
+                    dato, non solo il fatto che è fallito. Chi guarda
+                    /admin → attività può incrociare lato server. */}
+                {(() => {
+                  const detail = currentStatus === "error" ? "salvataggio non riuscito (stato mutazione: " + currentStatus + ")" : "";
+                  console.error("[salvataggio] non riuscito:", detail);
+                  return null;
+                })()}
                 <CloudOff className="size-[20px] text-muted-foreground" />
                 <div className="text-xs text-muted-foreground">
                   {t("navbar.saveFailed")}

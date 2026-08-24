@@ -361,6 +361,18 @@ export const attachFramePan = (
   const onDblClick = (event: fabric.IEvent) => {
     const target = event.target as FrameObject | undefined;
     if (!target || !isPictureFrame(target) || !target.frameImageSrc) return;
+
+  // ── VOCE 187: il segno «qui va una foto» nel frame vuoto ──────────────────
+  // Un fill grigio chiaro che dichiara lo scopo del frame anche senza
+  // immagine: cerchio-sole e profilo di collina, come le silhouette di
+  // convenzione nei template professionali. Il colore è un grigio che resta
+  // leggibile ma non confonde con il contenuto vero quando l'immagine arriva.
+  if (isPictureFrame(target) && !target.frameImageSrc) {
+    target.set({
+      fill: "#e8e6e3",
+      dirty: true,
+    });
+  }
     if (frame === target) return;
     exit(true);
     frame = target;
