@@ -2660,4 +2660,10 @@ export const eu: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Sakatu Ctrl+V (edo ⌘V) orain: kopiatutako irudia formaren barrura joango da.",
   "ctx.fillImage.clipboardEmpty": "Arbelean ez dago irudirik: kopiatu bat eta saiatu berriro.",
   "ctx.fillImage.failed": "Ezin izan dut argazki hau formaren barruan jarri.",
+  "props.group.look": "Itxura",
+  "props.group.arrange": "Kokapena",
+  "props.group.behavior": "Portaera",
+  "props.group.aiHelp": "AAren laguntza",
+  "props.spaceEvenly": "Banatu uniformeki",
+  "props.spaceEvenly.already": "Jada tarte berdinetan zeuden",
 };

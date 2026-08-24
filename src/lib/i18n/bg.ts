@@ -2660,4 +2660,10 @@ export const bg: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Натисни Ctrl+V (или ⌘V) сега: копираното изображение влиза във формата.",
   "ctx.fillImage.clipboardEmpty": "В клипборда няма изображение: копирай едно и опитай пак.",
   "ctx.fillImage.failed": "Не успях да сложа тази снимка във формата.",
+  "props.group.look": "Вид",
+  "props.group.arrange": "Разположение",
+  "props.group.behavior": "Поведение",
+  "props.group.aiHelp": "Помощ от ИИ",
+  "props.spaceEvenly": "Разпредели равномерно",
+  "props.spaceEvenly.already": "Вече бяха на равни разстояния",
 };

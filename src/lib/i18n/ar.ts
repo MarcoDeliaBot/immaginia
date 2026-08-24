@@ -2572,4 +2572,10 @@ export const ar: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "اضغط Ctrl+V (أو ⌘V) الآن: الصورة المنسوخة تدخل داخل الشكل.",
   "ctx.fillImage.clipboardEmpty": "لا توجد صورة في الحافظة: انسخ واحدة وحاول مرة أخرى.",
   "ctx.fillImage.failed": "لم أتمكّن من وضع هذه الصورة داخل الشكل.",
+  "props.group.look": "المظهر",
+  "props.group.arrange": "الترتيب",
+  "props.group.behavior": "السلوك",
+  "props.group.aiHelp": "مساعدة الذكاء الاصطناعي",
+  "props.spaceEvenly": "توزيع متساوٍ",
+  "props.spaceEvenly.already": "كانت متباعدة بالتساوي بالفعل",
 };

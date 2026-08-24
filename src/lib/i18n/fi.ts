@@ -2660,4 +2660,10 @@ export const fi: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Paina nyt Ctrl+V (tai ⌘V): kopioitu kuva menee muodon sisään.",
   "ctx.fillImage.clipboardEmpty": "Leikepöydällä ei ole kuvaa: kopioi jokin ja yritä uudelleen.",
   "ctx.fillImage.failed": "En saanut tätä kuvaa muodon sisään.",
+  "props.group.look": "Ulkoasu",
+  "props.group.arrange": "Sijoittelu",
+  "props.group.behavior": "Toiminta",
+  "props.group.aiHelp": "Tekoälyn apu",
+  "props.spaceEvenly": "Jaa tasaisesti",
+  "props.spaceEvenly.already": "Ne olivat jo tasaisin välein",
 };

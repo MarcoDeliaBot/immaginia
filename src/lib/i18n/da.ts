@@ -2660,4 +2660,10 @@ export const da: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Tryk Ctrl+V (eller ⌘V) nu: det kopierede billede kommer ind i figuren.",
   "ctx.fillImage.clipboardEmpty": "Der er ikke noget billede i udklipsholderen: kopier et, og prøv igen.",
   "ctx.fillImage.failed": "Jeg kunne ikke lægge dette foto ind i figuren.",
+  "props.group.look": "Udseende",
+  "props.group.arrange": "Placering",
+  "props.group.behavior": "Adfærd",
+  "props.group.aiHelp": "AI-hjælp",
+  "props.spaceEvenly": "Fordel jævnt",
+  "props.spaceEvenly.already": "De var allerede jævnt fordelt",
 };

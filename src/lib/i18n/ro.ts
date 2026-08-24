@@ -2660,4 +2660,10 @@ export const ro: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Apasă Ctrl+V (sau ⌘V) acum: imaginea copiată intră în formă.",
   "ctx.fillImage.clipboardEmpty": "În clipboard nu există nicio imagine: copiază una și încearcă din nou.",
   "ctx.fillImage.failed": "Nu am reușit să pun această fotografie în formă.",
+  "props.group.look": "Aspect",
+  "props.group.arrange": "Așezare",
+  "props.group.behavior": "Comportament",
+  "props.group.aiHelp": "Ajutor de la IA",
+  "props.spaceEvenly": "Distanțare uniformă",
+  "props.spaceEvenly.already": "Erau deja la distanțe egale",
 };

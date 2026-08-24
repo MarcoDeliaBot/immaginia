@@ -69,7 +69,7 @@ export const GruppoAiutoAi = ({
   const immagine = selected.type === "image";
 
   return (
-    <Gruppo id="aiutoAi" titolo="Aiuto dall'AI" vuoto={!testo && !immagine}>
+    <Gruppo id="aiutoAi" titolo={t("props.group.aiHelp")} vuoto={!testo && !immagine}>
       {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
       {testo && (
         <Section id="aiActionsText" title={t("props.aiActions")}>

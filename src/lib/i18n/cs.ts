@@ -2660,4 +2660,10 @@ export const cs: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Stiskni teď Ctrl+V (nebo ⌘V): zkopírovaný obrázek půjde dovnitř tvaru.",
   "ctx.fillImage.clipboardEmpty": "Ve schránce není žádný obrázek: zkopíruj nějaký a zkus to znovu.",
   "ctx.fillImage.failed": "Nepodařilo se mi dát tuhle fotku dovnitř tvaru.",
+  "props.group.look": "Vzhled",
+  "props.group.arrange": "Umístění",
+  "props.group.behavior": "Chování",
+  "props.group.aiHelp": "Pomoc od AI",
+  "props.spaceEvenly": "Rozmístit rovnoměrně",
+  "props.spaceEvenly.already": "Už byly rovnoměrně rozmístěné",
 };

@@ -2660,4 +2660,10 @@ export const nl: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Druk nu op Ctrl+V (of ⌘V): de gekopieerde afbeelding gaat in de vorm.",
   "ctx.fillImage.clipboardEmpty": "Er staat geen afbeelding op het klembord: kopieer er een en probeer het opnieuw.",
   "ctx.fillImage.failed": "Het is niet gelukt om deze foto in de vorm te zetten.",
+  "props.group.look": "Uiterlijk",
+  "props.group.arrange": "Plaatsing",
+  "props.group.behavior": "Gedrag",
+  "props.group.aiHelp": "AI-hulp",
+  "props.spaceEvenly": "Gelijkmatig verdelen",
+  "props.spaceEvenly.already": "Ze stonden al gelijkmatig verdeeld",
 };

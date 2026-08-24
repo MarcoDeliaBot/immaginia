@@ -2660,4 +2660,10 @@ export const is: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Ýttu á Ctrl+V (eða ⌘V) núna: afritaða myndin fer inn í formið.",
   "ctx.fillImage.clipboardEmpty": "Það er engin mynd á klippiborðinu: afritaðu eina og reyndu aftur.",
   "ctx.fillImage.failed": "Mér tókst ekki að setja þessa mynd inn í formið.",
+  "props.group.look": "Útlit",
+  "props.group.arrange": "Staðsetning",
+  "props.group.behavior": "Hegðun",
+  "props.group.aiHelp": "Aðstoð gervigreindar",
+  "props.spaceEvenly": "Dreifa jafnt",
+  "props.spaceEvenly.already": "Þau voru þegar jafndreifð",
 };

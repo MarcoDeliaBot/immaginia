@@ -99,11 +99,7 @@ import {
 import { eseguiTransizionePagina } from "@/features/editor/utils/carica-pagina";
 // ⚠️ SOLO tipo: `EsitoFiltro` e' cancellato a compile, non tira dentro il worker.
 import type { EsitoFiltro } from "@/features/editor/utils/filtri-fuori-thread";
-import {
-  alignObjects as alignObjectsUtil,
-  distributeObjects as distributeObjectsUtil,
-  type AlignDir,
-} from "@/features/editor/utils/align-distribute";
+import { createAlignTools } from "@/features/editor/utils/align-distribute";
 import { createExportBridge } from "@/features/editor/utils/editor-export-bridge";
 import { createImportBridge } from "@/features/editor/utils/editor-import-bridge";
 import { createAllFrameTools } from "@/features/editor/utils/editor-frames";
@@ -600,14 +596,11 @@ const buildEditor = ({
     save();
   };
 
-  // ── Allinea & distribuisci (#56) ─────────────────────────────────────────
-  // Allineamento/distribuzione estratti in utils/align-distribute.ts (Marco
-  // 23/7). Qui restano i wrapper che iniettano canvas/getWorkspace/save.
-  const alignObjects = (dir: AlignDir) =>
-    alignObjectsUtil(canvas, getWorkspace, save, dir);
-
-  const distributeObjects = (axis: "h" | "v") =>
-    distributeObjectsUtil(canvas, save, axis);
+  // ── Allinea & distribuisci (#56) + «spazia uniformemente» (23/8) ──────────
+  // Gli involucri stanno in utils/align-distribute.ts, accanto al calcolo:
+  // questo file e' a tetto pieno e il posto si paga spostando, non alzandolo.
+  const { alignObjects, distributeObjects, spaziaUniformemente } =
+    createAlignTools(canvas, getWorkspace, save);
 
   const executeCommands = (batch: EditorCommandBatch) =>
     executeEditorCommands(
@@ -716,6 +709,7 @@ const buildEditor = ({
     ...gridGuides,
     alignObjects,
     distributeObjects,
+    spaziaUniformemente,
     groupSelection,
     ungroupSelection,
     toggleLock,

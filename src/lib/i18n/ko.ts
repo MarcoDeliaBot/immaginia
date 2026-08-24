@@ -2572,4 +2572,10 @@ export const ko: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "지금 Ctrl+V(또는 ⌘V)를 누르세요. 복사한 이미지가 도형 안에 들어갑니다.",
   "ctx.fillImage.clipboardEmpty": "클립보드에 이미지가 없습니다. 하나 복사한 뒤 다시 시도하세요.",
   "ctx.fillImage.failed": "이 사진을 도형 안에 넣지 못했습니다.",
+  "props.group.look": "모양",
+  "props.group.arrange": "배치",
+  "props.group.behavior": "동작",
+  "props.group.aiHelp": "AI 도움",
+  "props.spaceEvenly": "균등하게 배치",
+  "props.spaceEvenly.already": "이미 균등하게 배치되어 있었습니다",
 };

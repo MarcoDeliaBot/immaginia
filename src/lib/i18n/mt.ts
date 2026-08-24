@@ -2660,4 +2660,10 @@ export const mt: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Agħfas Ctrl+V (jew ⌘V) issa: l-immaġni kkupjata tidħol ġewwa l-forma.",
   "ctx.fillImage.clipboardEmpty": "Fil-clipboard m'hemm ebda immaġni: ikkopja waħda u erġa' pprova.",
   "ctx.fillImage.failed": "Ma rnexxilix inpoġġi dan ir-ritratt ġewwa l-forma.",
+  "props.group.look": "Dehra",
+  "props.group.arrange": "Tqegħid",
+  "props.group.behavior": "Imġiba",
+  "props.group.aiHelp": "Għajnuna mill-IA",
+  "props.spaceEvenly": "Qassam indaqs",
+  "props.spaceEvenly.already": "Kienu diġà mqassmin indaqs",
 };

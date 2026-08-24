@@ -2660,4 +2660,10 @@ export const hr: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Pritisni Ctrl+V (ili ⌘V) sada: kopirana slika ulazi u oblik.",
   "ctx.fillImage.clipboardEmpty": "U međuspremniku nema slike: kopiraj neku i pokušaj ponovno.",
   "ctx.fillImage.failed": "Nisam uspio staviti ovu fotografiju u oblik.",
+  "props.group.look": "Izgled",
+  "props.group.arrange": "Raspored",
+  "props.group.behavior": "Ponašanje",
+  "props.group.aiHelp": "Pomoć AI-ja",
+  "props.spaceEvenly": "Rasporedi ravnomjerno",
+  "props.spaceEvenly.already": "Već su bili jednako razmaknuti",
 };

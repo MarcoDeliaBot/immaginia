@@ -2660,4 +2660,10 @@ export const hu: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Nyomj most Ctrl+V-t (vagy ⌘V-t): a másolt kép bekerül az alakzatba.",
   "ctx.fillImage.clipboardEmpty": "A vágólapon nincs kép: másolj egyet, és próbáld újra.",
   "ctx.fillImage.failed": "Nem sikerült betennem ezt a képet az alakzatba.",
+  "props.group.look": "Megjelenés",
+  "props.group.arrange": "Elhelyezés",
+  "props.group.behavior": "Viselkedés",
+  "props.group.aiHelp": "MI-segítség",
+  "props.spaceEvenly": "Egyenletes elosztás",
+  "props.spaceEvenly.already": "Már egyenletesen voltak elosztva",
 };

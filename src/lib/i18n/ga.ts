@@ -2660,4 +2660,10 @@ export const ga: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Brúigh Ctrl+V (nó ⌘V) anois: rachaidh an íomhá chóipeáilte isteach sa chruth.",
   "ctx.fillImage.clipboardEmpty": "Níl aon íomhá sa ghearrthaisce: cóipeáil ceann agus bain triail eile as.",
   "ctx.fillImage.failed": "Níorbh fhéidir liom an grianghraf seo a chur isteach sa chruth.",
+  "props.group.look": "Cuma",
+  "props.group.arrange": "Suíomh",
+  "props.group.behavior": "Iompar",
+  "props.group.aiHelp": "Cabhair IS",
+  "props.spaceEvenly": "Spásáil go cothrom",
+  "props.spaceEvenly.already": "Bhí siad spásáilte go cothrom cheana féin",
 };

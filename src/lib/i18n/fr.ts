@@ -2657,4 +2657,10 @@ export const fr: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Appuie sur Ctrl+V (ou ⌘V) maintenant : l'image copiée entre dans la forme.",
   "ctx.fillImage.clipboardEmpty": "Il n'y a pas d'image dans le presse-papiers : copies-en une et réessaie.",
   "ctx.fillImage.failed": "Je n'ai pas réussi à mettre cette photo dans la forme.",
+  "props.group.look": "Apparence",
+  "props.group.arrange": "Disposition",
+  "props.group.behavior": "Comportement",
+  "props.group.aiHelp": "Aide de l'IA",
+  "props.spaceEvenly": "Espacer uniformément",
+  "props.spaceEvenly.already": "Ils étaient déjà régulièrement espacés",
 };
