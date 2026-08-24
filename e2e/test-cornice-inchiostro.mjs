@@ -52,7 +52,8 @@ const page = await context.newPage();
 await apriEditorReale(page);
 await page.waitForFunction(() => window.__ed?.canvas, null, { timeout: 60000 });
 
-/** Il riquadro dei pixel del grigio segnaposto: quello che si vede davvero. */
+/** Il riquadro dei pixel del segnaposto (voce 187: fondo #f5efe6, non più
+    grigio piatto): quello che si vede davvero. */
 const inchiostro = () =>
   page.evaluate(() => {
     const canvas = window.__ed.canvas;
@@ -63,10 +64,10 @@ const inchiostro = () =>
     for (let y = 0; y < el.height; y += 1) {
       for (let x = 0; x < el.width; x += 1) {
         const i = (y * el.width + x) * 4;
-        // FRAME_PLACEHOLDER_FILL = #dbe1e6 = 219 · 225 · 230
+        // SEGNAPOSTO_SFONDO (frame-placeholder.ts) = #f5efe6 = 245 · 239 · 230
         if (
-          Math.abs(dati[i] - 219) < 6 &&
-          Math.abs(dati[i + 1] - 225) < 6 &&
+          Math.abs(dati[i] - 245) < 6 &&
+          Math.abs(dati[i + 1] - 239) < 6 &&
           Math.abs(dati[i + 2] - 230) < 6
         ) {
           quanti += 1;
