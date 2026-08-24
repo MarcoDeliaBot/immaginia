@@ -33,7 +33,13 @@ const config = {
           bg: "var(--adm-bg)",
           surface: "var(--adm-surface)",
           "surface-2": "var(--adm-surface-2)",
-          fg: "var(--adm-fg)",
+          // `<alpha-value>` e non `var(...)` nudo: `bg-adm-fg/10`,
+          // `bg-adm-fg/5` e `border-adm-fg/10` non venivano emesse (3 punti in
+          // `admin-publish-panel.tsx`). Si mescola `in oklab` e non `in srgb`
+          // perche' il token e' un oklch, ed e' lo spazio che gia' usa
+          // `admin-tema.css` per le sue velature. `text-adm-fg`, l'unica
+          // classe senza alfa che il sorgente scrive, resta lo stesso pixel.
+          fg: "color-mix(in oklab, var(--adm-fg) calc(<alpha-value> * 100%), transparent)",
           muted: "var(--adm-muted)",
           bordo: "var(--adm-border)",
           accento: "var(--adm-accent)",
@@ -67,10 +73,20 @@ const config = {
         // non arriva al 4,5 (3,85 sul fondo). I FONDI restano `primary`, che
         // col bianco sopra passa gia'. Non e' un doppione: sono due mestieri.
         "marchio-testo": "hsl(var(--marchio-testo))",
-        // Lo Studio Video. Valore `var(...)` e non `hsl(var(...))`: e' un
-        // colore intero, come il velo delle finestre. Fisso nei due temi
-        // apposta - il colore attorno tinge quello che gli sta dentro.
-        palcoscenico: "var(--palcoscenico)",
+        // Lo Studio Video. `--palcoscenico` resta un colore INTERO (#1B1B1F) e
+        // fisso nei due temi apposta - il colore attorno tinge quello che gli
+        // sta dentro - quindi non puo' diventare una terna HSL come `su-scuro`.
+        // ⚠️ Ma scritto come `var(--palcoscenico)` PERDEVA tutte le classi con
+        // l'alfa: `bg-palcoscenico/15` non veniva emessa affatto, in silenzio
+        // (misurato con Tailwind 3.4.19 il 23/8 - 28 punti su 12 file, dei
+        // quali dodici nel solo `quest-panel.tsx`, e nessuno si vedeva perche'
+        // un velo che non c'e' lascia solo il fondo di sotto).
+        // La forma `<alpha-value>` regge l'alfa SENZA toccare il token nel
+        // CSS: Tailwind ci mette la velatura chiesta, e `1` quando non se ne
+        // chiede nessuna - cioe' `bg-palcoscenico` resta lo stesso pixel di
+        // prima (misurato: identico, giorno e notte).
+        palcoscenico:
+          "color-mix(in srgb, var(--palcoscenico) calc(<alpha-value> * 100%), transparent)",
         "su-palcoscenico": "var(--su-palcoscenico)",
         // Il ruolo «quello che va SU una superficie scura»: i veli e le
         // pastiglie chiare sopra i fondi che NON seguono il tema (le pagine
