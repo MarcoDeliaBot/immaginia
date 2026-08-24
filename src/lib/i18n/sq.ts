@@ -2657,4 +2657,10 @@ export const sq: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Shtyp Ctrl+V (ose ⌘V) tani: imazhi i kopjuar hyn brenda formës.",
   "ctx.fillImage.clipboardEmpty": "Në kujtesën e fragmenteve nuk ka asnjë imazh: kopjo një dhe provo përsëri.",
   "ctx.fillImage.failed": "Nuk arrita ta vendos këtë foto brenda formës.",
+  "props.group.look": "Pamja",
+  "props.group.arrange": "Vendosja",
+  "props.group.behavior": "Sjellja",
+  "props.group.aiHelp": "Ndihmë nga IA",
+  "props.spaceEvenly": "Ndaj njësoj",
+  "props.spaceEvenly.already": "Ishin tashmë në distanca të barabarta",
 };

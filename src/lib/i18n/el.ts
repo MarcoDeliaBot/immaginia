@@ -2660,4 +2660,10 @@ export const el: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Πάτα Ctrl+V (ή ⌘V) τώρα: η εικόνα που αντέγραψες μπαίνει μέσα στο σχήμα.",
   "ctx.fillImage.clipboardEmpty": "Στο πρόχειρο δεν υπάρχει εικόνα: αντίγραψε μία και δοκίμασε ξανά.",
   "ctx.fillImage.failed": "Δεν μπόρεσα να βάλω αυτή τη φωτογραφία μέσα στο σχήμα.",
+  "props.group.look": "Εμφάνιση",
+  "props.group.arrange": "Τοποθέτηση",
+  "props.group.behavior": "Συμπεριφορά",
+  "props.group.aiHelp": "Βοήθεια AI",
+  "props.spaceEvenly": "Ισοκατανομή",
+  "props.spaceEvenly.already": "Ήταν ήδη σε ίσες αποστάσεις",
 };

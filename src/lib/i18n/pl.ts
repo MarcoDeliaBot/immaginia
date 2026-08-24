@@ -2660,4 +2660,10 @@ export const pl: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Naciśnij teraz Ctrl+V (lub ⌘V): skopiowany obraz trafi do środka kształtu.",
   "ctx.fillImage.clipboardEmpty": "W schowku nie ma obrazu: skopiuj jakiś i spróbuj ponownie.",
   "ctx.fillImage.failed": "Nie udało mi się umieścić tego zdjęcia w kształcie.",
+  "props.group.look": "Wygląd",
+  "props.group.arrange": "Rozmieszczenie",
+  "props.group.behavior": "Zachowanie",
+  "props.group.aiHelp": "Pomoc AI",
+  "props.spaceEvenly": "Rozmieść równomiernie",
+  "props.spaceEvenly.already": "Były już równomiernie rozmieszczone",
 };

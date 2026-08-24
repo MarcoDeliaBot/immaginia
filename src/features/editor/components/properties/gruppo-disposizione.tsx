@@ -79,7 +79,7 @@ export const GruppoDisposizione = ({
   const { t } = useI18n();
 
   return (
-    <Gruppo id="disposizione" titolo="Disposizione">
+    <Gruppo id="disposizione" titolo={t("props.group.arrange")}>
       <Section id="posSize" title={`${t("props.position")} & ${t("props.size")}`}>
         <div className="grid grid-cols-2 gap-2">
           <Field label="X" value={x} onChange={setX} onCommit={applyPos} />

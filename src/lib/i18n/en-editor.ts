@@ -883,4 +883,10 @@ export const enEditor = {
   "demo.stato": "Demo — not saved",
   "editor.panel.close": "Close the panel",
   "editor.panel.open": "Open the panel",
+  "props.group.look": "Look",
+  "props.group.arrange": "Placement",
+  "props.group.behavior": "Behavior",
+  "props.group.aiHelp": "AI help",
+  "props.spaceEvenly": "Space evenly",
+  "props.spaceEvenly.already": "They were already evenly spaced",
 } as const;

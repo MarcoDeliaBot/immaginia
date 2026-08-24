@@ -2660,4 +2660,10 @@ export const uk: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Натисни Ctrl+V (або ⌘V) зараз: скопійоване зображення потрапить усередину фігури.",
   "ctx.fillImage.clipboardEmpty": "У буфері обміну немає зображення: скопіюй його і спробуй ще раз.",
   "ctx.fillImage.failed": "Не вдалося помістити це фото всередину фігури.",
+  "props.group.look": "Вигляд",
+  "props.group.arrange": "Розташування",
+  "props.group.behavior": "Поведінка",
+  "props.group.aiHelp": "Допомога ШІ",
+  "props.spaceEvenly": "Розподілити рівномірно",
+  "props.spaceEvenly.already": "Вони вже були на однаковій відстані",
 };

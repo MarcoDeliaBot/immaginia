@@ -2660,4 +2660,10 @@ export const de: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Druck jetzt Strg+V (oder ⌘V): das kopierte Bild kommt in die Form.",
   "ctx.fillImage.clipboardEmpty": "In der Zwischenablage ist kein Bild: kopier eins und versuch es nochmal.",
   "ctx.fillImage.failed": "Ich konnte dieses Foto nicht in die Form legen.",
+  "props.group.look": "Aussehen",
+  "props.group.arrange": "Anordnung",
+  "props.group.behavior": "Verhalten",
+  "props.group.aiHelp": "KI-Hilfe",
+  "props.spaceEvenly": "Gleichmäßig verteilen",
+  "props.spaceEvenly.already": "Schon gleichmäßig verteilt",
 };

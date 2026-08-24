@@ -2572,4 +2572,10 @@ export const ja: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "今すぐ Ctrl+V（または ⌘V）を押してください。コピーした画像が図形の中に入ります。",
   "ctx.fillImage.clipboardEmpty": "クリップボードに画像がありません。1枚コピーしてからもう一度試してください。",
   "ctx.fillImage.failed": "この写真を図形の中に入れられませんでした。",
+  "props.group.look": "見た目",
+  "props.group.arrange": "配置",
+  "props.group.behavior": "動き",
+  "props.group.aiHelp": "AIのサポート",
+  "props.spaceEvenly": "均等に配置",
+  "props.spaceEvenly.already": "すでに等間隔でした",
 };

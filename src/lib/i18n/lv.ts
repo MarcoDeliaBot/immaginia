@@ -2660,4 +2660,10 @@ export const lv: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Nospied Ctrl+V (vai ⌘V) tagad: kopētais attēls nonāks figūras iekšpusē.",
   "ctx.fillImage.clipboardEmpty": "Starpliktuvē nav neviena attēla: nokopē kādu un mēģini vēlreiz.",
   "ctx.fillImage.failed": "Neizdevās ievietot šo fotoattēlu figūrā.",
+  "props.group.look": "Izskats",
+  "props.group.arrange": "Izvietojums",
+  "props.group.behavior": "Uzvedība",
+  "props.group.aiHelp": "MI palīdzība",
+  "props.spaceEvenly": "Izvietot vienmērīgi",
+  "props.spaceEvenly.already": "Tie jau bija vienmērīgi izvietoti",
 };

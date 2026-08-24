@@ -2660,4 +2660,10 @@ export const be: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Націсні Ctrl+V (ці ⌘V) зараз: скапіяваная выява трапіць у фігуру.",
   "ctx.fillImage.clipboardEmpty": "У буферы абмену няма выявы: скапіюй яе і паспрабуй зноў.",
   "ctx.fillImage.failed": "Не атрымалася змясціць гэтае фота ў фігуру.",
+  "props.group.look": "Выгляд",
+  "props.group.arrange": "Размяшчэнне",
+  "props.group.behavior": "Паводзіны",
+  "props.group.aiHelp": "Дапамога ШІ",
+  "props.spaceEvenly": "Размеркаваць раўнамерна",
+  "props.spaceEvenly.already": "Яны ўжо былі на роўнай адлегласці",
 };

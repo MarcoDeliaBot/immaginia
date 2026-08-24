@@ -2660,4 +2660,10 @@ export const no: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Trykk Ctrl+V (eller ⌘V) nå: det kopierte bildet havner inni formen.",
   "ctx.fillImage.clipboardEmpty": "Det er ingen bilder på utklippstavlen: kopier ett og prøv igjen.",
   "ctx.fillImage.failed": "Jeg klarte ikke å legge dette bildet inni formen.",
+  "props.group.look": "Utseende",
+  "props.group.arrange": "Plassering",
+  "props.group.behavior": "Oppførsel",
+  "props.group.aiHelp": "AI-hjelp",
+  "props.spaceEvenly": "Fordel jevnt",
+  "props.spaceEvenly.already": "De var allerede jevnt fordelt",
 };

@@ -24,6 +24,7 @@
 import { chromium } from "playwright";
 
 import { BASE_URL } from "./e2e-base.mjs";
+import { attendiGestore } from "./idratazione.mjs";
 import { TEMI, cambiaTema, controllaTema } from "./tema-sonda.mjs";
 
 const fallite = [];
@@ -128,6 +129,16 @@ try {
   );
 
   // ── 4) l'interruttore CAMBIA davvero, e quello in salvataggio no ──
+  //
+  // ⚠️ QUESTO E' IL PRIMO CLIC DELLA SUITE, e prima di premere si aspetta che
+  // React abbia agganciato il gestore. I blocchi 1-3 qui sopra si limitano a
+  // LEGGERE il DOM, quindi passano anche su una pagina non ancora idratata e
+  // lasciano credere che sia viva: il primo a scoprire che non lo e' e' questo.
+  // Misurato il 23/8 con dodici sonde insieme sullo stesso server — questo
+  // blocco e il 5 caduti nella stessa corsa, «l'interruttore cambia stato
+  // (true -> true)», perche' il clic era partito nel vuoto. Il perche' e il
+  // come stanno in `e2e/idratazione.mjs`, e non si ricopiano qui.
+  await attendiGestore(pg, '[data-testid="demo-interruttori"] .adm-switch');
   const interruttori = pg.locator('[data-testid="demo-interruttori"] .adm-switch');
   const primaDelClic = await interruttori.first().getAttribute("aria-checked");
   await interruttori.first().click();

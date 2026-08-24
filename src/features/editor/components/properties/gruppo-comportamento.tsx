@@ -51,7 +51,7 @@ export const GruppoComportamento = ({
   const { t } = useI18n();
 
   return (
-    <Gruppo id="comportamento" titolo="Comportamento">
+    <Gruppo id="comportamento" titolo={t("props.group.behavior")}>
       <BlendSection editor={editor} selected={selected} />
 
       <Section id="linkA11y" title={t("props.linkA11y")}>

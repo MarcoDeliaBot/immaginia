@@ -2660,4 +2660,10 @@ export const lt: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Dabar paspausk Ctrl+V (arba ⌘V): nukopijuotas vaizdas atsidurs figūros viduje.",
   "ctx.fillImage.clipboardEmpty": "Iškarpinėje nėra vaizdo: nukopijuok kurį nors ir bandyk dar kartą.",
   "ctx.fillImage.failed": "Nepavyko įdėti šios nuotraukos į figūrą.",
+  "props.group.look": "Išvaizda",
+  "props.group.arrange": "Išdėstymas",
+  "props.group.behavior": "Elgsena",
+  "props.group.aiHelp": "DI pagalba",
+  "props.spaceEvenly": "Paskirstyti tolygiai",
+  "props.spaceEvenly.already": "Jie jau buvo vienodais tarpais",
 };

@@ -2660,4 +2660,10 @@ export const et: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Vajuta kohe Ctrl+V (või ⌘V): kopeeritud pilt läheb kujundi sisse.",
   "ctx.fillImage.clipboardEmpty": "Lõikelaual pole pilti: kopeeri üks ja proovi uuesti.",
   "ctx.fillImage.failed": "Ma ei saanud seda fotot kujundi sisse panna.",
+  "props.group.look": "Välimus",
+  "props.group.arrange": "Paigutus",
+  "props.group.behavior": "Käitumine",
+  "props.group.aiHelp": "Tehisintellekti abi",
+  "props.spaceEvenly": "Jaota ühtlaselt",
+  "props.spaceEvenly.already": "Need olid juba ühtlaste vahedega",
 };

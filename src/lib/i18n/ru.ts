@@ -2657,4 +2657,10 @@ export const ru: Record<TranslationKey, string> = {
   "ctx.fillImage.clipboardAsk": "Нажми Ctrl+V (или ⌘V) сейчас: скопированное изображение попадёт внутрь фигуры.",
   "ctx.fillImage.clipboardEmpty": "В буфере обмена нет изображения: скопируй его и попробуй ещё раз.",
   "ctx.fillImage.failed": "Не получилось поместить это фото внутрь фигуры.",
+  "props.group.look": "Вид",
+  "props.group.arrange": "Расположение",
+  "props.group.behavior": "Поведение",
+  "props.group.aiHelp": "Помощь ИИ",
+  "props.spaceEvenly": "Распределить равномерно",
+  "props.spaceEvenly.already": "Они уже были на равном расстоянии",
 };

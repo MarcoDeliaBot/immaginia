@@ -127,3 +127,10 @@ banco/**/revisione.html
 # seicento file di roba rigenerabile intorno a 478 righe di lavoro vero.
 .next-riempi
 .next-riempi-check
+
+# Fusione della notte del 23/8 (sei rami, un cantiere): la build isolata di
+# `fusione3` vive in `.next-f3`, cosi' non calpesta la `.next` del canonico ne'
+# quelle degli altri cantieri. ⚠️ Serve anche perche' `next build` con
+# NEXT_DIST_DIR RISCRIVE tsconfig.json aggiungendo `.next-f3/types`: la cartella
+# resta fuori dal commit, e il tsconfig si rimette com'era prima di committare.
+.next-f3
