@@ -725,6 +725,13 @@ export const AiSidebar = ({
               <Button
                 disabled={generate.isPending}
                 type="submit"
+                // ⚠️ Un gancio di prova, non un'etichetta: il testo del
+                // pulsante è `t("ai.generate")` e cambia in trentadue lingue.
+                // Una prova agganciata a quella parola diventerebbe rossa il
+                // giorno in cui qualcuno traduce meglio — è successo il 27/7
+                // col menu delle schede, e non aveva prodotto un errore, solo
+                // un `TimeoutError` in CI un'ora dopo.
+                data-testid="ai-genera"
                 className="w-full grad-magia text-primary-foreground hover:brightness-105"
               >
                 {generate.isPending ? (
