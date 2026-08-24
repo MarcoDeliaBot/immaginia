@@ -22,6 +22,8 @@ async function fixture({
   stagingSegnale = false,
   stagingProveRosse = false,
   stagingSegreti = false,
+  conferma = '',
+  commitDopoStaging = '',
 } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), 'immaginia-publish-test-'));
   const repo = path.join(root, 'repo');
@@ -30,10 +32,15 @@ async function fixture({
   const events = path.join(root, 'events.log');
   const semaforoEvents = path.join(root, 'events-semaforo.log');
   const workflowFile = path.join(root, 'quality.yml');
+  // HEAD non e' piu' una costante: sta in un file, e il finto `staging` puo'
+  // riscriverlo a meta' corsa. E' l'altro agente che committa mentre i
+  // controlli girano.
+  const headFile = path.join(root, 'head');
   await Promise.all([mkdir(repo), mkdir(bin), mkdir(stateDir)]);
   await writeFile(events, '', 'utf8');
   await writeFile(semaforoEvents, '', 'utf8');
   await writeFile(workflowFile, workflow, 'utf8');
+  await writeFile(headFile, 'abc1234\n', 'utf8');
 
   await executable(path.join(bin, 'git'), `#!/usr/bin/env bash
 set -Eeuo pipefail
@@ -44,11 +51,11 @@ case "\${1:-} \${2:-}" in
   "fetch --prune") printf 'fetch\\n' >> "$FAKE_EVENTS" ;;
   "merge-base --is-ancestor") ;;
   "rev-list --count") printf '%s\\n' "$FAKE_AHEAD" ;;
-  "show HEAD:.github/workflows/quality.yml") cat "$FAKE_WORKFLOW" ;;
+  "show "*) cat "$FAKE_WORKFLOW" ;;
   "log --oneline") printf 'abc1234 prova locale\\n' ;;
   "diff --stat") printf ' file | 1 +\\n' ;;
-  "push origin") printf 'push\\n' >> "$FAKE_EVENTS" ;;
-  "rev-parse HEAD") printf 'abc1234\\n' ;;
+  "push origin") printf 'push %s\\n' "\${3:-}" >> "$FAKE_EVENTS" ;;
+  "rev-parse HEAD") cat "$FAKE_HEAD_FILE" ;;
   *) printf 'git finto: argomenti inattesi: %s\\n' "$*" >&2; exit 90 ;;
 esac
 `);
@@ -83,15 +90,31 @@ exit 1`
             ? `printf 'connessione: postgres://utente:password@db.example.com/neondb\\n'
 printf ' PAT img_pat_${'C'.repeat(43)} Bearer abcdefghijklmnopqrstuvwxyz12\\n'`
             : '';
+    const spostaHead =
+      name === 'staging' && commitDopoStaging
+        ? `printf '${commitDopoStaging}\\n' > "$FAKE_HEAD_FILE"`
+        : '';
     await executable(helpers[name], `#!/usr/bin/env bash
 set -Eeuo pipefail
 printf '${name}\\n' >> "$FAKE_EVENTS"
 if [[ -e "$FAKE_SEMAFORO" ]]; then printf '${name}\\n' >> "$FAKE_SEMAFORO_EVENTS"; fi
 ${name === 'backup' ? "printf 'BACKUP_OK=finto\\n'" : ''}
+${spostaHead}
 ${name === 'staging' && stagingFallisce ? 'exit 1' : ''}
 ${extraStaging}
 `);
   }
+
+  // Il passo [4/4] chiede a `/api/health` chi sta rispondendo: da una prova non
+  // si telefona a Vercel. Qui si registra soltanto con quale commit e' stato
+  // chiamato, che e' l'unica cosa che queste prove devono sapere.
+  const verifica = path.join(root, 'verifica-finta.mjs');
+  await writeFile(
+    verifica,
+    "import { appendFileSync } from 'node:fs';\n"
+      + "appendFileSync(process.env.FAKE_EVENTS, `verifica ${process.argv.slice(2).join(' ')}\\n`);\n",
+    'utf8',
+  );
 
   const stateFile = path.join(stateDir, 'last-daily-push');
   if (state) {
@@ -111,6 +134,7 @@ ${extraStaging}
     IMMAGINIA_PUBLISH_BACKUP: helpers.backup,
     IMMAGINIA_PUBLISH_STATE_DIR: stateDir,
     IMMAGINIA_PUBLISH_SEMAFORO: new URL('./semaforo-pubblicazione.mjs', import.meta.url).pathname,
+    IMMAGINIA_PUBLISH_VERIFICA: verifica,
     // Voce 182: il generatore di report VERO, quello che ripulisce il log e
     // scrive la scheda della corsa. Le prove qui sotto ne verificano il lavoro
     // attraverso la pubblicazione, come farebbe la macchina.
@@ -126,12 +150,14 @@ ${extraStaging}
     FAKE_SEMAFORO: path.join(stateDir, 'pubblicazione-in-corso'),
     FAKE_SEMAFORO_EVENTS: semaforoEvents,
     FAKE_WORKFLOW: workflowFile,
+    FAKE_HEAD_FILE: headFile,
     FAKE_QUALITY_STATE: 'active',
   };
 
   return {
     events,
     semaforoEvents,
+    headFile,
     root,
     stateFile,
     semaforo: path.join(stateDir, 'pubblicazione-in-corso'),
@@ -139,7 +165,7 @@ ${extraStaging}
       return spawnSync('/usr/bin/bash', [source, ...args], {
         encoding: 'utf8',
         env,
-        input: '',
+        input: conferma,
       });
     },
   };
@@ -332,4 +358,48 @@ test('le prove rosse arrivano col file, il controllo e il messaggio esatti', asy
   const prova = report.proveFallite[0];
   assert.equal(prova.file, 'e2e/smoke-elaborazione.mjs');
   assert.match(prova.nome, /addImage su un indirizzo irraggiungibile torna false/);
+});
+
+// ── IL COMMIT SI SIGILLA ALL'INIZIO (24/8) ───────────────────────────────────
+// Si collauda l'auto numero 7 e al cancello deve uscire QUELLA, non quella che
+// nel frattempo e' arrivata in fondo alla fila. Fra la prima lettura di HEAD e
+// il push passano i controlli, lo staging e il backup: decine di minuti in cui
+// un altro agente puo' committare sullo stesso `main` locale. Se il push
+// spedisse `HEAD:main`, andrebbe online codice che nessun cancello ha guardato
+// — e il registro direbbe che era tutto verde.
+//
+// Qui il finto `staging` fa esattamente quello: committa sotto, a meta' corsa.
+
+test('se un altro agente committa durante i controlli, il push si rifiuta e lo dice', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\n', commitDopoStaging: 'def5678' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily');
+  const eventi = await readFile(f.events, 'utf8');
+
+  assert.notEqual(result.status, 0, 'un commit arrivato sotto deve fermare la pubblicazione');
+  // Il messaggio porta TUTTI E DUE i numeri: chi legge deve capire in un colpo
+  // che cosa era stato collaudato e che cosa c'e' adesso.
+  assert.match(result.stderr, /abc1234/, 'manca il commit sigillato nel messaggio');
+  assert.match(result.stderr, /def5678/, 'manca il commit sopraggiunto nel messaggio');
+  // E soprattutto: non si "aggiusta" spingendo il commit nuovo.
+  assert.doesNotMatch(eventi, /push/, 'nessun push doveva partire');
+  assert.doesNotMatch(eventi, /verifica/, 'senza push non si verifica niente online');
+  assert.doesNotMatch(result.stdout, /PUSH_OK/);
+  assert.equal(existsSync(f.stateFile), false, 'senza push il marker giornaliero non si scrive');
+});
+
+test('senza movimenti si spinge il commit sigillato, mai la parola HEAD', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily');
+  const eventi = await readFile(f.events, 'utf8');
+
+  assert.equal(result.status, 0, result.stderr);
+  // `HEAD:main` si risolve nell'istante della spinta: il bersaglio deve essere
+  // il numero, non il segnaposto, anche quando nessuno ha toccato niente.
+  assert.match(eventi, /push abc1234:main/, `bersaglio del push sbagliato:\n${eventi}`);
+  assert.doesNotMatch(eventi, /push HEAD:main/, 'il push non deve spedire la parola HEAD');
+  assert.match(result.stdout, /PUSH_OK=abc1234/);
+  assert.match(eventi, /verifica --commit abc1234/, 'il passo [4/4] deve guardare il commit sigillato');
+  assert.equal(await readFile(f.stateFile, 'utf8'), `${fixedDate}\n`);
 });
