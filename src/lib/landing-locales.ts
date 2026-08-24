@@ -1104,6 +1104,23 @@ export const localizeLandingHtml = (
     code === "it_it"
       ? html.replaceAll(" data-solo-it", "")
       : html.replaceAll(/<a href="[^"]*" data-solo-it>[^<]*<\/a>\s*/g, "");
+  // ── IL LINK ALLA PAGINA DEGLI ASSISTENTI AI (24/8) ────────────────────────
+  // `/integrazioni` esiste in DUE lingue: italiano e inglese (`/integrations`).
+  // Sulla home italiana resta com'è; su TUTTE le altre si toglie, per la
+  // stessa ragione di `data-solo-it` qui sopra — un'etichetta che porta a una
+  // pagina in un'altra lingua promette una cosa che il clic non mantiene.
+  // ⚠️ La variante inglese NON si scrive qui: per ogni lingua tranne
+  // l'italiano `applicaEditorialeCompleto` RICOSTRUISCE il footer da capo
+  // (vedi il commento sul link alla roadmap in `localized-landing.tsx`, che ha
+  // pagato lo stesso errore), quindi il link inglese sta là, nel footer
+  // ricostruito, sotto `en_us`.
+  html =
+    code === "it_it"
+      ? html.replaceAll(" data-integrazioni", "")
+      : html.replaceAll(
+          /<a href="\/integrazioni" data-integrazioni>[^<]*<\/a>\s*/g,
+          "",
+        );
   html = html
     .replace(
       "Editor grafico italiano • AI inclusa",

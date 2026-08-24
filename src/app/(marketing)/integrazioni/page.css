@@ -1,0 +1,68 @@
+/* integrazioni — stili pagina (condivisi da /integrazioni e /integrations).
+   Prefisso `ai-` per non pestare le classi `qa-` di /rimuovi-sfondo: in Next
+   ogni CSS importato è globale, e due rotte che ridefiniscono la stessa classe
+   divergerebbero in silenzio. I colori passano TUTTI dai token di
+   immaginia-landing.css. */
+
+.ai-nav { position: sticky; top: 0; z-index: 30; background: color-mix(in oklab, var(--carta) 84%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+.ai-nav .inner { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.ai-nav .crumb { font-family: var(--font-mono); font-size: 12px; color: var(--faint); margin-left: 12px; }
+
+.ai-hero { text-align: center; padding-block: clamp(40px, 6vw, 68px) 30px; position: relative; overflow: hidden; }
+.ai-hero::before { content: ''; position: absolute; inset: -30% 20% auto 20%; height: 70%; background: radial-gradient(50% 60% at 50% 0, var(--magia-softer), transparent 70%); }
+.ai-hero > * { position: relative; z-index: 1; }
+.ai-hero h1 { max-width: 18ch; margin: 16px auto; }
+.ai-hero h1 .em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--magia); }
+.ai-hero .lead { margin: 0 auto; }
+.ai-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+
+.ai-sec { padding-block: clamp(52px, 7vw, 84px); }
+.ai-sec-bordo { border-top: 1px solid var(--border); }
+.ai-sec-testa { text-align: center; max-width: 46ch; margin: 0 auto 40px; }
+.ai-sec-testa .lead { margin: 12px auto 0; }
+
+.ai-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.ai-step { text-align: center; }
+.ai-step .n { font-family: var(--font-display); font-weight: 700; font-size: 15px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 14px; background: var(--magia-soft); color: var(--magia); }
+.ai-step h3 { margin-bottom: 6px; }
+.ai-step p { color: var(--muted); font-size: 14.5px; max-width: 34ch; margin: 0 auto; }
+
+.ai-strade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 960px; margin: 0 auto; }
+.ai-carta { background: var(--surface); border: 1px solid var(--border-2); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); padding: 28px; }
+.ai-carta h3 { margin-bottom: 10px; }
+.ai-carta p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+.ai-carta-quieta { box-shadow: none; }
+.ai-permessi-titolo { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); margin-top: 18px; }
+.ai-permessi { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ai-permessi li { font-size: 15px; line-height: 1.55; padding-left: 26px; position: relative; }
+.ai-permessi li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--magia); font-weight: 700; }
+.ai-guida { color: var(--magia); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Il riquadro del limite: visibile, non nascosto in fondo. Scintilla, non
+   rosso: è un confine dichiarato, non un errore. */
+.ai-limite { max-width: 960px; margin: 22px auto 0; background: var(--scintilla-soft); border: 1px solid color-mix(in oklab, var(--scintilla) 45%, transparent); border-radius: var(--radius-lg); padding: 24px 28px; }
+.ai-limite h3 { margin-bottom: 8px; }
+.ai-limite p { color: var(--fg); font-size: 15px; line-height: 1.6; margin: 0; }
+
+.ai-non-puo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 960px; margin: 0 auto; }
+
+.ai-faq { max-width: 760px; margin: 0 auto; }
+.ai-faq details { border-top: 1px solid var(--border); padding: 18px 0; }
+.ai-faq details[open] summary .plus { transform: rotate(45deg); }
+.ai-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.ai-faq summary::-webkit-details-marker { display: none; }
+.ai-faq .plus { flex: none; width: 22px; height: 22px; color: var(--magia); transition: transform .2s; }
+.ai-faq p { color: var(--muted); margin: 12px 0 0; font-size: 15px; line-height: 1.6; }
+
+.ai-chiusura { background: var(--ink); border-radius: var(--radius-lg); padding: clamp(40px, 6vw, 64px); text-align: center; position: relative; overflow: hidden; }
+.ai-chiusura::before { content: ''; position: absolute; inset: auto -10% -70% 40%; width: 55%; height: 130%; background: radial-gradient(circle, color-mix(in oklab, var(--magia) 55%, transparent), transparent 68%); }
+.ai-chiusura > * { position: relative; }
+.ai-chiusura h2 { color: var(--carta); }
+.ai-chiusura .lead { color: color-mix(in oklab, var(--carta) 78%, var(--magia)); margin: 14px auto 28px; }
+
+.ai-piede { padding-block: 44px; }
+.ai-piede-meta { color: color-mix(in oklab, var(--carta) 55%, var(--ink)); }
+
+@media (max-width: 780px) {
+  .ai-steps, .ai-strade, .ai-non-puo { grid-template-columns: 1fr; }
+}

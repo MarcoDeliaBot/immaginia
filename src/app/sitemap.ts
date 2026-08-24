@@ -75,6 +75,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/sottotitoli`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/video`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/converti-video-audio`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    // La vetrina del collegamento AI (24/8): due lingue VERE (it/en), ognuna
+    // dichiara l'altra come alternativa. Le altre trenta restano da fare.
+    {
+      url: `${SITE}/integrazioni`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: {
+        languages: { it: `${SITE}/integrazioni`, en: `${SITE}/integrations` },
+      },
+    },
+    {
+      url: `${SITE}/integrations`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: {
+        languages: { it: `${SITE}/integrazioni`, en: `${SITE}/integrations` },
+      },
+    },
     { url: `${SITE}/demo`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/sign-up`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
