@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **23 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **24 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,45 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+## 24 agosto 2026 — sette voci chiuse, quattro rifatte sulle verifiche di Marco, e le carte riallineate
+
+**Il fatto.** Marco ha verificato sul vivo le sette voci dell'editor chiuse
+nella mattinata e ne ha rifiutate quattro: il QR si scaricava invece di
+mostrarsi a schermo, i bottoni Raggruppa/Separa non esistevano davvero (props
+mai passate: un bottone dichiarato e mai montato), le etichette dei livelli
+comparivano solo senza anteprima, e il riempimento grigio dei frame vuoti non
+era il pittogramma chiesto. Tutte e quattro rifatte e pubblicate in
+`b57d0b37`, con l'anteprima social riparata (*og.png* a 427 KB superava il
+limite di 300 KB di WhatsApp, che ripiegava su una miniatura sgranata: ora
+*og.jpg* a 94 KB, stessa immagine 1200×630).
+
+**Due trabocchetti misurati, non immaginati.** Il primo: le immagini SVG da
+data-URL passano da `fabric.util.loadImageInDom`, che le appende a un
+contenitore da **1 pixel** — col `max-width` del CSS l'immagine risulta larga
+1 px e il pattern nasce rotto, coprendo un angolo della cornice. Il segnaposto
+ora è **dipinto su canvas**: sincrono, alle misure vere, rigenerato al
+ridimensionamento. Prova `e2e/test-cornice-inchiostro.mjs` portata sul nuovo
+fondo crema `#f5efe6` (lontano dai grigi neutri del canvas che falsavano il
+conteggio): **21/21**. Il secondo: la pagina dell'editor aperta da prima della
+pubblicazione continua a girare col codice vecchio — la verifica di Marco
+mostrava i bottoni assenti mentre il bundle li conteneva; il rimedio non è
+codice, è saperlo.
+
+**La domanda giusta («hai aggiornato tutte le roadmap?») ha scoperto il debito
+vero.** Le chiusure di 166, 167, 187 e 190 erano restate scritte solo nel
+codice: ROADMAP.md, DOVE-SIAMO, STATO.html e la pagina pubblica le
+promettevano ancora — e rileggendo i criteri di accettazione, due voci non
+erano nemmeno complete. La **190** ora passa davvero da `trackClientError`
+(porta unica, cancellino della 181, progetto e stato HTTP nel contesto; in
+Admin entra nel conteggio errori client); la **187** ora ha lo stesso
+pittogramma nelle anteprime dei pannelli (componente condiviso
+`segnaposto-svg.tsx`) e **nell'export non va** — escluso dal canvas vivo e dal
+render delle pagine, col flag che viaggia nel progetto (chiave di
+serializzazione 59). Chiuse su tutte le superfici in `f183b7ce`: coda
+rinumerata (**112 → 108 aperte**), CODA_CANONICA → CHIUSE con sette frasi
+sorvegliate, cinque promesse spostate in «delivered» sulla pagina pubblica e
+nella colonna «disponibile» in en e it. Gate: **940/940**.
 
 ## 23 agosto 2026 — lo scrivano: la lista smette di dire «da fare» per roba fatta
 

@@ -71,7 +71,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "19 August 2026",
+  dataAggiornamento: "24 August 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -102,6 +102,11 @@ const en: ContenutiRoadmap = {
     "Boards, comments, reviews, versions and protected links for working together",
     "Gallery, portfolio, profiles, structured critique and discovery tools",
     "Installable PWA, mobile interface, dark theme and multilingual support",
+    "Sharing a project on WhatsApp with a ready review link, straight from the Share menu",
+    "A project QR code shown on screen from the Share menu, with optional PNG download",
+    "Layer names visible in the Layers panel, with custom renaming",
+    "Grouping and ungrouping straight from the Layers panel",
+    "Save status at a glance: saved, saving or failed, with one-click retry",
   ],
   inCorso: [
     "Keeping the public roadmap concise and professional, free of personal data, internal financials and confidential operating instructions",
@@ -174,7 +179,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "19 agosto 2026",
+  dataAggiornamento: "24 agosto 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -205,6 +210,11 @@ const it: ContenutiRoadmap = {
     "Bacheche, commenti, revisioni, versioni e collegamenti protetti per collaborare",
     "Galleria, portfolio, profili, critica strutturata e strumenti di scoperta",
     "PWA installabile, interfaccia mobile, tema scuro e supporto multilingue",
+    "Condividere un progetto su WhatsApp col link di revisione pronto, dal menu Condividi",
+    "Il QR del progetto mostrato a schermo dal menu Condividi, con download PNG facoltativo",
+    "I nomi dei livelli visibili nel pannello Livelli, con rinomina personale",
+    "Raggruppare e separare direttamente dal pannello Livelli",
+    "Lo stato del salvataggio a colpo d'occhio: salvato, in corso o non riuscito, con riprova immediata",
   ],
   inCorso: [
     "Rendere la roadmap pubblica sintetica, professionale e priva di dati personali, economici interni o istruzioni operative riservate",
