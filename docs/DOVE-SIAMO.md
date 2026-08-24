@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **147** | **29** | **95** | **1** | **22** | **102** | **45** |
+| **149** | **31** | **95** | **1** | **22** | **104** | **45** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -180,9 +180,11 @@
 | **145** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
 | **146** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
 | **147** | 🟡 **PARZIALE** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
+| **148** | 🔴 **NON INIZIATA** | 🤖 Io | **213** | **La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*** | Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla. |
+| **149** | 🔴 **NON INIZIATA** | 🤖 Io | **214** | **Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*** | QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 147 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 149 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1687,6 +1689,26 @@
 **Prossimo passo:** I pixel sono giusti; manca il nome.
 
 **Confine completo:** Stato: 🟡 PARZIALE — 42 righe su 48 convertite il 23/8 (9e373cb7 → 084353df → 3e94ba81); il ruolo --su-scuro esiste. Tipi: 🔧 miglioramento tecnico. NON E' UN DIFETTO A SCHERMO, ed e' importante dirlo: sono 48 righe che usano un token di testo (--primary-foreground, bianco puro nei due temi) come velo chiaro sopra fondi scuri e fissi. I pixel sono giusti; manca il nome. Tre gruppi, censiti riga per riga nel rapporto dei gemelli, §4a: le pagine pubbliche su bg-[#0f1115] (attestato, invito, changelog, genera-immagini, tool-landing), le due carte a gradiente viola del cruscotto (resume-card, quest-panel, editor-onboarding) dove il gradiente e' scritto in chiaro e il commento del codice dice che resta identico nei due temi apposta, e il pomello dei sette interruttori. ⚠️ Il ruolo «giusto» di oggi sarebbe un peggioramento: mettere bg-background al pomello lo farebbe diventare un dischetto scuro su una pista grigia, perche' di notte --background e' inchiostro. Quindi non si tocca finche' il ruolo nuovo non esiste. Criteri di accettazione: un token dichiarato in globals.css per «velo chiaro su superficie scura», con il suo valore nei due temi; le 48 righe passate a quel nome; check:grafica fermo o migliore. Collegamenti: i tre gemelli riparati il 22/8, la revisione grafica. ⚠️ AGGIORNATA IL 23/8: il ruolo esiste. --su-scuro è in src/app/globals.css:151 (terna HSL, fuori dai due temi apposta) ed è esposto in tailwind.config.ts:82; 42 classi in 10 file sono migrate. ⚠️ La forma non è un dettaglio: dichiararlo come colore intero e consumarlo con var(...) gli farebbe perdere tutte le classi con l'alfa, in silenzio — misurato con Tailwind 3.4.19. Residuo misurato il 23/8: due soli usi di primary-foreground come fondo, anteprima-grande.tsx:310 e wordmark.tsx:34, da censire contro la premessa «fondo scuro fisso»; gli altri undici sono text-primary-foreground, cioè l'uso proprio del token.
+
+---
+
+### 148 · 213 · La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla.
+
+**Confine completo:** Stato: 🔴 REGISTRATA, non riprodotta. Tipi: 🐛 correzione bug. ⛔ Non è la #196 (le anteprime «Aa» dei riquadri del pannello, chiusa il 22/8) né la #204 (la lente dei pixel sulla tela vera): quelle due misurano il DISEGNO, questa riguarda il giro salva → chiudi → riapri, che nessuna prova percorre. QUELLO CHE HO LETTO, non supposto: textTexture è fra le chiavi salvate (src/features/editor/serialization-keys.ts:39), quindi il nome della trama entra davvero nel progetto — non è un difetto di salvataggio. Il sospetto sta nel ripristino, in tre passi: (a) text-effects.ts:77-82 — al salvataggio toObject sostituisce il fill col colore, voluto e corretto (evita di scrivere il motivo come PNG in chiaro dentro ogni salvataggio); (b) text-effects.ts:775-777 — al caricamento senzaTracciatiDelTesto cancella fill quando c'è textTexture; (c) text-effects.ts:592-596 — applyTextTexture legge poi baseFill(t) per ricordare il colore vero, ma quel colore è già stato cancellato al passo (b), quindi ricorda il ripiego. E soprattutto text-effects.ts:795: void applyTextTexture(o, texture) — la funzione è asincrona e nessuno l'aspetta, come il codice stesso dichiara nei suoi commenti (text-texture-motivi.ts:15-19: prezzo accettato per non sforare i 1.676.000 byte). L'IPOTESI DA PROVARE: se il salvataggio automatico scatta prima che la promessa si risolva, si salva il testo a tinta unita e la trama è persa per sempre. Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla. ⛔ Regola 8: si riproduce e si misura, la correzione la autorizza Marco. Collegamenti: #196, #204, #214.
+
+---
+
+### 149 · 214 · Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti.
+
+**Confine completo:** Stato: 🔴 REGISTRATA, causa non trovata. Tipi: 🐛 correzione bug. QUELLO CHE HO GIÀ ESCLUSO leggendo il codice: il bottone «Punti» del pannello non è diverso dagli altri tre (stesso map su TEXT_TEXTURES, property-sections.tsx:597); il valore è coerente ({ value: "puntini", label: "Punti" }, text-effects.ts:512); il motivo non gira a vuoto (parametriMotivo dà passo: 7, mai zero, text-effects.ts:533). LE DUE PISTE APERTE, in ordine: (a) nella schermata di Marco la barra contestuale fluttuante dell'oggetto selezionato cade esattamente sopra la scritta PUNTI e può intercettare il clic; (b) i quattro riquadri di testo si sovrappongono e il clic prende sempre quello più in alto nello z-order. ⛔ QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. Il database non è raggiungibile dal Linux — .env.local è vuoto, zero righe — quindi la misura è ferma finché non arriva una via d'accesso. Criteri di accettazione: i quattro testi si selezionano tutti con un clic, provato in browser; e il rapporto dice quale delle due piste era il motivo, non «è a posto». Collegamenti: #213 (stessa segnalazione), #196, #204.
 
 ---
 
