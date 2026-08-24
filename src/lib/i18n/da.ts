@@ -1045,7 +1045,7 @@ export const da: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp åbnet med linket.",
   "navbar.shareQR": "QR-kode for projektet",
   "navbar.shareQROk": "QR downloadet.",
-  "navbar.shareQRDownload": "Download PNG",
+  "navbar.shareQRDownload": "Hent PNG",
   "navbar.shareError": "Deling fejlede.",
   "social.like": "Synes godt om",
   "social.like.login": "Log ind for at synes godt om",
