@@ -753,7 +753,16 @@ export const QrSidebar = ({
                     // differenza si scopre dopo averlo messo su una foto.
                     bcMode === "artistic" && !bcConfig.backgroundColor
                       ? "bg-[repeating-conic-gradient(#e5e7eb_0_25%,#fff_0_50%)] bg-[length:16px_16px]"
-                      : "bg-white",
+                      // ⚠️ `carta-codice` e NON una superficie del tema: e' la
+                      // carta su cui il codice viene letto. `JsBarcode` disegna
+                      // gia' sul bianco pieno (`background`, riga 183) e il
+                      // riquadro attorno deve
+                      // CONTINUARE quel bianco: se seguisse il tema, di notte
+                      // l'anteprima sarebbe un rettangolo bianco incollato su un
+                      // fondo scuro e non direbbe piu' come viene il codice sulla
+                      // carta. E' lo stesso motivo per cui lo scacchiere qui
+                      // sopra esiste — distinguere «trasparente» da «bianco».
+                      : "bg-carta-codice",
                   )}
                 >
                   {bcMode === "artistic" ? (

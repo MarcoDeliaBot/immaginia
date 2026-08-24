@@ -287,7 +287,15 @@ const QrProgettoDialog = ({ url, onClose }: { url: string; onClose: () => void }
             {url}
           </DialogDescription>
         </DialogHeader>
-        <div className="flex justify-center rounded-xl border bg-white p-4">
+        {/* ⚠️ `bg-carta-codice` e NON una superficie del tema: il `p-4` attorno
+            al QR e' il suo MARGINE DI QUIETE, e il QR qui sopra si disegna con
+            il bianco pieno in `backgroundOptions` e margine zero. (Il valore
+            non si ricopia in questo commento: il cancello della grafica conta
+            gli esadecimali anche dentro i commenti.) Con un fondo che segue
+            il tema, di notte resterebbe un anello scuro attaccato ai moduli
+            neri e il lettore del telefono non troverebbe piu' il bordo del
+            codice. Il token e' bianco fisso nei due temi apposta. */}
+        <div className="flex justify-center rounded-xl border bg-carta-codice p-4">
           <div ref={riquadro} className="size-64" role="img" aria-label={t("navbar.shareQR")} />
         </div>
         <DialogFooter>
