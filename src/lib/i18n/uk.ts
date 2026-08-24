@@ -629,6 +629,8 @@ export const uk: Record<TranslationKey, string> = {
   // ── Шари (додатково) ──
   "layers.renameHint": "Двічі клікни, щоб перейменувати",
   "layers.rename": "Перейменувати шар",
+  "layers.group": "Згрупувати",
+  "layers.ungroup": "Розгрупувати",
   "layers.type.text": "Текст",
   "layers.type.image": "Зображення",
   "layers.type.video": "Відео",
@@ -1043,6 +1045,7 @@ export const uk: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp відкрито з посиланням.",
   "navbar.shareQR": "QR-код проєкту",
   "navbar.shareQROk": "QR завантажено.",
+  "navbar.shareQRDownload": "Завантажити PNG",
   "navbar.shareError": "Не вдалося поділитися.",
   "social.like": "Подобається",
   "social.like.login": "Увійди, щоб уподобати",

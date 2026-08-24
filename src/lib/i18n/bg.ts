@@ -629,6 +629,8 @@ export const bg: Record<TranslationKey, string> = {
   // ── Слоеве (допълнителни) ──
   "layers.renameHint": "Щракни двукратно за преименуване",
   "layers.rename": "Преименувай слоя",
+  "layers.group": "Групирай",
+  "layers.ungroup": "Разгрупирай",
   "layers.type.text": "Текст",
   "layers.type.image": "Изображение",
   "layers.type.video": "Видео",
@@ -1043,6 +1045,7 @@ export const bg: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp отворен с линка.",
   "navbar.shareQR": "QR код на проекта",
   "navbar.shareQROk": "QR изтеглен.",
+  "navbar.shareQRDownload": "Изтегли PNG",
   "navbar.shareError": "Споделянето се провали.",
   "social.like": "Харесай",
   "social.like.login": "Влез, за да харесаш",

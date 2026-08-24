@@ -626,6 +626,8 @@ export const fr: Record<TranslationKey, string> = {
   // ── Calques (extra) ──
   "layers.renameHint": "Double-cliquez pour renommer",
   "layers.rename": "Renommer le calque",
+  "layers.group": "Grouper",
+  "layers.ungroup": "Dissocier",
   "layers.type.text": "Texte",
   "layers.type.image": "Image",
   "layers.type.video": "Vidéo",
@@ -1040,6 +1042,7 @@ export const fr: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp ouvert avec le lien prêt.",
   "navbar.shareQR": "Code QR du projet",
   "navbar.shareQROk": "QR téléchargé.",
+  "navbar.shareQRDownload": "Télécharger PNG",
   "navbar.shareError": "Échec du partage.",
   "social.like": "J'aime",
   "social.like.login": "Connecte-toi pour aimer",

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     // Senza questa riga il link condiviso resta senza anteprima: Next non
     // eredita le immagini del layout radice quando la pagina dichiara il
     // proprio openGraph (audit SEO 25/7).
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

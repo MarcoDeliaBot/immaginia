@@ -626,6 +626,8 @@ export const sq: Record<TranslationKey, string> = {
   // ── Shtresa (ekstra) ──
   "layers.renameHint": "Kliko dy herë për të riemërtuar",
   "layers.rename": "Riemërto shtresën",
+  "layers.group": "Gruponi",
+  "layers.ungroup": "Çgruponi",
   "layers.type.text": "Tekst",
   "layers.type.image": "Imazh",
   "layers.type.video": "Video",
@@ -1040,6 +1042,7 @@ export const sq: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp hapur me lidhjen.",
   "navbar.shareQR": "Kodi QR i projektit",
   "navbar.shareQROk": "QR shkarkuar.",
+  "navbar.shareQRDownload": "Shkarko PNG",
   "navbar.shareError": "Ndarja dështoi.",
   "social.like": "Pëlqe",
   "social.like.login": "Hyr për të pëlqyer",

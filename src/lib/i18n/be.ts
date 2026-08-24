@@ -629,6 +629,8 @@ export const be: Record<TranslationKey, string> = {
   // ── Слаі (дадаткова) ──
   "layers.renameHint": "Двойчы націсні, каб пераназваць",
   "layers.rename": "Пераназваць слой",
+  "layers.group": "Згрупаваць",
+  "layers.ungroup": "Разгрупаваць",
   "layers.type.text": "Тэкст",
   "layers.type.image": "Выява",
   "layers.type.video": "Відэа",
@@ -1043,6 +1045,7 @@ export const be: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp адкрыты са спасылкай.",
   "navbar.shareQR": "QR-код праекта",
   "navbar.shareQROk": "QR спампаваны.",
+  "navbar.shareQRDownload": "Спампаваць PNG",
   "navbar.shareError": "Не ўдалося падзяліцца.",
   "social.like": "Падабаецца",
   "social.like.login": "Увайдзі, каб паставіць адзнаку",

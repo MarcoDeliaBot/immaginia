@@ -49,7 +49,7 @@ export async function generateMetadata({
       // Next non eredita le immagini del layout radice quando la pagina
       // definisce il proprio openGraph: senza, condividere una categoria di
       // modelli non mostrava alcuna anteprima (audit 25/7).
-      images: ["/og.png"],
+      images: ["/og.jpg"],
     },
   };
 }

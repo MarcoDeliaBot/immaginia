@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     url: "/changelog",
     // Next non eredita le immagini del layout radice quando la pagina
     // definisce il proprio openGraph (audit SEO 25/7).
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

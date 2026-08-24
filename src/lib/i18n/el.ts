@@ -629,6 +629,8 @@ export const el: Record<TranslationKey, string> = {
   // ── Επίπεδα (επιπλέον) ──
   "layers.renameHint": "Κάνε διπλό κλικ για μετονομασία",
   "layers.rename": "Μετονομασία επιπέδου",
+  "layers.group": "Ομαδοποίηση",
+  "layers.ungroup": "Αναίρεση ομαδοποίησης",
   "layers.type.text": "Κείμενο",
   "layers.type.image": "Εικόνα",
   "layers.type.video": "Βίντεο",
@@ -1043,6 +1045,7 @@ export const el: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "Το WhatsApp άνοιξε με τον σύνδεσμο.",
   "navbar.shareQR": "QR κωδικός έργου",
   "navbar.shareQROk": "Το QR κατέβηκε.",
+  "navbar.shareQRDownload": "Λήψη PNG",
   "navbar.shareError": "Η κοινοποίηση απέτυχε.",
   "social.like": "Μου αρέσει",
   "social.like.login": "Συνδέσου για να πατήσεις «Μου αρέσει»",

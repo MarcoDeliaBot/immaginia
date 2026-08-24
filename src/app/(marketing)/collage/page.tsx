@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     // Next non eredita le immagini del layout radice quando la pagina dichiara
     // il proprio openGraph: senza questa riga il link resta senza anteprima.
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

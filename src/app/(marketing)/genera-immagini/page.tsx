@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     description:
       "Descrivi quello che vuoi, scegli stile e proporzioni, scarica l'immagine. Gratis e senza filigrana.",
     url: "/genera-immagini",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

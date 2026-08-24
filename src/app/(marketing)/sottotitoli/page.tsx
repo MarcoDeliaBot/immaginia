@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       "La trascrizione gira nel tuo browser: l'audio non viene caricato da nessuna parte. SRT, VTT o impressi nel video.",
     url: "/sottotitoli",
     type: "website",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

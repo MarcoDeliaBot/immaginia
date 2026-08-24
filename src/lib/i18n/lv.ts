@@ -629,6 +629,8 @@ export const lv: Record<TranslationKey, string> = {
   // ── Slāņi (papildu) ──
   "layers.renameHint": "Veic dubultklikšķi, lai pārdēvētu",
   "layers.rename": "Pārdēvēt slāni",
+  "layers.group": "Grupēt",
+  "layers.ungroup": "Atgrupēt",
   "layers.type.text": "Teksts",
   "layers.type.image": "Attēls",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const lv: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp atvērts ar saiti.",
   "navbar.shareQR": "Projekta QR kods",
   "navbar.shareQROk": "QR lejupielādēts.",
+  "navbar.shareQRDownload": "Lejupielādēt PNG",
   "navbar.shareError": "Dalīšanās neizdevās.",
   "social.like": "Patīk",
   "social.like.login": "Piesakies, lai novērtētu",

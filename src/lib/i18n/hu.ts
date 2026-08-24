@@ -629,6 +629,8 @@ export const hu: Record<TranslationKey, string> = {
   // ── Rétegek (extra) ──
   "layers.renameHint": "Kattints duplán az átnevezéshez",
   "layers.rename": "Réteg átnevezése",
+  "layers.group": "Csoportosítás",
+  "layers.ungroup": "Csoport bontása",
   "layers.type.text": "Szöveg",
   "layers.type.image": "Kép",
   "layers.type.video": "Videó",
@@ -1043,6 +1045,7 @@ export const hu: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp megnyitva a linkkel.",
   "navbar.shareQR": "A projekt QR-kódja",
   "navbar.shareQROk": "QR letöltve.",
+  "navbar.shareQRDownload": "PNG letöltése",
   "navbar.shareError": "A megosztás sikertelen.",
   "social.like": "Tetszik",
   "social.like.login": "Jelentkezz be a tetszikeléshez",

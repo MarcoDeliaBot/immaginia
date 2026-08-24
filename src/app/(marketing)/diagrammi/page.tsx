@@ -20,7 +20,7 @@ export const metadata: Metadata = {
       "Sposti una casella e la linea la segue. Sistemazione automatica a livelli, tre tipi di connettore. Gratis, senza filigrana.",
     url: "/diagrammi",
     type: "website",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

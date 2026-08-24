@@ -629,6 +629,8 @@ export const eu: Record<TranslationKey, string> = {
   // ── Geruzak (gehigarria) ──
   "layers.renameHint": "Egin klik bikoitza izena aldatzeko",
   "layers.rename": "Aldatu geruzaren izena",
+  "layers.group": "Taldekatu",
+  "layers.ungroup": "Kendu taldekatzea",
   "layers.type.text": "Testua",
   "layers.type.image": "Irudia",
   "layers.type.video": "Bideoa",
@@ -1043,6 +1045,7 @@ export const eu: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp irekia estekarekin.",
   "navbar.shareQR": "Proiektuaren QR kodea",
   "navbar.shareQROk": "QR deskargatuta.",
+  "navbar.shareQRDownload": "Deskargatu PNG",
   "navbar.shareError": "Partekatzeak huts egin du.",
   "social.like": "Atsegin dut",
   "social.like.login": "Hasi saioa atsegin dut jartzeko",

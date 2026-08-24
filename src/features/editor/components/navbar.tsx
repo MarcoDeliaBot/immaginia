@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
@@ -58,6 +58,14 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 // A CARICAMENTO DIFFERITO (29/7): la finestra «Crea nuovo» porta con se' la
 // tabella di tutti i formati, e serve solo a chi la apre. Tenerla nel pacchetto
 // iniziale voleva dire farla scaricare a chiunque apra un progetto per spostare
@@ -221,6 +229,81 @@ const MenuRow = ({
   </DropdownMenuItem>
 );
 
+// ── VOCE 167: il QR del progetto, A SCHERMO ──────────────────────────────────
+// Marco 24/8: «non si doveva scaricare il png, ma deve mostrare a schermo il
+// qrcode (magari con un popup)». Il download resta, ma DENTRO il popup, come
+// azione seconda: la primaria e' guardare e farlo inquadrare da chi ce l'ha
+// davanti. Il QR si disegna quando il popup e' montato (append), non prima:
+// cosi' non si paga la libreria finché nessuno la chiede.
+const QrProgettoDialog = ({ url, onClose }: { url: string; onClose: () => void }) => {
+  const { t } = useI18n();
+  const riquadro = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let chiuso = false;
+    void import("qr-code-styling").then(({ default: QRCodeStyling }) => {
+      if (chiuso || !riquadro.current) return;
+      new QRCodeStyling({
+        width: 256,
+        height: 256,
+        data: url,
+        dotsOptions: { color: "#000000", type: "square" as const },
+        backgroundOptions: { color: "#ffffff" },
+      }).append(riquadro.current);
+    });
+    return () => {
+      chiuso = true;
+    };
+  }, [url]);
+
+  const scarica = async () => {
+    // In demo il popup non si apre nemmeno, ma il cancello vale per la
+    // funzione che scarica: e' la regola del progetto (guardia davanti al sink).
+    if (bloccaInDemo("condividi")) return;
+    const { default: QRCodeStyling } = await import("qr-code-styling");
+    const qr = new QRCodeStyling({
+      width: 512,
+      height: 512,
+      data: url,
+      dotsOptions: { color: "#000000", type: "square" as const },
+      backgroundOptions: { color: "#ffffff" },
+    });
+    const blob = (await qr.getRawData("png")) as Blob;
+    const scaricabile = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = scaricabile;
+    a.download = "immaginia-progetto-qr.png";
+    a.click();
+    URL.revokeObjectURL(scaricabile);
+    toast.success(t("navbar.shareQROk"));
+  };
+
+  return (
+    <Dialog open onOpenChange={(aperto) => { if (!aperto) onClose(); }}>
+      <DialogContent className="sm:max-w-sm" data-testid="share-qr-dialog">
+        <DialogHeader>
+          <DialogTitle>{t("navbar.shareQR")}</DialogTitle>
+          <DialogDescription className="truncate" title={url}>
+            {url}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="flex justify-center rounded-xl border bg-white p-4">
+          <div ref={riquadro} className="size-64" role="img" aria-label={t("navbar.shareQR")} />
+        </div>
+        <DialogFooter>
+          <Button
+            variant="outline"
+            data-testid="share-qr-download"
+            onClick={() => void scarica()}
+          >
+            <Download className="size-4" /> {t("navbar.shareQRDownload")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
 export const Navbar = ({
   id,
   editor,
@@ -242,6 +325,8 @@ export const Navbar = ({
   // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
   const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
   const [sharing, setSharing] = useState(false);
+  // VOCE 167: il link del QR da MOSTRARE (il popup resta aperto finché c'e').
+  const [qrUrl, setQrUrl] = useState<string | null>(null);
   // Controllato, e solo per questo: in demo l'apertura si rifiuta. Vedi la
   // nota sul menu «Scarica» piu' sotto.
   const [exportAperto, setExportAperto] = useState(false);
@@ -304,7 +389,7 @@ export const Navbar = ({
     }
   };
 
-  // ── VOCE 167: QR del link del progetto ──────────────────────────────────────
+  // ── VOCE 167 (rifatta 24/8): il QR si MOSTRA a schermo, non si scarica ──
   const shareQR = async () => {
     if (bloccaInDemo("condividi")) return;
     setSharing(true);
@@ -319,29 +404,13 @@ export const Navbar = ({
       );
       if (!response.ok) throw new Error();
       const json = await response.json();
-      const { default: QRCodeStyling } = await import("qr-code-styling");
-      const qr = new QRCodeStyling({
-        width: 512,
-        height: 512,
-        data: json.url,
-        dotsOptions: { color: "#000000", type: "square" as const },
-        backgroundOptions: { color: "#ffffff" },
-      });
-      const blob = (await qr.getRawData("png")) as Blob;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "immaginia-progetto-qr.png";
-      a.click();
-      URL.revokeObjectURL(url);
-      toast.success(t("navbar.shareQROk"));
+      setQrUrl(json.url);
     } catch {
       toast.error(t("navbar.shareError"));
     } finally {
       setSharing(false);
     }
   };
-
 
   const onPresent = async () => {
     if (!editor) return;
@@ -1212,6 +1281,9 @@ export const Navbar = ({
           images={presenterImages}
           onClose={() => setPresenterImages(null)}
         />
+      )}
+      {qrUrl && (
+        <QrProgettoDialog url={qrUrl} onClose={() => setQrUrl(null)} />
       )}
     </nav>
   );

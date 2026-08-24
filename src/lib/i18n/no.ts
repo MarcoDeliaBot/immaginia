@@ -629,6 +629,8 @@ export const no: Record<TranslationKey, string> = {
   // ── Lag (ekstra) ──
   "layers.renameHint": "Dobbeltklikk for å gi nytt navn",
   "layers.rename": "Gi laget nytt navn",
+  "layers.group": "Grupper",
+  "layers.ungroup": "Opphev gruppering",
   "layers.type.text": "Tekst",
   "layers.type.image": "Bilde",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const no: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp åpnet med lenken.",
   "navbar.shareQR": "QR-kode for prosjektet",
   "navbar.shareQROk": "QR lastet ned.",
+  "navbar.shareQRDownload": "Last ned PNG",
   "navbar.shareError": "Deling mislyktes.",
   "social.like": "Lik",
   "social.like.login": "Logg inn for å like",

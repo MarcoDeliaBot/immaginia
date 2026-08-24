@@ -629,6 +629,8 @@ export const sl: Record<TranslationKey, string> = {
   // ── Layers (extra) ──
   "layers.renameHint": "Dvoklik za preimenovanje",
   "layers.rename": "Preimenuj plast",
+  "layers.group": "Združi",
+  "layers.ungroup": "Razdruži",
   "layers.type.text": "Besedilo",
   "layers.type.image": "Slika",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const sl: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp odprt s povezavo.",
   "navbar.shareQR": "QR koda projekta",
   "navbar.shareQROk": "QR prenesena.",
+  "navbar.shareQRDownload": "Prenesi PNG",
   "navbar.shareError": "Deljenje ni uspelo.",
   "social.like": "Všeč mi je",
   "social.like.login": "Prijavi se za všeček",

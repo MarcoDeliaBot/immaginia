@@ -629,6 +629,8 @@ export const mt: Record<TranslationKey, string> = {
   // ── Saffi (extra) ──
   "layers.renameHint": "Ikklikkja darbtejn biex tibdel l-isem",
   "layers.rename": "Ibdel isem is-saff",
+  "layers.group": "Igruppja",
+  "layers.ungroup": "Żarma l-grupp",
   "layers.type.text": "Test",
   "layers.type.image": "Immaġni",
   "layers.type.video": "Vidjo",
@@ -1043,6 +1045,7 @@ export const mt: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp miftuħ bil-link.",
   "navbar.shareQR": "Kodi QR tal-proġett",
   "navbar.shareQROk": "QR nniedi.",
+  "navbar.shareQRDownload": "Niżżel PNG",
   "navbar.shareError": "Ixxerrar falla.",
   "social.like": "Jogħġobni",
   "social.like.login": "Idħol biex tagħti Jogħġobni",

@@ -629,6 +629,8 @@ export const fi: Record<TranslationKey, string> = {
   // ── Tasot (lisä) ──
   "layers.renameHint": "Nimeä uudelleen kaksoisnapsauttamalla",
   "layers.rename": "Nimeä taso uudelleen",
+  "layers.group": "Ryhmitä",
+  "layers.ungroup": "Pura ryhmä",
   "layers.type.text": "Teksti",
   "layers.type.image": "Kuva",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const fi: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp avattu linkillä.",
   "navbar.shareQR": "Projektin QR-koodi",
   "navbar.shareQROk": "QR ladattu.",
+  "navbar.shareQRDownload": "Lataa PNG",
   "navbar.shareError": "Jakaminen epäonnistui.",
   "social.like": "Tykkää",
   "social.like.login": "Kirjaudu tykätäksesi",

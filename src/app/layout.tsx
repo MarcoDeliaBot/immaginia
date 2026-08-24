@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     // ripiegavano sull'icona residua del template di partenza.
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "Immaginia — Create, publish and grow during the open beta.",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: "Immaginia — Create, publish and grow",
     description:
       "A complete creative studio with professional editing, AI tools and community. Every feature is free during the open beta.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
   // PWA (#49): installabile su desktop e telefono
   manifest: "/manifest.webmanifest",

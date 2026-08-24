@@ -629,6 +629,8 @@ export const ro: Record<TranslationKey, string> = {
   // ── Straturi (extra) ──
   "layers.renameHint": "Dublu clic pentru redenumire",
   "layers.rename": "Redenumește stratul",
+  "layers.group": "Grupează",
+  "layers.ungroup": "Anulează gruparea",
   "layers.type.text": "Text",
   "layers.type.image": "Imagine",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const ro: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp deschis cu linkul.",
   "navbar.shareQR": "Cod QR proiect",
   "navbar.shareQROk": "QR descărcat.",
+  "navbar.shareQRDownload": "Descarcă PNG",
   "navbar.shareError": "Partajare eșuată.",
   "social.like": "Apreciază",
   "social.like.login": "Conectează-te pentru a aprecia",

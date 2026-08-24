@@ -629,6 +629,8 @@ export const sv: Record<TranslationKey, string> = {
   // ── Lager (extra) ──
   "layers.renameHint": "Dubbelklicka för att byta namn",
   "layers.rename": "Byt namn på lager",
+  "layers.group": "Gruppera",
+  "layers.ungroup": "Avgruppera",
   "layers.type.text": "Text",
   "layers.type.image": "Bild",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const sv: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp öppnat med länken.",
   "navbar.shareQR": "QR-kod för projektet",
   "navbar.shareQROk": "QR nedladdad.",
+  "navbar.shareQRDownload": "Ladda ner PNG",
   "navbar.shareError": "Delning misslyckades.",
   "social.like": "Gilla",
   "social.like.login": "Logga in för att gilla",

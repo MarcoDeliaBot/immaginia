@@ -629,6 +629,8 @@ export const nl: Record<TranslationKey, string> = {
   // ── Lagen (extra) ──
   "layers.renameHint": "Dubbelklik om te hernoemen",
   "layers.rename": "Laag hernoemen",
+  "layers.group": "Groeperen",
+  "layers.ungroup": "Groepering opheffen",
   "layers.type.text": "Tekst",
   "layers.type.image": "Afbeelding",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const nl: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp geopend met de link.",
   "navbar.shareQR": "QR-code van het project",
   "navbar.shareQROk": "QR gedownload.",
+  "navbar.shareQRDownload": "PNG downloaden",
   "navbar.shareError": "Delen mislukt.",
   "social.like": "Vind ik leuk",
   "social.like.login": "Log in om te liken",

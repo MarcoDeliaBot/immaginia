@@ -629,6 +629,8 @@ export const cs: Record<TranslationKey, string> = {
   // ── Vrstvy (extra) ──
   "layers.renameHint": "Dvojklikem přejmenuješ",
   "layers.rename": "Přejmenovat vrstvu",
+  "layers.group": "Seskupit",
+  "layers.ungroup": "Zrušit seskupení",
   "layers.type.text": "Text",
   "layers.type.image": "Obrázek",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const cs: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp otevřen s odkazem.",
   "navbar.shareQR": "QR kód projektu",
   "navbar.shareQROk": "QR staženo.",
+  "navbar.shareQRDownload": "Stáhnout PNG",
   "navbar.shareError": "Sdílení se nezdařilo.",
   "social.like": "To se mi líbí",
   "social.like.login": "Přihlas se, chceš-li dát lajk",

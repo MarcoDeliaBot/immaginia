@@ -29,7 +29,7 @@ export const metadata: Metadata = {
       "MP3 a 192 kbps o WAV senza compressioni, ricodificati per davvero — non un cambio di contenitore. Il file non esce dal tuo browser.",
     url: "/converti-video-audio",
     type: "website",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

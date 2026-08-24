@@ -648,6 +648,8 @@ export const it: Record<TranslationKey, string> = {
   // ── Livelli (extra) ──
   "layers.renameHint": "Doppio clic per rinominare",
   "layers.rename": "Rinomina livello",
+  "layers.group": "Raggruppa",
+  "layers.ungroup": "Separa",
   "layers.type.text": "Testo",
   "layers.type.image": "Immagine",
   "layers.type.video": "Video",
@@ -1062,6 +1064,7 @@ export const it: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp aperto con il link pronto.",
   "navbar.shareQR": "QR del progetto",
   "navbar.shareQROk": "QR scaricato.",
+  "navbar.shareQRDownload": "Scarica PNG",
   "navbar.shareError": "Condivisione non riuscita.",
   "social.like": "Mi piace",
   "social.like.login": "Accedi per mettere mi piace",

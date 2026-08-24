@@ -629,6 +629,8 @@ export const ca: Record<TranslationKey, string> = {
   // ── Capes (extra) ──
   "layers.renameHint": "Fes doble clic per canviar el nom",
   "layers.rename": "Canviar el nom de la capa",
+  "layers.group": "Agrupar",
+  "layers.ungroup": "Desagrupar",
   "layers.type.text": "Text",
   "layers.type.image": "Imatge",
   "layers.type.video": "Vídeo",
@@ -1043,6 +1045,7 @@ export const ca: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp obert amb l'enllaç.",
   "navbar.shareQR": "Codi QR del projecte",
   "navbar.shareQROk": "QR descarregat.",
+  "navbar.shareQRDownload": "Descarregar PNG",
   "navbar.shareError": "Error en compartir.",
   "social.like": "M'agrada",
   "social.like.login": "Inicia sessió per fer m'agrada",

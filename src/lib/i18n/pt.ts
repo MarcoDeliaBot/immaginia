@@ -629,6 +629,8 @@ export const pt: Record<TranslationKey, string> = {
   // ── Camadas (extra) ──
   "layers.renameHint": "Faz duplo clica para mudar o nome",
   "layers.rename": "Mudar o nome da camada",
+  "layers.group": "Agrupar",
+  "layers.ungroup": "Desagrupar",
   "layers.type.text": "Texto",
   "layers.type.image": "Imagem",
   "layers.type.video": "Vídeo",
@@ -1043,6 +1045,7 @@ export const pt: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp aberto com o link pronto.",
   "navbar.shareQR": "Código QR do projeto",
   "navbar.shareQROk": "QR descarregado.",
+  "navbar.shareQRDownload": "Baixar PNG",
   "navbar.shareError": "Falha ao compartilhar.",
   "social.like": "Gosto",
   "social.like.login": "Inicia sessão para curtir",

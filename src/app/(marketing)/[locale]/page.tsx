@@ -39,7 +39,7 @@ export async function generateMetadata({
       title: config.title,
       description: config.description,
       locale: config.language.replace("-", "_"),
-      images: ["/og.png"],
+      images: ["/og.jpg"],
     },
   };
 }

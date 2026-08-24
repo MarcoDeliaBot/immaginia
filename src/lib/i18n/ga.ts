@@ -629,6 +629,8 @@ export const ga: Record<TranslationKey, string> = {
   // ── Layers (extra) ──
   "layers.renameHint": "Déchliceáil chun athainmniú",
   "layers.rename": "Athainmnigh an tsraith",
+  "layers.group": "Grúpáil",
+  "layers.ungroup": "Díghrúpáil",
   "layers.type.text": "Téacs",
   "layers.type.image": "Íomhá",
   "layers.type.video": "Físeán",
@@ -1043,6 +1045,7 @@ export const ga: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp oscailte leis an nasc.",
   "navbar.shareQR": "Cód QR an tionscadail",
   "navbar.shareQROk": "QR íoslódáilte.",
+  "navbar.shareQRDownload": "Íoslódáil PNG",
   "navbar.shareError": "Theip ar roinnt.",
   "social.like": "Is maith liom",
   "social.like.login": "Sínigh isteach chun 'Is maith liom' a chur leis",

@@ -629,6 +629,8 @@ export const de: Record<TranslationKey, string> = {
   // ── Ebenen (extra) ──
   "layers.renameHint": "Zum Umbenennen doppelklicken",
   "layers.rename": "Ebene umbenennen",
+  "layers.group": "Gruppieren",
+  "layers.ungroup": "Gruppierung aufheben",
   "layers.type.text": "Text",
   "layers.type.image": "Bild",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const de: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp mit dem Link geöffnet.",
   "navbar.shareQR": "QR-Code des Projekts",
   "navbar.shareQROk": "QR heruntergeladen.",
+  "navbar.shareQRDownload": "PNG herunterladen",
   "navbar.shareError": "Teilen fehlgeschlagen.",
   "social.like": "Gefällt mir",
   "social.like.login": "Melde dich an, um zu liken",

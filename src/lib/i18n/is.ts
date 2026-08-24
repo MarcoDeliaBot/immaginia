@@ -629,6 +629,8 @@ export const is: Record<TranslationKey, string> = {
   // ── Lög (auka) ──
   "layers.renameHint": "Tvísmelltu til að endurnefna",
   "layers.rename": "Endurnefna lag",
+  "layers.group": "Hópa",
+  "layers.ungroup": "Afhópa",
   "layers.type.text": "Texti",
   "layers.type.image": "Mynd",
   "layers.type.video": "Myndband",
@@ -1043,6 +1045,7 @@ export const is: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp opnað með tenglinum.",
   "navbar.shareQR": "QR-kóði verkefnisins",
   "navbar.shareQROk": "QR sótt.",
+  "navbar.shareQRDownload": "Sækja PNG",
   "navbar.shareError": "Deiling mistókst.",
   "social.like": "Líka við",
   "social.like.login": "Skráðu þig inn til að líka við",

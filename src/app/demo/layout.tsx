@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     // Next NON eredita le immagini del layout radice quando la pagina
     // definisce il proprio openGraph: senza questa riga la condivisione
     // resta senza anteprima (audit SEO 25/7).
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
 };
 

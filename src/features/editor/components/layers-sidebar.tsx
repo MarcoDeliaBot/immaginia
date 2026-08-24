@@ -1,5 +1,5 @@
 import { fabric } from "fabric";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -14,6 +14,7 @@ import {
   Pencil,
   Square,
   Type,
+  Ungroup,
 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -31,11 +32,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ImgSemplice } from "@/components/img-semplice";
 
 interface LayersSidebarProps {
-  /** VOCE 174: raggruppa la selezione corrente dal pannello Livelli */
-  onGroup?: () => void;
-  onUngroup?: () => void;
-  canGroup?: boolean;
-  canUngroup?: boolean;
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
@@ -115,6 +111,21 @@ export const LayersSidebar = ({
 
   const canvas = editor?.canvas;
 
+  // VOCE 174: i bottoni Raggruppa/Separa vivono o muoiono con la selezione.
+  // Il pannello si ridisegna quando la selezione cambia, non quando capita.
+  useEffect(() => {
+    if (!canvas) return;
+    const aggiorna = () => refresh();
+    canvas.on("selection:created", aggiorna);
+    canvas.on("selection:updated", aggiorna);
+    canvas.on("selection:cleared", aggiorna);
+    return () => {
+      canvas.off("selection:created", aggiorna);
+      canvas.off("selection:updated", aggiorna);
+      canvas.off("selection:cleared", aggiorna);
+    };
+  }, [canvas]);
+
   const thumbFor = (o: fabric.Object): string | null => {
     const sig = thumbSig(o);
     const cached = thumbCache.current.get(o);
@@ -172,6 +183,9 @@ export const LayersSidebar = ({
         .reverse()
     : [];
   const active = canvas?.getActiveObject();
+  // VOCE 174: quanta roba e' scelta, e se quella scelta e' un gruppo.
+  const selezionati = canvas?.getActiveObjects().length ?? 0;
+  const selezionatoGruppo = active?.type === "group";
 
   // vista "Sovrapposizione": solo i livelli che intersecano quello selezionato
   const overlapMode = tab === "overlap";
@@ -495,9 +509,12 @@ export const LayersSidebar = ({
                   <span className="truncate text-[13px] font-medium">{labelFor(o)}</span>
                 </span>
               )}
-              {customName && (
-                <span className="absolute left-1 top-1 max-w-[70%] truncate rounded bg-card/85 px-1 text-[10px] font-medium text-muted-foreground">
-                  {customName}
+              {modo !== "testo" && (
+                <span
+                  data-testid="layer-label"
+                  className="absolute inset-x-0 bottom-0 truncate bg-card/85 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                >
+                  {customName || labelFor(o)}
                 </span>
               )}
               {locked && (
@@ -568,6 +585,37 @@ export const LayersSidebar = ({
             )}
           >
             {t("layers.tab.overlap")}
+          </button>
+        </div>
+
+        {/* VOCE 174: raggruppare e separare senza lasciare il pannello. Le
+            stesse funzioni della barra strumenti, non una seconda via. */}
+        <div className="mt-2 flex gap-1.5" data-testid="layers-group-tools">
+          <button
+            type="button"
+            data-testid="layers-group-btn"
+            disabled={selezionati < 2}
+            onClick={() => {
+              editor?.groupSelection();
+              refresh();
+            }}
+            title={t("layers.group")}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-[13px] font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <GroupIcon className="size-4" /> {t("layers.group")}
+          </button>
+          <button
+            type="button"
+            data-testid="layers-ungroup-btn"
+            disabled={!selezionatoGruppo}
+            onClick={() => {
+              editor?.ungroupSelection();
+              refresh();
+            }}
+            title={t("layers.ungroup")}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-[13px] font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Ungroup className="size-4" /> {t("layers.ungroup")}
           </button>
         </div>
       </div>

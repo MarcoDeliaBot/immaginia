@@ -629,6 +629,8 @@ export const lt: Record<TranslationKey, string> = {
   // ── Sluoksniai (papildomai) ──
   "layers.renameHint": "Dukart spustelėk, kad pervadintumėte",
   "layers.rename": "Pervadinti sluoksnį",
+  "layers.group": "Grupuoti",
+  "layers.ungroup": "Išgrupuoti",
   "layers.type.text": "Tekstas",
   "layers.type.image": "Vaizdas",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const lt: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp atidarytas su nuoroda.",
   "navbar.shareQR": "Projekto QR kodas",
   "navbar.shareQROk": "QR atsisiųstas.",
+  "navbar.shareQRDownload": "Atsisiųsti PNG",
   "navbar.shareError": "Dalijimasis nepavyko.",
   "social.like": "Patinka",
   "social.like.login": "Prisijunk, kad pažymėtumėte „patinka“",

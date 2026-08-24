@@ -629,6 +629,8 @@ export const et: Record<TranslationKey, string> = {
   // ── Layers (extra) ──
   "layers.renameHint": "Ümbernimetamiseks tee topeltklõps",
   "layers.rename": "Nimeta kiht ümber",
+  "layers.group": "Rühmita",
+  "layers.ungroup": "Tühista rühmitus",
   "layers.type.text": "Tekst",
   "layers.type.image": "Pilt",
   "layers.type.video": "Video",
@@ -1043,6 +1045,7 @@ export const et: Record<TranslationKey, string> = {
   "navbar.shareWhatsAppOk": "WhatsApp avatud lingiga.",
   "navbar.shareQR": "Projekti QR-kood",
   "navbar.shareQROk": "QR allalaaditud.",
+  "navbar.shareQRDownload": "Laadi PNG alla",
   "navbar.shareError": "Jagamine ebaõnnestus.",
   "social.like": "Meeldib",
   "social.like.login": "Logi sisse, et meeldivaks märkida",

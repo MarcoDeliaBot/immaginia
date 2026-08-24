@@ -27,10 +27,11 @@ import {
 import { ARROW_CATALOG, ARROW_FILL } from "@/features/editor/utils/arrows";
 import { BUTTON_CATALOG, arrowRightPath } from "@/features/editor/utils/buttons";
 import { DECOR_CATALOG } from "@/features/editor/utils/decor";
+import { getFrameDef } from "@/features/editor/utils/frame-shapes";
 import {
-  FRAME_PLACEHOLDER_FILL,
-  getFrameDef,
-} from "@/features/editor/utils/frame-shapes";
+  SEGNAPOSTO_SFONDO,
+  mettiSegnapostoFoto,
+} from "@/features/editor/utils/frame-placeholder";
 import {
   LINE_CATALOG,
   SHAPE_CATALOG,
@@ -584,7 +585,8 @@ export const createShapeFactories = ({
     const object = new fabric.Path(def.path, {
       left: 150,
       top: 150,
-      fill: FRAME_PLACEHOLDER_FILL,
+      // VOCE 187: il segnaposto «qui va una foto», non il grigio.
+      fill: SEGNAPOSTO_SFONDO,
       strokeWidth: 0,
     });
     // dimensione comoda: ~45% del lato corto del foglio
@@ -595,6 +597,7 @@ export const createShapeFactories = ({
     object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
     Object.assign(object, { isFrame: true, frameId } satisfies FrameMarks);
     addToCanvas(object);
+    mettiSegnapostoFoto(object, () => canvas.requestRenderAll());
   },
   // ── COLLAGE FOTOGRAFICO (26/7) ────────────────────────────────────────
   // Griglia di cornici porta-immagine: ogni cella è una cornice vera, quindi
@@ -652,7 +655,8 @@ export const createShapeFactories = ({
         top: rect.top,
         width: rect.width,
         height: rect.height,
-        fill: FRAME_PLACEHOLDER_FILL,
+        // VOCE 187: il segnaposto «qui va una foto», non il grigio.
+        fill: SEGNAPOSTO_SFONDO,
         strokeWidth: 0,
         name: "picture-frame",
       });
@@ -661,6 +665,7 @@ export const createShapeFactories = ({
         frameId: `collage-${layout.id}`,
       } satisfies FrameMarks);
       canvas.add(cell);
+      mettiSegnapostoFoto(cell);
       created.push(cell);
     }
     // Selezione multipla alla fine: si vede subito che cosa è stato creato e

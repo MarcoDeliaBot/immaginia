@@ -25,7 +25,12 @@
 import { fabric } from "fabric";
 
 import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
-import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
+import {
+  SEGNAPOSTO_SFONDO,
+  haSegnaposto,
+  mettiSegnapostoFoto,
+  togliSegnaposto,
+} from "@/features/editor/utils/frame-placeholder";
 import {
   applyFrame,
   getFrameName,
@@ -83,6 +88,7 @@ const paint = (frame: FrameObject, image: HTMLImageElement): boolean => {
     }) as unknown as string,
     dirty: true,
   });
+  togliSegnaposto(frame);
   frame.framePlacement = placement;
   frame.frameImageSize = size;
   return true;
@@ -221,6 +227,15 @@ export const bakeFrameResize = (
   frame.setPositionByOrigin(centro, "center", "center");
   frame.setCoords();
   if (!frame.frameImageSrc) {
+    // VOCE 187: il segnaposto e' un motivo alla misura della cornice: dopo il
+    // ridimensionamento va rigenerato, o resterebbe quello di prima.
+    if (haSegnaposto(frame)) {
+      mettiSegnapostoFoto(frame, () => {
+        canvas.requestRenderAll();
+        done?.();
+      });
+      return true;
+    }
     canvas.requestRenderAll();
     done?.();
     return true;
@@ -362,17 +377,6 @@ export const attachFramePan = (
     const target = event.target as FrameObject | undefined;
     if (!target || !isPictureFrame(target) || !target.frameImageSrc) return;
 
-  // ── VOCE 187: il segno «qui va una foto» nel frame vuoto ──────────────────
-  // Un fill grigio chiaro che dichiara lo scopo del frame anche senza
-  // immagine: cerchio-sole e profilo di collina, come le silhouette di
-  // convenzione nei template professionali. Il colore è un grigio che resta
-  // leggibile ma non confonde con il contenuto vero quando l'immagine arriva.
-  if (isPictureFrame(target) && !target.frameImageSrc) {
-    target.set({
-      fill: "#e8e6e3",
-      dirty: true,
-    });
-  }
     if (frame === target) return;
     exit(true);
     frame = target;
@@ -469,7 +473,9 @@ export const createFrameTools = ({
       const common = {
         left: 120,
         top: 120,
-        fill: FRAME_PLACEHOLDER_FILL,
+        // VOCE 187: il fondo chiaro del segnaposto, subito; il pittogramma
+        // (sole e collina) arriva un istante dopo, quando l'SVG e' caricato.
+        fill: SEGNAPOSTO_SFONDO,
         strokeWidth: 0,
         name: "picture-frame",
       };
@@ -487,6 +493,7 @@ export const createFrameTools = ({
               rx: kind === "rounded" ? 24 : 0,
               ry: kind === "rounded" ? 24 : 0,
             });
+      mettiSegnapostoFoto(object, () => canvas.requestRenderAll());
       Object.assign(object, {
         isFrame: true,
         frameId: `empty-${kind}`,
@@ -617,9 +624,13 @@ export const createFrameTools = ({
       frame.frameImageSrc = undefined;
       frame.frameImageSize = undefined;
       frame.framePlacement = { ...DEFAULT_PLACEMENT };
-      frame.set({ fill: FRAME_PLACEHOLDER_FILL, dirty: true });
-      canvas.requestRenderAll();
-      save();
+      // VOCE 187: senza foto torna il pittogramma, non il grigio piatto. Il
+      // salvataggio aspetta il ridisegno, come per le foto: salvando prima,
+      // nel progetto finirebbe il fill vecchio.
+      mettiSegnapostoFoto(frame, () => {
+        canvas.requestRenderAll();
+        save();
+      });
       return true;
     },
 
