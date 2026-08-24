@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { BASE_URL, launchOptions } from "./smoke-env.mjs";
 import { auditaPlannerDiNotte } from "./planner-notte.mjs";
 import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
+import { attendiGestore } from "./idratazione.mjs";
 
 const browser = await chromium.launch(launchOptions);
 const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1600, height: 950 } });
@@ -63,12 +64,7 @@ try {
   await page.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 45_000 });
   // Su un server Next.js freddo l'HTML puo arrivare prima del bundle client.
   // Non usiamo `networkidle`: la Dashboard ha sincronizzazioni in background.
-  await page.waitForFunction(() => {
-    const element = document.querySelector('[data-testid="cockpit-path-planner"]');
-    if (!element) return false;
-    const reactProps = Object.keys(element).find((key) => key.startsWith("__reactProps$"));
-    return !!reactProps && typeof element[reactProps]?.onClick === "function";
-  }, null, { timeout: 45_000 });
+  await attendiGestore(page, '[data-testid="cockpit-path-planner"]');
   await page.evaluate(() => {
     localStorage.removeItem("immaginia.planner.styles.v1");
     localStorage.removeItem("immaginia.planner.documents.v1");
@@ -131,10 +127,34 @@ try {
     const documents = JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents ?? [];
     return documents.filter((item) => item.deletedAt).length === 1;
   });
+  // ⚠️ CHI e' stato buttato, chiesto PRIMA di aprire il cestino. E' l'unico
+  // valore che il picker deve offrire dopo, e averlo in mano trasforma
+  // l'attesa qui sotto da «c'e' qualcosa» in «c'e' proprio quello».
+  const idEliminato = await page.evaluate(() => {
+    const documents = JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents ?? [];
+    return documents.find((item) => item.deletedAt)?.id ?? null;
+  });
+  check(Boolean(idEliminato), "il documento eliminato ha un id da ritrovare nel cestino");
+  const valoreEliminato = `local:${idEliminato}`;
   await page.getByTestId("planner-document-trash-view").click();
-  const deletedOption = page.getByTestId("planner-document-picker").locator('option[value^="local:"]').first();
-  await deletedOption.waitFor({ state: "attached" });
-  await page.getByTestId("planner-document-picker").selectOption(await deletedOption.getAttribute("value"));
+  // ⚠️ QUI CADEVA, ED E' UNA LETTURA VECCHIA, NON UN'ATTESA CORTA (23/8).
+  // Prima si prendeva la PRIMA `option[value^="local:"]` e la si aspettava
+  // «attached»: ma un'opzione attaccata c'era gia' — quella del documento VIVO,
+  // rimasta li' dal momento prima del clic. `waitFor` tornava subito, si
+  // leggeva il valore sbagliato, e un istante dopo React sostituiva l'elenco
+  // col contenuto del cestino. `selectOption` restava allora a cercare per 30s
+  // un'opzione che non esisteva piu'. Riprodotto il 23/8:
+  //   FAIL · TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+  //   DIAGNOSTICA opzioniPicker ["","local:planner_2e2cb556…"]  ← solo l'eliminato
+  // cioe' il picker era GIA' giusto: sbagliato era il valore che gli chiedevamo.
+  // Adesso si aspetta che il cestino sia ARRIVATO nel picker, e lo si riconosce
+  // dall'id. Il tempo d'attesa non e' stato toccato: aspettare piu' a lungo la
+  // cosa sbagliata avrebbe solo reso il rosso piu' raro.
+  await page.waitForFunction((valore) => {
+    const picker = document.querySelector('[data-testid="planner-document-picker"]');
+    return Boolean(picker && [...picker.options].some((option) => option.value === valore));
+  }, valoreEliminato);
+  await page.getByTestId("planner-document-picker").selectOption(valoreEliminato);
   await page.getByTestId("planner-document-restore").click();
   await page.waitForFunction(() => {
     const documents = JSON.parse(localStorage.getItem("immaginia.planner.documents.v1") ?? "{}").documents ?? [];
@@ -618,12 +638,7 @@ try {
   await mobile.setViewportSize({ width: 390, height: 844 });
   mobile.on("pageerror", (error) => errors.push(`mobile: ${String(error)}`));
   await mobile.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 45_000 });
-  await mobile.waitForFunction(() => {
-    const element = document.querySelector('[data-testid="cockpit-path-planner"]');
-    if (!element) return false;
-    const reactProps = Object.keys(element).find((key) => key.startsWith("__reactProps$"));
-    return !!reactProps && typeof element[reactProps]?.onClick === "function";
-  }, null, { timeout: 45_000 });
+  await attendiGestore(mobile, '[data-testid="cockpit-path-planner"]');
   await mobile.getByTestId("cockpit-path-planner").click();
   await mobile.getByTestId("planner-mobile-preview").click();
   check(await mobile.getByTestId("planner-preview").isVisible(), "anteprima disponibile anche su telefono");
@@ -761,12 +776,7 @@ try {
   // revisione remota e' piu' avanti — quindi qui non parte NESSUNA scrittura.
   const apriConflitto = async () => {
     await paginaAccount.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 45_000 });
-    await paginaAccount.waitForFunction(() => {
-      const element = document.querySelector('[data-testid="cockpit-path-planner"]');
-      if (!element) return false;
-      const reactProps = Object.keys(element).find((key) => key.startsWith("__reactProps$"));
-      return !!reactProps && typeof element[reactProps]?.onClick === "function";
-    }, null, { timeout: 45_000 });
+    await attendiGestore(paginaAccount, '[data-testid="cockpit-path-planner"]');
     await paginaAccount.getByTestId("cockpit-path-planner").click();
     await paginaAccount.getByTestId("planner-studio").waitFor({ state: "visible" });
     await paginaAccount.getByTestId("planner-next").click();

@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 
 import { BASE_URL, launchOptions } from "./e2e-base.mjs";
+import { attendiGestore } from "./idratazione.mjs";
 import { TEMI, cambiaTema, controllaTema } from "./tema-sonda.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -214,14 +215,13 @@ const temiVisti = new Set();
  * proprio qui — ed e' una caduta che il ricarico del tema ha reso possibile,
  * perche' prima la pagina restava idratata da inizio corsa.
  * Si aspetta quindi il GESTORE, non l'elemento.
+ *
+ * L'attesa vera sta in `e2e/idratazione.mjs`: nata qui, e' diventata una
+ * funzione il 23/8 quando `smoke-admin-ui.mjs` ha avuto lo stesso guasto e
+ * stava per nascerne una terza copia.
  */
 const attendiPulsanteVivo = () =>
-  pg.waitForFunction(() => {
-    const b = document.querySelector('[data-testid="demo-migrazione"] button');
-    if (!b) return false;
-    const props = Object.keys(b).find((k) => k.startsWith("__reactProps$"));
-    return Boolean(props && typeof b[props]?.onClick === "function");
-  }, null, { timeout: 45_000 });
+  attendiGestore(pg, '[data-testid="demo-migrazione"] button');
 
 try {
   await pg.goto(`${BASE_URL}/dev/admin-ui`, {
