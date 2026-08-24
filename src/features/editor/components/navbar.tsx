@@ -280,15 +280,23 @@ const QrProgettoDialog = ({ url, onClose }: { url: string; onClose: () => void }
 
   return (
     <Dialog open onOpenChange={(aperto) => { if (!aperto) onClose(); }}>
-      <DialogContent className="sm:max-w-sm" data-testid="share-qr-dialog">
+      {/* MOBILE (rimprovero di Marco, 24/8: «non si adatta alla pagina»):
+          l'indirizzo di revisione e' una stringa senza spazi, e senza
+          break-all la sua larghezza minima allargava il popup oltre lo
+          schermo del telefono. Il QR e' fisso a 256 px: entra in qualunque
+          telefono; il popup non chiede mai piu' spazio di quello che c'e'. */}
+      <DialogContent
+        className="w-[calc(100vw-2rem)] max-w-[calc(100vw-2rem)] sm:max-w-sm"
+        data-testid="share-qr-dialog"
+      >
         <DialogHeader>
           <DialogTitle>{t("navbar.shareQR")}</DialogTitle>
-          <DialogDescription className="truncate" title={url}>
+          <DialogDescription className="min-w-0 break-all text-xs" title={url}>
             {url}
           </DialogDescription>
         </DialogHeader>
         <div className="flex justify-center rounded-xl border bg-white p-4">
-          <div ref={riquadro} className="size-64" role="img" aria-label={t("navbar.shareQR")} />
+          <div ref={riquadro} className="size-64 max-w-full" role="img" aria-label={t("navbar.shareQR")} />
         </div>
         <DialogFooter>
           <Button
