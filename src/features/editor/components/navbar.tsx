@@ -235,6 +235,14 @@ const MenuRow = ({
 // azione seconda: la primaria e' guardare e farlo inquadrare da chi ce l'ha
 // davanti. Il QR si disegna quando il popup e' montato (append), non prima:
 // cosi' non si paga la libreria finché nessuno la chiede.
+// Un QR si inquadra solo se e' nero pieno su bianco pieno, qualunque tema abbia
+// la pagina: questi due colori sono il prodotto, non lo stile, e stanno scritti
+// UNA volta per le due misure (popup e download).
+const QR_ASPETTO = {
+  dotsOptions: { color: "#000000", type: "square" as const },
+  backgroundOptions: { color: "#ffffff" },
+};
+
 const QrProgettoDialog = ({ url, onClose }: { url: string; onClose: () => void }) => {
   const { t } = useI18n();
   const riquadro = useRef<HTMLDivElement>(null);
@@ -247,8 +255,7 @@ const QrProgettoDialog = ({ url, onClose }: { url: string; onClose: () => void }
         width: 256,
         height: 256,
         data: url,
-        dotsOptions: { color: "#000000", type: "square" as const },
-        backgroundOptions: { color: "#ffffff" },
+        ...QR_ASPETTO,
       }).append(riquadro.current);
     });
     return () => {
@@ -265,8 +272,7 @@ const QrProgettoDialog = ({ url, onClose }: { url: string; onClose: () => void }
       width: 512,
       height: 512,
       data: url,
-      dotsOptions: { color: "#000000", type: "square" as const },
-      backgroundOptions: { color: "#ffffff" },
+      ...QR_ASPETTO,
     });
     const blob = (await qr.getRawData("png")) as Blob;
     const scaricabile = URL.createObjectURL(blob);

@@ -29,6 +29,7 @@ import { eSfondoPagina } from "@/features/editor/utils/page-background";
 import { cn } from "@/lib/utils";
 import { t, useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/button";
 import { ImgSemplice } from "@/components/img-semplice";
 
 interface LayersSidebarProps {
@@ -591,8 +592,10 @@ export const LayersSidebar = ({
         {/* VOCE 174: raggruppare e separare senza lasciare il pannello. Le
             stesse funzioni della barra strumenti, non una seconda via. */}
         <div className="mt-2 flex gap-1.5" data-testid="layers-group-tools">
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             data-testid="layers-group-btn"
             disabled={selezionati < 2}
             onClick={() => {
@@ -600,12 +603,14 @@ export const LayersSidebar = ({
               refresh();
             }}
             title={t("layers.group")}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-[13px] font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex-1 gap-1.5 px-2"
           >
             <GroupIcon className="size-4" /> {t("layers.group")}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             data-testid="layers-ungroup-btn"
             disabled={!selezionatoGruppo}
             onClick={() => {
@@ -613,10 +618,10 @@ export const LayersSidebar = ({
               refresh();
             }}
             title={t("layers.ungroup")}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-[13px] font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex-1 gap-1.5 px-2"
           >
             <Ungroup className="size-4" /> {t("layers.ungroup")}
-          </button>
+          </Button>
         </div>
       </div>
 
