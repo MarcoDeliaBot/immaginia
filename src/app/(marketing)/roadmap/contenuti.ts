@@ -48,6 +48,10 @@ export type ContenutiRoadmap = {
   colonnaLiveTitolo: string;
   colonnaCorsoEyebrow: string;
   colonnaCorsoTitolo: string;
+  consegneEyebrow: string;
+  consegneTitolo: string;
+  consegneTesto: string;
+  consegneSenzaData: string;
   direzioneEyebrow: string;
   direzioneTitolo: string;
   direzioneTesto: string;
@@ -81,6 +85,11 @@ const en: ContenutiRoadmap = {
   colonnaLiveTitolo: "Available now",
   colonnaCorsoEyebrow: "Priority",
   colonnaCorsoTitolo: "Being consolidated",
+  consegneEyebrow: "Delivered",
+  consegneTitolo: "Delivered, with dates",
+  consegneTesto:
+    "Every line below is generated from the same work log that runs the project — never written by hand, so this page cannot drift from the truth. Dates are delivery dates. Repairs are listed too: a register that admits and fixes builds more trust than one that only celebrates.",
+  consegneSenzaData: "earlier",
   direzioneEyebrow: "Product direction",
   direzioneTitolo: "What comes next",
   direzioneTesto:
@@ -109,61 +118,55 @@ const en: ContenutiRoadmap = {
     "Save status at a glance: saved, saving or failed, with one-click retry",
   ],
   inCorso: [
-    "Keeping the public roadmap concise and professional, free of personal data, internal financials and confidential operating instructions",
-    "Verifying the native proportions of generated images from the model output all the way to the editor",
-    "Consolidating saving, reopening, safe exit and conflicts between simultaneous edits",
-    "Unifying light, dark and system modes across every area of the product",
-    "Improving editor quality, variety and performance with repeatable checks",
-    "Making the most recent creative features reliable on desktop and mobile before extending them",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
+    "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
+    "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
+    "Full image translation, and OCR that recognises the original font as well as the words",
+    "Verifiable quality for 3D renders, measured on a fixed collection of scenes",
+    "A unified creative library: mosaics, charts you can reopen and edit, animated icons with verified provenance",
+    "Growing template catalogues: curated collections, a richer Planner catalogue, and community templates with named contributors",
+    "Reusable styles with a chain of attribution, and memory collections that are private by default",
+    "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
+    "Reliable saving, with a visible manual “Save now” and honest error states",
+    "Interface care across the board: a lighter dashboard, screens verified on phones, tidier panels, clearer text hierarchy and measured contrast",
+    "Speaking every language the home page promises, with no English leaking through",
+    "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
+    "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
   ],
   prossimi: [
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "Online version and last update",
-      text: "Admin and footer will read the same receipt from the last successful deploy. A commit that is only local will be shown as a build in preparation, never as online.",
+      title: "Sharper upscaling and AI vectors",
+      text: "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics.",
     },
     {
-      title: "A richer creative library",
-      text: "Mosaics, charts, animated icons, type pairings, patterns and curated shapes, with verifiable licences and a consistent experience.",
+      title: "AI hero designs with separate layers",
+      text: "Generated hero visuals where title, subtitle, button and logo stay editable — never baked into the image.",
     },
     {
-      title: "Professional tables",
-      text: "Tables that are genuinely editable, readable and suited to presentations, reports and social content.",
+      title: "Design and print 3D die-cuts",
+      text: "Design a die-cut template and take it to print.",
     },
     {
-      title: "Editable mosaics",
-      text: "Flexible photo grids with drag and drop, replacement, cropping and controlled spacing.",
+      title: "Editorial and social calendar",
+      text: "Planning content over time, next to the tools that create it.",
     },
     {
-      title: "Backgrounds and patterns",
-      text: "An original, well-ordered collection of backgrounds, textures and parametric motifs that scale without losing quality.",
+      title: "From project to template to community",
+      text: "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies.",
     },
     {
-      title: "Full image translation",
-      text: "Recognising, translating and recomposing visible text while preserving hierarchy, style and editability.",
+      title: "Deeper audio editing",
+      text: "Cutting a clip in the middle, precise dragging and multiple tracks.",
     },
     {
-      title: "Parametric shapes",
-      text: "Beautiful, customisable shapes with simple controls for geometry, fill, border, shadow and proportions.",
+      title: "One photo behind a group of frames",
+      text: "Group several frames and let a single image show through all of them, movable and resizable within the group.",
     },
     {
-      title: "Template Center",
-      text: "A broad, searchable catalogue curated by goal, format and industry, with consistent previews and editable content.",
-    },
-    {
-      title: "Comparing versions",
-      text: "Placing two saved states of the same project side by side and understanding clearly what changed.",
-    },
-    {
-      title: "Real-time collaboration",
-      text: "Presence, cursors and simultaneous edits on the same project, once asynchronous collaboration is consolidated.",
-    },
-    {
-      title: "Protected professional contacts",
-      text: "Letting creators declare availability and receive relevant enquiries without exposing personal data.",
-    },
-    {
-      title: "A premium visual experience",
-      text: "Clear hierarchy, spacing, curves, subtle animation and progressive controls for a product that feels harmonious on every screen.",
+      title: "Fix in progress: selecting dotted text",
+      text: "A reported defect — text with the dots pattern cannot be selected — is under investigation and will be fixed.",
     },
   ],
 };
@@ -189,6 +192,11 @@ const it: ContenutiRoadmap = {
   colonnaLiveTitolo: "Disponibile adesso",
   colonnaCorsoEyebrow: "Priorità",
   colonnaCorsoTitolo: "Consolidamento in corso",
+  consegneEyebrow: "Consegnato",
+  consegneTitolo: "Consegnato, con la data",
+  consegneTesto:
+    "Ogni riga qui sotto è generata dallo stesso registro di lavoro che guida il progetto — mai scritta a mano, così questa pagina non può scollarsi dalla verità. Le date sono date di consegna. Ci sono anche le riparazioni: un registro che ammette e ripara costruisce più fiducia di uno che solo festeggia.",
+  consegneSenzaData: "prima",
   direzioneEyebrow: "Direzione prodotto",
   direzioneTitolo: "Prossimi lavori",
   direzioneTesto:
@@ -217,61 +225,55 @@ const it: ContenutiRoadmap = {
     "Lo stato del salvataggio a colpo d'occhio: salvato, in corso o non riuscito, con riprova immediata",
   ],
   inCorso: [
-    "Rendere la roadmap pubblica sintetica, professionale e priva di dati personali, economici interni o istruzioni operative riservate",
-    "Verificare le proporzioni native delle immagini generate dall'uscita del modello fino all'editor",
-    "Consolidare salvataggio, riapertura, uscita sicura e conflitti tra più modifiche",
-    "Uniformare modalità giorno, notte e sistema in tutte le aree del prodotto",
-    "Migliorare qualità, varietà e prestazioni dell'editor con controlli ripetibili",
-    "Rendere affidabili su desktop e mobile le funzioni creative più recenti prima di ampliarle",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali",
+    "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora",
+    "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu",
+    "La traduzione completa dell'immagine, e un OCR che riconosce anche il font originale, non solo le parole",
+    "Qualità verificabile dei render 3D, misurata su una raccolta fissa di scene",
+    "Una libreria creativa unificata: mosaici, grafici che si riaprono e si modificano, icone animate con provenienza verificata",
+    "Cataloghi di modelli che crescono: collezioni curate, un catalogo Planner più ricco e template della community con i loro autori",
+    "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione",
+    "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato",
+    "Salvataggio affidabile, con un «Salva ora» manuale visibile e stati d'errore onesti",
+    "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati",
+    "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge",
+    "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà",
+    "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile",
   ],
   prossimi: [
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "Versione online e ultimo aggiornamento",
-      text: "Admin e footer leggeranno la stessa ricevuta dell'ultimo deploy riuscito. Un commit soltanto locale sarà indicato come versione in preparazione, mai come online.",
+      title: "Ingrandimento più nitido e vettoriale AI",
+      text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile.",
     },
     {
-      title: "Libreria creativa più ricca",
-      text: "Mosaici, grafici, icone animate, coppie tipografiche, pattern e forme curate, con licenze verificabili e un'esperienza coerente.",
+      title: "Hero generati con i livelli separati",
+      text: "Immagini di testata generate dove titolo, sottotitolo, pulsante e logo restano modificabili — mai cotti dentro l'immagine.",
     },
     {
-      title: "Tabelle professionali",
-      text: "Tabelle realmente modificabili, leggibili e adatte a presentazioni, report e contenuti social.",
+      title: "La fustella 3D si progetta e si stampa",
+      text: "Progettare una fustella e portarla in stampa.",
     },
     {
-      title: "Mosaici modificabili",
-      text: "Griglie fotografiche flessibili con trascinamento, sostituzione, ritaglio e spaziatura controllata.",
+      title: "Calendario editoriale e social",
+      text: "Programmare i contenuti nel tempo, accanto agli strumenti che li creano.",
     },
     {
-      title: "Sfondi e pattern",
-      text: "Una raccolta originale e ordinata di sfondi, texture e motivi parametrici, adattabili senza perdere qualità.",
+      title: "Dal progetto al template, dal template alla comunità",
+      text: "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri.",
     },
     {
-      title: "Traduzione completa delle immagini",
-      text: "Riconoscere, tradurre e ricomporre i testi visibili mantenendo gerarchia, stile e modificabilità.",
+      title: "Montaggio audio più profondo",
+      text: "Tagliare una clip nel mezzo, trascinare con precisione, più tracce.",
     },
     {
-      title: "Forme parametriche",
-      text: "Forme belle e personalizzabili con controlli semplici per geometria, riempimento, bordo, ombra e proporzioni.",
+      title: "Una foto sotto un gruppo di cornici",
+      text: "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo.",
     },
     {
-      title: "Template Center",
-      text: "Catalogo ampio, ricercabile e curato per obiettivo, formato e settore, con anteprime coerenti e contenuti modificabili.",
-    },
-    {
-      title: "Confronto tra versioni",
-      text: "Affiancare due salvataggi dello stesso progetto e capire con chiarezza che cosa è cambiato.",
-    },
-    {
-      title: "Collaborazione in tempo reale",
-      text: "Presenza, cursori e modifiche simultanee sullo stesso progetto, dopo il consolidamento della collaborazione asincrona.",
-    },
-    {
-      title: "Contatti professionali protetti",
-      text: "Permettere a chi crea di dichiarare disponibilità e ricevere contatti pertinenti senza esporre dati personali.",
-    },
-    {
-      title: "Esperienza visiva premium",
-      text: "Gerarchie chiare, spaziatura, curve, animazioni sottili e controlli progressivi per un prodotto armonioso su ogni schermo.",
+      title: "Correzione in corso: selezionare il testo puntinato",
+      text: "Un difetto segnalato — il testo con la trama a punti non si riesce a selezionare — è in indagine e sarà corretto.",
     },
   ],
 };

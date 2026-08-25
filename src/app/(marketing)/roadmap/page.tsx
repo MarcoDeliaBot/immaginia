@@ -13,6 +13,7 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { cookies, headers } from "next/headers";
 import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
 import { contenutiPerLingua } from "./contenuti";
+import { CONSEGNE_PUBBLICHE } from "@/lib/lavori-pubblici.generato";
 
 // ⚠️ GLI HREFLANG VOGLIONO IL CODICE LINGUA, NON LA CHIAVE DEL LOCALE.
 // Il 19/8 questa riga costruiva le alternative da `Object.keys(LANDING_LOCALES)`,
@@ -874,6 +875,38 @@ export default async function PublicRoadmapPage() {
           />
         </section>
 
+        <section className="py-14 sm:py-20" data-testid="roadmap-consegne">
+          <div className="max-w-3xl">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-rm-ok">
+              {t.consegneEyebrow}
+            </p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              {t.consegneTitolo}
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-rm-muted">
+{t.consegneTesto}
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-3 md:grid-cols-2">
+            {CONSEGNE_PUBBLICHE.map((consegna) => (
+              <li
+                key={consegna.id}
+                className="flex gap-4 rounded-2xl border border-rm-ok-bordo bg-rm-ok-fondo-tenue p-5 text-[16px] leading-7 text-rm-fg-2"
+              >
+                <time
+                  dateTime={consegna.data ?? undefined}
+                  className="mt-0.5 shrink-0 font-mono text-[14px] font-bold text-rm-ok"
+                >
+                  {consegna.data
+                    ? formattaDataConsegna(consegna.data, lingua)
+                    : t.consegneSenzaData}
+                </time>
+                <span>{lingua === "it" ? consegna.it : consegna.en}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section
           className="py-14 sm:py-20"
           data-testid="roadmap-next"
@@ -931,6 +964,20 @@ export default async function PublicRoadmapPage() {
       </div>
     </main>
   );
+}
+
+// La data della consegna, breve e nella lingua della pagina. Le lingue senza
+// testi propri appoggiano l'inglese, come i contenuti (voce 186): l'italiano è
+// l'unica eccezione scritta.
+const MESI_BREVI = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+} as const;
+
+function formattaDataConsegna(iso: string, lingua: string): string {
+  const [anno, mese, giorno] = iso.split("-").map(Number);
+  const mesi = lingua === "it" ? MESI_BREVI.it : MESI_BREVI.en;
+  return `${giorno} ${mesi[mese - 1]} ${anno}`;
 }
 
 function RoadmapColumn({
