@@ -12,27 +12,17 @@
 // risparmio sparisce. Il tipo si compone in `chiavi.ts`, che a runtime non c'e'.
 //
 // ── CHI LE REGISTRA ──
-// `account/page.tsx`, al momento dell'import. I tre riquadri figli
-// (`metodi-accesso`, `mcp-access-panel`, `email-verify-prompt`) sono importati
-// solo da lui, quindi la registrazione li copre: e' la stessa transitivita' che
-// il controllo in `check-quality-budgets.mjs` calcola sul grafo degli import.
+// `account/page.tsx`, al momento dell'import. I due riquadri figli
+// (`metodi-accesso`, `email-verify-prompt`) sono importati solo da lui, quindi
+// la registrazione li copre: e' la stessa transitivita' che il controllo in
+// `check-quality-budgets.mjs` calcola sul grafo degli import.
+// Le chiavi della scheda MCP sono USCITE il 24/8 verso `en-mcp.ts`, rinominate
+// `mcp.*`: la scheda vive in /admin, e il suo dizionario la segue.
 // ──────────────────────────────────────────────────────────────────────────────
 export const enAccount = {
   "account.profile": "Profile",
   "account.subscription": "Subscription",
   "account.language": "Language",
-  "account.mcpTitle": "AI and MCP access",
-  "account.mcpDesc": "Create a 90-day key for the local Immaginia MCP server. It only works on your own things: it reads and creates your projects, uploads your images and queues validated editor commands. It cannot read other people's data. If you are an administrator, it also carries the console tools. You can revoke it at any time.",
-  "account.mcpName": "Key name",
-  "account.mcpCreate": "Create key",
-  "account.mcpCopyOnce": "Copy this key now: it will not be shown again.",
-  "account.mcpCopy": "Copy",
-  "account.mcpEmpty": "No active MCP keys.",
-  "account.mcpExpires": "Expires {date}",
-  "account.mcpRevoke": "Revoke",
-  "account.mcpCopied": "Key copied",
-  "account.mcpLimit": "You can keep up to 5 active keys. Revoke one first.",
-  "account.mcpConfirmRevoke": "Revoke this MCP key? Connected agents will stop working immediately.",
   "account.planFree": "Free plan",
   "account.planPro": "Pro plan",
   "account.manageBilling": "Manage subscription",

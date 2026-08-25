@@ -86,6 +86,7 @@ import {
   getAdminProjectThumbnail,
 } from "@/lib/server/admin-project-catalog";
 import { getAdminUserList, getAdminUsersPerDay } from "@/lib/server/admin-users";
+import { elencoChiaviMcp } from "@/lib/server/admin-mcp-tokens";
 import {
   adminAuthUserId as authUserId,
   allowAdminRead as allow,
@@ -369,6 +370,15 @@ const app = new Hono<{ Variables: AdminVariables }>()
   .get("/stats", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     return c.json({ ok: true, ...(await conteggiAdmin()) });
+  })
+  // ── IL REGISTRO DELLE CHIAVI MCP (24/8) — SOLA LETTURA ────────────────────
+  // Elenca le chiavi emesse col loro proprietario. Niente scritture qui, per
+  // costruzione: revocare la chiave di un altro e' una decisione di Marco
+  // (voce 212), non un endpoint. La query sta in `admin-mcp-tokens.ts`; la
+  // rotta si tiene solo il controllo d'accesso.
+  .get("/mcp-tokens", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    return c.json({ data: await elencoChiaviMcp() });
   })
   .route("/feedback", feedbackRoutes)
   // ── LO STATO DEI PAGAMENTI, IN UN POSTO SOLO (10/8) ───────────────────────

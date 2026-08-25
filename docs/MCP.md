@@ -11,8 +11,10 @@ all’API Immaginia.
 
 ## Configurazione
 
-1. In Immaginia apri **Account → Accesso MCP**, assegna un nome al token,
-   **scegli gli ambiti** (vedi sotto) e crealo. Copialo subito: il valore
+1. In Immaginia apri il **pannello di controllo** (`/admin`) e usa il blocco
+   **«Chiavi di accesso MCP»** — dal 24/8 la scheda è lì, non più in Account,
+   e la vedono solo gli amministratori. Assegna un nome al token e crealo:
+   gli ambiti li riceve dal tuo ruolo (vedi sotto). Copialo subito: il valore
    completo viene mostrato una sola volta.
 2. Clona il repository e installa le dipendenze con `npm ci`.
 3. Aggiungi il server alla configurazione del client MCP, sostituendo percorso e
