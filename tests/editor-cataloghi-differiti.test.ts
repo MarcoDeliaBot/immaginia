@@ -65,6 +65,11 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   // predefinita e nessun errore lo direbbe.
   // 59 dal 24/8 (voce 187): `framePlaceholder` — il segnaposto rigenera al
   // resize anche dopo la riapertura del progetto.
+  // 60 dal 25/8 (voce 154): `tabella` — il MODELLO della tabella (colonne,
+  // righe, celle, unioni). I rettangoli e i testi li serializza Fabric da
+  // solo; senza questa chiave la tabella riaperta si VEDE uguale ma smette
+  // di essere un dato: al primo undo il modello spariva in silenzio
+  // (misurato su e2e/test-tabelle.mjs il 25/8, commit 60f036af).
   // 58 dal 20/8 (voce 189): `textWidthBeforeShape` — la larghezza del riquadro
   // prima che la forma del testo lo allargasse. Senza, togliendo la forma dopo
   // un salvataggio il riquadro resterebbe largo per sempre, e la scritta non
@@ -72,9 +77,9 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   // ⚠️ Questo numero è una TRAPPOLA VOLUTA: aggiungere una chiave deve
   // costringere qualcuno a scrivere perché. Alzarlo senza la riga di sopra
   // sarebbe zittire il controllo invece di rispondergli.
-  assert.equal(mod.JSON_KEYS.length, 59, "conteggio chiavi di serializzazione inatteso");
+  assert.equal(mod.JSON_KEYS.length, 60, "conteggio chiavi di serializzazione inatteso");
   assert.equal(new Set(mod.JSON_KEYS).size, mod.JSON_KEYS.length, "chiavi duplicate");
-  for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "fitFontSize", "isWatermark", "watermarkKind", "chartOptions"]) {
+  for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "fitFontSize", "isWatermark", "watermarkKind", "chartOptions", "tabella"]) {
     assert.ok(mod.JSON_KEYS.includes(k), `manca la chiave ${k}`);
   }
 });
