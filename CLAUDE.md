@@ -183,6 +183,63 @@ lavagna. Da oggi ce l'ha, e le regole sono cinque:
    16/8 sera e ha tenuto il sito fermo un'ora. Se serve un nome d'agente,
    sta nel MESSAGGIO del commit, non nell'intestazione.
 
+## I lavori lunghi si fanno a blocchi (25/8, misurato)
+
+⚠️ **Prima di accettare un incarico che durerà più di un'ora, leggi questa
+sezione.** Non è uno stile: è un conto.
+
+Misurato il 25/8 sui registri di 14 sessioni vere di questo progetto:
+
+    output totale         1.357.003 token
+    input "fresco"            3.121 token
+    cache_read          212.786.783 token   ← il 99,4% del volume
+
+**Il costo non è quello che scrivi, è quanto rileggi.** Una sessione da 370
+turni rilegge ~161.000 token di contesto a OGNI turno, 370 volte. E il contesto
+cresce mentre lavori, quindi il conto cresce **più che proporzionalmente** ai
+turni: raddoppiare la lunghezza di una sessione ne più che raddoppia il prezzo.
+
+| turni | cache_read | per turno |
+|---:|---:|---:|
+| 133 | 15,9 M | 119k |
+| 193 | 29,2 M | 151k |
+| 247 | 45,3 M | 183k |
+| 370 | 59,7 M | 161k |
+
+### La regola
+
+Un lavoro lungo **non si fa in una sessione sola**. Si fa a blocchi: ogni blocco
+è una **sessione nuova**, con il contesto vuoto, che legge da un file lo stato
+lasciato dal blocco precedente.
+
+    ~/blocchi.sh <nome> <file-incarico> <file-stato> [max-blocchi]
+
+L'avviatore rilancia una sessione pulita finché lo stato non dice `FINITO`.
+Si ferma da solo se un blocco **non cambia lo stato** (un blocco che non avanza,
+rilanciato all'infinito, brucia token e basta) e riprova lo stesso blocco
+sull'uscita **139**, che è carico della macchina e non una prova rossa.
+
+**L'incarico dato a un blocco deve dire tre cose**: quante voci fare (poche, 5-8),
+che a fine blocco si **riscrive il file di stato**, e che poi **ci si ferma**.
+⛔ «Portarsi avanti» facendone il doppio raddoppia il contesto e triplica il conto.
+
+⛔ **`--continue` e `--resume` sono vietati per i lavori lunghi**: rimettono
+dentro il contesto, che è esattamente la cosa da evitare.
+
+### I due file da non far entrare nel contesto
+
+`ROADMAP.md` è **1,23 MB**, `CONTINUA.md` è **1,56 MB**, e la riga più lunga di
+ROADMAP.md è **27.096 caratteri** — una riga sola vale ~7.000 token.
+
+- ⛔ Mai `cat` su quei due file. Mai un `grep` aperto (senza `-c` e senza `head`).
+- ✅ `sed -n 'X,Yp'` per leggere un pezzo, `grep -c` per contare,
+  `grep -n … | head -5` per cercare.
+- ✅ Se devi elaborarli, **falli leggere a uno script** e guarda l'uscita:
+  è insieme il metodo corretto e quello che costa meno.
+
+Un `grep` distratto che prende tre righe di ROADMAP.md costa 20.000 token —
+e da quel turno in poi li ripaghi a ogni turno della sessione.
+
 ## Cos'è
 **Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web
 facile + strumenti pro + AI integrata, con un layer **social** (profili pubblici,
