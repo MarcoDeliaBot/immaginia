@@ -146,6 +146,17 @@ const pruneMcpHistory = async (userId: string) => {
   ]);
 };
 
+// ── VOCE 215 (24/8): LE CHIAVI LE DECIDE UN AMMINISTRATORE ──────────────────
+// La scheda delle chiavi vive nel pannello Admin, ma l'endpoint restava aperto
+// a chiunque avesse fatto il login: una porta di servizio senza sorveglianza.
+// Non era una fuga (ambiti personali e fail-closed gia' dal 23/8), pero' e'
+// una porta: si chiude ai non-amministratori. Fail-closed anche qui — ruolo
+// illeggibile, niente chiave.
+const eAmministratoreMcp = async (userId: string): Promise<boolean> => {
+  const ruolo = await ruoloDiUtente(userId);
+  return ruolo === "admin" || ruolo === "superuser";
+};
+
 const app = new Hono()
   .use("*", async (c, next) => {
     c.header("Cache-Control", "no-store, max-age=0");
@@ -161,6 +172,10 @@ const app = new Hono()
     }),
   )
   // Gestione PAT dalla sessione web. Il segreto grezzo torna soltanto nel POST.
+  // ⚠️ La GET resta aperta a chi e' loggato: elenca le PROPRIE chiavi, senza
+  // materiale segreto, e il ponte comandi dell'editor la usa per capire se
+  // c'e' qualcosa da ascoltare — anche per chiavi nate dall'OAuth di ChatGPT.
+  // La porta di servizio della 215 e' CREARE e REVOCARE, non leggere l'elenco.
   .get("/tokens", verifyAuth(), async (c) => {
     const auth = c.get("authUser");
     if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
@@ -196,6 +211,9 @@ const app = new Hono()
     async (c) => {
       const auth = c.get("authUser");
       if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      if (!(await eAmministratoreMcp(auth.token.id))) {
+        return c.json({ error: "admin-only" }, 403);
+      }
       await ensureMcpTables();
       const active = await db
         .select({ id: apiTokens.id })
@@ -253,6 +271,9 @@ const app = new Hono()
     async (c) => {
       const auth = c.get("authUser");
       if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      if (!(await eAmministratoreMcp(auth.token.id))) {
+        return c.json({ error: "admin-only" }, 403);
+      }
       await ensureMcpTables();
       const { id } = c.req.valid("param");
       const now = new Date();

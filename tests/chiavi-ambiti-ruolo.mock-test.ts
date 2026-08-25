@@ -260,59 +260,38 @@ const ROTTE_AMMINISTRATIVE: Array<[string, RequestInit]> = [
 
 // ── 1) LA CHIAVE CHE NASCE ───────────────────────────────────────────────────
 
-test("una chiave creata da un utente normale NON porta nessun ambito amministrativo", async () => {
+// ⚠️ VOCE 215 (24/8): il contratto cambia. Fino a ieri un utente normale
+// poteva crearsi la chiave con i soli ambiti personali; ora l'endpoint e'
+// chiuso ai non-amministratori e la chiave si gestisce dal pannello Admin.
+// La prova del 23/8 (ambiti personali soltanto) resta viva nella variante
+// admin piu' sotto, dove si verifica che un admin NON regali meno del dovuto.
+test("⚠️ VOCE 215: un utente normale non entra piu' nella gestione chiavi", async () => {
   const app = await conRuolo({ ruolo: "user" });
-  const risposta = await app.request("/tokens", {
+  const crea = await app.request("/tokens", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: "chiave di prova" }),
   });
-  assert.equal(risposta.status, 200);
-  const corpo = (await risposta.json()) as { data: { scopes: string[] } };
+  assert.equal(crea.status, 403, "la porta di servizio deve rispondere 403");
+  assert.equal(stato.inserite.length, 0, "nessuna riga scritta");
 
-  // Quello che ESCE nella risposta…
-  for (const vietato of [
-    "tickets:read",
-    "tickets:draft",
-    "users:read",
-    "users:propose",
-    "moderation:propose",
-  ]) {
-    assert.ok(
-      !corpo.data.scopes.includes(vietato),
-      `la risposta regala "${vietato}" a un utente normale: è la falla del 23/8`,
-    );
-  }
-  assert.deepEqual([...corpo.data.scopes].sort(), [
-    "assets:write",
-    "commands:write",
-    "projects:read",
-    "projects:write",
-  ]);
-
-  // …e quello che viene SCRITTO nella riga del token, che è ciò che conta
-  // davvero: la risposta si può cambiare senza cambiare il potere.
-  assert.equal(stato.inserite.length, 1);
-  const salvati = JSON.parse(String(stato.inserite[0]?.scopes)) as string[];
-  assert.deepEqual([...salvati].sort(), [
-    "assets:write",
-    "commands:write",
-    "projects:read",
-    "projects:write",
-  ]);
+  // La GET resta aperta: e' l'elenco delle PROPRIE chiavi (senza segreti), e
+  // il ponte comandi dell'editor ci chiede se c'e' qualcosa da ascoltare.
+  const elenca = await app.request("/tokens");
+  assert.equal(elenca.status, 200);
+  const revoca = await app.request("/tokens/abc", { method: "DELETE" });
+  assert.equal(revoca.status, 403);
 });
 
-test("⚠️ nemmeno se il database non risponde: senza ruolo si concedono i soli personali", async () => {
+test("⚠️ VOCE 215, fail-closed: database illeggibile, niente chiavi", async () => {
   const app = await conRuolo({ ruolo: null });
   const risposta = await app.request("/tokens", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: "chiave al buio" }),
   });
-  assert.equal(risposta.status, 200);
-  const salvati = JSON.parse(String(stato.inserite[0]?.scopes)) as string[];
-  assert.equal(salvati.length, 4);
-  assert.ok(!salvati.some((s) => s.startsWith("users:") || s.startsWith("tickets:")));
+  assert.equal(risposta.status, 403, "ruolo illeggibile = non autorizzato, sempre");
+  assert.equal(stato.inserite.length, 0);
 });
 
 test("una chiave creata da un amministratore li porta tutti e nove", async () => {
@@ -321,6 +300,18 @@ test("una chiave creata da un amministratore li porta tutti e nove", async () =>
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: "chiave del pannello" }),
+  });
+  assert.equal(risposta.status, 200);
+  const salvati = JSON.parse(String(stato.inserite[0]?.scopes)) as string[];
+  assert.deepEqual([...salvati].sort(), [...TUTTI_E_NOVE].sort());
+});
+
+test("⚠️ VOCE 215: il superuser passa, e gli ambiti restano tutti e nove", async () => {
+  const app = await conRuolo({ ruolo: "superuser" });
+  const risposta = await app.request("/tokens", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "chiave del superuser" }),
   });
   assert.equal(risposta.status, 200);
   const salvati = JSON.parse(String(stato.inserite[0]?.scopes)) as string[];
